@@ -48,6 +48,58 @@ class ScheduledFight {
 }
 
 // ========================================================================
+// --- OFERTA DE PATROCINIO (llega como evento, no como menú) ---
+// ========================================================================
+class SponsorOffer {
+  Sponsor sponsor;
+  String pitch; // Texto narrativo de la oferta
+  SponsorOffer(this.sponsor, this.pitch);
+}
+
+// ========================================================================
+// --- MAPA DE PELEADORES POR LIGA (para matchmaking realista) ---
+// ========================================================================
+// Cada liga tiene su propio roster. El matchmaking SOLO usa peleadores
+// que pertenecen a la liga actual del jugador.
+// El índice usa el acronym de la Liga como clave.
+Map<String, List<String>> leagueFighterNames = {
+  // HDH - Honor & Glory MMA (España, Tier 1 debut)
+  "HDH": [],  // Se rellena dinámicamente desde generateDatabase()
+
+  // IFL - Iberian Fight League (España, la primera oferta siempre)
+  "AFL": [],
+
+  // WOW, AKO, GC — ligas de desarrollo
+  "WOW": [],
+  "AKO": [],
+  "GC":  [],
+
+  // VFC, SHO, ABYSS, SFC, CFC, HFA
+  "VFC":   [],
+  "SHO":   [],
+  "ABYSS": [],
+  "SFC":   [],
+  "CFC":   [],
+  "HFA":   [],
+
+  // Tier 3
+  "HEX":  [],
+  "N1":   [],
+  "GFN":  [],
+  "CW":   [],
+  "KOC":  [],
+
+  // Tier 4
+  "ACA":   [],
+  "RISING":[],
+  "FIRST": [],
+  "PFL":   [],
+
+  // UFA
+  "UFA": [],
+};
+
+// ========================================================================
 // --- CLASE MANAGER (EL NÚCLEO DE LA SIMULACIÓN) ---
 // ========================================================================
 
@@ -73,7 +125,7 @@ class Manager {
   Agent currentAgent;
   Sponsor currentSponsor; 
   Cornerman currentCorner;
-  GymStaff currentStaff; // NUEVO: Staff especializado del gimnasio 
+  GymStaff currentStaff;
 
   // Estado del Juego
   List<Fighter> _globalFighters = [];
@@ -82,20 +134,37 @@ class Manager {
   ScheduledFight? scheduledFight;
   RandomEvent? pendingEvent; 
 
+  // NUEVO: Oferta de patrocinio pendiente (llega como evento)
+  SponsorOffer? pendingSponsorOffer;
+
+  // Sistema amateur
+  // Las 3 primeras peleas son amateurs: no cuentan en el récord profesional
+  // pero sí en el historial narrativo. Después de completarlas, se pasa a profesional.
+  bool isProfessional = false;      // false = aún amateur
+  int amateurFightsCompleted = 0;   // 0-3
+  int amateurFightsTotal = 3;       // Siempre 3 peleas de debut amateur
+  List<FightRecord> amateurHistory = []; // Historial separado amateur
+
   // Salud y Ritmo
   int injuredWeeks = 0; 
   int weeksSinceLastFight = 10; 
-  double fatigue = 0.0; // NUEVO: Acumulación de cansancio (0 a 100)
+  double fatigue = 0.0;
 
   // Variables temporales de pelea
   int activePursePenalty = 0; 
   double fightStatMultiplier = 1.0; 
 
-  // NUEVO: Árbitro asignado a la pelea
+  // Árbitro asignado a la pelea
   Referee? assignedReferee;
 
-  // NUEVO: Historial de noticias sociales (Trash Talk / Prensa)
+  // Historial de noticias sociales
   List<String> socialNewsFeed = [];
+
+  // Rastreo interno para que las ofertas de patrocinio no se repitan
+  Set<String> _offeredSponsorNames = {};
+
+  // Primera oferta de liga garantizada (IFL)
+  bool _firstLeagueOfferSent = false;
 
   Manager({
     required this.name,
@@ -113,13 +182,45 @@ class Manager {
        currentSponsor = availableSponsors[0],
        currentCorner = availableCorners[0],
        currentStaff = availableStaff[0] {
-         currentLeagueOffer = LeagueOffer(availableLeagues[0], 3, availableLeagues[0].basePurse); 
+         // Al inicio: la primera "liga" amateur es HDH (se gestiona aparte)
+         // No se muestra oferta de liga al principio; el sistema amateur arranca solo.
        }
 
   String get currentDate => "Semana $week, Mes $month / $year";
 
   void initGlobalFighters(List<Fighter> fighters) {
     _globalFighters = fighters;
+  }
+
+  // ========================================================================
+  // --- ROSTERS POR LIGA (para matchmaking realista) ---
+  // Devuelve los peleadores de la base de datos que pertenecen a esa liga
+  // basándose en su rank y la lógica de prestige de la liga.
+  // ========================================================================
+  List<Fighter> _getFightersForLeague(League league) {
+    // Filtramos por clase de peso y rango de rank que corresponde al prestige de la liga
+    int minRank, maxRank;
+
+    if (league.prestige >= 95) {
+      minRank = 0; maxRank = 19;        // UFA: top 20 mundiales
+    } else if (league.prestige >= 80) {
+      minRank = 20; maxRank = 49;       // Tier 4 élite
+    } else if (league.prestige >= 60) {
+      minRank = 50; maxRank = 69;       // Tier 3 europeo
+    } else if (league.prestige >= 40) {
+      minRank = 70; maxRank = 79;       // Tier 2 cantera
+    } else if (league.prestige >= 15) {
+      minRank = 80; maxRank = 89;       // Tier 1 regional alto
+    } else {
+      minRank = 90; maxRank = 99;       // HDH/IFL: debut, los más flojos
+    }
+
+    return _globalFighters.where((f) =>
+      f.weightClass == currentFighter.weightClass &&
+      f.rank >= minRank &&
+      f.rank <= maxRank &&
+      f.name != currentFighter.name
+    ).toList();
   }
 
   // ========================================================================
@@ -131,24 +232,20 @@ class Manager {
     
     if (injuredWeeks > 0) injuredWeeks--;
 
-    // Recuperación pasiva de fatiga por el paso del tiempo
     fatigue = (fatigue - 5.0).clamp(0.0, 100.0);
 
     if (week > 4) {
       week = 1;
       month++;
       
-      // Cobros y Pagos Mensuales
       if (currentGym != null && money >= currentGym!.monthlyCost) {
         money -= currentGym!.monthlyCost;
       }
       
-      // Coste mensual del staff especializado
       if (currentStaff.monthlyCost > 0 && money >= currentStaff.monthlyCost) {
         money -= currentStaff.monthlyCost;
       }
       
-      // Gastos de estilo de vida (si tienes mucho dinero, gastas más)
       int lifestyleCost = 500;
       if (money > 100000) lifestyleCost = 5000;
       else if (money > 50000) lifestyleCost = 2000;
@@ -156,32 +253,281 @@ class Manager {
       
       money += currentSponsor.monthlyIncome;
 
-      // Edad y Declive
       if (month == 6 || month == 12) currentFighter.applyAgeDecline();
       if (month > 12) { month = 1; year++; currentFighter.age++; }
     }
 
-    // EVENTOS ALEATORIOS (Rol y Decisiones) - 12% de probabilidad
+    // EVENTOS ALEATORIOS
     if (pendingEvent == null && injuredWeeks == 0 && Random().nextInt(100) < 12) {
       _generateRandomEvent();
     }
 
-    // OFERTAS DE LIGA
-    if (currentLeague == null && currentLeagueOffer == null) {
-      if (Random().nextInt(100) < 40) _generateLeagueOffer();
+    // OFERTA DE PATROCINIO (evento independiente, no bloquea otros)
+    if (pendingSponsorOffer == null && Random().nextInt(100) < 8) {
+      _tryGenerateSponsorOffer();
+    }
+
+    // ── FASE AMATEUR ──────────────────────────────────────────────────────
+    if (!isProfessional) {
+      // Mientras sea amateur, se generan peleas de la HDH automáticamente
+      if (scheduledFight == null && currentOffer == null) {
+        int restNeeded = amateurFightsCompleted == 0 ? 3 : 6;
+        if (weeksSinceLastFight > restNeeded) {
+          if (Random().nextInt(100) < 60) _generateAmateurFightOffer();
+        }
+      }
+      return; // No hacemos nada más en fase amateur
+    }
+
+    // ── FASE PROFESIONAL ──────────────────────────────────────────────────
+
+    // Primera oferta de liga: siempre IFL (Iberian Fight League)
+    if (!_firstLeagueOfferSent && currentLeague == null && currentLeagueOffer == null) {
+      League ifl = availableLeagues.firstWhere((l) => l.acronym == "AFL");
+      currentLeagueOffer = LeagueOffer(ifl, 3, ifl.basePurse);
+      _firstLeagueOfferSent = true;
+      _addSocialNews("¡La Iberian Fight League contacta con tu equipo! Han seguido tu trayectoria amateur.");
+      return;
+    }
+
+    // Ofertas de liga posteriores
+    if (currentLeague == null && currentLeagueOffer == null && _firstLeagueOfferSent) {
+      if (Random().nextInt(100) < 35) _generateLeagueOffer();
     } 
-    // OFERTAS DE PELEA (Ritmo realista)
+    // Ofertas de pelea (solo dentro de la promotora actual)
     else if (currentLeague != null && fightsLeftOnContract > 0 && scheduledFight == null && currentOffer == null) {
-      int restNeeded = currentFighter.history.isEmpty ? 4 : 8; // La primera pelea llega antes
+      int restNeeded = currentFighter.history.isEmpty ? 4 : 8;
       if (weeksSinceLastFight > restNeeded) {
         if (Random().nextInt(100) < 55) _generateFightOffer();
       }
     }
   }
 
+  // ========================================================================
+  // --- PELEAS AMATEUR ---
+  // ========================================================================
+
+  void _generateAmateurFightOffer() {
+    Random rng = Random();
+    Fighter player = currentFighter;
+
+    // Los rivales amateur son peleadores de la HDH (los más flojos del juego, rank 90-99)
+    List<Fighter> amateurPool = _globalFighters.where((f) =>
+      f.weightClass == player.weightClass &&
+      f.rank >= 90 &&
+      f.rank <= 99 &&
+      f.name != player.name
+    ).toList();
+
+    Fighter opponent;
+
+    if (amateurPool.isEmpty || amateurFightsCompleted == 0) {
+      // Primer debut: rival más flojo del pool con nombre real (no "Novato Local")
+      // Si hay pool, cogemos el de peor rank. Si no, lo generamos.
+      if (amateurPool.isNotEmpty) {
+        amateurPool.sort((a, b) => b.rank.compareTo(a.rank)); // el de mayor rank = el más flojo
+        opponent = amateurPool.first;
+      } else {
+        // Fallback con nombres realistas (del estilo HDH)
+        List<String> debutNames = [
+          "Paco Mena", "Santi Vera", "Kike Torres", "Rubén Alonso",
+          "Adri Calvo", "Nacho Serrano", "Fran Campos", "Javi Moreno"
+        ];
+        List<String> debutNicks = [
+          "El Duro", "La Roca", "El Rayo", "El Muro", "El Toro", "El Fiero"
+        ];
+        opponent = Fighter(
+          name: debutNames[rng.nextInt(debutNames.length)],
+          nickname: debutNicks[rng.nextInt(debutNicks.length)],
+          age: 20 + rng.nextInt(6),
+          weightClass: player.weightClass,
+          striking: 42 + rng.nextInt(10),
+          grappling: 40 + rng.nextInt(10),
+          submissions: 38 + rng.nextInt(10),
+          takedownDefense: 42 + rng.nextInt(10),
+          power: 44 + rng.nextInt(10),
+          cardio: 48 + rng.nextInt(10),
+          chin: 52 + rng.nextInt(10),
+          discipline: 50 + rng.nextInt(15),
+          injuryProneness: 60 + rng.nextInt(15),
+          fightIq: 42 + rng.nextInt(10),
+          charisma: 25 + rng.nextInt(15),
+        );
+      }
+    } else if (amateurFightsCompleted == 1) {
+      // Segunda pelea: rival ligeramente más fuerte
+      amateurPool.sort((a, b) => a.rank.compareTo(b.rank));
+      int idx = amateurPool.length > 3 ? rng.nextInt(3) : 0;
+      opponent = amateurPool.isEmpty ? _generateGenericAmateurFighter(player, rng, 55) : amateurPool[idx];
+    } else {
+      // Tercera pelea: el más peligroso de los amateurs (puede haber sorpresa)
+      if (amateurPool.isNotEmpty) {
+        amateurPool.sort((a, b) => a.rank.compareTo(b.rank));
+        opponent = amateurPool.first;
+      } else {
+        opponent = _generateGenericAmateurFighter(player, rng, 65);
+      }
+    }
+
+    int weeksAhead = 3 + rng.nextInt(3);
+    int tWeek = week; int tMonth = month; int tYear = year;
+    for (int i = 0; i < weeksAhead; i++) {
+      tWeek++;
+      if (tWeek > 4) { tWeek = 1; tMonth++; if (tMonth > 12) { tMonth = 1; tYear++; } }
+    }
+
+    // Las peleas amateur no tienen bolsa (o es simbólica)
+    currentOffer = FightOffer(opponent, tWeek, tMonth, tYear, 0);
+    _addSocialNews("Honor & Glory MMA te ofrece tu pelea amateur #${amateurFightsCompleted + 1} vs ${opponent.name}.");
+  }
+
+  Fighter _generateGenericAmateurFighter(Fighter player, Random rng, int baseStat) {
+    List<String> names = [
+      "Paco Mena", "Santi Vera", "Kike Torres", "Rubén Alonso",
+      "Adri Calvo", "Nacho Serrano", "Fran Campos", "Javi Moreno",
+      "Toni Reyes", "Sergio Blas", "Dani Leal", "Marcos Peña"
+    ];
+    List<String> nicks = ["El Duro", "La Roca", "El Rayo", "El Muro", "El Toro", "El Fiero", "El Lobo"];
+    return Fighter(
+      name: names[rng.nextInt(names.length)],
+      nickname: nicks[rng.nextInt(nicks.length)],
+      age: 20 + rng.nextInt(8),
+      weightClass: player.weightClass,
+      striking: baseStat + rng.nextInt(10),
+      grappling: baseStat - 2 + rng.nextInt(10),
+      submissions: baseStat - 5 + rng.nextInt(8),
+      takedownDefense: baseStat + rng.nextInt(8),
+      power: baseStat + rng.nextInt(8),
+      cardio: baseStat + rng.nextInt(10),
+      chin: baseStat + 5 + rng.nextInt(8),
+      discipline: 50 + rng.nextInt(20),
+      injuryProneness: 55 + rng.nextInt(20),
+      fightIq: baseStat - 5 + rng.nextInt(10),
+      charisma: 20 + rng.nextInt(20),
+    );
+  }
+
+  /// Llámalo desde la pantalla de pelea DESPUÉS de resolver el combate amateur.
+  void resolveAmateurFight(bool playerWon, FightRecord record) {
+    amateurFightsCompleted++;
+    amateurHistory.insert(0, record);
+    weeksSinceLastFight = 0;
+
+    if (amateurFightsCompleted >= amateurFightsTotal) {
+      isProfessional = true;
+      _addSocialNews("¡${currentFighter.name} completa su etapa amateur con ${_getAmateurRecord()}! "
+          "La Iberian Fight League ya está mirando.");
+    } else {
+      String situacion = playerWon
+          ? "Victoria en la pelea amateur ${amateurFightsCompleted}. "
+              "El equipo técnico está contento."
+          : "Derrota en amateur. Toca trabajar más en el campamento.";
+      _addSocialNews(situacion);
+    }
+  }
+
+  String _getAmateurRecord() {
+    int w = amateurHistory.where((r) => r.result == "W").length;
+    int l = amateurHistory.where((r) => r.result == "L").length;
+    int d = amateurHistory.where((r) => r.result == "D").length;
+    return "$w-$l-$d (Amateur)";
+  }
+
+  // ========================================================================
+  // --- PATROCINIOS COMO OFERTAS (llegan solas, no como menú) ---
+  // ========================================================================
+
+  // Lista extendida de patrocinadores con umbrales de reputación
+  static final List<Sponsor> _allPossibleSponsors = [
+    // Nivel 0 - sin reputación
+    Sponsor("Protectores Íñigo", "Un herrero local que fabrica protecciones. Te da equipo gratis.", 150, 0),
+    Sponsor("Bar El Rincón del Luchador", "El bar de tu barrio quiere que lleves su logo en el shorts.", 200, 0),
+    Sponsor("GymWear Outlet", "Marca de ropa de gym sin nombre. Pagan poco pero pagan.", 250, 0),
+    Sponsor("Suplementos Nakamura", "Proteínas baratas pero funcionales. Incluye caja mensual.", 400, 5),
+    Sponsor("Zapatillas ProFight", "Fabricante local de calzado de artes marciales.", 350, 3),
+
+    // Nivel 1 - pequeña reputación
+    Sponsor("Gimnasio Local Toro Loco", "Te pagan por llevar su logo y dar clases 2h/semana.", 600, 10),
+    Sponsor("RumbleGear España", "Ropa técnica de calidad media. Muy seguidos en Instagram.", 800, 12),
+    Sponsor("CBD Recovery", "Sponsor de recuperación muscular. Muy de moda.", 700, 10),
+    Sponsor("Casino Online Fortuna", "Dinero fácil, aunque genera polémica. 10% de bonificación.", 900, 15),
+    Sponsor("IronBody Nutrition", "Empresa de nutrición deportiva regional con buena imagen.", 1000, 15),
+    Sponsor("Tap Out España", "La franquicia llega a España. Contrato de imagen de categoría media.", 1200, 18),
+
+    // Nivel 2 - reputación media
+    Sponsor("Marca de Suplementos EliteStack", "Descuentos y un fijo mensual. Distribución nacional.", 1500, 28),
+    Sponsor("Monster Energy (regional)", "Acuerdo regional de distribución. Tu cara en las latas locales.", 2000, 30),
+    Sponsor("Reebok Combat", "División de combate de Reebok. Mejora tu imagen de marca.", 2200, 32),
+    Sponsor("Vodka Nemov (patrocinio ruso)", "Marca de vodka que patrocina a luchadores europeos. Polémico.", 1800, 25),
+    Sponsor("Apuestas BetMMA", "Plataforma de apuestas deportivas. Muy agresivos con la publicidad.", 2500, 35),
+
+    // Nivel 3 - reputación alta
+    Sponsor("Bebida Energética THUNDERX", "Contrato regional. Tu propia lata edición limitada.", 3500, 55),
+    Sponsor("UFC Gym Official", "Asociación con la cadena de gyms oficial. Presencia global.", 4000, 60),
+    Sponsor("Oakley Combat", "Gafas, accesorios y ropa técnica de alta gama.", 5000, 65),
+    Sponsor("Hayabusa Premium", "Fabricante de equipos de gama alta. Los mejores guantes del mercado.", 4500, 58),
+
+    // Nivel 4 - élite
+    Sponsor("Ropa Deportiva Global AlphaFit", "Contrato de estrella mundial. Apareces en vallas en 3 países.", 8000, 90),
+    Sponsor("Volkswagen Combat (sponsor coches)", "El grupo Volkswagen patrocina a luchadores de élite europeos.", 10000, 95),
+    Sponsor("Crypto.Fight", "Plataforma de criptomonedas que patrocina al top 10 mundial.", 12000, 100),
+    Sponsor("Nike Fighting", "El acuerdo más grande del deporte de combate. Icónico.", 15000, 110),
+  ];
+
+  void _tryGenerateSponsorOffer() {
+    int myRep = currentFighter.reputation + currentAgent.reputationBonus;
+    Random rng = Random();
+
+    // Filtra los que puedes optar y que no te hayan ofrecido ya
+    List<Sponsor> eligible = _allPossibleSponsors.where((s) =>
+      s.monthlyIncome > currentSponsor.monthlyIncome && // Solo si mejora al actual
+      myRep >= s.minReputation &&
+      !_offeredSponsorNames.contains(s.name)
+    ).toList();
+
+    if (eligible.isEmpty) return;
+
+    // Escoge uno aleatorio de los elegibles (con ligero sesgo a los más cercanos a tu rep)
+    eligible.sort((a, b) => a.minReputation.compareTo(b.minReputation));
+    int pickIndex = rng.nextInt(eligible.length > 3 ? 3 : eligible.length);
+    Sponsor chosen = eligible[pickIndex];
+
+    List<String> pitches = [
+      "Su agente de marketing te llama directamente. '${chosen.name} quiere tu cara en su campaña.'",
+      "Correo urgente: '${chosen.name} te ha seguido durante tus últimas peleas. Queremos hablar.'",
+      "Tu mánager te avisa: '${chosen.name} ha hecho una oferta. Tienes 48 horas para decidir.'",
+      "Mensaje en Instagram: '${chosen.name} te ha enviado una propuesta de patrocinio. Revisa tu email.'",
+      "Rueda de prensa: un representante de ${chosen.name} te espera en el hotel del evento.",
+    ];
+
+    pendingSponsorOffer = SponsorOffer(chosen, pitches[rng.nextInt(pitches.length)]);
+    _offeredSponsorNames.add(chosen.name);
+  }
+
+  /// Aceptar la oferta de patrocinio pendiente
+  String acceptSponsorOffer() {
+    if (pendingSponsorOffer == null) return "No hay oferta de patrocinio pendiente.";
+    Sponsor s = pendingSponsorOffer!.sponsor;
+    currentSponsor = s;
+    pendingSponsorOffer = null;
+    _addSocialNews("¡${currentFighter.name} firma con ${s.name}! Ingresos mensuales: \$${s.monthlyIncome}.");
+    return "¡Contrato firmado con ${s.name}! Ganarás \$${s.monthlyIncome}/mes.";
+  }
+
+  /// Rechazar la oferta de patrocinio pendiente
+  String declineSponsorOffer() {
+    if (pendingSponsorOffer == null) return "No hay oferta pendiente.";
+    String name = pendingSponsorOffer!.sponsor.name;
+    pendingSponsorOffer = null;
+    return "Has rechazado la oferta de $name. Puede que vuelvan a contactarte más adelante.";
+  }
+
+  // ========================================================================
+  // --- EVENTOS ALEATORIOS ---
+  // ========================================================================
   void _generateRandomEvent() {
     Random rng = Random();
-    int r = rng.nextInt(15); // Ampliado a 15 eventos masivos
+    int r = rng.nextInt(15);
 
     switch (r) {
       case 0:
@@ -226,13 +572,13 @@ class Manager {
       case 5:
         pendingEvent = RandomEvent(
           "Oportunidad de Hollywood", "Te ofrecen ser el villano en una película de acción B. Paga \$15,000 pero estarás 3 semanas de rodaje.", 
-          "Aceptar (-\$15K, Baja 3 sem.)", "Rechazar (Foco en MMA)",
+          "Aceptar (+\$15K, Baja 3 sem.)", "Rechazar (Foco en MMA)",
           (m) { m.money += 15000; m.injuredWeeks = 3; m.currentFighter.charisma += 10; m.pendingEvent = null; },
           (m) { m.currentFighter.discipline += 5; m.pendingEvent = null; }
         ); break;
       case 6:
         pendingEvent = RandomEvent(
-          "Seminario Legendario", "GSP (Georges St-Pierre) da un seminario secreto en tu ciudad. Cuesta \$3,000 entrar.", 
+          "Seminario Legendario", "GSP da un seminario secreto en tu ciudad. Cuesta \$3,000 entrar.", 
           "Pagar y asistir (+Lucha e IQ)", "Demasiado caro",
           (m) { 
             if(m.money >= 3000) { m.money -= 3000; m.currentFighter.grappling += 2; m.currentFighter.fightIq += 3; }
@@ -265,8 +611,39 @@ class Manager {
           },
           (m) { m.currentFighter.discipline -= 2; m.pendingEvent = null; }
         ); break;
+      case 10:
+        pendingEvent = RandomEvent(
+          "Documental de Netflix", "Un equipo de producción quiere grabarte durante un mes entero.", 
+          "Aceptar (+Seguidores, +Carisma)", "Rechazar (Privacidad)",
+          (m) { m.currentFighter.charisma += 8; m.currentFighter.gainFollowers(200000); m.injuredWeeks = 1; m.pendingEvent = null; },
+          (m) { m.currentFighter.discipline += 3; m.pendingEvent = null; }
+        ); break;
+      case 11:
+        pendingEvent = RandomEvent(
+          "Rival Lesionado", "Tu próximo rival anuncia que está lesionado. La promotora busca sustituto.", 
+          "Aceptar cualquier rival (más peligroso)", "Esperar al original",
+          (m) { 
+            // El sustituto será más fuerte de lo normal
+            m.currentFighter.morale += 5; 
+            m.pendingEvent = null; 
+          },
+          (m) { m.weeksSinceLastFight = 0; m.pendingEvent = null; } // Retrasa la pelea
+        ); break;
+      case 12:
+        pendingEvent = RandomEvent(
+          "Fan Acosador", "Un fan obsesionado con tu pareja te persigue a los entrenamientos.", 
+          "Contratar seguridad (-\$3000)", "Ignorarlo (-Moral)",
+          (m) { if(m.money >= 3000) { m.money -= 3000; } m.pendingEvent = null; },
+          (m) { m.currentFighter.morale -= 20; m.pendingEvent = null; }
+        ); break;
+      case 13:
+        pendingEvent = RandomEvent(
+          "Oferta de Retiro Preventivo", "Un médico te recomienda tomarte 2 meses completos de descanso total.", 
+          "Seguir su consejo (Descansas todo)", "Ignorarlo (Sigues entrenando)",
+          (m) { m.injuredWeeks = 8; m.fatigue = 0; m.currentFighter.morale += 20; m.pendingEvent = null; },
+          (m) { m.fatigue += 20; m.pendingEvent = null; }
+        ); break;
       default:
-        // Evento base para rellenar
         pendingEvent = RandomEvent(
           "Día de Descanso", "Te despiertas sintiéndote increíblemente bien hoy.", 
           "Aprovechar para meditar", "Jugar videojuegos",
@@ -277,7 +654,7 @@ class Manager {
   }
 
   // ========================================================================
-  // --- DESCANSO Y RECUPERACIÓN (FATIGA) ---
+  // --- DESCANSO Y RECUPERACIÓN ---
   // ========================================================================
   void restFighter() {
     fatigue = (fatigue - 40.0).clamp(0.0, 100.0);
@@ -286,16 +663,18 @@ class Manager {
   }
 
   // ========================================================================
-  // --- CORTE DE PESO (Afectado por Edad y Disciplina) ---
+  // --- CORTE DE PESO ---
   // ========================================================================
   String attemptWeightCut(int aggressionLevel) {
     Random rng = Random();
     
-    // Si eres mayor de 32 años, el corte es brutalmente más difícil.
     int agePenalty = currentFighter.age > 32 ? (currentFighter.age - 32) * 5 : 0;
     int successChance = currentFighter.discipline - agePenalty - (fatigue * 0.2).toInt();
 
-    if (aggressionLevel == 0) { // Normal
+    // El nutricionista reduce el impacto
+    double weightCutMod = 1.0 - currentStaff.weightCutBonus;
+
+    if (aggressionLevel == 0) {
       fightStatMultiplier = 1.0;
       activePursePenalty = 0;
       if (rng.nextInt(100) > successChance + 30) {
@@ -304,36 +683,35 @@ class Manager {
       }
       return "¡Corte de peso perfecto y profesional! Llegas en condiciones óptimas.";
     } 
-    else if (aggressionLevel == 1) { // Extremo
-      fightStatMultiplier = 1.15; // Pegas más fuerte por el tamaño
+    else if (aggressionLevel == 1) {
+      fightStatMultiplier = 1.15;
       activePursePenalty = 0;
       
-      int cardioDrain = 30 + agePenalty; // Destroza el cardio
-      int chinDrain = 20 + (agePenalty ~/ 2); // Secar el cerebro quita barbilla
+      int cardioDrain = ((30 + agePenalty) * weightCutMod).toInt();
+      int chinDrain   = (((20 + (agePenalty ~/ 2))) * weightCutMod).toInt();
       
       currentFighter.cardio = (currentFighter.cardio - cardioDrain).clamp(1, 100); 
-      currentFighter.chin = (currentFighter.chin - chinDrain).clamp(1, 100); 
+      currentFighter.chin   = (currentFighter.chin - chinDrain).clamp(1, 100); 
       
       if (rng.nextInt(100) > successChance) {
-        // Fallaste incluso intentando el extremo
         activePursePenalty = 20;
         currentFighter.charisma = (currentFighter.charisma - 5).clamp(1, 100); 
-        currentFighter.morale = (currentFighter.morale - 20).clamp(0, 100);
+        currentFighter.morale   = (currentFighter.morale - 20).clamp(0, 100);
         return "¡DESASTRE! Hiciste un corte extremo, te destrozaste el cardio y AÚN ASÍ fallaste el peso. Multa del 20% y stats hundidas.";
       }
       return "Corte extremo completado. Eres un monstruo gigante para esta división, pero tu cardio y barbilla están comprometidos gravemente.";
     } 
-    else { // Fallar a propósito (Ligero)
+    else {
       fightStatMultiplier = 1.05; 
-      activePursePenalty = 30; // Multa mayor por no intentarlo
+      activePursePenalty = 30;
       currentFighter.charisma = (currentFighter.charisma - 10).clamp(1, 100); 
-      currentFighter.morale = (currentFighter.morale - 15).clamp(0, 100);
+      currentFighter.morale   = (currentFighter.morale - 15).clamp(0, 100);
       return "¡Decidiste no cortar peso! Te sientes genial y fuerte, pero la liga está furiosa. Te penalizan con un 30% de la bolsa y pierdes fama.";
     }
   }
 
   // ========================================================================
-  // --- MATCHMAKING AVANZADO Y CONTRATOS ---
+  // --- MATCHMAKING PROFESIONAL (solo peleadores de la promotora actual) ---
   // ========================================================================
   void _generateLeagueOffer() {
     int myRep = currentFighter.reputation + currentAgent.reputationBonus;
@@ -347,81 +725,171 @@ class Manager {
   }
 
   void _generateFightOffer() {
+    if (currentLeague == null) return;
+
     Fighter player = currentFighter;
-    int prestige = currentLeague!.prestige;
-    int minRank = 0; int maxRank = 99;
-    
-    if (prestige == 100) { minRank = 0; maxRank = 19; } 
-    else if (prestige >= 75) { minRank = 20; maxRank = 49; } 
-    else if (prestige >= 50) { minRank = 50; maxRank = 69; } 
-    else if (prestige >= 25) { minRank = 70; maxRank = 84; } 
-    else { minRank = 85; maxRank = 99; } 
-
-    List<Fighter> availableOpponents = _globalFighters.where((f) => 
-      f.weightClass == player.weightClass && f.rank >= minRank && f.rank <= maxRank && f.name != player.name
-    ).toList();
-    
-    availableOpponents.sort((a, b) => a.rank.compareTo(b.rank));
-    
-    Fighter opponent;
     Random rng = Random();
-    
-    // --- DEBUT GARANTIZADO: Si es 0-0, siempre un novato nivel 50 ---
-    if (player.wins == 0 && player.losses == 0 && player.draws == 0) {
-      opponent = Fighter(
-        name: "Novato Local",
-        nickname: "El Principiante",
-        age: 22,
-        weightClass: player.weightClass,
-        striking: 48, grappling: 50, submissions: 45, takedownDefense: 52,
-        power: 50, cardio: 55, chin: 60, discipline: 55, injuryProneness: 60,
-        fightIq: 48, charisma: 30,
-      );
-      int weeksAhead = 4 + rng.nextInt(3);
-      int tWeek = week; int tMonth = month; int tYear = year;
-      for (int i = 0; i < weeksAhead; i++) { tWeek++; if (tWeek > 4) { tWeek = 1; tMonth++; if (tMonth > 12) { tMonth = 1; tYear++; } } }
-      currentOffer = FightOffer(opponent, tWeek, tMonth, tYear, currentContractPurse);
-      return;
-    }
 
-    if (availableOpponents.isEmpty) {
-      opponent = Fighter(name: "Peleador Local", nickname: "Rookie", age: 22, weightClass: player.weightClass, striking: 65, grappling: 65, submissions: 60, takedownDefense: 65, power: 65, cardio: 70, chin: 75, discipline: 80, injuryProneness: 80, fightIq: 70, charisma: 50);
+    // SOLO peleadores del roster de la liga actual
+    List<Fighter> leagueRoster = _getFightersForLeague(currentLeague!);
+
+    Fighter opponent;
+
+    if (leagueRoster.isEmpty) {
+      // Fallback: generamos rival genérico del nivel de la liga
+      opponent = _generateLeagueLevelFighter(player, currentLeague!, rng);
     } else {
-      bool wonLast = player.history.isNotEmpty && player.history.first.result == "W";
-      int winStreak = player.winStreak;
-
-      // Lógica hiperrealista de posiciones
-      if (player.rank == 0) {
-        // El campeón DEFIENDE contra el Top 1 al 5
-        var contenders = availableOpponents.where((o) => o.rank >= 1 && o.rank <= 5).toList();
-        opponent = contenders.isNotEmpty ? contenders[rng.nextInt(contenders.length)] : availableOpponents.first;
-      } else if (winStreak >= 3) {
-        // Eliminatoria por el título (Title Eliminator)
-        var topGuys = availableOpponents.where((o) => o.rank < player.rank && o.rank <= player.rank - 5).toList();
-        opponent = topGuys.isNotEmpty ? topGuys.first : availableOpponents.first;
-      } else if (wonLast) {
-        // Subiendo en los rankings
-        var higherRanked = availableOpponents.where((o) => o.rank < player.rank).toList();
-        opponent = higherRanked.isNotEmpty ? higherRanked[rng.nextInt(higherRanked.length > 3 ? 3 : higherRanked.length)] : availableOpponents.first;
-      } else {
-        // Perdiste la última, te dan a alguien de más abajo para recuperarte
-        var lowerRanked = availableOpponents.where((o) => o.rank >= player.rank).toList();
-        opponent = lowerRanked.isNotEmpty ? lowerRanked[rng.nextInt(lowerRanked.length > 4 ? 4 : lowerRanked.length)] : availableOpponents.last;
-      }
+      opponent = _selectContextualOpponent(player, leagueRoster, rng);
     }
 
-    // Calcular fecha de la pelea
-    int weeksAhead = 5 + rng.nextInt(6); // 5 a 10 semanas para hacer campamento
+    // Fecha de la pelea
+    int weeksAhead = _calculateCampWeeks(player, rng);
     int tWeek = week; int tMonth = month; int tYear = year;
-    for (int i = 0; i < weeksAhead; i++) { tWeek++; if (tWeek > 4) { tWeek = 1; tMonth++; if (tMonth > 12) { tMonth = 1; tYear++; } } }
+    for (int i = 0; i < weeksAhead; i++) {
+      tWeek++;
+      if (tWeek > 4) { tWeek = 1; tMonth++; if (tMonth > 12) { tMonth = 1; tYear++; } }
+    }
     
-    // La bolsa sube si eres campeón
     int finalPurse = currentContractPurse;
     if (player.rank == 0) finalPurse = (finalPurse * 2.5).toInt(); 
 
     currentOffer = FightOffer(opponent, tWeek, tMonth, tYear, finalPurse);
+    _addSocialNews("${currentLeague!.name} te ofrece pelear contra ${opponent.name} (${opponent.recordString}).");
   }
 
+  /// Selecciona el rival más adecuado según el contexto del jugador
+  Fighter _selectContextualOpponent(Fighter player, List<Fighter> roster, Random rng) {
+    bool wonLast    = player.history.isNotEmpty && player.history.first.result == "W";
+    bool lostLast   = player.history.isNotEmpty && player.history.first.result == "L";
+    int  winStreak  = player.winStreak;
+    bool comingOffKo = player.history.isNotEmpty &&
+        (player.history.first.method == "KO" || player.history.first.method == "TKO (Cortes)");
+    bool isUnbeaten = player.losses == 0 && player.wins >= 3;
+
+    // Ordenamos por rank (ascendente = mejor rank = rival más duro)
+    roster.sort((a, b) => a.rank.compareTo(b.rank));
+
+    // ── CAMPEÓN: defiende contra los mejores de la liga ──
+    if (player.rank == 0) {
+      var contenders = roster.where((o) => o.rank >= 1 && o.rank <= 5).toList();
+      if (contenders.isNotEmpty) return contenders[rng.nextInt(contenders.length)];
+      return roster.first;
+    }
+
+    // ── INVICTO CON MÁS DE 3 VICTORIAS: rival duro para "bautizarte" ──
+    if (isUnbeaten) {
+      var hardOpps = roster.where((o) => o.rank <= player.rank + 5).toList();
+      if (hardOpps.isNotEmpty) return hardOpps[rng.nextInt(hardOpps.length > 3 ? 3 : hardOpps.length)];
+    }
+
+    // ── RACHA DE 3+: Eliminatoria de título ──
+    if (winStreak >= 3) {
+      var topGuys = roster.where((o) => o.rank < player.rank).toList();
+      if (topGuys.isNotEmpty) return topGuys.first;
+    }
+
+    // ── RACHA DE 2: Rival de nivel similar o ligeramente superior ──
+    if (winStreak == 2) {
+      var higherRanked = roster.where((o) => o.rank <= player.rank && o.rank >= player.rank - 8).toList();
+      if (higherRanked.isNotEmpty) {
+        return higherRanked[rng.nextInt(higherRanked.length > 3 ? 3 : higherRanked.length)];
+      }
+    }
+
+    // ── VIENE DE GANAR (racha 1): Rival de rango cercano/superior ──
+    if (wonLast && winStreak == 1) {
+      var options = roster.where((o) => o.rank <= player.rank + 5).toList();
+      if (options.isNotEmpty) {
+        return options[rng.nextInt(options.length > 4 ? 4 : options.length)];
+      }
+    }
+
+    // ── VIENE DE PERDER POR KO: Rival más flojo para recuperar confianza ──
+    if (lostLast && comingOffKo) {
+      var softerOpps = roster.where((o) => o.rank >= player.rank).toList();
+      if (softerOpps.isNotEmpty) {
+        softerOpps.sort((a, b) => b.rank.compareTo(b.rank)); // más flojos primero
+        return softerOpps[rng.nextInt(softerOpps.length > 3 ? 3 : softerOpps.length)];
+      }
+    }
+
+    // ── VIENE DE PERDER (no KO): Rival de nivel similar ──
+    if (lostLast) {
+      var lowerRanked = roster.where((o) => o.rank >= player.rank - 5).toList();
+      if (lowerRanked.isNotEmpty) {
+        return lowerRanked[rng.nextInt(lowerRanked.length > 4 ? 4 : lowerRanked.length)];
+      }
+    }
+
+    // ── DEBUT EN LA LIGA: El rival más flojo del roster ──
+    if (player.wins + player.losses + player.draws <= 2) {
+      return roster.last;
+    }
+
+    // ── DEFAULT: Rival de rango parecido ──
+    var midRanked = roster.where((o) =>
+      o.rank >= player.rank - 10 && o.rank <= player.rank + 10
+    ).toList();
+    if (midRanked.isNotEmpty) {
+      return midRanked[rng.nextInt(midRanked.length)];
+    }
+
+    return roster[rng.nextInt(roster.length)];
+  }
+
+  /// Genera un rival genérico del nivel apropiado a la liga (fallback)
+  Fighter _generateLeagueLevelFighter(Fighter player, League league, Random rng) {
+    int base = 50 + (league.prestige * 0.4).toInt(); // ~50 a 90 según prestige
+    base = base.clamp(48, 92);
+
+    List<String> genericNames = [
+      "Paco Mena", "Santi Vera", "Kike Torres", "Rubén Alonso",
+      "Adri Calvo", "Nacho Serrano", "Fran Campos", "Javi Moreno",
+      "Leo Cardenas", "Omar Rivas", "Fer Castro", "Dani Robles",
+    ];
+    List<String> genericNicks = [
+      "El Duro", "La Roca", "El Rayo", "El Muro", "El Toro", "El Lobo",
+      "El Tigre", "El Puma", "El Jaguar", "El Cóndor", "El Asesino",
+    ];
+
+    return Fighter(
+      name: genericNames[rng.nextInt(genericNames.length)],
+      nickname: genericNicks[rng.nextInt(genericNicks.length)],
+      age: 22 + rng.nextInt(14),
+      weightClass: player.weightClass,
+      striking: base + rng.nextInt(10),
+      grappling: base - 5 + rng.nextInt(12),
+      submissions: base - 8 + rng.nextInt(12),
+      takedownDefense: base + rng.nextInt(10),
+      power: base + rng.nextInt(10),
+      cardio: base + rng.nextInt(10),
+      chin: base + 5 + rng.nextInt(8),
+      discipline: base + rng.nextInt(10),
+      injuryProneness: 55 + rng.nextInt(25),
+      fightIq: base - 5 + rng.nextInt(12),
+      charisma: 30 + rng.nextInt(40),
+    );
+  }
+
+  /// Cuántas semanas de campamento antes de la pelea (depende de situación)
+  int _calculateCampWeeks(Fighter player, Random rng) {
+    int base = 5 + rng.nextInt(4); // 5 a 8 semanas base
+
+    // Si viene de lesión reciente, dan más tiempo
+    if (injuredWeeks > 0) base += 3;
+
+    // Si viene de KO, dan más tiempo para recuperarse
+    if (player.history.isNotEmpty && player.history.first.method == "KO") base += 2;
+
+    // Si estás en racha, los eventos son más inminentes
+    if (player.winStreak >= 2) base = (base - 1).clamp(4, 12);
+
+    return base;
+  }
+
+  // ========================================================================
+  // --- GESTIÓN DE CONTRATOS ---
+  // ========================================================================
   void acceptLeagueOffer() {
     if (currentLeagueOffer != null) {
       currentLeague = currentLeagueOffer!.league;
@@ -430,19 +898,23 @@ class Manager {
       currentContractPurse = currentLeagueOffer!.purse;
       rejectedFights = 0; 
       currentLeagueOffer = null;
+      _addSocialNews("¡${currentFighter.name} firma contrato con ${currentLeague!.name} (${fightsLeftOnContract} peleas)!");
     }
   }
 
-  void declineLeagueOffer() { currentLeagueOffer = null; }
+  void declineLeagueOffer() { 
+    currentLeagueOffer = null; 
+  }
 
   void acceptOffer() {
     if (currentOffer != null) {
-      scheduledFight = ScheduledFight(currentOffer!.opponent, currentOffer!.targetWeek, currentOffer!.targetMonth, currentOffer!.targetYear, currentOffer!.purse);
+      scheduledFight = ScheduledFight(
+        currentOffer!.opponent, currentOffer!.targetWeek,
+        currentOffer!.targetMonth, currentOffer!.targetYear, currentOffer!.purse
+      );
       currentOffer = null;
-      // Asignar árbitro aleatorio
       assignedReferee = availableReferees[Random().nextInt(availableReferees.length)];
-      // Añadir noticia al feed
-      _addSocialNews("¡${currentFighter.name} firma pelea contra ${scheduledFight!.opponent.name} en ${currentLeague?.name ?? 'liga local'}!");
+      _addSocialNews("¡${currentFighter.name} firma pelea contra ${scheduledFight!.opponent.name} en ${currentLeague?.name ?? 'Honor & Glory MMA'}!");
     }
   }
 
@@ -483,7 +955,7 @@ class Manager {
         currentFighter.gainFollowers(50000);
         _addSocialNews("¡${currentFighter.name} cumplió su palabra! Las redes explotan con su victoria. +50K seguidores.");
       } else {
-        currentFighter.morale = (currentFighter.morale - 25).clamp(0, 100);
+        currentFighter.morale   = (currentFighter.morale - 25).clamp(0, 100);
         currentFighter.charisma = (currentFighter.charisma - 5).clamp(1, 100);
         currentFighter.gainFollowers(-10000);
         _addSocialNews("El trash talk de ${currentFighter.name} vuelve como un boomerang. Pierde credibilidad y seguidores.");
@@ -495,34 +967,43 @@ class Manager {
         _addSocialNews("Victoria con clase de ${currentFighter.name}. Los patrocinadores se interesan. +15K seguidores.");
       } else {
         currentFighter.morale = (currentFighter.morale - 10).clamp(0, 100);
-        currentFighter.gainFollowers(5000); // Incluso en derrota digna, ganas fans
+        currentFighter.gainFollowers(5000);
         _addSocialNews("${currentFighter.name} pierde, pero lo hace con dignidad. Respeto ganado. +5K seguidores.");
       }
     }
-    currentFighter.trashTalkPending = false;
+    currentFighter.trashTalkPending  = false;
     currentFighter.wasRespectfulPending = false;
   }
 
   // ========================================================================
-  // --- CALLOUT: PEDIR PELEA TRAS VICTORIA ESPECTACULAR ---
+  // --- CALLOUT ---
   // ========================================================================
   String callOutFighter(Fighter target) {
     if (scheduledFight != null) return "Ya tienes una pelea firmada. No puedes hacer callout ahora.";
     if (currentLeague == null || fightsLeftOnContract <= 0) return "Necesitas contrato activo para hacer un callout.";
-    
-    // Solo si ganaste el último combate de forma espectacular (KO o Sub)
     if (currentFighter.history.isEmpty) return "Necesitas historial de peleas primero.";
     var lastFight = currentFighter.history.first;
     if (lastFight.result != "W") return "Solo puedes hacer callout después de una victoria.";
-    if (lastFight.method != "KO" && lastFight.method != "SUB") return "El callout solo funciona tras victorias espectaculares (KO o Sumisión).";
+    if (lastFight.method != "KO" && lastFight.method != "SUB") {
+      return "El callout solo funciona tras victorias espectaculares (KO o Sumisión).";
+    }
 
-    // El promotor acepta si el target tiene rango cercano al tuyo
+    // El target debe pertenecer al roster de la liga actual
+    List<Fighter> leagueRoster = _getFightersForLeague(currentLeague!);
+    bool targetInLeague = leagueRoster.any((f) => f.name == target.name);
+    if (!targetInLeague) {
+      return "Ese peleador no está en ${currentLeague!.name}. La promotora no puede hacer el matchmaking.";
+    }
+
     bool promotorAccepta = (target.rank - currentFighter.rank).abs() <= 5;
     if (promotorAccepta) {
       Random rng = Random();
       int weeksAhead = 6 + rng.nextInt(5);
       int tWeek = week; int tMonth = month; int tYear = year;
-      for (int i = 0; i < weeksAhead; i++) { tWeek++; if (tWeek > 4) { tWeek = 1; tMonth++; if (tMonth > 12) { tMonth = 1; tYear++; } } }
+      for (int i = 0; i < weeksAhead; i++) {
+        tWeek++;
+        if (tWeek > 4) { tWeek = 1; tMonth++; if (tMonth > 12) { tMonth = 1; tYear++; } }
+      }
       currentOffer = FightOffer(target, tWeek, tMonth, tYear, currentContractPurse);
       _addSocialNews("¡CALLOUT ACEPTADO! ${currentFighter.name} desafía a ${target.name}. ¡La promotora lo hace oficial!");
       return "¡La promotora acepta! Recibirás la oferta formal para pelear contra ${target.name}.";
@@ -542,7 +1023,9 @@ class Manager {
   String signWithLeague(League targetLeague) {
     if (fightsLeftOnContract > 0) return "Rechazado. Aún tienes contrato.";
     int myRep = currentFighter.reputation + currentAgent.reputationBonus;
-    if (myRep < targetLeague.minReputation) return "Rechazado. Necesitas ${targetLeague.minReputation} Atractivo Comercial.";
+    if (myRep < targetLeague.minReputation) {
+      return "Rechazado. Necesitas ${targetLeague.minReputation} Reputación.";
+    }
 
     currentLeague = targetLeague;
     scheduledFight = null; currentOffer = null; currentLeagueOffer = null; rejectedFights = 0;
@@ -554,6 +1037,7 @@ class Manager {
     
     contractSize = fightsLeftOnContract;
     currentContractPurse = targetLeague.basePurse;
+    _addSocialNews("¡CONTRATO FIRMADO con ${targetLeague.name} (${targetLeague.acronym})!");
     return "¡CONTRATO FIRMADO!";
   }
 
@@ -574,13 +1058,15 @@ class Manager {
     } else if (wins > 0) {
         int newPurse = (currentContractPurse * 0.85).toInt();
         currentLeagueOffer = LeagueOffer(currentLeague!, originalSize, newPurse, isRenewal: true);
-    } else currentLeagueOffer = null; 
+    } else {
+        currentLeagueOffer = null; 
+    }
     
     currentLeague = null; 
   }
 
   // ========================================================================
-  // --- ENTRENAMIENTOS Y CAMPAMENTOS CON FATIGA ---
+  // --- ENTRENAMIENTO Y CAMPAMENTOS ---
   // ========================================================================
   String conductTargetedTraining(String focus) {
     if (injuredWeeks > 0) return "Estás lesionado. Debes descansar obligatoriamente.";
@@ -589,11 +1075,8 @@ class Manager {
 
     Random rng = Random();
     
-    // Penalización por fatiga en las lesiones (reducida por fisioterapeuta)
     double fatigueInjuryMultiplier = 1.0 + (fatigue / 50.0); 
     int injuryRisk = rng.nextInt(100);
-    
-    // El fisioterapeuta reduce el riesgo efectivo
     double effectiveInjuryProneness = currentFighter.injuryProneness - currentStaff.injuryReduction;
     
     if (injuryRisk > (effectiveInjuryProneness + 45) / fatigueInjuryMultiplier) { 
@@ -613,11 +1096,12 @@ class Manager {
           advanceWeek();
           return "LESION LEVE pero la pelea vs $opponentName queda muy cerca. Combate CANCELADO POR LESION.";
        }
-       advanceWeek(); return "LESION LEVE: Un tiron te deja fuera 1 semana.";
+       advanceWeek(); return "LESION LEVE: Un tirón te deja fuera 1 semana.";
     }
 
-    // Ganancia afectada por disciplina y mermada por fatiga
-    int baseChance = (currentGym?.qualityMultiplier ?? 1) * 8; 
+    // Bonus del entrenador de striking
+    int strikingStaffBonus = (focus == 'striking') ? currentStaff.strikingBonus : 0;
+    int baseChance = (currentGym?.qualityMultiplier ?? 1) * 8 + strikingStaffBonus; 
     if (currentFighter.discipline > 85) baseChance += 5;
     baseChance = (baseChance * (1.0 - (fatigue / 150.0))).toInt(); 
 
@@ -625,17 +1109,17 @@ class Manager {
     if (rng.nextInt(100) < baseChance) {
       improved = true;
       switch(focus) {
-        case 'striking': currentFighter.striking = (currentFighter.striking + 1).clamp(1, 100); break;
-        case 'grappling': currentFighter.grappling = (currentFighter.grappling + 1).clamp(1, 100); break;
-        case 'submissions': currentFighter.submissions = (currentFighter.submissions + 1).clamp(1, 100); break;
-        case 'defense': currentFighter.takedownDefense = (currentFighter.takedownDefense + 1).clamp(1, 100); break;
-        case 'power': currentFighter.power = (currentFighter.power + 1).clamp(1, currentFighter.maxPower); break;
-        case 'cardio': currentFighter.cardio = (currentFighter.cardio + 1).clamp(1, currentFighter.maxCardio); break;
-        case 'chin': currentFighter.chin = (currentFighter.chin + 1).clamp(1, currentFighter.maxChin); break;
+        case 'striking':    currentFighter.striking        = (currentFighter.striking + 1).clamp(1, 100); break;
+        case 'grappling':   currentFighter.grappling       = (currentFighter.grappling + 1).clamp(1, 100); break;
+        case 'submissions': currentFighter.submissions     = (currentFighter.submissions + 1).clamp(1, 100); break;
+        case 'defense':     currentFighter.takedownDefense = (currentFighter.takedownDefense + 1).clamp(1, 100); break;
+        case 'power':       currentFighter.power           = (currentFighter.power + 1).clamp(1, currentFighter.maxPower); break;
+        case 'cardio':      currentFighter.cardio          = (currentFighter.cardio + 1).clamp(1, currentFighter.maxCardio); break;
+        case 'chin':        currentFighter.chin            = (currentFighter.chin + 1).clamp(1, currentFighter.maxChin); break;
       }
     }
 
-    fatigue = (fatigue + 15.0).clamp(0.0, 100.0); // Entrenar suma mucha fatiga
+    fatigue = (fatigue + 15.0).clamp(0.0, 100.0);
     advanceWeek();
     
     if (improved) return "¡Gran semana! Tu $focus ha mejorado +1. (Fatiga: ${fatigue.toInt()}%)";
@@ -676,6 +1160,8 @@ class Manager {
       }
       return "Campamento infernal. Lesionado $injuries semana(s). (Fatiga: ${fatigue.toInt()}%)";
     }
-    return statImproved ? "¡Campamento perfecto y con mejoras! (Fatiga: ${fatigue.toInt()}%)" : "Campamento completado. (Fatiga: ${fatigue.toInt()}%)";
+    return statImproved
+        ? "¡Campamento perfecto y con mejoras! (Fatiga: ${fatigue.toInt()}%)"
+        : "Campamento completado. (Fatiga: ${fatigue.toInt()}%)";
   }
 }
