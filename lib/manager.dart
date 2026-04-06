@@ -197,6 +197,9 @@ class Manager {
   int amateurFightsTotal = 3;       // Siempre 3 peleas de debut amateur
   List<FightRecord> amateurHistory = []; // Historial separado amateur
   bool _firstLeagueOfferSent = false; // Control para el primer contrato pro (AFL)
+   /// Getter/setter para el sistema de guardado.
+  bool get firstLeagueOfferSent => _firstLeagueOfferSent;
+  set firstLeagueOfferSent(bool v) => _firstLeagueOfferSent = v;
 
   // Salud y Ritmo
   int injuredWeeks = 0; 

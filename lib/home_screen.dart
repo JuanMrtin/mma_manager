@@ -8,6 +8,7 @@ import 'shop.dart';
 import 'main.dart';
 import 'fight_engine.dart';
 import 'fighter_database.dart';
+import 'save_game.dart';
 
 class HomeScreen extends StatefulWidget {
   final Manager manager;
@@ -57,6 +58,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
     // Inicializar sub-habilidades del peleador del jugador
     widget.manager.currentFighter.initSubSkills();
+  }
+
+  /// Guarda automáticamente el estado del juego.
+  Future<void> _autoSave() async {
+    await SaveGame.save(widget.manager);
   }
 
   void _onItemTapped(int index) {
@@ -482,6 +488,7 @@ class _HomeScreenState extends State<HomeScreen> {
             }
           }
         });
+        _autoSave();
       }
     });
   }
@@ -508,6 +515,7 @@ class _HomeScreenState extends State<HomeScreen> {
         behavior: SnackBarBehavior.floating,
       ));
     });
+    _autoSave();
   }
 
   void _executeCampWeek() {
@@ -536,6 +544,7 @@ class _HomeScreenState extends State<HomeScreen> {
         duration: const Duration(seconds: 4),
       ));
     });
+    _autoSave();
   }
 
   void _restFatigue() {
@@ -553,6 +562,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       );
     });
+    _autoSave();
   }
 
   void _restInjury() {
@@ -569,6 +579,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       );
     });
+    _autoSave();
   }
 
   void _buyItem(ShopItem item) {
