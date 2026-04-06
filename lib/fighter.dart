@@ -132,6 +132,172 @@ final List<GymStaff> availableStaff = [
   ),
 ];
 
+// ========================================================================
+// --- SISTEMA DE SUB-HABILIDADES (ESTILO UFC 5) ---
+// ========================================================================
+
+// Claves de sub-habilidades
+const String kJab             = 'jab';
+const String kCruzado         = 'cruzado';
+const String kGancho          = 'gancho';
+const String kPatadas         = 'patadas';
+const String kMovimiento      = 'movimiento';
+const String kDerribo         = 'derribo';
+const String kClinch          = 'clinch';
+const String kControlSuelo    = 'controlSuelo';
+const String kGuardWork       = 'guardWork';
+const String kEstrang         = 'estrangulaciones';
+const String kLlaves          = 'llaves';
+const String kDefSub          = 'defSub';
+const String kSprawl          = 'sprawl';
+const String kDefClinch       = 'defClinch';
+
+// Agrupación por categoría principal
+const Map<String, List<String>> kSubSkillsByCategory = {
+  'striking':    [kJab, kCruzado, kGancho, kPatadas, kMovimiento],
+  'grappling':   [kDerribo, kClinch, kControlSuelo, kGuardWork],
+  'submissions': [kEstrang, kLlaves, kDefSub],
+  'defense':     [kSprawl, kDefClinch],
+};
+
+// Nombres legibles en pantalla
+const Map<String, String> kSubSkillNames = {
+  kJab:          'Jab',
+  kCruzado:      'Cruzado',
+  kGancho:       'Ganchos',
+  kPatadas:      'Patadas',
+  kMovimiento:   'Movimiento',
+  kDerribo:      'Derribos',
+  kClinch:       'Clinch',
+  kControlSuelo: 'Control Suelo',
+  kGuardWork:    'Juego de Guardia',
+  kEstrang:      'Estrangulaciones',
+  kLlaves:       'Llaves',
+  kDefSub:       'Def. Sumision',
+  kSprawl:       'Sprawl',
+  kDefClinch:    'Def. Clinch',
+};
+
+// Icono de categoría
+const Map<String, String> kSubSkillCategoryLabel = {
+  'striking':    'STRIKING — Golpeo',
+  'grappling':   'GRAPPLING — Lucha',
+  'submissions': 'SUMISIONES — BJJ',
+  'defense':     'DEFENSA — Derribo',
+};
+
+// Nivel visual según valor (para mostrar tier como UFC 5)
+String subSkillTierLabel(int v) {
+  if (v >= 96) return 'ELITE';
+  if (v >= 86) return 'WORLD CLASS';
+  if (v >= 76) return 'NATIONAL';
+  if (v >= 66) return 'REGIONAL';
+  if (v >= 51) return 'AMATEUR';
+  return 'NOVATO';
+}
+
+// Precio de mejora con dinero (solo hasta 80)
+int subSkillBuyCost(int currentValue) {
+  if (currentValue >= 80) return -1; // -1 = no disponible
+  return 800 + (currentValue - 50).clamp(0, 30) * 250;
+}
+
+// ========================================================================
+// --- SPARRING PARTNERS (para el Training Camp) ---
+// ========================================================================
+class SparringPartner {
+  final String name;
+  final String specialty;
+  final String description;
+  final int cost;
+  final int qualityLevel; // 1-5
+  final List<String> boostedSubSkills;
+
+  const SparringPartner({
+    required this.name,
+    required this.specialty,
+    required this.description,
+    required this.cost,
+    required this.qualityLevel,
+    required this.boostedSubSkills,
+  });
+}
+
+final List<SparringPartner> availableSparringPartners = [
+  SparringPartner(
+    name: 'Compañero del Gym',
+    specialty: 'Generalista',
+    description: 'Un compañero habitual. Ayuda con lo basico, nivel limitado.',
+    cost: 0,
+    qualityLevel: 1,
+    boostedSubSkills: [kJab, kDerribo, kMovimiento],
+  ),
+  SparringPartner(
+    name: 'Boxeador Regional',
+    specialty: 'Striking',
+    description: 'Ex campeon regional de kickboxing. Mejora notablemente el golpeo de pie.',
+    cost: 1500,
+    qualityLevel: 2,
+    boostedSubSkills: [kJab, kCruzado, kGancho, kMovimiento],
+  ),
+  SparringPartner(
+    name: 'Luchador Nacional',
+    specialty: 'Grappling',
+    description: 'Medallista nacional de lucha libre. Los derribos y el clinch mejorarannotablemente.',
+    cost: 2200,
+    qualityLevel: 2,
+    boostedSubSkills: [kDerribo, kClinch, kControlSuelo, kSprawl],
+  ),
+  SparringPartner(
+    name: 'Faja Negra Coral de BJJ',
+    specialty: 'Sumisiones',
+    description: 'Leyenda viva del Jiu-Jitsu. Un seminario privado con el vale meses de entrenamiento.',
+    cost: 3500,
+    qualityLevel: 3,
+    boostedSubSkills: [kEstrang, kLlaves, kGuardWork, kDefSub],
+  ),
+  SparringPartner(
+    name: 'Kickboxer Profesional',
+    specialty: 'Striking Elite',
+    description: 'Campeon europeo de kickboxing activo. Su nivel de golpeo esta muy por encima del tuyo.',
+    cost: 5000,
+    qualityLevel: 3,
+    boostedSubSkills: [kPatadas, kJab, kCruzado, kGancho, kMovimiento],
+  ),
+  SparringPartner(
+    name: 'Veterano de MMA',
+    specialty: 'MMA Completo',
+    description: 'Peleador con 15 años de carrera en MMA profesional. Mejora todo un poco.',
+    cost: 6500,
+    qualityLevel: 3,
+    boostedSubSkills: [kJab, kDerribo, kClinch, kControlSuelo, kSprawl],
+  ),
+  SparringPartner(
+    name: 'Ex Campeon Nacional',
+    specialty: 'Grappling Elite',
+    description: 'Ex campeon nacional retirado. Su conocimiento del suelo es enciclopedico.',
+    cost: 9000,
+    qualityLevel: 4,
+    boostedSubSkills: [kDerribo, kControlSuelo, kEstrang, kLlaves, kGuardWork],
+  ),
+  SparringPartner(
+    name: 'Leyenda UFA Retirada',
+    specialty: 'Striking Legendario',
+    description: 'Ex campeon de la UFA retirado. Entrenar con el es una experiencia que cambia carreras.',
+    cost: 15000,
+    qualityLevel: 5,
+    boostedSubSkills: [kJab, kCruzado, kGancho, kPatadas, kMovimiento, kDefSub],
+  ),
+  SparringPartner(
+    name: 'Campeon Mundial Activo',
+    specialty: 'Elite Absoluta',
+    description: 'Top 5 mundial. Viene una semana a tu gym. La mejor inversion posible para tu carrera.',
+    cost: 25000,
+    qualityLevel: 5,
+    boostedSubSkills: [kJab, kCruzado, kDerribo, kControlSuelo, kEstrang, kSprawl],
+  ),
+];
+
 class Fighter {
   String name;           
   String nickname;       
@@ -145,7 +311,8 @@ class Fighter {
   int subs;
   int winStreak;
 
-  int rank; 
+  int rank;
+  String leagueTag = ''; // Identifica a qué liga pertenece este peleador
   List<FightRecord> history = [];
 
   // --- NUEVO: MORAL Y LÍMITES DE DAÑO ACUMULADO ---
@@ -171,6 +338,57 @@ class Fighter {
   double currentBodyHealth = 100.0;
   double currentLegHealth = 100.0;
   double currentStamina = 100.0;
+
+  // --- SUB-HABILIDADES (sistema UFC 5) ---
+  Map<String, int> subSkills = {};
+
+  // Inicializa sub-habilidades a partir de los stats principales.
+  // Factores elegidos para que la media resulte exactamente igual al stat principal.
+  void initSubSkills() {
+    if (subSkills.isNotEmpty) return;
+    int s = striking;
+    subSkills[kJab]          = (s * 1.05).round().clamp(1, 100);
+    subSkills[kCruzado]      = (s * 1.02).round().clamp(1, 100);
+    subSkills[kGancho]       = (s * 1.00).round().clamp(1, 100);
+    subSkills[kPatadas]      = (s * 0.97).round().clamp(1, 100);
+    subSkills[kMovimiento]   = (s * 0.96).round().clamp(1, 100);
+
+    int g = grappling;
+    subSkills[kDerribo]      = (g * 1.03).round().clamp(1, 100);
+    subSkills[kClinch]       = (g * 1.02).round().clamp(1, 100);
+    subSkills[kControlSuelo] = (g * 0.99).round().clamp(1, 100);
+    subSkills[kGuardWork]    = (g * 0.96).round().clamp(1, 100);
+
+    int su = submissions;
+    subSkills[kEstrang]      = (su * 1.03).round().clamp(1, 100);
+    subSkills[kLlaves]       = (su * 1.01).round().clamp(1, 100);
+    subSkills[kDefSub]       = (su * 0.96).round().clamp(1, 100);
+
+    int td = takedownDefense;
+    subSkills[kSprawl]       = (td * 1.02).round().clamp(1, 100);
+    subSkills[kDefClinch]    = (td * 0.98).round().clamp(1, 100);
+  }
+
+  // Recalcula los stats principales a partir de las sub-habilidades.
+  void syncStatsFromSubSkills() {
+    if (subSkills.isEmpty) return;
+    striking = ((subSkills[kJab]! + subSkills[kCruzado]! + subSkills[kGancho]! +
+                 subSkills[kPatadas]! + subSkills[kMovimiento]!) / 5).round().clamp(1, 100);
+    grappling = ((subSkills[kDerribo]! + subSkills[kClinch]! +
+                  subSkills[kControlSuelo]! + subSkills[kGuardWork]!) / 4).round().clamp(1, 100);
+    submissions = ((subSkills[kEstrang]! + subSkills[kLlaves]! +
+                    subSkills[kDefSub]!) / 3).round().clamp(1, 100);
+    takedownDefense = ((subSkills[kSprawl]! + subSkills[kDefClinch]!) / 2).round().clamp(1, 100);
+  }
+
+  // Devuelve el nivel promedio de una categoría de sub-habilidades
+  int subSkillCategoryAvg(String category) {
+    List<String>? keys = kSubSkillsByCategory[category];
+    if (keys == null || subSkills.isEmpty) return 0;
+    int sum = 0;
+    for (String k in keys) { sum += subSkills[k] ?? 0; }
+    return (sum / keys.length).round();
+  }
 
   // --- ÁRBOL DE HABILIDADES PASIVAS (PERKS) ---
   Set<Perk> unlockedPerks = {};

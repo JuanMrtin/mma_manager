@@ -410,64 +410,46 @@ class FightEngine {
     }
   }
 
-  String _executeStriking(
+String _executeStriking(
     Fighter attacker, Fighter defender,
     Tactic attTactic, Tactic defTactic,
     double attackerStrikeModifier, int defenderChin,
   ) {
-    double pwrMod = attTactic == Tactic.seekKnockout ? 1.4
-        : (attTactic == Tactic.keepDistance ? 0.7 : 1.0);
+    double pwrMod = attTactic == Tactic.seekKnockout ? 1.4 : (attTactic == Tactic.keepDistance ? 0.7 : 1.0);
     double defMod = defTactic == Tactic.keepDistance ? 1.3 : 1.0;
 
-    // ── REALISMO EN EL COMBATE ──────────────────────────────────────────
-    // La formula usa MENOS ruido aleatorio y MÁS peso en las stats.
-    // Ruido: ±20 en lugar de ±40. Esto significa que si un luchador tiene
-    // 30 puntos más de striking, CASI SIEMPRE gana el intercambio, pero
-    // no siempre — habrá ocasiones en que el peor conecta.
-    // Si tienen stats similares, cualquiera puede ganar (~50/50).
-    double strAtk = attacker.striking * attackerStrikeModifier
-        * (attacker.currentStamina / 100) + rng.nextInt(22);
-    double strDef = defender.striking * (defender.currentStamina / 100) * defMod
-        + rng.nextInt(22);
+    double strAtk = attacker.striking * attackerStrikeModifier * (attacker.currentStamina / 100) + rng.nextInt(22);
+    double strDef = defender.striking * (defender.currentStamina / 100) * defMod + rng.nextInt(22);
 
     attacker.currentStamina -= (attTactic == Tactic.seekKnockout ? 5.0 : 2.5);
 
     if (strAtk > strDef) {
-      // ── GOLPE CONECTADO ──
-      // Número de golpes: con tácticas agresivas puede ser más,
-      // pero no siempre la misma cantidad. Varía entre 1 y 4.
       int numStrikes = 1 + rng.nextInt(attTactic == Tactic.seekKnockout ? 4 : 3);
       if (aHasInitiative) {
         strikesA += numStrikes;
         sigStrikesA += (numStrikes > 1 ? 2 : 1);
+        // NUEVO: El defensor logra meter algún golpe de respuesta en el intercambio
+        if (rng.nextBool()) strikesB += 1;
       } else {
         strikesB += numStrikes;
         sigStrikesB += (numStrikes > 1 ? 2 : 1);
+        // NUEVO: El defensor logra meter algún golpe de respuesta en el intercambio
+        if (rng.nextBool()) strikesA += 1;
       }
 
       int target = rng.nextInt(100);
 
-      // ── DAÑO: escalado con varianza alta pero no fijo ──
-      // La fórmula base es (power/chin) * multiplicador.
-      // Con multiplicador de 3-9 (aleatorio), el daño varía bastante,
-      // evitando siempre el mismo resultado.
-      double baseDmgMultiplier = 3.0 + rng.nextDouble() * 7.0; // 3.0 a 10.0
-      double damage = ((attacker.power * pwrMod) / defenderChin.toDouble())
-          * baseDmgMultiplier * numStrikes.toDouble();
+      double baseDmgMultiplier = 3.0 + rng.nextDouble() * 7.0; 
+      double damage = ((attacker.power * pwrMod) / defenderChin.toDouble()) * baseDmgMultiplier * numStrikes.toDouble();
 
-      // Limitar daño máximo por golpe para evitar KOs en 1 golpe con stats medias
       double maxSingleStrikeDamage = (attacker.power * pwrMod / 60.0) * 25.0;
       damage = damage.clamp(0, maxSingleStrikeDamage);
 
-      // PERK: Manos de Piedra
-      if (attacker.hasPerk(Perk.manosDePiedra) && damage > 20) {
-        damage += 5;
-      }
+      if (attacker.hasPerk(Perk.manosDePiedra) && damage > 20) damage += 5;
 
       if (aHasInitiative) roundDamageA += damage; else roundDamageB += damage;
 
       if (target < 55) {
-        // CABEZA
         defender.currentHeadHealth -= damage;
 
         if (damage > 12 && rng.nextInt(100) < 25) {
@@ -487,35 +469,27 @@ class FightEngine {
 
           if (assignedReferee?.style == RefereeStyle.permisivo && rng.nextInt(100) < 50) {
             return "GOLPAZO! ${attacker.name} manda a ${defender.name} al suelo. "
-                "El arbitro ${assignedReferee!.name} no lo detiene, permite que se recupere.";
+                "El arbitro no lo detiene, permite que se recupere.";
           }
 
           if (assignedReferee?.style == RefereeStyle.justiciero) {
             fightWinner = attacker;
             return "TKO! ${attacker.name} conecta un golpe demoledor. "
-                "El arbitro ${assignedReferee!.name} detiene la pelea de inmediato. TKO!";
+                "El arbitro detiene la pelea de inmediato. TKO!";
           }
 
-          // ── REALISMO: El KD no siempre termina la pelea ──
-          // Después de un KD, hay posibilidad de que el peleador se recupere
-          // y la pelea continúe — no siempre es TKO.
           if (defender.currentHeadHealth > 20 && rng.nextInt(100) < 55) {
-            // Se recupera y sigue
-            return "GOLPAZO! ${attacker.name} conecta un ${rng.nextBool() ? 'gancho' : 'cruzado'} "
-                "que manda a ${defender.name} al suelo. Se levanta a la cuenta de 8, la pelea continua.";
+            return "GOLPAZO! ${attacker.name} conecta y manda a ${defender.name} al suelo. Se levanta, la pelea continua.";
           }
 
-          // TKO
           fightWinner = attacker;
           return "TKO! ${attacker.name} no para de lanzar combinaciones. "
               "${defender.name} cae sin defensa. El arbitro para. TKO!";
         }
 
-        // ── Golpe limpio que no tumba: narrativa variada ──
         return _getHeadStrikeSentence(attacker.name, defender.name, numStrikes);
 
       } else if (target < 80) {
-        // CUERPO
         defender.currentBodyHealth -= damage;
         defender.currentStamina -= (damage * 0.9);
 
@@ -527,7 +501,6 @@ class FightEngine {
         return _getBodyStrikeSentence(attacker.name, defender.name, numStrikes);
 
       } else {
-        // PIERNAS
         defender.currentLegHealth -= damage;
         defender.takedownDefense = (defender.takedownDefense - 2).clamp(1, 100);
 
@@ -540,23 +513,25 @@ class FightEngine {
       }
 
     } else {
-      // ── FALLA EL ATAQUE ──
       defender.currentStamina -= 1.0;
 
-      // Contragolpe: solo si la defensa fue claramente superior (+20)
+      // NUEVO: El defensor puntúa con golpes rápidos al mantener a raya al atacante
+      int incidentalHits = 1 + rng.nextInt(2);
+      if (aHasInitiative) {
+        strikesB += incidentalHits;
+        if (rng.nextBool()) strikesA += 1; // El atacante también roza algún golpe
+      } else {
+        strikesA += incidentalHits;
+        if (rng.nextBool()) strikesB += 1; // El atacante también roza algún golpe
+      }
+
       double ventaja = strDef - strAtk;
       if (ventaja > 20) {
-        // El mejor defensor tiene más probabilidad de contragolpear bien
         double counterChance = (ventaja / 40.0).clamp(0.3, 0.75);
         if (rng.nextDouble() < counterChance) {
-          // Daño del contragolpe también con varianza
-          double counterDmg = (defender.power.toDouble() / attacker.chin.toDouble())
-              * (2.0 + rng.nextDouble() * 5.0);
+          double counterDmg = (defender.power.toDouble() / attacker.chin.toDouble()) * (2.0 + rng.nextDouble() * 5.0);
 
-          // PERK: Reflejos de Vibora
-          if (defender.hasPerk(Perk.reflexosDeVibora)) {
-            counterDmg *= 1.25;
-          }
+          if (defender.hasPerk(Perk.reflexosDeVibora)) counterDmg *= 1.25;
 
           attacker.currentHeadHealth -= counterDmg;
           if (!aHasInitiative) {
@@ -577,16 +552,15 @@ class FightEngine {
         }
       }
 
-      // Sin contragolpe efectivo — el defensor esquiva o bloquea
       List<String> missEvents = [
-        "${attacker.name} lanza una combinacion, pero ${defender.name} mantiene la guardia alta y bloquea el daño.",
-        "${attacker.name} falla con el jab. ${defender.name} sale de angulo y resetea.",
+        "${attacker.name} lanza una combinacion, pero ${defender.name} mantiene la guardia alta, conectando patadas bajas de respuesta.",
+        "${attacker.name} falla con el jab. ${defender.name} sale de angulo y puntea con la izquierda.",
         "${attacker.name} busca el gancho pero el timing es malo. ${defender.name} se escapa del radio.",
-        "Ambos peleadores se mueven midiendo distancias. Amago sin contacto real.",
-        "${defender.name} hace un buen trabajo con el footwork, frustando los intentos de ${attacker.name}.",
+        "Ambos peleadores se mueven midiendo distancias. Amago y pokes rapidos.",
+        "${defender.name} hace un buen trabajo con el footwork, frustando los intentos de ${attacker.name} y conectando jabs defensivos.",
       ];
       if (attTactic == Tactic.keepDistance) {
-        return "Ambos peleadores rebotan midiendo la distancia. Amago pero poco contacto.";
+        return "Ambos peleadores rebotan midiendo la distancia. El defensor puntea para mantener el rango.";
       }
       return missEvents[rng.nextInt(missEvents.length)];
     }
@@ -737,8 +711,13 @@ class FightEngine {
       dominated.currentHeadHealth -= clinchDmg;
       dominated.currentBodyHealth -= (clinchDmg / 2);
 
-      if (aDominates) { strikesA += 3; sigStrikesA++; roundDamageA += clinchDmg; }
-      else            { strikesB += 3; sigStrikesB++; roundDamageB += clinchDmg; }
+      if (aDominates) { 
+        strikesA += 3; sigStrikesA++; roundDamageA += clinchDmg; 
+        strikesB += 1 + rng.nextInt(2); // NUEVO: El dominado conecta golpes cortos defensivos
+      } else { 
+        strikesB += 3; sigStrikesB++; roundDamageB += clinchDmg; 
+        strikesA += 1 + rng.nextInt(2); // NUEVO: El dominado conecta golpes cortos defensivos
+      }
 
       if (dominated.currentHeadHealth <= 0) {
         dominated.currentHeadHealth = 0;
@@ -749,7 +728,7 @@ class FightEngine {
 
       return rng.nextBool()
           ? "${dominator.name} agarra la nuca de ${dominated.name} y conecta "
-              "rodillazos al estomago en clinch."
+            "rodillazos al estomago en clinch."
           : "${dominator.name} suelta Dirty Boxing con uppercuts cortos al cuerpo.";
     } else {
       currentState = FightState.groundSideControl;
@@ -889,12 +868,19 @@ class FightEngine {
   // ================================================================
   // GROUND AND POUND
   // ================================================================
-  String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
+String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     double gnpPwr = (currentState == FightState.groundMount ||
         currentState == FightState.groundBack) ? 1.5 : 1.0;
 
-    if (aHasInitiative) { strikesA += 5; sigStrikesA += 3; }
-    else                { strikesB += 5; sigStrikesB += 3; }
+    if (aHasInitiative) { 
+      strikesA += 5; sigStrikesA += 3; 
+      // NUEVO: El que está debajo conecta golpes cortos para defenderse
+      if (currentState == FightState.groundGuard) strikesB += 1 + rng.nextInt(2);
+    } else { 
+      strikesB += 5; sigStrikesB += 3; 
+      // NUEVO: El que está debajo conecta golpes cortos para defenderse
+      if (currentState == FightState.groundGuard) strikesA += 1 + rng.nextInt(2);
+    }
 
     // Daño con varianza también en G&P
     double damage = ((top.power * gnpPwr) / botChin.toDouble())
