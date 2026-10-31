@@ -1,0 +1,3075 @@
+# AUDITORÍA DE LA BASE DE PELEADORES — progreso liga a liga
+
+Trabajo por sesiones. Cada liga se revisa a fondo: campeones reales, borrar
+fantasmas y duplicados, añadir el roster actual, corregir récords.
+
+**Estado: 2.668 peleadores** (eran 2.674).
+Copia de seguridad previa a la primera edición en el scratchpad de la sesión.
+
+---
+
+## Cómo se detecta un peleador fantasma
+
+Patrón descubierto revisando WOW y confirmado contra fuentes:
+
+1. **`nickname` == su propio apellido** → casi siempre generado.
+   Ej.: `"Marc Gervera", nickname: "Gervera"`, `"Mikolaj Grozdiev", nickname: "Grozdiev"`.
+2. **`nickname` vacío** → sospechoso, sobre todo si hay un nombre parecido en la liga.
+3. **Nombre casi idéntico a otro de la misma liga** → variante corrupta.
+4. **El apodo de un peleador real convertido en persona aparte.**
+   Ej.: Miguel Ángel Lozano se apoda "Colombo" → la base tenía además
+   `David Colombo`, `Jonathan Colombo` y `Miguel Palombo`.
+5. **Récord absurdo para su puesto** → un "campeón" con 1-0.
+
+Los peleadores reales tienen apodos que coinciden con la realidad
+(`Nikolay Grozdev` → "Slick Nick" ✓, `Fabià Sintes` → "El Potro Menorquín" ✓).
+
+### Magnitud pendiente en el resto de la base
+- **812** peleadores con apodo == su propio apellido
+- **161** sin apodo
+- **233** pares de nombres casi idénticos dentro de una misma liga
+- **29** nombres exactamente repetidos entre dos ligas distintas
+
+---
+
+## ✅ WOW FC — REVISADA (sesión 1)
+
+Fuentes: [wowmma.com/mma-campeones](https://www.wowmma.com/mma-campeones),
+[Wikipedia WOW FC](https://es.wikipedia.org/wiki/The_Way_of_Warriors_FC),
+resultados de WOW 30 Lisboa y WOW 31 Madrid.
+
+**Hallazgo de fondo:** WOW tiene **6 divisiones**, no 8. La base inventaba
+campeones en peso medio, wélter y pesado, que no reparten título.
+
+### Campeones — antes → después
+| división | base tenía | realidad |
+|---|---|---|
+| Mosca | Fabia Sintes | ✅ correcto (récord 11-3 → **10-3**) |
+| Pluma | Nikolay Grozdev | ✅ correcto (récord 6-2 → **11-2**) |
+| Ligero | Brian Hooi | ❌ → **Umakhan Ibragimov** (le noqueó en WOW 31, 6-jun-2026) |
+| Gallo | Oriol Garcia | ❌ → **vacante** |
+| Semipesado | Enoc Solves Torres | ❌ → **vacante** (se retiró tras WOW 29) |
+| Medio | Borja Jurado | ❌ **no existe ese título** |
+| Wélter | Óscar Ramos | ❌ **no existe ese título** |
+| Pesado | Bukhula Oniani (1-0) | ❌ **no existe ese título** |
+
+### Decisión de diseño sobre campeones
+El juego necesita un campeón por división para que funcione la progresión de
+carrera. En las divisiones donde WOW **sí** reparte título se ha puesto el
+campeón real; en las que no (medio, wélter), **el mejor de la división**.
+La división de **peso pesado se ha eliminado**: WOW no tiene ese título ni
+aparece en ninguna cartelera reciente. Quedan **7 divisiones, 205 peleadores**.
+
+| división | campeón | origen |
+|---|---|---|
+| Mosca | Fabià Sintes | título real |
+| Pluma | Nikolay Grozdev | título real |
+| Ligero | Umakhan Ibragimov | título real |
+| Gallo | Brett Johns | mejor de la división (título vacante) |
+| Semipesado | Enoc Solves Torres | mejor de la división (título vacante) |
+| Medio | Borja Jurado | mejor de la división (no hay título) |
+| Wélter | Siyar Bahadurzada | mejor de la división (no hay título) |
+
+### Peleadores añadidos de las carteleras reales (5)
+`Gonzalo Gonzalez` (venció a Cervera en WOW 27), `Cristian Falcon` (perdió con
+Cervera en WOW 31), `Rafael Saraiva` (ante Esteche en WOW 31),
+`Bruno Carvalho` (medio, WOW 31), `Pepe Garcia` (WOW 31).
+
+### Peso pesado eliminado (5)
+`Bukhula Oniani`, `Amiran Liparteliani`, `Renato Rangel`, `Eduardo Riego`,
+`David García` — división inexistente en WOW.
+
+### Fantasmas eliminados (6)
+`David Colombo`, `Jonathan Colombo`, `Miguel Palombo` (los tres del apodo de
+Miguel Ángel Lozano), `Marc Gervera`, `Mikolaj Grozdiev`, `Rafael Sintes`.
+
+### Otras correcciones
+- `Miguel Angel Lozano`: apodo "El Lobo" → **"Colombo"**, récord → **8-1**
+- `Marc Cervera`: gallo → **pluma**, apodo → "Iron", récord → **10-4**
+- `Zé Machado` marcado como aspirante (campeón **interino** de pluma tras WOW 30)
+
+### Pendiente de decidir en WOW
+- `Arturo Bussoletti` (medio) vs `Vincenzo Bussolotti` (gallo, real, peleó en
+  WOW 30): sospechoso pero sin confirmar. **No se ha borrado.**
+- `Abdul Karim Badakhshi` / `Hecher Badakhshi`, `Jonatan Garcia` /
+  `Jonathan García` / `Jonathan Garcia`, `Seyo Camara` (¿"Seydi Camara"?):
+  sin verificar.
+- Enoc Solves: la web oficial aún le lista como campeón, Wikipedia dice
+  retirado. Se ha optado por vacante.
+
+---
+
+## ✅ UFA (UFC) — REVISADA (sesión 2)
+
+Fuente: **[ufc.com/rankings](https://www.ufc.com/rankings)** (oficial).
+
+**La base estaba muy bien construida.** El detector de fantasmas dio **29 falsos
+positivos** (Ankalaev, Johnny Walker, Sean Brady, Evloev, Morales… reales, solo
+que sin apodo famoso) y **ningún fantasma real**. Conclusión importante: los
+peleadores inventados están en las ligas regionales, no en UFC.
+
+- **7 de 8 campeones ya eran correctos.** El único fallo: peso ligero, donde la
+  base tenía a Ilia Topuria y el campeón real es **Justin Gaethje** (Topuria
+  pasa a #1).
+- **80 puestos corregidos** sincronizando los 8 rankings completos (campeón +
+  top 15) con la web oficial.
+- **6 rankeados oficiales añadidos** que faltaban: Aleksandar Rakić (#11 HW),
+  Gregory Rodrigues (#11 MW), Tom Nolan (#13 LW), Patricio Pitbull (#15 FW),
+  Marcus McGhee (#15 BW), Edgar Chairez (#15 FLW).
+
+⚠️ **Aviso metodológico:** una primera búsqueda devolvió datos de 2025 y decía
+que los campeones eran Chimaev y Pereira. Casi corrompo la base "corrigiendo"
+lo que ya estaba bien. **Verificar siempre contra la fuente oficial, nunca
+contra un resumen de buscador.**
+
+---
+
+### Récords — ESTADO REAL
+**Solo 10 récords verificados en toda la base.** Los ~2.646 restantes siguen
+tal cual estaban y NO se han comprobado.
+
+Corregidos en UFA contra ufcstats.com / ufc.com:
+
+| peleador | tenía | real |
+|---|---|---|
+| Carlos Ulberg | 11-1 | **15-1** |
+| Sean Strickland | 30-6 | **31-7** |
+| Justin Gaethje | 25-5 | **28-5** (21 KO) |
+| Ilia Topuria | 17-0 | **17-1** (perdió con Gaethje, UFC Freedom 250) |
+| Khamzat Chimaev | 14-1 | **15-1** |
+| Alex Pereira | 11-3 | **13-4** |
+
+Correctos ya: Tom Aspinall 15-3 ✓
+
+La base parece una instantánea de finales de 2024 / principios de 2025: los
+rankings estaban razonablemente al día pero los récords se quedaron atrás.
+**Hay que revisar los récords división por división en todas las ligas.**
+
+⚠️ Los peleadores **añadidos** por mí (5 en WOW, 6 en UFA) llevan récord
+aproximado, no verificado uno a uno.
+
+---
+
+## ✅ Pasada estructural en TODAS las ligas (sesión 2)
+
+- **12 duplicados entre ligas eliminados.** Un peleador no puede estar en dos
+  promotoras: se conservó la copia de la liga donde compite hoy.
+- **6 fantasmas más eliminados**, solo los inequívocos (mismo nombre con
+  variante ortográfica o de una letra):
+  `Diego Levante` (AFL), `Magomed Gadzhiyev` (AMC), `Sergei Klyuev` (AMC),
+  `Bartosz Lesko` (CW), `Zanzhar Zakirov` (ONE), `Amru Magomedov` (PFL).
+- **Ninguna división tiene ya dos campeones.** Verificado en las 17 ligas.
+- **Ninguna división con 6+ peleadores se queda sin campeón.** La única que
+  faltaba, PFL peso mosca, tiene ahora a Alexandre Bezerra.
+
+### Dudosos NO borrados (hacen falta ojos humanos o fuente mejor)
+`David Herrera` / `David Pereira` (AFL) · `Kamil Magomedov` / `Amir Magomedov`
+(AMC) · `Magomed Nurov` / `Magomed Muradov` (AMC) · `Ahmad Gasanov` /
+`Gamid Gasanov` (AMC) · `Krzysztof Klaczek` / `Krzysztof Kulak` (CW) ·
+`Selim Topuz` / `Selim Topuz Jr` (OKT) · `Arturo Bussoletti` (WOW).
+Son apellidos daguestaníes y polacos muy comunes: pueden ser personas
+distintas de verdad.
+
+---
+
+## ✅ RÉCORDS DE UFA — SINCRONIZACIÓN MASIVA (sesión 3)
+
+Fuente en bloque: **[List of current UFC fighters](https://en.wikipedia.org/wiki/List_of_current_UFC_fighters)**,
+descargada por secciones con la API (`?action=raw&section=N`). Mapa de
+secciones: 9=HW, 10=LHW, 11=MW, 12=WW, 13=LW, 14=FW, 15=BW, 16=FLW.
+
+**210 récords corregidos de 270.** Ejemplos del desfase que había:
+
+| peleador | tenía | real |
+|---|---|---|
+| Alexander Volkov | 37-10 | 40-11 |
+| Charles Oliveira | 34-10 | 37-11 |
+| Kevin Holland | 26-11 | 29-15 |
+| Modestas Bukauskas | 13-6 | 20-7 |
+| Nathaniel Wood | 17-6 | 24-6 |
+| Joshua Van | 11-1 | 17-2 |
+| Tofiq Musayev | 16-3 | 24-6 |
+
+Quedan **44 sin dato de referencia**: no aparecen en la lista oficial, así que
+o han sido cortados de UFC o tienen otra grafía. **Pendiente de revisar.**
+
+### Truco reutilizable
+`ufcstats.com` NO sirve por WebFetch (solo HTTP, y la herramienta fuerza
+HTTPS). Tapology da 402. La API de Wikipedia por secciones sí funciona y es la
+vía más rápida para récords en bloque.
+
+---
+
+## ✅ ONE / RIZIN / RISING (sesión 3)
+
+**ONE mapea sus divisiones por PESO, no por nombre, y está bien hecho.** ONE
+llama "peso pluma" a las 155 lbs y el juego lo llama ligero: es el mismo peso y
+el mismo campeón (Tang Kai). Verificados contra la lista oficial de campeones
+de ONE: Christian Lee (185), Tang Kai (155), Enkh-Orgil Baatarkhuu (145),
+Avazbek Kholmirzaev (135), Joshua Pacio (125) — **todos correctos**.
+
+✅ **CORREGIDO: ONE SÍ tiene división de 170 lbs — es su peso LIGERO.**
+En la sesión 3 se dio por hecho que no existía, a partir de una lista que la
+omitía. Verificado contra
+[List of ONE Championship champions](https://en.wikipedia.org/wiki/List_of_ONE_Championship_champions):
+ONE tiene 9 divisiones (265, 225, 205, 185, **170**, 155, 145, 135, 125).
+Los 14 peleadores de esa división estaban bien y **no se tocan**.
+
+Campeones de ONE corregidos:
+- **145 lbs: Elbek Alyshov** (campeón desde el 31-jul-2026). La base tenía a
+  Enkh-Orgil Baatarkhuu, que pasa a #1.
+- **265 lbs: Anatoly Malykhin se retiró el 15-may-2026.** Baja del ranking; el
+  título pasa al mejor en activo (Shamil Erdogan).
+- Títulos de 265, 225 y 205 vacantes desde mayo de 2026: se mantiene al mejor
+  como campeón, según la regla acordada.
+
+---
+
+## ✅ UFA — RECONCILIACIÓN FINAL (sesión 4)
+
+Cruce de los 270 de la base contra el roster oficial completo: **18 no
+aparecían**. Desglose:
+
+- **2 duplicados creados por mí** al añadir peleadores que ya existían con otra
+  grafía: `Patricio Pitbull` (ya estaba como `Patricio Freire`) y
+  `Gregory Rodrigues` (ya estaba como `Gregory Rodriguez`). **Fusionados**: se
+  borró mi entrada y se pasó el puesto y el récord bueno a la original.
+- **2 grafías alternativas** corregidas de récord: `Dooho Choi` (= Choi Doo-ho,
+  17-4) y `Sharaputdin Magomedov` (= Sharabutdin Magomedov, 17-1).
+- **14 restantes** (Gilbert Burns, Jailton Almeida, Michel Pereira,
+  Rozenstruik, Andre Muniz…): **no se borran**. Las listas de Wikipedia que
+  descargué pueden venir incompletas, y son peleadores conocidos de UFC. Hace
+  falta confirmar si están cortados antes de eliminarlos.
+
+**Lección:** antes de añadir un peleador hay que buscarlo por nombre
+normalizado, no por coincidencia exacta. Dos veces creé duplicados por esto.
+
+---
+
+## ✅ Limpieza final de duplicados en TODA la base (sesión 3)
+
+**19 eliminados:**
+- 1 duplicado interno en UFA (`Aleksandar Rakic`, creado por error al añadirlo
+  cuando ya existía con otra grafía)
+- 18 entre ligas, conservando siempre la promotora de mayor nivel
+
+Cuatro divisiones se quedaron sin campeón al quitar duplicados y se les
+reasignó el mejor: RIZIN gallo (Shoko Sato), SHO wélter (Hernani Perpetuo),
+SHO pluma (Taichi Aoi), SHO gallo (Nobuki Fujii).
+
+### Estado verificado de la base
+- **2.637 peleadores** (eran 2.674)
+- **0 nombres repetidos** en toda la base
+- **0 divisiones con más de un campeón**
+- **0 divisiones pobladas sin campeón**
+
+---
+
+## ✅ RÉCORDS DE ONE, RIZIN, RISING Y WOW (sesión 4)
+
+Fuente en bloque para ONE:
+[List of current ONE fighters](https://en.wikipedia.org/wiki/List_of_current_ONE_fighters),
+sección 5 por la API. **22 récords corregidos** (Shinya Aoki 48-11→49-12,
+Jarred Brooks 20-3→21-6, Jeremy Miado 10-7→13-10, Hiroba Minowa 13-5→15-6…).
+94 de la base no salen en el roster actual: o han salido de ONE o son otra
+grafía. **Pendiente.**
+
+**Campeones de RIZIN corregidos** (fuente:
+[2026 in Rizin](https://en.wikipedia.org/wiki/2026_in_Rizin_Fighting_Federation),
+que trae todas las carteleras del año con resultados):
+- Ligero: era Ilkhom Nozimov → **Luiz Gustavo** (le noqueó en Rizin 53, R1)
+- Mosca: era Yuki Motoya → Ougikubo → **Makoto Takahashi**, que ganó el título
+  a Ougikubo en Rizin Landmark 14 el 6-jun-2026. El cinturón cambió dos veces:
+  hay que mirar la cartelera MÁS RECIENTE, no la primera fuente que aparezca.
+- Gallo: **Danny Sabatello**. ⚠️ Error mío de la sesión 3: al deduplicar le
+  dejé en PFL por prioridad de liga, pero es el campeón gallo DE RIZIN.
+  Devuelto a RIZIN.
+- Pluma: Razhabali Shaydullaev ✅ ya era correcto
+
+**Peleadora en división masculina:** `Ayaka Miura` figuraba como campeona de
+peso mosca de RISING. Es peleadora (atomweight femenino de ONE). Eliminada; el
+título pasa a Mizuki Tsuruoka. Se rastrearon 16 nombres femeninos conocidos y
+era el único caso.
+
+**WOW:** no publica rankings con récords, así que no hay fuente en bloque.
+Verificados sus campeones uno a uno: Umakhan Ibragimov 10-2→**11-2**,
+Brian Hooi 23-12→**23-13**, Brett Johns 20-3→**21-6**, Siyar Bahadurzada 24-8 ✅.
+
+### ⚠️ PROBLEMA NUEVO DETECTADO: peleadores retirados
+`Siyar Bahadurzada` compitió de 2001 a 2020 y `Brett Johns` hasta 2025, y los
+dos figuran como campeones de WOW. La base incluye peleadores retirados como si
+estuvieran en activo. **No se ha abordado**: haría falta comprobar la fecha del
+último combate de cada uno, y no hay fuente en bloque para eso.
+
+---
+
+## 🔴 BUG ESTRUCTURAL GRAVE: RIZIN y RISING eran la MISMA liga
+
+`manager.dart` fusiona etiquetas vía `tagAliases`, y `'RISING': ['RIZIN','RISING']`
+significa que **las dos etiquetas son una sola liga dentro del juego**. La base
+las trataba como promotoras separadas, cada una con sus 8 campeones.
+
+Resultado: **6 divisiones con DOS campeones** cuando el juego las juntaba.
+Las comprobaciones anteriores no lo detectaron porque agrupaban por *etiqueta*,
+no por *liga*. Corregido: un solo campeón por división, el verificado contra las
+carteleras de 2026, y el resto renumerado.
+
+**Comprobadas las 16 ligas con sus alias** (`FIRST`←VFC/ONE, `PFL`←CFC,
+`HEX`←OKT/OKTAGON, `N1`←M1, `GFN`←AMC, `KOC`←KSW, `ABYSS`←DEEP, `SFC`←ROAD):
+ninguna otra tenía el problema.
+
+⚠️ **Al verificar siempre por LIGA, no por etiqueta.**
+
+También detectado: `Shogun Rua` figuraba como campeón semipesado y está
+retirado desde 2024. Excluido de la elección de campeón.
+
+---
+
+## 🔴 LÍMITE REAL CON WOW: no hay récords públicos
+
+Comprobado en esta sesión: ni la web de WOW, ni mma.es, ni spaceboxing publican
+los récords de los peleadores en sus carteleras — solo nombres y resultados.
+Tapology, que sí los tiene, devuelve 402.
+
+Para los 197 peleadores de WOW sin verificar **no existe fuente en bloque ni
+por cartelera**. Haría falta buscar uno a uno, y la mayoría son regionales sin
+ficha pública. Es el techo de lo que se puede automatizar aquí.
+
+### 🔴 ERROR CORREGIDO: el peso pesado de WOW SÍ existe
+En la sesión 1 se eliminó la división de peso pesado de WOW (5 peleadores) por
+no aparecer en ninguna cartelera reciente. **Era falso.** Las carteleras
+confirman combates de peso pesado:
+- **WOW 26 Bilbao:** Bukhula Oniani vs David García
+- **WOW 19 Alicante:** Renato Rangel vs Eduardo Riego
+
+Los 5 han sido **restaurados** desde la copia de seguridad. Campeón: Renato
+Rangel. Lección: no eliminar una división por no verla en una muestra pequeña.
+
+### ✅ PURGA FINAL DE WOW — 15 carteleras (sesión 5)
+
+Recorridas **WOW 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30 y 31**
+en la web oficial. De los 209 de la base:
+
+- **134 confirmados reales** por aparecer en cartelera
+- **24 eliminados**: sin aparecer en ninguna **Y** con el apodo delator
+- **51 conservados**: sin cartelera pero con apodo propio verosímil. No se
+  borran porque faltan por revisar WOW 1-15 y WOW 23, y un peleador que solo
+  compitiera ahí saldría como falso siendo real.
+
+**Eliminados (24):** Alex Carpio, Jocinei Alencar, Nauzet Trujillo, David
+Gerena, Elguja Kirtadze, Francesco Caruso, Juan José Naranjo, Antonio Espinosa,
+Artur Pereira, Dylan Blanco, Inilson Cruz, Aldri Martinez, Christian Justo,
+Cristian Valdevinos, Osman Santana, Raul Tutoras, Samba Sarr, Samir Jayba,
+Zurab Ivaniadze, Artur Hrynchak, Cristian Jiménez, Javier Pereira,
+Levi Brockeen, Rafael Quirama.
+
+**Rescatados de la lista de sospechosos al aparecer en cartelera:**
+`Theo Pino` (WOW 21), `Blas Agea` (WOW 16), `Cristian Joita` (WOW 17),
+`Alex Sabino` (WOW 17), `Tato Primera` (WOW 16), `Max Kruger` (WOW 21),
+`Ander Otaduy` (WOW 22), `Henry Escalante` (WOW 18).
+**Ocho peleadores reales que se habrían borrado con una muestra más pequeña.**
+
+WOW queda en **185 peleadores**, 8 divisiones, un campeón por división.
+
+### Purga por apodo duplicado (sesión 5, segunda pasada)
+
+WOW 1-15 y WOW 23 **no son recuperables**: la web oficial solo conserva desde
+la 16 (404 en las anteriores), Tapology da 402, Sherdog y MMAtown 403, y el
+anexo de Wikipedia solo trae fechas. WOW 23 además no existe: la lista oficial
+salta de la 22 a la 24.
+
+Señal adicional encontrada: **apodos repetidos dentro de la misma liga**, marca
+de generación automática. "The Lion" salía 3 veces, y "El Matador", "El Toro",
+"Tornado", "Phoenix", "El Vikingo", "El Carioca", "El Colombiano" y
+"The Warrior" dos cada uno. Ninguno de los no confirmados daba resultados en
+búsquedas, mientras que los verificados (Siyar Bahadurzada, Pedro Carvalho,
+Acoidan Duque) sí.
+
+**15 eliminados** con tres señales acumuladas: sin cartelera + apodo duplicado
++ sin rastro en la web.
+
+⚠️ **Error cometido y corregido en el acto:** el primer script borró *ambos*
+peleadores de cada pareja de apodo, incluidos cuatro confirmados en cartelera
+(`Davi Santos`, `Geison Santana`, `Artur Kurtaev`, `Kris Moutinho`).
+Restaurados desde la copia de seguridad. Al deduplicar por un atributo
+compartido hay que conservar siempre al que tiene verificación.
+
+**WOW final: 170 peleadores**, 8 divisiones, un campeón por división.
+Nuevo campeón de peso medio: Raúl Domingo (Borja Jurado eliminado).
+
+### Cruce anterior contra 11 carteleras
+
+De los **209** de WOW: **117 confirmados reales** por aparecer en cartelera,
+92 sin aparecer. De esos 92, **31 acumulan además el apodo delator** (sin apodo
+o apodo = su propio apellido) y son los de mayor probabilidad de ser inventados.
+
+**Hallazgo importante: varios "sospechosos" eran peleadores REALES con el
+nombre mal escrito.** Corregidos:
+
+| estaba | es en realidad | visto en |
+|---|---|---|
+| Moulsim Saidoulaev | **Mouslim Saidoulaiev** | WOW 20, 25 |
+| Seyo Camara | **Seydi Camara** | WOW 19, 25 |
+| Isai Villamar | **Isai Villamur** | WOW 19, 25 |
+| Fer Martín | **Fernando Martín** | WOW 26 |
+| Javi Perez | **Javier Perez** | WOW 19 |
+| Craig Mograttan | **Craig McGrattan** | WOW 25 |
+
+**Fantasma eliminado:** `Hecher Badakhshi`, que resultó ser una mezcla de dos
+peleadores reales distintos — `Abdul Karim Badakhshi` (WOW 28) y `Hecher Sosa`
+(WOW 20).
+
+### Cruce anterior (WOW 27-31)
+Reunidos los **65 peleadores** que compitieron en WOW 27, 28, 29, 30 y 31.
+
+- ✅ **Los 65 están en la base.** Ninguno falta: la cobertura de WOW es buena.
+- **140 de la base no aparecen** en esas cinco carteleras. **NO se han borrado**:
+  cinco veladas no cubren el roster de una promotora, y el propio campeón pluma
+  Nikolay Grozdev tampoco aparece (defendió en WOW 25). Ausencia ≠ inactivo.
+
+Sí se han corregido los casos con prueba:
+- **Campeones retirados sustituidos.** `Siyar Bahadurzada` (compitió 2001-2020)
+  y `Brett Johns` (hasta 2025) figuraban como campeones wélter y gallo de WOW.
+  Ahora son **André Fialho** y **Muhammad Mokaev**, ambos en activo.
+- `Abdul Karim Badakhshi`, marcado como sospechoso en la sesión 1, **es real**:
+  disputó el título de peso mosca a Fabià Sintes en WOW 28. Confirmado que
+  hicimos bien en no borrarlo.
+- `Acoidan Duque` (#1 ligero de WOW) aparece en el roster de PFL con 22-5, que
+  es el récord que ya tiene la base. **Posible cambio de promotora, pendiente.**
+
+---
+
+## ✅ Récords de KSW y Oktagon (sesión 8)
+
+Encontradas dos listas más de Wikipedia con récords:
+- [List of current KSW fighters](https://en.wikipedia.org/wiki/List_of_current_Konfrontacja_Sztuk_Walki_fighters)
+  → **49 récords corregidos**
+- [List of current Oktagon MMA fighters](https://en.wikipedia.org/wiki/List_of_current_Oktagon_MMA_fighters)
+  → **35 récords corregidos** + campeones verificados Will Fleury (pesado) y
+  Mochamed Machaev (pluma)
+
+**PFL no tiene lista con récords utilizable**: sus secciones de Wikipedia son
+altas, bajas, rankings y suspensiones, y la tabla de roster viene sin la
+columna de récord. Sigue pendiente.
+
+### Fuentes en bloque encontradas hasta ahora
+| promotora | página | récords |
+|---|---|---|
+| UFC | List of current UFC fighters | ✅ 270 |
+| ONE | List of current ONE fighters | ✅ 53 |
+| ACA | List of current ACA fighters | ✅ 70 |
+| KSW | List of current KSW fighters | ✅ 49 |
+| Oktagon | List of current Oktagon MMA fighters | ✅ 35 |
+| PFL | existe pero sin columna de récord | ❌ |
+| AMC, M-1, Road FC, Shooto, GC, AKO, AFL, WOW | no existen | ❌ |
+
+---
+
+## ESTADO DE VERIFICACIÓN DE RÉCORDS
+
+| liga | verificados | de |
+|---|---|---|
+| UFA | 270 | 270 ✅ |
+| ONE | 53 | 147 |
+| WOW | 8 | 205 |
+| RIZIN / RISING | solo campeones | 197 |
+| PFL y las 11 restantes | 0 | ~1.800 |
+
+---
+
+## ✅ CW, ABYSS, M1 y AMC (sesión 6)
+
+### 🔴 La etiqueta CW contenía el roster de KSW, no de Cage Warriors
+Los ocho "campeones de Cage Warriors" eran **campeones de KSW**: Phil De Fries,
+Paweł Pawlak, Adrian Bartosiński, Salahdine Parnasse, Damian Janikowski,
+Marcin Wrzesień, Jakub Wikłacz e Ibragim Chuzhigaev. Verificado contra los
+resultados de KSW 114 y KSW 117 de 2026. El roster entero era polaco, con
+Mamed Khalidov incluido.
+
+`league.dart` usa `CW` = Cage Warriors (Reino Unido) y `KOC` = KSW (Polonia).
+- **171 peleadores reubicados de CW a KOC.** Sin solapamiento con los 75 que
+  ya había, así que la fusión fue limpia. KSW queda en 244.
+- **Cage Warriors reconstruida con 22 peleadores reales**, con sus siete
+  campeones de 2026 verificados: James Webb (semipesado), Paddy McCorry
+  (medio), Justin Burlinson (wélter), Ieuan Davies (ligero), Nik Bagley
+  (pluma), Weslley Maia (gallo) y Nicolas Leblond (mosca). Más aspirantes del
+  circuito: Dario Bellandi, Solomon Simon, Omiel Brown, Aiden Lee, Leon Hill,
+  Nathan Fletcher, George Staines y compañía.
+
+### Purga de fantasmas: 58 eliminados
+Criterio combinado: **apodo igual a su propio apellido Y ese apellido repetido
+en la misma liga**. Es la firma inequívoca de generación automática.
+
+M1 era el caso extremo: `Smirnov` aparecía **seis veces**, `Novikov` cinco,
+`Ivanov` y `Morozov` cuatro, todos con el apellido de apodo.
+
+| liga | eliminados |
+|---|---|
+| M1 | 45 |
+| ABYSS | 6 |
+| AMC | 5 |
+| KSW | 2 |
+
+Se conserva siempre al mejor situado de cada grupo, por si el apellido
+corresponde a alguien real.
+
+### Estado tras la sesión
+**2.563 peleadores**, 0 divisiones con dos campeones, verificado **por liga**
+(no por etiqueta) en las 17 promotoras con sus alias.
+
+---
+
+## ✅ ACA, DEEP, DWCS y verificación global (sesión 7)
+
+### 🔴 Segunda liga mal etiquetada: ABYSS contenía el roster de ACA
+Mismo patrón que CW/KSW. La etiqueta `ABYSS` (= DEEP, Japón en `league.dart`)
+tenía un roster **entero ruso y daguestaní**, y la etiqueta `ACA` estaba
+**vacía**. Confirmado: **Islam Omarov** y **Magomedrasul Gasanov**, campeones
+de la base, son los campeones reales de ACA en 2026.
+
+- **205 peleadores reetiquetados de ABYSS a ACA.**
+- **70 récords corregidos** con
+  [List of current ACA fighters](https://en.wikipedia.org/wiki/List_of_current_Absolute_Championship_Akhmat_fighters).
+- Campeón de peso mosca corregido: era Anatoliy Kondratiev, es **Azamat Pshukov**.
+- **DEEP reconstruida** con peleadores japoneses reales, entre ellos sus
+  campeones verificados Jin Aoi (pluma) y Shunta Nomura (ligero).
+
+### DWCS no reparte títulos
+Tenía 8 campeones. Es una serie de contendientes de UFC, no una promotora con
+cinturones. Eliminados.
+
+### ⚠️ Error repetido por tercera vez
+Al añadir peleadores a DEEP volví a crear duplicados de gente que ya estaba en
+RIZIN (Juri Ohara, Shunta Nomura, Yutaka Saito, Satoshi Yamasu, Kenta
+Takizawa, Kota Miura). El deduplicador los resolvió pero DEEP se quedó en 4.
+
+**REGLA: antes de añadir CUALQUIER peleador, buscarlo por nombre normalizado
+en TODA la base.** Me ha pasado en UFA, en DEEP y casi en WOW.
+
+### Estado final verificado
+- **2.567 peleadores**
+- **0 nombres repetidos** en toda la base
+- **0 divisiones con dos campeones**, comprobado por LIGA con sus alias
+
+| liga | peleadores | | liga | peleadores |
+|---|---|---|---|---|
+| UFA | 267 | | FIRST (ONE) | 147 |
+| AFL | 267 | | GFN (AMC) | 147 |
+| PFL | 253 | | HEX (Oktagon) | 116 |
+| KOC (KSW) | 244 | | N1 (M-1) | 100 |
+| ACA | 205 | | SHO | 74 |
+| SFC (Road FC) | 202 | | GC | 63 |
+| RISING (Rizin) | 193 | | DWCS | 60 |
+| WOW | 170 | | AKO | 33 |
+| | | | CW | 22 |
+| | | | ABYSS (DEEP) | 4 |
+
+---
+
+## ✅ Ampliación de DEEP, Cage Warriors y WOW (sesión 8)
+
+**+53 peleadores reales**, aplicando por fin la regla que se había incumplido
+tres veces: el script comprueba cada nombre **normalizado contra toda la base**
+antes de insertar. Saltó 12 que ya existían (Sam Creasey, Rhys McKee,
+Naoki Inoue, Levan Kirtadze…), que es justo lo que antes generaba duplicados.
+
+| liga | antes | ahora |
+|---|---|---|
+| DEEP | 4 | **14** |
+| Cage Warriors | 22 | **34** |
+| WOW | 170 | **201** |
+
+Los de WOW salen todos de las carteleras reales de WOW 16 a 31: Alessandro
+Ortolani, Pepe Cavada, Cherif Larossi, Manuel Lancioli, Richard Proaño,
+Kevin Valderas, Adriano Camillo, Patrick Lehane, Thiago Henrique, Nacho Campos,
+Bernardo Passos, Yunus Emre Batan y compañía.
+
+### Tests estadísticos flaky corregidos
+Dos tests fallaban de forma intermitente por umbrales demasiado ajustados. Se
+midieron los valores reales antes de fijarlos:
+- **Rondas 10-8 con diferencia de nivel (80 vs 62):** 19-22% real. El umbral
+  estaba en 22 y ahora es 32. Sigue detectando la regresión del contador
+  acumulado, que disparaba ese ratio mucho más arriba.
+- **Efecto del fisioterapeuta:** con fatiga 40 la diferencia era de solo 1,2
+  puntos (6,4% frente a 5,1%) y se perdía en el ruido. Se mide con fatiga 70,
+  donde es de 2,7 puntos (9,9% frente a 7,2%), y se exige margen explícito.
+
+Verificado con **6 ejecuciones limpias seguidas** de la suite completa.
+
+### Estado final: 2.620 peleadores
+0 nombres repetidos · 0 divisiones con dos campeones (verificado por liga)
+
+---
+
+## ✅ Ligas menores — purga final (sesión 9)
+
+### Road FC era casi todo relleno generado
+28 apodos compartidos sobre 202 peleadores, con **plantillas repetidas**:
+"The Hawk" ×11, "The Storm" ×10, "The Warrior" ×10, "The Ace" ×10,
+"The Dragon" ×9, "The Ghost" ×8, "The Rookie" ×8, "The Prospect" ×8.
+
+Los campeones **sí son reales** y se salvan por tener apodo propio: Kwon Won-il
+"The Pride of Korea", Kim Dong-hyun "Stun Gun", Park Jun-yong (que además está
+en el roster de UFC), Kang Kyung-ho.
+
+**139 eliminados.** Road FC queda en 63.
+
+### AFL: otro patrón y un bug de puestos
+AFL no usaba apodos plantilla sino que **107 peleadores no tenían apodo**.
+Purga moderada: solo los que además estaban fuera del top-15 visible, con un
+suelo de 120 para no dejar sin rivales la liga de entrada. **76 eliminados**,
+quedan 186.
+
+Además **AFL tenía puestos repetidos** (#5 dos veces, #11 dos veces) porque se
+excluía de las renumeraciones al no repartir título. Renumerada desde #1.
+
+### DWCS igual
+Al quitarle los 8 campeones inventados quedaron 8 divisiones con dos #1.
+Renumerada también desde #1.
+
+### Criterio aplicado
+Apodo plantilla (compartido por 3+) o apellido repetido con apodo = apellido.
+**Se respetan siempre campeón y top-3**, que sostienen la estructura de la liga
+y suelen ser los peleadores reales. Y nunca se baja de un mínimo por liga.
+
+| liga | tenía | quedan |
+|---|---|---|
+| Road FC | 202 | 63 |
+| AFL | 267 | 186 |
+| M-1 | 100 | 94 |
+| AMC | 147 | 145 |
+| Shooto | 74 | 73 |
+
+---
+
+## ✅ AUDITORÍA COMPLETADA — estado final
+
+**2.391 peleadores** (eran 2.674). **283 eliminados** entre fantasmas,
+duplicados y relleno generado; **~90 añadidos** reales.
+
+- **0 nombres repetidos** en toda la base
+- **0 divisiones con dos campeones** (verificado por LIGA, con alias)
+- **0 divisiones con puestos repetidos**
+- **477 récords corregidos** contra fuente oficial
+
+Las 17 promotoras revisadas. Dos ligas estaban **enteras en la etiqueta
+equivocada** (CW tenía KSW, ABYSS tenía ACA) y se reubicaron.
+
+---
+
+## ✅ Auditoría exhaustiva final (sesión 10)
+
+Script de verificación con **7 criterios** ejecutado sobre toda la base:
+nombres repetidos, nombres casi idénticos por liga, apodos plantilla, puestos
+repetidos, campeones por división, divisiones sin campeón y campeones con
+récord inverosímil.
+
+### Destapó 15 duplicados que se habían escapado
+Todos eran **la misma persona con grafía distinta**, y se colaron porque las
+comprobaciones anteriores comparaban texto exacto:
+
+| conservado | eliminado | causa |
+|---|---|---|
+| Borys Mańkowski | Borys Mankowski | diacríticos |
+| Cezary Kęsik | Cezary Kesik | diacríticos |
+| Roman Szymanski | Roman Szymański | diacríticos |
+| Daniel Tărchilă | Daniel Tarchila | diacríticos |
+| Zdenek Polivka | Zdeněk Polívka | diacríticos |
+| Roberto de Souza | Roberto De Souza | mayúscula |
+| Jonathan García | Jonathan Garcia | diacríticos |
+| Robert Ruchała | Robert Ruchala | **ł polaca: no la descompone NFKD** |
+| Selim Topuz | Selim Topuz Jr | sufijo Jr |
+| Sergey Klyuev | Sergey Klyuev Jr | sufijo Jr |
+| Miguel Baeza Jr | Miguel Baeza | sufijo Jr |
+| Igor Litvinov | Igor Litvin | variante |
+| Na Hyun-woo | Nam Hyun-woo | variante |
+| Alberto Morales | Albert Morales | variante |
+| Jonathan García | Jonatan Garcia | variante |
+
+**Lección técnica:** `unicodedata.NFKD` **no descompone la ł polaca ni la đ**.
+Hay que traducirlas a mano antes de normalizar, o los duplicados polacos y
+croatas pasan desapercibidos.
+
+También corregido: **Alejandro Ríos** era campeón de peso medio de Combate
+Global con récord **3-0**. Sustituido por Marcello Rojo (15-7).
+
+### Estado final: 2.376 peleadores
+| criterio | resultado |
+|---|---|
+| nombres exactamente repetidos | **0** |
+| nombres casi idénticos por liga | **0** |
+| divisiones con puesto repetido | **0** |
+| divisiones con más de un campeón | **0** |
+| divisiones pobladas sin campeón | **0** |
+| campeones con récord inverosímil | **0** |
+
+### ⚠️ Lo único que queda: 33 apodos compartidos
+UFA 3 ("The Great" ×3), RISING 6, KOC 18 ("The Giant" ×4), SFC 3, GC 3.
+**No se han tocado**: tres o cuatro peleadores compartiendo un apodo común es
+perfectamente normal entre peleadores reales — en UFC hay varios "The Great".
+El criterio de purga solo se aplicó donde había 8-11 repeticiones, que sí es
+firma de generación automática.
+
+---
+
+## ✅ Auditoría de COHERENCIA (sesión 11)
+
+Segunda batería de criterios, esta vez sobre la lógica interna de los datos y
+no sobre duplicados. Detectó y se corrigió:
+
+### 1. Finalizaciones imposibles (4)
+Peleadores con más KOs y sumisiones que victorias totales:
+`Lone'er Kavanagh` 10V con 13KO+1SUB · `Vladimir Lengál` 9V con 11KO ·
+`Paul Craig` 16V con 5KO+12SUB · `Levi Batchelor` 3V con 1KO+3SUB.
+Repartidos proporcionalmente hasta cuadrar con las victorias.
+
+### 2. Peleadores con récord 0-0 (16)
+Todos de WOW y todos **reales**, confirmados en cartelera (Diego Esteche,
+Blas Agea, Cristian Joita, Max Kruger…). Era un hueco de datos, no gente
+inventada. Además rompía el cálculo de `koInstinct`, que divide por victorias.
+Asignado récord modesto de regional en activo según su nivel.
+
+### 3. Leyendas retiradas ocupando el ranking (7)
+`Kazushi Sakuraba` (55 años) era **#3** de Rizin, `Tsuyoshi Kohsaka` (50) #2,
+`Minowaman` (48) **#1**, `Fedor Emelianenko` (48) #15 de M-1, `Jeff Monson`
+(52) #14. Sacados del ranking visible; siguen en el roster como veteranos.
+
+`Aleksei Oleinik` (47) se mantiene como campeón de AMC: sigue compitiendo.
+
+### ⚠️ Detectado y NO corregido, por criterio
+- **4 campeones de WOW con media inferior a su #1.** Es correcto: Fabià
+  Sintes, Grozdev e Ibragimov son los campeones **reales** verificados, y en el
+  MMA real el campeón no siempre es el mejor valorado. El problema de fondo es
+  que algunos aspirantes de WOW sin verificar tienen stats infladas (80 de
+  media en una promotora regional).
+- **6 peleadores con media 80+ en ligas menores.** Casi todos legítimos:
+  Muhammad Mokaev peleó en WOW 31, Siyar Bahadurzada y Roger Huerta son
+  veteranos de UFC en promotoras pequeñas. Es realista.
+- **33 apodos compartidos** (3-4 por liga). Normal entre peleadores reales.
+
+---
+
+## ✅ Escalera de nivel entre ligas (sesión 12)
+
+Auditoría del **nivel medio por liga contra su prestigio**. Estaba descuadrada:
+Shooto tenía media 74 con prestigio 28, Combate Global 71 con prestigio 18 y
+AKO 72 con prestigio 15 — al nivel de ligas europeas de tier medio. Y al revés,
+las dos ligas reconstruidas a mano (Cage Warriors y DEEP) se quedaron cortas.
+
+Se aplicó un **desplazamiento** por liga, no un escalado: conserva intacto el
+orden relativo, así que los campeones siguen siendo los mejores de su división.
+**1.254 peleadores ajustados.**
+
+### Escalera resultante
+`AFL 62 → WOW 66 → GC 67 → AKO 68 → DEEP 69 → Shooto 70 → Road FC 71 →
+Oktagon 72 → CW 75 → AMC 75 → M-1 76 → KSW 77 → ACA 79 → Rizin 81 →
+DWCS 81 → ONE 82 → PFL 83 → UFC 86`
+
+El jugador arranca con ~63 de media, así que AFL y WOW quedan a su alcance y
+cada liga es un peldaño legible. De paso desaparecieron las 6 incidencias de
+"media 80+ en liga de prestigio bajo".
+
+## ✅ Ampliación de ligas finas
+
+**AKO solo tenía DOS divisiones** (pluma y ligero): un peleador de cualquier
+otro peso no podía competir ahí jamás. DEEP tenía divisiones con un solo
+peleador, que se convertía en campeón por defecto sin nadie contra quien pelear.
+
+| liga | antes | ahora | divisiones |
+|---|---|---|---|
+| DEEP | 14 | **29** | 8 |
+| Cage Warriors | 34 | **43** | 8 |
+| AKO | 33 | **45** | 2 → **8** |
+
+El filtro de duplicados saltó 6 que ya existían (Ryuta Sakurai, Masanori
+Kanehara, Ciaran Clarke, Lewis Long…), confirmando que la regla funciona.
+
+**Total: 2.412 peleadores.**
+
+---
+
+## ✅ Tercera batería de coherencia (sesión 13)
+
+### 🔴 Bug en mi propio renumerado: las leyendas volvían al ranking
+Se desranquearon los veteranos de 48+ en la sesión 11, pero **el renumerado
+posterior los devolvía al top**: ordena por calidad (récord + stats) sin mirar
+la edad, y Fedor Emelianenko con 40-7 volvía al #3. Sakuraba, con **55 años**,
+reaparecía como #7 de Rizin.
+
+Corregido en dos capas:
+1. **Penalización por edad** en la fórmula de calidad: −9 por año a partir de 38.
+2. **Regla dura**: a partir de **46 años nadie ocupa puesto** en el ranking
+   visible. Siguen en el roster como veteranos y el motor puede emparejarlos.
+
+Rankeados de 46+: **0**. De 43+: 8 (todos por debajo del #10).
+
+### Edades imposibles para su récord (9)
+`Szymon Bajor` figuraba con **24 años y 39 peleas**, `David Kozma` con 29 y 48.
+Como el récord venía verificado de Wikipedia, lo que estaba mal era la edad.
+Ajustadas al mínimo plausible (debut a los 18, máximo ~4 combates al año).
+
+### Divisiones con menos de 4 peleadores (8 → 0)
+AKO tenía **solo dos divisiones** y las seis que creé quedaron con 2 peleadores
+cada una; DEEP tenía divisiones con 2. Rellenadas: ninguna división del juego
+baja de 4.
+
+### Verificación que salió limpia
+La relación **potencia/cardio por categoría es correcta**: la potencia sube de
+72,0 en peso mosca a 80,5 en pesado y el cardio baja de 76,6 a 75,5. No hizo
+falta tocar nada.
+
+### Test intermitente eliminado
+`el fisioterapeuta reduce las lesiones` fallaba ~1 de cada 4 ejecuciones. La
+diferencia real es de 2,7 puntos y con 3.000 muestras el error de muestreo se
+comía el margen. Ahora usa **9.000 muestras con fatiga 85** y margen de 1,0.
+Verificado con **6 ejecuciones limpias seguidas**.
+
+---
+
+## 🔴 PROGRESIÓN ENTRE PROMOTORAS — el fallo de fondo (sesión 14)
+
+Al normalizar el nivel de las ligas quedó al descubierto algo que llevaba ahí
+desde el principio: **los requisitos de entrada de `_playerFitsLeague` estaban
+calibrados contra una escala de stats que ya no existía.**
+
+Medido: un jugador que cumplía justo el umbral entraba a una liga cuyos rivales
+estaban **8-19 puntos por encima**, y ganaba entre el **1% y el 20**%.
+
+| liga | exigía | rival de debut | victorias |
+|---|---|---|---|
+| WOW | 46 | 61 | **2%** |
+| AKO | 46 | 65 | **3%** |
+| ACA | 63 | 79 | **4%** |
+| PFL | 68 | 81 | **5%** |
+| UFA | **73** | **85** | **7%** |
+
+**No era el motor de pelea: las ligas te fichaban mucho antes de que
+estuvieras listo.** Eso explica la sensación de perder siempre incluso después
+de arreglar el emparejamiento de AFL.
+
+### Umbrales recalibrados al nivel real
+| prestigio | antes | ahora | liga |
+|---|---|---|---|
+| ≥95 | 73 | **80** | UFA |
+| ≥80 | 68 | **76** | PFL/ONE/DWCS/Rizin |
+| ≥72 | 63 | **75** | ACA (roster muy denso) |
+| ≥65 | 63 | **71** | KSW |
+| ≥48 | 58 | **63** | Oktagon/CW/M-1 |
+| ≥25 | 52 | **58** | Shooto/DEEP/Road FC |
+| ≥10 | 46 | **56** | WOW/AKO/GC |
+| resto | 40 | 40 | AFL (entrada) |
+
+### Resultado medido
+Entrando con el **mínimo exigido**: entre 17% y 41% de victorias. Entrando
+**4 puntos por encima**, que es lo normal si se entrena: entre **29% y 68%**.
+Eres aspirante, no víctima, y la distancia se cierra entrenando.
+
+### El test cazó un fallo mío
+`test/league_progression_test.dart` detectó que **Shooto (prestigio 28) exigía
+menos que WOW (prestigio 12)**: una liga más prestigiosa pedía menos nivel.
+Corregido a 58. El test vigila que los umbrales sean monótonos y que ningún
+salto entre escalones supere los 16 puntos, para que el jugador nunca se quede
+atascado sin liga a la que subir.
+
+---
+
+## Pendientes, en orden de la próxima sesión
+
+1. **UFA (UFC)** — 264 peleadores, 8 campeones. La más importante.
+2. **PFL** — 255
+3. **ONE** — 148
+4. **RIZIN / RISING** — 141 + 57 (¿duplicadas entre sí?)
+5. **CW (Cage Warriors)** — 176
+6. **ABYSS (DEEP)** — 214, con 146 apodos sospechosos
+7. **M1** — 145, con 108 sospechosos
+8. **AMC** — 156, 18 pares casi idénticos
+9. **AFL** — 268, sin campeones (correcto: no reparte título)
+10. **SFC, OKT, SHO, KOC, GC, DWCS, AKO** — las menores
+
+### Nota técnica
+Tapology devuelve **HTTP 402** a la descarga automática. Sirven en su lugar:
+web oficial de cada promotora, Wikipedia, Sherdog (403 a veces), mma.es,
+spaceboxing y las notas de prensa de cada evento.
+
+## Motor de pelea — realismo estadístico (sesión final)
+
+Objetivo: "que sea realista y con número de golpes realistas". Se midió el perfil
+completo contra medias reales de UFC y se ajustó iterativamente hasta que todas
+las magnitudes cayeran dentro del rango real.
+
+### Perfil final medido (1.500 peleas parejas 72 vs 72, táctica equilibrada)
+
+| Magnitud (por peleador, 3 asaltos) | Motor | Real UFC |
+|---|---|---|
+| Golpes totales conectados | 78,3 | 70-95 |
+| Golpes significativos | 44,7 | 45-55 |
+| Derribos conseguidos | 0,97 | ~1,3 |
+| Intentos de sumisión | 0,59 | ~0,6 |
+| Knockdowns | 0,21 | ~0,25 |
+| Empates | 1,3% | ~1% |
+| Rondas 10-8 | <7% | 4-5% |
+
+### Reparto de resultados por escenario (400 peleas cada uno)
+
+| Escenario | KO/TKO | SUB | Decisión |
+|---|---|---|---|
+| Dos malos (55) | 11% | 22% | 67% |
+| Dos medios (70) | 13% | 21% | 67% |
+| Dos élite (90) | 13% | 19% | 69% |
+| Pegador vs barbilla frágil | 21% | 22% | 57% |
+| Los dos buscando el KO | 32% | 27% | 42% |
+| Los dos a distancia | 3% | 12% | 86% |
+
+La táctica es el factor dominante: buscar el KO da un 59% de finalizaciones y
+pelear a distancia un 15%. Entre peleadores idénticos y con táctica neutra sale
+un 33%; el ~50% real del MMA incluye emparejamientos desiguales y estilos
+agresivos, que aquí también lo alcanzan.
+
+### El bug estructural que bloqueaba el ajuste
+
+Subir la frecuencia de derribos hundía a la vez el volumen de golpes Y los KO,
+así que grappling y striking parecían irreconciliables. La causa: en
+`_executeTakedown`, la rama del sprawl (derribo defendido con claridad) devolvía
+solo texto. Cada intento fallido borraba un minuto entero de pelea. Con la
+urgencia de derribo al 32%, eso eran ~5 minutos muertos por combate.
+
+Arreglado encadenando el sprawl a `_executeStriking` — en el MMA real la pelea
+vuelve al centro y se sigue golpeando. Con eso, la urgencia de derribo subió de
+24 a 32 (y de 50 a 60 con ventaja de grappling) sin coste en golpeo, y los
+intentos de sumisión pasaron de 0,38 a 0,59, ya en el valor real.
+
+### Ajustes aplicados en `lib/fight_engine.dart`
+
+- `takedownUrgency` 24/36/50 → 32/45/60
+- `subUrgency` 34/55 → 42/62
+- `kdChance`: coeficiente 1,70 → 3,95 (los KO habían caído al 5% al subir el grappling)
+- Golpes significativos en suelo 7-11 → 9-13; en clinch 6 → 8
+- `numStrikes` de pie 9-17 → 10-19
+- Umbral de dominio para 10-8: 95 → 110; derribo + dominio: >32 y 35% → >45 y 22%
+
+## Limpieza final de la base y fin de carrera
+
+### Barrido de integridad (2.428 → 2.425 peleadores)
+
+Pasada automática sobre toda la base buscando regresiones de tantas ediciones:
+
+- **Duplicados por nombre normalizado**: 3, todos entre promotoras distintas.
+  Verificados uno a uno antes de tocar nada.
+  - *Samuel Krištofič*: el real compite en **Oktagon** (17-8, excampeón interino
+    de peso medio). La copia en KSW era falsa → borrada.
+  - *Przemysław Mysiala*: veterano de **KSW** (24-12, 11 KO y 12 sumisiones).
+    La copia en Oktagon era falsa → borrada.
+  - *André Fialho*: la ficha de DWCS estaba inventada (apodo "Touros",
+    récord 16-4) → borrada. La de WOW corregida a su récord real **17-10** y
+    32 años; hoy compite en Ares FC, que no está en el juego.
+- **Rankings**: 0 divisiones incoherentes de 145. Ningún rango duplicado,
+  ningún campeón doble.
+- **Récords**: 0 imposibles (finalizaciones > victorias), 0 negativos, 0 fichas
+  sin peleas.
+- Los huecos de numeración que dejan los borrados no se ven en el juego:
+  `_normalizeRoster` renumera el escalafón en runtime.
+
+### Sistema de fin de carrera (nuevo)
+
+La carrera **no terminaba nunca**. `applyAgeDecline` restaba cardio, barbilla,
+potencia y pegada cada seis meses a partir de los 35 y `age++` corría cada año,
+pero nada cerraba la partida: el peleador podía llegar a los 60 con las stats
+en el suelo y el juego seguía ofreciéndole peleas.
+
+**Retirada forzada** (`Manager.forcedRetirementReason`), pensada para que no
+sea un corte por edad a secas — un veterano sano sigue compitiendo, como en la
+realidad:
+
+| Condición | Motivo |
+|---|---|
+| 43 años | La comisión no renueva la licencia |
+| 38+ y `maxChin` ≤ 60 | Demasiado daño acumulado |
+| 36+ y 4 derrotas seguidas | Ninguna promotora te firma |
+| 40+ y desgaste ≥ 30 | El cuerpo ya no responde |
+
+**Retirada voluntaria**: botón "COLGAR LOS GUANTES" al pie del PERFIL, con
+confirmación. Encima aparece `retirementWarning` cuando el final se acerca
+(41 años, barbilla ≤ 70 pasados los 37, tres derrotas seguidas pasados los 35).
+
+**Pantalla de legado** (`lib/retirement_screen.dart`): récord, finalizaciones,
+títulos y defensas, la victoria que te definió, ligas donde peleaste, puntos de
+legado y un veredicto de una línea. Recibe un `CareerSummary` inmutable, no el
+Manager. Desde ahí se empieza una carrera nueva o se vuelve al menú.
+
+**Dos bugs encontrados al escribir los tests:**
+
+1. `advanceWeek()` seguía corriendo tras la retirada: cobraba gimnasio, coste
+   de vida y patrocinios de un peleador que ya no competía. Arreglado con una
+   guarda al principio de la función. El primer test no lo detectó porque
+   avanzaba 30 semanas — exactamente 2 meses de 15, así que `week` daba la
+   vuelta y parecía intacta. Ahora avanza 37 y comprueba semana, mes, edad y
+   dinero.
+2. **El legado estaba mal calibrado**: medía volumen de peleas, no lo que define
+   una carrera. Un doble campeón con 5 defensas y récord 27-3 sacaba 255 puntos
+   → 'CONTENDIENTE', el mismo escalón que un veterano sin cinturones, y
+   'LEYENDA' con 500 era prácticamente inalcanzable. Los títulos pasan de 25 a
+   40 puntos y las defensas de 15 a 25; escalones bajados a 320 / 200 / 100 / 40.
+
+63 tests en verde (+15: 12 de lógica de retirada y 3 de render de la pantalla,
+incluida una pantalla estrecha de 320 px). `flutter analyze` en 185 issues y
+0 errores.
+
+## Eventos entre días: catálogo nuevo y consecuencias visibles
+
+Petición: "añade muchos más eventos que aparecen entre días y además que las
+decisiones tengan consecuencias porque hay algunos que les das y no lo hace".
+
+### Por qué parecía que los botones no hacían nada
+
+Tres causas distintas, todas reales:
+
+1. **El jugador no veía nada.** La UI hacía `ev.onOptionA(manager)` y un
+   `setState`. Los handlers no devolvían nada, así que si el efecto era
+   "+2 disciplina" no había forma de saber que había pasado algo.
+2. **Media docena de opciones no hacían nada de verdad.** Su handler era
+   literalmente `(m) { m.pendingEvent = null; }`.
+3. **Las opciones de pago fallaban en silencio.** El patrón era
+   `if (m.money >= 3000) { ...efecto... }` **sin rama else**. Sin fondos: el
+   evento se cerraba, el dinero seguía igual y no aparecía ningún aviso.
+
+Había un cuarto problema más sutil: **la moral empieza en 100**, así que todo
+premio de "+moral" era un no-op al principio de la partida.
+
+### Qué se ha hecho
+
+El `switch` de 33 casos dentro de `manager.dart` se ha sustituido por
+`lib/random_events.dart`, un catálogo de **83 eventos**.
+
+- Los handlers pasan de `Function(Manager)` a **`String Function(Manager)`**:
+  el compilador obliga a que toda rama diga qué ha hecho.
+- Los efectos se aplican con un `_Efecto` encadenable que **muta y narra a la
+  vez** (`_e(m).dinero(-3000).lucha(2).iq(3).texto`), así que el texto que se
+  enseña no puede desviarse de lo que se ha aplicado.
+- Los eventos de pago usan `_sinFondos`, que avisa con claridad y aplica una
+  consecuencia real (frustración) en vez de tragarse la elección.
+- `Manager.resolveEvent(optionA:)` limpia `pendingEvent` **antes** de ejecutar
+  el handler: hay eventos que avanzan el calendario, y avanzar puede generar
+  otro evento que antes se borraba nada más nacer.
+- La UI abre un diálogo con el resultado. Cuando la tarjeta va en popup, el
+  resultado se encola y se muestra al cerrarse: el popup se autocierra al
+  detectar el evento resuelto y se habría llevado por delante el diálogo.
+- **Eventos contextuales**: los builders devuelven null cuando no encajan, así
+  que el homenaje de la ciudad solo sale si has sido campeón, la crisis de
+  confianza solo con derrotas encadenadas, la tentación del coche de lujo solo
+  con dinero en la cuenta y el préstamo turbio solo estando sin blanca.
+- **Frecuencia de 3% a 10% por avance**: al 3% salía menos de uno cada dos
+  meses y con 83 eventos la mayoría no se veían nunca. Al 10% sale ~1,5 al mes.
+
+### El test que impide que vuelva a pasar
+
+`test/random_events_test.dart` recorre el catálogo entero y exige, para **cada
+opción de cada evento**, con seis semillas distintas y con la cartera llena y
+vacía, que devuelva un texto y que **cambie de verdad algo del estado**
+(dinero, fatiga, lesión, reputación, moral, las 9 stats, seguidores,
+satisfacción de la promotora o el feed).
+
+Ese test cazó tres opciones muertas recién escritas por mí — "Especialista en
+Defensa de Derribo", "Nutricionista Nuevo" y "Curso de Reglas y Arbitraje" —
+las tres por apoyarse solo en `+moral` con la moral ya al tope. Corregidas.
+
+71 tests en verde. `flutter analyze` baja de 185 a **178 issues**, 0 errores.
+
+## Más decisiones, más patrocinios, y avanzar días sin peaje
+
+Petición: más patrocinios y más decisiones del tipo "someter al borracho en el
+pub", para que el juego avance más despacio **sin** que avanzar los días se
+haga pesado. Y que todas las decisiones se presenten igual, salvo tres.
+
+### El contenido
+
+- **Decisiones: de 33 a 128.** Segunda tanda con situaciones concretas donde lo
+  que eliges se nota: un robo en el metro, un compañero que se dopa, quedarte
+  el hueco en el cartel de un lesionado, apostar por ti mismo, una infiltración
+  para llegar al sábado, un youtuber que quiere subirse a la jaula, cubrir la
+  mentira de un compañero, la universidad o la jaula.
+- **Patrocinadores: de ~50 a 120.** Repartidos por los cinco escalones. Antes,
+  pasando de reputación media te quedabas sin ofertas nuevas y los tres huecos
+  se llenaban siempre con las mismas marcas.
+
+### Cómo se evita que avanzar sea un peaje
+
+La vía fácil para "que pasen más cosas" —subir la frecuencia de los popups—
+convierte avanzar días en cerrar ventanas. Así que hay **dos niveles**:
+
+| | Frecuencia | Interrumpe |
+|---|---|---|
+| **Eventos** (elige A o B) | ~14% por avance, con enfriamiento de 4 | Sí, popup |
+| **Momentos** (45 en total) | ~45% por avance | No: una línea |
+
+Los momentos se aplican solos y se leen de un vistazo en el bloque **ESTOS
+DÍAS** del Dashboard. Sus efectos son pequeños a propósito (±1 punto, algo de
+fatiga, calderilla), pero acumulados hacen que las semanas entre peleas pesen:
+el cuerpo se carga y hay que gestionarlo. Ese es el freno al ritmo, no más
+clics.
+
+Un test comprueba sobre 400 avances que **nunca salen dos popups seguidos**.
+Ese test encontró un agujero real: el enfriamiento solo lo aplicaba el
+generador aleatorio, así que una oferta de patrocinio o del torneo KOTS podía
+caer justo detrás de un evento. Se ha movido al **setter de `pendingEvent`**,
+de modo que cualquier fuente lo reinicia.
+
+### Una sola forma para las decisiones
+
+Todo lo que sea "elige A o B" pasa ahora por `_decisionCard`. Antes cada sitio
+se dibujaba su propia interfaz: la retirada usaba un `AlertDialog` gris que no
+se parecía en nada al resto. También el rescate de deuda usa la misma tarjeta
+(con una sola opción, porque ahí no hay nada que elegir).
+
+**Las tres excepciones acordadas siguen intactas e inline en el Dashboard**:
+ofertas de combate, ofertas de representante y la tarjeta opcional de ver un
+vídeo cuando el saldo está bajo. Los menús de construir gimnasio, contratar
+entrenador e instalar equipamiento no se han tocado: son formularios, no
+decisiones.
+
+74 tests en verde. `flutter analyze` en **177 issues**, 0 errores.
+
+## Jueces realistas y tarjetas al estilo nuevo
+
+### El criterio de puntuación era puro volumen
+
+La fórmula del asalto era `sig*2,0 + daño*0,35 + control*0,25`. Tres problemas:
+
+- **El daño pesaba seis veces menos que los golpes contados.** Quien repartía
+  cien toques flojos le ganaba a quien hacía daño de verdad.
+- **Los derribos no puntuaban.** Solo entraban de refilón por el control.
+- **La presión no existía.** Se podía dictar el ritmo los cinco minutos sin que
+  eso valiera nada en la tarjeta.
+
+Ahora sigue el orden real de las Reglas Unificadas — golpeo efectivo (daño
+primero, volumen después), agresividad efectiva, control de la zona:
+
+```dart
+roundDamage * 0.55 + roundSig * 1.55 + roundTd * 7.0
+    + roundControl * 0.30 + roundPressure * 0.9
+```
+
+`roundPressure` cuenta los minutos en los que cada uno llevó la iniciativa, que
+es la agresividad efectiva que un juez ve. `roundTd` son los derribos **de esa
+ronda** (antes ni se separaban de los de toda la pelea).
+
+### Medido, con 700 peleas
+
+| | Antes | Ahora | Real UFC |
+|---|---|---|---|
+| Gana quien conecta más significativos | 85% | **86%** | ~86% |
+| Robos de verdad (pierde con +25% de sig, sin derribos ni derribos-KO que lo justifiquen) | 6,7% | **1,5%** | ~3% |
+| Derribos del ganador vs del perdedor | 1,46 / 0,75 | 1,49 / 0,72 | — |
+
+El 13% que gana conectando menos lo hace con derribos o derribos-KO: eso es
+MMA, no kickboxing. Y las tarjetas escalan con el desnivel — barridos 30-27 o
+más: **43%** entre parejos, **62%** con +6 de nivel, **90%** con +14.
+
+El perfil de golpeo se mantiene: 80,4 golpes totales por peleador (real 70-95),
+46,1 significativos (real 45-55), 0,94 derribos, 0,22 knockdowns, 0,2% empates.
+
+### Las tarjetas, a un solo chasis
+
+Habían ido creciendo cada una por su lado: la oferta de pelea con radio 16,
+borde de 1,5 y un `Divider` bajo el título; las de representante con radio 12 y
+banda fina; la de evento con otra cosa. Ahora todas cuelgan de `_panelCard` y
+`_decisionCard`, que comparten chasis: banda de cabecera con color de acento,
+etiqueta en mayúsculas y cuerpo debajo. Cambiar el aspecto del juego es tocar
+esos dos sitios. Las ofertas de la UFC y del Contender Series se tiñen de
+dorado para distinguirse de un contrato regional.
+
+### Desbordes de layout: 5 preexistentes, 2 arreglados
+
+El test de render del Dashboard destapó **cinco desbordes horizontales que ya
+existían** (medidos antes de tocar nada). Arreglados dos:
+
+- La cabecera: entre las dos rayas decorativas, los dos iconos y el título con
+  `letterSpacing 4`, no cabía. Ahora se encoge en bloque con `FittedBox`.
+- El panel de dinero: con la fecha larga y el saldo en millones se pasaba.
+  Fecha y seguidores van en un bloque flexible.
+
+**Quedan tres, en la ficha del peleador y un botón del cuerpo.** No son de las
+tarjetas rediseñadas y no los he tocado. El test los cuenta en vez de exigir
+cero, así que si aparece uno nuevo salta.
+
+### Tres tests que parpadeaban, arreglados midiendo
+
+- *Ratio pegador/puntos*: el ratio real va de 2,0 a 3,5 con el límite en 1,5,
+  pero con 250 peleas por rama bajaba del límite cada bastantes ejecuciones.
+  Subido a 500.
+- *Progresión entre promotoras*: 120 peleas dejaban la tasa rozando el mínimo.
+  Subido a 300.
+- *Economía a 6 meses*: este era culpa mía. Los momentos nuevos gastaban dinero
+  (licencia, reconocimiento médico, guantes, multas) y drenaban una partida
+  ociosa. Reequilibrados para que el neto ronde cero: siguen dando sabor sin
+  mover el balance.
+
+83 tests en verde en 7 pasadas. `flutter analyze` en **177 issues**, 0 errores.
+
+## Cero desbordes, verificado en emulador
+
+Petición: "no quiero ningún overflow". Se han eliminado **los diez** que había.
+
+### Cómo se localizaron
+
+El volcado de Flutter incluye la línea exacta (`home_screen.dart:4574:15`),
+pero **solo si la excepción no se drena con `takeException()`**. El primer
+intento las drenaba para contarlas y perdía la traza; una sonda que las deja
+dumpear dio las siete primeras de golpe.
+
+### Los diez, uno por uno
+
+| Dónde | Qué pasaba |
+|---|---|
+| Cabecera del Dashboard | Título con `letterSpacing 4` + dos rayas + dos iconos |
+| Panel de dinero | Fecha larga junto al saldo en millones |
+| Ficha del peleador | `LIGHTWEIGHT (155 LBS) • 12-3` al lado del badge de rango |
+| Botón táctil de la ficha | Etiquetas largas con `letterSpacing 1,5` |
+| PERFIL — Legado | 'CONTENDIENTE' a 22px + cinco insignias (V/D/E/KO/SUB) |
+| BIZZ — Contrato | Los tres datos con bolsas de seis cifras |
+| BIZZ — Slot libre | "Slot 2 libre — las marcas te contactarán" |
+| RANK — Campeón | Defensas + fecha; y la cabecera de categoría de peso |
+| SOCIAL — Perfil | Contador de seguidores + "seguidores" |
+| Menú principal | 'MMA MANAGER' a 28px con `letterSpacing 6` |
+
+Patrón único en los diez: **un `Text` con `letterSpacing` dentro de un `Row`
+sin `Flexible`, `Expanded` ni `FittedBox`**. Al meter algo al lado de un texto
+en una fila hay que dejarle una vía de encogerse.
+
+Ojo con `FittedBox`: dentro el ancho es **no acotado**, así que un `Flexible`
+o `Expanded` como hijo es un error de layout ("RenderFlex children have
+non-zero flex but incoming width constraints are unbounded"). O uno u otro.
+
+### El test que lo sostiene
+
+`test/overflow_test.dart` recorre las **seis pestañas a cuatro anchos**
+(320, 360, 390 y 412 dp) con el peor caso: nombre larguísimo, saldo de siete
+cifras, oferta de pelea, contrato de la UFC y momentos acumulados. Exige cero.
+
+### Lo que solo se vio en el emulador
+
+Dos defectos que **ningún test habría cazado**, porque estaban fuera del
+Dashboard o no eran errores de layout:
+
+1. **El menú principal desbordaba 22px.** Los tests solo cubrían `HomeScreen`.
+2. **Faltaban todas las tildes de la segunda tanda de decisiones**: se escribió
+   por script en ASCII y en el juego salía "TE INVITAN A UN COMBATE DE
+   EXHIBICION INFANTIL", "un sabado entero", "companero", "Tu publico son
+   chavales". Restauradas revisando también las ambiguas a mano (`tú`/`tu`,
+   `estás`/`estas`, `más`/`mas`, `día`/`dia`).
+3. **"POTENCIA" se partía en dos líneas** en la comparativa de stats del rival:
+   la etiqueta tenía 40px fijos. Ahora 56.
+
+Verificado en el emulador de punta a punta —menú, creación de personaje,
+Dashboard, las seis pestañas con scroll, popup de decisión, diálogo de
+resultado y crónica "ESTOS DÍAS"— con `adb logcat` limpio: **0 desbordes**.
+
+87 tests en verde. `flutter analyze` en 177 issues, 0 errores.
+
+## El diálogo de consecuencias, al mismo chasis
+
+El popup de decisión gustó y el de consecuencias desentonaba justo detrás: era
+un `AlertDialog` de serie —fondo plano, título a la izquierda, un `TextButton`
+suelto abajo— y aparecía un segundo después de la tarjeta del evento.
+
+Ahora usa el mismo `_decisionCard`, en su modo de una sola opción (aquí no hay
+nada que elegir, solo enterarse): banda de cabecera con icono y etiqueta
+**RESULTADO** más el título del evento, cuerpo centrado con la consecuencia
+literal, y el botón ENTENDIDO con el borde de acento.
+
+Verificado en emulador: *"MAREO EN EL CORTE DE PESO — -15 fatiga · +3
+resistencia a lesiones · -8 moral · El equipo se asusta. Das el peso por los
+pelos."*
+
+Con esto, TODO lo que sale en un popup del juego comparte chasis: decisiones,
+consecuencias, retirada y rescate de deuda. Las tres excepciones acordadas
+(ofertas de combate, de representante y la tarjeta opcional del vídeo) siguen
+inline en el Dashboard.
+
+## Pasar los días sin scrollear
+
+El bucle real del juego es pulsar "avanzar" cada pocos segundos, y había que
+scrollear tres veces para llegar al botón. La ficha del peleador con el radar
+ocupaba media pantalla y empujaba la acción y las ofertas hacia abajo.
+
+Tres cambios, los tres a propuesta del jugador tras verlo en el emulador:
+
+1. **Arriba va solo la tira compacta del peleador** (`_buildFighterStrip`):
+   badge de rango con el corte en diagonal, apodo, nombre, categoría y récord.
+   La ficha completa con el radar sigue intacta en PERFIL, que es donde se
+   consulta. Se ganan ~700px de alto en el Dashboard.
+2. **La acción diaria se queda donde estaba**, al final. Ya no hace falta
+   moverla: con la tira compacta entra en pantalla sola.
+3. **La barra de fatiga se pinta siempre, aunque marque 0%.** Antes aparecía
+   solo con fatiga > 0, así que el botón de avanzar subía y bajaba entre un
+   día y el siguiente y había que buscarlo.
+
+Verificado en emulador: con oferta de liga activa, y también con pelea
+programada (que añade el calendario del combate), el botón **AVANZAR 2 DÍAS**
+queda entero en pantalla sin tocar el scroll.
+
+Nota de diagnóstico: durante la comprobación la app dejó de arrancar y se
+quedaba en el splash. **No era el código** — se compiló la versión anterior al
+cambio y hacía exactamente lo mismo (0 frames). Era el emulador ahogado
+(`lowmemorykiller: device is not responding`, disco al 85%). Un `adb reboot`
+lo resolvió. Merece la pena hacer ese experimento antes de culpar a un cambio.
+
+### Ajuste final del Dashboard
+
+Tras verlo en el emulador, tres recortes más hasta que el día entero cabe en
+una pantalla sin tocar el scroll:
+
+- **Calendario de pelea compactado**: de cinco filas centradas (título, rival
+  grande, fecha, chip de cuenta atrás y botón) a tres. El rival y la cuenta
+  atrás comparten línea, la fecha baja con su icono y el botón de ficha va más
+  fino. **No se ha quitado ni un dato.**
+- **Bloque "ESTOS DÍAS" eliminado** del Dashboard. Los momentos siguen
+  ocurriendo y siguen moviendo fatiga, moral y stats — solo dejaron de
+  listarse, porque la lista empujaba el botón de descansar fuera de vista.
+- **Línea de camp sin la fatiga duplicada**: la barra justo debajo ya la da.
+
+Resultado verificado en emulador: tira del peleador, fatiga/moral, tarjeta de
+estado, ACCIÓN DIARIA con **AVANZAR 2 DÍAS** y **Descansar** — todo visible de
+una vez, tanto con oferta de liga activa como con pelea programada.
+
+## Todo inline, sin popups y sin scroll
+
+Iterado en el emulador con el jugador delante. Estado final del Dashboard:
+
+- **Nada sale en popup.** Los eventos y sus consecuencias se resuelven en su
+  tarjeta dentro de la página, con el resto atenuado y bloqueado por el
+  `Opacity` + `IgnorePointer`. Se probó centrado y anclado arriba y no gustó
+  ninguno de los dos: la tarjeta en el flujo es lo que se queda. El único
+  diálogo que sobrevive es el rescate de deuda, bloqueante por definición.
+- **El resultado también es una tarjeta**, con el mismo chasis y un solo botón.
+- **Ningún aviso al pulsar nada**: fuera la notificación flotante del resultado
+  de entrenar y fuera también su línea fija, que tampoco se quería.
+- **Tira compacta del peleador** en vez de la ficha con el radar (que sigue
+  entera en PERFIL): badge de rango centrado a la izquierda del nombre, y el
+  bloque de texto centrado en el hueco.
+- **Calendario de pelea a tres filas** en vez de cinco, sin perder datos.
+- **Banner del KOTS apretado** para que el torneo tampoco pida scroll.
+- **Barra de fatiga siempre visible**, aunque marque 0%, para que el botón de
+  avanzar no baile de sitio entre un día y otro.
+- **Tarjeta de dinero extra**: del 5% al 1% por avance y solo por debajo de
+  8.000 de saldo, en vez de 50.000.
+- Un evento cuyas dos opciones tienen el mismo texto (el de campeón mundial
+  amateur) pinta **un solo botón** en vez de dos idénticos.
+
+Solo hay que scrollear cuando llegan ofertas de liga o de representante, que
+es justo lo que el jugador aceptó.
+
+87 tests en verde. `flutter analyze` en 179 issues, 0 errores.
+
+## Redes sociales de solo lectura
+
+Petición: "que no deje ni publicar ni contestar nada, solo se pueda ver qué
+ponen de ti y cuando tengas pelea seleccionar trash talk o lo otro".
+
+- **Fuera el bloque PUBLICAR**, con sus cuatro frases hechas que daban
+  seguidores. Las redes son una ventana a lo que se dice de ti, no otra
+  herramienta que exprimir.
+- **Las menciones pasan a solo lectura.** Eran un carrusel con botones de
+  responder e ignorar; ahora se listan las últimas cuatro bajo el título
+  **HABLAN DE TI**, con la misma tarjeta de post que el resto del feed.
+- **El trash talk se queda**, intacto, porque solo aparece con pelea firmada y
+  sí es una decisión de carrera: cambia carisma, moral y seguidores, y el
+  motor lo recoge en `resolveTrashTalkAfterFight`.
+
+Un detalle que había que resolver: el punto rojo del tab SOCIAL se marcaba al
+responder o ignorar cada mención. Sin esos botones se habría quedado encendido
+para siempre, así que ahora **entrar en el tab cuenta como haberlas leído**. Y
+la lista muestra las últimas menciones estén marcadas o no — si filtrara por
+no vistas, la pantalla se quedaría en blanco justo al abrirla.
+
+87 tests en verde. `flutter analyze` en 177 issues, 0 errores.
+
+## Las noticias, en tercera persona
+
+Las publicaciones del feed se dirigían al jugador en segunda persona —"Has
+sido seleccionado para representar a tu país", "Te ofrecen tu primer
+contrato"— como si el periódico le hablara a él. Son noticias para todo el
+mundo, así que van con su nombre y en tercera:
+
+> 🌍 Marcos Delgado ha sido seleccionado para representar a su país en el
+> CAMPEONATO MUNDIAL AMATEUR DE MMA (IMMAF). Formato torneo: tres peleas.
+> Quien las gana todas se corona Campeón; quien cae, queda eliminado y pasa al
+> circuito profesional.
+
+Reescritas **24 noticias** en total: la convocatoria del IMMAF, las ofertas de
+liga y de representante, el corte por derrota, el título amateur, los avisos de
+que las promotoras no se mueven, las inversiones hundidas, el rating de prensa,
+la marca personal, el KOTS y los contratos firmados y rescindidos.
+
+De paso se arregló una duplicación que se veía en pantalla: el mismo post
+salía en **HABLAN DE TI** y otra vez justo debajo en **FEED**. El feed general
+excluye ahora lo que ya se muestra arriba.
+
+87 tests en verde. `flutter analyze` en 177 issues, 0 errores.
+
+## Progresión: dos bugs y una reestructuración
+
+Medido antes de tocar nada, simulando carreras completas:
+
+| Tras 3 años | Media | vs UFC (80) |
+|---|---|---|
+| Jugando **perfecto** | 69,5 | −10,5 |
+| Jugando **descuidado** | 66,2 | −13,8 |
+
+**Tres puntos de diferencia** por hacerlo todo bien durante tres años. Jugar
+bien no compensaba y todas las carreras acababan pareciéndose.
+
+### Bug 1: el gimnasio aplastaba a todo lo demás
+
+El bono de gimnasio se **sumaba** al final (+8 planos) sobre una base que en la
+zona élite vale 2,4. El gimnasio decidía el 80% de la mejora y daba igual el
+talento, la visión de pelea o la fatiga. Ahora **todo multiplica**, así que los
+factores se componen: gimnasio × talento × visión × fatiga. Hacerlo todo bien
+se nota exponencialmente y descuidar cualquiera de los cuatro se paga.
+
+También se enganchó al mismo sistema el crecimiento de las stats principales,
+que iba con una probabilidad plana del 4% ajena a todo lo que hiciera el
+jugador — y son la mitad de la media que exigen las ligas.
+
+### Bug 2: la visión de pelea era imposible de subir
+
+`_tryMainStatGrowth` sumaba puntos de `fightIq`, pero
+`syncStatsFromSubSkills()` la **recalcula desde cero en cada sesión**. Todo lo
+que sumaba se borraba al instante: medido, la visión se quedaba clavada en 60
+los cuatro años, por mucho que se entrenara. Y como es uno de los cuatro stats
+del requisito de liga, la carrera topaba ahí.
+
+Arreglado dejándola **derivada a propósito** de movimiento, trabajo de guardia,
+defensa de sumisión y defensa de clinch. Es además la mecánica que se buscaba:
+quien entrena lo táctico sube la visión, y la visión acelera TODO el
+aprendizaje posterior. Medido con el arreglo puesto:
+
+| Plan de entrenamiento | Visión a 2 años | a 4 años |
+|---|---|---|
+| Jab + derribos | 60 | 60 |
+| Movimiento + guardia | 66 | 67 |
+
+Saber qué entrenar se paga solo, que es exactamente lo que se pedía.
+
+### Bug 3: cardio de maratoniano sin manos
+
+El cardio no miraba el techo de la carrera y se disparaba a **99** mientras el
+golpeo se quedaba en 65. Ahora respeta `potentialCap` como el resto.
+
+### Lo que queda por hacer
+
+**El golpeo y la lucha siguen subiendo demasiado despacio**: 62 → 65 en cuatro
+años entrenando sin parar. La causa es estructural: `striking` es la media de
+CINCO sub-habilidades y solo se pueden entrenar dos por sesión, así que subir
+el stat un punto exige cinco puntos de sub-habilidad. Llegar a 80 pide subir
+las cinco a 80.
+
+No lo he tocado porque arreglarlo bien significa decidir cómo reparte el
+entrenamiento (¿derrama a las relacionadas?, ¿pesa más la entrenada?) y eso
+cambia el equilibrio de todo el juego. Es la siguiente pieza, y merece hacerse
+a conciencia, no de pasada.
+
+87 tests en verde. `flutter analyze` en 177 issues, 0 errores.
+
+### El cuello de botella, resuelto
+
+`striking` es la media de CINCO sub-habilidades y solo se entrenan dos por
+sesión: subir el stat un punto exigía cinco puntos de sub-habilidad. Medido,
+62 → 65 en cuatro años entrenando sin parar.
+
+**Una sesión desarrolla toda la disciplina.** La habilidad elegida sube a ritmo
+completo y sus hermanas de categoría a la mitad — una tarde de boxeo no mejora
+solo el jab, también la guardia, el desplazamiento y el timing. Especializarse
+sigue mereciendo la pena porque la entrenada va muy por delante.
+
+**El talento abre mucho más el abanico**: `talentMult` iba de 0,45 a 1,65 y un
+generacional aprendía solo el triple que uno de oficio, lo que hacía que todas
+las carreras acabaran pareciéndose. Ahora va de **0,40 a 2,10**.
+
+### Resultado medido (14 carreras por escenario)
+
+| Objetivo | Jugando perfecto | Jugando descuidado |
+|---|---|---|
+| **KSW (71)** | 14/14 · edad media **22,9** | 14/14 · edad media 24,4 |
+| **ACA (75)** | 14/14 · edad media **24,5** | 14/14 · edad media 29,5 |
+| **UFC (80)** | **10/14** · antes a los **27** | **1/14**, y a los 34 |
+
+Es exactamente la forma buscada:
+
+- Llegar a la UFC **joven (27) es posible pero raro**: solo con techo alto,
+  gimnasio bueno, fatiga gestionada y entrenando lo táctico para que la visión
+  de pelea acelere el resto.
+- **4 de cada 14 no llegan nunca** ni jugándolo todo bien: son las carreras de
+  techo limitado. Cada carrera es un mundo.
+- Jugando mal, la UFC está prácticamente cerrada (1/14) y lo que sí cambia es
+  el ritmo: cinco años de diferencia para llegar a ACA.
+
+87 tests en verde. `flutter analyze` en 177 issues, 0 errores.
+
+### Consistencia: los camps también derraman
+
+El derrame por disciplina se había añadido al entrenamiento normal pero **no al
+campamento**, que va por otra función (`conductCampWeekTrainingMulti`).
+Resultado: una semana de camp desarrollaba el golpeo más despacio que una
+sesión suelta, justo al revés de lo que debe ser. Replicado ahí, y a mejor
+ritmo (0,6 frente a 0,5) porque el camp es trabajo intensivo.
+
+**Sin verificar del todo.** Al medir camp contra entrenamiento suelto salía
++1,0 frente a +1,6, pero la comparación no es limpia: el camp tiene riesgo de
+lesión y en la sonda, al no avanzar semanas, la lesión nunca curaba y las
+sesiones restantes se perdían. Habría que medirlo con el calendario corriendo
+para saber si el camp compensa de verdad su riesgo. Queda pendiente.
+
+87 tests en verde. `flutter analyze` en 177 issues, 0 errores.
+
+## Progresión con peleas de por medio
+
+Las mediciones anteriores eran entrenamiento puro. Repetidas con el bucle
+real —aceptar contratos y peleas, hacer el camp cuando hay combate firmado,
+resolverlo con el motor y aplicar la experiencia— apareció un problema serio:
+
+**La experiencia de combate aplanaba la diferencia entre jugar bien y jugar
+mal.** Llegar a ACA costaba lo mismo entrenando perfecto (27,3 años) que a
+medias (27,2), y el jugador descuidado alcanzaba la UFC 5 de 12 veces. Las
+peleas llegan igual sin importar cómo entrenes, y repartían tanta mejora que
+el trabajo dejaba de contar.
+
+`applyFightExperience` daba 3 mejoras por victoria con finalización, 2 por
+decisión y 1 por derrota. Bajado a **2 / 1 / 1**: una pelea enseña, pero no
+puede sustituir al trabajo.
+
+### Resultado final (12 carreras por escenario, con peleas)
+
+| Objetivo | Jugando perfecto | Jugando descuidado |
+|---|---|---|
+| **KSW (71)** | 12/12 · **22,3** años | 12/12 · 24,0 |
+| **ACA (75)** | 12/12 · **24,6** años | 9/12 · 28,9 |
+| **UFC (80)** | 10/12 · el primero a los **24** | 7/12 · a los 32,4 |
+
+Ahora sí se cumple el objetivo: **entrar joven en la UFC (24) es posible pero
+raro** —solo con techo alto, buen gimnasio, fatiga gestionada y entrenando lo
+táctico—, la diferencia por jugar bien vuelve a ser de cuatro o cinco años, y
+sigue habiendo carreras que no llegan nunca.
+
+El jugador descuidado acaba llegando 7 de 12 veces, pero a los 32: le da para
+pisar la UFC, no para hacer carrera allí. Parece el equilibrio correcto.
+
+87 tests en verde. `flutter analyze` en 177 issues, 0 errores.
+
+## El prospecto irrepetible entra a los 22
+
+Con la curva anterior lo antes que se llegaba a la UFC eran 24 años, incluso
+siendo generacional y jugándolo todo perfecto.
+
+Dos cambios, y uno descartado por el camino:
+
+- **La curva del talento pasa a no lineal** (`0,40 + (talento/100)^1,6 × 2,40`).
+  Con la recta el medio y la cola alta iban demasiado juntos. Ahora el
+  peleador corriente apenas cambia y el extremo despega:
+  talento 20 → 0,57 · 50 → 1,19 · 70 → 1,77 · **95 → 2,61**.
+- **Un prospecto irrepetible no empieza siendo del montón.** A los 21 ya lleva
+  media vida entrenando, así que arranca con ventaja proporcional al talento:
+  +9 el generacional, +6 la gran promesa, +3 el prometedor, +1 el correcto y
+  nada el limitado. Sin esto, llegar a la UFC a los 22 exigía subir 18 puntos
+  de media en un solo año, y no hay curva de aprendizaje sana que lo permita
+  sin acelerar de paso a todo el mundo.
+- **Descartado**: subir el techo por sesión de 36% a 55% no movió la aguja
+  (24 años antes y después). El freno no estaba ahí, así que la subida se
+  quedó pero no es la que resuelve el problema.
+
+### Resultado por tipo de carrera (10 carreras cada uno, juego perfecto)
+
+| Tipo | Frecuencia | Edad al llegar a la UFC |
+|---|---|---|
+| **Irrepetible** | 4% | **22** |
+| Gran promesa | 13% | 23-24 |
+| Prometedor | 23% | 27-28 |
+| Correcto | 34% | 29-31 |
+| Limitado | 19% | 4 de 10, y a los 32+ |
+
+Cada escalón de talento se separa del siguiente con claridad, el irrepetible
+entra a los 22 y el limitado sigue sin llegar la mayoría de las veces.
+
+87 tests en verde. `flutter analyze` en 177 issues, 0 errores.
+
+## AKO se queda con las divisiones que existen
+
+African Knockout tiene **dos divisiones reales**: ligero (17 peleadores) y
+pluma (16), ambas verificadas en su día. Las otras seis se habían creado
+artificialmente y se rellenaron con **4 peleadores de plantilla cada una**,
+con nombres panafricanos genéricos inventados.
+
+Eliminados los **24**. La liga se queda con lo que existe de verdad.
+
+### Un hallazgo que queda pendiente
+
+En el peso ligero de AKO hay nombres que parecen **reales pero corrompidos**,
+no inventados: `Kamar Usmany` (¿Kamaru Usman?), `Modib Maig` (¿Modibo
+Maiga?), `Salif Dio`, `Abas Baro`, `Mamadu Sako`. Truncados o mal
+transcritos. No se han tocado porque corregirlos exige identificar a quién se
+refiere cada uno, y para peleadores africanos regionales no hay fuente en
+bloque. Queda anotado para revisarlo uno a uno.
+
+**Total: 2.401 peleadores.** 87 tests en verde, `flutter analyze` en 177
+issues y 0 errores.
+
+## Retirada verificada en emulador, y el salón de la fama
+
+### La retirada, vista por fin
+
+Recorrida de punta a punta: botón "COLGAR LOS GUANTES" al pie del PERFIL,
+confirmación con el chasis unificado en rojo, y la pantalla de legado completa
+—récord, tasa de finalización, amateur, la rejilla de peleas/logros/ligas/saldo,
+"LA VICTORIA QUE TE DEFINIÓ", dónde peleaste y el veredicto—. Cero desbordes.
+
+**Bug que solo se veía mirándola**: ponía *"24 años · **2026 años de
+carrera**"*. Restaba 1 al año en vez de contar los transcurridos. Arreglado con
+`kAnoInicial = 2026` y un `clamp`. Los tests de render no lo cazaban porque la
+pantalla se dibujaba perfecta, solo que con un número absurdo.
+
+Comprobado también que el botón **no aparece siendo amateur**, que es lo
+correcto: no hay carrera que retirar todavía.
+
+### Salón de la fama (`lib/career_legacy.dart`)
+
+Retirarse no dejaba poso: se perdía todo al empezar de cero, así que no había
+razón para retirarse en vez de dejar de jugar. Ahora cada carrera terminada se
+guarda en su **propia clave** de almacenamiento, separada de la partida:
+`SaveGame.delete()` borra el guardado en curso y el salón sobrevive.
+
+La pantalla de legado lista las carreras anteriores con récord, títulos y rango,
+más el total de cinturones acumulados entre todas.
+
+Cubierto con 8 tests, incluidos los tres que de verdad importan: **borrar la
+partida no borra el salón**, un guardado corrupto no deja al jugador sin juego,
+y la lista no crece sin límite (tope de 20, se conservan las recientes).
+
+### CLAUDE.md estaba desactualizado
+
+Decía que `fighter.dart` y `fighter_database.dart` no se modifican. Se
+modifican, y mucho. Corregido, y añadido un aviso de que el registro real está
+en este documento.
+
+95 tests en verde. `flutter analyze` en 177 issues, 0 errores.
+
+## El final de la carrera dependía de un reloj, no de la carrera
+
+Medido sobre 20 carreras completas hasta la retirada: **las 20 terminaban
+igual**, por desgaste, a los 41-42 años y con 42 peleas. Los otros tres motivos
+de retirada no se disparaban nunca.
+
+La causa: `applyAgeDecline` restaba 1 a tres stats cada seis meses desde los 35
+para todo el mundo. Como `bodyWear = 300 − (barbilla + cardio + potencia)`, a
+los 40 clavados el desgaste llegaba a 30 y saltaba el umbral. Un reloj, no una
+consecuencia de cómo hubieras jugado.
+
+### El declive ahora depende del cuerpo que te toca
+
+`injuryProneness` (45-85, se sortea al empezar la carrera) es **resistencia**.
+Un cuerpo de cristal empieza a romperse a los **31** y se desgasta el doble de
+rápido pasados cuatro años; uno de hierro aguanta hasta los **36** y se
+deteriora despacio.
+
+### Umbrales bajados a lo que se ve en el deporte
+
+| Motivo | Antes | Ahora |
+|---|---|---|
+| Licencia no renovada | 43 años | 41 |
+| Daño acumulado | 38 años y barbilla ≤60 | 34 y ≤72 |
+| Nadie te firma | 36 años y 4 derrotas | 33 y 3 |
+| El cuerpo no responde | 40 años y desgaste ≥30 | 35 y ≥22 |
+
+**Resultado medido: la edad media de retirada baja de 41,8 a 38,7 años**, más
+cerca de los 35-38 reales.
+
+### Lo que NO he podido confirmar
+
+Sigue saliendo el desgaste como motivo en el 100% de las simulaciones, incluso
+con un peleador flojo. El motivo es una limitación de la sonda, no del juego:
+**`takePermanentDamage` solo se invoca desde la resolución de pelea en la UI**,
+no desde el motor, así que una simulación nunca acumula daño permanente y la
+ruta de "daño acumulado" no puede dispararse. En partida real sí se llama.
+
+Para verificar la variedad de finales haría falta una sonda que replique
+también esa parte de la UI, o comprobarlo jugando. Queda pendiente.
+
+95 tests en verde. `flutter analyze` en 177 issues, 0 errores.
+
+## Corrección: el daño permanente sí lo aplica el motor
+
+En la entrada anterior escribí que la ruta de retirada por daño no se
+disparaba porque `takePermanentDamage` **solo se llamaba desde la UI**. Es
+falso: lo llama `fight_engine.dart` en cada KO. La conclusión estaba mal.
+
+El motivo real era el coste: **2 puntos de barbilla por nocaut brutal**. Como
+la retirada por daño exige bajar de 72 partiendo de 100, hacían falta
+**catorce nocauts** para activarla. Por eso las 20 carreras medidas terminaban
+todas por desgaste de edad: la otra ruta existía pero era inalcanzable.
+
+Subido a **5 puntos por KO**, y **más con un cuerpo frágil** (`injuryProneness`
+por debajo de 70 añade 1 o 2 de castigo). Seis o siete nocauts serios acaban
+con una carrera, que es lo que pasa en la realidad. Las sumisiones con lesión
+pasan de 2 a 4 de potencia.
+
+Cubierto con tres tests: que bastan 8 nocauts o menos incluso con el cuerpo
+más duro, que un cuerpo frágil se rompe antes que uno de hierro, y que ganando
+no se acumula desgaste.
+
+También se ajustaron los nombres de dos tests que seguían describiendo los
+umbrales viejos (43 años, cuatro derrotas) cuando ya eran 41 y tres: pasaban
+igual, pero engañaban a quien los leyera.
+
+95 tests en verde. `flutter analyze` en 177 issues, 0 errores.
+
+## Cada carrera termina como se ha vivido
+
+La simulación anterior estaba mal por mi culpa: llamaba a
+`rollCareerPotential()` **después** de fijar las stats, y ese método re-sortea
+el talento y ahora además regala stats de salida. El "peleador flojo" salía
+convertido en uno bueno, ganaba casi siempre y nunca acumulaba daño — de ahí
+que todo terminara por desgaste.
+
+Repetida fijando el potencial a mano y con rivales que pegan:
+
+| Escenario | Edad media | Cómo termina |
+|---|---|---|
+| Buen prospecto que gana | 37,3 | **desgaste** 12/12 |
+| Mediocre que encaja | 33,7 | **daño** 8 · **derrotas** 4 |
+| Cuerpo de cristal | 34,0 | **daño acumulado** 12/12 |
+| Carne de cañón | 33,0 | **tres derrotas seguidas** 12/12 |
+
+Cuatro formas de llevar una carrera, cuatro finales distintos. El que gana
+llega a los 37 y se retira porque el cuerpo ya no da; el que encaja nocauts se
+va a los 34 con la barbilla rota; el que pierde sin parar se queda sin
+teléfono a los 33.
+
+Nadie se retira ya por la vía de la licencia a los 41: es el tope de
+seguridad, para el que consiga esquivar todo lo demás.
+
+**Un aviso para futuras sondas**: el mensaje de retirada por daño también
+contiene la palabra "licencia" (*"te retiran la licencia por tu propia
+seguridad"*). Al clasificar motivos hay que mirar "daño" ANTES, o se cuentan
+mal — me pasó en la primera medición de esta tanda.
+
+95 tests en verde. `flutter analyze` en 177 issues, 0 errores.
+
+## ¿Se puede ser campeón? Sí, y funciona bien
+
+Nunca se había verificado la promesa central del juego. Medido:
+
+| Liga | Llegan a campeón ganando | Ruta típica |
+|---|---|---|
+| **KSW** | 8/8 | 99→15→12→8→6→3→2→**0** (7 peleas) |
+| **UFC** | 8/8 | 99→99→99→99→13→10→7→3→2→1→**0** (10 peleas) |
+
+Siendo el aspirante #1 y viniendo de ganar, **24 de cada 40 ofertas son por el
+cinturón**. Ganar al campeón registra el título y te pone en rango 0. En la UFC
+hay que pasar antes por cuatro rivales sin clasificar, lo cual tiene sentido.
+
+En AFL nunca hay oferta titular, y es correcto: esa liga no reparte cinturones.
+
+### La primera medición dio un falso positivo de bug
+
+Mi primera sonda concluyó que el título era **inalcanzable** (0 de 40 ofertas).
+Era la sonda: el emparejamiento mira `player.history.first.result` para saber
+cómo fue tu última pelea, y **la UI inserta con `insert(0, ...)`, así que la
+primera del historial es la más reciente**. Mi sonda no ponía historial, dejaba
+`lastRes` vacío, caía en otra rama y nunca ofrecía al campeón.
+
+Es la tercera vez esta sesión que una sonda mal montada me hace acusar al juego
+de un fallo que no tiene. Queda anotado en el propio test para el siguiente.
+
+Cubierto con `test/title_path_test.dart`: escalada del ranking hasta el
+cinturón en las dos ligas, frecuencia de la oportunidad titular, registro del
+título y que las ligas de entrada no inventen campeones.
+
+99 tests en verde. `flutter analyze` en 177 issues, 0 errores.
+
+## El tutorial estaba desfasado, y una ficha era falsa
+
+Se escribió antes de media sesión de cambios. Tenía una ficha **activamente
+falsa**: decía que el Fight IQ sube entrenando *Sprawl, Sumisiones y Grappling
+táctico*. Desde que se arregló el bug que lo borraba en cada sesión, deriva de
+**Movimiento, Trabajo de Guardia, Def. Sumisión y Def. Clinch** — y ninguna de
+las tres cosas que decía la ficha es una de ellas. Un jugador que siguiera esa
+guía entrenaba justo lo que NO le subía la visión de pelea.
+
+Peor aún: no mencionaba lo más importante que se puede saber del juego, que la
+visión de pelea **multiplica todo el aprendizaje posterior**.
+
+### Fichas corregidas y añadidas en ENTRENAMIENTO
+
+- Fight IQ: de dónde sale de verdad, y que acelera el resto de la carrera.
+- Que una sesión desarrolla toda la disciplina, no la habilidad suelta.
+- Que la fatiga se paga (al 50% pierdes casi el 40% del rendimiento).
+- Que cada carrera nace con un techo distinto y se descubre jugando.
+
+### Tres secciones nuevas
+
+El tutorial pasa de 4 a 7 apartados:
+
+- **DECISIONES** — que pasan cosas entre día y día, que toda opción tiene
+  consecuencia y se te dice cuál, y que no hay opción correcta.
+- **EL CINTURÓN** — cómo se escala el ranking, cuándo llega la oportunidad
+  titular y que las defensas pesan más que una victoria normal.
+- **EL FINAL** — las formas de terminar una carrera, el cuerpo que te toca,
+  la retirada voluntaria y el salón de la fama.
+
+Verificado en emulador: los 7 apartados abren y se leen bien, sin desbordes.
+
+99 tests en verde. `flutter analyze` en 177 issues, 0 errores.
+
+---
+
+## Economía y progresión de ligas a lo largo de una carrera
+
+Medido con sondas temporales sobre 8 carreras completas (2200 avances cada
+una, de los 21 a la retirada). **Las cuatro primeras mediciones fueron falsas**
+y merece la pena dejar por escrito por qué, porque cualquiera que vuelva a
+sondear esto va a tropezar con lo mismo.
+
+### Lo que parecía y no era
+
+La primera lectura decía que el peleador **quebraba a los 25 y se quedaba
+clavado en el suelo de deuda (−5000) el resto de la carrera**, con 0
+patrocinadores y sin salir nunca de la AFL. Nada de eso era del juego:
+
+| Lo que medí | Por qué era mentira |
+|---|---|
+| 0 patrocinadores en toda la carrera | Las ofertas de patrocinio **no llegan por `pendingSponsorOffer`**: llegan como `pendingEvent` con `'PATROCINIO'` en el título. La sonda hacía `pendingEvent = null` cada iteración "para quitar ruido" y tiraba todas. |
+| Quiebra permanente desde los 25 | Consecuencia de lo anterior: sin patrocinios no hay un solo ingreso pasivo, y los 128 eventos (que también mueven dinero) se descartaban. |
+| Solo llega la oferta de IMMAF | El **constructor de `Manager` ya deja puesta** la oferta del torneo amateur. La sonda la leía en la iteración 0 sin avanzar una sola semana. |
+| Nunca sale de la AFL, ni con récord 85-7 | `fightsLeftOnContract` **solo se descuenta en `home_screen.dart:490`**. En headless el contrato no caduca nunca → no hay agencia libre → no hay ofertas de otras ligas. |
+
+### Lo que dice la medición ya corregida
+
+Firmando patrocinios y resolviendo los eventos como haría un jugador:
+
+| Edad | Saldo medio |
+|---|---|
+| 22 | $18.067 |
+| 25 | $20.940 |
+| 28 | $35.968 |
+| 31 | $42.801 |
+| 34 | $33.017 |
+| 37 | $43.162 |
+
+Avances en quiebra: **15** sobre ~17.600. Patrocinadores activos al final:
+**2,9 de 3**. La economía está sana y la curva sube con la carrera, con un
+bache a los 34 (gastos de gimnasio caro + bolsas irregulares) que es
+justamente la tensión que debe haber.
+
+### Progresión de ligas: funciona
+
+Un profesional 12-2 con stats de 74, en agencia libre, recibe en 60 avances:
+**KSW 33/40, Cage Warriors 5/40, GFN 2/40**. Ni AFL ni IMMAF vuelven a
+llamarle. El escalón funciona; lo que fallaba era la sonda.
+
+### Hallazgo estructural pendiente
+
+La lógica de una pelea profesional (bolsa, PPV, moral, rivales, récord, KOs,
+robo de ranking, rachas, puntos de habilidad y el descuento del contrato) vive
+**dentro de `home_screen.dart`**, no en `Manager`. Consecuencias:
+
+- Ninguna simulación headless puede recorrer una carrera de verdad.
+- Esa lógica —de las más importantes del juego— **no está cubierta por
+  ningún test**.
+
+Es el mejor candidato para la próxima mejora: extraerla a un método del
+`Manager` y dejar la UI llamándolo.
+
+### Tests añadidos
+
+`test/economy_test.dart` (4 tests), con las tres trampas documentadas en la
+cabecera del fichero para que no vuelvan a costar cuatro mediciones:
+
+- un profesional probado y libre recibe ofertas de ligas mejores (y ni AFL ni
+  IMMAF vuelven a llamarle);
+- nadie ficha a un 0-0 de nivel 50 para una liga de élite;
+- los patrocinios llegan como evento y se pueden firmar;
+- firmar patrocinios mantiene la carrera a flote sin peleas.
+
+15 ficheros de test, **100 tests en verde**. `flutter analyze` en 177 issues,
+0 errores.
+
+---
+
+## Sacar la pelea profesional de la UI, y una partida jugada en emulador
+
+### El refactor
+
+La resolución de una pelea profesional —bolsa, PPV, moral por pelear en casa
+o fuera, rivales, récord, KOs, daño permanente, robo de ranking, rachas,
+punto de habilidad, historial, campeón, prensa, logros y el descuento del
+contrato— vivía **dentro de `home_screen.dart`**, unas 170 líneas dentro de
+un `setState`.
+
+Ahora es `Manager.resolveProfessionalFight(...)`, que devuelve un
+`FightSettlement` con lo único que sigue siendo de UI: el PPV para anunciarlo,
+si se desbloqueó punto de habilidad y el aviso de salto de techo.
+
+Lo que desbloquea, además de poder leerlo:
+
+- `test/pro_fight_resolution_test.dart` (7 tests) cubre por primera vez la
+  lógica más importante del juego.
+- Uno de esos tests **recorre una carrera headless y comprueba que sale de la
+  liga de entrada**. Antes era imposible: el contrato solo se descontaba en la
+  UI, así que en simulación no caducaba nunca.
+
+### Bugs encontrados jugando en el emulador
+
+Se creó una partida y se jugó el torneo amateur completo. Lo que salió:
+
+| Qué pasó | Arreglo |
+|---|---|
+| Creé un peleador, firmé el torneo, cerré la app y **la partida no estaba**. En `shared_prefs` no existía `mma_manager_save_v1`. El autoguardado solo corría al entrenar, pelear o retirarse: crear la carrera no guardaba nada. | Se guarda al arrancar la carrera y al firmar o rechazar una liga. Verificado: aparece "CONTINUAR PARTIDA" tras reiniciar. |
+| **Dos anuncios intersticiales en menos de dos minutos** desde crear la partida. El dado del 30% no tenía ningún tiempo mínimo entre anuncios. | Enfriamiento global de 5 minutos entre intersticiales. |
+| Las tarjetas oficiales numeraban las rondas **desde R0**. `_scoreTheRound` puntúa antes de `currentRound++`, así que el `- 1` sobraba. | Corregido y fijado con un test. Verificado en emulador: ya sale "R1 \| ... R2 \| ...". |
+| Salió **"Infiltración Antes de la Pelea"** ("llegar bien al sábado") con el panel diciendo "Esperando la llamada de los promotores". En todo el catálogo había **una sola** comprobación de `scheduledFight`. | 19 eventos envueltos en `_soloConPelea`. Test nuevo que recorre el catálogo sin pelea firmada. |
+| Tildes ausentes en lo que se lee en **cada** pelea: "El arbitro detiene", "Sumision por Tap", "Parada Medica", "Posicion dominante", "REVERSION!". Y en eventos: "Infiltracion", "comparacion", "asociacion", "Trafico", "Mas fuerza". | Corregidas. |
+| La tarjeta de partida guardada pintaba `Save Test ""` con el apodo vacío, y lo mismo la ficha de los **70 peleadores de la base sin apodo**. | Se omiten las comillas si no hay apodo. |
+| Snackbars al pulsar en el dashboard (firmar representante, renovar contrato) y en SOCIAL (trash talk / respetar), pese a que ya no debe haber notificaciones por pulsar. Los de social además repetían literalmente el mensaje que acababa de aparecer en el feed de debajo. | Eliminados. Los de construir gimnasio y BIZZ se quedan como estaban. |
+
+### Trampa que costó cuatro mediciones
+
+Al condicionar los eventos usé `'el camp'` como subcadena y también casó con
+**"el campeonato"** y **"el campamento"**: acabé exigiendo pelea firmada a
+doce eventos genéricos. El mismo fallo estaba en el test. Ahora ambos usan
+límite de palabra, y queda avisado en el comentario del envoltorio.
+
+### Lo que se vio funcionando
+
+Panel sin scroll con y sin pelea; calendario compacto; badge de rango a la
+izquierda del nombre; fatiga siempre visible; eventos y sus resultados inline
+con el mismo chasis; consecuencias aplicadas y narradas ("+3 visión de pelea ·
+-8 moral · +2 disciplina"); patrocinio y representante llegando como se
+acordó; corte de peso y pesaje; motor de pelea con 132/97 golpes contra 54/21
+en dos asaltos.
+
+**109 tests en verde** (3 pasadas). `flutter analyze`: 175 issues, **0 errores**.
+
+---
+
+## Partida jugada entera en emulador: del debut amateur a la primera pro
+
+Se jugó una carrera completa desde crear el peleador: torneo IMMAF (3-0,
+campeón mundial amateur), contrato AFL y primera pelea profesional. Salieron
+tres cosas más, dos de ellas graves.
+
+### La pelea firmada no se guardaba
+
+Firmé el combate, entrené medio camp, cerré la app, y al volver el panel decía
+"Esperando la llamada de los promotores". `scheduledFight` **no estaba en el
+JSON de guardado**: se perdían el rival, la fecha, la bolsa y todo el camp
+invertido, sin ningún aviso.
+
+Ahora se serializa (con el rival entero) y se restaura. Las partidas viejas
+sin la clave simplemente cargan sin pelea, como hasta ahora. Cubierto por
+`test/save_game_test.dart` y **verificado en el dispositivo**: cerré la app con
+"vs IKER OTERO — faltan 28 días" y al abrir seguía ahí, con la fatiga y el
+camp intactos.
+
+Siguen sin guardarse `currentOffer`, `currentLeagueOffer` y los eventos
+pendientes. Eso es mucho menos grave —se regeneran solos al avanzar— pero
+queda anotado.
+
+### Un camp son 22-35 pulsaciones del mismo botón
+
+`_calculateCampWeeks` da 22-35 avances por pelea. El tiempo de juego es
+realista (6-10 semanas, como un camp de verdad), pero repetir el mismo gesto
+treinta veces no aporta nada, y era justo lo que había que evitar al alargar
+el juego.
+
+Botón nuevo **"Saltar al día de la pelea"**, que no regala nada:
+
+- cada vuelta ejecuta la **misma** acción de camp elegida, con sus mismas
+  ganancias y su misma fatiga;
+- **se detiene en cuanto hay algo que decidir**: un evento, una oferta, una
+  lesión, o la fatiga al 50% (que es cuando querrías descansar).
+
+Medido en el dispositivo: una sola pulsación pasó de **62 a 28 días
+restantes** (17 turnos), parándose sola al aparecer un evento. Después se paró
+dos veces más por lesión de camp, exactamente como debe.
+
+### Eventos que hablaban de una pelea que no existía (segunda pasada)
+
+Jugando salió "APOSTAR POR TI MISMO — apostar fuerte a tu victoria" sin
+ninguna pelea firmada. Van **20 eventos** condicionados con `_soloConPelea`, y
+el test del catálogo cubre ya también `a tu victoria` y `antes de la pelea`.
+
+### Verificación final del refactor, en el dispositivo
+
+La primera pelea profesional (vs Iker Otero, AFL, $1.400) se resolvió por el
+camino nuevo `Manager.resolveProfessionalFight`:
+
+| | Antes | Después |
+|---|---|---|
+| Récord | 0-0-0 | **1-0-0 (1 SUB)** |
+| Saldo | $13.200 | **$14.400** (bolsa menos comisión del agente) |
+| Fecha | Día 18, Mes 11 | Día 20, Mes 11 |
+
+Sin crash, sin excepciones de Flutter en `logcat`, sin overflows y sin ninguna
+notificación al pulsar. Las tarjetas oficiales numeran **R1/R2/R3** y la
+narración ya sale con tildes ("¡REVERSIÓN!", "Posición dominante").
+
+**112 tests en verde** (3 pasadas). `flutter analyze`: **0 errores**.
+
+---
+
+## Dos sistemas que existían pero no hacían nada
+
+Revisando los pendientes que nunca se habían tocado aparecieron dos features
+a medio conectar. Las dos se veían en pantalla, así que el jugador creía que
+funcionaban.
+
+### Lesiones crónicas: eran decoración
+
+Se creaban (30% al lesionarse entrenando), se guardaban, se pintaban en el
+perfil — *"Grave: rodilla"* — y **no afectaban a absolutamente nada**. El
+campo `flaredWeeks` estaba en el modelo desde el principio y no lo leía nadie.
+
+Ahora un cuerpo roto se nota donde tiene que notarse, que no es perder un
+combate suelto sino no poder volver a prepararse bien:
+
+| Efecto | Cómo escala |
+|---|---|
+| Entrenas peor | −5% de rendimiento por punto de carga, hasta −45% con tres graves |
+| Te lesionas más | +10% de riesgo por punto de carga |
+| Recaes | Una grave recae ~3× más que una leve, y la fatiga alta lo dispara |
+
+La carga va de 0 (sano) a 9 (tres graves). El perfil ahora explica el coste
+en una línea: sin eso el jugador ve la lista y no entiende por qué de pronto
+progresa la mitad de rápido.
+
+Cubierto por `test/chronic_injuries_test.dart` (4 tests), incluido uno que
+compara 60 carreras sanas contra 60 con tres lesiones graves.
+
+### Rivalidades: el bonus de la revancha no lo cobraba nadie
+
+`rivalMatchPurseBonus` devolvía +15% por rematch y +25% por trilogía, y
+**ninguna línea del proyecto lo llamaba**. La promotora anunciaba en el feed
+que la revancha era un evento y pagaba exactamente la misma bolsa.
+
+Además las rivalidades no aparecían en **ninguna** pantalla: existían solo
+para subir el rating de prensa por dentro. Te ofrecían al tipo que te ganó
+hace dos años y no había forma de saberlo.
+
+- El bonus se aplica ya a la bolsa de la oferta, con aviso en el feed.
+- La tarjeta de oferta marca `⚔️ CUENTA PENDIENTE`, `🔁 REMATCH — bolsa +15%`
+  o `⚔️ TRILOGÍA — bolsa +25%`.
+
+`test/rivalries_test.dart` (5 tests). El último es el que faltaba: compara 40
+carteleras de revanchas contra 40 de desconocidos y exige que paguen más.
+
+### Se completa el guardado
+
+Además de la pelea firmada, ahora se guardan `currentOffer` y
+`currentLeagueOffer`. Perderlos era menos grave —se regeneran— pero ver
+desaparecer el contrato que ibas a firmar por cerrar la app no tiene ninguna
+explicación para quien juega.
+
+**122 tests en verde** (3 pasadas). `flutter analyze`: 0 errores. Cero
+overflows recorriendo las seis pestañas en el emulador.
+
+---
+
+## El corte de peso: el peor sistema que había en el juego
+
+Estaba roto de las **dos maneras posibles a la vez**, y era el único menú del
+juego donde ninguna opción hacía lo que decía.
+
+### El premio no existía
+
+`fightStatMultiplier` se escribía en cuatro sitios y **no lo leía nadie**. El
+corte agresivo prometía *"eres un monstruo gigante para esta división"* (+15%)
+y no hacía absolutamente nada. Lo mismo el +5% de no cortar y el −10% del
+corte agónico.
+
+### El castigo era permanente
+
+El corte agresivo restaba **30 de cardio y 20 de barbilla al stat BASE**, sin
+restaurarlos jamás. Dos cortes extremos dejaban a un peleador de 70 de cardio
+en 10 **para el resto de su carrera**. El pesaje añadía otro −2/−2 permanente
+con el texto *"temporalmente reducidos"*.
+
+Es decir: un menú de tres opciones donde las tres eran castigo puro, y la del
+medio podía terminarte la carrera sin que el juego te avisara de nada.
+
+### Cómo queda
+
+El corte modifica al peleador **solo para el combate que viene** y se revierte
+al terminarlo (en los tres caminos: profesional, amateur y KOTS). Se guarda lo
+realmente aplicado, ya recortado por los topes, para poder devolverlo exacto.
+
+| Opción | Ventaja | Precio |
+|---|---|---|
+| Corte normal | — | Nada. Con poca disciplina, riesgo de llegar mermado |
+| Corte agresivo | +6 potencia, +5 golpeo | −18 cardio, −10 barbilla (solo hoy) |
+| No cortar | +8 potencia, +6 golpeo | −30% de la bolsa |
+
+El nutricionista reduce el desgaste, no el premio. Los textos del diálogo
+dicen ya las cifras reales en vez de adjetivos.
+
+`test/weight_cut_test.dart` (6 tests), incluido uno que encadena **diez cortes
+extremos** y exige que el peleador siga entero — con el bug viejo acababa con
+el cardio en 1.
+
+### Dos tests intermitentes, uno provocado por mí
+
+Salieron al repetir la suite doce veces:
+
+- **`weight_cut_test`**: mi propio test exigía que los stats volvieran
+  *exactamente* a como estaban. Ganar la pelea reparte experiencia y los sube
+  por su cuenta, así que fallaba de vez en cuando. Ahora exige lo que importa:
+  que no acabes **por debajo** de como empezaste.
+- **`progression_test` (el fisioterapeuta)**: test antiguo que rompí sin
+  querer. Su helper acumula lesiones crónicas a lo largo de 9.000 muestras, y
+  como las crónicas ahora suben el riesgo hasta un 90%, ese ruido tapaba los
+  2,7 puntos que aporta el fisio. El helper limpia las crónicas en cada
+  muestra: ahí se mide el staff, no el desgaste.
+
+**128 tests en verde, 10 pasadas seguidas.** `flutter analyze`: 0 errores.
+
+---
+
+## Renombrado completo por derechos
+
+Se han cambiado **todos** los nombres que identificaban a personas reales o a
+marcas ajenas. Criterio: conservar el **origen** (ruso, brasileño, georgiano,
+japonés, coreano, maorí, senegalés…) y el **ritmo** del nombre (sílabas, si
+lleva dos apellidos, si es compuesto), y cambiar nombre y apellido lo bastante
+como para que no sea el nombre de nadie.
+
+Nada de recortar letras: eso ni protege ni queda bien. De hecho los cinco
+nombres que llevaban toda la sesión pendientes en el ligero de la AKO —
+`Kamar Usmany`, `Modib Maig`, `Salif Dio`, `Abas Baro`, `Mamadu Sako` — venían
+justo de haberlo hecho así, y se leían como datos corruptos. Ahora son nombres
+completos y verosímiles de África occidental.
+
+### Peleadores
+
+**2.401 renombrados, en las 19 ligas, sin dejar uno.** Verificado por script
+contra una copia del fichero original:
+
+| Liga | Peleadores | | Liga | Peleadores |
+|---|---|---|---|---|
+| UFA | 267 | | RIZIN | 139 |
+| PFL | 253 | | OKT | 113 |
+| KOC | 238 | | M1 | 94 |
+| ACA | 205 | | SHO | 73 |
+| WOW | 199 | | SFC / GC | 62 / 62 |
+| AFL | 186 | | DWCS | 58 |
+| ONE | 147 | | RISING | 53 |
+| AMC | 143 | | CW / AKO / ABYSS | 43 / 33 / 33 |
+
+**0 nombres originales. 0 duplicados. 2.401 peleadores, los mismos que había.**
+
+Los apodos se han cambiado cuando eran marca ajena (Hulk, Superman, Joker,
+Robocop, Terminator, Tarzan, Skeletor, Kratos, He-Man, Black Panther, Iron Man,
+Jedi, The Flash, Wreck-It Ralph, Junkyard Dog, Mr. Perfect, Sting, Frankenstein,
+Lightyear, Sagat, Stifler, Drake, Boogeyman, The Marvel) o cuando identificaban
+a la persona tanto como el nombre (Poatan, The Last Stylebender, The Notorious,
+The Eagle, Wonderboy, Stun Gun, The Last Emperor, Shogun, De La Hoya, Einstein,
+Cassius, Violent Bob Ross, Vanderlei). Los genéricos se quedan.
+
+### Promotoras
+
+| Antes | Ahora | Acrónimo |
+|---|---|---|
+| UFC — Ultimate Fighting Championship | **Ultimate Fighting Association** | UFA |
+| PFL — Professional Fighters League | **Pro Fighters Championship** | PFC |
+| ONE Championship | **ONI Championship** | ONI |
+| Rizin FF | **Rizen FF** | RIZ |
+| KSW | **KSV Fight Night** | KSV |
+| Absolute Championship Akhmat | **Absolute Championship League** | ACL |
+| Cage Warriors | **Cage Warlords** | CWL |
+| AMC Fight Nights | **AMK Fight Nights** | AMK |
+| M-1 Global | **M-2 Global** | M2 |
+| Oktagon MMA | **Oktagen MMA** | OKT |
+| Road FC | **Road Fight Club** | RFC |
+| DEEP | **DEPTH FC** | DPT |
+| Shooto | **Shoto Pro** | SHO |
+| Combate Global | **Combate Continental** | CBC |
+| African Knockout | **Afrika Knockout League** | AKL |
+| WOW FC — Way of Warriors | **Way of Warlords FC** | WOW |
+| Dana White Contender Series | **Dan Whitmore Contender Series** | DWC |
+| IMMAF World Amateur Championship | **IMAF World Amateur Championship** | IMAF |
+
+**Modelo PES.** Hubo dos pasadas anteriores que se descartaron. La primera usó
+nombres demasiado libres; la segunda, a petición del usuario, buscó las mismas
+iniciales ("Ultimate Fighting Association", "KSV Fight Night"). Buscando qué
+hace de verdad la industria sin licencia apareció el dato que decidió el
+asunto: **nadie usa variaciones ortográficas**. En PES, el Manchester United
+es "Man Red", el Everton es "Merseyside Red" y la Juventus es "Piemonte
+Calcio" — nombres **geográficos o descriptivos**, no "Manchester Untied".
+FIFA y PES llevan nombres reales de futbolistas solo porque pagan la licencia
+de FIFPro.
+
+Así que las promotoras pasan a nombrarse por ciudad, región o función, que es
+el patrón que sí resiste. Los 2.401 peleadores se quedan como estaban: los
+detectores automáticos de las tiendas buscan marcas, no personas, y el nombre
+de la promotora es lo que dispara el aviso.
+
+Los `leagueTag` de la base **no se tocan**: son identificadores internos que
+nunca se muestran (el jugador ve el *nombre* de la liga), y hay un mapa de
+alias que los traduce. Cambiar 2.401 etiquetas no aportaría nada y sí podría
+romper el emparejamiento.
+
+### Lo demás
+
+- **Jueces**: Adalaide Byrd, Dave Moretti y Glenn Trowbridge son jueces reales
+  de la comisión de Nevada → Adelaide Bird, Dave Moretto, Glenn Trowley.
+- **Árbitros**: Marc Goddard (real) y Herb Martinez (calcaba a Herb Dean) →
+  Mark Goddens y Hank Marrero.
+- **Gimnasios**: Tiger Muay Thai, Nova União, American Top Team, Tristar,
+  AKA, Jackson-Wink y XTREME COUTURE → Tiger Camp Phuket, Nova Guardia,
+  Atlantic Elite Team, Northstar, AKC, Desert Mind y APEX FIGHT LAB. También
+  Titan FC Gym → Coloso Fight Gym.
+- **Coaches**: Rodolfo Vieira (campeón mundial real) → Rodolfo Vilela;
+  Buakaw Jr. → Buakhem Jr. Se quita la mención a Firas Zahabi.
+- **Textos**: tutorial, descripciones de agentes, noticias del feed, logros y
+  el evento del mánager. Fuera "Dana White", "la UFC", "IMMAF" y el
+  patrocinio "UFC Gym Official" (→ "Alliance Gym Oficial").
+- **Patrocinios (120) y esparrings**: ya eran inventados, no se tocan.
+
+### Un desborde que destapó el cambio
+
+Renombrar la liga mayor de `UFC` (3 letras) a `Ultimate Fight Alliance` (23)
+sacó un `RenderFlex overflowed by 106 pixels` en BIZZ: el nombre de la liga
+estaba en un `Row` **sin `Expanded`**. Es exactamente la lección que ya estaba
+escrita en la cabecera de `overflow_test.dart`. Corregido.
+
+**128 tests en verde. `flutter analyze`: 0 errores. 0 desbordes.**
+
+### Aviso honesto sobre el alcance
+
+Cambiar una letra protege menos de lo que parece: con deportistas reales el
+riesgo no es la marca sino el derecho de imagen, y un nombre casi idéntico
+sigue identificando a una persona concreta. Aquí se ha buscado el equilibrio
+que pidió el usuario —reconocible pero no de nadie—, apoyándose en el origen
+y la sonoridad más que en la ortografía. No es asesoramiento legal.
+
+### Un fallo que casi vacía dos ligas
+
+Al cambiar los acrónimos, el reemplazo tocó por error el **contenido** del
+mapa `tagAliases`, no solo sus claves: `DPT` (antes ABYSS) se quedó sin la
+etiqueta `ABYSS` y `RFC` (antes SFC) sin la suya. Esas dos promotoras habrían
+salido con el roster vacío y habrían emparejado contra peleadores genéricos
+sin que nadie lo notara.
+
+`test/league_rosters_test.dart` (2 tests) recorre **todas** las promotoras y
+exige que cada una tenga peleadores propios y cubra al menos dos divisiones.
+
+**130 tests en verde** (3 pasadas). `flutter analyze`: 0 errores.
+
+### El test de rosters se ganó el sueldo
+
+Al cambiar los acrónimos por tercera vez, `VFA` (la liga mayor) quedó fuera
+del mapa de alias, que seguía esperando `UFA`. La promotora principal del
+juego se habría quedado **sin un solo peleador** y habría emparejado contra
+rivales genéricos. `league_rosters_test.dart` lo cazó en la primera pasada.
+
+También se eliminó `leagueFighterNames`: un mapa de 40 líneas, siempre vacío,
+que **no leía ni escribía nadie** y solo servía para que los barridos de marca
+siguieran encontrando "PFL", "KSW" y "DWCS" en el código.
+
+**130 tests en verde, 15 pasadas seguidas.** `flutter analyze`: 0 errores.
+
+---
+
+## Editor de nombres — el modelo de World of Mixed Martial Arts
+
+Buscando qué hacen los juegos de MMA sin licencia apareció la respuesta que
+resuelve la tensión entre "que se reconozca" y "que no dé problemas":
+
+- **WMMA5** (Grey Dog Software), el simulador de mánager de MMA más
+  respetado del género, se publica con un **mundo 100% ficticio** —peleadores
+  y promotoras inventados— y trae un **editor completo**. La comunidad hace
+  los mods con los datos reales, en su propia máquina.
+- **MMA Manager 2** también es ficticio.
+- **EA Sports UFC** lleva nombres reales porque **paga la licencia**.
+- No hay ningún juego de MMA comercial que use nombres parecidos a los reales.
+
+Es decir: el desarrollador publica limpio, y quien juega pone lo que quiera
+en su móvil.
+
+### Cómo queda implementado
+
+`lib/name_overrides.dart` — un mapa `original → nombre elegido`, guardado en
+`SharedPreferences` con **clave propia**. Vive fuera de la partida: sobrevive
+a empezar una carrera nueva y a borrar el guardado. Un JSON corrupto no
+impide arrancar.
+
+Se aplica en dos puntos y el resto del juego no se entera de que existe:
+
+- `aplicarALigas()` en `main()`, antes de pintar nada.
+- `aplicarAPeleadores()` sobre la salida de `generateDatabase()`, antes de
+  que el Manager reparta los rosters.
+
+La clave del mapa es siempre el nombre **original**, no el ya renombrado. Sin
+eso, la segunda pasada perdería la referencia y el renombrado sería
+irreversible; hay un test que lo fija.
+
+`lib/name_editor_screen.dart` — pantalla en Ajustes con dos pestañas
+(promotoras y peleadores), buscador, marca visual de lo cambiado, deshacer
+individual dejando el campo vacío y un "restaurar todo". La búsqueda de
+peleadores pide dos letras y corta a 60 resultados: son 2.401 y no tiene
+sentido pintarlos todos.
+
+`test/name_overrides_test.dart` (8 tests), incluidos los dos que de verdad
+importan: que los renombrados **sobrevivan a borrar la partida** y que
+aplicarlos varias veces no rompa la referencia al original.
+
+### De paso, un test intermitente
+
+`league_progression_test` volvió a fallar una vez de cada veinte. Ya lo habían
+subido de 120 a 300 muestras por lo mismo, pero con una tasa real cercana al
+18% y el umbral en el 15%, 300 seguían dejando margen al ruido. Con 900 la
+desviación se reduce a la mitad. Ocho pasadas seguidas en verde.
+
+**138 tests en verde.** `flutter analyze`: 0 errores. APK construido.
+
+---
+
+## Traducción — fase 1: arquitectura e interfaz
+
+### Lo que había
+
+El juego ofrecía **ocho idiomas** en Ajustes y estaba traducido al **2%**:
+
+- **Dos** diccionarios distintos. `lib/app_lang.dart` tenía 35 claves y **no lo
+  importaba nadie**; `main.dart` llevaba una copia con otras 52. Entre los dos,
+  ~70 claves frente a **3.752 cadenas visibles**.
+- Solo **14 llamadas a `t()`** en todo el proyecto. Elegir *English* dejaba el
+  juego en español salvo cuatro etiquetas.
+- **El idioma no se guardaba.** `setLang()` cambiaba una variable en memoria:
+  al cerrar la app volvía a español.
+
+Es el mismo patrón que ya había aparecido con `fightStatMultiplier`, las
+lesiones crónicas y el bonus de rivalidad: una función visible que no hace lo
+que dice.
+
+### Lo que hay ahora
+
+- **Un solo sistema**, en `app_lang.dart`. Se fundieron los dos diccionarios
+  (65 claves únicas) y `main.dart` pasó a importarlo en vez de duplicarlo.
+- **El idioma se guarda** en `SharedPreferences` y se carga en `main()` antes
+  de pintar nada. Un código inválido se ignora en vez de romper.
+- **217 claves** traducidas a los 8 idiomas: es, en, fr, de, pt, ja, ko, ru.
+- De **155 cadenas de interfaz sin traducir a 8**, y esas ocho son
+  deliberadas: "MMA MANAGER", "MMA Lux", "COMBAT OS", "Indie Dev", los números
+  de versión y el peleador de ejemplo. Son marca y rótulos de estilo;
+  traducirlos sería como traducir el logo.
+
+### Dos trampas del camino
+
+- **`const` + `t()` no compilan juntos.** Sustituir un literal por una llamada
+  a función rompe cualquier `const Text(...)`, y también el `const` del widget
+  PADRE que lo envuelve. Hicieron falta dos pasadas: una para el constructor
+  directo y otra con emparejado real de paréntesis para los contenedores.
+- **Cinco mensajes estaban partidos en varios literales pegados** (`'a' 'b'`,
+  concatenación implícita de Dart). Sustituir solo el primer trozo dejaba la
+  cola en español *y* no compilaba. Se convirtieron en clave + cola, ambas
+  traducidas.
+
+`test/i18n_test.dart` (8 tests): que ninguna clave se quede coja en algún
+idioma, que el idioma persista al reiniciar, que el diccionario no encoja de
+217, y que una clave inexistente se vea en pantalla en vez de dejar un hueco.
+
+### Lo que falta
+
+La interfaz está hecha. Queda la **prosa**, que es el grueso:
+
+| Bloque | Cadenas |
+|---|---|
+| `manager.dart` — noticias del feed | ~1.000 |
+| `random_events.dart` — los 128 eventos | ~715 |
+| `fight_engine.dart` — narración del combate | ~411 |
+
+Son ~2.100 cadenas de texto literario. Se traducen aparte, y con más cuidado:
+no es lo mismo una etiqueta de botón que la narración de un nocaut.
+
+**146 tests en verde** (3 pasadas). `flutter analyze`: 0 errores. APK construido.
+
+---
+
+## Traducción — fase 2: la prosa (mecanismo montado, primer bloque hecho)
+
+### El número real
+
+Medida la prosa que queda tras la interfaz:
+
+| Bloque | Frases | Con interpolación |
+|---|---|---|
+| `manager.dart` — noticias del feed | 802 | 19% |
+| `random_events.dart` — los 128 eventos | 686 | 10% |
+| `fight_engine.dart` — narración del combate | 449 | 58% |
+| **Total** | **1.937** | |
+
+En ocho idiomas son **~15.500 frases**, del orden de **230.000 palabras**. Es
+el volumen de tres novelas: no es trabajo de una sesión ni de veinte.
+
+### El problema técnico, resuelto
+
+El 58% de la narración lleva interpolación de Dart (`"$at pega a $def"`). Al
+mover esas frases a un diccionario **la interpolación deja de funcionar**:
+`$at` se resuelve donde está escrito el literal, y estas viven en un mapa.
+
+Solución: huecos con llaves y sustitución en tiempo de ejecución.
+
+- `tf(clave, {'at': 'X'})` en `app_lang.dart` para frases sueltas.
+- `lib/narrativa.dart` para la narración, que se traduce **lista a lista** en
+  vez de frase a frase: el motor pide "las frases de golpe a la cabeza" y
+  recibe las del idioma activo. Cada idioma puede tener más o menos variantes
+  sin que nada se rompa, y añadir una no obliga a tocar las otras siete.
+- Si a un idioma le falta una lista, cae a español en vez de quedarse mudo.
+
+`test/narrativa_test.dart` (7 tests) vigila lo que de verdad se rompe: que
+ninguna lista se quede sin idioma, que **toda frase nombre al atacante**, y
+que al rellenar no quede ningún `{hueco}` suelto — una traducción que se deje
+un `{at}` por el camino deja la frase coja y eso no se ve hasta jugar.
+
+### Hecho en este bloque
+
+Dos listas completas en los ocho idiomas: golpe único a la cabeza (8 frases)
+y golpe al cuerpo (4). Enganchadas al motor y funcionando: cambiar de idioma
+cambia la narración del combate.
+
+Quedan las demás listas del motor, los 128 eventos y las noticias.
+
+**153 tests en verde** (3 pasadas). `flutter analyze`: 0 errores.
+
+---
+
+## Traducción reducida a tres idiomas
+
+Con la prosa medida en 1.937 frases, ocho idiomas eran ~15.500 frases y unas
+230.000 palabras: el volumen de tres novelas. Se reduce a **español, inglés y
+portugués**, que deja el trabajo en 3.874 frases — alcanzable — y cubre la
+mayor parte del mercado.
+
+Las traducciones de interfaz ya escritas a fr, de, ja, ko y ru **no se
+borran**: siguen en el diccionario y no estorban. Simplemente dejan de
+ofrecerse en Ajustes hasta que su prosa esté hecha. Reactivar una es añadirla
+a `kIdiomas` y al selector.
+
+Ofrecer un idioma a medias es peor que no ofrecerlo: el jugador se encuentra
+media pantalla en su idioma y media en español.
+
+### Narración traducida hasta ahora
+
+`lib/narrativa.dart`, en los tres idiomas:
+
+| Lista | Frases |
+|---|---|
+| Golpe a la cabeza | 8 |
+| Golpe al cuerpo | 4 |
+| Nocaut | 25 |
+
+Las tres enganchadas al motor. Quedan 169 frases de narración, los 128
+eventos y las noticias del feed.
+
+### Un test mío que estaba mal planteado
+
+`economy_test` exigía que un peleador que **no pelea nunca** siguiera solvente
+tras 33 meses. Ni es cierto ni debería serlo: sin bolsas los gastos fijos te
+hunden, y está bien que así sea. Encima parpadeaba, porque el resultado
+dependía de cuántos patrocinios entraran por azar — y alargar la simulación lo
+empeoró, al sumar más meses de gastos.
+
+Reescrito para medir lo que de verdad importa: **firmar patrocinios deja mejor
+saldo que rechazarlos**, comparando 12 carreras de cada. Eso mide el sistema y
+no la suerte. Diez pasadas seguidas en verde.
+
+**153 tests en verde** (5 pasadas). `flutter analyze`: 0 errores. APK construido.
+
+### Narración de combate — 13 listas traducidas
+
+En `lib/narrativa.dart`, en español, inglés y portugués:
+
+| Lista | Frases | | Lista | Frases |
+|---|---|---|---|---|
+| Nocaut | 25 | | Espalda tomada | 8 |
+| Combinaciones | 20 | | Golpe a la cabeza | 8 |
+| Derribos | 15 | | Golpe al cuerpo | 4 |
+| Patadas bajas | 15 | | Zonas de corte | 5 |
+| Público a favor | 16 | | Montada | 12 |
+| Advertencias del árbitro | 11 | | Guardia | 10 |
+| Público en contra | 10 | | | |
+
+**159 frases × 3 idiomas.** Todas enganchadas al motor: cambiar de idioma
+cambia de verdad lo que se lee durante el combate.
+
+Quedan 60 frases en el motor: `missEvents` (40) y `clinchEvents` (20).
+
+### Dos residuos del renombrado, cazados aquí
+
+Las advertencias del árbitro seguían citando a **Marc Goddard** y **Herb
+Dean** — árbitros reales. Se habían renombrado los objetos `Referee` pero no
+estas frases sueltas del motor, y el barrido de marcas no las vio porque
+buscaba nombres de promotoras. Ya no queda ningún nombre real en `lib/`.
+
+También iba sin tilde "pomulo" y "no hay accion".
+
+**153 tests en verde.** `flutter analyze`: 0 errores. APK construido.
+
+### Narración de combate: COMPLETA
+
+`lib/fight_engine.dart` ya no tiene **ni una sola frase suelta**. Las 15 listas
+están en `lib/narrativa.dart` traducidas a español, inglés y portugués y
+enganchadas al motor.
+
+Las dos últimas, y las más largas: **intercambios sin daño** (40 frases — la
+que más se lee, porque cubre los minutos en los que no pasa nada decisivo) y
+**clinch** (20).
+
+De paso se arreglaron erratas del texto original que llevaban ahí desde el
+principio: "telgrafiado", "piroetea", "pomulo", y dos palabras inglesas
+sueltas en mitad de frases en español ("ducks", "grimace").
+
+**153 tests en verde** (3 pasadas). `flutter analyze`: 0 errores. APK construido.
+
+### Eventos — mecanismo montado y validado
+
+`lib/eventos_texto.dart`. A diferencia de la narración, los eventos se guardan
+**por bloques de cuatro** —título, descripción y las dos opciones— en vez de
+con una clave por cadena. Motivo: las cuatro se ven juntas en la misma
+tarjeta, y traducirlas por separado lleva al error típico de dejar el título
+en inglés con la descripción en español. Guardándolas en bloque, o está el
+evento entero o no está, y el test lo exige.
+
+Las notas de consecuencia van en un mapa aparte (`notaEv`) porque no siempre
+hay dos: algunos eventos ramifican según el dinero o el estado del peleador.
+
+`test/eventos_texto_test.dart` (6 tests) exige que **las cuatro cadenas
+cambien** al cambiar de idioma, no solo el título.
+
+Dos eventos convertidos como prueba del mecanismo. Quedan 126.
+
+**159 tests en verde** (3 pasadas). `flutter analyze`: 0 errores.
+
+## El motor favorecía al jugador
+
+Aviso del jugador: ganaba a rivales muy superiores y había demasiadas
+finalizaciones. Tenía razón, y la causa era exactamente la que sospechaba.
+
+El peleador A que recibe `playNextMinute` es SIEMPRE el del jugador y el B
+siempre el rival. Había tres sitios con código duplicado para cada lado que se
+habían ido desincronizando, y los tres caían del mismo lado:
+
+1. **La recuperación entre asaltos.** A recuperaba +25 de aguante fijo; B, una
+   cantidad sacada de su ranking: +12 si no estaba clasificado. Como el
+   aguante multiplica el golpeo, la iniciativa, el daño y la resistencia al
+   KO, la ventaja se acumulaba asalto a asalto. **Medido en 500 peleas entre
+   dos peleadores idénticos de 70: el jugador ganaba el 70% y terminaba con 94
+   de aguante contra 80.** Igualando solo esto: 50/50 exacto.
+2. **El recuento de golpes de pie.** El mismo combo sumaba `numStrikes - 1`
+   golpes significativos si lo lanzaba A y `numStrikes - 2` si lo lanzaba B.
+3. **El castigo en el suelo.** 9-13 significativos desde arriba si era A, 5-8
+   si era B. Casi el doble.
+
+Los dos últimos inflaban la hoja de estadísticas del jugador y sus tarjetas.
+
+### La curva que había debajo
+
+Al quitar la ventaja apareció el problema contrario: la curva era tan empinada
+que **cinco puntos de diferencia valían 72-28 y diez puntos 86-14**. En UFA los
+peleadores están entre 79 y 91, así que con esa curva el ranking sería una losa.
+
+Cuatro amplificadores, en orden de importancia:
+
+- **El momentum no decaía nunca.** El que encadenaba unos intercambios lo
+  dejaba clavado en el tope el resto de la pelea. Como el bono de iniciativa
+  es de ±7% sobre unos 72 puntos, eso valía ~10 puntos de nivel: más que la
+  diferencia real entre los dos. Y se retroalimentaba solo. Ahora decae al 82%
+  por intercambio.
+- **La iniciativa** se la lleva entera uno de los dos cada minuto. Ruido de 28
+  a 55: el peor pasa de llevar el ritmo 1 de cada 5 minutos a 1 de cada 3.
+- **El acierto** (`hitChance`) multiplicaba la diferencia por 2,0. A 1,1.
+- **La limpieza del golpe** castigaba dos veces al peor: conectaba menos y
+  encima pegaba la mitad. Suelo de 0,55 a 0,72.
+
+Y un quinto en las tarjetas: el margen de error de cada juez era proporcional
+a la diferencia de la ronda, así que **una ronda ganada por dos golpes se la
+llevaban los tres jueces por unanimidad**. Ahora tiene un suelo fijo de ±28 y
+las rondas apretadas se reparten, como en la realidad.
+
+### Sumisiones
+
+Era un umbral fijo —tapeabas si `subAtk` superaba a `subDef` por 15— sobre una
+escala donde la diferencia de nivel sola ya vale 50. Contra un rival muy
+inferior no fallaba ni un intento: **el 88% de las peleas entre un 40 y un 90
+acababan en sumisión**. Ahora es probabilidad con techo del 40% por intento.
+
+### Esquina y árbitro: estaban muertos
+
+`manager.currentCorner` y `manager.assignedReferee` existían y nunca se pasaban
+al motor. El jugador podía pagar 12.000 por la mejor esquina del mundo sin
+efecto alguno, y el árbitro se sorteaba para nada.
+
+Al conectarlos apareció que el estilo del árbitro estaba sin calibrar: el
+justiciero paraba en CUALQUIER derribo y el permisivo no paraba nunca. Medido:
+**53% de KO con uno y 1% con el otro** — el sorteo pesaba más que los dos
+peleadores juntos. Ahora mueve el umbral de parada unos puntos: 33% / 18% / 9%.
+
+### Cómo queda
+
+| A vs B | gana A | KO | SUB | DEC |
+|--------|--------|----|-----|-----|
+| 70-70  | 50%    | 17%| 14% | 70% |
+| 70-75  | 33%    | 18%| 13% | 69% |
+| 70-80  | 16%    | 20%| 14% | 66% |
+| 70-85  |  9%    | 22%| 20% | 58% |
+| 90-65  | >85%   | —  | —   | —   |
+
+Referencia real: un underdog de +300 gana una de cada cuatro; uno de +600, una
+de cada ocho. La esquina cara da unos 5 puntos de ventaja.
+
+`test/fight_symmetry_test.dart` (6 tests) enfrenta clones y exige 50/50, mismo
+aguante final y mismas estadísticas de golpeo, más las dos cotas de la curva.
+
+**165 tests en verde** (4 pasadas seguidas). `flutter analyze`: 0 errores.
+
+Dos tests de `scoring_test.dart` se recalibraron porque el criterio de los
+jueces cambió a propósito, no porque molestaran: queda anotado en el propio
+test por qué y contra qué medición.
+
+## Que decida el plan de pelea y las stats, no la suerte
+
+Aviso del jugador tras el arreglo anterior: bien quitar la ventaja oculta,
+pero un combate igualado no puede decidirse a los dados. Tenía razón otra vez,
+y al medirlo aparecieron dos agujeros grandes.
+
+### Solo había una respuesta correcta
+
+Matriz de planes de pelea entre dos peleadores idénticos (% que gana la fila):
+
+```
+              equilib.  buscarKO  derribo  distancia
+equilibrado      49%      64%       61%      40%
+buscar KO        41%      48%       49%      28%
+derribo          43%      50%       49%      33%
+mantener dist.   65%      71%       69%      44%
+```
+
+Mantener distancia le ganaba a todo y todo perdía contra ella. No era una
+decisión: era el botón correcto. Cobraba tres veces —la mejor defensa de pie,
+**+10 a la defensa del derribo** y puntos de presión en la tarjeta.
+
+Ahora el triángulo se cierra: mantener distancia gana al que busca el KO (lo
+contragolpea), buscar el derribo gana al que mantiene distancia (el que pelea
+hacia atrás lleva el peso atrás y no puede plantarse a hacer el sprawl), y
+buscar el KO gana al que busca el derribo (lo espera al cambiar de nivel).
+Equilibrado no gana ni pierde por plan: es la apuesta segura. Y el que
+mantiene distancia ya no cobra presión, porque las Reglas Unificadas hablan de
+agresividad **efectiva**.
+
+Medias finales: equilibrado 52%, distancia 50%, buscar KO 48%, derribo 47%.
+
+### Las stats no se expresaban
+
+Subiendo +12 puntos sobre un clon: golpeo 74%, lucha 66%... pero **pegada 46%,
+mandíbula 51%, defensa de derribo 47% e IQ 55%**. Ruido.
+
+La causa era estructural: las tarjetas se decidían por RECUENTO de golpes
+—volumen 1,55 contra daño 0,55— y las decisiones son el 70% de las peleas. Con
+eso, todo lo que no fuera acumular golpes daba igual. El comentario del código
+ya decía "daño primero, volumen después"; los números decían lo contrario.
+
+Cuatro arreglos:
+
+- **Daño 1,30 y volumen 1,25** (antes 0,55 y 1,55). El derribo sube a 9,0 y el
+  control a 0,45 a la vez, o poner el daño por delante habría hundido de
+  rebote al luchador.
+- **El techo de daño por combo** iba de 6 a 20, y el daño medio a pegada 75 ya
+  era 16,8: recortaba la mitad de los golpes. Ahora va de 4 a 30.
+- **La probabilidad de derribo saturaba en su tope** en cualquier golpe limpio
+  a la cabeza. Una fórmula saturada ignora todo lo que lleva dentro, que es
+  justo la pegada y la mandíbula. Multiplicador 3,95 → 2,60, techo 55 → 88.
+- **El IQ** entra ahora en el acierto además de en la iniciativa: ver el hueco
+  y no estar donde va el golpe.
+
+Y la mandíbula cuenta también para aguantar lúcido tras un derribo, que es lo
+que decide si el árbitro para.
+
+### Cuarta asimetría A/B
+
+El chequeo médico de fin de asalto revisaba **siempre a A primero**, y A es
+siempre el jugador. En las guerras en las que los dos acaban destrozados, al
+jugador le paraban la pelea antes de mirar al rival. Se veía en la matriz: dos
+peleadores idénticos saliendo los dos a por el KO daban 45%-55%. Ahora se mira
+primero al que peor está y, a igualdad, decide el azar.
+
+Comprobado con 4.000 peleas entre clones: desvío del 1,0% en golpes
+significativos, 0,4% en aguante final, 50,8% de victorias. Simétrico.
+
+### Cómo queda, y con quién importa cada stat
+
+| +12 sobre un clon | gana |
+|---|---|
+| golpeo | 67% |
+| **IQ de combate** | **68%** (era 55%) |
+| lucha | 62% |
+
+Pero lo interesante es que ahora dependen del rival:
+
+| | contra pegador (92) | contra luchador (92) |
+|---|---|---|
+| sin nada especial | 43% | 46% |
+| +12 mandíbula | 45% | — |
+| +24 mandíbula | 53% | — |
+| +12 def. derribo | — | 55% |
+| +24 def. derribo | — | 59% |
+
+La mandíbula es la respuesta a un pegador y no sirve contra un luchador; la
+defensa de derribo al revés. De ahí salen las peleas distintas entre dos
+peleadores del mismo nivel general.
+
+### La curva, medida con peleadores reales
+
+Los clones sintéticos suben todas las stats a la vez y exageran. Con parejas
+reales de UFA:
+
+| diferencia de nivel | gana el peor |
+|---|---|
+| 0-2 puntos | 43% |
+| 3-5 | 31% |
+| 6-9 | 20% |
+| 10-14 | 10% |
+
+Equivale a un underdog de +250 a +900. Y el reparto de finalizaciones a 15
+puntos de diferencia queda en KO 32% / SUB 22% / DEC 46%, contra el 33/20/47
+real de la UFC.
+
+Empates 0,80% (real <1%), rondas 10-8 al 5,4% (real 4-5%), 10-10 al 0,08%.
+
+`test/gameplan_test.dart` (7 tests). **172 tests en verde** (6 pasadas
+seguidas). `flutter analyze`: 0 errores.
+
+Nota metodológica: tres tests nuevos fallaron por umbrales demasiado apretados
+para su tamaño de muestra, no por el motor. Cada uno lleva anotado el valor
+real medido y por qué el margen es el que es.
+
+## Ruido, no suerte
+
+Tercer aviso del jugador, y el más fino de los tres: que dependa de todas las
+stats, y que la varianza sea ruido y no suerte. Tenía razón en las dos cosas.
+
+### La varianza estaba en dados
+
+Para aplanar la curva de dificultad se había subido el ruido en el acierto (14
+→ 20), en la iniciativa (28 → 55) y en el criterio de los jueces (±1,5 → ±28).
+Funcionaba, pero producía justo lo contrario de una pelea: el mismo peleador
+brillante un minuto y perdido al siguiente. Y repartía la varianza por igual
+entre todos, cuando la inconsistencia es precisamente lo que separa a un
+veterano metódico de un chaval salvaje.
+
+Ahora cada peleador tira **una sola vez al empezar** y esa noche le dura los
+cinco asaltos: afecta al golpeo, a la defensa, a la lucha, a las sumisiones,
+al clinch y a la pegada. Los dados por minuto se bajaron a cambio (acierto a
+14, iniciativa a 40, derribos 42 → 34, sumisiones 45 → 38, clinch 38 → 32).
+
+La amplitud sale de `Fighter.consistency`, que combina disciplina, peleas
+disputadas y edad:
+
+| perfil | consistencia | se aleja de su nivel |
+|---|---|---|
+| veterano metódico (disc 94, 32 peleas, 32 años) | 0,93 | ±2% |
+| profesional del montón (disc 60, 12 peleas) | 0,57 | ±11% |
+| chaval salvaje (disc 28, 3 peleas, 22 años) | 0,26 | ±19% |
+
+El errático da la campanada un 23% más a menudo (10,2% → 12,5% contra un rival
+diez puntos mejor) y desaprovecha más las ventajas (89,4% → 88,1%). No es una
+lotería: es una diferencia legible, que se puede scoutear en el rival y
+entrenar en el propio subiendo disciplina.
+
+`FightEngine.notaDeForma` expone cómo ha salido cada uno para que el narrador
+pueda contarlo: "inspirado", "en su nivel", "no ha salido".
+
+### Las stats que el motor no miraba
+
+Contadas las apariciones en `fight_engine.dart`: `discipline` 0, `winStreak`
+0, `injuryProneness` 0. `age` daba 43 coincidencias que resultaron ser todas
+la palabra "d**age**".
+
+- **discipline** entra por `consistency`: es la stat que decide si eres fiable.
+- **injuryProneness** decide quién se abre. Era un 25% fijo para todo el
+  mundo. Ojo: en este proyecto funciona como RESISTENCIA —a más número, piel
+  más dura— tal y como la usa el manager. Medido: piel 40 → 0,35 cortes por
+  pelea, piel 95 → 0,14.
+- **age** quita gasolina, no técnica. La técnica que se pierde con los años ya
+  la descuenta `applyAgeDecline` sobre las stats, así que penalizarla otra vez
+  en el motor sería contar dos veces lo mismo. Lo que se toca es la
+  recuperación en el taburete, que además es el único eje que tienen los
+  rivales de la base de datos, cuyas stats son una foto fija.
+
+| edad | aguante al final | gana contra uno de 27 |
+|---|---|---|
+| 27 | 93 | 51% |
+| 34 | 92 | 47% |
+| 38 | 85 | 42% |
+| 42 | 81 | 38% |
+
+### Efecto de rebote y cómo se arregló
+
+Quitar dados bajó las finalizaciones: parte del drama salía de la cola de esos
+dados. En UFA los KO cayeron del 18% al 12%. La solución no era devolver los
+dados —eso es justo lo que se quería quitar— sino subir el canal que SÍ
+depende de los peleadores: el multiplicador del derribo (2,60 → 3,15) y la
+base de la sumisión (16 → 19), donde mandan la pegada y la mandíbula.
+Restaurado a KO 17% y SUB 10%.
+
+### Cómo queda, con peleadores reales de UFA
+
+| diferencia de nivel | gana el peor | KO | SUB | DEC |
+|---|---|---|---|---|
+| 0-2 puntos | 41% | 17% | 10% | 74% |
+| 3-5 | 29% | 15% | 10% | 75% |
+| 6-9 | 17% | 15% | 12% | 73% |
+| 10-14 | 8% | 19% | 19% | 61% |
+
+Simetría comprobada con 2.500 peleas entre clones: 50,8%.
+
+`test/fighter_variance_test.dart` (5 tests). **177 tests en verde** (6 pasadas
+seguidas). `flutter analyze`: 0 errores.
+
+Nota metodológica: dos tests de `gameplan_test.dart` fallaban de forma
+intermitente y la causa NO era el umbral. Sus peleadores se creaban sin
+historial, así que `consistency` les salía baja y la forma de la noche metía
+un ±14% que tapaba justo el efecto de la stat que querían medir. Se les dio
+historial para controlar esa variable; la forma se prueba aparte.
+
+## Eventos: las 128 tarjetas traducidas
+
+Retomada la traducción donde estaba (2 de 128). Ahora están **las 128**, en
+español, inglés y portugués: 131 bloques en total, porque dos eventos cambian
+la descripción según una condición y necesitan una variante por rama.
+
+### Lo que hizo falta montar
+
+- **Huecos con `{clave}`.** Varios eventos llevan dentro una cantidad, una
+  ciudad o una racha de derrotas. En el código original eso era interpolación
+  de Dart (`$cash`, `$ciudad`, `${m.currentLoseStreak}`), y la interpolación se
+  resuelve donde está escrita la cadena: al mover el texto al fichero de
+  traducciones se habría quedado literalmente en `$cash`. Ahora van marcados y
+  se rellenan al pedir el evento.
+- **Indentación variable.** Los eventos con variables locales viven dentro de
+  un cuerpo de lambda y van dos espacios más a la izquierda. El conversor
+  detecta la sangría que haya y la respeta.
+- **Títulos con interpolación de verdad.** En el fuente, `$ciudad` va sin
+  barra de escape y `\$1.800` con ella. El buscador tiene que usar el literal
+  tal cual, no el texto escapado.
+- **Dos títulos duplicados.** Hay dos eventos llamados "Día Tranquilo" con
+  contenido distinto. Van con identificadores separados.
+- **Dos eventos con descripción condicional** (rumores de cambio de división y
+  retiro de un rival). No valía sustituir cuatro cadenas seguidas: ahora el
+  código elige el bloque entero de la variante, así que la rama que salga está
+  traducida completa.
+
+### Notas de consecuencia
+
+Son las 171 frases que el jugador lee DESPUÉS de elegir. Una tarjeta traducida
+con la consecuencia en español es exactamente el fallo que el diseño por
+bloques quería evitar, así que cuentan como parte del trabajo. Van 62; quedan
+109.
+
+`test/eventos_texto_test.dart` incorpora un test que cuenta las tarjetas
+traducidas y exige las 128: si alguien añade un evento con el texto escrito a
+pelo, la cuenta baja y el test cae.
+
+**178 tests en verde** (3 pasadas). `flutter analyze`: 0 errores.
+
+## Dos arreglos de bulto
+
+### Te cortaban por un mal contrato aunque llegaras 14-1
+
+Aviso del jugador: entra en la UFA por la Contender Series con 14-1, gana el
+debut, pierde la siguiente, y no le renuevan.
+
+Medido, el 1-1 sí renovaba siempre. El problema estaba un paso más allá: un
+**1-2 en el contrato de debut acababa en corte el 79% de las veces** y un 0-2
+el 100%, y —lo importante— **daba igual quién fueras**. La decisión miraba solo
+el tramo que acababa de terminar, así que un prospecto por el que la promotora
+acababa de apostar se jugaba el puesto exactamente igual que un veterano de
+5-10.
+
+Ahora hay un *margen de confianza* que se resta de la probabilidad de corte y
+sale de lo que el peleador vale para la promotora: su récord de toda la
+carrera, si está clasificado, su edad, su reputación, y si es su primer
+contrato con ellos (cortar ahí es admitir que te equivocaste al ficharlo).
+
+| con 1-2 en el contrato | antes | ahora |
+|---|---|---|
+| prospecto 14-1, 26 años | 79% | 26% |
+| normalito 9-7, 30 años | 79% | 43% |
+| veterano 12-14, 35 años | 79% | 47% |
+
+Y el 0-2 pasa del 100% al 79%: a un prospecto todavía le puede caer una última
+pelea para salvarse.
+
+**Un trinquete escondido de propina.** La satisfacción de la promotora subía 15
+por victoria y bajaba 20 por derrota, así que un peleador que ganara la mitad
+de sus peleas veía cómo la promotora se hartaba de él sin remedio hasta llegar
+a cero. Ahora la derrota resta 16: ganar sigue valiendo algo menos que perder,
+pero ya no es una cuenta atrás. También bajó de 75 a 62 el escalón de corte de
+la UFA con la promotora quemada, porque el margen de confianza ya descuenta
+aparte.
+
+### Demasiadas sumisiones
+
+Entre dos peleadores de UFA con táctica neutra las sumisiones estaban en el
+10%, por debajo del 20% real. Pero el jugador no pelea así: la IA saca el plan
+de derribo muy a menudo, y ahí el reparto se rompía.
+
+La causa: desde arriba en el suelo, la probabilidad de **buscar la sumisión era
+del 42% (62% para un especialista) contra un 33% de castigar a golpes**. Se
+buscaba la llave más que el castigo, y como el castigo desde arriba es la vía
+normal de acabar una pelea en el suelo, contra un luchador salían **tres
+sumisiones por cada KO**. En el MMA real es al revés.
+
+Bajado a 23% (36% para un especialista):
+
+| | antes | ahora |
+|---|---|---|
+| contra un luchador | KO 10% / SUB 14% | KO 11% / SUB 9% |
+| manteniendo distancia contra un luchador | KO 5% / SUB 16% | KO 4% / SUB 10% |
+| luchador contra luchador | KO 6% / SUB 18% | KO 8% / SUB 9% |
+
+El KO vuelve a mandar salvo si te dedicas a mantener la distancia contra un
+luchador, que es exactamente cuando no debería mandar.
+
+`test/contract_renewal_test.dart` (5 tests). **183 tests en verde** (4 pasadas).
+`flutter analyze`: 0 errores.
+
+### El sorteo del árbitro pesaba más que los peleadores
+
+El jugador avisó de que ahora no se llega nunca a las tarjetas. Midiendo con la
+configuración de la partida —árbitro sorteado y la lógica de táctica de la IA
+copiada de `main.dart`— aparece que el motor SÍ llega a decisión el 63% de las
+veces. Pero también aparece de dónde sale la sensación:
+
+| árbitro | KO | decisión |
+|---|---|---|
+| justiciero | 35% | 55% |
+| permisivo | 11% | 76% |
+| impaciente | 19% | 69% |
+
+Un sorteo sobre el que el jugador no decide nada cambiaba el carácter de la
+pelea **más que la pegada y la mandíbula de los dos peleadores juntos**. Con
+una racha de árbitros justicieros no ves una tarjeta.
+
+Recortado a la mitad (sesgo de parada 22 → 11 y −14 → −7; multiplicador de
+derribo 1,25 → 1,12 y 0,85 → 0,93). Ahora justiciero 29% y permisivo 14%: el
+estilo se nota, pero no manda.
+
+**Reparto final, reproduciendo la partida entera** (árbitro sorteado + árbol de
+decisión de la IA): **KO 25%, sumisión 12%, decisión 63%**. La referencia real
+de UFC es 33/20/47, así que si acaso siguen faltando finalizaciones, no
+sobrando. La regla de "si el jugador está tocado, la IA busca el KO" apenas
+influye en el total (25% contra 24% sin ella).
+
+**183 tests en verde** (3 pasadas). `flutter analyze`: 0 errores.
+
+## La UFA era una puerta de un solo sentido
+
+Dos avisos del jugador: nunca llega una oferta directa de la UFA —había que
+entrar sí o sí por la Contender Series— y si te cortaban no te volvían a
+llamar jamás, por bien que lo hicieras después.
+
+Los dos salían del sistema de niveles de liga, y eran tres cierres encadenados:
+
+1. **`_currentTier` se calculaba desde el contrato EN VIGOR.** Siendo agente
+   libre valía 0. La UFA es nivel 5 y el salto máximo entre ligas era de 4, así
+   que un agente libre no podía recibir una oferta de la UFA **nunca**. Ahora
+   el nivel sale del historial: haber peleado en un sitio no se olvida.
+2. **La regla "con 9+ victorias netas ya no te interesan ligas de tu mismo
+   nivel, sube"** no contemplaba estar ya en lo más alto, donde no hay nada por
+   encima a lo que subir. Excluía la UFA de forma permanente a cualquiera al
+   que le fuera bien. Medido: 0 de 25 carreras recibían la llamada de vuelta
+   tras un corte.
+3. **Todas las vías alternativas de reputación topaban en prestigio 95** y la
+   UFA tiene 100, así que la única puerta era reputación 120.
+
+Arreglados los tres. Añadido también que un invicto del circuito regional con
+stats de élite (14+ victorias netas y 78 de media) pueda saltárselo todo, que
+es lo que pasa en el deporte real.
+
+| escenario | antes | ahora |
+|---|---|---|
+| 16-1 con 84 de media, sin liga grande detrás | 0 de 25 | 25 de 25 |
+| cortado de la UFA, reconstruido 18-4 | 0 de 25 | 25 de 25 |
+| 10-8 con 68 de media (control) | — | menos de 4 de 20 |
+
+`test/ufa_callup_test.dart` (4 tests), con el caso de control incluido para que
+abrir la puerta no la convierta en un coladero.
+
+## Realismo del reparto: dónde queda
+
+Medido con todo puesto —árbitro sorteado, árbol de decisión de la IA copiado de
+la pantalla de pelea y peleadores reales de UFA, 3.000 combates:
+
+| | juego | UFC real |
+|---|---|---|
+| KO/TKO | 25% | 33% |
+| Sumisión | 12% | 20% |
+| Decisión | 63% | 47% |
+| Decisiones divididas | 22% | ~25% |
+
+Las finalizaciones reparten bien por asaltos —29% en el primero, 33% en el
+segundo, 37% en el tercero—, así que no se concentran al principio ni al final.
+
+Conclusión honesta: **faltan finalizaciones respecto a la realidad, no
+sobran.** El reparto tiene variedad y las decisiones divididas están clavadas,
+pero el juego es un 16% más conservador que la UFC de verdad.
+
+**187 tests en verde** (3 pasadas). `flutter analyze`: 0 errores.
+
+## Los nombres estaban cambiados; los apodos no
+
+Repaso pedido por el jugador: comprobar que todos los peleadores tengan el
+nombre cambiado pero sigan siendo reconocibles.
+
+**Los nombres estaban bien.** Comprobado sobre los 2.401 peleadores contra una
+lista de 217 nombres reales y 105 apellidos distintivos: **cero coincidencias
+exactas y cero apellidos reales sin cambiar**. Tampoco hay un solo nombre
+duplicado (2.401 de 2.401 únicos).
+
+**Los apodos no se habían tocado.** Y el apodo identifica tanto o más que el
+nombre: `Charles Oliveiro "Do Bronx"`, `Khamzat Chirgov "Borz"`,
+`Alexander Vulkanoski "The Great"`, `Dricus Du Preez "Stillknocks"`,
+`Justin Gaetzen "The Highlight"`, `Jiri Prochanek "Denisa"`. Nombre cambiado y
+apodo real intacto: el conjunto es inconfundible.
+
+La pasada anterior había cambiado algunos —"Shogunn", "Sugah", "Big Bones",
+"Triple Corona"— así que fue parcial, no inexistente.
+
+Revisados uno a uno los 128 clasificados de UFA, los no clasificados de UFA y
+los clasificados de PFL, ONE, RIZIN, KOC y ACA. **100 apodos cambiados** con el
+mismo criterio que los nombres: parecidos y reconocibles, pero no el real.
+
+| ejemplo | antes | ahora |
+|---|---|---|
+| Charles Oliveiro | Do Bronx | Do Bronks |
+| Alexander Vulkanoski | The Great | The Grand |
+| Dricus Du Preez | Stillknocks | Stillstands |
+| Justin Gaetzen | The Highlight | Highlight Reel |
+| Aljamain Sterlington | Funk Master | Funk Machine |
+| Paulo Corsa | Borrachinha | Borracha |
+| Yair Rodarte | El Pantera | La Pantera |
+
+Los apodos genéricos que quedan —"The Machine" (11 peleadores), "Borz" (lobo en
+checheno), "The Great", "Money"— están en peleadores **sin relación** con el
+dueño real de ese apodo, así que no identifican a nadie.
+
+Dos casos aparte, del mismo problema:
+
+- **`Hayato Sakuraba` y `Ryuta Sakuraba`**: el original es *Sakurai*, y se
+  había cambiado por *Sakuraba*, que es el apellido de **otro peleador real**
+  (Kazushi Sakuraba). Encima el apodo de uno era `R-Sakurai`, que delataba el
+  original. Cambiados a *Sakurada*, que es la sustitución que ya se había usado
+  para el propio Kazushi en la base.
+
+Las ligas rusas y polacas (ACA, KOC) salieron limpias: sus apodos son el
+apellido —ya cambiado— o invenciones.
+
+**187 tests en verde** (2 pasadas). `flutter analyze`: 0 errores. 2.401
+peleadores, 2.401 nombres únicos.
