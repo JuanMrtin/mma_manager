@@ -1,0 +1,137 @@
+// Una noche entera por la pantalla real: pesaje, campana, pelea, resultado y rueda
+// de prensa, ganando el cinturón. Cada pieza tiene su test; este comprueba que se
+// encadenan y que lo que se anota al final es lo que se vio.
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mma_manager/fighter.dart';
+import 'package:mma_manager/fighter_database.dart';
+import 'package:mma_manager/home_screen.dart';
+import 'package:mma_manager/league.dart';
+import 'package:mma_manager/manager.dart';
+import 'package:mma_manager/peso.dart';
+import 'package:mma_manager/theme/app_theme.dart';
+import 'package:mma_manager/theme/promo_skin.dart';
+
+const _peso = 'Lightweight (155 lbs)';
+
+Manager _noche() {
+  final l = availableLeagues.firstWhere((x) => x.acronym == 'UFA');
+  final yo = Fighter(
+    name: 'Juan Prueba', nickname: '', age: 28, weightClass: _peso,
+    striking: 90, grappling: 90, submissions: 90, takedownDefense: 90,
+    power: 90, cardio: 90, chin: 90, discipline: 80,
+    injuryProneness: 90, fightIq: 90, charisma: 70,
+  )
+    ..rank = 1
+    ..wins = 12
+    ..losses = 1;
+  final m = Manager(name: 'P', currentFighter: yo)
+    ..initGlobalFighters(generateDatabase())
+    ..isProfessional = true
+    ..money = 100000
+    ..currentLeague = l
+    ..fightsLeftOnContract = 3
+    ..contractSize = 4
+    ..currentContractPurse = l.basePurse;
+  m.currentLeagueOffer = null;
+  final campeon = m.getLeagueRanking(l).firstWhere((f) => f.rank == 0);
+  campeon
+    ..striking = 30
+    ..power = 30
+    ..chin = 30
+    ..cardio = 30
+    ..grappling = 30
+    ..takedownDefense = 30
+    ..fightIq = 30;
+  m.scheduledFight = ScheduledFight(campeon, m.week, m.month, m.year, 180000);
+  // Un corte pequeño: el pesaje se da siempre, sin hospital.
+  yo
+    ..masaMagraKg = limiteKg(_peso) * 0.93
+    ..techoMagraKg = limiteKg(_peso)
+    ..currentWeightKg = limiteKg(_peso) * 1.02;
+  return m;
+}
+
+Future<void> _espera(WidgetTester t) async {
+  for (int i = 0; i < 8; i++) {
+    await t.pump(const Duration(milliseconds: 80));
+  }
+}
+
+Future<void> _toca(WidgetTester t, String texto) async {
+  final f = find.textContaining(texto);
+  expect(f, findsWidgets, reason: 'no encuentro "$texto"');
+  await t.tap(f.last, warnIfMissed: false);
+  await _espera(t);
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  testWidgets('ganar el cinturón, del pesaje a la rueda de prensa', (t) async {
+    t.view.physicalSize = const Size(1200, 2400);
+    t.view.devicePixelRatio = 1.5;
+    addTearDown(t.view.reset);
+    PromoSkin.setLeague('UFA');
+
+    final m = _noche();
+    await t.pumpWidget(MaterialApp(
+      theme: AppTheme.theme,
+      builder: (ctx, c) => MediaQuery(
+        data: MediaQuery.of(ctx).copyWith(disableAnimations: true),
+        child: c!,
+      ),
+      home: HomeScreen(manager: m),
+    ));
+    await _espera(t);
+
+    await _toca(t, 'IR AL PESAJE');
+    await _toca(t, 'CARGA DE AGUA');
+    // El resultado del pesaje se enseña: antes no se veía si habías dado el peso.
+    expect(find.textContaining('Pesas'), findsNothing);
+    expect(find.text('PESAJE OFICIAL'), findsOneWidget);
+    expect(find.textContaining('Das el peso'), findsOneWidget);
+    // A veces es el rival quien no da el peso: se pelea igualmente.
+    if (find.text('Pelear igualmente').evaluate().isNotEmpty) await _toca(t, 'Pelear igualmente');
+    await _toca(t, 'Entendido');
+    await _toca(t, 'A PELEAR!');
+    await t.pump(const Duration(seconds: 1));
+    expect(find.textContaining(RegExp('a 5 asaltos', caseSensitive: false)), findsWidgets,
+        reason: 'un título se anuncia a cinco asaltos');
+    await _toca(t, 'CAMPANA');
+
+    for (int i = 0; i < 40 && find.text('SIGUIENTE MINUTO').evaluate().isNotEmpty; i++) {
+      await t.tap(find.text('SIGUIENTE MINUTO'), warnIfMissed: false);
+      await t.pump(const Duration(milliseconds: 250));
+      await t.pump(const Duration(seconds: 2));
+    }
+    await _toca(t, 'VER EL RESULTADO');
+    await t.pump(const Duration(seconds: 1));
+
+    if (find.text('VER LA TARJETA OFICIAL').evaluate().isNotEmpty) {
+      await _toca(t, 'VER LA TARJETA OFICIAL');
+    }
+    await t.pump(const Duration(seconds: 4));
+
+    expect(find.text('VICTORIA'), findsOneWidget);
+    await _toca(t, 'CONTINUAR');
+
+    expect(find.text('RUEDA DE PRENSA'), findsOneWidget, reason: 'ganar un cinturón es noticia');
+    await t.tap(find.textContaining('Esto no ha hecho más que empezar'));
+    await _espera(t);
+    expect(find.textContaining('quiere ser un campeón activo'), findsOneWidget);
+    await _toca(t, 'CONTINUAR');
+
+    expect(find.text('RUEDA DE PRENSA'), findsNothing);
+    final yo = m.currentFighter;
+    expect(yo.rank, 0);
+    expect(yo.history.first.porTitulo, isTrue);
+    expect(m.historiaDelCinturon('UFA', _peso).first.nombre, yo.name);
+    expect(m.socialNewsFeed.first, contains('campeón activo'));
+
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 6));
+  }, timeout: const Timeout(Duration(minutes: 2)));
+}

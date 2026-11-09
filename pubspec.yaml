@@ -1,5 +1,5 @@
 name: mma_manager
-description: "A new Flutter project."
+description: "Carrera de MMA: de amateur a campeón del mundo."
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -14,6 +14,8 @@ dependencies:
   shared_preferences: ^2.3.0
   google_mobile_ads: ^5.1.0
   http: ^1.6.0
+  audioplayers: ^6.7.1
+  lottie: ^3.6.1
 
 dev_dependencies:
   flutter_test:
@@ -22,3 +24,35 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  assets:
+    - assets/animations/fireworks.json
+    - assets/audio/
+
+  # Oswald y Roboto van empaquetadas: el juego no depende de la red para pintar
+  # su propia interfaz.
+  fonts:
+    - family: Oswald
+      fonts:
+        - asset: assets/fonts/Oswald-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Oswald-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Oswald-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Oswald-Bold.ttf
+          weight: 700
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Roboto-Black.ttf
+          weight: 900
+    # Los emojis del texto se dibujan como iconos propios.
+    - family: GameIcons
+      fonts:
+        - asset: assets/fonts/GameIcons.otf

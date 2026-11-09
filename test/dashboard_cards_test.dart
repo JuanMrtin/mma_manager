@@ -11,6 +11,7 @@ import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
+import 'package:mma_manager/widgets/kit.dart';
 
 Fighter _f(String n) => Fighter(
       name: n, nickname: 'El Test', age: 27,
@@ -39,7 +40,7 @@ void main() {
     m.currentOffer = FightOffer(_f('Rival Peligroso'), 5, 3, 2026, 2500);
 
     await _pump(tester, m);
-    expect(find.text('OFERTA DE PELEA'), findsOneWidget);
+    expect(find.byType(FightPoster), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -105,7 +106,7 @@ void main() {
         _f('Nombre Larguísimo De Peleador'), 5, 3, 2026, 150000);
 
     await _pump(tester, m);
-    expect(find.text('OFERTA DE PELEA'), findsOneWidget,
+    expect(find.byType(FightPoster), findsOneWidget,
         reason: 'la tarjeta tiene que llegar a pintarse a este ancho');
 
     // Se cuentan los desbordes en vez de exigir cero: hay 3 preexistentes

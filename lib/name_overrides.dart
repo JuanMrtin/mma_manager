@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fighter.dart';
 import 'league.dart';
+import 'nombres_reales.dart';
 
 /// Renombrado local de promotoras y peleadores, al estilo de los editores de
 /// World of Mixed Martial Arts.
@@ -38,7 +39,10 @@ class NameOverrides {
       }
       final d = jsonDecode(raw);
       if (d is Map) {
-        _mapa = d.map((k, v) => MapEntry(k.toString(), v.toString()));
+        // Los renombrados hechos sobre los nombres cambiados por derechos
+        // apuntan ahora al nombre real.
+        _mapa = d.map((k, v) =>
+            MapEntry(kNombresReales[k.toString()] ?? k.toString(), v.toString()));
       }
     } catch (_) {
       // Un JSON corrupto no puede impedir que el juego arranque.
@@ -93,11 +97,28 @@ class NameOverrides {
   ///
   /// Se llama con la salida de `generateDatabase()`, antes de que el Manager
   /// la reparta por ligas.
-  static void aplicarAPeleadores(List<Fighter> fighters) {
-    if (_mapa.isEmpty) return;
+  ///
+  /// También vale para un mundo restaurado de una partida: por eso parte de
+  /// `nombreOriginal` y deshace los renombrados que el jugador haya quitado.
+  ///
+  /// Devuelve los cambios hechos (nombre anterior → nombre nuevo): una partida
+  /// guardada tiene que renombrar también lo que recuerda por nombre, o el
+  /// mismo peleador queda con dos identidades.
+  static Map<String, String> aplicarAPeleadores(List<Fighter> fighters) {
+    final Map<String, String> cambios = {};
     for (final f in fighters) {
-      final nuevo = _mapa[f.name];
-      if (nuevo != null) f.name = nuevo;
+      final String antes = f.name;
+      final String base = f.nombreOriginal ?? f.name;
+      final String? nuevo = _mapa[base];
+      if (nuevo != null) {
+        f.nombreOriginal = base;
+        f.name = nuevo;
+      } else if (f.nombreOriginal != null) {
+        f.name = base;
+        f.nombreOriginal = null;
+      }
+      if (f.name != antes) cambios[antes] = f.name;
     }
+    return cambios;
   }
 }

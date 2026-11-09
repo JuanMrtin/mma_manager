@@ -4,7 +4,6 @@
 // camp, cerré la app y al volver el panel decía "Esperando la llamada de los
 // promotores". `scheduledFight` no se serializaba, así que se perdían el
 // rival, la fecha, la bolsa y todo el camp invertido — sin ningún aviso.
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mma_manager/manager.dart';

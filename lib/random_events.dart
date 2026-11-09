@@ -1,29 +1,36 @@
 // ============================================================================
 // CATÁLOGO DE EVENTOS ALEATORIOS
 //
-// Antes esto era un `switch` de 33 casos dentro de manager.dart con dos
-// problemas gordos:
+// Rehecho de cero en noviembre de 2026. El catálogo de antes tenía 128
+// eventos y muchos decían una cosa y hacían otra: "tu rival da positivo y se
+// cancela la pelea", "te ofrecen pelear fuera", "un título interino", "tu
+// rival no da el peso, ¿peso pactado?"... y la pelea seguía firmada, con el
+// mismo rival y la misma fecha. Solo se movían la moral y la fatiga. Otros
+// salían en cualquier momento: hablaban del corte de peso sin pelea a la
+// vista. El jugador: "elimínalos todos porque hay muchos que están muy mal y
+// no tienen lógica".
 //
-//  1. **El jugador no veía nada.** La UI llamaba al handler y refrescaba. Si
-//     el efecto era +2 de disciplina, no había forma de saber que había
-//     pasado algo: parecía que el botón no hacía nada.
-//  2. **Algunas opciones de verdad no hacían nada.** Media docena solo
-//     cerraban el evento, y las que costaban dinero fallaban EN SILENCIO si
-//     no llegabas: `if (m.money >= 3000) { ... }` sin rama else.
+// Las reglas del catálogo nuevo:
 //
-// Ahora cada opción devuelve el texto de lo que ha hecho, y ese texto lo
-// construye el propio `_Efecto` a medida que aplica los cambios: es imposible
-// que lo que se enseña se desvíe de lo que se ha aplicado. Ninguna rama puede
-// quedarse vacía porque el tipo de retorno obliga a decir algo.
-//
-// Los eventos son builders que pueden devolver null cuando no encajan con el
-// estado de la partida (uno de campeón sin cinturón, uno de deudas con la
-// cuenta llena). El selector baraja y coge el primero que aplique, así que los
-// eventos contextuales solo salen cuando tienen sentido.
+//  1. **Lo que dice, pasa.** Si te cambian el rival, `scheduledFight` tiene
+//     otro rival; si se aplaza, otra fecha; si te ofrecen una pelea, queda
+//     firmada. Cada opción devuelve el texto que construye `_Efecto` a medida
+//     que aplica los cambios, así que lo que se enseña es lo que se ha hecho.
+//  2. **Solo sale cuando encaja.** Cada evento mira el estado de la partida y
+//     devuelve null si no tiene sentido: los de la pelea, solo con pelea
+//     firmada y tiempo por delante; los de pago, solo si te llega el dinero;
+//     los de fama, solo en ligas con nombre.
+//  3. **Pequeños.** Un punto de un atributo, algo de fatiga o de moral, un
+//     dinero acorde a tu bolsa. Ninguno decide una carrera.
+//  4. **Nada que ya resuelva otra parte del juego.** Que tu rival falle el
+//     peso se decide en el pesaje; la rueda de prensa y los patrocinios tienen
+//     sus propias tarjetas.
 // ============================================================================
 import 'dart:math';
+import 'fighter.dart';
 import 'manager.dart';
 import 'eventos_texto.dart';
+import 'peso.dart' show esPesoPesado, kg, pct1;
 
 /// Devuelve null si el evento no encaja con la situación actual.
 typedef EventBuilder = RandomEvent? Function(Manager m, Random rng);
@@ -36,118 +43,129 @@ class _Efecto {
   final List<String> _partes = [];
   _Efecto(this.m);
 
+  Fighter get _f => m.currentFighter;
+
+  /// Apunta lo que de verdad ha cambiado. Con la moral a 98, "+6 moral" son
+  /// dos puntos, y eso es lo que se dice; si ya estaba en el tope, no se dice
+  /// nada.
+  _Efecto _apunta(num antes, num despues, String que) {
+    final int d = (despues - antes).round();
+    if (d != 0) _partes.add('${_s(d)} $que');
+    return this;
+  }
+
   _Efecto dinero(int n) {
-    m.money += n;
-    _partes.add(n >= 0 ? '+\$$n' : '-\$${-n}');
+    m.apuntar('Eventos', n);
+    _partes.add(n >= 0 ? '+${_usd(n)}' : '-${_usd(-n)}');
     return this;
   }
 
   _Efecto moral(int n) {
-    m.currentFighter.morale = (m.currentFighter.morale + n).clamp(0, 100);
-    _partes.add('${_s(n)} moral');
-    return this;
+    final int a = _f.morale;
+    _f.morale = (a + n).clamp(0, 100);
+    return _apunta(a, _f.morale, 'moral');
   }
 
   _Efecto fatiga(int n) {
-    m.fatigue = (m.fatigue + n).clamp(0.0, 100.0);
-    _partes.add('${_s(n)} fatiga');
-    return this;
+    final double a = m.fatigue;
+    m.fatigue = (a + n).clamp(0.0, 100.0);
+    return _apunta(a, m.fatigue, 'fatiga');
   }
 
   _Efecto carisma(int n) {
-    m.currentFighter.charisma = (m.currentFighter.charisma + n).clamp(0, 99);
-    _partes.add('${_s(n)} carisma');
-    return this;
+    final int a = _f.charisma;
+    _f.charisma = (a + n).clamp(0, 99);
+    return _apunta(a, _f.charisma, 'carisma');
   }
 
   _Efecto disciplina(int n) {
-    m.currentFighter.discipline = (m.currentFighter.discipline + n).clamp(0, 99);
-    _partes.add('${_s(n)} disciplina');
-    return this;
+    final int a = _f.discipline;
+    _f.discipline = (a + n).clamp(0, 99);
+    return _apunta(a, _f.discipline, 'disciplina');
   }
 
   _Efecto iq(int n) {
-    m.currentFighter.fightIq = (m.currentFighter.fightIq + n).clamp(0, 99);
-    _partes.add('${_s(n)} visión de pelea');
-    return this;
+    final int a = _f.fightIq;
+    _f.fightIq = (a + n).clamp(0, 99);
+    return _apunta(a, _f.fightIq, 'visión de pelea');
   }
 
   _Efecto cardio(int n) {
-    m.currentFighter.cardio = (m.currentFighter.cardio + n)
-        .clamp(0, m.currentFighter.maxCardio);
-    _partes.add('${_s(n)} cardio');
-    return this;
-  }
-
-  _Efecto chin(int n) {
-    m.currentFighter.chin =
-        (m.currentFighter.chin + n).clamp(0, m.currentFighter.maxChin);
-    _partes.add('${_s(n)} barbilla');
-    return this;
+    final int a = _f.cardio;
+    _f.cardio = (a + n).clamp(0, _f.maxCardio);
+    return _apunta(a, _f.cardio, 'cardio');
   }
 
   _Efecto pegada(int n) {
-    m.currentFighter.striking = (m.currentFighter.striking + n).clamp(0, 99);
-    _partes.add('${_s(n)} striking');
-    return this;
+    final int a = _f.striking;
+    _f.striking = (a + n).clamp(0, 99);
+    return _apunta(a, _f.striking, 'striking');
   }
 
   _Efecto lucha(int n) {
-    m.currentFighter.grappling = (m.currentFighter.grappling + n).clamp(0, 99);
-    _partes.add('${_s(n)} lucha');
-    return this;
+    final int a = _f.grappling;
+    _f.grappling = (a + n).clamp(0, 99);
+    return _apunta(a, _f.grappling, 'lucha');
   }
 
   _Efecto sumisiones(int n) {
-    m.currentFighter.submissions =
-        (m.currentFighter.submissions + n).clamp(0, 99);
-    _partes.add('${_s(n)} sumisiones');
-    return this;
+    final int a = _f.submissions;
+    _f.submissions = (a + n).clamp(0, 99);
+    return _apunta(a, _f.submissions, 'sumisiones');
   }
 
   _Efecto potencia(int n) {
-    m.currentFighter.power =
-        (m.currentFighter.power + n).clamp(0, m.currentFighter.maxPower);
-    _partes.add('${_s(n)} potencia');
-    return this;
+    final int a = _f.power;
+    _f.power = (a + n).clamp(0, _f.maxPower);
+    return _apunta(a, _f.power, 'potencia');
   }
 
   _Efecto defensaDerribo(int n) {
-    m.currentFighter.takedownDefense =
-        (m.currentFighter.takedownDefense + n).clamp(0, 99);
-    _partes.add('${_s(n)} defensa de derribo');
-    return this;
+    final int a = _f.takedownDefense;
+    _f.takedownDefense = (a + n).clamp(0, 99);
+    return _apunta(a, _f.takedownDefense, 'defensa de derribo');
+  }
+
+  /// injuryProneness es RESISTENCIA a lesionarse: más es mejor.
+  _Efecto propension(int n) {
+    final int a = _f.injuryProneness;
+    _f.injuryProneness = (a + n).clamp(0, 99);
+    return _apunta(a, _f.injuryProneness, 'resistencia a lesiones');
   }
 
   _Efecto reputacion(int n) {
     m.bonusReputation += n;
-    _partes.add('${_s(n)} reputación');
-    return this;
+    return _apunta(0, n, 'reputación');
+  }
+
+  _Efecto promotora(int n) {
+    final int a = m.promoterSatisfaction;
+    m.promoterSatisfaction = (a + n).clamp(0, 100);
+    return _apunta(a, m.promoterSatisfaction, 'satisfacción de la promotora');
   }
 
   _Efecto seguidores(int n) {
-    if (n >= 0) {
-      m.currentFighter.gainFollowers(n);
-    } else {
-      m.currentFighter.socialMediaFollowers =
-          (m.currentFighter.socialMediaFollowers + n).clamp(0, 1 << 30);
+    final int a = _f.socialMediaFollowers;
+    _f.socialMediaFollowers = (a + n).clamp(0, 1 << 30);
+    final int d = _f.socialMediaFollowers - a;
+    if (d != 0) {
+      final String k = d.abs() >= 1000 ? '${(d.abs() / 1000).round()}K' : '${d.abs()}';
+      _partes.add(d > 0 ? '+$k seguidores' : '-$k seguidores');
     }
-    final String k = '${(n.abs() / 1000).round()}K';
-    _partes.add(n >= 0 ? '+$k seguidores' : '-$k seguidores');
     return this;
   }
 
-  _Efecto lesion(int semanas) {
-    m.injuredWeeks = (m.injuredWeeks + semanas).clamp(0, 52);
-    _partes.add('$semanas ${semanas == 1 ? "semana" : "semanas"} de baja');
+  /// Una baja de [avances] (de dos días). Si no llegas a la pelea firmada, la
+  /// pelea se cae, y el texto lo dice.
+  _Efecto lesion(int avances) {
+    _partes.add(m.bajaPorEvento(avances));
     return this;
   }
 
-  _Efecto propension(int n) {
-    m.currentFighter.injuryProneness =
-        (m.currentFighter.injuryProneness + n).clamp(0, 99);
-    // injuryProneness es RESISTENCIA a lesionarse: más es mejor.
-    _partes.add(n >= 0 ? '+$n resistencia a lesiones' : '$n resistencia a lesiones');
+  /// Kilos de golpe, que el cuerpo devuelve solo con los días.
+  _Efecto kilos(double n) {
+    final String ahora = m.cambiarPeso(n);
+    _partes.add('+${kg(n)} (pesas $ahora)');
     return this;
   }
 
@@ -169,2070 +187,425 @@ class _Efecto {
 
 _Efecto _e(Manager m) => _Efecto(m);
 
-/// Atajo para el caso "cuesta dinero": si no llega, no se traga la elección en
-/// silencio — se dice claramente y hay una consecuencia real (frustración).
-String _sinFondos(Manager m, int coste, String queQuerias) {
-  return _e(m)
-      .moral(-5)
-      .nota(notaEv('sinDinero',
-          {'coste': '\$$coste', 'que': queQuerias}))
-      .texto;
+/// Dinero como lo enseña el resto del juego (`fmtDinero` en `widgets/kit.dart`,
+/// que no se importa aquí para no meter la interfaz en la lógica).
+String _usd(int n) {
+  if (n >= 1000000) return '\$${(n / 1000000).toStringAsFixed(n >= 10000000 ? 1 : 2)}M';
+  if (n >= 10000) return '\$${(n / 1000).toStringAsFixed(1)}K';
+  return '\$$n';
 }
+
+/// Una opción que cuesta [coste]. Los eventos de pago solo salen si te llega,
+/// pero el dinero puede haberse ido entre que sale y eliges: entonces no se
+/// cobra nada y se dice.
+String _pagar(Manager m, int coste, _Efecto Function(_Efecto e) que) {
+  if (m.money < coste) return _e(m).nota(notaEv('sinDinero', {'coste': _usd(coste)})).texto;
+  return que(_e(m).dinero(-coste)).texto;
+}
+
+/// Una cantidad proporcional a tu bolsa, entre [minimo] y [maximo] y
+/// redondeada a 50: en la AFL un seminario no puede costar lo mismo que en la
+/// UFA.
+int _importe(Manager m, double fraccion, int minimo, int maximo) =>
+    ((m.bolsaDeReferencia * fraccion).clamp(minimo, maximo) / 50).round() * 50;
+
+/// Seguidores que da salir en algún sitio: más cuanto más se ve tu liga.
+int _fans(Manager m, int base) => max(500, (base * (0.3 + m.exposicion) / 100).round() * 100);
+
+/// Hay pelea firmada (no del K.O.T.S.) y faltan al menos [minimo] avances.
+bool _conPelea(Manager m, int minimo) {
+  final sf = m.scheduledFight;
+  return sf != null && !sf.isKotsFight && m.weeksUntilFight() >= minimo;
+}
+
+/// Los eventos de fama solo llaman a quien pelea en una liga con nombre: a un
+/// desconocido de la AFL no le ofrecen la tele ni un anuncio nacional.
+bool _sinNombre(Manager m, int prestigio) => (m.currentLeague?.prestige ?? 0) < prestigio;
+
+/// Récord y puesto, para presentar a un rival: "12-2-0, #7".
+String _ficha(Fighter r) =>
+    '${r.wins}-${r.losses}-${r.draws}${r.rank >= 1 && r.rank <= 15 ? ', #${r.rank}' : ''}';
+
+/// Las cuatro cadenas del evento [id], con sus huecos rellenos, y sus dos
+/// opciones.
+RandomEvent _tarjeta(String id, Map<String, String>? valores,
+    String Function(Manager) a, String Function(Manager) b) {
+  final t = evento(id, valores);
+  return RandomEvent(t[0], t[1], t[2], t[3], a, b);
+}
+
+String _ahorras(Manager m) => _e(m).nota(notaEv('ahorras')).texto;
 
 // ============================================================================
 // EL CATÁLOGO
 // ============================================================================
 
-/// Envuelve un evento que solo tiene sentido con una pelea firmada.
-///
-/// Sin esto salían cosas como "llegar bien al sábado" o "cancelan tu pelea"
-/// en mitad de un parón, con el panel diciendo "Esperando la llamada de los
-/// promotores". Devolver null hace que el generador pruebe con otro evento.
-///
-/// OJO al ampliar la lista de frases: comparar "el camp" como subcadena casa
-/// también con "el campeonato" y "el campamento", y acaba exigiendo pelea a
-/// eventos genéricos que deben poder salir en un parón.
-EventBuilder _soloConPelea(EventBuilder b) =>
-    (m, rng) => m.scheduledFight == null ? null : b(m, rng);
+class _Plantilla {
+  const _Plantilla(this.id, this.crear, {this.riesgo = false});
+  final String id;
+  final EventBuilder crear;
 
-final List<EventBuilder> kEventBuilders = <EventBuilder>[
-  // ── Prensa, redes y fama ────────────────────────────────────────────────
-  (m, rng) => RandomEvent(
-        evento('polemicaRedes')[0],
-        evento('polemicaRedes')[1],
-        evento('polemicaRedes')[2],
-        evento('polemicaRedes')[3],
-        (m) => _e(m)
-            .carisma(5)
-            .seguidores(25000 + rng.nextInt(30) * 1000)
-            .moral(-10)
-            .noticia('${m.currentFighter.name} responde al fuego con fuego. El pique escala.')
-            .texto,
-        (m) => _e(m).disciplina(3).moral(3).nota(notaEv('polemicaRedes.b')).texto,
-      ),
+  /// Puede acabar en lesión: no sale en un avance de descanso.
+  final bool riesgo;
+}
 
-  (m, rng) => RandomEvent(
-        evento('podcast')[0],
-        evento('podcast')[1],
-        evento('podcast')[2],
-        evento('podcast')[3],
-        (m) => _e(m)
-            .carisma(5)
-            .seguidores(20000 + rng.nextInt(50) * 1000)
-            .fatiga(4)
-            .texto,
-        (m) => _e(m).disciplina(2).iq(1).nota(notaEv('podcast.b')).texto,
-      ),
+RandomEvent? _familiaDeVisita(Manager m, Random rng) => _tarjeta('familiaDeVisita', null,
+    (m) => _e(m).moral(6).fatiga(-5).texto,
+    (m) => _e(m).disciplina(1).nota(notaEv('familiaDeVisita.b')).texto);
 
-  (m, rng) => RandomEvent(
-        evento('videoViral')[0],
-        evento('videoViral')[1],
-        evento('videoViral')[2],
-        evento('videoViral')[3],
-        (m) => _e(m)
-            .seguidores(40000 + rng.nextInt(m.currentFighter.charisma + 1) * 1500)
-            .carisma(2)
-            .moral(8)
-            .texto,
-        (m) => _e(m)
-            .seguidores(22000)
-            .disciplina(2)
-            .noticia('${m.currentFighter.name} se hace viral y no dice nada. Eso también habla.')
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('apodoMeme')[0],
-        evento('apodoMeme')[1],
-        evento('apodoMeme')[2],
-        evento('apodoMeme')[3],
-        (m) => _e(m)
-            .dinero(2500 + rng.nextInt(8) * 500)
-            .carisma(3)
-            .seguidores(45000)
-            .moral(-4)
-            .nota(notaEv('apodoMeme.a'))
-            .texto,
-        (m) => _e(m).disciplina(3).seguidores(-8000).nota(notaEv('apodoMeme.b')).texto,
-      ),
-
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('provocacionRival')[0],
-        evento('provocacionRival')[1],
-        evento('provocacionRival')[2],
-        evento('provocacionRival')[3],
-        (m) => _e(m)
-            .carisma(2)
-            .moral(8)
-            .seguidores(30000 + rng.nextInt(25) * 1000)
-            .noticia('🔥 El pique entre ${m.currentFighter.name} y su rival está en todos los titulares.')
-            .texto,
-        (m) => _e(m).disciplina(3).iq(1).texto,
-      )),
-
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('planFiltrado')[0],
-        evento('planFiltrado')[1],
-        evento('planFiltrado')[2],
-        evento('planFiltrado')[3],
-        (m) => _e(m)
-            .iq(3)
-            .fatiga(12)
-            .moral(-6)
-            .nota(notaEv('planFiltrado.a'))
-            .texto,
-        (m) => _e(m)
-            .disciplina(2)
-            .iq(-1)
-            .nota(notaEv('planFiltrado.b'))
-            .texto,
-      )),
-
-  (m, rng) => RandomEvent(
-        evento('reportajeBarrio')[0],
-        evento('reportajeBarrio')[1],
-        evento('reportajeBarrio')[2],
-        evento('reportajeBarrio')[3],
-        (m) => _e(m)
-            .carisma(4)
-            .seguidores(35000)
-            .moral(-8)
-            .nota(notaEv('reportajeBarrio.a'))
-            .texto,
-        (m) => _e(m).carisma(1).disciplina(2).seguidores(8000).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('videoAntiguo')[0],
-        evento('videoAntiguo')[1],
-        evento('videoAntiguo')[2],
-        evento('videoAntiguo')[3],
-        (m) => _e(m)
-            .carisma(2)
-            .moral(-5)
-            .reputacion(1)
-            .noticia('${m.currentFighter.name} da la cara por un vídeo antiguo. Se le reconoce el gesto.')
-            .texto,
-        (m) => _e(m)
-            .seguidores(-15000)
-            .disciplina(2)
-            .nota(notaEv('videoAntiguo.b'))
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('comentarEvento')[0],
-        evento('comentarEvento')[1],
-        evento('comentarEvento')[2],
-        evento('comentarEvento')[3],
-        (m) => _e(m)
-            .dinero(1800)
-            .carisma(3)
-            .iq(2)
-            .seguidores(12000)
-            .nota(notaEv('comentarEvento.a'))
-            .texto,
-        (m) => _e(m).disciplina(2).fatiga(6).nota(notaEv('comentarEvento.b')).texto,
-      ),
-
-  // ── Dinero y negocios ───────────────────────────────────────────────────
-  (m, rng) => RandomEvent(
-        evento('anuncioSpot')[0],
-        evento('anuncioSpot')[1],
-        evento('anuncioSpot')[2],
-        evento('anuncioSpot')[3],
-        (m) => _e(m).dinero(5000).fatiga(8).carisma(1).texto,
-        (m) => _e(m).moral(5).disciplina(2).texto,
-      ),
-
-  (m, rng) {
-    final int cash = 1500 + rng.nextInt(4) * 500;
-    return RandomEvent(
-      evento('marcaLocal', {'cash': '\$$cash'})[0],
-      evento('marcaLocal', {'cash': '\$$cash'})[1],
-      evento('marcaLocal', {'cash': '\$$cash'})[2],
-      evento('marcaLocal', {'cash': '\$$cash'})[3],
-      (m) => _e(m).dinero(cash).carisma(1).texto,
-      (m) => _e(m).disciplina(2).moral(2).texto,
-    );
-  },
-
-  (m, rng) => RandomEvent(
-        evento('clasesParticulares')[0],
-        evento('clasesParticulares')[1],
-        evento('clasesParticulares')[2],
-        evento('clasesParticulares')[3],
-        (m) => _e(m)
-            .dinero(1200)
-            .fatiga(10)
-            .iq(1)
-            .nota(notaEv('clasesParticulares.a'))
-            .texto,
-        (m) => _e(m).fatiga(-12).moral(6).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('clinicaMma')[0],
-        evento('clinicaMma')[1],
-        evento('clinicaMma')[2],
-        evento('clinicaMma')[3],
+final List<_Plantilla> _kCatalogo = [
+  // ── La pelea firmada ────────────────────────────────────────────────────
+  // Tu rival se lesiona: o cambias de rival, o se mueve la fecha. Las dos
+  // cosas pasan de verdad. Contra el campeón no hay sustituto que valga.
+  _Plantilla('rivalLesionado', (m, rng) {
+    if (!_conPelea(m, 5)) return null;
+    final Fighter? nuevo = m.sustitutoDelRival(rng);
+    if (nuevo == null) return null;
+    final String rival = m.scheduledFight!.opponent.name;
+    final int retraso = 12 + rng.nextInt(5);
+    final String dias = '${retraso * 2}';
+    return _tarjeta('rivalLesionado', {'rival': rival, 'nuevo': nuevo.name, 'ficha': _ficha(nuevo), 'dias': dias},
         (m) {
-          if (m.money < 8000) return _sinFondos(m, 8000, 'entrar en el negocio');
-          return _e(m)
-              .dinero(-8000)
-              .carisma(3)
-              .reputacion(4)
-              .seguidores(25000)
-              .noticia('💼 ${m.currentFighter.name} abre una clínica de MMA con un socio local.')
-              .texto;
-        },
-        (m) => _e(m)
-            .disciplina(1)
-            .nota(notaEv('clinicaMma.b'))
-            .texto,
-      ),
-
-  (m, rng) {
-    final int deuda = 3000 + rng.nextInt(6) * 500;
-    return RandomEvent(
-      evento('cartaHacienda', {'deuda': '\$$deuda'})[0],
-      evento('cartaHacienda', {'deuda': '\$$deuda'})[1],
-      evento('cartaHacienda', {'deuda': '\$$deuda'})[2],
-      evento('cartaHacienda', {'deuda': '\$$deuda'})[3],
-      (m) => _e(m)
-          .dinero(-deuda)
-          .moral(-5)
-          .disciplina(2)
-          .nota(notaEv('cartaHacienda.a'))
-          .texto,
-      (m) => _e(m)
-          .dinero(-(deuda * 1.4).round())
-          .moral(-12)
-          .nota(notaEv('cartaHacienda.b'))
-          .texto,
-    );
-  },
-
-  (m, rng) => RandomEvent(
-        evento('companeroPideDinero')[0],
-        evento('companeroPideDinero')[1],
-        evento('companeroPideDinero')[2],
-        evento('companeroPideDinero')[3],
-        (m) {
-          if (m.money < 800) return _sinFondos(m, 800, 'echarle un cable');
-          return _e(m)
-              .dinero(-800)
-              .moral(8)
-              .nota(notaEv('companeroPideDinero.a'))
-              .texto;
-        },
-        (m) => _e(m).moral(-6).nota(notaEv('companeroPideDinero.b')).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('robanCoche')[0],
-        evento('robanCoche')[1],
-        evento('robanCoche')[2],
-        evento('robanCoche')[3],
-        (m) {
-          if (m.money < 2500) return _sinFondos(m, 2500, 'reponer el material');
-          return _e(m).dinero(-2500).moral(-6).texto;
-        },
-        (m) => _e(m)
-            .moral(-12)
-            .disciplina(2)
-            .nota(notaEv('robanCoche.b'))
-            .texto,
-      ),
-
-  (m, rng) => (m.money < 60000)
-      ? null
-      : RandomEvent(
-          evento('tentacionCoche')[0],
-          evento('tentacionCoche')[1],
-          evento('tentacionCoche')[2],
-          evento('tentacionCoche')[3],
-          (m) => _e(m)
-              .dinero(-45000)
-              .moral(20)
-              .carisma(3)
-              .seguidores(30000)
-              .disciplina(-3)
-              .nota(notaEv('tentacionCoche.a'))
-              .texto,
-          (m) => _e(m)
-              .disciplina(4)
-              .iq(1)
-              .nota(notaEv('tentacionCoche.b'))
-              .texto,
-        ),
-
-  (m, rng) => (m.money > 2000)
-      ? null
-      : RandomEvent(
-          evento('prestamoTurbio')[0],
-          evento('prestamoTurbio')[1],
-          evento('prestamoTurbio')[2],
-          evento('prestamoTurbio')[3],
-          (m) => _e(m)
-              .dinero(6000)
-              .moral(-10)
-              .disciplina(-3)
-              .nota(notaEv('prestamoTurbio.a'))
-              .texto,
-          (m) => _e(m)
-              .disciplina(4)
-              .moral(-4)
-              .nota(notaEv('prestamoTurbio.b'))
-              .texto,
-        ),
-
-  // ── Entrenamiento y cuerpo ──────────────────────────────────────────────
-  (m, rng) => RandomEvent(
-        evento('seminarioLegendario')[0],
-        evento('seminarioLegendario')[1],
-        evento('seminarioLegendario')[2],
-        evento('seminarioLegendario')[3],
-        (m) {
-          if (m.money < 3000) return _sinFondos(m, 3000, 'la entrada');
-          return _e(m).dinero(-3000).lucha(2).iq(3).texto;
-        },
-        (m) => _e(m)
-            .disciplina(1)
-            .nota(notaEv('seminarioLegendario.b'))
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('entrenoExtremo')[0],
-        evento('entrenoExtremo')[1],
-        evento('entrenoExtremo')[2],
-        evento('entrenoExtremo')[3],
-        (m) {
-          if (rng.nextInt(100) < 62) {
-            return _e(m).cardio(2).fatiga(30).moral(5).texto;
-          }
-          return _e(m)
-              .lesion(2)
-              .fatiga(40)
-              .nota(notaEv('entrenoExtremo.b'))
-              .texto;
-        },
-        (m) => _e(m).disciplina(-2).fatiga(-5).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('sustoSparring')[0],
-        evento('sustoSparring')[1],
-        evento('sustoSparring')[2],
-        evento('sustoSparring')[3],
-        (m) => _e(m).fatiga(10).iq(1).texto,
-        (m) {
-          if (rng.nextBool()) {
-            return _e(m)
-                .lesion(2)
-                .fatiga(20)
-                .noticia('${m.currentFighter.name} sufre un percance en el sparring.')
-                .texto;
-          }
-          return _e(m).chin(2).moral(5).fatiga(20).texto;
-        },
-      ),
-
-  (m, rng) {
-    final camps = ['Bangkok', 'Las Vegas', 'Ámsterdam', 'Tokio', 'São Paulo', 'Dagestán'];
-    final ciudad = camps[rng.nextInt(camps.length)];
-    return RandomEvent(
-      evento('campEnCiudad', {'ciudad': ciudad})[0],
-      evento('campEnCiudad', {'ciudad': ciudad})[1],
-      evento('campEnCiudad', {'ciudad': ciudad})[2],
-      evento('campEnCiudad', {'ciudad': ciudad})[3],
-      (m) {
-        if (m.money < 3000) return _sinFondos(m, 3000, 'el viaje');
-        return _e(m)
-            .dinero(-3000)
-            .iq(4)
-            .cardio(2)
-            .disciplina(2)
-            .seguidores(20000)
-            .fatiga(15)
-            .noticia('✈️ ${m.currentFighter.name} vuelve de $ciudad con el nivel cambiado.')
-            .texto;
-      },
-      (m) => _e(m).moral(5).fatiga(-8).texto,
-    );
-  },
-
-  (m, rng) => RandomEvent(
-        evento('campAltura')[0],
-        evento('campAltura')[1],
-        evento('campAltura')[2],
-        evento('campAltura')[3],
-        (m) {
-          if (m.money < 4000) return _sinFondos(m, 4000, 'el campamento');
-          return _e(m).dinero(-4000).cardio(4).fatiga(25).moral(-5).texto;
-        },
-        (m) => _e(m).disciplina(1).fatiga(-5).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('excampeonGuantes')[0],
-        evento('excampeonGuantes')[1],
-        evento('excampeonGuantes')[2],
-        evento('excampeonGuantes')[3],
-        (m) {
-          if (rng.nextInt(100) < 75) {
-            return _e(m)
-                .iq(3)
-                .pegada(1)
-                .moral(6)
-                .fatiga(12)
-                .nota(notaEv('excampeonGuantes.a'))
-                .texto;
-          }
-          return _e(m)
-              .lesion(1)
-              .iq(2)
-              .fatiga(15)
-              .nota(notaEv('excampeonGuantes.b'))
-              .texto;
-        },
-        (m) => _e(m).disciplina(2).moral(-3).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('crossBoxeo')[0],
-        evento('crossBoxeo')[1],
-        evento('crossBoxeo')[2],
-        evento('crossBoxeo')[3],
-        (m) => _e(m).pegada(2).potencia(1).lucha(-1).fatiga(10).texto,
-        (m) => _e(m).disciplina(2).iq(1).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('seleccionGrappling')[0],
-        evento('seleccionGrappling')[1],
-        evento('seleccionGrappling')[2],
-        evento('seleccionGrappling')[3],
-        (m) => _e(m)
-            .lucha(2)
-            .sumisiones(2)
-            .fatiga(18)
-            .reputacion(2)
-            .noticia('${m.currentFighter.name} compite en el nacional de grappling.')
-            .texto,
-        (m) => _e(m).disciplina(2).fatiga(-5).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('especialistaTdd')[0],
-        evento('especialistaTdd')[1],
-        evento('especialistaTdd')[2],
-        evento('especialistaTdd')[3],
-        (m) {
-          if (m.money < 1500) return _sinFondos(m, 1500, 'las sesiones');
-          return _e(m).dinero(-1500).defensaDerribo(3).fatiga(8).texto;
-        },
-        (m) => _e(m)
-            .disciplina(1)
-            .fatiga(-4)
-            .nota(notaEv('especialistaTdd.b'))
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('fisioConfianza')[0],
-        evento('fisioConfianza')[1],
-        evento('fisioConfianza')[2],
-        evento('fisioConfianza')[3],
-        (m) {
-          if (m.money < 2000) return _sinFondos(m, 2000, 'el ciclo');
-          return _e(m).dinero(-2000).fatiga(-45).moral(10).propension(2).texto;
-        },
-        (m) => _e(m)
-            .fatiga(5)
-            .nota(notaEv('fisioConfianza.b'))
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('crioterapia')[0],
-        evento('crioterapia')[1],
-        evento('crioterapia')[2],
-        evento('crioterapia')[3],
-        (m) {
-          if (m.money < 1200) return _sinFondos(m, 1200, 'el bono');
-          return _e(m).dinero(-1200).fatiga(-25).propension(1).texto;
-        },
-        (m) => _e(m).fatiga(-10).moral(2).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('psicologo')[0],
-        evento('psicologo')[1],
-        evento('psicologo')[2],
-        evento('psicologo')[3],
-        (m) {
-          if (m.money < 1500) return _sinFondos(m, 1500, 'el ciclo');
-          return _e(m).dinero(-1500).moral(15).iq(2).disciplina(2).texto;
-        },
-        (m) => _e(m).moral(-3).nota(notaEv('psicologo.b')).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('nutricionistaNuevo')[0],
-        evento('nutricionistaNuevo')[1],
-        evento('nutricionistaNuevo')[2],
-        evento('nutricionistaNuevo')[3],
-        (m) {
-          if (m.money < 900) return _sinFondos(m, 900, 'el nutricionista');
-          return _e(m).dinero(-900).cardio(2).fatiga(-10).texto;
-        },
-        (m) => _e(m)
-            .fatiga(6)
-            .nota(notaEv('nutricionistaNuevo.b'))
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('suplementosDudosos')[0],
-        evento('suplementosDudosos')[1],
-        evento('suplementosDudosos')[2],
-        evento('suplementosDudosos')[3],
-        (m) {
-          if (rng.nextInt(100) < 30) {
-            return _e(m)
-                .lesion(4)
-                .moral(-25)
-                .reputacion(-6)
-                .noticia('⚠️ ${m.currentFighter.name} da positivo por un suplemento contaminado. Suspensión.')
-                .texto;
-          }
-          return _e(m).cardio(2).potencia(2).moral(-5).texto;
-        },
-        (m) => _e(m).disciplina(4).moral(3).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('gimnasioRoto')[0],
-        evento('gimnasioRoto')[1],
-        evento('gimnasioRoto')[2],
-        evento('gimnasioRoto')[3],
-        (m) {
-          if (m.money < 1000) return _sinFondos(m, 1000, 'la reparación');
-          return _e(m).dinero(-1000).moral(4).nota(notaEv('gimnasioRoto.a')).texto;
-        },
-        (m) => _e(m)
-            .fatiga(10)
-            .moral(-8)
-            .nota(notaEv('gimnasioRoto.b'))
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('tormentaGym')[0],
-        evento('tormentaGym')[1],
-        evento('tormentaGym')[2],
-        evento('tormentaGym')[3],
-        (m) => _e(m).disciplina(3).fatiga(6).cardio(1).texto,
-        (m) => _e(m).fatiga(-20).moral(8).disciplina(-1).texto,
-      ),
-
-  // ── Cuerpo, peso y salud ────────────────────────────────────────────────
-  (m, rng) => RandomEvent(
-        evento('intoxicacion')[0],
-        evento('intoxicacion')[1],
-        evento('intoxicacion')[2],
-        evento('intoxicacion')[3],
-        (m) {
-          if (m.money < 1000) return _sinFondos(m, 1000, 'el hospital');
-          return _e(m).dinero(-1000).fatiga(8).texto;
-        },
-        (m) => _e(m).moral(-20).fatiga(25).cardio(-1).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('accidenteCasa')[0],
-        evento('accidenteCasa')[1],
-        evento('accidenteCasa')[2],
-        evento('accidenteCasa')[3],
-        (m) => _e(m)
-            .lesion(1)
-            .propension(2)
-            .nota(notaEv('accidenteCasa.a'))
-            .texto,
-        (m) {
-          if (rng.nextInt(100) < 45) {
-            return _e(m)
-                .lesion(3)
-                .propension(-3)
-                .nota(notaEv('accidenteCasa.b'))
-                .texto;
-          }
-          return _e(m).fatiga(15).nota(notaEv('accidenteCasa.c')).texto;
-        },
-      ),
-
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('viejaLesion')[0],
-        evento('viejaLesion')[1],
-        evento('viejaLesion')[2],
-        evento('viejaLesion')[3],
-        (m) {
-          if (m.money < 2000) return _sinFondos(m, 2000, 'la revisión');
-          return _e(m).dinero(-2000).propension(5).fatiga(-10).texto;
+          m.cambiarRival(nuevo);
+          return _e(m).nota(notaEv('rivalLesionado.a', {'nuevo': nuevo.name})).texto;
         },
         (m) {
-          if (rng.nextInt(3) == 0) {
-            return _e(m).lesion(3).fatiga(15).propension(-2).texto;
-          }
-          return _e(m).fatiga(15).nota(notaEv('viejaLesion.b')).texto;
-        },
-      )),
+          m.aplazarPelea(retraso);
+          return _e(m).nota(notaEv('rivalLesionado.b', {'rival': rival, 'dias': dias})).texto;
+        });
+  }),
 
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('corteInfernal')[0],
-        evento('corteInfernal')[1],
-        evento('corteInfernal')[2],
-        evento('corteInfernal')[3],
-        (m) => _e(m)
-            .cardio(-2)
-            .fatiga(28)
-            .moral(-8)
-            .nota(notaEv('corteInfernal.a'))
-            .texto,
-        (m) => _e(m)
-            .fatiga(12)
-            .disciplina(3)
-            .nota(notaEv('corteInfernal.b'))
-            .texto,
-      )),
+  _Plantilla('videoDelRival', (m, rng) {
+    if (!_conPelea(m, 4)) return null;
+    return _tarjeta('videoDelRival', {'rival': m.scheduledFight!.opponent.name},
+        (m) => _e(m).iq(1).fatiga(-8).texto,
+        (m) => _e(m).cardio(1).fatiga(8).texto);
+  }),
 
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('catchweight')[0],
-        evento('catchweight')[1],
-        evento('catchweight')[2],
-        evento('catchweight')[3],
-        (m) => _e(m)
-            .dinero(4000)
-            .reputacion(2)
-            .moral(-5)
-            .nota(notaEv('catchweight.a'))
-            .texto,
-        (m) => _e(m)
-            .disciplina(3)
-            .reputacion(-1)
-            .nota(notaEv('catchweight.b'))
-            .texto,
-      )),
+  // Un sparring que imita al rival: contra un luchador se entrena la defensa
+  // del derribo; contra un pegador, la lectura.
+  _Plantilla('sparringEspejo', (m, rng) {
+    if (!_conPelea(m, 5)) return null;
+    final Fighter r = m.scheduledFight!.opponent;
+    final int coste = _importe(m, 0.2, 200, 3000);
+    if (m.money < coste * 2) return null;
+    final bool luchador = r.grappling + r.submissions > r.striking + r.power;
+    return _tarjeta(luchador ? 'sparringLuchador' : 'sparringPegador', {'rival': r.name, 'coste': _usd(coste)},
+        (m) => _pagar(m, coste, (e) => luchador ? e.defensaDerribo(2).fatiga(6) : e.iq(2).fatiga(6)),
+        _ahorras);
+  }),
 
-  (m, rng) => RandomEvent(
-        evento('antidopaje5am')[0],
-        evento('antidopaje5am')[1],
-        evento('antidopaje5am')[2],
-        evento('antidopaje5am')[3],
-        (m) => _e(m).disciplina(2).fatiga(6).texto,
-        (m) => _e(m).carisma(5).disciplina(-5).seguidores(12000).texto,
-      ),
-
-  // ── Vida personal ───────────────────────────────────────────────────────
-  (m, rng) => RandomEvent(
-        evento('cenaFamiliar')[0],
-        evento('cenaFamiliar')[1],
-        evento('cenaFamiliar')[2],
-        evento('cenaFamiliar')[3],
-        (m) => _e(m).moral(15).fatiga(3).texto,
-        (m) => _e(m).disciplina(2).moral(-6).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('parejaPideTiempo')[0],
-        evento('parejaPideTiempo')[1],
-        evento('parejaPideTiempo')[2],
-        evento('parejaPideTiempo')[3],
-        (m) => _e(m).moral(20).fatiga(-10).texto,
-        (m) => _e(m).disciplina(3).moral(-10).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('cumpleanos')[0],
-        evento('cumpleanos')[1],
-        evento('cumpleanos')[2],
-        evento('cumpleanos')[3],
-        (m) => _e(m).moral(18).fatiga(20).disciplina(-3).texto,
-        (m) => _e(m).moral(8).disciplina(2).fatiga(-5).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('hermanoQuiereEntrenar')[0],
-        evento('hermanoQuiereEntrenar')[1],
-        evento('hermanoQuiereEntrenar')[2],
-        evento('hermanoQuiereEntrenar')[3],
-        (m) => _e(m)
-            .moral(12)
-            .fatiga(6)
-            .iq(1)
-            .nota(notaEv('hermanoQuiereEntrenar.a'))
-            .texto,
-        (m) => _e(m).disciplina(1).moral(-4).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('cartaFan')[0],
-        evento('cartaFan')[1],
-        evento('cartaFan')[2],
-        evento('cartaFan')[3],
-        (m) => _e(m).carisma(2).moral(20).seguidores(12000).texto,
-        (m) => _e(m).moral(25).iq(1).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('charlaColegio')[0],
-        evento('charlaColegio')[1],
-        evento('charlaColegio')[2],
-        evento('charlaColegio')[3],
-        (m) => _e(m).carisma(3).moral(12).reputacion(2).fatiga(4).texto,
-        (m) => _e(m).moral(-5).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('hospitalInfantil')[0],
-        evento('hospitalInfantil')[1],
-        evento('hospitalInfantil')[2],
-        evento('hospitalInfantil')[3],
-        (m) => _e(m).carisma(3).moral(18).reputacion(2).texto,
-        (m) => _e(m).moral(-8).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('peleaDeBar')[0],
-        evento('peleaDeBar')[1],
-        evento('peleaDeBar')[2],
-        evento('peleaDeBar')[3],
-        (m) {
-          if (rng.nextBool()) {
-            return _e(m).carisma(8).seguidores(20000).texto;
-          }
-          return _e(m)
-              .lesion(1)
-              .moral(-10)
-              .reputacion(-2)
-              .nota(notaEv('peleaDeBar.a'))
-              .texto;
-        },
-        (m) => _e(m).carisma(-5).disciplina(3).texto,
-      ),
-
-  // ── Carrera y decisiones grandes ────────────────────────────────────────
-  (m, rng) => RandomEvent(
-        evento('hollywood')[0],
-        evento('hollywood')[1],
-        evento('hollywood')[2],
-        evento('hollywood')[3],
-        (m) => _e(m)
-            .dinero(15000)
-            .carisma(10)
-            .seguidores(60000)
-            .fatiga(20)
-            .cardio(-1)
-            .nota(notaEv('hollywood.a'))
-            .texto,
-        (m) => _e(m).disciplina(5).moral(3).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('documentalCarrera')[0],
-        evento('documentalCarrera')[1],
-        evento('documentalCarrera')[2],
-        evento('documentalCarrera')[3],
-        (m) => _e(m)
-            .seguidores(50000 + rng.nextInt(30) * 1000)
-            .carisma(4)
-            .fatiga(14)
-            .texto,
-        (m) => _e(m).disciplina(3).iq(1).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('realityShow')[0],
-        evento('realityShow')[1],
-        evento('realityShow')[2],
-        evento('realityShow')[3],
-        (m) => _e(m)
-            .dinero(20000)
-            .seguidores(120000)
-            .carisma(6)
-            .cardio(-3)
-            .disciplina(-4)
-            .fatiga(15)
-            .noticia('📺 ${m.currentFighter.name} entra en un reality. El gimnasio no opina lo mismo.')
-            .texto,
-        (m) => _e(m).disciplina(4).reputacion(1).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('videojuegoLicencia')[0],
-        evento('videojuegoLicencia')[1],
-        evento('videojuegoLicencia')[2],
-        evento('videojuegoLicencia')[3],
-        (m) => _e(m).dinero(7000).seguidores(40000).carisma(2).texto,
-        (m) => _e(m).disciplina(2).nota(notaEv('videojuegoLicencia.b')).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('otroAgente')[0],
-        evento('otroAgente')[1],
-        evento('otroAgente')[2],
-        evento('otroAgente')[3],
-        (m) => _e(m).reputacion(3).carisma(2).seguidores(15000).moral(-5).texto,
-        (m) => _e(m).moral(10).disciplina(2).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('coachSeMarcha')[0],
-        evento('coachSeMarcha')[1],
-        evento('coachSeMarcha')[2],
-        evento('coachSeMarcha')[3],
-        (m) {
-          if (m.money < 5000) return _sinFondos(m, 5000, 'la mudanza');
-          return _e(m)
-              .dinero(-5000)
-              .iq(3)
-              .disciplina(2)
-              .moral(-8)
-              .nota(notaEv('coachSeMarcha.a'))
-              .texto;
-        },
-        (m) => _e(m)
-            .moral(-12)
-            .iq(-1)
-            .nota(notaEv('coachSeMarcha.b'))
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('beefVestuario')[0],
-        evento('beefVestuario')[1],
-        evento('beefVestuario')[2],
-        evento('beefVestuario')[3],
-        (m) {
-          if (rng.nextInt(100) < 60) {
-            return _e(m).moral(8).reputacion(1).fatiga(12).texto;
-          }
-          return _e(m)
-              .lesion(1)
-              .moral(-10)
-              .nota(notaEv('beefVestuario.a'))
-              .texto;
-        },
-        (m) => _e(m).disciplina(3).iq(1).moral(4).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('promotorTurbio')[0],
-        evento('promotorTurbio')[1],
-        evento('promotorTurbio')[2],
-        evento('promotorTurbio')[3],
-        (m) => _e(m)
-            .moral(-20)
-            .disciplina(-5)
-            .reputacion(-3)
-            .nota(notaEv('promotorTurbio.a'))
-            .texto,
-        (m) => _e(m)
-            .disciplina(5)
-            .moral(10)
-            .reputacion(2)
-            .nota(notaEv('promotorTurbio.b'))
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('cazatalentos')[0],
-        evento('cazatalentos')[1],
-        evento('cazatalentos')[2],
-        evento('cazatalentos')[3],
-        (m) {
-          if (rng.nextInt(100) < 55) {
-            return _e(m)
-                .reputacion(5)
-                .moral(10)
-                .fatiga(18)
-                .noticia('Un ojeador se marcha del gym preguntando por ${m.currentFighter.name}.')
-                .texto;
-          }
-          return _e(m)
-              .fatiga(22)
-              .moral(-8)
-              .nota(notaEv('cazatalentos.a'))
-              .texto;
-        },
-        (m) => _e(m)
-            .reputacion(2)
-            .disciplina(2)
-            .nota(notaEv('cazatalentos.b'))
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('exhibicionBoxeo')[0],
-        evento('exhibicionBoxeo')[1],
-        evento('exhibicionBoxeo')[2],
-        evento('exhibicionBoxeo')[3],
-        (m) => _e(m)
-            .dinero(12000)
-            .seguidores(70000)
-            .carisma(4)
-            .reputacion(-3)
-            .fatiga(12)
-            .nota(notaEv('exhibicionBoxeo.a'))
-            .texto,
-        (m) => _e(m).reputacion(2).disciplina(3).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('eventoBenefico')[0],
-        evento('eventoBenefico')[1],
-        evento('eventoBenefico')[2],
-        evento('eventoBenefico')[3],
-        (m) => _e(m).carisma(3).reputacion(3).moral(12).fatiga(10).texto,
-        (m) => _e(m).moral(-6).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('firmaAutografos')[0],
-        evento('firmaAutografos')[1],
-        evento('firmaAutografos')[2],
-        evento('firmaAutografos')[3],
-        (m) => _e(m).dinero(800).seguidores(9000).carisma(1).fatiga(4).texto,
-        (m) => _e(m).fatiga(-4).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('sesionFotos')[0],
-        evento('sesionFotos')[1],
-        evento('sesionFotos')[2],
-        evento('sesionFotos')[3],
-        (m) => _e(m).carisma(3).seguidores(15000).reputacion(2).fatiga(6).texto,
-        (m) => _e(m)
-            .reputacion(-2)
-            .nota(notaEv('sesionFotos.b'))
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('acusacionEspionaje')[0],
-        evento('acusacionEspionaje')[1],
-        evento('acusacionEspionaje')[2],
-        evento('acusacionEspionaje')[3],
-        (m) => _e(m).carisma(2).seguidores(18000).moral(-4).texto,
-        (m) => _e(m)
-            .reputacion(-2)
-            .disciplina(2)
-            .nota(notaEv('acusacionEspionaje.b'))
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('cursoReglas')[0],
-        evento('cursoReglas')[1],
-        evento('cursoReglas')[2],
-        evento('cursoReglas')[3],
-        (m) {
-          if (m.money < 600) return _sinFondos(m, 600, 'el curso');
-          return _e(m).dinero(-600).iq(3).disciplina(1).texto;
-        },
-        (m) => _e(m)
-            .fatiga(-3)
-            .nota(notaEv('cursoReglas.b'))
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('esquinaCompanero')[0],
-        evento('esquinaCompanero')[1],
-        evento('esquinaCompanero')[2],
-        evento('esquinaCompanero')[3],
-        (m) => _e(m)
-            .iq(2)
-            .moral(8)
-            .fatiga(6)
-            .nota(notaEv('esquinaCompanero.a'))
-            .texto,
-        (m) => _e(m).disciplina(2).moral(-5).texto,
-      ),
-
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('cancelanPelea')[0],
-        evento('cancelanPelea')[1],
-        evento('cancelanPelea')[2],
-        evento('cancelanPelea')[3],
-        (m) => _e(m)
-            .reputacion(2)
-            .fatiga(10)
-            .moral(-5)
-            .noticia('${m.currentFighter.name} pide rival de repuesto de inmediato. La promotora lo agradece.')
-            .texto,
-        (m) => _e(m).fatiga(-25).moral(-10).texto,
-      )),
-
-  (m, rng) => RandomEvent(
-        evento('semanaNegra')[0],
-        evento('semanaNegra')[1],
-        evento('semanaNegra')[2],
-        evento('semanaNegra')[3],
-        (m) => _e(m).iq(2).disciplina(1).fatiga(8).texto,
-        (m) => _e(m).fatiga(-20).moral(15).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('semanaGracia')[0],
-        evento('semanaGracia')[1],
-        evento('semanaGracia')[2],
-        evento('semanaGracia')[3],
-        (m) => _e(m).cardio(2).potencia(1).fatiga(18).texto,
-        (m) => _e(m).iq(1).moral(8).fatiga(-5).texto,
-      ),
-
-  // Este evento y el del retiro de un rival cambian la descripción según una
-  // condición, así que no valía sustituir cuatro cadenas seguidas: se elige el
-  // bloque entero y se reparte. Así la variante sigue traducida completa.
-  (m, rng) {
-    final e = rng.nextBool()
-        ? evento('rumoresDivisionSube')
-        : evento('rumoresDivisionBaja');
-    return RandomEvent(
-        e[0],
-        e[1],
-        e[2],
-        e[3],
-        (m) => _e(m).seguidores(22000).carisma(2).reputacion(2).moral(-3).texto,
-        (m) => _e(m).disciplina(2).moral(6).texto,
-      );
-  },
-
-  (m, rng) => RandomEvent(
-        evento('consejoVeterano')[0],
-        evento('consejoVeterano')[1],
-        evento('consejoVeterano')[2],
-        evento('consejoVeterano')[3],
-        (m) => _e(m).iq(3).disciplina(2).moral(5).texto,
-        (m) => _e(m).moral(-4).nota(notaEv('consejoVeterano.b')).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('crisisConfianza')[0],
-        evento('crisisConfianza')[1],
-        evento('crisisConfianza')[2],
-        evento('crisisConfianza')[3],
-        (m) => _e(m).iq(3).moral(-8).disciplina(2).texto,
-        (m) => _e(m).moral(10).iq(-1).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('sparringLesionado')[0],
-        evento('sparringLesionado')[1],
-        evento('sparringLesionado')[2],
-        evento('sparringLesionado')[3],
-        (m) {
-          if (m.money < 1800) return _sinFondos(m, 1800, 'traer sparring de fuera');
-          return _e(m).dinero(-1800).pegada(1).lucha(1).fatiga(12).texto;
-        },
-        (m) => _e(m)
-            .fatiga(5)
-            .iq(-1)
-            .nota(notaEv('sparringLesionado.b'))
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('convencionAm')[0],
-        evento('convencionAm')[1],
-        evento('convencionAm')[2],
-        evento('convencionAm')[3],
-        (m) {
-          if (m.money < 700) return _sinFondos(m, 700, 'la entrada');
-          return _e(m).dinero(-700).iq(2).sumisiones(1).carisma(1).texto;
-        },
-        (m) => _e(m).fatiga(-5).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('patrocinadorCambio')[0],
-        evento('patrocinadorCambio')[1],
-        evento('patrocinadorCambio')[2],
-        evento('patrocinadorCambio')[3],
-        (m) => _e(m)
-            .dinero(3000)
-            .potencia(1)
-            .defensaDerribo(-2)
-            .nota(notaEv('patrocinadorCambio.a'))
-            .texto,
-        (m) => _e(m).disciplina(3).iq(1).dinero(-1000).nota(notaEv('patrocinadorCambio.b')).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('fanAeropuerto')[0],
-        evento('fanAeropuerto')[1],
-        evento('fanAeropuerto')[2],
-        evento('fanAeropuerto')[3],
-        (m) => _e(m).carisma(2).seguidores(6000).moral(4).texto,
-        (m) => _e(m)
-            .seguidores(-9000)
-            .moral(-5)
-            .nota(notaEv('fanAeropuerto.b'))
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('meetAndGreet')[0],
-        evento('meetAndGreet')[1],
-        evento('meetAndGreet')[2],
-        evento('meetAndGreet')[3],
-        (m) => _e(m).seguidores(25000).carisma(1).moral(12).fatiga(5).texto,
-        (m) => _e(m).disciplina(3).texto,
-      ),
-
-  (m, rng) {
-    final e = m.currentFighter.losses > 0
-        ? evento('retiroRivalQueTeGano')
-        : evento('retiroVeteranoRespetado');
-    return RandomEvent(
-        e[0],
-        e[1],
-        e[2],
-        e[3],
-        (m) => _e(m).carisma(3).moral(10).reputacion(1).texto,
-        (m) => _e(m).disciplina(2).texto,
-      );
-  },
-
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('diaTranquilo')[0],
-        evento('diaTranquilo')[1],
-        evento('diaTranquilo')[2],
-        evento('diaTranquilo')[3],
-        (m) => _e(m).iq(1).fatiga(-10).texto,
-        (m) => _e(m).moral(10).fatiga(-15).texto,
-      )),
-
-  // ── Contextuales: solo salen si encajan ─────────────────────────────────
-  (m, rng) => (m.currentFighter.titleWins == 0)
-      ? null
-      : RandomEvent(
-          evento('desfileCiudad')[0],
-          evento('desfileCiudad')[1],
-          evento('desfileCiudad')[2],
-          evento('desfileCiudad')[3],
-          (m) => _e(m)
-              .carisma(5)
-              .moral(20)
-              .reputacion(4)
-              .seguidores(50000)
-              .fatiga(6)
-              .noticia('🏅 ${m.currentFighter.name} recibe el homenaje de su ciudad.')
-              .texto,
-          (m) => _e(m).disciplina(3).moral(5).texto,
-        ),
-
-  (m, rng) => (m.currentLoseStreak < 2)
-      ? null
-      : RandomEvent(
-          evento('dudaVestuario', {'rachas': m.currentLoseStreak.toString()})[0],
-          evento('dudaVestuario', {'rachas': m.currentLoseStreak.toString()})[1],
-          evento('dudaVestuario', {'rachas': m.currentLoseStreak.toString()})[2],
-          evento('dudaVestuario', {'rachas': m.currentLoseStreak.toString()})[3],
-          (m) => _e(m)
-              .disciplina(4)
-              .fatiga(20)
-              .moral(-5)
-              .nota(notaEv('dudaVestuario.a'))
-              .texto,
-          (m) => _e(m)
-              .moral(15)
-              .iq(2)
-              .fatiga(-15)
-              .nota(notaEv('dudaVestuario.b'))
-              .texto,
-        ),
-
-  (m, rng) => (m.currentFighter.losses > 0 || m.currentFighter.wins < 6)
-      ? null
-      : RandomEvent(
-          evento('pesoInvicto')[0],
-          evento('pesoInvicto')[1],
-          evento('pesoInvicto')[2],
-          evento('pesoInvicto')[3],
-          (m) => _e(m)
-              .carisma(4)
-              .seguidores(35000)
-              .moral(-8)
-              .nota('Cuanto más lo dices, más pesa la mochila.')
-              .texto,
-          (m) => _e(m).disciplina(3).moral(8).iq(1).texto,
-        ),
-
-  (m, rng) => (m.currentFighter.age < 33)
-      ? null
-      : RandomEvent(
-          evento('charlaCoach')[0],
-          evento('charlaCoach')[1],
-          evento('charlaCoach')[2],
-          evento('charlaCoach')[3],
-          (m) => _e(m).fatiga(-18).iq(2).propension(3).texto,
-          (m) => _e(m)
-              .fatiga(12)
-              .propension(-3)
-              .nota('El cuerpo a esta edad no perdona igual.')
-              .texto,
-        ),
-
-  (m, rng) => (!m.isProfessional)
-      ? null
-      : RandomEvent(
-          evento('imagenGimnasio')[0],
-          evento('imagenGimnasio')[1],
-          evento('imagenGimnasio')[2],
-          evento('imagenGimnasio')[3],
-          (m) => _e(m).dinero(2500).carisma(2).seguidores(15000).texto,
-          (m) => _e(m).disciplina(1).texto,
-        ),
-
-  // ══════════════════════════════════════════════════════════════════════
-  // SEGUNDA TANDA
-  //
-  // Mas decisiones del tipo "un borracho la lia en un pub": situaciones
-  // concretas donde eliges y se nota. Todas con consecuencia medible en las
-  // dos ramas — el test del catalogo no deja pasar ninguna que no la tenga.
-  // ══════════════════════════════════════════════════════════════════════
-
-  // ── Calle y confrontacion ───────────────────────────────────────────────
-  (m, rng) => RandomEvent(
-        evento('chavalReta')[0],
-        evento('chavalReta')[1],
-        evento('chavalReta')[2],
-        evento('chavalReta')[3],
-        (m) => _e(m)
-            .carisma(3)
-            .seguidores(18000)
-            .disciplina(2)
-            .noticia('El vídeo de \${m.currentFighter.name} desactivando una bronca con una sonrisa corre por todas partes.')
-            .texto,
-        (m) => _e(m)
-            .reputacion(-3)
-            .seguidores(25000)
-            .moral(-8)
-            .nota('Lo grabaron. Sales como el matón, no como el profesional.')
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('roboMetro')[0],
-        evento('roboMetro')[1],
-        evento('roboMetro')[2],
-        evento('roboMetro')[3],
-        (m) {
-          if (rng.nextInt(100) < 65) {
-            return _e(m)
-                .reputacion(4)
-                .carisma(3)
-                .seguidores(40000)
-                .noticia('🦸 \${m.currentFighter.name} frena un robo en el metro. La prensa lo cuenta en portada.')
-                .texto;
-          }
-          return _e(m)
-              .lesion(2)
-              .reputacion(2)
-              .nota('Uno llevaba navaja. Te llevas un corte en el antebrazo y dos semanas de baja.')
-              .texto;
-        },
-        (m) => _e(m)
-            .disciplina(2)
-            .moral(-10)
-            .nota('Es lo sensato. No evita que te acuerdes esta noche.')
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('porteroProvoca')[0],
-        evento('porteroProvoca')[1],
-        evento('porteroProvoca')[2],
-        evento('porteroProvoca')[3],
-        (m) => _e(m).disciplina(3).fatiga(-3).texto,
-        (m) => _e(m)
-            .reputacion(-2)
-            .seguidores(12000)
-            .moral(-5)
-            .nota('Se lía una discusion tonta y alguien la sube a redes.')
-            .texto,
-      ),
-
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('accidenteTrafico')[0],
-        evento('accidenteTrafico')[1],
-        evento('accidenteTrafico')[2],
-        evento('accidenteTrafico')[3],
-        (m) => _e(m)
-            .reputacion(3)
-            .fatiga(10)
-            .moral(8)
-            .nota('Llegas tarde y con las manos sucias, pero llegas.')
-            .texto,
-        (m) => _e(m)
-            .moral(-15)
-            .disciplina(1)
-            .nota('Das el peso sin problema. No dejas de pensar en ello.')
-            .texto,
-      )),
-
-  // ── Dilemas del vestuario ───────────────────────────────────────────────
-  (m, rng) => RandomEvent(
-        evento('companeroSeDopa')[0],
-        evento('companeroSeDopa')[1],
-        evento('companeroSeDopa')[2],
-        evento('companeroSeDopa')[3],
-        (m) => _e(m)
-            .disciplina(3)
-            .iq(1)
-            .moral(-5)
-            .nota('Se enfada, pero al mes te lo agradece.')
-            .texto,
-        (m) => _e(m)
-            .moral(-8)
-            .propension(-1)
-            .nota('Sigues entrenando con el. El sparring cada vez es más bestia.')
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('puestoDeOtro')[0],
-        evento('puestoDeOtro')[1],
-        evento('puestoDeOtro')[2],
-        evento('puestoDeOtro')[3],
-        (m) => _e(m)
-            .dinero(4000)
-            .reputacion(3)
-            .moral(-12)
-            .nota('El vestuario se entera. Nadie te dice nada, y eso es peor.')
-            .texto,
-        (m) => _e(m)
-            .moral(10)
-            .disciplina(2)
-            .reputacion(-1)
-            .nota('La promotora toma nota de que dijiste que no.')
-            .texto,
-      ),
-
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('novatoEnCamp')[0],
-        evento('novatoEnCamp')[1],
-        evento('novatoEnCamp')[2],
-        evento('novatoEnCamp')[3],
-        (m) => _e(m)
-            .fatiga(6)
-            .iq(1)
-            .moral(6)
-            .nota('Ensenarle te ordena la cabeza. Y te aprieta en el sparring ligero.')
-            .texto,
-        (m) => _e(m).fatiga(-4).disciplina(1).texto,
-      )),
-
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('coachSeEquivoca')[0],
-        evento('coachSeEquivoca')[1],
-        evento('coachSeEquivoca')[2],
-        evento('coachSeEquivoca')[3],
-        (m) => _e(m)
-            .carisma(2)
-            .iq(1)
-            .moral(-6)
-            .nota('Queda raro. El coach no te mira igual esa semana.')
-            .texto,
-        (m) => _e(m).disciplina(3).iq(1).texto,
-      )),
-
-  (m, rng) => RandomEvent(
-        evento('repartoBolsa')[0],
-        evento('repartoBolsa')[1],
-        evento('repartoBolsa')[2],
-        evento('repartoBolsa')[3],
-        (m) => _e(m)
-            .dinero(-1500)
-            .moral(8)
-            .iq(1)
-            .nota('El ambiente del gym mejora de golpe.')
-            .texto,
-        (m) => _e(m)
-            .disciplina(2)
-            .moral(-6)
-            .nota('Tienes razón y aun así se respira tensión.')
-            .texto,
-      ),
-
-  // ── Riesgo y salud ──────────────────────────────────────────────────────
-  (m, rng) => RandomEvent(
-        evento('sparringPesado')[0],
-        evento('sparringPesado')[1],
-        evento('sparringPesado')[2],
-        evento('sparringPesado')[3],
-        (m) {
-          if (rng.nextInt(100) < 55) {
-            return _e(m).chin(2).defensaDerribo(1).fatiga(20).moral(8).texto;
-          }
-          return _e(m)
-              .lesion(2)
-              .fatiga(25)
-              .nota('Te aplasta contra la reja y algo cruje en las costillas.')
-              .texto;
-        },
-        (m) => _e(m).disciplina(2).fatiga(-5).texto,
-      ),
-
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('golpeMano')[0],
-        evento('golpeMano')[1],
-        evento('golpeMano')[2],
-        evento('golpeMano')[3],
-        (m) {
-          if (m.money < 800) return _sinFondos(m, 800, 'la radiografía');
-          return _e(m).dinero(-800).propension(3).fatiga(-5).texto;
+  // Vas pesado de verdad: o pides peso pactado (pagando al rival), o dieta de
+  // choque. Nunca en una pelea por el título, que no admite peso pactado.
+  _Plantilla('vasPesado', (m, rng) {
+    if (!_conPelea(m, 5) || m.weeksUntilFight() > 20) return null;
+    final sf = m.scheduledFight!;
+    if (esPesoPesado(m.pesoDeLaPelea) || m.pesajeDeTitulo || m.peleaEnOtroPeso || sf.kilosPactados > 0) return null;
+    if (m.kilosDeMas < 1.5) return null;
+    final double llegada = m.llegadaPrevista();
+    final int multa = (sf.basePurse * 0.1 / 50).round() * 50;
+    return _tarjeta('vasPesado', {
+          'llegada': kg(llegada),
+          'agua': pct1(m.aguaParaLlegada(llegada)),
+          'limite': kg(m.limiteDeLaPelea + 2.3),
+          'multa': _usd(multa),
         },
         (m) {
-          if (rng.nextInt(100) < 40) {
-            return _e(m)
-                .lesion(4)
-                .potencia(-2)
-                .nota('Era una fisura. Ahora es una fractura en condiciones.')
-                .texto;
-          }
-          return _e(m).fatiga(10).potencia(-1).nota('Aguanta. Duele todo el camp.').texto;
+          m.pactarPeso(2.3);
+          return _e(m).dinero(-multa).nota(notaEv('vasPesado.a', {'limite': kg(m.limiteDeLaPelea)})).texto;
         },
-      )),
+        (m) => _e(m).fatiga(12).nota(notaEv('vasPesado.b', {'peso': m.dietaDeChoque()})).texto);
+  }),
 
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('infiltracion')[0],
-        evento('infiltracion')[1],
-        evento('infiltracion')[2],
-        evento('infiltracion')[3],
-        (m) => _e(m)
-            .cardio(1)
-            .propension(-4)
-            .moral(5)
-            .nota('Llegas entero al sábado. La rodilla te lo cobrará más adelante.')
-            .texto,
-        (m) => _e(m)
-            .fatiga(8)
-            .propension(2)
-            .nota('Peleas con molestias, pero sin hipotecar la rodilla.')
-            .texto,
-      )),
+  _Plantilla('tobilloTorcido', riesgo: true, (m, rng) {
+    if (!_conPelea(m, 6) || !m.isProfessional) return null;
+    final bool seComplica = rng.nextInt(100) < 30;
+    final int baja = 3 + rng.nextInt(3);
+    return _tarjeta('tobilloTorcido', null,
+        (m) => _e(m).fatiga(-15).moral(-3).nota(notaEv('tobilloTorcido.a')).texto,
+        (m) => seComplica
+            ? _e(m).lesion(baja).nota(notaEv('tobilloTorcido.b1')).texto
+            : _e(m).fatiga(6).disciplina(1).nota(notaEv('tobilloTorcido.b2')).texto);
+  }),
 
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('mareoCorte')[0],
-        evento('mareoCorte')[1],
-        evento('mareoCorte')[2],
-        evento('mareoCorte')[3],
-        (m) => _e(m)
-            .fatiga(-15)
-            .propension(3)
-            .moral(-8)
-            .nota('El equipo se asusta. Das el peso por los pelos.')
-            .texto,
-        (m) => _e(m)
-            .cardio(-2)
-            .fatiga(25)
-            .propension(-3)
-            .nota('Das el peso. Llegas al sábado con el deposito en reserva.')
-            .texto,
-      )),
+  _Plantilla('diaDePrensa', (m, rng) {
+    if (!_conPelea(m, 3) || m.weeksUntilFight() > 12 || !m.isProfessional || m.currentLeague == null) return null;
+    final int fans = _fans(m, 4000);
+    return _tarjeta('diaDePrensa', {'rival': m.scheduledFight!.opponent.name},
+        (m) => _e(m).seguidores(fans).carisma(1).fatiga(5).promotora(4).texto,
+        (m) => _e(m).promotora(-4).nota(notaEv('diaDePrensa.b')).texto);
+  }),
 
-  // ── Dinero y tentaciones ────────────────────────────────────────────────
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('apostarPorTi')[0],
-        evento('apostarPorTi')[1],
-        evento('apostarPorTi')[2],
-        evento('apostarPorTi')[3],
+  _Plantilla('rivalProvoca', (m, rng) {
+    if (!_conPelea(m, 3)) return null;
+    final String rival = m.scheduledFight!.opponent.name;
+    final int fans = _fans(m, 6000);
+    return _tarjeta('rivalProvoca', {'rival': rival},
+        (m) => _e(m)
+            .seguidores(fans)
+            .carisma(1)
+            .noticia('${m.currentFighter.name} contesta a $rival. El pique ya está en todas partes.')
+            .texto,
+        (m) => _e(m).disciplina(1).nota(notaEv('rivalProvoca.b')).texto);
+  }),
+
+  // ── Sin pelea firmada ───────────────────────────────────────────────────
+  // A la promotora se le cae alguien y te ofrece el sitio. Aceptar firma la
+  // pelea de verdad, con la fecha y la bolsa que dice la tarjeta, y la tarjeta
+  // avisa de con cuánto llegarías al pesaje.
+  _Plantilla('peleaUltimaHora', (m, rng) {
+    final FightOffer? o = m.ofertaDeUltimaHora(rng);
+    if (o == null) return null;
+    final int avances = m.avancesHasta(o.targetWeek, o.targetMonth, o.targetYear);
+    final double llegada = m.llegadaPrevista(avances: avances);
+    final String dias = '${avances * 2}';
+    return _tarjeta('peleaUltimaHora', {
+          'dias': dias,
+          'rival': o.opponent.name,
+          'ficha': _ficha(o.opponent),
+          'bolsa': _usd(o.purse),
+          'llegada': kg(llegada),
+          'agua': pct1(m.aguaParaOferta(o, llegada)),
+        },
         (m) {
-          if (m.money < 3000) return _sinFondos(m, 3000, 'la apuesta');
-          if (rng.nextInt(100) < 55) {
-            return _e(m)
-                .dinero(2400)
-                .moral(-6)
-                .nota('Sale bien y te llevas el doble. Duermes peor.')
-                .texto;
-          }
-          return _e(m)
-              .dinero(-3000)
-              .moral(-15)
-              .nota('Pierdes la apuesta antes incluso de subirte a la jaula.')
-              .texto;
+          m.firmarUltimaHora(o);
+          return _e(m).promotora(6).nota(notaEv('peleaUltimaHora.a', {'rival': o.opponent.name, 'dias': dias})).texto;
         },
-        (m) => _e(m).disciplina(4).iq(1).texto,
-      )),
+        (m) => _e(m).nota(notaEv('peleaUltimaHora.b')).texto);
+  }),
 
-  (m, rng) => RandomEvent(
-        evento('marcaVapeo')[0],
-        evento('marcaVapeo')[1],
-        evento('marcaVapeo')[2],
-        evento('marcaVapeo')[3],
-        (m) => _e(m)
-            .dinero(6000)
-            .reputacion(-4)
-            .seguidores(-20000)
-            .nota('El dinero entra. Un par de medios te crujen por ello.')
-            .texto,
-        (m) => _e(m)
-            .reputacion(3)
-            .carisma(2)
-            .noticia('\${m.currentFighter.name} rechaza un patrocinio de vapeo. "Mis seguidores son crios."')
-            .texto,
-      ),
+  _Plantilla('vacaciones', (m, rng) {
+    if (m.scheduledFight != null || m.weeksSinceLastFight > 12) return null;
+    if (m.currentFighter.history.isEmpty && m.amateurHistory.isEmpty) return null;
+    final int coste = _importe(m, 0.3, 300, 5000);
+    if (m.money < coste * 2) return null;
+    return _tarjeta('vacaciones', {'coste': _usd(coste)},
+        (m) => _pagar(m, coste, (e) => e.fatiga(-30).moral(10).kilos(1.0)),
+        (m) => _e(m).disciplina(1).nota(notaEv('vacaciones.b')).texto);
+  }),
 
-  (m, rng) => RandomEvent(
-        evento('relojCaro')[0],
-        evento('relojCaro')[1],
-        evento('relojCaro')[2],
-        evento('relojCaro')[3],
-        (m) => _e(m)
-            .carisma(2)
-            .seguidores(10000)
-            .moral(-4)
-            .nota('Lo llevas puesto. Y te preguntas que va a pedirte a cambio.')
-            .texto,
-        (m) => _e(m)
-            .disciplina(3)
-            .reputacion(1)
-            .nota('Se lo devuelves. Se queda tocado, pero te respeta.')
-            .texto,
-      ),
+  // Dos semanas fuera, en un gimnasio que sabe de una cosa más que nadie.
+  for (final (id, mejora) in <(String, _Efecto Function(_Efecto))>[
+    ('campDagestan', (e) => e.lucha(1).defensaDerribo(1)),
+    ('campTailandia', (e) => e.pegada(1).cardio(1)),
+    ('campBrasil', (e) => e.sumisiones(1).lucha(1)),
+  ])
+    _Plantilla(id, (m, rng) {
+      if (m.scheduledFight != null || !m.isProfessional) return null;
+      final int coste = _importe(m, 0.5, 500, 6000);
+      if (m.money < coste * 2) return null;
+      return _tarjeta(id, {'coste': _usd(coste)},
+          (m) => _pagar(m, coste, (e) => mejora(e).fatiga(15)), _ahorras);
+    }),
 
-  (m, rng) => RandomEvent(
-        evento('dineroDeCasa')[0],
-        evento('dineroDeCasa')[1],
-        evento('dineroDeCasa')[2],
-        evento('dineroDeCasa')[3],
+  _Plantilla('clasesParticulares', (m, rng) {
+    if (m.scheduledFight != null) return null;
+    final int pago = _importe(m, 0.15, 100, 1500);
+    return _tarjeta('clasesParticulares', {'pago': _usd(pago)},
+        (m) => _e(m).dinero(pago).fatiga(6).texto,
+        (m) => _e(m).fatiga(-6).nota(notaEv('clasesParticulares.b')).texto);
+  }),
+
+  _Plantilla('criticaEntrevista', (m, rng) {
+    if (m.scheduledFight != null) return null;
+    final int fans = _fans(m, 5000);
+    return _tarjeta('criticaEntrevista', null,
+        (m) => _e(m).seguidores(fans).carisma(1).texto,
+        (m) => _e(m).disciplina(1).nota(notaEv('criticaEntrevista.b')).texto);
+  }),
+
+  _Plantilla('dosDerrotas', (m, rng) {
+    final h = m.currentFighter.history;
+    if (h.length < 2 || h[0].result != 'L' || h[1].result != 'L' || m.weeksSinceLastFight > 20) return null;
+    return _tarjeta('dosDerrotas', null,
+        (m) => _e(m).iq(1).fatiga(6).texto,
+        (m) => _e(m).moral(5).nota(notaEv('dosDerrotas.b')).texto);
+  }),
+
+  // ── Gimnasio ────────────────────────────────────────────────────────────
+  _Plantilla('seminarioLucha', (m, rng) {
+    final int coste = _importe(m, 0.25, 150, 2500);
+    if (m.money < coste * 2) return null;
+    return _tarjeta('seminarioLucha', {'coste': _usd(coste)},
+        (m) => _pagar(m, coste, (e) => e.lucha(1).defensaDerribo(1).fatiga(5)), _ahorras);
+  }),
+
+  _Plantilla('seminarioBoxeo', (m, rng) {
+    final int coste = _importe(m, 0.25, 150, 2500);
+    if (m.money < coste * 2) return null;
+    return _tarjeta('seminarioBoxeo', {'coste': _usd(coste)},
+        (m) => _pagar(m, coste, (e) => e.pegada(1).iq(1).fatiga(5)), _ahorras);
+  }),
+
+  _Plantilla('novatoPideAyuda', (m, rng) => _tarjeta('novatoPideAyuda', null,
+      (m) => _e(m).iq(1).moral(3).fatiga(3).texto,
+      (m) => _e(m).nota(notaEv('novatoPideAyuda.b')).texto)),
+
+  _Plantilla('consejoVeterano', (m, rng) {
+    if (m.currentFighter.age > 25) return null;
+    return _tarjeta('consejoVeterano', null,
+        (m) => _e(m).iq(1).fatiga(3).texto,
+        (m) => _e(m).nota(notaEv('consejoVeterano.b')).texto);
+  }),
+
+  _Plantilla('companeroSeCalienta', riesgo: true, (m, rng) {
+    if (!m.isProfessional) return null;
+    final bool teHiere = rng.nextInt(100) < 20;
+    final int baja = 2 + rng.nextInt(2);
+    return _tarjeta('companeroSeCalienta', null,
+        (m) => teHiere
+            ? _e(m).lesion(baja).nota(notaEv('companeroSeCalienta.a1')).texto
+            : _e(m).moral(4).fatiga(6).nota(notaEv('companeroSeCalienta.a2')).texto,
+        (m) => _e(m).disciplina(1).nota(notaEv('companeroSeCalienta.b')).texto);
+  }),
+
+  _Plantilla('fisioRecuperacion', (m, rng) {
+    if (m.fatigue < 35) return null;
+    final int coste = _importe(m, 0.12, 100, 1500);
+    if (m.money < coste * 2) return null;
+    return _tarjeta('fisioRecuperacion', {'coste': _usd(coste)},
+        (m) => _pagar(m, coste, (e) => e.fatiga(-20)), _ahorras);
+  }),
+
+  _Plantilla('rodillasCargadas', riesgo: true, (m, rng) {
+    if (m.currentFighter.age < 32 || m.fatigue < 40 || !m.isProfessional) return null;
+    final bool ceden = rng.nextInt(100) < 25;
+    final int baja = 2 + rng.nextInt(3);
+    return _tarjeta('rodillasCargadas', null,
+        (m) => _e(m).fatiga(-15).texto,
+        (m) => ceden
+            ? _e(m).lesion(baja).nota(notaEv('rodillasCargadas.b1')).texto
+            : _e(m).fatiga(4).nota(notaEv('rodillasCargadas.b2')).texto);
+  }),
+
+  // ── Dinero ──────────────────────────────────────────────────────────────
+  _Plantilla('fotosMarcaLocal', (m, rng) {
+    final int pago = max(150, (_importe(m, 0.3, 150, 4000) * (0.5 + m.exposicion) / 50).round() * 50);
+    return _tarjeta('fotosMarcaLocal', {'pago': _usd(pago)},
+        (m) => _e(m).dinero(pago).fatiga(3).texto,
+        (m) => _e(m).nota(notaEv('fotosMarcaLocal.b')).texto);
+  }),
+
+  // Una revisión al año: en el emulador salió dos veces en 2029 la carta "del
+  // año pasado".
+  _Plantilla('cartaHacienda', (m, rng) {
+    if (m.money < 8000 || m.anoDeHacienda == m.year) return null;
+    final int deuda = ((m.money * 0.03).clamp(300, 12000) / 50).round() * 50;
+    final bool ganas = rng.nextBool();
+    return _tarjeta('cartaHacienda', {'deuda': _usd(deuda)},
         (m) {
-          if (m.money < 4000) return _sinFondos(m, 4000, 'ayudar en casa');
-          return _e(m).dinero(-4000).moral(12).disciplina(1).texto;
+          m.anoDeHacienda = m.year;
+          return _e(m).dinero(-deuda).texto;
         },
-        (m) => _e(m)
-            .moral(-15)
-            .fatiga(5)
-            .nota('Lo entienden. Tú no acabas de perdonartelo.')
-            .texto,
-      ),
-
-  // ── Prensa y exposicion ─────────────────────────────────────────────────
-  (m, rng) => RandomEvent(
-        evento('trampaPeriodista')[0],
-        evento('trampaPeriodista')[1],
-        evento('trampaPeriodista')[2],
-        evento('trampaPeriodista')[3],
-        (m) => _e(m)
-            .carisma(4)
-            .seguidores(35000)
-            .reputacion(-2)
-            .nota('Media internet te aplaude y la otra media te entierra.')
-            .texto,
-        (m) => _e(m)
-            .disciplina(2)
-            .seguidores(-5000)
-            .nota('Sales limpio y aburrido. Nadie comparte eso.')
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('comparanLeyenda')[0],
-        evento('comparanLeyenda')[1],
-        evento('comparanLeyenda')[2],
-        evento('comparanLeyenda')[3],
-        (m) => _e(m)
-            .seguidores(28000)
-            .carisma(3)
-            .moral(-6)
-            .nota('Ahora te miden con esa vara. Cada fallo se ve el doble.')
-            .texto,
-        (m) => _e(m).disciplina(3).iq(1).moral(5).texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('debateTv')[0],
-        evento('debateTv')[1],
-        evento('debateTv')[2],
-        evento('debateTv')[3],
         (m) {
-          if (rng.nextInt(100) < 60) {
-            return _e(m).carisma(5).seguidores(45000).reputacion(2).fatiga(6).texto;
-          }
-          return _e(m)
-              .carisma(-2)
-              .seguidores(20000)
-              .moral(-10)
-              .nota('Te come en directo. El corte se hace viral y no a tu favor.')
-              .texto;
-        },
-        (m) => _e(m).disciplina(2).seguidores(-4000).texto,
-      ),
+          m.anoDeHacienda = m.year;
+          return ganas
+              ? _e(m).dinero(-(deuda ~/ 10)).nota(notaEv('cartaHacienda.b1')).texto
+              : _e(m).dinero(-(deuda * 1.2).round()).nota(notaEv('cartaHacienda.b2')).texto;
+        });
+  }),
 
-  (m, rng) => RandomEvent(
-        evento('youtuberJaula')[0],
-        evento('youtuberJaula')[1],
-        evento('youtuberJaula')[2],
-        evento('youtuberJaula')[3],
-        (m) => _e(m)
-            .seguidores(85000)
-            .dinero(3500)
-            .reputacion(-2)
-            .fatiga(8)
-            .texto,
-        (m) => _e(m).reputacion(2).disciplina(2).texto,
-      ),
+  _Plantilla('cocheAveriado', (m, rng) {
+    if (m.money < 1500) return null;
+    final int coste = ((m.money * 0.02).clamp(250, 1500) / 50).round() * 50;
+    return _tarjeta('cocheAveriado', {'coste': _usd(coste)},
+        (m) => _pagar(m, coste, (e) => e.nota(notaEv('cocheAveriado.a'))),
+        (m) => _e(m).fatiga(8).moral(-3).nota(notaEv('cocheAveriado.b')).texto);
+  }),
 
-  (m, rng) => RandomEvent(
-        evento('fotosVestuario')[0],
-        evento('fotosVestuario')[1],
-        evento('fotosVestuario')[2],
-        evento('fotosVestuario')[3],
-        (m) => _e(m)
-            .carisma(4)
-            .seguidores(50000)
-            .moral(-5)
-            .noticia('\${m.currentFighter.name} cuenta en primera persona lo que se siente al perder. La gente se vuelca.')
-            .texto,
-        (m) => _e(m)
-            .disciplina(2)
-            .seguidores(-10000)
-            .nota('Las retiran. Ya las había visto medio mundo.')
-            .texto,
-      ),
+  // ── Fama ────────────────────────────────────────────────────────────────
+  _Plantilla('podcast', (m, rng) {
+    final int fans = _fans(m, 5000);
+    return _tarjeta('podcast', null,
+        (m) => _e(m).seguidores(fans).carisma(1).fatiga(3).texto,
+        (m) => _e(m).nota(notaEv('podcast.b')).texto);
+  }),
 
-  // ── Carrera ─────────────────────────────────────────────────────────────
-  (m, rng) => RandomEvent(
-        evento('rivalSuperior')[0],
-        evento('rivalSuperior')[1],
-        evento('rivalSuperior')[2],
-        evento('rivalSuperior')[3],
-        (m) => _e(m)
-            .dinero(6000)
-            .reputacion(5)
-            .moral(-8)
-            .fatiga(10)
-            .nota('Te la juegas. Si sales vivo de esta, cambias de categoría.')
-            .texto,
-        (m) => _e(m)
-            .disciplina(3)
-            .iq(2)
-            .reputacion(-1)
-            .nota('La promotora esperaba otra respuesta.')
-            .texto,
-      ),
+  _Plantilla('teleNacional', (m, rng) {
+    if (_sinNombre(m, 40)) return null;
+    final int pago = _importe(m, 0.1, 500, 5000);
+    final int fans = _fans(m, 20000);
+    return _tarjeta('teleNacional', {'pago': _usd(pago)},
+        (m) => _e(m).dinero(pago).seguidores(fans).carisma(2).fatiga(4).texto,
+        (m) => _e(m).nota(notaEv('teleNacional.b')).texto);
+  }),
 
-  (m, rng) => RandomEvent(
-        evento('cambiarGimnasio')[0],
-        evento('cambiarGimnasio')[1],
-        evento('cambiarGimnasio')[2],
-        evento('cambiarGimnasio')[3],
-        (m) => _e(m)
-            .iq(3)
-            .lucha(1)
-            .pegada(1)
-            .moral(-12)
-            .nota('Subes de nivel. En tu gym de siempre no te lo perdonan.')
-            .texto,
-        (m) => _e(m)
-            .moral(12)
-            .disciplina(2)
-            .nota('Te quedas. Los tuyos lo celebran como una victoria.')
-            .texto,
-      ),
+  _Plantilla('anuncioNacional', (m, rng) {
+    if (_sinNombre(m, 40) || (m.scheduledFight != null && m.weeksUntilFight() < 8)) return null;
+    final int pago = _importe(m, 0.3, 2000, 30000);
+    return _tarjeta('anuncioNacional', {'pago': _usd(pago)},
+        (m) => _e(m).dinero(pago).fatiga(8).carisma(1).texto,
+        (m) => _e(m).nota(notaEv('anuncioNacional.b')).texto);
+  }),
 
-  (m, rng) => RandomEvent(
-        evento('peleasExtranjero')[0],
-        evento('peleasExtranjero')[1],
-        evento('peleasExtranjero')[2],
-        evento('peleasExtranjero')[3],
-        (m) => _e(m)
-            .dinero(5000)
-            .fatiga(20)
-            .seguidores(20000)
-            .reputacion(3)
-            .texto,
-        (m) => _e(m)
-            .fatiga(-5)
-            .reputacion(-2)
-            .nota('Te quedas. Y la promotora se lo apunta.')
-            .texto,
-      ),
+  _Plantilla('homenajeCampeon', (m, rng) {
+    final liga = m.currentLeague;
+    if (liga == null || !m.isProfessional || m.currentFighter.rank != 0 || !Manager.ligaTieneTitulo(liga)) return null;
+    final int fans = _fans(m, 15000);
+    return _tarjeta('homenajeCampeon', {'liga': liga.name},
+        (m) => _e(m).seguidores(fans).moral(8).reputacion(2).fatiga(4).texto,
+        (m) => _e(m).nota(notaEv('homenajeCampeon.b')).texto);
+  }),
 
-  (m, rng) => RandomEvent(
-        evento('managerPromesa')[0],
-        evento('managerPromesa')[1],
-        evento('managerPromesa')[2],
-        evento('managerPromesa')[3],
-        (m) {
-          if (rng.nextInt(100) < 40) {
-            return _e(m)
-                .reputacion(6)
-                .seguidores(20000)
-                .dinero(-1500)
-                .nota('Es de verdad quien dice ser. Empieza a mover cosas.')
-                .texto;
-          }
-          return _e(m)
-              .dinero(-2500)
-              .moral(-12)
-              .reputacion(-2)
-              .nota('Se lleva el adelanto y desaparece. Clásico.')
-              .texto;
-        },
-        (m) => _e(m).disciplina(3).iq(1).texto,
-      ),
+  // ── Vida ────────────────────────────────────────────────────────────────
+  _Plantilla('bodaAmigo', (m, rng) {
+    if (m.scheduledFight != null && m.weeksUntilFight() < 6) return null;
+    return _tarjeta('bodaAmigo', null,
+        (m) => _e(m).moral(8).fatiga(4).kilos(0.6).texto,
+        (m) => _e(m).moral(-5).nota(notaEv('bodaAmigo.b')).texto);
+  }),
 
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('pagarPorBajarPeso')[0],
-        evento('pagarPorBajarPeso')[1],
-        evento('pagarPorBajarPeso')[2],
-        evento('pagarPorBajarPeso')[3],
-        (m) => _e(m)
-            .dinero(5000)
-            .cardio(-3)
-            .fatiga(25)
-            .propension(-3)
-            .nota('El dinero está. El cuerpo protesta cada día del camp.')
-            .texto,
-        (m) => _e(m).disciplina(2).fatiga(-6).texto,
-      )),
+  const _Plantilla('familiaDeVisita', _familiaDeVisita),
 
-  (m, rng) => RandomEvent(
-        evento('tituloInterino')[0],
-        evento('tituloInterino')[1],
-        evento('tituloInterino')[2],
-        evento('tituloInterino')[3],
-        (m) => _e(m)
-            .reputacion(5)
-            .fatiga(18)
-            .moral(10)
-            .nota('Estás dentro. Vas con la preparación a medias.')
-            .texto,
-        (m) => _e(m)
-            .disciplina(3)
-            .iq(2)
-            .reputacion(-2)
-            .nota('Se lo dan a otro. Tu llegas entero a la siguiente.')
-            .texto,
-      ),
+  _Plantilla('charlaColegio', (m, rng) => _tarjeta('charlaColegio', null,
+      (m) => _e(m).reputacion(1).carisma(1).fatiga(2).texto,
+      (m) => _e(m).nota(notaEv('charlaColegio.b')).texto)),
 
-  // ── Cabeza ──────────────────────────────────────────────────────────────
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('suenoRoto')[0],
-        evento('suenoRoto')[1],
-        evento('suenoRoto')[2],
-        evento('suenoRoto')[3],
-        (m) => _e(m)
-            .fatiga(-15)
-            .iq(-1)
-            .nota('Duermes. Te levantas espeso toda la semana.')
-            .texto,
-        (m) => _e(m)
-            .fatiga(15)
-            .disciplina(2)
-            .nota('Entrenas hecho polvo. El coach lo nota.')
-            .texto,
-      )),
-
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('miedoAntesPelea')[0],
-        evento('miedoAntesPelea')[1],
-        evento('miedoAntesPelea')[2],
-        evento('miedoAntesPelea')[3],
-        (m) => _e(m)
-            .moral(12)
-            .iq(2)
-            .nota('El coach te cuenta que a el le pasaba igual. Pesa menos compartido.')
-            .texto,
-        (m) => _e(m)
-            .fatiga(10)
-            .moral(-8)
-            .disciplina(1)
-            .nota('Lo llevas solo. Se hace largo.')
-            .texto,
-      )),
-
-  (m, rng) => RandomEvent(
-        evento('terapiaGrupo')[0],
-        evento('terapiaGrupo')[1],
-        evento('terapiaGrupo')[2],
-        evento('terapiaGrupo')[3],
-        (m) => _e(m).moral(12).iq(2).fatiga(3).texto,
-        (m) => _e(m)
-            .disciplina(1)
-            .fatiga(4)
-            .nota('Sigues como estabas. Que es justamente el problema.')
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('viejoRivalVuelve')[0],
-        evento('viejoRivalVuelve')[1],
-        evento('viejoRivalVuelve')[2],
-        evento('viejoRivalVuelve')[3],
-        (m) => _e(m)
-            .seguidores(30000)
-            .reputacion(3)
-            .fatiga(8)
-            .moral(-5)
-            .texto,
-        (m) => _e(m).disciplina(2).iq(1).moral(6).texto,
-      ),
-
-  // ── Curiosidades y sabor ────────────────────────────────────────────────
-  (m, rng) => RandomEvent(
-        evento('perroAbandonado')[0],
-        evento('perroAbandonado')[1],
-        evento('perroAbandonado')[2],
-        evento('perroAbandonado')[3],
-        (m) => _e(m)
-            .dinero(-400)
-            .moral(15)
-            .fatiga(4)
-            .noticia('\${m.currentFighter.name} adopta al perro del gimnasio. Ya tiene más seguidores que muchos peleadores.')
-            .texto,
-        (m) => _e(m)
-            .moral(-4)
-            .disciplina(1)
-            .nota('Se lo llevan. El gym se queda raro sin el.')
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('arbitrarInfantil')[0],
-        evento('arbitrarInfantil')[1],
-        evento('arbitrarInfantil')[2],
-        evento('arbitrarInfantil')[3],
-        (m) => _e(m).iq(2).carisma(2).reputacion(2).fatiga(5).texto,
-        (m) => _e(m).fatiga(8).disciplina(2).texto,
-      ),
-
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('documentalRival')[0],
-        evento('documentalRival')[1],
-        evento('documentalRival')[2],
-        evento('documentalRival')[3],
-        (m) => _e(m)
-            .iq(3)
-            .moral(-4)
-            .nota('Le ves las costuras. Y también a su hija de tres años.')
-            .texto,
-        (m) => _e(m)
-            .disciplina(2)
-            .moral(4)
-            .nota('Prefieres que siga siendo un nombre en un cartel.')
-            .texto,
-      )),
-
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('restauranteGratis')[0],
-        evento('restauranteGratis')[1],
-        evento('restauranteGratis')[2],
-        evento('restauranteGratis')[3],
-        (m) => _e(m)
-            .dinero(400)
-            .moral(10)
-            .cardio(-1)
-            .fatiga(8)
-            .nota('Mereciera la pena o no, ese chuleton lo recordaras.')
-            .texto,
-        (m) => _e(m).dinero(400).disciplina(2).texto,
-      )),
-
-  (m, rng) => RandomEvent(
-        evento('carteCancelado')[0],
-        evento('carteCancelado')[1],
-        evento('carteCancelado')[2],
-        evento('carteCancelado')[3],
-        (m) => _e(m)
-            .reputacion(2)
-            .fatiga(12)
-            .dinero(-500)
-            .nota('Mueves cielo y tierra. Algo saldra.')
-            .texto,
-        (m) => _e(m)
-            .fatiga(-20)
-            .moral(-12)
-            .nota('Ocho semanas a la basura. Al menos descansas.')
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('guanteNinoEnfermo')[0],
-        evento('guanteNinoEnfermo')[1],
-        evento('guanteNinoEnfermo')[2],
-        evento('guanteNinoEnfermo')[3],
-        (m) => _e(m)
-            .moral(20)
-            .carisma(3)
-            .reputacion(2)
-            .fatiga(6)
-            .texto,
-        (m) => _e(m)
-            .dinero(-60)
-            .moral(6)
-            .nota('Llega el guante. No es lo mismo y lo sabes.')
-            .texto,
-      ),
-
-  (m, rng) => RandomEvent(
-        evento('companeroPideMentir')[0],
-        evento('companeroPideMentir')[1],
-        evento('companeroPideMentir')[2],
-        evento('companeroPideMentir')[3],
-        (m) => _e(m)
-            .reputacion(-5)
-            .moral(-10)
-            .nota('Cuela. Pero ahora tu nombre esta pegado al suyo.')
-            .texto,
-        (m) => _e(m)
-            .disciplina(4)
-            .moral(-6)
-            .nota('El equipo se parte en dos y tú estás en el lado incómodo.')
-            .texto,
-      ),
-
-  _soloConPelea((m, rng) => RandomEvent(
-        evento('entrenarFamosos')[0],
-        evento('entrenarFamosos')[1],
-        evento('entrenarFamosos')[2],
-        evento('entrenarFamosos')[3],
-        (m) => _e(m)
-            .dinero(3000)
-            .fatiga(18)
-            .carisma(2)
-            .nota('El dinero viene bien. El camp se resiente.')
-            .texto,
-        (m) => _e(m).disciplina(3).fatiga(-6).texto,
-      )),
-
-  (m, rng) => RandomEvent(
-        evento('portadaRevista')[0],
-        evento('portadaRevista')[1],
-        evento('portadaRevista')[2],
-        evento('portadaRevista')[3],
-        (m) => _e(m)
-            .seguidores(40000)
-            .carisma(3)
-            .dinero(1200)
-            .moral(-4)
-            .nota('Sales guapisimo. El grupo del gym no perdona.')
-            .texto,
-        (m) => _e(m).disciplina(2).seguidores(-3000).texto,
-      ),
-
-  // ── Contextuales nuevos ─────────────────────────────────────────────────
-  (m, rng) => (m.currentFighter.wins < 3)
-      ? null
-      : RandomEvent(
-          evento('consejoAOtros')[0],
-          evento('consejoAOtros')[1],
-          evento('consejoAOtros')[2],
-          evento('consejoAOtros')[3],
-          (m) => _e(m).carisma(2).moral(8).iq(1).fatiga(4).texto,
-          (m) => _e(m).fatiga(-3).disciplina(1).texto,
-        ),
-
-  (m, rng) => (m.currentFighter.socialMediaFollowers < 80000)
-      ? null
-      : RandomEvent(
-          evento('haterCruzaLinea')[0],
-          evento('haterCruzaLinea')[1],
-          evento('haterCruzaLinea')[2],
-          evento('haterCruzaLinea')[3],
-          (m) => _e(m)
-              .dinero(-600)
-              .moral(6)
-              .reputacion(1)
-              .nota('Abogado, denuncia y a otra cosa. Cuesta dinero y tiempo.')
-              .texto,
-          (m) => _e(m)
-              .moral(-10)
-              .disciplina(2)
-              .nota('Bloqueas. Se abre otra cuenta a la semana siguiente.')
-              .texto,
-        ),
-
-  (m, rng) => (m.money < 25000)
-      ? null
-      : RandomEvent(
-          evento('montarGimnasio')[0],
-          evento('montarGimnasio')[1],
-          evento('montarGimnasio')[2],
-          evento('montarGimnasio')[3],
-          (m) {
-            if (m.money < 18000) return _sinFondos(m, 18000, 'abrir el local');
-            return _e(m)
-                .dinero(-18000)
-                .reputacion(5)
-                .carisma(3)
-                .fatiga(12)
-                .noticia('🥊 \${m.currentFighter.name} abre su propio gimnasio. Un plan para cuando llegue el final.')
-                .texto;
-          },
-          (m) => _e(m).disciplina(2).iq(1).texto,
-        ),
-
-  (m, rng) => (m.currentFighter.wins + m.currentFighter.losses < 8)
-      ? null
-      : RandomEvent(
-          evento('escribirLibro')[0],
-          evento('escribirLibro')[1],
-          evento('escribirLibro')[2],
-          evento('escribirLibro')[3],
-          (m) => _e(m)
-              .dinero(2500)
-              .carisma(3)
-              .seguidores(18000)
-              .fatiga(10)
-              .texto,
-          (m) => _e(m).disciplina(2).fatiga(-4).texto,
-        ),
-
-  (m, rng) => (m.currentFighter.age > 26)
-      ? null
-      : RandomEvent(
-          evento('universidadOJaula')[0],
-          evento('universidadOJaula')[1],
-          evento('universidadOJaula')[2],
-          evento('universidadOJaula')[3],
-          (m) => _e(m)
-              .dinero(-1800)
-              .iq(3)
-              .fatiga(15)
-              .nota('Un plan B por si esto no sale. Y menos horas de gym.')
-              .texto,
-          (m) => _e(m)
-              .disciplina(4)
-              .cardio(1)
-              .moral(-5)
-              .nota('Todo a una carta. Como siempre.')
-              .texto,
-        ),
+  _Plantilla('ninoHospital', (m, rng) {
+    final int fans = _fans(m, 3000);
+    return _tarjeta('ninoHospital', null,
+        (m) => _e(m).moral(6).seguidores(fans).fatiga(2).texto,
+        (m) => _e(m).moral(2).nota(notaEv('ninoHospital.b')).texto);
+  }),
 ];
 
+/// Los constructores del catálogo, en orden. Los tests los recorren.
+List<EventBuilder> get kEventBuilders => [for (final p in _kCatalogo) p.crear];
+
+/// Los nombres de los eventos del catálogo, en el mismo orden.
+List<String> get kEventIds => [for (final p in _kCatalogo) p.id];
+
+/// El evento [id] tal como saldría ahora, o null si no encaja.
+RandomEvent? crearEvento(String id, Manager m, Random rng) =>
+    _kCatalogo.firstWhere((p) => p.id == id).crear(m, rng);
+
+/// Los eventos que se parecen cuentan como uno para no repetirse: los dos
+/// seminarios, los tres viajes a entrenar fuera. Visto en el emulador: el de
+/// lucha justo detrás del de boxeo.
+String _familia(String id) {
+  if (id.startsWith('seminario')) return 'seminario';
+  if (id.startsWith('camp')) return 'camp';
+  return id;
+}
+
 /// Elige un evento que encaje con la situación. Baraja y devuelve el primero
-/// aplicable; si ninguno lo es (imposible en la práctica), cae al día tranquilo.
+/// aplicable que no haya salido hace poco; solo si no queda ninguno repite.
+/// Ninguno que pueda lesionar sale en un avance de descanso: si el jugador ha
+/// elegido descansar, no se le puede lesionar.
 RandomEvent buildRandomEvent(Manager m, Random rng) {
-  final orden = List<EventBuilder>.from(kEventBuilders)..shuffle(rng);
-  for (final b in orden) {
-    final ev = b(m, rng);
-    if (ev != null) return ev;
+  final orden = List<_Plantilla>.from(_kCatalogo)..shuffle(rng);
+  final recientes = {for (final id in m.eventosRecientes) _familia(id)};
+  for (final repetir in [false, true]) {
+    for (final p in orden) {
+      if (!repetir && recientes.contains(_familia(p.id))) continue;
+      if (p.riesgo && m.descansando) continue;
+      final ev = p.crear(m, rng);
+      if (ev == null) continue;
+      m.recordarEvento(p.id);
+      return ev;
+    }
   }
-  return RandomEvent(
-    evento('diaTranquilo2')[0],
-    evento('diaTranquilo2')[1],
-    evento('diaTranquilo2')[2],
-    evento('diaTranquilo2')[3],
-    (m) => _e(m).iq(1).fatiga(-10).texto,
-    (m) => _e(m).moral(8).fatiga(-12).texto,
-  );
+  return _familiaDeVisita(m, rng)!;
 }
 
 // ============================================================================
@@ -2264,7 +637,7 @@ final List<MomentBuilder> kMomentBuilders = <MomentBuilder>[
   (m, r) => _e(m).pegada(1).fatiga(5).nota('Mil repeticiones del mismo cruzado en el saco.').texto,
   (m, r) => _e(m).defensaDerribo(1).fatiga(4).nota('Sprawls hasta que el coach se cansa antes que tú.').texto,
   (m, r) => _e(m).potencia(1).fatiga(7).nota('Trabajo de fuerza explosiva. Mañana no te levantas.').texto,
-  (m, r) => _e(m).chin(1).fatiga(6).nota('Sparring duro. Comes más de lo que te gustaría.').texto,
+  (m, r) => _e(m).fatiga(6).moral(-2).nota('Sparring duro. Te llevas más golpes de los que te gustaría.').texto,
   (m, r) => _e(m).fatiga(-10).moral(3).nota('Día libre de verdad. Sofá y nada más.').texto,
   (m, r) => _e(m).fatiga(8).moral(-3).nota('Noche mala. Duermes cuatro horas y entrenas igual.').texto,
   (m, r) => _e(m).disciplina(1).nota('Llegas el primero al gym toda la semana.').texto,
@@ -2296,7 +669,6 @@ final List<MomentBuilder> kMomentBuilders = <MomentBuilder>[
   (m, r) => _e(m).moral(5).nota('Comida familiar de domingo. Desconectas dos horas.').texto,
   (m, r) => _e(m).moral(-5).nota('Discusión en casa por las horas que echas fuera.').texto,
   (m, r) => _e(m).moral(3).fatiga(-4).nota('Paseo largo sin móvil. Hacía falta.').texto,
-  (m, r) => _e(m).moral(-3).nota('Un amigo se casa y tú estás en corte de peso.').texto,
   (m, r) => _e(m).moral(4).nota('Te reconocen en la frutería del barrio. Sonríes todo el día.').texto,
   (m, r) => _e(m).disciplina(1).moral(-2).nota('Dices que no a una cena. Otra vez.').texto,
 
@@ -2318,6 +690,10 @@ final List<MomentBuilder> kMomentBuilders = <MomentBuilder>[
       : null,
   (m, r) => m.scheduledFight != null
       ? _e(m).fatiga(4).moral(2).nota('Cuenta atrás para la pelea. El gym va a otra intensidad.').texto
+      : null,
+  // Antes salía siempre, aunque no hubiera pelea ni dieta.
+  (m, r) => m.scheduledFight != null && m.weeksUntilFight() <= 12
+      ? _e(m).moral(-3).nota('Cena de cumpleaños de un amigo, y tú a dieta para la pelea.').texto
       : null,
   (m, r) => m.currentFighter.age >= 34
       ? _e(m).fatiga(4).nota('Recuperarse a tu edad lleva un día más de lo que llevaba.').texto

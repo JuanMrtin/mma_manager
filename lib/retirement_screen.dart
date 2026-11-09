@@ -14,8 +14,10 @@ import 'career_legacy.dart';
 import 'manager.dart';
 import 'main.dart';
 import 'save_game.dart';
-import 'widgets/mma_fighter_card.dart';
 import 'app_lang.dart';
+import 'theme/app_theme.dart';
+import 'widgets/anim.dart';
+import 'widgets/kit.dart';
 
 class RetirementScreen extends StatefulWidget {
   final CareerSummary resumen;
@@ -46,45 +48,34 @@ class _RetirementScreenState extends State<RetirementScreen> {
   Widget build(BuildContext context) {
     final r = widget.resumen;
     final Color acento = r.titulos > 0
-        ? MmaColors.electricYellow
+        ? AppColors.gold
         : r.legacyScore >= 100
-            ? MmaColors.cyberCyan
-            : MmaColors.textSecondary;
+            ? AppTheme.skin.ink
+            : AppColors.chalk;
 
     return Scaffold(
-      backgroundColor: MmaColors.bgVoid,
+      backgroundColor: AppColors.bg,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(18, 24, 18, 32),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _cabecera(r, acento),
-              const SizedBox(height: 18),
-              _motivo(r),
-              const SizedBox(height: 18),
-              _recordGrande(r, acento),
-              const SizedBox(height: 14),
-              _rejilla(r),
-              const SizedBox(height: 14),
-              if (r.titulos > 0) ...[
-                _titulos(r),
-                const SizedBox(height: 14),
+        child: EntranceFade(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(18, 22, 18, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _cabecera(r, acento),
+                const SizedBox(height: 16),
+                _motivo(r),
+                _recordGrande(r, acento),
+                _rejilla(r),
+                if (r.titulos > 0) _titulos(r),
+                if (r.mejorVictoria != null) _mejorVictoria(r),
+                _ligas(r),
+                _legado(r, acento),
+                if (_anteriores.isNotEmpty) _salonDeLaFama(),
+                const SizedBox(height: 12),
+                _botones(context),
               ],
-              if (r.mejorVictoria != null) ...[
-                _mejorVictoria(r),
-                const SizedBox(height: 14),
-              ],
-              _ligas(r),
-              const SizedBox(height: 14),
-              _legado(r, acento),
-              if (_anteriores.isNotEmpty) ...[
-                const SizedBox(height: 14),
-                _salonDeLaFama(),
-              ],
-              const SizedBox(height: 26),
-              _botones(context),
-            ],
+            ),
           ),
         ),
       ),
@@ -94,167 +85,100 @@ class _RetirementScreenState extends State<RetirementScreen> {
   // ── Bloques ───────────────────────────────────────────────────────────
 
   Widget _cabecera(CareerSummary r, Color acento) {
-    return Column(children: [
-      Text(t('careerEnd'),
-          textAlign: TextAlign.center,
-          style: TextStyle(
-              color: acento,
-              fontSize: 13,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 4)),
+    final List<String> partes = r.nombre.trim().split(RegExp(r'\s+'));
+    final String nombre = partes.length > 1 ? partes.sublist(0, partes.length - 1).join(' ') : '';
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(t('careerEnd'), style: AppTheme.label(size: 11, color: acento)),
       const SizedBox(height: 10),
-      Text(r.nombre.toUpperCase(),
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-              color: MmaColors.textPrimary,
-              fontSize: 27,
-              fontWeight: FontWeight.w900,
-              height: 1.1)),
+      if (nombre.isNotEmpty)
+        Text(nombre.toUpperCase(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTheme.display(size: 22, color: AppColors.silver, weight: FontWeight.w500)),
+      Text(partes.last.toUpperCase(),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: AppTheme.display(size: 52, spacing: 0.3).copyWith(height: 1.05)),
       if (r.apodo.isNotEmpty) ...[
-        const SizedBox(height: 4),
-        Text('"${r.apodo}"',
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-                color: MmaColors.textSecondary,
-                fontSize: 15,
-                fontStyle: FontStyle.italic)),
+        const SizedBox(height: 2),
+        Text('"${r.apodo}"', style: AppTheme.body(size: 15, color: AppColors.silver)),
       ],
-      const SizedBox(height: 8),
+      const SizedBox(height: 6),
       Text(
-          '${r.edadRetiro} años  ·  ${r.anosCarrera} '
+          'Se retira a los ${r.edadRetiro} años, tras ${r.anosCarrera} '
           '${r.anosCarrera == 1 ? "año" : "años"} de carrera',
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-              color: MmaColors.textMuted,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 1)),
+          style: AppTheme.body(size: 13, color: AppColors.muted)),
     ]);
   }
 
   Widget _motivo(CareerSummary r) {
     if (r.motivo.isEmpty) return const SizedBox.shrink();
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: MmaColors.bgSurface,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: MmaColors.bloodRedDark, width: 1),
-      ),
-      child: Text(r.motivo,
-          style: const TextStyle(
-              color: MmaColors.textSecondary, fontSize: 13, height: 1.45)),
+    return OctaCard(
+      border: AppColors.danger.withValues(alpha: 0.4),
+      child: Text(r.motivo, style: AppTheme.body(size: 13.5, height: 1.45)),
     );
   }
 
   Widget _recordGrande(CareerSummary r, Color acento) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 20),
-      decoration: BoxDecoration(
-        color: MmaColors.bgCard,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: acento.withValues(alpha: 0.45), width: 1.5),
-      ),
+    return OctaCard(
+      cut: AppCut.hero,
+      padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 14),
       child: Column(children: [
-        Text(t('proRecord'),
-            style: TextStyle(
-                color: MmaColors.textMuted,
-                fontSize: 10,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 2.5)),
+        Text(t('proRecord'), style: AppTheme.label(size: 10)),
         const SizedBox(height: 8),
-        Text(r.record,
-            style: TextStyle(
-                color: acento,
-                fontSize: 42,
-                fontWeight: FontWeight.w900,
-                height: 1)),
-        const SizedBox(height: 8),
-        Text('${r.kos} KO/TKO  ·  ${r.subs} sumisiones  ·  '
-            '${r.tasaFinalizacion}% de finalización',
-            style: const TextStyle(
-                color: MmaColors.textSecondary,
-                fontSize: 12,
-                fontWeight: FontWeight.w700)),
+        Text(r.record, style: AppTheme.stat(size: 68, color: acento)),
+        const SizedBox(height: 10),
+        Text('${r.kos} KO/TKO, ${r.subs} sumisiones, ${r.tasaFinalizacion} % de finalización',
+            textAlign: TextAlign.center,
+            style: AppTheme.body(size: 13, color: AppColors.silver)),
         if (r.amateur.isNotEmpty) ...[
-          const SizedBox(height: 6),
-          Text('Amateur: ${r.amateur}',
-              style: const TextStyle(
-                  color: MmaColors.textMuted, fontSize: 11)),
+          const SizedBox(height: 4),
+          Text('Amateur: ${r.amateur}', style: AppTheme.body(size: 12, color: AppColors.muted)),
         ],
       ]),
     );
   }
 
   Widget _rejilla(CareerSummary r) {
-    final items = <List<String>>[
-      ['PELEAS', '${r.peleasTotales}'],
-      ['LOGROS', '${r.logros}'],
-      ['LIGAS', '${r.ligas.length}'],
-      ['SALDO', '\$${r.dineroFinal}'],
-    ];
-    return Row(
-      children: items
-          .map((it) => Expanded(
-                child: Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 3),
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  decoration: BoxDecoration(
-                    color: MmaColors.bgSurface,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: MmaColors.borderDark, width: 1),
-                  ),
-                  child: Column(children: [
-                    Text(it[1],
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            color: MmaColors.textPrimary,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w900)),
-                    const SizedBox(height: 3),
-                    Text(it[0],
-                        style: const TextStyle(
-                            color: MmaColors.textMuted,
-                            fontSize: 9,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 1)),
-                  ]),
-                ),
-              ))
-          .toList(),
+    Widget celda(String valor, String etiqueta) {
+      return Expanded(
+        child: Column(children: [
+          Text(valor, maxLines: 1, style: AppTheme.stat(size: 20)),
+          const SizedBox(height: 3),
+          Text(etiqueta, style: AppTheme.label(size: 8.5)),
+        ]),
+      );
+    }
+
+    return OctaCard(
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+      child: Row(children: [
+        celda('${r.peleasTotales}', 'PELEAS'),
+        celda('${r.logros}', 'LOGROS'),
+        celda('${r.ligas.length}', 'LIGAS'),
+        celda(fmtDinero(r.dineroFinal), 'SALDO'),
+      ]),
     );
   }
 
   Widget _titulos(CareerSummary r) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: MmaColors.electricYellow.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(10),
-        border:
-            Border.all(color: MmaColors.electricYellow.withValues(alpha: 0.5)),
-      ),
+    return OctaCard(
+      color: AppColors.gold.withValues(alpha: 0.1),
+      border: AppColors.gold.withValues(alpha: 0.5),
       child: Row(children: [
-        const Icon(Icons.emoji_events,
-            color: MmaColors.electricYellow, size: 26),
+        const Icon(Icons.emoji_events, color: AppColors.gold, size: 28),
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(
                 '${r.titulos} ${r.titulos == 1 ? "TÍTULO MUNDIAL" : "TÍTULOS MUNDIALES"}',
-                style: const TextStyle(
-                    color: MmaColors.electricYellow,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 1)),
-            const SizedBox(height: 3),
+                style: AppTheme.display(size: 18, color: AppColors.gold)),
+            const SizedBox(height: 2),
             Text(
                 r.defensas == 0
                     ? 'Sin defensas del cinturón'
                     : '${r.defensas} ${r.defensas == 1 ? "defensa" : "defensas"} del cinturón',
-                style: const TextStyle(
-                    color: MmaColors.textSecondary, fontSize: 12)),
+                style: AppTheme.body(size: 12.5, color: AppColors.silver)),
           ]),
         ),
       ]),
@@ -265,7 +189,7 @@ class _RetirementScreenState extends State<RetirementScreen> {
     final v = r.mejorVictoria!;
     return _panel(
       'LA VICTORIA QUE TE DEFINIÓ',
-      '${v.opponentName} — ${v.method} (asalto ${v.round})'
+      '${v.opponentName}, ${v.method} en el asalto ${v.round}'
           '${v.leagueName.isEmpty ? "" : "\n${v.leagueName}"}',
     );
   }
@@ -273,69 +197,37 @@ class _RetirementScreenState extends State<RetirementScreen> {
   Widget _ligas(CareerSummary r) {
     return _panel(
       'DONDE PELEASTE',
-      r.ligas.isEmpty ? 'Ninguna liga registrada' : r.ligas.join('  ·  '),
+      r.ligas.isEmpty ? 'Ninguna liga registrada' : r.ligas.join(', '),
     );
   }
 
   Widget _panel(String titulo, String cuerpo) {
-    return Container(
-      width: double.infinity,
+    return OctaCard(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: MmaColors.bgSurface,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: MmaColors.borderDark, width: 1),
-      ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(titulo,
-            style: const TextStyle(
-                color: MmaColors.textMuted,
-                fontSize: 10,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 2)),
-        const SizedBox(height: 7),
-        Text(cuerpo,
-            style: const TextStyle(
-                color: MmaColors.textPrimary, fontSize: 13, height: 1.4)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text(titulo, style: AppTheme.label(size: 10)),
+        const SizedBox(height: 6),
+        Text(cuerpo, style: AppTheme.body(size: 14, color: AppColors.text, height: 1.4)),
       ]),
     );
   }
 
   Widget _legado(CareerSummary r, Color acento) {
-    return Container(
-      width: double.infinity,
+    return OctaCard(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: MmaColors.bgCard,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: acento.withValues(alpha: 0.45), width: 1.5),
-      ),
-      child: Column(children: [
-        const Text('LEGADO',
-            style: TextStyle(
-                color: MmaColors.textMuted,
-                fontSize: 10,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 3)),
-        const SizedBox(height: 8),
-        Text(r.legacyRank,
-            style: TextStyle(
-                color: acento,
-                fontSize: 24,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 2)),
-        const SizedBox(height: 4),
+      border: acento.withValues(alpha: 0.45),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text('LEGADO', textAlign: TextAlign.center, style: AppTheme.label(size: 10)),
+        const SizedBox(height: 6),
+        Text(r.legacyRank, textAlign: TextAlign.center, style: AppTheme.display(size: 34, color: acento)),
+        const SizedBox(height: 2),
         Text('${r.legacyScore} puntos de legado',
-            style: const TextStyle(
-                color: MmaColors.textSecondary, fontSize: 12)),
-        const SizedBox(height: 12),
+            textAlign: TextAlign.center,
+            style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+        const SizedBox(height: 10),
         Text(r.veredicto,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-                color: MmaColors.textPrimary,
-                fontSize: 14,
-                fontStyle: FontStyle.italic,
-                height: 1.4)),
+            style: AppTheme.body(size: 14.5, color: AppColors.text, height: 1.45)),
       ]),
     );
   }
@@ -345,31 +237,15 @@ class _RetirementScreenState extends State<RetirementScreen> {
   Widget _salonDeLaFama() {
     final int titulos =
         _anteriores.fold(0, (a, c) => a + c.titulos) + resumenTitulos;
-    return Container(
-      width: double.infinity,
+    return OctaCard(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: MmaColors.bgSurface,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: MmaColors.borderDark, width: 1),
-      ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.auto_stories,
-              color: MmaColors.textMuted, size: 13),
+          const Icon(Icons.auto_stories, color: AppColors.muted, size: 14),
           const SizedBox(width: 7),
-          Text(t('pastCareers'),
-              style: TextStyle(
-                  color: MmaColors.textMuted,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 2)),
-          const Spacer(),
+          Expanded(child: Text(t('pastCareers'), style: AppTheme.label(size: 10))),
           Text('$titulos ${titulos == 1 ? "título" : "títulos"} en total',
-              style: const TextStyle(
-                  color: MmaColors.electricYellow,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w900)),
+              style: AppTheme.body(size: 11.5, color: AppColors.gold, weight: FontWeight.w500)),
         ]),
         const SizedBox(height: 9),
         ..._anteriores.take(5).map((c) => Padding(
@@ -382,20 +258,15 @@ class _RetirementScreenState extends State<RetirementScreen> {
                           : '${c.nombre}  "${c.apodo}"',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          color: MmaColors.textSecondary, fontSize: 12)),
+                      style: AppTheme.body(size: 12.5)),
                 ),
                 const SizedBox(width: 8),
-                Text(c.record,
-                    style: const TextStyle(
-                        color: MmaColors.textPrimary,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800)),
+                Text(c.record, style: AppTheme.stat(size: 14)),
                 if (c.titulos > 0) ...[
-                  const SizedBox(width: 6),
-                  Text('· ${c.titulos}🏆',
-                      style: const TextStyle(
-                          color: MmaColors.electricYellow, fontSize: 11)),
+                  const SizedBox(width: 7),
+                  const Icon(Icons.emoji_events, color: AppColors.gold, size: 13),
+                  const SizedBox(width: 2),
+                  Text('${c.titulos}', style: AppTheme.stat(size: 13, color: AppColors.gold)),
                 ],
                 const SizedBox(width: 8),
                 SizedBox(
@@ -404,11 +275,7 @@ class _RetirementScreenState extends State<RetirementScreen> {
                       textAlign: TextAlign.right,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          color: MmaColors.textMuted,
-                          fontSize: 9,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 0.8)),
+                      style: AppTheme.display(size: 11, color: AppColors.muted)),
                 ),
               ]),
             )),
@@ -416,10 +283,7 @@ class _RetirementScreenState extends State<RetirementScreen> {
           Padding(
             padding: const EdgeInsets.only(top: 2),
             child: Text('y ${_anteriores.length - 5} más',
-                style: const TextStyle(
-                    color: MmaColors.textMuted,
-                    fontSize: 10,
-                    fontStyle: FontStyle.italic)),
+                style: AppTheme.body(size: 11.5, color: AppColors.muted)),
           ),
       ]),
     );
@@ -427,59 +291,29 @@ class _RetirementScreenState extends State<RetirementScreen> {
 
   int get resumenTitulos => widget.resumen.titulos;
 
+  // La partida retirada se borra: si no, al volver al menú el botón de
+  // continuar cargaría una carrera que ya no puede avanzar.
+  Future<void> _cerrarCarrera(BuildContext context, Widget destino) async {
+    await SaveGame.delete();
+    if (!context.mounted) return;
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => destino),
+      (route) => false,
+    );
+  }
+
   Widget _botones(BuildContext context) {
-    return Column(children: [
-      SizedBox(
-        height: 52,
-        child: ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: MmaColors.bloodRed,
-            foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-                side: const BorderSide(color: MmaColors.bloodRedDark)),
-          ),
-          onPressed: () async {
-            // La partida retirada se borra: si no, al volver al menú el botón
-            // de continuar cargaría una carrera que ya no puede avanzar.
-            await SaveGame.delete();
-            if (!context.mounted) return;
-            Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(builder: (_) => const CharacterCreationScreen()),
-              (route) => false,
-            );
-          },
-          child: Text(t('newCareer'),
-              style: TextStyle(
-                  fontWeight: FontWeight.w900,
-                  fontSize: 13,
-                  letterSpacing: 1)),
-        ),
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      CtaButton(
+        label: t('newCareer'),
+        icon: Icons.sports_mma,
+        onPressed: () => _cerrarCarrera(context, const CharacterCreationScreen()),
       ),
       const SizedBox(height: 10),
-      SizedBox(
-        height: 46,
-        child: OutlinedButton(
-          style: OutlinedButton.styleFrom(
-            foregroundColor: MmaColors.textSecondary,
-            side: const BorderSide(color: MmaColors.borderDark),
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-                side: const BorderSide(color: MmaColors.borderDark)),
-          ),
-          onPressed: () async {
-            await SaveGame.delete();
-            if (!context.mounted) return;
-            Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(builder: (_) => const MainMenuScreen()),
-              (route) => false,
-            );
-          },
-          child: Text(t('backToMenu'),
-              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12)),
-        ),
+      GhostButton(
+        label: t('backToMenu'),
+        onPressed: () => _cerrarCarrera(context, const MainMenuScreen()),
       ),
     ]);
   }

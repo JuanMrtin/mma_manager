@@ -162,9 +162,11 @@ void main() {
     });
 
     test('los robos son excepcionales', () {
-      // Es una tasa pequeña (~1,5%), así que con 400 peleas la varianza la
-      // hacía rozar el límite de vez en cuando. Con 900 el margen es real.
-      final j = juzgar(72, 72, 900);
+      // Medido con 6.000 peleas: 3,4%, cerca del ~3% de la UFC (con los jueces
+      // de criterio propio dejó de ser el 1,5% de antes). Con 900 peleas el
+      // azar la llevaba por encima del 5% una de cada pocas veces; con 2.500
+      // el límite queda a más de tres desviaciones.
+      final j = juzgar(72, 72, 2500);
       expect(j.robos * 100 / j.decisiones, lessThan(5.0),
           reason: 'con la fórmula de puro volumen salía un 6,7% de peleas '
               'perdidas con un 25% más de significativos y sin que el rival '

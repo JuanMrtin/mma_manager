@@ -72,7 +72,9 @@ void main() {
       expect(m.currentFighter.winStreak, 1);
       expect(m.currentFighter.rank, 4,
           reason: 'ganar a alguien mejor clasificado da su puesto');
-      expect(rival.rank, 10, reason: 'y el rival se queda con el tuyo');
+      expect(rival.rank, 5,
+          reason: 'y el rival baja un puesto, no se va a tu antiguo lugar: un '
+              '#4 no cae al #10 por perder con un aspirante');
     });
 
     test('perder por KO rompe la racha y deja daño permanente', () {

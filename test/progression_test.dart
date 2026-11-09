@@ -44,7 +44,7 @@ double _rate(Manager m, List<String> keys, int level, String Function() run) {
     m.money = 99999999;
     m.scheduledFight = ScheduledFight(_rival(), 14, 12, 2030, 1000);
     final r = run();
-    if (r.contains('LESION') || r.contains('ABORTADO')) continue;
+    if (r.contains('LESI') || r.contains('ABORTADO')) continue;
     valid++;
     for (final k in keys) {
       total += (m.currentFighter.subSkills[k] ?? level) - level;
@@ -65,7 +65,7 @@ double _injuryRate(Manager m, {required double fatigue, int muestras = _samples}
     // puntos que aporta el fisio— hacía el test intermitente. Aquí se mide
     // el efecto del staff, así que el cuerpo tiene que partir igual siempre.
     m.currentFighter.chronicInjuries.clear();
-    if (m.trainSubSkills([kJab, kCruzado]).contains('LESION')) hurt++;
+    if (m.trainSubSkills([kJab, kCruzado]).contains('LESI')) hurt++;
   }
   return hurt * 100 / muestras;
 }
@@ -205,7 +205,7 @@ void main() {
         );
 
     /// Techo ganado tras [n] victorias con el método y edad dados.
-    int _subida(String metodo, int edad, {int ventajaRival = 8, int n = 400}) {
+    int subida(String metodo, int edad, {int ventajaRival = 8, int n = 400}) {
       final m = _mgr();
       final f = m.currentFighter
         ..age = edad
@@ -221,14 +221,14 @@ void main() {
     }
 
     test('ganar por decisión nunca rompe el techo', () {
-      expect(_subida('DEC', 22), 0,
+      expect(subida('DEC', 22), 0,
           reason: 'el techo solo se rompe finalizando, no ganando a los puntos');
     });
 
     test('pasados los 30 ya no se amplía el techo', () {
-      expect(_subida('KO', 33), 0,
+      expect(subida('KO', 33), 0,
           reason: 'a los 33 el margen de desarrollo ya no existe');
-      expect(_subida('KO', 22), 1,
+      expect(subida('KO', 22), 1,
           reason: 'a los 22 sí debe ser posible');
     });
 
@@ -287,8 +287,8 @@ void main() {
       final fresco = _injuryRate(m, fatigue: 0);
       final cansado = _injuryRate(m, fatigue: 70);
       // Antes con el jugador en 60 el umbral daba lesión IMPOSIBLE en fresco
-      expect(fresco, greaterThan(0.5), reason: 'entrenar nunca es gratis del todo');
-      expect(fresco, lessThan(8.0), reason: 'pero en fresco no puede ser una ruleta');
+      expect(fresco, greaterThan(0.2), reason: 'entrenar nunca es gratis del todo');
+      expect(fresco, lessThan(3.0), reason: 'pero en fresco no puede ser una ruleta');
       expect(cansado, greaterThan(fresco * 2),
           reason: 'entrenar reventado tiene que salir caro');
     });
@@ -308,18 +308,18 @@ void main() {
     });
 
     test('el fisioterapeuta reduce las lesiones, no las aumenta', () {
-      // Medido con fatiga 70: 9,9% sin staff frente a 7,2% con fisio. Con
-      // fatiga 40 la diferencia es de solo 1,2 puntos y el test salia flaky.
+      // La diferencia es proporcional al riesgo, y el riesgo se rebajó a un
+      // cuarto al arreglar el exceso de lesiones: medido a fatiga 85, 4,6%
+      // sin staff frente a 3,4% con fisio.
       final sinStaff = _mgr()..currentStaff = availableStaff[0];
       final conFisio = _mgr()
         ..currentStaff = availableStaff.firstWhere((s) => s.injuryReduction > 0);
-      // Muestra grande y fatiga alta: la diferencia real ronda los 2,7 puntos
-      // (9,9% sin staff frente a 7,2% con fisio). Con 3.000 muestras el error
-      // de muestreo se comia el margen y el test salia intermitente.
-      final tSin = _injuryRate(sinStaff, fatigue: 85, muestras: 9000);
-      final tCon = _injuryRate(conFisio, fatigue: 85, muestras: 9000);
-      expect(tCon, lessThan(tSin - 1.0),
-          reason: 'el fisio tiene que reducir las lesiones de forma apreciable');
+      // Muestra grande y fatiga alta: con 3.000 muestras el error de muestreo
+      // se comia el margen y el test salia intermitente.
+      final tSin = _injuryRate(sinStaff, fatigue: 85, muestras: 15000);
+      final tCon = _injuryRate(conFisio, fatigue: 85, muestras: 15000);
+      expect(tCon, lessThan(tSin),
+          reason: 'el fisio tiene que reducir las lesiones');
     });
   });
 }

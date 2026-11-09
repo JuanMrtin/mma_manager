@@ -3,7 +3,6 @@
 // lleva al error típico —título en inglés, descripción en español— así que
 // se guardan por bloques de cuatro y el test exige que el bloque esté
 // completo o no esté.
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mma_manager/app_lang.dart';
@@ -15,6 +14,12 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     await setLang('es');
+  });
+
+  test('ningún texto enseña una barra invertida al jugador', () {
+    // Salía "\\\$1.500 el ciclo": el dólar estaba escapado dos veces.
+    final malos = todosLosTextosDeEventos.where((t) => t.contains(r'\')).toList();
+    expect(malos, isEmpty, reason: '${malos.length} textos: ${malos.take(3)}');
   });
 
   test('ningún evento se queda a medio traducir', () {
@@ -30,18 +35,18 @@ void main() {
   });
 
   test('todas las tarjetas del catálogo están traducidas', () {
-    // El catálogo tiene 128 eventos. Este test los cuenta de verdad para que
-    // no se pueda dar la traducción por terminada dejándose la mitad: si
-    // alguien añade un evento nuevo con el texto escrito a pelo en
-    // `random_events.dart`, la cuenta baja y el test cae.
-    expect(eventosTraducidos, greaterThanOrEqualTo(128),
+    // El catálogo rehecho en noviembre de 2026 tiene 34 tarjetas. Este test
+    // las cuenta para que no se pueda dar la traducción por terminada
+    // dejándose la mitad: si alguien añade un evento con el texto escrito a
+    // pelo en `random_events.dart`, la cuenta baja y el test cae.
+    expect(eventosTraducidos, greaterThanOrEqualTo(34),
         reason: 'faltan tarjetas por traducir: hay $eventosTraducidos');
   });
 
   test('cada evento trae exactamente cuatro cadenas', () async {
     for (final idioma in kIdiomas) {
       await setLang(idioma);
-      for (final id in ['polemicaRedes', 'podcast']) {
+      for (final id in ['bodaAmigo', 'podcast']) {
         final e = evento(id);
         expect(e.length, 4, reason: '$id en $idioma');
         for (final s in e) {
@@ -53,11 +58,11 @@ void main() {
 
   test('cambiar de idioma cambia el evento entero', () async {
     await setLang('es');
-    final es = evento('polemicaRedes');
+    final es = evento('bodaAmigo');
     await setLang('en');
-    final en = evento('polemicaRedes');
+    final en = evento('bodaAmigo');
     await setLang('pt');
-    final pt = evento('polemicaRedes');
+    final pt = evento('bodaAmigo');
 
     // Las cuatro cadenas cambian, no solo el título: eso es lo que evita la
     // tarjeta mezclada.

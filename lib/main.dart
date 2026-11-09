@@ -1,10 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'fighter.dart';
 import 'fight_engine.dart';
+import 'judges.dart';
 import 'manager.dart';
 import 'home_screen.dart';
 import 'fighter_database.dart';
@@ -14,7 +16,17 @@ import 'widgets/mma_fighter_card.dart';
 import 'retirement_screen.dart';
 import 'name_overrides.dart';
 import 'name_editor_screen.dart';
+import 'dart:ui' as ui;
 import 'app_lang.dart';
+import 'app_prefs.dart';
+import 'crash_log.dart';
+import 'theme/app_theme.dart';
+import 'theme/promo_skin.dart';
+import 'sfx_service.dart';
+import 'widgets/anim.dart';
+import 'widgets/glow_bar.dart';
+import 'widgets/kit.dart';
+import 'widgets/sfx_hooks.dart';
 // ═══════════════════════════════════════════════════════════════════════════
 // SISTEMA DE ANUNCIOS — AdMob placeholder
 // INSTRUCCIONES PARA INTEGRAR TUS IDS REALES:
@@ -45,11 +57,57 @@ class AdService {
   static InterstitialAd? _interstitialAd;
   static bool _isInterstitialLoading = false;
 
+  static bool get _soportado => !kIsWeb && (Platform.isAndroid || Platform.isIOS);
+
   static Future<void> initialize() async {
-    await MobileAds.instance.initialize();
+    if (!_soportado) return;
+    await _pedirConsentimiento();
+    try {
+      await MobileAds.instance.initialize();
+    } catch (_) {
+      return;
+    }
     _initialized = true;
     _loadRewardedAd();
     _loadInterstitialAd();
+  }
+
+  /// Consentimiento (RGPD/UMP): Google lo exige para servir anuncios en Europa.
+  /// Nunca bloquea el arranque: con mala red, se sigue sin él.
+  static Future<void> _pedirConsentimiento() async {
+    try {
+      final hecho = Completer<void>();
+      ConsentInformation.instance.requestConsentInfoUpdate(
+        ConsentRequestParameters(),
+        () async {
+          try {
+            await ConsentForm.loadAndShowConsentFormIfRequired((_) {});
+          } catch (_) {}
+          if (!hecho.isCompleted) hecho.complete();
+        },
+        (_) {
+          if (!hecho.isCompleted) hecho.complete();
+        },
+      );
+      await hecho.future.timeout(const Duration(seconds: 6), onTimeout: () {});
+    } catch (_) {}
+  }
+
+  /// ¿Hay que ofrecer en Ajustes reabrir el formulario de consentimiento?
+  static Future<bool> opcionesPrivacidadRequeridas() async {
+    if (!_soportado) return false;
+    try {
+      final estado = await ConsentInformation.instance.getPrivacyOptionsRequirementStatus();
+      return estado == PrivacyOptionsRequirementStatus.required;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<void> abrirOpcionesPrivacidad() async {
+    try {
+      await ConsentForm.showPrivacyOptionsForm((_) {});
+    } catch (_) {}
   }
 
   static bool get isInitialized => _initialized;
@@ -90,20 +148,39 @@ class AdService {
     );
   }
 
-  static int coinsReward(int reputation) {
-    if (reputation >= 80)  return 20000;
-    if (reputation >= 50)  return 15000;
-    if (reputation >= 25)  return 10000;
-    return 5000;
-  }
-
+  /// Vídeo recompensado. Sin anuncio no hay recompensa, con dos excepciones:
+  /// en depuración sale una simulación para poder probar el flujo, y si
+  /// `imprescindible` es true se concede igual: la falta de un anuncio no puede
+  /// dejar una partida bloqueada.
   static Future<void> showRewarded(
     BuildContext context, {
     required String title,
     required String description,
     required String rewardLabel,
     required VoidCallback onRewarded,
+    bool imprescindible = false,
   }) async {
+    Future<void> sinAnuncio() async {
+      if (imprescindible) {
+        onRewarded();
+        return;
+      }
+      if (!context.mounted) return;
+      if (kDebugMode) {
+        final ok = await showDialog<bool>(
+          context: context,
+          barrierDismissible: false,
+          builder: (_) => _AdPreviewDialog(
+              title: title, description: description, rewardLabel: rewardLabel),
+        );
+        if (ok == true) onRewarded();
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('Ahora mismo no hay anuncios disponibles. Prueba más tarde.'),
+      ));
+    }
+
     if (_rewardedAd == null) {
       _loadRewardedAd();
       for (int i = 0; i < 6; i++) {
@@ -113,15 +190,7 @@ class AdService {
     }
 
     if (_rewardedAd == null) {
-      if (context.mounted) {
-        final ok = await showDialog<bool>(
-          context: context,
-          barrierDismissible: false,
-          builder: (_) => _AdPreviewDialog(
-              title: title, description: description, rewardLabel: rewardLabel),
-        );
-        if (ok == true) onRewarded();
-      }
+      await sinAnuncio();
       return;
     }
 
@@ -141,18 +210,10 @@ class AdService {
         _rewardedAd = null;
         _loadRewardedAd();
         if (!completer.isCompleted) completer.complete();
-        // Fallback: mostrar simulación si el anuncio real falla al mostrarse
-        if (context.mounted) {
-          showDialog<bool>(
-            context: context,
-            barrierDismissible: false,
-            builder: (_) => _AdPreviewDialog(
-                title: title, description: description, rewardLabel: rewardLabel),
-          ).then((ok) { if (ok == true) onRewarded(); });
-        }
+        sinAnuncio();
       },
     );
-    _rewardedAd!.show(onUserEarnedReward: (_, __) { rewarded = true; });
+    _rewardedAd!.show(onUserEarnedReward: (_, _) { rewarded = true; });
     await completer.future;
   }
 
@@ -205,7 +266,7 @@ class AdService {
   }
 }
 
-// ── Diálogo de preview de anuncio recompensado (simulación) ─────────────
+// ── Simulación del vídeo recompensado: solo en depuración ───────────────
 class _AdPreviewDialog extends StatefulWidget {
   final String title, description, rewardLabel;
   const _AdPreviewDialog({required this.title, required this.description, required this.rewardLabel});
@@ -215,15 +276,14 @@ class _AdPreviewDialog extends StatefulWidget {
 
 class _AdPreviewDialogState extends State<_AdPreviewDialog> {
   bool _canClaim = false;
-  int _seconds = 5; // Simula 5 segundos de video
+  final int _seconds = 5; // Simula 5 segundos de video
   late final _timer = Stream.periodic(const Duration(seconds: 1), (i) => i + 1);
 
   @override
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: MmaColors.bgVoid,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: MmaColors.borderDark)),
+      shape: CorteBorder(cut: AppCut.button, side: const BorderSide(color: MmaColors.borderDark)),
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: StreamBuilder<int>(
@@ -239,17 +299,13 @@ class _AdPreviewDialogState extends State<_AdPreviewDialog> {
               // Ad placeholder area
               Container(
                 width: double.infinity, height: 160,
-                decoration: BoxDecoration(
-                  color: MmaColors.bgSurface,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: MmaColors.borderDark),
-                ),
+                decoration: ShapeDecoration(color: MmaColors.bgSurface, shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: MmaColors.borderDark))),
                 child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                   const Icon(Icons.play_circle_outline, color: MmaColors.bloodRed, size: 52),
                   const SizedBox(height: 8),
-                  const Text('ANUNCIO', style: TextStyle(
+                  const Text('ANUNCIO', style: TextStyle(fontFamily: 'Oswald', fontStyle: FontStyle.italic, 
                       color: MmaColors.textMuted, fontSize: 12,
-                      fontWeight: FontWeight.w900, letterSpacing: 3)),
+                      fontWeight: FontWeight.w900, letterSpacing: 1.0)),
                   const SizedBox(height: 4),
                   Text(_canClaim ? '¡Completado!' : 'Espera ${remaining}s...',
                       style: TextStyle(
@@ -267,16 +323,12 @@ class _AdPreviewDialogState extends State<_AdPreviewDialog> {
               // Reward badge
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFB300).withValues(alpha:0.10),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFFFB300).withValues(alpha:0.4)),
-                ),
+                decoration: ShapeDecoration(color: AppColors.gold.withValues(alpha:0.10), shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: AppColors.gold.withValues(alpha:0.4)))),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  const Icon(Icons.monetization_on, color: Color(0xFFFFB300), size: 16),
+                  const Icon(Icons.monetization_on, color: AppColors.gold, size: 16),
                   const SizedBox(width: 6),
                   Text(widget.rewardLabel, style: const TextStyle(
-                      color: Color(0xFFFFB300), fontWeight: FontWeight.w900, fontSize: 14)),
+                      color: AppColors.gold, fontWeight: FontWeight.w900, fontSize: 14)),
                 ]),
               ),
               const SizedBox(height: 20),
@@ -294,14 +346,13 @@ class _AdPreviewDialogState extends State<_AdPreviewDialog> {
                     foregroundColor: _canClaim
                         ? MmaColors.bloodRed
                         : MmaColors.textMuted,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10),
-                        side: BorderSide(color: _canClaim
+                    shape: CorteBorder(cut: AppCut.button, side: BorderSide(color: _canClaim
                             ? MmaColors.bloodRed
                             : MmaColors.borderDark)),
                   ),
                   onPressed: _canClaim ? () => Navigator.pop(context, true) : null,
                   child: Text(_canClaim ? 'RECLAMAR' : '$remaining s',
-                      style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1)),
+                      style: const TextStyle(fontFamily: 'Oswald', fontStyle: FontStyle.italic, fontWeight: FontWeight.w900, letterSpacing: 1.0)),
                 )),
               ]),
             ]);
@@ -312,100 +363,28 @@ class _AdPreviewDialogState extends State<_AdPreviewDialog> {
   }
 }
 
-// ── Diálogo de intersticial simulado ─────────────────────────────────────
-class _InterstitialDialog extends StatefulWidget {
-  const _InterstitialDialog();
-  @override
-  State<_InterstitialDialog> createState() => _InterstitialDialogState();
-}
-
-class _InterstitialDialogState extends State<_InterstitialDialog> {
-  bool _canClose = false;
-  @override
-  void initState() {
-    super.initState();
-    Future.delayed(const Duration(seconds: 3), () {
-      if (mounted) setState(() => _canClose = true);
-    });
-  }
-  @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: MmaColors.bgVoid,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: MmaColors.borderDark)),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            const Text('PUBLICIDAD', style: TextStyle(
-                color: MmaColors.textMuted, fontSize: 10, letterSpacing: 2)),
-            GestureDetector(
-              onTap: _canClose ? () => Navigator.pop(context) : null,
-              child: Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: _canClose ? MmaColors.borderDark : MmaColors.bgSurface,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: _canClose
-                      ? MmaColors.bloodRed : MmaColors.borderDark)),
-                child: Icon(Icons.close, size: 16,
-                    color: _canClose ? MmaColors.bloodRed : MmaColors.borderDark),
-              ),
-            ),
-          ]),
-          const SizedBox(height: 12),
-          Container(
-            width: double.infinity, height: 200,
-            decoration: BoxDecoration(
-              color: MmaColors.bgSurface,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: MmaColors.borderDark)),
-            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Icon(Icons.ads_click, color: MmaColors.bloodRed, size: 48),
-              SizedBox(height: 12),
-              Text(t('adSpace'), style: TextStyle(
-                  color: MmaColors.borderDark, fontSize: 12,
-                  fontWeight: FontWeight.w900, letterSpacing: 2)),
-              SizedBox(height: 4),
-              Text(t('yourAdHere'), style: TextStyle(
-                  color: MmaColors.textMuted, fontSize: 11)),
-            ]),
-          ),
-          const SizedBox(height: 8),
-          if (_canClose)
-            SizedBox(width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                    backgroundColor: MmaColors.bgSurface,
-                    foregroundColor: MmaColors.bloodRed,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        side: const BorderSide(color: MmaColors.bloodRed))),
-                onPressed: () => Navigator.pop(context),
-                child: Text(t('continueToGame'),
-                    style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.5)),
-              ),
-            )
-          else
-            Text(t('wait3s'), style: TextStyle(
-                color: MmaColors.textMuted, fontSize: 12)),
-        ]),
-      ),
-    );
-  }
-}
-
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await AdService.initialize(); // Inicializar AdMob (modo simulación hasta tener IDs reales)
+
+  // Un fallo en el móvil de un jugador no debe desaparecer sin dejar rastro.
+  FlutterError.onError = (FlutterErrorDetails d) {
+    FlutterError.presentError(d);
+    CrashLog.record(d.exception, d.stack, source: 'flutter');
+  };
+  ui.PlatformDispatcher.instance.onError = (Object e, StackTrace s) {
+    CrashLog.record(e, s, source: 'platform');
+    return true;
+  };
+
+  await AppPrefs.cargar();
   // Renombrados locales del jugador: se cargan antes de pintar nada para que
   // el menú y las ligas salgan ya con los nombres que él haya puesto.
   await cargarIdioma();
   await NameOverrides.cargar();
   NameOverrides.aplicarALigas();
   runApp(const MMAManagerApp());
+  // Después de arrancar: una red lenta no puede dejar la app en negro.
+  unawaited(AdService.initialize());
 }
 
 class MMAManagerApp extends StatelessWidget {
@@ -413,11 +392,29 @@ class MMAManagerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'MMA Lux',
-      debugShowCheckedModeBanner: false,
-      theme: MmaTheme.darkTheme,
-      home: const MainMenuScreen(),
+    // Se reconstruye al cambiar de promotora (repinta la app con sus colores)
+    // y al cambiar el ajuste de animaciones.
+    return AnimatedBuilder(
+      animation: Listenable.merge([PromoSkin.notifier, AppPrefs.cambios]),
+      builder: (context, _) => MaterialApp(
+        title: 'MMA Manager',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.theme,
+        navigatorObservers: [SfxNavigatorObserver()],
+        builder: (context, child) {
+          final mq = MediaQuery.of(context);
+          return MediaQuery(
+            data: mq.copyWith(
+                disableAnimations: mq.disableAnimations || !AppPrefs.animaciones),
+            child: DefaultTextStyle.merge(
+              style: const TextStyle(
+                  fontFamily: 'Roboto', fontFamilyFallback: kEmojiIconFallback),
+              child: child!,
+            ),
+          );
+        },
+        home: const MainMenuScreen(),
+      ),
     );
   }
 }
@@ -432,98 +429,41 @@ class MainMenuScreen extends StatefulWidget {
   State<MainMenuScreen> createState() => _MainMenuScreenState();
 }
 
-class _MainMenuScreenState extends State<MainMenuScreen>
-    with SingleTickerProviderStateMixin {
+class _MainMenuScreenState extends State<MainMenuScreen> {
   bool _loading = true;
   bool _hasSave = false;
   SaveSummary? _summary;
   bool _loadingGame = false;
 
-  late AnimationController _animCtrl;
-  late Animation<double> _fadeAnim;
-
   @override
   void initState() {
     super.initState();
-    _animCtrl = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 900));
-    _fadeAnim = CurvedAnimation(parent: _animCtrl, curve: Curves.easeIn);
+    // Fuera de una carrera no hay promotora: vuelven los colores de la casa.
+    WidgetsBinding.instance.addPostFrameCallback((_) => PromoSkin.setLeague(null));
     _checkSave();
   }
 
   Future<void> _checkSave() async {
     _hasSave = await SaveGame.exists();
-    if (_hasSave) _summary = await SaveGame.getSummary();
-    if (mounted) {
-      setState(() => _loading = false);
-      _animCtrl.forward();
-    }
+    _summary = _hasSave ? await SaveGame.getSummary() : null;
+    if (mounted) setState(() => _loading = false);
   }
 
   Future<void> _startNewGame() async {
     if (_hasSave) {
       final confirm = await showDialog<bool>(
         context: context,
-        builder: (ctx) => Dialog(
-          backgroundColor: MmaColors.bgVoid,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: MmaColors.bloodRed, width: 1.5),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(28),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Container(
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: MmaColors.bloodRed.withValues(alpha: 0.10),
-                  shape: BoxShape.circle,
-                  border: Border.all(color: MmaColors.bloodRed.withValues(alpha: 0.4)),
-                ),
-                child: const Icon(Icons.warning_rounded, color: MmaColors.bloodRed, size: 32),
-              ),
-              const SizedBox(height: 18),
-              Text(t('deleteGame'),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: MmaColors.textPrimary,
-                      fontWeight: FontWeight.w900, fontSize: 17, letterSpacing: 0.5)),
-              const SizedBox(height: 10),
-              const Text(
-                'Comenzar una nueva partida borrará tu progreso anterior.\nEsta acción no se puede deshacer.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: MmaColors.textSecondary, fontSize: 13, height: 1.5),
-              ),
-              const SizedBox(height: 24),
-              Row(children: [
-                Expanded(child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: MmaColors.textSecondary,
-                    side: const BorderSide(color: MmaColors.borderDark),
-                    padding: const EdgeInsets.symmetric(vertical: 13),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                  ),
-                  onPressed: () => Navigator.pop(ctx, false),
-                  child: Text(t('cancel'), style: const TextStyle(fontWeight: FontWeight.bold)),
-                )),
-                const SizedBox(width: 12),
-                Expanded(child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: MmaColors.bloodRed.withValues(alpha: 0.15),
-                    foregroundColor: MmaColors.bloodRed,
-                    padding: const EdgeInsets.symmetric(vertical: 13),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        side: const BorderSide(color: MmaColors.bloodRed, width: 1.5)),
-                    elevation: 0,
-                    shadowColor: MmaColors.bloodRed,
-                  ),
-                  onPressed: () => Navigator.pop(ctx, true),
-                  child: Text(t('deleteConfirm'),
-                      style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 12, letterSpacing: 0.5)),
-                )),
-              ]),
-            ]),
-          ),
+        builder: (ctx) => AlertDialog(
+          title: Text(t('deleteGame').toUpperCase(), style: AppTheme.display(size: 22, color: AppColors.danger)),
+          content: Text('Comenzar una nueva partida borrará tu progreso anterior. Esta acción no se puede deshacer.',
+              style: AppTheme.body(size: 14, height: 1.45)),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(t('cancel'))),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(t('deleteConfirm'), style: const TextStyle(color: AppColors.danger)),
+            ),
+          ],
         ),
       );
       if (confirm != true) return;
@@ -546,7 +486,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
     if (manager == null) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(t('loadError')),
-        backgroundColor: MmaColors.bloodRed,
+        backgroundColor: AppColors.danger,
       ));
       return;
     }
@@ -569,260 +509,161 @@ class _MainMenuScreenState extends State<MainMenuScreen>
     );
   }
 
-  @override
-  void dispose() {
-    _animCtrl.dispose();
-    super.dispose();
+  Future<void> _abrirAjustes() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => SettingsScreen(alCambiarIdioma: () => setState(() {}))),
+    );
+    if (mounted) _checkSave();
   }
 
   @override
   Widget build(BuildContext context) {
-    const bgColor = MmaColors.bgVoid;
-
+    final skin = AppTheme.skin;
     return Scaffold(
-      backgroundColor: bgColor,
+      backgroundColor: AppColors.bg,
       body: _loading
-          ? const Center(
-              child: CircularProgressIndicator(color: MmaColors.bloodRed))
-          : FadeTransition(
-              opacity: _fadeAnim,
-              child: SafeArea(
+          ? Center(child: CircularProgressIndicator(color: skin.primary))
+          : Stack(fit: StackFit.expand, children: [
+              const CustomPaint(painter: _JaulaPainter()),
+              SafeArea(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Column(
-                    children: [
-                      const Spacer(flex: 2),
-                      _buildLogo(MmaColors.bloodRed),
-                      const Spacer(flex: 2),
-
-                      // ── PARTIDA GUARDADA ──────────────────────────────
-                      if (_hasSave && _summary != null) ...[
-                        _buildSaveCard(_summary!, MmaColors.bloodRed),
-                        const SizedBox(height: 14),
-                        _buildMainButton(
-                          label: _loadingGame ? 'CARGANDO...' : 'CONTINUAR PARTIDA',
-                          icon: Icons.play_arrow_rounded,
-                          color: MmaColors.bloodRed,
-                          textColor: MmaColors.bgVoid,
-                          onPressed: _loadingGame ? null : _loadGame,
+                  padding: const EdgeInsets.fromLTRB(24, 6, 24, 18),
+                  child: EntranceFade(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: Pressable(
+                            onTap: _abrirAjustes,
+                            child: const Padding(
+                              padding: EdgeInsets.all(10),
+                              child: Icon(Icons.settings, color: AppColors.muted, size: 22),
+                            ),
+                          ),
                         ),
-                        const SizedBox(height: 10),
+                        const Spacer(flex: 2),
+                        _marca(),
+                        const Spacer(flex: 3),
+                        if (_hasSave && _summary != null) ...[
+                          _tarjetaPartida(_summary!),
+                          const SizedBox(height: 10),
+                          CtaButton(
+                            label: _loadingGame ? 'Cargando' : 'Continuar partida',
+                            icon: Icons.play_arrow,
+                            onPressed: _loadingGame ? null : _loadGame,
+                          ),
+                          const SizedBox(height: 10),
+                          FilaLinea(
+                            titulo: 'Nueva partida',
+                            detalle: 'Empieza otra carrera desde cero.',
+                            icono: Icons.add,
+                            margin: EdgeInsets.zero,
+                            onTap: _startNewGame,
+                          ),
+                        ] else
+                          CtaButton(label: 'Nueva partida', icon: Icons.play_arrow, onPressed: _startNewGame),
                       ],
-
-                      // ── NUEVA PARTIDA ──────────────────────────────────
-                      _buildMainButton(
-                        label: 'NUEVA PARTIDA',
-                        icon: Icons.add_circle_outline,
-                        color: _hasSave
-                            ? MmaColors.bgCard
-                            : MmaColors.bloodRed,
-                        textColor: _hasSave ? MmaColors.textSecondary : MmaColors.bgVoid,
-                        borderColor: _hasSave ? MmaColors.borderDark : null,
-                        onPressed: _startNewGame,
-                      ),
-
-                      const Spacer(flex: 1),
-                      // Footer
-                      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                        Container(width: 20, height: 1, color: MmaColors.borderDark),
-                        const SizedBox(width: 8),
-                        const Text('MMA Manager  v1.0.0',
-                            style: TextStyle(color: MmaColors.borderDark, fontSize: 11)),
-                        const SizedBox(width: 8),
-                        Container(width: 20, height: 1, color: MmaColors.borderDark),
-                      ]),
-                      const SizedBox(height: 20),
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
+            ]),
     );
   }
 
-  Widget _buildLogo(Color gold) {
-    return Column(
-      children: [
-        Stack(alignment: Alignment.center, children: [
-          Container(
-            width: 140, height: 140,
-            decoration: BoxDecoration(
-              color: MmaColors.bgVoid,
-              shape: BoxShape.circle,
-              border: Border.all(color: MmaColors.bloodRed.withValues(alpha: 0.15), width: 1),
-              boxShadow: [BoxShadow(color: MmaColors.bloodRed.withValues(alpha: 0.08), blurRadius: 40, spreadRadius: 10)],
-            ),
-          ),
-          Container(
-            width: 110, height: 110,
-            decoration: BoxDecoration(
-              color: MmaColors.bgCard,
-              shape: BoxShape.circle,
-              border: Border.all(color: MmaColors.bloodRed.withValues(alpha: 0.5), width: 2),
-              boxShadow: [
-                BoxShadow(color: MmaColors.bloodRed.withValues(alpha: 0.25), blurRadius: 20, spreadRadius: 2),
-                BoxShadow(color: MmaColors.bgVoid.withValues(alpha: 0.8), blurRadius: 10),
-              ],
-            ),
-            child: const Icon(Icons.sports_mma, color: MmaColors.bloodRed, size: 52),
-          ),
-        ]),
-        const SizedBox(height: 30),
-        // El titulo a 28px con letterSpacing 6 mas las dos rayas de 40px se
-        // salia por la derecha en el propio menu (visto en el emulador: 22px).
-        // El subtitulo ya llevaba FittedBox; al titulo se le habia olvidado.
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Container(width: 40, height: 1.5, color: MmaColors.bloodRed.withValues(alpha: 0.6)),
-            const SizedBox(width: 14),
-            const Text('MMA MANAGER', style: TextStyle(
-              color: MmaColors.textPrimary, fontSize: 28,
-              fontWeight: FontWeight.w900, letterSpacing: 6,
-              shadows: [Shadow(color: Color(0x33FF1E38), blurRadius: 12)],
-            )),
-            const SizedBox(width: 14),
-            Container(width: 40, height: 1.5, color: MmaColors.bloodRed.withValues(alpha: 0.6)),
-          ]),
-        ),
-        const SizedBox(height: 6),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Container(width: 6, height: 6, decoration: const BoxDecoration(color: MmaColors.bloodRed, shape: BoxShape.circle)),
-            const SizedBox(width: 8),
-            Text(t('careerMode'), style: TextStyle(
-              color: MmaColors.textMuted, fontSize: 11,
-              fontWeight: FontWeight.w700, letterSpacing: 7)),
-            const SizedBox(width: 8),
-            Container(width: 6, height: 6, decoration: const BoxDecoration(color: MmaColors.bloodRed, shape: BoxShape.circle)),
-          ]),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildSaveCard(SaveSummary s, Color gold) {
-    return Container(
-      decoration: BoxDecoration(
-        color: MmaColors.bgCard,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: MmaColors.bloodRed.withValues(alpha: 0.3), width: 1),
-        boxShadow: [BoxShadow(color: MmaColors.bloodRed.withValues(alpha: 0.1), blurRadius: 18, spreadRadius: 1)],
-      ),
-      child: Column(children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: const BoxDecoration(
-            color: MmaColors.bgSurface,
-            borderRadius: BorderRadius.only(topLeft: Radius.circular(13), topRight: Radius.circular(13)),
-          ),
-          child: Row(children: [
-            Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFFB300).withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(7),
-                border: Border.all(color: const Color(0xFFFFB300).withValues(alpha: 0.4)),
-              ),
-              child: const Icon(Icons.save_outlined, color: Color(0xFFFFB300), size: 14),
-            ),
-            const SizedBox(width: 10),
-            Text(t('savedGame'), style: TextStyle(
-              color: MmaColors.textSecondary, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 2)),
-          ]),
-        ),
-        Padding(
-          padding: const EdgeInsets.all(14),
-          child: Row(children: [
-            Container(
-              width: 46, height: 46,
-              decoration: BoxDecoration(
-                color: MmaColors.bgSurface,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: MmaColors.borderDark),
-              ),
-              child: const Icon(Icons.person, color: MmaColors.bloodRed, size: 24),
-            ),
-            const SizedBox(width: 14),
-            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              // El apodo es opcional: sin este control la tarjeta de partida
-              // guardada pinta un par de comillas vacías detrás del nombre.
-              Text(s.nickname.trim().isEmpty
-                      ? s.fighterName
-                      : '${s.fighterName} "${s.nickname}"',
-                style: const TextStyle(color: MmaColors.textPrimary, fontWeight: FontWeight.w900, fontSize: 14),
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: 4),
-              Row(children: [
-                const Icon(Icons.emoji_events, color: Color(0xFFFFB300), size: 12),
-                const SizedBox(width: 4),
-                Text(s.record, style: const TextStyle(color: Color(0xFFFFB300), fontSize: 12, fontWeight: FontWeight.w700)),
-                const SizedBox(width: 10),
-                const Icon(Icons.sports_mma, color: MmaColors.textMuted, size: 10),
-                const SizedBox(width: 4),
-                Expanded(child: Text(s.leagueName,
-                  style: const TextStyle(color: MmaColors.textMuted, fontSize: 11),
-                  overflow: TextOverflow.ellipsis)),
-              ]),
-              const SizedBox(height: 2),
-              Text('${s.date}  ·  \$${s.money}',
-                  style: const TextStyle(color: MmaColors.textMuted, fontSize: 10)),
-            ])),
-          ]),
+  Widget _marca() {
+    final skin = AppTheme.skin;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text('MMA', style: AppTheme.display(size: 118, spacing: 0).copyWith(height: 1.0)),
+      Text('MANAGER', style: AppTheme.display(size: 56, spacing: 1, color: skin.ink).copyWith(height: 1.0)),
+      const SizedBox(height: 16),
+      Row(children: [
+        SlashMark(color: skin.primary, width: 54, height: 8),
+        const SizedBox(width: 3),
+        SlashMark(color: skin.secondary.withValues(alpha: 0.85), width: 22, height: 8),
+        const SizedBox(width: 14),
+        Flexible(
+          child: Text('DEL AMATEUR AL CINTURÓN',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTheme.label(size: 13, color: AppColors.silver)),
         ),
       ]),
-    );
+    ]);
   }
 
-  Widget _buildMainButton({
-    required String label,
-    required IconData icon,
-    required Color color,
-    required Color textColor,
-    Color? borderColor,
-    required VoidCallback? onPressed,
-  }) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: color,
-          foregroundColor: textColor,
-          padding: const EdgeInsets.symmetric(vertical: 20),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-            side: borderColor != null
-                ? BorderSide(color: borderColor, width: 1.2)
-                : BorderSide.none,
-          ),
-          elevation: onPressed == null ? 0 : 4,
+  Widget _tarjetaPartida(SaveSummary s) {
+    return OctaCard(
+      margin: EdgeInsets.zero,
+      padding: const EdgeInsets.all(12),
+      child: Row(children: [
+        FighterMark(s.fighterName, color: AppTheme.skin.ink, size: 50),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(s.fighterName.toUpperCase(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.display(size: 17)),
+            const SizedBox(height: 2),
+            Text('${s.record}, ${s.leagueName}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.body(size: 12.5, color: AppColors.silver)),
+            Text(s.date, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+          ]),
         ),
-        onPressed: onPressed,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 22),
-            const SizedBox(width: 10),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 1.5,
-                color: textColor,
-              ),
-            ),
-          ],
-        ),
-      ),
+        const SizedBox(width: 8),
+        Text(fmtDinero(s.money), style: AppTheme.stat(size: 17, color: AppColors.gold)),
+      ]),
     );
   }
 }
 
+/// La malla de la jaula, a media luz, con el octágono entrando por la derecha.
+class _JaulaPainter extends CustomPainter {
+  const _JaulaPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double lado = size.height * 0.92;
+    final Rect caja = Rect.fromCenter(
+      center: Offset(size.width * 0.92, size.height * 0.38),
+      width: lado,
+      height: lado,
+    );
+    final Path octogono = OctagonBorder(cut: lado * 0.29).getOuterPath(caja);
+
+    canvas.save();
+    canvas.clipPath(octogono);
+    final Paint malla = Paint()
+      ..color = AppColors.chalk.withValues(alpha: 0.05)
+      ..strokeWidth = 1;
+    const double paso = 26;
+    final double diagonal = size.height + size.width;
+    for (double d = -diagonal; d < diagonal; d += paso) {
+      canvas.drawLine(Offset(d, 0), Offset(d + size.height, size.height), malla);
+      canvas.drawLine(Offset(d + size.height, 0), Offset(d, size.height), malla);
+    }
+    canvas.restore();
+
+    canvas.drawPath(
+      octogono,
+      Paint()
+        ..color = AppColors.chalk.withValues(alpha: 0.13)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _JaulaPainter oldDelegate) => false;
+}
+
 // ═══════════════════════════════════════════════════════════════════════════
-// PANTALLA DE CREACIÓN DE PERSONAJE — Versión Mejorada
+// PANTALLA DE CREACIÓN DE PERSONAJE
 // ═══════════════════════════════════════════════════════════════════════════
 class CharacterCreationScreen extends StatefulWidget {
   const CharacterCreationScreen({super.key});
@@ -830,8 +671,7 @@ class CharacterCreationScreen extends StatefulWidget {
   State<CharacterCreationScreen> createState() => _CharacterCreationScreenState();
 }
 
-class _CharacterCreationScreenState extends State<CharacterCreationScreen>
-    with TickerProviderStateMixin {
+class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   final _nameCtrl     = TextEditingController();
   final _nicknameCtrl = TextEditingController();
   String _weightClass  = weightClasses[3]; // Welterweight por defecto
@@ -841,23 +681,34 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen>
   int    _statPoints   = 8;
   String _difficulty   = 'normal';         // facil | normal | dificil
 
+  static const int _topePuntos = 80;
+  static const int _sueloPuntos = 48;
+
   static const Map<String, int> _difficultyBonus = {
  'facil':   6,
  'normal':  3,
  'dificil': 0,
   };
 
-  Map<String, int> _stats = {
+  final Map<String, int> _stats = {
  'striking': 60, 'grappling': 59, 'submissions': 54,
  'takedownDefense': 60, 'power': 58, 'cardio': 62,
  'chin': 62, 'discipline': 64, 'fightIq': 61,
   };
 
-  late AnimationController _slideCtrl;
-  int _page = 0; // 0=identidad, 1=estilo, 2=stats
+  int _page = 0; // 0=dificultad, 1=identidad, 2=estilo, 3=stats
 
-  static const _bg   = MmaColors.bgVoid;
-  static const _gold = Color(0xFFFFB300);
+  static const Map<String, String> _statNames = {
+    'striking': 'Golpeo',
+    'power': 'Poder de KO',
+    'grappling': 'Lucha',
+    'submissions': 'Sumisiones',
+    'takedownDefense': 'Defensa derribo',
+    'cardio': 'Cardio',
+    'chin': 'Barbilla',
+    'discipline': 'Disciplina',
+    'fightIq': 'Fight IQ',
+  };
 
   // Bonus de stats por estilo elegido
   static const Map<String, Map<String,int>> _styleBonuses = {
@@ -868,18 +719,25 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen>
  'bjj':       {'submissions': 7, 'grappling': 4, 'fightIq': 2},
   };
   static const Map<String, String> _styleNames = {
-    'balanced': 'Peleador Completo',
-    'striker':  'Striker / KO Artist',
-    'grappler': 'Grappler / Cazador de Sub.',
-    'wrestler': 'Wrestler / Control Total',
+    'balanced': 'Peleador completo',
+    'striker':  'Striker',
+    'grappler': 'Grappler',
+    'wrestler': 'Wrestler',
     'bjj':      'Especialista en BJJ',
   };
   static const Map<String, String> _styleDesc = {
- 'balanced': 'Sin especialidad clara. Flexible y adaptable a cualquier rival.',
- 'striker': '+8 Striking, +6 Poder, +3 Barbilla. Vas a por el KO.',
- 'grappler': '+8 Grappling, +6 Sumisiones, +3 Cardio. La pelea al suelo.',
- 'wrestler': '+6 Grappling, +8 Def.Derribo, +3 Poder. Control de la pelea.',
- 'bjj': '+10 Sumisiones, +5 Grappling, +2 IQ. El arte suave mortal.',
+    'balanced': 'Sin especialidad clara. Te adaptas a cualquier rival.',
+    'striker': 'Vas a por el KO de pie.',
+    'grappler': 'Llevas la pelea al suelo y la terminas ahí.',
+    'wrestler': 'Decides dónde se pelea y controlas al rival.',
+    'bjj': 'Desde cualquier posición puedes terminar el combate.',
+  };
+  static const Map<String, IconData> _styleIcons = {
+    'balanced': Icons.balance,
+    'striker': Icons.bolt,
+    'grappler': Icons.link,
+    'wrestler': Icons.shield,
+    'bjj': Icons.water_drop,
   };
 
   static const List<String> _nationalities = [
@@ -889,13 +747,11 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen>
   ];
 
   @override
-  void initState() {
-    super.initState();
-    _slideCtrl = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 350));
+  void dispose() {
+    _nameCtrl.dispose();
+    _nicknameCtrl.dispose();
+    super.dispose();
   }
-  @override
-  void dispose() { _slideCtrl.dispose(); super.dispose(); }
 
   Map<String, int> _getFinalStats() {
     final styleBonus = _styleBonuses[_fightingStyle] ?? {};
@@ -904,26 +760,38 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen>
         MapEntry(k, (v + (styleBonus[k] ?? 0) + diffBonus).clamp(40, 99)));
   }
 
+  /// El bonus de un estilo, escrito a partir de los números que se aplican.
+  String _resumenEstilo(String estilo) {
+    final bonus = _styleBonuses[estilo] ?? const <String, int>{};
+    return bonus.entries.map((e) => '+${e.value} ${_statNames[e.key]}').join(', ');
+  }
+
   void _addPoint(String stat) {
     if (_statPoints <= 0) return;
-    if (_stats[stat]! >= 80) return;
+    if (_stats[stat]! >= _topePuntos) return;
     setState(() { _stats[stat] = _stats[stat]! + 1; _statPoints--; });
   }
   void _removePoint(String stat) {
-    if (_stats[stat]! <= 48) return;
+    if (_stats[stat]! <= _sueloPuntos) return;
     setState(() { _stats[stat] = _stats[stat]! - 1; _statPoints++; });
   }
 
   void _goNext() {
     if (_page == 1 && _nameCtrl.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(t('nameRequired')),
-        backgroundColor: MmaColors.electricYellow));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t('nameRequired'))));
       return;
     }
     if (_page < 3) setState(() => _page++);
   }
   void _goPrev() { if (_page > 0) setState(() => _page--); }
+
+  void _volver() {
+    if (_page > 0) {
+      _goPrev();
+    } else {
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const MainMenuScreen()));
+    }
+  }
 
   void _startCareer() {
     final s = _getFinalStats();
@@ -967,546 +835,323 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: _bg,
-      body: SafeArea(
-        child: Column(
-          children: [
-            // ── Header ──────────────────────────────────────────────────
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-              decoration: const BoxDecoration(
-                color: MmaColors.bgVoid,
-                border: Border(bottom: BorderSide(color: MmaColors.borderDark)),
-              ),
-              child: Row(
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.arrow_back, color: MmaColors.textSecondary),
-                    onPressed: _page == 0
-                        ? () => Navigator.pushReplacement(context,
-                            MaterialPageRoute(builder: (_) => const MainMenuScreen()))
-                        : _goPrev,
-                  ),
-                  Expanded(
-                    child: Text(t('createLegend'),
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: MmaColors.textPrimary, fontWeight: FontWeight.w900,
-                            letterSpacing: 2.5, fontSize: 16)),
-                  ),
-                  // Page indicators
-                  Row(children: List.generate(4, (i) {
-                    final bool active = i == _page;
-                    final bool done = i < _page;
-                    return Row(mainAxisSize: MainAxisSize.min, children: [
-                      if (i > 0) Container(width: 16, height: 1,
-                          color: done ? MmaColors.bloodRed.withValues(alpha: 0.6) : MmaColors.borderDark),
-                      Container(
-                        width: 24, height: 24,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: active ? MmaColors.bloodRed : (done ? MmaColors.bloodRed.withValues(alpha: 0.2) : MmaColors.bgCard),
-                          borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: active ? MmaColors.bloodRed : (done ? MmaColors.bloodRed.withValues(alpha: 0.4) : MmaColors.borderDark)),
-                          boxShadow: active ? [BoxShadow(color: MmaColors.bloodRed.withValues(alpha: 0.4), blurRadius: 6)] : null,
-                        ),
-                        child: Text('${i + 1}', style: TextStyle(
-                          color: active ? MmaColors.textPrimary : (done ? MmaColors.bloodRed : MmaColors.textMuted),
-                          fontSize: 10, fontWeight: FontWeight.w900)),
-                      ),
-                    ]);
-                  })),
-                ],
-              ),
-            ),
-
-            // ── Contenido ────────────────────────────────────────────────
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _volver();
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.bg,
+        body: SafeArea(
+          child: Column(children: [
+            _cabecera(),
             Expanded(
               child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 300),
-                transitionBuilder: (child, anim) => SlideTransition(
-                  position: Tween<Offset>(
-                      begin: const Offset(0.12, 0), end: Offset.zero)
-                      .animate(CurvedAnimation(parent: anim, curve: Curves.easeOut)),
-                  child: FadeTransition(opacity: anim, child: child),
-                ),
-                child: _page == 0
-                    ? _buildPageDificultad(key: const ValueKey(0))
-                    : _page == 1
-                        ? _buildPageIdentidad(key: const ValueKey(1))
-                        : _page == 2
-                            ? _buildPageEstilo(key: const ValueKey(2))
-                            : _buildPageStats(key: const ValueKey(3)),
+                duration: AppMotion.of(context, AppMotion.medium),
+                child: switch (_page) {
+                  0 => _buildPageDificultad(key: const ValueKey(0)),
+                  1 => _buildPageIdentidad(key: const ValueKey(1)),
+                  2 => _buildPageEstilo(key: const ValueKey(2)),
+                  _ => _buildPageStats(key: const ValueKey(3)),
+                },
               ),
             ),
-
-            // ── Botón avance ─────────────────────────────────────────────
-            Container(
-              padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
-              decoration: const BoxDecoration(
-                color: MmaColors.bgVoid,
-                border: Border(top: BorderSide(color: MmaColors.borderDark, width: 1)),
-              ),
-              child: MmaTactileButton(
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 8, 18, 14),
+              child: CtaButton(
                 label: _page < 3 ? t('next') : t('startCareer'),
-                icon: _page < 3 ? Icons.arrow_forward_ios : Icons.sports_mma,
-                accentColor: MmaColors.bloodRed,
-                onTap: _page < 3 ? _goNext : _startCareer,
-                height: 56,
+                icon: _page < 3 ? null : Icons.sports_mma,
+                siguiente: _page < 3,
+                onPressed: _page < 3 ? _goNext : _startCareer,
               ),
             ),
-          ],
+          ]),
         ),
       ),
+    );
+  }
+
+  Widget _cabecera() {
+    final skin = AppTheme.skin;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(6, 6, 18, 6),
+      child: Row(children: [
+        Pressable(
+          onTap: _volver,
+          child: const Padding(
+            padding: EdgeInsets.all(10),
+            child: Icon(Icons.arrow_back, color: AppColors.muted, size: 22),
+          ),
+        ),
+        const SizedBox(width: 2),
+        Expanded(
+          child: Text(t('createLegend').toUpperCase(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTheme.display(size: 19)),
+        ),
+        for (int i = 0; i < 4; i++)
+          Padding(
+            padding: const EdgeInsets.only(left: 4),
+            child: SlashMark(
+              color: i <= _page ? skin.primary : AppColors.borderStrong,
+              width: 22,
+              height: 5,
+            ),
+          ),
+      ]),
+    );
+  }
+
+  Widget _titular(String titulo, String detalle) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 18),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(titulo.toUpperCase(), style: AppTheme.display(size: 26)),
+        const SizedBox(height: 4),
+        Text(detalle, style: AppTheme.body(size: 13.5, color: AppColors.silver)),
+      ]),
+    );
+  }
+
+  /// Una opción de la lista: dificultad o estilo.
+  Widget _opcion({
+    required IconData icono,
+    required String titulo,
+    required String detalle,
+    String? nota,
+    required bool elegida,
+    required VoidCallback alElegir,
+  }) {
+    final skin = AppTheme.skin;
+    final Color principal = elegida ? skin.onPrimary : AppColors.text;
+    final Color secundario = elegida ? skin.onPrimary.withValues(alpha: 0.85) : AppColors.silver;
+    return OctaCard(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      color: elegida ? skin.primary : null,
+      border: elegida ? skin.primary : null,
+      onTap: () {
+        Haptics.seleccion();
+        alElegir();
+      },
+      child: Row(children: [
+        Icon(icono, color: elegida ? skin.onPrimary : AppColors.muted, size: 26),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(titulo.toUpperCase(), style: AppTheme.display(size: 17, color: principal)),
+            const SizedBox(height: 3),
+            Text(detalle, style: AppTheme.body(size: 12.5, color: secundario)),
+            if (nota != null && nota.isNotEmpty) ...[
+              const SizedBox(height: 3),
+              Text(nota, style: AppTheme.body(size: 12, color: elegida ? skin.onPrimary : skin.ink, weight: FontWeight.w500)),
+            ],
+          ]),
+        ),
+        const SizedBox(width: 8),
+        if (elegida) Icon(Icons.check, color: skin.onPrimary, size: 20),
+      ]),
     );
   }
 
   // ── PÁGINA 0: Dificultad ───────────────────────────────────────────────
   Widget _buildPageDificultad({Key? key}) {
-    return SingleChildScrollView(
+    return ListView(
       key: key,
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(t('difficulty'),
-              style: TextStyle(color: Color(0xFFFFB300), fontSize: 18,
-                  fontWeight: FontWeight.w900, letterSpacing: 2)),
-          const SizedBox(height: 6),
-          Text(t('diffDesc'),
-              style: TextStyle(color: MmaColors.textSecondary, fontSize: 13)),
-          const SizedBox(height: 24),
-          ...[
-            ('facil', ' FÁCIL',
- '+7 a todas las stats. Para disfrutar la historia sin frustraciones.',
-             MmaColors.cyberCyan,
- 'Stats base: ~67-76'),
-            ('normal', '️  NORMAL',
- '+4 a todas las stats. La experiencia diseñada por defecto.',
-             const Color(0xFFFFB300),
- 'Stats base: ~64-73'),
-            ('dificil', ' DIFÍCIL',
- 'Sin bonus. Stats base estándar. Cada victoria costará más.',
-             MmaColors.bloodRed,
- 'Stats base: ~60-69'),
-          ].map((entry) {
-            final id = entry.$1;
-            final label = entry.$2;
-            final desc = entry.$3;
-            final color = entry.$4;
-            final range = entry.$5;
-            final sel = _difficulty == id;
-            return GestureDetector(
-              onTap: () => setState(() => _difficulty = id),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                margin: const EdgeInsets.only(bottom: 14),
-                padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
-                  color: sel ? color.withValues(alpha:0.12) : MmaColors.bgCard,
-                  border: Border.all(color: sel ? color : MmaColors.borderDark,
-                      width: sel ? 2 : 1),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(children: [
-                  Container(width: 4, height: 60,
-                    decoration: BoxDecoration(color: sel ? color : MmaColors.borderDark, borderRadius: BorderRadius.circular(2))),
-                  const SizedBox(width: 14),
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: color.withValues(alpha: sel ? 0.15 : 0.06),
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: color.withValues(alpha: sel ? 0.5 : 0.2)),
-                    ),
-                    child: Icon(
-                      id == 'facil' ? Icons.sentiment_satisfied_alt : (id == 'normal' ? Icons.sports_mma : Icons.whatshot),
-                      color: sel ? color : color.withValues(alpha: 0.5), size: 22),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(label.trim(), style: TextStyle(
-                      color: sel ? color : MmaColors.textPrimary,
-                      fontSize: 15, fontWeight: FontWeight.w900, letterSpacing: 1)),
-                    const SizedBox(height: 4),
-                    Text(desc, style: const TextStyle(color: MmaColors.textSecondary, fontSize: 11, height: 1.3)),
-                    const SizedBox(height: 4),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: color.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Text(range, style: TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.w700)),
-                    ),
-                  ])),
-                  if (sel) Container(
-                    width: 28, height: 28,
-                    decoration: BoxDecoration(color: color.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: color.withValues(alpha: 0.5))),
-                    child: Icon(Icons.check, color: color, size: 16)),
-                ]),
-              ),
-            );
-          }).toList(),
-          const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(color: MmaColors.bgVoid,
-                border: Border.all(color: MmaColors.borderDark),
-                borderRadius: BorderRadius.circular(8)),
-            child: Row(children: [
-              Icon(Icons.info_outline, color: MmaColors.textMuted, size: 16),
-              SizedBox(width: 8),
-              Expanded(child: Text(
- '${t('diffBonusAll')}${t('diffBonusTail')}',
-                style: TextStyle(color: MmaColors.textMuted, fontSize: 11),
-              )),
-            ]),
-          ),
-        ],
-      ),
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+      children: [
+        _titular(t('difficulty'), t('diffDesc')),
+        _opcion(
+          icono: Icons.sentiment_satisfied_alt,
+          titulo: 'Fácil',
+          detalle: '+6 a todas tus habilidades. Entrenas al 100 %.',
+          elegida: _difficulty == 'facil',
+          alElegir: () => setState(() => _difficulty = 'facil'),
+        ),
+        _opcion(
+          icono: Icons.sports_mma,
+          titulo: 'Normal',
+          detalle: '+3 a todas tus habilidades. Entrenas al 85 %.',
+          elegida: _difficulty == 'normal',
+          alElegir: () => setState(() => _difficulty = 'normal'),
+        ),
+        _opcion(
+          icono: Icons.whatshot,
+          titulo: 'Difícil',
+          detalle: 'Sin ventajas. Entrenas al 60 %.',
+          elegida: _difficulty == 'dificil',
+          alElegir: () => setState(() => _difficulty = 'dificil'),
+        ),
+      ],
     );
   }
 
   // ── PÁGINA 1: Identidad ─────────────────────────────────────────────────
   Widget _buildPageIdentidad({Key? key}) {
-    return SingleChildScrollView(
+    return ListView(
       key: key,
-      padding: const EdgeInsets.all(24),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const SizedBox(height: 8),
-        Center(
-          child: Container(
-            width: 90, height: 90,
-            decoration: BoxDecoration(
-              color: _gold.withValues(alpha:0.08),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: _gold.withValues(alpha:0.4), width: 1.5),
-            ),
-            child: const Icon(Icons.person_add, color: _gold, size: 44),
-          ),
-        ),
-        const SizedBox(height: 28),
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+      children: [
+        _titular('Tu peleador', 'Así te anunciarán en los carteles.'),
         _label(t('name')),
-        const SizedBox(height: 8),
-        _textField(_nameCtrl, 'Ej: Carlos Ruiz'),
-        const SizedBox(height: 18),
+        _campo(_nameCtrl, 'Ej: Carlos Ruiz'),
+        const SizedBox(height: 16),
         _label(t('nickname')),
-        const SizedBox(height: 8),
-        _textField(_nicknameCtrl, 'Ej: El Destructor'),
-        const SizedBox(height: 18),
-        _label('EDAD DE DEBUT (18 - 30)'),
-        const SizedBox(height: 8),
+        _campo(_nicknameCtrl, 'Ej: El Destructor'),
+        const SizedBox(height: 16),
+        _label('Edad de debut'),
         Row(children: [
-          _iconBtn(Icons.remove, () { if (_age > 18) setState(() => _age--); }),
-          Expanded(child: Center(child: Text('$_age años',
-              style: const TextStyle(color: MmaColors.textPrimary, fontWeight: FontWeight.w900, fontSize: 22)))),
-          _iconBtn(Icons.add, () { if (_age < 30) setState(() => _age++); }),
+          _botonPaso(Icons.remove, _age > 18 ? () => setState(() => _age--) : null),
+          Expanded(child: Center(child: Text('$_age años', style: AppTheme.stat(size: 24)))),
+          _botonPaso(Icons.add, _age < 30 ? () => setState(() => _age++) : null),
         ]),
-        const SizedBox(height: 18),
+        const SizedBox(height: 16),
         _label(t('weightClass')),
-        const SizedBox(height: 8),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-          decoration: BoxDecoration(
-            color: MmaColors.bgSurface,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: MmaColors.borderDark),
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              value: _weightClass,
-              dropdownColor: MmaColors.bgCard,
-              isExpanded: true,
-              icon: const Icon(Icons.arrow_drop_down, color: MmaColors.bloodRed),
-              style: const TextStyle(color: MmaColors.textPrimary, fontSize: 14),
-              items: weightClasses.map((wc) =>
-                  DropdownMenuItem(value: wc, child: Text(wc))).toList(),
-              onChanged: (val) => setState(() => _weightClass = val!),
-            ),
-          ),
+        _desplegable(
+          _weightClass,
+          {for (final wc in weightClasses) wc: nombrePeso(wc)},
+          (v) => setState(() => _weightClass = v),
         ),
-        const SizedBox(height: 18),
-        _label('NACIONALIDAD'),
-        const SizedBox(height: 8),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-          decoration: BoxDecoration(
-            color: MmaColors.bgSurface,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: MmaColors.borderDark),
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              value: _nationality,
-              dropdownColor: MmaColors.bgCard,
-              isExpanded: true,
-              icon: const Icon(Icons.arrow_drop_down, color: MmaColors.bloodRed),
-              style: const TextStyle(color: MmaColors.textPrimary, fontSize: 14),
-              items: _nationalities.map((n) =>
-                  DropdownMenuItem(value: n, child: Text(n))).toList(),
-              onChanged: (val) => setState(() => _nationality = val!),
-            ),
-          ),
+        const SizedBox(height: 16),
+        _label('Nacionalidad'),
+        _desplegable(
+          _nationality,
+          {for (final n in _nationalities) n: n},
+          (v) => setState(() => _nationality = v),
         ),
-        const SizedBox(height: 24),
-      ]),
+      ],
     );
   }
 
   // ── PÁGINA 2: Estilo de pelea ───────────────────────────────────────────
   Widget _buildPageEstilo({Key? key}) {
-    return SingleChildScrollView(
+    return ListView(
       key: key,
-      padding: const EdgeInsets.all(24),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const SizedBox(height: 8),
-        Text(t('fightStyle'),
-            textAlign: TextAlign.center,
-            style: TextStyle(color: _gold, fontWeight: FontWeight.w900,
-                fontSize: 18, letterSpacing: 1.5)),
-        const SizedBox(height: 6),
-        Text(t('styleDesc'),
-            textAlign: TextAlign.center,
-            style: TextStyle(color: MmaColors.textMuted, fontSize: 12)),
-        const SizedBox(height: 24),
-        ..._styleNames.entries.map((e) {
-          final selected = _fightingStyle == e.key;
-          return GestureDetector(
-            onTap: () => setState(() => _fightingStyle = e.key),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              margin: const EdgeInsets.only(bottom: 10),
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: selected ? MmaColors.bloodRed.withValues(alpha: 0.08) : MmaColors.bgCard,
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: selected ? MmaColors.bloodRed : MmaColors.borderDark,
-                  width: selected ? 1.5 : 1.0,
-                ),
-              ),
-              child: Row(children: [
-                Container(width: 4, height: 56,
-                  decoration: BoxDecoration(
-                    color: selected ? MmaColors.bloodRed : MmaColors.borderDark,
-                    borderRadius: BorderRadius.circular(2))),
-                const SizedBox(width: 12),
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: MmaColors.bloodRed.withValues(alpha: selected ? 0.15 : 0.05),
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: MmaColors.bloodRed.withValues(alpha: selected ? 0.5 : 0.15)),
-                  ),
-                  child: Icon(
-                    e.key == 'balanced' ? Icons.balance
-                      : e.key == 'striker' ? Icons.bolt
-                      : e.key == 'grappler' ? Icons.link
-                      : e.key == 'wrestler' ? Icons.shield
-                      : Icons.water_drop,
-                    color: selected ? MmaColors.bloodRed : MmaColors.textMuted, size: 20),
-                ),
-                const SizedBox(width: 12),
-                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(e.value, style: TextStyle(
-                    color: selected ? MmaColors.bloodRed : MmaColors.textPrimary,
-                    fontWeight: FontWeight.w900, fontSize: 14, letterSpacing: 0.5)),
-                  const SizedBox(height: 4),
-                  Text(_styleDesc[e.key]!, style: const TextStyle(
-                    color: MmaColors.textSecondary, fontSize: 11, height: 1.3)),
-                ])),
-                if (selected)
-                  Container(
-                    width: 24, height: 24,
-                    decoration: BoxDecoration(
-                      color: MmaColors.bloodRed.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(color: MmaColors.bloodRed.withValues(alpha: 0.5))),
-                    child: const Icon(Icons.check, color: MmaColors.bloodRed, size: 14)),
-              ]),
-            ),
-          );
-        }),
-        const SizedBox(height: 24),
-      ]),
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+      children: [
+        _titular(t('fightStyle'), t('styleDesc')),
+        for (final e in _styleNames.entries)
+          _opcion(
+            icono: _styleIcons[e.key]!,
+            titulo: e.value,
+            detalle: _styleDesc[e.key]!,
+            nota: _resumenEstilo(e.key),
+            elegida: _fightingStyle == e.key,
+            alElegir: () => setState(() => _fightingStyle = e.key),
+          ),
+      ],
     );
   }
 
   // ── PÁGINA 3: Distribución de stats ────────────────────────────────────
   Widget _buildPageStats({Key? key}) {
     final finalS = _getFinalStats();
-    return SingleChildScrollView(
+    return ListView(
       key: key,
-      padding: const EdgeInsets.all(20),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        // Puntos restantes
-        Container(
-          padding: const EdgeInsets.all(14),
-          margin: const EdgeInsets.only(bottom: 20),
-          decoration: BoxDecoration(
-            color: _statPoints > 0 ? _gold.withValues(alpha:0.1) : MmaColors.bgCard,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: _statPoints > 0 ? _gold.withValues(alpha:0.4) : MmaColors.cyberCyan.withValues(alpha:0.4),
-            ),
-          ),
-          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(_statPoints > 0 ? Icons.add_circle : Icons.check_circle,
-                color: _statPoints > 0 ? _gold : MmaColors.cyberCyan, size: 20),
-            const SizedBox(width: 8),
-            Text(
-              _statPoints > 0
-                  ? '$_statPoints puntos libres para distribuir'
-                  : '¡Todos los puntos distribuidos!',
-              style: TextStyle(
-                color: _statPoints > 0 ? _gold : MmaColors.cyberCyan,
-                fontWeight: FontWeight.w900,
-                fontSize: 14,
-              ),
-            ),
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+      children: [
+        _titular(
+          'Reparte tus puntos',
+          _statPoints > 0
+              ? 'Te quedan $_statPoints. Cada habilidad admite hasta $_topePuntos sin contar ventajas.'
+              : 'Ya has repartido todos.',
+        ),
+        OctaCard(
+          padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
+          child: Column(children: [
+            for (final e in _statNames.entries) _filaPunto(e.key, e.value, finalS[e.key]!),
           ]),
         ),
-        // Stats
-        ...{
- 'striking': 'Striking', 'power': 'Poder KO',
- 'grappling': 'Grappling', 'submissions': 'Sumisiones',
- 'takedownDefense': 'Def. Derribo', 'cardio': 'Cardio',
- 'chin': 'Barbilla', 'discipline': 'Disciplina', 'fightIq': 'Fight IQ',
-        }.entries.map((e) {
-          final base = _stats[e.key]!;
-          final bonus = (_styleBonuses[_fightingStyle] ?? {})[e.key] ?? 0;
-          final total = finalS[e.key]!;
-          final color = total >= 80 ? MmaColors.cyberCyan
-              : total >= 70 ? _gold
-              : total >= 60 ? MmaColors.textSecondary
-              : MmaColors.bloodRed;
-          return Container(
-            margin: const EdgeInsets.only(bottom: 10),
-            decoration: BoxDecoration(
-              color: MmaColors.bgCard,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: color.withValues(alpha: 0.25)),
-              boxShadow: [BoxShadow(color: color.withValues(alpha: 0.06), blurRadius: 8)],
-            ),
-            child: Column(children: [
-              // Header band
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                decoration: const BoxDecoration(
-                  color: MmaColors.bgSurface,
-                  borderRadius: BorderRadius.only(topLeft: Radius.circular(9), topRight: Radius.circular(9)),
-                ),
-                child: Row(children: [
-                  Text(e.value.toUpperCase(), style: const TextStyle(
-                    color: MmaColors.textSecondary, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1.5)),
-                  const Spacer(),
-                  if (bonus > 0) Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFFB300).withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Text('+$bonus estilo', style: const TextStyle(
-                      color: Color(0xFFFFB300), fontSize: 9, fontWeight: FontWeight.w700))),
-                ]),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                child: Row(children: [
-                  GestureDetector(
-                    onTap: () => _removePoint(e.key),
-                    child: Container(
-                      width: 32, height: 32,
-                      decoration: BoxDecoration(
-                        color: MmaColors.bgSurface,
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: MmaColors.borderDark)),
-                      child: const Icon(Icons.remove, color: MmaColors.textSecondary, size: 16)),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(child: Column(children: [
-                    Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Text('$total', style: TextStyle(color: color, fontWeight: FontWeight.w900, fontSize: 22,
-                        shadows: [Shadow(color: color.withValues(alpha: 0.4), blurRadius: 8)])),
-                    ]),
-                    const SizedBox(height: 6),
-                    Stack(children: [
-                      Container(height: 8, decoration: BoxDecoration(
-                        color: MmaColors.bgSurface, borderRadius: BorderRadius.circular(4),
-                        border: Border.all(color: MmaColors.borderDark))),
-                      FractionallySizedBox(
-                        widthFactor: total / 99.0,
-                        child: Container(height: 8, decoration: BoxDecoration(
-                          color: color, borderRadius: BorderRadius.circular(4),
-                          boxShadow: [BoxShadow(color: color.withValues(alpha: 0.4), blurRadius: 4)]))),
-                    ]),
-                  ])),
-                  const SizedBox(width: 12),
-                  GestureDetector(
-                    onTap: () => _addPoint(e.key),
-                    child: Container(
-                      width: 32, height: 32,
-                      decoration: BoxDecoration(
-                        color: _statPoints > 0 && base < 85 ? MmaColors.bloodRed.withValues(alpha: 0.15) : MmaColors.bgSurface,
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: _statPoints > 0 && base < 85 ? MmaColors.bloodRed.withValues(alpha: 0.5) : MmaColors.borderDark)),
-                      child: Icon(Icons.add, color: _statPoints > 0 && base < 85 ? MmaColors.bloodRed : MmaColors.textMuted, size: 16)),
-                  ),
-                ]),
-              ),
-            ]),
-          );
-        }),
-        const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: _gold.withValues(alpha:0.05),
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: _gold.withValues(alpha:0.2)),
-          ),
-          child: Row(children: [
-            const Icon(Icons.info_outline, color: _gold, size: 16),
-            const SizedBox(width: 10),
-            Expanded(child: Text(
- 'Estilo elegido: ${_styleNames[_fightingStyle]}. '
- 'Las stats máx. base son 85. El entrenamiento puede llevarlas más lejos.',
-              style: const TextStyle(color: MmaColors.textSecondary, fontSize: 11, height: 1.4),
-            )),
-          ]),
-        ),
-        const SizedBox(height: 20),
-      ]),
+      ],
     );
   }
 
-  Widget _label(String t) => Text(t,
-      style: const TextStyle(color: MmaColors.textMuted, fontSize: 10,
-          fontWeight: FontWeight.w900, letterSpacing: 1.8));
-
-  Widget _textField(TextEditingController ctrl, String hint) => TextField(
-    controller: ctrl,
-    style: const TextStyle(color: MmaColors.textPrimary, fontSize: 15),
-    decoration: InputDecoration(
-      hintText: hint,
-      // Uses InputDecorationTheme from MmaTheme automatically
-    ),
-  );
-
-  Widget _iconBtn(IconData icon, VoidCallback onTap) => GestureDetector(
-    onTap: onTap,
-    child: Container(
-      width: 44, height: 44,
-      decoration: BoxDecoration(
-        color: MmaColors.bgSurface,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: MmaColors.borderDark),
+  Widget _filaPunto(String clave, String nombre, int total) {
+    final bool puedeSumar = _statPoints > 0 && _stats[clave]! < _topePuntos;
+    final bool puedeRestar = _stats[clave]! > _sueloPuntos;
+    return Row(children: [
+      SizedBox(
+        width: 112,
+        child: Text(nombre,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTheme.body(size: 13, color: AppColors.silver)),
       ),
-      child: Icon(icon, color: MmaColors.bloodRed),
-    ),
-  );
+      Expanded(child: GlowBar(value: total / 100, color: tierColor(total), height: 6)),
+      const SizedBox(width: 4),
+      _botonPaso(Icons.remove, puedeRestar ? () => _removePoint(clave) : null, lado: 40),
+      SizedBox(
+        width: 30,
+        child: Text('$total', textAlign: TextAlign.center, style: AppTheme.stat(size: 18, color: tierColor(total))),
+      ),
+      _botonPaso(Icons.add, puedeSumar ? () => _addPoint(clave) : null, lado: 40),
+    ]);
+  }
+
+  Widget _label(String texto) => Padding(
+        padding: const EdgeInsets.only(bottom: 7),
+        child: Text(texto.toUpperCase(), style: AppTheme.label(size: 10)),
+      );
+
+  Widget _campo(TextEditingController ctrl, String pista) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      decoration: const ShapeDecoration(
+        color: AppColors.surface,
+        shape: CorteBorder(cut: AppCut.button, side: BorderSide(color: AppColors.border)),
+      ),
+      child: TextField(
+        controller: ctrl,
+        textCapitalization: TextCapitalization.words,
+        style: AppTheme.body(size: 15, color: AppColors.text),
+        decoration: InputDecoration(
+          hintText: pista,
+          filled: false,
+          border: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          focusedBorder: InputBorder.none,
+        ),
+      ),
+    );
+  }
+
+  Widget _botonPaso(IconData icono, VoidCallback? alTocar, {double lado = 46}) {
+    return Pressable(
+      sonido: Sfx.tick,
+      onTap: alTocar,
+      child: SizedBox(
+        width: lado,
+        height: lado,
+        child: Icon(icono, color: alTocar == null ? AppColors.faint : AppTheme.skin.ink, size: 20),
+      ),
+    );
+  }
+
+  Widget _desplegable(String valor, Map<String, String> opciones, ValueChanged<String> alCambiar) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      decoration: ShapeDecoration(
+        color: AppColors.surface,
+        shape: const CorteBorder(cut: AppCut.button, side: BorderSide(color: AppColors.border)),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<String>(
+          value: valor,
+          dropdownColor: AppColors.cardHigh,
+          isExpanded: true,
+          icon: const Icon(Icons.expand_more, color: AppColors.muted),
+          style: AppTheme.body(size: 14.5, color: AppColors.text),
+          items: [
+            for (final o in opciones.entries) DropdownMenuItem(value: o.key, child: Text(o.value)),
+          ],
+          onChanged: (v) {
+            if (v != null) alCambiar(v);
+          },
+        ),
+      ),
+    );
+  }
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1522,88 +1167,104 @@ class FightScreen extends StatefulWidget {
   /// no se aplicaba nunca.
   final Cornerman? cornerman;
   final Referee? referee;
+
+  /// Cómo se anuncia la pelea en el cartel de presentación.
+  final String cartel;
+
+  /// Tres, o cinco en los títulos y los combates estelares.
+  final int asaltos;
+
+  /// Lo que pesa cada uno en la jaula, ya rehidratado, si hubo pesaje.
+  final ({double tu, double rival})? pesos;
+
+  /// Suena la campana: desde aquí la pelea ya no se puede repetir.
+  final VoidCallback? alSonarCampana;
+
+  /// La pelea ha terminado, aunque el jugador aún no haya salido del telón.
+  final ValueChanged<FightEngine>? alTerminar;
+
   const FightScreen({
     super.key,
     required this.playerFighter,
     required this.opponentFighter,
     this.cornerman,
     this.referee,
+    this.cartel = 'Esta noche',
+    this.asaltos = 3,
+    this.pesos,
+    this.alSonarCampana,
+    this.alTerminar,
   });
   @override
   State<FightScreen> createState() => _FightScreenState();
 }
 
 class _FightScreenState extends State<FightScreen>
-    with TickerProviderStateMixin {
+    with SingleTickerProviderStateMixin {
   late FightEngine engine;
   List<Map<String, dynamic>> playByPlay = [];
   Tactic playerTactic  = Tactic.balanced;
   Tactic opponentTactic = Tactic.balanced;
-  bool _autoPlay = false;
+  int _lastKnownRound = 1;
+
+  /// 0 apagado, 1 normal, 2 rápido: cada toque pasa al siguiente.
+  int _autoModo = 0;
   Timer? _autoTimer;
-  int _autoSpeed = 600; // ms between auto-advances; long-press toggles 180ms fast mode
-  int _lastKnownRound = 1; // Para detectar cambio de round
+  static const List<int> _autoMs = [0, 650, 220];
 
-  // ── Animaciones ──────────────────────────────────────────────────────────
-  late AnimationController _flashCtrl;   // Flash de pantalla (KO)
-  late AnimationController _shakeCtrl;   // Temblor (knockdown)
-  late AnimationController _pulseCtrl;   // Pulso latente en salud baja
-  late Animation<double>   _shakeAnim;
-  late Animation<double>   _flashAnim;
-  late Animation<double>   _pulseAnim;
+  /// El cartel previo: hasta que no suena la campana no ha empezado nada.
+  bool _presentacion = true;
 
-  // ── Overlays de eventos especiales ──────────────────────────────────────
-  bool _knockdownPending = false;  // Knockdown → overlay dorado
-  bool _finishPending    = false;  // KO/TKO/SUB → overlay "FINISH"
-  bool _cutPending       = false;  // Corte/sangre → flash rojo breve
-  bool _submissionPending = false; // Intento de sumisión → overlay morado
-  bool _dangerPending    = false;  // Salud muy baja → flash de peligro
-  String _finishLabel    = '';
-  Color  _finishColor    = MmaColors.bloodRed;
-  String _submissionLabel = '';    // Nombre del agarre de sumisión
+  /// Temblor de pantalla en los golpes grandes.
+  late final AnimationController _temblor;
 
-  // ── Segundos del reloj (cosmético, no real) ──────────────────────────────
-  // El engine avanza de minuto en minuto; nosotros mostramos segundos animados
-  int _displaySeconds = 0;
+  /// Rótulo de retransmisión de lo que acaba de pasar. Se va solo y nunca
+  /// bloquea un toque.
+  _Rotulo? _rotulo;
+  Timer? _rotuloTimer;
+  Timer? _gradaTimer;
+
+  /// El telón del final: método y ganador.
+  bool _telon = false;
+  String _telonTexto = '';
+  Color _telonColor = AppColors.danger;
 
   final _scrollCtrl = ScrollController();
 
-  static const _bg   = MmaColors.bgVoid;
-  static const _card = MmaColors.bgCard;
-  static const _gold = Color(0xFFFFB300);
-  static const _cyan = MmaColors.bloodRed;
-  static const _red  = MmaColors.bloodRed;
+  Color get _rivalColor => AppTheme.rival;
+  Color get _tuColor => AppTheme.skin.ink;
+
+  bool get _alguienEnPeligro =>
+      widget.playerFighter.currentHeadHealth < 20 || widget.opponentFighter.currentHeadHealth < 20;
 
   // ── Colores por tipo de evento ───────────────────────────────────────────
   Color _eventColor(String text) {
     final t = text.toUpperCase();
-    if (t.contains('KO!') || t.contains('NOCAUT') || t.contains('DESTRUCCION') || t.contains('FULMINADO'))
-      return _red;
-    if (t.contains('TKO') || t.contains('MEDICO DETIENE') || t.contains('PARADA'))
-      return const Color(0xFFFF8C00);
-    if (t.contains('TAPEA') || t.contains('INCONSCIENTE') || t.contains('QUEDA SIN SENTIDO') || t.contains('SUMISION'))
-      return const Color(0xFFBF5FFF);
-    if (t.contains('REVERSION') || t.contains('MONTADA') || t.contains('FULL MOUNT'))
-      return MmaColors.cyberCyan;
-    if (t.contains('GOLPAZO') || t.contains('MANDA AL SUELO') || t.contains('CAE') || t.contains('KNOCKDOWN'))
-      return _gold;
-    if (t.contains('DOUBLE LEG') || t.contains('DERRIBO') || t.contains('AZOTA') || t.contains('SINGLE LEG'))
-      return _cyan;
-    if (t.contains('CONTRAGOLPE') || t.contains('ESQUIVA') || t.contains('COUNTER'))
-      return MmaColors.cyberCyan;
-    if (t.contains('CORTE') || t.contains('SANGRA') || t.contains('SANGRE'))
-      return const Color(0xFFFF6B6B);
-    if (t.contains('ESPALDA') || t.contains('GROUND') || t.contains('GUARDIA'))
-      return MmaColors.cyberCyan;
-    if (t.contains('NUEVO CAMPEON') || t.contains('TITULO'))
-      return _gold;
-    if (t.contains('ARBITRO') || t.contains('ÁRBITRO') || t.contains('REFERI'))
-      return MmaColors.textSecondary;
-    return MmaColors.textSecondary;
+    if (t.contains('KO!') || t.contains('NOCAUT') || t.contains('DESTRUCCION') || t.contains('FULMINADO')) {
+      return AppColors.danger;
+    }
+    if (t.contains('FALTA:') || t.contains('DESCALIFICACIÓN')) return AppColors.warning;
+    if (t.contains('TKO') || t.contains('MEDICO DETIENE') || t.contains('PARADA')) {
+      return AppColors.warning;
+    }
+    if (t.contains('TAPEA') || t.contains('INCONSCIENTE') || t.contains('QUEDA SIN SENTIDO') || t.contains('SUMISION')) {
+      return AppColors.violet;
+    }
+    if (t.contains('GOLPAZO') || t.contains('MANDA AL SUELO') || t.contains('CAE') || t.contains('KNOCKDOWN')) {
+      return AppColors.gold;
+    }
+    if (t.contains('CORTE') || t.contains('SANGRA') || t.contains('SANGRE')) {
+      return AppColors.danger;
+    }
+    if (t.contains('NUEVO CAMPEON') || t.contains('TITULO')) {
+      return AppColors.gold;
+    }
+    return AppColors.silver;
   }
 
   IconData _eventIcon(String text) {
     final t = text.toUpperCase();
+    if (t.contains('FALTA:') || t.contains('DESCALIFICACIÓN')) return Icons.gavel;
     if (t.contains('KO!') || t.contains('NOCAUT') || t.contains('FULMINADO')) return Icons.flash_on;
     if (t.contains('TKO') || t.contains('DESTRUCCION')) return Icons.report;
     if (t.contains('TAPEA') || t.contains('SUMISION') || t.contains('INCONSCIENTE')) return Icons.back_hand;
@@ -1614,47 +1275,31 @@ class _FightScreenState extends State<FightScreen>
     if (t.contains('CORTE') || t.contains('SANGRA') || t.contains('MEDICO')) return Icons.bloodtype;
     if (t.contains('CLINCH') || t.contains('RODILLAZO') || t.contains('CODO')) return Icons.sports_kabaddi;
     if (t.contains('ARBITRO') || t.contains('ÁRBITRO') || t.contains('REFERI')) return Icons.gavel;
-    if (t.contains('ROUND') || t.contains('R1') || t.contains('R2') || t.contains('R3')) return Icons.timer;
     return Icons.mic;
   }
 
   @override
   void initState() {
     super.initState();
-
-    // Animación flash pantalla
-    _flashCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 500));
-    _flashAnim = Tween<double>(begin: 0, end: 1)
-        .animate(CurvedAnimation(parent: _flashCtrl, curve: Curves.easeOut));
-
-    // Temblor de pantalla
-    _shakeCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 400));
-    _shakeAnim = Tween<double>(begin: 0, end: 12)
-        .animate(CurvedAnimation(parent: _shakeCtrl, curve: Curves.elasticOut));
-
-    // Pulso salud baja
-    _pulseCtrl = AnimationController(vsync: this,
-        duration: const Duration(milliseconds: 800), lowerBound: 0.85, upperBound: 1.0)
-      ..repeat(reverse: true);
-    _pulseAnim = _pulseCtrl;
+    _temblor = AnimationController(vsync: this, duration: AppMotion.slow);
 
     widget.playerFighter.resetFightStatus();
     widget.opponentFighter.resetFightStatus();
-    engine = FightEngine();
+    engine = FightEngine()..maxRounds = widget.asaltos;
+    sfx(Sfx.crowd, volumen: 0.5);
 
     playByPlay.add({
       'text': '${widget.playerFighter.name.toUpperCase()}  vs  ${widget.opponentFighter.name.toUpperCase()}\n'
           'El árbitro da la señal. ¡COMIENZA EL COMBATE!',
-      'color': _gold,
+      'color': AppColors.gold,
       'icon': Icons.notifications_active,
       'isHighlight': true,
       'isRound': false,
     });
-    // Separador Round 1
     playByPlay.insert(0, {
-      'text': 'ROUND 1',
+      'text': 'ASALTO 1',
       'isRound': true,
-      'color': _gold,
+      'color': AppColors.gold,
       'icon': Icons.timer,
       'isHighlight': false,
     });
@@ -1663,74 +1308,117 @@ class _FightScreenState extends State<FightScreen>
   @override
   void dispose() {
     _autoTimer?.cancel();
-    _flashCtrl.dispose();
-    _shakeCtrl.dispose();
-    _pulseCtrl.dispose();
+    _rotuloTimer?.cancel();
+    _gradaTimer?.cancel();
+    _temblor.dispose();
     _scrollCtrl.dispose();
     super.dispose();
+  }
+
+  void _temblar() {
+    if (!MediaQuery.disableAnimationsOf(context)) _temblor.forward(from: 0);
+  }
+
+  void _ponerRotulo(IconData icono, String titulo, String? detalle, Color color) {
+    _rotuloTimer?.cancel();
+    _rotulo = _Rotulo(icono, titulo, detalle, color);
+    _rotuloTimer = Timer(const Duration(milliseconds: 1700), () {
+      if (mounted) setState(() => _rotulo = null);
+    });
+  }
+
+  void _prepararTelon() {
+    final String m = engine.winMethod;
+    _telon = true;
+    _rotulo = null;
+    if (m == 'SUB') {
+      _telonTexto = 'SUMISIÓN';
+      _telonColor = AppColors.violet;
+    } else if (m == 'DEC' || m == 'DRAW') {
+      // El veredicto no se sabe hasta que se leen las tarjetas.
+      _telonTexto = 'A LAS TARJETAS';
+      _telonColor = AppColors.gold;
+    } else if (m == 'DQ') {
+      _telonTexto = 'DESCALIFICADO';
+      _telonColor = AppColors.warning;
+    } else if (m == 'NC') {
+      _telonTexto = 'SIN RESULTADO';
+      _telonColor = AppColors.silver;
+    } else if (m.contains('Cortes') || engine.detalleFinal == 'TKO') {
+      _telonTexto = 'TKO';
+      _telonColor = AppColors.warning;
+    } else {
+      _telonTexto = 'KO';
+      _telonColor = AppColors.danger;
+    }
+  }
+
+  void _programarAuto() {
+    _autoTimer?.cancel();
+    _autoTimer = null;
+    if (_autoModo == 0 || engine.isFinished) return;
+    _autoTimer = Timer.periodic(Duration(milliseconds: _autoMs[_autoModo]), (_) {
+      if (!mounted) return;
+      if (engine.isFinished) {
+        _autoTimer?.cancel();
+        setState(() => _autoModo = 0);
+      } else {
+        _nextMinute();
+      }
+    });
+  }
+
+  void _cambiarAuto() {
+    setState(() => _autoModo = (_autoModo + 1) % _autoMs.length);
+    _programarAuto();
+  }
+
+  void _salir() {
+    if (_presentacion) {
+      Navigator.pop(context);
+    } else if (engine.isFinished) {
+      Navigator.pop(context, engine);
+    } else {
+      _pedirToalla();
+    }
+  }
+
+  /// Una pelea empezada solo se abandona tirando la toalla: cuenta como derrota.
+  Future<void> _pedirToalla() async {
+    setState(() => _autoModo = 0);
+    _programarAuto();
+    final bool? tirar = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('¿TIRAR LA TOALLA?', style: AppTheme.display(size: 22)),
+        content: Text('Tu esquina para el combate. Cuenta como derrota por TKO en tu récord.',
+            style: AppTheme.body(size: 14, height: 1.45)),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Text('Seguir peleando')),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Tirar la toalla', style: TextStyle(color: AppColors.danger)),
+          ),
+        ],
+      ),
+    );
+    if (tirar != true || !mounted) return;
+    engine.tirarToalla(widget.opponentFighter);
+    Navigator.pop(context, engine);
   }
 
   void _nextMinute() {
     if (engine.isFinished) return;
 
-    // Avanzar reloj visual
-    setState(() => _displaySeconds = 0);
+    opponentTactic = engine.decidirTactica(
+        widget.opponentFighter, widget.playerFighter, esLadoA: false);
 
-    // ── IA TÁCTICA DEL RIVAL ───────────────────────────────────────────
-    // El rival adapta su táctica según el estado de la pelea, igual que
-    // un peleador real haría en el corner entre rounds.
-    final opp = widget.opponentFighter;
-    final pl  = widget.playerFighter;
-    {
-      // Preferencia base según estilo del rival
-      bool oppIsGrappler = opp.grappling > opp.striking + 10;
-      bool oppIsStriker  = opp.striking > opp.grappling + 10;
-      bool oppHasPower   = opp.power >= 80;
-
-      // Estado de salud
-      bool oppHurt  = opp.currentHeadHealth < 40;
-      bool plHurt   = pl.currentHeadHealth < 40;
-      bool oppTired = opp.currentStamina < 35;
-
-      // Si el rival va perdiendo en los jueces y quedan 1-2 rounds, busca el finish
-      final bool rivalNeedsFinish = (engine.totalScoreA > engine.totalScoreB)
-          && engine.currentRound >= engine.maxRounds - 1
-          && !oppTired;
-
-      // Lógica de decisión
-      if (rivalNeedsFinish) {
-        // Rival losing on points in late rounds → must go for finish
-        opponentTactic = oppIsGrappler ? Tactic.takedownHeavy : Tactic.seekKnockout;
-      } else if (oppHurt && oppIsGrappler) {
-        // Malherido y grappler → intenta derribo para sobrevivir
-        opponentTactic = Tactic.takedownHeavy;
-      } else if (oppHurt && !oppIsGrappler) {
-        // Malherido y striker → mantiene distancia
-        opponentTactic = Tactic.keepDistance;
-      } else if (plHurt && oppHasPower) {
-        // Rival dañado y el opp tiene poder → va a por el KO
-        opponentTactic = Tactic.seekKnockout;
-      } else if (plHurt && oppIsGrappler) {
-        // Rival dañado y opp es grappler → busca terminar en suelo
-        opponentTactic = Tactic.takedownHeavy;
-      } else if (oppTired && oppIsStriker) {
-        // Cansado → cuida el gasto, mantiene distancia
-        opponentTactic = Tactic.keepDistance;
-      } else if (oppIsGrappler && !oppTired) {
-        // Grappler fresco → busca derribo
-        opponentTactic = Tactic.takedownHeavy;
-      } else if (oppIsStriker && oppHasPower && !oppTired) {
-        // Striker con poder y fresco → busca KO
-        opponentTactic = Tactic.seekKnockout;
-      } else {
-        // Default: balanced con algo de varianza
-        final roll = engine.rng.nextInt(100);
-        opponentTactic = roll < 50 ? Tactic.balanced
-            : roll < 70 ? Tactic.keepDistance
-            : roll < 85 ? Tactic.seekKnockout
-            : Tactic.takedownHeavy;
-      }
-    }
+    final int caidasAntes = engine.knockdownsA + engine.knockdownsB;
+    final int cortesAntes = engine.cutsA.length + engine.cutsB.length;
+    final int llavesAntes = engine.subAttemptsA + engine.subAttemptsB;
+    final int limpiosAntes = engine.sigStrikesA + engine.sigStrikesB;
+    final int faltasAntes = engine.faltas.length;
+    final bool peligroAntes = _alguienEnPeligro;
 
     final result = engine.playNextMinute(
         widget.playerFighter,  playerTactic,
@@ -1738,31 +1426,31 @@ class _FightScreenState extends State<FightScreen>
         cornerA: widget.cornerman,
         referee: widget.referee);
 
-    // Detectar evento especial
-    final r = result.toUpperCase();
-    final isKO     = r.contains('KO!') || r.contains('NOCAUT') || r.contains('FULMINADO');
-    final isTKO    = r.contains('TKO!') || r.contains('MEDICO DETIENE') || r.contains('DESTRUCCION');
-    final isSub    = r.contains('TAPEA') || r.contains('INCONSCIENTE') || r.contains('QUEDA SIN SENTIDO');
-    final isFinish = isKO || isTKO || isSub;
-    final isKnock  = r.contains('GOLPAZO') || r.contains('MANDA AL SUELO') || r.contains('CAE FULMINADO');
-    final isCut    = !isFinish && (r.contains('CORTE') || r.contains('SANGRA') || r.contains('HERIDA') || r.contains('SANGRE'));
-    final isSubAttempt = !isSub && !isFinish && (r.contains('LLAVE') || r.contains('TRIANGLE') || r.contains('REAR NAKED')
-        || r.contains('ARMBAR') || r.contains('GUILLOTINE') || r.contains('ESTRANGULA') || r.contains('KIMURA')
-        || r.contains('AMERICANA') || (r.contains('INTENTA') && r.contains('SUMISION')));
-    final isDanger = !isFinish && !isKnock && (
-        widget.playerFighter.currentHeadHealth < 20 || widget.opponentFighter.currentHeadHealth < 20);
+    // Lo que ha pasado se mide con los contadores del motor y no leyendo la
+    // narración, que cambia con el idioma.
+    final bool isFinish = engine.isFinished;
+    final bool isKnock = !isFinish && engine.knockdownsA + engine.knockdownsB > caidasAntes;
+    final bool isSubAttempt = !isFinish && engine.subAttemptsA + engine.subAttemptsB > llavesAntes;
+    final bool isCut = !isFinish && engine.cutsA.length + engine.cutsB.length > cortesAntes;
+    final bool isDanger = !isFinish && !peligroAntes && _alguienEnPeligro;
+    final bool hayGolpe = engine.sigStrikesA + engine.sigStrikesB > limpiosAntes;
+    final Falta? falta = !isFinish && engine.faltas.length > faltasAntes ? engine.faltas.last : null;
 
     // Extraer nombre del agarre si hay intento
+    final r = result.toUpperCase();
     String subName = 'SUMISIÓN';
-    if (isSubAttempt) {
-      if (r.contains('TRIANGLE')) subName = 'TRIANGLE CHOKE';
-      else if (r.contains('REAR NAKED')) subName = 'REAR NAKED CHOKE';
-      else if (r.contains('ARMBAR') || r.contains('LLAVE DE BRAZO')) subName = 'ARMBAR';
-      else if (r.contains('GUILLOTINE')) subName = 'GUILLOTINE';
-      else if (r.contains('KIMURA')) subName = 'KIMURA';
-      else if (r.contains('AMERICANA')) subName = 'AMERICANA';
-      else if (r.contains('ESTRANGULA')) subName = 'CHOKE';
-      else subName = 'LLAVE';
+    if (r.contains('TRIANGLE')) {
+      subName = 'TRIANGLE CHOKE';
+    } else if (r.contains('REAR NAKED')) {
+      subName = 'REAR NAKED CHOKE';
+    } else if (r.contains('ARMBAR')) {
+      subName = 'ARMBAR';
+    } else if (r.contains('GUILLOTINE')) {
+      subName = 'GUILLOTINE';
+    } else if (r.contains('KIMURA')) {
+      subName = 'KIMURA';
+    } else if (r.contains('AMERICANA')) {
+      subName = 'AMERICANA';
     }
 
     // Detectar cambio de round
@@ -1773,8 +1461,8 @@ class _FightScreenState extends State<FightScreen>
       // Insertar separador de round si cambió
       if (roundChanged) {
         // Comentario del corner del rival al inicio del nuevo round
-        final bool rivLosing = engine.totalScoreA > engine.totalScoreB;
-        final bool rivWinning = engine.totalScoreB > engine.totalScoreA;
+        final bool rivLosing = engine.liveScoreA > engine.liveScoreB;
+        final bool rivWinning = engine.liveScoreB > engine.liveScoreA;
         final List<String> cornerComments = rivLosing
             ? ['Rincón rival: "¡Necesitas un finish! ¡Ve a buscarla!"',
                'Rincón rival: "¡Las tarjetas no te favorecen, pon presión!"',
@@ -1789,14 +1477,14 @@ class _FightScreenState extends State<FightScreen>
         playByPlay.insert(0, {
           'text': cornerComments[engine.rng.nextInt(cornerComments.length)],
           'isRound': false,
-          'color': const Color(0xFF6A8AAA),
+          'color': AppColors.muted,
           'icon': Icons.record_voice_over,
           'isHighlight': false,
         });
         playByPlay.insert(0, {
-          'text': '— ROUND ${newRound} —',
+          'text': 'ASALTO $newRound',
           'isRound': true,
-          'color': _gold,
+          'color': AppColors.gold,
           'icon': Icons.timer,
           'isHighlight': false,
         });
@@ -1810,1287 +1498,939 @@ class _FightScreenState extends State<FightScreen>
         'isHighlight': isFinish || isKnock,
         'isRound': false,
       });
-      _knockdownPending  = isKnock && !isFinish;
-      _finishPending     = isFinish;
-      _cutPending        = isCut && !isFinish && !isKnock;
-      _submissionPending = isSubAttempt && !isFinish;
-      _dangerPending     = isDanger && !isFinish && !isKnock;
-      _submissionLabel   = subName;
-      if (isKO)       { _finishLabel = 'K · O';    _finishColor = _red; }
-      else if (isTKO) { _finishLabel = 'T · K · O'; _finishColor = const Color(0xFFFF8C00); }
-      else if (isSub) { _finishLabel = 'SUMISIÓN';  _finishColor = const Color(0xFFBF5FFF); }
+
+      if (isFinish) {
+        _prepararTelon();
+      } else if (isKnock) {
+        _ponerRotulo(Icons.flash_on, 'KNOCKDOWN', t('refCounts'), AppColors.gold);
+      } else if (falta != null) {
+        final bool punto = falta.castigo == CastigoFalta.punto;
+        _ponerRotulo(Icons.gavel, punto ? 'PUNTO DEDUCIDO' : 'FALTA', falta.tipo.nombre, AppColors.warning);
+      } else if (isSubAttempt) {
+        _ponerRotulo(Icons.back_hand, subName, t('subAttempt'), AppColors.violet);
+      } else if (isCut) {
+        _ponerRotulo(Icons.bloodtype, t('openCut'), null, AppColors.danger);
+      } else if (isDanger) {
+        _ponerRotulo(Icons.warning_rounded, t('inDanger'), null, AppColors.danger);
+      } else if (roundChanged) {
+        _ponerRotulo(Icons.notifications_active, 'ASALTO $newRound', null, AppColors.gold);
+      }
     });
 
-    // Efectos visuales
+    // Sonido y vibración: uno por suceso.
     if (isFinish) {
-      _flashCtrl.forward(from: 0).then((_) => _flashCtrl.reverse());
-      _shakeCtrl.forward(from: 0);
+      widget.alTerminar?.call(engine);
+      final bool aLosPuntos = engine.winMethod == 'DEC' || engine.winMethod == 'DRAW';
+      if (aLosPuntos) {
+        sfx(Sfx.bellEnd);
+        Haptics.confirma();
+      } else {
+        sfx(Sfx.impact);
+        Haptics.hito();
+        _temblar();
+      }
+      final Sfx? grada = engine.isDraw
+          ? Sfx.boo
+          : (engine.wonBy(widget.playerFighter) ? Sfx.crowd : null);
+      if (grada != null) {
+        _gradaTimer = Timer(const Duration(milliseconds: 700), () {
+          if (mounted) sfx(grada);
+        });
+      }
     } else if (isKnock) {
-      _shakeCtrl.forward(from: 0).then((_) => _shakeCtrl.reverse());
-    } else if (isCut) {
-      _flashCtrl.forward(from: 0).then((_) => _flashCtrl.reverse());
-    } else if (isDanger) {
-      _shakeCtrl.forward(from: 0).then((_) => _shakeCtrl.reverse());
-    }
-    // Auto-dismiss corte y peligro tras 1.5s (no requieren tap)
-    if (isCut && !isFinish) {
-      Future.delayed(const Duration(milliseconds: 1400), () {
-        if (mounted) setState(() => _cutPending = false);
-      });
-    }
-    if (isDanger && !isFinish && !isKnock) {
-      Future.delayed(const Duration(milliseconds: 1200), () {
-        if (mounted) setState(() => _dangerPending = false);
-      });
-    }
-    if (isSubAttempt && !isFinish) {
-      Future.delayed(const Duration(milliseconds: 2000), () {
-        if (mounted) setState(() => _submissionPending = false);
-      });
+      sfx(Sfx.impact);
+      Haptics.exito();
+      _temblar();
+    } else if (roundChanged) {
+      sfx(Sfx.bell);
+      Haptics.confirma();
+    } else if (hayGolpe) {
+      sfx(Sfx.punch, volumen: 0.6);
     }
 
     // Auto-scroll al último evento
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollCtrl.hasClients) {
         _scrollCtrl.animateTo(0,
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeOut);
+            duration: AppMotion.of(context, AppMotion.medium),
+            curve: AppMotion.enter);
       }
     });
   }
 
-  // ── Botón de táctica compacto ────────────────────────────────────────────
-  Widget _tacticBtn(Tactic tactic, IconData icon, String label, Color color) {
-    final bool sel = playerTactic == tactic;
-    return Expanded(
-      child: GestureDetector(
-        onTap: () => setState(() => playerTactic = tactic),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.symmetric(vertical: 7),
-          decoration: BoxDecoration(
-            color: sel ? color.withValues(alpha: 0.18) : MmaColors.bgSurface,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(
-                color: sel ? color.withValues(alpha: 0.7) : MmaColors.borderDark,
-                width: sel ? 1.5 : 1.0),
-          ),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icon, color: sel ? color : MmaColors.textMuted, size: 16),
-            const SizedBox(height: 3),
-            Text(label,
-                style: TextStyle(
-                    color: sel ? color : MmaColors.textMuted,
-                    fontSize: 8, fontWeight: sel ? FontWeight.w900 : FontWeight.normal,
-                    letterSpacing: 0.3)),
-          ]),
+  // ── Barra de vida: se vacía desde fuera hacia el centro, como en un juego
+  // de lucha. Cada peleador tiene la suya pegada a la línea central.
+  Widget _barra(double valor, Color color, {required double alto, required bool tuyo}) {
+    return SizedBox(
+      width: double.infinity,
+      height: alto,
+      child: ColoredBox(
+        color: AppColors.bg,
+        child: AnimatedFractionallySizedBox(
+          duration: AppMotion.of(context, AppMotion.medium),
+          curve: AppMotion.enter,
+          alignment: tuyo ? Alignment.centerRight : Alignment.centerLeft,
+          widthFactor: valor.clamp(0.0, 1.0),
+          heightFactor: 1,
+          child: ColoredBox(color: color),
         ),
       ),
     );
   }
 
-  Widget _buildHealthBar(String label, double value, Color color, bool lowWarning) {
-    return AnimatedBuilder(
-      animation: _pulseAnim,
-      builder: (_, _) {
-        final pct = (value * 100).clamp(0, 100);
-        final displayColor = lowWarning && value < 0.25
-            ? Color.lerp(color, _red, 1 - _pulseAnim.value)!
-            : color;
-        return Column(children: [
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text(label, style: TextStyle(
-                color: MmaColors.textMuted,
-                fontSize: 8, fontWeight: FontWeight.bold, letterSpacing: 0.8)),
-            Text('${pct.toStringAsFixed(0)}%',
-                style: TextStyle(color: displayColor, fontSize: 8, fontWeight: FontWeight.w900)),
-          ]),
-          const SizedBox(height: 2),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(3),
-            child: TweenAnimationBuilder<double>(
-              tween: Tween(begin: 0, end: value.clamp(0.0, 1.0)),
-              duration: const Duration(milliseconds: 600),
-              builder: (_, v, _) => LinearProgressIndicator(
-                value: v,
-                color: displayColor,
-                backgroundColor: MmaColors.borderDark,
-                minHeight: 6,
-              ),
-            ),
-          ),
-        ]);
-      },
+  Widget _barraMenor(String etiqueta, double valor, Color color, bool tuyo) {
+    final Widget texto = SizedBox(
+      width: 50,
+      child: Text(etiqueta,
+          textAlign: tuyo ? TextAlign.left : TextAlign.right,
+          maxLines: 1,
+          style: AppTheme.label(size: 8)),
+    );
+    final Widget barra = Expanded(
+      child: _barra(valor, valor < 0.25 ? AppColors.danger : color.withValues(alpha: 0.75), alto: 4, tuyo: tuyo),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Row(children: tuyo ? [texto, barra] : [barra, texto]),
     );
   }
 
-  Widget _buildFighterPanel(Fighter f, bool isPlayer) {
-    final headPct  = f.currentHeadHealth / 100;
-    final bodyPct  = f.currentBodyHealth / 100;
-    final legPct   = f.currentLegHealth  / 100;
-    final stampPct = f.currentStamina    / 100;
-    final isBleeding = isPlayer ? engine.isBleedingA : engine.isBleedingB;
-    final borderCol  = isPlayer ? _cyan : _red;
-
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: _card,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: borderCol.withValues(alpha: 0.6), width: 1.5),
-          boxShadow: [BoxShadow(color: borderCol.withValues(alpha: 0.08), blurRadius: 8)],
-        ),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            Expanded(child: Text(
-              f.name,
-              style: TextStyle(
-                  fontWeight: FontWeight.w900, fontSize: 12,
-                  color: borderCol, letterSpacing: 0.3),
-              overflow: TextOverflow.ellipsis,
-            )),
-            if (isBleeding)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                decoration: BoxDecoration(
-                    color: _red.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: _red.withValues(alpha: 0.5))),
-                child: const Text('CORTE', style: TextStyle(color: _red, fontSize: 7, fontWeight: FontWeight.w900)),
-              ),
-          ]),
-          if (f.nickname.trim().isNotEmpty)
-            Text('"${f.nickname}"',
-                style: TextStyle(color: MmaColors.textMuted,
-                    fontStyle: FontStyle.italic, fontSize: 9)),
-          const SizedBox(height: 7),
-          _buildHealthBar('CABEZA',  headPct,  _red,  isPlayer),
-          const SizedBox(height: 4),
-          _buildHealthBar('CUERPO',  bodyPct,  const Color(0xFFFF8C00), isPlayer),
-          const SizedBox(height: 4),
-          _buildHealthBar('PIERNA',  legPct,   _gold, isPlayer),
-          const SizedBox(height: 4),
-          _buildHealthBar('CARDIO',  stampPct, _cyan, false),
-        ]),
-      ),
+  Widget _lado(Fighter f, bool tuyo) {
+    final Color color = tuyo ? _tuColor : _rivalColor;
+    final double cabeza = f.currentHeadHealth / 100;
+    return Column(
+      crossAxisAlignment: tuyo ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+      children: [
+        Text('CABEZA', style: AppTheme.label(size: 8)),
+        const SizedBox(height: 3),
+        _barra(cabeza, cabeza < 0.25 ? AppColors.danger : color, alto: 11, tuyo: tuyo),
+        const SizedBox(height: 1),
+        _barraMenor('CUERPO', f.currentBodyHealth / 100, color, tuyo),
+        _barraMenor('PIERNAS', f.currentLegHealth / 100, color, tuyo),
+        _barraMenor('CARDIO', f.currentStamina / 100, color, tuyo),
+      ],
     );
   }
 
-  Widget _buildStatsRow() {
+  /// Bloque de color con el nombre: el marcador de Draft to Glory.
+  Widget _bloqueNombre(Fighter f, Color color, {required bool tuyo}) {
+    final Color fondo = Color.alphaBlend(Colors.black.withValues(alpha: 0.30), color);
+    final Color tinta = fondo.computeLuminance() > 0.45 ? AppColors.bg : Colors.white;
+    final bool sangra = tuyo ? engine.isBleedingA : engine.isBleedingB;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-      decoration: BoxDecoration(
-        color: _card,
-        border: Border.symmetric(
-          horizontal: BorderSide(color: MmaColors.borderDark),
-        ),
-      ),
+      color: fondo,
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      alignment: tuyo ? Alignment.centerLeft : Alignment.centerRight,
       child: Row(
+        mainAxisAlignment: tuyo ? MainAxisAlignment.start : MainAxisAlignment.end,
         children: [
-          // Player stats (left)
-          Expanded(child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              _statChip('${engine.strikesA}', Icons.sports_mma, _cyan),
-              const SizedBox(width: 8),
-              _statChip('${engine.sigStrikesA}', Icons.star, _cyan),
-              const SizedBox(width: 8),
-              _statChip('${engine.takedownsA}', Icons.airline_seat_flat, _cyan),
-              const SizedBox(width: 8),
-              _statChip('${engine.knockdownsA}', Icons.flash_on, _gold),
-            ],
-          )),
-          // Center label
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-            decoration: BoxDecoration(
-              color: MmaColors.bgSurface,
-              borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: MmaColors.borderDark),
-            ),
-            child: const Text('STATS',
-                style: TextStyle(color: MmaColors.textMuted, fontSize: 8,
-                    fontWeight: FontWeight.w900, letterSpacing: 1)),
+          if (sangra && !tuyo) ...[
+            Icon(Icons.bloodtype, color: tinta, size: 14),
+            const SizedBox(width: 5),
+          ],
+          Flexible(
+            child: Text(f.name.trim().split(RegExp(r'\s+')).last,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: tuyo ? TextAlign.left : TextAlign.right,
+                style: AppTheme.display(size: 19, color: tinta).copyWith(height: 1.05)),
           ),
-          // Opponent stats (right)
-          Expanded(child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              _statChip('${engine.knockdownsB}', Icons.flash_on, _gold),
-              const SizedBox(width: 8),
-              _statChip('${engine.takedownsB}', Icons.airline_seat_flat, _red),
-              const SizedBox(width: 8),
-              _statChip('${engine.sigStrikesB}', Icons.star, _red),
-              const SizedBox(width: 8),
-              _statChip('${engine.strikesB}', Icons.sports_mma, _red),
-            ],
-          )),
+          if (sangra && tuyo) ...[
+            const SizedBox(width: 5),
+            Icon(Icons.bloodtype, color: tinta, size: 14),
+          ],
         ],
       ),
     );
   }
 
-  Widget _statChip(String val, IconData icon, Color color) =>
-      Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icon, size: 10, color: color.withValues(alpha: 0.8)),
-        const SizedBox(width: 2),
-        Text(val, style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w900)),
-      ]);
-
-  @override
-  Widget build(BuildContext context) {
-    final player   = widget.playerFighter;
-    final opponent = widget.opponentFighter;
-    final state = engine.currentState;
-
-    String stateLabel = '';
-    Color  stateLabelColor = MmaColors.electricYellow;
-    if (state == FightState.clinch)            { stateLabel = 'CLINCH'; stateLabelColor = MmaColors.electricYellow; }
-    else if (state == FightState.groundGuard)  { stateLabel = 'SUELO — GUARDIA'; stateLabelColor = MmaColors.electricYellow; }
-    else if (state == FightState.groundSideControl) { stateLabel = 'SUELO — CONTROL LATERAL'; stateLabelColor = const Color(0xFFFF8C00); }
-    else if (state == FightState.groundMount)  { stateLabel = 'SUELO — MONTADA'; stateLabelColor = MmaColors.bloodRed; }
-    else if (state == FightState.groundBack)   { stateLabel = 'SUELO — ESPALDA'; stateLabelColor = MmaColors.bloodRed; }
-
-    return AnimatedBuilder(
-      animation: _shakeAnim,
-      builder: (_, child) => Transform.translate(
-        offset: Offset(_shakeAnim.value * ((_shakeCtrl.value < 0.5) ? 1 : -1), 0),
-        child: child,
-      ),
-      child: Scaffold(
-        backgroundColor: _bg,
-        body: Stack(
-          children: [
-            // ── Contenido principal ────────────────────────────────────
-            SafeArea(
-              child: Column(
-                children: [
-                  // ── Top bar: Round / Timer ─────────────────────────
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 14),
-                    decoration: BoxDecoration(
-                      color: _card,
-                      border: Border(
-                          bottom: BorderSide(color: _cyan.withValues(alpha: 0.25), width: 1)),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        // Volver
-                        GestureDetector(
-                          onTap: () => Navigator.pop(context, engine),
-                          child: Icon(Icons.arrow_back_ios_new,
-                              color: MmaColors.textMuted, size: 18),
-                        ),
-                        // Round + reloj
-                        Column(children: [
-                          Text(
-                            engine.isFinished
-                                ? 'COMBATE FINALIZADO'
-                                : 'ROUND  ${engine.currentRound} / ${engine.maxRounds}',
-                            style: TextStyle(
-                                color: engine.isFinished
-                                    ? MmaColors.cyberCyan
-                                    : MmaColors.textSecondary,
-                                fontWeight: FontWeight.w900,
-                                fontSize: 11,
-                                letterSpacing: 2.0),
-                          ),
-                          if (!engine.isFinished) ...[
-                            const SizedBox(height: 1),
-                            Text(
-                              '${(engine.currentMinute - 1).toString().padLeft(1, '0')}:${_displaySeconds.toString().padLeft(2, '0')}',
-                              style: const TextStyle(
-                                  color: _gold,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 26,
-                                  fontFamily: 'monospace'),
-                            ),
-                          ],
-                        ]),
-                        // Estado de la pelea
-                        if (stateLabel.isNotEmpty)
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-                            decoration: BoxDecoration(
-                                color: stateLabelColor.withValues(alpha: 0.12),
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: stateLabelColor.withValues(alpha: 0.5))),
-                            child: Text(stateLabel,
-                                style: TextStyle(color: stateLabelColor,
-                                    fontSize: 8, fontWeight: FontWeight.w900, letterSpacing: 0.5)),
-                          )
-                        else
-                          const SizedBox(width: 70),
-                      ],
-                    ),
-                  ),
-
-                  // ── Fighters panels ────────────────────────────────
-                  Container(
-                    padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
-                    color: _bg,
-                    child: Row(children: [
-                      _buildFighterPanel(player, true),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
-                        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                          Text('${engine.totalScoreA}',
-                              style: const TextStyle(color: _cyan,
-                                  fontSize: 15, fontWeight: FontWeight.w900)),
-                          const SizedBox(height: 4),
-                          // Momentum bar — fills cyan (top=A leads) or red (bottom=B leads)
-                          SizedBox(
-                            width: 14, height: 54,
-                            child: Stack(children: [
-                              Container(
-                                decoration: BoxDecoration(
-                                  color: MmaColors.bgSurface,
-                                  borderRadius: BorderRadius.circular(4),
-                                  border: Border.all(color: MmaColors.borderDark),
-                                )),
-                              if (engine.momentumA > 0)
-                                Align(
-                                  alignment: Alignment.topCenter,
-                                  child: Container(
-                                    height: (27 * engine.momentumA).clamp(3.0, 27.0),
-                                    decoration: BoxDecoration(
-                                      color: _cyan.withValues(alpha: 0.80),
-                                      borderRadius: const BorderRadius.only(
-                                          topLeft: Radius.circular(3),
-                                          topRight: Radius.circular(3)),
-                                      boxShadow: [BoxShadow(
-                                          color: _cyan.withValues(alpha: 0.55), blurRadius: 5)],
-                                    ),
-                                  ),
-                                ),
-                              if (engine.momentumA < 0)
-                                Align(
-                                  alignment: Alignment.bottomCenter,
-                                  child: Container(
-                                    height: (27 * (-engine.momentumA)).clamp(3.0, 27.0),
-                                    decoration: BoxDecoration(
-                                      color: _red.withValues(alpha: 0.80),
-                                      borderRadius: const BorderRadius.only(
-                                          bottomLeft: Radius.circular(3),
-                                          bottomRight: Radius.circular(3)),
-                                      boxShadow: [BoxShadow(
-                                          color: _red.withValues(alpha: 0.55), blurRadius: 5)],
-                                    ),
-                                  ),
-                                ),
-                              Center(child: Container(height: 1.5, color: MmaColors.borderDark)),
-                            ]),
-                          ),
-                          const SizedBox(height: 4),
-                          Text('${engine.totalScoreB}',
-                              style: const TextStyle(color: _red,
-                                  fontSize: 15, fontWeight: FontWeight.w900)),
-                        ]),
-                      ),
-                      _buildFighterPanel(opponent, false),
-                    ]),
-                  ),
-
-                  // ── Stats row ──────────────────────────────────────
-                  _buildStatsRow(),
-
-                  // ── Live scorecard (shows after each completed round) ──
-                  if (engine.judgesScorecards.isNotEmpty)
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-                      decoration: const BoxDecoration(
-                        color: MmaColors.bgSurface,
-                        border: Border(
-                            bottom: BorderSide(color: MmaColors.borderDark, width: 0.5)),
-                      ),
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Row(children: [
-                          const Icon(Icons.gavel, size: 9, color: MmaColors.textMuted),
-                          const SizedBox(width: 6),
-                          ...engine.judgesScorecards.map((card) => Padding(
-                            padding: const EdgeInsets.only(right: 14),
-                            child: Text(card,
-                                style: const TextStyle(
-                                    color: MmaColors.textMuted,
-                                    fontSize: 9,
-                                    letterSpacing: 0.3)),
-                          )),
-                        ]),
-                      ),
-                    ),
-
-                  // ── Play by Play ───────────────────────────────────
-                  Expanded(
-                    child: ListView.builder(
-                      controller: _scrollCtrl,
-                      reverse: false,
-                      padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
-                      itemCount: playByPlay.length,
-                      itemBuilder: (ctx, i) {
-                        final item    = playByPlay[i];
-                        final text    = item['text'] as String;
-                        final color   = item['color'] as Color? ?? MmaColors.textSecondary;
-                        final icon    = item['icon'] as IconData? ?? Icons.mic;
-                        final isHigh  = item['isHighlight'] as bool? ?? false;
-                        final isFirst = i == 0;
-                        final isRound = item['isRound'] as bool? ?? false;
-
-                        // Round separator
-                        if (isRound) {
-                          return Container(
-                            margin: const EdgeInsets.symmetric(vertical: 10),
-                            child: Row(children: [
-                              Expanded(child: Divider(color: _gold.withValues(alpha: 0.3), thickness: 1)),
-                              Container(
-                                margin: const EdgeInsets.symmetric(horizontal: 10),
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: _gold.withValues(alpha: 0.12),
-                                  borderRadius: BorderRadius.circular(20),
-                                  border: Border.all(color: _gold.withValues(alpha: 0.4)),
-                                ),
-                                child: Text(text,
-                                    style: const TextStyle(
-                                        color: _gold, fontSize: 10,
-                                        fontWeight: FontWeight.w900, letterSpacing: 1.5)),
-                              ),
-                              Expanded(child: Divider(color: _gold.withValues(alpha: 0.3), thickness: 1)),
-                            ]),
-                          );
-                        }
-
-                        return AnimatedContainer(
-                          duration: const Duration(milliseconds: 250),
-                          margin: const EdgeInsets.only(bottom: 6),
-                          padding: EdgeInsets.all(isHigh ? 12 : 9),
-                          decoration: BoxDecoration(
-                            color: isHigh
-                                ? color.withValues(alpha: 0.10)
-                                : isFirst
-                                    ? _card
-                                    : Colors.transparent,
-                            borderRadius: BorderRadius.circular(10),
-                            border: isHigh
-                                ? Border.all(color: color.withValues(alpha: 0.45), width: 1.5)
-                                : isFirst
-                                    ? Border.all(color: color.withValues(alpha: 0.25), width: 1)
-                                    : null,
-                          ),
-                          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Container(
-                              margin: const EdgeInsets.only(right: 9, top: 1),
-                              padding: const EdgeInsets.all(5),
-                              decoration: BoxDecoration(
-                                color: color.withValues(alpha: 0.14),
-                                borderRadius: BorderRadius.circular(7),
-                              ),
-                              child: Icon(icon, size: isHigh ? 15 : 12, color: color),
-                            ),
-                            Expanded(
-                              child: Text(
-                                text,
-                                style: TextStyle(
-                                  fontSize: isFirst ? 14 : 12.5,
-                                  color: isFirst
-                                      ? color
-                                      : color.withValues(alpha: isHigh ? 0.85 : 0.5),
-                                  fontWeight: isHigh
-                                      ? FontWeight.w900
-                                      : isFirst
-                                          ? FontWeight.w600
-                                          : FontWeight.normal,
-                                  height: 1.5,
-                                ),
-                              ),
-                            ),
-                          ]),
-                        );
-                      },
-                    ),
-                  ),
-
-                  // ── Control panel ──────────────────────────────────
-                  Container(
-                    padding: const EdgeInsets.fromLTRB(14, 10, 14, 14),
-                    decoration: BoxDecoration(
-                      color: _card,
-                      border: Border(top: BorderSide(
-                          color: _cyan.withValues(alpha: 0.3), width: 1)),
-                    ),
-                    child: Column(children: [
-                      if (!engine.isFinished) ...[
-                        // ── SELECTOR DE TÁCTICA — 4 botones compactos ──
-                        Row(children: [
-                          Text(t('tactic'),
-                              style: TextStyle(color: MmaColors.textMuted,
-                                  fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1.5)),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Row(children: [
-                              _tacticBtn(Tactic.balanced,      Icons.balance,        'BALANCE',   MmaColors.textSecondary),
-                              const SizedBox(width: 5),
-                              _tacticBtn(Tactic.seekKnockout,  Icons.local_fire_department, 'PRESIÓN', _red),
-                              const SizedBox(width: 5),
-                              _tacticBtn(Tactic.takedownHeavy, Icons.sports_kabaddi, 'DERRIBO',   _cyan),
-                              const SizedBox(width: 5),
-                              _tacticBtn(Tactic.keepDistance,  Icons.open_with,      'DISTANCIA', MmaColors.cyberCyan),
-                            ]),
-                          ),
-                          const SizedBox(width: 8),
-                          GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                _autoPlay = !_autoPlay;
-                                if (_autoPlay) {
-                                  _autoTimer = Timer.periodic(
-                                      Duration(milliseconds: _autoSpeed), (_) {
-                                    if (!engine.isFinished && mounted) {
-                                      _nextMinute();
-                                    } else {
-                                      _autoTimer?.cancel();
-                                      if (mounted) setState(() => _autoPlay = false);
-                                    }
-                                  });
-                                } else {
-                                  _autoTimer?.cancel();
-                                  _autoTimer = null;
-                                }
-                              });
-                            },
-                            onLongPress: () {
-                              setState(() => _autoSpeed = _autoSpeed == 600 ? 180 : 600);
-                              if (_autoPlay) {
-                                _autoTimer?.cancel();
-                                _autoTimer = Timer.periodic(
-                                    Duration(milliseconds: _autoSpeed), (_) {
-                                  if (!engine.isFinished && mounted) {
-                                    _nextMinute();
-                                  } else {
-                                    _autoTimer?.cancel();
-                                    if (mounted) setState(() => _autoPlay = false);
-                                  }
-                                });
-                              }
-                            },
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 200),
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-                              decoration: BoxDecoration(
-                                color: _autoPlay ? _cyan.withValues(alpha: 0.15) : MmaColors.bgSurface,
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                    color: _autoPlay ? _cyan.withValues(alpha: 0.6) : MmaColors.borderDark),
-                              ),
-                              child: Text(
-                                _autoPlay ? (_autoSpeed == 180 ? 'AUTO ▶▶' : 'AUTO ▶') : 'AUTO',
-                                style: TextStyle(
-                                    color: _autoPlay ? _cyan : MmaColors.textMuted,
-                                    fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 0.5)),
-                            ),
-                          ),
-                        ]),
-                        const SizedBox(height: 10),
-                      ],
-                      // Main button
-                      SizedBox(
-                        width: double.infinity,
-                        height: 52,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: engine.isFinished
-                                ? MmaColors.cyberCyan.withValues(alpha: 0.15)
-                                : MmaColors.bloodRed,
-                            foregroundColor: engine.isFinished
-                                ? MmaColors.cyberCyan
-                                : MmaColors.textPrimary,
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                                side: engine.isFinished
-                                    ? const BorderSide(color: MmaColors.cyberCyan, width: 1.5)
-                                    : BorderSide.none),
-                            elevation: engine.isFinished ? 0 : 2,
-                          ),
-                          onPressed: engine.isFinished
-                              ? () => Navigator.pop(context, engine)
-                              : _nextMinute,
-                          child: Text(
-                            engine.isFinished
-                                ? '  VER TARJETAS Y VOLVER'
-                                : '▶  AVANZAR MINUTO',
-                            style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.2),
-                          ),
-                        ),
-                      ),
-                    ]),
-                  ),
-                ],
+  /// Tanteo de los jueces sobre blanco y el reloj debajo, sobre negro.
+  Widget _tanteo() {
+    final bool acabada = engine.isFinished;
+    return SizedBox(
+      width: 100,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Expanded(
+          child: Container(
+            color: AppColors.chalk,
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text('${engine.liveScoreA} - ${engine.liveScoreB}',
+                  style: AppTheme.display(size: 32, color: AppColors.bg)),
+            ),
+          ),
+        ),
+        Container(
+          height: 26,
+          color: AppColors.bg,
+          alignment: Alignment.center,
+          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Container(
+              width: 8,
+              height: 8,
+              decoration: BoxDecoration(
+                color: acabada ? AppColors.muted : AppColors.gold,
+                shape: BoxShape.circle,
               ),
             ),
-
-            // ── Flash KO overlay ──────────────────────────────────────
-            if (_finishPending)
-              AnimatedBuilder(
-                animation: _flashAnim,
-                builder: (_, _) => IgnorePointer(
-                  child: Container(
-                    color: _finishColor.withValues(alpha: _flashAnim.value * 0.45),
-                  ),
-                ),
-              ),
-
-            // ── FINISH banner ─────────────────────────────────────────
-            if (_finishPending)
-              Center(
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0.0, end: 1.0),
-                  duration: const Duration(milliseconds: 700),
-                  curve: Curves.elasticOut,
-                  builder: (_, v, _) => Transform.scale(
-                    scale: v,
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 30),
-                      padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 28),
-                      decoration: BoxDecoration(
-                        color: MmaColors.bgVoid.withValues(alpha: 0.97),
-                        borderRadius: BorderRadius.circular(24),
-                        border: Border.all(color: _finishColor, width: 2.5),
-                        boxShadow: [
-                          BoxShadow(color: _finishColor.withValues(alpha: 0.6),
-                              blurRadius: 50, spreadRadius: 5),
-                          BoxShadow(color: MmaColors.bgVoid.withValues(alpha: 0.8),
-                              blurRadius: 20),
-                        ],
-                      ),
-                      child: Column(mainAxisSize: MainAxisSize.min, children: [
-                        // Method badge
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: _finishColor.withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(30),
-                            border: Border.all(color: _finishColor.withValues(alpha: 0.5)),
-                          ),
-                          child: Text(_finishLabel,
-                              style: TextStyle(
-                                  color: _finishColor, fontSize: 11,
-                                  fontWeight: FontWeight.w900, letterSpacing: 3)),
-                        ),
-                        const SizedBox(height: 16),
-                        // Big winner name
-                        Text(
-                          engine.fightWinner != null
-                              ? engine.fightWinner!.name.toUpperCase()
-                              : 'EMPATE',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(color: MmaColors.textPrimary,
-                              fontSize: 28, fontWeight: FontWeight.w900, letterSpacing: 1),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          engine.fightWinner != null ? 'GANA EL COMBATE' : 'COMBATE IGUALADO',
-                          style: TextStyle(
-                              color: MmaColors.textSecondary,
-                              fontSize: 11, letterSpacing: 2),
-                        ),
-                        const SizedBox(height: 20),
-                        SizedBox(
-                          width: double.infinity,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                                backgroundColor: _finishColor.withValues(alpha: 0.2),
-                                foregroundColor: _finishColor,
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                    side: BorderSide(color: _finishColor.withValues(alpha: 0.6))),
-                                elevation: 0),
-                            onPressed: () => setState(() => _finishPending = false),
-                            child: Text(t('viewCards'),
-                                style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1)),
-                          ),
-                        ),
-                      ]),
-                    ),
-                  ),
-                ),
-              ),
-
-            // ── KNOCKDOWN overlay ─────────────────────────────────────
-            if (_knockdownPending)
-              GestureDetector(
-                onTap: () => setState(() => _knockdownPending = false),
-                child: Container(
-                  color: _gold.withValues(alpha: 0.07),
-                  alignment: Alignment.center,
-                  child: TweenAnimationBuilder<double>(
-                    tween: Tween(begin: 0.0, end: 1.0),
-                    duration: const Duration(milliseconds: 450),
-                    curve: Curves.elasticOut,
-                    builder: (_, v, _) => Transform.scale(
-                      scale: v,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 24),
-                        decoration: BoxDecoration(
-                          color: MmaColors.bgVoid.withValues(alpha: 0.97),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: _gold, width: 2.5),
-                          boxShadow: [
-                            BoxShadow(color: _gold.withValues(alpha: 0.55),
-                                blurRadius: 40, spreadRadius: 6),
-                            BoxShadow(color: MmaColors.bgVoid.withValues(alpha: 0.7),
-                                blurRadius: 20),
-                          ],
-                        ),
-                        child: Column(mainAxisSize: MainAxisSize.min, children: [
-                          const Icon(Icons.flash_on, color: _gold, size: 42),
-                          const SizedBox(height: 10),
-                          const Text('KNOCKDOWN',
-                              style: TextStyle(color: _gold,
-                                  fontSize: 32, fontWeight: FontWeight.w900, letterSpacing: 5)),
-                          const SizedBox(height: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: _gold.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: _gold.withValues(alpha: 0.3)),
-                            ),
-                            child: Text(t('refCounts'),
-                                style: TextStyle(
-                                    color: _gold.withValues(alpha: 0.8),
-                                    fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1.5)),
-                          ),
-                          const SizedBox(height: 14),
-                          Text(t('tapContinue'),
-                              style: TextStyle(
-                                  color: MmaColors.textMuted, fontSize: 10)),
-                        ]),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-
-            // ── SUBMISSION ATTEMPT overlay ────────────────────────────
-            if (_submissionPending)
-              IgnorePointer(
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0.0, end: 1.0),
-                  duration: const Duration(milliseconds: 350),
-                  curve: Curves.easeOut,
-                  builder: (_, v, _) => Opacity(
-                    opacity: v,
-                    child: Container(
-                      color: Colors.transparent,
-                      alignment: Alignment.topCenter,
-                      padding: const EdgeInsets.only(top: 80),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                        decoration: BoxDecoration(
-                          color: MmaColors.bgCard.withValues(alpha: 0.96),
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: const Color(0xFFBF5FFF).withValues(alpha: 0.8), width: 1.5),
-                          boxShadow: [BoxShadow(color: const Color(0xFFBF5FFF).withValues(alpha: 0.4),
-                              blurRadius: 28, spreadRadius: 2)],
-                        ),
-                        child: Row(mainAxisSize: MainAxisSize.min, children: [
-                          const Icon(Icons.back_hand, color: Color(0xFFBF5FFF), size: 20),
-                          const SizedBox(width: 10),
-                          Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                            Text(_submissionLabel,
-                                style: const TextStyle(color: Color(0xFFBF5FFF),
-                                    fontSize: 14, fontWeight: FontWeight.w900, letterSpacing: 2)),
-                            Text(t('subAttempt'),
-                                style: TextStyle(color: MmaColors.textSecondary,
-                                    fontSize: 9, letterSpacing: 1)),
-                          ]),
-                        ]),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-
-            // ── CORTE / SANGRE flash ──────────────────────────────────
-            if (_cutPending)
-              IgnorePointer(
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0.5, end: 0.0),
-                  duration: const Duration(milliseconds: 1200),
-                  curve: Curves.easeIn,
-                  builder: (_, v, _) => Container(
-                    color: MmaColors.bloodRed.withValues(alpha: v * 0.35),
-                    alignment: Alignment.bottomCenter,
-                    padding: const EdgeInsets.only(bottom: 120),
-                    child: Opacity(
-                      opacity: v * 2.0 > 1.0 ? 1.0 : v * 2.0,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: MmaColors.bloodRedDark.withValues(alpha: 0.9),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFFFF6B6B).withValues(alpha: 0.6)),
-                        ),
-                        child: Row(mainAxisSize: MainAxisSize.min, children: [
-                          Icon(Icons.bloodtype, color: Color(0xFFFF6B6B), size: 14),
-                          SizedBox(width: 8),
-                          Text(t('openCut'), style: TextStyle(color: Color(0xFFFF6B6B),
-                              fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 2)),
-                        ]),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-
-            // ── DANGER — salud crítica flash ──────────────────────────
-            if (_dangerPending)
-              IgnorePointer(
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0.4, end: 0.0),
-                  duration: const Duration(milliseconds: 1000),
-                  curve: Curves.easeIn,
-                  builder: (_, v, _) => Container(
-                    color: _red.withValues(alpha: v * 0.25),
-                    alignment: Alignment.topCenter,
-                    padding: const EdgeInsets.only(top: 60),
-                    child: Opacity(
-                      opacity: (v * 2.5).clamp(0.0, 1.0),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF1A0005).withValues(alpha: 0.95),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: _red.withValues(alpha: 0.7)),
-                          boxShadow: [BoxShadow(color: _red.withValues(alpha: 0.4), blurRadius: 16)],
-                        ),
-                        child: Row(mainAxisSize: MainAxisSize.min, children: [
-                          const Icon(Icons.warning_rounded, color: _red, size: 14),
-                          const SizedBox(width: 6),
-                          Text(t('inDanger'),
-                              style: TextStyle(color: _red,
-                                  fontSize: 12, fontWeight: FontWeight.w900, letterSpacing: 2.5)),
-                        ]),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-          ],
+            const SizedBox(width: 6),
+            Text(acabada ? 'FINAL' : '${6 - engine.currentMinute}:00', style: AppTheme.stat(size: 16)),
+          ]),
         ),
-      ),
+      ]),
     );
   }
-}
 
-
-// ═══════════════════════════════════════════════════════════════════════════
-// PANTALLA DE AJUSTES (accesible desde el menú en HomeScreen)
-// ═══════════════════════════════════════════════════════════════════════════
-// ═══════════════════════════════════════════════════════════════════════════
-// PANTALLA DE AJUSTES — Combat OS Design
-// ═══════════════════════════════════════════════════════════════════════════
-class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
-  @override
-  State<SettingsScreen> createState() => _SettingsScreenState();
-}
-
-class _SettingsScreenState extends State<SettingsScreen> {
-  static const _bg     = MmaColors.bgVoid;
-  static const _card   = MmaColors.bgCard;
-  static const _border = MmaColors.borderDark;
-  static const _cyan   = MmaColors.cyberCyan;
-  static const _red    = MmaColors.bloodRed;
-  static const _muted  = MmaColors.textMuted;
-
-  bool _vibration  = true;
-  bool _animations = true;
-  bool _showTips   = true;
-  bool _autoSave   = true;
-
-  // Solo los idiomas con la prosa terminada. Ver kIdiomas en app_lang.dart.
-  static const _langs = [
-    {'code':'es','flag':'🇪🇸','name':'Español'},
-    {'code':'en','flag':'🇬🇧','name':'English'},
-    {'code':'pt','flag':'🇧🇷','name':'Português'},
-  ];
-
-  // ── Helpers ───────────────────────────────────────────────────────────────
-  Widget _section(String label, IconData icon) => Padding(
-    padding: const EdgeInsets.fromLTRB(0, 24, 0, 10),
-    child: Row(children: [
-      Container(
-        width: 3, height: 16,
-        decoration: BoxDecoration(
-          color: _cyan,
-          borderRadius: BorderRadius.circular(2),
-        ),
+  /// Quién lleva la iniciativa: la barra crece desde el centro hacia su lado.
+  Widget _tiraMomento() {
+    final double m = engine.momentumA.clamp(-1.0, 1.0);
+    return Row(children: [
+      Expanded(child: _barra(m > 0 ? m : 0, _tuColor, alto: 3, tuyo: true)),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        child: Text('INICIATIVA', style: AppTheme.label(size: 8)),
       ),
-      const SizedBox(width: 10),
-      Icon(icon, color: _cyan, size: 14),
-      const SizedBox(width: 7),
-      Text(label, style: const TextStyle(
-        color: MmaColors.textSecondary, fontSize: 10,
-        fontWeight: FontWeight.w900, letterSpacing: 2.5)),
-    ]),
-  );
+      Expanded(child: _barra(m < 0 ? -m : 0, _rivalColor, alto: 3, tuyo: false)),
+    ]);
+  }
 
-  Widget _toggle(String title, String desc, bool value, ValueChanged<bool> onChanged) {
+  Widget _cifras() {
+    Widget celda(String etiqueta, int a, int b) {
+      return Expanded(
+        child: Column(children: [
+          Text(etiqueta, maxLines: 1, style: AppTheme.label(size: 8)),
+          const SizedBox(height: 1),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Text('$a', style: AppTheme.stat(size: 15, color: _tuColor)),
+              Text(' - ', style: AppTheme.body(size: 11, color: AppColors.muted)),
+              Text('$b', style: AppTheme.stat(size: 15, color: _rivalColor)),
+            ]),
+          ),
+        ]),
+      );
+    }
+
+    return Row(children: [
+      celda('GOLPES', engine.strikesA, engine.strikesB),
+      celda('LIMPIOS', engine.sigStrikesA, engine.sigStrikesB),
+      celda('DERRIBOS', engine.takedownsA, engine.takedownsB),
+      celda('CAÍDAS', engine.knockdownsA, engine.knockdownsB),
+    ]);
+  }
+
+  Widget _franjaSuperior(String estado, Color estadoColor) {
+    final bool acabada = engine.isFinished;
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
-        color: _card,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: value ? _cyan.withValues(alpha:0.35) : _border),
-      ),
+      color: AppColors.surface,
+      padding: const EdgeInsets.fromLTRB(4, 2, 14, 2),
       child: Row(children: [
-        Expanded(child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: TextStyle(
-              color: value ? MmaColors.textPrimary : MmaColors.textSecondary,
-              fontSize: 14, fontWeight: FontWeight.w700)),
-            if (desc.isNotEmpty) ...[
-              const SizedBox(height: 2),
-              Text(desc, style: const TextStyle(
-                color: MmaColors.textMuted, fontSize: 11)),
-            ],
-          ],
-        )),
-        Switch(
-          value: value, onChanged: onChanged,
-          // Inherits colors from SwitchTheme in MmaTheme
+        Pressable(
+          onTap: _salir,
+          child: const Padding(
+            padding: EdgeInsets.all(10),
+            child: Icon(Icons.close, color: AppColors.muted, size: 20),
+          ),
+        ),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 170),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(children: [
+              Text(acabada ? 'COMBATE TERMINADO' : 'ASALTO ${engine.currentRound}',
+                  style: AppTheme.display(size: 19)),
+              if (!acabada) ...[
+                const SizedBox(width: 5),
+                Text('de ${engine.maxRounds}', style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+              ],
+            ]),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: estado.isEmpty || acabada
+                ? const SizedBox.shrink()
+                : FittedBox(fit: BoxFit.scaleDown, child: TagChip(estado, color: estadoColor)),
+          ),
         ),
       ]),
     );
   }
 
-  Widget _tile(String title, IconData icon, VoidCallback onTap) => GestureDetector(
-    onTap: onTap,
-    child: Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-      decoration: BoxDecoration(
-        color: _card,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: _border),
+  Widget _marcador() {
+    final double transcurrido =
+        (((engine.currentRound - 1) * 5 + engine.currentMinute - 1) / (engine.maxRounds * 5)).clamp(0.0, 1.0);
+    return Column(children: [
+      SizedBox(
+        height: 72,
+        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Expanded(child: _bloqueNombre(widget.playerFighter, AppTheme.skin.primary, tuyo: true)),
+          _tanteo(),
+          Expanded(child: _bloqueNombre(widget.opponentFighter, _rivalColor, tuyo: false)),
+        ]),
       ),
-      child: Row(children: [
-        Icon(icon, color: _cyan, size: 18),
-        const SizedBox(width: 12),
-        Expanded(child: Text(title, style: const TextStyle(
-          color: MmaColors.textPrimary, fontSize: 14, fontWeight: FontWeight.w600))),
-        Icon(Icons.chevron_right, color: MmaColors.borderDark, size: 20),
-      ]),
-    ),
-  );
-
-  void _showLegal(String titleKey, String bodyKey) {
-    showDialog(
-      context: context,
-      builder: (_) => Dialog(
-        backgroundColor: MmaColors.bgSurface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: MmaColors.borderDark),
+      SizedBox(
+        width: double.infinity,
+        height: 4,
+        child: ColoredBox(
+          color: AppColors.borderStrong,
+          child: FractionallySizedBox(
+            alignment: Alignment.centerLeft,
+            widthFactor: engine.isFinished ? 1 : transcurrido,
+            child: const ColoredBox(color: AppColors.gold),
+          ),
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(22),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(t(titleKey), style: const TextStyle(
-              color: MmaColors.textPrimary, fontSize: 16, fontWeight: FontWeight.w900)),
-            const SizedBox(height: 14),
-            const Divider(color: MmaColors.borderDark),
-            const SizedBox(height: 10),
-            SizedBox(
-              height: 280,
-              child: SingleChildScrollView(
-                child: Text(t(bodyKey), style: const TextStyle(
-                  color: MmaColors.textSecondary, fontSize: 13, height: 1.6)),
-              ),
+      ),
+      Container(
+        color: AppColors.card,
+        padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
+        child: Column(children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: _lado(widget.playerFighter, true)),
+            const SizedBox(width: 16),
+            Expanded(child: _lado(widget.opponentFighter, false)),
+          ]),
+          const SizedBox(height: 8),
+          _tiraMomento(),
+          const SizedBox(height: 7),
+          _cifras(),
+        ]),
+      ),
+    ]);
+  }
+
+  /// Las tarjetas están selladas hasta el final: lo que hay durante la pelea es
+  /// lo que te dice tu esquina de cada asalto.
+  Widget _tiraEsquina() {
+    Widget asalto(ResumenAsalto r) {
+      final double v = Juez.neutral.ventaja(r);
+      final bool apretado = v.abs() < 30;
+      final String lectura = apretado ? 'Apretado' : (v > 0 ? 'Tuyo' : 'Suyo');
+      final Color color = apretado ? AppColors.muted : (v > 0 ? _tuColor : _rivalColor);
+      return Padding(
+        padding: const EdgeInsets.only(right: 14),
+        child: Text('R${r.numero} $lectura', style: AppTheme.body(size: 11, color: color)),
+      );
+    }
+
+    return Container(
+      color: AppColors.surface,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(children: [
+          Text('TU ESQUINA', style: AppTheme.label(size: 9)),
+          const SizedBox(width: 10),
+          for (final ResumenAsalto r in engine.asaltos) asalto(r),
+        ]),
+      ),
+    );
+  }
+
+  Widget _separadorAsalto(String texto) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 10),
+      child: Row(children: [
+        const SlashMark(color: AppColors.gold),
+        const SizedBox(width: 8),
+        Text(texto, style: AppTheme.display(size: 13, color: AppColors.gold)),
+        const SizedBox(width: 10),
+        Expanded(child: Container(height: 1, color: AppColors.border)),
+      ]),
+    );
+  }
+
+  Widget _evento(String texto, Color color, IconData icono, {required bool destacado, required bool reciente}) {
+    final Widget fila = Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Padding(
+        padding: const EdgeInsets.only(top: 2, right: 9),
+        child: Icon(icono, size: destacado ? 17 : 14, color: color),
+      ),
+      Expanded(
+        child: Text(
+          texto,
+          style: AppTheme.body(
+            size: reciente ? 14 : 12.5,
+            color: reciente || destacado ? AppColors.text : AppColors.muted,
+            weight: destacado ? FontWeight.w700 : FontWeight.w400,
+            height: 1.42,
+          ),
+        ),
+      ),
+    ]);
+    if (!reciente && !destacado) {
+      return Padding(padding: const EdgeInsets.fromLTRB(2, 4, 2, 6), child: fila);
+    }
+    return Container(
+      margin: const EdgeInsets.only(bottom: 7),
+      padding: const EdgeInsets.all(10),
+      decoration: ShapeDecoration(
+        color: destacado ? color.withValues(alpha: 0.12) : AppColors.card,
+        shape: CorteBorder(cut: AppCut.chip,
+          side: BorderSide(color: destacado ? color.withValues(alpha: 0.5) : AppColors.border),
+        ),
+      ),
+      child: fila,
+    );
+  }
+
+  Widget _narracion() {
+    return ListView.builder(
+      controller: _scrollCtrl,
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      itemCount: playByPlay.length,
+      itemBuilder: (_, i) {
+        final item = playByPlay[i];
+        final String texto = item['text'] as String;
+        if (item['isRound'] as bool? ?? false) return _separadorAsalto(texto);
+        return _evento(
+          texto,
+          item['color'] as Color? ?? AppColors.silver,
+          item['icon'] as IconData? ?? Icons.mic,
+          destacado: item['isHighlight'] as bool? ?? false,
+          reciente: i == 0,
+        );
+      },
+    );
+  }
+
+  Widget _botonTactica(Tactic tactica, IconData icono, String etiqueta) {
+    final skin = AppTheme.skin;
+    final bool sel = playerTactic == tactica;
+    return Expanded(
+      child: Pressable(
+        sonido: Sfx.select,
+        onTap: () {
+          Haptics.seleccion();
+          setState(() => playerTactic = tactica);
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 7),
+          decoration: ShapeDecoration(
+            color: sel ? skin.primary : AppColors.card,
+            shape: CorteBorder(
+              cut: AppCut.small,
+              side: sel ? BorderSide.none : const BorderSide(color: AppColors.border),
             ),
-            const SizedBox(height: 16),
-            SizedBox(width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: MmaColors.bloodRed.withValues(alpha:0.12),
-                  foregroundColor: MmaColors.bloodRed,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    side: const BorderSide(color: MmaColors.bloodRed),
-                  ),
-                ),
-                onPressed: () => Navigator.pop(context),
-                child: const Text('OK', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 2)),
-              ),
-            ),
+          ),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(icono, color: sel ? skin.onPrimary : AppColors.muted, size: 17),
+            const SizedBox(height: 3),
+            Text(etiqueta,
+                maxLines: 1,
+                style: AppTheme.display(size: 10.5, color: sel ? skin.onPrimary : AppColors.muted)),
           ]),
         ),
       ),
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: _bg,
-      appBar: AppBar(
-        // AppBar inherits from MmaTheme.appBarTheme
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: MmaColors.bloodRed, size: 18),
-          onPressed: () => Navigator.pop(context, false),
+  Widget _botonAuto() {
+    final skin = AppTheme.skin;
+    final bool activo = _autoModo > 0;
+    final Color color = activo ? skin.onPrimary : AppColors.muted;
+    return Pressable(
+      sonido: Sfx.select,
+      onTap: _cambiarAuto,
+      child: Container(
+        width: 60,
+        height: 58,
+        decoration: ShapeDecoration(
+          color: activo ? skin.primary : AppColors.card,
+          shape: CorteBorder(
+            cut: AppCut.button,
+            side: activo ? BorderSide.none : const BorderSide(color: AppColors.border),
+          ),
         ),
-        title: const Text('AJUSTES', style: TextStyle(
-          color: MmaColors.textPrimary, fontWeight: FontWeight.w900,
-          letterSpacing: 3.0, fontSize: 14)),
-        centerTitle: true,
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(1),
-          child: Container(height: 1, color: MmaColors.bloodRed),
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Icon(_autoModo == 2 ? Icons.fast_forward : Icons.play_arrow, color: color, size: 18),
+          Text(activo ? 'AUTO x$_autoModo' : 'AUTO', style: AppTheme.display(size: 10, color: color)),
+        ]),
+      ),
+    );
+  }
+
+  Widget _mandos() {
+    final bool acabada = engine.isFinished;
+    return Container(
+      color: AppColors.surface,
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        if (!acabada) ...[
+          Row(children: [
+            _botonTactica(Tactic.balanced, Icons.balance, 'EQUILIBRIO'),
+            const SizedBox(width: 6),
+            _botonTactica(Tactic.seekKnockout, Icons.local_fire_department, 'PRESIÓN'),
+            const SizedBox(width: 6),
+            _botonTactica(Tactic.takedownHeavy, Icons.sports_kabaddi, 'DERRIBO'),
+            const SizedBox(width: 6),
+            _botonTactica(Tactic.keepDistance, Icons.open_with, 'DISTANCIA'),
+          ]),
+          const SizedBox(height: 8),
+        ],
+        Row(children: [
+          if (!acabada) ...[_botonAuto(), const SizedBox(width: 8)],
+          Expanded(
+            child: CtaButton(
+              label: acabada ? 'Ver el resultado' : 'Siguiente minuto',
+              icon: acabada ? null : Icons.skip_next,
+              siguiente: acabada,
+              sonido: Sfx.tick,
+              onPressed: acabada ? () => Navigator.pop(context, engine) : _nextMinute,
+            ),
+          ),
+        ]),
+      ]),
+    );
+  }
+
+  /// El cartel antes de la campana: el momento en que se mira al rival.
+  Widget _cartelPresentacion() {
+    final Fighter tu = widget.playerFighter;
+    final Fighter rival = widget.opponentFighter;
+    final String? esquina = widget.cornerman?.name;
+    final String? arbitro = widget.referee?.name;
+    return Positioned.fill(
+      child: ColoredBox(
+        color: AppColors.bg,
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Pressable(
+                  onTap: _salir,
+                  child: const Padding(
+                    padding: EdgeInsets.all(10),
+                    child: Icon(Icons.arrow_back, color: AppColors.muted, size: 20),
+                  ),
+                ),
+              ),
+              const Spacer(),
+              FightPoster(tu: tu, rival: rival, cabecera: widget.cartel, grande: 29),
+              const SizedBox(height: 10),
+              OctaCard(
+                padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
+                margin: EdgeInsets.zero,
+                child: TaleOfTheTape(
+                    tu: tu, rival: rival, pesoTu: widget.pesos?.tu, pesoRival: widget.pesos?.rival),
+              ),
+              const SizedBox(height: 12),
+              Wrap(spacing: 6, runSpacing: 6, alignment: WrapAlignment.center, children: [
+                if (esquina != null) TagChip('Esquina: $esquina', icono: Icons.support_agent),
+                if (arbitro != null) TagChip('Árbitro: $arbitro', icono: Icons.gavel),
+              ]),
+              const Spacer(flex: 2),
+              CtaButton(
+                label: 'Que suene la campana',
+                icon: Icons.notifications_active,
+                sonido: Sfx.bell,
+                onPressed: () {
+                  Haptics.confirma();
+                  widget.alSonarCampana?.call();
+                  setState(() => _presentacion = false);
+                },
+              ),
+            ]),
+          ),
         ),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+    );
+  }
 
-            // ── IDIOMA ──────────────────────────────────────────────────
-            _section('IDIOMA', Icons.language),
-            ..._langs.map((lang) {
-              final sel = appLang == lang['code'];
-              return GestureDetector(
-                onTap: () async {
-                  await setLang(lang['code']!);
-                  if (context.mounted) Navigator.of(context).pop(true);
-                },
-                child: Container(
-                  margin: const EdgeInsets.only(bottom: 8),
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                  decoration: BoxDecoration(
-                    color: sel ? _cyan.withValues(alpha:0.10) : _card,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: sel ? _cyan : _border, width: sel ? 1.5 : 1),
-                  ),
-                  child: Row(children: [
-                    Text(lang['flag']!, style: const TextStyle(fontSize: 20)),
-                    const SizedBox(width: 12),
-                    Text(lang['name']!, style: TextStyle(
-                      color: sel ? _cyan : MmaColors.textSecondary,
-                      fontSize: 14, fontWeight: FontWeight.w700)),
-                    if (sel) ...[
-                      const Spacer(),
-                      Icon(Icons.check_circle, color: _cyan, size: 16),
-                    ],
-                  ]),
-                ),
-              );
-            }),
-
-            // ── GRÁFICOS Y SONIDO ────────────────────────────────────────
-            _section('GRÁFICOS Y SONIDO', Icons.display_settings),
-            _toggle('Vibración', 'Vibra al ganar peleas.', _vibration,
-                (v) => setState(() => _vibration = v)),
-            _toggle('Animaciones', 'Efectos en resultados.', _animations,
-                (v) => setState(() => _animations = v)),
-
-            // ── GAMEPLAY ─────────────────────────────────────────────────
-            _section('GAMEPLAY', Icons.sports_mma),
-            _toggle('Mostrar consejos', 'Tips al inicio de cada pelea.', _showTips,
-                (v) => setState(() => _showTips = v)),
-            _toggle('Guardado automático', 'Guarda tras cada acción importante.', _autoSave,
-                (v) => setState(() => _autoSave = v)),
-
-            // ── EDITOR DE NOMBRES ────────────────────────────────────────
-            _section('EDITOR DE NOMBRES', Icons.drive_file_rename_outline),
-            InkWell(
-              borderRadius: BorderRadius.circular(8),
-              onTap: () async {
-                await Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (_) => const NameEditorScreen()));
-                if (mounted) setState(() {});
-              },
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                decoration: BoxDecoration(
-                  color: _card,
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(
-                      color: NameOverrides.hayAlguno
-                          ? MmaColors.electricYellow.withValues(alpha: 0.4)
-                          : _border),
-                ),
-                child: Row(children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(t('renameLeaguesFighters'),
-                            style: TextStyle(
-                                color: MmaColors.textPrimary,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700)),
-                        const SizedBox(height: 2),
-                        Text(
-                          NameOverrides.hayAlguno
-                              ? '${NameOverrides.cuantos} nombres cambiados en este móvil'
-                              : 'Pon los nombres que quieras. Solo en tu móvil.',
-                          style: TextStyle(
-                              color: NameOverrides.hayAlguno
-                                  ? MmaColors.electricYellow
-                                  : _muted,
-                              fontSize: 11),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Icon(Icons.chevron_right, color: _muted, size: 20),
-                ]),
-              ),
+  Widget _vistaRotulo(_Rotulo r) {
+    return Positioned(
+      left: 12,
+      right: 12,
+      bottom: 148,
+      child: IgnorePointer(
+        child: SafeArea(
+          top: false,
+          child: TweenAnimationBuilder<double>(
+            key: ValueKey(r),
+            tween: Tween(begin: 0, end: 1),
+            duration: AppMotion.of(context, AppMotion.quick),
+            curve: AppMotion.enter,
+            builder: (_, v, hijo) => Opacity(
+              opacity: v,
+              child: Transform.translate(offset: Offset(0, (1 - v) * 14), child: hijo),
             ),
-
-            // ── SOBRE EL JUEGO ───────────────────────────────────────────
-            _section('SOBRE EL JUEGO', Icons.sports_kabaddi),
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: _card,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: _border),
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(12, 9, 14, 9),
+              decoration: ShapeDecoration(
+                color: AppColors.cardHigh,
+                shape: CorteBorder(cut: AppCut.button, side: BorderSide(color: r.color, width: 1.5)),
               ),
               child: Row(children: [
-                Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: _cyan.withValues(alpha:0.08),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: _cyan.withValues(alpha:0.2)),
-                  ),
-                  child: const Icon(Icons.sports_mma, color: MmaColors.bloodRed, size: 28),
+                Icon(r.icono, color: r.color, size: 22),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                    Text(r.titulo, style: AppTheme.display(size: 20, color: r.color)),
+                    if (r.detalle != null)
+                      Text(r.detalle!, style: AppTheme.body(size: 12, color: AppColors.silver)),
+                  ]),
                 ),
-                const SizedBox(width: 14),
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Text('MMA MANAGER', style: TextStyle(
-                    color: MmaColors.textPrimary, fontSize: 16, fontWeight: FontWeight.w900,
-                    letterSpacing: 1.5)),
-                  const SizedBox(height: 3),
-                  Text(t('version100'), style: TextStyle(
-                    color: MmaColors.textMuted, fontSize: 12)),
-                  const Text('Indie Dev', style: TextStyle(
-                    color: MmaColors.textMuted, fontSize: 11)),
-                ]),
               ]),
             ),
+          ),
+        ),
+      ),
+    );
+  }
 
-            // ── LEGAL ────────────────────────────────────────────────────
-            _section('LEGAL', Icons.policy_outlined),
-            _tile('Política de Privacidad', Icons.privacy_tip_outlined,
-                () => _showLegal('privacyTitle', 'privacyBody')),
-            _tile('Términos de Uso', Icons.gavel_outlined,
-                () => _showLegal('terms', 'termsBody')),
-            _tile('Licencias open source', Icons.code_outlined,
-                () => showDialog(context: context, builder: (ctx) => AlertDialog(
-                  backgroundColor: MmaColors.bgCard,
-                  title: Text(t('openSourceLic'),
-                      style: TextStyle(color: MmaColors.textPrimary)),
-                  content: SingleChildScrollView(child: Text(
-                    '${t('builtWithFlutter')}${t('flutterTail')}',
-                    style: TextStyle(color: MmaColors.textSecondary),
-                  )),
-                  actions: [TextButton(
-                    onPressed: () => Navigator.pop(ctx),
-                    child: const Text('OK', style: TextStyle(color: MmaColors.bloodRed)),
-                  )],
-                ))),
-
-            // ── ZONA DE PELIGRO ──────────────────────────────────────────
-            _section('ZONA DE PELIGRO', Icons.warning_amber_outlined),
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: _red.withValues(alpha:0.05),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: _red.withValues(alpha:0.25)),
+  /// El final: método enorme y ganador.
+  Widget _vistaTelon() {
+    final Fighter? ganador = engine.fightWinner;
+    final bool tuya = engine.wonBy(widget.playerFighter);
+    final String detalle = ganador == null
+        ? 'Ningún peleador se lleva el combate'
+        : (tuya ? 'Ganas el combate' : 'Gana el combate');
+    return Positioned.fill(
+      child: ColoredBox(
+        color: AppColors.bg.withValues(alpha: 0.95),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: 1),
+              duration: AppMotion.of(context, AppMotion.medium),
+              curve: AppMotion.enter,
+              builder: (_, v, hijo) => Opacity(
+                opacity: v,
+                child: Transform.scale(scale: 1.18 - 0.18 * v, child: hijo),
               ),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Row(children: [
-                  Icon(Icons.delete_forever_outlined, color: _red, size: 18),
-                  const SizedBox(width: 8),
-                  Text('Borrar partida', style: TextStyle(
-                    color: _red, fontSize: 14, fontWeight: FontWeight.w800)),
-                ]),
-                const SizedBox(height: 6),
-                const Text('Elimina todos los datos. Acción irreversible.',
-                  style: TextStyle(color: MmaColors.textMuted, fontSize: 12)),
-                const SizedBox(height: 12),
-                SizedBox(width: double.infinity,
-                  child: ElevatedButton.icon(
-                    icon: const Icon(Icons.delete_forever_outlined, size: 16),
-                    label: Text(t('deleteSave'),
-                      style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.5, fontSize: 12)),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: _red.withValues(alpha:0.12),
-                      foregroundColor: _red,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        side: BorderSide(color: _red.withValues(alpha:0.5)),
-                      ),
-                    ),
-                    onPressed: () async {
-                      final ok = await showDialog<bool>(
-                        context: context,
-                        builder: (_) => AlertDialog(
-                          backgroundColor: MmaColors.bgSurface,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(color: _red.withValues(alpha:0.4)),
-                          ),
-                          title: Row(children: [
-                            Icon(Icons.warning_amber_outlined, color: _red, size: 20),
-                            const SizedBox(width: 8),
-                            Text(t('deleteSaveQ'), style: TextStyle(
-                              color: _red, fontSize: 16, fontWeight: FontWeight.w900)),
-                          ]),
-                          content: Text(t('deleteSaveWarn'),
-                            style: TextStyle(color: MmaColors.textSecondary, height: 1.4)),
-                          actions: [
-                            TextButton(
-                              onPressed: () => Navigator.pop(context, false),
-                              child: Text(t('cancel2'), style: TextStyle(color: _muted)),
-                            ),
-                            ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: _red, foregroundColor: MmaColors.textPrimary),
-                              onPressed: () => Navigator.pop(context, true),
-                              child: const Text('BORRAR', style: TextStyle(fontWeight: FontWeight.w900)),
-                            ),
-                          ],
-                        ),
-                      );
-                      if (ok == true && context.mounted) {
-                        await SaveGame.delete();
-                        if (context.mounted) Navigator.of(context).popUntil((r) => r.isFirst);
-                      }
-                    },
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(_telonTexto,
+                      textAlign: TextAlign.center,
+                      style: AppTheme.display(size: _telonTexto.length <= 3 ? 112 : 46, color: _telonColor)),
+                  const SizedBox(height: 10),
+                  Text(ganador?.name.toUpperCase() ?? 'COMBATE IGUALADO',
+                      textAlign: TextAlign.center,
+                      style: AppTheme.display(size: 28)),
+                  const SizedBox(height: 4),
+                  Text(detalle,
+                      textAlign: TextAlign.center,
+                      style: AppTheme.body(size: 14, color: AppColors.silver)),
+                  const SizedBox(height: 28),
+                  CtaButton(label: 'Ver el resultado', siguiente: true, onPressed: () => Navigator.pop(context, engine)),
+                  const SizedBox(height: 8),
+                  GhostButton(label: 'Repasar la pelea', onPressed: () => setState(() => _telon = false)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    String estado = '';
+    Color estadoColor = AppColors.gold;
+    switch (engine.currentState) {
+      case FightState.clinch:
+        estado = 'CLINCH';
+      case FightState.groundGuard:
+        estado = 'GUARDIA';
+      case FightState.groundSideControl:
+        estado = 'CONTROL LATERAL';
+        estadoColor = AppColors.warning;
+      case FightState.groundMount:
+        estado = 'MONTADA';
+        estadoColor = AppColors.danger;
+      case FightState.groundBack:
+        estado = 'ESPALDA';
+        estadoColor = AppColors.danger;
+      default:
+        break;
+    }
+
+    return PopScope(
+      canPop: false,
+      // Sin esto, el botón atrás de Android cerraba la pelea sin devolver el
+      // motor: la derrota no contaba y el combate seguía programado.
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _salir();
+      },
+      child: AnimatedBuilder(
+        animation: _temblor,
+        builder: (_, hijo) {
+          final double v = _temblor.value;
+          final double dx = v == 0 || v == 1 ? 0 : sin(v * pi * 6) * 7 * (1 - v);
+          return Transform.translate(offset: Offset(dx, 0), child: hijo);
+        },
+        child: Scaffold(
+          backgroundColor: AppColors.bg,
+          body: Stack(children: [
+            SafeArea(
+              child: Column(children: [
+                _franjaSuperior(estado, estadoColor),
+                _marcador(),
+                if (engine.asaltos.isNotEmpty) _tiraEsquina(),
+                Expanded(child: _narracion()),
+                _mandos(),
+              ]),
+            ),
+            if (_rotulo != null) _vistaRotulo(_rotulo!),
+            if (_telon) _vistaTelon(),
+            if (_presentacion) _cartelPresentacion(),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// Lo que dice el rótulo de la retransmisión.
+class _Rotulo {
+  final IconData icono;
+  final String titulo;
+  final String? detalle;
+  final Color color;
+
+  const _Rotulo(this.icono, this.titulo, this.detalle, this.color);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// PANTALLA DE AJUSTES (una app del móvil, y un engranaje en el menú)
+// ═══════════════════════════════════════════════════════════════════════════
+class SettingsScreen extends StatefulWidget {
+  /// Avisa a quien la abrió: el idioma también hay que repintarlo detrás.
+  final VoidCallback? alCambiarIdioma;
+
+  const SettingsScreen({super.key, this.alCambiarIdioma});
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  // Solo los idiomas con la prosa terminada. Ver kIdiomas en app_lang.dart.
+  static const _idiomas = [('es', 'Español'), ('en', 'English'), ('pt', 'Português')];
+
+  Widget _interruptor(String titulo, String detalle, bool valor, ValueChanged<bool> alCambiar) {
+    return OctaCard(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.fromLTRB(14, 6, 8, 6),
+      child: Row(children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(titulo, style: AppTheme.body(size: 14, color: AppColors.text, weight: FontWeight.w500)),
+            Text(detalle, style: AppTheme.body(size: 12, color: AppColors.muted)),
+          ]),
+        ),
+        Switch(value: valor, onChanged: alCambiar),
+      ]),
+    );
+  }
+
+  Widget _fila(String titulo, IconData icono, VoidCallback alTocar, {String? detalle, Color? colorDetalle}) {
+    return FilaLinea(
+      titulo: titulo,
+      detalle: detalle,
+      icono: icono,
+      colorDetalle: colorDetalle,
+      onTap: alTocar,
+    );
+  }
+
+  void _showLegal(String titleKey, String bodyKey) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        scrollable: true,
+        title: Text(t(titleKey).toUpperCase(), style: AppTheme.display(size: 20)),
+        content: Text(t(bodyKey), style: AppTheme.body(size: 13.5, height: 1.55)),
+        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('OK'))],
+      ),
+    );
+  }
+
+  /// Los últimos errores, para poder verlos en el móvil sin conectarlo a nada.
+  Future<void> _verRegistro() async {
+    final entradas = await CrashLog.readAll();
+    if (!mounted) return;
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        scrollable: true,
+        title: Text('REGISTRO DE ERRORES', style: AppTheme.display(size: 20)),
+        content: entradas.isEmpty
+            ? Text('No se ha registrado ningún error.', style: AppTheme.body(size: 13.5))
+            : Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                for (final e in entradas.reversed)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(e.time.toLocal().toString().substring(0, 16),
+                          style: AppTheme.label(size: 10)),
+                      const SizedBox(height: 2),
+                      Text(e.message, style: AppTheme.body(size: 12.5, color: AppColors.text)),
+                    ]),
                   ),
+              ]),
+        actions: [
+          if (entradas.isNotEmpty)
+            TextButton(
+              onPressed: () async {
+                await CrashLog.clear();
+                if (ctx.mounted) Navigator.pop(ctx);
+              },
+              child: const Text('Vaciar'),
+            ),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cerrar')),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _borrarPartida() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(t('deleteSaveQ').toUpperCase(), style: AppTheme.display(size: 22, color: AppColors.danger)),
+        content: Text(t('deleteSaveWarn'), style: AppTheme.body(size: 14, height: 1.45)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(t('cancel2'))),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Borrar', style: TextStyle(color: AppColors.danger)),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    await SaveGame.delete();
+    if (!mounted) return;
+    // Hay que tirar toda la pila: la primera ruta es la propia carrera, y
+    // quedarse en ella hacía que el autoguardado la volviera a crear.
+    Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const MainMenuScreen()),
+      (_) => false,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Color tinta = AppTheme.skin.ink;
+    return Scaffold(
+      backgroundColor: AppColors.bg,
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: AppColors.silver, size: 20),
+          onPressed: () => Navigator.pop(context, false),
+        ),
+        title: Text('AJUSTES', style: AppTheme.display(size: 20)),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 32),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AppTheme.sectionHeader('Idioma'),
+            for (final (codigo, nombre) in _idiomas)
+              OctaCard(
+                margin: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                color: appLang == codigo ? tinta.withValues(alpha: 0.1) : null,
+                border: appLang == codigo ? tinta : null,
+                onTap: () async {
+                  await setLang(codigo);
+                  widget.alCambiarIdioma?.call();
+                  if (mounted) setState(() {});
+                },
+                child: Row(children: [
+                  Text(codigo.toUpperCase(), style: AppTheme.display(size: 15, color: appLang == codigo ? tinta : AppColors.muted)),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(nombre,
+                        style: AppTheme.body(
+                            size: 14,
+                            color: appLang == codigo ? AppColors.text : AppColors.silver,
+                            weight: FontWeight.w500)),
+                  ),
+                  if (appLang == codigo) Icon(Icons.check_circle, color: tinta, size: 18),
+                ]),
+              ),
+            const SizedBox(height: 10),
+            AppTheme.sectionHeader('Sonido y movimiento'),
+            _interruptor('Sonido', 'Golpes, campana y grada.', AppPrefs.sonido, (v) async {
+              await AppPrefs.setSonido(v);
+              if (mounted) setState(() {});
+            }),
+            _interruptor('Vibración', 'Al confirmar, al ganar y en los grandes golpes.', AppPrefs.vibracion, (v) async {
+              await AppPrefs.setVibracion(v);
+              if (v) Haptics.confirma();
+              if (mounted) setState(() {});
+            }),
+            _interruptor('Animaciones', 'Apagadas, todo aparece ya colocado.', AppPrefs.animaciones, (v) async {
+              await AppPrefs.setAnimaciones(v);
+              if (mounted) setState(() {});
+            }),
+            const SizedBox(height: 10),
+            AppTheme.sectionHeader('Editor de nombres'),
+            _fila(
+              t('renameLeaguesFighters'),
+              Icons.drive_file_rename_outline,
+              () async {
+                await Navigator.push(context, MaterialPageRoute(builder: (_) => const NameEditorScreen()));
+                if (mounted) setState(() {});
+              },
+              detalle: NameOverrides.hayAlguno
+                  ? '${NameOverrides.cuantos} nombres cambiados en este móvil'
+                  : 'Pon los nombres que quieras. Solo en tu móvil.',
+              colorDetalle: NameOverrides.hayAlguno ? AppColors.gold : null,
+            ),
+            const SizedBox(height: 10),
+            AppTheme.sectionHeader('Sobre el juego'),
+            _fila('Política de privacidad', Icons.privacy_tip_outlined, () => _showLegal('privacyTitle', 'privacyBody')),
+            _fila('Términos de uso', Icons.gavel_outlined, () => _showLegal('terms', 'termsBody')),
+            _fila(
+              'Licencias open source',
+              Icons.code_outlined,
+              () => showLicensePage(
+                context: context,
+                applicationName: 'MMA Manager',
+                useRootNavigator: true,
+              ),
+            ),
+            _fila('Registro de errores', Icons.bug_report_outlined, _verRegistro),
+            FutureBuilder<bool>(
+              future: AdService.opcionesPrivacidadRequeridas(),
+              builder: (_, snap) => snap.data == true
+                  ? _fila('Opciones de privacidad de anuncios', Icons.tune, AdService.abrirOpcionesPrivacidad)
+                  : const SizedBox.shrink(),
+            ),
+            const SizedBox(height: 10),
+            AppTheme.sectionHeader('Zona de peligro', color: AppColors.danger),
+            OctaCard(
+              margin: EdgeInsets.zero,
+              color: AppColors.danger.withValues(alpha: 0.06),
+              border: AppColors.danger.withValues(alpha: 0.35),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text('Elimina todos los datos de tu carrera. No se puede deshacer.',
+                    style: AppTheme.body(size: 13)),
+                const SizedBox(height: 12),
+                GhostButton(
+                  label: t('deleteSave'),
+                  icon: Icons.delete_forever_outlined,
+                  color: AppColors.danger,
+                  onPressed: _borrarPartida,
                 ),
               ]),
             ),
-
-            const SizedBox(height: 24),
-            Center(child: Text('MMA Manager v1.0.0',
-              style: const TextStyle(color: MmaColors.borderDark, fontSize: 11))),
+            const SizedBox(height: 22),
+            Center(child: Text('MMA Manager 1.0.0', style: AppTheme.body(size: 11.5, color: AppColors.faint))),
           ],
         ),
       ),

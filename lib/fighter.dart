@@ -46,12 +46,31 @@ class FightRecord {
   int round;
   String leagueName;
 
+  /// Decisión y tarjetas de los jueces. Vacío si acabó antes.
+  String detalle;
+
+  /// Cuándo fue y a qué nivel llegaba: 0 en las peleas de partidas antiguas.
+  int ano;
+  int mes;
+  int media;
+
+  bool porTitulo;
+
+  /// "Actuación de la noche" o "Pelea de la noche", si la hubo.
+  String bono;
+
   FightRecord({
     required this.opponentName,
     required this.result,
     required this.method,
     required this.round,
     required this.leagueName,
+    this.detalle = '',
+    this.ano = 0,
+    this.mes = 0,
+    this.media = 0,
+    this.porTitulo = false,
+    this.bono = '',
   });
 }
 
@@ -399,10 +418,10 @@ extension DietPlanExtension on DietPlan {
   }
   String get description {
     switch (this) {
-      case DietPlan.normal: return 'Dieta equilibrada. Sin efectos especiales.';
-      case DietPlan.bulk: return 'Alta en calorías. Ganas peso (+0.5kg/semana), crece Poder más rápido. El corte de peso será más difícil.';
-      case DietPlan.cutting: return 'Déficit calórico. Pierdes peso (-0.5kg/semana), crece Cardio más rápido. Entrenar es más duro.';
-      case DietPlan.keto: return 'Cetogénica. Pérdida gradual de peso (-0.3kg/semana). Mejora la concentración mental (+FightIQ lento). Recuperación más rápida.';
+      case DietPlan.normal: return 'Comes bien y sin pasarte: fuera del campamento te quedas en un 13% de grasa. Entrenando ganas algo de músculo.';
+      case DietPlan.bulk: return 'Comes de más: con pesas ganas músculo (unos 0,4 kg al mes si eres joven), y también grasa, hasta un 16%. Para subir de categoría.';
+      case DietPlan.cutting: return 'Déficit fuera del campamento: bajas al 9% de grasa y llegas al campamento con menos que quitar. No ganas músculo.';
+      case DietPlan.keto: return 'Sin hidratos: bajas al 10% de grasa. Ganas menos músculo que con la normal.';
     }
   }
   int get monthlyCost {
@@ -439,25 +458,36 @@ extension LifestyleExtension on LifestyleChoice {
 // ========================================================================
 enum InvestmentRisk { bajo, medio, alto }
 
+/// Una inversión: paga cada mes y devuelve el capital al terminar, salvo que
+/// se hunda antes.
 class Investment {
   String name;
   int amountInvested;
-  int weeklyReturn;
-  int weeksLeft;
+  int monthlyReturn;
+  int monthsLeft;
   InvestmentRisk risk;
   bool hasLost;
-  Investment(this.name, this.amountInvested, this.weeklyReturn, this.weeksLeft, this.risk, {this.hasLost = false});
+  Investment(this.name, this.amountInvested, this.monthlyReturn, this.monthsLeft, this.risk, {this.hasLost = false});
   String get riskLabel => risk == InvestmentRisk.bajo ? 'Bajo' : risk == InvestmentRisk.medio ? 'Medio' : 'Alto';
-  String get returnLabel => weeklyReturn >= 0 ? '+\$$weeklyReturn/sem' : '\$$weeklyReturn/sem';
+  String get returnLabel => monthlyReturn >= 0 ? '+\$$monthlyReturn/mes' : '\$$monthlyReturn/mes';
+
+  /// Probabilidad de hundirse cada mes, en %, y lo que se pierde del capital.
+  int get riesgoMensual => risk == InvestmentRisk.alto ? 8 : (risk == InvestmentRisk.medio ? 3 : 1);
+  double get perdidaSiSeHunde => risk == InvestmentRisk.alto ? 0.7 : (risk == InvestmentRisk.medio ? 0.4 : 0.2);
 }
 
+/// Rentabilidades de verdad, al año: el fondo un 7%, la inmobiliaria un 5%, las
+/// tecnológicas un 15%, la franquicia un 10%; la startup un 30% y las
+/// criptomonedas un 36%, con mucho riesgo. Antes el texto decía "por semana",
+/// se cobraban una vez al mes y el capital no volvía: el fondo "seguro" hacía
+/// perder 840 y la inmobiliaria 4.400.
 const List<Map<String, dynamic>> availableInvestments = [
-  {'name': 'Fondo Indexado Global', 'cost': 5000, 'weeklyReturn': 80, 'weeks': 52, 'risk': InvestmentRisk.bajo, 'desc': 'Inversión estable en bolsa global. Retorno modesto pero seguro.'},
-  {'name': 'Acciones Tech (NASDAQ)', 'cost': 8000, 'weeklyReturn': 200, 'weeks': 26, 'risk': InvestmentRisk.medio, 'desc': 'Acciones de tecnología. Puede ir muy bien o muy mal.'},
-  {'name': 'Criptomonedas', 'cost': 3000, 'weeklyReturn': 300, 'weeks': 12, 'risk': InvestmentRisk.alto, 'desc': 'Alta volatilidad. Puede multiplicarse o perderlo todo.'},
-  {'name': 'Inmobiliaria Local', 'cost': 20000, 'weeklyReturn': 150, 'weeks': 104, 'risk': InvestmentRisk.bajo, 'desc': 'Piso en alquiler en tu ciudad. Estable a largo plazo.'},
-  {'name': 'Startup Deportiva', 'cost': 10000, 'weeklyReturn': 400, 'weeks': 26, 'risk': InvestmentRisk.alto, 'desc': 'Una app de fitness que promete. Puede ser el pelotazo.'},
-  {'name': 'Franquicia de Comida Sana', 'cost': 15000, 'weeklyReturn': 250, 'weeks': 52, 'risk': InvestmentRisk.medio, 'desc': 'Restaurante healthy. Los deportistas comen aquí.'},
+  {'name': 'Fondo Indexado Global', 'cost': 5000, 'monthlyReturn': 30, 'months': 12, 'risk': InvestmentRisk.bajo, 'desc': 'Inversión estable en bolsa global. Retorno modesto pero seguro.'},
+  {'name': 'Acciones Tech (NASDAQ)', 'cost': 8000, 'monthlyReturn': 100, 'months': 12, 'risk': InvestmentRisk.medio, 'desc': 'Acciones de tecnología. Puede ir muy bien o muy mal.'},
+  {'name': 'Criptomonedas', 'cost': 3000, 'monthlyReturn': 90, 'months': 6, 'risk': InvestmentRisk.alto, 'desc': 'Alta volatilidad. Puede multiplicarse o perderlo todo.'},
+  {'name': 'Inmobiliaria Local', 'cost': 20000, 'monthlyReturn': 90, 'months': 24, 'risk': InvestmentRisk.bajo, 'desc': 'Piso en alquiler en tu ciudad. Estable a largo plazo.'},
+  {'name': 'Startup Deportiva', 'cost': 10000, 'monthlyReturn': 250, 'months': 12, 'risk': InvestmentRisk.alto, 'desc': 'Una app de fitness que promete. Puede ser el pelotazo.'},
+  {'name': 'Franquicia de Comida Sana', 'cost': 15000, 'monthlyReturn': 130, 'months': 24, 'risk': InvestmentRisk.medio, 'desc': 'Restaurante healthy. Los deportistas comen aquí.'},
 ];
 
 class Fighter {
@@ -475,6 +505,11 @@ class Fighter {
 
   int rank;
   String leagueTag = ''; // Identifica a qué liga pertenece este peleador
+
+  /// Nombre de la base si el jugador lo ha renombrado (ver NameOverrides). El
+  /// mundo se guarda con los nombres ya aplicados, y hace falta el original
+  /// para poder volver a aplicarlos si cambia de idea.
+  String? nombreOriginal;
   List<FightRecord> history = [];
 
   // --- NUEVO: MORAL Y LÍMITES DE DAÑO ACUMULADO ---
@@ -571,6 +606,11 @@ class Fighter {
 
   /// Peleas disputadas. El oficio no se entrena, se acumula.
   int get proFights => wins + losses + draws;
+
+  /// Nivel global: lo que pinta la gráfica de evolución.
+  int get mediaGeneral =>
+      ((striking + grappling + submissions + takedownDefense + power + cardio + chin + fightIq) / 8)
+          .round();
 
   /// Cuánto se parece este peleador a sí mismo una noche cualquiera.
   ///
@@ -752,13 +792,21 @@ class Fighter {
   bool trashTalkPending = false;   // Si insultó al rival antes de la pelea
   bool wasRespectfulPending = false;
 
-  // --- PESO NATURAL (PARA EL SISTEMA DE CORTES) ---
-  // El peso al caminar se asigna en la creación o por la clase de peso
-  int walkAroundWeightKg = 77; // Peso natural por defecto (Welterweight = 77kg)
+  // --- EL CUERPO ---
+  /// El peso de hoy, en kilos (ver peso.dart). 0: aún sin cuerpo; el Manager le
+  /// da el típico de su categoría.
+  double currentWeightKg = 0;
 
-  // --- PESO CORPORAL ACTUAL ---
-  double currentWeightKg = 0; // 0 = usar walkAroundWeightKg como base
-  double get effectiveWeightKg => currentWeightKg > 0 ? currentWeightKg : walkAroundWeightKg.toDouble();
+  /// El músculo (masa magra: músculo, hueso, órganos), en kilos.
+  double masaMagraKg = 0;
+
+  /// Lo más que puede llegar a tener de músculo: su genética.
+  double techoMagraKg = 0;
+
+  /// Cortes de agua extremos recientes (más de un 9,5%): se olvida uno al año.
+  /// Cada uno hace más difícil el siguiente y, a partir del tercero, deja
+  /// marca en la barbilla.
+  int cortesExtremos = 0;
 
   // --- LESIONES CRÓNICAS ---
   List<ChronicInjury> chronicInjuries = [];
@@ -834,8 +882,9 @@ class Fighter {
     score += (winStreak * 4);
     score += (charisma ~/ 5);
 
-    if (rank == 0) score += 20;
-    else if (rank <= 3) score += 14;
+    if (rank == 0) {
+      score += 20;
+    } else if (rank <= 3) score += 14;
     else if (rank <= 8) score += 9;
     else if (rank <= 15) score += 5;
 

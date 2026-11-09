@@ -5,7 +5,6 @@
 //
 // Lo crítico es que los renombrados vivan FUERA de la partida: tienen que
 // sobrevivir a empezar una carrera nueva y a borrar el guardado.
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mma_manager/fighter_database.dart';
@@ -47,12 +46,12 @@ void main() {
     final base = generateDatabase();
     final uno = base.first.name;
 
-    await NameOverrides.poner(uno, 'Conor McGregor');
+    await NameOverrides.poner(uno, 'Nombre Elegido');
     final base2 = generateDatabase();
     NameOverrides.aplicarAPeleadores(base2);
 
-    expect(base2.first.name, 'Conor McGregor');
-    expect(base2.where((f) => f.name == 'Conor McGregor').length, 1,
+    expect(base2.first.name, 'Nombre Elegido');
+    expect(base2.where((f) => f.name == 'Nombre Elegido').length, 1,
         reason: 'solo debe renombrarse el peleador elegido');
   });
 

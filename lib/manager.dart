@@ -1,9 +1,14 @@
 import 'fighter.dart';
+import 'premios.dart';
+import 'rueda_prensa.dart';
 import 'gym.dart';
 import 'league.dart';
 import 'agent.dart'; 
 import 'shop.dart'; 
 import 'random_events.dart';
+import 'world_sim.dart';
+import 'nombres_reales.dart';
+import 'peso.dart';
 import 'dart:math';
 
 // ========================================================================
@@ -43,7 +48,10 @@ class FightOffer {
   int targetMonth;
   int targetYear;
   int purse;
-  FightOffer(this.opponent, this.targetWeek, this.targetMonth, this.targetYear, this.purse);
+
+  /// La categoría de una pelea de una noche en otro peso; null, la tuya.
+  String? peso;
+  FightOffer(this.opponent, this.targetWeek, this.targetMonth, this.targetYear, this.purse, {this.peso});
 }
 
 class ScheduledFight {
@@ -53,7 +61,14 @@ class ScheduledFight {
   int targetYear;
   int basePurse;
   bool isKotsFight; // true = pelea underground KOTS, sin impacto en récord oficial
-  ScheduledFight(this.opponent, this.targetWeek, this.targetMonth, this.targetYear, this.basePurse, {this.isKotsFight = false});
+
+  /// La categoría de una pelea de una noche en otro peso; null, la tuya.
+  String? peso;
+
+  /// Pelea a peso pactado: kilos por encima del límite. Nunca es por el título.
+  double kilosPactados = 0;
+  ScheduledFight(this.opponent, this.targetWeek, this.targetMonth, this.targetYear, this.basePurse,
+      {this.isKotsFight = false, this.peso});
   String get dateString => "Día ${targetWeek * 2}, Mes $targetMonth / $targetYear";
 }
 
@@ -144,6 +159,10 @@ class Manager {
   int rejectedFights; 
   int get currentAbsWeek => week + (month * 15) + (year * 180); // 14 avances/mes
   final Map<String, int> _leagueCooldowns = {}; // Ligas que nos han baneado temporalmente
+
+  /// Ligas que te cortaron, y cuántas victorias seguidas en otra parte hacen
+  /// falta para que te vuelvan a llamar. Se guarda en la partida.
+  Map<String, int> rachaParaVolver = {};
   int _fightOfferCooldown = 0; // Semana hasta la que estamos "en la nevera" por rechazar rival
   int _terribleAflRuns = 0;   // Contratos AFL con 0 victorias — al 2.º la promotora corta
   int _weeksWithoutOffer = 0; // Semanas como agente libre sin recibir ninguna oferta
@@ -246,8 +265,73 @@ class Manager {
   // ── SISTEMA DE RANKINGS Y CAMPEONES ──
   // Campeón por liga+clase de peso. Clave: 'ACRONYM_WeightClass'
   final Map<String, LeagueChampion> leagueChampions = {};
+
+  /// Todos los reinados de cada división, del primero al último.
+  final Map<String, List<Reinado>> historiaTitulos = {};
+
+  /// Los premios anuales que ha ganado el jugador.
+  List<PremioGanado> palmares = [];
+
+  /// La gala que toca enseñar. No se guarda: los premios ya están anotados.
+  GalaAnual? galaPendiente;
   // Semanas desde el último title fight simulado por liga
   final Map<String, int> _weeksSinceLastTitleFight = {};
+  Map<String, int> get relojTitulos => _weeksSinceLastTitleFight;
+
+  // ── EL MUNDO ──
+  /// Año en el que está escrita la base de datos.
+  static const int kAnoBaseMundo = 2026;
+
+  /// Tamaño que el mercado intenta mantener en cada división.
+  Map<String, int> objetivosMundo = {};
+
+  /// Nivel de cada división al nacer el mundo: las promesas se miden contra él
+  /// para que las ligas no pierdan nivel año tras año.
+  Map<String, double> nivelesMundo = {};
+
+  /// Los que se han ido, para que el mundo tenga memoria.
+  final List<LeyendaRetirada> leyendasRetiradas = [];
+
+  // ── CUENTAS ──
+  /// Lo que ha entrado y salido este año y el anterior, por concepto. Lo enseña
+  /// el banco: el jugador tiene que poder ver de dónde sale su dinero, y las
+  /// pruebas de economía miden con esto.
+  Map<String, int> cuentasDelAno = {};
+  Map<String, int> cuentasAnoPasado = {};
+
+  /// Mueve dinero y lo apunta en las cuentas: positivo entra, negativo sale.
+  void apuntar(String concepto, int cantidad) {
+    if (cantidad == 0) return;
+    money += cantidad;
+    cuentasDelAno[concepto] = (cuentasDelAno[concepto] ?? 0) + cantidad;
+  }
+
+  bool get tieneMundo => _globalFighters.isNotEmpty;
+  List<Fighter> get mundo => _globalFighters;
+
+  /// El peleador del mundo con ese nombre: el rival firmado es una copia y su
+  /// historial se queda en el día que se firmó.
+  Fighter? delMundo(String nombre) {
+    for (final f in _globalFighters) {
+      if (f.name == nombre) return f;
+    }
+    return null;
+  }
+
+  /// Guardar el mundo entero cuesta unos 550 KB con el historial de cada
+  /// peleador: se hace al cambiar algo gordo
+  /// y, si no, una vez al mes de juego. Los campeones van en la partida.
+  bool _mundoForzado = true;
+  int _avancesSinGuardarMundo = 0;
+  bool get tocaGuardarMundo =>
+      tieneMundo && (_mundoForzado || _avancesSinGuardarMundo >= 15);
+  void marcarMundoGuardado() {
+    _mundoForzado = false;
+    _avancesSinGuardarMundo = 0;
+  }
+
+  /// Para el próximo guardado escribe también el mundo, toque o no.
+  void pedirGuardadoDelMundo() => _mundoForzado = true;
 
   // ── SISTEMA MULTI-PATROCINIO (hasta 3 contratos simultáneos) ──
   // Al no renovar, el contrato expira naturalmente al final, sin cortarse de golpe.
@@ -295,8 +379,27 @@ class Manager {
   LifestyleChoice lifestyle = LifestyleChoice.balanced;
 
   // ── PESO CORPORAL Y CORTE ──
-  bool weighInPassed = true;
-  bool weighInFailed = false;
+  /// El plan de dieta del campamento (ver peso.dart).
+  RitmoDeCorte ritmoDeCorte = RitmoDeCorte.normal;
+
+  /// El pesaje de la pelea que viene, una vez hecho.
+  Pesaje? pesaje;
+
+  /// Lo que has pesado cada dos días, lo último al final.
+  List<double> pesoReciente = [];
+
+  /// Pesos fallados y hospitales recientes: se olvida uno al año. Con dos, la
+  /// promotora te sube de categoría.
+  int fallosDePeso = 0;
+
+  /// La promotora te sube de categoría al acabar la pelea que viene.
+  bool subidaObligada = false;
+
+  /// El ritmo de la dieta del último día, en % por semana.
+  double _ritmoDeDieta = 0;
+
+  /// El último día se entrenó: el músculo crece.
+  bool _sesionDeFuerza = false;
 
   // ── RIVALIDADES ──
   List<String> rivals = [];
@@ -383,7 +486,120 @@ Manager({
 
   void initGlobalFighters(List<Fighter> fighters) {
     _globalFighters = fighters;
+    _leagueRosters.clear();
+    if (objetivosMundo.isEmpty) {
+      objetivosMundo = objetivosDeDivision(fighters);
+    }
+    if (nivelesMundo.isEmpty) {
+      nivelesMundo = nivelesDeDivision(fighters);
+    }
     // Los rosters se construyen lazily en _getFightersForLeague
+  }
+
+  /// Lleva cada división a su plantilla mínima ([kPlantillaMinima]): al crear
+  /// una carrera, y al cargar una partida de cuando el mínimo era 18.
+  void rellenarPlantillas() {
+    bool cambia = false;
+    objetivosMundo = objetivosMundo.map((k, v) {
+      final int minimo = minimoDePlantilla(k);
+      if (v < minimo) cambia = true;
+      return MapEntry(k, max(v, minimo));
+    });
+    final int n = rellenarPlantillasDelMundo(_globalFighters, objetivosMundo, Random(),
+        nivelesBase: nivelesMundo.isEmpty ? null : nivelesMundo);
+    if (n > 0 || cambia) {
+      _leagueRosters.clear();
+      _mundoForzado = true;
+    }
+  }
+
+  /// Un año del mundo: quién se retira, quién sube y quién llega nuevo.
+  /// El año del mundo que se acaba de cerrar. Se llama ya en enero del
+  /// siguiente: sus peleas llevan la fecha de [anoCerrado], no la de ahora
+  /// (salían peleas de "septiembre de 2028" en febrero de 2028).
+  void _tickMundoAnual({int? anoCerrado}) {
+    if (_globalFighters.isEmpty) return;
+    if (objetivosMundo.isEmpty) {
+      objetivosMundo = objetivosDeDivision(_globalFighters);
+    }
+    if (nivelesMundo.isEmpty) {
+      nivelesMundo = nivelesDeDivision(_globalFighters);
+    }
+    final balance = simularAno(
+      mundo: _globalFighters,
+      objetivos: objetivosMundo,
+      intocables: {
+        currentFighter.name,
+        if (scheduledFight != null) scheduledFight!.opponent.name,
+        if (currentOffer != null) currentOffer!.opponent.name,
+      },
+      yaRegistradosFuera: {currentFighter.name},
+      rng: _rng,
+      ligaJugador: _ligaDelJugador?.acronym,
+      pesoJugador: currentFighter.weightClass,
+      rangoJugador: currentFighter.rank,
+      nivelesBase: nivelesMundo,
+      ano: anoCerrado ?? year - 1,
+    );
+    // Los rosters en memoria quedan viejos: se reconstruyen al pedirlos.
+    _leagueRosters.clear();
+    _mundoForzado = true;
+    _contarElAno(balance);
+  }
+
+  /// Convierte el año del mundo en noticias. Solo lo que le importa al jugador:
+  /// su división y los grandes nombres. Lo demás pasa de fondo.
+  void _contarElAno(BalanceAnual balance) {
+    final peso = currentFighter.weightClass;
+    int contados = 0;
+
+    final retirados = List<Fighter>.from(balance.retirados)
+      ..sort((a, b) => a.rank.compareTo(b.rank));
+    for (final f in retirados) {
+      final bool notable = f.rank <= 15 && f.wins >= 8;
+      if (notable) {
+        final String? a = ligaDeEtiqueta(f.leagueTag);
+        final liga = availableLeagues.where((l) => l.acronym == a);
+        leyendasRetiradas.insert(0, LeyendaRetirada(
+          f.name, '${f.wins}-${f.losses}-${f.draws}', f.age, year,
+          liga.isNotEmpty ? liga.first.name : '', f.rank == 0,
+        ));
+      }
+      if (notable && f.weightClass == peso && contados < 3) {
+        _addSocialNews('${f.name} cuelga los guantes a los ${f.age} años con '
+            'un récord de ${f.wins}-${f.losses}. Se acaba una era en la división.');
+        contados++;
+      }
+    }
+    if (leyendasRetiradas.length > 300) {
+      leyendasRetiradas.removeRange(300, leyendasRetiradas.length);
+    }
+
+    for (final f in balance.fichados) {
+      final liga = balance.destinos[f];
+      if (liga?.acronym == 'UFA' && f.weightClass == peso && contados < 5) {
+        _addSocialNews('${f.name}, ${f.age} años, ficha por la UFA. '
+            'Llega a tu división con ${f.wins}-${f.losses}.');
+        contados++;
+      }
+    }
+
+    final joyas = balance.debutantes
+        .where((f) => f.talent >= 85 && f.weightClass == peso)
+        .toList();
+    if (joyas.isNotEmpty) {
+      final f = joyas.first;
+      _addSocialNews('Todos hablan de ${f.name}: ${f.age} años, '
+          '${f.wins}-${f.losses} y un techo que asusta. Apunta el nombre.');
+    }
+  }
+
+  /// Una partida anterior a este sistema no tiene mundo guardado: al cargarla
+  /// se genera de cero, así que se le pasan los años que lleva jugados.
+  void ponerMundoAlDia() {
+    for (int a = kAnoBaseMundo; a < year; a++) {
+      _tickMundoAnual(anoCerrado: a);
+    }
   }
 
   // ========================================================================
@@ -408,6 +624,8 @@ Manager({
       // código trabaje solo con el rango válido: 0=campeón, 1-15, 99=NR.
       for (final f in roster) {
         if (f.rank > 15 && f.rank != 99) f.rank = 99;
+        // Sin cinturón no hay campeón, aunque la base traiga un rango 0.
+        if (f.rank == 0 && !ligaTieneTitulo(league)) f.rank = 1;
       }
 
       // PASO 2: ¿Tiene alguien rank real (0-15)?
@@ -427,7 +645,9 @@ Manager({
             final rngFill = Random(
                 league.acronym.hashCode ^ wc.hashCode ^ roster.length);
             for (int n = 0; n < needed; n++) {
-              roster.add(_makeLeagueFighter(wc, league, rngFill));
+              final filler = _makeLeagueFighter(wc, league, rngFill);
+              _globalFighters.add(filler);
+              roster.add(filler);
             }
           }
           if (roster.length >= 2) {
@@ -437,8 +657,9 @@ Manager({
               return sB.compareTo(sA); // mejor primero
             });
             for (int i = 0; i < roster.length; i++) {
-              if (i == 0)       roster[i].rank = 0;  // campeón
-              else if (i <= 15) roster[i].rank = i;  // top 15
+              if (i == 0) {
+                roster[i].rank = 0;  // campeón
+              } else if (i <= 15) roster[i].rank = i;  // top 15
               else              roster[i].rank = 99; // sin ranking
             }
           }
@@ -458,6 +679,7 @@ Manager({
               league.acronym.hashCode ^ wc.hashCode ^ toRank.length);
           for (int n = 0; n < needMore; n++) {
             final filler = _makeLeagueFighter(wc, league, rngFill)..rank = 99;
+            _globalFighters.add(filler);
             roster.add(filler);
             toRank.add(filler);
           }
@@ -467,8 +689,9 @@ Manager({
           toRank[i].rank = i + 1; // 1-15
         }
 
-        // Si no hay campeón explícito (rank=0), promover al #1
-        if (!roster.any((f) => f.rank == 0) && toRank.isNotEmpty) {
+        // Si no hay campeón explícito (rank=0), promover al #1. Solo donde
+        // hay cinturón: en una liga sin título el #1 sigue siendo el #1.
+        if (ligaTieneTitulo(league) && !roster.any((f) => f.rank == 0) && toRank.isNotEmpty) {
           toRank.first.rank = 0;
           for (int i = 0; i < toRank.length - 1; i++) {
             toRank[i + 1].rank = i + 1;
@@ -512,27 +735,8 @@ Manager({
     }
 
     // ── MAPA TAGS: acrónimo league.dart → tags usados en fighter_database.dart ─
-    const Map<String, List<String>> tagAliases = {
-      'ONI':    ['VFC', 'ONE', 'FIRST'],
-      'PFC':    ['PFL', 'CFC'],
-      'RIZ':    ['RIZIN', 'RISING'],
-      'OKT':    ['OKT', 'HEX', 'OKTAGON'],
-      'M2':     ['M1', 'M2'],
-      'AMK':    ['AMC', 'AMK'],
-      'ACL':    ['ACA'],
-      'KSV':    ['KSW', 'KOC'],
-      'CWL':    ['CW'],
-      'SHO':    ['SHO'],
-      'DPT':    ['ABYSS', 'DEEP'],
-      'RFC':    ['SFC', 'ROAD'],
-      'CBC':    ['GC'],
-      'AKL':    ['AKO'],
-      'WOW':    ['WOW'],
-      'DWC':    ['DWCS'],
-      'UFA':    ['UFA'],
-    };
-
-    final List<String> tags = tagAliases[league.acronym] ?? [league.acronym];
+    final List<String> tags =
+        kEtiquetasPorLiga[league.acronym] ?? [league.acronym];
 
     final List<Fighter> tagged = _globalFighters
         .where((f) =>
@@ -543,7 +747,10 @@ Manager({
 
     // Fallback procedural si la liga no tiene datos en la DB
     final rngLocal = Random(league.acronym.hashCode ^ weightClass.hashCode);
-    return List.generate(10, (_) => _makeLeagueFighter(weightClass, league, rngLocal));
+    final generados =
+        List.generate(10, (_) => _makeLeagueFighter(weightClass, league, rngLocal));
+    _globalFighters.addAll(generados);
+    return generados;
   }
 
     /// Genera un fighter al nivel correcto para una liga concreta.
@@ -572,7 +779,6 @@ Manager({
     // Spread menor en ligas bajas para que el jugador con buenas stats gane claramente
     final int spread = (league.prestige < 15) ? 4 : 7;
 
-    final names = _namesByRegion(league.region);
     final nicks = _nicksByRegion(league.region);
 
     int wins   = rng.nextInt((base ~/ 10) + 4);
@@ -584,8 +790,11 @@ Manager({
     final int lo = (base - 4).clamp(33, 95);
     final int hi = (base + 8).clamp(38, 99);
 
+    // Cada nombre es único: el juego identifica a los peleadores por nombre, y
+    // las doce opciones fijas que había por región acababan repitiéndose.
     return Fighter(
-      name:             names[rng.nextInt(names.length)],
+      name: generarNombre(league.region, rng,
+          {..._globalFighters.map((f) => f.name), currentFighter.name}),
       nickname:         nicks[rng.nextInt(nicks.length)],
       age:              21 + rng.nextInt(13),
       weightClass:      weightClass,
@@ -602,60 +811,11 @@ Manager({
       charisma:         25 + rng.nextInt(50),
     )
       ..rank   = 99
+      ..leagueTag = etiquetaPrincipal(league.acronym)
       ..wins   = wins
       ..losses = losses
       ..kos    = kos
       ..subs   = subs;
-  }
-
-  // Nombres por región para dar autenticidad a cada promotora
-  List<String> _namesByRegion(String region) {
-    switch (region) {
-      case "Japón":
-        return ["Kenta Suzuki", "Hiroshi Tanaka", "Yuki Watanabe", "Ryo Nakamura",
-                "Takeshi Ito", "Kenji Sato", "Daiki Kobayashi", "Shota Yamamoto",
-                "Ryota Inoue", "Kazuki Kimura", "Masato Hayashi", "Yosuke Fujiwara"];
-      case "Rusia":
-        return ["Alexei Volkov", "Dmitri Petrov", "Ivan Kozlov", "Sergei Nikitin",
-                "Andrei Morozov", "Maxim Sokolov", "Pavel Egorov", "Viktor Popov",
-                "Nikolai Orlov", "Artem Fedorov", "Ruslan Gusev", "Boris Lebedev"];
-      case "EE.UU.":
-        return ["Marcus Johnson", "Tyler Brooks", "Brandon Hayes", "Kyle Mitchell",
-                "Jordan Davis", "Derek Thompson", "Austin Parker", "Cody Anderson",
-                "Trevor Wilson", "Blake Carter", "Damon Harris", "Shane Mitchell"];
-      case "Corea del Sur":
-        return ["Kim Jae-won", "Lee Min-jun", "Park Sung-ho", "Choi Dong-hyun",
-                "Jung Tae-yang", "Kang Hyun-soo", "Yoon Seok-jin", "Lim Chang-woo",
-                "Han Ji-hoon", "Bae Sung-min", "Seo Kyung-jin", "Oh Hyun-tae"];
-      case "Reino Unido":
-        return ["Jack Collins", "Ryan Murphy", "Connor Walsh", "Danny Byrne",
-                "Liam Fletcher", "Paul Gibson", "Sean Martin", "Craig Howard",
-                "Luke Stevens", "Tom Bradley", "Gareth Price", "Neil Fitzgerald"];
-      case "Polonia":
-        return ["Michal Wisniewski", "Krzysztof Kowalski", "Arkadiusz Nowak",
-                "Piotr Wojcik", "Lukasz Kaminski", "Rafal Lewandowski",
-                "Bartosz Dabrowski", "Tomasz Zajac", "Maciej Szymanski", "Adam Wozniak"];
-      case "Rep. Checa/Eslovaquia":
-        return ["Jakub Novak", "Marek Svoboda", "Tomas Prochazka", "Ondrej Dvorak",
-                "Martin Vlcek", "Lukas Horak", "Jan Benes", "Pavel Kolar",
-                "Petr Stanek", "Michal Blazek", "Radek Cerny", "Filip Kriz"];
-      case "Singapur/Asia":
-        return ["Wei Xiao", "Li Jun", "Zhang Wei", "Chen Ming", "Liu Yang",
-                "Rahul Singh", "Arjun Mehta", "Vikram Bose", "Dev Malhotra",
-                "Kevin Tan", "Marcus Lim", "Ethan Ng"];
-      case "África":
-        return ["Moussa Diallo", "Abou Kone", "Yusuf Ibrahim", "Kwame Asante",
-                "Amara Toure", "Ismail Hassan", "Chidi Okonkwo", "Seun Adeyemi",
-                "Tunde Bakare", "Emeka Okafor", "Aliou Bah", "Samba Ndoye"];
-      case "Latam/EE.UU.":
-        return ["Carlos Mendoza", "Diego Herrera", "Rodrigo Lima", "Pablo Soto",
-                "Miguel Acosta", "Alejandro Cruz", "Juan Vargas", "Sebastian Torres",
-                "Mateo Flores", "Eduardo Rios", "Nico Vergara", "Bruno Figueroa"];
-      default: // España
-        return ["Paco Mena", "Santi Vera", "Kike Torres", "Ruben Alonso",
-                "Adri Calvo", "Nacho Serrano", "Fran Campos", "Javi Moreno",
-                "Toni Reyes", "Sergio Blas", "Pedro Ruiz", "Alberto Vidal"];
-    }
   }
 
   List<String> _nicksByRegion(String region) {
@@ -681,57 +841,67 @@ Manager({
 
     week++;
     weeksSinceLastFight++;
+    _avancesSinGuardarMundo++;
     socialFeed.removeWhere((p) => !p.isPlayer &&
         p.content.contains(currentFighter.name) &&
         (currentAbsWeek - p.createdAtAdvance) > 14);
     
     if (injuredWeeks > 0) injuredWeeks--;
 
-    _tickChronicInjuries();
+    // Sin contrato no se es campeón de nada: el título quedó en la liga.
+    if (currentLeague == null &&
+        currentFighter.rank == 0 &&
+        currentLeagueOffer?.isRenewal != true) {
+      _soltarCoronas();
+      currentFighter.rank = 99;
+    }
 
-    final _natRec = 1.0 + Random().nextDouble() * 1.5;
-    fatigue = (fatigue - _natRec).clamp(0.0, 100.0);
+    _tickChronicCooldowns();
+
+    final natRec = 1.0 + Random().nextDouble() * 1.5;
+    fatigue = (fatigue - natRec).clamp(0.0, 100.0);
+
+    _pesoDelDia();
 
     // 15 avances × 2 días = 30 días = 1 mes
     if (week > 15) {
       week = 1;
       month++;
+      anunciosEsteMes = 0;
       
       // Pagos mensuales: siempre se aplican independientemente del saldo
-      if (currentGym != null) money -= currentGym!.monthlyCost;
-      if (playerGym != null) money -= playerGym!.totalMonthlyCost;
-      if (currentStaff.monthlyCost > 0) money -= currentStaff.monthlyCost;
+      if (currentGym != null) apuntar('Gimnasio', -currentGym!.monthlyCost);
+      if (playerGym != null) apuntar('Gimnasio', -playerGym!.totalMonthlyCost);
+      if (currentStaff.monthlyCost > 0) apuntar('Equipo', -currentStaff.monthlyCost);
       
       // Coste de vida (escalonado y más realista)
       int lifestyleCost = 300;
-      if (money > 100000)      lifestyleCost = 4000;
-      else if (money > 50000)  lifestyleCost = 1500;
+      if (money > 100000) {
+        lifestyleCost = 4000;
+      } else if (money > 50000)  lifestyleCost = 1500;
       else if (money > 10000)  lifestyleCost = 700;
-      money -= lifestyleCost;
+      apuntar('Coste de vida', -lifestyleCost);
       
       // Ingresos de todos los patrocinadores activos (escalan con reputación)
-      money += totalSponsorIncome;
+      apuntar('Patrocinios', totalSponsorIncome);
 
       // ── ACADEMIA MMA — ingresos pasivos ──
       if (academyLevel > 0) {
         final int academyIncome = [0, 800, 2000, 4500][academyLevel];
-        money += academyIncome;
+        apuntar('Academia', academyIncome);
       }
 
-      // ── INVERSIONES — tick semanal ──
+      // ── INVERSIONES — cada mes ──
       _tickInvestments();
 
       // ── DIETA — coste mensual adicional ──
-      if (currentDiet.monthlyCost > 0) money -= currentDiet.monthlyCost;
+      if (currentDiet.monthlyCost > 0) apuntar('Dieta', -currentDiet.monthlyCost);
 
       // ── ESTILO DE VIDA — efectos ──
       _applyLifestyleEffects();
 
       // ── CLEARANCE MÉDICO — countdown ──
       if (medicalClearanceWeeksLeft > 0) medicalClearanceWeeksLeft--;
-
-      // ── PESO CORPORAL — ajuste según dieta ──
-      _adjustBodyWeight();
 
       // ── TICK DE TODOS LOS CONTRATOS DE PATROCINIO ──
       _tickAllSponsorContracts();
@@ -741,11 +911,20 @@ Manager({
       if (money < -5000) money = -5000;
 
       // Envejecimiento y declive
-      if (month == 6 || month == 12) currentFighter.applyAgeDecline();
+      if (month == 6 || month == 12) {
+        currentFighter.applyAgeDecline();
+        _musculoConLosAnos();
+      }
       if (month > 12) {
+        final int anoCerrado = year;
         month = 1;
         year++;
+        cuentasAnoPasado = cuentasDelAno;
+        cuentasDelAno = {};
         currentFighter.age++;
+        _olvidarCortes();
+        _tickMundoAnual(anoCerrado: anoCerrado);
+        _prepararGala(anoCerrado);
       }
     }
 
@@ -772,9 +951,13 @@ Manager({
     // al jugador cuando de verdad hay que decidir.
     if (_eventCooldown > 0) _eventCooldown--;
 
+    // Los últimos días antes de la pelea son del pesaje: salió una charla en un
+    // colegio el mismo día del combate.
+    final bool semanaDePelea = scheduledFight != null && weeksUntilFight() <= 2;
     if (pendingEvent == null &&
         injuredWeeks == 0 &&
         _eventCooldown == 0 &&
+        !semanaDePelea &&
         Random().nextInt(100) < 14) {
       _generateRandomEvent(); // el setter de pendingEvent pone el enfriamiento
     } else if (pendingEvent == null && Random().nextInt(100) < 45) {
@@ -787,13 +970,17 @@ Manager({
 
     // Sponsor offers solo si hay slots libres
     // Sponsor: probabilidad escala con reputación, req. mín por slot
-    if (pendingEvent == null && _eventCooldown == 0 && pendingSponsorOffer == null &&
-        activeSponsors.length < maxSponsorSlots) {
-      int _myRep = currentFighter.reputation + currentAgent.reputationBonus;
-      int _sponsorChance = (_myRep / 15).clamp(2, 12).toInt();
-      if (activeSponsors.length >= 1 && _myRep < 40) _sponsorChance = 0;
-      if (activeSponsors.length >= 2 && _myRep < 80) _sponsorChance = 0;
-      if (_sponsorChance > 0 && Random().nextInt(100) < _sponsorChance) _tryGenerateSponsorOffer();
+    if (pendingEvent == null && _eventCooldown == 0 && pendingSponsorOffer == null) {
+      final int myRep = repComercial;
+      int sponsorChance = (myRep / 15).clamp(2, 12).toInt();
+      if (activeSponsors.isNotEmpty && myRep < 40) sponsorChance = 0;
+      if (activeSponsors.length >= 2 && myRep < 80) sponsorChance = 0;
+      // Con los tres huecos llenos no se buscaba nada, y una estrella se
+      // quedaba atada 36 meses a los contratos de cuando no era nadie.
+      if (activeSponsors.length >= maxSponsorSlots) {
+        sponsorChance = myRep >= 60 ? 6 : 0;
+      }
+      if (sponsorChance > 0 && Random().nextInt(100) < sponsorChance) _tryGenerateSponsorOffer();
     }
     // Simular peleas de título NPC (~2/año por liga)
     _simulateNpcTitleFights();
@@ -812,7 +999,7 @@ Manager({
       // SI NO HAS ACEPTADO EL TORNEO IMMAF (currentLeague es null), EL TIEMPO SE DETIENE
       if (currentLeague == null) return;
 
-      if (scheduledFight == null && currentOffer == null) {
+      if (scheduledFight == null && currentOffer == null && pendingEvent == null) {
         // La primera pelea aparece rápido (1 sem de espera), las siguientes normal
         int restNeeded = amateurFightsCompleted == 0 ? 3 : 14; // avances de 2 días
         if (weeksSinceLastFight > restNeeded) {
@@ -858,7 +1045,8 @@ Manager({
         }
       }
     }
-    else if (currentLeague != null && fightsLeftOnContract > 0 && scheduledFight == null && currentOffer == null) {
+    else if (currentLeague != null && fightsLeftOnContract > 0 && scheduledFight == null &&
+        currentOffer == null && pendingEvent == null) {
       // Las promotoras no programan peleas si estás en números rojos
       // Umbral reducido a 6 semanas (era 8) y probabilidad a 70% (era 55%) → ~4-5 peleas/año
       if (money >= -1000 && weeksSinceLastFight > 21) { // 21 × 2días ≈ 6 sem
@@ -1020,6 +1208,7 @@ Manager({
         (l) => l.acronym == "AFL", orElse: () => availableLeagues.first);
 
     if (!playerWon) {
+      _aplicarSecuelas(record.method);
       // ❌ ELIMINADO del torneo — pasa al circuito profesional igualmente, pero con contrato más corto
       isProfessional = true;
       int offerFights = 1 + Random().nextInt(2);
@@ -1070,12 +1259,6 @@ Manager({
   }
 
 
-  int _fightWeightLimitForClass(String wc) {
-    final match = RegExp(r'(\d+)\s*kg').firstMatch(wc);
-    if (match != null) return int.parse(match.group(1)!);
-    return 120;
-  }
-
   // Elimina al jugador del IMMAF por lesión/retirada — sin sumar pelea completada
   void _eliminateFromImmafByInjury() {
     League? afl = availableLeagues.firstWhere(
@@ -1091,24 +1274,29 @@ Manager({
   // --- INVERSIONES, DIETA, PESO, ACADEMIA, MARCA ---
   // ========================================================================
 
+  /// Cada mes: o se hunde (y recuperas lo que queda), o paga su renta; al
+  /// terminar vuelve el capital.
   void _tickInvestments() {
     final rng2 = Random();
     for (int i = activeInvestments.length - 1; i >= 0; i--) {
       final inv = activeInvestments[i];
-      if (inv.hasLost) continue;
-      int lossChance = inv.risk == InvestmentRisk.alto ? 8
-          : inv.risk == InvestmentRisk.medio ? 3 : 1;
-      if (rng2.nextInt(100) < lossChance) {
-        inv.hasLost = true;
-        final lost = (inv.amountInvested * 0.7).toInt();
-        money -= lost;
-        _addSocialNews('La inversión de ${currentFighter.name} en "${inv.name}" se ha hundido: \$$lost perdidos.');
+      if (inv.hasLost) {
+        activeInvestments.removeAt(i);
         continue;
       }
-      money += inv.weeklyReturn;
-      inv.weeksLeft--;
-      if (inv.weeksLeft <= 0) {
-        _addSocialNews('Inversión "${inv.name}" completada. Capital + beneficios recuperados.');
+      if (rng2.nextInt(100) < inv.riesgoMensual) {
+        final int recuperado = (inv.amountInvested * (1 - inv.perdidaSiSeHunde)).round();
+        apuntar('Inversiones', recuperado);
+        _addSocialNews('La inversión de ${currentFighter.name} en "${inv.name}" se ha hundido: '
+            'recupera \$$recuperado de los \$${inv.amountInvested} que puso.');
+        activeInvestments.removeAt(i);
+        continue;
+      }
+      apuntar('Inversiones', inv.monthlyReturn);
+      inv.monthsLeft--;
+      if (inv.monthsLeft <= 0) {
+        apuntar('Inversiones', inv.amountInvested);
+        _addSocialNews('Inversión "${inv.name}" completada: vuelven los \$${inv.amountInvested} invertidos.');
         activeInvestments.removeAt(i);
       }
     }
@@ -1134,53 +1322,320 @@ Manager({
     }
   }
 
-  void _adjustBodyWeight() {
+  // ── PESO ──
+  // El cuerpo del jugador (ver peso.dart). Cada dos días el músculo crece o se
+  // pierde y la grasa va hacia su punto, o baja con la dieta del campamento
+  // hacia el peso con el que se quiere llegar a la semana de pelea. Antes era
+  // un número que la dieta movía dos kilos al mes.
+
+  /// El peso de hoy, en kilos. Una carrera nueva, o una partida de antes,
+  /// recibe aquí su cuerpo.
+  double get pesoNatural {
     final f = currentFighter;
-    if (f.currentWeightKg == 0) {
-      f.currentWeightKg = f.walkAroundWeightKg.toDouble();
-    }
-    switch (currentDiet) {
-      case DietPlan.bulk:
-        f.currentWeightKg += 0.25;
-        break;
-      case DietPlan.cutting:
-        f.currentWeightKg = (f.currentWeightKg - 0.25).clamp(
-            _fightWeightLimitForClass(f.weightClass).toDouble(), 999.0);
-        break;
-      case DietPlan.keto:
-        f.currentWeightKg = (f.currentWeightKg - 0.15).clamp(
-            _fightWeightLimitForClass(f.weightClass).toDouble(), 999.0);
-        break;
-      case DietPlan.normal:
-        break;
-    }
+    if (f.currentWeightKg <= 0 || f.masaMagraKg <= 0) _hacerCuerpo();
+    return f.currentWeightKg;
   }
 
-  String conductWeighIn() {
-    final f = currentFighter;
-    final int limit = _fightWeightLimitForClass(f.weightClass);
-    final double weight = f.currentWeightKg > 0 ? f.currentWeightKg : f.walkAroundWeightKg.toDouble();
-    final double overBy = weight - limit;
-    if (overBy <= 0) {
-      weighInPassed = true;
-      weighInFailed = false;
-      if (weight < limit - 3) {
-        // Decía "temporalmente reducidos" y los restaba PARA SIEMPRE. Ahora
-        // va por el mismo carril temporal que el resto del corte.
-        _aplicarModCorte('chin', -2);
-        _aplicarModCorte('cardio', -2);
-        return 'Pesaje: ${weight.toStringAsFixed(1)} kg ✓ (límite: $limit kg). Te has pasado de corte — barbilla y cardio mermados para este combate.';
-      }
-      return 'Pesaje: ${weight.toStringAsFixed(1)} kg ✓ (límite: $limit kg). Perfecto.';
-    } else {
-      weighInFailed = true;
-      weighInPassed = false;
-      final penalty = (currentContractPurse * 0.20).toInt();
-      money -= penalty;
-      _addSocialNews('FALLO EN EL PESAJE: ${overBy.toStringAsFixed(1)} kg por encima. Multa de \$$penalty (20% del bolso).');
-      return 'FALLASTE EL PESAJE: ${weight.toStringAsFixed(1)} kg (límite: $limit kg). Multa de \$$penalty. La pelea puede cancelarse.';
-    }
+  /// El músculo (masa magra), en kilos.
+  double get masaMagra {
+    pesoNatural;
+    return currentFighter.masaMagraKg;
   }
+
+  /// La grasa, de 0 a 1.
+  double get grasa => grasaDe(pesoNatural, masaMagra);
+
+  void _hacerCuerpo() {
+    final f = currentFighter;
+    final double tipica = masaMagraTipica(f.weightClass);
+    if (f.currentWeightKg > 0) {
+      // Una partida de antes: el músculo sale de lo que pesaba.
+      f.masaMagraKg = (f.currentWeightKg * (1 - kGrasaDeCalle)).clamp(tipica * 0.92, tipica * 1.06);
+      f.currentWeightKg = f.currentWeightKg
+          .clamp(pesoConGrasa(f.masaMagraKg, kGrasaMinima), pesoConGrasa(f.masaMagraKg, 0.24));
+    } else {
+      f.masaMagraKg = tipica * (0.96 + Random().nextDouble() * 0.08);
+      f.currentWeightKg = pesoConGrasa(f.masaMagraKg, kGrasaDeCalle);
+    }
+    if (f.techoMagraKg < f.masaMagraKg) f.techoMagraKg = f.masaMagraKg * 1.12;
+  }
+
+  /// Lo que se cumple la dieta del campamento: la disciplina y el nutricionista.
+  double get adherenciaALaDieta =>
+      (0.65 + currentFighter.discipline * 0.0035 + _ayudaConElPeso * 0.25).clamp(0.6, 1.0);
+
+  /// Lo que ayudan con el peso el nutricionista y las instalaciones, de 0 a 0,75.
+  double get _ayudaConElPeso =>
+      (currentStaff.weightCutBonus + (playerGym?.effectiveWeightCutBonus ?? 0.0)).clamp(0.0, 0.75);
+
+  /// La categoría en la que se pesa la próxima pelea: la tuya, o la de al lado
+  /// si es una pelea de una noche en otro peso.
+  String get pesoDeLaPelea => scheduledFight?.peso ?? currentFighter.weightClass;
+  bool get peleaEnOtroPeso => pesoDeLaPelea != currentFighter.weightClass;
+
+  /// El límite del pesaje de la próxima pelea: el de la categoría, o más si es
+  /// a peso pactado.
+  double get limiteDeLaPelea => limiteKg(pesoDeLaPelea) + (scheduledFight?.kilosPactados ?? 0);
+
+  /// Con cuánto quiere el plan llegar a la semana de pelea en [peso] (o en la
+  /// próxima pelea): unos kilos por encima del límite, que se sacan en agua los
+  /// últimos días.
+  double objetivoDeSemana([String? peso]) {
+    final String p = peso ?? pesoDeLaPelea;
+    final double lim = peso == null ? limiteDeLaPelea : limiteKg(p);
+    return esPesoPesado(p) ? lim : lim * factorDeLlegada(ritmoDeCorte);
+  }
+
+  /// Kilos por encima del plan con los que llegarías a la semana de pelea.
+  double get kilosDeMas => scheduledFight == null ? 0 : llegadaPrevista() - objetivoDeSemana();
+
+  /// Una semana de dieta de choque: dos kilos menos, y medio de ellos es
+  /// músculo. Devuelve lo que pesas ahora.
+  String dietaDeChoque() {
+    pesoNatural;
+    final f = currentFighter;
+    f.masaMagraKg -= 0.5;
+    f.currentWeightKg = max(f.currentWeightKg - 2.0, pesoConGrasa(f.masaMagraKg, kGrasaMinima));
+    _apuntarPeso(f.currentWeightKg);
+    return kg(f.currentWeightKg);
+  }
+
+  /// La pelea firmada pasa a peso pactado: [kilos] por encima del límite.
+  void pactarPeso(double kilos) => scheduledFight?.kilosPactados = kilos;
+
+  /// La pelea firmada es por el título: en el pesaje no hay margen.
+  bool get pesajeDeTitulo {
+    final Fighter? r = scheduledFight?.opponent;
+    return r != null && isProfessional && scheduledFight?.isKotsFight != true && esPeleaPorTitulo(r);
+  }
+
+  /// El margen del pesaje de la próxima pelea: medio kilo, o nada si es por el
+  /// título.
+  double get toleranciaDeLaPelea => pesajeDeTitulo ? 0 : kToleranciaKg;
+
+  /// El agua que tendrías que sacar llegando con [llegada] kilos al pesaje de
+  /// la próxima pelea (o de una en [peso], sin título), en % del peso.
+  double aguaParaLlegada(double llegada, [String? peso]) => porcentajeDeCorte(
+      llegada, (peso == null ? limiteDeLaPelea + toleranciaDeLaPelea : limiteKg(peso) + kToleranciaKg) - 0.1);
+
+  /// El agua que te toca sacar hoy para la próxima pelea, en % de tu peso.
+  double get corteNecesario => aguaParaLlegada(pesoNatural);
+
+  /// El agua que tendrías que sacar en la pelea de [oferta] llegando con
+  /// [llegada] kilos. Si es por el título, sin margen.
+  double aguaParaOferta(FightOffer oferta, double llegada) {
+    final League? liga = _ligaDelJugador;
+    final bool titulo = oferta.peso == null &&
+        isProfessional &&
+        liga != null &&
+        ligaTieneTitulo(liga) &&
+        (currentFighter.rank == 0 || oferta.opponent.rank == 0);
+    return porcentajeDeCorte(
+        llegada, limiteKg(oferta.peso ?? currentFighter.weightClass) + (titulo ? 0 : kToleranciaKg) - 0.1);
+  }
+
+  /// Avances (de dos días) hasta una fecha del calendario.
+  int avancesHasta(int semana, int mes, int ano) =>
+      (semana + mes * 15 + ano * 180) - (week + month * 15 + year * 180);
+
+  /// Con cuánto llegarías a la semana de pelea si faltan [avances] y te pesas
+  /// en [peso], siguiendo el plan de dieta. Sin azar: es lo que se enseña antes.
+  double llegadaPrevista({int? avances, String? peso}) {
+    final int n = avances ?? (scheduledFight == null ? 0 : weeksUntilFight());
+    final double objetivo = objetivoDeSemana(peso);
+    double w = pesoNatural, m = masaMagra;
+    for (int i = n - 1; i >= 1; i--) {
+      final d = diaDeDieta(
+          peso: w, magra: m, objetivo: objetivo, avancesQuedan: i,
+          ritmo: ritmoDeCorte, adherencia: adherenciaALaDieta);
+      w = d.peso;
+      m = d.magra;
+    }
+    return w;
+  }
+
+  /// Dos días del cuerpo. Corre en cada avance.
+  void _pesoDelDia() {
+    final f = currentFighter;
+    final double antesMagra = masaMagra;
+    double w = pesoNatural;
+    double m = antesMagra;
+    final int quedan = scheduledFight == null ? 0 : weeksUntilFight();
+    final double objetivo = objetivoDeSemana();
+    final bool aDieta = quedan > 0 && w > objetivo + 0.05;
+    final bool entreno = _sesionDeFuerza;
+    _sesionDeFuerza = false;
+    _ritmoDeDieta = 0;
+
+    // El músculo: crece entrenando y comiendo, se pierde parado.
+    if (injuredWeeks > 0) {
+      m -= 0.008;
+    } else if (entreno) {
+      m = min(f.techoMagraKg, m + musculoPorSesion(currentDiet, f.age, aDieta: aDieta));
+    }
+
+    if (aDieta) {
+      final d = diaDeDieta(
+          peso: w + (m - antesMagra), magra: m, objetivo: objetivo, avancesQuedan: quedan,
+          ritmo: ritmoDeCorte, adherencia: adherenciaALaDieta);
+      w = d.peso;
+      m = d.magra;
+      _ritmoDeDieta = d.ritmo;
+      // A dieta deprisa se acaba el día más cansado.
+      if (d.ritmo > 0.8) fatigue = (fatigue + (d.ritmo - 0.8) * 2.0).clamp(0.0, 100.0);
+    } else {
+      w += m - antesMagra;
+      // Sin dieta, la grasa va hacia su punto: deprisa hacia arriba (después de
+      // una pelea se come de todo), despacio hacia abajo.
+      double fondo = pesoConGrasa(m, grasaDeFondo(
+          dieta: currentDiet, vida: lifestyle, disciplina: f.discipline,
+          edad: f.age, lesionado: injuredWeeks > 0));
+      // En el campamento no se engorda por encima de donde hay que llegar.
+      if (quedan > 0) fondo = min(fondo, max(w, objetivo));
+      w += ((fondo - w) * 0.08).clamp(-w * 0.0025, 0.20);
+    }
+    f.masaMagraKg = m;
+    f.currentWeightKg = w.clamp(pesoConGrasa(m, kGrasaMinima), pesoConGrasa(m, 0.30));
+    _apuntarPeso(f.currentWeightKg);
+  }
+
+  void _apuntarPeso(double kilos) {
+    pesoReciente.add(double.parse(kilos.toStringAsFixed(1)));
+    if (pesoReciente.length > 60) pesoReciente.removeRange(0, pesoReciente.length - 60);
+  }
+
+  /// Pasados los 33 se pierde algo de músculo cada medio año.
+  void _musculoConLosAnos() {
+    final f = currentFighter;
+    if (f.age < 33) return;
+    pesoNatural;
+    f.masaMagraKg -= 0.15;
+    f.currentWeightKg -= 0.15;
+  }
+
+  /// Cada año se olvidan un peso fallado y un corte extremo.
+  void _olvidarCortes() {
+    if (fallosDePeso > 0) fallosDePeso--;
+    if (currentFighter.cortesExtremos > 0) currentFighter.cortesExtremos--;
+  }
+
+  /// Entrenar a dieta cuesta: deprisa, o con poca grasa ya en pleno
+  /// campamento, la sesión rinde menos.
+  double get _factorDeDieta {
+    double x = 1.0;
+    if (_ritmoDeDieta > 0.7) x -= (_ritmoDeDieta - 0.7) * 0.25;
+    if (scheduledFight != null && grasa < 0.09) x -= (0.09 - grasa) * 5;
+    return x.clamp(0.7, 1.0);
+  }
+
+  /// Cómo le va tu cuerpo a la categoría [peso]: con cuánto llegarías a la
+  /// semana de pelea con un plan normal, el agua que tendrías que sacar, con
+  /// cuánto subirías a la jaula y si para llegar tendrías que perder músculo.
+  ({double llegada, double pct, Corte grado, double jaula, bool pierdeMusculo}) cuerpoEn(String peso) {
+    final double lim = limiteKg(peso);
+    final double minimo = pesoMinimoDeSemana(masaMagra);
+    final double plan = esPesoPesado(peso) ? lim : lim * factorDeLlegada(RitmoDeCorte.normal);
+    final double llegada = min(pesoNatural, max(plan, minimo));
+    final double pct = porcentajeDeCorte(llegada, lim + kToleranciaKg - 0.1);
+    final double jaula = pct < 2
+        ? llegada
+        : lim + (llegada - lim) * recuperacionDelAgua(pct, sauna: false, edad: currentFighter.age);
+    return (
+      llegada: llegada,
+      pct: pct,
+      grado: gravedadDelCorte(pct),
+      jaula: jaula,
+      pierdeMusculo: pesoNatural > plan && minimo > plan + 0.3,
+    );
+  }
+
+  /// Lo que hay que saber de tu cuerpo en la categoría [peso], en frases.
+  List<String> textoDeCategoria(String peso) {
+    final c = cuerpoEn(peso);
+    final double lim = limiteKg(peso);
+    final bool pesado = esPesoPesado(peso);
+    final double rMin = pesado ? 103 : lim * 1.055;
+    final double rMax = pesado ? 117 : lim * 1.127;
+    final List<String> out = [];
+    if (c.grado == Corte.ninguno) {
+      out.add(pesado ? 'En el pesado no se corta: das el peso con lo que pesas.' : 'Das el peso sin cortar.');
+    } else if (c.pierdeMusculo) {
+      out.add('Con ${kg(masaMagra)} de músculo no bajas de ${kg(c.llegada)} sin comértelo: tendrías que '
+          'sacar un ${pct1(c.pct)} de agua en cada pesaje (${nombreDelCorte(c.grado)}). Para hacerlo bien, '
+          'campamentos duros y perder fuerza por el camino.');
+    } else {
+      out.add('Llegando bien a la semana de pelea (con ${kg(c.llegada)}) sacarías un ${pct1(c.pct)} de agua: '
+          '${nombreDelCorte(c.grado)}.');
+    }
+    out.add('En la jaula subirías con unos ${kg(c.jaula)}; los de esta categoría suben con '
+        '${rMin.toStringAsFixed(0)} a ${rMax.toStringAsFixed(0)} kg.');
+    if (c.jaula < rMin - 1) {
+      out.add('Serías de los pequeños: pegarías menos y encajarías peor. Con volumen y pesas se gana '
+          'músculo, unos 0,4 kg al mes.');
+    } else if (c.jaula > rMax + 1) {
+      out.add('Serías de los más grandes de la jaula.');
+    }
+    return out;
+  }
+
+  /// Cambia de categoría para siempre, a la de al lado ([paso] 1 arriba, -1
+  /// abajo). Si eras campeón, el cinturón queda vacante y lo hereda el #1. En
+  /// la nueva entras sin ranking, o en el #10 si estabas en el top 5. El cuerpo
+  /// no cambia de golpe: se hace con la dieta, las pesas y los campamentos, y
+  /// hasta entonces se nota en el pesaje y en la jaula.
+  String cambiarDeCategoria(int paso) {
+    final f = currentFighter;
+    final String antes = f.weightClass;
+    final String? nueva = categoriaVecina(antes, paso);
+    if (nueva == null) return 'No hay categoría ${paso > 0 ? 'por encima' : 'por debajo'} de la tuya.';
+    if (scheduledFight != null) return 'Tienes una pelea firmada: primero hay que pelearla.';
+
+    final League? liga = _ligaDelJugador;
+    if (liga != null && f.rank == 0 && ligaTieneTitulo(liga)) {
+      final List<Fighter> roster = _getFightersForLeague(liga)
+        ..removeWhere((x) => x.name == f.name);
+      final List<Fighter> ranked = roster.where((x) => x.rank >= 1 && x.rank <= 15).toList()
+        ..sort((a, b) => a.rank.compareTo(b.rank));
+      if (ranked.isNotEmpty) {
+        final Fighter heredero = ranked.first;
+        heredero.rank = 0;
+        for (int i = 1; i < ranked.length; i++) {
+          ranked[i].rank = i;
+        }
+        _nuevoCampeon('${liga.acronym}_$antes', LeagueChampion(
+          liga.acronym, antes, heredero.name, monthWon: month, yearWon: year,
+        ));
+        _addSocialNews('${f.name} deja vacante el cinturón de ${liga.name} para cambiar de categoría. '
+            '${heredero.name}, el aspirante, es el nuevo campeón.');
+      }
+    }
+    final bool entraArriba = f.rank <= 5;
+    f.weightClass = nueva;
+    f.rank = entraArriba ? 10 : 99;
+    currentOffer = null;
+    _mundoForzado = true;
+    _addSocialNews('${f.name} ${paso > 0 ? 'sube' : 'baja'} de categoría. '
+        '${entraArriba ? 'Llega con nombre: entra en el #10.' : 'Empieza sin ranking.'}');
+    return 'Ahora peleas en ${_nombreCategoria(nueva)} (límite ${kg(limiteKg(nueva))}). '
+        '${textoDeCategoria(nueva).first}';
+  }
+
+  static String _nombreCategoria(String w) => switch (weightClassesEs[w]) {
+        final String es => es,
+        _ => w,
+      };
+
+  /// Nombres en español de las categorías, para los textos del Manager.
+  static const Map<String, String> weightClassesEs = {
+    'Flyweight (125 lbs)': 'peso mosca',
+    'Bantamweight (135 lbs)': 'peso gallo',
+    'Featherweight (145 lbs)': 'peso pluma',
+    'Lightweight (155 lbs)': 'peso ligero',
+    'Welterweight (170 lbs)': 'peso wélter',
+    'Middleweight (185 lbs)': 'peso medio',
+    'Light Heavyweight (205 lbs)': 'peso semipesado',
+    'Heavyweight (265 lbs)': 'peso pesado',
+  };
 
   void generatePressConference(Fighter opponent) {
     final rng2 = Random();
@@ -1286,7 +1741,7 @@ Manager({
     if (academyLevel >= 3) return 'Tu academia ya está al máximo nivel.';
     final int cost = [0, 25000, 60000, 120000][academyLevel + 1];
     if (money < cost) return 'No tienes suficiente dinero. Necesitas \$$cost.';
-    money -= cost;
+    apuntar('Negocios', -cost);
     academyLevel++;
     final int income = [800, 2000, 4500][academyLevel - 1];
     _addSocialNews('Academia MMA abierta (Nivel $academyLevel). Ingresos pasivos: +\$$income/mes.');
@@ -1296,7 +1751,7 @@ Manager({
   String buildPersonalBrand() {
     if (hasPersonalBrand) return 'Ya tienes tu marca personal registrada.';
     if (money < 15000) return 'Necesitas \$15,000 para crear tu marca personal.';
-    money -= 15000;
+    apuntar('Negocios', -15000);
     hasPersonalBrand = true;
     currentFighter.charisma = (currentFighter.charisma + 5).clamp(0, 100);
     currentFighter.gainFollowers(25000);
@@ -1310,15 +1765,16 @@ Manager({
     final int cost = data['cost'] as int;
     if (money < cost) return 'Necesitas \$$cost para esta inversión.';
     if (activeInvestments.length >= 3) return 'Ya tienes 3 inversiones activas. Espera a que terminen.';
-    money -= cost;
+    apuntar('Inversiones', -cost);
     activeInvestments.add(Investment(
       data['name'] as String,
       cost,
-      data['weeklyReturn'] as int,
-      data['weeks'] as int,
+      data['monthlyReturn'] as int,
+      data['months'] as int,
       data['risk'] as InvestmentRisk,
     ));
-    _addSocialNews('Inversión iniciada: ${data['name']}. Retorno esperado: +\$${data['weeklyReturn']}/sem por ${data['weeks']} semanas.');
+    _addSocialNews('Inversión iniciada: ${data['name']}. +\$${data['monthlyReturn']} al mes durante '
+        '${data['months']} meses, y el capital vuelve al final.');
     return 'Inversión realizada: ${data['name']}. \$$cost invertidos.';
   }
 
@@ -1478,25 +1934,186 @@ Manager({
     Sponsor("Toyota Global Athletes", "El mayor fabricante del mundo te quiere en su equipo olimpico.", 11500, 98),
   ];
 
+  /// La reputación que ven las marcas.
+  int get repComercial =>
+      currentFighter.reputation + currentAgent.reputationBonus + bonusReputation;
+
+  /// Cuánto multiplica una marca su tarifa por ser TÚ.
+  ///
+  /// El catálogo dice lo que paga cada marca a un peleador corriente de ese
+  /// nivel. Lo que cobra un campeón de la UFA con millones de seguidores no es
+  /// lo mismo: paga la audiencia, no el logotipo. Se calcula al firmar y queda
+  /// fijado en el contrato, igual que en la realidad.
+  double get multiplicadorComercial {
+    final f = currentFighter;
+    final int prestigio = currentLeague?.prestige ?? 0;
+    final bool campeon = f.rank == 0;
+    final bool top5 = f.rank >= 1 && f.rank <= 5;
+    final bool clasificado = f.rank >= 1 && f.rank <= 15;
+
+    double m = exposicion;
+    if (prestigio >= 95) {
+      m = campeon ? 3.0 : (top5 ? 2.2 : (clasificado ? 1.6 : 1.2));
+    } else if (prestigio >= 72) {
+      m = campeon ? 2.0 : (top5 ? 1.5 : (clasificado ? 1.25 : 1.0));
+    } else if (prestigio >= 40) {
+      m = campeon ? 1.4 : (clasificado ? 1.1 : 1.0);
+    }
+
+    final int seguidores = f.socialMediaFollowers;
+    if (seguidores >= 5000000) {
+      m *= 1.6;
+    } else if (seguidores >= 1000000) {
+      m *= 1.35;
+    } else if (seguidores >= 250000) {
+      m *= 1.15;
+    }
+    // Campeón y famoso se multiplicaban hasta 4,8: tres marcas de élite eran
+    // más de tres millones al año.
+    return min(m, 2.5);
+  }
+
+  /// Lo que vale tu nombre fuera de la jaula según dónde peleas. En una liga
+  /// regional te conoce el barrio: una marca paga una parte de su tarifa y los
+  /// eventos de fama no llaman. 1 desde las ligas de primera fila.
+  ///
+  /// Aviso del jugador: "patrocinios de 5.000 al mes son mucho". Medido: en
+  /// el segundo año en la AFL los patrocinios daban entre 33.000 y 106.000
+  /// dólares y las bolsas 3.200.
+  double get exposicion {
+    final int p = currentLeague?.prestige ?? 0;
+    if (p >= 40) return 1.0;
+    if (p >= 20) return 0.5;
+    if (p >= 10) return 0.3;
+    return 0.2;
+  }
+
+  /// Hasta qué marcas llegan a llamarte según dónde peleas: las de primera
+  /// fila no patrocinan a nadie de una liga regional, tenga la reputación que
+  /// tenga.
+  int get _techoDeMarcas {
+    final int p = currentLeague?.prestige ?? 0;
+    if (p >= 82) return 999;
+    if (p >= 50) return 66;
+    if (p >= 20) return 35;
+    return 15;
+  }
+
+  /// Lo más que paga una promotora por pelea, antes del extra de campeón: diez
+  /// veces su base en la élite, cinco en las de primera fila y tres en las
+  /// regionales.
+  static int techoDeBolsa(League l) =>
+      l.basePurse * (l.prestige >= 82 ? 10 : (l.prestige >= 40 ? 5 : 3));
+
+  /// La bolsa con la que se calculan los pagos de una pelea fuera de contrato:
+  /// la del contrato, o la de la liga si no hay.
+  int get bolsaDeReferencia =>
+      currentContractPurse > 0 ? currentContractPurse : (currentLeague?.basePurse ?? 500);
+
+  // ── ANUNCIOS CON PREMIO ──
+  /// El anuncio que da dinero sale de vez en cuando con el saldo bajo, como
+  /// mucho una vez al mes, y paga media bolsa de tu liga. Antes había un botón
+  /// fijo con 5.000-20.000 sin límite, más que varias bolsas de la AFL juntas.
+  /// El jugador: "nos conviene que vean anuncios, aunque no muy pesados", "dos
+  /// anuncios al mes es demasiado" y "como salen está bien, de vez en cuando".
+  static const int kAnunciosPorMes = 1;
+  int anunciosEsteMes = 0;
+  int get premioAnuncio =>
+      (((currentLeague?.basePurse ?? 800) * 0.5) / 50).round().clamp(4, 300) * 50;
+  bool get quedanAnuncios => anunciosEsteMes < kAnunciosPorMes;
+  void cobrarAnuncio() {
+    apuntar('Anuncios', premioAnuncio);
+    anunciosEsteMes++;
+  }
+
+  /// El rescate por deuda deja la cuenta en positivo, con lo justo para
+  /// seguir. Antes daba 10.000-50.000 según la reputación: endeudarse salía a
+  /// cuenta.
+  int get rescateDeDeuda => -money + max(premioAnuncio, 1000);
+
+  /// Recalcula los contratos activos con lo que paga hoy cada marca a este
+  /// peleador. Solo hacia abajo: es para las partidas que firmaron con la
+  /// economía de antes, no para recortar lo que se ganó con la de ahora.
+  void reajustarPatrocinios() {
+    // Una marca que hoy no llamaría a alguien de tu liga paga como mucho lo que
+    // la mejor de las que sí lo harían.
+    final int techo = _techoDeMarcas;
+    final List<int> alcanzables = [
+      for (final s in _allPossibleSponsors)
+        if (s.minReputation <= techo) valorDeMarca(s),
+    ];
+    final int tope = alcanzables.isEmpty ? 0 : alcanzables.reduce(max);
+    for (final c in activeSponsors) {
+      final Sponsor? marca = _allPossibleSponsors.where((s) => s.name == c.sponsor.name).firstOrNull;
+      if (marca == null) continue;
+      int hoy = valorDeMarca(marca);
+      if (marca.minReputation > techo) hoy = min(hoy, tope);
+      if (hoy < c.sponsor.monthlyIncome) c.sponsor.monthlyIncome = hoy;
+    }
+  }
+
+  /// Lo que paga [s] al mes a este peleador, redondeado a decenas.
+  int valorDeMarca(Sponsor s) =>
+      (s.monthlyIncome * multiplicadorComercial / 10).round() * 10;
+
+  /// Desde qué nivel de marca te llaman. Las de barrio dejan de hacerlo cuando
+  /// ya eres alguien: es lo que evita que a una estrella le ofrezcan la
+  /// panadería de la esquina.
+  int get _sueloDeMarcas {
+    final int rep = repComercial;
+    if (rep >= 90) return 48;
+    if (rep >= 60) return 19;
+    if (rep >= 30) return 7;
+    return 0;
+  }
+
   void _tryGenerateSponsorOffer() {
-    int myRep = currentFighter.reputation + currentAgent.reputationBonus;
+    final int myRep = repComercial;
     Random rng = Random();
 
     // Filtra los que puedes optar y que no te hayan ofrecido ya
     // Sponsors ya activos
     final Set<String> activeNames = activeSponsors.map((c) => c.sponsor.name).toSet();
-    
-    List<Sponsor> eligible = _allPossibleSponsors.where((s) =>
+
+    final int techo = _techoDeMarcas;
+    final List<Sponsor> aTuAlcance = _allPossibleSponsors.where((s) =>
       myRep >= s.minReputation &&
-      !_offeredSponsorNames.contains(s.name) &&
+      s.minReputation <= techo &&
       !activeNames.contains(s.name) // No ofrecer uno ya activo
     ).toList();
+    if (aTuAlcance.isEmpty) return;
 
-    if (eligible.isEmpty) return;
+    final int suelo = _sueloDeMarcas;
+    List<Sponsor> eligible = aTuAlcance
+        .where((s) => s.minReputation >= suelo && !_offeredSponsorNames.contains(s.name))
+        .toList();
+    if (eligible.isEmpty) {
+      // Ya te han llamado todas las de tu nivel: pueden volver a hacerlo.
+      _offeredSponsorNames.clear();
+      eligible = aTuAlcance.where((s) => s.minReputation >= suelo).toList();
+    }
+    if (eligible.isEmpty) eligible = aTuAlcance;
 
-    eligible.sort((a, b) => a.minReputation.compareTo(b.minReputation));
-    int pickIndex = rng.nextInt(eligible.length > 3 ? 3 : eligible.length);
-    Sponsor chosen = eligible[pickIndex];
+    // Las mejores primero. Esto ordenaba de MENOR a MAYOR y elegía entre las
+    // tres primeras, así que por muy estrella que fueras siempre te llamaban
+    // las más baratas a las que llegabas: de ahí los patrocinios de 200 al mes.
+    eligible.sort((a, b) => b.monthlyIncome.compareTo(a.monthlyIncome));
+    int pickIndex = rng.nextInt(eligible.length > 5 ? 5 : eligible.length);
+    final Sponsor marca = eligible[pickIndex];
+    final int oferta = valorDeMarca(marca);
+
+    // Sin hueco libre solo merece la pena si mejora claramente al peor contrato
+    ActiveSponsorContract? aSustituir;
+    if (activeSponsors.length >= maxSponsorSlots) {
+      final ordenados = List<ActiveSponsorContract>.from(activeSponsors)
+        ..sort((a, b) => a.sponsor.monthlyIncome.compareTo(b.sponsor.monthlyIncome));
+      if (oferta < ordenados.first.sponsor.monthlyIncome * 1.5) return;
+      aSustituir = ordenados.first;
+    }
+
+    // Copia con el precio pactado: el catálogo no se toca y el contrato ya
+    // guarda lo que de verdad te pagan.
+    final Sponsor chosen = Sponsor(marca.name, marca.description, oferta, marca.minReputation);
 
     List<String> pitches = [
       "Su agente de marketing te llama directamente. '${chosen.name} quiere tu cara en su campaña. +\$${chosen.monthlyIncome}/mes.'",
@@ -1509,12 +2126,23 @@ Manager({
 
     // Llega como evento igual que los demás — aparece en el tab de Inicio
     final Sponsor capturedSponsor = chosen;
+    final ActiveSponsorContract? capturedSustituto = aSustituir;
+    final String avisoCambio = capturedSustituto == null
+        ? ''
+        : '\n\nNo te quedan huecos: firmar rescinde tu contrato con '
+          '${capturedSustituto.sponsor.name} '
+          '(\$${capturedSustituto.sponsor.monthlyIncome}/mes).';
     pendingEvent = RandomEvent(
       'OFERTA DE PATROCINIO',
-      '${capturedSponsor.name}\n\n$pitch\n\n${capturedSponsor.description}',
+      '${capturedSponsor.name}\n\n$pitch\n\n${capturedSponsor.description}$avisoCambio',
       'FIRMAR (+\$${capturedSponsor.monthlyIncome}/mes)',
       'DECLINAR',
       (m) {
+        if (capturedSustituto != null) {
+          m.activeSponsors.remove(capturedSustituto);
+          m.pendingRenewalOffers.removeWhere(
+              (o) => o.sponsor.name == capturedSustituto.sponsor.name);
+        }
         if (m.activeSponsors.length >= maxSponsorSlots) {
           // Antes esto cerraba el evento sin decir nada y el jugador se
           // quedaba sin saber por que no habia pasado nada.
@@ -1527,7 +2155,7 @@ Manager({
         m.currentSponsor = capturedSponsor;
         m.pendingSponsorOffer = null;
         m._addSocialNews('${m.currentFighter.name} cierra acuerdo con ${capturedSponsor.name}.');
-        return 'Contrato firmado: +\$${capturedSponsor.monthlyIncome}/mes durante \$months meses';
+        return 'Contrato firmado: +\$${capturedSponsor.monthlyIncome}/mes durante $months meses';
       },
       (m) {
         m.pendingSponsorOffer = null;
@@ -1542,6 +2170,128 @@ Manager({
   // ========================================================================
   void _generateRandomEvent() {
     pendingEvent = buildRandomEvent(this, _rng);
+  }
+
+  /// Los últimos eventos que han salido, para no repetirlos seguidos.
+  final List<String> eventosRecientes = [];
+
+  /// El año de la última carta de Hacienda: una revisión al año, no dos.
+  int anoDeHacienda = 0;
+
+  void recordarEvento(String id) {
+    eventosRecientes.add(id);
+    if (eventosRecientes.length > 10) eventosRecientes.removeAt(0);
+  }
+
+  // ── LO QUE HACEN LOS EVENTOS ──
+  // Un evento que dice "te cambian el rival" tiene que cambiarlo. Los de antes
+  // prometían un sustituto, cancelar la pelea, pelear fuera o un título
+  // interino, y solo tocaban la moral y la fatiga.
+
+  /// La fecha que cae dentro de [avances] (de dos días).
+  (int, int, int) _fechaDentroDe(int avances) {
+    int w = week, mo = month, y = year;
+    for (int i = 0; i < avances; i++) {
+      w++;
+      if (w > 15) {
+        w = 1;
+        mo++;
+        if (mo > 12) {
+          mo = 1;
+          y++;
+        }
+      }
+    }
+    return (w, mo, y);
+  }
+
+  /// Alguien de tu liga y categoría para sustituir al rival de la pelea
+  /// firmada, elegido como se elige un rival cualquiera. null si la pelea no
+  /// admite sustituto: amateur, del K.O.T.S., en otro peso o contra el campeón.
+  Fighter? sustitutoDelRival(Random rng) {
+    final sf = scheduledFight;
+    final League? liga = currentLeague;
+    if (sf == null || liga == null || !isProfessional || sf.isKotsFight || peleaEnOtroPeso) return null;
+    if (sf.opponent.rank == 0) return null;
+    final roster = _getFightersForLeague(liga)..removeWhere((f) => f.name == sf.opponent.name);
+    if (roster.isEmpty) return null;
+    return _selectContextualOpponent(currentFighter, roster, rng);
+  }
+
+  /// El rival de la pelea firmada se cae y entra [nuevo]. La fecha no cambia.
+  void cambiarRival(Fighter nuevo) {
+    final sf = scheduledFight;
+    if (sf == null) return;
+    _addSocialNews('${sf.opponent.name} se lesiona y se cae de la pelea. '
+        '${nuevo.name} ocupa su sitio contra ${currentFighter.name}.');
+    sf.opponent = nuevo;
+  }
+
+  /// La pelea firmada se retrasa [avances] (de dos días).
+  void aplazarPelea(int avances) {
+    final sf = scheduledFight;
+    if (sf == null) return;
+    final f = _fechaDentroDe(weeksUntilFight() + avances);
+    sf
+      ..targetWeek = f.$1
+      ..targetMonth = f.$2
+      ..targetYear = f.$3;
+    _addSocialNews('Se retrasa la pelea de ${currentFighter.name} contra '
+        '${sf.opponent.name}: ${avances * 2} días más.');
+  }
+
+  /// Una pelea de última hora: a tu promotora se le cae alguien de un cartel
+  /// cercano y te ofrece el sitio con un 20% más de bolsa. null si ahora no
+  /// puedes pelear: sin contrato, con otra pelea, lesionado o recién peleado.
+  FightOffer? ofertaDeUltimaHora(Random rng) {
+    final League? liga = currentLeague;
+    if (liga == null || !isProfessional || fightsLeftOnContract <= 0) return null;
+    if (scheduledFight != null || currentOffer != null || currentLeagueOffer != null) return null;
+    if (injuredWeeks > 0 || weeksSinceLastFight < 12 || money < -1000) return null;
+    if (currentAbsWeek < _fightOfferCooldown || liga.acronym == 'DWC' || liga.acronym == 'IMAF') return null;
+    final roster = _getFightersForLeague(liga);
+    final Fighter rival = roster.isEmpty
+        ? _generateLeagueLevelFighter(currentFighter, liga, rng)
+        : _selectContextualOpponent(currentFighter, roster, rng);
+    final f = _fechaDentroDe(7 + rng.nextInt(5));
+    int bolsa = currentContractPurse;
+    if (currentFighter.rank == 0) bolsa = (bolsa * 2.5).toInt();
+    bolsa = (bolsa * 1.2 / 50).round() * 50;
+    return FightOffer(rival, f.$1, f.$2, f.$3, bolsa);
+  }
+
+  /// Firma la pelea de última hora de [oferta].
+  void firmarUltimaHora(FightOffer oferta) {
+    if (scheduledFight != null) return;
+    currentOffer = oferta;
+    acceptOffer();
+    isNextFightHome = currentLeague?.region == 'España' || currentLeague?.region == 'Latam/EE.UU.';
+  }
+
+  /// Una baja que trae un evento. Si no te deja llegar a la pelea firmada, la
+  /// pelea se cae, como con una lesión entrenando. Devuelve lo que ha pasado.
+  String bajaPorEvento(int avances) {
+    if (injuredWeeks < avances) injuredWeeks = avances;
+    final String dias = '${avances * 2} días de baja';
+    final sf = scheduledFight;
+    if (sf != null && weeksUntilFight() <= injuredWeeks) {
+      scheduledFight = null;
+      assignedReferee = null;
+      _addSocialNews('${currentFighter.name} se lesiona y se cae de la pelea contra ${sf.opponent.name}.');
+      return '$dias · no llegas a la pelea contra ${sf.opponent.name}: se cancela';
+    }
+    return dias;
+  }
+
+  /// Kilos de más (o de menos) de golpe: una boda, unas vacaciones. El cuerpo
+  /// vuelve solo a su punto con los días. Devuelve lo que pesas ahora.
+  String cambiarPeso(double kilos) {
+    pesoNatural;
+    final f = currentFighter;
+    f.currentWeightKg = (f.currentWeightKg + kilos)
+        .clamp(pesoConGrasa(f.masaMagraKg, kGrasaMinima), pesoConGrasa(f.masaMagraKg, 0.30));
+    _apuntarPeso(f.currentWeightKg);
+    return kg(f.currentWeightKg);
   }
 
   /// Resuelve la opcion elegida y deja el resultado en `lastEventOutcome`
@@ -1571,7 +2321,23 @@ Manager({
   void restFighter() {
     fatigue = (fatigue - 40.0).clamp(0.0, 100.0);
     currentFighter.morale = (currentFighter.morale + 10).clamp(0, 100);
-    advanceWeek();
+    _avanzarDescansando();
+  }
+
+  /// true solo mientras se resuelve un avance de descanso. Lo lee el generador
+  /// de eventos para no sacar nada que pueda lesionar: si descansas, descansas.
+  bool descansando = false;
+
+  /// Un día de baja. Cuenta como descanso aunque no recupere fatiga extra.
+  void descansarLesionado() => _avanzarDescansando();
+
+  void _avanzarDescansando() {
+    descansando = true;
+    try {
+      advanceWeek();
+    } finally {
+      descansando = false;
+    }
   }
 
   // ========================================================================
@@ -1622,9 +2388,13 @@ Manager({
     }
   }
 
+  /// Lo que el pesaje ha cambiado de cada stat, para no guardarlo.
+  Map<String, int> get modsDeCorte => Map.unmodifiable(_weightCutMods);
+
   /// Devuelve al peleador como estaba antes del pesaje. Se llama al terminar
   /// cualquier combate.
   void clearWeightCutEffects() {
+    pesaje = null;
     if (_weightCutMods.isEmpty) {
       fightStatMultiplier = 1.0;
       activePursePenalty = 0;
@@ -1640,64 +2410,433 @@ Manager({
     activePursePenalty = 0;
   }
 
-  String attemptWeightCut(int aggressionLevel) {
-    Random rng = Random();
+  /// El pesaje de la pelea que viene, con lo que costaría cada método ([metodo]
+  /// 0 carga de agua, 1 sauna y baños, 2 no cortar).
+  ///
+  /// Lo que se mide es el agua que queda por sacar al empezar la semana de
+  /// pelea, en % del peso: hasta un 7% es lo normal, pasado el 9,5% hay quien
+  /// acaba en el hospital y por encima del 12% casi nadie lo da. La disciplina,
+  /// la edad, el cansancio, el nutricionista y los cortes extremos recientes
+  /// mueven la probabilidad. El agua que no se recupera hasta la pelea se paga
+  /// en cardio y barbilla; lo que pesáis cada uno en la jaula, en potencia.
+  /// Todo solo para este combate.
+  PlanDePesaje planDeCorte(int metodo) {
+    final f = currentFighter;
+    final String peso = pesoDeLaPelea;
+    final Fighter? rival = scheduledFight?.opponent;
+    final double w = pesoNatural;
+    final double limite = limiteDeLaPelea;
+    final bool titulo = pesajeDeTitulo;
+    final double tolerancia = toleranciaDeLaPelea;
+    // Se apunta a una décima por debajo de lo que vale.
+    final double objetivo = limite + tolerancia - 0.1;
+    final double pct = porcentajeDeCorte(w, objetivo);
+    final Corte grado = gravedadDelCorte(pct);
+    final double rivalJaula = rival == null ? limite * 1.09 : pesoEnLaJaulaDe(rival.name, rival.power, peso);
+    PlanDePesaje plan({
+      double aSacar = 0,
+      int prob = 100,
+      int hospital = 0,
+      int cardio = 0,
+      int barbilla = 0,
+      required double bascula,
+      required double jaula,
+    }) =>
+        PlanDePesaje(
+          pct: pct, aSacar: aSacar, grado: grado, prob: prob, hospital: hospital,
+          cardio: cardio, barbilla: barbilla, bascula: bascula, jaula: jaula,
+          rivalJaula: rivalJaula, tam: efectoDeTamano(jaula - rivalJaula, peso),
+          limite: limite, tolerancia: tolerancia, titulo: titulo,
+        );
 
+    // Ya estás en el peso: subes a la báscula y a comer.
+    if (w <= limite + tolerancia) return plan(bascula: w - 0.2, jaula: w + 0.3);
+    // No cortar: pesas lo que pesas.
+    if (metodo == 2) return plan(prob: 0, bascula: w, jaula: w + 0.6);
+    if (grado == Corte.ninguno) return plan(aSacar: w - objetivo, bascula: objetivo, jaula: w);
+
+    final bool sauna = metodo == 1;
+    final double ayuda = _ayudaConElPeso;
+    final double aSacar = w - objetivo;
+    final double prob = probabilidadBaseDePeso(pct) +
+        (f.discipline - 60) / 3 -
+        (f.age > 32 ? (f.age - 32) * 2 : 0) -
+        fatigue * 0.15 +
+        ayuda * 20 -
+        f.cortesExtremos * 4 +
+        (sauna && pct > 6 ? 12 : 0);
+    double hospital = riesgoDeHospitalBase(pct) * (sauna ? 1.6 : 1.0) * (1 - ayuda * 0.6);
+    if (hospital > 0) hospital += f.cortesExtremos * 1.5 + (f.age > 32 ? (f.age - 32) * 0.5 : 0);
+    final double r = (recuperacionDelAgua(pct, sauna: sauna, edad: f.age) + ayuda * 0.05).clamp(0.55, 1.0);
+    final double deficit = aSacar * (1 - r) / w * 100;
+    final des = desgasteDelCorte(pct, deficit);
+    int cardio = (des.cardio * (1 - ayuda * 0.5)).round();
+    final int barbilla = (des.barbilla * (1 - ayuda * 0.5)).round();
+    // Sin grasa ni glucógeno, el depósito llega a medias.
+    if (grasa < 0.075) cardio += 3;
+    return plan(
+      aSacar: aSacar,
+      prob: prob.round().clamp(3, 100),
+      hospital: hospital.round().clamp(0, 60),
+      cardio: cardio,
+      barbilla: barbilla,
+      bascula: objetivo,
+      jaula: objetivo + aSacar * r,
+    );
+  }
+
+  /// Sube a la báscula con [metodo] (ver [planDeCorte]). Devuelve lo que ha
+  /// pasado; si queda algo por decidir, lo dice [pesaje].
+  String attemptWeightCut(int metodo) {
+    final Random rng = Random();
     // Por si se encadenan dos pesajes sin combate de por medio.
     clearWeightCutEffects();
 
-    int agePenalty = currentFighter.age > 32 ? (currentFighter.age - 32) * 5 : 0;
-    int successChance =
-        currentFighter.discipline - agePenalty - (fatigue * 0.2).toInt();
+    final String peso = pesoDeLaPelea;
+    final Fighter? rival = scheduledFight?.opponent;
+    final String nombreRival = rival?.name ?? 'Tu rival';
+    final double w = pesoNatural;
+    final PlanDePesaje plan = planDeCorte(metodo);
+    final double limite = plan.limite;
+    final double tope = limite + plan.tolerancia;
+    final String margen = plan.tolerancia > 0 ? ' (${kg(tope)} con el margen de las peleas sin título)' : '';
+    final Pesaje p = Pesaje(
+      antes: w, bascula: plan.bascula, limite: limite, tolerancia: plan.tolerancia, pct: plan.pct,
+      jaula: plan.jaula, rivalJaula: plan.rivalJaula, titulo: plan.titulo,
+    );
+    final List<String> partes = [];
+    bool corto = false;
 
-    // El nutricionista reduce el desgaste, no el premio.
-    double weightCutMod = (1.0 -
-            currentStaff.weightCutBonus -
-            (playerGym?.effectiveWeightCutBonus ?? 0.0))
-        .clamp(0.25, 1.0);
-
-    if (aggressionLevel == 0) {
-      activePursePenalty = 0;
-      if (rng.nextInt(100) > successChance + 30) {
-        _aplicarModCorte('cardio', -(8 * weightCutMod).round());
-        _aplicarModCorte('chin', -(5 * weightCutMod).round());
-        return 'Corte de peso agónico. Has dado el peso, pero te has vaciado '
-            'haciéndolo: llegas mermado a este combate.';
-      }
-      return '¡Corte de peso perfecto y profesional! Llegas en condiciones óptimas.';
-    } else if (aggressionLevel == 1) {
-      activePursePenalty = 0;
-
-      // El premio, ahora de verdad: subes a la jaula siendo el más grande.
-      _aplicarModCorte('power', 6);
-      _aplicarModCorte('striking', 5);
-
-      // El precio, ahora solo por hoy.
-      final int cardioDrain = ((18 + agePenalty) * weightCutMod).round();
-      final int chinDrain = ((10 + (agePenalty ~/ 2)) * weightCutMod).round();
-      _aplicarModCorte('cardio', -cardioDrain);
-      _aplicarModCorte('chin', -chinDrain);
-
-      if (rng.nextInt(100) > successChance) {
-        activePursePenalty = 20;
-        currentFighter.morale = (currentFighter.morale - 20).clamp(0, 100);
-        return '¡DESASTRE! Corte extremo, te has vaciado igual y AÚN ASÍ has '
-            'fallado el peso. Multa del 20% de la bolsa.';
-      }
-      return 'Corte extremo completado. Para este combate pegas más fuerte '
-          '(+6 potencia, +5 golpeo), pero llegas con el depósito vacío '
-          '(−$cardioDrain cardio, −$chinDrain barbilla).';
-    } else {
+    if (w <= tope) {
+      partes.add('Das el peso sin cortar: la báscula marca ${kg(p.bascula)} y el límite es ${kg(limite)}.');
+    } else if (metodo == 2) {
+      p.sobra = w - limite;
       activePursePenalty = 30;
-      // No cortar: eres el más grande de la jaula, y lo pagas en dinero.
-      _aplicarModCorte('power', 8);
-      _aplicarModCorte('striking', 6);
-      currentFighter.morale = (currentFighter.morale - 15).clamp(0, 100);
-      return 'No has cortado peso. Subes entero y siendo el más grande '
-          '(+8 potencia, +6 golpeo), pero la liga está furiosa: te quitan el '
-          '30% de la bolsa.';
+      partes.add('NO DAS EL PESO, A PROPÓSITO: la báscula marca ${kg(w)}, ${kg(p.sobra)} por encima del '
+          'límite. Multa del 30% de tu bolsa para $nombreRival.');
+    } else {
+      // El hospital: los cortes peligrosos a veces acaban sin pelea.
+      if (plan.hospital > 0 && rng.nextInt(100) < plan.hospital) return _alHospital(plan, rng);
+      corto = true;
+      _aplicarModCorte('cardio', -plan.cardio);
+      _aplicarModCorte('chin', -plan.barbilla);
+      if (rng.nextInt(100) < plan.prob) {
+        p.bascula = plan.bascula - rng.nextDouble() * 0.15;
+        partes.add(plan.grado == Corte.ninguno
+            ? 'Das el peso: ${kg(p.bascula)} en la báscula, límite ${kg(limite)}$margen.'
+            : 'Das el peso: ${kg(p.bascula)} en la báscula, límite ${kg(limite)}$margen. Has sacado '
+                '${kg(w - p.bascula)} de agua, un ${pct1(plan.pct)}: ${nombreDelCorte(plan.grado)}.');
+      } else {
+        p.bascula = tope + 0.1 + rng.nextDouble() * max(0.3, plan.aSacar * 0.18);
+        p.sobra = p.bascula - limite;
+        // Lo que no se ha sacado no hay que recuperarlo.
+        p.jaula = max(p.jaula, p.bascula + 0.5);
+        activePursePenalty = p.sobra <= 1.0 ? 20 : 30;
+        partes.add('NO DAS EL PESO: la báscula marca ${kg(p.bascula)}, ${kg(p.sobra)} por encima del '
+            'límite$margen.');
+        if (p.bascula - tope <= 1.0) {
+          p.pendiente = DecisionDePeso.reintentar;
+          partes.add('Te queda una hora para volver a intentarlo: más sauna, o aceptar la multa del '
+              '$activePursePenalty% de tu bolsa.');
+        }
+      }
+      if (plan.pct >= 9.5) partes.add(_corteExtremo());
+    }
+    // Has fallado y no hay vuelta atrás: la multa, el cinturón y tu rival.
+    if (p.sobra > 0 && p.pendiente == DecisionDePeso.ninguna) partes.add(_consecuenciasDeFallar(p));
+
+    // Pesa tu rival.
+    final ScheduledFight? pelea = scheduledFight;
+    if (p.diste && rival != null && pelea != null &&
+        rng.nextInt(100) < probabilidadDeFallarDe(rival.name, peso)) {
+      p.rivalSobra = 0.3 + rng.nextDouble() * 1.5;
+      p.rivalJaula += p.rivalSobra;
+      p.pendiente = DecisionDePeso.rivalFuera;
+      final int multa = _multaDelRival();
+      partes.add('$nombreRival NO DA EL PESO: ${kg(p.rivalSobra)} por encima. '
+          '${multa > 0 ? 'Su multa es para ti: \$$multa. ' : ''}'
+          'Puedes pelear igualmente${p.titulo ? ' (él ya no puede ganar el cinturón)' : ''} o no pelear'
+          '${pelea.basePurse > 0 ? ' y cobrar lo de presentarte, \$${pelea.basePurse ~/ 2}' : ''}.');
+    }
+
+    // La rehidratación y el tamaño, si sigue habiendo pelea.
+    if (scheduledFight != null) {
+      final EfectoDeTamano tam = efectoDeTamano(p.jaula - p.rivalJaula, peso);
+      _aplicarModCorte('power', tam.potencia);
+      _aplicarModCorte('chin', tam.barbilla);
+      _aplicarModCorte('cardio', tam.cardio);
+      partes.add(_textoDeLaJaula(p, tam, corto ? plan : null));
+      p.texto = partes.where((t) => t.isNotEmpty).join(' ');
+      pesaje = p;
+    }
+    if (p.bascula < w - 0.5) _apuntarPeso(p.bascula);
+    return partes.where((t) => t.isNotEmpty).join(' ');
+  }
+
+  String _textoDeLaJaula(Pesaje p, EfectoDeTamano tam, PlanDePesaje? corte) {
+    final String rival = scheduledFight?.opponent.name ?? 'tu rival';
+    final StringBuffer s = StringBuffer('Mañana, en la jaula: tú ${kg(p.jaula)}; $rival, ${kg(p.rivalJaula)}.');
+    String n(int v) => v > 0 ? '+$v' : '−${-v}';
+    if (tam.potencia > 0) {
+      s.write(' Subes más grande: ${n(tam.potencia)} potencia'
+          '${tam.barbilla > 0 ? ', ${n(tam.barbilla)} barbilla' : ''}'
+          '${tam.cardio < 0 ? ', ${n(tam.cardio)} cardio' : ''}.');
+    } else if (tam.potencia < 0) {
+      s.write(' Subes más pequeño: ${n(tam.potencia)} potencia'
+          '${tam.barbilla < 0 ? ', ${n(tam.barbilla)} barbilla' : ''}'
+          '${tam.cardio > 0 ? ', ${n(tam.cardio)} cardio' : ''}.');
+    }
+    if (corte != null && corte.cardio + corte.barbilla > 0) {
+      s.write(' No recuperas toda el agua: −${corte.cardio} cardio y −${corte.barbilla} barbilla esta noche.');
+    }
+    return s.toString();
+  }
+
+  /// Un corte de más de un 9,5%: se apunta, y a partir del tercero reciente
+  /// deja marca en la barbilla.
+  String _corteExtremo() {
+    final f = currentFighter;
+    f.cortesExtremos++;
+    if (f.cortesExtremos < 3) return '';
+    f.maxChin = (f.maxChin - 1).clamp(1, 100);
+    f.chin = min(f.chin, f.maxChin);
+    return 'Tu cuerpo acusa tantos cortes extremos: tu barbilla pierde un punto para siempre.';
+  }
+
+  String _alHospital(PlanDePesaje plan, Random rng) {
+    final f = currentFighter;
+    final String rival = scheduledFight?.opponent.name ?? 'tu rival';
+    _cancelarPeleaPorPeso();
+    injuredWeeks = max(injuredWeeks, 4 + rng.nextInt(4));
+    f.morale = (f.morale - 20).clamp(0, 100);
+    f.cortesExtremos++;
+    fallosDePeso++;
+    _addSocialNews('${f.name}, ingresado por deshidratación en plena semana de pelea. Se cae la pelea con $rival.');
+    final String t = 'AL HOSPITAL. Tenías que sacar ${kg(plan.aSacar)} de agua, un ${pct1(plan.pct)}, y el '
+        'cuerpo ha dicho basta: deshidratación y los riñones tocados. No hay pelea ni bolsa, y '
+        '${injuredWeeks * 2} días de baja.';
+    if (isProfessional && fallosDePeso >= 2) return '$t ${_subirPorPeso()}';
+    return t;
+  }
+
+  /// Lo que te llevas de la multa de un rival que no da el peso: un 25% de la
+  /// bolsa, redondeado.
+  int _multaDelRival() => ((scheduledFight?.basePurse ?? 0) * 0.25 / 50).round() * 50;
+
+  void _cancelarPeleaPorPeso() {
+    clearWeightCutEffects();
+    scheduledFight = null;
+    assignedReferee = null;
+  }
+
+  /// No has dado el peso y no vas a intentarlo más: la multa, el cinturón y tu
+  /// rival, que puede negarse a pelear.
+  String _consecuenciasDeFallar(Pesaje p) {
+    final f = currentFighter;
+    final String rival = scheduledFight?.opponent.name ?? 'Tu rival';
+    final bool pro = isProfessional && scheduledFight?.isKotsFight != true;
+    final bool otroPeso = peleaEnOtroPeso;
+    fallosDePeso++;
+    f.morale = (f.morale - 10).clamp(0, 100);
+    _addSocialNews('${f.name} falla el peso por ${kg(p.sobra)}. Multa del $activePursePenalty% de su bolsa, para $rival.');
+    final List<String> t = [];
+    if (p.titulo) {
+      p.sinTitulo = f.name;
+      t.add(f.rank == 0
+          ? 'Pierdes el cinturón en la báscula: aunque ganes, no vuelve a ser tuyo.'
+          : 'Aunque ganes, no puedes llevarte el cinturón.');
+    }
+    final int niega = (15 + p.sobra * 12).round().clamp(10, 55);
+    if (Random().nextInt(100) < niega) {
+      t.add('$rival no acepta pelear contigo así: se cae la pelea y no cobras nada.');
+      final bool eraCampeon = p.titulo && f.rank == 0;
+      _cancelarPeleaPorPeso();
+      if (eraCampeon) _despojarPorPeso();
+    } else {
+      t.add('$rival acepta pelear igualmente.');
+    }
+    final String? arriba = categoriaVecina(f.weightClass, 1);
+    if (pro && fallosDePeso >= 2 && arriba != null && !otroPeso) {
+      if (scheduledFight == null) {
+        t.add(_subirPorPeso());
+      } else {
+        subidaObligada = true;
+        t.add('Es tu segundo peso fallado: después de esta pelea, la promotora te sube a '
+            '${_nombreCategoria(arriba)}.');
+      }
+    }
+    return t.join(' ');
+  }
+
+  /// Una hora más de sauna para quitarse lo que sobra. Si no sale, la multa.
+  String reintentarPeso() {
+    final p = pesaje;
+    if (p == null || p.pendiente != DecisionDePeso.reintentar) return '';
+    final Random rng = Random();
+    p.pendiente = DecisionDePeso.ninguna;
+    final double falta = p.bascula - (p.limite + p.tolerancia);
+    _aplicarModCorte('cardio', -3);
+    _aplicarModCorte('chin', -2);
+    if (p.pct >= 10 && rng.nextInt(100) < 4) return _alHospital(planDeCorte(1), rng);
+    final int prob = (62 - falta * 30 + _ayudaConElPeso * 20).round().clamp(10, 85);
+    if (rng.nextInt(100) < prob) {
+      p.bascula = p.limite + p.tolerancia - 0.05;
+      p.sobra = 0;
+      activePursePenalty = 0;
+      final String t = 'A LA SEGUNDA: una hora más en la sauna y la báscula marca ${kg(p.bascula)}. Das el '
+          'peso, pero lo pagas: −3 cardio y −2 barbilla más esta noche.';
+      p.texto = '${p.texto} $t';
+      return t;
+    }
+    p.bascula -= rng.nextDouble() * falta * 0.6;
+    p.sobra = p.bascula - p.limite;
+    final String t = 'TAMPOCO: la báscula marca ${kg(p.bascula)}, ${kg(p.sobra)} por encima del límite. '
+        '${_consecuenciasDeFallar(p)}';
+    p.texto = '${p.texto} $t';
+    return t;
+  }
+
+  /// Te quedas con la multa sin volver a la sauna.
+  String aceptarMulta() {
+    final p = pesaje;
+    if (p == null || p.pendiente != DecisionDePeso.reintentar) return '';
+    p.pendiente = DecisionDePeso.ninguna;
+    final String t = _consecuenciasDeFallar(p);
+    p.texto = '${p.texto} $t';
+    return t;
+  }
+
+  /// Tu rival no ha dado el peso: [pelear] igualmente, con su multa en tu
+  /// bolsillo, o no pelear y cobrar lo de presentarte.
+  String decidirRivalFuera(bool pelear) {
+    final p = pesaje;
+    final ScheduledFight? s = scheduledFight;
+    if (p == null || s == null || p.pendiente != DecisionDePeso.rivalFuera) return '';
+    p.pendiente = DecisionDePeso.ninguna;
+    final String rival = s.opponent.name;
+    final int multa = _multaDelRival();
+    if (pelear) {
+      if (multa > 0) apuntar('Bolsas', multa);
+      if (p.titulo) p.sinTitulo = rival;
+      _addSocialNews('$rival falla el peso por ${kg(p.rivalSobra)}. La pelea con ${currentFighter.name} sigue.');
+      final String t = 'Peleas igualmente${multa > 0 ? ' y te llevas \$$multa de su multa' : ''}. '
+          '${p.titulo ? 'Él ya no puede ganar el cinturón. ' : ''}Sube más grande: ${kg(p.rivalJaula)}.';
+      p.texto = '${p.texto} $t';
+      return t;
+    }
+    final int presentarse = s.basePurse ~/ 2;
+    if (presentarse > 0) apuntar('Bolsas', presentarse);
+    _addSocialNews('${currentFighter.name} no pelea con $rival, que no dio el peso. Se cae la pelea.');
+    _cancelarPeleaPorPeso();
+    return 'No peleas.${presentarse > 0 ? ' La promotora te paga lo de presentarte: \$$presentarse.' : ''} '
+        'La pelea no cuenta para tu contrato.';
+  }
+
+  /// Vuelve a dejar el pesaje como estaba al guardar: sus efectos y su multa.
+  void restaurarPesaje(Pesaje p, Map<String, int> mods, int multa) {
+    if (scheduledFight == null) return;
+    clearWeightCutEffects();
+    mods.forEach(_aplicarModCorte);
+    activePursePenalty = multa;
+    pesaje = p;
+  }
+
+  /// Dos pesos fallados: la promotora te sube de categoría.
+  String _subirPorPeso() {
+    subidaObligada = false;
+    final String antes = currentFighter.weightClass;
+    final String? arriba = categoriaVecina(antes, 1);
+    if (arriba == null || scheduledFight != null) return '';
+    cambiarDeCategoria(1);
+    fallosDePeso = 0;
+    _addSocialNews('La promotora sube a ${currentFighter.name} a ${_nombreCategoria(arriba)} tras fallar el peso otra vez.');
+    return 'La promotora no te deja volver a pelear en ${_nombreCategoria(antes)}: ahora peleas en '
+        '${_nombreCategoria(arriba)}.';
+  }
+
+  /// Eras campeón, no has dado el peso y no hay pelea: el cinturón queda
+  /// vacante.
+  void _despojarPorPeso() {
+    final League? liga = _ligaDelJugador;
+    if (liga == null) return;
+    getLeagueRanking(liga);
+    final List<Fighter> roster = _getFightersForLeague(liga);
+    _cinturonVacantePorPeso(liga, roster, fuera: {currentFighter.name}, despojado: currentFighter);
+    _ponerDeUno(currentFighter, roster);
+    _compactRoster(roster, currentFighter);
+    _mundoForzado = true;
+  }
+
+  /// Una pelea por el título en la que uno de los dos no dio el peso: ese no
+  /// puede ganar el cinturón. Si pierde, todo va como siempre. Si gana, el
+  /// campeón que dio el peso lo conserva, o, si el que falló era el campeón, el
+  /// cinturón queda vacante.
+  void _tituloConPesoFallado(bool playerWon, Fighter rival, String quien) {
+    final bool falloYo = quien == currentFighter.name;
+    if (falloYo != playerWon) {
+      checkAndUpdateChampion(playerWon, rival);
+      return;
+    }
+    final League liga = currentLeague!;
+    getLeagueRanking(liga);
+    final List<Fighter> roster = _getFightersForLeague(liga);
+    final Fighter opp = roster.firstWhere((f) => f.name == rival.name, orElse: () => rival);
+    _mundoForzado = true;
+    final Fighter ganador = playerWon ? currentFighter : opp;
+    final Fighter perdedor = playerWon ? opp : currentFighter;
+    if (playerWon) {
+      opp.losses++;
+    } else {
+      opp.wins++;
+    }
+    if (ganador.rank == 0) {
+      _cinturonVacantePorPeso(liga, roster, fuera: {currentFighter.name, opp.name}, despojado: ganador);
+    } else {
+      _addSocialNews('${ganador.name} gana a ${perdedor.name}, pero no dio el peso: el cinturón de '
+          '${liga.name} sigue siendo de ${perdedor.name}.');
+    }
+    _ponerDeUno(ganador, roster);
+    _compactRoster(roster, currentFighter);
+  }
+
+  /// El campeón [despojado] no dio el peso: el cinturón se lo juegan los dos
+  /// primeros del ranking que no estén [fuera].
+  void _cinturonVacantePorPeso(League liga, List<Fighter> roster,
+      {required Set<String> fuera, required Fighter despojado}) {
+    final String key = '${liga.acronym}_${currentFighter.weightClass}';
+    final List<Fighter> aspirantes = roster
+        .where((f) => !fuera.contains(f.name) && f.name != despojado.name && f.rank >= 1 && f.rank <= 15)
+        .toList()
+      ..sort((a, b) => a.rank.compareTo(b.rank));
+    despojado.rank = 1;
+    if (aspirantes.length < 2) return;
+    final Random rng = Random();
+    final bool ganaElPrimero = rng.nextInt(100) < 55;
+    final Fighter g = ganaElPrimero ? aspirantes[0] : aspirantes[1];
+    final Fighter p = ganaElPrimero ? aspirantes[1] : aspirantes[0];
+    g.wins++;
+    p.losses++;
+    _anotarPeleaNpc(g, p, liga, rng, titulo: true);
+    g.rank = 0;
+    _nuevoCampeon(key, LeagueChampion(liga.acronym, currentFighter.weightClass, g.name,
+        monthWon: month, yearWon: year));
+    _weeksSinceLastTitleFight[key] = 0;
+    _addSocialNews('${despojado.name} no dio el peso y el cinturón de ${liga.name} quedó vacante. '
+        '${g.name} se lo lleva ante ${p.name}.');
+  }
+
+  /// Pone a [x] de aspirante #1 y corre a los demás un puesto.
+  void _ponerDeUno(Fighter x, List<Fighter> roster) {
+    final List<Fighter> lista = roster
+        .where((f) => f.name != x.name && f.rank >= 1 && f.rank <= 15)
+        .toList()
+      ..sort((a, b) => a.rank.compareTo(b.rank));
+    lista.insert(0, x);
+    for (int i = 0; i < lista.length; i++) {
+      lista[i].rank = i < 15 ? i + 1 : 99;
     }
   }
+
 
   // ========================================================================
   // --- SISTEMA DE PROGRESIÓN ENTRE PROMOTORAS ---
@@ -1736,6 +2875,10 @@ Manager({
     for (final rec in currentFighter.history) {
       final liga = availableLeagues.where((l) => l.name == rec.leagueName);
       if (liga.isEmpty) continue;
+      // La Contender Series es una prueba de una noche, no una liga en la que
+      // se haga carrera: perderla no puede dejarte en el escalón de PFC u ONI,
+      // donde nadie te conoce, sin ofertas de las ligas de tu nivel.
+      if (liga.first.acronym == 'DWC') continue;
       final t = _leagueTier(liga.first);
       if (t > mejor) mejor = t;
     }
@@ -1818,8 +2961,9 @@ Manager({
     final int netWins = currentFighter.wins - currentFighter.losses;
     
     int recordBonus = 0;
-    if (netWins >= 14)     recordBonus = 100;
-    else if (netWins >= 9) recordBonus = 65;
+    if (netWins >= 14) {
+      recordBonus = 100;
+    } else if (netWins >= 9) recordBonus = 65;
     else if (netWins >= 5) recordBonus = 30;
     else if (netWins >= 2) recordBonus = 10;
 
@@ -1853,9 +2997,19 @@ Manager({
       if (!_playerFitsLeague(l)) return false;
 
       final int lt = _leagueTier(l);
-      
-      // No retroceder de liga si tenemos récord positivo
-      if (lt < myTier && netWins > 0) return false;
+
+      // Una liga que te cortó no vuelve a llamarte hasta que ganes seguido en
+      // otra parte. Antes, o te ofrecía contrato al día siguiente o no te
+      // llamaba nunca.
+      final int racha = rachaParaVolver[l.acronym] ?? 0;
+      if (racha > 0 && currentFighter.winStreak < racha) return false;
+
+      // No retroceder de liga con récord positivo... salvo dos escalones. Se
+      // aplicaba sin margen: tras pasar por la UFA no quedaba ninguna otra
+      // liga posible, y si la UFA no te quería (te cortó o te fuiste), ni una
+      // oferta. Un veterano de la élite que se queda libre es justo a quien se
+      // rifan PFC, ONI, Rizen o ACL.
+      if (lt < myTier && netWins > 0 && (currentLeague != null || lt < myTier - 2)) return false;
 
       // Obligar a subir: con 9+ victorias netas ya no interesan ligas del
       // mismo nivel... salvo que ya estés en lo más alto, donde no hay nada
@@ -1871,8 +3025,9 @@ Manager({
 
       // SALTO DE TIERS: más conservador
       int maxJump = 1;
-      if (netWins >= 12)     maxJump = 4;
-      else if (netWins >= 7) maxJump = 3;
+      if (netWins >= 12) {
+        maxJump = 4;
+      } else if (netWins >= 7) maxJump = 3;
       else if (netWins >= 4) maxJump = 2;
       // Un invicto del circuito regional con stats de élite puede saltárselo
       // todo. Es raro, pero pasa: hay quien llega a lo más alto sin haber
@@ -1907,8 +3062,11 @@ Manager({
       fights = rng.nextInt(3) + 1;
     }
 
-    // Bolsa con pequeña variación realista (±10 %)
-    final int purse = (chosen.basePurse * (0.92 + rng.nextDouble() * 0.16)).toInt();
+    // Bolsa con pequeña variación realista (±10 %). Una estrella libre cobra
+    // más: cuanto más sobra tu reputación para esa liga, más se pelean por ti.
+    final double estrella = ((myRep - chosen.minReputation).clamp(0, 100)) / 100;
+    final int purse =
+        (chosen.basePurse * (0.92 + rng.nextDouble() * 0.16) * (1 + 0.5 * estrella)).toInt();
 
     currentLeagueOffer = LeagueOffer(chosen, fights, purse);
     _addSocialNews("${chosen.name} envía una oferta formal a ${currentFighter.name}: $fights pelea(s) a \$$purse por combate.");
@@ -1952,7 +3110,30 @@ Manager({
           '$bonusRival% : la revancha contra ${opponent.name} vende sola.');
     }
 
-    currentOffer = FightOffer(opponent, tWeek, tMonth, tYear, finalPurse);
+    // De vez en cuando la promotora pide una pelea en la categoría de al lado,
+    // una sola noche, contra alguien de un puesto parecido. Subir paga más;
+    // bajar es un corte más duro. No mueve el ranking de ninguna.
+    // Ni el campeón ni el #1, que esperan su pelea por el cinturón.
+    String? otroPeso;
+    if (player.rank >= 2 && player.rank <= 15 && rng.nextInt(100) < 8 &&
+        currentLeague!.acronym != 'DWC' && currentLeague!.acronym != 'IMAF') {
+      final int paso = rng.nextBool() ? 1 : -1;
+      final String? vecina = categoriaVecina(player.weightClass, paso);
+      if (vecina != null) {
+        final candidatos = _buildLeagueRoster(currentLeague!, vecina)
+            .where((x) => x.rank >= 1 && x.rank <= 15 && (x.rank - player.rank).abs() <= 4)
+            .toList();
+        if (candidatos.isNotEmpty) {
+          opponent = candidatos[rng.nextInt(candidatos.length)];
+          otroPeso = vecina;
+          finalPurse = (finalPurse * (paso > 0 ? 1.25 : 1.15)).round();
+          _addSocialNews('La promotora quiere a ${player.name} una noche en ${_nombreCategoria(vecina)}: '
+              '${opponent.name} (#${opponent.rank} de esa categoría).');
+        }
+      }
+    }
+
+    currentOffer = FightOffer(opponent, tWeek, tMonth, tYear, finalPurse, peso: otroPeso);
     // Home fight detection
     isNextFightHome = currentLeague?.region == 'España' || currentLeague?.region == 'Latam/EE.UU.';
     if (isNextFightHome) {
@@ -1965,13 +3146,37 @@ Manager({
 
   Fighter _selectContextualOpponent(
       Fighter player, List<Fighter> roster, Random rng) {
-    // Nunca repetir: ni el propio jugador, ni rivales ya peleados (pro ni amateur)
-    final foughtNames = {
+    // Se mira antes de filtrar: el último rival sale de la lista justo abajo.
+    final int lastOpRnk = _lastOpponentRank(roster, player);
+
+    // ¿Se puede repetir rival?
+    //
+    // Antes NUNCA: todo el que hubieras pisado desaparecía de la lista para
+    // siempre. En una división de unos treinta peleadores, quien se asienta
+    // arriba agota el top 15 en pocos años y solo le quedan los que no tienen
+    // ranking. Por eso, aunque siguieras ganando, te emparejaban con unrankeds:
+    // el campeón con 25 peleas no tenía a nadie digno disponible.
+    //
+    // En la élite lo normal es volver a cruzarse. Ahora solo se evita a los
+    // últimos tres rivales. Abajo se sigue sin repetir, porque hay gente de
+    // sobra y una revancha contra un desconocido no aporta nada.
+    final bool enElite = player.rank <= 15;
+    final Set<String> recientes = {
       player.name,
-      ...player.history.map((r) => r.opponentName),
-      ...amateurHistory.map((r) => r.opponentName),
+      ...player.history.take(3).map((r) => r.opponentName),
     };
-    roster.removeWhere((f) => foughtNames.contains(f.name));
+    final Set<String> vetados = enElite
+        ? recientes
+        : {
+            ...recientes,
+            ...player.history.map((r) => r.opponentName),
+            ...amateurHistory.map((r) => r.opponentName),
+          };
+    final List<Fighter> disponibles =
+        roster.where((f) => !vetados.contains(f.name)).toList();
+    roster
+      ..clear()
+      ..addAll(disponibles);
     if (roster.isEmpty) {
       return _generateLeagueLevelFighter(player, currentLeague!, rng);
     }
@@ -1989,7 +3194,10 @@ Manager({
     // liga en su primera pelea. De ahí que se perdiera casi siempre al empezar.
     final bool isEntryLeague =
         currentLeague?.acronym == 'AFL' || currentLeague?.acronym == 'HDH';
-    final bool allUnrank = isEntryLeague || roster.every((f) => f.rank == 99);
+    // Ya clasificado, la AFL empareja por puesto como las demás: es lo que
+    // te lleva hacia el cinturón.
+    final bool allUnrank = (isEntryLeague && player.rank == 99) ||
+        roster.every((f) => f.rank == 99);
 
     // ── DWCS ─────────────────────────────────────────────────────────────────
     if (isDWCS) {
@@ -2026,7 +3234,6 @@ Manager({
     final wins      = _leagueWins();
     final losses    = _leagueLosses();
     final lastRes   = player.history.isNotEmpty ? player.history.first.result : '';
-    final lastOpRnk = _lastOpponentRank(roster, player);
 
     // Fighters sin campeón para oponentes no rankeados
     final nonChamp = roster.where((f) => f.rank != 0).toList();
@@ -2036,6 +3243,9 @@ Manager({
     // ── Jugador es CAMPEÓN ────────────────────────────────────────────────────
     if (player.rank == 0) {
       pool = roster.where((f) => f.rank >= 1 && f.rank <= 5).toList();
+      // `.take(5)` sin ordenar podía devolver cualquiera: roster.sort ya está
+      // hecho arriba, así que aquí son los cinco mejor clasificados que quedan.
+      if (pool.isEmpty) pool = roster.where((f) => f.rank >= 1 && f.rank <= 15).take(5).toList();
       if (pool.isEmpty) pool = roster.where((f) => f.rank > 0).take(5).toList();
       if (pool.isEmpty) pool = roster;
       return pool[rng.nextInt(pool.length)];
@@ -2048,9 +3258,12 @@ Manager({
         pool = nonChamp.where((f) => f.rank >= (player.rank - 2).clamp(1, 15) && f.rank <= 15).toList();
         if (pool.isEmpty) pool = nonChamp.where((f) => f.rank <= 15 && f.rank > 0).toList();
       } else if (lastRes == 'L' && lastOpRnk <= 15) {
-        // Perdiste contra top 9-15 → rival de rango similar o peor, puede ser NR
-        pool = nonChamp.where((f) => f.rank >= player.rank || f.rank == 99).toList();
-        if (pool.isEmpty) pool = nonChamp.where((f) => f.rank >= 10).toList();
+        // Perdiste contra top 9-15 → rival de rango similar o algo peor, pero
+        // clasificado: un top 10 que tropieza no vuelve a pelear contra gente
+        // sin ranking, salvo que él mismo esté al fondo de la lista.
+        final int tope = player.rank >= 12 ? 99 : (player.rank + 6).clamp(1, 15);
+        pool = nonChamp.where((f) => f.rank >= player.rank && f.rank <= tope).toList();
+        if (pool.isEmpty) pool = nonChamp.where((f) => f.rank >= 10 && f.rank <= 15).toList();
       } else if (lastRes == 'L') {
         pool = nonChamp
             .where((f) => f.rank >= player.rank && f.rank <= 15)
@@ -2075,6 +3288,16 @@ Manager({
         final minT = (player.rank - 2).clamp(1, 15);
         final maxT = (player.rank + 2).clamp(1, 15);
         pool = roster.where((f) => f.rank >= minT && f.rank <= maxT).toList();
+      }
+
+      // Red de seguridad: un clasificado nunca cae en la lógica de los que no
+      // tienen ranking. Era la otra mitad del fallo: al no encontrar rival en
+      // su banda, un #3 terminaba emparejado como un recién llegado.
+      if (pool.isEmpty) {
+        final cercanos = nonChamp.where((f) => f.rank >= 1 && f.rank <= 15).toList()
+          ..sort((a, b) => (a.rank - player.rank).abs()
+              .compareTo((b.rank - player.rank).abs()));
+        pool = cercanos.take(5).toList();
       }
     }
 
@@ -2159,17 +3382,19 @@ Manager({
     }
     if (pool.isEmpty) pool = roster;
 
-    // Evitar repetir rivales ya peleados en esta liga
+    // Evitar repetir rivales ya peleados en esta liga. En la élite ya se ha
+    // hecho arriba con los recientes: vetar aquí a todos lo desharía.
     final alreadyFought = {
-      ...currentFighter.history
-          .where((r) => currentLeague != null && r.leagueName == currentLeague!.name)
-          .map((r) => r.opponentName),
+      if (!enElite)
+        ...currentFighter.history
+            .where((r) => currentLeague != null && r.leagueName == currentLeague!.name)
+            .map((r) => r.opponentName),
       ..._recentlyDeclinedOpponents,
     };
     final filtered = pool.where((f) => !alreadyFought.contains(f.name)).toList();
     // Fallback si todos los disponibles en la liga ya fueron peleados
-    final _fallback2 = pool.where((f) => !player.history.take(2).map((r) => r.opponentName).toSet().contains(f.name)).toList();
-    final finalPool = filtered.isNotEmpty ? filtered : (_fallback2.isNotEmpty ? _fallback2 : pool);
+    final fallback2 = pool.where((f) => !player.history.take(2).map((r) => r.opponentName).toSet().contains(f.name)).toList();
+    final finalPool = filtered.isNotEmpty ? filtered : (fallback2.isNotEmpty ? fallback2 : pool);
 
     return finalPool[rng.nextInt(finalPool.length)];
   }
@@ -2204,7 +3429,11 @@ Manager({
   /// Derrotas seguidas contando desde la última pelea hacia atrás.
   int get currentLoseStreak {
     int n = 0;
-    for (final r in currentFighter.history.reversed) {
+    // El historial se guarda con la pelea más reciente PRIMERO. Aquí se recorría
+    // `.reversed`, es decir desde tu primera pelea profesional: quien perdió el
+    // debut arrastraba "racha de derrotas" toda la carrera aunque fuera ganando,
+    // con avisos de retirada y eventos de crisis que no venían a cuento.
+    for (final r in currentFighter.history) {
       if (r.result == 'L') {
         n++;
       } else if (r.result == 'W') {
@@ -2423,6 +3652,7 @@ Manager({
       final bool isRenewal = currentLeagueOffer!.isRenewal;
 
       currentLeague = currentLeagueOffer!.league;
+      rachaParaVolver.remove(currentLeague!.acronym); // te ha vuelto a fichar
       if (currentLeague!.acronym == 'DWC') _dwcsCompleted = true;
       fightsLeftOnContract = currentLeagueOffer!.fights;
       contractSize = currentLeagueOffer!.fights;
@@ -2442,6 +3672,7 @@ Manager({
         } else {
           // Contrato NUEVO (aunque sea la misma liga): siempre empiezas sin ranking.
           // Si saliste sin renovar, perdiste tu posición para siempre.
+          _soltarCoronas();
           currentFighter.rank = 99;
           promoterSatisfaction = 50;
           _addSocialNews("¡CONTRATO PROFESIONAL firmado con ${currentLeague!.name}! Empiezas sin ranking. Gana peleas para subirte al top.");
@@ -2465,7 +3696,8 @@ Manager({
     if (currentOffer != null) {
       scheduledFight = ScheduledFight(
         currentOffer!.opponent, currentOffer!.targetWeek,
-        currentOffer!.targetMonth, currentOffer!.targetYear, currentOffer!.purse
+        currentOffer!.targetMonth, currentOffer!.targetYear, currentOffer!.purse,
+        peso: currentOffer!.peso,
       );
       currentOffer = null;
       assignedReferee = availableReferees[Random().nextInt(availableReferees.length)];
@@ -2502,6 +3734,8 @@ Manager({
 
   void _addPost({required String author, required String handle,
       required String content, bool isPlayer = false, bool isHighlight = false}) {
+    // Una plantilla repetida seguida parece un fallo, no una noticia.
+    if (socialFeed.take(6).any((p) => p.content == content)) return;
     final rng = Random();
     socialFeed.insert(0, SocialPost(
       author: author,
@@ -2616,11 +3850,12 @@ Manager({
   /// peleador con rango 16-98 desaparecía de la lista sin más.
   ///
   /// Es estable: si el roster ya está bien, volver a llamarla no mueve a nadie.
-  void _normalizeRoster(List<Fighter> roster, {required bool hasTitle}) {
+  void _normalizeRoster(List<Fighter> roster,
+      {required bool hasTitle, Fighter? campeon}) {
     if (roster.isEmpty) return;
 
-    Fighter? champ;
-    if (hasTitle) {
+    Fighter? champ = campeon;
+    if (hasTitle && champ == null) {
       final conCorona = roster.where((f) => f.rank == 0).toList();
       if (conCorona.length == 1) {
         champ = conCorona.first;
@@ -2651,37 +3886,26 @@ Manager({
   List<Fighter> getLeagueRanking(League league) {
     if (league.acronym == 'DWC' || league.acronym == 'IMAF') return [];
 
-    // AFL y HDH no reparten título: se ordenan por nivel, pero numeradas
-    // igual. Antes esta rama devolvía los rangos crudos de la base de datos,
-    // que es de donde salían los duplicados que se veían en pantalla.
-    final bool sinTitulo = league.acronym == 'AFL' || league.acronym == 'HDH';
-
-    final List<Fighter> roster = sinTitulo
-        ? _globalFighters
-            .where((f) =>
-                f.weightClass == currentFighter.weightClass &&
-                f.leagueTag == league.acronym)
-            .toList()
-        : _getFightersForLeague(league);
+    // AFL y HDH no reparten título, pero su ranking se gana igual que en las
+    // demás: peleando. Antes se reordenaba por victorias y estadísticas cada
+    // vez que se miraba, con el jugador dentro, así que ganar al #1 te dejaba
+    // #2 si él llevaba más victorias en su carrera, y las peleas de fondo de
+    // los demás te bajaban aunque tú siguieras ganando.
+    final List<Fighter> roster = _getFightersForLeague(league);
 
     roster.removeWhere((f) => f.name == currentFighter.name);
-    if (currentLeague?.acronym == league.acronym) roster.add(currentFighter);
+    if (_ligaDelJugador?.acronym == league.acronym) roster.add(currentFighter);
     if (roster.isEmpty) return [];
 
-    if (sinTitulo) {
-      // Sin corona: se ordena por nivel real y se numera de arriba abajo
-      roster.sort((a, b) {
-        final sA = a.wins * 10 + a.striking + a.grappling;
-        final sB = b.wins * 10 + b.striking + b.grappling;
-        return sB.compareTo(sA);
-      });
-      for (int i = 0; i < roster.length; i++) {
-        roster[i].rank = i < 15 ? i + 1 : 99;
-      }
-      return roster;
+    if (!ligaTieneTitulo(league)) {
+      _normalizeRoster(roster, hasTitle: false);
+      final ranked = roster.where((f) => f.rank >= 1 && f.rank <= 15).toList()
+        ..sort((a, b) => a.rank.compareTo(b.rank));
+      return [...ranked, ...roster.where((f) => f.rank == 99)];
     }
 
-    _normalizeRoster(roster, hasTitle: true);
+    final Fighter? campeon = _resolverCorona(league, roster);
+    _normalizeRoster(roster, hasTitle: true, campeon: campeon);
 
     final champs   = roster.where((f) => f.rank == 0).toList();
     final ranked   = roster.where((f) => f.rank >= 1 && f.rank <= 15).toList()
@@ -2690,19 +3914,296 @@ Manager({
     return [...champs, ...ranked, ...unranked];
   }
 
+  /// Las defensas del cinturón que lleva el jugador, contadas en su historial.
+  ///
+  /// Las partidas anteriores al arreglo solo sumaban la defensa en la ficha: el
+  /// registro del cinturón (lo que enseña el ranking) se quedaba en 0. Se
+  /// cuentan las peleas por el título ganadas desde que empezó el reinado,
+  /// menos la que lo ganó.
+  void sincronizarDefensas() {
+    for (final c in leagueChampions.values) {
+      if (c.fighterName != currentFighter.name) continue;
+      final liga = availableLeagues.where((l) => l.acronym == c.leagueAcronym);
+      if (liga.isEmpty) continue;
+      final int desde = c.yearWon * 12 + c.monthWon;
+      final int ganadas = currentFighter.history
+          .where((r) => r.porTitulo && r.result == 'W' &&
+              r.leagueName == liga.first.name && r.ano * 12 + r.mes >= desde)
+          .length;
+      if (ganadas - 1 > c.defenses) c.defenses = ganadas - 1;
+    }
+  }
+
+  /// Pone los nombres reales a un mundo guardado con los cambiados por derechos.
+  ///
+  /// El jugador pidió volver a los nombres reales. Las partidas empezadas antes
+  /// guardan su propio mundo con los de antes: sin esto seguirían con "Ilia
+  /// Topurava" aunque la base ya diga Ilia Topuria. Si el jugador había
+  /// renombrado a alguien con el editor, se respeta su nombre y solo cambia el
+  /// original al que apunta.
+  void ponerNombresReales() {
+    final Set<String> enUso = _globalFighters.map((f) => f.name).toSet();
+    final Map<String, String> cambios = {};
+    for (final f in _globalFighters) {
+      final String? original = f.nombreOriginal;
+      if (original != null) {
+        f.nombreOriginal = kNombresReales[original] ?? original;
+        continue;
+      }
+      final String? real = kNombresReales[f.name];
+      // Si el mundo ya tiene a alguien con ese nombre (una promesa que lo
+      // sacó por azar), se queda como estaba: el juego distingue por nombre.
+      if (real == null || enUso.contains(real)) continue;
+      cambios[f.name] = real;
+      enUso
+        ..remove(f.name)
+        ..add(real);
+      f.name = real;
+    }
+    renombrarPeleadores(cambios);
+  }
+
+  /// Un renombrado del editor llega a todo lo que la partida guarda por nombre.
+  ///
+  /// Aviso del jugador: "he ganado a Topuria y la siguiente pelea me lo ofrecen
+  /// como campeón; creo que hay un Ilia Topuria y un Ilia Topurava". Al cargar,
+  /// el editor renombraba a los peleadores del mundo, pero el historial, el
+  /// registro de campeones y la historia del cinturón seguían con el nombre de
+  /// antes: el rival al que acababas de ganar ya no contaba como reciente y el
+  /// mismo peleador tenía dos identidades.
+  void renombrarPeleadores(Map<String, String> cambios) {
+    if (cambios.isEmpty) return;
+    String n(String s) => cambios[s] ?? s;
+    for (final r in currentFighter.history) {
+      r.opponentName = n(r.opponentName);
+    }
+    for (final r in amateurHistory) {
+      r.opponentName = n(r.opponentName);
+    }
+    for (final f in _globalFighters) {
+      for (final r in f.history) {
+        r.opponentName = n(r.opponentName);
+      }
+    }
+    for (final c in leagueChampions.values) {
+      c.fighterName = n(c.fighterName);
+    }
+    historiaTitulos.updateAll((_, lista) => [
+          for (final r in lista)
+            cambios.containsKey(r.nombre)
+                ? (Reinado(
+                    nombre: n(r.nombre),
+                    desdeMes: r.desdeMes,
+                    desdeAno: r.desdeAno,
+                    hastaMes: r.hastaMes,
+                    hastaAno: r.hastaAno,
+                    defensas: r.defensas))
+                : r,
+        ]);
+    for (int i = 0; i < rivals.length; i++) {
+      rivals[i] = n(rivals[i]);
+    }
+    final Map<String, int> peleas = {
+      for (final e in rivalryFights.entries) n(e.key): e.value,
+    };
+    rivalryFights
+      ..clear()
+      ..addAll(peleas);
+    final Set<String> declinados = _recentlyDeclinedOpponents.map(n).toSet();
+    _recentlyDeclinedOpponents
+      ..clear()
+      ..addAll(declinados);
+    final sf = scheduledFight;
+    if (sf != null) sf.opponent.name = n(sf.opponent.name);
+    final of = currentOffer;
+    if (of != null) of.opponent.name = n(of.opponent.name);
+    _leagueRosters.clear();
+  }
+
+  /// Hay una caída en el ranking por contar.
+  bool _caidaPorPublicar = false;
+
+  /// La noticia de la caída tras una derrota, con el puesto que enseña el
+  /// ranking. Se escribía al rehacer la lista, pero el mismo día pelean otros
+  /// de la división: decía #8 con el ranking enseñando #7. Es el aviso del
+  /// jugador "la noticia dice que caigo al 4 y en el ranking salgo el 3", en el
+  /// caso que quedaba (1 de cada 20 derrotas en el top 15, medido).
+  void _publicarCaida() {
+    if (!_caidaPorPublicar) return;
+    _caidaPorPublicar = false;
+    final League? liga = _ligaDelJugador;
+    int puesto = currentFighter.rank;
+    if (liga != null) {
+      for (final f in getLeagueRanking(liga)) {
+        if (identical(f, currentFighter)) puesto = f.rank;
+      }
+    }
+    _addSocialNews('Tras la derrota, ${currentFighter.name} cae al puesto #${puesto == 99 ? 'NR' : puesto}.');
+  }
+
+  /// Anota el cambio de campeón en la historia del cinturón.
+  void _nuevoCampeon(String key, LeagueChampion c) {
+    final LeagueChampion? anterior = leagueChampions[key];
+    if (anterior?.fighterName != c.fighterName) {
+      final List<Reinado> lista = historiaTitulos.putIfAbsent(key, () => []);
+      if (anterior != null) {
+        if (lista.isEmpty || lista.last.nombre != anterior.fighterName) {
+          lista.add(Reinado(
+              nombre: anterior.fighterName, desdeMes: anterior.monthWon, desdeAno: anterior.yearWon));
+        }
+        _cerrarReinado(lista.last, anterior.defenses);
+      }
+      lista.add(Reinado(nombre: c.fighterName, desdeMes: c.monthWon, desdeAno: c.yearWon));
+      if (lista.length > 40) lista.removeAt(0);
+    }
+    leagueChampions[key] = c;
+  }
+
+  void _cerrarReinado(Reinado r, int defensas) {
+    r
+      ..hastaMes = month
+      ..hastaAno = year
+      ..defensas = defensas;
+  }
+
+  /// Los campeones de una división, del más reciente al más antiguo.
+  List<Reinado> historiaDelCinturon(String acronimo, String peso) {
+    final String key = '${acronimo}_$peso';
+    final List<Reinado> lista = historiaTitulos.putIfAbsent(key, () => []);
+    final LeagueChampion? actual = leagueChampions[key];
+    if (actual != null) {
+      // Una partida anterior a esta historia ya tiene campeón sin reinado.
+      if (lista.isEmpty || lista.last.nombre != actual.fighterName) {
+        lista.add(Reinado(nombre: actual.fighterName, desdeMes: actual.monthWon, desdeAno: actual.yearWon));
+      }
+      lista.last.defensas = actual.defenses;
+    }
+    return lista.reversed.toList();
+  }
+
+  /// Quién lleva el cinturón de una división. `leagueChampions` es la ÚNICA
+  /// fuente de verdad: los rangos obedecen a este registro, nunca al revés.
+  ///
+  /// Había dos verdades —el registro y `rank == 0`— y se desincronizaban. Al
+  /// ganar el título, el rango cambiaba pero el registro seguía nombrando al
+  /// campeón anterior; de ahí salía verte de contendiente #1 con otro de
+  /// campeón, y que una pelea simulada entre NPCs te quitara el cinturón al
+  /// mes sin haber peleado.
+  ///
+  /// Si el registrado ya no está en la división (se retiró, cambió de liga, o
+  /// eras tú y te fuiste) el título queda vacante y pasa al mejor situado.
+  Fighter? _resolverCorona(League league, List<Fighter> roster) {
+    if (roster.isEmpty) return null;
+    final String key = '${league.acronym}_${currentFighter.weightClass}';
+
+    final String? registrado = leagueChampions[key]?.fighterName;
+    if (registrado != null) {
+      for (final f in roster) {
+        if (f.name == registrado) return f;
+      }
+    }
+
+    // Sin registro válido manda quien tenga la corona. El jugador va primero:
+    // una partida antigua no guardaba el registro, y su cinturón es de verdad.
+    final conCorona = roster.where((f) => f.rank == 0).toList();
+    Fighter? nuevo;
+    if (conCorona.any((f) => identical(f, currentFighter))) {
+      nuevo = currentFighter;
+    } else if (conCorona.isNotEmpty) {
+      conCorona.sort((a, b) => _rankQuality(b).compareTo(_rankQuality(a)));
+      nuevo = conCorona.first;
+    } else {
+      final clasificados = roster.where((f) => f.rank <= 15).toList()
+        ..sort((a, b) => a.rank.compareTo(b.rank));
+      if (clasificados.isNotEmpty) nuevo = clasificados.first;
+    }
+    if (nuevo == null) return null;
+
+    _nuevoCampeon(key, LeagueChampion(
+      league.acronym, currentFighter.weightClass, nuevo.name,
+      monthWon: month, yearWon: year,
+    ));
+    if (registrado != null) {
+      _addSocialNews('El cinturón de ${league.name} queda vacante. '
+          '${nuevo.name} es el nuevo campeón.');
+    }
+    return nuevo;
+  }
+
+  /// La liga a la que pertenece el jugador. Cuando se acaba un contrato,
+  /// `currentLeague` queda a null hasta que aceptas la renovación, pero durante
+  /// esos días sigues siendo de esa promotora: si no, el campeón desaparecía del
+  /// ranking y su título se declaraba vacante sin haber perdido nada.
+  League? get _ligaDelJugador => currentLeague ??
+      (currentLeagueOffer?.isRenewal == true ? currentLeagueOffer!.league : null);
+
+  /// La promotora del jugador, incluso mientras firma la renovación.
+  League? get ligaDelJugador => _ligaDelJugador;
+
+  /// Hombres de Honor, la Contender Series y el torneo amateur no reparten
+  /// cinturón. La AFL sí: la real corona campeones en cada peso.
+  static bool ligaTieneTitulo(League l) =>
+      !const {'HDH', 'DWC', 'IMAF'}.contains(l.acronym);
+
+  /// ¿Se juega un cinturón en esta pelea?
+  bool esPeleaPorTitulo(Fighter rival) {
+    final liga = _ligaDelJugador;
+    if (liga == null || !ligaTieneTitulo(liga)) return false;
+    // Una pelea de una noche en otro peso, o a peso pactado, no es por ningún
+    // cinturón.
+    if (peleaEnOtroPeso || (scheduledFight?.kilosPactados ?? 0) > 0) return false;
+    return rival.rank == 0 || currentFighter.rank == 0;
+  }
+
+  /// Los títulos y los combates estelares son a cinco asaltos. `maxRounds` no se
+  /// asignaba nunca: hasta el cinturón se decidía a tres y no podía existir un
+  /// 50-45.
+  int asaltosDe(Fighter rival) {
+    final League? liga = _ligaDelJugador;
+    if (!isProfessional || liga == null || scheduledFight?.isKotsFight == true) return 3;
+    if (esPeleaPorTitulo(rival)) return 5;
+    // Combate estelar a cinco solo en las ligas que ya tienen cartelera de
+    // verdad: en la de entrada, a cinco va únicamente el cinturón.
+    final bool estelar = ligaTieneTitulo(liga) && liga.prestige >= 10 &&
+        currentFighter.rank <= 5 && rival.rank <= 5;
+    return estelar ? 5 : 3;
+  }
+
+  /// Deja vacante cualquier título que tuviera el jugador. Al firmar por otra
+  /// promotora, o sin renovar, el cinturón se queda en la liga.
+  void _soltarCoronas() {
+    leagueChampions.removeWhere((key, c) {
+      if (c.fighterName != currentFighter.name) return false;
+      final List<Reinado>? lista = historiaTitulos[key];
+      if (lista != null && lista.isNotEmpty && lista.last.vigente) {
+        _cerrarReinado(lista.last, c.defenses);
+      }
+      return true;
+    });
+  }
+
     /// Devuelve el campeón actual de una liga+clase de peso
   LeagueChampion? getChampion(String acronym, String weightClass) {
     if (acronym == 'DWC' ||
-        acronym == 'AFL' ||
         acronym == 'HDH' ||
-        acronym == 'IMAF') return null;
+        acronym == 'IMAF') {
+      return null;
+    }
 
     final key = '${acronym}_$weightClass';
+    final league = availableLeagues.firstWhere(
+      (l) => l.acronym == acronym,
+      orElse: () => availableLeagues.first,
+    );
+
+    // En la división del jugador se pasa siempre por el ranking: es lo que deja
+    // registro y rangos de acuerdo.
+    if (weightClass == currentFighter.weightClass) {
+      getLeagueRanking(league);
+      return leagueChampions[key];
+    }
+
     if (!leagueChampions.containsKey(key)) {
-      final league = availableLeagues.firstWhere(
-        (l) => l.acronym == acronym,
-        orElse: () => availableLeagues.first,
-      );
       final roster = _getFightersForLeague(league);
 
       Fighter? champ;
@@ -2714,10 +4215,10 @@ Manager({
 
       if (champ == null) return null;
 
-      leagueChampions[key] = LeagueChampion(
+      _nuevoCampeon(key, LeagueChampion(
         acronym, weightClass, champ.name,
         monthWon: month, yearWon: year,
-      );
+      ));
     }
     return leagueChampions[key];
   }
@@ -2726,7 +4227,7 @@ Manager({
   void _simulateNpcTitleFights() {
     final rng = Random();
     for (final league in availableLeagues) {
-      if (league.acronym == 'AFL' || league.acronym == 'HDH' || league.acronym == 'IMAF') continue;
+      if (!ligaTieneTitulo(league)) continue;
       final key = '${league.acronym}_${currentFighter.weightClass}';
       final weeksSince = _weeksSinceLastTitleFight[key] ?? 999;
       // ~26 semanas = 2 veces al año, con algo de variación
@@ -2746,19 +4247,52 @@ Manager({
       
       final champion = getChampion(league.acronym, currentFighter.weightClass);
       if (champion == null) continue;
-      
+
+      // Si el campeón es el jugador, no simulamos en background
+      if (champion.fighterName == currentFighter.name) continue;
+
+      // Con la pelea por el título ya firmada, el cinturón no se juega antes.
+      // Tampoco con la oferta encima de la mesa: te ofrecían al campeón y esa
+      // misma semana perdía el cinturón en una pelea simulada.
+      final String? firmado = scheduledFight?.opponent.name;
+      final String? ofrecido = currentOffer?.opponent.name;
+      if (champion.fighterName == firmado || champion.fighterName == ofrecido) continue;
+
+      // Si el aspirante número uno eres tú, el cinturón te espera: no se lo
+      // juega otro por detrás.
+      if (_ligaDelJugador?.acronym == league.acronym && currentFighter.rank == 1) continue;
+
+      // Solo NPCs. El aspirante se elegía entre TODO el ranking, incluido el
+      // jugador: si estabas en el top 5 te podían meter en esta pelea simulada,
+      // sumarte una derrota sin haber pisado el octógono, o darte el cinturón.
+      // Tampoco opta quien acaba de perder contigo: le ganabas al #1, bajaba a
+      // #2, y en semanas era el aspirante y te lo ofrecían como campeón.
+      final Set<String> teAcabanDePerder =
+          currentFighter.history.take(3).map((r) => r.opponentName).toSet();
+      final npcs = roster
+          .where((f) => f.name != currentFighter.name && f.name != firmado && f.name != ofrecido)
+          .toList();
+      if (npcs.length < 2) continue;
+
       // Encontrar los objetos reales para cambiarles el rango
       Fighter? champObj;
       Fighter? challObj;
-      try { champObj = roster.firstWhere((f) => f.name == champion.fighterName); } catch (e) {}
-      try { challObj = roster.firstWhere((f) => f.name != champion.fighterName && f.rank > 0 && f.rank <= 5); } catch(e) {}
-      challObj ??= roster.firstWhere((f) => f.name != champion.fighterName, orElse: () => roster.last);
-
-      // Si el campeón es el jugador, no simulamos en background
-      if (champObj?.name == currentFighter.name) continue;
+      try { champObj = npcs.firstWhere((f) => f.name == champion.fighterName); } catch (e) {}
+      try {
+        challObj = npcs.firstWhere((f) =>
+            f.name != champion.fighterName && f.rank > 0 && f.rank <= 5 &&
+            !teAcabanDePerder.contains(f.name));
+      } catch (e) {}
+      challObj ??= npcs.firstWhere(
+          (f) => f.name != champion.fighterName && !teAcabanDePerder.contains(f.name),
+          orElse: () => npcs.last);
 
       // Resultado aleatorio: 60% gana el campeón
       final bool champWins = rng.nextInt(100) < 60;
+      if (champObj != null) {
+        _anotarPeleaNpc(champWins ? champObj : challObj, champWins ? challObj : champObj,
+            league, rng, titulo: true);
+      }
       if (champWins) {
         leagueChampions[key]!.defenses++;
         if (champObj != null) champObj.wins++;
@@ -2773,16 +4307,18 @@ Manager({
         if (champObj != null) champObj.losses++;
         challObj.wins++;
         if (champObj != null) {
+          // Si el aspirante venía de fuera del top 15, el excampeón no se va
+          // con él: sigue siendo el primer contendiente.
           int oldRank = challObj.rank;
           challObj.rank = 0;
-          champObj.rank = oldRank == 0 ? 1 : oldRank;
+          champObj.rank = oldRank >= 1 && oldRank <= 15 ? oldRank : 1;
         }
 
         // Nuevo campeón
-        leagueChampions[key] = LeagueChampion(
+        _nuevoCampeon(key, LeagueChampion(
           league.acronym, currentFighter.weightClass, challObj.name,
           monthWon: month, yearWon: year,
-        );
+        ));
         _addPost(
           author: '${league.name} Oficial',
           handle: '@${league.acronym.toLowerCase()}official',
@@ -2793,18 +4329,31 @@ Manager({
   }
 
   /// Actualiza el campeón si el jugador gana, defiende o pierde el título
-/// Actualiza el campeón si el jugador gana, defiende o pierde el título
-  void checkAndUpdateChampion(bool playerWon, Fighter opponent) {
+  void checkAndUpdateChampion(bool playerWon, Fighter rival) {
     if (currentLeague == null) return;
     final String key = '${currentLeague!.acronym}_${currentFighter.weightClass}';
-    
+
+    // Deja registro y rangos de acuerdo antes de mover nada.
+    getLeagueRanking(currentLeague!);
+
     // Obtenemos el roster completo de NPCs de esta liga
-    List<Fighter> roster = _leagueRosters[key] ?? [];
+    final List<Fighter> roster = _getFightersForLeague(currentLeague!);
+
+    // La pelea firmada se guarda aparte del roster: tras recargar la partida,
+    // `rival` es una COPIA y bajarle el rango a ella dejaba al antiguo campeón
+    // intacto en la liga, con dos coronas a la vez. Se trabaja siempre con el
+    // peleador real.
+    final Fighter opponent = roster.firstWhere(
+      (f) => f.name == rival.name,
+      orElse: () => rival,
+    );
+    final bool eraCampeon = currentFighter.rank == 0;
+    _mundoForzado = true;
 
     if (playerWon) {
       opponent.losses++; // Actualizar record real del rival
       // SI GANAS AL CAMPEÓN (Rank 0) Y TÚ AÚN NO ERES CAMPEÓN
-      if (opponent.rank == 0 && currentFighter.rank != 0) {
+      if (opponent.rank == 0 && !eraCampeon) {
         currentFighter.rank = 0;
         opponent.rank = 1; // El ex-campeón baja al #1
         
@@ -2818,7 +4367,8 @@ Manager({
             }
           }
         }
-        leagueChampions[key] = LeagueChampion(currentLeague!.acronym, currentFighter.weightClass, currentFighter.name, monthWon: month, yearWon: year);
+        _nuevoCampeon(key, LeagueChampion(currentLeague!.acronym, currentFighter.weightClass, currentFighter.name, monthWon: month, yearWon: year));
+        _weeksSinceLastTitleFight[key] = 0;
         currentFighter.titleWins++;
         _addSocialNews(' ¡${currentFighter.name} es el NUEVO CAMPEÓN de ${currentLeague!.name}!');
       } 
@@ -2878,8 +4428,14 @@ Manager({
       }
 
       // ── DEFENSA DE TÍTULO ──
-      if (currentFighter.rank == 0 && opponent.rank != 0) {
+      // Ganar el cinturón no es defenderlo: solo cuenta si ya lo tenías.
+      // Se anota en la ficha (lo que sale al retirarte) y en el registro del
+      // cinturón (lo que enseña el ranking). Antes solo en la ficha: dos
+      // defensas y el ranking seguía diciendo 0.
+      if (eraCampeon) {
         currentFighter.titleDefenses++;
+        final LeagueChampion? reg = leagueChampions[key];
+        if (reg != null && reg.fighterName == currentFighter.name) reg.defenses++;
       }
 
       // ── ESPECIAL: DWCS — Si ganas en la Contender Series, UFC te llama ──
@@ -2906,32 +4462,50 @@ Manager({
         // Empujar a todos los rankeados para hacer hueco al #1 sin duplicados
         for (var f in roster) {
           if (f.name != currentFighter.name && f.name != opponent.name) {
-            if (f.rank >= 1 && f.rank < 15) f.rank++;
-            else if (f.rank == 15) f.rank = 99;
+            if (f.rank >= 1 && f.rank < 15) {
+              f.rank++;
+            } else if (f.rank == 15) f.rank = 99;
           }
         }
         currentFighter.rank = 1;
         opponent.rank = 0; // El rival se convierte en campeón
-        leagueChampions[key] = LeagueChampion(
+        _nuevoCampeon(key, LeagueChampion(
           currentLeague!.acronym, currentFighter.weightClass, opponent.name,
           monthWon: month, yearWon: year,
-        );
+        ));
+        // El reloj de la división vuelve a cero: sin esto, el nuevo campeón
+        // podía perder el cinturón en una pelea simulada ese mismo día.
+        _weeksSinceLastTitleFight[key] = 0;
         _addSocialNews("¡${opponent.name} destrona a ${currentFighter.name}! Nuevo campeón de ${currentLeague!.name}.");
         _addSocialNews("Derrota para ${currentFighter.name}. Los fans esperan su reacción.");
       } else if (currentFighter.rank <= 15) {
-        int dropTo = (currentFighter.rank + 2).clamp(1, 99);
-        if (dropTo > 15) dropTo = 99;
-        // Empujar a los que ocupan el puesto destino para evitar duplicados
-        if (dropTo <= 15) {
-          for (var f in roster) {
-            if (f.name != currentFighter.name && f.rank >= dropTo && f.rank <= 15) {
-              f.rank++;
-              if (f.rank > 15) f.rank = 99;
-            }
-          }
+        // Se rehace la lista de una vez. Antes se empujaba hacia abajo a los
+        // de detrás sin cerrar el hueco que dejabas: la noticia decía #4 y, al
+        // compactar el ranking, salías #3. Y quien te ganaba desde más abajo
+        // no ganaba nada.
+        final int antes = currentFighter.rank;
+        final List<Fighter> lista = roster
+            .where((f) => f.name != currentFighter.name && f.name != opponent.name &&
+                f.rank >= 1 && f.rank <= 15)
+            .toList()
+          ..sort((a, b) => a.rank.compareTo(b.rank));
+        if (opponent.rank == 99 || opponent.rank > antes) {
+          // Te gana uno que iba por detrás: se queda tu puesto.
+          lista.insert((antes - 1).clamp(0, lista.length), opponent);
+        } else if (opponent.rank >= 1) {
+          lista.insert((opponent.rank - 1).clamp(0, lista.length), opponent);
         }
-        currentFighter.rank = dropTo;
-        _addSocialNews("Tras la derrota, ${currentFighter.name} cae al puesto #${currentFighter.rank == 99 ? 'NR' : currentFighter.rank}.");
+        // Dos puestos más abajo; si eso te saca del top 15, te quedas sin ranking.
+        if (antes + 2 <= 15) {
+          lista.insert((antes + 1).clamp(0, lista.length), currentFighter);
+        } else {
+          currentFighter.rank = 99;
+        }
+        for (int i = 0; i < lista.length; i++) {
+          lista[i].rank = i < 15 ? i + 1 : 99;
+        }
+        // La noticia se escribe al acabar el día, con el ranking ya al día.
+        _caidaPorPublicar = true;
       }
     }
     // Compactar: garantizar cero duplicados de puesto tras cualquier cambio
@@ -2991,6 +4565,20 @@ Manager({
     final rng = Random();
     final List<int> durations = [12, 18, 24, 36];
     final months = durations[rng.nextInt(durations.length)];
+
+    // Se renueva al valor de mercado de HOY: quien firmó siendo un don nadie y
+    // ahora es campeón no cobra lo mismo. Nunca baja de lo que ya cobraba.
+    final catalogo = _allPossibleSponsors
+        .where((s) => s.name == contract.sponsor.name)
+        .toList();
+    if (catalogo.isNotEmpty) {
+      final int nuevo = valorDeMarca(catalogo.first);
+      if (nuevo > contract.sponsor.monthlyIncome) {
+        contract.sponsor = Sponsor(contract.sponsor.name,
+            contract.sponsor.description, nuevo, contract.sponsor.minReputation);
+      }
+    }
+
     contract.monthsTotal = months;
     contract.monthsRemaining = months;
     contract.monthSigned = month;
@@ -3127,8 +4715,12 @@ Manager({
       return "Rechazado. Necesitas ${targetLeague.minReputation} de Reputación.";
     }
 
+    if (currentLeague?.acronym != targetLeague.acronym) {
+      _soltarCoronas();
+      currentFighter.rank = 99;
+    }
     currentLeague = targetLeague;
-    scheduledFight = null; 
+    scheduledFight = null;
     currentOffer = null; 
     currentLeagueOffer = null; 
     rejectedFights = 0;
@@ -3204,24 +4796,46 @@ Manager({
     required int round,
     required int finalPurse,
     required int originalContractSize,
+    String detalle = '',
+    bool decisionPolemica = false,
+    String bono = '',
   }) {
     final player = currentFighter;
-    money += finalPurse;
+    // Quien no dio el peso en una pelea por el título no puede ganarlo.
+    final String? sinTitulo = pesaje?.sinTitulo;
+    // La mitad es por pelear y la otra mitad por ganar, como en casi todas las
+    // promotoras. Antes se cobraba entera pasara lo que pasara.
+    final bool cobraEntera = playerWon && !isDraw && winMethod != 'NC';
+    apuntar('Bolsas', cobraEntera ? finalPurse : finalPurse ~/ 2);
+
+    // ── BONO DE LA NOCHE ──
+    int dineroBono = 0;
+    if (bono.isNotEmpty) {
+      final String liga = currentLeague?.acronym ?? '';
+      // Fuera de las grandes, media bolsa de la promotora: 5.000 fijos eran
+      // seis bolsas de la AFL.
+      final int base = currentLeague?.basePurse ?? 800;
+      dineroBono = liga == 'UFA'
+          ? 50000
+          : (liga == 'PFC' || liga == 'ONI' ? 20000 : ((base * 0.5) / 50).round().clamp(5, 300) * 50);
+      apuntar('Bonos', dineroBono);
+      player.gainFollowers(6000);
+      addSocialNews('$bono para ${player.name}: +\$$dineroBono.');
+    }
     fightsLeftOnContract -= 1;
 
     // ── PPV SHARE ──
+    // Solo cobra parte del PPV quien encabeza: el campeón de la UFA o una pelea
+    // por su título. Antes la cobraba cualquier victoria en la UFA, la PFC,
+    // ONI y hasta la Contender, que no tienen PPV.
     int ppvBonus = 0;
     if (playerWon && !isDraw) {
       final league = currentLeague;
-      if (league?.acronym == 'UFA') {
+      if (league?.acronym == 'UFA' && (player.rank == 0 || esPeleaPorTitulo(opponent))) {
         ppvBonus = 50000 + Random().nextInt(150000);
-      } else if (league?.acronym == 'PFC' || league?.acronym == 'ONI') {
-        ppvBonus = 15000 + Random().nextInt(50000);
-      } else if (league?.acronym == 'DWC') {
-        ppvBonus = 5000 + Random().nextInt(15000);
       }
       if (ppvBonus > 0) {
-        money += ppvBonus;
+        apuntar('Bonos', ppvBonus);
         addSocialNews('💰 PPV Share: +\$$ppvBonus. '
             '${player.name} es parte del evento más visto del mes.');
       }
@@ -3241,7 +4855,10 @@ Manager({
     if (!isDraw) checkAndAddRival(opponent, playerWon);
 
     bool perkUnlocked = false;
-    if (isDraw) {
+    final bool sinResultado = winMethod == 'NC';
+    if (sinResultado) {
+      // No cuenta en el récord: ni corta la racha ni suma empate.
+    } else if (isDraw) {
       player.draws++;
       player.winStreak = 0;
     } else if (playerWon) {
@@ -3253,13 +4870,6 @@ Manager({
       final int prevPerkPoints = player.perkPoints;
       player.checkAndGrantPerkPoint();
       perkUnlocked = player.perkPoints > prevPerkPoints;
-
-      // Robar ranking si ganas a alguien superior
-      if (opponent.rank < player.rank) {
-        final int oldRank = player.rank;
-        player.rank = opponent.rank;
-        opponent.rank = oldRank == 99 ? 99 : oldRank;
-      }
 
       player.morale = (player.morale + 10).clamp(0, 100);
 
@@ -3288,15 +4898,7 @@ Manager({
     } else {
       player.losses++;
       player.winStreak = 0;
-
-      // KO recibido: daño permanente (los TKO también pasan factura)
-      if (isKoMethod(winMethod)) {
-        player.takePermanentDamage(1);
-      } else if (winMethod.toUpperCase().contains('SUB')) {
-        player.takePermanentDamage(2);
-      }
-
-      if (player.rank == 0) player.rank = 1;
+      _aplicarSecuelas(winMethod);
     }
 
     // ── LO QUE TE DEJA LA PELEA ──
@@ -3308,22 +4910,71 @@ Manager({
       breakthroughNotice = tryCareerBreakthrough(playerWon, winMethod, opponent);
     }
 
+    // Hay que mirarlo ANTES: checkAndUpdateChampion mueve los rangos.
+    final bool isTitleFight = esPeleaPorTitulo(opponent);
+
     player.history.insert(
         0,
         FightRecord(
           opponentName: opponent.name,
-          result: isDraw ? 'D' : (playerWon ? 'W' : 'L'),
+          result: sinResultado ? 'NC' : (isDraw ? 'D' : (playerWon ? 'W' : 'L')),
           method: winMethod,
           round: round,
           leagueName: currentLeague?.name ?? '',
+          detalle: detalle,
+          ano: year,
+          mes: month,
+          media: player.mediaGeneral,
+          porTitulo: isTitleFight,
+          bono: bono,
         ));
 
-    checkAndUpdateChampion(playerWon, opponent);
+    // El rival también la recuerda: es lo que se ve en su ficha.
+    final Fighter rivalDelMundo = _globalFighters.firstWhere(
+        (f) => f.name == opponent.name, orElse: () => opponent);
+    anotarPelea(
+        rivalDelMundo,
+        FightRecord(
+          opponentName: player.name,
+          result: sinResultado ? 'NC' : (isDraw ? 'D' : (playerWon ? 'L' : 'W')),
+          method: winMethod,
+          round: round,
+          leagueName: currentLeague?.name ?? '',
+          ano: year,
+          mes: month,
+          porTitulo: isTitleFight,
+        ));
+
+    if (decisionPolemica) _reaccionarAPolemica(opponent, playerWon);
+
+    // Un empate no mueve el ranking ni el cinturón: el campeón retiene.
+    if (peleaEnOtroPeso) {
+      // Una pelea de una noche en otro peso no mueve el ranking de ninguna de
+      // las dos categorías. El récord del rival, sí.
+      final Fighter rival = delMundo(opponent.name) ?? opponent;
+      if (!isDraw && !sinResultado) {
+        if (playerWon) {
+          rival.losses++;
+        } else {
+          rival.wins++;
+        }
+      }
+      if (playerWon && !isDraw && pesoDeLaPelea != player.weightClass &&
+          limiteKg(pesoDeLaPelea) > limiteKg(player.weightClass)) {
+        bonusReputation += 3;
+        _addSocialNews('${player.name} sube de peso y gana. Ya se habla de él en dos categorías.');
+      }
+    } else if (!isDraw) {
+      if (isTitleFight && sinTitulo != null) {
+        _tituloConPesoFallado(playerWon, opponent, sinTitulo);
+      } else {
+        checkAndUpdateChampion(playerWon, opponent);
+      }
+    }
     updatePromoterSatisfaction(playerWon, isDraw);
     resolveTrashTalkAfterFight(playerWon);
 
     if (!isDraw) {
-      final bool isTitleFight = opponent.rank == 0 || player.rank == 0;
       final bool isRivalFight = rivals.contains(opponent.name);
       updatePressRating(playerWon, winMethod,
           isTitleFight: isTitleFight, isRival: isRivalFight);
@@ -3335,17 +4986,223 @@ Manager({
     scheduledFight = null;
     weeksSinceLastFight = 0;
     advanceWeek();
+    _publicarCaida();
 
     if (fightsLeftOnContract == 0) evaluateContractRenewal(originalContractSize);
 
     // Deshacer el corte de peso: sus efectos eran SOLO para este combate.
     clearWeightCutEffects();
+    // Segundo peso fallado: la promotora te sube de categoría.
+    if (subidaObligada) _subirPorPeso();
 
     return FightSettlement(
       ppvBonus: ppvBonus,
       perkUnlocked: perkUnlocked,
       breakthroughNotice: breakthroughNotice,
+      dineroBono: dineroBono,
     );
+  }
+
+  /// Lo que has dicho en la rueda de prensa ya es noticia.
+  String responderPrensa(RespuestaPrensa r, Fighter rival) {
+    final f = currentFighter;
+    pressRating = (pressRating + r.prensa).clamp(0, 100);
+    f.morale = (f.morale + r.moral).clamp(0, 100);
+    if (r.seguidores > 0) f.gainFollowers(r.seguidores);
+    if (r.calienta && !rivals.contains(rival.name)) rivals.add(rival.name);
+    final String titular =
+        r.titular.replaceAll('{yo}', f.name).replaceAll('{rival}', rival.name);
+    _addSocialNews(titular);
+    return titular;
+  }
+
+  /// Todas las peleas contra cada nombre con historia, de la última a la primera.
+  List<CaraACara> get carasACara {
+    final Map<String, List<FightRecord>> porRival = {};
+    for (final r in currentFighter.history) {
+      porRival.putIfAbsent(r.opponentName, () => []).add(r);
+    }
+    return [
+      for (final e in porRival.entries)
+        if (e.value.length >= 2 || rivals.contains(e.key))
+          CaraACara(e.key, e.value, esRival: rivals.contains(e.key)),
+    ];
+  }
+
+  /// La revancha la pide quien ha perdido o quien tiene una cuenta pendiente: a
+  /// diferencia del callout, no exige venir de un KO.
+  String pedirRevancha(String nombre) {
+    if (scheduledFight != null) return 'Ya tienes una pelea firmada.';
+    if (currentOffer != null) return 'Ya tienes una oferta encima de la mesa.';
+    final League? liga = currentLeague;
+    if (liga == null || fightsLeftOnContract <= 0) {
+      return 'Necesitas contrato activo para pedir la revancha.';
+    }
+    final Fighter? rival = _getFightersForLeague(liga)
+        .where((f) => f.name == nombre && !identical(f, currentFighter))
+        .firstOrNull;
+    if (rival == null) return '$nombre ya no pelea en ${liga.name}.';
+
+    final List<FightRecord> peleas =
+        currentFighter.history.where((r) => r.opponentName == nombre).toList();
+    if (peleas.isEmpty || peleas.first.result == 'W' && !peleas.first.detalle.contains('Dividida')) {
+      return 'Tu última pelea con $nombre la ganaste con claridad: no hay revancha que vender.';
+    }
+
+    int tWeek = week, tMonth = month, tYear = year;
+    final int semanas = 6 + Random().nextInt(5);
+    for (int i = 0; i < semanas; i++) {
+      tWeek++;
+      if (tWeek > 15) {
+        tWeek = 1;
+        tMonth++;
+        if (tMonth > 12) {
+          tMonth = 1;
+          tYear++;
+        }
+      }
+    }
+    currentOffer = FightOffer(rival, tWeek, tMonth, tYear, currentContractPurse);
+    _addSocialNews('${currentFighter.name} pide la revancha a $nombre. La promotora se pone a ello.');
+    return 'La promotora acepta. Recibirás la oferta formal contra $nombre.';
+  }
+
+  /// Monta la gala del año que termina. Solo la hay si estás nominado: si no, el
+  /// año se cierra con una noticia.
+  void _prepararGala(int ano) {
+    final f = currentFighter;
+    if (!isProfessional || f.history.isEmpty) return;
+    final List<FightRecord> delAno = f.history.where((r) => r.ano == ano).toList();
+    final rng = Random();
+
+    final League? liga = _ligaDelJugador;
+    final double nivel = liga?.acronym == 'UFA'
+        ? 1.0
+        : (liga?.acronym == 'PFC' || liga?.acronym == 'ONI' ? 0.7 : 0.4);
+
+    final List<Fighter> elite = _globalFighters
+        .where((x) => x.rank <= 3 && !identical(x, f))
+        .where((x) => const {'UFA', 'PFC', 'ONI'}.contains(x.leagueTag))
+        .toList()
+      ..shuffle(rng);
+    if (elite.length < 3) return;
+    int siguiente = 0;
+    NominadoPremio otro(double nota) {
+      final x = elite[siguiente++ % elite.length];
+      return NominadoPremio(
+        nombre: x.name,
+        detalle: '${x.leagueTag}, ${x.wins}-${x.losses}',
+        nota: nota,
+      );
+    }
+
+    PremioGala? premio(String titulo, String lema, double nota, String detalle) {
+      if (nota < 45) return null;
+      return PremioGala(
+        titulo: titulo,
+        lema: lema,
+        nominados: [
+          NominadoPremio(nombre: f.name, detalle: detalle, nota: nota, eresTu: true),
+          for (int i = 0; i < 3; i++) otro(50.0 + rng.nextInt(45)),
+        ]..sort((a, b) => b.nota.compareTo(a.nota)),
+      );
+    }
+
+    final List<FightRecord> ganadas = delAno.where((r) => r.result == 'W').toList();
+    final int perdidas = delAno.where((r) => r.result == 'L').length;
+    final int acabadas = ganadas.where((r) => isFinishMethod(r.method)).length;
+    final int titulos = ganadas.where((r) => r.porTitulo).length;
+
+    double mejorFinal(bool Function(FightRecord) tipo) {
+      double mejor = 0;
+      for (final r in ganadas.where(tipo)) {
+        mejor = max(mejor, (34 + (4 - r.round.clamp(1, 4)) * 12 + (r.porTitulo ? 16 : 0)) * nivel);
+      }
+      return mejor;
+    }
+
+    final FightRecord? guerra = delAno.where((r) => r.bono == bonoPelea).firstOrNull;
+    final bool joven = f.age <= 27 && f.proFights <= 12;
+
+    final List<PremioGala> premios = [
+      premio('Peleador del año', 'Quien mejor ha estado de enero a diciembre',
+          (ganadas.length * 16 + acabadas * 9 + titulos * 40 - perdidas * 16) * nivel,
+          '${ganadas.length}-$perdidas este año, $acabadas antes del límite'),
+      premio('KO del año', 'El nocaut que más veces se ha repetido',
+          mejorFinal((r) => isKoMethod(r.method)), 'Tu mejor nocaut del año'),
+      premio('Sumisión del año', 'La llave más limpia de la temporada',
+          mejorFinal((r) => r.method == 'SUB'), 'Tu mejor sumisión del año'),
+      if (joven)
+        premio('Revelación del año', 'El nombre que nadie conocía en enero',
+            (ganadas.length * 22 + (perdidas == 0 ? 12 : 0)) * max(nivel, 0.7),
+            '${f.age} años, ${f.wins}-${f.losses} de récord'),
+      if (guerra != null)
+        premio('Pelea del año', 'La noche que nadie se pudo sentar',
+            (66 + (guerra.porTitulo ? 16 : 0)) * max(nivel, 0.7), 'Contra ${guerra.opponentName}'),
+    ].whereType<PremioGala>().toList();
+
+    if (premios.isEmpty) {
+      _addSocialNews('${elite.first.name} es el Peleador del Año $ano.');
+      return;
+    }
+
+    // Proporcional a la promotora: 16.000 por un premio en la AFL eran diez
+    // bolsas.
+    final int dinero = liga?.acronym == 'UFA'
+        ? 40000
+        : (liga?.acronym == 'PFC' || liga?.acronym == 'ONI'
+            ? 25000
+            : (liga?.basePurse ?? 800).clamp(800, 15000));
+    for (final p in premios) {
+      if (!p.ganaste) continue;
+      palmares.insert(0, PremioGanado(ano, p.titulo));
+      apuntar('Premios', dinero);
+      bonusReputation += 2;
+      f.gainFollowers(25000);
+      _addSocialNews('${f.name} gana el premio a ${p.titulo} de $ano.');
+    }
+    galaPendiente = GalaAnual(ano: ano, premios: premios, dineroPorPremio: dinero);
+  }
+
+  /// La prensa vio otra pelea distinta a la de los jueces. Si te han robado te
+  /// llevas la simpatía del público; si el regalo te lo han hecho a ti, los
+  /// abucheos. En los dos casos el rival queda pendiente.
+  void _reaccionarAPolemica(Fighter rival, bool ganaste) {
+    final f = currentFighter;
+    if (!rivals.contains(rival.name)) rivals.add(rival.name);
+    if (ganaste) {
+      pressRating = (pressRating - 3).clamp(0, 100);
+      _addPost(
+        author: 'MMA Update',
+        handle: '@mmamgr',
+        content: 'Tarjetas polémicas: casi toda la prensa vio ganar a ${rival.name}, '
+            'pero los jueces se la dan a ${f.name}. Ya se pide la revancha.',
+      );
+    } else {
+      pressRating = (pressRating + 3).clamp(0, 100);
+      f.gainFollowers(12000);
+      _addPost(
+        author: 'MMA Update',
+        handle: '@mmamgr',
+        content: 'Robo en las tarjetas: casi toda la prensa dio ganador a ${f.name}. '
+            'Los aficionados piden la revancha contra ${rival.name}.',
+      );
+    }
+  }
+
+  /// Lo que deja una derrota por finalización. Es el ÚNICO sitio que lo aplica.
+  ///
+  /// Lo cobraban a la vez el motor y este Manager, así que un KO quitaba 10 de
+  /// barbilla en vez de 5 (medido: 42 de 42) y la retirada por daño llegaba con
+  /// tres nocauts. Una parada por cortes no deja daño cerebral: no resta nada.
+  void _aplicarSecuelas(String metodo) {
+    final String m = metodo.toUpperCase();
+    if (m.contains('CORTES') || m.contains('TOALLA')) return;
+    if (isKoMethod(metodo)) {
+      currentFighter.takePermanentDamage(1);
+    } else if (m.contains('SUB')) {
+      currentFighter.takePermanentDamage(2);
+    }
   }
 
   /// Cuánta cuerda te da la promotora antes de cortarte.
@@ -3479,6 +5336,7 @@ Manager({
       if (!isAFL || _terribleAflRuns >= 2) {
         // Segunda oportunidad desperdiciada en AFL, o cualquier otra liga → cortan
         promoterSatisfaction = (promoterSatisfaction - 35).clamp(0, 100);
+        rachaParaVolver[acronym] = isUFA ? 3 : 2;
         currentLeague = null;
         currentLeagueOffer = null;
         if (isUFA) {
@@ -3524,6 +5382,7 @@ Manager({
 
       if (_rng.nextInt(100) < releaseChance) {
         promoterSatisfaction = (promoterSatisfaction - 25).clamp(0, 100);
+        rachaParaVolver[acronym] = isUFA ? 3 : 2;
         currentLeague = null;
         currentLeagueOffer = null;
         if (isUFA) {
@@ -3574,6 +5433,9 @@ Manager({
     }
 
     if (currentFighter.winStreak >= 3) newPurse = (newPurse * 1.10).toInt();
+    // Cada renovación multiplicaba la anterior y no había techo: un veterano
+    // de la UFA cobraba siete millones al año.
+    newPurse = min(newPurse, techoDeBolsa(currentLeague!));
 
     currentLeagueOffer = LeagueOffer(currentLeague!, newFights, newPurse, isRenewal: true);
     currentLeague = null;
@@ -3695,35 +5557,92 @@ Manager({
   //      acantilado de fatiga. Ahora es un riesgo continuo y legible.
   // ========================================================================
 
-  /// Riesgo de lesión de una sesión, en % (0-45). [base] es el riesgo de esa
-  /// actividad para un peleador de referencia (resistencia 70) y sin fatiga.
-  /// Las lesiones crónicas recaen.
-  ///
-  /// `flaredWeeks` existía en el modelo desde el principio y no lo leía nadie:
-  /// las crónicas eran una lista decorativa en el perfil. Una rodilla tocada
-  /// no duele todos los días, pero un mal apoyo te quita una semana — y eso,
-  /// repetido, es lo que va cerrando una carrera.
-  void _tickChronicInjuries() {
-    if (currentFighter.chronicInjuries.isEmpty) return;
-    final rng = Random();
-
+  /// Cuenta atrás de las recaídas. Corre con el calendario, pero ya no puede
+  /// lesionar a nadie: antes este mismo tick tiraba el dado de recaída en
+  /// CADA avance, también al descansar, y por eso uno podía "lesionarse
+  /// descansando". Una rodilla tocada se resiente al exigirle, no en el sofá.
+  void _tickChronicCooldowns() {
     for (final ci in currentFighter.chronicInjuries) {
-      if (ci.flaredWeeks > 0) {
-        ci.flaredWeeks--;
-        continue;
-      }
-      // Una grave recae ~3 veces más que una leve. Entrenar cargado de fatiga
-      // lo dispara: es la forma de que no salga gratis apretar siempre.
-      final double prob = ci.peso * 0.6 + fatigue * 0.02;
+      if (ci.flaredWeeks > 0) ci.flaredWeeks--;
+    }
+  }
+
+  /// Recaída de una crónica. Solo se tira en sesiones de trabajo. Devuelve la
+  /// baja en avances, o 0 si esta vez la zona aguanta.
+  ///
+  /// Una grave recae ~3 veces más que una leve y la fatiga lo dispara: es la
+  /// forma de que no salga gratis apretar siempre con un cuerpo tocado.
+  int _tirarRecaida(Random rng) {
+    if (!isProfessional) return 0;
+    for (final ci in currentFighter.chronicInjuries) {
+      if (ci.flaredWeeks > 0) continue;
+      final double prob = ci.peso * 0.12 + fatigue * 0.005;
       if (rng.nextDouble() * 100 >= prob) continue;
 
-      ci.flaredWeeks = 2 + rng.nextInt(ci.peso);
+      ci.flaredWeeks = 20 + rng.nextInt(ci.peso * 10);
       final int baja = ci.peso >= 3 ? 2 : 1;
-      injuredWeeks = injuredWeeks < baja ? baja : injuredWeeks;
       _addSocialNews('${currentFighter.name} arrastra molestias: '
           'le ha vuelto a dar la ${_nombreZona(ci.location)}. '
           '${baja * 2} días de parón.');
+      return baja;
     }
+    return 0;
+  }
+
+  /// Baja de una lesión, en avances. Medido antes de este reparto: 9-12
+  /// lesiones al año con rutina normal y todas de 4 a 8 días. Lo que se ve en
+  /// un gimnasio de verdad son sobre todo molestias de un par de días, y muy
+  /// de vez en cuando algo que te para de verdad.
+  int _sortearBaja(Random rng) {
+    final int d = rng.nextInt(100);
+    if (d < 70) return 1 + rng.nextInt(2); // molestia: 2-4 días
+    if (d < 95) return 3 + rng.nextInt(3); // lesión: 6-10 días
+    return 8 + rng.nextInt(5); //             seria: 16-24 días
+  }
+
+  /// Las secuelas salen de lesiones que importan, no de cualquier tirón. Se
+  /// creaban en el 30% de las lesiones de entrenamiento: 1,7 al año.
+  void _quizaCronificar(int baja, Random rng) {
+    if (currentFighter.chronicInjuries.length >= 3) return;
+    final int prob = baja >= 8 ? 40 : (baja >= 3 ? 6 : 0);
+    if (rng.nextInt(100) >= prob) return;
+    final locs = InjuryLocation.values;
+    currentFighter.chronicInjuries.add(ChronicInjury(
+      locs[rng.nextInt(locs.length)],
+      baja >= 8 ? InjurySeverity.grave : InjurySeverity.moderada,
+    ));
+  }
+
+  /// Dado de lesión de una sesión de trabajo. Si pasa algo aplica la baja,
+  /// cancela la pelea si no llegas, avanza el día y devuelve el texto. Si no
+  /// pasa nada devuelve null y la sesión sigue.
+  String? _lesionDeSesion(double base, String etiqueta, Random rng) {
+    int baja = 0;
+    String titulo = etiqueta;
+    if (rng.nextDouble() * 100 < _sessionInjuryRisk(base)) {
+      baja = _sortearBaja(rng);
+      _quizaCronificar(baja, rng);
+    } else {
+      baja = _tirarRecaida(rng);
+      titulo = 'RECAÍDA';
+    }
+    if (baja == 0) return null;
+
+    if (injuredWeeks < baja) injuredWeeks = baja;
+    final int dias = baja * 2;
+
+    if (scheduledFight != null && weeksUntilFight() <= injuredWeeks) {
+      final String opp = scheduledFight!.opponent.name;
+      final bool wasImmaf = !isProfessional;
+      scheduledFight = null;
+      assignedReferee = null;
+      if (wasImmaf) _eliminateFromImmafByInjury();
+      advanceWeek();
+      final String extra = wasImmaf ? ' Has sido eliminado del IMAF.' : '';
+      return '$titulo: $dias días de baja. Combate vs $opp CANCELADO.$extra';
+    }
+    advanceWeek();
+    return '$titulo: Baja médica de $dias días.';
   }
 
   String _nombreZona(InjuryLocation l) {
@@ -3738,6 +5657,8 @@ Manager({
     }
   }
 
+  /// Riesgo de lesión de una sesión, en % (0-15). [base] es el riesgo de esa
+  /// actividad para un peleador de referencia (resistencia 70) y sin fatiga.
   double _sessionInjuryRisk(double base) {
     // Durante el torneo IMMAF no hay lesiones: es un torneo corto de tres
     // combates y una lesión ahí te elimina y te manda a profesional con el
@@ -3751,19 +5672,24 @@ Manager({
         .clamp(30.0, 120.0);
     // Cada punto de resistencia sobre 70 recorta un 1,2% del riesgo
     final double resMod = (1.0 - (resistance - 70.0) * 0.012).clamp(0.25, 1.8);
-    // La fatiga es el gran multiplicador: al 60% triplica el riesgo
-    final double fatMod = 1.0 + fatigue / 30.0;
+    // La fatiga es el gran multiplicador, y crece con el cuadrado: entrenar
+    // fresco casi no tiene riesgo (x1,25 al 20%) y apretar reventado sí que
+    // lo tiene (x5 al 80%). La lesión tiene que sentirse como consecuencia de
+    // lo que has hecho, no como un impuesto por entrenar.
+    final double f = fatigue / 40.0;
+    final double fatMod = 1.0 + f * f;
     // Lo que ya está roto se vuelve a romper: tres lesiones graves arrastradas
     // (carga 9) casi duplican el riesgo de la siguiente.
     final double cronMod = 1.0 + currentFighter.chronicBurden * 0.10;
-    return (base * resMod * fatMod * cronMod).clamp(0.0, 45.0);
+    return (base * resMod * fatMod * cronMod).clamp(0.0, 15.0);
   }
 
-  /// Riesgo base de cada actividad. El sparring escala con la calidad del
+  /// Riesgo base de cada actividad, calibrado para 1-2 lesiones al año con
+  /// una rutina sensata (eran 9-12). El sparring escala con la calidad del
   /// compañero: un campeón mundial te machaca de verdad.
-  static const double kInjuryRiskTraining = 2.5;
-  static const double kInjuryRiskCamp     = 3.0;
-  double _sparringInjuryBase(int qualityLevel) => 2.5 + qualityLevel * 1.3;
+  static const double kInjuryRiskTraining = 0.7;
+  static const double kInjuryRiskCamp     = 0.85;
+  double _sparringInjuryBase(int qualityLevel) => 0.8 + qualityLevel * 0.4;
 
   int _subSkillImproveChance(int currentValue) {
     final gq = playerGym != null
@@ -3782,8 +5708,9 @@ Manager({
     // 75→82: zona élite, requiere camp+gym+consistencia
     // 82+:   zona leyenda, solo con gym 5★ y years de dedicación
     double curve;
-    if (currentValue < 58)      curve = 0.85;  // Early: sube, pero no trivial
-    else if (currentValue < 62) curve = 0.65;  // Ya cuesta a 60
+    if (currentValue < 58) {
+      curve = 0.85;  // Early: sube, pero no trivial
+    } else if (currentValue < 62) curve = 0.65;  // Ya cuesta a 60
     else if (currentValue < 66) curve = 0.48;  // Zona media-baja
     else if (currentValue < 70) curve = 0.34;  // Cada punto = varias sesiones
     else if (currentValue < 73) curve = 0.23;  // Zona difícil
@@ -3841,8 +5768,32 @@ Manager({
     // recortaba a 36, igualándolo con un peleador correcto. Subido a 55, la
     // cola alta puede por fin despegar de verdad — es lo que permite que un
     // prospecto irrepetible entre en la UFC a los 22.
+    // Una sesión jugada (minijuegos) vale de ×0,7 a ×1,3; simulada, ×1.
+    // A dieta fuerte se entrena peor.
+    rawChance *= _calidadSesion * _factorDeDieta;
     return rawChance.clamp(1.0, 55.0).toInt();
   }
+
+  /// La calidad de la sesión en curso: 1 simulada, de 0,7 a 1,3 jugada.
+  double _calidadSesion = 1.0;
+
+  String _conCalidad(double calidad, String Function() sesion) {
+    _calidadSesion = calidad.clamp(0.5, 1.5);
+    try {
+      return sesion();
+    } finally {
+      _calidadSesion = 1.0;
+    }
+  }
+
+  /// Entrena hasta dos sub-habilidades. [calidad]: la de la sesión si se juega
+  /// el minijuego (de 0,7 a 1,3); simulada, 1.
+  String trainSubSkills(List<String> subSkillKeys, {double calidad = 1.0}) =>
+      _conCalidad(calidad, () => _entrenar(subSkillKeys));
+
+  /// Un día de campamento entrenando. [calidad], como en [trainSubSkills].
+  String conductCampWeekTrainingMulti(List<String> subSkillKeys, {double calidad = 1.0}) =>
+      _conCalidad(calidad, () => _entrenarCamp(subSkillKeys));
 
   /// Entrenamiento semanal normal: hasta 2 sub-habilidades.
   /// Reemplaza a conductTargetedTraining para el flujo de Inicio.
@@ -3868,7 +5819,6 @@ Manager({
     int baseChance = base.toInt().clamp(1, 60);
     bool strikingFocus  = keys.any((k) => [kJab,kCruzado,kGancho,kPatadas,kMovimiento].contains(k));
     bool grapplingFocus = keys.any((k) => [kDerribo,kClinch,kControlSuelo,kGuardWork].contains(k));
-    bool defFocus  = keys.any((k) => [kSprawl,kDefClinch].contains(k));
     // Cardio: cualquier entrenamiento lo desarrolla
     // El cardio respeta el techo de la carrera igual que el resto. Sin esto
     // se disparaba a 99 mientras el golpeo se quedaba en 65: un peleador con
@@ -3879,11 +5829,13 @@ Manager({
       f.cardio = (f.cardio + 1).clamp(1, techoCardio);
     }
     // Barbilla: golpeo y sparring (aguantar impactos)
-    if ((strikingFocus || sparringBonus) && rng.nextInt(100) < (baseChance ~/ 2) && f.chin < f.maxChin)
+    if ((strikingFocus || sparringBonus) && rng.nextInt(100) < (baseChance ~/ 2) && f.chin < f.maxChin) {
       f.chin = (f.chin + 1).clamp(1, f.maxChin);
+    }
     // Poder: striking y grappling explosivo
-    if ((strikingFocus || grapplingFocus) && rng.nextInt(100) < (baseChance ~/ 2) && f.power < f.maxPower)
+    if ((strikingFocus || grapplingFocus) && rng.nextInt(100) < (baseChance ~/ 2) && f.power < f.maxPower) {
       f.power = (f.power + 1).clamp(1, f.maxPower);
+    }
     // La visión de pelea NO se toca aquí. Se deriva de movimiento, trabajo de
     // guardia, defensa de sumisión y defensa de clinch en
     // syncStatsFromSubSkills(), que corre en cada sesión: cualquier punto que
@@ -3895,42 +5847,36 @@ Manager({
     // entrena las habilidades tácticas sube la visión, y la visión acelera
     // TODO el aprendizaje posterior. Saber qué entrenar se paga solo.
     // Disciplina: crece muy lentamente con cualquier entrenamiento
-    if (rng.nextInt(100) < (baseChance ~/ 4))
+    if (rng.nextInt(100) < (baseChance ~/ 4)) {
       f.discipline = (f.discipline + 1).clamp(1, 100);
+    }
   }
 
-  String trainSubSkills(List<String> subSkillKeys) {
-    if (injuredWeeks > 0) return 'Estas lesionado. Debes descansar.';
-    if (currentGym == null) return 'Unete a un gimnasio primero.';
-    if (fatigue >= 100) return 'Estas exhausto. Descansa antes de entrenar.';
+  /// Por qué no se puede entrenar ahora mismo, o null si se puede.
+  ///
+  /// Aviso del jugador: "he creado mi academia y no me deja avanzar días
+  /// entrenando fuera del campamento; descansando sí". Construir la academia
+  /// deja `currentGym` en null a propósito (para no cobrar dos cuotas) y esta
+  /// comprobación solo miraba el gimnasio de alquiler. Además fallaba en
+  /// silencio: el botón no decía nada.
+  String? motivoParaNoEntrenar(List<String> subSkillKeys) {
+    if (injuredWeeks > 0) return 'Estás lesionado. Debes descansar.';
+    if (currentGym == null && playerGym == null) return 'Únete a un gimnasio primero.';
+    if (fatigue >= 100) return 'Estás exhausto. Descansa antes de entrenar.';
     if (subSkillKeys.isEmpty) return 'Selecciona al menos 1 habilidad para entrenar.';
+    return null;
+  }
+
+  String _entrenar(List<String> subSkillKeys) {
+    final String? motivo = motivoParaNoEntrenar(subSkillKeys);
+    if (motivo != null) return motivo;
 
     currentFighter.initSubSkills();
     Random rng = Random();
 
-    // Check lesion
-    if (rng.nextDouble() * 100 < _sessionInjuryRisk(kInjuryRiskTraining)) {
-      injuredWeeks = 2 + rng.nextInt(3);
-      // 30% chance of chronic injury
-      if (Random().nextInt(100) < 30 && currentFighter.chronicInjuries.length < 3) {
-        final locs = InjuryLocation.values;
-        final loc = locs[Random().nextInt(locs.length)];
-        final sev = injuredWeeks >= 4 ? InjurySeverity.grave
-                    : injuredWeeks >= 2 ? InjurySeverity.moderada : InjurySeverity.leve;
-        currentFighter.chronicInjuries.add(ChronicInjury(loc, sev));
-      }
-      if (scheduledFight != null && weeksUntilFight() <= injuredWeeks) {
-        String opp = scheduledFight!.opponent.name;
-        bool wasImmaf = !isProfessional;
-        scheduledFight = null; assignedReferee = null;
-        if (wasImmaf) _eliminateFromImmafByInjury();
-        advanceWeek();
-        String extra = wasImmaf ? ' Has sido eliminado del IMAF.' : '';
-        return 'LESION GRAVE: ${injuredWeeks * 2} días de baja. Combate vs $opp CANCELADO.$extra';
-      }
-      advanceWeek();
-      return 'LESION: Baja médica de ${injuredWeeks * 2} días.';
-    }
+    final String? lesion =
+        _lesionDeSesion(kInjuryRiskTraining, 'LESIÓN', rng);
+    if (lesion != null) return lesion;
 
     List<String> improved = [];
     final Set<String> elegidas = subSkillKeys.take(2).toSet();
@@ -3969,6 +5915,7 @@ Manager({
     trainingSessions++;
 
     fatigue = (fatigue + 3.5 + Random().nextDouble() * 2.0).clamp(0.0, 100.0);
+    _sesionDeFuerza = true;
     advanceWeek();
 
     if (improved.isNotEmpty) {
@@ -3985,7 +5932,7 @@ Manager({
     if (cost < 0) return 'Esta habilidad ya esta en un nivel que solo el entrenamiento duro puede mejorar (+80).';
     if (money < cost) return 'Fondos insuficientes. Necesitas \$$cost.';
 
-    money -= cost;
+    apuntar('Entrenamiento', -cost);
     currentFighter.subSkills[subSkillKey] = (current + 1).clamp(1, 100);
     currentFighter.syncStatsFromSubSkills();
     return 'Inversion completada. ${kSubSkillNames[subSkillKey]} sube a ${currentFighter.subSkills[subSkillKey]!}.';
@@ -4015,6 +5962,7 @@ Manager({
     }
 
     fatigue = (fatigue + 2.8 + Random().nextDouble() * 2.0).clamp(0.0, 100.0);
+    _sesionDeFuerza = true;
     advanceWeek();
 
     String skillName = kSubSkillNames[subSkillKey] ?? subSkillKey;
@@ -4024,7 +5972,7 @@ Manager({
   }
 
   /// Camp semana: entrena hasta 3 sub-habilidades (versión multi).
-  String conductCampWeekTrainingMulti(List<String> subSkillKeys) {
+  String _entrenarCamp(List<String> subSkillKeys) {
     if (scheduledFight == null) return 'No hay pelea agendada para el campamento.';
     if (injuredWeeks > 0) return 'Estas lesionado. Solo puedes descansar.';
     if (subSkillKeys.isEmpty) return 'Selecciona al menos 1 habilidad para el camp.';
@@ -4033,20 +5981,9 @@ Manager({
     Random rng = Random();
 
     // El camp aprieta más que el entrenamiento normal: riesgo algo mayor
-    if (rng.nextDouble() * 100 < _sessionInjuryRisk(kInjuryRiskCamp)) {
-      injuredWeeks = 2 + rng.nextInt(3);
-      if (scheduledFight != null && weeksUntilFight() <= injuredWeeks) {
-        String opp = scheduledFight!.opponent.name;
-        bool wasImmaf2 = !isProfessional;
-        scheduledFight = null; assignedReferee = null;
-        if (wasImmaf2) _eliminateFromImmafByInjury();
-        advanceWeek();
-        String extra2 = wasImmaf2 ? ' Has sido eliminado del IMAF.' : '';
-        return 'LESION EN EL CAMP: $injuredWeeks semanas de baja. Combate vs $opp CANCELADO.$extra2';
-      }
-      advanceWeek();
-      return 'LESION EN EL CAMP: Baja médica de $injuredWeeks semanas.';
-    }
+    final String? lesionCamp =
+        _lesionDeSesion(kInjuryRiskCamp, 'LESIÓN EN EL CAMP', rng);
+    if (lesionCamp != null) return lesionCamp;
 
     // Fatiga muy alta cancela la pelea por riesgo físico (>= 85%)
     if (fatigue >= 85) {
@@ -4090,6 +6027,7 @@ Manager({
 
     // La fatiga sube un poco más por trabajar más habilidades
     fatigue = (fatigue + 2.5 + (subSkillKeys.length - 1) * 0.8 + Random().nextDouble() * 1.8).clamp(0.0, 100.0);
+    _sesionDeFuerza = true;
     advanceWeek();
 
     if (improved.isNotEmpty) {
@@ -4114,23 +6052,11 @@ Manager({
 
     // El sparring es lo más peligroso, y cuanto mejor el compañero, peor lo pasas
     Random rng = Random();
-    if (rng.nextDouble() * 100 <
-        _sessionInjuryRisk(_sparringInjuryBase(partner.qualityLevel))) {
-      injuredWeeks = 1 + rng.nextInt(3);
-      if (scheduledFight != null && weeksUntilFight() <= injuredWeeks) {
-        String opp = scheduledFight!.opponent.name;
-        bool wasImmaf3 = !isProfessional;
-        scheduledFight = null; assignedReferee = null;
-        if (wasImmaf3) _eliminateFromImmafByInjury();
-        advanceWeek();
-        String extra3 = wasImmaf3 ? ' Has sido eliminado del IMAF.' : '';
-        return 'LESION EN SPARRING: $injuredWeeks semanas de baja. Combate vs $opp CANCELADO.$extra3';
-      }
-      advanceWeek();
-      return 'LESION EN SPARRING: Baja médica de $injuredWeeks semanas.';
-    }
+    final String? lesionSparring = _lesionDeSesion(
+        _sparringInjuryBase(partner.qualityLevel), 'LESIÓN EN SPARRING', rng);
+    if (lesionSparring != null) return lesionSparring;
 
-    money -= partner.cost;
+    apuntar('Entrenamiento', -partner.cost);
     currentFighter.initSubSkills();
 
     // ── PROGRESIÓN DEL SPARRING ──────────────────────────────────────────
@@ -4171,6 +6097,7 @@ Manager({
     currentFighter.morale = (currentFighter.morale + moraleBoost).clamp(0, 100);
 
     fatigue = (fatigue + 6.0 + Random().nextDouble() * 4.0).clamp(0.0, 100.0); // sparring: 6-10
+    _sesionDeFuerza = true;
     advanceWeek();
 
     if (improved.isNotEmpty) {
@@ -4183,7 +6110,7 @@ Manager({
   String conductCampWeekRest() {
     fatigue = (fatigue - 8.6).clamp(0.0, 100.0); // 30÷3.5
     currentFighter.morale = (currentFighter.morale + 8).clamp(0, 100);
-    advanceWeek();
+    _avanzarDescansando();
     return 'Descanso 2 días. Fatiga baja a ${fatigue.toInt()}%. Moral recuperada.';
   }
 
@@ -4311,7 +6238,7 @@ Manager({
   String buildPlayerGym(String gymName) {
     if (playerGym != null) return 'Ya tienes tu gimnasio: ${playerGym!.name}.';
     if (money < playerGymBuildCost) return 'Necesitas \$$playerGymBuildCost. Tienes \$$money.';
-    money -= playerGymBuildCost;
+    apuntar('Negocios', -playerGymBuildCost);
     playerGym = PlayerGym(name: gymName);
     currentGym = null;
     _addSocialNews('¡${currentFighter.name} inaugura ${playerGym!.name}!');
@@ -4323,7 +6250,7 @@ Manager({
     if (playerGym!.isMaxLevel) return 'Tu gym ya está al máximo nivel.';
     final cost = playerGym!.upgradeCost!;
     if (money < cost) return 'Necesitas \$$cost. Tienes \$$money.';
-    money -= cost;
+    apuntar('Negocios', -cost);
     playerGym!.level++;
     playerGym!.baseMonthlyMaintenanceCost += 2000 * (playerGym!.level - 1);
     _addSocialNews('${playerGym!.name} sube a Nivel ${playerGym!.level}: ${playerGym!.levelLabel}.');
@@ -4333,8 +6260,9 @@ Manager({
   String hireCoach(Coach coach) {
     if (playerGym == null) return 'Primero construye tu gimnasio.';
     if (playerGym!.coaches.any((c) => c.name == coach.name)) return '${coach.name} ya está en el staff.';
-    if (currentFighter.reputation < coach.minReputation)
+    if (currentFighter.reputation < coach.minReputation) {
       return 'Necesitas ${coach.minReputation} de reputación para contratar a ${coach.name}.';
+    }
     playerGym!.coaches.add(coach);
     _addSocialNews('${coach.name} se une a ${playerGym!.name} como ${coach.role}.');
     return '${coach.name} contratado.';
@@ -4352,7 +6280,7 @@ Manager({
     if (playerGym == null) return 'Primero construye tu gimnasio.';
     if (playerGym!.facilities.any((f) => f.name == facility.name)) return '${facility.name} ya instalado.';
     if (money < facility.cost) return 'Necesitas \$${facility.cost}. Tienes \$$money.';
-    money -= facility.cost;
+    apuntar('Negocios', -facility.cost);
     playerGym!.facilities.add(facility);
     return '${facility.icon} ${facility.name} instalado. Mant: \$${facility.monthlyMaintenance}/mes.';
   }
@@ -4374,28 +6302,66 @@ Manager({
     );
   }
 
+  /// Deja la pelea entre dos peleadores del mundo en el historial de ambos.
+  void _anotarPeleaNpc(Fighter ganador, Fighter perdedor, League liga, Random rng,
+      {bool titulo = false}) {
+    final double d = rng.nextDouble();
+    final String metodo = d < 0.32 ? 'KO' : (d < 0.52 ? 'SUB' : 'DEC');
+    final int asalto = metodo == 'DEC' ? (titulo ? 5 : 3) : 1 + rng.nextInt(titulo ? 5 : 3);
+    for (final (yo, otro, res) in [(ganador, perdedor, 'W'), (perdedor, ganador, 'L')]) {
+      anotarPelea(
+          yo,
+          FightRecord(
+            opponentName: otro.name,
+            result: res,
+            method: metodo,
+            round: asalto,
+            leagueName: liga.name,
+            ano: year,
+            mes: month,
+            porTitulo: titulo,
+          ));
+    }
+  }
+
   void _simulateNpcRankedFights() {
     final rng = Random();
     for (final league in availableLeagues) {
-      if (league.prestige < 20) continue;
+      if (league.prestige < kPrestigioPeleasSemanales) continue;
       final roster = getLeagueRanking(league);
       if (roster.length < 4) continue;
-      if (rng.nextInt(100) >= 15) continue;
+      // Era un 15% por avance: más de cinco peleas al año por cada top 10.
+      if (rng.nextInt(100) >= 7) continue;
+      // Tu rival firmado está en su campamento: no pelea con nadie hasta la fecha.
+      final String? firmado = scheduledFight?.opponent.name;
       final eligible = roster.where((f) =>
-          f.name != currentFighter.name && f.rank >= 1 && f.rank <= 10).toList();
+          f.name != currentFighter.name && f.name != firmado &&
+          f.rank >= 1 && f.rank <= 10).toList();
       if (eligible.length < 2) continue;
       eligible.shuffle(rng);
-      final fA = eligible[0]; final fB = eligible[1];
+      final fA = eligible[0];
+      // Si el top 10 solo pelea entre sí es suma cero: a la larga todos rondan
+      // el 50% y sale un #3 con 18-19. La mitad de las veces se mide con alguien
+      // de abajo, que es de donde sale el récord de los que están arriba.
+      final abajo = roster.where((f) =>
+          f.name != currentFighter.name && f.name != firmado && f.rank > 10).toList();
+      final bool contraAbajo = abajo.isNotEmpty && rng.nextBool();
+      final Fighter fB =
+          contraAbajo ? abajo[rng.nextInt(abajo.length)] : eligible[1];
       final scoreA = (fA.striking + fA.grappling + fA.cardio) + rng.nextInt(40);
       final scoreB = (fB.striking + fB.grappling + fB.cardio) + rng.nextInt(40);
       final winner = scoreA >= scoreB ? fA : fB;
       final loser  = scoreA >= scoreB ? fB : fA;
       winner.wins++; loser.losses++;
-      if (winner.rank > loser.rank && loser.rank > 0) {
-        final tmp = winner.rank; winner.rank = loser.rank; loser.rank = tmp;
-      } else if (loser.rank <= 5 && winner.rank == 99) {
+      _anotarPeleaNpc(winner, loser, league, rng);
+      // Esta rama iba detrás del intercambio de puestos y nunca se ejecutaba: un
+      // sin ranking que ganaba a un #2 se quedaba su puesto y el #2 caía de golpe
+      // a sin ranking. De ahí salían los rivales "unranked" de la élite.
+      if (winner.rank == 99) {
         winner.rank = (loser.rank + 1).clamp(1, 15);
         loser.rank = (loser.rank + 2).clamp(1, 15);
+      } else if (winner.rank > loser.rank && loser.rank > 0) {
+        final tmp = winner.rank; winner.rank = loser.rank; loser.rank = tmp;
       }
       if (roster.isNotEmpty) _compactRoster(roster, currentFighter);
     }
@@ -4485,21 +6451,42 @@ Manager({
   // --- SISTEMA KOTS (TORNEO UNDERGROUND) ---
   // ========================================================================
 
+  /// Avance absoluto a partir del cual puede volver a llamar el K.O.T.S.
+  /// 0 = todavía no se ha armado el primer enfriamiento.
+  int kotsNextOffer = 0;
+
+  /// Dos años de calendario entre una oferta y la siguiente.
+  static const int kKotsCooldown = 360;
+
   void tryGenerateKotsOffer() {
     if (_kotsRound >= 0) return;           // Ya en torneo
     if (pendingEvent != null) return;      // Evento pendiente
     if (scheduledFight != null) return;    // Pelea ya firmada
 
+    // Nadie te llama para un torneo clandestino en tu primer año de profesional.
+    if (kotsNextOffer == 0) {
+      kotsNextOffer = currentAbsWeek + 180;
+      return;
+    }
+    if (currentAbsWeek < kotsNextOffer) return;
+
     final isUFA = currentLeague?.acronym == 'UFA';
     final hasContract = currentLeague != null;
     final rng = Random();
 
+    // Tiene que ser una rareza. Esto iba por avance, a 15 avances el mes:
+    // sin contrato era un 20% (te caía casi seguro en cuanto quedabas libre) y
+    // en una liga un 3% (más de cuatro veces al año). Ahora, con contrato, sale
+    // en torno a una vez cada cuatro años, y en la UFA casi nunca.
     double chance;
-    if (!hasContract)  chance = 0.20;  // 20%/semana libre
-    else if (!isUFA)   chance = 0.03;  // 3% en ligas menores
-    else               chance = 0.015; // 1.5% en UFC — raro pero ocurre
+    if (!hasContract) {
+      chance = 0.002;
+    } else if (!isUFA)   chance = 0.0015;
+    else               chance = 0.0005;
 
     if (rng.nextDouble() > chance) return;
+
+    kotsNextOffer = currentAbsWeek + kKotsCooldown;
 
     final String riskWarning = isUFA
         ? '\n\n⚠️ ATENCIÓN: La UFA prohíbe explícitamente este tipo de eventos. Si te descubren, podrían cortarte.'
@@ -4566,6 +6553,7 @@ Manager({
 
   void resolveKotsFight(bool playerWon, String method) {
     clearWeightCutEffects();
+    if (!playerWon) _aplicarSecuelas(method);
     final rng = Random();
 
     // Mejoras físicas siempre, aunque pierdas — el combate endurece
@@ -4654,8 +6642,11 @@ Manager({
   void updatePressRating(bool won, String method, {bool isTitleFight = false, bool isRival = false}) {
     int delta = 0;
     if (won) {
-      if (isFinishMethod(method)) delta = 5;
-      else delta = -1; // Decisiones aburren a la prensa
+      if (isFinishMethod(method)) {
+        delta = 5;
+      } else {
+        delta = -1; // Decisiones aburren a la prensa
+      }
     } else {
       delta = -5;
     }
@@ -4668,9 +6659,9 @@ Manager({
 
     // Hitos de prensa
     if (pressRating >= 70 && prevRating < 70) {
-      _addSocialNews('📰 ${currentFighter.name} alcanza nivel ESTRELLA en los medios (${pressRating}). La prensa grande ya habla de él.');
+      _addSocialNews('📰 ${currentFighter.name} alcanza nivel ESTRELLA en los medios ($pressRating). La prensa grande ya habla de él.');
     } else if (pressRating >= 90 && prevRating < 90) {
-      _addSocialNews('📺 Nivel ÉLITE de prensa (${pressRating}): ${currentFighter.name} es portada en todos los medios del deporte de combate.');
+      _addSocialNews('📺 Nivel ÉLITE de prensa ($pressRating): ${currentFighter.name} es portada en todos los medios del deporte de combate.');
     }
   }
 
@@ -4773,14 +6764,31 @@ class CareerSummary {
 
 /// Lo que la UI necesita saber de una pelea ya resuelta para poder avisar al
 /// jugador. El resto de consecuencias ya están aplicadas en el `Manager`.
+/// Tu historia contra un rival.
+class CaraACara {
+  final String nombre;
+
+  /// De la última pelea a la primera.
+  final List<FightRecord> peleas;
+  final bool esRival;
+
+  CaraACara(this.nombre, this.peleas, {this.esRival = false});
+
+  int get ganadas => peleas.where((r) => r.result == 'W').length;
+  int get perdidas => peleas.where((r) => r.result == 'L').length;
+  int get empates => peleas.where((r) => r.result == 'D').length;
+}
+
 class FightSettlement {
   final int ppvBonus;
   final bool perkUnlocked;
   final String? breakthroughNotice;
+  final int dineroBono;
 
   const FightSettlement({
     required this.ppvBonus,
     required this.perkUnlocked,
     this.breakthroughNotice,
+    this.dineroBono = 0,
   });
 }

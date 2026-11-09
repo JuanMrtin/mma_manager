@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
+import 'package:mma_manager/gym.dart';
 
 Fighter _f() => Fighter(
       name: 'Yo', nickname: '', age: 26,
@@ -81,28 +82,52 @@ void main() {
               'rendimiento: sano $subidasSano vs roto $subidasRoto');
     });
 
-    test('las crónicas recaen y cuestan días de parón', () {
+    test('las crónicas recaen al entrenar y cuestan días de parón', () {
       int carrerasConRecaida = 0;
 
-      for (int r = 0; r < 40; r++) {
+      for (int r = 0; r < 60; r++) {
         final m = _m(cronicas: [
           ChronicInjury(InjuryLocation.rodilla, InjurySeverity.grave),
         ]);
+        m.currentGym = starterGym;
         bool recayo = false;
-        for (int i = 0; i < 40; i++) {
+        for (int i = 0; i < 300; i++) {
           m.pendingEvent = null;
-          final antes = m.injuredWeeks;
-          m.advanceWeek();
-          if (m.injuredWeeks > antes) recayo = true;
+          m.fatigue = 30;
+          if (m.injuredWeeks > 0) {
+            m.descansarLesionado();
+            continue;
+          }
+          final texto = m.trainSubSkills(['jab']);
+          if (texto.startsWith('RECAÍDA')) recayo = true;
         }
         if (recayo) carrerasConRecaida++;
       }
 
       expect(carrerasConRecaida, greaterThan(10),
           reason: 'una rodilla grave tiene que volver a dar la lata alguna '
-              'vez en 40 avances; si no, `flaredWeeks` sigue muerto');
-      expect(carrerasConRecaida, lessThan(40),
+              'vez en año y medio; si no, `flaredWeeks` sigue muerto');
+      expect(carrerasConRecaida, lessThan(60),
           reason: 'pero no puede ser una baja permanente disfrazada');
+    });
+
+    test('descansando no se recae nunca, por muy roto que estés', () {
+      for (int r = 0; r < 30; r++) {
+        final m = _m(cronicas: [
+          ChronicInjury(InjuryLocation.rodilla, InjurySeverity.grave),
+          ChronicInjury(InjuryLocation.hombro, InjurySeverity.grave),
+          ChronicInjury(InjuryLocation.espalda, InjurySeverity.grave),
+        ]);
+        m.fatigue = 95;
+        for (int i = 0; i < 40; i++) {
+          m.pendingEvent = null;
+          final antes = m.injuredWeeks;
+          m.restFighter();
+          expect(m.injuredWeeks, lessThanOrEqualTo(antes),
+              reason: 'quien descansa no se lesiona: eso es lo que reportó '
+                  'el jugador, y salía de tirar el dado en cada avance');
+        }
+      }
     });
 
     test('sin crónicas no hay recaídas', () {

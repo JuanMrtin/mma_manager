@@ -7,7 +7,6 @@
 // el literal, y estos viven en un mapa. Por eso llevan huecos `{at}`/`{def}`
 // que se rellenan al leerlas. Una traducción que se deje un hueco sin poner
 // deja la frase coja, y eso es lo que cazan estos tests.
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mma_manager/app_lang.dart';

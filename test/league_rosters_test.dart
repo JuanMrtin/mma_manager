@@ -9,7 +9,6 @@
 // Este test recorre TODAS las ligas y TODAS las divisiones y exige que la
 // promotora encuentre gente suya.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
@@ -38,9 +37,12 @@ void main() {
   test('cada promotora cubre varias divisiones', () {
     final base = generateDatabase();
     const sinRosterPropio = {'IMAF', 'AFL', 'HDH'};
+    // Entraron al peinar el ligero: el resto de sus pesos llega con cada repaso.
+    const soloLigeros = {'SLV', 'JSK', 'BKC', 'FUR', 'HXM', 'FNT', 'LGA', 'GWR'};
 
     for (final liga in availableLeagues) {
       if (sinRosterPropio.contains(liga.acronym)) continue;
+      if (soloLigeros.contains(liga.acronym)) continue;
       final divisiones = base
           .where((f) => _perteneceA(f, liga))
           .map((f) => f.weightClass)

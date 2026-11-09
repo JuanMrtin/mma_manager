@@ -124,23 +124,23 @@ void main() {
       expect(m.currentFighter.rank, 0, reason: 'el cinturón es tuyo');
     });
 
-    test('las ligas de entrada no reparten título', () {
+    test('la AFL reparte cinturón: su aspirante #1 llega a pelearlo', () {
+      // El jugador: "en AFL no sale campeón, sale 1, 2, 3...". La AFL real
+      // corona campeones; aquí no tenía cinturón.
       final m = _en('AFL', 80);
-      m.currentFighter.rank = 1;
-      m.currentFighter.history.insert(
-          0,
-          FightRecord(
-              opponentName: 'X', result: 'W', method: 'KO',
-              round: 1, leagueName: m.currentLeague!.name));
+      // Se llega a #1 como en la partida: ganándole al #1.
+      final uno = m.getLeagueRanking(m.currentLeague!).firstWhere((f) => f.rank == 1);
+      _ganar(m, uno);
+      expect(m.currentFighter.rank, 1);
       int g = 0;
       while (m.currentOffer == null && g < 150) {
         m.pendingEvent = null;
         m.advanceWeek();
         g++;
       }
-      expect(m.currentOffer?.opponent.rank, isNot(0),
-          reason: 'la AFL no tiene campeón: emparejar por rango 0 ahí sería '
-              'inventarse un cinturón que no existe');
+      expect(m.currentOffer?.opponent.rank, 0,
+          reason: 'el #1 que viene de ganar opta al título');
+      expect(m.esPeleaPorTitulo(m.currentOffer!.opponent), isTrue);
     });
   });
 }

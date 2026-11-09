@@ -1,0 +1,554 @@
+// Paleta, formas y tema global. ESTE FICHERO ES LA PALANCA: cambiar un valor
+// aquí repinta la app entera sin tocar ni una pantalla.
+//
+// Dirección de arte: NOCHE DE VELADA. Heredada de la retransmisión de Draft to
+// Glory (negro neutro, bloques planos, Oswald en cursiva para titulares y
+// cifras, sin halos ni cristal), con dos ideas propias del deporte:
+//
+//   · La forma de firma es el OCTÓGONO: las tarjetas y los botones llevan las
+//     cuatro esquinas achaflanadas, como la jaula, no redondeadas.
+//   · El color lo pone tu promotora (ver `PromoSkin`). Estas constantes son la
+//     base neutra y los semánticos.
+//
+// Las tipografías van empaquetadas en `assets/fonts/`: no se descarga nada en
+// tiempo de ejecución.
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import '../widgets/sfx_hooks.dart';
+import 'app_transitions.dart';
+import 'promo_skin.dart';
+
+class AppColors {
+  static const bg = Color(0xFF07080A);
+  static const surface = Color(0xFF0E1013);
+  static const card = Color(0xFF14171B);
+  static const cardHigh = Color(0xFF1B1F25);
+  static const border = Color(0xFF2A2E35);
+  static const borderStrong = Color(0xFF3A3F48);
+
+  /// Tiza: el neutro de los acentos. Es el color de la lona.
+  static const chalk = Color(0xFFF4F2EC);
+
+  /// Rojo de la jaula: identidad del juego fuera de cualquier promotora.
+  static const cageRed = Color(0xFFE5182F);
+
+  /// Esquina azul: siempre el rival.
+  static const cornerBlue = Color(0xFF3D8BFF);
+  static const cornerRed = Color(0xFFFF4D5E);
+
+  static const success = Color(0xFF2EDB7B);
+  static const danger = Color(0xFFFF4040);
+  static const warning = Color(0xFFFF9A1F);
+
+  /// Oro de cinturón: títulos, dinero y estatus.
+  static const gold = Color(0xFFF6C744);
+
+  /// Sumisiones y todo lo que pasa en el suelo.
+  static const violet = Color(0xFFB07CFF);
+
+  static const text = Color(0xFFFFFFFF);
+  static const silver = Color(0xFFC6CAD1);
+  static const muted = Color(0xFF8A8F98);
+  static const faint = Color(0xFF5C616B);
+}
+
+/// Familias de respaldo: dibuja los emojis del texto como iconos propios (ver
+/// `assets/fonts/GameIcons.otf`, de Draft to Glory).
+const List<String> kEmojiIconFallback = ['GameIcons'];
+
+class AppSpace {
+  static const xs = 4.0;
+  static const sm = 8.0;
+  static const md = 12.0;
+  static const lg = 16.0;
+  static const xl = 24.0;
+}
+
+/// Tamaño del corte de cada superficie. No hay radios: es la forma de Draft to
+/// Glory, lados rectos y solo una esquina cortada.
+class AppCut {
+  static const chip = 0.0;
+  static const small = 8.0;
+  static const button = 12.0;
+  static const card = 14.0;
+  static const hero = 14.0;
+}
+
+/// Duraciones y curvas. Reservadas aquí para que no haya números sueltos.
+class AppMotion {
+  static const press = Duration(milliseconds: 110);
+  static const quick = Duration(milliseconds: 180);
+  static const medium = Duration(milliseconds: 320);
+  static const slow = Duration(milliseconds: 550);
+
+  /// Lo que tarda en leerse cada tarjeta de los jueces.
+  static const lectura = Duration(milliseconds: 1100);
+  static const enter = Curves.easeOutCubic;
+
+  /// Un único sitio donde preguntar si se anima. Con "reducir movimiento" del
+  /// sistema, todo aparece ya colocado.
+  static Duration of(BuildContext context, Duration full) =>
+      (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : full;
+}
+
+Color statColor(num v, {num good = 75, num ok = 60}) {
+  if (v >= good) return AppColors.success;
+  if (v >= ok) return AppColors.gold;
+  return AppColors.danger;
+}
+
+/// La forma de botones, tarjetas y diálogos, la misma de Draft to Glory:
+/// rectángulo de lados rectos con solo la esquina inferior derecha cortada.
+class CorteBorder extends OutlinedBorder {
+  final double cut;
+
+  const CorteBorder({this.cut = AppCut.card, super.side = BorderSide.none});
+
+  Path _path(Rect r, [double inset = 0]) {
+    final q = r.deflate(inset);
+    final c = math.min(cut, q.shortestSide / 2);
+    return Path()
+      ..moveTo(q.left, q.top)
+      ..lineTo(q.right, q.top)
+      ..lineTo(q.right, q.bottom - c)
+      ..lineTo(q.right - c, q.bottom)
+      ..lineTo(q.left, q.bottom)
+      ..close();
+  }
+
+  @override
+  EdgeInsetsGeometry get dimensions => EdgeInsets.all(side.width);
+
+  @override
+  OutlinedBorder copyWith({BorderSide? side}) =>
+      CorteBorder(cut: cut, side: side ?? this.side);
+
+  @override
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) =>
+      _path(rect, side.width);
+
+  @override
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) => _path(rect);
+
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
+    if (rect.isEmpty || side.style == BorderStyle.none) return;
+    canvas.drawPath(
+      _path(rect, side.width / 2),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = side.width
+        ..color = side.color,
+    );
+  }
+
+  @override
+  ShapeBorder scale(double t) => CorteBorder(cut: cut * t, side: side.scale(t));
+
+  @override
+  bool operator ==(Object other) =>
+      other is CorteBorder && other.cut == cut && other.side == side;
+
+  @override
+  int get hashCode => Object.hash(cut, side);
+}
+
+/// El octágono de verdad: solo para el emblema del peleador y la jaula.
+class OctagonBorder extends OutlinedBorder {
+  final double cut;
+
+  const OctagonBorder({this.cut = AppCut.card, super.side = BorderSide.none});
+
+  Path _path(Rect r, [double inset = 0]) {
+    final q = r.deflate(inset);
+    final c = math.min(cut, q.shortestSide / 2);
+    return Path()
+      ..moveTo(q.left + c, q.top)
+      ..lineTo(q.right - c, q.top)
+      ..lineTo(q.right, q.top + c)
+      ..lineTo(q.right, q.bottom - c)
+      ..lineTo(q.right - c, q.bottom)
+      ..lineTo(q.left + c, q.bottom)
+      ..lineTo(q.left, q.bottom - c)
+      ..lineTo(q.left, q.top + c)
+      ..close();
+  }
+
+  @override
+  EdgeInsetsGeometry get dimensions => EdgeInsets.all(side.width);
+
+  @override
+  OutlinedBorder copyWith({BorderSide? side}) =>
+      OctagonBorder(cut: cut, side: side ?? this.side);
+
+  @override
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) =>
+      _path(rect, side.width);
+
+  @override
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) => _path(rect);
+
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
+    if (rect.isEmpty || side.style == BorderStyle.none) return;
+    canvas.drawPath(
+      _path(rect, side.width / 2),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = side.width
+        ..color = side.color,
+    );
+  }
+
+  @override
+  ShapeBorder scale(double t) => OctagonBorder(cut: cut * t, side: side.scale(t));
+
+  @override
+  bool operator ==(Object other) =>
+      other is OctagonBorder && other.cut == cut && other.side == side;
+
+  @override
+  int get hashCode => Object.hash(cut, side);
+}
+
+/// La "barra inclinada" de los rótulos de televisión.
+class SlashMark extends StatelessWidget {
+  final Color color;
+  final double width;
+  final double height;
+  const SlashMark({super.key, required this.color, this.width = 9, this.height = 13});
+
+  @override
+  Widget build(BuildContext context) {
+    return Transform(
+      transform: Matrix4.skewX(-0.32),
+      alignment: Alignment.center,
+      child: Container(width: width, height: height, color: color),
+    );
+  }
+}
+
+class AppTheme {
+  static PromoSkin get skin => PromoSkin.current;
+
+  /// Titulares: Oswald condensada. La cursiva da la inclinación de rótulo
+  /// deportivo.
+  static TextStyle display(
+      {double size = 22, Color? color, double? spacing, FontWeight? weight, bool italic = true}) {
+    return TextStyle(
+      fontFamily: 'Oswald',
+      fontSize: size,
+      color: color ?? AppColors.text,
+      letterSpacing: spacing ?? 0.6,
+      fontWeight: weight ?? FontWeight.w700,
+      fontStyle: italic ? FontStyle.italic : FontStyle.normal,
+      height: 1.1,
+    );
+  }
+
+  static TextStyle body({double size = 13, Color? color, FontWeight? weight, double? height}) {
+    return TextStyle(
+      fontFamily: 'Roboto',
+      fontSize: size,
+      color: color ?? AppColors.silver,
+      fontWeight: weight ?? FontWeight.w400,
+      height: height ?? 1.35,
+    );
+  }
+
+  /// Cifras tabulares: los números son protagonistas en este estilo.
+  static TextStyle stat({double size = 28, Color? color, double? spacing}) {
+    return TextStyle(
+      fontFamily: 'Oswald',
+      fontSize: size,
+      color: color ?? AppColors.text,
+      fontWeight: FontWeight.w700,
+      letterSpacing: spacing ?? 0,
+      height: 1.0,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
+  }
+
+  /// Rótulo pequeño de dato.
+  static TextStyle label({double size = 10, Color? color}) {
+    return TextStyle(
+      fontFamily: 'Roboto',
+      fontSize: size,
+      color: color ?? AppColors.muted,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 1.2,
+      height: 1.15,
+    );
+  }
+
+  /// Superficie estándar de la app.
+  static ShapeDecoration panel({
+    Color? color,
+    Color? border,
+    double cut = AppCut.card,
+    double width = 1,
+    Gradient? gradient,
+  }) {
+    return ShapeDecoration(
+      color: gradient == null ? (color ?? AppColors.card) : null,
+      gradient: gradient,
+      shape: CorteBorder(
+        cut: cut,
+        side: BorderSide(color: border ?? AppColors.border, width: width),
+      ),
+    );
+  }
+
+  /// Fondo de pantalla: negro con un velo muy leve del color de la promotora.
+  static LinearGradient stageGradient({Color? glow}) {
+    final g = glow ?? skin.primary;
+    return LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Color.alphaBlend(g.withValues(alpha: 0.10), AppColors.bg), AppColors.bg, AppColors.bg],
+      stops: const [0.0, 0.32, 1.0],
+    );
+  }
+
+  /// Cabecera de sección: barra inclinada, rótulo en cursiva y regla que corre
+  /// hasta el borde.
+  /// La esquina del rival: azul, salvo que la promotora del jugador ya vista de
+  /// azul. Entonces va en rojo: como en una velada, una esquina de cada color.
+  static Color get rival {
+    final double tono = HSLColor.fromColor(skin.ink).hue;
+    return tono >= 185 && tono <= 265 ? AppColors.cornerRed : AppColors.cornerBlue;
+  }
+
+  static Widget sectionHeader(String label, {Color? color, Widget? trailing}) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpace.md, top: AppSpace.xs),
+      child: LayoutBuilder(
+        builder: (_, caja) => Row(children: [
+          SlashMark(color: color ?? skin.ink),
+          const SizedBox(width: 9),
+          // Un Flexible junto al Expanded de la raya repartiría el sitio a medias
+          // y dejaría un hueco tras el título.
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: caja.maxWidth * 0.68),
+            child: Text(label.toUpperCase(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: display(size: 14, spacing: 1)),
+          ),
+          const SizedBox(width: 10),
+          Expanded(child: Container(height: 1, color: AppColors.border)),
+          if (trailing != null) ...[const SizedBox(width: 10), trailing],
+        ]),
+      ),
+    );
+  }
+
+  /// Cabecera de pantalla: titular enorme en cursiva con la barra de la
+  /// promotora debajo.
+  static Widget screenHeader(String title, {String? subtitle, List<Widget>? actions}) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpace.lg, top: 2),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (subtitle != null) ...[
+                Text(subtitle, style: body(size: 12, color: AppColors.muted), maxLines: 1, overflow: TextOverflow.ellipsis),
+                const SizedBox(height: 4),
+              ],
+              Text(title.toUpperCase(),
+                  style: display(size: 30, spacing: 0.5),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis),
+              const SizedBox(height: 8),
+              Row(children: [
+                SlashMark(color: skin.primary, width: 46, height: 4),
+                const SizedBox(width: 5),
+                SlashMark(color: skin.secondary.withValues(alpha: 0.85), width: 12, height: 4),
+              ]),
+            ],
+          ),
+        ),
+        if (actions != null) ...actions,
+      ]),
+    );
+  }
+
+  static Widget _primaryBackground(BuildContext context, Set<WidgetState> states, Widget? child) {
+    final disabled = states.contains(WidgetState.disabled);
+    final pressed = states.contains(WidgetState.pressed);
+    final base = skin.primary;
+    final color = disabled
+        ? AppColors.card
+        : pressed
+            ? Color.alphaBlend(Colors.black.withValues(alpha: 0.22), base)
+            : base;
+    return ColoredBox(color: color, child: child);
+  }
+
+  static Widget _secondaryBackground(BuildContext context, Set<WidgetState> states, Widget? child) {
+    final pressed = states.contains(WidgetState.pressed);
+    return ColoredBox(color: pressed ? AppColors.card : AppColors.surface, child: child);
+  }
+
+  static ThemeData get theme {
+    final base = ThemeData.dark(useMaterial3: true);
+    return base.copyWith(
+      scaffoldBackgroundColor: AppColors.bg,
+      pageTransitionsTheme: kBroadcastPageTransitions,
+      splashFactory: const SfxSplashFactory(),
+      colorScheme: base.colorScheme.copyWith(
+        brightness: Brightness.dark,
+        surface: AppColors.card,
+        onSurface: AppColors.text,
+        primary: AppColors.chalk,
+        onPrimary: AppColors.bg,
+        secondary: AppColors.cageRed,
+        onSecondary: Colors.white,
+        error: AppColors.danger,
+        outline: AppColors.border,
+        surfaceContainerHighest: AppColors.cardHigh,
+        onSurfaceVariant: AppColors.silver,
+      ),
+      textTheme: base.textTheme.apply(
+        fontFamily: 'Roboto',
+        fontFamilyFallback: kEmojiIconFallback,
+        bodyColor: AppColors.text,
+        displayColor: AppColors.text,
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.bg,
+        foregroundColor: AppColors.text,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+        surfaceTintColor: Colors.transparent,
+        shape: Border(bottom: BorderSide(color: AppColors.border)),
+        titleTextStyle: TextStyle(
+          fontFamily: 'Oswald',
+          color: AppColors.text,
+          fontSize: 19,
+          fontWeight: FontWeight.w700,
+          fontStyle: FontStyle.italic,
+          letterSpacing: 1.0,
+        ),
+        iconTheme: IconThemeData(color: AppColors.text),
+      ),
+      cardTheme: const CardThemeData(
+        color: AppColors.card,
+        elevation: 0,
+        shadowColor: Color(0x00000000),
+        surfaceTintColor: Colors.transparent,
+        shape: CorteBorder(side: BorderSide(color: AppColors.border)),
+        margin: EdgeInsets.only(bottom: 14),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          disabledBackgroundColor: AppColors.surface,
+          disabledForegroundColor: AppColors.muted,
+          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 18),
+          shape: const CorteBorder(cut: AppCut.button),
+          textStyle: const TextStyle(
+              fontFamily: 'Oswald', fontSize: 18, letterSpacing: 1.2,
+              fontWeight: FontWeight.w700, fontStyle: FontStyle.italic),
+          elevation: 0,
+        ).copyWith(
+          backgroundBuilder: _primaryBackground,
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.disabled) ? AppColors.muted : PromoSkin.current.onPrimary,
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.text,
+          disabledForegroundColor: AppColors.muted,
+          side: const BorderSide(color: AppColors.borderStrong),
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+          shape: const CorteBorder(cut: AppCut.button),
+          textStyle: const TextStyle(
+              fontFamily: 'Oswald', fontSize: 15, letterSpacing: 1.0,
+              fontWeight: FontWeight.w600, fontStyle: FontStyle.italic),
+        ).copyWith(backgroundBuilder: _secondaryBackground),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.silver,
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+          textStyle: const TextStyle(fontFamily: 'Oswald', fontWeight: FontWeight.w600, letterSpacing: 0.8),
+        ),
+      ),
+      inputDecorationTheme: const InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.surface,
+        hintStyle: TextStyle(color: AppColors.muted, fontSize: 14),
+        labelStyle: TextStyle(color: AppColors.silver, fontSize: 14),
+        contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        border: OutlineInputBorder(borderRadius: BorderRadius.zero, borderSide: BorderSide(color: AppColors.border)),
+        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.zero, borderSide: BorderSide(color: AppColors.border)),
+        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.zero, borderSide: BorderSide(color: AppColors.chalk, width: 1.5)),
+        errorBorder: OutlineInputBorder(borderRadius: BorderRadius.zero, borderSide: BorderSide(color: AppColors.danger, width: 1.5)),
+      ),
+      dialogTheme: const DialogThemeData(
+        backgroundColor: AppColors.card,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        shadowColor: Color(0x00000000),
+        shape: CorteBorder(cut: AppCut.hero, side: BorderSide(color: AppColors.borderStrong)),
+        titleTextStyle: TextStyle(
+            fontFamily: 'Oswald', color: AppColors.text, fontWeight: FontWeight.w700,
+            fontSize: 22, letterSpacing: 0.8, fontStyle: FontStyle.italic),
+        contentTextStyle: TextStyle(color: AppColors.silver, fontSize: 14, height: 1.5),
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: AppColors.card,
+        surfaceTintColor: Colors.transparent,
+        modalBackgroundColor: AppColors.card,
+        showDragHandle: true,
+        dragHandleColor: AppColors.border,
+        shape: Border(top: BorderSide(color: AppColors.border)),
+      ),
+      snackBarTheme: const SnackBarThemeData(
+        backgroundColor: AppColors.cardHigh,
+        contentTextStyle: TextStyle(color: AppColors.text, fontFamily: 'Roboto'),
+        shape: CorteBorder(cut: AppCut.button, side: BorderSide(color: AppColors.borderStrong)),
+        behavior: SnackBarBehavior.floating,
+      ),
+      chipTheme: const ChipThemeData(
+        backgroundColor: AppColors.surface,
+        labelStyle: TextStyle(color: AppColors.text, fontSize: 12),
+        side: BorderSide(color: AppColors.border),
+        shape: CorteBorder(cut: AppCut.chip),
+        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      ),
+      dividerTheme: const DividerThemeData(color: AppColors.border, thickness: 1, space: 1),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: AppColors.chalk,
+        linearTrackColor: Color(0xFF22262C),
+        linearMinHeight: 5,
+        borderRadius: BorderRadius.zero,
+        circularTrackColor: Color(0xFF22262C),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return PromoSkin.current.onPrimary;
+          return AppColors.muted;
+        }),
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return PromoSkin.current.primary;
+          return AppColors.border;
+        }),
+      ),
+      iconTheme: const IconThemeData(color: AppColors.silver, size: 22),
+      listTileTheme: const ListTileThemeData(
+        iconColor: AppColors.silver,
+        textColor: AppColors.text,
+        subtitleTextStyle: TextStyle(color: AppColors.muted, fontSize: 12),
+      ),
+    );
+  }
+}

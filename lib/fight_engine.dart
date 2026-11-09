@@ -1,7 +1,8 @@
 import 'dart:math';
 import 'fighter.dart';
-import 'app_lang.dart';
+import 'judges.dart';
 import 'narrativa.dart';
+import 'premios.dart';
 import 'shop.dart';
 
 enum Tactic { balanced, seekKnockout, takedownHeavy, keepDistance }
@@ -32,29 +33,37 @@ class ScoutReport {
     List<String> strengths = [];
     List<String> weaknesses = [];
 
-    if (f.striking >= 80)       strengths.add("Striking de élite");
-    else if (f.striking <= 55)  weaknesses.add("Striking deficiente");
+    if (f.striking >= 80) {
+      strengths.add("Striking de élite");
+    } else if (f.striking <= 55)  weaknesses.add("Striking deficiente");
 
-    if (f.grappling >= 80)      strengths.add("Control y lucha dominante");
-    else if (f.grappling <= 55) weaknesses.add("Lucha débil");
+    if (f.grappling >= 80) {
+      strengths.add("Control y lucha dominante");
+    } else if (f.grappling <= 55) weaknesses.add("Lucha débil");
 
-    if (f.submissions >= 80)    strengths.add("Especialista en sumisiones");
-    else if (f.submissions <= 50) weaknesses.add("Sin amenaza real en sumisiones");
+    if (f.submissions >= 80) {
+      strengths.add("Especialista en sumisiones");
+    } else if (f.submissions <= 50) weaknesses.add("Sin amenaza real en sumisiones");
 
-    if (f.takedownDefense >= 85) strengths.add("Defensa de derribo élite");
-    else if (f.takedownDefense <= 55) weaknesses.add("Vulnerable a los derribos");
+    if (f.takedownDefense >= 85) {
+      strengths.add("Defensa de derribo élite");
+    } else if (f.takedownDefense <= 55) weaknesses.add("Vulnerable a los derribos");
 
-    if (f.power >= 85)          strengths.add("Poder de KO descomunal");
-    else if (f.power <= 55)     weaknesses.add("Sin poder de KO real");
+    if (f.power >= 85) {
+      strengths.add("Poder de KO descomunal");
+    } else if (f.power <= 55)     weaknesses.add("Sin poder de KO real");
 
-    if (f.cardio >= 85)         strengths.add("Motor de resistencia infinito");
-    else if (f.cardio <= 55)    weaknesses.add("Se cansa rápido");
+    if (f.cardio >= 85) {
+      strengths.add("Motor de resistencia infinito");
+    } else if (f.cardio <= 55)    weaknesses.add("Se cansa rápido");
 
-    if (f.chin >= 85)           strengths.add("Barbilla de granito");
-    else if (f.chin <= 60)      weaknesses.add("Barbilla frágil — objetivo prioritario");
+    if (f.chin >= 85) {
+      strengths.add("Barbilla de granito");
+    } else if (f.chin <= 60)      weaknesses.add("Barbilla frágil — objetivo prioritario");
 
-    if (f.fightIq >= 85)        strengths.add("IQ de pelea muy alto");
-    else if (f.fightIq <= 55)   weaknesses.add("Predecible tácticamente");
+    if (f.fightIq >= 85) {
+      strengths.add("IQ de pelea muy alto");
+    } else if (f.fightIq <= 55)   weaknesses.add("Predecible tácticamente");
 
     // Estilo predominante
     String style = _inferStyle(f);
@@ -125,7 +134,10 @@ class ScoutReport {
 // ENGINE DE PELEA — con realismo en resultados y varianza
 // ============================================================
 class FightEngine {
-  final Random rng = Random();
+  final Random rng;
+
+  /// `rng` permite reproducir una pelea entera con una semilla en los tests.
+  FightEngine({Random? rng}) : rng = rng ?? Random();
 
   // ----------------------------------------------------------------
   // VARIABLES PÚBLICAS DE ESTADO
@@ -138,6 +150,65 @@ class FightEngine {
   String matchResult = "";
   Fighter? fightWinner;
   String winMethod = "";
+
+  /// Cómo acabó, para enseñarlo: "TKO" o el tipo de decisión de los jueces.
+  String detalleFinal = "";
+
+  /// El desenlace, para guardarlo: una pelea terminada no se vuelve a disputar
+  /// aunque la app se cierre antes de anotarla.
+  Map<String, dynamic> desenlace(Fighter ladoA) => {
+        'gana': isDraw ? 'nadie' : (wonBy(ladoA) ? 'a' : 'b'),
+        'metodo': winMethod,
+        'detalle': detalleFinal,
+        'asalto': asaltoFinal,
+      };
+
+  void aplicarDesenlace(Map<String, dynamic> d, Fighter ladoA, Fighter ladoB) {
+    final Object? gana = d['gana'];
+    isFinished = true;
+    fightWinner = gana == 'a' ? ladoA : (gana == 'b' ? ladoB : null);
+    winMethod = d['metodo'] as String? ?? '';
+    detalleFinal = d['detalle'] as String? ?? '';
+    currentRound = d['asalto'] as int? ?? 1;
+  }
+
+  /// El asalto en el que acabó. Tras una decisión `currentRound` ya vale uno más
+  /// que el último disputado.
+  int get asaltoFinal => min(currentRound, maxRounds);
+
+  /// La esquina tira la toalla: el combate acaba aquí y gana el rival por TKO.
+  /// Es la única salida de una pelea empezada; sin ella bastaba con pulsar
+  /// atrás para borrar una derrota que venía de camino.
+  void tirarToalla(Fighter rival) {
+    if (isFinished) return;
+    isFinished = true;
+    fightWinner = rival;
+    winMethod = "TKO (Toalla)";
+    detalleFinal = "TKO";
+  }
+
+  /// Resultado oficial. Es lo ÚNICO que deben leer la UI, el récord y el
+  /// historial. Antes cada sitio comparaba `fightWinner?.name == player.name`
+  /// por su cuenta, y un final sin ganador contaba como derrota.
+  bool get isDraw => isFinished && fightWinner == null;
+  bool wonBy(Fighter f) => identical(fightWinner, f);
+
+  /// Índice del juez cuya tarjeta enseña el marcador en vivo.
+  ///
+  /// Con tres jueces, el que marca la diferencia central es el que decide: si
+  /// va con A, al menos dos van con A. Enseñar su tarjeta garantiza que lo que
+  /// el jugador lee al final no contradice el veredicto. Antes se enseñaba la
+  /// suma de las tres, y en un 0,6% de las decisiones el marcador te daba
+  /// ganador y el resultado oficial decía derrota.
+  int get _juezCentral {
+    final orden = [0, 1, 2]
+      ..sort((a, b) => (judgeScoresA[a] - judgeScoresB[a])
+          .compareTo(judgeScoresA[b] - judgeScoresB[b]));
+    return orden[1];
+  }
+
+  int get liveScoreA => judgeScoresA[_juezCentral];
+  int get liveScoreB => judgeScoresB[_juezCentral];
 
   // ----------------------------------------------------------------
   // ESTADÍSTICAS DETALLADAS
@@ -177,8 +248,74 @@ class FightEngine {
   // por los derribos DE ESA RONDA y no por los de toda la pelea.
   int _prevKdA = 0;          int _prevKdB = 0;
 
-  // Jueces con nombre real — 3 jueces independientes
-  static const List<String> judgeNames = ['Adelaide Bird', 'Dave Moretto', 'Glenn Trowley'];
+  // Por minuto dentro del asalto, para saber cuánto duró el dominio y qué
+  // recuerda el juez del final.
+  final List<double> _minutosA = [];
+  final List<double> _minutosB = [];
+  double _minDanoA = 0, _minDanoB = 0;
+  int _minSigA = 0, _minSigB = 0;
+  int _minTdA = 0, _minTdB = 0;
+  int _minCtrlA = 0, _minCtrlB = 0;
+  int _prevSubA = 0, _prevSubB = 0;
+
+  /// Los tres jueces de esta pelea.
+  late final List<Juez> jueces = Juez.sortear(rng);
+  List<String> get judgeNames => [for (final j in jueces) j.nombre];
+
+  /// Todos los asaltos que se puntuaron, tal como los vieron los jueces.
+  final List<ResumenAsalto> asaltos = [];
+
+  // Faltas: los puntos que quita el árbitro valen en las tres tarjetas.
+  final List<Falta> faltas = [];
+  int _quitadosAsaltoA = 0, _quitadosAsaltoB = 0;
+  int get puntosQuitadosA => _quitados(true);
+  int get puntosQuitadosB => _quitados(false);
+  int _quitados(bool deA) =>
+      faltas.where((f) => f.deA == deA && f.castigo == CastigoFalta.punto).length;
+
+  // Cómo vio la pelea la prensa de la grada, cuando va a las tarjetas.
+  static const int medios = 10;
+  int prensaA = 0, prensaB = 0, prensaTablas = 0;
+  bool? _ganaAOficial;
+
+  /// Casi toda la prensa vio otro resultado que el de los jueces.
+  bool get decisionPolemica {
+    if (prensaA + prensaB + prensaTablas == 0) return false;
+    final bool? gana = _ganaAOficial;
+    if (gana == null) return prensaA >= 8 || prensaB >= 8;
+    return (gana ? prensaA : prensaB) <= 2;
+  }
+
+  /// La pelea acabó en las tarjetas y las tarjetas están: una pelea recuperada de
+  /// una app cerrada solo conserva el final.
+  bool get seLeenTarjetas =>
+      roundScoresA.isNotEmpty && (winMethod == 'DEC' || winMethod == 'DRAW');
+
+  /// Si esta pelea se lleva el bono de la velada. Una guerra lo da a los dos,
+  /// ganen o pierdan; el final de lujo solo al que lo firma.
+  String bonoDeLaNoche(Fighter yo) {
+    final int dramaA = knockdownsA * 2 + subAttemptsA;
+    final int dramaB = knockdownsB * 2 + subAttemptsB;
+    final bool guerra = dramaA >= 2 && dramaB >= 2 && sigStrikesA + sigStrikesB >= 40;
+    if (guerra && rng.nextDouble() < 0.6) return bonoPelea;
+    final bool finalDeLujo = wonBy(yo) && isFinishMethod(winMethod) && asaltoFinal == 1;
+    if (finalDeLujo && rng.nextDouble() < 0.5) return bonoActuacion;
+    return '';
+  }
+
+  /// Decisión y tarjetas en una línea, para el historial.
+  /// Por qué una pelea se quedó sin resultado, en una frase para el jugador.
+  String motivoSinResultado = '';
+
+  String get resumenOficial {
+    if (winMethod == 'NC') return detalleFinal;
+    if (!seLeenTarjetas) return '';
+    final tarjetas = [
+      for (int j = 0; j < jueces.length; j++) '${judgeScoresA[j]}-${judgeScoresB[j]}',
+    ];
+    return '$detalleFinal · ${tarjetas.join(', ')}';
+  }
+
   List<String> judgesScorecards = [];
   // Puntuación acumulada por juez [juez0, juez1, juez2]
   List<int> judgeScoresA = [0, 0, 0];
@@ -384,9 +521,9 @@ class FightEngine {
     // El ruido de 50 es demasiado para stats ~70. Reducimos a 30 y añadimos
     // más peso a las stats reales para que la superioridad se note.
     // Iniciativa: incluye grappling para que grapplers dominen el ritmo también
-    double _bestOffenseA = (fighterA.striking * strikingModA > fighterA.grappling)
+    double bestOffenseA = (fighterA.striking * strikingModA > fighterA.grappling)
         ? fighterA.striking * strikingModA : fighterA.grappling.toDouble();
-    double _bestOffenseB = (fighterB.striking * strikingModB > fighterB.grappling)
+    double bestOffenseB = (fighterB.striking * strikingModB > fighterB.grappling)
         ? fighterB.striking * strikingModB : fighterB.grappling.toDouble();
     // Momentum gives a subtle edge to whoever is controlling the fight
     final double momBonusA = 1.0 + momentumA.clamp(-1.0, 1.0) * 0.07;
@@ -398,9 +535,9 @@ class FightEngine {
     // minutos, y encima conectaba menos cuando le tocaba. Los dos efectos se
     // multiplican, y de ahí salía que un 70 le ganara 6 peleas de cada 100 a
     // un 80. Con 55, el peor lleva el ritmo 1 de cada 3 minutos.
-    double initA = (fighterA.fightIq * 0.35 + _bestOffenseA * 0.40 + fighterA.cardio * 0.25)
+    double initA = (fighterA.fightIq * 0.35 + bestOffenseA * 0.40 + fighterA.cardio * 0.25)
         * fatigueA * moraleModA * momBonusA + rng.nextInt(40);
-    double initB = (fighterB.fightIq * 0.35 + _bestOffenseB * 0.40 + fighterB.cardio * 0.25)
+    double initB = (fighterB.fightIq * 0.35 + bestOffenseB * 0.40 + fighterB.cardio * 0.25)
         * fatigueB * moraleModB * momBonusB + rng.nextInt(40);
     aHasInitiative = initA > initB || (initA == initB && rng.nextBool());
 
@@ -467,6 +604,12 @@ class FightEngine {
       return "$narrative\n\n*** FIN DEL COMBATE ***";
     }
 
+    final String? falta = _revisarFaltas(fighterA, tacticA, fighterB, tacticB);
+    if (falta != null) {
+      narrative += "\n$falta";
+      if (isFinished) return "$narrative\n\n*** FIN DEL COMBATE ***";
+    }
+
     if (rng.nextInt(100) < 10) {
       if (roundDamageA + roundDamageB > 30) {
         narrative += "\n${crowdCheers[rng.nextInt(crowdCheers.length)]}";
@@ -491,7 +634,7 @@ class FightEngine {
       if (fightWinner != null) {
         isFinished = true;
         winMethod = "KO";
-        if (fightWinner != fighterA) fighterA.takePermanentDamage(1);
+        if (narrative.contains("TKO")) detalleFinal = "TKO";
         String method = narrative.contains("TKO") ? "TKO (R$currentRound, 0$currentMinute:00)"
             : "KO (R$currentRound, 0$currentMinute:00)";
         _generatePostFightStats(fighterA, fighterB, method);
@@ -503,7 +646,6 @@ class FightEngine {
       if (fightWinner != null) {
         isFinished = true;
         winMethod = "SUB";
-        if (fightWinner != fighterA) fighterA.takePermanentDamage(2);
         _generatePostFightStats(fighterA, fighterB, "Sumisión por Tap (R$currentRound, 0$currentMinute:00)");
         return true;
       }
@@ -513,7 +655,6 @@ class FightEngine {
       if (fightWinner != null) {
         isFinished = true;
         winMethod = "SUB";
-        if (fightWinner != fighterA) fighterA.takePermanentDamage(1);
         _generatePostFightStats(fighterA, fighterB, "Sumisión Técnica (R$currentRound, 0$currentMinute:00)");
         return true;
       }
@@ -532,7 +673,6 @@ class FightEngine {
       fightWinner = fighterB;
       isFinished = true;
       winMethod = "KO";
-      fighterA.takePermanentDamage(1);
       _generatePostFightStats(fighterA, fighterB, "KO (R$currentRound, 0$currentMinute:00)");
       return true;
     }
@@ -540,12 +680,55 @@ class FightEngine {
       fightWinner = fighterA;
       isFinished = true;
       winMethod = "KO";
-      fighterB.takePermanentDamage(1);
       _generatePostFightStats(fighterA, fighterB, "KO (R$currentRound, 0$currentMinute:00)");
       return true;
     }
 
+    // Red de seguridad: lo de arriba reconoce el final por las palabras de la
+    // frase. Un ganador decidido cierra la pelea aunque la frase cambie, por
+    // ejemplo al traducir la narración.
+    if (fightWinner != null) {
+      isFinished = true;
+      winMethod = "KO";
+      detalleFinal = "TKO";
+      _generatePostFightStats(fighterA, fighterB, "TKO (R$currentRound, 0$currentMinute:00)");
+      return true;
+    }
+
     return false;
+  }
+
+  /// Qué plan sigue un peleador que no maneja el jugador, según cómo va el
+  /// combate. Es lo que haría su esquina entre asaltos.
+  Tactic decidirTactica(Fighter yo, Fighter rival, {required bool esLadoA}) {
+    // Preferencia base según estilo
+    final bool esGrappler = yo.grappling > yo.striking + 10;
+    final bool esStriker = yo.striking > yo.grappling + 10;
+    final bool tienePegada = yo.power >= 80;
+
+    // Estado de salud
+    final bool tocado = yo.currentHeadHealth < 40;
+    final bool rivalTocado = rival.currentHeadHealth < 40;
+    final bool cansado = yo.currentStamina < 35;
+
+    // Si va perdiendo en los jueces y quedan 1-2 asaltos, busca el final
+    final bool pierdePuntos = esLadoA ? liveScoreB > liveScoreA : liveScoreA > liveScoreB;
+    if (pierdePuntos && currentRound >= maxRounds - 1 && !cansado) {
+      return esGrappler ? Tactic.takedownHeavy : Tactic.seekKnockout;
+    }
+    if (tocado) return esGrappler ? Tactic.takedownHeavy : Tactic.keepDistance;
+    if (rivalTocado && tienePegada) return Tactic.seekKnockout;
+    if (rivalTocado && esGrappler) return Tactic.takedownHeavy;
+    if (cansado && esStriker) return Tactic.keepDistance;
+    if (esGrappler && !cansado) return Tactic.takedownHeavy;
+    if (esStriker && tienePegada && !cansado) return Tactic.seekKnockout;
+
+    // Sin nada claro: equilibrado, con algo de varianza
+    final int tirada = rng.nextInt(100);
+    if (tirada < 50) return Tactic.balanced;
+    if (tirada < 70) return Tactic.keepDistance;
+    if (tirada < 85) return Tactic.seekKnockout;
+    return Tactic.takedownHeavy;
   }
 
   // ================================================================
@@ -741,7 +924,11 @@ String _executeStriking(
 
       if (attacker.hasPerk(Perk.manosDePiedra) && damage > 20) damage += 5;
 
-      if (aHasInitiative) roundDamageA += damage; else roundDamageB += damage;
+      if (aHasInitiative) {
+        roundDamageA += damage;
+      } else {
+        roundDamageB += damage;
+      }
 
       if (target < 55) {
         defender.currentHeadHealth -= damage;
@@ -768,7 +955,11 @@ String _executeStriking(
 
         if (defender.currentHeadHealth <= 0) {
           defender.currentHeadHealth = 0;
-          if (aHasInitiative) knockdownsA++; else knockdownsB++;
+          if (aHasInitiative) {
+            knockdownsA++;
+          } else {
+            knockdownsB++;
+          }
           fightWinner = attacker;
           return _getKOSentence(attacker.name, defender.name, numStrikes);
         }
@@ -843,7 +1034,11 @@ String _executeStriking(
             .clamp(0.0, 88.0);
 
         if (rng.nextDouble() * 100 < kdChance) {
-          if (aHasInitiative) knockdownsA++; else knockdownsB++;
+          if (aHasInitiative) {
+            knockdownsA++;
+          } else {
+            knockdownsB++;
+          }
 
           // ── EL CRITERIO DEL ÁRBITRO ─────────────────────────────────
           // El estilo inclina la parada; no la decide. Cuando el árbitro se
@@ -1195,7 +1390,11 @@ String _executeStriking(
     } else {
       currentState = FightState.groundSideControl;
       _groundStaleMinutes = 0;
-      if (aDominates) takedownsA++; else takedownsB++;
+      if (aDominates) {
+        takedownsA++;
+      } else {
+        takedownsB++;
+      }
       return "${dominator.name} usa un barrido de Judo desde el clinch y lanza "
           "a ${dominated.name} de espaldas al suelo.";
     }
@@ -1277,7 +1476,11 @@ String _executeStriking(
   // SUMISIONES
   // ================================================================
   String _executeSubmission(Fighter top, Fighter bottom, int topChin, int botChin) {
-    if (aHasInitiative) subAttemptsA++; else subAttemptsB++;
+    if (aHasInitiative) {
+      subAttemptsA++;
+    } else {
+      subAttemptsB++;
+    }
 
     // Ruido reducido: las sumisiones dependen más del sub stat real
     // Varianza alta en sumisiones: el underdog puede escapar de situaciones difíciles
@@ -1320,13 +1523,14 @@ String _executeStriking(
     // se resuelve a golpes, no atrapando el cuello ocho veces seguidas.
     //
     // Ahora es una probabilidad con techo. El que sabe más sigue entrando
-    // mucho más a menudo, pero por bueno que sea nunca pasa del 40% en un
+    // mucho más a menudo, pero por bueno que sea nunca pasa del 52% en un
     // intento suelto: defenderse de una llave es de las cosas que mejor se
     // le dan hasta a un peleador superado.
     final double ventajaSub = subAtk - subDef;
-    // Base subida de 16 a 19 por el mismo motivo que la de los derribos: al
-    // reducir el ruido por minuto, las sumisiones bajaron del 11% al 7%.
-    final double probSub = (19.0 + ventajaSub * 0.45).clamp(2.0, 42.0);
+    // Base y techo calibrados con 6.000 peleas de la base entre rivales de la
+    // misma liga: con 19/42 salía un 11% de sumisiones y un 57% de decisiones;
+    // con 33/52, un 18% y un 52% (UFC: 20% y 47%). El reparto de KO no cambia.
+    final double probSub = (33.0 + ventajaSub * 0.45).clamp(2.0, 52.0);
     final bool entra = rng.nextDouble() * 100 < probSub;
 
     if (entra && ventajaSub > 30) {
@@ -1353,7 +1557,11 @@ String _executeStriking(
             "${bottom.name} TAPEA por el dolor insoportable. Sumisión!";
       }
     } else if (subAtk > subDef) {
-      if (aHasInitiative) roundDamageA += 2; else roundDamageB += 2;
+      if (aHasInitiative) {
+        roundDamageA += 2;
+      } else {
+        roundDamageB += 2;
+      }
       return "Susto inmenso! ${top.name} intenta el $subType casi lo logra, "
           "pero ${bottom.name} defiende en el ultimo segundo.";
     } else {
@@ -1396,7 +1604,11 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     top.currentStamina -= 4.0;
     _groundStaleMinutes = 0;
 
-    if (aHasInitiative) roundDamageA += damage; else roundDamageB += damage;
+    if (aHasInitiative) {
+      roundDamageA += damage;
+    } else {
+      roundDamageB += damage;
+    }
 
     // PERK: Codo de Acero
     // Misma regla que de pie: la piel del de abajo decide. Los codos desde
@@ -1528,6 +1740,7 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
   void _advanceClock(Fighter fighterA, Fighter fighterB) {
     if (isFinished) return;
 
+    _anotarMinuto();
     currentMinute++;
     if (currentMinute > 5) {
       _scoreTheRound(fighterA, fighterB);
@@ -1643,148 +1856,62 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     }
   }
 
+  /// Anota lo que hizo cada uno en el minuto que acaba de terminar.
+  void _anotarMinuto() {
+    _minutosA.add((roundDamageA - _minDanoA) * 1.30 +
+        (sigStrikesA - _minSigA) * 1.25 +
+        (takedownsA - _minTdA) * 9.0 +
+        (roundControlA - _minCtrlA) * 0.45);
+    _minutosB.add((roundDamageB - _minDanoB) * 1.30 +
+        (sigStrikesB - _minSigB) * 1.25 +
+        (takedownsB - _minTdB) * 9.0 +
+        (roundControlB - _minCtrlB) * 0.45);
+    _minDanoA = roundDamageA;
+    _minDanoB = roundDamageB;
+    _minSigA = sigStrikesA;
+    _minSigB = sigStrikesB;
+    _minTdA = takedownsA;
+    _minTdB = takedownsB;
+    _minCtrlA = roundControlA;
+    _minCtrlB = roundControlB;
+  }
+
+  LadoAsalto _ladoDelAsalto({required bool esA}) {
+    final List<double> propios = esA ? _minutosA : _minutosB;
+    final List<double> ajenos = esA ? _minutosB : _minutosA;
+    int minutos = 0;
+    for (int i = 0; i < propios.length; i++) {
+      if (propios[i] > ajenos[i] + 2) minutos++;
+    }
+    return LadoAsalto(
+      dano: esA ? roundDamageA : roundDamageB,
+      golpes: esA ? sigStrikesA - _prevSigA : sigStrikesB - _prevSigB,
+      derribos: esA ? takedownsA - _prevTdA : takedownsB - _prevTdB,
+      caidas: esA ? knockdownsA - _prevKdA : knockdownsB - _prevKdB,
+      sumisiones: esA ? subAttemptsA - _prevSubA : subAttemptsB - _prevSubB,
+      control: esA ? roundControlA : roundControlB,
+      presion: esA ? roundPressureA : roundPressureB,
+      ultimoMinuto: propios.isEmpty ? 0 : propios.last,
+      minutos: minutos,
+    );
+  }
+
   void _scoreTheRound(Fighter fighterA, Fighter fighterB) {
-    // `_advanceClock` puntúa la ronda ANTES de hacer `currentRound++`, así que
-    // aquí `currentRound` ya es la ronda que se acaba de juzgar. El `- 1` que
-    // había etiquetaba la primera ronda como "R0" en las tarjetas oficiales.
-    final int roundNum = currentRound;
-    // Scoring real: golpes significantes 50%, daño 30%, control 20%
-    // Los sig strikes son el criterio primario en MMA moderno (Unified Rules)
-    final int roundKdA = knockdownsA - _prevKdA;
-    final int roundKdB = knockdownsB - _prevKdB;
-    final int roundSigA = sigStrikesA - _prevSigA;
-    final int roundSigB = sigStrikesB - _prevSigB;
-    final int roundTdA = takedownsA - _prevTdA;
-    final int roundTdB = takedownsB - _prevTdB;
+    final resumen = ResumenAsalto(
+      numero: currentRound,
+      a: _ladoDelAsalto(esA: true),
+      b: _ladoDelAsalto(esA: false),
+      deduccionesA: _quitadosAsaltoA,
+      deduccionesB: _quitadosAsaltoB,
+    );
+    asaltos.add(resumen);
 
-    // Criterios de las Reglas Unificadas, en su orden real de prioridad:
-    //
-    //   1. Golpeo y lucha efectivos → DAÑO primero, volumen después
-    //   2. Agresividad efectiva     → quién presiona y dicta el ritmo
-    //   3. Control de la zona       → posición dominante y derribos
-    //
-    // Antes la fórmula era `sig*2.0 + daño*0.35 + control*0.25`: puro volumen,
-    // con el daño pesando seis veces menos que los golpes contados. Un
-    // peleador que repartía cien toques flojos ganaba a uno que hacía daño de
-    // verdad. Y ni los derribos ni la presión aparecían por ningún lado, que
-    // es justo lo que un juez mira cuando el golpeo va parejo.
-    // El daño pasó de 0,55 a 1,30 y el volumen de 1,55 a 1,25. El comentario
-    // de arriba ya decía que el criterio era "daño primero, volumen después",
-    // pero los números decían lo contrario: el volumen pesaba casi tres veces
-    // más que el daño.
-    //
-    // La consecuencia iba mucho más allá de las tarjetas. Como las decisiones
-    // son el 70% de las peleas y se decidían por recuento de golpes, TODO lo
-    // que no fuera golpear o luchar dejaba de importar. Medido subiendo +12
-    // puntos sobre un clon: golpeo 74%, lucha 66%... pero pegada 46%,
-    // mandíbula 51% y defensa de derribo 47%. Es decir, ruido: pegar fuerte o
-    // tener mandíbula solo servía en el 30% de peleas que acaban antes.
-    //
-    // Con el daño por delante, la pegada y la mandíbula puntúan en todas las
-    // peleas, no solo en las que hay KO.
-    // El derribo subió de 7,0 a 9,0 y el control de 0,30 a 0,45 al mismo
-    // tiempo que el daño. Si no, poner el daño por delante habría hundido de
-    // rebote al luchador: el que controla cinco minutos arriba hace poco daño
-    // pero gana la ronda en cualquier tarjeta real, y sin este ajuste salir a
-    // buscar el derribo pasaba a ser el peor plan del juego.
-    double totalEffortA = roundDamageA * 1.30 +
-        roundSigA * 1.25 +
-        roundTdA * 9.0 +
-        roundControlA * 0.45 +
-        roundPressureA * 0.9;
-    double totalEffortB = roundDamageB * 1.30 +
-        roundSigB * 1.25 +
-        roundTdB * 9.0 +
-        roundControlB * 0.45 +
-        roundPressureB * 0.9;
-    double diff = totalEffortA - totalEffortB;
-
-    // Cada juez vota independientemente con ligera variación (realismo)
-    List<int> thisRoundA = [];
-    List<int> thisRoundB = [];
-
-    for (int j = 0; j < 3; j++) {
-      int pA = 10; int pB = 10;
-
-      // ── LO QUE VE CADA JUEZ ──────────────────────────────────────────
-      // El margen de error era proporcional a la diferencia: `|diff|*0.25 + 3`.
-      // Con la escala de esfuerzo actual, dos golpes significativos de más ya
-      // valen 3,1 puntos, así que una ronda ganada por dos golpes se la
-      // llevaban LOS TRES JUECES por unanimidad. Encadenado a cinco asaltos,
-      // eso convierte una ventaja mínima por minuto en una decisión segura:
-      // medido, un peleador cinco puntos mejor ganaba el 72% de las peleas y
-      // uno diez puntos mejor el 86%, casi todas por decisión.
-      //
-      // Los jueces de verdad no coinciden tanto. Una ronda de 48 golpes
-      // contra 44 es a cara o cruz, y de ahí salen las decisiones divididas
-      // y las polémicas. Ahora el error tiene un suelo fijo y grande: las
-      // rondas claras las siguen viendo los tres igual, pero las apretadas
-      // se reparten. Es lo único que se ha tocado del criterio; el reparto
-      // de KO y sumisiones no depende de esto.
-      // El suelo se calibró midiendo: con cinco puntos de diferencia de nivel,
-      // el mejor conecta 13,9 golpes significativos por asalto contra 10,1, y
-      // la ventaja de esfuerzo queda entre 12 y 20 puntos. Un margen de error
-      // de ±13 no separaba nada ahí; con ±28 una ronda así se la lleva el
-      // mejor unas dos de cada tres veces, que es lo que se ve en las
-      // tarjetas reales.
-      double judgePerception =
-          diff + (rng.nextDouble() - 0.5) * (diff.abs() * 0.10 + 56);
-
-      // Criterios realistas de puntuación:
-      // 10-9: ronda normal — en MMA real casi nunca se puntúa 10-10; basta ventaja mínima
-      // 10-8: ronda MUY dominada — knockdown O daño/control aplastante (diff>45)
-      // 10-7: prácticamente imposible — solo si hay 2+ knockdowns Y dominio total
-      // El 10-10 en MMA real es rarísimo: basta la ventaja más mínima para
-      // llevarse la ronda. El umbral estaba en 1.5, que dejaba muchas rondas
-      // en tablas y, encadenadas, producían demasiados empates en la tarjeta.
-      // Ahora solo empata la ronda si es literalmente indistinguible.
-      if (judgePerception > 0.05)       { pB = 9; }     // A ganó la ronda
-      else if (judgePerception < -0.05) { pA = 9; }     // B ganó la ronda
-      else {
-        // Zona muerta: el juez tiene que mojarse igual, como en la realidad.
-        // Se resuelve por golpes significativos de la ronda.
-        if (roundSigA > roundSigB)      { pB = 9; }
-        else if (roundSigB > roundSigA) { pA = 9; }
-        // Si ni eso los separa, queda 10-10: el empate real, rarísimo.
-      }
-      // 10-8 solo si la percepción es brutalmente desequilibrada
-      // El 10-8 exige dominio APLASTANTE. El umbral estaba en 45, que con la
-      // escala de esfuerzo (sig*2 + dano*0.35 + control*0.25) se alcanzaba en
-      // cuanto una ronda era algo desigual: salia un 13,6% de rondas 10-8
-      // frente al 4-5% del MMA real, y cada 10-8 compensado por dos 10-9
-      // deja la tarjeta en 28-28, que es de donde salian los empates.
-      // Reajustado dos veces al subir el volumen de golpes: la escala de
-      // esfuerzo (sig*2 + dano*0.35 + control*0.25) crecio con cada subida de
-      // volumen y de knockdowns, y con 80 y luego con 95 volvian a salir
-      // demasiadas rondas 10-8. Medido con 110: por debajo del 7%.
-      // Reajustado una vez más, de 110 a 150, al ensanchar el margen de error
-      // de los jueces: con más dispersión, más rondas cruzaban el umbral y el
-      // 10-8 se disparó al 10% (el MMA real anda por el 4-5%). Y el 10-8 no
-      // solo infla las tarjetas: un 10-8 compensado por dos 10-9 deja la
-      // tarjeta en 28-28, así que también era de donde salían los empates.
-      if (judgePerception > 150)      { pB = 8; }      // Ronda totalmente dominada por A
-      else if (judgePerception < -150) { pA = 8; }      // Ronda totalmente dominada por B
-
-      // Knockdown añade presión pero no garantiza 10-8 por sí solo
-      // BUG CORREGIDO: aquí se usaba knockdownsA/B, que son ACUMULADOS de
-      // toda la pelea. Bastaba un derribo en el primer asalto para que todos
-      // los asaltos siguientes se puntuaran 10-8. Eso disparaba las rondas
-      // 10-8, y un 10-8 compensado por dos 10-9 da exactamente 28-28: de ahí
-      // salían casi todos los empates y las decisiones que no se sostenían.
-      // Un derribo NO da automaticamente el 10-8: en MMA real hace falta
-      // ademas dominio claro en la ronda, y aun asi los jueces se dividen.
-      // Sin este filtro salian demasiadas rondas 10-8, y un 10-8
-      // compensado por dos 10-9 produce el 28-28 que llenaba de empates.
-      if (judgePerception > 45 && roundKdA > 0 && rng.nextInt(100) < 22) {
-        pB = (pB - 1).clamp(8, 10);
-      }
-      if (judgePerception < -45 && roundKdB > 0 && rng.nextInt(100) < 22) {
-        pA = (pA - 1).clamp(8, 10);
-      }
-      // Dos derribos EN LA MISMA RONDA sí pueden justificar un 10-7
-      if (roundKdA >= 2 && judgePerception > 30) pB = (pB - 1).clamp(7, 10);
-      if (roundKdB >= 2 && judgePerception < -30) pA = (pA - 1).clamp(7, 10);
-
+    final List<int> thisRoundA = [];
+    final List<int> thisRoundB = [];
+    for (int j = 0; j < jueces.length; j++) {
+      final (int notaA, int notaB) = jueces[j].puntuar(resumen, rng);
+      final int pA = notaA - _quitadosAsaltoA;
+      final int pB = notaB - _quitadosAsaltoB;
       thisRoundA.add(pA);
       thisRoundB.add(pB);
       judgeScoresA[j] += pA;
@@ -1796,11 +1923,9 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     roundScoresA.add(thisRoundA);
     roundScoresB.add(thisRoundB);
 
-    // Scorecard legible: "R1 | Byrd: 10-9 | Moretti: 10-9 | Trowbridge: 10-8"
-    String card = "R$roundNum";
-    for (int j = 0; j < 3; j++) {
-      String jName = judgeNames[j].split(" ").last; // Solo apellido
-      card += " | $jName: ${thisRoundA[j]}-${thisRoundB[j]}";
+    String card = "R$currentRound";
+    for (int j = 0; j < jueces.length; j++) {
+      card += " | ${jueces[j].apellido}: ${thisRoundA[j]}-${thisRoundB[j]}";
     }
     judgesScorecards.add(card);
 
@@ -1813,60 +1938,174 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     _prevSigA = sigStrikesA; _prevSigB = sigStrikesB;
     _prevKdA = knockdownsA;  _prevKdB = knockdownsB;
     _prevTdA = takedownsA;   _prevTdB = takedownsB;
+    _prevSubA = subAttemptsA; _prevSubB = subAttemptsB;
+    _minutosA.clear(); _minutosB.clear();
+    _minDanoA = 0; _minDanoB = 0;
+    _minCtrlA = 0; _minCtrlB = 0;
+    _minSigA = sigStrikesA; _minSigB = sigStrikesB;
+    _minTdA = takedownsA;   _minTdB = takedownsB;
+    _quitadosAsaltoA = 0;   _quitadosAsaltoB = 0;
   }
 
-  void _calculateJudgesDecision(Fighter fighterA, Fighter fighterB) {
-    // Contar cuántos jueces puntúan a favor de cada luchador
-    int judgesForA = 0; int judgesForB = 0; int judgesDraw = 0;
-    for (int j = 0; j < 3; j++) {
-      if (judgeScoresA[j] > judgeScoresB[j]) judgesForA++;
-      else if (judgeScoresB[j] > judgeScoresA[j]) judgesForB++;
-      else judgesDraw++;
-    }
-
-    // Reglas UFC oficiales de decisión
-    String decisionType;
-    if (judgesForA == 3) {
-      fightWinner = fighterA; decisionType = 'Decisión Unánime';
-    } else if (judgesForB == 3) {
-      fightWinner = fighterB; decisionType = 'Decisión Unánime';
-    } else if (judgesForA == 2 && judgesForB == 1) {
-      fightWinner = fighterA; decisionType = 'Decisión Dividida';
-    } else if (judgesForB == 2 && judgesForA == 1) {
-      fightWinner = fighterB; decisionType = 'Decisión Dividida';
-    } else if (judgesForA == 2 && judgesDraw == 1) {
-      fightWinner = fighterA; decisionType = 'Decisión Mayoritaria';
-    } else if (judgesForB == 2 && judgesDraw == 1) {
-      fightWinner = fighterB; decisionType = 'Decisión Mayoritaria';
-    } else if (judgesDraw == 3) {
-      // 0-0-3: los tres jueces empatan
-      fightWinner = null; decisionType = 'Empate Unánime';
-    } else if (judgesDraw == 2) {
-      // 2 empates + 1 a favor de alguien = EMPATE MAYORITARIO.
-      //
-      // BUG CORREGIDO: antes se deshacía el empate con la puntuación total y
-      // se daba la victoria al que sumara más puntos. Eso contradice el
-      // veredicto de los jueces y producía decisiones que no se sostenían:
-      // dos tarjetas decían empate y el combate se lo llevaba alguien.
-      // En las reglas unificadas, si los jueces dicen empate, es empate.
-      fightWinner = null; decisionType = 'Empate Mayoritario';
-    } else if (judgesForA == 1 && judgesForB == 1 && judgesDraw == 1) {
-      // 1-1-1 = EMPATE DIVIDIDO. Tampoco se desempata por puntos totales.
-      fightWinner = null; decisionType = 'Empate Dividido';
-    } else {
-      // No debería llegar aquí: con 3 jueces los ocho repartos posibles ya
-      // están cubiertos. Se deja como red de seguridad.
-      if (totalScoreA > totalScoreB) {
-        fightWinner = fighterA; decisionType = 'Decisión';
-      } else if (totalScoreB > totalScoreA) {
-        fightWinner = fighterB; decisionType = 'Decisión';
+  void _calculateJudgesDecision(Fighter fighterA, Fighter fighterB, {bool tecnica = false}) {
+    int judgesForA = 0;
+    int judgesForB = 0;
+    int judgesDraw = 0;
+    for (int j = 0; j < jueces.length; j++) {
+      if (judgeScoresA[j] > judgeScoresB[j]) {
+        judgesForA++;
+      } else if (judgeScoresB[j] > judgeScoresA[j]) {
+        judgesForB++;
       } else {
-        fightWinner = null; decisionType = 'Empate';
+        judgesDraw++;
       }
     }
 
+    final (bool? ganaA, String decisionType) =
+        Veredicto(judgesForA, judgesForB, judgesDraw).leer(tecnica: tecnica);
+    fightWinner = ganaA == null ? null : (ganaA ? fighterA : fighterB);
+    _ganaAOficial = ganaA;
+    _votoDeLaPrensa();
     winMethod = fightWinner == null ? "DRAW" : "DEC";
+    detalleFinal = decisionType;
     _generatePostFightStats(fighterA, fighterB, decisionType);
+  }
+
+  /// Cada periodista puntúa la pelea entera por su cuenta, como los medios que
+  /// publican su tarjeta al acabar.
+  void _votoDeLaPrensa() {
+    for (int m = 0; m < medios; m++) {
+      int totalA = 0, totalB = 0;
+      for (final r in asaltos) {
+        final (int a, int b) = Juez.neutral.puntuar(r, rng);
+        totalA += a - r.deduccionesA;
+        totalB += b - r.deduccionesB;
+      }
+      if (totalA > totalB) {
+        prensaA++;
+      } else if (totalB > totalA) {
+        prensaB++;
+      } else {
+        prensaTablas++;
+      }
+    }
+  }
+
+  // ================================================================
+  // FALTAS
+  // ================================================================
+
+  /// Cada minuto cada uno puede cometer una falta que el árbitro vea. Medido:
+  /// punto quitado en un 1,6% de las peleas y descalificación en un 0,25%,
+  /// como en las estadísticas de la UFC.
+  String? _revisarFaltas(Fighter a, Tactic tacticaA, Fighter b, Tactic tacticaB) {
+    final bool primeroA = rng.nextBool();
+    for (final bool deA in [primeroA, !primeroA]) {
+      final Fighter autor = deA ? a : b;
+      final Tactic tactica = deA ? tacticaA : tacticaB;
+      double p = _faltaBase * (1.75 - autor.discipline / 62).clamp(0.55, 1.6);
+      if (tactica == Tactic.seekKnockout) p *= 1.25;
+      if (autor.currentStamina < 35) p *= 1.4;
+      if (rng.nextDouble() < p) return _sancionar(deA, a, b);
+    }
+    return null;
+  }
+
+  static const double _faltaBase = 0.012;
+
+  TipoFalta _tipoDeFalta() {
+    final int d = rng.nextInt(100);
+    return switch (currentState) {
+      FightState.standing =>
+        d < 55 ? TipoFalta.dedoEnOjo : (d < 90 ? TipoFalta.golpeBajo : TipoFalta.nuca),
+      FightState.clinch =>
+        d < 50 ? TipoFalta.agarrarJaula : (d < 75 ? TipoFalta.agarrarGuante : TipoFalta.golpeBajo),
+      _ => d < 40 ? TipoFalta.nuca : (d < 70 ? TipoFalta.agarrarJaula : TipoFalta.rodillazoIlegal),
+    };
+  }
+
+  String _sancionar(bool deA, Fighter a, Fighter b) {
+    final TipoFalta tipo = _tipoDeFalta();
+    final Fighter autor = deA ? a : b;
+    final Fighter victima = deA ? b : a;
+    final int previas = faltas.where((f) => f.deA == deA).length;
+    final RefereeStyle? estilo = assignedReferee?.style;
+
+    final bool noSigue = tipo.puedeDejarFuera &&
+        rng.nextDouble() < (tipo == TipoFalta.rodillazoIlegal ? 0.07 : 0.02);
+    if (noSigue && tipo.accidental) return pararPorFalta(tipo, autor, victima, a, b);
+
+    final double flagrante = (tipo == TipoFalta.rodillazoIlegal ? 0.35 : 0.04) +
+        (estilo == RefereeStyle.justiciero ? 0.08 : 0);
+    final double reincide = estilo == RefereeStyle.justiciero
+        ? 0.75
+        : (estilo == RefereeStyle.permisivo ? 0.3 : 0.55);
+
+    final CastigoFalta castigo;
+    if (noSigue || _quitados(deA) >= 2) {
+      castigo = CastigoFalta.descalificacion;
+    } else if (rng.nextDouble() < flagrante || (previas >= 1 && rng.nextDouble() < reincide)) {
+      castigo = CastigoFalta.punto;
+    } else {
+      castigo = CastigoFalta.aviso;
+    }
+    faltas.add(Falta(asalto: currentRound, deA: deA, tipo: tipo, castigo: castigo));
+
+    final String falta = "FALTA: ${tipo.nombre} de ${autor.name}.";
+    if (castigo == CastigoFalta.descalificacion) {
+      fightWinner = victima;
+      isFinished = true;
+      winMethod = 'DQ';
+      detalleFinal = 'Descalificación';
+      _generatePostFightStats(a, b, detalleFinal);
+      return "$falta El árbitro no lo deja pasar: DESCALIFICACIÓN. ${victima.name} gana el combate.";
+    }
+
+    // El árbitro para el tiempo y el que ha recibido la falta se recupera.
+    victima.currentStamina = (victima.currentStamina + 6).clamp(0, 100);
+    if (tipo == TipoFalta.dedoEnOjo && rng.nextInt(100) < 30) {
+      if (deA) {
+        visionImpairedB = true;
+      } else {
+        visionImpairedA = true;
+      }
+    }
+
+    if (castigo == CastigoFalta.punto) {
+      if (deA) {
+        _quitadosAsaltoA++;
+      } else {
+        _quitadosAsaltoB++;
+      }
+      return "$falta El árbitro para el combate y le quita un punto en las tres tarjetas.";
+    }
+    return "$falta El árbitro para el combate y le avisa: a la próxima, punto.";
+  }
+
+  /// Una falta sin querer deja a uno sin poder seguir. Si ya se han disputado
+  /// bastantes asaltos deciden las tarjetas, contando el asalto a medias; si
+  /// no, la pelea se queda sin resultado.
+  String pararPorFalta(TipoFalta tipo, Fighter autor, Fighter victima, Fighter a, Fighter b) {
+    faltas.add(Falta(asalto: currentRound, deA: identical(autor, a), tipo: tipo, castigo: CastigoFalta.aviso));
+    final String falta = "FALTA: ${tipo.nombre} sin querer de ${autor.name}. ${victima.name} no puede seguir.";
+    isFinished = true;
+    if (currentRound - 1 >= (maxRounds >= 5 ? 3 : 2)) {
+      _anotarMinuto();
+      _scoreTheRound(a, b);
+      _calculateJudgesDecision(a, b, tecnica: true);
+      return "$falta Se va a las tarjetas: decisión técnica.";
+    }
+    fightWinner = null;
+    winMethod = 'NC';
+    // Se guarda el porqué: antes la pantalla decía "combate detenido" y el
+    // historial "NC", y el jugador no sabía qué había pasado.
+    final int minimos = maxRounds >= 5 ? 3 : 2;
+    detalleFinal = 'Sin resultado: ${tipo.nombre} sin querer de ${autor.name} en el asalto $currentRound';
+    motivoSinResultado = '${victima.name} no pudo seguir tras un ${tipo.nombre} sin querer de '
+        '${autor.name} en el asalto $currentRound. Como no se habían completado $minimos asaltos, '
+        'el reglamento la deja sin resultado: no cuenta ni como victoria ni como derrota.';
+    _generatePostFightStats(a, b, detalleFinal);
+    return "$falta Aún no se han disputado los asaltos que exige el reglamento: combate sin resultado.";
   }
 
   void _generatePostFightStats(Fighter fA, Fighter fB, String decisionString) {

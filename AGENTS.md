@@ -1,5 +1,5 @@
 # DOCUMENTO DE TRASPASO — MMA Manager (Flutter/Dart)
-*Generado: Mayo 2026 | Última sesión activa*
+*Actualizado: noviembre de 2026*
 
 ---
 
@@ -13,108 +13,106 @@ Juego móvil Android de gestión de carrera MMA, desarrollado en **Flutter/Dart*
 
 ## 2. ARCHIVOS DEL PROYECTO
 
-### Modificados en esta sesión (descargar de outputs):
-| Archivo | Líneas | Descripción |
-|---------|--------|-------------|
-| `home_screen.dart` | ~5.721 | UI principal completa — todos los tabs |
-| `main.dart` | ~2.423 | Menú, creación personaje, Settings, AdService |
-| `manager.dart` | ~3.016 | Lógica de juego central |
-| `save_game.dart` | ~287 | Serialización/deserialización |
-| `fight_engine.dart` | ~1.327 | Motor de pelea |
-| `gym.dart` | ~132 | Sistema de gimnasio |
+### 📌 EL REGISTRO DE VERDAD ESTÁ EN `DATABASE_AUDIT.md`
+Este documento describe la arquitectura y las convenciones. Todo lo medido
+—auditoría de la base, calibración del motor contra medias reales de UFC,
+sistema de fin de carrera, economía, progresión— está en `DATABASE_AUDIT.md`.
+**Leerlo antes de tocar nada.**
 
-### NO modificados (usar originales del repo):
-`fighter.dart`, `fighter_database.dart`, `agent.dart`, `league.dart`, `shop.dart`, `app_lang.dart`
+| Archivo | Qué hay |
+|---------|---------|
+| `lib/main.dart` | Arranque, `AdService`, menú, creación, `FightScreen`, Ajustes |
+| `lib/home_screen.dart` | `_HomeScreenState`: estado de la carrera, acciones, pesaje, cierre de peleas |
+| `lib/judges.dart` | Jueces con criterio propio, puntuación por Reglas Unificadas, faltas y `Veredicto` |
+| `lib/premios.dart`, `lib/rueda_prensa.dart` | Gala anual, reinados y rueda de prensa: datos sin UI |
+| `lib/home/*.dart` | `part`s de `home_screen`, cada uno una extensión de `_HomeScreenState`: `marco` (barras), `tab_inicio`, `tab_peleador`, `tab_gym`, `tab_ranking`, `tarjetas` (ofertas y decisiones), `movil` (apps del móvil), `resultado` |
+| `lib/phone/phone_hub_screen.dart` | El móvil: `PhoneApp`, `PhoneHubScreen`, `phoneRoute` |
+| `lib/theme/` | `app_theme.dart` (tokens, `OctagonBorder`, `AppTheme`), `promo_skin.dart` (colores por promotora), `app_transitions.dart` |
+| `lib/widgets/kit.dart` | Componentes: `OctaCard`, `PanelCard`, `CtaButton`, `GhostButton`, `FilaLinea`, `TagChip`, `StatLine`, `DuelRow`, `FightPoster`, `TaleOfTheTape`, `fmtDinero`, `nombrePeso` |
+| `lib/widgets/` | `anim.dart` (`Pressable`, `EntranceFade`), `glow_bar.dart`, `confetti_overlay.dart`, `sfx_hooks.dart`, `mma_fighter_card.dart` (`MmaColors` y el radar) |
+| `lib/manager.dart` | Lógica de juego central |
+| `lib/fight_engine.dart` | Motor de pelea, incluida la IA táctica (`decidirTactica`) |
+| `lib/world_sim.dart` | Simulación anual del mundo: retiradas, promesas, ascensos |
+| `lib/save_game.dart` | Guardado: versión, copia de seguridad, mundo aparte, marca de pelea en marcha |
+| `lib/sfx_service.dart`, `lib/app_prefs.dart`, `lib/crash_log.dart` | Sonido y vibración, preferencias, registro de errores |
+| `tool/` | `sfx/build_sfx.py` (efectos), `icon/build_icon.py` (icono) |
+| `docs/` | Publicación: `release_checklist.md`, `privacy_policy.md`, `store_listing.md` |
 
 ---
 
-## 3. PALETA DE COLORES — "COMBAT OS" (obligatoria, no cambiar)
+## 3. IDENTIDAD VISUAL — "NOCHE DE VELADA"
 
-```dart
-// Fondos
-Color(0xFF080E18)  // Scaffold background (void black azulado)
-Color(0xFF0D1828)  // Cards principales
-Color(0xFF0B1120)  // Surface / paneles
-Color(0xFF0A1525)  // Stat boxes, elementos secundarios
+Sustituye a "Combat OS". Estética de retransmisión, heredada de Draft to Glory:
+casi negro, plano, sin brillos ni sombras, Oswald cursiva para titulares y Roboto
+para el texto.
 
-// Bordes — SIEMPRE Border.all() con color uniforme
-// NUNCA Border(top:X, left:Y) con borderRadius → CRASH
-Color(0xFF1C2B40)  // Border estándar
-Color(0xFF243550)  // Border hover/activo
-
-// Acentos
-Color(0xFF00E5FF)  // Cian neón — acento principal
-Color(0xFFFFB300)  // Ámbar — dinero, anuncios
-Color(0xFF00E5A0)  // Verde — positivo, éxito
-Color(0xFFFF3D5A)  // Rojo — peligro, deuda
-
-// Texto
-Color(0xFFE8F4FF)  // Blanco frío — texto principal
-Color(0xFF6A8AAA)  // Gris azulado — labels secundarios
-Color(0xFF4A6078)  // Muted — texto inactivo
-```
+- **Colores:** siempre `AppColors` (`lib/theme/app_theme.dart`). `MmaColors` son
+  alias históricos; en código nuevo se usa `AppColors`.
+- **Piel de promotora:** el color principal lo da `AppTheme.skin` (`PromoSkin`).
+  `skin.primary` para rellenos y `skin.ink` para texto, iconos y barras sobre
+  fondo oscuro. El rival es siempre `AppTheme.rival`: azul, o rojo si la
+  promotora del jugador ya viste de azul.
+- **Forma:** la de BeStar Football: `CorteBorder`, rectángulo de lados rectos con
+  solo la esquina inferior derecha cortada (tamaños en `AppCut`). Nada de esquinas
+  redondeadas. `OctagonBorder` queda solo para el emblema del peleador, el botón
+  del móvil y la jaula del menú.
+- **Botones:** siempre `CtaButton` y `GhostButton`, nunca `ElevatedButton` suelto.
+  `siguiente: true` pone la flecha detrás del texto. Las filas de menú son
+  `FilaLinea`, con la línea de color en el lado.
+- **Texto:** `AppTheme.display`, `.body`, `.stat`, `.label`, `.sectionHeader`.
+- **Movimiento:** duraciones de `AppMotion`, pasadas por `AppMotion.of(context, d)`
+  para que "reducir movimiento" las deje a cero.
+- **Feedback:** sonido con `sfx(Sfx.x)` y vibración con `Haptics.x()`. Nunca
+  `HapticFeedback` directo: un solo interruptor y un mapa de intensidades.
 
 ---
 
 ## 4. ARQUITECTURA DE LA UI
 
-### Tabs (IndexedStack, 6 tabs):
+### Pestañas (`IndexedStack`) y móvil
 ```
-0 - Inicio/Dashboard (panelDinero + panelPeleador + acciones)
-1 - Perfil/Stats
-2 - Gym/Campamentos
-3 - Negocios (patrocinadores, agente, contrato)
-4 - Social (redes sociales, menciones)
-5 - Ranking por ligas
+0 - Inicio     decisiones, ofertas, cartel de la próxima pelea y acción del día
+1 - Peleador   ficha con radar, legado, historial, atributos, habilidades
+2 - Gimnasio   entrenamiento y campamento
+3 - Ranking    por ligas, con las más importantes primero
+Centro: móvil  14 apps (prensa, redes, marcas, banco, promotora, agente, esquina,
+               negocios, clínica, agenda, logros, archivo, guía, ajustes)
 ```
+Lo que está en el móvil no se repite en las pestañas. Las apps viven en otra ruta:
+se repintan escuchando `_revision`, que sube con cada `setState` de `_HomeScreenState`.
 
-### Helpers universales en _HomeScreenState:
-- `_secHeader(label, icon, {iconColor})` — header con barra vertical cian 3px + icono
-- `_buildPrimaryActionButton(...)` — botón principal de acción
-- `_buildBusinessSection({title, cardColor, bgColor, borderColor, child, sectionIcon})` — card con header bar oscuro
-- `_rivalStatRow(label, value)` — fila de stat para ficha rival (ad)
-- `_buildStatColumn(label, value)` — columna STR/GRP/CAR/REP en panelPeleador
+### Flujo de una pelea
+`_showWeighInDialog` → `_launchFight` → `FightScreen` (cartel, campana, combate,
+telón) → `_asentarPelea` → `_mostrarResultado`. Una pelea empezada solo se abandona
+tirando la toalla, que cuenta como derrota. Si la app se cierra a mitad de combate,
+`_revisarPeleaInterrumpida` lo resuelve al volver: la disputa sin el jugador, o
+respeta el desenlace si la pelea ya había terminado (`SaveGame.guardarDesenlace`).
 
-### Métodos de acción y flujo:
-- `_doSubSkillTraining()` → entrena subhabilidades
-- `_executeCampWeek()` → semana de training camp
-- `_restFatigue()` / `_restInjury()` → descanso
-- `_postActionChecks()` → **llamar tras toda acción**; usa `addPostFrameCallback` para deuda/notificaciones
+### Métodos de acción
+- `_postActionChecks()` → **llamar tras toda acción**
+- `_recarga(fn)` → `setState` para las extensiones de `home/`
 - `_showDebtRescueDialog()` → diálogo bloqueante si `money <= -5000`
-- `_maybeShowAdNotification()` → 5% prob, solo si money < 50K
-- `_buildMoneyAdCard(cardColor)` → tarjeta inline de notificación de monedas
 
 ---
 
 ## 5. SISTEMA DE ANUNCIOS (main.dart)
 
-### AdService — Modo simulación (sin AdMob real):
+`AdService` usa AdMob real con los **ID de prueba** de Google. Para publicar hay
+que poner los propios: ver `docs/release_checklist.md`.
+
 ```dart
-AdService.initialize()         // llamar en main()
-AdService.showRewarded(ctx, title, description, rewardLabel, onRewarded)
-AdService.showInterstitialIfNeeded(ctx)  // 30% probabilidad interna
-AdService.coinsReward(rep)     // $5K/$10K/$15K/$20K según reputación
+AdService.initialize()   // tras runApp: consentimiento UMP y carga
+AdService.showRewarded(ctx, title:, description:, rewardLabel:, onRewarded:)
+AdService.showInterstitialIfNeeded(ctx)  // 30%, mínimo 5 minutos entre dos
+AdService.coinsReward(rep)               // $5K/$10K/$15K/$20K
 ```
 
-### Para activar AdMob real:
-1. `google_mobile_ads: ^5.x.x` en pubspec.yaml
-2. Configurar AndroidManifest con App ID
-3. Sustituir constantes en `AdIds` por IDs de producción
-4. Descomentar código `// [REAL]` en `AdService`
-
-### 10 puntos de anuncio:
-| # | Ubicación | Tipo | Reward |
-|---|-----------|------|--------|
-| 1 | panelDinero | Recompensado | +$5K-$20K |
-| 2 | Aviso fatiga | Recompensado | Fatiga → 0% |
-| 3 | Calendario pelea | Recompensado | Ficha rival completa |
-| 4 | Al abrir juego | Intersticial | — (30% prob) |
-| 5 | Tras victoria | Intersticial | — (30% prob) |
-| 6 | Panel lesión | Recompensado | Días baja ÷ 2 |
-| 7 | Firmar liga | Recompensado | +5 Reputación |
-| 8 | Mejorar gym | Recompensado | 20% descuento |
-| 9 | Notif. inline | Card contextual | +dinero |
-| 10 | Deuda ≤ -$5K | Bloqueante obligatorio | +$10K-$50K según rep |
+Reglas:
+- Sin anuncio no hay recompensa. La simulación `_AdPreviewDialog` solo existe en
+  depuración.
+- `imprescindible: true` concede la recompensa aunque no haya anuncio. Solo para
+  lo que bloquearía la partida (rescate por deuda).
+- El intersticial tras una pelea se enseña al cerrar el resultado, no encima.
 
 ---
 
@@ -218,62 +216,33 @@ label: rewardLabel,
 
 ## 9. SETTINGS SCREEN
 
-```dart
-// Arquitectura segura (no cambiar):
-Scaffold(
-  appBar: AppBar(...),  // AppBar estándar, NO PreferredSize manual
-  body: SingleChildScrollView(  // NO ListView
-    child: Column(children: [
-      _section('IDIOMA', Icons.language),
-      ..._langs.map((lang) => Container(...)),  // Lista vertical simple, NO GridView/Wrap
-      _section('GRÁFICOS Y SONIDO', ...),
-      _toggle(...), ...
-      _section('LEGAL', ...),
-      _tile(...), ...  // Política, Términos, Licencias (showLicensePage)
-      _section('ZONA DE PELIGRO', ...),
-      // Botón borrar con confirmación AlertDialog
-    ]),
-  ),
-)
-```
+Es una app del móvil y un engranaje en el menú. Sonido, Vibración y Animaciones
+van a `AppPrefs` y se aplican en toda la app. Abierta desde el móvil vive en un
+`Navigator` anidado: para salir de la carrera hay que usar el `rootNavigator`.
 
 ---
 
 ## 10. SISTEMA DE TRADUCCIÓN
 
-```dart
-// Global en main.dart:
-String _appLang = 'es';
-void setLang(String code) { _appLang = code; }
-String t(String key) => _tr[key]?[_appLang] ?? _tr[key]?['es'] ?? key;
+`lib/app_lang.dart`: `t('clave')`, `tf('clave', {...})` y `setLang`. Se ofrecen
+tres idiomas (`kIdiomas`: es, en, pt). Las pantallas rediseñadas tienen textos
+nuevos en español escritos directamente: traducirlos es la última tarea pendiente.
 
-// 8 idiomas: es, en, fr, de, pt, ru, ja, ko
-// Cambio de idioma: Settings → Navigator.pop(true) → HomeScreen → setState((){})
-// ~40 claves en _tr map (menú, creación personaje, ajustes, legal, privacidad)
-```
+La narración del combate se genera en español y `_checkFinalization` reconoce el
+final por sus palabras. Si se traduce en origen, el motor sigue cerrando la pelea
+gracias a la red de seguridad de ese método, pero el método se vería como TKO.
 
 ---
 
-## 11. ESTADO ACTUAL (MAYO 2026)
+## 11. ESTADO ACTUAL (NOVIEMBRE 2026)
 
-### ✅ Funcionando:
-- Menú principal con Combat OS aesthetic (icono cian, líneas decorativas)
-- Settings sin crash (SingleChildScrollView + Column + lista vertical idiomas)
-- Panel del peleador visible (bug const TextStyle corregido)
-- Tab Negocios renderiza (border no uniforme corregido)
-- Dinero formateado: $983.8K / $1.2M (no desborda)
-- Badge anuncio en panelDinero: ▶ +20K
-- Tarjeta notificación inline (misma estética que ofertas)
-- Deuda ≤ -$5K → diálogo bloqueante inmediato con WillPopScope
-- Curva de stats pronunciada + difficultyGrowthMult
-- Tutorial con Material Icons + header Combat OS
-- 10 puntos de anuncio (modo simulación)
+Funciona y está probado: carrera completa, mundo que evoluciona, rediseño, móvil,
+guardado con copia de seguridad, sonido y vibración. Ver el final de
+`DATABASE_AUDIT.md` para lo medido.
 
-### ⚠️ Pendiente / Conocido:
-- `_InterstitialDialog` está en main.dart, se usa en home_screen via `import 'main.dart'`
-- Tab Social y tab Ranking no verificados visualmente en última sesión
-- IDs de AdMob son de **prueba** — cambiar para producción
-- Verificar que `bonusReputation` se persiste en `save_game.dart`
+Pendiente: traducción de los textos nuevos y lo que solo puede hacer el dueño del
+juego (`docs/release_checklist.md`): clave de firma, cuenta de AdMob, política de
+privacidad publicada y Play Console.
 
 ---
 
@@ -286,16 +255,15 @@ String t(String key) => _tr[key]?[_appLang] ?? _tr[key]?['es'] ?? key;
 5. **No usar `const` en TextStyle si el color viene de variable local**
 6. **Fighter.reputation** → solo lectura; usar `manager.bonusReputation`
 7. **`_postActionChecks()`** llamar tras toda acción que modifica manager
-8. **Toda traducción** pasa por `t('key')` — nunca hardcodear strings de UI
+8. **Toda traducción** pasa por `t('key')` — los textos nuevos en español directo son deuda hasta la tarea de traducción
+9. **Ver lo que se pinta:** un test que renderiza widgets reales con las fuentes reales y guarda PNG detecta más que el analizador
+10. **Probar en el emulador antes de dar algo por bueno:** el texto con `\$` en 135 frases, los diálogos legales vacíos, azul contra azul y el reloj descolocado pasaban todos los tests
+11. **`flutter test` usa una fuente ancha:** un desborde ahí suele ser real con textos largos. `test/pantallas_360_test.dart` recorre todas las pantallas a 360 dp
 
 ---
 
-## 13. PRÓXIMOS PASOS SUGERIDOS
+## 13. PRÓXIMOS PASOS
 
-- [ ] Verificar Tab Social (menciones, feed de posts)
-- [ ] Verificar Tab Ranking (ligas, posiciones)
-- [ ] Integrar AdMob real (cambiar `AdIds`, descomentar `[REAL]`)
-- [ ] Testear flujo completo: pelea → victoria → intersticial 30%
-- [ ] Verificar `bonusReputation` persiste en save_game.dart
-- [ ] Posible: animaciones en panelPeleador, gráficas de progreso de stats
-- [ ] Posible: más eventos inesperados (lesiones por sparring, ofertas especiales)
+- [ ] Traducir los textos nuevos de las pantallas rediseñadas
+- [ ] Publicación: `docs/release_checklist.md`
+- [ ] Sustituir las cuentas reales de las redes (`Manager._generateNpcPosts`)

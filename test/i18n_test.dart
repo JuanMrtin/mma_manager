@@ -5,12 +5,16 @@
 //
 // Estos tests impiden que vuelva a pasar: que ninguna clave se quede coja en
 // algún idioma, que el idioma se persista, y que el diccionario no encoja.
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mma_manager/app_lang.dart';
 
 void main() {
+  test('los textos legales existen: sin ellos el diálogo enseña la clave', () {
+    expect(t('privacyBody'), isNot('privacyBody'));
+    expect(t('termsBody'), isNot('termsBody'));
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() async {

@@ -3,7 +3,8 @@
 Trabajo por sesiones. Cada liga se revisa a fondo: campeones reales, borrar
 fantasmas y duplicados, añadir el roster actual, corregir récords.
 
-**Estado: 2.668 peleadores** (eran 2.674).
+**Estado: 2.983 peleadores** en la base inicial (3.000 menos 11 clones de la Contender y 6 duplicados), con nombres reales: ver "Vuelta a los nombres reales". Al crear una carrera el mundo se rellena hasta 50 por división (unos 6.700). Desde noviembre de 2026 el mundo
+evoluciona cada año: ver el final de este documento.
 Copia de seguridad previa a la primera edición en el scratchpad de la sesión.
 
 ---
@@ -1016,6 +1017,9 @@ incluida una pantalla estrecha de 320 px). `flutter analyze` en 185 issues y
 
 ## Eventos entre días: catálogo nuevo y consecuencias visibles
 
+*(Este catálogo se quitó entero en noviembre de 2026: ver «Eventos entre semana, rehechos de
+cero», al final. El enfriamiento, los momentos y la tarjeta del resultado siguen igual.)*
+
 Petición: "añade muchos más eventos que aparecen entre días y además que las
 decisiones tengan consecuencias porque hay algunos que les das y no lo hace".
 
@@ -1600,7 +1604,10 @@ con nombres panafricanos genéricos inventados.
 
 Eliminados los **24**. La liga se queda con lo que existe de verdad.
 
-### Un hallazgo que queda pendiente
+### Un hallazgo que queda pendiente (cerrado en noviembre de 2026)
+
+Sin nada que corregir: el renombrado por derechos posterior alteró todos los
+nombres a propósito, y estos encajan en ese criterio.
 
 En el peso ligero de AKO hay nombres que parecen **reales pero corrompidos**,
 no inventados: `Kamar Usmany` (¿Kamaru Usman?), `Modib Maig` (¿Modibo
@@ -3073,3 +3080,1015 @@ apellido —ya cambiado— o invenciones.
 
 **187 tests en verde** (2 pasadas). `flutter analyze`: 0 errores. 2.401
 peleadores, 2.401 nombres únicos.
+
+## Los diez fallos, el rediseño y la publicación (noviembre de 2026)
+
+Sesión guiada por una lista de diez problemas vistos jugando. Cada arreglo lleva
+test; lo que sigue es lo medido y la causa, para no repetirlo.
+
+### Lesiones (`test/injury_rate_test.dart`)
+
+De 9-12 lesiones al año a **1,1-1,2**, y de 32-43 días de baja media a **4-7**.
+Crónicas de 1,7 al año a 0,1. Descansando, **cero**: `_avanzarDescansando` no tira
+riesgo, y los eventos con riesgo físico se filtran con `_kEventosConRiesgoFisico`.
+
+### Emparejamiento de la élite (`test/elite_matchmaking_test.dart`)
+
+Causa: todo rival pasado se vetaba para siempre, y un veterano se quedaba sin
+rivales de nivel. Ahora solo se vetan los tres últimos dentro del top 15, con red
+de seguridad para no bajar a sin clasificar.
+
+### Patrocinios (`test/sponsor_value_test.dart`)
+
+Causa: las ofertas se ordenaban de peor a mejor y no había ninguna con los huecos
+llenos. Ahora pagan por `valorDeMarca` y `multiplicadorComercial`, se ofrece
+primero la mejor, una marca mejor puede sustituir a otra si paga 1,5 veces más, y
+la renovación actualiza el precio.
+
+### Mundo vivo (`lib/world_sim.dart`, `test/world_sim_test.dart`)
+
+Tick anual en `_tickMundoAnual`: retiradas por edad y desgaste, promesas nuevas con
+`potentialCap`, ascensos y descensos. Medido: Gaetzen fuera antes de 2033, top 6 de
+la UFA renovado en 2040, 2 peleadores de 2026 en activo en 2047, y unos 3.130 en
+total con un mínimo de 18 por división. El mundo se guarda en su propia clave.
+Las promesas se miden contra el nivel con el que nació cada división: ver "Las ligas ya no
+pierden nivel", al final.
+
+### KOTS (`test/kots_rarity_test.dart`)
+
+Era un 20 % por avance estando libre. Ahora 0,2 %, 0,15 % o 0,05 % según el caso,
+con 360 avances de espera entre torneos.
+
+### Victorias marcadas como derrota (`test/pro_fight_resolution_test.dart`)
+
+Lo que se encontró: la simulación de títulos de NPCs podía dar derrotas y victorias
+fantasma al jugador, el marcador en vivo contradecía al oficial en un 0,6 % de las
+decisiones (ahora usa el juez mediano), la `D` de empate se confundía con derrota,
+la racha de derrotas estaba invertida y había comparaciones por nombre. **El
+historial siempre coincidió con el motor**: no se reprodujo literalmente "el diálogo
+dice victoria y el historial derrota". `wonBy` e `isDraw` son la única fuente.
+
+### Cinturón (`test/champion_integrity_test.dart`)
+
+Causa común de "campeón en el ranking como contendiente" y "me quitaron el cinturón
+sin pelear": el intercambio de puestos ocurría antes de comprobar el título, así que
+el registro `leagueChampions` nunca se actualizaba, y después una pelea de título
+entre NPCs quitaba el cinturón. Ahora el registro es la única fuente, `rank == 0` le
+obedece, se guarda con la partida y `_ligaDelJugador` cubre la ventana de renovación.
+
+### Pelea: atrás, toalla y app cerrada (`test/fight_screen_test.dart`)
+
+- Atrás en Android cerraba la pelea sin devolver el motor. Perder y pulsarlo borraba
+  la derrota. Con `PopScope`, el resultado se entrega siempre.
+- Una pelea empezada solo se abandona tirando la toalla: derrota por TKO, sin
+  secuelas de KO (`tirarToalla`, método `TKO (Toalla)`).
+- Cerrar la app en plena pelea ya no permite repetirla: `SaveGame.marcarPelea` deja
+  la marca al sonar la campana y al volver se disputa sin el jugador. Si ya había
+  terminado se respeta su desenlace (`guardarDesenlace`): sin eso, matar la app en
+  el telón repetía una victoria ya ganada.
+- Una decisión guardaba `round` 4 en una pelea a 3 asaltos. `asaltoFinal` lo acota.
+- Los rótulos de caída, corte y llave salen de los contadores del motor, no de la
+  narración.
+
+### Guardado (`test/save_robustness_test.dart`)
+
+Versión en la partida (`v`), copia de seguridad del guardado anterior con la que
+se carga si el principal está ilegible (una copia corrupta nunca pisa a una buena),
+lecturas tolerantes (un campo que falte toma su valor por defecto) y guardado al
+salir de la app. Los errores de carga van al registro de Ajustes.
+
+**Bug encontrado al hacerlo:** con el móvil por medio, un autoguardado tras el pesaje
+volvía permanentes sus efectos. `_jugadorToJson` guarda al peleador sin `modsDeCorte`.
+
+**Bug encontrado al hacerlo:** "Borrar partida" hacía `popUntil(isFirst)`, pero la
+primera ruta ya es la carrera, así que seguía abierta y el autoguardado la recreaba.
+
+### Reparto de finales
+
+Sobre 6.000 peleas entre rivales de la misma liga y peso, con la IA en ambos lados:
+
+| | antes | ahora | UFC |
+|---|---|---|---|
+| KO/TKO | 30,4 % | **29,9 %** | ~33 % |
+| Sumisión | 11,4 % | **17,7 %** | ~20 % |
+| Decisión | 57,1 % | **51,6 %** | ~47 % |
+| Empate | 1,0 % | **0,8 %** | ~1 % |
+
+Solo cambia `probSub`: base de 19 a 33 y techo de 42 a 52.
+
+### Creación de personaje: los números mentían
+
+La pantalla anunciaba +7/+4 por dificultad y +8/+6/+3 por estilo, y aplicaba +6/+3 y
++6/+4/+2. Decía que el tope era 85 y era 80. Ahora el texto del estilo se genera con
+`_styleBonuses` y el de dificultad enseña los valores reales.
+
+### Rediseño
+
+"Noche de Velada": ver la sección 3 de `CLAUDE.md`. Reaprovechado de Draft to Glory:
+fuentes, sonidos, `PhoneHubScreen`, pieles por club (aquí por promotora), transiciones,
+confeti, registro de errores, nombres de promesas, consentimiento UMP, firma y
+documentos de publicación. Las capturas se hacen con un test que pinta widgets
+reales con las fuentes reales.
+
+### Probado en el emulador
+
+APK de release instalado y jugado de verdad: consentimiento, creación, firma con
+IMAF, eventos, pesaje, cartel, pelea en automático, telón y resultado, cierre forzado
+en plena pelea, reinstalación conservando la partida, móvil, Ajustes y textos legales.
+Sin ningún error en el log. Lo que encontró y ningún test había visto:
+
+- **135 frases de eventos con el dinero mal escapado:** salía "\\$1.500 el ciclo".
+- **Los textos legales no existían:** `privacyBody` y `termsBody` no estaban en el
+  diccionario, y el diálogo enseñaba la clave. Google Play exige ese contenido.
+- **Azul contra azul:** con una promotora azul, jugador y rival salían del mismo color
+  en el cartel y en el marcador. Ahora `AppTheme.rival` va en rojo en esos casos.
+- **El resultado amateur enseñaba 0-0-0**, porque el amateur no toca el récord
+  profesional.
+
+Sigue sin comprobar con oído humano: el emulador no permite juzgar los sonidos.
+
+### Carreras enteras (`test/carrera_completa_test.dart`)
+
+Cada test mira un fallo por separado. Para revisar que todo aguanta a la vez se
+simulan carreras de 15 años con peleas reales del motor, decidiendo como un jugador.
+Resultado sobre 162 años, 531 peleas, 28 cinturones y 53 defensas:
+
+| Comprobación | Resultado |
+|---|---|
+| Historial distinto del motor | 0 |
+| Cinturón perdido sin pelear, o título mal asignado | 0 |
+| Dos campeones, o registro distinto del ranking | 0 |
+| Lesiones descansando | 0 |
+| Lesiones al año | 1,0 |
+| KOTS | 1 en 162 años |
+| Patrocinio al final de una carrera de élite | unos 177.000 $/mes |
+| Edad máxima en el mundo | 45 |
+| Finales en las peleas del jugador | KO 27 %, sumisión 26 %, decisión 47 % |
+
+**Lo que encontró: el verdadero origen del punto 2.** En `_simulateNpcRankedFights`
+un sin ranking que ganaba a un #2 se intercambiaba con él, y el #2 caía de golpe a
+sin ranking. La rama pensada para ese caso estaba detrás del intercambio y nunca se
+ejecutaba. Por eso rivales de primera llegaban a la fecha como "unranked": en una
+muestra, de 14 rivales sin ranking siendo top 5, los 9 de la UFA estaban en el top 15
+cuando se firmó la pelea.
+
+Corregido junto con:
+- El rival firmado ya no pelea con nadie durante tu campamento.
+- Una pelea por el título firmada no se juega antes con otro.
+- El reajuste anual respeta el puesto del rival firmado.
+- Un excampeón no cae a sin ranking si pierde con alguien de fuera del top 15.
+
+Tras el arreglo quedan 8 de 302, y 7 son en AFL, que no tiene ranking real.
+
+**Lo que encontró al repetirlo:** corrida una sola vez pasaba; repetida, fallaba una
+de cada tres veces. La base trae a alguien con rango 0 en AFL, una liga sin cinturón,
+y el cartel anunciaba "Pelea por el título" donde no se reparte ninguno. Ahora
+`ligaTieneTitulo` limpia ese rango y `esPeleaPorTitulo` es la única comprobación. Tras
+el arreglo, doce pasadas seguidas sin fallos, unas 72 carreras.
+
+### La forma de BeStar Football
+
+Los octógonos cortaban las cuatro esquinas. `CorteBorder` es la forma real de Draft
+to Glory: lados rectos y solo la esquina inferior derecha cortada, en botones,
+tarjetas y diálogos. También vienen de allí `FilaLinea` (fila con línea lateral de
+color), las etiquetas con línea, la opción elegida rellena, el cartel de bloques
+sólidos con franjas (`FixtureSlab`) y el marcador con el tanteo sobre blanco. Los 12
+botones antiguos que llevaban colores propios pasaron a `CtaButton` y `GhostButton`.
+
+**278 tests en verde.** `flutter analyze`: 0 errores y 0 avisos.
+
+## Jueces con criterio y tarjetas oficiales
+
+Los tres jueces eran la misma fórmula con ruido encima: discrepaban por azar, nunca
+por criterio. Tampoco existían las faltas, y las tarjetas de cada juez se veían
+durante la pelea, cuando en la realidad están selladas hasta que se leen.
+
+### Lo que cambia (`lib/judges.dart`)
+
+- **Doce jueces inventados**, tres por pelea. Ninguno se llama como uno real: los
+  tres de antes eran calcos de nombres reales. Cada uno pesa distinto el daño, el
+  volumen, la lucha y la agresividad, se equivoca más o menos, recuerda más o menos
+  el último minuto y es más o menos duro con el 10-8.
+- **Las Reglas Unificadas van por prioridad, no sumadas.** El golpeo y la lucha
+  efectivos separan casi todos los asaltos. La agresividad solo se mira si ahí no hay
+  diferencia, y el control de la zona solo si tampoco la hay.
+- **El 10-8 sigue la regla real**: daño, dominio y duración. Los tres obligan; dos
+  hacen que el juez se lo plantee según su dureza. Sin daño no hay 10-8, como desde
+  el cambio de la ABC de 2025.
+- **Faltas**: dedo en el ojo, golpe bajo, rodillazo a un rival en el suelo, nuca,
+  agarrarse a la jaula o al guante. Dependen de la disciplina y del cansancio, y el
+  árbitro las castiga según su estilo.
+- **Finales nuevos**: descalificación (`DQ`), sin resultado (`NC`, no cuenta en el
+  récord) y decisión técnica. Una falta sin querer que deja a uno sin seguir va a las
+  tarjetas si ya se han disputado dos asaltos de tres o tres de cinco, contando el
+  asalto a medias; si no, sin resultado.
+- **La prensa vota**: diez medios puntúan la pelea por su cuenta. Si ocho o más ven
+  otro resultado es una decisión polémica: noticia, público y revancha pendiente.
+
+### Medido, 8.000 peleas con rivales reales de cada liga
+
+| | Antes | Ahora | UFC |
+|---|---|---|---|
+| Unánimes | 80,0 % | 77,2 % | 77,1 % |
+| Divididas | 16,7 % | 19,0 % | 20,4 % |
+| Mayoritarias | 1,6 % | 1,7 % | 2,5 % |
+| Empates | 1,7 % | 2,1 % | 1,5 % |
+| Asaltos con nota exacta distinta entre jueces | no medido | 25,9 % | 23,1 % |
+| Asaltos 10-8 | 5,0 % | 5,0 % | 4-5 % |
+| Peleas con punto quitado | 0 % | 1,5 % | 1,6 % |
+| Descalificaciones | 0 % | 0,2 % | 0,26 % |
+| Decisiones polémicas | no existían | 2,4 % | |
+
+Las cifras reales salen de recuentos públicos de agentmma.com y FightMatrix, y del
+texto de las Reglas Unificadas de la ABC. Son fuentes con periodos y denominadores
+distintos: sirven de orden de magnitud, no de decimal exacto. Los empates quedan algo
+por encima porque el 10-8 compensado por dos 10-9 deja 28-28.
+
+### Cinco asaltos
+
+`maxRounds` no se asignaba en ningún sitio: hasta los títulos eran a tres asaltos, así
+que una tarjeta de campeonato nunca podía ser 50-45. Ahora `Manager.asaltosDe` da
+cinco a las peleas por el título y a los combates estelares, los que enfrentan a dos
+del top 5 de una liga con cinturón.
+
+### La tarjeta
+
+- **Durante la pelea** las tarjetas están selladas. La tira de jueces pasa a ser lo
+  que dice tu esquina de cada asalto: tuyo, suyo o apretado. El marcador sigue siendo
+  el del juez central, para que nunca contradiga el veredicto.
+- **Al acabar** se leen como las lee el anunciador: las notas sin decir de quién son,
+  y después el tipo de decisión y el ganador (`LecturaDecision`). Se salta con un
+  toque y con reducir movimiento aparece entera.
+- **La cartulina** (`TarjetaOficial`) trae cada asalto de cada juez, las deducciones y
+  el voto de la prensa. Debajo, asalto a asalto, qué pasó y si los jueces se dividieron.
+- El historial guarda la decisión con sus tarjetas.
+
+## Lo que se trajo de Draft to Glory en esta tanda
+
+| Qué | Dónde | De dónde |
+|---|---|---|
+| Rueda de prensa tras título, rivalidad, polémica o gran victoria, con el coste a la vista | `rueda_prensa.dart`, `widgets/rueda_prensa_screen.dart` | `press_conference_screen` |
+| Gala de fin de año, premio a premio, solo si estás nominado | `premios.dart`, `widgets/gala_screen.dart`, `Manager._prepararGala` | `gala_ceremony_screen` |
+| Cara a cara con cada rival y pedir la revancha | app Archivo, `Manager.carasACara`, `pedirRevancha` | `rivalry_screen` |
+| Historia del cinturón, reinado a reinado | Ranking, `Manager.historiaDelCinturon` | `league_annals_screen` |
+| Aviso que baja por arriba cuando la noticia va de ti | `widgets/aviso_movil.dart` | `phone_push_layer` |
+| Gráfica de evolución, pelea a pelea | `widgets/grafica_evolucion.dart` | `progression_chart` |
+| Bono de la noche: pelea o actuación | `FightEngine.bonoDeLaNoche` | el jugador del partido |
+
+Todo cambio de campeón pasa ahora por `_nuevoCampeon`, y `FightRecord` guarda año,
+mes, nivel, si era por el título y el bono. Las partidas antiguas cargan con esos
+campos a cero: la gráfica solo pinta las peleas que tienen el dato.
+
+**320 tests en verde.** `flutter analyze`: 0 errores y 0 avisos.
+
+## Peso por peso: ligero (noviembre de 2026)
+
+Primer peso del repaso contra la realidad. Se ha mirado cada liga por separado, con
+datos en crudo y no con resúmenes de buscador. La base pasa de 2.401 a 2.500
+peleadores, y de 362 a 477 ligeros.
+
+### Cómo se ha hecho
+
+1. **Roster real:** listas de Wikipedia en texto crudo, leídas celda a celda.
+2. **Actividad real:** las páginas "2025 in …" y "2026 in …", carta por carta. Es la
+   prueba de quién sigue en la liga, y destapó movimientos que ninguna lista recogía.
+3. **Ranking:** la web oficial de cada promotora.
+4. **Récord, edad y finales:** fichas de Wikipedia y Sherdog. En Sherdog hay homónimos:
+   si el récord no cuadra con la lista de la liga, manda la lista.
+5. **Antes de crear a nadie** se busca en toda la base, porque muchos ya estaban en otra
+   liga o en otro peso. Esos se mueven: no se duplican.
+
+Los nombres nuevos siguen la regla de siempre: mismo origen y ritmo, sin recortar
+letras, y ninguno coincide con el nombre real.
+
+### Resultado por liga
+
+| Liga | Ligeros | Campeón | Ranking | Fuente del ranking |
+|---|---|---|---|---|
+| UFA | 41 → 99 | Gaethje | top 15 oficial | ufc.com, 20-10-2026 |
+| PFC | 46 → 39 | U. Nurmagomedov | top 10 oficial | pflmma.com, 10-09-2026 |
+| ACL | 24 → 45 | Shaikhaev | top 15 oficial | aca-mma.com |
+| KSV | 32 → 28 | vacante, hace de campeón Mircea | top 10 oficial | kswmma.com |
+| OKT | 19 → 43 | Legierski | top 10 oficial | oktagonmma.com, 23-10-2026 |
+| ONI | 16 → 20 | Tang Kai | propio | la ONE ya no publica ranking de MMA |
+| RIZ | 32 → 26 | Luiz Gustavo | propio | Rizin no tiene ranking |
+| CWL | 8 → 25 | Ieuan Davies | propio | su web bloquea el acceso |
+| RFC | 6 → 12 | Kamil Magomedov | propio | sin ranking |
+| DPT | 4 → 9 | Juri Ohara | propio | sin ranking |
+| SHO | 12 | Yuji Ephoevi-Ga | propio | sin ranking |
+| AMK | 19 | Sarnavskiy | propio | sin ranking |
+| DWC | 6 → 7 | no hay título | propio | Contender Series, temporada 10 |
+| M2 | 10 → 7 | sin confirmar | propio | liga casi parada |
+| CBC | 12 | vacante, hace de campeón el mejor | sin revisar | sin datos públicos |
+| WOW | 28 → 27 | Umakhan Ibragimov | sin revisar | sin datos públicos |
+| AKL, AFL | 17, 30 | | sin revisar | sin datos públicos |
+
+"Propio" significa ordenado por títulos y resultados de 2025-26: es criterio nuestro,
+no un ranking oficial.
+
+### Errores que había
+
+- **Duplicados:** Roberto Satoshi Souza y Roberto de Souza eran dos filas de Rizen para
+  la misma persona. Jai Herbert estaba en CWL y en la Contender Series. Mansour
+  Barnaoui, en la PFC y en M-2.
+- **Fantasmas en la Contender Series:** cinco copias con "Jr" de peleadores de la UFA.
+  Ahora son siete ligeros reales de la temporada 10 que no consiguieron contrato.
+- **Japoneses en ACL:** restos del antiguo cruce de etiquetas ABYSS/ACA. Tres pasan a
+  DEPTH y cuatro retirados salen de la base.
+- **Pesos de la ONE:** su "featherweight" es a 155 libras, nuestro ligero, y su
+  "lightweight" a 170, nuestro wélter. Había gente de 170 en el ligero.
+- **Edades:** venían unos dos años por detrás.
+- **Empates:** ningún peleador los tenía anotados. Se añaden en los ligeros tocados.
+
+### Movimientos entre ligas
+
+Parnasse pasa de KSV a UFA (#9). Abdullaev, de ONI a UFA. Legierski, de KSV a campeón
+de Oktagen. Ohara, de Rizen a campeón de DEPTH. Aoki, de ONI a Rizen. Outlaw, Primus,
+Manfio y Moraes, de PFC a ACL. Odintsov y Damkovsky, a ACL. Rzepecki, Staines, Herbert,
+Green y Steele suben a la UFA. Wilde vuelve a CWL.
+
+### Límites, para no engañarse
+
+- **AKL, AFL, WOW y Combate:** ver la segunda pasada, que los corrige.
+- **M-2:** su campeón real no está confirmado.
+- **Quien se queda fuera de los rankings** sigue en la base solo si aparece en el roster
+  o en una carta de 2025-26. El resto se ha quitado.
+- **Gauge Young y Cássio Junior:** sus KO y sumisiones son una estimación.
+- **Kamil Magomedov:** récord y edad de una sola fuente, porque Sherdog da un homónimo.
+- **Atributos de las altas:** calculados con el nivel de la liga y su forma de ganar.
+  No salen de ninguna fuente.
+- **Partidas ya empezadas:** guardan su propio mundo. Esto solo se ve en carreras nuevas.
+
+`test/peso_ligero_test.dart` fija campeones, el top 15 de la UFA y la coherencia de
+rankings y récords.
+
+**327 tests en verde.** `flutter analyze`: 0 errores y 0 avisos.
+
+
+## Peso por peso: ligero, segunda pasada
+
+Tres encargos: mirar WOW de verdad, llenar lo que faltaba en todas las ligas y medir a
+todos con la misma vara. La base pasa de 2.500 a 3.000 peleadores, y de 477 a 1.003
+ligeros, y entran ocho promotoras nuevas. Solo el ligero está en esta escala: ver los límites.
+
+### WOW
+
+Se han leído sus 57 carteles de Sherdog y su Instagram. Los carteles sirven para saber
+quién pelea; el récord sale siempre de la ficha actual, porque un cartel de hace dos años
+trae uno viejo.
+
+- **Campeón confirmado:** Umakhan noqueó a Hooi por el título en WOW 31 (1.º asalto).
+- **Récords inventados:** Dieye era 2-1 y es 5-0. Villena era 17-6 y es amateur, 13-6.
+  Quien no ha debutado como profesional lleva su récord amateur: el juego no separa los dos.
+- **Fuera:** cuatro filas sin rastro en ningún cartel. Duque pasa a Oktagen y Primera a
+  wélter, que es donde pelean.
+- **Mal pesados:** siete de WOW estaban en mosca, gallo, pluma o wélter y pelean a 155.
+- **Climent Club:** Hamli entra en la PFC y Visanzay en Cage Warlords. Torres y Richardson,
+  que acaban de llegar a WOW, pelean a 145: entrarán al peinar el pluma.
+
+### Las demás ligas
+
+AMK, DEPTH, Shoto, Road, Combate y AFL se han contrastado con todos sus carteles de
+2025-26. Sale quien no ha peleado allí a 155 lb desde entonces, salvo quien sigue activo
+según su ficha. M-2 no tiene eventos desde 2025 y conserva sus filas. AKL tampoco tiene
+fuente: sigue igual, sin verificar.
+
+### La lista de Fight Matrix
+
+Fight Matrix ordena 1.482 ligeros, pero la web pública solo enseña los puestos impares. Los
+pares se recuperan de la línea "Last Fight" de sus rivales: se ven **972**. De cada uno se
+ha buscado la ficha de Sherdog, cotejando la fecha de su última pelea para no coger a un
+homónimo (890 confirmados así, 28 por récord, 40 por nombre exacto).
+
+La regla la puso el usuario: nadie entra en una liga que no ha pisado. Una primera versión
+repartía a todos por región y se deshizo.
+
+| Situación | Peleadores | Qué se hace |
+|---|---:|---|
+| Ya estaban en la base | 243 | Se quedan, con el récord al día (28 lo tenían viejo) |
+| Última pelea en una promotora del juego | 76 | Entran en ella |
+| Última pelea en una promotora nueva | 126 | Entran en ella |
+| Pisaron una liga del juego desde 2022 | 75 | Entran en la última que pisaron |
+| Nunca pisaron una liga del juego | 420 | Fuera |
+
+La UFA y la Contender Series no cuentan como liga pisada: quien salió de ahí fue cortado o no
+ganó contrato. Quince que estaban en otro peso se han movido en vez de duplicarlos.
+
+### Promotoras nuevas
+
+Entran las que siguen activas en 2026, aportan muchos ligeros a la lista o tienen nivel alto,
+y cubren un hueco del mapa. Por ahora **solo tienen ligeros**: los demás pesos se llenarán al
+repasar cada uno. Mientras tanto, un jugador de otro peso pelea allí contra rivales generados
+(`_buildLeagueRoster`), y la simulación anual va metiendo gente en esos pesos con los ascensos.
+
+| Real | En el juego | Región | Prestigio | Ligeros | Campeón |
+|---|---|---|---:|---:|---|
+| Jungle Fight | Selva Fight (SLV) | Brasil | 24 | 35 | Marcelo Medeiras |
+| Jue Cheng King | Jue Sheng Kings (JSK) | China | 26 | 63 | Rustambek Nurzhanayev |
+| Black Combat | Blackout Combat (BKC) | Corea del Sur | 30 | 36 | Sin datos: el mejor |
+| Fury FC | Furia Fighting Championship (FUR) | EE.UU. | 38 | 47 | Hector Saenze |
+| Hexagone MMA | Hexa MMA (HXM) | Francia | 42 | 35 | Sin datos: el mejor |
+| Fight Nation Championship | Fight Nations Tour (FNT) | Balcanes | 45 | 29 | Marko Bojkovac |
+| LFA | Legado Fight Alliance (LGA) | EE.UU. | 47 | 73 | Ansar Khamzaliev |
+| UAE Warriors | Gulf Warriors (GWR) | Golfo Pérsico | 56 | 24 | Vladyslav Rudnilov |
+
+Las plantillas salen de la lista de Fight Matrix y de sus carteles de 2025-26, donde hay otros
+211 ligeros que la lista no enseña. El campeón es quien ganó su última pelea profesional
+por el título. Los carteles amateur de Fury FC también se marcan como título: casi coronan a
+Dayton Biggs, que no tiene peleas profesionales, y Saenz es el campeón de verdad. El último
+título de Hexagone lo ganó Varela, que ya pelea en KSW.
+
+Los nombres de las altas salen de reglas por terminación de apellido. Se revisó una muestra,
+no la lista entera.
+
+### Una sola vara de medir
+
+El nivel sale de los puntos de Fight Matrix, que comparan a todos los ligeros del mundo:
+
+```
+Puntos  15  24  48  83 150 300 600 1200 2677
+Nivel   66  70  74  77  81  85  88   91   94
+```
+
+Encima van cuatro correcciones. Desde los 36 años se resta 0,7 por año, con un tope de 6.
+Hasta los 25 años con una derrota o ninguna se suma 1. Estar en la UFA suma 1,5 y en la
+PFC 0,5, porque Fight Matrix infla a los invictos regionales. Hay suelo por liga en las
+grandes (UFA 73) y techo en las de entrada (WOW 75, AFL 67).
+
+La forma sale de cómo gana y cómo pierde cada uno: KO y decisiones mueven golpeo y pegada,
+sumisiones la sumisión, KO sufridos el mentón, sumisiones sufridas la defensa de derribo.
+Cuanto más bajo el nivel, menos picos: pegar en un circuito regional no es pegar en la élite.
+Los 30 mejores del mundo van a mano. Sin puntos en la lista, manda la liga y el récord.
+
+| Liga | Ligeros | Media | Mejor |
+|---|---:|---:|---:|
+| UFA | 103 | 79,9 | 94 |
+| PFC | 74 | 75,3 | 89 |
+| ONI | 23 | 73,9 | 83 |
+| RIZ | 27 | 73,8 | 84 |
+| ACL | 77 | 73,3 | 86 |
+| M2 | 7 | 72,8 | 82 |
+| DWC | 10 | 72,3 | 75 |
+| KSV | 33 | 72,3 | 82 |
+| GWR | 24 | 71,8 | 80 |
+| OKT | 51 | 71,2 | 79 |
+| AMK | 43 | 71,0 | 82 |
+| LGA | 73 | 71,0 | 82 |
+| FNT | 29 | 70,9 | 80 |
+| CWL | 55 | 70,8 | 81 |
+| RFC | 16 | 69,6 | 79 |
+| CBC | 15 | 69,2 | 77 |
+| FUR | 47 | 69,1 | 77 |
+| SHO | 19 | 68,5 | 76 |
+| JSK | 63 | 68,2 | 77 |
+| HXM | 35 | 68,2 | 75 |
+| BKC | 36 | 68,2 | 76 |
+| SLV | 35 | 67,8 | 76 |
+| DPT | 24 | 67,6 | 77 |
+| WOW | 37 | 66,5 | 75 |
+| AKL | 17 | 65,9 | 68 |
+| AFL | 30 | 62,3 | 67 |
+
+Klose baja de 85,1 a 75,5, con 62 en sumisión. Umakhan queda en 75,0 y Fiore en 74,9: 13 de
+los 103 de la UFA están por debajo del mejor de WOW.
+
+### Medido
+
+- **Mundo:** unos 20 ms por año simulado con 26 ligas.
+- **Veinte años:** WOW bajaba de 66,5 a 58,7 y AFL de 62,3 a 54,4, igual que con la base
+  anterior. Corregido después: ver "Las ligas ya no pierden nivel".
+
+### Límites, para no engañarse
+
+- **Solo el ligero está en esta escala.** Los demás pesos siguen en la anterior, con la UFA
+  en 86: hasta peinarlos, un ligero sale más flojo que un wélter de su misma categoría.
+- **Ligeros sin plaza:** 420 de la lista no están en el juego porque su promotora no ha
+  entrado. Las que más dejan fuera son Shooto Brazil y Ares (11 cada una), Octagon (10),
+  OpenFC y Cage Fury (9).
+- **Faltan 510 puestos pares** de la lista, que la web no enseña, y 4 de los 972 sin ningún
+  dato: Lucas Rodrigues, Luis Gomez, Ilesidin Teshaev y Carlos Alexandre.
+- **Los 75 que pisaron una liga del juego** pelean hoy en una promotora que no está. Su sitio
+  es el más cercano a la realidad, no la realidad.
+- **AKL y M-2:** sin verificar. En AKL los récords no salen de ninguna fuente.
+- **Combate, AKL, Black Combat y Hexagone** no tienen título conocido: el mejor hace de campeón.
+- **Tapology no se ha usado:** prohíbe por escrito el acceso automatizado.
+- **Partidas ya empezadas:** guardan su propio mundo. Esto solo se ve en carreras nuevas.
+
+`test/peso_ligero_test.dart` fija también los campeones de las ligas nuevas y que ninguna
+quede con menos de 18 ligeros.
+
+**333 tests en verde.** `flutter analyze`: 0 errores y 0 avisos.
+
+
+## Las ligas ya no pierden nivel
+
+El usuario lo vio en el resumen: en 20 años simulados WOW perdía 8 puntos de media y AFL
+otros 8. No era del roster nuevo: con la base anterior pasaba igual. Y no solo las de entrada:
+en 30 años la ACL bajaba 6 y Oktagen 7.
+
+### Por qué
+
+`nuevaPromesa` crea a cada promesa unos 5 puntos por debajo de la media de su liga, para
+que tenga margen de crecer. Esa media era la del momento. Cada año los mejores suben de liga
+y entran promesas por debajo: la media baja un poco, la siguiente hornada sale aún más baja,
+y así cada año. Abajo del todo no llega nadie de una liga inferior que lo compense.
+
+### Qué cambia (`lib/world_sim.dart`)
+
+- **El nivel de referencia es el del nacimiento del mundo**, por división (`liga|peso`), no
+  el de ahora. Lo calcula `nivelesDeDivision`, se guarda en `Manager.nivelesMundo` y viaja
+  en la partida (`'niveles'`). Las partidas anteriores lo toman de su mundo al cargar.
+- **Si una división está por debajo de su nivel, las promesas llegan más hechas:** el doble
+  de lo que le falta, hasta 6 puntos.
+- **Los ascensos saltan las divisiones que una liga aún no tiene.** Las ocho promotoras nuevas
+  solo traen ligeros: la gente de los demás pesos subía a divisiones que nadie repone ni
+  recorta, y el mundo pasaba de 3.000 a más de 4.000.
+
+### Medido, 30 años y tres semillas
+
+| Liga | Al empezar | Antes del arreglo | Ahora |
+|---|---:|---:|---:|
+| UFA | 83,3 | 80,7 a 80,9 | 83,5 a 83,9 |
+| PFC | 80,2 | 75,1 a 75,2 | 79,8 a 80,0 |
+| ACL | 76,5 | 70,5 a 70,9 | 75,4 a 75,7 |
+| OKT | 71,3 | 63,0 a 64,3 | 70,7 a 71,0 |
+| CBC | 67,2 | 59,1 a 60,6 | 66,2 a 66,7 |
+| WOW | 65,4 | 54,9 a 55,8 | 64,2 a 64,3 |
+| AFL | 61,6 | 50,6 a 51,3 | 60,3 a 60,6 |
+
+Media de la liga entera, todos los pesos. En ligero la deriva queda también por debajo de
+1,5 puntos. Los pesos de las ligas nuevas que aún no tienen roster siguen vacíos, el mundo
+crece hasta unos 3.680 por el mínimo de 18 por división, y un año cuesta 12-16 ms.
+
+`test/world_sim_test.dart`: ninguna liga se mueve más de 3 puntos en 20 años, y el nivel de
+referencia sobrevive a guardar y cargar.
+
+**334 tests en verde.** `flutter analyze`: 0 errores y 0 avisos.
+
+
+## Fallos que encontró el jugador (noviembre de 2026)
+
+Uno a uno, con una prueba que reproduce cada aviso y falla con el código anterior.
+
+| Aviso | Causa | Arreglo |
+|---|---|---|
+| Gano al #1 de AFL y quedo #2; gano a un sin ranking y quedo #11 | La AFL se reordenaba por victorias y estadísticas cada vez que se miraba, con el jugador dentro | Ranking por resultados, como en las demás (`ranking_afl_test`) |
+| AFL no tiene campeón | Estaba excluida del cinturón | Reparte título; el último real del ligero (AFL 33, 2023) está vacante y hace de campeón el #1 |
+| Gano a Topuria y al mes me lo ofrecen como campeón | Las peleas simuladas por el título daban la oportunidad a quien acababa de perder contigo; el editor de nombres no renombraba historial ni campeones | Quien te acaba de ganar no opta; si eres el #1, el cinturón te espera; el editor renombra todo (`topuria_test`). Fuera 11 clones de la Contender ("Ilia Topurava Jr"...) |
+| Dos defensas y el ranking dice 0 | La defensa solo se sumaba a la ficha | Se suma al registro; las partidas viejas la recuperan al cargar |
+| La noticia dice #4 y el ranking #3 | Al perder no se cerraba el hueco | El ranking se rehace de una vez; quien te gana desde atrás se queda tu puesto |
+| Pelea "sin resultado" sin motivo | El motor no guardaba la causa | Se cuenta la falta, el autor, el asalto y que no cuenta en el récord |
+| Con mi academia no puedo entrenar | Entrenar exigía gimnasio de alquiler | Vale la academia, y si no se puede se dice por qué (`academia_test`) |
+| Dejo la UFA y nadie más me ofrece nada; me cortan y solo me llama la UFA; pierdo la Contender y nadie me ficha | "No retroceder de liga" sin margen; la Contender contaba como liga de carrera; un corte no dejaba marca | Libre, te fichan hasta dos escalones por debajo; la Contender no cuenta; quien te corta vuelve tras 3 victorias seguidas (UFA) o 2 (`ofertas_libre_test`) |
+| En 2030 WOW son casi todos nuevos; los creados desde cero aparecen en la UFC | Ascensos masivos y huecos tapados con inventados con récord en cualquier liga | Fichajes de las ligas de debajo (tope 5 por división y año, 2 salidas como mucho), promesas con 0-0 solo en las regionales, fichajes de fuera para las grandes salvo la UFA, descensos a una liga de su región (`relevo_test`) |
+| No se puede ver el historial de los demás peleadores | Solo el jugador tenía historial: los demás sumaban victorias sin rival ni fecha | Cada pelea del mundo queda apuntada en los dos peleadores (las cinco últimas): la del año simulado contra alguien de su división, las de título y ranking, y la tuya en la ficha del rival. Se guarda con la partida, un número por pelea, y se ve tocando a cualquiera en el ranking o en la ficha del próximo rival (`historial_peleadores_test`) |
+| El #6 de la AFL llega a 2027 sin una pelea (visto en la ficha del rival) | El cierre de año saltaba al top 10 de tu peso en todas las ligas porque "ya pelea durante el año", pero las peleas semanales solo existen desde prestigio 20: en AFL, WOW, AKL, CBC y Hombres de Honor ese top 10 no peleaba nunca | Solo se salta donde hay peleas semanales (`kPrestigioPeleasSemanales`). Sin el arreglo pelean 3 de 9 en un año; con él, todos |
+
+**Revisado en todas las ligas.** `todas_las_ligas_test` repite cada caso en cada liga con
+cinturón, en ligero y en wélter: un campeón por división, ganar al #1 te hace #1, la noticia
+de la derrota dice el puesto real, las defensas se ven, nadie gana el cinturón por detrás,
+quien te corta no vuelve sin racha y otras te fichan, ninguna promesa inventada llega a la
+UFA y cada liga conserva a más de la mitad de quienes siguen en activo en cuatro años.
+
+### El nivel volvía a caer, por los fichajes
+
+La prueba de los 20 años falló al añadir el historial. No era el historial: medido con y sin
+él, la ACL perdía entre 2,6 y 3,3 puntos en cinco tiradas, y la prueba pasaba por suerte.
+Lo había traído el mercado nuevo. Los huecos de las grandes se cubrían fichando de abajo a
+quien se quedara a seis puntos del nivel de **ahora**: si la división ya había bajado, el
+listón bajaba con ella, el mismo trinquete que tenían las promesas.
+
+- El listón es el nivel con el que nació la división, o el de ahora si ha subido.
+- A seis puntos solo se ficha si la división no ha perdido nivel. Si lo ha perdido, el hueco
+  lo cubre un fichaje de fuera, que ya llega con el nivel corregido.
+
+Medido en 20 años y cinco tiradas, deriva de la media de cada liga:
+
+| Liga | Antes | Ahora |
+|---|---:|---:|
+| UFA | +0,1 a +0,7 | +0,9 a +1,1 |
+| PFC | −1,4 a −2,0 | −0,1 a +0,5 |
+| ACL | −2,6 a −3,3 | −0,6 a −1,1 |
+| OKT | −0,2 a 0 | −0,4 a 0 |
+| CBC | +0,2 a +0,6 | +0,4 a +0,8 |
+| WOW | −0,6 a −1,0 | −0,6 a −0,9 |
+| AFL | −1,0 a −1,2 | −0,8 a −1,1 |
+
+El precio, en seis años y tres semillas: unos 50 fichajes de fuera más (+4%) y 80 internos
+menos (−6%). En la ACL los que no venían en la base pasan del 41% al 48%; en PFC, del 40% al
+42%. Es mucho relevo en seis años, pero viene sobre todo de las retiradas.
+
+**363 tests en verde.** `flutter analyze`: 0 errores y 0 avisos.
+
+
+## Vuelta a los nombres reales
+
+El jugador: "pon todos los nombres reales de los peleadores y ya los cambiaremos más
+adelante". Los scripts y las correspondencias de la pasada anterior se perdieron con la
+carpeta temporal, así que se reconstruyeron en `tool/nombres/`, que ahora vive en el
+repositorio.
+
+### Cómo
+
+El cambio por derechos conservó casi siempre el nombre de pila y el principio del
+apellido (Justin Gaethje es "Justin Gaetzen"), pero no las estadísticas: entre abril y el
+cambio se reequilibró la base y después se peinó el ligero. Se empareja por nombre, y el
+peso, la liga, la edad y el récord desempatan. Fuentes de nombres reales (11.437):
+
+- **La copia de abril** de la base, anterior al cambio (`Escritorio/DJ Music/2026/fighter_database (1).dart`).
+  En git no queda ninguna versión con los nombres reales.
+- **Wikipedia**: plantillas actuales de UFC, PFL, ONE, Rizin, KSW, Oktagon, ACA, Brave,
+  Road FC e Invicta, la lista general y la de campeones, con el peso de cada sección.
+- **Fight Matrix**: las ocho divisiones masculinas, 7.875 nombres (`fight_matrix.py`;
+  su robots.txt no restringe nada).
+
+Confianza alta: mismo nombre de pila, el apellido empieza igual, se parece mucho y no
+hay otro candidato cerca; si el nombre solo sale en Fight Matrix, pila idéntica y cuatro
+letras del apellido. Las 1.100 dudosas se revisaron a mano (`revisadas.tsv`): las que se
+reconocen (Conor McGregor era "Connall McGregan", Tom Aspinall "Tom Ashfield") se ponen;
+las que no, se quedan como estaban. Un nombre real equivocado es peor que uno cambiado.
+
+### Resultado
+
+- **2.027 nombres reales puestos**, con su apodo real cuando la copia de abril lo tenía.
+  `tool/nombres/aplicadas.tsv` guarda cada cambio para deshacerlo cuando toque.
+- **956 se quedan como estaban**: casi todos de ligas pequeñas sin fuente, los de la AKO
+  (la copia de abril ya traía allí nombres recortados como "Abas Baro") y los inventados.
+- **6 duplicados fuera**: un clon "Senzo Ikedano Jr", una pareja de WOW con estadísticas
+  idénticas y cuatro del peinado del ligero metidos dos veces con dos nombres cambiados
+  distintos (Kolton Englund en Fury y en la PFL, entre otros). El ranking ligero de LGA se
+  rehízo sin el hueco.
+- **Partidas empezadas**: `lib/nombres_reales.dart` (generado) lleva de cada nombre
+  cambiado al real y `Manager.ponerNombresReales` lo aplica al cargar, con historial,
+  campeones y rivales. Los renombrados del editor apuntan al nombre real.
+- **El editor no deja repetir nombre**: dos peleadores con el mismo nombre son uno para
+  el juego. Así empezó el "Topuria y Topurava" del aviso.
+
+Verificado en el emulador: una partida de 2028 guardada con los nombres de antes carga
+con Gaethje campeón y Topuria, Tsarukyan y Usman Nurmagomedov detrás.
+
+### Lo que sale al jugar: fechas del historial
+
+Las peleas del cierre de año se fechaban con el año nuevo (el cierre corre ya en enero) y
+se colocaban delante de las de ranking más recientes: en febrero de 2028 una ficha
+enseñaba peleas de septiembre de 2028. Ahora llevan el año cerrado y cada pelea entra en
+su sitio por fecha. Las partidas que ya las tenían mal fechadas las conservan hasta que
+salen del historial.
+
+**368 tests en verde.** `flutter analyze`: 0 errores y 0 avisos.
+
+
+## Economía de un peleador de verdad
+
+El jugador: "patrocinios de 5.000 al mes son mucho; el dinero tiene que estar apretado,
+como en la vida real; nos conviene que vean anuncios, aunque no muy pesados". En su partida
+tenía 284.000 dólares en la AFL al segundo año.
+
+### Medido antes
+
+Cuentas por concepto (nuevo: `Manager.apuntar`, que también enseña el banco del móvil) en
+carreras que empiezan en la AFL con 10.000 y sin ver anuncios (`test/economia_test.dart`):
+
+| Segundo año en la AFL | Patrocinios | Bolsas | Bonos | Saldo final |
+|---|---:|---:|---:|---:|
+| Antes | 33.000 a 106.000 | 3.200 | 5.000 | 46.000 a 101.000 |
+| Ahora | 1.600 a 5.500 | 2.400 a 7.100 | 0 a 800 | −3.600 a 9.400 |
+
+### Qué cambia
+
+- **Las marcas pagan según dónde peleas** (`exposicion`): una regional cobra entre el 20% y
+  el 50% de la tarifa; desde prestigio 40, entera. Las de primera fila no llaman a nadie de
+  una liga pequeña (`_techoDeMarcas`). El multiplicador de estrella tiene techo (2,5).
+- **Bolsa a ganar o perder**: perdiendo se cobra la mitad. La oferta lo dice.
+- **Bolsas de la élite rebajadas**: un novato de la UFA cobraba 90.000 por pelea; ahora unos
+  30.000. Las renovaciones tienen techo (3 veces la base en regionales, 5 en primera fila,
+  10 en la élite): un veterano llegaba a siete millones al año.
+- **Bonos, PPV y premios de la gala**, proporcionales: el bono de la noche fuera de las grandes
+  es media bolsa (era 5.000 fijos); la parte del PPV solo la cobra el campeón de la UFA o quien
+  pelea por su título; la gala paga una bolsa de la liga (eran 16.000 en la AFL).
+- **Eventos de fama** (reality, Hollywood, videojuego, exhibición, vapeo, youtuber, libro…)
+  solo para quien pelea en una liga con nombre; los de pelea pagan según tu bolsa.
+- **Inversiones**: el texto decía "por semana", se cobraban una vez al mes y el capital no
+  volvía (el fondo "seguro" hacía perder 840). Ahora pagan al mes una rentabilidad real (del
+  5% al 36% al año según riesgo) y devuelven el capital; si se hunden, recuperas lo que queda.
+- **Anuncios**: fuera el botón fijo de la barra (5.000-20.000 sin límite). El dinero por
+  anuncio sale de vez en cuando con el saldo bajo, una vez al mes como mucho, y paga media
+  bolsa de tu liga. El rescate por deuda deja la cuenta en positivo con lo justo (daba
+  10.000-50.000: endeudarse salía a cuenta). Los demás anuncios siguen como estaban, en su
+  momento: al firmar o renovar, la lesión, la fatiga, el descuento del gimnasio, la ficha del
+  rival y el intersticial tras algunas peleas.
+- **Partidas empezadas**: al cargar una de antes, los contratos de patrocinio se recalculan
+  con la tarifa de hoy, solo hacia abajo (versión 3 del guardado).
+
+Arriba se sigue ganando mucho: quien llega a campeón de la UFA pasa del millón.
+
+### El fallo que quedaba en la noticia de la derrota
+
+La prueba de "la noticia dice el puesto real" fallaba una de cada diez pasadas. Reproducido
+con 3.000 derrotas: en 8 la noticia decía #8 y el ranking #7. La noticia se escribía al
+rehacer la lista, pero la pelea termina con un avance del calendario en el que pelean otros
+de la división. Ahora se escribe al acabar el día, con el puesto que enseña el ranking: 0 de
+3.000.
+
+**376 tests en verde.** `flutter analyze`: 0 errores y 0 avisos.
+
+
+## Peso: cortes, categorías y una noche en otro peso
+
+*(La parte del cuerpo, el corte y el pesaje está rehecha en «Peso de verdad», más abajo. La
+noche en otro peso y el cambio de categoría siguen igual.)*
+
+El jugador: "un sistema muy detallado para subir y bajar de peso, con riesgos, también para
+una sola pelea, realista". Lo que había no medía nada: el límite se leía buscando "kg" en
+"Lightweight (155 lbs)" y salía 120 para todas las categorías, el peso natural era 77 para
+todo el mundo, la dieta de definición llevaba el peso hacia los 120 y el resultado del pesaje
+no se enseñaba.
+
+### Cómo es ahora (`lib/peso.dart`)
+
+- **Límites reales** de cada categoría (56,7 a 120,2 kg) y un **peso natural** de calle, el
+  típico un 10% por encima del límite. La dieta lo mueve 2 kg al mes (volumen, definición) o
+  1,2 (keto), entre el típico de la categoría de abajo y el de la de arriba.
+- **El corte se mide en % del peso**: hasta un 10% es lo normal, del 10 al 13% duro, del 13 al
+  16% peligroso y por encima casi imposible. De eso salen la probabilidad de dar el peso
+  (con la disciplina, la edad, el cansancio y el nutricionista), lo que cuesta en cardio y
+  barbilla para esa pelea, y el **riesgo de acabar en el hospital** sin pelea ni bolsa en los
+  cortes peligrosos. Fallar el peso: multa del 20% y la pelea sigue.
+- **El tamaño cuenta**: pequeño para la categoría pegas y encajas peor, pero llegas con más
+  gasolina; grande, pegas más y lo pagas en el corte.
+- **El pesaje enseña las cifras** de cada opción (corte normal, agresivo, no cortar) y el
+  resultado.
+- **Cambiar de categoría** (Gimnasio, "Peso y categoría"), a la de al lado, con lo que pasa
+  explicado antes de confirmar: tu cinturón queda vacante y lo hereda el #1, entras sin
+  ranking o en el #10 si eras top 5, y se cae la oferta pendiente.
+- **Una noche en otro peso**: a veces (8% de las ofertas, del #2 al #15) la promotora te ofrece
+  pelear en la categoría de al lado contra alguien de un puesto parecido, con un 25% más de
+  bolsa si subes y un 15% si bajas. Se pesa con ese límite, no es por ningún cinturón y no
+  mueve el ranking de nadie; el récord sí.
+- **Partidas empezadas**: el peso corporal de antes no medía nada y se reinicia al típico de
+  su categoría (versión 4 del guardado).
+
+`test/peso_test.dart`: límites, corte normal frente a imposible (hospital incluido), tamaño,
+dieta, cambio de categoría con el cinturón, la noche en otro peso sin tocar rankings, que esas
+ofertas lleguen pero no al #1, y el guardado. Verificado en el emulador: panel de peso, pesaje
+con cifras y su resultado.
+
+**385 tests en verde.** `flutter analyze`: 0 errores y 0 avisos.
+
+
+## Minijuegos de entrenamiento
+
+El jugador: "minijuegos para entrenar igual que en Draft to Glory". Allí cada ejercicio se
+simula o se juega, y la precisión hace la sesión de ×0,7 a ×1,3. Aquí igual: junto a
+"Avanzar 2 días" (fuera y dentro del campamento) está "Jugar la sesión", y la calidad
+multiplica la probabilidad de mejorar de esa sesión; no la sustituye.
+
+Los de Draft to Glory dependen de dibujos de fútbol, así que son nuevos, con la misma mecánica
+y la estética del juego (`lib/widgets/minijuegos.dart`), uno por tipo de trabajo:
+
+| Juego | Para | Cómo |
+|---|---|---|
+| Manoplas | jab, cruzado, ganchos | toca cuando la manopla pase por la diana |
+| Saco | patadas | mantén para cargar y suelta en la franja dorada |
+| Entrada | derribos, clinch, suelo, sumisiones | espera a que baje la guardia y entra rápido; adelantarse falla |
+| Esquiva | movimiento, sprawl, defensa | apártate al lado contrario del golpe |
+
+Recorrido: explicación (con Cancelar, que no entrena), juego y resultado con el porcentaje y
+lo que vale la sesión. `test/minijuegos_test.dart`: el reparto, que una sesión perfecta mejora
+más que una floja (medido: más de 1,3 veces), cada juego y el recorrido entero. Verificado en
+el emulador.
+
+**392 tests en verde.** `flutter analyze`: 0 errores y 0 avisos.
+
+
+## Plantillas más grandes y veteranos que se retiran
+
+El jugador: "que las ligas mantengan todos los años aún más plantilla, 40-70 es poco, y que
+se vayan retirando los más viejos con el paso de los años".
+
+- **Mínimo de 50 por división** (`kPlantillaMinima`, era 18), en todas las ligas salvo la UFA,
+  que se queda con su plantilla real (a ella solo se llega fichado), y la Contender, que es una
+  prueba de una noche. Una carrera nueva nace con el mundo ya relleno con peleadores con
+  carrera hecha; una partida de antes se amplía al cargar. El mundo pasa de 2.983 a unos 6.700.
+- **Se mantienen cada año**: las grandes reponen hasta 12 por división y año fichando fuera
+  (eran 5, y con el mínimo nuevo Oktagen bajaba de 401 a 213 en 15 años); el tope de lo que
+  pueden llevarse de una división pequeña se mide ya contra 60 (con 40, Selva Fight perdía
+  la mitad de su gente en cuatro años).
+- **Los veteranos se retiran antes**: la curva sube a partir de los 35, estar arriba protege
+  menos (campeón ×0,6, top 5 ×0,75) y un veterano por debajo del nivel de su liga cuelga los
+  guantes. Medido en 15 años: los de 38 o más pasan del 5% del mundo al 1,5-1,8%.
+- **El ranking enseña la plantilla entera** (se cortaba en 40).
+
+Medido en 15 años con el mundo relleno: todas las ligas conservan su plantilla, el nivel de
+cada una se mueve menos de 2,5 puntos, un año simulado cuesta unos 100 ms y el mundo guardado
+pesa unos 660 KB recién creado. Verificado en el emulador: la AFL ligero de una partida
+guardada pasa de unos 30 a 50 al cargar.
+
+`test/plantillas_test.dart`: el relleno (sin tocar la UFA, nombres únicos, con carrera hecha),
+que se mantiene diez años con los veteranos fuera, y la partida de antes ampliada al cargar.
+
+**395 tests en verde.** `flutter analyze`: 0 errores y 0 avisos.
+
+
+## Peso de verdad: cuerpo, campamento, corte de agua y jaula
+
+El jugador: "haz más realista lo de subidas y bajadas de peso, mucho". La versión anterior
+movía un solo número dos kilos al mes según la dieta, y el pesaje lo comparaba con el límite:
+no había campamento, ni agua, ni rehidratación, ni músculo, ni rival en la báscula.
+
+### El cuerpo (`lib/peso.dart`, `Manager._pesoDelDia`)
+
+- **Músculo y grasa por separado.** Un ligero típico: 67 kg de músculo y 77 de calle, con un
+  13% de grasa. Cada carrera nueva recibe uno de su categoría, con algo de variación.
+- **Cada dos días**: el músculo crece entrenando según la dieta (con volumen y pesas, unos
+  0,4 kg al mes a los 27 años, menos pasados los 30) hasta un techo genético, y se pierde
+  parado, lesionado o con los años (desde los 33). La grasa va hacia su punto, que ponen la
+  dieta, la vida, la disciplina, la edad y las lesiones: deprisa hacia arriba después de una
+  pelea (el rebote), despacio hacia abajo.
+- **Las dietas dicen lo que hacen** (antes prometían efectos que no existían): normal, 13% de
+  grasa; volumen, 16% y músculo; definición, 9%; keto, 10%.
+- **Gráfica del peso** de los últimos 120 días en el Gimnasio, con el límite: se ve el
+  campamento, el pesaje, la rehidratación y el rebote.
+
+### El campamento
+
+- Con una pelea firmada, la dieta del campamento baja grasa hacia el peso con el que se quiere
+  llegar a la semana de pelea: un 9, 7 o 5% por encima del límite según el plan (suave,
+  normal, duro), a un máximo de 0,5, 1 o 1,5% del peso por semana. La disciplina y el
+  nutricionista deciden cuánto se cumple.
+- Bajar deprisa, o con poca grasa ya, cuesta: más cansancio, sesiones que rinden menos y
+  músculo perdido. Medido en 44 días desde 80 kg: el plan suave llega con 77,7 kg, el normal
+  con 75,7 y el duro con 73,9, perdiendo 1,2 kg de músculo y con el doble de cansancio.
+- **La previsión se enseña antes**: en el campamento (Inicio), en el Gimnasio y en cada oferta
+  de pelea. Con poco aviso no da tiempo a la dieta y el agua se dispara.
+
+### La semana de pelea y el pesaje
+
+- Se mide el **agua que queda por sacar**, en % del peso: hasta un 7% es lo normal, pasado el
+  9,5% duro, pasado el 12% peligroso; por encima, casi imposible. De ahí la probabilidad de dar
+  el peso (con la disciplina, la edad, el cansancio, el nutricionista y los cortes extremos
+  recientes) y el riesgo de hospital.
+- **Tres métodos**: carga de agua (lo que se hace hoy), sauna y baños (da el peso más a menudo,
+  pero se rehidrata peor y hay más riesgo) y no cortar (multa del 30%).
+- **Medio kilo de margen** en las peleas sin título, como la libra de la UFC; en las de título,
+  el límite exacto.
+- **Te pasas por un kilo o menos**: una hora más de sauna (con más desgaste) o aceptar la multa,
+  del 20% hasta un kilo y del 30% por encima. El rival puede negarse a pelear (15% más un 12%
+  por kilo, hasta el 55%): sin pelea ni bolsa.
+- **El rival también se pesa** y falla un 3% de las veces (un 7% los que cortan mucho): pelear
+  igualmente, con el 25% de su bolsa para ti, o no pelear y cobrar lo de presentarte, sin que
+  cuente para el contrato.
+- **Rehidratación**: unas 30 horas, sin gotero. Cuanto más se saca, peor se recupera; el agua
+  que falta se paga esa noche en cardio y barbilla.
+- **En la jaula cuenta lo que pesa cada uno.** Cada peleador del mundo sube con su peso (entre
+  un 5,5 y un 13% sobre el límite; sale de su nombre, siempre el mismo). Más grande: más
+  potencia y barbilla, algo menos de cardio; más pequeño, al revés. Se ve en la presentación
+  de la pelea y en la ficha de cada peleador.
+- El pesaje se guarda con la partida: cerrar la app no repite un pesaje fallado.
+
+### Consecuencias
+
+- **Pelea por el título**: quien no da el peso no puede ganar el cinturón. Si el aspirante
+  falla y gana, el campeón lo conserva; si el campeón falla y gana, queda vacante y se lo
+  juegan los dos siguientes del ranking. Si quien falló pierde, todo va como siempre.
+- **Dos pesos fallados** (o un fallo y un hospital) en poco tiempo: la promotora te sube de
+  categoría. Se olvida uno al año.
+- **Cortes extremos** (más de un 9,5%): cada uno complica el siguiente, y desde el tercero
+  reciente cuestan un punto de barbilla para siempre. Se olvida uno al año.
+- **Peso pactado**: si vas pesado a dos semanas, a veces la promotora ofrece pelear 2,3 kg por
+  encima a cambio de un 10% de la bolsa. No es por ningún cinturón.
+
+### Cambiar de categoría y los eventos
+
+- El cambio es inmediato; el cuerpo tarda meses. El Gimnasio y el diálogo de confirmación dicen
+  con cuánto llegarías a la semana de pelea, el agua que sacarías, con cuánto subirías a la
+  jaula frente a los de allí y si para bajar tendrías que comerte el músculo.
+- Los eventos de peso dicen la verdad: "corte de peso infernal" solo sale si vas 2,5 kg por
+  encima del plan a dos semanas, y su opción rápida baja dos kilos de verdad; el mareo en la
+  sauna, solo la semana de pelea con un corte de verdad; "te pagan por bajar" sale entre
+  peleas y te baja de división; el viejo catchweight (tu rival fallaba el peso semanas antes
+  del pesaje) es ahora el peso pactado.
+
+`test/peso_test.dart`: el cuerpo típico, el rebote y el músculo con volumen (con techo), el
+campamento con sus tres planes y su previsión, el poco aviso, el corte normal frente al
+imposible, el margen sin título, sauna frente a carga de agua, la rehidratación y el tamaño,
+la segunda oportunidad en la báscula, el rival que falla, los cuatro casos del cinturón, la
+subida obligada, los cortes extremos, bajar con mucho músculo, el peso pactado, los eventos y
+el guardado (también de partidas de antes). `test/weight_cut_test.dart`: los efectos del corte
+son solo para ese combate. `test/carrera_completa_test.dart` mira ya el campeón de la categoría
+en la que estás: un evento puede bajarte de división a mitad de carrera.
+
+Verificado en el emulador con una partida guardada de antes (versión 4): el cuerpo sale de lo
+que pesaba (77,3 kg, 13% de grasa, 67,3 de músculo); en el campamento el peso baja día a día
+hasta 75,2 kg, lo previsto al empezar; el pesaje por el título enseña los tres métodos con sus
+cifras, la báscula marca 70,2 y el resultado cuenta el agua, la rehidratación (74,8 frente a
+79,1 kg del rival) y lo que cuesta; la presentación de la pelea enseña el peso de cada uno; la
+gráfica del Gimnasio dibuja la bajada, el pesaje y la vuelta; y la oferta siguiente avisa de con
+cuánto se llegaría.
+
+`flutter analyze`: 0 errores y 0 avisos.
+
+## Eventos entre semana, rehechos de cero
+
+El jugador: "tu rival ha fallado el peso, ¿quieres pelear en catchweight?", "te pone que tu
+rival se ha lesionado y te lo van a cambiar y realmente no se cambia", "elimínalos todos porque
+hay muchos que están muy mal y no tienen lógica. Y añade nuevos. Que no sean muy complejos y
+que no revienten el juego".
+
+### Lo que fallaba
+
+De los 128 eventos, muchos prometían algo que el juego no hacía: "Cancelan tu pelea" y "Cartel
+cancelado" dejaban la pelea firmada; "Pedir un sustituto" no cambiaba a nadie; "Peleas en el
+extranjero" pagaba una bolsa sin pelea; "Título interino" decía "estás dentro" y no había
+pelea; "Rival superior" anunciaba un cambio de categoría que no pasaba. Otros salían fuera de
+contexto: dietas y cortes sin pelea a la vista, el "catchweight" porque tu rival no daba el peso
+semanas antes del pesaje. Y casi todos movían solo moral y fatiga, con cifras de hasta +15 de
+carisma.
+
+### El catálogo nuevo (`lib/random_events.dart`, textos en `lib/eventos_texto.dart`)
+
+33 eventos (34 tarjetas: el sparring tiene dos versiones), en español, inglés y portugués. Las
+reglas:
+
+- **Lo que dice, pasa.** El texto del resultado lo escribe `_Efecto` mientras aplica cada
+  cambio.
+- **Solo sale cuando encaja.** Cada evento mira la partida y devuelve null si no tiene sentido.
+- **Pequeños.** Un punto de un atributo, algo de fatiga o moral, dinero a escala de tu bolsa.
+- **Nada que ya resuelva otra parte del juego.** Que el rival falle el peso se decide en el
+  pesaje; la rueda de prensa y los patrocinios tienen su tarjeta.
+
+| Cuándo | Evento | Lo que hace |
+|---|---|---|
+| Pelea firmada, 10+ días | Tu rival se lesiona | Un sustituto real de tu liga, elegido como cualquier rival, en la misma fecha; o se aplaza 24-32 días con el mismo rival. Nunca contra el campeón, en otro peso, en el K.O.T.S. ni de amateur |
+| Pelea firmada | Vídeo del rival | +1 visión y −8 fatiga, o +1 cardio y +8 fatiga |
+| Pelea firmada | Un sparring como tu rival | Pagando: +2 defensa de derribo si es luchador, +2 visión si es pegador |
+| 10-40 días antes | Vas pesado | Solo si llegarías 1,5 kg por encima del plan y nunca por el título: peso pactado (+2,3 kg, el 10% de la bolsa para el rival) o dieta de choque (−2 kg, medio de músculo) |
+| Pelea firmada | Tobillo torcido | Parar (−15 fatiga, −3 moral) o entrenar vendado: un 30% de 6-10 días de baja, y si no llegas la pelea se cae |
+| Hasta 24 días antes | Día de prensa | Seguidores, +1 carisma y +4 de la promotora, o −4 de la promotora |
+| Pelea firmada | Tu rival te provoca | Seguidores y +1 carisma, o +1 disciplina |
+| Sin pelea, contrato y 24+ días desde la última | Pelea de última hora | Firma de verdad una pelea a 14-22 días con un 20% más de bolsa; la tarjeta dice con cuánto llegarías y el agua que sacarías |
+| Recién peleado | Vacaciones | −30 fatiga, +10 moral y +1 kg que el cuerpo devuelve solo |
+| Sin pelea | Daguestán, Tailandia, Brasil | Dos semanas fuera: dos atributos +1 y +15 fatiga |
+| Sin pelea | Clases particulares, crítica en una entrevista | Dinero o descanso; seguidores o disciplina |
+| Tras dos derrotas | Dos derrotas seguidas | +1 visión o +5 moral |
+| Cualquier momento | Seminarios, novato, veterano (hasta 25 años), sparring que se calienta, fisio (cargado), rodillas (32+ años) | Atributos +1, fatiga; los dos de riesgo pueden dar una baja |
+| Cualquier momento | Fotos, Hacienda (con 8.000+), coche averiado | Dinero proporcional a tu bolsa o tu cuenta |
+| Liga con prestigio 40+ | Programa de televisión, anuncio nacional | Dinero y seguidores |
+| Campeón actual | Homenaje en tu barrio | Seguidores, moral, reputación |
+| Cualquier momento | Podcast, boda (+0,6 kg), familia, colegio, hospital | Moral, seguidores, carisma |
+
+### Lo que cambia alrededor
+
+- `Manager`: `sustitutoDelRival`, `cambiarRival`, `aplazarPelea`, `ofertaDeUltimaHora`,
+  `firmarUltimaHora`, `bajaPorEvento` (cancela la pelea si la baja no te deja llegar, como una
+  lesión entrenando) y `cambiarPeso`. La dieta de choque quita ahora medio kilo de músculo,
+  lo que dice su texto.
+- Una oferta de pelea ya no llega en el mismo avance que un evento: eran dos decisiones a la vez.
+- Los eventos de pago solo salen si tienes el doble de lo que cuestan; si al elegir ya no te
+  llega, no se cobra nada y se dice.
+- No se repite ninguno de los diez últimos (`eventosRecientes`).
+- Dos momentos: "un amigo se casa y tú estás en corte de peso" salía sin pelea ni dieta (ahora
+  solo con pelea en menos de 24 días), y el sparring duro ya no sube la barbilla.
+- Se van con el catálogo viejo "Te pagan por bajar de división" y "Mareo en la sauna".
+- El resultado dice lo que cambia de verdad: con la moral a 98, "+2 moral" y no "+6"; lo que
+  ya está en el tope no se menciona.
+
+Encontrado jugando en el emulador y arreglado:
+
+- Los dos seminarios salieron seguidos. Ahora los eventos de una familia (los dos seminarios,
+  los tres viajes) cuentan como uno para no repetirse.
+- Una charla en un colegio el mismo día de la pelea. En los dos últimos avances antes de la
+  pelea ya no sale ningún evento: esos días son del pesaje.
+- La carta de Hacienda "del año pasado" salió dos veces en 2029. Ahora es una vez al año
+  (`anoDeHacienda`, se guarda).
+
+`test/random_events_test.dart`, reescrito: todo evento sale en alguna situación, trae su texto
+sin huecos y cambia algo; con el sustituto la pelea es contra quien nombra la tarjeta y en la
+misma fecha; esperar mueve la pelea los días que dice; al campeón no se le sustituye; una baja
+que no te deja llegar cancela la pelea; la pelea de última hora queda firmada con su rival, su
+fecha y su bolsa, y solo llega a quien puede pelear; los de pelea no salen sin pelea; los de
+pago, sin dinero; los de fama, en la AFL; no se repiten seguidos; un evento y una oferta no
+llegan juntos; dos de la misma familia no salen seguidos; ninguno en los días del pesaje;
+Hacienda, una vez al año. `test/peso_test.dart`: "Vas pesado" solo si vas pesado, y hace lo que
+dice.
+
+Verificado en el emulador con la partida del campeón de la AFL: salieron 17 eventos, cada uno
+en su momento (los de la pelea con pelea firmada, Daguestán y Brasil entre peleas, el homenaje
+siendo campeón), con su texto entero y cobrando lo que anuncian (el seminario $600; Hacienda,
+7.150 × 1,2 = 8.580 al perder el recurso). Para ver los dos que más importaban se hizo una
+compilación temporal que los ponía primero en la cola:
+
+- **Tu rival se lesiona**: Iwanderson da Silva Caldas se cae y entra Samuel Tabia (8-5-0, #4).
+  Tras aceptar, el cartel de Inicio pone "VS Samuel Tabia" con la misma fecha.
+- **Pelea de última hora**: contra un #2 por $7.200 (2.400 × 2,5 de campeón × 1,2). Tras
+  aceptar, el cartel dice "Faltan 22 días", lo que decía la tarjeta.
+
+También se vio que la previsión de peso de una oferta por el título ya cuenta sin margen: 6,6%
+de agua donde antes decía 6,0%.
+
+Dos tests fallaban de vez en cuando por azar, y se han hecho firmes: "perder cobra la mitad de
+la bolsa" (`economia_test`) contaba el momento de la licencia federativa (−60) del día que pasa
+tras la pelea, una de cada ocho veces; y "el corte de agua cuesta cardio y barbilla"
+(`weight_cut_test`) leía el pesaje cuando el rival se había negado a pelear.
+
+**430 tests en verde.** `flutter analyze`: 0 errores y 0 avisos.

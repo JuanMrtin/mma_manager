@@ -4,8 +4,11 @@ import 'fighter.dart';
 import 'fighter_database.dart';
 import 'league.dart';
 import 'name_overrides.dart';
-import 'widgets/mma_fighter_card.dart';
 import 'app_lang.dart';
+import 'sfx_service.dart';
+import 'theme/app_theme.dart';
+import 'widgets/anim.dart';
+import 'widgets/kit.dart';
 
 /// Editor de nombres, al estilo de los editores de World of Mixed Martial Arts.
 ///
@@ -20,7 +23,7 @@ class NameEditorScreen extends StatefulWidget {
 }
 
 class _NameEditorScreenState extends State<NameEditorScreen> {
-  /// La base solo se genera una vez: son 2.401 peleadores.
+  /// La base solo se genera una vez: son casi 3.000 peleadores.
   static List<Fighter>? _base;
 
   final _busquedaCtrl = TextEditingController();
@@ -46,18 +49,7 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
     final nuevo = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: MmaColors.bgCard,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-          side: const BorderSide(color: MmaColors.borderDark),
-        ),
-        title: Text(
-          original,
-          style: const TextStyle(
-              color: MmaColors.textPrimary,
-              fontSize: 15,
-              fontWeight: FontWeight.w900),
-        ),
+        title: Text(original, style: AppTheme.display(size: 19)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,40 +57,43 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
             TextField(
               controller: ctrl,
               autofocus: true,
-              style: const TextStyle(color: MmaColors.textPrimary),
-              decoration: InputDecoration(
-                labelText: t('newName'),
-                labelStyle: TextStyle(color: MmaColors.textMuted),
-                enabledBorder: UnderlineInputBorder(
-                    borderSide: BorderSide(color: MmaColors.borderDark)),
-                focusedBorder: UnderlineInputBorder(
-                    borderSide: BorderSide(color: MmaColors.electricYellow)),
-              ),
+              style: AppTheme.body(size: 15, color: AppColors.text),
+              decoration: InputDecoration(labelText: t('newName')),
               onSubmitted: (v) => Navigator.pop(ctx, v),
             ),
             const SizedBox(height: 10),
-            Text(
-              t('emptyToRestore'),
-              style: TextStyle(color: MmaColors.textMuted, fontSize: 11),
-            ),
+            Text(t('emptyToRestore'), style: AppTheme.body(size: 12, color: AppColors.muted)),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text(t('cancel2'),
-                style: TextStyle(color: MmaColors.textMuted)),
+            child: Text(t('cancel2')),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, ctrl.text),
-            child: Text(t('save2'),
-                style: TextStyle(color: MmaColors.electricYellow)),
+            child: Text(t('save2')),
           ),
         ],
       ),
     );
     ctrl.dispose();
     if (nuevo == null || !mounted) return;
+
+    // Dos peleadores con el mismo nombre son uno para el juego, que los
+    // distingue por nombre: el historial y el cinturón se mezclarían. Con los
+    // nombres reales en la base es fácil dar con uno que ya existe.
+    final String limpio = nuevo.trim();
+    final bool esPeleador = _base!.any((f) => (f.nombreOriginal ?? f.name) == original);
+    final bool repetido = esPeleador &&
+        limpio != original &&
+        _base!.any((f) => f.name == limpio && (f.nombreOriginal ?? f.name) != original);
+    if (repetido) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('Ya hay un peleador que se llama $limpio. Elige otro nombre.'),
+      ));
+      return;
+    }
 
     await NameOverrides.poner(original, nuevo);
     NameOverrides.aplicarALigas();
@@ -112,28 +107,20 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: MmaColors.bgCard,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-          side: const BorderSide(color: MmaColors.borderDark),
-        ),
-        title: Text(t('restoreAllQ'),
-            style: TextStyle(color: MmaColors.textPrimary, fontSize: 15)),
+        title: Text(t('restoreAllQ'), style: AppTheme.display(size: 19)),
         content: Text(
           'Se borrarán los ${NameOverrides.cuantos} nombres que has cambiado. '
           'La partida no se toca.',
-          style: const TextStyle(color: MmaColors.textSecondary, fontSize: 13),
+          style: AppTheme.body(size: 14, height: 1.45),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('No',
-                style: TextStyle(color: MmaColors.textMuted)),
+            child: const Text('No'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(t('restore'),
-                style: TextStyle(color: MmaColors.bloodRed)),
+            child: Text(t('restore'), style: const TextStyle(color: AppColors.danger)),
           ),
         ],
       ),
@@ -153,35 +140,27 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
     required String detalle,
   }) {
     final cambiado = actual != original;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 6),
-      decoration: BoxDecoration(
-        color: MmaColors.bgCard,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-            color: cambiado
-                ? MmaColors.electricYellow.withValues(alpha: 0.45)
-                : MmaColors.borderDark),
-      ),
-      child: ListTile(
-        dense: true,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-        title: Text(actual,
-            style: TextStyle(
-                color: cambiado
-                    ? MmaColors.electricYellow
-                    : MmaColors.textPrimary,
-                fontSize: 14,
-                fontWeight: FontWeight.w700)),
-        subtitle: Text(
-          cambiado ? 'antes: $original  ·  $detalle' : detalle,
-          style: const TextStyle(color: MmaColors.textMuted, fontSize: 11),
+    return OctaCard(
+      margin: const EdgeInsets.only(bottom: 7),
+      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
+      border: cambiado ? AppColors.gold.withValues(alpha: 0.45) : null,
+      onTap: () => _renombrar(original, actual),
+      child: Row(children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(actual,
+                style: AppTheme.body(
+                    size: 14,
+                    color: cambiado ? AppColors.gold : AppColors.text,
+                    weight: FontWeight.w500)),
+            Text(cambiado ? 'Antes: $original, $detalle' : detalle,
+                style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+          ]),
         ),
-        trailing: Icon(cambiado ? Icons.edit : Icons.edit_outlined,
-            size: 16,
-            color: cambiado ? MmaColors.electricYellow : MmaColors.textMuted),
-        onTap: () => _renombrar(original, actual),
-      ),
+        const SizedBox(width: 8),
+        Icon(cambiado ? Icons.edit : Icons.edit_outlined,
+            size: 16, color: cambiado ? AppColors.gold : AppColors.muted),
+      ]),
     );
   }
 
@@ -234,75 +213,45 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
     final filas = _pestana == 0 ? _promotoras() : _peleadores();
 
     return Scaffold(
-      backgroundColor: MmaColors.bgVoid,
+      backgroundColor: AppColors.bg,
       appBar: AppBar(
-        backgroundColor: MmaColors.bgVoid,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: MmaColors.bloodRed),
-        title: Text(t('nameEditor'),
-            style: TextStyle(
-                color: MmaColors.textPrimary,
-                fontSize: 14,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 2)),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: AppColors.silver, size: 20),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: Text(t('nameEditor').toUpperCase(), style: AppTheme.display(size: 20)),
         actions: [
           if (NameOverrides.hayAlguno)
             IconButton(
               tooltip: t('restoreAll'),
               onPressed: _restaurarTodo,
-              icon: const Icon(Icons.restart_alt,
-                  color: MmaColors.bloodRed, size: 20),
+              icon: const Icon(Icons.restart_alt, color: AppColors.danger, size: 20),
             ),
         ],
       ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14),
-          child: Column(children: [
-            const SizedBox(height: 4),
-            Container(
-              padding: const EdgeInsets.all(11),
-              decoration: BoxDecoration(
-                color: MmaColors.bgCard,
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                    color: MmaColors.electricYellow.withValues(alpha: 0.3)),
-              ),
-              child: Text(
-                '${t('editorNote')}${t('editorNoteTail')}',
-                style: TextStyle(
-                    color: MmaColors.textSecondary, fontSize: 11, height: 1.4),
-              ),
-            ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            const SizedBox(height: 10),
+            Text('${t('editorNote')}${t('editorNoteTail')}',
+                style: AppTheme.body(size: 12.5, height: 1.4)),
             const SizedBox(height: 10),
             Row(children: [
-              Expanded(child: _tab('PROMOTORAS', 0)),
+              Expanded(child: _tab('Promotoras', 0)),
               const SizedBox(width: 8),
-              Expanded(child: _tab('PELEADORES', 1)),
+              Expanded(child: _tab('Peleadores', 1)),
             ]),
             const SizedBox(height: 10),
             TextField(
               controller: _busquedaCtrl,
-              style: const TextStyle(color: MmaColors.textPrimary, fontSize: 14),
+              style: AppTheme.body(size: 14, color: AppColors.text),
               decoration: InputDecoration(
                 isDense: true,
                 hintText: _pestana == 0
-                    ? 'Buscar promotora…'
-                    : 'Buscar peleador (mínimo 2 letras)…',
-                hintStyle:
-                    const TextStyle(color: MmaColors.textMuted, fontSize: 13),
-                prefixIcon:
-                    const Icon(Icons.search, color: MmaColors.textMuted, size: 18),
-                filled: true,
-                fillColor: MmaColors.bgCard,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: MmaColors.borderDark),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: MmaColors.borderDark),
-                ),
+                    ? 'Buscar promotora'
+                    : 'Buscar peleador (mínimo 2 letras)',
+                prefixIcon: const Icon(Icons.search, color: AppColors.muted, size: 18),
               ),
               onChanged: (v) => setState(() => _busqueda = v),
             ),
@@ -316,8 +265,7 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
                                 '${_base!.length} peleadores.'
                             : 'Sin resultados.',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
-                            color: MmaColors.textMuted, fontSize: 12, height: 1.5),
+                        style: AppTheme.body(size: 13, color: AppColors.muted, height: 1.5),
                       ),
                     )
                   : ListView(children: filas),
@@ -326,8 +274,8 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 8, top: 4),
                 child: Text('${NameOverrides.cuantos} nombres cambiados',
-                    style: const TextStyle(
-                        color: MmaColors.electricYellow, fontSize: 11)),
+                    textAlign: TextAlign.center,
+                    style: AppTheme.body(size: 11.5, color: AppColors.gold)),
               ),
           ]),
         ),
@@ -336,8 +284,10 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
   }
 
   Widget _tab(String label, int idx) {
-    final sel = _pestana == idx;
-    return GestureDetector(
+    final bool sel = _pestana == idx;
+    final Color tinta = AppTheme.skin.ink;
+    return Pressable(
+      sonido: Sfx.select,
       onTap: () => setState(() {
         _pestana = idx;
         _busqueda = '';
@@ -346,20 +296,14 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10),
         alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: sel
-              ? MmaColors.bloodRed.withValues(alpha: 0.15)
-              : MmaColors.bgCard,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(
-              color: sel ? MmaColors.bloodRed : MmaColors.borderDark),
+        decoration: ShapeDecoration(
+          color: sel ? tinta.withValues(alpha: 0.12) : AppColors.card,
+          shape: CorteBorder(cut: AppCut.chip,
+            side: BorderSide(color: sel ? tinta : AppColors.border),
+          ),
         ),
-        child: Text(label,
-            style: TextStyle(
-                color: sel ? MmaColors.bloodRed : MmaColors.textMuted,
-                fontSize: 11,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 1.2)),
+        child: Text(label.toUpperCase(),
+            style: AppTheme.display(size: 13, color: sel ? AppColors.text : AppColors.muted)),
       ),
     );
   }

@@ -22,9 +22,13 @@ Manager _mgr({int edad = 28, int chin = 80}) =>
       ..initGlobalFighters(generateDatabase())
       ..isProfessional = true;
 
+/// [resultados] va en orden cronológico. El historial real guarda la pelea
+/// más reciente primero, así que hay que insertar igual que la partida: con
+/// `add` este helper ocultaba que `currentLoseStreak` recorría el historial
+/// al revés.
 void _addFights(Manager m, String resultados) {
   for (final c in resultados.split('')) {
-    m.currentFighter.history.add(FightRecord(
+    m.currentFighter.history.insert(0, FightRecord(
       opponentName: 'Rival', result: c,
       method: c == 'W' ? 'KO' : 'DEC', round: 2, leagueName: 'AFL',
     ));
@@ -32,6 +36,8 @@ void _addFights(Manager m, String resultados) {
 }
 
 void main() {
+  _pruebasDano();
+
   group('fin de carrera', () {
     test('un profesional en su prime no se retira ni recibe avisos', () {
       final m = _mgr(edad: 28);
@@ -224,5 +230,4 @@ void _pruebasDano() {
     });
   });
 
-  _pruebasDano();
 }
