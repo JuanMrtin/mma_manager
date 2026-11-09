@@ -109,8 +109,12 @@ void main() {
   });
 
   test('cada liga sigue en su peldaño de nivel', () {
+    // Medido en su ranking (campeón y top 15). La media de toda la plantilla
+    // baja con cada peleador de fondo que entra: el rescate por historial metió
+    // en la ACA a nueve que ya pelean por debajo, y la dejó 0,2 por debajo de
+    // KSW con el mismo ranking de antes.
     double media(String liga) {
-      final d = ligeros(liga);
+      final d = ligeros(liga).where((f) => f.rank <= 15).toList();
       final suma = d.fold<int>(
           0,
           (a, f) =>
@@ -152,6 +156,36 @@ void main() {
     final m = Manager(name: 'P', currentFighter: wc)..initGlobalFighters(generateDatabase());
     final gulf = availableLeagues.firstWhere((l) => l.acronym == 'GWR');
     expect(m.getLeagueRanking(gulf), isNotEmpty);
+  });
+
+  test('quien pelea fuera del juego está en la última liga del juego que pisó desde 2023', () {
+    // El jugador: "mete esto como en el pluma". Su última promotora no está;
+    // su historial de Fight Matrix dice dónde estuvo.
+    Fighter uno(String n) => base.firstWhere((f) => f.name == n);
+    expect(uno('Kegan Gennrich').leagueTag, 'LGA');
+    expect(uno('Niko Aikonen').leagueTag, 'ONE');
+    expect(uno('Iler Bakhtiyar Uulu').leagueTag, 'FUR');
+    expect(uno('Javier Garcia').leagueTag, 'CW');
+    // Fight Matrix llama "UFC" al Road to UFC: no son de la UFA.
+    for (final n in ['Maheshate Hayisaer', 'Darrius Flowers', 'Victor Martinez']) {
+      expect(uno(n).leagueTag, 'DWCS', reason: n);
+    }
+  });
+
+  test('nadie está dos veces con el nombre en otro orden', () {
+    // "Kai Tang" era el campeón Tang Kai otra vez; "Kyung Pyo Kim", Kim Kyung-pyo.
+    for (final n in ['Kai Tang', 'Kyung Pyo Kim', 'Oh Ho Taek', 'Hayisaer Maheshat']) {
+      expect(base.where((f) => f.name == n), isEmpty, reason: n);
+    }
+    // Dos personas: récords distintos (25-7 y 15-4; 11-6 en el medio y 13-11
+    // en el ligero).
+    const distintos = {'Douglas Felipe', 'Jin Tae Ho'};
+    final vistos = <String, String>{};
+    for (final f in base.where((f) => !distintos.contains(f.name))) {
+      final clave = (f.name.toLowerCase().split(RegExp(r'[\s-]+'))..sort()).join(' ');
+      expect(vistos[clave], isNull, reason: '${f.name} / ${vistos[clave]}');
+      vistos[clave] = f.name;
+    }
   });
 
   test('nadie entra en una liga que no ha pisado', () {

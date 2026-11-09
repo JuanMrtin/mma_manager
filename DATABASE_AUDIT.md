@@ -4371,3 +4371,32 @@ azar sin semilla (la fatiga del campamento en `peso_test`, el dinero de la AFL e
 `economia_test`, las ofertas de una leyenda libre en `ofertas_libre_test`): cada vez uno
 distinto, y sueltos pasan siempre (once de once el de peso, tres de tres los otros).
 `flutter analyze`: 0 errores y 0 avisos.
+
+## Ligero: rescate por historial (noviembre de 2026)
+
+El jugador, sobre los 729 ligeros de Fight Matrix que se quedaban fuera: "mete esto como
+el ligero" (como en el pluma). Con el mismo criterio que el pluma, sobre el ligero ya
+aplicado (`aplicar.py ligero --solo-altas`: solo entra quien no está, y se corrige el
+Road to UFC; lo demás de la tercera pasada no se toca).
+
+- **138 ligeros más**, extranjeros cuya última promotora no está en el juego, en la
+  última liga del juego que pisaron desde 2023: 38 a LGA, 18 a Fury, 12 a JCK, 11 a la
+  ONE, 10 a Jungle Fight, 10 a FNC, 9 a la ACA... Kegan Gennrich (LFA en julio, ahora en
+  la APFC de Anthony Pettis) va a LGA; Niko Aikonen, a la ONE. Siguen fuera 584 que desde
+  2023 no han pisado ninguna liga del juego.
+- **Road to UFC**: Maheshate Hayisaer, Darrius Flowers y Victor Martinez estaban en la UFA
+  porque Fight Matrix llama "UFC" al torneo; pasan a la Contender.
+- **La misma persona dos veces, con el nombre en otro orden** (`duplicados.py`): "Kai
+  Tang" era el campeón Tang Kai; "Kyung Pyo Kim", Kim Kyung-pyo (se queda el del ranking,
+  con el récord al día, 15-6); "Oh Ho Taek", del pluma de la ONE, es Ho Taek Oh, del
+  ligero de Black Combat; "Hayisaer Maheshat", del pluma, es Maheshate Hayisaer. Las
+  partidas guardadas van al que se queda. Felipe Douglas y Douglas Felipe, o Jin Tae Ho y
+  Tae Ho Jin, son dos personas: récords y pesos distintos.
+- **El peldaño de cada liga se mide en su ranking** (campeón y top 15) en
+  `test/peso_ligero_test.dart`. La media de toda la plantilla bajaba con los de fondo: los
+  nueve rescatados de la ACA, que ya pelean por debajo, la dejaban 0,2 por debajo de KSW
+  con el mismo ranking. En el ranking la escalera es clara: UFA 85,4, ACA 78,4, KSW 75,6,
+  Oktagon 74,2, WOW 68,8, AFL 63,7.
+
+La base pasa de 4.114 a 4.248 peleadores. **457 tests en verde** (en esta batería no
+falló ninguno de los de azar). `flutter analyze`: 0 errores y 0 avisos.

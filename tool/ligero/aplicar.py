@@ -38,6 +38,7 @@ CONFIG = {
                     'Mateusz Gamrot', 'Rafael Fiziev', 'Renato Moicano', 'Tom Nolan', 'Dan Hooker',
                     'Beneil Dariush'],
         'titulo': 'PESO LIGERO, TERCERA PASADA (noviembre de 2026)',
+        'titulo_rescate': 'PESO LIGERO, RESCATE POR HISTORIAL (noviembre de 2026)',
         # El ligero ya estaba en la vara de medir de Fight Matrix desde la
         # segunda pasada.
         'renivelar': False,
@@ -64,6 +65,9 @@ def poner(linea, campo, valor):
 def main():
     carpeta = sys.argv[1]
     escribir = '--escribir' in sys.argv
+    # Sobre un peso ya aplicado: solo entra quien no está (los rescatados por
+    # su historial) y se corrige el Road to UFC; lo demás ya se hizo.
+    solo_altas = '--solo-altas' in sys.argv
     nombre_peso = next((a for a in sys.argv[2:] if a in base.PESOS), 'ligero')
     clase = base.PESOS[nombre_peso]['clase']
     cfg = CONFIG[nombre_peso]
@@ -199,6 +203,8 @@ def main():
         a = p['accion']
         if p['base_nombre'] in manual:
             continue
+        if solo_altas and a != 'nuevo' and not (a == 'mover' and 'Road to UFC' in p['promotora']):
+            continue
         if a in ('actualizar', 'sin_liga'):
             b = por_nombre[base.normal(p['base_nombre'])]
             destino = p['destino'] if (p['fuente'] == 'sherdog' and p['amateur'] == 'True') else None
@@ -213,8 +219,9 @@ def main():
                 cuenta['campeon_no_se_mueve'] += 1
                 detalle['campeon_no_se_mueve'].append(f"{b['nombre']} {b['liga']} -> {destino}")
                 destino = None
-            elif 'Road to UFC' in p['promotora']:
-                # Quien cae en el Road to UFC vuelve a su liga.
+            elif 'Road to UFC' in p['promotora'] and b['liga'] != 'UFA':
+                # Quien cae en el Road to UFC vuelve a su liga. Si la base lo
+                # tenía en la UFA (Fight Matrix lo llama UFC), va a la Contender.
                 destino = None
             elif (destino == 'DWCS' and b['liga'] == 'UFA' and 'Road to UFC' not in p['promotora']
                   and ultimo_resultado(p['nombre']) == 'win'):
@@ -318,7 +325,7 @@ def main():
             cuenta['nuevo_' + ('amateur' if amateur else 'pro')] += 1
 
     # ── Decisiones a mano ────────────────────────────────────────────────────
-    for nombre_base, m in manual.items():
+    for nombre_base, m in ({} if solo_altas else manual).items():
         b = next((f for f in filas if f['nombre'] == nombre_base), None)
         if not b:
             print('no está en la base:', nombre_base)
@@ -360,10 +367,15 @@ def main():
         if nl is not None:
             texto.append(nl)
     fin = max(i for i, l in enumerate(texto) if l.strip() == '];')
-    bloque = ['', '    // ========================================================================',
-              f"    // {cfg['titulo']}",
-              '    // Altas de Fight Matrix y del circuito español (Sherdog). Los amateurs',
-              '    // reales entran con 0-0 como profesionales, todos en la AFL.',
+    if solo_altas:
+        cabecera = [f"    // {cfg['titulo_rescate']}",
+                    '    // Extranjeros cuya última promotora no está en el juego, en la última',
+                    '    // liga del juego que pisaron desde 2023 (historial de Fight Matrix).']
+    else:
+        cabecera = [f"    // {cfg['titulo']}",
+                    '    // Altas de Fight Matrix y del circuito español (Sherdog). Los amateurs',
+                    '    // reales entran con 0-0 como profesionales, todos en la AFL.']
+    bloque = ['', '    // ========================================================================'] + cabecera + [
               '    // ========================================================================']
     for liga in sorted({a for a, _ in altas}):
         bloque.append(f'    // --- {liga}: {clase} ---')
@@ -379,7 +391,7 @@ def main():
         with open(os.path.join(carpeta, 'renombres.tsv'), 'w', encoding='utf-8') as o:
             for a, b_ in sorted(renombrados.items()):
                 o.write(f'{a}\t{b_}\n')
-        if cfg['renivelar']:
+        if cfg['renivelar'] and not solo_altas:
             renivelar(clase, carpeta, cfg.get('ancla'))
         rankings(clase, cfg)
         huecos()
