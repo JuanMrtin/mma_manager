@@ -18,9 +18,9 @@ void main() {
     final base = generateDatabase();
 
     // Ligas que a propósito NO tienen roster propio: el torneo amateur usa
-    // rivales procedurales, y las dos de entrada tiran de peleadores flojos
-    // generados al vuelo.
-    const sinRosterPropio = {'IMAF', 'AFL', 'HDH'};
+    // rivales procedurales, y la de entrada tira de peleadores flojos
+    // generados al vuelo en los pesos que aún no tiene.
+    const sinRosterPropio = {'IMAF', 'AFL'};
 
     final vacias = <String>[];
     for (final liga in availableLeagues) {
@@ -36,7 +36,7 @@ void main() {
 
   test('cada promotora cubre varias divisiones', () {
     final base = generateDatabase();
-    const sinRosterPropio = {'IMAF', 'AFL', 'HDH'};
+    const sinRosterPropio = {'IMAF', 'AFL'};
     // Entraron al peinar el ligero: el resto de sus pesos llega con cada repaso.
     const soloLigeros = {'SLV', 'JSK', 'BKC', 'FUR', 'HXM', 'FNT', 'LGA', 'GWR'};
 

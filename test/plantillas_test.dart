@@ -57,7 +57,13 @@ void main() {
       final cuenta = _porDivision(mundo);
       for (final e in objetivos.entries) {
         if (e.key.startsWith('UFA|') || e.key.startsWith('DWC|')) continue;
-        expect(cuenta[e.key] ?? 0, greaterThanOrEqualTo(e.value - 3), reason: '${e.key} en ${2027 + a}');
+        // Un 10% de margen, y nunca menos de tres. Con las plantillas del ligero
+        // de la tercera pasada (la PFC, 89) tres eran el 3%. Medido con seis
+        // semillas en diez años: lo peor es un 9% (la PFC en 81 de 89, el pluma
+        // de M-2 en 46 de 50), y se reponen. Una plantilla que se hunde de verdad
+        // sigue cayendo.
+        final int margen = max(3, (e.value * 0.10).ceil());
+        expect(cuenta[e.key] ?? 0, greaterThanOrEqualTo(e.value - margen), reason: '${e.key} en ${2027 + a}');
       }
     }
     final siguen = mundo.where((f) => veteranos.contains(f.name)).length;

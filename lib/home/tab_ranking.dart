@@ -19,7 +19,7 @@ extension _TabRanking on _HomeScreenState {
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
           children: [
-            for (final l in availableLeagues.reversed.where((l) => l.acronym != 'HDH')) _chipLiga(l, liga),
+            for (final l in availableLeagues.reversed) _chipLiga(l, liga),
           ],
         ),
       ),

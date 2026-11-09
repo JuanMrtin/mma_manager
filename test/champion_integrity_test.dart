@@ -88,7 +88,6 @@ void main() {
     final contender = availableLeagues.firstWhere((l) => l.acronym == 'DWC');
     expect(Manager.ligaTieneTitulo(contender), isFalse);
     expect(m.getChampion('DWC', _peso), isNull);
-    expect(m.getChampion('HDH', _peso), isNull);
   });
 
   group('ganar el título', () {

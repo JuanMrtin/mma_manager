@@ -21,7 +21,6 @@ List<League> availableLeagues = [
   League(name: "IMAF World Amateur Championship", acronym: "IMAF", region: "Mundial", prestige: 0, basePurse: 0, minReputation: 0),
 
   // --- TIER 1: REGIONALES Y DESARROLLO ---
-  League(name: "Hombres de Honor", acronym: "HDH", region: "España", prestige: 5, basePurse: 500, minReputation: 0),
   League(name: "Ansgar Fighting League", acronym: "AFL", region: "España", prestige: 8, basePurse: 800, minReputation: 0), 
   League(name: "Way of Warlords FC", acronym: "WOW", region: "España", prestige: 12, basePurse: 1200, minReputation: 5), 
   League(name: "Afrika Knockout League", acronym: "AKL", region: "África", prestige: 15, basePurse: 1500, minReputation: 8), 

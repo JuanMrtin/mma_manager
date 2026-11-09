@@ -17,8 +17,7 @@ import 'package:mma_manager/world_sim.dart';
 const _lw = 'Lightweight (155 lbs)';
 const _ww = 'Welterweight (170 lbs)';
 
-/// Ligas con cinturón y ranking: todas menos la Contender, el torneo amateur y
-/// Hombres de Honor.
+/// Ligas con cinturón y ranking: todas menos la Contender y el torneo amateur.
 final List<League> _ligas = availableLeagues
     .where((l) => Manager.ligaTieneTitulo(l))
     .toList();

@@ -1,17 +1,17 @@
 hoy	real	apodo_hoy	apodo_real
 Nicolas Dalgaard	Nicolas Dalby	Lokomotivo	Lokomotivo
 Piero Guayasamín	Piero Guaylupo	El Lobo	El Lobo
-Bryce Merrick	Bryce Meredith	Merrick	Merrick
+Bryce Merrick	Bryce Meredith	Merrick	Meredith
 Marcus McGraw	Marcus McGhee	The Maniac	The Maniac
 Tai Tuilagi	Tai Tuivasa	Boom Boom	Boom Boom
 Daniel Zellmann	Daniel Zellhuber	The Mexican	The Mexican
 Tomasz Narkiewicz	Tomasz Narkun	The Butcher	The Butcher
-Myktybek Orozbek	Myktybek Orolbai	Orozbek	Orozbek
+Myktybek Orozbek	Myktybek Orolbai	Orozbek	Orolbai
 Sean Woodmere	Sean Woodson	SB	SB
 Jake Mathison	Jake Matthews	The Celtic Kid	The Celtic Kid
-Yuya Shibato	Yuya Shirai	Shibato	Shibato
-Josh Hokum	Josh Hokit	Hokum	Hokum
-Jack Cartwell	Jack Cartwright	Cartwell	Cartwell
+Yuya Shibato	Yuya Shirai	Shibato	Shirai
+Josh Hokum	Josh Hokit	Hokum	Hokit
+Jack Cartwell	Jack Cartwright	Cartwell	Cartwright
 Ramon Cardenal	Ramon Cardozo	El Gallero	El Gallero
 Scott Askwith	Scott Askham	The Enforcer	The Enforcer
 Santiago Ponzetti	Santiago Ponzinibbio	Malvado	Malvado
@@ -34,7 +34,7 @@ Joanderson Brida	Joanderson Brito	Brabo	Brabo
 Vladislav Mishenko	Vladislav Mishkevich	Vlad	Vlad
 Nasrat Haqyar	Nasrat Haqparast	Mr. Afghanistan	Mr. Afghanistan
 Chris Dunbar	Chris Duncan	The Problem	The Problem
-Yusuke Kawanari	Yusuke Kawaguchi	Kawanari	Kawanari
+Yusuke Kawanari	Yusuke Kawaguchi	Kawanari	Kawaguchi
 George Stainforth	George Staines	Stainless	Stainless
 Shosuke Kinomoto	Shosuke Kinoshita	Kino	Kino
 Kevin Leeson	Kevin Lee	Motor City Phenom	Motor City Phenom
@@ -43,7 +43,7 @@ Aiden Leeson	Aiden Lee	The Assassin	The Assassin
 Jonathan Martos	Jonathan Martinez	El Guapo	El Guapo
 Ozan Aslanoğlu	Ozan Aslaner	Aslan	Aslan
 Valentin Moldovan	Valentin Moldavsky	The Hammer	The Hammer
-Yevhenii Orlenko	Yevhenii Orlov	Orlenko	Orlenko
+Yevhenii Orlenko	Yevhenii Orlov	Orlenko	Orlov
 Adrian Leeson	Adrian Lee	The Headhunter	The Headhunter
 Khaos Willmore	Khaos Williams	Khaos	Khaos
 Ethan Brockway	Ethan Brockett	Brock	Brock
@@ -53,9 +53,9 @@ Aurél Pîrvu	Aurél Pîrtea	The Miner	The Miner
 Gerald Meerhout	Gerald Meerschaert	El Auténtico GM	El Auténtico GM
 Héctor Almonte	Hector Almonacid	El Cóndor	El Cóndor
 Yutaro Muramura	Yutaro Muramoto	Thunder Foot	Thunder Foot
-Makoto Takimura	Makoto Takimoto	Takimura	Takimura
+Makoto Takimura	Makoto Takimoto	Takimura	Takimoto
 Yajuro Yamazato	Yajuro Yamasaki	Yajuro	Yajuro
-Robert Watling	Robert Watley	Watling	Watling
+Robert Watling	Robert Watley	Watling	Watley
 Elbrus Tedeyan	Elbrus Tedeev	Elbrus	Elbrus
 Parker Portman	Parker Porter	The Bear	The Bear
 Taishi Horiuchi	Taishi Horie	Horiuchida	Horiuchida
@@ -66,7 +66,7 @@ Garry Tonelli	Garry Tonon	The Lion Killer	The Lion Killer
 Tomáš Novotný	Tomáš Novák	Thunder	Thunder
 Zhoujiangcuo Luolei	Zhoujiangcuo Luo		
 Diego Estecho	Diego Estévez	Estecho	Estecho
-Krzysztof Mendyk	Krzysztof Mendlewski	Mendyk	Mendyk
+Krzysztof Mendyk	Krzysztof Mendlewski	Mendyk	Mendlewski
 Isao Kobata	Isao Kobayashi	Neko	Neko
 Tenya Yoshikawa	Tenya Yoshimura	Tenya	Tenya
 Ryan Cafarelli	Ryan Cafaro	Cafa	Cafa
@@ -82,19 +82,19 @@ Ali Suleybekov	Ali Suleymanov	Ali	Ali
 Carlos Diogo Ferreiro	Carlos Diego Ferreira	O Mineiro	O Mineiro
 Ramazan Emerov	Ramazan Emeev	Gorets	Gorets
 Nurullo Alimov	Nurullo Aliev	The Tajik	The Tajik
-Elbek Alyshbek	Elbek Alyshov	Alyshbek	Alyshbek
+Elbek Alyshbek	Elbek Alyshov	Alyshbek	Alyshov
 Cezar Ferraro	Cezar Ferreira	Mutante	Mutante
 Angel Alvarado	Angel Alvarez	Salsa King	Salsa King
 Drake Randolph	Drake Randall	Drake	Drake
 Gauge Youngblood	Gauge Young	Gee Money	Gee Money
 Levan Kirtava	Levan Kirtadze	El Georgiano	El Georgiano
-Josh Fremont	Josh Fremd	Fremont	Fremont
+Josh Fremont	Josh Fremd	Fremont	Fremd
 Mike Davidge	Mike Davis	The Beast	The Beast
-Jin Aoida	Jin Aoi	Aoida	Aoida
+Jin Aoida	Jin Aoi	Aoida	Aoi
 Nemat Abdrakhmanov	Nemat Abdrashitov	Nemat	Nemat
 Levan Makadze	Levan Makashvili	The Hornet	The Hornet
 Alibeg Rasulbek	Alibeg Rasulov	Alibeg	Alibeg
-Mehman Mamedbek	Mehman Mamedov	Mamedbek	Mamedbek
+Mehman Mamedbek	Mehman Mamedov	Mamedbek	Mamedov
 Michel Prazeda	Michel Prazeres	Trator	Trator
 Damian Rzepiel	Damian Rzepecki	El Polaco	El Polaco
 Ivan Bondarenko	Ivan Bondarchuk	Bondar	Bondar
@@ -104,7 +104,7 @@ Guoan Zhaofeng	Guoan Zhao
 Ramazan Temirbek	Ramazan Temirov	The Destroyer	The Destroyer
 Sanzhar Zakirbek	Sanzhar Zakirov	The Savage	The Savage
 Darrion Caldera	Darrion Caldwell	The Wolf	The Wolf
-Azizbek Temirbek	Azizbek Temirov	Temirbek	Temirbek
+Azizbek Temirbek	Azizbek Temirov	Temirbek	Temirov
 Makhmud Muradbek	Makhmud Muradov	Mach	Mach
 Magomed Muradbek	Magomed Muradov	The Warlord	The Warlord
 Esteban Ribolzi	Esteban Ribovics	Gringo	Gringo
@@ -122,14 +122,14 @@ Yuya Wakamura	Yuya Wakamatsu	The Supernova	The Supernova
 Imam Vitalov	Imam Vitakhanov	Imam	Imam
 Ilia Fomochev	Ilia Fomochkin	Ilia	Ilia
 Mauricio Otalvaro	Mauricio Otalora		
-Mamoru Uoida	Mamoru Uoi	Uoida	Uoida
-Taichi Aoida	Taichi Aoi	Aoida	Aoida
+Mamoru Uoida	Mamoru Uoi	Uoida	Uoi
+Taichi Aoida	Taichi Aoi	Aoida	Aoi
 Tymoteusz Lopatka	Tymoteusz Lopaczyk	Iron Badger	Iron Badger
 Ibragim Dauenko	Ibragim Dauev		
 Nik Bagleigh	Nik Bagley	The Bagman	The Bagman
-Karen Ghazarov	Karen Ghazaryan	Ghazarov	Ghazarov
+Karen Ghazarov	Karen Ghazaryan	Ghazarov	Ghazaryan
 Piotr Kacperski	Piotr Kacprzak	Kacper	Kacper
-Akitaka Utoda	Akitaka Uto	Utoda	Utoda
+Akitaka Utoda	Akitaka Uto	Utoda	Uto
 Mick Parlow	Mick Parkin	Parly	Parky
 Sulkhan Sakadze	Sulkhan Sakashvili	Sakadze	Sakashvili
 Matt Frezzola	Matt Frevola	The Steamroller	The Steamroller
@@ -138,8 +138,8 @@ Jonathan Garcés	Jonathan Garcia	La Bestia FW	La Bestia FW
 Yasuhiro Urushibara	Yasuhiro Urushitani	Speedy	Speedy
 Kairat Akhmetbek	Kairat Akhmetov	The Kazakh	The Kazakh
 Darwin Rodrigal	Darwin Rodriguez	El Noble	El Noble
-Dean Garnier	Dean Garnett	Garnier	Garnier
-Yuki Sasakura	Yuki Sasaki	Sasakura	Sasakura
+Dean Garnier	Dean Garnett	Garnier	Garnett
+Yuki Sasakura	Yuki Sasaki	Sasakura	Sasaki
 Yuki Iwakami	Yuki Iwakura	Yuki	Yuki
 Tony Cortazar	Tony Cortez	Tony	Tony
 Mike Grundell	Mike Grundy	Demoledor	Demoledor
@@ -159,7 +159,7 @@ Shoma Yamagami	Shoma Yamada	Shoma	Shoma
 Allen Suginami	Allen Sugino	Allen	Allen
 Zamir Aripov	Zamir Aripshev	Zamir	Zamir
 Timur Nagibov	Timur Nagibin	The Tiger	The Tiger
-Taiga Iwasato	Taiga Iwasaki	Iwasato	Iwasato
+Taiga Iwasato	Taiga Iwasaki	Iwasato	Iwasaki
 Kenzo Miyakawa	Kenzo Miyake	Kenzo	Kenzo
 Damon Jacklin	Damon Jackson	The Leech	The Leech
 Marin Vetrici	Marin Vetrila	Marin	Marin
@@ -171,7 +171,7 @@ Zhu Rongfei	Zhu Rong	Win Streak	Win Streak
 Andre Filoni	Andre Fili	Touchy	Touchy
 Ricardo Prazeres	Ricardo Prasel	Alemao	Alemao
 Brunno Ferraz	Brunno Ferreira	Tanque	Tanque
-Justin Wetzler	Justin Wetzell	Wetzler	Wetzler
+Justin Wetzler	Justin Wetzell	Wetzler	Wetzell
 Vasily Kozlayev	Vasily Kozlov		
 Shamil Omarayev	Shamil Omarov		
 Koshen Akanayev	Koshen Akanov		
@@ -183,52 +183,52 @@ Kamil Magomaliev	Kamil Magomedov	The Eagle	The Eagle
 Marian Ziolek	Marian Ziolkowski	The Golden Boy	The Golden Boy
 Anshul Jubal	Anshul Jubli	King of Lions	King of Lions
 Fabian Edwin	Fabian Edwards	The Assassin	The Assassin
-Hiroaki Suzukawa	Hiroaki Suzuki	Suzukawa	Suzukawa
-Mikhail Ragozov	Mikhail Ragozin	Ragozov	Ragozov
+Hiroaki Suzukawa	Hiroaki Suzuki	Suzukawa	Suzuki
+Mikhail Ragozov	Mikhail Ragozin	Ragozov	Ragozin
 Neil Magnus	Neil Magny	The Haitian Sensation	The Haitian Sensation
 LiGe Tengjun	LiGe Teng		
 Leon Hillman	Leon Hill	The Hillbilly	The Hillbilly
 Masayuki Kikuchi	Masayuki Kikuiri	Samurai	Samurai
-Yukinori Akazaki	Yukinori Akazawa	Akazaki	Akazaki
+Yukinori Akazaki	Yukinori Akazawa	Akazaki	Akazawa
 Nate Landmeer	Nate Landwehr	The Train	The Train
-Yuto Hokamori	Yuto Hokamura	Hokamori	Hokamori
+Yuto Hokamori	Yuto Hokamura	Hokamori	Hokamura
 Pena Allamayev	Pena Allamov		
-Cody Brundell	Cody Brundage	Brundell	Brundell
+Cody Brundell	Cody Brundage	Brundell	Brundage
 Iras Khizirov	Iras Khizriev	Iras	Iras
 Kyle Prepelic	Kyle Prepolec	Kill Shot	Kill Shot
 Aaron Picoult	Aaron Pico	The Piece	The Piece
 Ethan Gossett	Ethan Goss	The Hammer	The Hammer
 Tracy Reedy	Tracy Reeder	Pistol	Pistol
-Yoshiyuki Yoshino	Yoshiyuki Yoshida	Yoshino	Yoshino
-Nobutatsu Suzukawa	Nobutatsu Suzuki	Suzukawa	Suzukawa
-Alexander Osetrin	Alexander Osetrov	Osetrin	Osetrin
+Yoshiyuki Yoshino	Yoshiyuki Yoshida	Yoshino	Yoshida
+Nobutatsu Suzukawa	Nobutatsu Suzuki	Suzukawa	Suzuki
+Alexander Osetrin	Alexander Osetrov	Osetrin	Osetrov
 Leandro Higuera	Leandro Higo	Show	Pitbull
 Israel Adeyemi	Israel Adesanya	The Last Stylebreaker	The Last Stylebender
 Nate Mannes	Nate Maness	Mayhem	Mayhem
 Roman Kopyrin	Roman Kopylov	KGB	Kopylov
 Robert Whitcombe	Robert Whittaker	The Harvester	The Harvester
 Roman Dolishvili	Roman Dolidze	The Caucasus	The Caucasian
-Brady Hiestone	Brady Hiestand	Hiestone	Hiestone
+Brady Hiestone	Brady Hiestand	Hiestone	Hiestand
 Kamal Guseynli	Kamal Guseynov	Kamal	Kamal
-Renat Khavalin	Renat Khavalov	Khavalin	Khavalin
+Renat Khavalin	Renat Khavalov	Khavalin	Khavalov
 Maxim Grishenko	Maxim Grishin	Maximus	Maximus
-Ryuto Wakamiro	Ryuto Wakamiya	Wakamiro	Wakamiro
+Ryuto Wakamiro	Ryuto Wakamiya	Wakamiro	Wakamiya
 Conor McCartan	Conor McCarthy	The Irishman	The Irishman
 Gamid Khizirov	Gamid Khizriev	The Falcon	The Falcon
-Abdul Rakhman Yakubov	Abdul-Rakhman Yakhyaev	Yakubov	Yakubov
+Abdul Rakhman Yakubov	Abdul-Rakhman Yakhyaev	Yakubov	Yakhyaev
 Idris Abdurashidzade	Idris Abdurashidov	Idris	Idris
 Mandel Nalley	Mandel Nallo	Mango Kid	Mango Kid
-Keiichi Yamamira	Keiichiro Yamamiya	Yamamira	Yamamira
+Keiichi Yamamira	Keiichiro Yamamiya	Yamamira	Yamamiya
 Pawel Pawelec	Pawel Pawlak	Plastinho	Plastinho
 Mauricio Rufino	Mauricio Ruffy	Rufo	Ruffy
-Ryohei Kurosaki	Ryohei Kurosawa	Kurosaki	Kurosaki
+Ryohei Kurosaki	Ryohei Kurosawa	Kurosaki	Kurosawa
 Rafael Carvajal	Rafael Carvalho	The Brute	The Brute
-Movsar Ibrahim	Movsar Ibragimov	Ibrahim	Ibrahim
+Movsar Ibrahim	Movsar Ibragimov	Ibrahim	Ibragimov
 Caolan Loughrey	Caolan Loughran	The Don	The Don
 Yusaku Nakamori	Yusaku Nakamura	Samurai Flash	Samurai Flash
 Viktor Makarov	Viktor Makarenko	Makarenko	Makarenko
-Wiktor Zalewiec	Wiktor Zalewski	Zalewiec	Zalewiec
-Szymon Karolak	Szymon Karolczyk	Karolak	Karolak
+Wiktor Zalewiec	Wiktor Zalewski	Zalewiec	Zalewski
+Szymon Karolak	Szymon Karolczyk	Karolak	Karolczyk
 Akhmed Kagirayev	Akhmed Kagirov		
 Takuya Yamamori	Takuya Yamamoto		
 Kacper Formelski	Kacper Formela	The Worm	The Worm
@@ -239,7 +239,7 @@ Daniel Rutecki	Daniel Rutkowski	Rutek	Rutek
 Chris Honeywell	Chris Honeycutt	The Cutt	The Cutt
 Tom Breeson	Tom Breese	Thriller	Thriller
 Evgenii Antonenko	Evgenii Antonov	Zhenya	Zhenya
-Cheyden Leialani	Cheyden Leialoha	Leialani	Leialani
+Cheyden Leialani	Cheyden Leialoha	Leialani	Leialoha
 Magomed Idrisayev	Magomed Idrisov		
 Stefano Catalani	Stefano Catacoli	Cata	Cata
 Ramazan Ragimayev	Ramazan Ragimov		
@@ -248,22 +248,22 @@ Nikolay Grozdanov	Nikolay Grozdev	Slick Nick	Slick Nick
 Michele Balduzzi	Michele Balducci	Il Toro	Il Toro
 Abus Magomayev	Abus Magomedov	The Enforcerer	The Enforcerer
 Igor Olchonayev	Igor Olchonov		
-Yuto Sekigishi	Yuto Sekiguchi	Sekigishi	Sekigishi
+Yuto Sekigishi	Yuto Sekiguchi	Sekigishi	Sekiguchi
 Liam McGarry	Liam McGeary	El Invisible	El Invisible
 Vladimir Kanunnikhin	Vladimir Kanunnikov	Cannon	Cannon
 Nazarbek Alimzhanuly	Nazarbek Alimzhanov	Nazar	Nazar
 Khurshed Gafurzoda	Khurshed Gafurov	Khurshed	Khurshed
-Kazuhiro Hamanari	Kazuhiro Hamanaka	Hamanari	Hamanari
+Kazuhiro Hamanari	Kazuhiro Hamanaka	Hamanari	Hamanaka
 Kenshiro Yamamori	Kenshiro Yamamoto	The Fist	The Fist
-Kazuhiro Nakamori	Kazuhiro Nakamura	Nakamori	Nakamori
+Kazuhiro Nakamori	Kazuhiro Nakamura	Nakamori	Nakamura
 Mirmehti Miriyenko	Mirmehti Miriyev		
 Uros Medan	Uros Medic	The Surgeon	The Doctor
 Ibragim Magalov	Ibragim Magomedov	Ibragim	Ibragim
 Wuerliewu Amanlei	Wuerliewu Aman		
 Julio Cesar Nevado	Julio Cesar Neves	Morceguinho	Morceguinho
 Jose Torreón	Jose Torres	El Niño Terrible	El Niño Terrible
-Tony Laramy	Tony Laramie	Laramy	Laramy
-Adam Masalov	Adam Masaev	Masalov	Masalov
+Tony Laramy	Tony Laramie	Laramy	Laramie
+Adam Masalov	Adam Masaev	Masalov	Masaev
 Yifu Wuleihao	Yifu Wulei		
 Jeff Molinos	Jeff Molina	Perro de Chatarrería	Perro de Chatarrería
 Chas Skellen	Chas Skelly	The Scrapper	The Scrapper
@@ -276,7 +276,7 @@ Yusuf Raisbek	Yusuf Raisov	Borz	Borz
 Tokimitsu Ishizaki	Tokimitsu Ishizawa	Tokimitsu	Tokimitsu
 Alexander Shlemin	Alexander Shlemenko	Storm	Storm
 Yusif Gaysimayev	Yusif Gaysimov		
-Ryuho Miyagishi	Ryuho Miyaguchi	Miyagishi	Miyagishi
+Ryuho Miyagishi	Ryuho Miyaguchi	Miyagishi	Miyaguchi
 Alikhan Gulanov	Alikhan Guliev	Gulanov	Guliev
 Shamil Abdurakhman	Shamil Abdurakhimov	Shaman	Shaman
 Josiah Harwell	Josiah Harrell	Iron Hamster	Iron Hamster
@@ -285,9 +285,9 @@ Mulatebieke Ailitao	Mulatebieke Aili
 Chris Curtain	Chris Curtis	Action Hero	Action Hero
 Jalin Turnley	Jalin Turner	The Tarantula	The Tarantula
 Lance Palmiro	Lance Palmer	The Rules	The Rules
-Zumso Zuralov	Zumso Zuraev	Zuralov	Zuralov
+Zumso Zuralov	Zumso Zuraev	Zuralov	Zuraev
 Kouya Kandatsu	Kouya Kanda	Kouya	Kouya
-Zelim Imadov	Zelim Imadaev	Imadov	Imadov
+Zelim Imadov	Zelim Imadaev	Imadov	Imadaev
 Timur Valilov	Timur Valiev	Timur	Timur
 Randy Costeira	Randy Costa	Los Zombis	Los Zombis
 Jared Goodwin	Jared Gooden	Killa J	Killa J
@@ -297,7 +297,7 @@ Ieuan Davison	Ieuan Davies	El Mago Galés	El Mago Galés
 Chris Bungay	Chris Bungard	The Bunker	The Bunker
 Lucas Martim	Lucas Martins	Mineiro	Mineiro
 Dimitri Somin	Dimitri Somov	Somin	Somov
-Mamoru Yamagishi	Mamoru Yamaguchi	Yamagishi	Yamagishi
+Mamoru Yamagishi	Mamoru Yamaguchi	Yamagishi	Yamaguchi
 Shamil Shogenayev	Shamil Shogenov		
 Otabek Tokhirayev	Otabek Tokhirov		
 Adilet Nurmatayev	Adilet Nurmatov		
@@ -314,22 +314,22 @@ Shavkat Rakhmatov	Shavkat Rakhmonov	The Nomad	The Nomad
 Atsushi Kishimori	Atsushi Kishimoto		
 Magomed Kurbanayev	Magomed Kurbanov		
 Ibrohim Rahimzade	Ibrohim Rahimzoda		
-Kensuke Morimura	Keisuke Mori	Morimura	Morimura
-Ryo Takagishi	Ryo Takagi	Takagishi	Takagishi
-Aaron Abyn	Aaron Aby	Abyn	Abyn
+Kensuke Morimura	Keisuke Mori	Morimura	Mori
+Ryo Takagishi	Ryo Takagi	Takagishi	Takagi
+Aaron Abyn	Aaron Aby	Abyn	Aby
 Bobby Lees	Bobby Lee		
 Carlos Ulbrandt	Carlos Ulberg	Black Puma	Black Jag
 Michel Peralta	Michel Pereira	Demolidorr	Demolidor
 Dadakhon Khasanayev	Dadakhon Khasanov		
 Yuichiro Nagashiro	Yuichiro Nagashima	The Assassin	The Assassin
-Astemir Nagolov	Astemir Nagoev	Nagolov	Nagolov
+Astemir Nagolov	Astemir Nagoev	Nagolov	Nagoev
 Alikhan Musalov	Alikhan Musaev	Alikhan	Alikhan
 Saykhan Uzbilov	Saykhan Uzbiev		
 Gabriel Greenway	Gabriel Green	The Solution	The Solution
 Cleiton Morairo	Cleiton Morais		
 Miguel Angel Lozares	Miguel Angel Lozano	Colombo	Colombo
 Jo Araida	Jo Arai	The Wizard	The Wizard
-Kenji Bortolucci	Kenji Bortoluzzi	Bortolucci	Bortolucci
+Kenji Bortolucci	Kenji Bortoluzzi	Bortolucci	Bortoluzzi
 Fedor Emelianov	Fedor Emelianenko	El Último Zar	El Último Zar
 Hamdy Abdelwahid	Hamdy Abdelwahab	The Egyptian Warrior	The Egyptian Warrior
 Mitchell McKeever	Mitchell McKee	Merciless	Merciless
@@ -339,7 +339,7 @@ Magomed Nurbek	Magomed Nurov	Nurbek	Nurov
 Krzysztof Jotkiewicz	Krzysztof Jotko	The Polish Experiment	Jotko
 Dawid Śmiałek	Dawid Śmiełowski	Rabbit	The Rabbit
 Jose Augustin	Jose Augusto	Gugu	Gugu
-Eoin Sherwin	Eoin Sheridan	Sherwin	Sherwin
+Eoin Sherwin	Eoin Sheridan	Sherwin	Sheridan
 Ivan Klevtsov	Ivan Klevets	Klev	Klev
 Arbi Mezhiev	Arbi Mezhidov	Arbi	Arbi
 Marc Diakité	Marc Diakiese	Bone Breaker	Bone Breaker
@@ -356,7 +356,7 @@ Rob Fontan	Rob Font	The Great	The Great
 Ryugo Takeuki	Ryugo Takeuchi	Takeuchi	Takeuchi
 Seiya Matsuoka	Seiya Matsuda	Matsu	Matsu
 Avazbek Kholmirov	Avazbek Kholmirzaev	Wolf	Wolf
-Kevin Corderas	Kevin Cordero	Corderas	Corderas
+Kevin Corderas	Kevin Cordero	Corderas	Cordero
 Ryuta Sakurada	Ryuta Sakurai	R-Saku	R-Saku
 Pawel Nastulek	Pawel Nastula	The Judo Master	The Judo Master
 Ahmad Halimov	Ahmad Halimson	Ahmad	Ahmad
@@ -378,7 +378,7 @@ Vincenzo Bussoletto	Vincenzo Bussolotti	Il Napoletano	Il Napoletano
 Kelvin Gastelo	Kelvin Gastelum	El Dorado	El Dorado
 Joseph Morantes	Joseph Morales	El Profesor	El Profesor
 Hayato Sakurada	Hayato Sakurai	Mach-2	Mach-2
-Kacper Sochacz	Kacper Sochacki	Sochacz	Sochacz
+Kacper Sochacz	Kacper Sochacki	Sochacz	Sochacki
 Arijan Topalli	Arijan Topallaj	The Albanian	The Albanian
 Soslan Gaglokov	Soslan Gagloev	Soslan	Soslan
 Kuwati Talimujun	Kuwati Talimu		
@@ -391,7 +391,7 @@ Ali Gadzhilov	Ali Gadzhiev
 Jairzinho Rozendaal	Jairzinho Rozenstruik	Bigi Man	Bigi Boy
 Drew Doben	Drew Dober	Lightning	Lightning
 Yuta Kuboda	Yuta Kubo	White Viper	White Viper
-Joji Gotoda	Joji Goto	Gotoda	Gotoda
+Joji Gotoda	Joji Goto	Gotoda	Goto
 Hugo Deuxel	Hugo Deux	Némesis	Némesis
 Vladislav Palchikayev	Vladislav Palchikov		
 Rustambek Nurzhanayev	Rustambek Nurzhanov		
@@ -399,22 +399,22 @@ Nuerbieke Samuhaeryang	Nuerbieke Samuhaer
 Axel Solano	Axel Sola	Le Corse	Le Corse
 Akos Denez	Akos Denes		
 Quillan Salkeld	Quillan Salkilld	Quick	Quick
-Salamat Isbulan	Salamat Isbulaev	Isbulan	Isbulan
+Salamat Isbulan	Salamat Isbulaev	Isbulan	Isbulaev
 William Knightley	William Knight	Knightfall	Knightfall
 Anthony DeSilvio	Anthony Desilva	The Anvil	The Anvil
 Michael Paganelli	Michael Pagani	Il Paggio	Il Paggio
 Gemingbayi Amanhalifeng	Gemingbayi Amanhali		
 Ryan Sparr	Ryan Spann	Skyman	Superman
 Matt Schnelling	Matt Schnell	The Danger	The Danger
-Apti Bimarzov	Apti Bimarzaev	Bimarzov	Bimarzov
+Apti Bimarzov	Apti Bimarzaev	Bimarzov	Bimarzaev
 Chase Mannix	Chase Mann	The Phenom	The Phenom
-Daiki Hatano	Daiki Hata	Hatano	Hatano
-Kenta Kuboda	Kenta Kubo	Kuboda	Kuboda
+Daiki Hatano	Daiki Hata	Hatano	Hata
+Kenta Kuboda	Kenta Kubo	Kuboda	Kubo
 Peter Gabaj	Peter Gabal	Gabo	Gabo
 Mochamed Machalov	Mochamed Machaev	Mago	Mago
 Gadzhimurad Magomedayev	Gadzhimurad Magomedov		
-Daiki Yukino	Daiki Yuki	Yukino	Yukino
-Tateo Iidano	Tateo Iida	Iidano	Iidano
+Daiki Yukino	Daiki Yuki	Yukino	Yuki
+Tateo Iidano	Tateo Iida	Iidano	Iida
 Leonardo Moralejo	Leonardo Morales	Leo	Leo
 Bruno Nunez	Bruno Nunes		
 Tariq Pellow	Tariq Pell	Tariq	Tariq
@@ -422,7 +422,7 @@ Sage Northwood	Sage Northcutt	Super	Super
 Nursulton Ruzimov	Nursulton Ruziboev	The Machine	The Machine
 Alexandre Bezerril	Alexandre Bezerra	Buscador	Buscador
 Rasul Magalov	Rasul Magomedov	Rasul	Rasul
-Artur Magalov	Artur Magomedov	Magalov	Magalov
+Artur Magalov	Artur Magomedov	Magalov	Magomedov
 Zhasulan Akimzhanayev	Zhasulan Akimzhanov		
 Tamirlan Ashakhanayev	Tamirlan Ashakhanov		
 Kantemir Shibzukhayev	Kantemir Shibzukhov		
@@ -434,9 +434,9 @@ Keweny Lopez	Keweny Lopes	Leao	Leao
 Takaki Soyano	Takaki Soya	Burning Spirit	Burning Spirit
 Khalid Tahani	Khalid Taha	The Warrior	The Warrior
 Zhaoxu Yangbo	Zhaoxu Yang		
-Dinesh Nainar	Dinesh Nain	Nainar	Nainar
+Dinesh Nainar	Dinesh Nain	Nainar	Nain
 Subaru Morita	Subaru Mori	Subaru	Subaru
-Shohei Noseda	Shohei Nose	Noseda	Noseda
+Shohei Noseda	Shohei Nose	Noseda	Nose
 Andres Lealde	Andres Leal	Doble A	Doble A
 Landry Warden	Landry Ward	The Warden	The Warden
 Alexis Verano	Alexis Vera	El Sangriento	El Sangriento
@@ -454,17 +454,17 @@ Miguel Villegara	Miguel Villegas
 Nathan Fletchley	Nathan Fletcher	Relámpago	Relámpago
 Drakkar Kloss	Drakkar Klose	Destroyer	Destroyer
 Rodrigo Verano	Rodrigo Vera	El Toro	El Toro
-Tetsuya Sekida	Tetsuya Seki	Sekida	Sekida
+Tetsuya Sekida	Tetsuya Seki	Sekida	Seki
 Akihiro Gonoda	Akihiro Gono	Crusher	Crusher
 Weslley Maiado	Weslley Maia	Killer	Killer
 Charlie Warden	Charlie Ward	The Irish Soldier	The Irish Soldier
 Leandro Gomez	Leandro Gomes	O Predador	O Predador
 Óscar Reyna	Óscar Reyes	Avalanche	Avalanche
 Jim Millen	Jim Miller	A-10	A-10
-Ryo Okadano	Ryo Okada	Okadano	Okadano
+Ryo Okadano	Ryo Okada	Okadano	Okada
 Ray Hayeson	Ray Hayes		
-Takenori Satoda	Takenori Sato	Satoda	Satoda
-Seiichiro Itoda	Seiichiro Ito	Itoda	Itoda
+Takenori Satoda	Takenori Sato	Satoda	Sato
+Seiichiro Itoda	Seiichiro Ito	Itoda	Ito
 Bogdan Petrescu	Bogdan Petrov	El Oso	El Oso
 Valeriu Mircescu	Valeriu Mircea	The Solitary Wolf	The Solitary Wolf
 Gairbek Dalgatiev	Gairbek Dalgatov	The Mountain	The Mountain
@@ -483,7 +483,7 @@ Yeerhali Biduolajun	Yeerhali Biduola
 Rafael Xavante	Rafael Xavier	Titán	Kratos
 John Dodsen	John Dodson	El Ilusionista	El Ilusionista
 Yuki Kondoda	Yuki Kondo		
-John Macapo	John Macapá	Macapo	Macapo
+John Macapo	John Macapá	Macapo	Macapá
 Jeff Monsen	Jeff Monson	El Copo	El Copo
 Jose Mendes	Jose Mendez		
 Ryan Lillay	Ryan Lilley		
@@ -503,13 +503,13 @@ Marcin Tybalt	Marcin Tybura	Tybalt	Tybur
 Rafael Dos Anjelo	Rafael dos Anjos	RDAn	RDAn
 Movlid Khaybulov	Movlid Khaybulaev	Movlid	Movlid
 Jared Gorden	Jared Gordon	Relámpago	Relámpago
-Mitch Raposa	Mitch Raposo	Raposa	Raposa
-Hyuma Yasuida	Hyuma Yasui	Yasuida	Yasuida
+Mitch Raposa	Mitch Raposo	Raposa	Raposo
+Hyuma Yasuida	Hyuma Yasui	Yasuida	Yasui
 Kazuo Misaka	Kazuo Misaki	The Grabber	The Grabber
 Matej Penazek	Matej Penaz	Money	Money
 Tumer Ondarov	Tumer Ondar	Tuva	Tuva
-Kento Azumida	Kento Azumi	Azumida	Azumida
-Shoji Saitoda	Shoji Saito	Saitoda	Saitoda
+Kento Azumida	Kento Azumi	Azumida	Azumi
+Shoji Saitoda	Shoji Saito	Saitoda	Saito
 Andre Borgez	Andre Borges		
 Edwin Chaves	Edwin Chavez		
 Bruno Fontez	Bruno Fontes		
@@ -523,12 +523,12 @@ Brett Johnsey	Brett Johns	The Pikey	The Pikey
 Fabia Sintas	Fabia Sintes	El Potro Menorquin	El Potro Menorquin
 Islam Omarbek	Islam Omarov	Omarbek	Omarov
 Tuerxunbieke Hubulanwei	Tuerxunbieke Hubulan		
-Kanata Nagaimo	Kanata Nagai	Nagaimo	Nagaimo
+Kanata Nagaimo	Kanata Nagai	Nagaimo	Nagai
 Carlos Felipo	Carlos Felipe	Boi	Boi
 Hafeni Nafuna	Hafeni Nafuka	The Namibian	The Namibian
 Hikaru Omorita	Hikaru Omori	Hikaru	Hikaru
-Nobuki Fujiike	Nobuki Fujii	Fujiike	Fujiike
-Arashi Okadano	Arashi Okada	Okadano	Okadano
+Nobuki Fujiike	Nobuki Fujii	Fujiike	Fujii
+Arashi Okadano	Arashi Okada	Okadano	Okada
 Jacobi Joneson	Jacobi Jones		
 Elijah Johnson	Elijah Johns		
 Quincy Evanson	Quincy Evans		
@@ -538,7 +538,7 @@ Talisson Teixido	Tallison Teixeira	Talisson	Tallison
 Youssef Zalim	Youssef Zalal	The Moroccan Demon	The Moroccan Devil
 Ludovit Kleiner	Ľudovít Klein	Ludwig	Ludwig
 Tatsuya Saikawa	Tatsuya Saika	Saika	Saika
-Sheymon Morais	Sheymon Moraes	Morais	Morais
+Sheymon Morais	Sheymon Moraes	Morais	Moraes
 Alioune Nahayo	Alioune Nahaye	Le Jaguar	Le Jaguar
 Malcolm Gorden	Malcolm Gordon	The Bounty Hunter	The Bounty Hunter
 Rodrigo Carlon	Rodrigo Carlos	Buga	Buga
@@ -546,43 +546,43 @@ Shinsho Anzaida	Shinsho Anzai	The Crab	The Crab
 Michael Boylen	Michael Boylan	The Celt	The Celt
 Billy Quarantino	Billy Quarantillo	BILLY Q	BILLY Q
 Yusup Khalukhanov	Yusup Khalukhoev	Yusup	Yusup
-Reo Hitomida	Reo Hitomi	Hitomida	Hitomida
+Reo Hitomida	Reo Hitomi	Hitomida	Hitomi
 Ali Zebiants	Ali Zebian		
 Ryo Chonanda	Ryo Chonan	El Cazador	El Cazador
 Siyar Bahadurzai	Siyar Bahadurzada	The Predator	The Predator
 Josh Emmerson	Josh Emmett	The Falmer	The Falmer
 Mike Shipley	Mike Shipman	Mike	Mike
 Clay Collett	Clay Collard	Casso	Cassius
-Frederik Duprat	Frederik Dupras	Duprat	Duprat
-Hidenari Saijoda	Hidenari Saijo	Saijoda	Saijoda
+Frederik Duprat	Frederik Dupras	Duprat	Dupras
+Hidenari Saijoda	Hidenari Saijo	Saijoda	Saijo
 Mohammad Fahmini	Mohammad Fahmi		
 Michal Dreczewski	Michal Dreczkowski	Dreczek	Dreczek
 Daniel Kolasinsiak	Daniel Kolasinski		
 Brad Tavarez	Brad Tavares	Sik Brah	Sik Brah
-Adam Meskina	Adam Meskini	Meskina	Meskina
-Liam Gittens	Liam Gittins	Gittens	Gittens
-Eric Sheldon	Eric Shelton	Sheldon	Sheldon
+Adam Meskina	Adam Meskini	Meskina	Meskini
+Liam Gittens	Liam Gittins	Gittens	Gittins
+Eric Sheldon	Eric Shelton	Sheldon	Shelton
 Koji Takedano	Koji Takeda	Shadow Fist	Shadow Fist
-Timo Feuchter	Timo Feucht	Feuchter	Feuchter
+Timo Feuchter	Timo Feucht	Feuchter	Feucht
 Adam Musaliev	Adam Musaev		
 Erzo Gudaliev	Erzo Gudaev		
 Mark Molekane	Mark Moleke	The Maori	The Maori
 Yuta Komakida	Yuta Komaki		
 Cruz Garciano	Cruz Garcia	Cruz	Cruz
 Mark Coateson	Mark Coates		
-Katsuhisa Fujiike	Katsuhisa Fujii	Fujiike	Fujiike
-Frantisek Fodorik	Frantisek Fodor	Fodorik	Fodorik
+Katsuhisa Fujiike	Katsuhisa Fujii	Fujiike	Fujii
+Frantisek Fodorik	Frantisek Fodor	Fodorik	Fodor
 Alejandro Florez	Alejandro Flores	El Azteca	El Azteca
 Yoshihiro Nakaoda	Yoshihiro Nakao	Hideo	Hideo
 Dominick Reyna	Dominick Reyes	The Devastation	The Devastator
-Raul Lemberansky	Raul Lemberanskij	Lemberansky	Lemberansky
+Raul Lemberansky	Raul Lemberanskij	Lemberansky	Lemberanskij
 Oleg Olenchuk	Oleg Olenichev	Olenchuk	Olenichev
-Jhony Gregori	Jhony Gregory	Gregori	Gregori
-Kevin Joussey	Kevin Jousset	Joussey	Joussey
+Jhony Gregori	Jhony Gregory	Gregori	Gregory
+Kevin Joussey	Kevin Jousset	Joussey	Jousset
 Natan Schultz	Natan Schulte	Champagne	Champagne
-Baris Adigüz	Baris Adiguzel	Adigüz	Adigüz
-Allan Begossa	Allan Begosso	Begossa	Begossa
-Ryuya Fukudano	Ryuya Fukuda	Fukudano	Fukudano
+Baris Adigüz	Baris Adiguzel	Adigüz	Adiguzel
+Allan Begossa	Allan Begosso	Begossa	Begosso
+Ryuya Fukudano	Ryuya Fukuda	Fukudano	Fukuda
 Hideo Tokorono	Hideo Tokoro	Skyman	Skyman
 Artur Szpilar	Artur Szpilka	Szpila	Szpila
 Rafal Haratek	Rafal Haratyk	Polish Tank	Polish Tank
@@ -594,11 +594,11 @@ Sharapudin Magalov	Sharapudin Magomedov	Sharapudin	Sharapudin
 Adrian Bartoszek	Adrian Bartosiński	Bartos	Bartos
 Razhabali Shaydullov	Razhabali Shaydullaev	The Russian Eagle	The Russian Eagle
 Adelibayi Bahezhulitao	Adelibayi Bahezhuli		
-Florim Zendelu	Florim Zendeli	Zendelu	Zendelu
+Florim Zendelu	Florim Zendeli	Zendelu	Zendeli
 Connor Hugheson	Connor Hughes	Hughson	Hughson
 Davlet Karaev	Davlet Karataev	Davlet	Davlet
 Takuya Nagatani	Takuya Nagata		
-Hiroki Takaoki	Hiroki Takaoka	Takaoki	Takaoki
+Hiroki Takaoki	Hiroki Takaoka	Takaoki	Takaoka
 Samuel Alvares	Samuel Alvarez		
 Jordan Plutinov	Jordan Plutin		
 Callan Potterly	Callan Potter	The Enforcer	The Enforcer
@@ -607,13 +607,13 @@ Alexey Budrinov	Alexey Budrin
 Samuel Sanchis	Samuel Sanches	The Prodigy	The Prodigy
 Said-Khusein Akhyadayev	Said-Khusein Akhyadov		
 Denis Golitsyn	Denis Goltsov	The Russian Hammer	The Russian Hammer
-Isi Fitikefa	Isi Fitikefu	Fitikefa	Fitikefa
+Isi Fitikefa	Isi Fitikefu	Fitikefa	Fitikefu
 Nad Narimand	Nad Narimani	The Assassin	The Assassin
 Ken Sekelutu	Ken Sekeletu	The Takeover	The Takeover
 Mikhail Dolgin	Mikhail Dolgov	Dolgin	Dolgov
 Giannis Bacharis	Giannis Bachar	The Greek	The Greek
-Claudio Pacelli	Claudio Pacella	Pacelli	Pacelli
-Satoshi Yamasumi	Satoshi Yamasu	Yamasumi	Yamasumi
+Claudio Pacelli	Claudio Pacella	Pacelli	Pacella
+Satoshi Yamasumi	Satoshi Yamasu	Yamasumi	Yamasu
 Juntaro Ushikura	Juntaro Ushiku	The Grappler	The Grappler
 Anthony Birchan	Anthony Birchak	The Ghost	The Ghost
 Cameron Graveson	Cameron Graves		
@@ -626,7 +626,7 @@ Kazuyuki Fujitani	Kazuyuki Fujita	Cabeza de Hierro	Cabeza de Hierro
 Hiroyuki Oshiroda	Hiroyuki Oshiro	Oshiro	Oshiro
 Gerikhan Mazaliev	Gerikhan Mazaev		
 Abdullah Babaliev	Abdullah Babaev		
-Takehiro Nakaiku	Takehiro Nakaike	Nakaiku	Nakaiku
+Takehiro Nakaiku	Takehiro Nakaike	Nakaiku	Nakaike
 Emmanuel Sanches	Emmanuel Sanchez		
 Kazuyuki Miyatani	Kazuyuki Miyata	The Wizard	The Wizard
 Meruzhan Palyanov	Meruzhan Palyan	The Panther	The Panther
@@ -638,23 +638,23 @@ Alex Martines	Alex Martinez
 Almaz Ruslanbek uulu	Almaz Ruslan uulu	Almaz	Almaz
 Biekebane Yeerhanatijun	Biekebane Yeerhanati		
 Yodkaikaew Fairkham	Yodkaikaew Fairtex	Y2Kai	Y2K
-Katsuyori Shibato	Katsuyori Shibata	Shibato	Shibato
+Katsuyori Shibato	Katsuyori Shibata	Shibato	Shibata
 Salvatore Prahinov	Salvatore Prahin		
-Halil Amiroglu	Halil Amir	Amiroglu	Amiroglu
+Halil Amiroglu	Halil Amir	Amiroglu	Amir
 Vazha Tsiptadze	Vazha Tsiptauri	Tsiptadze	Tsiptauri
 Azam Gaforbek	Azam Gaforov	Gaforbek	Gaforov
 Piotr Kubalski	Piotr Kuberski	Qbear	Qbear
-Pouya Rahmanzai	Pouya Rahmani	Rahmanzai	Rahmanzai
+Pouya Rahmanzai	Pouya Rahmani	Rahmanzai	Rahmani
 Danny Robertson	Danny Roberts	Hot Chocolate	Hot Chocolate
 Vojto Barborek	Vojto Barborik	The Rockstar	The Rockstar
 Damir Ismagul	Damir Ismagulov	Damir	Damir
 Taner Tremblay	Taner Trembley		
 Abner Lloveros	Abner Lloveras	El Calavera	El Calavera
-Asuka Tsubakita	Asuka Tsubaki	Tsubakita	Tsubakita
+Asuka Tsubakita	Asuka Tsubaki	Tsubakita	Tsubaki
 Daiki Tsubotani	Daiki Tsubota	Añoluz	Añoluz
 Steve Collinson	Steve Collins		
 Lucas Coduttini	Lucas Codutti		
-Paddy Rutlidge	Paddy Rutledge	Rutlidge	Rutlidge
+Paddy Rutlidge	Paddy Rutledge	Rutlidge	Rutledge
 Artur Krawczak	Artur Krawczyk		
 Marko Bojkovac	Marko Bojkovic		
 Ville Mankinan	Ville Mankinen		
@@ -662,15 +662,15 @@ Saber Cherifini	Saber Cherifi
 Levan Khabaev	Levan Khabalaev	The Ossetian	The Ossetian
 Apingshila Apingshilalei	Apingshila Apingshila		
 Curtis Blayton	Curtis Blaydes	Razorback	Razor
-Marcos Aureliano	Marcos Aurelio	Aureliano	Aureliano
+Marcos Aureliano	Marcos Aurelio	Aureliano	Aurelio
 Franco Tenaglio	Franco Tenaglia	Cuervo	Cuervo
-Mattia Giordani	Mattia Giordano	Giordani	Giordani
+Mattia Giordani	Mattia Giordano	Giordani	Giordano
 Rafael Calderin	Rafael Calderon	El Duende	El Duende
-Takeji Yokoyara	Takeji Yokoyama	Yokoyara	Yokoyara
+Takeji Yokoyara	Takeji Yokoyama	Yokoyara	Yokoyama
 Daichi Kitakato	Daichi Kitakata	Iron Will	Iron Will
 Rustam Khabalov	Rustam Khabilov	The Bullet	The Bullet
-Takumi Nakayara	Takumi Nakayama	Nakayara	Nakayara
-Haruki Kawakito	Haruki Kawakita	Kawakito	Kawakito
+Takumi Nakayara	Takumi Nakayama	Nakayara	Nakayama
+Haruki Kawakito	Haruki Kawakita	Kawakito	Kawakita
 Jordan Espinoza	Jordan Espinosa	Gravedigger	Gravedigger
 Dedrek Sanderson	Dedrek Sanders		
 Teruto Ishihira	Teruto Ishihara	El Terrible	El Terrible
@@ -684,11 +684,11 @@ Salah Eddine Hamlaoui	Salah Eddine Hamli	The Atlas	The Atlas
 Artur Gusakov	Artur Gusev	Gusakov	Gusev
 Sergei Pavlenko	Sergei Pavlovich	Pavlo	Pavlo
 Manuel Torreblanca	Manuel Torres	El Loco	El Loco
-Gilbert Nakatano	Gilbert Nakatani	Nakatano	Nakatano
-Michele Clementi	Michele Clemente	Clementi	Clementi
+Gilbert Nakatano	Gilbert Nakatani	Nakatano	Nakatani
+Michele Clementi	Michele Clemente	Clementi	Clemente
 Farrukh Turnaliev	Farrukh Turnaev		
 Youness Acharkini	Youness Acharki		
-Hernani Perpetua	Hernani Perpetuo	Perpetua	Perpetua
+Hernani Perpetua	Hernani Perpetuo	Perpetua	Perpetuo
 Marcelo Medeiras	Marcelo Medeiros		
 Tedrick Macklinov	Tedrick Macklin		
 Kazushi Sakurada	Kazushi Sakuraba	El Cazador de Cinturones	El Cazador de Cinturones
@@ -700,16 +700,16 @@ Maciej Kazierski	Maciej Kazieczko	Kazierski	Kazieczko
 Kennedy Nzekwe	Kennedy Nzechukwu	African Lion	African Savage
 Riku Kurumadani	Riku Kurumada		
 Juan Archuleto	Juan Archuleta	The Spaniard	The Spaniard
-Yuma Horiuchida	Yuma Horiuchi	Horiuchida	Horiuchida
+Yuma Horiuchida	Yuma Horiuchi	Horiuchida	Horiuchi
 Yuma Ishizukawa	Yuma Ishizuka		
 Liam McCrackan	Liam McCracken		
-Riku Nakajimura	Riku Nakajima	Nakajimura	Nakajimura
+Riku Nakajimura	Riku Nakajima	Nakajimura	Nakajima
 Agit Hamadyants	Agit Hamadyan		
 Levi Batcheler	Levi Batchelor	The Brit	The Brit
 Leo Brichter	Leo Brichta	Brichter	Brichta
 Mirafzal Akhtarov	Mirafzal Akhtamov	Mirko	Mirko
 Humberto Bandenal	Humberto Bandenay	The Peruvian Problem	The Peruvian Problem
-Karshyga Dautbekov	Karshyga Dautbek	Dautbekov	Dautbekov
+Karshyga Dautbekov	Karshyga Dautbek	Dautbekov	Dautbek
 Kiyotaka Shimizuka	Kiyotaka Shimizu	The Soldier	The Soldier
 Elmar Gasanbek	Elmar Gasanov	Elmar	Elmar
 Murad Kalambek	Murad Kalamov	Kalambek	Kalamov
@@ -718,16 +718,16 @@ Nuerlan Tuopeiqinaerhao	Nuerlan Tuopeiqinaer
 Wanderson Ferreiro	Wanderson Ferreira	Wanderson	Wanderson
 Abdul-Rakhman Dudalov	Abdul-Rakhman Dudaev	The Conqueror	The Conqueror
 Jesus Santos Aguilera	Jesus Santos Aguilar	El Soldado	El Soldado
-Bilal Kai Hagane	Bilal Kai Haga	Hagane	Hagane
+Bilal Kai Hagane	Bilal Kai Haga	Hagane	Haga
 Ansar Khamzaliev	Ansar Khamzaev		
 Dario Bellandini	Dario Bellandi	Il Lupo	Il Lupo
 Craig McGratten	Craig McGrattan	Mograttan	Mograttan
 David Jacobssen	David Jacobsson		
 Goga Shamatadze	Goga Shamatava	Goga	Goga
-Nikita Orlenko	Nikita Orlov	Orlenko	Orlenko
+Nikita Orlenko	Nikita Orlov	Orlenko	Orlov
 Victor Firmino Santoro	Victor Firmino Santos		
 Julius Anglickis	Julius Anglickas	The Lithuanian Lion	The Lithuanian Lion
-Viktor Kolesnikov	Viktor Kolesnik	Kolesnikov	Kolesnikov
+Viktor Kolesnikov	Viktor Kolesnik	Kolesnikov	Kolesnik
 Taichi Nakajimura	Taichi Nakajima	The Surgeon	The Surgeon
 Damian Grabolski	Damian Grabowski	Big Foot	Big Foot
 Kaynar Azimbaliev	Kaynar Azimbaev		
@@ -737,7 +737,7 @@ Kazuma Kinoshira	Kazuma Kinoshita	Shikijima	Shikijima
 Mathys Duragrinov	Mathys Duragrin		
 Ali Khorshidini	Ali Khorshidi		
 Joe Giannettini	Joe Giannetti		
-Makkasharip Zaynulov	Makkasharip Zaynukov	Zaynulov	Zaynulov
+Makkasharip Zaynulov	Makkasharip Zaynukov	Zaynulov	Zaynukov
 Christopher Gonzales	Christopher Gonzalez		
 Jose Aldaya	Josue Alda	Pepe	Pepe
 Max Cogan	Max Coga	The Kid	The Kid
@@ -759,7 +759,7 @@ Nabi Ashurlaliev	Nabi Ashurlaev
 Igor Wlodarczak	Igor Wlodarczyk		
 Adam Niedzielak	Adam Niedźwiedź	The Bear	The Bear
 Grant Dawes	Grant Dawson	KGD	KGD
-Magerram Gasanzada	Magerram Gasanzade	Gasanzada	Gasanzada
+Magerram Gasanzada	Magerram Gasanzade	Gasanzada	Gasanzade
 Sulejman Romanczak	Sulejman Romanczyk		
 Flavio da Silva Santoro	Flavio da Silva Santos		
 Carlos Moralvo	Carlos Mora	El Tiburon	El Tiburon
@@ -768,7 +768,7 @@ Teguh Primadiants	Teguh Primadian
 Davey Grantham	Davey Grant	Dangerous	Dangerous
 Fares Ziani	Fares Ziam	Smile Killer	Smile Killer
 Anatoly Tokarev	Anatoly Tokov	Tokarev	Tokov
-Alexander Matmurov	Alexander Matmuratov	Matmurov	Matmurov
+Alexander Matmurov	Alexander Matmuratov	Matmurov	Matmuratov
 Eliwelton Travassas	Eliwelton Travassos		
 Grzegorz Kwiatek	Grzegorz Kwiatkowski	The Ghost	The Ghost
 Paul Ellington	Paul Elliott	King of the North	The Titan
@@ -779,7 +779,7 @@ Kaster Sarkytbekov	Kaster Sarkytbek
 Victor Valenzuelo	Victor Valenzuela	Psicósis	Psicósis
 Takumi Fukamachida	Takumi Fukamachi		
 Manuel del Vallejo	Manuel del Valle	Mouzid	Mouzid
-James Vakey	James Vake	Vakey	Vakey
+James Vakey	James Vake	Vakey	Vake
 Chris Waden	Chris Wade	The Outlaw	The Outlaw
 Julio Arceo	Julio Arce	Relámpago	Relámpago
 Vadim Ogare	Vadim Ogar		
@@ -802,14 +802,14 @@ Vladimir Titenko	Vladimir Titov	Titenko	Titov
 Takuma Sudoh	Takuma Sudo	The Leg Hunter	The Leg Hunter
 Adrian Kepas	Adrian Kepa		
 Marcin Heldt	Marcin Held	Aguijón	Aguijón
-Mauro Mastromari	Mauro Mastromarini	Mastromari	Mastromari
+Mauro Mastromari	Mauro Mastromarini	Mastromari	Mastromarini
 Rinat Fakhretdin	Rinat Fakhretdinov	Rising Star	Rising Star
 Artur Malkhasyants	Artur Malkhasyan		
 Abdulaziz Datsilaliev	Abdulaziz Datsilaev		
 Matheus Limas	Matheus Lima		
 Gabriel Ruize	Gabriel Ruiz		
 Patryk Surdek	Patryk Surdyn	Surdek	Surdyn
-Alibek Gadzhammat	Alibek Gadzhammatov	Gadzhammat	Gadzhammat
+Alibek Gadzhammat	Alibek Gadzhammatov	Gadzhammat	Gadzhammatov
 Mansur Djamburaliev	Mansur Djamburaev		
 Vakhab Martynkaliev	Vakhab Martynkaev		
 Martun Mezhlumyants	Martun Mezhlumyan		
@@ -832,19 +832,19 @@ Augustine Hahne	Augustine Hahn
 Christian Sodas	Christian Soda		
 Valentino Rivas	Valentino Riva		
 Erson Yamamura	Erson Yamamoto	Badman	Badman
-Chequina Noso Pedrero	Chequina Noso Pedro	Pedrero	Pedrero
+Chequina Noso Pedrero	Chequina Noso Pedro	Pedrero	Pedro
 Abdoul Abdoulaev	Abdoul Abdouraguimov	The Lazy King	The Lazy King
 Dagi Arslanov	Dagi Arslanaliev	Dagi	Dagi
 Julio Cesar Chavez	Julio Cesar Chaves		
 Timur Kurbangadiev	Timur Kurbankadiev	The Wolf	The Wolf
 Daud Shaikhov	Daud Shaikhaev	The Sheikh	Shaikhaev
 Magomed-Giri Umarkhadzhilov	Magomed-Giri Umarkhadzhiev		
-Satoru Kitaoki	Satoru Kitaoka	Kitaoki	Kitaoki
+Satoru Kitaoki	Satoru Kitaoka	Kitaoki	Kitaoka
 Rani Yahyar	Rani Yahya	The Hands of Stone	The Hands of Stone
 Rhys McKeen	Rhys McKee	Calavera	Calavera
 Amin Ayoubi	Amin Ayoub	Fierceness	Fierceness
 Yves Landau	Yves Landu	The Zebra Kid	The Zebra Kid
-Sean Gaucio	Sean Gauci	Gaucio	Gaucio
+Sean Gaucio	Sean Gauci	Gaucio	Gauci
 Zelimkhan Yashurkaliev	Zelimkhan Yashurkaev		
 Bill Algeon	Bill Algeo	Señor Perfecto	Señor Perfecto
 Jose Ochoas	Jose Ochoa		
@@ -865,7 +865,7 @@ David Kozmar	David Kozma	The Predator	The Predator
 Blake Smithe	Blake Smith		
 Diogo Silvas	Diogo Silva		
 Geter Lirios	Geter Lirio		
-Dylan Hazani	Dylan Hazan	Hazani	Hazani
+Dylan Hazani	Dylan Hazan	Hazani	Hazan
 Omiel Browne	Omiel Brown	The Problem	The Problem
 Ollie Sarwan	Ollie Sarwa	The Surgeon	The Surgeon
 Jason Ponete	Jason Ponet		
@@ -877,7 +877,7 @@ Bogdan Stoicescu	Bogdan Stoica	Stoicescu	 Stoica
 Basel Ahmed Shalaen	Basel Ahmed Shalaan		
 Oleksii Polishenko	Oleksii Polishchuk	Polishenko	Polishchuk
 Julian Erosia	Julian Erosa	Juicy J	Juicy J
-Atsuya Kanbei	Atsuya Kanbe	Kanbei	Kanbei
+Atsuya Kanbei	Atsuya Kanbe	Kanbei	Kanbe
 Donegi Abenda	Donegi Abena	The Assassin	The Assassin
 Hiroya Kondoh	Hiroya Kondo	The Phoenix	The Phoenix
 Norman Parkes	Norman Parke	Stormin	Stormin
@@ -896,7 +896,7 @@ Mykola Kazachynskyini	Mykola Kazachynskyi
 Husein Kadimagomaliev	Husein Kadimagomaev		
 Salimgerey Rasulbek	Salimgerey Rasulov	Grozny	Grozny
 Frankie Saenza	Frankie Saenz	Mapache	Mapache
-Mariusz Jonik	Mariusz Joniak	Jonik	Jonik
+Mariusz Jonik	Mariusz Joniak	Jonik	Joniak
 Richard Silvas	Richard Silva		
 Richard Mayole	Richard Mayol		
 Fabiano Silvas	Fabiano Silva		
@@ -912,9 +912,9 @@ Vener Galilov	Vener Galiev	Galilov	Galiev
 Max Holzner	Max Holzer	Stiflero	Stiflero
 Jeremiah Welles	Jeremiah Wells	The Exterminator	The Exterminator
 Gianluca Roccas	Gianluca Rocca		
-Estabili Amatto	Estabili Amato	Amatto	Amatto
+Estabili Amatto	Estabili Amato	Amatto	Amato
 Ali Abdoullov	Ali Abdoullaev	Cobra Jr.	Cobra Jr
-Luca Poclita	Luca Poclit	Poclita	Poclita
+Luca Poclita	Luca Poclit	Poclita	Poclit
 Paco Lucenas	Paco Lucena	El Pacense	El Pacense
 Kody Steeler	Kody Steele	The Butcher	The Butcher
 Toby Miseche	Toby Misech		
@@ -923,7 +923,7 @@ Kyle Pufahle	Kyle Pufahl
 Caio Garcias	Caio Garcia		
 Omar Tugaev	Omar Tugarev	Omar	Omar
 Theo Ulriche	Theo Ulrich		
-Hans Krugerd	Hans Kruger	Krugerd	Krugerd
+Hans Krugerd	Hans Kruger	Krugerd	Kruger
 Ioan Harriss	Ioan Harris		
 German Barsegov	German Barsegyan	Barsegov	Barsegyan
 Christian Leeson	Christian Lee	The Warrior	The Warrior
@@ -934,8 +934,8 @@ Itay Tratman	Itay Tratner	Tratman	Tratner
 Usman Nurmalov	Usman Nurmagomedov	Usman	Usman
 Danny Kingada	Danny Kingad	The King	The King
 Raush Manfrio	Raush Manfio	Mouse	Mouse
-Jacob Thralle	Jacob Thrall	Thralle	Thralle
-Shuya Kimurra	Shuya Kimura	Kimurra	Kimurra
+Jacob Thralle	Jacob Thrall	Thralle	Thrall
+Shuya Kimurra	Shuya Kimura	Kimurra	Kimura
 Bruno Itamare	Bruno Itamar		
 Kaecy Raddone	Kaecy Raddon		
 Jesse Hanname	Jesse Hannam		
@@ -946,13 +946,13 @@ Yaman Mjahedi	Yaman Mjahed	El Diamante	El Diamante
 Pedro Duartes	Pedro Duarte		
 Shido Boris Esperanza	Shido Boris Esperanca	The Machine	The Machine
 Dovletdzhan Yagmurov	Dovletdzhan Yagshimuradov	D.Y.	Yagshi
-Sergio Cossino	Sergio Cossio	Cossino	Cossino
+Sergio Cossino	Sergio Cossio	Cossino	Cossio
 Justin Jaynest	Justin Jaynes	The Iron Bull	The Iron Bull
 Jerome Riveras	Jerome Rivera	The Badger	The Badger
 Albert Vieiras	Albert Vieira		
 Andrew Fisherd	Andrew Fisher		
 Michal Figlake	Michal Figlak		
-Adrián Oviedos	Adrian Oviedo	Oviedos	Oviedos
+Adrián Oviedos	Adrian Oviedo	Oviedos	Oviedo
 Daniel Bazante	Daniel Bazant		
 Renato Rangelo	Renato Rangel	King	King
 Patrick Habimana	Patrick Habirora	Patrick	Patrick
@@ -976,7 +976,7 @@ Gheorghe Balaure	Gheorghe Balaur
 Benjamin Orozcos	Benjamin Orozco		
 Abdullah Saleeme	Abdullah Saleem		
 Sang Won Kimm	Sang Won Kim	No Problem	No Problem
-Alan Philpot	Alan Philpott	Philpot	Philpot
+Alan Philpot	Alan Philpott	Philpot	Philpott
 Tony Johnsson	Tony Johnson	Tanque	Tanque
 Igor Severin	Igor Severino	El Caníbal	El Caníbal
 Jair Jesuinos	Jair Jesuino		
@@ -1031,7 +1031,7 @@ Willian Batistas	Willian Batista
 Leandro Camargos	Leandro Camargo		
 Cody Garbrand	Cody Garbrandt	Zero Love	Zero Love
 Karl Robertson	Karl Roberson	Motor City Phenom	Motor City Phenom
-Kyle Mayocchio	Kyle Mayocchi	Mayocchio	Mayocchio
+Kyle Mayocchio	Kyle Mayocchi	Mayocchio	Mayocchi
 Gian Maurentes	Gian Maurente		
 John Teixeiras	John Teixeira		
 Ilay Barzilaye	Ilay Barzilay		
@@ -1067,13 +1067,13 @@ Florin Ioneanu	Florin Ionescu	Fury	Fury
 Stefan Popeanu	Stefan Popescu	Trueno	Trueno
 Roman Szymborski	Roman Szymański	Szymek	Szymanski
 Sebastian Przybylak	Sebastian Przybysz	Sebic	Sebic
-Nurkhan Zhumagaz	Nurkhan Zhumagazy	Zhumagaz	Zhumagaz
-Rogerio Bontorini	Rogério Bontorin	Bontorini	Bontorini
+Nurkhan Zhumagaz	Nurkhan Zhumagazy	Zhumagaz	Zhumagazy
+Rogerio Bontorini	Rogério Bontorin	Bontorini	Bontorin
 Alisson Marreiras	Alisson Marreira		
 Eduardo Santiagos	Eduardo Santiago		
 Matheus Silveiras	Matheus Silveira		
 Eduardo Terencios	Eduardo Terencio		
-Enrique Expositos	Enrique Exposito	Expositos	Expositos
+Enrique Expositos	Enrique Exposito	Expositos	Exposito
 Choi Seung-wook	Choi Seung-woo	Bulldozer	Bulldozer
 Nico Echeverrye	Nico Echeverry		
 Ryan Eren Agbos	Ryan Eren Agbo		
@@ -1085,7 +1085,7 @@ Arcangelo Oliveiras	Arcangelo Oliveira
 Edglebson Monteiros	Edglebson Monteiro		
 Zuriko Jojia	Zuriko Jojua	The Georgian Warrior	The Georgian Warrior
 Justin Gonzalvo	Justin Gonzales	J-Train	J-Train
-Alexey Kunchenkov	Alexey Kunchenko	Kunchenkov	Kunchenkov
+Alexey Kunchenkov	Alexey Kunchenko	Kunchenkov	Kunchenko
 Trever Devesterne	Trever Devestern		
 Geisym Derouiches	Geisym Derouiche		
 Ignacio Bahamonde	Ignacio Bahamondes	Nacho	Nacho
@@ -1098,7 +1098,7 @@ Ignacio Campon	Ignacio Campillo	Campon	La Anaconda
 Gantumur Erkhemture	Gantumur Erkhemtur		
 Grigor Matevosov	Grigor Matevosyan	Matevosov	Matevosyan
 Robert Maciejak	Robert Maciejowski	Maciejak	Maciejowski
-Felix Klinkhamer	Felix Klinkhammer	Klinkhamer	Klinkhamer
+Felix Klinkhamer	Felix Klinkhammer	Klinkhamer	Klinkhammer
 Thiago Luis Silvas	Thiago Luis Silva		
 Carlos Cavalcantes	Carlos Cavalcante		
 Shinebaatar Bat-Erden	Shinebaatar Bat-Erdene	Crazy Killer	Crazy Killer
@@ -1114,7 +1114,7 @@ Bryce Mitcham	Bryce Mitchell	Thug Nasty	Thug Nasty
 Vugar Karambek	Vugar Karamov	Vugar	Vugar
 Piotr Krawiec	Piotr Krawczyk	El Dragón	El Dragón
 Murat Hasanbek	Murat Hasanov	Hasanbek	Hasanov
-Denis Malykov	Denis Malykhin	Malykov	Malykov
+Denis Malykov	Denis Malykhin	Malykov	Malykhin
 Armen Ospanbek	Armen Ospanov	Ospanbek	Ospanov
 Nashkho Galanov	Nashkho Galaev	Galanov	Galaev
 Oleg Borisenko	Oleg Borisov	Martillo	Martillo
@@ -1125,7 +1125,7 @@ Antonio Edson Silvas	Antonio Edson Silva
 Mahmoud Abdel Razeke	Mahmoud Abdel Razek		
 Alain Van De Merck	Alain Van De Merckt	Top Boy	Top Boy
 Mehdi Ben Lakhdhare	Mehdi Ben Lakhdhar		
-Igor Michalczyk	Igor Michaliszyn	Michalczyk	Michalczyk
+Igor Michalczyk	Igor Michaliszyn	Michalczyk	Michaliszyn
 Olli Santalainen	Olli Santalahti	The Amazing	The Amazing
 Gleb Volkin	Gleb Volkov	Gleb	Gleb
 Pere Miralles	Pere Mira	Bullet	Bullet
@@ -1149,7 +1149,7 @@ Yuriy Fedorenko	Yuriy Fedorov	Fedorenko	Fedorov
 Filip Stawowiak	Filip Stawowy	Czołg	Czołg
 Kamil Oniszko	Kamil Oniszczuk	Oniszko	Oniszczuk
 Eduardo Gonzalez-Ayalas	Eduardo Gonzalez-Ayala		
-Ruslan Dudarbek	Ruslan Dudarov	Dudarbek	Dudarbek
+Ruslan Dudarbek	Ruslan Dudarov	Dudarbek	Dudarov
 Imamshafi Alimov	Imamshafi Aliev	Alimov	Aliev
 Vladislav Yankovich	Vladislav Yankovskiy	Yankovich	Yankovskiy
 Wagner Pradez	Wagner Prado	 Wagner Prado	 Wagner Prado
@@ -1174,8 +1174,8 @@ Leonardo Cavalheiro da Silvas	Leonardo Cavalheiro da Silva
 Darragh Kellan	Darragh Kelly	Kellan	Kelly
 Rodrigo Trindade de Carvalhos	Rodrigo Trindade de Carvalho		
 Vadim Nemtsov	Vadim Nemkov	The Machine	The Machine
-Alex Polizzo	Alex Polizzi	Polizzo	Polizzo
-Yuki Motoyama	Yuki Motoya	Motoyama	Motoyama
+Alex Polizzo	Alex Polizzi	Polizzo	Polizzi
+Yuki Motoyama	Yuki Motoya	Motoyama	Motoya
 Mikhail Malyutov	Mikhail Malyutin	Malyutov	Malyutin
 Elias Dagar	Elias Dag	Dagar	Dag
 Oriol Soler	Oriol Sol	Bee	Bee
@@ -1194,9 +1194,9 @@ Ruslan Shcherbin	Ruslan Shcherbakov	Siberian Bear	Siberian Bear
 Raul Tutaravi	Raul Tutarauli	Tutaravi	Tutarauli
 Shoko Satoda	Shoko Sato	The Technique	Sato
 Mamoru Onoda	Mamoru Ono	Onoda	Ono
-Daichi Abeno	Daichi Abe	Abeno	Abeno
+Daichi Abeno	Daichi Abe	Abeno	Abe
 Suguru Niida	Suguru Nii	Niida	Nii
-Alexey Kimov	Alexey Kim	Kimov	Kimov
+Alexey Kimov	Alexey Kim	Kimov	Kim
 Rene Pessoto	Rene Pessoa	Soldado de Cristo	Soldado de Cristo
 Adam Palasek	Adam Palasz	Palasek	Palasz
 Samy Yahiaoui	Samy Yahia	Yahiaoui	Yahia
@@ -1220,7 +1220,7 @@ Gilberto Galvez	Gilberto Galvao	Giba	Giba
 Takahiro Ashino	Takahiro Ashida	Ashino	Ashida
 Takeshi Izumida	Takeshi Izumi	Izumida	Izumi
 Vitaly Nemchenko	Vitaly Nemchinov	Nemchenko	Nemchinov
-Marcin Krakowski	Marcin Krakowiak	Krakowski	Krakowski
+Marcin Krakowski	Marcin Krakowiak	Krakowski	Krakowiak
 Jan Malachov	Jan Malach	Král	Král
 Jordan Heiderly	Jordan Heiderman	Big Ticket	Big Ticket
 Makoto Takahara	Makoto Takahashi	Shinryu	Shinryu
@@ -1228,7 +1228,7 @@ Amiran Gogolava	Amiran Gogoladze	Sniper	Sniper
 Shamil Akhmedbek	Shamil Akhmedov	Akhmedbek	Akhmedov
 Ruslan Shamilbek	Ruslan Shamilov	Shamilbek	Shamilov
 Evgeny Myakinov	Evgeny Myakinkin	Myakinov	Myakinkin
-Rustam Khasanbek	Rustam Khasanov	Khasanbek	Khasanbek
+Rustam Khasanbek	Rustam Khasanov	Khasanbek	Khasanov
 Sergey Vasilenko	Sergey Vasiliev	Vasilenko	Vasiliev
 Lom-Ali Nalgirov	Lom-Ali Nalgiev	Nalgirov	Nalgiev
 Minowara 3000	Minowa 3000	Minowaraman	Minowaman
@@ -1237,8 +1237,8 @@ Yuta Sasakura	Yuta Sasaki	Ulkano Jr	Ulka Jr
 Radu Ioneanu	Radu Ionescu	El Toro	El Toro
 Oleg Teterov	Oleg Teterin	Teterov	Teterin
 Oleg Belyakov	Oleg Belykh	Belyakov	Belykh
-Gleb Kozlenko	Gleb Kozlov	Kozlenko	Kozlenko
-Azamat Amaguev	Azamat Amagov	Amaguev	Amaguev
+Gleb Kozlenko	Gleb Kozlov	Kozlenko	Kozlov
+Azamat Amaguev	Azamat Amagov	Amaguev	Amagov
 Chersi Dudalov	Chersi Dudaev	Dudalov	Dudaev
 Josiel Silveira	Josiel Silva	Sobrinho	Sobrinho
 Mateusz Strzelec	Mateusz Strzelczyk	Pająk	Pająk
@@ -1247,7 +1247,7 @@ Ion Surducan	Ion Surdu	Drácula	Dracula
 Shinnosuke Obata	Shinnosuke Oba	Obata	Oba
 Alexander Doskalenko	Alexander Doskalchuk	Doskalenko	Doskalchuk
 David Dvorak	David Dvořák	Dvori	Dvori
-Mikhail Odintsev	Mikhail Odintsov	Odintsev	Odintsev
+Mikhail Odintsev	Mikhail Odintsov	Odintsev	Odintsov
 Ernesto Rodrigal	Ernesto Rodriguez	Ernesto	Ernesto
 Brendan Loughlin	Brendan Loughnane	Brendan	Brendan
 Alikhan Khasanbek	Alikhan Khasanov	Alikhan	Alikhan
@@ -1259,7 +1259,7 @@ Asael Adjouni	Asael Adjoudj	The Sultan	The Sultan
 Kasum Kasumin	Kasum Kasumov	Kasumin	Kasumov
 David Zawadski	David Zawada	Sagatt	Sagat
 Vagab Vagabek	Vagab Vagabov	Vagabek	Vagab
-Maxim Butorov	Maxim Butorin	Butorov	Butorov
+Maxim Butorov	Maxim Butorin	Butorov	Butorin
 Anton Zaharin	Anton Zaharov	Zaharin	Zaharov
 Denis Malygov	Denis Malygin	Malygov	Malygin
 Vadim Kopylin	Vadim Kopylov	Kopylin	Kopylov
@@ -1273,7 +1273,7 @@ Fan Rongwei	Fan Rong	Gorila Guerrero	King Kong Warrior
 Daniel Omielanek	Daniel Omielanczuk	Omielanek	Omielanczuk
 Nikita Chistyakin	Nikita Chistyakov	Piranha	Piranha
 Kacper Koziorek	Kacper Koziorzębski	Kozior	Kozior
-Patryk Kaczmarek	Patryk Kaczmarczyk	Kaczmarek	Kaczmarek
+Patryk Kaczmarek	Patryk Kaczmarczyk	Kaczmarek	Kaczmarczyk
 Werlleson Martim	Werlleson Martins	Martim	Martins
 Chris Mixon	Chris Mixan	The Kid	The Kid
 Vladimir Lengálek	Vladimir Lengál	Vlado	Vlado
@@ -1299,7 +1299,7 @@ Murad Abdulov	Murad Abdulaev	Hunter	Hunter
 Łukasz Sudolek	Łukasz Sudolski	Pcheła	Pcheła
 Timofey Nastyukhov	Timofey Nastyukhin	The Sniper	Nastyukhin
 Waseem Hasanzai	Waseem Hasanzada	The Dragon	The Dragon
-Mansur Malachov	Mansur Malachiev	Malachov	Malachov
+Mansur Malachov	Mansur Malachiev	Malachov	Malachiev
 Johnny Eblin	Johnny Eblen	Pressure	Pressure
 Joaquin Buckner	Joaquin Buckley	New Mansu	New Mansa
 Chihiro Suzukawa	Chihiro Suzuki	Chihiro	Chihiro
@@ -1326,7 +1326,7 @@ Deiveson Figueira	Deiveson Figueiredo	Deus da Batalha	Deus da Guerra
 Caco Yoshinaga	Caco Yoshino	Big Caco	Big Caco
 Ilya Bochkarev	Ilya Bochkov	Bochkarev	Bochkov
 Oleg Kosinenko	Oleg Kosinov	Kosinenko	Kosinov
-Ilya Kiselenko	Ilya Kiselev	Kiselenko	Kiselenko
+Ilya Kiselenko	Ilya Kiselev	Kiselenko	Kiselev
 Oleg Makarenko	Oleg Makarov	Makarenko	Makarov
 Igor Gerasin	Igor Gerasimov	Gerasin	Gerasimov
 Ivan Kiselenko	Ivan Kiselev	Kiselenko Jr	Kiselenko Jr
@@ -1351,7 +1351,7 @@ Pavel Semyonin	Pavel Semyonov	Semyonin	Semyonov
 Denis Sokolenko	Denis Sokolov	Sokolenko	Sokolov
 Roman Bogatenko	Roman Bogatov	Bogatenko	Bogatov
 Anton Lebedenko	Anton Lebedev	Lebedenko	Lebedev
-Pavel Sidorenko	Pavel Sidorov	Sidorenko	Sidorenko
+Pavel Sidorenko	Pavel Sidorov	Sidorenko	Sidorov
 Mehdi Baydulov	Mehdi Baydulaev	Baydulov	Baydulaev
 Wazee Hasanzai	Wazee Hasanzada	Hasanzai	Hasanzada
 Kamil Szkarady	Kamil Szkaradek	Szkarady	Szkaradek
@@ -1359,8 +1359,8 @@ Bo Nickels	Bo Nickal	The Assassin	The Allen Assassin
 AJ McKeever	AJ McKee	The Merc	The Mercenary
 Shinya Aokira	Shinya Aoki	Maestro del Tatami	Tobikan Judan
 Renato Gomez	Renato Gomes	Pezinho	Pezinho
-Niko Samsonidze	Niko Samsonidse	Samsonidze	Samsonidze
-David Khachatrov	David Khachatryan	Khachatrov	Khachatrov
+Niko Samsonidze	Niko Samsonidse	Samsonidze	Samsonidse
+David Khachatrov	David Khachatryan	Khachatrov	Khachatryan
 Mitsiunori Teshiro	Mitsiunori Teshima	Teshiro	Teshima
 Aleksander Kowalik	Aleksander Kowalski	The Tank	The Tank
 Edward Kellan	Edward Kelly	The Ferocious	The Ferocious
@@ -1371,7 +1371,7 @@ Rustam Gadzhilov	Rustam Gadzhiev	Gadzhilov	Gadzhiev
 Kurban Gadzhibek	Kurban Gadzhiev	Python	Python
 Akhmed Khamzalov	Akhmed Khamzaev	Khamzalov	Khamzaev
 Muslim Tulshanov	Muslim Tulshaev	Tulshanov	Tulshaev
-Murad Ramzanov	Murad Ramazanov	Ramzanov	Ramzanov
+Murad Ramzanov	Murad Ramazanov	Ramzanov	Ramazanov
 Daniel Rodrigo	Daniel Rodriguez	D-Rig	D-Rod
 Yukiya Ichikura	Yukiya Ichikawa	Ichikura	Ichikawa
 Stepan Gorshkin	Stepan Gorshkov	Gorshkin	Gorshkov
@@ -1414,21 +1414,21 @@ Dimitris Loukakis	Dimitris Loukatos	Dimitris	Dimitris
 Hiromasa Ougikuma	Hiromasa Ougikubo	Ougikuma	Ougikubo
 Vladimir Morozenko	Vladimir Morozov	Morozenko Jr	Morozenko Jr
 David Barkhudarov	David Barkhudaryan	Barkhudarov	Barkhudaryan
-Shamil Erdogar	Shamil Erdogan	Erdogar	Erdogar
+Shamil Erdogar	Shamil Erdogan	Erdogar	Erdogan
 Jeremy Pacatiu	Jeremy Pacatiw	The Juggernaut	The Juggernaut
 Alex Pereda	Alex Pereira	Poatã	Poatan
 Amir Albazan	Amir Albazi	The Emir	The Prince
 Paul Hughson	Paul Hughes	Hughson	Hughes
 Will Fleurie	Will Fleury	Fleurie	Fleury
 Alan Tasolov	Alan Tasoev	Tasolov	Tasoev
-Ivan Shkalov	Ivan Shkaev	Shkalov	Shkalov
+Ivan Shkalov	Ivan Shkaev	Shkalov	Shkaev
 Ivan Zaryanov	Ivan Zarya	Zaryanov	Zarya
 Alexey Polpudov	Alexey Polpudnikov	Polpudov	Polpudnikov
 Michał Dominik	Michał Domin	Dominik	Domin
 Nassourdine Imanov	Nassourdine Imavov	The Marksman	The Sniper
 Lewis McGrellan	Lewis McGrillen	The Mac	The Mac
 Tahir Abdullbek	Tahir Abdullaev	Abdullbek	Abdullaev
-Timur Shishkarev	Timur Shishkov	Shishkarev	Shishkarev
+Timur Shishkarev	Timur Shishkov	Shishkarev	Shishkov
 Artem Goncharenko	Artem Gonchar	Molot	Molot
 Samuel Barkin	Samuel Bark	Samy	Samy
 Neiman Gracia	Neiman Gracie	El Príncipe del Jiu-Jitsu	Neiman
@@ -1464,7 +1464,7 @@ Taylor Lapilo	Taylor Lapilus	Double Impact	Double Impact
 Ciarán Clarkin	Ciarán Clarke	Clarkin	Clarke
 Marius Dobrescu	Marius Dobre	El Martillo	El Martillo
 Rustam Chsilov	Rustam Chsiev	Chsilov	Chsiev
-Sergey Klyulov	Sergey Klyuev	Klyulov	Klyulov
+Sergey Klyulov	Sergey Klyuev	Klyulov	Klyuev
 Batraz Agnalov	Batraz Agnaev	Agnalov	Agnaev
 Andrés Jimena	Andrés Jiménez	The Cobra	The Cobra
 Mateusz Kozlowiec	Mateusz Kozlowski	Kozlowiec	Kozlowski
@@ -1548,7 +1548,7 @@ Xavi Riusec	Xavi Rius	Monk	Monk
 Paul Hughan	Paul Hugh	El Irlandés	El Irlandés
 Enkh-Orgil Baatarkhan	Enkh-Orgil Baatarkhuu	Baatarkhan	Enkh
 Leandro Issae	Leandro Issa	Brodinho	Brodinho
-Eko Roni Saputro	Eko Roni Saputra	Saputro	Saputro
+Eko Roni Saputro	Eko Roni Saputra	Saputro	Saputra
 Adam Bogatyrov	Adam Bogatyrev	Bogatyrov	Bogatyrev
 Ivan Vitanovic	Ivan Vitasovic	Vitanovic	Vitasovic
 Magomed Ankayev	Magomed Ankalaev	Ankayev	Ankalaev
@@ -1560,7 +1560,7 @@ Radek Rousalek	Radek Rousal	Rousalek	Rousal
 Vlasto Čepko	Vlasto Čepo	El Chapas	El Chapo
 Denis Smoldarov	Denis Smoldarev	Smoldarov	Smoldarev
 Adlan Ibrahimov	Adlan Ibragimov	Ibrahim	Ibragimov
-Pavel Gordenev	Pavel Gordeev	Gordenev	Gordenev
+Pavel Gordenev	Pavel Gordeev	Gordenev	Gordeev
 Geoff Nealon	Geoff Neal	Handz of Steel	Handz of Steel
 Steve Ercek	Steve Erceg	Astro Kid	Astro Boy
 Mikio Uedano	Mikio Ueda	Kyokushin	Kyokushin
@@ -1575,7 +1575,7 @@ Miljan Zdravkov	Miljan Zdravković	Zdravkov	Zdravković
 Andrei Moldoveanu	Andrei Moldovan	Phoenix	Phoenix
 Sait-Magomed Gvazalov	Sait-Magomed Gvazaev	Gvazalov	Gvazaev
 Banma Duojin	Banma Duoji	The Prince	The Prince
-Stanislav Vlasyukov	Stanislav Vlasov	Vlasyukov	Vlasyukov
+Stanislav Vlasyukov	Stanislav Vlasov	Vlasyukov	Vlasov
 Farrukh Mamazhan	Farrukh Mamazhanov	Mamazhan	Mamazhanov
 Alikhan Suleimov	Alikhan Suleimanov	Suleimov	Suleimanov
 Dominik Humberger	Dominik Humburger	Humberger	Humburger
@@ -1646,13 +1646,13 @@ Dustin Jacobi	Dustin Jacoby	The Hanyak	The Hanyak
 Calvin Kattan	Calvin Kattar	The Boston Finisher	The Boston Finisher
 Blagoy Ivanko	Blagoy Ivanov	Baga	Baga
 Yusuke Yachida	Yusuke Yachi	Yachida	Yachi
-Yutaka Saitoda	Yutaka Saito	Saitoda	Saitoda
+Yutaka Saitoda	Yutaka Saito	Saitoda	Saito
 Patrik Kinclar	Patrik Kincl	Kinclar	Kincl
 Marcus Steeler	Marcus Steel	Ironclad	Ironclad
 Matías Rojales	Matías Rojas	El Lobo	El Lobo
 Carlos Lozana	Carlos Lozano	Iron Fist	Iron Fist
 Marcos Vidales	Marcos Vidal	The Falcon	The Falcon
-Viktor Pestak	Viktor Pesta	Pestak	Pestak
+Viktor Pestak	Viktor Pesta	Pestak	Pesta
 Cezary Kęsiak	Cezary Kęsik	The Polish Tank	The Polish Tank
 Sho Patrick Usamino	Sho Patrick Usami	Savage	Savage
 Khasan Magomedsharif	Khasan Magomedsharipov	Khasan	Khasan
@@ -1758,12 +1758,12 @@ Alexander Poppecker	Alexander Poppeck	Ironside	Ironside
 Kevin Vallejo	Kevin Vallejos	El Chino	El Chino
 Bojan Veličkov	Bojan Veličković	Steel	Steel
 Artur Aliskarov	Artur Aliskerov	Aliskarov	Aliskerov
-Vadim Shcheglev	Vadim Shcheglov	Shcheglev	Shcheglev
+Vadim Shcheglev	Vadim Shcheglov	Shcheglev	Shcheglov
 Bokang Masunyana	Bokang Masunyane	Little Giant	Little Giant
 Andrej Kalašnikov	Andrej Kalašnik	AK-48	AK-47
 Kai Kamana III	Kai Kamaka III	The Fighting Hawaiian	The Fighting Hawaiian
 Khurshidbek Bozarov	Khurshidbek Bozarboev	Bozarov	Bozarboev
-Gadzhimurad Antigov	Gadzhimurad Antigulov	Antigov	Antigov
+Gadzhimurad Antigov	Gadzhimurad Antigulov	Antigov	Antigulov
 Akhmedshapi Makhmud	Akhmedshapi Makhmudov	Makhmud	Makhmudov
 Ibragim Ibrahimov	Ibragim Ibragimov	Ibragim	Ibragim
 Kepa Sosoa	Kepa Soso	Guanche	Guanche
@@ -1790,7 +1790,7 @@ Randy Browne	Randy Brown	Rude Boy	Rude Boy
 Ricky Simone	Ricky Simon	Simone	Simon
 Harry Grecho	Harry Grech	Kimurra	Kimura
 Bilal Maliki	Bilal Malik	El Jaguar	El Jaguar
-Keanu Subban	Keanu Subba	Subban	Subban
+Keanu Subban	Keanu Subba	Subban	Subba
 Steve Mowrey	Steve Mowry	Tall Steve	Tall Steve
 Naoki Inouye	Naoki Inoue	Inouye	Inoue
 Hatef Moeili	Hatef Moeil	The Boss	The Boss
@@ -1819,7 +1819,7 @@ Arjun Sharman	Arjun Sharma	Fury	Fury
 Simon Biyonga	Simon Biyong	Hemle	Hemle
 Bryan Battler	Bryan Battle	The Butcher	The Butcher
 Lazar Dayrone	Lazar Dayron	Lazar	Lazar
-Pavol Langert	Pavol Langer	Langert	Langert
+Pavol Langert	Pavol Langer	Langert	Langer
 Jonas Mågårdt	Jonas Mågård	Shark	Shark
 Li Kai Wenn	Li Kai Wen	The Underdog	The Underdog
 Al Matavaio	Al Matavao	Sweet Al	Sweet Al
@@ -1846,7 +1846,7 @@ Zdenek Polivkar	Zdenek Polivka	Polivkar	Polivka
 Maksim Tsyupkov	Maksim Tsyupko	Tsyupkin	Tsyupko
 Kim Jae Woon	Kim Jae Woong	The Fighting God	The Fighting God
 Stefano Paternoi	Stefano Paternò	Italian Dream	Italian Dream
-Dmitriy Nosenkov	Dmitriy Nosenko	Nosenkov	Nosenkov
+Dmitriy Nosenkov	Dmitriy Nosenko	Nosenkov	Nosenko
 Giga Chikvadze	Giga Chikadze	Ninja	Ninja
 Igor Kuksenkov	Igor Kuksenko	Kuksenkov	Kuksenko
 Tsuyoshi Sudarino	Tsuyoshi Sudario	Taka	Taka
@@ -1867,7 +1867,7 @@ Patricio Ferraz	Patricio Freire	Bulldog	Bulldog
 Baisangur Sultanov	Baisangur Susurkaev	Baisangur	Baisangur
 Michael Jameson	Michael Johnson	The Menace	The Menace
 Hacran Diniz	Hacran Dias	Hacran	Hacran
-Kyle Dauber	Kyle Daukaus	Dauber	Dauber
+Kyle Dauber	Kyle Daukaus	Dauber	Daukaus
 Jhonata Denis	Jhonata Diniz	Malhadão	Malhadão
 Brendson Rabelo	Brendson Ribeiro	Pezão	Pezão
 Chris Padrón	Chris Padilla	Taco	Taco
@@ -1910,7 +1910,7 @@ Phil Rowen	Phil Rowe	The Engineer	The Engineer
 Diego Lobos	Diego Lopes	Diego	Diego
 Takaya Mizugami	Takeya Mizugaki	The Gull	The Gull
 Tsuyoshi Kohsakai	Tsuyoshi Kosaka	TKO	TKO
-Zhang Lifeng	Zhang Lipeng	Lifeng	Lifeng
+Zhang Lifeng	Zhang Lipeng	Lifeng	Lipeng
 Tyrell Fontaine	Tyrell Fortune	Fontaine	Fortune
 Kyle Neilson	Kyle Nelson	The Monster	The Monster
 Valter Wagner	Valter Walker	The Clean Knight	The Clean Knight
@@ -1955,7 +1955,7 @@ Kendly St. Loubet	Kendly St. Louis	St. Loubet	St. Loubet
 Abdul-Kareem Al-Salhi	Abdul-Kareem Al-Selwady	The Pride	The Pride
 Gino van Steijn	Gino van Steenis	Ghost Assassin	Ghost Assassin
 Felipe Froias	Felipe Froes	Saiyajin	Saiyajin
-Makharbek Karginbek	Makharbek Karginov	Karginbek	Karginbek
+Makharbek Karginbek	Makharbek Karginov	Karginbek	Karginov
 Amirkhan Adalov	Amirkhan Adaev	Predator	Predator
 Mehdi Dakiev	Mehdi Dakaev	Mehdi	Mehdi
 Reinaldo Eksen	Reinaldo Ekson		
@@ -1964,11 +1964,11 @@ Artur Minaev	Artur Minev	Headhunter	Headhunter
 Danny Sabatelli	Danny Sabatello	Italian Gangster	Italian Gangster
 Oumar Kanté	Oumar Kane	Reug	Reug Reug
 Lom-Ali Eskiyev	Lom-Ali Eskijew	Leon	Leon
-Lone'er Kavanaugh	Lone'er Kavanagh	Kavanaugh	Kavanaugh
+Lone'er Kavanaugh	Lone'er Kavanagh	Kavanaugh	Kavanagh
 Elias Silverino	Elias Silvério	Xuxu	Xuxu
 Przemysław Mysiarek	Przemysław Mysiala	Misiek	Misiek
 Jakub Wiklarz	Jakub Wikłacz	The Masa	The Masa
-Kenta Takizaki	Kenta Takizawa	Takizaki	Takizaki
+Kenta Takizaki	Kenta Takizawa	Takizaki	Takizawa
 Kai Kara-Fraser	Kai Kara-France	Don't Blink	Don't Blink
 Gregory Babena	Gregory Babene	Blade	Blade
 Magomed Magomedkarim	Magomed Magomedkerimov	Maga	Maga
@@ -1976,7 +1976,7 @@ Marcin Wojcinski	Marcin Wójcik	The Giant	The Giant
 Ion Cutelan	Ion Cuțelaba	El Buey	El Buey
 Johnny Muñoz	Johnny Muñoz Jr.	The Monster	The Monster
 Mateusz Rebicki	Mateusz Rębecki	Mateus	Mateus
-Andrei Koshkov	Andrei Koshkin	Koshkov	Koshkov
+Andrei Koshkov	Andrei Koshkin	Koshkov	Koshkin
 Joel Alvarado	Joel Álvarez	El Fenomeno	El Fenomeno
 Mariusz Ksiazek	Mariusz Książkiewicz	The Iron Pol	The Iron Pol
 Filip Pejak	Filip Pejić	Nitro	Nitro
@@ -1984,7 +1984,7 @@ Miloš Janković	Miloš Janičić	Cobra	Cobra
 Marcirley Alvim	Marcirley Alves	Durin	Durin
 Francis Marsden	Francis Marshall	The Cocky Kid	The Cocky Kid
 Gregory Robles	Gregory Rodrigues	Robotop	Robotop
-Mario Pinheiro	Mário Pinto	Pinheiro	Pinheiro
+Mario Pinheiro	Mário Pinto	Pinheiro	Pinto
 Alexander Herrera	Alexander Hernandez	The Great	The Great
 Amru Magalaev	Amru Magomedov	Amru	Amru
 Melquizael Cordeiro	Melquizael Costa	Melko	Melk
@@ -2008,21 +2008,145 @@ Bilal Muhammed	Belal Muhammad	Remember My Name	Remember The Name
 Chepe Marisco	Chepe Mariscal	Chepe	Chepe
 Evan Eldridge	Evan Elder	The Phenom	The Phenom
 Li Jingwei	Li Jingliang	The Leech	The Leech
-Nikau Stirling	Navajo Stirling	Nikau	Nikau
+Nikau Stirling	Navajo Stirling	Nikau	Navajo
 Nikolas Mottola	Nikolas Motta	Iron	Iron
 Aliaskhab Khizrov	Aliaskhab Khizriev	Grom	Grom
 Cass Bellamy	Cass Bell	The Technician	The Technician
-Edgars Skrivelis	Edgars Skrīvers	Skrivelis	Skrivelis
+Edgars Skrivelis	Edgars Skrīvers	Skrivelis	Skrīvers
 Gaetano Pirrelli	Gaetano Pirrello	El Tigre	El Tigre
 Hamza Koohej	Hamza Kooheji	The Lion	The Lion
 Omari Akhmadov	Omari Akhmedov	Cannibal	Cannibal
-Cris Lencioli	Cris Lencioni	Lencioli	Lencioli
-Topnoi Kiwrami	Topnoi Kiwram	Kiwrami	Kiwrami
+Cris Lencioli	Cris Lencioni	Lencioli	Lencioni
+Topnoi Kiwrami	Topnoi Kiwram	Kiwrami	Kiwram
 Jimmy Flickr	Jimmy Flick	Floridaman	Floridaman
 AJ Dobsen	AJ Dobson	Superviviente	Superviviente
 Borys Mańkiewicz	Borys Mańkowski	El Matador	El Matador
-Erko Junak	Erko Jun	Junak	Junak
+Erko Junak	Erko Jun	Junak	Jun
 Karol Bedorek	Karol Bedorf	Technik	Technik
 Matheus Scheffer	Matheus Scheffel	Buffa	Buffa
 Adam Soltaev	Adam Soldaev	The Chechen	The Chechen
 Acoidan Duquez	Acoidan Duque	El Pei	El Pei
+Aboubakar Touré	Aboubakar Tounkara		
+Adonay Molinos	Adonay Molina	Molinos	Molina
+Adria Peret Carne	Adria Perez Carne		
+Alberto Dominguero	Alberto Dominguez		
+Alex Claret	Alex Clares		
+Alexander Nilayev	Alexander Nilov		
+Alexandre Khalil	Alexandre Khan		
+Altin Zeneli	Altin Zenuni		
+Andrei Goncharenko	Andrey Goncharov		
+Antonio Amayas	Antonio Amaya	Amayas	Amaya
+Antonio Mochales	Antonio Mochon		
+Avel Santoro	Avel Santos	Santoro	Santos
+Axel Furtados	Axel Furtado		
+Biel Forteza	Biel Forte		
+Blas Ageas	Blas Agea		
+Corneliu Rotarel	Corneliu Lascar Rotaru		
+Daniel Kondrat	Daniel Konrad		
+Daniel Salinas	Daniel Salas		
+Dara O'Sullavan	Dara O'Sullivan		
+Deivid Santaner	Deivid Santana		
+Deliya Biyang	Deliya Bi		
+Diego Visanzaya	Diego Visanzay		
+Dimitri Barkadze	Dimitri Barkaia		
+Dimitri Jiohev	Dimitri Jioev		
+Dylan Blancas	Dylan Blanco		
+Edmund Kwen	Edmund Kwan		
+Erasmo Silvano	Erasmo Silva		
+Erick Maciel	Erick Maia		
+Everton Cruzado	Everton Cruz		
+Fedor Djukic	Fedor Duric		
+Felipe Freitas	Felipe Froes		
+Fernando de la Jaras	Fernando de la Jara		
+Ferran Domenech	Ferran Dominguez		
+Freddy Villegas	Freddy Anthony Villena		
+Furkat Kamolov	Furkat Komilov		
+Geiker Ferreras	Geiker Ferrer	Ferreras	Ferrer
+Gia Podoshvili	Gia Podiashvili		
+Giorgi Labashvili	Giorgi Labadze		
+Gökhan Aksoy	Gokhan Aksu		
+Hiro Sazaki	Hiro Sasaki		
+Ignacio Capellán	Ignacio Capella		
+Isaac de Jesurun	Isaac de Jesus		
+Islam Isaliev	Islam Isaev		
+Izan Plaus	Izan Plou		
+Jason Ashford	Jason Asher		
+Jose Cleiton de Melos Jr.	Jose Cleiton de Melo Jr.		
+Joseph Darko	Joseph Donkor		
+Kenny Mokoena	Kenny Mokhonoana		
+Kohl Laran	Kohl Laren		
+Konstantinos Ntalas	Konstantinos Ntelis		
+Kristians Bogdanovs	Kristians Boguzs		
+Lester Batreson Jr.	Lester Batres Jr.		
+Loibes Neto	Loibe Neto		
+Luis Leones	Luis Leon		
+Magomed Sulimov	Magomed Sulumov		
+Marouan Knizia	Marouan Knizi		
+Marouane Nassari	Marouane Nassiri		
+Masashi Osanai	Masashi Osawa		
+Mateusz Makowiecki	Mateusz Makarowski		
+Matěj Kuzmík	Matej Kuznik		
+Maykel Becerril	Maykel Becerra		
+Michel Martos	Michel Martinez		
+Miquel Lopera	Miquel Lopez		
+Misha Gorgoshvili	Misha Goriashvili		
+Mor Dieng	Mor Dieye		
+Nahuel Rodriganez	Nahuel Rodriguez		
+Nicolas Sampaio	Nicolas Savio		
+Noe Pazos	Noe Paz		
+Ognjen Dimac	Ognjen Dimic		
+Owen Jasen	Owen Jason		
+Patrick Lehanne	Patrick Lehane	Lehanne	Lehane
+Rafa Garza	Rafa Garcia		
+Raul Santos Saldano	Raul Santos Saldana		
+Rodrigo Ramires	Rodrigo Ramos		
+Samuel Tabia	Samuel Tabi		
+Sebastian Santander Guedes	Sebastian Santana Guedes		
+Sergio Santaellas	Sergio Santaella	Santaellas	Santaella
+Shutaro Debanno	Shutaro Debana		
+Slimen Hasnaoui	Slimen Hassaini		
+Stanley Dorvilus	Stanley Dorsainvil		
+Torpal Merzhoev	Torpal Merjoev		
+Valentin Nifantis	Valentin Nifanti		
+Vladimir Tokarev	Vladimir Tokov		
+Welisson Paixão	Welisson Paiva	Paixão	Paiva
+Wojciech Kawecki	Wojciech Kawa		
+Xabier Mikelarrea	Xabier Mikelarena		
+Yanis Marouani	Yanis Marouane		
+Yeremy Palacin	Yeremy Palacios		
+Zakaria Touatia	Zakaria Touati		
+Zakariae Tahiri	Zakariae Tahraoui		
+Alessandro Ortolino	Alessandro Ortolani		
+Alikhan Suleimanov	Alikhan Suleymanov	Suleimanov	Suleymanov
+Arturo Movsesov	Arturo Movsesyan		
+Bernardo Passal	Bernardo dos Passos		
+Carlo Bumina-eng	Carlo Bumina-ang	Bumina-eng	Bumina-ang
+Cristian Falconi	Cristian Falcon		
+Daniel Requejo	Daniel Requeijo		
+Danila Prikazov	Danila Prikaza		
+Diego Mejíaz	Diego Mejias		
+Ethan Tamarite	Ethan Tamarit Corma		
+Fernando Martinar	Fernando Martin Calvo		
+Glenderson Ribeirol	Glenderson Ribeiro de Oliveira		
+Gonzalo Gonzalvo	Gonzalo Gonzalez Andres		
+Henrique Barbosinha	Henrique Barbosa Castro		
+Ignacio Campillo	Ignacio Campos		
+Iker Dávilos	Iker Davila		
+Joan Fuenteseca	Joan Fuentes		
+Jordi Nachez	Jordi Nacher		
+Juan Carlos Izquierdas	Juan Izquierdo		
+Juan Carlos Postiguera	Juan Carlos Postigo		
+Keisuke Sasaku	Keisuke Sasu	Sasaku	Sasu
+Kevin Valderrey	Kevin Valderas	Valderrey	Valderas
+Liam Arjonilla	Liam Arjona Hammerslay		
+Marc Cerveras	Marc Cervera		
+Mauro Corralejo	Mauro Corrales		
+Nico Medinas	Nicolas Medina		
+Rachid Archaouni	Rachid Archaoui		
+Razhabali Shaydullaev	Rajabali Shaidullaev		
+Richard Proaña	Richard Proano	Proaña	Proano
+Roberto Ioneanu	Roberto Mario Ionescu		
+Scott Pedersson	Scott Pedersen		
+Taira Uehira	Taira Uehara	Uehira	Uehara
+Theo Bashfield	Theodore Bashford	Bashfield	Bashford
+Zakaria Amhaji	Zakaria Amhaj		

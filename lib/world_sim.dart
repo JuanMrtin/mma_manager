@@ -45,8 +45,7 @@ const Map<String, List<String>> kEtiquetasPorLiga = {
   'DWC': ['DWCS'],
   'UFA': ['UFA'],
   'AFL': ['AFL'],
-  'HDH': ['HDH'],
-  // De momento solo tienen ligeros: los demás pesos se llenan al repasarlos.
+  // De momento solo tienen ligeros y plumas: los demás pesos se llenan al repasarlos.
   'SLV': ['SLV'],
   'JSK': ['JSK'],
   'BKC': ['BKC'],
@@ -93,6 +92,20 @@ const Map<String, List<String>> _culturasPorRegion = {
   'Balcanes': ['sl', 'sl', 'pl'],
   'Golfo Pérsico': ['ar', 'ar', 'sl', 'br'],
 };
+
+/// Las regiones de Europa, para que un fichaje prefiera quedarse cerca: un
+/// español de WOW tira antes a Cage Warlords, Oktagen o KSV que al Golfo.
+const Set<String> _europa = {
+  'España', 'Reino Unido', 'Francia', 'Balcanes', 'Rep. Checa/Eslovaquia', 'Polonia',
+};
+
+bool _mismoContinente(String? a, String? b) => a != null && b != null && _europa.contains(a) && _europa.contains(b);
+
+/// Las canteras de la UFA: de donde ficha de verdad la UFC. El jugador: "de WOW
+/// también pasan a la UFC, se está igualando con Cage Warriors". Sin esto el
+/// campeón de WOW (75) perdía siempre frente a la gente de 80 de la PFC o la
+/// ONE, y en ocho años no subía nadie.
+const Set<String> kCanterasUfa = {'WOW', 'CWL', 'LGA'};
 
 const List<String> _apodos = [
   'The Prospect', 'El Prodigio', 'Sin Miedo', 'The Kid', 'Hielo', 'La Promesa',
@@ -409,7 +422,7 @@ BalanceAnual simularAno({
   };
 
   final ligas = availableLeagues
-      .where((l) => l.acronym != 'IMAF' && l.acronym != 'HDH')
+      .where((l) => l.acronym != 'IMAF')
       .toList();
   final escalera = ligas.where((l) => l.acronym != 'DWC').toList()
     ..sort((a, b) => a.prestige.compareTo(b.prestige));
@@ -578,18 +591,31 @@ BalanceAnual simularAno({
       // perdía tres puntos en veinte años.
       final double hoy = actual[clave] ?? media[liga.acronym] ?? 70;
       final double nivel = max(hoy, nivelesBase?[clave] ?? hoy);
-      // Como mucho cinco fichajes por división y año: los huecos se cubren
-      // poco a poco, no vaciando de golpe las ligas de abajo.
+      // Como mucho cinco fichajes por división y año (siete en la UFA): los
+      // huecos se cubren poco a poco, no vaciando de golpe las ligas de abajo.
+      // Una división grande pierde más gente al año, y con cinco no la reponía:
+      // el ligero de la PFC (89) se quedaba siete por debajo. El tope crece con
+      // ella, uno por cada doce.
       final bool esUfa = liga.acronym == 'UFA';
-      final int huecos = (objetivos[clave]! - (cuenta[clave] ?? 0)).clamp(0, esUfa ? 7 : 5);
+      final int tope = max(esUfa ? 7 : 5, objetivos[clave]! ~/ 12);
+      final int huecos = (objetivos[clave]! - (cuenta[clave] ?? 0)).clamp(0, tope);
 
       // Se ficha de los cuatro escalones de debajo; las grandes, de cualquier
       // liga con nombre. Nadie salta de la liga de debut a la élite.
+      //
+      // Una liga regional solo ficha en su región: la AFL es la cantera de WOW,
+      // y un español de la AFL no acababa en la liga africana. Y una
+      // internacional ficha al campeón y al top 5 de cualquier regional, aunque
+      // esté lejos en la escalera: sin eso WOW era un callejón sin salida, nadie
+      // que llegaba allí subía nunca. El listón de nivel es el mismo.
+      final bool regional = liga.prestige < kPrestigioLigaDeEntrada;
       final List<Fighter> candidatos = [];
       for (int j = i - 1; j >= 0; j--) {
-        final bool cerca = j >= i - 4;
+        if (regional && escalera[j].region != liga.region) continue;
+        final bool cerca = j >= i - 4 || regional;
         final bool deNombre = liga.prestige >= 75 && escalera[j].prestige >= 28;
-        if (!cerca && !deNombre) continue;
+        final bool saltoRegional = !regional && escalera[j].prestige < kPrestigioLigaDeEntrada;
+        if (!cerca && !deNombre && !saltoRegional) continue;
         // Entre ligas de nivel parecido (Oktagen, Cage Warlords, M-2...) no se
         // asciende: solo se mueve quien destaca. Si no, se fichaban unas a
         // otras a la gente de media tabla y nadie duraba en su liga.
@@ -597,18 +623,30 @@ BalanceAnual simularAno({
         for (final tag in kEtiquetasPorLiga[escalera[j].acronym] ?? [escalera[j].acronym]) {
           for (final f in porDivision['$tag|$peso'] ?? const <Fighter>[]) {
             if (yaMovidos.contains(f) || f.age > 33) continue;
+            if (!cerca && !deNombre && f.rank > 5) continue;
             if (parecida && nivelDe(f) < nivel + 1) continue;
             if ((salidas[origenDe(f)] ?? 0) >= ((porDivision['${f.leagueTag}|$peso']?.length ?? 0) < 60 ? 1 : 2)) continue;
             candidatos.add(f);
           }
         }
       }
+      // La UFA mira sus canteras: el campeón y el top 3 cuentan más, y más aún
+      // si son jóvenes o casi no han perdido. Y se les valora por lo que pueden
+      // llegar a ser: tres puntos más al pasar el listón. Sin eso, la UFA llenaba
+      // sus huecos con la gente de 80 de la PFC antes de mirar al campeón de WOW
+      // (75), y en ocho años no subía nadie de WOW.
+      double cantera(Fighter f) {
+        if (!esUfa || f.rank > 3 || !kCanterasUfa.contains(ligaDeEtiqueta(f.leagueTag))) return 0;
+        return 7 + (f.age <= 27 || f.losses <= 1 ? 2 : 0);
+      }
+
       double atractivo(Fighter f) =>
           nivelDe(f) +
           (f.rank == 0 ? 3 : (f.rank >= 1 && f.rank <= 5 ? 1.5 : 0)) +
           (f.losses == 0 && f.wins >= 5 ? 2 : 0) +
           (f.age <= 25 ? 1 : 0) +
-          (regionDe(f) == liga.region ? 2 : 0);
+          (regionDe(f) == liga.region ? 2 : (_mismoContinente(regionDe(f), liga.region) ? 1 : 0)) +
+          cantera(f);
       candidatos.sort((a, b) => atractivo(b).compareTo(atractivo(a)));
 
       // Primero quien llega al nivel; si faltan, quien se queda a poco. Si
@@ -623,7 +661,7 @@ BalanceAnual simularAno({
       for (final umbral in umbrales) {
         for (final f in candidatos) {
           if (fichados.length >= huecos) break;
-          if (fichados.contains(f) || nivelDe(f) < nivel - umbral) continue;
+          if (fichados.contains(f) || nivelDe(f) + (cantera(f) > 0 ? 3 : 0) < nivel - umbral) continue;
           fichados.add(f);
         }
       }

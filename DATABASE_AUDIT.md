@@ -4091,4 +4091,283 @@ la bolsa" (`economia_test`) contaba el momento de la licencia federativa (−60)
 tras la pelea, una de cada ocho veces; y "el corte de agua cuesta cardio y barbilla"
 (`weight_cut_test`) leía el pesaje cuando el rival se había negado a pelear.
 
-**430 tests en verde.** `flutter analyze`: 0 errores y 0 avisos.
+`flutter analyze`: 0 errores y 0 avisos.
+
+
+## Peso por peso: ligero, tercera pasada (noviembre de 2026)
+
+El jugador: "vuelve a revisar todo el peso ligero para corregir fallos, añadir más
+peleadores reales y poner todos en su última promotora, los que sean amateurs en la vida
+real ponlos en el juego con 0-0 en profesional, además incluye muchos españoles". Y
+sobre dónde meterlos: "todos los de AFL a AFL, HDH elimínalo [...] otros españoles que
+roten de promotora o su promotora no salga los mandas a AFL, además AFL debe ser una gran
+cantera en el juego para que los peleadores pasen a WOW, igual que otras promotoras pasa
+lo mismo. Quiero el máximo de españoles reales".
+
+La base pasa de 2.983 a 3.322 peleadores, y de 999 a 1.332 ligeros. Los españoles
+reales del ligero pasan de 9 identificables (otros estaban con el nombre cambiado) a 221:
+205 en la AFL (190 amateurs), 10 en WOW, 3 en Cage Warlords, Topuria en la UFA, uno en la
+PFC y otro en LGA.
+
+### Fuentes
+
+Las herramientas están en el repositorio, en `tool/ligero/`, para no volver a perderlas:
+
+- **Fight Matrix** (`fm_lista.py`, `fm_fichas.py`). La clasificación del 1-11-2026 enseña ya
+  todos los puestos, no solo los impares: 1.478 ligeros, con la bandera de cada uno. Su
+  ficha da nacimiento, récord, debut, gimnasio y fecha y promotora de la última pelea.
+- **Sherdog** (`sherdog.py`). Carteles de cada promotora desde 2023, con el peso de cada
+  pelea, y la ficha de cada peleador: nacionalidad, nacimiento, peso, gimnasio, y el
+  historial profesional y el amateur por separado. La tabla "PRO EXHIBITION" no cuenta
+  como profesional: Jordi Nacher pasaba por profesional de WOW con una exhibición.
+- **El circuito español**: la AFL, WOW y The Battle Championship, y las 37 promotoras con
+  eventos en España desde 2024 que salen en los historiales de los españoles (Hombres de
+  Honor, Madness, WTE, Barcelona Fight League, LBS, Emporio, Fight 2 One...): unas 2.700
+  peleas.
+- `cruzar.py` lo junta con la base y escribe un plan; `aplicar.py` lo aplica, con las
+  decisiones a mano de `manual.tsv`; `nombres_partidas.py` pone al día el mapa de nombres
+  de las partidas guardadas.
+
+### Dos cosas que no eran como se creía
+
+- **La AFL es real**: la Ansgar Fighting League es la promotora nacional española, con
+  eventos profesionales y una serie amateur por toda España.
+- **Hombres de Honor también lo es** (27 eventos hasta 2025). El jugador pidió quitarla
+  del juego: ya no está, y sus peleadores van a la AFL. Una partida guardada en Hombres de
+  Honor carga en la AFL.
+
+### Reglas
+
+- Cada uno en su **última promotora**, si está en el juego.
+- **Los de WOW, a WOW**: un español que pelea ahora en una promotora pequeña pero ha pisado
+  WOW desde 2025 sigue en WOW (Zebenzui Ruiz peleó allí por el título en mayo).
+- **Un español que rota entre promotoras que no están, a la AFL**, aunque tenga una pelea
+  suelta en una grande (Kevin Perdomo: The Battle Championship, una en la ONE, otra vez
+  The Battle).
+- **Los amateurs, a 0-0 y todos en la AFL**, la cantera, si han peleado desde 2025. Antes
+  llevaban su récord amateur como si fuera profesional. Su nivel sale de su récord
+  amateur: entre 52 y 60, por debajo de los profesionales de la AFL.
+- Un extranjero cuya promotora no está entra en la última liga del juego que pisó; si no
+  pisó ninguna, se queda fuera.
+
+### Lo que cambia
+
+| | Peleadores |
+|---|---:|
+| Altas de Fight Matrix, en su última promotora (4 españoles) | 119 |
+| Altas del circuito español, profesionales (13 españoles) | 30 |
+| Altas del circuito español, amateurs a 0-0 (179 españoles) | 191 |
+| Récord, edad o KO/sumisiones al día (de 564 cotejados; el resto ya lo estaba) | 89 |
+| Nombre cambiado que pasa al real | 89 |
+| Cambian de liga | 9 |
+| Vuelven al ligero desde otro peso (Asakura, Barboza, Rutkowski, Tarchila, Magalhaes, Froes) | 6 |
+| Salen del ligero a su peso real | 12 |
+| Duplicado borrado (Felipe Freitas era Felipe Froes) | 1 |
+
+- **La AFL pasa de 30 a 246 ligeros**, 212 de ellos amateurs. Media 55,2.
+- **El cinturón profesional del ligero de la AFL está vacante.** Los títulos de Samuel
+  Tabi (febrero de 2026) y Valentin Nifanti son amateur, y David Mora, el último campeón
+  profesional (AFL 33, 2023), pelea ya en el wélter. Hace de campeón el mejor profesional,
+  como en KSV.
+- **WOW**: Umakhan Ibragimov campeón (le ganó a Hooi en junio de 2026); defiende contra
+  Fiore el 12-12-2026.
+- **Nombres cambiados que quedaban en la AFL y WOW**: Samuel Tabia era Samuel Tabi, Avel
+  Santoro era Avel Santos, Isaac de Jesurun era Isaac de Jesus, Mor Dieng era Mor Dieye,
+  Corneliu Rotarel era Corneliu Lascar Rotaru... Varios estaban además en el peso que no
+  era: Adria Perez Carne, Patrick Lehane o Timur Kurbankadiev pelean en el wélter, y Maykel
+  Becerra o Noe Paz en el pluma. En otras ligas: Rafa Garcia, Daniel Konrad, Gokhan Aksu...
+  Se renombra solo si el récord y la liga cuadran: Renato Moicano se parecía a "Renato
+  Canuto", y son dos personas.
+- **Homónimos**: un récord que baja es de otra persona, y no se toca. Rasul Magomedov
+  (semipesado, 14-0) y el ligero de la ACA (17-5) son dos.
+- **Contender Series**: de los cuatro de la UFA cuya última pelea fue allí, se quedan
+  los que ganaron (Abdullaev, Guaylupo, Sanches); George Staines perdió y pasa a la
+  Contender.
+- **Juri Ohara** sigue de campeón de DEPTH aunque su última pelea fuera en Road FC.
+- **Top 15 de la UFA** del 3-11-2026: Nolan sube al 13 y Hooker baja al 14.
+- **Partidas guardadas**: `lib/nombres_reales.dart` lleva los nombres de antes a los
+  reales, encadenados ("Freddy Villenas" → "Freddy Villegas" → "Freddy Anthony Villena").
+  También están en `tool/nombres/aplicadas.tsv`, para deshacerlos antes de publicar. Un
+  nombre que ya es un nombre cambiado de antes no entra: Jordi Ribas, amateur de la AFL, se
+  queda fuera porque el antiguo Jordi Ribas es Jordi Riba.
+
+### La AFL, cantera de WOW (`lib/world_sim.dart`)
+
+Cada año las ligas fichan a los mejores de las de debajo. Antes WOW fichaba de la AFL, pero
+también la liga africana y la latinoamericana se llevaban a los españoles, y de WOW no
+subía nadie: las internacionales estaban demasiado lejos en la escalera. Ahora:
+
+- Una **liga regional** (prestigio menor de 48) **solo ficha en su región**.
+- Una **internacional ficha al campeón y al top 5 de cualquier regional**, aunque esté
+  lejos. El listón de nivel es el mismo.
+- A igualdad, el fichaje **prefiere su continente**: un español de WOW tira a Cage
+  Warlords, Oktagen o KSV antes que al Golfo.
+- Una división grande ficha **más al año**: uno por cada doce de su plantilla, con un
+  mínimo de cinco. El ligero de la PFC (89) se quedaba hasta siete por debajo de su
+  objetivo según la semilla, también con la escalera de antes; ahora, entre dos y cinco.
+  Con uno por cada diez se vaciaban las de abajo. `test/plantillas_test.dart` admite ya un
+  10% de bajada (nunca menos de tres): tres eran el 3% de la PFC, y con seis semillas lo
+  peor en diez años es un 9%, que se repone.
+
+Medido en ocho años, dos semillas:
+
+| | De la AFL van a… | De WOW van a… |
+|---|---|---|
+| Antes | WOW 37, liga africana 23, Combate 20, Selva 10, Shoto 10 | Shoto 27, Combate 23, Road FC 9 |
+| Ahora | WOW 64-82, y de ahí Oktagen 11-14 y Cage Warlords | Cage Warlords 20-28, Oktagen 7-12, AMK, M-2, KSV, ACL, Rizen |
+
+### Límites, para no engañarse
+
+- **Solo el ligero.** Los demás pesos de la AFL y WOW siguen como estaban.
+- **729 de Fight Matrix fuera**: extranjeros cuya última promotora no está en el juego.
+  Para saber si pisaron una liga del juego hace falta su historial entero de Sherdog, y no
+  se ha leído.
+- **357 ligeros de la base sin ninguna fuente esta vez**: salieron de las plantillas y los
+  carteles de las pasadas anteriores (Jue Sheng, LGA, Blackout, Hexa...). Se quedan. En la
+  UFA hay algunos que llevan tiempo sin pelear en el ligero (Moicano, Kevin Lee, Azaitar):
+  Fight Matrix ya no los clasifica.
+- **Los atributos de las altas** salen de la vara de medir de la segunda pasada (puntos de
+  Fight Matrix, o el récord si no los hay), no de ninguna fuente.
+- **Edad**: a quien Sherdog no da fecha de nacimiento (casi todos los amateurs) se le pone
+  una edad repartida y fija para cada nombre: de 19 a 26 si es amateur, de 24 a 32 si no.
+  Con 23 para todos, en el emulador 180 de los 246 de la AFL tenían la misma edad.
+- **Partidas ya empezadas**: guardan su propio mundo. Las altas solo se ven en carreras
+  nuevas; los renombres, también en las guardadas.
+
+`test/peso_ligero_test.dart`: la AFL como cantera, los amateurs a 0-0, cada español en
+su sitio, el campeón de la AFL, los nombres reales y Hombres de Honor fuera.
+`test/world_sim_test.dart`: de la AFL a WOW y de WOW a las internacionales, y casi ningún
+español de la AFL en las regionales de otras regiones (como mucho tres en ocho años, tras
+subir y volver a bajar; antes eran unos 50).
+
+**437 tests en verde.** `flutter analyze`: 0 errores y 0 avisos.
+
+### Canteras de la UFA (`lib/world_sim.dart`, `kCanterasUfa`)
+
+El jugador, viendo la AFL subir a WOW: "últimamente de WOW también pasan a UFC, se está
+igualando con Cage Warriors". La UFA fichaba solo por nivel, y el campeón de WOW (75)
+perdía siempre frente a los de 80 de la PFC o la ONE. Ahora el campeón y el top 3 de
+**WOW, Cage Warlords y LGA** (las canteras reales de la UFC: Cage Warriors y la LFA)
+tienen preferencia al fichar la UFA, y se les mide con tres puntos de proyección, como a
+quien todavía crece. `test/world_sim_test.dart`: un campeón de WOW de 26 años y nivel 79
+sube directo a la UFA.
+
+## Peso por peso: pluma, primera pasada (noviembre de 2026)
+
+El jugador: "comienza con el peso pluma igual que todo lo que hemos hecho en el ligero,
+incluye el máximo de peleadores en general y de españoles, reales, además corrige cosas
+que no estén bien, mientras más metas mejor pero reales".
+
+Mismas herramientas (`tool/ligero/`, con `pluma` de segundo argumento) y mismas reglas
+que el ligero. La base pasa de 3.322 a 4.114 peleadores y **el pluma de 364 a 1.184**.
+Los españoles reales del pluma pasan de 5 identificables a **190**: 179 en la AFL (161
+amateurs), 9 en WOW y 2 en la PFL (Ignacio Campos y Kevin Cordero, en la PFL Africa).
+
+### Fuentes
+
+- **Fight Matrix**, división 6 (1-11-2026): 1.529 plumas, con su ficha.
+- **Sherdog**: las fichas de los 419 plumas del circuito español (304 españoles, 341
+  amateurs) y los carteles de títulos de cada promotora desde 2024 (`titulos.py`).
+- **Historial de Fight Matrix** (`fm_historial.py`, nuevo): de los 869 extranjeros cuya
+  última promotora no está en el juego, todas sus peleas. Fight Matrix tarda unos 20
+  segundos por ficha; se leen seis a la vez.
+- **ufc.com**: el top 15 oficial del 3-11-2026.
+
+### Reglas nuevas (sirven también para el siguiente peso)
+
+- **Quien pelea fuera del juego va a la última liga del juego que pisó desde 2023.** Así
+  entran 200 más: 33 a LGA, 27 a Cage Warlords, 21 a la ACA, 17 a los UAE Warriors... La
+  UFC y la Contender no cuentan: quien pelea fuera después de estar allí ya no sigue. Y un
+  "AFL" a secas no es la Ansgar: hay una Arequipa Fight League en Perú, una Azteca en
+  México y otras en Kirguistán y Egipto (Hassan Mandour va a los UAE Warriors, donde
+  también peleó).
+- **El Road to UFC no es la UFC**, aunque Fight Matrix lo llame así: solo el ganador del
+  torneo firma. Quien viene de allí va a la Contender (Bin Xie, Yuito Yanagawa, Gwan Woo
+  Lim...); quien ya estaba en una liga y cayó en el torneo vuelve a ella (Jin Aoi, DEEP).
+- **Quien gana en la Contender Series firma con la UFA**: Erick Visconde (campeón de la
+  LFA), Apollo Gomes, Tyshawn Williams, Tom Pagliarulo, Ian Escuza y Ramiro Jimenez.
+- **Un campeón de la base que ya no lo es se va con su promotora**: Losene Keita perdió el
+  de Oktagon y pelea en la UFC; Gleb Khabibullin, campeón de AMK en la base, pelea en la
+  ACA. El que sí lo es se queda aunque haya hecho una pelea suelta fuera (Arata Mizuno,
+  campeón de DEEP con una victoria en Rizin).
+- **Las ligas sin nadie con puntos en este peso** (M-2, Combate, AKO, Road FC, la
+  Contender, los profesionales de la AFL) se ponen a su nivel del ligero, ya medido: el
+  M-2 del pluma estaba en 75, por encima de la ACA.
+
+### Lo que cambia
+
+| | Peleadores |
+|---|---:|
+| Altas profesionales, en su última promotora (200 por su historial) | 690 |
+| Altas amateurs a 0-0, todas en la AFL | 176 |
+| Récord, edad o KO/sumisiones al día | 131 |
+| Sin Fight Matrix ni carteles, al día con su ficha de Sherdog (Yair Rodriguez, 20-5 y no 16-5) | 50 |
+| Nombre cambiado que pasa al real (12 por parecido, 18 a mano) | 30 |
+| Cambian de liga | 18 |
+| Pasan al pluma desde otro peso (Kexel y Augusto, campeones; Racic estaba en el pesado) | 36 |
+| Salen del pluma a su peso real (Sherdog: gallo, ligero o wélter) | 8 |
+| Borrados: inventados, retirados de RISING sin rastro y duplicados del ligero | 74 |
+
+- **Campeones**: Volkanovski (UFA), Khizriev (PFC), Alyshov (ONE), Shaidullaev (Rizin; en la
+  base, "Razhabali Shaydullaev"), Omarov (ACA), Kaczmarczyk (KSW), Machaev (Oktagon), Bagley
+  (Cage Warriors), Iida (Shooto), Mizuno (DEEP), Duisheev (Road FC), Ze Machado (WOW),
+  Kexel (FNC), Augusto (Jungle Fight), Bang (Black Combat), Kobakhidze (Hexagone), Jizheng
+  Wang (JCK) y Chipfumbu (UAE Warriors), según su última pelea profesional por el título.
+  Cinco de la base no lo eran (KSW, Oktagon, Shooto, Road FC, WOW). Sin campeón profesional
+  reciente, o porque se fue, hace de campeón el mejor: AFL (sus títulos de 2025-26 son
+  amateur), Fury (Carlos Calderon debutó en la UFC en noviembre), LGA (Visconde firmó) y
+  AMK.
+- **La UFA del pluma, en la escala del ligero**: 80,0 de media, como el ligero (79,9).
+  Antes, 85. El top 15 es el oficial (Patricio Freire es "Patricio Pitbull" en ufc.com).
+- **Inventados fuera**: en la liga africana había "peleadores" con nombre de futbolista
+  sudafricano (Katlego Mphela, Thulani Serero, Kagiso Dikgacoi...) y un "Jabulani Mokoena"
+  (el balón del Mundial de 2010); en AMK, apellidos fabricados con -bek; japoneses
+  inventados en la ACA; nombres retocados sin nadie real detrás ("Jeongjun Parkk", "Kim
+  Jong-mann", "Marcus De La Cruzado"). Y del circuito español, los que no aparecen en
+  ningún cartel desde 2023.
+- **Homónimos**: un récord que baja sigue siendo de otra persona, salvo comprobado a mano:
+  Nik Bagley (10-1, la base le daba 12-2) y Teruto Ishihara (14-15, no 17-10). En un
+  renombre por parecido no se aplica: el récord de un nombre cambiado puede ser inventado
+  (Taira Uehira, 10-3, es Taira Uehara, 8-4).
+
+### Arreglos en toda la base
+
+- **Apodos con el apellido inventado**: al volver a los nombres reales, a 207 peleadores
+  de todos los pesos se les quedó de apodo el apellido cambiado (Theodore Bashford,
+  "Bashfield"; Josh Hokit, "Hokum"). Ahora llevan su apellido real, como el resto de los
+  que no tienen apodo conocido. `tool/nombres/apodos.py` lo hace y lo apunta en
+  `aplicadas.tsv`, para que vuelva el de antes si se cambian los nombres al publicar.
+- **Rankings con huecos**: quien pasa de un peso a otro dejaba su puesto libre en el de
+  antes, y un ranking de menos de quince el juego lo completa con inventados. Lo cazó
+  `test/rivalries_test.dart`: Oriol Arenas, Jose Sanchez e Iwanderson da Silva Caldas
+  pelean en el pluma, el ligero de la AFL se quedó con doce y al jugador le tocaban
+  rivales inventados, que no cuentan como revancha. `aplicar.py` cierra ahora los huecos
+  de todos los pesos y completa con los mejores profesionales sin puesto (297 puestos).
+- **Partidas guardadas**: los renombres del pluma van a `lib/nombres_reales.dart` (34), y
+  salen del mapa los nombres que llevaban a un inventado que ya no está (12).
+
+### Límites, para no engañarse
+
+- **668 de Fight Matrix siguen fuera**: extranjeros que desde 2023 no han pisado ninguna
+  liga del juego.
+- **Unos 160 plumas de la base sin ninguna fuente** se quedan. `rastro.py` los busca uno
+  a uno en Sherdog: a 50 los pone al día (con el mismo cuidado con los homónimos, y sin
+  aceptar saltos de más de seis victorias o cuatro derrotas), pero la búsqueda no sirve
+  para separar inventados de reales que llevan tiempo sin pelear: tampoco encuentra a
+  Gracjan Szadzik, Dean Truelove o AJ McKee. Solo se han borrado los inventados sin duda;
+  quedan dudosos en KSW, AMK, Combate o la liga africana, y retirados reales (Lance
+  Palmer, Chris Wade, Kevin Belingon) que siguen en su liga.
+- **Kevin Cordero, Ignacio Campos y otros españoles de la PFL** pelean en la PFL Africa o
+  la PFL Europe, que en el juego son la PFC.
+- **Ilias Bulaid**, ganador en la Contender en octubre, sigue en la Contender: Sherdog no
+  respondió al leer su ficha.
+
+`test/peso_pluma_test.dart`: campeones, top 15 de la UFA, rankings, la escala del ligero,
+nombres reales, los que cambian de promotora, el Road to UFC, los rescatados por su
+historial, los inventados, los apodos y el circuito español.
+
+**455 tests.** Pasan todos menos, en cada batería completa, uno de los que dependen del
+azar sin semilla (la fatiga del campamento en `peso_test`, el dinero de la AFL en
+`economia_test`, las ofertas de una leyenda libre en `ofertas_libre_test`): cada vez uno
+distinto, y sueltos pasan siempre (once de once el de peso, tres de tres los otros).
+`flutter analyze`: 0 errores y 0 avisos.

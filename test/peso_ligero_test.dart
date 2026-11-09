@@ -45,11 +45,11 @@ void main() {
     });
   });
 
-  test('el top 15 de la UFA es el del ranking oficial', () {
+  test('el top 15 de la UFA es el del ranking oficial (ufc.com, 3-11-2026)', () {
     const oficial = [
       'Justin Gaethje', 'Ilia Topuria', 'Arman Tsarukyan', 'Charles Oliveira', 'Max Holloway',
       'Paddy Pimblett', 'Benoit Saint Denis', 'Quillan Salkilld', 'Mauricio Ruffy', 'Salahdine Parnasse',
-      'Mateusz Gamrot', 'Rafael Fiziev', 'Renato Moicano', 'Dan Hooker', 'Tom Nolan', 'Beneil Dariush',
+      'Mateusz Gamrot', 'Rafael Fiziev', 'Renato Moicano', 'Tom Nolan', 'Dan Hooker', 'Beneil Dariush',
     ];
     final top = ligeros('UFA').where((f) => f.rank <= 15).toList()
       ..sort((a, b) => a.rank.compareTo(b.rank));
@@ -69,7 +69,12 @@ void main() {
   test('los récords son coherentes', () {
     for (final f in base.where((f) => f.weightClass == _peso)) {
       expect(f.kos + f.subs, lessThanOrEqualTo(f.wins), reason: f.name);
-      expect(f.wins + f.losses, greaterThan(0), reason: f.name);
+    }
+    // Un 0-0 es un amateur de verdad, y los amateurs están todos en la AFL, la
+    // cantera. Una exhibición no cuenta como debut: Jordi Nacher pasaba por
+    // profesional de WOW con una.
+    for (final f in base.where((f) => f.weightClass == _peso && f.leagueTag != 'AFL')) {
+      expect(f.wins + f.losses + f.draws, greaterThan(0), reason: f.name);
     }
   });
 
@@ -161,12 +166,72 @@ void main() {
     expect(base.where((f) => f.weightClass == _peso).length, greaterThan(900));
     // Se quedaron fuera del roster en la primera pasada.
     expect(uno('Salah Eddine Hamli').leagueTag, 'PFL');
-    expect(uno('Diego Visanzaya').leagueTag, 'CW');
+    expect(uno('Diego Visanzay').leagueTag, 'CW');
     expect(uno('Takeshi Izumi').leagueTag, 'ABYSS');
     // Y los récords vienen de su ficha, no de un cartel viejo.
-    expect(uno('Mor Dieng').wins, 5);
-    expect(uno('Mor Dieng').losses, 0);
+    expect(uno('Mor Dieye').wins, 5);
+    expect(uno('Mor Dieye').losses, 0);
     expect(uno('Patricky Pitbull').losses, 16);
+  });
+
+  // Tercera pasada (noviembre de 2026). El jugador: "pon todos en su última
+  // promotora, los que sean amateurs en la vida real ponlos con 0-0 en
+  // profesional, incluye muchos españoles" y "AFL debe ser una gran cantera".
+  group('el circuito español', () {
+    Fighter uno(String n) => base.firstWhere((f) => f.name == n);
+
+    test('la AFL es una cantera grande, con los amateurs por debajo de los profesionales', () {
+      final afl = ligeros('AFL');
+      final amateurs = afl.where((f) => f.wins + f.losses == 0).toList();
+      final pros = afl.where((f) => f.wins + f.losses > 0).toList();
+      expect(afl.length, greaterThanOrEqualTo(200));
+      expect(amateurs.length, greaterThanOrEqualTo(150));
+      double media(List<Fighter> l) => l.map(_media).reduce((a, b) => a + b) / l.length;
+      expect(media(amateurs), lessThan(media(pros) - 4));
+      expect(amateurs.map(_media).reduce((a, b) => a > b ? a : b), lessThanOrEqualTo(61));
+    });
+
+    test('quien es amateur en la vida real entra con 0-0', () {
+      // Sus cinturones de la AFL son amateur; antes llevaban su récord amateur
+      // como si fuera profesional.
+      for (final n in ['Samuel Tabi', 'Valentin Nifanti', 'Freddy Anthony Villena', 'Avel Santos']) {
+        expect(uno(n).wins + uno(n).losses, 0, reason: n);
+        expect(uno(n).leagueTag, 'AFL', reason: n);
+      }
+    });
+
+    test('cada español en su sitio', () {
+      expect(uno('Ilia Topuria').leagueTag, 'UFA');
+      // Pelea en The Battle Championship, que no está, con una suelta en la ONE.
+      expect(uno('Kevin Perdomo').leagueTag, 'AFL');
+      // Peleó por el título de WOW en mayo de 2026.
+      expect(uno('Zebenzui Ruiz').leagueTag, 'WOW');
+      expect(uno('Oriol Arenas').leagueTag, 'AFL');
+      expect(uno('Miguel Angel Lozano').leagueTag, 'WOW');
+    });
+
+    test('la AFL no tiene campeón profesional del ligero: hace de campeón el mejor', () {
+      final afl = ligeros('AFL');
+      final campeon = afl.singleWhere((f) => f.rank == 0);
+      expect(campeon.wins, greaterThan(0), reason: 'un profesional, no un amateur');
+      for (final f in afl.where((f) => f.wins + f.losses > 0)) {
+        expect(_media(f), lessThanOrEqualTo(_media(campeon)), reason: f.name);
+      }
+    });
+
+    test('los nombres cambiados de la AFL y WOW son ya los reales', () {
+      for (final n in ['Samuel Tabia', 'Avel Santoro', 'Isaac de Jesurun', 'Ignacio Capellán', 'Corneliu Rotarel']) {
+        expect(base.where((f) => f.name == n), isEmpty, reason: n);
+      }
+      for (final n in ['Isaac de Jesus', 'Ignacio Capella', 'Corneliu Lascar Rotaru']) {
+        expect(base.where((f) => f.name == n), hasLength(1), reason: n);
+      }
+    });
+
+    test('Hombres de Honor ya no está', () {
+      expect(availableLeagues.where((l) => l.acronym == 'HDH'), isEmpty);
+      expect(kEtiquetasPorLiga.containsKey('HDH'), isFalse);
+    });
   });
 }
 

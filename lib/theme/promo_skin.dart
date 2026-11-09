@@ -43,7 +43,6 @@ class PromoSkin {
   /// que importa es que cada escalón de la carrera se distinga del anterior.
   static const Map<String, List<Color>> _colores = {
     'IMAF': [Color(0xFF2B6CFF), Color(0xFFFFFFFF)],
-    'HDH': [Color(0xFFB08D57), Color(0xFF20242B)],
     'AFL': [Color(0xFFFF6A1F), Color(0xFFFFFFFF)],
     'WOW': [Color(0xFFD62246), Color(0xFFF6C744)],
     'AKL': [Color(0xFF2BA84A), Color(0xFFF6C744)],

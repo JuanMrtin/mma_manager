@@ -53,6 +53,63 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  // El jugador: "AFL debe ser una gran cantera en el juego para que los
+  // peleadores pasen a WOW, igual que otras promotoras". Antes WOW fichaba de
+  // la AFL, pero también la liga africana y la latinoamericana se llevaban a
+  // los españoles, y de WOW no subía nadie: las internacionales estaban
+  // demasiado lejos en la escalera.
+  test('la AFL es la cantera de WOW, y de WOW se sube', () {
+    final mundo = generateDatabase();
+    final objetivos = objetivosDeDivision(mundo);
+    final base = nivelesDeDivision(mundo);
+    final rng = Random(3);
+    rellenarPlantillasDelMundo(mundo, objetivos, rng, nivelesBase: base);
+    final deAfl = {for (final f in mundo) if (f.leagueTag == 'AFL') f.name};
+    final deWow = {for (final f in mundo) if (f.leagueTag == 'WOW') f.name};
+    for (int a = 0; a < 8; a++) {
+      simularAno(mundo: mundo, objetivos: objetivos, intocables: {}, yaRegistradosFuera: {},
+          rng: rng, nivelesBase: base, ano: 2027 + a);
+    }
+    League liga(Fighter f) => availableLeagues.firstWhere((l) => l.acronym == ligaDeEtiqueta(f.leagueTag));
+    final aWow = mundo.where((f) => deAfl.contains(f.name) && f.leagueTag == 'WOW').length;
+    final arriba = mundo.where((f) => deWow.contains(f.name) && liga(f).prestige >= kPrestigioLigaDeEntrada).length;
+    final aOtraRegion = mundo
+        .where((f) => deAfl.contains(f.name) && const {'AKO', 'GC', 'SLV', 'JSK'}.contains(f.leagueTag))
+        .length;
+    expect(aWow, greaterThan(5), reason: 'de la AFL a WOW');
+    expect(arriba, greaterThan(0), reason: 'de WOW a las internacionales');
+    // Ninguna regional de otra región ficha en la AFL. Alguno puede acabar allí
+    // tras subir y volver a bajar escalón a escalón: entre 0 y 2 en ocho años,
+    // con seis semillas. Antes eran unos 50.
+    expect(aOtraRegion, lessThanOrEqualTo(3), reason: 'un español de la AFL no acaba en la liga africana');
+  });
+
+  // El jugador: "últimamente de WOW también pasan a la UFC, se está igualando
+  // con Cage Warriors". La UFA llenaba sus huecos con la gente de 80 de la PFC
+  // antes de mirar al campeón de WOW, y de WOW no subía nadie.
+  test('el campeón de WOW puede irse directo a la UFA', () {
+    final mundo = generateDatabase();
+    final objetivos = objetivosDeDivision(mundo);
+    final base = nivelesDeDivision(mundo);
+    // Tres huecos en la UFA.
+    final ufa = mundo.where((f) => f.leagueTag == 'UFA' && f.weightClass == _peso && f.rank > 15).take(3).toList();
+    mundo.removeWhere(ufa.contains);
+    final campeon = mundo.firstWhere((f) => f.leagueTag == 'WOW' && f.weightClass == _peso && f.rank == 0)
+      ..age = 26
+      ..losses = 1
+      ..striking = 79
+      ..grappling = 79
+      ..submissions = 79
+      ..takedownDefense = 79
+      ..power = 79
+      ..cardio = 79
+      ..chin = 79
+      ..fightIq = 79;
+    simularAno(mundo: mundo, objetivos: objetivos, intocables: {}, yaRegistradosFuera: {},
+        rng: Random(5), nivelesBase: base, ano: 2027);
+    expect(campeon.leagueTag, 'UFA', reason: 'nivel 79, 26 años y campeón de una cantera');
+  });
+
   group('el paso del tiempo', () {
     test('en 15 años la generación de 2026 ya no domina', () {
       final m = _en('UFA');

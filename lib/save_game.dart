@@ -625,7 +625,10 @@ class SaveGame {
     final Map? relojTitulos = d['titleClock'] as Map?;
     relojTitulos?.forEach((k, v) => m.relojTitulos[k as String] = v as int);
 
-    final acronym = d['leagueAcronym'] as String?;
+    // Hombres de Honor se quitó en noviembre de 2026: quien estaba allí sigue
+    // en la AFL, la otra liga española de entrada.
+    String? deAntes(String? acr) => acr == 'HDH' ? 'AFL' : acr;
+    final acronym = deAntes(d['leagueAcronym'] as String?);
     if (acronym != null) {
       try {
         m.currentLeague = availableLeagues.firstWhere((l) => l.acronym == acronym);
@@ -727,7 +730,7 @@ class SaveGame {
 
     final lo = d['leagueOffer'];
     if (lo is Map<String, dynamic>) {
-      final acr = lo['acronym'] as String?;
+      final acr = deAntes(lo['acronym'] as String?);
       // Si la liga ya no existiera en una versión futura, se descarta la
       // oferta en vez de reventar la carga entera.
       final liga = availableLeagues.where((l) => l.acronym == acr).firstOrNull;

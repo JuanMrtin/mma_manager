@@ -636,9 +636,9 @@ Manager({
 
       if (!hasRealRanks) {
         // Nadie tiene ranking real → construir ranking completo por stats.
-        // AFL/HDH/IMMAF son excepción: sin ranking (progresión por stats pura).
+        // AFL/IMMAF son excepción: sin ranking (progresión por stats pura).
         final String acr = league.acronym;
-        if (acr != 'AFL' && acr != 'HDH' && acr != 'WAM') {
+        if (acr != 'AFL' && acr != 'WAM') {
           // Si hay pocos fighters, rellenar con procedurales hasta top 16
           final int needed = 16 - roster.length;
           if (needed > 0 && roster.isNotEmpty) {
@@ -718,9 +718,9 @@ Manager({
           .toList();
     }
 
-    // ── AFL / HDH / IMMAF: solo con el tag exacto ────────────────────────────
+    // ── AFL / IMMAF: solo con el tag exacto ──────────────────────────────────
     if (league.acronym == "IMAF") return []; // IMMAF usa rivales procedurales
-    if (league.acronym == "AFL" || league.acronym == "HDH") {
+    if (league.acronym == "AFL") {
       final list = _globalFighters
           .where((f) =>
               f.weightClass == weightClass && f.leagueTag == league.acronym)
@@ -757,7 +757,7 @@ Manager({
   Fighter _makeLeagueFighter(String weightClass, League league, Random rng) {
     // Base stats calibradas al nuevo sistema (avg 6 stats):
     // UFA=87, PFL/ONE=82, ACA/KSW=73-76, CW=71, OKT/M1=65-67,
-    // SHO/DEEP=58-61, WOW/AKO/GC=48-52, AFL/HDH=43-44
+    // SHO/DEEP=58-61, WOW/AKO/GC=48-52, AFL=43-44
     int base;
     if (league.prestige >= 95) {
       base = 87; // UFA
@@ -774,7 +774,7 @@ Manager({
     } else if (league.prestige >= 10) {
       base = 49; // WOW/AKO/GC
     } else {
-      base = 39; // AFL/HDH — nivel más accesible para el debut profesional
+      base = 39; // AFL — nivel más accesible para el debut profesional
     }
     // Spread menor en ligas bajas para que el jugador con buenas stats gane claramente
     final int spread = (league.prestige < 15) ? 4 : 7;
@@ -2940,7 +2940,7 @@ Manager({
     // quedaba sin una sola oferta PARA SIEMPRE. Bastaba perder el debut en la
     // AFL (0-1) para que la carrera quedara muerta sin aviso.
     //
-    // Ahora las ligas de entrada (prestigio < 20: AFL, HDH, WOW, AKO) nunca se
+    // Ahora las ligas de entrada (prestigio < 20: AFL, WOW, AKO) nunca se
     // bloquean por récord: siempre hay una puerta para volver a empezar.
     const int kPrestigioLigaDeEntrada = 20;
     if (currentFighter.losses > currentFighter.wins
@@ -3184,16 +3184,15 @@ Manager({
     final bool isUFA     = currentLeague?.acronym == 'UFA';
     final bool isDWCS    = currentLeague?.acronym == 'DWC';
 
-    // AFL y HDH no reparten título ni tienen ranking oficial: su numeración
-    // existe solo para mostrarlas ordenadas en la pestaña de Ranking.
+    // La AFL es la liga de debut: su numeración existe sobre todo para
+    // mostrarla ordenada en la pestaña de Ranking.
     //
     // REGRESIÓN CORREGIDA: al numerarlas para quitar los duplicados, sus
     // peleadores dejaron de tener rank=99 y `allUnrank` pasó a ser false. Eso
     // mandaba la AFL a la rama de "liga con ranking real", que empareja por
     // puesto, y el debutante se encontraba de golpe con rivales del top de la
     // liga en su primera pelea. De ahí que se perdiera casi siempre al empezar.
-    final bool isEntryLeague =
-        currentLeague?.acronym == 'AFL' || currentLeague?.acronym == 'HDH';
+    final bool isEntryLeague = currentLeague?.acronym == 'AFL';
     // Ya clasificado, la AFL empareja por puesto como las demás: es lo que
     // te lleva hacia el cinturón.
     final bool allUnrank = (isEntryLeague && player.rank == 99) ||
@@ -3206,7 +3205,7 @@ Manager({
       return roster[rng.nextInt(roster.length)];
     }
 
-    // ── LIGA SIN RANKS (AFL/HDH/sin datos) ───────────────────────────────────
+    // ── LIGA SIN RANKS (AFL/sin datos) ───────────────────────────────────────
     if (allUnrank) {
       roster.sort((a, b) {
         final sA = a.striking + a.grappling + a.cardio + a.power + a.chin;
@@ -3701,7 +3700,7 @@ Manager({
       );
       currentOffer = null;
       assignedReferee = availableReferees[Random().nextInt(availableReferees.length)];
-      _addSocialNews("¡${currentFighter.name} firma pelea contra ${scheduledFight!.opponent.name} en ${currentLeague?.name ?? 'Hombres de Honor'}!");
+      _addSocialNews("¡${currentFighter.name} firma pelea contra ${scheduledFight!.opponent.name}${currentLeague == null ? '' : ' en ${currentLeague!.name}'}!");
     }
   }
 
@@ -3886,7 +3885,7 @@ Manager({
   List<Fighter> getLeagueRanking(League league) {
     if (league.acronym == 'DWC' || league.acronym == 'IMAF') return [];
 
-    // AFL y HDH no reparten título, pero su ranking se gana igual que en las
+    // En la AFL, la liga de debut, el ranking se gana igual que en las
     // demás: peleando. Antes se reordenaba por victorias y estadísticas cada
     // vez que se miraba, con el jugador dentro, así que ganar al #1 te dejaba
     // #2 si él llevaba más victorias en su carrera, y las peleas de fondo de
@@ -4140,10 +4139,10 @@ Manager({
   /// La promotora del jugador, incluso mientras firma la renovación.
   League? get ligaDelJugador => _ligaDelJugador;
 
-  /// Hombres de Honor, la Contender Series y el torneo amateur no reparten
-  /// cinturón. La AFL sí: la real corona campeones en cada peso.
+  /// La Contender Series y el torneo amateur no reparten cinturón. La AFL sí:
+  /// la real corona campeones en cada peso.
   static bool ligaTieneTitulo(League l) =>
-      !const {'HDH', 'DWC', 'IMAF'}.contains(l.acronym);
+      !const {'DWC', 'IMAF'}.contains(l.acronym);
 
   /// ¿Se juega un cinturón en esta pelea?
   bool esPeleaPorTitulo(Fighter rival) {
@@ -4184,9 +4183,7 @@ Manager({
 
     /// Devuelve el campeón actual de una liga+clase de peso
   LeagueChampion? getChampion(String acronym, String weightClass) {
-    if (acronym == 'DWC' ||
-        acronym == 'HDH' ||
-        acronym == 'IMAF') {
+    if (acronym == 'DWC' || acronym == 'IMAF') {
       return null;
     }
 
