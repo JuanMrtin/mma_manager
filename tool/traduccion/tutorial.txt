@@ -410,3 +410,51 @@ PT: Agora não
 ES: Lo deciden los jueces
 EN: The judges decide
 PT: Os juízes decidem
+
+ES: Eres muy favorito
+EN: You're the overwhelming favorite
+PT: Você é o grande favorito absoluto
+
+ES: Casi nadie cuenta contigo
+EN: Hardly anyone gives you a chance
+PT: Quase ninguém conta com você
+
+ES: muy favorito
+EN: overwhelming favorite
+PT: favorito absoluto
+
+ES: gran favorito
+EN: big favorite
+PT: grande favorito
+
+ES: no es favorito
+EN: not the favorite
+PT: não é favorito
+
+ES: el tapado
+EN: the underdog
+PT: o azarão
+
+ES: igualado
+EN: even
+PT: parelho
+
+ES: No se ve exacto: es un rango que se estrecha cada mes que trabajáis juntos. Elegir pupilo es un riesgo.
+EN: You can't see it exactly: it's a range that narrows every month you work together. Choosing a pupil is a risk.
+PT: Não se vê exato: é uma faixa que se estreita a cada mês que vocês trabalham juntos. Escolher pupilo é um risco.
+
+ES: Sorpresa: {0} gana a {1} siendo el tapado.
+EN: Upset: {0} beats {1} as the underdog.
+PT: Surpresa: {0} vence {1} sendo o azarão.
+
+ES: Batacazo: {0} pierde con {1} siendo gran favorito.
+EN: Shock: {0} loses to {1} as a big favorite.
+PT: Zebra: {0} perde para {1} sendo grande favorito.
+
+ES: Hilo: por qué {0} contra {1} es más igualada de lo que dicen los expertos. 1/7
+EN: Thread: why {0} vs {1} is closer than the experts say. 1/7
+PT: Fio: por que {0} contra {1} é mais equilibrada do que dizem os especialistas. 1/7
+
+ES: En el episodio de hoy, nuestro pronóstico para {0} contra {1}. Hay división en la mesa.
+EN: On today's episode, our prediction for {0} vs {1}. The panel is split.
+PT: No episódio de hoje, nosso palpite para {0} contra {1}. A mesa está dividida.

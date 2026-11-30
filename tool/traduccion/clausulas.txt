@@ -11,10 +11,6 @@ ES: suplementos
 EN: supplements
 PT: suplementos
 
-ES: apuestas
-EN: betting
-PT: apostas
-
 ES: tecnología
 EN: technology
 PT: tecnologia

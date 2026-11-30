@@ -75,7 +75,7 @@ import 'entrenador.dart';
 import 'nacional.dart';
 import 'reglas.dart';
 import 'plan_de_pelea.dart';
-import 'cuotas.dart';
+import 'favoritos.dart';
 import 'nacionalidad.dart';
 import 'sede.dart';
 import 'medios.dart';
@@ -86,8 +86,6 @@ import 'phone/apps_de_oficio.dart';
 import 'phone/app_mensajes.dart';
 import 'phone/app_prensa.dart';
 import 'phone/apps_utiles.dart';
-import 'phone/app_apuestas.dart';
-import 'apuestas.dart' show apuestasActivas;
 import 'phone/estilo_apps.dart';
 import 'world_sim.dart' show puedePelear;
 import 'widgets/rueda_prensa_screen.dart';
@@ -3408,7 +3406,7 @@ class _TutorialSheetState extends State<_TutorialSheet> {
         ('La confianza', 'Sube con las victorias y los objetivos cumplidos; baja con las derrotas y el sobreentrenamiento. Por debajo de 30, buscará otro entrenador.'),
         ('Su carácter', 'Rebelde, disciplinado, showman o trabajador. Cada uno te hace caso a su manera y te pide cosas distintas.'),
         ('Lo que pide', 'Grabar el campamento, pelear ya, entrenar a su manera, planificar el año. Decir que sí o que no mueve su confianza.'),
-        ('Su techo', 'No se ve exacto: es un rango que se estrecha cada mes que trabajáis juntos. Elegir pupilo es una apuesta.'),
+        ('Su techo', 'No se ve exacto: es un rango que se estrecha cada mes que trabajáis juntos. Elegir pupilo es un riesgo.'),
         ('Si se va', 'Puedes dejarle ir o puede irse a otro gimnasio. No desaparece: sigue su carrera en el mundo.'),
       ],
     },

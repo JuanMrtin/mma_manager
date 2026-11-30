@@ -1236,9 +1236,9 @@ ES: Te han regalado todas las peleas. Todo el mundo lo sabe.
 EN: Every fight's been gifted to you. Everyone knows it.
 PT: Te deram todas as lutas de presente. Todo mundo sabe.
 
-ES: Aposté en tu contra y gané. Sigue así, que me pagas las vacaciones.
-EN: I bet against you and won. Keep it up, you're paying for my holidays.
-PT: Apostei contra você e ganhei. Continua assim, que você paga minhas férias.
+ES: Siempre digo que vas a perder. Algún día acierto.
+EN: I always say you will lose. One day I will be right.
+PT: Sempre digo que você vai perder. Um dia eu acerto.
 
 ES: Retírate ya, que da pena verte.
 EN: Retire already, it's painful to watch you.
@@ -1809,16 +1809,16 @@ EN: Shock win for {0} over {1}
 PT: Zebra: {0} vence {1}
 
 ES: {0} rompe los pronósticos y tumba a {1}
-EN: {0} defies the odds and topples {1}
+EN: {0} defies the predictions and topples {1}
 PT: {0} quebra os prognósticos e derruba {1}
 
 ES: Nadie lo esperaba: {0} vence a {1}
 EN: Nobody saw it coming: {0} beats {1}
 PT: Ninguém esperava: {0} vence {1}
 
-ES: Las casas de apuestas se equivocaron: {0} gana a {1}
-EN: The bookmakers got it wrong: {0} beats {1}
-PT: As casas de apostas erraram: {0} vence {1}
+ES: Los expertos se equivocaron: {0} gana a {1}
+EN: The experts got it wrong: {0} beats {1}
+PT: Os especialistas erraram: {0} vence {1}
 
 ES: {0} ganó a {1} por {2} {3} en {4}.
 EN: {0} beat {1} by {2} {3} in {4}.
@@ -2344,9 +2344,9 @@ ES: Pocas diferencias en los números. Se decidirá en los detalles.
 EN: Few differences in the numbers. It'll come down to details.
 PT: Poucas diferenças nos números. Vai se decidir nos detalhes.
 
-ES: Las apuestas abrirán en los próximos días.
-EN: Betting will open in the coming days.
-PT: As apostas abrem nos próximos dias.
+ES: Las entradas saldrán a la venta en los próximos días.
+EN: Tickets will go on sale in the coming days.
+PT: Os ingressos começam a ser vendidos nos próximos dias.
 
 ES: Ya hay entradas a la venta y la promotora espera un buen ambiente.
 EN: Tickets are already on sale and the promotion expects a good atmosphere.
@@ -2592,9 +2592,9 @@ ES: El movimiento confirma el interés de las promotoras por reforzar sus cartel
 EN: The move confirms the promotions' interest in strengthening their cards.
 PT: O movimento confirma o interesse das promotoras em reforçar seus eventos.
 
-ES: Ahora llega lo difícil: demostrar en la jaula que la apuesta tenía sentido.
-EN: Now comes the hard part: proving in the cage that the bet made sense.
-PT: Agora vem o difícil: provar no cage que a aposta fazia sentido.
+ES: Ahora llega lo difícil: demostrar en la jaula que el fichaje tenía sentido.
+EN: Now comes the hard part: proving in the cage that the signing made sense.
+PT: Agora vem o difícil: provar na jaula que a contratação fazia sentido.
 
 ES: Los detalles del contrato no han trascendido más allá del número de peleas.
 EN: Contract details haven't emerged beyond the number of fights.
@@ -2644,9 +2644,9 @@ ES: Un movimiento que muestra la otra cara del deporte: la de los números.
 EN: A move that shows the other side of the sport: the numbers.
 PT: Um movimento que mostra o outro lado do esporte: o dos números.
 
-ES: El tiempo dirá si la apuesta sale bien.
-EN: Time will tell if the bet pays off.
-PT: O tempo dirá se a aposta dá certo.
+ES: El tiempo dirá si el fichaje sale bien.
+EN: Time will tell if the signing works out.
+PT: O tempo dirá se a contratação dá certo.
 
 ES: El formato no perdona: una derrota y a casa.
 EN: The format is unforgiving: one loss and you're out.
@@ -2668,9 +2668,9 @@ ES: Los nutricionistas ganan peso en los campamentos modernos por algo.
 EN: There's a reason nutritionists carry weight in modern camps.
 PT: Os nutricionistas ganham peso nos camps modernos por algum motivo.
 
-ES: Las cuotas lo daban por hecho. La jaula dijo otra cosa.
-EN: The odds had it as a done deal. The cage said otherwise.
-PT: As cotações davam como certo. O cage disse outra coisa.
+ES: Los pronósticos lo daban por hecho. La jaula dijo otra cosa.
+EN: The predictions had it as a done deal. The cage said otherwise.
+PT: Os palpites davam como certo. A jaula disse outra coisa.
 
 ES: Por eso se pelea: en este deporte no hay nada escrito.
 EN: That's why they fight: nothing is written in this sport.
@@ -3451,306 +3451,6 @@ PT: Quando você lutar, assinar ou algo acontecer no mundo, vai aparecer aqui.
 ES: Tu reputación en prensa
 EN: Your press reputation
 PT: Sua reputação na imprensa
-
-ES: OctoBet
-EN: OctoBet
-PT: OctoBet
-
-ES: Ganador del combate
-EN: Fight winner
-PT: Vencedor da luta
-
-ES: Método de victoria
-EN: Method of victory
-PT: Método de vitória
-
-ES: ¿Llega a los jueces?
-EN: Goes to decision?
-PT: Vai para a decisão?
-
-ES: Asalto en que termina
-EN: Round betting
-PT: Round em que termina
-
-ES: {0} por KO/TKO
-EN: {0} by KO/TKO
-PT: {0} por KO/TKO
-
-ES: {0} por decisión
-EN: {0} by decision
-PT: {0} por decisão
-
-ES: {0} por sumisión
-EN: {0} by submission
-PT: {0} por finalização
-
-ES: Sí, llega a los jueces
-EN: Yes, goes the distance
-PT: Sim, vai para a decisão
-
-ES: No, acaba antes del límite
-EN: No, ends inside the distance
-PT: Não, termina antes do limite
-
-ES: Llega a la decisión
-EN: Goes to decision
-PT: Vai para a decisão
-
-ES: Termina en el asalto {0}
-EN: Ends in round {0}
-PT: Termina no round {0}
-
-ES: Apuestas
-EN: Betting
-PT: Apostas
-
-ES: Sancionado por amañar una pelea con apuestas: te quedan {0} días sin pelear.
-EN: Banned for fixing a fight through betting: {0} days left without fighting.
-PT: Suspenso por manipular uma luta com apostas: faltam {0} dias sem lutar.
-
-ES: {0} Fight Night: {1} vs {2}
-EN: {0} Fight Night: {1} vs {2}
-PT: {0} Fight Night: {1} vs {2}
-
-ES: El boleto está vacío.
-EN: The bet slip is empty.
-PT: O bilhete está vazio.
-
-ES: Como mucho {0} selecciones por combinada.
-EN: At most {0} selections per accumulator.
-PT: No máximo {0} seleções por múltipla.
-
-ES: La apuesta mínima es de ${0}.
-EN: The minimum stake is ${0}.
-PT: A aposta mínima é de ${0}.
-
-ES: La casa no acepta más de ${0} por boleto.
-EN: The bookmaker won't take more than ${0} per slip.
-PT: A casa não aceita mais de ${0} por bilhete.
-
-ES: No tienes saldo suficiente.
-EN: You don't have enough balance.
-PT: Você não tem saldo suficiente.
-
-ES: No se pueden combinar dos selecciones de la misma pelea.
-EN: You can't combine two selections from the same fight.
-PT: Não é possível combinar duas seleções da mesma luta.
-
-ES: El mercado de {0} ya está cerrado.
-EN: The {0} market is already closed.
-PT: O mercado de {0} já está fechado.
-
-ES: Movimientos raros en las apuestas de {0} contra {1}: entra mucho dinero en contra y la cuota se dispara.
-EN: Strange betting moves on {0} vs {1}: big money comes in against him and the price shoots up.
-PT: Movimentos estranhos nas apostas de {0} contra {1}: entra muito dinheiro contra e a cotação dispara.
-
-ES: {0}: {1} gana a {2} y se queda el cinturón.
-EN: {0}: {1} beats {2} and takes the belt.
-PT: {0}: {1} vence {2} e fica com o cinturão.
-
-ES: {0}: {1} gana a {2} a los puntos.
-EN: {0}: {1} beats {2} on points.
-PT: {0}: {1} vence {2} nos pontos.
-
-ES: {0}: {1} gana a {2} por KO en el asalto {3}.
-EN: {0}: {1} beats {2} by KO in round {3}.
-PT: {0}: {1} vence {2} por nocaute no round {3}.
-
-ES: {0}: {1} gana a {2} por sumisión en el asalto {3}.
-EN: {0}: {1} beats {2} by submission in round {3}.
-PT: {0}: {1} vence {2} por finalização no round {3}.
-
-ES: La comisión atlética abre una investigación por las apuestas en {0}. Señalan a la esquina de {1}.
-EN: The athletic commission opens an investigation into the betting on {0}. {1}'s corner is under suspicion.
-PT: A comissão atlética abre uma investigação pelas apostas em {0}. Apontam para o córner de {1}.
-
-ES: La comisión atlética abre una investigación por las apuestas en {0}. En el punto de mira, el propio {1}.
-EN: The athletic commission opens an investigation into the betting on {0}. In the spotlight: {1} himself.
-PT: A comissão atlética abre uma investigação pelas apostas em {0}. Na mira, o próprio {1}.
-
-ES: Comisión Atlética
-EN: Athletic Commission
-PT: Comissão Atlética
-
-ES: Le comunicamos la apertura de un expediente por apuestas en la pelea {0}.
-EN: We hereby notify you that a betting case has been opened regarding the fight {0}.
-PT: Comunicamos a abertura de um processo por apostas na luta {0}.
-
-ES: Se le notificará la resolución en las próximas semanas.
-EN: You will be notified of the ruling in the coming weeks.
-PT: A decisão será comunicada nas próximas semanas.
-
-ES: {0} cumple su sanción por las apuestas y puede volver a pelear.
-EN: {0} has served his betting ban and can fight again.
-PT: {0} cumpre a suspensão pelas apostas e pode voltar a lutar.
-
-ES: Multa de ${0} a {1} por apostar en su propia pelea. La comisión le advierte.
-EN: ${0} fine for {1} for betting on his own fight. The commission issues a warning.
-PT: Multa de ${0} para {1} por apostar na própria luta. A comissão o adverte.
-
-ES: Multa de ${0} por apostar en su propia pelea. Primera advertencia.
-EN: ${0} fine for betting on your own fight. First warning.
-PT: Multa de ${0} por apostar na própria luta. Primeira advertência.
-
-ES: Se archiva la investigación por las apuestas en {0}: no hay pruebas de amaño. La sombra de la duda, eso sí, se queda.
-EN: The betting investigation into {0} is closed: no evidence of fixing. The shadow of doubt remains, though.
-PT: A investigação pelas apostas em {0} é arquivada: não há provas de manipulação. A sombra da dúvida, porém, fica.
-
-ES: Expediente archivado por falta de pruebas.
-EN: Case closed for lack of evidence.
-PT: Processo arquivado por falta de provas.
-
-ES: ESCÁNDALO: la comisión sanciona a {0} {1} días por amañar {2} con apuestas. Multa de ${3}.
-EN: SCANDAL: the commission bans {0} for {1} days for fixing {2} through betting. ${3} fine.
-PT: ESCÂNDALO: a comissão suspende {0} por {1} dias por manipular {2} com apostas. Multa de ${3}.
-
-ES: ESCÁNDALO: la comisión sanciona a {0} {1} días por amañar {2} con apuestas. Multa de ${3} y sus patrocinadores rompen el contrato.
-EN: SCANDAL: the commission bans {0} for {1} days for fixing {2} through betting. ${3} fine, and his sponsors terminate their deals.
-PT: ESCÂNDALO: a comissão suspende {0} por {1} dias por manipular {2} com apostas. Multa de ${3} e os patrocinadores rompem o contrato.
-
-ES: Culpable: {0} días de sanción y multa de ${1}.
-EN: Guilty: {0}-day ban and a ${1} fine.
-PT: Culpado: {0} dias de suspensão e multa de ${1}.
-
-ES: Deportes
-EN: Sports
-PT: Esportes
-
-ES: Mis apuestas
-EN: My bets
-PT: Minhas apostas
-
-ES: Boleto · Simple
-EN: Bet slip · Single
-PT: Bilhete · Simples
-
-ES: Boleto · Combinada
-EN: Bet slip · Accumulator
-PT: Bilhete · Múltipla
-
-ES: Todas
-EN: All
-PT: Todas
-
-ES: MMA · Próximos eventos
-EN: MMA · Upcoming events
-PT: MMA · Próximos eventos
-
-ES: No hay eventos abiertos ahora mismo. Vuelve en unos días.
-EN: No open events right now. Check back in a few days.
-PT: Não há eventos abertos agora. Volte em alguns dias.
-
-ES: Juega con responsabilidad. Apostar en tu propia pelea está prohibido por el reglamento.
-EN: Gamble responsibly. Betting on your own fight is against the rules.
-PT: Jogue com responsabilidade. Apostar na própria luta é proibido pelo regulamento.
-
-ES: TU PELEA
-EN: YOUR FIGHT
-PT: SUA LUTA
-
-ES: Asalto {0}
-EN: Round {0}
-PT: Round {0}
-
-ES: Es tu pelea. La unidad de integridad vigila las apuestas de los peleadores y de sus equipos: apostar en tu contra y perder puede acabar en una investigación.
-EN: It's your fight. The integrity unit monitors bets by fighters and their teams: betting against yourself and losing can lead to an investigation.
-PT: É a sua luta. A unidade de integridade vigia as apostas dos lutadores e das equipes: apostar contra si mesmo e perder pode acabar numa investigação.
-
-ES: Ver boleto
-EN: View bet slip
-PT: Ver bilhete
-
-ES: Simple
-EN: Single
-PT: Simples
-
-ES: Combinada ({0})
-EN: Accumulator ({0})
-PT: Múltipla ({0})
-
-ES: Importe
-EN: Stake
-PT: Valor
-
-ES: Borrar importe
-EN: Clear stake
-PT: Apagar valor
-
-ES: Ganancias posibles
-EN: Potential returns
-PT: Ganhos possíveis
-
-ES: Apuesta realizada.
-EN: Bet placed.
-PT: Aposta feita.
-
-ES: Apostar
-EN: Place bet
-PT: Apostar
-
-ES: Máximo ${0} por boleto; pago máximo ${1}.
-EN: Max ${0} per slip; max payout ${1}.
-PT: Máximo ${0} por bilhete; pagamento máximo ${1}.
-
-ES: Abiertas
-EN: Open
-PT: Abertas
-
-ES: Liquidadas
-EN: Settled
-PT: Liquidadas
-
-ES: Balance en la casa
-EN: Balance with the bookmaker
-PT: Saldo na casa
-
-ES: No tienes apuestas abiertas.
-EN: You have no open bets.
-PT: Você não tem apostas abertas.
-
-ES: Aún no se ha liquidado ninguna apuesta.
-EN: No bets have been settled yet.
-PT: Nenhuma aposta foi liquidada ainda.
-
-ES: Abierta
-EN: Open
-PT: Aberta
-
-ES: Ganada
-EN: Won
-PT: Ganha
-
-ES: Nula
-EN: Void
-PT: Anulada
-
-ES: Perdida
-EN: Lost
-PT: Perdida
-
-ES: A cobrar
-EN: To return
-PT: A receber
-
-ES: Cobrado
-EN: Returned
-PT: Recebido
-
-ES: Por el título
-EN: Title fight
-PT: Pelo título
-
-ES: Sumisión
-EN: Submission
-PT: Finalização
-
-ES: Decisión
-EN: Decision
-PT: Decisão
-
-ES: Quitar
-EN: Remove
-PT: Remover
 
 ES: Cada mes
 EN: Every month

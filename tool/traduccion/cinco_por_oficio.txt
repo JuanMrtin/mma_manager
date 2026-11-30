@@ -409,7 +409,7 @@ PT: Contraprogramação
 
 ES: Pones toda la carne en el asador: la noche será tuya y no de la {0}.
 EN: You go all in: the night will be yours, not {0}'s.
-PT: Você aposta tudo: a noite será sua e não da {0}.
+PT: Você vai com tudo: a noite será sua e não da {0}.
 
 ES: La gala de premios es en diciembre.
 EN: The awards gala is in December.

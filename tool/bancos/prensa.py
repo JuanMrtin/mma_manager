@@ -83,9 +83,9 @@ b('cronica.titular.empate',
   ('Empate que no convence a nadie entre {0} y {1}', 'A draw that convinces no one between {0} and {1}', 'Empate que não convence ninguém entre {0} e {1}'))
 b('cronica.titular.sorpresa',
   ('Campanada de {0} ante {1}', 'Shock win for {0} over {1}', 'Zebra: {0} vence {1}'),
-  ('{0} rompe los pronósticos y tumba a {1}', '{0} defies the odds and topples {1}', '{0} quebra os prognósticos e derruba {1}'),
+  ('{0} rompe los pronósticos y tumba a {1}', '{0} defies the predictions and topples {1}', '{0} quebra os prognósticos e derruba {1}'),
   ('Nadie lo esperaba: {0} vence a {1}', 'Nobody saw it coming: {0} beats {1}', 'Ninguém esperava: {0} vence {1}'),
-  ('Las casas de apuestas se equivocaron: {0} gana a {1}', 'The bookmakers got it wrong: {0} beats {1}', 'As casas de apostas erraram: {0} vence {1}'))
+  ('Los expertos se equivocaron: {0} gana a {1}', 'The experts got it wrong: {0} beats {1}', 'Os especialistas erraram: {0} vence {1}'))
 
 # ── CRÓNICA: APERTURA ──────────────────────────────────────────────────────
 # {0}: tú; {1}: el rival; {2}: la promotora; {3}: cuándo; {4}: el método ("KO", "decisión unánime").
@@ -266,7 +266,7 @@ b('previa.claves.igual',
   ('Sobre el papel, una pelea muy pareja: récords parecidos y estilos que chocan.', 'On paper, a very even fight: similar records and clashing styles.', 'No papel, uma luta muito equilibrada: cartéis parecidos e estilos que se chocam.'),
   ('Pocas diferencias en los números. Se decidirá en los detalles.', 'Few differences in the numbers. It\'ll come down to details.', 'Poucas diferenças nos números. Vai se decidir nos detalhes.'))
 b('previa.cierre',
-  ('Las apuestas abrirán en los próximos días.', 'Betting will open in the coming days.', 'As apostas abrem nos próximos dias.'),
+  ('Las entradas saldrán a la venta en los próximos días.', 'Tickets will go on sale in the coming days.', 'Os ingressos começam a ser vendidos nos próximos dias.'),
   ('Ya hay entradas a la venta y la promotora espera un buen ambiente.', 'Tickets are already on sale and the promotion expects a good atmosphere.', 'Já há ingressos à venda e a promotora espera um bom ambiente.'),
   ('Quedan semanas de campamento, pesaje y cara a cara por delante.', 'Weeks of camp, the weigh-in and the face-off still lie ahead.', 'Ainda faltam semanas de camp, pesagem e encarada.'),
   ('Una de las peleas a seguir del próximo evento.', 'One of the fights to watch on the next event.', 'Uma das lutas a acompanhar no próximo evento.'))
@@ -319,7 +319,7 @@ b('breve.cuerpo.retirada',
   ('Ahora toca descubrir qué hará fuera de la jaula.', 'Now we\'ll find out what he does outside the cage.', 'Agora é descobrir o que fará fora do cage.'))
 b('breve.cuerpo.fichaje',
   ('El movimiento confirma el interés de las promotoras por reforzar sus carteles.', 'The move confirms the promotions\' interest in strengthening their cards.', 'O movimento confirma o interesse das promotoras em reforçar seus eventos.'),
-  ('Ahora llega lo difícil: demostrar en la jaula que la apuesta tenía sentido.', 'Now comes the hard part: proving in the cage that the bet made sense.', 'Agora vem o difícil: provar no cage que a aposta fazia sentido.'),
+  ('Ahora llega lo difícil: demostrar en la jaula que el fichaje tenía sentido.', 'Now comes the hard part: proving in the cage that the signing made sense.', 'Agora vem o difícil: provar na jaula que a contratação fazia sentido.'),
   ('Los detalles del contrato no han trascendido más allá del número de peleas.', 'Contract details haven\'t emerged beyond the number of fights.', 'Os detalhes do contrato não vieram a público além do número de lutas.'))
 b('breve.cuerpo.titulo',
   ('Los cinturones marcan las carreras, y este reescribe la clasificación del peso.', 'Belts define careers, and this one rewrites the division\'s rankings.', 'Os cinturões marcam as carreiras, e este reescreve o ranking da categoria.'),
@@ -336,7 +336,7 @@ b('breve.cuerpo.sancion',
 b('breve.cuerpo.negocio',
   ('Fuera de la jaula, los peleadores buscan cada vez más asegurar su futuro.', 'Outside the cage, fighters increasingly look to secure their future.', 'Fora do cage, os lutadores buscam cada vez mais garantir o futuro.'),
   ('Un movimiento que muestra la otra cara del deporte: la de los números.', 'A move that shows the other side of the sport: the numbers.', 'Um movimento que mostra o outro lado do esporte: o dos números.'),
-  ('El tiempo dirá si la apuesta sale bien.', 'Time will tell if the bet pays off.', 'O tempo dirá se a aposta dá certo.'))
+  ('El tiempo dirá si el fichaje sale bien.', 'Time will tell if the signing works out.', 'O tempo dirá se a contratação dá certo.'))
 b('breve.cuerpo.torneo',
   ('El formato no perdona: una derrota y a casa.', 'The format is unforgiving: one loss and you\'re out.', 'O formato não perdoa: uma derrota e para casa.'),
   ('El cuadro se va aclarando y el premio final está cada vez más cerca.', 'The bracket is taking shape and the final prize is getting closer.', 'A chave vai se definindo e o prêmio final está cada vez mais perto.'))
@@ -345,7 +345,7 @@ b('breve.cuerpo.peso',
   ('Cambiar de categoría es empezar de cero en muchos sentidos.', 'Changing divisions means starting from scratch in many ways.', 'Mudar de categoria é começar do zero em muitos sentidos.'),
   ('Los nutricionistas ganan peso en los campamentos modernos por algo.', 'There\'s a reason nutritionists carry weight in modern camps.', 'Os nutricionistas ganham peso nos camps modernos por algum motivo.'))
 b('breve.cuerpo.sorpresa',
-  ('Las cuotas lo daban por hecho. La jaula dijo otra cosa.', 'The odds had it as a done deal. The cage said otherwise.', 'As cotações davam como certo. O cage disse outra coisa.'),
+  ('Los pronósticos lo daban por hecho. La jaula dijo otra cosa.', 'The predictions had it as a done deal. The cage said otherwise.', 'Os palpites davam como certo. A jaula disse outra coisa.'),
   ('Por eso se pelea: en este deporte no hay nada escrito.', 'That\'s why they fight: nothing is written in this sport.', 'Por isso se luta: neste esporte não há nada escrito.'))
 b('breve.cuerpo.resultado',
   ('Un resultado que mueve el ranking de la categoría.', 'A result that shakes up the division\'s rankings.', 'Um resultado que mexe no ranking da categoria.'),

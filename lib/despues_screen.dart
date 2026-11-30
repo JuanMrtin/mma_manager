@@ -5,7 +5,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import 'cuotas.dart';
+import 'favoritos.dart';
 import 'despues.dart';
 import 'elegir_pupilo_screen.dart';
 import 'fighter.dart';
@@ -15,8 +15,6 @@ import 'manager.dart';
 import 'noche.dart';
 import 'noche_screen.dart';
 import 'phone/apps_de_oficio.dart';
-import 'phone/app_apuestas.dart';
-import 'apuestas.dart' show apuestasActivas;
 import 'phone/phone_hub_screen.dart';
 import 'save_game.dart';
 import 'sfx_service.dart';
@@ -175,13 +173,6 @@ class _DespuesScreenState extends State<DespuesScreen> {
             Rol.agencia => const [Color(0xFF6C8CFF), Color(0xFF3446C9)],
             _ => const [Color(0xFF2ED1A3), Color(0xFF0E7C66)],
           }),
-      if (apuestasActivas)
-      PhoneApp(
-        id: 'apuestas', label: 'Apuestas', icon: Icons.casino,
-        colors: const [Color(0xFF1C9A70), Color(0xFF0D5440)],
-        badge: () => m.apuestasAbiertas.length,
-        builder: (_) => AppApuestas(manager: m, alCambiar: cambio),
-      ),
       PhoneApp(
         id: 'ajustes', label: 'Ajustes', icon: Icons.settings,
         colors: const [Color(0xFF9AA3B2), Color(0xFF4A5160)],
@@ -825,7 +816,6 @@ class _DespuesScreenState extends State<DespuesScreen> {
     if (p == null || a == null || b == null) {
       return const OctaCard(child: EmptyNote(icono: Icons.event_busy, texto: 'Este mes no hay estelar que narrar.'));
     }
-    final (double cA, double cB) = cuotas(p.pA);
     final bool listo = _ganaA != null && _metodo != null;
     return PanelCard(
       key: const Key('estelarComentada'),
@@ -842,13 +832,13 @@ class _DespuesScreenState extends State<DespuesScreen> {
         const SizedBox(height: 6),
         Row(children: [
           Expanded(
-            child: _opcion(a.name, '${_record(a)} · ${traducir('cuota')} ${textoCuota(cA)}', _ganaA == true,
+            child: _opcion(a.name, '${_record(a)} · ${traducir(comoLeVen(p.pA))}', _ganaA == true,
                 () => setState(() => _ganaA = true),
                 key: const Key('pronosticoA')),
           ),
           const SizedBox(width: 8),
           Expanded(
-            child: _opcion(b.name, '${_record(b)} · ${traducir('cuota')} ${textoCuota(cB)}', _ganaA == false,
+            child: _opcion(b.name, '${_record(b)} · ${traducir(comoLeVen(1 - p.pA))}', _ganaA == false,
                 () => setState(() => _ganaA = false)),
           ),
         ]),

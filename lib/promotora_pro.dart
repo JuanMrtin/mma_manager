@@ -237,11 +237,10 @@ int comprasDePpv({required int tironDelCartel, required int prestigio, required 
 /// Lo que te queda por compra de PPV (la cadena se lleva la mitad).
 const int kPpvPorCompra = 25;
 
-enum SectorDeMarca { bebida, apuestas, ropa, banco, coche, tecnologia }
+enum SectorDeMarca { bebida, ropa, banco, coche, tecnologia }
 
 String nombreDelSector(SectorDeMarca s) => switch (s) {
       SectorDeMarca.bebida => 'Bebida energética',
-      SectorDeMarca.apuestas => 'Casa de apuestas',
       SectorDeMarca.ropa => 'Ropa deportiva',
       SectorDeMarca.banco => 'Banco',
       SectorDeMarca.coche => 'Coches',
@@ -250,7 +249,6 @@ String nombreDelSector(SectorDeMarca s) => switch (s) {
 
 const Map<SectorDeMarca, List<String>> kMarcasPorSector = {
   SectorDeMarca.bebida: ['Voltio', 'Rayo Drink', 'Tritón'],
-  SectorDeMarca.apuestas: ['ApuestaYa', 'Golpe Bet', 'Cuota Max'],
   SectorDeMarca.ropa: ['Kimura Wear', 'Guante Rojo', 'Octo Sport'],
   SectorDeMarca.banco: ['Banco Ibérico', 'Caja Norte'],
   SectorDeMarca.coche: ['Motores Sur', 'Vértice'],
@@ -280,13 +278,13 @@ class PatrocinioDePromotora {
 }
 
 /// Una oferta de patrocinio para tu promotora, según tu prestigio y tus
-/// aficionados. Las apuestas pagan más.
+/// aficionados.
 PatrocinioDePromotora ofertaDePatrocinio(int prestigio, int fans, int mesAbs, Random rng,
     {Set<SectorDeMarca> ocupados = const {}}) {
   final List<SectorDeMarca> libres = SectorDeMarca.values.where((s) => !ocupados.contains(s)).toList();
   final SectorDeMarca s = libres.isEmpty ? SectorDeMarca.values[rng.nextInt(SectorDeMarca.values.length)] : libres[rng.nextInt(libres.length)];
   final List<String> marcas = kMarcasPorSector[s]!;
-  final double mult = s == SectorDeMarca.apuestas ? 1.4 : (s == SectorDeMarca.banco || s == SectorDeMarca.coche ? 1.2 : 1.0);
+  final double mult = s == SectorDeMarca.banco || s == SectorDeMarca.coche ? 1.2 : 1.0;
   final int porEvento = (((400 + prestigio * prestigio * 3 + fans / 30) * mult) / 100).round() * 100;
   final int meses = 6 + rng.nextInt(3) * 6;
   return PatrocinioDePromotora(marcas[rng.nextInt(marcas.length)], s, porEvento, 4 + prestigio ~/ 20, mesAbs + meses);

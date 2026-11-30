@@ -608,10 +608,6 @@ ES: CBD Recovery
 EN: =
 PT: =
 
-ES: Casino Online Fortuna
-EN: =
-PT: =
-
 ES: IronBody Nutrition
 EN: =
 PT: =
@@ -648,10 +644,6 @@ ES: FuerzaTech Iberia
 EN: =
 PT: =
 
-ES: Apuestas JuegaSafe
-EN: =
-PT: =
-
 ES: LuchaCoin Crypto
 EN: =
 PT: =
@@ -661,10 +653,6 @@ EN: =
 PT: =
 
 ES: Rebel Combat
-EN: =
-PT: =
-
-ES: Apuestas BetMMA
 EN: =
 PT: =
 

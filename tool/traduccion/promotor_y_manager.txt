@@ -43,18 +43,6 @@ ES: Tritón
 EN: =
 PT: =
 
-ES: ApuestaYa
-EN: =
-PT: =
-
-ES: Golpe Bet
-EN: =
-PT: =
-
-ES: Cuota Max
-EN: =
-PT: =
-
 ES: Banco Ibérico
 EN: =
 PT: =
@@ -906,10 +894,6 @@ PT: Grande emissora internacional
 ES: Bebida energética
 EN: Energy drink
 PT: Energético
-
-ES: Casa de apuestas
-EN: Betting company
-PT: Casa de apostas
 
 ES: Ropa deportiva
 EN: Sportswear

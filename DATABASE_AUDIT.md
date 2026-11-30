@@ -6843,3 +6843,18 @@ Pruebas: `test/tutorial_test.dart` (11, a 360 x 640 dp; con `CAPTURAS=1` deja la
   jueces".
 - **Ficha de la tienda:** decía "anuncios opcionales" (hay intersticiales) y que el modo entrenador se
   desbloquea (está abierto); corregida. Capturas en los tres idiomas.
+
+## Fuera las apuestas (30 de noviembre de 2026)
+
+Aviso del jugador: "quita los patrocinios de apuestas y todo lo que tenga que ver con apuestas", para la
+clasificación de contenido de Google Play. Versión 1.0.0 (2).
+
+- Se borra la casa de apuestas oculta entera (`lib/apuestas.dart`, su app, su sección de `Manager`, lo
+  guardado, sus textos y su test). Está en el historial de git hasta el commit 311937c.
+- Las cuotas pasan a palabras (`lib/favoritos.dart`, antes `cuotas.dart`): muy favorito, gran favorito,
+  favorito, igualada, no eres favorito, el tapado, casi nadie cuenta contigo. Los umbrales de la fama por
+  ganar de tapado y perder de gran favorito son los mismos.
+- Fuera los tres patrocinios de apuestas del peleador y el sector de casas de apuestas de la promotora.
+- Prensa, redes y mensajes: sin apuestas, tampoco en sentido figurado, en los tres idiomas.
+- `test/sin_apuestas_test.dart` falla si vuelve algo. Si se vuelve a meter, hay que repetir el
+  cuestionario de clasificación antes de publicar.

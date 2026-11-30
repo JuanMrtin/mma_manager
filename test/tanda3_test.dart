@@ -4,7 +4,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mma_manager/cuotas.dart';
+import 'package:mma_manager/favoritos.dart';
 import 'package:mma_manager/entrenador.dart';
 import 'package:mma_manager/fight_engine.dart';
 import 'package:mma_manager/fighter.dart';
@@ -121,14 +121,15 @@ void main() {
     });
   });
 
-  group('cuotas', () {
-    test('iguales pagan lo mismo; el mejor es favorito; la casa se queda su margen', () {
+  group('el favorito', () {
+    test('iguales, pelea igualada; el mejor es favorito', () {
       expect(probabilidadDeGanar(_f('A'), _f('B')), closeTo(0.5, 0.01));
       final p = probabilidadDeGanar(_f('A', nivel: 80), _f('B', nivel: 72));
       expect(p, greaterThan(0.85));
-      final (c1, c2) = cuotas(0.5);
-      expect(1 / c1 + 1 / c2, greaterThan(1.0));
-      expect(esTapado(cuotas(0.2).$1), isTrue);
+      expect(comoTeVen(0.5), 'Pelea igualada');
+      expect(comoTeVen(p), anyOf('Eres gran favorito', 'Eres muy favorito'));
+      expect(esTapado(0.2), isTrue);
+      expect(esGranFavorito(0.8), isTrue);
     });
 
     test('ganar de tapado da reputación', () {

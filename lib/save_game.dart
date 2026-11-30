@@ -25,7 +25,6 @@ import 'deberes.dart';
 import 'actuacion.dart';
 import 'mensajes.dart';
 import 'variador.dart';
-import 'apuestas.dart';
 import 'noche.dart';
 import 'hitos.dart';
 import 'vida.dart';
@@ -585,14 +584,6 @@ class SaveGame {
     if (m.eventoProgramado != null) 'eventoProgramado': m.eventoProgramado!.toJson(),
     if (m.nocheEnCurso != null) 'nocheEnCurso': m.nocheEnCurso!.toJson(),
     if (m.ultimaNoche != null) 'ultimaNoche': m.ultimaNoche!.toJson(),
-    'carteleraDeApuestas': [for (final e in m.carteleraDeApuestas) e.toJson()],
-    'apuestas': [for (final a in m.apuestas) a.toJson()],
-    'contadorDeApuestas': m.contadorDeApuestas,
-    'numeroDeVelada': m.numeroDeVelada,
-    if (m.investigacionDeApuestas != null) 'investigacionDeApuestas': m.investigacionDeApuestas!.toJson(),
-    'sancionApuestas': m.sancionApuestas,
-    'totalApostado': m.totalApostado,
-    'totalCobrado': m.totalCobrado,
     'chatsBloqueados': [...m.chatsBloqueados],
     'chatsSilenciados': [...m.chatsSilenciados],
     'amigoDeSiempre': m.amigoDeSiempre,
@@ -1068,16 +1059,6 @@ class SaveGame {
     m.eventoProgramado = EventoProgramado.fromJson(d['eventoProgramado']);
     m.nocheEnCurso = NocheEnCurso.fromJson(d['nocheEnCurso']);
     m.ultimaNoche = NocheDelEvento.fromJson(d['ultimaNoche']);
-    m.carteleraDeApuestas = [for (final x in (d['carteleraDeApuestas'] as List? ?? const [])) ?EventoDeApuestas.fromJson(x)];
-    m.apuestas = [for (final x in (d['apuestas'] as List? ?? const [])) ?Apuesta.fromJson(x)];
-    m.contadorDeApuestas = (d['contadorDeApuestas'] as num?)?.toInt() ?? 0;
-    m.numeroDeVelada = {
-      for (final e in ((d['numeroDeVelada'] as Map?) ?? const {}).entries) '${e.key}': (e.value as num).toInt(),
-    };
-    m.investigacionDeApuestas = InvestigacionDeApuestas.fromJson(d['investigacionDeApuestas']);
-    m.sancionApuestas = (d['sancionApuestas'] as num?)?.toInt() ?? 0;
-    m.totalApostado = (d['totalApostado'] as num?)?.toInt() ?? 0;
-    m.totalCobrado = (d['totalCobrado'] as num?)?.toInt() ?? 0;
     m.chatsBloqueados = {for (final x in (d['chatsBloqueados'] as List? ?? const [])) '$x'};
     m.chatsSilenciados = {for (final x in (d['chatsSilenciados'] as List? ?? const [])) '$x'};
     m.amigoDeSiempre = d['amigoDeSiempre'] as String? ?? '';

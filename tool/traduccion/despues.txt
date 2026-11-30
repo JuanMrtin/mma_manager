@@ -146,10 +146,6 @@ ES: ¿Quién gana?
 EN: Who wins?
 PT: Quem vence?
 
-ES: cuota
-EN: odds
-PT: odd
-
 ES: ¿Cómo?
 EN: How?
 PT: Como?
@@ -384,7 +380,7 @@ PT: {0} monta a própria promotora: {1}.
 
 ES: {0} lo vio venir: dijo {1} cuando nadie daba un duro por él.
 EN: {0} saw it coming: picked {1} when nobody gave him a chance.
-PT: {0} previu: apostou em {1} quando ninguém dava nada por ele.
+PT: {0} previu: foi com {1} quando ninguém dava nada por ele.
 
 ES: Las redes se ceban con {0}: se mojó con {1} y salió {2}.
 EN: Social media piles on {0}: went all in on {1} and {2} won.

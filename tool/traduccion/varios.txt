@@ -272,7 +272,7 @@ PT: Luta da noite
 
 ES: Callas a los expertos: solo {0} de {1} te daban ganador.
 EN: You silence the experts: only {0} of {1} picked you.
-PT: Você cala os especialistas: só {0} de {1} apostavam em você.
+PT: Você cala os especialistas: só {0} de {1} acreditavam em você.
 
 ES: Los expertos fallan: {0} de {1} iban contigo.
 EN: The experts got it wrong: {0} of {1} were with you.
@@ -6342,10 +6342,6 @@ ES: Sobre el papel es una pelea para seguir sumando, pero en este deporte nadie 
 EN: On paper it's a fight to keep adding wins, but in this sport nobody gives anything away.
 PT: No papel é uma luta para seguir somando, mas neste esporte ninguém dá nada de graça.
 
-ES: Llegan con {0} y {1} como profesionales. Las apuestas abrirán en los próximos días.
-EN: They arrive at {0} and {1} as pros. Betting will open in the coming days.
-PT: Chegam com {0} e {1} como profissionais. As apostas abrem nos próximos dias.
-
 ES: POR EL TÍTULO
 EN: FOR THE TITLE
 PT: PELO TÍTULO
@@ -10277,10 +10273,6 @@ PT: Gravar o camp, lutar já, treinar do jeito dele, planejar o ano. Dizer sim o
 ES: Su techo
 EN: His ceiling
 PT: O teto dele
-
-ES: No se ve exacto: es un rango que se estrecha cada mes que trabajáis juntos. Elegir pupilo es una apuesta.
-EN: You can't see it exactly: it's a range that narrows every month you work together. Choosing a pupil is a gamble.
-PT: Não se vê exato: é uma faixa que se estreita a cada mês que vocês trabalham juntos. Escolher pupilo é uma aposta.
 
 ES: Si se va
 EN: If he leaves

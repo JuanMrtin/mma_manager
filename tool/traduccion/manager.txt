@@ -962,10 +962,6 @@ ES: Distribuidora ibérica de una marca americana conocida en el gym.
 EN: Iberian distributor of an American brand well known in the gym.
 PT: Distribuidora ibérica de uma marca americana conhecida na academia.
 
-ES: Plataforma de apuestas con buena reputación y buen alcance.
-EN: A betting platform with a good reputation and good reach.
-PT: Plataforma de apostas com boa reputação e bom alcance.
-
 ES: Proyecto de criptomoneda que patrocina luchadores para darse a conocer.
 EN: A cryptocurrency project that sponsors fighters to get its name out.
 PT: Projeto de criptomoeda que patrocina lutadores para se tornar conhecido.
@@ -993,10 +989,6 @@ PT: Vodka Nemov (patrocínio russo)
 ES: Marca de vodka que patrocina luchadores europeos. Polémico.
 EN: A vodka brand that sponsors European fighters. Controversial.
 PT: Marca de vodca que patrocina lutadores europeus. Polêmico.
-
-ES: Plataforma de apuestas deportivas. Agresivos con la publicidad.
-EN: Sports betting platform. Aggressive with advertising.
-PT: Plataforma de apostas esportivas. Agressivos na publicidade.
 
 ES: Gran cadena deportiva. Contrato de embajador regional.
 EN: A big sports chain. Regional ambassador deal.
@@ -1701,10 +1693,6 @@ PT: A viagem a {0} ({1}): −{2} de cardio{3} esta noite.
 ES:  y −{0} de striking
 EN:  and −{0} striking
 PT:  e −{0} de trocação
-
-ES: Sorpresa: {0} gana a {1} pagándose a {2}.
-EN: Upset: {0} beats {1} at odds of {2}.
-PT: Zebra: {0} vence {1} pagando {2}.
 
 ES: Batacazo: {0} pierde con {1} siendo gran favorito ({2}).
 EN: Shock: {0} loses to {1} as a heavy favourite ({2}).
@@ -3982,14 +3970,6 @@ ES: Me confirman en el entorno de {0} que el campamento para {1} va según lo pr
 EN: Sources close to {0} confirm that the camp for {1} is going to plan. No scares this time.
 PT: Me confirmam no entorno de {0} que o camp para {1} segue como previsto. Nada de sustos desta vez.
 
-ES: Hilo: por qué {0} contra {1} es más igualada de lo que dicen las apuestas. 1/7
-EN: Thread: why {0} vs {1} is closer than the odds say. 1/7
-PT: Fio: por que {0} contra {1} é mais equilibrada do que dizem as apostas. 1/7
-
-ES: En el episodio de hoy, nuestra apuesta para {0} contra {1}. Hay división en la mesa.
-EN: On today's episode, our pick for {0} vs {1}. The table is divided.
-PT: No episódio de hoje, nossa aposta para {0} contra {1}. A mesa está dividida.
-
 ES: Ya tengo la entrada para ver a {0} contra {1}. Que nadie me diga que no va a ser una guerra.
 EN: I've got my ticket to see {0} vs {1}. Nobody tell me it won't be a war.
 PT: Já tenho ingresso para ver {0} contra {1}. Que ninguém me diga que não vai ser uma guerra.
@@ -5331,7 +5311,7 @@ EN: The UFA decides not to act... for now. Promoter Satisfaction -15. Careful.
 PT: A UFA decide não agir... por enquanto. Satisfação da organização -15. Cuidado.
 
 ES: Te la juegas y sale bien: sigues en la UFA · -15 de satisfacción de la promotora
-EN: You gamble and it works out: you stay in the UFA · -15 promotion satisfaction
+EN: You take the risk and it works out: you stay in the UFA · -15 promotion satisfaction
 PT: Você arrisca e dá certo: continua na UFA · -15 de satisfação da organização
 
 ES: La UFA te corta. Te quedas sin contrato.

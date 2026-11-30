@@ -20,7 +20,7 @@ EN: Winning by KO or submission, almost two and a half times; on points, a bit m
 PT: Vencendo por nocaute ou finalização, quase duas vezes e meia; nos pontos, um pouco mais do normal; perdendo, menos.
 
 ES: Un 45% más pase lo que pase: lo seguro.
-EN: 45% more whatever happens: the safe bet.
+EN: 45% more whatever happens: the safe option.
 PT: 45% a mais aconteça o que acontecer: o seguro.
 
 ES: A por el título

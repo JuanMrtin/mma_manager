@@ -18,7 +18,6 @@ sys.path.insert(0, AQUI)
 
 import mensajes  # noqa: E402
 import prensa  # noqa: E402
-import apuestas  # noqa: E402
 import interfaz  # noqa: E402
 
 
@@ -113,7 +112,7 @@ def main():
     for lista in mensajes.O.values():
         for _, _, frases in lista:
             todas += frases
-    todas += mensajes.ROTULOS + prensa.ROTULOS + apuestas.ROTULOS + interfaz.ROTULOS
+    todas += mensajes.ROTULOS + prensa.ROTULOS + interfaz.ROTULOS
     vistas = set()
     bloques = ['# GENERADO por tool/bancos/generar.py. No editar a mano: cambiar tool/bancos/*.py.', '']
     for es, en, pt in todas:

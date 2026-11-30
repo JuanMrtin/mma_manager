@@ -81,7 +81,7 @@ const Map<String, List<String>> kBancoPrensa = {
     'Campanada de {0} ante {1}',
     '{0} rompe los pronósticos y tumba a {1}',
     'Nadie lo esperaba: {0} vence a {1}',
-    'Las casas de apuestas se equivocaron: {0} gana a {1}',
+    'Los expertos se equivocaron: {0} gana a {1}',
   ],
   'cronica.abre.gana': [
     '{0} ganó a {1} por {2} {3} en {4}.',
@@ -274,7 +274,7 @@ const Map<String, List<String>> kBancoPrensa = {
     'Pocas diferencias en los números. Se decidirá en los detalles.',
   ],
   'previa.cierre': [
-    'Las apuestas abrirán en los próximos días.',
+    'Las entradas saldrán a la venta en los próximos días.',
     'Ya hay entradas a la venta y la promotora espera un buen ambiente.',
     'Quedan semanas de campamento, pesaje y cara a cara por delante.',
     'Una de las peleas a seguir del próximo evento.',
@@ -374,7 +374,7 @@ const Map<String, List<String>> kBancoPrensa = {
   ],
   'breve.cuerpo.fichaje': [
     'El movimiento confirma el interés de las promotoras por reforzar sus carteles.',
-    'Ahora llega lo difícil: demostrar en la jaula que la apuesta tenía sentido.',
+    'Ahora llega lo difícil: demostrar en la jaula que el fichaje tenía sentido.',
     'Los detalles del contrato no han trascendido más allá del número de peleas.',
   ],
   'breve.cuerpo.titulo': [
@@ -395,7 +395,7 @@ const Map<String, List<String>> kBancoPrensa = {
   'breve.cuerpo.negocio': [
     'Fuera de la jaula, los peleadores buscan cada vez más asegurar su futuro.',
     'Un movimiento que muestra la otra cara del deporte: la de los números.',
-    'El tiempo dirá si la apuesta sale bien.',
+    'El tiempo dirá si el fichaje sale bien.',
   ],
   'breve.cuerpo.torneo': [
     'El formato no perdona: una derrota y a casa.',
@@ -407,7 +407,7 @@ const Map<String, List<String>> kBancoPrensa = {
     'Los nutricionistas ganan peso en los campamentos modernos por algo.',
   ],
   'breve.cuerpo.sorpresa': [
-    'Las cuotas lo daban por hecho. La jaula dijo otra cosa.',
+    'Los pronósticos lo daban por hecho. La jaula dijo otra cosa.',
     'Por eso se pelea: en este deporte no hay nada escrito.',
   ],
   'breve.cuerpo.resultado': [

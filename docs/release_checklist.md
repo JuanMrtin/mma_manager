@@ -5,7 +5,7 @@ puedes hacer tú (cuentas, claves, capturas) y el APK/AAB, que se construye al f
 
 ## 1. Ya hecho en el código
 - [x] `applicationId` y `namespace` **`com.bestar.mma`** (no se puede cambiar una vez publicada).
-- [x] Versión `1.0.0+1` en `pubspec.yaml` (nombre 1.0.0, código 1). Súbela en cada envío a la tienda.
+- [x] Versión `1.0.0+2` en `pubspec.yaml` (nombre 1.0.0, código 2). Súbela en cada envío a la tienda.
 - [x] Firma de release leída de `android/key.properties` (plantilla: `android/key.properties.example`).
       `key.properties` y los `.jks` están en `android/.gitignore`. **El AAB no se construye sin la clave
       buena**: falla con un aviso en vez de firmarse con la de depuración. El APK de pruebas sí.
@@ -60,7 +60,7 @@ puedes hacer tú (cuentas, claves, capturas) y el APK/AAB, que se construye al f
 - [ ] Formulario "Seguridad de los datos": sección 6.
 - [ ] Anuncios: marca "Contiene anuncios".
 - [ ] Clasificación de contenido (IARC): violencia de deporte de contacto sin sangre realista ni
-      gráficos detallados; sin apuestas con dinero real (las cuotas del juego son informativas); sin
+      gráficos detallados; nada de apuestas (quitadas en la versión 2); dopaje y marcas de alcohol como referencia; sin
       compras. Respóndelo con cuidado: el resultado depende de eso.
 - [ ] Público objetivo: 13+. No marcar que esté dirigida a niños.
 - [ ] Ficha de la tienda en es, en y pt: textos en `docs/store_listing.md`, icono de 512 px, gráfico de

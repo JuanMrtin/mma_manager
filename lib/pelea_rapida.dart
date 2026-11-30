@@ -5,7 +5,7 @@
 // Antes había cinco maneras de decidirlas (sumas con azar, un 55% fijo, una
 // recta por nivel) y el método salía al azar (32% KO, 20% sumisión) sin mirar
 // a nadie. Ahora todas pasan por aquí:
-// - Quién gana: la curva del motor (nivel, dudas, racha, público; cuotas.dart)
+// - Quién gana: la curva del motor (nivel, dudas, racha, público; favoritos.dart)
 //   más lo que el nivel no cuenta: el choque de estilos (un luchador contra
 //   quien no defiende derribos), el cardio a cinco asaltos, la edad a partir
 //   de los 34, las derrotas seguidas, la mandíbula castigada por KOs recientes
@@ -19,8 +19,7 @@
 // sumisión y la mitad a los puntos (test/pelea_rapida_test.dart).
 import 'dart:math';
 
-import 'apuestas.dart' show estiloDeVictoria;
-import 'cuotas.dart';
+import 'favoritos.dart';
 import 'fighter.dart';
 import 'world_sim.dart' show nivelDe;
 
@@ -131,4 +130,17 @@ PeleaRapida pelearRapido(Fighter a, Fighter b, Random r,
   if (metodo == 'DEC') return (metodo, asaltos);
   final double y = r.nextDouble();
   return (metodo, y < 0.47 ? 1 : (y < 0.78 ? 2 : 3));
+}
+
+/// Cómo suele ganar un peleador: su parte de KO, de sumisión y de decisión.
+/// Parte de la media del deporte (la mitad de las victorias antes del límite)
+/// y se mueve con lo que ha hecho: con pocas peleas pesa más la media, y su
+/// estilo (pegada o suelo) decide cómo acaba.
+(double, double, double) estiloDeVictoria(Fighter f) {
+  final double pegada = (f.power + f.striking) / 200;
+  final double suelo = (f.submissions + f.grappling) / 200;
+  final double finaliza = ((f.kos + f.subs + 0.5 * 6) / (f.wins + 6)).clamp(0.2, 0.8);
+  final double ko = f.kos + 1.5 * pegada, sub = f.subs + 1.5 * suelo;
+  final double k = ko / (ko + sub);
+  return (finaliza * k, finaliza * (1 - k), 1 - finaliza);
 }

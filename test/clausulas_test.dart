@@ -37,7 +37,6 @@ ActiveSponsorContract _contrato(String nombre, int fijo, List<Clausula> c) =>
 void main() {
   test('la categoría sale de la marca', () {
     expect(categoriaDe(Sponsor('X', 'Bebida energética regional.', 1, 0)), CategoriaDeMarca.bebida);
-    expect(categoriaDe(Sponsor('X', 'Plataforma de apuestas deportivas.', 1, 0)), CategoriaDeMarca.apuestas);
     expect(categoriaDe(Sponsor('X', 'Proteínas baratas pero funcionales.', 1, 0)), CategoriaDeMarca.suplementos);
     expect(categoriaDe(Sponsor('X', 'Kimonos y equipamiento de grappling.', 1, 0)), CategoriaDeMarca.ropa);
   });

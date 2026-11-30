@@ -480,7 +480,7 @@ o('fan',
 b('hater',
   ('Eres un paquete. El próximo te duerme.', 'You\'re a bum. The next guy puts you to sleep.', 'Você é um lixo. O próximo te apaga.'),
   ('Te han regalado todas las peleas. Todo el mundo lo sabe.', 'Every fight\'s been gifted to you. Everyone knows it.', 'Te deram todas as lutas de presente. Todo mundo sabe.'),
-  ('Aposté en tu contra y gané. Sigue así, que me pagas las vacaciones.', 'I bet against you and won. Keep it up, you\'re paying for my holidays.', 'Apostei contra você e ganhei. Continua assim, que você paga minhas férias.'),
+  ('Siempre digo que vas a perder. Algún día acierto.', 'I always say you will lose. One day I will be right.', 'Sempre digo que você vai perder. Um dia eu acerto.'),
   ('Retírate ya, que da pena verte.', 'Retire already, it\'s painful to watch you.', 'Se aposenta logo, que dá pena te ver.'),
   ('Cuánto postureo y qué poca pelea.', 'So much posing and so little fighting.', 'Quanta pose e quanta pouca luta.'))
 b('hater.resp',

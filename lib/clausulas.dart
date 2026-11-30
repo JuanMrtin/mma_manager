@@ -23,13 +23,12 @@ enum TipoDeClausula {
   primaDelEstablo,
 }
 
-enum CategoriaDeMarca { ropa, bebida, suplementos, apuestas, tecnologia, motor, local, otros }
+enum CategoriaDeMarca { ropa, bebida, suplementos, tecnologia, motor, local, otros }
 
 String nombreDeCategoria(CategoriaDeMarca c) => switch (c) {
       CategoriaDeMarca.ropa => 'ropa y equipamiento',
       CategoriaDeMarca.bebida => 'bebidas',
       CategoriaDeMarca.suplementos => 'suplementos',
-      CategoriaDeMarca.apuestas => 'apuestas',
       CategoriaDeMarca.tecnologia => 'tecnología',
       CategoriaDeMarca.motor => 'motor',
       CategoriaDeMarca.local => 'comercio local',
@@ -40,7 +39,6 @@ String nombreDeCategoria(CategoriaDeMarca c) => switch (c) {
 CategoriaDeMarca categoriaDe(Sponsor s) {
   final String t = '${s.name} ${s.description}'.toLowerCase();
   bool hay(List<String> p) => p.any(t.contains);
-  if (hay(['apuesta'])) return CategoriaDeMarca.apuestas;
   if (hay(['bebida', 'energ', 'isotónic', 'isotonic', 'cerveza', 'vodka', 'zumo', 'café', 'cafeter', 'bodega'])) {
     return CategoriaDeMarca.bebida;
   }

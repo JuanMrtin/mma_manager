@@ -70,19 +70,3 @@ abstract final class SocialColors {
   static const verde = Color(0xFF00BA7C);
   static const tarjeta = Color(0xFF16181C);
 }
-
-/// La app de apuestas (verde de casa de apuestas y amarillo de marca).
-abstract final class BetColors {
-  static const fondo = Color(0xFF262626);
-  static const barra = Color(0xFF126E51);
-  static const barraOscura = Color(0xFF0D5440);
-  static const amarillo = Color(0xFFFFDF1B);
-  static const tarjeta = Color(0xFF333333);
-  static const cuota = Color(0xFF454545);
-  static const cuotaElegida = Color(0xFF14805E);
-  static const texto = Color(0xFFFFFFFF);
-  static const secundario = Color(0xFFB8B8B8);
-  static const divisor = Color(0xFF3F3F3F);
-  static const ganada = Color(0xFF2DBE6C);
-  static const perdida = Color(0xFFE5484D);
-}

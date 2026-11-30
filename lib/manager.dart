@@ -30,7 +30,6 @@ import 'prensa.dart';
 import 'comision.dart';
 import 'mente.dart';
 import 'variador.dart';
-import 'apuestas.dart';
 import 'pelea_rapida.dart';
 import 'noche.dart';
 import 'prensa_banco.dart';
@@ -44,7 +43,7 @@ import 'boxeo.dart';
 import 'nacionalidad.dart';
 import 'reglas.dart';
 import 'plan_de_pelea.dart';
-import 'cuotas.dart';
+import 'favoritos.dart';
 import 'libra_por_libra.dart';
 import 'entrenador.dart';
 import 'nacional.dart';
@@ -1235,7 +1234,6 @@ Manager({
     if (injuredWeeks > 0) injuredWeeks--;
     _tickComision();
     _mensajesDeLaSemana();
-    _tickApuestas();
     _diaDeLaPromotora();
     final ScheduledFight? conPlan = scheduledFight;
     if (conPlan != null && conPlan.plan >= 0) conPlan.avancesConPlan++;
@@ -2441,7 +2439,6 @@ Manager({
     Sponsor("Gimnasio Local Toro Loco", "Te pagan por llevar su logo y dar clases 2h/semana.", 600, 10),
     Sponsor("RumbleGear España", "Ropa técnica de calidad media. Muy seguidos en redes.", 800, 12),
     Sponsor("CBD Recovery", "Sponsor de recuperación muscular. Muy de moda en el deporte.", 700, 10),
-    Sponsor("Casino Online Fortuna", "Dinero fácil, aunque genera algo de polémica.", 900, 15),
     Sponsor("IronBody Nutrition", "Empresa de nutrición deportiva regional con buena imagen.", 1000, 15),
     Sponsor("KnockOut España", "La franquicia llega a España. Contrato de imagen de categoría media.", 1200, 18),
     Sponsor("FightZone TV", "Canal de MMA online. Pagas por aparecer en sus emisiones en directo.", 850, 12),
@@ -2451,7 +2448,6 @@ Manager({
     Sponsor("Combat Energy", "Bebida energética regional con imagen agresiva y base de fans joven.", 750, 11),
     Sponsor("MMA Express Podcast", "El podcast de MMA más escuchado en habla hispana. Publicidad integrada.", 620, 9),
     Sponsor("FuerzaTech Iberia", "Distribuidora ibérica de una marca americana conocida en el gym.", 1100, 17),
-    Sponsor("Apuestas JuegaSafe", "Plataforma de apuestas con buena reputación y buen alcance.", 980, 16),
     Sponsor("LuchaCoin Crypto", "Proyecto de criptomoneda que patrocina luchadores para darse a conocer.", 830, 13),
 
     // Nivel 2 - reputación media
@@ -2459,7 +2455,6 @@ Manager({
     Sponsor("Kraken Energy (regional)", "Acuerdo regional. Tu cara en las latas locales.", 2000, 30),
     Sponsor("Rebel Combat", "División de combate de Rebel. Imagen de marca internacional.", 2200, 32),
     Sponsor("Vodka Nemov (patrocinio ruso)", "Marca de vodka que patrocina luchadores europeos. Polémico.", 1800, 25),
-    Sponsor("Apuestas BetMMA", "Plataforma de apuestas deportivas. Agresivos con la publicidad.", 2500, 35),
     Sponsor("Unisport Combat", "Gran cadena deportiva. Contrato de embajador regional.", 1700, 26),
     Sponsor("Lince Apparel", "Ropa técnica de alta visibilidad. Te hacen el kit completo.", 1900, 28),
     Sponsor("ProGuard Equipment", "Fabricante de equipos de protección. Contrato de 2 años.", 2100, 30),
@@ -3032,16 +3027,13 @@ Manager({
   // ========================================================================
 
   /// La comisión no te deja pelear: suspensión médica o sanción por dopaje.
-  bool get suspendido => suspensionMedica > 0 || sancionDopaje > 0 || sancionApuestas > 0;
+  bool get suspendido => suspensionMedica > 0 || sancionDopaje > 0;
 
   /// Días que faltan para poder volver a pelear.
-  int get diasDeSuspension => max(max(suspensionMedica, sancionDopaje), sancionApuestas) * 2;
+  int get diasDeSuspension => max(suspensionMedica, sancionDopaje) * 2;
 
   /// Una línea para la interfaz: por qué y cuánto.
   String get textoSuspension {
-    if (sancionApuestas > 0) {
-      return 'Sancionado por amañar una pelea con apuestas: te quedan ${sancionApuestas * 2} días sin pelear.';
-    }
     if (sancionDopaje > 0) {
       return 'Sancionado por dopaje: te quedan ${sancionDopaje * 2} días sin pelear.';
     }
@@ -3470,22 +3462,22 @@ Manager({
     return efecto > 0 && _conMetodo(MetodoEntrenador.lecturaDeRivales) ? efecto * 1.5 : efecto;
   }
 
-  /// Tu cuota contra [rival] (decimal): lo que pagan las casas por tu victoria.
-  double cuotaContra(Fighter rival) =>
-      cuotas(probabilidadDeGanar(currentFighter, rival, localia: scheduledFight == null ? 0 : localiaDeLaPelea)).$1;
+  /// Lo que se espera de ti contra [rival]: la probabilidad de que ganes.
+  double probabilidadContra(Fighter rival) =>
+      probabilidadDeGanar(currentFighter, rival, localia: scheduledFight == null ? 0 : localiaDeLaPelea);
 
   /// Lo que deja haber ganado de tapado o perdido de gran favorito.
-  void _trasLasCuotas(double cuota, {required bool gano, required Fighter rival}) {
+  void _trasElPronostico(double p, {required bool gano, required Fighter rival}) {
     final f = currentFighter;
-    if (gano && esTapado(cuota)) {
+    if (gano && esTapado(p)) {
       bonusReputation += 3;
       pressRating = (pressRating + 3).clamp(0, 100);
       f.gainFollowers(10000);
-      _addSocialNews('Sorpresa: ${f.name} gana a ${rival.name} pagándose a ${textoCuota(cuota)}.');
-    } else if (!gano && esGranFavorito(cuota)) {
+      _addSocialNews('Sorpresa: ${f.name} gana a ${rival.name} siendo el tapado.');
+    } else if (!gano && esGranFavorito(p)) {
       bonusReputation -= 2;
       f.gainFollowers(-3000);
-      _addSocialNews('Batacazo: ${f.name} pierde con ${rival.name} siendo gran favorito (${textoCuota(cuota)}).');
+      _addSocialNews('Batacazo: ${f.name} pierde con ${rival.name} siendo gran favorito.');
     }
   }
 
@@ -6812,427 +6804,6 @@ Manager({
   }
 
   // ========================================================================
-  // --- APUESTAS (lib/apuestas.dart) ---
-  // ========================================================================
-  //
-  // La casa monta eventos de las grandes promotoras activas con peleas de
-  // verdad del mundo; al llegar la fecha se pelean con el motor y se paga.
-  // Tu pelea (o la de tu pupilo) también sale, y apostar en ella puede acabar
-  // en una investigación.
-
-  List<EventoDeApuestas> carteleraDeApuestas = [];
-  List<Apuesta> apuestas = [];
-  int contadorDeApuestas = 0;
-
-  /// El número de la próxima velada de cada promotora (por siglas internas).
-  Map<String, int> numeroDeVelada = {};
-
-  /// La investigación abierta, si la hay.
-  InvestigacionDeApuestas? investigacionDeApuestas;
-
-  /// Avances de sanción por amañar una pelea.
-  int sancionApuestas = 0;
-
-  /// Lo apostado y lo cobrado en toda la carrera.
-  int totalApostado = 0;
-  int totalCobrado = 0;
-
-  int get _hoy => diaAbsoluto(year, month, _diaDelMes);
-
-  /// Lo que hay pendiente de cobrar.
-  List<Apuesta> get apuestasAbiertas => [for (final a in apuestas) if (a.estado == EstadoDeApuesta.abierta) a];
-
-  /// Las promotoras que salen en la casa: las grandes que siguen abiertas.
-  List<League> get ligasDeApuestas {
-    final List<League> l = [for (final x in availableLeagues) if (ligaActiva(x) && x.prestige >= 30) x]
-      ..sort((a, b) => b.prestige.compareTo(a.prestige));
-    return l.take(8).toList();
-  }
-
-  EventoDeApuestas? eventoDeApuestas(String id) => carteleraDeApuestas.where((e) => e.id == id).firstOrNull;
-
-  PeleaDeApuestas? peleaDeApuestas(String evento, String pelea) =>
-      eventoDeApuestas(evento)?.peleas.where((p) => p.id == pelea).firstOrNull;
-
-  /// Cada cuánto monta velada una promotora, en días.
-  static int _cadaCuanto(League l) => l.prestige >= 95 ? 14 : (l.prestige >= 75 ? 28 : 35);
-
-  /// Rellena la cartelera hasta unas semanas vista y pone tu pelea si la hay.
-  void prepararCarteleraDeApuestas({Random? rng}) {
-    final Random r = rng ?? _rng;
-    final Set<String> ocupados = {
-      currentFighter.name,
-      ...companeros,
-      for (final e in carteleraDeApuestas)
-        if (!e.cerrado)
-          for (final p in e.peleas)
-            if (!p.cerrada) ...[p.a, p.b],
-    };
-    for (final l in ligasDeApuestas) {
-      final List<EventoDeApuestas> suyos = [for (final e in carteleraDeApuestas) if (e.liga == l.acronym && !e.propia) e];
-      // La primera, en unos días; las siguientes, cada [_cadaCuanto].
-      int ultimo = suyos.isEmpty ? _hoy + 2 + r.nextInt(_cadaCuanto(l)) - _cadaCuanto(l) : suyos.map((e) => e.momento).reduce(max);
-      while (ultimo <= _hoy + 42) {
-        final int fecha = max(_hoy + 4, ultimo + _cadaCuanto(l));
-        final EventoDeApuestas? e = _montarVelada(l, fecha, ocupados, r);
-        if (e == null) break;
-        carteleraDeApuestas.add(e);
-        suyos.add(e);
-        ultimo = e.momento;
-        if (suyos.length > 3) break;
-      }
-    }
-    _ponerTuPelea();
-    carteleraDeApuestas.sort((a, b) => a.momento.compareTo(b.momento));
-    // Lo cerrado hace más de dos meses se va.
-    carteleraDeApuestas.removeWhere((e) => e.cerrado && e.momento < _hoy - 64);
-  }
-
-  /// Una velada de [l] en el día [momento]: de cuatro a seis peleas de sus
-  /// divisiones, la estelar arriba (por el título si toca).
-  EventoDeApuestas? _montarVelada(League l, int momento, Set<String> ocupados, Random r) {
-    final (int ano, int mes, int dia) = fechaDeDia(momento);
-    final List<String> pesos = {for (final f in mundo) if (ligaDeEtiqueta(f.leagueTag) == l.acronym) f.weightClass}.toList()
-      ..shuffle(r);
-    final int cuantas = l.prestige >= 95 ? 6 : (l.prestige >= 75 ? 5 : 4);
-    final List<PeleaDeApuestas> peleas = [];
-    for (final peso in pesos) {
-      if (peleas.length >= cuantas) break;
-      final List<Fighter> d = _divisionDelMundo(l.acronym, peso)
-          .where((f) => !ocupados.contains(f.name) && puedePelear(f, ano, mes))
-          .toList();
-      if (d.length < 2) continue;
-      final bool titulo =
-          peleas.isEmpty && ligaTieneTitulo(l) && d.first.rank == 0 && d.length > 2 && r.nextInt(100) < 40;
-      final Fighter a, b;
-      if (titulo) {
-        a = d[0];
-        b = d[1 + r.nextInt(min(2, d.length - 1))];
-      } else {
-        final int i = r.nextInt(max(1, min(8, d.length - 1)));
-        if (i + 1 >= d.length) continue;
-        a = d[i];
-        b = d[i + 1];
-      }
-      ocupados.addAll([a.name, b.name]);
-      final int asaltos = titulo || peleas.isEmpty ? 5 : 3;
-      peleas.add(PeleaDeApuestas(
-        id: '${l.acronym}-$momento-${peleas.length}',
-        a: a.name,
-        b: b.name,
-        peso: peso,
-        titulo: titulo,
-        asaltos: asaltos,
-        cuotas: cuotasDeLaPelea(a, b, probabilidadRapida(a, b, asaltos: asaltos, ano: ano, mes: mes), asaltos: asaltos),
-      ));
-    }
-    if (peleas.length < 2) return null;
-    final int n = numeroDeVelada[l.acronym] ?? (l.prestige >= 95 ? 300 + r.nextInt(40) : 40 + r.nextInt(60));
-    numeroDeVelada[l.acronym] = n + 1;
-    final PeleaDeApuestas estelar = peleas.first;
-    final String nombre = estelar.titulo || r.nextBool()
-        ? '${l.siglas} $n'
-        : '${l.siglas} Fight Night: ${estelar.a.split(' ').last} vs ${estelar.b.split(' ').last}';
-    return EventoDeApuestas(id: '${l.acronym}-${diaAbsoluto(ano, mes, dia)}', liga: l.acronym, nombre: nombre, ano: ano, mes: mes, dia: dia, peleas: peleas);
-  }
-
-  /// Tu pelea en la casa (o la de tu pupilo, entrenando): sale mientras esté
-  /// firmada; si se cae, sus apuestas se anulan.
-  void _ponerTuPelea() {
-    final ScheduledFight? s = scheduledFight;
-    final String? id = s == null ? null : 'propia-${s.opponent.name}-${s.targetYear}-${s.targetMonth}-${s.targetWeek}';
-    for (final e in carteleraDeApuestas) {
-      if (e.propia && e.id != id && !e.cerrado) {
-        for (final p in e.peleas) {
-          p.cancelada = true;
-        }
-        _liquidarApuestas();
-      }
-    }
-    if (s == null || id == null || carteleraDeApuestas.any((e) => e.id == id)) return;
-    final League l = currentLeague ?? availableLeagues.first;
-    final int asaltos = asaltosDe(s.opponent);
-    final double pA = probabilidadDeGanar(currentFighter, s.opponent, localia: localiaDeLaPelea);
-    carteleraDeApuestas.add(EventoDeApuestas(
-      id: id,
-      liga: l.acronym,
-      nombre: '${l.siglas}: ${currentFighter.name.split(' ').last} vs ${s.opponent.name.split(' ').last}',
-      ano: s.targetYear,
-      mes: s.targetMonth,
-      dia: s.targetWeek * 2,
-      propia: true,
-      peleas: [
-        PeleaDeApuestas(
-          id: id,
-          a: currentFighter.name,
-          b: s.opponent.name,
-          peso: currentFighter.weightClass,
-          titulo: esPeleaPorTitulo(s.opponent),
-          asaltos: asaltos,
-          cuotas: cuotasDeLaPelea(currentFighter, s.opponent, pA, asaltos: asaltos),
-        ),
-      ],
-    ));
-  }
-
-  /// Haces una apuesta. Devuelve el error, o null si entra.
-  String? apostar(List<Seleccion> sels, int importe) {
-    if (sels.isEmpty) return 'El boleto está vacío.';
-    if (sels.length > kMaxSeleccionesCombinada) return 'Como mucho $kMaxSeleccionesCombinada selecciones por combinada.';
-    if (importe < kApuestaMinima) return 'La apuesta mínima es de \$$kApuestaMinima.';
-    if (importe > kApuestaMaxima) return 'La casa no acepta más de \$$kApuestaMaxima por boleto.';
-    if (importe > money) return 'No tienes saldo suficiente.';
-    if ({for (final s in sels) s.pelea}.length != sels.length) {
-      return 'No se pueden combinar dos selecciones de la misma pelea.';
-    }
-    for (final s in sels) {
-      final PeleaDeApuestas? p = peleaDeApuestas(s.evento, s.pelea);
-      final EventoDeApuestas? e = eventoDeApuestas(s.evento);
-      if (p == null || e == null || p.cerrada || e.momento <= _hoy && !e.propia) {
-        return 'El mercado de ${s.partido} ya está cerrado.';
-      }
-    }
-    final Apuesta a = Apuesta(
-        id: ++contadorDeApuestas, selecciones: [...sels], importe: importe, ano: year, mes: month, dia: _diaDelMes);
-    apuestas.insert(0, a);
-    if (apuestas.length > 150) apuestas.removeRange(150, apuestas.length);
-    apuntar('Apuestas', -importe);
-    totalApostado += importe;
-    // Mucho dinero contra uno mismo mueve las cuotas, y la prensa lo ve.
-    final ScheduledFight? s = scheduledFight;
-    if (s != null && importe >= 5000) {
-      final bool contra = sels.any((x) => x.evento.startsWith('propia-') && vaContra(x.mercado, x.opcion, 'A'));
-      if (contra) {
-        _addSocialNews('Movimientos raros en las apuestas de ${currentFighter.name} contra ${s.opponent.name}: '
-            'entra mucho dinero en contra y la cuota se dispara.');
-      }
-    }
-    return null;
-  }
-
-  /// Paga lo que esté decidido.
-  void _liquidarApuestas() {
-    for (final a in apuestas) {
-      if (a.estado != EstadoDeApuesta.abierta) continue;
-      bool pendiente = false, perdida = false;
-      for (final (i, s) in a.selecciones.indexed) {
-        final PeleaDeApuestas? p = peleaDeApuestas(s.evento, s.pelea);
-        if (p == null) {
-          a.anuladas.add(i);
-          continue;
-        }
-        if (!p.cerrada) {
-          pendiente = true;
-          continue;
-        }
-        final bool? ok = p.acierta(s.mercado, s.opcion);
-        if (ok == null) {
-          a.anuladas.add(i);
-        } else if (!ok) {
-          perdida = true;
-        }
-      }
-      if (perdida) {
-        a.estado = EstadoDeApuesta.perdida;
-      } else if (!pendiente) {
-        if (a.anuladas.length == a.selecciones.length) {
-          a.estado = EstadoDeApuesta.nula;
-          a.cobrado = a.importe;
-        } else {
-          a.estado = EstadoDeApuesta.ganada;
-          a.cobrado = a.posibleCobro;
-        }
-        apuntar('Apuestas', a.cobrado);
-        totalCobrado += a.cobrado;
-      }
-    }
-  }
-
-  /// Cada semana: se pelean las veladas que tocan, se paga y se monta lo
-  /// siguiente; y avanza la investigación si la hay.
-  void _tickApuestas({Random? rng}) {
-    if (!apuestasActivas) return;
-    final Random r = rng ?? _rng;
-    for (final e in carteleraDeApuestas) {
-      if (e.propia || e.cerrado || e.momento > _hoy) continue;
-      final League? l = _ligaPorSiglas(e.liga);
-      for (final p in e.peleas) {
-        if (p.cerrada) continue;
-        final Fighter? a = delMundo(p.a), b = delMundo(p.b);
-        if (l == null || a == null || b == null || ligaDeEtiqueta(a.leagueTag) != e.liga || ligaDeEtiqueta(b.leagueTag) != e.liga) {
-          p.cancelada = true;
-          continue;
-        }
-        final (g, _, metodo, asalto, _) = _disputarEnElMundo(a, b, l, r, titulo: p.titulo);
-        // Sin resultado: todo se anula. Si no, se paga con lo que queda en el
-        // récord (método y asalto de verdad; la descalificación, como KO/TKO).
-        p.resultado = _ultimoMetodoDelMotor.toUpperCase() == 'NC'
-            ? ResultadoDePelea('X', 'DEC', asalto)
-            : ResultadoDePelea(
-                identical(g, a) ? 'A' : 'B',
-                switch (metodo) { MetodoPronosticado.ko => 'KO', MetodoPronosticado.sumision => 'SUB', _ => 'DEC' },
-                metodo == MetodoPronosticado.decision ? p.asaltos : asalto.clamp(1, p.asaltos),
-              );
-        if (identical(p, e.peleas.first)) {
-          final Fighter perdedor = identical(g, a) ? b : a;
-          final String ev = e.nombre;
-          _addSocialNews(p.titulo
-              ? '$ev: ${g.name} gana a ${perdedor.name} y se queda el cinturón.'
-              : metodo == MetodoPronosticado.decision
-                  ? '$ev: ${g.name} gana a ${perdedor.name} a los puntos.'
-                  : metodo == MetodoPronosticado.ko
-                      ? '$ev: ${g.name} gana a ${perdedor.name} por KO en el asalto $asalto.'
-                      : '$ev: ${g.name} gana a ${perdedor.name} por sumisión en el asalto $asalto.');
-        }
-      }
-    }
-    _liquidarApuestas();
-    prepararCarteleraDeApuestas(rng: r);
-    _tickInvestigacion(r);
-  }
-
-  /// Tu pelea ya tiene resultado: se pagan sus apuestas y la unidad de
-  /// integridad mira quién apostó qué.
-  void _trasTuPeleaEnLasApuestas({
-    required bool gano,
-    required bool empate,
-    required String winMethod,
-    required int asalto,
-    required double tuCuota,
-    required int bolsa,
-  }) {
-    final EventoDeApuestas? e = carteleraDeApuestas.where((x) => x.propia && !x.cerrado).firstOrNull;
-    if (e == null) return;
-    final PeleaDeApuestas p = e.peleas.first;
-    final String metodo = metodoDeApuesta(winMethod);
-    p.resultado = ResultadoDePelea(empate ? 'X' : (gano ? 'A' : 'B'), metodo, metodo == 'DEC' ? p.asaltos : asalto.clamp(1, p.asaltos));
-    // Lo apostado en esta pelea, antes de pagar.
-    int aFavor = 0, enContra = 0, cobradoContra = 0;
-    bool clavado = false;
-    final List<Apuesta> suyas = [
-      for (final a in apuestas)
-        if (a.estado == EstadoDeApuesta.abierta && a.selecciones.any((s) => s.pelea == p.id)) a,
-    ];
-    _liquidarApuestas();
-    for (final a in suyas) {
-      final bool contra = a.selecciones.any((s) => s.pelea == p.id && vaContra(s.mercado, s.opcion, 'A'));
-      if (contra) {
-        enContra += a.importe;
-        cobradoContra += a.cobrado;
-        if (a.selecciones.any((s) => s.pelea == p.id && s.mercado == Mercado.metodo && p.acierta(s.mercado, s.opcion) == true)) {
-          clavado = true;
-        }
-      } else {
-        aFavor += a.importe;
-      }
-    }
-    if (aFavor + enContra == 0 || empate) return;
-    final bool enTuContra = enContra > 0;
-    final double prob = probDeInvestigacion(
-      enTuContra: enTuContra,
-      perdiste: !gano,
-      tuCuota: tuCuota,
-      toalla: winMethod.toUpperCase().contains('TOALLA'),
-      primerAsalto: !gano && asalto == 1 && metodo != 'DEC',
-      clavado: clavado,
-      apostado: enTuContra ? enContra : aFavor,
-      bolsa: bolsa,
-    );
-    if (investigacionDeApuestas != null || _rng.nextDouble() > prob) return;
-    final String pelea = '${currentFighter.name} vs ${p.b}';
-    investigacionDeApuestas = InvestigacionDeApuestas(
-      pelea: pelea,
-      indicios: enTuContra && !gano ? (prob + _rng.nextDouble() * 0.2 - 0.1).clamp(0, 1) : 0.2,
-      enTuContra: enTuContra,
-      apostado: enTuContra ? enContra : aFavor,
-      cobrado: cobradoContra,
-      avances: 6 + _rng.nextInt(8),
-    );
-    final String quien = entrenando ? (entrenador?.nombre ?? currentFighter.name) : currentFighter.name;
-    _addSocialNews(entrenando
-        ? 'La comisión atlética abre una investigación por las apuestas en $pelea. Señalan a la esquina de ${currentFighter.name}.'
-        : 'La comisión atlética abre una investigación por las apuestas en $pelea. En el punto de mira, el propio $quien.');
-    _guardarMensaje(Mensaje(
-      de: 'Comisión Atlética',
-      partes: [
-        'Le comunicamos la apertura de un expediente por apuestas en la pelea $pelea.',
-        'Se le notificará la resolución en las próximas semanas.',
-      ],
-      ano: year,
-      mes: month,
-      dia: _diaDelMes,
-      hora: 600 + _rng.nextInt(240),
-      tipo: TipoDeChat.otro,
-    ));
-  }
-
-  /// La investigación se resuelve: archivada, multa o sanción.
-  void _tickInvestigacion(Random r) {
-    if (sancionApuestas > 0) {
-      sancionApuestas--;
-      if (sancionApuestas == 0) _addSocialNews('${currentFighter.name} cumple su sanción por las apuestas y puede volver a pelear.');
-    }
-    final InvestigacionDeApuestas? i = investigacionDeApuestas;
-    if (i == null) return;
-    if (i.avances > 0) {
-      i.avances--;
-      return;
-    }
-    investigacionDeApuestas = null;
-    final Fighter f = currentFighter;
-    final List<String> partes = [];
-    if (!i.enTuContra) {
-      final int multa = max(1000, (i.apostado * 0.5 / 50).round() * 50);
-      apuntar('Multas', -multa);
-      bonusReputation -= 2;
-      promoterSatisfaction = (promoterSatisfaction - 10).clamp(0, 100);
-      _addSocialNews('Multa de \$$multa a ${f.name} por apostar en su propia pelea. La comisión le advierte.');
-      partes.add('Multa de \$$multa por apostar en su propia pelea. Primera advertencia.');
-    } else if (r.nextDouble() > i.indicios) {
-      bonusReputation -= 3;
-      pressRating = (pressRating - 4).clamp(0, 100);
-      _addSocialNews('Se archiva la investigación por las apuestas en ${i.pelea}: no hay pruebas de amaño. '
-          'La sombra de la duda, eso sí, se queda.');
-      partes.add('Expediente archivado por falta de pruebas.');
-    } else {
-      final int dias = diasDeSancionPorAmano(i.indicios);
-      sancionApuestas = max(sancionApuestas, (dias / 2).ceil());
-      final int multa = i.cobrado + max(5000, (i.apostado / 50).round() * 50);
-      apuntar('Multas', -multa);
-      final ScheduledFight? sf = scheduledFight;
-      if (sf != null) {
-        scheduledFight = null;
-        assignedReferee = null;
-        clearWeightCutEffects();
-      }
-      currentOffer = null;
-      final League? liga = _ligaDelJugador;
-      if (f.rank == 0 && liga != null && ligaTieneTitulo(liga)) _despojarPorDopaje();
-      promoterSatisfaction = (promoterSatisfaction - 45).clamp(0, 100);
-      pressRating = (pressRating - 20).clamp(0, 100);
-      bonusReputation -= 15;
-      f.gainFollowers(-25000);
-      final List<ActiveSponsorContract> fuera = [...activeSponsors];
-      activeSponsors.clear();
-      f.morale = (f.morale - 25).clamp(0, 100);
-      _addSocialNews(fuera.isEmpty
-          ? 'ESCÁNDALO: la comisión sanciona a ${f.name} $dias días por amañar ${i.pelea} con apuestas. Multa de \$$multa.'
-          : 'ESCÁNDALO: la comisión sanciona a ${f.name} $dias días por amañar ${i.pelea} con apuestas. Multa de \$$multa '
-              'y sus patrocinadores rompen el contrato.');
-      partes.add('Culpable: $dias días de sanción y multa de \$$multa.');
-    }
-    _guardarMensaje(Mensaje(
-      de: 'Comisión Atlética',
-      partes: partes,
-      ano: year,
-      mes: month,
-      dia: _diaDelMes,
-      hora: 600 + r.nextInt(240),
-      tipo: TipoDeChat.otro,
-    ));
-  }
-
-  // ========================================================================
   // --- MENSAJES, TU HISTORIA Y LA CARTELERA ---
   // ========================================================================
 
@@ -7603,7 +7174,6 @@ Manager({
   /// año, el mundo sigue y cumples años).
   void pasarElMes({Random? rng}) {
     _mesDeLaSegundaVida(rng: rng);
-    _tickApuestas(rng: rng);
     month++;
     week = 1;
     _diaDeLaPromotora(rng: rng);
@@ -7699,10 +7269,6 @@ Manager({
     return null;
   }
 
-  /// El método tal cual lo dio el motor en la última pelea del mundo
-  /// ("NC", "DRAW", "TKO (Cortes)"...): la casa anula las sin resultado.
-  String _ultimoMetodoDelMotor = '';
-
   /// Una pelea entre dos del mundo, con el motor de verdad, y al récord.
   (Fighter, Fighter, MetodoPronosticado, int, String?) _disputarEnElMundo(Fighter a, Fighter b, League liga, Random r,
       {bool titulo = false}) {
@@ -7729,7 +7295,6 @@ Manager({
     final bool ganaA = e.fightWinner == null ? r.nextBool() : e.wonBy(a);
     final Fighter g = ganaA ? a : b, p = ganaA ? b : a;
     final MetodoPronosticado metodo = metodoDe(e.winMethod);
-    _ultimoMetodoDelMotor = e.winMethod;
     final int asalto = metodo == MetodoPronosticado.decision ? e.maxRounds : e.asaltoFinal;
     g.wins++;
     p.losses++;
@@ -14862,9 +14427,9 @@ Manager({
         (kInsider.nombre, kInsider.handle, kInsider.seguidores,
             'Me confirman en el entorno de $yo que el campamento para $rival va según lo previsto. Nada de sustos esta vez.'),
         (kAnalista.nombre, kAnalista.handle, kAnalista.seguidores,
-            'Hilo: por qué $yo contra $rival es más igualada de lo que dicen las apuestas. 1/7'),
+            'Hilo: por qué $yo contra $rival es más igualada de lo que dicen los expertos. 1/7'),
         (kPodcast.nombre, kPodcast.handle, kPodcast.seguidores,
-            'En el episodio de hoy, nuestra apuesta para $yo contra $rival. Hay división en la mesa.'),
+            'En el episodio de hoy, nuestro pronóstico para $yo contra $rival. Hay división en la mesa.'),
         (fan, fanHandle, 200 + rng.nextInt(1800),
             'Ya tengo la entrada para ver a $yo contra $rival. Que nadie me diga que no va a ser una guerra.'),
       ],
@@ -15990,7 +15555,7 @@ Manager({
     // en el último año (antes de que esta pelea entre en el historial).
     final double cabeza = saludCabeza ?? player.currentHeadHealth;
     final ScheduledFight? peleaDeHoy = scheduledFight;
-    final double cuotaDeHoy = cuotaContra(opponent);
+    final double pronostico = probabilidadContra(opponent);
     final bool koReciente = player.history.take(4).any((r) =>
         r.result == 'L' && isKoMethod(r.method) && (year * 12 + month) - (r.ano * 12 + r.mes) <= 12);
     // Para la crónica: dónde estabas antes y cuántos te seguían.
@@ -16196,11 +15761,7 @@ Manager({
     updatePromoterSatisfaction(playerWon, isDraw);
     resolveTrashTalkAfterFight(playerWon);
     if (peleaDeHoy != null && peleaDeHoy.pocoAviso && !sinResultado) _trasPocoAviso(playerWon && !isDraw, opponent);
-    if (!sinResultado && !isDraw) _trasLasCuotas(cuotaDeHoy, gano: playerWon, rival: opponent);
-    if (!sinResultado && apuestasActivas) {
-      _trasTuPeleaEnLasApuestas(
-          gano: playerWon && !isDraw, empate: isDraw, winMethod: winMethod, asalto: round, tuCuota: cuotaDeHoy, bolsa: finalPurse);
-    }
+    if (!sinResultado && !isDraw) _trasElPronostico(pronostico, gano: playerWon, rival: opponent);
     if (!sinResultado) {
       _trasPeleaDelPupilo(gano: playerWon && !isDraw, empate: isDraw, metodo: winMethod, titulo: isTitleFight);
     }

@@ -129,15 +129,6 @@ extension _Movil on _HomeScreenState {
           colors: const [Color(0xFF7FD66A), Color(0xFF2F8F2A)],
           builder: (_) => _appBanco(),
         ),
-        // La casa de apuestas, en todos los modos (oculta por ahora:
-        // `apuestasActivas` en lib/apuestas.dart).
-        if (apuestasActivas)
-        PhoneApp(
-          id: 'apuestas', label: 'Apuestas', icon: Icons.casino,
-          colors: const [Color(0xFF1C9A70), Color(0xFF0D5440)],
-          badge: () => widget.manager.apuestasAbiertas.length,
-          builder: (_) => AppApuestas(manager: widget.manager, alCambiar: () => _recarga(() {})),
-        ),
         PhoneApp(
           id: 'promotora', label: 'Promotora', icon: Icons.assignment,
           colors: const [Color(0xFFFF5C6C), Color(0xFFC21F3A)],

@@ -459,7 +459,7 @@ const Map<String, List<String>> kBancoMensajes = {
   'hater': [
     'Eres un paquete. El próximo te duerme.',
     'Te han regalado todas las peleas. Todo el mundo lo sabe.',
-    'Aposté en tu contra y gané. Sigue así, que me pagas las vacaciones.',
+    'Siempre digo que vas a perder. Algún día acierto.',
     'Retírate ya, que da pena verte.',
     'Cuánto postureo y qué poca pelea.',
   ],

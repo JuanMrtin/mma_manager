@@ -528,8 +528,7 @@ extension _Tarjetas on _HomeScreenState {
               const SizedBox(height: 6),
             ],
             Tx(
-              '${comoLoVen(m.cuotaContra(opponent))}: tú ${textoCuota(m.cuotaContra(opponent))}, él '
-              '${textoCuota(cuotas(probabilidadDeGanar(m.currentFighter, opponent)).$2)}.',
+              '${traducir(comoTeVen(m.probabilidadContra(opponent)))}.',
               style: AppTheme.body(size: 12, color: AppColors.muted),
             ),
             const SizedBox(height: 6),

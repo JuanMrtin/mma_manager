@@ -56,7 +56,7 @@ String nombreDelMetodoPronosticado(MetodoPronosticado m) => switch (m) {
 
 /// Cómo acabó, en los tres cajones del pronóstico.
 MetodoPronosticado metodoDe(String winMethod) {
-  // La descalificación va con el KO/TKO, como en las casas de apuestas.
+  // La descalificación va con el KO/TKO, como en los récords.
   if (isKoMethod(winMethod) || winMethod.toUpperCase().contains('DQ')) return MetodoPronosticado.ko;
   if (winMethod.toUpperCase().contains('SUB')) return MetodoPronosticado.sumision;
   return MetodoPronosticado.decision;
