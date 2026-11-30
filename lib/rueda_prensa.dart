@@ -4,7 +4,7 @@
 // elegirla, y lo que dices se publica.
 import 'dart:math';
 
-enum SituacionPrensa { robo, regalo, tituloGanado, tituloPerdido, rivalidad, granVictoria }
+enum SituacionPrensa { robo, regalo, tituloGanado, tituloPerdido, rivalidad, granVictoria, defensa }
 
 class RespuestaPrensa {
   final String texto;
@@ -51,11 +51,17 @@ SituacionPrensa? situacionTrasPelea({
   required bool esRival,
   required bool finalizo,
   required int rangoRival,
+  bool retuvoTitulo = false,
+  bool eresCampeon = false,
 }) {
   if (polemica) return gano ? SituacionPrensa.regalo : SituacionPrensa.robo;
   if (ganoTitulo) return SituacionPrensa.tituloGanado;
   if (perdioTitulo) return SituacionPrensa.tituloPerdido;
+  // Aviso del jugador: "muchas veces me sale para pedir la pelea por el
+  // cinturón y ya lo tengo". Al campeón se le pregunta por el siguiente.
+  if (retuvoTitulo) return SituacionPrensa.defensa;
   if (esRival && !empate) return SituacionPrensa.rivalidad;
+  if (gano && eresCampeon) return finalizo ? SituacionPrensa.defensa : null;
   if (gano && finalizo && rangoRival <= 5) return SituacionPrensa.granVictoria;
   return null;
 }
@@ -182,6 +188,28 @@ const Map<SituacionPrensa, List<(String, List<RespuestaPrensa>)>> _banco = {
           texto: 'Ya no pienso en {rival}. Miro más arriba.',
           prensa: 1, moral: 1, seguidores: 5000,
           titular: '{yo} pasa página y mira hacia el título',
+        ),
+      ],
+    ),
+  ],
+  SituacionPrensa.defensa: [
+    (
+      'Otra defensa con éxito. ¿Quién es el siguiente?',
+      [
+        RespuestaPrensa(
+          texto: 'El que me pongan. Este cinturón no se esconde de nadie.',
+          prensa: 3, moral: 2, seguidores: 8000,
+          titular: '{yo} retiene el cinturón y espera al siguiente',
+        ),
+        RespuestaPrensa(
+          texto: 'Quiero una superpelea. Aquí ya no queda nadie para mí.',
+          prensa: -2, moral: 2, seguidores: 20000,
+          titular: '{yo} pide una superpelea tras retener el cinturón',
+        ),
+        RespuestaPrensa(
+          texto: '{rival} me lo puso difícil. Vuelvo al gimnasio a mejorar.',
+          prensa: 4, moral: 1,
+          titular: '{yo} reconoce el mérito de {rival}',
         ),
       ],
     ),

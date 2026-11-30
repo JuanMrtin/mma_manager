@@ -25,7 +25,9 @@ void main() {
       'ACL': 'Daud Shaikhaev',
       'OKT': 'Mateusz Legierski',
       'CWL': 'Ieuan Davies',
-      'AMK': 'Alexander Sarnavskiy',
+      // Sarnavskiy ganó el título del wélter de AMC el 4-11-2026 y pasó a ese
+      // peso: el del ligero es del número uno.
+      'AMK': 'Andrey Goncharov',
       'SHO': 'Yuji Yannick Ephoevi',
       'DPT': 'Juri Ohara',
       'RFC': 'Kamil Magomedov',
@@ -45,11 +47,11 @@ void main() {
     });
   });
 
-  test('el top 15 de la UFA es el del ranking oficial (ufc.com, 3-11-2026)', () {
+  test('el top 15 de la UFA es el del ranking oficial (ufc.com, 11-11-2026)', () {
     const oficial = [
       'Justin Gaethje', 'Ilia Topuria', 'Arman Tsarukyan', 'Charles Oliveira', 'Max Holloway',
       'Paddy Pimblett', 'Benoit Saint Denis', 'Quillan Salkilld', 'Mauricio Ruffy', 'Salahdine Parnasse',
-      'Mateusz Gamrot', 'Rafael Fiziev', 'Renato Moicano', 'Tom Nolan', 'Dan Hooker', 'Beneil Dariush',
+      'Mateusz Gamrot', 'Rafael Fiziev', 'Tom Nolan', 'Renato Moicano', 'Dan Hooker', 'Grant Dawson',
     ];
     final top = ligeros('UFA').where((f) => f.rank <= 15).toList()
       ..sort((a, b) => a.rank.compareTo(b.rank));
@@ -178,8 +180,12 @@ void main() {
       expect(base.where((f) => f.name == n), isEmpty, reason: n);
     }
     // Dos personas: récords distintos (25-7 y 15-4; 11-6 en el medio y 13-11
-    // en el ligero).
-    const distintos = {'Douglas Felipe', 'Jin Tae Ho'};
+    // en el ligero). Y del repaso del mosca y el gallo: el mosca Seong Jae Kim
+    // (9-10) no es el ligero Kim Seong-jae (3-2), ni Rui Chen (19-11, JCK) el
+    // pluma de la ONE Chen Rui (10-5), ni Sung Hyun Park (4-2, Black Combat) el
+    // Hyun Sung Park de la UFC (10-2). tool/ligero/al_reves.py junta a los que
+    // tienen el mismo récord.
+    const distintos = {'Douglas Felipe', 'Jin Tae Ho', 'Seong Jae Kim', 'Rui Chen', 'Sung Hyun Park'};
     final vistos = <String, String>{};
     for (final f in base.where((f) => !distintos.contains(f.name))) {
       final clave = (f.name.toLowerCase().split(RegExp(r'[\s-]+'))..sort()).join(' ');

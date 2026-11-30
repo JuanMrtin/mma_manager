@@ -23,6 +23,7 @@ import '../fighter.dart';
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
 import 'kit.dart';
+import 'tx.dart';
 
 enum Minijuego { manoplas, saco, entrada, esquiva }
 
@@ -120,8 +121,8 @@ class _SesionDialogState extends State<_SesionDialog> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text(_titulo(widget.juego).toUpperCase(), style: AppTheme.display(size: 22)),
-            Text(widget.entrenando, style: AppTheme.body(size: 12, color: AppColors.muted)),
+            Tx(_titulo(widget.juego).toUpperCase(), style: AppTheme.display(size: 22)),
+            Tx(widget.entrenando, style: AppTheme.body(size: 12, color: AppColors.muted)),
             const SizedBox(height: 12),
             ...switch (_fase) {
               _Fase.explicacion => _explicacion(),
@@ -135,9 +136,9 @@ class _SesionDialogState extends State<_SesionDialog> {
   }
 
   List<Widget> _explicacion() => [
-        Text(_comoSeJuega(widget.juego), style: AppTheme.body(size: 13, height: 1.45)),
+        Tx(_comoSeJuega(widget.juego), style: AppTheme.body(size: 13, height: 1.45)),
         const SizedBox(height: 8),
-        Text('Tu resultado hace la sesión de ×0,7 (floja) a ×1,3 (perfecta): multiplica lo que '
+        Tx('Tu resultado hace la sesión de ×0,7 (floja) a ×1,3 (perfecta): multiplica lo que '
             'sacarías simulándola, no lo sustituye.',
             style: AppTheme.body(size: 11.5, color: AppColors.muted, height: 1.4)),
         const SizedBox(height: 14),
@@ -159,14 +160,14 @@ class _SesionDialogState extends State<_SesionDialog> {
     final Color c = _colorVeredicto(_precision);
     return [
       Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-        Text('${(_precision * 100).round()}%', style: AppTheme.stat(size: 44, color: c)),
+        Tx('${(_precision * 100).round()}%', style: AppTheme.stat(size: 44, color: c)),
         const SizedBox(width: 12),
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
-          child: Text(_veredicto(_precision).toUpperCase(), style: AppTheme.display(size: 20, color: c)),
+          child: Tx(_veredicto(_precision).toUpperCase(), style: AppTheme.display(size: 20, color: c)),
         ),
       ]),
-      Text('Sesión ×${q.toStringAsFixed(2).replaceAll('.', ',')}: '
+      Tx('Sesión ×${q.toStringAsFixed(2).replaceAll('.', ',')}: '
           '${q >= 1 ? 'más' : 'menos'} probabilidades de mejorar que simulándola.',
           style: AppTheme.body(size: 12.5, color: AppColors.silver, height: 1.4)),
       const SizedBox(height: 14),
@@ -186,7 +187,7 @@ class _Escena extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(instruccion, style: AppTheme.body(size: 12.5, color: AppColors.chalk, weight: FontWeight.w600)),
+      Tx(instruccion, style: AppTheme.body(size: 12.5, color: AppColors.chalk, weight: FontWeight.w600)),
       const SizedBox(height: 8),
       Container(
         height: alto,
@@ -496,7 +497,7 @@ class _EntradaGameState extends State<EntradaGame> with SingleTickerProviderStat
             Icon(_abierto ? Icons.sports_kabaddi : Icons.shield, size: 48,
                 color: _abierto ? tinta : AppColors.muted),
             const SizedBox(height: 8),
-            Text(texto.toUpperCase(),
+            Tx(texto.toUpperCase(),
                 style: AppTheme.display(size: 22, color: _abierto ? AppColors.text : AppColors.muted)),
           ]),
         ),
@@ -590,7 +591,7 @@ class _EsquivaGameState extends State<EsquivaGame> with SingleTickerProviderStat
             alignment: Alignment.bottomCenter,
             child: Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: Text(texto.toUpperCase(), style: AppTheme.display(size: 16, color: AppColors.text)),
+              child: Tx(texto.toUpperCase(), style: AppTheme.display(size: 16, color: AppColors.text)),
             ),
           ),
         ]),
@@ -621,7 +622,7 @@ class _EsquivaGameState extends State<EsquivaGame> with SingleTickerProviderStat
         child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           Icon(icono, size: 16, color: AppColors.text),
           const SizedBox(width: 6),
-          Text(texto.toUpperCase(), style: AppTheme.display(size: 14)),
+          Tx(texto.toUpperCase(), style: AppTheme.display(size: 14)),
         ]),
       ),
     );

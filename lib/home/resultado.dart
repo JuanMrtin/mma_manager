@@ -16,6 +16,11 @@ extension _Resultado on _HomeScreenState {
     String? nota,
     String bono = '',
     int dineroBono = 0,
+    NotaDeActuacion? actuacion,
+    ({String? rival, String Function(OpcionEntrevista) responder})? entrevista,
+    int? tironAntes,
+    int tironAhora = 0,
+    int taquilla = 0,
     required String registro,
   }) {
     return showDialog<void>(
@@ -34,6 +39,11 @@ extension _Resultado on _HomeScreenState {
           nota: nota,
           bono: bono,
           dineroBono: dineroBono,
+          actuacion: actuacion,
+          entrevista: entrevista,
+          tironAntes: tironAntes,
+          tironAhora: tironAhora,
+          taquilla: taquilla,
           registro: registro,
         ),
       ),
@@ -53,6 +63,11 @@ class _SecuenciaResultado extends StatefulWidget {
   final String? nota;
   final String bono;
   final int dineroBono;
+  final NotaDeActuacion? actuacion;
+  final ({String? rival, String Function(OpcionEntrevista) responder})? entrevista;
+  final int? tironAntes;
+  final int tironAhora;
+  final int taquilla;
   final String registro;
 
   const _SecuenciaResultado({
@@ -65,6 +80,11 @@ class _SecuenciaResultado extends StatefulWidget {
     required this.nota,
     required this.bono,
     required this.dineroBono,
+    required this.actuacion,
+    required this.entrevista,
+    required this.tironAntes,
+    required this.tironAhora,
+    required this.taquilla,
     required this.registro,
   });
 
@@ -97,6 +117,11 @@ class _SecuenciaResultadoState extends State<_SecuenciaResultado> {
         nota: widget.nota,
         bono: widget.bono,
         dineroBono: widget.dineroBono,
+        actuacion: widget.actuacion,
+        entrevista: widget.entrevista,
+        tironAntes: widget.tironAntes,
+        tironAhora: widget.tironAhora,
+        taquilla: widget.taquilla,
         registro: widget.registro,
       ),
     );
@@ -117,6 +142,15 @@ class _PantallaResultado extends StatelessWidget {
   final String bono;
   final int dineroBono;
 
+  /// La nota de la actuación y el tirón antes y después (lib/actuacion.dart).
+  final NotaDeActuacion? actuacion;
+  final int? tironAntes;
+  final int tironAhora;
+  final int taquilla;
+
+  /// El micrófono tras ganar (lib/entrevista.dart), o null.
+  final ({String? rival, String Function(OpcionEntrevista) responder})? entrevista;
+
   /// El récord que esta pelea ha movido: el amateur no cuenta en el profesional.
   final String registro;
 
@@ -130,6 +164,11 @@ class _PantallaResultado extends StatelessWidget {
     required this.nota,
     required this.bono,
     required this.dineroBono,
+    required this.actuacion,
+    required this.entrevista,
+    required this.tironAntes,
+    required this.tironAhora,
+    required this.taquilla,
     required this.registro,
   });
 
@@ -168,25 +207,29 @@ class _PantallaResultado extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
             children: [
-              Text(t('officialResult'), style: AppTheme.label(size: 11)),
+              Tx(t('officialResult'), style: AppTheme.label(size: 11)),
               const SizedBox(height: 4),
-              Text(titular, style: AppTheme.display(size: sinResultado ? 44 : 62, color: color)),
+              Tx(titular, style: AppTheme.display(size: sinResultado ? 44 : 62, color: color)),
               const SizedBox(height: 2),
-              Text(_comoAcabo, style: AppTheme.display(size: 18, color: AppColors.chalk, weight: FontWeight.w500)),
+              Tx(_comoAcabo, style: AppTheme.display(size: 18, color: AppColors.chalk, weight: FontWeight.w500)),
               const SizedBox(height: 2),
-              Text('contra ${rival.name}', style: AppTheme.body(size: 13, color: AppColors.muted)),
+              Tx('contra ${rival.name}', style: AppTheme.body(size: 13, color: AppColors.muted)),
               if (sinResultado && engine.motivoSinResultado.isNotEmpty) ...[
                 const SizedBox(height: AppSpace.sm),
-                Text(engine.motivoSinResultado, style: AppTheme.body(size: 13, color: AppColors.chalk, height: 1.4)),
+                Tx(engine.motivoSinResultado, style: AppTheme.body(size: 13, color: AppColors.chalk, height: 1.4)),
               ],
               const SizedBox(height: AppSpace.lg),
               if (nota != null) ...[
-                Text(nota!, style: AppTheme.body(size: 13, color: AppColors.warning)),
+                Tx(nota!, style: AppTheme.body(size: 13, color: AppColors.warning)),
                 const SizedBox(height: AppSpace.md),
               ],
               if (cinturon != _Cinturon.nada) _bandaCinturon(),
               if (bono.isNotEmpty) _bandaBono(),
               _carrera(),
+              if (actuacion != null && !sinResultado) _actuacion(actuacion!),
+              if (entrevista != null && ganaste) _EntrevistaEnLaJaula(rival: entrevista!.rival, responder: entrevista!.responder),
+              // Siempre que haya resultado: un KO rápido también tiene su momento.
+              if (!sinResultado) _momentos(ganaste),
               // Recuperada de una app cerrada: del combate solo queda el final.
               if (engine.strikesA + engine.strikesB > 0) _estadisticas(),
               if (engine.seLeenTarjetas) ...[
@@ -211,9 +254,9 @@ class _PantallaResultado extends StatelessWidget {
     Widget dato(String valor, String etiqueta, {Color color = AppColors.text}) {
       return Expanded(
         child: Column(children: [
-          Text(valor, maxLines: 1, style: AppTheme.stat(size: 20, color: color)),
+          Tx(valor, maxLines: 1, style: AppTheme.stat(size: 20, color: color)),
           const SizedBox(height: 2),
-          Text(etiqueta, maxLines: 1, style: AppTheme.label(size: 8.5)),
+          Tx(etiqueta, maxLines: 1, style: AppTheme.label(size: 8.5)),
         ]),
       );
     }
@@ -238,6 +281,116 @@ class _PantallaResultado extends StatelessWidget {
     );
   }
 
+  /// La nota de la actuación, desglosada, y lo que ha hecho con el tirón.
+  Widget _actuacion(NotaDeActuacion n) {
+    final Color c = n.nota >= 8
+        ? AppColors.gold
+        : (n.nota >= 6 ? AppColors.success : (n.nota >= 4.5 ? AppColors.silver : AppColors.danger));
+    Widget barra(String etiqueta, double v) => Padding(
+          padding: const EdgeInsets.only(bottom: 6),
+          child: Row(children: [
+            SizedBox(width: 62, child: Tx(etiqueta, style: AppTheme.label(size: 8.5))),
+            Expanded(child: GlowBar(value: v / 10, color: c, height: 5)),
+            const SizedBox(width: 8),
+            SizedBox(
+              width: 26,
+              child: Tx(v.toStringAsFixed(1),
+                  textAlign: TextAlign.right, style: AppTheme.stat(size: 12, color: AppColors.silver)),
+            ),
+          ]),
+        );
+    final int? antes = tironAntes;
+    final int cambio = antes == null ? 0 : tironAhora - antes;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpace.sm),
+      child: OctaCard(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Tx('NOTA DE LA ACTUACIÓN', style: AppTheme.label(size: 9.5)),
+                const SizedBox(height: 3),
+                Tx(n.etiqueta.toUpperCase(), style: AppTheme.display(size: 17, color: c)),
+              ]),
+            ),
+            Tx(n.nota.toStringAsFixed(1), style: AppTheme.stat(size: 40, color: c)),
+          ]),
+          const SizedBox(height: 10),
+          barra('ATAQUE', n.ataque),
+          barra('DEFENSA', n.defensa),
+          barra('CONTROL', n.control),
+          barra('FINAL', n.cierre),
+          if (antes != null) ...[
+            const Divider(height: 18, color: AppColors.border),
+            Row(children: [
+              const Icon(Icons.groups, size: 16, color: AppColors.muted),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Tx('Tirón con el público: de $antes a $tironAhora (${nombreDelTiron(tironAhora).toLowerCase()})',
+                    style: AppTheme.body(size: 12.5, color: AppColors.text)),
+              ),
+              Tx(cambio == 0 ? '=' : (cambio > 0 ? '+$cambio' : '$cambio'),
+                  style: AppTheme.stat(
+                      size: 14,
+                      color: cambio > 0 ? AppColors.success : (cambio < 0 ? AppColors.danger : AppColors.muted))),
+            ]),
+            if (taquilla > 0) ...[
+              const SizedBox(height: 6),
+              Row(children: [
+                const Icon(Icons.confirmation_number_outlined, size: 16, color: AppColors.gold),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Tx('Taquilla por tu tirón', style: AppTheme.body(size: 12.5, color: AppColors.text)),
+                ),
+                Tx('+${fmtDinero(taquilla)}', style: AppTheme.stat(size: 14, color: AppColors.gold)),
+              ]),
+            ],
+          ],
+        ]),
+      ),
+    );
+  }
+
+  /// Lo que se verá en el resumen de la tele (lib/momentos.dart).
+  Widget _momentos(bool ganaste) {
+    final List<MomentoClave> ms = momentosClave(
+      engine.asaltos,
+      rival: _apellido(rival.name)[0] + _apellido(rival.name).substring(1).toLowerCase(),
+      comoAcabo: _comoAcabo,
+      asaltoFinal: engine.asaltoFinal,
+      ganaste: ganaste,
+    );
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpace.md),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        AppTheme.sectionHeader('Momentos clave'),
+        OctaCard(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
+          child: Column(children: [
+            for (final x in ms)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  SizedBox(
+                    width: 30,
+                    child: Tx('R${x.asalto}', style: AppTheme.stat(size: 13, color: AppColors.muted)),
+                  ),
+                  Container(
+                    width: 3,
+                    height: 18,
+                    margin: const EdgeInsets.only(right: 10, top: 1),
+                    color: x.tono > 0 ? AppTheme.skin.ink : (x.tono < 0 ? AppTheme.rival : AppColors.border),
+                  ),
+                  Expanded(child: Tx(x.texto, style: AppTheme.body(size: 13, color: AppColors.text, height: 1.35))),
+                ]),
+              ),
+          ]),
+        ),
+      ]),
+    );
+  }
+
   Widget _bandaCinturon() {
     final bool perdido = cinturon == _Cinturon.perdido;
     final Color c = perdido ? AppColors.danger : AppColors.gold;
@@ -254,8 +407,8 @@ class _PantallaResultado extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(titulo.toUpperCase(), style: AppTheme.display(size: 21, color: c)),
-            Text(nombrePeso(yo.weightClass), style: AppTheme.body(size: 12.5, color: AppColors.silver)),
+            Tx(titulo.toUpperCase(), style: AppTheme.display(size: 21, color: c)),
+            Tx(nombrePeso(yo.weightClass), style: AppTheme.body(size: 12.5, color: AppColors.silver)),
           ]),
         ),
       ]),
@@ -272,12 +425,12 @@ class _PantallaResultado extends StatelessWidget {
           const Icon(Icons.star, color: AppColors.gold, size: 22),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(bono.toUpperCase(),
+            child: Tx(bono.toUpperCase(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.display(size: 16, color: AppColors.gold)),
           ),
-          Text('+${fmtDinero(dineroBono)}', style: AppTheme.stat(size: 18, color: AppColors.gold)),
+          Tx('+${fmtDinero(dineroBono)}', style: AppTheme.stat(size: 18, color: AppColors.gold)),
         ]),
       ),
     );
@@ -286,10 +439,10 @@ class _PantallaResultado extends StatelessWidget {
   Widget _estadisticas() {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(children: [
-        Expanded(child: Text(_apellido(yo.name), maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 15, color: AppTheme.skin.ink))),
+        Expanded(child: Tx(_apellido(yo.name), maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 15, color: AppTheme.skin.ink))),
         const SizedBox(width: 10),
         Expanded(
-          child: Text(_apellido(rival.name),
+          child: Tx(_apellido(rival.name),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.right,
@@ -302,7 +455,9 @@ class _PantallaResultado extends StatelessWidget {
         child: Column(children: [
           DuelRow('GOLPES', engine.strikesA, engine.strikesB),
           DuelRow('LIMPIOS', engine.sigStrikesA, engine.sigStrikesB),
+          DuelRow('LANZADOS', engine.sigLanzadosA, engine.sigLanzadosB),
           DuelRow('DERRIBOS', engine.takedownsA, engine.takedownsB),
+          DuelRow('INTENTOS', engine.derribosIntentadosA, engine.derribosIntentadosB),
           DuelRow('CAÍDAS', engine.knockdownsA, engine.knockdownsB),
           DuelRow('SUMISIÓN', engine.subAttemptsA, engine.subAttemptsB),
           DuelRow('CORTES', engine.cutsA.length, engine.cutsB.length),
@@ -322,9 +477,9 @@ class _PantallaResultado extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Row(children: [
-                Text('ASALTO ${r.numero}', style: AppTheme.display(size: 13)),
+                Tx('ASALTO ${r.numero}', style: AppTheme.display(size: 13)),
                 const Spacer(),
-                Text(_comoLoVieron(r), style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+                Tx(_comoLoVieron(r), style: AppTheme.body(size: 11.5, color: AppColors.muted)),
               ]),
               const SizedBox(height: 6),
               DuelRow('LIMPIOS', r.a.golpes, r.b.golpes),
@@ -334,7 +489,7 @@ class _PantallaResultado extends StatelessWidget {
               for (final Falta f in engine.faltas.where((f) => f.asalto == r.numero))
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
-                  child: Text(
+                  child: Tx(
                     '${f.castigo == CastigoFalta.punto ? 'Punto menos' : 'Aviso'} a '
                     '${(f.deA ? yo.name : rival.name).trim().split(' ').last}: ${f.tipo.nombre}',
                     style: AppTheme.body(size: 12, color: AppColors.warning),
@@ -361,4 +516,90 @@ class _PantallaResultado extends StatelessWidget {
   }
 
   String _apellido(String nombre) => nombre.trim().split(RegExp(r'\s+')).last.toUpperCase();
+}
+
+/// La entrevista en la jaula: tres respuestas, se elige una y queda dicha.
+class _EntrevistaEnLaJaula extends StatefulWidget {
+  final String? rival;
+  final String Function(OpcionEntrevista) responder;
+
+  const _EntrevistaEnLaJaula({required this.rival, required this.responder});
+
+  @override
+  State<_EntrevistaEnLaJaula> createState() => _EntrevistaEnLaJaulaState();
+}
+
+class _EntrevistaEnLaJaulaState extends State<_EntrevistaEnLaJaula> {
+  OpcionEntrevista? _dicha;
+  String _titular = '';
+
+  static const Map<OpcionEntrevista, IconData> _iconos = {
+    OpcionEntrevista.agradecer: Icons.favorite_border,
+    OpcionEntrevista.pedirRival: Icons.record_voice_over,
+    OpcionEntrevista.provocar: Icons.campaign,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final List<OpcionEntrevista> opciones = [
+      OpcionEntrevista.agradecer,
+      if (widget.rival != null) OpcionEntrevista.pedirRival,
+      OpcionEntrevista.provocar,
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpace.sm),
+      child: OctaCard(
+        key: const Key('entrevistaJaula'),
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        border: AppColors.gold.withValues(alpha: 0.5),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            const Icon(Icons.mic, size: 18, color: AppColors.gold),
+            const SizedBox(width: 8),
+            Expanded(child: Tx('LA ENTREVISTA EN LA JAULA', style: AppTheme.label(size: 10, color: AppColors.gold))),
+          ]),
+          const SizedBox(height: 8),
+          if (_dicha == null)
+            for (final o in opciones)
+              Pressable(
+                onTap: () {
+                  sfx(Sfx.select);
+                  Haptics.seleccion();
+                  final String t = widget.responder(o);
+                  setState(() {
+                    _dicha = o;
+                    _titular = t;
+                  });
+                },
+                child: Container(
+                  margin: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                  decoration: ShapeDecoration(
+                    color: AppColors.card,
+                    shape: CorteBorder(cut: AppCut.small, side: const BorderSide(color: AppColors.border)),
+                  ),
+                  child: Row(children: [
+                    Icon(_iconos[o], size: 20, color: AppColors.chalk),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Tx(nombreDeOpcion(o, rival: widget.rival).toUpperCase(),
+                            style: AppTheme.display(size: 15)),
+                        const SizedBox(height: 2),
+                        Tx(detalleDeOpcion(o), style: AppTheme.body(size: 12, color: AppColors.muted)),
+                      ]),
+                    ),
+                  ]),
+                ),
+              )
+          else ...[
+            Tx(nombreDeOpcion(_dicha!, rival: widget.rival).toUpperCase(),
+                style: AppTheme.display(size: 16, color: AppColors.gold)),
+            const SizedBox(height: 4),
+            Tx(_titular, style: AppTheme.body(size: 13, color: AppColors.text, height: 1.4)),
+          ],
+        ]),
+      ),
+    );
+  }
 }

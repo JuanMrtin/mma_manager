@@ -44,11 +44,11 @@ void main() {
 
   test('renombrar un peleador se aplica a la base', () async {
     final base = generateDatabase();
-    final uno = base.first.name;
+    // La clave del editor es el nombre del juego, no el que pone un paquete.
+    final uno = base.first.nombreOriginal ?? base.first.name;
 
     await NameOverrides.poner(uno, 'Nombre Elegido');
     final base2 = generateDatabase();
-    NameOverrides.aplicarAPeleadores(base2);
 
     expect(base2.first.name, 'Nombre Elegido');
     expect(base2.where((f) => f.name == 'Nombre Elegido').length, 1,

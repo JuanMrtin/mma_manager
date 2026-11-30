@@ -5,7 +5,7 @@ apellido inventado: Theodore Bashford se apodaba "Bashfield" y Josh Hokit,
 "Hokum". El juego usa el apellido de apodo cuando no hay otro, así que el apodo
 pasa a ser la palabra real que ocupa ese lugar en su nombre.
 
-Lee lib/nombres_reales.dart (nombre de antes → real), corrige
+Lee tool/nombres/nombres_abril.dart (nombre de antes → real), corrige
 lib/fighter_database.dart y apunta el apodo real en tool/nombres/aplicadas.tsv,
 para que al volver a los nombres cambiados antes de publicar vuelva también el
 apodo de antes.

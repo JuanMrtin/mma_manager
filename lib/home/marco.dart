@@ -15,6 +15,11 @@ extension _Marco on _HomeScreenState {
         border: Border(bottom: BorderSide(color: AppColors.border)),
       ),
       child: Row(children: [
+        // Entrenando eres el entrenador: la etiqueta dice tu rol y, si llevas
+        // más de uno (promotora, agencia, la mesa), sirve para cambiar.
+        if (m.entrenando)
+          ChipDeRol(manager: m, actual: Rol.gimnasio, texto: 'Entrenador', alElegir: _irAlRol)
+        else
         Transform(
           transform: Matrix4.skewX(-0.2),
           alignment: Alignment.center,
@@ -24,14 +29,14 @@ extension _Marco on _HomeScreenState {
             child: Transform(
               transform: Matrix4.skewX(0.2),
               alignment: Alignment.center,
-              child: Text(liga?.acronym ?? 'LIBRE',
+              child: Tx(liga?.siglas ?? 'LIBRE',
                   style: AppTheme.display(size: 14, color: skin.onPrimary, spacing: 0.8)),
             ),
           ),
         ),
         const SizedBox(width: 10),
         Expanded(
-          child: Text(m.currentDate,
+          child: Tx(m.currentDate,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTheme.body(size: 12.5, color: AppColors.silver, weight: FontWeight.w500)),
@@ -39,10 +44,19 @@ extension _Marco on _HomeScreenState {
         // Sin botón de anuncio: el dinero por anuncio sale en momentos concretos
         // (saldo bajo, rescate), no como un grifo. El jugador: "dos anuncios al
         // mes es demasiado; como salen está bien, de vez en cuando".
-        Text(fmtDinero(m.money),
+        Tx(fmtDinero(m.money),
             style: AppTheme.stat(size: 20, color: m.money < 0 ? AppColors.danger : AppColors.gold)),
       ]),
     );
+  }
+
+  /// Del gimnasio a otro de tus oficios: la promotora, la agencia o la mesa.
+  void _irAlRol(Rol r) {
+    if (r == Rol.gimnasio || r == Rol.peleador) return;
+    Navigator.of(context)
+        .push(MaterialPageRoute(
+            builder: (_) => DespuesScreen(manager: widget.manager, desdeElGimnasio: true, rolInicial: r)))
+        .then((_) => _recarga(() {}));
   }
 
   /// Navegación de retransmisión: bloques planos, la pestaña activa rellena del
@@ -76,7 +90,7 @@ extension _Marco on _HomeScreenState {
                   ),
               ]),
               const SizedBox(height: 4),
-              Text(texto.toUpperCase(),
+              Tx(texto.toUpperCase(),
                   maxLines: 1,
                   overflow: TextOverflow.clip,
                   softWrap: false,
@@ -108,7 +122,7 @@ extension _Marco on _HomeScreenState {
           height: 58,
           child: Row(children: [
             celda(0, Icons.sports_mma, 'Inicio', punto: hayDecision),
-            celda(1, Icons.person, 'Peleador'),
+            m.entrenando ? celda(1, Icons.groups, 'Establo') : celda(1, Icons.person, 'Peleador'),
             // El móvil se saca del bolsillo: no es una pestaña más.
             Expanded(
               child: Pressable(
@@ -116,7 +130,7 @@ extension _Marco on _HomeScreenState {
                 sonido: Sfx.whoosh,
                 onTap: () => _abrirMovil(),
                 child: Center(
-                  child: Stack(clipBehavior: Clip.none, children: [
+                  child: TutorialAncla(AnclaTutorial.movil, child: Stack(clipBehavior: Clip.none, children: [
                     Container(
                       width: 42,
                       height: 42,
@@ -140,11 +154,11 @@ extension _Marco on _HomeScreenState {
                             borderRadius: BorderRadius.circular(9),
                             border: Border.all(color: AppColors.surface, width: 1.5),
                           ),
-                          child: Text(pendientes > 9 ? '9+' : '$pendientes',
+                          child: Tx(pendientes > 9 ? '9+' : '$pendientes',
                               style: AppTheme.stat(size: 10, color: Colors.white)),
                         ),
                       ),
-                  ]),
+                  ])),
                 ),
               ),
             ),

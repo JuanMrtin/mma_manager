@@ -9,6 +9,8 @@ import 'sfx_service.dart';
 import 'theme/app_theme.dart';
 import 'widgets/anim.dart';
 import 'widgets/kit.dart';
+import 'widgets/tx.dart';
+import 'traduccion/traducir.dart';
 
 /// Editor de nombres, al estilo de los editores de World of Mixed Martial Arts.
 ///
@@ -23,8 +25,10 @@ class NameEditorScreen extends StatefulWidget {
 }
 
 class _NameEditorScreenState extends State<NameEditorScreen> {
-  /// La base solo se genera una vez: son casi 3.000 peleadores.
+  /// La base solo se genera una vez (son once mil peleadores), y otra vez si
+  /// los nombres han cambiado desde fuera (un paquete de la comunidad).
   static List<Fighter>? _base;
+  static int _revisionBase = -1;
 
   final _busquedaCtrl = TextEditingController();
   String _busqueda = '';
@@ -33,7 +37,10 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
   @override
   void initState() {
     super.initState();
-    _base ??= generateDatabase();
+    if (_base == null || _revisionBase != NameOverrides.revision) {
+      _base = generateDatabase();
+      _revisionBase = NameOverrides.revision;
+    }
   }
 
   @override
@@ -49,7 +56,7 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
     final nuevo = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(original, style: AppTheme.display(size: 19)),
+        title: Tx(original, style: AppTheme.display(size: 19)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,17 +69,17 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
               onSubmitted: (v) => Navigator.pop(ctx, v),
             ),
             const SizedBox(height: 10),
-            Text(t('emptyToRestore'), style: AppTheme.body(size: 12, color: AppColors.muted)),
+            Tx(t('emptyToRestore'), style: AppTheme.body(size: 12, color: AppColors.muted)),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text(t('cancel2')),
+            child: Tx(t('cancel2')),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, ctrl.text),
-            child: Text(t('save2')),
+            child: Tx(t('save2')),
           ),
         ],
       ),
@@ -90,7 +97,7 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
         _base!.any((f) => f.name == limpio && (f.nombreOriginal ?? f.name) != original);
     if (repetido) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('Ya hay un peleador que se llama $limpio. Elige otro nombre.'),
+        content: Tx('Ya hay un peleador que se llama $limpio. Elige otro nombre.'),
       ));
       return;
     }
@@ -99,7 +106,7 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
     NameOverrides.aplicarALigas();
     // La base en memoria se regenera para que la lista muestre lo nuevo.
     _base = generateDatabase();
-    NameOverrides.aplicarAPeleadores(_base!);
+    _revisionBase = NameOverrides.revision;
     if (mounted) setState(() {});
   }
 
@@ -107,8 +114,8 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(t('restoreAllQ'), style: AppTheme.display(size: 19)),
-        content: Text(
+        title: Tx(t('restoreAllQ'), style: AppTheme.display(size: 19)),
+        content: Tx(
           'Se borrarán los ${NameOverrides.cuantos} nombres que has cambiado. '
           'La partida no se toca.',
           style: AppTheme.body(size: 14, height: 1.45),
@@ -116,11 +123,11 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('No'),
+            child: const Tx('No'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(t('restore'), style: const TextStyle(color: AppColors.danger)),
+            child: Tx(t('restore'), style: const TextStyle(color: AppColors.danger)),
           ),
         ],
       ),
@@ -129,6 +136,7 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
     await NameOverrides.borrarTodo();
     NameOverrides.aplicarALigas();
     _base = generateDatabase();
+    _revisionBase = NameOverrides.revision;
     if (mounted) setState(() {});
   }
 
@@ -148,12 +156,12 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
       child: Row(children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(actual,
+            Tx(actual,
                 style: AppTheme.body(
                     size: 14,
                     color: cambiado ? AppColors.gold : AppColors.text,
                     weight: FontWeight.w500)),
-            Text(cambiado ? 'Antes: $original, $detalle' : detalle,
+            Tx(cambiado ? 'Antes: $original, $detalle' : detalle,
                 style: AppTheme.body(size: 11.5, color: AppColors.muted)),
           ]),
         ),
@@ -177,7 +185,7 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
       out.add(_fila(
         original: original,
         actual: l.name,
-        detalle: '${l.acronym}  ·  ${l.region}',
+        detalle: '${l.siglas}  ·  ${l.region}',
       ));
     }
     return out;
@@ -188,16 +196,10 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
     if (q.length < 2) return const [];
     final out = <Widget>[];
     for (final f in _base!) {
-      if (!f.name.toLowerCase().contains(q)) continue;
-      // El original es la clave del mapa; si ya está renombrado, hay que
-      // buscarla al revés para no perderla.
-      String original = f.name;
-      for (final e in NameOverrides.todos.entries) {
-        if (e.value == f.name) {
-          original = e.key;
-          break;
-        }
-      }
+      // El original es la clave del mapa: el nombre del juego, que se guarda
+      // aparte cuando el editor o un paquete se lo cambian.
+      final String original = f.nombreOriginal ?? f.name;
+      if (!f.name.toLowerCase().contains(q) && !original.toLowerCase().contains(q)) continue;
       out.add(_fila(
         original: original,
         actual: f.name,
@@ -219,7 +221,7 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
           icon: const Icon(Icons.arrow_back, color: AppColors.silver, size: 20),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Text(t('nameEditor').toUpperCase(), style: AppTheme.display(size: 20)),
+        title: Tx(t('nameEditor').toUpperCase(), style: AppTheme.display(size: 20)),
         actions: [
           if (NameOverrides.hayAlguno)
             IconButton(
@@ -234,7 +236,7 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 14),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             const SizedBox(height: 10),
-            Text('${t('editorNote')}${t('editorNoteTail')}',
+            Tx('${t('editorNote')}${t('editorNoteTail')}',
                 style: AppTheme.body(size: 12.5, height: 1.4)),
             const SizedBox(height: 10),
             Row(children: [
@@ -248,9 +250,9 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
               style: AppTheme.body(size: 14, color: AppColors.text),
               decoration: InputDecoration(
                 isDense: true,
-                hintText: _pestana == 0
+                hintText: traducir(_pestana == 0
                     ? 'Buscar promotora'
-                    : 'Buscar peleador (mínimo 2 letras)',
+                    : 'Buscar peleador (mínimo 2 letras)'),
                 prefixIcon: const Icon(Icons.search, color: AppColors.muted, size: 18),
               ),
               onChanged: (v) => setState(() => _busqueda = v),
@@ -259,7 +261,7 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
             Expanded(
               child: filas.isEmpty
                   ? Center(
-                      child: Text(
+                      child: Tx(
                         _pestana == 1 && _busqueda.trim().length < 2
                             ? 'Escribe al menos 2 letras para buscar\nentre los '
                                 '${_base!.length} peleadores.'
@@ -273,7 +275,7 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
             if (NameOverrides.hayAlguno)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8, top: 4),
-                child: Text('${NameOverrides.cuantos} nombres cambiados',
+                child: Tx('${NameOverrides.cuantos} nombres cambiados',
                     textAlign: TextAlign.center,
                     style: AppTheme.body(size: 11.5, color: AppColors.gold)),
               ),
@@ -302,7 +304,7 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
             side: BorderSide(color: sel ? tinta : AppColors.border),
           ),
         ),
-        child: Text(label.toUpperCase(),
+        child: Tx(label.toUpperCase(),
             style: AppTheme.display(size: 13, color: sel ? AppColors.text : AppColors.muted)),
       ),
     );

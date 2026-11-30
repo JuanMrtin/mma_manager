@@ -1,0 +1,64 @@
+
+ES: Es la última vez: al acabar esta pelea toca sentarse a negociar.
+EN: This is the last time: after this fight it's time to sit down and negotiate.
+PT: É a última vez: depois desta luta é hora de sentar e negociar.
+
+ES: Puede volver a pasar una vez más; luego toca negociar.
+EN: It can happen once more; then it's time to negotiate.
+PT: Pode acontecer mais uma vez; depois é hora de negociar.
+
+ES: Cláusula de campeón: {0} alarga tu contrato una pelea y te sube la bolsa a {1}. {2}
+EN: Champion's clause: {0} extends your contract by one fight and raises your purse to {1}. {2}
+PT: Cláusula de campeão: {0} estende seu contrato em uma luta e aumenta sua bolsa para {1}. {2}
+
+ES: Lo firmaste con cláusula de campeón: mientras tengas el cinturón, {0} puede alargarte el contrato. Te han subido la bolsa un 10%. {1}
+EN: You signed with a champion's clause: as long as you hold the belt, {0} can extend your contract. They've raised your purse 10%. {1}
+PT: Você assinou com cláusula de campeão: enquanto tiver o cinturão, {0} pode estender seu contrato. Aumentaram sua bolsa em 10%. {1}
+
+ES: con cláusula de campeón: con el cinturón se alarga
+EN: with a champion's clause: it extends while you hold the belt
+PT: com cláusula de campeão: estende enquanto tiver o cinturão
+
+ES: {0} quiere ejercer la cláusula de campeón: una pelea más, con subida. Si no quieres seguir atado, la salida es dejar el cinturón vacante.
+EN: {0} wants to exercise the champion's clause: one more fight, with a raise. If you don't want to stay tied down, the way out is to vacate the belt.
+PT: {0} quer exercer a cláusula de campeão: mais uma luta, com aumento. Se não quiser continuar preso, a saída é deixar o cinturão vago.
+
+ES: Cláusula de campeón: {0} sigue en {1} una pelea más.
+EN: Champion's clause: {0} stays in {1} for one more fight.
+PT: Cláusula de campeão: {0} segue no {1} por mais uma luta.
+
+ES: Sigues en {0} una pelea más, con la bolsa a ${1}. {2}
+EN: You stay in {0} for one more fight, with your purse at ${1}. {2}
+PT: Você segue no {0} por mais uma luta, com a bolsa em ${1}. {2}
+
+ES: {0} renuncia al cinturón de {1} para no quedarse atado.
+EN: {0} gives up the {1} belt so as not to stay tied down.
+PT: {0} renuncia ao cinturão do {1} para não ficar preso.
+
+ES: Dejas el cinturón de {0}
+EN: You vacate the {0} belt
+PT: Você deixa o cinturão do {0}
+
+ES: Para no quedarte atado por la cláusula.
+EN: So as not to be tied down by the clause.
+PT: Para não ficar preso pela cláusula.
+
+ES: Dejas el cinturón vacante. Tu contrato con {0} acaba: puedes renovar o buscar otra promotora.
+EN: You vacate the belt. Your contract with {0} ends: you can renew or look for another promotion.
+PT: Você deixa o cinturão vago. Seu contrato com {0} acaba: pode renovar ou buscar outra promotora.
+
+ES: Cláusula de campeón
+EN: Champion's clause
+PT: Cláusula de campeão
+
+ES: quiere alargar tu contrato una pelea más, con la bolsa un 10% más alta. Con el cinturón, la única forma de irte es dejarlo vacante.
+EN: wants to extend your contract by one more fight, with a 10% bigger purse. While you hold the belt, the only way to leave is to vacate it.
+PT: quer estender seu contrato em mais uma luta, com a bolsa 10% maior. Com o cinturão, a única forma de sair é deixá-lo vago.
+
+ES: Seguir y defender
+EN: Stay and defend
+PT: Seguir e defender
+
+ES: Dejar el cinturón e irte
+EN: Vacate the belt and leave
+PT: Deixar o cinturão e sair

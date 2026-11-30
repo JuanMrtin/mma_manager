@@ -1,0 +1,32 @@
+// Configuración común de todos los tests.
+//
+// La base se publica con los nombres retocados y los reales van aparte, en el
+// paquete de la comunidad (paquetes/nombres_reales.json). Los tests se
+// escribieron con los nombres reales ("el campeón del ligero es Ilia
+// Topuria"), así que corren con ese paquete puesto, como lo tendría un
+// jugador que lo ha instalado. Solo los peleadores: las promotoras siguen con
+// los nombres del juego, que es con los que se escribieron los tests.
+//
+// Lo que se publica sin paquete se prueba aparte, en
+// test/nombres_y_paquetes_test.dart, quitando la capa.
+import 'dart:async';
+import 'dart:io';
+
+import 'package:mma_manager/name_overrides.dart';
+import 'package:mma_manager/paquetes.dart';
+
+Future<void> testExecutable(FutureOr<void> Function() testMain) async {
+  ponerPaqueteDeNombresReales();
+  await testMain();
+}
+
+/// Pone en la capa de nombres los peleadores del paquete de los nombres
+/// reales. La usan también los tests que la quitan, para dejarla como estaba.
+void ponerPaqueteDeNombresReales() {
+  final f = File('paquetes/nombres_reales.json');
+  if (!f.existsSync()) return;
+  final r = Paquete.leer(f.readAsStringSync());
+  if (!r.ok) throw StateError('El paquete de los nombres reales no se lee: ${r.errores}');
+  final (capa, _) = fusionarPaquetes([r.paquete!]);
+  NameOverrides.ponerCapa(CapaDeNombres(peleadores: capa.peleadores, apodos: capa.apodos));
+}

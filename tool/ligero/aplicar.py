@@ -21,7 +21,8 @@ import generar  # noqa: E402
 import sherdog  # noqa: E402
 
 PESOS = {'LW': 'Lightweight (155 lbs)', 'WW': 'Welterweight (170 lbs)', 'FW': 'Featherweight (145 lbs)',
-         'BW': 'Bantamweight (135 lbs)', 'FLY': 'Flyweight (125 lbs)'}
+         'BW': 'Bantamweight (135 lbs)', 'FLY': 'Flyweight (125 lbs)', 'MW': 'Middleweight (185 lbs)',
+         'LHW': 'Light Heavyweight (205 lbs)', 'HW': 'Heavyweight (265 lbs)'}
 
 # Lo propio de cada peso. Los campeones salen de los carteles de 2025-26; el
 # top 15 de la UFA, de ufc.com (primer bloque).
@@ -35,8 +36,8 @@ CONFIG = {
         'no_renombrar': {'Benoit Saint Denis', 'Alexander Shabliy', 'Roberto Satoshi Souza', 'Lom-Ali Eskijew'},
         'ufa_top': ['Ilia Topuria', 'Arman Tsarukyan', 'Charles Oliveira', 'Max Holloway', 'Paddy Pimblett',
                     'Benoit Saint Denis', 'Quillan Salkilld', 'Mauricio Ruffy', 'Salahdine Parnasse',
-                    'Mateusz Gamrot', 'Rafael Fiziev', 'Renato Moicano', 'Tom Nolan', 'Dan Hooker',
-                    'Beneil Dariush'],
+                    'Mateusz Gamrot', 'Rafael Fiziev', 'Tom Nolan', 'Renato Moicano', 'Dan Hooker',
+                    'Grant Dawson'],
         'titulo': 'PESO LIGERO, TERCERA PASADA (noviembre de 2026)',
         'titulo_rescate': 'PESO LIGERO, RESCATE POR HISTORIAL (noviembre de 2026)',
         # El ligero ya estaba en la vara de medir de Fight Matrix desde la
@@ -49,6 +50,29 @@ try:
     CONFIG['pluma'] = CONFIG_PLUMA
 except ImportError:
     pass
+try:
+    from espanoles import CONFIG_ESPANOLES  # noqa: E402
+    CONFIG.update(CONFIG_ESPANOLES)
+except ImportError:
+    pass
+# Después de los españoles: el wélter entero sustituye a su pasada española.
+try:
+    from welter import CONFIG_WELTER  # noqa: E402
+    CONFIG['welter'] = CONFIG_WELTER
+except ImportError:
+    pass
+try:
+    from medio import CONFIG_MEDIO  # noqa: E402
+    CONFIG['medio'] = CONFIG_MEDIO
+except ImportError:
+    pass
+# Los cuatro que quedaban, peinados enteros en noviembre de 2026: cada uno en
+# su archivo (mosca.py, gallo.py...), con CONFIG_<PESO>.
+for _peso in ('mosca', 'gallo', 'semipesado', 'pesado'):
+    try:
+        CONFIG[_peso] = getattr(__import__(_peso), 'CONFIG_' + _peso.upper())
+    except (ImportError, AttributeError):
+        pass
 
 
 def poner(linea, campo, valor):
@@ -68,6 +92,9 @@ def main():
     # Sobre un peso ya aplicado: solo entra quien no está (los rescatados por
     # su historial) y se corrige el Road to UFC; lo demás ya se hizo.
     solo_altas = '--solo-altas' in sys.argv
+    # Y con --mover-a ACR,ACR..., también se mueve a esas ligas a quien ya está
+    # pero pelea allí (las promotoras nuevas de noviembre de 2026).
+    mover_a = set(sys.argv[sys.argv.index('--mover-a') + 1].split(',')) if '--mover-a' in sys.argv else set()
     nombre_peso = next((a for a in sys.argv[2:] if a in base.PESOS), 'ligero')
     clase = base.PESOS[nombre_peso]['clase']
     cfg = CONFIG[nombre_peso]
@@ -181,11 +208,11 @@ def main():
         for r in csv.DictReader(open(ruta, encoding='utf-8'), delimiter='\t'):
             manual[r['base']] = r
     usados_por_manual = {base.normal(m['real']) for m in manual.values() if m['real']}
-    # Un nombre que ya es un nombre cambiado de antes (lib/nombres_reales.dart)
+    # Un nombre que ya es un nombre cambiado de antes (tool/nombres/nombres_abril.dart)
     # no puede entrar: una partida guardada lo llevaría al real de otra persona.
     # Pasó con Jordi Ribas, amateur de la AFL, y el antiguo Jordi Ribas, que es
     # Jordi Riba.
-    antiguos = set(re.findall(r'^  "([^"]*)": ', open('lib/nombres_reales.dart', encoding='utf-8').read(), re.M))
+    antiguos = set(re.findall(r'^  "([^"]*)": ', open('tool/nombres/nombres_abril.dart', encoding='utf-8').read(), re.M))
     usados_por_manual |= {base.normal(n) for n in antiguos}
     # Los renombres van antes que las altas: si no, el nombre real entraba como
     # alta y la misma persona quedaba dos veces, con el nombre cambiado y el real.
@@ -203,7 +230,8 @@ def main():
         a = p['accion']
         if p['base_nombre'] in manual:
             continue
-        if solo_altas and a != 'nuevo' and not (a == 'mover' and 'Road to UFC' in p['promotora']):
+        if solo_altas and a != 'nuevo' and not (a == 'mover' and ('Road to UFC' in p['promotora']
+                                                                 or p['destino'] in mover_a)):
             continue
         if a in ('actualizar', 'sin_liga'):
             b = por_nombre[base.normal(p['base_nombre'])]
@@ -232,14 +260,22 @@ def main():
             cuenta['mover' if destino else 'no_mover'] += 1
         elif a == 'cambiar_peso':
             b = por_nombre[base.normal(p['base_nombre'])]
-            if int(p['v'] or 0) < b['v'] or int(p['d'] or 0) < b['d'] or int(p['d'] or 0) - b['d'] > 4:
+            # Otra persona aunque el récord no lo delate (en la base es 0-0).
+            if b['nombre'] in cfg.get('no_cambiar_peso', ()):
+                cuenta['otra_persona'] += 1
+                detalle['otra_persona'].append(f"{b['nombre']} {b['peso']} (a mano)")
+                continue
+            # Comprobado a mano que es la misma persona ('mismo'): el récord
+            # de la base estaba inventado.
+            if b['nombre'] not in cfg.get('mismo', ()) and (
+                    int(p['v'] or 0) < b['v'] or int(p['d'] or 0) < b['d'] or int(p['d'] or 0) - b['d'] > 4):
                 cuenta['otra_persona'] += 1
                 detalle['otra_persona'].append(f"{b['nombre']} {b['peso']} {b['v']}-{b['d']} / {p['v']}-{p['d']}")
                 continue
             # Fight Matrix clasifica a algunos en dos divisiones: manda el peso
             # que les da Sherdog. Si Sherdog los tiene en otro, se quedan.
             f = ficha_sd(p['nombre'])
-            if (f and f.get('clase') and f['clase'] != base.PESOS[nombre_peso]['sherdog']
+            if (f and f.get('clase') and not base.de_este_peso(base.PESOS[nombre_peso], f['clase'])
                     and b['nombre'] not in cfg.get('forzar_peso', ())):
                 cuenta['otro_peso_en_sherdog'] += 1
                 detalle['otro_peso_en_sherdog'].append(f"{b['nombre']} {b['peso']} ({f['clase']})")
@@ -274,7 +310,15 @@ def main():
             f = ficha_sd(p['base_nombre']) if b and base.normal(p['base_nombre']) in sd_url else None
             if not f or not f.get('v') or f.get('pro_peleas') == '0':
                 continue
-            if int(f['v']) - b['v'] > 6 or int(f['d']) - b['d'] > 4:
+            # La ficha se ha buscado solo por el nombre: la de otro peso es de
+            # otra persona (el "Sultan Aliev" mosca de la base no es el wélter
+            # de la UFC de 2019). Pasó en el mosca, noviembre de 2026.
+            if (b['nombre'] not in cfg.get('mismo', ()) and f.get('clase')
+                    and not base.de_este_peso(base.PESOS[nombre_peso], f['clase'])):
+                cuenta['otra_persona'] += 1
+                detalle['otra_persona'].append(f"{b['nombre']} {b['v']}-{b['d']} / {f['v']}-{f['d']} ({f['clase']})")
+                continue
+            if b['nombre'] not in cfg.get('mismo', ()) and (int(f['v']) - b['v'] > 6 or int(f['d']) - b['d'] > 4):
                 cuenta['otra_persona'] += 1
                 detalle['otra_persona'].append(f"{b['nombre']} {b['v']}-{b['d']} / {f['v']}-{f['d']}")
                 continue
@@ -308,6 +352,12 @@ def main():
             sem = generar.semilla(p['nombre'])
             edad = int(float(p['edad'])) if p['edad'] else (19 + sem % 8 if amateur else 24 + sem % 9)
             v, d, e = (0, 0, 0) if amateur else (int(p['v']), int(p['d']), int(p['e'] or 0))
+            # Fight Matrix sin récord (un debutante de Rizin, Santiago Valencia
+            # Mondragon): un 0-0 profesional fuera de la AFL no puede entrar.
+            if not amateur and v + d + e == 0:
+                cuenta['sin_record'] += 1
+                detalle['sin_record'].append(p['nombre'])
+                continue
             if f and not amateur:
                 ko, sub, kr, sr = int(f['ko']), int(f['sub']), int(f['ko_rec']), int(f['sub_rec'])
             else:
@@ -367,7 +417,11 @@ def main():
         if nl is not None:
             texto.append(nl)
     fin = max(i for i, l in enumerate(texto) if l.strip() == '];')
-    if solo_altas:
+    if '--titulo' in sys.argv:
+        cabecera = [f"    // {sys.argv[sys.argv.index('--titulo') + 1]}",
+                    '    // Los del circuito español (Sherdog) que faltaban. Los amateurs',
+                    '    // reales entran con 0-0 como profesionales, todos en la AFL.']
+    elif solo_altas:
         cabecera = [f"    // {cfg['titulo_rescate']}",
                     '    // Extranjeros cuya última promotora no está en el juego, en la última',
                     '    // liga del juego que pisaron desde 2023 (historial de Fight Matrix).']
@@ -393,17 +447,51 @@ def main():
                 o.write(f'{a}\t{b_}\n')
         if cfg['renivelar'] and not solo_altas:
             renivelar(clase, carpeta, cfg.get('ancla'))
+        if cfg.get('anclar'):
+            anclar(clase, cfg['anclar'], cfg['ancla'])
+        if cfg.get('renivelar_puntos'):
+            renivelar(clase, carpeta, solo_puntos=True)
         rankings(clase, cfg)
+        campeones_al_nivel(clase, cfg)
         huecos()
         print('escrito')
 
 
-def renivelar(clase, carpeta, ancla=None):
+def anclar(clase, ligas, ancla):
+    """Pone los profesionales de LIGAS de este peso al nivel que esas ligas
+    tienen en el peso ANCLA (ya medido con Fight Matrix). Para un peso que solo
+    se repasa en el circuito español: las altas llegan con la vara de medir de
+    Fight Matrix y lo que ya había en la AFL y WOW estaba en la escala antigua.
+    Las altas de este bloque no se tocan."""
+    filas, lineas = base.leer()
+    inicio = max((i for i, l in enumerate(lineas) if 'ESPAÑOLES' in l and '//' in l), default=len(lineas))
+    ocho = ['striking', 'grappling', 'submissions', 'takedownDefense', 'power', 'cardio', 'chin', 'fightIq']
+    for liga in ligas:
+        ref = [f['nivel'] for f in filas if f['peso'] == ancla and f['liga'] == liga and f['v'] + f['d'] > 0]
+        propios = [f for f in filas if f['peso'] == clase and f['liga'] == liga and f['v'] + f['d'] > 0
+                   and f['linea'] < inicio]
+        if not ref or not propios:
+            continue
+        delta = sum(ref) / len(ref) - sum(f['nivel'] for f in propios) / len(propios)
+        for f in propios:
+            l = lineas[f['linea']]
+            for k in ocho:
+                l = re.sub(r'\b' + k + r': \d+', f'{k}: {max(35, min(99, round(f["attrs"][k] + delta)))}', l, count=1)
+            lineas[f['linea']] = l
+        print('anclado', liga, round(delta, 1), len(propios))
+    open(base.RUTA, 'w', encoding='utf-8', newline='').write('\n'.join(lineas))
+
+
+def renivelar(clase, carpeta, ancla=None, solo_puntos=False):
     """Pasa un peso a la vara de medir de Fight Matrix (ver generar.nivel).
 
     Quien tiene puntos recibe su nivel y conserva su forma: se mueven sus ocho
     atributos de nivel lo mismo. Quien no los tiene se mueve como la media de su
     liga. Los amateurs (0-0) y las altas ya vienen con su nivel.
+
+    SOLO_PUNTOS: solo quien tiene puntos, sin mover las ligas. Para un peso que
+    solo se repasa en el circuito español, donde Fight Matrix da únicamente los
+    españoles: Fabià Sintes seguía en la UFA con el nivel de WOW.
     """
     filas, lineas = base.leer()
     fm = {base.normal(r['nombre']): r for r in csv.DictReader(
@@ -419,10 +507,10 @@ def renivelar(clase, carpeta, ancla=None):
             objetivo = generar.nivel(f['liga'], f['edad'], f['v'], f['d'], int(r['puntos']))
             f['_delta'] = objetivo - f['nivel']
             deltas.setdefault(f['liga'], []).append(f['_delta'])
-    media = {liga: sum(d) / len(d) for liga, d in deltas.items()}
+    media = {} if solo_puntos else {liga: sum(d) / len(d) for liga, d in deltas.items()}
     # Una liga sin nadie con puntos en este peso se pone al nivel que tiene en
     # el peso de referencia: el M-2 del pluma estaba por encima de la ACA.
-    if ancla:
+    if ancla and not solo_puntos:
         ref, propios = {}, {}
         for f in filas:
             if f['v'] + f['d'] == 0:
@@ -461,7 +549,9 @@ def rankings(clase, cfg):
     """Campeones, el top 15 oficial de la UFA y rankings sin huecos, por liga."""
     UFA_TOP = cfg['ufa_top']
     de = liga_de_etiqueta()
-    CAMPEONES = {de.get(tag, tag): n for tag, n in cfg['campeones'].items()}
+    # Por el nombre sin tildes: "Bartosz Lesko" de la configuración es el
+    # "Bartosz Leśko" de la base (pasó en el semipesado y el de KSW no subió).
+    CAMPEONES = {de.get(tag, tag): base.normal(n) for tag, n in cfg['campeones'].items()}
     filas, lineas = base.leer()
     nuevas = {}
     por_liga = {}
@@ -475,14 +565,16 @@ def rankings(clase, cfg):
 
     for liga, campeon in CAMPEONES.items():
         for f in por_liga.get(liga, []):
-            if f['rank'] == 0 and f['nombre'] != campeon:
+            if f['rank'] == 0 and base.normal(f['nombre']) != campeon:
                 puesto(f, 1)
-            if f['nombre'] == campeon:
+            if base.normal(f['nombre']) == campeon:
                 puesto(f, 0)
     # AFL: el título está vacante; los profesionales, por nivel, y el mejor hace
     # de campeón.
     afl = por_liga.get('AFL', [])
     pros = sorted((f for f in afl if f['v'] + f['d'] > 0), key=lambda f: -f['nivel'])
+    # Salvo que tenga campeón profesional reciente (Joan Arastey, medio).
+    pros.sort(key=lambda f: base.normal(f['nombre']) != CAMPEONES.get('AFL'))
     for i, f in enumerate(pros):
         puesto(f, i if i <= 15 else 99)
     for f in afl:
@@ -500,12 +592,14 @@ def rankings(clase, cfg):
         if not any(1 <= f['rank'] <= 15 for f in fs):
             for i, f in enumerate([f for f in pros if f['rank'] != 0][:15]):
                 puesto(f, i + 1)
-    # UFA: el top 15 oficial.
-    ufa = {f['nombre']: f for f in por_liga.get('UFA', [])}
-    for f in ufa.values():
-        if 1 <= f['rank'] <= 15 and f['nombre'] not in UFA_TOP:
+    # UFA: el top 15 oficial (en un peso que solo se ha repasado en el
+    # circuito español no hay lista, y la UFA se queda como estaba).
+    ufa = {base.normal(f['nombre']): f for f in por_liga.get('UFA', [])}
+    top = [base.normal(n) for n in UFA_TOP]
+    for k, f in ufa.items():
+        if top and 1 <= f['rank'] <= 15 and k not in top:
             puesto(f, 99)
-    for i, n in enumerate(UFA_TOP):
+    for i, n in enumerate(top):
         if n in ufa:
             puesto(ufa[n], i + 1)
     # Un solo campeón por liga: si dos etiquetas de la misma liga traían el
@@ -513,7 +607,7 @@ def rankings(clase, cfg):
     for liga, fs in por_liga.items():
         campeones = sorted((f for f in fs if f['rank'] == 0), key=lambda f: -f['nivel'])
         if liga in CAMPEONES:
-            campeones.sort(key=lambda f: f['nombre'] != CAMPEONES[liga])
+            campeones.sort(key=lambda f: base.normal(f['nombre']) != CAMPEONES[liga])
         for f in campeones[1:]:
             puesto(f, 1)
     # Sin huecos: 1, 2, 3... en el orden que tenían, y quince como mucho.
@@ -525,6 +619,41 @@ def rankings(clase, cfg):
                 puesto(f, r)
     for i, l in nuevas.items():
         lineas[i] = l
+    open(base.RUTA, 'w', encoding='utf-8', newline='').write('\n'.join(lineas))
+
+
+def campeones_al_nivel(clase, cfg):
+    """Un campeón de verdad no puede estar por debajo de su liga. Quien entra
+    solo con su ficha de Sherdog (sin puntos de Fight Matrix) recibe el nivel de
+    un peleador de circuito, 56-64 (generar.nivel): Muhidin Abubakar, campeón
+    de los UAE Warriors con 14-1, quedaba en 64 con la liga en 70. Se le sube
+    al nivel medio de los cinco mejores de su liga, con la misma forma."""
+    de = liga_de_etiqueta()
+    campeones = {de.get(tag, tag): n for tag, n in cfg['campeones'].items()}
+    filas, lineas = base.leer()
+    ocho = ['striking', 'grappling', 'submissions', 'takedownDefense', 'power', 'cardio', 'chin', 'fightIq']
+    por_liga = {}
+    for f in filas:
+        if f['peso'] == clase and f['v'] + f['d'] > 0:
+            por_liga.setdefault(de.get(f['liga'], f['liga']), []).append(f)
+    subidos = []
+    for liga, nombre in campeones.items():
+        fs = por_liga.get(liga, [])
+        c = next((f for f in fs if base.normal(f['nombre']) == base.normal(nombre) and f['rank'] == 0), None)
+        otros = sorted((f['nivel'] for f in fs if f is not c), reverse=True)[:5]
+        if not c or not otros:
+            continue
+        objetivo = sum(otros) / len(otros)
+        if c['nivel'] >= objetivo - 1:
+            continue
+        delta = objetivo - c['nivel']
+        l = lineas[c['linea']]
+        for k in ocho:
+            v = max(35, min(99, round(c['attrs'][k] + delta)))
+            l = re.sub(r'\b' + k + r': \d+', f'{k}: {v}', l, count=1)
+        lineas[c['linea']] = l
+        subidos.append(f"{nombre} ({liga}) {c['nivel']:.0f}->{objetivo:.0f}")
+    print('campeones al nivel de su liga:', subidos)
     open(base.RUTA, 'w', encoding='utf-8', newline='').write('\n'.join(lineas))
 
 
@@ -540,11 +669,17 @@ def huecos():
     for f in filas:
         grupos.setdefault((f['peso'], de.get(f['liga'], f['liga'])), []).append(f)
     cambios = 0
-    for fs in grupos.values():
+    for (peso, liga), fs in grupos.items():
         ranked = sorted((f for f in fs if 1 <= f['rank'] <= 15), key=lambda f: (f['rank'], -f['nivel']))
         if len(ranked) < 15:
             libres = sorted((f for f in fs if f['rank'] > 15 and f['v'] + f['d'] > 0), key=lambda f: -f['nivel'])
             ranked += libres[:15 - len(ranked)]
+        # Una liga con cinturón cuyo campeón se fue a otro peso: sube el número
+        # uno (Miguel Navarro, campeón del ligero de la AFL, pelea en el wélter).
+        if liga != 'DWC' and ranked and not any(f['rank'] == 0 for f in fs):
+            campeon = ranked.pop(0)
+            lineas[campeon['linea']] = re.sub(r'\.\.rank=\d+', '..rank=0', lineas[campeon['linea']])
+            cambios += 1
         for i, f in enumerate(ranked):
             if f['rank'] != i + 1:
                 lineas[f['linea']] = re.sub(r'\.\.rank=\d+', f'..rank={i + 1}', lineas[f['linea']])

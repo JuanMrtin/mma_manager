@@ -2,12 +2,17 @@
 // pantallas solo digan QUÉ enseñan, nunca cómo se pinta.
 import 'package:flutter/material.dart';
 
+import '../app_lang.dart';
 import '../fighter.dart';
+import '../nacionalidad.dart';
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/promo_skin.dart';
 import 'anim.dart';
 import 'glow_bar.dart';
+import 'tx.dart';
+// El nombre de cada peso vive en lib/peso.dart (lo usa también Manager).
+export '../peso.dart' show nombrePeso;
 
 /// `$184.5K`, `$1.2M`. Pensado para que quepa siempre.
 String fmtDinero(int v) {
@@ -18,18 +23,6 @@ String fmtDinero(int v) {
   return '$signo\$$a';
 }
 
-/// Nombre de la categoría de peso para enseñar. La base guarda el inglés.
-String nombrePeso(String w) {
-  if (w.startsWith('Flyweight')) return 'Peso mosca';
-  if (w.startsWith('Bantamweight')) return 'Peso gallo';
-  if (w.startsWith('Featherweight')) return 'Peso pluma';
-  if (w.startsWith('Lightweight')) return 'Peso ligero';
-  if (w.startsWith('Welterweight')) return 'Peso wélter';
-  if (w.startsWith('Middleweight')) return 'Peso medio';
-  if (w.startsWith('Light Heavyweight')) return 'Peso semipesado';
-  if (w.startsWith('Heavyweight')) return 'Peso pesado';
-  return w;
-}
 
 /// Tarjeta estándar: plana, de lados rectos y filo fino.
 class OctaCard extends StatelessWidget {
@@ -110,8 +103,12 @@ class PanelCard extends StatelessWidget {
                   Icon(icono, color: c, size: 14),
                   const SizedBox(width: 6),
                 ],
+                // Sin cifra a la derecha, el título usa todo el ancho; con ella,
+                // hasta tres quintos (antes, solo la mitad: se cortaba).
                 Flexible(
-                  child: Text(etiqueta.toUpperCase(),
+                  flex: extra != null ? 3 : 1,
+                  fit: extra != null ? FlexFit.loose : FlexFit.tight,
+                  child: Tx(etiqueta.toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.display(size: 12.5, color: c, spacing: 0.9)),
@@ -119,14 +116,14 @@ class PanelCard extends StatelessWidget {
                 if (extra != null) ...[
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(extra!.toUpperCase(),
+                    flex: 2,
+                    child: Tx(extra!.toUpperCase(),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.right,
                         style: AppTheme.label(size: 10)),
                   ),
-                ] else
-                  const Spacer(),
+                ],
                 if (trailing != null) ...[const SizedBox(width: 8), trailing!],
               ]),
             ),
@@ -202,7 +199,7 @@ class CtaButton extends StatelessWidget {
                     Icon(icon, color: tinta, size: 19),
                     const SizedBox(width: 9),
                   ],
-                  Text(label.toUpperCase(),
+                  Tx(label.toUpperCase(),
                       maxLines: 1,
                       style: AppTheme.display(size: 18, color: tinta, spacing: 1.2)),
                   if (siguiente) ...[
@@ -267,7 +264,7 @@ class GhostButton extends StatelessWidget {
                     Icon(icon, color: tinta, size: 17),
                     const SizedBox(width: 8),
                   ],
-                  Text(label.toUpperCase(),
+                  Tx(label.toUpperCase(),
                       maxLines: 1,
                       style: AppTheme.display(size: 15, color: tinta, spacing: 1, weight: FontWeight.w600)),
                 ]),
@@ -327,10 +324,10 @@ class FilaLinea extends StatelessWidget {
               ],
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(titulo.toUpperCase(), style: AppTheme.display(size: 17)),
+                  Tx(titulo.toUpperCase(), style: AppTheme.display(size: 17)),
                   if (detalle != null) ...[
                     const SizedBox(height: 1),
-                    Text(detalle!, style: AppTheme.body(size: 12.5, color: colorDetalle ?? AppColors.muted)),
+                    Tx(detalle!, style: AppTheme.body(size: 12.5, color: colorDetalle ?? AppColors.muted)),
                   ],
                 ]),
               ),
@@ -367,7 +364,11 @@ class TagChip extends StatelessWidget {
           Icon(icono, color: tinta, size: 11),
           const SizedBox(width: 4),
         ],
-        Text(texto, style: AppTheme.label(size: 10, color: tinta)),
+        // Un texto largo ("Esquina: Tu Hermano (Amateur)") no puede salirse.
+        Flexible(
+          child: Tx(texto,
+              maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.label(size: 10, color: tinta)),
+        ),
       ]),
     );
   }
@@ -405,7 +406,7 @@ class RankBadge extends StatelessWidget {
           alignment: Alignment.center,
           child: campeon
               ? Icon(Icons.emoji_events, color: tinta, size: height * 0.58)
-              : Text(sinRanking ? 'NR' : '#$rank',
+              : Tx(sinRanking ? 'NR' : '#$rank',
                   style: AppTheme.stat(size: height * 0.5, color: tinta)),
         ),
       ),
@@ -439,7 +440,8 @@ class ResultMark extends StatelessWidget {
             cut: size * 0.22,
             side: v ? BorderSide.none : BorderSide(color: c.withValues(alpha: 0.65))),
       ),
-      child: Text(v ? 'V' : (d ? 'D' : (resultado == 'NC' ? 'NC' : 'E')),
+      // Las iniciales: victoria, derrota y empate; en inglés, W, L y D.
+      child: Tx(resultado == 'NC' ? 'NC' : (appLang == 'en' ? (v ? 'W' : (d ? 'L' : 'D')) : (v ? 'V' : (d ? 'D' : 'E'))),
           style: AppTheme.stat(size: size * (resultado == 'NC' ? 0.4 : 0.56), color: v ? AppColors.bg : c)),
     );
   }
@@ -492,10 +494,10 @@ class MiniMeter extends StatelessWidget {
           const SizedBox(width: 5),
         ],
         Expanded(
-          child: Text(label.toUpperCase(),
+          child: Tx(label.toUpperCase(),
               maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.label(size: 10)),
         ),
-        Text(valor, style: AppTheme.stat(size: 14, color: color)),
+        Tx(valor, style: AppTheme.stat(size: 14, color: color)),
       ]),
       const SizedBox(height: 5),
       GlowBar(value: fraccion, color: color, height: 6),
@@ -520,7 +522,7 @@ class StatLine extends StatelessWidget {
       child: Row(children: [
         SizedBox(
           width: 108,
-          child: Text(label,
+          child: Tx(label,
               maxLines: 1, overflow: TextOverflow.ellipsis,
               style: AppTheme.body(size: 12.5, color: AppColors.silver)),
         ),
@@ -528,7 +530,7 @@ class StatLine extends StatelessWidget {
         const SizedBox(width: 10),
         SizedBox(
           width: 26,
-          child: Text('$valor', textAlign: TextAlign.right, style: AppTheme.stat(size: 15, color: c)),
+          child: Tx('$valor', textAlign: TextAlign.right, style: AppTheme.stat(size: 15, color: c)),
         ),
       ]),
     );
@@ -569,7 +571,7 @@ class FighterMark extends StatelessWidget {
         color: color.withValues(alpha: 0.16),
         shape: OctagonBorder(cut: size * 0.28, side: BorderSide(color: color, width: 1.5)),
       ),
-      child: Text(_iniciales, style: AppTheme.display(size: size * 0.42, color: color, spacing: 0)),
+      child: Tx(_iniciales, style: AppTheme.display(size: size * 0.42, color: color, spacing: 0)),
     );
   }
 }
@@ -588,7 +590,7 @@ class EmptyNote extends StatelessWidget {
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         Icon(icono, color: AppColors.faint, size: 26),
         const SizedBox(height: 8),
-        Text(texto, textAlign: TextAlign.center, style: AppTheme.body(size: 13, color: AppColors.muted)),
+        Tx(texto, textAlign: TextAlign.center, style: AppTheme.body(size: 13, color: AppColors.muted)),
       ]),
     );
   }
@@ -664,18 +666,31 @@ class _Esquina extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (nombre.isNotEmpty)
-          Text(nombre.toUpperCase(),
+          Tx(nombre.toUpperCase(),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTheme.display(
                   size: grande * 0.55, color: tinta.withValues(alpha: 0.82), weight: FontWeight.w500)),
-        Text(apellido.toUpperCase(),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            textAlign: derecha ? TextAlign.right : TextAlign.left,
-            style: AppTheme.display(size: grande, color: tinta, spacing: 0.3).copyWith(height: 1.05)),
+        // Un apellido de una sola palabra no se parte ("NURLANO / VICH"): se
+        // encoge hasta caber. Uno compuesto sí puede ir en dos líneas.
+        if (!apellido.trim().contains(' '))
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: derecha ? Alignment.centerRight : Alignment.centerLeft,
+            child: Tx(apellido.toUpperCase(),
+                maxLines: 1,
+                softWrap: false,
+                style: AppTheme.display(size: grande, color: tinta, spacing: 0.3).copyWith(height: 1.05)),
+          )
+        else
+          Tx(apellido.toUpperCase(),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              textAlign: derecha ? TextAlign.right : TextAlign.left,
+              style: AppTheme.display(size: grande, color: tinta, spacing: 0.3).copyWith(height: 1.05)),
         const SizedBox(height: 3),
-        Text('${f.wins}-${f.losses}-${f.draws}', style: AppTheme.stat(size: grande * 0.62, color: tinta)),
+        Tx('${f.pais.isEmpty ? '' : '${codigoDePais(f.pais)}  '}${f.wins}-${f.losses}-${f.draws}',
+            style: AppTheme.stat(size: grande * 0.62, color: tinta)),
       ],
     );
   }
@@ -719,7 +734,7 @@ class FightPoster extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
             Row(children: [
               Expanded(
-                child: Text(cabecera.toUpperCase(),
+                child: Tx(cabecera.toUpperCase(),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.label(size: 10, color: Colors.white.withValues(alpha: 0.85))),
@@ -737,7 +752,7 @@ class FightPoster extends StatelessWidget {
                   child: Container(
                     color: AppColors.bg,
                     padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-                    child: Text('VS', style: AppTheme.display(size: 15, spacing: 1)),
+                    child: Tx('VS', style: AppTheme.display(size: 15, spacing: 1)),
                   ),
                 ),
               ),
@@ -745,7 +760,7 @@ class FightPoster extends StatelessWidget {
             ]),
             if (pie != null) ...[
               const SizedBox(height: 10),
-              Text(pie!,
+              Tx(pie!,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
@@ -786,13 +801,13 @@ class DuelRow extends StatelessWidget {
         )),
         SizedBox(
           width: 28,
-          child: Text('$a',
+          child: Tx('$a',
               textAlign: TextAlign.right,
               style: AppTheme.stat(size: 14, color: ganaA ? AppColors.text : AppColors.muted)),
         ),
         SizedBox(
           width: 76,
-          child: Text(label,
+          child: Tx(label,
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -800,7 +815,7 @@ class DuelRow extends StatelessWidget {
         ),
         SizedBox(
           width: 28,
-          child: Text('$b', style: AppTheme.stat(size: 14, color: ganaB ? AppColors.text : AppColors.muted)),
+          child: Tx('$b', style: AppTheme.stat(size: 14, color: ganaB ? AppColors.text : AppColors.muted)),
         ),
         Expanded(child: Align(
           alignment: Alignment.centerLeft,
@@ -846,16 +861,16 @@ class TaleOfTheTape extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 3),
           child: Row(children: [
             Expanded(
-              child: Text(kilos(a),
+              child: Tx(kilos(a),
                   textAlign: TextAlign.right,
                   style: AppTheme.stat(size: 14, color: a > b ? AppColors.text : AppColors.muted)),
             ),
             SizedBox(
               width: 76,
-              child: Text('PESO', textAlign: TextAlign.center, style: AppTheme.label(size: 9.5)),
+              child: Tx('PESO', textAlign: TextAlign.center, style: AppTheme.label(size: 9.5)),
             ),
             Expanded(
-              child: Text(kilos(b), style: AppTheme.stat(size: 14, color: b > a ? AppColors.text : AppColors.muted)),
+              child: Tx(kilos(b), style: AppTheme.stat(size: 14, color: b > a ? AppColors.text : AppColors.muted)),
             ),
           ]),
         ),
@@ -872,3 +887,136 @@ class TaleOfTheTape extends StatelessWidget {
 
 /// Atajo para quien solo necesita la piel actual en un `const`-libre.
 PromoSkin get skinActual => PromoSkin.current;
+
+/// Un capítulo de una pantalla larga: cabecera con icono, título, una línea
+/// que resume lo de dentro y una cifra destacada; se pliega y se despliega.
+/// Aviso del jugador: "mejora la interfaz para que con tantas cosas se siga
+/// viendo bien y que todo parezca importante". Plegado, se ve de un vistazo
+/// cómo va; desplegado, todo lo de dentro. Se acuerda de cómo lo dejaste.
+class SeccionPlegable extends StatefulWidget {
+  /// Clave para recordar si estaba abierta (durante la partida).
+  final String id;
+  final String titulo;
+  final IconData icono;
+
+  /// Cómo va lo de dentro, en una línea.
+  final String resumen;
+
+  /// Una cifra a la derecha (plazas, avisos...), opcional.
+  final String? cifra;
+
+  /// Algo que pide tu atención dentro: la cabecera se marca en oro.
+  final bool aviso;
+  final bool abiertaAlEmpezar;
+  final List<Widget> children;
+
+  const SeccionPlegable({
+    super.key,
+    required this.id,
+    required this.titulo,
+    required this.icono,
+    required this.resumen,
+    required this.children,
+    this.cifra,
+    this.aviso = false,
+    this.abiertaAlEmpezar = false,
+  });
+
+  /// Cuáles están abiertas ahora (por [id]).
+  static final Map<String, bool> abiertas = {};
+
+  @override
+  State<SeccionPlegable> createState() => _SeccionPlegableState();
+}
+
+class _SeccionPlegableState extends State<SeccionPlegable> {
+  late bool _abierta = SeccionPlegable.abiertas[widget.id] ?? widget.abiertaAlEmpezar;
+
+  @override
+  void initState() {
+    super.initState();
+    SeccionPlegable.abiertas[widget.id] = _abierta;
+  }
+
+  void _alternar() {
+    Haptics.seleccion();
+    setState(() {
+      _abierta = !_abierta;
+      SeccionPlegable.abiertas[widget.id] = _abierta;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Color c = widget.aviso ? AppColors.gold : AppTheme.skin.ink;
+    final Duration d = AppMotion.of(context, AppMotion.quick);
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpace.sm, bottom: AppSpace.sm),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Semantics(
+          button: true,
+          expanded: _abierta,
+          child: GestureDetector(
+            key: Key('seccion-${widget.id}'),
+            behavior: HitTestBehavior.opaque,
+            onTap: _alternar,
+            child: Container(
+              decoration: AppTheme.panel(
+                gradient: LinearGradient(colors: [
+                  c.withValues(alpha: _abierta ? 0.20 : 0.12),
+                  AppColors.card,
+                ], stops: const [0, 0.65]),
+                border: c.withValues(alpha: _abierta ? 0.55 : 0.30),
+              ),
+              padding: const EdgeInsets.fromLTRB(12, 11, 10, 11),
+              child: Row(children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: ShapeDecoration(
+                    color: c.withValues(alpha: 0.16),
+                    shape: CorteBorder(cut: AppCut.small, side: BorderSide(color: c.withValues(alpha: 0.5))),
+                  ),
+                  child: Icon(widget.icono, color: c, size: 19),
+                ),
+                const SizedBox(width: 11),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Tx(widget.titulo.toUpperCase(),
+                        maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 17)),
+                    const SizedBox(height: 1),
+                    Tx(widget.resumen,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.body(size: 11.5, color: AppColors.silver)),
+                  ]),
+                ),
+                if (widget.cifra != null) ...[
+                  const SizedBox(width: 8),
+                  Tx(widget.cifra!, style: AppTheme.stat(size: 17, color: c)),
+                ],
+                const SizedBox(width: 4),
+                AnimatedRotation(
+                  turns: _abierta ? 0.5 : 0,
+                  duration: d,
+                  child: const Icon(Icons.expand_more, color: AppColors.muted),
+                ),
+              ]),
+            ),
+          ),
+        ),
+        AnimatedSize(
+          duration: d,
+          curve: AppMotion.enter,
+          alignment: Alignment.topCenter,
+          child: _abierta
+              ? Padding(
+                  padding: const EdgeInsets.only(top: AppSpace.sm),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.children),
+                )
+              : const SizedBox(width: double.infinity),
+        ),
+      ]),
+    );
+  }
+}

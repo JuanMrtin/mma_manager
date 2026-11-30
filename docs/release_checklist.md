@@ -1,44 +1,94 @@
-# Checklist para publicar MMA Manager (Android)
+# Checklist para publicar BeStar MMA (Android)
 
-El código ya está preparado. Lo que queda son pasos que solo puedes hacer tú: cuentas, claves y
-textos legales.
+Actualizada el 30 de noviembre de 2026. El código está preparado; lo que queda son pasos que solo
+puedes hacer tú (cuentas, claves, capturas) y el APK/AAB, que se construye al final.
 
 ## 1. Ya hecho en el código
-- [x] Consentimiento RGPD/UMP al iniciar, y "Opciones de privacidad de anuncios" en Ajustes (solo aparece si el formulario lo exige).
-- [x] Sin anuncio no hay recompensa simulada en release: solo en depuración.
-- [x] `applicationId` `com.mmamanager.game` (cámbialo antes de publicar si quieres otro: después no se puede). El `namespace` sigue siendo `com.example.mma_manager` y no afecta a la tienda.
+- [x] `applicationId` y `namespace` **`com.bestar.mma`** (no se puede cambiar una vez publicada).
+- [x] Versión `1.0.0+1` en `pubspec.yaml` (nombre 1.0.0, código 1). Súbela en cada envío a la tienda.
 - [x] Firma de release leída de `android/key.properties` (plantilla: `android/key.properties.example`).
-- [x] Icono y arranque oscuro (`python tool/icon/build_icon.py` los regenera). Icono de 512 px en `docs/store/icon_512.png`.
+      `key.properties` y los `.jks` están en `android/.gitignore`. **El AAB no se construye sin la clave
+      buena**: falla con un aviso en vez de firmarse con la de depuración. El APK de pruebas sí.
+- [x] Consentimiento RGPD/UMP al iniciar, y "Opciones de privacidad de anuncios" en Ajustes.
+- [x] Sin anuncio no hay recompensa simulada en release: solo en depuración.
+- [x] Icono y arranque oscuro (`python tool/icon/build_icon.py`). Icono de 512 px en `docs/store/icon_512.png`.
+- [x] Gráfico de funciones de 1024 x 500 en español, inglés y portugués: `docs/store/feature_graphic*.png`
+      (`python tool/icon/build_feature.py`).
 - [x] Guardado con copia de seguridad y registro de errores en Ajustes.
+- [x] Nombres: peleadores y promotoras retocados dentro del juego; los reales van fuera, en el paquete de
+      la comunidad (sección 7). Las redes del juego ya no citan cuentas ni periodistas reales: los medios
+      y firmas son inventados (`lib/medios.dart`).
+- [x] Guía del juego al día (app Guía del móvil), con su parte de entrenador, que se abre sola la
+      primera vez que entras entrenando.
+- [x] Política de privacidad (`docs/privacy_policy.md`) y su página lista para colgar
+      (`docs/privacidad/index.html`), con el contacto Altanovagames@gmail.com.
+- [x] Ficha de la tienda en tres idiomas: `docs/store_listing.md`.
+- [x] Juego entero en español, inglés y portugués. La primera vez sale el idioma del móvil (español
+      también para catalán, gallego y euskera; inglés para el resto) y se cambia en Ajustes. Antes de
+      cada envío: `flutter test test/traduccion_test.dart` (falla si hay texto sin traducir). En la
+      ficha de Play Console, declarar los tres idiomas.
 
 ## 2. Firma
-1. Crea la clave. Guarda el .jks y las contraseñas en un sitio seguro: si la pierdes no podrás actualizar la app.
-   `keytool -genkey -v -keystore android/mmamanager-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias mmamanager`
-2. Copia `android/key.properties.example` a `android/key.properties` y rellénalo.
-3. Construye: `flutter build appbundle --release` genera `build/app/outputs/bundle/release/app-release.aab`.
+1. Crea la clave: `powershell -ExecutionPolicy Bypass -File android\crear_clave.ps1`. Pide una contraseña
+   y deja `android/bestar-release.jks` y `android/key.properties`, que git ignora. Guarda una copia de los
+   dos fuera del ordenador: sin la clave no se pueden subir actualizaciones.
+2. En Play Console, deja activada la firma de apps de Google Play (Play App Signing): tu clave es la de
+   subida y Google guarda la de firma (si pierdes la tuya, se puede pedir otra).
+3. Construye: `flutter build appbundle --release` deja `build/app/outputs/bundle/release/app-release.aab`.
 
 ## 3. AdMob
-- [ ] Crea la app y dos bloques (intersticial y recompensado) en AdMob.
-- [ ] `android/app/src/main/AndroidManifest.xml`: sustituye el App ID de prueba. Si es inválido, la app se cierra al arrancar.
-- [ ] `lib/main.dart`, clase `AdIds`: sustituye los ID de prueba.
-- [ ] AdMob → Privacidad y mensajes: crea el mensaje de consentimiento para UE y Reino Unido.
+- [x] Crea la app (Android, "BeStar MMA") y **dos** bloques: uno **Intersticial** y uno **Recompensado**.
+      Nada más: no hay banners, nativos ni de inicio de aplicación.
+- [x] El ID de la aplicación (con `~`), en `android/app/build.gradle.kts` (`admobDeLaApp`).
+- [x] Los de los dos bloques (con `/`), en `lib/main.dart`, clase `AdIds`. En depuración, y mientras estén
+      vacíos, se usan los de prueba. Sin los tres, el AAB no se construye.
+- [ ] AdMob → Privacidad y mensajes → Normativa europea: crea y **publica** el mensaje para esta app. Sin
+      él no se piden anuncios en la UE ni en el Reino Unido.
+- [ ] `docs/privacidad/app-ads.txt` en la raíz del dominio que pongas como web del desarrollador en Play Console.
+- [ ] Con los ID reales no pulses tus propios anuncios (en el emulador siempre salen los de prueba; en tu
+      móvil, añádelo como dispositivo de prueba en AdMob).
 
-## 4. Play Console
-- [ ] URL de la política de privacidad: `docs/privacy_policy.md`, poniendo antes tu correo.
-- [ ] Formulario "Seguridad de los datos": sección 5.
+## 4. Privacidad
+- [ ] Repositorio público **aparte**, `JuanMrtin.github.io`, solo con los dos archivos de `docs/privacidad/`
+      (`index.html` y `app-ads.txt`). El del juego se queda privado: en uno público se ve todo, también el
+      historial, y no se pueden esconder archivos sueltos.
+- [ ] Pega `https://juanmrtin.github.io/` en Play Console → Contenido de la app → Política de privacidad, en
+      el mensaje de AdMob y como web del desarrollador.
+
+## 5. Play Console
+- [ ] Crea la app con el nombre "BeStar MMA: Carrera", idioma por defecto español (España), juego, gratis.
+- [ ] Formulario "Seguridad de los datos": sección 6.
 - [ ] Anuncios: marca "Contiene anuncios".
-- [ ] Clasificación de contenido (IARC): hay violencia de deporte de contacto, sin gráficos realistas. Respóndelo con cuidado: el resultado dependerá de eso.
-- [ ] Público objetivo: 13+.
-- [ ] Ficha de la tienda: textos en `docs/store_listing.md`, capturas, icono de 512 px y gráfico de funciones de 1024 x 500.
+- [ ] Clasificación de contenido (IARC): violencia de deporte de contacto sin sangre realista ni
+      gráficos detallados; sin apuestas con dinero real (las cuotas del juego son informativas); sin
+      compras. Respóndelo con cuidado: el resultado depende de eso.
+- [ ] Público objetivo: 13+. No marcar que esté dirigida a niños.
+- [ ] Ficha de la tienda en es, en y pt: textos en `docs/store_listing.md`, icono de 512 px, gráfico de
+      funciones de cada idioma y capturas.
+- [x] Capturas: siete por idioma en `docs/store/capturas/` (1080 x 1920), sin nombres reales.
 - [ ] Prueba cerrada: las cuentas personales nuevas exigen 12 testers durante 14 días antes de producción.
 
-## 5. Seguridad de los datos
+## 6. Seguridad de los datos
 - ¿Recoge o comparte datos? **Sí**, por AdMob.
-- Datos recopilados: **identificadores de dispositivo** (ID de publicidad) y **diagnóstico** (los de AdMob). Finalidad: publicidad. Compartidos con Google AdMob.
-- Cifrado en tránsito: sí. La partida es local: se borra desinstalando.
+- Datos recopilados: **identificadores de dispositivo** (ID de publicidad) y **diagnóstico** (los de
+  AdMob). Finalidad: publicidad y análisis de anuncios. Compartidos con Google AdMob.
+- Cifrado en tránsito: sí.
+- La partida es local: se borra en Ajustes o desinstalando. No hay cuenta ni servidor propio.
 - No se recogen: nombre, correo, ubicación precisa, contactos, fotos ni datos financieros.
+- La descarga de paquetes de la comunidad va a la dirección que escribe el jugador y no envía datos.
 
-## 6. Marca
-Los peleadores y promotoras llevan nombres alterados, pero las redes del juego citan cuentas reales
-(Ariel Helwani, Joe Rogan, ESPN, Sherdog, Tapology) en `Manager._generateNpcPosts`. Es un riesgo de
-marca y de imagen: conviene sustituirlas antes de publicar, igual que se hizo con los peleadores.
+## 7. El paquete de los nombres reales
+El juego sale con los nombres retocados. Los reales van en `paquetes/nombres_reales.json` y se publican
+**fuera del juego y fuera de la tienda**, como paquete de la comunidad. Cómo publicarlo y cómo se instala:
+`paquetes/LEEME.md`. No lo enlaces desde la ficha de Google Play.
+
+## 8. Antes de cada envío
+- [ ] `flutter test` entero en verde.
+- [ ] Subir `version` en `pubspec.yaml` (el número tras el `+` tiene que crecer siempre).
+- [ ] Jugar un rato el build de release en el emulador: una pelea, el resultado y el móvil.
+
+## 9. iOS (preparado, sin compilar)
+- [x] Paquete `com.bestar.mma`, nombre, icono, ID de AdMob (`ios/Runner/Info.plist` y `AdIds`), texto de
+      seguimiento y la declaración de cifrado.
+- [ ] Un Mac (o compilación en la nube) y cuenta de desarrollador de Apple. Nada de iOS se ha compilado ni
+      probado. Antes de enviarlo: la lista completa de SKAdNetwork de Google, y el mensaje IDFA en AdMob.

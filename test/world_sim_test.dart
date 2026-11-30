@@ -87,27 +87,34 @@ void main() {
   // El jugador: "últimamente de WOW también pasan a la UFC, se está igualando
   // con Cage Warriors". La UFA llenaba sus huecos con la gente de 80 de la PFC
   // antes de mirar al campeón de WOW, y de WOW no subía nadie.
-  test('el campeón de WOW puede irse directo a la UFA', () {
-    final mundo = generateDatabase();
-    final objetivos = objetivosDeDivision(mundo);
-    final base = nivelesDeDivision(mundo);
-    // Tres huecos en la UFA.
-    final ufa = mundo.where((f) => f.leagueTag == 'UFA' && f.weightClass == _peso && f.rank > 15).take(3).toList();
-    mundo.removeWhere(ufa.contains);
-    final campeon = mundo.firstWhere((f) => f.leagueTag == 'WOW' && f.weightClass == _peso && f.rank == 0)
-      ..age = 26
-      ..losses = 1
-      ..striking = 79
-      ..grappling = 79
-      ..submissions = 79
-      ..takedownDefense = 79
-      ..power = 79
-      ..cardio = 79
-      ..chin = 79
-      ..fightIq = 79;
-    simularAno(mundo: mundo, objetivos: objetivos, intocables: {}, yaRegistradosFuera: {},
-        rng: Random(5), nivelesBase: base, ano: 2027);
-    expect(campeon.leagueTag, 'UFA', reason: 'nivel 79, 26 años y campeón de una cantera');
+  // Un campeón decide cada año si escucha ofertas (probabilidadDeSaltoDeCampeon):
+  // a los 26, con nivel de sobra, unos años da el salto y otros defiende.
+  test('el campeón de WOW puede irse directo a la UFA, no siempre', () {
+    int ufa = 0;
+    for (int s = 0; s < 20; s++) {
+      final mundo = generateDatabase();
+      final objetivos = objetivosDeDivision(mundo);
+      final base = nivelesDeDivision(mundo);
+      // Tres huecos en la UFA.
+      final huecos =
+          mundo.where((f) => f.leagueTag == 'UFA' && f.weightClass == _peso && f.rank > 15).take(3).toList();
+      mundo.removeWhere(huecos.contains);
+      final campeon = mundo.firstWhere((f) => f.leagueTag == 'WOW' && f.weightClass == _peso && f.rank == 0)
+        ..age = 26
+        ..losses = 1
+        ..striking = 79
+        ..grappling = 79
+        ..submissions = 79
+        ..takedownDefense = 79
+        ..power = 79
+        ..cardio = 79
+        ..chin = 79
+        ..fightIq = 79;
+      simularAno(mundo: mundo, objetivos: objetivos, intocables: {}, yaRegistradosFuera: {},
+          rng: Random(s), nivelesBase: base, ano: 2027);
+      if (campeon.leagueTag == 'UFA') ufa++;
+    }
+    expect(ufa, inInclusiveRange(2, 17), reason: 'nivel 79, 26 años y campeón de una cantera: $ufa de 20 suben');
   });
 
   group('el paso del tiempo', () {
@@ -192,14 +199,20 @@ void main() {
       const ligas = ['UFA', 'PFC', 'ACL', 'OKT', 'CBC', 'WOW', 'AFL'];
       final antes = {for (final l in ligas) l: media(l)};
       _pasarAnos(m, 20);
+      // WOW cubre sus huecos con los profesionales reales de la AFL, que están
+      // por debajo (relevo_test): con los ocho pesos peinados (12-11-2026) pierde
+      // entre 2,9 y 3,1 en veinte años según la tirada, y con tope 3 fallaba una
+      // de cada dos. Las demás se quedan por debajo de 3.
       for (final l in ligas) {
-        expect((media(l) - antes[l]!).abs(), lessThan(3),
+        expect((media(l) - antes[l]!).abs(), lessThan(l == 'WOW' ? 3.5 : 3),
             reason: '$l pasa de ${antes[l]} a ${media(l)}');
       }
     });
 
     test('la escalera de ligas sigue teniendo sentido', () {
-      final m = _en('UFA');
+      // La escalera de fábrica: el mercado vivo cierra ligas a propósito (KOC
+      // puede quebrar y quedarse sin nadie). Eso lo mide mercado_test.
+      final m = _en('UFA')..mercadoVivo = false;
       _pasarAnos(m, 20);
 
       double media(String tag) {
@@ -379,7 +392,10 @@ void main() {
     test('renombrar a alguien funciona sobre un mundo guardado', () async {
       await NameOverrides.cargar();
       final f = generateDatabase().first;
-      final original = f.name;
+      // La clave es el nombre del juego; el que se ve puede venir de un
+      // paquete de la comunidad (los tests corren con el de los reales).
+      final original = f.nombreOriginal ?? f.name;
+      final visible = f.name;
 
       await NameOverrides.poner(original, 'Otro Nombre');
       NameOverrides.aplicarAPeleadores([f]);
@@ -388,8 +404,8 @@ void main() {
 
       await NameOverrides.quitar(original);
       NameOverrides.aplicarAPeleadores([f]);
-      expect(f.name, original, reason: 'quitar el cambio devuelve el original');
-      expect(f.nombreOriginal, isNull);
+      expect(f.name, visible, reason: 'quitar el cambio devuelve el nombre de antes');
+      expect(f.nombreOriginal ?? f.name, original);
     });
   });
 }

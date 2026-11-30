@@ -8,6 +8,7 @@ import '../sfx_service.dart';
 import '../theme/app_theme.dart';
 import 'confetti_overlay.dart';
 import 'kit.dart';
+import 'tx.dart';
 
 class GalaScreen extends StatefulWidget {
   final GalaAnual gala;
@@ -52,7 +53,7 @@ class _GalaScreenState extends State<GalaScreen> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 18, 16, 14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text('GALA ${widget.gala.ano}', style: AppTheme.display(size: 34, color: AppColors.gold)),
+              Tx('GALA ${widget.gala.ano}', style: AppTheme.display(size: 34, color: AppColors.gold)),
               const SizedBox(height: 8),
               Row(children: [
                 for (int k = 0; k < _premios.length; k++)
@@ -115,9 +116,9 @@ class _GalaScreenState extends State<GalaScreen> {
   Widget _vistaSobre(PremioGala p) {
     final List<NominadoPremio> nominados = [...p.nominados]..sort((a, b) => a.nombre.compareTo(b.nombre));
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(p.titulo.toUpperCase(), style: AppTheme.display(size: 28)),
+      Tx(p.titulo.toUpperCase(), style: AppTheme.display(size: 28)),
       const SizedBox(height: 2),
-      Text(p.lema, style: AppTheme.body(size: 13.5, color: AppColors.silver)),
+      Tx(p.lema, style: AppTheme.body(size: 13.5, color: AppColors.silver)),
       const SizedBox(height: AppSpace.lg),
       AppTheme.sectionHeader('Nominados', color: AppColors.gold),
       for (final NominadoPremio n in nominados) _filaNominado(n),
@@ -133,7 +134,7 @@ class _GalaScreenState extends State<GalaScreen> {
       border: n.eresTu ? AppTheme.skin.ink.withValues(alpha: 0.6) : null,
       child: Row(children: [
         Expanded(
-          child: Text(n.eresTu ? '${n.nombre} (tú)' : n.nombre,
+          child: Tx(n.eresTu ? '${n.nombre} (tú)' : n.nombre,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTheme.body(size: 14, color: c, weight: FontWeight.w700)),
@@ -141,7 +142,7 @@ class _GalaScreenState extends State<GalaScreen> {
         const SizedBox(width: 10),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 150),
-          child: Text(n.detalle,
+          child: Tx(n.detalle,
               maxLines: 2,
               textAlign: TextAlign.right,
               style: AppTheme.body(size: 11, color: AppColors.muted)),
@@ -152,9 +153,9 @@ class _GalaScreenState extends State<GalaScreen> {
 
   Widget _vistaGanador(PremioGala p) {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(p.titulo.toUpperCase(), style: AppTheme.display(size: 18, color: AppColors.silver)),
+      Tx(p.titulo.toUpperCase(), style: AppTheme.display(size: 18, color: AppColors.silver)),
       const SizedBox(height: AppSpace.lg),
-      Text('Y el ganador es', style: AppTheme.body(size: 14, color: AppColors.gold)),
+      Tx('Y el ganador es', style: AppTheme.body(size: 14, color: AppColors.gold)),
       const SizedBox(height: AppSpace.sm),
       OctaCard(
         cut: AppCut.hero,
@@ -163,17 +164,17 @@ class _GalaScreenState extends State<GalaScreen> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Icon(Icons.emoji_events, size: 40, color: AppColors.gold),
           const SizedBox(height: 6),
-          Text(p.ganaste ? 'ERES TÚ' : p.ganador.nombre.toUpperCase(),
+          Tx(p.ganaste ? 'ERES TÚ' : p.ganador.nombre.toUpperCase(),
               style: AppTheme.display(size: 32, color: AppColors.gold)),
-          Text(p.ganador.detalle, style: AppTheme.body(size: 13, color: AppColors.silver)),
+          Tx(p.ganador.detalle, style: AppTheme.body(size: 13, color: AppColors.silver)),
         ]),
       ),
       const SizedBox(height: AppSpace.md),
       if (p.ganaste)
-        Text('Te llevas ${fmtDinero(widget.gala.dineroPorPremio)}.',
+        Tx('Te llevas ${fmtDinero(widget.gala.dineroPorPremio)}.',
             style: AppTheme.body(size: 14, color: AppColors.chalk))
       else
-        Text('Esta vez te quedas sin premio.',
+        Tx('Esta vez te quedas sin premio.',
             style: AppTheme.body(size: 14, color: AppColors.muted)),
     ]);
   }
@@ -181,9 +182,9 @@ class _GalaScreenState extends State<GalaScreen> {
   Widget _vistaResumen() {
     final int ganados = widget.gala.ganados;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text('LA NOCHE, EN RESUMEN', style: AppTheme.display(size: 24)),
+      Tx('LA NOCHE, EN RESUMEN', style: AppTheme.display(size: 24)),
       const SizedBox(height: 2),
-      Text(
+      Tx(
         ganados == 0
             ? 'Hoy no hay premio. El año que viene hay otra gala.'
             : 'Te llevas $ganados ${ganados == 1 ? 'premio' : 'premios'} y '

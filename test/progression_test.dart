@@ -139,6 +139,10 @@ void main() {
           reason: 'un prospecto generacional tiene que ser posible');
       expect(generacional, lessThan(0.10),
           reason: 'pero raro: si sale a menudo deja de significar nada');
+      // El jugador: "que salir como gran prospecto sea un poco más probable,
+      // pero difícil". Generacional y gran prospecto, en torno al 23%.
+      final cracks = generacional + (cuenta['GRAN PROSPECTO'] ?? 0) / 3000;
+      expect(cracks, inInclusiveRange(0.19, 0.27), reason: '$cuenta');
     });
 
     test('el talento cambia de verdad el ritmo de progreso', () {

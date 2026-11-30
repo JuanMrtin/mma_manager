@@ -12,16 +12,24 @@
 import 'package:flutter/material.dart';
 import 'career_legacy.dart';
 import 'manager.dart';
+import 'home_screen.dart';
+import 'elegir_pupilo_screen.dart';
 import 'main.dart';
+import 'despues_screen.dart';
 import 'save_game.dart';
 import 'app_lang.dart';
 import 'theme/app_theme.dart';
 import 'widgets/anim.dart';
 import 'widgets/kit.dart';
+import 'widgets/tx.dart';
 
 class RetirementScreen extends StatefulWidget {
   final CareerSummary resumen;
-  const RetirementScreen({super.key, required this.resumen});
+
+  /// La carrera, para poder esperar una llamada y volver. null en las
+  /// pantallas que solo enseñan el legado.
+  final Manager? manager;
+  const RetirementScreen({super.key, required this.resumen, this.manager});
 
   @override
   State<RetirementScreen> createState() => _RetirementScreenState();
@@ -64,7 +72,7 @@ class _RetirementScreenState extends State<RetirementScreen> {
               children: [
                 _cabecera(r, acento),
                 const SizedBox(height: 16),
-                _motivo(r),
+                if (r.seVaCampeon) _despedidaDeCampeon(r) else _motivo(r),
                 _recordGrande(r, acento),
                 _rejilla(r),
                 if (r.titulos > 0) _titulos(r),
@@ -88,23 +96,23 @@ class _RetirementScreenState extends State<RetirementScreen> {
     final List<String> partes = r.nombre.trim().split(RegExp(r'\s+'));
     final String nombre = partes.length > 1 ? partes.sublist(0, partes.length - 1).join(' ') : '';
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(t('careerEnd'), style: AppTheme.label(size: 11, color: acento)),
+      Tx(t('careerEnd'), style: AppTheme.label(size: 11, color: acento)),
       const SizedBox(height: 10),
       if (nombre.isNotEmpty)
-        Text(nombre.toUpperCase(),
+        Tx(nombre.toUpperCase(),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTheme.display(size: 22, color: AppColors.silver, weight: FontWeight.w500)),
-      Text(partes.last.toUpperCase(),
+      Tx(partes.last.toUpperCase(),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: AppTheme.display(size: 52, spacing: 0.3).copyWith(height: 1.05)),
       if (r.apodo.isNotEmpty) ...[
         const SizedBox(height: 2),
-        Text('"${r.apodo}"', style: AppTheme.body(size: 15, color: AppColors.silver)),
+        Tx('"${r.apodo}"', style: AppTheme.body(size: 15, color: AppColors.silver)),
       ],
       const SizedBox(height: 6),
-      Text(
+      Tx(
           'Se retira a los ${r.edadRetiro} años, tras ${r.anosCarrera} '
           '${r.anosCarrera == 1 ? "año" : "años"} de carrera',
           style: AppTheme.body(size: 13, color: AppColors.muted)),
@@ -115,7 +123,32 @@ class _RetirementScreenState extends State<RetirementScreen> {
     if (r.motivo.isEmpty) return const SizedBox.shrink();
     return OctaCard(
       border: AppColors.danger.withValues(alpha: 0.4),
-      child: Text(r.motivo, style: AppTheme.body(size: 13.5, height: 1.45)),
+      child: Tx(r.motivo, style: AppTheme.body(size: 13.5, height: 1.45)),
+    );
+  }
+
+  /// Huevo de Pascua (huevos.dart): retirarse campeón pasados los 40. Ocupa
+  /// el sitio del motivo, que aquí sobra.
+  Widget _despedidaDeCampeon(CareerSummary r) {
+    return OctaCard(
+      key: const Key('despedidaDeCampeon'),
+      cut: AppCut.hero,
+      color: AppColors.gold.withValues(alpha: 0.12),
+      border: AppColors.gold.withValues(alpha: 0.7),
+      padding: const EdgeInsets.all(16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        const Icon(Icons.emoji_events, color: AppColors.gold, size: 34),
+        const SizedBox(height: 8),
+        Tx('SE VA CON EL CINTURÓN PUESTO',
+            textAlign: TextAlign.center, style: AppTheme.display(size: 22, color: AppColors.gold)),
+        const SizedBox(height: 8),
+        Tx(
+            'A los ${r.edadRetiro} años y campeón${r.ligaDelAdios.isEmpty ? '' : ' de ${r.ligaDelAdios}'}. '
+            'Casi nadie se va así: a los demás los retira una derrota. Tú dejas los guantes en el centro '
+            'de la jaula, con el cinturón al lado, y te vas sin mirar atrás.',
+            textAlign: TextAlign.center,
+            style: AppTheme.body(size: 13.5, color: AppColors.text, height: 1.45)),
+      ]),
     );
   }
 
@@ -124,16 +157,16 @@ class _RetirementScreenState extends State<RetirementScreen> {
       cut: AppCut.hero,
       padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 14),
       child: Column(children: [
-        Text(t('proRecord'), style: AppTheme.label(size: 10)),
+        Tx(t('proRecord'), style: AppTheme.label(size: 10)),
         const SizedBox(height: 8),
-        Text(r.record, style: AppTheme.stat(size: 68, color: acento)),
+        Tx(r.record, style: AppTheme.stat(size: 68, color: acento)),
         const SizedBox(height: 10),
-        Text('${r.kos} KO/TKO, ${r.subs} sumisiones, ${r.tasaFinalizacion} % de finalización',
+        Tx('${r.kos} KO/TKO, ${r.subs} sumisiones, ${r.tasaFinalizacion} % de finalización',
             textAlign: TextAlign.center,
             style: AppTheme.body(size: 13, color: AppColors.silver)),
         if (r.amateur.isNotEmpty) ...[
           const SizedBox(height: 4),
-          Text('Amateur: ${r.amateur}', style: AppTheme.body(size: 12, color: AppColors.muted)),
+          Tx('Amateur: ${r.amateur}', style: AppTheme.body(size: 12, color: AppColors.muted)),
         ],
       ]),
     );
@@ -143,9 +176,9 @@ class _RetirementScreenState extends State<RetirementScreen> {
     Widget celda(String valor, String etiqueta) {
       return Expanded(
         child: Column(children: [
-          Text(valor, maxLines: 1, style: AppTheme.stat(size: 20)),
+          Tx(valor, maxLines: 1, style: AppTheme.stat(size: 20)),
           const SizedBox(height: 3),
-          Text(etiqueta, style: AppTheme.label(size: 8.5)),
+          Tx(etiqueta, style: AppTheme.label(size: 8.5)),
         ]),
       );
     }
@@ -170,11 +203,11 @@ class _RetirementScreenState extends State<RetirementScreen> {
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(
+            Tx(
                 '${r.titulos} ${r.titulos == 1 ? "TÍTULO MUNDIAL" : "TÍTULOS MUNDIALES"}',
                 style: AppTheme.display(size: 18, color: AppColors.gold)),
             const SizedBox(height: 2),
-            Text(
+            Tx(
                 r.defensas == 0
                     ? 'Sin defensas del cinturón'
                     : '${r.defensas} ${r.defensas == 1 ? "defensa" : "defensas"} del cinturón',
@@ -205,9 +238,9 @@ class _RetirementScreenState extends State<RetirementScreen> {
     return OctaCard(
       padding: const EdgeInsets.all(14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(titulo, style: AppTheme.label(size: 10)),
+        Tx(titulo, style: AppTheme.label(size: 10)),
         const SizedBox(height: 6),
-        Text(cuerpo, style: AppTheme.body(size: 14, color: AppColors.text, height: 1.4)),
+        Tx(cuerpo, style: AppTheme.body(size: 14, color: AppColors.text, height: 1.4)),
       ]),
     );
   }
@@ -217,15 +250,15 @@ class _RetirementScreenState extends State<RetirementScreen> {
       padding: const EdgeInsets.all(16),
       border: acento.withValues(alpha: 0.45),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text('LEGADO', textAlign: TextAlign.center, style: AppTheme.label(size: 10)),
+        Tx('LEGADO', textAlign: TextAlign.center, style: AppTheme.label(size: 10)),
         const SizedBox(height: 6),
-        Text(r.legacyRank, textAlign: TextAlign.center, style: AppTheme.display(size: 34, color: acento)),
+        Tx(r.legacyRank, textAlign: TextAlign.center, style: AppTheme.display(size: 34, color: acento)),
         const SizedBox(height: 2),
-        Text('${r.legacyScore} puntos de legado',
+        Tx('${r.legacyScore} puntos de legado',
             textAlign: TextAlign.center,
             style: AppTheme.body(size: 12.5, color: AppColors.muted)),
         const SizedBox(height: 10),
-        Text(r.veredicto,
+        Tx(r.veredicto,
             textAlign: TextAlign.center,
             style: AppTheme.body(size: 14.5, color: AppColors.text, height: 1.45)),
       ]),
@@ -243,8 +276,8 @@ class _RetirementScreenState extends State<RetirementScreen> {
         Row(children: [
           const Icon(Icons.auto_stories, color: AppColors.muted, size: 14),
           const SizedBox(width: 7),
-          Expanded(child: Text(t('pastCareers'), style: AppTheme.label(size: 10))),
-          Text('$titulos ${titulos == 1 ? "título" : "títulos"} en total',
+          Expanded(child: Tx(t('pastCareers'), style: AppTheme.label(size: 10))),
+          Tx('$titulos ${titulos == 1 ? "título" : "títulos"} en total',
               style: AppTheme.body(size: 11.5, color: AppColors.gold, weight: FontWeight.w500)),
         ]),
         const SizedBox(height: 9),
@@ -252,7 +285,7 @@ class _RetirementScreenState extends State<RetirementScreen> {
               padding: const EdgeInsets.only(bottom: 6),
               child: Row(children: [
                 Expanded(
-                  child: Text(
+                  child: Tx(
                       c.apodo.isEmpty
                           ? c.nombre
                           : '${c.nombre}  "${c.apodo}"',
@@ -261,17 +294,17 @@ class _RetirementScreenState extends State<RetirementScreen> {
                       style: AppTheme.body(size: 12.5)),
                 ),
                 const SizedBox(width: 8),
-                Text(c.record, style: AppTheme.stat(size: 14)),
+                Tx(c.record, style: AppTheme.stat(size: 14)),
                 if (c.titulos > 0) ...[
                   const SizedBox(width: 7),
                   const Icon(Icons.emoji_events, color: AppColors.gold, size: 13),
                   const SizedBox(width: 2),
-                  Text('${c.titulos}', style: AppTheme.stat(size: 13, color: AppColors.gold)),
+                  Tx('${c.titulos}', style: AppTheme.stat(size: 13, color: AppColors.gold)),
                 ],
                 const SizedBox(width: 8),
                 SizedBox(
                   width: 84,
-                  child: Text(c.legacyRank,
+                  child: Tx(c.legacyRank,
                       textAlign: TextAlign.right,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -282,7 +315,7 @@ class _RetirementScreenState extends State<RetirementScreen> {
         if (_anteriores.length > 5)
           Padding(
             padding: const EdgeInsets.only(top: 2),
-            child: Text('y ${_anteriores.length - 5} más',
+            child: Tx('y ${_anteriores.length - 5} más',
                 style: AppTheme.body(size: 11.5, color: AppColors.muted)),
           ),
       ]),
@@ -303,8 +336,86 @@ class _RetirementScreenState extends State<RetirementScreen> {
     );
   }
 
+  /// Lo que pasó la última vez que esperaste una llamada.
+  String _llamada = '';
+
+  /// Pasan uno o dos años y quizá llaman. Si llaman y vuelves, la carrera
+  /// sigue donde estaba.
+  Future<void> _esperarLlamada(BuildContext context) async {
+    final Manager m = widget.manager!;
+    final oferta = m.esperarLaVuelta();
+    await SaveGame.save(m);
+    if (!context.mounted) return;
+    if (oferta == null) {
+      setState(() => _llamada = 'Pasa el tiempo y nadie llama. Tienes ${m.currentFighter.age} años.');
+      return;
+    }
+    final bool? volver = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.surface,
+        title: Tx('LA LLAMADA', style: AppTheme.display(size: 22)),
+        content: SizedBox(
+          width: 320,
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Tx(
+              '${oferta.league.name} quiere que vuelvas: ${oferta.fights} peleas a ${fmtDinero(oferta.purse)} cada una. '
+              'Tienes ${m.currentFighter.age} años y llevas tiempo sin pelear: el cuerpo no es el de antes.',
+              style: AppTheme.body(size: 13.5),
+            ),
+            const SizedBox(height: 16),
+            CtaButton(label: 'Volver', icon: Icons.sports_mma, onPressed: () => Navigator.of(ctx).pop(true)),
+            const SizedBox(height: 8),
+            GhostButton(label: 'Quedarme retirado', onPressed: () => Navigator.of(ctx).pop(false)),
+          ]),
+        ),
+      ),
+    );
+    if (!context.mounted) return;
+    if (volver != true) {
+      setState(() => _llamada = 'Dices que no. ${oferta.league.name} lo entiende.');
+      return;
+    }
+    m.volverDeLaRetirada(oferta);
+    await CareerLegacy.quitarUltima(widget.resumen.nombre);
+    await SaveGame.save(m);
+    if (!context.mounted) return;
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => HomeScreen(manager: m)),
+      (route) => false,
+    );
+  }
+
   Widget _botones(BuildContext context) {
+    // La vida después de la jaula (lib/despues.dart).
+    final Manager? m = widget.manager;
+    final String? noVuelves = m?.motivoParaNoVolver;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (m != null && m.isProfessional) ...[
+        CtaButton(
+          label: 'Ser entrenador',
+          icon: Icons.sports,
+          onPressed: () => Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => ElegirPupiloScreen(manager: m))),
+        ),
+        const SizedBox(height: 6),
+        Tx('Quédate en el gimnasio y lleva a una promesa: lo que mejor hacías es lo que mejor enseñarás.',
+            style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+        const SizedBox(height: 12),
+        ...botonesDeSegundaVida(context, m),
+        GhostButton(
+          label: 'Esperar una llamada',
+          icon: Icons.phone_in_talk,
+          color: noVuelves == null ? AppColors.gold : null,
+          onPressed: noVuelves == null ? () => _esperarLlamada(context) : null,
+        ),
+        const SizedBox(height: 6),
+        Tx(_llamada.isNotEmpty ? _llamada : (noVuelves ?? 'Pasarán uno o dos años. Si tu nombre aún vende, llamarán.'),
+            style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+        const SizedBox(height: 12),
+      ],
       CtaButton(
         label: t('newCareer'),
         icon: Icons.sports_mma,

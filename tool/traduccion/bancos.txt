@@ -1,0 +1,4213 @@
+# GENERADO por tool/bancos/generar.py. No editar a mano: cambiar tool/bancos/*.py.
+
+ES: ¡Hijo!
+EN: Son!
+PT: Filho!
+
+ES: Cariño.
+EN: Sweetheart.
+PT: Querido.
+
+ES: Hijo mío.
+EN: My boy.
+PT: Meu filho.
+
+ES: Mi niño.
+EN: My baby.
+PT: Meu menino.
+
+ES: Ay, hijo.
+EN: Oh, son.
+PT: Ai, filho.
+
+ES: {0}, cariño.
+EN: {0}, honey.
+PT: {0}, querido.
+
+ES: Mi campeón.
+EN: My champ.
+PT: Meu campeão.
+
+ES: Hola, hijo.
+EN: Hi, son.
+PT: Oi, filho.
+
+ES: Vi la pelea con el corazón en un puño. ¿Estás bien?
+EN: I watched the fight with my heart in my mouth. Are you okay?
+PT: Vi a luta com o coração na mão. Você está bem?
+
+ES: He gritado tanto que me ha llamado la vecina para ver si pasaba algo.
+EN: I screamed so much the neighbour called to check if something was wrong.
+PT: Gritei tanto que a vizinha ligou para saber se tinha acontecido algo.
+
+ES: Muy orgullosa. Cuando vengas te hago tu comida favorita.
+EN: So proud. When you come home I'll make your favourite dish.
+PT: Muito orgulhosa. Quando vier, faço sua comida favorita.
+
+ES: No he podido mirar el primer asalto, pero el resto sí. ¡Qué bien lo has hecho!
+EN: I couldn't watch the first round, but I saw the rest. You did so well!
+PT: Não consegui ver o primeiro round, mas o resto sim. Que bem você fez!
+
+ES: Tu abuela lo ha visto en el bar del pueblo. Dice que todo el mundo aplaudía.
+EN: Your grandma watched it at the village bar. She says everyone was clapping.
+PT: Sua avó viu no bar da cidade. Disse que todo mundo aplaudia.
+
+ES: Ya sé que no te gusta que te lo diga, pero cada vez que te pegan me muero un poco.
+EN: I know you don't like me saying it, but every time they hit you I die a little.
+PT: Sei que você não gosta que eu diga, mas cada vez que te batem eu morro um pouco.
+
+ES: Me han llamado tus tías, las tres. Estamos todas como locas.
+EN: Your aunts called me, all three of them. We're all going crazy.
+PT: Suas tias me ligaram, as três. Estamos todas loucas.
+
+ES: Qué nervios he pasado. Pero qué orgullo, hijo.
+EN: I was so nervous. But so proud, son.
+PT: Que nervoso eu fiquei. Mas que orgulho, filho.
+
+ES: Lo he visto con tu padre en el sofá, cogidos de la mano como dos tontos.
+EN: I watched it with your father on the sofa, holding hands like two fools.
+PT: Vi com seu pai no sofá, de mãos dadas feito dois bobos.
+
+ES: ¡CAMPEÓN! Estoy llorando. Tu padre no para de llamar a todo el pueblo.
+EN: CHAMPION! I'm crying. Your father won't stop calling the whole village.
+PT: CAMPEÃO! Estou chorando. Seu pai não para de ligar para a cidade inteira.
+
+ES: Lo sabía. Lo supe siempre, desde que eras pequeño y no parabas quieto.
+EN: I knew it. I always knew it, since you were little and couldn't sit still.
+PT: Eu sabia. Sempre soube, desde pequeno, que você não parava quieto.
+
+ES: Ese cinturón lo vamos a poner en el salón, que lo vea todo el que entre.
+EN: That belt is going in the living room, for everyone who comes in to see.
+PT: Esse cinturão vai ficar na sala, para todo mundo que entrar ver.
+
+ES: No me lo creo. Mi hijo, campeón. Repítemelo, que no me lo creo.
+EN: I can't believe it. My son, champion. Say it again, I can't believe it.
+PT: Não acredito. Meu filho, campeão. Repete, que eu não acredito.
+
+ES: Tu abuelo estaría tan orgulloso. Esta noche ha estado contigo, lo sé.
+EN: Your grandpa would be so proud. He was with you tonight, I know it.
+PT: Seu avô estaria tão orgulhoso. Esta noite ele esteve com você, eu sei.
+
+ES: Has peleado como un jabato. Para mí has ganado.
+EN: You fought like a lion. For me, you won.
+PT: Você lutou como um leão. Para mim, você ganhou.
+
+ES: Ha estado cerca. Eres el mejor para mí, gane quien gane.
+EN: It was close. You're the best to me, whoever wins.
+PT: Foi por pouco. Você é o melhor para mim, ganhe quem ganhar.
+
+ES: Los jueces no saben lo que es esto. Tú tranquilo.
+EN: Judges have no idea. Don't you worry.
+PT: Os juízes não entendem nada. Fica tranquilo.
+
+ES: Descansa, hijo. Mañana será otro día.
+EN: Rest, son. Tomorrow is another day.
+PT: Descansa, filho. Amanhã é outro dia.
+
+ES: Lo importante es que vuelvas a casa sano. Lo demás tiene arreglo.
+EN: What matters is that you come home healthy. Everything else can be fixed.
+PT: O importante é voltar para casa inteiro. O resto tem jeito.
+
+ES: Ya verás como la próxima es tuya. Te conozco.
+EN: You'll see, the next one is yours. I know you.
+PT: Você vai ver, a próxima é sua. Eu te conheço.
+
+ES: ¿Estás bien? Dime algo en cuanto puedas, por favor.
+EN: Are you okay? Tell me something as soon as you can, please.
+PT: Você está bem? Me diz algo assim que puder, por favor.
+
+ES: Te vi caer y se me paró el corazón. Llámame, aunque sea un minuto.
+EN: I saw you fall and my heart stopped. Call me, even for a minute.
+PT: Te vi cair e meu coração parou. Me liga, nem que seja um minuto.
+
+ES: No me contestas y estoy muy asustada. Un mensaje, solo uno.
+EN: You're not answering and I'm really scared. One message, just one.
+PT: Você não responde e estou muito assustada. Uma mensagem, só uma.
+
+ES: ¿Te han llevado al hospital? Tu padre dice que es lo normal, pero dímelo tú.
+EN: Did they take you to hospital? Your father says it's normal, but tell me yourself.
+PT: Te levaram ao hospital? Seu pai diz que é normal, mas me diz você.
+
+ES: Hijo, por favor. No sé nada de ti desde que te levantaron.
+EN: Son, please. I haven't heard a thing since they got you up.
+PT: Filho, por favor. Não sei nada de você desde que te levantaram.
+
+ES: Ni pa ti ni pa él. Yo te di ganador, que lo sepas.
+EN: Neither for you nor for him. I had you winning, just so you know.
+PT: Nem para você nem para ele. Eu te dei a vitória, que fique claro.
+
+ES: Un empate. No sé si alegrarme o enfadarme con los jueces.
+EN: A draw. I don't know whether to be happy or angry at the judges.
+PT: Um empate. Não sei se fico feliz ou brava com os juízes.
+
+ES: Lo importante es que estás entero. ¿Estás entero?
+EN: What matters is you're in one piece. Are you in one piece?
+PT: O importante é que você está inteiro. Está inteiro?
+
+ES: Te quiero.
+EN: I love you.
+PT: Te amo.
+
+ES: Llama cuando puedas.
+EN: Call when you can.
+PT: Liga quando puder.
+
+ES: Abrígate al salir, que refresca.
+EN: Wrap up when you go out, it's chilly.
+PT: Se agasalha ao sair, que está frio.
+
+ES: Come algo, que te conozco.
+EN: Eat something, I know you.
+PT: Come alguma coisa, que eu te conheço.
+
+ES: Tu padre te manda un abrazo.
+EN: Your father sends you a hug.
+PT: Seu pai te manda um abraço.
+
+ES: Besos, muchos.
+EN: Lots of kisses.
+PT: Beijos, muitos.
+
+ES: Descansa.
+EN: Get some rest.
+PT: Descansa.
+
+ES: La abuela pregunta por ti.
+EN: Grandma's asking about you.
+PT: A vovó está perguntando por você.
+
+ES: Y yo a ti, mi vida. Descansa.
+EN: And I love you, my darling. Rest.
+PT: Eu também, minha vida. Descansa.
+
+ES: Eso me gusta oírlo. Un beso enorme.
+EN: I love hearing that. A huge kiss.
+PT: Adoro ouvir isso. Um beijo enorme.
+
+ES: Ay, que me haces llorar otra vez.
+EN: Oh, you're making me cry again.
+PT: Ai, você está me fazendo chorar de novo.
+
+ES: Lo sé, cariño. Mañana te llamo yo.
+EN: I know, honey. I'll call you tomorrow.
+PT: Eu sei, querido. Amanhã eu te ligo.
+
+ES: ¡Claro que lo vi! Y lo he grabado, que tu padre lo quiere ver otra vez.
+EN: Of course I saw it! And I recorded it, your father wants to watch it again.
+PT: Claro que vi! E gravei, que seu pai quer ver de novo.
+
+ES: Lo vi entero, con los ojos tapados la mitad del tiempo.
+EN: I watched it all, with my eyes covered half the time.
+PT: Vi inteiro, com os olhos tapados metade do tempo.
+
+ES: Lo vi, lo vi. Y lo ha visto medio barrio.
+EN: I saw it, I saw it. And so did half the neighbourhood.
+PT: Vi, vi. E meio bairro também viu.
+
+ES: Vale, pero mañana sin falta.
+EN: Okay, but tomorrow without fail.
+PT: Tá, mas amanhã sem falta.
+
+ES: Duerme, que te hace falta. Te quiero.
+EN: Sleep, you need it. Love you.
+PT: Dorme, que você precisa. Te amo.
+
+ES: Sí, sí, a dormir. Y bebe agua.
+EN: Yes, yes, off to sleep. And drink some water.
+PT: Sim, sim, vai dormir. E bebe água.
+
+ES: Ay, menos mal. Ahora ya puedo respirar.
+EN: Oh, thank goodness. Now I can breathe.
+PT: Ai, ainda bem. Agora consigo respirar.
+
+ES: Gracias por decírmelo. Llevaba una hora mirando el móvil.
+EN: Thanks for telling me. I'd been staring at my phone for an hour.
+PT: Obrigada por avisar. Estava há uma hora olhando o celular.
+
+ES: Vale. Pero mañana vienes a comer, que te quiero ver la cara.
+EN: Okay. But you're coming for lunch tomorrow, I want to see your face.
+PT: Tá. Mas amanhã você vem almoçar, quero ver sua cara.
+
+ES: Los días malos también pasan. Aquí estamos para lo que haga falta.
+EN: Bad days pass too. We're here for whatever you need.
+PT: Os dias ruins também passam. Estamos aqui para o que precisar.
+
+ES: Ven a casa unos días. Te sentará bien.
+EN: Come home for a few days. It'll do you good.
+PT: Vem para casa uns dias. Vai te fazer bem.
+
+ES: Ya lo sé, hijo. Mañana lo verás de otra manera.
+EN: I know, son. Tomorrow you'll see it differently.
+PT: Eu sei, filho. Amanhã você vai ver de outro jeito.
+
+ES: Vale. Solo quería saber que estás bien.
+EN: Okay. I just wanted to know you're fine.
+PT: Tá. Só queria saber se você está bem.
+
+ES: Aquí estoy cuando quieras.
+EN: I'm here whenever you want.
+PT: Estou aqui quando quiser.
+
+ES: Muy bien.
+EN: Very good.
+PT: Muito bem.
+
+ES: Bien hecho, campeón. Tu madre llorando, yo también un poco.
+EN: Well done, champ. Your mother's crying, me a bit too.
+PT: Muito bem, campeão. Sua mãe chorando, eu também um pouco.
+
+ES: Esa derecha la has sacado de mí.
+EN: You got that right hand from me.
+PT: Essa direita você puxou de mim.
+
+ES: Orgulloso. No digo más que se me pone la voz rara hasta por escrito.
+EN: Proud. I won't say more, my voice goes funny even in writing.
+PT: Orgulhoso. Não digo mais, que até por escrito a voz fica estranha.
+
+ES: Lo he visto en el bar con los del dominó. Invitas tú a la próxima ronda.
+EN: Watched it at the bar with the domino lads. Next round's on you.
+PT: Vi no bar com o pessoal do dominó. A próxima rodada é por sua conta.
+
+ES: Así se hace. Ni un paso atrás.
+EN: That's how it's done. Not one step back.
+PT: É assim que se faz. Nenhum passo atrás.
+
+ES: Cabeza alta.
+EN: Head up.
+PT: Cabeça erguida.
+
+ES: Se pierde y se aprende. Mañana a entrenar.
+EN: You lose and you learn. Training tomorrow.
+PT: Perde-se e aprende-se. Amanhã, treino.
+
+ES: El otro era bueno. Tú también. Hoy le tocó a él.
+EN: The other guy was good. So are you. Today was his day.
+PT: O outro era bom. Você também. Hoje foi a vez dele.
+
+ES: Tu madre está bien, no te preocupes por ella. Preocúpate de ti.
+EN: Your mother's fine, don't worry about her. Worry about yourself.
+PT: Sua mãe está bem, não se preocupe com ela. Cuide de você.
+
+ES: Estoy aquí. Para lo que sea.
+EN: I'm here. For whatever.
+PT: Estou aqui. Para o que for.
+
+ES: ¡¡QUÉ MÁQUINA!!
+EN: WHAT A BEAST!!
+PT: QUE MÁQUINA!!
+
+ES: Lo he puesto en el estado y ya tengo veinte mensajes.
+EN: I put it on my status and I've already got twenty messages.
+PT: Coloquei no status e já tenho vinte mensagens.
+
+ES: El primo famoso. Mañana lo cuento en el trabajo.
+EN: The famous cousin. I'm telling everyone at work tomorrow.
+PT: O primo famoso. Amanhã conto no trabalho.
+
+ES: Os juro que he saltado del sofá y me he dado con la lámpara.
+EN: I swear I jumped off the sofa and hit the lamp.
+PT: Juro que pulei do sofá e bati na luminária.
+
+ES: Enhorabuena, cariño. Lo he visto con las gafas de cerca y todo.
+EN: Congratulations, love. I watched it with my reading glasses and everything.
+PT: Parabéns, querido. Vi até com os óculos de perto.
+
+ES: ¿Cuándo vienes al pueblo? Que te queremos hacer una comida.
+EN: When are you coming to the village? We want to throw you a lunch.
+PT: Quando você vem para a cidade? Queremos fazer um almoço.
+
+ES: La abuela ha dicho "ese es mi nieto" tres veces seguidas.
+EN: Grandma said "that's my grandson" three times in a row.
+PT: A vovó disse "esse é meu neto" três vezes seguidas.
+
+ES: Ya me ha preguntado la del súper si eres tú el de la tele.
+EN: The lady at the supermarket already asked if you're the one on TV.
+PT: A moça do mercado já perguntou se você é o da TV.
+
+ES: Ánimo, primo. La próxima es tuya.
+EN: Chin up, cuz. The next one's yours.
+PT: Ânimo, primo. A próxima é sua.
+
+ES: Estamos contigo. Siempre.
+EN: We're with you. Always.
+PT: Estamos com você. Sempre.
+
+ES: Para mí ganaste. Y para la abuela también, que es la que manda.
+EN: You won for me. And for grandma too, and she's the boss.
+PT: Para mim você ganhou. E para a vovó também, que é quem manda.
+
+ES: Cariño, descansa y no leas nada de internet esta noche.
+EN: Honey, rest and don't read anything online tonight.
+PT: Querido, descansa e não leia nada da internet hoje.
+
+ES: Un mal día lo tiene cualquiera. Te queremos.
+EN: Anyone can have a bad day. We love you.
+PT: Qualquer um tem um dia ruim. Te amamos.
+
+ES: Tía Carmen
+EN: Tía Carmen
+PT: Tía Carmen
+
+ES: Primo Luis
+EN: Primo Luis
+PT: Primo Luis
+
+ES: Abuela
+EN: Grandma
+PT: Vovó
+
+ES: Prima Lucía
+EN: Prima Lucía
+PT: Prima Lucía
+
+ES: Tío Paco
+EN: Tío Paco
+PT: Tío Paco
+
+ES: ¡Te queremos!
+EN: We love you!
+PT: Te amamos!
+
+ES: Eso, eso. Y a ver cuándo vienes.
+EN: That's it. And let's see when you come over.
+PT: Isso aí. E vê se aparece.
+
+ES: Ya está bien de dar las gracias, que es tu familia.
+EN: Enough thanking us, we're your family.
+PT: Chega de agradecer, somos sua família.
+
+ES: ¡Hecho! Yo llevo la tortilla.
+EN: Deal! I'll bring the tortilla.
+PT: Fechado! Eu levo a tortilha.
+
+ES: Apuntado. Y nada de pagar tú todo, eh.
+EN: Noted. And you're not paying for everything, okay.
+PT: Anotado. E nada de pagar tudo sozinho, hein.
+
+ES: Este domingo, en casa de la abuela. Que no se te olvide.
+EN: This Sunday, at grandma's. Don't forget.
+PT: Este domingo, na casa da vovó. Não esquece.
+
+ES: Eso ha sido de libro. Disfrútalo hoy; el lunes, a trabajar.
+EN: That was textbook. Enjoy it today; Monday, back to work.
+PT: Isso foi de manual. Aproveita hoje; segunda, trabalho.
+
+ES: Pocas veces he visto una pelea tan bien hecha. Enhorabuena.
+EN: I've rarely seen a fight done so well. Congratulations.
+PT: Poucas vezes vi uma luta tão bem feita. Parabéns.
+
+ES: Hiciste exactamente lo que trabajamos. Ni una cosa más, ni una menos.
+EN: You did exactly what we worked on. Not one thing more, not one less.
+PT: Você fez exatamente o que treinamos. Nem uma coisa a mais, nem a menos.
+
+ES: Llevo veinte años en esto y hoy me has emocionado.
+EN: I've been doing this twenty years and today you moved me.
+PT: Estou nisso há vinte anos e hoje você me emocionou.
+
+ES: El trabajo de estas semanas se ha visto en cada asalto. Orgulloso.
+EN: These weeks of work showed in every round. Proud.
+PT: O trabalho destas semanas apareceu em cada round. Orgulhoso.
+
+ES: Así se pelea. Ahora, a no creérselo.
+EN: That's how you fight. Now, don't let it go to your head.
+PT: É assim que se luta. Agora, não vai se achar.
+
+ES: Bien hecho. Hay cosas que pulir, pero el plan funcionó.
+EN: Well done. Some things to polish, but the plan worked.
+PT: Muito bem. Tem coisas para ajustar, mas o plano funcionou.
+
+ES: Ganaste bien. El lunes vemos el vídeo con calma.
+EN: You won well. Monday we'll watch the tape calmly.
+PT: Você ganhou bem. Segunda vemos o vídeo com calma.
+
+ES: Buen trabajo. En el segundo asalto bajaste la guardia; lo hablamos.
+EN: Good work. You dropped your guard in the second round; we'll talk.
+PT: Bom trabalho. No segundo round você baixou a guarda; a gente conversa.
+
+ES: Victoria merecida. Ahora toca descansar de verdad, nada de gimnasio esta semana.
+EN: Deserved win. Now rest for real, no gym this week.
+PT: Vitória merecida. Agora descansa de verdade, nada de academia esta semana.
+
+ES: Contento. No perfecto, pero contento.
+EN: Happy. Not perfect, but happy.
+PT: Contente. Não perfeito, mas contente.
+
+ES: Lo que hiciste en la distancia corta fue muy bueno. Lo otro, a mejorar.
+EN: What you did up close was very good. The rest, to improve.
+PT: O que você fez na curta distância foi muito bom. O resto, a melhorar.
+
+ES: Victoria, pero no me gustó. Tenemos mucho que corregir.
+EN: A win, but I didn't like it. We've got a lot to fix.
+PT: Vitória, mas não gostei. Temos muito a corrigir.
+
+ES: Ganar así cuenta igual, pero no te acostumbres.
+EN: Winning like that counts the same, but don't get used to it.
+PT: Ganhar assim conta igual, mas não se acostuma.
+
+ES: Te salvó el corazón, no la cabeza. Hay que hablar.
+EN: Your heart saved you, not your head. We need to talk.
+PT: O coração te salvou, não a cabeça. Precisamos conversar.
+
+ES: Contra uno de los de arriba, esa pelea la pierdes. Lunes, a las diez.
+EN: Against one of the top guys, you lose that fight. Monday, ten o'clock.
+PT: Contra um dos de cima, essa luta você perde. Segunda, às dez.
+
+ES: Hiciste muchas cosas bien. A veces no basta. Levanta la cabeza.
+EN: You did a lot right. Sometimes it's not enough. Head up.
+PT: Você fez muita coisa certa. Às vezes não basta. Cabeça erguida.
+
+ES: No te castigues: peleaste bien. Lo vemos el lunes.
+EN: Don't beat yourself up: you fought well. See you Monday.
+PT: Não se culpe: você lutou bem. A gente vê na segunda.
+
+ES: Las tarjetas no me convencen, pero ya da igual. Seguimos.
+EN: I'm not convinced by the scorecards, but it doesn't matter now. We go on.
+PT: As papeletas não me convencem, mas agora tanto faz. Seguimos.
+
+ES: Perder así no es fracasar. Es aprender caro.
+EN: Losing like that isn't failing. It's learning the expensive way.
+PT: Perder assim não é fracassar. É aprender caro.
+
+ES: Hoy no era tu noche. Descansa y lo hablamos con calma.
+EN: It wasn't your night. Rest and we'll talk calmly.
+PT: Hoje não era sua noite. Descansa e conversamos com calma.
+
+ES: Mal día. Pasa, a todos nos pasa. Lo importante es lo que hagas ahora.
+EN: Bad day. It happens to everyone. What matters is what you do now.
+PT: Dia ruim. Acontece com todo mundo. O importante é o que você faz agora.
+
+ES: No seguiste el plan y lo pagamos. Esto también es culpa mía; lo arreglamos juntos.
+EN: You didn't follow the plan and we paid for it. It's on me too; we'll fix it together.
+PT: Você não seguiu o plano e pagamos por isso. A culpa também é minha; vamos consertar juntos.
+
+ES: Dos semanas sin guantes. Luego, desde cero.
+EN: Two weeks without gloves. Then, from scratch.
+PT: Duas semanas sem luvas. Depois, do zero.
+
+ES: Un empate es una pelea que se te escapó. Lo vemos.
+EN: A draw is a fight that slipped away. We'll review it.
+PT: Um empate é uma luta que escapou. Vamos ver.
+
+ES: Los dos últimos asaltos tenías que haber apretado más.
+EN: You should have pushed harder in the last two rounds.
+PT: Nos dois últimos rounds você devia ter apertado mais.
+
+ES: Ya tenemos fecha y rival: {0}. Mañana empezamos con el plan.
+EN: We've got a date and an opponent: {0}. Tomorrow we start on the plan.
+PT: Já temos data e rival: {0}. Amanhã começamos com o plano.
+
+ES: He visto tres peleas de {0}. Se puede ganar, pero hay que hacer las cosas muy bien.
+EN: I've watched three of {0}'s fights. It's winnable, but we have to do things very well.
+PT: Vi três lutas de {0}. Dá para ganhar, mas temos que fazer tudo muito bem.
+
+ES: {0}. Buen rival para ver dónde estamos de verdad.
+EN: {0}. A good opponent to see where we really are.
+PT: {0}. Bom rival para ver onde estamos de verdade.
+
+ES: A partir de mañana, campamento. Nada de cenas ni de salir, ya lo sabes.
+EN: From tomorrow, camp. No dinners, no going out, you know the drill.
+PT: A partir de amanhã, camp. Nada de jantares nem de sair, você já sabe.
+
+ES: Me ha llamado la promotora. Contra {0}. Lo vamos a preparar a conciencia.
+EN: The promotion called me. Against {0}. We'll prepare thoroughly.
+PT: A promotora me ligou. Contra {0}. Vamos preparar a fundo.
+
+ES: Esta semana, poco y bueno. Lo difícil ya está hecho.
+EN: This week, little and good. The hard part is done.
+PT: Esta semana, pouco e bom. O difícil já foi feito.
+
+ES: Pesaje en unos días. Controla la báscula y no hagas tonterías.
+EN: Weigh-in in a few days. Watch the scale and don't do anything stupid.
+PT: Pesagem em poucos dias. Controla a balança e não faz besteira.
+
+ES: Duerme. Es lo que más te va a ayudar ahora mismo.
+EN: Sleep. That's what will help you most right now.
+PT: Dorme. É o que mais vai te ajudar agora.
+
+ES: Nada de leer lo que dicen en las redes esta semana. Nada.
+EN: Don't read what they say on social media this week. Nothing.
+PT: Nada de ler o que dizem nas redes esta semana. Nada.
+
+ES: Repasamos el plan una vez más el jueves y ya no se toca.
+EN: We go over the plan once more on Thursday and then it's set.
+PT: Repassamos o plano mais uma vez na quinta e não se mexe mais.
+
+ES: Eso quiero oír. A las diez en el gimnasio.
+EN: That's what I want to hear. Ten o'clock at the gym.
+PT: É isso que quero ouvir. Às dez na academia.
+
+ES: Perfecto. Traigo el vídeo cortado.
+EN: Perfect. I'll bring the tape cut up.
+PT: Perfeito. Levo o vídeo cortado.
+
+ES: Así me gusta. Pero primero, dormir.
+EN: That's how I like it. But first, sleep.
+PT: Assim que eu gosto. Mas primeiro, dormir.
+
+ES: Te los has ganado. Desconecta.
+EN: You've earned it. Switch off.
+PT: Você mereceu. Desliga.
+
+ES: De acuerdo. Una semana. Ni una más.
+EN: Agreed. One week. Not one more.
+PT: Combinado. Uma semana. Nem uma a mais.
+
+ES: Bien pensado. La cabeza también entrena descansando.
+EN: Good thinking. The mind trains when resting too.
+PT: Bem pensado. A cabeça também treina descansando.
+
+ES: Puede ser. El lunes lo vemos en el vídeo y me lo enseñas.
+EN: Could be. Monday we'll watch the tape and you show me.
+PT: Pode ser. Segunda vemos no vídeo e você me mostra.
+
+ES: Desde dentro se ve distinto, sí. Pero el vídeo no miente.
+EN: It looks different from inside, sure. But the tape doesn't lie.
+PT: De dentro parece diferente, sim. Mas o vídeo não mente.
+
+ES: Vale. Hablamos en frío, que en caliente no sale nada bueno.
+EN: Okay. We'll talk with a cool head, nothing good comes out hot.
+PT: Tá. Conversamos com a cabeça fria, de cabeça quente não sai nada bom.
+
+ES: Si no lo fuera, no te lo habría traído. Confía.
+EN: If it weren't, I wouldn't have brought it to you. Trust me.
+PT: Se não fosse, eu não teria trazido. Confia.
+
+ES: Las dudas, en el gimnasio. Allí se van.
+EN: Leave the doubts in the gym. That's where they go away.
+PT: As dúvidas, na academia. Lá elas vão embora.
+
+ES: Eso es. Mañana a las nueve.
+EN: That's it. Tomorrow at nine.
+PT: Isso aí. Amanhã às nove.
+
+ES: Esa es la actitud. Ahora, a trabajar.
+EN: That's the attitude. Now, to work.
+PT: Essa é a atitude. Agora, trabalho.
+
+ES: Te lo dije. Pon la revancha cuando quieras, pero el resultado será el mismo.
+EN: Told you. Set up the rematch whenever, the result will be the same.
+PT: Eu te disse. Marca a revanche quando quiser, o resultado vai ser o mesmo.
+
+ES: Mucho hablar. Al final, la jaula pone a cada uno en su sitio.
+EN: Lots of talk. In the end, the cage puts everyone in their place.
+PT: Muita conversa. No fim, o cage coloca cada um no seu lugar.
+
+ES: Guárdate las excusas. Hoy fui mejor y lo sabes.
+EN: Save the excuses. I was better tonight and you know it.
+PT: Guarda as desculpas. Hoje fui melhor e você sabe.
+
+ES: Se acabó el cuento. Ahora, a ver quién te pone otra vez delante de mí.
+EN: Story's over. Now let's see who puts you in front of me again.
+PT: Acabou a história. Agora vamos ver quem te coloca na minha frente de novo.
+
+ES: Buena pelea. Respeto.
+EN: Good fight. Respect.
+PT: Boa luta. Respeito.
+
+ES: Pegas fuerte. Suerte en lo que venga.
+EN: You hit hard. Good luck with what's next.
+PT: Você bate forte. Boa sorte no que vier.
+
+ES: Gracias por la pelea. Me hiciste trabajar de verdad.
+EN: Thanks for the fight. You made me work for real.
+PT: Obrigado pela luta. Você me fez trabalhar de verdade.
+
+ES: Esta noche me tocó a mí. Volverás más fuerte, seguro.
+EN: Tonight was my night. You'll come back stronger, I'm sure.
+PT: Hoje foi minha vez. Você vai voltar mais forte, com certeza.
+
+ES: Cuídate esa ceja. Un placer compartir jaula.
+EN: Take care of that eyebrow. A pleasure sharing the cage.
+PT: Cuida dessa sobrancelha. Um prazer dividir o cage.
+
+ES: Hoy fue tu noche. Quiero la revancha.
+EN: Tonight was your night. I want the rematch.
+PT: Hoje foi sua noite. Quero a revanche.
+
+ES: No ha terminado. Nos volveremos a ver.
+EN: It's not over. We'll meet again.
+PT: Não acabou. A gente vai se ver de novo.
+
+ES: Disfrútalo mientras dure.
+EN: Enjoy it while it lasts.
+PT: Aproveita enquanto dura.
+
+ES: Suerte, nada más. La próxima no te salva nadie.
+EN: Luck, nothing more. Next time nobody saves you.
+PT: Sorte, nada mais. Na próxima ninguém te salva.
+
+ES: Enhorabuena. Fuiste mejor hoy.
+EN: Congratulations. You were better today.
+PT: Parabéns. Você foi melhor hoje.
+
+ES: Me has ganado bien. Respeto total.
+EN: You beat me fair and square. Total respect.
+PT: Você me ganhou bem. Respeito total.
+
+ES: Qué mano tienes. Todavía me pita el oído.
+EN: What a hand you have. My ear's still ringing.
+PT: Que mão você tem. Meu ouvido ainda está zunindo.
+
+ES: Gracias por la oportunidad. Me llevo una lección.
+EN: Thanks for the opportunity. I'm taking a lesson away.
+PT: Obrigado pela oportunidade. Levo uma lição.
+
+ES: Suerte en lo que venga. Llegarás lejos.
+EN: Good luck with what's next. You'll go far.
+PT: Boa sorte no que vier. Você vai longe.
+
+ES: Nos vemos en la jaula. Que gane el mejor.
+EN: See you in the cage. May the best man win.
+PT: Nos vemos no cage. Que vença o melhor.
+
+ES: He visto tus peleas. Va a ser una buena noche.
+EN: I've watched your fights. It's going to be a good night.
+PT: Vi suas lutas. Vai ser uma boa noite.
+
+ES: Respeto, pero voy a ir a por ti desde la campana.
+EN: Respect, but I'm coming for you from the bell.
+PT: Respeito, mas vou para cima de você desde o gongo.
+
+ES: Buena suerte en el campamento. La vas a necesitar.
+EN: Good luck in camp. You're going to need it.
+PT: Boa sorte no camp. Você vai precisar.
+
+ES: Me han dicho que aceptaste rápido. Me gusta.
+EN: They told me you accepted quickly. I like that.
+PT: Me disseram que você aceitou rápido. Gostei.
+
+ES: Esta vez no te vas a librar.
+EN: This time you won't get away.
+PT: Desta vez você não escapa.
+
+ES: Llevo meses esperando esto. Prepárate.
+EN: I've been waiting months for this. Get ready.
+PT: Estou há meses esperando isso. Se prepara.
+
+ES: Ve preparando la excusa. Las vas a necesitar todas.
+EN: Start preparing your excuse. You'll need all of them.
+PT: Vai preparando a desculpa. Você vai precisar de todas.
+
+ES: Cuenta los días. Yo ya los estoy contando.
+EN: Count the days. I'm already counting them.
+PT: Conta os dias. Eu já estou contando.
+
+ES: Igualmente. Un abrazo.
+EN: Likewise. Take care.
+PT: Igualmente. Um abraço.
+
+ES: Gracias. Así da gusto.
+EN: Thanks. That's how it should be.
+PT: Obrigado. Assim dá gosto.
+
+ES: Respeto. Nos vemos por ahí.
+EN: Respect. See you around.
+PT: Respeito. A gente se vê por aí.
+
+ES: Cuando quieras. Dile a tu promotora que me llame.
+EN: Whenever you want. Tell your promotion to call me.
+PT: Quando quiser. Fala para sua promotora me ligar.
+
+ES: Habla en la jaula, no por aquí.
+EN: Talk in the cage, not here.
+PT: Fala no cage, não aqui.
+
+ES: Ya veremos quién se ríe al final.
+EN: We'll see who's laughing at the end.
+PT: Vamos ver quem ri por último.
+
+ES: Jajaja. Lo guardo para la rueda de prensa.
+EN: Hahaha. I'm saving that for the press conference.
+PT: Kkkkk. Guardo isso para a coletiva.
+
+ES: Kike
+EN: Kike
+PT: Kike
+
+ES: Toni
+EN: Toni
+PT: Toni
+
+ES: Dani el Toro
+EN: Dani el Toro
+PT: Dani el Toro
+
+ES: Marcos
+EN: Marcos
+PT: Marcos
+
+ES: Lucas (sparring)
+EN: Lucas (sparring)
+PT: Lucas (sparring)
+
+ES: Iván
+EN: Iván
+PT: Iván
+
+ES: Sara
+EN: Sara
+PT: Sara
+
+ES: El Chino
+EN: El Chino
+PT: El Chino
+
+ES: ¡¡VAMOOOOS!!
+EN: LET'S GOOOO!!
+PT: VAMOOOOS!!
+
+ES: Lo sabía. Os lo dije en el sparring del martes.
+EN: I knew it. I told you all at Tuesday's sparring.
+PT: Eu sabia. Falei para vocês no sparring de terça.
+
+ES: Qué manera de cerrar. Lo hemos visto diez veces ya.
+EN: What a way to finish. We've watched it ten times already.
+PT: Que jeito de fechar. Já vimos umas dez vezes.
+
+ES: El lunes te toca traer bollos, que es la tradición.
+EN: Monday you're bringing pastries, it's tradition.
+PT: Segunda é você que traz os doces, é tradição.
+
+ES: Esa la he sufrido yo en los guantes toda la semana. Me alegro de que alguien más la pruebe.
+EN: I took that one on the pads all week. Glad someone else got to try it.
+PT: Essa eu levei na manopla a semana inteira. Que bom que outro provou.
+
+ES: Qué orgullo de gimnasio, de verdad.
+EN: So proud of this gym, honestly.
+PT: Que orgulho desta academia, de verdade.
+
+ES: El coach ha dicho que hoy no se entrena. Repito: el coach ha dicho eso.
+EN: Coach said no training today. I repeat: coach said that.
+PT: O coach disse que hoje não tem treino. Repito: o coach disse isso.
+
+ES: Ya está en todas las páginas. Somos famosos, chicos.
+EN: It's on every page already. We're famous, guys.
+PT: Já está em todas as páginas. Somos famosos, galera.
+
+ES: Me he quedado sin voz en el bar. Mañana no puedo ni hablar.
+EN: I lost my voice at the bar. Tomorrow I can't even talk.
+PT: Fiquei sem voz no bar. Amanhã não consigo nem falar.
+
+ES: A ver quién es el valiente que se pone contigo en el sparring ahora.
+EN: Let's see who's brave enough to spar with you now.
+PT: Quero ver quem é o corajoso que faz sparring com você agora.
+
+ES: Cabeza alta, hermano. Aquí estamos.
+EN: Head up, brother. We're here.
+PT: Cabeça erguida, irmão. Estamos aqui.
+
+ES: Lo diste todo. El lunes, todos contigo.
+EN: You gave it everything. Monday, we're all with you.
+PT: Você deu tudo. Segunda, todos com você.
+
+ES: Esos jueces necesitan gafas.
+EN: Those judges need glasses.
+PT: Esses juízes precisam de óculos.
+
+ES: Descansa, campeón. Esto es una carrera larga.
+EN: Rest, champ. This is a long career.
+PT: Descansa, campeão. Essa é uma carreira longa.
+
+ES: Esta noche no se habla de la pelea. Esta noche, pizza.
+EN: Tonight we don't talk about the fight. Tonight, pizza.
+PT: Hoje não se fala da luta. Hoje, pizza.
+
+ES: Todos hemos perdido alguna. Lo que cuenta es volver.
+EN: We've all lost one. What counts is coming back.
+PT: Todos já perdemos alguma. O que conta é voltar.
+
+ES: CAMPEÓN DEL MUNDO. EN NUESTRO GIMNASIO. NO ME LO CREO.
+EN: WORLD CHAMPION. FROM OUR GYM. I CAN'T BELIEVE IT.
+PT: CAMPEÃO DO MUNDO. NA NOSSA ACADEMIA. NÃO ACREDITO.
+
+ES: Hay que hacer un hueco en la pared para ese cinturón.
+EN: We need to make room on the wall for that belt.
+PT: Tem que abrir espaço na parede para esse cinturão.
+
+ES: Me acuerdo de tu primer día aquí. No sabías ni vendarte.
+EN: I remember your first day here. You couldn't even wrap your hands.
+PT: Lembro do seu primeiro dia aqui. Você nem sabia enfaixar.
+
+ES: Esta noche no duerme nadie.
+EN: Nobody sleeps tonight.
+PT: Hoje ninguém dorme.
+
+ES: Última semana. Ya está todo hecho. A disfrutar.
+EN: Last week. Everything's done. Enjoy it.
+PT: Última semana. Já está tudo feito. Aproveita.
+
+ES: Vamos todos a verte. Ya tenemos las entradas.
+EN: We're all going to watch you. We've got the tickets.
+PT: Vamos todos te ver. Já temos os ingressos.
+
+ES: El sábado, camisetas del gimnasio en primera fila.
+EN: Saturday, gym shirts in the front row.
+PT: Sábado, camisetas da academia na primeira fila.
+
+ES: Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí.
+EN: Eat little, sleep a lot and don't look at your phone. Well, this group you can.
+PT: Come pouco, dorme muito e não olha o celular. Bom, este grupo pode.
+
+ES: Esta semana te dejo ganar en el sparring. Solo esta.
+EN: This week I'll let you win in sparring. Just this week.
+PT: Esta semana te deixo ganhar no sparring. Só esta.
+
+ES: Os aviso: he hecho una pancarta y es enorme.
+EN: Fair warning: I've made a banner and it's huge.
+PT: Aviso: fiz uma faixa e ela é enorme.
+
+ES: ¿Alguien se apunta a correr el domingo a las ocho?
+EN: Anyone up for a run on Sunday at eight?
+PT: Alguém topa correr domingo às oito?
+
+ES: El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres.
+EN: Whoever took my red hand wraps, give them back. I know who you are.
+PT: Quem levou minhas bandagens vermelhas, devolve. Sei quem é.
+
+ES: Mañana el coach llega tarde. Calentamiento por nuestra cuenta.
+EN: Coach is late tomorrow. Warm-up on our own.
+PT: Amanhã o coach chega atrasado. Aquecimento por nossa conta.
+
+ES: Se ha roto otra vez la ducha de la izquierda. Aviso.
+EN: The left shower's broken again. Just saying.
+PT: O chuveiro da esquerda quebrou de novo. Aviso.
+
+ES: ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván.
+EN: Who's coming Saturday to the event at the arena? Iván's kid is fighting.
+PT: Quem vem sábado no evento do ginásio? O garoto do Iván luta.
+
+ES: Hoy he aguantado los cinco asaltos con Dani y sigo vivo. Lo pongo por aquí para que conste.
+EN: Today I lasted five rounds with Dani and I'm still alive. Putting it here for the record.
+PT: Hoje aguentei os cinco rounds com o Dani e continuo vivo. Deixo registrado aqui.
+
+ES: Cena de equipo el viernes. Sin excusas, que luego nadie viene.
+EN: Team dinner Friday. No excuses, nobody ever shows up.
+PT: Jantar da equipe sexta. Sem desculpas, que depois ninguém vem.
+
+ES: Nueva norma del coach: el que llegue tarde, cien burpees. No es broma.
+EN: Coach's new rule: whoever's late does a hundred burpees. Not joking.
+PT: Nova regra do coach: quem chegar atrasado, cem burpees. Não é brincadeira.
+
+ES: ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo.
+EN: Anyone got a spare mouthguard? Mine's beyond saving.
+PT: Alguém tem um protetor bucal sobrando? O meu já era.
+
+ES: Ha venido un chaval nuevo que pega como un camión. Mañana lo veis.
+EN: A new kid came in who hits like a truck. You'll see tomorrow.
+PT: Chegou um garoto novo que bate como um caminhão. Amanhã vocês veem.
+
+ES: Mañana hay lucha a las siete. Traed rodilleras, que el tapiz está duro.
+EN: Wrestling at seven tomorrow. Bring knee pads, the mat's hard.
+PT: Amanhã tem luta às sete. Tragam joelheiras, o tatame está duro.
+
+ES: Los guantes de catorce onzas huelen a crimen. Alguien que los lave, por favor.
+EN: The fourteen-ounce gloves smell like a crime scene. Someone wash them, please.
+PT: As luvas de catorze onças cheiram a crime. Alguém lava, por favor.
+
+ES: ¡Eso es!
+EN: That's it!
+PT: Isso aí!
+
+ES: Familia.
+EN: Family.
+PT: Família.
+
+ES: Así se habla.
+EN: That's the spirit.
+PT: Assim que se fala.
+
+ES: Contigo hasta el final.
+EN: With you till the end.
+PT: Com você até o fim.
+
+ES: Yo llevo el apetito. Y el táper.
+EN: I'll bring the appetite. And a container.
+PT: Eu levo a fome. E a marmita.
+
+ES: Esto lo dejo grabado por si luego te arrepientes.
+EN: I'm screenshotting this in case you regret it later.
+PT: Vou guardar o print caso você se arrependa depois.
+
+ES: Tú sí que eres un campeón.
+EN: Now you're a real champion.
+PT: Agora sim você é um campeão.
+
+ES: Ahí estaremos. Qué remedio.
+EN: We'll be there. No choice.
+PT: Estaremos lá. Fazer o quê.
+
+ES: Ni un día libre. Qué bestia.
+EN: Not even a day off. What a beast.
+PT: Nem um dia de folga. Que fera.
+
+ES: Hola, {0}. Soy Álex Herrera. ¿Me das dos líneas sobre la pelea para la exclusiva?
+EN: Hi, {0}. Álex Herrera here. Can you give me two lines on the fight for the exclusive?
+PT: Oi, {0}. Aqui é o Álex Herrera. Me dá duas linhas sobre a luta para a exclusiva?
+
+ES: {0}, enhorabuena. Estoy cerrando la pieza de esta noche, ¿qué quieres decir?
+EN: {0}, congratulations. I'm closing tonight's piece, what do you want to say?
+PT: {0}, parabéns. Estou fechando a matéria de hoje, o que você quer dizer?
+
+ES: Álex Herrera, de nuevo. ¿Una frase sobre lo que viene ahora?
+EN: Álex Herrera again. One line about what's next?
+PT: Álex Herrera, de novo. Uma frase sobre o que vem agora?
+
+ES: Perdona la hora. Me piden algo tuyo para la portada de mañana.
+EN: Sorry for the hour. They want something from you for tomorrow's front page.
+PT: Desculpa o horário. Pedem algo seu para a capa de amanhã.
+
+ES: Hola, {0}. ¿Tendrías un hueco esta semana para una entrevista larga?
+EN: Hi, {0}. Got a slot this week for a long interview?
+PT: Oi, {0}. Teria um horário esta semana para uma entrevista longa?
+
+ES: Estoy preparando un reportaje sobre tu peso. ¿Te puedo hacer unas preguntas?
+EN: I'm preparing a feature on your division. Can I ask you a few questions?
+PT: Estou preparando uma reportagem sobre sua categoria. Posso fazer umas perguntas?
+
+ES: Me han dicho que hay movimiento con tu próxima pelea. ¿Algo que contar?
+EN: I hear there's movement on your next fight. Anything to share?
+PT: Me disseram que há movimento na sua próxima luta. Algo para contar?
+
+ES: El pódcast quiere tenerte de invitado. Una hora, charla tranquila.
+EN: The podcast wants you as a guest. One hour, relaxed chat.
+PT: O podcast quer você como convidado. Uma hora, conversa tranquila.
+
+ES: Perfecto, sale mañana a primera hora.
+EN: Perfect, it goes out first thing tomorrow.
+PT: Perfeito, sai amanhã cedo.
+
+ES: Eso vende. Gracias, {0}.
+EN: That sells. Thanks, {0}.
+PT: Isso vende. Obrigado, {0}.
+
+ES: Titular hecho. Te debo una.
+EN: Headline sorted. I owe you one.
+PT: Manchete pronta. Te devo uma.
+
+ES: Entendido. Cuando quieras hablar, aquí estoy.
+EN: Understood. When you want to talk, I'm here.
+PT: Entendido. Quando quiser falar, estou aqui.
+
+ES: Sin problema. Otra vez será.
+EN: No problem. Another time.
+PT: Sem problema. Fica para a próxima.
+
+ES: Me ha llamado {0}: te quieren contra {1}. Tienes la oferta en Inicio.
+EN: {0} called me: they want you against {1}. The offer's on your Home screen.
+PT: {0} me ligou: querem você contra {1}. A oferta está no Início.
+
+ES: Oferta nueva de {0}. Rival: {1}. Míratela con calma.
+EN: New offer from {0}. Opponent: {1}. Take your time with it.
+PT: Oferta nova da {0}. Rival: {1}. Olha com calma.
+
+ES: {0} se ha movido. Contra {1}. Yo la miraría bien.
+EN: {0} has made a move. Against {1}. I'd look at it carefully.
+PT: A {0} se mexeu. Contra {1}. Eu olharia com cuidado.
+
+ES: Tengo encima de la mesa una de {0}: {1}. Dime algo antes del viernes.
+EN: I've got one from {0} on the table: {1}. Let me know before Friday.
+PT: Tenho na mesa uma da {0}: {1}. Me fala algo antes de sexta.
+
+ES: Buenas noticias, creo. {0} ofrece pelea con {1}.
+EN: Good news, I think. {0} is offering a fight with {1}.
+PT: Boas notícias, acho. A {0} oferece luta com {1}.
+
+ES: Acabo de colgar con el matchmaker de {0}. Quieren {1} contra ti. Te lo he dejado en Inicio.
+EN: Just hung up with the {0} matchmaker. They want {1} against you. I left it on Home.
+PT: Acabei de desligar com o matchmaker da {0}. Querem {1} contra você. Deixei no Início.
+
+ES: ¿Tienes un minuto? {0} propone {1}. No es mala pelea.
+EN: Got a minute? {0} is proposing {1}. Not a bad fight.
+PT: Tem um minuto? A {0} propõe {1}. Não é uma luta ruim.
+
+ES: Ojo, que se mueve el mercado: {0} quiere ponerte con {1}.
+EN: Heads up, the market is moving: {0} wants to match you with {1}.
+PT: Atenção, o mercado está se mexendo: a {0} quer te colocar com {1}.
+
+ES: Te paso lo de {0}: rival, {1}. Fecha y bolsa, en Inicio.
+EN: Here's the {0} one: opponent, {1}. Date and purse on Home.
+PT: Te passo a da {0}: rival, {1}. Data e bolsa no Início.
+
+ES: {0}. Eso es lo que ofrece {1}. Llámame cuando lo mires.
+EN: {0}. That's what {1} is offering. Call me when you've looked.
+PT: {0}. É isso que a {1} oferece. Me liga quando olhar.
+
+ES: Están en Inicio, con todo el detalle.
+EN: They're on Home, with every detail.
+PT: Estão no Início, com todos os detalhes.
+
+ES: Bolsa, fecha y sede, todo en Inicio. Si quieres pelear algo, me dices.
+EN: Purse, date and venue, all on Home. If you want to fight any of it, tell me.
+PT: Bolsa, data e local, tudo no Início. Se quiser discutir algo, me fala.
+
+ES: Duro, pero ganable. Es de esas que te ponen en el mapa.
+EN: Tough, but winnable. One of those that puts you on the map.
+PT: Duro, mas dá para ganhar. É daquelas que te colocam no mapa.
+
+ES: Si la ganas, subes. Si la pierdes, no pasa nada. Me gusta.
+EN: Win it and you move up. Lose it and nothing happens. I like it.
+PT: Se ganhar, você sobe. Se perder, nada acontece. Gostei.
+
+ES: Rafa
+EN: Rafa
+PT: Rafa
+
+ES: Nacho
+EN: Nacho
+PT: Nacho
+
+ES: Edu
+EN: Edu
+PT: Edu
+
+ES: Álvaro
+EN: Álvaro
+PT: Álvaro
+
+ES: Pablo
+EN: Pablo
+PT: Pablo
+
+ES: Chema
+EN: Chema
+PT: Chema
+
+ES: Esta noche cumple Nacho en el bar de siempre. ¿Te vienes?
+EN: It's Nacho's birthday tonight at the usual bar. You coming?
+PT: Hoje é aniversário do Nacho no bar de sempre. Vem?
+
+ES: Partido del Madrid el sábado en mi casa. Hay sitio en el sofá.
+EN: Big match Saturday at my place. There's room on the sofa.
+PT: Jogão no sábado lá em casa. Tem lugar no sofá.
+
+ES: Nos vamos de casa rural el finde. Dime que esta vez sí.
+EN: We're going to a cottage this weekend. Tell me you're in this time.
+PT: Vamos para uma casa de campo no fim de semana. Diz que desta vez você vai.
+
+ES: Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres.
+EN: There's a concert Friday and I've got a spare ticket. Yours if you want it.
+PT: Tem show na sexta e tenho um ingresso sobrando. É seu se quiser.
+
+ES: Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso.
+EN: My cousin's wedding in two weeks. They told me to invite you, they want to meet the famous one.
+PT: Casamento da minha prima em duas semanas. Pediram para te convidar, querem conhecer o famoso.
+
+ES: ¿Unas cañas mañana? Hace mil que no te veo la cara.
+EN: Few beers tomorrow? Haven't seen your face in ages.
+PT: Umas cervejas amanhã? Faz mil anos que não te vejo.
+
+ES: Barbacoa el domingo en el campo. Tú pones el hielo y nada más.
+EN: Barbecue Sunday in the country. You bring the ice and that's it.
+PT: Churrasco domingo no sítio. Você leva o gelo e só.
+
+ES: Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas?
+EN: Neighbourhood padel tournament. We're one short. You up for it?
+PT: Torneio de padel do bairro. Falta um. Topa?
+
+ES: Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto.
+EN: High school reunion dinner. Everyone's going. Even the motorbike guy.
+PT: Jantar de ex-alunos do colégio. Vão todos. Até o da moto.
+
+ES: Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes?
+EN: Got given two basketball tickets. Courtside. Coming?
+PT: Ganhei dois ingressos para o basquete. Na quadra. Vem?
+
+ES: ¡Por fin! Te recojo a las nueve.
+EN: Finally! I'll pick you up at nine.
+PT: Finalmente! Te pego às nove.
+
+ES: Así me gusta. Va a ser épico.
+EN: That's what I like. It'll be epic.
+PT: Assim que eu gosto. Vai ser épico.
+
+ES: Ya era hora. Se lo digo a todos.
+EN: About time. I'll tell everyone.
+PT: Já era hora. Vou avisar todo mundo.
+
+ES: Con un rato me vale. Pero vienes, eh.
+EN: A while is fine. But you're coming, right.
+PT: Um pouco já está bom. Mas você vem, hein.
+
+ES: Lo de siempre: te vas a las doce como Cenicienta.
+EN: Same as always: you'll leave at midnight like Cinderella.
+PT: O de sempre: você vai embora meia-noite feito Cinderela.
+
+ES: Lo sabía. Algún día te secuestramos.
+EN: Knew it. One day we'll kidnap you.
+PT: Eu sabia. Um dia a gente te sequestra.
+
+ES: Vale, campeón. Pero la próxima no te libras.
+EN: Okay, champ. But next time you won't get out of it.
+PT: Tá, campeão. Mas na próxima você não escapa.
+
+ES: Entiendo. Gana la pelea y lo celebramos a lo grande.
+EN: I get it. Win the fight and we'll celebrate big.
+PT: Entendo. Ganha a luta e a gente comemora com tudo.
+
+ES: Primo, ¿me puedes conseguir dos entradas para tu próxima pelea? Te las pago, eh.
+EN: Cuz, can you get me two tickets for your next fight? I'll pay, honest.
+PT: Primo, consegue dois ingressos para sua próxima luta? Eu pago, hein.
+
+ES: Oye, mi jefe es superfan tuyo. ¿Habría forma de conseguirle una entrada?
+EN: Hey, my boss is a huge fan of yours. Any way to get him a ticket?
+PT: Ei, meu chefe é muito seu fã. Tem como conseguir um ingresso para ele?
+
+ES: Que dice mi novia que si hay entradas para la pelea, que le hace ilusión.
+EN: My girlfriend says if there are tickets for the fight, she'd love to go.
+PT: Minha namorada perguntou se tem ingresso para a luta, ela ficaria feliz.
+
+ES: Vamos a ir media familia a verte. ¿Hay descuento para los tuyos o qué?
+EN: Half the family's going to see you. Is there a family discount or what?
+PT: Metade da família vai te ver. Tem desconto para os seus ou o quê?
+
+ES: ¡Eres el mejor! Te debo una muy gorda.
+EN: You're the best! I owe you a big one.
+PT: Você é o melhor! Te devo uma enorme.
+
+ES: ¡Gracias, primo! Vamos a gritar como nunca.
+EN: Thanks, cuz! We'll scream like never before.
+PT: Valeu, primo! Vamos gritar como nunca.
+
+ES: Claro, claro, faltaría más. Pásame el enlace.
+EN: Of course, of course. Send me the link.
+PT: Claro, claro, imagina. Me passa o link.
+
+ES: Perfecto. Mientras sean buenas, pago lo que sea.
+EN: Perfect. As long as they're good seats, I'll pay whatever.
+PT: Perfeito. Sendo bons lugares, pago o que for.
+
+ES: Vaya. Bueno, la veré en el bar.
+EN: Shame. Well, I'll watch it at the bar.
+PT: Que pena. Bom, vejo no bar.
+
+ES: Nada, primo, no pasa nada. Suerte.
+EN: No worries, cuz. Good luck.
+PT: Tranquilo, primo. Boa sorte.
+
+ES: Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías un guante?
+EN: Hi, sorry to message you. My nine-year-old son is your fan. Would you sign a glove for him?
+PT: Oi, desculpa escrever. Meu filho de nove anos é seu fã. Você autografaria uma luva para ele?
+
+ES: Te sigo desde tu primera pelea amateur. Solo quería darte las gracias por motivarme a entrenar.
+EN: I've followed you since your first amateur fight. Just wanted to thank you for motivating me to train.
+PT: Te sigo desde sua primeira luta amadora. Só queria agradecer por me motivar a treinar.
+
+ES: Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo.
+EN: I'm a PE teacher. Would you come give a talk at the school? The kids are crazy about you.
+PT: Sou professor de educação física. Você viria dar uma palestra na escola? A garotada te adora.
+
+ES: Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras.
+EN: I got your quote from the last interview tattooed. I know it's weird, but I wanted you to know.
+PT: Tatuei sua frase da última entrevista. Sei que é estranho, mas queria que você soubesse.
+
+ES: Mi padre está en el hospital y lo único que le anima son tus peleas. ¿Le mandarías un audio?
+EN: My dad's in hospital and the only thing that cheers him up is your fights. Would you send him a voice note?
+PT: Meu pai está no hospital e a única coisa que o anima são suas lutas. Você mandaria um áudio para ele?
+
+ES: Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro.
+EN: I run a small gym in my town. Could we use your photo on the poster? Non-profit.
+PT: Tenho uma academia pequena na minha cidade. Podemos usar sua foto no cartaz? Sem fins lucrativos.
+
+ES: ¡No me lo puedo creer! Muchísimas gracias, de verdad.
+EN: I can't believe it! Thank you so much, honestly.
+PT: Não acredito! Muito obrigado, de verdade.
+
+ES: Le va a hacer el hombre más feliz del mundo. Gracias.
+EN: You'll make him the happiest person in the world. Thank you.
+PT: Você vai fazer dele a pessoa mais feliz do mundo. Obrigado.
+
+ES: Eres un crack dentro y fuera de la jaula.
+EN: You're a legend inside and outside the cage.
+PT: Você é craque dentro e fora do cage.
+
+ES: Lo entiendo perfectamente. Mucha suerte.
+EN: I completely understand. Best of luck.
+PT: Entendo perfeitamente. Muita sorte.
+
+ES: Nada, gracias por contestar al menos.
+EN: No worries, thanks for answering at least.
+PT: Tudo bem, obrigado por pelo menos responder.
+
+ES: Eres un paquete. El próximo te duerme.
+EN: You're a bum. The next guy puts you to sleep.
+PT: Você é um lixo. O próximo te apaga.
+
+ES: Te han regalado todas las peleas. Todo el mundo lo sabe.
+EN: Every fight's been gifted to you. Everyone knows it.
+PT: Te deram todas as lutas de presente. Todo mundo sabe.
+
+ES: Aposté en tu contra y gané. Sigue así, que me pagas las vacaciones.
+EN: I bet against you and won. Keep it up, you're paying for my holidays.
+PT: Apostei contra você e ganhei. Continua assim, que você paga minhas férias.
+
+ES: Retírate ya, que da pena verte.
+EN: Retire already, it's painful to watch you.
+PT: Se aposenta logo, que dá pena te ver.
+
+ES: Cuánto postureo y qué poca pelea.
+EN: So much posing and so little fighting.
+PT: Quanta pose e quanta pouca luta.
+
+ES: Jajaja, valiente por aquí.
+EN: Hahaha, brave over text.
+PT: Kkkkk, corajoso por aqui.
+
+ES: Ya veremos.
+EN: We'll see.
+PT: Veremos.
+
+ES: ¿Cenamos fuera esta noche? Te echo de menos.
+EN: Dinner out tonight? I miss you.
+PT: Jantamos fora hoje? Estou com saudade.
+
+ES: Hace semanas que no hacemos nada juntos. ¿Este finde?
+EN: We haven't done anything together in weeks. This weekend?
+PT: Faz semanas que não fazemos nada juntos. Este fim de semana?
+
+ES: Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías.
+EN: My parents are asking when you're coming for lunch. I said you'd tell me.
+PT: Meus pais perguntam quando você vem almoçar. Disse que você me falaria.
+
+ES: He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea?
+EN: I found a little cabin in the mountains for two nights. Shall we escape after the fight?
+PT: Vi uma casinha na serra por duas noites. Fugimos depois da luta?
+
+ES: Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto?
+EN: Today was a horrible day at work. Coming home early?
+PT: Hoje foi um dia horrível no trabalho. Vem cedo?
+
+ES: ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí.
+EN: Remember tomorrow's dinner with my friends? Tell me you do.
+PT: Lembra que amanhã é o jantar com minhas amigas? Diz que sim.
+
+ES: Estoy viendo la serie sin ti. Lo siento, no he podido aguantar.
+EN: I'm watching the show without you. Sorry, couldn't wait.
+PT: Estou vendo a série sem você. Desculpa, não aguentei.
+
+ES: Te quiero. Reserva tú, que eliges mejor.
+EN: Love you. You book, you choose better.
+PT: Te amo. Você reserva, que escolhe melhor.
+
+ES: Así me gusta. Me pongo guapa.
+EN: That's what I like. I'll get dressed up.
+PT: Assim que eu gosto. Vou me arrumar.
+
+ES: Por fin un plan. Te echaba de menos de verdad.
+EN: Finally a plan. I really missed you.
+PT: Finalmente um plano. Eu estava com saudade de verdade.
+
+ES: Siempre mañana. Vale.
+EN: Always tomorrow. Fine.
+PT: Sempre amanhã. Tá.
+
+ES: Lo entiendo, pero me apetecía mucho.
+EN: I get it, but I really wanted to.
+PT: Entendo, mas eu queria muito.
+
+ES: Vale. Descansa.
+EN: Okay. Rest.
+PT: Tá. Descansa.
+
+ES: Hecho. Yo pongo las palomitas.
+EN: Deal. I'll do the popcorn.
+PT: Fechado. Eu faço a pipoca.
+
+ES: Sofá, manta y tú. Perfecto.
+EN: Sofa, blanket and you. Perfect.
+PT: Sofá, coberta e você. Perfeito.
+
+ES: Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas.
+EN: Saw your old judo teacher yesterday. He says he follows all your fights.
+PT: Ontem vi seu antigo professor de judô. Disse que acompanha todas as suas lutas.
+
+ES: Han sacado tu foto en el periódico del pueblo. La he comprado tres veces.
+EN: Your photo's in the village paper. I bought it three times.
+PT: Saiu sua foto no jornal da cidade. Comprei três vezes.
+
+ES: El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento.
+EN: The car's making a weird noise. I know you don't know about cars, but I'm telling you anyway.
+PT: O carro está fazendo um barulho estranho. Sei que você não entende de carros, mas estou contando.
+
+ES: Tu madre dice que comes mal. Yo no digo nada. Pero come bien.
+EN: Your mother says you eat badly. I'm not saying anything. But eat well.
+PT: Sua mãe diz que você come mal. Eu não digo nada. Mas come bem.
+
+ES: Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo.
+EN: I joined a gym. For seniors, don't worry. But everything hurts already.
+PT: Me matriculei na academia. Para a terceira idade, calma. Mas já dói tudo.
+
+ES: ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda.
+EN: Can you explain again how to watch the fights on the phone? Your mother doesn't remember.
+PT: Me explica de novo como ver as lutas no celular? Sua mãe não lembra.
+
+ES: Eso.
+EN: Right.
+PT: Isso.
+
+ES: Un abrazo, hijo.
+EN: A hug, son.
+PT: Um abraço, filho.
+
+ES: Vale, vale.
+EN: Okay, okay.
+PT: Tá, tá.
+
+ES: ¿Has comido?
+EN: Have you eaten?
+PT: Você comeu?
+
+ES: Te he dejado un táper de lentejas en la nevera. No digas que no.
+EN: I left you a container of lentils in the fridge. Don't say no.
+PT: Deixei uma marmita de lentilhas na geladeira. Não diz que não.
+
+ES: He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta?
+EN: I saw on TV it's cold where you train. Have you got a jacket?
+PT: Vi na TV que está frio onde você treina. Está de casaco?
+
+ES: El domingo es el santo de la abuela. Que no se te olvide llamarla.
+EN: Sunday is grandma's saint's day. Don't forget to call her.
+PT: Domingo é o dia da vovó. Não esquece de ligar para ela.
+
+ES: ¿Duermes bien? Te noto cansado en las fotos.
+EN: Are you sleeping well? You look tired in the photos.
+PT: Está dormindo bem? Te acho cansado nas fotos.
+
+ES: Me ha preguntado la vecina si le puedes firmar una foto para su nieto.
+EN: The neighbour asked if you can sign a photo for her grandson.
+PT: A vizinha perguntou se você pode autografar uma foto para o neto dela.
+
+ES: Así me gusta.
+EN: That's what I like.
+PT: Assim que eu gosto.
+
+ES: Ay, este hijo mío.
+EN: Oh, this son of mine.
+PT: Ai, esse meu filho.
+
+ES: Te quiero, mi niño.
+EN: Love you, my baby.
+PT: Te amo, meu menino.
+
+ES: ¡Felicidades, hijo! {0} años. Cuídate mucho, que te conozco.
+EN: Happy birthday, son! {0} years old. Take good care of yourself, I know you.
+PT: Parabéns, filho! {0} anos. Se cuida, que eu te conheço.
+
+ES: {0} ya. Parece que fue ayer cuando te apuntaste al gimnasio del barrio. Felicidades.
+EN: {0} already. Seems like yesterday you joined the neighbourhood gym. Happy birthday.
+PT: {0} já. Parece que foi ontem que você entrou na academia do bairro. Parabéns.
+
+ES: Hace {0} años que me cambiaste la vida. Felicidades, mi niño.
+EN: {0} years ago you changed my life. Happy birthday, my boy.
+PT: Há {0} anos você mudou minha vida. Parabéns, meu menino.
+
+ES: ¡{0}! Esta noche, tarta. Aunque estés a dieta. Un trozo pequeño.
+EN: {0}! Tonight, cake. Even if you're dieting. A small slice.
+PT: {0}! Hoje, bolo. Mesmo de dieta. Um pedaço pequeno.
+
+ES: ¡Felicidades, máquina!
+EN: Happy birthday, beast!
+PT: Parabéns, máquina!
+
+ES: Un año más viejo y todavía pegas como un crío. Felicidades.
+EN: One year older and you still hit like a kid. Happy birthday.
+PT: Um ano mais velho e ainda bate como um moleque. Parabéns.
+
+ES: Hoy no hay sparring para el cumpleañero. Mañana, doble.
+EN: No sparring for the birthday boy today. Tomorrow, double.
+PT: Hoje não tem sparring para o aniversariante. Amanhã, dobrado.
+
+ES: ¡Felicidades! Que este año caiga el cinturón.
+EN: Happy birthday! May the belt come this year.
+PT: Parabéns! Que este ano venha o cinturão.
+
+ES: Felicidades, crack. Los bollos, el lunes.
+EN: Happy birthday, legend. Pastries on Monday.
+PT: Parabéns, craque. Os doces, na segunda.
+
+ES: ¡Que lo disfrutes!
+EN: Enjoy it!
+PT: Aproveita!
+
+ES: Esta noche, a celebrarlo.
+EN: Tonight, we celebrate.
+PT: Hoje, comemorar.
+
+ES: Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes?
+EN: Hey, I've got a fight in a month and some rounds with you would be great. Can you?
+PT: Ei, tenho luta em um mês e seria ótimo fazer uns rounds com você. Pode?
+
+ES: Mi rival es zurdo como tú. ¿Me echarías una mano el jueves?
+EN: My opponent is a southpaw like you. Could you help me out Thursday?
+PT: Meu rival é canhoto como você. Me dá uma mão na quinta?
+
+ES: Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento.
+EN: I know you're busy, but a couple of sessions with you would save my camp.
+PT: Sei que você está ocupado, mas umas sessões com você salvariam meu camp.
+
+ES: ¡Gracias! Te debo una.
+EN: Thanks! I owe you one.
+PT: Valeu! Te devo uma.
+
+ES: Eres un tío legal. Allí estaré.
+EN: You're a good guy. I'll be there.
+PT: Você é gente boa. Estarei lá.
+
+ES: Lo entiendo. Suerte en lo tuyo.
+EN: I understand. Good luck with yours.
+PT: Entendo. Boa sorte no seu.
+
+ES: Nada, otra vez será.
+EN: No worries, another time.
+PT: Tranquilo, fica para a próxima.
+
+ES: ¡Coach! Lo que trabajamos salió tal cual. Gracias por todo.
+EN: Coach! What we worked on came out exactly. Thanks for everything.
+PT: Coach! O que treinamos saiu do jeito certo. Obrigado por tudo.
+
+ES: Te lo debo a ti. ¿Mañana a la misma hora?
+EN: I owe it to you. Same time tomorrow?
+PT: Devo isso a você. Amanhã no mesmo horário?
+
+ES: Ganamos. Sé que no fue perfecto, lo vemos mañana.
+EN: We won. I know it wasn't perfect, we'll review tomorrow.
+PT: Ganhamos. Sei que não foi perfeito, vemos amanhã.
+
+ES: Gracias por estar en la esquina, coach. Tu voz se oía por encima de todo.
+EN: Thanks for being in the corner, coach. Your voice cut through everything.
+PT: Obrigado por estar no córner, coach. Sua voz se ouvia acima de tudo.
+
+ES: Lo de cambiar de guardia en el segundo fue clave. ¿Cómo lo viste venir?
+EN: Switching stance in the second was the key. How did you see it coming?
+PT: Trocar a base no segundo foi chave. Como você previu?
+
+ES: Lo siento, coach. No te escuché cuando debía.
+EN: Sorry, coach. I didn't listen when I should have.
+PT: Desculpa, coach. Não te escutei quando devia.
+
+ES: Mañana vuelvo al gimnasio. Esto no se queda así.
+EN: Back at the gym tomorrow. This isn't over.
+PT: Amanhã volto para a academia. Isso não fica assim.
+
+ES: Te he fallado. Me tenía que haber movido más.
+EN: I let you down. I should have moved more.
+PT: Te decepcionei. Eu devia ter me movimentado mais.
+
+ES: No sé qué me ha pasado ahí dentro. Necesito hablar contigo.
+EN: I don't know what happened to me in there. I need to talk to you.
+PT: Não sei o que aconteceu comigo lá dentro. Preciso falar com você.
+
+ES: Coach, me noto el hombro cargado desde el martes. ¿Paro o sigo?
+EN: Coach, my shoulder's felt tight since Tuesday. Stop or keep going?
+PT: Coach, sinto o ombro pesado desde terça. Paro ou continuo?
+
+ES: Tengo la rodilla un poco hinchada. Seguro que no es nada, pero te aviso.
+EN: My knee's a bit swollen. Probably nothing, but I'm letting you know.
+PT: Meu joelho está um pouco inchado. Com certeza não é nada, mas estou avisando.
+
+ES: Esta semana estoy fundido. No sé si es cansancio o algo más.
+EN: I'm wiped out this week. Not sure if it's fatigue or something else.
+PT: Esta semana estou destruído. Não sei se é cansaço ou algo mais.
+
+ES: Me duele la mano derecha al golpear el saco. ¿Lo miramos?
+EN: My right hand hurts hitting the bag. Shall we look at it?
+PT: A mão direita dói quando bato no saco. Vamos ver?
+
+ES: ¿Crees que estoy para pelear ya por algo grande?
+EN: Do you think I'm ready to fight for something big?
+PT: Você acha que já estou pronto para lutar por algo grande?
+
+ES: He visto que {0} pide pelea. ¿Me ves preparado?
+EN: I saw {0} is calling for a fight. Do you think I'm ready?
+PT: Vi que {0} pede luta. Você me acha preparado?
+
+ES: A veces pienso que me he estancado. ¿Tú qué ves?
+EN: Sometimes I think I've plateaued. What do you see?
+PT: Às vezes acho que estagnei. O que você vê?
+
+ES: ¿Me abres el gimnasio el domingo para hacer extra?
+EN: Can you open the gym on Sunday so I can do extra?
+PT: Você abre a academia no domingo para eu fazer extra?
+
+ES: Quiero quedarme una hora más cada día esta semana. ¿Te parece?
+EN: I want to stay an extra hour every day this week. Okay with you?
+PT: Quero ficar uma hora a mais todo dia esta semana. Pode ser?
+
+ES: He encontrado un sparring bueno para el sábado. ¿Voy?
+EN: I found a good sparring partner for Saturday. Should I go?
+PT: Encontrei um bom sparring para sábado. Eu vou?
+
+ES: Gracias, coach. Me hacía falta oírlo.
+EN: Thanks, coach. I needed to hear that.
+PT: Obrigado, coach. Eu precisava ouvir isso.
+
+ES: Vale. Confío en ti.
+EN: Okay. I trust you.
+PT: Tá. Confio em você.
+
+ES: Entendido. A muerte.
+EN: Understood. All in.
+PT: Entendido. Com tudo.
+
+ES: Vale... si tú lo dices.
+EN: Okay... if you say so.
+PT: Tá... se você diz.
+
+ES: No me esperaba eso, la verdad.
+EN: Didn't expect that, honestly.
+PT: Não esperava isso, sinceramente.
+
+ES: Mañana, sparring general a las once. Que nadie falte.
+EN: Tomorrow, group sparring at eleven. Nobody misses it.
+PT: Amanhã, sparring geral às onze. Ninguém falta.
+
+ES: ¿Quién ha dejado los guantes mojados en la taquilla? Huelen hasta en la calle.
+EN: Who left wet gloves in the locker? You can smell them from the street.
+PT: Quem deixou as luvas molhadas no armário? Dá para sentir da rua.
+
+ES: El nuevo pega fuerte. Que alguien le explique que el sparring no es pelea.
+EN: The new guy hits hard. Someone explain to him that sparring isn't a fight.
+PT: O novato bate forte. Alguém explica para ele que sparring não é luta.
+
+ES: Coach, ¿podemos poner música mejor? Llevamos tres meses con la misma lista.
+EN: Coach, can we get better music? Same playlist for three months.
+PT: Coach, dá para colocar música melhor? Três meses com a mesma playlist.
+
+ES: Esta semana toca pesarse todos el viernes. Ya sabéis.
+EN: Everyone weighs in this Friday. You know the drill.
+PT: Esta semana todo mundo se pesa na sexta. Vocês já sabem.
+
+ES: {0} noquea a {1} {2}
+EN: {0} knocks out {1} {2}
+PT: {0} nocauteia {1} {2}
+
+ES: {0} apaga las luces de {1}
+EN: {0} turns out the lights on {1}
+PT: {0} apaga as luzes de {1}
+
+ES: KO de {0}: {1} no aguanta {2}
+EN: KO for {0}: {1} can't survive {2}
+PT: Nocaute de {0}: {1} não aguenta {2}
+
+ES: {0} fulmina a {1} en {2}
+EN: {0} flattens {1} in {2}
+PT: {0} fulmina {1} na {2}
+
+ES: Golpe y fuera: {0} despacha a {1}
+EN: Hit and gone: {0} dispatches {1}
+PT: Golpe e fim: {0} despacha {1}
+
+ES: {0} deja a {1} sin respuesta {2}
+EN: {0} leaves {1} with no answer {2}
+PT: {0} deixa {1} sem resposta {2}
+
+ES: Exhibición de pegada de {0} ante {1}
+EN: A power display from {0} against {1}
+PT: Exibição de pegada de {0} diante de {1}
+
+ES: {0} firma un KO que dará la vuelta a las redes
+EN: {0} lands a KO that will go around social media
+PT: {0} assina um nocaute que vai rodar as redes
+
+ES: {0} cae a plomo ante {1}
+EN: {0} drops like a stone against {1}
+PT: {0} cai duro diante de {1}
+
+ES: {0} no deja que la pelea llegue a los jueces
+EN: {0} doesn't let the fight reach the judges
+PT: {0} não deixa a luta chegar aos juízes
+
+ES: {0} somete a {1} {2}
+EN: {0} submits {1} {2}
+PT: {0} finaliza {1} {2}
+
+ES: {0} golpea el tapiz: {1} gana por sumisión
+EN: {0} taps the mat: {1} wins by submission
+PT: {0} bate no tatame: {1} vence por finalização
+
+ES: {0} cierra la llave y {1} se rinde
+EN: {0} locks it in and {1} gives up
+PT: {0} fecha a chave e {1} desiste
+
+ES: Lección de suelo de {0} ante {1}
+EN: A ground lesson from {0} against {1}
+PT: Aula de chão de {0} diante de {1}
+
+ES: {0} encuentra el cuello de {1}
+EN: {0} finds {1}'s neck
+PT: {0} encontra o pescoço de {1}
+
+ES: {0} lleva a {1} a su terreno y lo finaliza
+EN: {0} takes {1} into deep water and finishes him
+PT: {0} leva {1} para o seu terreno e finaliza
+
+ES: Sin escapatoria: {0} somete a {1} en {2}
+EN: No escape: {0} submits {1} in {2}
+PT: Sem escapatória: {0} finaliza {1} na {2}
+
+ES: {0} gana con una sumisión de manual
+EN: {0} wins with a textbook submission
+PT: {0} vence com uma finalização de manual
+
+ES: {0} se impone a los puntos a {1}
+EN: {0} edges {1} on the scorecards
+PT: {0} se impõe nos pontos a {1}
+
+ES: Victoria por decisión de {0} ante {1}
+EN: Decision win for {0} over {1}
+PT: Vitória por decisão de {0} sobre {1}
+
+ES: {0} gana a {1} en una pelea que se fue a las tarjetas
+EN: {0} beats {1} in a fight that went to the cards
+PT: {0} vence {1} numa luta que foi para as papeletas
+
+ES: {0} domina a {1} durante todos los asaltos
+EN: {0} dominates {1} across every round
+PT: {0} domina {1} em todos os rounds
+
+ES: Trabajo, distancia y paciencia: {0} supera a {1}
+EN: Work, range and patience: {0} gets past {1}
+PT: Trabalho, distância e paciência: {0} supera {1}
+
+ES: {0} suma ante {1} sin pasar apuros
+EN: {0} gets the win over {1} without trouble
+PT: {0} soma diante de {1} sem sustos
+
+ES: Los jueces dan la razón a {0} ante {1}
+EN: The judges side with {0} against {1}
+PT: Os juízes dão razão a {0} diante de {1}
+
+ES: {0} gana el pulso a {1} en {2}
+EN: {0} wins the battle with {1} in {2}
+PT: {0} vence o duelo com {1} na {2}
+
+ES: Decisión dividida para {0} ante {1}
+EN: Split decision for {0} over {1}
+PT: Decisão dividida para {0} sobre {1}
+
+ES: {0} gana a {1} por la mínima
+EN: {0} beats {1} by the narrowest of margins
+PT: {0} vence {1} pela margem mínima
+
+ES: Los jueces se parten y {0} se lleva la pelea
+EN: The judges split and {0} takes the fight
+PT: Os juízes se dividem e {0} leva a luta
+
+ES: {0} y {1}, separados por una tarjeta
+EN: {0} and {1}, separated by one scorecard
+PT: {0} e {1}, separados por uma papeleta
+
+ES: {0} conquista el cinturón de {1}
+EN: {0} captures the {1} belt
+PT: {0} conquista o cinturão da {1}
+
+ES: {0}, nuevo campeón de {1} tras vencer a {2}
+EN: {0}, new {1} champion after beating {2}
+PT: {0}, novo campeão da {1} após vencer {2}
+
+ES: {0} destrona a {1} y se queda el título de {2}
+EN: {0} dethrones {1} and takes the {2} title
+PT: {0} destrona {1} e fica com o título da {2}
+
+ES: Hay nuevo rey en {0}: {1}
+EN: There's a new king in {0}: {1}
+PT: Há um novo rei na {0}: {1}
+
+ES: {0} toca el cielo: campeón de {1}
+EN: {0} reaches the top: {1} champion
+PT: {0} toca o céu: campeão da {1}
+
+ES: El cinturón de {0} cambia de manos: {1} vence a {2}
+EN: The {0} belt changes hands: {1} beats {2}
+PT: O cinturão da {0} troca de mãos: {1} vence {2}
+
+ES: {0} retiene el cinturón ante {1}
+EN: {0} retains the belt against {1}
+PT: {0} mantém o cinturão diante de {1}
+
+ES: {0} no puede con {1}: el título de {2} sigue en su casa
+EN: {0} can't handle {1}: the {2} title stays home
+PT: {0} não pode com {1}: o título da {2} continua em casa
+
+ES: {0} defiende su reinado frente a {1}
+EN: {0} defends the reign against {1}
+PT: {0} defende seu reinado diante de {1}
+
+ES: Otra defensa para {0}: {1} se queda a las puertas
+EN: Another defence for {0}: {1} falls short
+PT: Mais uma defesa para {0}: {1} fica na porta
+
+ES: {0} sigue mandando en {1}
+EN: {0} still rules {1}
+PT: {0} continua mandando na {1}
+
+ES: {0} pierde el cinturón de {1} ante {2}
+EN: {0} loses the {1} belt to {2}
+PT: {0} perde o cinturão da {1} para {2}
+
+ES: {0} destrona a {1}
+EN: {0} dethrones {1}
+PT: {0} destrona {1}
+
+ES: Fin de una era: {0} acaba con el reinado de {1}
+EN: End of an era: {0} ends {1}'s reign
+PT: Fim de uma era: {0} acaba com o reinado de {1}
+
+ES: {0} se queda sin título en {1}
+EN: {0} is left without the title in {1}
+PT: {0} fica sem título na {1}
+
+ES: {0} frena a {1}
+EN: {0} stops {1}
+PT: {0} freia {1}
+
+ES: Noche amarga para {0}: {1} gana {2}
+EN: Bitter night for {0}: {1} wins {2}
+PT: Noite amarga para {0}: {1} vence {2}
+
+ES: {0} cae ante {1} en {2}
+EN: {0} falls to {1} in {2}
+PT: {0} cai diante de {1} na {2}
+
+ES: Tropiezo de {0} contra {1}
+EN: Setback for {0} against {1}
+PT: Tropeço de {0} contra {1}
+
+ES: {0} gana el duelo a {1}
+EN: {0} wins the duel with {1}
+PT: {0} vence o duelo com {1}
+
+ES: {0} no encuentra el camino ante {1}
+EN: {0} can't find a way past {1}
+PT: {0} não encontra o caminho diante de {1}
+
+ES: {0} amarga la noche a {1}
+EN: {0} spoils {1}'s night
+PT: {0} estraga a noite de {1}
+
+ES: Paso atrás de {0}: derrota ante {1}
+EN: A step back for {0}: defeat to {1}
+PT: Passo atrás de {0}: derrota para {1}
+
+ES: Tablas entre {0} y {1}
+EN: Stalemate between {0} and {1}
+PT: Empate entre {0} e {1}
+
+ES: {0} y {1} no se sacan ventaja: empate en {2}
+EN: {0} and {1} can't separate: draw in {2}
+PT: {0} e {1} não abrem vantagem: empate na {2}
+
+ES: Ni para uno ni para otro: {0} y {1} empatan
+EN: Neither one nor the other: {0} and {1} draw
+PT: Nem para um nem para outro: {0} e {1} empatam
+
+ES: Empate que no convence a nadie entre {0} y {1}
+EN: A draw that convinces no one between {0} and {1}
+PT: Empate que não convence ninguém entre {0} e {1}
+
+ES: Campanada de {0} ante {1}
+EN: Shock win for {0} over {1}
+PT: Zebra: {0} vence {1}
+
+ES: {0} rompe los pronósticos y tumba a {1}
+EN: {0} defies the odds and topples {1}
+PT: {0} quebra os prognósticos e derruba {1}
+
+ES: Nadie lo esperaba: {0} vence a {1}
+EN: Nobody saw it coming: {0} beats {1}
+PT: Ninguém esperava: {0} vence {1}
+
+ES: Las casas de apuestas se equivocaron: {0} gana a {1}
+EN: The bookmakers got it wrong: {0} beats {1}
+PT: As casas de apostas erraram: {0} vence {1}
+
+ES: {0} ganó a {1} por {2} {3} en {4}.
+EN: {0} beat {1} by {2} {3} in {4}.
+PT: {0} venceu {1} por {2} {3} na {4}.
+
+ES: Victoria de {0} ante {1} por {2} {3}, en una noche de {4} que se recordará en su rincón.
+EN: Win for {0} over {1} by {2} {3}, on a {4} night his corner will remember.
+PT: Vitória de {0} sobre {1} por {2} {3}, numa noite da {4} que será lembrada no seu córner.
+
+ES: {0} salió de la jaula con el brazo en alto: {1} ante {2} {3}.
+EN: {0} left the cage with his hand raised: {1} against {2} {3}.
+PT: {0} saiu do cage com o braço erguido: {1} diante de {2} {3}.
+
+ES: La noche de {0} tuvo nombre propio: {1}, que se impuso a {2} por {3} {4}.
+EN: The {0} night had one name: {1}, who beat {2} by {3} {4}.
+PT: A noite da {0} teve nome próprio: {1}, que se impôs a {2} por {3} {4}.
+
+ES: Había expectación y {0} no defraudó: {1} a {2} {3}.
+EN: There was anticipation and {0} delivered: {1} over {2} {3}.
+PT: Havia expectativa e {0} não decepcionou: {1} sobre {2} {3}.
+
+ES: {0} sumó una victoria más, esta vez ante {1}, por {2} {3}.
+EN: {0} added another win, this time over {1}, by {2} {3}.
+PT: {0} somou mais uma vitória, desta vez sobre {1}, por {2} {3}.
+
+ES: {0} no encontró la manera y cayó ante {1} por {2} {3}.
+EN: {0} couldn't find a way and fell to {1} by {2} {3}.
+PT: {0} não encontrou o caminho e caiu diante de {1} por {2} {3}.
+
+ES: Noche para olvidar de {0}: {1} se llevó la pelea por {2} {3}.
+EN: A night to forget for {0}: {1} took the fight by {2} {3}.
+PT: Noite para esquecer de {0}: {1} levou a luta por {2} {3}.
+
+ES: {0} llegaba con ganas, pero {1} fue mejor y ganó por {2} {3}.
+EN: {0} came in hungry, but {1} was better and won by {2} {3}.
+PT: {0} chegava com vontade, mas {1} foi melhor e venceu por {2} {3}.
+
+ES: La racha se corta: {0} derrotó a {1} por {2} {3} en {4}.
+EN: The run ends: {0} defeated {1} by {2} {3} in {4}.
+PT: A sequência acaba: {0} derrotou {1} por {2} {3} na {4}.
+
+ES: Encontró el hueco y no perdonó: cuando el árbitro se metió, {0} ya no podía defenderse.
+EN: He found the opening and didn't forgive: when the referee stepped in, {0} could no longer defend himself.
+PT: Encontrou a brecha e não perdoou: quando o árbitro entrou, {0} já não conseguia se defender.
+
+ES: La pelea cambió con un golpe. A partir de ahí, {0} olió la sangre y no soltó a su rival hasta el final.
+EN: The fight turned on one punch. From there, {0} smelled blood and didn't let go until the end.
+PT: A luta mudou com um golpe. A partir daí, {0} sentiu o sangue e não soltou o rival até o fim.
+
+ES: Paciente en los primeros intercambios, {0} esperó su momento y lo aprovechó con una precisión quirúrgica.
+EN: Patient in the early exchanges, {0} waited for his moment and seized it with surgical precision.
+PT: Paciente nas primeiras trocas, {0} esperou o momento e aproveitou com precisão cirúrgica.
+
+ES: {0} intentó cerrar distancias, pero cada entrada le costaba caro. La última le costó la pelea.
+EN: {0} tried to close the distance, but every entry cost him. The last one cost him the fight.
+PT: {0} tentou encurtar a distância, mas cada entrada custava caro. A última custou a luta.
+
+ES: Un golpe limpio, a la mandíbula, y la jaula se quedó en silencio un segundo antes de estallar.
+EN: One clean shot to the jaw, and the cage fell silent for a second before erupting.
+PT: Um golpe limpo no queixo, e o cage ficou em silêncio um segundo antes de explodir.
+
+ES: El rival aguantó lo que pudo contra la reja, pero la lluvia de golpes obligó al árbitro a parar la pelea.
+EN: The opponent held on as long as he could against the fence, but the barrage forced the referee to stop it.
+PT: O rival aguentou o que pôde contra a grade, mas a chuva de golpes obrigou o árbitro a parar a luta.
+
+ES: {0} amagó arriba, entró abajo y remató con una combinación que dejó a {1} sin piernas.
+EN: {0} feinted high, came in low and finished with a combination that took {1}'s legs away.
+PT: {0} fintou em cima, entrou embaixo e finalizou com uma combinação que deixou {1} sem pernas.
+
+ES: No hubo tiempo para estudiarse demasiado: {0} salió fuerte y la pelea se decidió en un intercambio.
+EN: There was little time to study each other: {0} came out hard and the fight was decided in one exchange.
+PT: Não houve tempo para se estudar muito: {0} saiu forte e a luta se decidiu numa troca.
+
+ES: En el suelo fue otra pelea: {0} controló, avanzó posición y cerró la llave sin dar opción.
+EN: On the ground it was a different fight: {0} controlled, advanced position and locked in the hold without giving a chance.
+PT: No chão foi outra luta: {0} controlou, avançou de posição e fechou a chave sem dar chance.
+
+ES: {0} aguantó lo que pudo, pero la posición estaba perdida y acabó golpeando el tapiz.
+EN: {0} held on as long as he could, but the position was lost and he ended up tapping.
+PT: {0} aguentou o que pôde, mas a posição estava perdida e acabou batendo.
+
+ES: El derribo llegó al primer intento y desde arriba {0} no tuvo prisa: paso a paso, hasta la espalda.
+EN: The takedown came on the first try and from top position {0} took his time: step by step, to the back.
+PT: A queda veio na primeira tentativa e por cima {0} não teve pressa: passo a passo, até as costas.
+
+ES: Cuando {0} giró para levantarse, regaló el cuello. {1} no necesitó más.
+EN: When {0} turned to get up, he gave up his neck. {1} needed nothing more.
+PT: Quando {0} girou para levantar, entregou o pescoço. {1} não precisou de mais.
+
+ES: Una transición limpia desde la guardia y la llave quedó encajada. No había forma de salir.
+EN: A clean transition from guard and the hold was locked in. There was no way out.
+PT: Uma transição limpa da guarda e a chave ficou encaixada. Não havia como sair.
+
+ES: {0} prefería pelear de pie, pero {1} le llevó al tapiz una y otra vez hasta encontrar la sumisión.
+EN: {0} preferred to stand, but {1} took him down again and again until he found the submission.
+PT: {0} preferia lutar em pé, mas {1} o levou ao chão várias vezes até encontrar a finalização.
+
+ES: Fue una pelea de desgaste, decidida por el control y la constancia más que por un golpe concreto.
+EN: It was a war of attrition, decided by control and consistency rather than any single blow.
+PT: Foi uma luta de desgaste, decidida pelo controle e pela constância mais do que por um golpe.
+
+ES: Sin grandes sustos, {0} manejó la distancia y ganó la mayoría de los intercambios.
+EN: Without much trouble, {0} managed the distance and won most of the exchanges.
+PT: Sem grandes sustos, {0} controlou a distância e venceu a maioria das trocas.
+
+ES: El jab marcó el ritmo de toda la pelea: {0} nunca encontró la forma de entrar sin pagar un peaje.
+EN: The jab set the pace all fight: {0} never found a way in without paying a toll.
+PT: O jab marcou o ritmo da luta toda: {0} nunca encontrou como entrar sem pagar pedágio.
+
+ES: Los derribos en momentos clave inclinaron las tarjetas: {0} robó cada asalto en el último minuto.
+EN: Takedowns at key moments swung the cards: {0} stole each round in the final minute.
+PT: As quedas nos momentos-chave inclinaram as papeletas: {0} roubou cada round no último minuto.
+
+ES: {0} tuvo sus momentos, sobre todo en el segundo asalto, pero {1} terminó más entero.
+EN: {0} had his moments, especially in the second round, but {1} finished fresher.
+PT: {0} teve seus momentos, sobretudo no segundo round, mas {1} terminou mais inteiro.
+
+ES: Una pelea táctica, de mucho estudio, que se decidió por pequeños detalles y por el control contra la reja.
+EN: A tactical, cagey fight decided by small details and control against the fence.
+PT: Uma luta tática, de muito estudo, decidida por pequenos detalhes e pelo controle contra a grade.
+
+ES: Las piernas de {0} acusaron los golpes al muslo y en el último asalto ya no pudo moverse igual.
+EN: {0}'s legs felt the kicks to the thigh and by the last round he couldn't move the same.
+PT: As pernas de {0} sentiram os chutes na coxa e no último round ele já não se mexia igual.
+
+ES: Más volumen, más precisión y mejor cardio: {0} ganó los tres apartados que miran los jueces.
+EN: More volume, more accuracy and better cardio: {0} won all three things the judges look at.
+PT: Mais volume, mais precisão e melhor cardio: {0} venceu os três quesitos que os juízes olham.
+
+ES: El plan no funcionó: {0} se adelantó en los momentos clave y {1} nunca llegó a sentirse cómodo.
+EN: The plan didn't work: {0} got there first at the key moments and {1} never got comfortable.
+PT: O plano não funcionou: {0} se antecipou nos momentos-chave e {1} nunca se sentiu confortável.
+
+ES: Hubo fases buenas, pero {0} fue más preciso cuando la pelea se decidía.
+EN: There were good spells, but {0} was more precise when the fight was on the line.
+PT: Houve fases boas, mas {0} foi mais preciso quando a luta se decidia.
+
+ES: {0} empezó bien, pero el ritmo de {1} fue pesando asalto a asalto.
+EN: {0} started well, but {1}'s pace took its toll round after round.
+PT: {0} começou bem, mas o ritmo de {1} foi pesando round a round.
+
+ES: Cada vez que {0} intentaba imponer su juego, {1} tenía una respuesta preparada.
+EN: Every time {0} tried to impose his game, {1} had an answer ready.
+PT: Cada vez que {0} tentava impor seu jogo, {1} tinha uma resposta pronta.
+
+ES: La esquina pedía cambios, pero el reloj y {0} no dieron tiempo.
+EN: The corner called for changes, but the clock and {0} didn't allow time.
+PT: O córner pedia mudanças, mas o relógio e {0} não deram tempo.
+
+ES: Un error de guardia bastó. En este nivel, se paga caro.
+EN: One defensive lapse was enough. At this level, you pay dearly.
+PT: Um erro de guarda bastou. Neste nível, se paga caro.
+
+ES: Ni los jueces se pusieron de acuerdo: {0} y {1} agotaron los asaltos y las tarjetas dejaron un empate que no gusta a ninguno de los dos rincones.
+EN: Not even the judges agreed: {0} and {1} went the distance and the cards left a draw neither corner likes.
+PT: Nem os juízes concordaram: {0} e {1} foram até o fim e as papeletas deixaram um empate que não agrada nenhum dos córneres.
+
+ES: Asaltos repartidos, golpes repartidos y ninguna ventaja clara. Empate justo, aunque nadie lo celebre.
+EN: Shared rounds, shared shots and no clear edge. A fair draw, though nobody celebrates it.
+PT: Rounds divididos, golpes divididos e nenhuma vantagem clara. Empate justo, ainda que ninguém comemore.
+
+ES: «Esto es para mi gente. Llevo meses soñando con esta noche», dijo {0} nada más bajar de la jaula.
+EN: "This is for my people. I've been dreaming of this night for months," said {0} right after leaving the cage.
+PT: "Isso é para minha gente. Estou há meses sonhando com esta noite", disse {0} logo ao sair do cage.
+
+ES: «El plan era ese. Mi equipo lo vio antes que nadie», explicó {0} ante los micrófonos.
+EN: "That was the plan. My team saw it before anyone," {0} explained to the microphones.
+PT: "O plano era esse. Minha equipe viu antes de todo mundo", explicou {0} aos microfones.
+
+ES: «No vengo a hacer amigos. Vengo a por todo», avisó {0} en la rueda de prensa posterior.
+EN: "I'm not here to make friends. I'm here for everything," {0} warned at the post-fight press conference.
+PT: "Não vim fazer amigos. Vim atrás de tudo", avisou {0} na coletiva depois da luta.
+
+ES: «Respeto total a {0}. Me ha obligado a sacar lo mejor de mí», reconoció {1}.
+EN: "Total respect to {0}. He made me bring out my best," {1} acknowledged.
+PT: "Respeito total a {0}. Ele me obrigou a tirar o melhor de mim", reconheceu {1}.
+
+ES: «Que me pongan al que quieran. Estoy listo», lanzó {0} entre aplausos.
+EN: "Put whoever they want in front of me. I'm ready," {0} declared to applause.
+PT: "Que coloquem quem quiserem. Estou pronto", lançou {0} entre aplausos.
+
+ES: «Hoy no ha ganado solo {0}, ha ganado todo un gimnasio», dijo, señalando a su esquina.
+EN: "Today it's not just {0} who won, it's a whole gym," he said, pointing at his corner.
+PT: "Hoje não ganhou só {0}, ganhou uma academia inteira", disse, apontando para o córner.
+
+ES: «Me dolía la mano desde el segundo asalto, pero eso no se dice hasta que acaba», confesó {0} entre risas.
+EN: "My hand was hurting from the second round, but you don't say that until it's over," {0} confessed with a laugh.
+PT: "Minha mão doía desde o segundo round, mas isso não se diz até acabar", confessou {0} rindo.
+
+ES: «Mi madre no lo habrá visto, seguro. Mamá, ya puedes mirar», bromeó {0}.
+EN: "My mum won't have watched, for sure. Mum, you can look now," {0} joked.
+PT: "Minha mãe não deve ter visto, com certeza. Mãe, já pode olhar", brincou {0}.
+
+ES: «Esto no es suerte. Es trabajo, mucho trabajo que no se ve», insistió {0}.
+EN: "This isn't luck. It's work, a lot of work nobody sees," {0} insisted.
+PT: "Isso não é sorte. É trabalho, muito trabalho que ninguém vê", insistiu {0}.
+
+ES: «Me han dicho de todo estas semanas. Ahí tienen la respuesta», zanjó {0}.
+EN: "They've said all sorts these weeks. There's their answer," {0} said, closing the matter.
+PT: "Me disseram de tudo nestas semanas. Aí está a resposta", encerrou {0}.
+
+ES: «Hoy no ha salido. Volveré mejor, eso lo prometo», dijo {0} con la cara todavía marcada.
+EN: "It didn't work out today. I'll come back better, I promise," said {0}, his face still marked.
+PT: "Hoje não deu. Vou voltar melhor, isso eu prometo", disse {0} com o rosto ainda marcado.
+
+ES: «{0} ha estado mejor. No hay excusas», reconoció {1}.
+EN: "{0} was better. No excuses," {1} admitted.
+PT: "{0} foi melhor. Não há desculpas", reconheceu {1}.
+
+ES: «Me equivoqué en una cosa y lo pagué. Así es este deporte», explicó {0}.
+EN: "I got one thing wrong and I paid for it. That's this sport," {0} explained.
+PT: "Errei uma coisa e paguei. Assim é este esporte", explicou {0}.
+
+ES: {0} se marchó sin hablar con la prensa. Su equipo pidió respeto y tiempo.
+EN: {0} left without speaking to the press. His team asked for respect and time.
+PT: {0} saiu sem falar com a imprensa. Sua equipe pediu respeito e tempo.
+
+ES: «Necesito unos días con los míos. Luego hablaremos de lo que viene», dijo {0}.
+EN: "I need a few days with my people. Then we'll talk about what's next," said {0}.
+PT: "Preciso de uns dias com os meus. Depois falamos do que vem", disse {0}.
+
+ES: «Las derrotas enseñan más que las victorias. Hoy he aprendido mucho», admitió {0}.
+EN: "Losses teach more than wins. I learned a lot today," {0} admitted.
+PT: "As derrotas ensinam mais que as vitórias. Hoje aprendi muito", admitiu {0}.
+
+ES: Por su parte, {0} fue escueto: «Hoy no era mi noche».
+EN: For his part, {0} was brief: "Tonight wasn't my night."
+PT: Por sua vez, {0} foi breve: "Hoje não era minha noite".
+
+ES: {0} felicitó a su rival: «Ha sido mejor. Me llevo la lección».
+EN: {0} congratulated his opponent: "He was better. I'll take the lesson."
+PT: {0} parabenizou o rival: "Ele foi melhor. Levo a lição".
+
+ES: {0}, todavía en la jaula, pidió la revancha delante de todos.
+EN: {0}, still in the cage, called for a rematch in front of everyone.
+PT: {0}, ainda no cage, pediu a revanche na frente de todos.
+
+ES: {0} prefirió no hacer declaraciones y abandonó el recinto con su equipo.
+EN: {0} chose not to comment and left the venue with his team.
+PT: {0} preferiu não dar declarações e deixou o local com sua equipe.
+
+ES: «Sabía que si aguantaba el arranque, la pelea sería mía», explicó {0}.
+EN: "I knew if I survived the start, the fight would be mine," {0} explained.
+PT: "Sabia que se aguentasse o começo, a luta seria minha", explicou {0}.
+
+ES: {0}, eufórico: «Me daban por perdedor. Aquí estoy».
+EN: {0}, euphoric: "They had me as the loser. Here I am."
+PT: {0}, eufórico: "Me davam como perdedor. Aqui estou".
+
+ES: {0} tuvo palabras para {1}: «Es duro de verdad. Me ha hecho sufrir».
+EN: {0} had words for {1}: "He's really tough. He made me suffer."
+PT: {0} teve palavras para {1}: "Ele é duro de verdade. Me fez sofrer".
+
+ES: «Estudiamos cada pelea suya. Hoy ha salido todo», dijo {0}.
+EN: "We studied every fight of his. Everything worked today," said {0}.
+PT: "Estudamos cada luta dele. Hoje deu tudo certo", disse {0}.
+
+ES: Las gradas respondieron a cada intercambio y despidieron a los dos con una ovación.
+EN: The stands responded to every exchange and sent both off with an ovation.
+PT: A arquibancada reagiu a cada troca e despediu os dois com uma ovação.
+
+ES: Fue la pelea más comentada de la noche en las redes de la promotora.
+EN: It was the most talked-about fight of the night on the promotion's socials.
+PT: Foi a luta mais comentada da noite nas redes da promotora.
+
+ES: En la primera fila, su gimnasio entero con camisetas iguales no dejó de cantar.
+EN: In the front row, his whole gym in matching shirts never stopped chanting.
+PT: Na primeira fila, a academia inteira com camisetas iguais não parou de cantar.
+
+ES: El árbitro tuvo una noche tranquila hasta el final, cuando la pelea se rompió.
+EN: The referee had a quiet night until the end, when the fight broke open.
+PT: O árbitro teve uma noite tranquila até o fim, quando a luta se abriu.
+
+ES: La retransmisión repitió el momento clave una y otra vez durante el resto del evento.
+EN: The broadcast replayed the key moment again and again for the rest of the event.
+PT: A transmissão repetiu o momento-chave várias vezes durante o resto do evento.
+
+ES: Ambos se abrazaron al acabar, como suele pasar cuando los dos lo han dado todo.
+EN: They embraced at the end, as tends to happen when both have given everything.
+PT: Os dois se abraçaram no fim, como costuma acontecer quando ambos deram tudo.
+
+ES: El siguiente paso, según su entorno, es escalar en el ranking cuanto antes.
+EN: The next step, according to his camp, is to climb the rankings as soon as possible.
+PT: O próximo passo, segundo seu entorno, é subir no ranking o quanto antes.
+
+ES: En {0} ya toman nota: nombres así llenan carteles.
+EN: At {0} they're already taking note: names like this fill cards.
+PT: Na {0} já tomam nota: nomes assim enchem eventos.
+
+ES: Su equipo no quiere correr: primero descanso, después ya se verá.
+EN: His team doesn't want to rush: first rest, then we'll see.
+PT: Sua equipe não quer correr: primeiro descanso, depois se vê.
+
+ES: Con esta actuación, {0} entra de lleno en la conversación de su peso.
+EN: With this performance, {0} enters the conversation in his division.
+PT: Com esta atuação, {0} entra de vez na conversa da categoria.
+
+ES: La pregunta ya no es si {0} puede competir arriba, sino cuándo.
+EN: The question is no longer whether {0} can compete at the top, but when.
+PT: A pergunta já não é se {0} pode competir no topo, mas quando.
+
+ES: Toca volver al gimnasio, revisar lo que falló y elegir bien la próxima pelea.
+EN: Time to go back to the gym, review what went wrong and choose the next fight carefully.
+PT: Hora de voltar para a academia, revisar o que falhou e escolher bem a próxima luta.
+
+ES: En su entorno hablan de descansar unas semanas antes de pensar en la vuelta.
+EN: His camp talks of resting a few weeks before thinking about a return.
+PT: No seu entorno falam em descansar umas semanas antes de pensar na volta.
+
+ES: Una derrota no define una carrera, pero sí obliga a hacerse preguntas.
+EN: One loss doesn't define a career, but it does force some questions.
+PT: Uma derrota não define uma carreira, mas obriga a fazer perguntas.
+
+ES: La reacción de {0} en su próxima pelea dirá mucho de su futuro en {1}.
+EN: {0}'s reaction in his next fight will say a lot about his future in {1}.
+PT: A reação de {0} na próxima luta dirá muito sobre seu futuro na {1}.
+
+ES: Orgullo en casa: {0} sigue haciendo crecer su nombre.
+EN: Pride at home: {0} keeps growing his name.
+PT: Orgulho em casa: {0} continua fazendo crescer seu nome.
+
+ES: El barrio entero salió a la calle. {0} es de los nuestros.
+EN: The whole neighbourhood took to the streets. {0} is one of ours.
+PT: O bairro inteiro saiu às ruas. {0} é dos nossos.
+
+ES: Lo dijimos desde su primera pelea: {0} iba a llegar lejos.
+EN: We said it from his first fight: {0} was going places.
+PT: Dissemos desde a primeira luta: {0} iria longe.
+
+ES: Otra noche grande para el deporte de la ciudad gracias a {0}.
+EN: Another big night for the city's sport thanks to {0}.
+PT: Mais uma grande noite para o esporte da cidade graças a {0}.
+
+ES: Gran final, pero el rival que tenía delante no era de los que miden de verdad.
+EN: Great finish, but the opponent in front of him wasn't a real measuring stick.
+PT: Grande finalização, mas o rival à frente não era dos que medem de verdade.
+
+ES: Espectacular, sí. Ahora queremos verle contra alguien del top cinco.
+EN: Spectacular, sure. Now we want to see him against someone in the top five.
+PT: Espetacular, sim. Agora queremos vê-lo contra alguém do top cinco.
+
+ES: Final brillante que tapa un primer asalto con demasiadas dudas.
+EN: A brilliant finish that covers up a first round with too many doubts.
+PT: Finalização brilhante que esconde um primeiro round com dúvidas demais.
+
+ES: Gana, sí, pero sin brillo. Contra los de arriba eso no bastará.
+EN: He wins, yes, but without shine. Against the top guys that won't be enough.
+PT: Vence, sim, mas sem brilho. Contra os de cima isso não vai bastar.
+
+ES: Victoria de oficio. Al público le dejó frío.
+EN: A workmanlike win. It left the crowd cold.
+PT: Vitória burocrática. Deixou o público frio.
+
+ES: Las tarjetas le dieron la razón, pero la pelea pedía más riesgo.
+EN: The cards went his way, but the fight called for more risk.
+PT: As papeletas deram razão a ele, mas a luta pedia mais risco.
+
+ES: Se vio lo que algunos llevábamos tiempo diciendo: le falta un plan B.
+EN: We saw what some of us have been saying for a while: he lacks a plan B.
+PT: Ficou claro o que alguns dizíamos há tempo: falta um plano B.
+
+ES: Lo subieron demasiado rápido. Hoy se ha notado.
+EN: They moved him up too fast. Today it showed.
+PT: O subiram rápido demais. Hoje ficou evidente.
+
+ES: Derrota que obliga a replantear el campamento entero.
+EN: A loss that forces a rethink of the whole camp.
+PT: Derrota que obriga a repensar o camp inteiro.
+
+ES: Un tropiezo no borra lo hecho. {0} volverá.
+EN: One stumble doesn't erase what he's done. {0} will be back.
+PT: Um tropeço não apaga o que foi feito. {0} vai voltar.
+
+ES: Hoy toca estar a su lado más que nunca. Ánimo, {0}.
+EN: Today we stand with him more than ever. Chin up, {0}.
+PT: Hoje é dia de estar ao lado dele mais do que nunca. Força, {0}.
+
+ES: Perder ante un rival así no es ninguna vergüenza.
+EN: Losing to an opponent like that is no shame.
+PT: Perder para um rival assim não é nenhuma vergonha.
+
+ES: Desde fuera ya miran a {0}: es uno de los nombres a seguir en su peso.
+EN: From abroad they're watching {0}: one of the names to follow in his division.
+PT: De fora já olham para {0}: é um dos nomes a seguir na categoria.
+
+ES: {0} se ha ganado un sitio en nuestro radar internacional.
+EN: {0} has earned a spot on our international radar.
+PT: {0} ganhou um lugar no nosso radar internacional.
+
+ES: Un nombre que empieza a sonar fuera de sus fronteras: {0}.
+EN: A name starting to make noise beyond its borders: {0}.
+PT: Um nome que começa a soar fora das fronteiras: {0}.
+
+ES: Un empate que no sirve a nadie. Hacía falta más riesgo por los dos lados.
+EN: A draw that helps nobody. Both sides needed to take more risks.
+PT: Um empate que não serve a ninguém. Faltou risco dos dois lados.
+
+ES: Tarjetas discutibles para una pelea igualadísima.
+EN: Debatable scorecards for a razor-close fight.
+PT: Papeletas discutíveis para uma luta igualíssima.
+
+ES: Récord actual de {0}: {1}.
+EN: {0}'s current record: {1}.
+PT: Cartel atual de {0}: {1}.
+
+ES: Con este resultado, {0} queda en {1}.
+EN: With this result, {0} stands at {1}.
+PT: Com este resultado, {0} fica em {1}.
+
+ES: {0} contra {1}, oficial en {2}
+EN: {0} vs {1}, official in {2}
+PT: {0} contra {1}, oficial na {2}
+
+ES: {0} ya tiene rival: {1}
+EN: {0} has an opponent: {1}
+PT: {0} já tem rival: {1}
+
+ES: Así llega {0} a su pelea contra {1}
+EN: How {0} arrives at his fight with {1}
+PT: Assim chega {0} para a luta contra {1}
+
+ES: {0} cierra el duelo entre {1} y {2}
+EN: {0} confirms the clash between {1} and {2}
+PT: {0} fecha o duelo entre {1} e {2}
+
+ES: Cuenta atrás para {0} y {1}
+EN: Countdown for {0} and {1}
+PT: Contagem regressiva para {0} e {1}
+
+ES: {0} y {1}, frente a frente
+EN: {0} and {1}, face to face
+PT: {0} e {1}, frente a frente
+
+ES: Prueba de fuego para {0}: enfrente, {1}
+EN: Acid test for {0}: across the cage, {1}
+PT: Prova de fogo para {0}: do outro lado, {1}
+
+ES: {0} se cruza en el camino de {1}
+EN: {0} crosses {1}'s path
+PT: {0} cruza o caminho de {1}
+
+ES: {0} y {1}, cara a cara por el título de {2}
+EN: {0} and {1}, face to face for the {2} title
+PT: {0} e {1}, cara a cara pelo título da {2}
+
+ES: Hay pelea por el cinturón: {0} contra {1}
+EN: There's a belt fight: {0} vs {1}
+PT: Tem luta pelo cinturão: {0} contra {1}
+
+ES: El título de {0}, en juego entre {1} y {2}
+EN: The {0} title on the line between {1} and {2}
+PT: O título da {0} em jogo entre {1} e {2}
+
+ES: {0} tendrá su oportunidad: {1} y el cinturón le esperan
+EN: {0} gets his shot: {1} and the belt await
+PT: {0} terá sua chance: {1} e o cinturão o esperam
+
+ES: «Llego en la mejor forma de mi vida», asegura {0}.
+EN: "I'm arriving in the best shape of my life," {0} says.
+PT: "Chego na melhor forma da minha vida", garante {0}.
+
+ES: «Respeto a {0}, pero esta pelea es mía», avisa {1}.
+EN: "I respect {0}, but this fight is mine," {1} warns.
+PT: "Respeito {0}, mas esta luta é minha", avisa {1}.
+
+ES: «He visto todas sus peleas. Sé lo que viene», dice {0}.
+EN: "I've watched all his fights. I know what's coming," says {0}.
+PT: "Vi todas as lutas dele. Sei o que vem", diz {0}.
+
+ES: «No pienso en nada más que en esta noche», repite {0}.
+EN: "I'm not thinking about anything but this night," {0} repeats.
+PT: "Não penso em nada além desta noite", repete {0}.
+
+ES: «El campamento ha sido el más duro que he hecho», cuenta {0}.
+EN: "This camp has been the toughest I've done," {0} says.
+PT: "O camp foi o mais duro que já fiz", conta {0}.
+
+ES: «Que no parpadeen», es todo lo que dice {0}.
+EN: "Don't blink," is all {0} will say.
+PT: "Não pisquem", é tudo o que diz {0}.
+
+ES: «Me han dado por perdedor otras veces. Me encanta», ríe {0}.
+EN: "They've written me off before. I love it," {0} laughs.
+PT: "Já me deram como perdedor outras vezes. Adoro", ri {0}.
+
+ES: Enfrente, {0} tampoco se esconde: «Vengo a ganar, no a participar».
+EN: Across the cage, {0} isn't hiding either: "I'm coming to win, not to take part."
+PT: Do outro lado, {0} também não se esconde: "Venho para vencer, não para participar".
+
+ES: {0}, más comedido: «Será una pelea dura para los dos».
+EN: {0}, more measured: "It'll be a tough fight for both of us."
+PT: {0}, mais contido: "Vai ser uma luta dura para os dois".
+
+ES: {0} lanza el primer dardo: «Ya veremos cuánto le dura el discurso».
+EN: {0} throws the first dart: "We'll see how long his talk lasts."
+PT: {0} lança a primeira provocação: "Vamos ver quanto dura o discurso".
+
+ES: {0} no quiere hablar demasiado: «Hablaré en la jaula».
+EN: {0} doesn't want to say much: "I'll talk in the cage."
+PT: {0} não quer falar muito: "Vou falar no cage".
+
+ES: La experiencia está del lado de {0}, con muchas más peleas como profesional.
+EN: Experience is on {0}'s side, with many more professional fights.
+PT: A experiência está do lado de {0}, com muito mais lutas profissionais.
+
+ES: {0} ha visto de todo en la jaula; {1} todavía está escribiendo su historia.
+EN: {0} has seen it all in the cage; {1} is still writing his story.
+PT: {0} já viu de tudo no cage; {1} ainda está escrevendo sua história.
+
+ES: {0} llega con más rodaje: es su rival quien tendrá que demostrar que está a este nivel.
+EN: {0} arrives with more mileage: it's his opponent who must prove he belongs at this level.
+PT: {0} chega com mais rodagem: é o rival quem precisa provar que está neste nível.
+
+ES: El recorrido de {0} es mayor, y eso en las grandes noches suele pesar.
+EN: {0} has the longer résumé, and that tends to matter on big nights.
+PT: A trajetória de {0} é maior, e isso nas grandes noites costuma pesar.
+
+ES: Sobre el papel, una pelea muy pareja: récords parecidos y estilos que chocan.
+EN: On paper, a very even fight: similar records and clashing styles.
+PT: No papel, uma luta muito equilibrada: cartéis parecidos e estilos que se chocam.
+
+ES: Pocas diferencias en los números. Se decidirá en los detalles.
+EN: Few differences in the numbers. It'll come down to details.
+PT: Poucas diferenças nos números. Vai se decidir nos detalhes.
+
+ES: Las apuestas abrirán en los próximos días.
+EN: Betting will open in the coming days.
+PT: As apostas abrem nos próximos dias.
+
+ES: Ya hay entradas a la venta y la promotora espera un buen ambiente.
+EN: Tickets are already on sale and the promotion expects a good atmosphere.
+PT: Já há ingressos à venda e a promotora espera um bom ambiente.
+
+ES: Quedan semanas de campamento, pesaje y cara a cara por delante.
+EN: Weeks of camp, the weigh-in and the face-off still lie ahead.
+PT: Ainda faltam semanas de camp, pesagem e encarada.
+
+ES: Una de las peleas a seguir del próximo evento.
+EN: One of the fights to watch on the next event.
+PT: Uma das lutas a acompanhar no próximo evento.
+
+ES: {0} firma con la {1}: el sueño se cumple
+EN: {0} signs with {1}: the dream comes true
+PT: {0} assina com a {1}: o sonho se realiza
+
+ES: {0}, nuevo peleador de la {1}
+EN: {0}, the newest {1} fighter
+PT: {0}, novo lutador da {1}
+
+ES: Del barrio a la {0}: {1} llega a lo más alto
+EN: From the neighbourhood to {0}: {1} reaches the top
+PT: Do bairro para a {0}: {1} chega ao topo
+
+ES: La {0} se fija en {1}
+EN: {0} sets its sights on {1}
+PT: A {0} coloca os olhos em {1}
+
+ES: {0} firma por {1}
+EN: {0} signs with {1}
+PT: {0} assina com a {1}
+
+ES: Oficial: {0}, nuevo fichaje de {1}
+EN: Official: {0}, {1}'s new signing
+PT: Oficial: {0}, novo reforço da {1}
+
+ES: {0} incorpora a {1}
+EN: {0} adds {1}
+PT: {0} contrata {1}
+
+ES: {0} cambia de casa: ahora pelea en {1}
+EN: {0} changes home: now fighting in {1}
+PT: {0} muda de casa: agora luta na {1}
+
+ES: Movimiento en el mercado: {0} se va a {1}
+EN: Market move: {0} goes to {1}
+PT: Movimento no mercado: {0} vai para a {1}
+
+ES: «Es el paso que estaba esperando», dijo {0} tras firmar.
+EN: "It's the step I'd been waiting for," said {0} after signing.
+PT: "É o passo que eu estava esperando", disse {0} após assinar.
+
+ES: «Vengo a ser campeón, no a hacer número», avisó {0}.
+EN: "I'm coming to be champion, not to make up the numbers," {0} warned.
+PT: "Venho para ser campeão, não para fazer número", avisou {0}.
+
+ES: «Gracias a todos los que me trajeron hasta aquí», escribió {0} en sus redes.
+EN: "Thanks to everyone who got me here," {0} wrote on social media.
+PT: "Obrigado a todos que me trouxeram até aqui", escreveu {0} nas redes.
+
+ES: «Quiero pelear pronto. Estoy listo», insistió {0}.
+EN: "I want to fight soon. I'm ready," {0} insisted.
+PT: "Quero lutar logo. Estou pronto", insistiu {0}.
+
+ES: PARTE MÉDICO
+EN: MEDICAL UPDATE
+PT: BOLETIM MÉDICO
+
+ES: LESIÓN
+EN: INJURY
+PT: LESÃO
+
+ES: CONTRATIEMPO
+EN: SETBACK
+PT: CONTRATEMPO
+
+ES: ADIÓS
+EN: FAREWELL
+PT: ADEUS
+
+ES: RETIRADA
+EN: RETIREMENT
+PT: APOSENTADORIA
+
+ES: FIN DE UNA CARRERA
+EN: END OF A CAREER
+PT: FIM DE UMA CARREIRA
+
+ES: OFICIAL
+EN: OFFICIAL
+PT: OFICIAL
+
+ES: MERCADO
+EN: MARKET
+PT: MERCADO
+
+ES: FICHAJE
+EN: SIGNING
+PT: CONTRATAÇÃO
+
+ES: TÍTULO
+EN: TITLE
+PT: TÍTULO
+
+ES: CINTURÓN
+EN: BELT
+PT: CINTURÃO
+
+ES: CAMPEONATO
+EN: CHAMPIONSHIP
+PT: CAMPEONATO
+
+ES: POLÉMICA
+EN: CONTROVERSY
+PT: POLÊMICA
+
+ES: RIVALIDAD
+EN: RIVALRY
+PT: RIVALIDADE
+
+ES: TENSIÓN
+EN: TENSION
+PT: TENSÃO
+
+ES: COMISIÓN
+EN: COMMISSION
+PT: COMISSÃO
+
+ES: SANCIÓN
+EN: SANCTION
+PT: SANÇÃO
+
+ES: ANTIDOPAJE
+EN: ANTI-DOPING
+PT: ANTIDOPING
+
+ES: NEGOCIOS
+EN: BUSINESS
+PT: NEGÓCIOS
+
+ES: EMPRESA
+EN: COMPANY
+PT: EMPRESA
+
+ES: FUERA DE LA JAULA
+EN: OUTSIDE THE CAGE
+PT: FORA DO CAGE
+
+ES: TORNEO
+EN: TOURNAMENT
+PT: TORNEIO
+
+ES: ELIMINATORIA
+EN: KNOCKOUT ROUND
+PT: ELIMINATÓRIA
+
+ES: BÁSCULA
+EN: SCALES
+PT: BALANÇA
+
+ES: CATEGORÍAS
+EN: DIVISIONS
+PT: CATEGORIAS
+
+ES: PESAJE
+EN: WEIGH-IN
+PT: PESAGEM
+
+ES: SORPRESA
+EN: UPSET
+PT: ZEBRA
+
+ES: CAMPANADA
+EN: SHOCK
+PT: SURPRESA
+
+ES: RESULTADOS
+EN: RESULTS
+PT: RESULTADOS
+
+ES: LA NOCHE
+EN: FIGHT NIGHT
+PT: A NOITE
+
+ES: EN LA JAULA
+EN: IN THE CAGE
+PT: NO CAGE
+
+ES: GIMNASIOS
+EN: GYMS
+PT: ACADEMIAS
+
+ES: ESQUINAS
+EN: CORNERS
+PT: CÓRNERES
+
+ES: ÚLTIMA HORA
+EN: BREAKING
+PT: ÚLTIMA HORA
+
+ES: ACTUALIDAD
+EN: NEWS
+PT: ATUALIDADE
+
+ES: EN BREVE
+EN: IN BRIEF
+PT: EM BREVE
+
+ES: AL MINUTO
+EN: LIVE
+PT: AO MINUTO
+
+ES: Los plazos de recuperación dependerán de la evolución en las próximas semanas.
+EN: Recovery times will depend on how things evolve over the coming weeks.
+PT: Os prazos de recuperação vão depender da evolução nas próximas semanas.
+
+ES: En el entorno del peleador piden calma: lo primero es volver sano.
+EN: The fighter's camp is calling for calm: the priority is coming back healthy.
+PT: No entorno do lutador pedem calma: o primeiro é voltar saudável.
+
+ES: Las lesiones en campamento son uno de los grandes enemigos de este deporte.
+EN: Camp injuries are one of this sport's great enemies.
+PT: As lesões no camp são um dos grandes inimigos deste esporte.
+
+ES: Habrá que esperar a las pruebas para conocer el alcance real.
+EN: We'll have to wait for tests to know the real extent.
+PT: Será preciso esperar os exames para saber o alcance real.
+
+ES: Se va una de esas carreras que dejan huella en el vestuario y en la grada.
+EN: One of those careers that leaves a mark in the locker room and the stands comes to an end.
+PT: Vai embora uma dessas carreiras que deixam marca no vestiário e na arquibancada.
+
+ES: Compañeros y rivales le han despedido con mensajes de respeto.
+EN: Teammates and rivals have sent him off with messages of respect.
+PT: Companheiros e rivais o despediram com mensagens de respeito.
+
+ES: Ahora toca descubrir qué hará fuera de la jaula.
+EN: Now we'll find out what he does outside the cage.
+PT: Agora é descobrir o que fará fora do cage.
+
+ES: El movimiento confirma el interés de las promotoras por reforzar sus carteles.
+EN: The move confirms the promotions' interest in strengthening their cards.
+PT: O movimento confirma o interesse das promotoras em reforçar seus eventos.
+
+ES: Ahora llega lo difícil: demostrar en la jaula que la apuesta tenía sentido.
+EN: Now comes the hard part: proving in the cage that the bet made sense.
+PT: Agora vem o difícil: provar no cage que a aposta fazia sentido.
+
+ES: Los detalles del contrato no han trascendido más allá del número de peleas.
+EN: Contract details haven't emerged beyond the number of fights.
+PT: Os detalhes do contrato não vieram a público além do número de lutas.
+
+ES: Los cinturones marcan las carreras, y este reescribe la clasificación del peso.
+EN: Belts define careers, and this one rewrites the division's rankings.
+PT: Os cinturões marcam as carreiras, e este reescreve o ranking da categoria.
+
+ES: Los aspirantes ya miran el calendario: el que tiene el título es el que todos quieren.
+EN: Contenders are already eyeing the calendar: the man with the title is the one everyone wants.
+PT: Os desafiantes já olham o calendário: quem tem o título é quem todos querem.
+
+ES: Una noche que entra directa en el libro de récords de la promotora.
+EN: A night that goes straight into the promotion's record book.
+PT: Uma noite que entra direto no livro de recordes da promotora.
+
+ES: La promotora no esconde que estas historias venden: la pelea se mira con lupa.
+EN: The promotion doesn't hide that these stories sell: the fight is under the microscope.
+PT: A promotora não esconde que essas histórias vendem: a luta é vista com lupa.
+
+ES: Las redes llevan horas echando humo con las imágenes.
+EN: Social media has been on fire with the footage for hours.
+PT: As redes estão pegando fogo com as imagens há horas.
+
+ES: La comisión vigilará de cerca lo que pase hasta el día de la pelea.
+EN: The commission will keep a close eye on things until fight day.
+PT: A comissão vai vigiar de perto o que acontecer até o dia da luta.
+
+ES: La comisión atlética aplica sus normas sin excepciones.
+EN: The athletic commission applies its rules without exception.
+PT: A comissão atlética aplica suas normas sem exceções.
+
+ES: El peleador podrá recurrir, aunque los precedentes no invitan al optimismo.
+EN: The fighter can appeal, although precedent doesn't invite optimism.
+PT: O lutador poderá recorrer, embora os precedentes não animem.
+
+ES: La salud de los peleadores es lo primero, insisten desde el organismo.
+EN: Fighters' health comes first, the body insists.
+PT: A saúde dos lutadores vem em primeiro lugar, insiste o órgão.
+
+ES: Fuera de la jaula, los peleadores buscan cada vez más asegurar su futuro.
+EN: Outside the cage, fighters increasingly look to secure their future.
+PT: Fora do cage, os lutadores buscam cada vez mais garantir o futuro.
+
+ES: Un movimiento que muestra la otra cara del deporte: la de los números.
+EN: A move that shows the other side of the sport: the numbers.
+PT: Um movimento que mostra o outro lado do esporte: o dos números.
+
+ES: El tiempo dirá si la apuesta sale bien.
+EN: Time will tell if the bet pays off.
+PT: O tempo dirá se a aposta dá certo.
+
+ES: El formato no perdona: una derrota y a casa.
+EN: The format is unforgiving: one loss and you're out.
+PT: O formato não perdoa: uma derrota e para casa.
+
+ES: El cuadro se va aclarando y el premio final está cada vez más cerca.
+EN: The bracket is taking shape and the final prize is getting closer.
+PT: A chave vai se definindo e o prêmio final está cada vez mais perto.
+
+ES: La báscula también pelea, y a veces gana.
+EN: The scale fights too, and sometimes it wins.
+PT: A balança também luta, e às vezes vence.
+
+ES: Cambiar de categoría es empezar de cero en muchos sentidos.
+EN: Changing divisions means starting from scratch in many ways.
+PT: Mudar de categoria é começar do zero em muitos sentidos.
+
+ES: Los nutricionistas ganan peso en los campamentos modernos por algo.
+EN: There's a reason nutritionists carry weight in modern camps.
+PT: Os nutricionistas ganham peso nos camps modernos por algum motivo.
+
+ES: Las cuotas lo daban por hecho. La jaula dijo otra cosa.
+EN: The odds had it as a done deal. The cage said otherwise.
+PT: As cotações davam como certo. O cage disse outra coisa.
+
+ES: Por eso se pelea: en este deporte no hay nada escrito.
+EN: That's why they fight: nothing is written in this sport.
+PT: Por isso se luta: neste esporte não há nada escrito.
+
+ES: Un resultado que mueve el ranking de la categoría.
+EN: A result that shakes up the division's rankings.
+PT: Um resultado que mexe no ranking da categoria.
+
+ES: La noche dejó varias actuaciones para el recuerdo.
+EN: The night produced several memorable performances.
+PT: A noite deixou várias atuações para a memória.
+
+ES: Los jueces y el árbitro tuvieron trabajo hasta el último combate.
+EN: Judges and referee were busy right up to the last fight.
+PT: Juízes e árbitro tiveram trabalho até a última luta.
+
+ES: Detrás de cada peleador hay una esquina que también compite.
+EN: Behind every fighter there's a corner that competes too.
+PT: Por trás de cada lutador há um córner que também compete.
+
+ES: Los gimnasios se juegan su nombre en cada cartel.
+EN: Gyms put their name on the line on every card.
+PT: As academias colocam seu nome em jogo em cada evento.
+
+ES: Seguiremos informando.
+EN: We'll keep you updated.
+PT: Seguiremos informando.
+
+ES: Una noticia que no ha pasado desapercibida en el mundillo.
+EN: News that hasn't gone unnoticed in the MMA world.
+PT: Uma notícia que não passou despercebida no meio.
+
+ES: El tema ya circula por los foros y las redes.
+EN: The story is already doing the rounds on forums and social media.
+PT: O assunto já circula pelos fóruns e pelas redes.
+
+ES: {0}, a Álex Herrera: «Voy a por el cinturón»
+EN: {0} to Álex Herrera: "I'm going for the belt"
+PT: {0} a Álex Herrera: "Vou atrás do cinturão"
+
+ES: {0} apunta al campeón en una exclusiva
+EN: {0} targets the champion in an exclusive
+PT: {0} mira o campeão numa exclusiva
+
+ES: {0}, tras la pelea: «Primero, descansar»
+EN: {0} after the fight: "First, rest"
+PT: {0}, depois da luta: "Primeiro, descansar"
+
+ES: {0} agradece el trabajo de su equipo en una exclusiva
+EN: {0} thanks his team in an exclusive
+PT: {0} agradece o trabalho da equipe numa exclusiva
+
+ES: Gracias, mamá. Te quiero mucho.
+EN: Thanks, Mum. Love you lots.
+PT: Obrigado, mãe. Te amo muito.
+
+ES: Gracias por estar siempre ahí.
+EN: Thanks for always being there.
+PT: Obrigado por estar sempre aí.
+
+ES: ¿Lo viste? ¡Lo viste!
+EN: Did you see it? Did you see it!
+PT: Você viu? Você viu!
+
+ES: ¿Viste el final? Dime que lo viste.
+EN: Did you see the finish? Tell me you saw it.
+PT: Você viu o final? Diz que viu.
+
+ES: Mañana te llamo, estoy reventado.
+EN: I'll call tomorrow, I'm wrecked.
+PT: Amanhã te ligo, estou destruído.
+
+ES: Estoy muerto. Mañana hablamos, ¿vale?
+EN: I'm dead tired. Talk tomorrow, okay?
+PT: Estou morto. Amanhã a gente fala, tá?
+
+ES: Estoy bien, de verdad. No te preocupes.
+EN: I'm fine, really. Don't worry.
+PT: Estou bem, de verdade. Não se preocupa.
+
+ES: Tranquila, estoy entero.
+EN: Relax, I'm in one piece.
+PT: Calma, estou inteiro.
+
+ES: Ha sido un mal día, mamá.
+EN: It's been a bad day, Mum.
+PT: Foi um dia ruim, mãe.
+
+ES: Me duele más la cabeza que la cara, ya me entiendes.
+EN: My head hurts more than my face, you know what I mean.
+PT: A cabeça dói mais que o rosto, você me entende.
+
+ES: Ahora no puedo hablar.
+EN: I can't talk right now.
+PT: Agora não posso falar.
+
+ES: Luego te escribo.
+EN: I'll text you later.
+PT: Depois te escrevo.
+
+ES: ¡Gracias, familia! Os quiero.
+EN: Thanks, family! Love you all.
+PT: Obrigado, família! Amo vocês.
+
+ES: Gracias a todos. Esto también es vuestro.
+EN: Thanks everyone. This is yours too.
+PT: Obrigado a todos. Isso também é de vocês.
+
+ES: Este domingo invito yo a comer.
+EN: Lunch is on me this Sunday.
+PT: Este domingo eu pago o almoço.
+
+ES: Comida familiar el domingo. Pago yo.
+EN: Family lunch on Sunday. My treat.
+PT: Almoço em família no domingo. Eu pago.
+
+ES: Silenciar el grupo
+EN: Mute the group
+PT: Silenciar o grupo
+
+ES: Tienes razón. El lunes, al vídeo.
+EN: You're right. Monday, tape study.
+PT: Você tem razão. Segunda, vídeo.
+
+ES: Lo que digas, coach. ¿A qué hora?
+EN: Whatever you say, coach. What time?
+PT: O que você disser, coach. Que horas?
+
+ES: Necesito unos días fuera.
+EN: I need a few days away.
+PT: Preciso de uns dias fora.
+
+ES: Me voy unos días a desconectar.
+EN: I'm going away a few days to switch off.
+PT: Vou uns dias desconectar.
+
+ES: Desde dentro vi cosas distintas.
+EN: From inside I saw things differently.
+PT: De dentro eu vi coisas diferentes.
+
+ES: No estoy de acuerdo con la esquina.
+EN: I don't agree with the corner.
+PT: Não concordo com o córner.
+
+ES: Estoy listo. A muerte.
+EN: I'm ready. All in.
+PT: Estou pronto. Com tudo.
+
+ES: Dime la hora y allí estoy.
+EN: Tell me the time and I'll be there.
+PT: Me diz a hora e estou lá.
+
+ES: ¿Seguro que es buena idea?
+EN: Are you sure it's a good idea?
+PT: Tem certeza de que é uma boa ideia?
+
+ES: No sé si llego bien a esta.
+EN: Not sure I'm in shape for this one.
+PT: Não sei se chego bem nessa.
+
+ES: Entendido. Cabeza fría.
+EN: Understood. Cool head.
+PT: Entendido. Cabeça fria.
+
+ES: Todo bajo control.
+EN: All under control.
+PT: Tudo sob controle.
+
+ES: Dejarlo en visto
+EN: Leave on read
+PT: Deixar no visto
+
+ES: Respeto. Buena pelea.
+EN: Respect. Good fight.
+PT: Respeito. Boa luta.
+
+ES: Gracias. Fue un honor.
+EN: Thanks. It was an honour.
+PT: Obrigado. Foi uma honra.
+
+ES: Cuando quieras, la revancha.
+EN: Whenever you want, the rematch.
+PT: Quando quiser, a revanche.
+
+ES: Ve contando los días hasta la próxima.
+EN: Start counting the days till the next one.
+PT: Vai contando os dias até a próxima.
+
+ES: Que gane el mejor.
+EN: May the best man win.
+PT: Que vença o melhor.
+
+ES: Nos vemos allí. Respeto.
+EN: See you there. Respect.
+PT: Nos vemos lá. Respeito.
+
+ES: Te voy a dormir en el primero.
+EN: I'm putting you to sleep in the first.
+PT: Vou te apagar no primeiro.
+
+ES: Disfruta las semanas que te quedan de invicto.
+EN: Enjoy the weeks you have left unbeaten.
+PT: Aproveita as semanas que restam de invicto.
+
+ES: ¡Esta es de todos, familia!
+EN: This one's for all of us, family!
+PT: Essa é de todos, família!
+
+ES: Sin vosotros no estaría aquí.
+EN: I wouldn't be here without you guys.
+PT: Sem vocês eu não estaria aqui.
+
+ES: El viernes invito yo a cenar.
+EN: Dinner's on me Friday.
+PT: Sexta eu pago o jantar.
+
+ES: Cena de equipo a mi cuenta.
+EN: Team dinner on me.
+PT: Jantar da equipe por minha conta.
+
+ES: Mañana a las diez, que hay que seguir.
+EN: Tomorrow at ten, we keep going.
+PT: Amanhã às dez, tem que continuar.
+
+ES: Nada de fiestas: el lunes, al tapiz.
+EN: No partying: Monday, back on the mat.
+PT: Nada de festa: segunda, tatame.
+
+ES: Yo me apunto.
+EN: I'm in.
+PT: Eu topo.
+
+ES: Contad conmigo.
+EN: Count me in.
+PT: Contem comigo.
+
+ES: Jajajaja
+EN: Hahahaha
+PT: Kkkkkkk
+
+ES: Qué grupo este.
+EN: What a group this is.
+PT: Que grupo esse.
+
+ES: Voy a por el cinturón. Que lo sepa todo el mundo.
+EN: I'm going for the belt. Let everyone know.
+PT: Vou atrás do cinturão. Que o mundo inteiro saiba.
+
+ES: Quiero al campeón. El siguiente es él.
+EN: I want the champion. He's next.
+PT: Quero o campeão. O próximo é ele.
+
+ES: Primero, descansar. Luego hablamos de futuro.
+EN: First, rest. Then we talk about the future.
+PT: Primeiro, descansar. Depois falamos de futuro.
+
+ES: Gracias a mi equipo. Lo demás, ya se verá.
+EN: Thanks to my team. The rest, we'll see.
+PT: Obrigado à minha equipe. O resto, vamos ver.
+
+ES: Sin comentarios por ahora.
+EN: No comment for now.
+PT: Sem comentários por enquanto.
+
+ES: Hoy no, Álex.
+EN: Not today, Álex.
+PT: Hoje não, Álex.
+
+ES: Sí, el jueves me viene bien.
+EN: Yes, Thursday works.
+PT: Sim, quinta está bom.
+
+ES: Vale. Llámame mañana y lo cerramos.
+EN: Okay. Call me tomorrow and we'll set it up.
+PT: Tá. Me liga amanhã e fechamos.
+
+ES: Ahora mismo, solo entrenar.
+EN: Right now, just training.
+PT: Agora, só treinar.
+
+ES: Este mes no puedo, lo siento.
+EN: Can't this month, sorry.
+PT: Este mês não posso, desculpa.
+
+ES: Pásame los números.
+EN: Send me the numbers.
+PT: Me passa os números.
+
+ES: ¿Cuánto pagan?
+EN: How much are they paying?
+PT: Quanto pagam?
+
+ES: ¿Qué te parece el rival?
+EN: What do you think of the opponent?
+PT: O que você acha do rival?
+
+ES: ¿Es buena pelea para mí?
+EN: Is it a good fight for me?
+PT: É uma boa luta para mim?
+
+ES: Voy, pero un rato.
+EN: I'll come, but just for a bit.
+PT: Eu vou, mas só um pouco.
+
+ES: Me paso un rato y me voy pronto.
+EN: I'll drop by and leave early.
+PT: Passo um pouco e saio cedo.
+
+ES: Me apunto, que lo necesito.
+EN: I'm in, I need it.
+PT: Eu topo, que estou precisando.
+
+ES: ¡Cuenta conmigo!
+EN: Count me in!
+PT: Conta comigo!
+
+ES: Estoy en campamento, otra vez será.
+EN: I'm in camp, another time.
+PT: Estou em camp, fica para a próxima.
+
+ES: Esta vez no puedo, de verdad.
+EN: Can't this time, honestly.
+PT: Desta vez não posso, sério.
+
+ES: Te las regalo yo.
+EN: They're on me.
+PT: Eu te dou de presente.
+
+ES: Invito yo, no te preocupes.
+EN: My treat, don't worry.
+PT: É por minha conta, relaxa.
+
+ES: Te las consigo, pero pagando.
+EN: I'll get them, but you pay.
+PT: Eu consigo, mas pagando.
+
+ES: Te paso el enlace de la promotora.
+EN: I'll send you the promotion's link.
+PT: Te passo o link da promotora.
+
+ES: Esta vez no puedo, están imposibles.
+EN: Can't this time, they're impossible to get.
+PT: Desta vez não dá, estão impossíveis.
+
+ES: Están agotadas, lo siento.
+EN: They're sold out, sorry.
+PT: Esgotaram, desculpa.
+
+ES: Claro. Pasaos por el gimnasio.
+EN: Of course. Come by the gym.
+PT: Claro. Passem na academia.
+
+ES: Cuenta con ello.
+EN: Count on it.
+PT: Pode contar.
+
+ES: Ahora no puedo, lo siento.
+EN: I can't right now, sorry.
+PT: Agora não posso, desculpa.
+
+ES: Lo miro cuando acabe el campamento.
+EN: I'll look at it after camp.
+PT: Vejo isso quando acabar o camp.
+
+ES: Bloquear
+EN: Block
+PT: Bloquear
+
+ES: Nos vemos en la jaula, valiente.
+EN: See you in the cage, tough guy.
+PT: Nos vemos no cage, valentão.
+
+ES: Ven al gimnasio y me lo dices a la cara.
+EN: Come to the gym and say it to my face.
+PT: Vem na academia e fala na minha cara.
+
+ES: Ignorarlo
+EN: Ignore it
+PT: Ignorar
+
+ES: Claro. Reservo yo.
+EN: Of course. I'll book.
+PT: Claro. Eu reservo.
+
+ES: Me encanta la idea.
+EN: I love the idea.
+PT: Adoro a ideia.
+
+ES: Mejor peli y sofá en casa.
+EN: Better a film and the sofa at home.
+PT: Melhor filme e sofá em casa.
+
+ES: Esta noche, tú y yo en casa.
+EN: Tonight, you and me at home.
+PT: Hoje, você e eu em casa.
+
+ES: Estoy muerto, ¿mañana?
+EN: I'm dead tired, tomorrow?
+PT: Estou morto, amanhã?
+
+ES: Esta semana no puedo, el campamento me mata.
+EN: Can't this week, camp is killing me.
+PT: Esta semana não posso, o camp está me matando.
+
+ES: Dale recuerdos de mi parte.
+EN: Send him my regards.
+PT: Manda lembranças minhas.
+
+ES: Jajaja, qué grande eres, papá.
+EN: Hahaha, you're the best, Dad.
+PT: Kkkk, você é demais, pai.
+
+ES: Este finde voy y lo vemos.
+EN: I'll come this weekend and we'll look at it.
+PT: Este fim de semana eu vou e a gente vê.
+
+ES: Luego te llamo.
+EN: I'll call you later.
+PT: Depois te ligo.
+
+ES: Sí, mamá. Gracias.
+EN: Yes, Mum. Thanks.
+PT: Sim, mãe. Obrigado.
+
+ES: Que sí, que estoy bien.
+EN: Yes, yes, I'm fine.
+PT: Sim, sim, estou bem.
+
+ES: Te llamo esta noche.
+EN: I'll call you tonight.
+PT: Te ligo hoje à noite.
+
+ES: Luego te cuento.
+EN: I'll tell you later.
+PT: Depois te conto.
+
+ES: ¡Gracias a todos!
+EN: Thanks everyone!
+PT: Obrigado a todos!
+
+ES: Gracias, de verdad. Sois lo mejor.
+EN: Thanks, really. You're the best.
+PT: Obrigado, de verdade. Vocês são os melhores.
+
+ES: Claro. El jueves a las seis.
+EN: Sure. Thursday at six.
+PT: Claro. Quinta às seis.
+
+ES: Cuenta conmigo.
+EN: Count on me.
+PT: Conta comigo.
+
+ES: Esta vez no puedo, estoy hasta arriba.
+EN: Can't this time, I'm swamped.
+PT: Desta vez não posso, estou atolado.
+
+ES: Ahora no, lo siento.
+EN: Not now, sorry.
+PT: Agora não, desculpa.
+
+ES: Orgulloso de ti.
+EN: Proud of you.
+PT: Orgulhoso de você.
+
+ES: Lo has hecho genial. Disfrútalo.
+EN: You did great. Enjoy it.
+PT: Você foi ótimo. Aproveita.
+
+ES: El lunes, al vídeo.
+EN: Monday, tape study.
+PT: Segunda, vídeo.
+
+ES: Descansa y mañana lo hablamos.
+EN: Rest and we'll talk tomorrow.
+PT: Descansa e amanhã conversamos.
+
+ES: Hay que hablar de lo que pasó ahí dentro.
+EN: We need to talk about what happened in there.
+PT: Precisamos falar do que aconteceu lá dentro.
+
+ES: No me gustó nada la actitud.
+EN: I didn't like the attitude at all.
+PT: Não gostei nada da atitude.
+
+ES: Hoy descansas. Ni se te ocurra venir.
+EN: You rest today. Don't even think of coming.
+PT: Hoje você descansa. Nem pense em vir.
+
+ES: Al fisio y dos días fuera.
+EN: To the physio and two days off.
+PT: Fisioterapeuta e dois dias fora.
+
+ES: Hielo y a seguir.
+EN: Ice it and carry on.
+PT: Gelo e segue.
+
+ES: Aprieta los dientes, que queda poco.
+EN: Grit your teeth, not long to go.
+PT: Aperta os dentes, que falta pouco.
+
+ES: Estás listo. Yo lo veo cada día.
+EN: You're ready. I see it every day.
+PT: Você está pronto. Eu vejo todo dia.
+
+ES: Más de lo que crees.
+EN: More than you think.
+PT: Mais do que você imagina.
+
+ES: Aún no. Paciencia.
+EN: Not yet. Patience.
+PT: Ainda não. Paciência.
+
+ES: Primero, dos peleas más.
+EN: First, two more fights.
+PT: Primeiro, mais duas lutas.
+
+ES: Allí estaré.
+EN: I'll be there.
+PT: Estarei lá.
+
+ES: Me gusta esa hambre. Vale.
+EN: I like that hunger. Okay.
+PT: Gosto dessa fome. Tá.
+
+ES: El domingo se descansa.
+EN: Sunday is for rest.
+PT: Domingo é para descansar.
+
+ES: Más no es mejor. Descansa.
+EN: More isn't better. Rest.
+PT: Mais não é melhor. Descansa.
+
+ES: Allí estaremos.
+EN: We'll be there.
+PT: Estaremos lá.
+
+ES: Apuntado.
+EN: Noted.
+PT: Anotado.
+
+ES: Chats
+EN: Chats
+PT: Conversas
+
+ES: Gastos personales
+EN: Personal expenses
+PT: Gastos pessoais
+
+ES: Otros ingresos
+EN: Other income
+PT: Outras receitas
+
+ES: Mamá
+EN: Mum
+PT: Mãe
+
+ES: Papá
+EN: Dad
+PT: Pai
+
+ES: Tu entrenador
+EN: Your coach
+PT: Seu treinador
+
+ES: Álex Herrera
+EN: Álex Herrera
+PT: Álex Herrera
+
+ES: Grupo
+EN: Group
+PT: Grupo
+
+ES: en línea
+EN: online
+PT: online
+
+ES: escribiendo…
+EN: typing…
+PT: digitando…
+
+ES: Elige qué contestar
+EN: Choose a reply
+PT: Escolha uma resposta
+
+ES: Hoy
+EN: Today
+PT: Hoje
+
+ES: Tú
+EN: You
+PT: Você
+
+ES: Has bloqueado este número.
+EN: You blocked this number.
+PT: Você bloqueou este número.
+
+ES: Los mensajes están cifrados. Nadie fuera de este chat puede leerlos.
+EN: Messages are encrypted. Nobody outside this chat can read them.
+PT: As mensagens são criptografadas. Ninguém fora desta conversa pode lê-las.
+
+ES: Número desconocido
+EN: Unknown number
+PT: Número desconhecido
+
+ES: Familia
+EN: Family
+PT: Família
+
+ES: El vestuario
+EN: The locker room
+PT: O vestiário
+
+ES: El establo
+EN: The stable
+PT: A equipe
+
+ES: Buscar
+EN: Search
+PT: Buscar
+
+ES: Sin chats todavía
+EN: No chats yet
+PT: Nenhuma conversa ainda
+
+ES: Aquí te escribirán tu familia, tu equipo, tus rivales y la prensa.
+EN: Your family, team, rivals and the press will message you here.
+PT: Aqui vão te escrever sua família, sua equipe, seus rivais e a imprensa.
+
+ES: Entrenador
+EN: Coach
+PT: Treinador
+
+ES: Periodista
+EN: Journalist
+PT: Jornalista
+
+ES: Rival
+EN: Opponent
+PT: Rival
+
+ES: Pupilo
+EN: Fighter
+PT: Pupilo
+
+ES: Agente
+EN: Agent
+PT: Agente
+
+ES: Pareja
+EN: Partner
+PT: Parceira
+
+ES: Amigo
+EN: Friend
+PT: Amigo
+
+ES: miembros
+EN: members
+PT: membros
+
+ES: Dejaste el mensaje en visto.
+EN: You left the message on read.
+PT: Você deixou a mensagem no visto.
+
+ES: Grupo silenciado.
+EN: Group muted.
+PT: Grupo silenciado.
+
+ES: Respondido
+EN: Replied
+PT: Respondido
+
+ES: ayer
+EN: yesterday
+PT: ontem
+
+ES: Sin leer
+EN: Unread
+PT: Não lidas
+
+ES: Todos
+EN: All
+PT: Todas
+
+ES: Grupos
+EN: Groups
+PT: Grupos
+
+ES: Nada que contestar ahora
+EN: Nothing to reply to right now
+PT: Nada para responder agora
+
+ES: Llegan con {0} y {1} como profesionales.
+EN: They arrive at {0} and {1} as professionals.
+PT: Chegam com {0} e {1} como profissionais.
+
+ES: {0} tiene {1} años menos que su rival: juventud contra oficio.
+EN: {0} is {1} years younger than his opponent: youth against craft.
+PT: {0} tem {1} anos a menos que o rival: juventude contra experiência.
+
+ES: {0} es {1} años más joven: la experiencia tendrá que pesar.
+EN: {0} is {1} years younger: experience will have to tell.
+PT: {0} é {1} anos mais jovem: a experiência terá que pesar.
+
+ES: Portada
+EN: Front page
+PT: Capa
+
+ES: Viral
+EN: Trending
+PT: Viral
+
+ES: decisión
+EN: decision
+PT: decisão
+
+ES: KO técnico
+EN: TKO
+PT: nocaute técnico
+
+ES: Hace {0} días
+EN: {0} days ago
+PT: Há {0} dias
+
+ES: Tu carrera
+EN: Your career
+PT: Sua carreira
+
+ES: El mundo
+EN: The world
+PT: O mundo
+
+ES: min de lectura
+EN: min read
+PT: min de leitura
+
+ES: Más noticias
+EN: More news
+PT: Mais notícias
+
+ES: Lo último
+EN: Latest
+PT: O mais recente
+
+ES: Exclusiva
+EN: Exclusive
+PT: Exclusiva
+
+ES: Crónica
+EN: Report
+PT: Crônica
+
+ES: Previa
+EN: Preview
+PT: Prévia
+
+ES: Fichaje
+EN: Signing
+PT: Contratação
+
+ES: Breve
+EN: Brief
+PT: Nota
+
+ES: Por
+EN: By
+PT: Por
+
+ES: Sin noticias todavía
+EN: No news yet
+PT: Nenhuma notícia ainda
+
+ES: Cuando pelees, firmes o pase algo en el mundo, saldrá aquí.
+EN: When you fight, sign or something happens in the world, it will show up here.
+PT: Quando você lutar, assinar ou algo acontecer no mundo, vai aparecer aqui.
+
+ES: Tu reputación en prensa
+EN: Your press reputation
+PT: Sua reputação na imprensa
+
+ES: OctoBet
+EN: OctoBet
+PT: OctoBet
+
+ES: Ganador del combate
+EN: Fight winner
+PT: Vencedor da luta
+
+ES: Método de victoria
+EN: Method of victory
+PT: Método de vitória
+
+ES: ¿Llega a los jueces?
+EN: Goes to decision?
+PT: Vai para a decisão?
+
+ES: Asalto en que termina
+EN: Round betting
+PT: Round em que termina
+
+ES: {0} por KO/TKO
+EN: {0} by KO/TKO
+PT: {0} por KO/TKO
+
+ES: {0} por decisión
+EN: {0} by decision
+PT: {0} por decisão
+
+ES: {0} por sumisión
+EN: {0} by submission
+PT: {0} por finalização
+
+ES: Sí, llega a los jueces
+EN: Yes, goes the distance
+PT: Sim, vai para a decisão
+
+ES: No, acaba antes del límite
+EN: No, ends inside the distance
+PT: Não, termina antes do limite
+
+ES: Llega a la decisión
+EN: Goes to decision
+PT: Vai para a decisão
+
+ES: Termina en el asalto {0}
+EN: Ends in round {0}
+PT: Termina no round {0}
+
+ES: Apuestas
+EN: Betting
+PT: Apostas
+
+ES: Sancionado por amañar una pelea con apuestas: te quedan {0} días sin pelear.
+EN: Banned for fixing a fight through betting: {0} days left without fighting.
+PT: Suspenso por manipular uma luta com apostas: faltam {0} dias sem lutar.
+
+ES: {0} Fight Night: {1} vs {2}
+EN: {0} Fight Night: {1} vs {2}
+PT: {0} Fight Night: {1} vs {2}
+
+ES: El boleto está vacío.
+EN: The bet slip is empty.
+PT: O bilhete está vazio.
+
+ES: Como mucho {0} selecciones por combinada.
+EN: At most {0} selections per accumulator.
+PT: No máximo {0} seleções por múltipla.
+
+ES: La apuesta mínima es de ${0}.
+EN: The minimum stake is ${0}.
+PT: A aposta mínima é de ${0}.
+
+ES: La casa no acepta más de ${0} por boleto.
+EN: The bookmaker won't take more than ${0} per slip.
+PT: A casa não aceita mais de ${0} por bilhete.
+
+ES: No tienes saldo suficiente.
+EN: You don't have enough balance.
+PT: Você não tem saldo suficiente.
+
+ES: No se pueden combinar dos selecciones de la misma pelea.
+EN: You can't combine two selections from the same fight.
+PT: Não é possível combinar duas seleções da mesma luta.
+
+ES: El mercado de {0} ya está cerrado.
+EN: The {0} market is already closed.
+PT: O mercado de {0} já está fechado.
+
+ES: Movimientos raros en las apuestas de {0} contra {1}: entra mucho dinero en contra y la cuota se dispara.
+EN: Strange betting moves on {0} vs {1}: big money comes in against him and the price shoots up.
+PT: Movimentos estranhos nas apostas de {0} contra {1}: entra muito dinheiro contra e a cotação dispara.
+
+ES: {0}: {1} gana a {2} y se queda el cinturón.
+EN: {0}: {1} beats {2} and takes the belt.
+PT: {0}: {1} vence {2} e fica com o cinturão.
+
+ES: {0}: {1} gana a {2} a los puntos.
+EN: {0}: {1} beats {2} on points.
+PT: {0}: {1} vence {2} nos pontos.
+
+ES: {0}: {1} gana a {2} por KO en el asalto {3}.
+EN: {0}: {1} beats {2} by KO in round {3}.
+PT: {0}: {1} vence {2} por nocaute no round {3}.
+
+ES: {0}: {1} gana a {2} por sumisión en el asalto {3}.
+EN: {0}: {1} beats {2} by submission in round {3}.
+PT: {0}: {1} vence {2} por finalização no round {3}.
+
+ES: La comisión atlética abre una investigación por las apuestas en {0}. Señalan a la esquina de {1}.
+EN: The athletic commission opens an investigation into the betting on {0}. {1}'s corner is under suspicion.
+PT: A comissão atlética abre uma investigação pelas apostas em {0}. Apontam para o córner de {1}.
+
+ES: La comisión atlética abre una investigación por las apuestas en {0}. En el punto de mira, el propio {1}.
+EN: The athletic commission opens an investigation into the betting on {0}. In the spotlight: {1} himself.
+PT: A comissão atlética abre uma investigação pelas apostas em {0}. Na mira, o próprio {1}.
+
+ES: Comisión Atlética
+EN: Athletic Commission
+PT: Comissão Atlética
+
+ES: Le comunicamos la apertura de un expediente por apuestas en la pelea {0}.
+EN: We hereby notify you that a betting case has been opened regarding the fight {0}.
+PT: Comunicamos a abertura de um processo por apostas na luta {0}.
+
+ES: Se le notificará la resolución en las próximas semanas.
+EN: You will be notified of the ruling in the coming weeks.
+PT: A decisão será comunicada nas próximas semanas.
+
+ES: {0} cumple su sanción por las apuestas y puede volver a pelear.
+EN: {0} has served his betting ban and can fight again.
+PT: {0} cumpre a suspensão pelas apostas e pode voltar a lutar.
+
+ES: Multa de ${0} a {1} por apostar en su propia pelea. La comisión le advierte.
+EN: ${0} fine for {1} for betting on his own fight. The commission issues a warning.
+PT: Multa de ${0} para {1} por apostar na própria luta. A comissão o adverte.
+
+ES: Multa de ${0} por apostar en su propia pelea. Primera advertencia.
+EN: ${0} fine for betting on your own fight. First warning.
+PT: Multa de ${0} por apostar na própria luta. Primeira advertência.
+
+ES: Se archiva la investigación por las apuestas en {0}: no hay pruebas de amaño. La sombra de la duda, eso sí, se queda.
+EN: The betting investigation into {0} is closed: no evidence of fixing. The shadow of doubt remains, though.
+PT: A investigação pelas apostas em {0} é arquivada: não há provas de manipulação. A sombra da dúvida, porém, fica.
+
+ES: Expediente archivado por falta de pruebas.
+EN: Case closed for lack of evidence.
+PT: Processo arquivado por falta de provas.
+
+ES: ESCÁNDALO: la comisión sanciona a {0} {1} días por amañar {2} con apuestas. Multa de ${3}.
+EN: SCANDAL: the commission bans {0} for {1} days for fixing {2} through betting. ${3} fine.
+PT: ESCÂNDALO: a comissão suspende {0} por {1} dias por manipular {2} com apostas. Multa de ${3}.
+
+ES: ESCÁNDALO: la comisión sanciona a {0} {1} días por amañar {2} con apuestas. Multa de ${3} y sus patrocinadores rompen el contrato.
+EN: SCANDAL: the commission bans {0} for {1} days for fixing {2} through betting. ${3} fine, and his sponsors terminate their deals.
+PT: ESCÂNDALO: a comissão suspende {0} por {1} dias por manipular {2} com apostas. Multa de ${3} e os patrocinadores rompem o contrato.
+
+ES: Culpable: {0} días de sanción y multa de ${1}.
+EN: Guilty: {0}-day ban and a ${1} fine.
+PT: Culpado: {0} dias de suspensão e multa de ${1}.
+
+ES: Deportes
+EN: Sports
+PT: Esportes
+
+ES: Mis apuestas
+EN: My bets
+PT: Minhas apostas
+
+ES: Boleto · Simple
+EN: Bet slip · Single
+PT: Bilhete · Simples
+
+ES: Boleto · Combinada
+EN: Bet slip · Accumulator
+PT: Bilhete · Múltipla
+
+ES: Todas
+EN: All
+PT: Todas
+
+ES: MMA · Próximos eventos
+EN: MMA · Upcoming events
+PT: MMA · Próximos eventos
+
+ES: No hay eventos abiertos ahora mismo. Vuelve en unos días.
+EN: No open events right now. Check back in a few days.
+PT: Não há eventos abertos agora. Volte em alguns dias.
+
+ES: Juega con responsabilidad. Apostar en tu propia pelea está prohibido por el reglamento.
+EN: Gamble responsibly. Betting on your own fight is against the rules.
+PT: Jogue com responsabilidade. Apostar na própria luta é proibido pelo regulamento.
+
+ES: TU PELEA
+EN: YOUR FIGHT
+PT: SUA LUTA
+
+ES: Asalto {0}
+EN: Round {0}
+PT: Round {0}
+
+ES: Es tu pelea. La unidad de integridad vigila las apuestas de los peleadores y de sus equipos: apostar en tu contra y perder puede acabar en una investigación.
+EN: It's your fight. The integrity unit monitors bets by fighters and their teams: betting against yourself and losing can lead to an investigation.
+PT: É a sua luta. A unidade de integridade vigia as apostas dos lutadores e das equipes: apostar contra si mesmo e perder pode acabar numa investigação.
+
+ES: Ver boleto
+EN: View bet slip
+PT: Ver bilhete
+
+ES: Simple
+EN: Single
+PT: Simples
+
+ES: Combinada ({0})
+EN: Accumulator ({0})
+PT: Múltipla ({0})
+
+ES: Importe
+EN: Stake
+PT: Valor
+
+ES: Borrar importe
+EN: Clear stake
+PT: Apagar valor
+
+ES: Ganancias posibles
+EN: Potential returns
+PT: Ganhos possíveis
+
+ES: Apuesta realizada.
+EN: Bet placed.
+PT: Aposta feita.
+
+ES: Apostar
+EN: Place bet
+PT: Apostar
+
+ES: Máximo ${0} por boleto; pago máximo ${1}.
+EN: Max ${0} per slip; max payout ${1}.
+PT: Máximo ${0} por bilhete; pagamento máximo ${1}.
+
+ES: Abiertas
+EN: Open
+PT: Abertas
+
+ES: Liquidadas
+EN: Settled
+PT: Liquidadas
+
+ES: Balance en la casa
+EN: Balance with the bookmaker
+PT: Saldo na casa
+
+ES: No tienes apuestas abiertas.
+EN: You have no open bets.
+PT: Você não tem apostas abertas.
+
+ES: Aún no se ha liquidado ninguna apuesta.
+EN: No bets have been settled yet.
+PT: Nenhuma aposta foi liquidada ainda.
+
+ES: Abierta
+EN: Open
+PT: Aberta
+
+ES: Ganada
+EN: Won
+PT: Ganha
+
+ES: Nula
+EN: Void
+PT: Anulada
+
+ES: Perdida
+EN: Lost
+PT: Perdida
+
+ES: A cobrar
+EN: To return
+PT: A receber
+
+ES: Cobrado
+EN: Returned
+PT: Recebido
+
+ES: Por el título
+EN: Title fight
+PT: Pelo título
+
+ES: Sumisión
+EN: Submission
+PT: Finalização
+
+ES: Decisión
+EN: Decision
+PT: Decisão
+
+ES: Quitar
+EN: Remove
+PT: Remover
+
+ES: Cada mes
+EN: Every month
+PT: Todo mês
+
+ES: Movimientos de {0}
+EN: Transactions {0}
+PT: Movimentos de {0}
+
+ES: Pesaje
+EN: Weigh-in
+PT: Pesagem
+
+ES: Fin de la suspensión
+EN: Suspension ends
+PT: Fim da suspensão
+
+ES: Acaba el contrato con {0}
+EN: Contract with {0} ends
+PT: Termina o contrato com {0}
+
+ES: Vence la inversión
+EN: Investment matures
+PT: Vence o investimento
+
+ES: Cierre de la temporada
+EN: Season close
+PT: Encerramento da temporada
+
+ES: Se cuentan los objetivos
+EN: Goals are counted
+PT: Os objetivos são contados
+
+ES: Enero
+EN: January
+PT: Janeiro
+
+ES: Febrero
+EN: February
+PT: Fevereiro
+
+ES: Marzo
+EN: March
+PT: Março
+
+ES: Abril
+EN: April
+PT: Abril
+
+ES: Mayo
+EN: May
+PT: Maio
+
+ES: Junio
+EN: June
+PT: Junho
+
+ES: Julio
+EN: July
+PT: Julho
+
+ES: Agosto
+EN: August
+PT: Agosto
+
+ES: Septiembre
+EN: September
+PT: Setembro
+
+ES: Octubre
+EN: October
+PT: Outubro
+
+ES: Noviembre
+EN: November
+PT: Novembro
+
+ES: Diciembre
+EN: December
+PT: Dezembro
+
+ES: Cuenta Pro
+EN: Pro Account
+PT: Conta Pro
+
+ES: Saldo disponible
+EN: Available balance
+PT: Saldo disponível
+
+ES: Entra al mes
+EN: In per month
+PT: Entra por mês
+
+ES: Sale al mes
+EN: Out per month
+PT: Sai por mês
+
+ES: Balance
+EN: Balance
+PT: Saldo
+
+ES: Entra
+EN: In
+PT: Entra
+
+ES: Sale
+EN: Out
+PT: Sai
+
+ES: LMXJVSD
+EN: MTWTFSS
+PT: STQQSSD
+
+ES: Día
+EN: Day
+PT: Dia
+
+ES: Nada este día.
+EN: Nothing on this day.
+PT: Nada neste dia.
+
+ES: Lo que viene
+EN: Coming up
+PT: O que vem
+
+ES: Tus logros
+EN: Your achievements
+PT: Suas conquistas
+
+ES: desbloqueados
+EN: unlocked
+PT: desbloqueadas
+
+ES: secretos
+EN: secret
+PT: secretas
+
+ES: ÉLITE
+EN: ELITE
+PT: ELITE
+
+ES: CLASE MUNDIAL
+EN: WORLD CLASS
+PT: CLASSE MUNDIAL
+
+ES: NACIONAL
+EN: NATIONAL
+PT: NACIONAL
+
+ES: Tu valor para las marcas
+EN: Your value to brands
+PT: Seu valor para as marcas
+
+ES: tirón
+EN: draw
+PT: apelo
+
+ES: prensa
+EN: press
+PT: imprensa
+
+ES: Hueco {0} libre
+EN: Slot {0} free
+PT: Vaga {0} livre
+
+ES: Las marcas llegan con victorias, seguidores y tirón.
+EN: Brands come with wins, followers and drawing power.
+PT: As marcas chegam com vitórias, seguidores e apelo.
+
+ES: El cartel de {0}: lo que pongas aquí es lo que se pelea esa noche.
+EN: The {0} card: whatever you put here is what gets fought that night.
+PT: O card de {0}: o que você colocar aqui é o que se luta nessa noite.
+
+ES: Fecha
+EN: Date
+PT: Data
+
+ES: Celebrar esta noche
+EN: Hold it tonight
+PT: Fazer hoje à noite
+
+ES: Programar el evento
+EN: Schedule the event
+PT: Agendar o evento
+
+ES: Hasta el día del evento puedes cambiar el cartel. El día llega avanzando: desde aquí o, si entrenas, con el gimnasio.
+EN: You can change the card until event day. The day arrives as you advance: from here or, if you coach, with the gym.
+PT: Até o dia do evento você pode mudar o card. O dia chega avançando: daqui ou, se você treina, com a academia.
+
+ES: es hoy
+EN: it's today
+PT: é hoje
+
+ES: 2 días
+EN: 2 days
+PT: 2 dias
+
+ES: Ir al evento
+EN: Go to event
+PT: Ir ao evento
+
+ES: con el gimnasio
+EN: with the gym
+PT: com a academia
+
+ES: Noche de evento
+EN: Fight night
+PT: Noite de evento
+
+ES: El público ya entra. Vive la noche pelea a pelea.
+EN: The crowd is filing in. Live the night fight by fight.
+PT: O público já está entrando. Viva a noite luta a luta.
+
+ES: Vivir la noche
+EN: Live the night
+PT: Viver a noite
+
+ES: Tu próximo evento
+EN: Your next event
+PT: Seu próximo evento
+
+ES: peleas en el cartel
+EN: fights on the card
+PT: lutas no card
+
+ES: faltan peleas: si no, el matchmaker propone
+EN: fights missing: otherwise the matchmaker proposes
+PT: faltam lutas: senão, o matchmaker propõe
+
+ES: Tu esquina esa noche
+EN: Your corner that night
+PT: Seu córner nessa noite
+
+ES: Tu ayudante
+EN: Your assistant
+PT: Seu assistente
+
+ES: Ir al día del evento
+EN: Go to event day
+PT: Ir ao dia do evento
+
+ES: El tiempo pasa con el gimnasio: avanza desde el botón del entrenador y la noche llegará sola.
+EN: Time passes with the gym: advance with the coach button and the night will come.
+PT: O tempo passa com a academia: avance pelo botão do treinador e a noite chegará sozinha.
+
+ES: ¿CANCELAS EL EVENTO?
+EN: CANCEL THE EVENT?
+PT: CANCELAR O EVENTO?
+
+ES: No cuesta nada, pero el cartel se queda sin fecha.
+EN: It costs nothing, but the card is left without a date.
+PT: Não custa nada, mas o card fica sem data.
+
+ES: Cancelar el evento
+EN: Cancel the event
+PT: Cancelar o evento
+
+ES: La última noche
+EN: The last night
+PT: A última noite
+
+ES: Los tuyos
+EN: Your people
+PT: Os seus
+
+ES: Todos los tuyos ya pelean para ti (o no tienes establo, clientes ni ojeados).
+EN: All your people already fight for you (or you have no stable, clients or scouted prospects).
+PT: Todos os seus já lutam para você (ou você não tem equipe, clientes nem observados).
+
+ES: Tu establo, tus clientes, los que ojeaste y los ganadores de tus series pelean en tus carteles sin pedir más.
+EN: Your stable, your clients, your scouted prospects and your series winners fight on your cards without asking for more.
+PT: Sua equipe, seus clientes, os que você observou e os vencedores das suas séries lutam nos seus cards sem pedir mais.
+
+ES: Fichar a todos los tuyos
+EN: Sign all your people
+PT: Contratar todos os seus
+
+ES: Fichajes del mundo
+EN: Signings from the world
+PT: Contratações do mundo
+
+ES: Tu establo
+EN: Your stable
+PT: Sua equipe
+
+ES: Tu cliente
+EN: Your client
+PT: Seu cliente
+
+ES: De tus series
+EN: From your series
+PT: Das suas séries
+
+ES: Ojeado
+EN: Scouted
+PT: Observado
+
+ES: No te queda nadie de los tuyos por fichar.
+EN: None of your people are left to sign.
+PT: Não resta ninguém dos seus para contratar.
+
+ES: Ninguno puede: {0}.
+EN: None can: {0}.
+PT: Nenhum pode: {0}.
+
+ES: Fichas a {0}: {1}.
+EN: You sign {0}: {1}.
+PT: Você contrata {0}: {1}.
+
+ES: Fichas a {0}: {1}. No pueden: {2}.
+EN: You sign {0}: {1}. Can't: {2}.
+PT: Você contrata {0}: {1}. Não podem: {2}.
+
+ES: Ya tienes un evento con fecha.
+EN: You already have a scheduled event.
+PT: Você já tem um evento agendado.
+
+ES: Ese mes ya tuviste evento: elige una fecha del mes siguiente.
+EN: You already held an event that month: pick a date next month.
+PT: Você já teve evento nesse mês: escolha uma data do mês seguinte.
+
+ES: {0}: {1}, día {2} del mes {3}.
+EN: {0}: {1}, day {2} of month {3}.
+PT: {0}: {1}, dia {2} do mês {3}.
+
+ES: Cancelas {0}.
+EN: You cancel {0}.
+PT: Você cancela {0}.
+
+ES: {0} se suspende: no queda cartel.
+EN: {0} is called off: no card left.
+PT: {0} é suspenso: não sobra card.
+
+ES: Se cae la pelea entre {0} y {1}.
+EN: The fight between {0} and {1} falls through.
+PT: Cai a luta entre {0} e {1}.
+
+ES: Contigo en la esquina, {0} gana.
+EN: With you in the corner, {0} wins.
+PT: Com você no córner, {0} vence.
+
+ES: Contigo en la esquina, {0} pierde.
+EN: With you in the corner, {0} loses.
+PT: Com você no córner, {0} perde.
+
+ES: Con tu ayudante en la esquina, {0} gana.
+EN: With your assistant in the corner, {0} wins.
+PT: Com seu assistente no córner, {0} vence.
+
+ES: Con tu ayudante en la esquina, {0} pierde.
+EN: With your assistant in the corner, {0} loses.
+PT: Com seu assistente no córner, {0} perde.
+
+ES: {0} en {1}: {2} espectadores{3}. {4} ${5}.
+EN: {0} in {1}: {2} spectators{3}. {4} ${5}.
+PT: {0} em {1}: {2} espectadores{3}. {4} ${5}.
+
+ES: No hay ninguna noche que ver.
+EN: There's no night to watch.
+PT: Não há nenhuma noite para ver.
+
+ES: Lleno hasta la bandera
+EN: Packed to the rafters
+PT: Lotado até a bandeira
+
+ES: Ver las cuentas de la noche
+EN: See the night's accounts
+PT: Ver as contas da noite
+
+ES: Ahora
+EN: Now
+PT: Agora
+
+ES: Que empiece la estelar
+EN: Start the main event
+PT: Que comece a principal
+
+ES: Que empiece la pelea
+EN: Start the fight
+PT: Que comece a luta
+
+ES: Simular el resto de la noche
+EN: Simulate the rest of the night
+PT: Simular o resto da noite
+
+ES: Se está peleando…
+EN: Fight in progress…
+PT: Luta em andamento…
+
+ES: asaltos
+EN: rounds
+PT: rounds
+
+ES: Beneficio
+EN: Profit
+PT: Lucro
+
+ES: Pérdidas
+EN: Loss
+PT: Prejuízo
+
+ES: Que pelee en tu promotora
+EN: Have him fight in your promotion
+PT: Que lute na sua promotora
+
+ES: Esta noche pelea tu promotora. Vívela pelea a pelea: si pelean los tuyos, eliges esquina.
+EN: Your promotion fights tonight. Live it fight by fight: if your people fight, you choose the corner.
+PT: Hoje à noite luta sua promotora. Viva luta a luta: se os seus lutam, você escolhe o córner.
+
+ES: el tiempo pasa con el gimnasio
+EN: time passes with the gym
+PT: o tempo passa com a academia
+
+ES: La estelar
+EN: The main event
+PT: A principal
+
+ES: EN DIRECTO
+EN: LIVE
+PT: AO VIVO
+
+ES: Estelar
+EN: Main event
+PT: Principal
+
+ES: Tu esquina
+EN: Your corner
+PT: Seu córner
+
+ES: GANA
+EN: WINS
+PT: VENCE
+
+ES: espectadores
+EN: spectators
+PT: espectadores
+
+ES: Las cuentas
+EN: The accounts
+PT: As contas
+
+ES: aficionados
+EN: fans
+PT: torcedores
+
+ES: Hoy pelea {0}: primero, el pesaje.
+EN: {0} fights today: weigh-in first.
+PT: Hoje luta {0}: primeiro, a pesagem.
+
+ES: Hoy peleas: primero, el pesaje.
+EN: You fight today: weigh-in first.
+PT: Hoje você luta: primeiro, a pesagem.
+
+ES: Hoy pelean los tuyos
+EN: Your fighters fight today
+PT: Hoje lutam os seus
+
+ES: Antes de seguir, decide quién va a cada esquina.
+EN: Before moving on, decide who goes to each corner.
+PT: Antes de seguir, decida quem vai a cada córner.

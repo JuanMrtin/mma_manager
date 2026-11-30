@@ -11,7 +11,25 @@ RUTA = 'lib/fighter_database.dart'
 PESOS = {
     'ligero': {'clase': 'Lightweight (155 lbs)', 'sherdog': 'Lightweight', 'fm': 5, 'pactado': (150, 165)},
     'pluma': {'clase': 'Featherweight (145 lbs)', 'sherdog': 'Featherweight', 'fm': 6, 'pactado': (140, 149)},
+    # Los demás pesos, de momento solo con el circuito español y los españoles
+    # de Fight Matrix. El juego no tiene paja: los de 115 libras, al mosca.
+    'mosca': {'clase': 'Flyweight (125 lbs)', 'sherdog': 'Flyweight', 'fm': 8, 'pactado': (116, 129),
+              'tambien': ('Strawweight',)},
+    'gallo': {'clase': 'Bantamweight (135 lbs)', 'sherdog': 'Bantamweight', 'fm': 7, 'pactado': (130, 139)},
+    'welter': {'clase': 'Welterweight (170 lbs)', 'sherdog': 'Welterweight', 'fm': 4, 'pactado': (166, 177)},
+    'medio': {'clase': 'Middleweight (185 lbs)', 'sherdog': 'Middleweight', 'fm': 3, 'pactado': (178, 192)},
+    'semipesado': {'clase': 'Light Heavyweight (205 lbs)', 'sherdog': 'Light Heavyweight', 'fm': 2,
+                   'pactado': (193, 212)},
+    # Sherdog pone "Super Heavyweight" a los de más de 265 (Pudzianowski): el
+    # juego no tiene ese peso, son pesados.
+    'pesado': {'clase': 'Heavyweight (265 lbs)', 'sherdog': 'Heavyweight', 'fm': 1, 'pactado': (213, 300),
+               'tambien': ('Super Heavyweight',)},
 }
+
+
+def de_este_peso(peso, clase_sherdog):
+    """¿La clase de Sherdog cuenta como este peso?"""
+    return clase_sherdog == peso['sherdog'] or clase_sherdog in peso.get('tambien', ())
 LINEA = re.compile(r'Fighter\(name: "(?P<nombre>[^"]*)", nickname: "(?P<apodo>[^"]*)", age: (?P<edad>\d+), '
                    r'weightClass: "(?P<peso>[^"]+)", (?P<attrs>[^)]*)\)(?P<cola>[^\n]*)')
 ATRIBUTOS = ['striking', 'grappling', 'submissions', 'takedownDefense', 'power', 'cardio', 'chin',

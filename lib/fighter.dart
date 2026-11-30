@@ -1,4 +1,7 @@
 import 'dart:math';
+import 'estadisticas.dart';
+
+import 'huevos.dart';
 
 // ========================================================================
 // --- ESTILO DE PELEA ---
@@ -59,6 +62,16 @@ class FightRecord {
   /// "Actuación de la noche" o "Pelea de la noche", si la hubo.
   String bono;
 
+  /// Las estadísticas oficiales (lib/estadisticas.dart). Solo en las peleas
+  /// del jugador disputadas en la jaula; null en las demás.
+  EstadisticasPelea? stats;
+
+  /// Lo que duró, en segundos: 0 si no se sabe.
+  int segundos;
+
+  /// La nota de la actuación (lib/actuacion.dart), de 1 a 10. 0 si no la hay.
+  double nota;
+
   FightRecord({
     required this.opponentName,
     required this.result,
@@ -71,6 +84,9 @@ class FightRecord {
     this.media = 0,
     this.porTitulo = false,
     this.bono = '',
+    this.stats,
+    this.segundos = 0,
+    this.nota = 0,
   });
 }
 
@@ -248,9 +264,9 @@ const Map<String, String> kSubSkillCategoryLabel = {
 
 // Nivel visual según valor (para mostrar tier como UFC 5)
 String subSkillTierLabel(int v) {
-  if (v >= 96) return 'ELITE';
-  if (v >= 86) return 'WORLD CLASS';
-  if (v >= 76) return 'NATIONAL';
+  if (v >= 96) return 'ÉLITE';
+  if (v >= 86) return 'CLASE MUNDIAL';
+  if (v >= 76) return 'NACIONAL';
   if (v >= 66) return 'REGIONAL';
   if (v >= 51) return 'AMATEUR';
   return 'NOVATO';
@@ -510,10 +526,33 @@ class Fighter {
   /// mundo se guarda con los nombres ya aplicados, y hace falta el original
   /// para poder volver a aplicarlos si cambia de idea.
   String? nombreOriginal;
+
+  /// Apodo de la base si un paquete de la comunidad se lo ha cambiado (ver
+  /// NameOverrides): para devolvérselo si el paquete se quita.
+  String? apodoOriginal;
   List<FightRecord> history = [];
 
   // --- NUEVO: MORAL Y LÍMITES DE DAÑO ACUMULADO ---
   int morale = 100; // De 0 a 100. Si está baja, rinde peor en peleas.
+
+  /// Su país (lib/nacionalidad.dart). Vacío hasta que se le deduce.
+  String pais = '';
+
+  /// Lo que le queda en la cabeza de las derrotas duras, de 0 a 100: con
+  /// dudas tira menos y espera más (lib/mente.dart). Solo se guarda la del
+  /// jugador; la de un rival se lee de su historial antes de pelear.
+  int dudas = 0;
+
+  /// El golpe de firma (lib/firma.dart): el arma con la que se le conoce. Null
+  /// si no la tiene o, en los del mundo, si se deduce de su récord.
+  String? golpeDeFirma;
+
+  /// Finales con cada arma, para el jugador y su pupilo: con tres de la misma
+  /// la prensa le pone nombre.
+  Map<String, int> finalesPorArma = {};
+
+  /// Sus finales se siguen arma a arma (no se deduce la firma del récord).
+  bool firmaSeguida = false;
   
   int maxChin = 100;
   int maxCardio = 100;
@@ -648,23 +687,28 @@ class Fighter {
   /// un prospecto generacional es raro, como debe ser.
   void rollCareerPotential([Random? rng]) {
     final r = rng ?? Random();
-    final roll = r.nextInt(100);
-    if (roll < 4) {           // 4% — generacional
+    // Huevo de Pascua: con el apodo "The Great" (el de Volkanovski) la carrera
+    // sale siempre generacional. Sin pistas en la creación.
+    final roll = apodoEspecial(nickname) == Apodo.theGreat ? 0 : r.nextInt(100);
+    // El jugador (noviembre de 2026): "que salir como gran prospecto sea un
+    // poco más probable; me gusta que sea difícil, pero que salgan un poco
+    // más". Era un 4% y un 13%; ahora un 6% y un 17%, a costa del montón.
+    if (roll < 6) {           // 6% — generacional
       talent = 88 + r.nextInt(10);
       potentialCap = 92 + r.nextInt(6);
-    } else if (roll < 17) {   // 13% — gran prospecto
+    } else if (roll < 23) {   // 17% — gran prospecto
       talent = 72 + r.nextInt(16);
       potentialCap = 87 + r.nextInt(5);
-    } else if (roll < 40) {   // 23% — prometedor
+    } else if (roll < 47) {   // 24% — prometedor
       talent = 58 + r.nextInt(14);
       potentialCap = 83 + r.nextInt(4);
-    } else if (roll < 74) {   // 34% — correcto
+    } else if (roll < 78) {   // 31% — correcto
       talent = 42 + r.nextInt(16);
       potentialCap = 79 + r.nextInt(4);
-    } else if (roll < 93) {   // 19% — limitado
+    } else if (roll < 94) {   // 16% — limitado
       talent = 28 + r.nextInt(14);
       potentialCap = 75 + r.nextInt(4);
-    } else {                  // 7% — de oficio
+    } else {                  // 6% — de oficio
       talent = 15 + r.nextInt(13);
       potentialCap = 71 + r.nextInt(4);
     }
@@ -907,14 +951,14 @@ class Fighter {
   /// RESISTENCIA (45-85, se sortea al empezar): un cuerpo de cristal empieza a
   /// romperse a los 31 y se desgasta el doble de rápido; uno de hierro aguanta
   /// hasta los 36 y se deteriora despacio. Dos carreras ya no acaban igual.
-  void applyAgeDecline() {
-    final int inicio = injuryProneness >= 75
+  void applyAgeDecline({int retraso = 0}) {
+    final int inicio = retraso + (injuryProneness >= 75
         ? 36
         : injuryProneness >= 60
             ? 34
             : injuryProneness >= 50
                 ? 32
-                : 31;
+                : 31);
     if (age < inicio) return;
 
     // Cuanto más frágil el cuerpo, más se acelera con los años.
@@ -985,14 +1029,32 @@ class Fighter {
   }
 
   // --- REDES SOCIALES ---
-  void gainFollowers(int amount) {
-    socialMediaFollowers += amount;
-    if (socialMediaFollowers < 0) socialMediaFollowers = 0;
+  /// Seguidores por algo que ha pasado. [nominal] es lo que ganaría un peleador
+  /// de la UFA de media tabla (unos 150.000 seguidores); cada uno lo nota en
+  /// proporción a su tamaño: el vídeo viral de un desconocido trae unos miles,
+  /// no decenas de miles, y el de una estrella, cientos de miles. Antes se
+  /// sumaba tal cual y un amateur pasaba de 1.000 a 51.000 seguidores por un
+  /// trash talk. El jugador (noviembre de 2026): "número de seguidores más
+  /// realistas". Devuelve lo que ha cambiado de verdad, para contarlo.
+  int gainFollowers(int nominal) {
+    final double escala = sqrt(max(socialMediaFollowers, 300) / 150000).clamp(0.06, 3.0);
+    final int antes = socialMediaFollowers;
+    socialMediaFollowers = max(0, socialMediaFollowers + (nominal * escala).round());
+    return socialMediaFollowers - antes;
   }
 
-  String get followerString {
-    if (socialMediaFollowers >= 1000000) return "${(socialMediaFollowers / 1000000).toStringAsFixed(1)}M";
-    if (socialMediaFollowers >= 1000) return "${(socialMediaFollowers / 1000).toStringAsFixed(1)}K";
-    return "$socialMediaFollowers";
+  String get followerString => cifraCorta(socialMediaFollowers);
+}
+
+/// 950 → "950"; 12.400 → "12,4K"; 1.250.000 → "1,3M". Para seguidores, me
+/// gusta y visualizaciones.
+String cifraCorta(int n) {
+  String uno(double v) {
+    final String s = v.toStringAsFixed(v >= 100 ? 0 : 1).replaceAll('.', ',');
+    return s.endsWith(',0') ? s.substring(0, s.length - 2) : s;
   }
+
+  if (n.abs() >= 1000000) return '${uno(n / 1000000)}M';
+  if (n.abs() >= 1000) return '${uno(n / 1000)}K';
+  return '$n';
 }

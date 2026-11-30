@@ -1,0 +1,64 @@
+
+ES: {0} vuelve con dueños nuevos, más pequeña que antes: ficha para llenar sus carteles.
+EN: {0} is back under new owners, smaller than before: it's signing fighters to fill its cards.
+PT: {0} volta com novos donos, menor do que antes: contrata para encher seus cards.
+
+ES: Se acaba el dinero del fondo en {0}: vuelve a pagar lo de antes y se habla de despidos.
+EN: The fund's money runs out at {0}: it goes back to paying what it used to and there's talk of cuts.
+PT: Acaba o dinheiro do fundo no {0}: volta a pagar o de antes e já se fala em cortes.
+
+ES: {0} se queda sin el dinero del fondo: las bolsas vuelven a ser las de antes.
+EN: {0} loses the fund's money: purses go back to what they were.
+PT: {0} fica sem o dinheiro do fundo: as bolsas voltam a ser as de antes.
+
+ES: {0} cierra: no puede pagar las bolsas. Sus peleadores buscan casa.
+EN: {0} shuts down: it can't pay the purses. Its fighters are looking for a new home.
+PT: {0} fecha: não consegue pagar as bolsas. Seus lutadores procuram casa.
+
+ES: {0} ha cerrado. Eres libre: ya estoy llamando a otras promotoras.
+EN: {0} has shut down. You're free: I'm already calling other promotions.
+PT: {0} fechou. Você está livre: já estou ligando para outras organizações.
+
+ES: {0} ha cerrado{1}. Eres agente libre: las ofertas llegarán de otras promotoras.
+EN: {0} has shut down{1}. You're a free agent: offers will come from other promotions.
+PT: {0} fechou{1}. Você é agente livre: as ofertas vão chegar de outras organizações.
+
+ES: y tu pelea se cae
+EN: and your fight falls through
+PT: e sua luta cai
+
+ES: Un fondo de inversión compra {0}: bolsas dobles y fichajes de nombre.
+EN: An investment fund buys {0}: double purses and big-name signings.
+PT: Um fundo de investimento compra o {0}: bolsas em dobro e contratações de peso.
+
+ES: {0} abre la cartera: ficha a {1}{2}.
+EN: {0} opens its wallet: it signs {1}{2}.
+PT: {0} abre a carteira: contrata {1}{2}.
+
+ES: y {0} más
+EN: and {0} more
+PT: e mais {0}
+
+ES: {0} tiene dinero nuevo y pregunta por ti. Pagan el doble: en cuanto acabe tu contrato, llamarán.
+EN: {0} has new money and is asking about you. They pay double: as soon as your contract ends, they'll call.
+PT: {0} tem dinheiro novo e pergunta por você. Pagam o dobro: assim que acabar seu contrato, vão ligar.
+
+ES: {0} absorbe a {1}: una sola promotora más fuerte.
+EN: {0} absorbs {1}: one single, stronger promotion.
+PT: {0} absorve o {1}: uma só organização, mais forte.
+
+ES: {0} absorbe a {1}: tu contrato sigue, ahora en {2}. Empiezas sin puesto en su ranking.
+EN: {0} absorbs {1}: your contract carries on, now with {2}. You start unranked there.
+PT: {0} absorve o {1}: seu contrato continua, agora no {2}. Você começa sem posição no ranking.
+
+ES: {0} asalta a {1}: se lleva a {2}{3}.
+EN: {0} raids {1}: it takes {2}{3}.
+PT: {0} ataca o {1}: leva {2}{3}.
+
+ES: {0} también ha preguntado por ti. Cuando acabe tu contrato, tendrás donde elegir.
+EN: {0} has asked about you too. When your contract ends, you'll have options.
+PT: {0} também perguntou por você. Quando acabar seu contrato, você vai ter onde escolher.
+
+ES: El mercado de promotoras
+EN: The promotion market
+PT: O mercado de organizações

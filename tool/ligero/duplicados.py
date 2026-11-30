@@ -33,6 +33,13 @@ DECISIONES = [
     ('Kyung Pyo Kim', 'Kim Kyung-pyo', True),
     # Del Road to UFC; en el pluma estaba con otro récord y otra edad.
     ('Hayisaer Maheshat', 'Maheshate Hayisaer', False),
+    # El excampeón del ligero de la ONE (170 libras): la base lo tenía como "Ok
+    # Rae Yoon" y la pasada del wélter lo metió otra vez como en Fight Matrix.
+    # Se queda el de la base, con su puesto.
+    ('Rae Yoon Ok', 'Ok Rae Yoon', False),
+    # El medio de la UFC ("The Iron Turtle", 19-7); la base lo tenía además en
+    # el semipesado de Road FC con un récord viejo.
+    ('Park Jun-yong', 'Jun Yong Park', False),
 ]
 
 

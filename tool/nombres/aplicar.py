@@ -10,7 +10,7 @@ Entra:
 
 Sale:
 - `lib/fighter_database.dart` con los nombres (y apodos) reales;
-- `lib/nombres_reales.dart`, el mapa de antes a ahora, para que las partidas
+- `tool/nombres/nombres_abril.dart`, el mapa de antes a ahora, para que las partidas
   ya empezadas, que guardan su propio mundo, también se renombren al cargar;
 - las pruebas que citaban nombres de antes, al día;
 - `tool/nombres/aplicadas.tsv`, lo que se ha cambiado, para deshacerlo cuando
@@ -109,7 +109,7 @@ def main():
     open(BASE, 'w', encoding='utf-8', newline='').write(texto)
 
     hechos = {a: b for a, b, _, _ in aplicadas}
-    with open(os.path.join(RAIZ, 'lib', 'nombres_reales.dart'), 'w', encoding='utf-8', newline='\n') as o:
+    with open(os.path.join(RAIZ, 'tool', 'nombres', 'nombres_abril.dart'), 'w', encoding='utf-8', newline='\n') as o:
         o.write('// Generado por tool/nombres/aplicar.py. No editar a mano.\n')
         o.write('\n')
         o.write('/// Nombre que llevaba cada peleador en la base (cambiado por derechos en la\n')

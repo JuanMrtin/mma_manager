@@ -5,6 +5,7 @@ Uso, desde la raíz del proyecto:  python tool/icon/build_icon.py
 Escribe los ic_launcher de Android (normal y adaptativo) y el de 512 px que pide
 Google Play en docs/store/.
 """
+import json
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -89,6 +90,11 @@ def main():
     tienda = RAIZ / 'docs/store'
     tienda.mkdir(parents=True, exist_ok=True)
     icono(512).convert('RGB').save(tienda / 'icon_512.png')
+    # iOS: los tamaños que pide el catálogo del proyecto.
+    ios = RAIZ / 'ios' / 'Runner' / 'Assets.xcassets' / 'AppIcon.appiconset'
+    for im in json.loads((ios / 'Contents.json').read_text(encoding='utf-8'))['images']:
+        px = round(float(im['size'].split('x')[0]) * float(im['scale'][0]))
+        icono(px).convert('RGB').save(ios / im['filename'])
     print('Iconos generados')
 
 

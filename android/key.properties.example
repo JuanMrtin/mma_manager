@@ -1,5 +1,5 @@
 # Copia este fichero como android/key.properties y rellénalo. NO lo subas a git.
 storePassword=CAMBIAME
 keyPassword=CAMBIAME
-keyAlias=mmamanager
-storeFile=../mmamanager-release.jks
+keyAlias=bestar
+storeFile=bestar-release.jks

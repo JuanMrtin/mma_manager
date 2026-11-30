@@ -69,6 +69,18 @@ class PromoSkin {
     'PFC': [Color(0xFF3D7BFF), Color(0xFFF6C744)],
     'DWC': [Color(0xFFA5ADBA), Color(0xFFE5182F)],
     'UFA': [Color(0xFFE01E26), Color(0xFFF6C744)],
+    // Las de noviembre de 2026.
+    'MPL': [Color(0xFF1C7ED6), Color(0xFFE03131)],
+    'ALP': [Color(0xFF0CA678), Color(0xFFF6C744)],
+    'NZF': [Color(0xFF4DABF7), Color(0xFF0A0B0D)],
+    'SHB': [Color(0xFF2F9E44), Color(0xFFFFD43B)],
+    'OCG': [Color(0xFF7048E8), Color(0xFFF6C744)],
+    'OPF': [Color(0xFFE8590C), Color(0xFFFFFFFF)],
+    'CFF': [Color(0xFF495057), Color(0xFFE03131)],
+    'PNK': [Color(0xFFD6336C), Color(0xFF0A0B0D)],
+    'ARS': [Color(0xFF364FC7), Color(0xFFFFD43B)],
+    'RCH': [Color(0xFFC92A2A), Color(0xFF0A0B0D)],
+    'BCF': [Color(0xFFF08C00), Color(0xFFFFFFFF)],
   };
 
   static PromoSkin of(String acronimo) {

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
+import 'tx.dart';
 
 bool _reducido(BuildContext context) =>
     MediaQuery.maybeDisableAnimationsOf(context) ?? false;
@@ -79,12 +80,12 @@ class AnimatedCount extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = AppTheme.stat(size: size, color: color);
     String fmt(num v) => '$prefix${v.round()}$suffix';
-    if (_reducido(context)) return Text(fmt(value), style: style);
+    if (_reducido(context)) return Tx(fmt(value), style: style);
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: value.toDouble()),
       duration: duration,
       curve: AppMotion.enter,
-      builder: (_, v, _) => Text(fmt(v), style: style),
+      builder: (_, v, _) => Tx(fmt(v), style: style),
     );
   }
 }

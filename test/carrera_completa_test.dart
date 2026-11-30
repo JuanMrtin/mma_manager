@@ -80,6 +80,10 @@ void _pelear(Manager m, ScheduledFight pelea, _Balance b) {
   final int rangoYo = yo.rank, rangoRival = rival.rank;
   final int v = yo.wins, d = yo.losses, e = yo.draws;
 
+  if (pelea.boxeo) {
+    m.resolverBoxeo(m.pelearBoxeo());
+    return;
+  }
   yo.resetFightStatus();
   rival.resetFightStatus();
   final motor = FightEngine()..maxRounds = m.asaltosDe(rival);
@@ -92,6 +96,16 @@ void _pelear(Manager m, ScheduledFight pelea, _Balance b) {
   }
   final bool gana = motor.wonBy(yo), empate = motor.isDraw;
 
+  if (pelea.nacional) {
+    m.resolverPeleaNacional(
+        gano: motor.wonBy(yo) && !motor.isDraw, empate: motor.isDraw, metodo: motor.winMethod, asalto: motor.asaltoFinal, rival: rival);
+    return;
+  }
+  if (pelea.reality) {
+    m.resolverPeleaDelReality(
+        gano: motor.wonBy(yo) && !motor.isDraw, metodo: motor.winMethod, asalto: motor.asaltoFinal, rival: rival);
+    return;
+  }
   if (pelea.isKotsFight) {
     m.resolveKotsFight(gana, motor.winMethod);
     if (!m.isInKots) m.scheduledFight = null;
@@ -127,7 +141,7 @@ void _pelear(Manager m, ScheduledFight pelea, _Balance b) {
     }
     if (yo.rank != 0) b.fallos.add('ganó el título y su rango es ${yo.rank}');
   }
-  if (eraCampeon && !gana && !empate && yo.rank == 0) b.fallos.add('perdió y sigue de campeón');
+  if (eraCampeon && !gana && !empate && yo.rank == 0 && !pelea.superpelea) b.fallos.add('perdió y sigue de campeón');
   if (eraCampeon && empate && yo.rank != 0) b.fallos.add('un empate le quitó el cinturón');
 
   if (rangoYo <= 5 && m.ligaDelJugador?.acronym == 'UFA') {

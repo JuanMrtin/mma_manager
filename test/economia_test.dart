@@ -73,6 +73,10 @@ void _pelear(Manager m, ScheduledFight pelea) {
   final rival = pelea.opponent;
   yo.resetFightStatus();
   rival.resetFightStatus();
+  if (pelea.boxeo) {
+    m.resolverBoxeo(m.pelearBoxeo());
+    return;
+  }
   final motor = FightEngine()..maxRounds = m.asaltosDe(rival);
   while (!motor.isFinished) {
     motor.playNextMinute(
@@ -80,6 +84,16 @@ void _pelear(Manager m, ScheduledFight pelea) {
       rival, motor.decidirTactica(rival, yo, esLadoA: false),
       cornerA: m.currentCorner, referee: m.assignedReferee,
     );
+  }
+  if (pelea.nacional) {
+    m.resolverPeleaNacional(
+        gano: motor.wonBy(yo) && !motor.isDraw, empate: motor.isDraw, metodo: motor.winMethod, asalto: motor.asaltoFinal, rival: rival);
+    return;
+  }
+  if (pelea.reality) {
+    m.resolverPeleaDelReality(
+        gano: motor.wonBy(yo) && !motor.isDraw, metodo: motor.winMethod, asalto: motor.asaltoFinal, rival: rival);
+    return;
   }
   if (pelea.isKotsFight) {
     m.resolveKotsFight(motor.wonBy(yo), motor.winMethod);
@@ -251,7 +265,7 @@ void main() {
   test('una partida de antes recalcula los patrocinios que firmó con la economía vieja', () async {
     final m = _nuevaCarrera();
     m.activeSponsors.add(ActiveSponsorContract(Sponsor('Inmobiliaria TuCasa', '', 16000, 15), 24, 20, 1, 2026));
-    m.activeSponsors.add(ActiveSponsorContract(Sponsor('Rolex Prestige Athletes', '', 20000, 118), 24, 20, 1, 2026));
+    m.activeSponsors.add(ActiveSponsorContract(Sponsor('Chronos Prestige Athletes', '', 20000, 118), 24, 20, 1, 2026));
     await SaveGame.save(m);
     final p = await SharedPreferences.getInstance();
     final String clave = p.getKeys().firstWhere((k) => (p.get(k) is String) && (p.getString(k)!.contains('activeSponsors')));

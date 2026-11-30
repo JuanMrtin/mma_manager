@@ -15,6 +15,7 @@ import '../judges.dart';
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
 import 'kit.dart';
+import 'tx.dart';
 
 String _corto(String nombre) => nombre.trim().split(RegExp(r'\s+')).last;
 String _apellido(String nombre) => _corto(nombre).toUpperCase();
@@ -110,9 +111,9 @@ class _LecturaDecisionState extends State<LecturaDecision> {
             Expanded(
               child: SingleChildScrollView(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text('A LAS TARJETAS', style: AppTheme.display(size: 40, color: AppColors.gold)),
+                  Tx('A LAS TARJETAS', style: AppTheme.display(size: 40, color: AppColors.gold)),
                   const SizedBox(height: 4),
-                  Text(
+                  Tx(
                     '${widget.yo.name} contra ${widget.rival.name}, tras $asaltos asaltos. '
                     'Esto es lo que han visto los jueces.',
                     style: AppTheme.body(size: 13.5, color: AppColors.silver),
@@ -161,11 +162,11 @@ class _LecturaDecisionState extends State<LecturaDecision> {
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(_e.jueces[j].nombre.toUpperCase(),
+              Tx(_e.jueces[j].nombre.toUpperCase(),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.display(size: 17)),
-              Text(_e.jueces[j].perfil,
+              Tx(_e.jueces[j].perfil,
                   maxLines: 2,
                   style: AppTheme.body(size: 12, color: AppColors.muted)),
             ]),
@@ -175,8 +176,8 @@ class _LecturaDecisionState extends State<LecturaDecision> {
             constraints: const BoxConstraints(minWidth: 96),
             child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
               // Como lo lee el anunciador: la nota sin decir de quién es.
-              Text('${max(a, b)}-${min(a, b)}', style: AppTheme.stat(size: 32, color: color)),
-              Text(_leida ? para : ' ',
+              Tx('${max(a, b)}-${min(a, b)}', style: AppTheme.stat(size: 32, color: color)),
+              Tx(_leida ? para : ' ',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.label(size: 9.5, color: color)),
@@ -196,9 +197,9 @@ class _LecturaDecisionState extends State<LecturaDecision> {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Container(height: 1, color: AppColors.borderStrong),
       const SizedBox(height: AppSpace.md),
-      Text(_e.detalleFinal.toUpperCase(), style: AppTheme.display(size: 24, color: AppColors.chalk)),
+      Tx(_e.detalleFinal.toUpperCase(), style: AppTheme.display(size: 24, color: AppColors.chalk)),
       const SizedBox(height: 2),
-      Text(empate ? 'NADIE SE LLEVA LA PELEA' : (ganador?.name.toUpperCase() ?? ''),
+      Tx(empate ? 'NADIE SE LLEVA LA PELEA' : (ganador?.name.toUpperCase() ?? ''),
           maxLines: 2,
           style: AppTheme.display(size: 38, color: color).copyWith(height: 1.05)),
     ]);
@@ -232,7 +233,7 @@ class TarjetaOficial extends StatelessWidget {
       for (final Falta f in puntos)
         Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: Text(
+          child: Tx(
             'Asalto ${f.asalto}: un punto menos para ${_corto(f.deA ? yo.name : rival.name)} '
             'por ${f.tipo.nombre}, en las tres tarjetas.',
             style: AppTheme.body(size: 12, color: AppColors.warning),
@@ -241,7 +242,7 @@ class TarjetaOficial extends StatelessWidget {
       for (final Juez j in engine.jueces)
         Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: Text('${j.apellido}: ${j.perfil.toLowerCase()}',
+          child: Tx('${j.apellido}: ${j.perfil.toLowerCase()}',
               style: AppTheme.body(size: 11.5, color: AppColors.muted)),
         ),
       const SizedBox(height: AppSpace.md),
@@ -274,7 +275,7 @@ class TarjetaOficial extends StatelessWidget {
         Expanded(
           child: _columnasJueces(
             (j) => Column(children: [
-              Text(engine.jueces[j].apellido.toUpperCase(),
+              Tx(engine.jueces[j].apellido.toUpperCase(),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.display(size: 12.5, spacing: 0.3)),
@@ -291,7 +292,7 @@ class TarjetaOficial extends StatelessWidget {
   }
 
   Widget _esquina(String nombre, Color color) {
-    return Text(nombre.substring(0, min(3, nombre.length)),
+    return Tx(nombre.substring(0, min(3, nombre.length)),
         textAlign: TextAlign.center,
         style: AppTheme.label(size: 8.5, color: color));
   }
@@ -304,7 +305,7 @@ class TarjetaOficial extends StatelessWidget {
       child: Row(children: [
         SizedBox(
           width: _anchoAsalto,
-          child: Text('R${r + 1}',
+          child: Tx('R${r + 1}',
               textAlign: TextAlign.center, style: AppTheme.label(size: 10)),
         ),
         Expanded(
@@ -322,7 +323,7 @@ class TarjetaOficial extends StatelessWidget {
   Widget _nota(int propia, int ajena, Color color) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Text('$propia',
+      child: Tx('$propia',
           textAlign: TextAlign.center,
           style: AppTheme.stat(size: 16, color: propia > ajena ? color : AppColors.faint)),
     );
@@ -334,7 +335,7 @@ class TarjetaOficial extends StatelessWidget {
       child: Row(children: [
         SizedBox(
           width: _anchoAsalto,
-          child: Text('TOT',
+          child: Tx('TOT',
               textAlign: TextAlign.center, style: AppTheme.label(size: 10, color: AppColors.bg)),
         ),
         Expanded(
@@ -354,7 +355,7 @@ class TarjetaOficial extends StatelessWidget {
   Widget _total(int propio, int ajeno) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 7),
-      child: Text('$propio',
+      child: Tx('$propio',
           textAlign: TextAlign.center,
           style: AppTheme.stat(size: 18, color: propio >= ajeno ? AppColors.bg : AppColors.muted)),
     );
@@ -381,9 +382,9 @@ class TarjetaOficial extends StatelessWidget {
         );
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text('LA PRENSA', style: AppTheme.label(size: 10)),
+      Tx('LA PRENSA', style: AppTheme.label(size: 10)),
       const SizedBox(height: 4),
-      Text(lectura, style: AppTheme.body(size: 13.5, color: AppColors.chalk)),
+      Tx(lectura, style: AppTheme.body(size: 13.5, color: AppColors.chalk)),
       const SizedBox(height: 6),
       Row(children: [
         for (int i = 0; i < tuyos; i++) marca(AppTheme.skin.ink),
@@ -404,9 +405,9 @@ class TarjetaOficial extends StatelessWidget {
       ),
       padding: const EdgeInsets.fromLTRB(12, 9, 12, 10),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('DECISIÓN POLÉMICA', style: AppTheme.display(size: 15, color: AppColors.danger)),
+        Tx('DECISIÓN POLÉMICA', style: AppTheme.display(size: 15, color: AppColors.danger)),
         const SizedBox(height: 2),
-        Text(
+        Tx(
           robado
               ? 'Casi toda la prensa te daba ganador. Ya se habla de robo y de revancha.'
               : 'Casi toda la prensa veía ganar a ${_corto(rival.name)}. Prepárate para los abucheos.',

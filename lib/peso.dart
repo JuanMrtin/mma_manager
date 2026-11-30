@@ -322,9 +322,13 @@ class PlanDePesaje {
   final int prob;
   final int hospital;
 
-  /// Lo que cuesta en la pelea: el agua que no se recupera.
+  /// Lo que cuesta en la pelea: el agua que no se recupera. Deshidratado se
+  /// cansa antes, se encaja peor y se pega con menos fuerza (un estudio de la
+  /// Universidad del Fraser Valley con 60 peleadores midió menos fuerza en el
+  /// tren superior, peor función cognitiva y peor capacidad cardiovascular).
   final int cardio;
   final int barbilla;
+  final int potencia;
 
   /// Lo que marcaría la báscula y lo que pesaríais cada uno en la jaula.
   final double bascula;
@@ -344,6 +348,7 @@ class PlanDePesaje {
     required this.hospital,
     required this.cardio,
     required this.barbilla,
+    this.potencia = 0,
     required this.bascula,
     required this.jaula,
     required this.rivalJaula,
@@ -448,4 +453,17 @@ class Pesaje {
       texto: d['texto'] as String? ?? '',
     );
   }
+}
+
+/// Nombre de la categoría de peso para enseñar. La base guarda el inglés.
+String nombrePeso(String w) {
+  if (w.startsWith('Flyweight')) return 'Peso mosca';
+  if (w.startsWith('Bantamweight')) return 'Peso gallo';
+  if (w.startsWith('Featherweight')) return 'Peso pluma';
+  if (w.startsWith('Lightweight')) return 'Peso ligero';
+  if (w.startsWith('Welterweight')) return 'Peso wélter';
+  if (w.startsWith('Middleweight')) return 'Peso medio';
+  if (w.startsWith('Light Heavyweight')) return 'Peso semipesado';
+  if (w.startsWith('Heavyweight')) return 'Peso pesado';
+  return w;
 }

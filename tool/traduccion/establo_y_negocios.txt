@@ -1,0 +1,644 @@
+
+ES: Lo que espera una decisión y cómo va tu promotora.
+EN: What needs a decision and how your promotion is doing.
+PT: O que espera uma decisão e como vai sua promotora.
+
+ES: Monta el cartel, elige recinto y ciudad, y celebra la noche.
+EN: Build the card, pick venue and city, and put on the night.
+PT: Monte o card, escolha local e cidade, e realize a noite.
+
+ES: Plantilla
+EN: Roster
+PT: Elenco
+
+ES: Tus peleadores con contrato y a quién fichar.
+EN: Your signed fighters and who to sign.
+PT: Seus lutadores contratados e quem contratar.
+
+ES: Empresa
+EN: Company
+PT: Empresa
+
+ES: Las cuentas, tu equipo, el personal y tu sitio entre las promotoras.
+EN: The books, your team, the staff and your place among promotions.
+PT: As contas, sua equipe, o pessoal e seu lugar entre as promotoras.
+
+ES: Las ofertas para tus clientes y cómo va la agencia.
+EN: Offers for your clients and how the agency is doing.
+PT: As ofertas para seus clientes e como vai a agência.
+
+ES: Clientes
+EN: Clients
+PT: Clientes
+
+ES: A quién representas y qué puedes hacer por cada uno.
+EN: Who you represent and what you can do for each one.
+PT: Quem você representa e o que pode fazer por cada um.
+
+ES: Las promesas ojeadas y a quién podrías representar.
+EN: Scouted prospects and who you could represent.
+PT: As promessas observadas e quem você poderia representar.
+
+ES: Tu comisión, tu personal y las cuentas de la agencia.
+EN: Your commission, your staff and the agency books.
+PT: Sua comissão, seu pessoal e as contas da agência.
+
+ES: Fuera de la jaula
+EN: Outside the cage
+PT: Fora do octógono
+
+ES: Sin cartel para el próximo evento
+EN: No card for the next event
+PT: Sem card para o próximo evento
+
+ES: Próximo evento: {0} {1}
+EN: Next event: {0} {1}
+PT: Próximo evento: {0} {1}
+
+ES: Móntalo en Eventos: tu matchmaker puede proponerlo.
+EN: Build it in Events: your matchmaker can suggest one.
+PT: Monte em Eventos: seu matchmaker pode propor.
+
+ES: Recinto, ciudad y promoción, en Eventos.
+EN: Venue, city and promotion, in Events.
+PT: Local, cidade e divulgação, em Eventos.
+
+ES: Con menos comisión firman más; con más, ganas más por cada uno.
+EN: A lower commission signs more fighters; a higher one earns more from each.
+PT: Com menos comissão assinam mais; com mais, você ganha mais com cada um.
+
+ES: Aún no representas a nadie
+EN: You don't represent anyone yet
+PT: Você ainda não representa ninguém
+
+ES: Busca pelea a tus clientes
+EN: Find fights for your clients
+PT: Busque lutas para seus clientes
+
+ES: En Fichajes tienes a quién representar.
+EN: Signings shows who you could represent.
+PT: Em Contratações você tem quem representar.
+
+ES: En Clientes, cada uno tiene sus acciones.
+EN: In Clients, each one has their own actions.
+PT: Em Clientes, cada um tem suas ações.
+
+ES: {0}, del establo de {1}, pelea por el cinturón de {2} contra {3}.
+EN: {0}, from the {1} stable, fights for the {2} belt against {3}.
+PT: {0}, do time de {1}, luta pelo cinturão do {2} contra {3}.
+
+ES: {0}, del establo de {1}, ya tiene pelea en {2}: {3}.
+EN: {0}, from the {1} stable, has a fight booked in {2}: {3}.
+PT: {0}, do time de {1}, já tem luta no {2}: {3}.
+
+ES: Coach, ¡me dan el cinturón! {0}, en {1}. Empezamos el campamento cuando digas.
+EN: Coach, they're giving me the title shot! {0}, in {1}. We start camp whenever you say.
+PT: Coach, me deram a disputa do cinturão! {0}, no {1}. Começamos o camp quando você disser.
+
+ES: Coach, ya tengo fecha: {0}, en {1}. ¿Lo vemos esta semana?
+EN: Coach, I have a date: {0}, in {1}. Shall we look at it this week?
+PT: Coach, já tenho data: {0}, no {1}. Vemos isso esta semana?
+
+ES: {0} se queda sin pelea: {1} se cae del cartel.
+EN: {0} loses the fight: {1} pulls out of the card.
+PT: {0} fica sem luta: {1} sai do card.
+
+ES: Bolsas del establo
+EN: Stable purses
+PT: Bolsas do time
+
+ES: Contigo en la esquina
+EN: With you in the corner
+PT: Com você no corner
+
+ES: Con tu ayudante en la esquina
+EN: With your assistant in the corner
+PT: Com seu assistente no corner
+
+ES: {0}, {1} gana a {2} ({3}) y es campeón de {4}.
+EN: {0}, {1} beats {2} ({3}) and is the {4} champion.
+PT: {0}, {1} vence {2} ({3}) e é campeão do {4}.
+
+ES: {0}, {1} gana a {2} ({3}).
+EN: {0}, {1} beats {2} ({3}).
+PT: {0}, {1} vence {2} ({3}).
+
+ES: {0}, {1} pierde con {2} ({3}).
+EN: {0}, {1} loses to {2} ({3}).
+PT: {0}, {1} perde para {2} ({3}).
+
+ES: {0} Tu parte de la bolsa: ${1}.
+EN: {0} Your share of the purse: ${1}.
+PT: {0} Sua parte da bolsa: ${1}.
+
+ES: Establo
+EN: Stable
+PT: Time
+
+ES: Fichar para el establo · {0}/{1}
+EN: Sign for the stable · {0}/{1}
+PT: Contratar para o time · {0}/{1}
+
+ES: El establo está lleno. Sube de nivel o deja ir a alguien para fichar.
+EN: The stable is full. Level up or let someone go to sign more.
+PT: O time está cheio. Suba de nível ou libere alguém para contratar.
+
+ES: Tus peleadores
+EN: Your fighters
+PT: Seus lutadores
+
+ES: {0} de {1} plazas del establo ocupadas, además de tu pupilo principal. Cada nivel de entrenador abre sitio. Cobras el {2}% de las bolsas de los tuyos.
+EN: {0} of {1} stable spots filled, besides your main fighter. Each coach level opens room. You take {2}% of your fighters' purses.
+PT: {0} de {1} vagas do time ocupadas, além do seu pupilo principal. Cada nível de treinador abre espaço. Você fica com {2}% das bolsas dos seus.
+
+ES: {0} · nivel {1} · {2}
+EN: {0} · level {1} · {2}
+PT: {0} · nível {1} · {2}
+
+ES: Dirigidas
+EN: Cornered
+PT: Dirigidas
+
+ES: Campeones
+EN: Champions
+PT: Campeões
+
+ES: Te faltan {0} de experiencia para el nivel {1}.
+EN: You need {0} more experience for level {1}.
+PT: Faltam {0} de experiência para o nível {1}.
+
+ES: método por aprender
+EN: method to learn
+PT: método para aprender
+
+ES: métodos por aprender
+EN: methods to learn
+PT: métodos para aprender
+
+ES: hoy
+EN: today
+PT: hoje
+
+ES: días
+EN: days
+PT: dias
+
+ES: Oferta
+EN: Offer
+PT: Oferta
+
+ES: Sin contrato: esperando ofertas de las promotoras
+EN: No contract: waiting for offers from promotions
+PT: Sem contrato: esperando ofertas das promotoras
+
+ES: Esperando rival de su promotora
+EN: Waiting for an opponent from the promotion
+PT: Esperando adversário da promotora
+
+ES: Descansa de su última pelea
+EN: Resting after the last fight
+PT: Descansando da última luta
+
+ES: Su promotora le busca rival
+EN: The promotion is finding an opponent
+PT: A promotora busca um adversário
+
+ES: PUPILO PRINCIPAL
+EN: MAIN FIGHTER
+PT: PUPILO PRINCIPAL
+
+ES: Sin promotora
+EN: No promotion
+PT: Sem promotora
+
+ES: TU PUPILO PRINCIPAL
+EN: YOUR MAIN FIGHTER
+PT: SEU PUPILO PRINCIPAL
+
+ES: Carácter
+EN: Character
+PT: Caráter
+
+ES: Pelea por el título
+EN: Title fight
+PT: Luta pelo cinturão
+
+ES: tu parte
+EN: your share
+PT: sua parte
+
+ES: ATRIBUTOS
+EN: ATTRIBUTES
+PT: ATRIBUTOS
+
+ES: ÚLTIMAS PELEAS
+EN: LAST FIGHTS
+PT: ÚLTIMAS LUTAS
+
+ES: Dejar ir del establo
+EN: Release from the stable
+PT: Liberar do time
+
+ES: {0} entrena. Su promotora aún no le ha ofrecido pelea.
+EN: {0} is training. The promotion has not offered a fight yet.
+PT: {0} está treinando. A promotora ainda não ofereceu luta.
+
+ES: {0} no tiene contrato. Avanza días para que le lleguen ofertas de las ligas.
+EN: {0} has no contract. Advance days for league offers to arrive.
+PT: {0} não tem contrato. Avance dias para que cheguem ofertas das ligas.
+
+ES: Hoy, por el título
+EN: Today, for the title
+PT: Hoje, pelo cinturão
+
+ES: Hoy pelea tu establo
+EN: Your stable fights today
+PT: Seu time luta hoje
+
+ES: a cinco asaltos
+EN: five rounds
+PT: cinco rounds
+
+ES: a tres asaltos
+EN: three rounds
+PT: três rounds
+
+ES: En su esquina das tú las órdenes y los consejos entre asaltos. Si mandas a tu ayudante, se pelea sola.
+EN: In the corner you give the orders and the advice between rounds. If you send your assistant, the fight plays out on its own.
+PT: No corner você dá as ordens e os conselhos entre rounds. Se mandar seu assistente, a luta acontece sozinha.
+
+ES: Tu pupilo principal pelea hoy: a esta esquina va tu ayudante.
+EN: Your main fighter fights today: your assistant takes this corner.
+PT: Seu pupilo principal luta hoje: seu assistente vai a este corner.
+
+ES: Ir a su esquina
+EN: Go to the corner
+PT: Ir ao corner
+
+ES: Que vaya tu ayudante
+EN: Send your assistant
+PT: Mandar seu assistente
+
+ES: Esquina de
+EN: Corner of
+PT: Corner de
+
+ES: Agenda del establo
+EN: Stable schedule
+PT: Agenda do time
+
+ES: peleadores
+EN: fighters
+PT: lutadores
+
+ES: Solo entrenas a tu pupilo principal. En la pestaña del establo puedes fichar promesas.
+EN: You only train your main fighter. In the stable tab you can sign prospects.
+PT: Você só treina seu pupilo principal. Na aba do time pode contratar promessas.
+
+ES: Nadie más del establo tiene fecha. Sus promotoras les buscan rival.
+EN: Nobody else in the stable has a date. Their promotions are finding opponents.
+PT: Ninguém mais do time tem data. As promotoras buscam adversários.
+
+ES: Ver el establo
+EN: See the stable
+PT: Ver o time
+
+ES: peleador
+EN: fighter
+PT: lutador
+
+ES: Todos tus negocios y pasar el mes
+EN: All your businesses and passing the month
+PT: Todos os seus negócios e passar o mês
+
+ES: {0} · credibilidad {1}
+EN: {0} · credibility {1}
+PT: {0} · credibilidade {1}
+
+ES: {0} · caja {1}
+EN: {0} · cash {1}
+PT: {0} · caixa {1}
+
+ES: {0} representados
+EN: {0} clients
+PT: {0} representados
+
+ES: Cambiar de rol
+EN: Switch role
+PT: Trocar de papel
+
+ES: TUS OFICIOS
+EN: YOUR JOBS
+PT: SEUS OFÍCIOS
+
+ES: Elige dónde quieres estar. Lo demás sigue su curso.
+EN: Choose where you want to be. Everything else carries on.
+PT: Escolha onde quer estar. O resto segue seu curso.
+
+ES: {0} · aquí
+EN: {0} · here
+PT: {0} · aqui
+
+ES: Elige en el Gimnasio qué entrena {0}
+EN: Choose in the Gym what {0} trains
+PT: Escolha na Academia o que {0} treina
+
+ES: Día de pelea
+EN: Fight day
+PT: Dia de luta
+
+ES: pelea hoy
+EN: fights today
+PT: luta hoje
+
+ES: pelea en
+EN: fights in
+PT: luta em
+
+ES: Esta semana
+EN: This week
+PT: Esta semana
+
+ES: Todo en orden: nada que no pueda esperar.
+EN: All in order: nothing that cannot wait.
+PT: Tudo em ordem: nada que não possa esperar.
+
+ES: Necesita atención
+EN: Needs attention
+PT: Precisa de atenção
+
+ES: Defensa
+EN: Defense
+PT: Defesa
+
+ES: Descanso
+EN: Rest
+PT: Descanso
+
+ES: Sobrecargado
+EN: Overloaded
+PT: Sobrecarregado
+
+ES: Cansado
+EN: Tired
+PT: Cansado
+
+ES: En forma
+EN: In shape
+PT: Em forma
+
+ES: Motivado
+EN: Motivated
+PT: Motivado
+
+ES: Contento
+EN: Happy
+PT: Contente
+
+ES: Dudoso
+EN: Doubtful
+PT: Em dúvida
+
+ES: Quiere irse
+EN: Wants to leave
+PT: Quer sair
+
+ES: {0} recibe el alta y vuelve a entrenar.
+EN: {0} is cleared and back in training.
+PT: {0} recebe alta e volta a treinar.
+
+ES: {0} se lesiona entrenando: {1} días de baja. Iba sobrecargado.
+EN: {0} gets hurt in training: out for {1} days. The workload was too much.
+PT: {0} se lesiona treinando: {1} dias fora. Estava sobrecarregado.
+
+ES: {0} se lesiona en el gimnasio de {1}: {2} días de baja.
+EN: {0} gets hurt in {1}'s gym: out for {2} days.
+PT: {0} se lesiona na academia de {1}: {2} dias fora.
+
+ES: {0} se cae del cartel contra {1}.
+EN: {0} drops off the card against {1}.
+PT: {0} sai do card contra {1}.
+
+ES: {0} se cae de su pelea contra {1} por una lesión en el gimnasio.
+EN: {0} pulls out of the fight against {1} with a gym injury.
+PT: {0} sai da luta contra {1} por uma lesão na academia.
+
+ES: {0} mejora: +1 de {1}.
+EN: {0} improves: +1 {1}.
+PT: {0} melhora: +1 de {1}.
+
+ES: lectura de pelea
+EN: fight reading
+PT: leitura de luta
+
+ES: Coach, me voy a otro gimnasio. No es nada personal: necesito otra cosa.
+EN: Coach, I'm moving to another gym. It's nothing personal: I need something different.
+PT: Coach, vou para outra academia. Não é nada pessoal: preciso de outra coisa.
+
+ES: {0} se va del establo: estaba hundido.
+EN: {0} leaves the stable: morale had hit rock bottom.
+PT: {0} deixa o time: estava no fundo do poço.
+
+ES: La caja está en rojo (${0}): si cierras un mes con más de $20K en rojo, quiebras.
+EN: Cash is in the red (${0}): close a month more than $20K in the red and you go bankrupt.
+PT: O caixa está no vermelho (${0}): se fechar um mês com mais de $20K no vermelho, você quebra.
+
+ES: Queda poca caja (${0}). Mira bien lo que cuesta el próximo evento.
+EN: Cash is running low (${0}). Check what the next event costs.
+PT: Resta pouco caixa (${0}). Veja bem quanto custa o próximo evento.
+
+ES: {0}: {1}. Renueva o se irán.
+EN: {0}: {1}. Renew or they will leave.
+PT: {0}: {1}. Renove ou eles vão embora.
+
+ES: Un contrato acaba
+EN: A contract ends
+PT: Um contrato acaba
+
+ES: {0} contratos acaban
+EN: {0} contracts end
+PT: {0} contratos acabam
+
+ES: La tele pide {0} eventos al año y llevas {1}: no te da tiempo, la cadena puede romper.
+EN: TV wants {0} events a year and you have {1}: there is no time left, the network may walk away.
+PT: A TV pede {0} eventos por ano e você tem {1}: não dá tempo, o canal pode romper.
+
+ES: La tele pide {0} eventos al año y llevas {1}: ve montando el siguiente.
+EN: TV wants {0} events a year and you have {1}: start setting up the next one.
+PT: A TV pede {0} eventos por ano e você tem {1}: vá montando o próximo.
+
+ES: {0} sin pelear: ponlos en el próximo cartel.
+EN: {0} without fights: put them on the next card.
+PT: {0} sem lutar: coloque-os no próximo card.
+
+ES: {0} se enfría
+EN: {0} is cooling off
+PT: {0} está esfriando
+
+ES: {0} peleadores se enfrían
+EN: {0} fighters are cooling off
+PT: {0} lutadores estão esfriando
+
+ES: {0}: no pueden ir al cartel.
+EN: {0}: they cannot be on the card.
+PT: {0}: não podem ir ao card.
+
+ES: Un peleador tuyo está lesionado
+EN: One of your fighters is injured
+PT: Um lutador seu está lesionado
+
+ES: {0} peleadores tuyos están lesionados
+EN: {0} of your fighters are injured
+PT: {0} lutadores seus estão lesionados
+
+ES: No hay cartel para el próximo evento: móntalo en Eventos.
+EN: No card for the next event: build it in Events.
+PT: Não há card para o próximo evento: monte em Eventos.
+
+ES: Aún no representas a nadie: en Fichajes tienes a quién.
+EN: You don't represent anyone yet: check Signings.
+PT: Você ainda não representa ninguém: veja em Contratações.
+
+ES: {0} {1}: si no haces nada, otra agencia se los lleva.
+EN: {0} {1}: if you do nothing, another agency will take them.
+PT: {0} {1}: se não fizer nada, outra agência leva.
+
+ES: está descontento
+EN: is unhappy
+PT: está descontente
+
+ES: están descontentos
+EN: are unhappy
+PT: estão descontentes
+
+ES: {0} cuatro meses o más sin pelear: búscales pelea en Clientes.
+EN: {0} four months or more without a fight: find them fights in Clients.
+PT: {0} quatro meses ou mais sem lutar: busque lutas em Clientes.
+
+ES: {0} lleva
+EN: {0} has gone
+PT: {0} está há
+
+ES: {0} clientes llevan
+EN: {0} clients have gone
+PT: {0} clientes estão há
+
+ES: El contrato de {0} acaba pronto: si están contentos, renuevan solos.
+EN: The contract of {0} ends soon: if they are happy, they renew on their own.
+PT: O contrato de {0} acaba logo: se estiverem contentes, renovam sozinhos.
+
+ES: {0} · nivel {1}{2}
+EN: {0} · level {1}{2}
+PT: {0} · nível {1}{2}
+
+ES: Días a pelea
+EN: Days to fight
+PT: Dias para luta
+
+ES: Toca lo que trabaja cada uno. Avanzar días mueve a todo el gimnasio; descansar quita fatiga, y sobrecargado se lesiona.
+EN: Tap what each one works on. Advancing days moves the whole gym; rest removes fatigue, and an overloaded fighter gets hurt.
+PT: Toque no que cada um treina. Avançar dias move toda a academia; descansar tira fadiga, e sobrecarregado se lesiona.
+
+ES: De baja
+EN: Out
+PT: Fora
+
+ES: confianza
+EN: trust
+PT: confiança
+
+ES: PRINCIPAL
+EN: MAIN
+PT: PRINCIPAL
+
+ES: DESCANSO
+EN: REST
+PT: DESCANSO
+
+ES: Parte del gimnasio
+EN: Gym report
+PT: Relatório da academia
+
+ES: se va
+EN: leaves
+PT: sai
+
+ES: se cae
+EN: drops out
+PT: cai
+
+ES: En el gimnasio
+EN: In the gym
+PT: Na academia
+
+ES: trabaja
+EN: works on
+PT: treina
+
+ES: Semana de descanso
+EN: Rest week
+PT: Semana de descanso
+
+ES: {0} descansa esta semana: la fatiga baja. El resto del gimnasio sigue con lo suyo.
+EN: {0} rests this week: fatigue goes down. The rest of the gym carries on.
+PT: {0} descansa esta semana: a fadiga baixa. O resto da academia segue com o seu.
+
+ES: Sesión de {0}
+EN: {0}'s session
+PT: Sessão de {0}
+
+ES: {0} sube su {1}.
+EN: {0} improves their {1}.
+PT: {0} melhora seu {1}.
+
+ES: juego de sumisión
+EN: submission game
+PT: jogo de finalização
+
+ES: Detalle
+EN: Detail
+PT: Detalhe
+
+ES: Elige qué trabaja
+EN: Choose what to work on
+PT: Escolha o que treina
+
+ES: automático
+EN: automatic
+PT: automático
+
+ES: QUÉ ENTRENA
+EN: TRAINING PLAN
+PT: O QUE TREINA
+
+ES: Elige una o dos técnicas. Las demás de esa disciplina suben a la mitad de ritmo. Lo más bajo sube antes.
+EN: Pick one or two techniques. The rest of that discipline improves at half pace. The lowest improves fastest.
+PT: Escolha uma ou duas técnicas. As outras dessa disciplina sobem na metade do ritmo. O mais baixo sobe antes.
+
+ES: Automático
+EN: Automatic
+PT: Automático
+
+ES: Listo
+EN: Done
+PT: Pronto
+
+ES: Campamento de {0}
+EN: {0}'s camp
+PT: Camp de {0}
+
+ES: {0} está de baja {1} días: descansa mientras el resto entrena.
+EN: {0} is out for {1} days: resting while the rest train.
+PT: {0} está fora {1} dias: descansa enquanto o resto treina.
+
+ES: Pelea en {0} días. Lo que trabaja, en «Esta semana».
+EN: Fight in {0} days. What to work on, in «This week».
+PT: Luta em {0} dias. O que treina, em «Esta semana».
+
+ES: El gimnasio
+EN: The gym
+PT: A academia
+
+ES: Avanzar mueve a todos a la vez: cada uno trabaja lo que tiene puesto en «Esta semana».
+EN: Advancing moves everyone at once: each one works on what is set in «This week».
+PT: Avançar move todos ao mesmo tempo: cada um treina o que está em «Esta semana».

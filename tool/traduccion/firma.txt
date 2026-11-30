@@ -1,0 +1,212 @@
+
+ES: Cruzado de derecha
+EN: Right cross
+PT: Direto de direita
+
+ES: el cruzado de derecha
+EN: the right cross
+PT: o direto de direita
+
+ES: Gancho de izquierda
+EN: Left hook
+PT: Gancho de esquerda
+
+ES: el gancho de izquierda
+EN: the left hook
+PT: o gancho de esquerda
+
+ES: Uppercut
+EN: Uppercut
+PT: Uppercut
+
+ES: el uppercut
+EN: the uppercut
+PT: o uppercut
+
+ES: Patada a la cabeza
+EN: Head kick
+PT: Chute na cabeça
+
+ES: la patada a la cabeza
+EN: the head kick
+PT: o chute na cabeça
+
+ES: Rodillazo
+EN: Knee
+PT: Joelhada
+
+ES: el rodillazo
+EN: the knee
+PT: a joelhada
+
+ES: Codo
+EN: Elbow
+PT: Cotovelada
+
+ES: el codo
+EN: the elbow
+PT: a cotovelada
+
+ES: Golpe al hígado
+EN: Liver shot
+PT: Golpe no fígado
+
+ES: el golpe al hígado
+EN: the liver shot
+PT: o golpe no fígado
+
+ES: Patada baja
+EN: Leg kick
+PT: Chute baixo
+
+ES: la patada baja
+EN: the leg kick
+PT: o chute baixo
+
+ES: Ground and pound
+EN: Ground and pound
+PT: Ground and pound
+
+ES: el ground and pound
+EN: the ground and pound
+PT: o ground and pound
+
+ES: Mataleón
+EN: Rear-naked choke
+PT: Mata-leão
+
+ES: el mataleón
+EN: the rear-naked choke
+PT: o mata-leão
+
+ES: Triángulo de brazo
+EN: Arm triangle
+PT: Triângulo de braço
+
+ES: el triángulo de brazo
+EN: the arm triangle
+PT: o triângulo de braço
+
+ES: Llave de brazo
+EN: Armbar
+PT: Chave de braço
+
+ES: la llave de brazo
+EN: the armbar
+PT: a chave de braço
+
+ES: Guillotina
+EN: Guillotine
+PT: Guilhotina
+
+ES: la guillotina
+EN: the guillotine
+PT: a guilhotina
+
+ES: Kimura
+EN: Kimura
+PT: Kimura
+
+ES: la kimura
+EN: the kimura
+PT: a kimura
+
+ES: Golpe de firma: {0}
+EN: Signature weapon: {0}
+PT: Golpe de assinatura: {0}
+
+ES: Sin golpe de firma todavía
+EN: No signature weapon yet
+PT: Ainda sem golpe de assinatura
+
+ES: Lleva {0} {1} con él. Sale más a menudo y rinde algo más, pero los rivales lo traen estudiado.
+EN: {0} finish{1?es:} with it. It comes out more often and does a bit more, but opponents arrive having studied it.
+PT: {0} {1} com ele. Sai mais vezes e rende um pouco mais, mas os rivais chegam com ele estudado.
+
+ES: final
+EN: finish
+PT: finalização
+
+ES: finales
+EN: finishes
+PT: finalizações
+
+ES: {0} {1} con {2}. {3} y la prensa le pondrá nombre.
+EN: {0} {1} with {2}. {3} and the press will give it a name.
+PT: {0} {1} com {2}. {3} e a imprensa vai dar um nome a ele.
+
+ES: pelea acabada
+EN: fight finished
+PT: luta encerrada
+
+ES: peleas acabadas
+EN: fights finished
+PT: lutas encerradas
+
+ES: Una más
+EN: One more
+PT: Mais uma
+
+ES: {0} más
+EN: {0} more
+PT: Mais {0}
+
+ES: Tu firma de cuando peleabas, {0}, la aprende antes: dos finales con ella bastan.
+EN: Your signature from your fighting days, {0}, he learns faster: two finishes with it are enough.
+PT: Sua assinatura dos tempos de lutador, {0}, ele aprende mais rápido: duas finalizações com ela bastam.
+
+ES: {0} lo vuelve a hacer: {1}.
+EN: {0} does it again: {1}.
+PT: {0} faz de novo: {1}.
+
+ES: {0} ya tiene golpe de firma: {1}. Tercera pelea que acaba así.
+EN: {0} now has a signature weapon: {1}. The third fight he has finished this way.
+PT: {0} já tem golpe de assinatura: {1}. Terceira luta que termina assim.
+
+ES: La prensa ya le pone nombre.
+EN: The press is already giving it a name.
+PT: A imprensa já dá um nome a ele.
+
+ES: Coach, ya me conocen por {0}. Eso lo hemos trabajado juntos.
+EN: Coach, they already know me for {0}. We worked on that together.
+PT: Coach, já me conhecem por {0}. Isso a gente trabalhou junto.
+
+ES: Lo de {0} ya tiene nombre en la prensa. No lo pierdas, pero que no sea lo único: ahora te lo van a estudiar.
+EN: That thing with {0} has a name in the press now. Don't lose it, but don't make it the only thing: now they'll study it.
+PT: Aquilo de {0} já tem nome na imprensa. Não perca, mas que não seja a única coisa: agora vão estudar você.
+
+ES: Golpe de firma: {0}. Acaba más peleas y rinde algo más, pero los rivales ya lo llevan en el informe.
+EN: Signature weapon: {0}. It finishes more fights and does a bit more, but opponents already have it in their report.
+PT: Golpe de assinatura: {0}. Termina mais lutas e rende um pouco mais, mas os rivais já o têm no relatório.
+
+ES: Su arma: {0}. Es con lo que acaba las peleas.
+EN: His weapon: {0}. That's what he finishes fights with.
+PT: A arma dele: {0}. É com isso que ele termina as lutas.
+
+ES: HÍGADO
+EN: =
+PT: =
+
+ES: HIGADO
+EN: =
+PT: =
+
+ES: PATADA
+EN: =
+PT: =
+
+ES: RODILL
+EN: =
+PT: =
+
+ES: UPPERCUT
+EN: =
+PT: =
+
+ES: GANCHO
+EN: =
+PT: =
+
+ES: triángulo
+EN: triangle
+PT: triângulo

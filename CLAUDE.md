@@ -1,4 +1,4 @@
-# DOCUMENTO DE TRASPASO — MMA Manager (Flutter/Dart)
+# DOCUMENTO DE TRASPASO — BeStar MMA, antes MMA Manager (Flutter/Dart)
 *Actualizado: noviembre de 2026*
 
 ---
@@ -26,16 +26,54 @@ sistema de fin de carrera, economía, progresión— está en `DATABASE_AUDIT.md
 | `lib/judges.dart` | Jueces con criterio propio, puntuación por Reglas Unificadas, faltas y `Veredicto` |
 | `lib/premios.dart`, `lib/rueda_prensa.dart` | Gala anual, reinados y rueda de prensa: datos sin UI |
 | `lib/home/*.dart` | `part`s de `home_screen`, cada uno una extensión de `_HomeScreenState`: `marco` (barras), `tab_inicio`, `tab_peleador`, `tab_gym`, `tab_ranking`, `tarjetas` (ofertas y decisiones), `movil` (apps del móvil), `resultado` |
-| `lib/phone/phone_hub_screen.dart` | El móvil: `PhoneApp`, `PhoneHubScreen`, `phoneRoute` |
+| `lib/phone/phone_hub_screen.dart` | El móvil: `PhoneApp`, `PhoneHubScreen`, `phoneRoute`, barra de navegación (Atrás, Inicio, Guardar) |
+| `lib/mensajes.dart`, `lib/phone/app_mensajes.dart`, `lib/variador.dart` | Los mensajes (quién escribe, cuándo, qué puedes contestar y su efecto, `Manager.responderMensaje`) y la app con aspecto de mensajería. El `Variador` no repite frases de un banco |
+| `tool/bancos/`, `lib/mensajes_banco.dart`, `lib/prensa_banco.dart` | Los bancos de frases de mensajes y prensa en tres idiomas. **Texto nuevo de mensajes o noticias: en `tool/bancos/*.py`, luego `python tool/bancos/generar.py` y `python tool/traduccion/generar.py`.** Los `_banco.dart` son generados |
+| `lib/phone/app_prensa.dart`, `lib/phone/estilo_apps.dart` | La app Prensa como app de noticias, y los colores de las apps que imitan a otras (mensajería, noticias, redes) |
+| `lib/pelea_rapida.dart` | Las peleas del mundo que no pasan por el motor: quién gana (nivel, estilo, cardio, edad, racha, mandíbula, óxido), cómo y en qué asalto. Todas las peleas de NPC rápidas pasan por aquí |
+| `lib/noche.dart`, `lib/noche_screen.dart` | El evento de tu promotora con fecha y la noche pelea a pelea (programar, avanzar días, esquina de los tuyos, cuentas). En `Manager`, sección "LA NOCHE DEL EVENTO"; el tiempo de los negocios y el del gimnasio es el mismo (`avanzarDosDias`) |
+| `lib/phone/apps_utiles.dart` | Piezas de las apps que imitan a las de verdad: tarjeta y movimientos del banco, calendario de la agenda, anillo e insignias de logros |
+| `lib/apuestas.dart`, `lib/phone/app_apuestas.dart` | **Oculta** (`apuestasActivas = false`). La casa de apuestas (OctoBet, inventada): veladas de las grandes con peleas de verdad del mundo, mercados, boletos, cobro y la investigación si apuestas en tu propia pelea (sección APUESTAS de `Manager`). Textos en `tool/bancos/apuestas.py` |
+| `lib/phone/apps_de_oficio.dart`, `lib/imagen.dart` | Las apps de cada oficio: Imagen (peleador), Vídeo y Tu negocio (entrenador), Contactos (agente), Despacho (promotor), Diario, Cuentas y el acceso a otro oficio. Las usan el móvil del gimnasio (`_appsDeOficio` en `home/movil.dart`) y el de los negocios (`despues_screen.dart`). `imagen.dart`: canción de entrada y lo demás de la imagen del peleador |
+| `lib/medios.dart`, `lib/prensa.dart`, `lib/widgets/prensa_ui.dart` | Medios y cuentas inventados de las redes; noticias al estilo de BeStar (crónica, previa, fichaje, breve) y su portada y página |
 | `lib/theme/` | `app_theme.dart` (tokens, `OctagonBorder`, `AppTheme`), `promo_skin.dart` (colores por promotora), `app_transitions.dart` |
-| `lib/widgets/kit.dart` | Componentes: `OctaCard`, `PanelCard`, `CtaButton`, `GhostButton`, `FilaLinea`, `TagChip`, `StatLine`, `DuelRow`, `FightPoster`, `TaleOfTheTape`, `fmtDinero`, `nombrePeso` |
+| `lib/widgets/kit.dart` | Componentes: `OctaCard`, `PanelCard`, `CtaButton`, `GhostButton`, `FilaLinea`, `TagChip`, `StatLine`, `DuelRow`, `FightPoster`, `TaleOfTheTape`, `SeccionPlegable` (capítulos plegables con resumen), `fmtDinero`, `nombrePeso` |
 | `lib/widgets/` | `anim.dart` (`Pressable`, `EntranceFade`), `glow_bar.dart`, `confetti_overlay.dart`, `sfx_hooks.dart`, `mma_fighter_card.dart` (`MmaColors` y el radar) |
 | `lib/manager.dart` | Lógica de juego central |
+| `lib/negociacion.dart`, `lib/mesa_negociacion.dart` | La mesa de negociación de contratos: términos, palanca, rondas y agente (sin UI), y su pantalla |
+| `lib/comision.dart`, `lib/sede.dart`, `lib/mente.dart`, `lib/equipo.dart` | Realismo, sin UI: suspensiones médicas y antidopaje; ciudad de cada pelea, viaje y público; dudas tras un KO y confianza; compañeros de gimnasio. Se enganchan en `Manager` (secciones con el mismo nombre) |
+| `lib/lesion_pelea.dart`, `lib/estadisticas.dart`, `lib/grand_prix.dart`, `lib/reality.dart`, `lib/boxeo.dart`, `lib/nacionalidad.dart` | Segunda tanda de realismo, sin UI: lesiones en la jaula, estadísticas oficiales, el torneo de la PFC y Rizen, el reality de la UFA, el cruce al boxeo y la nacionalidad. También en `Manager`: elegir rival, superpeleas, volver de la retirada y el cara a cara |
+| `lib/reglas.dart`, `lib/plan_de_pelea.dart`, `lib/cuotas.dart`, `lib/libra_por_libra.dart`, `lib/entrenador.dart`, `lib/nacional.dart`, `lib/elegir_pupilo_screen.dart` | Tercera tanda: reglas de cada promotora, plan de pelea del campamento, cuotas, libra por libra, carrera de entrenador (con su pantalla) y campeonato nacional. La carrera de entrenador es uno de los cuatro modos de la creación de carrera en `main.dart`, sin desbloquear (peleador, entrenador, promotor y mánager). En `Manager` también: puja entre promotoras, cirugía y escándalos |
+| `lib/esquina.dart`, `lib/objetivos.dart`, `lib/deberes.dart` | Para los dos modos: el minuto de descanso entre asaltos (lo aplica la pantalla de la pelea), los objetivos de cada temporada y los deberes que deja cada pelea. En `Manager`, sección "Objetivos de la temporada" |
+| `lib/llegada.dart`, `lib/records.dart`, `lib/mentores.dart` | También para los dos modos: cómo llegas a la pelea según la fatiga, el libro de récords de cada promotora, las leyendas de visita y apadrinar a una promesa (que luego puede ser tu primer pupilo) |
+| `lib/informe.dart`, `lib/actuacion.dart`, `lib/widgets/informe_rival.dart` | El informe del rival (cómo gana y pierde, forma, choque de estilos) y la nota de cada actuación con el tirón con el público y la taquilla |
+| `lib/merito.dart` | El cartel con el que llegas a una promotora: cinturones, récord, nivel y techo dan crédito en la escalera de rivales sin ranking (`Manager.creditoDeLlegada`) |
+| `lib/establo.dart`, `lib/home/tab_establo.dart`, `lib/widgets/selector_de_rol.dart` | El modo entrenador desde tu lado: el calendario del establo (peleas con fecha, esquina tuya o de tu ayudante, tu 10%), la pestaña ESTABLO y el selector de rol de la barra superior (gimnasio, resumen, mesa, promotora, agencia) |
+| `lib/entrenador_pro.dart` | El oficio de entrenador a fondo: cuerpo técnico, normas, química del vestuario, sparring de equipo, plan por rival, peso, campamento y sparring del establo, BJJ, cancelar y retirada. El agente (cláusulas, relaciones, plan de carrera, crisis...) va en `lib/agencia_pro.dart`; el promotor (semana de pelea, entradas, antidopaje, interinos, plataforma...), en `lib/promotora_pro.dart` |
+| `lib/techo.dart` | El techo de los demás se estima: un rango que se estrecha al ojearles, tenerles en el establo o entrenarles. Nunca enseñar `potentialCap` de otro peleador sin pasar por `Manager.techoDe` |
+| `lib/mensajes.dart`, `lib/hitos.dart`, `lib/cartelera.dart` | Inmersión: los mensajes del móvil (app Mensajes), tu historia (línea del tiempo en la ficha) y la cartelera (nombre de la noche y sitio en el cartel) |
+| `lib/vida.dart`, `lib/entrevista.dart` | La vida fuera de la jaula (pareja, boda, hijos, tensión en casa; solo peleando) y la entrevista en la jaula tras cada victoria |
+| `lib/campamento.dart`, `lib/pronostico.dart`, `lib/momentos.dart` | El campamento fuera (Tailandia, Daguestán, Brasil, altura), el pronóstico de los expertos y los momentos clave del resultado |
+| `lib/entrenadores_rivales.dart` | La esquina de cada peleador del mundo (élite en las grandes) y los duelos de entrenadores. En `Manager`: la noche después de la pelea y la pared del gimnasio |
+| `lib/huevos.dart` | Huevos de Pascua: apodos y nombres con premio, inocentadas y logros secretos (enganches marcados con "Huevo de Pascua") |
+| `lib/firma.dart`, `lib/estudio.dart`, `lib/escenario.dart` | Para los dos modos, sin UI: el golpe de firma (con qué acabas las peleas), los rivales que te estudian (lo previsible se paga) y los nervios de las grandes noches (rodaje) |
+| `lib/clausulas.dart`, `lib/grappling.dart`, `lib/base.dart`, `lib/equipo_tecnico.dart`, `lib/nemesis.dart` | Las cláusulas de los patrocinios, los torneos de grappling, mudarse de base (impuestos, coste de vida, público), el carácter y la lealtad del equipo técnico, y las rivalidades con calor (némesis; entre gimnasios entrenando) |
+| `lib/mercado.dart`, `lib/opciones_partida.dart` | Opciones avanzadas de la partida (creación): mercado de promotoras vivo (quiebras, compras, fusiones), lesiones, eventos, economía, tentaciones y carrera larga. Las ligas inactivas se filtran con `Manager.ligaActiva` |
+| `lib/despues.dart`, `lib/despues_screen.dart` | Fuera de la jaula: la mesa de comentaristas, tu promotora (con caja, cuentas, equipo y carteles) y tu agencia de mánager, a la vez y junto al gimnasio (`Manager.segundaVida`; sin gimnasio el mes se pasa a mano con `pasarElMes`, entrenando lo mueve el mes del gimnasio) |
+| `lib/promotora_pro.dart`, `lib/agencia_pro.dart` | La promotora y la agencia a fondo (sin UI): ciudades y países, contratos e interés en firmar, tele, PPV, marcas, personal, banco, series de aspirantes, superar a la UFA; ofertas de pelea, pedir más, campaña por el título, patrocinios, campamentos, ojeadores fijos. Son también modos de juego desde cero |
+| `lib/tutorial.dart`, `lib/widgets/tutorial_ui.dart` | El tutorial guiado (el de BeStar Football): el guion y su estado, y las anclas (`TutorialAncla`) con la capa que las enfoca, montada en `MaterialApp.builder`. Sale una vez (`AppPrefs.tutorialVisto`, con `Manager.carreraNueva`); lo demás se explica en vivo la primera vez (suceso, campamento, pesaje y pelea); se repite desde Ajustes. Al mover un widget enfocado, llevarse su ancla |
+| `lib/novedades_base.dart` | Altas y mudanzas de la base que llegan a las partidas ya empezadas (una vez, al cargar) |
 | `lib/fight_engine.dart` | Motor de pelea, incluida la IA táctica (`decidirTactica`) |
-| `lib/world_sim.dart` | Simulación anual del mundo: retiradas, promesas, ascensos |
+| `lib/world_sim.dart` | Simulación anual del mundo: retiradas, promesas, ascensos; proyección (`asignarProyeccion`, `evolucionar`, `kTechoDelMundo`) |
+| `lib/name_overrides.dart` | La capa de nombres: editor del jugador y paquetes (peleadores, apodos, nombre y siglas de promotoras, `textoVisible`) |
+| `lib/paquetes.dart`, `lib/paquetes_screen.dart` | Paquetes de la comunidad (formato `mma-manager-pack`, el sistema de BeStar) y su pantalla en Ajustes |
 | `lib/save_game.dart` | Guardado: versión, copia de seguridad, mundo aparte, marca de pelea en marcha |
+| `lib/traduccion/`, `lib/widgets/tx.dart` | La traducción al pintarse: `traducir()`, los diccionarios generados (`es_en.dart`, `es_pt.dart`, no editar a mano) y `Tx`, el `Text` que traduce. Fuentes en `tool/traduccion/` |
 | `lib/sfx_service.dart`, `lib/app_prefs.dart`, `lib/crash_log.dart` | Sonido y vibración, preferencias, registro de errores |
 | `tool/` | `sfx/build_sfx.py` (efectos), `icon/build_icon.py` (icono) |
+| `tool/ligero/` | Los rosters reales, peso a peso: Fight Matrix, Sherdog, `aplicar.py` y `<peso>.py`; `carteles_altas.py` (quien pelea en cada promotora), `gimnasios.py` (españoles), `al_reves.py` (repetidos). Uso y criterio, en `DATABASE_AUDIT.md` |
+| `tool/nombres/retocar.py` | Nombres de la base: `cambiar` (reales → retocados, los que se publican), `reales` (para peinar), `paquete` |
+| `paquetes/nombres_reales.json` | El paquete de la comunidad con los nombres reales de peleadores y promotoras. **No va dentro del juego** |
 | `docs/` | Publicación: `release_checklist.md`, `privacy_policy.md`, `store_listing.md` |
 
 ---
@@ -73,9 +111,10 @@ para el texto.
 ```
 0 - Inicio     decisiones, ofertas, cartel de la próxima pelea y acción del día
 1 - Peleador   ficha con radar, legado, historial, atributos, habilidades
+               (entrenando: ESTABLO, tú y todos tus peleadores; la ficha del principal se abre desde ahí)
 2 - Gimnasio   entrenamiento y campamento
 3 - Ranking    por ligas, con las más importantes primero
-Centro: móvil  14 apps (prensa, redes, marcas, banco, promotora, agente, esquina,
+Centro: móvil  15 apps (mensajes, prensa, redes, marcas, banco, promotora, agente, esquina,
                negocios, clínica, agenda, logros, archivo, guía, ajustes)
 ```
 Lo que está en el móvil no se repite en las pestañas. Las apps viven en otra ruta:
@@ -89,7 +128,9 @@ tirando la toalla, que cuenta como derrota. Si la app se cierra a mitad de comba
 respeta el desenlace si la pelea ya había terminado (`SaveGame.guardarDesenlace`).
 
 ### Métodos de acción
-- `_postActionChecks()` → **llamar tras toda acción**
+- `_postActionChecks()` → **llamar tras toda acción** (también lleva a lo que no se salta de hoy)
+- `_paraEnElMomentoClave()` → **al principio de todo botón que pase el día**: si hay `Manager.algoDeHoy`
+  (la noche de tu evento, la esquina de los tuyos, tu pelea), lleva a ello y no avanza
 - `_recarga(fn)` → `setState` para las extensiones de `home/`
 - `_showDebtRescueDialog()` → diálogo bloqueante si `money <= -5000`
 
@@ -224,9 +265,21 @@ van a `AppPrefs` y se aplican en toda la app. Abierta desde el móvil vive en un
 
 ## 10. SISTEMA DE TRADUCCIÓN
 
-`lib/app_lang.dart`: `t('clave')`, `tf('clave', {...})` y `setLang`. Se ofrecen
-tres idiomas (`kIdiomas`: es, en, pt). Las pantallas rediseñadas tienen textos
-nuevos en español escritos directamente: traducirlos es la última tarea pendiente.
+Tres idiomas (`kIdiomas`: es, en, pt), todo el juego traducido. Dos sistemas:
+
+- `lib/app_lang.dart`: `t('clave')`, `tf('clave', {...})`, `setLang` y
+  `cargarIdioma` (la primera vez, el idioma del móvil). Lo antiguo: menús y
+  textos legales. `eventos_texto.dart` y `narrativa.dart` traen sus propias
+  versiones en tres idiomas.
+- **Todo lo demás se traduce al pintarse.** El código escribe en español y
+  `Tx` (lib/widgets/tx.dart), que sustituye a `Text` en toda la UI, pasa el
+  texto por `traducir()` (lib/traduccion/traducir.dart) con los diccionarios
+  generados `es_en.dart` y `es_pt.dart`. La lógica y las partidas siguen en
+  español. `IdiomaScope` repinta los `Tx` al cambiar de idioma.
+  **Texto nuevo: escribir `Tx`, no `Text`, y añadir su bloque ES/EN/PT en
+  `tool/traduccion/*.txt` y correr `python tool/traduccion/generar.py`.**
+  `test/traduccion_test.dart` falla si falta alguno. Todo en
+  `tool/traduccion/LEEME.md`.
 
 La narración del combate se genera en español y `_checkFinalization` reconoce el
 final por sus palabras. Si se traduce en origen, el motor sigue cerrando la pelea
@@ -237,10 +290,14 @@ gracias a la red de seguridad de ese método, pero el método se vería como TKO
 ## 11. ESTADO ACTUAL (NOVIEMBRE 2026)
 
 Funciona y está probado: carrera completa, mundo que evoluciona, rediseño, móvil,
-guardado con copia de seguridad, sonido y vibración. Ver el final de
-`DATABASE_AUDIT.md` para lo medido.
+guardado con copia de seguridad, sonido y vibración. Los ocho pesos peinados con
+peleadores reales (11.659, noviembre de 2026), **publicados con los nombres
+retocados**: los reales van en el paquete de la comunidad. Móvil con barra de
+navegación, seguidores realistas, prensa al estilo de BeStar, elegir un peleador
+existente al crear la carrera, proyección de los peleadores y paquetes de la
+comunidad. Ver el final de `DATABASE_AUDIT.md` para lo medido.
 
-Pendiente: traducción de los textos nuevos y lo que solo puede hacer el dueño del
+Traducido entero al inglés y al portugués (noviembre de 2026). Pendiente: lo que solo puede hacer el dueño del
 juego (`docs/release_checklist.md`): clave de firma, cuenta de AdMob, política de
 privacidad publicada y Play Console.
 
@@ -255,15 +312,17 @@ privacidad publicada y Play Console.
 5. **No usar `const` en TextStyle si el color viene de variable local**
 6. **Fighter.reputation** → solo lectura; usar `manager.bonusReputation`
 7. **`_postActionChecks()`** llamar tras toda acción que modifica manager
-8. **Toda traducción** pasa por `t('key')` — los textos nuevos en español directo son deuda hasta la tarea de traducción
+8. **Texto en pantalla con `Tx`, nunca `Text`**, y su bloque en `tool/traduccion/*.txt` (luego `generar.py`). Si un trozo traducible se pega a otro sin separador, pasarlo por `traducir()`
 9. **Ver lo que se pinta:** un test que renderiza widgets reales con las fuentes reales y guarda PNG detecta más que el analizador
 10. **Probar en el emulador antes de dar algo por bueno:** el texto con `\$` en 135 frases, los diálogos legales vacíos, azul contra azul y el reloj descolocado pasaban todos los tests
 11. **`flutter test` usa una fuente ancha:** un desborde ahí suele ser real con textos largos. `test/pantallas_360_test.dart` recorre todas las pantallas a 360 dp
+12. **Ni un nombre real dentro del juego:** la base va retocada. Para peinarla, `tool/nombres/retocar.py reales`, peinar y `retocar.py cambiar`. Los tests corren con el paquete de los reales puesto (`test/flutter_test_config.dart`); lo publicado se prueba en `test/nombres_y_paquetes_test.dart`
+13. **Las siglas que se enseñan son `League.siglas`**; `acronym` es la clave interna (`UFA_peso`, rankings) y no cambia nunca
 
 ---
 
 ## 13. PRÓXIMOS PASOS
 
-- [ ] Traducir los textos nuevos de las pantallas rediseñadas
+- [x] Traducir los textos nuevos de las pantallas rediseñadas (inglés y portugués)
 - [ ] Publicación: `docs/release_checklist.md`
-- [ ] Sustituir las cuentas reales de las redes (`Manager._generateNpcPosts`)
+- [ ] Publicar el paquete de los nombres reales fuera del juego (`paquetes/nombres_reales.json`)

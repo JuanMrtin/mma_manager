@@ -6,12 +6,7 @@ part of '../home_screen.dart';
 extension _Movil on _HomeScreenState {
   static const List<String> _dock = ['prensa', 'redes', 'marcas', 'banco'];
 
-  int get _noticiasSinLeer {
-    final feed = widget.manager.socialNewsFeed;
-    if (feed.isEmpty) return 0;
-    final int i = _ultimaNoticiaLeida == null ? feed.length : feed.indexOf(_ultimaNoticiaLeida!);
-    return i < 0 ? feed.length : i;
-  }
+  int get _noticiasSinLeer => widget.manager.noticiasNuevas;
 
   int get _mencionesSinLeer {
     final m = widget.manager;
@@ -28,14 +23,94 @@ extension _Movil on _HomeScreenState {
       (widget.manager.pendingSponsorOffer != null ? 1 : 0);
 
   /// Globo del botón del móvil.
-  int _pendientesMovil() => _noticiasSinLeer + _mencionesSinLeer + _pendientesMarcas;
+  int _pendientesMovil() =>
+      _noticiasSinLeer + _mencionesSinLeer + _pendientesMarcas + widget.manager.mensajesSinLeer;
+
+  /// El móvil cambia con cada oficio. Aviso del jugador: "el móvil cambiará
+  /// para cada modo, o si eres varias cosas a la vez pues tendrás más apps".
+  /// El peleador tiene Imagen; el entrenador, Vídeo y Tu negocio (y no Esquina:
+  /// la esquina es él); y cada negocio que lleves a la vez trae la suya.
+  List<PhoneApp> _appsDeOficio() {
+    final m = widget.manager;
+    final v = m.segundaVida;
+    void cambio() => _recarga(() {});
+    return [
+      if (!m.entrenando && !m.isRetired)
+        PhoneApp(
+          id: 'imagen', label: 'Imagen', icon: Icons.music_note,
+          colors: const [Color(0xFFFF6FD8), Color(0xFFB0207F)],
+          builder: (_) => AppImagen(manager: m, alCambiar: cambio),
+        ),
+      if (m.entrenando) ...[
+        PhoneApp(
+          id: 'video', label: 'Vídeo', icon: Icons.ondemand_video,
+          colors: const [Color(0xFFFF6B6B), Color(0xFF9E1F2C)],
+          badge: () => m.agendaDelEstablo.where((p) => !m.rivalesEstudiados.contains(p.peleador)).length,
+          builder: (_) => AppVideo(manager: m, alCambiar: cambio),
+        ),
+        PhoneApp(
+          id: 'tuGimnasio', label: 'Tu negocio', icon: Icons.store_mall_directory,
+          colors: const [Color(0xFF59C3FF), Color(0xFF1E6FA8)],
+          builder: (_) => AppTuGimnasio(manager: m, alCambiar: cambio),
+        ),
+      ],
+      if (v?.promotora?.activa ?? false)
+        PhoneApp(
+          id: 'despacho', label: 'Despacho', icon: Icons.stadium,
+          colors: const [Color(0xFFFFB347), Color(0xFFB25E00)],
+          badge: () => m.rivalDelMes != null && !m.contraprogramado ? 1 : 0,
+          builder: (_) => AppDespacho(manager: m, alCambiar: cambio),
+        ),
+      if (v?.agencia?.activa ?? false)
+        PhoneApp(
+          id: 'contactos', label: 'Contactos', icon: Icons.contacts,
+          colors: const [Color(0xFF8C9BFF), Color(0xFF3A3FA8)],
+          badge: () => m.pujas.length + m.exhibiciones.length,
+          builder: (_) => AppContactos(manager: m, alCambiar: cambio),
+        ),
+      if (v?.mesa?.activa ?? false)
+        PhoneApp(
+          id: 'laMesa', label: 'La mesa', icon: Icons.mic,
+          colors: const [Color(0xFFE0E0E0), Color(0xFF6A6A6A)],
+          builder: (ctx) => AppAccesoAlRol(
+            manager: m, rol: Rol.mesa,
+            abrir: () {
+              Navigator.of(ctx, rootNavigator: true).pop();
+              _irAlRol(Rol.mesa);
+            },
+          ),
+        ),
+      if ((v?.promotora?.activa ?? false) || (v?.agencia?.activa ?? false))
+        PhoneApp(
+          id: 'cuentas', label: 'Cuentas', icon: Icons.receipt_long,
+          colors: const [Color(0xFF7FD66A), Color(0xFF1F6B2A)],
+          builder: (_) => AppCuentas(manager: m, alCambiar: cambio),
+        ),
+    ];
+  }
 
   List<PhoneApp> _appsDelMovil() => [
+        // Las del oficio, delante: lo primero que ves al abrir el móvil.
+        ..._appsDeOficio(),
+        // Entrenando, todo esto está en la pestaña del establo.
+        if (widget.manager.entrenador != null && !widget.manager.entrenando)
+          PhoneApp(
+            id: 'equipo', label: 'Equipo', icon: Icons.sports,
+            colors: const [Color(0xFFF6C744), Color(0xFF9A6A00)],
+            badge: () => widget.manager.entrenador!.puntosLibres,
+            builder: (_) => _appEquipo(),
+          ),
+        PhoneApp(
+          id: 'mensajes', label: 'Mensajes', icon: Icons.chat_bubble,
+          colors: const [Color(0xFF5BE38C), Color(0xFF1E9E52)],
+          badge: () => widget.manager.mensajesSinLeer,
+          builder: (_) => AppMensajes(manager: widget.manager, alCambiar: () => _recarga(() {})),
+        ),
         PhoneApp(
           id: 'prensa', label: 'Prensa', icon: Icons.newspaper,
           colors: const [Color(0xFFFF8A4C), Color(0xFFD64A1E)],
           badge: () => _noticiasSinLeer,
-          builder: (_) => _appPrensa(),
+          builder: (_) => AppPrensa(manager: widget.manager, alCambiar: () => _revision.value++),
         ),
         PhoneApp(
           id: 'redes', label: 'Redes', icon: Icons.forum,
@@ -54,6 +129,15 @@ extension _Movil on _HomeScreenState {
           colors: const [Color(0xFF7FD66A), Color(0xFF2F8F2A)],
           builder: (_) => _appBanco(),
         ),
+        // La casa de apuestas, en todos los modos (oculta por ahora:
+        // `apuestasActivas` en lib/apuestas.dart).
+        if (apuestasActivas)
+        PhoneApp(
+          id: 'apuestas', label: 'Apuestas', icon: Icons.casino,
+          colors: const [Color(0xFF1C9A70), Color(0xFF0D5440)],
+          badge: () => widget.manager.apuestasAbiertas.length,
+          builder: (_) => AppApuestas(manager: widget.manager, alCambiar: () => _recarga(() {})),
+        ),
         PhoneApp(
           id: 'promotora', label: 'Promotora', icon: Icons.assignment,
           colors: const [Color(0xFFFF5C6C), Color(0xFFC21F3A)],
@@ -64,6 +148,8 @@ extension _Movil on _HomeScreenState {
           colors: const [Color(0xFF6C8CFF), Color(0xFF3446C9)],
           builder: (_) => _pagina([_buildAgentSection()]),
         ),
+        // Entrenando, la esquina eres tú: se lleva desde el establo.
+        if (!widget.manager.entrenando)
         PhoneApp(
           id: 'esquina', label: 'Esquina', icon: Icons.groups,
           colors: const [Color(0xFF2ED1A3), Color(0xFF0E7C66)],
@@ -97,33 +183,48 @@ extension _Movil on _HomeScreenState {
         PhoneApp(
           id: 'guia', label: 'Guía', icon: Icons.menu_book,
           colors: const [Color(0xFFB4E26B), Color(0xFF5E9A1F)],
-          builder: (_) => const _TutorialSheet(),
+          builder: (_) => _TutorialSheet(entrenador: widget.manager.entrenando),
         ),
         PhoneApp(
           id: 'ajustes', label: 'Ajustes', icon: Icons.settings,
           colors: const [Color(0xFF9AA3B2), Color(0xFF4A5160)],
           pantallaCompleta: true,
-          builder: (_) => SettingsScreen(alCambiarIdioma: () => _recarga(() {})),
+          builder: (_) => SettingsScreen(
+              alCambiarIdioma: () => _recarga(() {}), alRepetirTutorial: _repetirTutorial),
         ),
+        // Huevo de Pascua: aparece cuando se encuentra (siete toques al
+        // octógono de la ficha) y ya se queda.
+        if (widget.manager.unlockedAchievements.contains('vestuario'))
+          PhoneApp(
+            id: 'vestuario', label: 'Vestuario', icon: Icons.checkroom,
+            colors: const [Color(0xFF3A3F48), Color(0xFF15171B)],
+            builder: (_) => _appVestuario(),
+          ),
       ];
 
   void _abrirMovil({String? app}) {
     final m = widget.manager;
+    Tutorial.instancia.informarMovil(true);
     Navigator.of(context)
         .push(phoneRoute(PhoneHubScreen(
           apps: _appsDelMovil(),
           dock: _dock,
           fecha: m.currentDate,
-          subtitulo: '${m.currentFighter.name}  ·  ${m.currentFighter.followerString} seguidores',
-          nombre: m.currentFighter.name,
+          hora: '${m.week * 2} ${const ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'][(m.month - 1).clamp(0, 11)]}',
+          // Entrenando, el móvil es el del entrenador: su nombre y su cargo.
+          subtitulo: m.entrenando
+              ? '${m.entrenador!.nombre}  ·  ${traducir(m.entrenador!.rango)}'
+              : '${m.currentFighter.name}  ·  ${m.currentFighter.followerString} seguidores',
+          nombre: m.entrenando ? m.entrenador!.nombre : m.currentFighter.name,
           bateria: (100 - m.fatigue).round(),
           revision: _revision,
           appInicial: app,
-          resumen: (_) => _resumenMovil(),
+          resumen: (ctx) => _resumenMovil(ctx),
           avisos: _avisosMovil,
           alAbrirApp: _alAbrirApp,
         )))
         .then((_) {
+      Tutorial.instancia.informarMovil(false);
       if (!mounted) return;
       setState(() {});
       _actualizarPiel();
@@ -134,33 +235,132 @@ extension _Movil on _HomeScreenState {
   /// Abrir una app cuenta como haber visto lo que tenía pendiente.
   void _alAbrirApp(String id) {
     final m = widget.manager;
-    if (id == 'prensa' && m.socialNewsFeed.isNotEmpty) {
-      _ultimaNoticiaLeida = m.socialNewsFeed.first;
+    if (id == 'prensa') {
+      m.marcarPrensaVista();
     } else if (id == 'redes') {
       _marcarMencionesVistas();
     }
     _revision.value++;
   }
 
-  Widget _resumenMovil() {
+  /// Los bloques del inicio del móvil: seguidores, marcas, la próxima pelea y
+  /// la última noticia. Cada uno abre su app.
+  Widget _resumenMovil(BuildContext ctx) {
     final m = widget.manager;
     final f = m.currentFighter;
-    return Row(children: [
-      Expanded(
-        child: PhoneWidgetTile(
-          icono: Icons.people, color: AppColors.cornerBlue,
-          titulo: 'SEGUIDORES', valor: f.followerString, sub: 'Prensa ${m.pressRating}/100',
+    Widget tocable(String app, Widget hijo) => GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => PhoneHubScreen.abrirApp(ctx, app),
+          child: hijo,
+        );
+    if (m.entrenando) return _resumenMovilDelEntrenador(tocable);
+    final s = m.scheduledFight;
+    Noticia? ultima;
+    for (final n in m.noticias) {
+      if (n.tipo != 'breve') {
+        ultima = n;
+        break;
+      }
+    }
+    ultima ??= m.noticias.firstOrNull;
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      Row(children: [
+        Expanded(
+          child: tocable(
+            'redes',
+            PhoneWidgetTile(
+              icono: Icons.people, color: AppColors.cornerBlue,
+              titulo: 'SEGUIDORES', valor: f.followerString, sub: 'Prensa ${m.pressRating}/100',
+            ),
+          ),
         ),
-      ),
-      const SizedBox(width: 10),
-      Expanded(
-        child: PhoneWidgetTile(
-          icono: Icons.payments, color: AppColors.gold,
-          titulo: 'MARCAS',
-          valor: '${fmtDinero(m.totalSponsorIncome)}/mes',
-          sub: '${m.activeSponsors.length} de ${Manager.maxSponsorSlots} contratos',
+        const SizedBox(width: 10),
+        Expanded(
+          child: tocable(
+            'marcas',
+            PhoneWidgetTile(
+              icono: Icons.payments, color: AppColors.gold,
+              titulo: 'MARCAS',
+              valor: '${fmtDinero(m.totalSponsorIncome)}/mes',
+              sub: '${m.activeSponsors.length} de ${Manager.maxSponsorSlots} contratos',
+            ),
+          ),
         ),
-      ),
+      ]),
+      if (s != null) ...[
+        const SizedBox(height: 10),
+        tocable(
+          'agenda',
+          PhoneWidgetTile(
+            icono: Icons.sports_mma, color: AppColors.danger,
+            titulo: 'PRÓXIMA PELEA',
+            valor: 'vs ${s.opponent.name}',
+            sub: '${s.dateString}  ·  en ${m.daysUntilFight()} días',
+          ),
+        ),
+      ],
+      if (ultima != null) ...[
+        const SizedBox(height: 10),
+        tocable(
+          'prensa',
+          PhoneWidgetTile(
+            icono: Icons.newspaper, color: colorDeImportancia(ultima.importancia),
+            titulo: medioDe(ultima.medio).nombre.toUpperCase(),
+            valor: ultima.titular,
+            sub: ultima.fecha,
+            lineas: 2,
+          ),
+        ),
+      ],
+    ]);
+  }
+
+  /// Entrenando, el inicio del móvil habla del establo: cuántos son, el
+  /// negocio del gimnasio y la próxima pelea de uno de los tuyos.
+  Widget _resumenMovilDelEntrenador(Widget Function(String, Widget) tocable) {
+    final m = widget.manager;
+    final CarreraDeEntrenador e = m.entrenador!;
+    final List<PeleaDelEstablo> agenda = [...m.agendaDelEstablo]..sort((a, b) => a.avance.compareTo(b.avance));
+    final PeleaDelEstablo? proxima = agenda.firstOrNull;
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      Row(children: [
+        Expanded(
+          child: tocable(
+            'video',
+            PhoneWidgetTile(
+              icono: Icons.groups, color: AppColors.gold,
+              titulo: 'ESTABLO', valor: '${1 + m.companeros.length}',
+              sub: '${e.victorias}-${e.derrotas} ${traducir('dirigidas')}',
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: tocable(
+            'tuGimnasio',
+            PhoneWidgetTile(
+              icono: Icons.storefront, color: AppColors.cornerBlue,
+              titulo: 'SOCIOS',
+              valor: m.clasesAbiertas ? '${m.sociosAhora}' : traducir('Sin clases'),
+              sub: m.clasesAbiertas ? '${fmtDinero(m.sociosAhora * kCuotaDeSocio)}/${traducir('mes')}' : traducir('Ábrelas en Tu negocio'),
+            ),
+          ),
+        ),
+      ]),
+      if (proxima != null) ...[
+        const SizedBox(height: 10),
+        tocable(
+          'video',
+          PhoneWidgetTile(
+            icono: Icons.sports_mma, color: AppColors.danger,
+            titulo: 'PRÓXIMA PELEA DEL ESTABLO',
+            valor: '${proxima.peleador} vs ${proxima.rival}',
+            sub: '${traducir('en')} ${m.diasHasta(proxima)} ${traducir('días')}'
+                '${m.rivalesEstudiados.contains(proxima.peleador) ? '' : '  ·  ${traducir('sin estudiar')}'}',
+            lineas: 2,
+          ),
+        ),
+      ],
     ]);
   }
 
@@ -169,8 +369,8 @@ extension _Movil on _HomeScreenState {
     return [
       for (final o in m.pendingRenewalOffers)
         PhoneNotice('${o.sponsor.name} quiere renovar contigo', 'marcas', Icons.workspace_premium),
-      for (final n in m.socialNewsFeed.take(_noticiasSinLeer.clamp(0, 6)))
-        PhoneNotice(n, 'prensa', Icons.newspaper),
+      for (final n in m.noticias.take(_noticiasSinLeer.clamp(0, 6)))
+        PhoneNotice('${medioDe(n.medio).nombre}: ${n.titular}', 'prensa', Icons.newspaper),
     ];
   }
 
@@ -179,51 +379,12 @@ extension _Movil on _HomeScreenState {
         children: hijos,
       );
 
-  Widget _appPrensa() {
-    final m = widget.manager;
-    final int r = m.pressRating;
-    final String lectura = r >= 90
-        ? 'Élite: portada en todos los medios del deporte.'
-        : r >= 70
-            ? 'Estrella: los medios principales hablan de ti.'
-            : r >= 50
-                ? 'Notable: cobertura regular en prensa especializada.'
-                : r >= 30
-                    ? 'Emergente: apareces en la prensa local.'
-                    : 'Desconocido: los medios no te han descubierto aún.';
-    return _pagina([
-      OctaCard(
-        padding: const EdgeInsets.all(12),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Row(children: [
-            Expanded(child: Text('REPUTACIÓN EN PRENSA', style: AppTheme.label())),
-            Text('$r/100', style: AppTheme.stat(size: 16, color: AppColors.gold)),
-          ]),
-          const SizedBox(height: 6),
-          GlowBar(value: r / 100, color: AppColors.gold, height: 6),
-          const SizedBox(height: 6),
-          Text(lectura, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
-        ]),
-      ),
-      if (m.socialNewsFeed.isEmpty)
-        const EmptyNote(icono: Icons.newspaper, texto: 'Todavía no hay noticias sobre ti. Pelea y la prensa hablará.')
-      else
-        for (final n in m.socialNewsFeed)
-          OctaCard(
-            padding: const EdgeInsets.all(11),
-            margin: const EdgeInsets.only(bottom: 7),
-            cut: 7,
-            child: Text(n, style: AppTheme.body(size: 12.5, color: AppColors.text)),
-          ),
-    ]);
-  }
-
   Widget _filaImporte(String texto, int valor, {Color? color}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(children: [
-        Expanded(child: Text(texto, style: AppTheme.body(size: 12.5))),
-        Text('${valor >= 0 ? '+' : ''}${fmtDinero(valor)}',
+        Expanded(child: Tx(texto, style: AppTheme.body(size: 12.5))),
+        Tx('${valor >= 0 ? '+' : ''}${fmtDinero(valor)}',
             style: AppTheme.stat(size: 14, color: color ?? (valor >= 0 ? AppColors.success : AppColors.silver))),
       ]),
     );
@@ -237,13 +398,19 @@ extension _Movil on _HomeScreenState {
     final int ingresos = m.totalSponsorIncome + academia;
     final int gastos = gym + m.currentStaff.monthlyCost + m.currentDiet.monthlyCost + vida;
     return _pagina([
-      OctaCard(
-        cut: AppCut.hero,
+      TarjetaDelBanco(
+        titular: m.entrenando ? (m.entrenador?.nombre ?? m.currentFighter.name) : m.currentFighter.name,
+        saldo: m.money,
+        ingresosMes: ingresos,
+        gastosMes: gastos,
+      ),
+      const SizedBox(height: 14),
+      Container(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
+        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(14)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('SALDO', style: AppTheme.label()),
-          const SizedBox(height: 4),
-          Text(fmtDinero(m.money), style: AppTheme.stat(size: 34, color: AppColors.gold)),
-          const SizedBox(height: 10),
+          Tx('Cada mes', style: AppTheme.body(size: 15, color: AppColors.text, weight: FontWeight.w800)),
+          const SizedBox(height: 6),
           _filaImporte('Patrocinios', m.totalSponsorIncome),
           if (academia > 0) _filaImporte('Academia', academia),
           _filaImporte('Gimnasio', -gym),
@@ -255,27 +422,10 @@ extension _Movil on _HomeScreenState {
               color: ingresos >= gastos ? AppColors.success : AppColors.danger),
         ]),
       ),
-      if (m.cuentasDelAno.isNotEmpty) _cuentas('Este año', m.cuentasDelAno),
-      if (m.cuentasAnoPasado.isNotEmpty) _cuentas('El año pasado', m.cuentasAnoPasado),
+      if (m.cuentasDelAno.isNotEmpty) MovimientosDelAno(titulo: 'Movimientos de ${m.year}', cuentas: m.cuentasDelAno),
+      if (m.cuentasAnoPasado.isNotEmpty) MovimientosDelAno(titulo: 'Movimientos de ${m.year - 1}', cuentas: m.cuentasAnoPasado),
+      const SizedBox(height: 14),
       _seccionInversiones(),
-    ]);
-  }
-
-  /// De dónde ha salido el dinero: lo que entra primero, de más a menos.
-  Widget _cuentas(String titulo, Map<String, int> cuentas) {
-    final List<MapEntry<String, int>> filas = cuentas.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
-    final int total = cuentas.values.fold(0, (a, b) => a + b);
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      const SizedBox(height: AppSpace.md),
-      AppTheme.sectionHeader(titulo),
-      OctaCard(
-        child: Column(children: [
-          for (final e in filas) _filaImporte(e.key, e.value),
-          const Divider(height: 14),
-          _filaImporte('Total', total, color: total >= 0 ? AppColors.success : AppColors.danger),
-        ]),
-      ),
     ]);
   }
 
@@ -288,7 +438,7 @@ extension _Movil on _HomeScreenState {
         if (m.activeInvestments.isEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: Text(t('noInvest'), style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+            child: Tx(t('noInvest'), style: AppTheme.body(size: 12.5, color: AppColors.muted)),
           )
         else
           for (final inv in m.activeInvestments)
@@ -297,9 +447,9 @@ extension _Movil on _HomeScreenState {
               child: Row(children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(inv.name,
+                    Tx(inv.name,
                         style: AppTheme.body(size: 13, color: inv.hasLost ? AppColors.danger : AppColors.text, weight: FontWeight.w700)),
-                    Text(inv.hasLost ? 'Perdida' : '${inv.returnLabel}  ·  quedan ${inv.monthsLeft} meses',
+                    Tx(inv.hasLost ? 'Perdida' : '${inv.returnLabel}  ·  quedan ${inv.monthsLeft} meses',
                         style: AppTheme.body(size: 11.5, color: inv.hasLost ? AppColors.danger : AppColors.gold)),
                   ]),
                 ),
@@ -324,8 +474,8 @@ extension _Movil on _HomeScreenState {
       child: Row(children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(data['name'] as String, style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
-            Text('+${fmtDinero(data['monthlyReturn'] as int)}/mes  ·  ${data['months']} meses',
+            Tx(data['name'] as String, style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
+            Tx('+${fmtDinero(data['monthlyReturn'] as int)}/mes  ·  ${data['months']} meses',
                 style: AppTheme.body(size: 11, color: AppColors.muted)),
           ]),
         ),
@@ -344,7 +494,7 @@ extension _Movil on _HomeScreenState {
   }
 
   void _avisar(String texto) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(texto)));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(texto)));
   }
 
   Widget _appPromotora() {
@@ -359,25 +509,63 @@ extension _Movil on _HomeScreenState {
         OctaCard(
           cut: AppCut.hero,
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text(liga.name.toUpperCase(), style: AppTheme.display(size: 20)),
+            Tx(liga.name.toUpperCase(), style: AppTheme.display(size: 20)),
             const SizedBox(height: 2),
-            Text(liga.region, style: AppTheme.body(size: 12, color: AppColors.muted)),
+            Tx(liga.region, style: AppTheme.body(size: 12, color: AppColors.muted)),
             const SizedBox(height: 12),
             Row(children: [
               _datoCarrera('${m.fightsLeftOnContract}', 'Quedan'),
-              _datoCarrera(fmtDinero(m.currentContractPurse), 'Bolsa'),
+              // Bolsa y bonus juntos: lo que cobras si ganas.
+              _datoCarrera(fmtDinero(m.currentContractPurse), 'Si ganas'),
               _datoCarrera('${m.contractSize}', 'Contrato'),
             ]),
             const SizedBox(height: 14),
             Row(children: [
-              Expanded(child: Text('SATISFACCIÓN', style: AppTheme.label())),
-              Text(m.promoterSatisfactionLabel, style: AppTheme.body(size: 11.5, color: cSat)),
+              Expanded(child: Tx('SATISFACCIÓN', style: AppTheme.label())),
+              Tx(m.promoterSatisfactionLabel, style: AppTheme.body(size: 11.5, color: cSat)),
             ]),
             const SizedBox(height: 6),
             GlowBar(value: sat / 100, color: cSat, height: 7),
           ]),
         ),
+      if (liga != null && m.contrato != null) _loFirmado(m.contrato!, liga),
     ]);
+  }
+
+  /// Lo firmado en la mesa de negociación, término a término.
+  Widget _loFirmado(Contrato c, League liga) {
+    Widget linea(String etiqueta, String valor, {Color? color}) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Row(children: [
+            Expanded(child: Tx(etiqueta, style: AppTheme.body(size: 12.5))),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Tx(valor,
+                  textAlign: TextAlign.right, style: AppTheme.body(size: 12.5, color: color ?? AppColors.text, weight: FontWeight.w700)),
+            ),
+          ]),
+        );
+    const marcas = ['solo las suyas', 'con límites', 'libres'];
+    return PanelCard(
+      etiqueta: 'Lo firmado',
+      icono: Icons.handshake,
+      children: [
+        linea('Por pelear', fmtDinero(c.bolsa)),
+        linea('Si ganas, además', fmtDinero(c.bonus), color: AppColors.gold),
+        if (c.escalada > 0) linea('Subida por victoria', '+${c.escalada}%'),
+        if (c.taquilla > 0) linea('Taquilla', '${c.taquilla}% de tus entradas'),
+        if (c.ppv > 0) linea('PPV', '${c.ppv} punto${c.ppv == 1 ? '' : 's'}'),
+        if (c.patrocinio < 0)
+          linea('Marca oficial', '${fmtDinero(pagoMarcaOficial(widget.manager.peleasEnLaUfa + 1))} por pelea')
+        else
+          linea('Tus marcas en la jaula', marcas[c.patrocinio.clamp(0, 2)]),
+        if (c.campeon >= 0) linea('Cláusula de campeón', c.campeon == 1 ? 'sí' : 'no'),
+        linea('Negociación exclusiva al acabar', c.exclusividad > 0 ? '${c.exclusividad} días' : 'no'),
+        linea('Viaje de tu esquina', c.esquina == 0 ? 'lo pagas tú' : '${c.esquina} pagado${c.esquina == 1 ? '' : 's'}'),
+        linea('Pruebas médicas', c.pruebas ? 'las paga ${liga.siglas}' : 'las pagas tú'),
+        linea('Seguro de lesiones', c.seguro ? 'sí' : 'no'),
+      ],
+    );
   }
 
   Widget _appEsquina() {
@@ -395,26 +583,410 @@ extension _Movil on _HomeScreenState {
               onTap: () => _recarga(() => m.currentCorner = c),
             ),
           const SizedBox(height: 6),
-          Text(t('cornerHeals'), style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+          Tx(t('cornerHeals'), style: AppTheme.body(size: 11.5, color: AppColors.muted)),
         ],
       ),
+      if (m.miEquipo.isNotEmpty) _panelEquipoTecnico(),
     ]);
+  }
+
+  /// Tu equipo técnico, con su carácter y su lealtad (lib/equipo_tecnico.dart).
+  Widget _panelEquipoTecnico() {
+    final m = widget.manager;
+    final double f = m.factorDeTuEquipo;
+    return PanelCard(
+      key: const Key('panelEquipoTecnico'),
+      etiqueta: m.entrenando ? 'Tus ayudantes' : 'Tu equipo técnico',
+      icono: Icons.diversity_3,
+      children: [
+        for (final (n, rol) in m.miEquipo) ...[
+          Row(children: [
+            Expanded(
+              child: Tx('$n  ·  $rol',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w600)),
+            ),
+            TagChip(nombreDelCaracter(caracterDelMiembro(n))),
+          ]),
+          const SizedBox(height: 4),
+          GlowBar(
+            value: m.estadoDe(n).lealtad / 100,
+            color: m.estadoDe(n).lealtad >= 60
+                ? AppColors.success
+                : (m.estadoDe(n).lealtad >= 40 ? AppColors.warning : AppColors.danger),
+            height: 5,
+          ),
+          const SizedBox(height: 2),
+          Tx('${estadoDeLealtad(m.estadoDe(n).lealtad)}'
+              '${m.estadoDe(n).subida > 0 ? '  ·  cobra +${fmtDinero(m.estadoDe(n).subida)}/mes' : ''}',
+              style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+          const SizedBox(height: 10),
+        ],
+        Tx(f > 1
+            ? 'Un equipo unido: se entrena algo mejor.'
+            : (f < 1 ? 'Hay desgana en el equipo: se entrena peor.' : 'Las victorias unen al equipo; las derrotas y el dinero que no llega, lo rompen.'),
+            style: AppTheme.body(size: 11.5, color: AppColors.chalk)),
+      ],
+    );
+  }
+
+  /// Tu carrera de entrenador: nivel, métodos, establo, pupilos y campeones.
+  Widget _appEquipo() => _pagina(_panelesDelEntrenador());
+
+  /// Lo del entrenador: su carrera, los métodos, el establo, los seminarios,
+  /// el ojeo, los duelos y el legado. En la pestaña del establo
+  /// ([enLaPestana]) la carrera y la lista de los tuyos ya salen arriba.
+  List<Widget> _panelesDelEntrenador({bool enLaPestana = false}) {
+    final m = widget.manager;
+    final CarreraDeEntrenador e = m.entrenador!;
+    final int? falta = e.faltaParaSubir;
+    final int cupo = e.capacidadDelEstablo;
+    return [
+      if (!enLaPestana)
+      PanelCard(
+        etiqueta: '${e.rango} · nivel ${e.nivel}',
+        icono: Icons.sports,
+        acento: AppColors.gold,
+        children: [
+          Tx(e.nombre, style: AppTheme.display(size: 20)),
+          Tx('${e.edad} años  ·  especialidad: ${e.especialidad.toLowerCase()}',
+              style: AppTheme.body(size: 12, color: AppColors.muted)),
+          const SizedBox(height: 8),
+          Tx(
+            '${e.victorias}-${e.derrotas} en peleas dirigidas  ·  ${e.campeones.length} '
+            'campeón${e.campeones.length == 1 ? '' : 'es'}  ·  ${e.premios.length} '
+            'premio${e.premios.length == 1 ? '' : 's'} de entrenador del año'
+            '${e.objetivosCumplidos > 0 ? '  ·  ${e.objetivosCumplidos} objetivo${e.objetivosCumplidos == 1 ? '' : 's'} cumplido${e.objetivosCumplidos == 1 ? '' : 's'}' : ''}',
+            style: AppTheme.body(size: 12.5),
+          ),
+          const SizedBox(height: 6),
+          Tx(
+              falta == null
+                  ? 'Nivel máximo.'
+                  : 'Te faltan $falta de experiencia para el nivel ${e.nivel + 1}. Suman las peleas que diriges, '
+                      'los campeones, los premios, los objetivos de tus pupilos y las victorias de tu establo.',
+              style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+        ],
+      ),
+      PanelCard(
+        key: const ValueKey('pe-metodos'),
+        etiqueta: e.puntosLibres > 0 ? 'Métodos · ${e.puntosLibres} por aprender' : 'Métodos',
+        icono: Icons.auto_stories,
+        acento: e.puntosLibres > 0 ? AppColors.gold : null,
+        children: [
+          for (final mt in MetodoEntrenador.values)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(children: [
+                Icon(e.tiene(mt) ? Icons.check_circle : Icons.radio_button_unchecked,
+                    size: 16, color: e.tiene(mt) ? AppColors.success : AppColors.muted),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Tx(nombreDelMetodo(mt),
+                        style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+                    Tx(descripcionDelMetodo(mt), style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+                  ]),
+                ),
+                if (!e.tiene(mt) && e.puntosLibres > 0)
+                  SizedBox(
+                    width: 96,
+                    child: GhostButton(
+                      label: 'Aprender',
+                      height: 32,
+                      color: AppColors.gold,
+                      onPressed: () => _recarga(() => _avisar(m.aprenderMetodo(mt))),
+                    ),
+                  ),
+              ]),
+            ),
+        ],
+      ),
+      PanelCard(
+        key: const ValueKey('pe-fichar'),
+        etiqueta: enLaPestana ? 'Fichar para el establo · ${m.companeros.length}/$cupo' : 'Establo · ${m.companeros.length}/$cupo',
+        icono: enLaPestana ? Icons.person_add : Icons.groups,
+        children: [
+          if (m.equipo.isEmpty && !enLaPestana)
+            Tx('Aún no entrena nadie más contigo.', style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+          if (enLaPestana && m.companeros.length >= cupo)
+            Tx('El establo está lleno. Sube de nivel o deja ir a alguien para fichar.',
+                style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+          if (!enLaPestana)
+          for (final f in m.equipo)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 3),
+              child: Row(children: [
+                Expanded(
+                  child: Tx('${f.name}  ·  ${f.wins}-${f.losses}  ·  ${m.ligaDeCompanero(f)}'
+                      '${f.rank == 0 ? '  ·  campeón' : (f.rank >= 1 && f.rank <= 15 ? '  ·  #${f.rank}' : '')}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.body(size: 12.5, color: f.rank == 0 ? AppColors.gold : AppColors.text)),
+                ),
+                SizedBox(
+                  width: 86,
+                  child: GhostButton(
+                    label: 'Dejar ir',
+                    height: 30,
+                    onPressed: () => _recarga(() => _avisar(m.dejarIrDelEstablo(f.name))),
+                  ),
+                ),
+              ]),
+            ),
+          if (m.companeros.length < cupo) ...[
+            const SizedBox(height: 8),
+            Tx('Promesas que vendrían:', style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+            for (final p in m.candidatosAlEstablo(rng: Random(m.year * 100 + m.month)))
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(children: [
+                  Expanded(
+                    child: Tx('${p.name}  ·  ${p.age} años  ·  techo ${m.techoDe(p).texto}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.body(size: 12.5, color: AppColors.text)),
+                  ),
+                  SizedBox(
+                    width: 86,
+                    child: GhostButton(
+                      label: 'Fichar',
+                      height: 30,
+                      color: AppColors.gold,
+                      onPressed: () => _recarga(() => _avisar(m.ficharParaElEstablo(p))),
+                    ),
+                  ),
+                ]),
+              ),
+          ],
+          if (e.victoriasDelEstablo + e.derrotasDelEstablo > 0) ...[
+            const SizedBox(height: 6),
+            Tx('Récord del establo contigo: ${e.victoriasDelEstablo}-${e.derrotasDelEstablo}',
+                style: AppTheme.body(size: 12, color: AppColors.text, weight: FontWeight.w700)),
+          ],
+          const SizedBox(height: 6),
+          Tx('Tu establo mejora contigo cada año, hace de sparring y sus cinturones cuentan como tuyos. '
+              'Si cambias de gimnasio, viene contigo.',
+              style: AppTheme.body(size: 11, color: AppColors.muted)),
+        ],
+      ),
+      PanelCard(
+        key: const ValueKey('pe-seminarios'),
+        etiqueta: 'Seminarios',
+        icono: Icons.co_present,
+        children: [
+          Tx(
+            'Un fin de semana enseñando ${e.especialidad.toLowerCase()} en otros gimnasios: cobras según tu nombre '
+            '(nivel y campeones) y ganas oficio. Uno al mes; ${m.entrenando ? 'tu pupilo entrena solo ese fin de semana.' : 'ahora no dejas a nadie solo.'}',
+            style: AppTheme.body(size: 12, color: AppColors.muted),
+          ),
+          const SizedBox(height: 8),
+          GhostButton(
+            label: m.puedeDarSeminario ? 'Dar un seminario (+${fmtDinero(m.pagoDelSeminario)})' : 'Ya diste el de este mes',
+            icon: Icons.co_present,
+            height: 38,
+            color: m.puedeDarSeminario ? AppColors.gold : null,
+            onPressed: m.puedeDarSeminario ? () => _recarga(() => _avisar(m.darSeminario())) : null,
+          ),
+          if (e.seminarios > 0) ...[
+            const SizedBox(height: 6),
+            Tx('${e.seminarios} seminario${e.seminarios == 1 ? '' : 's'} dado${e.seminarios == 1 ? '' : 's'}.',
+                style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+          ],
+        ],
+      ),
+      PanelCard(
+        key: const ValueKey('pe-ojeo'),
+        etiqueta: 'Ojeo',
+        icono: Icons.travel_explore,
+        children: [
+          Tx(
+            'Un viaje por torneos amateur y ligas pequeñas: vuelves con las promesas que mejor pintan, las '
+            'que nadie te ofrece, y las conoces mejor. Pintar no es ser: el techo se afina con el tiempo. '
+            'Cuesta ${fmtDinero(Manager.kCosteDelOjeo)} y se puede cada ${Manager.kMesesEntreOjeos} meses.',
+            style: AppTheme.body(size: 12, color: AppColors.muted),
+          ),
+          const SizedBox(height: 8),
+          GhostButton(
+            label: m.mesesParaOjear > 0 ? 'Próximo viaje en ${m.mesesParaOjear} meses' : 'Viaje de ojeo',
+            icon: Icons.flight_takeoff,
+            height: 38,
+            color: m.mesesParaOjear > 0 ? null : AppColors.gold,
+            onPressed: m.mesesParaOjear > 0 ? null : () => _recarga(() => _avisar(m.viajeDeOjeo())),
+          ),
+          for (final p in m.promesasOjeadas)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Row(children: [
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Tx(p.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+                    Tx('${p.age} años  ·  ${p.wins}-${p.losses}-${p.draws}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+                    Tx('MEDIA ${p.mediaGeneral}  ·  TECHO ${m.techoDe(p).texto}',
+                        style: AppTheme.label(size: 9.5, color: AppColors.gold)),
+                  ]),
+                ),
+                const SizedBox(width: 8),
+                SizedBox(
+                  width: 80,
+                  child: GhostButton(
+                    label: 'Fichar',
+                    height: 30,
+                    color: AppColors.gold,
+                    onPressed: () => _recarga(() => _avisar(m.ficharParaElEstablo(p))),
+                  ),
+                ),
+              ]),
+            ),
+        ],
+      ),
+      if (m.duelosDeEntrenador.isNotEmpty)
+        PanelCard(
+          key: const ValueKey('pe-duelos'),
+          etiqueta: 'Duelos',
+          icono: Icons.compare_arrows,
+          children: [
+            Tx('Contra los entrenadores de enfrente, en las peleas de tus pupilos.',
+                style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+            const SizedBox(height: 6),
+            for (final d in (m.duelosDeEntrenador.entries.toList()
+                  ..sort((a, b) => (b.value[0] + b.value[1]).compareTo(a.value[0] + a.value[1])))
+                .take(6))
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(children: [
+                  Expanded(
+                    child: Tx(d.key,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.body(
+                            size: 13,
+                            color: kEntrenadoresDeElite.any((k) => k.nombre == d.key) ? AppColors.gold : AppColors.text,
+                            weight: FontWeight.w600)),
+                  ),
+                  Tx('${d.value[0]}-${d.value[1]}',
+                      style: AppTheme.stat(
+                          size: 14,
+                          color: d.value[0] > d.value[1]
+                              ? AppColors.success
+                              : (d.value[0] < d.value[1] ? AppColors.danger : AppColors.silver))),
+                ]),
+              ),
+          ],
+        ),
+      if (e.historial.isNotEmpty || e.campeones.isNotEmpty || e.escuela.isNotEmpty)
+        PanelCard(
+          key: const ValueKey('pe-legado'),
+          etiqueta: 'Tu legado',
+          icono: Icons.history_edu,
+          children: [
+            for (final h in e.historial.reversed)
+              Tx('${h.nombre} (${h.desde}-${h.hasta}): ${h.victorias}-${h.derrotas}'
+                  '${h.titulos > 0 ? ', ${h.titulos} título${h.titulos == 1 ? '' : 's'}' : ''} · ${h.fin}',
+                  style: AppTheme.body(size: 12.5)),
+            if (e.campeones.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Tx('Campeones: ${e.campeones.join(', ')}', style: AppTheme.body(size: 12.5, color: AppColors.gold)),
+            ],
+            if (e.escuela.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Tx('Tu escuela: ${e.escuela.join(', ')} ${e.escuela.length == 1 ? 'entrena' : 'entrenan'} ya a otros.',
+                  style: AppTheme.body(size: 12.5, color: AppColors.chalk)),
+            ],
+          ],
+        ),
+    ];
   }
 
   Widget _appClinica() {
     final m = widget.manager;
     final f = m.currentFighter;
+    final int esperaPsicologo = m.avancesParaPsicologo;
+    final int costeSesion = m.tienePsicologo ? 0 : m.costeSesionPsicologo;
     return _pagina([
+      PanelCard(
+        etiqueta: 'La cabeza',
+        icono: Icons.psychology,
+        children: [
+          Tx('${estadoMental(f)}. ${explicacionMental(f)}', style: AppTheme.body(size: 12.5)),
+          const SizedBox(height: 10),
+          GhostButton(
+            label: esperaPsicologo > 0
+                ? 'Próxima sesión en ${esperaPsicologo * 2} días'
+                : (costeSesion == 0
+                    ? 'Sesión con tu psicólogo'
+                    : 'Sesión con el psicólogo (${fmtDinero(costeSesion)})'),
+            icon: Icons.chair,
+            color: esperaPsicologo == 0 && m.money >= costeSesion ? AppTheme.skin.ink : null,
+            onPressed: esperaPsicologo > 0 || m.money < costeSesion
+                ? null
+                : () => _recarga(() => _avisar(m.sesionConPsicologo())),
+          ),
+        ],
+      ),
+      PanelCard(
+        etiqueta: 'La comisión',
+        icono: Icons.gavel,
+        acento: m.suspendido ? AppColors.warning : null,
+        children: [
+          Tx(m.suspendido ? m.textoSuspension : 'Sin suspensiones: puedes pelear.',
+              style: AppTheme.body(size: 12.5, color: m.suspendido ? AppColors.warning : AppColors.text)),
+          const SizedBox(height: 6),
+          Tx(
+            'Controles antidopaje pasados: ${m.controlesPasados}'
+            '${m.positivos > 0 ? '  ·  positivos: ${m.positivos}' : ''}'
+            '${m.controlPendiente != null ? '  ·  hay un control en el laboratorio' : ''}',
+            style: AppTheme.body(size: 11.5, color: AppColors.muted),
+          ),
+          if (m.suspensionHastaAlta && m.suspensionMedica > 0) ...[
+            const SizedBox(height: 10),
+            GhostButton(
+              label: 'Pruebas neurológicas (${fmtDinero(m.costePruebasNeurologicas)})',
+              icon: Icons.psychology_alt,
+              color: AppColors.warning,
+              onPressed: m.money < m.costePruebasNeurologicas
+                  ? null
+                  : () => _recarga(() => _avisar(m.pasarPruebasNeurologicas())),
+            ),
+          ],
+        ],
+      ),
       if (f.chronicInjuries.isNotEmpty)
         PanelCard(
           etiqueta: 'Lesiones crónicas',
           icono: Icons.healing,
           acento: AppColors.danger,
           children: [
-            for (final ci in f.chronicInjuries)
-              Text(ci.displayName, style: AppTheme.body(size: 12.5, color: AppColors.danger)),
+            for (int i = 0; i < f.chronicInjuries.length; i++)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(children: [
+                  Expanded(
+                    child: Tx(f.chronicInjuries[i].displayName,
+                        style: AppTheme.body(size: 12.5, color: AppColors.danger)),
+                  ),
+                  SizedBox(
+                    width: 120,
+                    child: GhostButton(
+                      label: 'Operar',
+                      height: 32,
+                      onPressed: () => _recarga(() => _avisar(m.operarCronica(i))),
+                    ),
+                  ),
+                ]),
+              ),
+            Tx('Operar cuesta ${fmtDinero(m.costeDeCirugia)} (nada con seguro) y deja de baja unas semanas; '
+                'la lesión se va para siempre.',
+                style: AppTheme.body(size: 11.5, color: AppColors.muted)),
             const SizedBox(height: 6),
-            Text('${t('chronicCost')}${(f.chronicBurden * 5).clamp(0, 45)}${t('chronicCostTail')}',
+            Tx('${t('chronicCost')}${(f.chronicBurden * 5).clamp(0, 45)}${t('chronicCostTail')}',
                 style: AppTheme.body(size: 11.5, color: AppColors.muted)),
           ],
         ),
@@ -428,8 +1000,8 @@ extension _Movil on _HomeScreenState {
               child: Row(children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(item.name, style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
-                    Text(item.description, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+                    Tx(item.name, style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+                    Tx(item.description, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
                   ]),
                 ),
                 const SizedBox(width: 8),
@@ -458,7 +1030,7 @@ extension _Movil on _HomeScreenState {
         sectionIcon: Icons.school,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (nivel == 0) ...[
-            Text(t('noAcademy'), style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+            Tx(t('noAcademy'), style: AppTheme.body(size: 12.5, color: AppColors.muted)),
             const SizedBox(height: 10),
             CtaButton(
               label: 'Abrir academia (${fmtDinero(25000)})',
@@ -466,7 +1038,7 @@ extension _Movil on _HomeScreenState {
               onPressed: () => _recarga(() => _avisar(m.buildAcademy())),
             ),
           ] else ...[
-            Text('Nivel $nivel/3  ·  +${fmtDinero([800, 2000, 4500][nivel - 1])}/mes',
+            Tx('Nivel $nivel/3  ·  +${fmtDinero([800, 2000, 4500][nivel - 1])}/mes',
                 style: AppTheme.body(size: 13, color: AppColors.gold, weight: FontWeight.w700)),
             if (nivel < 3) ...[
               const SizedBox(height: 10),
@@ -482,9 +1054,9 @@ extension _Movil on _HomeScreenState {
         title: t('personalBrand'),
         sectionIcon: Icons.verified,
         child: m.hasPersonalBrand
-            ? Text(t('brandRegistered'), style: AppTheme.body(size: 13, color: AppColors.success))
+            ? Tx(t('brandRegistered'), style: AppTheme.body(size: 13, color: AppColors.success))
             : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text(t('registerBrand'), style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+                Tx(t('registerBrand'), style: AppTheme.body(size: 12.5, color: AppColors.muted)),
                 const SizedBox(height: 10),
                 CtaButton(
                   label: 'Registrar marca (${fmtDinero(15000)})',
@@ -508,24 +1080,81 @@ extension _Movil on _HomeScreenState {
         const SizedBox(width: 10),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(titulo, style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
-            Text(detalle, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+            Tx(titulo, style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+            Tx(detalle, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
           ]),
         ),
       ]),
     );
   }
 
+  /// Lo que va al calendario de la agenda.
+  List<EventoDeAgenda> _eventosDeAgenda() {
+    final m = widget.manager;
+    final List<EventoDeAgenda> l = [];
+    (int, int, int) dentroDe(int dias) {
+      final int abs = (m.year * 12 + m.month - 1) * 30 + m.week * 2 - 1 + dias;
+      final int mesAbs = abs ~/ 30;
+      return (mesAbs ~/ 12, mesAbs % 12 + 1, abs % 30 + 1);
+    }
+
+    final s = m.scheduledFight;
+    if (s != null) {
+      l.add(EventoDeAgenda(s.targetYear, s.targetMonth, s.targetWeek * 2, 'Pelea vs ${s.opponent.name}',
+          s.sede == null ? '' : s.sede!.nombre, AppColors.danger, Icons.sports_mma));
+      if (s.targetWeek * 2 > 2) {
+        l.add(EventoDeAgenda(s.targetYear, s.targetMonth, s.targetWeek * 2 - 2, 'Pesaje', 'vs ${s.opponent.name}',
+            AppColors.warning, Icons.monitor_weight));
+      }
+    }
+    final EventoProgramado? ev = m.eventoProgramado;
+    if (ev != null) {
+      l.add(EventoDeAgenda(ev.ano, ev.mes, ev.dia, ev.nombre, ev.ciudad, AppTheme.skin.ink, Icons.stadium));
+    }
+    for (final p in m.agendaDelEstablo) {
+      l.add(EventoDeAgenda(p.ano, p.mes, p.semana * 2, '${p.peleador} vs ${p.rival}', p.titulo ? 'Por el título' : '',
+          AppColors.cornerBlue, Icons.sports));
+    }
+    if (m.suspendido) {
+      final (a, me, d) = dentroDe(m.diasDeSuspension);
+      l.add(EventoDeAgenda(a, me, d, 'Fin de la suspensión', '', AppColors.warning, Icons.gavel));
+    }
+    for (final c in m.activeSponsors) {
+      final (a, me, _) = dentroDe(c.monthsRemaining * 30);
+      l.add(EventoDeAgenda(a, me, 30, 'Acaba el contrato con ${c.sponsor.name}', '', AppColors.gold, Icons.workspace_premium));
+    }
+    for (final inv in m.activeInvestments.where((i) => !i.hasLost)) {
+      final (a, me, _) = dentroDe(inv.monthsLeft * 30);
+      l.add(EventoDeAgenda(a, me, 30, inv.name, 'Vence la inversión', AppColors.success, Icons.trending_up));
+    }
+    if (m.objetivos.isNotEmpty) {
+      l.add(EventoDeAgenda(m.objetivosAno, 12, 30, 'Cierre de la temporada', 'Se cuentan los objetivos', AppColors.gold, Icons.flag));
+    }
+    return l;
+  }
+
   Widget _appAgenda() {
     final m = widget.manager;
     final s = m.scheduledFight;
     return _pagina([
+      CalendarioDeAgenda(ano: m.year, mes: m.month, hoy: m.week * 2, eventos: _eventosDeAgenda()),
+      const SizedBox(height: 14),
+      if (m.objetivos.isNotEmpty) _panelObjetivos(),
+      if (m.deberes != null) _panelDeberes(m.deberes!),
       if (s != null)
         _filaAgenda(Icons.sports_mma, 'Pelea vs ${s.opponent.name}',
-            '${s.dateString}  ·  en ${m.daysUntilFight()} días', color: AppColors.danger),
+            '${s.dateString}  ·  en ${m.daysUntilFight()} días${s.sede == null ? '' : '  ·  ${s.sede!.nombre}'}',
+            color: AppColors.danger),
+      if (m.suspendido)
+        _filaAgenda(Icons.gavel, 'Suspendido', m.textoSuspension, color: AppColors.warning),
       if (m.currentLeague != null)
-        _filaAgenda(Icons.assignment, 'Contrato con ${m.currentLeague!.name}',
-            'Quedan ${m.fightsLeftOnContract} de ${m.contractSize} peleas'),
+        _filaAgenda(
+            Icons.assignment,
+            'Contrato con ${m.currentLeague!.name}',
+            (m.contrato?.campeon ?? -1) == 1
+                ? '${traducir('Quedan ${m.fightsLeftOnContract} de ${m.contractSize} peleas')} · '
+                    '${traducir('con cláusula de campeón: con el cinturón se alarga')}'
+                : 'Quedan ${m.fightsLeftOnContract} de ${m.contractSize} peleas'),
       if (m.agentContract != null)
         _filaAgenda(Icons.business_center, 'Representante: ${m.currentAgent.name}',
             'Quedan ${m.agentContract!.monthsRemaining} meses'),
@@ -539,17 +1168,98 @@ extension _Movil on _HomeScreenState {
     ]);
   }
 
+  /// Los mensajes: una fila por persona, con lo último que te ha dicho.
+  /// Los objetivos del año: lo que se marca tu equipo, o tu pupilo.
+  Widget _panelObjetivos() {
+    final m = widget.manager;
+    final MarcadorDeTemporada marcador = m.marcadorDeTemporada;
+    final int hechos = m.objetivos.where((o) => o.cumplido).length;
+    return PanelCard(
+      etiqueta: 'Objetivos',
+      icono: Icons.flag,
+      acento: AppColors.gold,
+      children: [
+        Tx(
+          m.entrenando
+              ? 'Lo que quiere ${m.currentFighter.name.split(' ').first} en ${m.objetivosAno}: $hechos de ${m.objetivos.length}'
+              : 'Temporada ${m.objetivosAno}: $hechos de ${m.objetivos.length} cumplidos',
+          style: AppTheme.body(size: 12, color: AppColors.muted),
+        ),
+        const SizedBox(height: 4),
+        for (final o in m.objetivos)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(children: [
+              Icon(
+                o.cumplido ? Icons.check_circle : (o.fallado ? Icons.cancel : Icons.radio_button_unchecked),
+                size: 16,
+                color: o.cumplido ? AppColors.success : (o.fallado ? AppColors.danger : AppColors.muted),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Tx(textoDelObjetivo(o),
+                      style: AppTheme.body(
+                          size: 13,
+                          color: o.fallado ? AppColors.muted : AppColors.text,
+                          weight: FontWeight.w700)),
+                  Tx(
+                    o.cumplido
+                        ? 'Cumplido'
+                        : (o.fallado
+                            ? 'Fallado'
+                            : 'Premio: ${fmtDinero(premioDelObjetivo(o.tipo, m.currentLeague?.basePurse ?? 2000))} y reputación'),
+                    style: AppTheme.body(size: 11, color: AppColors.muted),
+                  ),
+                ]),
+              ),
+              const SizedBox(width: 8),
+              Tx(textoDelProgreso(o, marcador),
+                  style: AppTheme.stat(size: 13, color: o.cumplido ? AppColors.success : AppColors.chalk)),
+            ]),
+          ),
+        const SizedBox(height: 4),
+        Tx(
+          m.entrenando
+              ? 'Si los cumple, se fía más de ti. Los que no, al cerrar el año, le pesan.'
+              : 'Los que quedan sin cumplir al cerrar el año pesan en la moral.',
+          style: AppTheme.body(size: 11, color: AppColors.muted),
+        ),
+      ],
+    );
+  }
+
+  /// Lo que la esquina vio en la última pelea.
+  Widget _panelDeberes(Deberes d) {
+    return PanelCard(
+      etiqueta: 'Deberes',
+      icono: Icons.menu_book,
+      children: [
+        Tx(d.foco[0].toUpperCase() + d.foco.substring(1),
+            style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+        Tx(d.motivo, style: AppTheme.body(size: 12, color: AppColors.muted)),
+        const SizedBox(height: 4),
+        Tx(
+          'Entrena ${d.claves.map((k) => kSubSkillNames[k] ?? k).join(' o ')}: rinde un '
+          '${((kMejoraConDeberes - 1) * 100).round()}% más. Llevas ${d.sesiones} de $kSesionesDeDeberes sesiones; '
+          'quedan ${d.quedan * 2} días.',
+          style: AppTheme.body(size: 12),
+        ),
+      ],
+    );
+  }
+
   Widget _appLogros() {
     final m = widget.manager;
     final f = m.currentFighter;
+    // Los secretos (huevos.dart) van aparte y no se ven hasta conseguirlos.
+    final normales = Manager.achievementDefs.where((d) => d['secreto'] != true).toList();
+    final secretos = Manager.achievementDefs.where((d) => d['secreto'] == true).toList();
+    final int hechosNormales = normales.where((d) => m.unlockedAchievements.contains(d['id'])).length;
+    final int hechosSecretos = secretos.where((d) => m.unlockedAchievements.contains(d['id'])).length;
     return _pagina([
-      Padding(
-        padding: const EdgeInsets.only(bottom: AppSpace.md),
-        child: Text(
-          '${m.unlockedAchievements.length} de ${Manager.achievementDefs.length} desbloqueados',
-          style: AppTheme.body(size: 12.5, color: AppColors.muted),
-        ),
-      ),
+      AnilloDeLogros(hechos: hechosNormales, total: normales.length, secretos: hechosSecretos, totalSecretos: secretos.length),
+      const SizedBox(height: 12),
       if (m.kotsTrophies > 0)
         _filaAgenda(Icons.local_fire_department,
             '${m.kotsTrophies} ${m.kotsTrophies == 1 ? 'trofeo' : 'trofeos'} K.O.T.S.',
@@ -558,30 +1268,83 @@ extension _Movil on _HomeScreenState {
         _filaAgenda(Icons.emoji_events,
             '${f.titleWins} ${f.titleWins == 1 ? 'título' : 'títulos'} y ${f.titleDefenses} ${f.titleDefenses == 1 ? 'defensa' : 'defensas'}',
             'Cinturones de tu carrera', color: AppColors.gold),
-      for (final def in Manager.achievementDefs)
-        _filaLogro(def, m.unlockedAchievements.contains(def['id'])),
+      // Primero los conseguidos, como en las consolas.
+      RejillaDeLogros([
+        for (final hecho in [true, false])
+          for (final def in normales)
+            if (m.unlockedAchievements.contains(def['id']) == hecho)
+              InsigniaDeLogro(
+                id: def['id'] as String,
+                nombre: def['name'] as String,
+                descripcion: def['desc'] as String,
+                hecho: hecho,
+              ),
+      ]),
+      AppTheme.sectionHeader('Secretos'),
+      Padding(
+        padding: const EdgeInsets.only(bottom: AppSpace.sm),
+        child: Tx('$hechosSecretos de ${secretos.length} encontrados',
+            style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+      ),
+      RejillaDeLogros([
+        for (final def in secretos)
+          InsigniaDeLogro(
+            id: def['id'] as String,
+            nombre: def['name'] as String,
+            descripcion: def['desc'] as String,
+            hecho: m.unlockedAchievements.contains(def['id']),
+            secreto: true,
+          ),
+      ]),
     ]);
   }
 
-  Widget _filaLogro(Map<String, dynamic> def, bool hecho) {
-    final Color c = hecho ? AppColors.gold : AppColors.faint;
-    return OctaCard(
-      padding: const EdgeInsets.all(10),
-      margin: const EdgeInsets.only(bottom: 6),
-      cut: 7,
-      border: hecho ? AppColors.gold.withValues(alpha: 0.4) : null,
-      child: Row(children: [
-        Icon(hecho ? Icons.emoji_events : Icons.lock_outline, size: 18, color: c),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(def['name'] as String,
-                style: AppTheme.body(size: 12.5, color: hecho ? AppColors.text : AppColors.muted, weight: FontWeight.w700)),
-            Text(def['desc'] as String, style: AppTheme.body(size: 11, color: AppColors.muted)),
-          ]),
-        ),
-      ]),
-    );
+  /// La app escondida: lo que no sale en ninguna estadística oficial.
+  Widget _appVestuario() {
+    final m = widget.manager;
+    final f = m.currentFighter;
+    String miles(num n) =>
+        n.round().toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '.');
+    final int s = m.segundosEnLaJaula;
+    final String jaula = s >= 3600
+        ? '${s ~/ 3600} h ${(s % 3600) ~/ 60} min'
+        : '${s ~/ 60} min ${s % 60} s';
+    final int secretos = Manager.achievementDefs
+        .where((d) => d['secreto'] == true && m.unlockedAchievements.contains(d['id']))
+        .length;
+    final int totalSecretos = Manager.achievementDefs.where((d) => d['secreto'] == true).length;
+    return _pagina([
+      Tx('Lo que no sale en ninguna estadística oficial.',
+          style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+      const SizedBox(height: AppSpace.md),
+      _filaAgenda(Icons.sports_mma, '${miles(m.golpesDados)} golpes lanzados',
+          'En peleas profesionales. Encajados: ${miles(m.golpesRecibidos)}.'),
+      _filaAgenda(Icons.timer_outlined, jaula, 'Dentro de la jaula, contando cada asalto.'),
+      _filaAgenda(Icons.directions_run, '${miles(m.kmCorridos)} km corridos',
+          'Calentamientos, carrera continua y escaleras del barrio.'),
+      _filaAgenda(Icons.water_drop_outlined, '${kg(m.kilosCortados)} de agua sacados',
+          'En la sauna y con plásticos, semana de pelea tras semana de pelea.'),
+      _filaAgenda(Icons.fitness_center, '${m.trainingSessions} sesiones de entrenamiento',
+          'Y ${m.pesosFalladosCarrera} ${m.pesosFalladosCarrera == 1 ? 'peso fallado' : 'pesos fallados'} en la báscula.'),
+      _filaAgenda(Icons.people_outline, '${f.followerString} seguidores',
+          'Tu madre sigue siendo la que más comenta.'),
+      _filaAgenda(Icons.lock_open, '$secretos de $totalSecretos secretos encontrados',
+          secretos >= totalSecretos ? 'No queda nada por descubrir.' : 'Quedan cosas por descubrir.',
+          color: AppColors.gold),
+      AppTheme.sectionHeader('Créditos'),
+      OctaCard(
+        padding: const EdgeInsets.all(14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Tx(kNombreDelJuego, style: AppTheme.display(size: 20)),
+          const SizedBox(height: 6),
+          Tx(
+              'Hecho en España, entre semana y a deshoras. Diseñado, escrito y probado a golpes en un '
+              'emulador, pelea a pelea.\n\nGracias a quien ha llegado hasta aquí tocando donde no había '
+              'que tocar.',
+              style: AppTheme.body(size: 12.5, color: AppColors.silver, height: 1.45)),
+        ]),
+      ),
+    ]);
   }
 
   /// La memoria del deporte: quiénes se han ido mientras peleabas.
@@ -590,7 +1353,7 @@ extension _Movil on _HomeScreenState {
     Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (_) => Scaffold(
         backgroundColor: AppColors.bg,
-        appBar: AppBar(title: Text(titulo.toUpperCase(), style: AppTheme.display(size: 18))),
+        appBar: AppBar(title: Tx(titulo.toUpperCase(), style: AppTheme.display(size: 18))),
         body: ListView(padding: const EdgeInsets.fromLTRB(12, 10, 12, 30), children: hijos),
       ),
     ));
@@ -601,14 +1364,14 @@ extension _Movil on _HomeScreenState {
     final f = m.currentFighter;
     Widget cifra(int n, String etiqueta, Color color) => Expanded(
           child: Column(children: [
-            Text('$n', style: AppTheme.stat(size: 40, color: color)),
-            Text(etiqueta, style: AppTheme.label(size: 9)),
+            Tx('$n', style: AppTheme.stat(size: 40, color: color)),
+            Tx(etiqueta, style: AppTheme.label(size: 9)),
           ]),
         );
 
     _abrirPagina('Cara a cara', [
-      Text(c.nombre.toUpperCase(), style: AppTheme.display(size: 24)),
-      if (c.esRival) Text('Rival', style: AppTheme.body(size: 12.5, color: AppColors.danger)),
+      Tx(c.nombre.toUpperCase(), style: AppTheme.display(size: 24)),
+      if (c.esRival) Tx('Rival', style: AppTheme.body(size: 12.5, color: AppColors.danger)),
       const SizedBox(height: AppSpace.md),
       OctaCard(
         padding: const EdgeInsets.symmetric(vertical: 12),
@@ -636,7 +1399,7 @@ extension _Movil on _HomeScreenState {
             icon: Icons.replay,
             onPressed: () {
               final String respuesta = m.pedirRevancha(c.nombre);
-              ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Text(respuesta)));
+              ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Tx(respuesta)));
               _revision.value++;
             },
           ),
@@ -685,14 +1448,14 @@ extension _Movil on _HomeScreenState {
               const SizedBox(width: 10),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(l.nombre, style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
-                  Text('${l.liga}  ·  ${l.edad} años  ·  ${l.ano}',
+                  Tx(l.nombre, style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+                  Tx('${l.liga}  ·  ${l.edad} años  ·  ${l.ano}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.body(size: 11, color: AppColors.muted)),
                 ]),
               ),
-              Text(l.record, style: AppTheme.stat(size: 14, color: AppColors.silver)),
+              Tx(l.record, style: AppTheme.stat(size: 14, color: AppColors.silver)),
             ]),
           ),
     ]);

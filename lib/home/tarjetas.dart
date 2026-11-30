@@ -22,9 +22,9 @@ extension _Tarjetas on _HomeScreenState {
       icono: icono,
       acento: acento,
       children: [
-        Text(titulo.toUpperCase(), style: AppTheme.display(size: 18)),
+        Tx(NameOverrides.textoVisible(titulo).toUpperCase(), style: AppTheme.display(size: 18)),
         const SizedBox(height: 6),
-        Text(descripcion, style: AppTheme.body(size: 13, height: 1.45)),
+        Tx(NameOverrides.textoVisible(descripcion), style: AppTheme.body(size: 13, height: 1.45)),
         const SizedBox(height: 14),
         CtaButton(label: opcionA, height: 46, color: acento, onColor: AppColors.bg, onPressed: onA),
         if (opcionB != null) ...[
@@ -47,7 +47,7 @@ extension _Tarjetas on _HomeScreenState {
         child: const Icon(Icons.close, color: AppColors.muted, size: 16),
       ),
       children: [
-        Text(_moneyAdMsg, style: AppTheme.body(size: 13)),
+        Tx(_moneyAdMsg, style: AppTheme.body(size: 13)),
         const SizedBox(height: 10),
         CtaButton(
           label: 'Ver anuncio: $rewardLabel',
@@ -79,9 +79,11 @@ extension _Tarjetas on _HomeScreenState {
     _recarga(() => m.acceptLeagueOffer());
     _actualizarPiel();
     _autoSave();
-    if (Random().nextInt(100) < 30) {
+    // Un anuncio no corta el tutorial guiado.
+    if (!Tutorial.instancia.activo && AdService.hayRecompensado && Random().nextInt(100) < 30) {
       await AdService.showRewarded(
         context,
+        preguntar: true,
         title: isRenewal ? '¡Contrato renovado!' : '¡Bienvenido a la liga!',
         description: isRenewal
             ? 'Ve un anuncio y gana +5 de Reputación extra por renovación.'
@@ -92,11 +94,35 @@ extension _Tarjetas on _HomeScreenState {
     }
   }
 
+  /// La mesa de negociación de la oferta de liga. Al volver: firmar, dejarlo,
+  /// o nada (la mesa se queda como estaba, con su humor y sus rondas).
+  Future<void> _abrirMesa() async {
+    final bool? firmar = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(builder: (_) => MesaNegociacionScreen(manager: widget.manager)),
+    );
+    if (!mounted) return;
+    if (firmar == true) {
+      await _firmarLiga();
+    } else if (firmar == false) {
+      _recarga(() => widget.manager.declineLeagueOffer());
+      _actualizarPiel();
+      _autoSave();
+    } else {
+      _recarga(() {});
+      _autoSave();
+    }
+  }
+
   Widget _buildLeagueOfferCard() {
     final oferta = widget.manager.currentLeagueOffer!;
+    final bool negociable = Manager.sePuedeNegociar(oferta);
+    final terminos = widget.manager.terminosDe(oferta);
+    final mesa = oferta.mesa;
     final bool esGrande = oferta.league.acronym == 'DWC' || oferta.league.acronym == 'UFA';
     final colorLiga = PromoSkin.of(oferta.league.acronym);
-    final String etiqueta = oferta.isRenewal
+    final String etiqueta = oferta.anticipada
+        ? 'Contrato nuevo antes de tiempo'
+        : oferta.isRenewal
         ? 'Renovación'
         : (oferta.isFirstPro && oferta.purse == 0)
             ? 'IMAF'
@@ -112,31 +138,114 @@ extension _Tarjetas on _HomeScreenState {
       icono: esGrande ? Icons.workspace_premium : Icons.assignment,
       acento: esGrande ? AppColors.gold : colorLiga.ink,
       children: [
-        Text(oferta.league.name.toUpperCase(), style: AppTheme.display(size: 19)),
+        Tx(oferta.league.name.toUpperCase(), style: AppTheme.display(size: 19)),
         const SizedBox(height: 8),
         Row(children: [
-          _datoOferta(fmtDinero(oferta.purse), 'si ganas'),
-          const SizedBox(width: 18),
-          _datoOferta('${oferta.fights}', oferta.fights == 1 ? 'pelea' : 'peleas'),
-          const SizedBox(width: 18),
-          _datoOferta(oferta.league.acronym, oferta.league.region),
+          // El torneo amateur no tiene bolsa.
+          if (oferta.purse == 0)
+            _datoOferta('Amateur', 'sin bolsa')
+          else ...[
+            _datoOferta(fmtDinero(terminos.bolsa), 'por pelear'),
+            const SizedBox(width: 14),
+            _datoOferta('+${fmtDinero(terminos.bonus)}', 'si ganas'),
+          ],
+          const SizedBox(width: 14),
+          _datoOferta('${terminos.peleas}', terminos.peleas == 1 ? 'pelea' : 'peleas'),
+          const SizedBox(width: 14),
+          _datoOferta(oferta.league.siglas, oferta.league.region),
         ]),
+        if (oferta.otras.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Tx('También pujan por ti:', style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+          const SizedBox(height: 4),
+          for (int i = 0; i < oferta.otras.length; i++)
+            Pressable(
+              scale: 0.99,
+              onTap: () => _recarga(() => widget.manager.elegirOfertaDeLiga(i)),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(children: [
+                  const Icon(Icons.swap_horiz, size: 16, color: AppColors.gold),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Tx('${oferta.otras[i].league.name}  ·  ${oferta.otras[i].fights} '
+                        '${oferta.otras[i].fights == 1 ? 'pelea' : 'peleas'} a ${fmtDinero(oferta.otras[i].purse)}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.body(size: 12.5, color: AppColors.text)),
+                  ),
+                  Tx('VER', style: AppTheme.label(size: 10, color: AppColors.gold)),
+                ]),
+              ),
+            ),
+        ],
+        if (!reglasDe(oferta.league.acronym).unificadas) ...[
+          const SizedBox(height: 8),
+          Tx('Reglas propias: ${reglasDe(oferta.league.acronym).etiquetas.join(' · ')}.',
+              style: AppTheme.body(size: 11.5, color: AppColors.warning)),
+        ],
+        if (negociable) ...[
+          const SizedBox(height: 8),
+          Tx(
+              [
+                if (terminos.prima > 0) 'prima ${fmtDinero(terminos.prima)}',
+                if (terminos.escalada > 0) '+${terminos.escalada}% por victoria',
+                if (terminos.taquilla > 0) '${terminos.taquilla}% de taquilla',
+                if (terminos.campeon == 1) 'cláusula de campeón',
+                if (terminos.exclusividad > 0) '${terminos.exclusividad} días de exclusiva',
+              ].join(' · '),
+              style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+          if (mesa != null && mesa.cerrada && !mesa.seLevantan) ...[
+            const SizedBox(height: 6),
+            TagChip(mesa.acuerdo ? 'Acuerdo cerrado en la mesa' : 'Su última oferta, sobre la mesa',
+                color: mesa.acuerdo ? AppColors.success : AppColors.gold),
+          ] else if (mesa != null && mesa.ronda > 0) ...[
+            const SizedBox(height: 6),
+            TagChip('Mesa abierta: ronda ${mesa.ronda} de ${mesa.maxRondas}', color: AppColors.cornerBlue),
+          ],
+        ],
         if (oferta.league.acronym == 'DWC') ...[
           const SizedBox(height: 10),
-          Text(t('oneFightDeal'), style: AppTheme.body(size: 12, color: AppColors.gold)),
+          Tx(t('oneFightDeal'), style: AppTheme.body(size: 12, color: AppColors.gold)),
+          if (oferta.rival != null) ...[
+            const SizedBox(height: 8),
+            // El rival viene en el contrato: firmar es aceptar esta pelea, y
+            // ya no se puede rechazar.
+            Tx('Rival: ${oferta.rival!.name} (${oferta.rival!.wins}-${oferta.rival!.losses}-${oferta.rival!.draws})',
+                style: AppTheme.body(size: 13)),
+            Tx('Firmar es aceptar la pelea: en la Contender no se rechaza.',
+                style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+            const SizedBox(height: 6),
+            GhostButton(
+              label: t('viewRival'),
+              icon: Icons.person_search,
+              height: 36,
+              onPressed: () => _showRivalInfoDialog(oferta.rival!),
+            ),
+          ],
         ],
         if (oferta.isFirstPro) ...[
           const SizedBox(height: 10),
-          Text(t('firstProContract'), style: AppTheme.body(size: 12, color: AppColors.muted)),
+          Tx(t('firstProContract'), style: AppTheme.body(size: 12, color: AppColors.muted)),
         ],
         const SizedBox(height: 12),
+        if (negociable) ...[
+          GhostButton(
+            label: mesa != null && mesa.cerrada ? 'Ver la mesa' : 'Negociar',
+            icon: Icons.handshake,
+            height: 42,
+            color: AppColors.gold,
+            onPressed: _abrirMesa,
+          ),
+          const SizedBox(height: 8),
+        ],
         if (oferta.isFirstPro)
           CtaButton(label: t('signProContract'), height: 46, onPressed: _firmarLiga)
         else
           Row(children: [
             Expanded(
               child: GhostButton(
-                label: 'Rechazar',
+                label: oferta.anticipada ? 'Seguir con el mío' : 'Rechazar',
                 onPressed: () {
                   _recarga(() => widget.manager.declineLeagueOffer());
                   _actualizarPiel();
@@ -154,8 +263,8 @@ extension _Tarjetas on _HomeScreenState {
   Widget _datoOferta(String valor, String etiqueta) {
     return Flexible(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(valor, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.stat(size: 18, color: AppColors.gold)),
-        Text(etiqueta, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 11, color: AppColors.muted)),
+        Tx(valor, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.stat(size: 18, color: AppColors.gold)),
+        Tx(etiqueta, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 11, color: AppColors.muted)),
       ]),
     );
   }
@@ -174,12 +283,12 @@ extension _Tarjetas on _HomeScreenState {
       etiqueta: etiqueta,
       icono: icono,
       children: [
-        Text(nombre.toUpperCase(), style: AppTheme.display(size: 17)),
+        Tx(nombre.toUpperCase(), style: AppTheme.display(size: 17)),
         const SizedBox(height: 4),
-        Text(texto, style: AppTheme.body(size: 12.5)),
+        Tx(texto, style: AppTheme.body(size: 12.5)),
         if (detalle != null) ...[
           const SizedBox(height: 4),
-          Text(detalle, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+          Tx(detalle, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
         ],
         const SizedBox(height: 12),
         Row(children: [
@@ -211,6 +320,37 @@ extension _Tarjetas on _HomeScreenState {
     );
   }
 
+  /// La promotora quiere ejercer la cláusula de campeón: sigues y defiendes, o
+  /// dejas el cinturón vacante para irte.
+  Widget _tarjetaClausulaDeCampeon() {
+    final m = widget.manager;
+    final String liga = m.currentLeague?.name ?? '';
+    return PanelCard(
+      key: const Key('tarjetaClausula'),
+      etiqueta: 'Cláusula de campeón',
+      icono: Icons.emoji_events,
+      acento: AppColors.gold,
+      children: [
+        Tx('${traducir(liga)} ${traducir('quiere alargar tu contrato una pelea más, con la bolsa un 10% más alta. Con el cinturón, la única forma de irte es dejarlo vacante.')}',
+            style: AppTheme.body(size: 13, color: AppColors.text, height: 1.35)),
+        const SizedBox(height: 12),
+        CtaButton(
+          key: const Key('seguirConElCinturon'),
+          label: 'Seguir y defender',
+          icon: Icons.shield,
+          onPressed: () => _recarga(() => _resultadoTexto = m.aceptarClausulaDeCampeon()),
+        ),
+        const SizedBox(height: 8),
+        GhostButton(
+          key: const Key('dejarElCinturon'),
+          label: 'Dejar el cinturón e irte',
+          icon: Icons.logout,
+          onPressed: () => _recarga(() => _resultadoTexto = m.dejarElCinturonEIrte()),
+        ),
+      ],
+    );
+  }
+
   Widget _buildAgentRenewalNotifCard() {
     final m = widget.manager;
     final offer = m.pendingAgentRenewalOffer!;
@@ -235,6 +375,63 @@ extension _Tarjetas on _HomeScreenState {
     );
   }
 
+  /// Las opciones de rival que deja la promotora, una por botón. La elegida es
+  /// la que se ve en el cartel y la que se acepta.
+  Widget _elegirRival(FightOffer oferta) {
+    final m = widget.manager;
+    // Siempre en el mismo orden, para que la elegida no salte de sitio.
+    const orden = ['Su propuesta', 'El salto', 'La bolsa', 'La cómoda'];
+    final List<FightOffer> todas = [oferta, ...oferta.otras]
+      ..sort((a, b) => orden.indexOf(a.etiqueta ?? '').compareTo(orden.indexOf(b.etiqueta ?? '')));
+    String detalle(FightOffer o) =>
+        '${o.opponent.rank >= 1 && o.opponent.rank <= 15 ? '#${o.opponent.rank}' : 'NR'}  ·  ${fmtDinero(o.purse)}';
+    return Row(children: [
+      for (int i = 0; i < todas.length; i++) ...[
+        if (i > 0) const SizedBox(width: 6),
+        Expanded(
+          child: OctaCard(
+            margin: EdgeInsets.zero,
+            padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+            border: identical(todas[i], oferta) ? AppTheme.skin.ink : null,
+            onTap: identical(todas[i], oferta)
+                ? null
+                : () => _recarga(() => m.elegirOpcion(oferta.otras.indexOf(todas[i]))),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx((todas[i].etiqueta ?? '').toUpperCase(),
+                  maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.label(size: 9)),
+              const SizedBox(height: 2),
+              Tx(todas[i].opponent.name.split(' ').last,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
+              Tx(detalle(todas[i]),
+                  maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 10.5, color: AppColors.muted)),
+            ]),
+          ),
+        ),
+      ],
+    ]);
+  }
+
+  /// Dónde sería la pelea: en casa o fuera, y lo que costaría el viaje.
+  Widget _lineaSede(Sede s) {
+    final m = widget.manager;
+    final bool casa = s.pais == m.paisDelJugador;
+    final int horas = horasDeDiferencia(s, m.paisDeBase);
+    final bool viaje = viajeQueSeNota(s, m.paisDelJugador);
+    final List<String> partes = [
+      casa ? 'en casa, con el público de tu lado' : 'fuera de casa',
+      if (horas >= kHorasDeJetLag) '$horas h de diferencia',
+      if (s.altitud >= kAltitudQueSeNota) '${s.altitud} m de altitud',
+    ];
+    final Color c = casa ? AppColors.success : (viaje ? AppColors.warning : AppColors.muted);
+    return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Icon(Icons.place, size: 15, color: c),
+      const SizedBox(width: 8),
+      Expanded(child: Tx('${s.nombre}: ${partes.join(' · ')}.', style: AppTheme.body(size: 12, color: c))),
+    ]);
+  }
+
   Widget _buildFightOfferCard() {
     final m = widget.manager;
     final oferta = m.currentOffer!;
@@ -254,13 +451,23 @@ extension _Tarjetas on _HomeScreenState {
         FightPoster(
           tu: m.currentFighter,
           rival: opponent,
-          cabecera: oferta.peso != null
+          cabecera: oferta.granPrix
+              ? '${oferta.etiqueta ?? 'Torneo'}  ·  ${opponent.rankString}'
+              : oferta.superpelea
+              ? 'Superpelea  ·  campeón de ${oferta.rivalLiga}'
+              : oferta.peso != null
               ? 'Una noche en ${nombrePeso(oferta.peso!).toLowerCase()}  ·  #${opponent.rank}'
               : (sinRanking ? 'Oferta de pelea' : 'Oferta de pelea  ·  rival ${opponent.rankString}'),
           pie: '${fmtDinero(oferta.purse)}  ·  Día ${oferta.targetWeek * 2}, mes ${oferta.targetMonth} / ${oferta.targetYear}',
-          trailing: rivalidad == null ? null : TagChip(rivalidad, color: AppColors.danger),
+          trailing: m.esCompanero(opponent.name)
+              ? const TagChip('Compañero', color: AppColors.warning)
+              : (rivalidad == null ? null : TagChip(rivalidad, color: AppColors.danger)),
         ),
         const SizedBox(height: 8),
+        if (oferta.otras.isNotEmpty) ...[
+          _elegirRival(oferta),
+          const SizedBox(height: 8),
+        ],
         OctaCard(
           margin: EdgeInsets.zero,
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
@@ -268,15 +475,83 @@ extension _Tarjetas on _HomeScreenState {
             TaleOfTheTape(tu: m.currentFighter, rival: opponent, compacta: true),
             const SizedBox(height: 8),
             if (oferta.peso != null) ...[
-              Text('Pelea de una sola noche en ${nombrePeso(oferta.peso!).toLowerCase()} '
+              Tx('Pelea de una sola noche en ${nombrePeso(oferta.peso!).toLowerCase()} '
                   '(límite ${limiteKg(oferta.peso!).toStringAsFixed(1)} kg): no cambia tu ranking ni el suyo.',
                   style: AppTheme.body(size: 12, color: AppColors.warning)),
               const SizedBox(height: 6),
             ],
             _previsionDePeso(oferta),
             const SizedBox(height: 6),
+            if (m.isProfessional && !oferta.superpelea && !oferta.granPrix) ...[
+              Row(children: [
+                const Icon(Icons.event_seat, size: 15, color: AppColors.muted),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Tx(
+                    '${m.eventoEn(oferta.targetYear, oferta.targetMonth, oferta.targetWeek, rival: opponent)}  ·  '
+                    '${nombreDePosicion(m.posicionDe(opponent, ano: oferta.targetYear, mes: oferta.targetMonth, semana: oferta.targetWeek))}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.body(size: 12, color: AppColors.text, weight: FontWeight.w600),
+                  ),
+                ),
+              ]),
+              const SizedBox(height: 6),
+            ],
+            if (m.isProfessional && !oferta.superpelea) ...[
+              Builder(builder: (_) {
+                final p = m.pronosticosContra(opponent,
+                    ano: oferta.targetYear, mes: oferta.targetMonth, semana: oferta.targetWeek);
+                final int conmigo = p.where((x) => x.conmigo).length;
+                return Tx(
+                  conmigo * 2 > p.length
+                      ? 'Los expertos: $conmigo de ${p.length} irían contigo.'
+                      : 'Los expertos: ${p.length - conmigo} de ${p.length} irían con él.',
+                  style: AppTheme.body(size: 12, color: AppColors.muted),
+                );
+              }),
+              const SizedBox(height: 6),
+            ],
+            if (oferta.sede != null) ...[
+              _lineaSede(oferta.sede!),
+              const SizedBox(height: 6),
+            ],
+            if (!oferta.superpelea && !reglasDe(m.currentLeague?.acronym).unificadas) ...[
+              Tx(reglasDe(m.currentLeague?.acronym).explicacion.join(' '),
+                  style: AppTheme.body(size: 12, color: AppColors.warning)),
+              const SizedBox(height: 6),
+            ],
+            if (m.esCompanero(opponent.name)) ...[
+              Tx('${opponent.name} entrena contigo en ${m.gimnasioDeLosCompaneros}. Rechazarla no tiene '
+                  'castigo; aceptarla rompe el equipo.',
+                  style: AppTheme.body(size: 12, color: AppColors.danger)),
+              const SizedBox(height: 6),
+            ],
+            Tx(
+              '${comoLoVen(m.cuotaContra(opponent))}: tú ${textoCuota(m.cuotaContra(opponent))}, él '
+              '${textoCuota(cuotas(probabilidadDeGanar(m.currentFighter, opponent)).$2)}.',
+              style: AppTheme.body(size: 12, color: AppColors.muted),
+            ),
+            const SizedBox(height: 6),
+            if (oferta.granPrix) ...[
+              Tx('Pelea del torneo: cuenta en tu récord y en el ranking. Si la rechazas, dejas el torneo.',
+                  style: AppTheme.body(size: 12, color: AppColors.gold)),
+              const SizedBox(height: 6),
+            ],
+            if (oferta.superpelea) ...[
+              Tx('Campeón contra campeón, a cinco asaltos. No hay cinturón ni ranking en juego: es dinero y '
+                  'legado. Ganar dice quién es el mejor del peso; perder no te quita el título.',
+                  style: AppTheme.body(size: 12, color: AppColors.gold)),
+              const SizedBox(height: 6),
+            ],
+            if (oferta.pocoAviso) ...[
+              Tx('Con días de aviso: sin campamento entero y con el corte encima. La promotora te lo '
+                  'agradecerá ganes o pierdas.',
+                  style: AppTheme.body(size: 12, color: AppColors.warning)),
+              const SizedBox(height: 6),
+            ],
             // Antes se cobraba la bolsa entera pasara lo que pasara.
-            Text('Cobras ${fmtDinero(oferta.purse)} si ganas y ${fmtDinero(oferta.purse ~/ 2)} '
+            Tx('Cobras ${fmtDinero(oferta.purse)} si ganas y ${fmtDinero(oferta.purse ~/ 2)} '
                 'si pierdes, antes de la comisión del agente.',
                 style: AppTheme.body(size: 11.5, color: AppColors.muted)),
             const SizedBox(height: 10),
@@ -288,8 +563,8 @@ extension _Tarjetas on _HomeScreenState {
             ),
             const SizedBox(height: 8),
             Row(children: [
-              // En el torneo IMAF la pelea es obligatoria: no se puede rechazar.
-              if (m.isProfessional) ...[
+              // En el torneo IMAF y en la Contender la pelea es obligatoria.
+              if (m.isProfessional && m.currentLeague?.acronym != 'DWC') ...[
                 Expanded(
                   child: GhostButton(
                     label: 'Rechazar (${3 - m.rejectedFights})',
@@ -300,7 +575,7 @@ extension _Tarjetas on _HomeScreenState {
               ],
               Expanded(
                 child: CtaButton(
-                  label: m.isProfessional ? 'Aceptar' : 'Aceptar (obligatorio)',
+                  label: m.isProfessional && m.currentLeague?.acronym != 'DWC' ? 'Aceptar' : 'Aceptar (obligatorio)',
                   height: 44,
                   onPressed: () {
                     Haptics.confirma();
@@ -329,7 +604,7 @@ extension _Tarjetas on _HomeScreenState {
       Corte.duro => AppColors.warning,
       _ => AppColors.danger,
     };
-    return Text(
+    return Tx(
       grado == Corte.ninguno
           ? 'Pesas ${kg(m.pesoNatural)}: darías el peso sin cortar.'
           : 'Con ${avances * 2} días de aviso llegarías al pesaje con ${kg(llegada)}: ${pct1(pct)} de agua '
@@ -339,6 +614,86 @@ extension _Tarjetas on _HomeScreenState {
   }
 
   /// Torneo K.O.T.S. en curso. Compacto: no puede pedir scroll.
+  /// El torneo de la promotora: ronda, quién sigue y el premio.
+  Widget _bandaTorneo() {
+    final m = widget.manager;
+    final GrandPrix gp = m.granPrix!;
+    final FormatoGP? f = kGrandPrix[gp.liga];
+    final String nombre = f == null ? 'Torneo' : '${f.nombre[0].toUpperCase()}${f.nombre.substring(1)}';
+    final String? rival = gp.rivalDe(m.currentFighter.name);
+    return PanelCard(
+      etiqueta: '$nombre ${gp.ano}',
+      icono: Icons.emoji_events,
+      acento: AppColors.gold,
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
+      children: [
+        Row(children: [
+          for (int i = 0; i < kRondasGP.length; i++) ...[
+            if (i > 0) const SizedBox(width: 6),
+            Expanded(child: _faseKots(kRondasGP[i], activa: gp.ronda == i, hecha: gp.ronda > i)),
+          ],
+        ]),
+        const SizedBox(height: 7),
+        Tx(
+          '${gp.vivos.length} siguen en el cuadro'
+          '${rival == null ? '' : '  ·  tu rival: $rival'}'
+          '${f == null ? '' : '  ·  premio ${fmtDinero(f.premio)}'}',
+          style: AppTheme.body(size: 11.5, color: AppColors.muted),
+        ),
+      ],
+    );
+  }
+
+  /// El campeonato nacional: semifinal o final, y contra quién.
+  Widget _bandaNacional() {
+    final CampeonatoNacional n = widget.manager.nacional!;
+    return PanelCard(
+      etiqueta: n.nombre,
+      icono: Icons.flag,
+      acento: AppColors.gold,
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
+      children: [
+        Row(children: [
+          Expanded(child: _faseKots('Semifinal', activa: n.fase == 0, hecha: n.fase > 0)),
+          const SizedBox(width: 6),
+          Expanded(child: _faseKots('Final', activa: n.fase == 1, hecha: false)),
+        ]),
+        const SizedBox(height: 7),
+        Tx('Peleas oficiales que cuentan en tu récord. El campeón se lleva '
+            '${fmtDinero(premioNacional(widget.manager.currentLeague?.basePurse ?? 800))}.',
+            style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+      ],
+    );
+  }
+
+  /// El reality: en qué fase estás y con qué equipo.
+  Widget _bandaReality() {
+    final Reality r = widget.manager.reality!;
+    return PanelCard(
+      etiqueta: kNombreReality,
+      icono: Icons.live_tv,
+      acento: AppColors.gold,
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
+      children: [
+        Row(children: [
+          for (int i = 0; i < kFasesReality.length; i++) ...[
+            if (i > 0) const SizedBox(width: 4),
+            Expanded(child: _faseKots(kFasesReality[i], activa: r.fase == i, hecha: r.fase > i)),
+          ],
+        ]),
+        const SizedBox(height: 7),
+        Tx(
+          r.fase == 0
+              ? 'Gana la pelea de entrada y entras en la casa.'
+              : r.esLaFinal
+                  ? 'La final es oficial, en directo en la UFA. Quien gana, firma por la UFA.'
+                  : 'En la casa, equipo de ${r.entrenador}. A dos asaltos y sin récord oficial.',
+          style: AppTheme.body(size: 11.5, color: AppColors.muted),
+        ),
+      ],
+    );
+  }
+
   Widget _buildKotsBanner() {
     final m = widget.manager;
     final bool esFinal = m.kotsRound == 1;
@@ -357,11 +712,11 @@ extension _Tarjetas on _HomeScreenState {
           Expanded(child: _faseKots('Gran final', activa: esFinal, hecha: false)),
         ]),
         const SizedBox(height: 7),
-        Text('${t('kotsNoRecord')}${t('kotsNoRecordTail')}',
+        Tx('${t('kotsNoRecord')}${t('kotsNoRecordTail')}',
             style: AppTheme.body(size: 11.5, color: AppColors.muted)),
         if (m.kotsUFARisk) ...[
           const SizedBox(height: 6),
-          Text(t('ufaForbids'), style: AppTheme.body(size: 11.5, color: AppColors.danger)),
+          Tx(t('ufaForbids'), style: AppTheme.body(size: 11.5, color: AppColors.danger)),
         ],
       ],
     );
@@ -381,7 +736,12 @@ extension _Tarjetas on _HomeScreenState {
           Icon(Icons.check, color: c, size: 12),
           const SizedBox(width: 4),
         ],
-        Text(texto.toUpperCase(), style: AppTheme.display(size: 11, color: c)),
+        Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Tx(texto.toUpperCase(), maxLines: 1, style: AppTheme.display(size: 11, color: c)),
+          ),
+        ),
       ]),
     );
   }

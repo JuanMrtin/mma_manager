@@ -40,7 +40,7 @@ CONFIG_PLUMA = {
     # Ranking oficial de la UFC, 3-11-2026 (ufc.com, primer bloque), con los
     # nombres de la base: Patricio Freire es "Patricio Pitbull" en ufc.com.
     'ufa_top': ['Movsar Evloev', 'Diego Lopes', 'Lerone Murphy', 'Aljamain Sterling', 'Jean Silva',
-                'Yair Rodriguez', 'Arnold Allen', 'Youssef Zalal', 'Kevin Vallejos', 'Steve Garcia',
+                'Arnold Allen', 'Yair Rodriguez', 'Youssef Zalal', 'Kevin Vallejos', 'Steve Garcia',
                 'Aaron Pico', 'Melquizael Costa', 'Brian Ortega', 'Patricio Freire', 'David Onama'],
     'titulo': 'PESO PLUMA, PRIMERA PASADA (noviembre de 2026)',
     # El pluma estaba en la escala antigua (la UFA, en 85 de media): se pasa a la

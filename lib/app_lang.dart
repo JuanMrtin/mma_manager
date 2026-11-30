@@ -13,6 +13,7 @@
 //   2. usa `t('miClave')` donde antes ponías la cadena en español.
 //
 // Si falta un idioma para una clave, cae a español en vez de romper.
+import 'package:flutter/widgets.dart' show ValueNotifier, WidgetsBinding;
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Idiomas que el juego OFRECE. En el diccionario hay además traducciones
@@ -30,21 +31,37 @@ const String _clavePrefs = 'mma_manager_lang_v1';
 String _appLang = 'es';
 String get appLang => _appLang;
 
-/// Carga el idioma guardado. Se llama una vez en `main()`.
+/// Avisa cuando cambia el idioma: la app se repinta con él (ver `IdiomaScope`
+/// en lib/widgets/tx.dart).
+final ValueNotifier<String> cambiosDeIdioma = ValueNotifier<String>('es');
+
+/// Carga el idioma guardado. Se llama una vez en `main()`. La primera vez,
+/// sin nada guardado, sale del idioma del móvil.
 Future<void> cargarIdioma() async {
   try {
     final p = await SharedPreferences.getInstance();
     final code = p.getString(_clavePrefs);
-    if (code != null && kIdiomas.contains(code)) _appLang = code;
+    _appLang = code != null && kIdiomas.contains(code) ? code : idiomaDelDispositivo();
   } catch (_) {
     _appLang = 'es';
   }
+  cambiosDeIdioma.value = _appLang;
+}
+
+/// El idioma que toca según el del móvil: el mismo si el juego lo tiene,
+/// español para las otras lenguas de España e inglés para el resto.
+String idiomaDelDispositivo() {
+  final String movil = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+  if (kIdiomas.contains(movil)) return movil;
+  if (const {'ca', 'gl', 'eu'}.contains(movil)) return 'es';
+  return 'en';
 }
 
 /// Cambia el idioma y lo deja guardado para el próximo arranque.
 Future<void> setLang(String code) async {
   if (!kIdiomas.contains(code)) return;
   _appLang = code;
+  cambiosDeIdioma.value = code;
   try {
     final p = await SharedPreferences.getInstance();
     await p.setString(_clavePrefs, code);
@@ -56,7 +73,15 @@ Future<void> setLang(String code) async {
 /// Texto traducido. Sin traducción para el idioma activo, cae a español; sin
 /// clave, devuelve la propia clave para que el hueco se vea en pantalla en
 /// vez de quedar en blanco.
-String t(String key) => _tr[key]?[_appLang] ?? _tr[key]?['es'] ?? key;
+String t(String key) {
+  final s = _tr[key]?[_appLang] ?? _tr[key]?['es'] ?? key;
+  return retocarTexto == null ? s : retocarTexto!(s);
+}
+
+/// Retoque de los textos que se enseñan: lo pone NameOverrides cuando hay
+/// promotoras renombradas (paquetes de la comunidad o el editor), para que
+/// "la UFA" salga con las siglas que se ven. Null: nada que retocar.
+String Function(String)? retocarTexto;
 
 /// Texto traducido **con huecos**.
 ///
@@ -147,7 +172,7 @@ final Map<String, Map<String, String>> _tr = {
   'tabRanking': {'es':'Ranking','en':'Ranking','fr':'Classement','de':'Rangliste','pt':'Ranking','ja':'ランキング','ko':'랭킹','ru':'Рейтинг'},
   'tabSocial': {'es':'Social','en':'Social','fr':'Réseaux','de':'Sozial','pt':'Social','ja':'SNS','ko':'소셜','ru':'Соцсети'},
   'privacyBody': {'es':'Datos que se guardan: no hay cuenta ni registro. La partida se guarda solo en tu dispositivo y no se envía a ningún servidor nuestro.\n\nAnuncios: Google AdMob puede usar el identificador de publicidad y datos técnicos (modelo, idioma, país aproximado). En la UE y Reino Unido se pide consentimiento al iniciar, y puede cambiarse en Ajustes.\n\nRegistro de errores: se queda en tu dispositivo y solo tú puedes verlo, en Ajustes.\n\nMenores: el juego no está dirigido a menores de 13 años.\n\nBorrar datos: Ajustes, Borrar partida, o desinstala la app. El identificador de publicidad se restablece en los ajustes del dispositivo.','en':'Data stored: there is no account or sign-up. Your game is stored only on your device and is not sent to any server of ours.\n\nAds: Google AdMob may use the advertising ID and technical data (model, language, approximate country). In the EU and UK consent is requested at launch and can be changed in Settings.\n\nError log: stays on your device and only you can see it, in Settings.\n\nChildren: the game is not directed at children under 13.\n\nDeleting data: Settings, Delete game, or uninstall the app. Reset the advertising ID in your device settings.','pt':'Dados guardados: não há conta nem registro. O jogo fica salvo apenas no seu dispositivo e não é enviado a nenhum servidor nosso.\n\nAnúncios: o Google AdMob pode usar o identificador de publicidade e dados técnicos (modelo, idioma, país aproximado). Na UE e no Reino Unido o consentimento é pedido ao iniciar e pode ser alterado em Ajustes.\n\nRegistro de erros: fica no seu dispositivo e só você pode vê-lo, em Ajustes.\n\nCrianças: o jogo não se destina a menores de 13 anos.\n\nApagar dados: Ajustes, Apagar jogo, ou desinstale o app. O identificador de publicidade é redefinido nas configurações do dispositivo.'},
-  'termsBody': {'es':'MMA Manager es un juego de simulación para entretenimiento. Los peleadores, promotoras y resultados son ficticios: cualquier parecido con la realidad es casual.\n\nEl juego se ofrece tal cual, sin garantías. Tu progreso se guarda en tu dispositivo: si desinstalas la app o borras sus datos, se pierde.\n\nEl juego incluye anuncios de terceros, sujetos a sus propias condiciones.','en':'MMA Manager is a simulation game for entertainment. Fighters, promotions and results are fictional: any resemblance to reality is coincidental.\n\nThe game is provided as is, without warranty. Your progress is stored on your device: if you uninstall the app or clear its data, it is lost.\n\nThe game includes third-party ads, subject to their own terms.','pt':'MMA Manager é um jogo de simulação para entretenimento. Lutadores, promotoras e resultados são fictícios: qualquer semelhança com a realidade é coincidência.\n\nO jogo é oferecido como está, sem garantias. Seu progresso fica salvo no seu dispositivo: se você desinstalar o app ou apagar os dados, ele se perde.\n\nO jogo inclui anúncios de terceiros, sujeitos às próprias condições.'},
+  'termsBody': {'es':'BeStar MMA es un juego de simulación para entretenimiento. Los peleadores, promotoras y resultados son ficticios: cualquier parecido con la realidad es casual.\n\nEl juego se ofrece tal cual, sin garantías. Tu progreso se guarda en tu dispositivo: si desinstalas la app o borras sus datos, se pierde.\n\nEl juego incluye anuncios de terceros, sujetos a sus propias condiciones.','en':'BeStar MMA is a simulation game for entertainment. Fighters, promotions and results are fictional: any resemblance to reality is coincidental.\n\nThe game is provided as is, without warranty. Your progress is stored on your device: if you uninstall the app or clear its data, it is lost.\n\nThe game includes third-party ads, subject to their own terms.','pt':'BeStar MMA é um jogo de simulação para entretenimento. Lutadores, promotoras e resultados são fictícios: qualquer semelhança com a realidade é coincidência.\n\nO jogo é oferecido como está, sem garantias. Seu progresso fica salvo no seu dispositivo: se você desinstalar o app ou apagar os dados, ele se perde.\n\nO jogo inclui anúncios de terceiros, sujeitos às próprias condições.'},
   'terms': {'es':'Términos de Uso','en':'Terms of Use','fr':'Conditions d\'utilisation','de':'Nutzungsbedingungen','pt':'Termos de Uso','ja':'利用規約','ko':'이용약관','ru':'Условия использования'},
   'version': {'es':'Versión','en':'Version','fr':'Version','de':'Version','pt':'Versão','ja':'バージョン','ko':'버전','ru':'Версия'},
   'vibration': {'es':'Vibración','en':'Vibration','fr':'Vibration','de':'Vibration','pt':'Vibração','ja':'バイブレーション','ko':'진동','ru':'Вибрация'},

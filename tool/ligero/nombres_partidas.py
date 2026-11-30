@@ -1,4 +1,4 @@
-"""Lleva a lib/nombres_reales.dart los renombres de esta pasada del ligero,
+"""Lleva a tool/nombres/nombres_abril.dart los renombres de esta pasada del ligero,
 para que una partida guardada con los nombres de antes pase a los reales.
 
 Uso:
@@ -15,7 +15,7 @@ import re
 import sys
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-DART = os.path.join(RAIZ, 'lib', 'nombres_reales.dart')
+DART = os.path.join(RAIZ, 'tool', 'nombres', 'nombres_abril.dart')
 APLICADAS = os.path.join(RAIZ, 'tool', 'nombres', 'aplicadas.tsv')
 
 

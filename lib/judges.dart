@@ -132,7 +132,11 @@ class Juez {
       l.control * 0.45 * lucha;
 
   /// Puntúa un asalto: (nota de A, nota de B), sin deducciones.
-  (int, int) puntuar(ResumenAsalto r, Random rng) {
+  ///
+  /// [sesgo] es el público: 1 si A pelea en casa, -1 si es B. Solo cuenta en
+  /// los asaltos que el primer criterio no separa, que es donde los jueces
+  /// reales se dejan llevar por la grada.
+  (int, int) puntuar(ResumenAsalto r, Random rng, {double sesgo = 0}) {
     final double efA = _efectivo(r.a);
     final double efB = _efectivo(r.b);
     final double real = efA - efB;
@@ -144,6 +148,7 @@ class Juez {
     // Solo si el primer criterio no los separa se mira el siguiente.
     if (vista.abs() < _parejo) {
       vista += (r.a.presion - r.b.presion) * 1.6 * presion;
+      vista += sesgo * _empujeDelPublico;
     }
     if (vista.abs() < 1.0) {
       vista += (r.a.control - r.b.control) * 0.15;
@@ -187,6 +192,7 @@ class Juez {
 
   // Calibrados contra las tarjetas reales: el reparto está en DATABASE_AUDIT.md.
   static const double _parejo = 7;
+  static const double _empujeDelPublico = 2.5;
   static const double _tablas = 0.35;
   static const double _danoGrave = 52;
   static const double _danoCaida = 30;

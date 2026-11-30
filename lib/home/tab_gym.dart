@@ -13,10 +13,17 @@ extension _TabGym on _HomeScreenState {
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 20),
+      // Con el tutorial, todo montado: así se puede enfocar lo de más abajo.
+      cacheExtent: Tutorial.instancia.activo ? 6000 : null,
       children: [
         AppTheme.screenHeader(
           enCamp ? 'Training camp' : 'Gimnasio',
-          subtitle: enCamp ? 'Quedan ${semanas * 2} días para la pelea' : (m.currentGym?.name ?? m.playerGym?.name),
+          subtitle: enCamp
+              ? 'Quedan ${semanas * 2} días para la pelea'
+              : (m.currentGym?.name ??
+                  (esCobraKai(m.playerGym?.name)
+                      ? '${m.playerGym!.name}  ·  «$kLemaCobraKai»'
+                      : m.playerGym?.name)),
         ),
         if (m.injuredWeeks > 0)
           OctaCard(
@@ -34,7 +41,7 @@ extension _TabGym on _HomeScreenState {
             if (_campAction == 'sparring') _listaSparring(),
             if (_campAction == 'rest')
               OctaCard(
-                child: Text(
+                child: Tx(
                   'Recuperación activa: la fatiga baja y la moral sube. No mejoras ninguna habilidad, pero tampoco te expones a lesionarte.',
                   style: AppTheme.body(size: 13),
                 ),
@@ -57,11 +64,115 @@ extension _TabGym on _HomeScreenState {
           ],
           _seccionEquipo(),
         ],
-        _seccionPeso(),
+        TutorialAncla(AnclaTutorial.peso, margen: kMargenDeTarjeta, child: _seccionPeso()),
         _seccionDieta(),
         _seccionVida(),
+        _seccionBase(),
       ],
     );
+  }
+
+  /// Dónde vives y entrenas (lib/base.dart), y mudarse.
+  Widget _seccionBase() {
+    final m = widget.manager;
+    final BaseDeOperaciones b = m.base;
+    final double dif = m.diferenciaFiscal;
+    final String fisco = dif == 0
+        ? 'Impuestos de casa'
+        : (dif < 0
+            ? 'Impuestos: un ${(-dif * 100).round()}% menos que en casa'
+            : 'Impuestos: un ${(dif * 100).round()}% más que en casa');
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpace.lg),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        AppTheme.sectionHeader(m.entrenando ? 'La sede del gimnasio' : 'Dónde vives'),
+        OctaCard(
+          key: const Key('tarjetaBase'),
+          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              Icon(Icons.home_work, size: 18, color: AppTheme.skin.ink),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Tx('${b.ciudad}  ·  ${b.pais}',
+                    style: AppTheme.body(size: 14, color: AppColors.text, weight: FontWeight.w700)),
+              ),
+              if (m.teHanAdoptado) TagChip('Te han adoptado', color: AppColors.success),
+            ]),
+            const SizedBox(height: 4),
+            Tx(b.descripcion, style: AppTheme.body(size: 12, color: AppColors.muted)),
+            const SizedBox(height: 6),
+            Tx('$fisco  ·  Vivir: \$${b.costeDeVida}/mes', style: AppTheme.body(size: 12, color: AppColors.chalk)),
+            if (m.vivesFuera)
+              Tx('Lejos de casa: el público de allí te va olvidando y los viajes salen desde aquí.',
+                  style: AppTheme.body(size: 12, color: AppColors.chalk)),
+            const SizedBox(height: 10),
+            GhostButton(
+              key: const Key('botonMudarse'),
+              label: m.entrenando ? 'Llevar el gimnasio a otra ciudad' : 'Mudarse',
+              onPressed: m.puedesMudarte ? _elegirBase : null,
+            ),
+            if (!m.puedesMudarte)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Tx('Con una pelea firmada no es momento de mudarse.',
+                    style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+              ),
+          ]),
+        ),
+      ]),
+    );
+  }
+
+  Future<void> _elegirBase() async {
+    final m = widget.manager;
+    final BaseDeOperaciones casa = baseDeCasa(m.paisDelJugador);
+    final List<BaseDeOperaciones> opciones = [
+      if (m.vivesFuera) casa,
+      for (final b in kBases)
+        if (b.id != m.base.id && b.pais != m.paisDelJugador) b,
+    ];
+    final BaseDeOperaciones? elegida = await showModalBottomSheet<BaseDeOperaciones>(
+      context: context,
+      backgroundColor: AppColors.bg,
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Tx(m.entrenando ? 'LLEVAR EL GIMNASIO' : 'MUDARSE', style: AppTheme.display(size: 18)),
+            const SizedBox(height: 4),
+            Tx(m.entrenando
+                ? 'Abres sede en otra ciudad. Tu pupilo viene contigo; no todo el establo se muda.'
+                : 'Cada sitio tiene sus impuestos, su coste de vida y lo que mejor se entrena allí.',
+                style: AppTheme.body(size: 12, color: AppColors.muted)),
+            const SizedBox(height: 10),
+            for (final b in opciones)
+              OctaCard(
+                key: Key('base-${b.id}'),
+                margin: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                onTap: () => Navigator.of(ctx).pop(b),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Tx(b.id == casa.id ? 'Volver a casa: ${b.ciudad}' : '${b.ciudad}  ·  ${b.pais}',
+                      style: AppTheme.body(size: 13.5, color: AppColors.text, weight: FontWeight.w700)),
+                  Tx(b.descripcion, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+                  Tx('Impuestos ${(b.impuestos * 100).round()}%  ·  Vivir \$${b.costeDeVida}/mes  ·  '
+                      'Mudanza \$${costeDeMudanza(b, entrenando: m.entrenando)}',
+                      style: AppTheme.body(size: 11.5, color: AppColors.chalk)),
+                ]),
+              ),
+          ]),
+        ),
+      ),
+    );
+    if (elegida == null || !mounted) return;
+    final String texto = m.mudarseA(elegida.id == casa.id ? null : elegida);
+    _recarga(() {
+      _resultadoTitulo = m.entrenando ? 'La sede' : 'La mudanza';
+      _resultadoTexto = texto;
+    });
+    _postActionChecks();
   }
 
   /// Tu cuerpo, el plan de dieta del campamento y el cambio de categoría.
@@ -93,23 +204,23 @@ extension _TabGym on _HomeScreenState {
             limite: m.limiteDeLaPelea,
             color: AppTheme.skin.ink,
           ),
-          Text('Tu peso, los últimos ${m.pesoReciente.length * 2} días.',
+          Tx('Tu peso, los últimos ${m.pesoReciente.length * 2} días.',
               style: AppTheme.body(size: 11, color: AppColors.muted)),
         ],
         const SizedBox(height: 10),
         if (enCamp)
           _planDeDieta()
         else
-          Text('Sin pelea, con esta dieta y tu vida, tu cuerpo va hacia ${kg(fondo)}.',
+          Tx('Sin pelea, con esta dieta y tu vida, tu cuerpo va hacia ${kg(fondo)}.',
               style: AppTheme.body(size: 12.5, color: AppColors.text)),
         const SizedBox(height: 6),
-        Text('En ${nombrePeso(f.weightClass).toLowerCase()}', style: AppTheme.body(size: 12, color: AppColors.muted, weight: FontWeight.w700)),
+        Tx('En ${nombrePeso(f.weightClass).toLowerCase()}', style: AppTheme.body(size: 12, color: AppColors.muted, weight: FontWeight.w700)),
         // En el campamento, el agua ya la dice el plan (con el margen de esta
         // pelea): aquí solo el tamaño, para no dar dos cifras distintas.
         for (final x in m.textoDeCategoria(f.weightClass).skip(enCamp ? 1 : 0))
           Padding(
             padding: const EdgeInsets.only(top: 3),
-            child: Text(x, style: AppTheme.body(size: 12, color: AppColors.silver, height: 1.35)),
+            child: Tx(x, style: AppTheme.body(size: 12, color: AppColors.silver, height: 1.35)),
           ),
         const SizedBox(height: 10),
         Row(children: [
@@ -139,9 +250,9 @@ extension _TabGym on _HomeScreenState {
 
   Widget _cifraDelCuerpo(String valor, String etiqueta) => Expanded(
         child: Column(children: [
-          Text(valor, style: AppTheme.stat(size: 17, color: AppColors.text)),
+          Tx(valor, style: AppTheme.stat(size: 17, color: AppColors.text)),
           const SizedBox(height: 2),
-          Text(etiqueta, style: AppTheme.label(size: 9)),
+          Tx(etiqueta, style: AppTheme.label(size: 9)),
         ]),
       );
 
@@ -158,7 +269,7 @@ extension _TabGym on _HomeScreenState {
       _ => AppColors.danger,
     };
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text('Dieta del campamento', style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
+      Tx('Dieta del campamento', style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
       const SizedBox(height: 6),
       Row(children: [
         for (final r in RitmoDeCorte.values) ...[
@@ -167,9 +278,9 @@ extension _TabGym on _HomeScreenState {
         ],
       ]),
       const SizedBox(height: 6),
-      Text(explicacionDelRitmo(m.ritmoDeCorte), style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+      Tx(explicacionDelRitmo(m.ritmoDeCorte), style: AppTheme.body(size: 11.5, color: AppColors.muted)),
       const SizedBox(height: 6),
-      Text(
+      Tx(
         grado == Corte.ninguno
             ? 'Darás el peso sin cortar.'
             : '${(llegada - objetivo).abs() < 0.15 ? 'Llegarás a la semana de pelea con ${kg(llegada)}, lo planeado: ' : 'El plan es llegar a la semana de pelea con ${kg(objetivo)}, pero llegarás con ${kg(llegada)}: '}'
@@ -193,7 +304,7 @@ extension _TabGym on _HomeScreenState {
           shape: CorteBorder(
               cut: AppCut.chip, side: BorderSide(color: sel ? AppTheme.skin.primary : AppColors.border)),
         ),
-        child: Text(nombreDelRitmo(r),
+        child: Tx(nombreDelRitmo(r),
             style: AppTheme.display(size: 13, color: sel ? AppTheme.skin.onPrimary : AppColors.muted, spacing: 0.6)),
       ),
     );
@@ -204,43 +315,41 @@ extension _TabGym on _HomeScreenState {
     final m = widget.manager;
     final f = m.currentFighter;
     final String nueva = categoriaVecina(f.weightClass, paso)!;
-    if (m.scheduledFight != null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Tienes una pelea firmada: primero hay que pelearla.'),
-      ));
+    // Una pelea firmada, haber cambiado hace menos de un año o la edad.
+    final String? no = m.motivoParaNoCambiar(paso);
+    if (no != null) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(no)));
       return;
     }
-    final bool campeon = f.rank == 0;
     final List<String> puntos = [
       'Límite de ${kg(limiteKg(nueva))}. Pesas ${kg(m.pesoNatural)}, con ${kg(m.masaMagra)} de músculo.',
       ...m.textoDeCategoria(nueva),
-      f.rank <= 5 ? 'Llegas con nombre: entras en el #10.' : 'Empiezas sin ranking.',
-      if (campeon) 'Dejas vacante tu cinturón: lo hereda el aspirante.',
+      ...m.previsionDeCambio(paso),
       'Se cae la oferta de pelea que tengas sobre la mesa.',
     ];
     final bool? ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         scrollable: true,
-        title: Text('${paso > 0 ? 'Subir' : 'Bajar'} a ${nombrePeso(nueva).toLowerCase()}'.toUpperCase(),
+        title: Tx('${paso > 0 ? 'Subir' : 'Bajar'} a ${nombrePeso(nueva).toLowerCase()}'.toUpperCase(),
             style: AppTheme.display(size: 19)),
         content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           for (final p in puntos)
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
-              child: Text(p, style: AppTheme.body(size: 13, height: 1.4)),
+              child: Tx(p, style: AppTheme.body(size: 13, height: 1.4)),
             ),
         ]),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Text(t('cancel2'))),
-          TextButton(onPressed: () => Navigator.of(ctx).pop(true), child: Text(paso > 0 ? 'Subir' : 'Bajar')),
+          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Tx(t('cancel2'))),
+          TextButton(onPressed: () => Navigator.of(ctx).pop(true), child: Tx(paso > 0 ? 'Subir' : 'Bajar')),
         ],
       ),
     );
     if (ok != true || !mounted) return;
     String texto = '';
     _recarga(() => texto = m.cambiarDeCategoria(paso));
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(texto)));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(texto)));
   }
 
   Widget _selectorCamp() {
@@ -265,16 +374,21 @@ extension _TabGym on _HomeScreenState {
         trailing: TagChip('${elegidas.length}/$maximo',
             color: elegidas.isEmpty ? AppColors.muted : AppTheme.skin.ink),
       ),
-      for (final cat in kSubSkillsByCategory.entries)
-        OctaCard(
-          padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text((kSubSkillCategoryLabel[cat.key] ?? cat.key).toUpperCase(),
-                style: AppTheme.label(size: 10)),
-            const SizedBox(height: 6),
-            for (final skill in cat.value)
-              _filaHabilidad(skill, f.subSkills[skill] ?? 60, elegidas, maximo),
-          ]),
+      for (final (i, cat) in kSubSkillsByCategory.entries.indexed)
+        TutorialAncla(
+          // El tutorial enfoca la primera categoría.
+          i == 0 ? AnclaTutorial.habilidades : 'habilidades-$i',
+          margen: kMargenDeTarjeta,
+          child: OctaCard(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Tx((kSubSkillCategoryLabel[cat.key] ?? cat.key).toUpperCase(),
+                  style: AppTheme.label(size: 10)),
+              const SizedBox(height: 6),
+              for (final skill in cat.value)
+                _filaHabilidad(skill, f.subSkills[skill] ?? 60, elegidas, maximo),
+            ]),
+          ),
         ),
     ]);
   }
@@ -308,23 +422,32 @@ extension _TabGym on _HomeScreenState {
           Expanded(
             flex: 5,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(kSubSkillNames[skill] ?? skill,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.body(size: 12.5, color: marcada ? AppColors.text : AppColors.silver,
-                      weight: marcada ? FontWeight.w700 : FontWeight.w400)),
-              Text(subSkillTierLabel(valor), style: AppTheme.label(size: 8.5, color: c)),
+              Row(children: [
+                Flexible(
+                  child: Tx(kSubSkillNames[skill] ?? skill,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.body(size: 12.5, color: marcada ? AppColors.text : AppColors.silver,
+                          weight: marcada ? FontWeight.w700 : FontWeight.w400)),
+                ),
+                // Los deberes de la última pelea: entrenarla rinde más.
+                if (m.deberes?.cuenta(skill) ?? false) ...[
+                  const SizedBox(width: 5),
+                  const Icon(Icons.menu_book, size: 13, color: AppColors.gold, semanticLabel: 'Deberes'),
+                ],
+              ]),
+              Tx(subSkillTierLabel(valor), style: AppTheme.label(size: 8.5, color: c)),
             ]),
           ),
           const SizedBox(width: 8),
           Expanded(flex: 4, child: GlowBar(value: valor / 100, color: c, height: 6)),
           const SizedBox(width: 8),
-          SizedBox(width: 24, child: Text('$valor', textAlign: TextAlign.right, style: AppTheme.stat(size: 15, color: c))),
+          SizedBox(width: 24, child: Tx('$valor', textAlign: TextAlign.right, style: AppTheme.stat(size: 15, color: c))),
           const SizedBox(width: 8),
           SizedBox(
             width: 58,
             child: coste < 0
-                ? Text('MÁX', textAlign: TextAlign.center, style: AppTheme.label(size: 9))
+                ? Tx('MÁX', textAlign: TextAlign.center, style: AppTheme.label(size: 9))
                 : Pressable(
                     sonido: Sfx.coin,
                     onTap: m.money >= coste
@@ -344,7 +467,7 @@ extension _TabGym on _HomeScreenState {
                                   : AppColors.border),
                         ),
                       ),
-                      child: Text(fmtDinero(coste),
+                      child: Tx(fmtDinero(coste),
                           maxLines: 1,
                           style: AppTheme.stat(
                               size: 12, color: m.money >= coste ? AppColors.gold : AppColors.faint)),
@@ -360,7 +483,11 @@ extension _TabGym on _HomeScreenState {
     final m = widget.manager;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       AppTheme.sectionHeader('Compañero de sparring'),
-      for (final p in availableSparringPartners)
+      // Tus compañeros de equipo sustituyen al compañero genérico.
+      for (final p in [
+        ...m.sparringsDelEquipo,
+        ...availableSparringPartners.where((p) => p.cost > 0 || m.sparringsDelEquipo.isEmpty),
+      ])
         OctaCard(
           padding: const EdgeInsets.all(12),
           margin: const EdgeInsets.only(bottom: 8),
@@ -375,7 +502,7 @@ extension _TabGym on _HomeScreenState {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
                   Flexible(
-                    child: Text(p.name,
+                    child: Tx(p.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTheme.body(
@@ -387,18 +514,122 @@ extension _TabGym on _HomeScreenState {
                   for (int i = 0; i < p.qualityLevel; i++)
                     const Icon(Icons.star, color: AppColors.gold, size: 10),
                 ]),
-                Text(p.specialty,
+                Tx(p.specialty,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.body(size: 11, color: AppColors.muted)),
               ]),
             ),
             const SizedBox(width: 8),
-            Text(p.cost == 0 ? 'GRATIS' : fmtDinero(p.cost),
+            Tx(p.cost == 0 ? 'GRATIS' : fmtDinero(p.cost),
                 style: AppTheme.stat(size: 14, color: m.money >= p.cost ? AppColors.gold : AppColors.danger)),
           ]),
         ),
     ]);
+  }
+
+  /// La gente con la que entrenas: récord, liga y puesto.
+  Widget _tusCompaneros() {
+    final m = widget.manager;
+    final List<Fighter> apadrinables = m.candidatosAAhijadoAhora;
+    return OctaCard(
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Tx('Tus compañeros', style: AppTheme.body(size: 12, color: AppColors.muted, weight: FontWeight.w700)),
+        const SizedBox(height: 6),
+        for (final f in m.equipo)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 3),
+            child: Row(children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Tx(f.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w600)),
+                  if (f.name == m.ahijado)
+                    Tx('TU AHIJADO', style: AppTheme.label(size: 8.5, color: AppColors.gold)),
+                  // Con el botón al lado no cabe a la derecha: va debajo.
+                  if (apadrinables.contains(f))
+                    Tx(_lineaCompanero(f),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.body(size: 11.5, color: f.rank == 0 ? AppColors.gold : AppColors.muted)),
+                ]),
+              ),
+              if (!apadrinables.contains(f)) ...[
+                const SizedBox(width: 8),
+                Tx(_lineaCompanero(f),
+                    style: AppTheme.body(size: 11.5, color: f.rank == 0 ? AppColors.gold : AppColors.muted)),
+              ],
+              if (apadrinables.contains(f)) ...[
+                const SizedBox(width: 8),
+                SizedBox(
+                  width: 84,
+                  child: GhostButton(
+                    label: 'Apadrinar',
+                    height: 30,
+                    color: AppColors.gold,
+                    onPressed: () => _recarga(() => _avisoGym(m.apadrinar(f))),
+                  ),
+                ),
+              ],
+            ]),
+          ),
+        const SizedBox(height: 4),
+        Tx('Son tus sparrings gratis en el campamento. Si te ofrecen pelear con uno, puedes decir que no sin castigo.',
+            style: AppTheme.body(size: 11, color: AppColors.muted)),
+        if (apadrinables.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Tx('Puedes apadrinar a uno de los jóvenes: mejora contigo cada mes, sus victorias te suben la moral '
+              'y, cuando te retires, será el primero que quiera que le entrenes.',
+              style: AppTheme.body(size: 11, color: AppColors.gold)),
+        ],
+        if (m.ahijado != null && m.ahijadoDelMundo != null && !m.equipo.any((f) => f.name == m.ahijado)) ...[
+          const SizedBox(height: 4),
+          Tx('Tu ahijado, ${m.ahijado}, entrena en otro gimnasio, pero sigue contando contigo.',
+              style: AppTheme.body(size: 11, color: AppColors.gold)),
+        ],
+      ]),
+    );
+  }
+
+  String _lineaCompanero(Fighter f) => '${f.wins}-${f.losses}-${f.draws}  ·  ${widget.manager.ligaDeCompanero(f)}'
+      '${f.rank == 0 ? '  ·  C' : (f.rank >= 1 && f.rank <= 15 ? '  ·  #${f.rank}' : '')}';
+
+  /// Los cinturones de la pared: los tuyos y los de tu gente.
+  Widget _paredDelGimnasio() {
+    final m = widget.manager;
+    return OctaCard(
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+      border: AppColors.gold.withValues(alpha: 0.35),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          const Icon(Icons.emoji_events, size: 16, color: AppColors.gold),
+          const SizedBox(width: 8),
+          Tx('LA PARED DEL GIMNASIO', style: AppTheme.label(size: 10, color: AppColors.gold)),
+        ]),
+        const SizedBox(height: 8),
+        for (final (titulo, detalle) in m.paredDelGimnasio)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Container(width: 3, height: 30, margin: const EdgeInsets.only(right: 10), color: AppColors.gold),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Tx(titulo, style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+                  Tx(detalle, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+                ]),
+              ),
+            ]),
+          ),
+      ]),
+    );
+  }
+
+  void _avisoGym(String texto) {
+    if (texto.isEmpty) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(texto)));
   }
 
   /// Gimnasio y staff.
@@ -407,7 +638,16 @@ extension _TabGym on _HomeScreenState {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const SizedBox(height: AppSpace.sm),
       AppTheme.sectionHeader('Equipo'),
-      if (m.playerGym != null) _buildPlayerGymBadge(m.playerGym!) else _buildGymDropdown(),
+      TutorialAncla(AnclaTutorial.equipo,
+          child: m.playerGym != null ? _buildPlayerGymBadge(m.playerGym!) : _buildGymDropdown()),
+      if (m.equipo.isNotEmpty) ...[
+        const SizedBox(height: AppSpace.sm),
+        _tusCompaneros(),
+      ],
+      if (m.paredDelGimnasio.isNotEmpty) ...[
+        const SizedBox(height: AppSpace.sm),
+        _paredDelGimnasio(),
+      ],
       const SizedBox(height: AppSpace.sm),
       _desplegable<GymStaff>(
         valor: m.currentStaff,
@@ -418,7 +658,7 @@ extension _TabGym on _HomeScreenState {
       ),
       Padding(
         padding: const EdgeInsets.only(top: 6, bottom: AppSpace.md),
-        child: Text(m.currentStaff.description, style: AppTheme.body(size: 12, color: AppColors.muted)),
+        child: Tx(m.currentStaff.description, style: AppTheme.body(size: 12, color: AppColors.muted)),
       ),
       if (m.isProfessional || m.playerGym != null) ...[
         _buildOwnGymEntryButton(),
@@ -448,7 +688,7 @@ extension _TabGym on _HomeScreenState {
             for (final v in items)
               DropdownMenuItem<T>(
                 value: v,
-                child: Text(texto(v),
+                child: Tx(texto(v),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w500)),
@@ -472,7 +712,7 @@ extension _TabGym on _HomeScreenState {
         if (m.scheduledFight != null && m.weeksUntilFight() > 0)
           Padding(
             padding: const EdgeInsets.only(bottom: 4),
-            child: Text('En el campamento manda la dieta del corte; esta vuelve al acabar la pelea.',
+            child: Tx('En el campamento manda la dieta del corte; esta vuelve al acabar la pelea.',
                 style: AppTheme.body(size: 11.5, color: AppColors.warning)),
           ),
         for (final d in DietPlan.values)
@@ -524,10 +764,10 @@ extension _TabGym on _HomeScreenState {
           const SizedBox(width: 9),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(titulo,
+              Tx(titulo,
                   style: AppTheme.body(size: 13, color: activa ? AppColors.text : AppColors.silver,
                       weight: activa ? FontWeight.w700 : FontWeight.w500)),
-              Text(texto, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+              Tx(texto, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
             ]),
           ),
         ]),

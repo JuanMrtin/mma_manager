@@ -179,7 +179,13 @@ def buscar(cache, entrada, salida):
     with open(entrada, encoding='utf-8') as f, open(salida, 'w', encoding='utf-8') as o:
         for linea in f:
             nombre, record = linea.rstrip('\n').split('\t')[:2]
-            v, d = (int(x) for x in record.split('-')[:2])
+            # Sin récord (Fight Matrix no lo da a algunos): no se puede separar
+            # a los homónimos y no se busca.
+            try:
+                v, d = (int(x) for x in record.split('-')[:2])
+            except ValueError:
+                o.write(nombre + '\t\n')
+                continue
             q = urllib.parse.quote_plus(nombre)
             h = bajar(cache, f'{BASE}/stats/fightfinder?SearchTxt={q}')
             i = h.find('fightfinder_result')

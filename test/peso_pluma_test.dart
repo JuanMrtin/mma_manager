@@ -52,10 +52,10 @@ void main() {
     });
   });
 
-  test('el top 15 de la UFA es el del ranking oficial (ufc.com, 3-11-2026)', () {
+  test('el top 15 de la UFA es el del ranking oficial (ufc.com, 11-11-2026)', () {
     const oficial = [
-      'Movsar Evloev', 'Diego Lopes', 'Lerone Murphy', 'Aljamain Sterling', 'Jean Silva', 'Yair Rodriguez',
-      'Arnold Allen', 'Youssef Zalal', 'Kevin Vallejos', 'Steve Garcia', 'Aaron Pico', 'Melquizael Costa',
+      'Movsar Evloev', 'Diego Lopes', 'Lerone Murphy', 'Aljamain Sterling', 'Jean Silva', 'Arnold Allen',
+      'Yair Rodriguez', 'Youssef Zalal', 'Kevin Vallejos', 'Steve Garcia', 'Aaron Pico', 'Melquizael Costa',
       'Brian Ortega', 'Patricio Freire', 'David Onama',
     ];
     final top = plumas('UFA').where((f) => f.rank >= 1 && f.rank <= 15).toList()
@@ -138,13 +138,17 @@ void main() {
     // Su última promotora no está; su historial de Fight Matrix dice dónde estuvo.
     expect(uno('Jair Perez').leagueTag, 'GC');
     expect(uno('Wilson Reis').leagueTag, 'CW');
-    expect(uno('Edgar Sargsyan').leagueTag, 'ACA');
+    // Su última promotora es la RCC: desde noviembre de 2026 está en el juego.
+    expect(uno('Edgar Sargsyan').leagueTag, 'RCH');
     // Un "AFL" de fuera (Arequipa, Azteca, Kirguistán, Egipto) no es la Ansgar:
     // quien solo pisó esas se queda fuera, y Hassan Mandour va a los UAE
     // Warriors, donde también peleó.
-    for (final n in ['Zhanbolot Uzenov', 'Lucas Daniel Padilha Nunes', 'Ivan Cuayla', 'Juan Carlos Navarro']) {
+    for (final n in ['Lucas Daniel Padilha Nunes', 'Ivan Cuayla', 'Juan Carlos Navarro']) {
       expect(base.where((f) => f.name == n), isEmpty, reason: n);
     }
+    // Zhanbolot Uzenov tampoco entra en la AFL española: peleó en la Alash
+    // Pride, que desde noviembre de 2026 está en el juego.
+    expect(uno('Zhanbolot Uzenov').leagueTag, 'ALP');
     expect(uno('Hassan Mandour').leagueTag, 'GWR');
   });
 

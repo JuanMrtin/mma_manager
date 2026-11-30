@@ -103,6 +103,26 @@ const Map<String, Map<String, List<String>>> _ev = {
       'Esperar {rival}',
     ],
   },
+  'tentacionDopaje': {
+    'es': [
+      'Algo para Recuperar',
+      'Uno del gimnasio te lleva aparte en el vestuario: tiene "algo para recuperar" que usan muchos. Seis semanas, {coste}. Entrenarías más y te cansarías menos. Durante unos {dias} días, un control te pillaría.',
+      'Probarlo',
+      'Ni hablar',
+    ],
+    'en': [
+      'Something to Recover',
+      'A guy from the gym pulls you aside in the locker room: he has "something to recover" that plenty of people use. Six weeks, {coste}. You would train harder and tire less. For about {dias} days, a test would catch you.',
+      'Try it',
+      'No way',
+    ],
+    'pt': [
+      'Algo para Recuperar',
+      'Um cara da academia te chama no vestiário: tem "algo para recuperar" que muitos usam. Seis semanas, {coste}. Você treinaria mais e cansaria menos. Durante uns {dias} dias, um exame te pegaria.',
+      'Experimentar',
+      'Nem pensar',
+    ],
+  },
   'videoDelRival': {
     'es': [
       'Vídeo de {rival}',
@@ -773,6 +793,227 @@ const Map<String, Map<String, List<String>>> _ev = {
       'Mandar luvas autografadas',
     ],
   },
+  // ── Más eventos (22 de noviembre de 2026) ──
+  'torneoGrappling': {
+    'es': [
+      'Torneo de Grappling',
+      'Se celebra el {torneo}: sin golpes, cuadro de dieciséis y todo en un día. {como} El oro se lleva {premio}. No cuenta en tu récord de MMA, pero en el tapiz se aprende.',
+      'Competir',
+      'Esta vez no',
+    ],
+    'en': [
+      'Grappling Tournament',
+      'The {torneo} is on: no strikes, a sixteen-man bracket and all in one day. {como} Gold takes {premio}. It does not count on your MMA record, but you learn on the mats.',
+      'Compete',
+      'Not this time',
+    ],
+    'pt': [
+      'Torneio de Grappling',
+      'Acontece o {torneo}: sem golpes, chave de dezesseis e tudo num dia. {como} O ouro leva {premio}. Não conta no seu cartel de MMA, mas no tatame se aprende.',
+      'Competir',
+      'Desta vez não',
+    ],
+  },
+  'sparringVisitante': {
+    'es': [
+      'Un Profesional de Visita',
+      'Un peleador de otro gimnasio está de paso en la ciudad y pide guantes. Tiene nivel de las grandes y pega de verdad. Rondas duras de las que se aprende, o las dejas para otro día.',
+      'Rondas con él',
+      'Hoy no',
+    ],
+    'en': [
+      'A Pro Drops By',
+      'A fighter from another gym is passing through town and asks for some rounds. He has big-league level and he hits for real. Hard rounds you learn from, or you leave them for another day.',
+      'Spar with him',
+      'Not today',
+    ],
+    'pt': [
+      'Um Profissional de Visita',
+      'Um lutador de outra academia está de passagem pela cidade e pede luvas. Tem nível das grandes e bate de verdade. Rounds duros dos que se aprende, ou você deixa para outro dia.',
+      'Treinar com ele',
+      'Hoje não',
+    ],
+  },
+  'documentalLocal': {
+    'es': [
+      'Un Día con la Cámara',
+      'La televisión local quiere seguirte un día entero para un reportaje: entrenamiento, comida y casa. Da visibilidad, pero es un día perdido para el gimnasio.',
+      'Que graben',
+      'Prefiero entrenar',
+    ],
+    'en': [
+      'A Day on Camera',
+      'Local TV wants to follow you for a whole day for a feature: training, meals and home. It gets you seen, but it is a day lost for the gym.',
+      'Let them film',
+      'I would rather train',
+    ],
+    'pt': [
+      'Um Dia com a Câmera',
+      'A TV local quer te acompanhar um dia inteiro para uma reportagem: treino, refeições e casa. Dá visibilidade, mas é um dia perdido para a academia.',
+      'Deixar gravar',
+      'Prefiro treinar',
+    ],
+  },
+  'firmasTienda': {
+    'es': [
+      'Firma de Autógrafos',
+      'Una tienda de deportes te invita a firmar autógrafos un sábado por la mañana. Pagan {pago} y la cola llega a la puerta.',
+      'Allí estaré',
+      'No me apetece',
+    ],
+    'en': [
+      'Autograph Signing',
+      'A sports shop invites you to sign autographs on a Saturday morning. They pay {pago} and the queue reaches the door.',
+      'I will be there',
+      'Not in the mood',
+    ],
+    'pt': [
+      'Sessão de Autógrafos',
+      'Uma loja de esportes te convida para dar autógrafos num sábado de manhã. Pagam {pago} e a fila chega à porta.',
+      'Estarei lá',
+      'Não estou a fim',
+    ],
+  },
+  'retoViral': {
+    'es': [
+      'El Reto de Moda',
+      'Un streamer con millones de seguidores te reta en directo: cien burpees contra él, quien pierda se rapa. Es una tontería, pero todo el mundo lo está viendo.',
+      'Acepto el reto',
+      'Paso de tonterías',
+    ],
+    'en': [
+      'The Trending Challenge',
+      'A streamer with millions of followers challenges you live: a hundred burpees against him, and the loser shaves his head. It is silly, but everybody is watching.',
+      'Challenge accepted',
+      'I skip the nonsense',
+    ],
+    'pt': [
+      'O Desafio da Moda',
+      'Um streamer com milhões de seguidores te desafia ao vivo: cem burpees contra ele, quem perder raspa a cabeça. É bobagem, mas todo mundo está assistindo.',
+      'Aceito o desafio',
+      'Passo dessa',
+    ],
+  },
+  'mudanzaGimnasio': {
+    'es': [
+      'Un Piso al Lado del Gimnasio',
+      'Se queda libre un piso a dos calles del gimnasio. Te ahorrarías una hora de coche al día, pero la fianza y la mudanza son {coste}.',
+      'Mudarme',
+      'Me quedo donde estoy',
+    ],
+    'en': [
+      'A Flat Next to the Gym',
+      'A flat two streets from the gym has come free. You would save an hour of driving a day, but the deposit and the move come to {coste}.',
+      'Move',
+      'Stay where I am',
+    ],
+    'pt': [
+      'Um Apartamento ao Lado da Academia',
+      'Vagou um apartamento a duas ruas da academia. Você economizaria uma hora de carro por dia, mas o depósito e a mudança custam {coste}.',
+      'Me mudar',
+      'Fico onde estou',
+    ],
+  },
+  'nuevaNutricionista': {
+    'es': [
+      'Una Nutricionista Nueva',
+      'Una nutricionista que trabaja con peleadores te ofrece un plan de un mes: comidas pesadas, sin azúcar y a horas fijas. {coste}.',
+      'Contratar el plan',
+      'Sigo como voy',
+    ],
+    'en': [
+      'A New Nutritionist',
+      'A nutritionist who works with fighters offers you a one-month plan: weighed meals, no sugar and fixed times. {coste}.',
+      'Hire the plan',
+      'I will carry on as I am',
+    ],
+    'pt': [
+      'Uma Nutricionista Nova',
+      'Uma nutricionista que trabalha com lutadores te oferece um plano de um mês: refeições pesadas, sem açúcar e em horários fixos. {coste}.',
+      'Contratar o plano',
+      'Sigo como estou',
+    ],
+  },
+  'clinicaInfantil': {
+    'es': [
+      'Clase para los Chavales',
+      'El club del barrio te pide que des una clase a los niños el sábado. Ni un euro, pero media escuela te tiene de fondo de pantalla.',
+      'Dar la clase',
+      'Necesito descansar',
+    ],
+    'en': [
+      'A Class for the Kids',
+      'The neighbourhood club asks you to teach the kids a class on Saturday. Not a cent, but half the school has you as their phone wallpaper.',
+      'Teach the class',
+      'I need to rest',
+    ],
+    'pt': [
+      'Aula para a Criançada',
+      'O clube do bairro pede que você dê uma aula para as crianças no sábado. Nem um centavo, mas metade da escola tem você de papel de parede.',
+      'Dar a aula',
+      'Preciso descansar',
+    ],
+  },
+  'pullaEnRedes': {
+    'es': [
+      'Te Nombran en Redes',
+      'Un peleador de tu peso se burla de ti en un vídeo: dice que te escondes y que no pelearías con él ni pagando. Tus seguidores esperan respuesta.',
+      'Contestar',
+      'Ignorarlo',
+    ],
+    'en': [
+      'Called Out Online',
+      'A fighter from your division mocks you in a video: he says you are hiding and that you would not fight him even for money. Your followers are waiting for an answer.',
+      'Reply',
+      'Ignore it',
+    ],
+    'pt': [
+      'Te Citam nas Redes',
+      'Um lutador do seu peso zomba de você num vídeo: diz que você se esconde e que não lutaria com ele nem pagando. Seus seguidores esperam resposta.',
+      'Responder',
+      'Ignorar',
+    ],
+  },
+  'comentaristaTele': {
+    'es': [
+      'Comentar una Velada',
+      'La cadena que emite {liga} te quiere en la mesa de comentaristas para la velada del sábado. Pagan {pago} y te pasas la noche viendo peleas de cerca.',
+      'Ponerme el micro',
+      'No es lo mío',
+    ],
+    'en': [
+      'Commentate a Card',
+      'The channel that broadcasts {liga} wants you at the commentary desk for Saturday\'s card. They pay {pago} and you spend the night watching fights up close.',
+      'Put on the headset',
+      'Not my thing',
+    ],
+    'pt': [
+      'Comentar um Evento',
+      'O canal que transmite {liga} te quer na mesa de comentaristas no evento de sábado. Pagam {pago} e você passa a noite vendo lutas de perto.',
+      'Colocar o microfone',
+      'Não é a minha',
+    ],
+  },
+  'excompaneroRival': {
+    'es': [
+      'Un Antiguo Compañero de {rival}',
+      'Alguien que entrenó años con {rival} te escribe: conoce sus manías en el campamento y te las cuenta por {coste}. No es ilegal, pero tampoco bonito.',
+      'Pagar y escuchar',
+      'Gano a mi manera',
+    ],
+    'en': [
+      'An Old Teammate of {rival}',
+      'Someone who trained for years with {rival} messages you: he knows his habits in camp and will tell you for {coste}. It is not illegal, but it is not pretty either.',
+      'Pay and listen',
+      'I win my way',
+    ],
+    'pt': [
+      'Um Ex-Companheiro de {rival}',
+      'Alguém que treinou anos com {rival} te escreve: conhece as manias dele no camp e te conta por {coste}. Não é ilegal, mas também não é bonito.',
+      'Pagar e ouvir',
+      'Venço do meu jeito',
+    ],
+  },
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -789,6 +1030,16 @@ const Map<String, Map<String, String>> _notas = {
     'es': 'Te quedas con el dinero.',
     'en': 'You keep the money.',
     'pt': 'Você fica com o dinheiro.',
+  },
+  'tentacionDopaje.a': {
+    'es': 'Empieza el ciclo. Durante {dias} días cualquier control puede acabar en positivo.',
+    'en': 'The cycle starts. For {dias} days any test could come back positive.',
+    'pt': 'Começa o ciclo. Durante {dias} dias qualquer exame pode dar positivo.',
+  },
+  'tentacionDopaje.b': {
+    'es': 'Le dices que no. Lo que tengas, que sea tuyo.',
+    'en': 'You say no. Whatever you have, it is yours.',
+    'pt': 'Você diz não. O que você tiver, que seja seu.',
   },
   'rivalLesionado.a': {
     'es': 'Tu rival ahora es {nuevo}. La fecha no cambia.',
@@ -964,5 +1215,100 @@ const Map<String, Map<String, String>> _notas = {
     'es': 'Te mandan una foto suya con los guantes puestos.',
     'en': 'They send you a photo of him wearing the gloves.',
     'pt': 'Mandam uma foto dele com as luvas.',
+  },
+  'sparringVisitante.a': {
+    'es': 'Sales con la cara caliente y la cabeza llena de cosas nuevas.',
+    'en': 'You come out with a warm face and a head full of new things.',
+    'pt': 'Você sai com o rosto quente e a cabeça cheia de coisas novas.',
+  },
+  'sparringVisitante.b': {
+    'es': 'Le das las gracias. Otro día será.',
+    'en': 'You thank him. Another day.',
+    'pt': 'Você agradece. Fica para outro dia.',
+  },
+  'documentalLocal.b': {
+    'es': 'Les dices que mejor otra semana. En el gimnasio lo agradecen.',
+    'en': 'You tell them another week would be better. The gym appreciates it.',
+    'pt': 'Você diz que é melhor outra semana. Na academia agradecem.',
+  },
+  'firmasTienda.b': {
+    'es': 'Te quedas en casa. La tienda busca a otro.',
+    'en': 'You stay at home. The shop finds someone else.',
+    'pt': 'Você fica em casa. A loja procura outro.',
+  },
+  'retoViral.a': {
+    'es': 'Ganas por diez burpees. El vídeo da la vuelta al mundo y él sale calvo.',
+    'en': 'You win by ten burpees. The video goes around the world and he comes out bald.',
+    'pt': 'Você vence por dez burpees. O vídeo roda o mundo e ele sai careca.',
+  },
+  'retoViral.b': {
+    'es': 'Ni contestas. Tus compañeros se ríen un rato a tu costa.',
+    'en': 'You do not even reply. Your teammates laugh at you for a while.',
+    'pt': 'Você nem responde. Seus companheiros riem um pouco às suas custas.',
+  },
+  'mudanzaGimnasio.a': {
+    'es': 'Cajas, escaleras y una semana rara. Luego, a cinco minutos del gimnasio.',
+    'en': 'Boxes, stairs and a strange week. Then, five minutes from the gym.',
+    'pt': 'Caixas, escadas e uma semana estranha. Depois, a cinco minutos da academia.',
+  },
+  'nuevaNutricionista.a': {
+    'es': 'Un mes comiendo al gramo. La báscula lo nota.',
+    'en': 'A month eating to the gram. The scale notices.',
+    'pt': 'Um mês comendo no grama. A balança percebe.',
+  },
+  'clinicaInfantil.a': {
+    'es': 'Veinte chavales imitando tu guardia. Sales con la moral por las nubes.',
+    'en': 'Twenty kids copying your guard. You leave with your morale through the roof.',
+    'pt': 'Vinte crianças imitando sua guarda. Você sai com a moral lá em cima.',
+  },
+  'clinicaInfantil.b': {
+    'es': 'Fin de semana de sofá. El club lo entiende.',
+    'en': 'A weekend on the sofa. The club understands.',
+    'pt': 'Fim de semana de sofá. O clube entende.',
+  },
+  'pullaEnRedes.a': {
+    'es': 'Tu respuesta tiene más visitas que su vídeo. La promotora toma nota.',
+    'en': 'Your reply gets more views than his video. The promotion takes note.',
+    'pt': 'Sua resposta tem mais visualizações que o vídeo dele. A organização anota.',
+  },
+  'pullaEnRedes.b': {
+    'es': 'No le das ni un segundo. Él sigue hablando solo.',
+    'en': 'You do not give him a second. He keeps talking to himself.',
+    'pt': 'Você não dá nem um segundo. Ele continua falando sozinho.',
+  },
+  'comentaristaTele.a': {
+    'es': 'Una noche entera mirando peleas con otros ojos. Algo se te queda.',
+    'en': 'A whole night watching fights with different eyes. Something sticks.',
+    'pt': 'Uma noite inteira vendo lutas com outros olhos. Algo fica.',
+  },
+  'comentaristaTele.b': {
+    'es': 'Lo ves desde el sofá, como siempre.',
+    'en': 'You watch it from the sofa, as always.',
+    'pt': 'Você assiste do sofá, como sempre.',
+  },
+  'excompaneroRival.a': {
+    'es': 'Te cuenta cómo se cansa, a qué hora se viene abajo y qué mano baja. Apuntado.',
+    'en': 'He tells you how he tires, when he fades and which hand he drops. Noted.',
+    'pt': 'Ele conta como cansa, quando desaba e qual mão abaixa. Anotado.',
+  },
+  'excompaneroRival.b': {
+    'es': 'Le dices que no. Si ganas, que sea limpio.',
+    'en': 'You say no. If you win, it will be clean.',
+    'pt': 'Você diz não. Se vencer, que seja limpo.',
+  },
+  'torneoGrappling.invitado': {
+    'es': 'Te invitan: no pagas inscripción.',
+    'en': 'You are invited: no entry fee.',
+    'pt': 'Você foi convidado: não paga inscrição.',
+  },
+  'torneoGrappling.inscripcion': {
+    'es': 'La inscripción cuesta {coste}.',
+    'en': 'Entry costs {coste}.',
+    'pt': 'A inscrição custa {coste}.',
+  },
+  'torneoGrappling.b': {
+    'es': 'Lo ves por internet desde el sofá.',
+    'en': 'You watch it online from the sofa.',
+    'pt': 'Você assiste pela internet do sofá.',
   },
 };

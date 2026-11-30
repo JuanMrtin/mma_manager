@@ -1,0 +1,50 @@
+// Los momentos clave de una pelea, contados asalto a asalto a partir del
+// resumen que deja el motor (las caídas, los intentos de sumisión, el asalto
+// que uno se llevó por paliza) y de cómo acabó. Es lo que verías en el
+// resumen de la televisión.
+//
+// Sin interfaz (test/tanda10_test.dart).
+import 'judges.dart';
+
+class MomentoClave {
+  final int asalto;
+  final String texto;
+
+  /// 1 bueno para ti, -1 malo, 0 neutro.
+  final int tono;
+
+  const MomentoClave(this.asalto, this.texto, this.tono);
+}
+
+/// Los momentos de la pelea desde tu lado (A). Como mucho [maximo].
+List<MomentoClave> momentosClave(
+  List<ResumenAsalto> asaltos, {
+  required String rival,
+  required String comoAcabo,
+  required int asaltoFinal,
+  required bool ganaste,
+  int maximo = 5,
+}) {
+  final List<MomentoClave> m = [];
+  for (final r in asaltos) {
+    if (r.a.caidas > 0) {
+      m.add(MomentoClave(r.numero, r.a.caidas == 1 ? 'Tumbas a $rival.' : 'Tumbas a $rival ${r.a.caidas} veces.', 1));
+    }
+    if (r.b.caidas > 0) {
+      m.add(MomentoClave(r.numero, r.b.caidas == 1 ? 'Te mandan a la lona.' : 'Vas a la lona ${r.b.caidas} veces.', -1));
+    }
+    if (r.a.sumisiones > 0) m.add(MomentoClave(r.numero, 'Buscas la sumisión y casi la tienes.', 1));
+    if (r.b.sumisiones > 0) m.add(MomentoClave(r.numero, 'Te atrapa en una sumisión; sales como puedes.', -1));
+    final int dif = r.a.golpes - r.b.golpes;
+    if (dif >= 12) m.add(MomentoClave(r.numero, 'Asalto tuyo de principio a fin: ${r.a.golpes} golpes limpios contra ${r.b.golpes}.', 1));
+    if (dif <= -12) m.add(MomentoClave(r.numero, 'Asalto suyo: te conecta ${r.b.golpes} golpes limpios contra ${r.a.golpes}.', -1));
+    if (r.a.derribos >= 3) m.add(MomentoClave(r.numero, 'Le derribas ${r.a.derribos} veces: la pelea es tuya en el suelo.', 1));
+    if (r.b.derribos >= 3) m.add(MomentoClave(r.numero, 'Te derriba ${r.b.derribos} veces.', -1));
+  }
+  // Lo de en medio se recorta; el final se queda siempre.
+  final List<MomentoClave> elegidos = m.length > maximo - 1 ? m.sublist(m.length - (maximo - 1)) : m;
+  return [
+    ...elegidos,
+    MomentoClave(asaltoFinal, comoAcabo.endsWith('.') ? comoAcabo : '$comoAcabo.', ganaste ? 1 : -1),
+  ];
+}

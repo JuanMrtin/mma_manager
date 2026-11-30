@@ -37,6 +37,19 @@ DESDE_ACTIVO = '2024-01-01'
 # Promotora (como la escriben Fight Matrix o los carteles de Sherdog) → etiqueta
 # de la base. Lo que no está aquí no está en el juego.
 PROMOTORAS = [
+    # Las de noviembre de 2026 (lib/league.dart), antes que las de nombre
+    # parecido: "Shooto Brazil" no es el Shooto japonés.
+    (r'^Shooto Brazil|^Shooto Brasil', 'SHB'),
+    (r'^Octagon$|^Octagon Promotion|^Octagon \d', 'OCG'),
+    (r'^OpenFC|^Open FC|Open Fighting Championship', 'OPF'),
+    (r'^Pancrase', 'PNK'),
+    (r'^Cage Fury|^CFFC', 'CFF'),
+    (r'^Ares Fighting|^ARES FC|^Ares FC|^ARES \d', 'ARS'),
+    (r'^Mangu', 'MPL'),
+    (r'^Naiza', 'NZF'),
+    (r'^Alash Pride', 'ALP'),
+    (r'Russian Cagefighting|^RCC ', 'RCH'),
+    (r'^Brave', 'BCF'),
     (r'^UFC|Ultimate Fighting Championship', 'UFA'),
     (r'Contender Series', 'DWCS'),
     (r'^PFL|Professional Fighters League', 'PFL'),
@@ -48,7 +61,7 @@ PROMOTORAS = [
     (r'^KSW', 'KOC'),
     (r'Jue Cheng King|^JCK', 'JSK'),
     (r'Fight Nation Championship|^FNC', 'FNT'),
-    (r'Fight Nights Global|^AMC Fight Nights|^AMC', 'AMC'),
+    (r'Fight Nights Global|^AMC Fight Nights|^AMC|^Fight Nights', 'AMC'),
     (r'^Black Combat', 'BKC'),
     (r'^Fury ?FC', 'FUR'),
     (r'^One ?FC|^One Championship|^ONE ', 'ONE'),
@@ -56,10 +69,13 @@ PROMOTORAS = [
     (r'^UAE Warriors', 'GWR'),
     (r'^Shooto$|^Shooto - |^Shooto Japan', 'SHO'),
     (r'^Road Fighting Championship|^Road FC', 'SFC'),
-    (r'^Hexagone', 'HXM'),
-    (r'^DEEP', 'ABYSS'),
+    # Sherdog escribe los carteles como "HXMMA 47", "CFFC 158", "ARES 44" o
+    # "Deep - 130 Impact"; Fight Matrix, con el nombre entero.
+    (r'^Hexagone|^HXMMA', 'HXM'),
+    (r'^DEEP|^Deep -', 'ABYSS'),
     (r'The Way of Warrior|^WOW', 'WOW'),
-    (r'Ansgar Fighting League|^AFL', 'AFL'),
+    # "AFL 4 - Arequipa Fight League" es de Perú, no la Ansgar.
+    (r'Ansgar Fighting League|^AFL(?!.*(Arequipa|Azteca))', 'AFL'),
     (r'^M-1', 'M1'),
     (r'^Combate Global', 'GC'),
     (r'African Knockout|^AKO', 'AKO'),
@@ -125,9 +141,13 @@ def main():
             if r.get('url'):
                 sd[r['url']] = r
 
+    # Mujeres del circuito (mujeres.txt, una ficha por línea): el juego es de
+    # hombres, y en el mosca y el gallo hay muchas.
+    ruta = os.path.join(carpeta, 'mujeres.txt')
+    mujeres = {l.strip() for l in open(ruta, encoding='utf-8')} if os.path.exists(ruta) else set()
     vistos = set()
     for r in sd.values():
-        if r['clase'] != peso['sherdog']:
+        if not base.de_este_peso(peso, r['clase']) or r['url'] in mujeres:
             continue
         hist = historial_completo(cache, r['url'])
         if not hist or hist[0][0] < DESDE_ACTIVO:
@@ -136,7 +156,6 @@ def main():
         clave = base.normal(nombre)
         if clave in vistos:
             continue
-        vistos.add(clave)
         ultima = etiqueta(hist[0][1])
         espanol = r['pais'] == 'Spain'
         # Su última promotora, si está en el juego. Si no, la última del juego
@@ -165,6 +184,10 @@ def main():
             if hist[0][0] < '2025-01-01':
                 continue
             destino = 'AFL'
+        # Visto solo si entra aquí: quien se queda sin liga por sus carteles de
+        # Sherdog sigue con lo de Fight Matrix. Antes desaparecía de las dos
+        # partes (101 wélteres; el que más, Ibuki Shimada, campeón de DEEP).
+        vistos.add(clave)
         apuntar(fuente='sherdog', nombre=nombre, apodo=r['apodo'], pais=r['pais'],
                 edad=edad(r['nacimiento']) or (edad(fmr['nacimiento']) if fmr else None),
                 destino=destino, v=0 if amateur else int(r['v']), d=0 if amateur else int(r['d']),

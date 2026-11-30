@@ -1,0 +1,587 @@
+ES: Tú solo
+EN: Just you
+PT: Só você
+
+ES: Un matchmaker
+EN: A matchmaker
+PT: Um matchmaker
+
+ES: Equipo completo
+EN: Full team
+PT: Equipe completa
+
+ES: Montas tú los carteles y lo organizas todo.
+EN: You build the cards and organize everything yourself.
+PT: Você monta os cards e organiza tudo.
+
+ES: Propone carteles equilibrados y, si se lo pides, organiza el evento del mes. Las buenas peleas venden algo más.
+EN: Proposes balanced cards and, if you ask, runs the event of the month. Good fights sell a bit more.
+PT: Propõe cards equilibrados e, se você pedir, organiza o evento do mês. Boas lutas vendem um pouco mais.
+
+ES: Matchmaker, jefe de prensa y productor: elige recinto y promoción, vende más y abarata la producción.
+EN: Matchmaker, press officer and producer: picks venue and promotion, sells more and cuts production costs.
+PT: Matchmaker, assessor de imprensa e produtor: escolhe local e divulgação, vende mais e barateia a produção.
+
+ES: Capital
+EN: Capital
+PT: Capital
+
+ES: Retirada
+EN: Withdrawal
+PT: Retirada
+
+ES: España y Portugal
+EN: Spain and Portugal
+PT: Espanha e Portugal
+
+ES: Europa
+EN: Europe
+PT: Europa
+
+ES: Daguestán y el Cáucaso
+EN: Dagestan and the Caucasus
+PT: Daguestão e o Cáucaso
+
+ES: Azerbaiyán
+EN: Azerbaijan
+PT: Azerbaijão
+
+ES: Estados Unidos y México
+EN: United States and Mexico
+PT: Estados Unidos e México
+
+ES: Resumen
+EN: Overview
+PT: Resumo
+
+ES: Agencia
+EN: Agency
+PT: Agência
+
+ES: Tus oficios
+EN: Your jobs
+PT: Seus ofícios
+
+ES: credibilidad
+EN: credibility
+PT: credibilidade
+
+ES: Ninguna cadena busca comentaristas.
+EN: No network is looking for commentators.
+PT: Nenhuma emissora procura comentaristas.
+
+ES: caja
+EN: cash
+PT: caixa
+
+ES: Mánager
+EN: Manager
+PT: Empresário
+
+ES: representados
+EN: clients
+PT: agenciados
+
+ES: Entrenas a
+EN: You coach
+PT: Você treina
+
+ES: Ya colgaste la pizarra.
+EN: You've already hung up the whiteboard.
+PT: Você já pendurou a prancheta.
+
+ES: El tiempo pasa con el gimnasio: cada mes la mesa, la promotora y la agencia siguen su curso.
+EN: Time passes with the gym: every month the desk, the promotion and the agency keep going.
+PT: O tempo passa com a academia: a cada mês a mesa, a promotora e a agência seguem seu curso.
+
+ES: Pasar el mes
+EN: Next month
+PT: Passar o mês
+
+ES: Terminar la partida
+EN: End the game
+PT: Terminar o jogo
+
+ES: La estelar ya está narrada.
+EN: The main event has already been called.
+PT: A luta principal já foi narrada.
+
+ES: Si no narras la estelar, la narras sin mojarte.
+EN: If you don't call the main event, you call it without a prediction.
+PT: Se não narrar a luta principal, você narra sem palpite.
+
+ES: Gastos fijos de la promotora
+EN: Promotion's fixed costs
+PT: Custos fixos da promotora
+
+ES: Cobras la comisión de los que peleen.
+EN: You collect commission from those who fight.
+PT: Você recebe a comissão de quem lutar.
+
+ES: Aún no.
+EN: Not yet.
+PT: Ainda não.
+
+ES: Sí
+EN: Yes
+PT: Sim
+
+ES: ¿TERMINAS?
+EN: END IT?
+PT: VAI TERMINAR?
+
+ES: Se acaba la partida: cierras lo que tengas en marcha y vuelves al menú.
+EN: The game ends: you close whatever you have running and go back to the menu.
+PT: O jogo termina: você fecha o que tiver em andamento e volta ao menu.
+
+ES: Fuera de la mesa
+EN: Off the desk
+PT: Fora da mesa
+
+ES: La estelar de este mes ya está narrada.
+EN: This month's main event has already been called.
+PT: A luta principal deste mês já foi narrada.
+
+ES: Dejar la mesa
+EN: Leave the desk
+PT: Deixar a mesa
+
+ES: ¿DEJAS LA MESA?
+EN: LEAVE THE DESK?
+PT: VAI DEIXAR A MESA?
+
+ES: Dejas la mesa de comentaristas.
+EN: You leave the commentary desk.
+PT: Você deixa a mesa de comentaristas.
+
+ES: Cerrar la promotora
+EN: Close the promotion
+PT: Fechar a promotora
+
+ES: ¿CIERRAS?
+EN: CLOSE IT?
+PT: VAI FECHAR?
+
+ES: Cierras la promotora y das la carta de libertad a todos. Lo que quede en la caja vuelve a tu cuenta.
+EN: You close the promotion and release everyone. Whatever is left in the cash goes back to your account.
+PT: Você fecha a promotora e libera todos. O que sobrar no caixa volta para sua conta.
+
+ES: Caja
+EN: Cash
+PT: Caixa
+
+ES: El cartel
+EN: The card
+PT: O card
+
+ES: Tu equipo organiza el evento de cada mes. Si montas tú este, mandas tú.
+EN: Your team runs each month's event. If you build this one, you call the shots.
+PT: Sua equipe organiza o evento de cada mês. Se você montar este, quem manda é você.
+
+ES: Cartel vacío: monta las peleas tú o usa la propuesta.
+EN: Empty card: build the fights yourself or use the proposal.
+PT: Card vazio: monte as lutas você mesmo ou use a proposta.
+
+ES: Añadir pelea
+EN: Add fight
+PT: Adicionar luta
+
+ES: Propuesta del matchmaker
+EN: Matchmaker's proposal
+PT: Proposta do matchmaker
+
+ES: Propuesta rápida
+EN: Quick proposal
+PT: Proposta rápida
+
+ES: ¿Quién pelea?
+EN: Who fights?
+PT: Quem luta?
+
+ES: No hay rival libre de su peso en tu plantilla.
+EN: There's no free opponent in his weight class on your roster.
+PT: Não há adversário livre do peso dele no seu elenco.
+
+ES: ¿Contra quién?
+EN: Against whom?
+PT: Contra quem?
+
+ES: ¿POR EL CINTURÓN?
+EN: FOR THE BELT?
+PT: PELO CINTURÃO?
+
+ES: Aún no hay campeón de este peso: el que gane lo será.
+EN: There's no champion in this weight class yet: the winner will be.
+PT: Ainda não há campeão deste peso: quem vencer será.
+
+ES: {0} defiende el cinturón.
+EN: {0} defends the belt.
+PT: {0} defende o cinturão.
+
+ES: Bar y merchandising
+EN: Bar and merchandise
+PT: Bar e merchandising
+
+ES: Las cuentas
+EN: The books
+PT: As contas
+
+ES: Este año aún no hay movimientos.
+EN: No transactions this year yet.
+PT: Ainda não há movimentos este ano.
+
+ES: Resultado del año
+EN: Year's result
+PT: Resultado do ano
+
+ES: Desde que existe
+EN: Since it started
+PT: Desde que existe
+
+ES: Nada
+EN: Nothing
+PT: Nada
+
+ES: al mes
+EN: a month
+PT: por mês
+
+ES: Poner 10K
+EN: Put in 10K
+PT: Colocar 10K
+
+ES: Sacar 10K
+EN: Take out 10K
+PT: Tirar 10K
+
+ES: La caja es de la empresa: tu sueldo y lo que saques pasan a tu cuenta. Si cierra el mes con más de 20K en rojo, la promotora quiebra.
+EN: The cash belongs to the company: your salary and what you take out go to your account. If it ends the month more than 20K in the red, the promotion goes bankrupt.
+PT: O caixa é da empresa: seu salário e o que você tirar vão para sua conta. Se fechar o mês com mais de 20K no vermelho, a promotora quebra.
+
+ES: Que organice él el evento de cada mes
+EN: Let them run each month's event
+PT: Deixar que organizem o evento de cada mês
+
+ES: Tu gente
+EN: Your people
+PT: Sua gente
+
+ES: Tu establo, tus representados y las promesas que ojeaste pelean para ti si quieren. El resto, de las ligas pequeñas: cobran por pelea y otro tanto si ganan.
+EN: Your stable, your clients and the prospects you scouted fight for you if they want. The rest come from the small leagues: paid per fight, and the same again if they win.
+PT: Seu time, seus agenciados e as promessas que você observou lutam para você se quiserem. O resto vem das ligas pequenas: recebem por luta e o mesmo valor se vencerem.
+
+ES: Tu agencia
+EN: Your agency
+PT: Sua agência
+
+ES: Comisiones cobradas
+EN: Commissions earned
+PT: Comissões recebidas
+
+ES: Tu comisión
+EN: Your commission
+PT: Sua comissão
+
+ES: firman más
+EN: more sign
+PT: mais assinam
+
+ES: firman menos
+EN: fewer sign
+PT: menos assinam
+
+ES: Cobras tu parte de cada bolsa. Quien pasa ocho meses sin pelear se busca otro mánager.
+EN: You take your cut of every purse. Anyone who goes eight months without a fight looks for another manager.
+PT: Você fica com sua parte de cada bolsa. Quem passa oito meses sem lutar procura outro empresário.
+
+ES: Cerrar la agencia
+EN: Close the agency
+PT: Fechar a agência
+
+ES: ¿CIERRAS LA AGENCIA?
+EN: CLOSE THE AGENCY?
+PT: VAI FECHAR A AGÊNCIA?
+
+ES: Dejas de representar a todos.
+EN: You stop representing everyone.
+PT: Você deixa de representar todos.
+
+ES: Tus representados
+EN: Your clients
+PT: Seus agenciados
+
+ES: Aún no representas a nadie.
+EN: You don't represent anyone yet.
+PT: Você ainda não representa ninguém.
+
+ES: meses sin pelear
+EN: months without fighting
+PT: meses sem lutar
+
+ES: Buscarle liga
+EN: Find him a league
+PT: Buscar liga
+
+ES: Dejar de representarle
+EN: Stop representing him
+PT: Deixar de representá-lo
+
+ES: Viajes de ojeo
+EN: Scouting trips
+PT: Olheiro pelo mundo
+
+ES: Próximo viaje en
+EN: Next trip in
+PT: Próxima viagem em
+
+ES: Viajas a ver promesas: vuelves con nombres y sabiendo más de su techo.
+EN: You travel to watch prospects: you come back with names and knowing more about their ceiling.
+PT: Você viaja para ver promessas: volta com nomes e sabendo mais do teto delas.
+
+ES: No encuentras a nadie que merezca la pena.
+EN: You don't find anyone worth it.
+PT: Você não encontra ninguém que valha a pena.
+
+ES: techo
+EN: ceiling
+PT: teto
+
+ES: A quién representar
+EN: Who to represent
+PT: Quem representar
+
+ES: Nadie a la vista. Viaja a ojear.
+EN: Nobody in sight. Go scouting.
+PT: Ninguém à vista. Viaje para observar.
+
+ES: Representar
+EN: Represent
+PT: Representar
+
+ES: Tu propia liga regional, con su caja: fichas, montas los carteles y cuadras las cuentas.
+EN: Your own regional league, with its own cash: you sign fighters, build the cards and balance the books.
+PT: Sua própria liga regional, com seu caixa: você contrata, monta os cards e fecha as contas.
+
+ES: Ser mánager
+EN: Become a manager
+PT: Ser empresário
+
+ES: Representa a peleadores, viaja a ojear promesas y cobra tu parte de cada bolsa. Todo se puede llevar a la vez.
+EN: Represent fighters, travel to scout prospects and take your cut of every purse. You can do it all at once.
+PT: Represente lutadores, viaje para observar promessas e receba sua parte de cada bolsa. Dá para fazer tudo ao mesmo tempo.
+
+ES: Fuera del gimnasio
+EN: Outside the gym
+PT: Fora da academia
+
+ES: La narras sin mojarte.
+EN: You call it without a prediction.
+PT: Você narra sem palpite.
+
+ES: Dejas la mesa por voluntad propia.
+EN: You leave the desk of your own accord.
+PT: Você deixa a mesa por vontade própria.
+
+ES: Ya tienes una promotora.
+EN: You already have a promotion.
+PT: Você já tem uma promotora.
+
+ES: Necesitas ${0}: ${1} de licencia, jaula y seguro, y ${2} para la caja.
+EN: You need ${0}: ${1} for the license, cage and insurance, and ${2} for the cash.
+PT: Você precisa de ${0}: ${1} de licença, jaula e seguro, e ${2} para o caixa.
+
+ES: Nace {0}. Licencia, jaula y seguro: ${1}; caja inicial: ${2}.
+EN: {0} is born. License, cage and insurance: ${1}; starting cash: ${2}.
+PT: Nasce o {0}. Licença, jaula e seguro: ${1}; caixa inicial: ${2}.
+
+ES: No tienes ${0} en tu cuenta.
+EN: You don't have ${0} in your account.
+PT: Você não tem ${0} na sua conta.
+
+ES: Pones ${0} en la caja de {1}.
+EN: You put ${0} into {1}'s cash.
+PT: Você coloca ${0} no caixa do {1}.
+
+ES: La caja no tiene ${0}.
+EN: The cash doesn't have ${0}.
+PT: O caixa não tem ${0}.
+
+ES: Sacas ${0} de la caja de {1}.
+EN: You take ${0} out of {1}'s cash.
+PT: Você tira ${0} do caixa do {1}.
+
+ES: Despides a tu equipo: lo llevas tú solo.
+EN: You let your team go: you run it on your own.
+PT: Você dispensa sua equipe: cuida de tudo sozinho.
+
+ES: Contratas: {0} (${1} al mes).
+EN: You hire: {0} (${1} a month).
+PT: Você contrata: {0} (${1} por mês).
+
+ES: {0} tiene contrato con {1}: no puede pelear en tus carteles.
+EN: {0} is under contract with {1}: he can't fight on your cards.
+PT: {0} tem contrato com {1}: não pode lutar nos seus cards.
+
+ES: {0} acepta pelear en tus carteles: ${1} por pelea, otro tanto si gana.
+EN: {0} agrees to fight on your cards: ${1} per fight, the same again if he wins.
+PT: {0} aceita lutar nos seus cards: ${1} por luta, o mesmo valor se vencer.
+
+ES: El cartel está lleno.
+EN: The card is full.
+PT: O card está cheio.
+
+ES: Esa pelea no se puede hacer.
+EN: That fight can't be made.
+PT: Essa luta não pode ser feita.
+
+ES: Ya has hecho el evento de este mes.
+EN: You've already held this month's event.
+PT: Você já fez o evento deste mês.
+
+ES: Necesitas al menos dos peleas en el cartel.
+EN: You need at least two fights on the card.
+PT: Você precisa de pelo menos duas lutas no card.
+
+ES: Tu equipo organiza el evento del mes.
+EN: Your team runs the event of the month.
+PT: Sua equipe organiza o evento do mês.
+
+ES: Oficina
+EN: Office
+PT: Escritório
+
+ES: La caja no da para tu sueldo entero este mes.
+EN: The cash can't cover your full salary this month.
+PT: O caixa não dá para o seu salário inteiro este mês.
+
+ES: La caja de {0} está en rojo: ${1}.
+EN: {0}'s cash is in the red: ${1}.
+PT: O caixa do {0} está no vermelho: ${1}.
+
+ES: Cierras {0} y das la carta de libertad a todos.
+EN: You close {0} and release everyone.
+PT: Você fecha o {0} e libera todos.
+
+ES: Abres tu agencia: representas a peleadores y les buscas peleas a cambio de una comisión.
+EN: You open your agency: you represent fighters and find them fights in exchange for a commission.
+PT: Você abre sua agência: representa lutadores e busca lutas para eles em troca de uma comissão.
+
+ES: {0} abre su agencia de representación.
+EN: {0} opens a management agency.
+PT: {0} abre sua agência de representação.
+
+ES: No tienes agencia.
+EN: You don't have an agency.
+PT: Você não tem agência.
+
+ES: Ya llevas a {0}: con tu fama no puedes atender a más.
+EN: You already handle {0}: with your fame you can't take on more.
+PT: Você já cuida de {0}: com sua fama não dá para atender mais.
+
+ES: {0} no firma contigo: busca un mánager con más nombre.
+EN: {0} won't sign with you: he wants a manager with a bigger name.
+PT: {0} não assina com você: procura um empresário com mais nome.
+
+ES: {0} firma contigo como mánager ({1}% de comisión).
+EN: {0} signs with you as his manager ({1}% commission).
+PT: {0} assina com você como empresário ({1}% de comissão).
+
+ES: Dejas de representar a {0}.
+EN: You stop representing {0}.
+PT: Você deixa de representar {0}.
+
+ES: {0} se retira. Termina vuestra relación.
+EN: {0} retires. Your working relationship ends.
+PT: {0} se aposenta. A relação de vocês termina.
+
+ES: {0} pelea ({1}): tu comisión, ${2}.
+EN: {0} fights ({1}): your commission, ${2}.
+PT: {0} luta ({1}): sua comissão, ${2}.
+
+ES: gana
+EN: wins
+PT: vence
+
+ES: pierde
+EN: loses
+PT: perde
+
+ES: {0} lleva {1} meses sin pelear y se busca otro mánager.
+EN: {0} has gone {1} months without a fight and looks for another manager.
+PT: {0} está há {1} meses sem lutar e procura outro empresário.
+
+ES: Ya lo intentaste hace poco: espera unos meses.
+EN: You tried recently: wait a few months.
+PT: Você tentou há pouco: espere alguns meses.
+
+ES: No hay promotora por encima que encaje con {0} ahora mismo.
+EN: There's no bigger promotion that fits {0} right now.
+PT: Não há promotora acima que encaixe com {0} agora.
+
+ES: {0} no está interesada en {1} por ahora.
+EN: {0} isn't interested in {1} for now.
+PT: {0} não tem interesse em {1} por enquanto.
+
+ES: ¡Lo consigues! {0} ficha a {1}.
+EN: You pull it off! {0} signs {1}.
+PT: Você consegue! {0} contrata {1}.
+
+ES: {0} ficha a {1}, representado por {2}.
+EN: {0} signs {1}, managed by {2}.
+PT: {0} contrata {1}, agenciado por {2}.
+
+ES: Viajas a {0}, pero no encuentras a nadie que merezca la pena.
+EN: You travel to {0}, but you don't find anyone worth it.
+PT: Você viaja para {0}, mas não encontra ninguém que valha a pena.
+
+ES: Viajas a {0} y vuelves con {1} nombres apuntados.
+EN: You travel to {0} and come back with {1} names written down.
+PT: Você viaja para {0} e volta com {1} nomes anotados.
+
+ES: Cierras tu agencia.
+EN: You close your agency.
+PT: Você fecha sua agência.
+
+ES: Pepe Torrejón
+EN: =
+PT: =
+
+ES: Ahmed El Idrissy
+EN: =
+PT: =
+
+ES: Raul Guzmano
+EN: =
+PT: =
+
+ES: Giorgi Kachadze
+EN: =
+PT: =
+
+ES: Javier Albentosa Garces
+EN: =
+PT: =
+
+ES: Jose Javier Perez Negoiu
+EN: =
+PT: =
+
+ES: Juan Luis Molina Corts
+EN: =
+PT: =
+
+ES: Mario Molina Corts
+EN: =
+PT: =
+
+ES: Ruben Galvao
+EN: =
+PT: =
+
+ES: Enrique Marinas
+EN: =
+PT: =
+
+ES: Comentarista, promotor o mánager, a la vez que entrenas.
+EN: Commentator, promoter or manager, while you coach.
+PT: Comentarista, promotor ou empresário, enquanto treina.

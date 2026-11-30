@@ -1,16 +1,31 @@
 // Un móvil pequeño de verdad: 360 x 640 dp. Cada pantalla rediseñada tiene que
 // pintarse ahí sin desbordar; un desborde en release se ve como una franja rota.
+// Se recorre en los tres idiomas: el inglés y el portugués ocupan más.
+// Con CAPTURAS=1 deja además PNG con las fuentes de verdad en
+// build/capturas/idiomas/, para mirarlos a ojo.
+import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/app_lang.dart';
+import 'package:mma_manager/despues.dart';
+import 'package:mma_manager/despues_screen.dart';
+import 'package:mma_manager/widgets/kit.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/home_screen.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/main.dart';
 import 'package:mma_manager/manager.dart';
+import 'package:mma_manager/mesa_negociacion.dart';
 import 'package:mma_manager/name_editor_screen.dart';
+import 'package:mma_manager/paquetes_screen.dart';
 import 'package:mma_manager/retirement_screen.dart';
 import 'package:mma_manager/theme/app_theme.dart';
+import 'package:mma_manager/traduccion/traducir.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Fighter _f(String n) => Fighter(
@@ -30,58 +45,182 @@ Manager _mgr() => Manager(name: 'P', currentFighter: _f('Maximiliano Fernández 
   ..contractSize = 4
   ..currentContractPurse = 150000;
 
+final bool _capturas = Platform.environment['CAPTURAS'] != null;
+String _idioma = 'es';
+final GlobalKey _marco = GlobalKey();
+
+/// El texto como sale en pantalla en el idioma de la prueba.
+String _t(String es) => traducir(es);
+
+Future<void> _fuentes() async {
+  for (final (familia, archivos) in [
+    ('Oswald', ['Oswald-Regular', 'Oswald-Medium', 'Oswald-SemiBold', 'Oswald-Bold']),
+    ('Roboto', ['Roboto-Regular', 'Roboto-Medium', 'Roboto-Bold', 'Roboto-Black']),
+  ]) {
+    final loader = FontLoader(familia);
+    for (final a in archivos) {
+      loader.addFont(Future.value(ByteData.sublistView(File('assets/fonts/$a.ttf').readAsBytesSync())));
+    }
+    await loader.load();
+  }
+  final iconos = FontLoader('MaterialIcons');
+  final ruta = '${Platform.environment['FLUTTER_ROOT'] ?? ''}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
+  if (File(ruta).existsSync()) {
+    iconos.addFont(Future.value(ByteData.sublistView(File(ruta).readAsBytesSync())));
+    await iconos.load();
+  }
+}
+
 Future<void> _montar(WidgetTester t, Widget pantalla) async {
   t.view.physicalSize = const Size(360 * 3, 640 * 3);
   t.view.devicePixelRatio = 3;
   addTearDown(t.view.reset);
-  await t.pumpWidget(MaterialApp(theme: AppTheme.theme, home: pantalla));
+  await t.pumpWidget(MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: AppTheme.theme,
+    builder: (_, hijo) => RepaintBoundary(key: _marco, child: hijo),
+    home: pantalla,
+  ));
   await t.pump(const Duration(milliseconds: 500));
 }
 
-void _sinDesbordes(WidgetTester t, String donde) {
+Future<void> _sinDesbordes(WidgetTester t, String donde) async {
   final dynamic e = t.takeException();
-  expect(e, isNull, reason: '$donde: $e');
+  expect(e, isNull, reason: '$_idioma, $donde: $e');
+  if (!_capturas) return;
+  await t.runAsync(() async {
+    final boundary = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final ui.Image img = await boundary.toImage(pixelRatio: 2);
+    final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
+    Directory('build/capturas/idiomas').createSync(recursive: true);
+    final String nombre = donde.replaceAll(RegExp(r'[^A-Za-z0-9áéíóúñ]+'), '_');
+    File('build/capturas/idiomas/${_idioma}_$nombre.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+  });
+}
+
+/// Pasa las páginas del inicio del móvil hasta que se ve el icono de [id].
+Future<void> _irAlApp(WidgetTester t, String id) async {
+  final icono = find.byKey(Key('app-$id'));
+  for (int i = 0; i < 2 && icono.evaluate().isEmpty; i++) {
+    await t.drag(find.byKey(const Key('paginasApps')), const Offset(-300, 0));
+    await t.pumpAndSettle();
+  }
+  for (int i = 0; i < 2 && icono.evaluate().isEmpty; i++) {
+    await t.drag(find.byKey(const Key('paginasApps')), const Offset(300, 0));
+    await t.pumpAndSettle();
+  }
+  expect(icono, findsOneWidget, reason: 'la app $id no está en ninguna página');
 }
 
 void main() {
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUpAll(() async {
+    if (_capturas) await _fuentes();
+  });
+  for (final idioma in kIdiomas) {
+    group(idioma, () {
+      setUp(() async {
+        SharedPreferences.setMockInitialValues({});
+        await setLang(idioma);
+        _idioma = idioma;
+      });
+      _pruebas();
+    });
+  }
+}
+
+void _pruebas() {
 
   testWidgets('menú', (t) async {
     await _montar(t, const MainMenuScreen());
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
     await t.pump(const Duration(seconds: 1));
-    _sinDesbordes(t, 'menú');
+    await _sinDesbordes(t, 'menú');
   });
 
   testWidgets('creación, paso a paso', (t) async {
     await _montar(t, const CharacterCreationScreen());
-    _sinDesbordes(t, 'dificultad');
-    await t.tap(find.text('SIGUIENTE'));
+    await _sinDesbordes(t, 'cómo empiezas');
+    await t.tap(find.text(_t('CREAR MI PELEADOR')));
     await t.pump(const Duration(milliseconds: 500));
-    _sinDesbordes(t, 'identidad');
+    await _sinDesbordes(t, 'dificultad');
+    await t.tap(find.text(_t('SIGUIENTE')));
+    await t.pump(const Duration(milliseconds: 500));
+    await _sinDesbordes(t, 'identidad');
     await t.enterText(find.byType(TextField).first, 'Nombre');
     await t.pump();
-    await t.tap(find.text('SIGUIENTE'));
+    await t.tap(find.text(_t('SIGUIENTE')));
     await t.pump(const Duration(milliseconds: 500));
-    _sinDesbordes(t, 'estilo');
-    await t.tap(find.text('SIGUIENTE'));
+    await _sinDesbordes(t, 'estilo');
+    await t.tap(find.text(_t('SIGUIENTE')));
     await t.pump(const Duration(milliseconds: 500));
-    _sinDesbordes(t, 'puntos');
+    await _sinDesbordes(t, 'puntos');
+  });
+
+  testWidgets('creación, eligiendo uno que ya existe', (t) async {
+    await _montar(t, const CharacterCreationScreen());
+    await t.tap(find.text(_t('ELEGIR UNO QUE YA EXISTE')));
+    await t.pump(const Duration(milliseconds: 500));
+    await _sinDesbordes(t, 'buscador vacío');
+    await t.enterText(find.byKey(const Key('buscarPeleador')), 'Silva');
+    await t.pump(const Duration(milliseconds: 300));
+    await _sinDesbordes(t, 'resultados');
+  });
+
+  testWidgets('paquetes de la comunidad', (t) async {
+    await _montar(t, const PaquetesScreen());
+    await _sinDesbordes(t, 'paquetes');
   });
 
   testWidgets('ajustes', (t) async {
     await _montar(t, const SettingsScreen());
-    _sinDesbordes(t, 'ajustes');
+    await _sinDesbordes(t, 'ajustes');
   });
 
   testWidgets('editor de nombres', (t) async {
     await _montar(t, const NameEditorScreen());
-    _sinDesbordes(t, 'editor');
+    await _sinDesbordes(t, 'editor');
   });
 
   testWidgets('retirada', (t) async {
     await _montar(t, RetirementScreen(resumen: _mgr().buildCareerSummary()));
-    _sinDesbordes(t, 'retirada');
+    await _sinDesbordes(t, 'retirada');
+  });
+
+  // Huevo de Pascua: retirarse campeón pasados los 40.
+  testWidgets('retirada con el cinturón puesto', (t) async {
+    final m = _mgr();
+    m.currentFighter
+      ..age = 42
+      ..rank = 0;
+    m.retire('Cuelga los guantes', voluntaria: true);
+    await _montar(t, RetirementScreen(resumen: m.buildCareerSummary()));
+    await _sinDesbordes(t, 'retirada campeón');
+    expect(find.byKey(const Key('despedidaDeCampeon')), findsOneWidget);
+  });
+
+  // Huevo de Pascua: siete toques al octógono de la ficha abren el vestuario.
+  testWidgets('el vestuario', (t) async {
+    final m = _mgr()
+      ..golpesDados = 123456
+      ..segundosEnLaJaula = 7384
+      ..kmCorridos = 2345.6
+      ..kilosCortados = 48.3;
+    await _montar(t, HomeScreen(manager: m));
+    await t.tap(find.text(_t('PELEADOR')));
+    await t.pump(const Duration(milliseconds: 400));
+    for (int i = 0; i < 6; i++) {
+      await t.tap(find.byKey(const Key('emblemaPeleador')));
+      await t.pump(const Duration(milliseconds: 80));
+    }
+    expect(m.unlockedAchievements, isNot(contains('vestuario')));
+    await t.tap(find.byKey(const Key('emblemaPeleador')));
+    for (int i = 0; i < 8; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await _sinDesbordes(t, 'vestuario');
+    expect(m.unlockedAchievements, contains('vestuario'));
+    expect(find.text(_t('VESTUARIO')), findsWidgets);
+    expect(find.text(_t('123.456 golpes lanzados')), findsOneWidget);
   });
 
   testWidgets('pelea', (t) async {
@@ -90,25 +229,46 @@ void main() {
       opponentFighter: _f('Constantinopolitano Papadopoulos'),
       cartel: 'Pelea por el título',
     ));
-    _sinDesbordes(t, 'cartel');
-    await t.tap(find.text('QUE SUENE LA CAMPANA'));
+    await _sinDesbordes(t, 'cartel');
+    await t.tap(find.text(_t('QUE SUENE LA CAMPANA')));
     await t.pump(const Duration(milliseconds: 300));
     for (int i = 0; i < 5; i++) {
-      if (find.text('SIGUIENTE MINUTO').evaluate().isEmpty) break;
-      await t.tap(find.text('SIGUIENTE MINUTO'), warnIfMissed: false);
+      if (find.text(_t('SIGUIENTE MINUTO')).evaluate().isEmpty) break;
+      await t.tap(find.text(_t('SIGUIENTE MINUTO')), warnIfMissed: false);
       await t.pump(const Duration(seconds: 2));
     }
-    _sinDesbordes(t, 'combate');
+    await _sinDesbordes(t, 'combate');
   });
 
   testWidgets('las cuatro pestañas', (t) async {
     await _montar(t, HomeScreen(manager: _mgr()));
-    _sinDesbordes(t, 'inicio');
+    await _sinDesbordes(t, 'inicio');
     for (final pestana in ['PELEADOR', 'GIMNASIO', 'RANKING']) {
-      await t.tap(find.text(pestana));
+      await t.tap(find.text(_t(pestana)));
       await t.pump(const Duration(milliseconds: 400));
-      _sinDesbordes(t, pestana);
+      await _sinDesbordes(t, pestana);
     }
+  });
+
+  testWidgets('el móvil: las apps que no caben van a otra página, sin scroll', (t) async {
+    await _montar(t, HomeScreen(manager: _mgr()));
+    await t.tap(find.byKey(const Key('botonMovil')));
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    // A 360 x 640 no caben las once apps de la rejilla: hay dos páginas.
+    expect(find.byKey(const Key('paginasApps')), findsOneWidget);
+    expect(find.byKey(const Key('app-archivo')), findsNothing, reason: 'está en la segunda página');
+    expect(find.byType(SingleChildScrollView), findsNothing, reason: 'la rejilla no se desliza en vertical');
+    await t.drag(find.byKey(const Key('paginasApps')), const Offset(-300, 0));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('app-archivo')), findsOneWidget);
+    await _sinDesbordes(t, 'móvil, página 2');
+    // El botón de inicio vuelve a la primera página.
+    await t.tap(find.byKey(const Key('phoneHomeBar')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('app-archivo')), findsNothing);
+    expect(find.byKey(const Key('app-promotora')), findsOneWidget);
   });
 
   testWidgets('el móvil y todas sus apps', (t) async {
@@ -117,20 +277,339 @@ void main() {
     for (int i = 0; i < 6; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }
-    _sinDesbordes(t, 'móvil');
+    await _sinDesbordes(t, 'móvil');
     for (final id in [
       'prensa', 'redes', 'marcas', 'banco', 'promotora', 'agente', 'esquina',
       'negocios', 'clinica', 'agenda', 'logros', 'archivo', 'guia', 'ajustes',
     ]) {
+      // Las apps que no caben en la primera página están en la siguiente: se
+      // pasa de página como haría el jugador.
+      await _irAlApp(t, id);
       await t.tap(find.byKey(Key('app-$id')), warnIfMissed: false);
       for (int i = 0; i < 6; i++) {
         await t.pump(const Duration(milliseconds: 100));
       }
-      _sinDesbordes(t, id);
+      await _sinDesbordes(t, id);
       t.state<NavigatorState>(find.byType(Navigator).last).pop();
       for (int i = 0; i < 6; i++) {
         await t.pump(const Duration(milliseconds: 100));
       }
     }
   });
+
+  // Las opciones avanzadas de la partida: el mercado vivo y el resto.
+  testWidgets('creación: opciones avanzadas', (t) async {
+    await _montar(t, const CharacterCreationScreen());
+    await t.tap(find.text(_t('CREAR MI PELEADOR')));
+    await t.pump(const Duration(milliseconds: 500));
+    await t.ensureVisible(find.byKey(const Key('verAvanzadas')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('verAvanzadas')));
+    await t.pump(const Duration(milliseconds: 400));
+    await _sinDesbordes(t, 'opciones avanzadas');
+    await t.ensureVisible(find.byKey(const Key('opcionCarreraLarga')));
+    await t.pump();
+    await _sinDesbordes(t, 'opciones avanzadas, abajo');
+  });
+
+  // La vida después de la jaula: entrenador, comentarista o promotor.
+  testWidgets('retirada: los caminos', (t) async {
+    final m = _mgr()..isRetired = true;
+    await _montar(t, RetirementScreen(resumen: m.buildCareerSummary(), manager: m));
+    await t.ensureVisible(find.byKey(const Key('montarPromotora')));
+    await t.pump();
+    await _sinDesbordes(t, 'retirada, caminos');
+  });
+
+  // Fuera de la jaula: los oficios a la vez. Se cambia de uno a otro con el
+  // selector de rol de arriba; la promotora y la agencia tienen páginas abajo.
+  Future<void> esperar(WidgetTester t) async {
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  Future<void> irA(WidgetTester t, String rol) async {
+    await t.tap(find.byKey(const Key('selectorDeRol')));
+    await esperar(t);
+    await t.tap(find.byKey(Key('rol-$rol')));
+    await esperar(t);
+  }
+
+  Future<void> pagina(WidgetTester t, String nombre) async {
+    await t.tap(find.byKey(Key('pagina-$nombre')));
+    await esperar(t);
+  }
+
+  Finder lista(String clave) =>
+      find.descendant(of: find.byKey(Key(clave)), matching: find.byType(Scrollable)).first;
+
+  // Las páginas largas van por secciones plegables: se abre la que toca.
+  const Map<String, String> secciones = {
+    'cuentasPromotora': 'promotora-dinero',
+    'equipoPromotora': 'promotora-gente',
+    'personalPromotora': 'promotora-gente',
+    'negocioPromotora': 'promotora-negocio',
+    'rankingPromotoras': 'promotora-sitio',
+    'personalAgencia': 'agencia-personal',
+    'relacionesPromotoras': 'agencia-promotoras',
+    'cuentasAgencia': 'agencia-cuentas',
+  };
+  Future<void> abrir(WidgetTester t, String clave, String listaDe) async {
+    final String? s = secciones[clave];
+    if (s == null) return;
+    final f = find.byKey(Key('seccion-$s'));
+    await t.scrollUntilVisible(f, 300, scrollable: lista(listaDe));
+    await t.pump();
+    if (!(SeccionPlegable.abiertas[s] ?? false)) {
+      await t.tap(f);
+      await esperar(t);
+    }
+  }
+
+  testWidgets('fuera de la jaula: los tres oficios', (t) async {
+    final m = _mgr()..isRetired = true;
+    m.empezarComoComentarista();
+    m.empezarComoPromotor();
+    m.empezarComoManager();
+    await _montar(t, DespuesScreen(manager: m));
+    await _sinDesbordes(t, 'fuera de la jaula');
+    await t.scrollUntilVisible(find.byKey(const Key('pasarMes')), 300, scrollable: lista('despuesLista'));
+    await t.pump();
+    await _sinDesbordes(t, 'fuera de la jaula, pasar el mes');
+    await t.tap(find.byKey(const Key('ayudaDespues')));
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byKey(const Key('guiaDespues')), findsOneWidget);
+    await _sinDesbordes(t, 'fuera de la jaula, cómo funciona');
+    Navigator.of(t.element(find.byKey(const Key('guiaDespues')))).pop();
+    await esperar(t);
+    // El selector de rol: tus oficios, y de uno a otro con un toque.
+    await t.tap(find.byKey(const Key('selectorDeRol')));
+    await esperar(t);
+    expect(find.byKey(const Key('rol-promotora')), findsOneWidget);
+    expect(find.byKey(const Key('rol-agencia')), findsOneWidget);
+    await _sinDesbordes(t, 'selector de rol');
+    await t.tap(find.byKey(const Key('rol-promotora')));
+    await esperar(t);
+    expect(find.byKey(const Key('listaPromotora')), findsOneWidget);
+    await irA(t, 'agencia');
+    expect(find.byKey(const Key('listaAgencia')), findsOneWidget);
+    await _sinDesbordes(t, 'agencia desde el selector');
+  });
+
+  testWidgets('la mesa de comentaristas', (t) async {
+    final m = _mgr()..isRetired = true;
+    m.empezarComoComentarista();
+    await _montar(t, DespuesScreen(manager: m));
+    // Con un solo oficio se abre en él.
+    expect(find.byKey(const Key('listaMesa')), findsOneWidget);
+    await _sinDesbordes(t, 'comentarista');
+    for (final k in ['pronosticoA', 'metodo_decision']) {
+      await t.ensureVisible(find.byKey(Key(k)));
+      await t.pump();
+      await t.tap(find.byKey(Key(k)));
+      await t.pump();
+    }
+    await t.ensureVisible(find.byKey(const Key('narrarPelea')));
+    await t.pump();
+    await _sinDesbordes(t, 'comentarista, pronóstico');
+    await t.tap(find.byKey(const Key('narrarPelea')));
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await _sinDesbordes(t, 'comentarista, la pelea narrada');
+    expect(m.segundaVida!.mesa!.aciertos + m.segundaVida!.mesa!.fallos, 1);
+  });
+
+  testWidgets('tu promotora', (t) async {
+    final m = _mgr()..isRetired = true;
+    m.empezarComoPromotor();
+    final pr = m.segundaVida!.promotora!;
+    pr.prestigio = 45;
+    for (final f in m.fichables(cuantos: 30).where((f) => m.porQueNoFirma(f) == null).take(6)) {
+      m.fichar(f);
+    }
+    m.usarLaPropuesta();
+    m.contratarEquipo(EquipoDePromotora.matchmaker);
+    m.cambiarPersonal(PuestoDePersonal.marketing, true);
+    m.pedirPrestamo(20000);
+    pr.apuntar(m.year, m.month, 'Bolsas', -3500);
+    // Lo que espera una decisión: la tele, una marca y una renovación.
+    pr.ofertaDeTele = ContratoDeTele('Canal deportivo nacional', 15000, 8, 99999);
+    pr.ofertaDePatrocinio = const PatrocinioDePromotora('Voltio', SectorDeMarca.bebida, 4000, 6, 99999);
+    pr.contratos.values.first.peleas = 0;
+    await _montar(t, DespuesScreen(manager: m));
+    expect(find.byKey(const Key('pagina-Hoy')), findsOneWidget, reason: 'con un solo oficio se abre en él');
+    await _sinDesbordes(t, 'promotora');
+    for (final (pag, k, nombre) in [
+      ('Hoy', 'ofertaTele', 'promotora, la tele'),
+      ('Hoy', 'irAEventos', 'promotora, hoy abajo'),
+      ('Eventos', 'semanaDePelea', 'promotora, semana de pelea'),
+      ('Eventos', 'celebrarEvento', 'promotora, el cartel'),
+      ('Eventos', 'celebrarSeries', 'promotora, las series'),
+      ('Plantilla', 'fichajes', 'promotora, fichajes'),
+      ('Empresa', 'cuentasPromotora', 'promotora, las cuentas'),
+      ('Empresa', 'equipoPromotora', 'promotora, el equipo'),
+      ('Empresa', 'personalPromotora', 'promotora, el personal'),
+      ('Empresa', 'negocioPromotora', 'promotora, el negocio'),
+      ('Empresa', 'rankingPromotoras', 'promotora, el ranking'),
+    ]) {
+      await pagina(t, pag);
+      await abrir(t, k, 'listaPromotora');
+      await t.scrollUntilVisible(find.byKey(Key(k)), 300, scrollable: lista('listaPromotora'));
+      await t.pump();
+      await _sinDesbordes(t, nombre);
+    }
+  });
+
+  testWidgets('tu agencia', (t) async {
+    final m = _mgr()..isRetired = true;
+    m.empezarComoManager();
+    m.viajarAOjear(kDestinosDeOjeo.first);
+    final a = m.segundaVida!.agencia!;
+    final cliente = m.mundo.firstWhere((f) => f.rank >= 1 && f.rank <= 3 && f.weightClass == m.currentFighter.weightClass);
+    a.representados[cliente.name] = Representado(desde: mesAbsoluto(m.year, m.month));
+    m.buscarPelea(cliente.name);
+    m.cambiarPersonalDeAgencia(PuestoDeAgencia.asistente, 1);
+    m.cambiarOjeadorFijo(kDestinosDeOjeo[2].nombre, true);
+    m.crisisDeClientes.add(CrisisDeCliente(cliente.name, TipoDeCrisis.redes, mesAbsoluto(m.year, m.month)));
+    await _montar(t, DespuesScreen(manager: m));
+    await _sinDesbordes(t, 'agencia');
+    expect(find.byKey(Key('crisis-${cliente.name}')), findsOneWidget);
+    // Aceptar es negociar cómo se cobra.
+    final aceptar = find.byKey(Key('aceptar-${cliente.name}'));
+    await t.scrollUntilVisible(aceptar, 200, scrollable: lista('listaAgencia'));
+    await t.pump();
+    await t.tap(aceptar);
+    await esperar(t);
+    expect(find.byKey(const Key('negociarClausula')), findsOneWidget);
+    await _sinDesbordes(t, 'agencia, la cláusula');
+    await t.scrollUntilVisible(find.byKey(const Key('clausula-fija')), 150,
+        scrollable: find.descendant(of: find.byKey(const Key('negociarClausula')), matching: find.byType(Scrollable)).first);
+    await t.pump();
+    await t.tap(find.byKey(const Key('clausula-fija')));
+    await esperar(t);
+    expect(m.segundaVida!.agencia!.pactadas.single.clausula, ClausulaDeBolsa.fija);
+    for (final (pag, k, nombre) in [
+      ('Clientes', 'representados', 'agencia, representados'),
+      ('Fichajes', 'representables', 'agencia, a quién representar'),
+      ('Fichajes', 'viajesDeOjeo', 'agencia, viajes'),
+      ('Oficina', 'comisionAgencia', 'agencia, comisión'),
+      ('Oficina', 'personalAgencia', 'agencia, personal'),
+      ('Oficina', 'relacionesPromotoras', 'agencia, relaciones'),
+      ('Oficina', 'cuentasAgencia', 'agencia, cuentas'),
+    ]) {
+      await pagina(t, pag);
+      await abrir(t, k, 'listaAgencia');
+      await t.scrollUntilVisible(find.byKey(Key(k)), 300, scrollable: lista('listaAgencia'));
+      await t.pump();
+      await _sinDesbordes(t, nombre);
+    }
+    await pagina(t, 'Clientes');
+    await t.scrollUntilVisible(find.byKey(Key('cliente-${cliente.name}')), 150, scrollable: lista('listaAgencia'));
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(find.byKey(Key('cliente-${cliente.name}')));
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await _sinDesbordes(t, 'agencia, acciones del cliente');
+    final hoja = find.descendant(of: find.byType(BottomSheet), matching: find.byType(Scrollable)).first;
+    await t.drag(hoja, const Offset(0, -700));
+    await t.pump(const Duration(milliseconds: 300));
+    await _sinDesbordes(t, 'agencia, plan de carrera e imagen');
+  });
+
+  // Los modos de negocio desde la creación de partida.
+  for (final (modo, nombre) in [('modoPromotor', 'promotor'), ('modoManager', 'mánager')]) {
+    testWidgets('creación: modo $nombre', (t) async {
+      await _montar(t, const CharacterCreationScreen());
+      await t.scrollUntilVisible(find.byKey(Key(modo)), 200, scrollable: find.byType(Scrollable).first);
+      await t.pump();
+      await t.tap(find.byKey(Key(modo)));
+      for (int i = 0; i < 12; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      await _sinDesbordes(t, 'creación $nombre');
+      await t.enterText(find.byType(TextField).first, 'Javier Mendoza');
+      await t.pump();
+      await t.scrollUntilVisible(find.byKey(const Key('origen-expeleador')), 200, scrollable: find.byType(Scrollable).first);
+      await t.pump();
+      await _sinDesbordes(t, 'creación $nombre, origen');
+      await t.tap(find.byKey(const Key('botonNegocio')));
+      for (int i = 0; i < 12; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      await _sinDesbordes(t, 'creación $nombre, dificultad');
+      // Arranca de verdad: la partida empieza fuera de la jaula, con lo suyo.
+      await t.tap(find.byKey(const Key('botonNegocio')));
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+      for (int i = 0; i < 12; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byType(DespuesScreen), findsOneWidget);
+      expect(find.byKey(Key(modo == 'modoPromotor' ? 'listaPromotora' : 'listaAgencia')), findsOneWidget);
+      expect(find.byKey(const Key('pagina-Hoy')), findsOneWidget);
+      await _sinDesbordes(t, 'creación $nombre, empieza');
+    });
+  }
+
+  // La cláusula de campeón: decides tú si sigues o dejas el cinturón.
+  testWidgets('la cláusula de campeón', (t) async {
+    final m = _mgr()
+      ..clausulaPendiente = true
+      ..tamanoParaRenovar = 3;
+    await _montar(t, HomeScreen(manager: m));
+    expect(find.byKey(const Key('tarjetaClausula')), findsOneWidget);
+    await _sinDesbordes(t, 'cláusula de campeón');
+  });
+
+  // Las tarjetas de la ficha: el golpe de firma, cómo te estudian y las
+  // rivalidades.
+  testWidgets('las tarjetas nuevas de la ficha', (t) async {
+    final m = _mgr();
+    m.currentFighter
+      ..wins = 14
+      ..kos = 9
+      ..golpeDeFirma = 'gancho';
+    m.calentar('Constantinopolitano Papadopoulos', 85);
+    m.calentar('Otro Rival Con Un Nombre Larguísimo', 40);
+    await _montar(t, HomeScreen(manager: m));
+    await t.tap(find.text(_t('PELEADOR')));
+    await t.pump(const Duration(milliseconds: 400));
+    await t.scrollUntilVisible(find.byKey(const Key('tarjetaNemesis')), 300,
+        scrollable: find.byType(Scrollable).hitTestable().first);
+    await t.pump();
+    await _sinDesbordes(t, 'ficha, rivalidades');
+  });
+
+  // La mesa de negociación, con la oferta de una liga grande (todos los
+  // términos) y de la AFL (la taquilla y el primer contrato).
+  for (final (liga, primero) in [('ACL', false), ('AFL', true)]) {
+    testWidgets('la mesa de negociación: $liga', (t) async {
+      final m = _mgr()
+        ..currentLeague = null
+        ..fightsLeftOnContract = 0;
+      final l = availableLeagues.firstWhere((x) => x.acronym == liga);
+      m.currentLeagueOffer = LeagueOffer(l, 4, l.basePurse, isFirstPro: primero);
+      await _montar(t, MesaNegociacionScreen(manager: m));
+      await _sinDesbordes(t, 'mesa $liga');
+      await t.tap(find.text(_t('TU PALANCA')));
+      await t.pump();
+      await _sinDesbordes(t, 'palanca $liga');
+      // La lista se construye según se ve: primero se baja hasta los términos.
+      await t.scrollUntilVisible(find.text(_t('Bolsa por pelear')), 300, scrollable: find.byType(Scrollable).first);
+      await t.tap(find.byIcon(Icons.add).first, warnIfMissed: false);
+      await t.pump();
+      await t.scrollUntilVisible(find.text(_t('PROPONER')), 300, scrollable: find.byType(Scrollable).first);
+      await t.pump();
+      await _sinDesbordes(t, 'términos $liga');
+      await t.tap(find.text(_t('PROPONER')));
+      await t.pump(const Duration(milliseconds: 500));
+      await _sinDesbordes(t, 'ronda $liga');
+      expect(m.currentLeagueOffer!.mesa!.ronda, 1);
+    });
+  }
 }

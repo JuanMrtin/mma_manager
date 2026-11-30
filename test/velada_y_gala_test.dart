@@ -162,7 +162,8 @@ void main() {
         if (bono.isNotEmpty) conBono++;
         if (bono == bonoActuacion) {
           expect(e.wonBy(a), isTrue);
-          expect(e.asaltoFinal, 1);
+          // En el primer asalto, o sobre la bocina del último (huevos.dart).
+          expect(e.asaltoFinal == 1 || e.sobreLaBocina, isTrue);
         }
       }
       expect(conBono * 100 / n, inInclusiveRange(1, 25));
@@ -219,7 +220,10 @@ void main() {
       final titular = m.responderPrensa(r, rival);
       expect(m.pressRating, 48);
       expect(m.currentFighter.morale, 53);
-      expect(m.currentFighter.socialMediaFollowers, seguidores + 10000);
+      // Los seguidores se notan en proporción a los que ya tienes
+      // (Fighter.gainFollowers): 10.000 es lo que ganaría uno de 150.000.
+      final double escala = sqrt(max(seguidores, 300) / 150000).clamp(0.06, 3.0);
+      expect(m.currentFighter.socialMediaFollowers, seguidores + (10000 * escala).round());
       expect(titular, 'Juan Prueba calienta la pelea con ${rival.name}');
       expect(m.socialNewsFeed.first, contains(titular));
       expect(m.rivals, contains(rival.name), reason: 'la respuesta encendida deja la rivalidad abierta');

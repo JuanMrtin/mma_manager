@@ -1,0 +1,73 @@
+# Momentos que pasan solos (random_events.dart, 22 de noviembre de 2026).
+
+ES: Mañana de wrestling contra la reja. Te duelen hasta las orejas.
+EN: A morning of wrestling against the fence. Even your ears hurt.
+PT: Manhã de wrestling contra a grade. Até as orelhas doem.
+
+ES: El coach te para el sparring para corregirte la guardia. Diez veces.
+EN: The coach stops your sparring to fix your guard. Ten times.
+PT: O coach para o sparring para corrigir sua guarda. Dez vezes.
+
+ES: Cuestas a primera hora con el equipo. Alguien vomita; no eres tú.
+EN: Hill sprints first thing with the team. Somebody throws up; it is not you.
+PT: Subidas logo cedo com a equipe. Alguém vomita; não é você.
+
+ES: Sauna y baño de hielo después del entreno. Sales nuevo.
+EN: Sauna and ice bath after training. You come out brand new.
+PT: Sauna e banho de gelo depois do treino. Você sai novo.
+
+ES: Un cinturón negro de paso te enseña un detalle del triángulo que no conocías.
+EN: A visiting black belt shows you a triangle detail you did not know.
+PT: Um faixa-preta de passagem te ensina um detalhe do triângulo que você não conhecia.
+
+ES: Te cazan con una patada en el sparring y todo el gimnasio lo ha visto.
+EN: You get caught with a kick in sparring and the whole gym saw it.
+PT: Você leva um chute no sparring e a academia inteira viu.
+
+ES: Vendas, cinta y protector nuevo. El material no se paga solo.
+EN: Wraps, tape and a new cup. Gear does not pay for itself.
+PT: Bandagens, fita e protetor novo. O material não se paga sozinho.
+
+ES: Un compañero te paga por llevarle la esquina en un amateur.
+EN: A teammate pays you to work his corner at an amateur show.
+PT: Um companheiro te paga para fazer o córner dele num amador.
+
+ES: Una foto tuya entrenando de madrugada se comparte más de lo esperado.
+EN: A photo of you training before dawn gets shared more than expected.
+PT: Uma foto sua treinando de madrugada é mais compartilhada do que o esperado.
+
+ES: Un comentario tuyo se malinterpreta. Te toca aguantar el chaparrón.
+EN: One of your comments gets misread. You have to ride out the storm.
+PT: Um comentário seu é mal interpretado. Você tem que aguentar a tempestade.
+
+ES: Un aficionado te para por la calle para decirte que le inspiras. No lo olvidas.
+EN: A fan stops you in the street to tell you that you inspire him. You will not forget it.
+PT: Um fã te para na rua para dizer que você o inspira. Você não esquece.
+
+ES: Tarde de cine con los tuyos. Dos horas sin pensar en el peso.
+EN: A film afternoon with your people. Two hours without thinking about weight.
+PT: Tarde de cinema com os seus. Duas horas sem pensar no peso.
+
+ES: Rechazas la pizza del cumpleaños de tu sobrino. Te miran como a un extraterrestre.
+EN: You turn down the pizza at your nephew's birthday. They look at you like an alien.
+PT: Você recusa a pizza do aniversário do sobrinho. Te olham como um ET.
+
+ES: Ves la pelea de tu próximo rival en bucle. Ya le conoces los andares.
+EN: You watch your next opponent's fight on a loop. You already know how he moves.
+PT: Você assiste à luta do próximo rival sem parar. Já conhece o jeito dele.
+
+ES: Los nervios de la semana de pelea no te dejan dormir bien.
+EN: Fight-week nerves keep you from sleeping well.
+PT: O nervosismo da semana de luta não te deixa dormir bem.
+
+ES: Repasas tu última victoria en el móvil. Todavía se te pone la piel de gallina.
+EN: You rewatch your last win on your phone. It still gives you goosebumps.
+PT: Você revê sua última vitória no celular. Ainda dá arrepio.
+
+ES: Ves otra vez tu última derrota. Duele, pero tomas nota.
+EN: You watch your last loss again. It hurts, but you take notes.
+PT: Você revê sua última derrota. Dói, mas anota.
+
+ES: Te paran tres veces en el aeropuerto para pedirte una foto.
+EN: You get stopped three times at the airport for a photo.
+PT: Te param três vezes no aeroporto para pedir uma foto.

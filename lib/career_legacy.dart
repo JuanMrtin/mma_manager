@@ -109,6 +109,17 @@ class CareerLegacy {
         _key, jsonEncode(nuevas.map((c) => c.toJson()).toList()));
   }
 
+  /// Quita la carrera más reciente de [nombre]: el peleador ha vuelto de la
+  /// retirada y la carrera sigue; entrará otra vez, completa, cuando se retire.
+  static Future<void> quitarUltima(String nombre) async {
+    final p = await SharedPreferences.getInstance();
+    final lista = await cargar();
+    final int i = lista.indexWhere((c) => c.nombre == nombre);
+    if (i < 0) return;
+    lista.removeAt(i);
+    await p.setString(_key, jsonEncode(lista.map((c) => c.toJson()).toList()));
+  }
+
   /// Resumen de todo lo conseguido en todas las carreras.
   static Future<Map<String, int>> totales() async {
     final c = await cargar();

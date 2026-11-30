@@ -11,6 +11,7 @@ Uso:
 """
 import re
 import sys
+import unicodedata
 import urllib.parse
 
 import base
@@ -25,7 +26,12 @@ def main():
             clave = sorted(base.normal(nombre).split())
             encontrado = ''
             record = ''
-            for q in (nombre, ' '.join(reversed(nombre.split()))):
+            # El buscador de Sherdog no encuentra nada con tildes ni letras
+            # polacas ("Attila Végh", "Rafał Kijańczuk"): también sin ellas.
+            llano = unicodedata.normalize('NFKD', nombre.translate(base.LETRAS)).encode('ascii', 'ignore').decode()
+            consultas = dict.fromkeys([nombre, ' '.join(reversed(nombre.split())), llano,
+                                       ' '.join(reversed(llano.split()))])
+            for q in consultas:
                 h = sherdog.bajar(cache, f'{sherdog.BASE}/stats/fightfinder?SearchTxt={urllib.parse.quote_plus(q)}')
                 i = h.find('fightfinder_result')
                 for url, texto in re.findall(r'href="(/fighter/[^"]+)">([^<]+)</a>', h[i:] if i >= 0 else ''):

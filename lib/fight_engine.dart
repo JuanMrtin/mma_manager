@@ -1,7 +1,16 @@
 import 'dart:math';
 import 'fighter.dart';
+import 'huevos.dart';
 import 'judges.dart';
+import 'reglas.dart';
+import 'esquina.dart';
+import 'escenario.dart';
+import 'estadisticas.dart';
+import 'firma.dart';
+import 'lesion_pelea.dart';
+import 'mente.dart';
 import 'narrativa.dart';
+import 'traduccion/traducir.dart';
 import 'premios.dart';
 import 'shop.dart';
 
@@ -139,6 +148,67 @@ class FightEngine {
   /// `rng` permite reproducir una pelea entera con una semilla en los tests.
   FightEngine({Random? rng}) : rng = rng ?? Random();
 
+  /// Las lesiones tiran de su propio dado, sacado una sola vez del de la
+  /// pelea: con semilla, la misma pelea trae la misma lesión, y cada minuto de
+  /// lesión no mueve el resto de la pelea.
+  late final Random _azarLesiones = Random(rng.nextInt(1 << 30));
+
+  /// Lo que se ha hecho cada uno en la pelea (lib/lesion_pelea.dart).
+  LesionDePelea? lesionA;
+  LesionDePelea? lesionB;
+
+  Fighter? _refB;
+
+  /// Golpes significativos lanzados: los conectados entre la precisión de la
+  /// noche, que sale del golpeo y la forma de quien lanza y de la lectura de
+  /// quien los esquiva. El motor resuelve los intercambios por minutos y solo
+  /// cuenta lo que entra; lo que se falla se deduce aquí, sin dados.
+  int get sigLanzadosA => _lanzados(sigStrikesA, _refA, _refB, _formaA);
+  int get sigLanzadosB => _lanzados(sigStrikesB, _refB, _refA, _formaB);
+
+  int _lanzados(int conectados, Fighter? quien, Fighter? contra, double forma) {
+    if (conectados <= 0) return conectados;
+    if (quien == null || contra == null) return (conectados / 0.45).round();
+    final double precision =
+        (0.42 + (quien.striking * forma - contra.fightIq) / 180).clamp(0.28, 0.66).toDouble();
+    return max(conectados, (conectados / precision).round());
+  }
+
+  /// Un derribo defendido casi nunca es un solo intento: se encadena la
+  /// pierna, el cambio de nivel y el cuerpo a cuerpo. En la estadística oficial
+  /// cuenta como dos.
+  void _cadenaDeIntentos() {
+    if (aHasInitiative) {
+      derribosIntentadosA++;
+    } else {
+      derribosIntentadosB++;
+    }
+  }
+
+  /// Las estadísticas oficiales de la pelea vistas desde [yo].
+  EstadisticasPelea estadisticasDe(Fighter yo) {
+    final e = EstadisticasPelea(
+      golpes: sigStrikesA,
+      golpesLanzados: sigLanzadosA,
+      derribos: takedownsA,
+      derribosIntentados: max(takedownsA, derribosIntentadosA),
+      caidas: knockdownsA,
+      sumisiones: subAttemptsA,
+      controlSeg: controlTimeA * 60,
+      golpesRival: sigStrikesB,
+      golpesLanzadosRival: sigLanzadosB,
+      derribosRival: takedownsB,
+      derribosIntentadosRival: max(takedownsB, derribosIntentadosB),
+      caidasRival: knockdownsB,
+      sumisionesRival: subAttemptsB,
+      controlSegRival: controlTimeB * 60,
+    );
+    return identical(yo, _refB) ? e.delRival : e;
+  }
+
+  /// La lesión de [f] en esta pelea, si se la hizo.
+  LesionDePelea? lesionDe(Fighter f) => identical(f, _refA) ? lesionA : lesionB;
+
   // ----------------------------------------------------------------
   // VARIABLES PÚBLICAS DE ESTADO
   // ----------------------------------------------------------------
@@ -154,6 +224,42 @@ class FightEngine {
   /// Cómo acabó, para enseñarlo: "TKO" o el tipo de decisión de los jueces.
   String detalleFinal = "";
 
+  /// El segundo del asalto (1-300) en que se acabó la pelea antes de tiempo; 0
+  /// si llegó a las tarjetas o se paró entre asaltos. El reloj del motor va por
+  /// minutos: el segundo se sortea dentro del minuto en que cae el final.
+  int segundoFinal = 0;
+
+  /// Lo que duró la pelea, en segundos.
+  int get segundosDePelea => segundoFinal > 0
+      ? (asaltoFinal - 1) * minutosPorAsalto * 60 + segundoFinal
+      : asaltoFinal * minutosPorAsalto * 60;
+
+  /// Huevo de Pascua: acabó en los últimos segundos del último asalto.
+  bool get sobreLaBocina =>
+      segundoFinal >= kSegundoBocina - (5 - minutosPorAsalto) * 60 && asaltoFinal == maxRounds;
+
+  /// Huevo de Pascua: un KO en el primer asalto en 13 segundos o menos.
+  bool get koRelampago =>
+      winMethod == 'KO' && asaltoFinal == 1 && segundoFinal > 0 && segundoFinal <= kSegundosRelampago;
+
+  /// El asalto y el segundo del final, como en el cartel: "(R1, 0:13)".
+  String _final() {
+    if (segundoFinal == 0) {
+      // Nadie cae en los cinco primeros segundos de una pelea.
+      segundoFinal = currentRound == 1 && currentMinute == 1
+          ? 5 + rng.nextInt(55)
+          : (currentMinute - 1) * 60 + 1 + rng.nextInt(59);
+    }
+    return '(R$currentRound, ${reloj(segundoFinal)})';
+  }
+
+  /// Huevo de Pascua: con el apodo "The Iceman", sus KO se cantan así.
+  String _coletilla(Fighter a) {
+    if (!isFinished || !identical(fightWinner, a) || winMethod != 'KO') return '';
+    if (apodoEspecial(a.nickname) != Apodo.iceman) return '';
+    return '\n\nFrío como el hielo. ${a.name} ni lo celebra.';
+  }
+
   /// El desenlace, para guardarlo: una pelea terminada no se vuelve a disputar
   /// aunque la app se cierre antes de anotarla.
   Map<String, dynamic> desenlace(Fighter ladoA) => {
@@ -161,6 +267,8 @@ class FightEngine {
         'metodo': winMethod,
         'detalle': detalleFinal,
         'asalto': asaltoFinal,
+        'segundo': segundoFinal,
+        if (lesionDe(ladoA) != null) 'lesionYo': lesionDe(ladoA)!.toJson(),
       };
 
   void aplicarDesenlace(Map<String, dynamic> d, Fighter ladoA, Fighter ladoB) {
@@ -170,6 +278,9 @@ class FightEngine {
     winMethod = d['metodo'] as String? ?? '';
     detalleFinal = d['detalle'] as String? ?? '';
     currentRound = d['asalto'] as int? ?? 1;
+    segundoFinal = d['segundo'] as int? ?? 0;
+    _refA = ladoA;
+    lesionA = LesionDePelea.fromJson(d['lesionYo']);
   }
 
   /// El asalto en el que acabó. Tras una decisión `currentRound` ya vale uno más
@@ -219,6 +330,7 @@ class FightEngine {
   int knockdownsA = 0;   int knockdownsB = 0;
   int controlTimeA = 0;  int controlTimeB = 0;
   int subAttemptsA = 0;  int subAttemptsB = 0;
+  int derribosIntentadosA = 0;  int derribosIntentadosB = 0;
 
   // ----------------------------------------------------------------
   // SISTEMA DE CORTES ESPECÍFICOS
@@ -294,6 +406,8 @@ class FightEngine {
   /// Si esta pelea se lleva el bono de la velada. Una guerra lo da a los dos,
   /// ganen o pierdan; el final de lujo solo al que lo firma.
   String bonoDeLaNoche(Fighter yo) {
+    // Huevo de Pascua: el final relámpago y el de la bocina se lo llevan seguro.
+    if (wonBy(yo) && isFinishMethod(winMethod) && (koRelampago || sobreLaBocina)) return bonoActuacion;
     final int dramaA = knockdownsA * 2 + subAttemptsA;
     final int dramaB = knockdownsB * 2 + subAttemptsB;
     final bool guerra = dramaA >= 2 && dramaB >= 2 && sigStrikesA + sigStrikesB >= 40;
@@ -364,12 +478,138 @@ class FightEngine {
   double _formaA = 1.0;
   double _formaB = 1.0;
   bool _formaTirada = false;
+
+  /// Las reglas de la promotora (lib/reglas.dart): golpes al suelo, ring y
+  /// tarjeta de pelea completa.
+  ReglasDePromotora reglas = const ReglasDePromotora();
+
+  /// Una noche de boxeo (lib/boxeo.dart). Aviso del jugador: "que la pelea se
+  /// simule igual que la de MMA pero con reglas de boxeo". El mismo motor,
+  /// con lo que cambia el boxeo: solo puños, sin derribos ni suelo (el árbitro
+  /// separa el clinch), asaltos de tres minutos y, tras una caída, la cuenta:
+  /// quien se levanta sigue de pie. Tres caídas en un asalto, TKO.
+  bool boxeo = false;
+
+  /// Minutos de cada asalto: cinco en MMA, tres en boxeo.
+  int get minutosPorAsalto => boxeo ? 3 : 5;
+
+  /// Lo que pega un golpe con guantes de boxeo frente a los de MMA.
+  double get _guantes => boxeo ? 0.5 : 1.0;
+
+  /// Caídas de cada uno en el asalto de ahora (boxeo: la de tres, TKO).
+  int _caidasAsaltoA = 0;
+  int _caidasAsaltoB = 0;
+
+  /// Quién tiene al público (lib/sede.dart): 1, A; -1, B; 0, nadie. El de casa
+  /// pelea empujado y, en los asaltos igualados, los jueces se dejan llevar.
+  int localia = 0;
+
+  /// Lo que pierde cada uno de forma por llegar sin campamento, en tanto por
+  /// uno: el sustituto de última hora, o tú si aceptas con días de aviso.
+  double castigoFormaA = 0;
+  double castigoFormaB = 0;
   Fighter? _refA;
+
+  /// Lo que se odian (lib/nemesis.dart), de 0 a 1: más guerra, más finales y
+  /// más desgaste para los dos.
+  double intensidad = 0;
+
+  /// Lo que se multiplica la probabilidad de lesionarse en la jaula
+  /// (opciones de la partida).
+  double factorLesiones = 1.0;
+
+  /// Los nervios de la noche de cada uno (lib/escenario.dart), de 0 a 1:
+  /// pesan en el primer asalto y algo en el segundo.
+  double nerviosA = 0;
+  double nerviosB = 0;
+  bool _nerviosContados = false;
+
+  /// Con qué arma acabó la pelea (lib/firma.dart), si acabó antes del límite
+  /// por KO o sumisión. Es del ganador, `fightWinner`.
+  ArmaDeFinal? armaDelFinal;
+
+  /// El arma de [f] si ganó él antes del límite.
+  ArmaDeFinal? armaDe(Fighter f) => identical(fightWinner, f) ? armaDelFinal : null;
+
+  /// Elige con qué golpea un KO de pie [f]: su firma casi la mitad de las
+  /// veces, y si no, lo que es propio de su estilo.
+  ArmaDeFinal _armaDePie(Fighter f) {
+    if (boxeo) {
+      const punos = [ArmaDeFinal.cruzado, ArmaDeFinal.gancho, ArmaDeFinal.uppercut];
+      final ArmaDeFinal? firma = firmaDe(f);
+      if (firma != null && punos.contains(firma) && rng.nextInt(100) < 45) return firma;
+      return punos[rng.nextInt(punos.length)];
+    }
+    final ArmaDeFinal? firma = firmaDe(f);
+    if (firma != null && firma.esDePie && rng.nextInt(100) < 45) return firma;
+    final List<(ArmaDeFinal, int)> pesos = switch (f.fightingStyle) {
+      FightingStyle.kickboxer => const [
+          (ArmaDeFinal.patadaAlta, 30), (ArmaDeFinal.cruzado, 20), (ArmaDeFinal.rodilla, 15),
+          (ArmaDeFinal.gancho, 15), (ArmaDeFinal.codo, 10), (ArmaDeFinal.uppercut, 10),
+        ],
+      FightingStyle.striker => const [
+          (ArmaDeFinal.cruzado, 35), (ArmaDeFinal.gancho, 25), (ArmaDeFinal.uppercut, 15),
+          (ArmaDeFinal.patadaAlta, 10), (ArmaDeFinal.codo, 8), (ArmaDeFinal.rodilla, 7),
+        ],
+      FightingStyle.wrestler || FightingStyle.grappler || FightingStyle.bjj => const [
+          (ArmaDeFinal.cruzado, 35), (ArmaDeFinal.gancho, 25), (ArmaDeFinal.rodilla, 15),
+          (ArmaDeFinal.uppercut, 10), (ArmaDeFinal.codo, 10), (ArmaDeFinal.patadaAlta, 5),
+        ],
+      _ => const [
+          (ArmaDeFinal.cruzado, 30), (ArmaDeFinal.gancho, 20), (ArmaDeFinal.patadaAlta, 15),
+          (ArmaDeFinal.uppercut, 12), (ArmaDeFinal.rodilla, 12), (ArmaDeFinal.codo, 11),
+        ],
+    };
+    int tirada = rng.nextInt(pesos.fold(0, (a, p) => a + p.$2));
+    for (final (arma, peso) in pesos) {
+      if (tirada < peso) return arma;
+      tirada -= peso;
+    }
+    return ArmaDeFinal.cruzado;
+  }
+
+  /// Un poco más de peligro con su arma: el que la tiene la sabe meter.
+  double _conFirma(Fighter f, bool Function(ArmaDeFinal) vale, [double extra = 0.10]) {
+    final ArmaDeFinal? a = firmaDe(f);
+    return a != null && vale(a) ? 1 + extra : 1.0;
+  }
+
+  // Lo que se dijo en la esquina (lib/esquina.dart): dura un asalto.
+  double _ajusteA = 1.0;
+  double _ajusteB = 1.0;
+  double _desgasteA = 0;
+  double _desgasteB = 0;
+
+  /// El consejo de cada esquina para el asalto en curso, si lo hubo.
+  ConsejoDeEsquina? consejoA;
+  ConsejoDeEsquina? consejoB;
+
+  /// Aplica lo que se dice en la esquina de [a] (o del rival) para el asalto
+  /// que empieza. Lo inmediato (aire, curas) se nota ya; lo demás dura hasta
+  /// la campana.
+  void aplicarConsejo(Fighter f, ConsejoDeEsquina c, double calidad, {required bool ladoA}) {
+    final EfectoDelConsejo e = efectoDelConsejo(c, calidad, vision: f.fightIq);
+    f.currentStamina = (f.currentStamina + e.aguante).clamp(0.0, 100.0);
+    f.currentHeadHealth = (f.currentHeadHealth + e.cura).clamp(0.0, 100.0);
+    f.currentBodyHealth = (f.currentBodyHealth + e.cura).clamp(0.0, 100.0);
+    f.currentLegHealth = (f.currentLegHealth + e.cura).clamp(0.0, 100.0);
+    if (ladoA) {
+      consejoA = c;
+      _ajusteA *= e.formaPropia;
+      _ajusteB *= e.formaRival;
+      _desgasteA = e.desgaste;
+    } else {
+      consejoB = c;
+      _ajusteB *= e.formaPropia;
+      _ajusteA *= e.formaRival;
+      _desgasteB = e.desgaste;
+    }
+  }
 
   /// La forma de esta noche del peleador que se le pase. Se guarda por
   /// identidad para que cualquier parte del motor —lucha, sumisiones, clinch—
   /// pueda consultarla sin arrastrar el dato por media docena de firmas.
-  double _formaDe(Fighter f) => identical(f, _refA) ? _formaA : _formaB;
+  double _formaDe(Fighter f) => identical(f, _refA) ? _formaA * _ajusteA : _formaB * _ajusteB;
 
   /// Lo que se aleja de su nivel esta noche, en tanto por uno.
   ///
@@ -441,8 +681,12 @@ class FightEngine {
   }
 
   /// Stamina cost multiplier per round — fatigue compounds as the fight progresses.
-  double get _roundFatigueMult =>
-      currentRound >= 5 ? 1.80 : currentRound >= 4 ? 1.55 : currentRound >= 3 ? 1.30 : currentRound >= 2 ? 1.12 : 1.0;
+  double get _roundFatigueMult {
+    // En boxeo cuenta el tiempo peleado, no el número de asalto: el tercero
+    // de boxeo llega a los nueve minutos, como el segundo de MMA.
+    final int r = boxeo ? ((currentRound - 1) * 3 + currentMinute - 1) ~/ 5 + 1 : currentRound;
+    return r >= 5 ? 1.80 : r >= 4 ? 1.55 : r >= 3 ? 1.30 : r >= 2 ? 1.12 : 1.0;
+  }
 
   // ----------------------------------------------------------------
   // NARRATIVAS
@@ -465,11 +709,19 @@ class FightEngine {
     playerCorner = cornerA;
     assignedReferee = referee;
 
+    if (boxeo) {
+      // El árbitro separa el clinch y nadie busca derribos.
+      currentState = FightState.standing;
+      if (tacticA == Tactic.takedownHeavy) tacticA = Tactic.balanced;
+      if (tacticB == Tactic.takedownHeavy) tacticB = Tactic.balanced;
+    }
+
     // Se tira una sola vez, al primer minuto, y dura toda la pelea.
     if (!_formaTirada) {
       _refA = fighterA;
-      _formaA = _tirarForma(fighterA);
-      _formaB = _tirarForma(fighterB);
+      _refB = fighterB;
+      _formaA = _tirarForma(fighterA) * (1 - castigoFormaA);
+      _formaB = _tirarForma(fighterB) * (1 - castigoFormaB);
       _formaTirada = true;
     }
 
@@ -481,8 +733,12 @@ class FightEngine {
     );
 
     // Modificadores de moral
-    double moraleModA = (fighterA.morale / 100).clamp(0.7, 1.0);
-    double moraleModB = (fighterB.morale / 100).clamp(0.7, 1.0);
+    // Y la cabeza (dudas tras un KO, confianza en racha) y el público.
+    double moraleModA = (fighterA.morale / 100).clamp(0.7, 1.0) * factorMental(fighterA) * (1 + 0.02 * localia);
+    double moraleModB = (fighterB.morale / 100).clamp(0.7, 1.0) * factorMental(fighterB) * (1 - 0.02 * localia);
+    // Lesionado se lleva peor el ritmo.
+    if (lesionA != null) moraleModA *= ritmoConLesion(lesionA!.zona);
+    if (lesionB != null) moraleModB *= ritmoConLesion(lesionB!.zona);
 
     // Fatiga base
     double fatigueA = (fighterA.currentStamina / 100).clamp(0.3, 1.0);
@@ -507,6 +763,16 @@ class FightEngine {
       effectiveChinB = (effectiveChinB * 1.2).toInt().clamp(1, 100);
     }
 
+    // Con odio se pelea a otro ritmo: los dos gastan más.
+    if (intensidad > 0) {
+      fighterA.currentStamina = max(0.0, fighterA.currentStamina - 0.35 * intensidad);
+      fighterB.currentStamina = max(0.0, fighterB.currentStamina - 0.35 * intensidad);
+    }
+    // Los nervios de la gran noche: aire de más en los primeros asaltos.
+    if (nerviosA > 0) fighterA.currentStamina = max(0.0, fighterA.currentStamina - aireDeNervios(nerviosA, currentRound));
+    if (nerviosB > 0) fighterB.currentStamina = max(0.0, fighterB.currentStamina - aireDeNervios(nerviosB, currentRound));
+    if (_desgasteA > 0) fighterA.currentStamina = max(0.0, fighterA.currentStamina - _desgasteA);
+    if (_desgasteB > 0) fighterB.currentStamina = max(0.0, fighterB.currentStamina - _desgasteB);
     if (isBleedingA) fighterA.currentStamina -= 0.5;
     if (isBleedingB) fighterB.currentStamina -= 0.5;
     if (breathingImpairedA) fighterA.currentStamina -= 0.8;
@@ -514,16 +780,18 @@ class FightEngine {
 
     // La forma de la noche entra aquí: multiplica lo que el peleador es capaz
     // de hacer de pie, igual que el ojo hinchado.
-    double strikingModA = (visionImpairedA ? 0.75 : 1.0) * _formaA;
-    double strikingModB = (visionImpairedB ? 0.75 : 1.0) * _formaB;
+    double strikingModA = (visionImpairedA ? 0.75 : 1.0) * _formaA * _ajusteA * (1 - castigoDeNervios(nerviosA, currentRound));
+    double strikingModB = (visionImpairedB ? 0.75 : 1.0) * _formaB * _ajusteB * (1 - castigoDeNervios(nerviosB, currentRound));
+    if (lesionA != null) strikingModA *= golpeoConLesion(lesionA!.zona);
+    if (lesionB != null) strikingModB *= golpeoConLesion(lesionB!.zona);
 
     // ── INICIATIVA: más peso en stats, menos ruido aleatorio ──
     // El ruido de 50 es demasiado para stats ~70. Reducimos a 30 y añadimos
     // más peso a las stats reales para que la superioridad se note.
     // Iniciativa: incluye grappling para que grapplers dominen el ritmo también
-    double bestOffenseA = (fighterA.striking * strikingModA > fighterA.grappling)
+    double bestOffenseA = (boxeo || fighterA.striking * strikingModA > fighterA.grappling)
         ? fighterA.striking * strikingModA : fighterA.grappling.toDouble();
-    double bestOffenseB = (fighterB.striking * strikingModB > fighterB.grappling)
+    double bestOffenseB = (boxeo || fighterB.striking * strikingModB > fighterB.grappling)
         ? fighterB.striking * strikingModB : fighterB.grappling.toDouble();
     // Momentum gives a subtle edge to whoever is controlling the fight
     final double momBonusA = 1.0 + momentumA.clamp(-1.0, 1.0) * 0.07;
@@ -579,6 +847,15 @@ class FightEngine {
 
     String narrative = "";
 
+    // La primera vez: el narrador cuenta quién sale tenso. Va en su propia
+    // línea para que se traduzca aparte.
+    String tension = "";
+    if (!_nerviosContados) {
+      _nerviosContados = true;
+      if (nerviosA >= 0.5) tension += "${fighterA.name} sale tenso: se le nota que es su primera gran noche.\n";
+      if (nerviosB >= 0.5) tension += "${fighterB.name} sale tenso: se le nota que es su primera gran noche.\n";
+    }
+
     switch (currentState) {
       case FightState.standing:
         narrative = _handleStanding(fighterA, tacticA, fatigueA, strikingModA,
@@ -601,12 +878,19 @@ class FightEngine {
     }
 
     if (_checkFinalization(fighterA, fighterB, narrative)) {
-      return "$narrative\n\n*** FIN DEL COMBATE ***";
+      return "$tension$narrative${_coletilla(fighterA)}\n\n*** FIN DEL COMBATE ***";
     }
+    narrative = "$tension$narrative";
 
     final String? falta = _revisarFaltas(fighterA, tacticA, fighterB, tacticB);
     if (falta != null) {
       narrative += "\n$falta";
+      if (isFinished) return "$narrative\n\n*** FIN DEL COMBATE ***";
+    }
+
+    final String? lesion = _quizaLesion(fighterA, fighterB);
+    if (lesion != null) {
+      narrative += "\n$lesion";
       if (isFinished) return "$narrative\n\n*** FIN DEL COMBATE ***";
     }
 
@@ -624,6 +908,40 @@ class FightEngine {
     return timeInfo + narrative;
   }
 
+  /// Cada minuto, cada uno puede lesionarse: según lo que estaba pasando y lo
+  /// frágil que es. Quien ya se ha lesionado no tira más, pero sí paga el aire.
+  String? _quizaLesion(Fighter a, Fighter b) {
+    final bool dePie = currentState == FightState.standing;
+    String? texto;
+    for (final bool esA in [true, false]) {
+      final Fighter f = esA ? a : b;
+      final LesionDePelea? ya = esA ? lesionA : lesionB;
+      if (ya != null) {
+        f.currentStamina = (f.currentStamina - aireConLesion(ya.zona)).clamp(0.0, 100.0);
+        continue;
+      }
+      if (_azarLesiones.nextDouble() >= probPorMinuto(f.injuryProneness) * factorLesiones) continue;
+      final ZonaLesionPelea z = zonaSegunElMomento(_azarLesiones, dePie: dePie, enElSuelo: isFightOnGround);
+      final bool para = paraLaPelea(z, _azarLesiones);
+      final l = LesionDePelea(z, currentRound, paraLaPelea: para);
+      if (esA) {
+        lesionA = l;
+      } else {
+        lesionB = l;
+      }
+      if (para) {
+        fightWinner = esA ? b : a;
+        isFinished = true;
+        winMethod = 'TKO (Lesión)';
+        detalleFinal = 'TKO';
+        _generatePostFightStats(a, b, 'TKO por lesión ${_final()}');
+        return '¡${f.name.toUpperCase()} ${queSeHace(z).toUpperCase()}! No puede apoyar. El árbitro lo para.';
+      }
+      texto = '${texto == null ? '' : '$texto\n'}¡${f.name} ${queSeHace(z)}! Sigue, pero ya no es el mismo.';
+    }
+    return texto;
+  }
+
   // ================================================================
   // DETECCIÓN DE FINALIZACIÓN
   // ================================================================
@@ -635,8 +953,7 @@ class FightEngine {
         isFinished = true;
         winMethod = "KO";
         if (narrative.contains("TKO")) detalleFinal = "TKO";
-        String method = narrative.contains("TKO") ? "TKO (R$currentRound, 0$currentMinute:00)"
-            : "KO (R$currentRound, 0$currentMinute:00)";
+        String method = narrative.contains("TKO") ? "TKO ${_final()}" : "KO ${_final()}";
         _generatePostFightStats(fighterA, fighterB, method);
         return true;
       }
@@ -646,7 +963,7 @@ class FightEngine {
       if (fightWinner != null) {
         isFinished = true;
         winMethod = "SUB";
-        _generatePostFightStats(fighterA, fighterB, "Sumisión por Tap (R$currentRound, 0$currentMinute:00)");
+        _generatePostFightStats(fighterA, fighterB, "Sumisión por Tap ${_final()}");
         return true;
       }
     }
@@ -655,7 +972,7 @@ class FightEngine {
       if (fightWinner != null) {
         isFinished = true;
         winMethod = "SUB";
-        _generatePostFightStats(fighterA, fighterB, "Sumisión Técnica (R$currentRound, 0$currentMinute:00)");
+        _generatePostFightStats(fighterA, fighterB, "Sumisión Técnica ${_final()}");
         return true;
       }
     }
@@ -664,7 +981,7 @@ class FightEngine {
       if (fightWinner != null) {
         isFinished = true;
         winMethod = "TKO (Cortes)";
-        _generatePostFightStats(fighterA, fighterB, "Parada Médica (R$currentRound, 0$currentMinute:00)");
+        _generatePostFightStats(fighterA, fighterB, "Parada Médica ${_final()}");
         return true;
       }
     }
@@ -673,14 +990,14 @@ class FightEngine {
       fightWinner = fighterB;
       isFinished = true;
       winMethod = "KO";
-      _generatePostFightStats(fighterA, fighterB, "KO (R$currentRound, 0$currentMinute:00)");
+      _generatePostFightStats(fighterA, fighterB, "KO ${_final()}");
       return true;
     }
     if (fighterB.currentHeadHealth <= 0 && fightWinner == null) {
       fightWinner = fighterA;
       isFinished = true;
       winMethod = "KO";
-      _generatePostFightStats(fighterA, fighterB, "KO (R$currentRound, 0$currentMinute:00)");
+      _generatePostFightStats(fighterA, fighterB, "KO ${_final()}");
       return true;
     }
 
@@ -691,7 +1008,7 @@ class FightEngine {
       isFinished = true;
       winMethod = "KO";
       detalleFinal = "TKO";
-      _generatePostFightStats(fighterA, fighterB, "TKO (R$currentRound, 0$currentMinute:00)");
+      _generatePostFightStats(fighterA, fighterB, "TKO ${_final()}");
       return true;
     }
 
@@ -701,6 +1018,12 @@ class FightEngine {
   /// Qué plan sigue un peleador que no maneja el jugador, según cómo va el
   /// combate. Es lo que haría su esquina entre asaltos.
   Tactic decidirTactica(Fighter yo, Fighter rival, {required bool esLadoA}) {
+    final Tactic t = _decidirTacticaMma(yo, rival, esLadoA: esLadoA);
+    if (!boxeo || t != Tactic.takedownHeavy) return t;
+    return yo.power >= 80 ? Tactic.seekKnockout : Tactic.balanced;
+  }
+
+  Tactic _decidirTacticaMma(Fighter yo, Fighter rival, {required bool esLadoA}) {
     // Preferencia base según estilo
     final bool esGrappler = yo.grappling > yo.striking + 10;
     final bool esStriker = yo.striking > yo.grappling + 10;
@@ -759,7 +1082,7 @@ class FightEngine {
     if (attTactic == Tactic.takedownHeavy) takedownUrgency += 30;
     if (attacker.currentHeadHealth < 40) takedownUrgency += 20;
 
-    if (actionRoll < takedownUrgency) {
+    if (!boxeo && actionRoll < takedownUrgency) {
       return _executeTakedown(
           attacker, defender, attTactic, defTactic, attStrkMod, defChin);
     } else {
@@ -824,8 +1147,10 @@ String _executeStriking(
     // lee mejor conecta más y le conectan menos, y eso pasa en cada
     // intercambio de la pelea, no solo cuando arranca el minuto.
     final double iqEdge = (attacker.fightIq - defender.fightIq) * 0.45;
+    // En boxeo todo es golpeo, durante 36 minutos: la técnica manda más que en
+    // la jaula, donde un mal intercambio se arregla con un derribo.
     final double hitChance =
-        (55.0 + (strikeDiff + iqEdge) * 1.1).clamp(20.0, 88.0);
+        (55.0 + (strikeDiff + iqEdge) * (boxeo ? 1.8 : 1.1)).clamp(boxeo ? 12.0 : 20.0, 88.0);
     if (rng.nextInt(100) < hitChance.toInt()) {
       _updateMomentum(aHasInitiative);
       // UFC real: ~100-200 golpes por pelea, ~15-25 por minuto activo
@@ -888,7 +1213,8 @@ String _executeStriking(
         sigStrikesA += sigDefensor;
       }
 
-      int target = rng.nextInt(100);
+      // En boxeo no hay patadas a la pierna: cabeza o cuerpo.
+      int target = rng.nextInt(boxeo ? 80 : 100);
 
       // Daño por combo: rango 0.6–2.6 para que peleas duren y los stats importen menos por golpe
       // Limpieza del golpe: impacto limpio (diff alta) = más daño.
@@ -923,6 +1249,8 @@ String _executeStriking(
       damage = damage.clamp(0, maxSingleStrikeDamage);
 
       if (attacker.hasPerk(Perk.manosDePiedra) && damage > 20) damage += 5;
+      // Los guantes de boxeo (diez onzas, no cuatro) acolchan cada golpe.
+      damage *= _guantes;
 
       if (aHasInitiative) {
         roundDamageA += damage;
@@ -944,8 +1272,9 @@ String _executeStriking(
         // datos ronda los 80, asi que centrarlo en 70 bajaba los cortes de
         // TODO el mundo y con ellos las paradas medicas. Medido: las
         // finalizaciones en UFA cayeron de un 18% a un 13%.
-        final int probCorte =
-            (25 + (80 - defender.injuryProneness) * 0.45).round().clamp(8, 45);
+        final int probCorte = ((25 + (80 - defender.injuryProneness) * 0.45) * _guantes)
+            .round()
+            .clamp(boxeo ? 4 : 8, 45);
         if (damage > 12 && rng.nextInt(100) < probCorte) {
           return _inflictSpecificCut(attacker, defender, damage, numStrikes);
         }
@@ -961,7 +1290,7 @@ String _executeStriking(
             knockdownsB++;
           }
           fightWinner = attacker;
-          return _getKOSentence(attacker.name, defender.name, numStrikes);
+          return _fraseDeKO(attacker, defender);
         }
 
         // ── DERRIBO: depende de los DOS peleadores ─────────────────────
@@ -1030,7 +1359,10 @@ String _executeStriking(
         // —eso es justo lo que se queria quitar— sino subir el canal que SI
         // depende de los peleadores, donde la pegada y la mandibula mandan.
         final double kdChance = (damage * 3.15 * punch * (0.60 + hurt * 1.70)
-                * defTacticMod * gasMod * instinctMod * roundMod * refMod / wcMod)
+                * defTacticMod * gasMod * instinctMod * roundMod * refMod / wcMod
+                * _conFirma(attacker, (a) => a.esDePie)
+                * (1 + 0.12 * intensidad)
+                * (boxeo ? 0.7 : 1.0))
             .clamp(0.0, 88.0);
 
         if (rng.nextDouble() * 100 < kdChance) {
@@ -1062,10 +1394,13 @@ String _executeStriking(
 
           // ¿Ha quedado incapaz de defenderse? Ese, y no un conteo, es el
           // criterio de parada en MMA.
+          if (boxeo) return _cuentaDeBoxeo(attacker, defender, hurt, aguante, sesgoArbitro);
+
           final bool indefenso = defender.currentHeadHealth <= 15
               || rng.nextInt(100) < (18 + hurt * 45 + sesgoArbitro - aguante);
           if (indefenso) {
             fightWinner = attacker;
+            armaDelFinal = _armaDePie(attacker);
             if (assignedReferee?.style == RefereeStyle.justiciero) {
               return "TKO! ${attacker.name} conecta un golpe demoledor y "
                   "${defender.name} se desploma. El árbitro no se lo piensa: "
@@ -1098,22 +1433,30 @@ String _executeStriking(
         return _getHeadStrikeSentence(attacker.name, defender.name, numStrikes);
 
       } else if (target < 80) {
+        damage *= _conFirma(attacker, (a) => a == ArmaDeFinal.higado);
         defender.currentBodyHealth -= damage;
         defender.currentStamina -= (damage * 0.9);
 
         if (defender.currentBodyHealth <= 0) {
           fightWinner = attacker;
+          armaDelFinal = ArmaDeFinal.higado;
+          if (boxeo) {
+            return "KO! ${attacker.name} hunde un gancho en el higado de ${defender.name}, que hinca la "
+                "rodilla y no llega a la cuenta. KO al cuerpo!";
+          }
           return "TKO! ${attacker.name} entierra su espinilla en el higado de "
               "${defender.name}. Se retuerce de dolor. TKO por golpe al cuerpo!";
         }
         return _getBodyStrikeSentence(attacker.name, defender.name, numStrikes);
 
       } else {
+        damage *= _conFirma(attacker, (a) => a == ArmaDeFinal.patadaBaja);
         defender.currentLegHealth -= damage;
         defender.takedownDefense = (defender.takedownDefense - 2).clamp(1, 100);
 
         if (defender.currentLegHealth <= 0) {
           fightWinner = attacker;
+          armaDelFinal = ArmaDeFinal.patadaBaja;
           return "TKO! ${attacker.name} conecta otra patada baja demoledora. "
               "La pierna de ${defender.name} cede. TKO por leg kicks!";
         }
@@ -1159,6 +1502,7 @@ String _executeStriking(
           if (attacker.currentHeadHealth <= 0) {
             attacker.currentHeadHealth = 0;
             fightWinner = defender;
+            armaDelFinal = ArmaDeFinal.cruzado;
             return "KO! ${attacker.name} lanza un ataque y se come un contragolpe fulminante de "
                 "${defender.name}. CAE FULMINADO! KO!";
           }
@@ -1168,7 +1512,7 @@ String _executeStriking(
         }
       }
 
-      final List<String> missEvents = narrativa('miss')
+      final List<String> missEvents = _frases('miss')
           .map((f) => tf2(f, attacker.name, defender.name))
           .toList();
       if (attTactic == Tactic.keepDistance) {
@@ -1275,6 +1619,14 @@ String _executeStriking(
     attacker.currentStamina -= 5.0 * _roundFatigueMult;
     defender.currentStamina -= 3.0 * _roundFatigueMult;
 
+    // En un ring no hay jaula contra la que empujar para terminar el derribo.
+    if (reglas.ring) tkdDef += 4;
+
+    if (aHasInitiative) {
+      derribosIntentadosA++;
+    } else {
+      derribosIntentadosB++;
+    }
     if (tkdAtk > tkdDef + 15) {
       _updateMomentum(aHasInitiative);
       currentState = FightState.groundSideControl;
@@ -1293,17 +1645,21 @@ String _executeStriking(
       return "${attacker.name} agarra la pierna de ${defender.name} "
           "y tras un forcejeo lo lleva a la lona.";
     } else if (tkdAtk > tkdDef - 10) {
+      _cadenaDeIntentos();
       currentState = FightState.clinch;
       return "${attacker.name} dispara el derribo. ${defender.name} defiende "
           "y terminan en el clinch contra la reja.";
     } else {
+      _cadenaDeIntentos();
       // El que ha salido a buscar el KO está esperando justo esto: ve el
       // cambio de nivel y suelta el rodillazo o el uppercut. Es el lado del
       // triángulo que faltaba —buscar el KO castiga al que busca el derribo—
       // y es de las imágenes más repetidas del deporte.
-      final int castigo = defTactic == Tactic.seekKnockout ? 45
+      // Donde se permiten rodillazos al suelo, el que dispara y se queda a medias
+      // se come más rodillas.
+      final int castigo = (defTactic == Tactic.seekKnockout ? 45
           : defTactic == Tactic.keepDistance ? 10
-          : 15;
+          : 15) + (reglas.golpesAlSuelo ? 12 : 0);
       if (rng.nextInt(100) < castigo) {
         attacker.currentHeadHealth -= (defender.power / 2);
         if (!aHasInitiative) { sigStrikesA++; } else { sigStrikesB++; }
@@ -1311,6 +1667,7 @@ String _executeStriking(
         if (attacker.currentHeadHealth <= 0) {
           attacker.currentHeadHealth = 0;
           fightWinner = defender;
+          armaDelFinal = ArmaDeFinal.rodilla;
           return "KO! ${attacker.name} intenta un derribo y se come un rodillazo demoledor "
               "de ${defender.name}. Cae fulminado. KO!";
         }
@@ -1361,7 +1718,7 @@ String _executeStriking(
       return "${dominated.name} se separa con fuerza y vuelve al centro.";
     } else if (action < 35) {
       currentState = FightState.standing;
-      return refWarnings[rng.nextInt(refWarnings.length)] + " Los separan.";
+      return refWarnings[rng.nextInt(refWarnings.length)] + traducir(" Los separan.");
     } else if (action < 70) {
       double clinchDmg = (dominator.power.toDouble() / defChin.toDouble())
           * (3.0 + rng.nextDouble() * 5.0);
@@ -1379,6 +1736,7 @@ String _executeStriking(
       if (dominated.currentHeadHealth <= 0) {
         dominated.currentHeadHealth = 0;
         fightWinner = dominator;
+        armaDelFinal = ArmaDeFinal.rodilla;
         return "TKO! ${dominator.name} castiga en el clinch con rodillazos devastadores. "
             "${dominated.name} no puede mas. TKO!";
       }
@@ -1392,8 +1750,10 @@ String _executeStriking(
       _groundStaleMinutes = 0;
       if (aDominates) {
         takedownsA++;
+        derribosIntentadosA++;
       } else {
         takedownsB++;
+        derribosIntentadosB++;
       }
       return "${dominator.name} usa un barrido de Judo desde el clinch y lanza "
           "a ${dominated.name} de espaldas al suelo.";
@@ -1512,6 +1872,25 @@ String _executeStriking(
         subType = "Kimura"; isChoke = false;
       }
     }
+    // Su llave de firma, si la posición la permite: la busca antes que otra.
+    final ArmaDeFinal? llaveFirma = firmaDe(top);
+    if (llaveFirma != null && llaveFirma.esSumision) {
+      final bool cabe = switch (llaveFirma) {
+        ArmaDeFinal.mataleon => currentState == FightState.groundBack,
+        ArmaDeFinal.triangulo || ArmaDeFinal.armbar => currentState == FightState.groundMount,
+        _ => currentState != FightState.groundBack && currentState != FightState.groundMount,
+      };
+      if (cabe) {
+        subType = switch (llaveFirma) {
+          ArmaDeFinal.mataleon => "Mata-Leon (Rear-Naked Choke)",
+          ArmaDeFinal.triangulo => "Triangulo de Brazo",
+          ArmaDeFinal.armbar => "Armbar",
+          ArmaDeFinal.guillotina => "Guillotina",
+          _ => "Kimura",
+        };
+        isChoke = llaveFirma != ArmaDeFinal.armbar && llaveFirma != ArmaDeFinal.kimura;
+      }
+    }
 
     // ── ¿ENTRA LA LLAVE? ───────────────────────────────────────────────
     // Antes esto era un umbral fijo: si `subAtk` superaba a `subDef` por 15,
@@ -1530,9 +1909,11 @@ String _executeStriking(
     // Base y techo calibrados con 6.000 peleas de la base entre rivales de la
     // misma liga: con 19/42 salía un 11% de sumisiones y un 57% de decisiones;
     // con 33/52, un 18% y un 52% (UFC: 20% y 47%). El reparto de KO no cambia.
-    final double probSub = (33.0 + ventajaSub * 0.45).clamp(2.0, 52.0);
+    final bool conSuLlave = llaveFirma != null && armaDeLaSumision(subType) == llaveFirma;
+    final double probSub = (33.0 + ventajaSub * 0.45 + (conSuLlave ? 6 : 0)).clamp(2.0, conSuLlave ? 56.0 : 52.0);
     final bool entra = rng.nextDouble() * 100 < probSub;
 
+    if (entra) armaDelFinal = armaDeLaSumision(subType);
     if (entra && ventajaSub > 30) {
       fightWinner = top;
       if (isChoke) {
@@ -1576,6 +1957,8 @@ String _executeStriking(
 String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     double gnpPwr = (currentState == FightState.groundMount ||
         currentState == FightState.groundBack) ? 1.5 : 1.0;
+    // Con rodillazos al suelo, desde arriba se hace mucho más daño.
+    if (reglas.golpesAlSuelo) gnpPwr *= 1.25;
 
     // El recuento estaba duplicado y las dos copias no coincidían: el mismo
     // castigo desde arriba sumaba 9-13 golpes significativos si lo repartía A
@@ -1633,12 +2016,14 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     if (bottom.currentHeadHealth <= 0) {
       bottom.currentHeadHealth = 0;
       fightWinner = top;
+      armaDelFinal = ArmaDeFinal.gnp;
       return "DESTRUCCION TOTAL! ${top.name} desata codos y punos desde arriba. "
           "${bottom.name} solo se cubre sin responder. El árbitro para. TKO!";
     }
 
     if (assignedReferee?.style == RefereeStyle.justiciero && damage > 15 && rng.nextInt(100) < 30) {
       fightWinner = top;
+      armaDelFinal = ArmaDeFinal.gnp;
       return "TKO! El árbitro ${assignedReferee!.name} detiene ante el castigo "
           "excesivo de ${top.name} desde arriba. TKO!";
     }
@@ -1674,11 +2059,56 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
   String tf2(String frase, String at, String def) =>
       frase.replaceAll('{at}', at).replaceAll('{def}', def);
 
+  /// Boxeo: el que cae tiene diez segundos para levantarse. Si no llega, KO;
+  /// a la tercera caída del asalto, TKO. Si se levanta, sigue de pie y el
+  /// otro tiene lo que queda de asalto para rematarle.
+  String _cuentaDeBoxeo(Fighter attacker, Fighter defender, double hurt, double aguante, int sesgoArbitro) {
+    final bool deA = identical(defender, _refA);
+    final int caidas = deA ? ++_caidasAsaltoA : ++_caidasAsaltoB;
+    // Se levanta casi siempre que no esté vacío: en boxeo se protege menos
+    // que en MMA, pero el conteo da aire.
+    final bool noLlega = defender.currentHeadHealth <= 12 ||
+        rng.nextInt(100) < (8 + hurt * 38 + sesgoArbitro - aguante);
+    if (noLlega) {
+      fightWinner = attacker;
+      armaDelFinal = _armaDePie(attacker);
+      return "KO! ${attacker.name} lo manda a la lona y ${defender.name} no llega a la cuenta de diez. KO!";
+    }
+    if (caidas >= 3) {
+      fightWinner = attacker;
+      armaDelFinal = _armaDePie(attacker);
+      return "TKO! Tercera caida de ${defender.name} en el asalto: el arbitro detiene la pelea. TKO!";
+    }
+    // Los ocho segundos de la cuenta protectora devuelven algo de aire.
+    defender.currentHeadHealth = min(100, defender.currentHeadHealth + 4);
+    currentState = FightState.standing;
+    isFightOnGround = false;
+    return "A LA LONA! ${attacker.name} tumba a ${defender.name}, que se levanta a la cuenta de ocho. "
+        "Sigue la pelea.";
+  }
+
+  /// Las frases de [clave]; en boxeo, solo las de puños. Las frases van en
+  /// paralelo en los tres idiomas: se filtran mirando la versión en español.
+  List<String> _frases(String clave) {
+    final List<String> todas = narrativa(clave);
+    if (!boxeo) return todas;
+    final List<String> es = narrativaIdioma('es', clave);
+    if (es.length != todas.length) return todas;
+    final List<String> deBoxeo = [
+      for (int i = 0; i < es.length; i++)
+        if (!_kNoEsBoxeo.hasMatch(es[i].toLowerCase())) todas[i],
+    ];
+    return deBoxeo.isEmpty ? todas : deBoxeo;
+  }
+
+  static final RegExp _kNoEsBoxeo =
+      RegExp(r'patada|kick|codo|codazo|rodill|espinilla|tibia|jaula|reja|octógono|derrib|lucha|suelo|pisot|clinch|muay|pierna');
+
   String _getHeadStrikeSentence(String at, String def, int strikes) {
-    final List<String> singles = narrativa('headSingle')
+    final List<String> singles = _frases('headSingle')
         .map((f) => tf2(f, at, def))
         .toList();
-    final List<String> combos = narrativa('combo')
+    final List<String> combos = _frases('combo')
         .map((f) => tf2(f, at, def))
         .toList();
     return strikes == 1
@@ -1687,7 +2117,7 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
   }
 
   String _getBodyStrikeSentence(String at, String def, int strikes) {
-    final List<String> body = narrativa('bodyStrike')
+    final List<String> body = _frases('bodyStrike')
         .map((f) => tf2(f, at, def))
         .toList();
     return body[rng.nextInt(body.length)];
@@ -1700,11 +2130,32 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     return legs[rng.nextInt(legs.length)];
   }
 
-  String _getKOSentence(String at, String def, int strikes) {
-    final List<String> kos = narrativa('ko')
-        .map((f) => tf2(f, at, def))
-        .toList();
-    return kos[rng.nextInt(kos.length)];
+  /// La frase del KO, con el arma con la que entra: la firma del que golpea
+  /// casi la mitad de las veces. Las frases van en paralelo en los tres
+  /// idiomas, así que el arma se lee de la versión en español.
+  String _fraseDeKO(Fighter atacante, Fighter defensor) {
+    final ArmaDeFinal arma = _armaDePie(atacante);
+    final List<String> kos = narrativa('ko');
+    final List<String> es = narrativaIdioma('es', 'ko');
+    // En boxeo, solo las de puños.
+    bool vale(int i) => !boxeo || !_kNoEsBoxeo.hasMatch(es[i].toLowerCase());
+    final List<int> conEsa = [
+      if (es.length == kos.length)
+        for (int i = 0; i < es.length; i++)
+          if (armaDeLaFrase(es[i]) == arma && vale(i)) i,
+    ];
+    final List<int> validas = [
+      if (es.length == kos.length)
+        for (int i = 0; i < es.length; i++)
+          if (vale(i)) i,
+    ];
+    final int i = conEsa.isNotEmpty
+        ? conEsa[rng.nextInt(conEsa.length)]
+        : validas.isNotEmpty
+            ? validas[rng.nextInt(validas.length)]
+            : rng.nextInt(kos.length);
+    armaDelFinal = conEsa.isEmpty && es.length == kos.length ? armaDeLaFrase(es[i]) : arma;
+    return tf2(kos[i], atacante.name, defensor.name);
   }
 
   // ================================================================
@@ -1742,14 +2193,23 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
 
     _anotarMinuto();
     currentMinute++;
-    if (currentMinute > 5) {
+    if (currentMinute > minutosPorAsalto) {
       _scoreTheRound(fighterA, fighterB);
+      _caidasAsaltoA = 0;
+      _caidasAsaltoB = 0;
 
       currentMinute = 1;
       currentRound++;
       currentState = FightState.standing;
       isFightOnGround = false;
       _groundStaleMinutes = 0;
+      // Lo que se dijo en la esquina valía para un asalto.
+      _ajusteA = 1.0;
+      _ajusteB = 1.0;
+      _desgasteA = 0;
+      _desgasteB = 0;
+      consejoA = null;
+      consejoB = null;
 
       // ── CHEQUEO MÉDICO AL FINAL DEL ROUND ──────────────────────────────
       // El médico revisaba SIEMPRE a A primero, y A es siempre el jugador.
@@ -1908,8 +2368,16 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
 
     final List<int> thisRoundA = [];
     final List<int> thisRoundB = [];
+    final int kdA = knockdownsA - _prevKdA, kdB = knockdownsB - _prevKdB;
     for (int j = 0; j < jueces.length; j++) {
-      final (int notaA, int notaB) = jueces[j].puntuar(resumen, rng);
+      var (int notaA, int notaB) = jueces[j].puntuar(resumen, rng, sesgo: localia.toDouble());
+      if (boxeo && (kdA > 0 || kdB > 0)) {
+        // En boxeo cada caída quita un punto al que cae: 10-8 con una, 10-7
+        // con dos. El asalto es del que más tumbó, o del que el juez veía.
+        final bool deA = kdA != kdB ? kdA > kdB : notaA >= notaB;
+        notaA = ((deA ? 10 : 9) - kdB).clamp(6, 10);
+        notaB = ((deA ? 9 : 10) - kdA).clamp(6, 10);
+      }
       final int pA = notaA - _quitadosAsaltoA;
       final int pB = notaB - _quitadosAsaltoB;
       thisRoundA.add(pA);
@@ -1952,6 +2420,23 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     int judgesForB = 0;
     int judgesDraw = 0;
     for (int j = 0; j < jueces.length; j++) {
+      if (reglas.peleaCompleta) {
+        // Pelea entera: cuenta lo que pasó en total, no quién se llevó más
+        // asaltos. Cada juez lo ve con su criterio y su margen de error.
+        double total = 0;
+        for (final r in asaltos) {
+          total += jueces[j].ventaja(r) - 1.6 * (r.deduccionesA - r.deduccionesB) * 10;
+        }
+        total += (rng.nextDouble() - 0.5) * jueces[j].error * 2 * sqrt(max(1, asaltos.length));
+        if (total > 1) {
+          judgesForA++;
+        } else if (total < -1) {
+          judgesForB++;
+        } else {
+          judgesDraw++;
+        }
+        continue;
+      }
       if (judgeScoresA[j] > judgeScoresB[j]) {
         judgesForA++;
       } else if (judgeScoresB[j] > judgeScoresA[j]) {

@@ -63,7 +63,9 @@ void main() {
     final minimo = ofertas.reduce((a, b) => a < b ? a : b);
     expect(minimo, greaterThan(5000),
         reason: 'la peor oferta de un campeón: $minimo. Ofertas: $ofertas');
-    expect(ofertas.reduce((a, b) => a > b ? a : b), greaterThan(25000),
+    // Con la escala realista (noviembre de 2026) la mejor marca le paga a un
+    // campeón famoso unos 20.000-40.000 al mes.
+    expect(ofertas.reduce((a, b) => a > b ? a : b), greaterThan(18000),
         reason: 'y las mejores tienen que ser de estrella: $ofertas');
   });
 
@@ -73,10 +75,10 @@ void main() {
     final estrella = _m(_f(rank: 0, wins: 30, seguidores: 6000000), 'UFA');
 
     // En una regional te conoce el barrio: una parte de la tarifa. El jugador
-    // vio 5.000 al mes en la AFL y era demasiado.
-    expect(novato.valorDeMarca(s), 200, reason: 'el novato de la AFL cobra un 20%');
-    expect(estrella.valorDeMarca(s), 2500,
-        reason: 'campeón de la UFA con millones de seguidores, con el techo de 2,5');
+    // vio 5.000 al mes en la AFL y era demasiado, y luego 2.000 con un 5-1.
+    expect(novato.valorDeMarca(s), 80, reason: 'el novato de la AFL cobra un 8%');
+    expect(estrella.valorDeMarca(s), 2000,
+        reason: 'campeón de la UFA con millones de seguidores, con el techo de 2');
   });
 
   test('el estatus sube el precio escalón a escalón', () {
@@ -119,7 +121,7 @@ void main() {
   test('renovar actualiza al valor de hoy y nunca baja', () {
     final f = _f(rank: 99);
     final m = _m(f, 'AFL');
-    final catalogo = Sponsor('Everlast Combat', '', 3400, 53);
+    final catalogo = Sponsor('Eterna Combat', '', 3400, 53);
     m.activeSponsors.add(ActiveSponsorContract(catalogo, 12, 1, 1, 2030));
 
     f.rank = 0;
@@ -135,5 +137,34 @@ void main() {
     // No es un tope exacto: en esos meses puede firmar agente y subir algo la
     // reputación. Lo que no puede ver un debutante es dinero de estrella.
     expect(ofertas.every((o) => o <= 3000), isTrue, reason: '$ofertas');
+  });
+
+  test('un 5-1 de una liga de primera fila cobra unos cientos al mes, no miles', () {
+    // Aviso del jugador: "con un 5-1, 2.000 es demasiado". En la vida real un
+    // acuerdo modesto ronda las 300 libras por campamento.
+    for (final liga in ['WOW', 'LGA', 'OKT']) {
+      final m = _m(_f(wins: 5)..losses = 1, liga);
+      final ofertas = _ofertas(m, 4);
+      expect(ofertas, isNotEmpty, reason: liga);
+      expect(ofertas.every((o) => o <= 600), isTrue, reason: '$liga: $ofertas');
+    }
+  });
+  // Aviso del jugador: "nada de patrocinios de 20.000 siendo NR en la UFC".
+  test('un sin ranking de la UFA cobra unos pocos miles al mes, ni con fama ni con agente', () {
+    final m = _m(_f(wins: 12, seguidores: 1500000), 'UFA')..bonusReputation = 80;
+    final ofertas = _ofertas(m, 8);
+    expect(ofertas, isNotEmpty);
+    expect(ofertas.every((o) => o <= 1500), isTrue, reason: 'cada marca: $ofertas');
+    // Con los tres huecos, como mucho unos 4.000 al mes.
+    final mejores = (List.of(ofertas)..sort()).reversed.take(3).fold(0, (a, b) => a + b);
+    expect(mejores, lessThan(4500), reason: '$ofertas');
+  });
+
+  test('las marcas de élite solo llaman al top 5 y al campeón', () {
+    final rolex = Sponsor('Chronos Prestige Athletes', '', 20000, 118);
+    for (final (rank, llama) in [(99, false), (10, false), (4, true), (0, true)]) {
+      final m = _m(_f(rank: rank, wins: 20, seguidores: 2000000), 'UFA')..bonusReputation = 120;
+      expect(m.techoDeMarcas >= rolex.minReputation, llama, reason: 'puesto $rank');
+    }
   });
 }

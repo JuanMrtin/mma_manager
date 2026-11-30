@@ -1,0 +1,198 @@
+# Plantillas que no salen tal cual del código: frases que el código compone
+# por piezas (un ordinal "2º", una fecha, una lesión con el "se" quitado).
+# Son más concretas que las extraídas y se prueban antes.
+
+ES: en el {0}º asalto ({1}:{2})
+EN: in round {0} ({1}:{2})
+PT: no {0}º round ({1}:{2})
+
+ES: en el {0}º asalto
+EN: in round {0}
+PT: no {0}º round
+
+ES: KO de {0}: {1} no pasó del {2}º asalto
+EN: KO from {0}: {1} didn't get past round {2}
+PT: Nocaute de {0}: {1} não passou do {2}º round
+
+ES: rompe la mano
+EN: break your hand
+PT: quebra a mão
+
+ES: lesiona el pie
+EN: hurt your foot
+PT: machuca o pé
+
+ES: lesiona la rodilla
+EN: hurt your knee
+PT: machuca o joelho
+
+ES: fisura una costilla
+EN: crack a rib
+PT: fissura uma costela
+
+ES: lesiona el hombro
+EN: hurt your shoulder
+PT: machuca o ombro
+
+ES: {0} de enero
+EN: {0} January
+PT: {0} de janeiro
+
+ES: {0} de febrero
+EN: {0} February
+PT: {0} de fevereiro
+
+ES: {0} de marzo
+EN: {0} March
+PT: {0} de março
+
+ES: {0} de abril
+EN: {0} April
+PT: {0} de abril
+
+ES: {0} de mayo
+EN: {0} May
+PT: {0} de maio
+
+ES: {0} de junio
+EN: {0} June
+PT: {0} de junho
+
+ES: {0} de julio
+EN: {0} July
+PT: {0} de julho
+
+ES: {0} de agosto
+EN: {0} August
+PT: {0} de agosto
+
+ES: {0} de septiembre
+EN: {0} September
+PT: {0} de setembro
+
+ES: {0} de octubre
+EN: {0} October
+PT: {0} de outubro
+
+ES: {0} de noviembre
+EN: {0} November
+PT: {0} de novembro
+
+ES: {0} de diciembre
+EN: {0} December
+PT: {0} de dezembro
+
+# Cantidades al mes y fechas cortas ("2 abr", "2 abr 2026"): no salen del
+# extractor porque no llevan espacio o van en una sola palabra.
+
+ES: {0}/mes
+EN: {0}/month
+PT: {0}/mês
+
+ES: {0} ene
+EN: {0} Jan
+PT: {0} jan
+
+ES: {0} ene {1}
+EN: {0} Jan {1}
+PT: {0} jan {1}
+
+ES: {0} feb
+EN: {0} Feb
+PT: {0} fev
+
+ES: {0} feb {1}
+EN: {0} Feb {1}
+PT: {0} fev {1}
+
+ES: {0} mar
+EN: {0} Mar
+PT: {0} mar
+
+ES: {0} mar {1}
+EN: {0} Mar {1}
+PT: {0} mar {1}
+
+ES: {0} abr
+EN: {0} Apr
+PT: {0} abr
+
+ES: {0} abr {1}
+EN: {0} Apr {1}
+PT: {0} abr {1}
+
+ES: {0} may
+EN: {0} May
+PT: {0} mai
+
+ES: {0} may {1}
+EN: {0} May {1}
+PT: {0} mai {1}
+
+ES: {0} jun
+EN: {0} Jun
+PT: {0} jun
+
+ES: {0} jun {1}
+EN: {0} Jun {1}
+PT: {0} jun {1}
+
+ES: {0} jul
+EN: {0} Jul
+PT: {0} jul
+
+ES: {0} jul {1}
+EN: {0} Jul {1}
+PT: {0} jul {1}
+
+ES: {0} ago
+EN: {0} Aug
+PT: {0} ago
+
+ES: {0} ago {1}
+EN: {0} Aug {1}
+PT: {0} ago {1}
+
+ES: {0} sep
+EN: {0} Sep
+PT: {0} set
+
+ES: {0} sep {1}
+EN: {0} Sep {1}
+PT: {0} set {1}
+
+ES: {0} oct
+EN: {0} Oct
+PT: {0} out
+
+ES: {0} oct {1}
+EN: {0} Oct {1}
+PT: {0} out {1}
+
+ES: {0} nov
+EN: {0} Nov
+PT: {0} nov
+
+ES: {0} nov {1}
+EN: {0} Nov {1}
+PT: {0} nov {1}
+
+ES: {0} dic
+EN: {0} Dec
+PT: {0} dez
+
+ES: {0} dic {1}
+EN: {0} Dec {1}
+PT: {0} dez {1}
+
+ES: Faltan {0} días
+EN: {0} days to go
+PT: Faltam {0} dias
+
+ES: Faltan {0} mes y {1} días
+EN: {0} month and {1} days to go
+PT: Falta {0} mês e {1} dias
+
+ES: Faltan {0} meses y {1} días
+EN: {0} months and {1} days to go
+PT: Faltam {0} meses e {1} dias

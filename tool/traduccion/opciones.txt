@@ -1,0 +1,84 @@
+
+ES: Pocas
+EN: Few
+PT: Poucas
+
+ES: Muchas
+EN: Many
+PT: Muitas
+
+ES: Menos
+EN: Fewer
+PT: Menos
+
+ES: Más
+EN: More
+PT: Mais
+
+ES: Dura
+EN: Tough
+PT: Dura
+
+ES: Generosa
+EN: Generous
+PT: Generosa
+
+ES: Normal
+EN: Normal
+PT: Normal
+
+ES: Opciones avanzadas
+EN: Advanced options
+PT: Opções avançadas
+
+ES: Personalizada
+EN: Custom
+PT: Personalizada
+
+ES: Mercado de promotoras vivo
+EN: Live promotion market
+PT: Mercado de organizações vivo
+
+ES: Las ligas quiebran, se fusionan, las compran fondos y se roban a los mejores.
+EN: Leagues go bankrupt, merge, get bought by funds and poach each other's best.
+PT: As ligas quebram, se fundem, são compradas por fundos e roubam os melhores umas das outras.
+
+ES: Tentaciones
+EN: Temptations
+PT: Tentações
+
+ES: Ofertas de dopaje y escándalos fuera de la jaula.
+EN: Doping offers and scandals outside the cage.
+PT: Ofertas de doping e escândalos fora do octógono.
+
+ES: Carrera larga
+EN: Long career
+PT: Carreira longa
+
+ES: El cuerpo envejece tres años más tarde: más tiempo arriba.
+EN: The body ages three years later: more time at the top.
+PT: O corpo envelhece três anos mais tarde: mais tempo no topo.
+
+ES: Lesiones
+EN: Injuries
+PT: Lesões
+
+ES: Al entrenar y en la jaula.
+EN: In training and in the cage.
+PT: No treino e no octógono.
+
+ES: Eventos con decisión
+EN: Decision events
+PT: Eventos com decisão
+
+ES: Cuántas veces la vida te pide elegir.
+EN: How often life asks you to choose.
+PT: Quantas vezes a vida te pede para escolher.
+
+ES: Economía
+EN: Economy
+PT: Economia
+
+ES: Lo que pagan las bolsas de todas las ligas.
+EN: What purses pay in every league.
+PT: O que pagam as bolsas de todas as ligas.

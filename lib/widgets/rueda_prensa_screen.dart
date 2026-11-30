@@ -6,6 +6,7 @@ import '../rueda_prensa.dart';
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
 import 'kit.dart';
+import 'tx.dart';
 
 class RuedaPrensaScreen extends StatefulWidget {
   final PreguntaPrensa pregunta;
@@ -52,7 +53,7 @@ class _RuedaPrensaScreenState extends State<RuedaPrensaScreen> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 18, 16, 14),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text('RUEDA DE PRENSA', style: AppTheme.display(size: 30, color: AppColors.gold)),
+            Tx('RUEDA DE PRENSA', style: AppTheme.display(size: 30, color: AppColors.gold)),
             const SizedBox(height: AppSpace.lg),
             Row(children: [
               Container(
@@ -65,13 +66,13 @@ class _RuedaPrensaScreenState extends State<RuedaPrensaScreen> {
               const SizedBox(width: 10),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(p.periodista, style: AppTheme.body(size: 13.5, color: AppColors.text, weight: FontWeight.w700)),
-                  Text(p.medio, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+                  Tx(p.periodista, style: AppTheme.body(size: 13.5, color: AppColors.text, weight: FontWeight.w700)),
+                  Tx(p.medio, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
                 ]),
               ),
             ]),
             const SizedBox(height: AppSpace.md),
-            Text(_rellena(p.pregunta), style: AppTheme.display(size: 23).copyWith(height: 1.15)),
+            Tx(_rellena(p.pregunta), style: AppTheme.display(size: 23).copyWith(height: 1.15)),
             const SizedBox(height: AppSpace.lg),
             Expanded(
               child: titular == null
@@ -99,7 +100,7 @@ class _RuedaPrensaScreenState extends State<RuedaPrensaScreen> {
       margin: const EdgeInsets.only(bottom: 8),
       onTap: () => _responder(r),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(_rellena(r.texto), style: AppTheme.body(size: 14, color: AppColors.text, height: 1.35)),
+        Tx(_rellena(r.texto), style: AppTheme.body(size: 14, color: AppColors.text, height: 1.35)),
         const SizedBox(height: 8),
         Wrap(spacing: 6, runSpacing: 4, children: [
           if (r.prensa != 0)
@@ -118,7 +119,7 @@ class _RuedaPrensaScreenState extends State<RuedaPrensaScreen> {
       AppTheme.sectionHeader('Mañana en la prensa'),
       OctaCard(
         cut: AppCut.card,
-        child: Text(titular, style: AppTheme.display(size: 20).copyWith(height: 1.2)),
+        child: Tx(titular, style: AppTheme.display(size: 20).copyWith(height: 1.2)),
       ),
     ]);
   }

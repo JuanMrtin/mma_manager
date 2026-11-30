@@ -1,10 +1,40 @@
 import 'dart:convert';
+import 'name_overrides.dart';
+import 'compresion_web.dart' if (dart.library.io) 'compresion_io.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'crash_log.dart';
+import 'clausulas.dart';
+import 'equipo_tecnico.dart';
+import 'escenario.dart';
+import 'mercado.dart';
+import 'opciones_partida.dart';
 import 'fighter.dart';
 import 'manager.dart';
+import 'establo.dart';
+import 'entrenador_pro.dart';
+import 'imagen.dart';
+import 'despues.dart';
+import 'comision.dart';
+import 'sede.dart';
+import 'estadisticas.dart';
+import 'grand_prix.dart';
+import 'reality.dart';
+import 'entrenador.dart';
+import 'objetivos.dart';
+import 'deberes.dart';
+import 'actuacion.dart';
+import 'mensajes.dart';
+import 'variador.dart';
+import 'apuestas.dart';
+import 'noche.dart';
+import 'hitos.dart';
+import 'vida.dart';
+import 'campamento.dart';
+import 'nacional.dart';
+import 'negociacion.dart';
 import 'peso.dart';
 import 'premios.dart';
+import 'prensa.dart';
 import 'league.dart';
 import 'agent.dart';
 import 'shop.dart';
@@ -35,7 +65,11 @@ class SaveGame {
   /// Versión del formato. La partida la lleva escrita para poder migrar.
   /// 3: economía de noviembre de 2026 (los patrocinios se recalculan al cargar).
   /// 4: peso real (el peso corporal de antes no tenía sentido y se reinicia).
-  static const int version = 5;
+  /// 6: patrocinios a escala real (se recalculan a la baja al cargar).
+  /// 7: la mesa de negociación (un contrato de antes recibe los términos de su
+  /// liga al cargar).
+  /// 8: patrocinios de la élite por estatus (se recalculan a la baja al cargar).
+  static const int version = 8;
 
   static const String _key = 'mma_manager_save_v1';
 
@@ -76,7 +110,10 @@ class SaveGame {
         nickname: f['nickname'] ?? '',
         weightClass: f['weightClass'] ?? '',
         record: '${f['wins']}V-${f['losses']}D (${f['kos']} KO, ${f['subs']} SUB)',
-        leagueName: d['leagueAcronym'] ?? 'Sin liga',
+        // Entrenando, la tarjeta del menú dice quién eres tú y a quién llevas.
+        leagueName: d['entrenador'] is Map
+            ? 'Entrenado por ${(d['entrenador'] as Map)['nombre'] ?? 'ti'}'
+            : (d['leagueAcronym'] ?? 'Sin liga'),
         date: 'Semana ${d['week']}, Mes ${d['month']} / ${d['year']}',
         money: d['money'] ?? 0,
       );
@@ -102,10 +139,18 @@ class SaveGame {
     }
     await p.setString(_key, nuevo);
     if (m.tocaGuardarMundo) {
-      await p.setString(_worldKey, jsonEncode(_worldToJson(m)));
+      await p.setString(_worldKey, _comprimir(jsonEncode(_worldToJson(m))));
       m.marcarMundoGuardado();
     }
   }
+
+  /// El mundo se guarda comprimido, con "gz:" delante y en base64: con los
+  /// ocho pesos peinados enteros (noviembre de 2026) pasaba de 2 MB en texto,
+  /// y comprimido queda en unos pocos cientos de KB. Las partidas de antes,
+  /// con el JSON a pelo, se siguen leyendo.
+  static String _comprimir(String json) => comprimirTexto(json);
+
+  static String _descomprimir(String raw) => descomprimirTexto(raw);
 
   static Manager? _leer(String? raw) {
     if (raw == null) return null;
@@ -132,7 +177,7 @@ class SaveGame {
     final rawMundo = p.getString(_worldKey);
     if (rawMundo != null) {
       try {
-        _restaurarMundo(m, jsonDecode(rawMundo) as Map<String, dynamic>);
+        _restaurarMundo(m, jsonDecode(_descomprimir(rawMundo)) as Map<String, dynamic>);
       } catch (e, st) {
         // Sin mundo se regenera al entrar. Se pierde la historia de los NPCs,
         // nunca la carrera del jugador.
@@ -140,6 +185,8 @@ class SaveGame {
       }
     }
     m.sincronizarDefensas();
+    // Las partidas de antes no traían país, o lo traían con otras reglas.
+    m.ponerNacionalidades();
     return m;
   }
 
@@ -228,12 +275,16 @@ class SaveGame {
                     _empaquetar(r, indice(rivales, r.opponentName),
                         indice(metodos, r.method), indice(ligas, r.leagueName)),
                 ],
+                // El apodo de la base si un paquete se lo cambió.
+                f.apodoOriginal ?? 0,
               ])
           .toList(),
       'pesos': pesos,
       'tags': tags,
       'rivales': rivales,
-      'ligas': ligas,
+      // Las ligas con su nombre de fábrica: la partida no depende de los
+      // paquetes de la comunidad que haya puestos al guardarla.
+      'ligas': [for (final l in ligas) NameOverrides.ligaCanonica(l)],
       'metodos': metodos,
       'objetivos': m.objetivosMundo,
       'niveles': m.nivelesMundo,
@@ -245,7 +296,9 @@ class SaveGame {
     final pesos = (d['pesos'] as List).cast<String>();
     final tags = (d['tags'] as List).cast<String>();
     final rivales = ((d['rivales'] as List?) ?? const []).cast<String>();
-    final ligas = ((d['ligas'] as List?) ?? const []).cast<String>();
+    final ligas = [
+      for (final l in ((d['ligas'] as List?) ?? const []).cast<String>()) NameOverrides.ligaVisible(l),
+    ];
     final metodos = ((d['metodos'] as List?) ?? const []).cast<String>();
     final filas = d['filas'] as List;
 
@@ -280,6 +333,7 @@ class SaveGame {
           f.history.add(_desempaquetar(v as int, rivales, metodos, ligas));
         }
       }
+      if (r.length > 29 && r[29] is String) f.apodoOriginal = r[29] as String;
       mundo.add(f);
     }
 
@@ -388,6 +442,7 @@ class SaveGame {
       'monthsRemaining': c.monthsRemaining,
       'monthSigned': c.monthSigned,
       'yearSigned': c.yearSigned,
+      if (c.clausulas.isNotEmpty) 'clausulas': [for (final x in c.clausulas) x.toJson()],
     }).toList(),
     // La pelea firmada NO se guardaba. Reproducido en emulador: firmas el
     // combate, entrenas medio camp, cierras la app y al volver el panel dice
@@ -404,6 +459,19 @@ class SaveGame {
             'isKots': m.scheduledFight!.isKotsFight,
             'peso': m.scheduledFight!.peso,
             'pactados': m.scheduledFight!.kilosPactados,
+            'sede': m.scheduledFight!.sede?.toJson(),
+            'pocoAviso': m.scheduledFight!.pocoAviso,
+            'rivalSinCampamento': m.scheduledFight!.rivalSinCampamento,
+            'llegadaPronto': m.scheduledFight!.llegadaPronto,
+            'superpelea': m.scheduledFight!.superpelea,
+            'granPrix': m.scheduledFight!.granPrix,
+            'reality': m.scheduledFight!.reality,
+            'boxeo': m.scheduledFight!.boxeo,
+            'caraACara': m.scheduledFight!.caraACara,
+            'nacional': m.scheduledFight!.nacional,
+            'plan': m.scheduledFight!.plan,
+            'avancesConPlan': m.scheduledFight!.avancesConPlan,
+            'rivalLiga': m.scheduledFight!.rivalLiga,
           },
     // Ofertas pendientes. Menos grave que perder la pelea firmada —se acaban
     // regenerando al avanzar—, pero ver desaparecer el contrato que ibas a
@@ -411,12 +479,8 @@ class SaveGame {
     'currentOffer': m.currentOffer == null
         ? null
         : {
-            'opponent': _fighterToJson(m.currentOffer!.opponent),
-            'week': m.currentOffer!.targetWeek,
-            'month': m.currentOffer!.targetMonth,
-            'year': m.currentOffer!.targetYear,
-            'purse': m.currentOffer!.purse,
-            'peso': m.currentOffer!.peso,
+            ..._ofertaToJson(m.currentOffer!),
+            'otras': [for (final o in m.currentOffer!.otras) _ofertaToJson(o)],
           },
     'leagueOffer': m.currentLeagueOffer == null
         ? null
@@ -426,7 +490,17 @@ class SaveGame {
             'purse': m.currentLeagueOffer!.purse,
             'isRenewal': m.currentLeagueOffer!.isRenewal,
             'isFirstPro': m.currentLeagueOffer!.isFirstPro,
+            'anticipada': m.currentLeagueOffer!.anticipada,
+            if (m.currentLeagueOffer!.rival != null) 'rival': _fighterToJson(m.currentLeagueOffer!.rival!),
+            if (m.currentLeagueOffer!.mesa != null) 'mesa': m.currentLeagueOffer!.mesa!.toJson(),
+            'otras': [
+              for (final o in m.currentLeagueOffer!.otras)
+                {'acronym': o.league.acronym, 'fights': o.fights, 'purse': o.purse},
+            ],
           },
+    'contrato': m.contrato?.toJson(),
+    'exclusivaDe': m.exclusivaDe,
+    'exclusivaHasta': m.exclusivaHasta,
     'fightingStyle': m.currentFighter.fightingStyle.index,
     'fighter': _jugadorToJson(m),
     'amateurHistory': m.amateurHistory.map(_recordToJson).toList(),
@@ -436,12 +510,27 @@ class SaveGame {
     'agentRenewalRejected': m.agentRenewalRejected,
     'bonusReputation': m.bonusReputation,
     'terribleAflRuns': m.terribleAflRuns,
+    'anticipadoOfrecido': m.anticipadoOfrecido,
+    'victoriasEnElContrato': m.victoriasEnElContrato,
+    'creditoDeLlegada': m.creditoDeLlegada,
+    'ultimaEleccionDeRival': m.ultimaEleccionDeRival,
+    'alarguesPorCinturon': m.alarguesPorCinturon,
+    'clausulaPendiente': m.clausulaPendiente,
+    'tamanoParaRenovar': m.tamanoParaRenovar,
+    'novedadesAplicadas': m.novedadesAplicadas.toList(),
     'currentDiet': m.currentDiet.index,
     'ritmoCorte': m.ritmoDeCorte.index,
     'pesoReciente': m.pesoReciente,
     'fallosDePeso': m.fallosDePeso,
     'anoHacienda': m.anoDeHacienda,
     'subidaObligada': m.subidaObligada,
+    'rangosEnOtrosPesos': m.rangosEnOtrosPesos,
+    'caducaRangoEnOtroPeso': m.caducaRangoEnOtroPeso,
+    'ultimoCambioDeCategoria': m.ultimoCambioDeCategoria,
+    'pesajesTrasBajar': m.pesajesTrasBajar,
+    'vaPorElDobleCinturon': m.vaPorElDobleCinturon,
+    'revanchaPorElTitulo': m.revanchaPorElTitulo,
+    'recuperacionDelCorte': m.recuperacionDelCorte,
     'pesaje': m.pesaje == null
         ? null
         : {
@@ -453,17 +542,166 @@ class SaveGame {
     'rivals': m.rivals,
     'academyLevel': m.academyLevel,
     'hasPersonalBrand': m.hasPersonalBrand,
-    'medicalClearance': m.medicalClearanceWeeksLeft,
+    'medicalClearance': m.suspensionMedica,
+    'suspensionHastaAlta': m.suspensionHastaAlta,
+    'motivoSuspension': m.motivoSuspension,
+    'cicloDopaje': m.cicloDopaje,
+    'rastroDopaje': m.rastroDopaje,
+    'sancionDopaje': m.sancionDopaje,
+    'positivos': m.positivos,
+    'controlesPasados': m.controlesPasados,
+    'controlPendiente': m.controlPendiente?.toJson(),
+    'paisDelJugador': m.paisDelJugador,
+    'versionPaises': m.versionPaises,
+    'mejorPuestoP4P': m.mejorPuestoP4P,
+    'entrenador': m.entrenador?.toJson(),
+    'objetivos': [for (final o in m.objetivos) o.toJson()],
+    'objetivosAno': m.objetivosAno,
+    'objetivosBase': m.objetivosBaseHistorial,
+    'temporadasRedondas': m.temporadasRedondas,
+    'deberesHechos': m.deberesHechos,
+    'deberes': m.deberes?.toJson(),
+    'records': m.poseedoresDeRecords,
+    'recordsBatidos': m.recordsBatidos,
+    'ahijado': m.ahijado,
+    'tiron': m.tiron,
+    'nochesGrandes': m.nochesGrandes,
+    'medallasGrappling': m.medallasDeGrappling,
+    if (m.ciudadBase != null) 'ciudadBase': m.ciudadBase,
+    'mesesEnLaBase': m.mesesEnLaBase,
+    'calorDeRivalidad': m.calorDeRivalidad,
+    if (m.segundaVida != null) 'segundaVida': m.segundaVida!.toJson(),
+    'equipoTecnico': {for (final e in m.equipoTecnico.entries) e.key: e.value.toJson()},
+    'opciones': m.opciones.toJson(),
+    'estadoDeLigas': {for (final e in m.estadoDeLigas.entries) e.key: e.value.toJson()},
+    'movimientosMercado': [for (final x in m.movimientosDelMercado) x.toJson()],
+    'ultimoTorneoGrappling': m.ultimoTorneoDeGrappling,
+    'nochesEnormes': m.nochesEnormes,
+    'ultimoOjeo': m.ultimoOjeo,
+    'ojeados': m.ojeados,
+    'conocimientoTecho': m.conocimientoTecho,
+    'mensajes': [for (final x in m.mensajes) x.toJson()],
+    'frasesRecientes': m.variador.toJson(),
+    if (m.eventoProgramado != null) 'eventoProgramado': m.eventoProgramado!.toJson(),
+    if (m.nocheEnCurso != null) 'nocheEnCurso': m.nocheEnCurso!.toJson(),
+    if (m.ultimaNoche != null) 'ultimaNoche': m.ultimaNoche!.toJson(),
+    'carteleraDeApuestas': [for (final e in m.carteleraDeApuestas) e.toJson()],
+    'apuestas': [for (final a in m.apuestas) a.toJson()],
+    'contadorDeApuestas': m.contadorDeApuestas,
+    'numeroDeVelada': m.numeroDeVelada,
+    if (m.investigacionDeApuestas != null) 'investigacionDeApuestas': m.investigacionDeApuestas!.toJson(),
+    'sancionApuestas': m.sancionApuestas,
+    'totalApostado': m.totalApostado,
+    'totalCobrado': m.totalCobrado,
+    'chatsBloqueados': [...m.chatsBloqueados],
+    'chatsSilenciados': [...m.chatsSilenciados],
+    'amigoDeSiempre': m.amigoDeSiempre,
+    'charlasRecientes': m.charlasRecientes,
+    'semanaDePeleaAvisada': m.semanaDePeleaAvisada,
+    'hitos': [for (final h in m.hitos) h.toJson()],
+    'vida': m.vida.toJson(),
+    'rivalPedido': m.rivalPedido,
+    'rivalMotivado': m.rivalMotivado,
+    'cabezaEnCasa': m.cabezaEnCasa,
+    'campamentoFuera': m.campamentoFuera?.index,
+    'duelos': m.duelosDeEntrenador,
+    'guiaEntrenador': m.guiaEntrenadorVista,
+    'peleadorDelMes': m.ultimoPeleadorDelMes,
+    'seminario': m.ultimoSeminario,
+    'nacional': m.nacional?.toJson(),
+    'anoDelNacional': m.anoDelNacional,
+    'granPrix': m.granPrix?.toJson(),
+    'reality': m.reality?.toJson(),
+    'realityGanado': m.realityGanado,
+    'esperasDeVuelta': m.esperasDeVuelta,
+    'vueltas': m.vueltas,
+    'boxeo': [m.victoriasBoxeo, m.derrotasBoxeo, m.empatesBoxeo, m.ultimaLlamadaBoxeo, m.boxeadorFirmado],
+    'anoDelCasting': m.anoDelCasting,
+    'companeros': m.companeros,
+    'agendaDelEstablo': [for (final p in m.agendaDelEstablo) p.toJson()],
+    'gimnasio': {for (final e in m.gimnasio.entries) e.key: e.value.toJson()},
+    'parteDelGimnasio': m.parteDelGimnasio,
+    'especialistas': [for (final e in m.especialistas) e.name],
+    'normasDelGimnasio': m.normasDelGimnasio.name,
+    'quimica': m.quimica,
+    'sparringDeEquipoHasta': m.sparringDeEquipoHasta,
+    'planesDelEstablo': {for (final e in m.planesDelEstablo.entries) e.key: e.value.name},
+    'campamentoFueraDelEstablo': {for (final e in m.campamentoFueraDelEstablo.entries) e.key: e.value.name},
+    'sparringInvitado': [...m.sparringInvitado],
+    'cinturonesDeBjj': m.cinturonesDeBjj,
+    'planesDeCarrera': {for (final e in m.planesDeCarrera.entries) e.key: e.value.name},
+    'relacionConPromotoras': m.relacionConPromotoras,
+    'lineasDeRopa': m.lineasDeRopa,
+    'adelantos': m.adelantos,
+    'ultimaProvocacion': m.ultimaProvocacion,
+    'ultimoCambioDePeso': m.ultimoCambioDePeso,
+    'crisisDeClientes': [for (final c in m.crisisDeClientes) c.toJson()],
+    'precioDeLasEntradas': m.precioDeLasEntradas.name,
+    'politicaDePeso': m.politicaDePeso.name,
+    'ruedaDePrensa': m.ruedaDePrensa,
+    'caraACara': m.caraACara,
+    'antidopaje': m.antidopaje,
+    'plataformaPropia': m.plataformaPropia,
+    'suscriptores': m.suscriptores,
+    'contenidoActivo': m.contenidoActivo,
+    'ultimoFanFest': m.ultimoFanFest,
+    'coPromocionCon': m.coPromocionCon,
+    'peleasInterinas': [...m.peleasInterinas],
+    'interinos': m.interinos,
+    'revanchasPedidas': [...m.revanchasPedidas],
+    'cancionDeEntrada': m.cancionDeEntrada.name,
+    'desconectadoDeRedes': m.desconectadoDeRedes,
+    'antidopajeVoluntario': m.antidopajeVoluntario,
+    'ultimoEncuentro': m.ultimoEncuentro,
+    'ultimaAparicion': m.ultimaAparicion,
+    'rivalesEstudiados': [...m.rivalesEstudiados],
+    'candidatosDePrueba': m.candidatosDePrueba,
+    'ultimasPruebas': m.ultimasPruebas,
+    'clasesAbiertas': m.clasesAbiertas,
+    'cursos': [for (final c in m.cursos) c.name],
+    'entrenamientosAbiertos': [...m.entrenamientosAbiertos],
+    'ultimaCenaCon': m.ultimaCenaCon,
+    'pujas': {for (final e in m.pujas.entries) e.key: [for (final p in e.value) p.toJson()]},
+    'ultimaAgenciaLibre': m.ultimaAgenciaLibre,
+    'communityManagers': [...m.communityManagers],
+    'exhibiciones': [for (final e in m.exhibiciones) e.toJson()],
+    'asesorFiscal': m.asesorFiscal,
+    'patrocinadorPrincipal': m.patrocinadorPrincipal,
+    'galaDelAno': m.galaDelAno,
+    'derechosHasta': m.derechosHasta,
+    'centroDeAltoRendimiento': m.centroDeAltoRendimiento,
+    'rivalDelMes': m.rivalDelMes,
+    'mesDelRival': m.mesDelRival,
+    'paisDelRival': m.paisDelRival,
+    'contraprogramado': m.contraprogramado,
+    'gimnasioDeLosCompaneros': m.gimnasioDeLosCompaneros,
+    'ultimaSesionPsicologo': m.ultimaSesionPsicologo,
     'kotsTrophies': m.kotsTrophies,
     'kotsRound': m.kotsRound,
     'kotsNextOffer': m.kotsNextOffer,
     'trainingSessions': m.trainingSessions,
+    // Huevos de Pascua (huevos.dart).
+    'pesosFalladosCarrera': m.pesosFalladosCarrera,
+    'avancesDeMontaje': m.avancesDeMontaje,
+    'cumpleMes': m.cumpleMes,
+    'cumpleSemana': m.cumpleSemana,
+    'anoDelTurron': m.anoDelTurron,
+    'seRetiroCampeon': m.seRetiroCampeon,
+    'ligaDelAdios': m.ligaDelAdios,
+    'golpesDados': m.golpesDados,
+    'golpesRecibidos': m.golpesRecibidos,
+    'segundosEnLaJaula': m.segundosEnLaJaula,
+    'kilosCortados': m.kilosCortados,
+    'kmCorridos': m.kmCorridos,
     'kotsUFARisk': m.kotsUFARisk,
     'pressRating': m.pressRating,
     'unlockedAchievements': m.unlockedAchievements.toList(),
     'rivalryFights': m.rivalryFights,
     'rachaParaVolver': m.rachaParaVolver,
     'palmares': [for (final p in m.palmares) {'ano': p.ano, 'titulo': p.titulo}],
+    'noticias': [for (final n in m.noticias) n.toJson()],
+    'contadorNoticias': m.contadorNoticias,
+    'ultimaNoticiaVista': m.ultimaNoticiaVista,
     'reinados': {
       for (final e in m.historiaTitulos.entries)
         e.key: [
@@ -541,6 +779,11 @@ class SaveGame {
     'potentialCap': f.potentialCap,
     'finisherGene': f.finisherGene,
     'morale': f.morale,
+    if (f.dudas > 0) 'dudas': f.dudas,
+    if (f.golpeDeFirma != null) 'firma': f.golpeDeFirma,
+    if (f.finalesPorArma.isNotEmpty) 'finalesPorArma': f.finalesPorArma,
+    if (f.firmaSeguida) 'firmaSeguida': true,
+    if (f.pais.isNotEmpty) 'pais': f.pais,
     'perkPoints': f.perkPoints,
     'followers': f.socialMediaFollowers,
     'perks': f.unlockedPerks.map((p) => p.index).toList(),
@@ -560,18 +803,36 @@ class SaveGame {
     }).toList(),
   };
 
+  static Map<String, dynamic> _ofertaToJson(FightOffer o) => {
+    'opponent': _fighterToJson(o.opponent),
+    'week': o.targetWeek,
+    'month': o.targetMonth,
+    'year': o.targetYear,
+    'purse': o.purse,
+    'peso': o.peso,
+    'sede': o.sede?.toJson(),
+    'pocoAviso': o.pocoAviso,
+    'etiqueta': o.etiqueta,
+    'superpelea': o.superpelea,
+    'granPrix': o.granPrix,
+    'rivalLiga': o.rivalLiga,
+  };
+
   static Map<String, dynamic> _recordToJson(FightRecord r) => {
     'opponent': r.opponentName,
     'result': r.result,
     'method': r.method,
     'round': r.round,
-    'league': r.leagueName,
+    'league': NameOverrides.ligaCanonica(r.leagueName),
     'detalle': r.detalle,
     'ano': r.ano,
     'mes': r.mes,
     'media': r.media,
     'porTitulo': r.porTitulo,
     'bono': r.bono,
+    if (r.stats != null) 'stats': r.stats!.toJson(),
+    if (r.segundos > 0) 'seg': r.segundos,
+    if (r.nota > 0) 'nota': r.nota,
   };
 
   // ── Deserialización ──────────────────────────────────────────────────────
@@ -676,6 +937,14 @@ class SaveGame {
     m.agentRenewalRejected = d['agentRenewalRejected'] as bool? ?? false;
     m.bonusReputation = _i(d['bonusReputation'], 0);
     m.terribleAflRuns = _i(d['terribleAflRuns'], 0);
+    m.anticipadoOfrecido = d['anticipadoOfrecido'] as bool? ?? false;
+    m.victoriasEnElContrato = _i(d['victoriasEnElContrato'], 0);
+    m.creditoDeLlegada = _i(d['creditoDeLlegada'], 0);
+    m.ultimaEleccionDeRival = _i(d['ultimaEleccionDeRival'], -9999);
+    m.alarguesPorCinturon = _i(d['alarguesPorCinturon'], 0);
+    m.clausulaPendiente = d['clausulaPendiente'] == true;
+    m.tamanoParaRenovar = _i(d['tamanoParaRenovar'], 0);
+    m.novedadesAplicadas = {for (final x in (d['novedadesAplicadas'] as List? ?? const [])) '$x'};
 
     final dietIdx = _i(d['currentDiet'], 0);
     m.currentDiet = DietPlan.values[dietIdx.clamp(0, DietPlan.values.length - 1)];
@@ -686,6 +955,19 @@ class SaveGame {
     m.kotsRound = _i(d['kotsRound'], -1);
     m.kotsNextOffer = _i(d['kotsNextOffer'], 0);
     m.trainingSessions = _i(d['trainingSessions'], 0);
+    m.pesosFalladosCarrera = _i(d['pesosFalladosCarrera'], 0);
+    m.avancesDeMontaje = _i(d['avancesDeMontaje'], 0);
+    // Una partida de antes se queda con el cumpleaños que sorteó el constructor.
+    m.cumpleMes = _i(d['cumpleMes'], m.cumpleMes);
+    m.cumpleSemana = _i(d['cumpleSemana'], m.cumpleSemana);
+    m.anoDelTurron = _i(d['anoDelTurron'], 0);
+    m.seRetiroCampeon = d['seRetiroCampeon'] as bool? ?? false;
+    m.ligaDelAdios = d['ligaDelAdios'] as String? ?? '';
+    m.golpesDados = _i(d['golpesDados'], 0);
+    m.golpesRecibidos = _i(d['golpesRecibidos'], 0);
+    m.segundosEnLaJaula = _i(d['segundosEnLaJaula'], 0);
+    m.kilosCortados = (d['kilosCortados'] as num?)?.toDouble() ?? 0;
+    m.kmCorridos = (d['kmCorridos'] as num?)?.toDouble() ?? 0;
     m.kotsUFARisk = d['kotsUFARisk'] as bool? ?? false;
     m.pressRating = _i(d['pressRating'], 30);
     m.unlockedAchievements = Set<String>.from((d['unlockedAchievements'] as List?) ?? []);
@@ -695,6 +977,17 @@ class SaveGame {
       for (final raw in (d['palmares'] as List?) ?? const [])
         PremioGanado(_i((raw as Map)['ano'], 0), raw['titulo'] as String? ?? ''),
     ];
+    // La prensa (noviembre de 2026). Una partida de antes empieza sin archivo.
+    try {
+      m.noticias = [
+        for (final raw in (d['noticias'] as List?) ?? const [])
+          Noticia.fromJson(Map<String, dynamic>.from(raw as Map)),
+      ];
+    } catch (_) {
+      m.noticias = [];
+    }
+    m.contadorNoticias = _i(d['contadorNoticias'], m.noticias.isEmpty ? 0 : m.noticias.first.numero);
+    m.ultimaNoticiaVista = _i(d['ultimaNoticiaVista'], m.contadorNoticias);
     (d['reinados'] as Map?)?.forEach((clave, lista) {
       m.historiaTitulos[clave as String] = [
         for (final raw in lista as List)
@@ -714,18 +1007,234 @@ class SaveGame {
     m.currentFighter.fightingStyle = FightingStyle.values[styleIdx.clamp(0, FightingStyle.values.length - 1)];
     m.academyLevel = _i(d['academyLevel'], 0);
     m.hasPersonalBrand = d['hasPersonalBrand'] as bool? ?? false;
-    m.medicalClearanceWeeksLeft = _i(d['medicalClearance'], 0);
+    m.suspensionMedica = _i(d['medicalClearance'], 0);
+    m.suspensionHastaAlta = d['suspensionHastaAlta'] == true;
+    m.motivoSuspension = d['motivoSuspension'] as String? ?? '';
+    m.cicloDopaje = _i(d['cicloDopaje'], 0);
+    m.rastroDopaje = _i(d['rastroDopaje'], 0);
+    m.sancionDopaje = _i(d['sancionDopaje'], 0);
+    m.positivos = _i(d['positivos'], 0);
+    m.controlesPasados = _i(d['controlesPasados'], 0);
+    m.controlPendiente = ControlAntidopaje.fromJson(d['controlPendiente']);
+    m.paisDelJugador = d['paisDelJugador'] as String? ?? 'España';
+    m.versionPaises = _i(d['versionPaises'], 0);
+    m.mejorPuestoP4P = _i(d['mejorPuestoP4P'], 99);
+    m.entrenador = CarreraDeEntrenador.fromJson(d['entrenador']);
+    m.objetivos = [
+      for (final o in (d['objetivos'] as List? ?? const [])) ?Objetivo.fromJson(o),
+    ];
+    m.objetivosAno = (d['objetivosAno'] as num?)?.toInt() ?? 0;
+    m.objetivosBaseHistorial = (d['objetivosBase'] as num?)?.toInt() ?? 0;
+    m.temporadasRedondas = (d['temporadasRedondas'] as num?)?.toInt() ?? 0;
+    m.deberesHechos = (d['deberesHechos'] as num?)?.toInt() ?? 0;
+    m.deberes = Deberes.fromJson(d['deberes']);
+    m.poseedoresDeRecords = {
+      for (final e in ((d['records'] as Map?) ?? const {}).entries) '${e.key}': '${e.value}',
+    };
+    m.recordsBatidos = (d['recordsBatidos'] as num?)?.toInt() ?? 0;
+    m.ahijado = d['ahijado'] as String?;
+    m.tiron = (d['tiron'] as num?)?.toInt() ?? tironInicial(m.currentFighter);
+    // Las partidas de antes: el rodaje se estima por la carrera.
+    final rodaje = rodajeEstimado(m.currentFighter);
+    m.nochesGrandes = (d['nochesGrandes'] as num?)?.toInt() ?? rodaje.grandes;
+    m.nochesEnormes = (d['nochesEnormes'] as num?)?.toInt() ?? rodaje.enormes;
+    m.medallasDeGrappling = [for (final x in (d['medallasGrappling'] as List?) ?? const []) '$x'];
+    m.ciudadBase = d['ciudadBase'] as String?;
+    m.mesesEnLaBase = (d['mesesEnLaBase'] as num?)?.toInt() ?? 0;
+    m.segundaVida = d['segundaVida'] is Map ? SegundaVida.fromJson(d['segundaVida'] as Map) : null;
+    m.calorDeRivalidad = {
+      for (final e in ((d['calorDeRivalidad'] as Map?) ?? const {}).entries) '${e.key}': (e.value as num).toInt(),
+    };
+    m.equipoTecnico = {
+      for (final e in ((d['equipoTecnico'] as Map?) ?? const {}).entries)
+        if (e.value is Map) '${e.key}': EstadoDelMiembro.fromJson(e.value as Map),
+    };
+    m.ultimoTorneoDeGrappling = (d['ultimoTorneoGrappling'] as num?)?.toInt() ?? -99;
+    // Las opciones: las partidas de antes, las de siempre (mercado encendido).
+    m.opciones = OpcionesDePartida.fromJson(d['opciones']);
+    m.estadoDeLigas = {
+      for (final e in ((d['estadoDeLigas'] as Map?) ?? const {}).entries)
+        if (e.value is Map) '${e.key}': EstadoDeLiga.fromJson(e.value as Map),
+    };
+    m.movimientosDelMercado = [
+      for (final x in (d['movimientosMercado'] as List?) ?? const [])
+        if (MovimientoDelMercado.fromJson(x) != null) MovimientoDelMercado.fromJson(x)!,
+    ];
+    m.aplicarLigas();
+    m.ultimoOjeo = (d['ultimoOjeo'] as num?)?.toInt() ?? 0;
+    m.ojeados = [for (final x in (d['ojeados'] as List? ?? const [])) '$x'];
+    m.mensajes = [for (final x in (d['mensajes'] as List? ?? const [])) ?Mensaje.fromJson(x)];
+    m.frasesRecientes = Variador.leer(d['frasesRecientes']);
+    m.eventoProgramado = EventoProgramado.fromJson(d['eventoProgramado']);
+    m.nocheEnCurso = NocheEnCurso.fromJson(d['nocheEnCurso']);
+    m.ultimaNoche = NocheDelEvento.fromJson(d['ultimaNoche']);
+    m.carteleraDeApuestas = [for (final x in (d['carteleraDeApuestas'] as List? ?? const [])) ?EventoDeApuestas.fromJson(x)];
+    m.apuestas = [for (final x in (d['apuestas'] as List? ?? const [])) ?Apuesta.fromJson(x)];
+    m.contadorDeApuestas = (d['contadorDeApuestas'] as num?)?.toInt() ?? 0;
+    m.numeroDeVelada = {
+      for (final e in ((d['numeroDeVelada'] as Map?) ?? const {}).entries) '${e.key}': (e.value as num).toInt(),
+    };
+    m.investigacionDeApuestas = InvestigacionDeApuestas.fromJson(d['investigacionDeApuestas']);
+    m.sancionApuestas = (d['sancionApuestas'] as num?)?.toInt() ?? 0;
+    m.totalApostado = (d['totalApostado'] as num?)?.toInt() ?? 0;
+    m.totalCobrado = (d['totalCobrado'] as num?)?.toInt() ?? 0;
+    m.chatsBloqueados = {for (final x in (d['chatsBloqueados'] as List? ?? const [])) '$x'};
+    m.chatsSilenciados = {for (final x in (d['chatsSilenciados'] as List? ?? const [])) '$x'};
+    m.amigoDeSiempre = d['amigoDeSiempre'] as String? ?? '';
+    m.charlasRecientes = [for (final x in (d['charlasRecientes'] as List? ?? const [])) '$x'];
+    m.semanaDePeleaAvisada = d['semanaDePeleaAvisada'] as String? ?? '';
+    m.hitos = [for (final h in (d['hitos'] as List? ?? const [])) ?Hito.fromJson(h)];
+    m.vida = Vida.fromJson(d['vida']);
+    m.rivalPedido = d['rivalPedido'] as String?;
+    m.rivalMotivado = d['rivalMotivado'] == true;
+    m.cabezaEnCasa = d['cabezaEnCasa'] == true;
+    m.ultimoPeleadorDelMes = (d['peleadorDelMes'] as num?)?.toInt() ?? 0;
+    m.ultimoSeminario = (d['seminario'] as num?)?.toInt() ?? 0;
+    m.guiaEntrenadorVista = d['guiaEntrenador'] == true;
+    m.duelosDeEntrenador = {
+      for (final e in ((d['duelos'] as Map?) ?? const {}).entries)
+        '${e.key}': [for (final x in (e.value as List)) (x as num).toInt()],
+    };
+    final int? campFuera = (d['campamentoFuera'] as num?)?.toInt();
+    m.campamentoFuera = campFuera == null || campFuera < 0 || campFuera >= DestinoDeCampamento.values.length
+        ? null
+        : DestinoDeCampamento.values[campFuera];
+    m.conocimientoTecho = {
+      for (final e in ((d['conocimientoTecho'] as Map?) ?? const {}).entries)
+        '${e.key}': (e.value as num).toInt(),
+    };
+    m.nacional = CampeonatoNacional.fromJson(d['nacional']);
+    m.anoDelNacional = _i(d['anoDelNacional'], 0);
+    m.granPrix = GrandPrix.fromJson(d['granPrix']);
+    m.reality = Reality.fromJson(d['reality']);
+    m.realityGanado = d['realityGanado'] == true;
+    m.esperasDeVuelta = _i(d['esperasDeVuelta'], 0);
+    m.vueltas = _i(d['vueltas'], 0);
+    final List bx = d['boxeo'] as List? ?? const [0, 0, 0, -9999, -1];
+    if (bx.length >= 5) {
+      m.victoriasBoxeo = _i(bx[0]);
+      m.derrotasBoxeo = _i(bx[1]);
+      m.empatesBoxeo = _i(bx[2]);
+      m.ultimaLlamadaBoxeo = _i(bx[3], -9999);
+      m.boxeadorFirmado = _i(bx[4], -1);
+    }
+    m.anoDelCasting = _i(d['anoDelCasting'], 0);
+    m.companeros = [for (final n in (d['companeros'] as List? ?? const [])) '$n'];
+    m.agendaDelEstablo = [
+      for (final x in (d['agendaDelEstablo'] as List? ?? const []))
+        if (PeleaDelEstablo.fromJson(x) case final PeleaDelEstablo p) p,
+    ];
+    m.gimnasio = {
+      for (final e in ((d['gimnasio'] as Map?) ?? const {}).entries) '${e.key}': EstadoEnElGimnasio.fromJson(e.value),
+    };
+    m.parteDelGimnasio = [for (final x in (d['parteDelGimnasio'] as List? ?? const [])) '$x'];
+    m.especialistas = {
+      for (final x in (d['especialistas'] as List? ?? const []))
+        if (Especialista.values.where((e) => e.name == x).firstOrNull case final Especialista e) e,
+    };
+    m.normasDelGimnasio = NormasDelGimnasio.values.where((n) => n.name == d['normasDelGimnasio']).firstOrNull ??
+        NormasDelGimnasio.equilibrado;
+    m.quimica = _i(d['quimica'], kQuimicaInicial);
+    m.sparringDeEquipoHasta = _i(d['sparringDeEquipoHasta'], -1);
+    m.planesDelEstablo = {
+      for (final e in ((d['planesDelEstablo'] as Map?) ?? const {}).entries)
+        if (PlanDeEstablo.values.where((p) => p.name == e.value).firstOrNull case final PlanDeEstablo p) '${e.key}': p,
+    };
+    m.campamentoFueraDelEstablo = {
+      for (final e in ((d['campamentoFueraDelEstablo'] as Map?) ?? const {}).entries)
+        if (DestinoDeCampamento.values.where((x) => x.name == e.value).firstOrNull case final DestinoDeCampamento x)
+          '${e.key}': x,
+    };
+    m.sparringInvitado = {for (final x in (d['sparringInvitado'] as List? ?? const [])) '$x'};
+    m.cinturonesDeBjj = {
+      for (final e in ((d['cinturonesDeBjj'] as Map?) ?? const {}).entries) '${e.key}': '${e.value}',
+    };
+    Map<String, int> enteros(String k) => {
+          for (final e in ((d[k] as Map?) ?? const {}).entries) '${e.key}': (e.value as num?)?.toInt() ?? 0,
+        };
+    m.planesDeCarrera = {
+      for (final e in ((d['planesDeCarrera'] as Map?) ?? const {}).entries)
+        if (PlanDeCarrera.values.where((p) => p.name == e.value).firstOrNull case final PlanDeCarrera p) '${e.key}': p,
+    };
+    m.relacionConPromotoras = enteros('relacionConPromotoras');
+    m.lineasDeRopa = enteros('lineasDeRopa');
+    m.adelantos = enteros('adelantos');
+    m.ultimaProvocacion = enteros('ultimaProvocacion');
+    m.ultimoCambioDePeso = enteros('ultimoCambioDePeso');
+    m.precioDeLasEntradas =
+        PrecioDeEntradas.values.where((x) => x.name == d['precioDeLasEntradas']).firstOrNull ?? PrecioDeEntradas.normal;
+    m.politicaDePeso = PoliticaDePeso.values.where((x) => x.name == d['politicaDePeso']).firstOrNull ?? PoliticaDePeso.multa;
+    m.ruedaDePrensa = d['ruedaDePrensa'] == true;
+    m.caraACara = d['caraACara'] == true;
+    m.antidopaje = d['antidopaje'] == true;
+    m.plataformaPropia = d['plataformaPropia'] == true;
+    m.suscriptores = _i(d['suscriptores'], 0);
+    m.contenidoActivo = d['contenidoActivo'] == true;
+    m.ultimoFanFest = _i(d['ultimoFanFest'], -99);
+    m.coPromocionCon = d['coPromocionCon'] as String?;
+    m.peleasInterinas = {for (final x in (d['peleasInterinas'] as List? ?? const [])) '$x'};
+    m.interinos = {for (final e in ((d['interinos'] as Map?) ?? const {}).entries) '${e.key}': '${e.value}'};
+    m.revanchasPedidas = {for (final x in (d['revanchasPedidas'] as List? ?? const [])) '$x'};
+    m.cancionDeEntrada =
+        CancionDeEntrada.values.where((x) => x.name == d['cancionDeEntrada']).firstOrNull ?? CancionDeEntrada.rock;
+    m.desconectadoDeRedes = d['desconectadoDeRedes'] == true;
+    m.antidopajeVoluntario = d['antidopajeVoluntario'] == true;
+    m.ultimoEncuentro = _i(d['ultimoEncuentro'], -99);
+    m.ultimaAparicion = _i(d['ultimaAparicion'], -99);
+    m.rivalesEstudiados = {for (final x in (d['rivalesEstudiados'] as List? ?? const [])) '$x'};
+    m.candidatosDePrueba = [for (final x in (d['candidatosDePrueba'] as List? ?? const [])) '$x'];
+    m.ultimasPruebas = _i(d['ultimasPruebas'], -99);
+    m.clasesAbiertas = d['clasesAbiertas'] == true;
+    m.cursos = {
+      for (final x in (d['cursos'] as List? ?? const []))
+        if (CursoDeEntrenador.values.where((c) => c.name == x).firstOrNull case final CursoDeEntrenador c) c,
+    };
+    m.entrenamientosAbiertos = {for (final x in (d['entrenamientosAbiertos'] as List? ?? const [])) '$x'};
+    m.ultimaCenaCon = enteros('ultimaCenaCon');
+    m.pujas = {
+      for (final e in ((d['pujas'] as Map?) ?? const {}).entries)
+        '${e.key}': [for (final p in (e.value as List? ?? const [])) if (p is Map) PujaPorCliente.fromJson(p)],
+    };
+    m.ultimaAgenciaLibre = enteros('ultimaAgenciaLibre');
+    m.communityManagers = {for (final x in (d['communityManagers'] as List? ?? const [])) '$x'};
+    m.exhibiciones = [for (final x in (d['exhibiciones'] as List? ?? const [])) if (x is Map) Exhibicion.fromJson(x)];
+    m.asesorFiscal = d['asesorFiscal'] == true;
+    m.patrocinadorPrincipal = d['patrocinadorPrincipal'] == true;
+    m.galaDelAno = _i(d['galaDelAno'], 0);
+    m.derechosHasta = _i(d['derechosHasta'], -1);
+    m.centroDeAltoRendimiento = d['centroDeAltoRendimiento'] == true;
+    m.rivalDelMes = d['rivalDelMes'] as String?;
+    m.mesDelRival = _i(d['mesDelRival'], -1);
+    m.paisDelRival = d['paisDelRival'] as String? ?? '';
+    m.contraprogramado = d['contraprogramado'] == true;
+    m.crisisDeClientes = [
+      for (final x in (d['crisisDeClientes'] as List? ?? const []))
+        if (CrisisDeCliente.fromJson(x) case final CrisisDeCliente c) c,
+    ];
+    m.gimnasioDeLosCompaneros = d['gimnasioDeLosCompaneros'] as String? ?? '';
+    m.ultimaSesionPsicologo = _i(d['ultimaSesionPsicologo'], -99);
 
     final co = d['currentOffer'];
     if (co is Map<String, dynamic>) {
-      m.currentOffer = FightOffer(
-        _fighterFromJson(co['opponent'] as Map<String, dynamic>),
-        _i(co['week'], m.week),
-        _i(co['month'], m.month),
-        _i(co['year'], m.year),
-        _i(co['purse'], 0),
-        peso: co['peso'] as String?,
-      );
+      FightOffer oferta(Map<String, dynamic> o) => FightOffer(
+            _fighterFromJson(o['opponent'] as Map<String, dynamic>),
+            _i(o['week'], m.week),
+            _i(o['month'], m.month),
+            _i(o['year'], m.year),
+            _i(o['purse'], 0),
+            peso: o['peso'] as String?,
+            sede: Sede.fromJson(o['sede']),
+            pocoAviso: o['pocoAviso'] == true,
+            etiqueta: o['etiqueta'] as String?,
+          )
+            ..superpelea = o['superpelea'] == true
+            ..granPrix = o['granPrix'] == true
+            ..rivalLiga = o['rivalLiga'] as String? ?? '';
+      m.currentOffer = oferta(co)
+        ..otras = [
+          for (final x in (co['otras'] as List? ?? const []))
+            if (x is Map<String, dynamic>) oferta(x),
+        ];
     }
 
     final lo = d['leagueOffer'];
@@ -741,6 +1250,17 @@ class SaveGame {
           _i(lo['purse'], liga.basePurse),
           isRenewal: lo['isRenewal'] == true,
           isFirstPro: lo['isFirstPro'] == true,
+          anticipada: lo['anticipada'] == true,
+          rival: lo['rival'] is Map<String, dynamic>
+              ? _fighterFromJson(lo['rival'] as Map<String, dynamic>)
+              : null,
+          mesa: lo['mesa'] is Map ? Mesa.fromJson(Map<String, dynamic>.from(lo['mesa'] as Map)) : null,
+          otras: [
+            for (final x in (lo['otras'] as List? ?? const []))
+              if (x is Map && availableLeagues.any((l) => l.acronym == deAntes(x['acronym'] as String?)))
+                LeagueOffer(availableLeagues.firstWhere((l) => l.acronym == deAntes(x['acronym'] as String?)),
+                    _i(x['fights'], 1), _i(x['purse'], 0)),
+          ],
         );
       }
     }
@@ -757,7 +1277,21 @@ class SaveGame {
         _i(sf['purse'], 0),
         isKotsFight: sf['isKots'] == true,
         peso: sf['peso'] as String?,
-      )..kilosPactados = (sf['pactados'] as num?)?.toDouble() ?? 0;
+        sede: Sede.fromJson(sf['sede']),
+        pocoAviso: sf['pocoAviso'] == true,
+      )
+        ..kilosPactados = (sf['pactados'] as num?)?.toDouble() ?? 0
+        ..rivalSinCampamento = sf['rivalSinCampamento'] == true
+        ..llegadaPronto = sf['llegadaPronto'] as bool?
+        ..superpelea = sf['superpelea'] == true
+        ..granPrix = sf['granPrix'] == true
+        ..reality = sf['reality'] == true
+        ..boxeo = sf['boxeo'] == true
+        ..caraACara = sf['caraACara'] == true
+        ..nacional = sf['nacional'] == true
+        ..plan = _i(sf['plan'], -1)
+        ..avancesConPlan = _i(sf['avancesConPlan'], 0)
+        ..rivalLiga = sf['rivalLiga'] as String? ?? '';
     }
 
     final investList = (d['investments'] as List?) ?? [];
@@ -790,11 +1324,16 @@ class SaveGame {
         _i(s['monthsRemaining']),
         _i(s['monthSigned'], 1),
         _i(s['yearSigned'], 2026),
+        clausulas: [
+          for (final x in (s['clausulas'] as List?) ?? const [])
+            if (Clausula.fromJson(x) != null) Clausula.fromJson(x)!,
+        ],
       ));
     }
     // Los contratos firmados con la economía de antes pagaban la tarifa entera
-    // en cualquier liga: en la AFL, 48.000 al mes.
-    if (_i(d['v'], 1) < 3) m.reajustarPatrocinios();
+    // en cualquier liga: en la AFL, 48.000 al mes. Y hasta la 6, 2.000 al mes
+    // a un 5-1 de una liga de primera fila.
+    if (_i(d['v'], 1) < 8) m.reajustarPatrocinios();
     // El peso corporal de antes no medía nada (77 para todos, o 120 con la
     // dieta de definición): se empieza por el típico de la categoría.
     if (_i(d['v'], 1) < 4) m.currentFighter.currentWeightKg = 0;
@@ -803,6 +1342,37 @@ class SaveGame {
     m.fallosDePeso = _i(d['fallosDePeso'], 0);
     m.anoDeHacienda = _i(d['anoHacienda'], 0);
     m.subidaObligada = d['subidaObligada'] as bool? ?? false;
+    m.rangosEnOtrosPesos
+      ..clear()
+      ..addAll({
+        for (final e in ((d['rangosEnOtrosPesos'] as Map?) ?? const {}).entries) e.key as String: _i(e.value, 99),
+      });
+    m.caducaRangoEnOtroPeso
+      ..clear()
+      ..addAll({
+        for (final e in ((d['caducaRangoEnOtroPeso'] as Map?) ?? const {}).entries) e.key as String: _i(e.value, 0),
+      });
+    m.ultimoCambioDeCategoria = _i(d['ultimoCambioDeCategoria'], 0);
+    m.pesajesTrasBajar = _i(d['pesajesTrasBajar'], 99);
+    m.vaPorElDobleCinturon = d['vaPorElDobleCinturon'] as bool? ?? false;
+    m.revanchaPorElTitulo = d['revanchaPorElTitulo'] as String?;
+    m.recuperacionDelCorte = _i(d['recuperacionDelCorte'], 0);
+    m.contrato = d['contrato'] is Map ? Contrato.fromJson(Map<String, dynamic>.from(d['contrato'] as Map)) : null;
+    m.exclusivaDe = d['exclusivaDe'] as String?;
+    m.exclusivaHasta = _i(d['exclusivaHasta'], 0);
+    // Un contrato firmado antes de la mesa recibe lo que pone su liga: su
+    // bolsa, repartida, y sus cláusulas.
+    final League? ligaActual = m.currentLeague;
+    if (m.contrato == null && ligaActual != null && m.fightsLeftOnContract > 0) {
+      m.contrato = aperturaDeContrato(
+        liga: ligaActual.acronym,
+        prestigio: ligaActual.prestige,
+        peleas: m.fightsLeftOnContract,
+        total: m.currentContractPurse,
+        tieneTitulo: Manager.ligaTieneTitulo(ligaActual),
+        campeon: m.currentFighter.rank == 0,
+      )..prima = 0;
+    }
     // Un pesaje hecho no se repite al volver: sus efectos y su multa siguen.
     final pesajeGuardado = d['pesaje'];
     if (pesajeGuardado is Map<String, dynamic>) {
@@ -859,6 +1429,13 @@ class SaveGame {
     // -1 en partidas viejas: el motor lo deduce del historial
     f.finisherGene = _i(d['finisherGene'], -1);
     f.morale = _i(d['morale'], 100);
+    f.dudas = _i(d['dudas'], 0);
+    f.golpeDeFirma = d['firma'] as String?;
+    f.finalesPorArma = {
+      for (final e in ((d['finalesPorArma'] as Map?) ?? const {}).entries) '${e.key}': (e.value as num).toInt(),
+    };
+    f.firmaSeguida = d['firmaSeguida'] == true;
+    f.pais = d['pais'] as String? ?? '';
     f.perkPoints = _i(d['perkPoints'], 0);
     f.socialMediaFollowers = _i(d['followers'], 1000);
 
@@ -903,12 +1480,15 @@ class SaveGame {
     result: d['result'] as String,
     method: d['method'] as String,
     round: _i(d['round']),
-    leagueName: d['league'] as String,
+    leagueName: NameOverrides.ligaVisible(d['league'] as String),
     detalle: d['detalle'] as String? ?? '',
     ano: _i(d['ano'], 0),
     mes: _i(d['mes'], 0),
     media: _i(d['media'], 0),
     porTitulo: d['porTitulo'] as bool? ?? false,
     bono: d['bono'] as String? ?? '',
+    stats: EstadisticasPelea.fromJson(d['stats']),
+    segundos: _i(d['seg'], 0),
+    nota: (d['nota'] as num?)?.toDouble() ?? 0,
   );
 }

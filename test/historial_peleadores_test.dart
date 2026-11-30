@@ -148,7 +148,13 @@ void main() {
     final int mayor = p.getKeys().map((k) => p.get(k)).whereType<String>().map((s) => s.length).reduce(max);
     // ignore: avoid_print
     print('el mundo guardado ocupa ${(mayor / 1024).round()} KB');
-    expect(mayor, lessThan(1200 * 1024));
+    // Con los españoles de todos los pesos (noviembre de 2026) la base pasó de
+    // 4.248 a 4.795 peleadores y esto, de algo menos de 1.200 KB a 1.215-1.240
+    // según la tirada: crece con el mundo, no se dispara. Con el wélter y el
+    // medio enteros, 6.176 peleadores y unos 1.600 KB. Desde noviembre de 2026
+    // el mundo se guarda comprimido (gzip): con los ocho pesos y 11.659
+    // peleadores, la clave más grande ocupa unos 1.200 KB.
+    expect(mayor, lessThan(2000 * 1024));
   });
 
   test('ninguna pelea del mundo lleva fecha del futuro, y van en orden', () {

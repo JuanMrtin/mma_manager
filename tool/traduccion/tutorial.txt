@@ -1,0 +1,412 @@
+
+ES: Tutorial guiado
+EN: Guided tutorial
+PT: Tutorial guiado
+
+ES: Bienvenido a BeStar MMA
+EN: Welcome to BeStar MMA
+PT: Boas-vindas ao BeStar MMA
+
+ES: Te voy a enseñar el juego pantalla por pantalla: tu primer día, el gimnasio, el ranking y el móvil. Puedes tocar "Saltar tutorial" cuando quieras.
+EN: I'm going to show you the game screen by screen: your first day, the gym, the rankings and the phone. You can tap "Skip tutorial" whenever you like.
+PT: Vou te mostrar o jogo tela por tela: seu primeiro dia, a academia, o ranking e o celular. Você pode tocar em "Pular tutorial" quando quiser.
+
+ES: Tu primera oferta
+EN: Your first offer
+PT: Sua primeira oferta
+
+ES: Las ofertas llegan aquí, a Inicio. Para pelear hay que firmar: esta es la puerta de tu carrera.
+EN: Offers arrive here, on Home. To fight you have to sign: this is the door to your career.
+PT: As ofertas chegam aqui, no Início. Para lutar é preciso assinar: esta é a porta da sua carreira.
+
+ES: Las ofertas para tu pupilo llegan aquí, a Inicio. Sin contrato no pelea: léela y decide por él.
+EN: Offers for your fighter arrive here, on Home. Without a contract there are no fights: read it and make the call.
+PT: As ofertas para o seu pupilo chegam aqui, no Início. Sem contrato ele não luta: leia e decida por ele.
+
+ES: Firma la oferta o recházala
+EN: Sign the offer or decline it
+PT: Assine a oferta ou recuse
+
+ES: De un vistazo
+EN: At a glance
+PT: De relance
+
+ES: La campana
+EN: The bell
+PT: O gongo
+
+ES: La fatiga sube al entrenar: pasado de vueltas rindes peor y te lesionas. La moral sube ganando y baja perdiendo. Descansar quita fatiga.
+EN: Fatigue goes up as you train: overdo it and you perform worse and get injured. Morale rises when you win and drops when you lose. Resting takes fatigue away.
+PT: A fadiga sobe ao treinar: se passar do ponto, você rende menos e se lesiona. O moral sobe ganhando e cai perdendo. Descansar tira a fadiga.
+
+ES: Este eres tú: tu rango, tu nivel y las peleas que has dirigido. Subes de nivel con los resultados de tus peleadores.
+EN: This is you: your rank, your level and the fights you have cornered. You level up with your fighters' results.
+PT: Este é você: seu posto, seu nível e as lutas que dirigiu. Você sobe de nível com os resultados dos seus lutadores.
+
+ES: Elige qué entrenar
+EN: Choose what to train
+PT: Escolha o que treinar
+
+ES: Cada fila es una habilidad con su nivel. Toca una o dos: son las que trabajarás hasta que las cambies.
+EN: Each row is a skill with its level. Tap one or two: you'll work on them until you change them.
+PT: Cada linha é uma habilidade com o seu nível. Toque em uma ou duas: são as que você vai treinar até trocar.
+
+ES: Toca una habilidad
+EN: Tap a skill
+PT: Toque em uma habilidade
+
+ES: La semana del gimnasio
+EN: The gym's week
+PT: A semana da academia
+
+ES: Todos tus peleadores, con lo que trabaja cada uno. Toca lo que pone para cambiarlo; el que esté sobrecargado, que descanse.
+EN: All your fighters, with what each one is working on. Tap it to change it; whoever is overloaded should rest.
+PT: Todos os seus lutadores, com o que cada um treina. Toque para trocar; quem estiver sobrecarregado, que descanse.
+
+ES: Avanza el tiempo
+EN: Move time forward
+PT: Avance o tempo
+
+ES: Este es el botón del juego: cada avance son dos días. Se entrena, pasan cosas y llegan las peleas.
+EN: This is the button of the game: each tap is two days. You train, things happen and the fights come.
+PT: Este é o botão do jogo: cada avanço são dois dias. Treina-se, acontecem coisas e chegam as lutas.
+
+ES: Pulsa AVANZAR 2 DÍAS
+EN: Press ADVANCE 2 DAYS
+PT: Toque em AVANÇAR 2 DIAS
+
+ES: Inicio: los objetivos
+EN: Home: the goals
+PT: Início: os objetivos
+
+ES: Cada año hay objetivos. Cumplirlos paga; fallarlos pesa en la moral. Toca la tira para verlos en la Agenda.
+EN: Every year has its goals. Meeting them pays; missing them hurts morale. Tap the strip to see them in the Calendar.
+PT: Todo ano tem objetivos. Cumpri-los paga; falhar pesa no moral. Toque na faixa para vê-los na Agenda.
+
+ES: Pestaña Peleador
+EN: Fighter tab
+PT: Aba Lutador
+
+ES: Quién eres: tu ficha, tu récord y, más abajo, tu legado, tu historia y las estadísticas de tus peleas.
+EN: Who you are: your card, your record and, further down, your legacy, your story and your fight stats.
+PT: Quem você é: sua ficha, seu cartel e, mais abaixo, seu legado, sua história e as estatísticas das suas lutas.
+
+ES: Tus atributos
+EN: Your attributes
+PT: Seus atributos
+
+ES: Suben con las habilidades que entrenas. La marca blanca es tu techo: los golpes recibidos lo bajan para siempre.
+EN: They go up with the skills you train. The white mark is your ceiling: the punches you take lower it for good.
+PT: Sobem com as habilidades que você treina. A marca branca é o seu teto: os golpes recebidos o baixam para sempre.
+
+ES: Pestaña Establo
+EN: Stable tab
+PT: Aba Time
+
+ES: Tú como entrenador: tu nivel, tu especialidad y lo que te falta para subir.
+EN: You as a coach: your level, your specialty and what you need to move up.
+PT: Você como treinador: seu nível, sua especialidade e o que falta para subir.
+
+ES: Tu pupilo principal y, debajo, todos los demás con su próxima pelea. Toca a uno para abrir su ficha.
+EN: Your main fighter and, below, everyone else with their next fight. Tap one to open their card.
+PT: Seu pupilo principal e, abaixo, todos os outros com a próxima luta. Toque em um para abrir a ficha.
+
+ES: Tu gimnasio, por capítulos
+EN: Your gym, in chapters
+PT: Sua academia, por capítulos
+
+ES: El vestuario y el cuerpo técnico; fichar y ojear; y tu carrera, con los métodos que aprendes. Toca un capítulo para abrirlo.
+EN: The locker room and the coaching staff; signing and scouting; and your career, with the methods you learn. Tap a chapter to open it.
+PT: O vestiário e a comissão técnica; contratar e observar; e sua carreira, com os métodos que você aprende. Toque em um capítulo para abrir.
+
+ES: Pestaña Gimnasio
+EN: Gym tab
+PT: Aba Academia
+
+ES: Además de qué entrenar, aquí eliges gimnasio y equipo. Un gimnasio mejor hace subir más deprisa, pero se paga cada mes.
+EN: Besides what to train, here you choose your gym and your team. A better gym means faster progress, but you pay for it every month.
+PT: Além do que treinar, aqui você escolhe academia e equipe. Uma academia melhor faz evoluir mais rápido, mas se paga todo mês.
+
+ES: El peso
+EN: Weight
+PT: O peso
+
+ES: Tu cuerpo, tu categoría y, más abajo, la dieta. Llegar muy por encima del límite se paga en el pesaje.
+EN: Your body, your division and, further down, your diet. Arriving well over the limit costs you at the weigh-in.
+PT: Seu corpo, sua categoria e, mais abaixo, a dieta. Chegar muito acima do limite custa caro na pesagem.
+
+ES: El cuerpo de tu pupilo, su categoría y, más abajo, la dieta. Llegar muy por encima del límite se paga en el pesaje.
+EN: Your fighter's body, division and, further down, diet. Arriving well over the limit is costly at the weigh-in.
+PT: O corpo do seu pupilo, a categoria e, mais abaixo, a dieta. Chegar muito acima do limite custa caro na pesagem.
+
+ES: Pestaña Ranking
+EN: Rankings tab
+PT: Aba Ranking
+
+ES: Todas las promotoras, de la más grande a la más pequeña. Toca una para ver tu división en ella.
+EN: Every promotion, from the biggest to the smallest. Tap one to see your division there.
+PT: Todas as organizações, da maior à menor. Toque em uma para ver a sua divisão nela.
+
+ES: Todas las promotoras, de la más grande a la más pequeña. Toca una para ver la división de tu pupilo en ella.
+EN: Every promotion, from the biggest to the smallest. Tap one to see your fighter's division there.
+PT: Todas as organizações, da maior à menor. Toque em uma para ver a divisão do seu pupilo nela.
+
+ES: El camino al cinturón
+EN: The road to the belt
+PT: O caminho até o cinturão
+
+ES: Ganar sube puestos y perder los baja. Arriba y viniendo de ganar, te ofrecen al campeón. Debajo está la división entera: toca a cualquiera para ver su ficha.
+EN: Winning moves you up and losing moves you down. Near the top and coming off a win, you get offered the champion. Below is the whole division: tap anyone to see their card.
+PT: Ganhar sobe posições e perder faz cair. Lá em cima e vindo de vitória, oferecem o campeão. Abaixo está a divisão inteira: toque em qualquer um para ver a ficha.
+
+ES: El móvil
+EN: The phone
+PT: O celular
+
+ES: Todo lo que no es pelear ni entrenar está en el móvil. El globo rojo avisa de lo que está pendiente.
+EN: Everything that isn't fighting or training is on the phone. The red badge tells you what's pending.
+PT: Tudo o que não é lutar nem treinar está no celular. O balão vermelho avisa o que está pendente.
+
+ES: Toca el botón del móvil
+EN: Tap the phone button
+PT: Toque no botão do celular
+
+ES: Las apps
+EN: The apps
+PT: Os apps
+
+ES: Mensajes, prensa, marcas, banco, agente, clínica, agenda y más. Si no caben, desliza de lado. Si quieres el detalle de algo, la app Guía lo explica todo.
+EN: Messages, press, sponsors, bank, agent, clinic, calendar and more. If they don't fit, swipe sideways. If you want the detail on something, the Guide app explains it all.
+PT: Mensagens, imprensa, marcas, banco, agente, clínica, agenda e mais. Se não couberem, deslize para o lado. Se quiser o detalhe de algo, o app Guia explica tudo.
+
+ES: La app Ajustes
+EN: The Settings app
+PT: O app Ajustes
+
+ES: Idioma, sonido, nombres y borrar la partida. Aquí tienes también el botón para volver a lanzar este tutorial cuando quieras.
+EN: Language, sound, names and deleting the save. You also have the button here to launch this tutorial again whenever you like.
+PT: Idioma, som, nomes e apagar o jogo salvo. Aqui também está o botão para rever este tutorial quando quiser.
+
+ES: Guarda el móvil
+EN: Put the phone away
+PT: Guarde o celular
+
+ES: La flecha de abajo lo guarda desde cualquier app. La de la izquierda vuelve atrás.
+EN: The down arrow puts it away from any app. The left one goes back.
+PT: A seta para baixo guarda o celular em qualquer app. A da esquerda volta.
+
+ES: Toca la flecha para guardarlo
+EN: Tap the arrow to put it away
+PT: Toque na seta para guardar
+
+ES: Ya sabes moverte
+EN: You know your way around
+PT: Você já sabe se virar
+
+ES: Sigue entrenando y avanzando: las peleas llegan. El primer suceso, el campamento, el pesaje y la pelea te los explico en cuanto aparezcan. ¡A por ello!
+EN: Keep training and moving forward: the fights will come. The first event, the camp, the weigh-in and the fight will be explained as soon as they show up. Go for it!
+PT: Continue treinando e avançando: as lutas chegam. O primeiro acontecimento, o camp, a pesagem e a luta eu explico assim que aparecerem. Vamos lá!
+
+ES: Pasan cosas
+EN: Things happen
+PT: Acontecem coisas
+
+ES: Entre día y día surgen sucesos que piden una decisión. Cada opción tiene consecuencias de verdad: dinero, moral, fatiga, fama. Al elegir se te dice qué ha pasado.
+EN: Between days, events come up that call for a decision. Each option has real consequences: money, morale, fatigue, fame. Once you choose, you're told what happened.
+PT: Entre um dia e outro surgem acontecimentos que pedem uma decisão. Cada opção tem consequências de verdade: dinheiro, moral, fadiga, fama. Ao escolher, você fica sabendo o que aconteceu.
+
+ES: La pelea tiene fecha
+EN: The fight has a date
+PT: A luta tem data
+
+ES: Empieza el campamento. El cartel dice contra quién, dónde y cuánto falta.
+EN: The camp begins. The poster says against whom, where and how long is left.
+PT: Começa o camp. O cartaz diz contra quem, onde e quanto falta.
+
+ES: Aquí se ve cómo llegarías hoy. Ábrelo para irte de campamento fuera, leer a los expertos o elegir un plan de pelea.
+EN: Here you see how you'd arrive today. Open it to go on a camp abroad, read the experts or choose a game plan.
+PT: Aqui se vê como você chegaria hoje. Abra para ir a um camp fora, ler os especialistas ou escolher um plano de luta.
+
+ES: Aquí se ve cómo llegaría hoy tu pupilo. Ábrelo para irte de campamento fuera, leer a los expertos o elegir un plan de pelea.
+EN: Here you see how your fighter would arrive today. Open it to go on a camp abroad, read the experts or choose a game plan.
+PT: Aqui se vê como o seu pupilo chegaria hoje. Abra para ir a um camp fora, ler os especialistas ou escolher um plano de luta.
+
+ES: Día a día hasta la pelea
+EN: Day by day until the fight
+PT: Dia a dia até a luta
+
+ES: Se avanza igual que siempre. También puedes encadenar los días hasta la pelea: se para si algo pide una decisión. Afloja al final para llegar fresco.
+EN: You move forward as usual. You can also chain the days until the fight: it stops if something calls for a decision. Ease off at the end to arrive fresh.
+PT: Avança-se como sempre. Você também pode encadear os dias até a luta: para se algo pedir uma decisão. Alivie no final para chegar descansado.
+
+ES: Avanza cuando quieras
+EN: Move forward when you're ready
+PT: Avance quando quiser
+
+ES: El día de la pelea
+EN: Fight day
+PT: O dia da luta
+
+ES: Antes de pelear hay que dar el peso en la báscula oficial.
+EN: Before fighting you have to make weight on the official scale.
+PT: Antes de lutar é preciso bater o peso na balança oficial.
+
+ES: Pulsa IR AL PESAJE OFICIAL
+EN: Press GO TO THE OFFICIAL WEIGH-IN
+PT: Toque em IR À PESAGEM OFICIAL
+
+ES: Cómo das el peso
+EN: How you make weight
+PT: Como você bate o peso
+
+ES: Cada método dice cuántas veces sale bien y lo que te cuesta en la jaula. Si ya estás en el peso, sube sin más.
+EN: Each method says how often it works and what it costs you in the cage. If you're already on weight, just step up.
+PT: Cada método diz quantas vezes dá certo e o que custa na jaula. Se você já está no peso, é só subir.
+
+ES: Cada método dice cuántas veces sale bien y lo que le cuesta a tu pupilo en la jaula. Si ya está en el peso, que suba sin más.
+EN: Each method says how often it works and what it costs your fighter in the cage. If the weight is already there, just step up.
+PT: Cada método diz quantas vezes dá certo e o que custa ao seu pupilo na jaula. Se ele já está no peso, é só subir.
+
+ES: Elige cómo dar el peso
+EN: Choose how to make weight
+PT: Escolha como bater o peso
+
+ES: A la jaula
+EN: Into the cage
+PT: Para a jaula
+
+ES: Pesaje hecho. Desde aquí se entra en la jaula.
+EN: Weigh-in done. This is the way into the cage.
+PT: Pesagem feita. Por aqui se entra na jaula.
+
+ES: Pulsa ¡A PELEAR!
+EN: Press LET'S FIGHT!
+PT: Toque em VAMOS LUTAR!
+
+ES: Compara lo tuyo con lo suyo antes de empezar. Todavía puedes volver atrás.
+EN: Compare yourself with your opponent before it starts. You can still go back.
+PT: Compare-se com o rival antes de começar. Ainda dá para voltar.
+
+ES: Compara a tu pupilo con su rival antes de empezar. Todavía puedes volver atrás.
+EN: Compare your fighter with the opponent before it starts. You can still go back.
+PT: Compare o seu pupilo com o rival antes de começar. Ainda dá para voltar.
+
+ES: Cuando suene ya no hay vuelta atrás: salir de la jaula cuenta como derrota.
+EN: Once it rings there's no way back: leaving the cage counts as a loss.
+PT: Quando tocar não tem volta: sair da jaula conta como derrota.
+
+ES: Pulsa QUE SUENE LA CAMPANA
+EN: Press RING THE BELL
+PT: Toque em QUE TOQUE O GONGO
+
+ES: Antes de salir y entre asaltos decides qué hacer. Lo que sugiere tu esquina va marcado en dorado.
+EN: Before walking out and between rounds you decide what to do. Your corner's suggestion is marked in gold.
+PT: Antes de sair e entre os rounds você decide o que fazer. O que o seu corner sugere vem marcado em dourado.
+
+ES: Antes de salir y entre asaltos le dices qué hacer. Lo recomendado va marcado en dorado; no siempre te hará caso.
+EN: Before walking out and between rounds you say what to do. The recommended option is marked in gold; your fighter won't always listen.
+PT: Antes de sair e entre os rounds você diz o que fazer. O recomendado vem marcado em dourado; nem sempre ele vai te ouvir.
+
+ES: Elige una de las cuatro
+EN: Choose one of the four
+PT: Escolha uma das quatro
+
+ES: El marcador
+EN: The scoreboard
+PT: O placar
+
+ES: Lo que le queda a cada uno de cabeza, cuerpo, piernas y cardio, y quién lleva la iniciativa.
+EN: What each one has left in head, body, legs and cardio, and who has the initiative.
+PT: O que resta a cada um de cabeça, corpo, pernas e cardio, e quem tem a iniciativa.
+
+ES: El relato
+EN: The play-by-play
+PT: A narração
+
+ES: La pelea contada minuto a minuto, con lo más reciente arriba.
+EN: The fight told minute by minute, with the latest on top.
+PT: A luta contada minuto a minuto, com o mais recente em cima.
+
+ES: La táctica
+EN: Tactics
+PT: A tática
+
+ES: Equilibrio, presión, derribo o distancia. Puedes cambiarla en cualquier minuto según cómo vaya la pelea.
+EN: Balance, pressure, takedown or distance. You can change it any minute depending on how the fight is going.
+PT: Equilíbrio, pressão, queda ou distância. Você pode trocar a qualquer minuto conforme a luta.
+
+ES: Los mandos
+EN: The controls
+PT: Os controles
+
+ES: La pelea te espera: avanza minuto a minuto, o pon AUTO para que corra sola.
+EN: The fight waits for you: move minute by minute, or set AUTO to let it run on its own.
+PT: A luta espera por você: avance minuto a minuto, ou ligue o AUTO para ela correr sozinha.
+
+ES: Pulsa SIGUIENTE MINUTO
+EN: Press NEXT MINUTE
+PT: Toque em PRÓXIMO MINUTO
+
+ES: El descanso
+EN: The break
+PT: O intervalo
+
+ES: Entre asaltos, un minuto en el taburete: tu esquina te lee el asalto y vuelves a elegir.
+EN: Between rounds, a minute on the stool: your corner reads the round for you and you choose again.
+PT: Entre os rounds, um minuto no banquinho: seu corner lê o round e você escolhe de novo.
+
+ES: Entre asaltos, un minuto con tu pupilo en el taburete: vuelves a elegir qué le dices.
+EN: Between rounds, a minute with your fighter on the stool: you choose again what to say.
+PT: Entre os rounds, um minuto com o seu pupilo no banquinho: você escolhe de novo o que dizer.
+
+ES: Llega al descanso y elige
+EN: Get to the break and choose
+PT: Chegue ao intervalo e escolha
+
+ES: Hasta el final
+EN: To the end
+PT: Até o fim
+
+ES: Puede acabar en cualquier momento. Si llega al límite, deciden los jueces.
+EN: It can end at any moment. If it goes the distance, the judges decide.
+PT: Pode acabar a qualquer momento. Se for até o limite, os juízes decidem.
+
+ES: Termina la pelea
+EN: Finish the fight
+PT: Termine a luta
+
+ES: Ahora, el resultado: las tarjetas, la nota de la actuación y lo que te llevas.
+EN: Now, the result: the scorecards, the performance rating and what you take home.
+PT: Agora, o resultado: as papeletas, a nota da atuação e o que você leva.
+
+ES: Pulsa VER EL RESULTADO
+EN: Press SEE THE RESULT
+PT: Toque em VER O RESULTADO
+
+ES: Tutorial completado
+EN: Tutorial complete
+PT: Tutorial concluído
+
+ES: Ya conoces lo básico. A partir de aquí la carrera es tuya. Puedes repetir este tutorial desde Ajustes, en el móvil.
+EN: You know the basics now. From here on the career is yours. You can repeat this tutorial from Settings, on the phone.
+PT: Você já conhece o básico. Daqui em diante a carreira é sua. Você pode repetir este tutorial em Ajustes, no celular.
+
+ES: Toca donde se indica para continuar
+EN: Tap where shown to continue
+PT: Toque onde indicado para continuar
+
+ES: ¿Salir del tutorial? Puedes repetirlo desde Ajustes.
+EN: Leave the tutorial? You can repeat it from Settings.
+PT: Sair do tutorial? Você pode repetir em Ajustes.
+
+ES: Saltar tutorial
+EN: Skip tutorial
+PT: Pular tutorial
+
+ES: Ahora no
+EN: Not now
+PT: Agora não
+
+ES: Lo deciden los jueces
+EN: The judges decide
+PT: Os juízes decidem

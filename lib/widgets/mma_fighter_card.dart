@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import 'tx.dart';
 
 // ============================================================================
 // 1. PALETA DE COLORES — DARK MODE ABSOLUTO & ACENTOS ALTO CONTRASTE
@@ -198,8 +199,8 @@ class MmaRadarChartWidget extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(keys[i].toUpperCase(), style: AppTheme.label(size: 9)),
-              Text('$val', style: AppTheme.stat(size: 14, color: accentColor)),
+              Tx(keys[i].toUpperCase(), style: AppTheme.label(size: 9)),
+              Tx('$val', style: AppTheme.stat(size: 14, color: accentColor)),
             ],
           ),
         ),

@@ -12,8 +12,12 @@ import 'package:flutter/material.dart';
 
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
+import '../traduccion/traducir.dart';
 import '../widgets/anim.dart';
 import '../widgets/kit.dart';
+import '../tutorial.dart';
+import '../widgets/tutorial_ui.dart';
+import '../widgets/tx.dart';
 
 /// Una aplicación del móvil.
 class PhoneApp {
@@ -43,6 +47,9 @@ class PhoneApp {
 
   static int _sinGlobo() => 0;
 }
+
+/// Alto de la barra de navegación del móvil (atrás, inicio, guardar).
+const double _altoNavegacion = 40;
 
 /// Un aviso del panel de notificaciones.
 class PhoneNotice {
@@ -99,6 +106,10 @@ class PhoneHubScreen extends StatefulWidget {
   /// Avisa de qué app se ha abierto (marca lo pendiente como visto).
   final void Function(String id)? alAbrirApp;
 
+  /// Lo que sale arriba a la izquierda, donde un móvil pone la hora: la fecha
+  /// corta del juego ("4 abr").
+  final String hora;
+
   const PhoneHubScreen({
     super.key,
     required this.apps,
@@ -112,10 +123,16 @@ class PhoneHubScreen extends StatefulWidget {
     required this.revision,
     this.appInicial,
     this.alAbrirApp,
+    this.hora = '',
   });
 
   @override
   State<PhoneHubScreen> createState() => _PhoneHubScreenState();
+
+  /// Abre una app desde algo que está dentro del móvil (los bloques del
+  /// inicio). Fuera del móvil no hace nada.
+  static void abrirApp(BuildContext context, String id) =>
+      context.findAncestorStateOfType<_PhoneHubScreenState>()?._abrir(id);
 }
 
 class _PhoneHubScreenState extends State<PhoneHubScreen> {
@@ -125,11 +142,41 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
   final ValueNotifier<int> _profundidad = ValueNotifier(0);
   bool _panel = false;
 
+  /// Las páginas de apps, como en un móvil de verdad: las que no caben en la
+  /// primera van a la siguiente, deslizando de lado.
+  final PageController _paginas = PageController();
+  int _pagina = 0;
+
+  /// Las apps que caben en cada página (lo apunta el inicio al pintarse).
+  int _porPagina = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    Tutorial.instancia.addListener(_alTutorial);
+  }
+
+  /// El tutorial enfoca la app Ajustes: se pasa a la página donde está.
+  void _alTutorial() {
+    if (!mounted || Tutorial.instancia.paso?.ancla != AnclaTutorial.movilAjustes) return;
+    if (!_paginas.hasClients || _porPagina == 0) return;
+    final int i = widget.apps.where((a) => !widget.dock.contains(a.id)).toList().indexWhere((a) => a.id == 'ajustes');
+    if (i < 0) return;
+    final Duration cuanto = AppMotion.of(context, const Duration(milliseconds: 320));
+    if (cuanto == Duration.zero) {
+      _paginas.jumpToPage(i ~/ _porPagina);
+    } else {
+      _paginas.animateToPage(i ~/ _porPagina, duration: cuanto, curve: Curves.easeOutCubic);
+    }
+  }
+
   PhoneApp _app(String id) => widget.apps.firstWhere((a) => a.id == id);
 
   @override
   void dispose() {
+    Tutorial.instancia.removeListener(_alTutorial);
     _profundidad.dispose();
+    _paginas.dispose();
     super.dispose();
   }
 
@@ -154,7 +201,7 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
           _Icono(app: app, size: 28),
           const SizedBox(width: 10),
           Flexible(
-            child: Text(app.label.toUpperCase(),
+            child: Tx(app.label.toUpperCase(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.display(size: 18, spacing: 1)),
@@ -203,7 +250,74 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
     nav.push(_rutaApp(_app(id), desde: desde));
   }
 
-  void _inicio() => _nav.currentState?.popUntil((r) => r.isFirst);
+  /// Inicio: cierra la app abierta y, si ya estabas en el inicio, vuelve a la
+  /// primera página, como el botón de un iPhone.
+  void _inicio() {
+    final nav = _nav.currentState;
+    if (nav != null && nav.canPop()) {
+      nav.popUntil((r) => r.isFirst);
+    } else if (_paginas.hasClients && _pagina != 0) {
+      _paginas.animateToPage(0,
+          duration: AppMotion.of(context, const Duration(milliseconds: 320)), curve: Curves.easeOutCubic);
+    }
+  }
+
+  /// Atrás: cierra el panel, vuelve a la pantalla anterior dentro del móvil o,
+  /// desde el inicio, guarda el móvil. Lo mismo que el botón atrás del sistema.
+  void _atras() {
+    final nav = _nav.currentState;
+    if (_panel) {
+      setState(() => _panel = false);
+    } else if (nav != null && nav.canPop()) {
+      nav.pop();
+    } else {
+      _guardar();
+    }
+  }
+
+  /// Guardar el móvil en el bolsillo, desde cualquier pantalla.
+  void _guardar() => Navigator.of(context).pop();
+
+  Widget _barraNavegacion() {
+    Widget boton(Key key, IconData icono, String etiqueta, VoidCallback alPulsar,
+            {double tam = 19, String? ancla}) =>
+        Expanded(
+          child: Semantics(
+            button: true,
+            label: etiqueta,
+            child: Pressable(
+              key: key,
+              scale: 0.86,
+              sonido: null,
+              onTap: () {
+                Haptics.seleccion();
+                alPulsar();
+              },
+              child: SizedBox(
+                height: _altoNavegacion,
+                child: Center(
+                  child: TutorialAncla(ancla ?? 'movil-$etiqueta',
+                      child: Icon(icono, size: tam, color: Colors.white.withValues(alpha: 0.78))),
+                ),
+              ),
+            ),
+          ),
+        );
+    return Container(
+      height: _altoNavegacion,
+      decoration: BoxDecoration(
+        color: const Color(0xEE07080B),
+        border: Border(top: BorderSide(color: Colors.white.withValues(alpha: 0.06))),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 26),
+      child: Row(children: [
+        boton(const Key('phoneBack'), Icons.arrow_back_ios_new_rounded, 'Atrás', _atras, tam: 17),
+        boton(const Key('phoneHomeBar'), Icons.circle_outlined, 'Inicio del móvil', _inicio, tam: 18),
+        boton(const Key('phoneExit'), Icons.keyboard_arrow_down_rounded, 'Guardar el móvil', _guardar,
+            tam: 26, ancla: AnclaTutorial.movilGuardar),
+      ]),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -211,15 +325,7 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
-        if (didPop) return;
-        final nav = _nav.currentState;
-        if (_panel) {
-          setState(() => _panel = false);
-        } else if (nav != null && nav.canPop()) {
-          nav.pop();
-        } else {
-          Navigator.of(context).pop();
-        }
+        if (!didPop) _atras();
       },
       child: Scaffold(
         backgroundColor: const Color(0xFF050608),
@@ -292,8 +398,8 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
               final mq = MediaQuery.of(context);
               return MediaQuery(
                 data: mq.copyWith(
-                  padding: const EdgeInsets.only(top: 34, bottom: 22),
-                  viewPadding: const EdgeInsets.only(top: 34, bottom: 22),
+                  padding: const EdgeInsets.only(top: 34, bottom: _altoNavegacion),
+                  viewPadding: const EdgeInsets.only(top: 34, bottom: _altoNavegacion),
                 ),
                 child: Navigator(
                   key: _nav,
@@ -314,33 +420,10 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
             }),
             _barraEstado(),
             _panelAvisos(),
-            // Barra inferior: vuelve al inicio del móvil.
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: GestureDetector(
-                key: const Key('phoneHomeBar'),
-                behavior: HitTestBehavior.opaque,
-                onTap: _inicio,
-                onVerticalDragEnd: (d) {
-                  if ((d.primaryVelocity ?? 0) < -150) _inicio();
-                },
-                child: SizedBox(
-                  height: 24,
-                  child: Center(
-                    child: Container(
-                      width: 110,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.55),
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
+            // Barra de navegación, como la de un Android: atrás, inicio y
+            // guardar el móvil. El jugador (noviembre de 2026): "un botón de
+            // atrás para que sea más cómodo, y la cruz de salir queda muy fea".
+            Positioned(left: 0, right: 0, bottom: 0, child: _barraNavegacion()),
           ]),
         ),
       ),
@@ -380,27 +463,11 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 18),
             color: profundidad > 0 || _panel ? AppColors.bg : Colors.transparent,
             child: Stack(alignment: Alignment.center, children: [
+              // La hora, como en cualquier móvil (la del día de juego).
               Align(
                 alignment: Alignment.centerLeft,
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  // Guardar el móvil en el bolsillo, desde cualquier pantalla.
-                  GestureDetector(
-                    key: const Key('phoneExit'),
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => Navigator.of(context).pop(),
-                    child: Container(
-                      width: 24,
-                      height: 24,
-                      margin: const EdgeInsets.only(right: 7),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white.withValues(alpha: 0.16),
-                        border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
-                      ),
-                      child: const Icon(Icons.close, size: 15, color: Colors.white),
-                    ),
-                  ),
-                ]),
+                child: Tx(widget.hora,
+                    style: AppTheme.body(size: 11, color: Colors.white, weight: FontWeight.w700)),
               ),
               // Isla de la cámara
               Container(
@@ -424,7 +491,7 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
                   const Icon(Icons.wifi, size: 13, color: Colors.white),
                   const SizedBox(width: 3),
                   Icon(icono, size: 16, color: c),
-                  Text('$e',
+                  Tx('$e',
                       style: AppTheme.body(size: 9.5, color: c, weight: FontWeight.w700)),
                 ]),
               ),
@@ -455,12 +522,12 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('NOTIFICACIONES', style: AppTheme.display(size: 11, color: AppColors.muted, spacing: 1.2)),
+            Tx('NOTIFICACIONES', style: AppTheme.display(size: 11, color: AppColors.muted, spacing: 1.2)),
             const SizedBox(height: 6),
             if (lista.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                child: Text('Sin notificaciones.', style: AppTheme.body(size: 12, color: AppColors.muted)),
+                child: Tx('Sin notificaciones.', style: AppTheme.body(size: 12, color: AppColors.muted)),
               ),
             for (final n in lista)
               GestureDetector(
@@ -477,7 +544,7 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
                     Icon(n.icono, size: 15, color: AppColors.chalk),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(n.texto,
+                      child: Tx(n.texto,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: AppTheme.body(size: 11, color: AppColors.text, weight: FontWeight.w500)),
@@ -547,7 +614,7 @@ class _Globo extends StatelessWidget {
         border: Border.all(color: AppColors.bg, width: 1.5),
       ),
       child: Center(
-        child: Text(cuenta > 99 ? '99+' : '$cuenta',
+        child: Tx(cuenta > 99 ? '99+' : '$cuenta',
             style: const TextStyle(
                 fontFamily: 'Roboto', color: Colors.white, fontSize: 10.5, fontWeight: FontWeight.bold)),
       ),
@@ -555,7 +622,35 @@ class _Globo extends StatelessWidget {
   }
 }
 
-/// Pantalla de inicio del móvil: resumen, rejilla de apps y dock.
+/// Los puntos de las páginas, encima del dock.
+class _Puntos extends StatelessWidget {
+  final int total;
+  final int actual;
+  const _Puntos({required this.total, required this.actual});
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        label: traducir('Página ${actual + 1} de $total'),
+        child: Padding(
+          padding: const EdgeInsets.only(top: 2, bottom: 4),
+          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            for (int i = 0; i < total; i++)
+              AnimatedContainer(
+                duration: AppMotion.of(context, const Duration(milliseconds: 200)),
+                margin: const EdgeInsets.symmetric(horizontal: 4),
+                width: 7,
+                height: 7,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white.withValues(alpha: i == actual ? 0.95 : 0.32),
+                ),
+              ),
+          ]),
+        ),
+      );
+}
+
+/// Pantalla de inicio del móvil: resumen, rejilla de apps por páginas y dock.
 class _Inicio extends StatelessWidget {
   final _PhoneHubScreenState estado;
   const _Inicio({required this.estado});
@@ -580,13 +675,16 @@ class _Inicio extends StatelessWidget {
               Stack(clipBehavior: Clip.none, children: [
                 KeyedSubtree(
                   key: estado._iconos[app.id],
-                  child: _Icono(app: app, size: 54),
+                  child: TutorialAncla(
+                    app.id == 'ajustes' ? AnclaTutorial.movilAjustes : 'app-${app.id}',
+                    child: _Icono(app: app, size: 54),
+                  ),
                 ),
                 Positioned(top: -6, right: -7, child: _Globo(app.badge())),
               ]),
               if (etiqueta) ...[
                 const SizedBox(height: 5),
-                Text(app.label,
+                Tx(app.label,
                     style: AppTheme.body(size: 10.5, color: Colors.white, weight: FontWeight.w500)),
               ],
             ]),
@@ -613,13 +711,13 @@ class _Inicio extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
               Expanded(
-                child: Text(w.fecha,
+                child: Tx(w.fecha,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.display(size: 24, color: Colors.white)),
               ),
             ]),
-            Text(w.subtitulo,
+            Tx(w.subtitulo,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.body(size: 11.5, color: Colors.white70)),
@@ -629,30 +727,52 @@ class _Inicio extends StatelessWidget {
               builder: (context, _) => w.resumen(context),
             ),
             const SizedBox(height: 10),
+            // Las apps, por páginas: caben las filas enteras que entran en el
+            // hueco; las demás, en la página siguiente.
             Expanded(
               child: LayoutBuilder(builder: (context, area) {
                 const int columnas = 4;
-                final filas = <List<PhoneApp>>[];
-                for (int i = 0; i < rejilla.length; i += columnas) {
-                  filas.add(rejilla.sublist(i, (i + columnas).clamp(0, rejilla.length)));
-                }
-                return SingleChildScrollView(
-                  physics: const ClampingScrollPhysics(),
-                  child: Column(children: [
-                    for (final fila in filas)
-                      SizedBox(
-                        height: 88,
-                        child: Row(children: [
-                          for (int k = 0; k < columnas; k++)
-                            Expanded(
-                              child: k < fila.length
-                                  ? Center(child: icono(fila[k]))
-                                  : const SizedBox.shrink(),
+                const double alto = 88;
+                final int filasPorPagina = (area.maxHeight / alto).floor().clamp(1, 99);
+                final int porPagina = filasPorPagina * columnas;
+                estado._porPagina = porPagina;
+                final paginas = <List<PhoneApp>>[
+                  for (int i = 0; i < rejilla.length; i += porPagina)
+                    rejilla.sublist(i, (i + porPagina).clamp(0, rejilla.length)),
+                ];
+                if (paginas.isEmpty) paginas.add(const []);
+                return Column(children: [
+                  Expanded(
+                    child: TutorialAncla(AnclaTutorial.movilApps, child: PageView.builder(
+                      key: const Key('paginasApps'),
+                      controller: estado._paginas,
+                      itemCount: paginas.length,
+                      onPageChanged: (i) {
+                        Haptics.seleccion();
+                        // ignore: invalid_use_of_protected_member
+                        estado.setState(() => estado._pagina = i);
+                      },
+                      itemBuilder: (context, n) {
+                        final pagina = paginas[n];
+                        return Column(children: [
+                          for (int i = 0; i < pagina.length; i += columnas)
+                            SizedBox(
+                              height: alto,
+                              child: Row(children: [
+                                for (int k = 0; k < columnas; k++)
+                                  Expanded(
+                                    child: i + k < pagina.length
+                                        ? Center(child: icono(pagina[i + k]))
+                                        : const SizedBox.shrink(),
+                                  ),
+                              ]),
                             ),
-                        ]),
-                      ),
-                  ]),
-                );
+                        ]);
+                      },
+                    )),
+                  ),
+                  if (paginas.length > 1) _Puntos(total: paginas.length, actual: estado._pagina),
+                ]);
               }),
             ),
             // Dock: lo importante, siempre abajo.
@@ -684,6 +804,9 @@ class PhoneWidgetTile extends StatelessWidget {
   final String valor;
   final String sub;
 
+  /// Líneas del valor: una para una cifra, dos para un titular.
+  final int lineas;
+
   const PhoneWidgetTile({
     super.key,
     required this.icono,
@@ -691,6 +814,7 @@ class PhoneWidgetTile extends StatelessWidget {
     required this.titulo,
     required this.valor,
     required this.sub,
+    this.lineas = 1,
   });
 
   @override
@@ -707,15 +831,20 @@ class PhoneWidgetTile extends StatelessWidget {
           Icon(icono, size: 12, color: color),
           const SizedBox(width: 5),
           Flexible(
-            child: Text(titulo,
+            child: Tx(titulo,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.body(size: 9.5, color: Colors.white54, weight: FontWeight.w500)),
           ),
         ]),
         const SizedBox(height: 3),
-        Text(valor, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.stat(size: 18, color: color)),
-        Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 9.5, color: Colors.white54)),
+        lineas > 1
+            ? Tx(valor,
+                maxLines: lineas,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.body(size: 13, color: Colors.white, weight: FontWeight.w700, height: 1.25))
+            : Tx(valor, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.stat(size: 18, color: color)),
+        Tx(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 9.5, color: Colors.white54)),
       ]),
     );
   }

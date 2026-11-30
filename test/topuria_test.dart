@@ -82,8 +82,15 @@ void main() {
     final String antes = derrotado.name;
     final String campeon = m.getChampion('UFA', _peso)!.fighterName;
 
-    await NameOverrides.poner(antes, 'Rival Renombrado');
-    await NameOverrides.poner(campeon, 'Campeón Renombrado');
+    // El editor guarda por el nombre del juego: con el paquete de los reales
+    // puesto, el que se ve es otro.
+    String original(String visible) {
+      final f = m.mundo.firstWhere((f) => f.name == visible);
+      return f.nombreOriginal ?? f.name;
+    }
+
+    await NameOverrides.poner(original(antes), 'Rival Renombrado');
+    await NameOverrides.poner(original(campeon), 'Campeón Renombrado');
     m.renombrarPeleadores(NameOverrides.aplicarAPeleadores(m.mundo));
 
     expect(m.currentFighter.history.first.opponentName, 'Rival Renombrado');

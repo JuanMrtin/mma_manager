@@ -1,0 +1,76 @@
+
+ES: Noche normal
+EN: Normal night
+PT: Noite normal
+
+ES: Noche grande
+EN: Big night
+PT: Noite grande
+
+ES: Noche enorme
+EN: Huge night
+PT: Noite enorme
+
+ES: {0} sale tenso: se le nota que es su primera gran noche.
+EN: {0} comes out tense: you can tell it's his first big night.
+PT: {0} sai tenso: dá para ver que é sua primeira grande noite.
+
+ES: Su primera noche enorme, y la gana
+EN: His first huge night, and he wins it
+PT: Sua primeira noite enorme, e ele vence
+
+ES: Con los nervios encima.
+EN: With the nerves on him.
+PT: Com o nervosismo em cima.
+
+ES: {0} ha superado los nervios de su primera gran noche. La siguiente le pesará menos.
+EN: {0} has got past the nerves of his first big night. The next one will weigh on him less.
+PT: {0} superou o nervosismo da primeira grande noite. A próxima vai pesar menos.
+
+ES: Has superado los nervios de tu primera gran noche. La siguiente pesará menos.
+EN: You've got past the nerves of your first big night. The next one will weigh less.
+PT: Você superou o nervosismo da sua primeira grande noite. A próxima vai pesar menos.
+
+ES: Coach, me quedé bloqueado. Las luces, la gente... no era yo.
+EN: Coach, I froze. The lights, the crowd... that wasn't me.
+PT: Coach, eu travei. As luzes, o público... não era eu.
+
+ES: {0} se ha bloqueado en su primera gran noche. Más dudas y algo menos de confianza en ti: quizá era pronto para tanto escenario.
+EN: {0} froze on his first big night. More doubts and a bit less trust in you: maybe it was too soon for such a big stage.
+PT: {0} travou na primeira grande noite. Mais dúvidas e um pouco menos de confiança em você: talvez fosse cedo para tanto palco.
+
+ES: Los nervios de la gran noche te pudieron. Te deja dudas; la próxima vez pesarán menos.
+EN: The big-night nerves got the better of you. It leaves you with doubts; next time they'll weigh less.
+PT: O nervosismo da grande noite te venceu. Deixa dúvidas; na próxima vez vai pesar menos.
+
+ES: nervios altos en el primer asalto
+EN: high nerves in the first round
+PT: muito nervosismo no primeiro round
+
+ES: algo de nervios al empezar
+EN: some nerves at the start
+PT: um pouco de nervosismo no começo
+
+ES: sin nervios: ya sabe lo que es
+EN: no nerves: been here before
+PT: sem nervosismo: já sabe como é
+
+ES: Tú
+EN: You
+PT: Você
+
+ES: Rodaje: {0} {1}{2}.
+EN: Experience: {0} {1}{2}.
+PT: Rodagem: {0} {1}{2}.
+
+ES: noche grande
+EN: big night
+PT: noite grande
+
+ES: noches grandes
+EN: big nights
+PT: noites grandes
+
+ES: , {0} de ellas enormes
+EN: , {0} of them huge
+PT: , {0} delas enormes

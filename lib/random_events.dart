@@ -30,6 +30,8 @@ import 'dart:math';
 import 'fighter.dart';
 import 'manager.dart';
 import 'eventos_texto.dart';
+import 'grappling.dart';
+import 'huevos.dart' show Apodo;
 import 'peso.dart' show esPesoPesado, kg, pct1;
 
 /// Devuelve null si el evento no encaja con la situación actual.
@@ -144,13 +146,12 @@ class _Efecto {
     return _apunta(a, m.promoterSatisfaction, 'satisfacción de la promotora');
   }
 
+  /// [n] es lo que notaría un peleador de la UFA de media tabla; cada uno lo
+  /// nota en proporción a su tamaño (`Fighter.gainFollowers`).
   _Efecto seguidores(int n) {
-    final int a = _f.socialMediaFollowers;
-    _f.socialMediaFollowers = (a + n).clamp(0, 1 << 30);
-    final int d = _f.socialMediaFollowers - a;
+    final int d = _f.gainFollowers(n);
     if (d != 0) {
-      final String k = d.abs() >= 1000 ? '${(d.abs() / 1000).round()}K' : '${d.abs()}';
-      _partes.add(d > 0 ? '+$k seguidores' : '-$k seguidores');
+      _partes.add(d > 0 ? '+${cifraCorta(d)} seguidores' : '-${cifraCorta(-d)} seguidores');
     }
     return this;
   }
@@ -374,6 +375,29 @@ final List<_Plantilla> _kCatalogo = [
         (m) => _e(m).nota(notaEv('peleaUltimaHora.b')).texto);
   }),
 
+  // Alguien del gimnasio te ofrece "algo para recuperar". Sale más cuando las
+  // cosas van mal: con años, tras dos derrotas o con la moral por los suelos.
+  // Aceptar empieza un ciclo de verdad (lib/comision.dart): se entrena mejor y
+  // cualquier control de los próximos meses puede acabar en sanción.
+  _Plantilla('tentacionDopaje', (m, rng) {
+    if (!m.opciones.tentaciones) return null;
+    if (!m.isProfessional || m.currentLeague == null || m.suspendido) return null;
+    if (m.cicloDopaje > 0 || m.rastroDopaje > 0 || m.controlPendiente != null) return null;
+    final h = m.currentFighter.history;
+    final bool malaRacha = h.length >= 2 && h[0].result == 'L' && h[1].result == 'L';
+    final bool apurado = m.currentFighter.age >= 31 || malaRacha || m.currentFighter.morale < 45;
+    if (!apurado && rng.nextInt(100) < 70) return null;
+    final int coste = _importe(m, 0.35, 400, 8000);
+    if (m.money < coste * 2) return null;
+    final String dias = '${(m.rastroTrasCiclo) * 2}';
+    return _tarjeta('tentacionDopaje', {'coste': _usd(coste), 'dias': dias},
+        (m) => _pagar(m, coste, (e) {
+              m.empezarCicloDeDopaje();
+              return e.nota(notaEv('tentacionDopaje.a', {'dias': dias}));
+            }),
+        (m) => _e(m).disciplina(1).moral(2).nota(notaEv('tentacionDopaje.b')).texto);
+  }),
+
   _Plantilla('vacaciones', (m, rng) {
     if (m.scheduledFight != null || m.weeksSinceLastFight > 12) return null;
     if (m.currentFighter.history.isEmpty && m.amateurHistory.isEmpty) return null;
@@ -567,6 +591,108 @@ final List<_Plantilla> _kCatalogo = [
         (m) => _e(m).moral(6).seguidores(fans).fatiga(2).texto,
         (m) => _e(m).moral(2).nota(notaEv('ninoHospital.b')).texto);
   }),
+
+  // ── Torneo de grappling (lib/grappling.dart) ───────────────────────────
+  // Sin golpes y sin récord: medallas, algo de dinero y horas de tapiz.
+  _Plantilla('torneoGrappling', riesgo: true, (m, rng) {
+    if (!m.cabeUnTorneoDeGrappling) return null;
+    final TorneoDeGrappling t = m.torneoDeGrappling;
+    if (m.money < t.inscripcion * 2) return null;
+    return _tarjeta('torneoGrappling', {
+          'torneo': t.nombre,
+          'como': t.porInvitacion
+              ? notaEv('torneoGrappling.invitado')
+              : notaEv('torneoGrappling.inscripcion', {'coste': _usd(t.inscripcion)}),
+          'premio': _usd(t.premioOro),
+        },
+        (m) => m.money < t.inscripcion
+            ? _e(m).nota(notaEv('sinDinero', {'coste': _usd(t.inscripcion)})).texto
+            : m.competirEnGrappling(rng: rng),
+        (m) => _e(m).fatiga(-4).nota(notaEv('torneoGrappling.b')).texto);
+  }),
+
+  // ── Más eventos (22 de noviembre de 2026) ──────────────────────────────
+  _Plantilla('sparringVisitante', riesgo: true, (m, rng) {
+    if (!m.isProfessional) return null;
+    final bool teHiere = rng.nextInt(100) < 12;
+    final int baja = 2 + rng.nextInt(2);
+    return _tarjeta('sparringVisitante', null,
+        (m) => teHiere
+            ? _e(m).iq(1).lesion(baja).texto
+            : _e(m).iq(1).pegada(1).fatiga(9).nota(notaEv('sparringVisitante.a')).texto,
+        (m) => _e(m).fatiga(-4).nota(notaEv('sparringVisitante.b')).texto);
+  }),
+
+  _Plantilla('documentalLocal', (m, rng) {
+    if (m.scheduledFight != null && m.weeksUntilFight() < 6) return null;
+    final int fans = _fans(m, 6000);
+    return _tarjeta('documentalLocal', null,
+        (m) => _e(m).seguidores(fans).carisma(1).fatiga(3).texto,
+        (m) => _e(m).disciplina(1).nota(notaEv('documentalLocal.b')).texto);
+  }),
+
+  _Plantilla('firmasTienda', (m, rng) {
+    if (_sinNombre(m, 20)) return null;
+    final int pago = _importe(m, 0.08, 200, 4000);
+    final int fans = _fans(m, 2500);
+    return _tarjeta('firmasTienda', {'pago': _usd(pago)},
+        (m) => _e(m).dinero(pago).seguidores(fans).fatiga(3).texto,
+        (m) => _e(m).nota(notaEv('firmasTienda.b')).moral(1).texto);
+  }),
+
+  _Plantilla('retoViral', (m, rng) {
+    final int fans = _fans(m, 9000);
+    return _tarjeta('retoViral', null,
+        (m) => _e(m).seguidores(fans).carisma(1).fatiga(5).nota(notaEv('retoViral.a')).texto,
+        (m) => _e(m).moral(-1).nota(notaEv('retoViral.b')).texto);
+  }),
+
+  _Plantilla('mudanzaGimnasio', (m, rng) {
+    if (m.scheduledFight != null && m.weeksUntilFight() < 8) return null;
+    final int coste = _importe(m, 0.25, 600, 4000);
+    if (m.money < coste * 2) return null;
+    return _tarjeta('mudanzaGimnasio', {'coste': _usd(coste)},
+        (m) => _pagar(m, coste, (e) => e.fatiga(-10).moral(4).disciplina(1).nota(notaEv('mudanzaGimnasio.a'))),
+        _ahorras);
+  }),
+
+  _Plantilla('nuevaNutricionista', (m, rng) {
+    final int coste = _importe(m, 0.12, 150, 2000);
+    if (m.money < coste * 2) return null;
+    return _tarjeta('nuevaNutricionista', {'coste': _usd(coste)},
+        (m) => _pagar(m, coste, (e) => e.kilos(-0.8).disciplina(1).nota(notaEv('nuevaNutricionista.a'))),
+        _ahorras);
+  }),
+
+  _Plantilla('clinicaInfantil', (m, rng) => _tarjeta('clinicaInfantil', null,
+      (m) => _e(m).moral(6).reputacion(1).fatiga(3).nota(notaEv('clinicaInfantil.a')).texto,
+      (m) => _e(m).fatiga(-5).nota(notaEv('clinicaInfantil.b')).texto)),
+
+  _Plantilla('pullaEnRedes', (m, rng) {
+    if (!m.isProfessional || m.currentLeague == null) return null;
+    final int fans = _fans(m, 7000);
+    return _tarjeta('pullaEnRedes', null,
+        (m) => _e(m).seguidores(fans).carisma(1).promotora(2).nota(notaEv('pullaEnRedes.a')).texto,
+        (m) => _e(m).disciplina(1).nota(notaEv('pullaEnRedes.b')).texto);
+  }),
+
+  _Plantilla('comentaristaTele', (m, rng) {
+    final liga = m.currentLeague;
+    if (liga == null || _sinNombre(m, 30)) return null;
+    final int pago = _importe(m, 0.1, 400, 6000);
+    return _tarjeta('comentaristaTele', {'liga': liga.name, 'pago': _usd(pago)},
+        (m) => _e(m).dinero(pago).iq(1).carisma(1).fatiga(2).nota(notaEv('comentaristaTele.a')).texto,
+        (m) => _e(m).fatiga(-3).nota(notaEv('comentaristaTele.b')).texto);
+  }),
+
+  _Plantilla('excompaneroRival', (m, rng) {
+    if (!_conPelea(m, 4)) return null;
+    final int coste = _importe(m, 0.15, 200, 3000);
+    if (m.money < coste * 2) return null;
+    return _tarjeta('excompaneroRival', {'rival': m.scheduledFight!.opponent.name, 'coste': _usd(coste)},
+        (m) => _pagar(m, coste, (e) => e.iq(2).nota(notaEv('excompaneroRival.a'))),
+        (m) => _e(m).disciplina(1).moral(2).nota(notaEv('excompaneroRival.b')).texto);
+  }),
 ];
 
 /// Los constructores del catálogo, en orden. Los tests los recorren.
@@ -594,6 +720,14 @@ String _familia(String id) {
 /// elegido descansar, no se le puede lesionar.
 RandomEvent buildRandomEvent(Manager m, Random rng) {
   final orden = List<_Plantilla>.from(_kCatalogo)..shuffle(rng);
+  // Huevo de Pascua: con el apodo "The Notorious" la polémica te busca a ti.
+  if (m.apodo == Apodo.notorious && rng.nextInt(100) < 60) {
+    const polemica = {'rivalProvoca', 'criticaEntrevista', 'podcast', 'diaDePrensa'};
+    final primero = orden.where((p) => polemica.contains(p.id)).toList();
+    orden
+      ..removeWhere((p) => polemica.contains(p.id))
+      ..insertAll(0, primero);
+  }
   final recientes = {for (final id in m.eventosRecientes) _familia(id)};
   for (final repetir in [false, true]) {
     for (final p in orden) {
@@ -697,6 +831,35 @@ final List<MomentBuilder> kMomentBuilders = <MomentBuilder>[
       : null,
   (m, r) => m.currentFighter.age >= 34
       ? _e(m).fatiga(4).nota('Recuperarse a tu edad lleva un día más de lo que llevaba.').texto
+      : null,
+  // ── Más momentos (22 de noviembre de 2026) ─────────────────────────────
+  (m, r) => _e(m).fatiga(5).defensaDerribo(1).nota('Mañana de wrestling contra la reja. Te duelen hasta las orejas.').texto,
+  (m, r) => _e(m).iq(1).fatiga(2).nota('El coach te para el sparring para corregirte la guardia. Diez veces.').texto,
+  (m, r) => _e(m).cardio(1).fatiga(7).nota('Cuestas a primera hora con el equipo. Alguien vomita; no eres tú.').texto,
+  (m, r) => _e(m).fatiga(-7).moral(2).nota('Sauna y baño de hielo después del entreno. Sales nuevo.').texto,
+  (m, r) => _e(m).sumisiones(1).fatiga(3).nota('Un cinturón negro de paso te enseña un detalle del triángulo que no conocías.').texto,
+  (m, r) => _e(m).moral(-3).fatiga(3).nota('Te cazan con una patada en el sparring y todo el gimnasio lo ha visto.').texto,
+  (m, r) => _e(m).dinero(-80).nota('Vendas, cinta y protector nuevo. El material no se paga solo.').texto,
+  (m, r) => _e(m).dinero(100).nota('Un compañero te paga por llevarle la esquina en un amateur.').texto,
+  (m, r) => _e(m).seguidores(1800).nota('Una foto tuya entrenando de madrugada se comparte más de lo esperado.').texto,
+  (m, r) => _e(m).seguidores(-800).moral(-2).nota('Un comentario tuyo se malinterpreta. Te toca aguantar el chaparrón.').texto,
+  (m, r) => _e(m).moral(4).nota('Un aficionado te para por la calle para decirte que le inspiras. No lo olvidas.').texto,
+  (m, r) => _e(m).moral(3).fatiga(-3).nota('Tarde de cine con los tuyos. Dos horas sin pensar en el peso.').texto,
+  (m, r) => _e(m).disciplina(1).nota('Rechazas la pizza del cumpleaños de tu sobrino. Te miran como a un extraterrestre.').texto,
+  (m, r) => m.scheduledFight != null
+      ? _e(m).moral(3).iq(1).nota('Ves la pelea de tu próximo rival en bucle. Ya le conoces los andares.').texto
+      : null,
+  (m, r) => m.scheduledFight != null && m.weeksUntilFight() <= 4
+      ? _e(m).moral(-2).fatiga(2).nota('Los nervios de la semana de pelea no te dejan dormir bien.').texto
+      : null,
+  (m, r) => m.currentFighter.history.isNotEmpty && m.currentFighter.history.first.result == 'W'
+      ? _e(m).moral(5).nota('Repasas tu última victoria en el móvil. Todavía se te pone la piel de gallina.').texto
+      : null,
+  (m, r) => m.currentFighter.history.isNotEmpty && m.currentFighter.history.first.result == 'L'
+      ? _e(m).moral(-3).disciplina(1).nota('Ves otra vez tu última derrota. Duele, pero tomas nota.').texto
+      : null,
+  (m, r) => m.currentFighter.socialMediaFollowers > 100000
+      ? _e(m).seguidores(3500).carisma(1).nota('Te paran tres veces en el aeropuerto para pedirte una foto.').texto
       : null,
 ];
 

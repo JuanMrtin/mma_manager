@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
+import 'tx.dart';
 
 OverlayEntry? _activo;
 
@@ -123,9 +124,9 @@ class _AvisoState extends State<_Aviso> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                        Text(widget.app.toUpperCase(), style: AppTheme.label(size: 9.5, color: widget.color)),
+                        Tx(widget.app.toUpperCase(), style: AppTheme.label(size: 9.5, color: widget.color)),
                         const SizedBox(height: 2),
-                        Text(widget.texto,
+                        Tx(widget.texto,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: AppTheme.body(size: 13, color: AppColors.text)),

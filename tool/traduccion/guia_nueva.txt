@@ -1,0 +1,136 @@
+
+ES: TU CARRERA, A FONDO
+EN: YOUR CAREER, IN DEPTH
+PT: SUA CARREIRA, A FUNDO
+
+ES: Tu golpe de firma
+EN: Your signature move
+PT: Seu golpe de assinatura
+
+ES: Acaba tres peleas con la misma arma (un cruzado, una patada alta, un mataleón) y será tu firma: la buscas más y hace más daño. Los rivales la conocen: sale en su informe.
+EN: Finish three fights with the same weapon (a cross, a head kick, a rear-naked choke) and it becomes your signature: you look for it more and it does more damage. Rivals know it: it shows up in their report.
+PT: Termine três lutas com a mesma arma (um cruzado, um chute alto, um mata-leão) e ela vira sua assinatura: você a procura mais e ela causa mais dano. Os rivais a conhecem: aparece no relatório deles.
+
+ES: Te estudian
+EN: They study you
+PT: Eles te estudam
+
+ES: Si siempre ganas igual, los rivales lo preparan y llegas algo peor. Un plan de pelea que no esperan te da ventaja. Lo ves en la ficha y al elegir el plan.
+EN: If you always win the same way, rivals prepare for it and you arrive a little worse off. A game plan they don't expect gives you the edge. You can see it on your profile and when you pick the plan.
+PT: Se você sempre vence do mesmo jeito, os rivais se preparam e você chega um pouco pior. Um plano de luta que não esperam te dá vantagem. Você vê isso na ficha e ao escolher o plano.
+
+ES: Las grandes noches
+EN: The big nights
+PT: As grandes noites
+
+ES: Estelares, títulos y estadios llenos pesan: sin rodaje, los nervios gastan aire y precisión en los primeros asaltos. Cada noche grande que pasas te curte; un psicólogo ayuda.
+EN: Main events, title fights and packed arenas weigh on you: without experience, nerves cost you air and accuracy in the early rounds. Every big night you get through toughens you up; a psychologist helps.
+PT: Lutas principais, títulos e arenas lotadas pesam: sem rodagem, o nervosismo gasta fôlego e precisão nos primeiros rounds. Cada noite grande que você passa te calejava; um psicólogo ajuda.
+
+ES: La letra pequeña
+EN: The fine print
+PT: As letras miúdas
+
+ES: Los patrocinios traen cláusulas: primas por ganar o acabar la pelea, rebajas si pierdes, exclusividad, publicaciones, actos y una cláusula moral. Léelas antes de firmar.
+EN: Sponsorships come with clauses: bonuses for winning or finishing, pay cuts if you lose, exclusivity, posts, appearances and a morality clause. Read them before you sign.
+PT: Os patrocínios trazem cláusulas: bônus por vencer ou finalizar, cortes se você perder, exclusividade, publicações, eventos e uma cláusula moral. Leia antes de assinar.
+
+ES: Torneos de grappling
+EN: Grappling tournaments
+PT: Torneios de grappling
+
+ES: Si tu suelo lo vale, te invitarán (o podrás apuntarte) a torneos de jiu-jitsu y grappling: medallas, nombre y algo de cansancio.
+EN: If your ground game is good enough, you'll be invited to (or can enter) jiu-jitsu and grappling tournaments: medals, a name for yourself and some fatigue.
+PT: Se o seu chão for bom, você será convidado (ou poderá se inscrever) em torneios de jiu-jitsu e grappling: medalhas, nome e um pouco de cansaço.
+
+ES: Tu base
+EN: Your base
+PT: Sua base
+
+ES: Desde Gimnasio puedes mudarte a Las Vegas, Phuket, Majachkala, Río, Dubái, Madrid o Londres: cambian los impuestos, el coste de vida y lo que mejor se entrena allí. Tras un año, aquel público te siente suyo.
+EN: From Gym you can move to Las Vegas, Phuket, Makhachkala, Rio, Dubai, Madrid or London: taxes, cost of living and what trains best there all change. After a year, the local crowd treats you as one of their own.
+PT: Pela Academia você pode se mudar para Las Vegas, Phuket, Makhachkala, Rio, Dubai, Madri ou Londres: mudam os impostos, o custo de vida e o que melhor se treina lá. Depois de um ano, aquele público te sente como seu.
+
+ES: Tu equipo técnico
+EN: Your coaching staff
+PT: Sua equipe técnica
+
+ES: Tu entrenador y tu esquina tienen carácter y lealtad: piden subidas, chocan entre ellos y otros gimnasios intentan llevárselos. Unidos entrenan mejor. Lo ves en la app Esquina.
+EN: Your coach and your corner have personalities and loyalty: they ask for raises, clash with each other and other gyms try to poach them. Together they train you better. You can see it in the Corner app.
+PT: Seu treinador e seu córner têm personalidade e lealdade: pedem aumento, brigam entre si e outras academias tentam levá-los. Unidos, treinam melhor. Você vê isso no app Córner.
+
+ES: Rivalidades
+EN: Rivalries
+PT: Rivalidades
+
+ES: Las peleas duras, las ruedas de prensa y los encontronazos calientan una rivalidad. Con calor la pelea vende más y es una guerra; el de más calor es tu némesis. Si no pasa nada, se enfría.
+EN: Hard fights, press conferences and run-ins heat up a rivalry. With heat the fight sells more and turns into a war; the hottest one is your nemesis. If nothing happens, it cools down.
+PT: Lutas duras, coletivas de imprensa e encontrões esquentam uma rivalidade. Com calor a luta vende mais e vira uma guerra; a mais quente é o seu nêmesis. Se nada acontece, esfria.
+
+ES: Un mundo que se mueve
+EN: A world on the move
+PT: Um mundo que se mexe
+
+ES: Con el mercado vivo (opciones avanzadas al crear la partida), las promotoras quiebran, se compran, se fusionan y se roban peleadores. Lo ves en Ranking.
+EN: With the live market (advanced options when you create the game), promotions go bankrupt, get bought, merge and poach fighters. You can see it in Ranking.
+PT: Com o mercado vivo (opções avançadas ao criar o jogo), as promotoras quebram, são compradas, se fundem e roubam lutadores. Você vê isso no Ranking.
+
+ES: Tu partida, a tu manera
+EN: Your game, your way
+PT: Seu jogo, do seu jeito
+
+ES: En las opciones avanzadas eliges también cuántas lesiones y eventos hay, si la economía es generosa, si hay tentaciones y si la carrera dura unos años más.
+EN: In the advanced options you also choose how many injuries and events there are, how generous the economy is, whether there are temptations and whether careers last a few more years.
+PT: Nas opções avançadas você também escolhe quantas lesões e eventos há, se a economia é generosa, se há tentações e se a carreira dura alguns anos a mais.
+
+ES: Después de la jaula
+EN: After the cage
+PT: Depois da jaula
+
+ES: Al retirarte puedes hacerte entrenador, sentarte en la mesa de comentaristas (narras la estelar y te mojas con un pronóstico) o montar tu propia promotora con tus ahorros. También puedes esperar a que alguien te llame para volver.
+EN: When you retire you can become a coach, take a seat at the commentary desk (you call the main event and go on record with a prediction) or start your own promotion with your savings. You can also wait for someone to call you back.
+PT: Ao se aposentar você pode virar treinador, sentar na mesa de comentaristas (narra a luta principal e se arrisca com um palpite) ou montar sua própria promotora com suas economias. Também pode esperar que alguém te chame para voltar.
+
+ES: Rivalidad entre gimnasios
+EN: Gym rivalries
+PT: Rivalidade entre academias
+
+ES: Cruzarte una y otra vez con el mismo entrenador calienta la rivalidad entre las dos escuelas: esas peleas venden más y son más duras.
+EN: Running into the same coach again and again heats up the rivalry between the two schools: those fights sell more and are tougher.
+PT: Cruzar várias vezes com o mesmo treinador esquenta a rivalidade entre as duas escolas: essas lutas vendem mais e são mais duras.
+
+ES: Y después
+EN: And afterwards
+PT: E depois
+
+ES: Al colgar la pizarra también puedes pasar a la mesa de comentaristas o montar tu propia promotora.
+EN: When you hang up the whiteboard you can also move to the commentary desk or start your own promotion.
+PT: Ao pendurar a prancheta você também pode ir para a mesa de comentaristas ou montar sua própria promotora.
+
+ES: Al retirarte puedes entrenar, sentarte en la mesa de comentaristas, montar tu propia promotora y ser mánager de otros, todo a la vez. O esperar a que alguien te llame para volver.
+EN: When you retire you can coach, take a seat at the commentary desk, start your own promotion and manage other fighters, all at once. Or wait for someone to call you back.
+PT: Ao se aposentar você pode treinar, sentar na mesa de comentaristas, montar sua própria promotora e ser empresário de outros, tudo ao mesmo tempo. Ou esperar que alguém te chame para voltar.
+
+ES: Tu promotora
+EN: Your promotion
+PT: Sua promotora
+
+ES: Es una empresa con su caja: de ella salen bolsas, recinto, producción, oficina, tu equipo y tu sueldo. Montas tú los carteles o contratas a un matchmaker que los propone u organiza solo. Tu establo y tus representados pueden pelear en ella.
+EN: It's a company with its own cash: purses, venue, production, office, your team and your salary all come out of it. You build the cards yourself or hire a matchmaker who proposes or runs them. Your stable and your clients can fight in it.
+PT: É uma empresa com seu caixa: dele saem bolsas, local, produção, escritório, sua equipe e seu salário. Você monta os cards ou contrata um matchmaker que propõe ou organiza sozinho. Seu time e seus agenciados podem lutar nela.
+
+ES: Mánager y ojeador
+EN: Manager and scout
+PT: Empresário e olheiro
+
+ES: Representas a peleadores y te llevas una comisión de cada bolsa. Viajas a ojear promesas y les buscas promotoras mejores; si no pelean en ocho meses, se van.
+EN: You represent fighters and take a commission from every purse. You travel to scout prospects and find them better promotions; if they don't fight in eight months, they leave.
+PT: Você representa lutadores e fica com uma comissão de cada bolsa. Viaja para observar promessas e busca promotoras melhores para eles; se não lutarem em oito meses, vão embora.
+
+ES: Fuera del gimnasio
+EN: Outside the gym
+PT: Fora da academia
+
+ES: Mientras entrenas también puedes comentar, tener tu promotora y ser mánager: se llega desde Inicio y cada oficio sigue su curso con los meses. Al colgar la pizarra, la partida sigue con ellos.
+EN: While you coach you can also commentate, run your promotion and manage fighters: you get there from Home and each job keeps going month by month. When you hang up the whiteboard, the game carries on with them.
+PT: Enquanto treina você também pode comentar, ter sua promotora e ser empresário: chega-se pelo Início e cada ofício segue seu curso com os meses. Ao pendurar a prancheta, o jogo continua com eles.

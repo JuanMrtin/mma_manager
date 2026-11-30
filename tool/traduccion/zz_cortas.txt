@@ -1,0 +1,82 @@
+# Rótulos cortos en mayúsculas ("RONDA", "PESO"): el extractor los toma por
+# siglas (UFA, KO) y no los saca, así que van aquí a mano.
+
+ES: TÚ
+EN: YOU
+PT: VOCÊ
+
+ES: SÍ
+EN: YES
+PT: SIM
+
+ES: SALDO
+EN: BALANCE
+PT: SALDO
+
+ES: ELLOS
+EN: THEM
+PT: ELES
+
+ES: CORTE
+EN: CUT
+PT: CORTE
+
+ES: VER
+EN: SEE
+PT: VER
+
+ES: SUYAS
+EN: THEIRS
+PT: DELES
+
+ES: SIN
+EN: NO
+PT: SEM
+
+ES: RONDA
+EN: ROUND
+PT: RODADA
+
+ES: PRIMA
+EN: FEE
+PT: LUVAS
+
+ES: PESO
+EN: WEIGHT
+PT: PESO
+
+ES: MEDIA
+EN: OVR
+PT: MÉDIA
+
+ES: LUCHA
+EN: WRESTLING
+PT: LUTA
+
+ES: LIGAS
+EN: LEAGUES
+PT: LIGAS
+
+ES: LIBRE
+EN: FREE
+PT: LIVRE
+
+ES: GRASA
+EN: FAT
+PT: GORDURA
+
+ES: FICHA
+EN: PROFILE
+PT: FICHA
+
+ES: FALTA
+EN: FOUL
+PT: FALTA
+
+ES: BOLSA
+EN: PURSE
+PT: BOLSA
+
+ES: APODO
+EN: NICKNAME
+PT: APELIDO

@@ -8,35 +8,67 @@ extension _TabRanking on _HomeScreenState {
     final m = widget.manager;
     final f = m.currentFighter;
     _selectedRankLeague ??= m.ligaDelJugador ?? availableLeagues.last;
+    // Una liga que ha cerrado (lib/mercado.dart) ya no tiene ranking.
+    if (!m.ligaActiva(_selectedRankLeague!)) _selectedRankLeague = m.ligaDelJugador ?? availableLeagues.last;
     final liga = _selectedRankLeague!;
     final campeon = m.getChampion(liga.acronym, f.weightClass);
     final ranking = m.getLeagueRanking(liga);
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      SizedBox(
-        height: 46,
-        child: ListView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-          children: [
-            for (final l in availableLeagues.reversed) _chipLiga(l, liga),
-          ],
+      TutorialAncla(
+        AnclaTutorial.ligas,
+        child: SizedBox(
+          height: 46,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+            children: [
+              for (final l in availableLeagues.reversed)
+                if (m.ligaActiva(l)) _chipLiga(l, liga),
+            ],
+          ),
         ),
       ),
       Expanded(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 20),
           children: [
-            Text(liga.name.toUpperCase(),
+            if (m.mercadoVivo && m.movimientosDelMercado.isNotEmpty) _tarjetaMercado(),
+            Tx(liga.name.toUpperCase(),
                 maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 22)),
             const SizedBox(height: 2),
-            Text('${nombrePeso(f.weightClass)}  ·  ${liga.region}',
+            Tx('${nombrePeso(f.weightClass)}  ·  ${liga.region}',
                 maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: AppTheme.body(size: 12, color: AppColors.muted)),
+            // También clasificado en otra categoría de esta liga.
+            if (m.otrosRankings().isNotEmpty && m.currentLeague?.acronym == liga.acronym)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Tx('También: ${m.otrosRankings().join('  ·  ')}',
+                    style: AppTheme.body(size: 12, color: AppColors.gold)),
+              ),
             const SizedBox(height: AppSpace.md),
+            FilaLinea(
+              titulo: 'Libra por libra',
+              icono: Icons.public,
+              color: AppTheme.skin.ink,
+              margin: const EdgeInsets.only(bottom: AppSpace.sm),
+              onTap: _abrirLibraPorLibra,
+            ),
+            FilaLinea(
+              titulo: 'Récords de ${liga.siglas}',
+              icono: Icons.menu_book,
+              color: AppColors.gold,
+              margin: const EdgeInsets.only(bottom: AppSpace.md),
+              onTap: () => _abrirRecords(liga),
+            ),
             if (campeon != null)
-              _tarjetaCampeon(campeon, liga, f,
-                  ficha: ranking.where((x) => x.name == campeon.fighterName).firstOrNull),
+              TutorialAncla(
+                AnclaTutorial.ranking,
+                margen: kMargenDeTarjeta,
+                child: _tarjetaCampeon(campeon, liga, f,
+                    ficha: ranking.where((x) => x.name == campeon.fighterName).firstOrNull),
+              ),
             if (campeon != null)
               FilaLinea(
                 titulo: 'Historia del cinturón',
@@ -68,11 +100,137 @@ extension _TabRanking on _HomeScreenState {
     ]);
   }
 
+  /// Lo último del mercado de promotoras (lib/mercado.dart).
+  Widget _tarjetaMercado() {
+    final m = widget.manager;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: OctaCard(
+        key: const Key('tarjetaMercado'),
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            Icon(Icons.swap_horiz, size: 18, color: AppTheme.skin.ink),
+            const SizedBox(width: 8),
+            Tx('El mercado de promotoras', style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+          ]),
+          const SizedBox(height: 6),
+          for (final x in m.movimientosDelMercado.take(3))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Tx('${x.mes}/${x.ano}', style: AppTheme.label(size: 10, color: AppColors.muted)),
+                Tx(x.texto, style: AppTheme.body(size: 12, color: AppColors.chalk)),
+              ]),
+            ),
+        ]),
+      ),
+    );
+  }
+
+  /// El libro de récords de una promotora (lib/records.dart).
+  void _abrirRecords(League liga) {
+    final m = widget.manager;
+    final List<RecordDeLiga> records = m.recordsDeLiga(liga);
+    _abrirPagina('Récords', [
+      Tx(liga.name.toUpperCase(), style: AppTheme.display(size: 22)),
+      Tx('Entre los que pelean hoy en ${liga.siglas}, todos los pesos, con su carrera entera.',
+          style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+      const SizedBox(height: AppSpace.md),
+      OctaCard(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        child: Column(children: [
+          for (final r in records)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 9),
+              child: Row(children: [
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Tx(nombreDelRecord(r.tipo).toUpperCase(), style: AppTheme.label(size: 9.5)),
+                    const SizedBox(height: 2),
+                    Tx(
+                      r.quien?.name ?? 'Nadie todavía',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.body(
+                          size: 13.5,
+                          color: r.quien == null
+                              ? AppColors.muted
+                              : (identical(r.quien, m.currentFighter) ? AppTheme.skin.ink : AppColors.text),
+                          weight: FontWeight.w700),
+                    ),
+                    if (r.quien != null)
+                      Tx('${nombrePeso(r.quien!.weightClass)}  ·  ${r.quien!.wins}-${r.quien!.losses}-${r.quien!.draws}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTheme.body(size: 11, color: AppColors.muted)),
+                  ]),
+                ),
+                Tx(r.quien == null ? '—' : '${r.valor}',
+                    style: AppTheme.stat(size: 20, color: AppColors.gold)),
+              ]),
+            ),
+        ]),
+      ),
+      if (m.recordsBatidos > 0) ...[
+        const SizedBox(height: AppSpace.sm),
+        Tx('Has batido ${m.recordsBatidos} récord${m.recordsBatidos == 1 ? '' : 's'} en tu carrera.',
+            style: AppTheme.body(size: 12, color: AppColors.gold)),
+      ],
+    ]);
+  }
+
+  /// Los diez mejores del mundo, pese lo que pese cada uno.
+  void _abrirLibraPorLibra() {
+    final m = widget.manager;
+    final lista = m.rankingLibraPorLibra();
+    _abrirPagina('Libra por libra', [
+      Tx('Los diez mejores del mundo en las grandes, sin mirar el peso: nivel, cinturón, puesto y racha.'
+          '${m.mejorPuestoP4P < 99 ? ' Tu mejor puesto: ${m.mejorPuestoP4P}.' : ''}',
+          style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+      const SizedBox(height: AppSpace.md),
+      OctaCard(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        child: Column(children: [
+          for (int i = 0; i < lista.length; i++)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(children: [
+                SizedBox(
+                  width: 34,
+                  child: Tx('#${i + 1}',
+                      style: AppTheme.stat(size: 15,
+                          color: identical(lista[i].$1, m.currentFighter) ? AppTheme.skin.ink : AppColors.muted)),
+                ),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Tx(lista[i].$1.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.body(size: 13.5,
+                            color: identical(lista[i].$1, m.currentFighter) ? AppTheme.skin.ink : AppColors.text,
+                            weight: FontWeight.w700)),
+                    Tx('${codigoDePais(m.paisDe(lista[i].$1))}  ·  ${nombrePeso(lista[i].$1.weightClass)}'
+                        '${lista[i].$1.rank == 0 ? '  ·  campeón de ${m.siglasDe(lista[i].$1)}' : '  ·  ${m.siglasDe(lista[i].$1)}'}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.body(size: 11, color: lista[i].$1.rank == 0 ? AppColors.gold : AppColors.muted)),
+                  ]),
+                ),
+                Tx('${lista[i].$1.wins}-${lista[i].$1.losses}-${lista[i].$1.draws}',
+                    style: AppTheme.stat(size: 14, color: AppColors.silver)),
+              ]),
+            ),
+        ]),
+      ),
+    ]);
+  }
+
   void _abrirHistoriaCinturon(League liga, Fighter f) {
     final List<Reinado> reinados = widget.manager.historiaDelCinturon(liga.acronym, f.weightClass);
     _abrirPagina('Historia del cinturón', [
-      Text(liga.name.toUpperCase(), style: AppTheme.display(size: 22)),
-      Text(nombrePeso(f.weightClass), style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+      Tx(liga.name.toUpperCase(), style: AppTheme.display(size: 22)),
+      Tx(nombrePeso(f.weightClass), style: AppTheme.body(size: 12.5, color: AppColors.muted)),
       const SizedBox(height: AppSpace.md),
       for (int i = 0; i < reinados.length; i++) _filaReinado(reinados[i], f, reinados.length - i),
     ]);
@@ -88,21 +246,21 @@ extension _TabRanking on _HomeScreenState {
       cut: AppCut.small,
       border: r.vigente ? AppColors.gold.withValues(alpha: 0.55) : null,
       child: Row(children: [
-        SizedBox(width: 30, child: Text('$orden', style: AppTheme.stat(size: 16, color: AppColors.muted))),
+        SizedBox(width: 30, child: Tx('$orden', style: AppTheme.stat(size: 16, color: AppColors.muted))),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(r.nombre,
+            Tx(r.nombre,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.body(size: 14, color: c, weight: FontWeight.w700)),
-            Text('${r.desdeMes}/${r.desdeAno} a $hasta',
+            Tx('${r.desdeMes}/${r.desdeAno} a $hasta',
                 style: AppTheme.body(size: 11.5, color: AppColors.muted)),
           ]),
         ),
         const SizedBox(width: 8),
         Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          Text('${r.defensas}', style: AppTheme.stat(size: 18, color: c)),
-          Text(r.defensas == 1 ? 'DEFENSA' : 'DEFENSAS', style: AppTheme.label(size: 8.5)),
+          Tx('${r.defensas}', style: AppTheme.stat(size: 18, color: c)),
+          Tx(r.defensas == 1 ? 'DEFENSA' : 'DEFENSAS', style: AppTheme.label(size: 8.5)),
         ]),
       ]),
     );
@@ -124,7 +282,7 @@ extension _TabRanking on _HomeScreenState {
             shape: CorteBorder(cut: AppCut.chip,
                 side: BorderSide(color: sel ? skin.primary : AppColors.border)),
           ),
-          child: Text(l.acronym,
+          child: Tx(l.siglas,
               style: AppTheme.display(size: 13, color: sel ? skin.onPrimary : AppColors.muted, spacing: 0.8)),
         ),
       ),
@@ -143,11 +301,11 @@ extension _TabRanking on _HomeScreenState {
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Campeón', style: AppTheme.body(size: 11.5, color: AppColors.gold, weight: FontWeight.w700)),
-            Text(c.fighterName.toUpperCase(),
+            Tx('Campeón', style: AppTheme.body(size: 11.5, color: AppColors.gold, weight: FontWeight.w700)),
+            Tx(c.fighterName.toUpperCase(),
                 maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 22)),
             const SizedBox(height: 2),
-            Text('${c.defenses} ${c.defenses == 1 ? 'defensa' : 'defensas'}  ·  Desde ${c.monthWon}/${c.yearWon}',
+            Tx('${c.defenses} ${c.defenses == 1 ? 'defensa' : 'defensas'}  ·  Desde ${c.monthWon}/${c.yearWon}',
                 maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: AppTheme.body(size: 12, color: AppColors.silver)),
           ]),
@@ -171,21 +329,21 @@ extension _TabRanking on _HomeScreenState {
         child: Row(children: [
           SizedBox(
             width: 38,
-            child: Text(p.rank > 15 ? 'NR' : '#${p.rank}',
+            child: Tx(p.rank > 15 ? 'NR' : '#${p.rank}',
                 style: AppTheme.stat(size: 15, color: soyYo ? AppTheme.skin.ink : AppColors.muted)),
           ),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(p.name,
+              Tx(p.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.body(size: 13.5,
                       color: soyYo ? AppTheme.skin.ink : AppColors.text, weight: FontWeight.w700)),
-              Text('${p.age} años',
+              Tx('${codigoDePais(widget.manager.paisDe(p))}  ·  ${p.age} años',
                   style: AppTheme.body(size: 11, color: AppColors.muted)),
             ]),
           ),
-          Text('${p.wins}-${p.losses}-${p.draws}', style: AppTheme.stat(size: 14, color: AppColors.silver)),
+          Tx('${p.wins}-${p.losses}-${p.draws}', style: AppTheme.stat(size: 14, color: AppColors.silver)),
           const SizedBox(width: 4),
           const Icon(Icons.chevron_right, color: AppColors.muted, size: 18),
         ]),
@@ -205,20 +363,20 @@ extension _TabRanking on _HomeScreenState {
     final String puesto = p.rank == 0 ? 'Campeón' : (p.rank <= 15 ? '#${p.rank}' : 'Sin ranking');
     Widget cifra(int n, String etiqueta, Color color) => Expanded(
           child: Column(children: [
-            Text('$n', style: AppTheme.stat(size: 34, color: color)),
-            Text(etiqueta, style: AppTheme.label(size: 9)),
+            Tx('$n', style: AppTheme.stat(size: 34, color: color)),
+            Tx(etiqueta, style: AppTheme.label(size: 9)),
           ]),
         );
 
     _abrirPagina('Ficha', [
-      Text(p.name.toUpperCase(), style: AppTheme.display(size: 24)),
+      Tx(p.name.toUpperCase(), style: AppTheme.display(size: 24)),
       if (p.nickname.isNotEmpty)
-        Text('"${p.nickname}"', style: AppTheme.body(size: 12.5, color: AppColors.silver)),
+        Tx('"${p.nickname}"', style: AppTheme.body(size: 12.5, color: AppColors.silver)),
       const SizedBox(height: 2),
-      Text('$puesto en ${liga.acronym}  ·  ${p.age} años  ·  ${nombrePeso(p.weightClass)}',
+      Tx('$puesto en ${liga.siglas}  ·  ${p.age} años  ·  ${nombrePeso(p.weightClass)}',
           style: AppTheme.body(size: 12, color: AppColors.muted)),
       if (!soyYo)
-        Text('Sube a la jaula con unos ${kg(pesoEnLaJaulaDe(p.name, p.power, p.weightClass))}.',
+        Tx('Sube a la jaula con unos ${kg(pesoEnLaJaulaDe(p.name, p.power, p.weightClass))}.',
             style: AppTheme.body(size: 12, color: AppColors.muted)),
       const SizedBox(height: AppSpace.md),
       OctaCard(
@@ -230,13 +388,13 @@ extension _TabRanking on _HomeScreenState {
         ]),
       ),
       const SizedBox(height: 8),
-      Text(
+      Tx(
           '${p.kos} por KO  ·  ${p.subs} por sumisión'
           '${p.winStreak >= 2 ? '  ·  ${p.winStreak} victorias seguidas' : ''}',
           style: AppTheme.body(size: 12, color: AppColors.silver)),
       if (contraTi.isNotEmpty) ...[
         const SizedBox(height: 6),
-        Text('Contra ti: $ganadas ${ganadas == 1 ? 'victoria tuya' : 'victorias tuyas'} y '
+        Tx('Contra ti: $ganadas ${ganadas == 1 ? 'victoria tuya' : 'victorias tuyas'} y '
             '$perdidas ${perdidas == 1 ? 'derrota' : 'derrotas'}',
             style: AppTheme.body(size: 12, color: AppTheme.skin.ink, weight: FontWeight.w700)),
       ],

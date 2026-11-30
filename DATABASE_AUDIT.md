@@ -4400,3 +4400,2446 @@ Road to UFC; lo demás de la tercera pasada no se toca).
 
 La base pasa de 4.114 a 4.248 peleadores. **457 tests en verde** (en esta batería no
 falló ninguno de los de azar). `flutter analyze`: 0 errores y 0 avisos.
+
+## Los españoles en todos los pesos (noviembre de 2026)
+
+El jugador: "céntrate en los españoles, igual que antes, el máximo". El ligero y el pluma ya
+estaban peinados; en el mosca, el gallo, el wélter, el medio, el semipesado y el pesado entran
+ahora los del circuito español y los españoles de Fight Matrix, con las mismas reglas: los de
+la AFL a la AFL, los de WOW a WOW, el español que rota o cuya promotora no está, a la AFL, y
+los amateurs reales con 0-0 en la AFL. El resto de esos pesos se queda como estaba hasta que
+se repase entero.
+
+**Los españoles pasan de 436 a 1.058** (871 amateurs). La base pasa de 4.248 a 4.795.
+
+| Peso | Antes | Ahora | Amateurs |
+|---|---:|---:|---:|
+| Mosca | 2 | 80 | 68 |
+| Gallo | 7 | 176 | 136 |
+| Pluma | 192 | 232 | 199 |
+| Ligero | 222 | 246 | 214 |
+| Wélter | 9 | 202 | 164 |
+| Medio | 2 | 62 | 47 |
+| Semipesado | 2 | 40 | 30 |
+| Pesado | 0 | 20 | 13 |
+
+Contados por la bandera de su ficha (Sherdog) o de Fight Matrix. Entran también los
+extranjeros que pelean en el circuito, con la regla de siempre (la última liga española del
+juego que pisaron desde 2022).
+
+### Fuentes
+
+- **El circuito español en Sherdog**: los carteles de 2023-26 de las 40 promotoras ya leídas
+  (2.744 peleas) y las fichas de todos sus peleadores, no solo los del ligero y el pluma:
+  1.144 más. Y una vuelta más (`bola_de_nieve.py`): los eventos en España desde 2024 que salen
+  en los historiales de los españoles y no se habían leído, 21 (Furious FC, WAR MMA, Total MMA,
+  Apex FC, King Fight League, La Batalla del Estrecho, Imperium, Golden Fight...), con 177
+  fichas más. En total, 2.612 fichas.
+- **Fight Matrix**: las clasificaciones de los seis pesos (1-11-2026) y la ficha de sus 35
+  españoles (Joel Álvarez, Hecher Sosa, Fabià Sintes, Enoc Solves, Tato Primera...).
+- A quien Sherdog no da peso (53, casi todos amateurs) se le pone el de sus combates en los
+  carteles (`juntar_fichas.py`).
+
+### Reglas nuevas
+
+- **El juego es de hombres** (`mujeres.py`). Sherdog no dice el sexo, pero las mujeres solo
+  pelean contra mujeres: cada grupo de peleadores unidos por sus combates se etiqueta por sus
+  nombres (una cuarta parte de nombres femeninos basta; así Fabià o Andrea no cuentan). Salen
+  143 mujeres del circuito. En la base había 18 (`quitar_mujeres.py`): 11 amateurs de la AFL
+  que entraron en las pasadas del ligero y el pluma, antes de que hubiera filtro, y 7 que
+  colaban grupos con nombres que la lista no conocía (Aitana Álvarez, Dee Begley...).
+- **Los de la AFL y WOW sin rastro** (`manual_espanoles.py`): un nombre cambiado de alguien del
+  circuito pasa al real, revisado a mano uno a uno ("Joan Arasteo" es Joan Arastey; "Juanma
+  Suaréz", Juan Manuel Suárez; "Daniel Laderas", Daniel Ladero Gartner). El parecido
+  automático no basta: emparejaba "Daniel Oriolo" con Daniel Murillo. Si el real ya estaba en
+  la base, es un duplicado ("Apollo Gomez" era Apollo Gomes; "Juanja Falcones", Juan Javier
+  Falcón). Quien no sale en ningún cartel del circuito desde 2023 ni en Fight Matrix se borra,
+  como los inventados del ligero y el pluma.
+- **El nivel**: las altas llegan con la vara de medir de Fight Matrix. Lo que ya había en la
+  AFL y WOW de esos pesos se pone a su nivel del ligero (`anclar`), y los españoles con puntos
+  en Fight Matrix, a su nivel uno a uno (`renivelar` solo con puntos): Fabià Sintes tenía 67 en
+  la UFA, por debajo del suelo de 73, y Manuel del Valle conservaba el 82,6 de KSW.
+- **Un campeón que cambia de peso deja el cinturón**: sube el número uno (Miguel Navarro,
+  campeón del ligero de la AFL, pelea en el wélter).
+
+### Lo que cambia
+
+| | Mosca | Gallo | Wélter | Medio | Semipesado | Pesado |
+|---|---:|---:|---:|---:|---:|---:|
+| Altas amateurs | 69 | 142 | 177 | 47 | 32 | 11 |
+| Altas profesionales | 27 | 48 | 47 | 18 | 10 | 8 |
+| Nombre cambiado que pasa al real | 15 | 16 | 12 | 13 | 1 | 2 |
+| Duplicado borrado | 4 | 4 | 8 | 5 | 5 | 0 |
+| Sin rastro, borrado | 31 | 25 | 32 | 27 | 20 | 2 |
+
+Y en el ligero y el pluma, 35 y 57 altas más del circuito (`aplicar.py --solo-altas`).
+
+- **Campeones**: Fabià Sintes (mosca de WOW) y Hecher Sosa (gallo de WOW) pelean ya en la UFC.
+  En el mosca de WOW hace de campeón el mejor, Amir Malekpour, que peleó con Sintes por el
+  título; en el gallo sigue Muhammad Mokaev, que ganó en WOW en junio. Joan Arastey, campeón del
+  medio de la AFL (abril de 2025); Enoc Solves Torres, del semipesado de WOW.
+- **Amateurs con récord inventado**: Oliver Buendía y Richard Proano llevaban 5-1 y 7-5 en WOW
+  y son amateurs: a la AFL con 0-0, como los del ligero.
+- **Partidas guardadas**: 86 renombres en `lib/nombres_reales.dart`; salen 34 entradas que
+  llevaban a inventados ya borrados.
+
+### Límites, para no engañarse
+
+- **Solo los españoles y el circuito**: en esos seis pesos, el resto de ligas sigue como
+  estaba. Fight Matrix se ha usado solo para los españoles.
+- **Las mujeres se separan por nombres**: un grupo pequeño de mujeres con nombres raros
+  podría colarse. El test busca algunas.
+- **Los borrados son de la AFL y WOW**: en otras ligas puede quedar algún español inventado.
+  Y alguno real se va por no tener rastro desde 2023 (Siyar Bahadurzada estaba en WOW, y no
+  pelea desde 2022).
+- **La partida guardada** pesa más con el mundo más grande: el test que la vigila pasa de 1.200
+  a 1.500 KB (ocupa unos 1.215).
+
+`test/espanoles_test.dart`: la AFL como cantera en todos los pesos, los 0-0 solo en la AFL,
+cada español en su sitio, el nivel por puntos, nombres reales e inventados fuera, sin
+mujeres, y un campeón y un ranking sin huecos en cada liga y peso.
+
+**465 tests en verde.** `flutter analyze`: 0 errores y 0 avisos.
+
+## Nueve arreglos de juego (noviembre de 2026)
+
+El jugador, de una tacada: los NPC pelean demasiado, los patrocinios pagan demasiado, la
+Contender deja rechazar, las ligas se renuevan muy deprisa, subir y bajar de peso es
+demasiado fácil y sin consecuencias, tras la UFC te emparejan con desconocidos, en la UFC
+hay récords negativos, y el ligero y el pluma tienen que llevar a todos los de Fight Matrix.
+
+### 1. Los NPC pelean lo que pelean en la realidad
+
+"Que peleen una vez al año las estrellas y dos o tres los normales como mucho". Medido en
+tres años antes del arreglo: Topuria (#1 del ligero de la UFA) peleaba 4,3 veces al año,
+porque era el aspirante de todas las peleas por el título simuladas, y los campeones del
+peso del jugador llegaban a 5 (sus defensas y, encima, las peleas del cierre de año).
+
+- **Estrella** (`esEstrella`): campeón o top 5 de la UFA, o campeón de la PFC, la ONI o Rizen.
+  Una pelea al año y diez meses entre peleas; los demás, tres al año y tres meses.
+- Las peleas de ranking y por el título de los NPC solo cuentan con quien puede pelear
+  (`puedePelear`); el aspirante es el mejor del top 5 que esté listo, no siempre el #1.
+- El cierre de año completa hasta el objetivo de cada uno (una si es estrella, de una a
+  tres si no), contando las que ya hizo.
+
+Ahora, medido igual: Topuria 1,3 al año, las estrellas menos de 1,8 de media (quien pierde
+el cinturón deja de serlo y vuelve a pelear más), los demás 2 de media y casi nadie pasa de
+tres. `test/peleas_npc_test.dart`.
+
+### 2. Patrocinios a escala real
+
+"Con un 5-1, 2.000 al mes es demasiado; investiga cómo son en la vida real". En la UFC no
+se pueden llevar logos propios: Venum paga por pelea según la veteranía (4.000 dólares de 1
+a 3 peleas, 4.500 de 4 a 5, 6.000 de 6 a 10, 11.000 de 11 a 15, 16.000 de 16 a 20, 21.000
+desde 21; el campeón, 42.000; el aspirante, 32.000). En el circuito regional el patrocinio
+es casi todo material y algo de dinero: un acuerdo modesto ronda las 300 libras por
+campamento, no por mes.
+
+`multiplicadorComercial` baja en todas las ligas: un 8% de la tarifa de la marca en la
+AFL, un 12-16% en las de primera fila, de un 25% a un 140% en la UFA según el puesto, y
+como mucho el doble con millones de seguidores (era 2,5). Un 5-1 de la LFA cobraba 2.000
+al mes de una marca; ahora, unos 250. Un campeón famoso de la UFA, unos 40.000 de la mejor.
+Las partidas guardadas bajan sus contratos al cargar (guardado versión 6).
+`test/sponsor_value_test.dart`.
+
+### 3. La Contender: el rival viene en el contrato
+
+"Que no te deje rechazar, que en la oferta de contrato ya te pongan el rival y aceptes o
+no". La oferta de la Contender trae el rival (con su ficha) y firmarla es firmar la pelea.
+En la Contender una pelea ofrecida no se rechaza. `test/contender_test.dart`.
+
+### 4. Las ligas se renuevan más despacio
+
+"Han pasado seis años y las ligas ya están casi totalmente reemplazadas, sobre todo WOW".
+Medido antes, en seis años: se retiraba el 44% de la base; en WOW seguía el 40-43% de su
+gente y solo un 30-33% de su plantilla era de la base.
+
+- Se retira mucho menos quien tiene de 30 a 35 años (en el circuito español se pelea pasados
+  los 35); los veteranos, como antes, que el jugador pidió que se fueran retirando. Pesa
+  menos no tener ranking o estar por debajo de la media de la liga.
+- Baja de liga la mitad de quien ya no da el nivel (15%, era 30%).
+- Una regional cubre sus huecos con su cantera aunque se quede a nueve puntos, como la UFA:
+  WOW, con los profesionales de la AFL, que son gente real, en vez de con promesas
+  inventadas. Una división de cantera muy grande (cien o más) cede tres al año.
+
+Ahora: se retira en torno al 36% de la base, en WOW sigue el 45-50% y un 39-40% de su
+plantilla es de la base. `test/relevo_test.dart`.
+
+### 5. Subir y bajar de categoría, como en la realidad
+
+Lo que dicen los datos: en una auditoría de 107 peleadores de la UFC que cambiaron de
+categoría para siempre, los que subieron ganaron el 52,4% de sus peleas y los que bajaron el
+52,2%: ni subir ni bajar sale gratis. Subir quita un corte que castiga y da recuperación;
+bajar exige deshidratarse más, y un estudio de la Universidad del Fraser Valley con 60
+peleadores midió menos fuerza en el tren superior, peor función cognitiva y peor capacidad
+cardiovascular. El juego ya tenía el cuerpo (músculo y grasa), el corte de agua, la
+rehidratación y el tamaño en la jaula. Lo nuevo:
+
+- **No se cambia cuando se quiere**: una vez al año, salvo para volver a una categoría donde
+  conservas puesto o si la promotora te sube por fallar el peso. Desde los 35 no se baja,
+  salvo con un corte normal (ya pesas cerca del límite).
+- **Los primeros cortes en la categoría nueva cuestan más**: diez puntos de probabilidad de
+  dar el peso el primero, cinco el segundo, y uno más por cada año pasados los 30.
+- **La deshidratación resta potencia** (hasta 6), además de cardio y barbilla.
+- **Tras un corte duro se tarda en volver**: seis semanas más pasado el 9,5% de agua, tres
+  pasado el 7%.
+- **Se entra según lo que eras**: campeón con dos defensas o más que sube va a por el campeón
+  de arriba, por el doble cinturón, y conserva el suyo; campeón sin defensas, al #3; top 5,
+  al #8; top 15, al #13. Con ranking, los rivales son de ranking.
+- **Numerado en más de un ranking**: el puesto de antes (o el cinturón, si vas a por el
+  doble) se conserva un año; si no vuelves a pelear allí, se pierde y el cinturón queda
+  vacante, como con los dobles campeones de la UFC. Lo enseña el ranking ("También: Campeón
+  del peso pluma") y lo respeta el cierre de año. Con otra liga, se pierde.
+- La ventana de cambio de categoría cuenta todo esto antes de confirmar.
+
+`test/cambio_categoria_test.dart`; `test/peso_test.dart` al día.
+
+### 6. Quien viene de la UFC entra con ranking
+
+"Si me echan de la UFC, en otras compañías que no me emparejen con unrankeds". Un contrato
+nuevo te deja en un puesto según la diferencia con la mejor liga en la que has peleado al
+menos dos veces: desde la UFA, a la PFC en el #8, a la ACL en el #5, a Oktagen en el #3
+(`rangoDeEntradaPorTrayectoria`). Como en la realidad: un veterano de la UFC llega a la PFL o
+a la ONE con peleas de ranking.
+
+### 7. En la UFC no hay récords negativos
+
+"Se ven récords de NPC y de peleadores reales en negativo; eso no se ve nunca; que los echen
+a otras compañías y vengan otros". En la base no había ninguno: salían con los años. Ahora el
+cierre de año corta de la UFA a quien tiene más derrotas que victorias o tres seguidas fuera
+del top 5, y van a la siguiente liga con su peso; sus huecos los cubren los fichajes, y la UFA
+no ficha a nadie con récord negativo. En ocho años no queda ninguno y la UFA conserva más de
+250 peleadores. `test/ufc_cortes_test.dart`.
+
+### 8. El ligero y el pluma, con las promotoras que faltaban
+
+"Añade todos los que salgan en Fight Matrix, en las ligas correspondientes". Quedaban fuera
+582 ligeros y 666 plumas cuya promotora no estaba en el juego (solo 116 habían pisado alguna
+vez una liga del juego). El jugador eligió crear las ligas que faltaban: las once donde pelea
+más gente de Fight Matrix (de 25 a 47 cada una en los dos pesos), con nombres retocados como
+las demás y el prestigio que da el nivel de su gente:
+
+| Real | En el juego | Región | Prestigio |
+|---|---|---|---:|
+| Mangu | Mangol Pro League (MPL) | Asia Central | 22 |
+| Alash Pride | Alasha Pride (ALP) | Asia Central | 23 |
+| Naiza | Naizar FC (NZF) | Asia Central | 25 |
+| Shooto Brazil | Shoto Brasil (SHB) | Brasil | 27 |
+| Octagon | Octagram League (OCG) | Asia Central | 29 |
+| Open FC | Opus Fight Club (OPF) | Rusia | 31 |
+| Cage Fury FC | Cage Furor FC (CFF) | EE. UU. | 34 |
+| Pancrase | Pankration Pro (PNK) | Japón | 36 |
+| Ares FC | Aris Fighting Championship (ARS) | Francia | 39 |
+| RCC | Rus Cage Championship (RCH) | Rusia | 40 |
+| Brave CF | Bravura Combat Federation (BCF) | Golfo Pérsico | 46 |
+
+Entran 150 ligeros y 171 plumas, y 97 que ya estaban en la base pasan a su liga real (su
+última promotora): Richie Lewis, de LGA a la Cage Furor; Rafael Barbosa, a Pankration; Edgar
+Sargsyan, de la ACL a la Rus Cage. Cada liga tiene de 11 a 30 peleadores reales por división,
+un campeón y su top 15. La base pasa de 4.795 a 5.117 (`aplicar.py --solo-altas --mover-a`).
+
+Su plantilla mínima es de 30, no de 50: con 50 se llenaban de inventados. La región nueva,
+Asia Central, pone nombres a sus promesas.
+
+### Límites, para no engañarse
+
+- **Los campeones de las once ligas nuevas son el mejor por nivel**, no el de su último
+  combate por el título: no se han leído sus carteles en Sherdog.
+- **Siguen fuera 432 ligeros y 494 plumas** de Fight Matrix, de promotoras más pequeñas
+  (Rkena, Gamebred, Eternal MMA, EFC Africa...).
+- **El relevo** se frena, no se para: en seis años se retira un tercio de la base, porque
+  en la base hay mucha gente de más de 30.
+- **Los patrocinios** de la UFA no incluyen el pago de Venum por pelea: el juego no lo modela.
+- **La partida guardada** pesa más con el mundo más grande: unos 1.315 KB (el límite del test
+  es 1.500).
+
+`test/ligas_nuevas_test.dart`: las once en el juego, con ligero y pluma reales, campeón y
+top 15, y rivales en todos los pesos.
+
+Fuentes: [pagos de Venum en la UFC](https://www.essentiallysports.com/ufc-mma-news-find-out-the-new-increased-incentive-pay-for-the-ufc-roster-under-the-brand-new-contract-with-venum),
+[patrocinio de peleadores en el Reino Unido](https://officialathletes.lovable.app/sponsor-mma-fighters-uk),
+[estudio de la Universidad del Fraser Valley](https://blogs.ufv.ca/health/mma-fighters-put-their-bodies-through-the-wringer-to-tip-the-scales-for-competition/),
+[auditoría de cambios de categoría](https://agentmma.com/mma-lab/ufc-weight-class-change-win-rate).
+
+## Peso por peso: wélter, primera pasada entera (noviembre de 2026)
+
+El jugador: "ahora vamos con el peso wélter, igual que los otros dos, añade el máximo, reales
+los peleadores y no te olvides de los españoles". Mismas herramientas (`tool/ligero/`, con
+`welter` de segundo argumento; lo propio del peso en `tool/ligero/welter.py`) y mismas reglas
+que el ligero y el pluma. La pasada de los españoles ya había metido el circuito español; esta
+mete el resto.
+
+**El wélter pasa de 505 a 1.194 peleadores** y la base, de 5.117 a 5.805 (con los 31 ligeros
+y plumas del arreglo de abajo). La UFA del wélter, de 36 a 94.
+
+### Fuentes
+
+- **Fight Matrix**, división 4 (1-11-2026): 1.226 wélteres con su ficha, y el historial de
+  los 561 cuya última promotora no está en el juego (`fm_historial.py`).
+- **Sherdog**: la ficha de 739 de ellos (récord, edad, KO y sumisiones), la búsqueda de los
+  155 de la base sin fuente (`rastro.py`) y los carteles de títulos desde 2024.
+- **ufc.com**: el top 15 oficial del 10-11-2026 y el campeón, Islam Makhachev.
+
+### Lo que cambia
+
+| | Peleadores |
+|---|---:|
+| Altas profesionales, en su última promotora o en la última del juego que pisaron | 658 |
+| Récord o edad al día | 330 |
+| Sin Fight Matrix, al día con su ficha de Sherdog (Li Jingliang, 19-9 y no 23-12) | 59 |
+| Pasan al wélter desde otro peso (Soldic, Christian Lee, Hermansson, Curtis, Sarnavskiy...) | 32 |
+| Cambian de liga | 14 |
+| Siguen fuera: desde 2023 no han pisado ninguna liga del juego | 378 |
+
+Las altas van sobre todo a la ACA (55), la LFA (54), la UFA (41), Cage Fury (37), la PFL (36) y
+Cage Warriors (31). **Las ligas de noviembre tienen ya wélter**: Brave 30, Open FC 25, Octagon
+23, RCC 17, Mangu 13, Shooto Brasil 12, Alash Pride 12, Ares 10, Naiza 8.
+
+- **Campeones**, de su última pelea profesional por el título: Makhachev (UFA), Thad Jean (PFL),
+  Tye Ruotolo (ONE, que le ganó el cinturón de las 170 libras a Christian Lee el 6-11-2026),
+  Myrzabekov (ACA), Bartosiński (KSW), Gogoladze (Oktagon), Sarnavskiy (AMC, que subió del
+  ligero con este título el 4-11-2026), Jun Seo Choi (Black Combat), Ibuki Shimada (DEEP),
+  Kraska (FNC), Dilano Taylor (Fury), Mulatebieke Aili (JCK), Fabricio Jonas da Silva
+  Martins (Jungle Fight), Tae Young Yoon (Road FC) y Sumimura (Shooto). Los cinturones de
+  2026 de Cage Warriors, FNC y Fury eran amateur (sus ganadores son 0-0): cuenta el último
+  profesional. Vacantes, porque su campeón pelea ya en otra parte: Cage Warriors (Sean Clancy
+  Jr. ganó en la Contender y firma con la UFA), Hexagone y la LFA (Tandia y Piersma pelean en
+  la PFL) y los UAE Warriors (Boynazarov, en Mangu).
+- **Un campeón inventado**: André Fialho era el campeón de WOW en la base y nunca peleó allí;
+  sus últimas peleas son en Ice Cage (Finlandia) y en Ares, y va a Ares.
+- **La escala**: la UFA del wélter tiene 82,3 de media en toda la plantilla, frente a 80,0 en el
+  ligero. Su top 15 sale más alto (91 frente a 85): en Fight Matrix el wélter de la UFC tiene
+  más puntos arriba. DEEP bajó 16 puntos (estaba muy por encima de su sitio).
+- **Homónimos**: el David Martinez del gallo de la UFA (14-1) no es el del wélter de la PFL
+  (17-6), ni el Isaac Moreno amateur del mosca de la AFL el 9-0 de la Contender
+  (`no_cambiar_peso`). Al revés, 28 sí eran la misma persona con un récord inventado en la
+  base (los de la PFL, Li Jingliang, Rustam Khabilov; veteranos como Norman Parke, 32-7, o
+  Hayato Sakurai, 38-13): `mismo` vale ahora también para los saltos de récord grandes.
+  "Rae Yoon Ok" de Fight Matrix es Ok Rae Yoon, que ya estaba (`duplicados.py`).
+- **Los españoles**: siguen los 247 del circuito de la pasada anterior (185 amateurs en la AFL).
+  Enrique Marín, cuya última pelea es en la Brave, pasa allí.
+
+### Un fallo que venía de antes, también en el ligero y el pluma
+
+`cruzar.py` perdía a 101 wélteres de Fight Matrix de promotoras que sí están en el juego: Sherdog
+escribe sus carteles como "CFFC 158", "HXMMA 47", "ARES 44", "Fight Nights" o "Deep - 130",
+los patrones no los reconocían, y quien se quedaba sin liga por sus carteles de Sherdog
+desaparecía también de lo de Fight Matrix. Ahora los patrones los reconocen y quien no tiene
+liga por Sherdog sigue con lo de Fight Matrix. Con el arreglo, **14 ligeros y 17 plumas más**
+(`aplicar.py --solo-altas`), casi todos de Cage Fury.
+
+### Límites, para no engañarse
+
+- **Los campeones de las ligas de noviembre y de las vacantes** son el mejor por nivel.
+- **Siguen fuera 378 wélteres** de promotoras más pequeñas (Tuff-N-Uff, Eternal MMA, Yuzhniy
+  Rubezh, A1 Combat...).
+- **Quien comparte nombre** con alguien de otro peso no entra (el juego no admite dos con el
+  mismo nombre): el David Martinez del wélter, el Isaac Moreno de la Contender.
+- **Veteranos**: la base empieza con un 5,4% de 38 años o más (99 en el wélter, gente real en
+  activo); en diez años simulados baja al 3,2%. El test pedía menos del 3% y ahora pide 3,5%.
+
+`test/peso_welter_test.dart`: tamaño, campeones, top 15 de la UFA, rankings, récords, la escala
+del ligero, quien pelea ya en otra parte, los homónimos, las ligas de noviembre y el circuito
+español.
+
+## El torneo amateur que no volvía
+
+Visto en el emulador: quien rechazaba la invitación al IMAF se quedaba parado para siempre (siete
+meses de juego sin una oferta), porque un amateur sin torneo no avanza y la invitación no volvía.
+Ahora vuelve pasado el castigo de rechazarla (`test/imaf_rechazo_test.dart`). Y la tarjeta del
+torneo ya no dice "$0 por pelear": dice que es amateur y sin bolsa.
+
+## La mesa de negociación (noviembre de 2026)
+
+El jugador: "pon una mesa de negociaciones como la de Draft to Glory, detallada y que se
+pueda negociar el contrato, muy realista". Antes un contrato era "N peleas a X por pelea",
+mitad por pelear y mitad por ganar, y se firmaba o se rechazaba.
+
+### Lo que se firma (`lib/negociacion.dart`, `Contrato`)
+
+Los términos de un contrato de MMA de verdad, y cada uno hace algo en el juego:
+
+| Término | Qué hace | La UFA abre con | El regional abre con |
+|---|---|---|---|
+| Bolsa por pelear | Se cobra ganes o pierdas | La mitad | El 60% |
+| Bonus por ganar | Solo si ganas | La otra mitad | El 40% |
+| Prima de firma | Pago único al firmar (menos la comisión del agente) | Solo al campeón | Nada |
+| Subida por victoria | Bolsa y bonus suben tras cada victoria del contrato | +15% (el 12/12 que pasa a 14/14) | Nada |
+| Peleas | Menos: antes libre; más: más seguridad | Las de la oferta | Las de la oferta |
+| Taquilla | % de las entradas que vendes (seguidores, nombre, en casa) | No hay | 8% |
+| Puntos de PPV | Sin puntos no hay parte del PPV aunque encabeces | 1 al campeón, 0 al resto | No hay |
+| Marca oficial | Solo en la UFA: paga por pelea según la veteranía (Venum, 4.000 a 21.000; 32.000 al aspirante, 42.000 al campeón) | Fija, no se negocia | — |
+| Cláusula de campeón | Si acabas el contrato con el cinturón, se alarga una pelea más cada vez | Con ella | Sin ella |
+| Negociación exclusiva | Si dejas ir la renovación, esos días no te llama nadie más | 90 días | Ninguna |
+| Viaje de tu esquina | Vuelo y hotel de los dos de tu esquina cuando peleas fuera | Paga uno | Lo pagas tú |
+| Pruebas médicas | Analíticas, electro, ojos y resonancia antes de cada pelea (150-500) | Las pagas tú | Las pagas tú |
+| Seguro de lesiones | El fisio y el médico de las lesiones entrenando (20-50 al día de baja) | Con seguro | Sin seguro |
+| Tus marcas en la jaula | Si no pueden salir, tus patrocinios pagan un 80% o un 90% | Marca oficial | Libres |
+
+Entre las grandes (prestigio 72 o más) y el regional hay un escalón intermedio: subida del 6%,
+3% de taquilla, 30 días de exclusiva. Las grandes que no son la UFA ponen cláusula de campeón,
+60 días, pagan el viaje de uno de la esquina y limitan tus marcas.
+
+### La mesa (`Mesa`, como la de Draft to Glory)
+
+- **Rondas y humor**: cuatro rondas (tres en el primer contrato). Cada propuesta resta humor
+  a la promotora (8 más lo que te pases); si llega a cero, se levantan y retiran la oferta.
+  Si se acaban las rondas sin acuerdo, queda su última oferta y decides tú.
+- **Tu palanca** (5-95): récord, racha, si vienes de perder, tu puesto (la mitad si es de una
+  liga mucho más pequeña), tu nombre para esa liga, seguidores, tu agente, si la promotora
+  está contenta (renovación) o te quiere fichar, si tienes colchón de dinero o lo necesitas, y
+  la edad. En el primer contrato, como mucho 25 y no se levantan. La pantalla enseña cada
+  motivo con su peso.
+- **Los topes**: lo que la promotora concede en cada término con tu palanca, medidos siempre
+  sobre la oferta de apertura (sobre la última contraoferta subían cada ronda). Y un techo de
+  lo que puede pagar por pelea, tengas la palanca que tengas: el doble de la apertura en la
+  UFA, una cuarta parte más en el regional.
+- **El dinero cuenta junto**: a la promotora le cuesta la bolsa entera y la mitad del bonus
+  (no siempre ganas). Pedir más bonus y menos bolsa no aprieta; al revés, sí.
+- **El aviso antes de proponer**: cómo se lo tomarían, el humor que quedaría, la probabilidad
+  de cerrar y qué pasa si insistes; y qué términos tensan la mesa. La mesa no tiene azar: lo
+  que avisa es lo que pasa.
+- **Pedir el máximo razonable** de un toque, **igualar su oferta**, **firmar su oferta tal
+  cual** o **levantarte**.
+- **Tu agente negocia por ti**: dinero, seguridad, libertad o al límite. Uno de élite o
+  internacional pide justo por debajo de lo que dan y no rompe la mesa; uno local pide de más.
+- La mesa va con la oferta y se guarda: salir y volver no devuelve el humor ni las rondas.
+
+La tarjeta de la oferta enseña ya bolsa, bonus y lo principal del contrato, con el botón de
+negociar. Lo firmado sale en la app de la promotora del móvil. Una partida de antes recibe al
+cargar los términos de su liga (guardado versión 7).
+
+### Fuentes
+
+- La cláusula de campeón, que alarga el contrato mientras se tiene el cinturón (un año o tres
+  peleas en la UFC), los 60 días de negociación exclusiva y el derecho a igualar ofertas:
+  [Inside the Standard Zuffa Contract (Sherdog)](https://www.sherdog.com/news/articles/Inside-the-Standard-Zuffa-Contract-9734/amp),
+  [The Champion's Clause (MMA Payout)](https://mmapayout.com/2009/09/07/the-champions-clause-an-mma-comparative/).
+- La UFC paga el viaje del peleador y de uno de su esquina (más en las peleas por el título):
+  [EssentiallySports](https://www.essentiallysports.com/ufc-mma-news-not-living-the-conor-mcgregor-lifestyle-jack-della-maddalenas-fundraising-controversy-get-backing-from-alexander-volkanovskis-camp).
+- Las pruebas médicas las paga el peleador; el seguro de la UFC cubre los accidentes
+  entrenando: [John Cholish (Bleacher Report)](https://bleacherreport.com/articles/1649483-john-cholish-explains-how-much-it-costs-to-be-a-ufc-fighter),
+  [Las Vegas Sun](https://m.lasvegassun.com/news/2011/may/09/ufc-announces-new-insurance-plan-cover-fighters-du/).
+- La taquilla en el regional, del 5 al 10% de lo que vendes:
+  [MMA Plus](https://www.mmaplus.co.uk/round-up/ukmma/bamma/jai-herbert-responds-ticket-sales-bamma/),
+  [Elite Sports](https://elitesports.com/blogs/news/how-much-do-amateur-mma-fighters-make-check-reality).
+- Los pagos de Venum por pelea:
+  [EssentiallySports](https://www.essentiallysports.com/ufc-mma-news-find-out-the-new-increased-incentive-pay-for-the-ufc-roster-under-the-brand-new-contract-with-venum).
+
+### Límites, para no engañarse
+
+- **El derecho a igualar** de la UFC (y de la PFL) no está: solo la negociación exclusiva.
+- **No te cortan a mitad de contrato** tras una derrota, como puede hacer la UFC: se sigue
+  decidiendo al acabar el contrato, como antes.
+- **La comisión del agente** se lleva su parte de la bolsa y de la prima, no de la taquilla ni
+  de la marca oficial.
+- **Los números de la taquilla y los gastos** son estimaciones razonables, no datos de una
+  promotora concreta: no hay una encuesta fiable de cuánto se cobra.
+
+`test/negociacion_test.dart`: lo que abre cada promotora, la marca oficial, la palanca, que su
+oferta y el máximo razonable se firman, que pedir el triple los levanta, que el aviso coincide
+con lo que pasa, los topes, la cláusula de campeón, bolsa contra bonus, el primer contrato, el
+agente, y que todo lo firmado se cobra y se guarda.
+
+## Cuatro arreglos más (noviembre de 2026)
+
+Los nombres siguen siendo los reales: el jugador los cambiará antes de publicar y guardará los
+reales como un pack de la comunidad que se instala aparte, como el arreglo de nombres de
+Football Manager (`tool/nombres/aplicadas.tsv` tiene cada cambio).
+
+### La Contender no llama a quien viene de perder
+
+"Es imposible que venga de perder y me ofrezca contrato para la DWCS, es bien raro". Quien va
+a la Contender suele llegar con 8-1 o 10-2 y una racha. Ahora solo llama con dos victorias
+seguidas como poco, cinco en la carrera y tres derrotas como mucho (`puedeIrALaContender`). Su
+contrato no se negocia: es una pelea, con su rival y sus condiciones.
+
+### Un poco más de grandes prospectos
+
+"Que salir como gran prospecto sea un poco más probable; me gusta que sea difícil, pero que
+salgan un poco más". El sorteo del talento al crear la carrera (`rollCareerPotential`): el
+generacional pasa del 4% al 6% y el gran prospecto del 13% al 17%, a costa de los perfiles del
+montón (correcto, del 34% al 31%; limitado, del 19% al 16%; de oficio, del 7% al 6%). Tres de
+cada cuatro carreras siguen sin ser un prospecto.
+
+### La UFA, poco flexible al principio y generosa si ganas
+
+"La UFC al principio que sea poco flexible; si vas ganando, que te suban". En la mesa, un
+novato de la UFA (menos de dos peleas allí) tiene como mucho 20 de palanca, salvo que llegue
+siendo campeón de una liga grande: la UFA apenas se mueve y no da prima. Y te suben de dos
+maneras: la subida pactada tras cada victoria (el 12/12 que pasa a 14/14), y un **contrato nuevo
+antes de tiempo** cuando encadenas tres victorias con ranking, una vez por contrato: cuatro
+peleas y un 25% más por pelea (un 40% en el top 5, un 50% al campeón), negociable en la mesa.
+Si no lo firmas, sigues con el tuyo, sin castigo.
+
+### Patrocinios de la élite según tu sitio
+
+"Nada de patrocinios de 20.000 siendo NR en la UFC". Con tres marcas grandes al 25% de su
+tarifa, un sin ranking de la UFA cobraba unos 20.000 al mes. Un no clasificado de la UFC saca
+unos pocos miles al año de marcas personales. Ahora, en las ligas grandes (prestigio 82 o más),
+las marcas de élite ("solo campeones": Rolex, Hublot, Qatar...) llaman solo al top 5 y al
+campeón; las del ranking (hasta Mercedes), a quien está en él; a un sin ranking, las de nivel
+medio (hasta Under Armour). Y pagan menos: en la UFA, un 17% de su tarifa al sin ranking (era el
+25%), un 30% del 6 al 15 y un 45% al top 5 (era el 80%); el campeón sigue en el 140%. Un sin
+ranking de la UFA saca como mucho unos 4.000 al mes con las tres marcas, aunque sea famoso y
+tenga buen agente. Las partidas guardadas bajan sus contratos al cargar (versión 8).
+
+`test/contender_test.dart`, `test/progression_test.dart`, `test/negociacion_test.dart` y
+`test/sponsor_value_test.dart`.
+
+## Tres arreglos de la UFA (noviembre de 2026)
+
+### El contrato nuevo, una vez por contrato
+
+"Firmo cuatro peleas con la UFC y cada vez que gano me ofrecen un contrato nuevo". El contrato
+antes de tiempo contaba la racha: el jugador firmaba el nuevo, seguía en racha y en la victoria
+siguiente le llegaba otro. Ahora cuentan las victorias dentro del contrato de ahora (se ponen a
+cero al firmar): tres en ese contrato, con ranking y alguna pelea por delante, y una sola oferta
+por contrato. Con ocho victorias seguidas, dos ofertas, no seis.
+
+### El top de la UFA, con recorrido
+
+"No es normal que el número 3 de la UFC tenga récord de 4-1". Al ganar a alguien mejor
+clasificado el jugador se quedaba su puesto, tuviera las peleas que tuviera: con dos victorias en
+la UFA se podía ganar al #3 y ser el #3 con un 4-1. En la UFC de verdad el top 5 lo ocupa gente
+con diez victorias o más (el que menos, Josh Hokit, 10-0, #4 del pesado) y el top 10, con ocho.
+Ahora (`mejorPuestoEnLaUfa`), en la UFA:
+
+| Puesto | Victorias en la carrera | Y en la UFA (el jugador) |
+|---|---:|---:|
+| Top 5 | 10 | 3 |
+| Del 6 al 10 | 8 | 2 |
+| Del 11 al 15 | cualquiera | cualquiera |
+
+Vale para el jugador al ganar (un 4-1 que gana al #3 entra en el #11), para las peleas semanales
+entre NPC y para el ranking del cierre de año, que ordenaba solo por nivel, racha y puesto. Solo
+en la UFA: en la ONE, Rizen o la PFC hay clasificados reales con cinco o seis victorias.
+Quien ya está por encima de su tope, porque llegó por otro camino (subió de categoría con su
+cinturón), sigue subiendo como siempre. Un 12-2 que debuta en la UFA ganando al #1 entra en el
+#11: le falta recorrido allí.
+
+### La revancha del campeón dominante
+
+"Si soy doble campeón o campeón con muchas defensas, si me quitan el cinturón es normal que me
+den la revancha automática". Como en la UFC con los reinados largos: quien pierde el cinturón
+después de tres defensas o más, o siendo doble campeón, tiene la revancha inmediata. Su siguiente
+oferta es por el título contra quien se lo quitó, mientras siga siendo campeón; si lo pierde
+entretanto, ya no hay revancha que dar. Mientras está pendiente no llegan peleas de última hora.
+Se guarda con la partida.
+
+De paso, un fallo que lo estropeaba: la pelea de una noche en otro peso (un 8% de las ofertas)
+podía tocarle a quien iba por el doble cinturón, y le quitaba la pelea por el título. Ahora no
+le toca a quien va por un cinturón, ni con la revancha pendiente.
+
+`test/negociacion_test.dart`, `test/ranking_recorrido_test.dart` y `test/revancha_test.dart`.
+
+## Revisión del ligero, el pluma y el wélter (noviembre de 2026)
+
+El jugador: "repasa estos tres que ya hemos tocado, que esté todo correcto y no falten, sobre
+todo, españoles". Herramientas nuevas en `tool/ligero/`: `revisar_espanoles.py` (los españoles
+de Fight Matrix y del circuito de Sherdog, en activo, contra la base) y `revision.py` (aplica
+un archivo de decisiones: `revision_noviembre.tsv`, con el motivo de cada una).
+
+### Los españoles
+
+- **No falta ninguno**: 256 en el ligero, 231 en el pluma y 201 en el wélter, contados en sus
+  fuentes (bandera española en Fight Matrix, nacionalidad española en Sherdog, en activo).
+  Los de la UFA, en su sitio: Ilia Topuria (ligero), Joel Álvarez (wélter), Aleksandre Topuria
+  (gallo) y Daniel Bárez (mosca).
+- **Dos que no habían entrado**: Paddy Rutledge (4-1) y Mattia Giordano (6-2), españoles del
+  gallo de Cage Warriors. Con su nombre había en la base otra cosa (9-4 en el pluma de KSW,
+  9-3 en la PFL, récords inventados), y la pasada de los españoles los tomó por homónimos.
+  Ahora están ellos, con su ficha. Revisados los 232 españoles profesionales de todos los pesos:
+  no hay más casos.
+- **Abner Lloveras** pasa del wélter al ligero (Sherdog ya lo pone ahí), y Willmar Quirama
+  queda en 4-0-1 (empató en WOW 33). Los 14 que siguen en un peso distinto del de alguna fuente
+  están donde dice su ficha de Sherdog de hoy, o son amateurs de nombre corriente (Carlos García,
+  Daniel Gómez...) que en la base son otra persona de otro peso.
+
+### Las veladas recientes
+
+Leídos de nuevo los carteles desde agosto de la AFL, WOW y el "Spanish Showcase" de Cage
+Warriors (CW 212, 7-11-2026), y los anunciados (WOW 34 y 35, AFL 45). Entran los 16
+profesionales que faltaban, en la liga del cartel y en el peso de su ficha (o del cartel, si
+pelean a peso pactado): diez de CW 212, cuatro de WOW 34 y dos de AFL 45. Los demás que no
+están son mujeres (el juego es de hombres) o amateurs de la Cage Warriors Academy de los Países
+Bajos. Récords al día de los que pelearon (Kaique Modesto, Milton Afonso Cabral).
+
+### Retirados que seguían en la base
+
+Los 534 de los tres pesos sin Fight Matrix ni circuito, buscados en Sherdog: de los 114 con
+ficha, 19 no pelean desde antes de 2023 y salen (Kazuo Misaki, 2012; Hayato Sakurai, 2016;
+Magomedrasul Khasbulaev, #1 de la ACA, 2021; Chas Skelly, 2022...). Los rankings se cierran
+con los siguientes.
+
+### La UFA, al día
+
+El top 15 oficial cambió el 11-11-2026: en el pluma, Allen y Yair Rodríguez se cambian el 6 y
+el 7; en el ligero, Nolan y Moicano el 12 y el 13, y Grant Dawson entra por Beneil Dariush; en el
+wélter, Medić y Amosov el 11 y el 12. Los campeones, los mismos (Volkanovski, Gaethje,
+Makhachev).
+
+### Límites, para no engañarse
+
+- **De los 534 sin fuente, 420 no salen en la búsqueda de Sherdog**: no se sabe si siguen
+  peleando. Se quedan.
+- **Dos personas con el mismo nombre no caben**: el Luis Hernández profesional (6-1) que pelea
+  en el circuito no entra, porque ya está el amateur.
+- **Una pelea suelta en otro peso no mueve a nadie**: manda su ficha de Sherdog.
+
+La base pasa a 5.802: el ligero, 1.622; el pluma, 1.408; el wélter, 1.189.
+
+## Peso por peso: medio, primera pasada entera (noviembre de 2026)
+
+El jugador: "ahora vamos con el peso medio, igual que venimos haciendo". Mismas herramientas
+(`tool/ligero/`, con `medio` de segundo argumento; lo propio del peso en `tool/ligero/medio.py`)
+y mismas reglas que el ligero, el pluma y el wélter.
+
+**El medio pasa de 314 a 702 peleadores** y la base, de 5.802 a 6.176. La UFA del medio, de 34
+a 91.
+
+### Fuentes
+
+- **Fight Matrix**, división 3 (1-11-2026): 693 medios con su ficha, y el historial de los 308
+  cuya última promotora no está en el juego.
+- **Sherdog**: la ficha de unos 460 de ellos, la búsqueda de los 151 de la base sin fuente y los
+  carteles de títulos desde 2024.
+- **ufc.com**: el top 15 oficial del 11-11-2026 y el campeón, Sean Strickland.
+
+### Lo que cambia
+
+| | Peleadores |
+|---|---:|
+| Altas profesionales, en su última promotora o en la última del juego que pisaron | 383 |
+| Récord o edad al día | 146 |
+| Sin Fight Matrix, al día con su ficha de Sherdog (Reinier de Ridder, 22-4) | 47 |
+| Pasan al medio desde otro peso (Vicente Luque, Abubakar Vagaev, Jared Gooden...) | 13 |
+| Cambian de liga (Jotko, a Oktagon; Shlemenko, a la ACA) | 9 |
+| Retirados hace años que salen (Vladimir Mineev, 2021; Kiyotaka Shimizu, 2022...) | 8 |
+| Siguen fuera: desde 2023 no han pisado ninguna liga del juego | 187 |
+
+- **Campeones**, de su última pelea profesional por el título: Strickland (UFA), Johnny Eblen
+  (PFL), Malik Abdurakhmanov (ACA), Piotr Kuberski (KSW), Krzysztof Jotko (Oktagon), Gustavo
+  Sousa (Cage Warriors), Jake Woodley (LFA), Oton Jasse (Jungle Fight), Djani Barbir (FNC), Taiga
+  Iwasaki (Shooto), Il Hak Oh (Black Combat) y Joan Arastey (AFL). Vacantes, porque su campeón
+  pelea ya en otra parte o no pelea: Hexagone (Matthieu Letho Duclos, en la UFC), Fury (Adam
+  Vigil, sin pelear desde 2024) y el Road FC (In Su Hwang ganó en la Contender). Los títulos del
+  medio de WOW y DEEP de 2024-26 eran amateur. Tres campeones de la base estaban retirados
+  (Mineev en AMC, Samoilov en M-2, Shimizu en Rizen): hace de campeón el siguiente.
+- **Jotko** salía como "homónimo" porque la base le daba 26-8 en KSW y es 30-6: es él, el campeón
+  de Oktagon. Lo mismo con otros 17 de nombre poco corriente y récord inventado o desfasado
+  (`mismo`). Los que en Fight Matrix son novatos (1-1, 0-1) y los de nombre corriente (Magomed
+  Magomedov, Gabriel Ramos) son otras personas y se quedan. El Gustavo Rocha amateur del gallo de
+  la AFL no es el 6-3 de la LFA (`no_cambiar_peso`). "Park Jun-yong" del semipesado de Road FC era
+  Jun Yong Park, el medio de la UFC (`duplicados.py`).
+- **La escala**: la UFA del medio tiene 81,2 de media, frente a 80,0 en el ligero. WOW quedaba por
+  debajo de la AFL (el renivelado subió a los profesionales de la AFL de golpe, porque los que
+  tienen puntos son de los buenos): sus ocho profesionales, a su nivel del ligero (+2,9). La
+  escalera queda UFA 81,2, PFC 78,4, KSW 74,4, ACA 73,9, Oktagon 73,0, Cage Warriors 69,5, WOW
+  65,5, AFL 63,4.
+- **Los españoles**: 65 en las fuentes y están todos (`revisar_espanoles.py`). Tato Primera, al día
+  con Fight Matrix (20-16, tras FNC en octubre; Sherdog no lo encuentra).
+
+### Límites, para no engañarse
+
+- **Los campeones de las vacantes y de las ligas sin título reciente** son el mejor por nivel.
+- **Siguen fuera 187 medios** de promotoras más pequeñas.
+- **De los 151 sin fuente, 88 no salen en Sherdog**: no se sabe si siguen peleando.
+- **La partida guardada** pesa más con el mundo más grande: unos 1.560-1.600 KB (el test que la
+  vigila pasa de 1.500 a 2.000 KB). Si los pesos que quedan la llevan por encima de 2 MB, toca
+  comprimir el mundo al guardarlo.
+- **El relevo de WOW** varía con la tirada: en seis años sigue un 49%, un 41% o un 48% de su gente
+  según la semilla (antes del arreglo, un 40-43%). `test/relevo_test.dart` pide ahora un 40% en
+  cada una y un 44% de media en tres.
+
+`test/peso_medio_test.dart`: tamaño, campeones, top 15 de la UFA, rankings, récords, la escala y
+la escalera de ligas, homónimos y repetidos, retirados y la cantera de la AFL.
+
+## Huevos de Pascua (noviembre de 2026)
+
+El jugador: "quiero poner algunos easter eggs; uno que me gustaría es que si te pones de apodo
+«The Great» salgas como generacional". Se le propusieron veintiuno y los quiso todos (sin los tres
+toques extra que se propusieron después). Lo que los reconoce, los textos y los logros secretos
+están en `lib/huevos.dart`; los enganches, en `manager.dart`, `fight_engine.dart`,
+`random_events.dart` y la UI, marcados con "Huevo de Pascua". Ninguno se anuncia en la creación.
+
+### La creación
+
+| Qué | Dónde | Efecto |
+|-----|-------|--------|
+| Apodo "The Great" | `rollCareerPotential` | Talento generacional siempre |
+| Apodo "El Matador" | `aplicarHuevosDeCreacion` | +6 potencia; en la primera victoria, "España ya tiene otro Matador" |
+| Apodo "The Notorious" | idem + `buildRandomEvent` | Carisma 99, +100.000 seguidores, -15 disciplina; el 60% de los eventos busca primero la polémica (provocación, entrevista, podcast, día de prensa) |
+| Apodo "Rocky" | idem + `resolveProfessionalFight` | -5 a todo, +6 de techo; tras perder, la moral no baja de 50 |
+| Apodo "The Iceman" | idem + motor | +6 barbilla, +3 potencia; sus KO acaban en "Frío como el hielo" |
+| Gimnasio propio "Cobra Kai" | sparring | Rinde ×1,3 y lesiona ×1,5; lema «Golpea primero.» en la ficha del gimnasio |
+| Nombre con "Ansgar" | `_primerContratoAfl` | El primer contrato de la AFL, un 50% más: "es de la familia" |
+
+Los apodos no distinguen mayúsculas ni comillas y aceptan el artículo o no ("Matador", "El
+Matador"). Un NPC con el mismo apodo no tiene premio: solo cuenta el del jugador.
+
+### La jaula y la báscula
+
+El reloj del motor va por minutos. Ahora se sortea el segundo del final dentro del minuto en que
+cae (`FightEngine.segundoFinal`, nunca antes del segundo 5) y el método lo enseña: "KO (R1, 0:13)"
+en vez de "KO (R1, 01:00)". También se guarda en el desenlace de una pelea interrumpida.
+
+- **13 segundos**: KO en el primer asalto en 13 s o menos. Portada, +50.000 seguidores, +3 de
+  reputación y logro secreto. Un 16% de los KO del primer minuto del combate.
+- **Sobre la bocina**: final a partir del 4:56 del último asalto (un 7% de los finales del último
+  minuto). Bono de actuación seguro, igual que el KO relámpago.
+- **Venganza servida fría**: KO a quien te había ganado.
+- **10-0 y 20-0**: noticia y logro secreto (sin derrotas ni empates).
+- **Al gramo**: un 3% de los cortes que salen bien marcan el tope exacto (con tres decimales en el
+  texto); escribe el nutricionista, o el entrenador si no hay.
+- **El Panadero**: tres pesos fallados en la carrera (`pesosFalladosCarrera`, que no se olvida con
+  los años como `fallosDePeso`). La prensa te pone el mote y la promotora te manda una báscula.
+
+### El calendario y la carrera
+
+- **Inocentadas**: el 1 de abril y el 28 de diciembre (el de los Inocentes en España, que se añadió
+  porque el juego es español), dos titulares de broma en la prensa.
+- **Turrón**: en Nochebuena, una vez al año, sin lesión ni semana de pelea. Una tableta son 1,2 kg
+  en la báscula y +8 de moral; a dieta o con pelea firmada, un trocito (0,3 kg).
+- **Cumpleaños**: se sortea al crear la partida (las de antes se quedan con el que sortea el
+  constructor al cargar) y se ve en la ficha. Ese día, noticia y moral (+10 si hay pelea cerca);
+  ganar a dos avances o menos del cumpleaños da un post propio y el logro.
+- **Triple corona**: haber llevado el cinturón de la AFL, de WOW y de la UFA.
+- **Retirarse campeón pasados los 40**: la pantalla de legado cambia el motivo por "Se va con el
+  cinturón puesto".
+- **Montaje de entrenamiento**: a la quinta derrota seguida, un evento con trompeta (sonido de
+  subida de nivel y vibración fuerte). Si se acepta, ocho días en los que todo lo entrenado rinde
+  el doble (la probabilidad se dobla antes del tope de 55).
+- **Rey de la Calle**: con dos K.O.T.S., las noticias del torneo te llaman así para siempre.
+
+### El vestuario
+
+Siete toques seguidos (menos de 1,5 s entre uno y otro) al octógono del emblema en la ficha del
+peleador abren el móvil en una app escondida, "Vestuario", que desde entonces se queda: golpes
+lanzados y encajados, tiempo en la jaula, kilómetros corridos (4 a 9 por sesión), agua sacada en
+la báscula, sesiones, pesos fallados y secretos encontrados, y unos créditos sin nombres. Se
+propuso en la isla de la cámara del móvil; acabó en el emblema porque es un octógono de verdad,
+que era lo que el jugador había dicho ("tocar 7 veces el octágono").
+
+Los trece logros secretos salen en la app de logros, aparte y como "???" hasta conseguirlos. La
+partida guarda los contadores nuevos sin cambiar de versión (todos tienen valor por defecto).
+
+`test/huevos_test.dart` (30 casos) y `test/pantallas_360_test.dart` (el vestuario por los siete
+toques y la retirada con el cinturón, a 360 dp).
+
+## Peso por peso: mosca, gallo, semipesado y pesado, y la revisión de los ocho (noviembre de 2026)
+
+El jugador: "arregla, añade y corrige los pesos que faltan por repasar, uno a uno,
+pacientemente, como hemos hecho antes; después fíjate que estén todos los españoles (Artur
+Kurtaev, Basco...). Por último revisa uno por uno y tranquilamente todos los pesos, que todo
+esté correcto y haya el máximo de peleadores posibles en todas las compañías".
+
+**La base pasa de 6.176 a 11.659 peleadores.** Tres pasos: la pasada entera de los cuatro pesos
+que faltaban (hasta 7.728), los españoles que no salían en ninguna fuente (12) y quien pelea en
+las promotoras del juego desde 2025 y no estaba (3.919).
+
+| Peso | Antes | Tras su pasada | Ahora | UFA |
+|---|---:|---:|---:|---:|
+| Mosca | 304 | 761 | 1.362 | 29 → 63 |
+| Gallo | 471 | 1.198 | 1.916 | 35 → 99 |
+| Pluma | 1.408 | 1.422 | 2.155 | 102 |
+| Ligero | 1.622 | 1.628 | 2.279 | 107 |
+| Wélter | 1.179 | 1.179 | 1.704 | 93 |
+| Medio | 702 | 699 | 1.029 | 89 |
+| Semipesado | 257 | 425 | 623 | 29 → 55 |
+| Pesado | 233 | 416 | 591 | 26 → 56 |
+
+### 1. Los cuatro pesos que faltaban
+
+Mismas herramientas y reglas que el ligero, el pluma, el wélter y el medio; lo propio de cada
+peso, en `tool/ligero/{mosca,gallo,semipesado,pesado}.py` y `manual_<peso>.tsv`.
+
+- **Fuentes**: Fight Matrix, divisiones 8, 7, 2 y 1 (número del 1-11-2026: 850 moscas, 1.376
+  gallos, 374 semipesados y 418 pesados con su ficha); Sherdog, unas 2.000 fichas de la búsqueda
+  y el rastro de los 557 de la base sin fuente; los carteles de títulos de 32 promotoras desde 2024
+  (`titulos.py`); y ufc.com, el top 15 y el campeón del 12-11-2026.
+- **Campeones**, de su última pelea profesional por el título, solo de hombres (los últimos
+  títulos mosca de la PFL, Oktagon, DEEP Jewels y Jungle Fight, y varios del gallo, son
+  femeninos). Mosca: Joshua Van (UFA), Joshua Pacio (ONE: su "paja" es de 125 libras), Tony
+  Laramie (Rizin), Anatoliy Kondratyev (ACA), Zhalgas Zhumagulov (Oktagon), Nicolas Leblond (CW),
+  Ryoga Arimoto (Shooto: cayó en el Road to UFC y sigue) y otros trece. Gallo: Petr Yan, Nawras
+  Abzakh (PFL; Marcirley Alves, ganador del torneo de 2025, pelea ya en el pluma), Avazbek
+  Kholmirzaev (ONE), Danny Sabatello (Rizin), Josiel Silva (ACA), Vitalii Yakymenko (KSW), Igor
+  Severino (Oktagon), Miljan Zdravković (FNC; la base lo tenía en el pluma de KSW), Abdul Kamara
+  (Fury; lo tenía en el mosca) y otros catorce. Semipesado: Carlos Ulberg, Corey Anderson, Muslim
+  Magomedov, Bartosz Leśko, Makhmud Muradov (Oktagon; la base lo tenía en el medio), James Webb
+  (CW; en la base, "James Webber") y ocho más. Pesado: Ciryl Gane ("Cyril" en la base), Vadim
+  Nemkov, Anatoly Malykhin, Alikhan Vakhaev, Stefan Vojcak, Will Fleury (Oktagon; la base lo tenía
+  en el semipesado) y diez más. Vacantes, porque su campeón pelea ya en otra parte (hace de
+  campeón el mejor): por ejemplo, el mosca de WOW (Fabià Sintes está en la UFC desde septiembre) o
+  el gallo de DEEP (Jinnosuke Kashimura, en Rizin). Muhammad Mokaev, campeón mosca de Brave, pelea
+  en el gallo de WOW.
+- **Un campeón sin puntos de Fight Matrix** entraba con nivel de peleador de circuito (56-64):
+  Muhidin Abubakar, campeón de los UAE Warriors con 14-1, quedaba en 64 con la liga en 70.
+  `aplicar.campeones_al_nivel` lo sube al de los cinco mejores de su liga, con su forma.
+- **Nombres retocados** de la copia de abril, con sufijos inventados: "Gouki Nakanoda" es Goki
+  Nakano, "Simon Suzukawa" Shimon Suzuki, "Kosei Suginoda" Kousei Sugino, "Marthin Hamlin" Marthin
+  Hamlet, "Lukasz Brzezinski" Łukasz Brzeski (UFC). Otros eran duplicados de alguien que ya
+  estaba: "Tom Aspinwall" (Tom Aspinall), "Sergey Spivan" (Serghei Spivac), "Patrick Routledge"
+  (Paddy Rutledge), "Samuel Kristanek" (Samuel Krištofič). Y retirados con nombre cambiado:
+  "Shogun Ruano" (Mauricio Rua), "King Moh" (Muhammed Lawal), "Minowa 3000".
+- **Reales en el peso que no es**, según la clase de su ficha de Sherdog de hoy: Pavel Vitruk y
+  Azamat Kerefov estaban de pesados (son pluma y mosca), Rashid Magomedov (26-6-1, ligero) de
+  semipesado, Jack Shore (pluma de la UFC) de gallo en KSW; Johnny Walker, Vitor Petrino, Kennedy
+  Nzechukwu, Ryan Spann y Alexander Poppeck suben al pesado de la UFC, y Reinier de Ridder al
+  semipesado. Unos setenta, cada uno a su peso y a la liga de su última pelea. El "Super
+  Heavyweight" de Sherdog (Pudzianowski) es pesado.
+- **Retirados hace años** que seguían: 51 (Fedor Emelianenko, Kazushi Sakuraba, Jeff Monson,
+  Takeya Mizugaki, Liam McGeary...), y Rodtang, de muay thai, con un 16-2 de MMA inventado.
+- **Repetidos con el nombre al revés**, que Sherdog y Fight Matrix escriben distinto ("Song
+  Yadong" y "Yadong Song", "Kang Ji Won" y "Ji Won Kang", "Zhang Mingyang", "Hu Yong", "Kwon Won
+  Il"): `tool/ligero/al_reves.py` los caza en toda la base (mismas palabras y mismo récord).
+- **Paul Craig** era el campeón del semipesado de KSW en la base; pelea en la UFC.
+
+### 2. Los españoles
+
+- **No falta ninguno de las fuentes**: `revisar_espanoles.py` en los ocho pesos, con las 1.891
+  fichas españolas de Sherdog y la bandera española de Fight Matrix: 83 moscas, 180 gallos, 231
+  plumas, 256 ligeros, 201 wélteres, 66 medios, 40 semipesados y 20 pesados, todos en la base.
+- **Artur Kurtaev** (Sutemi MMA, amateur 1-2) está en el medio de la AFL con 0-0 profesional, y
+  **Jesús Basco** en el wélter de WOW con 3-2, los dos al día con su ficha.
+- **Por gimnasio**: `tool/ligero/gimnasios.py` recorre el buscador de Sherdog por asociación. Con
+  los 237 gimnasios de los españoles conocidos (Sutemi, Union MMA, Circus Arena...) salen 1.983
+  peleadores; de los 836 sin ficha, 12 españoles en activo que no estaban en ninguna fuente
+  (Bentejui Santana 5-0, Cristo de León 4-0, Steven Almeida, amateurs de Neofight MMA...). Entran
+  en la AFL. Los demás son extranjeros que entrenan en España, inactivos o mujeres.
+
+### 3. El máximo de peleadores en cada compañía
+
+Fight Matrix solo trae a quien tiene ranking: un debutante de Naiza, de JCK o de la Octagon
+kazaja no salía en ninguna parte. `tool/ligero/carteles_altas.py` lee los carteles de las 33
+promotoras del juego en Sherdog desde 2025 (10.147 peleas) y da de alta a quien falta:
+profesional, con pelea desde 2025, en el peso de su ficha y en la liga del juego de su última
+pelea. **Entran 3.919**: Octagon 449, Alash Pride 393, Naiza 277, ACA 246, LFA 189, Cage Warriors
+182, Shooto 173, DEEP 173, OFC 168, Fury 156, Jungle Fight 148... Todas las compañías crecen
+salvo M-2 (M-1 no tiene carteles recientes), la liga africana y WOW y la AFL, que ya estaban
+completas.
+
+- **Las mujeres**: Sherdog no dice el sexo, y la lista de nombres de `mujeres.py` no reconocía los
+  japoneses, chinos ni kazajos. Tampoco servían los grupos de rivales: un cartel mal emparejado
+  une a hombres y mujeres, y Lucia Szabova acababa en un grupo de 5.535. Se vota por rival
+  directo, en varias rondas (es mujer quien tiene nombre de mujer, peleó en el peso átomo o ya se
+  conocía, y quien tiene más rivales mujeres que hombres conocidos), con la lista de nombres
+  ampliada y unas treinta semillas revisadas a mano (Sora Sugiyama, Sukai China, Malgorzata
+  Popowicz, Altynay Mergenbay...): 746 mujeres fuera.
+- **Su nivel**: sin puntos de Fight Matrix, generar.nivel les daba nivel de circuito (56-64), y
+  las 60 altas del pluma de la ACA hundían su media por debajo de Oktagon. Un debutante de la ACA
+  no es de circuito; Fight Matrix aún no lo puntúa porque ha peleado poco. `nivel_altas.py` mueve
+  el grupo de altas de cada liga y peso, con su forma, hasta 3 puntos por debajo de la media que
+  tenía la división: la parte baja de cada liga, en su escala. La escalera de ligas de los tests
+  se mantiene.
+- Fuera los que no tienen récord que poner (un empate o un combate sin resultado: 17).
+
+### Herramientas y arreglos
+
+- Nuevas en `tool/ligero/`: `listas.py` (qué buscar y bajar entre un paso y otro), `parecidos.py`
+  (el mismo con otra grafía: "Sumudaerji" / "Su Mudaerji"), `al_reves.py`, `gimnasios.py`,
+  `carteles_altas.py` y `nivel_altas.py`.
+- `aplicar.py`: `campeones_al_nivel`; los campeones y el top de la UFA se comparan sin tildes (el
+  de KSW se escribe "Leśko" en la base y no subía); una ficha de otro peso es otra persona en los
+  sin fuente; fuera los profesionales sin récord (Santiago Valencia Mondragon, debutante de Rizin,
+  entraba 0-0).
+- `rastro.py` busca también sin tildes: el buscador de Sherdog no encuentra a "Attila Végh" ni a
+  "Rafał Kijańczuk", y sí a "Attila Vegh". `sherdog.py buscar` ya no se cae con un récord vacío.
+  `cruzar.py` tomaba "AFL 4 - Arequipa Fight League" (Perú) por la Ansgar.
+
+### Límites, para no engañarse
+
+- **Los campeones de las vacantes y de las ligas sin título reciente** son el mejor por nivel.
+- **De los 557 sin fuente de los cuatro pesos, unos 320 no salen en Sherdog**: no se sabe si
+  siguen peleando. Se quedan, como en los demás pesos. Entre ellos quedan nombres con pinta de
+  inventados en M-2, AMK y Road FC.
+- **Las altas de los carteles** llevan el nivel de la parte baja de su liga, no el suyo: a quien
+  destaque lo pondrá en su sitio Fight Matrix en la próxima pasada.
+- **Alguna mujer puede colarse** entre las altas si ni su nombre ni sus rivales la delatan.
+- **WOW pierde entre 2,9 y 3,1 puntos en veinte años simulados** (cubre sus huecos con los
+  profesionales reales de la AFL): `test/world_sim_test.dart` le da un margen de 3,5; a las demás,
+  3.
+
+Tests nuevos: `test/peso_mosca_test.dart`, `peso_gallo_test.dart`, `peso_semipesado_test.dart` y
+`peso_pesado_test.dart` (tamaño, campeones, top 15 de la UFA, rankings, récords, escala y
+escalera de ligas, nombres y repetidos, retirados).
+
+## Últimos arreglos antes de publicar (noviembre de 2026)
+
+"Mejora el móvil y las redes sociales, número de seguidores más realistas, mejores noticias de
+prensa como en BeStar Football y botón de atrás en el móvil; la cruz de salir queda muy fea.
+Que al crear una carrera puedas elegir un peleador que ya existe, buscándolo por nombre. Que los
+peleadores tengan proyección: no me vale que uno aparezca en la IRC con 4-1 y 95 de media.
+Cambia los nombres un poco, como estaban antes, y los reales guárdalos como paquete de la
+comunidad, con las compañías igual. Y mira el sistema de paquetes de BeStar."
+
+### El móvil
+
+- **Barra de navegación propia** abajo, como la de un teléfono: Atrás (sale del panel, vuelve
+  una pantalla dentro de la app abierta o guarda el móvil), Inicio del móvil y Guardar el móvil
+  (flecha hacia abajo). Sustituye a la cruz de la barra de estado; el botón Atrás del sistema
+  hace lo mismo que el de la barra. La hora del juego (día y mes) va arriba a la izquierda.
+- **Inicio del móvil con resumen que se toca**: seguidores (abre Redes), marcas, próxima pelea
+  (Agenda) y la última noticia en dos líneas (Prensa).
+- `PhoneHubScreen.abrirApp(context, id)` abre otra app desde dentro de una.
+
+### Seguidores y redes
+
+Antes cualquier cosa daba miles de seguidores a cualquiera. Ahora:
+
+- **Lo que se gana escala con lo que ya tienes** (`Fighter.gainFollowers`): el valor nominal se
+  multiplica por `sqrt(seguidores / 150.000)`, entre 0,06 y 3. Un amateur con 600 gana decenas;
+  una estrella con millones, decenas de miles.
+- **Un objetivo según dónde peleas** (`Manager.seguidoresObjetivo`): `1.200 · e^(0,044 ·
+  prestigio)` por el puesto (campeón, top 5, top 15, sin ranking), el récord, el carisma, los
+  títulos y la prensa. Cada mes los seguidores se acercan a ese objetivo poco a poco, y cada
+  pelea los mueve según el resultado (`_seguidoresTrasPelea`).
+- Una carrera nueva empieza con 300-700, no con miles.
+- **Cuentas inventadas** (`lib/medios.dart`): los medios del juego (Última Hora MMA, La Jaula,
+  Octágono, Cuerpo a Cuerpo, Golpe Bajo, Récord MMA, Cage Report, Arena TV y Crónica
+  Local), un periodista de exclusivas, un pódcast, un analista y el
+  presidente de la UFA. Sustituyen a las cuentas reales que había (ESPN, Helwani, Rogan,
+  Tapology, Sherdog). Los me gusta salen de los seguidores de quien publica (`meGustaDe`).
+
+### Prensa, como en BeStar
+
+`lib/prensa.dart` y `lib/widgets/prensa_ui.dart`: cada noticia tiene medio, firma, importancia
+(1 a 5), antetítulo, titular, entradilla, cuerpo, cifras y lo que dicen otros medios. La crónica
+de cada pelea (`cronicaDePelea`), la previa al aceptar una (`previaDePelea`), los fichajes y las
+breves, que salen de las noticias de siempre. La app Prensa tiene portada (la más importante de
+las últimas), lista y página de noticia; el globo de la app cuenta las no leídas. Se guardan las
+últimas 60 (`kNoticiasEnArchivo`).
+
+### Elegir un peleador que ya existe
+
+Al crear la carrera, "¿Cómo empiezas?": crear el tuyo (recomendado, es la gracia del juego) o
+elegir uno de la base con un buscador por nombre (sin acentos, hasta 40 resultados). Con
+`Manager.empezarConPeleadorExistente()` el elegido empieza donde está: en su liga, con su puesto,
+un contrato de tres peleas, su cinturón si es campeón y los seguidores que le tocan. Uno de la DWC
+empieza como agente libre; uno sin peleas, como cualquier amateur (Mundial Amateur). Sale de la
+base para que no esté dos veces en el mundo, y conserva su número (al sacarlo, la liga cerraba
+el hueco y la noticia decía "número 1" con el ranking poniéndolo segundo:
+`Manager.respetarPuestoDelJugador`). Su reputación en prensa va con su liga y su puesto: un top 5
+de la UFA no empieza "emergente". `test/peleador_existente_test.dart`.
+
+### Proyección
+
+La causa del "4-1 con 95": las divisiones con menos de quince peleadores con ranking se
+rellenaban con peleadores inventados calibrados a la escala antigua (hasta 95 por atributo).
+
+- **El relleno entra al nivel de su división** (media de la división, o de la liga, menos 3,
+  ±3; atributos entre 35 y 92) y con récords que tocan al prestigio de la liga. Antes de
+  inventar a nadie se suben los reales sin ranking de esa división.
+- **Cada peleador tiene su techo** (`asignarProyeccion`, `proyectarBase`): siempre el mismo para
+  el mismo peleador (sale de su nombre). Unos tienen mucho margen y otros casi nada. Nadie pasa
+  de 96 (`kTechoDelMundo`).
+- **Mejoran poco a poco** (`evolucionar`): hasta los 31 años, una parte del margen que les queda
+  cada año (más de jóvenes), nunca más de 4 puntos por año. Las promesas nuevas también.
+- `test/proyeccion_test.dart`: techos distintos, jóvenes que suben y veteranos que bajan, el
+  relleno a su nivel y, tras diez años, nadie con seis peleas o menos en la élite.
+
+**El mundo a veinte años, otra vez en equilibrio.** Con la mejora hasta los 31, la batería
+completa encontró que la UFA subía 3,3 puntos de media en veinte años simulados (el tope es 3).
+Medido año a año: la UFA no ficha fuera, así que perdía más gente de la que reponía (de 664 a
+317) y se quedaba solo con la élite; y la PFC y la ACL subían casi 3 porque los fichajes de fuera
+llegaban con un techo de 3 a 6 puntos por encima de su división, que antes no alcanzaban.
+
+- La UFA ficha primero de sus canteras, como siempre; si con eso no llega a tres cuartas partes de
+  su plantilla, completa con hasta cuatro fichajes de fuera por división y año, que entran por la
+  parte baja. Se queda en unos 450.
+- Los fichajes de fuera llevan la proyección de cualquiera de su edad (`asignarProyeccion`).
+- De los 27 a los 31 se gana oficio, pero menos (0,3 a 1,5 de margen, no 0,5 a 2,5), y las
+  promesas crecen un poco menos (la cola alta sobre todo).
+
+| Veinte años | UFA | PFC | ACL | Oktagen | Combate | WOW | AFL | Mundo |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Antes | +3,9 | +3,7 | +3,2 | +0,8 | −0,3 | −1,8 | +0,1 | +0,7 |
+| Ahora | +1,3 | +2,3 | +1,8 | −0,1 | −0,1 | −2,4 | −0,3 | +0,2 |
+
+### Nombres retocados y el paquete de los reales
+
+**La base se publica con los nombres retocados**, como en abril, y los reales van aparte en un
+paquete de la comunidad (`paquetes/nombres_reales.json`), que no forma parte del juego.
+
+- `tool/nombres/retocar.py cambiar` retoca la base: reutiliza el nombre de abril de 2.110
+  peleadores (Ilia Topurava, Islam Makhanov, Tom Ashfield; menos los que solo cambiaban el
+  nombre de pila, como Cyril Gane) y, para el resto, busca otro apellido real de la base que
+  empiece igual (Soto → Sotelo, Park → Parker) o empalma el apellido con un final real que siga a
+  las mismas letras (Figuer + edo), con la misma última letra para no mezclar idiomas. Ninguno
+  coincide con un nombre real de la base ni con otro retocado. El apodo que lleva el apellido
+  cambia con él. Escribe `tool/nombres/cambiados.tsv` (real, retocado, apodos) y el paquete.
+- **Para peinar la base otra vez**: `retocar.py reales`, peinar con `tool/ligero`, y
+  `retocar.py cambiar` (se niega a retocar una base ya retocada). `retocar.py paquete` rehace el
+  paquete y `muestra` enseña unos cuantos al azar.
+- **Las promotoras**: ya iban retocadas salvo una; la Ansgar Fighting League pasa a **Ansgard
+  Fighting League**. El paquete trae los 38 nombres y siglas reales (UFC, PFL, ONE, RIZIN, KSW,
+  ACA, la AFL de Ansgar…).
+- `lib/nombres_reales.dart` (el mapa de abril con los reales) sale del juego: ahora es
+  `tool/nombres/nombres_abril.dart` y solo lo leen las herramientas. Con él se va
+  `Manager.ponerNombresReales`.
+- Las cuentas del Mundial Amateur y del KOTS que coincidían con peleadores reales (Zelim
+  Imadaev, Ruslan Magomedov, Michal Oleksiejczuk…) se cambian por nombres inventados.
+
+### Paquetes de la comunidad
+
+Es el sistema de BeStar Football (`draft_to_glory_flutter`, `logic/content_packs.dart`), que
+funciona bien: lectura que nunca rompe el juego (JSON roto, formato ajeno, nombres con caracteres
+que romperían el guardado o las claves `UFA_peso`, largos excesivos, entradas incompletas: todo
+se explica y se descarta), vista previa antes de instalar (qué cambia, qué no existe en el juego,
+qué choca), paquetes que se activan, se ordenan (manda el de más abajo) y se quitan, y los
+cambios del editor por encima de todos. Lo que no hace falta aquí es su "aplicar y reiniciar":
+este juego ya sabe renombrar una partida al cargarla (`nombreOriginal`,
+`renombrarPeleadores`).
+
+- `lib/paquetes.dart`: formato `mma-manager-pack` v1 (peleadores por su nombre en el juego, con
+  nombre y apodo; promotoras por sus siglas en el juego, con nombre y siglas), `fusionarPaquetes`
+  (sin nombres repetidos: el juego distingue a los peleadores por nombre) y `ServicioPaquetes`
+  (guardado comprimido en las preferencias, descarga por https con tiempo y tamaño acotados).
+- `lib/paquetes_screen.dart`, en Ajustes junto al editor: pegar un paquete, descargarlo de un
+  enlace, activar, ordenar, quitar, y copiar los cambios propios del editor como paquete.
+- `NameOverrides` lleva ahora la capa de los paquetes: `generateDatabase()` sale ya con los
+  nombres que se ven (después de fijar el techo por el nombre del juego), los apodos se
+  devuelven al quitar el paquete (`Fighter.apodoOriginal`, guardado en el mundo), y
+  `League.siglas` son las siglas que se enseñan (`acronym` sigue siendo la clave interna).
+  Las noticias, las redes, las traducciones (`t`) y las tarjetas de eventos pasan por
+  `NameOverrides.textoVisible`: "la UFA" sale "la UFC" con el paquete puesto.
+- **La partida guarda las ligas con su nombre de fábrica** (`ligaCanonica`/`ligaVisible`): una
+  partida no depende de los paquetes que hubiera al guardarla.
+- **Los tests corren con el paquete de los reales puesto** (`test/flutter_test_config.dart`, solo
+  los peleadores), porque se escribieron con los nombres reales; lo que se publica se prueba sin
+  él en `test/nombres_y_paquetes_test.dart`: ni un nombre real en la base, el paquete los cubre a
+  todos, instalar y quitar, orden, editor por encima, guardado comprimido, una partida guardada
+  con el paquete que se carga sin él, paquetes rotos y la pantalla.
+
+### Límites, para no engañarse
+
+- **Las partidas empezadas con los nombres reales** (solo existen en los móviles de pruebas)
+  conservan su mundo con los reales; al rellenar plantillas pueden entrar los mismos peleadores
+  con el nombre retocado. Una carrera nueva no tiene el problema.
+- **Unos pocos retoques suenan forzados** (Cangianielano, Watanarte): salen del empalme cuando no
+  hay un apellido parecido en la base. Los importantes son los de abril, hechos a mano.
+- **Los textos ya guardados** (noticias, redes) se quedan con los nombres que tenían al
+  escribirse; solo las siglas y los nombres de las promotoras se retocan al enseñarlos.
+- **Un paquete cambiado con una carrera abierta** renombra las promotoras en el acto y a los
+  peleadores la próxima vez que se carga la partida (la pantalla lo avisa).
+- **La AFL va retocada como las demás** (decisión del jugador, 12-11-2026: "como estén las
+  otras"): Ansgard Fighting League en el juego, la real en el paquete.
+
+## El nombre y las marcas (13 de noviembre de 2026)
+
+"Arregla el tema del nombre, que en todos lados ponga BeStar MMA; las marcas, cámbiales el nombre."
+
+- **El juego se llama BeStar MMA** (escrito siempre así): pantalla de título, título de la app,
+  etiqueta de Android, web (`web/index.html`, `web/manifest.json`, con descripción propia en vez de
+  "A new Flutter project"), licencias, créditos, textos legales y `docs/store_listing.md`.
+  `kNombreDelJuego` en `lib/main.dart`. No cambian el identificador de la app
+  (`com.mmamanager.game`), el nombre del paquete Dart ni el formato `mma-manager-pack`: son
+  internos. El icono sigue diciendo "MMA".
+- **Ningún patrocinador lleva una marca real.** 44 nombres cambiados en `Manager` (Nike Fighting →
+  Kinetik Fighting, Red Bull Athletes → Bisonte Energy Athletes, Rolex → Chronos, Puma → Pantera…)
+  y las menciones a redes sociales reales en sus textos. Una partida guardada con un patrocinador
+  de nombre antiguo lo conserva hasta que venza.
+- **Visto al capturar para la campaña** (sin arreglar): en el cartel previo al combate, un apellido
+  largo (Nurlanovich) se parte en dos líneas; y "Saltar al día de la pelea" dejó de avanzar a
+  cuatro días del combate en una carrera de prueba.
+
+## Realismo y profundidad: seis sistemas nuevos (19 de noviembre de 2026)
+
+"Añádelo todo uno a uno y que se quede perfecto integrado." Seis piezas, cada una con su archivo
+sin interfaz, su sección en `Manager`, su guardado y sus tests (`test/comision_test.dart`,
+`test/realismo_test.dart`, `test/pantallas_realismo_test.dart`).
+
+- **Suspensión médica** (`lib/comision.dart`). Había un campo `medicalClearanceWeeksLeft` que nunca
+  se activaba; ahora es `suspensionMedica`. Tras un KO, 60 días; con la cabeza destrozada, 90; el
+  segundo KO en un año o uno brutal, "hasta alta médica" (180 días, o 60 si pasas las pruebas
+  neurológicas, que a veces encuentran algo). TKO por cortes 30, sumisión 14, y quien gana o
+  pierde a los puntos con mucho daño, de 14 a 45. Mientras dura no llegan ofertas, y un callout o
+  una revancha se ponen para después. Los rivales del mundo descansan cuatro meses tras un KO.
+- **Antidopaje** (`lib/comision.dart`). Controles por sorpresa (la UFA cada dos o tres meses, las
+  grandes de vez en cuando, las regionales pequeñas nunca) y tras cada pelea en las ligas de
+  prestigio 25 o más. El resultado tarda semanas. Un ciclo (evento "Algo para recuperar", más
+  frecuente con años, dos derrotas o la moral baja) entrena un 35% mejor y recupera antes, y da
+  positivo al 85% mientras dura y menos según se va el rastro. Sin tomar nada, un suplemento
+  contaminado puede dar positivo (más con una marca de suplementos o dieta de volumen). El
+  positivo se decide: aceptar (rebaja de un cuarto) o recurrir (el contaminado se gana al 70%; el
+  ciclo, al 10%). Trae la sanción (6 o 12 meses, el doble si reincide), la victoria sin resultado,
+  multa del 20%, el cinturón, seguidores, prensa, promotora y, si fue a propósito, la mitad de
+  las marcas.
+- **Peleas con poco aviso.** Ya existían como evento; ahora la oferta de última hora puede traer a
+  alguien por encima de ti en el ranking, la pelea queda marcada (−3% de forma por llegar sin
+  campamento entero) y la promotora te lo agradece ganes o pierdas. En las últimas semanas el
+  rival puede caerse: con sustituto (que llega sin campamento, −5% de forma) decides; sin él, se
+  cancela y cobras la parte fija, como en las grandes.
+- **La cabeza** (`lib/mente.dart`). `Fighter.dudas` (0-100): un KO deja 32 (45 si fue brutal), un
+  TKO 14, una sumisión 8, una decisión 5, y dos derrotas seguidas suman. Ganar las deja en el
+  40%, el tiempo las baja (el doble con psicólogo en tu gimnasio) y el psicólogo de la Clínica
+  quita 15 por sesión. En el motor entran donde la moral, sobre la iniciativa: hasta −12%. Una
+  racha de tres o cinco victorias suma un 2-3%. Las dudas de un rival se leen de su historial y se
+  avisan en su ficha.
+- **Dónde se pelea** (`lib/sede.dart`). Cada pelea tiene ciudad: la UFA y la PFC van de gira, las
+  demás pelean en su región. En casa el motor te da un 2% y los jueces, solo en los asaltos que el
+  primer criterio no separa, se dejan llevar por la grada; en casa de una liga regional, el de
+  casa es el rival. Con cinco horas o más de diferencia hay jet lag (−4/−6 de cardio y −2 de
+  striking) y por encima de 1.500 metros falta el aire (−8); llegar diez días antes cuesta dinero y
+  los últimos entrenamientos rinden un 15% menos, pero quita el jet lag y deja la altitud en −3. Se
+  aplica en el pesaje, como el corte, y se devuelve al terminar. La taquilla de casa mira tu país
+  (`paisDelJugador`, España salvo con un peleador existente de una liga regional): la liga
+  latinoamericana ya no cuenta como casa para un español.
+- **El equipo** (`lib/equipo.dart`). Cada gimnasio tiene de 3 a 5 compañeros del mundo, siempre los
+  mismos para el mismo gimnasio, de su región y del nivel de su categoría (tu gimnasio propio
+  atrae a gente de tu país). Son sparrings gratis con el techo del gimnasio (en el del barrio no
+  hay nadie de cinco estrellas), sus peleas llegan como momentos y un cinturón en el gimnasio sube
+  la moral. Si la promotora te ofrece a un compañero, rechazarlo no tiene castigo; aceptarlo lo
+  saca del equipo y lo deja de rival.
+
+### Límites, para no engañarse
+
+- El país de los rivales no existe en la base: en las ligas de gira nadie es "de casa" salvo tú.
+- Los textos nuevos están en español directo (deuda de la tarea de traducción); el evento de la
+  tentación sí va en los tres idiomas porque el catálogo lo exige.
+- Medido con 2.000 peleas iguales (72 contra 72, táctica equilibrada): sin nada, A gana el 49,7%;
+  en casa, el 53,6%; con las dudas de un KO (32), el 45,9%; con dudas fuertes (60), el 41,9%; sin
+  campamento (−5% de forma, el sustituto de última hora), el 42,6%. Son empujones, no ventajas de
+  nivel. No está medido en una carrera larga.
+
+## Realismo, segunda tanda: nueve sistemas más (19 de noviembre de 2026)
+
+"Hazlas todas una a una, que queden perfectas; la 5 en las promotoras que lo hagan, e incluso el
+reality que da acceso a la UFC." Tests: `lesion_pelea_test`, `estadisticas_test`, `torneos_test`,
+`boxeo_test`, `nacionalidad_test`, `vuelta_y_cara_test` y capturas en `pantallas_realismo_test`.
+
+- **Lesiones en la pelea** (`lib/lesion_pelea.dart`). Cada minuto, cada uno puede romperse la mano,
+  el pie o una costilla (de pie) o la rodilla y el hombro (en el clinch y el suelo), más los
+  cuerpos de cristal. Con resistencia 70, cerca del 5% de las peleas que llegan al final. Se sigue
+  peleando peor (golpeo, ritmo y aire); una rodilla para la pelea una de cada cuatro veces ("TKO
+  (Lesión)", que no suspende ni quita barbilla). Después, baja de semanas o meses, médico y
+  posible secuela. El dado de lesiones es aparte del de la pelea: con semilla, la misma pelea.
+- **Estadísticas oficiales** (`lib/estadisticas.dart`). Golpes significativos conectados y
+  lanzados, derribos e intentos, caídas, sumisiones y control, en cada `FightRecord` y sumados en
+  la ficha (por minuto, precisión, defensa, derribos cada 15). Los lanzados salen de los
+  conectados y una precisión deducida del golpeo, la forma y la lectura del rival; un derribo
+  defendido cuenta como dos intentos (cadena). Medido: 38-55% de precisión de golpeo, como la UFC.
+- **Elegir rival.** En el top 15 sin ser campeón, la promotora ofrece hasta tres: su propuesta, el
+  salto (hasta cinco puestos por encima), la bolsa (el más mediático, +30%) y la cómoda (alguien
+  por debajo, −10%). No cuando la pelea viene decidida (doble cinturón, revancha, otro peso).
+- **Superpeleas.** Al campeón de una grande que ya ha defendido, a veces (18% de sus ofertas), el
+  campeón de su peso en otra grande. Cinco asaltos, bolsa +60%, sin cinturón ni ranking; ganar da
+  reputación, seguidores y prensa. Rechazarla no se castiga.
+- **Torneos** (`lib/grand_prix.dart`). Solo en las que lo hacen: la temporada de la PFC (marzo, un
+  millón) y el Grand Prix de Rizen (junio, 400.000). Ocho del peso sin el campeón, cuadro
+  sembrado, las peleas del jugador son normales de su liga y las demás se resuelven por nivel.
+  Rechazar una pelea del torneo es dejarlo; si caes o lo dejas, se pelea hasta el final sin ti.
+- **La Casa de la UFA** (`lib/reality.dart`). En enero, a veces, casting para profesionales de
+  21 a 32 años con 3 peleas fuera de las grandes. Pelea de entrada, cuartos y semifinal a dos
+  asaltos sin récord (exhibiciones); la final, oficial en la UFA. Ganarla da contrato con la UFA;
+  a un finalista se le ficha el 55% de las veces y a un semifinalista el 20%.
+- **Boxeo** (`lib/boxeo.dart`). A una estrella de una grande (top 3, 400.000 seguidores) la llama
+  el boxeo cada pocos años: doce asaltos contra un campeón inventado, por millones (la UFA se queda
+  el 30%). Se simula asalto a asalto con otra fórmula: el golpeo de MMA vale menos y el cardio no
+  llega. Medido: un 70 pierde casi siempre por KO; un 85 gana el 6% y cae por KO el 10%; un 92 gana
+  una de cada tres. Récord de boxeo aparte.
+- **Nacionalidad** (`lib/nacionalidad.dart`). Se deduce una vez y se guarda: por el nombre de pila
+  (las culturas de `name_pools.dart`) y la región de la liga; en las grandes, si el nombre no lo
+  dice, con el reparto de las grandes reales. El público de la sede es de quien es de allí, el
+  cartel y el ranking enseñan el código de país y tu gimnasio propio atrae a compatriotas.
+- **Volver de la retirada.** En la pantalla de legado, "Esperar una llamada": pasan uno o dos años
+  de verdad (edad, declive, el mundo sigue) y, si tu nombre vende, llega una oferta de dos peleas.
+  No con 40 años ni con la barbilla rota; a la tercera espera ya no llama nadie. Volver quita la
+  carrera del salón de la fama hasta la siguiente retirada.
+- **El cara a cara.** En la semana de pelea de las ligas con cámaras, una vez por pelea (más
+  seguro con rivalidad, título o trash talk): plantar cara vende la pelea (+5% de bolsa), a veces
+  acaba en empujón con multa del 10% y, rara vez, en tangana (multa del 20%; la comisión suspende
+  la pelea una de cada cuatro). Menos disciplina, más tangana.
+
+### Límites, para no engañarse
+
+- La nacionalidad deducida falla con nombres que no están en las listas (con el paquete de los
+  nombres reales, a veces se ve un "USA" donde no toca).
+- Los textos nuevos están en español directo.
+
+## Realismo, tercera tanda: nueve sistemas más y la carrera de entrenador (20 de noviembre de 2026)
+
+"Hagámoslas todas con paciencia; la 8 muy completa, reusa todo lo que puedas y añade más."
+Tests: `test/tanda3_test.dart` y capturas `tanda3_*` en `pantallas_realismo_test`.
+
+- **Reglas de cada promotora** (`lib/reglas.dart`). ONI pesa por hidratación (no se corta agua; el
+  límite sube un 5,5%; el campamento avisa de si llegarás), permite rodillazos al suelo y puntúa la
+  pelea entera. Rizen: golpes al suelo, ring y pelea entera. DEPTH: ring. En el motor, los golpes
+  al suelo suben el daño desde arriba y castigan el derribo fallido; el ring dificulta el derribo; la
+  pelea entera suma la ventaja de todos los asaltos con el criterio y el error de cada juez. Medido:
+  entre dos iguales sin ranking, ninguna regla mueve el reparto fuera del 42-58%.
+- **Plan de pelea** (`lib/plan_de_pelea.dart`). Llevarle al suelo, hacerle correr, a por su barbilla o
+  buscar la sumisión, eligiendo con sus números y los tuyos a la vista. Su punto más débil da hasta
+  un +4,5% de forma (el segundo, la mitad), según con qué lo ejecutes y si lo has trabajado 12 días;
+  su punto fuerte resta un 2%.
+- **Cuotas** (`lib/cuotas.dart`). Con la curva medida del motor (3 puntos de nivel: 30%; 6: 17%;
+  10: 5%), el público, las dudas, la racha y un 5% de margen. Ganar de tapado (2,50 o más) da
+  reputación, prensa y seguidores; perder de gran favorito (1,35 o menos) cuesta.
+- **Puja.** Con nombre, hasta tres promotoras a la vez: se mira cada una, decir que no a una deja la
+  siguiente y tener otra que paga más es un motivo de la palanca en la mesa (+12; +6 si solo hay
+  otras).
+- **Libra por libra** (`lib/libra_por_libra.dart`). Top 10 de las grandes (prestigio 48 o más) por
+  nivel, cinturón, puesto, racha y récord, en una página de Ranking. Entrar, subir y el número 1 son
+  noticia; el número 1 va al palmarés.
+- **Operarse o no.** La mano, la rodilla o el hombro de una pelea piden decidir: cirugía (+50% de baja,
+  de 3.000 a 15.000 sin seguro, sin secuela) o rehabilitación (secuela un 60% más probable). En la
+  Clínica se operan las crónicas.
+- **Escándalos.** Fotos de fiesta, pelea en un bar o un mensaje polémico, cada uno con su decisión.
+  Salen ~0,3% por avance, el triple con vida social y con poca disciplina; la mitad con 80 de
+  disciplina. Multas, promotora, marcas que se van y seguidores.
+- **Carrera de entrenador** (`lib/entrenador.dart`, `lib/elegir_pupilo_screen.dart`). Al retirarte,
+  "Ser entrenador": eliges entre promesas de 18-24 años con pocas peleas (primero de tu país) viendo su
+  techo. El pupilo pasa a ser el peleador de la partida y sale del mundo; lo suyo empieza de cero
+  (contrato, marcas, rivales, sanciones, torneos) y lo tuyo se queda (dinero, gimnasio, negocios,
+  equipo). Tu especialidad (lo que mejor hacías) sube hasta un 35% el entrenamiento de esa categoría,
+  más un 10% de oficio; vas en la esquina si curas mejor que la contratada; la confianza sube con las
+  victorias y baja con derrotas y sobreentrenamiento, y por debajo de 15 el pupilo se plantea irse.
+  Tu establo (los compañeros de gimnasio) mejora contigo cada año y sus cinturones cuentan como
+  tuyos. Sueldo mensual del gimnasio, entrenador del año, historial de pupilos y, al colgar la
+  pizarra, entrada en el salón de la fama como entrenador. Cuando el pupilo se retira o se va, se
+  elige otro.
+- **Campeonato nacional** (`lib/nacional.dart`). En septiembre, a quien pelea por debajo de las
+  grandes: los cuatro mejores de su país y su peso, semifinal y final oficiales (cuentan en el récord
+  de los dos), 15.000 de premio y el título al palmarés.
+
+### Límites, para no engañarse
+
+- Ojo con medir el motor con dos peleadores ranqueados: la esquina del rival sale de su puesto y la
+  tuya es la contratada, así que dos iguales con ranking no van al 50%. Es de antes y es a propósito.
+- Lo de entrenador está probado con tests y capturas, no con una carrera de entrenador entera.
+
+## El modo entrenador, a fondo (20 de noviembre de 2026)
+
+"Sigue añadiendo y mejorando el modo entrenador, tan completo como el otro." Lo que tenía el peleador
+y le faltaba al entrenador, y cómo queda (`test/entrenador_test.dart`, capturas `tanda3_*`):
+
+- **Progresión.** Experiencia = peleas dirigidas + 6 por campeón + 4 por premio + 2 por pupilo. Ocho
+  niveles (Ayudante, Entrenador, Entrenador jefe, Maestro); cada nivel da un método, el equivalente
+  de las habilidades pasivas: lectura de rivales (plan ×1,5), gestión del peso (+0,2 a la ayuda con
+  el peso), preparación física (+1 de recuperación y −20% de lesiones entrenando), psicología (dudas
+  al doble de rápido y −30% de confianza perdida), esquina de élite (+6 de cura y aire), disciplina
+  (+15% de obediencia), ojeador (mejores promesas y +2 de establo) y motivador (+50% de confianza y
+  +5 de moral al ganar). Subir de nivel se avisa al cerrar la pelea.
+- **Obediencia en la pelea.** El pupilo no siempre hace lo que dices desde la esquina: de 0,35 a 1,
+  según la confianza, su disciplina y el método de disciplina. Cuando no hace caso pelea con la IA y
+  la narración lo cuenta.
+- **Los pupilos que se van siguen vivos.** Al dejarle ir (desde la ficha), o si se va a otro
+  gimnasio, vuelve al mundo con su liga, su puesto y su cinturón. El que se retira entra en el salón
+  de la fama como cualquier peleador.
+- **El establo se gestiona.** App Equipo: fichar promesas (cupo de 2 a 8 según el nivel) y dejar ir.
+  Te sigue si cambias de gimnasio.
+- **Eventos de entrenador** (~1,2% por avance, con pausa entre decisiones): un gimnasio de élite te
+  ficha de entrenador jefe (+1.500 al mes), un gimnasio grande tienta a tu pupilo (convencerle depende
+  de la confianza y tu carisma), y un veterano del top 12 de una grande te pide que le entrenes (tu
+  pupilo pasa a tu establo).
+- **Edad y final.** El entrenador envejece; desde los 72 se habla de su sucesión y a los 76 cuelga la
+  pizarra.
+- **El carácter del pupilo**, por su disciplina y su carisma: rebelde (−8% de obediencia, la confianza
+  se mueve un 30% más), disciplinado (se mueve un 20% menos), showman (más seguidores al ganar y cara a
+  caras calientes) o trabajador.
+- **Logros.** Desde la Esquina, Forjador de Campeones, Maestro y Entrenador del Año.
+- **El menú** dice "Entrenado por…" en la tarjeta de continuar partida.
+- **App Equipo** en el móvil (solo entrenando): nivel y experiencia, métodos, establo con fichajes y
+  salidas, pupilos y campeones.
+
+### Límites, para no engañarse
+
+- Probado con tests y capturas; en el emulador no se ha jugado una carrera de entrenador (la partida
+  de pruebas no está retirada y no se ha tocado).
+
+
+
+## El descanso, los objetivos y los deberes, para los dos modos (20 de noviembre de 2026)
+
+"Añade más cosas y hazlo más completo; lo que sirva para la carrera de tu peleador, añádelo también."
+Tres sistemas que valen igual peleando que entrenando, y uno más para el establo
+(`test/esquina_test.dart`, `test/objetivos_test.dart`, capturas `tanda4_*`):
+
+- **El minuto de descanso** (`lib/esquina.dart`). Entre asaltos, la pantalla de la pelea pregunta qué
+  hacer: respira (recupera aire, pero el asalto lo pelea más medido), a por él (rinde más y gasta
+  aguante cada minuto), sin riesgos (el rival acierta menos, tú arriesgas menos) o ajuste (la lectura
+  de la esquina: poco y gratis). La esquina sugiere una, marcada en dorado, según los asaltos que
+  llevas y el aguante; si no eliges, o vas en automático, se hace la sugerida. Lo que rinde depende de
+  la esquina contratada (en modo entrenador, la tuya con sus métodos). El rival hace lo mismo con la
+  suya, que sale de su ranking con la misma escala que el taburete del motor: nadie gana por tener
+  esquina, solo por tenerla mejor o elegir mejor. Entrenando, el pupilo puede asentir y no escuchar
+  (la misma obediencia de la pelea). Dura un asalto.
+  Medido en 1.500 peleas entre dos 72 iguales, aplicando siempre el mismo consejo: con la mejor
+  esquina, respira 56%, a por él 52%, sin riesgos 52% y ajuste 53%; sin esquina, del 50% al 51%. La
+  primera versión daba a respira un 77%: el aguante pesa mucho en el motor, así que respira da poco aire
+  y cuesta forma. Solo lo usa la pantalla: el motor solo no habla en la esquina, y las medias
+  calibradas contra la UFC no se mueven.
+- **Objetivos de la temporada** (`lib/objetivos.dart`). Tres por año según dónde estás: el campeón,
+  defender el cinturón; un top 5, ganar el cinturón; del 6 al 15, entrar en el top 5; sin clasificar,
+  entrar en el top 15 o firmar con una liga mayor (nunca en la liga más alta). Se completan con ganar
+  peleas, ganar antes del límite, pelear, acabar invicto (solo al cerrar el año) o llegar a unos
+  seguidores. Fijados a partir de julio piden la mitad. Cada uno cumplido paga bolsas de tu liga (de
+  0,3 a 1,5), reputación y moral; al cerrar el año, los pendientes se fallan y restan moral. Se miden
+  con el historial del año (las peleas nuevas desde que se fijaron), el puesto, los seguidores y el
+  prestigio de la liga. Entrenando, son lo que quiere tu pupilo: cumplirlos sube su confianza y tu
+  experiencia (+2 cada uno), fallarlos la baja. Se ven en Inicio (una línea con el siguiente) y en la
+  Agenda del móvil. Logro: Temporada Redonda.
+- **Deberes tras la pelea** (`lib/deberes.dart`). Lo que la esquina vio que falló, a partir de cómo
+  acabó y de las estadísticas oficiales: sumisión en contra → defensa de sumisión; KO en contra o más
+  golpes recibidos → defensa de pie; dos derribos o más en contra → defensa del derribo; dos minutos más
+  de control en contra → juego desde abajo; menos del 38% de precisión → precisión; menos del 30% en
+  los derribos → entradas; ganar a los puntos → cerrar peleas. Una victoria antes del límite y sin
+  fallos no deja deberes. Durante 12 avances (24 días), entrenar esas habilidades rinde un 35% más
+  (marcadas con un libro en el gimnasio); con 4 sesiones se dan por hechos: +1 a cada una, moral y,
+  entrenando, confianza. Si no, caducan. Logro: Buen Alumno (cinco hechos).
+- **El récord del establo.** Las peleas de tu gente cuentan en tu carrera de entrenador (una de cada
+  dos victorias, +1 de experiencia) y se ven en la app Equipo. Peleando, la victoria de un compañero
+  da +1 de moral.
+- **Avisos.** Objetivo cumplido o deberes hechos llegan como aviso del móvil (app Agenda) tras
+  cualquier acción, y al cerrar una pelea, en el resultado.
+
+### Límites, para no engañarse
+
+- Probado con tests y capturas a 360 dp; en el emulador no se ha jugado todavía con esta tanda.
+- Los objetivos se miden con el historial profesional: el amateur no tiene (el Mundial son tres
+  peleas).
+- El consejo de la esquina no lo aplican las simulaciones de los tests de carrera, que no pasan por la
+  pantalla de la pelea.
+
+
+## Llegada, récords, leyendas y el ahijado (20 de noviembre de 2026)
+
+"Añade más así." Cuatro sistemas más para los dos modos (`test/tanda5_test.dart`, capturas
+`tanda5_*`):
+
+- **La puesta a punto** (`lib/llegada.dart`). La fatiga del día de la pelea ya cuenta en la jaula
+  (antes solo abortaba el campamento a partir de 85): por debajo de 15, fresco (+1% de forma); hasta
+  35, a punto; hasta 55, cargado (−2,5%); más, pasado de vueltas (−6%). Entra en la forma de la noche
+  con el poco aviso y el plan (`castigoFormaJugador`). Con el método de preparación física del
+  entrenador, el castigo es la mitad. En el campamento, una línea dice cómo llegarías hoy. Medido en
+  600 peleas entre dos 72 iguales: fresco gana el 49%, pasado de vueltas el 41%.
+- **El libro de récords** (`lib/records.dart`). Más victorias, más finalizaciones, más KO y más
+  sumisiones entre los que pelean hoy en cada promotora, con su carrera entera (los retirados del
+  mundo no guardan su desglose) y un mínimo para que cuente (8, 5, 4 y 3). Un récord se bate, no se
+  iguala. La primera vez que se mira una liga solo se apunta quién los tiene; batir uno después es
+  noticia, +3 de reputación, moral y, entrenando, confianza. Página "Récords de…" en Ranking. Logro:
+  Para la Historia.
+- **Leyendas de visita** (`lib/mentores.dart`). Las leyendas que el mundo retira cada año (las de
+  `leyendasRetiradas`) a veces pasan por tu gimnasio (0,6% por avance, con la pausa entre decisiones)
+  y ofrecen una semana de su especialidad, que sale de su nombre y es siempre la misma. Cuesta de 0,7 a
+  1,2 bolsas de tu liga (más si fue campeón); sube dos habilidades de esa especialidad (+2 por debajo
+  de 75, +1 por encima, nunca por encima del techo) y la moral. Entrenando, tú ganas un punto de visión.
+- **Apadrinar a una promesa.** Con 29 años, un cinturón o 15 victorias puedes apadrinar a un chaval de
+  25 o menos de tu gimnasio (botón en "Tus compañeros"). Cada mes mejora una stat principal (45%, hasta
+  su techo o 90), sus victorias te suben la moral y su cinturón te da reputación. Cuando cuelgas los
+  guantes es el primero que quiere que le entrenes, y empieza con 80 de confianza en vez de 60. Así el
+  modo peleador deja preparado el modo entrenador. Entrenando, tu pupilo también puede apadrinar a
+  alguien de tu establo.
+
+### Límites, para no engañarse
+
+- Probado con tests y capturas a 360 dp; no se ha jugado todavía en el emulador.
+- Las leyendas solo aparecen cuando el mundo ha cerrado al menos un año (antes la lista está vacía).
+- Los récords de los peleadores del mundo dependen de que sus KO y sumisiones se cuenten en sus
+  peleas, que es lo que hacen la simulación anual y las peleas que corre el `Manager`.
+
+
+## El informe del rival, la nota de la actuación y el tirón (20 de noviembre de 2026)
+
+"Más cosas para más realismo y profundidad, que quede bien con la interfaz, nada cutre." Para los
+dos modos (`test/tanda6_test.dart`, capturas `tanda6_*`, y la noche completa a 360 dp hasta la nota):
+
+- **El informe del rival** (`lib/informe.dart`, pintado en `lib/widgets/informe_rival.dart`). Sustituye
+  al consejo de una línea de la ficha del rival (la que se desbloquea con un anuncio): cómo gana (barra
+  partida KO / sumisión / decisión con su porcentaje antes del límite), su forma (las cinco últimas),
+  cómo ha perdido en las que se le conocen, su estilo, el choque de estilos con el tuyo (de pie, en el
+  suelo y las defensas de derribo de cada uno) y lo que hay que saber, con su tono: finalizador, pega
+  para dormir, peligro en el suelo, nadie le ha noqueado o le han noqueado, se apaga o crece en los
+  asaltos largos, racha, edad, debutante. El historial detallado de los peleadores del mundo empieza
+  vacío y se llena según pelean: hasta entonces, el informe sale de su récord y su racha, y lo dice.
+- **La nota de la actuación** (`lib/actuacion.dart`). Del 1 al 10 con un decimal: ataque (cuota de
+  golpes conectados, caídas, sumisiones), defensa (lo recibido y las caídas), control (tiempo encima y
+  derribos) y final (cómo y en qué asalto). Ganar aprueba siempre (5,5) y perder nunca pasa de 6,8;
+  quien termina la pelea no pierde nota por no controlarla. Medido en 800 peleas por cruce: entre dos
+  72, media 5,5 (6,9 ganando, 4,2 perdiendo) y un 9 en el 0,3%; un 80 contra un 65, media 8. Se ve en
+  el resultado con su desglose, en cada pelea del historial y como media y mejor nota en la ficha.
+- **El tirón con el público** (0 a 100). Sube con las notas altas (+2,4 por punto por encima de 5,5),
+  los finales (+3) y los cinturones (+12); baja con las derrotas (−4) y con cada mes después de cuatro
+  sin pelear (−2). Por encima de 50, en una liga de prestigio 48 o más, se cobra en taquilla: (tirón −
+  50) / 200 de la bolsa base, con el tirón que tenías al llegar a la pelea. El tirón inicial sale de
+  los seguidores, el récord y el cinturón (también al empezar con un peleador existente o un pupilo
+  nuevo). Tarjeta en la ficha con su nombre (Desconocido, Se le conoce, Tiene público, Vende
+  entradas, Estrella) y, en el resultado, de cuánto a cuánto se ha movido y la taquilla. No cuenta en
+  el amateur ni en las exhibiciones del reality.
+- Entrenando, una nota de 8 o más sube la confianza del pupilo. Logros: Perfección (9,5) y Vende
+  Entradas (85 de tirón).
+
+### Límites, para no engañarse
+
+- La nota y el tirón se calculan al cerrar la pelea en la pantalla: los simuladores de carrera de los
+  tests no los aplican, así que la taquilla no está en las cuentas de `economia_test`.
+- Probado con tests y capturas a 360 dp, incluida una noche entera por la pantalla real; no se ha
+  jugado todavía en el emulador.
+
+
+## El modo entrenador como carrera libre, y más profundidad (20 de noviembre de 2026)
+
+"Sigue mejorando el modo entrenador, lo más completo posible; que se desbloquee como modo de juego
+libre cuando lo hagas con la primera carrera, que ponga logro conseguido." (`test/tanda7_test.dart`,
+capturas `tanda7_*`.)
+
+- **El desbloqueo.** La primera vez que alguien se hace entrenador al acabar su carrera sale el aviso
+  "Logro conseguido · Nuevo modo: Entrenador" (y el logro del mismo nombre). Queda guardado en las
+  preferencias de la app (`AppPrefs.modoEntrenador`), no en la partida: vale para todas, aunque se
+  borre la que lo abrió. Las partidas de entrenador de antes lo abren solas al cargarse.
+- **La carrera libre.** En Nueva partida, "¿Cómo empiezas?" tiene una tercera opción: Carrera de
+  entrenador, con candado y la explicación de cómo abrirla mientras está bloqueada. Tres pasos con el
+  mismo estilo que crear un peleador: quién eres (nombre, apodo, edad de 30 a 62, nacionalidad), quién
+  fuiste (ex campeón, veterano de la élite, peleador regional o nunca peleaste) y qué enseñas mejor
+  (golpeo, lucha, sumisiones o preparación física, +10), y la dificultad (lo que aprovechan tus
+  pupilos). Luego, "Tu primer pupilo", con la opción de volver al menú. El que nunca peleó tiene la
+  mejor visión (90); el ex campeón, dos cinturones y más carisma.
+- **La confianza inicial** de un pupilo nuevo depende de quién eres: 55 más 4 por cinturón como
+  peleador, el carisma y 2 por campeón que hayas hecho (de 50 a 75). El ahijado sigue llegando con 80.
+- **El vestuario.** Antes de la campana se elige la charla del primer asalto (los mismos cuatro
+  consejos del descanso); la esquina rival también habla. Vale para los dos modos.
+- **Lo que pide el pupilo**, según su carácter: el showman quiere cámaras en el campamento (seguidores
+  y tirón, algo de fatiga), el trabajador quiere pelear ya (la promotora llama antes), el rebelde
+  quiere entrenar a su manera (confianza a cambio de disciplina) y el disciplinado quiere planificar el
+  año. Entran entre los eventos de entrenador, con la pausa entre decisiones.
+- **El viaje de ojeo** (app Equipo): 3.000 cada cuatro meses; vuelves con cuatro de las doce
+  promesas de 22 años o menos con más techo del mundo, las que la lista normal no enseña, para fichar
+  en el establo.
+- **Tu escuela.** Un pupilo que se retira contigo puede abrir su propio gimnasio (del 15% al 80%,
+  según su visión y su disciplina): +3 de experiencia cada uno, en el legado de la app Equipo. Logro:
+  Escuela Propia (dos).
+
+### Límites, para no engañarse
+
+- Probado con tests y capturas a 360 dp, con la fuente de los tests y con las reales; no se ha jugado
+  en el emulador. El APK del emulador sigue siendo el de antes de estas tandas.
+
+
+## El techo de los demás se descubre (20 de noviembre de 2026)
+
+"El techo que no sea tan fácil de ver: que se vaya descubriendo; si no, coges a los mejores siempre."
+(`lib/techo.dart`, `test/techo_test.dart`.)
+
+- **Un rango, no un número.** El techo de un pupilo, una promesa o alguien del establo se ve como
+  "techo 75-95". El rango siempre contiene el de verdad, pero no está centrado en él: cada peleador
+  tiene su sesgo (sale de su nombre, siempre el mismo), así que el punto medio no lo delata (medido:
+  en 400 promesas, menos de un 30% cae a dos puntos del centro). Nunca baja de su media de hoy ni pasa
+  de 99.
+- **Se estrecha al conocerle.** Sin conocerle, 26 puntos de ancho. Lo que se sabe va de 0 a 100: de
+  entrada, tu buen ojo (10 más la mitad de tu visión de pelea por encima de 60, y 20 con el método de
+  ojeador, hasta 60); un viaje de ojeo, +40 a cada promesa que traes; cada mes en tu establo, +5;
+  cada mes de pupilo, +10; cada mes de ahijado, +8. Con 100 se ve el número exacto. Se guarda en la
+  partida.
+- **El ojeo elige por lo que pinta.** Ordena por el techo de cada uno más un error de hasta 8 puntos
+  (menos con buen ojo): de media trae promesas mejores que el resto, pero alguna es un chasco.
+- **Nada lo delata.** Los candidatos a pupilo ya no salen ordenados por su techo, sino por su media de
+  hoy. En la ficha del pupilo, "Su techo, a ojo: entre X e Y" hasta que lo sabes.
+- El techo de tu propio peleador sigue como estaba: el informe de los ojeadores lo cierra con las
+  sesiones de entrenamiento.
+
+
+## Mensajes, tu historia y la cartelera (20 de noviembre de 2026)
+
+"Sigue mejorando y añadiendo cosas para más profundidad en los diferentes modos, para más
+inmersión." (`test/tanda8_test.dart`, capturas `tanda8_*`.)
+
+- **Mensajes** (`lib/mensajes.dart`, app del móvil con su globo de no leídos, que también suma al
+  botón del móvil). Te escriben tras cada pelea tu madre (según ganes, te noqueen o seas campeón), tu
+  entrenador (según la nota) y el rival (respeto o revancha, peor si ya erais rivales); al llegar una
+  oferta, tu agente o la promotora; al firmar, el rival; en tu cumpleaños, tu madre. Entrenando, quien
+  te escribe es tu pupilo. Bancos de frases inventadas; la misma persona no repite la última. Una fila
+  por persona con lo último y los no leídos; la conversación, con la fecha de cada día. Se guardan
+  los últimos 120.
+- **Tu historia** (`lib/hitos.dart`): la línea del tiempo de la carrera, en la ficha (los tres
+  últimos) y entera por años. Debut, primera victoria, primera pelea terminada antes del límite,
+  cinturón, defensas, récords, actuaciones de 9,5, temporadas redondas, retirada, el día que te haces
+  entrenador, cada pupilo y sus cinturones. Sigue de un modo a otro: es la tuya, no la del peleador.
+- **La cartelera** (`lib/cartelera.dart`). Cada noche tiene nombre (UFA 311: el número sale de la
+  liga y la fecha) y cada pelea un sitio: estelar (la que va a cinco asaltos, la misma regla de
+  `asaltosDe`), coestelar (top 10 o 65 de tirón), cartel principal (top 15 o 45 de tirón) o
+  preliminares. Más arriba, más ojos: las subidas de tirón valen ×1,4 en el estelar y ×0,6 en los
+  preliminares, y las bajadas en el estelar ×1,2. Se ve en el cartel de Inicio (la noche y el sitio
+  arriba; los días que faltan y la ciudad abajo), en la oferta y en el rótulo de la pelea.
+
+### Límites, para no engañarse
+
+- Probado con tests y capturas a 360 dp con las dos fuentes; no se ha jugado en el emulador.
+- Los mensajes y la historia salen al cerrar la pelea en la pantalla (como la nota): los
+  simuladores de carrera de los tests no los generan.
+
+
+## La vida fuera de la jaula y la entrevista en la jaula (20 de noviembre de 2026)
+
+"Sigue mejorando y añadiendo cosas." (`test/tanda9_test.dart`, capturas `tanda9_*`.)
+
+- **La vida fuera de la jaula** (`lib/vida.dart`, solo peleando: entrenando, la vida es la del
+  pupilo y no se toca). Por etapas, cada una con su decisión y su tiempo mínimo: conoces a alguien
+  (4 meses sin pareja), os vais a vivir juntos (6 meses; 1.500 de mudanza), la boda (12 meses; del 4%
+  de lo que tienes, entre 4.000 y 40.000) y un bebé (9 meses casados; hasta tres hijos, ocho meses de
+  espera). Cada mes, 6% de que llegue la siguiente, con la pausa entre decisiones. La tensión en casa
+  sube con los campamentos (+6) y el cansancio (+4 con 60 de fatiga) y baja con los meses tranquilos
+  (−4); por debajo de 40, la moral se sostiene sola (+1 al mes); a partir de 70, crisis: una semana
+  para vosotros (−45 de tensión, −25 de fatiga) o después de la pelea (30% de ruptura). Si el hijo nace
+  con la pelea a cuatro semanas o menos: pelear igualmente (la cabeza en casa, 3% de forma menos esa
+  noche) o aplazarla tres semanas (−8 de satisfacción de la promotora). Tu pareja te escribe tras
+  cada pelea; la boda, la casa, los hijos y las rupturas entran en tu historia. Tarjeta "Fuera de la
+  jaula" en la ficha. Los nombres son inventados.
+- **La entrevista en la jaula** (`lib/entrevista.dart`), tras cada victoria que cuenta (no en el
+  amateur ni en las exhibiciones del reality), en la pantalla del resultado: dar las gracias (+1 de
+  tirón y moral; se la dedicas a tus hijos o a tu pareja), pedir a un rival (el que está hasta cuatro
+  puestos por encima, o el campeón si eres top 3; +3 de tirón; la siguiente oferta es contra él el 60%
+  de las veces y él te contesta por mensaje) o calentar al público (+4 de tirón y 3% más de
+  seguidores, pero el siguiente rival llega 1,5% mejor). En los dos modos.
+
+### Límites, para no engañarse
+
+- Probado con tests y capturas a 360 dp con las dos fuentes, incluida la noche entera hasta la
+  entrevista; no se ha jugado en el emulador.
+
+
+## Campamento fuera, los expertos, los momentos clave y la esquina del establo (20 de noviembre de 2026)
+
+"Continúa profundizando y mejorando cosas así, y añade más." (`test/tanda10_test.dart`, capturas
+`tanda10_*`.)
+
+- **El campamento fuera** (`lib/campamento.dart`). Con la pelea firmada y cuatro semanas o más, una
+  vez por pelea: Tailandia (golpeo, 4.000), Daguestán (lucha, 3.500), Brasil (sumisiones, 4.500) o
+  altura (cardio, 3.000). Lo de allí se entrena un 40% mejor durante el campamento (la altura
+  multiplica por 1,6 la mejora del cardio); el viaje da +8 de fatiga y, con pareja, +15 de tensión en
+  casa (y un mensaje). Se acaba con la pelea. Línea en el campamento de Inicio y hoja con los
+  destinos.
+- **El pronóstico de los expertos** (`lib/pronostico.dart`): siete firmas de los medios inventados
+  eligen ganador con la probabilidad de las cuotas y su sesgo (siempre el mismo, de −0,12 a +0,12); la
+  misma pelea da los mismos pronósticos, en la oferta y después de firmar. En la oferta y en el
+  campamento ("4 de 7 van contigo"), con la hoja de quién va con quién. Tras la pelea, el titular; ganar
+  con un tercio o menos a favor ("callas a los expertos") da +2 de tirón y aviso.
+- **Los momentos clave** (`lib/momentos.dart`), en el resultado: caídas, sumisiones, el asalto ganado
+  por 12 golpes o más, tres derribos o más, y siempre cómo acabó (también un KO antes del primer
+  descanso). Como mucho cinco.
+- **La esquina del establo** (modo entrenador): en las peleas del top 10 del mundo, la gente de tu
+  establo suma 6 + 2 por nivel de entrenador a su puntuación (sobre unos 250 puntos), y te escribe
+  después de cada pelea.
+
+### Límites, para no engañarse
+
+- Probado con tests y capturas a 360 dp con las dos fuentes; no se ha jugado en el emulador.
+- La esquina del establo solo empuja en las peleas del top 10 que corre el Manager, no en la
+  simulación anual del mundo.
+
+
+## Los entrenadores rivales, la noche después y la pared del gimnasio (20 de noviembre de 2026)
+
+"Continúa profundizando y mejorando cosas así, y añade más." (`test/tanda11_test.dart`, capturas
+`tanda11_*`.)
+
+- **Los entrenadores rivales** (`lib/entrenadores_rivales.dart`). Cada peleador del mundo tiene su
+  esquina, siempre la misma: en las ligas de prestigio 80 o más, uno de diez entrenadores de élite
+  (pocos y repetidos, como en la realidad: llevan a muchos); en las demás, un entrenador regional con
+  su gimnasio. Nombres inventados. Se ve en el informe del rival ("Su esquina: …") y en la pelea, donde
+  el rincón rival habla con su nombre. Entrenando, cada pelea de tu pupilo es un duelo contra ese
+  entrenador: se lleva la cuenta (app Equipo, panel Duelos; los de élite en dorado), los duelos con la
+  élite son noticia, y la primera victoria contra uno de élite entra en tu historia.
+- **La noche después**: tras cada pelea profesional, una decisión. Ganando: celebrarlo (+6 de moral,
+  +5 de fatiga, 2% más de seguidores; a un rebelde o un showman, 10% de que haya fotos y la promotora
+  pierda 5 de satisfacción) o a casa a descansar (−15 de fatiga, +2 de moral). Perdiendo: al gimnasio a
+  ver el vídeo (+1 de disciplina, −2 de moral, una sesión de los deberes hecha) o desconectar unos días
+  (+5 de moral, −20 de fatiga). Entrenando, se cuenta desde el pupilo.
+- **La pared del gimnasio** (pestaña Gimnasio): tus cinturones por promotora (con cuántos combates por
+  el título ganaste), los campeones que salieron de tu esquina y los campeones que entrenan contigo.
+
+### Límites, para no engañarse
+
+- Probado con tests y capturas a 360 dp con las dos fuentes; no se ha jugado en el emulador.
+- El entrenador de cada peleador sale de su nombre y de su liga: si cambia de liga grande a regional,
+  cambia de esquina.
+
+
+## Retirar a una leyenda, peleador del mes, galas benéficas y seminarios (21 de noviembre de 2026)
+
+"Continúa." (`test/tanda12_test.dart`, capturas `tanda12_*`.)
+
+- **Retiras a una leyenda.** Un veterano que pierde contigo (35 años o más y, antes de los 37, con ocho
+  derrotas o más; nunca un campeón) puede anunciar la retirada en la misma jaula: 50% si fue por KO,
+  35% si no. Sale del mundo, entra en las leyendas retiradas y es noticia; si tenía nombre (15
+  victorias o un cinturón), entra en tu historia. Logro: Fin de una Era.
+- **Peleador del mes**: una victoria con nota de 8,5 o más, una vez al mes, la premia un medio
+  (+2 de tirón, +1 de reputación, mensaje del medio y aviso; entrenando, +2 de confianza del pupilo).
+- **Galas benéficas**: 0,4% por avance (con la pausa entre decisiones y nunca a seis semanas o menos de
+  una pelea). Participar: +5 de moral, 4% más de seguidores, +3 de tirón y +6 de fatiga; entra en tu
+  historia.
+- **Seminarios** (modo entrenador, app Equipo): uno al mes; cobras 1.500 más 500 por nivel y 1.000 por
+  campeón, cada tres dan un punto de experiencia, y si entrenas a alguien su confianza baja 1 (ese fin
+  de semana entrena solo).
+
+### Límites, para no engañarse
+
+- Probado con tests y capturas a 360 dp con las dos fuentes; no se ha jugado en el emulador.
+- La batería completa de la tanda 11 se paró a medias (el equipo estuvo suspendido y no había dado
+  ningún fallo hasta entonces) y se pasó entera junto con esta.
+
+## Preparado para publicar: guías, paquete, privacidad y el juego en tres idiomas (21 de noviembre de 2026)
+
+"Actualiza los tutoriales, añade uno cuando sea modo entrenador, haz todas las cosas para preparar su
+salida, paquete, privacidad, menos hacer el apk." Respuestas: traducir todo ahora, `com.bestar.mma`,
+contacto Altanovagames@gmail.com.
+
+- **Guía**: puesta al día con lo nuevo (la noche de la pelea, la temporada, fuera de la jaula) y seis
+  secciones propias del entrenador, que van delante y se abren solas la primera vez que entras
+  entrenando (`guiaEntrenadorVista`, guardado).
+- **Publicación**: id `com.bestar.mma`; el AAB no se firma con la clave de depuración (falla sin
+  `android/key.properties`); política de privacidad en tres idiomas y su página
+  (`docs/privacidad/index.html`); ficha de la tienda en tres idiomas; gráficos de 1024 x 500; el
+  paquete de los nombres reales al día y explicado (`paquetes/LEEME.md`); checklist rehecha.
+- **Traducción, medida**: 4.378 plantillas de texto en el código (1.530 en `manager.dart`, 365 en
+  `home_screen.dart`), todas con inglés y portugués; 4.544 entradas por idioma en el diccionario
+  generado (con las variantes sin emojis de las breves de prensa y los rótulos cortos). Se traduce al
+  pintar (`Tx` en lugar de `Text`, 827 sitios), así que la lógica que compara frases y las partidas
+  guardadas no cambian. `test/traduccion_test.dart` repite la extracción en Dart y falla si falta algo.
+- **Idioma**: la primera vez sale del móvil (es, pt, en; catalán, gallego y euskera → español; el resto
+  → inglés); cambiarlo en Ajustes repinta la app al momento (`IdiomaScope`).
+- **Desbordes**: `test/pantallas_360_test.dart` recorre ahora sus 14 pantallas (menú, creación, las
+  cuatro pestañas, el móvil con sus 14 apps, la pelea, la mesa, la retirada...) en los tres idiomas, sin
+  desbordes. Las capturas en inglés y portugués sacaron fugas que se arreglaron: el peso pegado al
+  apodo, la lectura de la esquina ("R1 Apretado"), el botón de derribo, "/mes", las fechas cortas y los
+  titulares sin emoji.
+
+### Límites, para no engañarse
+
+- La traducción es automática por plantillas: lo que el código pega a mano sin separador y no pasa por
+  `traducir()` puede salir en español. Las 14 pantallas se han mirado en capturas; el resto de diálogos
+  y avisos solo está cubierto por el test de cobertura, no a ojo.
+- Las traducciones las he escrito yo, sin revisión de un nativo. El portugués es de Brasil.
+- Suite completa: 863 en verde y 4 rojos en `pantallas_realismo_test.dart`, que eran la guía del
+  entrenador abriéndose sola encima de la pantalla; arreglado (y con test propio), ese archivo pasa
+  entero. La suite no se ha vuelto a pasar entera después.
+- No se ha jugado en el emulador en inglés ni en portugués.
+
+## Más frases de pelea, eventos y momentos, en los tres idiomas (22 de noviembre de 2026)
+
+"Incluye más frases para eventos y eventos de pelea en los 3 idiomas directamente."
+
+- **Narración de la pelea** (`lib/narrativa.dart`): 78 frases nuevas, escritas en español, inglés y
+  portugués (234 líneas), sobre todo en las listas que tenían menos variedad: golpe al cuerpo (de 4 a 12),
+  golpe a la cabeza (de 8 a 16), espalda, guardia, montada, abucheos y avisos del árbitro. Las de KO
+  llevan "KO!", que es como el motor cierra la pelea; las demás no llevan ninguna de las palabras que la
+  cierran (comprobado al insertarlas).
+- **Diez eventos con decisión nuevos** (`random_events.dart`, textos y notas en `eventos_texto.dart`):
+  un profesional de visita para hacer guantes, un día con la cámara de la tele local, firma de
+  autógrafos, el reto viral, mudarse al lado del gimnasio, una nutricionista nueva, clase para los
+  chavales, te nombran en redes, comentar una velada y un antiguo compañero de tu rival que vende sus
+  manías.
+- **Dieciocho momentos** nuevos (los que pasan solos), traducidos en `tool/traduccion/momentos.txt`.
+- El aviso del árbitro en el clinch llevaba " Los separan." en español pegado a la frase traducida:
+  ahora se traduce.
+
+### Límites, para no engañarse
+
+- Probado con los tests de eventos, narración, traducción y pelea; no se ha jugado en el emulador.
+
+## Diez capas de profundidad para los dos modos y opciones avanzadas de partida (22 de noviembre de 2026)
+
+"Hazlas todas pacientemente y de una en una, que queden lo más completas posibles, la 6 hazla que cuando
+crees una partida salga elegir opcional en opciones avanzadas, y mete más opciones avanzadas de
+personalización de la partida." Todo sirve para el peleador y para el entrenador, con texto en los tres
+idiomas.
+
+1. **Golpe de firma** (`lib/firma.dart`). Catorce armas (cruzado, gancho, uppercut, patada alta, rodilla,
+   codo, hígado, patada baja, ground and pound y cinco sumisiones). El motor apunta con qué acaba cada
+   pelea; a la tercera con la misma, es tu firma (o la que se deduce del récord, en los del mundo). Con
+   firma de pie la buscas el 45% de las veces y tumba un 10% más; con firma de suelo, +6 a la sumisión
+   cuando la posición lo permite. La frase del KO sale del arma. El informe del rival dice "Su arma".
+2. **Te estudian** (`lib/estudio.dart`). Si casi siempre ganas igual (KO, sumisión o decisión), los
+   rivales lo preparan: hasta un 4% peor de forma si tu plan es el que esperan, y un 1,2% mejor si les
+   sorprendes. Sale en la ficha y en el plan de pelea ("Lo esperan" / "Sorpresa").
+3. **Rodaje en grandes noches** (`lib/escenario.dart`). Normal, grande (estelar, título, fuera de casa
+   con mucho público) o enorme. Sin rodaje, los nervios gastan aire y precisión en los asaltos 1 y 2.
+   Medido entre iguales: gana el 50% sin nervios, el 45% con nervios a medias y el 40% bloqueado. Las
+   noches grandes que pasas, el carisma y un psicólogo los bajan.
+4. **Patrocinios con cláusulas** (`lib/clausulas.dart`). Primas por victoria o por acabar, rebaja por
+   derrota, exclusividad, publicaciones y actos obligatorios, cláusula moral (un escándalo la rompe),
+   rendimiento y, entrenando, prima del establo. Se ven en la oferta y en el hueco de la marca.
+5. **Torneos de grappling** (`lib/grappling.dart`). Open de Jiu-Jitsu (nivel 58), Nacional de Grappling
+   (67) y Copa Mundial (78, por invitación). Llegan como evento; cada combate se resuelve por nivel de
+   suelo y cansancio, y deja medalla, seguidores y fatiga.
+6. **Mercado de promotoras vivo** (`lib/mercado.dart`), **opcional**: en la creación de partida, en
+   "Opciones avanzadas". Cada mes, con un 3,5%, una promotora quiebra (y vuelve años después), compra a
+   otra, se fusiona o asalta la plantilla de otra. La IMAF, la AFL, la DWC y la UFA no se pueden comprar.
+   Las ligas que no están activas desaparecen de ofertas, rankings y simulación. Se ve en Ranking.
+   **Más opciones avanzadas** (`lib/opciones_partida.dart`): lesiones, eventos y economía en tres grados
+   (x0,6 / x1 / x1,5 lesiones; x0,6 / x1 / x1,6 eventos; x0,8 / x1 / x1,25 bolsas), tentaciones (dopaje
+   y escándalos) sí o no, y carrera larga (tres años más antes de que el cuerpo diga basta).
+7. **Mudarse de base** (`lib/base.dart`). Las Vegas, Phuket, Majachkala, Río, Dubái, Madrid y Londres:
+   impuestos (como diferencia con los de tu país, para no tocar la economía de quien no se mueve),
+   coste de vida, especialidad que se entrena mejor y, a los doce meses, el público de allí te siente
+   local. Mudarse cuesta 3.000 (15.000 entrenando) más el coste de vida. Desde Gimnasio.
+8. **Equipo técnico con carácter** (`lib/equipo_tecnico.dart`). Leal, ambicioso, conflictivo o
+   tranquilo (sale del nombre: siempre el mismo). La lealtad sube con las victorias y baja con las
+   derrotas y los impagos; piden subidas, chocan entre ellos y otros gimnasios intentan llevárselos. Por
+   debajo de 30 se van; el que se va mal puede llevarse a alguien. Un equipo unido entrena un 4% mejor;
+   uno con desgana, un 6% peor. App Esquina.
+9. **Némesis con memoria** (`lib/nemesis.dart`). Calor de 0 a 100 por rival: +15 por pelea (si ya había
+   historia, o si acabó antes o hubo polémica), +10 si acaba antes, +12 si hay polémica, +10 por el
+   título, +8 por la rueda de prensa o el cara a cara, +10 por plantarle cara en un encontronazo. Se
+   enfría 2 al mes si nada lo aviva. Desde 50 es tu némesis. El calor vende (hasta +30% de bolsa) y la
+   pelea es más guerra: los dos salen más motivados, gastan más y hay más finales (comprobado en 500
+   peleas). Entrenando, la rivalidad es también entre gimnasios. Ficha (Rivalidades) e Inicio.
+10. **La vida después de la jaula** (`lib/despues.dart`, `lib/despues_screen.dart`). Al retirarte, o al
+    colgar la pizarra, además de entrenar:
+    - **Comentarista**: te ficha la cadena de más prestigio a tu alcance según tu fama. Cada mes narras
+      la estelar de su liga, que se pelea de verdad con el motor entre peleadores del mundo y queda en
+      su récord. Te mojas con quién gana y cómo; acertar con el tapado da más credibilidad, fallar con el
+      gran favorito quita más, y mojarte en directo lo duplica. Contratos de doce eventos: te suben de
+      cadena, te renuevan o te echan (y quizá te quiera una menor). Tras una decisión polémica te
+      preguntan en directo: hablar claro da fama y enfada a la promotora.
+    - **Promotor**: 40.000 de licencia, jaula y seguro. Fichas a peleadores de las ligas pequeñas (los
+      buenos no firman con una promotora sin nombre), eliges recinto (pabellón, polideportivo, arena) y
+      promoción, y cada evento se cuadra: entradas, tele (desde 25 de prestigio) y patrocinio contra
+      bolsas, alquiler, producción, promoción y seguro médico. Cinturones propios por peso. Los que
+      encadenan victorias se van a las grandes. Con más de 20.000 en rojo, cierras.
+    - Medido: seis promotoras de dos años llevadas con cabeza acaban entre -100.000 y +150.000 de
+      balance (con los 40.000 de arranque), con 17 a 29 de prestigio; ninguna quiebra. Seis comentaristas
+      que van siempre con el favorito: cuatro siguen y dos no renuevan al primer contrato.
+
+### Límites, para no engañarse
+
+- Probado con tests propios (`firma`, `estudio`, `escenario`, `clausulas`, `grappling`, `mercado`,
+  `base`, `equipo_tecnico`, `nemesis`, `despues`, `despues_economia`) y capturas a 360 dp en los tres
+  idiomas de las opciones avanzadas, los caminos de la retirada, la mesa de comentaristas, la promotora
+  y las rivalidades. No se ha jugado en el emulador.
+- La segunda vida no tiene cofres, ni contrataciones de otras cadenas a mitad de contrato, ni
+  negociación de bolsas: se paga lo que pide cada peleador.
+- Las traducciones son mías, sin revisión de un nativo.
+- **Arreglos que sacó la batería completa**: con el mercado vivo, (1) los combates semanales pedían el
+  ranking de una promotora recién cerrada, lo encontraban vacío y lo rellenaban con diez inventados, sin
+  comparar los nombres del lote entre sí: en 5 de 8 carreras simuladas de 25 años acababa habiendo dos
+  peleadores con el mismo nombre (0 de 8 tras el arreglo: una cerrada no tiene ranking ni relleno, y los
+  inventados se comparan uno a uno); (2) el mundo encogía con cada fusión, porque las plazas de la
+  absorbida desaparecían: ahora pasan a la que absorbe, y las de una que quiebra, a la abierta más
+  parecida de su peso; (3) aplicar el mercado topaba el prestigio en 98 y dejaba a la UFA en 98 en todas
+  las partidas, con o sin mercado (cambiaba el puesto de entrada de quien viene de la UFC): ya no.
+- **Batería completa** tras los arreglos: 960 en verde y 1 rojo, el de "no gana el cinturón por detrás",
+  que se caía cuando el mercado cerraba o fusionaba la promotora del test a mitad de prueba (buscaba un
+  cinturón que ya no existía; el juego no lo fuerza en ningún sitio). Arreglado en el test y en verde
+  suelto. En otra pasada salió el rojo conocido por azar de la fatiga del campamento (`peso_test`), que
+  pasa suelto.
+
+## Peleas de NPC justas, campeones que se quedan, el Climent Club y la segunda vida a la vez (22 de noviembre de 2026)
+
+"Los peleadores NPC pelean demasiado, no es normal que en 2028 Mor Dieng esté 9-5, además ha peleado y
+perdido tres veces seguidas por el título... Añade a Pepe Torres en WOW, todos los del Climent donde
+estén, Enrique Marín muévelo a WOW... los campeones se van muchas veces y queda vacante el título...
+cada vez que gano una pelea me suman una pelea restante de contrato... que puedas ser a la vez
+comentarista, entrenador y tener tu promotora..."
+
+- **El contrato que crecía** no era un fallo de cuentas: era la cláusula de campeón (con el cinturón, el
+  contrato se alarga una pelea), que venía de serie en toda promotora no regional (Cage Warlords
+  incluida) y no se explicaba. Ahora solo viene de serie desde 80 de prestigio (UFC, PFL, ONE); alarga
+  como mucho dos veces y luego toca negociar; cada vez sube la bolsa un 10% y lo avisa tu agente. En la
+  Agenda se ve que la llevas.
+  Y no se ejerce sola: "entonces solo puedo salir de la liga si pierdo, eso no debe ser así". Cuando la
+  promotora la quiere ejercer sale una tarjeta en Inicio: seguir y defender (una pelea más, +10%) o dejar
+  el cinturón vacante e irte (lo hereda el aspirante y el contrato acaba como cualquier otro: te ofrecen
+  renovar y puedes decir que no). `test/clausula_campeon_test.dart`.
+- **Peleas de NPC.** Medido en tu peso, dos años: el top 5 de cada liga hace unas 4 peleas (2 al año;
+  campeones y top 5 de cualquier liga, como mucho 2 al año y 5 meses entre peleas; 6 tras perder por el
+  título). Emparejamientos a tres puestos o con los del 11 al 15, no el #1 con cualquiera. El ranking es
+  una escalera: ganar a uno de arriba te pone en su puesto y corre a los de en medio; tres victorias
+  seguidas suben; dos derrotas seguidas caen. El aspirante al título viene de ganar y no perdió por el
+  cinturón en el último año; el resultado depende del nivel (antes, 60% fijo para el campeón), y el
+  aspirante derrotado baja al #3. De lo que había al empezar en el top 5, a los dos años sigue un 30%.
+  `test/peleas_npc_justas_test.dart`.
+- **Campeones al cerrar el año.** Antes el 35% se iba fichado cada año. Ahora cada campeón decide una
+  vez si escucha ofertas (`probabilidadDeSaltoDeCampeon`: 40% con 25 años o menos, 6% con más de 31,
+  más si tiene techo o va invicto) y se retira la mitad que antes; las ligas de arriba valoran a las
+  promesas jóvenes del top 5 por su techo. Medido: el 78% sigue con su cinturón, el 11% da el salto,
+  el 5% se retira. `test/campeones_del_ano_test.dart`.
+- **Climent Club** (next-fight.com, 25 fichas; Sherdog devuelve 403 y no se rodea). Ya estaban casi
+  todos donde pelean. Entran Pepe Torres (José Torres, Jávea, 11-1, 2 KO y 4 sumisiones según
+  combatreg) en el pluma de WOW, de #4 (los de detrás bajan un puesto), y a la AFL Ahmed El Idrissi,
+  Raúl Guzmán y los amateurs (Kachidze, Albentosa, Pérez Negoita, los Molina Cortés, Rubén Gálvez).
+  No entra Alfredo Cruz Sarrión (sin pelear desde 2015) ni Stella Abalos (no hay división femenina).
+  El "Jose Torres" que ya había en WOW (34 años, 14-6-1) es otra persona. Enrique Marín pasa de BCF a
+  WOW. Nombres retocados y reales en el paquete, como siempre.
+- **Novedades de la base en partidas empezadas** (`lib/novedades_base.dart`): el mundo de una partida
+  no vuelve a leer la base; las altas y mudanzas de cada novedad se aplican una vez al cargar.
+- **La segunda vida, a la vez.** La mesa, la promotora y una agencia de representación nueva son
+  independientes: se pueden llevar juntas y junto al gimnasio (desde Inicio, "Fuera del gimnasio"; el
+  mes del gimnasio las mueve). Sin gimnasio, el mes se pasa a mano.
+  - La promotora tiene caja propia: capital inicial de 20.000 (más 40.000 de licencia, jaula y
+    seguro), oficina 1.000 al mes, equipo (matchmaker 2.500, equipo completo 7.000) y tu sueldo
+    (0/2.000/5.000/10.000). Pones o sacas dinero. Cuentas por concepto y resultado del año. Quiebra si
+    cierra el mes con más de 20.000 en rojo.
+  - El cartel lo montas tú (pelea a pelea, del mismo peso, con las reglas del cinturón) o usas la
+    propuesta; con equipo, este puede organizar solo el evento de cada mes (el completo elige recinto y
+    promoción). Un evento al mes. Bar y merchandising: 5 por espectador. Tu establo, tus representados
+    y las promesas que ojeaste pueden pelear para ti si no tienen contrato con una grande.
+  - Mánager: comisión del 10, 15 o 20% de cada bolsa (más alta, firman menos); hasta 4-10
+    representados según tu fama; viajes de ojeo a seis destinos (uno cada tres meses) que traen
+    promesas de allí con su techo estimado; buscarles una promotora mejor (una vez cada tres meses); si
+    pasan ocho meses sin pelear, se van.
+  - Medido: seis promotoras de dos años llevadas con cabeza y sin equipo acaban entre -4.000 y +83.000
+    de balance (antes del bar, todas perdían 30.000-55.000).
+
+### Límites, para no engañarse
+
+- Tu pupilo principal (el que llevas en el gimnasio) no pelea en tus carteles: tiene su carrera con sus
+  contratos. Sí tu establo.
+- Probado con tests y capturas a 360 dp en los tres idiomas; no se ha jugado en el emulador.
+- Las fuentes del Climent son de una web de terceros (next-fight) y combatreg: sin Sherdog no se ha
+  podido cotejar con una segunda fuente.
+
+## Cuatro modos de juego, la promotora y la agencia a fondo (25 de noviembre de 2026)
+
+"Que las promotoras puedan firmar patrocinadores, negocien renovaciones con peleadores o lo delegues a tu
+equipo... que puedas incluso superar a la UFC. Además añádelo como modo de juego... que no haya que
+desbloquearlos... que puedas hacer eventos en diferentes ciudades y países... una especie de contender...
+más de 20 cosas a cada modo."
+
+**Modos.** En Nueva partida: crear peleador, elegir uno que existe, entrenador (ya sin candado), llevar
+una promotora y ser mánager. Los dos nuevos empiezan sin carrera previa: nombre, edad, nacionalidad y de
+dónde vienes (empresario: más dinero y sin nombre; ex peleador: nombre y dinero justo; periodista:
+nombre y poco dinero), dificultad (150.000 / 250.000 / 400.000, por el origen) y opciones avanzadas. Al
+retirarte sigues pudiendo llevar todo a la vez.
+
+**La promotora** (`lib/promotora_pro.dart`; caja, cuentas y equipo ya estaban):
+1. 17 ciudades en 13 países, cada una con coste, precio de la entrada, afición, comisión atlética y
+   prestigio mínimo. 2. Fuera de casa, viajes y hoteles de quien no es de allí. 3. Licencia la primera
+   vez en cada país. 4. Abu Dabi y Riad pagan un canon por acogerte si tienes nombre. 5. Los de allí
+   venden más (hasta un 40%). 6. Aficionados por país, que crecen con cada evento y llenan el siguiente.
+   7. Cinco recintos, del pabellón (900) al estadio (40.000, prestigio 85). 8. Contratos de varias
+   peleas con bolsa y victoria. 9. Interés en firmar: prestigio frente a su nivel, tu fama, el dinero
+   ofrecido y pelear en casa; pagando más se ficha mejor. 10. Renovaciones: piden más si ganan o tienen
+   el cinturón; aceptar, ofrecer menos (puede salir o enfadarle hasta irse) o dejarle ir. 11. El abogado
+   las lleva por ti. 12. Ánimo: sin pelear se enfrían y piden la carta. 13. Las grandes vienen a por tus
+   estrellas y pagan la rescisión (o te niegas y se enfada). 14. Lesiones: KO, unos meses fuera; bajas de
+   última hora que tu matchmaker sustituye (si no, se cae la pelea). 15. La tele (regional, nacional,
+   streaming, gran cadena) por prestigio: paga por evento y exige eventos al año, o rompe. 16. PPV con
+   plataforma o gran cadena: compras según tus estrellas, tu nombre y tus aficionados. 17. Patrocinadores
+   por sector (apuestas pagan más), con eventos mínimos al año. 18. Personal: marketing, abogado, médico
+   y ojeador. 19. El banco presta según el prestigio, al 1,2% mensual. 20. Tienda y merchandising cada
+   mes. 21. Bono de la noche. 22. Series de aspirantes: veladas baratas de promesas sin contrato; los que
+   ganan quieren firmar. 23. Campeón que no defiende en nueve meses, vacante. 24. Peleador del año.
+   25. Ranking de promotoras del mundo con la tuya dentro; el prestigio llega a 100 y puedes superar a la
+   UFA (es noticia e hito). 26. Equipo completo que elige recinto y ciudad (las que pagan canon).
+   - Medido, diez años con ambición (equipo completo desde el principio, fichar cada mes, tele, marcas,
+     PPV): dos de tres llegan a 99 de prestigio y superan a la UFA, con ~100 millones en caja; la otra
+     quiebra en el primer año y medio por gastar demasiado pronto.
+
+**La agencia** (`lib/agencia_pro.dart`):
+1. Ofertas de pelea de su promotora (llegan solas o las buscas, una al mes). 2. Pedir más bolsa: sube o
+   la retiran. 3. Las pactadas se disputan con el motor en su mes y cobras tu parte. 4. Campaña por el
+   título para un #1-#3. 5. Patrocinios para tus clientes, con tu 20% cada mes. 6. Campamentos de élite
+   (mejoran sin pasar de su techo; si ya están en él, no se cobra). 7. Rondas de medios: seguidores.
+   8. Buscarles una promotora mayor. 9. Contratos de dos años: renuevan si están contentos; las estrellas
+   piden menos comisión. 10. Satisfacción: sin pelear se enfrían. 11. Otras agencias se llevan al
+   descontento. 12. Prima de fichaje para convencer. 13. Comisión del 10, 15 o 20%. 14. Personal:
+   asistentes (+3 clientes cada uno), abogado y jefe de prensa. 15. Ojeadores fijos por destino: una
+   promesa al mes. 16. Viajes de ojeo. 17. Nombre de la agencia (de boutique a superagencia), que sube
+   con victorias y cinturones de los tuyos. 18. Valor de mercado de cada cliente. 19. Mánager del año.
+   20. Cuentas de la agencia por concepto. 21. Hoja de acciones por cliente.
+
+`test/promotora_pro_test.dart` (14), `test/agencia_pro_test.dart` (8), `test/promotora_larga_test.dart`,
+capturas a 360 dp en los tres idiomas (pendientes, cartel, cuentas, equipo, personal, ranking, fichajes,
+agencia, acciones del cliente, creación de los dos modos y su arranque, la ayuda).
+
+### Límites, para no engañarse
+
+- No se ha jugado en el emulador.
+- Las ciudades, cadenas y marcas son inventadas o genéricas; los números (cánones, precios) son
+  estimaciones razonables, no datos de promotoras reales.
+- Las peleas que pacta el mánager las disputa el motor como cualquier pelea del mundo; no hay pantalla
+  de combate para ellas.
+
+## Nueve arreglos de realismo (25 de noviembre de 2026)
+
+Una tanda de avisos del jugador, uno a uno:
+
+1. **El campeón ya no pide el cinturón.** Tras una defensa, la rueda de prensa pregunta "¿quién es el
+   siguiente?" (`SituacionPrensa.defensa`) y la entrevista apunta al #1 (`Manager.rivalParaPedir`).
+2. **Los detalles del campamento, plegados.** Llegada, campamento fuera, expertos, plan, rivalidad y
+   tamaño de la noche van en un desplegable; plegado enseña cómo llegarías hoy.
+3. **Entrar en una liga según lo que traes** (`lib/merito.dart`). Cinturones de otras promotoras (el mejor
+   cuenta, y uno más si hay dos), invicto largo, nivel frente a su ranking y, en los jóvenes, el techo.
+   No da puesto (en la UFA se entra sin ranking) sino *crédito*: victorias que la promotora da por hechas
+   en la escalera de rivales de quien no tiene ranking. Cada derrota allí quita dos. Medido: el 21-0
+   campeón de WOW y Cage Warlords debuta en la UFA contra un clasificado (entre el 7 y el 15), el
+   campeón de la PFC entra mejor que nadie, el novato normal sigue empezando contra gente sin ranking,
+   y en la WOW un gran talento se cruza desde el principio con un 7-12. Con cartel, ganar al primer
+   clasificado ya te mete en el top 15.
+4. **Noches con número y Fight Night** (`lib/cartelera.dart`). En las grandes (prestigio 90 o más) una de
+   cada tres noches lleva número (unas trece al año, `esNocheNumerada`); las demás son "UFA Fight Night".
+   Las peleas por el cinturón y las superpeleas van siempre en una numerada. En una numerada el coestelar
+   es del top 10 (o de un top 15 con tirón 85) y quien no tiene ranking va, como mucho, al cartel
+   principal.
+5. **Llegar antes al viaje, con tiempo.** La opción de llegar diez días antes sale entre veinte y diez días
+   antes de la pelea, no a dos; irse de campamento fuera, con diez días o más.
+6. **El boxeo, de verdad.** Desde la UFA la llamada viene de su propia marca, **UFA Boxing** (como la
+   empresa de la UFC, que tiene su liga de boxeo: con contrato no se boxea con cualquiera); desde las
+   demás grandes, de una promotora de boxeo con permiso de la tuya. La cabecera dice "UFA Boxing 6 ·
+   Boxeo, a 12 asaltos", nunca una noche de MMA. Y se juega en la pantalla de combate con el mismo motor
+   en modo boxeo (`FightEngine.boxeo`): doce asaltos de tres minutos, solo puños (sin derribos ni suelo;
+   el clinch lo separa el árbitro), guantes que pegan la mitad, cuenta tras cada caída (quien se levanta
+   sigue; la tercera del asalto es TKO), 10-8 por caída en las tarjetas, frases sin patadas ni reja y sin
+   el botón de derribo. El golpeo de MMA vale menos: hasta la pelea baja a su nivel de boxeo menos cinco.
+   Medido con una estrella 85 contra los seis boxeadores: gana en torno al 20-25%, y algo más de la mitad
+   acaba antes del límite.
+7. **La pareja, siempre novia.** Los nombres de chico salen de la lista; en las partidas guardadas con uno,
+   la pareja pasa a una novia al cargar.
+8. **Elegir rival, de vez en cuando** (`Manager.probabilidadDeElegirRival`). Antes, todo clasificado
+   elegía entre tres en cada oferta. Ahora: 4% de base, más con el top 5, una racha de tres o tirón 60
+   (22% como mucho), y no dos veces en el mismo año.
+9. **Sin ofertas del mundial amateur siendo profesional.** El IMAF (prestigio 0, sin reputación mínima)
+   entraba en la lista de promotoras que llaman a un profesional sin contrato.
+
+Pruebas: `test/merito_test.dart`, `test/boxeo_test.dart` (motor en modo boxeo, UFA Boxing),
+`test/tanda8_test.dart` (noches numeradas), `test/realismo_test.dart` (el viaje),
+`test/tanda9_test.dart` (la pareja), `test/torneos_test.dart` (elegir rival),
+`test/sin_amateur_de_pro_test.dart`, y capturas a 360 dp de la noche de boxeo
+(`test/pantallas_realismo_test.dart`). No se ha jugado en el emulador.
+
+## Los otros modos, desde tu perspectiva (26 de noviembre de 2026)
+
+Aviso del jugador: "el modo entrenador parece que tú eres el peleador; que no sea así: puedes coger
+varios peleadores, aunque muchos no, y lo ves desde tu perspectiva, la del entrenador. Los otros modos
+igual, con diferentes páginas; y si eres varias cosas a la vez, un selector simple y eficaz para pasar
+de un rol a otro".
+
+**Entrenador**
+- La barra de arriba dice ENTRENADOR. La segunda pestaña ya no es PELEADOR sino **ESTABLO**
+  (`lib/home/tab_establo.dart`):
+  - arriba tú: rango, nivel y lo que falta, récord dirigido y del establo, campeones y premios;
+  - luego todos tus peleadores, el pupilo principal primero, con su próxima pelea;
+  - después fichar, métodos, seminarios, ojeo, duelos y legado. En el móvil ya no se repite
+    (la app Equipo solo sale sin pupilo).
+  - El pupilo principal abre su ficha completa; los demás, una hoja con atributos, techo
+    estimado, su pelea, sus últimas peleas y "Dejar ir".
+- **Calendario del establo** (`lib/establo.dart`, sección del mismo nombre en `Manager`):
+  - Cada uno de tu establo tiene peleas con fecha. Su promotora le busca rival de su peso y su altura
+    (±3 puestos; sin ranking, de su nivel) con cinco a nueve semanas de campamento, al ritmo de
+    `puedePelear`.
+  - El campeón defiende contra un aspirante que viene de ganar; un #1-#3 que viene de ganar puede ir
+    al cinturón.
+  - El día de la pelea, en Inicio: **ir a su esquina** (se juega en la pantalla de combate y tú das
+    las órdenes) o **que vaya tu ayudante** (se disputa sola). Si no decides, va el ayudante.
+  - Si tu pupilo principal pelea ese día, va el ayudante.
+  - Cobras el 10% de la bolsa (el doble si gana); el resultado va al récord, al ranking y al
+    cinturón, y a tu carrera.
+  - Las peleas de NPC no tocan a quien tiene fecha: nadie pelea dos veces.
+- Inicio dice "TU PUPILO PRINCIPAL" y los avisos hablan de él, no de ti. Tiene una tarjeta con la
+  agenda del establo.
+
+**Promotora y agencia** (`lib/despues_screen.dart`): cada una con sus páginas abajo, como el modo
+peleador, y una línea arriba que dice para qué es cada página.
+- Promotora: Hoy (pendientes, cómo va, próximo evento), Eventos (cartel, recinto, series), Plantilla
+  (contratos y fichajes) y Empresa (cuentas, equipo, personal, ranking).
+- Agencia: Hoy (ofertas y cómo va), Clientes, Fichajes (ojeados, a quién representar, viajes) y
+  Oficina (comisión, personal, cuentas).
+- La mesa, una página. "Pasar el mes" está en la página de hoy de cada oficio, sin tener que volver
+  al resumen.
+- Con un solo negocio se abre en él; al empezar uno, vas a él; al cerrarlo, vuelves al resumen.
+
+**Selector de rol** (`lib/widgets/selector_de_rol.dart`): la etiqueta de la izquierda de la barra
+superior dice tu rol; con más de uno, al tocarla salen tus oficios con cómo va cada uno (Gimnasio,
+Resumen, La mesa, Promotora, Agencia) y un toque te lleva. Desde el gimnasio abre la promotora o la
+agencia; desde ahí, "Gimnasio" te devuelve.
+
+Pruebas: `test/establo_test.dart`; capturas a 360 dp en `test/pantallas_realismo_test.dart` (el
+establo: día de pelea, agenda, pestaña, ficha, selector, la promotora desde el gimnasio y la esquina) y
+`test/pantallas_360_test.dart` (páginas de la promotora y la agencia, selector, en los tres idiomas).
+No se ha jugado en el emulador.
+
+## El gimnasio del entrenador, semana a semana (26 de noviembre de 2026)
+
+Aviso del jugador: "que en el modo entrenador salgan todos los peleadores por igual aunque tengas un
+principal, y les pongas fácilmente a cada uno qué entrenar esa semana; en la pantalla principal, en vez
+de salir como si fueses un peleador, una pantalla de entrenador con estadísticas y peleadores".
+
+- **Inicio del entrenador** (`lib/home/inicio_entrenador.dart`): arriba tú (rango, nivel, récord
+  dirigido y del establo, campeones, días a la próxima pelea de cualquiera de los tuyos y tu progreso).
+  Debajo, **Esta semana**: todos tus peleadores por igual, el principal incluido, con su forma (fresco,
+  en forma, cansado, sobrecargado, lesionado), su ánimo, su próxima pelea y cinco botones de enfoque
+  (golpeo, lucha, sumisiones, defensa, descanso). Un toque cambia lo que entrena. Luego la sesión del
+  principal, la agenda y el **parte del gimnasio** (mejoras, lesiones, altas, quien se va).
+- **El enfoque** (`lib/establo.dart`, `Manager.ponerEnfoque`): al principal le elige las dos
+  sub-habilidades más flojas de esa disciplina (también para el campamento); en descanso, su sesión
+  descansa. Los del establo entrenan solos cada avance: suben un punto de lo que trabajan con una
+  probabilidad que sale de lo que tú sabes enseñar de eso (`CarreraDeEntrenador.bonusPara`), más en su
+  campamento (las seis semanas antes de su pelea), menos cansados, y nunca por encima de su techo.
+  Medido: un año trabajando sumisiones, unos cinco puntos ahí y menos en lo demás.
+- **Fatiga, lesiones y ánimo**: entrenar cansa y descansar recupera. Pasados 70 de fatiga, se pueden
+  lesionar entrenando (una baja de dos a cinco semanas). Una lesión que llega a su fecha tumba la pelea.
+  Llegar sobrecargado a la pelea se paga en el cardio. El ánimo sube al ganar (más un cinturón) y si
+  vas a su esquina, baja al perder, con las lesiones y con cinco meses sin pelear. Por debajo de 20, se
+  va a otro gimnasio (te lo dice por mensaje).
+- **Promotora y agencia**: la página de hoy abre con **Necesita atención**, lo urgente primero:
+  - promotora: caja en rojo o baja, contratos que acaban, la tele que pide más eventos de los que te dan
+    tiempo, peleadores que se enfrían, lesionados y falta de cartel;
+  - agencia: clientes descontentos, parados cuatro meses o más y contratos que acaban.
+  Sin nada pendiente, "Todo en orden".
+
+Pruebas: `test/establo_test.dart` (8), `test/despues_test.dart` (los avisos) y capturas a 360 dp del
+inicio del entrenador, el gimnasio de la semana, el parte y la ficha.
+
+**La técnica, una a una (el mismo día).** Aviso del jugador: "la selección detallada, que lo permita en
+todos los peleadores; y que también haya en general, para ir más rápido, y que se reparta óptimamente
+según las stats más bajas". Ahora:
+- todos entrenan como el principal, técnica a técnica (`kSubSkillsByCategory`), con la misma curva
+  (`curvaDeMejora`, compartida con `Manager._subSkillImproveChance`), el gimnasio, la dificultad, su
+  talento, su visión de pelea, su fatiga y su techo (pasado el techo, al 20%), y las hermanas de la
+  disciplina a la mitad;
+- el modo general reparte a las dos técnicas más flojas de esa disciplina (`masFlojasDe`), y la fila
+  lo dice ("Jab 62 + Ganchos 60 · automático");
+- "Detalle" abre todas las técnicas con su valor para elegir una o dos a mano, en cualquiera de los
+  tuyos; "Automático" vuelve al reparto;
+- al subir la media de una disciplina sube el atributo, sin tocar la visión de pelea de los
+  peleadores del mundo. El parte del gimnasio dice cuándo sube un atributo, no cada técnica.
+
+## Cada oficio, con lo suyo (26 de noviembre de 2026)
+
+Aviso del jugador: "siendo entrenador, que avanzar sea general para todos; revisa todos los modos nuevos
+y añade al menos diez cosas a cada uno; el agente y el entrenador tienen que ser diferentes porque
+hacen cosas diferentes; investiga las competencias de cada rol".
+
+**Avanzar, para todo el gimnasio.** Entrenando ya no sale "Sesión de [peleador]": un solo "Avanzar 2
+días" mueve a todos. El principal hace lo que tiene puesto (entrena, su campamento, descansa o se
+recupera de baja) y el establo, lo suyo (`_avanzarElGimnasio` en `lib/home/inicio_entrenador.dart`).
+
+**Entrenador** (`lib/entrenador_pro.dart`): lo que hace un entrenador jefe, no un agente.
+1. Cuerpo técnico: entrenador de golpeo, de lucha, profesor de BJJ (+25% en lo suyo), preparador físico
+   (cansa un 25% menos), fisio (la mitad de lesiones, bajas más cortas) y nutricionista (casi nadie
+   falla el peso), cada uno con sueldo mensual. Valen para el establo y para el principal.
+2. Normas del gimnasio: familiar (ánimo arriba, algo menos de entreno), equilibrado o estricto (+10%,
+   pero rebeldes y showmen lo llevan mal).
+3. Química del vestuario (0-100): de ×0,90 a ×1,10 en el entreno; sube con victorias, sparring y
+   tiempo; baja con derrotas y con quien se va o despides.
+4. Sparring de equipo: dos semanas duras; afina la lectura de pelea y une, pero cansa y lesiona más.
+5. Plan de pelea con vídeo para cada rival del establo (presión, contragolpe, derribos, a los puntos):
+   el que encaja suma lectura de pelea en la jaula y el que no, resta (de -4 a +6).
+6. Pesaje: cansado y sin nutricionista se falla el peso; se pelea con multa del 20% de la bolsa.
+7. Campamento fuera para los del establo (Tailandia, Daguestán, Brasil, altura): lo de allí +40%.
+8. Sparring invitado para el campamento de alguien.
+9. Cinturones de BJJ: azul, morado, marrón y negro por su juego de sumisión, de tus manos.
+10. Pedir que cancelen una pelea si no le ves listo (a más de dos semanas).
+11. Aconsejar la retirada a partir de los 33; puede acabar entrenando en tu escuela.
+
+**Agente** (`lib/agencia_pro.dart`): negocio y carrera, sin entrenar a nadie.
+1. Cláusula de la bolsa al aceptar: doble si gana, prima por finalizar o bolsa fija.
+2. Relación con cada promotora: aceptar sube, rechazar o apretar baja; mueve bolsas (×0,8 a ×1,2).
+3. Plan de carrera por cliente (título, caja, rodaje): elige a qué altura se buscan rivales y se juzga
+   en diciembre.
+4. Cambio de categoría: subir (más rápido, pega menos) o bajar (más grande, menos aire); sin ranking.
+5. Provocación en redes a uno de arriba: si cuela, la pelea grande (con el campeón, por el título);
+   si no, el ridículo y peor relación.
+6. Crisis de imagen (pelea en un bar, polémica en redes, positivo): comunicado, abogado o silencio.
+7. Línea de ropa para quien tiene seguidores: el 30% de las ventas, cada mes.
+8. Conflicto de intereses: la promotora quiere enfrentar a dos de los tuyos; cobras de los dos, pero
+   el que pierde te lo tiene en cuenta.
+9. Adelantos de bolsa: se devuelven de las bolsas.
+10. Visados: fuera de su país, sin asistente, a veces no llega y se cae la pelea.
+
+**Promotor** (`lib/promotora_pro.dart`):
+1. Semana de pelea: rueda de prensa (cuesta, vende +12%) y cara a cara caliente (+8%, con riesgo de
+   tangana y multa de la comisión).
+2. Precio de las entradas: popular, normal o premium.
+3. Pesaje: alguien puede no dar el peso (menos con médico): multa y se pelea, o se cancela.
+4. Antidopaje propio: cuesta cada mes y da prestigio.
+5. Sin él, un ganador puede dar positivo: seis meses suspendido y menos prestigio.
+6. Cinturón interino cuando el campeón está lesionado; al volver, se avisa de la unificación.
+7. Decisiones polémicas: el público protesta y la revancha vende un 15% más.
+8. Plataforma de streaming propia (pide 45 de prestigio): suscriptores con tus aficionados.
+9. Fan fest en el país que elijas.
+10. Co-promoción con otra promotora de tu nivel: más público, y se lleva el 40% del beneficio.
+11. Contenido y documentales: más aficionados cada mes.
+Y en Hoy, los avisos de interinos y revanchas.
+
+Pruebas: `test/entrenador_pro_test.dart` (4), `test/agente_pro_test.dart` (6),
+`test/promotor_pro_test.dart` (5) y capturas a 360 dp en los tres idiomas de todo lo nuevo.
+No se ha jugado en el emulador.
+
+## Cinco más por oficio, un móvil para cada uno y secciones plegables (26 de noviembre de 2026)
+
+Aviso del jugador: "añadamos más características y mecánicas, cinco nuevas para cada modo; mejora
+visualmente la interfaz para que con tantas cosas se siga viendo bien y que todo parezca importante;
+el móvil cambiará para cada modo, o si eres varias cosas a la vez tendrás más apps".
+
+**Peleador** (`lib/imagen.dart`, app Imagen):
+1. Canción de entrada: épica, rap (con carisma), flamenco (en España), rock o sin música. Suma tirón
+   y cambia los nervios de la noche.
+2. Encuentro con aficionados, una vez al mes: seguidores y tirón, algo de fatiga.
+3. Aparición pagada, una vez al mes: dinero según seguidores y tirón.
+4. Desconectar de las redes hasta la pelea: menos nervios, pero esos meses no se ganan seguidores.
+5. Antidopaje voluntario: más controles por sorpresa y reputación.
+Los dos encuentros no se hacen en las dos últimas semanas de campamento.
+
+**Entrenador** (`lib/entrenador_pro.dart`, apps Vídeo y Tu negocio):
+1. Estudiar en vídeo al rival de cada uno ($800): +2 de lectura de pelea en la jaula (+3 con el curso).
+2. Pruebas de acceso cada dos meses ($1.500): chavales de la zona para fichar.
+3. Clases para socios: cuota de $45 por socio; los socios crecen con tu nivel y tus campeones. Quitan
+   un 5% de entreno al establo.
+4. Cursos: cutman (+6 de curación en la esquina), preparación física (-10% de fatiga), nutrición
+   (-30% de fallos en el peso) y análisis de vídeo.
+5. Entrenamiento abierto en las cuatro semanas antes de una pelea: seguidores y ánimo.
+
+**Agente** (`lib/agencia_pro.dart`, app Contactos):
+1. Cenas con los matchmakers ($1.500, cada dos meses): +8 de relación con esa promotora.
+2. Agencia libre: otras promotoras pujan por un cliente del top 10 o con nombre; la prima se reparte.
+3. Community manager por cliente ($800/mes): sus redes crecen un 4% al mes.
+4. Exhibiciones de grappling para quien tiene más de 100.000 seguidores: bolsa sin tocar el récord.
+5. Asesor fiscal ($1.500/mes): a tus clientes les queda más y la relación lo nota.
+
+**Promotor** (`lib/promotora_pro.dart`, app Despacho):
+1. Patrocinador principal (desde 30 de prestigio): pone nombre a la noche y paga por ella.
+2. Gala anual de premios en diciembre ($15.000): aficionados, prestigio y plantilla contenta.
+3. Derechos internacionales por un año (55 de prestigio y tele en casa): más por evento.
+4. Guerra de promotoras: a veces otra monta evento en tu país el mes siguiente y te quita un 15% del
+   público allí; contraprogramar ($4.000) le da la vuelta.
+5. Centro de alto rendimiento ($80.000 y $3.000/mes): tu plantilla mejora y se recupera antes.
+
+**El móvil de cada oficio** (`lib/phone/apps_de_oficio.dart`). Las apps de tu oficio van delante:
+- Peleador: Imagen.
+- Entrenador: Vídeo (con globo si falta estudiar a un rival) y Tu negocio; sin Esquina, porque la
+  esquina eres tú. El inicio del móvil habla del establo (cuántos sois, socios, próxima pelea de uno
+  de los tuyos) y lleva tu nombre y tu cargo, no los seguidores del pupilo.
+- Si además llevas promotora o agencia: Despacho, Contactos y Cuentas; con la mesa, un acceso a ella.
+- La pantalla de los negocios tiene su propio móvil (botón arriba, con globo de pendientes): Diario,
+  Cuentas, Despacho, Contactos, un acceso a cada uno de tus otros oficios y Ajustes.
+
+**Secciones plegables** (`SeccionPlegable` en `lib/widgets/kit.dart`): cabecera con icono, título,
+una línea que resume lo de dentro y una cifra; en oro si algo pide atención. Se acuerdan de cómo las
+dejaste durante la partida. En el ESTABLO: Tu gimnasio (química), Fichar y ojear (plazas) y Tu
+carrera (métodos por aprender). En la Empresa de la promotora: El dinero (abierta), Tu gente, El
+negocio y Tu sitio. En la Oficina de la agencia: Tu personal, Las promotoras y El dinero (abierta).
+
+**Arreglo general:** el título de `PanelCard` sin cifra a la derecha solo podía usar la mitad del
+ancho y se cortaba en tarjetas estrechas ("CLASES PARA S..."); ahora usa todo el ancho.
+
+Pruebas: `test/cinco_por_oficio_test.dart` (5) y `test/apps_de_oficio_test.dart` (3, a 360 dp con
+capturas: el móvil de cada oficio, cada app y las secciones). No se ha jugado en el emulador.
+
+## Mensajes como una app de mensajería, prensa como una de noticias (26 de noviembre de 2026)
+
+Aviso del jugador: "mejora mucho las noticias, que sean muy realistas, y los mensajes, que se
+parezcan a WhatsApp; que puedas contestar y, según el mensaje, haya varias opciones; muchísimas
+posibilidades y que nada sea repetitivo; y mejora igual todo lo que lo necesite".
+
+**Bancos de frases** (`tool/bancos/`): `mensajes.py` y `prensa.py` tienen cada frase en español,
+inglés y portugués; `python tool/bancos/generar.py` saca `lib/mensajes_banco.dart`,
+`lib/prensa_banco.dart` y `tool/traduccion/bancos.txt` (luego `tool/traduccion/generar.py`). Los
+huecos se renumeran por orden de aparición, como los numera el extractor, y el mapa hueco→dato va
+en `k...Huecos`. Hoy: 93 bancos de mensajes (unas 390 frases, 27 grupos de respuestas) y 71 de
+prensa (unas 290 frases). Las frases se combinan (saludo + cuerpo + cierre; titular + apertura +
+desarrollo + declaraciones + ambiente + lo que viene).
+
+**Sin repetir** (`lib/variador.dart`): cada banco recuerda sus últimos índices (casi todo el banco)
+y elige entre los demás; la memoria va en la partida (`Manager.frasesRecientes`). Medido: en una
+temporada con tres peleas, más del 90% de los mensajes son distintos, y ocho crónicas seguidas
+salen con ocho titulares distintos.
+
+**Mensajes** (`lib/mensajes.dart`, `Manager` sección "MENSAJES"):
+- Escriben tu madre, tu padre, el grupo Familia, tu entrenador, el grupo El vestuario (con tus
+  compañeros de gimnasio si los tienes), el rival, tu agente, el periodista Álex Herrera, tu amigo
+  de siempre, tu pareja, números desconocidos (aficionados y gente que molesta) y, entrenando, tus
+  peleadores y el grupo El establo.
+- Cuándo: tras cada pelea (de 22:00 en adelante), al firmar (entrenador y rival), la semana de la
+  pelea (entrenador y vestuario), con cada oferta (agente), en tu cumpleaños y, una semana de cada
+  cinco, la vida (una charla de entre semana que no repite las cuatro últimas).
+- Contestar (`responderMensaje`): de dos a tres respuestas, cada una dicha de varias formas; tu
+  mensaje sale con doble check, y te contestan. Efectos reales: dudas, fatiga, tirón, reputación,
+  prensa, dinero (en las cuentas: Gastos personales / Otros ingresos), seguidores, tensión en casa y
+  el ánimo y la fatiga de tus peleadores del establo. Dejar en visto, silenciar un grupo y bloquear
+  un número. Lo que le dices al periodista sale publicado como exclusiva.
+- La app (`lib/phone/app_mensajes.dart`): lista de chats con buscador, filtros (Todos, Sin leer,
+  Grupos), avatares, hora, globos y doble check; la conversación con fondo dibujado, burbujas con
+  pico, nombres de colores en los grupos, fechas, "escribiendo…" (y los tres puntos, que se paran
+  con "reducir movimiento") y las respuestas abajo.
+
+**Prensa** (`lib/prensa.dart`, `lib/phone/app_prensa.dart`, `lib/widgets/prensa_ui.dart`):
+- Crónicas con titulares por situación (KO, sumisión, decisión, dividida, título, defensa, pierde
+  el título, derrota, empate, sorpresa), apertura, desarrollo, declaraciones del ganador y del
+  rival, ambiente, ranking, polémica, bono y lo que viene; reacciones de otros medios variadas.
+- Previas con las claves (experiencia, edad), declaraciones de los dos y cierre; fichajes con su
+  declaración.
+- Las breves (las frases del juego) llevan antetítulo y un párrafo según su tema
+  (`categoriaDeBreve`, palabras en `lib/prensa_claves.dart`, fuera de las traducciones).
+- Arreglo: la prensa no reconocía los métodos del motor ("DEC", "TKO (Cortes)", "TKO (Toalla)"):
+  titulaba "a los puntos" un KO técnico y contaba las decisiones como "en el 3º asalto".
+- La app: secciones (Portada, Tu carrera, El mundo), la noticia grande con su foto (dibujada: la red
+  de la jaula, el color del medio y las iniciales del protagonista), filas con foto pequeña, logos
+  de medio, "Hoy / ayer / Hace N días"; la noticia con firma, tiempo de lectura, declaraciones
+  destacadas, cifras, otros medios y más noticias.
+
+**Redes** (`_buildSocialTab` en `home_screen.dart`): perfil con cabecera y avatar, publicaciones
+sin cajas, verificado para cuentas grandes, respuestas, reposts, me gusta y visualizaciones (que
+salen de los me gusta, no del azar).
+
+Los colores de estas tres apps están en `lib/phone/estilo_apps.dart` (`ChatColors`, `NewsColors`,
+`SocialColors`). Pruebas: `test/chat_y_prensa_test.dart` (10, con capturas). No se ha jugado en el
+emulador.
+
+## Cuotas realistas y la casa de apuestas (26 de noviembre de 2026)
+
+**Oculta desde el 27 de noviembre** (`apuestasActivas = false` en `lib/apuestas.dart`): el jugador
+prefiere no tenerla por ahora. Sin app en ningún móvil, sin veladas ni investigaciones; el código
+y sus pruebas siguen (los tests la encienden). Las cuotas realistas sí se quedan.
+
+Aviso del jugador: "ajusta las cuotas, no es normal que haya tantas 1,01 aunque sea muy favorito;
+haz una app de apuestas a las próximas peleas de las grandes, para todos los modos; si te pillan
+apostando en tu contra y hay indicios de que te has dejado, pueden investigarte; que se parezca a
+las casas de verdad y funcione de verdad".
+
+**Cuotas** (`lib/cuotas.dart`): `probabilidadDeGanar` sigue siendo la de verdad (la del motor);
+las casas la aprietan (`probabilidadDeLaCasa`: hacia el 50%, como mucho un 86%), ponen su margen
+y redondean a la escalera de siempre (`kEscalera`: 1,10; 1,11; 1,83; 2,10; 2,37...). Antes, con
+el tope en el 98% y la cuota mínima en 1,01, salía 1,01 a menudo; ahora el favorito más claro paga
+1,10 (un -1000) y su rival en torno a 6,00.
+
+**La casa** (`lib/apuestas.dart`, sección APUESTAS de `Manager`, `lib/phone/app_apuestas.dart`):
+- OctoBet (inventada) monta veladas de las ocho promotoras activas de más prestigio: la grande cada
+  dos semanas, las fuertes cada cuatro, el resto cada cinco; de cuatro a seis peleas reales de sus
+  divisiones, la estelar a cinco asaltos y a veces por el título. Nadie sale en dos peleas a la vez,
+  y se respeta `puedePelear` (los topes de peleas al año del mundo).
+- Al llegar la fecha, cada pelea se disputa con el motor de verdad (`_disputarEnElMundo`): cuenta en
+  el récord y el historial de los dos, y la estelar sale en la prensa. Si alguno ya no está o cambió
+  de promotora, la pelea se cae y sus apuestas se anulan.
+- Mercados: ganador, método (KO/TKO, sumisión o decisión de cada uno), ¿llega a los jueces? y asalto
+  en que termina. El método parte de la media del deporte (la mitad antes del límite) y se mueve con
+  sus KO, sus sumisiones, su estilo y la mandíbula y la defensa del rival; a cinco asaltos se acaba
+  antes más a menudo. Margen de la casa: 5,5% en el ganador, 7% en jueces, 14% en método y 18% en el
+  asalto.
+- Boleto simple o combinada (hasta ocho selecciones, nunca dos de la misma pelea; otra opción de la
+  misma pelea sustituye a la que había), de $10 a $25.000, pago máximo $250.000; la cuota queda
+  fijada al apostar. Se cobra solo (cuentas: "Apuestas"). En combinadas, la selección de una pelea
+  caída cuenta a 1,00.
+- En todos los modos: el móvil del gimnasio y el de los negocios tienen la app (globo con las
+  apuestas abiertas). Fuera de la jaula, la casa avanza con `pasarElMes`.
+
+**Tu pelea en la casa:** tu pelea (o la de tu pupilo, entrenando) sale arriba, con un aviso. Se
+paga al pelear. La unidad de integridad mira quién apostó qué (`probDeInvestigacion`):
+- A tu favor: está prohibido, pero el riesgo es pequeño (del 8% al 35%, según lo apostado frente a
+  tu bolsa); si te pillan, multa de la mitad de lo apostado (mínimo $1.000) y advertencia.
+- En tu contra y ganas: un 15%.
+- En tu contra y pierdes: desde un 30%, más si eras favorito (cuota hasta 1,60, y más hasta 1,30),
+  si tiraste la toalla, si caíste en el primer asalto, si perdiste justo como apostaste y según el
+  dinero frente a tu bolsa (hasta un 97%).
+- Apostar $5.000 o más en tu contra ya sale en la prensa ("movimientos raros en las apuestas").
+- La investigación llega como noticia y como mensaje de la Comisión Atlética, y se resuelve en seis
+  a trece semanas: archivada (pierdes algo de prensa y reputación), o culpable: sanción de 180, 365
+  o 720 días según los indicios (`sancionApuestas`: no puedes pelear), multa de lo cobrado más lo
+  apostado, se cae tu pelea, pierdes el cinturón si lo tenías, se van tus patrocinadores, y la
+  promotora, la prensa y tus seguidores te dan la espalda.
+
+Pruebas: `test/apuestas_test.dart` (7, con capturas). No se ha jugado en el emulador.
+
+## Peleas de NPC realistas y la liquidación comprobada (26 de noviembre de 2026)
+
+Aviso del jugador: "asegúrate de que las apuestas se resuelvan bien (resultado, método, todo) y
+mejora la simulación de las peleas de NPC: que dependan del estilo, las stats, la racha y demás".
+
+**Antes** había cinco maneras de decidir una pelea del mundo que no pasa por el motor: golpeo +
+lucha + cardio más un azar de 0 a 40 (las de ranking de cada semana), una recta por nivel (torneos,
+campeonato nacional), un 55% fijo (cinturón vacante), y el método salía al azar (32% KO, 20%
+sumisión) sin mirar a nadie, en un asalto al azar; las victorias por KO o sumisión ni se contaban en
+`kos` y `subs`.
+
+**Ahora** todas pasan por `lib/pelea_rapida.dart`:
+- Quién gana (`probabilidadRapida`): la curva del motor (nivel, dudas, racha de victorias, público)
+  más el choque de estilos (derribar a quien no defiende derribos), el cardio (mucho más a cinco
+  asaltos), la edad a partir de los 34, las derrotas seguidas, los KOs recibidos en las cuatro
+  últimas, el óxido de más de catorce meses parado y el empuje de tu esquina si es de tu establo.
+  El campeón que defiende tiene un poco de ventaja por la experiencia de los cinco asaltos.
+- Cómo (`metodoYAsalto`): el estilo del ganador (sus KO y sus sumisiones sobre la media del
+  deporte, su pegada y su suelo) contra la mandíbula, la defensa de derribos, el suelo y el cardio
+  del que pierde; con mucha diferencia de nivel se acaba antes, y a cinco asaltos hay más tiempo.
+- Cuándo: casi la mitad de las finalizaciones en el primer asalto; los pegadores (potencia 80+),
+  aún antes; las sumisiones, algo más tarde.
+- El relleno del año del mundo (`sumarPeleasDelAno`) elige antes al rival y saca el método de los dos
+  estilos (antes, al perder, al azar). La probabilidad de ganar de ese relleno no se ha tocado: está
+  calibrada con el equilibrio de las ligas.
+
+Medido (`test/pelea_rapida_test.dart`, 2.430 peleas de la base): 35% KO/TKO, 18% sumisión, 47%
+decisión (la UFC: 32/19/49); el 45% de las finalizaciones en el primer asalto; el mejor gana el 63%
+contra el que está cuatro puestos por debajo. Un pegador contra una mandíbula de cristal gana por KO
+más de la mitad de las veces; un especialista en sumisiones contra quien no defiende el suelo, más
+del 40% por sumisión.
+
+**La casa mira lo mismo:** las cuotas de las peleas del mundo salen de `probabilidadRapida` (estilo,
+edad, racha...), no solo del nivel.
+
+**Liquidación, comprobada mercado a mercado** (`test/apuestas_test.dart`, grupo "se paga bien"):
+- En cada pelea del mundo, el ganador, el método y el asalto que se pagan son los del récord que
+  queda en el historial de los dos; en cada mercado acierta una sola opción, y cada apuesta ganadora
+  cobra importe × cuota.
+- Arreglos: la descalificación se paga como KO/TKO (como las casas, y así queda en el récord), y una
+  pelea sin resultado (NC) del motor anula las apuestas; tu pelea se apuesta con los asaltos que
+  tiene de verdad (`asaltosDe`: una estelar sin título también va a cinco).
+- Tu pelea, con cada final del motor: KO, TKO por cortes, TKO por toalla, sumisión, decisión y
+  descalificación; el empate anula y devuelve, y en una combinada la selección anulada cuenta a 1,00.
+
+## Apps del móvil como las de verdad, segunda tanda (27 de noviembre de 2026)
+
+Aviso del jugador: "ocultemos lo de las apuestas; sigue mejorando el diseño visual de las apps y de
+otras herramientas del juego".
+
+- **Banco** (`TarjetaDelBanco`, `MovimientosDelAno` en `lib/phone/apps_utiles.dart`): la tarjeta de
+  la cuenta (saldo, titular, número tapado), lo que entra, sale y queda al mes, el detalle de cada
+  mes y los movimientos del año con su icono por concepto y una barra de lo que entra frente a lo que
+  sale. Las inversiones siguen debajo.
+- **Agenda** (`CalendarioDeAgenda`): el calendario del mes con hoy marcado y puntos de color en cada
+  día (tu pelea y su pesaje, las del establo, el fin de una suspensión, de un patrocinio o de una
+  inversión, el cierre de la temporada); se pasa de mes con las flechas, se toca un día para ver lo
+  suyo y debajo sale "Lo que viene". Los meses del juego tienen 30 días; los días de la semana son los
+  del calendario de verdad.
+- **Logros** (`AnilloDeLogros`, `InsigniaDeLogro`): anillo con el porcentaje, y los logros en
+  insignias a dos columnas (conseguidos primero, en oro; los secretos, en morado y sin pistas hasta
+  conseguirlos).
+- **Marcas**: tu valor para las marcas (seguidores, tirón, prensa), cada contrato con el logo de la
+  marca y los huecos libres explicados sin cortarse.
+- **Gimnasio**: los niveles de las técnicas salían en inglés ("NATIONAL", "WORLD CLASS", "ELITE");
+  ahora en español y traducidos.
+
+Los textos nuevos de la interfaz van en `tool/bancos/interfaz.py`.
+
+## El evento con fecha, la noche pelea a pelea y un solo calendario (27 de noviembre de 2026)
+
+Aviso del jugador: "que hacer los eventos y carteles sea más fácil: poner una fecha e ir avanzando
+días, o, si eres entrenador, desde su botón; una pantalla de simulación de tus eventos más
+elaborada; meter a tus luchadores más fácil en tu promotora; si pelean en tu promotora, ir a la
+esquina o mandar a tu ayudante; y que los modos sean compatibles en el tiempo: es el mismo mundo".
+
+**El evento con fecha** (`lib/noche.dart`, sección "LA NOCHE DEL EVENTO" de `Manager`):
+- En Eventos, debajo del recinto, la ciudad y la promoción, se elige la fecha: esta noche o dentro
+  de 6, 10, 14, 20 o 28 días (`programarEvento`). Un evento por mes, como antes: los días de un mes
+  que ya tuvo evento salen apagados.
+- Programado, arriba sale "Tu próximo evento" con la cuenta atrás, el cartel (se puede cambiar hasta
+  ese día) y quién va a la esquina de cada uno de los tuyos.
+- **Un solo calendario.** Sin carrera (solo negocios), una barra bajo la cabecera muestra el día y
+  la cuenta atrás, con "2 días" e "Ir al evento" (`avanzarDosDias`, `avanzarHastaElEvento`); "Pasar
+  el mes" también va día a día y se para en la noche del evento. Con carrera (entrenador o
+  peleador), el tiempo es el del gimnasio: su "Avanzar" es el mismo avance, y en Inicio sale la
+  cuenta atrás y, ese día, "Noche de evento" con "Vivir la noche". El evento también sale en la
+  Agenda del móvil.
+- Si dejas pasar la fecha sin vivirla, la noche se celebra sola (tu ayudante en todas las esquinas).
+
+**La noche** (`lib/noche_screen.dart`): la cabecera del evento (nombre, recinto, ciudad, fecha) y el
+público que entró frente al aforo; el cartel de la primera pelea a la estelar; "Que empiece la
+pelea" (unos segundos de "se está peleando…" y el resultado: quién gana, método, asalto, el momento
+clave si acabó antes del límite, y lo que dejó: cinturón, polémica, positivo, la esquina); "Simular
+el resto"; y al final, las cuentas (beneficio o pérdidas, prestigio, aficionados y cada partida). La
+última noche se puede volver a ver desde Eventos. `celebrarEvento` sigue celebrándolo todo de golpe
+(lo usa el equipo cuando organiza solo) y calcula exactamente lo mismo: se ha partido en
+`prepararLaNoche` (bajas, pesaje y público), `resolverPeleaDeLaNoche` y el cierre de cuentas.
+
+**Los tuyos en tu promotora:**
+- Plantilla abre con "Los tuyos" (tu establo, tus clientes, tus ojeados, los ganadores de tus
+  series) con un toque para ficharlos, o "Fichar a todos los tuyos"; los que no pueden, dicen por qué
+  (contrato con una de las grandes). En la ficha de cada peleador de tu establo, "Que pelee en tu
+  promotora".
+- Si pelean en tu evento, eliges esquina: tú (por defecto, si tu pupilo principal no pelea ese día)
+  o tu ayudante. Contigo, la pelea se juega en la pantalla de combate; con el ayudante, se simula con
+  lo del establo (plan, estudio en vídeo, cansancio). Después, como en cualquier pelea del establo:
+  ánimo, química, cansancio, baja si cae por KO, victorias del entrenador y tu 10% de su bolsa.
+
+**El mismo mundo para todos los modos:** quien está en el cartel de tu evento con fecha no entra en
+las peleas de ranking del mundo ni en la agenda del establo; quien tiene fecha en el establo o es el
+rival de tu pupilo no puede ir a tu cartel. Las peleas de tu promotora quedan en el récord y el
+historial de los dos, como cualquier pelea del mundo.
+
+Pruebas: `test/noche_test.dart` (6, con capturas): programar y avanzar, la noche pelea a pelea, la
+que se celebra sola, guardar, entrenador y promotor a la vez (fichar a los tuyos, su esquina, el
+calendario del gimnasio) y una temporada entera con los tres oficios sin que nadie pelee en dos sitios.
+No se ha jugado en el emulador.
+
+## Lo que no se salta al avanzar (30 de noviembre de 2026)
+
+Aviso del jugador: "al avanzar hasta el día de la velada, puede que entre medio pelee alguno de los
+nuestros; eso no se puede saltar: que te lleve a la pantalla de ir a la esquina o mandar al
+ayudante. Igual si avanzo como mánager y hay velada mía. Que no se salte ningún momento clave por
+no estar en la pantalla adecuada".
+
+Antes, el avance siguiente lo resolvía solo: `_avanceDelEstablo` mandaba a tu ayudante a la esquina
+de lo que tocaba hoy y `_diaDeLaPromotora` celebraba sin ti la noche que ya había pasado. Se veía la
+tarjeta en Inicio, pero cualquier botón de avanzar (o "Saltar al combate", que encadena días) pasaba
+por encima.
+
+- `Manager.algoDeHoy` (`AlgoDeHoy` en `lib/noche.dart`): la noche de tu evento, una pelea de tu
+  establo que es hoy o tu propia pelea (la del peleador o la del pupilo principal).
+- **En el gimnasio**, todos los botones que pasan el día (avanzar, entrenar, descansar, la sesión
+  jugada, el campamento, la baja, "Saltar al combate") pasan antes por `_paraEnElMomentoClave`: si hoy
+  hay algo, te lleva a ello y no avanza. La noche abre la pantalla de la noche; la pelea de los
+  tuyos abre una hoja con cada pelea de hoy ("Ir a su esquina" o "Que vaya tu ayudante") que se
+  cierra cuando no queda ninguna; tu propia pelea te deja en Inicio con el pesaje. Antes del pesaje
+  y de la jaula, la noche y los tuyos van primero (tu pelea también pasa el día).
+- **Después de avanzar**, si el día nuevo trae la noche o una pelea de los tuyos, te lleva solo
+  (una vez por día). Si salta antes un suceso o hay un resultado por leer, primero eso; al pulsar
+  "Entendido", al momento.
+- **"Saltar al combate"** se para también en esos días.
+- **En los negocios** (sin carrera, el tiempo se lleva desde ahí), la noche de tu evento cambia
+  "2 días" por "Vivir la noche" en la barra, y "2 días", "Ir al evento" y "Pasar el mes" llevan a
+  vivirla en vez de pasarla. `avanzarHastaElEvento` se para en cualquier `algoDeHoy`, también en la
+  pelea de uno de los tuyos antes del evento, sin resolverla.
+- La red de seguridad sigue: si una noche queda atrás por un camino que no es un botón (la app se
+  cierra a mitad de una pelea, por ejemplo), se celebra sola como antes.
+
+Pruebas: `test/nada_se_salta_test.dart` (6): el modelo, "Ir al evento" que se para en la pelea de
+los tuyos, y en pantalla: avanzar con una pelea de los tuyos hoy abre su esquina sin pasar el día,
+llegar a ese día te lleva a ella, llegar a la noche te lleva a ella y no se puede pasar sin vivirla,
+y en los negocios la barra y "Pasar el mes" llevan a la noche. No se ha jugado en el emulador.
+
+## El tutorial guiado (30 de noviembre de 2026)
+
+Aviso del jugador: un tutorial idéntico al de BeStar Football.
+
+**Cómo es** (`lib/tutorial.dart`, `lib/widgets/tutorial_ui.dart`): la pantalla se oscurece al 72%, se
+recorta un foco con marco que late alrededor de lo que toca mirar y sale una tarjeta con título,
+"3 / 15", la explicación y "Siguiente" (pasos explicativos, que no dejan tocar lo de debajo) o "toca
+aquí" (pasos de acción: el toque llega a la pantalla de verdad y el paso avanza solo cuando cambia la
+partida). Lleva solo a la pestaña y baja hasta lo enfocado. "Saltar tutorial" pide confirmación en la
+propia tarjeta.
+
+**El guion:**
+- El recorrido principal, en la primera carrera: la oferta, la fatiga y la moral, elegir qué entrenar
+  y avanzar; luego Inicio, Peleador, Gimnasio, Ranking, el móvil por dentro y Ajustes. Entrenando, la
+  semana del gimnasio y el Establo.
+- En vivo, una vez cada uno: el primer suceso, el primer campamento, y el primer pesaje con su pelea
+  (cartel, campana, vestuario, marcador, relato, táctica, mandos, descanso, final y resultado). En
+  BeStar Football el primer amistoso va dentro del recorrido; aquí la primera pelea llega días después.
+
+**Qué se guarda:** como allí, en preferencias y para todas las partidas (`mma_tutorial_visto` y
+`mma_tutorial_pase_*`, en `AppPrefs`). Se marca al salir, no al acabar. Borrar la partida en Ajustes lo
+vuelve a ofrecer; "Nueva partida" no. Las partidas que ya estaban empezadas no lo sacan. Se repite con
+"Tutorial guiado" en Ajustes, dentro de una carrera: entero si está por estrenar; si no, los menús, y
+lo que se explica en vivo vuelve a salir.
+
+**Distinto de BeStar Football, a propósito:** saltarlo apaga también lo que se explicaría en vivo (allí
+seguía saliendo); los pasos de Inicio esperan a que no haya nada encima; jugando la pelea sin nada que
+enfocar no se oscurece la pantalla; y el marco no late con las animaciones apagadas.
+
+Mientras el tutorial está en marcha no salen el anuncio de bienvenida al firmar ni el intersticial, ni
+bajan avisos del móvil.
+
+**La guía que ya había** (app Guía del móvil) se queda: es la referencia, por temas; el tutorial es el
+recorrido y remite a ella. Lo único que cambia es que, si la primera carrera es de entrenador, sale el
+tutorial en vez de abrirse la guía sola. Promotor y mánager no tienen tutorial guiado (en BeStar
+Football, el modo corto tampoco): siguen con su ayuda.
+
+Pruebas: `test/tutorial_test.dart` (11, a 360 x 640 dp; con `CAPTURAS=1` deja las pantallas en
+`build/capturas/tutorial/`). Jugado en el emulador con el build de publicación, de la bienvenida al
+"Tutorial completado" tras la primera pelea.
+
+## Preparado para Google Play (30 de noviembre de 2026)
+
+- **Paquete:** `applicationId` y `namespace` `com.bestar.mma`. Versión 1.0.0 (1), `targetSdk` 36.
+- **Consentimiento:** antes, a los 6 segundos se pedían anuncios aunque el formulario siguiera abierto.
+  Ahora manda `ConsentInformation.canRequestAds()`: sin consentimiento donde hace falta, ni un anuncio.
+- **Recompensados siempre voluntarios** (AdMob lo exige): al firmar salía el vídeo sin preguntar, y la
+  ficha del rival y el "0%" de fatiga lo ponían de golpe. Ahora dicen qué dan y se elige
+  (`preguntar: true`); al firmar, solo si hay uno listo.
+- **Los ID de AdMob:** la app en `android/app/build.gradle.kts`, los bloques en `AdIds`. En depuración
+  siempre los de prueba. El AAB no se construye sin los tres ni sin la clave.
+- **La clave:** `android/crear_clave.ps1` la crea y escribe `key.properties` sin enseñar la contraseña. La
+  ruta de la plantilla apuntaba fuera de `android/`, donde git no la ignoraba.
+- **El telón de la pelea** decía quién ganaba antes de leer las tarjetas: a los puntos, "Lo deciden los
+  jueces".
+- **Ficha de la tienda:** decía "anuncios opcionales" (hay intersticiales) y que el modo entrenador se
+  desbloquea (está abierto); corregida. Capturas en los tres idiomas.

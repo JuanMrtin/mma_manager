@@ -1,0 +1,980 @@
+
+ES: Kimura Wear
+EN: =
+PT: =
+
+ES: Guante Rojo
+EN: =
+PT: =
+
+ES: Voltio
+EN: =
+PT: =
+
+ES: Rayo Drink
+EN: =
+PT: =
+
+ES: Octo Sport
+EN: =
+PT: =
+
+ES: Proteína Max
+EN: =
+PT: =
+
+ES: Barbería Norte
+EN: =
+PT: =
+
+ES: Gimnasios Titán
+EN: =
+PT: =
+
+ES: Suplementos Forja
+EN: =
+PT: =
+
+ES: Relojes Lince
+EN: =
+PT: =
+
+ES: Tritón
+EN: =
+PT: =
+
+ES: ApuestaYa
+EN: =
+PT: =
+
+ES: Golpe Bet
+EN: =
+PT: =
+
+ES: Cuota Max
+EN: =
+PT: =
+
+ES: Banco Ibérico
+EN: =
+PT: =
+
+ES: Caja Norte
+EN: =
+PT: =
+
+ES: Motores Sur
+EN: =
+PT: =
+
+ES: Vértice
+EN: =
+PT: =
+
+ES: Pixel One
+EN: =
+PT: =
+
+ES: Nubia Tech
+EN: =
+PT: =
+
+ES:  · PPV
+EN: =
+PT: =
+
+ES: {0} Series
+EN: =
+PT: =
+
+ES: {0} vs {1}{2}
+EN: =
+PT: =
+
+ES: dificil
+EN: =
+PT: =
+
+ES: normal
+EN: =
+PT: =
+
+ES: empresario
+EN: =
+PT: =
+
+ES: periodista
+EN: =
+PT: =
+
+ES: Agente asistente
+EN: Assistant agent
+PT: Agente assistente
+
+ES: Abogado
+EN: Lawyer
+PT: Advogado
+
+ES: Jefe de prensa
+EN: Press officer
+PT: Assessor de imprensa
+
+ES: Tres representados más.
+EN: Three more clients.
+PT: Mais três agenciados.
+
+ES: Pedir más bolsa sale mejor y las retiran menos.
+EN: Asking for more purse works better and offers get pulled less.
+PT: Pedir mais bolsa funciona melhor e retiram menos ofertas.
+
+ES: Más patrocinios y más ofertas para los tuyos.
+EN: More sponsorships and more offers for your fighters.
+PT: Mais patrocínios e mais ofertas para os seus.
+
+ES: Superagencia
+EN: Super agency
+PT: Superagência
+
+ES: Agencia internacional
+EN: International agency
+PT: Agência internacional
+
+ES: Agencia nacional
+EN: National agency
+PT: Agência nacional
+
+ES: Agencia regional
+EN: Regional agency
+PT: Agência regional
+
+ES: Agencia boutique
+EN: Boutique agency
+PT: Agência boutique
+
+ES: Préstamo
+EN: Loan
+PT: Empréstimo
+
+ES: Devolución
+EN: Repayment
+PT: Devolução
+
+ES: Deuda con el banco
+EN: Bank debt
+PT: Dívida com o banco
+
+ES: Aficionados
+EN: Fans
+PT: Torcedores
+
+ES: Entre las promotoras del mundo
+EN: Among the world's promotions
+PT: Entre as promotoras do mundo
+
+ES: Sin tele
+EN: No TV
+PT: Sem TV
+
+ES: eventos que pide la tele
+EN: events the TV deal requires
+PT: eventos que a TV exige
+
+ES: eventos al año
+EN: events a year
+PT: eventos por ano
+
+ES: dos años
+EN: two years
+PT: dois anos
+
+ES: quiere a
+EN: wants
+PT: quer
+
+ES: Paga su rescisión
+EN: Pays his release fee
+PT: Paga a rescisão
+
+ES: Vender
+EN: Sell
+PT: Vender
+
+ES: No vender
+EN: Don't sell
+PT: Não vender
+
+ES: Renovar a
+EN: Renew
+PT: Renovar
+
+ES: Cobraba
+EN: Was earning
+PT: Ganhava
+
+ES: Ofrecer menos
+EN: Offer less
+PT: Oferecer menos
+
+ES: Pendiente
+EN: Pending
+PT: Pendente
+
+ES: Ciudad
+EN: City
+PT: Cidade
+
+ES: paga por acogerte
+EN: pays to host you
+PT: paga para te receber
+
+ES: afición
+EN: fan base
+PT: torcida
+
+ES: comisión atlética
+EN: athletic commission
+PT: comissão atlética
+
+ES: de alquiler
+EN: rent
+PT: de aluguel
+
+ES: En PPV: tus estrellas venden compras; la mitad para la plataforma.
+EN: On PPV: your stars sell buys; half goes to the platform.
+PT: Em PPV: suas estrelas vendem compras; metade fica com a plataforma.
+
+ES: Recinto y producción
+EN: Venue and production
+PT: Local e produção
+
+ES: Viajes y hoteles
+EN: Flights and hotels
+PT: Viagens e hotéis
+
+ES: Licencia del país
+EN: Country license
+PT: Licença do país
+
+ES: Canon que te pagan
+EN: Host fee they pay you
+PT: Taxa que te pagam
+
+ES: Series de aspirantes
+EN: Contender series
+PT: Série de aspirantes
+
+ES: Una velada barata de promesas sin contrato en {0}: los que ganan quieren firmar contigo.
+EN: A cheap night of unsigned prospects in {0}: the winners want to sign with you.
+PT: Uma noite barata de promessas sem contrato em {0}: quem vence quer assinar com você.
+
+ES: No hay aspirantes suficientes este mes.
+EN: There aren't enough prospects this month.
+PT: Não há aspirantes suficientes este mês.
+
+ES: Canon de la sede
+EN: Host fee
+PT: Taxa da sede
+
+ES: Comisión atlética
+EN: Athletic commission
+PT: Comissão atlética
+
+ES: Licencias
+EN: Licenses
+PT: Licenças
+
+ES: El banco
+EN: The bank
+PT: O banco
+
+ES: Te presta hasta
+EN: Lends you up to
+PT: Empresta até
+
+ES: Pedir 20K
+EN: Borrow 20K
+PT: Pedir 20K
+
+ES: Devolver 20K
+EN: Repay 20K
+PT: Devolver 20K
+
+ES: Personal
+EN: Staff
+PT: Pessoal
+
+ES: Bono de la noche
+EN: Bonus of the night
+PT: Bônus da noite
+
+ES: Dos bonos por evento: los peleadores pelean más contentos.
+EN: Two bonuses per event: fighters are happier.
+PT: Dois bônus por evento: os lutadores ficam mais contentes.
+
+ES: Las promotoras del mundo
+EN: The world's promotions
+PT: As promotoras do mundo
+
+ES: Has superado a la UFA.
+EN: You've overtaken the UFA.
+PT: Você superou a UFA.
+
+ES: El prestigio sube llenando recintos, con la tele, el PPV, los cinturones y las guerras.
+EN: Prestige grows by filling venues, with TV, PPV, belts and wars.
+PT: O prestígio sobe lotando locais, com TV, PPV, cinturões e guerras.
+
+ES: Lesionado
+EN: Injured
+PT: Lesionado
+
+ES: ánimo
+EN: morale
+PT: ânimo
+
+ES: Tu gente (establo, representados, promesas que ojeaste y ganadores de tus series) pelea para ti. Al resto le convence el prestigio, tu nombre, pelear en casa y el dinero: pagando más se ficha mejor.
+EN: Your people (stable, clients, prospects you scouted and winners of your series) fight for you. Everyone else is convinced by prestige, your name, fighting at home and money: pay more and you sign better.
+PT: Sua gente (time, agenciados, promessas que você observou e vencedores das suas séries) luta para você. Os outros se convencem com prestígio, seu nome, lutar em casa e dinheiro: pagando mais se contrata melhor.
+
+ES: interés
+EN: interest
+PT: interesse
+
+ES: Ofrecer
+EN: Offer
+PT: Oferecer
+
+ES: Nombre
+EN: Name
+PT: Nome
+
+ES: Cinturones de los tuyos
+EN: Belts won by your fighters
+PT: Cinturões dos seus
+
+ES: bolsa
+EN: purse
+PT: bolsa
+
+ES: el doble si gana
+EN: double if he wins
+PT: o dobro se vencer
+
+ES: Pedir más
+EN: Ask for more
+PT: Pedir mais
+
+ES: Peleas pactadas
+EN: Booked fights
+PT: Lutas acertadas
+
+ES: valor
+EN: value
+PT: valor
+
+ES: contento
+EN: happiness
+PT: satisfação
+
+ES: patrocinio
+EN: sponsorship
+PT: patrocínio
+
+ES: contrato hasta
+EN: contract until
+PT: contrato até
+
+ES: Buscarle pelea
+EN: Find him a fight
+PT: Buscar luta
+
+ES: Una oferta de su promotora, una vez al mes.
+EN: An offer from his promotion, once a month.
+PT: Uma oferta da promotora dele, uma vez por mês.
+
+ES: Campaña por el título
+EN: Title campaign
+PT: Campanha pelo título
+
+ES: Cuesta 3.000 y no siempre sale.
+EN: Costs 3,000 and doesn't always work.
+PT: Custa 3.000 e nem sempre dá certo.
+
+ES: Buscarle patrocinador
+EN: Find him a sponsor
+PT: Buscar patrocinador
+
+ES: Te llevas tu parte cada mes.
+EN: You take your cut every month.
+PT: Você fica com sua parte todo mês.
+
+ES: Pagarle un campamento
+EN: Pay for a training camp
+PT: Pagar um camp
+
+ES: Mejora un poco, sin pasar de su techo.
+EN: He improves a little, never past his ceiling.
+PT: Melhora um pouco, sem passar do teto.
+
+ES: Ronda de medios
+EN: Media tour
+PT: Rodada de mídia
+
+ES: Entrevistas y pódcast: más seguidores.
+EN: Interviews and podcasts: more followers.
+PT: Entrevistas e podcasts: mais seguidores.
+
+ES: Buscarle una promotora mayor
+EN: Find him a bigger promotion
+PT: Buscar uma promotora maior
+
+ES: Una vez cada tres meses.
+EN: Once every three months.
+PT: Uma vez a cada três meses.
+
+ES: Termina vuestra relación.
+EN: Your working relationship ends.
+PT: A relação de vocês termina.
+
+ES: ojeador fijo
+EN: resident scout
+PT: olheiro fixo
+
+ES: Con prima
+EN: With bonus
+PT: Com bônus
+
+ES: Abrir la promotora
+EN: Open the promotion
+PT: Abrir a promotora
+
+ES: Abrir la agencia
+EN: Open the agency
+PT: Abrir a agência
+
+ES: Llevar una promotora
+EN: Run a promotion
+PT: Comandar uma promotora
+
+ES: Monta tu liga desde un pabellón de barrio: ficha, haz carteles en distintas ciudades, consigue tele y patrocinadores, y crece hasta hacerle sombra a la UFA.
+EN: Build your league from a neighborhood sports hall: sign fighters, put on cards in different cities, land TV and sponsors, and grow until you rival the UFA.
+PT: Monte sua liga a partir de um ginásio de bairro: contrate, faça cards em várias cidades, consiga TV e patrocinadores e cresça até fazer sombra à UFA.
+
+ES: Ser mánager de peleadores
+EN: Be a fighter manager
+PT: Ser empresário de lutadores
+
+ES: Representa a peleadores: negocia sus bolsas, consígueles la pelea por el título y patrocinadores, y ojea promesas por el mundo.
+EN: Represent fighters: negotiate their purses, get them title shots and sponsors, and scout prospects around the world.
+PT: Represente lutadores: negocie as bolsas, consiga a luta pelo título e patrocinadores, e observe promessas pelo mundo.
+
+ES: La promotora llevará tu apellido.
+EN: The promotion will bear your surname.
+PT: A promotora levará seu sobrenome.
+
+ES: Así te conocerán los peleadores y las promotoras.
+EN: This is how fighters and promotions will know you.
+PT: Assim os lutadores e as promotoras vão te conhecer.
+
+ES: De dónde vienes
+EN: Where you come from
+PT: De onde você vem
+
+ES: Empresario
+EN: Businessman
+PT: Empresário
+
+ES: Más dinero para empezar, pero nadie te conoce en el mundillo.
+EN: More money to start, but nobody in the business knows you.
+PT: Mais dinheiro para começar, mas ninguém te conhece no meio.
+
+ES: Ex peleador
+EN: Former fighter
+PT: Ex-lutador
+
+ES: Tu nombre abre puertas; el dinero, justo.
+EN: Your name opens doors; money is tight.
+PT: Seu nome abre portas; o dinheiro, apertado.
+
+ES: Periodista deportivo
+EN: Sports journalist
+PT: Jornalista esportivo
+
+ES: Conoces a todo el mundo y te conocen; el dinero, poco.
+EN: You know everyone and they know you; not much money.
+PT: Você conhece todo mundo e te conhecem; dinheiro, pouco.
+
+ES: Con cuánto dinero empiezas.
+EN: How much money you start with.
+PT: Com quanto dinheiro você começa.
+
+ES: Empiezas con
+EN: You start with
+PT: Você começa com
+
+ES: Prescindes de: {0}.
+EN: You let go: {0}.
+PT: Você dispensa: {0}.
+
+ES: El banco no te presta más: con tu prestigio, hasta ${0}.
+EN: The bank won't lend you more: with your prestige, up to ${0}.
+PT: O banco não te empresta mais: com seu prestígio, até ${0}.
+
+ES: El banco te presta ${0} al {1}% al mes.
+EN: The bank lends you ${0} at {1}% a month.
+PT: O banco te empresta ${0} a {1}% ao mês.
+
+ES: La caja no tiene para devolver nada.
+EN: The cash can't repay anything.
+PT: O caixa não tem para devolver nada.
+
+ES: Devuelves ${0} al banco. Debes ${1}.
+EN: You repay ${0} to the bank. You owe ${1}.
+PT: Você devolve ${0} ao banco. Deve ${1}.
+
+ES: {0} no se ve en tu promotora (interés {1}): ofrécele más dinero o gana nombre.
+EN: {0} doesn't see himself in your promotion (interest {1}): offer more money or build your name.
+PT: {0} não se vê na sua promotora (interesse {1}): ofereça mais dinheiro ou ganhe nome.
+
+ES: {0} acepta pelear en tus carteles: ${1} por pelea, otro tanto si gana ({2} peleas).
+EN: {0} agrees to fight on your cards: ${1} per fight, the same again if he wins ({2} fights).
+PT: {0} aceita lutar nos seus cards: ${1} por luta, o mesmo valor se vencer ({2} lutas).
+
+ES: Fichas a {0}: ${1} por pelea, otro tanto si gana ({2} peleas).
+EN: You sign {0}: ${1} per fight, the same again if he wins ({2} fights).
+PT: Você contrata {0}: ${1} por luta, o mesmo valor se vencer ({2} lutas).
+
+ES: {0} ficha a {1}.
+EN: {0} signs {1}.
+PT: {0} contrata {1}.
+
+ES: {0} renueva: {1} peleas a ${2}.
+EN: {0} renews: {1} fights at ${2}.
+PT: {0} renova: {1} lutas a ${2}.
+
+ES: {0} no acepta y se va: pedía ${1}.
+EN: {0} turns it down and leaves: he wanted ${1}.
+PT: {0} não aceita e vai embora: pedia ${1}.
+
+ES: {0} no acepta: pide ${1}. Se le nota molesto.
+EN: {0} turns it down: he wants ${1}. He looks annoyed.
+PT: {0} não aceita: pede ${1}. Parece incomodado.
+
+ES: Rescisiones
+EN: Release fees
+PT: Rescisões
+
+ES: {0} paga ${1} por {2}. Tu cantera sube de valor.
+EN: {0} pays ${1} for {2}. Your talent pipeline gains value.
+PT: {0} paga ${1} por {2}. Sua base ganha valor.
+
+ES: {0} compra el contrato de {1} a {2}.
+EN: {0} buys {1}'s contract from {2}.
+PT: {0} compra o contrato de {1} do {2}.
+
+ES: No vendes a {0}. Cumplirá su contrato, pero no le ha gustado.
+EN: You don't sell {0}. He'll honor his contract, but he didn't like it.
+PT: Você não vende {0}. Ele vai cumprir o contrato, mas não gostou.
+
+ES: Firmas con {0}: ${1} por evento, {2} eventos al año{3}.
+EN: You sign with {0}: ${1} per event, {2} events a year{3}.
+PT: Você assina com {0}: ${1} por evento, {2} eventos por ano{3}.
+
+ES: , con PPV
+EN: , with PPV
+PT: , com PPV
+
+ES: {0} firma con {1}.
+EN: {0} signs with {1}.
+PT: {0} assina com {1}.
+
+ES: {0} ({1}) patrocina {2}: ${3} por evento.
+EN: {0} ({1}) sponsors {2}: ${3} per event.
+PT: {0} ({1}) patrocina {2}: ${3} por evento.
+
+ES: {0}: no te dejan montar allí hasta {1} de prestigio.
+EN: {0}: they won't let you put on an event there until {1} prestige.
+PT: {0}: não deixam você fazer evento lá até {1} de prestígio.
+
+ES: {0} se cae del cartel; tu matchmaker trae a {1}.
+EN: {0} pulls out of the card; your matchmaker brings in {1}.
+PT: {0} sai do card; seu matchmaker traz {1}.
+
+ES: {0} se cae del cartel y la pelea con {1} se suspende.
+EN: {0} pulls out of the card and the fight with {1} is off.
+PT: {0} sai do card e a luta com {1} é cancelada.
+
+ES: El evento se suspende: no queda cartel.
+EN: The event is called off: no card left.
+PT: O evento é cancelado: não sobrou card.
+
+ES: {0} {1} en {2}: {3} espectadores{4}. {5} ${6}.
+EN: {0} {1} in {2}: {3} spectators{4}. {5} ${6}.
+PT: {0} {1} em {2}: {3} espectadores{4}. {5} ${6}.
+
+ES:  y {0} compras de PPV
+EN:  and {0} PPV buys
+PT:  e {0} compras de PPV
+
+ES: {0} llena {1}: {2} personas{3}.
+EN: {0} fills {1}: {2} people{3}.
+PT: {0} lota {1}: {2} pessoas{3}.
+
+ES:  y cinturón en juego
+EN:  and a belt on the line
+PT:  e cinturão em jogo
+
+ES: {0} supera a la UFA: ya eres la promotora más grande del mundo.
+EN: {0} overtakes the UFA: you are now the biggest promotion in the world.
+PT: {0} supera a UFA: agora você é a maior promotora do mundo.
+
+ES: Histórico: {0}, la promotora de {1}, supera a la UFA.
+EN: Historic: {0}, {1}'s promotion, overtakes the UFA.
+PT: Histórico: {0}, a promotora de {1}, supera a UFA.
+
+ES: {0} supera a la UFA
+EN: {0} overtakes the UFA
+PT: {0} supera a UFA
+
+ES: La promotora más grande del mundo.
+EN: The biggest promotion in the world.
+PT: A maior promotora do mundo.
+
+ES: {0}: aún no te dejan montar allí.
+EN: {0}: they won't let you put on an event there yet.
+PT: {0}: ainda não deixam você fazer evento lá.
+
+ES: Los ganadores quieren firmar contigo: los tienes en Fichajes.
+EN: The winners want to sign with you: you'll find them in Signings.
+PT: Os vencedores querem assinar com você: estão em Contratações.
+
+ES: {0} Series en {1}: {2} peleas de aspirantes. {3} ${4}.
+EN: {0} Series in {1}: {2} prospect fights. {3} ${4}.
+PT: {0} Series em {1}: {2} lutas de aspirantes. {3} ${4}.
+
+ES: Intereses
+EN: Interest
+PT: Juros
+
+ES: {0} se retira.
+EN: {0} retires.
+PT: {0} se aposenta.
+
+ES: {0} pide la carta de libertad: lleva demasiado sin pelear. Se la das.
+EN: {0} asks for his release: he's gone too long without a fight. You grant it.
+PT: {0} pede para ser liberado: está há muito tempo sem lutar. Você libera.
+
+ES: Tu abogado deja ir a {0} al acabar su contrato.
+EN: Your lawyer lets {0} go when his contract ends.
+PT: Seu advogado deixa {0} ir ao fim do contrato.
+
+ES: {0} acaba contrato y, sin oferta de renovación, se va.
+EN: {0}'s contract ends and, with no renewal offer, he leaves.
+PT: O contrato de {0} acaba e, sem oferta de renovação, ele vai embora.
+
+ES: {0} quiere a {1} y ofrece ${2} por su contrato.
+EN: {0} wants {1} and offers ${2} for his contract.
+PT: {0} quer {1} e oferece ${2} pelo contrato.
+
+ES: {0} lleva nueve meses sin defender: el cinturón queda vacante.
+EN: {0} hasn't defended in nine months: the belt is vacated.
+PT: {0} está há nove meses sem defender: o cinturão fica vago.
+
+ES: Se acaba tu contrato con {0}.
+EN: Your contract with {0} ends.
+PT: Seu contrato com {0} acaba.
+
+ES: {0} quiere emitir tus eventos: ${1} por evento.
+EN: {0} wants to broadcast your events: ${1} per event.
+PT: {0} quer transmitir seus eventos: ${1} por evento.
+
+ES: {0} quiere patrocinar {1}.
+EN: {0} wants to sponsor {1}.
+PT: {0} quer patrocinar o {1}.
+
+ES: {0} rompe el contrato: prometiste {1} eventos y diste {2}.
+EN: {0} breaks the contract: you promised {1} events and delivered {2}.
+PT: {0} rompe o contrato: você prometeu {1} eventos e fez {2}.
+
+ES: Algún patrocinador se va: no diste los eventos que pedía.
+EN: A sponsor leaves: you didn't put on the events they required.
+PT: Algum patrocinador vai embora: você não fez os eventos exigidos.
+
+ES: {0}, peleador del año en {1}.
+EN: {0}, fighter of the year in {1}.
+PT: {0}, lutador do ano no {1}.
+
+ES: No tienes ${0} para la prima.
+EN: You don't have ${0} for the bonus.
+PT: Você não tem ${0} para o bônus.
+
+ES: Primas de fichaje
+EN: Signing bonuses
+PT: Bônus de assinatura
+
+ES: {0} firma contigo como mánager ({1}% de comisión, dos años).
+EN: {0} signs with you as his manager ({1}% commission, two years).
+PT: {0} assina com você como empresário ({1}% de comissão, dois anos).
+
+ES: Ya le has buscado pelea este mes.
+EN: You've already looked for a fight for him this month.
+PT: Você já buscou luta para ele este mês.
+
+ES: {0} ya tiene una pelea pactada.
+EN: {0} already has a fight booked.
+PT: {0} já tem uma luta acertada.
+
+ES: Nadie quiere pelear con {0} ahora mismo.
+EN: Nobody wants to fight {0} right now.
+PT: Ninguém quer lutar com {0} agora.
+
+ES: Oferta para {0}: {1}, ${2}.
+EN: Offer for {0}: {1}, ${2}.
+PT: Oferta para {0}: {1}, ${2}.
+
+ES: Aceptan: la bolsa de {0} sube a ${1}.
+EN: They agree: {0}'s purse goes up to ${1}.
+PT: Aceitam: a bolsa de {0} sobe para ${1}.
+
+ES: Retiran la oferta para {0}. Has apretado demasiado.
+EN: They pull the offer for {0}. You pushed too hard.
+PT: Retiram a oferta para {0}. Você apertou demais.
+
+ES: No ceden: la oferta sigue en ${0}.
+EN: They won't budge: the offer stays at ${0}.
+PT: Não cedem: a oferta segue em ${0}.
+
+ES: Pactada: {0} contra {1}{2}, ${3}.
+EN: Booked: {0} against {1}{2}, ${3}.
+PT: Acertada: {0} contra {1}{2}, ${3}.
+
+ES: {0} tiene que estar entre los tres primeros.
+EN: {0} has to be in the top three.
+PT: {0} precisa estar entre os três primeiros.
+
+ES: Ya tiene la oferta por el título.
+EN: He already has the title offer.
+PT: Ele já tem a oferta pelo título.
+
+ES: La campaña cuesta ${0}.
+EN: The campaign costs ${0}.
+PT: A campanha custa ${0}.
+
+ES: Campañas
+EN: Campaigns
+PT: Campanhas
+
+ES: La promotora no se convence: {0} tendrá que ganar otra.
+EN: The promotion isn't convinced: {0} will have to win another.
+PT: A promotora não se convence: {0} vai ter que vencer outra.
+
+ES: El cinturón está parado: no hay campeón contra el que pelear.
+EN: The belt is on hold: there's no champion to fight.
+PT: O cinturão está parado: não há campeão para enfrentar.
+
+ES: ¡Lo consigues! Oferta por el título para {0} contra {1}.
+EN: You pull it off! Title offer for {0} against {1}.
+PT: Você consegue! Oferta pelo título para {0} contra {1}.
+
+ES: Ya lo intentaste hace poco.
+EN: You tried recently.
+PT: Você tentou há pouco.
+
+ES: Ninguna marca se interesa por {0} de momento.
+EN: No brand is interested in {0} for now.
+PT: Nenhuma marca se interessa por {0} por enquanto.
+
+ES: {0} patrocina a {1}: ${2} al mes; tu parte, {3}%.
+EN: {0} sponsors {1}: ${2} a month; your cut, {3}%.
+PT: {0} patrocina {1}: ${2} por mês; sua parte, {3}%.
+
+ES: Ya hizo un campamento hace poco.
+EN: He did a camp recently.
+PT: Ele fez um camp há pouco.
+
+ES: {0} ya está en su techo: un campamento no le haría mejor.
+EN: {0} is already at his ceiling: a camp wouldn't make him better.
+PT: {0} já está no teto: um camp não o deixaria melhor.
+
+ES: El campamento cuesta ${0}.
+EN: The camp costs ${0}.
+PT: O camp custa ${0}.
+
+ES: Campamentos
+EN: Camps
+PT: Camps
+
+ES: Pagas a {0} un campamento de élite (${1}): vuelve mejor.
+EN: You pay for an elite camp for {0} (${1}): he comes back better.
+PT: Você paga um camp de elite para {0} (${1}): ele volta melhor.
+
+ES: Ya hizo medios hace poco.
+EN: He did media recently.
+PT: Ele fez mídia há pouco.
+
+ES: Cuesta ${0}.
+EN: It costs ${0}.
+PT: Custa ${0}.
+
+ES: Medios
+EN: Media
+PT: Mídia
+
+ES: Ronda de medios para {0}: +{1} seguidores.
+EN: Media tour for {0}: +{1} followers.
+PT: Rodada de mídia para {0}: +{1} seguidores.
+
+ES: Oficina y sueldos
+EN: Office and salaries
+PT: Escritório e salários
+
+ES: Comisiones
+EN: Commissions
+PT: Comissões
+
+ES: {0}, representado por {1}, nuevo campeón de {2}.
+EN: {0}, managed by {1}, new {2} champion.
+PT: {0}, agenciado por {1}, novo campeão do {2}.
+
+ES: {0} {1} {2}{3} ({4}, asalto {5}). Tu comisión: ${6}.
+EN: {0} {1} {2}{3} ({4}, round {5}). Your commission: ${6}.
+PT: {0} {1} {2}{3} ({4}, round {5}). Sua comissão: ${6}.
+
+ES: pierde con
+EN: loses to
+PT: perde para
+
+ES: {0} renueva contigo dos años más ({1}%).
+EN: {0} renews with you for two more years ({1}%).
+PT: {0} renova com você por mais dois anos ({1}%).
+
+ES: {0} no renueva contigo: no está contento.
+EN: {0} won't renew with you: he isn't happy.
+PT: {0} não renova com você: não está satisfeito.
+
+ES: Otra agencia se lleva a {0}: no estaba contento contigo.
+EN: Another agency takes {0}: he wasn't happy with you.
+PT: Outra agência leva {0}: ele não estava satisfeito com você.
+
+ES: Tu ojeador en {0} te manda un nombre: {1}, {2} años.
+EN: Your scout in {0} sends you a name: {1}, {2} years old.
+PT: Seu olheiro em {0} te manda um nome: {1}, {2} anos.
+
+ES: Te eligen mánager del año: {0} victorias de los tuyos.
+EN: You're named manager of the year: {0} wins by your fighters.
+PT: Você é eleito empresário do ano: {0} vitórias dos seus.
+
+ES: {0}, mánager del año.
+EN: {0}, manager of the year.
+PT: {0}, empresário do ano.
+
+ES: Lisboa
+EN: Lisbon
+PT: Lisboa
+
+ES: Dublín
+EN: Dublin
+PT: Dublin
+
+ES: Pabellón
+EN: Sports hall
+PT: Ginásio
+
+ES: Gran arena
+EN: Big arena
+PT: Grande arena
+
+ES: Estadio
+EN: Stadium
+PT: Estádio
+
+ES: Televisión regional
+EN: Regional TV
+PT: TV regional
+
+ES: Canal deportivo nacional
+EN: National sports channel
+PT: Canal esportivo nacional
+
+ES: Plataforma de streaming
+EN: Streaming platform
+PT: Plataforma de streaming
+
+ES: Gran cadena internacional
+EN: Major international network
+PT: Grande emissora internacional
+
+ES: Bebida energética
+EN: Energy drink
+PT: Energético
+
+ES: Casa de apuestas
+EN: Betting company
+PT: Casa de apostas
+
+ES: Ropa deportiva
+EN: Sportswear
+PT: Roupa esportiva
+
+ES: Coches
+EN: Cars
+PT: Carros
+
+ES: Tecnología
+EN: Technology
+PT: Tecnologia
+
+ES: Director de marketing
+EN: Marketing director
+PT: Diretor de marketing
+
+ES: Abogado negociador
+EN: Negotiating lawyer
+PT: Advogado negociador
+
+ES: Servicio médico propio
+EN: In-house medical team
+PT: Serviço médico próprio
+
+ES: Ojeador de talento
+EN: Talent scout
+PT: Olheiro de talentos
+
+ES: Más público y más aficionados cada evento.
+EN: Bigger crowds and more fans every event.
+PT: Mais público e mais torcedores a cada evento.
+
+ES: Lleva las renovaciones por ti y saca mejores condiciones.
+EN: Handles renewals for you and gets better terms.
+PT: Cuida das renovações por você e consegue condições melhores.
+
+ES: Menos lesiones y menos bajas a última hora.
+EN: Fewer injuries and fewer late withdrawals.
+PT: Menos lesões e menos desistências de última hora.
+
+ES: Trae promesas para tus series de aspirantes.
+EN: Brings prospects for your contender series.
+PT: Traz promessas para suas séries de aspirantes.
+
+ES: La mayor del mundo
+EN: The biggest in the world
+PT: A maior do mundo
+
+ES: De élite mundial
+EN: World elite
+PT: Elite mundial
+
+ES: Internacional
+EN: International
+PT: Internacional
+
+ES: Regional
+EN: Regional
+PT: Regional
+
+ES: De barrio
+EN: Neighborhood
+PT: De bairro
+
+ES: por el título
+EN: for the title
+PT: pelo título

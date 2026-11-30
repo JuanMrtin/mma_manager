@@ -19,6 +19,7 @@ import 'package:flutter/material.dart';
 import '../widgets/sfx_hooks.dart';
 import 'app_transitions.dart';
 import 'promo_skin.dart';
+import '../widgets/tx.dart';
 
 class AppColors {
   static const bg = Color(0xFF07080A);
@@ -332,7 +333,7 @@ class AppTheme {
           // y dejaría un hueco tras el título.
           ConstrainedBox(
             constraints: BoxConstraints(maxWidth: caja.maxWidth * 0.68),
-            child: Text(label.toUpperCase(),
+            child: Tx(label.toUpperCase(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: display(size: 14, spacing: 1)),
@@ -357,10 +358,10 @@ class AppTheme {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (subtitle != null) ...[
-                Text(subtitle, style: body(size: 12, color: AppColors.muted), maxLines: 1, overflow: TextOverflow.ellipsis),
+                Tx(subtitle, style: body(size: 12, color: AppColors.muted), maxLines: 1, overflow: TextOverflow.ellipsis),
                 const SizedBox(height: 4),
               ],
-              Text(title.toUpperCase(),
+              Tx(title.toUpperCase(),
                   style: display(size: 30, spacing: 0.5),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis),

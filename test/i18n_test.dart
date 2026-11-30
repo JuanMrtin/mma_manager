@@ -5,6 +5,7 @@
 //
 // Estos tests impiden que vuelva a pasar: que ninguna clave se quede coja en
 // algún idioma, que el idioma se persista, y que el diccionario no encoja.
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mma_manager/app_lang.dart';
@@ -66,6 +67,28 @@ void main() {
         reason: 'antes no se guardaba en ningún sitio y volvía a español en '
             'cada arranque');
     expect(t('newGame'), isNot(t('settings')));
+  });
+
+  test('la primera vez, el idioma sale del móvil', () async {
+    final dispatcher = TestWidgetsFlutterBinding.instance.platformDispatcher;
+    addTearDown(dispatcher.clearLocaleTestValue);
+    for (final (movil, esperado) in [
+      (const Locale('pt', 'BR'), 'pt'),
+      (const Locale('es', 'MX'), 'es'),
+      (const Locale('ca', 'ES'), 'es'),
+      (const Locale('en', 'GB'), 'en'),
+      (const Locale('fr', 'FR'), 'en'),
+    ]) {
+      SharedPreferences.setMockInitialValues({});
+      dispatcher.localeTestValue = movil;
+      await cargarIdioma();
+      expect(appLang, esperado, reason: 'móvil en $movil');
+    }
+    // Lo que elige el jugador manda sobre el móvil.
+    await setLang('es');
+    dispatcher.localeTestValue = const Locale('pt', 'BR');
+    await cargarIdioma();
+    expect(appLang, 'es');
   });
 
   test('un idioma inventado se ignora en vez de romper', () async {

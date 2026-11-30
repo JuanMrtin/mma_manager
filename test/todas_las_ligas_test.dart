@@ -78,6 +78,14 @@ void main() {
     for (final (l, peso) in [for (final p in [_lw, _ww]) for (final l in _ligas) (l, p)]) {
       final m = _en(l, peso: peso);
       if (_rk(m).where((f) => f.rank == 1).isEmpty) continue;
+      // En la UFA hace falta recorrido allí para llegar arriba (ver
+      // `mejorPuestoEnLaUfa`): este lleva tres victorias en ella.
+      if (l.acronym == 'UFA') {
+        for (int i = 0; i < 3; i++) {
+          m.currentFighter.history.add(FightRecord(
+              opponentName: 'X$i', result: 'W', method: 'DEC', round: 3, leagueName: l.name));
+        }
+      }
       final uno = _puesto(m, 1);
       _pelea(m, uno, gana: true);
       expect(_yo(m), 1, reason: '${l.acronym} $peso');
@@ -129,7 +137,9 @@ void main() {
           m.pendingEvent = null;
           m.currentOffer = null;
           m.advanceWeek();
-          if (m.currentLeague == null) break;
+          // Con el mercado vivo tu promotora puede cerrar o ser absorbida: su
+          // cinturón deja de existir y esto ya no aplica.
+          if (m.currentLeague?.acronym != l.acronym) break;
           final campeon = m.getChampion(l.acronym, _lw)!.fighterName;
           expect(campeon, isNot(derrotado.name), reason: l.acronym);
           if (m.currentFighter.rank == 1) {

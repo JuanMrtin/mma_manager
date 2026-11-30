@@ -485,6 +485,12 @@ void main() {
           _pro(dinero: -500)
             ..fatigue = 85.0
             ..injuredWeeks = 2,
+          // La semana de la pelea, con los nervios.
+          () {
+            final m = _pro();
+            _firmar(m, _rival(m), 2);
+            return m;
+          }(),
           _pro()..fatigue = 5.0,
         ];
         estados.last.currentFighter.socialMediaFollowers = 500000;

@@ -46,6 +46,12 @@ Fighter? _siguienteRival(Manager m) {
     m.injuredWeeks = 0;
     m.advanceWeek();
   }
+  // Una superpelea es contra el campeón de otra promotora: no es lo que se
+  // mide aquí. Se dice que no (no tiene castigo) y se espera la siguiente.
+  if (m.currentOffer?.superpelea == true) {
+    m.declineOffer();
+    return _siguienteRival(m);
+  }
   final o = m.currentOffer;
   if (o == null) return null;
   m.acceptOffer();

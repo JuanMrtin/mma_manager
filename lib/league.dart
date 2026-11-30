@@ -6,6 +6,13 @@ class League {
   int basePurse; 
   int minReputation; 
 
+  /// Siglas que pone un paquete de la comunidad (ver NameOverrides). Las
+  /// de `acronym` son la clave interna y no cambian nunca.
+  String? siglasVisibles;
+
+  /// Las siglas que se enseñan.
+  String get siglas => siglasVisibles ?? acronym;
+
   League({
     required this.name,
     required this.acronym,
@@ -21,21 +28,38 @@ List<League> availableLeagues = [
   League(name: "IMAF World Amateur Championship", acronym: "IMAF", region: "Mundial", prestige: 0, basePurse: 0, minReputation: 0),
 
   // --- TIER 1: REGIONALES Y DESARROLLO ---
-  League(name: "Ansgar Fighting League", acronym: "AFL", region: "España", prestige: 8, basePurse: 800, minReputation: 0), 
+  League(name: "Ansgard Fighting League", acronym: "AFL", region: "España", prestige: 8, basePurse: 800, minReputation: 0), 
   League(name: "Way of Warlords FC", acronym: "WOW", region: "España", prestige: 12, basePurse: 1200, minReputation: 5), 
   League(name: "Afrika Knockout League", acronym: "AKL", region: "África", prestige: 15, basePurse: 1500, minReputation: 8), 
   League(name: "Combate Continental", acronym: "CBC", region: "Latam/EE.UU.", prestige: 18, basePurse: 1800, minReputation: 12), 
 
   // --- TIER 2: CANTERAS DE TALENTO ---
+  // Once de estas son de noviembre de
+  // 2026: las promotoras donde pelea más gente de Fight Matrix del ligero y
+  // el pluma que no estaban en el juego (el jugador eligió crearlas). Mangu,
+  // Alash Pride, Naiza y Octagon (Asia Central), Shooto Brasil, Open FC y RCC
+  // (Rusia), Cage Fury FC (EE. UU.), Pancrase (Japón), Ares (Francia) y Brave
+  // (Baréin). El prestigio sale del nivel de su gente en Fight Matrix.
+  League(name: "Mangol Pro League", acronym: "MPL", region: "Asia Central", prestige: 22, basePurse: 2200, minReputation: 18),
+  League(name: "Alasha Pride", acronym: "ALP", region: "Asia Central", prestige: 23, basePurse: 2300, minReputation: 19),
   League(name: "Selva Fight", acronym: "SLV", region: "Brasil", prestige: 24, basePurse: 2400, minReputation: 20),
+  League(name: "Naizar FC", acronym: "NZF", region: "Asia Central", prestige: 25, basePurse: 2500, minReputation: 21),
   League(name: "Jue Sheng Kings", acronym: "JSK", region: "China", prestige: 26, basePurse: 2600, minReputation: 22),
+  League(name: "Shoto Brasil", acronym: "SHB", region: "Brasil", prestige: 27, basePurse: 2700, minReputation: 23),
   League(name: "Shoto Pro", acronym: "SHO", region: "Japón", prestige: 28, basePurse: 2800, minReputation: 25), 
+  League(name: "Octagram League", acronym: "OCG", region: "Asia Central", prestige: 29, basePurse: 2900, minReputation: 26),
   League(name: "Blackout Combat", acronym: "BKC", region: "Corea del Sur", prestige: 30, basePurse: 3000, minReputation: 27),
+  League(name: "Opus Fight Club", acronym: "OPF", region: "Rusia", prestige: 31, basePurse: 3100, minReputation: 29),
   League(name: "DEPTH FC", acronym: "DPT", region: "Japón", prestige: 32, basePurse: 3200, minReputation: 30), 
+  League(name: "Cage Furor FC", acronym: "CFF", region: "EE.UU.", prestige: 34, basePurse: 3600, minReputation: 33),
   League(name: "Road Fight Club", acronym: "RFC", region: "Corea del Sur", prestige: 35, basePurse: 3800, minReputation: 35), 
+  League(name: "Pankration Pro", acronym: "PNK", region: "Japón", prestige: 36, basePurse: 4000, minReputation: 36),
   League(name: "Furia Fighting Championship", acronym: "FUR", region: "EE.UU.", prestige: 38, basePurse: 4500, minReputation: 38),
+  League(name: "Aris Fighting Championship", acronym: "ARS", region: "Francia", prestige: 39, basePurse: 4800, minReputation: 39),
+  League(name: "Rus Cage Championship", acronym: "RCH", region: "Rusia", prestige: 40, basePurse: 5000, minReputation: 40),
   League(name: "Hexa MMA", acronym: "HXM", region: "Francia", prestige: 42, basePurse: 5500, minReputation: 42),
   League(name: "Fight Nations Tour", acronym: "FNT", region: "Balcanes", prestige: 45, basePurse: 6500, minReputation: 46),
+  League(name: "Bravura Combat Federation", acronym: "BCF", region: "Golfo Pérsico", prestige: 46, basePurse: 6800, minReputation: 47),
   League(name: "Legado Fight Alliance", acronym: "LGA", region: "EE.UU.", prestige: 47, basePurse: 7000, minReputation: 48),
 
   // --- TIER 3: EUROPA Y RUSIA ---

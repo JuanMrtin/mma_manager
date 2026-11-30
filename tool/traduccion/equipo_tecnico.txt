@@ -1,0 +1,116 @@
+
+ES: Leal
+EN: Loyal
+PT: Leal
+
+ES: Ambicioso
+EN: Ambitious
+PT: Ambicioso
+
+ES: Conflictivo
+EN: Difficult
+PT: Conflituoso
+
+ES: Contigo a muerte
+EN: With you all the way
+PT: Com você até o fim
+
+ES: A gusto
+EN: Happy
+PT: À vontade
+
+ES: Con un pie fuera
+EN: One foot out the door
+PT: Com um pé fora
+
+ES: {0} se va del equipo.
+EN: {0} leaves the team.
+PT: {0} sai da equipe.
+
+ES: {0} se va del equipo y se lleva a {1}.
+EN: {0} leaves the team and takes {1} with him.
+PT: {0} sai da equipe e leva {1}.
+
+ES: Pide una subida
+EN: Asks for a raise
+PT: Pede um aumento
+
+ES: {0} ({1}) quiere ganar más: pide ${2} más al mes. Dice que en otros gimnasios se lo pagarían.
+EN: {0} ({1}) wants to earn more: he's asking for ${2} more a month. He says other gyms would pay it.
+PT: {0} ({1}) quer ganhar mais: pede ${2} a mais por mês. Diz que em outras academias pagariam.
+
+ES: Subírselo (+${0}/mes)
+EN: Give it to him (+${0}/month)
+PT: Dar o aumento (+${0}/mês)
+
+ES: No hay dinero para eso
+EN: There's no money for that
+PT: Não há dinheiro para isso
+
+ES: Se lo subes. {0} lo valora: lealtad +15.
+EN: You give him the raise. {0} appreciates it: loyalty +15.
+PT: Você dá o aumento. {0} valoriza: lealdade +15.
+
+ES: Le dices que no. {0}
+EN: You say no. {0}
+PT: Você diz não. {0}
+
+ES: Le dices que no. {0} se lo toma mal: lealtad -20.
+EN: You say no. {0} takes it badly: loyalty -20.
+PT: Você diz não. {0} não leva bem: lealdade -20.
+
+ES: Te quieren quitar a {0}
+EN: They want to take {0} from you
+PT: Querem tirar {0} de você
+
+ES: Un gimnasio rival le ofrece a {0} ({1}) más dinero y un puesto mejor. Te lo cuenta él: si igualas, se queda.
+EN: A rival gym is offering {0} ({1}) more money and a better role. He tells you himself: if you match it, he stays.
+PT: Uma academia rival oferece a {0} ({1}) mais dinheiro e um cargo melhor. Ele mesmo te conta: se igualar, fica.
+
+ES: Igualar (+${0}/mes)
+EN: Match it (+${0}/month)
+PT: Igualar (+${0}/mês)
+
+ES: Igualas la oferta. {0} se queda y lo agradece: lealtad +12.
+EN: You match the offer. {0} stays and is grateful: loyalty +12.
+PT: Você iguala a oferta. {0} fica e agradece: lealdade +12.
+
+ES: Choque en el equipo
+EN: Clash in the team
+PT: Briga na equipe
+
+ES: {0} y {1} chocan delante de todos: uno quiere más carga, el otro más descanso. Te toca decidir a quién das la razón.
+EN: {0} and {1} clash in front of everyone: one wants more load, the other more rest. You have to decide who's right.
+PT: {0} e {1} batem de frente na frente de todos: um quer mais carga, o outro mais descanso. Cabe a você decidir quem tem razão.
+
+ES: Razón a {0}
+EN: Back {0}
+PT: Dar razão a {0}
+
+ES: {0} se crece; {1} se lo guarda. Lealtad: {2} +10, {3} -15.
+EN: {0} grows; {1} keeps it to himself. Loyalty: {2} +10, {3} -15.
+PT: {0} cresce; {1} guarda para si. Lealdade: {2} +10, {3} -15.
+
+ES: Tus ayudantes
+EN: Your assistants
+PT: Seus assistentes
+
+ES: Tu equipo técnico
+EN: Your coaching team
+PT: Sua equipe técnica
+
+ES: ·  cobra +{0}/mes
+EN: ·  earns +{0}/month
+PT: ·  recebe +{0}/mês
+
+ES: Un equipo unido: se entrena algo mejor.
+EN: A united team: training goes a bit better.
+PT: Uma equipe unida: treina-se um pouco melhor.
+
+ES: Hay desgana en el equipo: se entrena peor.
+EN: There's apathy in the team: training suffers.
+PT: Há desânimo na equipe: treina-se pior.
+
+ES: Las victorias unen al equipo; las derrotas y el dinero que no llega, lo rompen.
+EN: Wins bring the team together; losses and money that doesn't arrive tear it apart.
+PT: As vitórias unem a equipe; as derrotas e o dinheiro que não chega a rompem.

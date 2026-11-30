@@ -295,7 +295,8 @@ void main() {
       expect(p.jaula, greaterThan(p.bascula + 3));
       expect(p.jaula, lessThan(76));
       final tam = efectoDeTamano(p.jaula - p.rivalJaula, _lw);
-      expect(m.currentFighter.power - potencia, tam.potencia);
+      // El tamaño, y lo que resta la deshidratación (hasta 6 de potencia).
+      expect(m.currentFighter.power - potencia, inInclusiveRange(tam.potencia - 6, tam.potencia));
       return;
     }
     fail('en 50 pesajes normales nunca se dio el peso');
@@ -469,7 +470,7 @@ void main() {
     expect(m.textoDeCategoria(_ww).join(' '), contains('de los pequeños'));
   });
 
-  test('cambiar de categoría: el cinturón queda vacante y empiezas de cero', () {
+  test('cambiar de categoría: sin defensas, el cinturón queda vacante y entras en el #3', () {
     final m = _en('UFA', rank: 0);
     m.getLeagueRanking(m.currentLeague!);
     final uno = m.getLeagueRanking(m.currentLeague!).firstWhere((f) => f.rank == 1);
@@ -479,15 +480,17 @@ void main() {
 
     m.cambiarDeCategoria(1);
     expect(m.currentFighter.weightClass, _ww);
-    expect(m.currentFighter.rank, 10, reason: 'el campeón llega con nombre');
+    expect(m.currentFighter.rank, 3, reason: 'el excampeón llega con nombre (ver cambio_categoria_test)');
     expect(m.getChampion('UFA', _lw)?.fighterName, uno.name, reason: 'el #1 hereda el cinturón');
     expect(m.historiaDelCinturon('UFA', _lw).first.nombre, uno.name);
     final ww = m.getLeagueRanking(m.currentLeague!);
     expect(ww.where((f) => f.rank == 0), hasLength(1));
-    expect(ww.firstWhere((f) => f.name == 'Yo').rank, inInclusiveRange(10, 11));
+    expect(ww.firstWhere((f) => f.name == 'Yo').rank, inInclusiveRange(3, 4));
 
     final n = _en('AFL', rank: 12)..cambiarDeCategoria(-1);
-    expect(n.currentFighter.rank, 99, reason: 'sin nombre, sin ranking');
+    expect(n.currentFighter.rank, 13, reason: 'del top 15, al #13');
+    final s = _en('AFL', rank: 99)..cambiarDeCategoria(-1);
+    expect(s.currentFighter.rank, 99, reason: 'sin nombre, sin ranking');
   });
 
   test('una noche en otro peso: se pesa con ese límite y no mueve ningún ranking', () {
