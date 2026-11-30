@@ -56,7 +56,7 @@ puedes hacer tú (cuentas, claves, capturas) y el APK/AAB, que se construye al f
       el mensaje de AdMob y como web del desarrollador.
 
 ## 5. Play Console
-- [ ] Crea la app con el nombre "BeStar MMA: Carrera", idioma por defecto español (España), juego, gratis.
+- [ ] Crea la app con el nombre "BeStar MMA", idioma por defecto español (España), juego, gratis.
 - [ ] Formulario "Seguridad de los datos": sección 6.
 - [ ] Anuncios: marca "Contiene anuncios".
 - [ ] Clasificación de contenido (IARC): violencia de deporte de contacto sin sangre realista ni

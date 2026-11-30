@@ -4,7 +4,7 @@ Límites de Google Play: título 30 caracteres, descripción corta 80, descripci
 abajo están contados. Sin nombres de peleadores, promotoras ni periodistas reales (riesgo de marca).
 
 ## Español
-**Título (19):** BeStar MMA: Carrera
+**Título (10):** BeStar MMA
 **Descripción corta (79):** Del amateur al cinturón, o al otro lado como entrenador. Tu carrera en las MMA.
 **Descripción larga:**
 Crea a tu peleador y llévalo desde el torneo amateur hasta el título mundial. Cada campamento, cada contrato y cada decisión en la esquina cuentan.
@@ -34,7 +34,7 @@ TODO EN TU MÓVIL
 Gratis, con anuncios.
 
 ## English
-**Title (18):** BeStar MMA: Career
+**Title (10):** BeStar MMA
 **Short (75):** From amateur to champion, or the other side as a coach. Your career in MMA.
 **Long:**
 Create your fighter and take them from the amateur tournament to the world title. Every camp, every contract and every call from the corner counts.
@@ -64,7 +64,7 @@ ALL ON YOUR PHONE
 Free, with ads.
 
 ## Português
-**Título (20):** BeStar MMA: Carreira
+**Título (10):** BeStar MMA
 **Curta (76):** Do amador ao cinturão, ou do outro lado como treinador. Sua carreira no MMA.
 **Longa:**
 Crie seu lutador e leve-o do torneio amador ao título mundial. Cada camp, cada contrato e cada decisão no córner contam.
