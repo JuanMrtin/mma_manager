@@ -189,7 +189,8 @@ void main() {
       // los mejores suben cada año y las promesas entran por debajo, WOW
       // perdía 8 puntos en 20 años y AFL otros 8. Ahora se miden contra el
       // nivel con el que nació el mundo.
-      final m = _en('UFA');
+      // Sin mercado vivo, que cierra ligas a propósito (ver la prueba de abajo).
+      final m = _en('UFA')..mercadoVivo = false;
       double media(String acr) {
         final tags = kEtiquetasPorLiga[acr]!;
         final v = m.mundo.where((f) => tags.contains(f.leagueTag)).map(nivelDe).toList();
