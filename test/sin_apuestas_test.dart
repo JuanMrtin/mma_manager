@@ -1,6 +1,7 @@
-// El juego no lleva nada de apuestas: ni casa, ni cuotas, ni patrocinios. Es lo
-// que se declara en Google Play (clasificación de contenido); si vuelve a
-// entrar algo, hay que repetir el cuestionario antes de publicar.
+// El juego no lleva nada de apuestas (ni casa, ni cuotas, ni patrocinios), ni de
+// drogas, dopaje, alcohol o tabaco. Es lo que se declara en Google Play
+// (clasificación de contenido); si vuelve a entrar algo, hay que repetir el
+// cuestionario antes de publicar.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -8,11 +9,12 @@ import 'package:mma_manager/favoritos.dart';
 import 'package:mma_manager/traduccion/traducir.dart';
 
 final RegExp _prohibido = RegExp(
-    r'(?<![a-záéíóúñãç])(apuest|apost(ar|as|é|ó|ado|ou|ei|avam)|aposta|casino|cassino|amañ|bookmak|betting|gambl)|\b(bet|bets|odds)\b',
+    r'(?<![a-záéíóúñãç])(apuest|apost(ar|as|é|ó|ado|ou|ei|avam)|aposta|casino|cassino|amañ|bookmak|betting|gambl)|\b(bet|bets|odds)\b'
+    r'|(?<![a-záéíóúñãç])(dopa[jdr]|doping|antidop|cerveza|cerveja|vodka|whisk|alcohol|álcool|borrach|bêbad|drunk|beer|cripto(moned|moed)|crypto|droga|steroid|esteroid|tabaco|tobacco|cigarr|cigarett)|\bCBD\b',
     caseSensitive: false);
 
 void main() {
-  test('ningún texto del juego habla de apuestas, en ningún idioma', () {
+  test('ningún texto del juego habla de apuestas ni de sustancias, en ningún idioma', () {
     for (final d in kDiccionarios.entries) {
       for (final e in d.value.entries) {
         expect(_prohibido.hasMatch(e.key), isFalse, reason: 'es: ${e.key}');

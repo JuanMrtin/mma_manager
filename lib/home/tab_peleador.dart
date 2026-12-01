@@ -192,11 +192,6 @@ extension _TabPeleador on _HomeScreenState {
             const SizedBox(height: 6),
             Tx(m.textoSuspension, style: AppTheme.body(size: 12, color: AppColors.warning)),
           ],
-          if (m.rastroDopaje > 0) ...[
-            const SizedBox(height: 6),
-            Tx('Lo que tomaste aún saldría en un control durante ${m.diasDeRastro} días.',
-                style: AppTheme.body(size: 12, color: AppColors.danger)),
-          ],
         ]),
       ),
     );
@@ -789,7 +784,7 @@ extension _TabPeleador on _HomeScreenState {
 
   String _nombreMetodo(FightRecord r) {
     if (r.detalle.isNotEmpty) return r.detalle;
-    if (r.result == 'NC') return r.method.contains('positivo') ? 'Sin resultado por un positivo' : 'Sin resultado';
+    if (r.result == 'NC') return 'Sin resultado';
     if (r.result == 'D') return 'Empate';
     final String m = r.method.toUpperCase();
     if (m == 'DQ') return 'Descalificación';

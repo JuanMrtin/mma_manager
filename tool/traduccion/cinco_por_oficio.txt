@@ -239,10 +239,6 @@ ES: Ya estás en el programa.
 EN: You're already in the programme.
 PT: Você já está no programa.
 
-ES: {0} se apunta por su cuenta al programa antidopaje voluntario.
-EN: {0} signs up for the voluntary anti-doping programme on their own.
-PT: {0} se inscreve por conta própria no programa antidoping voluntário.
-
 ES: Te apuntas: habrá más controles por sorpresa, y la gente lo valora.
 EN: You sign up: there will be more surprise tests, and people value it.
 PT: Você se inscreve: haverá mais testes surpresa, e as pessoas valorizam isso.
@@ -590,10 +586,6 @@ PT: Desconectar das redes
 ES: Hasta la pelea: menos nervios, pero no ganas seguidores.
 EN: Until the fight: fewer nerves, but you don't gain followers.
 PT: Até a luta: menos nervos, mas você não ganha seguidores.
-
-ES: Antidopaje voluntario
-EN: Voluntary anti-doping
-PT: Antidoping voluntário
 
 ES: Más controles por sorpresa, más reputación. Limpio, no tienes nada que temer.
 EN: More surprise tests, more reputation. Clean, you've nothing to fear.

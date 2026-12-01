@@ -39,15 +39,15 @@ String nombreDeCategoria(CategoriaDeMarca c) => switch (c) {
 CategoriaDeMarca categoriaDe(Sponsor s) {
   final String t = '${s.name} ${s.description}'.toLowerCase();
   bool hay(List<String> p) => p.any(t.contains);
-  if (hay(['bebida', 'energ', 'isotónic', 'isotonic', 'cerveza', 'vodka', 'zumo', 'café', 'cafeter', 'bodega'])) {
+  if (hay(['bebida', 'energ', 'isotónic', 'isotonic', 'refresco', 'cola ', 'zumo', 'café', 'cafeter'])) {
     return CategoriaDeMarca.bebida;
   }
   if (hay(['suplement', 'prote', 'nutri', 'barrita', 'vitamina', 'laboratorio'])) return CategoriaDeMarca.suplementos;
-  if (hay(['coche', 'moto', 'motor', 'rent a car', 'aerolínea', 'aerolinea'])) return CategoriaDeMarca.motor;
+  if (hay(['coche', 'moto', 'motor', 'rent a car', 'concesionario', 'aerolínea', 'aerolinea'])) return CategoriaDeMarca.motor;
   if (hay(['ropa', 'kimono', 'guantes', 'equipamiento', 'equipación', 'streetwear', 'protecci', 'calzado', 'vendas', 'gafas'])) {
     return CategoriaDeMarca.ropa;
   }
-  if (hay(['tecnolog', 'wearable', 'reloj', 'app ', 'móvil', 'movil', 'streaming', 'cámara', 'camara', 'videojuego', 'cripto', 'banco'])) {
+  if (hay(['tecnolog', 'wearable', 'reloj', 'app ', 'móvil', 'movil', 'streaming', 'cámara', 'camara', 'videojuego', 'banco'])) {
     return CategoriaDeMarca.tecnologia;
   }
   if (hay(['barrio', 'local', 'bar ', 'panader', 'carnicer', 'taller', 'barber', 'tatuaj', 'asador', 'tienda'])) {

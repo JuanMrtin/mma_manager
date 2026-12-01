@@ -300,7 +300,7 @@ b('breve.ante.retirada', ('ADIÓS', 'FAREWELL', 'ADEUS'), ('RETIRADA', 'RETIREME
 b('breve.ante.fichaje', ('OFICIAL', 'OFFICIAL', 'OFICIAL'), ('MERCADO', 'MARKET', 'MERCADO'), ('FICHAJE', 'SIGNING', 'CONTRATAÇÃO'))
 b('breve.ante.titulo', ('TÍTULO', 'TITLE', 'TÍTULO'), ('CINTURÓN', 'BELT', 'CINTURÃO'), ('CAMPEONATO', 'CHAMPIONSHIP', 'CAMPEONATO'))
 b('breve.ante.rivalidad', ('POLÉMICA', 'CONTROVERSY', 'POLÊMICA'), ('RIVALIDAD', 'RIVALRY', 'RIVALIDADE'), ('TENSIÓN', 'TENSION', 'TENSÃO'))
-b('breve.ante.sancion', ('COMISIÓN', 'COMMISSION', 'COMISSÃO'), ('SANCIÓN', 'SANCTION', 'SANÇÃO'), ('ANTIDOPAJE', 'ANTI-DOPING', 'ANTIDOPING'))
+b('breve.ante.sancion', ('COMISIÓN', 'COMMISSION', 'COMISSÃO'), ('SANCIÓN', 'SANCTION', 'SANÇÃO'), ('EXPEDIENTE', 'CASE FILE', 'EXPEDIENTE'))
 b('breve.ante.negocio', ('NEGOCIOS', 'BUSINESS', 'NEGÓCIOS'), ('EMPRESA', 'COMPANY', 'EMPRESA'), ('FUERA DE LA JAULA', 'OUTSIDE THE CAGE', 'FORA DO CAGE'))
 b('breve.ante.torneo', ('TORNEO', 'TOURNAMENT', 'TORNEIO'), ('ELIMINATORIA', 'KNOCKOUT ROUND', 'ELIMINATÓRIA'))
 b('breve.ante.peso', ('BÁSCULA', 'SCALES', 'BALANÇA'), ('CATEGORÍAS', 'DIVISIONS', 'CATEGORIAS'), ('PESAJE', 'WEIGH-IN', 'PESAGEM'))

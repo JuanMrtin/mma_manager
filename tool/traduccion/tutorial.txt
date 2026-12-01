@@ -458,3 +458,103 @@ PT: Fio: por que {0} contra {1} é mais equilibrada do que dizem os especialista
 ES: En el episodio de hoy, nuestro pronóstico para {0} contra {1}. Hay división en la mesa.
 EN: On today's episode, our prediction for {0} vs {1}. The panel is split.
 PT: No episódio de hoje, nosso palpite para {0} contra {1}. A mesa está dividida.
+
+ES: suscriptores
+EN: subscribers
+PT: assinantes
+
+ES: Sale tu plataforma: los suscriptores llegan con tus aficionados y tus eventos.
+EN: Your platform launches: subscribers come with your fans and your events.
+PT: Sua plataforma é lançada: os assinantes chegam com seus fãs e seus eventos.
+
+ES: Entrevista desafortunada
+EN: Unfortunate interview
+PT: Entrevista infeliz
+
+ES: Programa de salud
+EN: Health program
+PT: Programa de saúde
+
+ES: revisiones médicas y más prestigio
+EN: medical checks and more prestige
+PT: exames médicos e mais prestígio
+
+ES: Capital Riesgo
+EN: Venture Capital
+PT: Capital de Risco
+
+ES: Empresas que empiezan. Puede multiplicarse o perderlo todo.
+EN: Young companies. It can multiply or lose it all.
+PT: Empresas que estão começando. Pode multiplicar ou perder tudo.
+
+ES: Escándalos
+EN: Scandals
+PT: Escândalos
+
+ES: Polémicas fuera de la jaula.
+EN: Controversies outside the cage.
+PT: Polêmicas fora da jaula.
+
+ES: Farmacia especializada en deportistas: vendas, cremas y fisioterapia.
+EN: A pharmacy for athletes: wraps, creams and physiotherapy.
+PT: Farmácia para atletas: bandagens, cremes e fisioterapia.
+
+ES: FrioMax Recovery
+EN: =
+PT: =
+
+ES: Crioterapia para deportistas. Muy de moda en el deporte.
+EN: Cryotherapy for athletes. Very trendy in sport.
+PT: Crioterapia para atletas. Muito na moda no esporte.
+
+ES: Aceites Guerrero
+EN: =
+PT: =
+
+ES: Almazara española que patrocina deportistas locales. Clásico.
+EN: A Spanish olive oil mill that sponsors local athletes. A classic.
+PT: Lagar de azeite espanhol que patrocina atletas locais. Clássico.
+
+ES: Lucha Motors
+EN: =
+PT: =
+
+ES: Concesionario que patrocina luchadores para darse a conocer.
+EN: A car dealer that sponsors fighters to make a name.
+PT: Concessionária que patrocina lutadores para ficar conhecida.
+
+ES: Maletas Nemov
+EN: Nemov Luggage
+PT: Malas Nemov
+
+ES: Maletas y mochilas para luchadores que viajan por Europa.
+EN: Suitcases and backpacks for fighters travelling around Europe.
+PT: Malas e mochilas para lutadores que viajam pela Europa.
+
+ES: Refrescos Combate
+EN: Combate Sodas
+PT: Refrigerantes Combate
+
+ES: Refrescos artesanos ligados al mundo MMA. Muy orgullosos de ello.
+EN: Craft sodas tied to the MMA world. Very proud of it.
+PT: Refrigerantes artesanais ligados ao mundo do MMA. Muito orgulhosos disso.
+
+ES: Cola Dorada (internacional)
+EN: Cola Dorada (international)
+PT: Cola Dorada (internacional)
+
+ES: El refresco oficial de muchos eventos de MMA. Contrato de imagen.
+EN: The official soft drink of many MMA events. Image contract.
+PT: O refrigerante oficial de muitos eventos de MMA. Contrato de imagem.
+
+ES: Vértigo Relojes
+EN: Vértigo Watches
+PT: Vértigo Relógios
+
+ES: Relojes de lujo que patrocinan al top 10 mundial.
+EN: Luxury watches that sponsor the world top 10.
+PT: Relógios de luxo que patrocinam o top 10 mundial.
+
+ES: Cabeza
+EN: Head
+PT: Cabeça

@@ -401,7 +401,7 @@ const Map<String, List<String>> kBancoMensajes = {
     'Nos vamos de casa rural el finde. Dime que esta vez sí.',
     'Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres.',
     'Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso.',
-    '¿Unas cañas mañana? Hace mil que no te veo la cara.',
+    '¿Quedamos mañana? Hace mil que no te veo la cara.',
     'Barbacoa el domingo en el campo. Tú pones el hielo y nada más.',
     'Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas?',
     'Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto.',

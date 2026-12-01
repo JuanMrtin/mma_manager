@@ -83,14 +83,6 @@ ES: Negocio
 EN: Business
 PT: Negócio
 
-ES: Antidopaje propio
-EN: Own anti-doping program
-PT: Antidoping próprio
-
-ES: sin positivos y más prestigio
-EN: no failed tests and more prestige
-PT: sem positivos e mais prestígio
-
 ES: Contenido y documentales
 EN: Content and documentaries
 PT: Conteúdo e documentários
@@ -102,10 +94,6 @@ PT: mais fãs todo mês
 ES: Tu plataforma
 EN: Your platform
 PT: Sua plataforma
-
-ES: suscriptores
-EN: subscribers
-PT: assinantes
 
 ES: Lanzar tu plataforma de streaming
 EN: Launch your streaming platform
@@ -163,10 +151,6 @@ ES: Decisión polémica entre {0} y {1}: el público protesta y {2} pide la reva
 EN: Controversial decision between {0} and {1}: the crowd protests and {2} wants a rematch.
 PT: Decisão polêmica entre {0} e {1}: o público protesta e {2} pede revanche.
 
-ES: {0} da positivo tras ganar: seis meses suspendido. Con antidopaje propio no habría pasado.
-EN: {0} fails a test after winning: six months suspended. Your own anti-doping program would have prevented it.
-PT: {0} dá positivo após vencer: seis meses suspenso. Com antidoping próprio não teria acontecido.
-
 ES: Multas de la comisión
 EN: Commission fines
 PT: Multas da comissão
@@ -203,10 +187,6 @@ ES: {0} lanza su propia plataforma de streaming.
 EN: {0} launches its own streaming platform.
 PT: {0} lança sua própria plataforma de streaming.
 
-ES: Sale tu plataforma: los suscriptores llegan con tus aficionados y tus eventos.
-EN: Your platform is live: subscribers come with your fans and your events.
-PT: Sua plataforma está no ar: os assinantes chegam com seus fãs e eventos.
-
 ES: Hiciste uno hace poco: deja pasar unos meses.
 EN: You held one recently: let a few months pass.
 PT: Você fez um há pouco: deixe passar uns meses.
@@ -234,10 +214,6 @@ PT: Você não tem dois disponíveis nesse peso para o interino.
 ES: Cinturón interino: {0} contra {1}, en el próximo cartel.
 EN: Interim title: {0} against {1}, on the next card.
 PT: Cinturão interino: {0} contra {1}, no próximo card.
-
-ES: Antidopaje
-EN: Anti-doping
-PT: Antidoping
 
 ES: Contenido
 EN: Content

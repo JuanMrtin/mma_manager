@@ -1092,9 +1092,9 @@ ES: Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren con
 EN: My cousin's wedding in two weeks. They told me to invite you, they want to meet the famous one.
 PT: Casamento da minha prima em duas semanas. Pediram para te convidar, querem conhecer o famoso.
 
-ES: ¿Unas cañas mañana? Hace mil que no te veo la cara.
-EN: Few beers tomorrow? Haven't seen your face in ages.
-PT: Umas cervejas amanhã? Faz mil anos que não te vejo.
+ES: ¿Quedamos mañana? Hace mil que no te veo la cara.
+EN: Up for hanging out tomorrow? Haven't seen your face in ages.
+PT: Vamos nos ver amanhã? Faz mil anos que não te vejo.
 
 ES: Barbacoa el domingo en el campo. Tú pones el hielo y nada más.
 EN: Barbecue Sunday in the country. You bring the ice and that's it.
@@ -2480,9 +2480,9 @@ ES: SANCIÓN
 EN: SANCTION
 PT: SANÇÃO
 
-ES: ANTIDOPAJE
-EN: ANTI-DOPING
-PT: ANTIDOPING
+ES: EXPEDIENTE
+EN: CASE FILE
+PT: EXPEDIENTE
 
 ES: NEGOCIOS
 EN: BUSINESS

@@ -6867,3 +6867,16 @@ sin esquinas ni sombra (las pone Google). El dibujo es propio y vectorial (`tool
 Chrome sin ventana); `build_icon.py` hace tienda, Android (adaptativo, con su fondo) e iOS, y
 `build_feature.py` el gráfico de funciones. El lema pasa a "De amateur al cinturón". Ficha reescrita en
 `docs/store_listing.md`. Versión 1.0.0 (3). Visto en el emulador.
+
+## Fuera el dopaje y los patrocinios delicados (1 de diciembre de 2026)
+
+Aviso del jugador: "quita el dopaje, cosas que hayamos hablado como patrocinios que den problemas". Con la
+tentación de doparse, Google Play preguntaba por drogas interactivas y con premio.
+
+- Se quita el sistema entero: la tentación, el ciclo, los controles, los positivos, la sanción, el
+  antidopaje voluntario, los positivos de tu promotora y la crisis de un cliente. Quedan las suspensiones
+  médicas. "Tentaciones" pasa a "Escándalos"; el antidopaje propio de la promotora, a "Programa de salud"
+  (mismo coste y mismo prestigio); la crisis, a "Entrevista desafortunada".
+- Marcas de cerveza, vodka, bodega, CBD y cripto, cambiadas por otras con el mismo pago y reputación. La
+  inversión en criptomonedas es ahora "Capital Riesgo", con los mismos números.
+- `test/sin_apuestas_test.dart` vigila también esto, en los tres idiomas.

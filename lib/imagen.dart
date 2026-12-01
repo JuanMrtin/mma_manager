@@ -2,7 +2,7 @@
 // nombre. Aviso del jugador: "añadamos más características y mecánicas, cinco
 // nuevas para cada modo". Para el peleador: su canción de entrada, los
 // encuentros con aficionados, las apariciones pagadas, desconectar de las redes
-// en el campamento y apuntarse por su cuenta al antidopaje voluntario.
+// en el campamento.
 //
 // Sin interfaz (test/cinco_por_oficio_test.dart). En el móvil, la app Imagen.
 
@@ -50,8 +50,3 @@ int pagoPorAparicion({required int seguidores, required int tiron}) =>
 /// Avances antes de la pelea en los que el campamento es sagrado: ni
 /// apariciones ni encuentros.
 const int kAvancesSagrados = 7;
-
-/// Lo que se suma a la probabilidad de un control por sorpresa apuntado al
-/// antidopaje voluntario, y la reputación que da.
-const double kControlesVoluntarios = 0.04;
-const int kReputacionPorApuntarse = 3;

@@ -1781,7 +1781,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
             interruptor('Mercado de promotoras vivo',
                 'Las ligas quiebran, se fusionan, las compran fondos y se roban a los mejores.',
                 o.mercadoVivo, (v) => o.mercadoVivo = v, const Key('opcionMercado')),
-            interruptor('Tentaciones', 'Ofertas de dopaje y escándalos fuera de la jaula.', o.tentaciones,
+            interruptor('Escándalos', 'Polémicas fuera de la jaula.', o.tentaciones,
                 (v) => o.tentaciones = v, const Key('opcionTentaciones')),
             interruptor('Carrera larga', 'El cuerpo envejece tres años más tarde: más tiempo arriba.', o.carreraLarga,
                 (v) => o.carreraLarga = v, const Key('opcionCarreraLarga')),

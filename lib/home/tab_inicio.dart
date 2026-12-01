@@ -365,17 +365,15 @@ extension _TabInicio on _HomeScreenState {
   /// las pruebas neurológicas.
   Widget _tarjetaSuspension() {
     final m = widget.manager;
-    final bool dopaje = m.sancionDopaje > 0;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpace.md),
       child: OctaCard(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
         color: AppColors.surface,
-        border: (dopaje ? AppColors.danger : AppColors.warning).withValues(alpha: 0.5),
+        border: AppColors.warning.withValues(alpha: 0.5),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
-            Icon(dopaje ? Icons.gavel : Icons.medical_services,
-                color: dopaje ? AppColors.danger : AppColors.warning, size: 18),
+            const Icon(Icons.medical_services, color: AppColors.warning, size: 18),
             const SizedBox(width: 10),
             Expanded(
               child: Tx(m.textoSuspension, style: AppTheme.body(size: 12.5, color: AppColors.text)),

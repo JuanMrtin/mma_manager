@@ -51,10 +51,6 @@ ES: Polémica en redes
 EN: Social media storm
 PT: Polêmica nas redes
 
-ES: Positivo en un control
-EN: Failed drug test
-PT: Positivo num exame
-
 ES: Comunicado y disculpa
 EN: Statement and apology
 PT: Comunicado e desculpas

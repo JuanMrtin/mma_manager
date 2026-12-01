@@ -5,7 +5,7 @@
 //   · las lesiones, en el entrenamiento y en la jaula;
 //   · cuántos eventos con decisión salen;
 //   · la economía: lo que pagan las bolsas de todas las ligas;
-//   · las tentaciones: el dopaje y los escándalos;
+//   · los escándalos fuera de la jaula (`tentaciones`);
 //   · la duración de la carrera: el cuerpo envejece unos años más tarde.
 // Sin interfaz (test/opciones_partida_test.dart).
 

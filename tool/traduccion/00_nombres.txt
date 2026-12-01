@@ -604,10 +604,6 @@ ES: RumbleGear España
 EN: =
 PT: =
 
-ES: CBD Recovery
-EN: =
-PT: =
-
 ES: IronBody Nutrition
 EN: =
 PT: =
@@ -617,10 +613,6 @@ EN: =
 PT: =
 
 ES: FightZone TV
-EN: =
-PT: =
-
-ES: Bodega Guerrero
 EN: =
 PT: =
 
@@ -641,10 +633,6 @@ EN: =
 PT: =
 
 ES: FuerzaTech Iberia
-EN: =
-PT: =
-
-ES: LuchaCoin Crypto
 EN: =
 PT: =
 
@@ -677,10 +665,6 @@ EN: =
 PT: =
 
 ES: Omega Sports Lab
-EN: =
-PT: =
-
-ES: Cerveza Combate
 EN: =
 PT: =
 

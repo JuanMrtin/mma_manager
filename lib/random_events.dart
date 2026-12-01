@@ -2,7 +2,7 @@
 // CATÁLOGO DE EVENTOS ALEATORIOS
 //
 // Rehecho de cero en noviembre de 2026. El catálogo de antes tenía 128
-// eventos y muchos decían una cosa y hacían otra: "tu rival da positivo y se
+// eventos y muchos decían una cosa y hacían otra: "tu rival se lesiona y se
 // cancela la pelea", "te ofrecen pelear fuera", "un título interino", "tu
 // rival no da el peso, ¿peso pactado?"... y la pelea seguía firmada, con el
 // mismo rival y la misma fecha. Solo se movían la moral y la fatiga. Otros
@@ -373,29 +373,6 @@ final List<_Plantilla> _kCatalogo = [
           return _e(m).promotora(6).nota(notaEv('peleaUltimaHora.a', {'rival': o.opponent.name, 'dias': dias})).texto;
         },
         (m) => _e(m).nota(notaEv('peleaUltimaHora.b')).texto);
-  }),
-
-  // Alguien del gimnasio te ofrece "algo para recuperar". Sale más cuando las
-  // cosas van mal: con años, tras dos derrotas o con la moral por los suelos.
-  // Aceptar empieza un ciclo de verdad (lib/comision.dart): se entrena mejor y
-  // cualquier control de los próximos meses puede acabar en sanción.
-  _Plantilla('tentacionDopaje', (m, rng) {
-    if (!m.opciones.tentaciones) return null;
-    if (!m.isProfessional || m.currentLeague == null || m.suspendido) return null;
-    if (m.cicloDopaje > 0 || m.rastroDopaje > 0 || m.controlPendiente != null) return null;
-    final h = m.currentFighter.history;
-    final bool malaRacha = h.length >= 2 && h[0].result == 'L' && h[1].result == 'L';
-    final bool apurado = m.currentFighter.age >= 31 || malaRacha || m.currentFighter.morale < 45;
-    if (!apurado && rng.nextInt(100) < 70) return null;
-    final int coste = _importe(m, 0.35, 400, 8000);
-    if (m.money < coste * 2) return null;
-    final String dias = '${(m.rastroTrasCiclo) * 2}';
-    return _tarjeta('tentacionDopaje', {'coste': _usd(coste), 'dias': dias},
-        (m) => _pagar(m, coste, (e) {
-              m.empezarCicloDeDopaje();
-              return e.nota(notaEv('tentacionDopaje.a', {'dias': dias}));
-            }),
-        (m) => _e(m).disciplina(1).moral(2).nota(notaEv('tentacionDopaje.b')).texto);
   }),
 
   _Plantilla('vacaciones', (m, rng) {

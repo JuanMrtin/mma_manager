@@ -356,7 +356,7 @@ String categoriaDePromotora(int prestigio) => prestigio >= 95
 //
 // Lo que hace un promotor de verdad además del cartel: la semana de pelea
 // (rueda de prensa y cara a cara), el precio de las entradas, el pesaje y lo
-// que pasa con quien no da el peso, el antidopaje y los positivos, los
+// que pasa con quien no da el peso, el programa de salud, los
 // cinturones interinos, las decisiones polémicas y las revanchas, su propia
 // plataforma, los fan fest, la co-promoción con otra empresa y el contenido.
 
@@ -405,11 +405,8 @@ String nombreDeLaPoliticaDePeso(PoliticaDePeso p) => switch (p) {
 /// Probabilidad de que alguien no dé el peso en una pelea; con médico, menos.
 double probDeFallarElPeso({required bool medico}) => medico ? 0.035 : 0.06;
 
-/// Lo que cuesta al mes el antidopaje propio.
-int costeDelAntidopaje(int prestigio) => 1500 + prestigio * 30;
-
-/// Sin antidopaje, la probabilidad de que un ganador dé positivo.
-const double kProbDePositivo = 0.03;
+/// Lo que cuesta al mes el programa de salud de tus peleadores.
+int costeDelProgramaDeSalud(int prestigio) => 1500 + prestigio * 30;
 
 /// La plataforma propia: lo que cuesta, lo que pide y lo que deja.
 const int kCosteDeLaPlataforma = 50000;

@@ -6842,10 +6842,6 @@ ES: Acciones de tecnología. Puede ir muy bien o muy mal.
 EN: Technology stocks. Can go very well or very badly.
 PT: Ações de tecnologia. Pode ir muito bem ou muito mal.
 
-ES: Criptomonedas
-EN: Cryptocurrencies
-PT: Criptomoedas
-
 ES: Alta volatilidad. Puede multiplicarse o perderlo todo.
 EN: High volatility. It can multiply or lose everything.
 PT: Alta volatilidade. Pode se multiplicar ou perder tudo.
@@ -7885,10 +7881,6 @@ PT: A comissão
 ES: Sin suspensiones: puedes pelear.
 EN: No suspensions: you can fight.
 PT: Sem suspensões: você pode lutar.
-
-ES: Controles antidopaje pasados: {0}{1}{2}
-EN: Doping tests passed: {0}{1}{2}
-PT: Exames antidoping aprovados: {0}{1}{2}
 
 ES: Pruebas neurológicas ({0})
 EN: Neurological tests ({0})
@@ -10681,10 +10673,6 @@ PT: treina
 ES: entrenan
 EN: train
 PT: treinam
-
-ES:   ·  positivos: {0}
-EN:   ·  positives: {0}
-PT:   ·  positivos: {0}
 
 ES:   ·  hay un control en el laboratorio
 EN:   ·  there's a test at the lab

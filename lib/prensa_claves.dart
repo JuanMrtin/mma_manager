@@ -7,7 +7,7 @@
 const List<(String, List<String>)> kClavesDeBreve = [
   ('lesion', ['lesion', 'lesión', 'de baja', 'días de baja', 'se cae de la pelea', 'hospital', 'neurológic']),
   ('retirada', ['cuelga los guantes', 'se retira a los', 'retirada']),
-  ('sancion', ['dopaje', 'suspensión', 'sanción', 'multa', 'comisión']),
+  ('sancion', ['suspensión', 'sanción', 'multa', 'comisión']),
   ('sorpresa', ['sorpresa', 'batacazo', 'campanada']),
   ('titulo', ['campeón', 'cinturón', 'título']),
   ('fichaje', ['ficha', 'firma', 'contrato']),

@@ -673,24 +673,6 @@ class Manager {
   /// Por qué te suspendieron: "KO", "corte", "daño acumulado"...
   String motivoSuspension = '';
 
-  /// Avances que quedan del ciclo de dopaje (lo que hace efecto).
-  int cicloDopaje = 0;
-
-  /// Avances en que un control aún te pillaría (incluye el ciclo).
-  int rastroDopaje = 0;
-
-  /// Avances de sanción por dopaje que quedan.
-  int sancionDopaje = 0;
-
-  /// Positivos de la carrera: el segundo es el doble de sanción.
-  int positivos = 0;
-
-  /// Controles pasados en toda la carrera, para la ficha.
-  int controlesPasados = 0;
-
-  /// Un control cuyo resultado aún no ha llegado.
-  ControlAntidopaje? controlPendiente;
-
   // ── PELEA EN CASA / FUERA (lib/sede.dart) ──
   /// El país del jugador: donde pelea en casa y desde donde viaja.
   String paisDelJugador = 'España';
@@ -1248,7 +1230,7 @@ Manager({
 
     _tickChronicCooldowns();
 
-    final natRec = 1.0 + Random().nextDouble() * 1.5 + (cicloDopaje > 0 ? 1.2 : 0.0) +
+    final natRec = 1.0 + Random().nextDouble() * 1.5 +
         (_conMetodo(MetodoEntrenador.preparacionFisica) ? 1.0 : 0.0);
     fatigue = (fatigue - natRec).clamp(0.0, 100.0);
 
@@ -2433,35 +2415,35 @@ Manager({
     Sponsor("FightFuel Drinks", "Bebida isotónica local. Caja mensual y logo en el pantalón corto.", 220, 0),
     Sponsor("Vendas y Guantes SL", "Proveedor de material de entrenamiento local. Sencillo pero fiable.", 280, 0),
     Sponsor("MMA Guerrero Shop", "Tienda online de ropa y accesorios de combate. Sin glamour.", 190, 0),
-    Sponsor("Farmacia Deporte Vital", "Farmacia especializada en suplementos legales para deportistas.", 380, 3),
+    Sponsor("Farmacia Deporte Vital", "Farmacia especializada en deportistas: vendas, cremas y fisioterapia.", 380, 3),
 
     // Nivel 1 - pequeña reputación
     Sponsor("Gimnasio Local Toro Loco", "Te pagan por llevar su logo y dar clases 2h/semana.", 600, 10),
     Sponsor("RumbleGear España", "Ropa técnica de calidad media. Muy seguidos en redes.", 800, 12),
-    Sponsor("CBD Recovery", "Sponsor de recuperación muscular. Muy de moda en el deporte.", 700, 10),
+    Sponsor("FrioMax Recovery", "Crioterapia para deportistas. Muy de moda en el deporte.", 700, 10),
     Sponsor("IronBody Nutrition", "Empresa de nutrición deportiva regional con buena imagen.", 1000, 15),
     Sponsor("KnockOut España", "La franquicia llega a España. Contrato de imagen de categoría media.", 1200, 18),
     Sponsor("FightZone TV", "Canal de MMA online. Pagas por aparecer en sus emisiones en directo.", 850, 12),
-    Sponsor("Bodega Guerrero", "Bodega española que patrocina deportistas locales. Clásico.", 650, 8),
+    Sponsor("Aceites Guerrero", "Almazara española que patrocina deportistas locales. Clásico.", 650, 8),
     Sponsor("Clínica Dental Flores", "Un dentista que quiere estar asociado a los deportes de contacto.", 550, 6),
     Sponsor("Proteinex Labs", "Laboratorio de suplementos emergente. Contrato modesto pero estable.", 950, 14),
     Sponsor("Combat Energy", "Bebida energética regional con imagen agresiva y base de fans joven.", 750, 11),
     Sponsor("MMA Express Podcast", "El podcast de MMA más escuchado en habla hispana. Publicidad integrada.", 620, 9),
     Sponsor("FuerzaTech Iberia", "Distribuidora ibérica de una marca americana conocida en el gym.", 1100, 17),
-    Sponsor("LuchaCoin Crypto", "Proyecto de criptomoneda que patrocina luchadores para darse a conocer.", 830, 13),
+    Sponsor("Lucha Motors", "Concesionario que patrocina luchadores para darse a conocer.", 830, 13),
 
     // Nivel 2 - reputación media
     Sponsor("EliteStack Nutrition", "Distribución nacional. Descuentos y fijo mensual sólido.", 1500, 28),
     Sponsor("Kraken Energy (regional)", "Acuerdo regional. Tu cara en las latas locales.", 2000, 30),
     Sponsor("Rebel Combat", "División de combate de Rebel. Imagen de marca internacional.", 2200, 32),
-    Sponsor("Vodka Nemov (patrocinio ruso)", "Marca de vodka que patrocina luchadores europeos. Polémico.", 1800, 25),
+    Sponsor("Maletas Nemov", "Maletas y mochilas para luchadores que viajan por Europa.", 1800, 25),
     Sponsor("Unisport Combat", "Gran cadena deportiva. Contrato de embajador regional.", 1700, 26),
     Sponsor("Lince Apparel", "Ropa técnica de alta visibilidad. Te hacen el kit completo.", 1900, 28),
     Sponsor("ProGuard Equipment", "Fabricante de equipos de protección. Contrato de 2 años.", 2100, 30),
     Sponsor("Academia Spartan Online", "Plataforma de formación de MMA online. Cara de la campaña.", 1600, 22),
     Sponsor("BossGear International", "Equipación de combate de nivel medio-alto. Buena presencia en redes.", 2300, 33),
     Sponsor("Omega Sports Lab", "Laboratorio de nutrición de alto nivel. Contrato de embajador científico.", 1950, 29),
-    Sponsor("Cerveza Combate", "Marca de cerveza artesanal ligada al mundo MMA. Muy orgullosa de ello.", 1650, 24),
+    Sponsor("Refrescos Combate", "Refrescos artesanos ligados al mundo MMA. Muy orgullosos de ello.", 1650, 24),
     Sponsor("ElSport.es", "Portal deportivo con millones de lectores. Colaboración editorial exclusiva.", 1750, 27),
     Sponsor("KettlePro España", "Líder en equipamiento funcional y kettlebells. Te ponen en su web.", 1450, 22),
     Sponsor("Clinica RendimientoMax", "Centro de medicina deportiva. Te cubren revisiones + imagen de marca.", 2050, 31),
@@ -2477,14 +2459,14 @@ Manager({
     Sponsor("Iron Armor Combat", "El programa de atletas de élite de Iron Armor.", 5500, 68),
     Sponsor("Vipera Global", "La mayor marca de artes marciales del mundo. Quieren tu imagen.", 5200, 66),
     Sponsor("Apex Hydration", "La bebida de moda entre los atletas de élite. Muy seguidos en redes.", 3600, 52),
-    Sponsor("Cerveza Dorada (internacional)", "La cerveza oficial de muchos eventos de MMA. Contrato de imagen.", 4100, 57),
+    Sponsor("Cola Dorada (internacional)", "El refresco oficial de muchos eventos de MMA. Contrato de imagen.", 4100, 57),
     Sponsor("EliteForm Gym Chain", "Cadena de gimnasios internacional que te quiere como imagen global.", 3900, 56),
     Sponsor("Dario Tech Sports", "Wearables y tecnología deportiva. Tu cara en su campaña global.", 4700, 62),
 
     // Nivel 4 - élite
     Sponsor("AlphaFit Global", "Contrato de estrella mundial. Vallas publicitarias en 3 países.", 8000, 90),
     Sponsor("Volkmotor Combat", "El grupo Volkmotor patrocina a luchadores de élite europeos.", 10000, 95),
-    Sponsor("Crypto.Fight", "Plataforma cripto que patrocina al top 10 mundial.", 12000, 100),
+    Sponsor("Vértigo Relojes", "Relojes de lujo que patrocinan al top 10 mundial.", 12000, 100),
     Sponsor("Kinetik Fighting", "El acuerdo más icónico del deporte de combate mundial.", 15000, 110),
     Sponsor("Bisonte Energy Athletes", "El programa de patrocinio más exclusivo del deporte mundial.", 18000, 115),
     Sponsor("Adler Combat Elite", "Contrato de élite con la marca alemana. Icónico.", 14000, 108),
@@ -3023,20 +3005,17 @@ Manager({
   String lastEventTitle = '';
 
   // ========================================================================
-  // --- LA COMISIÓN: SUSPENSIONES Y ANTIDOPAJE (lib/comision.dart) ---
+  // --- LA COMISIÓN: SUSPENSIONES MÉDICAS (lib/comision.dart) ---
   // ========================================================================
 
-  /// La comisión no te deja pelear: suspensión médica o sanción por dopaje.
-  bool get suspendido => suspensionMedica > 0 || sancionDopaje > 0;
+  /// La comisión no te deja pelear: suspensión médica.
+  bool get suspendido => suspensionMedica > 0;
 
   /// Días que faltan para poder volver a pelear.
-  int get diasDeSuspension => max(suspensionMedica, sancionDopaje) * 2;
+  int get diasDeSuspension => suspensionMedica * 2;
 
   /// Una línea para la interfaz: por qué y cuánto.
   String get textoSuspension {
-    if (sancionDopaje > 0) {
-      return 'Sancionado por dopaje: te quedan ${sancionDopaje * 2} días sin pelear.';
-    }
     if (suspensionMedica > 0) {
       return suspensionHastaAlta
           ? 'Suspensión hasta alta médica, por $motivoSuspension: ${suspensionMedica * 2} días si no pasas '
@@ -3095,7 +3074,7 @@ Manager({
   void _fechaTrasLaSuspension(FightOffer o) {
     if (!suspendido) return;
     final int faltan = avancesHasta(o.targetWeek, o.targetMonth, o.targetYear);
-    final int minimo = max(suspensionMedica, sancionDopaje) + 4;
+    final int minimo = suspensionMedica + 4;
     if (faltan >= minimo) return;
     final f = _fechaDentroDe(minimo);
     o
@@ -3104,238 +3083,15 @@ Manager({
       ..targetYear = f.$3;
   }
 
-  /// Si te patrocina una marca de suplementos, o comes como un culturista: el
-  /// riesgo de un lote contaminado.
-  bool get _patrocinaSuplementos =>
-      activeSponsors.any((c) => esMarcaDeSuplementos(c.sponsor.name, c.sponsor.description)) ||
-      currentDiet == DietPlan.bulk;
-
-  /// Cada avance: corre el reloj de las suspensiones, el ciclo y el rastro, el
-  /// laboratorio, y quizá llaman a tu puerta para un control.
+  /// Cada avance: corre el reloj de la suspensión.
   void _tickComision() {
-    if (suspensionMedica > 0) {
-      suspensionMedica--;
-      if (suspensionMedica == 0) {
-        suspensionHastaAlta = false;
-        _addSocialNews('Se acaba la suspensión médica de ${currentFighter.name}: ya puede volver a pelear.');
-      }
+    if (suspensionMedica <= 0) return;
+    suspensionMedica--;
+    if (suspensionMedica == 0) {
+      suspensionHastaAlta = false;
+      _addSocialNews('Se acaba la suspensión médica de ${currentFighter.name}: ya puede volver a pelear.');
     }
-    if (sancionDopaje > 0) {
-      sancionDopaje--;
-      if (sancionDopaje == 0) {
-        _addSocialNews('${currentFighter.name} cumple su sanción por dopaje y vuelve a estar disponible.');
-      }
-    }
-    if (cicloDopaje > 0) {
-      cicloDopaje--;
-      if (cicloDopaje == 0) _addMoment('Se acaba el ciclo. El cuerpo lo nota, y el rastro aún tardará en irse.');
-    }
-    if (rastroDopaje > 0) rastroDopaje--;
-
-    final ControlAntidopaje? c = controlPendiente;
-    if (c != null) {
-      if (c.avances > 0) c.avances--;
-      if (c.avances <= 0 && pendingEvent == null && _eventCooldown == 0) {
-        controlPendiente = null;
-        if (c.resultado == ResultadoControl.limpio) {
-          controlesPasados++;
-          if (c.trasPelea) _addMoment('El control antidopaje de la pelea contra ${c.rival} sale limpio.');
-        } else {
-          pendingEvent = _eventoPositivo(c);
-        }
-      }
-      return;
-    }
-
-    // Un control por sorpresa, en casa y sin avisar.
-    final League? liga = currentLeague;
-    if (!isProfessional || liga == null || sancionDopaje > 0) return;
-    if (_rng.nextDouble() >= probControlSorpresa(liga.acronym, liga.prestige) + (antidopajeVoluntario ? kControlesVoluntarios : 0)) {
-      return;
-    }
-    final ResultadoControl r = hacerControl(
-        ciclo: cicloDopaje, rastro: rastroDopaje, suplementos: _patrocinaSuplementos, rng: _rng);
-    if (r == ResultadoControl.limpio) {
-      controlesPasados++;
-      _addMoment('Control antidopaje por sorpresa: llaman a la puerta a las siete de la mañana. Limpio.');
-      return;
-    }
-    _addMoment('Control antidopaje por sorpresa: llaman a la puerta a las siete de la mañana. '
-        'El laboratorio tardará unos días.');
-    controlPendiente = ControlAntidopaje(avances: 6 + _rng.nextInt(4), resultado: r);
   }
-
-  /// El control de después de la pelea, en las ligas que lo hacen.
-  void _controlTrasPelea({required Fighter rival, required bool gano, required int bolsa}) {
-    final League? liga = currentLeague;
-    if (liga == null || !controlTrasPelea(liga.acronym, liga.prestige)) return;
-    final ResultadoControl r = hacerControl(
-        ciclo: cicloDopaje, rastro: rastroDopaje, suplementos: _patrocinaSuplementos, rng: _rng);
-    controlPendiente = ControlAntidopaje(
-      avances: 8 + _rng.nextInt(5),
-      resultado: r,
-      rival: rival.name,
-      trasVictoria: gano,
-      bolsa: bolsa,
-    );
-  }
-
-  /// El positivo: aceptar la sanción (con rebaja por colaborar) o recurrir.
-  RandomEvent _eventoPositivo(ControlAntidopaje c) {
-    final bool contaminado = c.resultado == ResultadoControl.contaminado;
-    final bool reincidente = positivos > 0;
-    final int aceptando = diasDeSancion(contaminado: contaminado, reincidente: reincidente, colabora: true);
-    final int entera = diasDeSancion(contaminado: contaminado, reincidente: reincidente);
-    final int abogado = costeDelAbogado(bolsaDeReferencia);
-    final String donde =
-        c.trasPelea ? 'en el control de la pelea contra ${c.rival}' : 'en un control por sorpresa';
-    final String porque = contaminado
-        ? 'Tú no has tomado nada: todo apunta a un suplemento contaminado. Habría que demostrarlo.'
-        : 'El laboratorio encuentra lo que tomaste en el ciclo.';
-    return RandomEvent(
-      'Positivo en el control antidopaje',
-      'Das positivo $donde. $porque'
-          '${c.trasVictoria ? ' Si se confirma, la victoria se queda sin resultado.' : ''}\n\n'
-          'Aceptar la sanción la rebaja una cuarta parte: $aceptando días. Recurrir cuesta \$$abogado de '
-          'abogado; si pierdes, son $entera días.',
-      'Aceptar la sanción',
-      'Recurrir (\$$abogado)',
-      (m) => m._sancionar(c, aceptando),
-      (m) {
-        if (m.money < abogado) {
-          return 'No te llega para el abogado: aceptas la sanción. ${m._sancionar(c, aceptando)}';
-        }
-        m.apuntar('Abogados', -abogado);
-        if (m._rng.nextInt(100) < probRecurso(contaminado: contaminado)) {
-          final int dias = diasTrasRecurso(contaminado: contaminado, dias: entera);
-          m._addSocialNews(contaminado
-              ? 'El laboratorio confirma el lote contaminado del suplemento de ${m.currentFighter.name}. '
-                  'La sanción baja a $dias días.'
-              : '${m.currentFighter.name} gana el recurso por un defecto en la cadena de custodia. '
-                  'La sanción baja a $dias días.');
-          return 'Ganas el recurso. ${m._sancionar(c, dias, recurrida: true)}';
-        }
-        return 'Pierdes el recurso. ${m._sancionar(c, entera, recurrida: true)}';
-      },
-    );
-  }
-
-  /// La sanción por un positivo, con todo lo que trae. Devuelve lo que ha pasado.
-  String _sancionar(ControlAntidopaje c, int dias, {bool recurrida = false}) {
-    final f = currentFighter;
-    final bool contaminado = c.resultado == ResultadoControl.contaminado;
-    positivos++;
-    sancionDopaje = max(sancionDopaje, (dias / 2).ceil());
-    final List<String> partes = ['$dias días de sanción'];
-
-    // Con la sanción encima no hay pelea que valga.
-    final ScheduledFight? sf = scheduledFight;
-    if (sf != null) {
-      scheduledFight = null;
-      assignedReferee = null;
-      clearWeightCutEffects();
-      partes.add('se cae la pelea contra ${sf.opponent.name}');
-    }
-    currentOffer = null;
-    if (reality != null) _salirDelReality('sancionado por dopaje');
-    if (enGrandPrix) _retirarseDelGrandPrix('es sancionado');
-
-    if (c.trasVictoria && c.rival.isNotEmpty && _anularVictoria(c.rival)) {
-      partes.add('la victoria contra ${c.rival} queda sin resultado');
-    }
-    if (c.bolsa > 0) {
-      final int multa = (c.bolsa * 0.2 / 50).round() * 50;
-      if (multa > 0) {
-        apuntar('Multas', -multa);
-        partes.add('multa de \$$multa');
-      }
-    }
-    final League? liga = _ligaDelJugador;
-    if (f.rank == 0 && liga != null && ligaTieneTitulo(liga)) {
-      _despojarPorDopaje();
-      partes.add('te quitan el cinturón');
-    }
-    promoterSatisfaction = (promoterSatisfaction - (contaminado ? 10 : 25)).clamp(0, 100);
-    pressRating = (pressRating - (contaminado ? 3 : 10)).clamp(0, 100);
-    bonusReputation -= contaminado ? 2 : 6;
-    final int perdidos = -f.gainFollowers(-(contaminado ? 4000 : 15000));
-    if (perdidos > 0) partes.add('-${cifraCorta(perdidos)} seguidores');
-    if (!contaminado) {
-      // Las de cláusula moral se van y reclaman; de las demás, la mitad.
-      final String moral = _clausulaMoral();
-      if (moral.isNotEmpty) partes.add(moral.trim());
-      final List<ActiveSponsorContract> fuera = [
-        for (final s in activeSponsors)
-          if (_rng.nextBool()) s,
-      ];
-      for (final s in fuera) {
-        activeSponsors.remove(s);
-        partes.add('${s.sponsor.name} rescinde');
-      }
-      f.morale = (f.morale - 15).clamp(0, 100);
-    } else {
-      f.morale = (f.morale - 8).clamp(0, 100);
-    }
-    _addSocialNews(contaminado
-        ? '${f.name}, sancionado $dias días por un positivo que atribuye a un suplemento contaminado.'
-        : '${f.name}, sancionado $dias días por dopaje${recurrida ? ' tras perder el recurso' : ''}.');
-    return '${partes.join(' · ')}.';
-  }
-
-  /// Una victoria que se queda sin resultado por un positivo. true si la había.
-  bool _anularVictoria(String rival) {
-    final f = currentFighter;
-    final FightRecord? r =
-        f.history.where((x) => x.opponentName == rival && x.result == 'W').firstOrNull;
-    if (r == null) return false;
-    final String metodo = r.method;
-    r
-      ..result = 'NC'
-      ..method = 'NC (positivo)';
-    f.wins = max(0, f.wins - 1);
-    if (isKoMethod(metodo)) f.kos = max(0, f.kos - 1);
-    if (metodo.toUpperCase().contains('SUB')) f.subs = max(0, f.subs - 1);
-    f.winStreak = 0;
-    victoriasEnElContrato = max(0, victoriasEnElContrato - 1);
-    final Fighter? otro = delMundo(rival);
-    if (otro != null) {
-      final FightRecord? suyo =
-          otro.history.where((x) => x.opponentName == f.name && x.result == 'L').firstOrNull;
-      if (suyo != null) {
-        suyo
-          ..result = 'NC'
-          ..method = 'NC (positivo del rival)';
-        otro.losses = max(0, otro.losses - 1);
-      }
-    }
-    return true;
-  }
-
-  /// Un campeón sancionado pierde el cinturón: se lo juegan los dos primeros.
-  void _despojarPorDopaje() {
-    final League? liga = _ligaDelJugador;
-    if (liga == null) return;
-    getLeagueRanking(liga);
-    final List<Fighter> roster = _getFightersForLeague(liga);
-    _cinturonVacantePorPeso(liga, roster,
-        fuera: {currentFighter.name}, despojado: currentFighter, motivo: 'fue sancionado por dopaje');
-    _ponerDeUno(currentFighter, roster);
-    _compactRoster(roster, currentFighter);
-    _mundoForzado = true;
-  }
-
-  /// Empieza un ciclo de dopaje: se entrena más y se recupera antes, y durante
-  /// unos meses cualquier control puede pillarte.
-  void empezarCicloDeDopaje() {
-    cicloDopaje = kAvancesDeCiclo;
-    rastroDopaje = kAvancesDeCiclo + kAvancesDeRastro;
-  }
-
-  /// Días en que un control aún te pillaría. Lo sabe el jugador: lo tomó él.
-  int get diasDeRastro => rastroDopaje * 2;
-
-  /// Avances que dura el rastro de un ciclo nuevo, para avisar antes.
-  int get rastroTrasCiclo => kAvancesDeCiclo + kAvancesDeRastro;
 
   // ========================================================================
   // --- DÓNDE SE PELEA, EL VIAJE Y EL PÚBLICO (lib/sede.dart) ---
@@ -5657,12 +5413,6 @@ Manager({
     suspensionMedica = 0;
     suspensionHastaAlta = false;
     motivoSuspension = '';
-    cicloDopaje = 0;
-    rastroDopaje = 0;
-    sancionDopaje = 0;
-    positivos = 0;
-    controlesPasados = 0;
-    controlPendiente = null;
     reality = null;
     realityGanado = false;
     anoDelCasting = 0;
@@ -8448,11 +8198,6 @@ Manager({
       p.fans = max(0, p.fans - p.fans ~/ 100);
       x.notas.add('Decisión polémica entre ${g.name} y ${perdedor.name}: el público protesta y ${perdedor.name} pide la revancha.');
     }
-    if (!antidopaje && r.nextDouble() < kProbDePositivo) {
-      n.positivos++;
-      p.contratos[g.name]?.bajaHasta = max(p.contratos[g.name]?.bajaHasta ?? 0, _mesAbs + 6);
-      x.notas.add('${g.name} da positivo tras ganar: seis meses suspendido. Con antidopaje propio no habría pasado.');
-    }
     final ContratoDePeleador? cg = p.contratos[g.name], cp = p.contratos[perdedor.name];
     n.bolsas += (cg?.bolsa ?? bolsaDeMercado(g)) * 2 + (cp?.bolsa ?? bolsaDeMercado(perdedor));
     if (metodo != MetodoPronosticado.decision) n.finales++;
@@ -8626,7 +8371,7 @@ Manager({
     final int dp = (lleno >= 0.9 ? 1 : 0) +
         (lleno < 0.5 ? -2 : 0) +
         [for (int i = 0; i < sube; i++) subeElPrestigio(p.prestigio, r)].where((x) => x).length;
-    p.prestigio = (p.prestigio + dp - n.positivos * 2).clamp(0, kPrestigioMaximo);
+    p.prestigio = (p.prestigio + dp).clamp(0, kPrestigioMaximo);
     // La semana de pelea, la co-promoción: se paga después.
     if (ruedaDePrensa) {
       p.apuntar(year, month, 'Semana de pelea', -costeDeLaRuedaDePrensa(p.prestigio));
@@ -8695,7 +8440,7 @@ Manager({
   bool ruedaDePrensa = false;
   bool caraACara = false;
 
-  bool antidopaje = false;
+  bool programaDeSalud = false;
   bool plataformaPropia = false;
   int suscriptores = 0;
   bool contenidoActivo = false;
@@ -8720,7 +8465,7 @@ Manager({
     if (caraACara != null) this.caraACara = caraACara;
   }
 
-  void cambiarAntidopaje(bool si) => antidopaje = si;
+  void cambiarProgramaDeSalud(bool si) => programaDeSalud = si;
   void cambiarContenido(bool si) => contenidoActivo = si;
 
   /// Lanzas tu propia plataforma de streaming.
@@ -8803,11 +8548,11 @@ Manager({
     return 'Cinturón interino: ${pool[0].name} contra ${pool[1].name}, en el próximo cartel.';
   }
 
-  /// Cada mes: el antidopaje, la plataforma y el contenido.
+  /// Cada mes: el programa de salud, la plataforma y el contenido.
   void _mesDelPromotor(Promotora p, SegundaVida v, Random r) {
     _mesDelPromotorMas(p, v, r);
-    if (antidopaje) {
-      p.apuntar(year, month, 'Antidopaje', -costeDelAntidopaje(p.prestigio));
+    if (programaDeSalud) {
+      p.apuntar(year, month, 'Programa de salud', -costeDelProgramaDeSalud(p.prestigio));
       if (p.prestigio < 90 && r.nextDouble() < 0.15) p.prestigio++;
     }
     if (plataformaPropia) {
@@ -8837,7 +8582,6 @@ Manager({
 
   CancionDeEntrada cancionDeEntrada = CancionDeEntrada.rock;
   bool desconectadoDeRedes = false;
-  bool antidopajeVoluntario = false;
   int ultimoEncuentro = -99;
   int ultimaAparicion = -99;
 
@@ -8875,16 +8619,6 @@ Manager({
     apuntar('Apariciones', pago);
     fatigue = (fatigue + 4).clamp(0.0, 100.0);
     return 'Una aparición pagada: \$${cifraCorta(pago)}.';
-  }
-
-  /// Te apuntas por tu cuenta al antidopaje voluntario: más controles, más
-  /// reputación.
-  String apuntarseAlAntidopaje() {
-    if (antidopajeVoluntario) return 'Ya estás en el programa.';
-    antidopajeVoluntario = true;
-    bonusReputation += kReputacionPorApuntarse;
-    _addSocialNews('${currentFighter.name} se apunta por su cuenta al programa antidopaje voluntario.');
-    return 'Te apuntas: habrá más controles por sorpresa, y la gente lo valora.';
   }
 
   /// Tras cada pelea: lo que suma la canción y se acaba la desconexión.
@@ -10129,10 +9863,6 @@ Manager({
         a.fama = max(0, a.fama - 5);
         rep.satisfaccion = (rep.satisfaccion - 6).clamp(0, 100);
         a.patrocinios.removeWhere((x) => x.cliente == c.cliente);
-        if (c.tipo == TipoDeCrisis.positivo) {
-          a.pactadas.removeWhere((o) => o.cliente == c.cliente);
-          rep.mesesSinPelear = max(rep.mesesSinPelear, 0);
-        }
         _addSocialNews('La polémica de ${c.cliente} sigue creciendo: pierde a sus patrocinadores.');
         return 'El silencio no funciona: ${c.cliente} pierde sus patrocinios y tu agencia, nombre.';
     }
@@ -15840,8 +15570,7 @@ Manager({
       ));
     }
 
-    // La comisión: la suspensión médica y, en las ligas que lo pagan, el
-    // control antidopaje, cuyo resultado tarda semanas.
+    // La comisión: la suspensión médica.
     String? suspension;
     if (!sinResultado) {
       final Suspension? s = suspensionTrasPelea(
@@ -15851,7 +15580,6 @@ Manager({
         koReciente: koReciente,
       );
       if (s != null) suspension = _suspender(s);
-      _controlTrasPelea(rival: opponent, gano: playerWon && !isDraw, bolsa: finalPurse);
     }
 
     scheduledFight = null;
@@ -16718,9 +16446,6 @@ Manager({
     rawChance *= _calidadSesion * _factorDeDieta;
     // Huevo de Pascua: en pleno montaje de entrenamiento, todo rinde el doble.
     if (avancesDeMontaje > 0) rawChance *= 2;
-    // Con un ciclo de dopaje en marcha se entrena más y se recupera antes. Es
-    // lo que lo hace tentador.
-    if (cicloDopaje > 0) rawChance *= kMejoraConCiclo;
     // Lo que mejor sabes enseñar, si entrenas a alguien (lib/entrenador.dart).
     if (entrenando) {
       rawChance *= entrenador!.bonusPara(clave) *
@@ -16790,7 +16515,6 @@ Manager({
     base *= 0.60 + f.fightIq / 100.0 * 0.90;
     base *= (1.0 - fatigue / 130.0).clamp(0.12, 1.0);
     base *= difficultyGrowthMult;
-    if (cicloDopaje > 0) base *= kMejoraConCiclo;
     if (entrenando) base *= entrenador!.bonusPara(null);
     int baseChance = base.toInt().clamp(1, 60);
     bool strikingFocus  = keys.any((k) => [kJab,kCruzado,kGancho,kPatadas,kMovimiento].contains(k));

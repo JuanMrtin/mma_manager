@@ -1,5 +1,5 @@
 // El oficio de promotor a fondo (lib/promotora_pro.dart): semana de pelea,
-// precio de las entradas, pesaje, antidopaje, interinos, revanchas,
+// precio de las entradas, pesaje, programa de salud, interinos, revanchas,
 // plataforma, fan fest, co-promoción y contenido.
 import 'dart:math';
 
@@ -55,7 +55,7 @@ void main() {
     expect(factorDePrecio(PrecioDeEntradas.premium), greaterThan(factorDePrecio(PrecioDeEntradas.popular)));
     expect(demandaPorPrecio(PrecioDeEntradas.popular), greaterThan(demandaPorPrecio(PrecioDeEntradas.premium)));
     expect(probDeFallarElPeso(medico: true), lessThan(probDeFallarElPeso(medico: false)));
-    expect(costeDelAntidopaje(80), greaterThan(costeDelAntidopaje(20)));
+    expect(costeDelProgramaDeSalud(80), greaterThan(costeDelProgramaDeSalud(20)));
   });
 
   test('la semana de pelea vende más y se paga; la co-promoción reparte', () {
@@ -123,14 +123,14 @@ void main() {
     m
       ..ponerPrecioDeLasEntradas(PrecioDeEntradas.premium)
       ..ponerPoliticaDePeso(PoliticaDePeso.cancelar)
-      ..cambiarAntidopaje(true);
+      ..cambiarProgramaDeSalud(true);
     m.revanchasPedidas.add('A|B');
     m.interinos['Lightweight (155 lbs)'] = 'X';
     await SaveGame.save(m);
     final c = (await SaveGame.load())!;
     expect(c.precioDeLasEntradas, PrecioDeEntradas.premium);
     expect(c.politicaDePeso, PoliticaDePeso.cancelar);
-    expect(c.antidopaje, isTrue);
+    expect(c.programaDeSalud, isTrue);
     expect(c.revanchasPedidas, {'A|B'});
     expect(c.interinos, m.interinos);
   });

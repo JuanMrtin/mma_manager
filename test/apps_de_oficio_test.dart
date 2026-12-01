@@ -22,7 +22,6 @@ import 'package:mma_manager/imagen.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/theme/app_theme.dart';
-import 'package:mma_manager/widgets/kit.dart';
 import 'package:mma_manager/world_sim.dart' show ligaDeEtiqueta;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -161,7 +160,7 @@ void main() {
     await t.tap(encuentro);
     await t.pump(const Duration(milliseconds: 300));
     expect(m.currentFighter.socialMediaFollowers, greaterThan(seguidores));
-    await t.scrollUntilVisible(find.byKey(const Key('antidopajeVoluntario')), 250, scrollable: find.byType(Scrollable).last);
+    await t.scrollUntilVisible(find.byKey(const Key('desconexion')), 250, scrollable: find.byType(Scrollable).last);
     await t.pump(const Duration(milliseconds: 300));
     await _foto(t, 'oficio_2b_imagen_abajo');
   });

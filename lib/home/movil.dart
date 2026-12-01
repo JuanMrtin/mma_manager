@@ -929,13 +929,6 @@ extension _Movil on _HomeScreenState {
         children: [
           Tx(m.suspendido ? m.textoSuspension : 'Sin suspensiones: puedes pelear.',
               style: AppTheme.body(size: 12.5, color: m.suspendido ? AppColors.warning : AppColors.text)),
-          const SizedBox(height: 6),
-          Tx(
-            'Controles antidopaje pasados: ${m.controlesPasados}'
-            '${m.positivos > 0 ? '  ·  positivos: ${m.positivos}' : ''}'
-            '${m.controlPendiente != null ? '  ·  hay un control en el laboratorio' : ''}',
-            style: AppTheme.body(size: 11.5, color: AppColors.muted),
-          ),
           if (m.suspensionHastaAlta && m.suspensionMedica > 0) ...[
             const SizedBox(height: 10),
             GhostButton(

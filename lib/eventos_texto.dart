@@ -103,26 +103,6 @@ const Map<String, Map<String, List<String>>> _ev = {
       'Esperar {rival}',
     ],
   },
-  'tentacionDopaje': {
-    'es': [
-      'Algo para Recuperar',
-      'Uno del gimnasio te lleva aparte en el vestuario: tiene "algo para recuperar" que usan muchos. Seis semanas, {coste}. Entrenarías más y te cansarías menos. Durante unos {dias} días, un control te pillaría.',
-      'Probarlo',
-      'Ni hablar',
-    ],
-    'en': [
-      'Something to Recover',
-      'A guy from the gym pulls you aside in the locker room: he has "something to recover" that plenty of people use. Six weeks, {coste}. You would train harder and tire less. For about {dias} days, a test would catch you.',
-      'Try it',
-      'No way',
-    ],
-    'pt': [
-      'Algo para Recuperar',
-      'Um cara da academia te chama no vestiário: tem "algo para recuperar" que muitos usam. Seis semanas, {coste}. Você treinaria mais e cansaria menos. Durante uns {dias} dias, um exame te pegaria.',
-      'Experimentar',
-      'Nem pensar',
-    ],
-  },
   'videoDelRival': {
     'es': [
       'Vídeo de {rival}',
@@ -1030,16 +1010,6 @@ const Map<String, Map<String, String>> _notas = {
     'es': 'Te quedas con el dinero.',
     'en': 'You keep the money.',
     'pt': 'Você fica com o dinheiro.',
-  },
-  'tentacionDopaje.a': {
-    'es': 'Empieza el ciclo. Durante {dias} días cualquier control puede acabar en positivo.',
-    'en': 'The cycle starts. For {dias} days any test could come back positive.',
-    'pt': 'Começa o ciclo. Durante {dias} dias qualquer exame pode dar positivo.',
-  },
-  'tentacionDopaje.b': {
-    'es': 'Le dices que no. Lo que tengas, que sea tuyo.',
-    'en': 'You say no. Whatever you have, it is yours.',
-    'pt': 'Você diz não. O que você tiver, que seja seu.',
   },
   'rivalLesionado.a': {
     'es': 'Tu rival ahora es {nuevo}. La fecha no cambia.',

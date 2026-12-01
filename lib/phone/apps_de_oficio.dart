@@ -116,7 +116,7 @@ class _AppImagenState extends _EstadoDeApp<AppImagen> {
         ],
       ),
       PanelCard(
-        etiqueta: 'Cabeza y reputación',
+        etiqueta: 'Cabeza',
         icono: Icons.self_improvement,
         children: [
           linea('Desconectar de las redes', 'Hasta la pelea: menos nervios, pero no ganas seguidores.',
@@ -126,10 +126,6 @@ class _AppImagenState extends _EstadoDeApp<AppImagen> {
                 activeThumbColor: AppTheme.skin.ink,
                 onChanged: (x) => hecho(m.desconectarDeRedes(x)),
               )),
-          linea('Antidopaje voluntario', 'Más controles por sorpresa, más reputación. Limpio, no tienes nada que temer.',
-              trailing: m.antidopajeVoluntario
-                  ? const Icon(Icons.verified, color: AppColors.success)
-                  : boton('Apuntarse', () => hecho(m.apuntarseAlAntidopaje()), key: const Key('antidopajeVoluntario'))),
         ],
       ),
     ]);

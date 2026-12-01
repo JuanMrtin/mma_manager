@@ -189,11 +189,9 @@ void main() {
     expect(m.scheduledFight!.llegadaPronto, isFalse);
   });
 
-  testWidgets('la ficha con dudas y rastro', (t) async {
+  testWidgets('la ficha con dudas', (t) async {
     final m = _mgr();
     m.currentFighter.dudas = 42;
-    m.empezarCicloDeDopaje();
-    m.sancionDopaje = 120;
     await _montar(t, m);
     await _pestana(t, 'PELEADOR');
     expect(find.textContaining('Con dudas'), findsOneWidget);

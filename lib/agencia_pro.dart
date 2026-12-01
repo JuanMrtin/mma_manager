@@ -207,12 +207,12 @@ const int kRelacionInicial = 50;
 double bolsaPorRelacion(int relacion) => 1 + (relacion.clamp(0, 100) - 50) / 250;
 
 /// Las crisis de imagen de un cliente.
-enum TipoDeCrisis { bar, redes, positivo }
+enum TipoDeCrisis { bar, redes, entrevista }
 
 String nombreDeLaCrisis(TipoDeCrisis t) => switch (t) {
       TipoDeCrisis.bar => 'Pelea en un bar',
       TipoDeCrisis.redes => 'Polémica en redes',
-      TipoDeCrisis.positivo => 'Positivo en un control',
+      TipoDeCrisis.entrevista => 'Entrevista desafortunada',
     };
 
 class CrisisDeCliente {

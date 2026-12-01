@@ -326,7 +326,7 @@ const Map<String, List<String>> kBancoPrensa = {
   'breve.ante.sancion': [
     'COMISIÓN',
     'SANCIÓN',
-    'ANTIDOPAJE',
+    'EXPEDIENTE',
   ],
   'breve.ante.negocio': [
     'NEGOCIOS',

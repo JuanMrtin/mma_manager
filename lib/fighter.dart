@@ -493,14 +493,14 @@ class Investment {
 }
 
 /// Rentabilidades de verdad, al año: el fondo un 7%, la inmobiliaria un 5%, las
-/// tecnológicas un 15%, la franquicia un 10%; la startup un 30% y las
-/// criptomonedas un 36%, con mucho riesgo. Antes el texto decía "por semana",
+/// tecnológicas un 15%, la franquicia un 10%; la startup un 30% y el
+/// capital riesgo un 36%, con mucho riesgo. Antes el texto decía "por semana",
 /// se cobraban una vez al mes y el capital no volvía: el fondo "seguro" hacía
 /// perder 840 y la inmobiliaria 4.400.
 const List<Map<String, dynamic>> availableInvestments = [
   {'name': 'Fondo Indexado Global', 'cost': 5000, 'monthlyReturn': 30, 'months': 12, 'risk': InvestmentRisk.bajo, 'desc': 'Inversión estable en bolsa global. Retorno modesto pero seguro.'},
   {'name': 'Acciones Tech (NASDAQ)', 'cost': 8000, 'monthlyReturn': 100, 'months': 12, 'risk': InvestmentRisk.medio, 'desc': 'Acciones de tecnología. Puede ir muy bien o muy mal.'},
-  {'name': 'Criptomonedas', 'cost': 3000, 'monthlyReturn': 90, 'months': 6, 'risk': InvestmentRisk.alto, 'desc': 'Alta volatilidad. Puede multiplicarse o perderlo todo.'},
+  {'name': 'Capital Riesgo', 'cost': 3000, 'monthlyReturn': 90, 'months': 6, 'risk': InvestmentRisk.alto, 'desc': 'Empresas que empiezan. Puede multiplicarse o perderlo todo.'},
   {'name': 'Inmobiliaria Local', 'cost': 20000, 'monthlyReturn': 90, 'months': 24, 'risk': InvestmentRisk.bajo, 'desc': 'Piso en alquiler en tu ciudad. Estable a largo plazo.'},
   {'name': 'Startup Deportiva', 'cost': 10000, 'monthlyReturn': 250, 'months': 12, 'risk': InvestmentRisk.alto, 'desc': 'Una app de fitness que promete. Puede ser el pelotazo.'},
   {'name': 'Franquicia de Comida Sana', 'cost': 15000, 'monthlyReturn': 130, 'months': 24, 'risk': InvestmentRisk.medio, 'desc': 'Restaurante healthy. Los deportistas comen aquí.'},

@@ -906,10 +906,6 @@ ES: Tienda online de ropa y accesorios de combate. Sin glamour.
 EN: Online shop for fight clothing and accessories. No glamour.
 PT: Loja online de roupas e acessórios de luta. Sem glamour.
 
-ES: Farmacia especializada en suplementos legales para deportistas.
-EN: Pharmacy specialising in legal supplements for athletes.
-PT: Farmácia especializada em suplementos legais para atletas.
-
 ES: Te pagan por llevar su logo y dar clases 2h/semana.
 EN: They pay you to wear their logo and teach 2h/week.
 PT: Te pagam para usar o logo deles e dar aulas 2h/semana.
@@ -938,10 +934,6 @@ ES: Canal de MMA online. Pagas por aparecer en sus emisiones en directo.
 EN: Online MMA channel. You get paid to appear on their live broadcasts.
 PT: Canal de MMA online. Você recebe para aparecer nas transmissões ao vivo.
 
-ES: Bodega española que patrocina deportistas locales. Clásico.
-EN: A Spanish winery that sponsors local athletes. A classic.
-PT: Vinícola espanhola que patrocina atletas locais. Clássico.
-
 ES: Un dentista que quiere estar asociado a los deportes de contacto.
 EN: A dentist who wants to be associated with contact sports.
 PT: Um dentista que quer ser associado aos esportes de contato.
@@ -962,10 +954,6 @@ ES: Distribuidora ibérica de una marca americana conocida en el gym.
 EN: Iberian distributor of an American brand well known in the gym.
 PT: Distribuidora ibérica de uma marca americana conhecida na academia.
 
-ES: Proyecto de criptomoneda que patrocina luchadores para darse a conocer.
-EN: A cryptocurrency project that sponsors fighters to get its name out.
-PT: Projeto de criptomoeda que patrocina lutadores para se tornar conhecido.
-
 ES: Distribución nacional. Descuentos y fijo mensual sólido.
 EN: National distribution. Discounts and a solid monthly fee.
 PT: Distribuição nacional. Descontos e um fixo mensal sólido.
@@ -981,14 +969,6 @@ PT: Acordo regional. Seu rosto nas latas locais.
 ES: División de combate de Rebel. Imagen de marca internacional.
 EN: Rebel's combat division. International brand image.
 PT: Divisão de luta da Rebel. Imagem de marca internacional.
-
-ES: Vodka Nemov (patrocinio ruso)
-EN: Vodka Nemov (Russian sponsor)
-PT: Vodka Nemov (patrocínio russo)
-
-ES: Marca de vodka que patrocina luchadores europeos. Polémico.
-EN: A vodka brand that sponsors European fighters. Controversial.
-PT: Marca de vodca que patrocina lutadores europeus. Polêmico.
 
 ES: Gran cadena deportiva. Contrato de embajador regional.
 EN: A big sports chain. Regional ambassador deal.
@@ -1013,10 +993,6 @@ PT: Equipamento de luta de nível médio-alto. Boa presença nas redes.
 ES: Laboratorio de nutrición de alto nivel. Contrato de embajador científico.
 EN: A high-level nutrition lab. Scientific ambassador deal.
 PT: Laboratório de nutrição de alto nível. Contrato de embaixador científico.
-
-ES: Marca de cerveza artesanal ligada al mundo MMA. Muy orgullosa de ello.
-EN: A craft beer brand tied to the MMA world. Very proud of it.
-PT: Marca de cerveja artesanal ligada ao mundo do MMA. Muito orgulhosa disso.
 
 ES: Portal deportivo con millones de lectores. Colaboración editorial exclusiva.
 EN: A sports portal with millions of readers. Exclusive editorial collaboration.
@@ -1070,14 +1046,6 @@ ES: La bebida de moda entre los atletas de élite. Muy seguidos en redes.
 EN: The trendy drink among elite athletes. Big social media following.
 PT: A bebida da moda entre os atletas de elite. Muito seguida nas redes.
 
-ES: Cerveza Dorada (internacional)
-EN: Cerveza Dorada (international)
-PT: Cerveza Dorada (internacional)
-
-ES: La cerveza oficial de muchos eventos de MMA. Contrato de imagen.
-EN: The official beer of many MMA events. Image deal.
-PT: A cerveja oficial de muitos eventos de MMA. Contrato de imagem.
-
 ES: Cadena de gimnasios internacional que te quiere como imagen global.
 EN: An international gym chain that wants you as its global face.
 PT: Rede internacional de academias que te quer como imagem global.
@@ -1093,10 +1061,6 @@ PT: Contrato de estrela mundial. Outdoors em 3 países.
 ES: El grupo Volkmotor patrocina a luchadores de élite europeos.
 EN: The Volkmotor group sponsors elite European fighters.
 PT: O grupo Volkmotor patrocina lutadores de elite europeus.
-
-ES: Plataforma cripto que patrocina al top 10 mundial.
-EN: A crypto platform that sponsors the world top 10.
-PT: Plataforma cripto que patrocina o top 10 mundial.
 
 ES: El acuerdo más icónico del deporte de combate mundial.
 EN: The most iconic deal in world combat sports.
@@ -1442,10 +1406,6 @@ ES: {0} · no llegas a la pelea contra {1}: se cancela
 EN: {0} · you won't make the fight against {1}: it's cancelled
 PT: {0} · você não chega à luta contra {1}: é cancelada
 
-ES: Sancionado por dopaje: te quedan {0} días sin pelear.
-EN: Suspended for doping: {0} days left without fighting.
-PT: Suspenso por doping: faltam {0} dias sem lutar.
-
 ES: Suspensión hasta alta médica, por {0}: {1} días si no pasas las pruebas neurológicas.
 EN: Suspended until medical clearance, for {0}: {1} days if you don't pass the neurological tests.
 PT: Suspensão até liberação médica, por {0}: {1} dias se você não passar nos exames neurológicos.
@@ -1510,26 +1470,6 @@ ES: Se acaba la suspensión médica de {0}: ya puede volver a pelear.
 EN: {0}'s medical suspension ends: he can fight again.
 PT: Acaba a suspensão médica de {0}: já pode voltar a lutar.
 
-ES: {0} cumple su sanción por dopaje y vuelve a estar disponible.
-EN: {0} serves his doping ban and is available again.
-PT: {0} cumpre a suspensão por doping e volta a estar disponível.
-
-ES: Se acaba el ciclo. El cuerpo lo nota, y el rastro aún tardará en irse.
-EN: The cycle is over. The body feels it, and the trace will still take a while to clear.
-PT: Acaba o ciclo. O corpo sente, e o rastro ainda vai demorar a sumir.
-
-ES: El control antidopaje de la pelea contra {0} sale limpio.
-EN: The doping test from the fight against {0} comes back clean.
-PT: O exame antidoping da luta contra {0} dá limpo.
-
-ES: Control antidopaje por sorpresa: llaman a la puerta a las siete de la mañana. Limpio.
-EN: Surprise doping test: a knock at the door at seven in the morning. Clean.
-PT: Exame antidoping surpresa: batem à porta às sete da manhã. Limpo.
-
-ES: Control antidopaje por sorpresa: llaman a la puerta a las siete de la mañana. El laboratorio tardará unos días.
-EN: Surprise doping test: a knock at the door at seven in the morning. The lab will take a few days.
-PT: Exame antidoping surpresa: batem à porta às sete da manhã. O laboratório vai demorar uns dias.
-
 ES: en el control de la pelea contra {0}
 EN: in the test from the fight against {0}
 PT: no exame da luta contra {0}
@@ -1537,18 +1477,6 @@ PT: no exame da luta contra {0}
 ES: en un control por sorpresa
 EN: in a surprise test
 PT: num exame surpresa
-
-ES: Tú no has tomado nada: todo apunta a un suplemento contaminado. Habría que demostrarlo.
-EN: You haven't taken anything: everything points to a contaminated supplement. It would have to be proven.
-PT: Você não tomou nada: tudo aponta para um suplemento contaminado. Seria preciso provar.
-
-ES: El laboratorio encuentra lo que tomaste en el ciclo.
-EN: The lab finds what you took in the cycle.
-PT: O laboratório encontra o que você tomou no ciclo.
-
-ES: Positivo en el control antidopaje
-EN: Positive doping test
-PT: Positivo no antidoping
 
 ES: Das positivo {0}. {1}{2}
 EN: You test positive {0}. {1}{2}
@@ -1578,14 +1506,6 @@ ES: Abogados
 EN: Lawyers
 PT: Advogados
 
-ES: El laboratorio confirma el lote contaminado del suplemento de {0}. La sanción baja a {1} días.
-EN: The lab confirms the contaminated batch of {0}'s supplement. The ban drops to {1} days.
-PT: O laboratório confirma o lote contaminado do suplemento de {0}. A suspensão cai para {1} dias.
-
-ES: {0} gana el recurso por un defecto en la cadena de custodia. La sanción baja a {1} días.
-EN: {0} wins the appeal on a chain-of-custody flaw. The ban drops to {1} days.
-PT: {0} ganha o recurso por uma falha na cadeia de custódia. A suspensão cai para {1} dias.
-
 ES: Ganas el recurso. {0}
 EN: You win the appeal. {0}
 PT: Você ganha o recurso. {0}
@@ -1601,10 +1521,6 @@ PT: {0} dias de suspensão
 ES: se cae la pelea contra {0}
 EN: the fight against {0} falls through
 PT: cai a luta contra {0}
-
-ES: sancionado por dopaje
-EN: banned for doping
-PT: suspenso por doping
 
 ES: es sancionado
 EN: is banned
@@ -1634,14 +1550,6 @@ ES: {0} rescinde
 EN: {0} terminates
 PT: {0} rescinde
 
-ES: {0}, sancionado {1} días por un positivo que atribuye a un suplemento contaminado.
-EN: {0}, banned for {1} days for a positive he blames on a contaminated supplement.
-PT: {0}, suspenso por {1} dias por um positivo que atribui a um suplemento contaminado.
-
-ES: {0}, sancionado {1} días por dopaje{2}.
-EN: {0}, banned for {1} days for doping{2}.
-PT: {0}, suspenso por {1} dias por doping{2}.
-
 ES:  tras perder el recurso
 EN:  after losing the appeal
 PT:  após perder o recurso
@@ -1653,10 +1561,6 @@ PT: NC (positivo)
 ES: NC (positivo del rival)
 EN: NC (opponent's positive)
 PT: NC (positivo do rival)
-
-ES: fue sancionado por dopaje
-EN: was banned for doping
-PT: foi suspenso por doping
 
 ES: Llegarás a {0} dos días antes del pesaje. Te ahorras el hotel.
 EN: You'll arrive in {0} two days before the weigh-in. You save on the hotel.

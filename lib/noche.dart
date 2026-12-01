@@ -91,7 +91,7 @@ class PeleaDeLaNoche {
   /// La última frase de la pelea, si acabó antes del límite.
   String? momento;
 
-  /// Lo que quedó apuntado de esa pelea (cinturón, polémica, positivo...).
+  /// Lo que quedó apuntado de esa pelea (cinturón, polémica...).
   List<String> notas;
 
   /// Los récords antes de pelear, para el cartel.
@@ -158,7 +158,7 @@ class NocheEnCurso {
   final int publico, aforo, entradas, comision, bar, tiron;
   final bool hayTitulo;
   final List<String> avisos;
-  int bolsas, finales, positivos;
+  int bolsas, finales;
 
   NocheEnCurso({
     required this.evento,
@@ -173,7 +173,6 @@ class NocheEnCurso {
     List<String>? avisos,
     this.bolsas = 0,
     this.finales = 0,
-    this.positivos = 0,
   }) : avisos = avisos ?? [];
 
   /// La siguiente por pelear (de la primera del cartel, la que abre, a la
@@ -200,7 +199,6 @@ class NocheEnCurso {
         'av': avisos,
         'bo': bolsas,
         'fi': finales,
-        'po': positivos,
       };
 
   static NocheEnCurso? fromJson(Object? raw) {
@@ -221,7 +219,6 @@ class NocheEnCurso {
       avisos: [for (final x in (raw['av'] as List? ?? const [])) '$x'],
       bolsas: i('bo'),
       finales: i('fi'),
-      positivos: i('po'),
     );
   }
 }

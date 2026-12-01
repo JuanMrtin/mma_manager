@@ -14,7 +14,6 @@ import 'establo.dart';
 import 'entrenador_pro.dart';
 import 'imagen.dart';
 import 'despues.dart';
-import 'comision.dart';
 import 'sede.dart';
 import 'estadisticas.dart';
 import 'grand_prix.dart';
@@ -544,12 +543,6 @@ class SaveGame {
     'medicalClearance': m.suspensionMedica,
     'suspensionHastaAlta': m.suspensionHastaAlta,
     'motivoSuspension': m.motivoSuspension,
-    'cicloDopaje': m.cicloDopaje,
-    'rastroDopaje': m.rastroDopaje,
-    'sancionDopaje': m.sancionDopaje,
-    'positivos': m.positivos,
-    'controlesPasados': m.controlesPasados,
-    'controlPendiente': m.controlPendiente?.toJson(),
     'paisDelJugador': m.paisDelJugador,
     'versionPaises': m.versionPaises,
     'mejorPuestoP4P': m.mejorPuestoP4P,
@@ -631,7 +624,7 @@ class SaveGame {
     'politicaDePeso': m.politicaDePeso.name,
     'ruedaDePrensa': m.ruedaDePrensa,
     'caraACara': m.caraACara,
-    'antidopaje': m.antidopaje,
+    'programaDeSalud': m.programaDeSalud,
     'plataformaPropia': m.plataformaPropia,
     'suscriptores': m.suscriptores,
     'contenidoActivo': m.contenidoActivo,
@@ -642,7 +635,6 @@ class SaveGame {
     'revanchasPedidas': [...m.revanchasPedidas],
     'cancionDeEntrada': m.cancionDeEntrada.name,
     'desconectadoDeRedes': m.desconectadoDeRedes,
-    'antidopajeVoluntario': m.antidopajeVoluntario,
     'ultimoEncuentro': m.ultimoEncuentro,
     'ultimaAparicion': m.ultimaAparicion,
     'rivalesEstudiados': [...m.rivalesEstudiados],
@@ -1001,12 +993,6 @@ class SaveGame {
     m.suspensionMedica = _i(d['medicalClearance'], 0);
     m.suspensionHastaAlta = d['suspensionHastaAlta'] == true;
     m.motivoSuspension = d['motivoSuspension'] as String? ?? '';
-    m.cicloDopaje = _i(d['cicloDopaje'], 0);
-    m.rastroDopaje = _i(d['rastroDopaje'], 0);
-    m.sancionDopaje = _i(d['sancionDopaje'], 0);
-    m.positivos = _i(d['positivos'], 0);
-    m.controlesPasados = _i(d['controlesPasados'], 0);
-    m.controlPendiente = ControlAntidopaje.fromJson(d['controlPendiente']);
     m.paisDelJugador = d['paisDelJugador'] as String? ?? 'España';
     m.versionPaises = _i(d['versionPaises'], 0);
     m.mejorPuestoP4P = _i(d['mejorPuestoP4P'], 99);
@@ -1147,7 +1133,7 @@ class SaveGame {
     m.politicaDePeso = PoliticaDePeso.values.where((x) => x.name == d['politicaDePeso']).firstOrNull ?? PoliticaDePeso.multa;
     m.ruedaDePrensa = d['ruedaDePrensa'] == true;
     m.caraACara = d['caraACara'] == true;
-    m.antidopaje = d['antidopaje'] == true;
+    m.programaDeSalud = d['programaDeSalud'] == true;
     m.plataformaPropia = d['plataformaPropia'] == true;
     m.suscriptores = _i(d['suscriptores'], 0);
     m.contenidoActivo = d['contenidoActivo'] == true;
@@ -1159,7 +1145,6 @@ class SaveGame {
     m.cancionDeEntrada =
         CancionDeEntrada.values.where((x) => x.name == d['cancionDeEntrada']).firstOrNull ?? CancionDeEntrada.rock;
     m.desconectadoDeRedes = d['desconectadoDeRedes'] == true;
-    m.antidopajeVoluntario = d['antidopajeVoluntario'] == true;
     m.ultimoEncuentro = _i(d['ultimoEncuentro'], -99);
     m.ultimaAparicion = _i(d['ultimaAparicion'], -99);
     m.rivalesEstudiados = {for (final x in (d['rivalesEstudiados'] as List? ?? const [])) '$x'};

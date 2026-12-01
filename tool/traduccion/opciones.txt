@@ -47,10 +47,6 @@ ES: Tentaciones
 EN: Temptations
 PT: Tentações
 
-ES: Ofertas de dopaje y escándalos fuera de la jaula.
-EN: Doping offers and scandals outside the cage.
-PT: Ofertas de doping e escândalos fora do octógono.
-
 ES: Carrera larga
 EN: Long career
 PT: Carreira longa

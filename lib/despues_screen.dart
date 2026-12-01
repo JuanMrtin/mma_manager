@@ -1201,7 +1201,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
     ];
   }
 
-  /// El negocio de la promotora: antidopaje, plataforma, contenido y fan fest.
+  /// El negocio de la promotora: programa de salud, plataforma, contenido y fan fest.
   Widget _negocioDeLaPromotora() {
     return PanelCard(
       key: const Key('negocioPromotora'),
@@ -1211,17 +1211,17 @@ class _DespuesScreenState extends State<DespuesScreen> {
         Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Tx('Antidopaje propio', style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
-              Tx('${fmtDinero(costeDelAntidopaje(p.prestigio))}/${traducir('mes')}: ${traducir('sin positivos y más prestigio')}.',
+              Tx('Programa de salud', style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
+              Tx('${fmtDinero(costeDelProgramaDeSalud(p.prestigio))}/${traducir('mes')}: ${traducir('revisiones médicas y más prestigio')}.',
                   style: AppTheme.body(size: 11.5, color: AppColors.muted)),
             ]),
           ),
           Switch(
-              key: const Key('antidopaje'),
-              value: m.antidopaje,
+              key: const Key('programaDeSalud'),
+              value: m.programaDeSalud,
               activeThumbColor: AppTheme.skin.ink,
               onChanged: (x) => _hecho(() {
-                    m.cambiarAntidopaje(x);
+                    m.cambiarProgramaDeSalud(x);
                     return '';
                   }())),
         ]),

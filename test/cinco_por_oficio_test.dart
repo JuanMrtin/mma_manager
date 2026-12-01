@@ -39,7 +39,7 @@ Manager _base({bool retirado = false}) {
 
 void main() {
   group('peleador: su imagen', () {
-    test('canción, encuentros, apariciones, desconexión y antidopaje voluntario', () {
+    test('canción, encuentros, apariciones y desconexión', () {
       final m = _base();
       expect(tironPorCancion(CancionDeEntrada.flamenco, carisma: 50, enCasa: true),
           greaterThan(tironPorCancion(CancionDeEntrada.flamenco, carisma: 50, enCasa: false)));
@@ -57,9 +57,6 @@ void main() {
       expect(m.money, greaterThan(dinero));
 
       expect(m.desconectarDeRedes(true), contains('Sin pelea'));
-      final int rep = m.bonusReputation;
-      expect(m.apuntarseAlAntidopaje(), contains('Te apuntas'));
-      expect(m.bonusReputation, rep + kReputacionPorApuntarse);
       expect(pagoPorAparicion(seguidores: 1000000, tiron: 90), greaterThan(pagoPorAparicion(seguidores: 1000, tiron: 10)));
     });
   });
@@ -169,7 +166,6 @@ void main() {
     final m = _base();
     m
       ..ponerCancion(CancionDeEntrada.flamenco)
-      ..antidopajeVoluntario = true
       ..clasesAbiertas = true
       ..cursos = {CursoDeEntrenador.nutricion}
       ..asesorFiscal = true
@@ -179,7 +175,6 @@ void main() {
     await SaveGame.save(m);
     final c = (await SaveGame.load())!;
     expect(c.cancionDeEntrada, CancionDeEntrada.flamenco);
-    expect(c.antidopajeVoluntario, isTrue);
     expect(c.clasesAbiertas, isTrue);
     expect(c.cursos, {CursoDeEntrenador.nutricion});
     expect(c.asesorFiscal, isTrue);

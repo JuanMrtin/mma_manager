@@ -112,103 +112,16 @@ void main() {
           reason: 'firmar un callout no salta la suspensión');
     });
 
-    test('la suspensión y el control pendiente sobreviven a cerrar la app', () async {
+    test('la suspensión sobrevive a cerrar la app', () async {
       TestWidgetsFlutterBinding.ensureInitialized();
       SharedPreferences.setMockInitialValues({});
       final m = _enContrato();
       _pierde(m, 'KO', cabeza: 5);
-      m.empezarCicloDeDopaje();
-      m.controlPendiente = ControlAntidopaje(avances: 5, resultado: ResultadoControl.positivo, rival: 'R');
       await SaveGame.save(m);
       final c = (await SaveGame.load())!;
       expect(c.suspensionMedica, m.suspensionMedica);
       expect(c.suspensionHastaAlta, isTrue);
       expect(c.motivoSuspension, 'KO');
-      expect(c.cicloDopaje, m.cicloDopaje);
-      expect(c.rastroDopaje, m.rastroDopaje);
-      expect(c.controlPendiente?.resultado, ResultadoControl.positivo);
-    });
-  });
-
-  group('antidopaje', () {
-    test('con el ciclo en marcha casi siempre da positivo; limpio, casi nunca', () {
-      final rng = Random(7);
-      int conCiclo = 0, limpio = 0;
-      for (int i = 0; i < 2000; i++) {
-        if (hacerControl(ciclo: 10, rastro: 40, suplementos: false, rng: rng) != ResultadoControl.limpio) conCiclo++;
-        if (hacerControl(ciclo: 0, rastro: 0, suplementos: false, rng: rng) != ResultadoControl.limpio) limpio++;
-      }
-      expect(conCiclo / 2000, closeTo(0.85, 0.04));
-      expect(limpio / 2000, lessThan(0.015));
-    });
-
-    test('la UFA hace controles; las regionales pequeñas, no', () {
-      expect(probControlSorpresa('UFA', 100), greaterThan(probControlSorpresa('XXX', 50)));
-      expect(probControlSorpresa('AFL', 8), 0);
-      expect(controlTrasPelea('AFL', 8), isFalse);
-      expect(controlTrasPelea('UFA', 100), isTrue);
-    });
-
-    test('el ciclo y su rastro se acaban solos', () {
-      final m = _enContrato();
-      final antes = m.rastroDopaje;
-      m.empezarCicloDeDopaje();
-      expect(m.cicloDopaje, kAvancesDeCiclo);
-      expect(m.rastroDopaje, greaterThan(antes));
-      for (int i = 0; i < kAvancesDeCiclo + kAvancesDeRastro + 2; i++) {
-        m.pendingEvent = null;
-        m.advanceWeek();
-      }
-      expect(m.cicloDopaje, 0);
-      expect(m.rastroDopaje, 0, reason: 'el rastro también se va con el tiempo');
-    });
-
-    test('un positivo tras ganar anula la victoria, multa y quita el cinturón', () {
-      final m = _enContrato(liga: 'UFA', rank: 0);
-      final rival = _rival(nombre: 'Víctima', rank: 1);
-      m.resolveProfessionalFight(
-        opponent: rival, playerWon: true, isDraw: false,
-        winMethod: 'KO', round: 2, finalPurse: 40000, originalContractSize: 3, saludCabeza: 90,
-      );
-      final int victorias = m.currentFighter.wins;
-      final int kos = m.currentFighter.kos;
-      m.controlPendiente = ControlAntidopaje(
-          avances: 1, resultado: ResultadoControl.positivo, rival: 'Víctima', trasVictoria: true, bolsa: 40000);
-      // Llega cuando pasa la pausa entre decisiones; otros eventos se apartan.
-      for (int i = 0; i < 10 && m.pendingEvent?.title.contains('Positivo') != true; i++) {
-        m.pendingEvent = null;
-        m.advanceWeek();
-      }
-      expect(m.pendingEvent, isNotNull, reason: 'el positivo llega como decisión');
-      expect(m.pendingEvent!.title, contains('Positivo'));
-      final dinero = m.money;
-      m.resolveEvent(optionA: true);
-      expect(m.sancionDopaje, greaterThan(100), reason: 'un año, menos la rebaja por colaborar');
-      expect(m.currentFighter.wins, victorias - 1);
-      expect(m.currentFighter.kos, kos - 1);
-      expect(m.currentFighter.history.first.result, 'NC');
-      expect(m.money, lessThan(dinero), reason: 'la multa');
-      expect(m.currentFighter.rank, isNot(0), reason: 'un campeón sancionado no conserva el cinturón');
-      expect(m.positivos, 1);
-      expect(m.suspendido, isTrue);
-    });
-
-    test('un suplemento contaminado sanciona menos, y el recurso suele ganarse', () {
-      expect(diasDeSancion(contaminado: true, reincidente: false),
-          lessThan(diasDeSancion(contaminado: false, reincidente: false)));
-      expect(probRecurso(contaminado: true), greaterThan(probRecurso(contaminado: false)));
-      expect(diasDeSancion(contaminado: false, reincidente: true), 730);
-    });
-
-    test('el control se guarda con su resultado', () {
-      final c = ControlAntidopaje(
-          avances: 4, resultado: ResultadoControl.contaminado, rival: 'X', trasVictoria: true, bolsa: 900);
-      final d = ControlAntidopaje.fromJson(c.toJson())!;
-      expect(d.avances, 4);
-      expect(d.resultado, ResultadoControl.contaminado);
-      expect(d.rival, 'X');
-      expect(d.trasVictoria, isTrue);
-      expect(d.bolsa, 900);
     });
   });
 }
