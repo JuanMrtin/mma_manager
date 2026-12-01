@@ -42,7 +42,7 @@ Las cuatro están abiertas desde el principio. Y cuando te retires, la partida s
 
 ¿Hasta dónde llegará tu nombre? Entra en la jaula.
 
-BeStar MMA contiene anuncios. Los peleadores, promotoras y resultados del juego son ficticios.
+BeStar MMA contiene anuncios y compras opcionales. Los peleadores, promotoras y resultados del juego son ficticios.
 
 ## English
 **Title (10):** BeStar MMA
@@ -82,7 +82,7 @@ All four are open from the start. And when you retire, the game goes on.
 
 How far will your name go? Step into the cage.
 
-BeStar MMA contains ads. The fighters, promotions and results in the game are fictional.
+BeStar MMA contains ads and optional purchases. The fighters, promotions and results in the game are fictional.
 
 ## Português
 **Título (10):** BeStar MMA
@@ -122,7 +122,7 @@ Os quatro estão abertos desde o começo. E quando você se aposentar, o jogo co
 
 Até onde vai o seu nome? Entre na jaula.
 
-BeStar MMA contém anúncios. Os lutadores, organizações e resultados do jogo são fictícios.
+BeStar MMA contém anúncios e compras opcionais. Os lutadores, organizações e resultados do jogo são fictícios.
 
 ## Notas de la versión
 ```

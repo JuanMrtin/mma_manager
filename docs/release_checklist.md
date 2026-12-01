@@ -1,11 +1,11 @@
 # Checklist para publicar BeStar MMA (Android)
 
-Actualizada el 30 de noviembre de 2026. El código está preparado; lo que queda son pasos que solo
+Actualizada el 1 de diciembre de 2026. El código está preparado; lo que queda son pasos que solo
 puedes hacer tú (cuentas, claves, capturas) y el APK/AAB, que se construye al final.
 
 ## 1. Ya hecho en el código
 - [x] `applicationId` y `namespace` **`com.bestar.mma`** (no se puede cambiar una vez publicada).
-- [x] Versión `1.0.0+4` en `pubspec.yaml` (nombre 1.0.0, código 4). Súbela en cada envío a la tienda.
+- [x] Versión `1.0.0+5` en `pubspec.yaml` (nombre 1.0.0, código 5). Súbela en cada envío a la tienda.
 - [x] Firma de release leída de `android/key.properties` (plantilla: `android/key.properties.example`).
       `key.properties` y los `.jks` están en `android/.gitignore`. **El AAB no se construye sin la clave
       buena**: falla con un aviso en vez de firmarse con la de depuración. El APK de pruebas sí.
@@ -60,12 +60,14 @@ puedes hacer tú (cuentas, claves, capturas) y el APK/AAB, que se construye al f
 - [ ] Formulario "Seguridad de los datos": sección 6.
 - [ ] Anuncios: marca "Contiene anuncios".
 - [ ] Clasificación de contenido (IARC): violencia de deporte de contacto sin sangre realista ni
-      gráficos detallados; nada de apuestas (quitadas en la versión 2); sin drogas, dopaje, alcohol ni tabaco (quitados en la versión 4); sin
-      compras. Respóndelo con cuidado: el resultado depende de eso.
+      gráficos detallados; nada de apuestas (quitadas en la versión 2); sin drogas, dopaje, alcohol ni tabaco (quitados en la versión 4); con
+      **compras digitales: sí** (sin premios al azar). Respóndelo con cuidado: el resultado depende de eso.
 - [ ] Público objetivo: 13+. No marcar que esté dirigida a niños.
 - [ ] Ficha de la tienda en es, en y pt: textos en `docs/store_listing.md`, icono de 512 px, gráfico de
       funciones de cada idioma y capturas.
-- [x] Capturas: siete por idioma en `docs/store/capturas/` (1080 x 1920), sin nombres reales.
+- [x] Capturas: ocho por idioma y por aparato (móvil, tableta de 7 y de 10 pulgadas) en
+      `docs/store/capturas/<idioma>/<aparato>/`, sin nombres reales. Se rehacen con
+      `test/capturas_tienda_test.dart` y `tool/tienda/build_capturas.py`.
 - [ ] Prueba cerrada: las cuentas personales nuevas exigen 12 testers durante 14 días antes de producción.
 
 ## 6. Seguridad de los datos
@@ -75,8 +77,30 @@ puedes hacer tú (cuentas, claves, capturas) y el APK/AAB, que se construye al f
   analíticas, y prevención del fraude y seguridad. No efímeros.
 - Cifrado en tránsito: sí.
 - La partida es local: se borra en Ajustes o desinstalando. No hay cuenta ni servidor propio.
-- No se recogen: nombre, correo, ubicación precisa, contactos, fotos ni datos financieros.
+- No se recogen: nombre, correo, ubicación precisa, contactos, fotos ni datos de pago (los gestiona Google Play).
+- **Historial de compras:** sí, desde la versión 5 (funciones de la app). Se guarda en el dispositivo.
 - La descarga de paquetes de la comunidad va a la dirección que escribe el jugador y no envía datos.
+
+## 6 bis. Compras
+Código en `lib/compras.dart` y `lib/tienda_screen.dart`. Los identificadores no se cambian nunca.
+
+| ID del producto | Tipo | Precio | Nombre |
+|---|---|---|---|
+| `vip_sin_anuncios` | permanente | 2,99 € | Sin anuncios VIP |
+| `editor_peleador` | permanente | 2,99 € | Editor de tu peleador |
+| `tres_partidas` | permanente | 1,99 € | Tres partidas a la vez |
+| `rejuvenecer` | de usar | 1,99 € | Rejuvenecer |
+| `segunda_oportunidad` | de usar | 0,49 € | Segunda oportunidad |
+| `segunda_oportunidad_3` | de usar | 0,99 € | Tres segundas oportunidades |
+| `puesta_a_punto` | de usar | 0,49 € | Puesta a punto |
+| `bolsa_campeon` | de usar | 0,99 € | Bolsa del campeón |
+
+- [ ] Perfil de pagos de comerciante en Play Console (datos bancarios y fiscales: solo tú).
+- [ ] Sube el AAB 5 a una prueba: sin un AAB con el permiso de facturación no deja crear productos.
+- [ ] Monetizar → Productos → Productos únicos: crea los ocho con esos ID y **actívalos**. En Google todos
+      son "producto único"; que se gasten o no lo decide el juego.
+- [ ] Configuración → Pruebas de licencia: añade tu correo, y compra cada uno sin que te cobren.
+- [ ] iOS: los mismos ID en App Store Connect (consumible o no consumible).
 
 ## 7. El paquete de los nombres reales
 El juego sale con los nombres retocados. Los reales van en `paquetes/nombres_reales.json` y se publican

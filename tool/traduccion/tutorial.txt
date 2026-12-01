@@ -558,3 +558,287 @@ PT: Relógios de luxo que patrocinam o top 10 mundial.
 ES: Cabeza
 EN: Head
 PT: Cabeça
+
+ES: Sin anuncios VIP
+EN: Ad-free VIP
+PT: VIP sem anúncios
+
+ES: Tres partidas a la vez
+EN: Three careers at once
+PT: Três carreiras ao mesmo tempo
+
+ES: Editor de tu peleador
+EN: Fighter editor
+PT: Editor do seu lutador
+
+ES: Rejuvenecer
+EN: Rejuvenate
+PT: Rejuvenescer
+
+ES: Segunda oportunidad
+EN: Second chance
+PT: Segunda chance
+
+ES: Tres segundas oportunidades
+EN: Three second chances
+PT: Três segundas chances
+
+ES: Puesta a punto
+EN: Full recovery
+PT: Recuperação total
+
+ES: Bolsa del campeón
+EN: Champion's purse
+PT: Bolsa do campeão
+
+ES: Ningún anuncio, y las recompensas al momento, en todas tus partidas.
+EN: No ads, and instant rewards, in all your careers.
+PT: Nenhum anúncio e recompensas na hora, em todas as suas carreiras.
+
+ES: Lleva tres carreras a la vez: un peleador, un entrenador, un promotor… sin borrar nada.
+EN: Run three careers at once: a fighter, a coach, a promoter… without deleting anything.
+PT: Leve três carreiras ao mesmo tempo: um lutador, um treinador, um promotor… sem apagar nada.
+
+ES: Cambia su nombre, su apodo, su país, su estilo y sus atributos, hasta su techo.
+EN: Change their name, nickname, country, style and attributes, up to their ceiling.
+PT: Mude o nome, o apelido, o país, o estilo e os atributos, até o teto.
+
+ES: Vuelve a los 18 años con sus habilidades, su récord y sus cinturones, y el cuerpo nuevo.
+EN: Back to 18 with the same skills, record and belts, and a brand-new body.
+PT: Volta aos 18 anos com as habilidades, o cartel e os cinturões, e o corpo novo.
+
+ES: Vuelve a la noche de tu última derrota y pelea otra vez.
+EN: Go back to the night of your last loss and fight again.
+PT: Volte à noite da sua última derrota e lute de novo.
+
+ES: Tres segundas oportunidades, para cuando hagan falta.
+EN: Three second chances, for when you need them.
+PT: Três segundas chances, para quando precisar.
+
+ES: Fatiga, lesión y suspensión médica, a cero.
+EN: Fatigue, injury and medical suspension, all cleared.
+PT: Fadiga, lesão e suspensão médica, zeradas.
+
+ES: Dinero según tu nivel: unas seis bolsas de las tuyas.
+EN: Money to match your level: about six of your purses.
+PT: Dinheiro conforme o seu nível: umas seis bolsas das suas.
+
+ES: No se ha podido comprar. Prueba más tarde.
+EN: The purchase failed. Try again later.
+PT: Não foi possível comprar. Tente mais tarde.
+
+ES: Compras restauradas.
+EN: Purchases restored.
+PT: Compras restauradas.
+
+ES: No se han podido restaurar. Prueba más tarde.
+EN: They could not be restored. Try again later.
+PT: Não foi possível restaurar. Tente mais tarde.
+
+ES: El pago está pendiente: te lo daremos en cuanto se confirme.
+EN: The payment is pending: you will get it as soon as it is confirmed.
+PT: O pagamento está pendente: você recebe assim que for confirmado.
+
+ES: Gracias. Ya lo tienes.
+EN: Thank you. It is yours now.
+PT: Obrigado. Já é seu.
+
+ES: EDITOR
+EN: EDITOR
+PT: EDITOR
+
+ES: Entrenando, el nombre de tu pupilo no se cambia: lo conoce todo el mundo.
+EN: As a coach, you cannot rename your fighter: everybody knows them.
+PT: Como treinador, o nome do seu pupilo não muda: todo mundo o conhece.
+
+ES: Apodo
+EN: Nickname
+PT: Apelido
+
+ES: Cada uno llega hasta su techo.
+EN: Each one goes up to its ceiling.
+PT: Cada um vai até o seu teto.
+
+ES: Guardar cambios
+EN: Save changes
+PT: Salvar alterações
+
+ES: Se salda la deuda y te quedan {0} para seguir.
+EN: The debt is cleared and you are left with {0} to carry on.
+PT: A dívida é quitada e sobram {0} para seguir.
+
+ES: Recibir {0}
+EN: Get {0}
+PT: Receber {0}
+
+ES: 20% de descuento
+EN: 20% off
+PT: 20% de desconto
+
+ES: Mis partidas
+EN: My careers
+PT: Minhas carreiras
+
+ES: Guardar y salir al menú
+EN: Save and exit to menu
+PT: Salvar e sair ao menu
+
+ES: Compras
+EN: Purchases
+PT: Compras
+
+ES: Restaurar compras
+EN: Restore purchases
+PT: Restaurar compras
+
+ES: Solo con una carrera en marcha.
+EN: Only with a career under way.
+PT: Só com uma carreira em andamento.
+
+ES: Ya eres todo lo joven que se puede.
+EN: You are already as young as you can be.
+PT: Você já é tão jovem quanto possível.
+
+ES: Rejuvenece
+EN: Rejuvenated
+PT: Rejuvenesce
+
+ES: Vuelves a los {0} años.
+EN: You are {0} again.
+PT: Você volta aos {0} anos.
+
+ES: {0}, {1} años
+EN: {0}, aged {1}
+PT: {0}, {1} anos
+
+ES: {0} vuelve a tener {1} años.
+EN: {0} is {1} years old again.
+PT: {0} volta a ter {1} anos.
+
+ES: No te hace falta: estás entero.
+EN: You do not need it: you are in full health.
+PT: Você não precisa: está inteiro.
+
+ES: Como nuevo: sin fatiga, sin lesión y sin suspensión.
+EN: Good as new: no fatigue, no injury and no suspension.
+PT: Novo em folha: sem fadiga, sem lesão e sem suspensão.
+
+ES: Ponle un nombre.
+EN: Enter a name.
+PT: Coloque um nome.
+
+ES: Ya hay un peleador que se llama así.
+EN: There is already a fighter with that name.
+PT: Já existe um lutador com esse nome.
+
+ES: MIS PARTIDAS
+EN: MY CAREERS
+PT: MINHAS CARREIRAS
+
+ES: Vacía
+EN: Empty
+PT: Vazia
+
+ES: Empieza aquí otra carrera.
+EN: Start another career here.
+PT: Comece outra carreira aqui.
+
+ES: La elegida es la que se continúa, y en la que empieza una partida nueva.
+EN: The selected one is the one you continue, and where a new career starts.
+PT: A escolhida é a que continua, e onde começa uma carreira nova.
+
+ES: Se usa dentro de una partida.
+EN: Used inside a career.
+PT: Usa-se dentro de uma carreira.
+
+ES: Solo tras perder una pelea, y hasta la siguiente. Una vez por pelea.
+EN: Only after losing a fight, and until the next one. Once per fight.
+PT: Só depois de perder uma luta, e até a próxima. Uma vez por luta.
+
+ES: ¿A QUIÉN?
+EN: WHO?
+PT: QUEM?
+
+ES: A tu pupilo
+EN: Your fighter
+PT: Seu pupilo
+
+ES: A ti
+EN: You
+PT: Você
+
+ES: Vuelves a los {0} años. Tu nivel, tus métodos y tu legado se quedan como están.
+EN: You are {0} again. Your level, your methods and your legacy stay as they are.
+PT: Você volta aos {0} anos. Seu nível, seus métodos e seu legado ficam como estão.
+
+ES: vuelve a los 18 años. Se queda con sus habilidades, su récord y sus cinturones, y pierde el daño acumulado y las lesiones crónicas.
+EN: goes back to 18. Skills, record and belts stay; accumulated damage and chronic injuries are gone.
+PT: volta aos 18 anos. Ficam as habilidades, o cartel e os cinturões; somem o dano acumulado e as lesões crônicas.
+
+ES: Cambia de partida desde el menú principal.
+EN: Switch careers from the main menu.
+PT: Troque de carreira no menu principal.
+
+ES: Abrir el editor
+EN: Open the editor
+PT: Abrir o editor
+
+ES: Usar
+EN: Use
+PT: Usar
+
+ES: Un momento
+EN: One moment
+PT: Um momento
+
+ES: No disponible
+EN: Not available
+PT: Indisponível
+
+ES: Comprar otro
+EN: Buy another
+PT: Comprar outro
+
+ES: La tienda no está disponible ahora. Lo que ya tienes se puede usar igual.
+EN: The shop is not available right now. You can still use what you own.
+PT: A loja não está disponível agora. O que você já tem pode ser usado do mesmo jeito.
+
+ES: Para siempre
+EN: Forever
+PT: Para sempre
+
+ES: Para esta partida
+EN: For this career
+PT: Para esta carreira
+
+ES: El juego se acaba entero sin comprar nada. Lo de usar se queda guardado en este móvil hasta que lo uses.
+EN: You can finish the whole game without buying anything. Single-use items stay on this phone until you use them.
+PT: Dá para terminar o jogo inteiro sem comprar nada. Os itens de uso ficam neste celular até você usar.
+
+ES: TIENDA
+EN: SHOP
+PT: LOJA
+
+ES: SEGUNDA OPORTUNIDAD
+EN: SECOND CHANCE
+PT: SEGUNDA CHANCE
+
+ES: Vuelves a la noche de tu última derrota, con el pesaje hecho. Lo que ha pasado desde entonces se pierde, y esa pelea ya no se podrá repetir otra vez.
+EN: You go back to the night of your last loss, with the weigh-in done. Everything since then is lost, and that fight cannot be repeated again.
+PT: Você volta à noite da sua última derrota, com a pesagem feita. O que aconteceu desde então se perde, e essa luta não poderá ser repetida de novo.
+
+ES: Volver a pelear
+EN: Fight again
+PT: Lutar de novo
+
+ES: Vuelve a estar disponible en
+EN: Available again in
+PT: Volta a estar disponível em
+
+ES: reducir a {0} días
+EN: cut to {0} days
+PT: reduzir para {0} dias
+
+ES: en {0} días
+EN: in {0} days
+PT: em {0} dias

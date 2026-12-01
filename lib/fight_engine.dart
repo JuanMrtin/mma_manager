@@ -1526,7 +1526,9 @@ String _executeStriking(
   // SISTEMA DE CORTES ESPECÍFICOS
   // ================================================================
   String _inflictSpecificCut(Fighter attacker, Fighter defender, double damage, int numStrikes) {
-    List<String> possibleCuts = narrativa('cutSpot');
+    // Siempre en español: de aquí sale lo que hace el corte (la vista, la
+    // respiración), y se traduce al pintarse.
+    const List<String> possibleCuts = ['ceja izquierda', 'ceja derecha', 'nariz', 'mejilla', 'frente'];
     String cutLocation = possibleCuts[rng.nextInt(possibleCuts.length)];
 
     bool isAttackerA = aHasInitiative;
@@ -1547,11 +1549,11 @@ String _executeStriking(
 
     String consequence = "";
     if (cutLocation.contains('ceja')) {
-      consequence = "La sangre le entra en los ojos. Su vision se compromete.";
+      consequence = "La sangre le entra en los ojos y le nubla la vista.";
     } else if (cutLocation.contains('nariz')) {
-      consequence = "La nariz rota dificulta su respiracion. Su cardio se resiente.";
-    } else if (cutLocation.contains('pomulo')) {
-      consequence = "El pomulo hinchado reduce su campo visual.";
+      consequence = "La nariz rota le dificulta respirar y el cardio lo nota.";
+    } else if (cutLocation.contains('mejilla')) {
+      consequence = "La mejilla hinchada reduce su campo visual.";
     } else {
       consequence = "La sangre cae copiosamente.";
     }
@@ -1576,8 +1578,10 @@ String _executeStriking(
 
     if (aHasInitiative) { roundDamageA += damage; } else { roundDamageB += damage; }
 
-    return "${attacker.name} abre un corte en la $cutLocation de ${defender.name}. "
-        "$consequence ${rng.nextBool() ? 'El codazo fue perfecto.' : 'El golpe rasgo la piel.'}";
+    // El remate, con su frase: un hueco detrás de otro no se sabría partir al traducir.
+    return rng.nextBool()
+        ? "${attacker.name} abre un corte en la $cutLocation de ${defender.name}. $consequence El codazo fue perfecto."
+        : "${attacker.name} abre un corte en la $cutLocation de ${defender.name}. $consequence El golpe rasgó la piel.";
   }
 
   // ================================================================

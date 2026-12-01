@@ -69,24 +69,135 @@ class SaveGame {
   /// 8: patrocinios de la élite por estatus (se recalculan a la baja al cargar).
   static const int version = 8;
 
-  static const String _key = 'mma_manager_save_v1';
+  /// Las ranuras: la de siempre y dos más (compra "Tres partidas a la vez").
+  static const int kRanuras = 3;
+  static const String _kRanura = 'mma_ranura';
+  static int _ranura = 0;
+  static int get ranura => _ranura;
+
+  static String _de(String clave, int r) => r == 0 ? clave : '${clave}_r${r + 1}';
+  static String get _key => _de('mma_manager_save_v1', _ranura);
 
   /// El guardado anterior, por si el último queda ilegible.
-  static const String _backupKey = 'mma_manager_save_backup_v1';
+  static String get _backupKey => _de('mma_manager_save_backup_v1', _ranura);
 
   /// Marca de "hay una pelea en marcha", para que cerrar la app a mitad de un
   /// combate que se va perdiendo no sirva para repetirlo.
-  static const String _peleaKey = 'mma_manager_fight_running_v1';
+  static String get _peleaKey => _de('mma_manager_fight_running_v1', _ranura);
 
   /// Cómo acabó esa pelea, si llegó a terminar antes de cerrarse la app.
-  static const String _desenlaceKey = 'mma_manager_fight_result_v1';
+  static String get _desenlaceKey => _de('mma_manager_fight_result_v1', _ranura);
+
+  /// La partida y el mundo antes de la última derrota (compra "Segunda
+  /// oportunidad").
+  static String get _segundaKey => _de('mma_manager_segunda_v1', _ranura);
+  static String get _segundaMundoKey => _de('mma_manager_segunda_mundo_v1', _ranura);
 
   /// La última carga tuvo que tirar de la copia de seguridad.
   static bool cargoLaCopia = false;
 
   /// El mundo va en su propia clave: pesa mucho más que la partida, se escribe
   /// menos a menudo, y si se corrompe la carrera del jugador sigue intacta.
-  static const String _worldKey = 'mma_manager_world_v1';
+  static String get _worldKey => _de('mma_manager_world_v1', _ranura);
+
+  /// La ranura activa, al arrancar.
+  static Future<void> cargarRanura() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      _ranura = (p.getInt(_kRanura) ?? 0).clamp(0, kRanuras - 1);
+    } catch (_) {
+      _ranura = 0;
+    }
+  }
+
+  static Future<void> ponerRanura(int r) async {
+    _ranura = r.clamp(0, kRanuras - 1);
+    _antes = null;
+    final p = await SharedPreferences.getInstance();
+    await p.setInt(_kRanura, _ranura);
+  }
+
+  /// Lo que hay en una ranura, sin cambiar la activa.
+  static Future<SaveSummary?> resumenDe(int r) async {
+    final p = await SharedPreferences.getInstance();
+    return _resumen(p.getString(_de('mma_manager_save_v1', r))) ??
+        _resumen(p.getString(_de('mma_manager_save_backup_v1', r)));
+  }
+
+  // ── SEGUNDA OPORTUNIDAD ──────────────────────────────────────────────────
+
+  static (String, String?)? _antes;
+
+  /// Justo antes de pelear: cómo estaba todo. Se queda en memoria; solo se
+  /// escribe si se pierde.
+  static void recordarAntesDeLaPelea(Manager m) {
+    _antes = null;
+    final String? pelea = m.peleaFirmada;
+    if (pelea == null || pelea == m.peleaRepetida) return;
+    try {
+      _antes = (jsonEncode(_toJson(m)), m.tieneMundo ? jsonEncode(_worldToJson(m)) : null);
+    } catch (e, st) {
+      CrashLog.record(e, st, source: 'segunda');
+    }
+  }
+
+  /// Tras la pelea: si se ha perdido, se guarda lo de antes; si no, se olvida.
+  static Future<void> cerrarLaPelea({required bool perdida}) async {
+    final antes = _antes;
+    _antes = null;
+    try {
+      final p = await SharedPreferences.getInstance();
+      if (!perdida || antes == null) {
+        await p.remove(_segundaKey);
+        await p.remove(_segundaMundoKey);
+        return;
+      }
+      await p.setString(_segundaKey, antes.$1);
+      if (antes.$2 == null) {
+        await p.remove(_segundaMundoKey);
+      } else {
+        await p.setString(_segundaMundoKey, _comprimir(antes.$2!));
+      }
+    } catch (e, st) {
+      CrashLog.record(e, st, source: 'segunda');
+    }
+  }
+
+  static Future<bool> haySegundaOportunidad() async {
+    try {
+      return (await SharedPreferences.getInstance()).containsKey(_segundaKey);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Vuelve a la noche de la última derrota. null si no se puede leer, y
+  /// entonces no se ha tocado nada.
+  static Future<Manager?> usarSegundaOportunidad() async {
+    final p = await SharedPreferences.getInstance();
+    final String? partida = p.getString(_segundaKey);
+    final Manager? m = _leer(partida);
+    if (m == null) return null;
+    final String? mundo = p.getString(_segundaMundoKey);
+    if (mundo != null) {
+      try {
+        _restaurarMundo(m, jsonDecode(_descomprimir(mundo)) as Map<String, dynamic>);
+      } catch (e, st) {
+        CrashLog.record(e, st, source: 'segunda');
+        return null;
+      }
+    }
+    m
+      ..sincronizarDefensas()
+      ..ponerNacionalidades()
+      ..peleaRepetida = m.peleaFirmada ?? ''
+      ..pedirGuardadoDelMundo();
+    await p.remove(_segundaKey);
+    await p.remove(_segundaMundoKey);
+    await marcarPelea(false);
+    await save(m);
+    return m;
+  }
 
   static Future<bool> exists() async {
     final p = await SharedPreferences.getInstance();
@@ -193,6 +304,9 @@ class SaveGame {
       final p = await SharedPreferences.getInstance();
       if (enMarcha) {
         await p.setBool(_peleaKey, true);
+        // La pelea ya ha empezado: la anterior no se repite.
+        await p.remove(_segundaKey);
+        await p.remove(_segundaMundoKey);
       } else {
         await p.remove(_peleaKey);
         await p.remove(_desenlaceKey);
@@ -237,6 +351,9 @@ class SaveGame {
     await p.remove(_worldKey);
     await p.remove(_peleaKey);
     await p.remove(_desenlaceKey);
+    await p.remove(_segundaKey);
+    await p.remove(_segundaMundoKey);
+    _antes = null;
   }
 
   // ── El mundo ─────────────────────────────────────────────────────────────
@@ -571,6 +688,9 @@ class SaveGame {
     'nochesEnormes': m.nochesEnormes,
     'ultimoOjeo': m.ultimoOjeo,
     'ojeados': m.ojeados,
+    'rejuvenecimientos': m.rejuvenecimientos,
+    'peleaRepetida': m.peleaRepetida,
+    'recompensasVip': m.recompensasVip,
     'conocimientoTecho': m.conocimientoTecho,
     'mensajes': [for (final x in m.mensajes) x.toJson()],
     'frasesRecientes': m.variador.toJson(),
@@ -1041,6 +1161,11 @@ class SaveGame {
     m.ultimoOjeo = (d['ultimoOjeo'] as num?)?.toInt() ?? 0;
     m.ojeados = [for (final x in (d['ojeados'] as List? ?? const [])) '$x'];
     m.mensajes = [for (final x in (d['mensajes'] as List? ?? const [])) ?Mensaje.fromJson(x)];
+    m.rejuvenecimientos = _i(d['rejuvenecimientos'], 0);
+    m.peleaRepetida = '${d['peleaRepetida'] ?? ''}';
+    m.recompensasVip = {
+      for (final e in ((d['recompensasVip'] as Map?) ?? const {}).entries) '${e.key}': (e.value as num).toInt(),
+    };
     m.frasesRecientes = Variador.leer(d['frasesRecientes']);
     m.eventoProgramado = EventoProgramado.fromJson(d['eventoProgramado']);
     m.nocheEnCurso = NocheEnCurso.fromJson(d['nocheEnCurso']);

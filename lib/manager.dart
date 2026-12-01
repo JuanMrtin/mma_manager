@@ -2660,6 +2660,198 @@ Manager({
   int get bolsaDeReferencia =>
       currentContractPurse > 0 ? currentContractPurse : (currentLeague?.basePurse ?? 500);
 
+  // ========================================================================
+  // --- COMPRAS (lib/compras.dart, lib/tienda_screen.dart) ---
+  // ========================================================================
+
+  /// Las veces que te has rejuvenecido, en esta partida.
+  int rejuvenecimientos = 0;
+
+  /// La pelea que ya se repitió con una segunda oportunidad: no se repite más.
+  String peleaRepetida = '';
+
+  /// Lo que identifica la pelea firmada, o null si no hay (o es de boxeo).
+  String? get peleaFirmada {
+    final ScheduledFight? s = scheduledFight;
+    if (s == null || s.boxeo) return null;
+    return '${s.opponent.name}|${s.targetYear}-${s.targetMonth}-${s.targetWeek}';
+  }
+
+  /// Cuándo se usó cada recompensa sin anuncio (VIP): como mucho una cada
+  /// [kAvancesEntreRecompensas] avances, para que el cansancio siga contando.
+  Map<String, int> recompensasVip = {};
+  static const int kAvancesEntreRecompensas = 5;
+
+  /// Días que faltan para volver a cobrar una recompensa sin anuncio.
+  int diasParaRecompensa(String cual) {
+    final int? ultima = recompensasVip[cual];
+    if (ultima == null) return 0;
+    return max(0, kAvancesEntreRecompensas - (currentAbsWeek - ultima)) * 2;
+  }
+
+  void apuntarRecompensa(String cual) => recompensasVip[cual] = currentAbsWeek;
+
+  /// Por qué no te puedes rejuvenecer ahora, o null si puedes.
+  String? get porQueNoRejuvenecer {
+    if (isRetired && !entrenando) return 'Solo con una carrera en marcha.';
+    return puedeRejuvenecer() || puedeRejuvenecer(alEntrenador: true) ? null : 'Ya eres todo lo joven que se puede.';
+  }
+
+  bool puedeRejuvenecer({bool alEntrenador = false}) => alEntrenador
+      ? entrenando && entrenador!.edad > kEdadDelEntrenadorJoven
+      : currentFighter.age > kEdadDeRejuvenecer;
+
+  /// Vuelve a los 18: las habilidades, el récord y los cinturones se quedan; el
+  /// daño, las lesiones crónicas y la edad se van. Entrenando, a tu pupilo o a ti.
+  String rejuvenecer({bool alEntrenador = false}) {
+    rejuvenecimientos++;
+    if (alEntrenador && entrenador != null) {
+      entrenador!.edad = min(entrenador!.edad, kEdadDelEntrenadorJoven);
+      _hito(TipoHito.vida, 'Rejuvenece', detalle: entrenador!.nombre);
+      return 'Vuelves a los ${entrenador!.edad} años.';
+    }
+    final Fighter f = currentFighter;
+    f
+      ..age = min(f.age, kEdadDeRejuvenecer)
+      ..maxChin = 100
+      ..maxCardio = 100
+      ..maxPower = 100
+      ..dudas = 0
+      ..cortesExtremos = 0;
+    f.chronicInjuries.clear();
+    esperasDeVuelta = 0;
+    _hito(TipoHito.vida, 'Rejuvenece', detalle: '${f.name}, ${f.age} años');
+    return '${f.name} vuelve a tener ${f.age} años.';
+  }
+
+  /// Por qué no hace falta una puesta a punto, o null si hace.
+  String? get porQueNoPuestaAPunto =>
+      fatigue < 1 && injuredWeeks <= 0 && suspensionMedica <= 0 ? 'No te hace falta: estás entero.' : null;
+
+  /// Fatiga, lesión y suspensión médica, a cero.
+  String puestaAPunto() {
+    fatigue = 0;
+    injuredWeeks = 0;
+    suspensionMedica = 0;
+    suspensionHastaAlta = false;
+    motivoSuspension = '';
+    return 'Como nuevo: sin fatiga, sin lesión y sin suspensión.';
+  }
+
+  /// Unas seis bolsas de las tuyas; sin pelear, según tu negocio.
+  int get bolsaDelCampeon {
+    final int caja = segundaVida?.promotora?.caja ?? 0;
+    final int porNivel = isRetired && !entrenando ? max(50000, (caja * 0.2).round()) : bolsaDeReferencia * 6;
+    return (max(15000, porNivel) / 500).round() * 500;
+  }
+
+  String cobrarBolsaDelCampeon() {
+    final int n = bolsaDelCampeon;
+    apuntar('Tienda', n);
+    return 'Cobras \$${cifraCorta(n)}.';
+  }
+
+  // ── El editor ──
+
+  /// Entrenando, el pupilo es alguien del mundo: su nombre no se toca.
+  bool get puedeCambiarDeNombre => !entrenando;
+
+  int valorDe(AtributoEditable a) {
+    final Fighter f = currentFighter;
+    return switch (a) {
+      AtributoEditable.golpeo => f.striking,
+      AtributoEditable.lucha => f.grappling,
+      AtributoEditable.sumisiones => f.submissions,
+      AtributoEditable.defensa => f.takedownDefense,
+      AtributoEditable.potencia => f.power,
+      AtributoEditable.cardio => f.cardio,
+      AtributoEditable.barbilla => f.chin,
+      AtributoEditable.vision => f.fightIq,
+      AtributoEditable.carisma => f.charisma,
+    };
+  }
+
+  int minimoDe(AtributoEditable a) => min(40, valorDe(a));
+
+  /// Hasta su techo, y lo que aguante el cuerpo; nunca menos de lo que ya tiene.
+  int maximoDe(AtributoEditable a) {
+    final Fighter f = currentFighter;
+    int techo = min(99, f.potentialCap);
+    if (a == AtributoEditable.potencia) techo = min(techo, f.maxPower);
+    if (a == AtributoEditable.cardio) techo = min(techo, f.maxCardio);
+    if (a == AtributoEditable.barbilla) techo = min(techo, f.maxChin);
+    if (a == AtributoEditable.carisma) techo = 99;
+    return max(techo, valorDe(a));
+  }
+
+  /// Cambia lo que se ha editado. Devuelve por qué no se puede, o null.
+  String? editarPeleador({
+    required String nombre,
+    required String apodo,
+    required String pais,
+    required FightingStyle estilo,
+    required Map<AtributoEditable, int> valores,
+  }) {
+    final Fighter f = currentFighter;
+    final String n = nombre.trim();
+    if (puedeCambiarDeNombre && n != f.name) {
+      if (n.length < 2) return 'Ponle un nombre.';
+      if (_globalFighters.any((x) => x.name == n)) return 'Ya hay un peleador que se llama así.';
+      final String antes = f.name;
+      f.name = n;
+      renombrarPeleadores({antes: n});
+      for (int i = 0; i < _globalFighters.length; i++) {
+        if (_globalFighters[i].name == antes) _globalFighters[i].name = n;
+      }
+    }
+    f
+      ..nickname = apodo.trim()
+      ..fightingStyle = estilo;
+    if (!entrenando && pais.isNotEmpty) {
+      paisDelJugador = pais;
+      f.pais = pais;
+    }
+    valores.forEach((a, v) {
+      final int nuevo = v.clamp(minimoDe(a), maximoDe(a));
+      final int dif = nuevo - valorDe(a);
+      if (dif == 0) return;
+      // Las habilidades de su disciplina se mueven con él.
+      final String? cat = switch (a) {
+        AtributoEditable.golpeo => 'striking',
+        AtributoEditable.lucha => 'grappling',
+        AtributoEditable.sumisiones => 'submissions',
+        AtributoEditable.defensa => 'defense',
+        _ => null,
+      };
+      for (final k in kSubSkillsByCategory[cat] ?? const <String>[]) {
+        final int? s = f.subSkills[k];
+        if (s != null) f.subSkills[k] = (s + dif).clamp(1, 100);
+      }
+      switch (a) {
+        case AtributoEditable.golpeo:
+          f.striking = nuevo;
+        case AtributoEditable.lucha:
+          f.grappling = nuevo;
+        case AtributoEditable.sumisiones:
+          f.submissions = nuevo;
+        case AtributoEditable.defensa:
+          f.takedownDefense = nuevo;
+        case AtributoEditable.potencia:
+          f.power = nuevo;
+        case AtributoEditable.cardio:
+          f.cardio = nuevo;
+        case AtributoEditable.barbilla:
+          f.chin = nuevo;
+        case AtributoEditable.vision:
+          f.fightIq = nuevo;
+        case AtributoEditable.carisma:
+          f.charisma = nuevo;
+      }
+    });
+    _mundoForzado = true;
+    return null;
+  }
+
   // ── ANUNCIOS CON PREMIO ──
   /// El anuncio que da dinero sale de vez en cuando con el saldo bajo, como
   /// mucho una vez al mes, y paga media bolsa de tu liga. Antes había un botón
@@ -17810,3 +18002,22 @@ class FightSettlement {
     this.suspension,
   });
 }
+
+/// La edad a la que se vuelve al rejuvenecer, y la del entrenador.
+const int kEdadDeRejuvenecer = 18;
+const int kEdadDelEntrenadorJoven = 35;
+
+/// Lo que se puede tocar en el editor de tu peleador.
+enum AtributoEditable { golpeo, lucha, sumisiones, defensa, potencia, cardio, barbilla, vision, carisma }
+
+String nombreDelAtributo(AtributoEditable a) => switch (a) {
+      AtributoEditable.golpeo => 'Golpeo',
+      AtributoEditable.lucha => 'Lucha',
+      AtributoEditable.sumisiones => 'Sumisiones',
+      AtributoEditable.defensa => 'Defensa derribo',
+      AtributoEditable.potencia => 'Poder de KO',
+      AtributoEditable.cardio => 'Cardio',
+      AtributoEditable.barbilla => 'Barbilla',
+      AtributoEditable.vision => 'Fight IQ',
+      AtributoEditable.carisma => 'Carisma',
+    };

@@ -164,8 +164,8 @@ class _NocheScreenState extends State<NocheScreen> {
     final List<PeleaDeLaNoche> peleas = viendo ? cerrada!.peleas : n.peleas;
     final int? siguiente = viendo ? null : n.siguiente;
     final String fecha = viendo
-        ? '${cerrada!.dia} ${_meses[(cerrada.mes - 1).clamp(0, 11)]} ${cerrada.ano}'
-        : '${n.evento.dia} ${_meses[(n.evento.mes - 1).clamp(0, 11)]} ${n.evento.ano}';
+        ? '${cerrada!.dia} ${traducir(_meses[(cerrada.mes - 1).clamp(0, 11)])} ${cerrada.ano}'
+        : '${n.evento.dia} ${traducir(_meses[(n.evento.mes - 1).clamp(0, 11)])} ${n.evento.ano}';
     final Color piel = AppTheme.skin.ink;
 
     return Scaffold(
@@ -202,7 +202,7 @@ class _NocheScreenState extends State<NocheScreen> {
                         ),
                     ]),
                     Tx(nombre.toUpperCase(), style: AppTheme.display(size: 34)),
-                    Text('$recinto · $ciudad · $fecha', style: AppTheme.body(size: 13, color: AppColors.silver)),
+                    Text('${traducir(recinto)} · ${traducir(ciudad)} · $fecha', style: AppTheme.body(size: 13, color: AppColors.silver)),
                     const SizedBox(height: 14),
                     Row(children: [
                       Icon(Icons.groups, size: 18, color: piel),

@@ -1,0 +1,349 @@
+// Las compras de la tienda (Google Play y App Store): qué hay, qué tienes y cómo
+// se compra. Sin interfaz: la pantalla es lib/tienda_screen.dart y lo que hace
+// cada cosa, la sección COMPRAS de `Manager`.
+//
+// - Las permanentes van con la cuenta de la tienda: se guardan aquí y se
+//   restauran al reinstalar.
+// - Las de usar van a un saldo del móvil y se gastan al usarlas: si la app se
+//   cierra a mitad de una compra, no se pierde nada.
+// - Nada de premios al azar, y el juego se acaba entero sin pagar.
+//
+// `PasarelaDeCompras` separa la tienda de verdad de las pruebas.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'crash_log.dart';
+
+enum Articulo {
+  vip('vip_sin_anuncios', permanente: true),
+  partidas('tres_partidas', permanente: true),
+  editor('editor_peleador', permanente: true),
+  rejuvenecer('rejuvenecer'),
+  segunda('segunda_oportunidad'),
+  segunda3('segunda_oportunidad_3'),
+  puesta('puesta_a_punto'),
+  bolsa('bolsa_campeon');
+
+  /// El identificador en la tienda. No se cambia una vez creado allí.
+  final String id;
+  final bool permanente;
+  const Articulo(this.id, {this.permanente = false});
+
+  /// En qué se convierte al comprarlo, y cuántos.
+  Articulo get da => this == Articulo.segunda3 ? Articulo.segunda : this;
+  int get unidades => this == Articulo.segunda3 ? 3 : 1;
+
+  static Articulo? deId(String id) => values.where((a) => a.id == id).firstOrNull;
+}
+
+/// Cómo se llama y qué da.
+String nombreDelArticulo(Articulo a) => switch (a) {
+      Articulo.vip => 'Sin anuncios VIP',
+      Articulo.partidas => 'Tres partidas a la vez',
+      Articulo.editor => 'Editor de tu peleador',
+      Articulo.rejuvenecer => 'Rejuvenecer',
+      Articulo.segunda => 'Segunda oportunidad',
+      Articulo.segunda3 => 'Tres segundas oportunidades',
+      Articulo.puesta => 'Puesta a punto',
+      Articulo.bolsa => 'Bolsa del campeón',
+    };
+
+String descripcionDelArticulo(Articulo a) => switch (a) {
+      Articulo.vip => 'Ningún anuncio, y las recompensas al momento, en todas tus partidas.',
+      Articulo.partidas => 'Lleva tres carreras a la vez: un peleador, un entrenador, un promotor… sin borrar nada.',
+      Articulo.editor => 'Cambia su nombre, su apodo, su país, su estilo y sus atributos, hasta su techo.',
+      Articulo.rejuvenecer => 'Vuelve a los 18 años con sus habilidades, su récord y sus cinturones, y el cuerpo nuevo.',
+      Articulo.segunda => 'Vuelve a la noche de tu última derrota y pelea otra vez.',
+      Articulo.segunda3 => 'Tres segundas oportunidades, para cuando hagan falta.',
+      Articulo.puesta => 'Fatiga, lesión y suspensión médica, a cero.',
+      Articulo.bolsa => 'Dinero según tu nivel: unas seis bolsas de las tuyas.',
+    };
+
+class ProductoDeTienda {
+  final String id;
+  final String precio;
+  final Object? detalle;
+  const ProductoDeTienda(this.id, this.precio, [this.detalle]);
+}
+
+enum EstadoDeCompra { pendiente, hecha, fallida, cancelada }
+
+class CompraDeTienda {
+  final String producto;
+
+  /// El identificador de la compra, para no entregarla dos veces.
+  final String? pedido;
+  final EstadoDeCompra estado;
+  final Object? detalle;
+  const CompraDeTienda(this.producto, this.estado, {this.pedido, this.detalle});
+}
+
+abstract class PasarelaDeCompras {
+  Stream<List<CompraDeTienda>> get compras;
+  Future<bool> disponible();
+  Future<List<ProductoDeTienda>> productos(Set<String> ids);
+  /// false si la tienda no ha llegado a abrir el pago.
+  Future<bool> comprar(ProductoDeTienda p, {required bool consumible});
+  Future<void> completar(CompraDeTienda c, {required bool consumible});
+  Future<void> restaurar();
+}
+
+/// La tienda de verdad.
+class PasarelaReal implements PasarelaDeCompras {
+  final InAppPurchase _iap = InAppPurchase.instance;
+
+  @override
+  Stream<List<CompraDeTienda>> get compras => _iap.purchaseStream.map((l) => [
+        for (final d in l)
+          CompraDeTienda(
+            d.productID,
+            switch (d.status) {
+              PurchaseStatus.pending => EstadoDeCompra.pendiente,
+              PurchaseStatus.purchased || PurchaseStatus.restored => EstadoDeCompra.hecha,
+              PurchaseStatus.canceled => EstadoDeCompra.cancelada,
+              PurchaseStatus.error => EstadoDeCompra.fallida,
+            },
+            // Con un código promocional no hay número de pedido: vale su recibo.
+            pedido: (d.purchaseID ?? '').isNotEmpty ? d.purchaseID : d.verificationData.serverVerificationData,
+            detalle: d,
+          ),
+      ]);
+
+  @override
+  Future<bool> disponible() => _iap.isAvailable();
+
+  @override
+  Future<List<ProductoDeTienda>> productos(Set<String> ids) async {
+    final r = await _iap.queryProductDetails(ids);
+    return [for (final d in r.productDetails) ProductoDeTienda(d.id, d.price, d)];
+  }
+
+  @override
+  Future<bool> comprar(ProductoDeTienda p, {required bool consumible}) {
+    final param = PurchaseParam(productDetails: p.detalle! as ProductDetails);
+    if (consumible) {
+      // Se consume después de apuntarla en el saldo, no antes.
+      return _iap.buyConsumable(purchaseParam: param, autoConsume: !Platform.isAndroid);
+    }
+    return _iap.buyNonConsumable(purchaseParam: param);
+  }
+
+  @override
+  Future<void> completar(CompraDeTienda c, {required bool consumible}) async {
+    final d = c.detalle;
+    if (d is! PurchaseDetails) return;
+    if (consumible && c.estado == EstadoDeCompra.hecha && Platform.isAndroid) {
+      // Consumir ya la da por confirmada.
+      await _iap.getPlatformAddition<InAppPurchaseAndroidPlatformAddition>().consumePurchase(d);
+      return;
+    }
+    if (d.pendingCompletePurchase) await _iap.completePurchase(d);
+  }
+
+  @override
+  Future<void> restaurar() => _iap.restorePurchases();
+}
+
+class Compras extends ChangeNotifier {
+  Compras._();
+
+  static final Compras instancia = Compras._();
+
+  static const _kPermanentes = 'mma_compras_permanentes';
+  static const _kSaldo = 'mma_compras_saldo';
+  static const _kHechas = 'mma_compras_hechas';
+
+  PasarelaDeCompras? _pasarela;
+  StreamSubscription<List<CompraDeTienda>>? _oyente;
+
+  final Set<String> _permanentes = {};
+  final Map<String, int> _saldo = {};
+  final List<String> _hechas = [];
+  final Map<String, ProductoDeTienda> _productos = {};
+
+  bool _disponible = false;
+  bool get disponible => _disponible;
+
+  /// Lo que se está comprando ahora, para no pedirlo dos veces.
+  Articulo? comprando;
+
+  /// Lo último que ha pasado, para contarlo en la pantalla.
+  String aviso = '';
+
+  bool tiene(Articulo a) => _permanentes.contains(a.id);
+  int cuantos(Articulo a) => _saldo[a.da.id] ?? 0;
+  String? precioDe(Articulo a) => _productos[a.id]?.precio;
+
+  static bool get vip => instancia.tiene(Articulo.vip);
+
+  /// Lo que se tiene, sin tocar la red: antes de pintar nada.
+  Future<void> cargar() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      _permanentes
+        ..clear()
+        ..addAll(p.getStringList(_kPermanentes) ?? const []);
+      _hechas
+        ..clear()
+        ..addAll(p.getStringList(_kHechas) ?? const []);
+      _saldo.clear();
+      final Object? raw = jsonDecode(p.getString(_kSaldo) ?? '{}');
+      if (raw is Map) {
+        raw.forEach((k, v) {
+          if (v is num && v > 0) _saldo['$k'] = v.toInt();
+        });
+      }
+    } catch (_) {
+      // Sin preferencias: lo permanente se recupera con "Restaurar compras".
+    }
+  }
+
+  Future<void> _guardar() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setStringList(_kPermanentes, [..._permanentes]);
+      await p.setStringList(_kHechas, _hechas);
+      await p.setString(_kSaldo, jsonEncode(_saldo));
+    } catch (_) {}
+  }
+
+  /// Conecta con la tienda: tras arrancar, sin frenar nada.
+  Future<void> conectar([PasarelaDeCompras? pasarela]) async {
+    if (pasarela == null && (kIsWeb || !(Platform.isAndroid || Platform.isIOS))) return;
+    try {
+      final PasarelaDeCompras t = _pasarela = pasarela ?? PasarelaReal();
+      await _oyente?.cancel();
+      _oyente = t.compras.listen(_recibir, onError: (Object e, StackTrace s) => CrashLog.record(e, s, source: 'compras'));
+      _disponible = await t.disponible();
+      if (!_disponible) {
+        notifyListeners();
+        return;
+      }
+      for (final p in await t.productos({for (final a in Articulo.values) a.id})) {
+        _productos[p.id] = p;
+      }
+      notifyListeners();
+      // En Android se restaura en silencio; en iOS pediría la contraseña.
+      if (pasarela == null && Platform.isAndroid) await t.restaurar();
+    } catch (e, s) {
+      CrashLog.record(e, s, source: 'compras');
+      _disponible = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> comprar(Articulo a) async {
+    final PasarelaDeCompras? t = _pasarela;
+    final ProductoDeTienda? p = _productos[a.id];
+    if (t == null || p == null || comprando != null || (a.permanente && tiene(a))) return;
+    comprando = a;
+    aviso = '';
+    notifyListeners();
+    try {
+      if (!await t.comprar(p, consumible: !a.permanente)) {
+        comprando = null;
+        aviso = 'No se ha podido comprar. Prueba más tarde.';
+        notifyListeners();
+        // Lo más probable: ya es suya y aquí no consta.
+        if (a.permanente) await t.restaurar();
+      }
+    } catch (e, s) {
+      CrashLog.record(e, s, source: 'compras');
+      comprando = null;
+      aviso = 'No se ha podido comprar. Prueba más tarde.';
+      notifyListeners();
+    }
+  }
+
+  Future<void> restaurar() async {
+    final PasarelaDeCompras? t = _pasarela;
+    if (t == null) return;
+    try {
+      await t.restaurar();
+      aviso = 'Compras restauradas.';
+    } catch (e, s) {
+      CrashLog.record(e, s, source: 'compras');
+      aviso = 'No se han podido restaurar. Prueba más tarde.';
+    }
+    notifyListeners();
+  }
+
+  Future<void> _recibir(List<CompraDeTienda> lista) async {
+    for (final c in lista) {
+      final Articulo? a = Articulo.deId(c.producto);
+      switch (c.estado) {
+        case EstadoDeCompra.pendiente:
+          aviso = 'El pago está pendiente: te lo daremos en cuanto se confirme.';
+        case EstadoDeCompra.cancelada:
+          aviso = '';
+        case EstadoDeCompra.fallida:
+          aviso = 'No se ha podido comprar. Prueba más tarde.';
+        case EstadoDeCompra.hecha:
+          if (a != null) await _entregar(a, c.pedido);
+      }
+      if (c.estado != EstadoDeCompra.pendiente) {
+        try {
+          await _pasarela?.completar(c, consumible: a != null && !a.permanente);
+        } catch (e, s) {
+          // Ya está entregada: la tienda la volverá a mandar y no se repite.
+          CrashLog.record(e, s, source: 'compras');
+        }
+      }
+      // Al cancelar, la tienda no siempre dice de qué.
+      if (a == null || a == comprando) comprando = null;
+    }
+    notifyListeners();
+  }
+
+  Future<void> _entregar(Articulo a, String? pedido) async {
+    if (a.permanente) {
+      if (_permanentes.add(a.id)) aviso = 'Gracias. Ya lo tienes.';
+    } else {
+      if (pedido != null && pedido.isNotEmpty) {
+        if (_hechas.contains(pedido)) return;
+        _hechas.add(pedido);
+        if (_hechas.length > 200) _hechas.removeAt(0);
+      }
+      _saldo[a.da.id] = (_saldo[a.da.id] ?? 0) + a.unidades;
+      aviso = 'Gracias. Ya lo tienes.';
+    }
+    await _guardar();
+  }
+
+  /// Gasta uno. false si no quedaba.
+  Future<bool> gastar(Articulo a) async {
+    final int n = cuantos(a);
+    if (n <= 0) return false;
+    _saldo[a.da.id] = n - 1;
+    await _guardar();
+    notifyListeners();
+    return true;
+  }
+
+  /// Devuelve uno que al final no se ha podido usar.
+  Future<void> devolver(Articulo a) async {
+    _saldo[a.da.id] = cuantos(a) + 1;
+    await _guardar();
+    notifyListeners();
+  }
+
+  @visibleForTesting
+  Future<void> reiniciar() async {
+    await _oyente?.cancel();
+    _oyente = null;
+    _pasarela = null;
+    _permanentes.clear();
+    _saldo.clear();
+    _hechas.clear();
+    _productos.clear();
+    _disponible = false;
+    comprando = null;
+    aviso = '';
+  }
+}

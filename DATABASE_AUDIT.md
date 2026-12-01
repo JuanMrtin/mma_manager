@@ -6880,3 +6880,35 @@ tentación de doparse, Google Play preguntaba por drogas interactivas y con prem
 - Marcas de cerveza, vodka, bodega, CBD y cripto, cambiadas por otras con el mismo pago y reputación. La
   inversión en criptomonedas es ahora "Capital Riesgo", con los mismos números.
 - `test/sin_apuestas_test.dart` vigila también esto, en los tres idiomas.
+
+## Las compras (1 de diciembre de 2026)
+
+Encargo del jugador: compras baratas y que renten. Ocho productos (`lib/compras.dart`), sin premios al azar
+y sin nada que regale cinturones; el juego se acaba sin pagar.
+
+- Permanentes: Sin anuncios VIP, tres partidas y editor. Se recuperan con "Restaurar compras".
+- De usar: van a un saldo del móvil y se gastan al usarlas, así que cerrar la app a mitad de la compra no la
+  pierde. Si se borran los datos de la app, el saldo se pierde: lo dicen la tienda y las condiciones.
+- VIP no da recompensas sin fin: la de la fatiga y la de la lesión, una vez cada diez días cada una; las demás
+  ya tenían tope.
+- Segunda oportunidad: `SaveGame` guarda en memoria la partida y el mundo antes de la pelea, y solo los
+  escribe si se pierde. La campana de la siguiente pelea lo borra, y la pelea repetida no se repite otra vez.
+- Las ranuras dos y tres usan las claves de siempre con `_r2` y `_r3`; la primera no cambia.
+- El editor llega al techo de cada atributo, arrastra las habilidades de su disciplina y no deja repetir el
+  nombre de otro. Entrenando no se cambia el nombre del pupilo.
+- Sin probar con dinero de verdad: hace falta tener los productos creados en Play Console.
+
+Versión 1.0.0 (5). `test/compras_test.dart`.
+
+## Capturas de la ficha y la narración en inglés y portugués (1 de diciembre de 2026)
+
+- 72 capturas con el estilo del icono (`tool/tienda/build_capturas.py`): ocho por idioma, en móvil y en
+  tableta de 7 y de 10 pulgadas. La pantalla es la de verdad; los nombres, inventados.
+- Al mirarlas salió que la narración del combate se quedaba a veces en español (o a medias: "Ana hace un
+  puente with las caderas"): las plantillas no casaban con el reloj delante, ni con la frase del público,
+  que ya viene traducida, detrás. `traducir()` separa las dos cosas (`_narrado`).
+- Los cortes se elegían en el idioma del jugador y el motor los buscaba en español: en inglés no afectaban
+  a la vista ni a la respiración, y en portugués no a la vista. Ahora siempre en español, y se traducen al
+  pintarse. "Pómulo" pasa a "mejilla" ("en la pómulo").
+- Sin traducir: recinto y mes en la noche de tu evento, "en N días" en la barra del tiempo y el mes de la
+  agenda.

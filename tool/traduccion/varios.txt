@@ -7278,17 +7278,29 @@ ES: Ambos peleadores rebotan midiendo la distancia. El defensor puntea para mant
 EN: Both fighters bounce, measuring the distance. The defender pokes to keep range.
 PT: Os dois lutadores se movimentam medindo a distância. O defensor cutuca para manter a distância.
 
-ES: La sangre le entra en los ojos. Su vision se compromete.
-EN: Blood is getting into his eyes. His vision is compromised.
-PT: O sangue entra nos olhos. A visão fica comprometida.
+ES: La sangre le entra en los ojos y le nubla la vista.
+EN: Blood gets into his eyes and blurs his vision.
+PT: O sangue entra nos olhos e embaça a visão.
 
-ES: La nariz rota dificulta su respiracion. Su cardio se resiente.
-EN: The broken nose makes breathing hard. His cardio suffers.
-PT: O nariz quebrado dificulta a respiração. O cardio sente.
+ES: La nariz rota le dificulta respirar y el cardio lo nota.
+EN: The broken nose makes breathing hard and his cardio suffers.
+PT: O nariz quebrado dificulta a respiração e o cardio sente.
 
-ES: El pomulo hinchado reduce su campo visual.
-EN: The swollen cheekbone narrows his field of vision.
-PT: A maçã do rosto inchada reduz o campo de visão.
+ES: La mejilla hinchada reduce su campo visual.
+EN: The swollen cheek narrows his field of vision.
+PT: A bochecha inchada reduz o campo de visão.
+
+ES: nariz
+EN: nose
+PT: nariz
+
+ES: mejilla
+EN: cheek
+PT: bochecha
+
+ES: frente
+EN: forehead
+PT: testa
 
 ES: La sangre cae copiosamente.
 EN: The blood is pouring.
@@ -7296,15 +7308,19 @@ PT: O sangue escorre sem parar.
 
 ES: MEDICO DETIENE la pelea. {0} sangra profusamente de la {1}. {2} El árbitro llama al medico que detiene el combate. PARADA MEDICA!
 EN: DOCTOR STOPS the fight. {0} is bleeding heavily from the {1}. {2} The referee calls the doctor, who stops the fight. DOCTOR STOPPAGE!
-PT: MÉDICO INTERROMPE a luta. {0} sangra muito na {1}. {2} O árbitro chama o médico, que interrompe a luta. INTERRUPÇÃO MÉDICA!
+PT: MÉDICO INTERROMPE a luta. {0} sangra muito ({1}). {2} O árbitro chama o médico, que interrompe a luta. INTERRUPÇÃO MÉDICA!
 
 ES: MEDICO DETIENE la pelea. {0} sangra de la {1}. {2} Parada médica ordenada. ¡PARADA MÉDICA!
 EN: DOCTOR STOPS the fight. {0} is bleeding from the {1}. {2} Doctor stoppage ordered. DOCTOR STOPPAGE!
-PT: MÉDICO INTERROMPE a luta. {0} sangra na {1}. {2} Interrupção médica ordenada. INTERRUPÇÃO MÉDICA!
+PT: MÉDICO INTERROMPE a luta. {0} sangra ({1}). {2} Interrupção médica ordenada. INTERRUPÇÃO MÉDICA!
 
-ES: {0} abre un corte en la {1} de {2}. {3} {4}
-EN: {0} opens a cut on {2}'s {1}. {3} {4}
-PT: {0} abre um corte na {1} de {2}. {3} {4}
+ES: {0} abre un corte en la {1} de {2}. {3} El codazo fue perfecto.
+EN: {0} opens a cut on {2}'s {1}. {3} The elbow was perfect.
+PT: {0} abre um corte em {2} ({1}). {3} A cotovelada foi perfeita.
+
+ES: {0} abre un corte en la {1} de {2}. {3} El golpe rasgó la piel.
+EN: {0} opens a cut on {2}'s {1}. {3} The shot split the skin.
+PT: {0} abre um corte em {2} ({1}). {3} O golpe rasgou a pele.
 
 ES: {0} agarra la pierna de {1} y tras un forcejeo lo lleva a la lona.
 EN: {0} grabs {1}'s leg and after a scramble takes him to the canvas.
@@ -10466,7 +10482,7 @@ ES: El codazo fue perfecto.
 EN: The elbow was perfect.
 PT: A cotovelada foi perfeita.
 
-ES: El golpe rasgo la piel.
+ES: El golpe rasgó la piel.
 EN: The shot split the skin.
 PT: O golpe rasgou a pele.
 

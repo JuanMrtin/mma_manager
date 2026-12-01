@@ -6,6 +6,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'favoritos.dart';
+import 'tienda_screen.dart';
 import 'despues.dart';
 import 'elegir_pupilo_screen.dart';
 import 'fighter.dart';
@@ -174,10 +175,15 @@ class _DespuesScreenState extends State<DespuesScreen> {
             _ => const [Color(0xFF2ED1A3), Color(0xFF0E7C66)],
           }),
       PhoneApp(
+        id: 'tienda', label: 'Tienda', icon: Icons.shopping_bag,
+        colors: const [Color(0xFFFFD04D), Color(0xFFC2306B)],
+        builder: (_) => TiendaScreen(manager: m, enElMovil: true, alUsar: cambio),
+      ),
+      PhoneApp(
         id: 'ajustes', label: 'Ajustes', icon: Icons.settings,
         colors: const [Color(0xFF9AA3B2), Color(0xFF4A5160)],
         pantallaCompleta: true,
-        builder: (_) => SettingsScreen(alCambiarIdioma: () => setState(() {})),
+        builder: (_) => SettingsScreen(alCambiarIdioma: () => setState(() {}), alSalirAlMenu: _guardar),
       ),
     ];
     final Set<String> ids = {for (final a in apps) a.id};
@@ -1784,7 +1790,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
                     ? '${traducir('Día')} ${m.week * 2} ${_mesCorto(m.month)} ${m.year}'
                     : (faltan == 0
                         ? '${e.nombre}: ${traducir('es hoy')}'
-                        : '${e.nombre}: ${traducir('en')} $faltan ${traducir('días')}'),
+                        : '${e.nombre}: ${traducir('en $faltan días')}'),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.body(size: 12.5, color: e == null ? AppColors.silver : AppColors.text, weight: FontWeight.w700)),

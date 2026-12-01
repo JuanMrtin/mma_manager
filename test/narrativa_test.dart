@@ -29,7 +29,7 @@ void main() {
   test('todas las listas tienen frases en los ocho idiomas', () async {
     for (final idioma in kIdiomas) {
       await setLang(idioma);
-      for (final clave in ['headSingle', 'bodyStrike', 'ko', 'combo', 'legKick', 'takedown', 'mount', 'backControl', 'guard', 'crowdCheer', 'crowdBoo', 'refWarning', 'cutSpot', 'clinch', 'miss']) {
+      for (final clave in ['headSingle', 'bodyStrike', 'ko', 'combo', 'legKick', 'takedown', 'mount', 'backControl', 'guard', 'crowdCheer', 'crowdBoo', 'refWarning', 'clinch', 'miss']) {
         final frases = narrativa(clave);
         expect(frases, isNotEmpty,
             reason: '$clave está vacía en $idioma');
@@ -54,7 +54,7 @@ void main() {
   test('rellenar los huecos no deja ninguno suelto', () async {
     for (final idioma in kIdiomas) {
       await setLang(idioma);
-      for (final clave in ['headSingle', 'bodyStrike', 'ko', 'combo', 'legKick', 'takedown', 'mount', 'backControl', 'guard', 'crowdCheer', 'crowdBoo', 'refWarning', 'cutSpot', 'clinch', 'miss']) {
+      for (final clave in ['headSingle', 'bodyStrike', 'ko', 'combo', 'legKick', 'takedown', 'mount', 'backControl', 'guard', 'crowdCheer', 'crowdBoo', 'refWarning', 'clinch', 'miss']) {
         for (final f in narrativa(clave)) {
           final montada =
               f.replaceAll('{at}', 'Rojo').replaceAll('{def}', 'Azul');

@@ -172,6 +172,11 @@ extension _Movil on _HomeScreenState {
           builder: (_) => _appArchivo(),
         ),
         PhoneApp(
+          id: 'tienda', label: 'Tienda', icon: Icons.shopping_bag,
+          colors: const [Color(0xFFFFD04D), Color(0xFFC2306B)],
+          builder: (_) => TiendaScreen(manager: widget.manager, enElMovil: true, alUsar: () => _recarga(() {})),
+        ),
+        PhoneApp(
           id: 'guia', label: 'Guía', icon: Icons.menu_book,
           colors: const [Color(0xFFB4E26B), Color(0xFF5E9A1F)],
           builder: (_) => _TutorialSheet(entrenador: widget.manager.entrenando),
@@ -181,7 +186,7 @@ extension _Movil on _HomeScreenState {
           colors: const [Color(0xFF9AA3B2), Color(0xFF4A5160)],
           pantallaCompleta: true,
           builder: (_) => SettingsScreen(
-              alCambiarIdioma: () => _recarga(() {}), alRepetirTutorial: _repetirTutorial),
+              alCambiarIdioma: () => _recarga(() {}), alRepetirTutorial: _repetirTutorial, alSalirAlMenu: _autoSave),
         ),
         // Huevo de Pascua: aparece cuando se encuentra (siete toques al
         // octógono de la ficha) y ya se queda.

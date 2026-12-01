@@ -1,0 +1,316 @@
+// La tienda: lo que se puede comprar con dinero de verdad, lo que ya tienes y
+// usarlo en esta partida. Sin premios al azar. Las compras, en lib/compras.dart.
+import 'package:flutter/material.dart';
+
+import 'compras.dart';
+import 'editor_peleador_screen.dart';
+import 'home_screen.dart';
+import 'manager.dart';
+import 'partidas_screen.dart';
+import 'save_game.dart';
+import 'sfx_service.dart';
+import 'theme/app_theme.dart';
+import 'traduccion/traducir.dart';
+import 'widgets/kit.dart';
+import 'widgets/tx.dart';
+
+IconData iconoDelArticulo(Articulo a) => switch (a) {
+      Articulo.vip => Icons.workspace_premium,
+      Articulo.partidas => Icons.save,
+      Articulo.editor => Icons.edit,
+      Articulo.rejuvenecer => Icons.restore,
+      Articulo.segunda || Articulo.segunda3 => Icons.replay,
+      Articulo.puesta => Icons.healing,
+      Articulo.bolsa => Icons.payments,
+    };
+
+class TiendaScreen extends StatefulWidget {
+  /// La partida en marcha. null desde el menú: se compra, pero no se usa.
+  final Manager? manager;
+
+  /// Algo de la partida ha cambiado.
+  final VoidCallback? alUsar;
+
+  /// Va dentro del móvil (una app más) y no en su propia pantalla.
+  final bool enElMovil;
+
+  const TiendaScreen({super.key, this.manager, this.alUsar, this.enElMovil = false});
+
+  @override
+  State<TiendaScreen> createState() => _TiendaScreenState();
+}
+
+class _TiendaScreenState extends State<TiendaScreen> {
+  Manager? get m => widget.manager;
+  bool _haySegunda = false;
+
+  @override
+  void initState() {
+    super.initState();
+    Compras.instancia.aviso = '';
+    Compras.instancia.addListener(_repinta);
+    _mirarSegunda();
+  }
+
+  Future<void> _mirarSegunda() async {
+    if (m == null) return;
+    final bool hay = await SaveGame.haySegundaOportunidad();
+    if (mounted) setState(() => _haySegunda = hay);
+  }
+
+  void _repinta() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    Compras.instancia.removeListener(_repinta);
+    super.dispose();
+  }
+
+  /// Por qué no se puede usar ahora, o null si se puede.
+  String? _porQueNo(Articulo a) {
+    final Manager? p = m;
+    if (p == null) return 'Se usa dentro de una partida.';
+    return switch (a) {
+      Articulo.rejuvenecer => p.porQueNoRejuvenecer,
+      Articulo.puesta => p.porQueNoPuestaAPunto,
+      Articulo.bolsa => null,
+      Articulo.segunda || Articulo.segunda3 =>
+        _haySegunda ? null : 'Solo tras perder una pelea, y hasta la siguiente. Una vez por pelea.',
+      _ => null,
+    };
+  }
+
+  Future<bool> _seguro(String titulo, String texto, String si) async =>
+      await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          scrollable: true,
+          title: Tx(titulo.toUpperCase(), style: AppTheme.display(size: 20)),
+          content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Tx(texto, style: AppTheme.body(size: 13.5, height: 1.45)),
+            const SizedBox(height: 16),
+            CtaButton(
+                key: const Key('usarCompra'), label: si, height: 46, onPressed: () => Navigator.of(ctx).pop(true)),
+            const SizedBox(height: 8),
+            GhostButton(label: 'Ahora no', height: 42, onPressed: () => Navigator.of(ctx).pop(false)),
+          ]),
+        ),
+      ) ==
+      true;
+
+  Future<void> _usar(Articulo a) async {
+    final Manager? p = m;
+    if (p == null || _porQueNo(a) != null) return;
+    final Compras c = Compras.instancia;
+    switch (a) {
+      case Articulo.rejuvenecer:
+        bool aTi = false;
+        if (p.entrenando) {
+          final bool? tu = await showDialog<bool>(
+            context: context,
+            builder: (ctx) => AlertDialog(
+              title: Tx('¿A QUIÉN?', style: AppTheme.display(size: 20)),
+              content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                CtaButton(label: 'A tu pupilo', height: 46, onPressed: p.puedeRejuvenecer() ? () => Navigator.of(ctx).pop(false) : null),
+                const SizedBox(height: 8),
+                CtaButton(
+                    label: 'A ti',
+                    height: 46,
+                    onPressed: p.puedeRejuvenecer(alEntrenador: true) ? () => Navigator.of(ctx).pop(true) : null),
+              ]),
+            ),
+          );
+          if (tu == null || !mounted) return;
+          aTi = tu;
+        }
+        if (!await _seguro(
+            'Rejuvenecer',
+            aTi
+                ? 'Vuelves a los $kEdadDelEntrenadorJoven años. Tu nivel, tus métodos y tu legado se quedan como están.'
+                : '${p.currentFighter.name} ${traducir('vuelve a los 18 años. Se queda con sus habilidades, su récord y sus cinturones, y pierde el daño acumulado y las lesiones crónicas.')}',
+            'Rejuvenecer')) {
+          return;
+        }
+        if (await c.gastar(a)) _hecho(p.rejuvenecer(alEntrenador: aTi));
+      case Articulo.puesta:
+        if (await c.gastar(a)) _hecho(p.puestaAPunto());
+      case Articulo.bolsa:
+        if (await c.gastar(a)) _hecho(p.cobrarBolsaDelCampeon());
+      case Articulo.segunda || Articulo.segunda3:
+        await usarSegundaOportunidad(context);
+      default:
+        break;
+    }
+  }
+
+  Future<void> _hecho(String aviso) async {
+    sfx(Sfx.success);
+    Haptics.exito();
+    Compras.instancia.aviso = aviso;
+    await SaveGame.save(m!);
+    widget.alUsar?.call();
+    if (mounted) setState(() {});
+  }
+
+  Widget _fila(Articulo a) {
+    final Compras c = Compras.instancia;
+    final bool tienes = a.permanente && c.tiene(a);
+    final int n = a.permanente || a == Articulo.segunda3 ? 0 : c.cuantos(a);
+    final String? precio = c.precioDe(a);
+    final String? no = n > 0 ? _porQueNo(a) : null;
+    final Color color = a.permanente ? AppColors.gold : AppTheme.skin.ink;
+    return OctaCard(
+      key: Key('articulo-${a.id}'),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      border: a.permanente ? AppColors.gold.withValues(alpha: 0.45) : null,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(iconoDelArticulo(a), color: color, size: 22),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx(nombreDelArticulo(a).toUpperCase(), style: AppTheme.display(size: 16)),
+              const SizedBox(height: 2),
+              Tx(descripcionDelArticulo(a), style: AppTheme.body(size: 12.5, color: AppColors.silver, height: 1.35)),
+            ]),
+          ),
+          if (tienes) const Icon(Icons.check_circle, color: AppColors.success, size: 20),
+          if (n > 0) TagChip('x$n', color: AppColors.success),
+        ]),
+        const SizedBox(height: 10),
+        if (tienes && a == Articulo.partidas)
+          GhostButton(
+            label: 'Mis partidas',
+            height: 40,
+            onPressed: m == null
+                ? () => abrirPartidas(context)
+                : () => ScaffoldMessenger.of(context)
+                    .showSnackBar(const SnackBar(content: Tx('Cambia de partida desde el menú principal.'))),
+          )
+        else if (tienes && a == Articulo.editor)
+          GhostButton(
+            key: const Key('abrirEditor'),
+            label: 'Abrir el editor',
+            height: 40,
+            onPressed: m == null || m!.isRetired && !m!.entrenando
+                ? null
+                : () async {
+                    await Navigator.of(context, rootNavigator: true)
+                        .push(MaterialPageRoute<void>(builder: (_) => EditorPeleadorScreen(manager: m!)));
+                    widget.alUsar?.call();
+                  },
+          )
+        else if (n > 0) ...[
+          CtaButton(key: Key('usar-${a.id}'), label: 'Usar', height: 42, onPressed: no == null ? () => _usar(a) : null),
+          if (no != null) ...[
+            const SizedBox(height: 6),
+            Tx(no, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+          ],
+        ] else if (!tienes)
+          CtaButton(
+            key: Key('comprar-${a.id}'),
+            label: c.comprando == a ? 'Un momento' : (precio ?? 'No disponible'),
+            icon: precio == null ? null : Icons.shopping_bag,
+            height: 42,
+            color: a.permanente ? AppColors.gold : null,
+            onColor: a.permanente ? AppColors.bg : null,
+            onPressed: precio == null || c.comprando != null ? null : () => c.comprar(a),
+          ),
+        if (n > 0 && precio != null) ...[
+          const SizedBox(height: 6),
+          GhostButton(
+              label: '${traducir('Comprar otro')}: $precio', height: 38, onPressed: c.comprando != null ? null : () => c.comprar(a)),
+        ],
+      ]),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Compras c = Compras.instancia;
+    final Widget lista = ListView(
+      key: const Key('listaTienda'),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 24),
+      children: [
+        if (c.aviso.isNotEmpty)
+          OctaCard(
+            border: AppColors.success.withValues(alpha: 0.5),
+            child: Tx(c.aviso, style: AppTheme.body(size: 13, color: AppColors.text)),
+          ),
+        if (!c.disponible)
+          OctaCard(
+            child: Tx('La tienda no está disponible ahora. Lo que ya tienes se puede usar igual.',
+                style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+          ),
+        AppTheme.sectionHeader('Para siempre'),
+        for (final a in const [Articulo.vip, Articulo.partidas, Articulo.editor]) _fila(a),
+        AppTheme.sectionHeader('Para esta partida'),
+        for (final a in const [Articulo.segunda, Articulo.segunda3, Articulo.puesta, Articulo.bolsa, Articulo.rejuvenecer])
+          _fila(a),
+        const SizedBox(height: 4),
+        Tx('El juego se acaba entero sin comprar nada. Lo de usar se queda guardado en este móvil hasta que lo uses.',
+            style: AppTheme.body(size: 11.5, color: AppColors.muted, height: 1.4)),
+        const SizedBox(height: 10),
+        GhostButton(
+          key: const Key('restaurarCompras'),
+          label: 'Restaurar compras',
+          icon: Icons.restore,
+          height: 42,
+          onPressed: c.disponible ? c.restaurar : null,
+        ),
+      ],
+    );
+    if (widget.enElMovil) return lista;
+    return Scaffold(
+      backgroundColor: AppColors.bg,
+      appBar: AppBar(
+        backgroundColor: AppColors.bg,
+        title: Tx('TIENDA', style: AppTheme.display(size: 20)),
+      ),
+      body: SafeArea(child: lista),
+    );
+  }
+}
+
+/// Vuelve a la noche de la última derrota. Gasta una; si no se puede cargar, la
+/// devuelve.
+Future<void> usarSegundaOportunidad(BuildContext context) async {
+  final nav = Navigator.of(context, rootNavigator: true);
+  final bool? si = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      scrollable: true,
+      title: Tx('SEGUNDA OPORTUNIDAD', style: AppTheme.display(size: 20)),
+      content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Tx('Vuelves a la noche de tu última derrota, con el pesaje hecho. Lo que ha pasado desde entonces se pierde, y '
+            'esa pelea ya no se podrá repetir otra vez.',
+            style: AppTheme.body(size: 13.5, height: 1.45)),
+        const SizedBox(height: 16),
+        CtaButton(
+            key: const Key('usarSegunda'),
+            label: 'Volver a pelear',
+            height: 46,
+            onPressed: () => Navigator.of(ctx).pop(true)),
+        const SizedBox(height: 8),
+        GhostButton(label: 'Ahora no', height: 42, onPressed: () => Navigator.of(ctx).pop(false)),
+      ]),
+    ),
+  );
+  if (si != true || !await Compras.instancia.gastar(Articulo.segunda)) return;
+  final Manager? m = await SaveGame.usarSegundaOportunidad();
+  if (m == null) {
+    await Compras.instancia.devolver(Articulo.segunda);
+    return;
+  }
+  await nav.pushAndRemoveUntil(MaterialPageRoute<void>(builder: (_) => HomeScreen(manager: m)), (_) => false);
+}
+
+/// La tienda desde el menú principal.
+Future<void> abrirTienda(BuildContext context) =>
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TiendaScreen()));
+
+/// Las partidas desde el menú principal.
+Future<void> abrirPartidas(BuildContext context) =>
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PartidasScreen()));

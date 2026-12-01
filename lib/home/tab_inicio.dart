@@ -49,6 +49,7 @@ extension _TabInicio on _HomeScreenState {
               if (m.enGrandPrix) _bandaTorneo(),
               if (m.reality != null) _bandaReality(),
               if (m.nacional != null) _bandaNacional(),
+              if (_haySegunda && !diaDePelea) _filaSegundaOportunidad(),
               if (m.suspendido && m.scheduledFight == null) _tarjetaSuspension(),
               if (m.scheduledFight != null)
                 TutorialAncla(AnclaTutorial.cartel, margen: kMargenDeTarjeta, child: _cartelProximaPelea(diaDePelea, semanas))
@@ -352,14 +353,44 @@ extension _TabInicio on _HomeScreenState {
     );
   }
 
-  Future<void> _recuperarConAnuncio() => AdService.showRewarded(
+  /// Con VIP no hay anuncio que esperar: como mucho una vez cada diez días.
+  bool _recompensaVipAgotada(String cual) {
+    if (!Compras.vip) return false;
+    final int dias = widget.manager.diasParaRecompensa(cual);
+    if (dias > 0) _avisarArriba('${traducir('Vuelve a estar disponible en')} $dias ${traducir('días')}.');
+    return dias > 0;
+  }
+
+  /// Tras una derrota: volver a esa noche (compra "Segunda oportunidad").
+  Widget _filaSegundaOportunidad() => Padding(
+        padding: const EdgeInsets.only(bottom: AppSpace.md),
+        child: FilaLinea(
+          key: const Key('filaSegunda'),
+          titulo: 'Segunda oportunidad',
+          detalle: 'Vuelve a la noche de tu última derrota y pelea otra vez.',
+          icono: Icons.replay,
+          color: AppColors.gold,
+          margin: EdgeInsets.zero,
+          onTap: () => Compras.instancia.cuantos(Articulo.segunda) > 0
+              ? usarSegundaOportunidad(context)
+              : _abrirMovil(app: 'tienda'),
+        ),
+      );
+
+  Future<void> _recuperarConAnuncio() async {
+    if (_recompensaVipAgotada('fatiga')) return;
+    await AdService.showRewarded(
         context,
         preguntar: true,
         title: t('expressRecovery'),
         description: 'Ve un breve anuncio para eliminar toda tu fatiga al instante.',
         rewardLabel: 'Fatiga a 0%',
-        onRewarded: () => _recarga(() => widget.manager.fatigue = 0.0),
+        onRewarded: () => _recarga(() {
+              widget.manager.fatigue = 0.0;
+              if (Compras.vip) widget.manager.apuntarRecompensa('fatiga');
+            }),
       );
+  }
 
   /// La comisión te tiene parado. Con una suspensión "hasta alta", el botón de
   /// las pruebas neurológicas.
@@ -575,17 +606,22 @@ extension _TabInicio on _HomeScreenState {
           CtaButton(label: t('rest2Days'), icon: Icons.healing, onPressed: _restInjury),
           const SizedBox(height: 8),
           GhostButton(
-            label: semanasBaja <= 1 ? 'Ya casi recuperado' : 'Ver anuncio: reducir a ${mitad * 2} días',
+            label: semanasBaja <= 1 ? 'Ya casi recuperado' : AdService.etiqueta('reducir a ${mitad * 2} días'),
             icon: Icons.play_circle_outline,
             color: semanasBaja <= 1 ? null : AppColors.gold,
             onPressed: semanasBaja <= 1
                 ? null
-                : () => AdService.showRewarded(
+                : () => _recompensaVipAgotada('lesion')
+                    ? null
+                    : AdService.showRewarded(
                       context,
                       title: t('fastRecovery'),
                       description: 'Ve un anuncio y reduce tu baja de ${semanasBaja * 2} días a ${mitad * 2} días.',
                       rewardLabel: '-${(semanasBaja - mitad) * 2} días de baja',
-                      onRewarded: () => _recarga(() => widget.manager.injuredWeeks = mitad),
+                      onRewarded: () => _recarga(() {
+                        widget.manager.injuredWeeks = mitad;
+                        if (Compras.vip) widget.manager.apuntarRecompensa('lesion');
+                      }),
                     ),
           ),
         ],

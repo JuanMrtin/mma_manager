@@ -69,6 +69,7 @@ sistema de fin de carrera, economía, progresión— está en `DATABASE_AUDIT.md
 | `lib/save_game.dart` | Guardado: versión, copia de seguridad, mundo aparte, marca de pelea en marcha |
 | `lib/traduccion/`, `lib/widgets/tx.dart` | La traducción al pintarse: `traducir()`, los diccionarios generados (`es_en.dart`, `es_pt.dart`, no editar a mano) y `Tx`, el `Text` que traduce. Fuentes en `tool/traduccion/` |
 | `lib/sfx_service.dart`, `lib/app_prefs.dart`, `lib/crash_log.dart` | Sonido y vibración, preferencias, registro de errores |
+| `lib/compras.dart`, `lib/tienda_screen.dart`, `lib/partidas_screen.dart`, `lib/editor_peleador_screen.dart` | Las compras de la tienda (permanentes y de usar, con saldo en el móvil; `PasarelaDeCompras` para probarlas), su pantalla, las tres ranuras y el editor. Lo que hace cada una, en `Manager`, sección COMPRAS; ranuras y segunda oportunidad, en `SaveGame`. Con VIP, `AdService` da la recompensa sin anuncio; los botones usan `AdService.etiqueta` |
 | `tool/` | `sfx/build_sfx.py` (efectos), `icon/build_icon.py` (icono) |
 | `tool/ligero/` | Los rosters reales, peso a peso: Fight Matrix, Sherdog, `aplicar.py` y `<peso>.py`; `carteles_altas.py` (quien pelea en cada promotora), `gimnasios.py` (españoles), `al_reves.py` (repetidos). Uso y criterio, en `DATABASE_AUDIT.md` |
 | `tool/nombres/retocar.py` | Nombres de la base: `cambiar` (reales → retocados, los que se publican), `reales` (para peinar), `paquete` |
@@ -113,8 +114,8 @@ para el texto.
                (entrenando: ESTABLO, tú y todos tus peleadores; la ficha del principal se abre desde ahí)
 2 - Gimnasio   entrenamiento y campamento
 3 - Ranking    por ligas, con las más importantes primero
-Centro: móvil  15 apps (mensajes, prensa, redes, marcas, banco, promotora, agente, esquina,
-               negocios, clínica, agenda, logros, archivo, guía, ajustes)
+Centro: móvil  16 apps (mensajes, prensa, redes, marcas, banco, promotora, agente, esquina,
+               negocios, clínica, agenda, logros, archivo, tienda, guía, ajustes)
 ```
 Lo que está en el móvil no se repite en las pestañas. Las apps viven en otra ruta:
 se repintan escuchando `_revision`, que sube con cada `setState` de `_HomeScreenState`.

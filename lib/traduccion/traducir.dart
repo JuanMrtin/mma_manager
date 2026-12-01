@@ -117,11 +117,50 @@ class _Idioma {
     return r;
   }
 
+  /// El reloj de la narración del combate: "[R1 | 04:00] ".
+  static final RegExp _reloj = RegExp(r'^\[R\d+ \| \d+:\d+\] ');
+
   String _frase(String texto) {
+    // Lo narrado lleva delante el reloj, y detrás a veces otra frase que ya
+    // viene traducida (el público): cada cosa por su lado.
+    final String? reloj = _reloj.firstMatch(texto)?.group(0);
+    if (reloj != null) return '$reloj${_narrado(texto.substring(reloj.length))}';
     final String? una = _linea(texto);
     if (una != null) return una;
     if (texto.contains('\n')) return texto.split('\n').map((l) => _linea(l) ?? _porTrozos(l)).join('\n');
     return _porTrozos(texto);
+  }
+
+  String _narrado(String texto) {
+    if (texto.contains('\n')) return texto.split('\n').map(_narrado).join('\n');
+    // La que tenga más texto suyo en el diccionario, la frase entera o la primera
+    // parte: "{0} con {1}" casa con casi todo.
+    int mejor = _cuantoSuyo(texto);
+    int corte = -1;
+    for (int i = texto.indexOf('. '); i > 0; i = texto.indexOf('. ', i + 1)) {
+      final int n = _cuantoSuyo(texto.substring(0, i + 1));
+      if (n <= mejor) continue;
+      mejor = n;
+      corte = i;
+    }
+    if (corte > 0) {
+      final String resto = texto.substring(corte + 2);
+      return '${_linea(texto.substring(0, corte + 1))} ${_cuantoSuyo(resto) > 12 ? _linea(resto) : resto}';
+    }
+    final String? una = _linea(texto);
+    if (una != null) return una;
+    return _porTrozos(texto);
+  }
+
+  /// Cuánto texto fijo tiene lo que casa con [linea]. Cero, si nada.
+  int _cuantoSuyo(String linea) {
+    if (exacto.containsKey(linea) || sinMayusculas.containsKey(linea.toLowerCase())) return linea.length;
+    final String minus = linea.toLowerCase();
+    for (final p in plantillas) {
+      if (p.fijo.isNotEmpty && !minus.contains(p.fijo)) continue;
+      if (p.patron.hasMatch(linea)) return p.largo;
+    }
+    return 0;
   }
 
   /// Partida con " · ": cada trozo por su cuenta.

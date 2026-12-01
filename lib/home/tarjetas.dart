@@ -50,7 +50,7 @@ extension _Tarjetas on _HomeScreenState {
         Tx(_moneyAdMsg, style: AppTheme.body(size: 13)),
         const SizedBox(height: 10),
         CtaButton(
-          label: 'Ver anuncio: $rewardLabel',
+          label: AdService.etiqueta(rewardLabel),
           icon: Icons.play_circle_outline,
           height: 44,
           color: AppColors.gold,

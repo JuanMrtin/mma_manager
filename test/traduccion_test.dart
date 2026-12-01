@@ -304,4 +304,12 @@ void main() {
     expect(traducirA('en', 'Derribos o Clinch'), 'Takedowns or Clinch');
     expect(traducirA('en', 'Juan y Pedro'), 'Juan y Pedro', reason: 'los nombres no son del diccionario');
   });
+
+  test('la narración: el reloj delante y, detrás, otra frase ya traducida', () {
+    const r = '¡REVERSIÓN! Leo hace un puente con las caderas y barre a Marko, invirtiendo posiciones.';
+    expect(traducirA('pt', '[R1 | 04:00] $r'), '[R1 | 04:00] ${traducirA('pt', r)}');
+    expect(traducirA('en', '[R1 | 04:00] $r\nThe crowd roars.'), '[R1 | 04:00] ${traducirA('en', r)}\nThe crowd roars.');
+    expect(traducirA('pt', '[R2 | 01:00] Leo explota con las caderas y logra ponerse de pie. Clima elétrico. Já era.'),
+        '[R2 | 01:00] Leo explode com o quadril e consegue ficar de pé. Clima elétrico. Já era.');
+  });
 }

@@ -91,6 +91,8 @@ import 'world_sim.dart' show puedePelear;
 import 'widgets/rueda_prensa_screen.dart';
 import 'widgets/tarjeta_oficial.dart';
 import 'traduccion/traducir.dart';
+import 'compras.dart';
+import 'tienda_screen.dart';
 import 'tutorial.dart';
 import 'widgets/tutorial_ui.dart';
 import 'widgets/tx.dart';
@@ -161,6 +163,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   // ── El tutorial guiado (lib/tutorial.dart) ──
+
+  /// Se puede repetir la última derrota (lib/tienda_screen.dart).
+  bool _haySegunda = false;
 
   /// Asentando la pelea: el Inicio está debajo, pero no es lo que toca ver.
   bool _asentando = false;
@@ -389,6 +394,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _revisarPeleaInterrumpida());
+    SaveGame.haySegundaOportunidad().then((hay) {
+      if (mounted && hay) setState(() => _haySegunda = true);
+    });
 
     // Guardar nada mas arrancar la carrera. Sin esto, un jugador que crea el
     // peleador y cierra la app antes de su primera accion pierde la partida
@@ -639,6 +647,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     ? '${m.eventoDeLaPelea}  ·  Combate estelar, a 5 asaltos'
                     : '${m.eventoDeLaPelea}  ·  ${nombreDePosicion(m.posicionDe(opponent))}';
 
+    SaveGame.recordarAntesDeLaPelea(m); // por si hace falta una segunda oportunidad
     _applyStyleBoosts(player); // Activa bonus de estilo durante el combate
     m.prepararRival(); // sus dudas, si le noquearon hace poco
     _enPelea = true;
@@ -677,6 +686,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       if (resultEngine is FightEngine && resultEngine.isFinished) {
         Tutorial.instancia.informar('fuera');
         _asentando = true;
+        final bool perdida = !resultEngine.wonBy(player) && !resultEngine.isDraw && resultEngine.winMethod != 'NC';
+        await SaveGame.cerrarLaPelea(perdida: perdida);
+        if (!mounted) return;
+        _haySegunda = perdida && await SaveGame.haySegundaOportunidad();
+        if (!mounted) return;
         await _asentarPelea(resultEngine, player, opponent);
         _asentando = false;
         Tutorial.instancia.informar('asentada');
@@ -1909,8 +1923,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               descripcion:
                   'Has alcanzado el límite de deuda. Necesitas fondos de '
                   'emergencia para continuar tu carrera.\n\n'
-                  'Un anuncio salda la deuda y te deja $saldo para seguir.',
-              opcionA: 'VER ANUNCIO — RECIBIR $rewardLabel',
+                  '${traducir(Compras.vip ? 'Se salda la deuda y te quedan $saldo para seguir.' : 'Un anuncio salda la deuda y te deja $saldo para seguir.')}',
+              opcionA: Compras.vip ? 'Recibir $rewardLabel' : 'VER ANUNCIO — RECIBIR $rewardLabel',
               onA: () async {
                 await AdService.showRewarded(
                   context,
@@ -3006,7 +3020,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                     Icon(Icons.play_circle_outline, color: MmaColors.bloodRed, size: 13),
                     SizedBox(width: 6),
-                    Tx(t('watchAd20'),
+                    Tx(Compras.vip ? '20% de descuento' : t('watchAd20'),
                         style: TextStyle(color: MmaColors.bloodRed, fontSize: 11,
                             fontWeight: FontWeight.w900, letterSpacing: 0.5)),
                   ]),

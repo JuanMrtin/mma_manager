@@ -39,6 +39,8 @@ import 'widgets/anim.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/kit.dart';
 import 'widgets/sfx_hooks.dart';
+import 'compras.dart';
+import 'tienda_screen.dart';
 import 'tutorial.dart';
 import 'widgets/tutorial_ui.dart';
 import 'widgets/tx.dart';
@@ -80,7 +82,8 @@ class AdService {
   /// Nunca bloquea el arranque. Sin consentimiento donde hace falta (RGPD) no
   /// se pide ni un anuncio: lo dice `canRequestAds`, no un reloj.
   static Future<void> initialize() async {
-    if (!_soportado) return;
+    // Con la compra "Sin anuncios VIP" no se prepara ninguno.
+    if (!_soportado || Compras.vip) return;
     // Con el consentimiento de otra vez, los anuncios se preparan ya.
     await _arrancarSiSePuede();
     await _pedirConsentimiento();
@@ -144,7 +147,10 @@ class AdService {
 
   /// Hay un recompensado listo: para ofrecerlo sin que nadie lo haya pedido. En
   /// depuración sale la simulación.
-  static bool get hayRecompensado => kDebugMode || _rewardedAd != null;
+  static bool get hayRecompensado => kDebugMode || Compras.vip || _rewardedAd != null;
+
+  /// La etiqueta de un botón con recompensa: sin anuncios, solo lo que da.
+  static String etiqueta(String accion) => Compras.vip ? accion : 'Ver anuncio: $accion';
 
   static void _loadRewardedAd() {
     if (!_initialized || _isRewardedLoading || _rewardedAd != null) return;
@@ -198,6 +204,11 @@ class AdService {
     bool imprescindible = false,
     bool preguntar = false,
   }) async {
+    // Sin anuncios VIP: la recompensa, al momento.
+    if (Compras.vip) {
+      onRewarded();
+      return;
+    }
     Future<void> sinAnuncio() async {
       if (imprescindible) {
         onRewarded();
@@ -290,8 +301,8 @@ class AdService {
   static const Duration _interstitialCooldown = Duration(minutes: 5);
 
   static Future<void> showInterstitialIfNeeded(BuildContext context) async {
-    // Un anuncio no corta el tutorial guiado.
-    if (Tutorial.instancia.activo) return;
+    // Un anuncio no corta el tutorial guiado, y con VIP no hay.
+    if (Tutorial.instancia.activo || Compras.vip) return;
     final ultimo = _lastInterstitialAt;
     if (ultimo != null &&
         DateTime.now().difference(ultimo) < _interstitialCooldown) {
@@ -441,6 +452,8 @@ void main() async {
   };
 
   await AppPrefs.cargar();
+  await Compras.instancia.cargar();
+  await SaveGame.cargarRanura();
   // Renombrados locales del jugador: se cargan antes de pintar nada para que
   // el menú y las ligas salgan ya con los nombres que él haya puesto.
   await cargarIdioma();
@@ -452,6 +465,7 @@ void main() async {
   runApp(const MMAManagerApp());
   // Después de arrancar: una red lenta no puede dejar la app en negro.
   unawaited(AdService.initialize());
+  unawaited(Compras.instancia.conectar());
 }
 
 /// El nombre del juego, tal como se escribe en todas partes.
@@ -650,6 +664,36 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                           ),
                         ] else
                           CtaButton(label: 'Nueva partida', icon: Icons.play_arrow, onPressed: _startNewGame),
+                        const SizedBox(height: 10),
+                        Row(children: [
+                          if (Compras.instancia.tiene(Articulo.partidas)) ...[
+                            Expanded(
+                              child: GhostButton(
+                                key: const Key('misPartidas'),
+                                label: 'Mis partidas',
+                                icon: Icons.save,
+                                height: 44,
+                                onPressed: () async {
+                                  await abrirPartidas(context);
+                                  if (mounted) _checkSave();
+                                },
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                          ],
+                          Expanded(
+                            child: GhostButton(
+                              key: const Key('tiendaDelMenu'),
+                              label: 'Tienda',
+                              icon: Icons.shopping_bag,
+                              height: 44,
+                              onPressed: () async {
+                                await abrirTienda(context);
+                                if (mounted) _checkSave();
+                              },
+                            ),
+                          ),
+                        ]),
                       ],
                     ),
                   ),
@@ -871,11 +915,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     'bjj': Icons.water_drop,
   };
 
-  static const List<String> _nationalities = [
- 'España','Brasil','EE.UU.','Rusia','Japón','Corea del Sur',
- 'Polonia','Reino Unido','Rep. Checa','Irlanda','México','Kazajistán',
- 'Georgia','Francia','Australia','Canadá','Daguestán','Chechenya',
-  ];
+  static const List<String> _nationalities = kNacionalidades;
 
   @override
   void dispose() {
@@ -3273,7 +3313,10 @@ class SettingsScreen extends StatefulWidget {
   /// Vuelve a lanzar el tutorial guiado. Solo dentro de una carrera.
   final VoidCallback? alRepetirTutorial;
 
-  const SettingsScreen({super.key, this.alCambiarIdioma, this.alRepetirTutorial});
+  /// Guarda y vuelve al menú. Solo dentro de una partida.
+  final Future<void> Function()? alSalirAlMenu;
+
+  const SettingsScreen({super.key, this.alCambiarIdioma, this.alRepetirTutorial, this.alSalirAlMenu});
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
@@ -3458,6 +3501,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 onPressed: widget.alRepetirTutorial,
               ),
             ],
+            if (widget.alSalirAlMenu != null) ...[
+              const SizedBox(height: 8),
+              GhostButton(
+                key: const Key('salirAlMenu'),
+                label: 'Guardar y salir al menú',
+                icon: Icons.logout,
+                onPressed: () async {
+                  await widget.alSalirAlMenu!();
+                  if (!context.mounted) return;
+                  Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
+                      MaterialPageRoute<void>(builder: (_) => const MainMenuScreen()), (_) => false);
+                },
+              ),
+            ],
+            const SizedBox(height: 10),
+            AppTheme.sectionHeader('Compras'),
+            GhostButton(
+              key: const Key('restaurarComprasAjustes'),
+              label: 'Restaurar compras',
+              icon: Icons.restore,
+              onPressed: Compras.instancia.disponible
+                  ? () async {
+                      await Compras.instancia.restaurar();
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(Compras.instancia.aviso)));
+                    }
+                  : null,
+            ),
             const SizedBox(height: 10),
             AppTheme.sectionHeader('Editor de nombres'),
             _fila(
@@ -3528,3 +3599,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 }
+
+/// Los países que se pueden elegir.
+const List<String> kNacionalidades = [
+ 'España','Brasil','EE.UU.','Rusia','Japón','Corea del Sur',
+ 'Polonia','Reino Unido','Rep. Checa','Irlanda','México','Kazajistán',
+ 'Georgia','Francia','Australia','Canadá','Daguestán','Chechenya',
+  ];

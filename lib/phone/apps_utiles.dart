@@ -360,7 +360,7 @@ class _CalendarioDeAgendaState extends State<CalendarioDeAgenda> {
       ),
       if (dia > 0) ...[
         const SizedBox(height: 10),
-        Text('${traducir('Día')} $dia ${_meses[mes - 1]}', style: _t(13, color: AppColors.muted, weight: FontWeight.w700)),
+        Text('${traducir('Día')} $dia ${traducir(_meses[mes - 1])}', style: _t(13, color: AppColors.muted, weight: FontWeight.w700)),
         const SizedBox(height: 4),
         if (delDia.isEmpty)
           Tx('Nada este día.', style: _t(13, color: AppColors.muted))

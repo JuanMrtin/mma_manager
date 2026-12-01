@@ -900,12 +900,6 @@ const Map<String, Map<String, List<String>>> _narr = {
   },
 
   // ── Zonas de corte ──────────────────────────────────────────────────────
-  'cutSpot': {
-    'es': ['ceja izquierda', 'ceja derecha', 'nariz', 'pómulo', 'frente'],
-    'en': ['left eyebrow', 'right eyebrow', 'nose', 'cheekbone', 'forehead'],
-    'pt': ['sobrancelha esquerda', 'sobrancelha direita', 'nariz',
-           'maçã do rosto', 'testa'],
-  },
   // ── Clinch ──────────────────────────────────────────────────────────────
   'clinch': {
     'es': [
