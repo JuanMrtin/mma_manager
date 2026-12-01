@@ -1,5 +1,6 @@
 """Los iconos de las compras para Play Console (512 x 512, PNG de 32 bits, sin
-texto ni marca): la jaula del icono y el símbolo de cada compra.
+texto ni marca): el fondo del icono y el símbolo de cada compra. Google los
+recorta en hexágono, así que el símbolo va en el centro y no hay marco.
 
 Uso, desde la raíz:  FLUTTER_ROOT=C:/dev/flutter python -X utf8 tool/tienda/build_iconos.py
 """
@@ -38,7 +39,6 @@ def glifo(nombre):
 def svg(producto):
     nombre, fondo, color = PRODUCTOS[producto]
     t = arte.TINTA
-    marco = 'url(#oro)' if fondo != 'noche' else '#ff2438'
     g = glifo(nombre)
 
     def simbolo(x, y, cuerpo):
@@ -59,8 +59,7 @@ def svg(producto):
             f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">{arte.defs()}'
             f'<radialGradient id="verde"><stop offset="0" stop-color="#4be38a"/><stop offset=".6" stop-color="#12a150"/><stop offset="1" stop-color="#064d26"/></radialGradient>'
             f'<rect width="1024" height="1024" fill="url(#{fondo})"/>{arte.rayos(512, 512, 18, 900, "#fff", .12)}'
-            f'<polygon points="{arte.octogono(512, 512, 490)}" fill="{t}"/><polygon points="{arte.octogono(512, 512, 466)}" fill="{marco}"/>'
-            f'<polygon points="{arte.octogono(512, 512, 424)}" fill="{t}"/><polygon points="{arte.octogono(512, 512, 408)}" fill="url(#{fondo})"/>'
+            # Sin marco: Google lo recorta en hexágono.
             f'{dentro}</svg>')
 
 
