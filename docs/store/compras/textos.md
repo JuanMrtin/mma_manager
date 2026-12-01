@@ -10,7 +10,7 @@ Nombre: 55 caracteres como mucho. Descripción: entre 50 y 200. El icono de cada
 - PT: VIP sem anúncios
   Jogue sem nenhum anúncio e receba as recompensas na hora, para sempre e em todas as suas carreiras.
 
-## editor_peleador (2,99 €)
+## editor_peleador (1,99 €)
 - ES: Editor de tu peleador
   Cambia el nombre, el apodo, el país, el estilo y los atributos de tu peleador, hasta su techo, siempre que quieras.
 - EN: Fighter editor
@@ -26,7 +26,7 @@ Nombre: 55 caracteres como mucho. Descripción: entre 50 y 200. El icono de cada
 - PT: Três carreiras ao mesmo tempo
   Leve três carreiras ao mesmo tempo, para sempre: um lutador, um treinador e um promotor, sem apagar nada.
 
-## rejuvenecer (1,99 €)
+## rejuvenecer (0,99 €)
 - ES: Rejuvenecer
   Tu peleador vuelve a los 18 años con sus habilidades, su récord y sus cinturones, y con el cuerpo nuevo. Un uso.
 - EN: Rejuvenate

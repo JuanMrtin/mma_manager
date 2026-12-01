@@ -87,9 +87,9 @@ Código en `lib/compras.dart` y `lib/tienda_screen.dart`. Los identificadores no
 | ID del producto | Tipo | Precio | Nombre |
 |---|---|---|---|
 | `vip_sin_anuncios` | permanente | 2,99 € | Sin anuncios VIP |
-| `editor_peleador` | permanente | 2,99 € | Editor de tu peleador |
+| `editor_peleador` | permanente | 1,99 € | Editor de tu peleador |
 | `tres_partidas` | permanente | 1,99 € | Tres partidas a la vez |
-| `rejuvenecer` | de usar | 1,99 € | Rejuvenecer |
+| `rejuvenecer` | de usar | 0,99 € | Rejuvenecer |
 | `segunda_oportunidad` | de usar | 0,49 € | Segunda oportunidad |
 | `segunda_oportunidad_3` | de usar | 0,99 € | Tres segundas oportunidades |
 | `puesta_a_punto` | de usar | 0,49 € | Puesta a punto |
