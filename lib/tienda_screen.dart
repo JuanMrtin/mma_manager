@@ -22,6 +22,8 @@ IconData iconoDelArticulo(Articulo a) => switch (a) {
       Articulo.segunda || Articulo.segunda3 => Icons.replay,
       Articulo.puesta => Icons.healing,
       Articulo.bolsa => Icons.payments,
+      Articulo.packLeyenda => Icons.emoji_events,
+      Articulo.packCombate => Icons.sports_mma,
     };
 
 class TiendaScreen extends StatefulWidget {
@@ -157,14 +159,15 @@ class _TiendaScreenState extends State<TiendaScreen> {
   Widget _fila(Articulo a) {
     final Compras c = Compras.instancia;
     final bool tienes = a.permanente && c.tiene(a);
-    final int n = a.permanente || a == Articulo.segunda3 ? 0 : c.cuantos(a);
+    final int n = a.permanente || a == Articulo.segunda3 || a.esPack ? 0 : c.cuantos(a);
+    final int ahorro = tienes ? 0 : c.ahorroDe(a);
     final String? precio = c.precioDe(a);
     final String? no = n > 0 ? _porQueNo(a) : null;
-    final Color color = a.permanente ? AppColors.gold : AppTheme.skin.ink;
+    final Color color = a.permanente || a.esPack ? AppColors.gold : AppTheme.skin.ink;
     return OctaCard(
       key: Key('articulo-${a.id}'),
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      border: a.permanente ? AppColors.gold.withValues(alpha: 0.45) : null,
+      border: a.permanente || a.esPack ? AppColors.gold.withValues(alpha: 0.45) : null,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Icon(iconoDelArticulo(a), color: color, size: 22),
@@ -178,7 +181,25 @@ class _TiendaScreenState extends State<TiendaScreen> {
           ),
           if (tienes) const Icon(Icons.check_circle, color: AppColors.success, size: 20),
           if (n > 0) TagChip('x$n', color: AppColors.success),
+          if (ahorro > 0) TagChip('-$ahorro%', color: AppColors.success),
         ]),
+        if (a.esPack) ...[
+          const SizedBox(height: 8),
+          for (final e in a.contenido.entries)
+            Padding(
+              padding: const EdgeInsets.only(left: 32, bottom: 4),
+              child: Row(children: [
+                Icon(iconoDelArticulo(e.key), size: 15, color: e.key.permanente ? AppColors.gold : AppColors.silver),
+                const SizedBox(width: 8),
+                Expanded(
+                    child: Tx(nombreDelArticulo(e.key), style: AppTheme.body(size: 12.5, color: AppColors.text))),
+                if (e.key.permanente && c.tiene(e.key) && !tienes)
+                  Tx('Ya lo tienes', style: AppTheme.body(size: 11, color: AppColors.muted))
+                else if (!e.key.permanente)
+                  Tx('x${e.value}', style: AppTheme.stat(size: 14, color: AppColors.text)),
+              ]),
+            ),
+        ],
         const SizedBox(height: 10),
         if (tienes && a == Articulo.partidas)
           GhostButton(
@@ -214,8 +235,8 @@ class _TiendaScreenState extends State<TiendaScreen> {
             label: c.comprando == a ? 'Un momento' : (precio ?? 'No disponible'),
             icon: precio == null ? null : Icons.shopping_bag,
             height: 42,
-            color: a.permanente ? AppColors.gold : null,
-            onColor: a.permanente ? AppColors.bg : null,
+            color: a.permanente || a.esPack ? AppColors.gold : null,
+            onColor: a.permanente || a.esPack ? AppColors.bg : null,
             onPressed: precio == null || c.comprando != null ? null : () => c.comprar(a),
           ),
         if (n > 0 && precio != null) ...[
@@ -244,6 +265,8 @@ class _TiendaScreenState extends State<TiendaScreen> {
             child: Tx('La tienda no está disponible ahora. Lo que ya tienes se puede usar igual.',
                 style: AppTheme.body(size: 12.5, color: AppColors.muted)),
           ),
+        AppTheme.sectionHeader('Packs'),
+        for (final a in const [Articulo.packLeyenda, Articulo.packCombate]) _fila(a),
         AppTheme.sectionHeader('Para siempre'),
         for (final a in const [Articulo.vip, Articulo.partidas, Articulo.editor]) _fila(a),
         AppTheme.sectionHeader('Para esta partida'),

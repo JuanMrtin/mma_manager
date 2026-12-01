@@ -842,3 +842,27 @@ PT: reduzir para {0} dias
 ES: en {0} días
 EN: in {0} days
 PT: em {0} dias
+
+ES: Pack Leyenda
+EN: Legend Pack
+PT: Pacote Lenda
+
+ES: Pack de combate
+EN: Fight Pack
+PT: Pacote de Luta
+
+ES: Todo lo permanente y una buena reserva para usar cuando quieras.
+EN: Everything permanent plus a good stock to use whenever you want.
+PT: Tudo o que é permanente e uma boa reserva para usar quando quiser.
+
+ES: Para las malas rachas: se guarda y lo usas cuando te haga falta.
+EN: For rough patches: it is kept and you use it when you need it.
+PT: Para as fases ruins: fica guardado e você usa quando precisar.
+
+ES: Ya lo tienes
+EN: You own it
+PT: Você já tem
+
+ES: Packs
+EN: Packs
+PT: Pacotes

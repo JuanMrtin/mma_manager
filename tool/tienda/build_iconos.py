@@ -29,6 +29,8 @@ PRODUCTOS = {
     'segunda_oportunidad_3': ('replay', 'fuego', '#fff'),
     'puesta_a_punto': ('healing', 'verde', '#fff'),
     'bolsa_campeon': ('payments', 'noche', 'url(#oro)'),
+    'pack_leyenda': ('emoji_events', 'fuego', 'url(#oro)'),
+    'pack_combate': ('sports_mma', 'azul', 'url(#oro)'),
 }
 
 

@@ -6912,3 +6912,13 @@ Versión 1.0.0 (5). `test/compras_test.dart`.
   pintarse. "Pómulo" pasa a "mejilla" ("en la pómulo").
 - Sin traducir: recinto y mes en la noche de tu evento, "en N días" en la barra del tiempo y el mes de la
   agenda.
+
+## Los packs (1 de diciembre de 2026, versión 6)
+
+- **Pack Leyenda** (permanente, 6,99 €): VIP, editor, tres partidas, 2 rejuvenecer, 3 segundas oportunidades,
+  3 puestas a punto y 2 bolsas. Al restaurarlo en otro móvil vuelve solo lo permanente: lo de usar se da una
+  vez, al comprarlo (`CompraDeTienda.restaurada`).
+- **Pack de combate** (de usar, 2,99 €, repetible): un rejuvenecer, 3 segundas, 3 puestas y una bolsa.
+- El ahorro que se enseña se calcula con los precios que da la tienda y sin contar lo permanente que ya se
+  tiene (`Compras.ahorroDe`). Si no compensa, no sale.
+- Precios bajados por el jugador: editor a 1,99 € y rejuvenecer a 0,99 €.

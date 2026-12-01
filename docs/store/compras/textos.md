@@ -65,3 +65,19 @@ Nombre: 55 caracteres como mucho. Descripción: entre 50 y 200. El icono de cada
   In-game money to match your level: about six of your purses at once. One use.
 - PT: Bolsa do campeão
   Dinheiro do jogo conforme o seu nível: umas seis bolsas das suas, de uma vez. Um uso.
+
+## pack_leyenda (6,99 €)
+- ES: Pack Leyenda
+  Sin anuncios VIP, editor y tres partidas para siempre, más 2 rejuvenecer, 3 segundas oportunidades, 3 puestas a punto y 2 bolsas.
+- EN: Legend Pack
+  Ad-free VIP, fighter editor and three careers forever, plus 2 rejuvenates, 3 second chances, 3 full recoveries and 2 purses.
+- PT: Pacote Lenda
+  VIP sem anúncios, editor e três carreiras para sempre, mais 2 rejuvenescer, 3 segundas chances, 3 recuperações e 2 bolsas.
+
+## pack_combate (2,99 €)
+- ES: Pack de combate
+  Un rejuvenecer, 3 segundas oportunidades, 3 puestas a punto y una bolsa del campeón, para usarlos cuando quieras.
+- EN: Fight Pack
+  One rejuvenate, 3 second chances, 3 full recoveries and one champion's purse, to use whenever you want.
+- PT: Pacote de Luta
+  Um rejuvenescer, 3 segundas chances, 3 recuperações totais e uma bolsa do campeão, para usar quando quiser.

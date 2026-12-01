@@ -5,7 +5,7 @@ puedes hacer tú (cuentas, claves, capturas) y el APK/AAB, que se construye al f
 
 ## 1. Ya hecho en el código
 - [x] `applicationId` y `namespace` **`com.bestar.mma`** (no se puede cambiar una vez publicada).
-- [x] Versión `1.0.0+5` en `pubspec.yaml` (nombre 1.0.0, código 5). Súbela en cada envío a la tienda.
+- [x] Versión `1.0.0+6` en `pubspec.yaml` (nombre 1.0.0, código 6). Súbela en cada envío a la tienda.
 - [x] Firma de release leída de `android/key.properties` (plantilla: `android/key.properties.example`).
       `key.properties` y los `.jks` están en `android/.gitignore`. **El AAB no se construye sin la clave
       buena**: falla con un aviso en vez de firmarse con la de depuración. El APK de pruebas sí.
@@ -94,10 +94,12 @@ Código en `lib/compras.dart` y `lib/tienda_screen.dart`. Los identificadores no
 | `segunda_oportunidad_3` | de usar | 0,99 € | Tres segundas oportunidades |
 | `puesta_a_punto` | de usar | 0,49 € | Puesta a punto |
 | `bolsa_campeon` | de usar | 0,99 € | Bolsa del campeón |
+| `pack_leyenda` | permanente | 6,99 € | Pack Leyenda (desde la versión 6) |
+| `pack_combate` | de usar | 2,99 € | Pack de combate (desde la versión 6) |
 
 - [ ] Perfil de pagos de comerciante en Play Console (datos bancarios y fiscales: solo tú).
 - [ ] Sube el AAB 5 a una prueba: sin un AAB con el permiso de facturación no deja crear productos.
-- [ ] Monetizar → Productos → Productos únicos: crea los ocho con esos ID y **actívalos**. En Google todos
+- [ ] Monetizar → Productos → Productos únicos: crea los diez con esos ID y **actívalos**. En Google todos
       son "producto único"; que se gasten o no lo decide el juego.
 - [ ] Configuración → Pruebas de licencia: añade tu correo, y compra cada uno sin que te cobren.
 - [ ] iOS: los mismos ID en App Store Connect (consumible o no consumible).

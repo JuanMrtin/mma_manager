@@ -24,6 +24,12 @@ import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/tienda_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+const Map<String, double> _valores = {
+  'vip_sin_anuncios': 2.99, 'editor_peleador': 1.99, 'tres_partidas': 1.99, 'rejuvenecer': 0.99,
+  'segunda_oportunidad': 0.49, 'segunda_oportunidad_3': 0.99, 'puesta_a_punto': 0.49, 'bolsa_campeon': 0.99,
+  'pack_leyenda': 6.99, 'pack_combate': 2.99,
+};
+
 class _Pasarela implements PasarelaDeCompras {
   final _c = StreamController<List<CompraDeTienda>>.broadcast();
   final List<String> completadas = [];
@@ -37,7 +43,7 @@ class _Pasarela implements PasarelaDeCompras {
   @override
   Future<bool> disponible() async => hay;
   @override
-  Future<List<ProductoDeTienda>> productos(Set<String> ids) async => [for (final i in ids) ProductoDeTienda(i, '0,99 €')];
+  Future<List<ProductoDeTienda>> productos(Set<String> ids) async => [for (final i in ids) ProductoDeTienda(i, '${_valores[i]} €', valor: _valores[i]!)];
   @override
   Future<bool> comprar(ProductoDeTienda p, {required bool consumible}) async => abre;
   @override
@@ -152,7 +158,7 @@ void main() {
   group('la tienda', () {
     test('una permanente se queda, y sobrevive a cerrar la app', () async {
       await c.conectar(tienda);
-      expect(c.precioDe(Articulo.vip), '0,99 €');
+      expect(c.precioDe(Articulo.vip), '2.99 €');
       await c.comprar(Articulo.vip);
       expect(c.comprando, Articulo.vip);
       tienda.manda(_hecha(Articulo.vip, 'p1'));
@@ -227,6 +233,55 @@ void main() {
       tienda.manda(_hecha(Articulo.partidas, 'viejo'));
       await _espera();
       expect(c.tiene(Articulo.partidas), isTrue);
+    });
+
+    test('el Pack Leyenda da lo permanente y lo de usar', () async {
+      await c.conectar(tienda);
+      tienda.manda(_hecha(Articulo.packLeyenda, 'p1'));
+      await _espera();
+      expect(Compras.vip, isTrue);
+      expect(c.tiene(Articulo.editor) && c.tiene(Articulo.partidas) && c.tiene(Articulo.packLeyenda), isTrue);
+      expect([for (final a in [Articulo.rejuvenecer, Articulo.segunda, Articulo.puesta, Articulo.bolsa]) c.cuantos(a)],
+          [2, 3, 3, 2]);
+      // La tienda lo vuelve a mandar: nada se repite.
+      tienda.manda(_hecha(Articulo.packLeyenda, 'p1'));
+      await _espera();
+      expect(c.cuantos(Articulo.rejuvenecer), 2);
+      await c.comprar(Articulo.packLeyenda);
+      expect(c.comprando, isNull, reason: 'se compra una vez');
+    });
+
+    test('restaurar el Pack Leyenda en otro móvil devuelve solo lo permanente', () async {
+      await c.conectar(tienda);
+      tienda.manda(const CompraDeTienda('pack_leyenda', EstadoDeCompra.hecha, pedido: 'p1', restaurada: true));
+      await _espera();
+      expect(Compras.vip && c.tiene(Articulo.editor) && c.tiene(Articulo.partidas), isTrue);
+      expect(c.cuantos(Articulo.rejuvenecer), 0);
+    });
+
+    test('el Pack de combate se puede repetir, y se entrega aunque llegue al restaurar', () async {
+      await c.conectar(tienda);
+      tienda
+        ..manda(_hecha(Articulo.packCombate, 'p1'))
+        ..manda(const CompraDeTienda('pack_combate', EstadoDeCompra.hecha, pedido: 'p2', restaurada: true));
+      await _espera();
+      expect([for (final a in [Articulo.rejuvenecer, Articulo.segunda, Articulo.puesta, Articulo.bolsa]) c.cuantos(a)],
+          [2, 6, 6, 2]);
+      expect(Compras.vip, isFalse);
+    });
+
+    test('el ahorro de un pack es el de verdad, y no cuenta lo que ya tienes', () async {
+      await c.conectar(tienda);
+      // 2,99 + 1,99 + 1,99 + 2 x 0,99 + 0,99 + 3 x 0,49 + 2 x 0,99 = 13,39.
+      expect(c.ahorroDe(Articulo.packLeyenda), 47);
+      expect(c.ahorroDe(Articulo.packCombate), 32); // 4,44
+      tienda
+        ..manda(_hecha(Articulo.vip, 'a'))
+        ..manda(_hecha(Articulo.editor, 'b'))
+        ..manda(_hecha(Articulo.partidas, 'c'));
+      await _espera();
+      expect(c.ahorroDe(Articulo.packLeyenda), 0, reason: 'ya no compensa: 6,42 suelto');
+      expect(c.ahorroDe(Articulo.bolsa), 0);
     });
 
     test('sin tienda no se compra, pero lo que hay sigue ahí', () async {

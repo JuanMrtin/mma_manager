@@ -6,6 +6,8 @@
 //   restauran al reinstalar.
 // - Las de usar van a un saldo del móvil y se gastan al usarlas: si la app se
 //   cierra a mitad de una compra, no se pierde nada.
+// - Los packs traen de las dos. Lo permanente se restaura; lo de usar de un pack
+//   se da una sola vez, al comprarlo.
 // - Nada de premios al azar, y el juego se acaba entero sin pagar.
 //
 // `PasarelaDeCompras` separa la tienda de verdad de las pruebas.
@@ -28,16 +30,37 @@ enum Articulo {
   segunda('segunda_oportunidad'),
   segunda3('segunda_oportunidad_3'),
   puesta('puesta_a_punto'),
-  bolsa('bolsa_campeon');
+  bolsa('bolsa_campeon'),
+  packLeyenda('pack_leyenda', permanente: true),
+  packCombate('pack_combate');
 
   /// El identificador en la tienda. No se cambia una vez creado allí.
   final String id;
   final bool permanente;
   const Articulo(this.id, {this.permanente = false});
 
-  /// En qué se convierte al comprarlo, y cuántos.
-  Articulo get da => this == Articulo.segunda3 ? Articulo.segunda : this;
-  int get unidades => this == Articulo.segunda3 ? 3 : 1;
+  bool get esPack => this == Articulo.packLeyenda || this == Articulo.packCombate;
+
+  /// Lo que se recibe al comprarlo.
+  Map<Articulo, int> get contenido => switch (this) {
+        Articulo.segunda3 => const {Articulo.segunda: 3},
+        Articulo.packLeyenda => const {
+            Articulo.vip: 1,
+            Articulo.editor: 1,
+            Articulo.partidas: 1,
+            Articulo.rejuvenecer: 2,
+            Articulo.segunda: 3,
+            Articulo.puesta: 3,
+            Articulo.bolsa: 2,
+          },
+        Articulo.packCombate => const {
+            Articulo.rejuvenecer: 1,
+            Articulo.segunda: 3,
+            Articulo.puesta: 3,
+            Articulo.bolsa: 1,
+          },
+        _ => {this: 1},
+      };
 
   static Articulo? deId(String id) => values.where((a) => a.id == id).firstOrNull;
 }
@@ -52,6 +75,8 @@ String nombreDelArticulo(Articulo a) => switch (a) {
       Articulo.segunda3 => 'Tres segundas oportunidades',
       Articulo.puesta => 'Puesta a punto',
       Articulo.bolsa => 'Bolsa del campeón',
+      Articulo.packLeyenda => 'Pack Leyenda',
+      Articulo.packCombate => 'Pack de combate',
     };
 
 String descripcionDelArticulo(Articulo a) => switch (a) {
@@ -63,13 +88,18 @@ String descripcionDelArticulo(Articulo a) => switch (a) {
       Articulo.segunda3 => 'Tres segundas oportunidades, para cuando hagan falta.',
       Articulo.puesta => 'Fatiga, lesión y suspensión médica, a cero.',
       Articulo.bolsa => 'Dinero según tu nivel: unas seis bolsas de las tuyas.',
+      Articulo.packLeyenda => 'Todo lo permanente y una buena reserva para usar cuando quieras.',
+      Articulo.packCombate => 'Para las malas rachas: se guarda y lo usas cuando te haga falta.',
     };
 
 class ProductoDeTienda {
   final String id;
   final String precio;
+
+  /// El precio en número, para comparar los packs. Cero, si no se sabe.
+  final double valor;
   final Object? detalle;
-  const ProductoDeTienda(this.id, this.precio, [this.detalle]);
+  const ProductoDeTienda(this.id, this.precio, {this.valor = 0, this.detalle});
 }
 
 enum EstadoDeCompra { pendiente, hecha, fallida, cancelada }
@@ -81,7 +111,10 @@ class CompraDeTienda {
   final String? pedido;
   final EstadoDeCompra estado;
   final Object? detalle;
-  const CompraDeTienda(this.producto, this.estado, {this.pedido, this.detalle});
+
+  /// Ya se entregó en su día (aquí o en otro móvil): solo se devuelve lo permanente.
+  final bool restaurada;
+  const CompraDeTienda(this.producto, this.estado, {this.pedido, this.detalle, this.restaurada = false});
 }
 
 abstract class PasarelaDeCompras {
@@ -112,6 +145,8 @@ class PasarelaReal implements PasarelaDeCompras {
             // Con un código promocional no hay número de pedido: vale su recibo.
             pedido: (d.purchaseID ?? '').isNotEmpty ? d.purchaseID : d.verificationData.serverVerificationData,
             detalle: d,
+            // En Android, sin confirmar es que nunca se llegó a entregar.
+            restaurada: d.status == PurchaseStatus.restored && !(Platform.isAndroid && d.pendingCompletePurchase),
           ),
       ]);
 
@@ -121,7 +156,7 @@ class PasarelaReal implements PasarelaDeCompras {
   @override
   Future<List<ProductoDeTienda>> productos(Set<String> ids) async {
     final r = await _iap.queryProductDetails(ids);
-    return [for (final d in r.productDetails) ProductoDeTienda(d.id, d.price, d)];
+    return [for (final d in r.productDetails) ProductoDeTienda(d.id, d.price, valor: d.rawPrice, detalle: d)];
   }
 
   @override
@@ -177,7 +212,24 @@ class Compras extends ChangeNotifier {
   String aviso = '';
 
   bool tiene(Articulo a) => _permanentes.contains(a.id);
-  int cuantos(Articulo a) => _saldo[a.da.id] ?? 0;
+  int cuantos(Articulo a) => _saldo[(a == Articulo.segunda3 ? Articulo.segunda : a).id] ?? 0;
+
+  /// Lo que se ahorra con un pack frente a comprarlo suelto, en tanto por ciento.
+  /// No cuenta lo permanente que ya se tiene. Cero, si no compensa o no se sabe.
+  int ahorroDe(Articulo a) {
+    final double pack = _productos[a.id]?.valor ?? 0;
+    if (!a.esPack || pack <= 0) return 0;
+    double suelto = 0;
+    for (final e in a.contenido.entries) {
+      if (e.key.permanente && tiene(e.key)) continue;
+      // Tres segundas sueltas salen más baratas en su pack.
+      final bool deTres = e.key == Articulo.segunda && e.value == 3;
+      final double v = _productos[(deTres ? Articulo.segunda3 : e.key).id]?.valor ?? 0;
+      if (v <= 0) return 0;
+      suelto += v * (deTres ? 1 : e.value);
+    }
+    return suelto <= pack ? 0 : ((1 - pack / suelto) * 100).floor();
+  }
   String? precioDe(Articulo a) => _productos[a.id]?.precio;
 
   static bool get vip => instancia.tiene(Articulo.vip);
@@ -285,7 +337,7 @@ class Compras extends ChangeNotifier {
         case EstadoDeCompra.fallida:
           aviso = 'No se ha podido comprar. Prueba más tarde.';
         case EstadoDeCompra.hecha:
-          if (a != null) await _entregar(a, c.pedido);
+          if (a != null) await _entregar(a, c.pedido, soloLoPermanente: c.restaurada);
       }
       if (c.estado != EstadoDeCompra.pendiente) {
         try {
@@ -301,18 +353,26 @@ class Compras extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> _entregar(Articulo a, String? pedido) async {
-    if (a.permanente) {
-      if (_permanentes.add(a.id)) aviso = 'Gracias. Ya lo tienes.';
-    } else {
+  Future<void> _entregar(Articulo a, String? pedido, {bool soloLoPermanente = false}) async {
+    bool algo = a.permanente && _permanentes.add(a.id);
+    for (final b in a.contenido.keys) {
+      if (b.permanente && _permanentes.add(b.id)) algo = true;
+    }
+    final bool yaDado = pedido != null && pedido.isNotEmpty && _hechas.contains(pedido);
+    // Un pack permanente restaurado no repite lo de usar; lo que es solo de usar
+    // no se restaura: si llega, es que faltaba por entregar.
+    if (!yaDado && !(soloLoPermanente && a.permanente)) {
+      for (final e in a.contenido.entries) {
+        if (e.key.permanente) continue;
+        _saldo[e.key.id] = (_saldo[e.key.id] ?? 0) + e.value;
+        algo = true;
+      }
       if (pedido != null && pedido.isNotEmpty) {
-        if (_hechas.contains(pedido)) return;
         _hechas.add(pedido);
         if (_hechas.length > 200) _hechas.removeAt(0);
       }
-      _saldo[a.da.id] = (_saldo[a.da.id] ?? 0) + a.unidades;
-      aviso = 'Gracias. Ya lo tienes.';
     }
+    if (algo) aviso = 'Gracias. Ya lo tienes.';
     await _guardar();
   }
 
@@ -320,7 +380,7 @@ class Compras extends ChangeNotifier {
   Future<bool> gastar(Articulo a) async {
     final int n = cuantos(a);
     if (n <= 0) return false;
-    _saldo[a.da.id] = n - 1;
+    _saldo[(a == Articulo.segunda3 ? Articulo.segunda : a).id] = n - 1;
     await _guardar();
     notifyListeners();
     return true;
@@ -328,7 +388,7 @@ class Compras extends ChangeNotifier {
 
   /// Devuelve uno que al final no se ha podido usar.
   Future<void> devolver(Articulo a) async {
-    _saldo[a.da.id] = cuantos(a) + 1;
+    _saldo[(a == Articulo.segunda3 ? Articulo.segunda : a).id] = cuantos(a) + 1;
     await _guardar();
     notifyListeners();
   }
