@@ -9,10 +9,10 @@ extension _Marco on _HomeScreenState {
     final liga = m.ligaDelJugador;
 
     return Container(
-      height: 50,
+      height: 52,
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 0),
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: AppColors.border)),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: skin.primary.withValues(alpha: 0.55), width: 2)),
       ),
       child: Row(children: [
         // Entrenando eres el entrenador: la etiqueta dice tu rol y, si llevas
@@ -20,20 +20,9 @@ extension _Marco on _HomeScreenState {
         if (m.entrenando)
           ChipDeRol(manager: m, actual: Rol.gimnasio, texto: 'Entrenador', alElegir: _irAlRol)
         else
-        Transform(
-          transform: Matrix4.skewX(-0.2),
-          alignment: Alignment.center,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-            color: skin.primary,
-            child: Transform(
-              transform: Matrix4.skewX(0.2),
-              alignment: Alignment.center,
-              child: Tx(liga?.siglas ?? 'LIBRE',
-                  style: AppTheme.display(size: 14, color: skin.onPrimary, spacing: 0.8)),
-            ),
+          RotuloInclinado(
+            child: Tx(liga?.siglas ?? 'LIBRE', style: AppTheme.display(size: 14, color: skin.onPrimary, spacing: 0.8)),
           ),
-        ),
         const SizedBox(width: 10),
         Expanded(
           child: Tx(m.currentDate,
@@ -63,48 +52,11 @@ extension _Marco on _HomeScreenState {
   /// color de la promotora y el móvil en el centro.
   Widget _barraNavegacion() {
     final m = widget.manager;
-    final skin = AppTheme.skin;
 
-    Widget celda(int i, IconData icono, String texto, {bool punto = false}) {
-      final bool activa = i == _selectedIndex;
-      return Expanded(
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => _onItemTapped(i),
-          child: AnimatedContainer(
-            duration: AppMotion.of(context, AppMotion.quick),
-            color: activa ? skin.primary : Colors.transparent,
-            alignment: Alignment.center,
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Stack(clipBehavior: Clip.none, children: [
-                Icon(icono, size: 20, color: activa ? skin.onPrimary : AppColors.muted),
-                if (punto && !activa)
-                  Positioned(
-                    right: -3,
-                    top: -2,
-                    child: Container(
-                      width: 8,
-                      height: 8,
-                      decoration: const BoxDecoration(color: AppColors.danger, shape: BoxShape.circle),
-                    ),
-                  ),
-              ]),
-              const SizedBox(height: 4),
-              Tx(texto.toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.clip,
-                  softWrap: false,
-                  style: AppTheme.display(
-                    size: 10.5,
-                    spacing: 0.6,
-                    weight: activa ? FontWeight.w700 : FontWeight.w500,
-                    color: activa ? skin.onPrimary : AppColors.muted,
-                  )),
-            ]),
-          ),
-        ),
-      );
-    }
+    Widget celda(int i, IconData icono, String texto, {bool punto = false}) => Expanded(
+          child: CeldaNav(
+              icono: icono, texto: texto, activa: i == _selectedIndex, punto: punto, onTap: () => _onItemTapped(i)),
+        );
 
     final int pendientes = _pendientesMovil();
     final bool hayDecision = m.pendingEvent != null || m.currentOffer != null ||
@@ -119,7 +71,7 @@ extension _Marco on _HomeScreenState {
       child: SafeArea(
         top: false,
         child: SizedBox(
-          height: 58,
+          height: 60,
           child: Row(children: [
             celda(0, Icons.sports_mma, 'Inicio', punto: hayDecision),
             m.entrenando ? celda(1, Icons.groups, 'Establo') : celda(1, Icons.person, 'Peleador'),
@@ -132,14 +84,17 @@ extension _Marco on _HomeScreenState {
                 child: Center(
                   child: TutorialAncla(AnclaTutorial.movil, child: Stack(clipBehavior: Clip.none, children: [
                     Container(
-                      width: 42,
-                      height: 42,
-                      decoration: ShapeDecoration(
-                        color: AppColors.cardHigh,
-                        shape: OctagonBorder(
-                            cut: 12, side: BorderSide(color: skin.ink, width: 1.5)),
+                      width: 44,
+                      height: 44,
+                      padding: const EdgeInsets.all(3),
+                      // La jaula de oro del emblema: es el centro de todo.
+                      decoration: const ShapeDecoration(
+                          gradient: Marca.metal,
+                          shape: OctagonBorder(cut: 13, side: BorderSide(color: Marca.tinta, width: 1.5))),
+                      child: DecoratedBox(
+                        decoration: const ShapeDecoration(color: Marca.tinta, shape: OctagonBorder(cut: 11)),
+                        child: const Center(child: Icon(Icons.smartphone, color: AppColors.gold, size: 21)),
                       ),
-                      child: Icon(Icons.smartphone, color: skin.ink, size: 22),
                     ),
                     if (pendientes > 0)
                       Positioned(

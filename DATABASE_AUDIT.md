@@ -6952,3 +6952,16 @@ caducaban a la hora sin renovarse.
 
 En la misma versión: con más compañeros que plazas, el establo enseñaba plazas negativas y dejaba fichar
 (`Manager.plazasLibresDelEstablo`, `test/entrenador_test.dart`).
+
+## Rediseño "Fuego y oro" (1 de diciembre de 2026)
+
+Encargo del jugador: "haz el juego con la estética del logo y las capturas; el inicio, que salga el logo; muy limpio
+y profesional, que dé confianza".
+
+- Paleta en `AppColors`: de los grises azulados a la tinta vino del icono, oro #FFC21F y fuego. La piel de cada
+  promotora se queda.
+- El inicio es el logo: fuego, rayos, el puño saliendo de la jaula, BeStar MMA con contorno y el botón de oro.
+- Tarjetas con cabecera en su banda, botones con canto, filas con su color, cartel con rayos y filo de oro, marcador
+  en metal, barras con línea de oro y el móvil en la jaula del emblema.
+- Presentación, telón y resultado con `FondoMarca` y `TituloMarca`.
+- Contraste medido: texto >= 12, secundario >= 7, apagado >= 4,5 y cada acento >= 4,5 sobre las cuatro superficies.

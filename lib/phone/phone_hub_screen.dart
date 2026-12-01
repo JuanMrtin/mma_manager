@@ -328,13 +328,13 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
         if (!didPop) _atras();
       },
       child: Scaffold(
-        backgroundColor: const Color(0xFF050608),
+        backgroundColor: const Color(0xFF0A0406),
         body: Container(
           decoration: BoxDecoration(
             gradient: RadialGradient(
               center: const Alignment(0, -0.3),
               radius: 1.1,
-              colors: [skin.primary.withValues(alpha: 0.14), const Color(0xFF050608)],
+              colors: [skin.primary.withValues(alpha: 0.14), const Color(0xFF0A0406)],
             ),
           ),
           child: SafeArea(

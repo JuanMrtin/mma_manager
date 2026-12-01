@@ -942,3 +942,7 @@ PT: Você pode viajar de novo sem esperar. A viagem é paga do mesmo jeito. Uma 
 ES: otro viaje ya
 EN: another trip now
 PT: outra viagem agora
+
+ES: CARA A CARA
+EN: FACE TO FACE
+PT: CARA A CARA

@@ -347,7 +347,6 @@ class _DespuesScreenState extends State<DespuesScreen> {
 
   /// Las páginas de un oficio abajo, como la navegación del modo peleador.
   Widget _barraDePaginas(List<(String, IconData, String)> paginas, int actual) {
-    final skin = AppTheme.skin;
     return DecoratedBox(
       decoration: const BoxDecoration(
         color: AppColors.surface,
@@ -356,13 +355,15 @@ class _DespuesScreenState extends State<DespuesScreen> {
       child: SafeArea(
         top: false,
         child: SizedBox(
-          height: 58,
+          height: 60,
           child: Row(children: [
             for (final (i, (nombre, icono, _)) in paginas.indexed)
               Expanded(
-                child: GestureDetector(
+                child: CeldaNav(
                   key: Key('pagina-$nombre'),
-                  behavior: HitTestBehavior.opaque,
+                  icono: icono,
+                  texto: nombre,
+                  activa: i == actual,
                   onTap: () {
                     sfx(Sfx.select);
                     setState(() {
@@ -370,25 +371,6 @@ class _DespuesScreenState extends State<DespuesScreen> {
                       _aviso = '';
                     });
                   },
-                  child: AnimatedContainer(
-                    duration: AppMotion.of(context, AppMotion.quick),
-                    color: i == actual ? skin.primary : Colors.transparent,
-                    alignment: Alignment.center,
-                    child: Column(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(icono, size: 20, color: i == actual ? skin.onPrimary : AppColors.muted),
-                      const SizedBox(height: 4),
-                      Tx(nombre.toUpperCase(),
-                          maxLines: 1,
-                          overflow: TextOverflow.clip,
-                          softWrap: false,
-                          style: AppTheme.display(
-                            size: 10.5,
-                            spacing: 0.6,
-                            weight: i == actual ? FontWeight.w700 : FontWeight.w500,
-                            color: i == actual ? skin.onPrimary : AppColors.muted,
-                          )),
-                    ]),
-                  ),
                 ),
               ),
           ]),

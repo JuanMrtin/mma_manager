@@ -25,7 +25,7 @@ class PromoSkin {
 
   /// Sin carrera activa (menú, creación de personaje): el rojo de la jaula.
   static const brand = PromoSkin._(
-      AppColors.cageRed, AppColors.chalk, Colors.white, Color(0xFFFF4D5E));
+      AppColors.cageRed, AppColors.gold, Colors.white, Color(0xFFFF5A68));
 
   static final ValueNotifier<PromoSkin> notifier = ValueNotifier(brand);
 
@@ -92,7 +92,7 @@ class PromoSkin {
     return PromoSkin._(fill, c[1], on, _legible(fill));
   }
 
-  static const _tinta = Color(0xFF0A0B0D);
+  static const _tinta = Color(0xFF14060A);
 
   static Color _alContraste(Color c, double minimo) {
     var out = c;

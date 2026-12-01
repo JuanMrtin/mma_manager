@@ -33,14 +33,18 @@ class GlowBar extends StatelessWidget {
         builder: (context, constraints) {
           final w = constraints.maxWidth;
           return ColoredBox(
-            color: const Color(0xFF22262C),
+            color: const Color(0xFF33232A),
             child: Stack(
               children: [
                 AnimatedContainer(
                   duration: AppMotion.of(context, AppMotion.slow),
                   curve: AppMotion.enter,
                   width: w * pct,
-                  color: color,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Color.alphaBlend(Colors.black.withValues(alpha: 0.22), color), color],
+                    ),
+                  ),
                 ),
                 if (mark != null)
                   Positioned(

@@ -947,6 +947,7 @@ void main() {
     await t.drag(find.byType(Scrollable).first, const Offset(0, 2000));
     await t.pump(const Duration(milliseconds: 300));
     await _foto(t, 'tanda7_2_desbloqueado');
+    await t.scrollUntilVisible(find.text('CARRERA DE ENTRENADOR'), 120, scrollable: find.byType(Scrollable).first);
     await t.ensureVisible(find.text('CARRERA DE ENTRENADOR'));
     await t.pump(const Duration(milliseconds: 200));
     await t.tap(find.text('CARRERA DE ENTRENADOR'));

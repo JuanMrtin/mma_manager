@@ -7,6 +7,7 @@ import '../fighter.dart';
 import '../nacionalidad.dart';
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
+import '../theme/marca.dart';
 import '../theme/promo_skin.dart';
 import 'anim.dart';
 import 'glow_bar.dart';
@@ -89,19 +90,25 @@ class PanelCard extends StatelessWidget {
     return Padding(
       padding: margin,
       child: Container(
-        decoration: AppTheme.panel(border: c.withValues(alpha: 0.38)),
+        decoration: AppTheme.panel(border: Color.alphaBlend(c.withValues(alpha: 0.34), AppColors.border)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(14, 11, 14, 0),
+            // La cabecera, en su banda: se lee de qué va sin buscarlo.
+            Container(
+              margin: const EdgeInsets.fromLTRB(1, 1, 1, 0),
+              padding: const EdgeInsets.fromLTRB(13, 8, 13, 8),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(colors: [c.withValues(alpha: 0.20), c.withValues(alpha: 0.03)]),
+                border: Border(bottom: BorderSide(color: c.withValues(alpha: 0.22))),
+              ),
               child: Row(children: [
-                SlashMark(color: c, width: 7, height: 12),
-                const SizedBox(width: 8),
+                SlashMark(color: c, width: 7, height: 14),
+                const SizedBox(width: 9),
                 if (icono != null) ...[
-                  Icon(icono, color: c, size: 14),
-                  const SizedBox(width: 6),
+                  Icon(icono, color: c, size: 16),
+                  const SizedBox(width: 7),
                 ],
                 // Sin cifra a la derecha, el título usa todo el ancho; con ella,
                 // hasta tres quintos (antes, solo la mitad: se cortaba).
@@ -111,7 +118,7 @@ class PanelCard extends StatelessWidget {
                   child: Tx(etiqueta.toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTheme.display(size: 12.5, color: c, spacing: 0.9)),
+                      style: AppTheme.display(size: 13.5, color: Color.lerp(c, Colors.white, 0.25), spacing: 0.8)),
                 ),
                 if (extra != null) ...[
                   const SizedBox(width: 8),
@@ -178,9 +185,13 @@ class CtaButton extends StatelessWidget {
       height: height,
       child: Material(
         color: fondo,
-        shape: const CorteBorder(cut: AppCut.button),
+        shape: CorteBorder(
+            cut: AppCut.button,
+            side: BorderSide(color: onPressed == null ? AppColors.border : Marca.tinta, width: onPressed == null ? 1 : 1.5)),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
+        child: Ink(
+          decoration: onPressed == null ? null : BoxDecoration(gradient: AppTheme.relieve(fondo, height)),
+          child: InkWell(
           onTap: onPressed == null
               ? null
               : () {
@@ -190,7 +201,7 @@ class CtaButton extends StatelessWidget {
           splashFactory: NoSplash.splashFactory,
           highlightColor: Colors.black.withValues(alpha: 0.22),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14),
+            padding: const EdgeInsets.fromLTRB(14, 0, 14, 3),
             child: Center(
               child: FittedBox(
                 fit: BoxFit.scaleDown,
@@ -210,6 +221,7 @@ class CtaButton extends StatelessWidget {
               ),
             ),
           ),
+        ),
         ),
       ),
     );
@@ -239,10 +251,12 @@ class GhostButton extends StatelessWidget {
     return SizedBox(
       height: height,
       child: Material(
-        color: AppColors.surface,
+        color: AppColors.surface.withValues(alpha: 0.92),
         shape: CorteBorder(
           cut: AppCut.button,
-          side: BorderSide(color: color?.withValues(alpha: 0.5) ?? AppColors.borderStrong),
+          side: BorderSide(
+              color: onPressed == null ? AppColors.border : (color?.withValues(alpha: 0.55) ?? AppColors.borderStrong),
+              width: 1.25),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -305,6 +319,8 @@ class FilaLinea extends StatelessWidget {
       padding: margin,
       child: Material(
         color: AppColors.card,
+        shape: const CorteBorder(side: BorderSide(color: AppColors.border)),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap == null
               ? null
@@ -314,9 +330,12 @@ class FilaLinea extends StatelessWidget {
                 },
           splashFactory: NoSplash.splashFactory,
           highlightColor: AppColors.cardHigh,
-          child: Container(
+          child: Ink(
             padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
-            decoration: BoxDecoration(border: Border(left: BorderSide(color: c, width: 5))),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(colors: [c.withValues(alpha: 0.13), c.withValues(alpha: 0)], stops: const [0, 0.55]),
+              border: Border(left: BorderSide(color: c, width: 5)),
+            ),
             child: Row(children: [
               if (icono != null) ...[
                 Icon(icono, color: c, size: 22),
@@ -627,18 +646,31 @@ class _CartelPainter extends CustomPainter {
         ..close(),
       Paint()..color = derecha,
     );
-    final Paint franja = Paint()
-      ..color = Colors.white.withValues(alpha: 0.10)
-      ..strokeWidth = 2;
-    for (final double dx in const [-58.0, -70.0]) {
-      canvas.drawLine(Offset(medio + caida + dx, 0), Offset(medio - caida + dx, h), franja);
-    }
-    canvas.drawLine(
-      Offset(medio + caida, 0),
-      Offset(medio - caida, h),
+    // Los rayos salen de donde se cruzan.
+    Marca.rayos(canvas, Offset(medio, h * 0.5), w, Colors.white.withValues(alpha: 0.055), cuantos: 20);
+    canvas.drawRect(
+      Offset.zero & size,
       Paint()
-        ..color = AppColors.bg
-        ..strokeWidth = 5,
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Colors.black.withValues(alpha: 0), Colors.black.withValues(alpha: 0.30)],
+        ).createShader(Offset.zero & size),
+    );
+    final Offset arriba = Offset(medio + caida, 0), abajo = Offset(medio - caida, h);
+    canvas.drawLine(
+      arriba,
+      abajo,
+      Paint()
+        ..color = Marca.tinta
+        ..strokeWidth = 9,
+    );
+    canvas.drawLine(
+      arriba,
+      abajo,
+      Paint()
+        ..shader = Marca.metal.createShader(Rect.fromLTWH(medio - caida, 0, caida * 2, h))
+        ..strokeWidth = 3,
     );
   }
 
@@ -725,7 +757,10 @@ class FightPoster extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color izquierda = _fondo(acento ?? AppTheme.skin.primary);
     final Color derecha = _fondo(AppTheme.rival);
-    return ClipPath(
+    return Container(
+      foregroundDecoration: ShapeDecoration(
+          shape: CorteBorder(cut: AppCut.hero, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.85), width: 1.5))),
+      child: ClipPath(
       clipper: const ShapeBorderClipper(shape: CorteBorder(cut: AppCut.hero)),
       child: CustomPaint(
         painter: _CartelPainter(izquierda, derecha),
@@ -750,9 +785,9 @@ class FightPoster extends StatelessWidget {
                   transform: Matrix4.skewX(-0.24),
                   alignment: Alignment.center,
                   child: Container(
-                    color: AppColors.bg,
+                    decoration: BoxDecoration(color: Marca.tinta, border: Border.all(color: AppColors.gold, width: 1.5)),
                     padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-                    child: Tx('VS', style: AppTheme.display(size: 15, spacing: 1)),
+                    child: Tx('VS', style: AppTheme.display(size: 15, spacing: 1, color: AppColors.gold)),
                   ),
                 ),
               ),
@@ -768,6 +803,7 @@ class FightPoster extends StatelessWidget {
             ],
           ]),
         ),
+      ),
       ),
     );
   }
@@ -1019,4 +1055,94 @@ class _SeccionPlegableState extends State<SeccionPlegable> {
       ]),
     );
   }
+}
+
+/// Una pestaña de la barra de abajo: la activa, rellena y con su línea de oro.
+class CeldaNav extends StatelessWidget {
+  final IconData icono;
+  final String texto;
+  final bool activa;
+  final VoidCallback onTap;
+
+  /// Algo pendiente.
+  final bool punto;
+
+  const CeldaNav({
+    super.key,
+    required this.icono,
+    required this.texto,
+    required this.activa,
+    required this.onTap,
+    this.punto = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final skin = AppTheme.skin;
+    final Color tinta = activa ? skin.onPrimary : AppColors.muted;
+    return Semantics(
+      button: true,
+      selected: activa,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: AppMotion.of(context, AppMotion.quick),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: activa
+                  ? [skin.primary, Color.alphaBlend(Colors.black.withValues(alpha: 0.24), skin.primary)]
+                  : [skin.primary.withValues(alpha: 0), skin.primary.withValues(alpha: 0)],
+            ),
+            border: Border(top: BorderSide(color: activa ? AppColors.gold : Colors.transparent, width: 3)),
+          ),
+          alignment: Alignment.center,
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Stack(clipBehavior: Clip.none, children: [
+              Icon(icono, size: 20, color: tinta),
+              if (punto && !activa)
+                Positioned(
+                  right: -3,
+                  top: -2,
+                  child: Container(
+                    width: 8,
+                    height: 8,
+                    decoration: const BoxDecoration(color: AppColors.danger, shape: BoxShape.circle),
+                  ),
+                ),
+            ]),
+            const SizedBox(height: 4),
+            Tx(texto.toUpperCase(),
+                maxLines: 1,
+                overflow: TextOverflow.clip,
+                softWrap: false,
+                style: AppTheme.display(
+                    size: 10.5, spacing: 0.6, weight: activa ? FontWeight.w700 : FontWeight.w500, color: tinta)),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// El rótulo inclinado de la barra superior: tu promotora o tu oficio.
+class RotuloInclinado extends StatelessWidget {
+  final Widget child;
+  const RotuloInclinado({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) => Transform(
+        transform: Matrix4.skewX(-0.2),
+        alignment: Alignment.center,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(7, 4, 8, 4),
+          decoration: BoxDecoration(
+            gradient: AppTheme.relieve(AppTheme.skin.primary, 28, canto: 2),
+            border: const Border(left: BorderSide(color: AppColors.gold, width: 3)),
+          ),
+          child: Transform(transform: Matrix4.skewX(0.2), alignment: Alignment.center, child: child),
+        ),
+      );
 }

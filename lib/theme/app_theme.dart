@@ -1,14 +1,15 @@
 // Paleta, formas y tema global. ESTE FICHERO ES LA PALANCA: cambiar un valor
 // aquí repinta la app entera sin tocar ni una pantalla.
 //
-// Dirección de arte: NOCHE DE VELADA. Heredada de la retransmisión de Draft to
-// Glory (negro neutro, bloques planos, Oswald en cursiva para titulares y
-// cifras, sin halos ni cristal), con dos ideas propias del deporte:
+// Dirección de arte: FUEGO Y ORO, la del icono y las capturas de la tienda. La
+// base es la tinta vino de sus contornos; el fuego es la acción y el oro, lo que
+// se gana. Lo llamativo se queda en los momentos grandes (`theme/marca.dart`: el
+// inicio, el cartel, el resultado); para jugar, sereno y legible.
 //
-//   · La forma de firma es el OCTÓGONO: las tarjetas y los botones llevan las
-//     cuatro esquinas achaflanadas, como la jaula, no redondeadas.
-//   · El color lo pone tu promotora (ver `PromoSkin`). Estas constantes son la
-//     base neutra y los semánticos.
+//   · Oswald en cursiva para titulares y cifras; lados rectos y una sola esquina
+//     cortada; el octágono de la jaula, para el emblema.
+//   · El color de acción lo pone tu promotora (ver `PromoSkin`). Estas constantes
+//     son la base neutra y los semánticos.
 //
 // Las tipografías van empaquetadas en `assets/fonts/`: no se descarga nada en
 // tiempo de ejecución.
@@ -22,18 +23,18 @@ import 'promo_skin.dart';
 import '../widgets/tx.dart';
 
 class AppColors {
-  static const bg = Color(0xFF07080A);
-  static const surface = Color(0xFF0E1013);
-  static const card = Color(0xFF14171B);
-  static const cardHigh = Color(0xFF1B1F25);
-  static const border = Color(0xFF2A2E35);
-  static const borderStrong = Color(0xFF3A3F48);
+  static const bg = Color(0xFF0C0608);
+  static const surface = Color(0xFF140B0E);
+  static const card = Color(0xFF1B1013);
+  static const cardHigh = Color(0xFF27181C);
+  static const border = Color(0xFF38252A);
+  static const borderStrong = Color(0xFF543A41);
 
   /// Tiza: el neutro de los acentos. Es el color de la lona.
-  static const chalk = Color(0xFFF4F2EC);
+  static const chalk = Color(0xFFFFF4E2);
 
   /// Rojo de la jaula: identidad del juego fuera de cualquier promotora.
-  static const cageRed = Color(0xFFE5182F);
+  static const cageRed = Color(0xFFE8142C);
 
   /// Esquina azul: siempre el rival.
   static const cornerBlue = Color(0xFF3D8BFF);
@@ -44,15 +45,15 @@ class AppColors {
   static const warning = Color(0xFFFF9A1F);
 
   /// Oro de cinturón: títulos, dinero y estatus.
-  static const gold = Color(0xFFF6C744);
+  static const gold = Color(0xFFFFC21F);
 
   /// Sumisiones y todo lo que pasa en el suelo.
   static const violet = Color(0xFFB07CFF);
 
   static const text = Color(0xFFFFFFFF);
-  static const silver = Color(0xFFC6CAD1);
-  static const muted = Color(0xFF8A8F98);
-  static const faint = Color(0xFF5C616B);
+  static const silver = Color(0xFFD8CCC9);
+  static const muted = Color(0xFFA69495);
+  static const faint = Color(0xFF75636A);
 }
 
 /// Familias de respaldo: dibuja los emojis del texto como iconos propios (ver
@@ -292,13 +293,38 @@ class AppTheme {
     double width = 1,
     Gradient? gradient,
   }) {
+    // Apenas un punto más de luz arriba: da cuerpo sin sombras ni brillos.
+    final Color c = color ?? AppColors.card;
     return ShapeDecoration(
-      color: gradient == null ? (color ?? AppColors.card) : null,
-      gradient: gradient,
+      gradient: gradient ??
+          LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color.alphaBlend(const Color(0xFFFFE9D6).withValues(alpha: 0.035 * c.a), c), c],
+          ),
       shape: CorteBorder(
         cut: cut,
         side: BorderSide(color: border ?? AppColors.border, width: width),
       ),
+    );
+  }
+
+  /// El relleno de un botón de acción: algo más de luz arriba y el canto oscuro
+  /// abajo, como una pieza que se puede pulsar. Se apaga pulsado.
+  static LinearGradient relieve(Color base, double alto, {double canto = 4}) {
+    final double fin = alto <= canto * 2 ? 1 : 1 - canto / alto;
+    final Color hondo = Color.alphaBlend(Colors.black.withValues(alpha: 0.40), base);
+    return LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [
+        Color.alphaBlend(Colors.white.withValues(alpha: 0.14), base),
+        base,
+        Color.alphaBlend(Colors.black.withValues(alpha: 0.10), base),
+        hondo,
+        hondo,
+      ],
+      stops: [0, 0.42, fin, fin, 1],
     );
   }
 
@@ -308,8 +334,8 @@ class AppTheme {
     return LinearGradient(
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
-      colors: [Color.alphaBlend(g.withValues(alpha: 0.10), AppColors.bg), AppColors.bg, AppColors.bg],
-      stops: const [0.0, 0.32, 1.0],
+      colors: [Color.alphaBlend(g.withValues(alpha: 0.16), AppColors.bg), AppColors.bg, AppColors.bg],
+      stops: const [0.0, 0.30, 1.0],
     );
   }
 
@@ -382,13 +408,9 @@ class AppTheme {
   static Widget _primaryBackground(BuildContext context, Set<WidgetState> states, Widget? child) {
     final disabled = states.contains(WidgetState.disabled);
     final pressed = states.contains(WidgetState.pressed);
-    final base = skin.primary;
-    final color = disabled
-        ? AppColors.card
-        : pressed
-            ? Color.alphaBlend(Colors.black.withValues(alpha: 0.22), base)
-            : base;
-    return ColoredBox(color: color, child: child);
+    if (disabled) return ColoredBox(color: AppColors.card, child: child);
+    final base = pressed ? Color.alphaBlend(Colors.black.withValues(alpha: 0.22), skin.primary) : skin.primary;
+    return DecoratedBox(decoration: BoxDecoration(gradient: relieve(base, 52)), child: child);
   }
 
   static Widget _secondaryBackground(BuildContext context, Set<WidgetState> states, Widget? child) {
@@ -428,11 +450,11 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         surfaceTintColor: Colors.transparent,
-        shape: Border(bottom: BorderSide(color: AppColors.border)),
+        shape: Border(bottom: BorderSide(color: Color(0x8CFFC21F), width: 2)),
         titleTextStyle: TextStyle(
           fontFamily: 'Oswald',
           color: AppColors.text,
-          fontSize: 19,
+          fontSize: 20,
           fontWeight: FontWeight.w700,
           fontStyle: FontStyle.italic,
           letterSpacing: 1.0,
@@ -529,10 +551,10 @@ class AppTheme {
       dividerTheme: const DividerThemeData(color: AppColors.border, thickness: 1, space: 1),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
         color: AppColors.chalk,
-        linearTrackColor: Color(0xFF22262C),
+        linearTrackColor: Color(0xFF32222A),
         linearMinHeight: 5,
         borderRadius: BorderRadius.zero,
-        circularTrackColor: Color(0xFF22262C),
+        circularTrackColor: Color(0xFF32222A),
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith((states) {

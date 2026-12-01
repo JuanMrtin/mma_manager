@@ -98,25 +98,15 @@ class ChipDeRol extends StatelessWidget {
     final skin = AppTheme.skin;
     final List<Rol> roles = rolesDe(manager, conResumen: conResumen);
     final bool varios = roles.length > 1;
-    final Widget rotulo = Transform(
-      transform: Matrix4.skewX(-0.2),
-      alignment: Alignment.center,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-        color: skin.primary,
-        child: Transform(
-          transform: Matrix4.skewX(0.2),
-          alignment: Alignment.center,
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Tx((texto ?? nombreDelRol(actual)).toUpperCase(),
-                style: AppTheme.display(size: 14, color: skin.onPrimary, spacing: 0.8)),
-            if (varios) ...[
-              const SizedBox(width: 2),
-              Icon(Icons.arrow_drop_down, size: 18, color: skin.onPrimary),
-            ],
-          ]),
-        ),
-      ),
+    final Widget rotulo = RotuloInclinado(
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Tx((texto ?? nombreDelRol(actual)).toUpperCase(),
+            style: AppTheme.display(size: 14, color: skin.onPrimary, spacing: 0.8)),
+        if (varios) ...[
+          const SizedBox(width: 2),
+          Icon(Icons.arrow_drop_down, size: 18, color: skin.onPrimary),
+        ],
+      ]),
     );
     if (!varios) return rotulo;
     return Semantics(

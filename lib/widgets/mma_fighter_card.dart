@@ -12,7 +12,7 @@ class MmaColors {
   static const Color bgVoid = AppColors.bg;
   static const Color bgCard = AppColors.card;
   static const Color bgSurface = AppColors.surface;
-  static const Color bgGlass = Color(0xE6101216);
+  static const Color bgGlass = Color(0xE6180E11);
 
   static const Color bloodRed = AppColors.cageRed;
   static const Color bloodRedDark = Color(0xFF8B0015);
@@ -21,7 +21,7 @@ class MmaColors {
   static const Color cyberCyan = AppColors.chalk;
 
   static const Color textPrimary = AppColors.text;
-  static const Color textSecondary = Color(0xFFA6ABB5);
+  static const Color textSecondary = Color(0xFFB8A8A6);
   static const Color textMuted = AppColors.muted;
   static const Color borderDark = AppColors.border;
 }

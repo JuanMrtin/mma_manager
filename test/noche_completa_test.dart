@@ -1,7 +1,12 @@
 // Una noche entera por la pantalla real: pesaje, campana, pelea, resultado y rueda
 // de prensa, ganando el cinturón. Cada pieza tiene su test; este comprueba que se
 // encadenan y que lo que se anota al final es lo que se vio.
+import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mma_manager/compras.dart';
@@ -54,6 +59,35 @@ Manager _noche() {
   return m;
 }
 
+final GlobalKey _marco = GlobalKey();
+
+/// Con CAPTURAS=1, cómo se ve (build/capturas/noche/).
+Future<void> _foto(WidgetTester t, String nombre) async {
+  if (Platform.environment['CAPTURAS'] == null) return;
+  await t.runAsync(() async {
+    final b = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final img = await b.toImage(pixelRatio: 1.2);
+    final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
+    Directory('build/capturas/noche').createSync(recursive: true);
+    File('build/capturas/noche/$nombre.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+  });
+}
+
+Future<void> _fuentes() async {
+  if (Platform.environment['CAPTURAS'] == null) return;
+  for (final (familia, rutas) in [
+    ('Oswald', [for (final a in ['Regular', 'Medium', 'SemiBold', 'Bold']) 'assets/fonts/Oswald-$a.ttf']),
+    ('Roboto', [for (final a in ['Regular', 'Medium', 'Bold']) 'assets/fonts/Roboto-$a.ttf']),
+    ('MaterialIcons', ['${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf']),
+  ]) {
+    final loader = FontLoader(familia);
+    for (final r in rutas) {
+      loader.addFont(Future.value(ByteData.sublistView(File(r).readAsBytesSync())));
+    }
+    await loader.load();
+  }
+}
+
 Future<void> _espera(WidgetTester t) async {
   for (int i = 0; i < 8; i++) {
     await t.pump(const Duration(milliseconds: 80));
@@ -69,6 +103,7 @@ Future<void> _toca(WidgetTester t, String texto) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(_fuentes);
   setUp(() async {
     SharedPreferences.setMockInitialValues({'mma_compras_permanentes': <String>['vip_sin_anuncios']});
     await Compras.instancia.cargar();
@@ -86,7 +121,7 @@ void main() {
       theme: AppTheme.theme,
       builder: (ctx, c) => MediaQuery(
         data: MediaQuery.of(ctx).copyWith(disableAnimations: true),
-        child: c!,
+        child: RepaintBoundary(key: _marco, child: c!),
       ),
       home: HomeScreen(manager: m),
     ));
@@ -105,6 +140,7 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     expect(find.textContaining(RegExp('a 5 asaltos', caseSensitive: false)), findsWidgets,
         reason: 'un título se anuncia a cinco asaltos');
+    await _foto(t, '1_cara');
     await _toca(t, 'CAMPANA');
 
     for (int i = 0; i < 40 && find.text('SIGUIENTE MINUTO').evaluate().isNotEmpty; i++) {
@@ -112,6 +148,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 250));
       await t.pump(const Duration(seconds: 2));
     }
+    await _foto(t, '2_telon');
     await _toca(t, 'VER EL RESULTADO');
     await t.pump(const Duration(seconds: 1));
 
@@ -120,6 +157,7 @@ void main() {
     }
     await t.pump(const Duration(seconds: 4));
 
+    await _foto(t, '3_resultado');
     expect(find.text('VICTORIA'), findsOneWidget);
     // El bonus de la noche (aquí, con VIP: sin anuncio), y solo una vez.
     final int dinero = m.money;

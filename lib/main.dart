@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
+import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -33,6 +34,7 @@ import 'app_lang.dart';
 import 'app_prefs.dart';
 import 'crash_log.dart';
 import 'theme/app_theme.dart';
+import 'theme/marca.dart';
 import 'theme/promo_skin.dart';
 import 'sfx_service.dart';
 import 'widgets/anim.dart';
@@ -719,122 +721,150 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final skin = AppTheme.skin;
+    final bool hay = _hasSave && _summary != null;
     return Scaffold(
       backgroundColor: AppColors.bg,
-      body: _loading
-          ? Center(child: CircularProgressIndicator(color: skin.primary))
-          : Stack(fit: StackFit.expand, children: [
-              const CustomPaint(painter: _JaulaPainter()),
-              SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 6, 24, 18),
-                  child: EntranceFade(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: Pressable(
-                            onTap: _abrirAjustes,
-                            child: const Padding(
-                              padding: EdgeInsets.all(10),
-                              child: Icon(Icons.settings, color: AppColors.muted, size: 22),
-                            ),
-                          ),
+      body: Stack(fit: StackFit.expand, children: [
+        const FondoMarca(foco: Alignment(0, -0.42)),
+        if (!_loading)
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 520),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: IconButton(
+                          key: const Key('ajustesDelMenu'),
+                          tooltip: traducir('Ajustes'),
+                          onPressed: _abrirAjustes,
+                          icon: const Icon(Icons.settings, color: Colors.white, size: 24),
                         ),
-                        const Spacer(flex: 2),
-                        _marca(),
-                        const Spacer(flex: 3),
-                        if (_hasSave && _summary != null) ...[
-                          _tarjetaPartida(_summary!),
-                          const SizedBox(height: 10),
+                      ),
+                      // La marca se queda con todo el sitio que dejan los botones.
+                      Expanded(child: _marca()),
+                      const SizedBox(height: 14),
+                      EntranceFade(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                          if (hay) ...[
+                            _tarjetaPartida(_summary!),
+                            const SizedBox(height: 10),
+                          ],
                           CtaButton(
-                            label: _loadingGame ? 'Cargando' : 'Continuar partida',
+                            label: hay ? (_loadingGame ? 'Cargando' : 'Continuar partida') : 'Nueva partida',
                             icon: Icons.play_arrow,
-                            onPressed: _loadingGame ? null : _loadGame,
+                            color: AppColors.gold,
+                            onColor: Marca.tinta,
+                            onPressed: hay ? (_loadingGame ? null : _loadGame) : _startNewGame,
                           ),
                           const SizedBox(height: 10),
-                          FilaLinea(
-                            titulo: 'Nueva partida',
-                            detalle: 'Empieza otra carrera desde cero.',
-                            icono: Icons.add,
-                            margin: EdgeInsets.zero,
-                            onTap: _startNewGame,
-                          ),
-                        ] else
-                          CtaButton(label: 'Nueva partida', icon: Icons.play_arrow, onPressed: _startNewGame),
-                        const SizedBox(height: 10),
-                        Row(children: [
-                          if (Compras.instancia.tiene(Articulo.partidas)) ...[
+                          Row(children: [
+                            if (hay) ...[
+                              Expanded(
+                                child: GhostButton(
+                                    key: const Key('nuevaPartida'),
+                                    label: 'Nueva partida', icon: Icons.add, height: 46, onPressed: _startNewGame),
+                              ),
+                              const SizedBox(width: 10),
+                            ],
+                            if (Compras.instancia.tiene(Articulo.partidas)) ...[
+                              Expanded(
+                                child: GhostButton(
+                                  key: const Key('misPartidas'),
+                                  label: 'Mis partidas',
+                                  icon: Icons.save,
+                                  height: 46,
+                                  onPressed: () async {
+                                    await abrirPartidas(context);
+                                    if (mounted) _checkSave();
+                                  },
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                            ],
                             Expanded(
                               child: GhostButton(
-                                key: const Key('misPartidas'),
-                                label: 'Mis partidas',
-                                icon: Icons.save,
-                                height: 44,
+                                key: const Key('tiendaDelMenu'),
+                                label: 'Tienda',
+                                icon: Icons.shopping_bag,
+                                height: 46,
                                 onPressed: () async {
-                                  await abrirPartidas(context);
+                                  await abrirTienda(context);
                                   if (mounted) _checkSave();
                                 },
                               ),
                             ),
-                            const SizedBox(width: 10),
-                          ],
-                          Expanded(
-                            child: GhostButton(
-                              key: const Key('tiendaDelMenu'),
-                              label: 'Tienda',
-                              icon: Icons.shopping_bag,
-                              height: 44,
-                              onPressed: () async {
-                                await abrirTienda(context);
-                                if (mounted) _checkSave();
-                              },
-                            ),
-                          ),
+                          ]),
                         ]),
-                      ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ]),
+    );
+  }
+
+  /// El puño saliendo de la jaula, y la marca. Entra de golpe, una vez.
+  Widget _marca() {
+    return LayoutBuilder(builder: (context, caja) {
+      final double lado = math.min(caja.maxWidth * 0.70, caja.maxHeight * 0.56);
+      return TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: AppMotion.of(context, AppMotion.slow),
+        curve: Curves.easeOutCubic,
+        builder: (_, t, hijo) => Opacity(
+          opacity: t.clamp(0, 1),
+          child: Transform.scale(scale: 1.16 - 0.16 * t, child: hijo),
+        ),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: SizedBox(
+            width: caja.maxWidth,
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Emblema(lado: lado),
+              const SizedBox(height: 10),
+              // La marca se escribe siempre así, con sus mayúsculas: BeStar MMA.
+              Semantics(
+                header: true,
+                label: 'BeStar MMA',
+                child: const ExcludeSemantics(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        TituloMarca('BeStar', size: 66, spacing: 0),
+                        SizedBox(width: 14),
+                        TituloMarca('MMA', size: 66, color: Marca.oro, spacing: 0),
+                      ]),
                     ),
                   ),
                 ),
               ),
+              const SizedBox(height: 10),
+              const CintaMarca('DE AMATEUR AL CINTURÓN', size: 15),
             ]),
-    );
-  }
-
-  Widget _marca() {
-    final skin = AppTheme.skin;
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      // La marca se escribe siempre así, con sus mayúsculas: BeStar MMA.
-      FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: Alignment.centerLeft,
-        child: Tx('BeStar', style: AppTheme.display(size: 104, spacing: 0).copyWith(height: 1.0)),
-      ),
-      Tx('MMA', style: AppTheme.display(size: 72, spacing: 2, color: skin.ink).copyWith(height: 1.0)),
-      const SizedBox(height: 16),
-      Row(children: [
-        SlashMark(color: skin.primary, width: 54, height: 8),
-        const SizedBox(width: 3),
-        SlashMark(color: skin.secondary.withValues(alpha: 0.85), width: 22, height: 8),
-        const SizedBox(width: 14),
-        Flexible(
-          child: Tx('DE AMATEUR AL CINTURÓN',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTheme.label(size: 13, color: AppColors.silver)),
+          ),
         ),
-      ]),
-    ]);
+      );
+    });
   }
 
   Widget _tarjetaPartida(SaveSummary s) {
     return OctaCard(
       margin: EdgeInsets.zero,
       padding: const EdgeInsets.all(12),
+      color: Marca.tinta.withValues(alpha: 0.90),
+      border: AppColors.gold.withValues(alpha: 0.45),
       child: Row(children: [
-        FighterMark(s.fighterName, color: AppTheme.skin.ink, size: 50),
+        FighterMark(s.fighterName, color: AppColors.gold, size: 50),
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -855,46 +885,6 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
       ]),
     );
   }
-}
-
-/// La malla de la jaula, a media luz, con el octágono entrando por la derecha.
-class _JaulaPainter extends CustomPainter {
-  const _JaulaPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final double lado = size.height * 0.92;
-    final Rect caja = Rect.fromCenter(
-      center: Offset(size.width * 0.92, size.height * 0.38),
-      width: lado,
-      height: lado,
-    );
-    final Path octogono = OctagonBorder(cut: lado * 0.29).getOuterPath(caja);
-
-    canvas.save();
-    canvas.clipPath(octogono);
-    final Paint malla = Paint()
-      ..color = AppColors.chalk.withValues(alpha: 0.05)
-      ..strokeWidth = 1;
-    const double paso = 26;
-    final double diagonal = size.height + size.width;
-    for (double d = -diagonal; d < diagonal; d += paso) {
-      canvas.drawLine(Offset(d, 0), Offset(d + size.height, size.height), malla);
-      canvas.drawLine(Offset(d + size.height, 0), Offset(d, size.height), malla);
-    }
-    canvas.restore();
-
-    canvas.drawPath(
-      octogono,
-      Paint()
-        ..color = AppColors.chalk.withValues(alpha: 0.13)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _JaulaPainter oldDelegate) => false;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1247,7 +1237,10 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       },
       child: Scaffold(
         backgroundColor: AppColors.bg,
-        body: SafeArea(
+        body: FondoMarca(
+          foco: const Alignment(0, -1.15),
+          piel: AppColors.cageRed,
+          child: SafeArea(
           child: Column(children: [
             _cabecera(),
             Expanded(
@@ -1341,14 +1334,16 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
               ),
           ]),
         ),
+        ),
       ),
     );
   }
 
   Widget _cabecera() {
     final skin = AppTheme.skin;
-    return Padding(
+    return Container(
       padding: const EdgeInsets.fromLTRB(6, 6, 18, 6),
+      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: skin.primary.withValues(alpha: 0.55), width: 2))),
       child: Row(children: [
         Pressable(
           onTap: _volver,
@@ -1383,7 +1378,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 18),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Tx(titulo.toUpperCase(), style: AppTheme.display(size: 26)),
+        TituloMarca(titulo.toUpperCase(), size: 27, align: TextAlign.left),
         const SizedBox(height: 4),
         Tx(detalle, style: AppTheme.body(size: 13.5, color: AppColors.silver)),
       ]),
@@ -1414,8 +1409,18 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         alElegir();
       },
       child: Row(children: [
-        Icon(icono, color: elegida ? skin.onPrimary : AppColors.muted, size: 26),
-        const SizedBox(width: 14),
+        Container(
+          width: 42,
+          height: 42,
+          alignment: Alignment.center,
+          decoration: ShapeDecoration(
+            color: elegida ? Marca.tinta.withValues(alpha: 0.35) : Marca.tinta,
+            shape: OctagonBorder(
+                cut: 12, side: BorderSide(color: elegida ? skin.onPrimary : AppColors.gold.withValues(alpha: 0.8), width: 1.5)),
+          ),
+          child: Icon(icono, color: elegida ? skin.onPrimary : AppColors.gold, size: 22),
+        ),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Tx(titulo.toUpperCase(), style: AppTheme.display(size: 17, color: principal)),
@@ -2727,7 +2732,13 @@ class _FightScreenState extends State<FightScreen>
     final Color tinta = fondo.computeLuminance() > 0.45 ? AppColors.bg : Colors.white;
     final bool sangra = tuyo ? engine.isBleedingA : engine.isBleedingB;
     return Container(
-      color: fondo,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: tuyo ? Alignment.centerLeft : Alignment.centerRight,
+          end: tuyo ? Alignment.centerRight : Alignment.centerLeft,
+          colors: [fondo, Color.alphaBlend(Colors.black.withValues(alpha: 0.35), fondo)],
+        ),
+      ),
       padding: const EdgeInsets.symmetric(horizontal: 10),
       alignment: tuyo ? Alignment.centerLeft : Alignment.centerRight,
       child: Row(
@@ -2761,13 +2772,16 @@ class _FightScreenState extends State<FightScreen>
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Expanded(
           child: Container(
-            color: AppColors.chalk,
+            decoration: const BoxDecoration(
+              gradient: Marca.metal,
+              border: Border.symmetric(vertical: BorderSide(color: Marca.tinta, width: 3)),
+            ),
             alignment: Alignment.center,
             padding: const EdgeInsets.symmetric(horizontal: 6),
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Tx('${engine.liveScoreA} - ${engine.liveScoreB}',
-                  style: AppTheme.display(size: 32, color: AppColors.bg)),
+                  style: AppTheme.display(size: 32, color: Marca.tinta)),
             ),
           ),
         ),
@@ -3180,8 +3194,8 @@ class _FightScreenState extends State<FightScreen>
     final String? esquina = widget.cornerman?.name;
     final String? arbitro = widget.referee?.name;
     return Positioned.fill(
-      child: ColoredBox(
-        color: AppColors.bg,
+      child: FondoMarca(
+        foco: const Alignment(0, -0.25),
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
@@ -3192,11 +3206,21 @@ class _FightScreenState extends State<FightScreen>
                   onTap: _salir,
                   child: const Padding(
                     padding: EdgeInsets.all(10),
-                    child: Icon(Icons.arrow_back, color: AppColors.muted, size: 20),
+                    child: Icon(Icons.arrow_back, color: Colors.white, size: 22),
                   ),
                 ),
               ),
               const Spacer(),
+              if (MediaQuery.sizeOf(context).height > 700) ...[
+                const FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    child: TituloMarca('CARA A CARA', size: 46, color: AppColors.gold, maxLines: 1),
+                  ),
+                ),
+                const SizedBox(height: 16),
+              ],
               FightPoster(tu: tu, rival: rival, cabecera: widget.cartel, grande: 29),
               const SizedBox(height: 10),
               TutorialAncla(
@@ -3220,6 +3244,8 @@ class _FightScreenState extends State<FightScreen>
                   label: 'Que suene la campana',
                   icon: Icons.notifications_active,
                   sonido: Sfx.bell,
+                  color: AppColors.gold,
+                  onColor: Marca.tinta,
                   onPressed: () {
                     Haptics.confirma();
                     widget.alSonarCampana?.call();
@@ -3288,8 +3314,9 @@ class _FightScreenState extends State<FightScreen>
             ? 'Ningún peleador se lleva el combate'
             : (tuya ? 'Ganas el combate' : 'Gana el combate');
     return Positioned.fill(
-      child: ColoredBox(
-        color: AppColors.bg.withValues(alpha: 0.95),
+      child: FondoMarca(
+        foco: const Alignment(0, -0.2),
+        piel: _telonColor,
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -3305,9 +3332,16 @@ class _FightScreenState extends State<FightScreen>
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Tx(_telonTexto,
-                      textAlign: TextAlign.center,
-                      style: AppTheme.display(size: _telonTexto.length <= 3 ? 112 : 46, color: _telonColor)),
+                  Center(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        child: TituloMarca(_telonTexto,
+                            size: _telonTexto.length <= 3 ? 120 : 54, color: _telonColor, maxLines: 1),
+                      ),
+                    ),
+                  ),
                   const SizedBox(height: 10),
                   if (!aLosPuntos) ...[
                     Tx(ganador?.name.toUpperCase() ?? 'COMBATE IGUALADO',

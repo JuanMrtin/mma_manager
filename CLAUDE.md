@@ -78,11 +78,21 @@ sistema de fin de carrera, economía, progresión— está en `DATABASE_AUDIT.md
 
 ---
 
-## 3. IDENTIDAD VISUAL — "NOCHE DE VELADA"
+## 3. IDENTIDAD VISUAL — "FUEGO Y ORO"
 
-Sustituye a "Combat OS". Estética de retransmisión, heredada de Draft to Glory:
-casi negro, plano, sin brillos ni sombras, Oswald cursiva para titulares y Roboto
-para el texto.
+La del icono y las capturas de la tienda (diciembre de 2026; sustituye a "Noche de
+velada"). La base es la tinta vino de sus contornos; el fuego es la acción y el oro,
+lo que se gana. Oswald cursiva para titulares y Roboto para el texto.
+
+- **Lo llamativo, solo en los momentos grandes**, con las piezas de
+  `lib/theme/marca.dart`: `FondoMarca` (fuego, rayos y malla; con `piel:` para una
+  cabecera), `Emblema` (el puño y la jaula de oro), `TituloMarca` (titular con
+  contorno de tinta, de 24 para arriba) y `CintaMarca`. Hoy: el inicio, la creación,
+  la presentación de la pelea, el telón y el resultado. Para jugar, sereno.
+- **Relleno de los botones:** `AppTheme.relieve` (luz arriba, canto abajo). Barra de
+  abajo: `CeldaNav`; rótulo de promotora u oficio: `RotuloInclinado`.
+- **Contraste:** `test/aspecto_test.dart` mide el texto sobre cada superficie y el botón
+  de cada promotora. El puño se genera con `tool/icon/build_marca.py`.
 
 - **Colores:** siempre `AppColors` (`lib/theme/app_theme.dart`). `MmaColors` son
   alias históricos; en código nuevo se usa `AppColors`.

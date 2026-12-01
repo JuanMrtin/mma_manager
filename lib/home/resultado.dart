@@ -206,7 +206,6 @@ class _PantallaResultado extends StatelessWidget {
     final bool empate = engine.isDraw;
     final bool ganaste = engine.wonBy(yo);
     final bool sinResultado = engine.winMethod == 'NC';
-    final Color color = empate ? AppColors.silver : (ganaste ? AppColors.success : AppColors.danger);
     final String titular =
         sinResultado ? 'SIN RESULTADO' : (empate ? 'EMPATE' : (ganaste ? 'VICTORIA' : 'DERROTA'));
 
@@ -214,20 +213,17 @@ class _PantallaResultado extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Expanded(
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
+            padding: EdgeInsets.zero,
             children: [
-              Tx(t('officialResult'), style: AppTheme.label(size: 11)),
-              const SizedBox(height: 4),
-              Tx(titular, style: AppTheme.display(size: sinResultado ? 44 : 62, color: color)),
-              const SizedBox(height: 2),
-              Tx(_comoAcabo, style: AppTheme.display(size: 18, color: AppColors.chalk, weight: FontWeight.w500)),
-              const SizedBox(height: 2),
-              Tx('contra ${rival.name}', style: AppTheme.body(size: 13, color: AppColors.muted)),
+              _cabeceraDelResultado(titular, ganaste, empate || sinResultado),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               if (sinResultado && engine.motivoSinResultado.isNotEmpty) ...[
                 const SizedBox(height: AppSpace.sm),
                 Tx(engine.motivoSinResultado, style: AppTheme.body(size: 13, color: AppColors.chalk, height: 1.4)),
+                const SizedBox(height: AppSpace.lg),
               ],
-              const SizedBox(height: AppSpace.lg),
               if (nota != null) ...[
                 Tx(nota!, style: AppTheme.body(size: 13, color: AppColors.warning)),
                 const SizedBox(height: AppSpace.md),
@@ -249,6 +245,8 @@ class _PantallaResultado extends StatelessWidget {
                 const SizedBox(height: AppSpace.lg),
               ],
               if (engine.asaltos.isNotEmpty) ..._asaltos(),
+                ]),
+              ),
             ],
           ),
         ),
@@ -257,6 +255,37 @@ class _PantallaResultado extends StatelessWidget {
           child: CtaButton(label: 'Continuar', siguiente: true, onPressed: () => Navigator.of(context).pop()),
         ),
       ]),
+    );
+  }
+
+  /// El titular, sobre el fuego si has ganado; si no, sobre la noche.
+  Widget _cabeceraDelResultado(String titular, bool ganaste, bool nulo) {
+    return SizedBox(
+      width: double.infinity,
+      child: FondoMarca(
+        foco: const Alignment(0, 0.1),
+        piel: ganaste ? AppTheme.skin.primary : (nulo ? AppColors.silver : AppColors.faint),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 20, 16, 18),
+          child: Column(children: [
+            Tx(t('officialResult'), textAlign: TextAlign.center, style: AppTheme.label(size: 11, color: AppColors.silver)),
+            const SizedBox(height: 6),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: TituloMarca(titular,
+                    size: 64, color: ganaste ? AppColors.gold : (nulo ? AppColors.chalk : AppColors.cornerRed), maxLines: 1),
+              ),
+            ),
+            const SizedBox(height: 8),
+            CintaMarca(_comoAcabo, size: 16, color: ganaste ? AppColors.gold : AppColors.silver),
+            const SizedBox(height: 10),
+            Tx('contra ${rival.name}',
+                textAlign: TextAlign.center, style: AppTheme.body(size: 13.5, color: AppColors.silver)),
+          ]),
+        ),
+      ),
     );
   }
 
