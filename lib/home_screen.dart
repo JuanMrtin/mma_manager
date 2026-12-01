@@ -91,6 +91,7 @@ import 'world_sim.dart' show puedePelear;
 import 'widgets/rueda_prensa_screen.dart';
 import 'widgets/tarjeta_oficial.dart';
 import 'traduccion/traducir.dart';
+import 'anuncios.dart';
 import 'compras.dart';
 import 'tienda_screen.dart';
 import 'tutorial.dart';
@@ -131,12 +132,10 @@ IconData facilityIconData(String iconName) {
 
 class HomeScreen extends StatefulWidget {
   final Manager manager;
-  final bool showInterstitialOnStart;
 
   const HomeScreen({
     super.key,
     required this.manager,
-    this.showInterstitialOnStart = false,
   });
 
   @override
@@ -404,12 +403,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _autoSave();
     });
-
-    if (widget.showInterstitialOnStart) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) AdService.showInterstitialIfNeeded(context);
-      });
-    }
 
     // Si la partida se carga con un evento u oferta pendiente, sacarlo como
     // popup nada más entrar en vez de dejarlo escondido en el scroll.
@@ -830,6 +823,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       final bool eraCampeon = porTitulo && player.rank == 0;
 
       final List<String> avisos = [];
+      m.pausasVividas++;
       final int dineroAntes = m.money;
       final int rangoAntes = player.rank;
       final int rangoRival = opponent.rank;
@@ -1050,6 +1044,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         opponent,
         cinturon: cinturon,
         cobrado: m.money - dineroAntes,
+        alCobrarElBonus: isKots || isAmateur || exhibicion
+            ? null
+            : (int n) {
+                m.apuntar('Anuncios', n);
+                _autoSave();
+              },
         rangoAntes: isKots || isAmateur || isReality || isNacional ? null : rangoAntes,
         nota: nota,
         bono: bono,
@@ -1098,8 +1098,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             SnackBar(content: Tx(aviso), duration: const Duration(seconds: 5)));
       }
 
-      // AD: intersticial tras victoria (probabilidad la decide AdService)
-      if (resultEngine.wonBy(player)) {
+      // Uno a pantalla completa tras ganar; tras perder no, y en las primeras
+      // peleas de la carrera tampoco.
+      if (resultEngine.wonBy(player) && m.pausasVividas > kPausasSinAnuncios) {
         await AdService.showInterstitialIfNeeded(context);
       }
       if (mounted) await _abrirGala();
@@ -1479,9 +1480,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// La noche de tu evento, pelea a pelea, desde el gimnasio.
   Future<void> _vivirLaNocheDesdeElGimnasio() async {
     final m = widget.manager;
+    final NocheDelEvento? antes = m.ultimaNoche;
     await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => NocheScreen(manager: m)));
     await _autoSave();
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    if (!identical(antes, m.ultimaNoche) && ++m.pausasVividas > kPausasSinAnuncios) {
+      await AdService.showInterstitialIfNeeded(context, probabilidad: kAnuncioTrasTuEvento);
+    }
   }
 
   /// Las peleas de los tuyos que son hoy: a qué esquina vas. Se cierra sola

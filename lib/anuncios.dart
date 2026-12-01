@@ -1,0 +1,37 @@
+// El ritmo de los anuncios, sin interfaz: cuándo toca uno a pantalla completa,
+// cuándo caduca uno cargado y cuánto se espera para volver a pedirlo. Quien los
+// enseña es `AdService` (lib/main.dart).
+import 'dart:math';
+
+/// Lo que se descansa entre dos anuncios: también tras uno con recompensa.
+const Duration kDescansoEntreAnuncios = Duration(minutes: 4);
+
+/// Los de Google valen una hora; se renuevan antes.
+const Duration kVidaDeUnAnuncio = Duration(minutes: 55);
+
+/// Las primeras pausas de una partida (peleas, eventos, meses), sin ninguno a
+/// pantalla completa.
+const int kPausasSinAnuncios = 2;
+
+/// Probabilidad, de cada cien, del de pantalla completa.
+const int kAnuncioTrasGanar = 45;
+const int kAnuncioTrasTuEvento = 45;
+const int kAnuncioAlPasarElMes = 35;
+
+bool tocaIntersticial({required DateTime ahora, DateTime? ultimo, required int tirada, required int probabilidad}) =>
+    (ultimo == null || ahora.difference(ultimo) >= kDescansoEntreAnuncios) && tirada < probabilidad;
+
+bool anuncioCaducado(DateTime? cargado, DateTime ahora) =>
+    cargado != null && ahora.difference(cargado) >= kVidaDeUnAnuncio;
+
+/// Tras fallar [veces] seguidas: 15 s, 30 s, 1 min... hasta 5.
+Duration esperaParaReintentar(int veces) => Duration(seconds: min(300, 15 * (1 << (veces - 1).clamp(0, 5))));
+
+/// El bonus de la noche: un cuarto de lo cobrado en la pelea.
+int bonusDeLaNoche(int cobrado) => cobrado < 400 ? 0 : (cobrado * 0.25 / 50).round() * 50;
+
+/// Los seguidores de una campaña en redes.
+int seguidoresDeCampana(int tienes) => (tienes * 0.03).round().clamp(150, 40000);
+
+/// El público de más de una campaña del promotor.
+const double kPublicoPorCampana = 1.10;

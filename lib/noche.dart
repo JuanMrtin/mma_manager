@@ -26,6 +26,9 @@ class EventoProgramado {
   /// Los tuyos (establo) a cuya esquina vas tú; al resto va tu ayudante.
   final Set<String> esquinaPropia;
 
+  /// Con campaña en redes: algo más de público.
+  bool campana;
+
   EventoProgramado({
     required this.ano,
     required this.mes,
@@ -35,6 +38,7 @@ class EventoProgramado {
     required this.promocion,
     required this.ppv,
     required this.nombre,
+    this.campana = false,
     Set<String>? esquinaPropia,
   }) : esquinaPropia = esquinaPropia ?? {};
 
@@ -47,6 +51,7 @@ class EventoProgramado {
         'c': ciudad,
         'p': promocion,
         if (ppv) 'v': 1,
+        if (campana) 'a': 1,
         'n': nombre,
         if (esquinaPropia.isNotEmpty) 'e': [...esquinaPropia],
       };
@@ -62,6 +67,7 @@ class EventoProgramado {
       ciudad: '${raw['c']}',
       promocion: (raw['p'] as num?)?.toInt() ?? 0,
       ppv: raw['v'] == 1,
+      campana: raw['a'] == 1,
       nombre: '${raw['n']}',
       esquinaPropia: {for (final x in (raw['e'] as List? ?? const [])) '$x'},
     );

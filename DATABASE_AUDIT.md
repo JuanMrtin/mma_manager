@@ -6932,3 +6932,23 @@ Revisión de las compras, antes de subir la 6:
 - Al usar algo se guarda la partida y después se gasta; un doble toque no gasta dos; puesta y bolsa confirman.
 - Lo comprado y sin usar sale arriba ("Lo tuyo, para usar"). Se admiten varias unidades en una compra.
 - `Compras.refrescar()` al abrir la tienda: reconecta y recoge lo pagado con la app cerrada.
+
+## Los anuncios, repasados (1 de diciembre de 2026, versión 7)
+
+El promotor y el mánager no enseñaban ninguno; uno que fallaba al cargar no se reintentaba y los cargados
+caducaban a la hora sin renovarse.
+
+- Pantalla completa: tras ganar al 45% (antes 30%), al cerrar tu evento al 45% y al pasar el mes en los negocios
+  al 35%. Cuatro minutos desde que se cierra cualquier otro, también con recompensa. Ya no sale al crear la carrera,
+  ni en las dos primeras pausas de la partida (peleas, eventos, meses: `Manager.pausasVividas`), ni tras perder. Si
+  no hay ninguno listo no se espera.
+- Con recompensa, nuevos: bonus de la noche (un cuarto de lo cobrado, una vez por pelea ganada), que te busque
+  pelea, campaña en redes (3% de seguidores), sesión extra (un punto, entrenando), campaña del evento (10% más de
+  demanda) y ojeo exprés. Todos una vez al mes o por evento. El botón no sale si no hay anuncio listo.
+- Sin banners ni anuncio al abrir. `test/anuncios_test.dart`.
+- Un doble toque no abre dos. Los botones aparecen cuando el anuncio termina de cargar, y no salen con el tutorial.
+  Si el pabellón ya se llena, la campaña del evento sube un 10% lo que se paga por entrar.
+- Visto en el emulador con anuncios de prueba: el de pantalla completa y uno con recompensa, sin cierres.
+
+En la misma versión: con más compañeros que plazas, el establo enseñaba plazas negativas y dejaba fichar
+(`Manager.plazasLibresDelEstablo`, `test/entrenador_test.dart`).

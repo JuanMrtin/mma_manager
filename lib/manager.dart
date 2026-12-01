@@ -31,6 +31,7 @@ import 'comision.dart';
 import 'mente.dart';
 import 'variador.dart';
 import 'pelea_rapida.dart';
+import 'anuncios.dart';
 import 'noche.dart';
 import 'prensa_banco.dart';
 import 'sede.dart';
@@ -2868,6 +2869,91 @@ Manager({
     anunciosEsteMes++;
   }
 
+  // ── Recompensas de cada oficio, una al mes (lib/anuncios.dart) ──
+
+  /// Las pausas de esta partida en las que cabría un anuncio: peleas vividas,
+  /// eventos y meses de los negocios. En las primeras no sale ninguno.
+  int pausasVividas = 0;
+
+  /// Mes (absoluto) en que se cobró cada una por última vez.
+  Map<String, int> recompensasDelMes = {};
+  bool _sinCobrar(String cual) => recompensasDelMes[cual] != _mesAbs;
+  void _cobrada(String cual) => recompensasDelMes[cual] = _mesAbs;
+
+  /// La promotora te llama antes de tiempo: sin pelea ni oferta, sano y con
+  /// contrato.
+  bool get puedesLlamarAlAgente =>
+      _sinCobrar('llamada') &&
+      !isRetired &&
+      currentLeague != null &&
+      fightsLeftOnContract > 0 &&
+      scheduledFight == null &&
+      currentOffer == null &&
+      pendingEvent == null &&
+      !suspendido &&
+      injuredWeeks <= 0 &&
+      reality == null &&
+      nacional == null &&
+      !enGrandPrix &&
+      !isInKots &&
+      money >= -1000 &&
+      currentAbsWeek >= _fightOfferCooldown &&
+      weeksSinceLastFight > 5 + recuperacionDelCorte;
+
+  /// true si ha llegado una oferta.
+  bool llamarAlAgente() {
+    if (!puedesLlamarAlAgente) return false;
+    _generateFightOffer();
+    if (currentOffer == null) return false;
+    _cobrada('llamada');
+    return true;
+  }
+
+  bool get puedesHacerCampana => _sinCobrar('campana') && !isRetired;
+
+  /// Los seguidores que deja.
+  int hacerCampana() {
+    if (!puedesHacerCampana) return 0;
+    final int n = seguidoresDeCampana(currentFighter.socialMediaFollowers);
+    currentFighter.socialMediaFollowers += n;
+    _cobrada('campana');
+    return n;
+  }
+
+  bool get puedesAnunciarElEvento => eventoProgramado != null && !eventoProgramado!.campana && !esNocheDeEvento;
+  void anunciarElEvento() {
+    if (puedesAnunciarElEvento) eventoProgramado!.campana = true;
+  }
+
+  bool get puedesViajarYa => mesesParaViajar > 0 && _sinCobrar('ojeo');
+  void viajarYa() {
+    if (!puedesViajarYa) return;
+    _agencia!.ultimoViaje = _mesAbs - kMesesEntreViajes;
+    _cobrada('ojeo');
+  }
+
+  /// Las habilidades de tu pupilo que aún pueden subir: lo que entrena, o todas.
+  List<String> get _paraSesionExtra {
+    final Fighter f = currentFighter;
+    bool sube(String k) => (f.subSkills[k] ?? 100) < f.potentialCap;
+    final List<String> elegidas = {...selectedTrainSkills, ...campTrainSkills}.where(sube).toList();
+    return elegidas.isNotEmpty ? elegidas : f.subSkills.keys.where(sube).toList();
+  }
+
+  bool get puedesDarSesionExtra =>
+      entrenando && _sinCobrar('sesion') && injuredWeeks <= 0 && _paraSesionExtra.isNotEmpty;
+
+  /// La habilidad que ha subido un punto, o null.
+  String? darSesionExtra({Random? rng}) {
+    if (!puedesDarSesionExtra) return null;
+    final List<String> l = _paraSesionExtra;
+    final String k = l[(rng ?? Random()).nextInt(l.length)];
+    currentFighter.subSkills[k] = (currentFighter.subSkills[k]! + 1).clamp(1, 100);
+    currentFighter.syncStatsFromSubSkills();
+    _cobrada('sesion');
+    return k;
+  }
+
   /// El rescate por deuda deja la cuenta en positivo, con lo justo para
   /// seguir. Antes daba 10.000-50.000 según la reputación: endeudarse salía a
   /// cuenta.
@@ -3577,6 +3663,10 @@ Manager({
           if (delMundo(n) case final Fighter f) f,
       ];
 
+  /// Cuántos caben aún en tu establo. Al colgar los guantes tus compañeros se
+  /// vienen contigo aunque sean más que las plazas: entonces, ninguno.
+  int get plazasLibresDelEstablo => max(0, (entrenador?.capacidadDelEstablo ?? 0) - companeros.length);
+
   /// Si [nombre] entrena contigo.
   bool esCompanero(String nombre) => companeros.contains(nombre);
 
@@ -3634,7 +3724,9 @@ Manager({
             nivelDe(f) <= maximo)
           f,
     ];
-    final int n = playerGym != null ? (playerGym!.level + 1).clamp(2, 5) : tamanoDelEquipo(tier);
+    final int gente = playerGym != null ? (playerGym!.level + 1).clamp(2, 5) : tamanoDelEquipo(tier);
+    // Entrenando, el equipo es tu establo: no entra más gente de la que cabe.
+    final int n = min(gente, entrenador?.capacidadDelEstablo ?? gente);
     companeros = [for (final f in elegirCompaneros(candidatos, n, semillaDe(gym), pesos)) f.name];
   }
 
@@ -6098,8 +6190,9 @@ Manager({
                 return 'Le dejas ir con tu bendición.';
               },
             ),
-      // Un veterano de nombre quiere que le entrenes.
-      if (e.nivel >= 3)
+      // Un veterano de nombre quiere que le entrenes (tu pupilo pasa al
+      // establo, así que tiene que caber).
+      if (e.nivel >= 3 && plazasLibresDelEstablo > 0)
         () {
           final List<Fighter> veteranos = [
             for (final x in _globalFighters)
@@ -8280,6 +8373,7 @@ Manager({
             demandaPorEquipo(p.equipo) *
             sede.aficion *
             porLocales *
+            (e.campana ? kPublicoPorCampana : 1.0) *
             (p.tiene(PuestoDePersonal.marketing) ? 1.15 : 1.0) *
             (ruedaDePrensa ? kDemandaPorRueda : 1.0) *
             (caraACara ? kDemandaPorCaraACara : 1.0) *
@@ -8292,7 +8386,10 @@ Manager({
                 : 1.0))
         .round();
     final int publico = min(demanda, tipo.aforo);
-    final int precio = (precioDeLaEntrada(p.prestigio) * sede.precio * factorDePrecio(precioDeLasEntradas)).round();
+    // Si ya se llenaba, la campaña se nota en lo que se paga por entrar.
+    final double porLleno = e.campana && demanda > tipo.aforo ? kPublicoPorCampana : 1.0;
+    final int precio =
+        (precioDeLaEntrada(p.prestigio) * sede.precio * factorDePrecio(precioDeLasEntradas) * porLleno).round();
     final int entradas = publico * precio;
     final List<PeleaDeLaNoche> peleas = [];
     for (final (a, b, titulo) in cartel) {

@@ -5,7 +5,7 @@ puedes hacer tú (cuentas, claves, capturas) y el APK/AAB, que se construye al f
 
 ## 1. Ya hecho en el código
 - [x] `applicationId` y `namespace` **`com.bestar.mma`** (no se puede cambiar una vez publicada).
-- [x] Versión `1.0.0+6` en `pubspec.yaml` (nombre 1.0.0, código 6). Súbela en cada envío a la tienda.
+- [x] Versión `1.0.0+7` en `pubspec.yaml` (nombre 1.0.0, código 7). Súbela en cada envío a la tienda.
 - [x] Firma de release leída de `android/key.properties` (plantilla: `android/key.properties.example`).
       `key.properties` y los `.jks` están en `android/.gitignore`. **El AAB no se construye sin la clave
       buena**: falla con un aviso en vez de firmarse con la de depuración. El APK de pruebas sí.

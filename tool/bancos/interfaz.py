@@ -109,4 +109,5 @@ ROTULOS = [
     ('Hoy peleas: primero, el pesaje.', 'You fight today: weigh-in first.', 'Hoje você luta: primeiro, a pesagem.'),
     ('Hoy pelean los tuyos', 'Your fighters fight today', 'Hoje lutam os seus'),
     ('Antes de seguir, decide quién va a cada esquina.', 'Before moving on, decide who goes to each corner.', 'Antes de seguir, decida quem vai a cada córner.'),
+    ('Tienes {0} peleadores y {1} plazas: los que vinieron contigo se quedan, pero no cabe nadie más. Cada nivel de entrenador abre sitio. Cobras el {2}% de las bolsas de los tuyos.', "You have {0} fighters and {1} spots: those who came with you stay, but no one else fits. Each coach level opens room. You take {2}% of your fighters' purses.", 'Você tem {0} lutadores e {1} vagas: os que vieram com você ficam, mas não cabe mais ninguém. Cada nível de treinador abre espaço. Você fica com {2}% das bolsas dos seus.'),
 ]

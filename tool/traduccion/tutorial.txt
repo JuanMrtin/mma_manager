@@ -870,3 +870,75 @@ PT: Pacotes
 ES: Lo tuyo, para usar
 EN: Yours to use
 PT: O seu, para usar
+
+ES: Bonus de la noche
+EN: Night bonus
+PT: Bônus da noite
+
+ES: Un cuarto más de lo que has cobrado en esta pelea.
+EN: A quarter more of what you earned in this fight.
+PT: Um quarto a mais do que você recebeu nesta luta.
+
+ES: Que te busque pelea
+EN: Get me a fight
+PT: Procurar luta para mim
+
+ES: Llega una oferta de pelea sin esperar más. Una vez al mes.
+EN: A fight offer arrives without waiting any longer. Once a month.
+PT: Chega uma oferta de luta sem esperar mais. Uma vez por mês.
+
+ES: una oferta ya
+EN: an offer now
+PT: uma oferta agora
+
+ES: Campaña en redes
+EN: Social media campaign
+PT: Campanha nas redes
+
+ES: Más gente te sigue, y las marcas lo miran. Una vez al mes.
+EN: More people follow you, and brands notice. Once a month.
+PT: Mais gente te segue, e as marcas reparam. Uma vez por mês.
+
+ES: seguidores
+EN: followers
+PT: seguidores
+
+ES: Sesión extra
+EN: Extra session
+PT: Sessão extra
+
+ES: Te quedas con tu pupilo después de cerrar: sube un punto en algo de lo que entrena. Una vez al mes.
+EN: You stay with your fighter after closing: one point up in something they train. Once a month.
+PT: Você fica com seu pupilo depois de fechar: sobe um ponto em algo que treina. Uma vez por mês.
+
+ES: +1 en una habilidad
+EN: +1 in one skill
+PT: +1 em uma habilidade
+
+ES: Campaña del evento
+EN: Event campaign
+PT: Campanha do evento
+
+ES: Que se hable de tu noche: un 10% más de público, y si ya se llena, entradas un 10% más caras. Una vez por evento.
+EN: Get people talking about your night: 10% more crowd, or 10% pricier tickets if it already sells out. Once per event.
+PT: Que falem da sua noite: 10% mais público, ou ingressos 10% mais caros se já lotar. Uma vez por evento.
+
+ES: +10% de público
+EN: +10% crowd
+PT: +10% de público
+
+ES: Campaña en marcha: más público o entradas más caras.
+EN: Campaign under way: bigger crowd or pricier tickets.
+PT: Campanha em andamento: mais público ou ingressos mais caros.
+
+ES: Ojeo exprés
+EN: Express scouting
+PT: Observação expressa
+
+ES: Puedes volver a viajar sin esperar. El viaje se paga igual. Una vez al mes.
+EN: You can travel again without waiting. The trip still costs money. Once a month.
+PT: Você pode viajar de novo sem esperar. A viagem é paga do mesmo jeito. Uma vez por mês.
+
+ES: otro viaje ya
+EN: another trip now
+PT: outra viagem agora

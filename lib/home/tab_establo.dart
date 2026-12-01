@@ -31,8 +31,11 @@ extension _TabEstablo on _HomeScreenState {
         Padding(
           padding: const EdgeInsets.only(top: 2, bottom: AppSpace.sm),
           child: Tx(
-            '${m.companeros.length} de ${e.capacidadDelEstablo} plazas del establo ocupadas, además de tu pupilo principal. '
-            'Cada nivel de entrenador abre sitio. Cobras el ${(kParteDelEntrenador * 100).round()}% de las bolsas de los tuyos.',
+            m.companeros.length > e.capacidadDelEstablo
+                ? 'Tienes ${m.companeros.length} peleadores y ${e.capacidadDelEstablo} plazas: los que vinieron contigo se quedan, pero no cabe nadie más. '
+                    'Cada nivel de entrenador abre sitio. Cobras el ${(kParteDelEntrenador * 100).round()}% de las bolsas de los tuyos.'
+                : '${m.companeros.length} de ${e.capacidadDelEstablo} plazas del establo ocupadas, además de tu pupilo principal. '
+                    'Cada nivel de entrenador abre sitio. Cobras el ${(kParteDelEntrenador * 100).round()}% de las bolsas de los tuyos.',
             style: AppTheme.body(size: 11.5, color: AppColors.muted),
           ),
         ),
@@ -56,8 +59,8 @@ extension _TabEstablo on _HomeScreenState {
           id: 'establo-fichar',
           titulo: 'Fichar y ojear',
           icono: Icons.person_search,
-          resumen: '${e.capacidadDelEstablo - m.companeros.length} '
-              '${traducir(e.capacidadDelEstablo - m.companeros.length == 1 ? 'plaza libre' : 'plazas libres')} · '
+          resumen: '${m.plazasLibresDelEstablo} '
+              '${traducir(m.plazasLibresDelEstablo == 1 ? 'plaza libre' : 'plazas libres')} · '
               '${m.ojeados.length} ${traducir(m.ojeados.length == 1 ? 'ojeado' : 'ojeados')}',
           cifra: '${m.companeros.length}/${e.capacidadDelEstablo}',
           children: _piezasDelEntrenador(const ['pe-fichar', 'pe-ojeo']),

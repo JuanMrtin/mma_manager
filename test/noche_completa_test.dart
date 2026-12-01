@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mma_manager/compras.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/home_screen.dart';
@@ -68,7 +69,11 @@ Future<void> _toca(WidgetTester t, String texto) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({'mma_compras_permanentes': <String>['vip_sin_anuncios']});
+    await Compras.instancia.cargar();
+  });
+  tearDown(() => Compras.instancia.reiniciar());
 
   testWidgets('ganar el cinturón, del pesaje a la rueda de prensa', (t) async {
     t.view.physicalSize = const Size(1200, 2400);
@@ -116,6 +121,15 @@ void main() {
     await t.pump(const Duration(seconds: 4));
 
     expect(find.text('VICTORIA'), findsOneWidget);
+    // El bonus de la noche (aquí, con VIP: sin anuncio), y solo una vez.
+    final int dinero = m.money;
+    await t.ensureVisible(find.byKey(const Key('bonusDeLaNoche')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('bonusDeLaNoche')));
+    await _espera(t);
+    expect(m.money, greaterThan(dinero));
+    expect(find.byKey(const Key('bonusDeLaNoche')), findsNothing);
+    expect(m.pausasVividas, 1);
     await _toca(t, 'CONTINUAR');
 
     expect(find.text('RUEDA DE PRENSA'), findsOneWidget, reason: 'ganar un cinturón es noticia');

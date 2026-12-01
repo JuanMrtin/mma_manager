@@ -55,9 +55,24 @@ extension _TabInicio on _HomeScreenState {
                 TutorialAncla(AnclaTutorial.cartel, margen: kMargenDeTarjeta, child: _cartelProximaPelea(diaDePelea, semanas))
               else if (m.suspendido)
                 const SizedBox.shrink()
-              else if (m.fightsLeftOnContract > 0 && m.currentOffer == null)
+              else if (m.fightsLeftOnContract > 0 && m.currentOffer == null) ...[
                 _notaEstado(Icons.hourglass_empty,
-                    m.entrenando ? '${f.name} entrena. Su promotora aún no le ha ofrecido pelea.' : t('waitingCall'))
+                    m.entrenando ? '${f.name} entrena. Su promotora aún no le ha ofrecido pelea.' : t('waitingCall')),
+                if (m.puedesLlamarAlAgente)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: BotonDeAnuncio(
+                      key: const Key('llamarAlAgente'),
+                      titulo: 'Que te busque pelea',
+                      descripcion: 'Llega una oferta de pelea sin esperar más. Una vez al mes.',
+                      premio: 'una oferta ya',
+                      alCobrar: () {
+                        _recarga(() => m.llamarAlAgente());
+                        _postActionChecks();
+                      },
+                    ),
+                  ),
+              ]
               else if (m.fightsLeftOnContract <= 0 && m.currentLeagueOffer == null)
                 _notaEstado(Icons.work_off,
                     m.entrenando

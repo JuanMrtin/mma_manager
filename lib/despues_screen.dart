@@ -5,6 +5,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import 'anuncios.dart';
 import 'favoritos.dart';
 import 'tienda_screen.dart';
 import 'despues.dart';
@@ -650,7 +651,15 @@ class _DespuesScreenState extends State<DespuesScreen> {
       _teMojas = false;
     });
     await _hecho('');
-    if (mounted && m.esNocheDeEvento) await _vivirLaNoche();
+    if (!mounted) return;
+    if (m.esNocheDeEvento) return _vivirLaNoche();
+    await _pausa(kAnuncioAlPasarElMes);
+  }
+
+  /// Una pausa del negocio: a veces, un anuncio a pantalla completa.
+  Future<void> _pausa(int probabilidad) async {
+    if (++m.pausasVividas <= kPausasSinAnuncios) return;
+    await AdService.showInterstitialIfNeeded(context, probabilidad: probabilidad);
   }
 
   Widget _cabecera() {
@@ -1748,21 +1757,28 @@ class _DespuesScreenState extends State<DespuesScreen> {
 
   /// La noche del evento, pelea a pelea.
   Future<void> _vivirLaNoche({bool soloVer = false}) async {
+    final NocheDelEvento? antes = m.ultimaNoche;
     await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => NocheScreen(manager: m, soloVer: soloVer)));
     await _hecho('');
+    if (!mounted || identical(antes, m.ultimaNoche)) return;
+    await _pausa(kAnuncioTrasTuEvento);
   }
 
   /// Dos días más (sin gimnasio): si llega el evento, se vive.
   Future<void> _avanzar({bool hastaElEvento = false}) async {
     // La noche de hoy no se salta: avanzar lleva a vivirla.
     if (m.algoDeHoy == AlgoDeHoy.nocheDelEvento) return _vivirLaNoche();
+    final int mes = m.month;
     if (hastaElEvento) {
       m.avanzarHastaElEvento();
     } else {
       m.avanzarDosDias();
     }
     await _hecho('');
-    if (mounted && m.esNocheDeEvento) await _vivirLaNoche();
+    if (!mounted) return;
+    if (m.esNocheDeEvento) return _vivirLaNoche();
+    // Al cambiar de mes, a veces, uno a pantalla completa.
+    if (mes != m.month) await _pausa(kAnuncioAlPasarElMes);
   }
 
   /// Si el tiempo se lleva desde aquí: sin carrera en marcha (peleador o
@@ -1880,6 +1896,22 @@ class _DespuesScreenState extends State<DespuesScreen> {
               ]),
           ],
           const SizedBox(height: 10),
+          if (m.puedesAnunciarElEvento)
+            BotonDeAnuncio(
+              key: const Key('campanaDelEvento'),
+              titulo: 'Campaña del evento',
+              descripcion: 'Que se hable de tu noche: un 10% más de público, y si ya se llena, entradas un 10% más caras. Una vez por evento.',
+              premio: '+10% de público',
+              alCobrar: () {
+                m.anunciarElEvento();
+                _hecho('');
+              },
+            )
+          else if (e.campana)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Tx('Campaña en marcha: más público o entradas más caras.', style: AppTheme.body(size: 12, color: AppColors.success)),
+            ),
           if (_llevasElTiempo)
             Row(children: [
               Expanded(
@@ -2837,6 +2869,17 @@ class _DespuesScreenState extends State<DespuesScreen> {
                 : traducir('Viajas a ver promesas: vuelves con nombres y sabiendo más de su techo.'),
             style: AppTheme.body(size: 11.5, color: AppColors.muted)),
         const SizedBox(height: 8),
+        if (m.puedesViajarYa)
+          BotonDeAnuncio(
+            key: const Key('viajarYa'),
+            titulo: 'Ojeo exprés',
+            descripcion: 'Puedes volver a viajar sin esperar. El viaje se paga igual. Una vez al mes.',
+            premio: 'otro viaje ya',
+            alCobrar: () {
+              m.viajarYa();
+              _hecho('');
+            },
+          ),
         for (final d in kDestinosDeOjeo)
           Padding(
             padding: const EdgeInsets.only(bottom: 6),

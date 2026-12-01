@@ -121,6 +121,31 @@ void main() {
     expect(m.companeros, isNot(contains(antes.first)));
   });
 
+  test('con más compañeros que plazas no hay plazas negativas ni entra nadie más', () {
+    final m = _entrenando();
+    final CarreraDeEntrenador e = m.entrenador!;
+    final gente = m.candidatosAlEstablo(rng: Random(1));
+    m.companeros = [for (final f in m.mundo.take(e.capacidadDelEstablo + 1)) f.name];
+    final antes = List.of(m.companeros);
+    expect(m.plazasLibresDelEstablo, 0);
+    expect(m.ficharParaElEstablo(gente.firstWhere((f) => !antes.contains(f.name))), contains('lleno'));
+    expect(m.companeros, antes, reason: 'a los que vinieron contigo no se les echa');
+    m.companeros.removeRange(1, m.companeros.length);
+    expect(m.plazasLibresDelEstablo, e.capacidadDelEstablo - 1);
+  });
+
+  test('entrenando, el gimnasio no trae más gente de la que cabe', () {
+    for (final g in availableGyms) {
+      final m = _entrenando();
+      m.companeros = [];
+      m.gimnasioDeLosCompaneros = '';
+      m.currentGym = g;
+      m.pendingEvent = null;
+      m.advanceWeek();
+      expect(m.companeros.length, lessThanOrEqualTo(m.entrenador!.capacidadDelEstablo), reason: g.name);
+    }
+  });
+
   test('a los 76 se cuelga la pizarra', () {
     final m = _entrenando();
     m.entrenador!.edad = 75;

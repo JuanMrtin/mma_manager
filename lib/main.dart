@@ -39,6 +39,7 @@ import 'widgets/anim.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/kit.dart';
 import 'widgets/sfx_hooks.dart';
+import 'anuncios.dart';
 import 'compras.dart';
 import 'tienda_screen.dart';
 import 'tutorial.dart';
@@ -147,13 +148,44 @@ class AdService {
 
   /// Hay un recompensado listo: para ofrecerlo sin que nadie lo haya pedido. En
   /// depuración sale la simulación.
-  static bool get hayRecompensado => kDebugMode || Compras.vip || _rewardedAd != null;
+  static bool get hayRecompensado =>
+      kDebugMode ||
+      Compras.vip ||
+      (_rewardedAd != null && !anuncioCaducado(_recompensadoDesde, DateTime.now()));
+
+  /// Cambia cuando hay (o deja de haber) uno con recompensa: los botones se
+  /// repintan.
+  static final ValueNotifier<int> cambios = ValueNotifier<int>(0);
+
+  /// Hay uno en pantalla, o a punto: un toque de más no abre otro.
+  static bool _mostrando = false;
+
+  static DateTime? _recompensadoDesde;
+  static DateTime? _intersticialDesde;
+  static int _fallosRecompensado = 0;
+  static int _fallosIntersticial = 0;
+
+  /// Los que llevan demasiado cargados ya no valen: se piden otros.
+  static void _tirarCaducados() {
+    final DateTime ahora = DateTime.now();
+    if (_rewardedAd != null && anuncioCaducado(_recompensadoDesde, ahora)) {
+      _rewardedAd!.dispose();
+      _rewardedAd = null;
+      cambios.value++;
+      _loadRewardedAd();
+    }
+    if (_interstitialAd != null && anuncioCaducado(_intersticialDesde, ahora)) {
+      _interstitialAd!.dispose();
+      _interstitialAd = null;
+      _loadInterstitialAd();
+    }
+  }
 
   /// La etiqueta de un botón con recompensa: sin anuncios, solo lo que da.
   static String etiqueta(String accion) => Compras.vip ? accion : 'Ver anuncio: $accion';
 
   static void _loadRewardedAd() {
-    if (!_initialized || _isRewardedLoading || _rewardedAd != null) return;
+    if (!_initialized || Compras.vip || _isRewardedLoading || _rewardedAd != null) return;
     _isRewardedLoading = true;
     RewardedAd.load(
       adUnitId: AdIds.recompensado,
@@ -161,17 +193,22 @@ class AdService {
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
           _rewardedAd = ad;
+          _recompensadoDesde = DateTime.now();
+          _fallosRecompensado = 0;
           _isRewardedLoading = false;
+          cambios.value++;
+          Timer(kVidaDeUnAnuncio, _tirarCaducados);
         },
         onAdFailedToLoad: (_) {
           _isRewardedLoading = false;
+          Timer(esperaParaReintentar(++_fallosRecompensado), _loadRewardedAd);
         },
       ),
     );
   }
 
   static void _loadInterstitialAd() {
-    if (!_initialized || _isInterstitialLoading || _interstitialAd != null) return;
+    if (!_initialized || Compras.vip || _isInterstitialLoading || _interstitialAd != null) return;
     _isInterstitialLoading = true;
     InterstitialAd.load(
       adUnitId: AdIds.intersticial,
@@ -179,10 +216,14 @@ class AdService {
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) {
           _interstitialAd = ad;
+          _intersticialDesde = DateTime.now();
+          _fallosIntersticial = 0;
           _isInterstitialLoading = false;
+          Timer(kVidaDeUnAnuncio, _tirarCaducados);
         },
         onAdFailedToLoad: (_) {
           _isInterstitialLoading = false;
+          Timer(esperaParaReintentar(++_fallosIntersticial), _loadInterstitialAd);
         },
       ),
     );
@@ -209,6 +250,30 @@ class AdService {
       onRewarded();
       return;
     }
+    if (_mostrando) return;
+    _mostrando = true;
+    try {
+      await _recompensado(context,
+          title: title,
+          description: description,
+          rewardLabel: rewardLabel,
+          onRewarded: onRewarded,
+          imprescindible: imprescindible,
+          preguntar: preguntar);
+    } finally {
+      _mostrando = false;
+    }
+  }
+
+  static Future<void> _recompensado(
+    BuildContext context, {
+    required String title,
+    required String description,
+    required String rewardLabel,
+    required VoidCallback onRewarded,
+    required bool imprescindible,
+    required bool preguntar,
+  }) async {
     Future<void> sinAnuncio() async {
       if (imprescindible) {
         onRewarded();
@@ -230,6 +295,7 @@ class AdService {
       ));
     }
 
+    _tirarCaducados();
     if (_rewardedAd == null) {
       _loadRewardedAd();
       for (int i = 0; i < 6; i++) {
@@ -271,60 +337,55 @@ class AdService {
     bool rewarded = false;
 
     _rewardedAd!.fullScreenContentCallback = FullScreenContentCallback(
-      onAdDismissedFullScreenContent: (ad) {
+      onAdDismissedFullScreenContent: (ad) async {
         ad.dispose();
         _rewardedAd = null;
+        _ultimoAnuncio = DateTime.now();
+        cambios.value++;
         _loadRewardedAd();
+        // A veces el "ganado" llega justo después de cerrarlo.
+        if (!rewarded) await Future<void>.delayed(const Duration(milliseconds: 400));
         if (rewarded) onRewarded();
         if (!completer.isCompleted) completer.complete();
       },
-      onAdFailedToShowFullScreenContent: (ad, err) {
+      onAdFailedToShowFullScreenContent: (ad, err) async {
         ad.dispose();
         _rewardedAd = null;
+        cambios.value++;
         _loadRewardedAd();
+        await sinAnuncio();
         if (!completer.isCompleted) completer.complete();
-        sinAnuncio();
       },
     );
     _rewardedAd!.show(onUserEarnedReward: (_, _) { rewarded = true; });
     await completer.future;
   }
 
-  /// Momento del último intersticial mostrado.
-  ///
-  /// Con solo el dado del 30% y sin tiempo mínimo, dos anuncios podían caer
-  /// casi seguidos: medido en emulador, salieron dos en menos de dos minutos
-  /// desde crear la partida. Eso espanta al jugador antes de que haya visto
-  /// el juego. Pase lo que pase, entre dos intersticiales tienen que pasar
-  /// cinco minutos.
-  static DateTime? _lastInterstitialAt;
-  static const Duration _interstitialCooldown = Duration(minutes: 5);
+  /// Momento del último anuncio, del tipo que sea: entre dos se descansa
+  /// ([kDescansoEntreAnuncios]). Medido en emulador sin descanso, salieron dos
+  /// en menos de dos minutos desde crear la partida.
+  static DateTime? _ultimoAnuncio;
 
-  static Future<void> showInterstitialIfNeeded(BuildContext context) async {
+  /// Uno a pantalla completa, en una pausa natural. Si no hay ninguno listo no
+  /// se espera: el juego no se para por un anuncio.
+  static Future<void> showInterstitialIfNeeded(BuildContext context, {int probabilidad = kAnuncioTrasGanar}) async {
     // Un anuncio no corta el tutorial guiado, y con VIP no hay.
-    if (Tutorial.instancia.activo || Compras.vip) return;
-    final ultimo = _lastInterstitialAt;
-    if (ultimo != null &&
-        DateTime.now().difference(ultimo) < _interstitialCooldown) {
+    if (Tutorial.instancia.activo || Compras.vip || _mostrando) return;
+    if (!tocaIntersticial(
+        ahora: DateTime.now(), ultimo: _ultimoAnuncio, tirada: Random().nextInt(100), probabilidad: probabilidad)) {
       return;
     }
-    if (Random().nextInt(100) >= 30) return;
-
-    if (_interstitialAd == null) {
-      _loadInterstitialAd();
-      for (int i = 0; i < 6; i++) {
-        await Future.delayed(const Duration(milliseconds: 500));
-        if (_interstitialAd != null) break;
-      }
-    }
-
+    _tirarCaducados();
+    if (_interstitialAd == null) _loadInterstitialAd();
     if (_interstitialAd == null) return;
 
     final completer = Completer<void>();
     _interstitialAd!.fullScreenContentCallback = FullScreenContentCallback(
+      // El descanso cuenta desde que se cierra; si no llega a salir, no cuenta.
       onAdDismissedFullScreenContent: (ad) {
         ad.dispose();
         _interstitialAd = null;
+        _ultimoAnuncio = DateTime.now();
         _loadInterstitialAd();
         if (!completer.isCompleted) completer.complete();
       },
@@ -335,9 +396,48 @@ class AdService {
         if (!completer.isCompleted) completer.complete();
       },
     );
-    _lastInterstitialAt = DateTime.now();
-    _interstitialAd!.show();
-    await completer.future;
+    _mostrando = true;
+    try {
+      _interstitialAd!.show();
+      await completer.future;
+    } finally {
+      _mostrando = false;
+    }
+  }
+}
+
+/// Un botón con recompensa que no se ha pedido: cuenta qué da antes de poner el
+/// anuncio, y no sale si no hay ninguno listo.
+class BotonDeAnuncio extends StatelessWidget {
+  final String titulo;
+  final String descripcion;
+  final String premio;
+  final VoidCallback alCobrar;
+  const BotonDeAnuncio(
+      {super.key, required this.titulo, required this.descripcion, required this.premio, required this.alCobrar});
+
+  @override
+  Widget build(BuildContext context) =>
+      ValueListenableBuilder<int>(valueListenable: AdService.cambios, builder: (context, _, _) => _fila(context));
+
+  Widget _fila(BuildContext context) {
+    // El tutorial guiado va solo.
+    if (!AdService.hayRecompensado || Tutorial.instancia.activo) return const SizedBox.shrink();
+    return FilaLinea(
+      titulo: titulo,
+      detalle: AdService.etiqueta(premio),
+      icono: Compras.vip ? Icons.card_giftcard : Icons.play_circle_outline,
+      color: AppColors.gold,
+      margin: const EdgeInsets.only(bottom: 10),
+      onTap: () => AdService.showRewarded(
+        context,
+        preguntar: true,
+        title: titulo,
+        description: descripcion,
+        rewardLabel: premio,
+        onRewarded: alCobrar,
+      ),
+    );
   }
 }
 
@@ -1042,7 +1142,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     manager.empezarConPeleadorExistente();
     manager.carreraNueva = true;
     Navigator.pushReplacement(context,
-        MaterialPageRoute(builder: (_) => HomeScreen(manager: manager, showInterstitialOnStart: true)));
+        MaterialPageRoute(builder: (_) => HomeScreen(manager: manager)));
   }
 
   /// Empieza la carrera de entrenador libre: el mundo, tú y a elegir pupilo.
@@ -1135,7 +1235,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       ..aplicarLigas()
       ..carreraNueva = true;
     Navigator.pushReplacement(context,
-        MaterialPageRoute(builder: (_) => HomeScreen(manager: manager, showInterstitialOnStart: true)));
+        MaterialPageRoute(builder: (_) => HomeScreen(manager: manager)));
   }
 
   @override

@@ -25,6 +25,19 @@ extension _TabGym on _HomeScreenState {
                       ? '${m.playerGym!.name}  ·  «$kLemaCobraKai»'
                       : m.playerGym?.name)),
         ),
+        if (m.puedesDarSesionExtra)
+          BotonDeAnuncio(
+            key: const Key('sesionExtra'),
+            titulo: 'Sesión extra',
+            descripcion: 'Te quedas con tu pupilo después de cerrar: sube un punto en algo de lo que entrena. Una vez al mes.',
+            premio: '+1 en una habilidad',
+            alCobrar: () {
+              String? cual;
+              _recarga(() => cual = m.darSesionExtra());
+              _autoSave();
+              if (cual != null) _avisarArriba('${traducir('Sesión extra')}: ${traducir(cual!)} +1');
+            },
+          ),
         if (m.injuredWeeks > 0)
           OctaCard(
             child: EmptyNote(

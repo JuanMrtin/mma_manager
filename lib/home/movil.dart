@@ -122,7 +122,21 @@ extension _Movil on _HomeScreenState {
           id: 'marcas', label: 'Marcas', icon: Icons.workspace_premium,
           colors: const [Color(0xFFF6C744), Color(0xFFB8860B)],
           badge: () => _pendientesMarcas,
-          builder: (_) => _pagina([_buildMultiSponsorSection()]),
+          builder: (_) => _pagina([
+            if (widget.manager.puedesHacerCampana)
+              BotonDeAnuncio(
+                key: const Key('campanaEnRedes'),
+                titulo: 'Campaña en redes',
+                descripcion: 'Más gente te sigue, y las marcas lo miran. Una vez al mes.',
+                premio:
+                    '+${cifraCorta(seguidoresDeCampana(widget.manager.currentFighter.socialMediaFollowers))} ${traducir('seguidores')}',
+                alCobrar: () {
+                  _recarga(() => widget.manager.hacerCampana());
+                  _autoSave();
+                },
+              ),
+            _buildMultiSponsorSection(),
+          ]),
         ),
         PhoneApp(
           id: 'banco', label: 'Banco', icon: Icons.account_balance,

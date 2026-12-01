@@ -12,6 +12,7 @@ extension _Resultado on _HomeScreenState {
     Fighter rival, {
     _Cinturon cinturon = _Cinturon.nada,
     int cobrado = 0,
+    ValueChanged<int>? alCobrarElBonus,
     int? rangoAntes,
     String? nota,
     String bono = '',
@@ -35,6 +36,7 @@ extension _Resultado on _HomeScreenState {
           rival: rival,
           cinturon: cinturon,
           cobrado: cobrado,
+          alCobrarElBonus: alCobrarElBonus,
           rangoAntes: rangoAntes,
           nota: nota,
           bono: bono,
@@ -59,6 +61,7 @@ class _SecuenciaResultado extends StatefulWidget {
   final Fighter rival;
   final _Cinturon cinturon;
   final int cobrado;
+  final ValueChanged<int>? alCobrarElBonus;
   final int? rangoAntes;
   final String? nota;
   final String bono;
@@ -76,6 +79,7 @@ class _SecuenciaResultado extends StatefulWidget {
     required this.rival,
     required this.cinturon,
     required this.cobrado,
+    this.alCobrarElBonus,
     required this.rangoAntes,
     required this.nota,
     required this.bono,
@@ -113,6 +117,7 @@ class _SecuenciaResultadoState extends State<_SecuenciaResultado> {
         rival: widget.rival,
         cinturon: widget.cinturon,
         cobrado: widget.cobrado,
+        alCobrarElBonus: widget.alCobrarElBonus,
         rangoAntes: widget.rangoAntes,
         nota: widget.nota,
         bono: widget.bono,
@@ -134,6 +139,9 @@ class _PantallaResultado extends StatelessWidget {
   final Fighter rival;
   final _Cinturon cinturon;
   final int cobrado;
+
+  /// El bonus de la noche, si lo hay.
+  final ValueChanged<int>? alCobrarElBonus;
 
   /// Dónde estaba antes de la pelea. null si esta pelea no mueve el ranking.
   final int? rangoAntes;
@@ -160,6 +168,7 @@ class _PantallaResultado extends StatelessWidget {
     required this.rival,
     required this.cinturon,
     required this.cobrado,
+    this.alCobrarElBonus,
     required this.rangoAntes,
     required this.nota,
     required this.bono,
@@ -226,6 +235,8 @@ class _PantallaResultado extends StatelessWidget {
               if (cinturon != _Cinturon.nada) _bandaCinturon(),
               if (bono.isNotEmpty) _bandaBono(),
               _carrera(),
+              if (ganaste && alCobrarElBonus != null && bonusDeLaNoche(cobrado) > 0)
+                _BonusDeLaNoche(cantidad: bonusDeLaNoche(cobrado), alCobrar: alCobrarElBonus!),
               if (actuacion != null && !sinResultado) _actuacion(actuacion!),
               if (entrevista != null && ganaste) _EntrevistaEnLaJaula(rival: entrevista!.rival, responder: entrevista!.responder),
               // Siempre que haya resultado: un KO rápido también tiene su momento.
@@ -600,6 +611,45 @@ class _EntrevistaEnLaJaulaState extends State<_EntrevistaEnLaJaula> {
           ],
         ]),
       ),
+    );
+  }
+}
+
+/// El bonus de la noche: un cuarto más de lo cobrado, a cambio de un anuncio y
+/// una vez por pelea.
+class _BonusDeLaNoche extends StatefulWidget {
+  final int cantidad;
+  final ValueChanged<int> alCobrar;
+  const _BonusDeLaNoche({required this.cantidad, required this.alCobrar});
+
+  @override
+  State<_BonusDeLaNoche> createState() => _BonusDeLaNocheState();
+}
+
+class _BonusDeLaNocheState extends State<_BonusDeLaNoche> {
+  bool _cobrado = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final String premio = '+${fmtDinero(widget.cantidad)}';
+    if (_cobrado) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Tx('${traducir('Bonus de la noche')}: $premio',
+            textAlign: TextAlign.center, style: AppTheme.body(size: 13, color: AppColors.success, weight: FontWeight.w700)),
+      );
+    }
+    return BotonDeAnuncio(
+      key: const Key('bonusDeLaNoche'),
+      titulo: 'Bonus de la noche',
+      descripcion: 'Un cuarto más de lo que has cobrado en esta pelea.',
+      premio: premio,
+      alCobrar: () {
+        if (_cobrado || !mounted) return;
+        sfx(Sfx.coin);
+        widget.alCobrar(widget.cantidad);
+        setState(() => _cobrado = true);
+      },
     );
   }
 }

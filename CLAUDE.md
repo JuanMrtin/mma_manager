@@ -144,7 +144,7 @@ que poner los propios: ver `docs/release_checklist.md`.
 ```dart
 AdService.initialize()   // tras runApp: consentimiento UMP y carga
 AdService.showRewarded(ctx, title:, description:, rewardLabel:, onRewarded:)
-AdService.showInterstitialIfNeeded(ctx)  // 30%, mínimo 5 minutos entre dos
+AdService.showInterstitialIfNeeded(ctx, probabilidad: n)  // 4 minutos desde cualquier otro anuncio
 AdService.coinsReward(rep)               // $5K/$10K/$15K/$20K
 ```
 
@@ -153,7 +153,10 @@ Reglas:
   depuración.
 - `imprescindible: true` concede la recompensa aunque no haya anuncio. Solo para
   lo que bloquearía la partida (rescate por deuda).
-- El intersticial tras una pelea se enseña al cerrar el resultado, no encima.
+- El intersticial tras una pelea se enseña al cerrar el resultado, no encima, y solo
+  si se ha ganado y no es de las dos primeras. También al cerrar tu evento y al pasar el mes.
+- El ritmo y las cantidades están en `lib/anuncios.dart` (sin interfaz). Una recompensa
+  que no se ha pedido va con `BotonDeAnuncio`; sus límites, en `Manager.recompensasDelMes`.
 
 ---
 

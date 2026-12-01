@@ -689,6 +689,8 @@ class SaveGame {
     'ultimoOjeo': m.ultimoOjeo,
     'ojeados': m.ojeados,
     'rejuvenecimientos': m.rejuvenecimientos,
+    'recompensasDelMes': m.recompensasDelMes,
+    'pausasVividas': m.pausasVividas,
     'peleaRepetida': m.peleaRepetida,
     'recompensasVip': m.recompensasVip,
     'conocimientoTecho': m.conocimientoTecho,
@@ -1162,6 +1164,11 @@ class SaveGame {
     m.ojeados = [for (final x in (d['ojeados'] as List? ?? const [])) '$x'];
     m.mensajes = [for (final x in (d['mensajes'] as List? ?? const [])) ?Mensaje.fromJson(x)];
     m.rejuvenecimientos = _i(d['rejuvenecimientos'], 0);
+    // Las partidas de antes ya llevan las suyas.
+    m.pausasVividas = _i(d['pausasVividas'], m.currentFighter.wins + m.currentFighter.losses + m.amateurHistory.length);
+    m.recompensasDelMes = {
+      for (final e in ((d['recompensasDelMes'] as Map?) ?? const {}).entries) '${e.key}': (e.value as num).toInt(),
+    };
     m.peleaRepetida = '${d['peleaRepetida'] ?? ''}';
     m.recompensasVip = {
       for (final e in ((d['recompensasVip'] as Map?) ?? const {}).entries) '${e.key}': (e.value as num).toInt(),
