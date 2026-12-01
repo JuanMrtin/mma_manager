@@ -169,4 +169,77 @@ void main() {
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 3));
   });
+
+  testWidgets('el arranque: del icono al inicio, se salta y respeta reducir movimiento', (t) async {
+    t.view.physicalSize = const Size(390, 844) * 2;
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    await t.runAsync(precargarMarca);
+    await t.runAsync(() => SaveGame.save(_mgr()));
+    Future<void> abrir({bool reducir = false}) async {
+      await t.pumpWidget(MaterialApp(
+        key: UniqueKey(),
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.theme,
+        builder: (ctx, hijo) => MediaQuery(
+          data: MediaQuery.of(ctx).copyWith(disableAnimations: reducir),
+          child: RepaintBoundary(key: _marco, child: hijo),
+        ),
+        home: const MainMenuScreen(arranque: true),
+      ));
+      for (int i = 0; i < 3; i++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await t.pump();
+      }
+    }
+
+    await abrir();
+    expect(find.byKey(const Key('saltarArranque')), findsOneWidget);
+    for (int i = 0; i < 9; i++) {
+      await _foto(t, 'arranque_$i');
+      for (int k = 0; k < 10; k++) {
+        await t.pump(const Duration(milliseconds: 22));
+      }
+    }
+    await t.pump(const Duration(milliseconds: 50));
+    expect(t.takeException(), isNull);
+    expect(find.byKey(const Key('saltarArranque')), findsNothing);
+    expect(find.text('CONTINUAR PARTIDA'), findsOneWidget);
+    // Se salta tocando.
+    await abrir();
+    for (int k = 0; k < 12; k++) {
+      await t.pump(const Duration(milliseconds: 20));
+    }
+    await t.tap(find.byKey(const Key('saltarArranque')));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 250));
+    await t.pump();
+    expect(find.byKey(const Key('saltarArranque')), findsNothing);
+    // Sin animaciones, aparece ya colocado.
+    await abrir(reducir: true);
+    await t.pump();
+    expect(find.byKey(const Key('saltarArranque')), findsNothing);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('la transición: el corte, entrando y volviendo', (t) async {
+    await _montar(t, const MainMenuScreen(), 'corte_0');
+    await t.tap(find.byKey(const Key('tiendaDelMenu')));
+    await t.pump();
+    for (int i = 1; i <= 4; i++) {
+      await t.pump(const Duration(milliseconds: 70));
+      await _foto(t, 'corte_$i');
+    }
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.byType(TiendaScreen), findsOneWidget);
+    await _foto(t, 'corte_5');
+    await t.pageBack();
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 120));
+    await _foto(t, 'corte_6');
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.byType(TiendaScreen), findsNothing);
+    expect(t.takeException(), isNull);
+  });
 }

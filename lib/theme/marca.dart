@@ -1,6 +1,7 @@
 // Las piezas de la marca: el fuego, la jaula de oro y el puño del icono, y el
 // titular con contorno de las capturas de la tienda. Son para los momentos
 // grandes (el inicio, el resultado, una cabecera): el resto del juego va sereno.
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -143,6 +144,23 @@ class _FondoPainter extends CustomPainter {
   bool shouldRepaint(covariant _FondoPainter o) => o.foco != foco || o.piel != piel;
 }
 
+const AssetImage _puno = AssetImage('assets/marca/puno.png');
+
+/// Deja el puño decodificado antes del primer fotograma: si no, parpadea entre
+/// la pantalla nativa y el inicio. Nunca frena el arranque.
+Future<void> precargarMarca() async {
+  final hecho = Completer<void>();
+  final ImageStream stream = _puno.resolve(ImageConfiguration.empty);
+  final oyente = ImageStreamListener((_, _) {
+    if (!hecho.isCompleted) hecho.complete();
+  }, onError: (_, _) {
+    if (!hecho.isCompleted) hecho.complete();
+  });
+  stream.addListener(oyente);
+  await hecho.future.timeout(const Duration(milliseconds: 700), onTimeout: () {});
+  stream.removeListener(oyente);
+}
+
 /// El emblema: el puño saliendo de la jaula, llena de luz.
 class Emblema extends StatelessWidget {
   final double lado;
@@ -154,7 +172,7 @@ class Emblema extends StatelessWidget {
           dimension: lado,
           child: Stack(alignment: Alignment.center, children: [
             Positioned.fill(child: CustomPaint(painter: const _JaulaDeOro())),
-            Image.asset('assets/marca/puno.png', width: lado * 1.02, filterQuality: FilterQuality.medium),
+            Image(image: _puno, width: lado * 1.02, filterQuality: FilterQuality.medium),
           ]),
         ),
       );
@@ -168,7 +186,8 @@ class _JaulaDeOro extends CustomPainter {
     final Offset c = s.center(Offset.zero);
     final double r = s.shortestSide / 2;
     final Rect caja = Rect.fromCircle(center: c, radius: r);
-    canvas.drawShadow(Marca.octogono(c, r), Colors.black, r * 0.09, false);
+    // Una sombra plana: la borrosa cuesta en cada fotograma y no es del estilo.
+    canvas.drawPath(Marca.octogono(c.translate(0, r * 0.055), r), Paint()..color = const Color(0x59000000));
     canvas.drawPath(Marca.octogono(c, r), Paint()..color = Marca.tinta);
     canvas.drawPath(Marca.octogono(c, r * 0.95), Paint()..shader = Marca.metal.createShader(caja));
     canvas.drawPath(Marca.octogono(c, r * 0.855), Paint()..color = Marca.tinta);

@@ -946,3 +946,7 @@ PT: outra viagem agora
 ES: CARA A CARA
 EN: FACE TO FACE
 PT: CARA A CARA
+
+ES: Precios claros y nada al azar.
+EN: Clear prices, nothing random.
+PT: Preços claros e nada ao acaso.

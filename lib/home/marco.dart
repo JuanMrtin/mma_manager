@@ -84,16 +84,16 @@ extension _Marco on _HomeScreenState {
                 child: Center(
                   child: TutorialAncla(AnclaTutorial.movil, child: Stack(clipBehavior: Clip.none, children: [
                     Container(
-                      width: 44,
-                      height: 44,
-                      padding: const EdgeInsets.all(3),
+                      width: 52,
+                      height: 52,
+                      padding: const EdgeInsets.all(3.5),
                       // La jaula de oro del emblema: es el centro de todo.
                       decoration: const ShapeDecoration(
                           gradient: Marca.metal,
-                          shape: OctagonBorder(cut: 13, side: BorderSide(color: Marca.tinta, width: 1.5))),
+                          shape: OctagonBorder(cut: 15, side: BorderSide(color: Marca.tinta, width: 2))),
                       child: DecoratedBox(
-                        decoration: const ShapeDecoration(color: Marca.tinta, shape: OctagonBorder(cut: 11)),
-                        child: const Center(child: Icon(Icons.smartphone, color: AppColors.gold, size: 21)),
+                        decoration: const ShapeDecoration(color: Marca.tinta, shape: OctagonBorder(cut: 13)),
+                        child: const Center(child: Icon(Icons.smartphone, color: AppColors.gold, size: 25)),
                       ),
                     ),
                     if (pendientes > 0)

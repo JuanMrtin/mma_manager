@@ -68,10 +68,10 @@ class AppSpace {
   static const xl = 24.0;
 }
 
-/// Tamaño del corte de cada superficie. No hay radios: es la forma de Draft to
-/// Glory, lados rectos y solo una esquina cortada.
+/// Tamaño del corte de cada superficie. No hay radios: lados rectos y dos
+/// esquinas enfrentadas cortadas.
 class AppCut {
-  static const chip = 0.0;
+  static const chip = 8.0;
   static const small = 8.0;
   static const button = 12.0;
   static const card = 14.0;
@@ -101,8 +101,9 @@ Color statColor(num v, {num good = 75, num ok = 60}) {
   return AppColors.danger;
 }
 
-/// La forma de botones, tarjetas y diálogos, la misma de Draft to Glory:
-/// rectángulo de lados rectos con solo la esquina inferior derecha cortada.
+/// La forma de tarjetas y diálogos: lados rectos y dos esquinas enfrentadas
+/// cortadas, como un trozo de la jaula. La de abajo a la derecha manda; la de
+/// arriba a la izquierda acompaña.
 class CorteBorder extends OutlinedBorder {
   final double cut;
 
@@ -111,12 +112,14 @@ class CorteBorder extends OutlinedBorder {
   Path _path(Rect r, [double inset = 0]) {
     final q = r.deflate(inset);
     final c = math.min(cut, q.shortestSide / 2);
+    final a = c * 0.6;
     return Path()
-      ..moveTo(q.left, q.top)
+      ..moveTo(q.left + a, q.top)
       ..lineTo(q.right, q.top)
       ..lineTo(q.right, q.bottom - c)
       ..lineTo(q.right - c, q.bottom)
       ..lineTo(q.left, q.bottom)
+      ..lineTo(q.left, q.top + a)
       ..close();
   }
 
@@ -155,6 +158,59 @@ class CorteBorder extends OutlinedBorder {
 
   @override
   int get hashCode => Object.hash(cut, side);
+}
+
+/// La cinta: un paralelogramo inclinado hacia la derecha, como los rótulos de la
+/// marca. Es la forma de los botones y las etiquetas.
+class CintaBorder extends OutlinedBorder {
+  final double caida;
+
+  const CintaBorder({this.caida = 10, super.side = BorderSide.none});
+
+  Path _path(Rect r, [double inset = 0]) {
+    final q = r.deflate(inset);
+    final c = math.min(caida, math.min(q.width / 4, q.height / 2));
+    return Path()
+      ..moveTo(q.left + c, q.top)
+      ..lineTo(q.right, q.top)
+      ..lineTo(q.right - c, q.bottom)
+      ..lineTo(q.left, q.bottom)
+      ..close();
+  }
+
+  @override
+  EdgeInsetsGeometry get dimensions => EdgeInsets.all(side.width);
+
+  @override
+  OutlinedBorder copyWith({BorderSide? side}) => CintaBorder(caida: caida, side: side ?? this.side);
+
+  @override
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) => _path(rect, side.width);
+
+  @override
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) => _path(rect);
+
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
+    if (rect.isEmpty || side.style == BorderStyle.none) return;
+    canvas.drawPath(
+      _path(rect, side.width / 2),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = side.width
+        ..strokeJoin = StrokeJoin.miter
+        ..color = side.color,
+    );
+  }
+
+  @override
+  ShapeBorder scale(double t) => CintaBorder(caida: caida * t, side: side.scale(t));
+
+  @override
+  bool operator ==(Object other) => other is CintaBorder && other.caida == caida && other.side == side;
+
+  @override
+  int get hashCode => Object.hash(caida, side);
 }
 
 /// El octágono de verdad: solo para el emblema del peleador y la jaula.
@@ -353,8 +409,10 @@ class AppTheme {
       padding: const EdgeInsets.only(bottom: AppSpace.md, top: AppSpace.xs),
       child: LayoutBuilder(
         builder: (_, caja) => Row(children: [
-          SlashMark(color: color ?? skin.ink),
-          const SizedBox(width: 9),
+          SlashMark(color: color ?? skin.ink, width: 8, height: 15),
+          const SizedBox(width: 4),
+          SlashMark(color: (color ?? skin.ink).withValues(alpha: 0.4), width: 3, height: 15),
+          const SizedBox(width: 8),
           // Un Flexible junto al Expanded de la raya repartiría el sitio a medias
           // y dejaría un hueco tras el título.
           ConstrainedBox(
@@ -362,10 +420,18 @@ class AppTheme {
             child: Tx(label.toUpperCase(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: display(size: 14, spacing: 1)),
+                style: display(size: 15, spacing: 0.9)),
           ),
           const SizedBox(width: 10),
-          Expanded(child: Container(height: 1, color: AppColors.border)),
+          Expanded(
+            child: Container(
+              height: 2,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                    colors: [(color ?? skin.ink).withValues(alpha: 0.55), AppColors.border.withValues(alpha: 0)]),
+              ),
+            ),
+          ),
           if (trailing != null) ...[const SizedBox(width: 10), trailing],
         ]),
       ),
@@ -474,7 +540,7 @@ class AppTheme {
           disabledBackgroundColor: AppColors.surface,
           disabledForegroundColor: AppColors.muted,
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 18),
-          shape: const CorteBorder(cut: AppCut.button),
+          shape: const CintaBorder(),
           textStyle: const TextStyle(
               fontFamily: 'Oswald', fontSize: 18, letterSpacing: 1.2,
               fontWeight: FontWeight.w700, fontStyle: FontStyle.italic),
@@ -492,7 +558,7 @@ class AppTheme {
           disabledForegroundColor: AppColors.muted,
           side: const BorderSide(color: AppColors.borderStrong),
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-          shape: const CorteBorder(cut: AppCut.button),
+          shape: const CintaBorder(),
           textStyle: const TextStyle(
               fontFamily: 'Oswald', fontSize: 15, letterSpacing: 1.0,
               fontWeight: FontWeight.w600, fontStyle: FontStyle.italic),
@@ -521,7 +587,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         shadowColor: Color(0x00000000),
-        shape: CorteBorder(cut: AppCut.hero, side: BorderSide(color: AppColors.borderStrong)),
+        shape: CorteBorder(cut: 18, side: BorderSide(color: Color(0xA6FFC21F), width: 1.5)),
         titleTextStyle: TextStyle(
             fontFamily: 'Oswald', color: AppColors.text, fontWeight: FontWeight.w700,
             fontSize: 22, letterSpacing: 0.8, fontStyle: FontStyle.italic),
@@ -538,7 +604,7 @@ class AppTheme {
       snackBarTheme: const SnackBarThemeData(
         backgroundColor: AppColors.cardHigh,
         contentTextStyle: TextStyle(color: AppColors.text, fontFamily: 'Roboto'),
-        shape: CorteBorder(cut: AppCut.button, side: BorderSide(color: AppColors.borderStrong)),
+        shape: CintaBorder(caida: 8, side: BorderSide(color: Color(0x99FFC21F))),
         behavior: SnackBarBehavior.floating,
       ),
       chipTheme: const ChipThemeData(

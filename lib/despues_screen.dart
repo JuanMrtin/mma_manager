@@ -723,9 +723,9 @@ class _DespuesScreenState extends State<DespuesScreen> {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.fromLTRB(10, 8, 8, 8),
-        decoration: BoxDecoration(
-          color: marcada ? AppTheme.skin.primary.withValues(alpha: 0.16) : AppColors.card,
-          border: Border(left: BorderSide(color: c, width: 4)),
+        decoration: ShapeDecoration(
+          color: marcada ? Color.alphaBlend(AppTheme.skin.primary.withValues(alpha: 0.28), AppColors.card) : AppColors.card,
+          shape: CorteBorder(cut: 9, side: BorderSide(color: marcada ? c : AppColors.border, width: marcada ? 1.5 : 1)),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Tx(titulo,

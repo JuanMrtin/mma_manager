@@ -1333,31 +1333,29 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   Widget _campTabButton(String label, String action, IconData icon) {
     bool selected = _campAction == action;
-    final Color bgColor = action == 'sparring'
-        ? MmaColors.bgCard
-        : action == 'rest'
-            ? MmaColors.bgCard
-            : MmaColors.bgCard;
-    final Color borderColor = action == 'sparring'
-        ? MmaColors.bloodRed
-        : action == 'rest'
-            ? MmaColors.cyberCyan
-            : MmaColors.bloodRed;
     return Expanded(
       child: GestureDetector(
         onTap: () => setState(() { _campAction = action; }),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.symmetric(vertical: 12.0),
-          decoration: ShapeDecoration(color: selected ? bgColor.withValues(alpha: 0.9) : MmaColors.bgCard, shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: selected ? borderColor : MmaColors.borderDark, width: selected ? 2.0 : 1.0))),
+          decoration: ShapeDecoration(
+              gradient: selected ? AppTheme.relieve(AppTheme.skin.primary, 60) : null,
+              color: selected ? null : MmaColors.bgCard,
+              shape: CintaBorder(caida: 9, side: BorderSide(color: selected ? AppColors.gold : MmaColors.borderDark, width: selected ? 1.5 : 1.0))),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(icon, color: selected ? MmaColors.textPrimary : MmaColors.textMuted, size: 18.0),
+            Icon(icon, color: selected ? AppTheme.skin.onPrimary : MmaColors.textMuted, size: 18.0),
             const SizedBox(height: 4.0),
-            Tx(label, style: TextStyle(
-              color: selected ? MmaColors.textPrimary : MmaColors.textMuted,
-              fontSize: 10.0,
-              fontWeight: selected ? FontWeight.w900 : FontWeight.normal,
-              letterSpacing: 0.5)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Tx(label,
+                    maxLines: 1,
+                    style: AppTheme.display(
+                        size: 12.5, spacing: 0.4, color: selected ? AppTheme.skin.onPrimary : MmaColors.textMuted)),
+              ),
+            ),
           ]),
         ),
       ),

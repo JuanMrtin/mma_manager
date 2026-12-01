@@ -42,6 +42,7 @@ import 'widgets/glow_bar.dart';
 import 'widgets/kit.dart';
 import 'widgets/sfx_hooks.dart';
 import 'anuncios.dart';
+import 'arranque.dart';
 import 'compras.dart';
 import 'tienda_screen.dart';
 import 'tutorial.dart';
@@ -564,6 +565,7 @@ void main() async {
   // ponen su capa y renombran las promotoras.
   await ServicioPaquetes.instancia.cargar();
   NameOverrides.aplicarALigas();
+  await precargarMarca();
   runApp(const MMAManagerApp());
   // Después de arrancar: una red lenta no puede dejar la app en negro.
   unawaited(AdService.initialize());
@@ -601,7 +603,7 @@ class MMAManagerApp extends StatelessWidget {
             ),
           );
         },
-        home: const MainMenuScreen(),
+        home: const MainMenuScreen(arranque: true),
       ),
     );
   }
@@ -611,7 +613,9 @@ class MMAManagerApp extends StatelessWidget {
 // PANTALLA PRINCIPAL — Nueva Partida / Continuar
 // ═══════════════════════════════════════════════════════════════════════════
 class MainMenuScreen extends StatefulWidget {
-  const MainMenuScreen({super.key});
+  /// Al abrir la app: con la animación de arranque (lib/arranque.dart).
+  final bool arranque;
+  const MainMenuScreen({super.key, this.arranque = false});
 
   @override
   State<MainMenuScreen> createState() => _MainMenuScreenState();
@@ -721,10 +725,20 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final bool hay = _hasSave && _summary != null;
     return Scaffold(
       backgroundColor: AppColors.bg,
-      body: Stack(fit: StackFit.expand, children: [
+      body: widget.arranque
+          ? Arranque(listo: !_loading, destino: _sitioDelEmblema, builder: (_, t, acabado) => _menu(t, acabado))
+          : _menu(kAlwaysCompleteAnimation, true),
+    );
+  }
+
+  /// Dónde va el emblema: ahí acaba la animación de arranque.
+  final GlobalKey _sitioDelEmblema = GlobalKey();
+
+  Widget _menu(Animation<double> t, bool acabado) {
+    final bool hay = _hasSave && _summary != null;
+    return Stack(fit: StackFit.expand, children: [
         const FondoMarca(foco: Alignment(0, -0.42)),
         if (!_loading)
           SafeArea(
@@ -746,9 +760,13 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                         ),
                       ),
                       // La marca se queda con todo el sitio que dejan los botones.
-                      Expanded(child: _marca()),
+                      Expanded(child: _marca(t, acabado)),
                       const SizedBox(height: 14),
-                      EntranceFade(
+                      EntraEnArranque(
+                        t: t,
+                        de: 0.78,
+                        a: 1,
+                        sube: 340,
                         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                           if (hay) ...[
                             _tarjetaPartida(_summary!),
@@ -807,49 +825,52 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
               ),
             ),
           ),
-      ]),
-    );
+      ]);
   }
 
-  /// El puño saliendo de la jaula, y la marca. Entra de golpe, una vez.
-  Widget _marca() {
+  /// El puño saliendo de la jaula, y la marca.
+  Widget _marca(Animation<double> t, bool acabado) {
     return LayoutBuilder(builder: (context, caja) {
       final double lado = math.min(caja.maxWidth * 0.70, caja.maxHeight * 0.56);
-      return TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: 1),
-        duration: AppMotion.of(context, AppMotion.slow),
-        curve: Curves.easeOutCubic,
-        builder: (_, t, hijo) => Opacity(
-          opacity: t.clamp(0, 1),
-          child: Transform.scale(scale: 1.16 - 0.16 * t, child: hijo),
-        ),
+      return Center(
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: SizedBox(
             width: caja.maxWidth,
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Emblema(lado: lado),
+              SizedBox.square(
+                key: _sitioDelEmblema,
+                dimension: lado,
+                // Hasta que llega volando, su sitio está vacío.
+                child: acabado ? Emblema(lado: lado) : null,
+              ),
               const SizedBox(height: 10),
               // La marca se escribe siempre así, con sus mayúsculas: BeStar MMA.
               Semantics(
                 header: true,
                 label: 'BeStar MMA',
-                child: const ExcludeSemantics(
+                child: ExcludeSemantics(
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        TituloMarca('BeStar', size: 66, spacing: 0),
-                        SizedBox(width: 14),
-                        TituloMarca('MMA', size: 66, color: Marca.oro, spacing: 0),
+                        EntraEnArranque(
+                            t: t, de: 0.62, a: 0.80, lado: -420, child: const TituloMarca('BeStar', size: 66, spacing: 0)),
+                        const SizedBox(width: 14),
+                        EntraEnArranque(
+                            t: t,
+                            de: 0.70,
+                            a: 0.88,
+                            lado: 420,
+                            child: const TituloMarca('MMA', size: 66, color: Marca.oro, spacing: 0)),
                       ]),
                     ),
                   ),
                 ),
               ),
               const SizedBox(height: 10),
-              const CintaMarca('DE AMATEUR AL CINTURÓN', size: 15),
+              EntraEnArranque(t: t, de: 0.80, a: 0.94, lado: -460, child: const CintaMarca('DE AMATEUR AL CINTURÓN', size: 15)),
             ]),
           ),
         ),
@@ -2678,17 +2699,26 @@ class _FightScreenState extends State<FightScreen>
     return SizedBox(
       width: double.infinity,
       height: alto,
-      child: ColoredBox(
-        color: AppColors.bg,
-        child: AnimatedFractionallySizedBox(
-          duration: AppMotion.of(context, AppMotion.medium),
-          curve: AppMotion.enter,
-          alignment: tuyo ? Alignment.centerRight : Alignment.centerLeft,
-          widthFactor: valor.clamp(0.0, 1.0),
-          heightFactor: 1,
-          child: ColoredBox(color: color),
+      child: DecoratedBox(
+          decoration: ShapeDecoration(color: const Color(0xFF33232A), shape: CintaBorder(caida: alto * 0.5)),
+          child: AnimatedFractionallySizedBox(
+            duration: AppMotion.of(context, AppMotion.medium),
+            curve: AppMotion.enter,
+            alignment: tuyo ? Alignment.centerRight : Alignment.centerLeft,
+            widthFactor: valor.clamp(0.0, 1.0),
+            heightFactor: 1,
+            child: DecoratedBox(
+              decoration: ShapeDecoration(
+                shape: CintaBorder(caida: alto * 0.5),
+                gradient: LinearGradient(
+                  begin: tuyo ? Alignment.centerRight : Alignment.centerLeft,
+                  end: tuyo ? Alignment.centerLeft : Alignment.centerRight,
+                  colors: [Color.alphaBlend(Colors.black.withValues(alpha: 0.25), color), color],
+                ),
+              ),
+            ),
+          ),
         ),
-      ),
     );
   }
 
@@ -3038,11 +3068,10 @@ class _FightScreenState extends State<FightScreen>
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 7),
           decoration: ShapeDecoration(
-            color: sel ? skin.primary : AppColors.card,
-            shape: CorteBorder(
-              cut: AppCut.small,
-              side: sel ? BorderSide.none : const BorderSide(color: AppColors.border),
-            ),
+            gradient: sel ? AppTheme.relieve(skin.primary, 48, canto: 3) : null,
+            color: sel ? null : AppColors.card,
+            shape: CintaBorder(
+                caida: 8, side: BorderSide(color: sel ? AppColors.gold : AppColors.border, width: sel ? 1.5 : 1)),
           ),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Icon(icono, color: sel ? skin.onPrimary : AppColors.muted, size: 17),
@@ -3324,10 +3353,9 @@ class _FightScreenState extends State<FightScreen>
               tween: Tween(begin: 0, end: 1),
               duration: AppMotion.of(context, AppMotion.medium),
               curve: AppMotion.enter,
-              builder: (_, v, hijo) => Opacity(
-                opacity: v,
-                child: Transform.scale(scale: 1.18 - 0.18 * v, child: hijo),
-              ),
+              // Sube de golpe. Sin escalar ni transparentar: el titular se volvería a
+              // dibujar a cada tamaño.
+              builder: (_, v, hijo) => Transform.translate(offset: Offset(0, 90 * (1 - v)), child: hijo),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -96,16 +96,15 @@ class PanelCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // La cabecera, en su banda: se lee de qué va sin buscarlo.
-            Container(
-              margin: const EdgeInsets.fromLTRB(1, 1, 1, 0),
-              padding: const EdgeInsets.fromLTRB(13, 8, 13, 8),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(colors: [c.withValues(alpha: 0.20), c.withValues(alpha: 0.03)]),
-                border: Border(bottom: BorderSide(color: c.withValues(alpha: 0.22))),
-              ),
+            CustomPaint(
+              painter: _BandaDePanel(c),
+              child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 9, 13, 9),
               child: Row(children: [
-                SlashMark(color: c, width: 7, height: 14),
-                const SizedBox(width: 9),
+                SlashMark(color: c, width: 7, height: 15),
+                const SizedBox(width: 3),
+                SlashMark(color: c.withValues(alpha: 0.45), width: 3, height: 15),
+                const SizedBox(width: 8),
                 if (icono != null) ...[
                   Icon(icono, color: c, size: 16),
                   const SizedBox(width: 7),
@@ -133,6 +132,7 @@ class PanelCard extends StatelessWidget {
                 ],
                 if (trailing != null) ...[const SizedBox(width: 8), trailing!],
               ]),
+              ),
             ),
             Padding(
               padding: padding,
@@ -181,17 +181,25 @@ class CtaButton extends StatelessWidget {
     final skin = AppTheme.skin;
     final Color fondo = onPressed == null ? AppColors.card : (color ?? skin.primary);
     final Color tinta = onPressed == null ? AppColors.muted : (onColor ?? skin.onPrimary);
+    final OutlinedBorder forma = CintaBorder(
+        caida: (height * 0.2).clamp(6, 12),
+        side: BorderSide(color: onPressed == null ? AppColors.border : Marca.tinta, width: onPressed == null ? 1 : 1.5));
     return SizedBox(
       height: height,
       child: Material(
-        color: fondo,
-        shape: CorteBorder(
-            cut: AppCut.button,
-            side: BorderSide(color: onPressed == null ? AppColors.border : Marca.tinta, width: onPressed == null ? 1 : 1.5)),
-        clipBehavior: Clip.antiAlias,
-        child: Ink(
-          decoration: onPressed == null ? null : BoxDecoration(gradient: AppTheme.relieve(fondo, height)),
+        type: MaterialType.transparency,
+        child: CustomPaint(
+          foregroundPainter: onPressed == null
+              ? null
+              : _CantosDeCinta((height * 0.2).clamp(6, 12), tinta.withValues(alpha: 0.55)),
+          child: Ink(
+          decoration: ShapeDecoration(
+            color: onPressed == null ? fondo : null,
+            gradient: onPressed == null ? null : AppTheme.relieve(fondo, height),
+            shape: forma,
+          ),
           child: InkWell(
+          customBorder: forma,
           onTap: onPressed == null
               ? null
               : () {
@@ -201,7 +209,7 @@ class CtaButton extends StatelessWidget {
           splashFactory: NoSplash.splashFactory,
           highlightColor: Colors.black.withValues(alpha: 0.22),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 0, 14, 3),
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 3),
             child: Center(
               child: FittedBox(
                 fit: BoxFit.scaleDown,
@@ -221,6 +229,7 @@ class CtaButton extends StatelessWidget {
               ),
             ),
           ),
+        ),
         ),
         ),
       ),
@@ -248,18 +257,19 @@ class GhostButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color tinta = onPressed == null ? AppColors.faint : (color ?? AppColors.text);
+    final OutlinedBorder forma = CintaBorder(
+        caida: (height * 0.2).clamp(6, 11),
+        side: BorderSide(
+            color: onPressed == null ? AppColors.border : (color?.withValues(alpha: 0.6) ?? AppColors.borderStrong),
+            width: 1.5));
     return SizedBox(
       height: height,
       child: Material(
-        color: AppColors.surface.withValues(alpha: 0.92),
-        shape: CorteBorder(
-          cut: AppCut.button,
-          side: BorderSide(
-              color: onPressed == null ? AppColors.border : (color?.withValues(alpha: 0.55) ?? AppColors.borderStrong),
-              width: 1.25),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
+        type: MaterialType.transparency,
+        child: Ink(
+          decoration: ShapeDecoration(color: AppColors.surface.withValues(alpha: 0.92), shape: forma),
+          child: InkWell(
+          customBorder: forma,
           onTap: onPressed == null
               ? null
               : () {
@@ -269,7 +279,7 @@ class GhostButton extends StatelessWidget {
           splashFactory: NoSplash.splashFactory,
           highlightColor: AppColors.card,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Center(
               child: FittedBox(
                 fit: BoxFit.scaleDown,
@@ -285,6 +295,7 @@ class GhostButton extends StatelessWidget {
               ),
             ),
           ),
+        ),
         ),
       ),
     );
@@ -318,10 +329,14 @@ class FilaLinea extends StatelessWidget {
     return Padding(
       padding: margin,
       child: Material(
-        color: AppColors.card,
-        shape: const CorteBorder(side: BorderSide(color: AppColors.border)),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
+        type: MaterialType.transparency,
+        child: Ink(
+          decoration: const ShapeDecoration(
+              color: AppColors.card, shape: CorteBorder(side: BorderSide(color: AppColors.border))),
+          child: CustomPaint(
+          painter: _LineaDeFila(c),
+          child: InkWell(
+          customBorder: const CorteBorder(),
           onTap: onTap == null
               ? null
               : () {
@@ -330,12 +345,8 @@ class FilaLinea extends StatelessWidget {
                 },
           splashFactory: NoSplash.splashFactory,
           highlightColor: AppColors.cardHigh,
-          child: Ink(
-            padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [c.withValues(alpha: 0.13), c.withValues(alpha: 0)], stops: const [0, 0.55]),
-              border: Border(left: BorderSide(color: c, width: 5)),
-            ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(19, 12, 12, 12),
             child: Row(children: [
               if (icono != null) ...[
                 Icon(icono, color: c, size: 22),
@@ -355,6 +366,8 @@ class FilaLinea extends StatelessWidget {
             ]),
           ),
         ),
+        ),
+        ),
       ),
     );
   }
@@ -373,10 +386,10 @@ class TagChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color tinta = relleno ? AppColors.bg : color;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: relleno ? color : color.withValues(alpha: 0.12),
-        border: relleno ? null : Border(left: BorderSide(color: color, width: 3)),
+      padding: const EdgeInsets.symmetric(horizontal: 9.5, vertical: 3),
+      decoration: ShapeDecoration(
+        color: relleno ? color : color.withValues(alpha: 0.13),
+        shape: CintaBorder(caida: 5, side: relleno ? BorderSide.none : BorderSide(color: color.withValues(alpha: 0.55))),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (icono != null) ...[
@@ -586,11 +599,23 @@ class FighterMark extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
+      padding: EdgeInsets.all(size * 0.075),
       decoration: ShapeDecoration(
-        color: color.withValues(alpha: 0.16),
-        shape: OctagonBorder(cut: size * 0.28, side: BorderSide(color: color, width: 1.5)),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color.lerp(color, Colors.white, 0.45)!, color, Color.alphaBlend(Colors.black.withValues(alpha: 0.35), color)],
+        ),
+        shape: OctagonBorder(cut: size * 0.29),
       ),
-      child: Tx(_iniciales, style: AppTheme.display(size: size * 0.42, color: color, spacing: 0)),
+      child: Container(
+        alignment: Alignment.center,
+        decoration: ShapeDecoration(
+          color: Color.alphaBlend(color.withValues(alpha: 0.16), Marca.tinta),
+          shape: OctagonBorder(cut: size * 0.25),
+        ),
+        child: Tx(_iniciales, style: AppTheme.display(size: size * 0.38, color: Color.lerp(color, Colors.white, 0.2), spacing: 0)),
+      ),
     );
   }
 }
@@ -795,11 +820,18 @@ class FightPoster extends StatelessWidget {
             ]),
             if (pie != null) ...[
               const SizedBox(height: 10),
-              Tx(pie!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: AppTheme.body(size: 12, color: Colors.white, weight: FontWeight.w500)),
+              // Sobre su cinta: cruza el corte sin perderse.
+              Center(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                  decoration: ShapeDecoration(color: Marca.tinta.withValues(alpha: 0.78), shape: const CintaBorder(caida: 7)),
+                  child: Tx(pie!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: AppTheme.body(size: 12, color: Colors.white, weight: FontWeight.w500)),
+                ),
+              ),
             ],
           ]),
         ),
@@ -1145,4 +1177,109 @@ class RotuloInclinado extends StatelessWidget {
           child: Transform(transform: Matrix4.skewX(0.2), alignment: Alignment.center, child: child),
         ),
       );
+}
+
+/// La banda de una tarjeta: el color, que se corta en diagonal y se apaga.
+class _BandaDePanel extends CustomPainter {
+  final Color color;
+  const _BandaDePanel(this.color);
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    // Dentro del filo de la tarjeta y con su esquina cortada.
+    const double a = AppCut.card * 0.6;
+    final double w = s.width - 1, corte = s.width * 0.62;
+    canvas.drawPath(
+      Path()
+        ..moveTo(1 + a, 1)
+        ..lineTo(w, 1)
+        ..lineTo(w, s.height)
+        ..lineTo(1, s.height)
+        ..lineTo(1, 1 + a)
+        ..close(),
+      Paint()..color = color.withValues(alpha: 0.07),
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(1 + a, 1)
+        ..lineTo(corte + 14, 1)
+        ..lineTo(corte - 4, s.height)
+        ..lineTo(1, s.height)
+        ..lineTo(1, 1 + a)
+        ..close(),
+      Paint()
+        ..shader = LinearGradient(colors: [color.withValues(alpha: 0.34), color.withValues(alpha: 0.10)])
+            .createShader(Rect.fromLTWH(0, 0, corte, s.height)),
+    );
+    canvas.drawRect(Rect.fromLTWH(1, s.height - 1.5, s.width - 2, 1.5), Paint()..color = color.withValues(alpha: 0.40));
+  }
+
+  @override
+  bool shouldRepaint(covariant _BandaDePanel o) => o.color != color;
+}
+
+/// Los cantos de la cinta, a los lados del botón.
+class _CantosDeCinta extends CustomPainter {
+  final double caida;
+  final Color color;
+  const _CantosDeCinta(this.caida, this.color);
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final Paint p = Paint()..color = color;
+    const double g = 3.5, m = 5;
+    final double k = caida / s.height, h = s.height - 4;
+    for (final double x in [m, s.width - caida - m - g]) {
+      canvas.drawPath(
+        Path()
+          ..moveTo(x + caida, 0)
+          ..lineTo(x + caida + g, 0)
+          ..lineTo(x + caida + g - k * h, h)
+          ..lineTo(x + caida - k * h, h)
+          ..close(),
+        p,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _CantosDeCinta o) => o.caida != caida || o.color != color;
+}
+
+/// La línea de color de una fila y lo que tiñe a su lado.
+class _LineaDeFila extends CustomPainter {
+  final Color color;
+  const _LineaDeFila(this.color);
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    const double a = AppCut.card * 0.6;
+    Path borde(double ancho) => Path()
+      ..moveTo(a, 0)
+      ..lineTo(ancho < a ? a : ancho, 0)
+      ..lineTo(ancho, ancho < a ? a - ancho : 0)
+      ..lineTo(ancho, s.height)
+      ..lineTo(0, s.height)
+      ..lineTo(0, a)
+      ..close();
+    final double tinte = s.width * 0.55;
+    canvas.drawPath(
+      borde(tinte),
+      Paint()
+        ..shader = LinearGradient(colors: [color.withValues(alpha: 0.15), color.withValues(alpha: 0)])
+            .createShader(Rect.fromLTWH(0, 0, tinte, s.height)),
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, a)
+        ..lineTo(5, a - 5)
+        ..lineTo(5, s.height)
+        ..lineTo(0, s.height)
+        ..close(),
+      Paint()..color = color,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _LineaDeFila o) => o.color != color;
 }

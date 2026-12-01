@@ -32,20 +32,25 @@ class GlowBar extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final w = constraints.maxWidth;
-          return ColoredBox(
-            color: const Color(0xFF33232A),
+          // Las formas las pinta la decoración: sin recortes, que en una lista de
+          // habilidades son decenas.
+          final forma = CintaBorder(caida: height * 0.5);
+          return Container(
+            decoration: ShapeDecoration(color: const Color(0xFF33232A), shape: forma),
             child: Stack(
               children: [
-                AnimatedContainer(
-                  duration: AppMotion.of(context, AppMotion.slow),
-                  curve: AppMotion.enter,
-                  width: w * pct,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [Color.alphaBlend(Colors.black.withValues(alpha: 0.22), color), color],
+                if (pct > 0)
+                  AnimatedContainer(
+                    duration: AppMotion.of(context, AppMotion.slow),
+                    curve: AppMotion.enter,
+                    width: w * pct,
+                    decoration: ShapeDecoration(
+                      gradient: LinearGradient(
+                        colors: [Color.alphaBlend(Colors.black.withValues(alpha: 0.22), color), color],
+                      ),
+                      shape: forma,
                     ),
                   ),
-                ),
                 if (mark != null)
                   Positioned(
                     left: (w * mark!.clamp(0.0, 1.0)) - 1,

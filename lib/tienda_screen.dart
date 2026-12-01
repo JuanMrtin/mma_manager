@@ -11,6 +11,7 @@ import 'partidas_screen.dart';
 import 'save_game.dart';
 import 'sfx_service.dart';
 import 'theme/app_theme.dart';
+import 'theme/marca.dart';
 import 'traduccion/traducir.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
@@ -187,7 +188,10 @@ class _TiendaScreenState extends State<TiendaScreen> {
     return OctaCard(
       key: Key('articulo-${a.id}'),
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      border: a.permanente || a.esPack ? AppColors.gold.withValues(alpha: 0.45) : null,
+      color: a == Articulo.packLeyenda ? Color.alphaBlend(Marca.fuego.withValues(alpha: 0.26), AppColors.card) : null,
+      border: a.esPack
+          ? AppColors.gold.withValues(alpha: 0.9)
+          : (a.permanente ? AppColors.gold.withValues(alpha: 0.45) : null),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Icon(iconoDelArticulo(a), color: color, size: 22),
@@ -280,6 +284,7 @@ class _TiendaScreenState extends State<TiendaScreen> {
       key: const Key('listaTienda'),
       padding: const EdgeInsets.fromLTRB(14, 10, 14, 24),
       children: [
+        const _CabeceraDeTienda(),
         if (c.aviso.isNotEmpty)
           OctaCard(
             border: AppColors.success.withValues(alpha: 0.5),
@@ -363,3 +368,48 @@ Future<void> abrirTienda(BuildContext context) =>
 /// Las partidas desde el menú principal.
 Future<void> abrirPartidas(BuildContext context) =>
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PartidasScreen()));
+
+/// El puño y el nombre, sobre el fuego.
+class _CabeceraDeTienda extends StatelessWidget {
+  const _CabeceraDeTienda();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: ClipPath(
+          clipper: const ShapeBorderClipper(shape: CorteBorder(cut: 18)),
+          child: SizedBox(
+            height: 112,
+            child: FondoMarca(
+              foco: const Alignment(-0.62, 0),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+                child: Row(children: [
+                  const Emblema(lado: 88),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 6),
+                            child: TituloMarca('TIENDA', size: 38, color: AppColors.gold, maxLines: 1),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Tx('Precios claros y nada al azar.',
+                            maxLines: 2,
+                            style: AppTheme.body(size: 12.5, color: Colors.white, weight: FontWeight.w500)),
+                      ],
+                    ),
+                  ),
+                ]),
+              ),
+            ),
+          ),
+        ),
+      );
+}

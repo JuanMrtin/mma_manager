@@ -1,16 +1,23 @@
-// Transiciones de página, traídas de Draft to Glory.
-//
-// Estilo "retransmisión": la pantalla nueva entra con un corte rápido —sube
-// unos píxeles, se aclara y se asienta— y la que se queda debajo se hunde un
-// poco y se oscurece, como un cambio de plano en la realización. Es corta a
-// propósito (260 ms): el juego se navega mucho y una transición larga cansa.
+// Transiciones de página: el corte. La pantalla nueva entra barrida por una
+// diagonal de tinta con canto de oro, como el corte del cartel, y la que se
+// queda debajo se hunde y se oscurece. Es corta a propósito: el juego se navega
+// mucho. Al volver, el barrido va al revés.
 //
 // Respeta "reducir movimiento": con la accesibilidad activada solo hay un
-// fundido, sin desplazamiento ni escala.
+// fundido, sin desplazamiento ni barrido.
 import 'package:flutter/material.dart';
 
-class BroadcastPageTransitionsBuilder extends PageTransitionsBuilder {
-  const BroadcastPageTransitionsBuilder();
+import 'app_theme.dart';
+import 'marca.dart';
+
+class CortePageTransitionsBuilder extends PageTransitionsBuilder {
+  const CortePageTransitionsBuilder();
+
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 340);
+
+  @override
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 260);
 
   @override
   Widget buildTransitions<T>(
@@ -21,43 +28,129 @@ class BroadcastPageTransitionsBuilder extends PageTransitionsBuilder {
     Widget child,
   ) {
     final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final enter = CurvedAnimation(
-        parent: animation, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
-    final under = CurvedAnimation(parent: secondaryAnimation, curve: Curves.easeInOut);
-
-    if (reduce) return FadeTransition(opacity: enter, child: child);
-
-    return FadeTransition(
-      // Sin esto, una ruta que se queda debajo se vería a través de la nueva.
-      opacity: Tween<double>(begin: 0, end: 1)
-          .animate(CurvedAnimation(parent: animation, curve: const Interval(0, 0.7))),
-      child: SlideTransition(
-        position: Tween<Offset>(begin: const Offset(0, 0.035), end: Offset.zero)
-            .animate(enter),
-        child: ScaleTransition(
-          scale: Tween<double>(begin: 0.985, end: 1).animate(enter),
-          child: ScaleTransition(
-            // La pantalla que queda debajo se hunde un pelín cuando entra otra.
-            scale: Tween<double>(begin: 1, end: 0.97).animate(under),
-            child: FadeTransition(
-              opacity: Tween<double>(begin: 1, end: 0.6).animate(under),
-              child: child,
-            ),
-          ),
-        ),
-      ),
-    );
+    if (reduce) {
+      return FadeTransition(
+          opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut, reverseCurve: Curves.easeIn), child: child);
+    }
+    return _Corte(entra: animation, debajo: secondaryAnimation, child: child);
   }
+}
+
+class _Corte extends StatelessWidget {
+  final Animation<double> entra;
+  final Animation<double> debajo;
+  final Widget child;
+  const _Corte({required this.entra, required this.debajo, required this.child});
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: Listenable.merge([entra, debajo]),
+        child: child,
+        builder: (context, hijo) {
+          final double d = Curves.easeInOut.transform(debajo.value);
+          // Siempre los mismos widgets alrededor: así la pantalla no pierde su estado.
+          final bool barriendo = entra.value < 1;
+          final double v = entra.status == AnimationStatus.reverse
+              ? Curves.easeInCubic.transform(entra.value)
+              : Curves.easeOutCubic.transform(entra.value);
+          return CustomPaint(
+            foregroundPainter: barriendo && v > 0 ? _Filo(v) : null,
+            child: ClipPath(
+              clipBehavior: barriendo ? Clip.hardEdge : Clip.none,
+              clipper: _Barrido(v),
+              child: Transform.translate(
+                offset: Offset(-22 * d + 18 * (1 - v), 0),
+                // Pintado encima y solo mientras hace falta: un filtro de color
+                // sería una capa más en cada fotograma, también en reposo.
+                child: CustomPaint(foregroundPainter: d > 0 ? _Sombra(d) : null, child: hijo),
+              ),
+            ),
+          );
+        },
+      );
+}
+
+/// La que se queda debajo, a oscuras.
+class _Sombra extends CustomPainter {
+  final double d;
+  const _Sombra(this.d);
+
+  @override
+  void paint(Canvas canvas, Size s) =>
+      canvas.drawRect(Offset.zero & s, Paint()..color = Colors.black.withValues(alpha: 0.45 * d));
+
+  @override
+  bool shouldRepaint(covariant _Sombra o) => o.d != d;
+
+  // No se come los toques.
+  @override
+  bool hitTest(Offset position) => false;
+}
+
+/// Dónde va el corte, de derecha a izquierda.
+double _x(Size s, double v) {
+  final double caida = s.height * 0.22;
+  return (s.width + caida) * (1 - v);
+}
+
+class _Barrido extends CustomClipper<Path> {
+  final double v;
+  const _Barrido(this.v);
+
+  @override
+  Path getClip(Size s) {
+    if (v >= 1) return Path()..addRect(Offset.zero & s);
+    final double caida = s.height * 0.22, x = _x(s, v);
+    return Path()
+      ..moveTo(x, 0)
+      ..lineTo(s.width + 1, 0)
+      ..lineTo(s.width + 1, s.height)
+      ..lineTo(x - caida, s.height)
+      ..close();
+  }
+
+  @override
+  bool shouldReclip(covariant _Barrido o) => o.v != v;
+}
+
+/// El filo: tinta, oro y tinta.
+class _Filo extends CustomPainter {
+  final double v;
+  const _Filo(this.v);
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final double caida = s.height * 0.22, x = _x(s, v);
+    for (final (double dx, double ancho, Color c) in [
+      (0.0, 26.0, Marca.tinta),
+      (-2.0, 6.0, AppColors.gold),
+      (-15.0, 3.0, AppColors.gold.withValues(alpha: 0.55)),
+    ]) {
+      canvas.drawLine(
+        Offset(x + dx, 0),
+        Offset(x - caida + dx, s.height),
+        Paint()
+          ..color = c
+          ..strokeWidth = ancho,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _Filo o) => o.v != v;
+
+  @override
+  bool hitTest(Offset position) => false;
 }
 
 /// Un único tema para todas las plataformas.
 const PageTransitionsTheme kBroadcastPageTransitions = PageTransitionsTheme(
   builders: {
-    TargetPlatform.android: BroadcastPageTransitionsBuilder(),
-    TargetPlatform.iOS: BroadcastPageTransitionsBuilder(),
-    TargetPlatform.windows: BroadcastPageTransitionsBuilder(),
-    TargetPlatform.macOS: BroadcastPageTransitionsBuilder(),
-    TargetPlatform.linux: BroadcastPageTransitionsBuilder(),
-    TargetPlatform.fuchsia: BroadcastPageTransitionsBuilder(),
+    TargetPlatform.android: CortePageTransitionsBuilder(),
+    TargetPlatform.iOS: CortePageTransitionsBuilder(),
+    TargetPlatform.windows: CortePageTransitionsBuilder(),
+    TargetPlatform.macOS: CortePageTransitionsBuilder(),
+    TargetPlatform.linux: CortePageTransitionsBuilder(),
+    TargetPlatform.fuchsia: CortePageTransitionsBuilder(),
   },
 );

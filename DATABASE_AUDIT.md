@@ -6965,3 +6965,7 @@ y profesional, que dé confianza".
   en metal, barras con línea de oro y el móvil en la jaula del emblema.
 - Presentación, telón y resultado con `FondoMarca` y `TituloMarca`.
 - Contraste medido: texto >= 12, secundario >= 7, apagado >= 4,5 y cada acento >= 4,5 sobre las cuatro superficies.
+- Segunda vuelta ("cambia las formas, la transición entre dar a la app y el inicio"): arranque animado desde el
+  icono, transición de página en corte diagonal con filo de oro, botones y selectores en cinta, tarjetas con dos
+  esquinas, banda de color con pestaña en los paneles, barras inclinadas, emblemas de doble aro y cabecera de la
+  tienda. Se ve en `test/aspecto_test.dart` (`CAPTURAS=1`).

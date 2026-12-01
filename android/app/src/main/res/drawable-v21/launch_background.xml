@@ -2,6 +2,6 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/fondo_arranque" />
     <item>
-        <bitmap android:gravity="center" android:src="@mipmap/ic_launcher_foreground" />
+        <bitmap android:gravity="center" android:src="@drawable/emblema_antes" />
     </item>
 </layer-list>

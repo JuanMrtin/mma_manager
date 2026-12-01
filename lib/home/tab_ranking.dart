@@ -275,12 +275,12 @@ extension _TabRanking on _HomeScreenState {
         sonido: Sfx.select,
         onTap: () => _recarga(() => _selectedRankLeague = l),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 15),
           alignment: Alignment.center,
           decoration: ShapeDecoration(
-            color: sel ? skin.primary : AppColors.card,
-            shape: CorteBorder(cut: AppCut.chip,
-                side: BorderSide(color: sel ? skin.primary : AppColors.border)),
+            gradient: sel ? AppTheme.relieve(skin.primary, 34, canto: 2) : null,
+            color: sel ? null : AppColors.card,
+            shape: CintaBorder(caida: 8, side: BorderSide(color: sel ? AppColors.gold : AppColors.border)),
           ),
           child: Tx(l.siglas,
               style: AppTheme.display(size: 13, color: sel ? skin.onPrimary : AppColors.muted, spacing: 0.8)),

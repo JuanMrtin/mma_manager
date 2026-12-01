@@ -100,10 +100,15 @@ lo que se gana. Oswald cursiva para titulares y Roboto para el texto.
   `skin.primary` para rellenos y `skin.ink` para texto, iconos y barras sobre
   fondo oscuro. El rival es siempre `AppTheme.rival`: azul, o rojo si la
   promotora del jugador ya viste de azul.
-- **Forma:** la de BeStar Football: `CorteBorder`, rectángulo de lados rectos con
-  solo la esquina inferior derecha cortada (tamaños en `AppCut`). Nada de esquinas
-  redondeadas. `OctagonBorder` queda solo para el emblema del peleador, el botón
-  del móvil y la jaula del menú.
+- **Forma:** `CorteBorder` para tarjetas y diálogos (dos esquinas enfrentadas
+  cortadas, tamaños en `AppCut`); `CintaBorder` (paralelogramo) para botones,
+  etiquetas, selectores y barras. Nada de esquinas redondeadas. `OctagonBorder`,
+  solo para el emblema del peleador, el botón del móvil y los iconos de opción.
+- **Arranque:** `lib/arranque.dart`, del emblema de la pantalla nativa al inicio
+  (1,75 s, se salta tocando). El emblema nativo y `Emblema` miden lo mismo:
+  `kEmblemaDeArranque` y `tool/icon/build_marca.py` van juntos.
+- **Transición:** el corte (`theme/app_transitions.dart`), para toda
+  `MaterialPageRoute`.
 - **Botones:** siempre `CtaButton` y `GhostButton`, nunca `ElevatedButton` suelto.
   `siguiente: true` pone la flecha detrás del texto. Las filas de menú son
   `FilaLinea`, con la línea de color en el lado.

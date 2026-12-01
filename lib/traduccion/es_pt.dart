@@ -3947,6 +3947,7 @@ const Map<String, String> kEsPt = {
   'Potencial': 'Potencial',
   'Praga': 'Praga',
   'Precio de las entradas': 'Preço dos ingressos',
+  'Precios claros y nada al azar.': 'Preços claros e nada ao acaso.',
   'Predecible tácticamente': 'Previsível taticamente',
   'Preliminares': 'Preliminares',
   'Premia el daño por encima de todo': 'Premia o dano acima de tudo',
