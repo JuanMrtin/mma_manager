@@ -17,6 +17,7 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -114,7 +115,11 @@ class CompraDeTienda {
 
   /// Ya se entregó en su día (aquí o en otro móvil): solo se devuelve lo permanente.
   final bool restaurada;
-  const CompraDeTienda(this.producto, this.estado, {this.pedido, this.detalle, this.restaurada = false});
+
+  /// Cuántas de una vez (Google lo permite si se activa en el producto).
+  final int cantidad;
+  const CompraDeTienda(this.producto, this.estado,
+      {this.pedido, this.detalle, this.restaurada = false, this.cantidad = 1});
 }
 
 abstract class PasarelaDeCompras {
@@ -132,29 +137,62 @@ class PasarelaReal implements PasarelaDeCompras {
   final InAppPurchase _iap = InAppPurchase.instance;
 
   @override
-  Stream<List<CompraDeTienda>> get compras => _iap.purchaseStream.map((l) => [
-        for (final d in l)
-          CompraDeTienda(
-            d.productID,
-            switch (d.status) {
-              PurchaseStatus.pending => EstadoDeCompra.pendiente,
-              PurchaseStatus.purchased || PurchaseStatus.restored => EstadoDeCompra.hecha,
-              PurchaseStatus.canceled => EstadoDeCompra.cancelada,
-              PurchaseStatus.error => EstadoDeCompra.fallida,
-            },
-            // Con un código promocional no hay número de pedido: vale su recibo.
-            pedido: (d.purchaseID ?? '').isNotEmpty ? d.purchaseID : d.verificationData.serverVerificationData,
-            detalle: d,
-            // En Android, sin confirmar es que nunca se llegó a entregar.
-            restaurada: d.status == PurchaseStatus.restored && !(Platform.isAndroid && d.pendingCompletePurchase),
-          ),
-      ]);
+  Stream<List<CompraDeTienda>> get compras => _iap.purchaseStream.map((l) => [for (final d in l) aCompra(d)]);
+
+  @visibleForTesting
+  static CompraDeTienda aCompra(PurchaseDetails d) => CompraDeTienda(
+        d.productID,
+        // Al restaurar, la librería da por hecho también lo que está sin pagar.
+        _sinPagar(d)
+            ? EstadoDeCompra.pendiente
+            : switch (d.status) {
+                PurchaseStatus.pending => EstadoDeCompra.pendiente,
+                PurchaseStatus.purchased || PurchaseStatus.restored => EstadoDeCompra.hecha,
+                PurchaseStatus.canceled => EstadoDeCompra.cancelada,
+                PurchaseStatus.error => EstadoDeCompra.fallida,
+              },
+        // Con un código promocional no hay número de pedido: vale su recibo.
+        pedido: (d.purchaseID ?? '').isNotEmpty ? d.purchaseID : d.verificationData.serverVerificationData,
+        detalle: d,
+        cantidad: _cantidad(d),
+        // En Android, sin confirmar es que nunca se llegó a entregar.
+        restaurada: d.status == PurchaseStatus.restored && !(d is GooglePlayPurchaseDetails && d.pendingCompletePurchase),
+      );
+
+  static bool _sinPagar(PurchaseDetails d) =>
+      d is GooglePlayPurchaseDetails &&
+      d.status == PurchaseStatus.restored &&
+      d.billingClientPurchase.purchaseState != PurchaseStateWrapper.purchased;
+
+  static int _cantidad(PurchaseDetails d) {
+    if (d is! GooglePlayPurchaseDetails) return 1;
+    try {
+      final Object? n = (jsonDecode(d.billingClientPurchase.originalJson) as Map)['quantity'];
+      return n is int && n > 1 ? n : 1;
+    } catch (_) {
+      return 1;
+    }
+  }
 
   @override
   Future<bool> disponible() => _iap.isAvailable();
 
   @override
   Future<List<ProductoDeTienda>> productos(Set<String> ids) async {
+    try {
+      return await _pedir(ids);
+    } catch (_) {
+      // Uno mal configurado en la consola tumba la lista entera: de uno en uno.
+      return [
+        for (final id in ids) ...await _pedir({id}).catchError((Object e, StackTrace s) {
+          CrashLog.record(e, s, source: 'compras:$id');
+          return const <ProductoDeTienda>[];
+        }),
+      ];
+    }
+  }
+
+  Future<List<ProductoDeTienda>> _pedir(Set<String> ids) async {
     final r = await _iap.queryProductDetails(ids);
     return [for (final d in r.productDetails) ProductoDeTienda(d.id, d.price, valor: d.rawPrice, detalle: d)];
   }
@@ -175,7 +213,11 @@ class PasarelaReal implements PasarelaDeCompras {
     if (d is! PurchaseDetails) return;
     if (consumible && c.estado == EstadoDeCompra.hecha && Platform.isAndroid) {
       // Consumir ya la da por confirmada.
-      await _iap.getPlatformAddition<InAppPurchaseAndroidPlatformAddition>().consumePurchase(d);
+      final r = await _iap.getPlatformAddition<InAppPurchaseAndroidPlatformAddition>().consumePurchase(d);
+      // Si no se consume, no se podría volver a comprar: se reintenta al restaurar.
+      if (r.responseCode != BillingResponse.ok && r.responseCode != BillingResponse.itemNotOwned) {
+        throw StateError(r.responseCode.name);
+      }
       return;
     }
     if (d.pendingCompletePurchase) await _iap.completePurchase(d);
@@ -256,13 +298,20 @@ class Compras extends ChangeNotifier {
     }
   }
 
-  Future<void> _guardar() async {
+  /// false si no se ha podido escribir.
+  Future<bool> _guardar() async {
     try {
       final p = await SharedPreferences.getInstance();
-      await p.setStringList(_kPermanentes, [..._permanentes]);
-      await p.setStringList(_kHechas, _hechas);
-      await p.setString(_kSaldo, jsonEncode(_saldo));
-    } catch (_) {}
+      final List<bool> bien = [
+        await p.setStringList(_kPermanentes, [..._permanentes]),
+        await p.setString(_kSaldo, jsonEncode(_saldo)),
+        await p.setStringList(_kHechas, _hechas),
+      ];
+      return !bien.contains(false);
+    } catch (e, s) {
+      CrashLog.record(e, s, source: 'compras');
+      return false;
+    }
   }
 
   /// Conecta con la tienda: tras arrancar, sin frenar nada.
@@ -282,11 +331,28 @@ class Compras extends ChangeNotifier {
       }
       notifyListeners();
       // En Android se restaura en silencio; en iOS pediría la contraseña.
-      if (pasarela == null && Platform.isAndroid) await t.restaurar();
+      if (t is PasarelaReal && Platform.isAndroid) await t.restaurar();
     } catch (e, s) {
       CrashLog.record(e, s, source: 'compras');
       _disponible = false;
       notifyListeners();
+    }
+  }
+
+  /// Al abrir la tienda: reconecta si no se pudo al arrancar, y recoge lo que se
+  /// haya pagado mientras tanto.
+  Future<void> refrescar() async {
+    comprando = null;
+    final PasarelaDeCompras? t = _pasarela;
+    if (t == null || !_disponible || _productos.length < Articulo.values.length) {
+      await conectar(t is PasarelaReal ? null : t);
+      return;
+    }
+    if (kIsWeb || (t is PasarelaReal && !Platform.isAndroid)) return;
+    try {
+      await t.restaurar();
+    } catch (e, s) {
+      CrashLog.record(e, s, source: 'compras');
     }
   }
 
@@ -302,8 +368,8 @@ class Compras extends ChangeNotifier {
         comprando = null;
         aviso = 'No se ha podido comprar. Prueba más tarde.';
         notifyListeners();
-        // Lo más probable: ya es suya y aquí no consta.
-        if (a.permanente) await t.restaurar();
+        // Lo más probable: ya es suya y aquí no consta, o quedó sin consumir.
+        await t.restaurar();
       }
     } catch (e, s) {
       CrashLog.record(e, s, source: 'compras');
@@ -327,8 +393,10 @@ class Compras extends ChangeNotifier {
   }
 
   Future<void> _recibir(List<CompraDeTienda> lista) async {
+    bool fallo = false;
     for (final c in lista) {
       final Articulo? a = Articulo.deId(c.producto);
+      bool entregada = true;
       switch (c.estado) {
         case EstadoDeCompra.pendiente:
           aviso = 'El pago está pendiente: te lo daremos en cuanto se confirme.';
@@ -336,10 +404,14 @@ class Compras extends ChangeNotifier {
           aviso = '';
         case EstadoDeCompra.fallida:
           aviso = 'No se ha podido comprar. Prueba más tarde.';
+          fallo = true;
         case EstadoDeCompra.hecha:
-          if (a != null) await _entregar(a, c.pedido, soloLoPermanente: c.restaurada);
+          if (a != null) {
+            entregada = await _entregar(a, c.pedido, soloLoPermanente: c.restaurada, cantidad: c.cantidad);
+          }
       }
-      if (c.estado != EstadoDeCompra.pendiente) {
+      // Sin guardar no se da por cerrada: la tienda la vuelve a mandar.
+      if (c.estado != EstadoDeCompra.pendiente && entregada) {
         try {
           await _pasarela?.completar(c, consumible: a != null && !a.permanente);
         } catch (e, s) {
@@ -351,9 +423,18 @@ class Compras extends ChangeNotifier {
       if (a == null || a == comprando) comprando = null;
     }
     notifyListeners();
+    if (fallo) {
+      // "Ya lo tienes" llega como un fallo: se mira qué hay comprado.
+      try {
+        await _pasarela?.restaurar();
+      } catch (e, s) {
+        CrashLog.record(e, s, source: 'compras');
+      }
+    }
   }
 
-  Future<void> _entregar(Articulo a, String? pedido, {bool soloLoPermanente = false}) async {
+  /// false si no se ha podido guardar.
+  Future<bool> _entregar(Articulo a, String? pedido, {bool soloLoPermanente = false, int cantidad = 1}) async {
     bool algo = a.permanente && _permanentes.add(a.id);
     for (final b in a.contenido.keys) {
       if (b.permanente && _permanentes.add(b.id)) algo = true;
@@ -364,7 +445,7 @@ class Compras extends ChangeNotifier {
     if (!yaDado && !(soloLoPermanente && a.permanente)) {
       for (final e in a.contenido.entries) {
         if (e.key.permanente) continue;
-        _saldo[e.key.id] = (_saldo[e.key.id] ?? 0) + e.value;
+        _saldo[e.key.id] = (_saldo[e.key.id] ?? 0) + e.value * (a.permanente ? 1 : cantidad);
         algo = true;
       }
       if (pedido != null && pedido.isNotEmpty) {
@@ -373,7 +454,7 @@ class Compras extends ChangeNotifier {
       }
     }
     if (algo) aviso = 'Gracias. Ya lo tienes.';
-    await _guardar();
+    return _guardar();
   }
 
   /// Gasta uno. false si no quedaba.
@@ -384,13 +465,6 @@ class Compras extends ChangeNotifier {
     await _guardar();
     notifyListeners();
     return true;
-  }
-
-  /// Devuelve uno que al final no se ha podido usar.
-  Future<void> devolver(Articulo a) async {
-    _saldo[(a == Articulo.segunda3 ? Articulo.segunda : a).id] = cuantos(a) + 1;
-    await _guardar();
-    notifyListeners();
   }
 
   @visibleForTesting

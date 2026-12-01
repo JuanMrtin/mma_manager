@@ -6922,3 +6922,13 @@ Versión 1.0.0 (5). `test/compras_test.dart`.
 - El ahorro que se enseña se calcula con los precios que da la tienda y sin contar lo permanente que ya se
   tiene (`Compras.ahorroDe`). Si no compensa, no sale.
 - Precios bajados por el jugador: editor a 1,99 € y rejuvenecer a 0,99 €.
+
+Revisión de las compras, antes de subir la 6:
+
+- `restorePurchases` de la librería marca como restauradas también las compras sin pagar: se daban gratis.
+  `PasarelaReal.aCompra` mira el estado de verdad.
+- Si no se puede consumir, se entrega una vez y se reintenta (al arrancar, al abrir la tienda o si la tienda no
+  deja comprar). Si no se puede guardar, no se da por cerrada.
+- Al usar algo se guarda la partida y después se gasta; un doble toque no gasta dos; puesta y bolsa confirman.
+- Lo comprado y sin usar sale arriba ("Lo tuyo, para usar"). Se admiten varias unidades en una compra.
+- `Compras.refrescar()` al abrir la tienda: reconecta y recoge lo pagado con la app cerrada.

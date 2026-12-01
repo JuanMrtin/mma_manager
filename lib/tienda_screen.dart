@@ -2,6 +2,7 @@
 // usarlo en esta partida. Sin premios al azar. Las compras, en lib/compras.dart.
 import 'package:flutter/material.dart';
 
+import 'fighter.dart';
 import 'compras.dart';
 import 'editor_peleador_screen.dart';
 import 'home_screen.dart';
@@ -51,6 +52,7 @@ class _TiendaScreenState extends State<TiendaScreen> {
     super.initState();
     Compras.instancia.aviso = '';
     Compras.instancia.addListener(_repinta);
+    Compras.instancia.refrescar();
     _mirarSegunda();
   }
 
@@ -102,10 +104,22 @@ class _TiendaScreenState extends State<TiendaScreen> {
       ) ==
       true;
 
+  bool _usando = false;
+
+  /// Un toque de más no gasta otra.
   Future<void> _usar(Articulo a) async {
+    if (_usando) return;
+    _usando = true;
+    try {
+      await _usarUna(a);
+    } finally {
+      _usando = false;
+    }
+  }
+
+  Future<void> _usarUna(Articulo a) async {
     final Manager? p = m;
-    if (p == null || _porQueNo(a) != null) return;
-    final Compras c = Compras.instancia;
+    if (p == null || _porQueNo(a) != null || Compras.instancia.cuantos(a) <= 0) return;
     switch (a) {
       case Articulo.rejuvenecer:
         bool aTi = false;
@@ -135,11 +149,14 @@ class _TiendaScreenState extends State<TiendaScreen> {
             'Rejuvenecer')) {
           return;
         }
-        if (await c.gastar(a)) _hecho(p.rejuvenecer(alEntrenador: aTi));
+        await _hecho(a, p.rejuvenecer(alEntrenador: aTi));
       case Articulo.puesta:
-        if (await c.gastar(a)) _hecho(p.puestaAPunto());
+        if (!await _seguro('Puesta a punto', 'Fatiga, lesión y suspensión médica, a cero.', 'Usar')) return;
+        await _hecho(a, p.puestaAPunto());
       case Articulo.bolsa:
-        if (await c.gastar(a)) _hecho(p.cobrarBolsaDelCampeon());
+        final int cobras = p.bolsaDelCampeon;
+        if (!await _seguro('Bolsa del campeón', 'Cobras \$${cifraCorta(cobras)}.', 'Usar')) return;
+        await _hecho(a, p.cobrarBolsaDelCampeon());
       case Articulo.segunda || Articulo.segunda3:
         await usarSegundaOportunidad(context);
       default:
@@ -147,11 +164,14 @@ class _TiendaScreenState extends State<TiendaScreen> {
     }
   }
 
-  Future<void> _hecho(String aviso) async {
+  /// Primero se guarda la partida y luego se gasta: si la app se cierra en medio,
+  /// no se pierde lo comprado.
+  Future<void> _hecho(Articulo a, String aviso) async {
     sfx(Sfx.success);
     Haptics.exito();
-    Compras.instancia.aviso = aviso;
     await SaveGame.save(m!);
+    await Compras.instancia.gastar(a);
+    Compras.instancia.aviso = aviso;
     widget.alUsar?.call();
     if (mounted) setState(() {});
   }
@@ -251,6 +271,11 @@ class _TiendaScreenState extends State<TiendaScreen> {
   @override
   Widget build(BuildContext context) {
     final Compras c = Compras.instancia;
+    // Lo comprado y sin usar, arriba del todo.
+    final List<Articulo> guardado = [
+      for (final a in const [Articulo.segunda, Articulo.puesta, Articulo.bolsa, Articulo.rejuvenecer])
+        if (c.cuantos(a) > 0) a,
+    ];
     final Widget lista = ListView(
       key: const Key('listaTienda'),
       padding: const EdgeInsets.fromLTRB(14, 10, 14, 24),
@@ -265,13 +290,17 @@ class _TiendaScreenState extends State<TiendaScreen> {
             child: Tx('La tienda no está disponible ahora. Lo que ya tienes se puede usar igual.',
                 style: AppTheme.body(size: 12.5, color: AppColors.muted)),
           ),
+        if (guardado.isNotEmpty) ...[
+          AppTheme.sectionHeader('Lo tuyo, para usar'),
+          for (final a in guardado) _fila(a),
+        ],
         AppTheme.sectionHeader('Packs'),
         for (final a in const [Articulo.packLeyenda, Articulo.packCombate]) _fila(a),
         AppTheme.sectionHeader('Para siempre'),
         for (final a in const [Articulo.vip, Articulo.partidas, Articulo.editor]) _fila(a),
         AppTheme.sectionHeader('Para esta partida'),
         for (final a in const [Articulo.segunda, Articulo.segunda3, Articulo.puesta, Articulo.bolsa, Articulo.rejuvenecer])
-          _fila(a),
+          if (!guardado.contains(a)) _fila(a),
         const SizedBox(height: 4),
         Tx('El juego se acaba entero sin comprar nada. Lo de usar se queda guardado en este móvil hasta que lo uses.',
             style: AppTheme.body(size: 11.5, color: AppColors.muted, height: 1.4)),
@@ -297,8 +326,7 @@ class _TiendaScreenState extends State<TiendaScreen> {
   }
 }
 
-/// Vuelve a la noche de la última derrota. Gasta una; si no se puede cargar, la
-/// devuelve.
+/// Vuelve a la noche de la última derrota, y entonces gasta una.
 Future<void> usarSegundaOportunidad(BuildContext context) async {
   final nav = Navigator.of(context, rootNavigator: true);
   final bool? si = await showDialog<bool>(
@@ -321,12 +349,10 @@ Future<void> usarSegundaOportunidad(BuildContext context) async {
       ]),
     ),
   );
-  if (si != true || !await Compras.instancia.gastar(Articulo.segunda)) return;
+  if (si != true || Compras.instancia.cuantos(Articulo.segunda) <= 0) return;
   final Manager? m = await SaveGame.usarSegundaOportunidad();
-  if (m == null) {
-    await Compras.instancia.devolver(Articulo.segunda);
-    return;
-  }
+  if (m == null) return;
+  await Compras.instancia.gastar(Articulo.segunda);
   await nav.pushAndRemoveUntil(MaterialPageRoute<void>(builder: (_) => HomeScreen(manager: m)), (_) => false);
 }
 

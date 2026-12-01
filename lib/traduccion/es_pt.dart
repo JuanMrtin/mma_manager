@@ -2945,6 +2945,7 @@ const Map<String, String> kEsPt = {
   'Lo sé, cariño. Mañana te llamo yo.': 'Eu sei, querido. Amanhã eu te ligo.',
   'Lo tenía claro desde el pesaje. Se notaba quién quería estar aquí.': 'Estava claro desde a pesagem. Dava para ver quem queria estar aqui.',
   'Lo tienes. No te expongas: entra, golpea y sal.': 'Está na mão. Não se exponha: entra, golpeia e sai.',
+  'Lo tuyo, para usar': 'O seu, para usar',
   'Lo vi entero, con los ojos tapados la mitad del tiempo.': 'Vi inteiro, com os olhos tapados metade do tempo.',
   'Lo vi, lo vi. Y lo ha visto medio barrio.': 'Vi, vi. E meio bairro também viu.',
   'Lo último': 'O mais recente',

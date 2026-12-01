@@ -9,6 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/billing_client_wrappers.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:mma_manager/app_lang.dart';
 import 'package:mma_manager/compras.dart';
 import 'package:mma_manager/editor_peleador_screen.dart';
@@ -34,7 +37,8 @@ class _Pasarela implements PasarelaDeCompras {
   final _c = StreamController<List<CompraDeTienda>>.broadcast();
   final List<String> completadas = [];
   int restauradas = 0;
-  bool hay = true, abre = true;
+  bool hay = true, abre = true, falla = false;
+  List<CompraDeTienda> alRestaurar = const [];
 
   void manda(CompraDeTienda c) => _c.add([c]);
 
@@ -47,9 +51,16 @@ class _Pasarela implements PasarelaDeCompras {
   @override
   Future<bool> comprar(ProductoDeTienda p, {required bool consumible}) async => abre;
   @override
-  Future<void> completar(CompraDeTienda c, {required bool consumible}) async => completadas.add(c.producto);
+  Future<void> completar(CompraDeTienda c, {required bool consumible}) async {
+    if (falla) throw StateError('consumir');
+    completadas.add(c.producto);
+  }
+
   @override
-  Future<void> restaurar() async => restauradas++;
+  Future<void> restaurar() async {
+    restauradas++;
+    if (alRestaurar.isNotEmpty) _c.add(alRestaurar);
+  }
 }
 
 CompraDeTienda _hecha(Articulo a, [String? pedido]) => CompraDeTienda(a.id, EstadoDeCompra.hecha, pedido: pedido);
@@ -223,7 +234,7 @@ void main() {
       tienda.abre = false;
       await c.comprar(Articulo.editor);
       expect(c.comprando, isNull);
-      expect(tienda.restauradas, 1);
+      expect(tienda.restauradas, 2);
     });
 
     test('restaurar devuelve las permanentes', () async {
@@ -233,6 +244,77 @@ void main() {
       tienda.manda(_hecha(Articulo.partidas, 'viejo'));
       await _espera();
       expect(c.tiene(Articulo.partidas), isTrue);
+    });
+
+    test('tres compras seguidas de lo mismo se guardan, y se gastan cuando se quiera', () async {
+      await c.conectar(tienda);
+      for (int i = 0; i < 3; i++) {
+        await c.comprar(Articulo.rejuvenecer);
+        expect(c.comprando, Articulo.rejuvenecer);
+        tienda.manda(_hecha(Articulo.rejuvenecer, 'p$i'));
+        await _espera();
+        expect(c.comprando, isNull);
+      }
+      expect(c.cuantos(Articulo.rejuvenecer), 3);
+      await c.gastar(Articulo.rejuvenecer);
+      await c.reiniciar();
+      await c.cargar();
+      expect(c.cuantos(Articulo.rejuvenecer), 2);
+    });
+
+    test('varias de una vez en la misma compra', () async {
+      await c.conectar(tienda);
+      tienda.manda(const CompraDeTienda('puesta_a_punto', EstadoDeCompra.hecha, pedido: 'p1', cantidad: 3));
+      await _espera();
+      expect(c.cuantos(Articulo.puesta), 3);
+    });
+
+    test('si no se puede consumir, se entrega una vez y se reintenta al volver a comprar', () async {
+      await c.conectar(tienda);
+      tienda.falla = true;
+      tienda.manda(_hecha(Articulo.bolsa, 'p1'));
+      await _espera();
+      expect(c.cuantos(Articulo.bolsa), 1);
+      expect(tienda.completadas, isEmpty);
+      // La tienda no deja comprarla otra vez: se mira lo que hay y se consume.
+      tienda
+        ..falla = false
+        ..abre = false
+        ..alRestaurar = [const CompraDeTienda('bolsa_campeon', EstadoDeCompra.hecha, pedido: 'p1', restaurada: true)];
+      await c.comprar(Articulo.bolsa);
+      await _espera();
+      expect(tienda.completadas, ['bolsa_campeon']);
+      expect(c.cuantos(Articulo.bolsa), 1, reason: 'no se regala otra');
+      expect(c.comprando, isNull);
+    });
+
+    test('"ya lo tienes" llega como fallo: se recupera', () async {
+      await c.conectar(tienda);
+      tienda.alRestaurar = [const CompraDeTienda('vip_sin_anuncios', EstadoDeCompra.hecha, pedido: 'p1', restaurada: true)];
+      tienda.manda(const CompraDeTienda('', EstadoDeCompra.fallida));
+      await _espera();
+      expect(Compras.vip, isTrue);
+    });
+
+    test('lo que se paga con la app cerrada llega al abrir la tienda', () async {
+      await c.conectar(tienda);
+      tienda.alRestaurar = [const CompraDeTienda('segunda_oportunidad_3', EstadoDeCompra.hecha, pedido: 'p1', restaurada: true)];
+      await c.refrescar();
+      await _espera();
+      expect(c.cuantos(Articulo.segunda), 3);
+      await c.refrescar();
+      await _espera();
+      expect(c.cuantos(Articulo.segunda), 3);
+    });
+
+    test('sin conexión al arrancar, se conecta al abrir la tienda', () async {
+      tienda.hay = false;
+      await c.conectar(tienda);
+      expect(c.disponible, isFalse);
+      tienda.hay = true;
+      await c.refrescar();
+      expect(c.disponible, isTrue);
+      expect(c.precioDe(Articulo.packLeyenda), isNotNull);
     });
 
     test('el Pack Leyenda da lo permanente y lo de usar', () async {
@@ -282,6 +364,32 @@ void main() {
       await _espera();
       expect(c.ahorroDe(Articulo.packLeyenda), 0, reason: 'ya no compensa: 6,42 suelto');
       expect(c.ahorroDe(Articulo.bolsa), 0);
+    });
+
+    test('lo que manda Google: sin pagar, sin entregar, ya entregado y varias de una vez', () {
+      CompraDeTienda de(PurchaseStateWrapper estado, {bool confirmada = false, int? cantidad, String pedido = 'GPA.1'}) {
+        final d = GooglePlayPurchaseDetails.fromPurchase(PurchaseWrapper(
+          orderId: pedido,
+          packageName: 'com.bestar.mma',
+          purchaseTime: 0,
+          purchaseToken: 'recibo',
+          signature: '',
+          products: const ['puesta_a_punto'],
+          isAutoRenewing: false,
+          originalJson: cantidad == null ? '{}' : '{"quantity":$cantidad}',
+          developerPayload: '',
+          isAcknowledged: confirmada,
+          purchaseState: estado,
+        )).single;
+        return PasarelaReal.aCompra(d..status = PurchaseStatus.restored);
+      }
+
+      expect(de(PurchaseStateWrapper.pending).estado, EstadoDeCompra.pendiente, reason: 'sin pagar no se da nada');
+      final faltaba = de(PurchaseStateWrapper.purchased);
+      expect((faltaba.estado, faltaba.restaurada), (EstadoDeCompra.hecha, false));
+      expect(de(PurchaseStateWrapper.purchased, confirmada: true).restaurada, isTrue);
+      expect(de(PurchaseStateWrapper.purchased, cantidad: 3).cantidad, 3);
+      expect(de(PurchaseStateWrapper.purchased, pedido: '').pedido, 'recibo');
     });
 
     test('sin tienda no se compra, pero lo que hay sigue ahí', () async {
@@ -592,8 +700,13 @@ void main() {
       await t.ensureVisible(boton);
       await t.pump();
       await t.tap(boton);
-      await t.runAsync(_espera);
-      await t.pump(const Duration(milliseconds: 300));
+      await t.pumpAndSettle();
+      expect(m.fatigue, 50, reason: 'pide confirmar');
+      await t.tap(find.byKey(const Key('usarCompra')));
+      for (int i = 0; i < 10; i++) {
+        await t.runAsync(_espera);
+        await t.pump(const Duration(milliseconds: 100));
+      }
       expect(m.fatigue, 0);
       expect(c.cuantos(Articulo.puesta), 0);
       expect(t.takeException(), isNull);
@@ -616,8 +729,10 @@ void main() {
       await t.pumpAndSettle();
       expect(m.currentFighter.age, 34);
       await t.tap(find.byKey(const Key('usarCompra')));
-      await t.runAsync(_espera);
-      await t.pumpAndSettle();
+      for (int i = 0; i < 10; i++) {
+        await t.runAsync(_espera);
+        await t.pump(const Duration(milliseconds: 100));
+      }
       expect(m.currentFighter.age, 18);
       expect(c.cuantos(Articulo.rejuvenecer), 0);
     });

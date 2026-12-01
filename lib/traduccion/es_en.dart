@@ -2945,6 +2945,7 @@ const Map<String, String> kEsEn = {
   'Lo sé, cariño. Mañana te llamo yo.': 'I know, honey. I\'ll call you tomorrow.',
   'Lo tenía claro desde el pesaje. Se notaba quién quería estar aquí.': 'I was sure of it from the weigh-in. You could tell who wanted to be here.',
   'Lo tienes. No te expongas: entra, golpea y sal.': 'You\'ve got it. Don\'t expose yourself: in, strike and out.',
+  'Lo tuyo, para usar': 'Yours to use',
   'Lo vi entero, con los ojos tapados la mitad del tiempo.': 'I watched it all, with my eyes covered half the time.',
   'Lo vi, lo vi. Y lo ha visto medio barrio.': 'I saw it, I saw it. And so did half the neighbourhood.',
   'Lo último': 'Latest',

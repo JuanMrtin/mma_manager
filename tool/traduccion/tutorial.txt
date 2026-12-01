@@ -866,3 +866,7 @@ PT: Você já tem
 ES: Packs
 EN: Packs
 PT: Pacotes
+
+ES: Lo tuyo, para usar
+EN: Yours to use
+PT: O seu, para usar
