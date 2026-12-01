@@ -233,7 +233,7 @@ void main() {
         m.advanceWeek();
       }
       expect(m.esNocheDeEvento, isTrue);
-      final NocheEnCurso n = m.prepararLaNoche()!;
+      final NocheEnCurso n = m.prepararLaNoche(rng: Random(3))!;
       final int i = n.peleas.indexWhere((x) => x.a == suyos[0] || x.b == suyos[0]);
       expect(n.peleas[i].esquina, isTrue);
       final double antes = m.cuentasDelAno['Bolsas del establo']?.toDouble() ?? 0;
