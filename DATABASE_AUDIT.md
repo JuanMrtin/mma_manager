@@ -6858,3 +6858,12 @@ clasificación de contenido de Google Play. Versión 1.0.0 (2).
 - Prensa, redes y mensajes: sin apuestas, tampoco en sentido figurado, en los tres idiomas.
 - `test/sin_apuestas_test.dart` falla si vuelve algo. Si se vuelve a meter, hay que repetir el
   cuestionario de clasificación antes de publicar.
+
+## Icono nuevo y ficha de la tienda (1 de diciembre de 2026)
+
+Aviso del jugador: "haz un logo más llamativo y con todas las recomendaciones". El icono es un puño con
+guantilla que sale de la jaula, en oro sobre rojo: una sola figura, sin texto, contorno grueso, a sangre y
+sin esquinas ni sombra (las pone Google). El dibujo es propio y vectorial (`tool/icon/arte.py`, lo pinta
+Chrome sin ventana); `build_icon.py` hace tienda, Android (adaptativo, con su fondo) e iOS, y
+`build_feature.py` el gráfico de funciones. El lema pasa a "De amateur al cinturón". Ficha reescrita en
+`docs/store_listing.md`. Versión 1.0.0 (3). Visto en el emulador.

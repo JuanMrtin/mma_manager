@@ -676,7 +676,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
         SlashMark(color: skin.secondary.withValues(alpha: 0.85), width: 22, height: 8),
         const SizedBox(width: 14),
         Flexible(
-          child: Tx('DEL AMATEUR AL CINTURÓN',
+          child: Tx('DE AMATEUR AL CINTURÓN',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTheme.label(size: 13, color: AppColors.silver)),

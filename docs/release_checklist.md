@@ -5,7 +5,7 @@ puedes hacer tú (cuentas, claves, capturas) y el APK/AAB, que se construye al f
 
 ## 1. Ya hecho en el código
 - [x] `applicationId` y `namespace` **`com.bestar.mma`** (no se puede cambiar una vez publicada).
-- [x] Versión `1.0.0+2` en `pubspec.yaml` (nombre 1.0.0, código 2). Súbela en cada envío a la tienda.
+- [x] Versión `1.0.0+3` en `pubspec.yaml` (nombre 1.0.0, código 3). Súbela en cada envío a la tienda.
 - [x] Firma de release leída de `android/key.properties` (plantilla: `android/key.properties.example`).
       `key.properties` y los `.jks` están en `android/.gitignore`. **El AAB no se construye sin la clave
       buena**: falla con un aviso en vez de firmarse con la de depuración. El APK de pruebas sí.
@@ -70,8 +70,9 @@ puedes hacer tú (cuentas, claves, capturas) y el APK/AAB, que se construye al f
 
 ## 6. Seguridad de los datos
 - ¿Recoge o comparte datos? **Sí**, por AdMob.
-- Datos recopilados: **identificadores de dispositivo** (ID de publicidad) y **diagnóstico** (los de
-  AdMob). Finalidad: publicidad y análisis de anuncios. Compartidos con Google AdMob.
+- Datos que recoge y comparte AdMob (según su guía): **ubicación aproximada** (por la IP), **interacciones con la
+  app**, **diagnóstico** y **registros de fallos**, e **ID de dispositivo**. Finalidades: publicidad,
+  analíticas, y prevención del fraude y seguridad. No efímeros.
 - Cifrado en tránsito: sí.
 - La partida es local: se borra en Ajustes o desinstalando. No hay cuenta ni servidor propio.
 - No se recogen: nombre, correo, ubicación precisa, contactos, fotos ni datos financieros.
