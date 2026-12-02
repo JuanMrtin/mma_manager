@@ -23,6 +23,8 @@ import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/mesa_negociacion.dart';
 import 'package:mma_manager/name_editor_screen.dart';
 import 'package:mma_manager/paquetes_screen.dart';
+import 'package:mma_manager/pesaje_screen.dart';
+import 'package:mma_manager/peso.dart';
 import 'package:mma_manager/retirement_screen.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/traduccion/traducir.dart';
@@ -169,6 +171,98 @@ void _pruebas() {
   testWidgets('paquetes de la comunidad', (t) async {
     await _montar(t, const PaquetesScreen());
     await _sinDesbordes(t, 'paquetes');
+  });
+
+  testWidgets('el pesaje: elegir, la báscula y lo que queda por decidir', (t) async {
+    final m = _mgr();
+    Future<void> abrir(String donde, {double? kilos}) async {
+      m.clearWeightCutEffects();
+      m.injuredWeeks = 0;
+      m.fallosDePeso = 0;
+      m.currentFighter
+        ..weightClass = 'Light Heavyweight (205 lbs)'
+        ..currentWeightKg = kilos ?? 101
+        ..masaMagraKg = 84;
+      m.scheduledFight = ScheduledFight(
+          m.mundo.firstWhere((f) => f.leagueTag == 'UFA' && f.weightClass == m.currentFighter.weightClass && f.rank > 3),
+          m.week, m.month, m.year, 90000);
+      await _montar(t, PesajeScreen(key: ValueKey(donde), manager: m, hacer: (f) => f()));
+      await _sinDesbordes(t, 'pesaje $donde');
+    }
+
+    await abrir('elegir');
+    for (final i in [1, 2, 0]) {
+      await t.tap(find.byKey(Key('metodo-$i')));
+      await t.pump(const Duration(milliseconds: 400));
+      await _sinDesbordes(t, 'pesaje metodo $i');
+    }
+    // La báscula: no se ha decidido nada hasta que se asienta.
+    await t.tap(find.byKey(const Key('subirALaBascula')));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 900));
+    expect(find.byKey(const Key('selloDelPesaje')), findsNothing);
+    await _sinDesbordes(t, 'pesaje en la bascula');
+    // Tocando se salta.
+    await t.tapAt(const Offset(180, 300));
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.byKey(const Key('selloDelPesaje')), findsOneWidget);
+    await _sinDesbordes(t, 'pesaje resultado');
+
+    // En el peso no hay método que elegir.
+    await abrir('ya en el peso', kilos: 93);
+    expect(find.byKey(const Key('metodo-1')), findsNothing);
+    await t.tap(find.byKey(const Key('subirALaBascula')));
+    await t.pump();
+    await t.pump(const Duration(seconds: 3));
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.text(_t('DAS EL PESO')), findsOneWidget);
+    await _sinDesbordes(t, 'pesaje en el peso, hecho');
+
+    // Las que dejan algo por decidir, hasta dar con ellas.
+    bool reintento = false, rival = false, hospital = false;
+    for (int i = 0; i < 400 && !(reintento && rival && hospital); i++) {
+      await t.pumpWidget(const SizedBox());
+      m.clearWeightCutEffects();
+      m.injuredWeeks = 0;
+      m.fallosDePeso = 0;
+      m.subidaObligada = false;
+      m.currentFighter
+        ..weightClass = 'Light Heavyweight (205 lbs)'
+        ..cortesExtremos = 0
+        ..currentWeightKg = i.isEven ? 104 : 93
+        ..masaMagraKg = 84;
+      m.scheduledFight = ScheduledFight(
+          m.mundo.firstWhere((f) => f.leagueTag == 'UFA' && f.weightClass == m.currentFighter.weightClass && f.rank > 3),
+          m.week, m.month, m.year, 90000);
+      final r = m.attemptWeightCut(0);
+      final d = m.pesaje?.pendiente;
+      if (r.startsWith('AL HOSPITAL')) {
+        hospital = true;
+        continue;
+      }
+      if (d == DecisionDePeso.reintentar && !reintento) {
+        reintento = true;
+        await _montar(t, PesajeScreen(manager: m, hacer: (f) => f(), soloResultado: true));
+        await _sinDesbordes(t, 'pesaje reintentar');
+        await t.tap(find.byType(CtaButton));
+        await t.pump();
+        await t.pump(const Duration(seconds: 3));
+        await t.pump(const Duration(milliseconds: 400));
+        expect(m.pesaje?.pendiente, isNot(DecisionDePeso.reintentar));
+        await _sinDesbordes(t, 'pesaje reintentado');
+      } else if (d == DecisionDePeso.rivalFuera && !rival) {
+        rival = true;
+        await _montar(t, PesajeScreen(manager: m, hacer: (f) => f(), soloResultado: true));
+        await _sinDesbordes(t, 'pesaje rival fuera');
+        await t.tap(find.byType(GhostButton));
+        await t.pump(const Duration(milliseconds: 400));
+        expect(m.scheduledFight, isNull);
+        expect(find.byKey(const Key('pesajeEntendido')), findsOneWidget);
+        await _sinDesbordes(t, 'pesaje no pelear');
+      }
+    }
+    expect(reintento && rival, isTrue);
+    await t.pumpWidget(const SizedBox());
   });
 
   testWidgets('ajustes', (t) async {
@@ -601,13 +695,21 @@ void _pruebas() {
       await _sinDesbordes(t, 'palanca $liga');
       // La lista se construye según se ve: primero se baja hasta los términos.
       await t.scrollUntilVisible(find.text(_t('Bolsa por pelear')), 300, scrollable: find.byType(Scrollable).first);
+      await t.ensureVisible(find.byIcon(Icons.add).first);
+      await t.pump();
       await t.tap(find.byIcon(Icons.add).first, warnIfMissed: false);
       await t.pump();
-      await t.scrollUntilVisible(find.text(_t('PROPONER')), 300, scrollable: find.byType(Scrollable).first);
+      // «Proponer» va fijo abajo, siempre a mano.
+      await t.scrollUntilVisible(find.text(_t('FIRMAR SU OFERTA TAL CUAL')), 300, scrollable: find.byType(Scrollable).first);
+      expect(find.text(_t('PROPONER')).hitTestable(), findsOneWidget);
       await t.pump();
       await _sinDesbordes(t, 'términos $liga');
       await t.tap(find.text(_t('PROPONER')));
       await t.pump(const Duration(milliseconds: 500));
+      // Lo que contestan, arriba: la página sube sola.
+      await t.pump(const Duration(milliseconds: 100));
+      await t.pump(const Duration(milliseconds: 600));
+      expect(t.state<ScrollableState>(find.byType(Scrollable).first).position.pixels, 0);
       await _sinDesbordes(t, 'ronda $liga');
       expect(m.currentLeagueOffer!.mesa!.ronda, 1);
     });

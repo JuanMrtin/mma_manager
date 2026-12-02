@@ -453,10 +453,12 @@ class AppTheme {
                 Tx(subtitle, style: body(size: 12, color: AppColors.muted), maxLines: 1, overflow: TextOverflow.ellipsis),
                 const SizedBox(height: 4),
               ],
-              Tx(title.toUpperCase(),
-                  style: display(size: 30, spacing: 0.5),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis),
+              // Entero siempre: si no cabe, se encoge.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Tx(title.toUpperCase(), style: display(size: 30, spacing: 0.5), maxLines: 1),
+              ),
               const SizedBox(height: 8),
               Row(children: [
                 SlashMark(color: skin.primary, width: 46, height: 4),
@@ -566,9 +568,13 @@ class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.silver,
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-          textStyle: const TextStyle(fontFamily: 'Oswald', fontWeight: FontWeight.w600, letterSpacing: 0.8),
+          // Las salidas de los diálogos: cintas, como los demás botones.
+          foregroundColor: AppColors.text,
+          backgroundColor: AppColors.cardHigh,
+          shape: const CintaBorder(caida: 7, side: BorderSide(color: AppColors.borderStrong)),
+          padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 18),
+          textStyle: const TextStyle(
+              fontFamily: 'Oswald', fontWeight: FontWeight.w600, letterSpacing: 0.6, fontStyle: FontStyle.italic, fontSize: 14.5),
         ),
       ),
       inputDecorationTheme: const InputDecorationTheme(

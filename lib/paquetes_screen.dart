@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -8,6 +9,7 @@ import 'name_overrides.dart';
 import 'paquetes.dart';
 import 'sfx_service.dart';
 import 'theme/app_theme.dart';
+import 'theme/marca.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
 import 'traduccion/traducir.dart';
@@ -16,7 +18,14 @@ import 'traduccion/traducir.dart';
 /// activar, ordenar y quitar paquetes de nombres; y sacar los cambios propios
 /// del editor como un paquete para compartirlos. Ver `paquetes.dart`.
 class PaquetesScreen extends StatefulWidget {
-  const PaquetesScreen({super.key});
+  /// Vuelve a cargar la partida en marcha para que los nombres cambien ya. null
+  /// desde el menú: no hay ninguna.
+  final Future<void> Function()? alAplicar;
+
+  /// Elegir un archivo: los tests ponen el suyo.
+  final Future<List<int>?> Function()? elegirArchivo;
+
+  const PaquetesScreen({super.key, this.alAplicar, this.elegirArchivo});
 
   @override
   State<PaquetesScreen> createState() => _PaquetesScreenState();
@@ -28,6 +37,10 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
   bool _esError = false;
   bool _ocupado = false;
 
+  /// Hay cambios de nombres que la partida en marcha aún no enseña.
+  bool _porAplicar = false;
+  final ScrollController _desliz = ScrollController();
+
   @override
   void initState() {
     super.initState();
@@ -37,6 +50,7 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
   @override
   void dispose() {
     _svc.removeListener(_alCambiar);
+    _desliz.dispose();
     super.dispose();
   }
 
@@ -54,11 +68,58 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
       _mensaje = m;
       _esError = error;
     });
+    // El mensaje va arriba: que se vea.
+    if (_desliz.hasClients) {
+      _desliz.animateTo(0, duration: AppMotion.medium, curve: AppMotion.enter);
+    }
+  }
+
+  /// Un archivo del móvil: lo cómodo, y lo único para uno grande (Android no
+  /// deja pegar un texto así).
+  Future<void> _elegirArchivo() async {
+    try {
+      List<int>? bytes;
+      if (widget.elegirArchivo != null) {
+        bytes = await widget.elegirArchivo!();
+      } else {
+        final XFile? f = await openFile(acceptedTypeGroups: const [
+          XTypeGroup(
+            label: 'JSON',
+            extensions: ['json', 'txt'],
+            mimeTypes: ['application/json', 'text/plain', 'application/octet-stream'],
+            uniformTypeIdentifiers: ['public.json', 'public.text'],
+          ),
+        ]);
+        if (f == null) return;
+        if (!mounted) return;
+        setState(() => _ocupado = true);
+        bytes = await f.readAsBytes();
+      }
+      if (bytes == null || !mounted) return;
+      setState(() => _ocupado = false);
+      await _leer(ServicioPaquetes.textoDeArchivo(bytes));
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _ocupado = false);
+      _decir(e is String ? e : 'No se ha podido abrir el archivo.', error: true);
+    }
   }
 
   // ── Añadir ──────────────────────────────────────────────────────────────
 
   Future<void> _pegar() async {
+    // Si lo copiado ya es un paquete, directo a la vista previa.
+    try {
+      final d = await Clipboard.getData(Clipboard.kTextPlain);
+      final String copiado = d?.text ?? '';
+      if (copiado.contains(kFormatoPaquete) && _svc.leer(copiado).ok) {
+        if (mounted) await _leer(copiado);
+        return;
+      }
+    } catch (_) {
+      // Sin permiso para mirar lo copiado: se pega a mano.
+    }
+    if (!mounted) return;
     final ctrl = TextEditingController();
     final texto = await showDialog<String>(
       context: context,
@@ -166,7 +227,10 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
       setState(() => _ocupado = true);
       await _svc.instalar(r.paquete!);
       if (!mounted) return;
-      setState(() => _ocupado = false);
+      setState(() {
+        _ocupado = false;
+        _porAplicar = true;
+      });
       _decir('Paquete instalado: ${r.paquete!.nombre}.');
     }
   }
@@ -214,6 +278,7 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
     );
     if (ok != true || !mounted) return;
     await _svc.quitar(p.paquete.id);
+    _porAplicar = true;
     if (mounted) _decir('Paquete quitado: ${p.paquete.nombre}.');
   }
 
@@ -247,6 +312,7 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
             value: e.activo,
             onChanged: (v) {
               Haptics.seleccion();
+              _porAplicar = true;
               _svc.activar(p.id, v);
             },
           ),
@@ -270,13 +336,23 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
             IconButton(
               tooltip: traducir('Subir (manda menos)'),
               visualDensity: VisualDensity.compact,
-              onPressed: i == 0 ? null : () => _svc.mover(p.id, -1),
+              onPressed: i == 0
+                  ? null
+                  : () {
+                      _porAplicar = true;
+                      _svc.mover(p.id, -1);
+                    },
               icon: const Icon(Icons.arrow_upward, size: 18),
             ),
             IconButton(
               tooltip: traducir('Bajar (manda más)'),
               visualDensity: VisualDensity.compact,
-              onPressed: i == _svc.paquetes.length - 1 ? null : () => _svc.mover(p.id, 1),
+              onPressed: i == _svc.paquetes.length - 1
+                  ? null
+                  : () {
+                      _porAplicar = true;
+                      _svc.mover(p.id, 1);
+                    },
               icon: const Icon(Icons.arrow_downward, size: 18),
             ),
           ],
@@ -325,6 +401,28 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
     );
   }
 
+  Widget _paso(int n, String titulo, String detalle) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Container(
+            width: 30,
+            height: 30,
+            alignment: Alignment.center,
+            decoration: const ShapeDecoration(
+                color: Marca.tinta,
+                shape: OctagonBorder(cut: 9, side: BorderSide(color: AppColors.gold, width: 1.5))),
+            child: Tx('$n', style: AppTheme.stat(size: 15, color: AppColors.gold)),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx(titulo, style: AppTheme.body(size: 14, color: AppColors.text, weight: FontWeight.w700)),
+              Tx(detalle, style: AppTheme.body(size: 12.5, color: AppColors.silver)),
+            ]),
+          ),
+        ]),
+      );
+
   @override
   Widget build(BuildContext context) {
     final instalados = _svc.paquetes;
@@ -340,6 +438,7 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
       body: SafeArea(
         child: Stack(children: [
           ListView(
+            controller: _desliz,
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
             children: [
               Tx(
@@ -348,11 +447,17 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
                 style: AppTheme.body(size: 13, height: 1.45),
               ),
               const SizedBox(height: 14),
+              if (instalados.isEmpty) ...[
+                _paso(1, 'Consigue el archivo del paquete', 'Termina en .json. Guárdalo en tu móvil o copia su enlace.'),
+                _paso(2, 'Ábrelo aquí', 'Elige el archivo, pega el enlace o pega su texto.'),
+                _paso(3, 'Mira lo que cambia e instálalo', 'Se puede apagar o quitar cuando quieras. Tu carrera no se toca.'),
+                const SizedBox(height: 6),
+              ],
               CtaButton(
-                key: const Key('botonPegarPaquete'),
-                label: 'PEGAR UN PAQUETE',
-                icon: Icons.content_paste,
-                onPressed: _ocupado ? null : _pegar,
+                key: const Key('botonElegirPaquete'),
+                label: 'ELEGIR UN ARCHIVO',
+                icon: Icons.folder_open,
+                onPressed: _ocupado ? null : _elegirArchivo,
               ),
               const SizedBox(height: 8),
               GhostButton(
@@ -360,6 +465,40 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
                 icon: Icons.link,
                 onPressed: _ocupado ? null : _desdeEnlace,
               ),
+              const SizedBox(height: 8),
+              GhostButton(
+                key: const Key('botonPegarPaquete'),
+                label: 'PEGAR UN PAQUETE',
+                icon: Icons.content_paste,
+                onPressed: _ocupado ? null : _pegar,
+              ),
+              if (_porAplicar && widget.alAplicar != null) ...[
+                const SizedBox(height: 12),
+                OctaCard(
+                  key: const Key('aplicarPaquetes'),
+                  margin: EdgeInsets.zero,
+                  border: AppColors.gold,
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    Tx('Tu partida todavía enseña los nombres de antes.',
+                        style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w500)),
+                    const SizedBox(height: 10),
+                    CtaButton(
+                      key: const Key('botonAplicarPaquetes'),
+                      label: 'APLICAR A MI PARTIDA',
+                      icon: Icons.refresh,
+                      height: 48,
+                      color: AppColors.gold,
+                      onColor: Marca.tinta,
+                      onPressed: _ocupado
+                          ? null
+                          : () async {
+                              setState(() => _ocupado = true);
+                              await widget.alAplicar!();
+                            },
+                    ),
+                  ]),
+                ),
+              ],
               if (_mensaje != null) ...[
                 const SizedBox(height: 12),
                 Container(
@@ -383,7 +522,7 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
               if (instalados.isEmpty)
                 const EmptyNote(
                   icono: Icons.inventory_2_outlined,
-                  texto: 'No tienes ningún paquete. Pega uno o descárgalo de un enlace.',
+                  texto: 'No tienes ningún paquete todavía.',
                 )
               else ...[
                 _resumenAplicado(),
@@ -394,8 +533,8 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
               ],
               const SizedBox(height: 14),
               Tx(
-                'Si tienes una carrera empezada, los peleadores cambian de nombre la próxima vez que la cargues. '
-                'Las promotoras cambian en el acto.',
+                'Las promotoras cambian en el acto. Los peleadores, al cargar la partida: si estás jugando, usa '
+                '«Aplicar a mi partida».',
                 style: AppTheme.body(size: 11.5, color: AppColors.muted, height: 1.4),
               ),
               if (NameOverrides.hayAlguno) ...[

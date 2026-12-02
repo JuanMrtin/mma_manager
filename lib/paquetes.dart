@@ -444,10 +444,38 @@ class ServicioPaquetes extends ChangeNotifier {
     await _guardar();
   }
 
+  /// Los enlaces de compartir llevan a una página, no al archivo: los de los
+  /// sitios de siempre se convierten solos.
+  static Uri? enlaceDirecto(String enlace) {
+    final String limpio = enlace.trim();
+    final Uri? u = Uri.tryParse(limpio.contains('://') ? limpio : 'https://$limpio');
+    if (u == null || u.host.isEmpty) return null;
+    final List<String> s = u.pathSegments.where((x) => x.isNotEmpty).toList();
+    switch (u.host) {
+      case 'github.com' when s.length > 4 && s[2] == 'blob':
+        return Uri.https('raw.githubusercontent.com', [s[0], s[1], ...s.skip(3)].join('/'));
+      case 'gist.github.com' when s.length >= 2 && !s.contains('raw'):
+        return Uri.https('gist.githubusercontent.com', '${s[0]}/${s[1]}/raw');
+      case 'drive.google.com' when s.length >= 3 && s[0] == 'file':
+        return Uri.https('drive.usercontent.google.com', 'download', {'id': s[2], 'export': 'download'});
+      case 'www.dropbox.com' || 'dropbox.com':
+        return u.replace(queryParameters: {...u.queryParameters, 'dl': '1'});
+      case 'pastebin.com' when s.length == 1:
+        return Uri.https('pastebin.com', 'raw/${s[0]}');
+    }
+    return u;
+  }
+
+  /// El texto de un archivo elegido, o un mensaje para el jugador.
+  static String textoDeArchivo(List<int> bytes) {
+    if (bytes.length > kMaxCaracteresPaquete * 2) throw 'El archivo es demasiado grande para ser un paquete.';
+    return utf8.decode(bytes, allowMalformed: true);
+  }
+
   /// Descarga el texto de un paquete. Solo https, con tiempo y tamaño
   /// acotados. Devuelve el texto o lanza un mensaje para el jugador.
   static Future<String> descargar(String enlace) async {
-    final uri = Uri.tryParse(enlace.trim());
+    final uri = enlaceDirecto(enlace);
     if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) {
       throw 'El enlace tiene que empezar por https://';
     }
@@ -461,7 +489,11 @@ class ServicioPaquetes extends ChangeNotifier {
     }
     if (r.statusCode != 200) throw 'El enlace no lleva a un paquete (error ${r.statusCode}).';
     if (r.bodyBytes.length > kMaxCaracteresPaquete * 2) throw 'El archivo es demasiado grande para ser un paquete.';
-    return utf8.decode(r.bodyBytes, allowMalformed: true);
+    final String texto = utf8.decode(r.bodyBytes, allowMalformed: true);
+    if (texto.trimLeft().startsWith('<')) {
+      throw 'Ese enlace abre una página, no el archivo. Busca el de descarga directa, o baja el archivo y elígelo aquí.';
+    }
+    return texto;
   }
 
   // Un paquete con once mil peleadores son casi 700 KB de JSON: se guarda

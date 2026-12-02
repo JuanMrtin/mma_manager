@@ -3368,7 +3368,7 @@ PT: seu rival
 
 ES: Mañana, en la jaula: tú {0}; {1}, {2}.
 EN: Tomorrow, in the cage: you {0}; {1}, {2}.
-PT: Amanhã, no octógono: você {0}; {1}, {2}.
+PT: Amanhã, na jaula: você {0}; {1}, {2}.
 
 ES:  Subes más grande: {0} potencia{1}{2}.
 EN:  You step in bigger: {0} power{1}{2}.

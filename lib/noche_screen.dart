@@ -24,6 +24,7 @@ import 'save_game.dart';
 import 'sfx_service.dart';
 import 'theme/app_theme.dart';
 import 'traduccion/traducir.dart';
+import 'widgets/desplazar.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
@@ -53,6 +54,7 @@ class _NocheScreenState extends State<NocheScreen> {
   /// La pelea que se está "peleando" (unos segundos de suspense).
   int? _enJuego;
   Timer? _timer;
+  final ScrollController _desliza = ScrollController();
 
   /// Las cuentas, al cerrar.
   CuentasDelEvento? _cuentas;
@@ -66,6 +68,7 @@ class _NocheScreenState extends State<NocheScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    _desliza.dispose();
     super.dispose();
   }
 
@@ -132,6 +135,7 @@ class _NocheScreenState extends State<NocheScreen> {
       m.resolverPeleaDeLaNoche(i);
     }
     setState(() {});
+    alFinal(_desliza, context);
     _guardar();
   }
 
@@ -139,6 +143,7 @@ class _NocheScreenState extends State<NocheScreen> {
     final CuentasDelEvento? c = m.terminarLaNoche();
     sfx((c?.resultado ?? 0) >= 0 ? Sfx.success : Sfx.tap);
     setState(() => _cuentas = c);
+    alFinal(_desliza, context);
     await _guardar();
   }
 
@@ -174,7 +179,7 @@ class _NocheScreenState extends State<NocheScreen> {
       body: SafeArea(
         child: Column(children: [
           Expanded(
-            child: CustomScrollView(slivers: [
+            child: CustomScrollView(controller: _desliza, slivers: [
               // ── EL EVENTO ──
               SliverToBoxAdapter(
                 child: Container(
@@ -197,7 +202,7 @@ class _NocheScreenState extends State<NocheScreen> {
                       if (!viendo && siguiente != null)
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                          decoration: BoxDecoration(color: AppColors.danger, borderRadius: BorderRadius.circular(3)),
+                          decoration: const ShapeDecoration(color: AppColors.danger, shape: CintaBorder(caida: 5)),
                           child: Tx('EN DIRECTO', style: AppTheme.label(size: 10, color: Colors.white)),
                         ),
                     ]),
@@ -225,12 +230,15 @@ class _NocheScreenState extends State<NocheScreen> {
                 padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
                 sliver: SliverList.list(children: [
                   for (int i = peleas.length - 1; i >= 0; i--)
-                    _Tarjeta(
-                      key: Key('peleaDeLaNoche-$i'),
-                      x: peleas[i],
-                      estelar: i == 0,
-                      enJuego: _enJuego == i,
-                      siguiente: siguiente == i,
+                    AlAparecer(
+                      cuando: siguiente == i,
+                      child: _Tarjeta(
+                        key: Key('peleaDeLaNoche-$i'),
+                        x: peleas[i],
+                        estelar: i == 0,
+                        enJuego: _enJuego == i,
+                        siguiente: siguiente == i,
+                      ),
                     ),
                   if (viendo || (n.terminada)) ...[
                     const SizedBox(height: 6),

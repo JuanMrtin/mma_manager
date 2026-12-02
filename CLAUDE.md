@@ -65,7 +65,9 @@ sistema de fin de carrera, economía, progresión— está en `DATABASE_AUDIT.md
 | `lib/fight_engine.dart` | Motor de pelea, incluida la IA táctica (`decidirTactica`) |
 | `lib/world_sim.dart` | Simulación anual del mundo: retiradas, promesas, ascensos; proyección (`asignarProyeccion`, `evolucionar`, `kTechoDelMundo`) |
 | `lib/name_overrides.dart` | La capa de nombres: editor del jugador y paquetes (peleadores, apodos, nombre y siglas de promotoras, `textoVisible`) |
-| `lib/paquetes.dart`, `lib/paquetes_screen.dart` | Paquetes de la comunidad (formato `mma-manager-pack`, el sistema de BeStar) y su pantalla en Ajustes |
+| `lib/paquetes.dart`, `lib/paquetes_screen.dart` | Paquetes de la comunidad (formato `mma-manager-pack`, el sistema de BeStar): archivo (`file_selector`), enlace (`enlaceDirecto` entiende los de compartir) o pegado; "Aplicar a mi partida" la guarda y la recarga. En Ajustes |
+| `lib/pesaje_screen.dart` | El pesaje: elegir método sobre la báscula, la báscula decidiendo y el resultado con lo que quede por decidir. La mecánica sigue en `Manager` (`planDeCorte`, `attemptWeightCut`); cada frase, en su línea |
+| `lib/widgets/desplazar.dart` | Que la página se mueva sola: `aLaVista`, `AlAparecer`, `alPrincipio`, `alFinal` y `PistaDeMas` (la flecha de que hay más abajo). El Inicio sube solo con `_llevarALoQueToca` |
 | `lib/save_game.dart` | Guardado: versión, copia de seguridad, mundo aparte, marca de pelea en marcha |
 | `lib/traduccion/`, `lib/widgets/tx.dart` | La traducción al pintarse: `traducir()`, los diccionarios generados (`es_en.dart`, `es_pt.dart`, no editar a mano) y `Tx`, el `Text` que traduce. Fuentes en `tool/traduccion/` |
 | `lib/sfx_service.dart`, `lib/app_prefs.dart`, `lib/crash_log.dart` | Sonido y vibración, preferencias, registro de errores |
@@ -115,6 +117,9 @@ lo que se gana. Oswald cursiva para titulares y Roboto para el texto.
 - **Texto:** `AppTheme.display`, `.body`, `.stat`, `.label`, `.sectionHeader`.
 - **Movimiento:** duraciones de `AppMotion`, pasadas por `AppMotion.of(context, d)`
   para que "reducir movimiento" las deje a cero.
+- **Comodidad:** la acción principal, fija abajo si la página se desliza (gimnasio, mesa, pesaje, noche); lo que se abre o
+  llega se trae a la vista (`AlAparecer`); los avisos, fijos arriba, no dentro de la lista. Nunca `animateTo` ni
+  `AnimatedSize` con duración cero (reducir movimiento).
 - **Feedback:** sonido con `sfx(Sfx.x)` y vibración con `Haptics.x()`. Nunca
   `HapticFeedback` directo: un solo interruptor y un mapa de intensidades.
 

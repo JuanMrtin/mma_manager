@@ -18,6 +18,7 @@ extension _TabInicio on _HomeScreenState {
     final bool bloqueado = m.pendingEvent != null || _resultadoTexto.isNotEmpty || m.clausulaPendiente;
 
     return SingleChildScrollView(
+      controller: _desliza[0],
       physics: const ClampingScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -596,7 +597,7 @@ extension _TabInicio on _HomeScreenState {
           else if (pendiente)
             TutorialAncla(
               AnclaTutorial.aPelear,
-              child: CtaButton(label: 'Volver al pesaje', icon: Icons.monitor_weight, onPressed: () => _mostrarPesaje(p.texto)),
+              child: CtaButton(label: 'Volver al pesaje', icon: Icons.monitor_weight, onPressed: () => _abrirPesaje(soloResultado: true)),
             )
           else
             TutorialAncla(
@@ -678,7 +679,7 @@ extension _TabInicio on _HomeScreenState {
           TutorialAncla(AnclaTutorial.detalles, child: _cabeceraDetallesDelCamp()),
           if (_detallesDelCamp) ...[
           const SizedBox(height: 8),
-          _lineaDeLlegada(),
+          AlAparecer(child: _lineaDeLlegada()),
           if (!m.scheduledFight!.isKotsFight) ...[
             const SizedBox(height: 8),
             _lineaCampamentoFuera(),

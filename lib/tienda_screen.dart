@@ -13,6 +13,7 @@ import 'sfx_service.dart';
 import 'theme/app_theme.dart';
 import 'theme/marca.dart';
 import 'traduccion/traducir.dart';
+import 'widgets/desplazar.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
 
@@ -63,13 +64,22 @@ class _TiendaScreenState extends State<TiendaScreen> {
     if (mounted) setState(() => _haySegunda = hay);
   }
 
+  final ScrollController _desliza = ScrollController();
+  String _ultimoAviso = Compras.instancia.aviso;
+
   void _repinta() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    // Lo que has recibido sale arriba.
+    final String aviso = Compras.instancia.aviso;
+    if (aviso.isNotEmpty && aviso != _ultimoAviso) alPrincipio(_desliza, context);
+    _ultimoAviso = aviso;
   }
 
   @override
   void dispose() {
     Compras.instancia.removeListener(_repinta);
+    _desliza.dispose();
     super.dispose();
   }
 
@@ -174,7 +184,9 @@ class _TiendaScreenState extends State<TiendaScreen> {
     await Compras.instancia.gastar(a);
     Compras.instancia.aviso = aviso;
     widget.alUsar?.call();
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    alPrincipio(_desliza, context);
   }
 
   Widget _fila(Articulo a) {
@@ -282,6 +294,7 @@ class _TiendaScreenState extends State<TiendaScreen> {
     ];
     final Widget lista = ListView(
       key: const Key('listaTienda'),
+      controller: _desliza,
       padding: const EdgeInsets.fromLTRB(14, 10, 14, 24),
       children: [
         const _CabeceraDeTienda(),

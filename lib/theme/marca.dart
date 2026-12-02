@@ -3,6 +3,7 @@
 // grandes (el inicio, el resultado, una cabecera): el resto del juego va sereno.
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' show PointMode;
 
 import 'package:flutter/material.dart';
 
@@ -41,28 +42,36 @@ class Marca {
   static void rayos(Canvas canvas, Offset c, double r, Color color, {int cuantos = 22}) {
     final paint = Paint()..color = color;
     final double paso = 2 * math.pi / cuantos;
+    // Todos en un trazado: una sola pasada de la GPU.
+    final Path p = Path();
     for (int i = 0; i < cuantos; i++) {
       final double a = paso * i - math.pi / 2, b = a + paso / 2;
-      canvas.drawPath(
-        Path()
-          ..moveTo(c.dx, c.dy)
-          ..lineTo(c.dx + r * math.cos(a), c.dy + r * math.sin(a))
-          ..lineTo(c.dx + r * math.cos(b), c.dy + r * math.sin(b))
-          ..close(),
-        paint,
-      );
+      p
+        ..moveTo(c.dx, c.dy)
+        ..lineTo(c.dx + r * math.cos(a), c.dy + r * math.sin(a))
+        ..lineTo(c.dx + r * math.cos(b), c.dy + r * math.sin(b))
+        ..close();
     }
+    canvas.drawPath(p, paint);
   }
 
   /// La malla de la jaula.
   static void malla(Canvas canvas, Size s, Color color, {double paso = 34}) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 1.2;
-    for (double d = -s.height; d < s.width + s.height; d += paso) {
-      canvas.drawLine(Offset(d, 0), Offset(d + s.height, s.height), paint);
-      canvas.drawLine(Offset(d, 0), Offset(d - s.height, s.height), paint);
-    }
+    final List<Offset> puntos = [
+      for (double d = -s.height; d < s.width + s.height; d += paso) ...[
+        Offset(d, 0),
+        Offset(d + s.height, s.height),
+        Offset(d, 0),
+        Offset(d - s.height, s.height),
+      ],
+    ];
+    canvas.drawPoints(
+      PointMode.lines,
+      puntos,
+      Paint()
+        ..color = color
+        ..strokeWidth = 1.2,
+    );
   }
 }
 

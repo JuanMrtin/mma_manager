@@ -23,6 +23,7 @@ import 'sfx_service.dart';
 import 'theme/app_theme.dart';
 import 'traduccion/traducir.dart';
 import 'widgets/anim.dart';
+import 'widgets/desplazar.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/kit.dart';
 import 'widgets/selector_de_rol.dart';
@@ -495,17 +496,42 @@ class _DespuesScreenState extends State<DespuesScreen> {
         ),
       );
 
-  Widget _lista(List<Widget> hijos, {Key? key}) => ListView(
-        key: key,
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
-        children: [
-          if (_aviso.isNotEmpty) ...[
-            Tx(_aviso, key: const Key('avisoDespues'), style: AppTheme.body(size: 12.5, color: AppColors.warning)),
-            const SizedBox(height: AppSpace.md),
-          ],
-          ...hijos,
-        ],
-      );
+  /// Una página. Lo que acaba de pasar se queda arriba, se esté donde se esté.
+  Widget _lista(List<Widget> hijos, {Key? key}) => Column(children: [
+        if (_aviso.isNotEmpty)
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(16, 9, 4, 9),
+            decoration: const BoxDecoration(
+              color: AppColors.cardHigh,
+              border: Border(bottom: BorderSide(color: AppColors.warning, width: 1.5)),
+            ),
+            child: Row(children: [
+              const Icon(Icons.campaign, size: 17, color: AppColors.warning),
+              const SizedBox(width: 9),
+              Expanded(
+                child: Tx(_aviso,
+                    key: const Key('avisoDespues'), style: AppTheme.body(size: 12.5, color: AppColors.text, height: 1.35)),
+              ),
+              IconButton(
+                key: const Key('cerrarAviso'),
+                tooltip: traducir('Cerrar'),
+                visualDensity: VisualDensity.compact,
+                onPressed: () => setState(() => _aviso = ''),
+                icon: const Icon(Icons.close, size: 17, color: AppColors.muted),
+              ),
+            ]),
+          ),
+        Expanded(
+          child: PistaDeMas(
+            child: ListView(
+              key: key,
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
+              children: hijos,
+            ),
+          ),
+        ),
+      ]);
 
   // ── Resumen ──────────────────────────────────────────────────────────────
 
@@ -1095,7 +1121,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
         const SizedBox(height: 4),
         Tx('Precio de las entradas', style: AppTheme.label(size: 10.5, color: AppColors.muted)),
         const SizedBox(height: 6),
-        Row(children: [
+        IntrinsicHeight(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           for (final (i, x) in PrecioDeEntradas.values.indexed) ...[
             Expanded(
               child: _opcion(nombreDelPrecio(x), descripcionDelPrecio(x), m.precioDeLasEntradas == x,
@@ -1104,6 +1131,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
             if (i < PrecioDeEntradas.values.length - 1) const SizedBox(width: 6),
           ],
         ]),
+        ),
         const SizedBox(height: 8),
         Tx('Si alguien no da el peso', style: AppTheme.label(size: 10.5, color: AppColors.muted)),
         const SizedBox(height: 6),
@@ -1796,6 +1824,10 @@ class _DespuesScreenState extends State<DespuesScreen> {
           if (_llevasElTiempo && m.esNocheDeEvento)
             TextButton.icon(
               key: const Key('vivirLaNocheBarra'),
+              style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  minimumSize: const Size(0, 34),
+                  tapTargetSize: MaterialTapTargetSize.padded),
               onPressed: _vivirLaNoche,
               icon: const Icon(Icons.stadium, size: 18, color: AppColors.danger),
               label: Tx('Vivir la noche', style: AppTheme.body(size: 12.5, color: AppColors.danger, weight: FontWeight.w700)),
@@ -1803,6 +1835,10 @@ class _DespuesScreenState extends State<DespuesScreen> {
           else if (_llevasElTiempo) ...[
             TextButton.icon(
               key: const Key('avanzarDosDias'),
+              style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  minimumSize: const Size(0, 34),
+                  tapTargetSize: MaterialTapTargetSize.padded),
               onPressed: _avanzar,
               icon: Icon(Icons.fast_forward, size: 18, color: AppTheme.skin.ink),
               label: Tx('2 días', style: AppTheme.body(size: 12.5, color: AppTheme.skin.ink, weight: FontWeight.w700)),
@@ -1810,6 +1846,10 @@ class _DespuesScreenState extends State<DespuesScreen> {
             if (e != null && (faltan ?? 0) > 0)
               TextButton(
                 key: const Key('irAlEvento'),
+              style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  minimumSize: const Size(0, 34),
+                  tapTargetSize: MaterialTapTargetSize.padded),
                 onPressed: () => _avanzar(hastaElEvento: true),
                 child: Tx('Ir al evento', style: AppTheme.body(size: 12.5, color: AppTheme.skin.ink, weight: FontWeight.w700)),
               ),

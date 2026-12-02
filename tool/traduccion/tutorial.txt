@@ -950,3 +950,215 @@ PT: CARA A CARA
 ES: Precios claros y nada al azar.
 EN: Clear prices, nothing random.
 PT: Preços claros e nada ao acaso.
+
+ES: ELEGIR UN ARCHIVO
+EN: CHOOSE A FILE
+PT: ESCOLHER UM ARQUIVO
+
+ES: No se ha podido abrir el archivo.
+EN: The file could not be opened.
+PT: Não foi possível abrir o arquivo.
+
+ES: Ese enlace abre una página, no el archivo. Busca el de descarga directa, o baja el archivo y elígelo aquí.
+EN: That link opens a page, not the file. Find the direct download link, or download the file and choose it here.
+PT: Esse link abre uma página, não o arquivo. Procure o de download direto, ou baixe o arquivo e escolha-o aqui.
+
+ES: Consigue el archivo del paquete
+EN: Get the pack file
+PT: Consiga o arquivo do pacote
+
+ES: Termina en .json. Guárdalo en tu móvil o copia su enlace.
+EN: It ends in .json. Save it on your phone or copy its link.
+PT: Termina em .json. Salve no celular ou copie o link.
+
+ES: Ábrelo aquí
+EN: Open it here
+PT: Abra aqui
+
+ES: Elige el archivo, pega el enlace o pega su texto.
+EN: Choose the file, paste the link or paste its text.
+PT: Escolha o arquivo, cole o link ou cole o texto.
+
+ES: Mira lo que cambia e instálalo
+EN: See what changes and install it
+PT: Veja o que muda e instale
+
+ES: Se puede apagar o quitar cuando quieras. Tu carrera no se toca.
+EN: You can turn it off or remove it any time. Your career is not touched.
+PT: Dá para desligar ou remover quando quiser. Sua carreira não é alterada.
+
+ES: Tu partida todavía enseña los nombres de antes.
+EN: Your career still shows the old names.
+PT: Sua carreira ainda mostra os nomes de antes.
+
+ES: APLICAR A MI PARTIDA
+EN: APPLY TO MY CAREER
+PT: APLICAR À MINHA CARREIRA
+
+ES: No tienes ningún paquete todavía.
+EN: You don't have any packs yet.
+PT: Você ainda não tem nenhum pacote.
+
+ES: Las promotoras cambian en el acto. Los peleadores, al cargar la partida: si estás jugando, usa «Aplicar a mi partida».
+EN: Promotions change right away. Fighters, when the career is loaded: if you are playing, use «Apply to my career».
+PT: As organizações mudam na hora. Os lutadores, ao carregar a carreira: se estiver jogando, use «Aplicar à minha carreira».
+
+ES: PESAJE OFICIAL
+EN: OFFICIAL WEIGH-IN
+PT: PESAGEM OFICIAL
+
+ES: PESAS HOY
+EN: YOU WEIGH TODAY
+PT: SEU PESO HOJE
+
+ES: EN LA BÁSCULA
+EN: ON THE SCALE
+PT: NA BALANÇA
+
+ES: AL HOSPITAL
+EN: TO THE HOSPITAL
+PT: PARA O HOSPITAL
+
+ES: DAS EL PESO
+EN: YOU MAKE WEIGHT
+PT: VOCÊ BATE O PESO
+
+ES: FUERA DEL PESO
+EN: OVERWEIGHT
+PT: FORA DO PESO
+
+ES: Aquí se pesa por hidratación: no se puede sacar agua y te pesas como estás.
+EN: Weigh-ins here are hydration-tested: you can't cut water, so you step on as you are.
+PT: Aqui o peso é por hidratação: não dá para tirar água e você sobe na balança como está.
+
+ES: Te pesas como estás: no das el peso y tu rival puede negarse a pelear.
+EN: You step on as you are: you miss weight and your opponent can refuse to fight.
+PT: Você sobe como está: não bate o peso e o seu rival pode se negar a lutar.
+
+ES: {0} por encima
+EN: {0} over
+PT: {0} acima
+
+ES: Multa del 30% de tu bolsa
+EN: Fined 30% of your purse
+PT: Multa de 30% da sua bolsa
+
+ES: Pierdes el cinturón
+EN: You lose the belt
+PT: Você perde o cinturão
+
+ES: No puedes ganar el cinturón
+EN: You can't win the belt
+PT: Você não pode ganhar o cinturão
+
+ES: Llegas entero
+EN: You arrive at full strength
+PT: Você chega inteiro
+
+ES: Riesgo de hospital
+EN: Hospital risk
+PT: Risco de hospital
+
+ES: También da el peso
+EN: Makes weight too
+PT: Também bate o peso
+
+ES: Fallas
+EN: Miss
+PT: Não bate
+
+ES: En la jaula, ya rehidratados
+EN: In the cage, rehydrated
+PT: Na jaula, já reidratados
+
+ES: Elige cómo dar el peso y sube a la báscula
+EN: Choose how to make weight and step on the scale
+PT: Escolha como bater o peso e suba na balança
+
+ES: Con el margen de las peleas sin título, vale hasta {0}.
+EN: With the allowance for non-title fights, up to {0} is fine.
+PT: Com a margem das lutas sem título, vale até {0}.
+
+ES: Das el peso: {0} en la báscula, límite {1}.
+EN: You make weight: {0} on the scale, limit {1}.
+PT: Você bate o peso: {0} na balança, limite {1}.
+
+ES: Has sacado {0} de agua, un {1}: {2}.
+EN: You cut {0} of water, {1}: {2}.
+PT: Você tirou {0} de água, {1}: {2}.
+
+ES: NO DAS EL PESO: la báscula marca {0}, {1} por encima del límite.
+EN: YOU MISS WEIGHT: the scale reads {0}, {1} over the limit.
+PT: VOCÊ NÃO BATE O PESO: a balança marca {0}, {1} acima do limite.
+
+ES: TAMPOCO: la báscula marca {0}, {1} por encima del límite.
+EN: STILL NO: the scale reads {0}, {1} over the limit.
+PT: NEM ASSIM: a balança marca {0}, {1} acima do limite.
+
+ES: Peleas igualmente.
+EN: You fight anyway.
+PT: Você luta mesmo assim.
+
+ES: Te llevas ${0} de su multa.
+EN: You take ${0} of the fine.
+PT: Você leva ${0} da multa.
+
+ES: Él ya no puede ganar el cinturón.
+EN: Your opponent can no longer win the belt.
+PT: O seu rival já não pode ganhar o cinturão.
+
+ES: Sube más grande: {0}.
+EN: Your opponent steps in bigger: {0}.
+PT: O seu rival entra maior: {0}.
+
+ES: No peleas.
+EN: You don't fight.
+PT: Você não luta.
+
+ES: La promotora te paga lo de presentarte: ${0}.
+EN: The promotion pays your show money: ${0}.
+PT: A organização paga sua parte por se apresentar: ${0}.
+
+ES: La pelea no cuenta para tu contrato.
+EN: The fight doesn't count towards your contract.
+PT: A luta não conta para o seu contrato.
+
+ES: La pelea es a peso pactado: {0}, con medio kilo de margen.
+EN: The fight is at a catchweight: {0}, with half a kilo of allowance.
+PT: A luta é em peso combinado: {0}, com meio quilo de margem.
+
+ES: El límite de {0} es {1}, sin margen: es por el título.
+EN: The {0} limit is {1}, with no allowance: it's for the title.
+PT: O limite de {0} é {1}, sem margem: vale o título.
+
+ES: El límite de {0} es {1}, con medio kilo de margen.
+EN: The {0} limit is {1}, with half a kilo of allowance.
+PT: O limite de {0} é {1}, com meio quilo de margem.
+
+ES: Te toca sacar {0} de agua estos días, un {1}.
+EN: You have to cut {0} of water these days, {1}.
+PT: Você precisa tirar {0} de água nestes dias, {1}.
+
+ES: Subes más grande que tu rival.
+EN: You step in bigger than your opponent.
+PT: Você entra maior que o seu rival.
+
+ES: Subes más pequeño que tu rival.
+EN: You step in smaller than your opponent.
+PT: Você entra menor que o seu rival.
+
+ES: Decidir en el Inicio
+EN: Decide on Home
+PT: Decidir no Início
+
+ES: Elige con quién haces sparring.
+EN: Choose who you spar with.
+PT: Escolha com quem você faz sparring.
+
+ES: Elige arriba qué entrenar.
+EN: Choose what to train above.
+PT: Escolha acima o que treinar.
+
+ES: Ir a mi puesto
+EN: Go to my spot
+PT: Ir para a minha posição

@@ -39,6 +39,7 @@ import 'theme/promo_skin.dart';
 import 'sfx_service.dart';
 import 'widgets/anim.dart';
 import 'widgets/glow_bar.dart';
+import 'widgets/desplazar.dart';
 import 'widgets/kit.dart';
 import 'widgets/sfx_hooks.dart';
 import 'anuncios.dart';
@@ -612,6 +613,18 @@ class MMAManagerApp extends StatelessWidget {
 // ═══════════════════════════════════════════════════════════════════════════
 // PANTALLA PRINCIPAL — Nueva Partida / Continuar
 // ═══════════════════════════════════════════════════════════════════════════
+/// La pantalla con la que se sigue una partida.
+Widget pantallaDeLaPartida(Manager manager) {
+  // La vida fuera de la jaula (la mesa, tu promotora, tu agencia), cuando no
+  // entrenas a nadie: entrenando, se abre el gimnasio y se llega desde Inicio.
+  if (manager.segundaVida != null && !manager.entrenando) return DespuesScreen(manager: manager);
+  // Una carrera retirada no puede volver al dashboard: no avanza y no hay nada
+  // que hacer en ella. Se abre directamente el legado, o a quién entrenar.
+  if (manager.isRetired && manager.entrenador != null) return ElegirPupiloScreen(manager: manager);
+  if (manager.isRetired) return RetirementScreen(resumen: manager.buildCareerSummary(), manager: manager);
+  return HomeScreen(manager: manager);
+}
+
 class MainMenuScreen extends StatefulWidget {
   /// Al abrir la app: con la animación de arranque (lib/arranque.dart).
   final bool arranque;
@@ -683,36 +696,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
       return;
     }
 
-    // Una carrera retirada no puede volver al dashboard: no avanza y no hay
-    // nada que hacer en ella. Se abre directamente el legado.
-    // La vida fuera de la jaula (la mesa, tu promotora, tu agencia), cuando
-    // no entrenas a nadie: entrenando, se abre el gimnasio y se llega desde
-    // Inicio.
-    if (manager.segundaVida != null && !manager.entrenando) {
-      Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => DespuesScreen(manager: manager)));
-      return;
-    }
-    if (manager.isRetired && manager.entrenador != null) {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => ElegirPupiloScreen(manager: manager)),
-      );
-      return;
-    }
-    if (manager.isRetired) {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-            builder: (_) =>
-                RetirementScreen(resumen: manager.buildCareerSummary(), manager: manager)),
-      );
-      return;
-    }
-
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (_) => HomeScreen(manager: manager)),
-    );
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => pantallaDeLaPartida(manager)));
   }
 
   Future<void> _abrirAjustes() async {
@@ -894,7 +878,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.display(size: 17)),
             const SizedBox(height: 2),
-            Tx('${s.record}, ${s.leagueName}',
+            Tx('${s.record}, ${traducir(s.leagueName)}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.body(size: 12.5, color: AppColors.silver)),
@@ -919,6 +903,7 @@ class CharacterCreationScreen extends StatefulWidget {
 
 class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   final _nameCtrl     = TextEditingController();
+  final FocusNode _focoNombre = FocusNode();
   final _nicknameCtrl = TextEditingController();
   String _weightClass  = weightClasses[3]; // Welterweight por defecto
   String _fightingStyle = 'balanced';      // balanced | striker | grappler | wrestler | bjj
@@ -1031,6 +1016,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   @override
   void dispose() {
     _nameCtrl.dispose();
+    _focoNombre.dispose();
     _nicknameCtrl.dispose();
     _buscarCtrl.dispose();
     super.dispose();
@@ -1062,6 +1048,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   void _goNext() {
     if (_page == 1 && _nameCtrl.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(t('nameRequired'))));
+      _focoNombre.requestFocus();
       return;
     }
     if (_page < 3) setState(() => _page++);
@@ -1305,6 +1292,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                         onPressed: () {
                           if (_pasoNegocio == 0 && _nameCtrl.text.trim().isEmpty) {
                             ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(t('nameRequired'))));
+                            _focoNombre.requestFocus();
                             return;
                           }
                           if (_pasoNegocio == 0) {
@@ -1323,6 +1311,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                         onPressed: () {
                           if (_pasoEntrenador == 0 && _nameCtrl.text.trim().isEmpty) {
                             ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(t('nameRequired'))));
+                            _focoNombre.requestFocus();
                             return;
                           }
                           if (_pasoEntrenador < 2) {
@@ -1541,7 +1530,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         _titular(promotor ? 'Tu promotora' : 'Tu agencia',
             promotor ? 'La promotora llevará tu apellido.' : 'Así te conocerán los peleadores y las promotoras.'),
         _label(t('name')),
-        _campo(_nameCtrl, 'Ej: Javier Mendoza'),
+        _campo(_nameCtrl, 'Ej: Javier Mendoza', foco: _focoNombre),
         const SizedBox(height: 16),
         _label('Edad'),
         Row(children: [
@@ -1647,7 +1636,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       children: [
         _titular('Tu entrenador', 'Así te nombrará la prensa cuando tus pupilos ganen.'),
         _label(t('name')),
-        _campo(_nameCtrl, 'Ej: Javier Mendoza'),
+        _campo(_nameCtrl, 'Ej: Javier Mendoza', foco: _focoNombre),
         const SizedBox(height: 16),
         _label(t('nickname')),
         _campo(_nicknameCtrl, 'Ej: El Profesor'),
@@ -1921,7 +1910,8 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         );
     return Padding(
       padding: const EdgeInsets.only(top: 8),
-      child: OctaCard(
+      // Al abrirlas, a la vista.
+      child: AlAparecer(cuando: _verAvanzadas, child: OctaCard(
         padding: const EdgeInsets.fromLTRB(14, 10, 14, 6),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Pressable(
@@ -1958,7 +1948,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                 (g) => o.economia = g),
           ],
         ]),
-      ),
+      )),
     );
   }
 
@@ -1970,7 +1960,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       children: [
         _titular('Tu peleador', 'Así te anunciarán en los carteles.'),
         _label(t('name')),
-        _campo(_nameCtrl, 'Ej: Carlos Ruiz'),
+        _campo(_nameCtrl, 'Ej: Carlos Ruiz', foco: _focoNombre),
         const SizedBox(height: 16),
         _label(t('nickname')),
         _campo(_nicknameCtrl, 'Ej: El Destructor'),
@@ -2069,7 +2059,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         child: Tx(texto.toUpperCase(), style: AppTheme.label(size: 10)),
       );
 
-  Widget _campo(TextEditingController ctrl, String pista) {
+  Widget _campo(TextEditingController ctrl, String pista, {FocusNode? foco}) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14),
       decoration: const ShapeDecoration(
@@ -2078,6 +2068,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       ),
       child: TextField(
         controller: ctrl,
+        focusNode: foco,
         textCapitalization: TextCapitalization.words,
         style: AppTheme.body(size: 15, color: AppColors.text),
         decoration: InputDecoration(
@@ -3484,6 +3475,16 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
+  /// Guarda y vuelve a abrir la partida: los nombres de los paquetes se ponen al
+  /// cargarla.
+  Future<void> _recargarPartida() async {
+    final nav = Navigator.of(context, rootNavigator: true);
+    await widget.alSalirAlMenu!();
+    final Manager? m = await SaveGame.load();
+    if (m == null) return;
+    await nav.pushAndRemoveUntil(MaterialPageRoute<void>(builder: (_) => pantallaDeLaPartida(m)), (_) => false);
+  }
+
   // Solo los idiomas con la prosa terminada. Ver kIdiomas en app_lang.dart.
   static const _idiomas = [('es', 'Español'), ('en', 'English'), ('pt', 'Português')];
 
@@ -3709,7 +3710,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               'Paquetes de la comunidad',
               Icons.inventory_2_outlined,
               () async {
-                await Navigator.push(context, MaterialPageRoute(builder: (_) => const PaquetesScreen()));
+                await Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => PaquetesScreen(alAplicar: widget.alSalirAlMenu == null ? null : _recargarPartida)));
                 if (mounted) setState(() {});
               },
               detalle: _detallePaquetes(),

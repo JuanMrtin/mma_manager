@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mma_manager/app_lang.dart';
@@ -196,10 +197,84 @@ void main() {
     expect(inf.choques, hasLength(1));
   });
 
+  test('los enlaces de compartir se convierten en el del archivo', () {
+    String d(String x) => ServicioPaquetes.enlaceDirecto(x).toString();
+    expect(d('https://github.com/a/b/blob/main/x/n.json'), 'https://raw.githubusercontent.com/a/b/main/x/n.json');
+    expect(d('github.com/a/b/blob/main/n.json'), 'https://raw.githubusercontent.com/a/b/main/n.json');
+    expect(d('https://gist.github.com/a/123abc'), 'https://gist.githubusercontent.com/a/123abc/raw');
+    expect(d('https://drive.google.com/file/d/ID9/view?usp=sharing'),
+        'https://drive.usercontent.google.com/download?id=ID9&export=download');
+    expect(d('https://www.dropbox.com/s/x/n.json?dl=0'), contains('dl=1'));
+    expect(d('https://pastebin.com/AbC'), 'https://pastebin.com/raw/AbC');
+    expect(d('https://otro.com/n.json'), 'https://otro.com/n.json');
+  });
+
+  testWidgets('el paquete de los nombres reales, desde su archivo y hasta la partida', (t) async {
+    t.view.physicalSize = const Size(360 * 3, 640 * 3);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    final bytes = File('paquetes/nombres_reales.json').readAsBytesSync();
+    // Una carrera ya empezada, con los nombres del juego.
+    final m = Manager(
+      name: 'P',
+      currentFighter: Fighter(
+        name: 'Yo', nickname: '', age: 25, weightClass: 'Lightweight (155 lbs)',
+        striking: 70, grappling: 70, submissions: 70, takedownDefense: 70, power: 70, cardio: 70, chin: 70,
+        discipline: 70, injuryProneness: 80, fightIq: 70, charisma: 60,
+      ),
+    )..initGlobalFighters(generateDatabase());
+    await t.runAsync(() => SaveGame.save(m));
+    expect(m.mundo.any((f) => f.name == 'Ilia Topurava'), isTrue);
+
+    bool aplicado = false;
+    await t.pumpWidget(MaterialApp(
+      theme: AppTheme.theme,
+      home: PaquetesScreen(alAplicar: () async => aplicado = true, elegirArchivo: () async => bytes),
+    ));
+    expect(t.takeException(), isNull);
+    await t.tap(find.byKey(const Key('botonElegirPaquete')));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 100));
+    await t.pumpAndSettle();
+    expect(find.textContaining('11.667'), findsWidgets, reason: 'cambia a todos');
+    await t.ensureVisible(find.byKey(const Key('instalarPaquete')));
+    await t.tap(find.byKey(const Key('instalarPaquete')));
+    await t.runAsync(() => Future<void>.delayed(const Duration(seconds: 2)));
+    await t.pumpAndSettle();
+    expect(NameOverrides.de('Ilia Topurava'), 'Ilia Topuria');
+    expect(_liga('UFA').siglas, 'UFC');
+    expect(ServicioPaquetes.instancia.informe.choques, isEmpty);
+    expect(ServicioPaquetes.instancia.informe.peleadores, greaterThan(10000));
+    await t.ensureVisible(find.byKey(const Key('botonAplicarPaquetes')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('botonAplicarPaquetes')));
+    await t.pump();
+    expect(aplicado, isTrue);
+    expect(t.takeException(), isNull);
+    // Al volver a cargar, la partida ya enseña los nombres reales.
+    await t.runAsync(() async {
+      final g = (await SaveGame.load())!;
+      g.renombrarPeleadores(NameOverrides.aplicarAPeleadores(g.mundo));
+      expect(g.mundo.any((f) => f.name == 'Ilia Topuria'), isTrue);
+      expect(g.mundo.any((f) => f.name == 'Ilia Topurava'), isFalse);
+      // Y al quitarlo, vuelven los del juego.
+      await SaveGame.save(g);
+      await ServicioPaquetes.instancia.quitar('comunidad.nombres-reales');
+      final v = (await SaveGame.load())!;
+      v.renombrarPeleadores(NameOverrides.aplicarAPeleadores(v.mundo));
+      expect(v.mundo.any((f) => f.name == 'Ilia Topurava'), isTrue);
+    });
+    await t.pumpWidget(const SizedBox());
+  });
+
   testWidgets('la pantalla: pegar, ver lo que cambia, instalar y quitar', (t) async {
     await t.binding.setSurfaceSize(const Size(400, 900));
     await t.pumpWidget(MaterialApp(theme: AppTheme.theme, home: const PaquetesScreen()));
     expect(find.textContaining('No tienes ningún paquete'), findsOneWidget);
+    // Con el portapapeles vacío, se pega a mano.
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (c) async => null);
+    addTearDown(() => t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+    await t.ensureVisible(find.byKey(const Key('botonPegarPaquete')));
     await t.tap(find.byKey(const Key('botonPegarPaquete')));
     await t.pumpAndSettle();
     const p = Paquete(

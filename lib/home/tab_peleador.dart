@@ -8,6 +8,7 @@ extension _TabPeleador on _HomeScreenState {
     final f = m.currentFighter;
 
     return ListView(
+      controller: _desliza[1],
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 24),
       cacheExtent: Tutorial.instancia.activo ? 6000 : null,
       children: [

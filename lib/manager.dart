@@ -12068,6 +12068,10 @@ Manager({
 
   /// Devuelve al peleador como estaba antes del pesaje. Se llama al terminar
   /// cualquier combate.
+  /// Lo que marcó la báscula la última vez, también si el pesaje acabó con la
+  /// pelea caída (y sin [pesaje]). null: el corte acabó en el hospital.
+  double? ultimaBascula;
+
   void clearWeightCutEffects() {
     pesaje = null;
     if (_weightCutMods.isEmpty) {
@@ -12192,7 +12196,9 @@ Manager({
     final PlanDePesaje plan = planDeCorte(metodo);
     final double limite = plan.limite;
     final double tope = limite + plan.tolerancia;
-    final String margen = plan.tolerancia > 0 ? ' (${kg(tope)} con el margen de las peleas sin título)' : '';
+    // Cada cosa, en su línea: se lee mejor y se traduce frase a frase.
+    final String margen =
+        plan.tolerancia > 0 ? 'Con el margen de las peleas sin título, vale hasta ${kg(tope)}.' : '';
     final Pesaje p = Pesaje(
       antes: w, bascula: plan.bascula, limite: limite, tolerancia: plan.tolerancia, pct: plan.pct,
       jaula: plan.jaula, rivalJaula: plan.rivalJaula, titulo: plan.titulo,
@@ -12231,10 +12237,11 @@ Manager({
         final bool alGramo = plan.grado != Corte.ninguno && rng.nextInt(100) < 3;
         if (alGramo) p.bascula = tope;
         kilosCortados += max(0.0, w - p.bascula);
-        partes.add(plan.grado == Corte.ninguno
-            ? 'Das el peso: ${kg(p.bascula)} en la báscula, límite ${kg(limite)}$margen.'
-            : 'Das el peso: ${kg(p.bascula)} en la báscula, límite ${kg(limite)}$margen. Has sacado '
-                '${kg(w - p.bascula)} de agua, un ${pct1(plan.pct)}: ${nombreDelCorte(plan.grado)}.');
+        partes.add('Das el peso: ${kg(p.bascula)} en la báscula, límite ${kg(limite)}.');
+        if (plan.grado != Corte.ninguno) {
+          partes.add('Has sacado ${kg(w - p.bascula)} de agua, un ${pct1(plan.pct)}: ${nombreDelCorte(plan.grado)}.');
+        }
+        if (p.bascula > limite) partes.add(margen);
         if (alGramo) partes.add(_alGramo(tope));
       } else {
         p.bascula = tope + 0.1 + rng.nextDouble() * max(0.3, plan.aSacar * 0.18);
@@ -12242,8 +12249,8 @@ Manager({
         // Lo que no se ha sacado no hay que recuperarlo.
         p.jaula = max(p.jaula, p.bascula + 0.5);
         activePursePenalty = p.sobra <= 1.0 ? 20 : 30;
-        partes.add('NO DAS EL PESO: la báscula marca ${kg(p.bascula)}, ${kg(p.sobra)} por encima del '
-            'límite$margen.');
+        partes.add('NO DAS EL PESO: la báscula marca ${kg(p.bascula)}, ${kg(p.sobra)} por encima del límite.');
+        partes.add(margen);
         if (p.bascula - tope <= 1.0) {
           p.pendiente = DecisionDePeso.reintentar;
           partes.add('Te queda una hora para volver a intentarlo: más sauna, o aceptar la multa del '
@@ -12254,6 +12261,8 @@ Manager({
     }
     // Has fallado y no hay vuelta atrás: la multa, el cinturón y tu rival.
     if (p.sobra > 0 && p.pendiente == DecisionDePeso.ninguna) partes.add(_consecuenciasDeFallar(p));
+
+    ultimaBascula = p.bascula;
 
     // Pesa tu rival.
     final ScheduledFight? pelea = scheduledFight;
@@ -12277,28 +12286,22 @@ Manager({
       _aplicarModCorte('cardio', tam.cardio);
       partes.add(_textoDeLaJaula(p, tam, corto ? plan : null));
       partes.add(_efectosDelViaje());
-      p.texto = partes.where((t) => t.isNotEmpty).join(' ');
+      p.texto = partes.where((t) => t.isNotEmpty).join('\n');
       pesaje = p;
     }
     if (p.bascula < w - 0.5) _apuntarPeso(p.bascula);
-    return partes.where((t) => t.isNotEmpty).join(' ');
+    return partes.where((t) => t.isNotEmpty).join('\n');
   }
 
   String _textoDeLaJaula(Pesaje p, EfectoDeTamano tam, PlanDePesaje? corte) {
     final String rival = scheduledFight?.opponent.name ?? 'tu rival';
     final StringBuffer s = StringBuffer('Mañana, en la jaula: tú ${kg(p.jaula)}; $rival, ${kg(p.rivalJaula)}.');
-    String n(int v) => v > 0 ? '+$v' : '−${-v}';
-    if (tam.potencia > 0) {
-      s.write(' Subes más grande: ${n(tam.potencia)} potencia'
-          '${tam.barbilla > 0 ? ', ${n(tam.barbilla)} barbilla' : ''}'
-          '${tam.cardio < 0 ? ', ${n(tam.cardio)} cardio' : ''}.');
-    } else if (tam.potencia < 0) {
-      s.write(' Subes más pequeño: ${n(tam.potencia)} potencia'
-          '${tam.barbilla < 0 ? ', ${n(tam.barbilla)} barbilla' : ''}'
-          '${tam.cardio > 0 ? ', ${n(tam.cardio)} cardio' : ''}.');
+    // Lo que cambia por el tamaño lo enseña la pantalla, con sus cifras.
+    if (tam.potencia != 0) {
+      s.write(tam.potencia > 0 ? '\nSubes más grande que tu rival.' : '\nSubes más pequeño que tu rival.');
     }
     if (corte != null && corte.cardio + corte.barbilla + corte.potencia > 0) {
-      s.write(' No recuperas toda el agua: −${corte.cardio} cardio, −${corte.barbilla} barbilla'
+      s.write('\nNo recuperas toda el agua: −${corte.cardio} cardio, −${corte.barbilla} barbilla'
           '${corte.potencia > 0 ? ' y −${corte.potencia} potencia' : ''} esta noche.');
     }
     return s.toString();
@@ -12316,6 +12319,7 @@ Manager({
   }
 
   String _alHospital(PlanDePesaje plan, Random rng) {
+    ultimaBascula = null;
     final f = currentFighter;
     final String rival = scheduledFight?.opponent.name ?? 'tu rival';
     _cancelarPeleaPorPeso();
@@ -12328,7 +12332,7 @@ Manager({
     final String t = 'AL HOSPITAL. Tenías que sacar ${kg(plan.aSacar)} de agua, un ${pct1(plan.pct)}, y el '
         'cuerpo ha dicho basta: deshidratación y los riñones tocados. No hay pelea ni bolsa, y '
         '${injuredWeeks * 2} días de baja.';
-    if (isProfessional && fallosDePeso >= 2) return '$t ${_subirPorPeso()}';
+    if (isProfessional && fallosDePeso >= 2) return '$t\n${_subirPorPeso()}';
     return t;
   }
 
@@ -12379,7 +12383,7 @@ Manager({
             '${_nombreCategoria(arriba)}.');
       }
     }
-    return t.join(' ');
+    return t.where((x) => x.isNotEmpty).join('\n');
   }
 
   /// Una hora más de sauna para quitarse lo que sobra. Si no sale, la multa.
@@ -12395,18 +12399,20 @@ Manager({
     final int prob = (62 - falta * 30 + _ayudaConElPeso * 20).round().clamp(10, 85);
     if (rng.nextInt(100) < prob) {
       p.bascula = p.limite + p.tolerancia - 0.05;
+      ultimaBascula = p.bascula;
       p.sobra = 0;
       activePursePenalty = 0;
       final String t = 'A LA SEGUNDA: una hora más en la sauna y la báscula marca ${kg(p.bascula)}. Das el '
           'peso, pero lo pagas: −3 cardio y −2 barbilla más esta noche.';
-      p.texto = '${p.texto} $t';
+      p.texto = '${p.texto}\n$t';
       return t;
     }
     p.bascula -= rng.nextDouble() * falta * 0.6;
+    ultimaBascula = p.bascula;
     p.sobra = p.bascula - p.limite;
-    final String t = 'TAMPOCO: la báscula marca ${kg(p.bascula)}, ${kg(p.sobra)} por encima del límite. '
+    final String t = 'TAMPOCO: la báscula marca ${kg(p.bascula)}, ${kg(p.sobra)} por encima del límite.\n'
         '${_consecuenciasDeFallar(p)}';
-    p.texto = '${p.texto} $t';
+    p.texto = '${p.texto}\n$t';
     return t;
   }
 
@@ -12416,7 +12422,7 @@ Manager({
     if (p == null || p.pendiente != DecisionDePeso.reintentar) return '';
     p.pendiente = DecisionDePeso.ninguna;
     final String t = _consecuenciasDeFallar(p);
-    p.texto = '${p.texto} $t';
+    p.texto = '${p.texto}\n$t';
     return t;
   }
 
@@ -12433,17 +12439,24 @@ Manager({
       if (multa > 0) apuntar('Bolsas', multa);
       if (p.titulo) p.sinTitulo = rival;
       _addSocialNews('$rival falla el peso por ${kg(p.rivalSobra)}. La pelea con ${currentFighter.name} sigue.');
-      final String t = 'Peleas igualmente${multa > 0 ? ' y te llevas \$$multa de su multa' : ''}. '
-          '${p.titulo ? 'Él ya no puede ganar el cinturón. ' : ''}Sube más grande: ${kg(p.rivalJaula)}.';
-      p.texto = '${p.texto} $t';
+      final String t = [
+        'Peleas igualmente.',
+        if (multa > 0) 'Te llevas \$$multa de su multa.',
+        if (p.titulo) 'Él ya no puede ganar el cinturón.',
+        'Sube más grande: ${kg(p.rivalJaula)}.',
+      ].join('\n');
+      p.texto = '${p.texto}\n$t';
       return t;
     }
     final int presentarse = s.basePurse ~/ 2;
     if (presentarse > 0) apuntar('Bolsas', presentarse);
     _addSocialNews('${currentFighter.name} no pelea con $rival, que no dio el peso. Se cae la pelea.');
     _cancelarPeleaPorPeso();
-    return 'No peleas.${presentarse > 0 ? ' La promotora te paga lo de presentarte: \$$presentarse.' : ''} '
-        'La pelea no cuenta para tu contrato.';
+    return [
+      'No peleas.',
+      if (presentarse > 0) 'La promotora te paga lo de presentarte: \$$presentarse.',
+      'La pelea no cuenta para tu contrato.',
+    ].join('\n');
   }
 
   /// Vuelve a dejar el pesaje como estaba al guardar: sus efectos y su multa.

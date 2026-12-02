@@ -378,15 +378,15 @@ void main() {
     await _paso(t, 'irAlPesaje');
     await _tocar(t, _boton('Ir al pesaje oficial'));
     await _paso(t, 'metodoDePeso');
-    final subir = find.textContaining('SUBIR A LA BÁSCULA');
-    await _tocar(t, subir.evaluate().isNotEmpty ? subir : find.textContaining('CARGA DE AGUA'));
+    await _tocar(t, find.byKey(const Key('subirALaBascula')));
+    await t.pump(const Duration(seconds: 3));
+    await _esperar(t);
     expect(m.pesaje, isNotNull);
     // Con el resultado del pesaje delante, la tarjeta espera.
     expect(_tu.paso?.id, 'aPelear');
     expect(_tarjeta, findsNothing);
-    for (int i = 0; i < 4 && _boton('¡A pelear!').hitTestable().evaluate().isEmpty; i++) {
-      final salida = find.byType(TextButton).last;
-      await t.tap(salida);
+    for (int i = 0; i < 4 && find.byKey(const Key('resultadoDelPesaje')).evaluate().isNotEmpty; i++) {
+      await t.tap(find.byType(CtaButton).hitTestable().last);
       await _esperar(t);
     }
     await _paso(t, 'aPelear');

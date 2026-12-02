@@ -21,6 +21,7 @@ import 'fight_engine.dart';
 import 'huevos.dart';
 import 'judges.dart';
 import 'fighter_database.dart';
+import 'pesaje_screen.dart';
 import 'peso.dart';
 import 'save_game.dart';
 import 'widgets/mma_fighter_card.dart';
@@ -56,6 +57,7 @@ import 'theme/promo_skin.dart';
 import 'widgets/anim.dart';
 import 'widgets/aviso_movil.dart';
 import 'widgets/confetti_overlay.dart';
+import 'widgets/desplazar.dart';
 import 'widgets/gala_screen.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/grafica_evolucion.dart';
@@ -240,6 +242,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       ..soltar(_revision);
     Tutorial.instancia.pestanaPedida.removeListener(_alPedirPestana);
     _revision.dispose();
+    for (final c in _desliza) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -417,7 +422,57 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     await SaveGame.save(widget.manager);
   }
 
+  /// Lo que se desliza de cada pestaña.
+  final List<ScrollController> _desliza = List.generate(4, (_) => ScrollController());
+
+  /// Tu fila en el ranking.
+  final GlobalKey _miFila = GlobalKey();
+
+  /// Lo que hay que decidir en el Inicio, para notar cuándo cambia.
+  String? _porDecidir;
+
+  /// Lo que para la partida hasta que lo leas o lo decidas.
+  bool get _paradoEnInicio {
+    final m = widget.manager;
+    return m.pendingEvent != null ||
+        _resultadoTexto.isNotEmpty ||
+        m.clausulaPendiente ||
+        (m.scheduledFight != null && m.weeksUntilFight() <= 0);
+  }
+
+  /// Si acaba de llegar algo que decidir (o se acaba de resolver), el Inicio se
+  /// pone arriba, que es donde sale. Si para la partida y estás en otra pestaña,
+  /// te lleva.
+  void _llevarALoQueToca() {
+    final m = widget.manager;
+    final String ahora = [
+      m.pendingEvent?.title,
+      _resultadoTexto,
+      m.clausulaPendiente,
+      identityHashCode(m.currentLeagueOffer),
+      m.currentOffer?.opponent.name,
+      identityHashCode(m.pendingAgentOffer),
+      identityHashCode(m.pendingAgentRenewalOffer),
+      m.scheduledFight?.opponent.name,
+      m.scheduledFight != null && m.weeksUntilFight() <= 0,
+    ].join('|');
+    final String? antes = _porDecidir;
+    _porDecidir = ahora;
+    if (antes == null || antes == ahora || Tutorial.instancia.activo) return;
+    final bool cambia = _selectedIndex != 0 && _paradoEnInicio;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (cambia && _selectedIndex != 0) {
+        setState(() => _selectedIndex = 0);
+        Tutorial.instancia.pestanaActual.value = 0;
+      }
+      alPrincipio(_desliza[0], context);
+    });
+  }
+
   void _onItemTapped(int index) {
+    // La que ya está puesta: al principio de la página.
+    if (index == _selectedIndex) alPrincipio(_desliza[index], context);
     setState(() {
       _selectedIndex = index;
     });
@@ -449,160 +504,27 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // ==========================================================================
   // --- SISTEMA DE PESAJE ANTES DEL COMBATE ---
   // ==========================================================================
+  /// A la báscula: elegir cómo dar el peso y ver qué marca.
   void _showWeighInDialog() {
     if (_paraEnElMomentoClave(antesDeTuPelea: true)) return;
-    final m = widget.manager;
     Tutorial.instancia.informar('pesaje');
-    final bool enElPeso = m.pesoNatural <= m.limiteDeLaPelea + m.toleranciaDeLaPelea;
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) {
-        void elegir(int metodo) {
-          Navigator.of(ctx).pop();
-          _executeWeighIn(metodo);
-        }
-
-        return AlertDialog(
-          scrollable: true,
-          title: Tx(t('officialScale').toUpperCase(), style: AppTheme.display(size: 22)),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Tx(_textoDelCorte(), style: AppTheme.body(size: 13, height: 1.45)),
-              const SizedBox(height: 14),
-              // Las cifras de cada método salen del corte real: lo que pesas,
-              // lo que pesa tu rival y lo que te costaría.
-              TutorialAncla(
-                AnclaTutorial.metodoDePeso,
-                child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  if (enElPeso)
-                    _opcionPesaje(Icons.monitor_weight, 'Subir a la báscula', 'Ya estás en el peso.',
-                        AppColors.success, () => elegir(0))
-                  else ...[
-                    _opcionPesaje(Icons.water_drop, 'Carga de agua', _textoDeOpcion(0), AppColors.chalk, () => elegir(0)),
-                    _opcionPesaje(Icons.hot_tub, 'Sauna y baños', _textoDeOpcion(1), AppColors.warning, () => elegir(1)),
-                    _opcionPesaje(Icons.money_off, 'No cortar', _textoDeOpcion(2), AppColors.danger, () => elegir(2)),
-                  ],
-                ]),
-              ),
-            ],
-          ),
-        );
-      },
-    );
+    _abrirPesaje();
   }
 
-  Widget _opcionPesaje(IconData icono, String titulo, String detalle, Color color, VoidCallback alElegir) {
-    return OctaCard(
-      color: AppColors.cardHigh,
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(12),
-      onTap: alElegir,
-      child: Row(children: [
-        Icon(icono, color: color, size: 22),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Tx(titulo.toUpperCase(), style: AppTheme.display(size: 14, color: color)),
-            const SizedBox(height: 2),
-            Tx(detalle, style: AppTheme.body(size: 12, color: AppColors.silver)),
-          ]),
-        ),
-      ]),
-    );
-  }
-
-  /// Lo que cuesta cada método, con las cifras de este pesaje.
-  String _textoDeOpcion(int metodo) {
-    final m = widget.manager;
-    final PlanDePesaje plan = m.planDeCorte(metodo);
-    final String rival = m.scheduledFight?.opponent.name.split(' ').last ?? 'él';
-    final String jaula = 'En la jaula: tú ${kg(plan.jaula)}; $rival, ${kg(plan.rivalJaula)}.';
-    if (metodo == 2) {
-      return 'Te pesas con ${kg(m.pesoNatural)}, ${kg(m.pesoNatural - plan.limite)} por encima. Multa del 30% '
-          'de tu bolsa para él${plan.titulo ? (m.currentFighter.rank == 0 ? ', pierdes el cinturón en la báscula' : ', no puedes ganar el cinturón') : ''}, '
-          'y puede negarse a pelear. $jaula';
-    }
-    final String como = metodo == 0
-        ? 'Una semana bebiendo mucho y quitando la sal; el último día, casi nada. '
-        : 'A lo bruto, sudando el último día: sacas más, pero te rehidratas peor. ';
-    final String coste = plan.cardio + plan.barbilla + plan.potencia == 0
-        ? 'Llegas entero. '
-        : '−${plan.cardio} cardio, −${plan.barbilla} barbilla'
-            '${plan.potencia > 0 ? ' y −${plan.potencia} potencia' : ''}. ';
-    final String hospital = plan.hospital > 0 ? ' Riesgo de hospital: ${plan.hospital}%.' : '';
-    return '${como}Das el peso el ${plan.prob}% de las veces. $coste$jaula$hospital';
-  }
-
-  /// Lo que pesas, el límite y el agua que te toca sacar.
-  String _textoDelCorte() {
-    final m = widget.manager;
-    final PlanDePesaje plan = m.planDeCorte(0);
-    final bool pactado = (m.scheduledFight?.kilosPactados ?? 0) > 0;
-    final String limite = (pactado
-            ? 'La pelea es a peso pactado: ${kg(plan.limite)}'
-            : 'El límite de ${nombrePeso(m.pesoDeLaPelea).toLowerCase()} es ${kg(plan.limite)}') +
-        (plan.titulo ? ', sin margen: es por el título.' : ', con medio kilo de margen.');
-    final String base = 'Semana de pelea. Pesas ${kg(m.pesoNatural)}. $limite';
-    if (m.pesoNatural <= plan.limite + plan.tolerancia) return '$base Ya estás en el peso.';
-    final String riesgo = switch (plan.grado) {
-      Corte.ninguno || Corte.normal => 'Lo normal en el MMA.',
-      Corte.duro => 'Duro: lo notarás en la pelea y puedes quedarte corto.',
-      Corte.peligroso => 'Peligroso: hay quien acaba en el hospital.',
-      Corte.imposible => 'Casi imposible: lo más probable es fallar o acabar en el hospital.',
-    };
-    return '$base Te toca sacar ${kg(plan.aSacar)} de agua estos días, un ${pct1(plan.pct)}. $riesgo';
-  }
-
-  void _executeWeighIn(int metodo) {
-    String resultado = '';
-    setState(() => resultado = widget.manager.attemptWeightCut(metodo));
-    _mostrarPesaje(resultado);
-  }
-
-  /// El resultado del pesaje y, si queda algo por decidir, la decisión: volver
-  /// a la sauna o aceptar la multa, y pelear o no contra un rival que no ha
-  /// dado el peso.
-  void _mostrarPesaje(String texto) {
-    final m = widget.manager;
-    final Pesaje? p = m.pesaje;
-    final DecisionDePeso pendiente = p?.pendiente ?? DecisionDePeso.ninguna;
-    void decidir(BuildContext ctx, String Function() accion) {
-      Navigator.of(ctx).pop();
-      String siguiente = '';
-      _recarga(() => siguiente = accion());
-      _mostrarPesaje(siguiente);
-    }
-
-    showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) => AlertDialog(
-        scrollable: true,
-        title: Tx('Pesaje oficial'.toUpperCase(), style: AppTheme.display(size: 20)),
-        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          if (p != null) ...[
-            Tx(kg(p.bascula), style: AppTheme.stat(size: 38, color: p.diste ? AppColors.success : AppColors.danger)),
-            Tx('En la báscula. Límite: ${kg(p.limite)}', style: AppTheme.body(size: 11.5, color: AppColors.muted)),
-            const SizedBox(height: 12),
-          ],
-          Tx(texto, style: AppTheme.body(size: 13.5, height: 1.45)),
-        ]),
-        actions: switch (pendiente) {
-          DecisionDePeso.reintentar => [
-              TextButton(onPressed: () => decidir(ctx, m.aceptarMulta), child: const Tx('Aceptar la multa')),
-              TextButton(onPressed: () => decidir(ctx, m.reintentarPeso), child: const Tx('Volver a la sauna')),
-            ],
-          DecisionDePeso.rivalFuera => [
-              TextButton(onPressed: () => decidir(ctx, () => m.decidirRivalFuera(false)), child: const Tx('No pelear')),
-              TextButton(onPressed: () => decidir(ctx, () => m.decidirRivalFuera(true)), child: const Tx('Pelear igualmente')),
-            ],
-          _ => [TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Tx('Entendido'))],
+  /// [soloResultado]: ya te has pesado y quedaba algo por decidir.
+  Future<void> _abrirPesaje({bool soloResultado = false}) async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => PesajeScreen(
+        manager: widget.manager,
+        soloResultado: soloResultado,
+        hacer: (accion) {
+          String r = '';
+          _recarga(() => r = accion());
+          return r;
         },
       ),
-    );
+    ));
+    if (mounted) _recarga(() {});
   }
 
   // ==========================================================================
@@ -1958,6 +1880,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // ==========================================================================
   @override
   Widget build(BuildContext context) {
+    _llevarALoQueToca();
     return Scaffold(
       body: DecoratedBox(
         decoration: BoxDecoration(gradient: AppTheme.stageGradient()),
@@ -1971,10 +1894,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 // Entrenando, la segunda pestaña es tu establo, no la ficha de
                 // un peleador: tú eres el entrenador.
                 children: [
-                  _tabInicio(),
-                  widget.manager.entrenando ? _tabEstablo() : _tabPeleador(),
+                  PistaDeMas(child: _tabInicio()),
+                  PistaDeMas(child: widget.manager.entrenando ? _tabEstablo() : _tabPeleador()),
                   _tabGym(),
-                  _tabRanking(),
+                  PistaDeMas(child: _tabRanking()),
                 ],
               ),
             ),
@@ -3514,6 +3437,8 @@ class _TutorialSheetState extends State<_TutorialSheet> {
       ),
       Expanded(
         child: ListView(
+          // Cada apartado, desde arriba.
+          key: ValueKey('guia-$_section'),
           padding: const EdgeInsets.fromLTRB(14, 6, 14, 12),
           children: [
             Tx((section['title'] as String), style: AppTheme.display(size: 24)),
@@ -3532,7 +3457,8 @@ class _TutorialSheetState extends State<_TutorialSheet> {
         ),
       ),
       Padding(
-        padding: const EdgeInsets.fromLTRB(14, 6, 14, 18),
+        // En el móvil, por encima de su barra de navegación.
+        padding: EdgeInsets.fromLTRB(14, 6, 14, 12 + MediaQuery.paddingOf(context).bottom),
         child: Row(children: [
           if (_section > 0) ...[
             Expanded(child: GhostButton(label: t('prev'), onPressed: () => setState(() => _section--))),

@@ -623,7 +623,7 @@ final List<PasoTutorial> kGuionDelTutorial = [
     cuerpoEntrenador: 'Cada método dice cuántas veces sale bien y lo que le cuesta a tu pupilo en la jaula. Si ya está en '
         'el peso, que suba sin más.',
     avance: AvanceTutorial.accion,
-    indicacion: 'Elige cómo dar el peso',
+    indicacion: 'Elige cómo dar el peso y sube a la báscula',
     avanzaSi: (m, t) => m.pesaje != null || m.scheduledFight == null,
   ),
   PasoTutorial(

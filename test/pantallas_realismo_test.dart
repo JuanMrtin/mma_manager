@@ -880,8 +880,11 @@ void main() {
     await espera();
     await toca('IR AL PESAJE');
     await toca('CARGA DE AGUA');
-    if (find.text('Pelear igualmente').evaluate().isNotEmpty) await toca('Pelear igualmente');
-    await toca('Entendido');
+    await _foto(t, 'pesaje_360');
+    await toca('SUBIR A LA BÁSCULA');
+    await _foto(t, 'pesaje_360_hecho');
+    if (find.text('PELEAR IGUALMENTE').evaluate().isNotEmpty) await toca('PELEAR IGUALMENTE');
+    await toca('ENTENDIDO');
     await toca('A PELEAR!');
     await t.pump(const Duration(seconds: 1));
     await toca('CAMPANA');

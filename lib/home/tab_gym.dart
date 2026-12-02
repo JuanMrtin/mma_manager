@@ -11,7 +11,9 @@ extension _TabGym on _HomeScreenState {
     final bool diaDePelea = m.scheduledFight != null && semanas <= 0;
     final bool enCamp = m.scheduledFight != null && semanas > 0;
 
-    return ListView(
+    final Widget? barra = _barraDelGimnasio(enCamp, diaDePelea);
+    final Widget lista = ListView(
+      controller: _desliza[2],
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 20),
       // Con el tutorial, todo montado: así se puede enfocar lo de más abajo.
       cacheExtent: Tutorial.instancia.activo ? 6000 : null,
@@ -61,20 +63,6 @@ extension _TabGym on _HomeScreenState {
               ),
           ],
           if (!enCamp || _campAction == 'train') _listaHabilidades(enCamp),
-          if (enCamp) ...[
-            const SizedBox(height: 4),
-            CtaButton(
-              label: _campAction == 'rest'
-                  ? 'Ejecutar día: descanso'
-                  : (_campAction == 'sparring' ? 'Ejecutar día: sparring' : 'Ejecutar día de camp'),
-              icon: Icons.fast_forward,
-              onPressed: (_campAction == 'train' && _campTrainSubSkills.isEmpty) ||
-                      (_campAction == 'sparring' && _campSparringPartner == null)
-                  ? null
-                  : _executeCampWeek,
-            ),
-            const SizedBox(height: AppSpace.lg),
-          ],
           _seccionEquipo(),
         ],
         TutorialAncla(AnclaTutorial.peso, margen: kMargenDeTarjeta, child: _seccionPeso()),
@@ -82,6 +70,67 @@ extension _TabGym on _HomeScreenState {
         _seccionVida(),
         _seccionBase(),
       ],
+    );
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Expanded(child: PistaDeMas(child: lista)),
+      ?barra,
+    ]);
+  }
+
+  /// Lo que se hace con lo elegido, siempre a la vista: antes había que bajar
+  /// hasta el final de las habilidades, o volver al Inicio.
+  Widget? _barraDelGimnasio(bool enCamp, bool diaDePelea) {
+    final m = widget.manager;
+    if (m.injuredWeeks > 0 || diaDePelea) return null;
+    final bool parado = m.pendingEvent != null || _resultadoTexto.isNotEmpty || m.clausulaPendiente;
+    final Set<String> elegidas = enCamp ? _campTrainSubSkills : _selectedSubSkills;
+    final bool nada = enCamp
+        ? (_campAction == 'train' && elegidas.isEmpty) || (_campAction == 'sparring' && _campSparringPartner == null)
+        : !m.entrenando && elegidas.isEmpty;
+    final Widget boton;
+    if (parado) {
+      boton = CtaButton(
+        label: 'Decidir en el Inicio',
+        icon: Icons.priority_high,
+        height: 50,
+        onPressed: () => _onItemTapped(0),
+      );
+    } else if (enCamp) {
+      boton = CtaButton(
+        label: _campAction == 'rest'
+            ? 'Ejecutar día: descanso'
+            : (_campAction == 'sparring' ? 'Ejecutar día: sparring' : 'Ejecutar día de camp'),
+        icon: Icons.fast_forward,
+        height: 50,
+        onPressed: nada ? null : _executeCampWeek,
+      );
+    } else {
+      boton = CtaButton(
+        label: 'Avanzar 2 días',
+        icon: Icons.fast_forward,
+        height: 50,
+        onPressed: nada ? null : (m.entrenando ? _avanzarElGimnasio : _doSubSkillTraining),
+      );
+    }
+    return Container(
+      key: const Key('barraDelGimnasio'),
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+      decoration: const BoxDecoration(
+        color: AppColors.surface,
+        border: Border(top: BorderSide(color: AppColors.border)),
+      ),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (!parado && nada)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Tx(
+              _campAction == 'sparring' && enCamp ? 'Elige con quién haces sparring.' : 'Elige arriba qué entrenar.',
+              textAlign: TextAlign.center,
+              style: AppTheme.body(size: 12, color: AppColors.silver),
+            ),
+          ),
+        boton,
+      ]),
     );
   }
 

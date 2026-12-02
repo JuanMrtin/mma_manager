@@ -21,16 +21,22 @@ extension _TabRanking on _HomeScreenState {
           height: 46,
           child: ListView(
             scrollDirection: Axis.horizontal,
+            // Todas montadas: así se puede llevar a la elegida.
+            cacheExtent: 4000,
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
             children: [
               for (final l in availableLeagues.reversed)
-                if (m.ligaActiva(l)) _chipLiga(l, liga),
+                if (m.ligaActiva(l)) AlAparecer(cuando: l == liga, child: _chipLiga(l, liga)),
             ],
           ),
         ),
       ),
       Expanded(
         child: ListView(
+          // Otra liga, desde arriba.
+          key: ValueKey('ranking-${liga.acronym}'),
+          controller: _desliza[3],
+          cacheExtent: 1200,
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 20),
           children: [
             if (m.mercadoVivo && m.movimientosDelMercado.isNotEmpty) _tarjetaMercado(),
@@ -48,6 +54,20 @@ extension _TabRanking on _HomeScreenState {
                     style: AppTheme.body(size: 12, color: AppColors.gold)),
               ),
             const SizedBox(height: AppSpace.md),
+            if (ranking.any((x) => x.name == f.name && x.rank != 0)) ...[
+              GhostButton(
+                key: const Key('irAMiPuesto'),
+                label: 'Ir a mi puesto',
+                icon: Icons.my_location,
+                height: 42,
+                color: AppTheme.skin.ink,
+                onPressed: () {
+                  final BuildContext? c = _miFila.currentContext;
+                  if (c != null) aLaVista(c, margen: 90);
+                },
+              ),
+              const SizedBox(height: AppSpace.sm),
+            ],
             FilaLinea(
               titulo: 'Libra por libra',
               icono: Icons.public,
@@ -318,6 +338,7 @@ extension _TabRanking on _HomeScreenState {
   Widget _filaRanking(Fighter p, Fighter yo, League liga) {
     final bool soyYo = p.name == yo.name;
     return Pressable(
+      key: soyYo ? _miFila : null,
       scale: 0.99,
       sonido: Sfx.select,
       onTap: () => _abrirFichaPeleador(p, liga),

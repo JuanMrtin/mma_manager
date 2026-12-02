@@ -214,11 +214,12 @@ class SaveGame {
     try {
       final d = jsonDecode(raw) as Map<String, dynamic>;
       final f = d['fighter'] as Map<String, dynamic>;
+      final int nulos = _i(f['draws'], 0);
       return SaveSummary(
         fighterName: f['name'] ?? '',
         nickname: f['nickname'] ?? '',
         weightClass: f['weightClass'] ?? '',
-        record: '${f['wins']}V-${f['losses']}D (${f['kos']} KO, ${f['subs']} SUB)',
+        record: '${f['wins']}-${f['losses']}-$nulos (${f['kos']} KO, ${f['subs']} SUB)',
         // Entrenando, la tarjeta del menú dice quién eres tú y a quién llevas.
         leagueName: d['entrenador'] is Map
             ? 'Entrenado por ${(d['entrenador'] as Map)['nombre'] ?? 'ti'}'

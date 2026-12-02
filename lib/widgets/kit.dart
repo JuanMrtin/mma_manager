@@ -10,6 +10,7 @@ import '../theme/app_theme.dart';
 import '../theme/marca.dart';
 import '../theme/promo_skin.dart';
 import 'anim.dart';
+import 'desplazar.dart';
 import 'glow_bar.dart';
 import 'tx.dart';
 // El nombre de cada peso vive en lib/peso.dart (lo usa también Manager).
@@ -729,28 +730,39 @@ class _Esquina extends StatelessWidget {
               style: AppTheme.display(
                   size: grande * 0.55, color: tinta.withValues(alpha: 0.82), weight: FontWeight.w500)),
         // Un apellido de una sola palabra no se parte ("NURLANO / VICH"): se
-        // encoge hasta caber. Uno compuesto sí puede ir en dos líneas.
-        if (!apellido.trim().contains(' '))
+        // encoge hasta caber. Uno compuesto va en dos líneas, cada una entera.
+        for (final linea in _lineasDelApellido(apellido.trim()))
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: derecha ? Alignment.centerRight : Alignment.centerLeft,
-            child: Tx(apellido.toUpperCase(),
+            child: Tx(linea.toUpperCase(),
                 maxLines: 1,
                 softWrap: false,
                 style: AppTheme.display(size: grande, color: tinta, spacing: 0.3).copyWith(height: 1.05)),
-          )
-        else
-          Tx(apellido.toUpperCase(),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              textAlign: derecha ? TextAlign.right : TextAlign.left,
-              style: AppTheme.display(size: grande, color: tinta, spacing: 0.3).copyWith(height: 1.05)),
+          ),
         const SizedBox(height: 3),
         Tx('${f.pais.isEmpty ? '' : '${codigoDePais(f.pais)}  '}${f.wins}-${f.losses}-${f.draws}',
             style: AppTheme.stat(size: grande * 0.62, color: tinta)),
       ],
     );
   }
+}
+
+/// Un apellido en una línea, o en dos lo más parejas posible si es compuesto y
+/// largo.
+List<String> _lineasDelApellido(String apellido) {
+  final List<String> p = apellido.split(RegExp(r'\s+'));
+  if (p.length < 2 || apellido.length <= 9) return [apellido];
+  int corte = 1, mejor = 1 << 20;
+  for (int i = 1; i < p.length; i++) {
+    final int a = p.take(i).join(' ').length, b = p.skip(i).join(' ').length;
+    final int larga = a > b ? a : b;
+    if (larga < mejor) {
+      mejor = larga;
+      corte = i;
+    }
+  }
+  return [p.take(corte).join(' '), p.skip(corte).join(' ')];
 }
 
 /// EL momento del juego: el cartel de la pelea. Tú contra él, con la fecha.
@@ -1012,12 +1024,24 @@ class _SeccionPlegableState extends State<SeccionPlegable> {
       _abierta = !_abierta;
       SeccionPlegable.abiertas[widget.id] = _abierta;
     });
+    // Al abrirla, lo de dentro a la vista.
+    if (_abierta) {
+      Future.delayed(AppMotion.of(context, AppMotion.quick) + const Duration(milliseconds: 20), () {
+        if (mounted && _abierta) aLaVista(context);
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final Color c = widget.aviso ? AppColors.gold : AppTheme.skin.ink;
     final Duration d = AppMotion.of(context, AppMotion.quick);
+    final Widget dentro = _abierta
+        ? Padding(
+            padding: const EdgeInsets.only(top: AppSpace.sm),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.children),
+          )
+        : const SizedBox(width: double.infinity);
     return Padding(
       padding: const EdgeInsets.only(top: AppSpace.sm, bottom: AppSpace.sm),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -1073,16 +1097,12 @@ class _SeccionPlegableState extends State<SeccionPlegable> {
             ),
           ),
         ),
-        AnimatedSize(
+        // Con "reducir movimiento", sin AnimatedSize: no admite duración cero.
+        if (d == Duration.zero) dentro else AnimatedSize(
           duration: d,
           curve: AppMotion.enter,
           alignment: Alignment.topCenter,
-          child: _abierta
-              ? Padding(
-                  padding: const EdgeInsets.only(top: AppSpace.sm),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.children),
-                )
-              : const SizedBox(width: double.infinity),
+          child: dentro,
         ),
       ]),
     );

@@ -125,9 +125,18 @@ class _Idioma {
     // viene traducida (el público): cada cosa por su lado.
     final String? reloj = _reloj.firstMatch(texto)?.group(0);
     if (reloj != null) return '$reloj${_narrado(texto.substring(reloj.length))}';
+    if (texto.contains('\n')) {
+      // Línea a línea, que es como está el diccionario: entera, una plantilla con
+      // un hueco al final se tragaría las demás líneas sin traducir.
+      final List<String> lineas = texto.split('\n');
+      final List<String?> hechas = [for (final l in lineas) _linea(l)];
+      if (Iterable<int>.generate(lineas.length).any((i) => hechas[i] != null && lineas[i].trim().isNotEmpty)) {
+        return [for (int i = 0; i < lineas.length; i++) hechas[i] ?? _porTrozos(lineas[i])].join('\n');
+      }
+    }
     final String? una = _linea(texto);
     if (una != null) return una;
-    if (texto.contains('\n')) return texto.split('\n').map((l) => _linea(l) ?? _porTrozos(l)).join('\n');
+    if (texto.contains('\n')) return texto.split('\n').map(_porTrozos).join('\n');
     return _porTrozos(texto);
   }
 

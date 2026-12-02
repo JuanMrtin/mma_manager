@@ -1,6 +1,6 @@
 # Paquete de la comunidad: nombres reales
 
-`nombres_reales.json` devuelve a BeStar MMA los nombres reales de los peleadores (11.658) y de las
+`nombres_reales.json` devuelve a BeStar MMA los nombres reales de los peleadores (11.667) y de las
 promotoras (38). El juego sale con los nombres retocados; este archivo **no va dentro del juego ni se
 enlaza desde Google Play**. Es un paquete de la comunidad, como los de BeStar Football.
 
@@ -10,18 +10,20 @@ enlaza desde Google Play**. Es un paquete de la comunidad, como los de BeStar Fo
   Hazlo cada vez que cambie la base y súbele la versión.
 
 ## Cómo publicarlo
-Tiene que estar en una dirección **https** que lleve directamente al archivo (no a una página que lo
-enseñe). Opciones sencillas:
-- Un repositorio público de GitHub: el enlace "Raw" del archivo
-  (`https://raw.githubusercontent.com/<usuario>/<repo>/main/nombres_reales.json`).
-- Un Gist público: el enlace "Raw".
+Lo más sencillo es pasar el archivo tal cual (Discord, Telegram, correo, Drive): quien juega lo guarda en el
+móvil y lo elige. También vale cualquier enlace **https** al archivo; el juego entiende los de compartir de
+GitHub (la página del archivo o el "Raw"), Gist, Google Drive, Dropbox y Pastebin. En Drive y Dropbox, con
+permiso para cualquiera que tenga el enlace.
 
 Publícalo desde una cuenta o un sitio aparte del juego, sin el logotipo de BeStar MMA, y explica que es un
 paquete hecho por la comunidad.
 
 ## Cómo se instala en el juego
 1. Ajustes → Paquetes de la comunidad.
-2. "Descargar de un enlace" y pegar la dirección https del archivo; o abrir el archivo, copiar todo su
-   texto y usar "Pegar un paquete".
-3. Ver la vista previa y confirmar. Los nombres cambian en la partida al momento; se puede desactivar o
-   quitar cuando se quiera y la carrera no se toca.
+2. "Elegir un archivo" (lo cómodo), "Descargar de un enlace" o "Pegar un paquete". Pegar no sirve para este:
+   Android no deja copiar un texto tan grande.
+3. Ver la vista previa e instalar. Desde dentro de una carrera, "Aplicar a mi partida" la guarda y la vuelve a
+   cargar con los nombres nuevos; desde el menú, se ven al cargar la partida.
+
+Se puede apagar, ordenar (manda el de más abajo) o quitar cuando se quiera y la carrera no se toca. Los
+nombres cambiados con el editor del juego mandan sobre los paquetes.

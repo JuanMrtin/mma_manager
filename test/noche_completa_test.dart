@@ -129,13 +129,16 @@ void main() {
 
     await _toca(t, 'IR AL PESAJE');
     await _toca(t, 'CARGA DE AGUA');
+    await _foto(t, '0_pesaje');
+    await _toca(t, 'SUBIR A LA BÁSCULA');
+    await _foto(t, '0_pesaje_hecho');
     // El resultado del pesaje se enseña: antes no se veía si habías dado el peso.
     expect(find.textContaining('Pesas'), findsNothing);
     expect(find.text('PESAJE OFICIAL'), findsOneWidget);
     expect(find.textContaining('Das el peso'), findsOneWidget);
     // A veces es el rival quien no da el peso: se pelea igualmente.
-    if (find.text('Pelear igualmente').evaluate().isNotEmpty) await _toca(t, 'Pelear igualmente');
-    await _toca(t, 'Entendido');
+    if (find.text('PELEAR IGUALMENTE').evaluate().isNotEmpty) await _toca(t, 'PELEAR IGUALMENTE');
+    await _toca(t, 'ENTENDIDO');
     await _toca(t, 'A PELEAR!');
     await t.pump(const Duration(seconds: 1));
     expect(find.textContaining(RegExp('a 5 asaltos', caseSensitive: false)), findsWidgets,

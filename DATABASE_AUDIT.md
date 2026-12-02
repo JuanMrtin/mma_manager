@@ -6969,3 +6969,24 @@ y profesional, que dé confianza".
   icono, transición de página en corte diagonal con filo de oro, botones y selectores en cinta, tarjetas con dos
   esquinas, banda de color con pestaña en los paneles, barras inclinadas, emblemas de doble aro y cabecera de la
   tienda. Se ve en `test/aspecto_test.dart` (`CAPTURAS=1`).
+
+## Diciembre de 2026: paquetes, pesaje y comodidad
+
+Pedido del dueño: "mira los packs de la comunidad, que funcione bien", "mejora el diseño del pesaje, que sea más
+interactivo y bonito" y "haz todo el juego más intuitivo, sin quitar cosas, que la página scrollee cuando tenga que
+hacerlo sola".
+
+- **Paquetes.** Antes solo se podía pegar o descargar, y el de los nombres reales (791 KB) no cabe en el portapapeles
+  de Android. Ahora se elige un archivo, los enlaces de compartir de GitHub, Gist, Drive, Dropbox y Pastebin se
+  convierten solos, y "Aplicar a mi partida" recarga la partida: los peleadores solo cambian de nombre al cargarla.
+  Probado con el paquete entero: 11.667 peleadores, 754 apodos, 38 promotoras, ningún choque.
+- **Pesaje.** De dos diálogos a una pantalla. Los textos del pesaje van en líneas: juntos, una plantilla con un hueco
+  al final se tragaba el resto sin traducir. `traducir` ahora va línea a línea antes que entera (afectaba a cualquier
+  texto de varias líneas en inglés y portugués).
+- **Comodidad.** El Inicio sube solo cuando llega o se resuelve una decisión, y te lleva si estabas en otra pestaña;
+  tocar la pestaña puesta vuelve arriba; el gimnasio y la mesa tienen su botón fijo; las secciones que se abren, las
+  ligas del ranking, la pelea que toca en la noche y lo comprado se traen a la vista; "Ir a mi puesto" en el ranking;
+  los avisos de los negocios, fijos arriba; sin nombre, el campo queda listo para escribir.
+- **Fallo de antes:** `SeccionPlegable` con "reducir movimiento" usaba `AnimatedSize` con duración cero.
+- Pruebas: `test/comodidad_test.dart`, el pesaje en `test/pantallas_360_test.dart` y el paquete real desde su archivo en
+  `test/nombres_y_paquetes_test.dart`.

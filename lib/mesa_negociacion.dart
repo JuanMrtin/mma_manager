@@ -18,6 +18,7 @@ import 'save_game.dart';
 import 'sfx_service.dart';
 import 'theme/app_theme.dart';
 import 'theme/promo_skin.dart';
+import 'widgets/desplazar.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
@@ -61,12 +62,22 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
     }
   }
 
+  final ScrollController _desliza = ScrollController();
+
+  @override
+  void dispose() {
+    _desliza.dispose();
+    super.dispose();
+  }
+
   void _proponer() {
     final antes = _mesa.ronda;
     setState(() {
       m.proponerEnLaMesa(_pedido);
       _pedido = _mesa.oferta.copia();
     });
+    // Lo que contestan sale arriba.
+    alPrincipio(_desliza, context);
     if (_mesa.ronda == antes) return;
     if (_mesa.acuerdo) {
       sfx(Sfx.success);
@@ -87,6 +98,7 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
       _eligiendoAgente = false;
     });
     sfx(_mesa.acuerdo ? Sfx.success : Sfx.notify);
+    alPrincipio(_desliza, context);
     _guardar();
   }
 
@@ -732,7 +744,9 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
     return Scaffold(
       backgroundColor: AppColors.bg,
       body: SafeArea(
-        child: ListView(
+        child: Column(children: [
+          Expanded(child: PistaDeMas(child: ListView(
+          controller: _desliza,
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
           children: [
             Row(children: [
@@ -782,8 +796,6 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
                 ),
               ]),
               const SizedBox(height: 8),
-              CtaButton(label: 'Proponer', icon: Icons.send, height: 52, onPressed: _proponer),
-              const SizedBox(height: 8),
               GhostButton(
                 label: 'Firmar su oferta tal cual',
                 height: 44,
@@ -810,8 +822,38 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
               ],
             ],
           ],
-        ),
+        ))),
+          if (abierta && !_eligiendoAgente) _barraDeProponer(pulsoDe(_mesa, _pedido)),
+        ]),
       ),
+    );
+  }
+
+  /// Lo que pides ahora mismo, de un vistazo, y proponerlo.
+  Widget _barraDeProponer(Pulso p) {
+    final Color color = switch (p.temperatura) {
+      Temperatura.hecho => AppColors.success,
+      Temperatura.bien => AppColors.cornerBlue,
+      Temperatura.tenso => AppColors.gold,
+      Temperatura.alFilo => AppColors.danger,
+    };
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 9, 16, 10),
+      decoration: const BoxDecoration(
+        color: AppColors.surface,
+        border: Border(top: BorderSide(color: AppColors.border)),
+      ),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Icon(Icons.handshake, size: 16, color: color),
+          const SizedBox(width: 8),
+          Expanded(child: GlowBar(value: p.probabilidad, color: color, height: 7)),
+          const SizedBox(width: 10),
+          Tx('${(p.probabilidad * 100).round()}%', style: AppTheme.stat(size: 16, color: color)),
+        ]),
+        const SizedBox(height: 8),
+        CtaButton(label: 'Proponer', icon: Icons.send, height: 52, onPressed: _proponer),
+      ]),
     );
   }
 }
