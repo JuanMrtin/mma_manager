@@ -959,8 +959,15 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   /// 'promotor' o 'manager'; null si no.
   String? _negocio;
 
-  /// En el de negocio: 0 quién eres, 1 dificultad.
+  /// En el de negocio: 0 quién eres, 1 dificultad, 2 con qué empiezas.
   int _pasoNegocio = 0;
+
+  /// La promotora: sus categorías y cuántos ficha ya en cada una (0, desde cero).
+  final Set<String> _pesosPromotora = {weightClasses[2], weightClasses[3], weightClasses[4]};
+  int _plantillaInicial = 4;
+
+  /// La agencia: con cuántos clientes empieza.
+  int _clientesIniciales = 2;
 
   /// De dónde vienes: 'empresario', 'expeleador' o 'periodista'.
   String _origen = 'empresario';
@@ -1253,9 +1260,11 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                 child: _eligiendoModo
                     ? _buildPageModo(key: const ValueKey('modo'))
                     : _negocio != null
-                    ? (_pasoNegocio == 0
-                        ? _buildNegocioIdentidad(key: const ValueKey('n0'))
-                        : _buildNegocioDificultad(key: const ValueKey('n1')))
+                    ? switch (_pasoNegocio) {
+                        0 => _buildNegocioIdentidad(key: const ValueKey('n0')),
+                        1 => _buildNegocioDificultad(key: const ValueKey('n1')),
+                        _ => _buildNegocioArranque(key: const ValueKey('n2')),
+                      }
                     : _entrenador
                         ? switch (_pasoEntrenador) {
                             0 => _buildEntrenadorIdentidad(key: const ValueKey('e0')),
@@ -1280,23 +1289,25 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                 child: _negocio != null
                     ? CtaButton(
                         key: const Key('botonNegocio'),
-                        label: _pasoNegocio == 0
+                        label: _pasoNegocio < 2
                             ? t('next')
                             : (_negocio == 'promotor' ? 'Abrir la promotora' : 'Abrir la agencia'),
-                        icon: _pasoNegocio == 0 ? null : (_negocio == 'promotor' ? Icons.stadium : Icons.handshake),
-                        siguiente: _pasoNegocio == 0,
-                        onPressed: () {
-                          if (_pasoNegocio == 0 && _nameCtrl.text.trim().isEmpty) {
-                            avisar(context, t('nameRequired'));
-                            _focoNombre.requestFocus();
-                            return;
-                          }
-                          if (_pasoNegocio == 0) {
-                            setState(() => _pasoNegocio = 1);
-                          } else {
-                            _startNegocio();
-                          }
-                        },
+                        icon: _pasoNegocio < 2 ? null : (_negocio == 'promotor' ? Icons.stadium : Icons.handshake),
+                        siguiente: _pasoNegocio < 2,
+                        onPressed: _pasoNegocio == 2 && _negocio == 'promotor' && _pesosPromotora.isEmpty
+                            ? null
+                            : () {
+                                if (_pasoNegocio == 0 && _nameCtrl.text.trim().isEmpty) {
+                                  avisar(context, t('nameRequired'));
+                                  _focoNombre.requestFocus();
+                                  return;
+                                }
+                                if (_pasoNegocio < 2) {
+                                  setState(() => _pasoNegocio++);
+                                } else {
+                                  _startNegocio();
+                                }
+                              },
                       )
                     : _entrenador
                     ? CtaButton(
@@ -1365,7 +1376,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
               overflow: TextOverflow.ellipsis,
               style: AppTheme.display(size: 19)),
         ),
-        for (int i = 0; i < (_eligiendoModo ? 0 : (_negocio != null ? 2 : (_entrenador ? 3 : (_existente ? 2 : 4)))); i++)
+        for (int i = 0; i < (_eligiendoModo ? 0 : (_negocio != null ? 3 : (_entrenador ? 3 : (_existente ? 2 : 4)))); i++)
           Padding(
             padding: const EdgeInsets.only(left: 4),
             child: SlashMark(
@@ -1592,6 +1603,84 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     );
   }
 
+  /// Con qué empiezas: la promotora, sus categorías y su plantilla; la
+  /// agencia, sus primeros clientes. Aviso del jugador: "que sea más fácil
+  /// tener una plantilla inicial de los pesos que quieras y ya vayas fichando".
+  Widget _buildNegocioArranque({Key? key}) {
+    if (_negocio != 'promotor') {
+      return ListView(
+        key: key,
+        padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+        children: [
+          _titular('Tu cartera', 'Con quién abres la agencia. Luego ojeas y fichas a más.'),
+          for (final (int n, IconData icono, String titulo, String detalle, String? nota) in const [
+            (2, Icons.group, 'Con dos promesas',
+                'Dos jóvenes con récord ganador, de pesos distintos, que se fían de ti sin cobrarte prima.', 'Recomendado'),
+            (0, Icons.person_off_outlined, 'Desde cero', 'Sin clientes: los buscas tú en Fichajes.', null),
+          ])
+            _opcion(
+              key: Key('clientes-$n'),
+              icono: icono,
+              titulo: titulo,
+              detalle: detalle,
+              nota: nota,
+              elegida: _clientesIniciales == n,
+              alElegir: () => setState(() => _clientesIniciales = n),
+            ),
+        ],
+      );
+    }
+    final int pesos = _pesosPromotora.length;
+    return ListView(
+      key: key,
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+      children: [
+        _titular('Tus categorías',
+            'En qué pesos montas peleas. Con pocos es más fácil llenar los carteles; puedes abrir más cuando crezcas.'),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final w in weightClasses)
+            ChipCinta(
+              key: Key('pesoPromotora-$w'),
+              nombrePeso(w),
+              elegida: _pesosPromotora.contains(w),
+              onTap: () => setState(() {
+                if (!_pesosPromotora.remove(w)) _pesosPromotora.add(w);
+              }),
+            ),
+        ]),
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Tx(
+            pesos == 0
+                ? 'Elige al menos una categoría.'
+                : (pesos == 1 ? '1 categoría.' : '$pesos categorías.'),
+            style: AppTheme.body(size: 12, color: pesos == 0 ? AppColors.warning : AppColors.muted),
+          ),
+        ),
+        const SizedBox(height: 18),
+        _label('Tu primera plantilla'),
+        for (final (int n, IconData icono, String titulo, String detalle, String? nota) in const [
+          (4, Icons.groups, 'Cuatro por peso',
+              'En cada categoría, un nombre conocido de tu zona y tres debutantes que cobran poco. Ya puedes montar dos peleas por peso.',
+              'Recomendado'),
+          (2, Icons.people_outline, 'Dos por peso', 'Lo justo para una pelea por categoría. Fichas el resto tú.', null),
+          (0, Icons.person_off_outlined, 'Desde cero', 'Sin nadie: fichas tú a cada uno, peso a peso.', null),
+        ])
+          _opcion(
+            key: Key('plantilla-$n'),
+            icono: icono,
+            titulo: titulo,
+            detalle: detalle,
+            nota: nota,
+            elegida: _plantillaInicial == n,
+            alElegir: () => setState(() => _plantillaInicial = n),
+          ),
+        Tx('Las bolsas se pagan solo cuando pelean: firmar no cuesta nada.',
+            style: AppTheme.body(size: 12, color: AppColors.muted)),
+      ],
+    );
+  }
+
   /// Empieza una partida de promotor o de mánager: tú, tu dinero y el mundo.
   void _startNegocio() {
     final Manager m0 = Manager(
@@ -1616,9 +1705,9 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       ..paisDelJugador = _nationality
       ..segundaVida = SegundaVida(desde: m0.year, fama: _famaDeNegocio);
     if (_negocio == 'promotor') {
-      m0.empezarComoPromotor();
+      m0.empezarComoPromotor(pesos: _pesosPromotora.toList(), plantillaInicial: _plantillaInicial);
     } else {
-      m0.empezarComoManager();
+      m0.empezarComoManager(clientesIniciales: _clientesIniciales);
     }
     SaveGame.save(m0);
     Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => DespuesScreen(manager: m0)));

@@ -375,6 +375,10 @@ class Promotora {
   /// Si ya superaste a la UFA en prestigio.
   bool superasteALaUfa;
 
+  /// Las categorías de peso en las que montas peleas. Vacío en las partidas de
+  /// antes: entonces cuentan los pesos de tu plantilla.
+  List<String> pesos;
+
   Promotora({
     required this.nombre,
     required this.siglas,
@@ -408,7 +412,9 @@ class Promotora {
     Map<String, (String, int)>? ofertasDeFuera,
     List<String>? ganadoresDeLasSeries,
     this.superasteALaUfa = false,
+    List<String>? pesos,
   })  : contratos = contratos ?? {},
+        pesos = pesos ?? [],
         rachas = rachas ?? {},
         campeones = campeones ?? {},
         cartel = cartel ?? [],
@@ -489,6 +495,7 @@ class Promotora {
         'of': {for (final e in ofertasDeFuera.entries) e.key: [e.value.$1, e.value.$2]},
         'gs': ganadoresDeLasSeries,
         'ufa': superasteALaUfa,
+        'ps': pesos,
       };
 
   static Promotora fromJson(Map raw) {
@@ -552,6 +559,7 @@ class Promotora {
       },
       ganadoresDeLasSeries: [for (final x in (raw['gs'] as List? ?? const [])) '$x'],
       superasteALaUfa: raw['ufa'] == true,
+      pesos: [for (final x in (raw['ps'] as List? ?? const [])) '$x'],
     );
   }
 }

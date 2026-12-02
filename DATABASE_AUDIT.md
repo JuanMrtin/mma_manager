@@ -7005,3 +7005,20 @@ hacerlo sola".
 - **Avisos y buzón:** un solo aviso en todo el juego (`avisar`), y la app Buzón para lo que no hace falta leer en el
   momento. La prensa ya no baja como aviso a cada paso.
 - Pruebas: `test/arreglos_diciembre_test.dart` y `test/comodidad_test.dart`.
+
+## La promotora por pesos (2 de diciembre de 2026)
+
+- **Categorías:** la promotora elige en qué pesos monta peleas (`Promotora.pesos`; vacío en partidas de antes =
+  los pesos de su plantilla). Se abren y se cierran (solo sin nadie con contrato); fichar a alguien de otro peso
+  lo abre.
+- **Plantilla inicial:** al crear la partida, 0, 2 o 4 por peso. Con 4: un nombre de la zona que encabece (hasta
+  1.500 por pelea) y tres debutantes baratos (unos 400-450), para que la caja de 20K aguante los primeros
+  eventos. Medido en España: debutantes de nivel 52 y cabezas de 63.
+- **Fichar:** cada fichable muestra la bolsa más baja por la que firma (`bolsaParaQueFirme`, de la de mercado al
+  doble); negociar elige bolsa (de la mitad al triple) y 1, 3 o 5 peleas, con el interés al momento.
+  "Completar hasta cuatro" llena un peso.
+- **Ranking de tu promotora:** cada peso se ve ordenado (campeón; luego racha contigo, récord y nivel).
+- **El título:** tres victorias seguidas contigo (dos con el cinturón vacante) y pide pelear por él; cada mes
+  sin dárselo, -4 de ánimo. Un campeón seis meses sin pelear contigo da aviso.
+- **Agencia:** puede nacer con dos clientes jóvenes de récord ganador y pesos distintos.
+- Pruebas: `test/promotora_inicial_test.dart`.

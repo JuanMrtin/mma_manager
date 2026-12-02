@@ -11,6 +11,7 @@ import 'tienda_screen.dart';
 import 'despues.dart';
 import 'elegir_pupilo_screen.dart';
 import 'fighter.dart';
+import 'fighter_database.dart' show weightClasses;
 import 'league.dart';
 import 'main.dart';
 import 'manager.dart';
@@ -61,6 +62,9 @@ class _DespuesScreenState extends State<DespuesScreen> {
   /// Dentro de cuántos días se programa el evento.
   int _dias = 14;
 
+  /// El peso que se mira en la plantilla.
+  String? _pesoVisto;
+
   String _aviso = '';
 
   Future<void> _guardar() => SaveGame.save(m);
@@ -93,7 +97,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
     Rol.promotora: [
       ('Hoy', Icons.today, 'Lo que espera una decisión y cómo va tu promotora.'),
       ('Eventos', Icons.stadium, 'Monta el cartel, elige recinto y ciudad, y celebra la noche.'),
-      ('Plantilla', Icons.groups, 'Tus peleadores con contrato y a quién fichar.'),
+      ('Plantilla', Icons.groups, 'Tus peleadores por peso, como un ranking, y a quién fichar en cada uno.'),
       ('Empresa', Icons.business, 'Las cuentas, tu equipo, el personal y tu sitio entre las promotoras.'),
     ],
     Rol.agencia: [
@@ -453,7 +457,9 @@ class _DespuesScreenState extends State<DespuesScreen> {
       ]),
       ('Tu promotora', [
         ('La caja', 'Es de la empresa: de ella salen bolsas, recinto, producción, oficina, equipo, personal y tu sueldo. El banco presta con intereses. Si cierra el mes con más de 20K en rojo, quiebra.'),
-        ('Fichar', 'Firman por interés: tu prestigio frente a su nivel, tu nombre, pelear en casa y el dinero. Pagando más se ficha mejor. Tu gente (establo, representados, ojeados, ganadores de tus series) pelea para ti.'),
+        ('Tus categorías', 'Eliges en qué pesos montas peleas y puedes abrir más. En Plantilla ves cada peso como un ranking de tu promotora: el campeón y, debajo, por racha y récord.'),
+        ('Fichar', 'Firman por interés: tu prestigio frente a su nivel, tu nombre, pelear en casa y el dinero. Al lado de cada uno ves por cuánto firma; negociando eliges bolsa y peleas. "Completar hasta cuatro" llena un peso de una vez. Tu gente (establo, representados, ojeados, ganadores de tus series) pelea para ti.'),
+        ('El título', 'Quien encadena tres victorias contigo (dos con el cinturón vacante) pide pelear por él; si no se lo das, se impacienta. Un campeón que lleva medio año sin defender enfada a la afición.'),
         ('Contratos', 'Cada peleador firma varias peleas. Al acabar pide renovar, más si gana o tiene el cinturón; tu abogado puede hacerlo por ti. Sin pelear se enfrían y piden irse.'),
         ('Ciudades', 'Cada ciudad tiene su público, sus precios y su comisión atlética. Fuera pagas viajes y, la primera vez, la licencia. Algunos gobiernos pagan por acogerte si tienes nombre.'),
         ('Tele, PPV y marcas', 'Llegan con el prestigio. La tele paga por evento y exige un número al año; con una plataforma o una gran cadena, tus grandes noches van en PPV.'),
@@ -1030,7 +1036,13 @@ class _DespuesScreenState extends State<DespuesScreen> {
           _semanaDePelea(),
           _cartel(),
         ]),
-      2 => _lista(key: const Key('listaPromotora'), [_paraQue(2), _losTuyos(), _plantilla(), _fichajes()]),
+      2 => _lista(key: const Key('listaPromotora'), [
+          _paraQue(2),
+          _selectorDePesos(),
+          _plantilla(),
+          _fichajes(),
+          if (m.tuyosSinFichar.isNotEmpty) _losTuyos(),
+        ]),
       3 => _lista(key: const Key('listaPromotora'), [
           _paraQue(3),
           // Por capítulos plegables: con tanto que llevar, de un vistazo se
@@ -1713,7 +1725,28 @@ class _DespuesScreenState extends State<DespuesScreen> {
     setState(() => _aviso = no ?? '');
   }
 
+  /// Elegir a quién pelea: por pesos (cada uno con su puesto en tu
+  /// promotora) y, para el rival, el más parecido primero.
   Future<Fighter?> _elegir(String titulo, List<Fighter> lista, {Fighter? referencia}) {
+    final Map<String, int> puesto = {};
+    for (final w in {for (final f in lista) f.weightClass, if (referencia != null) referencia.weightClass}) {
+      final String? campeon = p.campeones[w];
+      for (final (int i, Fighter f) in m.plantillaDelPeso(w).indexed) {
+        puesto[f.name] = campeon == null ? i + 1 : i;
+      }
+    }
+    final Set<String> pidenTitulo = m.pidenElTitulo.toSet();
+    final List<Fighter> orden = referencia != null
+        ? lista
+        : ([...lista]..sort((a, b) {
+            final int pa = weightClasses.indexOf(a.weightClass), pb = weightClasses.indexOf(b.weightClass);
+            return pa != pb ? pa.compareTo(pb) : (puesto[a.name] ?? 99).compareTo(puesto[b.name] ?? 99);
+          }));
+    String quien(Fighter f) {
+      final int? n = puesto[f.name];
+      return p.campeones[f.weightClass] == f.name ? traducir('Campeón') : (n == null ? '' : '#$n');
+    }
+
     return showModalBottomSheet<Fighter>(
       context: context,
       backgroundColor: AppColors.surface,
@@ -1729,15 +1762,22 @@ class _DespuesScreenState extends State<DespuesScreen> {
               if (referencia != null)
                 Tx('${referencia.name} · ${_record(referencia)}', style: AppTheme.body(size: 12, color: AppColors.muted)),
               const SizedBox(height: 10),
-              for (final f in lista)
+              for (final (int i, Fighter f) in orden.indexed) ...[
+                if (referencia == null && (i == 0 || orden[i - 1].weightClass != f.weightClass))
+                  Padding(
+                    padding: EdgeInsets.only(top: i == 0 ? 0 : 8, bottom: 6),
+                    child: Tx(nombrePeso(f.weightClass).toUpperCase(),
+                        style: AppTheme.label(size: 11, color: AppTheme.skin.ink)),
+                  ),
                 FilaLinea(
                   key: Key('elegir-${f.name}'),
-                  titulo: f.name,
-                  detalle: '${traducir(nombrePeso(f.weightClass))} · ${_record(f)}'
+                  titulo: '${quien(f).isEmpty ? '' : '${quien(f)}  '}${f.name}',
+                  detalle: '${_record(f)}'
                       '${(p.rachas[f.name] ?? 0) >= 2 ? ' · ${traducir('racha')} ${p.rachas[f.name]}' : ''}'
-                      '${p.campeones.containsValue(f.name) ? ' · ${traducir('campeón')}' : ''}',
+                      '${pidenTitulo.contains(f.name) ? ' · ${traducir('pide el título')}' : ''}',
                   onTap: () => Navigator.of(ctx).pop(f),
                 ),
+              ],
             ],
           ),
         ),
@@ -2261,46 +2301,157 @@ class _DespuesScreenState extends State<DespuesScreen> {
     );
   }
 
+  /// El peso que se mira: el elegido o, al entrar, el primero al que le falta
+  /// gente para una pelea.
+  String? get _peso {
+    final List<String> pesos = m.pesosDeLaPromotora;
+    if (pesos.isEmpty) return null;
+    if (_pesoVisto != null && pesos.contains(_pesoVisto)) return _pesoVisto;
+    return pesos.firstWhere((w) => m.disponiblesEnElPeso(w) < 2, orElse: () => pesos.first);
+  }
+
+  /// Tus categorías, arriba: una cinta por peso con cuántos tienes, y abrir otra.
+  Widget _selectorDePesos() {
+    final List<String> pesos = m.pesosDeLaPromotora;
+    final String? visto = _peso;
+    return Padding(
+      key: const Key('selectorDePesos'),
+      padding: const EdgeInsets.only(bottom: AppSpace.md),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Tx('Tus categorías', style: AppTheme.label(size: 11, color: AppTheme.skin.ink)),
+        const SizedBox(height: 6),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final w in pesos)
+            ChipCinta(
+              key: Key('verPeso-$w'),
+              nombrePeso(w),
+              elegida: w == visto,
+              cifra: '${m.plantillaDelPeso(w).length}',
+              onTap: () => setState(() => _pesoVisto = w),
+            ),
+          ChipCinta(
+            key: const Key('abrirCategoria'),
+            'Abrir otra',
+            icono: Icons.add,
+            elegida: false,
+            onTap: pesos.length >= weightClasses.length ? null : _abrirCategoria,
+          ),
+        ]),
+        if (pesos.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Tx('Aún no tienes categorías: abre la primera para empezar a fichar.',
+                style: AppTheme.body(size: 12, color: AppColors.warning)),
+          ),
+      ]),
+    );
+  }
+
+  Future<void> _abrirCategoria() async {
+    final List<String> cerradas = [for (final w in weightClasses) if (!m.pesosDeLaPromotora.contains(w)) w];
+    final String? w = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: AppColors.surface,
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+          children: [
+            Tx('ABRIR UNA CATEGORÍA', style: AppTheme.display(size: 20)),
+            const SizedBox(height: 4),
+            Tx('Cada peso nuevo necesita al menos dos peleadores para montar una pelea.',
+                style: AppTheme.body(size: 12.5, color: AppColors.silver)),
+            const SizedBox(height: 10),
+            for (final c in cerradas)
+              FilaLinea(
+                key: Key('abrirPeso-$c'),
+                titulo: nombrePeso(c),
+                icono: Icons.add,
+                onTap: () => Navigator.pop(ctx, c),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (w == null || !mounted) return;
+    _pesoVisto = w;
+    await _hecho(m.abrirCategoria(w));
+  }
+
+  /// Los tuyos en el peso que se mira, como un ranking de tu promotora: el
+  /// campeón y luego por racha, récord y nivel.
   Widget _plantilla() {
+    final String? peso = _peso;
     final int ahora = mesAbsoluto(m.year, m.month);
+    if (peso == null) {
+      return PanelCard(
+        etiqueta: 'Tu plantilla',
+        icono: Icons.groups,
+        extra: '${p.contratos.length}/$kPlantillaMaxima',
+        children: [Tx('Nadie todavía.', style: AppTheme.body(size: 12.5, color: AppColors.muted))],
+      );
+    }
+    final List<Fighter> l = m.plantillaDelPeso(peso);
+    final String? campeon = p.campeones[peso];
+    final int listos = m.disponiblesEnElPeso(peso);
+    final Set<String> pidenTitulo = m.pidenElTitulo.toSet();
+    final Set<String> sinDefender = m.campeonesSinDefender.toSet();
     return PanelCard(
-      etiqueta: 'Tu plantilla',
-      icono: Icons.groups,
+      key: const Key('plantillaDelPeso'),
+      etiqueta: nombrePeso(peso),
+      icono: Icons.format_list_numbered,
       extra: '${p.contratos.length}/$kPlantillaMaxima',
       children: [
-        if (p.contratos.isEmpty)
-          Tx('Nadie todavía.', style: AppTheme.body(size: 12.5, color: AppColors.muted))
+        Tx(
+          campeon == null
+              ? (l.length >= 2 ? 'Cinturón vacante: monta una pelea por el título en Eventos.' : 'Sin campeón todavía.')
+              : '${traducir('Campeón')}: $campeon',
+          style: AppTheme.body(size: 12, color: campeon == null ? AppColors.muted : AppColors.gold, weight: FontWeight.w600),
+        ),
+        const SizedBox(height: 8),
+        if (l.isEmpty)
+          Tx('Nadie en este peso todavía: ficha abajo.', style: AppTheme.body(size: 12.5, color: AppColors.muted))
         else
-          for (final e in p.contratos.entries)
+          for (final (int i, Fighter f) in l.indexed)
             Builder(builder: (_) {
-              final String n = e.key;
-              final ContratoDePeleador c = e.value;
-              final Fighter? f = m.delMundo(n);
-              final int racha = p.rachas[n] ?? 0;
+              final ContratoDePeleador c = p.contratos[f.name]!;
+              final int racha = p.rachas[f.name] ?? 0;
+              final bool esCampeon = f.name == campeon;
+              final int puesto = campeon == null ? i + 1 : i;
               return Padding(
-                padding: const EdgeInsets.only(bottom: 6),
+                padding: const EdgeInsets.only(bottom: 8),
                 child: Row(children: [
+                  SizedBox(
+                    width: 30,
+                    child: esCampeon
+                        ? const Icon(Icons.emoji_events, size: 20, color: AppColors.gold)
+                        : Text('#$puesto', style: AppTheme.stat(size: 14, color: AppColors.silver)),
+                  ),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Row(children: [
                         Flexible(
-                          child: Tx(n,
+                          child: Tx(f.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
+                              style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
                         ),
-                        if (p.campeones.containsValue(n)) ...[
-                          const SizedBox(width: 6),
-                          const Icon(Icons.emoji_events, size: 14, color: AppColors.gold),
-                        ],
                         if (c.lesionado(ahora)) ...[
                           const SizedBox(width: 6),
                           const TagChip('Lesionado', color: AppColors.danger),
+                        ] else if (c.peleas <= 0) ...[
+                          const SizedBox(width: 6),
+                          const TagChip('Sin contrato', color: AppColors.warning),
+                        ] else if (pidenTitulo.contains(f.name)) ...[
+                          const SizedBox(width: 6),
+                          const TagChip('Pide el título', color: AppColors.gold),
+                        ] else if (sinDefender.contains(f.name)) ...[
+                          const SizedBox(width: 6),
+                          const TagChip('Sin defender', color: AppColors.warning),
                         ],
                       ]),
                       Tx(
-                          '${f == null ? '' : '${traducir(nombrePeso(f.weightClass))} · ${_record(f)} · '}'
-                          '${fmtDinero(c.bolsa)} · ${c.peleas} ${traducir('peleas')} · ${traducir('ánimo')} ${c.animo}'
+                          '${_record(f)} · ${fmtDinero(c.bolsa)} · ${c.peleas} ${traducir('peleas')} · ${traducir('ánimo')} ${c.animo}'
                           '${racha >= 2 ? ' · ${traducir('racha')} $racha' : ''}',
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -2308,20 +2459,50 @@ class _DespuesScreenState extends State<DespuesScreen> {
                     ]),
                   ),
                   IconButton(
+                    key: Key('soltar-${f.name}'),
                     tooltip: traducir('Darle la carta de libertad'),
                     icon: const Icon(Icons.person_remove, size: 18, color: AppColors.muted),
                     onPressed: () async {
-                      m.soltar(n);
+                      if (!await _confirmar('¿LE SUELTAS?',
+                          '${f.name} queda libre y puede firmar con otra promotora.')) {
+                        return;
+                      }
+                      m.soltar(f.name);
                       await _hecho('');
                     },
                   ),
                 ]),
               );
             }),
+        if (listos < 2 && l.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Tx('Con menos de dos listos no puedes montar una pelea en este peso.',
+                style: AppTheme.body(size: 11.5, color: AppColors.warning)),
+          ),
+        if (l.length < 4)
+          CtaButton(
+            key: const Key('completarPeso'),
+            label: l.isEmpty ? 'Fichar a cuatro' : 'Completar hasta cuatro',
+            icon: Icons.group_add,
+            height: 42,
+            onPressed: p.contratos.length >= kPlantillaMaxima ? null : () async => _hecho(m.completarElPeso(peso)),
+          ),
+        if (l.isEmpty) ...[
+          const SizedBox(height: 6),
+          GhostButton(
+            key: const Key('cerrarCategoria'),
+            label: 'Cerrar la categoría',
+            height: 38,
+            onPressed: () async {
+              _pesoVisto = null;
+              await _hecho(m.cerrarCategoria(peso));
+            },
+          ),
+        ],
       ],
     );
   }
-
   /// Los tuyos (establo, clientes, ojeados, ganadores de tus series): con un
   /// toque pelean en tu promotora. Aviso del jugador: "que puedas meter a tus
   /// luchadores más fácil en tu promotora".
@@ -2389,72 +2570,166 @@ class _DespuesScreenState extends State<DespuesScreen> {
     );
   }
 
+  /// A quién fichar en el peso que se mira: con el precio al que firma cada
+  /// uno, y negociar la bolsa y las peleas.
   Widget _fichajes() {
-    final List<Fighter> l = [for (final f in m.fichables()) if (!m.esDeTuGente(f)) f];
+    final String? peso = _peso;
+    if (peso == null) return const SizedBox.shrink();
+    final List<Fighter> l = [for (final f in m.fichablesDelPeso(peso)) if (!m.esDeTuGente(f)) f];
     return PanelCard(
       key: const Key('fichajes'),
-      etiqueta: 'Fichajes del mundo',
+      etiqueta: '${traducir('Fichajes')}: ${traducir(nombrePeso(peso))}',
       icono: Icons.person_add,
       acento: AppColors.success,
       children: [
-        Tx('Tu gente (establo, representados, promesas que ojeaste y ganadores de tus series) pelea para ti. '
-            'Al resto le convence el prestigio, tu nombre, pelear en casa y el dinero: pagando más se ficha mejor.',
+        Tx('Firman por tu prestigio, tu nombre, pelear en casa y el dinero. Al lado de cada uno, lo que pide por pelea '
+            '(y otro tanto si gana); negociando eliges bolsa y peleas.',
             style: AppTheme.body(size: 11.5, color: AppColors.muted)),
         const SizedBox(height: 8),
-        for (final f in l)
-          Builder(builder: (_) {
-            final int bolsa = bolsaDeMercado(f);
-            final int interes = m.interesDe(f);
-            final int conMas = ((bolsa * 1.5) / 50).round() * 50;
-            final bool tuyo = m.esDeTuGente(f);
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Row(children: [
-                  Flexible(
-                    child: Tx(f.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
-                  ),
-                  if (tuyo) ...[
-                    const SizedBox(width: 6),
-                    const TagChip('Tu gente', color: AppColors.success),
-                  ],
-                ]),
-                Tx(
-                    '${_ligaDe(f)} · ${traducir(nombrePeso(f.weightClass))} · ${_record(f)} · '
-                    '${fmtDinero(bolsa)} ${traducir('por pelea')}${tuyo ? '' : ' · ${traducir('interés')} $interes'}',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.body(size: 11, color: AppColors.muted)),
-                const SizedBox(height: 4),
-                Row(children: [
-                  Expanded(
-                    child: GhostButton(
-                      label: 'Fichar',
-                      height: 34,
-                      onPressed: () async => _hecho(m.fichar(f)),
+        if (l.isEmpty)
+          Tx('Nadie a tu alcance en este peso ahora mismo.', style: AppTheme.body(size: 12, color: AppColors.muted))
+        else
+          for (final f in l)
+            Builder(builder: (_) {
+              final int? firma = m.bolsaParaQueFirme(f);
+              final bool deCasa = m.paisDe(f) == p.paisDeCasa;
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Row(children: [
+                    Flexible(
+                      child: Tx(f.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
                     ),
-                  ),
-                  if (!tuyo) ...[
+                    if (deCasa) ...[
+                      const SizedBox(width: 6),
+                      const TagChip('De casa', color: AppColors.cornerBlue),
+                    ],
+                    if (firma == null) ...[
+                      const SizedBox(width: 6),
+                      const TagChip('Aún no', color: AppColors.warning),
+                    ],
+                  ]),
+                  Tx(
+                      '${_ligaDe(f)} · ${_record(f)} · ${f.age} ${traducir('años')} · '
+                      '${traducir('interés')} ${m.interesDe(f)}',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.body(size: 11, color: AppColors.muted)),
+                  const SizedBox(height: 4),
+                  Row(children: [
+                    Expanded(
+                      child: GhostButton(
+                        key: Key('fichar-${f.name}'),
+                        label: firma == null ? 'No firma' : '${traducir('Fichar')} · ${fmtDinero(firma)}',
+                        height: 34,
+                        color: AppColors.success,
+                        onPressed: firma == null ? null : () async => _hecho(m.fichar(f, bolsa: firma)),
+                      ),
+                    ),
                     const SizedBox(width: 6),
                     Expanded(
                       child: GhostButton(
-                        label: '${traducir('Ofrecer')} ${fmtDinero(conMas)}',
+                        key: Key('negociar-${f.name}'),
+                        label: 'Negociar',
                         height: 34,
-                        onPressed: () async => _hecho(m.fichar(f, bolsa: conMas)),
+                        onPressed: () => _negociar(f),
                       ),
                     ),
-                  ],
+                  ]),
                 ]),
-              ]),
-            );
-          }),
+              );
+            }),
       ],
     );
   }
 
+  /// La mesa de un fichaje: la bolsa (de la mitad al triple de la de
+  /// mercado) y cuántas peleas firma, con su interés al momento.
+  Future<void> _negociar(Fighter f) async {
+    final int mercado = bolsaDeMercado(f);
+    final int paso = max(50, ((mercado * 0.1) / 50).round() * 50);
+    int bolsa = m.bolsaParaQueFirme(f) ?? mercado;
+    int peleas = 3;
+    final (int, int)? trato = await showModalBottomSheet<(int, int)>(
+      context: context,
+      backgroundColor: AppColors.surface,
+      isScrollControlled: true,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, set) {
+        final int interes = m.interesDe(f, bolsa: bolsa);
+        final bool firma = m.porQueNoFirma(f, bolsa: bolsa) == null;
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Tx(f.name.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 20)),
+              Tx('${traducir(nombrePeso(f.weightClass))} · ${_ligaDe(f)} · ${_record(f)} · ${traducir('pide')} ${fmtDinero(mercado)}',
+                  style: AppTheme.body(size: 12, color: AppColors.silver)),
+              const SizedBox(height: 14),
+              Tx('Bolsa por pelea', style: AppTheme.label(size: 11, color: AppTheme.skin.ink)),
+              Row(children: [
+                IconButton(
+                  key: const Key('menosBolsa'),
+                  tooltip: traducir('Menos'),
+                  onPressed: bolsa - paso >= (mercado / 2).round() ? () => set(() => bolsa -= paso) : null,
+                  icon: const Icon(Icons.remove_circle_outline, color: AppColors.silver),
+                ),
+                Expanded(
+                  child: Center(child: Text(fmtDinero(bolsa), style: AppTheme.stat(size: 26, color: AppColors.gold))),
+                ),
+                IconButton(
+                  key: const Key('masBolsa'),
+                  tooltip: traducir('Más'),
+                  onPressed: bolsa + paso <= mercado * 3 ? () => set(() => bolsa += paso) : null,
+                  icon: const Icon(Icons.add_circle_outline, color: AppColors.silver),
+                ),
+              ]),
+              Tx('Y otro tanto si gana: ${fmtDinero(bolsa * 2)} si gana.',
+                  style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+              const SizedBox(height: 12),
+              Tx('Peleas de contrato', style: AppTheme.label(size: 11, color: AppTheme.skin.ink)),
+              const SizedBox(height: 6),
+              Wrap(spacing: 8, children: [
+                for (final n in const [1, 3, 5])
+                  ChipCinta(
+                    key: Key('peleasContrato-$n'),
+                    n == 1 ? '1 pelea' : '$n peleas',
+                    elegida: peleas == n,
+                    onTap: () => set(() => peleas = n),
+                  ),
+              ]),
+              const SizedBox(height: 14),
+              MiniMeter(
+                label: 'Interés',
+                valor: '$interes',
+                fraccion: interes / 100,
+                color: firma ? AppColors.success : AppColors.warning,
+                icono: Icons.handshake,
+              ),
+              const SizedBox(height: 6),
+              Tx(
+                firma
+                    ? 'Firma por esto.'
+                    : (m.porQueNoFirma(f, bolsa: bolsa) ?? ''),
+                style: AppTheme.body(size: 12, color: firma ? AppColors.success : AppColors.warning),
+              ),
+              const SizedBox(height: 12),
+              CtaButton(
+                key: const Key('firmarFichaje'),
+                label: 'Firmar',
+                icon: Icons.draw,
+                onPressed: firma ? () => Navigator.pop(ctx, (bolsa, peleas)) : null,
+              ),
+            ]),
+          ),
+        );
+      }),
+    );
+    if (trato == null || !mounted) return;
+    await _hecho(m.fichar(f, bolsa: trato.$1, peleas: trato.$2));
+  }
   // ── Tu agencia ───────────────────────────────────────────────────────────
 
   Agencia get a => v!.agencia!;

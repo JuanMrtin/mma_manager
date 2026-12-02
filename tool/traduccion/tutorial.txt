@@ -1226,3 +1226,267 @@ PT: Marcar tudo como lido
 ES: Aquí llegan los récords, la prensa que habla de ti, los premios de los medios y los deberes hechos: lo que no hace falta parar la partida para leer.
 EN: Records, press about you, media awards and homework done land here: things you don't need to stop the game to read.
 PT: Aqui chegam os recordes, a imprensa que fala de você, os prêmios da mídia e as tarefas cumpridas: o que não é preciso parar o jogo para ler.
+
+ES: Tus peleadores por peso, como un ranking, y a quién fichar en cada uno.
+EN: Your fighters by weight class, ranked, and who to sign in each one.
+PT: Seus lutadores por categoria, como um ranking, e quem contratar em cada uma.
+
+ES: Tus categorías
+EN: Your divisions
+PT: Suas categorias
+
+ES: Abrir otra
+EN: Open another
+PT: Abrir outra
+
+ES: Aún no tienes categorías: abre la primera para empezar a fichar.
+EN: You have no divisions yet: open the first one to start signing.
+PT: Você ainda não tem categorias: abra a primeira para começar a contratar.
+
+ES: ABRIR UNA CATEGORÍA
+EN: OPEN A DIVISION
+PT: ABRIR UMA CATEGORIA
+
+ES: Cada peso nuevo necesita al menos dos peleadores para montar una pelea.
+EN: Each new division needs at least two fighters to make a fight.
+PT: Cada nova categoria precisa de pelo menos dois lutadores para montar uma luta.
+
+ES: Cinturón vacante: monta una pelea por el título en Eventos.
+EN: Vacant belt: book a title fight in Events.
+PT: Cinturão vago: monte uma luta pelo título em Eventos.
+
+ES: Sin campeón todavía.
+EN: No champion yet.
+PT: Ainda sem campeão.
+
+ES: Nadie en este peso todavía: ficha abajo.
+EN: Nobody in this division yet: sign below.
+PT: Ninguém nesta categoria ainda: contrate abaixo.
+
+ES: Sin contrato
+EN: Out of contract
+PT: Sem contrato
+
+ES: ¿LE SUELTAS?
+EN: RELEASE HIM?
+PT: LIBERÁ-LO?
+
+ES: {0} queda libre y puede firmar con otra promotora.
+EN: {0} becomes a free agent and can sign with another promotion.
+PT: {0} fica livre e pode assinar com outra promotora.
+
+ES: Con menos de dos listos no puedes montar una pelea en este peso.
+EN: With fewer than two ready you can't make a fight in this division.
+PT: Com menos de dois prontos você não pode montar uma luta nesta categoria.
+
+ES: Fichar a cuatro
+EN: Sign four
+PT: Contratar quatro
+
+ES: Completar hasta cuatro
+EN: Fill up to four
+PT: Completar até quatro
+
+ES: Cerrar la categoría
+EN: Close the division
+PT: Fechar a categoria
+
+ES: Firman por tu prestigio, tu nombre, pelear en casa y el dinero. Al lado de cada uno, lo que pide por pelea (y otro tanto si gana); negociando eliges bolsa y peleas.
+EN: They sign for your prestige, your name, fighting at home and the money. Next to each one, what he asks per fight (and the same again if he wins); negotiating, you choose the purse and the number of fights.
+PT: Assinam pelo seu prestígio, seu nome, lutar em casa e o dinheiro. Ao lado de cada um, o que pede por luta (e o mesmo se vencer); negociando, você escolhe a bolsa e as lutas.
+
+ES: Nadie a tu alcance en este peso ahora mismo.
+EN: Nobody within your reach in this division right now.
+PT: Ninguém ao seu alcance nesta categoria agora.
+
+ES: De casa
+EN: Local
+PT: Da casa
+
+ES: Aún no
+EN: Not yet
+PT: Ainda não
+
+ES: No firma
+EN: Won't sign
+PT: Não assina
+
+ES: Bolsa por pelea
+EN: Purse per fight
+PT: Bolsa por luta
+
+ES: Y otro tanto si gana: {0} si gana.
+EN: And the same again if he wins: {0} with the win.
+PT: E o mesmo se vencer: {0} se vencer.
+
+ES: Peleas de contrato
+EN: Fights on the contract
+PT: Lutas de contrato
+
+ES: 1 pelea
+EN: 1 fight
+PT: 1 luta
+
+ES: {0} peleas
+EN: {0} fights
+PT: {0} lutas
+
+ES: Interés
+EN: Interest
+PT: Interesse
+
+ES: Firma por esto.
+EN: He signs for this.
+PT: Assina por isso.
+
+ES: Tu cartera
+EN: Your roster
+PT: Sua carteira
+
+ES: Con quién abres la agencia. Luego ojeas y fichas a más.
+EN: Who you open the agency with. Then you scout and sign more.
+PT: Com quem você abre a agência. Depois observa e contrata mais.
+
+ES: Con dos promesas
+EN: With two prospects
+PT: Com duas promessas
+
+ES: Dos jóvenes con récord ganador, de pesos distintos, que se fían de ti sin cobrarte prima.
+EN: Two young fighters with winning records, in different divisions, who trust you without a signing fee.
+PT: Dois jovens com cartel vencedor, de categorias diferentes, que confiam em você sem cobrar luvas.
+
+ES: Desde cero
+EN: From scratch
+PT: Do zero
+
+ES: Sin clientes: los buscas tú en Fichajes.
+EN: No clients: you find them yourself in Signings.
+PT: Sem clientes: você os procura em Contratações.
+
+ES: En qué pesos montas peleas. Con pocos es más fácil llenar los carteles; puedes abrir más cuando crezcas.
+EN: Which divisions you put on fights in. With few it's easier to fill cards; you can open more as you grow.
+PT: Em quais categorias você monta lutas. Com poucas é mais fácil encher os cards; você pode abrir mais quando crescer.
+
+ES: Elige al menos una categoría.
+EN: Choose at least one division.
+PT: Escolha pelo menos uma categoria.
+
+ES: 1 categoría.
+EN: 1 division.
+PT: 1 categoria.
+
+ES: {0} categorías.
+EN: {0} divisions.
+PT: {0} categorias.
+
+ES: Tu primera plantilla
+EN: Your first roster
+PT: Seu primeiro elenco
+
+ES: Cuatro por peso
+EN: Four per division
+PT: Quatro por categoria
+
+ES: En cada categoría, un nombre conocido de tu zona y tres debutantes que cobran poco. Ya puedes montar dos peleas por peso.
+EN: In each division, a known local name and three cheap debutants. You can already make two fights per division.
+PT: Em cada categoria, um nome conhecido da sua região e três estreantes que cobram pouco. Já dá para montar duas lutas por categoria.
+
+ES: Dos por peso
+EN: Two per division
+PT: Dois por categoria
+
+ES: Lo justo para una pelea por categoría. Fichas el resto tú.
+EN: Just enough for one fight per division. You sign the rest.
+PT: O suficiente para uma luta por categoria. O resto você contrata.
+
+ES: Sin nadie: fichas tú a cada uno, peso a peso.
+EN: Nobody: you sign each one yourself, division by division.
+PT: Ninguém: você contrata cada um, categoria por categoria.
+
+ES: Las bolsas se pagan solo cuando pelean: firmar no cuesta nada.
+EN: Purses are only paid when they fight: signing costs nothing.
+PT: As bolsas só são pagas quando lutam: assinar não custa nada.
+
+ES: {0} abre la categoría de {1}.
+EN: {0} opens the {1} division.
+PT: {0} abre a categoria {1}.
+
+ES: En {0} tienes {1} con contrato: dales la carta de libertad antes de cerrarla.
+EN: In {0} you have {1} under contract: release them before closing it.
+PT: Em {0} você tem {1} com contrato: libere-os antes de fechá-la.
+
+ES: {0} cierra la categoría de {1}.
+EN: {0} closes the {1} division.
+PT: {0} fecha a categoria {1}.
+
+ES: En {0} ya tienes {1}.
+EN: In {0} you already have {1}.
+PT: Em {0} você já tem {1}.
+
+ES: Nadie más firma contigo en {0} por ahora: gana prestigio u ofrece más.
+EN: Nobody else will sign with you at {0} for now: gain prestige or offer more.
+PT: Ninguém mais assina com você em {0} por enquanto: ganhe prestígio ou ofereça mais.
+
+ES: Fichas en {0} a {1}: {2}.
+EN: You sign {1} at {0}: {2}.
+PT: Você contrata {1} em {0}: {2}.
+
+ES: Nadie quiere firmar todavía: ficha tú, uno a uno.
+EN: Nobody wants to sign yet: sign them yourself, one by one.
+PT: Ninguém quer assinar ainda: contrate você, um a um.
+
+ES: {0} arranca con {1} {2} en {3} {4}.
+EN: {0} starts with {1} {2} in {3} {4}.
+PT: {0} começa com {1} {2} em {3} {4}.
+
+ES: categoría
+EN: division
+PT: categoria
+
+ES: categorías
+EN: divisions
+PT: categorias
+
+ES: En {0} no tienes dos peleadores listos: no puedes montar pelea. Ficha en Plantilla.
+EN: At {0} you don't have two fighters ready: you can't make a fight. Sign in Roster.
+PT: Em {0} você não tem dois lutadores prontos: não pode montar luta. Contrate em Elenco.
+
+ES: En {0} categorías no tienes dos peleadores listos: ficha en Plantilla.
+EN: In {0} divisions you don't have two fighters ready: sign in Roster.
+PT: Em {0} categorias você não tem dois lutadores prontos: contrate em Elenco.
+
+ES: Eliges en qué pesos montas peleas y puedes abrir más. En Plantilla ves cada peso como un ranking de tu promotora: el campeón y, debajo, por racha y récord.
+EN: You choose which divisions you put on fights in and can open more. In Roster you see each division as your promotion's ranking: the champion and, below, by streak and record.
+PT: Você escolhe em quais categorias monta lutas e pode abrir mais. Em Elenco você vê cada categoria como um ranking da sua promotora: o campeão e, abaixo, por sequência e cartel.
+
+ES: Firman por interés: tu prestigio frente a su nivel, tu nombre, pelear en casa y el dinero. Al lado de cada uno ves por cuánto firma; negociando eliges bolsa y peleas. "Completar hasta cuatro" llena un peso de una vez. Tu gente (establo, representados, ojeados, ganadores de tus series) pelea para ti.
+EN: They sign out of interest: your prestige against their level, your name, fighting at home and the money. Next to each one you see what he signs for; negotiating, you choose purse and fights. "Fill up to four" fills a division in one go. Your people (stable, clients, scouted prospects, winners of your series) fight for you.
+PT: Assinam por interesse: seu prestígio frente ao nível deles, seu nome, lutar em casa e o dinheiro. Ao lado de cada um você vê por quanto assina; negociando, escolhe bolsa e lutas. "Completar até quatro" enche uma categoria de uma vez. Sua gente (equipe, representados, observados, vencedores das suas séries) luta para você.
+
+ES: El título
+EN: The title
+PT: O título
+
+ES: Quien encadena tres victorias contigo (dos con el cinturón vacante) pide pelear por él; si no se lo das, se impacienta. Un campeón que lleva medio año sin defender enfada a la afición.
+EN: Whoever strings together three wins with you (two with the belt vacant) asks to fight for it; if you don't give it to him, he grows impatient. A champion who goes half a year without defending angers the fans.
+PT: Quem encadeia três vitórias com você (duas com o cinturão vago) pede para lutar por ele; se você não der, ele fica impaciente. Um campeão que passa meio ano sem defender irrita a torcida.
+
+ES: pide el título
+EN: wants the title
+PT: pede o título
+
+ES: Pide el título
+EN: Wants the title
+PT: Pede o título
+
+ES: Sin defender
+EN: Inactive champ
+PT: Sem defender
+
+ES: {0} lleva {1} victorias seguidas y pide pelear por el título de {2}: dáselo en Eventos o se impacientará.
+EN: {0} has won {1} in a row and wants a shot at the {2} title: give it to him in Events or he'll grow impatient.
+PT: {0} tem {1} vitórias seguidas e pede para lutar pelo título {2}: dê a ele em Eventos ou ficará impaciente.
+
+ES: {0} lleva medio año sin defender el cinturón: la afición pide que lo ponga en juego.
+EN: {0} has gone half a year without defending the belt: the fans want it on the line.
+PT: {0} está há meio ano sem defender o cinturão: a torcida pede que o coloque em jogo.

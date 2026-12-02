@@ -7519,7 +7519,10 @@ Manager({
   String get _paisParaPromotora =>
       kCiudades.any((s) => s.pais == paisDelJugador) ? paisDelJugador : kPaisDeCasaPorDefecto;
 
-  void empezarComoPromotor() {
+  /// Montas tu promotora. Con [pesos], las categorías en las que vas a montar
+  /// peleas; con [plantillaInicial], cuántos peleadores fichas ya en cada una
+  /// (de tu zona y a tu alcance), para no empezar con la plantilla vacía.
+  void empezarComoPromotor({List<String>? pesos, int plantillaInicial = 0}) {
     if (motivoParaNoPromotor != null) return;
     final SegundaVida v = _vida;
     final (String nombre, String siglas) = nombreDePromotora(tuNombreDeSiempre);
@@ -7535,10 +7538,14 @@ Manager({
       anoDeLosEventos: year,
     );
     p.apuntar(year, month, 'Capital', kCapitalInicial);
+    if (pesos != null && pesos.isNotEmpty) {
+      p.pesos = [for (final w in weightClasses) if (pesos.contains(w)) w];
+    }
     v.promotora = p;
     v.apunta('Nace $nombre. Licencia, jaula y seguro: \$${cifraCorta(kCosteDeArranque)}; '
         'caja inicial: \$${cifraCorta(kCapitalInicial)}.');
     _addSocialNews('$tuNombreDeSiempre monta su propia promotora: $nombre.');
+    if (plantillaInicial > 0 && p.pesos.isNotEmpty) montarPlantillaInicial(porPeso: plantillaInicial);
   }
 
   Promotora? get _promo => segundaVida?.promotora?.activa ?? false ? segundaVida!.promotora : null;
@@ -7745,6 +7752,8 @@ Manager({
     final String? no = porQueNoFirma(f, bolsa: b);
     if (no != null) return no;
     final bool tuyo = esDeTuGente(f);
+    // Quien firma en un peso que no llevas te lo abre: si no, no se le vería.
+    if (p.pesos.isNotEmpty && !p.pesos.contains(f.weightClass)) abrirCategoria(f.weightClass);
     p.contratos[f.name] = ContratoDePeleador(peleas: peleas, bolsa: b, desde: _mesAbs);
     p.rachas[f.name] = 0;
     p.ganadoresDeLasSeries.remove(f.name);
@@ -7765,6 +7774,229 @@ Manager({
     p.cartel.removeWhere((x) => x.a == nombre || x.b == nombre);
     p.ofertasDeFuera.remove(nombre);
     _vida.apunta('Le das la carta de libertad a $nombre.');
+  }
+
+  // ── Las categorías de tu promotora y la plantilla por peso ──
+  //
+  // Aviso del jugador (diciembre de 2026): "el modo promotor, que sea más
+  // fácil tener una plantilla inicial de los pesos que quieras y ya vayas
+  // fichando, para que no sea tan complicado al principio".
+
+  /// Las categorías en las que montas peleas, en el orden de los pesos. En una
+  /// partida de antes (sin elegirlas), las de tu plantilla.
+  List<String> get pesosDeLaPromotora {
+    final Promotora? p = _promo;
+    if (p == null) return const [];
+    final Set<String> s = p.pesos.isNotEmpty
+        ? p.pesos.toSet()
+        : {
+            for (final n in p.contratos.keys)
+              if (delMundo(n) case final Fighter f) f.weightClass,
+          };
+    return [for (final w in weightClasses) if (s.contains(w)) w];
+  }
+
+  /// Los de tu plantilla en [peso], como en un ranking de tu promotora: el
+  /// campeón primero; luego la racha contigo, el récord y el nivel.
+  List<Fighter> plantillaDelPeso(String peso) {
+    final Promotora? p = _promo;
+    if (p == null) return const [];
+    final String? campeon = p.campeones[peso];
+    final List<Fighter> l = [
+      for (final n in p.contratos.keys)
+        if (delMundo(n) case final Fighter f)
+          if (f.weightClass == peso) f,
+    ];
+    double valor(Fighter f) =>
+        (f.name == campeon ? 1000 : 0) +
+        (p.rachas[f.name] ?? 0) * 20 +
+        (f.wins - f.losses) * 3 +
+        nivelDe(f);
+    l.sort((a, b) => valor(b).compareTo(valor(a)));
+    return l;
+  }
+
+  /// Los de [peso] que pueden ir a un cartel ya: con contrato, sin lesión.
+  int disponiblesEnElPeso(String peso) {
+    final Promotora? p = _promo;
+    if (p == null) return 0;
+    return plantillaDelPeso(peso).where((f) {
+      final ContratoDePeleador? c = p.contratos[f.name];
+      return c != null && c.peleas > 0 && !c.lesionado(_mesAbs);
+    }).length;
+  }
+
+  /// Abres una categoría nueva.
+  String abrirCategoria(String peso) {
+    final Promotora? p = _promo;
+    if (p == null || !weightClasses.contains(peso)) return '';
+    if (p.pesos.isEmpty) p.pesos = [...pesosDeLaPromotora];
+    if (p.pesos.contains(peso)) return '';
+    p.pesos = [for (final w in weightClasses) if (w == peso || p.pesos.contains(w)) w];
+    final String t = '${p.siglas} abre la categoría de ${nombrePeso(peso).toLowerCase()}.';
+    _vida.apunta(t);
+    return t;
+  }
+
+  /// Cierras una categoría: solo sin nadie con contrato en ella.
+  String cerrarCategoria(String peso) {
+    final Promotora? p = _promo;
+    if (p == null) return '';
+    final int quedan = plantillaDelPeso(peso).length;
+    if (quedan > 0) {
+      return 'En ${nombrePeso(peso).toLowerCase()} tienes $quedan con contrato: dales la carta de libertad antes de cerrarla.';
+    }
+    if (p.pesos.isEmpty) p.pesos = [...pesosDeLaPromotora];
+    p.pesos.remove(peso);
+    p.campeones.remove(peso);
+    final String t = '${p.siglas} cierra la categoría de ${nombrePeso(peso).toLowerCase()}.';
+    _vida.apunta(t);
+    return t;
+  }
+
+  /// Si [f] puede pelear para ti: libre, con edad, y de una promotora que no
+  /// es mucho mayor que la tuya (la UFA, solo para las más grandes).
+  bool _alAlcance(Fighter f, Promotora p) {
+    if (p.contratos.containsKey(f.name) || f.age > 37 || f.name == currentFighter.name) return false;
+    if (esDeTuGente(f)) return true;
+    final League? liga = _ligaPorSiglas(ligaDeEtiqueta(f.leagueTag) ?? '');
+    if (liga == null) return true;
+    if (liga.acronym == 'UFA' && p.prestigio < 85) return false;
+    return liga.prestige <= p.prestigio + 15;
+  }
+
+  /// La bolsa más baja por la que [f] firma, de su bolsa de mercado al doble;
+  /// null si ni así. Tu gente firma por la de mercado.
+  int? bolsaParaQueFirme(Fighter f) {
+    final Promotora? p = _promo;
+    if (p == null) return null;
+    final int base = bolsaDeMercado(f);
+    if (esDeTuGente(f)) return porQueNoFirma(f, bolsa: base) == null ? base : null;
+    for (int i = 0; i <= 10; i++) {
+      final int b = ((base * (1 + i / 10)) / 50).round() * 50;
+      if (interesDe(f, bolsa: b) >= kInteresParaFirmar) return b;
+    }
+    return null;
+  }
+
+  /// A quién puedes fichar en [peso]: tu gente primero, luego los que firman
+  /// (los de más nivel) y al final un par a los que aún no llegas.
+  List<Fighter> fichablesDelPeso(String peso, {int cuantos = 8}) {
+    final Promotora? p = _promo;
+    if (p == null) return const [];
+    final List<Fighter> l = mundo.where((f) => f.weightClass == peso && _alAlcance(f, p)).toList()
+      ..sort((a, b) => nivelDe(b).compareTo(nivelDe(a)));
+    final List<Fighter> tuyos = [for (final f in l) if (esDeTuGente(f)) f];
+    final List<Fighter> firman = [], aspiras = [];
+    for (final f in l) {
+      if (esDeTuGente(f)) continue;
+      if (bolsaParaQueFirme(f) != null) {
+        if (firman.length < cuantos) firman.add(f);
+      } else if (aspiras.length < 2) {
+        aspiras.add(f);
+      }
+      if (firman.length >= cuantos && aspiras.length >= 2) break;
+    }
+    return [...tuyos, ...firman.take(max(0, cuantos - tuyos.length)), ...aspiras];
+  }
+
+  /// Fichas en [peso] hasta tener [hasta]: los que firman a un precio
+  /// razonable, los de tu país primero; los mejores o, con [baratos], los que
+  /// menos cobran (para una promotora que empieza). Lo que ha pasado, en una
+  /// línea.
+  String completarElPeso(String peso, {int hasta = 4, bool baratos = false}) {
+    final Promotora? p = _promo;
+    if (p == null) return '';
+    final int tienes = plantillaDelPeso(peso).length;
+    if (tienes >= hasta) return 'En ${nombrePeso(peso).toLowerCase()} ya tienes $tienes.';
+    if (!pesosDeLaPromotora.contains(peso)) abrirCategoria(peso);
+    final List<(Fighter, int)> candidatos = [
+      for (final f in mundo)
+        if (f.weightClass == peso && _alAlcance(f, p))
+          if (bolsaParaQueFirme(f) case final int b)
+            if (b <= bolsaDeMercado(f) * 1.3) (f, b),
+    ]..sort((a, b) {
+        final int casa = (paisDe(a.$1) == p.paisDeCasa ? 0 : 1).compareTo(paisDe(b.$1) == p.paisDeCasa ? 0 : 1);
+        if (casa != 0) return casa;
+        if (baratos && a.$2 != b.$2) return a.$2.compareTo(b.$2);
+        return nivelDe(b.$1).compareTo(nivelDe(a.$1));
+      });
+    final List<String> fichados = [];
+    // Para empezar: un nombre conocido de la zona que encabece el peso (sin
+    // pasar de 1.500 dólares por pelea) y, detrás, los debutantes que menos cobran.
+    if (baratos && tienes == 0) {
+      final (Fighter, int)? cabeza = (candidatos.where((x) => x.$2 <= 1500 && paisDe(x.$1) == p.paisDeCasa).toList()
+            ..sort((a, b) => nivelDe(b.$1).compareTo(nivelDe(a.$1))))
+          .firstOrNull;
+      if (cabeza != null) {
+        candidatos
+          ..remove(cabeza)
+          ..insert(0, cabeza);
+      }
+    }
+    for (final (f, b) in candidatos) {
+      if (tienes + fichados.length >= hasta || p.contratos.length >= kPlantillaMaxima) break;
+      fichar(f, bolsa: b);
+      if (p.contratos.containsKey(f.name)) fichados.add(f.name);
+    }
+    if (fichados.isEmpty) {
+      return p.contratos.length >= kPlantillaMaxima
+          ? 'La plantilla está llena.'
+          : 'Nadie más firma contigo en ${nombrePeso(peso).toLowerCase()} por ahora: gana prestigio u ofrece más.';
+    }
+    return 'Fichas en ${nombrePeso(peso).toLowerCase()} a ${fichados.length}: ${fichados.join(', ')}.';
+  }
+
+  /// La plantilla con la que nace la promotora: [porPeso] en cada categoría.
+  String montarPlantillaInicial({int porPeso = 4}) {
+    final Promotora? p = _promo;
+    if (p == null) return '';
+    for (final w in pesosDeLaPromotora) {
+      completarElPeso(w, hasta: porPeso, baratos: true);
+    }
+    final int total = p.contratos.length;
+    final String t = total == 0
+        ? 'Nadie quiere firmar todavía: ficha tú, uno a uno.'
+        : '${p.siglas} arranca con $total ${total == 1 ? 'peleador' : 'peleadores'} en '
+            '${pesosDeLaPromotora.length} ${pesosDeLaPromotora.length == 1 ? 'categoría' : 'categorías'}.';
+    _vida.apunta(t);
+    return t;
+  }
+
+  /// Los que piden pelear por el título: tres victorias seguidas contigo (dos si
+  /// el cinturón está vacante), con contrato y sano, y sin esa pelea ya en el
+  /// cartel. Como en la vida real: el que gana y gana lo pide en la jaula, y
+  /// si le das largas se le agria el ánimo.
+  List<String> get pidenElTitulo {
+    final Promotora? p = _promo;
+    if (p == null) return const [];
+    final Set<String> conTitulo = {
+      for (final x in p.cartel)
+        if (x.titulo) ...[x.a, x.b],
+    };
+    final List<String> l = [];
+    for (final peso in pesosDeLaPromotora) {
+      final String? campeon = p.campeones[peso];
+      for (final f in plantillaDelPeso(peso)) {
+        if (f.name == campeon || conTitulo.contains(f.name)) continue;
+        final ContratoDePeleador? c = p.contratos[f.name];
+        if (c == null || c.peleas <= 0 || c.lesionado(_mesAbs)) continue;
+        if ((p.rachas[f.name] ?? 0) >= (campeon == null ? 2 : 3)) l.add(f.name);
+      }
+    }
+    return l;
+  }
+
+  /// Los campeones que llevan seis meses o más sin pelear contigo (sin estar
+  /// lesionados): la afición y los aspirantes piden que defiendan.
+  List<String> get campeonesSinDefender {
+    final Promotora? p = _promo;
+    if (p == null) return const [];
+    return [
+      for (final e in p.campeones.entries)
+        if (p.contratos[e.value] case final ContratoDePeleador c)
+          if (!c.lesionado(_mesAbs) && _mesAbs - c.ultimaPelea >= 6) e.value,
+    ];
   }
 
   /// Lo que necesita atención en tu promotora, lo urgente primero. Cada aviso:
@@ -7809,6 +8041,21 @@ Manager({
     }
     if (revanchasPedidas.isNotEmpty) {
       l.add((false, '${revanchasPedidas.length == 1 ? 'Una revancha que pide' : '${revanchasPedidas.length} revanchas que pide'} el público: en Eventos.'));
+    }
+    for (final n in pidenElTitulo.take(2)) {
+      final Fighter? f = delMundo(n);
+      if (f == null) continue;
+      l.add((false, '$n lleva ${p.rachas[n] ?? 0} victorias seguidas y pide pelear por el título de '
+          '${nombrePeso(f.weightClass).toLowerCase()}: dáselo en Eventos o se impacientará.'));
+    }
+    for (final n in campeonesSinDefender) {
+      l.add((false, '$n lleva medio año sin defender el cinturón: la afición pide que lo ponga en juego.'));
+    }
+    final List<String> cortas = [for (final w in pesosDeLaPromotora) if (disponiblesEnElPeso(w) < 2) w];
+    if (cortas.isNotEmpty) {
+      l.add((false, cortas.length == 1
+          ? 'En ${nombrePeso(cortas.first).toLowerCase()} no tienes dos peleadores listos: no puedes montar pelea. Ficha en Plantilla.'
+          : 'En ${cortas.length} categorías no tienes dos peleadores listos: ficha en Plantilla.'));
     }
     if (p.cartel.isEmpty) l.add((false, 'No hay cartel para el próximo evento: móntalo en Eventos.'));
     return l;
@@ -9424,6 +9671,7 @@ Manager({
   }
 
   void _mesDeLosPeleadores(SegundaVida v, Promotora p, Random r) {
+    final Set<String> pide = pidenElTitulo.toSet();
     for (final e in p.contratos.entries.toList()) {
       final String n = e.key;
       final ContratoDePeleador c = e.value;
@@ -9435,6 +9683,8 @@ Manager({
       }
       // Sin pelear se enfrían.
       if (_mesAbs - c.ultimaPelea > 4) c.animo = (c.animo - 6).clamp(0, 100);
+      // El que pide el título y no lo tiene se impacienta.
+      if (pide.contains(n)) c.animo = (c.animo - 4).clamp(0, 100);
       if (c.animo < 20 && c.peleas > 0) {
         soltar(n);
         v.apunta('$n pide la carta de libertad: lleva demasiado sin pelear. Se la das.');
@@ -9553,12 +9803,37 @@ Manager({
 
   // ── Mánager de peleadores (lib/despues.dart y lib/agencia_pro.dart) ──
 
-  void empezarComoManager() {
+  /// Abres tu agencia. Con [clientesIniciales], empiezas ya representando a
+  /// unas promesas con hambre que se fían de ti (sin prima), para no empezar
+  /// con la cartera vacía.
+  void empezarComoManager({int clientesIniciales = 0}) {
     final SegundaVida v = _vida;
     if (v.agencia?.activa ?? false) return;
-    v.agencia = Agencia(fama: (v.fama ~/ 2).clamp(5, 40));
+    final Agencia a = Agencia(fama: (v.fama ~/ 2).clamp(5, 40));
+    v.agencia = a;
     v.apunta('Abres tu agencia: representas a peleadores y les buscas peleas a cambio de una comisión.');
     _addSocialNews('$tuNombreDeSiempre abre su agencia de representación.');
+    if (clientesIniciales <= 0) return;
+    // Jóvenes con récord corto y ganador, de promotoras que tengan ranking,
+    // que no piden más nombre del que tienes.
+    final List<Fighter> l = mundo
+        .where((f) =>
+            f.name != currentFighter.name &&
+            f.age >= 20 &&
+            f.age <= 27 &&
+            f.wins >= 2 &&
+            f.wins > f.losses &&
+            famaQuePide(f) <= a.fama &&
+            ligaDeEtiqueta(f.leagueTag) != null)
+        .toList()
+      ..sort((x, y) => nivelDe(y).compareTo(nivelDe(x)));
+    final Set<String> pesos = {};
+    for (final f in l) {
+      if (a.representados.length >= min(clientesIniciales, representadosMaximosAhora)) break;
+      // De pesos distintos: así no se pisan las peleas.
+      if (!pesos.add(f.weightClass)) continue;
+      representar(f);
+    }
   }
 
   Agencia? get _agencia => segundaVida?.agencia?.activa ?? false ? segundaVida!.agencia : null;

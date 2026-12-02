@@ -1303,3 +1303,55 @@ class _LineaDeFila extends CustomPainter {
   @override
   bool shouldRepaint(covariant _LineaDeFila o) => o.color != color;
 }
+
+/// Una cinta que se elige: los pesos de tu promotora, un filtro. Elegida, en el
+/// color de la piel con el canto de oro; si no, apagada. [cifra] va detrás,
+/// pequeña (cuántos hay).
+class ChipCinta extends StatelessWidget {
+  final String texto;
+  final bool elegida;
+  final VoidCallback? onTap;
+  final String? cifra;
+  final IconData? icono;
+
+  const ChipCinta(this.texto, {super.key, required this.elegida, required this.onTap, this.cifra, this.icono});
+
+  @override
+  Widget build(BuildContext context) {
+    final skin = AppTheme.skin;
+    final Color tinta = onTap == null ? AppColors.faint : (elegida ? skin.onPrimary : AppColors.silver);
+    return Semantics(
+      button: true,
+      selected: elegida,
+      child: Pressable(
+        sonido: Sfx.select,
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 36),
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
+          decoration: ShapeDecoration(
+            gradient: elegida ? AppTheme.relieve(skin.primary, 36, canto: 2) : null,
+            color: elegida ? null : AppColors.card,
+            shape: CintaBorder(caida: 8, side: BorderSide(color: elegida ? AppColors.gold : AppColors.border)),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            if (icono != null || elegida) ...[
+              Icon(icono ?? Icons.check, size: 14, color: tinta),
+              const SizedBox(width: 5),
+            ],
+            Flexible(
+              child: Tx(texto,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.display(size: 13, color: tinta, spacing: 0.5)),
+            ),
+            if (cifra != null) ...[
+              const SizedBox(width: 6),
+              Text(cifra!, style: AppTheme.stat(size: 12, color: elegida ? skin.onPrimary : AppColors.gold)),
+            ],
+          ]),
+        ),
+      ),
+    );
+  }
+}

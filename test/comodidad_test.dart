@@ -107,12 +107,14 @@ void main() {
     await _montar(t, HomeScreen(manager: m));
     await t.ensureVisible(find.byKey(const Key('saltarLaBaja')));
     await t.pump();
+    final int antes = m.currentAbsWeek;
     await t.tap(find.byKey(const Key('saltarLaBaja')));
     await _espera(t);
-    // Se para si llega algo que decidir; si no, hasta el alta.
-    expect(m.injuredWeeks == 0 || m.pendingEvent != null || m.currentOffer != null || m.pendingSponsorOffer != null,
-        isTrue);
-    expect(find.byKey(const Key('saltarLaBaja')), m.injuredWeeks > 1 ? findsOneWidget : findsNothing);
+    // De una vez hasta el alta, o hasta que llega algo que decidir (un suceso,
+    // una oferta, la gala...: al azar), y nunca más allá de la baja.
+    expect(m.currentAbsWeek, greaterThan(antes));
+    expect(m.currentAbsWeek - antes, lessThanOrEqualTo(12));
+    if (m.injuredWeeks > 0) expect(find.text('Pasan ${(m.currentAbsWeek - antes) * 2} días y hay algo que mirar.'), findsOneWidget);
     await _fin(t);
   });
 
@@ -124,10 +126,11 @@ void main() {
     await _montar(t, HomeScreen(manager: m));
     await t.ensureVisible(find.byKey(const Key('saltarLaSuspension')));
     await t.pump();
+    final int antes = m.currentAbsWeek;
     await t.tap(find.byKey(const Key('saltarLaSuspension')));
     await _espera(t);
-    expect(m.suspendido == false || m.pendingEvent != null || m.currentOffer != null || m.pendingSponsorOffer != null,
-        isTrue);
+    expect(m.currentAbsWeek, greaterThan(antes));
+    if (m.suspendido) expect(find.text('Pasan ${(m.currentAbsWeek - antes) * 2} días y hay algo que mirar.'), findsOneWidget);
     await _fin(t);
   });
 

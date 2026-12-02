@@ -549,6 +549,8 @@ void _pruebas() {
       ('Eventos', 'semanaDePelea', 'promotora, semana de pelea'),
       ('Eventos', 'celebrarEvento', 'promotora, el cartel'),
       ('Eventos', 'celebrarSeries', 'promotora, las series'),
+      ('Plantilla', 'selectorDePesos', 'promotora, las categorías'),
+      ('Plantilla', 'plantillaDelPeso', 'promotora, la plantilla del peso'),
       ('Plantilla', 'fichajes', 'promotora, fichajes'),
       ('Empresa', 'cuentasPromotora', 'promotora, las cuentas'),
       ('Empresa', 'equipoPromotora', 'promotora, el equipo'),
@@ -561,6 +563,17 @@ void _pruebas() {
       await t.scrollUntilVisible(find.byKey(Key(k)), 300, scrollable: lista('listaPromotora'));
       await t.pump();
       await _sinDesbordes(t, nombre);
+    }
+    // Montar una pelea: la lista por pesos, con su puesto.
+    await pagina(t, 'Eventos');
+    await t.scrollUntilVisible(find.byKey(const Key('anadirPelea')), 300, scrollable: lista('listaPromotora'));
+    await t.pump();
+    if (t.widget<GhostButton>(find.byKey(const Key('anadirPelea'))).onPressed != null) {
+      await t.tap(find.byKey(const Key('anadirPelea')));
+      for (int i = 0; i < 6; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      await _sinDesbordes(t, 'promotora, quién pelea');
     }
   });
 
@@ -642,6 +655,27 @@ void _pruebas() {
         await t.pump(const Duration(milliseconds: 100));
       }
       await _sinDesbordes(t, 'creación $nombre, dificultad');
+      // Con qué empiezas: las categorías y la plantilla, o los clientes.
+      await t.tap(find.byKey(const Key('botonNegocio')));
+      for (int i = 0; i < 12; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      await _sinDesbordes(t, 'creación $nombre, con qué empiezas');
+      if (modo == 'modoPromotor') {
+        // Sin categorías no se abre.
+        for (final w in ['Featherweight (145 lbs)', 'Lightweight (155 lbs)', 'Welterweight (170 lbs)']) {
+          await t.tap(find.byKey(Key('pesoPromotora-$w')));
+          await t.pump();
+        }
+        expect(t.widget<CtaButton>(find.byKey(const Key('botonNegocio'))).onPressed, isNull);
+        await t.tap(find.byKey(const Key('pesoPromotora-Lightweight (155 lbs)')));
+        await t.pump();
+        await t.scrollUntilVisible(find.byKey(const Key('plantilla-4')), 200, scrollable: find.byType(Scrollable).first);
+        await t.pump();
+        await _sinDesbordes(t, 'creación promotor, la plantilla inicial');
+      } else {
+        expect(find.byKey(const Key('clientes-2')), findsOneWidget);
+      }
       // Arranca de verdad: la partida empieza fuera de la jaula, con lo suyo.
       await t.tap(find.byKey(const Key('botonNegocio')));
       await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
@@ -652,6 +686,16 @@ void _pruebas() {
       expect(find.byKey(Key(modo == 'modoPromotor' ? 'listaPromotora' : 'listaAgencia')), findsOneWidget);
       expect(find.byKey(const Key('pagina-Hoy')), findsOneWidget);
       await _sinDesbordes(t, 'creación $nombre, empieza');
+      if (modo == 'modoPromotor') {
+        // Nace con cuatro en su categoría, y se ven en Plantilla.
+        await t.tap(find.byKey(const Key('pagina-Plantilla')));
+        for (int i = 0; i < 6; i++) {
+          await t.pump(const Duration(milliseconds: 100));
+        }
+        expect(find.byKey(const Key('plantillaDelPeso')), findsOneWidget);
+        expect(find.byKey(const Key('completarPeso')), findsNothing, reason: 'ya tiene cuatro');
+        await _sinDesbordes(t, 'creación promotor, la plantilla');
+      }
     });
   }
 
