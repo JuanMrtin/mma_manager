@@ -100,6 +100,37 @@ void main() {
     await _fin(t);
   });
 
+  testWidgets('una baja larga se pasa de una vez, sin ir de dos en dos días', (t) async {
+    final m = _mgr()
+      ..injuredWeeks = 12
+      ..currentLeagueOffer = null;
+    await _montar(t, HomeScreen(manager: m));
+    await t.ensureVisible(find.byKey(const Key('saltarLaBaja')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('saltarLaBaja')));
+    await _espera(t);
+    // Se para si llega algo que decidir; si no, hasta el alta.
+    expect(m.injuredWeeks == 0 || m.pendingEvent != null || m.currentOffer != null || m.pendingSponsorOffer != null,
+        isTrue);
+    expect(find.byKey(const Key('saltarLaBaja')), m.injuredWeeks > 1 ? findsOneWidget : findsNothing);
+    await _fin(t);
+  });
+
+  testWidgets('y una suspensión, igual', (t) async {
+    final m = _mgr()
+      ..suspensionMedica = 20
+      ..motivoSuspension = 'un KO'
+      ..currentLeagueOffer = null;
+    await _montar(t, HomeScreen(manager: m));
+    await t.ensureVisible(find.byKey(const Key('saltarLaSuspension')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('saltarLaSuspension')));
+    await _espera(t);
+    expect(m.suspendido == false || m.pendingEvent != null || m.currentOffer != null || m.pendingSponsorOffer != null,
+        isTrue);
+    await _fin(t);
+  });
+
   testWidgets('tocar la pestaña puesta vuelve arriba', (t) async {
     await _montar(t, HomeScreen(manager: _mgr()));
     await t.tap(find.text('PELEADOR'));

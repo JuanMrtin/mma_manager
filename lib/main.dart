@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'widgets/aviso_movil.dart';
 import 'dart:io';
 import 'dart:math';
 import 'dart:math' as math;
@@ -294,9 +295,7 @@ class AdService {
         if (ok == true) onRewarded();
         return;
       }
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Tx('Ahora mismo no hay anuncios disponibles. Prueba más tarde.'),
-      ));
+      avisar(context, 'Ahora mismo no hay anuncios disponibles. Prueba más tarde.');
     }
 
     _tirarCaducados();
@@ -689,10 +688,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
     setState(() => _loadingGame = false);
 
     if (manager == null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Tx(t('loadError')),
-        backgroundColor: AppColors.danger,
-      ));
+      avisar(context, t('loadError'));
       return;
     }
 
@@ -1047,7 +1043,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
 
   void _goNext() {
     if (_page == 1 && _nameCtrl.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(t('nameRequired'))));
+      avisar(context, t('nameRequired'));
       _focoNombre.requestFocus();
       return;
     }
@@ -1291,7 +1287,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                         siguiente: _pasoNegocio == 0,
                         onPressed: () {
                           if (_pasoNegocio == 0 && _nameCtrl.text.trim().isEmpty) {
-                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(t('nameRequired'))));
+                            avisar(context, t('nameRequired'));
                             _focoNombre.requestFocus();
                             return;
                           }
@@ -1310,7 +1306,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                         siguiente: _pasoEntrenador < 2,
                         onPressed: () {
                           if (_pasoEntrenador == 0 && _nameCtrl.text.trim().isEmpty) {
-                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(t('nameRequired'))));
+                            avisar(context, t('nameRequired'));
                             _focoNombre.requestFocus();
                             return;
                           }
@@ -3688,7 +3684,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ? () async {
                       await Compras.instancia.restaurar();
                       if (!context.mounted) return;
-                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(Compras.instancia.aviso)));
+                      avisar(context, Compras.instancia.aviso);
                     }
                   : null,
             ),

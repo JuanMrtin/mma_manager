@@ -380,7 +380,7 @@ extension _TabGym on _HomeScreenState {
     // Una pelea firmada, haber cambiado hace menos de un año o la edad.
     final String? no = m.motivoParaNoCambiar(paso);
     if (no != null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(no)));
+      avisar(context, no);
       return;
     }
     final List<String> puntos = [
@@ -411,7 +411,7 @@ extension _TabGym on _HomeScreenState {
     if (ok != true || !mounted) return;
     String texto = '';
     _recarga(() => texto = m.cambiarDeCategoria(paso));
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(texto)));
+    avisar(context, texto);
   }
 
   Widget _selectorCamp() {
@@ -691,7 +691,7 @@ extension _TabGym on _HomeScreenState {
 
   void _avisoGym(String texto) {
     if (texto.isEmpty) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(texto)));
+    avisar(context, texto);
   }
 
   /// Gimnasio y staff.

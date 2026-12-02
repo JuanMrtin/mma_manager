@@ -264,17 +264,25 @@ void main() {
     });
   });
 
-  test('campeonato nacional: invitación en septiembre, semifinal, final y título', () {
+  test('no hay campeonatos nacionales profesionales: en septiembre no invita nadie', () {
     final m = _en('AFL', nivel: 80);
-    m.month = kMesNacional;
+    m.month = 9;
     m.week = 1;
-    for (int i = 0; i < 12 && m.pendingEvent?.title.startsWith('Campeonato') != true; i++) {
+    for (int i = 0; i < 14; i++) {
+      expect(m.pendingEvent?.title.startsWith('Campeonato de') == true, isFalse);
       m.pendingEvent = null;
       m.advanceWeek();
     }
-    expect(m.pendingEvent?.title, startsWith('Campeonato de España'));
-    m.resolveEvent(optionA: true);
-    expect(m.scheduledFight?.nacional, isTrue);
+    expect(m.nacional, isNull);
+  });
+
+  test('el de una partida guardada a medias se termina: semifinal, final y título', () {
+    final m = _en('AFL', nivel: 80);
+    final rivales = m.mundo.where((f) => f.weightClass == m.currentFighter.weightClass && f.name != m.currentFighter.name).take(3).toList();
+    m.nacional = CampeonatoNacional(
+        ano: m.year, pais: 'España', peso: m.currentFighter.weightClass,
+        rivalSemifinal: rivales[2].name, otroA: rivales[0].name, otroB: rivales[1].name);
+    m.scheduledFight = ScheduledFight(rivales[2], m.week, m.month, m.year, 1500)..nacional = true;
     final int victorias = m.currentFighter.wins;
     m.resolverPeleaNacional(gano: true, empate: false, metodo: 'DEC', asalto: 3, rival: m.scheduledFight!.opponent);
     expect(m.nacional?.fase, 1);

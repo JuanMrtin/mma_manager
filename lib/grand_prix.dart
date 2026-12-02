@@ -5,8 +5,9 @@
 //  · Rizen FF monta su Grand Prix: ocho en el cuadro y la final a fin de año.
 //
 // Ocho peleadores de un peso, cuartos, semifinales y final. Las peleas del
-// jugador son peleas normales de su liga (cuentan en el récord y en el
-// ranking); las demás llaves se resuelven por nivel. El campeón vigente no
+// jugador cuentan en el récord, pero no en el ranking: el torneo va aparte. Si
+// rechaza o se cae de una pelea del cuadro, queda fuera. Las demás llaves se
+// resuelven por nivel. El campeón vigente no
 // entra: defiende su cinturón aparte.
 //
 // Sin interfaz (test/grand_prix_test.dart).
@@ -46,6 +47,9 @@ class GrandPrix {
 
   String campeon;
 
+  /// Tu pelea de esta ronda está firmada: si se cae sin pelearse, quedas fuera.
+  bool firmada;
+
   GrandPrix({
     required this.liga,
     required this.peso,
@@ -54,6 +58,7 @@ class GrandPrix {
     Set<String>? vivos,
     this.ronda = 0,
     this.campeon = '',
+    this.firmada = false,
   }) : vivos = vivos ?? cuadro.toSet();
 
   bool get terminado => ronda >= 3;
@@ -98,6 +103,7 @@ class GrandPrix {
         'vivos': vivos.toList(),
         'ronda': ronda,
         'campeon': campeon,
+        'firmada': firmada,
       };
 
   static GrandPrix? fromJson(Object? raw) {
@@ -112,6 +118,7 @@ class GrandPrix {
       vivos: {for (final n in (raw['vivos'] as List? ?? cuadro)) '$n'},
       ronda: (raw['ronda'] as num?)?.toInt() ?? 0,
       campeon: raw['campeon'] as String? ?? '',
+      firmada: raw['firmada'] == true,
     );
   }
 }

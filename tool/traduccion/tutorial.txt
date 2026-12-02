@@ -1162,3 +1162,67 @@ PT: Escolha acima o que treinar.
 ES: Ir a mi puesto
 EN: Go to my spot
 PT: Ir para a minha posição
+
+ES: Alta médica tras {0} días.
+EN: Cleared by the doctors after {0} days.
+PT: Alta médica depois de {0} dias.
+
+ES: Pasan {0} días y hay algo que mirar.
+EN: {0} days go by and there's something to look at.
+PT: Passam {0} dias e há algo para ver.
+
+ES: se cae de su pelea
+EN: drops out of his fight
+PT: fica fora da sua luta
+
+ES: {0} monta {1}: ocho peleadores de tu peso, cuartos, semifinal y final, y ${2} para el campeón. Te invitan. En cuartos te tocaría {3}. Las peleas cuentan en tu récord, pero no mueven el ranking: el torneo va aparte. Si pierdes o rechazas una pelea, quedas fuera.
+EN: {0} is staging {1}: eight fighters from your division, quarterfinals, semifinal and final, and ${2} for the winner. You're invited. In the quarterfinals you'd face {3}. The fights count on your record but don't move the rankings: the tournament is separate. Lose or turn down a fight and you're out.
+PT: {0} organiza {1}: oito lutadores do seu peso, quartas, semifinal e final, e ${2} para o campeão. Você foi convidado. Nas quartas enfrentaria {3}. As lutas contam no seu cartel, mas não mexem no ranking: o torneio é à parte. Se perder ou recusar uma luta, está fora.
+
+ES: Los expertos
+EN: The experts
+PT: Os especialistas
+
+ES: {0} suma {1} victorias en {2} y entra en el top 15 (#15).
+EN: {0} racks up {1} wins in {2} and enters the top 15 (#15).
+PT: {0} soma {1} vitórias na {2} e entra no top 15 (#15).
+
+ES: Buzón
+EN: Inbox
+PT: Caixa de entrada
+
+ES: Pasar la suspensión ({0} días)
+EN: Skip the suspension ({0} days)
+PT: Passar a suspensão ({0} dias)
+
+ES: Pasar la baja entera ({0} días)
+EN: Skip the whole layoff ({0} days)
+PT: Passar a lesão inteira ({0} dias)
+
+ES: Pelea del torneo: cuenta en tu récord, no en el ranking. Si la rechazas, quedas fuera del torneo.
+EN: Tournament fight: it counts on your record, not in the rankings. Turn it down and you're out of the tournament.
+PT: Luta do torneio: conta no seu cartel, não no ranking. Se recusar, fica fora do torneio.
+
+ES: Dejar el torneo
+EN: Leave the tournament
+PT: Deixar o torneio
+
+ES: Todo leído
+EN: All read
+PT: Tudo lido
+
+ES: 1 sin leer
+EN: 1 unread
+PT: 1 não lida
+
+ES: {0} sin leer
+EN: {0} unread
+PT: {0} não lidas
+
+ES: Marcar todo como leído
+EN: Mark all as read
+PT: Marcar tudo como lido
+
+ES: Aquí llegan los récords, la prensa que habla de ti, los premios de los medios y los deberes hechos: lo que no hace falta parar la partida para leer.
+EN: Records, press about you, media awards and homework done land here: things you don't need to stop the game to read.
+PT: Aqui chegam os recordes, a imprensa que fala de você, os prêmios da mídia e as tarefas cumpridas: o que não é preciso parar o jogo para ler.

@@ -114,7 +114,7 @@ void main() {
       m2.calificarPelea(
           resultado: 'W', metodo: 'DEC', asalto: 3, maxAsaltos: 3, rival: 'X', expertosConmigo: 6);
       expect(conCallada, greaterThan(m2.tiron));
-      expect(m.avisosDeTemporada.any((a) => a.contains('Callas')), isTrue);
+      expect(m.buzon.any((c) => c.texto.contains('Callas')), isTrue);
     });
   });
 

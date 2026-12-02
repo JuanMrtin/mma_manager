@@ -86,6 +86,7 @@ import 'establo.dart';
 import 'entrenador_pro.dart';
 import 'widgets/selector_de_rol.dart';
 import 'phone/apps_de_oficio.dart';
+import 'phone/app_buzon.dart';
 import 'phone/app_mensajes.dart';
 import 'phone/app_prensa.dart';
 import 'phone/apps_utiles.dart';
@@ -1017,8 +1018,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       }
 
       for (final String aviso in avisos) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Tx(aviso), duration: const Duration(seconds: 5)));
+        avisar(context, aviso);
       }
 
       // Uno a pantalla completa tras ganar; tras perder no, y en las primeras
@@ -1086,14 +1086,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (ultima == _ultimoAviso) return;
     _ultimoAviso = ultima;
     if (!ultima.contains(m.currentFighter.name)) return;
-    mostrarAvisoMovil(
-      context,
-      app: 'Prensa',
-      icono: Icons.newspaper,
-      color: AppColors.chalk,
-      texto: ultima,
-      alTocar: () => _abrirMovil(app: 'prensa'),
-    );
+    // Al buzón, sin aviso: bajaba uno en cada paso (el jugador: "que no salgan
+    // tantos").
+    m.alBuzon('Prensa', ultima, tipo: 'prensa');
+    if (mounted) setState(() {});
   }
 
   // ==========================================================================
@@ -1106,8 +1102,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // Si no se puede, se dice por qué: antes el botón no hacía nada.
     final String? motivo = widget.manager.motivoParaNoEntrenar(_selectedSubSkills.toList());
     if (motivo != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Tx(motivo), duration: const Duration(seconds: 3)));
+      avisar(context, motivo);
       return;
     }
     setState(() {
@@ -1125,8 +1120,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (skills.isEmpty || _paraEnElMomentoClave()) return;
     final String? motivo = camp ? null : m.motivoParaNoEntrenar(skills);
     if (motivo != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Tx(motivo), duration: const Duration(seconds: 3)));
+      avisar(context, motivo);
       return;
     }
     final double? precision = await jugarSesion(context, minijuegoPara(skills),
@@ -1190,6 +1184,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         if (m.pendingSponsorOffer != null) break;
         if (m.pendingAgentOffer != null || m.pendingAgentRenewalOffer != null) break;
         if (m.injuredWeeks > 0) break;
+        if (m.viajePorDecidir) break; // cuándo viajas a la pelea
         if (m.fatigue >= 50) break; // toca decidir si se descansa
 
         if (_campAction == 'sparring' && _campSparringPartner != null) {
@@ -1215,6 +1210,31 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       widget.manager.restFighter();
       _checkInjuryCancelsFight();
     });
+    _postActionChecks();
+  }
+
+  /// Pasa la baja o la suspensión de una vez, descansando, hasta el alta. Se
+  /// para si llega algo que decidir.
+  void _saltarHastaElAlta() {
+    final m = widget.manager;
+    if (_paraEnElMomentoClave()) return;
+    final int antes = m.currentAbsWeek;
+    setState(() {
+      for (int i = 0; i < 400; i++) {
+        if (m.injuredWeeks <= 0 && !m.suspendido) break;
+        if (m.isRetired || m.algoDeHoy != null || m.pendingEvent != null || m.galaPendiente != null) break;
+        if (m.currentOffer != null || m.currentLeagueOffer != null || m.pendingSponsorOffer != null) break;
+        if (m.pendingAgentOffer != null || m.pendingAgentRenewalOffer != null || m.clausulaPendiente) break;
+        if (m.money <= -5000) break;
+        m.descansarLesionado();
+      }
+    });
+    final int dias = (m.currentAbsWeek - antes) * 2;
+    if (dias > 0) {
+      _avisarArriba(m.injuredWeeks <= 0 && !m.suspendido
+          ? 'Alta médica tras $dias días.'
+          : 'Pasan $dias días y hay algo que mirar.');
+    }
     _postActionChecks();
   }
 
@@ -1392,11 +1412,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
-  void _avisarArriba(String texto) {
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(SnackBar(content: Tx(texto), duration: const Duration(seconds: 3)));
-  }
+  void _avisarArriba(String texto) => avisar(context, texto);
 
   /// La noche de tu evento, pelea a pelea, desde el gimnasio.
   Future<void> _vivirLaNocheDesdeElGimnasio() async {
@@ -2643,11 +2659,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4)),
               onPressed: () => setState(() {
                 final msg = m.fireAgent();
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: MmaColors.bgCard,
-          shape: CorteBorder(cut: AppCut.button, side: const BorderSide(color: MmaColors.bloodRed, width: 1)),
-          content: Tx(msg, style: const TextStyle(color: MmaColors.bloodRed, fontWeight: FontWeight.w700))));
+                avisar(context, msg, color: AppColors.danger);
               }),
             ),
           ),
@@ -2685,11 +2697,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 const SizedBox(width: 10),
                 Expanded(child: CtaButton(label: 'ACEPTAR', onPressed: contract != null ? null : () => setState(() {
                     final msg = m.acceptAgentOffer();
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: MmaColors.bgCard,
-          shape: CorteBorder(cut: AppCut.button, side: const BorderSide(color: MmaColors.cyberCyan, width: 1)),
-          content: Tx(msg, style: const TextStyle(color: MmaColors.cyberCyan, fontWeight: FontWeight.w700))));
+                    avisar(context, msg);
                   }))),
               ]),
             ]),
@@ -2900,12 +2908,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               CtaButton(label: 'MEJORAR GYM — \$$fullCost', icon: Icons.upgrade, onPressed: m.money >= fullCost ? () => setState(() {
                   final msg = m.upgradePlayerGym();
                   onChanged?.call();
-                  ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
-                    behavior: SnackBarBehavior.floating,
-                    backgroundColor: const Color(0xFF1E1608),
-                    shape: CorteBorder(cut: AppCut.button, side: const BorderSide(color: AppColors.gold, width: 1)),
-                    content: Tx(msg, style: const TextStyle(
-                        color: AppColors.gold, fontWeight: FontWeight.w700))));
+                  avisar(ctx, msg, color: AppColors.gold);
                 }) : null),
               const SizedBox(height: 6),
               // AD: 20% de descuento
@@ -2919,12 +2922,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     rewardLabel: '-20% — solo \$$discCost',
                     onRewarded: () {
                       if (m.money < discCost) {
-                        ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
-                          behavior: SnackBarBehavior.floating,
-                          backgroundColor: MmaColors.bgCard,
-                          shape: CorteBorder(cut: AppCut.button, side: const BorderSide(color: MmaColors.bloodRed, width: 1)),
-                          content: Tx(t('notEnoughEvenDiscount'),
-                              style: TextStyle(color: MmaColors.bloodRed, fontWeight: FontWeight.w700))));
+                        avisar(ctx, t('notEnoughEvenDiscount'), color: AppColors.danger);
                         return;
                       }
                       setState(() {
@@ -2932,12 +2930,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         m.playerGym!.level++; // Sube nivel directamente
                         onChanged?.call();
                       });
-                      ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
-                        behavior: SnackBarBehavior.floating,
-                        backgroundColor: MmaColors.bgCard,
-                        shape: CorteBorder(cut: AppCut.button, side: const BorderSide(color: MmaColors.cyberCyan, width: 1)),
-                        content: Tx('Gym mejorado con 20% de descuento (\$$discCost)',
-                            style: const TextStyle(color: MmaColors.cyberCyan, fontWeight: FontWeight.w700))));
+                      avisar(ctx, 'Gym mejorado con 20% de descuento (\$$discCost)');
                     },
                   );
                 },
@@ -3047,11 +3040,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             Navigator.pop(ctx);
             setState(() {
               final msg = m.buildPlayerGym(ctrl.text.trim().isEmpty ? '${m.currentFighter.name} Academy' : ctrl.text.trim());
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: const Color(0xFF1E1608),
-          shape: CorteBorder(cut: AppCut.button, side: const BorderSide(color: AppColors.gold, width: 1)),
-          content: Tx(msg, style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700))));
+              avisar(context, msg, color: AppColors.gold);
             });
             onChanged?.call();
           }),
@@ -3082,7 +3071,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     Tx('${c.role}  ·  \$${c.monthlySalary}/mes', style: const TextStyle(color: MmaColors.textSecondary, fontSize: 11)),
                     Tx(c.description, style: const TextStyle(color: MmaColors.textMuted, fontSize: 11, height: 1.3)),
                     const SizedBox(height: 6),
-                    SizedBox(width: double.infinity, child: CtaButton(label: 'CONTRATAR', onPressed: () { Navigator.pop(ctx); setState(() { final msg = m.hireCoach(c); ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(msg), backgroundColor: MmaColors.bloodRed)); }); onChanged?.call(); })),
+                    SizedBox(width: double.infinity, child: CtaButton(label: 'CONTRATAR', onPressed: () { Navigator.pop(ctx); setState(() { final msg = m.hireCoach(c); avisar(context, msg); }); onChanged?.call(); })),
                   ]),
                 );
               }),
@@ -3128,11 +3117,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       Tx(f.description, style: const TextStyle(color: MmaColors.textMuted, fontSize: 11, height: 1.3)),
                       Tx('\$${f.cost}  ·  Mant: \$${f.monthlyMaintenance}/mes', style: TextStyle(color: canAfford ? AppColors.gold : MmaColors.bloodRed, fontSize: 11, fontWeight: FontWeight.bold)),
                       const SizedBox(height: 6),
-                      SizedBox(width: double.infinity, child: CtaButton(label: canAfford ? 'INSTALAR' : 'FONDOS INSUFICIENTES', onPressed: canAfford ? () { Navigator.pop(ctx); setState(() { final msg = m.installFacility(f); ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: MmaColors.bgCard,
-          shape: CorteBorder(cut: AppCut.button, side: const BorderSide(color: MmaColors.cyberCyan, width: 1)),
-          content: Tx(msg, style: const TextStyle(color: MmaColors.cyberCyan, fontWeight: FontWeight.w700)))); }); onChanged?.call(); } : null)),
+                      SizedBox(width: double.infinity, child: CtaButton(label: canAfford ? 'INSTALAR' : 'FONDOS INSUFICIENTES', onPressed: canAfford ? () { Navigator.pop(ctx); setState(() { final msg = m.installFacility(f); avisar(context, msg); }); onChanged?.call(); } : null)),
                     ]),
                   );
                 })),

@@ -9,6 +9,7 @@ import 'escenario.dart';
 import 'mercado.dart';
 import 'opciones_partida.dart';
 import 'fighter.dart';
+import 'buzon.dart';
 import 'manager.dart';
 import 'establo.dart';
 import 'entrenador_pro.dart';
@@ -696,6 +697,7 @@ class SaveGame {
     'recompensasVip': m.recompensasVip,
     'conocimientoTecho': m.conocimientoTecho,
     'mensajes': [for (final x in m.mensajes) x.toJson()],
+    'buzon': [for (final x in m.buzon) x.toJson()],
     'frasesRecientes': m.variador.toJson(),
     if (m.eventoProgramado != null) 'eventoProgramado': m.eventoProgramado!.toJson(),
     if (m.nocheEnCurso != null) 'nocheEnCurso': m.nocheEnCurso!.toJson(),
@@ -1164,6 +1166,7 @@ class SaveGame {
     m.ultimoOjeo = (d['ultimoOjeo'] as num?)?.toInt() ?? 0;
     m.ojeados = [for (final x in (d['ojeados'] as List? ?? const [])) '$x'];
     m.mensajes = [for (final x in (d['mensajes'] as List? ?? const [])) ?Mensaje.fromJson(x)];
+    m.buzon = [for (final x in (d['buzon'] as List? ?? const [])) ?Correo.fromJson(x)];
     m.rejuvenecimientos = _i(d['rejuvenecimientos'], 0);
     // Las partidas de antes ya llevan las suyas.
     m.pausasVividas = _i(d['pausasVividas'], m.currentFighter.wins + m.currentFighter.losses + m.amateurHistory.length);

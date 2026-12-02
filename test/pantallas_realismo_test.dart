@@ -507,6 +507,8 @@ void main() {
     }
     await t.tap(find.byKey(const Key('normas-estricto')));
     await t.pump(const Duration(milliseconds: 300));
+    // El aviso de arriba se va solo.
+    await t.pump(const Duration(seconds: 5));
     expect(m.normasDelGimnasio, NormasDelGimnasio.estricto);
     await t.scrollUntilVisible(find.byKey(const Key('sparringDeEquipo')), -250, scrollable: _listaEstablo);
     await t.pump(const Duration(milliseconds: 300));
@@ -533,6 +535,7 @@ void main() {
     await t.pump(const Duration(milliseconds: 400));
 
     // El selector de rol: del gimnasio a la promotora, y vuelta.
+    await t.pump(const Duration(seconds: 5)); // que se vaya el aviso de arriba
     await t.tap(find.byKey(const Key('selectorDeRol')));
     for (int i = 0; i < 6; i++) {
       await t.pump(const Duration(milliseconds: 150));

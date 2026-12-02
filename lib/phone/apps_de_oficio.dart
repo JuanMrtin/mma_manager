@@ -4,6 +4,7 @@
 // agente, Contactos; el promotor, Despacho; y fuera de la jaula, el Diario y
 // las Cuentas. Las usan el móvil del gimnasio (`home/movil.dart`) y el de los
 // negocios (`despues_screen.dart`).
+import '../widgets/aviso_movil.dart';
 import 'package:flutter/material.dart';
 
 import '../despues.dart';
@@ -37,7 +38,7 @@ abstract class _EstadoDeApp<T extends _AppDeOficio> extends State<T> {
     setState(() {});
     widget.alCambiar?.call();
     if (texto.isEmpty) return;
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Tx(texto)));
+    avisar(context, texto);
   }
 
   Widget pagina(List<Widget> hijos, {Key? key}) => ListView(

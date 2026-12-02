@@ -46,6 +46,14 @@ void mostrarAvisoMovil(
   sfx(Sfx.notify);
 }
 
+/// Un aviso corto del juego, con el mismo aspecto que los del móvil. Todos los
+/// avisos van así: antes unos eran barras grises de abajo y otros, estos.
+void avisar(BuildContext context, String texto,
+    {String app = 'BeStar MMA', IconData icono = Icons.notifications_active, Color? color, VoidCallback? alTocar}) {
+  mostrarAvisoMovil(context,
+      app: app, icono: icono, color: color ?? AppTheme.skin.ink, texto: texto, alTocar: alTocar ?? () {});
+}
+
 class _Aviso extends StatefulWidget {
   final String app;
   final IconData icono;
@@ -115,11 +123,14 @@ class _AvisoState extends State<_Aviso> {
                   padding: const EdgeInsets.all(10),
                   child: Row(children: [
                     Container(
-                      width: 34,
-                      height: 34,
-                      color: widget.color,
+                      width: 36,
+                      height: 36,
                       alignment: Alignment.center,
-                      child: Icon(widget.icono, size: 19, color: AppColors.bg),
+                      decoration: ShapeDecoration(
+                        color: widget.color,
+                        shape: const OctagonBorder(cut: 10, side: BorderSide(color: Color(0xFF14060A), width: 1.5)),
+                      ),
+                      child: Icon(widget.icono, size: 19, color: const Color(0xFF14060A)),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
@@ -127,7 +138,7 @@ class _AvisoState extends State<_Aviso> {
                         Tx(widget.app.toUpperCase(), style: AppTheme.label(size: 9.5, color: widget.color)),
                         const SizedBox(height: 2),
                         Tx(widget.texto,
-                            maxLines: 2,
+                            maxLines: 3,
                             overflow: TextOverflow.ellipsis,
                             style: AppTheme.body(size: 13, color: AppColors.text)),
                       ]),

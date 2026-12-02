@@ -533,7 +533,7 @@ extension _Tarjetas on _HomeScreenState {
             ),
             const SizedBox(height: 6),
             if (oferta.granPrix) ...[
-              Tx('Pelea del torneo: cuenta en tu récord y en el ranking. Si la rechazas, dejas el torneo.',
+              Tx('Pelea del torneo: cuenta en tu récord, no en el ranking. Si la rechazas, quedas fuera del torneo.',
                   style: AppTheme.body(size: 12, color: AppColors.gold)),
               const SizedBox(height: 6),
             ],
@@ -566,8 +566,8 @@ extension _Tarjetas on _HomeScreenState {
               if (m.isProfessional && m.currentLeague?.acronym != 'DWC') ...[
                 Expanded(
                   child: GhostButton(
-                    label: 'Rechazar (${3 - m.rejectedFights})',
-                    onPressed: m.rejectedFights >= 3 ? null : () => _recarga(() => m.declineOffer()),
+                    label: oferta.granPrix ? 'Dejar el torneo' : 'Rechazar (${3 - m.rejectedFights})',
+                    onPressed: m.rejectedFights >= 3 && !oferta.granPrix ? null : () => _recarga(() => m.declineOffer()),
                   ),
                 ),
                 const SizedBox(width: 10),

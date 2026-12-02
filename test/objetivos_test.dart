@@ -195,7 +195,8 @@ void main() {
       expect(m.deberes, isNull);
       expect(m.deberesHechos, 1);
       expect(m.currentFighter.subSkills[kSprawl]!, greaterThan(sprawl));
-      expect(m.avisosDeTemporada.any((a) => a.startsWith('Deberes hechos')), isTrue);
+      // Al buzón: no hace falta parar la partida para leerlo.
+      expect(m.buzon.any((c) => c.texto.startsWith('Deberes hechos')), isTrue);
 
       m.ponerDeberes(resultado: 'L', metodo: 'KO/TKO');
       for (int i = 0; i < kAvancesDeDeberes + 1 && m.deberes != null; i++) {

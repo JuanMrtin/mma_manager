@@ -6990,3 +6990,18 @@ hacerlo sola".
 - **Fallo de antes:** `SeccionPlegable` con "reducir movimiento" usaba `AnimatedSize` con duración cero.
 - Pruebas: `test/comodidad_test.dart`, el pesaje en `test/pantallas_360_test.dart` y el paquete real desde su archivo en
   `test/nombres_y_paquetes_test.dart`.
+
+## Arreglos del 2 de diciembre de 2026
+
+- **Torneo de la PFC y Rizen:** sus peleas cuentan en el récord pero no mueven el ranking. Rechazar la pelea del
+  cuadro o que se caiga sin pelearse (lesión, peso, cancelada; `GrandPrix.firmada`) te deja fuera, sin otra.
+- **Campeonatos nacionales profesionales, quitados:** no existen. Solo se termina el que una partida tuviera a medias.
+- **AFL sin ranking:** quien no tenía puesto solo recibía rivales sin puesto y solo entraba ganando a uno con
+  puesto: un círculo. Ahora con dos o tres victorias la AFL te da a alguien del #10 al #15, y tres victorias en la
+  AFL te meten en el #15.
+- **El viaje:** se decidía desde tu país de nacimiento, no desde donde vives; y "saltar al combate" pasaba por
+  encima. Ahora desde tu base y el salto se para ahí.
+- **Bajas y suspensiones:** "Pasar la baja entera" / "Pasar la suspensión", descansando, parando si llega algo.
+- **Avisos y buzón:** un solo aviso en todo el juego (`avisar`), y la app Buzón para lo que no hace falta leer en el
+  momento. La prensa ya no baja como aviso a cada paso.
+- Pruebas: `test/arreglos_diciembre_test.dart` y `test/comodidad_test.dart`.

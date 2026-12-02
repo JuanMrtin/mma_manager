@@ -1,5 +1,6 @@
 // La tienda: lo que se puede comprar con dinero de verdad, lo que ya tienes y
 // usarlo en esta partida. Sin premios al azar. Las compras, en lib/compras.dart.
+import 'widgets/aviso_movil.dart';
 import 'package:flutter/material.dart';
 
 import 'fighter.dart';
@@ -243,8 +244,7 @@ class _TiendaScreenState extends State<TiendaScreen> {
             height: 40,
             onPressed: m == null
                 ? () => abrirPartidas(context)
-                : () => ScaffoldMessenger.of(context)
-                    .showSnackBar(const SnackBar(content: Tx('Cambia de partida desde el menú principal.'))),
+                : () => avisar(context, 'Cambia de partida desde el menú principal.'),
           )
         else if (tienes && a == Articulo.editor)
           GhostButton(

@@ -6,6 +6,7 @@
 //
 // Los mensajes y lo que pasa al contestar están en lib/mensajes.dart y en
 // `Manager.responderMensaje`.
+import '../widgets/aviso_movil.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -304,10 +305,9 @@ class _ConversacionScreenState extends State<ConversacionScreen> {
     final Mensaje? vuelta = m.responderMensaje(x, i);
     widget.alCambiar?.call();
     if (r.silenciosa) {
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
-          content: Tx(r.efecto.contains('!bloquear')
+      avisar(context, r.efecto.contains('!bloquear')
               ? 'Has bloqueado este número.'
-              : (_esGrupo(widget.chat) ? 'Grupo silenciado.' : 'Dejaste el mensaje en visto.'))));
+              : (_esGrupo(widget.chat) ? 'Grupo silenciado.' : 'Dejaste el mensaje en visto.'));
       if (r.efecto.contains('!bloquear')) {
         Navigator.of(context).maybePop();
         return;

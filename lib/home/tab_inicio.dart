@@ -426,6 +426,15 @@ extension _TabInicio on _HomeScreenState {
               child: Tx(m.textoSuspension, style: AppTheme.body(size: 12.5, color: AppColors.text)),
             ),
           ]),
+          if (m.suspensionMedica > 1 && m.injuredWeeks <= 0) ...[
+            const SizedBox(height: 10),
+            GhostButton(
+              key: const Key('saltarLaSuspension'),
+              label: 'Pasar la suspensión (${m.diasDeSuspension} días)',
+              icon: Icons.fast_forward,
+              onPressed: _saltarHastaElAlta,
+            ),
+          ],
           if (m.suspensionHastaAlta && m.suspensionMedica > 0) ...[
             const SizedBox(height: 10),
             GhostButton(
@@ -620,6 +629,15 @@ extension _TabInicio on _HomeScreenState {
               style: AppTheme.body(size: 13)),
           const SizedBox(height: 12),
           CtaButton(label: t('rest2Days'), icon: Icons.healing, onPressed: _restInjury),
+          if (semanasBaja > 1) ...[
+            const SizedBox(height: 8),
+            GhostButton(
+              key: const Key('saltarLaBaja'),
+              label: 'Pasar la baja entera (${semanasBaja * 2} días)',
+              icon: Icons.fast_forward,
+              onPressed: _saltarHastaElAlta,
+            ),
+          ],
           const SizedBox(height: 8),
           GhostButton(
             label: semanasBaja <= 1 ? 'Ya casi recuperado' : AdService.etiqueta('reducir a ${mitad * 2} días'),
@@ -709,7 +727,7 @@ extension _TabInicio on _HomeScreenState {
           ],
           if (m.viajePorDecidir) ...[
             const SizedBox(height: 8),
-            _decisionViaje(),
+            AlAparecer(child: _decisionViaje()),
           ],
           const SizedBox(height: 10),
           if (m.entrenando) ...[
@@ -986,7 +1004,7 @@ extension _TabInicio on _HomeScreenState {
     if (elegido == null || !mounted) return;
     final String texto = m.irDeCampamento(elegido);
     _recarga(() {});
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(texto)));
+    avisar(context, texto);
     _postActionChecks();
   }
 

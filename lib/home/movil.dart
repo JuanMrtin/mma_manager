@@ -24,7 +24,8 @@ extension _Movil on _HomeScreenState {
 
   /// Globo del botón del móvil.
   int _pendientesMovil() =>
-      _noticiasSinLeer + _mencionesSinLeer + _pendientesMarcas + widget.manager.mensajesSinLeer;
+      _noticiasSinLeer + _mencionesSinLeer + _pendientesMarcas + widget.manager.mensajesSinLeer +
+      widget.manager.buzonSinLeer;
 
   /// El móvil cambia con cada oficio. Aviso del jugador: "el móvil cambiará
   /// para cada modo, o si eres varias cosas a la vez pues tendrás más apps".
@@ -100,6 +101,12 @@ extension _Movil on _HomeScreenState {
             badge: () => widget.manager.entrenador!.puntosLibres,
             builder: (_) => _appEquipo(),
           ),
+        PhoneApp(
+          id: 'buzon', label: 'Buzón', icon: Icons.inbox,
+          colors: const [Color(0xFFFFD86B), Color(0xFFD98A00)],
+          badge: () => widget.manager.buzonSinLeer,
+          builder: (_) => AppBuzon(manager: widget.manager, alCambiar: () => _recarga(() {})),
+        ),
         PhoneApp(
           id: 'mensajes', label: 'Mensajes', icon: Icons.chat_bubble,
           colors: const [Color(0xFF5BE38C), Color(0xFF1E9E52)],
@@ -504,7 +511,7 @@ extension _Movil on _HomeScreenState {
   }
 
   void _avisar(String texto) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Tx(texto)));
+    avisar(context, texto);
   }
 
   Widget _appPromotora() {
@@ -1402,7 +1409,7 @@ extension _Movil on _HomeScreenState {
             icon: Icons.replay,
             onPressed: () {
               final String respuesta = m.pedirRevancha(c.nombre);
-              ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Tx(respuesta)));
+              avisar(ctx, respuesta);
               _revision.value++;
             },
           ),

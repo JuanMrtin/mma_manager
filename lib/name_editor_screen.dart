@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'widgets/aviso_movil.dart';
 import 'fighter.dart';
 import 'fighter_database.dart';
 import 'league.dart';
@@ -96,9 +97,7 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
         limpio != original &&
         _base!.any((f) => f.name == limpio && (f.nombreOriginal ?? f.name) != original);
     if (repetido) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Tx('Ya hay un peleador que se llama $limpio. Elige otro nombre.'),
-      ));
+      avisar(context, 'Ya hay un peleador que se llama $limpio. Elige otro nombre.');
       return;
     }
 

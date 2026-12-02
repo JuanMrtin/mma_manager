@@ -1,16 +1,10 @@
-// El campeonato nacional: cada septiembre, los cuatro mejores de un país y de
+// El campeonato nacional, retirado (diciembre de 2026): en el profesionalismo no
+// existe. Queda para terminar el de una partida guardada a medias. Era: cada septiembre, los cuatro mejores de un país y de
 // un peso que aún no están en las grandes se juegan el título de campeón de su
 // país. Semifinal y final, peleas oficiales que cuentan en el récord; un premio
 // y la fama en casa antes de dar el salto.
 //
 // Sin interfaz (test/nacional_test.dart).
-
-/// Mes del campeonato.
-const int kMesNacional = 9;
-
-/// Prestigio máximo de tu liga para que te inviten: los de las grandes no
-/// vuelven a pelear en casa.
-const int kPrestigioMaxNacional = 48;
 
 /// Premio al campeón: el triple de la bolsa de su liga, entre 2.000 y 15.000.
 /// En la AFL es dinero de liga regional; en una liga europea grande, más.

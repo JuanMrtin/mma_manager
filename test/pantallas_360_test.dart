@@ -366,14 +366,19 @@ void _pruebas() {
   });
 
   testWidgets('el móvil y todas sus apps', (t) async {
-    await _montar(t, HomeScreen(manager: _mgr()));
+    final Manager mb = _mgr()
+      ..alBuzon('Prensa', 'Maximiliano Fernández de la Vega gana por KO en el primer asalto y pide pelea grande.', tipo: 'prensa')
+      ..alBuzon('Récords de UFA', 'Récord de UFA: más KO en el peso (5). Más reputación.', tipo: 'record')
+      ..alBuzon('Sherdog', 'Peleador del mes para Sherdog: más tirón y reputación.', tipo: 'medios');
+    mb.buzon.last.leido = true;
+    await _montar(t, HomeScreen(manager: mb));
     await t.tap(find.byKey(const Key('botonMovil')));
     for (int i = 0; i < 6; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }
     await _sinDesbordes(t, 'móvil');
     for (final id in [
-      'prensa', 'redes', 'marcas', 'banco', 'promotora', 'agente', 'esquina',
+      'buzon', 'prensa', 'redes', 'marcas', 'banco', 'promotora', 'agente', 'esquina',
       'negocios', 'clinica', 'agenda', 'logros', 'archivo', 'guia', 'ajustes',
     ]) {
       // Las apps que no caben en la primera página están en la siguiente: se

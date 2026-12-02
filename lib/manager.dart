@@ -48,6 +48,7 @@ import 'favoritos.dart';
 import 'libra_por_libra.dart';
 import 'entrenador.dart';
 import 'nacional.dart';
+import 'buzon.dart';
 import 'objetivos.dart';
 import 'deberes.dart';
 import 'llegada.dart';
@@ -3390,7 +3391,8 @@ Manager({
     final Sede? s = sf?.sede;
     if (sf == null || s == null || sf.isKotsFight || sf.llegadaPronto != null) return false;
     final int faltan = weeksUntilFight();
-    return faltan >= kAvancesParaLlegarPronto && faltan <= 10 && viajeQueSeNota(s, paisDelJugador);
+    // Desde donde vives: si te has mudado, el viaje sale de allí.
+    return faltan >= kAvancesParaLlegarPronto && faltan <= 10 && viajeQueSeNota(s, paisDeBase);
   }
 
   /// Avances de dos días que tienen que quedar para llegar diez días antes o
@@ -4523,6 +4525,12 @@ Manager({
     if (enGrandPrix && currentLeague?.acronym != gp!.liga) {
       _retirarseDelGrandPrix('deja la promotora');
     }
+    // La pelea del cuadro se ha caído sin pelearse (lesión, peso, cancelada):
+    // no hay otra, quedas fuera.
+    if (enGrandPrix && gp!.firmada && scheduledFight?.granPrix != true) {
+      gp.firmada = false;
+      _retirarseDelGrandPrix('se cae de su pelea');
+    }
     final League? liga = currentLeague;
     final FormatoGP? f = liga == null ? null : kGrandPrix[liga.acronym];
     if (liga == null || f == null || month != f.mes || week > 10) return;
@@ -4556,7 +4564,7 @@ Manager({
       '${f.nombre[0].toUpperCase()}${f.nombre.substring(1)} $year',
       '${liga.name} monta ${f.nombre}: ocho peleadores de tu peso, cuartos, semifinal y final, y '
           '\$${cifraCorta(f.premio)} para el campeón. Te invitan. En cuartos te tocaría $rival. Las peleas cuentan '
-          'en tu récord y en el ranking; si caes, te quedas fuera.',
+          'en tu récord, pero no mueven el ranking: el torneo va aparte. Si pierdes o rechazas una pelea, quedas fuera.',
       'Entrar en el torneo',
       'No entrar',
       (m) {
@@ -4649,6 +4657,7 @@ Manager({
     final GrandPrix? gp = granPrix;
     final League? liga = availableLeagues.where((l) => l.acronym == gp?.liga).firstOrNull;
     if (gp == null || liga == null || gp.terminado) return;
+    gp.firmada = false;
     final String yo = currentFighter.name;
     final String ronda = gp.nombreRonda;
     final List<String> fuera = [gano ? rival.name : yo];
@@ -5862,60 +5871,14 @@ Manager({
   /// Año del último campeonato decidido, para no invitar dos veces.
   int anoDelNacional = 0;
 
-  /// Los mejores de tu país en tu peso que aún no están en las grandes.
-  List<Fighter> _compatriotasParaElNacional() {
-    final Map<String, int> prestigioDe = {for (final l in availableLeagues) l.acronym: l.prestige};
-    final List<Fighter> lista = [
-      for (final f in _globalFighters)
-        if (f.weightClass == currentFighter.weightClass && f.name != currentFighter.name && f.age <= 37 &&
-            paisDe(f) == paisDelJugador &&
-            (prestigioDe[ligaDeEtiqueta(f.leagueTag)] ?? 0) < kPrestigioMaxNacional)
-          f,
-    ]..sort((a, b) => nivelDe(b).compareTo(nivelDe(a)));
-    return lista;
-  }
-
-  /// En septiembre, la invitación.
+  /// Los campeonatos nacionales profesionales no existen (el jugador:
+  /// "quítalos, en realidad eso no existe"): ya no se invita a ninguno. Solo
+  /// se termina el que una partida guardada tuviera a medias.
   void _tickNacional() {
-    // Si la pelea del campeonato se cae por otro lado, el campeonato se acaba.
     if (nacional != null && scheduledFight?.nacional != true) {
       _addSocialNews('${currentFighter.name} se queda fuera del ${nacional!.nombre}.');
       nacional = null;
     }
-    final League? liga = currentLeague;
-    if (month != kMesNacional || anoDelNacional == year || nacional != null) return;
-    if (!isProfessional || pendingEvent != null || _eventCooldown > 0) return;
-    if (scheduledFight != null || currentOffer != null || suspendido || injuredWeeks > 0 || reality != null ||
-        enGrandPrix || isInKots) {
-      return;
-    }
-    if (liga != null && liga.prestige >= kPrestigioMaxNacional) return;
-    final List<Fighter> rivales = _compatriotasParaElNacional();
-    anoDelNacional = year;
-    if (rivales.length < 3) return;
-    final List<Fighter> tres = rivales.take(3).toList();
-    final String pais = paisDelJugador;
-    pendingEvent = RandomEvent(
-      'Campeonato de $pais',
-      'Los cuatro mejores de $pais en tu peso que aún no están en las grandes se juegan el título nacional: '
-          'semifinal y final, peleas oficiales. En semifinal te tocaría ${tres[2].name}. '
-          'El campeón se lleva \$${premioNacional(liga?.basePurse ?? 800)} y la fama en casa.',
-      'Entrar',
-      'No es para mí',
-      (m) {
-        m.nacional = CampeonatoNacional(
-          ano: m.year,
-          pais: pais,
-          peso: m.currentFighter.weightClass,
-          rivalSemifinal: tres[2].name,
-          otroA: tres[0].name,
-          otroB: tres[1].name,
-        );
-        m._programarPeleaNacional(tres[2]);
-        return 'Entras en el campeonato de $pais. Semifinal contra ${tres[2].name}.';
-      },
-      (m) => 'Lo dejas pasar. El título de $pais se lo jugarán otros.',
-    );
   }
 
   void _programarPeleaNacional(Fighter rival) {
@@ -6452,6 +6415,24 @@ Manager({
   /// deberes hechos). La pantalla lo enseña y lo vacía.
   final List<String> avisosDeTemporada = [];
 
+  /// El buzón (lib/buzon.dart): lo que se cuenta sin parar la partida.
+  List<Correo> buzon = [];
+
+  int get buzonSinLeer => buzon.where((c) => !c.leido).length;
+
+  /// Un correo al buzón, el más nuevo arriba. No repite el último.
+  void alBuzon(String de, String texto, {String tipo = 'aviso'}) {
+    if (buzon.isNotEmpty && buzon.first.texto == texto) return;
+    buzon.insert(0, Correo(de: de, texto: texto, tipo: tipo, ano: year, mes: month, dia: week * 2));
+    if (buzon.length > kTopeDelBuzon) buzon.removeRange(kTopeDelBuzon, buzon.length);
+  }
+
+  void leerElBuzon() {
+    for (final c in buzon) {
+      c.leido = true;
+    }
+  }
+
   /// Lo que llevas de temporada.
   MarcadorDeTemporada get marcadorDeTemporada {
     final f = currentFighter;
@@ -6612,7 +6593,7 @@ Manager({
       _addSocialNews(antes.isEmpty
           ? '${currentFighter.name} marca el récord de ${l.siglas}: ${r.valor}, $que.'
           : '${currentFighter.name} supera a $antes y tiene el récord de ${l.siglas}: ${r.valor}, $que.');
-      avisosDeTemporada.add('Récord de ${l.siglas}: $que (${r.valor}). Más reputación.');
+      alBuzon('Récords de ${l.siglas}', 'Récord de ${l.siglas}: $que (${r.valor}). Más reputación.', tipo: 'record');
       _hito(TipoHito.record, 'Récord de ${l.siglas}', detalle: '${nombreDelRecord(r.tipo)}: ${r.valor}.');
     }
     _maybeUnlock('record_breaker', recordsBatidos > 0);
@@ -6802,7 +6783,7 @@ Manager({
           '${titularDeLosExpertos(conmigo: conmigo, total: expertosTotal, gano: gano).toLowerCase()}');
       if (gano && conmigo <= expertosTotal ~/ 3) {
         tiron = (tiron + 2).clamp(0, 100);
-        avisosDeTemporada.add(titularDeLosExpertos(conmigo: conmigo, total: expertosTotal, gano: true));
+        alBuzon('Los expertos', titularDeLosExpertos(conmigo: conmigo, total: expertosTotal, gano: true), tipo: 'expertos');
       }
     }
     if (resultado != 'NC' && !entrenando && vida.conPareja) {
@@ -10861,7 +10842,7 @@ Manager({
         _registrarMovimiento(TipoDeMovimiento.finDelDinero, l, '',
             'Se acaba el dinero del fondo en ${l.name}: vuelve a pagar lo de antes y se habla de despidos.');
         if (currentLeague?.acronym == l.acronym) {
-          avisosDeTemporada.add('${l.name} se queda sin el dinero del fondo: las bolsas vuelven a ser las de antes.');
+          alBuzon(l.name, '${l.name} se queda sin el dinero del fondo: las bolsas vuelven a ser las de antes.', tipo: 'mercado');
         }
       } else if (e.activa && e.bonusPrestigio < 0 && e.hasta > 0 && year >= e.hasta) {
         e
@@ -11881,7 +11862,7 @@ Manager({
     _addSocialNews('${medio.nombre} elige a ${f.name} peleador del mes.');
     _mensaje(medio.nombre, 'Enhorabuena: ${entrenando ? '${f.name} es' : 'eres'} nuestro peleador del mes. '
         'Te mandamos el trofeo esta semana.');
-    avisosDeTemporada.add('Peleador del mes para ${medio.nombre}: más tirón y reputación.');
+    alBuzon(medio.nombre, 'Peleador del mes para ${medio.nombre}: más tirón y reputación.', tipo: 'medios');
   }
 
   /// A veces te invitan a una gala benéfica.
@@ -11979,8 +11960,8 @@ Manager({
     f.morale = (f.morale + 4).clamp(0, 100);
     if (entrenando) entrenador!.confianza = (entrenador!.confianza + 3).clamp(0, 100);
     _maybeUnlock('homework', deberesHechos >= 5);
-    avisosDeTemporada.add('Deberes hechos (${d.foco}): la lección se queda. '
-        '${d.claves.map((k) => kSubSkillNames[k] ?? k).join(' y ')} +1.');
+    alBuzon(kTuEntrenador, 'Deberes hechos (${d.foco}): la lección se queda. '
+        '${d.claves.map((k) => kSubSkillNames[k] ?? k).join(' y ')} +1.', tipo: 'deberes');
   }
 
   /// Revisa los objetivos ya, tras una pelea: no espera a la semana.
@@ -13266,6 +13247,16 @@ Manager({
     }
 
     // ── LIGA SIN RANKS (AFL/sin datos) ───────────────────────────────────────
+    // Sin puesto en la AFL y ya con victorias, la promotora te pone a alguien
+    // del final del top 15: si no, ganar sin parar no te sacaba de los que no
+    // tienen ranking (el jugador: "por mucho que gane me pone con unrankeds").
+    if (allUnrank && isEntryLeague && player.rank == 99) {
+      final int ganadas = _leagueWins();
+      final List<Fighter> abajoDelTop = roster.where((f) => f.rank >= 10 && f.rank <= 15).toList();
+      if (abajoDelTop.isNotEmpty && (ganadas >= 3 || (ganadas >= 2 && rng.nextBool()))) {
+        return abajoDelTop[rng.nextInt(abajoDelTop.length)];
+      }
+    }
     if (allUnrank) {
       roster.sort((a, b) {
         final sA = a.striking + a.grappling + a.cardio + a.power + a.chin;
@@ -14187,6 +14178,7 @@ Manager({
         _enviar(rivalAlFirmar(variador, rival: rival, eraRival: rivals.contains(rival)));
       }
       _fechaTrasLaSuspension(currentOffer!);
+      if (currentOffer!.granPrix) granPrix?.firmada = true;
       _romperConCompanero(currentOffer!.opponent);
       if (currentOffer!.opponent.rank == 0) {
         vaPorElDobleCinturon = false;
@@ -15165,6 +15157,13 @@ Manager({
           } else {
             _addSocialNews("${currentFighter.name} gana a un rankeado pero aún necesita más victorias para entrar al top.");
           }
+        } else if (currentLeague!.acronym == 'AFL' && winsInLeague >= 3) {
+          // En la AFL, tres victorias bastan para entrar al final del top 15.
+          for (final f in roster) {
+            if (f.name != currentFighter.name && f.rank == 15) f.rank = 99;
+          }
+          currentFighter.rank = 15;
+          _addSocialNews("${currentFighter.name} suma $winsInLeague victorias en ${currentLeague!.name} y entra en el top 15 (#15).");
         } else {
           _addSocialNews("${currentFighter.name} suma victoria en ${currentLeague!.name} pero el rival no está rankeado — sin movimiento en el ranking.");
         }
@@ -15767,9 +15766,10 @@ Manager({
     if (decisionPolemica) _reaccionarAPolemica(opponent, playerWon);
 
     // Un empate no mueve el ranking ni el cinturón: el campeón retiene.
-    if (peleaEnOtroPeso || peleaDeHoy?.superpelea == true) {
+    if (peleaEnOtroPeso || peleaDeHoy?.superpelea == true || peleaDeHoy?.granPrix == true) {
       // Una pelea de una noche en otro peso no mueve el ranking de ninguna de
-      // las dos categorías. El récord del rival, sí.
+      // las dos categorías. El récord del rival, sí. Tampoco las del torneo:
+      // van aparte (el jugador: "los torneos no deben subirte en el ranking").
       final Fighter rival = delMundo(opponent.name) ?? opponent;
       if (!isDraw && !sinResultado) {
         if (playerWon) {
