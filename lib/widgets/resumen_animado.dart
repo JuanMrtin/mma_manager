@@ -13,7 +13,7 @@
 // las frases". Con "reducir movimiento", cada momento se queda en su instante
 // más fuerte, sin temblores ni sonidos, y se pasa tocando.
 import 'dart:math';
-import 'dart:ui' as ui show Gradient, PointMode;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -2297,14 +2297,18 @@ class _Escena extends CustomPainter {
     );
     final Random rnd = Random(23);
     const Color silueta = Color(0xFF080306);
-    final Paint cuerpo = Paint()..color = silueta;
+    // Tan cerca de la cámara, fuera de foco.
+    final Paint cuerpo = Paint()
+      ..color = silueta
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.2);
     final Paint luz = Paint()
-      ..color = Marca.oroClaro.withValues(alpha: 0.28)
+      ..color = Marca.oroClaro.withValues(alpha: 0.3)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.6
-      ..strokeCap = StrokeCap.round;
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.4);
     for (int i = 0; i < 9; i++) {
-      final double radio = s.width * (0.042 + rnd.nextDouble() * 0.02);
+      final double radio = s.width * (0.05 + rnd.nextDouble() * 0.024);
       final double x = s.width * (-0.06 + i * 0.145) + (rnd.nextDouble() - 0.5) * 18 + par.dx;
       final double y = arriba + radio * (1.0 + rnd.nextDouble() * 1.0);
       final bool movil = rnd.nextDouble() < 0.32;
@@ -2361,28 +2365,14 @@ class _Escena extends CustomPainter {
           stops: const [0, 0.45, 1],
         ).createShader(cajaBrillo),
     );
-    // Las gradas: filas de público, más oscuras y pequeñas cuanto más lejos;
-    // alguna cara cogida por la luz.
-    final Random rnd = Random(7);
-    final Paint gente = Paint();
-    for (int fila = 0; fila < 9; fila++) {
-      final double lejos = 1 - fila / 8;
-      final double y = h * (0.13 + fila * 0.042) + par.dy * (1 - lejos * 0.5);
-      final double radio = 2.0 + fila * 0.55;
-      final double dx = par.dx * (0.35 + 0.4 * (1 - lejos));
-      final Color base = Color.lerp(const Color(0xFF170B10), const Color(0xFF2A1820), 1 - lejos)!;
-      for (double x = (fila.isOdd ? radio * 1.3 : 0) - 40; x < w + 40; x += radio * 2.7) {
-        final double jx = (rnd.nextDouble() - 0.5) * radio, jy = (rnd.nextDouble() - 0.5) * radio * 0.8;
-        final double luz = (1 - ((x - w / 2).abs() / (w * 0.75))).clamp(0.0, 1.0);
-        final bool cara = rnd.nextDouble() < 0.16;
-        gente.color = cara
-            ? Color.lerp(base, const Color(0xFF9A6A55), 0.25 + 0.35 * luz * (1 - lejos * 0.6))!
-            : Color.lerp(base, AppColors.cardHigh, luz * 0.4 * (1 - lejos * 0.5))!;
-        final Offset c = Offset(x + jx + dx, y + jy);
-        canvas.drawOval(Rect.fromCenter(center: c + Offset(0, radio * 1.8), width: radio * 3.1, height: radio * 2), gente);
-        canvas.drawCircle(c, radio, gente);
-      }
-    }
+    // Las gradas, desenfocadas como las saca la cámara que enfoca la jaula.
+    final ui.Image gradas = _lasGradas(s);
+    canvas.drawImageRect(
+      gradas,
+      Rect.fromLTWH(0, 0, gradas.width.toDouble(), gradas.height.toDouble()),
+      Rect.fromLTWH(-_margenGradas + par.dx * 0.5, h * 0.105 + par.dy * 0.75, w + 2 * _margenGradas, h * _altoGradas),
+      Paint()..filterQuality = FilterQuality.low,
+    );
     // Los flashes de los móviles; en lo gordo, más.
     final Random flashes = Random(11);
     for (int i = 0; i < 46; i++) {
@@ -2391,8 +2381,13 @@ class _Escena extends CustomPainter {
       final double ciclo = (f.seg * frecuencia * (1 + 3 * f.bullicio) + fase) % 1;
       if (ciclo > 0.05 + 0.05 * f.bullicio) continue;
       final double a = 1 - ciclo / (0.05 + 0.05 * f.bullicio);
-      canvas.drawCircle(p + par * 0.5, 7, Paint()..color = Colors.white.withValues(alpha: 0.18 * a));
-      canvas.drawCircle(p + par * 0.5, 1.6, Paint()..color = Colors.white.withValues(alpha: 0.9 * a));
+      // Desenfocado, el flash es un círculo de luz con el borde marcado.
+      canvas.drawCircle(p + par * 0.5, 6.5, Paint()..color = Colors.white.withValues(alpha: 0.16 * a));
+      canvas.drawCircle(p + par * 0.5, 6.5, Paint()
+        ..color = Colors.white.withValues(alpha: 0.12 * a)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1);
+      canvas.drawCircle(p + par * 0.5, 1.8, Paint()..color = Colors.white.withValues(alpha: 0.9 * a));
     }
     // El anillo de pantallas que rodea la jaula, con la marca corriendo.
     final double yLed = h * 0.5 + par.dy * 0.6, alto = max(6.0, h * 0.02);
@@ -2449,6 +2444,19 @@ class _Escena extends CustomPainter {
           ).createShader(Rect.fromLTRB(0, yFoco, w, suelo)),
       );
     }
+    // El polvo que flota en la luz.
+    final Random motas = Random(5);
+    final Paint mota = Paint();
+    final double altoPolvo = max(1.0, suelo - yFoco - 30);
+    for (int i = 0; i < 40; i++) {
+      final double x0 = motas.nextDouble() * w, y0 = motas.nextDouble();
+      final double vel = 3 + motas.nextDouble() * 7, fase = motas.nextDouble() * 6, tam = 0.6 + motas.nextDouble() * 1.1;
+      final double y = yFoco + 30 + (y0 * altoPolvo - f.seg * vel) % altoPolvo;
+      final double x = x0 + sin(f.seg * 0.5 + fase) * 7 + par.dx * 0.7;
+      final double cerca = 1 - ((x - w / 2).abs() / (w * 0.5)).clamp(0.0, 1.0);
+      mota.color = Marca.oroClaro.withValues(alpha: 0.08 + 0.26 * cerca);
+      canvas.drawCircle(Offset(x, y), tam, mota);
+    }
     // La parrilla del techo y sus focos.
     canvas.drawRect(Rect.fromLTWH(0, yFoco - 6, w, 12), Paint()..color = const Color(0xFF0A0508));
     final Paint celosia = Paint()
@@ -2476,6 +2484,77 @@ class _Escena extends CustomPainter {
       canvas.drawCircle(l, 6.5, Paint()..color = Marca.tinta);
       canvas.drawCircle(l, 4.2, Paint()..color = const Color(0xFFFFFBE6));
     }
+  }
+
+  /// Las gradas, pintadas una vez por tamaño de pantalla (son lo más caro del
+  /// fondo) y desenfocadas: la cámara enfoca la jaula.
+  static ui.Image? _gradas;
+  static Size _gradasDe = Size.zero;
+  static const double _margenGradas = 60, _altoGradas = 0.44;
+
+  static ui.Image _lasGradas(Size s) {
+    final ui.Image? hecha = _gradas;
+    if (hecha != null && _gradasDe == s) return hecha;
+    const double escala = 2;
+    final double w = s.width + 2 * _margenGradas, h = s.height * _altoGradas;
+    final ui.PictureRecorder grabadora = ui.PictureRecorder();
+    final Canvas c = Canvas(grabadora);
+    c.scale(escala);
+    c.saveLayer(Rect.fromLTWH(0, 0, w, h), Paint()..imageFilter = ui.ImageFilter.blur(sigmaX: 1.3, sigmaY: 1.3));
+    final Random rnd = Random(7);
+    const List<Color> ropa = [
+      Color(0xFF1C1418), Color(0xFF2E1219), Color(0xFF151A2C), Color(0xFF2A2320),
+      Color(0xFF3B3337), Color(0xFF52161F), Color(0xFF232823),
+    ];
+    // Los pasillos, con sus escaleras iluminadas.
+    final List<double> pasillos = [for (final double k in const [0.1, 0.36, 0.64, 0.9]) w * k];
+    final Paint p = Paint();
+    for (int fila = 0; fila < 11; fila++) {
+      final double cerca = fila / 10;
+      final double y = h * (0.05 + fila * 0.085);
+      final double radio = 1.7 + cerca * 3.1;
+      final double paso = radio * 2.85;
+      final double hueco = radio * 2.2;
+      for (final double px in pasillos) {
+        p.color = Marca.brasa.withValues(alpha: 0.35 + 0.3 * cerca);
+        c.drawCircle(Offset(px, y + radio * 2.6), 0.6 + cerca * 0.8, p);
+      }
+      for (double x = (fila.isOdd ? paso / 2 : 0) - paso; x < w + paso; x += paso * (0.9 + rnd.nextDouble() * 0.2)) {
+        final int queRopa = rnd.nextInt(ropa.length), quePiel = rnd.nextInt(_pieles.length);
+        final double azar = rnd.nextDouble(), jy = (rnd.nextDouble() - 0.5) * radio * 0.6;
+        if (pasillos.any((px) => (x - px).abs() < hueco)) continue;
+        final double luz = (1 - ((x - w / 2).abs() / (w * 0.6))).clamp(0.0, 1.0);
+        final double k = (0.2 + 0.8 * luz) * (0.4 + 0.6 * cerca);
+        final Offset cabeza = Offset(x, y + jy);
+        // Los brazos arriba, en las filas de cerca.
+        if (cerca > 0.4 && azar < 0.09) {
+          p
+            ..color = Color.lerp(const Color(0xFF0A0507), _pieles[quePiel], 0.25 * k)!
+            ..strokeWidth = radio * 0.55
+            ..strokeCap = StrokeCap.round;
+          c.drawLine(cabeza + Offset(radio * 1.1, radio * 1.2), cabeza + Offset(radio * 1.7, -radio * 1.6), p);
+        }
+        p.color = Color.lerp(const Color(0xFF080305), ropa[queRopa], 0.25 + 0.6 * k)!;
+        c.drawRRect(
+            RRect.fromRectAndRadius(
+                Rect.fromCenter(center: cabeza + Offset(0, radio * 2.1), width: radio * 3.1, height: radio * 2.4),
+                Radius.circular(radio * 1.1)),
+            p);
+        p.color = Color.lerp(const Color(0xFF0A0507), _pieles[quePiel], 0.18 + 0.5 * k)!;
+        c.drawCircle(cabeza, radio, p);
+        // La luz del octógono en el pelo.
+        p.color = Marca.oroClaro.withValues(alpha: 0.25 * k);
+        c.drawCircle(cabeza + Offset(0, -radio * 0.45), radio * 0.55, p);
+      }
+    }
+    c.restore();
+    final ui.Picture dibujo = grabadora.endRecording();
+    final ui.Image imagen = dibujo.toImageSync((w * escala).ceil(), (h * escala).ceil());
+    dibujo.dispose();
+    _gradas?.dispose();
+    _gradas = imagen;
+    _gradasDe = s;
+    return imagen;
   }
 
   /// El nombre de la lona, de la marca.
@@ -2512,7 +2591,7 @@ class _Escena extends CustomPainter {
       lona,
       Paint()
         ..shader = RadialGradient(
-          colors: [Color.lerp(AppColors.cardHigh, Marca.oroClaro, 0.06)!, AppColors.card, AppColors.bg],
+          colors: const [Color(0xFF4A3E42), Color(0xFF2B2126), Color(0xFF140C10)],
           stops: const [0, 0.55, 1],
         ).createShader(cajaLona),
     );
@@ -2520,7 +2599,7 @@ class _Escena extends CustomPainter {
     canvas.drawOval(
       Rect.fromCenter(center: Offset.zero, width: 2.4, height: 0.56),
       Paint()
-        ..color = Marca.oroClaro.withValues(alpha: 0.1)
+        ..color = Marca.oroClaro.withValues(alpha: 0.13)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.16),
     );
     // El logo de la lona: la jaula de oro y el nombre, tumbados en el suelo.
@@ -2540,10 +2619,30 @@ class _Escena extends CustomPainter {
       text: TextSpan(text: 'BESTAR', style: AppTheme.display(size: 40, color: Marca.oro.withValues(alpha: 0.34), spacing: 4)),
       textDirection: TextDirection.ltr,
     )..layout();
+    // Los emblemas de los lados.
+    for (final double x in const [-1.1, 1.1]) {
+      final Offset e = Offset(x, 0.12);
+      canvas.drawPath(Marca.octogono(e, 0.2), Paint()..color = Marca.tinta.withValues(alpha: 0.3));
+      canvas.drawPath(
+        Marca.octogono(e, 0.2),
+        Paint()
+          ..color = Marca.oro.withValues(alpha: 0.22)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.025,
+      );
+    }
     final double k = 0.6 / letrero.width;
     canvas.scale(k);
     letrero.paint(canvas, Offset(-letrero.width / 2, -letrero.height / 2));
     canvas.restore();
+    // La línea de dentro, a un palmo de la reja.
+    canvas.drawPath(
+      Path()..addPolygon([for (final p in v) p * 0.93], true),
+      Paint()
+        ..color = Marca.oro.withValues(alpha: 0.2)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.01,
+    );
     // El borde acolchado de delante, con su tira de luz.
     canvas.drawPoints(
       ui.PointMode.polygon,
@@ -2568,29 +2667,99 @@ class _Escena extends CustomPainter {
     final List<Offset> abajo = [for (final i in [3, 4, 5, 6, 7, 0]) _vertice(i)];
     final List<Offset> arriba = [for (final p in abajo) p - const Offset(0, _altoReja)];
     final Path panel = Path()..addPolygon([...abajo, ...arriba.reversed], true);
-    canvas.drawPath(panel, Paint()..color = Colors.black.withValues(alpha: 0.22));
+    canvas.drawPath(panel, Paint()..color = Colors.black.withValues(alpha: 0.26));
     canvas.save();
     canvas.clipPath(panel);
+    // La malla: el alambre en sombra y, encima, el brillo de los focos, más
+    // fuerte en el centro, donde da la luz.
+    final Paint sombraMalla = Paint()
+      ..color = Colors.black.withValues(alpha: 0.35)
+      ..strokeWidth = 0.009;
     final Paint malla = Paint()
-      ..color = AppColors.silver.withValues(alpha: 0.09)
-      ..strokeWidth = 0.006;
-    for (double d = -3.2; d < 3.2; d += 0.07) {
-      canvas.drawLine(Offset(d, -1.6), Offset(d + 1.8, 0.4), malla);
-      canvas.drawLine(Offset(d, -1.6), Offset(d - 1.8, 0.4), malla);
+      ..shader = ui.Gradient.linear(
+        const Offset(-_radioLona, 0),
+        const Offset(_radioLona, 0),
+        [
+          AppColors.silver.withValues(alpha: 0.04),
+          AppColors.silver.withValues(alpha: 0.17),
+          AppColors.silver.withValues(alpha: 0.04),
+        ],
+        const [0, 0.5, 1],
+      )
+      ..strokeWidth = 0.005;
+    for (final Paint q in [sombraMalla, malla]) {
+      final Offset d = q == sombraMalla ? const Offset(0.004, 0.006) : Offset.zero;
+      for (double x = -3.2; x < 3.2; x += 0.07) {
+        canvas.drawLine(Offset(x, -1.6) + d, Offset(x + 1.8, 0.4) + d, q);
+        canvas.drawLine(Offset(x, -1.6) + d, Offset(x - 1.8, 0.4) + d, q);
+      }
     }
     canvas.restore();
-    final Paint poste = Paint()
-      ..color = AppColors.cardHigh
-      ..strokeWidth = 0.045;
-    for (int i = 0; i < abajo.length; i++) {
-      canvas.drawLine(abajo[i], arriba[i], poste);
+    // Las almohadillas de abajo, con la jaula de oro en cada panel.
+    final List<Offset> tope = [for (final p in abajo) p - const Offset(0, 0.13)];
+    canvas.drawPath(
+      Path()..addPolygon([...abajo, ...tope.reversed], true),
+      Paint()
+        ..shader = ui.Gradient.linear(
+          const Offset(0, -0.9),
+          const Offset(0, 0.2),
+          [const Color(0xFF241419), const Color(0xFF0B0507)],
+        ),
+    );
+    canvas.drawPoints(
+      ui.PointMode.polygon,
+      tope,
+      Paint()
+        ..color = Marca.oro.withValues(alpha: 0.55)
+        ..strokeWidth = 0.008,
+    );
+    for (int i = 0; i < abajo.length - 1; i++) {
+      jaulaDeOro(canvas, (tope[i] + abajo[i + 1] + tope[i + 1] + abajo[i]) / 4, 0.05);
     }
+    // Los postes, acolchados en negro con su banda de oro.
+    for (int i = 0; i < abajo.length; i++) {
+      final Offset b = abajo[i], t = arriba[i];
+      canvas.drawLine(b, t, Paint()
+        ..color = Marca.tinta
+        ..strokeWidth = 0.072
+        ..strokeCap = StrokeCap.round);
+      canvas.drawLine(b, t, Paint()
+        ..shader = ui.Gradient.linear(
+          b - const Offset(0.03, 0),
+          b + const Offset(0.03, 0),
+          [const Color(0xFF3A2A30), const Color(0xFF1A1014), const Color(0xFF0C0608)],
+          const [0, 0.45, 1],
+        )
+        ..strokeWidth = 0.056);
+      canvas.drawLine(t + const Offset(0, 0.09), t + const Offset(0, 0.15), Paint()
+        ..color = Marca.oro.withValues(alpha: 0.8)
+        ..strokeWidth = 0.056);
+    }
+    // El larguero de arriba, acolchado en rojo, con la luz encima.
     canvas.drawPoints(
       ui.PointMode.polygon,
       arriba,
       Paint()
-        ..color = AppColors.cageRed.withValues(alpha: 0.85)
-        ..strokeWidth = 0.055
+        ..color = Marca.tinta
+        ..strokeWidth = 0.078
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+    canvas.drawPoints(
+      ui.PointMode.polygon,
+      arriba,
+      Paint()
+        ..color = AppColors.cageRed.withValues(alpha: 0.92)
+        ..strokeWidth = 0.058
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+    canvas.drawPoints(
+      ui.PointMode.polygon,
+      [for (final p in arriba) p - const Offset(0, 0.014)],
+      Paint()
+        ..color = Colors.white.withValues(alpha: 0.24)
+        ..strokeWidth = 0.012
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round,
     );
@@ -2608,6 +2777,16 @@ class _Escena extends CustomPainter {
         ..color = Colors.black.withValues(alpha: fuerza)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.025),
     );
+    for (final Offset pie in [h.pieD, h.pieT]) {
+      final double sobre = -pie.dy;
+      if (sobre > 0.12) continue;
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(pie.dx + 0.012, 0.004), width: 0.15, height: 0.032),
+        Paint()
+          ..color = Colors.black.withValues(alpha: 0.5 * (1 - sobre / 0.12))
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.01),
+      );
+    }
   }
 
   /// Hacia delante del cuerpo, para un hueso que baja de [a] a [b] (el muslo,
@@ -2673,8 +2852,8 @@ class _Escena extends CustomPainter {
   static Path _tronco(_Huesos h, {double mas = 0}) {
     final Offset eje = h.cuello - h.cadera;
     final Offset f = _delante(h.cuello, h.cadera, h.mira);
-    const List<(double, double)> pecho = [(0, 0.062), (0.28, 0.055), (0.55, 0.072), (0.74, 0.084), (0.9, 0.07), (1, 0.044)];
-    const List<(double, double)> espalda = [(0, 0.072), (0.3, 0.056), (0.6, 0.07), (0.8, 0.084), (0.94, 0.068), (1, 0.04)];
+    const List<(double, double)> pecho = [(0, 0.066), (0.28, 0.058), (0.55, 0.077), (0.74, 0.091), (0.9, 0.076), (1, 0.046)];
+    const List<(double, double)> espalda = [(0, 0.076), (0.3, 0.058), (0.6, 0.075), (0.8, 0.093), (0.94, 0.074), (1, 0.042)];
     final List<Offset> delante = [for (final (double s, double w) in pecho) h.cadera + eje * s + f * (w + mas)];
     final List<Offset> detras = [for (final (double s, double w) in espalda.reversed) h.cadera + eje * s - f * (w + mas)];
     final Path p = Path()..moveTo(delante.first.dx, delante.first.dy);
@@ -2687,110 +2866,160 @@ class _Escena extends CustomPainter {
     return p..close();
   }
 
-  /// La pintura con volumen de una pieza: más clara por el lado de los focos y
-  /// en sombra por el otro, como un cilindro.
-  static Paint _conLuz(Offset centro, Offset normal, double ancho, Color color) {
-    final Offset n = normal.dx * _luz.dx + normal.dy * _luz.dy >= 0 ? normal : -normal;
-    return Paint()
-      ..shader = ui.Gradient.linear(
-        centro + n * (ancho * 0.55),
-        centro - n * (ancho * 0.55),
-        [Color.lerp(color, Colors.white, 0.24)!, color, Color.lerp(color, Marca.tinta, 0.38)!],
-        const [0, 0.42, 1],
-      );
+  /// La luz de los focos para el sombreado de dibujo: la forma, corrida hacia
+  /// la luz, deja la franja de sombra al otro lado (abajo y a la derecha).
+  static const Offset _haciaLaLuz = Offset(-0.021, -0.017);
+
+  /// El color en sombra: hacia el vino de la tinta, no hacia el gris.
+  static Color _enSombra(Color c) => Color.lerp(c, const Color(0xFF2A0F1A), 0.40)!;
+
+  /// El filo encendido por los focos, cálido como su luz.
+  static Color _enLuz(Color c) => Color.lerp(c, const Color(0xFFFFE6B0), 0.36)!;
+
+  /// Pinta [u] (ya recortado a [u]) en tres tonos, como un dibujo: el filo de
+  /// luz arriba, el color y la franja de sombra al otro lado. Cada franja es
+  /// la forma corrida, así que no hay costuras entre piezas. Lo de dentro de un
+  /// recorte más pequeño (el pantalón en la cintura) se sombrea igual
+  /// llamándolo con ese recorte puesto.
+  static void _sombrear(Canvas c, Path u, Color color, [double sombra = 1]) {
+    c.drawPaint(Paint()..color = _enLuz(color));
+    c.save();
+    c.clipPath(u.shift(const Offset(0.0032, 0.0105)));
+    c.drawPaint(Paint()..color = _enSombra(color));
+    c.drawPath(u.shift(_haciaLaLuz * sombra), Paint()..color = color);
+    c.restore();
+  }
+
+  /// Una capa del luchador con el estilo de la marca, el del puño del icono:
+  /// contorno de tinta, color plano en dos tonos y el filo de luz de los focos
+  /// arriba. Las piezas se pintan como una sola, así que no se ven juntas en las
+  /// rodillas ni en los codos. [dentro] pinta lo que va encima (rayas, costuras,
+  /// brillo), ya recortado a la capa.
+  static void _capa(Canvas c, List<(Path, Path)> piezas, Color tinta, Color color,
+      {void Function(Path u)? dentro, Path? soloBorde}) {
+    final Paint borde = Paint()..color = tinta;
+    if (soloBorde != null) {
+      c.save();
+      c.clipPath(soloBorde);
+    }
+    for (final (_, b) in piezas) {
+      c.drawPath(b, borde);
+    }
+    if (soloBorde != null) c.restore();
+    final Path u = Path();
+    for (final (f, _) in piezas) {
+      u.addPath(f, Offset.zero);
+    }
+    c.save();
+    c.clipPath(u);
+    _sombrear(c, u, color);
+    dentro?.call(u);
+    c.restore();
   }
 
   /// Un luchador, por capas: lo de lejos, el tronco y la cabeza, lo de cerca.
-  /// Cada cadena (pierna, brazo, tronco) pinta primero el contorno de todas
-  /// sus piezas y luego el relleno, para que no se vean las juntas. Con
-  /// [soloBrazo], solo el brazo de delante (el que pasa por encima del otro);
-  /// con [soloCabeza], solo la cabeza (la que asoma atrapada entre las piernas
-  /// del otro). [duele] (0-1) se le ve en la cara.
+  /// Con [soloBrazo], solo el brazo de delante (el que pasa por encima del
+  /// otro); con [soloCabeza], solo la cabeza (la que asoma atrapada entre las
+  /// piernas del otro). [duele] (0-1) se le ve en la cara.
   void _luchador(Canvas c, _Huesos h, _Aspecto a, double duele, {bool soloBrazo = false, bool soloCabeza = false}) {
-    const double o = 0.015;
+    const double o = 0.017;
     final double mira = h.mira;
-    final Paint contorno = Paint()..color = a.contorno;
+    final Color tinta = a.contorno;
 
-    // Una pieza: su forma, el contorno y el color.
-    (Path, Path, Paint) pieza(Offset p, Offset q, double wa, double wb, Color color,
-        {double bulto = 0, double donde = 0.4, bool porDelante = true, bool plano = false}) {
-      final Offset n = _delante(p, q, mira);
-      return (
-        _forma(p, q, wa, wb, mira, bulto: bulto, donde: donde, porDelante: porDelante, mas: o, plano: plano),
-        _forma(p, q, wa, wb, mira, bulto: bulto, donde: donde, porDelante: porDelante, plano: plano),
-        _conLuz(Offset.lerp(p, q, 0.5)!, n, (wa + wb) / 2, color),
-      );
+    // Una pieza: su forma y la misma engordada por el contorno.
+    (Path, Path) pieza(Offset p, Offset q, double wa, double wb,
+            {double bulto = 0, double donde = 0.4, bool porDelante = true, bool plano = false}) =>
+        (
+          _forma(p, q, wa, wb, mira, bulto: bulto, donde: donde, porDelante: porDelante, plano: plano),
+          _forma(p, q, wa, wb, mira, bulto: bulto, donde: donde, porDelante: porDelante, mas: o, plano: plano),
+        );
+
+    Paint trazo(Color color, double grueso) => Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = grueso
+      ..strokeCap = StrokeCap.round;
+
+    Offset dir(Offset p, Offset q) {
+      final Offset d = q - p;
+      return d.distance < 1e-6 ? const Offset(0, 1) : d / d.distance;
     }
 
-    void cadena(List<(Path, Path, Paint)> piezas, {List<void Function()> encima = const []}) {
-      for (final (borde, _, _) in piezas) {
-        c.drawPath(borde, contorno);
+    // ── La pierna: muslo, rodilla, gemelo y pie de una pieza; encima, el
+    // pantalón de pelea con su franja y su ribete.
+    void pierna(Offset rodilla, Offset pie, Offset punta, bool lejos) {
+      Color tono(Color x) => lejos ? _lejos(x) : x;
+      final Offset talon = pie - (punta - pie) * 0.35;
+      final (Path, Path) muslo = pieza(h.cadera, rodilla, 0.132, 0.082, bulto: 0.018, donde: 0.36);
+      final (Path, Path) espinilla = pieza(rodilla, pie, 0.08, 0.044, bulto: 0.024, donde: 0.3, porDelante: false);
+      final (Path, Path) pieP = pieza(talon, punta, 0.052, 0.032, bulto: 0.004, donde: 0.3);
+      if (a.arbitro) {
+        _capa(c, [pieP], tinta, tono(a.pies));
+        _capa(c, [muslo, espinilla], tinta, tono(a.piernas));
+        return;
       }
-      for (final (_, forma, pintura) in piezas) {
-        c.drawPath(forma, pintura);
+      final Offset uM = dir(h.cadera, rodilla), uE = dir(rodilla, pie);
+      _capa(c, [muslo, espinilla, pieP], tinta, tono(a.piel), dentro: (_) {
+        // El tendón del tobillo, apenas una línea.
+        final Offset nE = _delante(rodilla, pie, mira);
+        c.drawLine(pie - uE * 0.06 - nE * 0.012, pie - uE * 0.012 - nE * 0.016, trazo(_enSombra(tono(a.piel)), 0.005));
+      });
+      // El pantalón: ancho, recto abajo y hasta medio muslo. Sin contorno por
+      // encima de la cadera, que ahí se junta con la cintura.
+      final Offset bajo = Offset.lerp(h.cadera, rodilla, 0.58)!;
+      final Offset n = _delante(h.cadera, rodilla, mira);
+      final Path debajo = Path()
+        ..addPolygon([h.cadera + n, h.cadera - n, h.cadera - n + uM, h.cadera + n + uM], true);
+      _capa(c, [pieza(h.cadera - uM * 0.02, bajo, 0.142, 0.146, plano: true)], tinta, tono(a.calzon), soloBorde: debajo,
+          dentro: (_) {
+        // La franja del lateral, de la cintura al bajo, y el ribete del bajo.
+        final Paint luz = trazo(tono(a.calzonLuz), 0.016)..strokeCap = StrokeCap.butt;
+        c.drawLine(h.cadera - uM * 0.04 - n * 0.006, bajo - n * 0.012, luz);
+        final Offset b = bajo - uM * 0.012;
+        c.drawLine(b + n * 0.075, b - n * 0.075, trazo(tono(a.calzonLuz), 0.013)..strokeCap = StrokeCap.butt);
+      });
+    }
+
+    // ── El brazo: hombro, bíceps y antebrazo de una pieza, y el guante de MMA
+    // (acolchado, con los nudillos, la cincha y el brillo del cuero).
+    void brazo(Offset codo, Offset puno, bool lejos) {
+      Color tono(Color x) => lejos ? _lejos(x) : x;
+      final Offset u = dir(codo, puno);
+      final Offset nG = Offset(-u.dy, u.dx);
+      final (Path, Path) arriba = pieza(h.hombro, codo, 0.1, 0.064, bulto: 0.014, donde: 0.42);
+      final (Path, Path) ante = pieza(codo, puno, 0.068, 0.05, bulto: 0.012, donde: 0.28);
+      if (a.arbitro) {
+        _capa(c, [ante], tinta, tono(a.piel));
+        _capa(c, [arriba], tinta, tono(a.camisa));
+        _capa(c, [pieza(puno - u * 0.006, puno + u * 0.02, 0.048, 0.046)], tinta, tono(a.guante));
+        return;
       }
-      for (final (_, forma, _) in piezas) {
-        _cenital(c, forma);
-      }
-      for (final e in encima) {
-        e();
-      }
-    }
-
-    // El guante de MMA: acolchado en los nudillos y la cincha de la muñeca.
-    List<(Path, Path, Paint)> guante(Offset codo, Offset puno, Color color) {
-      final Offset d = puno - codo;
-      final Offset u = d.distance < 1e-6 ? const Offset(0, 1) : d / d.distance;
-      if (a.arbitro) return [pieza(puno - u * 0.006, puno + u * 0.018, 0.046, 0.044, color)];
-      return [pieza(puno - u * 0.026, puno + u * 0.026, 0.07, 0.074, color)];
-    }
-
-    void cincha(Offset codo, Offset puno, Color color) {
-      if (a.arbitro) return;
-      final Offset d = puno - codo;
-      final Offset u = d.distance < 1e-6 ? const Offset(0, 1) : d / d.distance;
-      final Offset n = Offset(-u.dy, u.dx), p = puno - u * 0.022;
-      c.drawLine(p - n * 0.03, p + n * 0.03, Paint()
-        ..color = color
-        ..strokeWidth = 0.016
-        ..strokeCap = StrokeCap.round);
-    }
-
-    List<(Path, Path, Paint)> brazo(Offset codo, Offset puno, Color piel, Color manga, Color colorGuante) => [
-          pieza(h.hombro, codo, 0.084, 0.06, a.arbitro ? manga : piel, bulto: 0.01, donde: 0.45),
-          pieza(codo, puno, 0.062, 0.046, piel, bulto: 0.008, donde: 0.25),
-          ...guante(codo, puno, colorGuante),
-        ];
-
-    List<(Path, Path, Paint)> pierna(Offset rodilla, Offset pie, Offset punta, Color piel, Color pantalon, Color pies) {
-      final Offset talon = pie - (punta - pie) * 0.3;
-      return [
-        pieza(h.cadera, rodilla, 0.122, 0.078, a.arbitro ? pantalon : piel, bulto: 0.014, donde: 0.35),
-        pieza(rodilla, pie, 0.076, 0.046, a.arbitro ? pantalon : piel, bulto: 0.02, donde: 0.3, porDelante: false),
-        pieza(talon, punta, 0.05, 0.03, pies),
-        // El pantalón de pelea: ancho, recto abajo y hasta medio muslo.
-        if (!a.arbitro) pieza(h.cadera, Offset.lerp(h.cadera, rodilla, 0.56)!, 0.132, 0.134, pantalon, plano: true),
-      ];
-    }
-
-    // El ribete del bajo del pantalón.
-    void rayaDelPantalon(Offset rodilla, Color color) {
-      if (a.arbitro) return;
-      final Offset bajo = Offset.lerp(h.cadera, rodilla, 0.56)!;
-      final Offset n = _delante(h.cadera, rodilla, mira), u = (rodilla - h.cadera) / (rodilla - h.cadera).distance;
-      final Offset b = bajo - u * 0.012;
-      c.drawLine(b + n * 0.062, b - n * 0.062, Paint()
-        ..color = color
-        ..strokeWidth = 0.014);
-    }
-
-    void brazoDelante() {
-      cadena(brazo(h.codoD, h.punoD, a.piel, a.camisa, a.guante),
-          encima: [() => cincha(h.codoD, h.punoD, a.calzonLuz)]);
+      _capa(c, [arriba, ante], tinta, tono(a.piel), dentro: (_) {
+        // El deltoides: la línea donde el hombro se junta con el brazo.
+        final Offset uB = dir(h.hombro, codo), nB = _delante(h.hombro, codo, mira);
+        c.drawLine(h.hombro + uB * 0.07 + nB * 0.03, h.hombro + uB * 0.04 - nB * 0.01,
+            trazo(_enSombra(tono(a.piel)), 0.006));
+      });
+      _capa(c, [pieza(puno - u * 0.03, puno + u * 0.034, 0.076, 0.084, bulto: 0.004, donde: 0.6)], tinta, tono(a.guante),
+          dentro: (_) {
+        final Color costura = _enSombra(tono(a.guante));
+        // Los nudillos acolchados y los dedos que asoman.
+        final Offset nud = puno + u * 0.014;
+        c.drawLine(nud + nG * 0.034, nud - nG * 0.034, trazo(costura, 0.006));
+        for (final double k in const [-0.014, 0.0, 0.014]) {
+          c.drawLine(puno + u * 0.02 + nG * k, puno + u * 0.032 + nG * k, trazo(costura, 0.004));
+        }
+        // La cincha de la muñeca, del color claro de la esquina.
+        final Offset m = puno - u * 0.02;
+        c.drawLine(m + nG * 0.045, m - nG * 0.045, trazo(tono(a.calzonLuz), 0.017)..strokeCap = StrokeCap.butt);
+        // El brillo del cuero.
+        c.drawOval(Rect.fromCenter(center: puno + u * 0.006 + _luz * 0.022, width: 0.026, height: 0.016),
+            Paint()..color = Colors.white.withValues(alpha: lejos ? 0.22 : 0.45));
+      });
     }
 
     if (soloBrazo) {
-      brazoDelante();
+      brazo(h.codoD, h.punoD, false);
       return;
     }
     if (soloCabeza) {
@@ -2798,63 +3027,57 @@ class _Escena extends CustomPainter {
       return;
     }
     // Detrás: la pierna y el brazo de lejos.
-    cadena(pierna(h.rodillaT, h.pieT, h.puntaT, _lejos(a.piel), _lejos(a.arbitro ? a.piernas : a.calzon), _lejos(a.pies)),
-        encima: [() => rayaDelPantalon(h.rodillaT, _lejos(a.calzonLuz))]);
-    cadena(brazo(h.codoT, h.punoT, _lejos(a.piel), _lejos(a.camisa), _lejos(a.guante)),
-        encima: [() => cincha(h.codoT, h.punoT, _lejos(a.calzonLuz))]);
-    // El tronco, con el cuello y la cintura del pantalón.
+    pierna(h.rodillaT, h.pieT, h.puntaT, true);
+    brazo(h.codoT, h.punoT, true);
+    // El cuello, el tronco y la cintura del pantalón.
     final Offset ejeCuello = h.cabeza - h.cuello;
     final Offset fT = _delante(h.cuello, h.cadera, mira);
-    final Path troncoBorde = _tronco(h, mas: o), troncoForma = _tronco(h);
-    final Offset medio = Offset.lerp(h.cadera, h.cuello, 0.55)!;
-    c.drawPath(troncoBorde, contorno);
-    final (Path cuB, Path cuF, Paint cuP) = pieza(h.cuello - ejeCuello * 0.25, h.cuello + ejeCuello * 0.45, 0.074, 0.06, a.piel);
-    c.drawPath(cuB, contorno);
-    c.drawPath(cuF, cuP);
-    c.drawPath(troncoForma, _conLuz(medio, fT, 0.16, a.camisa));
-    _cenital(c, troncoForma);
+    final Offset eje = h.cuello - h.cadera;
+    _capa(c, [pieza(h.cuello - ejeCuello * 0.3, h.cuello + ejeCuello * 0.45, 0.08, 0.064)], tinta, a.piel);
     final Offset cintura = Offset.lerp(h.cadera, h.cuello, 0.2)!;
-    if (!a.arbitro) {
-      // El pecho: la sombra de debajo del pectoral.
-      final Offset eje = h.cuello - h.cadera;
-      final Offset p1 = h.cadera + eje * 0.66 + fT * 0.078, p2 = h.cadera + eje * 0.6 + fT * 0.03;
-      c.drawLine(p1, p2, Paint()
-        ..color = Marca.tinta.withValues(alpha: 0.22)
-        ..strokeWidth = 0.009
-        ..strokeCap = StrokeCap.round);
-      // La cintura del pantalón.
+    _capa(c, [(_tronco(h), _tronco(h, mas: o))], tinta, a.camisa, dentro: (u) {
+      if (a.arbitro) {
+        // El cuello de la camisa y la botonadura.
+        c.drawLine(h.cuello - fT * 0.03, h.cuello + fT * 0.035, trazo(const Color(0xFF30343C), 0.02));
+        c.drawLine(h.cuello + fT * 0.05, cintura + fT * 0.07, trazo(const Color(0xFF30343C), 0.004));
+        return;
+      }
+      final Color sombraPiel = _enSombra(a.piel);
+      // El pectoral, el dorsal y la línea del abdomen.
+      final Path pecho = Path()
+        ..moveTo((h.cadera + eje * 0.74 + fT * 0.09).dx, (h.cadera + eje * 0.74 + fT * 0.09).dy);
+      final Offset p1 = h.cadera + eje * 0.6 + fT * 0.07, p2 = h.cadera + eje * 0.6 + fT * 0.02;
+      pecho.quadraticBezierTo(p1.dx, p1.dy, p2.dx, p2.dy);
+      c.drawPath(pecho, trazo(sombraPiel, 0.008));
+      c.drawLine(h.cadera + eje * 0.72 - fT * 0.05, h.cadera + eje * 0.48 - fT * 0.03, trazo(sombraPiel, 0.006));
+      c.drawLine(h.cadera + eje * 0.5 + fT * 0.06, h.cadera + eje * 0.3 + fT * 0.062, trazo(sombraPiel, 0.005));
+      // La cintura del pantalón, sombreada igual que el tronco.
       c.save();
-      c.clipPath(troncoForma);
-      final Path bajo = Path()
+      c.clipPath(Path()
         ..addPolygon([
           h.cadera - eje * 0.3 + fT * 0.2,
           h.cadera - eje * 0.3 - fT * 0.2,
           cintura - fT * 0.2,
           cintura + fT * 0.2,
-        ], true);
-      c.drawPath(bajo, _conLuz(h.cadera, fT, 0.16, a.calzon));
-      c.drawLine(cintura - fT * 0.2, cintura + fT * 0.2, Paint()
-        ..color = a.calzonLuz
-        ..strokeWidth = 0.02);
+        ], true));
+      _sombrear(c, u, a.calzon);
       c.restore();
-    } else {
-      // El árbitro: el cuello de la camisa.
-      c.drawLine(h.cuello - fT * 0.03, h.cuello + fT * 0.035, Paint()
-        ..color = const Color(0xFF30343C)
-        ..strokeWidth = 0.02
-        ..strokeCap = StrokeCap.round);
-    }
+      c.drawLine(cintura - fT * 0.2, cintura + fT * 0.2, trazo(a.calzonLuz, 0.022)..strokeCap = StrokeCap.butt);
+      c.drawLine(cintura - eje * 0.035 - fT * 0.2, cintura - eje * 0.035 + fT * 0.2,
+          trazo(_enSombra(a.calzon), 0.006)..strokeCap = StrokeCap.butt);
+    });
     _cabeza(c, h, a, duele);
     // Delante: la pierna y el brazo que ve la cámara.
-    cadena(pierna(h.rodillaD, h.pieD, h.puntaD, a.piel, a.arbitro ? a.piernas : a.calzon, a.pies),
-        encima: [() => rayaDelPantalon(h.rodillaD, a.calzonLuz)]);
-    brazoDelante();
+    pierna(h.rodillaD, h.pieD, h.puntaD, false);
+    brazo(h.codoD, h.punoD, false);
   }
 
-  /// La cabeza de perfil: cráneo, mandíbula, nariz, oreja, ojo y ceja, el pelo
-  /// de cada uno y la barba si la tiene. Con dolor, los ojos se cierran.
+  /// La cabeza de perfil, como el resto: cráneo, mandíbula y nariz de una
+  /// pieza con su contorno y su sombra; el pelo de cada uno con su brillo, la
+  /// barba, la oreja y la cara (ojo con blanco y pupila, ceja, boca). Con
+  /// dolor, los ojos se cierran y asoma el protector de la boca.
   void _cabeza(Canvas c, _Huesos h, _Aspecto a, double duele) {
-    const double o = 0.015, r = _rCabeza;
+    const double o = 0.017, r = _rCabeza;
     final Offset centro = h.cabeza, arriba = h.arribaCabeza;
     final double lado = h.mira >= 0 ? 1 : -1;
     final Offset fr = Offset(-arriba.dy, arriba.dx) * lado;
@@ -2862,14 +3085,14 @@ class _Escena extends CustomPainter {
     const double rMandibula = 0.046;
     final Path nariz = Path()
       ..addPolygon([
-        centro + fr * (r - 0.016) + arriba * 0.016,
+        centro + fr * (r - 0.018) + arriba * 0.018,
         centro + fr * (r + 0.019) - arriba * 0.014,
-        centro + fr * (r - 0.002) - arriba * 0.03,
+        centro + fr * (r - 0.004) - arriba * 0.032,
       ], true);
     final Paint borde = Paint()..color = a.contorno;
-    // El moño de detrás o la cresta asoman por fuera del cráneo.
+    // El moño de detrás asoma por fuera del cráneo.
     final Offset mono = centro - fr * 0.05 + arriba * 0.058;
-    if (a.peinado == _Peinado.mono) c.drawCircle(mono, 0.024 + o, borde);
+    if (a.peinado == _Peinado.mono) c.drawCircle(mono, 0.025 + o, borde);
     c.drawCircle(centro, r + o, borde);
     c.drawCircle(mandibula, rMandibula + o, borde);
     c.drawPath(
@@ -2879,37 +3102,108 @@ class _Escena extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = o * 2
           ..strokeJoin = StrokeJoin.round);
-    final Paint piel = Paint()
-      ..shader = ui.Gradient.radial(centro + _luz * (r * 0.45), r * 1.6,
-          [Color.lerp(a.piel, Colors.white, 0.2)!, a.piel, Color.lerp(a.piel, Marca.tinta, 0.35)!], const [0, 0.45, 1]);
-    c.drawCircle(centro, r, piel);
-    c.drawCircle(mandibula, rMandibula, piel);
-    c.drawPath(nariz, piel);
-    _cenital(c, Path()..addOval(Rect.fromCircle(center: centro, radius: r)));
+    final Path craneo = Path()
+      ..addOval(Rect.fromCircle(center: centro, radius: r))
+      ..addOval(Rect.fromCircle(center: mandibula, radius: rMandibula));
+    final Path cara = Path.combine(PathOperation.union, craneo, nariz);
+    final Paint tinta = Paint()
+      ..color = Marca.tinta
+      ..strokeCap = StrokeCap.round;
+    c.save();
+    c.clipPath(cara);
+    _sombrear(c, cara, a.piel);
     // La barba, por la mandíbula.
     if (a.barba) {
       c.save();
       c.clipPath(Path()..addOval(Rect.fromCircle(center: mandibula, radius: rMandibula)));
-      c.drawCircle(mandibula - fr * 0.012 - arriba * 0.012, rMandibula * 0.95, Paint()..color = a.pelo.withValues(alpha: 0.82));
+      final Path barba = Path()..addOval(Rect.fromCircle(center: mandibula - fr * 0.014 - arriba * 0.014, radius: rMandibula * 0.95));
+      _sombrear(c, barba, Color.lerp(a.pelo, a.piel, 0.12)!);
       c.restore();
     }
-    // El pelo, dentro del cráneo.
-    final Paint pelo = Paint()..color = a.pelo;
-    c.save();
-    c.clipPath(Path()..addOval(Rect.fromCircle(center: centro, radius: r + 0.002)));
+    // El pelo, dentro del cráneo, con su brillo.
+    Path? pelo;
     switch (a.peinado) {
       case _Peinado.calvo:
         break;
-      case _Peinado.rapado:
-        c.drawCircle(centro - fr * 0.03 + arriba * 0.042, 0.074, Paint()..color = a.pelo.withValues(alpha: 0.5));
-      case _Peinado.cresta:
-        c.drawCircle(centro - fr * 0.03 + arriba * 0.042, 0.074, Paint()..color = a.pelo.withValues(alpha: 0.3));
+      case _Peinado.rapado || _Peinado.cresta:
+        pelo = Path()..addOval(Rect.fromCircle(center: centro - fr * 0.03 + arriba * 0.042, radius: 0.074));
       case _Peinado.corto || _Peinado.mono:
-        c.drawCircle(centro - fr * 0.028 + arriba * 0.04, 0.073, pelo);
+        pelo = Path()..addOval(Rect.fromCircle(center: centro - fr * 0.028 + arriba * 0.04, radius: 0.073));
       case _Peinado.rizado:
-        c.drawCircle(centro - fr * 0.026 + arriba * 0.036, 0.078, pelo);
+        pelo = Path()..addOval(Rect.fromCircle(center: centro - fr * 0.026 + arriba * 0.036, radius: 0.078));
     }
+    if (pelo != null) {
+      final bool corto = a.peinado == _Peinado.rapado || a.peinado == _Peinado.cresta;
+      final Color colorPelo = corto ? Color.lerp(a.piel, a.pelo, a.peinado == _Peinado.rapado ? 0.55 : 0.35)! : a.pelo;
+      c.save();
+      c.clipPath(pelo);
+      _sombrear(c, pelo, colorPelo, 0.7);
+      if (!corto) {
+        c.drawArc(Rect.fromCircle(center: centro, radius: r * 0.72), atan2(arriba.dy, arriba.dx) - 0.2 * lado - 0.5,
+            1.0, false, Paint()
+              ..color = Colors.white.withValues(alpha: 0.2)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 0.008
+              ..strokeCap = StrokeCap.round);
+      }
+      c.restore();
+      // El nacimiento del pelo, una línea fina.
+      c.drawPath(
+          pelo,
+          Paint()
+            ..color = _enSombra(colorPelo).withValues(alpha: 0.6)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 0.004);
+    }
+    // La oreja.
+    final Offset oreja = centro - fr * 0.006 - arriba * 0.01;
+    c.drawOval(Rect.fromCenter(center: oreja, width: 0.03, height: 0.038), Paint()..color = a.piel);
+    c.drawOval(
+        Rect.fromCenter(center: oreja, width: 0.03, height: 0.038),
+        Paint()
+          ..color = _enSombra(a.piel)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.005);
+    c.drawArc(Rect.fromCenter(center: oreja + fr * 0.002, width: 0.015, height: 0.021), 0, 2 * pi * 0.6, false, Paint()
+      ..color = _enSombra(a.piel)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.005);
+    // El ojo: el blanco, la pupila mirando al frente y el párpado; cerrado si duele.
+    final Offset ojo = centro + fr * 0.047 + arriba * 0.008;
+    final double cierra = duele.clamp(0.0, 1.0);
+    if (cierra < 0.5) {
+      c.drawOval(Rect.fromCenter(center: ojo, width: 0.024, height: 0.016), Paint()..color = const Color(0xFFF7EFE6));
+      c.drawCircle(ojo + fr * 0.005, 0.0068, tinta);
+      c.drawCircle(ojo + fr * 0.007 + arriba * 0.0025, 0.0022, Paint()..color = Colors.white.withValues(alpha: 0.9));
+      c.drawLine(ojo + arriba * 0.008 - fr * 0.012, ojo + arriba * 0.007 + fr * 0.012, tinta..strokeWidth = 0.005);
+    } else {
+      c.drawLine(ojo - fr * 0.012 + arriba * 0.003, ojo + fr * 0.011 - arriba * 0.002, tinta..strokeWidth = 0.006);
+    }
+    // La ceja: baja y se frunce con el golpe.
+    final double baja = 0.007 * cierra;
+    c.drawLine(ojo + arriba * (0.024 - baja) - fr * 0.017, ojo + arriba * (0.021 - baja * 1.6) + fr * 0.015,
+        Paint()
+          ..color = Color.lerp(a.pelo, Marca.tinta, 0.2)!
+          ..strokeWidth = 0.012
+          ..strokeCap = StrokeCap.round);
+    // La boca; si duele, se abre y asoma el protector del color de su esquina.
+    final Offset boca = centro + fr * (r - 0.006) - arriba * (0.047 + 0.004 * cierra);
+    if (cierra > 0.55 && !a.arbitro) {
+      c.drawOval(Rect.fromCenter(center: boca - fr * 0.008, width: 0.024, height: 0.012), tinta);
+      c.drawOval(Rect.fromCenter(center: boca - fr * 0.007 + arriba * 0.002, width: 0.019, height: 0.006),
+          Paint()..color = a.calzonLuz);
+    } else {
+      c.drawLine(boca - fr * 0.016, boca, Paint()
+        ..color = _enSombra(a.piel)
+        ..strokeWidth = 0.006
+        ..strokeCap = StrokeCap.round);
+    }
+    // El brillo del sudor en la frente y el filo de luz de los focos.
+    c.drawOval(
+        Rect.fromCenter(center: centro + arriba * (r * 0.5) + fr * (r * 0.3) + _luz * 0.008, width: r * 0.42, height: r * 0.24),
+        Paint()..color = Colors.white.withValues(alpha: a.peinado == _Peinado.calvo ? 0.34 : 0.16));
     c.restore();
+    // Encima del contorno: la cresta y los rizos, que salen del cráneo.
     if (a.peinado == _Peinado.cresta) {
       final double ang = atan2(arriba.dy, arriba.dx);
       final Rect aro = Rect.fromCircle(center: centro, radius: r + 0.006);
@@ -2925,64 +3219,22 @@ class _Escena extends CustomPainter {
         ..strokeCap = StrokeCap.round);
     }
     if (a.peinado == _Peinado.rizado) {
-      for (int i = 0; i < 5; i++) {
-        final double ang = atan2(arriba.dy, arriba.dx) - lado * (0.2 + i * 0.42);
-        c.drawCircle(centro + Offset(cos(ang), sin(ang)) * (r - 0.002), 0.017, pelo);
+      for (int i = 0; i < 6; i++) {
+        final double ang = atan2(arriba.dy, arriba.dx) - lado * (0.1 + i * 0.36);
+        final Offset p = centro + Offset(cos(ang), sin(ang)) * (r - 0.002);
+        c.drawCircle(p, 0.018 + o * 0.6, borde);
+        c.drawCircle(p, 0.018, Paint()..color = a.pelo);
+        c.drawCircle(p + _luz * 0.006, 0.006, Paint()..color = Colors.white.withValues(alpha: 0.14));
       }
     }
-    if (a.peinado == _Peinado.mono) c.drawCircle(mono, 0.024, pelo);
-    // La oreja.
-    final Offset oreja = centro - fr * 0.006 - arriba * 0.01;
-    c.drawOval(Rect.fromCenter(center: oreja, width: 0.028, height: 0.036),
-        Paint()..color = Color.lerp(a.piel, Marca.tinta, 0.14)!);
-    c.drawArc(Rect.fromCenter(center: oreja, width: 0.016, height: 0.022), 0, 2 * pi * 0.6, false, Paint()
-      ..color = Color.lerp(a.piel, Marca.tinta, 0.32)!
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.005);
-    // El ojo, la ceja y la boca: abiertos, o apretados si duele.
-    final Offset ojo = centro + fr * 0.046 + arriba * 0.008;
-    final double cierra = duele.clamp(0.0, 1.0);
-    final Paint tinta = Paint()
-      ..color = Marca.tinta
-      ..strokeCap = StrokeCap.round;
-    if (cierra < 0.5) {
-      c.drawCircle(ojo, 0.0095, tinta);
-      c.drawCircle(ojo + fr * 0.003 + arriba * 0.003, 0.003, Paint()..color = Colors.white.withValues(alpha: 0.8));
-    } else {
-      c.drawLine(ojo - fr * 0.011 + arriba * 0.003, ojo + fr * 0.01 - arriba * 0.002, tinta..strokeWidth = 0.006);
+    if (a.peinado == _Peinado.mono) {
+      c.drawCircle(mono, 0.025, Paint()..color = a.pelo);
+      c.drawCircle(mono + _luz * 0.008, 0.008, Paint()..color = Colors.white.withValues(alpha: 0.16));
     }
-    final double baja = 0.007 * cierra;
-    c.drawLine(ojo + arriba * (0.022 - baja) - fr * 0.016, ojo + arriba * (0.02 - baja * 1.6) + fr * 0.014,
-        Paint()
-          ..color = Color.lerp(a.pelo, Marca.tinta, 0.2)!
-          ..strokeWidth = 0.011
-          ..strokeCap = StrokeCap.round);
-    final Offset boca = centro + fr * (r - 0.006) - arriba * (0.046 + 0.004 * cierra);
-    c.drawLine(boca - fr * 0.016, boca, Paint()
-      ..color = Color.lerp(a.piel, Marca.tinta, 0.55)!
-      ..strokeWidth = 0.005 + 0.004 * cierra
-      ..strokeCap = StrokeCap.round);
-    // El brillo del sudor en la frente.
-    c.drawCircle(centro + arriba * (r * 0.45) + fr * (r * 0.35) + _luz * 0.01, r * 0.16,
-        Paint()..color = Colors.white.withValues(alpha: a.peinado == _Peinado.calvo ? 0.3 : 0.14));
   }
 
   /// La luz viene de los focos, arriba y un poco a la izquierda.
   static const Offset _luz = Offset(-0.33, -0.94);
-
-  static final Paint _brilloCenital = Paint()
-    ..color = Marca.oroClaro.withValues(alpha: 0.3)
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 0.02;
-
-  /// La luz de los focos del techo en el canto de arriba de cada pieza: el
-  /// filo que separa al luchador del fondo, como en la tele.
-  static void _cenital(Canvas c, Path forma) {
-    c.save();
-    c.clipPath(forma);
-    c.drawPath(forma.shift(const Offset(0.004, 0.013)), _brilloCenital);
-    c.restore();
-  }
 
   /// El rastro de un puño o un pie rápido: una cinta que se afila hacia atrás.
   void _arco(Canvas c, List<Offset> p, Color color, double alfa) {

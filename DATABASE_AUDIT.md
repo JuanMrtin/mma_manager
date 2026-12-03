@@ -7155,6 +7155,18 @@ que sí puede pasar es que tu hijo se haga peleador y seas su entrenador".
   guardia y de casi todas las posturas de pie estaba definida con la rodilla hacia atrás. Como muslo y espinilla
   miden lo mismo, basta con repartir la flexión a los dos lados de la línea cadera-pie y el pie no se mueve; de pie,
   la rodilla nunca va bloqueada (6° como mínimo).
+  Quinta pasada ("un paso grande más en los personajes y el entorno"): los luchadores se dibujan con el estilo del
+  puño del icono. Cada capa (pierna, brazo, tronco, cabeza, pantalón, guante) se pinta como una sola forma con
+  contorno de tinta y tres tonos planos: el filo de luz cálido arriba, el color y la franja de sombra hacia el
+  vino (`_capa`, `_sombrear`: la forma corrida hacia la luz y en sentido contrario), así que ya no se ven juntas en
+  rodillas ni codos. Más cuerpo (pecho, dorsal, deltoides, gemelo), pantalón con franja lateral, guantes con
+  nudillos, dedos, cincha y brillo del cuero, ojo con blanco y pupila, oreja dibujada, pelo con brillo y el
+  protector de la boca, del color de la esquina, cuando duele. El entorno: las gradas se pintan una vez por tamaño
+  de pantalla y desenfocadas como en la tele (`_lasGradas`, `toImageSync`), con pasillos y escaleras con luz;
+  los flashes, desenfocados; polvo flotando en los haces; la reja con malla en sombra y brillo, almohadillas
+  con la jaula de oro en cada panel, postes acolchados con banda de oro y larguero con luz; la lona más clara en el
+  centro, con la línea de dentro y dos emblemas; la sombra de cada pie en la lona y el público de delante fuera
+  de foco. Visto en tiras de fotogramas y en el emulador; el rendimiento en un móvil real no se ha medido.
 - Tests que se ajustaron en la pasada completa: las metas pagan a la caja (`despues_test`, `cinco_por_oficio_test`
   las dan por cobradas antes de medirla); el aviso fijo de arriba tapa lo que queda pegado al borde, así que
   `nada_se_salta_test` y `pantallas_realismo_test` centran el botón antes de tocarlo; y `noche_test` monta la
