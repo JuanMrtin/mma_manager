@@ -32,7 +32,7 @@ class PhoneApp {
   /// Pendientes de atender (el globo rojo del icono).
   final int Function() badge;
 
-  /// La app ya trae su propio Scaffold (Ajustes): no se le pone cabecera.
+  /// La app ya trae su propio Scaffold: no se le pone cabecera.
   final bool pantallaCompleta;
 
   const PhoneApp({
@@ -147,34 +147,10 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
   final PageController _paginas = PageController();
   int _pagina = 0;
 
-  /// Las apps que caben en cada página (lo apunta el inicio al pintarse).
-  int _porPagina = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    Tutorial.instancia.addListener(_alTutorial);
-  }
-
-  /// El tutorial enfoca la app Ajustes: se pasa a la página donde está.
-  void _alTutorial() {
-    if (!mounted || Tutorial.instancia.paso?.ancla != AnclaTutorial.movilAjustes) return;
-    if (!_paginas.hasClients || _porPagina == 0) return;
-    final int i = widget.apps.where((a) => !widget.dock.contains(a.id)).toList().indexWhere((a) => a.id == 'ajustes');
-    if (i < 0) return;
-    final Duration cuanto = AppMotion.of(context, const Duration(milliseconds: 320));
-    if (cuanto == Duration.zero) {
-      _paginas.jumpToPage(i ~/ _porPagina);
-    } else {
-      _paginas.animateToPage(i ~/ _porPagina, duration: cuanto, curve: Curves.easeOutCubic);
-    }
-  }
-
   PhoneApp _app(String id) => widget.apps.firstWhere((a) => a.id == id);
 
   @override
   void dispose() {
-    Tutorial.instancia.removeListener(_alTutorial);
     _profundidad.dispose();
     _paginas.dispose();
     super.dispose();
@@ -676,7 +652,7 @@ class _Inicio extends StatelessWidget {
                 KeyedSubtree(
                   key: estado._iconos[app.id],
                   child: TutorialAncla(
-                    app.id == 'ajustes' ? AnclaTutorial.movilAjustes : 'app-${app.id}',
+                    'app-${app.id}',
                     child: _Icono(app: app, size: 54),
                   ),
                 ),
@@ -735,7 +711,6 @@ class _Inicio extends StatelessWidget {
                 const double alto = 88;
                 final int filasPorPagina = (area.maxHeight / alto).floor().clamp(1, 99);
                 final int porPagina = filasPorPagina * columnas;
-                estado._porPagina = porPagina;
                 final paginas = <List<PhoneApp>>[
                   for (int i = 0; i < rejilla.length; i += porPagina)
                     rejilla.sublist(i, (i + porPagina).clamp(0, rejilla.length)),

@@ -2,7 +2,8 @@ part of '../home_screen.dart';
 
 /// Lo que rodea a las pestañas: la franja superior y la navegación.
 extension _Marco on _HomeScreenState {
-  /// Fecha, promotora y saldo. Ajustes y la guía viven ahora en el móvil.
+  /// Fecha, promotora, saldo y el engranaje de los ajustes, siempre a mano (la
+  /// guía sigue en el móvil).
   Widget _barraSuperior() {
     final m = widget.manager;
     final skin = AppTheme.skin;
@@ -17,14 +18,19 @@ extension _Marco on _HomeScreenState {
       child: Row(children: [
         // Entrenando eres el entrenador: la etiqueta dice tu rol y, si llevas
         // más de uno (promotora, agencia, la mesa), sirve para cambiar.
+        // El rótulo cede antes que la fecha: con el engranaje al lado, en un
+        // móvil estrecho no cabe todo entero.
         if (m.entrenando)
-          ChipDeRol(manager: m, actual: Rol.gimnasio, texto: 'Entrenador', alElegir: _irAlRol)
+          Flexible(
+              flex: 3,
+              child: ChipDeRol(manager: m, actual: Rol.gimnasio, texto: 'Entrenador', alElegir: _irAlRol))
         else
           RotuloInclinado(
             child: Tx(liga?.siglas ?? 'LIBRE', style: AppTheme.display(size: 14, color: skin.onPrimary, spacing: 0.8)),
           ),
         const SizedBox(width: 10),
         Expanded(
+          flex: 2,
           child: Tx(m.currentDate,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -35,8 +41,32 @@ extension _Marco on _HomeScreenState {
         // mes es demasiado; como salen está bien, de vez en cuando".
         Tx(fmtDinero(m.money),
             style: AppTheme.stat(size: 20, color: m.money < 0 ? AppColors.danger : AppColors.gold)),
+        const SizedBox(width: 4),
+        TutorialAncla(
+          AnclaTutorial.movilAjustes,
+          child: IconButton(
+            key: const Key('ajustesArriba'),
+            tooltip: traducir('Ajustes'),
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+            onPressed: _abrirAjustes,
+            icon: const Icon(Icons.settings, color: AppColors.silver, size: 22),
+          ),
+        ),
       ]),
     );
+  }
+
+  /// Los ajustes, desde la barra de arriba de cualquier pestaña.
+  void _abrirAjustes() {
+    Navigator.of(context)
+        .push(MaterialPageRoute(
+            builder: (_) => SettingsScreen(
+                alCambiarIdioma: () => _recarga(() {}),
+                alRepetirTutorial: _repetirTutorial,
+                alSalirAlMenu: _autoSave)))
+        .then((_) => _recarga(() {}));
   }
 
   /// Del gimnasio a otro de tus oficios: la promotora, la agencia o la mesa.

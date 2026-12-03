@@ -188,12 +188,6 @@ class _DespuesScreenState extends State<DespuesScreen> {
         colors: const [Color(0xFFFFD04D), Color(0xFFC2306B)],
         builder: (_) => TiendaScreen(manager: m, enElMovil: true, alUsar: cambio),
       ),
-      PhoneApp(
-        id: 'ajustes', label: 'Ajustes', icon: Icons.settings,
-        colors: const [Color(0xFF9AA3B2), Color(0xFF4A5160)],
-        pantallaCompleta: true,
-        builder: (_) => SettingsScreen(alCambiarIdioma: () => setState(() {}), alSalirAlMenu: _guardar),
-      ),
     ];
     final Set<String> ids = {for (final a in apps) a.id};
     final List<String> dock = [
@@ -329,6 +323,17 @@ class _DespuesScreenState extends State<DespuesScreen> {
               child: const Icon(Icons.smartphone, color: AppColors.silver),
             ),
             onPressed: _abrirMovil,
+          ),
+          IconButton(
+            key: const Key('ajustesNegocios'),
+            tooltip: traducir('Ajustes'),
+            icon: const Icon(Icons.settings, color: AppColors.silver),
+            onPressed: () => Navigator.of(context)
+                .push(MaterialPageRoute(
+                    builder: (_) => SettingsScreen(alCambiarIdioma: () => setState(() {}), alSalirAlMenu: _guardar)))
+                .then((_) {
+              if (mounted) setState(() {});
+            }),
           ),
           IconButton(
             key: const Key('ayudaDespues'),

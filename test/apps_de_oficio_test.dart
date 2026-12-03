@@ -237,9 +237,10 @@ void main() {
     await t.tap(find.byKey(const Key('movilDeNegocios')));
     await _esperar(t, 12);
     await _foto(t, 'oficio_8_movil_negocios');
-    for (final id in ['diario', 'cuentas', 'despacho', 'contactos', 'rol-promotora', 'rol-agencia', 'ajustes']) {
+    for (final id in ['diario', 'cuentas', 'despacho', 'contactos', 'rol-promotora', 'rol-agencia']) {
       expect(find.byKey(Key('app-$id')), findsOneWidget, reason: id);
     }
+    expect(find.byKey(const Key('app-ajustes')), findsNothing, reason: 'los ajustes, en la barra de arriba');
     await _app(t, 'despacho', 'oficio_9_despacho', baja: 'gala');
     await _app(t, 'contactos', 'oficio_10_contactos', baja: 'asesorFiscal');
     await _app(t, 'cuentas', 'oficio_11_cuentas');

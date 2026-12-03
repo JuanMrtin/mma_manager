@@ -379,7 +379,7 @@ void _pruebas() {
     await _sinDesbordes(t, 'móvil');
     for (final id in [
       'buzon', 'prensa', 'redes', 'marcas', 'banco', 'promotora', 'agente', 'esquina',
-      'negocios', 'clinica', 'agenda', 'logros', 'archivo', 'guia', 'ajustes',
+      'negocios', 'clinica', 'agenda', 'logros', 'archivo', 'guia',
     ]) {
       // Las apps que no caben en la primera página están en la siguiente: se
       // pasa de página como haría el jugador.

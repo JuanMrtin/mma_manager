@@ -660,14 +660,7 @@ void main() {
       late Manager m;
       await t.runAsync(() async => m = _mgr()..money = 4321);
       await _montar(t, HomeScreen(manager: m), 'salir_1');
-      await t.tap(find.byKey(const Key('botonMovil')));
-      await t.pumpAndSettle();
-      final icono = find.byKey(const Key('app-ajustes'));
-      for (int i = 0; i < 2 && icono.evaluate().isEmpty; i++) {
-        await t.drag(find.byKey(const Key('paginasApps')), const Offset(-300, 0));
-        await t.pumpAndSettle();
-      }
-      await t.tap(icono);
+      await t.tap(find.byKey(const Key('ajustesArriba')));
       await t.pumpAndSettle();
       final boton = find.byKey(const Key('salirAlMenu'));
       await t.scrollUntilVisible(boton, 200, scrollable: find.byType(Scrollable).last);

@@ -179,13 +179,13 @@ ES: Mensajes, prensa, marcas, banco, agente, clínica, agenda y más. Si no cabe
 EN: Messages, press, sponsors, bank, agent, clinic, calendar and more. If they don't fit, swipe sideways. If you want the detail on something, the Guide app explains it all.
 PT: Mensagens, imprensa, marcas, banco, agente, clínica, agenda e mais. Se não couberem, deslize para o lado. Se quiser o detalhe de algo, o app Guia explica tudo.
 
-ES: La app Ajustes
-EN: The Settings app
-PT: O app Ajustes
+ES: Los ajustes
+EN: Settings
+PT: Os ajustes
 
-ES: Idioma, sonido, nombres y borrar la partida. Aquí tienes también el botón para volver a lanzar este tutorial cuando quieras.
-EN: Language, sound, names and deleting the save. You also have the button here to launch this tutorial again whenever you like.
-PT: Idioma, som, nomes e apagar o jogo salvo. Aqui também está o botão para rever este tutorial quando quiser.
+ES: El engranaje de arriba, en cualquier pestaña: idioma, sonido, nombres y borrar la partida. Aquí tienes también el botón para volver a lanzar este tutorial cuando quieras.
+EN: The gear at the top, on any tab: language, sound, names and deleting the save. You also have the button here to launch this tutorial again whenever you like.
+PT: A engrenagem lá em cima, em qualquer aba: idioma, som, nomes e apagar o jogo salvo. Aqui também está o botão para rever este tutorial quando quiser.
 
 ES: Guarda el móvil
 EN: Put the phone away
@@ -387,9 +387,9 @@ ES: Tutorial completado
 EN: Tutorial complete
 PT: Tutorial concluído
 
-ES: Ya conoces lo básico. A partir de aquí la carrera es tuya. Puedes repetir este tutorial desde Ajustes, en el móvil.
-EN: You know the basics now. From here on the career is yours. You can repeat this tutorial from Settings, on the phone.
-PT: Você já conhece o básico. Daqui em diante a carreira é sua. Você pode repetir este tutorial em Ajustes, no celular.
+ES: Ya conoces lo básico. A partir de aquí la carrera es tuya. Puedes repetir este tutorial desde Ajustes, en el engranaje de arriba.
+EN: You know the basics now. From here on the career is yours. You can repeat this tutorial from Settings, under the gear at the top.
+PT: Você já conhece o básico. Daqui em diante a carreira é sua. Você pode repetir este tutorial em Ajustes, na engrenagem lá em cima.
 
 ES: Toca donde se indica para continuar
 EN: Tap where shown to continue

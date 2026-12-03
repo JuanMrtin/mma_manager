@@ -1,7 +1,7 @@
 part of '../home_screen.dart';
 
 /// El móvil del peleador. Todo lo que no es pelear ni entrenar vive aquí:
-/// prensa, redes, marcas, representante, dinero, negocios y ajustes. Las
+/// prensa, redes, marcas, representante, dinero y negocios (los ajustes, en la barra de arriba). Las
 /// pestañas de Negocios y Social han desaparecido de la pantalla principal.
 extension _Movil on _HomeScreenState {
   static const List<String> _dock = ['prensa', 'redes', 'marcas', 'banco'];
@@ -201,13 +201,6 @@ extension _Movil on _HomeScreenState {
           id: 'guia', label: 'Guía', icon: Icons.menu_book,
           colors: const [Color(0xFFB4E26B), Color(0xFF5E9A1F)],
           builder: (_) => _TutorialSheet(entrenador: widget.manager.entrenando),
-        ),
-        PhoneApp(
-          id: 'ajustes', label: 'Ajustes', icon: Icons.settings,
-          colors: const [Color(0xFF9AA3B2), Color(0xFF4A5160)],
-          pantallaCompleta: true,
-          builder: (_) => SettingsScreen(
-              alCambiarIdioma: () => _recarga(() {}), alRepetirTutorial: _repetirTutorial, alSalirAlMenu: _autoSave),
         ),
         // Huevo de Pascua: aparece cuando se encuentra (siete toques al
         // octógono de la ficha) y ya se queda.

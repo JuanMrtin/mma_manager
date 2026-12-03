@@ -137,8 +137,9 @@ lo que se gana. Oswald cursiva para titulares y Roboto para el texto.
                (entrenando: ESTABLO, tú y todos tus peleadores; la ficha del principal se abre desde ahí)
 2 - Gimnasio   entrenamiento y campamento
 3 - Ranking    por ligas, con las más importantes primero
-Centro: móvil  16 apps (mensajes, prensa, redes, marcas, banco, promotora, agente, esquina,
-               negocios, clínica, agenda, logros, archivo, tienda, guía, ajustes)
+Centro: móvil  15 apps (mensajes, prensa, redes, marcas, banco, promotora, agente, esquina,
+               negocios, clínica, agenda, logros, archivo, tienda, guía)
+Arriba: engranaje de Ajustes, en la barra superior de todas las pestañas y de los negocios
 ```
 Lo que está en el móvil no se repite en las pestañas. Las apps viven en otra ruta:
 se repintan escuchando `_revision`, que sube con cada `setState` de `_HomeScreenState`.
@@ -283,9 +284,10 @@ label: rewardLabel,
 
 ## 9. SETTINGS SCREEN
 
-Es una app del móvil y un engranaje en el menú. Sonido, Vibración y Animaciones
-van a `AppPrefs` y se aplican en toda la app. Abierta desde el móvil vive en un
-`Navigator` anidado: para salir de la carrera hay que usar el `rootNavigator`.
+Un engranaje en la barra de arriba (gimnasio: `_abrirAjustes` en `home/marco.dart`;
+negocios: `ajustesNegocios` en `despues_screen.dart`) y otro en el menú. Ya no es
+una app del móvil. Sonido, Vibración y Animaciones van a `AppPrefs` y se aplican en
+toda la app. Para salir de la carrera se usa el `rootNavigator`.
 
 ---
 

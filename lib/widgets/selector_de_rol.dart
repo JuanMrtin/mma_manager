@@ -100,8 +100,13 @@ class ChipDeRol extends StatelessWidget {
     final bool varios = roles.length > 1;
     final Widget rotulo = RotuloInclinado(
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Tx((texto ?? nombreDelRol(actual)).toUpperCase(),
-            style: AppTheme.display(size: 14, color: skin.onPrimary, spacing: 0.8)),
+        // Si no cabe (pantalla estrecha, letra grande), se corta con puntos.
+        Flexible(
+          child: Tx((texto ?? nombreDelRol(actual)).toUpperCase(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTheme.display(size: 14, color: skin.onPrimary, spacing: 0.8)),
+        ),
         if (varios) ...[
           const SizedBox(width: 2),
           Icon(Icons.arrow_drop_down, size: 18, color: skin.onPrimary),

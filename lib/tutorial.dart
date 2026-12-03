@@ -529,16 +529,6 @@ final List<PasoTutorial> kGuionDelTutorial = [
     visibleSi: (m, t) => t.movilAbierto,
   ),
   PasoTutorial(
-    id: 'movilAjustes',
-    fase: FaseTutorial.menus,
-    cuentaSiempre: true,
-    ancla: AnclaTutorial.movilAjustes,
-    titulo: 'La app Ajustes',
-    cuerpo: 'Idioma, sonido, nombres y borrar la partida. Aquí tienes también el botón para volver a lanzar este '
-        'tutorial cuando quieras.',
-    visibleSi: (m, t) => t.movilAbierto,
-  ),
-  PasoTutorial(
     id: 'movilGuardar',
     fase: FaseTutorial.menus,
     cuentaSiempre: true,
@@ -548,6 +538,17 @@ final List<PasoTutorial> kGuionDelTutorial = [
     avance: AvanceTutorial.accion,
     indicacion: 'Toca la flecha para guardarlo',
     avanzaSi: (m, t) => !t.movilAbierto,
+  ),
+  // Los ajustes ya no están en el móvil: el engranaje de la barra de arriba.
+  PasoTutorial(
+    id: 'movilAjustes',
+    fase: FaseTutorial.menus,
+    cuentaSiempre: true,
+    ancla: AnclaTutorial.movilAjustes,
+    titulo: 'Los ajustes',
+    cuerpo: 'El engranaje de arriba, en cualquier pestaña: idioma, sonido, nombres y borrar la partida. Aquí tienes '
+        'también el botón para volver a lanzar este tutorial cuando quieras.',
+    visibleSi: (m, t) => !t.movilAbierto,
   ),
   const PasoTutorial(
     id: 'menusFin',
@@ -756,7 +757,7 @@ final List<PasoTutorial> kGuionDelTutorial = [
     pestana: 0,
     titulo: 'Tutorial completado',
     cuerpo: 'Ya conoces lo básico. A partir de aquí la carrera es tuya. Puedes repetir este tutorial desde Ajustes, en el '
-        'móvil.',
+        'engranaje de arriba.',
     visibleSi: (m, t) => t.peleaAcabada,
   ),
 ];

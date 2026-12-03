@@ -237,10 +237,10 @@ void main() {
     await t.tap(find.byKey(const Key('botonMovil')));
     await _paso(t, 'movilApps');
     await _siguiente(t);
-    await _paso(t, 'movilAjustes');
-    await _siguiente(t);
     await _paso(t, 'movilGuardar');
     await t.tap(find.byKey(const Key('phoneExit')));
+    await _paso(t, 'movilAjustes');
+    await _siguiente(t);
     await _paso(t, 'menusFin');
     final (int actual, int total) = _tu.progreso;
     expect(actual, total, reason: 'el último es el último');
@@ -297,21 +297,14 @@ void main() {
     await _fin(t);
   });
 
-  testWidgets('se repite desde Ajustes, dentro del móvil', (t) async {
+  testWidgets('se repite desde Ajustes, el engranaje de arriba', (t) async {
     await AppPrefs.setTutorialVisto(true);
     for (final f in Tutorial.kPases) {
       await AppPrefs.setPaseVisto(f.name, true);
     }
     final m = _enMarcha()..trainingSessions = 12;
     await _montar(t, HomeScreen(manager: m));
-    await t.tap(find.byKey(const Key('botonMovil')));
-    await _esperar(t);
-    final paginas = find.byKey(const Key('paginasApps'));
-    for (int i = 0; i < 4 && find.byKey(const Key('app-ajustes')).evaluate().isEmpty; i++) {
-      await t.drag(paginas, const Offset(-250, 0));
-      await _esperar(t);
-    }
-    await t.tap(find.byKey(const Key('app-ajustes')));
+    await t.tap(find.byKey(const Key('ajustesArriba')));
     await _esperar(t);
     final boton = find.byKey(const Key('repetirTutorial'));
     await t.scrollUntilVisible(boton, 200, scrollable: find.byType(Scrollable).last);
