@@ -32,6 +32,13 @@ class Vida {
   /// Lo que pesa la carrera en casa, de 0 a 100: campamentos, viajes, cansancio.
   int tension;
 
+  /// El año en que nació cada hijo, en orden. En las partidas de antes no se
+  /// apuntaba: se supone que nacieron el año en que se cargan.
+  List<int> nacimientos;
+
+  /// Los hijos que ya han cumplido 18 y han decidido si pelean.
+  int hijosMayores;
+
   Vida({
     this.estado = EstadoSentimental.soltero,
     this.pareja = '',
@@ -39,12 +46,14 @@ class Vida {
     this.meses = 0,
     this.bebeEnCamino = 0,
     this.tension = 0,
-  });
+    List<int>? nacimientos,
+    this.hijosMayores = 0,
+  }) : nacimientos = nacimientos ?? [];
 
   bool get conPareja => estado != EstadoSentimental.soltero;
 
   Map<String, dynamic> toJson() =>
-      {'e': estado.index, 'p': pareja, 'h': hijos, 'm': meses, 'b': bebeEnCamino, 't': tension};
+      {'e': estado.index, 'p': pareja, 'h': hijos, 'm': meses, 'b': bebeEnCamino, 't': tension, 'n': nacimientos, 'hm': hijosMayores};
 
   static Vida fromJson(Object? raw) {
     if (raw is! Map) return Vida();
@@ -57,6 +66,8 @@ class Vida {
       meses: i('m'),
       bebeEnCamino: i('b'),
       tension: i('t'),
+      nacimientos: [for (final x in (raw['n'] as List? ?? const [])) (x as num).toInt()],
+      hijosMayores: i('hm'),
     );
   }
 }
@@ -76,6 +87,15 @@ const Map<String, String> _deAntes = {
 };
 
 String _parejaDeAntes(String nombre) => _deAntes[nombre] ?? nombre;
+
+/// Nombres para un hijo que se hace peleador.
+const List<String> kNombresDeHijo = [
+  'Hugo', 'Leo', 'Mateo', 'Martín', 'Lucas', 'Álex', 'Bruno', 'Marco', 'Izan', 'Gael', 'Nico', 'Dani', 'Thiago', 'Enzo',
+];
+
+/// Lo que heredan los hijos que pelean: más techo cuanto mejor fuiste tú.
+/// [nivelDelPadre] es tu nivel en tu mejor momento (o el de ahora).
+int techoDelHijo(double nivelDelPadre, Random r) => (78 + (nivelDelPadre - 70) * 0.4 + r.nextInt(10)).round().clamp(78, 96);
 
 /// Un nombre para la pareja: siempre una novia.
 String nombreDePareja(Random r) => _nombres[r.nextInt(_nombres.length)];

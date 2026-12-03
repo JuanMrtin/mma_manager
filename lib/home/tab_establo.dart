@@ -231,6 +231,20 @@ extension _TabEstablo on _HomeScreenState {
         const SizedBox(height: 4),
         Tx(falta == null ? 'Nivel máximo.' : 'Te faltan $falta de experiencia para el nivel ${e.nivel + 1}.',
             style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+        // En casa crece alguien que no se pierde una pelea de tu establo.
+        if (widget.manager.edadDelHijoQueCrece case final int edad when edad >= 8) ...[
+          const SizedBox(height: 6),
+          Row(children: [
+            const Icon(Icons.family_restroom, size: 15, color: AppColors.gold),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Tx(
+                  '${traducir('Tu hijo tiene')} $edad ${traducir('años')}. '
+                  '${traducir(edad >= 15 ? 'Ya entrena con los tuyos cuando puede.' : 'No se pierde una pelea de tu establo.')}',
+                  style: AppTheme.body(size: 11.5, color: AppColors.silver)),
+            ),
+          ]),
+        ],
         if (e.puntosLibres > 0) ...[
           const SizedBox(height: 8),
           TagChip('${e.puntosLibres} ${e.puntosLibres == 1 ? 'método por aprender' : 'métodos por aprender'}',
@@ -290,8 +304,13 @@ extension _TabEstablo on _HomeScreenState {
             const SizedBox(width: 10),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                if (principal)
-                  Tx('PUPILO PRINCIPAL', style: AppTheme.label(size: 9.5, color: AppTheme.skin.ink)),
+                if (principal || m.esTuHijo(f.name))
+                  Tx(
+                      [
+                        if (principal) traducir('PUPILO PRINCIPAL'),
+                        if (m.esTuHijo(f.name)) traducir('TU HIJO'),
+                      ].join(' · '),
+                      style: AppTheme.label(size: 9.5, color: m.esTuHijo(f.name) ? AppColors.gold : AppTheme.skin.ink)),
                 Tx(f.name.toUpperCase(),
                     maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 16)),
                 Tx('${liga.isEmpty ? traducir('Sin promotora') : liga} · ${traducir(nombrePeso(f.weightClass))} · ${f.age} ${traducir('años')}',

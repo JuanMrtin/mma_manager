@@ -12,9 +12,11 @@ import 'despues.dart';
 import 'elegir_pupilo_screen.dart';
 import 'fighter.dart';
 import 'fighter_database.dart' show weightClasses;
+import 'home_screen.dart';
 import 'league.dart';
 import 'main.dart';
 import 'manager.dart';
+import 'metas_de_negocio.dart';
 import 'noche.dart';
 import 'noche_screen.dart';
 import 'phone/apps_de_oficio.dart';
@@ -27,6 +29,7 @@ import 'widgets/anim.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/kit.dart';
+import 'widgets/retos_ui.dart';
 import 'widgets/selector_de_rol.dart';
 import 'widgets/tx.dart';
 import 'world_sim.dart' show ligaDeEtiqueta;
@@ -546,6 +549,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
     final bool puedeEntrenar = !m.entrenando && !(m.entrenador?.retirado ?? false) && m.isProfessional;
     return _lista(key: const Key('despuesLista'), [
       _cabecera(),
+      if (m.hijoPorEntrenar != null) _tuHijoQuierePelear(),
       PanelCard(
         etiqueta: 'Tus oficios',
         icono: Icons.work,
@@ -590,6 +594,10 @@ class _DespuesScreenState extends State<DespuesScreen> {
         ],
       ),
       ..._bloqueDelMes(),
+      if (m.isRetired && !m.entrenando) ...[
+        const SizedBox(height: AppSpace.md),
+        TarjetaDeRetos(manager: m, alCobrar: _hecho),
+      ],
       const SizedBox(height: AppSpace.md),
       _diario(),
       if (!widget.desdeElGimnasio && !m.entrenando) ...[
@@ -1026,6 +1034,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
                 style: AppTheme.body(size: 12.5, color: AppColors.silver)),
           ],
         ),
+        _legado(),
       ]);
     }
     return switch (pagina) {
@@ -1034,6 +1043,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
           ..._tuProximoEvento(),
           ..._revanchasEInterinos(),
           _semanaDePelea(),
+          _torneo(),
           _cartel(),
         ]),
       2 => _lista(key: const Key('listaPromotora'), [
@@ -1083,6 +1093,29 @@ class _DespuesScreenState extends State<DespuesScreen> {
             cifra: '${p.prestigio}',
             children: [_rankingDePromotoras()],
           ),
+          _metas(OficioDeMeta.promotora),
+          _legado(),
+          const SizedBox(height: 8),
+          CtaButton(
+            key: const Key('venderPromotora'),
+            label: '${traducir('Vender la promotora por')} ${fmtDinero(m.valorDeLaPromotora)}',
+            icon: Icons.sell,
+            height: 42,
+            onPressed: m.motivoParaNoVender != null
+                ? null
+                : () async {
+                    if (!await _confirmar('¿LA VENDES?',
+                        '${traducir('Un grupo inversor se queda con la caja, las deudas y los contratos. Tú cobras')} ${fmtDinero(m.valorDeLaPromotora)}. ${traducir('Queda en tu legado.')}')) {
+                      return;
+                    }
+                    await _hecho(m.venderPromotora());
+                  },
+          ),
+          if (m.motivoParaNoVender != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Tx(m.motivoParaNoVender!, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+            ),
           const SizedBox(height: 8),
           GhostButton(
             label: 'Cerrar la promotora',
@@ -1437,6 +1470,21 @@ class _DespuesScreenState extends State<DespuesScreen> {
         alSi: () => _hecho(m.aceptarOfertaDeFuera(e.key)),
         no: 'No vender',
         alNo: () => _hecho(m.rechazarOfertaDeFuera(e.key)),
+        extra: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          GhostButton(
+            key: Key('despedida-${e.key}'),
+            label: 'Una última pelea en casa',
+            height: 34,
+            onPressed: () => _hecho(m.despedidaAnteOfertaDeFuera(e.key)),
+          ),
+          const SizedBox(height: 6),
+          GhostButton(
+            key: Key('retener-${e.key}'),
+            label: '${traducir('Retenerle por')} ${fmtDinero(m.bolsaParaRetener(e.key))} ${traducir('por pelea')}',
+            height: 34,
+            onPressed: () => _hecho(m.retenerAnteOfertaDeFuera(e.key)),
+          ),
+        ]),
       ));
     }
     for (final n in m.pendientesDeRenovar) {
@@ -1459,6 +1507,215 @@ class _DespuesScreenState extends State<DespuesScreen> {
       ));
     }
     return l;
+  }
+
+  /// Tu hijo ha cumplido 18 y quiere pelear: ¿le entrenas tú?
+  Widget _tuHijoQuierePelear() {
+    final String n = m.hijoPorEntrenar!;
+    final Fighter? f = m.delMundo(n);
+    return PanelCard(
+      key: const Key('tuHijoQuierePelear'),
+      etiqueta: 'Tu hijo quiere pelear',
+      icono: Icons.family_restroom,
+      acento: AppColors.gold,
+      children: [
+        Tx(n, style: AppTheme.display(size: 24)),
+        Tx(
+            f == null
+                ? 'Quiere pelear.'
+                : '${f.age} ${traducir('años')} · ${traducir(nombrePeso(f.weightClass))} · ${traducir('debuta en')} ${_ligaDe(f)} ${traducir('con 0-0')}',
+            style: AppTheme.body(size: 12.5, color: AppColors.silver)),
+        const SizedBox(height: 6),
+        Tx('Lleva toda la vida viéndote. Quiere que seas tú quien le lleve: sus entrenamientos, sus contratos y su esquina.',
+            style: AppTheme.body(size: 12.5, color: AppColors.text)),
+        const SizedBox(height: 10),
+        CtaButton(
+          key: const Key('entrenarATuHijo'),
+          label: 'Ser su entrenador',
+          icon: Icons.sports_mma,
+          onPressed: () async {
+            m.entrenarATuHijo();
+            await SaveGame.save(m);
+            if (!mounted) return;
+            Navigator.pushAndRemoveUntil(
+                context, MaterialPageRoute(builder: (_) => HomeScreen(manager: m)), (route) => false);
+          },
+        ),
+        const SizedBox(height: 6),
+        GhostButton(
+          key: const Key('noEntrenarATuHijo'),
+          label: 'Que le entrene otro',
+          height: 38,
+          onPressed: () => _hecho(m.noEntrenarATuHijo()),
+        ),
+      ],
+    );
+  }
+
+  /// Las metas de tu negocio, con su barra.
+  Widget _metas(OficioDeMeta oficio) {
+    final List<(MetaDeNegocio, int, int, bool)> l = m.metasDe(oficio);
+    if (l.isEmpty) return const SizedBox.shrink();
+    final int hechas = l.where((x) => x.$4).length;
+    // Primero las que faltan, las más cerca de cumplirse arriba.
+    final List<(MetaDeNegocio, int, int, bool)> orden = [...l]..sort((x, y) {
+        if (x.$4 != y.$4) return x.$4 ? 1 : -1;
+        return (y.$2 / y.$3).compareTo(x.$2 / x.$3);
+      });
+    return SeccionPlegable(
+      id: 'metas-${oficio.name}',
+      titulo: 'Metas',
+      icono: Icons.flag,
+      resumen: '$hechas ${traducir('de')} ${l.length} ${traducir('cumplidas')}',
+      cifra: '$hechas/${l.length}',
+      children: [
+        for (final (meta, llevas, hace, hecha) in orden)
+          Padding(
+            key: Key('meta-${meta.id}'),
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Icon(hecha ? Icons.check_circle : Icons.flag_outlined,
+                    size: 16, color: hecha ? AppColors.success : AppColors.muted),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Tx(meta.titulo,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.body(size: 12.5, color: hecha ? AppColors.success : AppColors.text, weight: FontWeight.w700)),
+                ),
+                if (meta.dinero > 0)
+                  Text(fmtDinero(meta.dinero), style: AppTheme.stat(size: 12, color: hecha ? AppColors.muted : AppColors.gold)),
+              ]),
+              Tx(meta.texto, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+              if (!hecha) ...[
+                const SizedBox(height: 4),
+                GlowBar(value: (llevas / max(1, hace)).clamp(0.0, 1.0), color: AppTheme.skin.ink, height: 5),
+              ],
+            ]),
+          ),
+      ],
+    );
+  }
+
+  /// Tu legado: los negocios que cerraste o vendiste.
+  Widget _legado() {
+    final List<String> l = v?.legado ?? const [];
+    if (l.isEmpty) return const SizedBox.shrink();
+    return PanelCard(
+      key: const Key('legado'),
+      etiqueta: 'Tu legado',
+      icono: Icons.history_edu,
+      acento: AppColors.gold,
+      children: [
+        for (final x in l)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Tx(x, style: AppTheme.body(size: 12, color: AppColors.silver)),
+          ),
+      ],
+    );
+  }
+
+  /// El torneo de tu promotora: montarlo, y cómo va el cuadro.
+  Widget _torneo() {
+    final TorneoDePromotora? t = p.torneo;
+    if (t == null) {
+      final List<String> pesos = [for (final w in m.pesosDeLaPromotora) if (m.candidatosAlTorneo(w).length >= 4) w];
+      return SeccionPlegable(
+        id: 'promotora-torneo',
+        titulo: 'Torneo',
+        icono: Icons.account_tree,
+        resumen: p.torneosCelebrados > 0
+            ? '${p.torneosCelebrados} ${traducir('celebrados')}'
+            : traducir('Cuatro u ocho de un peso; el ganador pide el título'),
+        children: [
+          Tx('Un cuadro de cuatro u ocho de un peso, ronda a ronda en tus eventos. Las peleas del torneo venden más, la final más aún; el ganador se lleva el premio y pide el título.',
+              style: AppTheme.body(size: 12, color: AppColors.silver)),
+          const SizedBox(height: 8),
+          if (pesos.isEmpty)
+            Tx('Necesitas cuatro con contrato en un peso (sin contar al campeón).',
+                style: AppTheme.body(size: 12, color: AppColors.muted))
+          else
+            for (final w in pesos)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(children: [
+                  Expanded(
+                    child: Tx(nombrePeso(w),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w600)),
+                  ),
+                  for (final n in [4, 8])
+                    if (m.candidatosAlTorneo(w).length >= n)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 6),
+                        child: GhostButton(
+                          key: Key('torneo-$n-$w'),
+                          label: '${traducir('De')} $n',
+                          height: 34,
+                          onPressed: () async {
+                            final int premio = premioDelTorneo(p.prestigio, n);
+                            if (!await _confirmar('¿MONTAS EL TORNEO?',
+                                '${traducir('Entran los')} $n ${traducir('mejores de')} ${traducir(nombrePeso(w))}. ${traducir('Premio para el ganador, de tu caja')}: ${fmtDinero(premio)}.')) {
+                              return;
+                            }
+                            await _hecho(m.montarTorneo(w, n));
+                          },
+                        ),
+                      ),
+                ]),
+              ),
+        ],
+      );
+    }
+    final Set<String> enElCartel = {for (final x in p.cartel) '${x.a}|${x.b}'};
+    final List<(String, String)> cruces = t.crucesPendientes;
+    final bool faltanEnElCartel = cruces.any((c) => !enElCartel.contains('${c.$1}|${c.$2}') && !enElCartel.contains('${c.$2}|${c.$1}'));
+    return PanelCard(
+      key: const Key('torneo'),
+      etiqueta: '${traducir('Torneo')} · ${traducir(nombrePeso(t.peso))}',
+      icono: Icons.account_tree,
+      acento: AppColors.violet,
+      extra: traducir(t.nombreDeLaRonda),
+      children: [
+        Tx('${traducir('Premio')}: ${fmtDinero(t.premio)} · ${traducir('quedan')} ${t.vivos.length}',
+            style: AppTheme.body(size: 12, color: AppColors.silver)),
+        const SizedBox(height: 8),
+        for (final (a, b) in cruces)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Row(children: [
+              const Icon(Icons.sports_mma, size: 16, color: AppColors.violet),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Tx('$a vs $b',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.body(size: 12.5, color: AppColors.text)),
+              ),
+              if (enElCartel.contains('$a|$b') || enElCartel.contains('$b|$a'))
+                const TagChip('En el cartel', color: AppColors.success),
+            ]),
+          ),
+        for (final r in t.resultados.reversed.take(6))
+          Tx(r, style: AppTheme.body(size: 11, color: AppColors.muted)),
+        if (faltanEnElCartel) ...[
+          const SizedBox(height: 8),
+          CtaButton(
+            key: const Key('meterRonda'),
+            label: 'Meter la ronda en el cartel',
+            icon: Icons.playlist_add,
+            height: 40,
+            onPressed: () async {
+              final int n = m.meterRondaDelTorneo();
+              await _hecho(n == 0 ? traducir('No cabe ninguna pelea del torneo: cartel lleno o alguien lesionado.') : '');
+            },
+          ),
+        ],
+      ],
+    );
   }
 
   Widget _decision({
@@ -1536,6 +1793,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
                       style: AppTheme.body(size: 12.5, color: AppColors.text)),
                 ),
                 if (p.cartel[i].titulo) const TagChip('Título', color: AppColors.gold),
+                if (m.esDelTorneo(p.cartel[i].a, p.cartel[i].b)) const TagChip('Torneo', color: AppColors.violet),
                 IconButton(
                   tooltip: traducir('Quitar'),
                   visualDensity: VisualDensity.compact,
@@ -2436,7 +2694,10 @@ class _DespuesScreenState extends State<DespuesScreen> {
                               overflow: TextOverflow.ellipsis,
                               style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
                         ),
-                        if (c.lesionado(ahora)) ...[
+                        if (p.despedidas.containsKey(f.name)) ...[
+                          const SizedBox(width: 6),
+                          const TagChip('Se despide', color: AppColors.cornerBlue),
+                        ] else if (c.lesionado(ahora)) ...[
                           const SizedBox(width: 6),
                           const TagChip('Lesionado', color: AppColors.danger),
                         ] else if (c.peleas <= 0) ...[
@@ -2457,6 +2718,24 @@ class _DespuesScreenState extends State<DespuesScreen> {
                           overflow: TextOverflow.ellipsis,
                           style: AppTheme.body(size: 11, color: c.animo < 35 ? AppColors.warning : AppColors.muted)),
                     ]),
+                  ),
+                  IconButton(
+                    key: Key('cara-${f.name}'),
+                    tooltip: traducir(p.cara == f.name ? 'La cara de la promotora' : 'Hacerle la cara de la promotora'),
+                    icon: Icon(p.cara == f.name ? Icons.star : Icons.star_border,
+                        size: 20, color: p.cara == f.name ? AppColors.gold : AppColors.muted),
+                    onPressed: () async {
+                      if (p.cara == f.name) {
+                        m.quitarCara();
+                        await _hecho('');
+                        return;
+                      }
+                      if (!await _confirmar('¿TU CARA?',
+                          '${f.name} vende más entradas cuando pelea, y más cuanto más gana. Si gana, llegan aficionados; si pierde, se van. Al renovar pedirá un 20% más.')) {
+                        return;
+                      }
+                      await _hecho(m.elegirCara(f.name));
+                    },
                   ),
                   IconButton(
                     key: Key('soltar-${f.name}'),
@@ -2797,6 +3076,22 @@ class _DespuesScreenState extends State<DespuesScreen> {
             cifra: cifraCorta(a.ganado),
             abiertaAlEmpezar: true,
             children: [_cuentasDeLaAgencia()],
+          ),
+          _metas(OficioDeMeta.agencia),
+          _legado(),
+          const SizedBox(height: 8),
+          CtaButton(
+            key: const Key('venderAgencia'),
+            label: '${traducir('Vender la agencia por')} ${fmtDinero(m.valorDeLaAgencia)}',
+            icon: Icons.sell,
+            height: 42,
+            onPressed: () async {
+              if (!await _confirmar('¿LA VENDES?',
+                  '${traducir('Otra agencia se queda con tus clientes. Tú cobras')} ${fmtDinero(m.valorDeLaAgencia)}. ${traducir('Queda en tu legado.')}')) {
+                return;
+              }
+              await _hecho(m.venderAgencia());
+            },
           ),
           const SizedBox(height: 8),
           GhostButton(

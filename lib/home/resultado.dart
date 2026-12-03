@@ -236,7 +236,7 @@ class _PantallaResultado extends StatelessWidget {
               if (actuacion != null && !sinResultado) _actuacion(actuacion!),
               if (entrevista != null && ganaste) _EntrevistaEnLaJaula(rival: entrevista!.rival, responder: entrevista!.responder),
               // Siempre que haya resultado: un KO rápido también tiene su momento.
-              if (!sinResultado) _momentos(ganaste),
+              if (!sinResultado) _momentos(context, ganaste),
               // Recuperada de una app cerrada: del combate solo queda el final.
               if (engine.strikesA + engine.strikesB > 0) _estadisticas(),
               if (engine.seLeenTarjetas) ...[
@@ -393,7 +393,7 @@ class _PantallaResultado extends StatelessWidget {
   }
 
   /// Lo que se verá en el resumen de la tele (lib/momentos.dart).
-  Widget _momentos(bool ganaste) {
+  Widget _momentos(BuildContext context, bool ganaste) {
     final List<MomentoClave> ms = momentosClave(
       engine.asaltos,
       rival: _apellido(rival.name)[0] + _apellido(rival.name).substring(1).toLowerCase(),
@@ -405,6 +405,18 @@ class _PantallaResultado extends StatelessWidget {
       padding: const EdgeInsets.only(top: AppSpace.md),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         AppTheme.sectionHeader('Momentos clave'),
+        GhostButton(
+          key: const Key('verElResumen'),
+          label: 'Ver el resumen',
+          icon: Icons.play_circle_outline,
+          height: 40,
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+            fullscreenDialog: true,
+            builder: (_) => ResumenAnimado(
+                momentos: ms, yo: yo.name, rival: rival.name, empate: engine.isDraw, arma: engine.armaDelFinal),
+          )),
+        ),
+        const SizedBox(height: AppSpace.sm),
         OctaCard(
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
           child: Column(children: [

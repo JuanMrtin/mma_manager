@@ -490,11 +490,20 @@ class FightEngine {
   /// quien se levanta sigue de pie. Tres caídas en un asalto, TKO.
   bool boxeo = false;
 
+  /// Una noche de kickboxing (lib/kickboxing.dart): las reglas de boxeo (sin
+  /// derribos ni suelo, la cuenta tras una caída, asaltos de tres minutos) pero
+  /// con patadas y rodillas, guantes algo menores y menos peso de la técnica.
+  /// Va siempre con [boxeo].
+  bool kick = false;
+
+  /// Solo puños: el boxeo de verdad, no el kickboxing.
+  bool get _soloPunos => boxeo && !kick;
+
   /// Minutos de cada asalto: cinco en MMA, tres en boxeo.
   int get minutosPorAsalto => boxeo ? 3 : 5;
 
   /// Lo que pega un golpe con guantes de boxeo frente a los de MMA.
-  double get _guantes => boxeo ? 0.5 : 1.0;
+  double get _guantes => kick ? 0.6 : (boxeo ? 0.5 : 1.0);
 
   /// Caídas de cada uno en el asalto de ahora (boxeo: la de tres, TKO).
   int _caidasAsaltoA = 0;
@@ -534,7 +543,7 @@ class FightEngine {
   /// Elige con qué golpea un KO de pie [f]: su firma casi la mitad de las
   /// veces, y si no, lo que es propio de su estilo.
   ArmaDeFinal _armaDePie(Fighter f) {
-    if (boxeo) {
+    if (_soloPunos) {
       const punos = [ArmaDeFinal.cruzado, ArmaDeFinal.gancho, ArmaDeFinal.uppercut];
       final ArmaDeFinal? firma = firmaDe(f);
       if (firma != null && punos.contains(firma) && rng.nextInt(100) < 45) return firma;
@@ -1150,7 +1159,7 @@ String _executeStriking(
     // En boxeo todo es golpeo, durante 36 minutos: la técnica manda más que en
     // la jaula, donde un mal intercambio se arregla con un derribo.
     final double hitChance =
-        (55.0 + (strikeDiff + iqEdge) * (boxeo ? 1.8 : 1.1)).clamp(boxeo ? 12.0 : 20.0, 88.0);
+        (55.0 + (strikeDiff + iqEdge) * (kick ? 1.4 : (boxeo ? 1.8 : 1.1))).clamp(boxeo ? 12.0 : 20.0, 88.0);
     if (rng.nextInt(100) < hitChance.toInt()) {
       _updateMomentum(aHasInitiative);
       // UFC real: ~100-200 golpes por pelea, ~15-25 por minuto activo
@@ -1214,7 +1223,7 @@ String _executeStriking(
       }
 
       // En boxeo no hay patadas a la pierna: cabeza o cuerpo.
-      int target = rng.nextInt(boxeo ? 80 : 100);
+      int target = rng.nextInt(_soloPunos ? 80 : 100);
 
       // Daño por combo: rango 0.6–2.6 para que peleas duren y los stats importen menos por golpe
       // Limpieza del golpe: impacto limpio (diff alta) = más daño.
@@ -2095,7 +2104,7 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
   /// paralelo en los tres idiomas: se filtran mirando la versión en español.
   List<String> _frases(String clave) {
     final List<String> todas = narrativa(clave);
-    if (!boxeo) return todas;
+    if (!_soloPunos) return todas;
     final List<String> es = narrativaIdioma('es', clave);
     if (es.length != todas.length) return todas;
     final List<String> deBoxeo = [
@@ -2142,7 +2151,7 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     final List<String> kos = narrativa('ko');
     final List<String> es = narrativaIdioma('es', 'ko');
     // En boxeo, solo las de puños.
-    bool vale(int i) => !boxeo || !_kNoEsBoxeo.hasMatch(es[i].toLowerCase());
+    bool vale(int i) => !_soloPunos || !_kNoEsBoxeo.hasMatch(es[i].toLowerCase());
     final List<int> conEsa = [
       if (es.length == kos.length)
         for (int i = 0; i < es.length; i++)

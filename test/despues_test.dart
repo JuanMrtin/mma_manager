@@ -12,6 +12,7 @@ import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
+import 'package:mma_manager/metas_de_negocio.dart';
 import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/world_sim.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -206,6 +207,8 @@ void main() {
     m.usarLaPropuesta();
     expect(m.motivoParaNoEvento(kTiposDeRecinto[2], m.sedeDeCasa), isNotNull, reason: 'la arena no se la alquilan a una recién nacida');
     final int peleas = _peleasDelMundo(m);
+    // Las metas del promotor (la primera noche) pagan aparte: aquí, ya cobradas.
+    m.segundaVida!.logros.addAll(kMetasDeNegocio.map((x) => x.id));
     final int dinero = m.money;
     final int caja = pr.caja;
     final c = m.celebrarEvento(kTiposDeRecinto[0], m.sedeDeCasa, kPromocion[1], rng: Random(5))!;

@@ -3,6 +3,7 @@ import 'name_overrides.dart';
 import 'compresion_web.dart' if (dart.library.io) 'compresion_io.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'crash_log.dart';
+import 'retos.dart';
 import 'clausulas.dart';
 import 'equipo_tecnico.dart';
 import 'escenario.dart';
@@ -601,6 +602,7 @@ class SaveGame {
             'granPrix': m.scheduledFight!.granPrix,
             'reality': m.scheduledFight!.reality,
             'boxeo': m.scheduledFight!.boxeo,
+            'kick': m.scheduledFight!.kick,
             'caraACara': m.scheduledFight!.caraACara,
             'nacional': m.scheduledFight!.nacional,
             'plan': m.scheduledFight!.plan,
@@ -742,10 +744,15 @@ class SaveGame {
     'esperasDeVuelta': m.esperasDeVuelta,
     'vueltas': m.vueltas,
     'boxeo': [m.victoriasBoxeo, m.derrotasBoxeo, m.empatesBoxeo, m.ultimaLlamadaBoxeo, m.boxeadorFirmado],
+    'kickboxing': [m.victoriasKick, m.derrotasKick, m.empatesKick, m.ultimaLlamadaKick],
     'anoDelCasting': m.anoDelCasting,
     'companeros': m.companeros,
+    'hijosPeleadores': m.hijosPeleadores,
+    if (m.hijoPorEntrenar != null) 'hijoPorEntrenar': m.hijoPorEntrenar,
     'agendaDelEstablo': [for (final p in m.agendaDelEstablo) p.toJson()],
     'gimnasio': {for (final e in m.gimnasio.entries) e.key: e.value.toJson()},
+    'retos': m.retos?.toJson(),
+    'marcas': m.marcas,
     'parteDelGimnasio': m.parteDelGimnasio,
     'especialistas': [for (final e in m.especialistas) e.name],
     'normasDelGimnasio': m.normasDelGimnasio.name,
@@ -1238,8 +1245,21 @@ class SaveGame {
       m.ultimaLlamadaBoxeo = _i(bx[3], -9999);
       m.boxeadorFirmado = _i(bx[4], -1);
     }
+    final List kb = d['kickboxing'] as List? ?? const [0, 0, 0, -9999];
+    if (kb.length >= 4) {
+      m.victoriasKick = _i(kb[0]);
+      m.derrotasKick = _i(kb[1]);
+      m.empatesKick = _i(kb[2]);
+      m.ultimaLlamadaKick = _i(kb[3], -9999);
+    }
     m.anoDelCasting = _i(d['anoDelCasting'], 0);
     m.companeros = [for (final n in (d['companeros'] as List? ?? const [])) '$n'];
+    m.hijosPeleadores = [for (final n in (d['hijosPeleadores'] as List? ?? const [])) '$n'];
+    m.hijoPorEntrenar = d['hijoPorEntrenar'] as String?;
+    m.retos = RetosDeLaSemana.fromJson(d['retos']);
+    m.marcas = {
+      for (final e in ((d['marcas'] as Map?) ?? const {}).entries) '${e.key}': (e.value as num?)?.toInt() ?? 0,
+    };
     m.agendaDelEstablo = [
       for (final x in (d['agendaDelEstablo'] as List? ?? const []))
         if (PeleaDelEstablo.fromJson(x) case final PeleaDelEstablo p) p,
@@ -1406,6 +1426,7 @@ class SaveGame {
         ..granPrix = sf['granPrix'] == true
         ..reality = sf['reality'] == true
         ..boxeo = sf['boxeo'] == true
+        ..kick = sf['kick'] == true
         ..caraACara = sf['caraACara'] == true
         ..nacional = sf['nacional'] == true
         ..plan = _i(sf['plan'], -1)

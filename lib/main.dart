@@ -2281,11 +2281,15 @@ class FightScreen extends StatefulWidget {
     this.factorLesiones = 1.0,
     this.intensidad = 0,
     this.boxeo = false,
+    this.kick = false,
   });
 
   /// Una noche de boxeo: el mismo combate con reglas de boxeo (ver
   /// `FightEngine.boxeo`). Sin plan de derribo.
   final bool boxeo;
+
+  /// Con [boxeo], una noche de kickboxing: con patadas (`FightEngine.kick`).
+  final bool kick;
 
   /// Lo que se odian los dos (lib/nemesis.dart), de 0 a 1.
   final double intensidad;
@@ -2326,7 +2330,7 @@ class _FightScreenState extends State<FightScreen>
         asaltosAFavor: 0, aguante: widget.opponentFighter.currentStamina, quedan: engine.maxRounds);
     engine.aplicarConsejo(
         widget.opponentFighter, suyo, calidadDeEsquinaPorRango(widget.opponentFighter.rank), ladoA: false);
-    _fraseRival = fraseDelConsejo(suyo, _rngEsquina, boxeo: widget.boxeo);
+    _fraseRival = fraseDelConsejo(suyo, _rngEsquina, boxeo: widget.boxeo && !widget.kick);
     _consejoPendiente = true;
   }
 
@@ -2359,7 +2363,7 @@ class _FightScreenState extends State<FightScreen>
     setState(() {
       _consejoPendiente = false;
       playByPlay.insert(0, {
-        'text': '${traducir(quien)}: «${traducir(fraseDelConsejo(c, _rngEsquina, distintaDe: _fraseRival, boxeo: widget.boxeo))}»'
+        'text': '${traducir(quien)}: «${traducir(fraseDelConsejo(c, _rngEsquina, distintaDe: _fraseRival, boxeo: widget.boxeo && !widget.kick))}»'
             '${haceCaso ? '' : '\n${widget.playerFighter.name} asiente, pero no escucha.'}',
         'isRound': false,
         'color': haceCaso ? AppTheme.skin.ink : AppColors.warning,
@@ -2457,7 +2461,8 @@ class _FightScreenState extends State<FightScreen>
       ..nerviosB = widget.nerviosB
       ..factorLesiones = widget.factorLesiones
       ..intensidad = widget.intensidad
-      ..boxeo = widget.boxeo;
+      ..boxeo = widget.boxeo
+      ..kick = widget.kick;
     sfx(Sfx.crowd, volumen: 0.5);
 
     final String? lugar = widget.lugar;
@@ -2684,7 +2689,7 @@ class _FightScreenState extends State<FightScreen>
             widget.opponentFighter, suyo, calidadDeEsquinaPorRango(widget.opponentFighter.rank),
             ladoA: false);
         _consejoPendiente = true;
-        _fraseRival = fraseDelConsejo(suyo, _rngEsquina, boxeo: widget.boxeo);
+        _fraseRival = fraseDelConsejo(suyo, _rngEsquina, boxeo: widget.boxeo && !widget.kick);
         playByPlay.insert(0, {
           'text': '${traducir(widget.entrenadorRival == null ? 'Rincón rival' : 'Rincón de ${widget.entrenadorRival}')}: "${traducir(_fraseRival!)}"',
           'isRound': false,

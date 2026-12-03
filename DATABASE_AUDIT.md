@@ -7064,3 +7064,69 @@ se muevan de ligas realistamente".
   invictos con cinco victorias o más (el mejor, 10-0 o 12-0). Los de la base se van retirando: a los seis años son
   el 75% de la UFA; a los doce, 375 de la UFA nacieron con 0-0 en una liga menor; a los veinte, casi todos.
 - Pruebas: `test/mundo_real_test.dart`; `test/plantillas_test.dart` da un 15% de margen a las grandes.
+
+## Ocho propuestas nuevas (diciembre de 2026)
+
+De una lista de diez, el jugador eligió todas menos el modo legado y el árbitro: "hazlos todos menos 7 y 9; lo
+que sí puede pasar es que tu hijo se haga peleador y seas su entrenador".
+
+- **Las grandes vienen a por tus estrellas** (ya existía vender o no): ahora también **retenerle** (su bolsa sube
+  al 140% o al 120% de la de mercado, lo que sea más, y +10 de ánimo) o **una última pelea en casa**: tiene cuatro
+  meses para despedirse, esa noche vende un 25% más y después se va cobrando la rescisión; si no pelea, se va igual.
+- **La cara de la promotora:** con ella en el cartel se vende un 10% más, y un 5% más por victoria seguida (hasta
+  +35%). Si gana, llega un 2% de aficionados; si pierde, se va un 4%. Pide un 20% más al renovar.
+- **Torneo propio:** cuadro de 4 u 8 de un peso (1 contra 8, 4 contra 5...), ronda a ronda en tus eventos; la
+  propuesta de cartel mete primero los cruces. Vende un 15% más (la final, un 30%). Si uno se va, su rival pasa sin
+  pelear. El ganador cobra el premio de tu caja (`premioDelTorneo`), sube a racha 3 (pide el título) y la promotora
+  gana 2 de prestigio.
+- **Metas** (15 de promotor y 10 de agente): se miran cada mes y tras cada evento; dan dinero (a la caja o a tu
+  cuenta) y prestigio o fama. Una partida de antes cobra de golpe las que ya tenía cumplidas.
+- **Vender el negocio:** promotora = caja − deuda + 2 por aficionado + prestigio² × 100 + 4 eventos de tele + 3
+  bolsas de mercado de cada uno de los tuyos + 20.000 por campeón. Agencia = fama² × 150 + 24% de las bolsas de tus
+  clientes × comisión + títulos y patrocinios. Cerrar o vender deja una línea en tu legado.
+- **Kickboxing:** llama a pegadores del top 10 de ligas de prestigio 60 o más (50.000 seguidores, golpeo 70 y 5 más
+  que la lucha); bolsa de 250.000 a 2 millones; tres asaltos de tres minutos en Ámsterdam. El golpeo de MMA vale
+  más que en el boxeo (dos puntos de rebaja, no cinco): medido, se gana entre un 8% y un 60%.
+- **Retos de la semana:** tres por semana de verdad (cambian el lunes), de lo que haces: pelear, tu promotora, tu
+  agencia o tu establo. El premio va con lo que se mueve en tu carrera (la mitad de la bolsa base de tu liga, o 400
+  por punto de prestigio), doble en los de una vez.
+- **Tu hijo, peleador:** al cumplir 18, cuatro de cada diez. Debuta con 0-0 en la liga regional de tu país (la de
+  menos nivel con más paisanos), con techo de 78 a 96 según lo bueno que fuiste. Si entrenas, entra en tu establo
+  aunque esté lleno; si no, en tus oficios te pregunta si le entrenas. Las partidas de antes no sabían cuándo nació
+  cada hijo: se supone que el año en que se cargan.
+  Dentro del modo entrenador (el jugador: "que sea dentro de modo entrenador"): el entrenador que empieza de cero, a
+  partir de los 30, tiene un hijo de 2 a 16 años (y a veces otro), que la tarjeta del establo enseña desde los 8; al
+  cumplir 18 y querer pelear entra en tu establo, marcado "TU HIJO". Sin pupilo, tus hijos que pelean salen los
+  primeros al elegirlo ("TU HIJO · LLEVA TU APELLIDO"), delante del ahijado (`Manager.tusHijosLibres`).
+- **Resumen animado:** botón "Ver el resumen" en los momentos clave del resultado. Rehecho a petición del jugador
+  ("que sea muy visual además de que se vean las frases"): el octágono de lado, con público, focos, malla y la lona,
+  y dos luchadores con esqueleto (cabeza, tronco, brazos con guantes, piernas, calzón) en tu color y el del rival. Cada
+  tipo de momento es un guion de posturas con su tiempo: la caída (jab, gancho, sentado y se levanta), la paliza
+  (combinaciones con patada), los derribos (entrada, le levanta, le estampa y castiga desde arriba), la sumisión
+  (al suelo, la espalda y el cuello; se escapa o golpea la lona), el KO (cámara lenta hasta la lona) y la decisión
+  (campana, el árbitro entra y levanta un brazo, o los dos si es empate). Encima: estrella y chispas en cada golpe,
+  polvo al caer, estela en lo rápido, la cámara que se acerca y tiembla, la cinta del momento, el sello grande del
+  final (KO, TKO, SUMISIÓN, DECISIÓN, EMPATE) con rayos y confeti si ganas, y sonido y vibración en lo gordo. Si el
+  momento es del rival, la escena se da la vuelta: tú sigues a la izquierda. La frase va en el rótulo de abajo con el
+  asalto; arriba, el avance como en las historias; "Repetir" vuelve al primero. Con reducir movimiento, cada momento
+  se queda en su instante más fuerte (`ResumenAnimado.instanteFuerte`), sin temblor ni sonido.
+  Segunda pasada ("que se vean las sumisiones y todo mejor"): el final se cuenta con el arma de la pelea
+  (`FightEngine.armaDelFinal`, que `resultado.dart` pasa como `arma`). Cinco llaves con su entrada y su postura:
+  mataleón (a la espalda), llave de brazo (se tira atrás con el brazo estirado entre las piernas), triángulo (desde
+  la guardia, la cabeza atrapada entre las piernas), guillotina (de pie, le caza el cuello al entrar) y kimura (boca
+  abajo, el brazo a la espalda). En la articulación atacada late un brillo rojo y un aro que se llena con la presión;
+  al rendirse, la mano golpea varias veces. Los intentos de en medio cambian de llave según el momento. Los KO, por
+  golpe: cruzado, gancho, uppercut, codo, patada a la cabeza (cae como un árbol), rodillazo en el clinch (cae boca
+  abajo); al hígado y la patada baja se derrumba poco a poco y el árbitro entra a parar (TKO); el ground and pound,
+  derribo, golpes desde arriba y el árbitro. Debajo del sello, la cinta con la llave o el golpe. Las caídas de en
+  medio alternan gancho, patada y uppercut. Calidad: cada golpe fuerte se queda clavado 85 ms (la duración total no
+  cambia, `_Guion.tDe`), estela del puño o el pie rápido, y volumen en los cuerpos (sombra abajo, brillo con la luz
+  de los focos, brillo en guantes y cabeza). Las posturas de las llaves se sacaron con un visor por objetivos (dónde
+  va cada mano y cada pie, cinemática inversa de dos huesos) y se comprobaron en capturas y en el emulador.
+- Tests que se ajustaron en la pasada completa: las metas pagan a la caja (`despues_test`, `cinco_por_oficio_test`
+  las dan por cobradas antes de medirla); el aviso fijo de arriba tapa lo que queda pegado al borde, así que
+  `nada_se_salta_test` y `pantallas_realismo_test` centran el botón antes de tocarlo; y `noche_test` monta la
+  temporada con dos categorías y `completarElPeso`, porque con la promotora por pesos fichar "a los cuatro primeros"
+  ya no casa carteles.
+- Pruebas: `test/promotora_mas_test.dart`, `test/kickboxing_test.dart`, `test/retos_test.dart`,
+  `test/hijo_peleador_test.dart`, `test/resumen_animado_test.dart` (con `CAPTURAS=1`, PNG en `build/capturas/resumen/`).

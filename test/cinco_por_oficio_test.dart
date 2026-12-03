@@ -11,6 +11,7 @@ import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/imagen.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
+import 'package:mma_manager/metas_de_negocio.dart';
 import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/world_sim.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -155,6 +156,8 @@ void main() {
       expect(m.celebrarGalaAnual(), m.month == 12 ? contains('Gala') : contains('diciembre'));
       m.rivalDelMes = 'XYZ';
       expect(m.contraprogramar(), contains('noche'));
+      // Las metas pagan aparte: aquí, ya cobradas.
+      m.segundaVida!.logros.addAll(kMetasDeNegocio.map((x) => x.id));
       final int caja = p.caja;
       m.pasarElMes();
       expect(p.caja, lessThan(caja), reason: 'el centro se mantiene');

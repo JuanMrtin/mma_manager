@@ -1490,3 +1490,767 @@ PT: {0} tem {1} vitórias seguidas e pede para lutar pelo título {2}: dê a ele
 ES: {0} lleva medio año sin defender el cinturón: la afición pide que lo ponga en juego.
 EN: {0} has gone half a year without defending the belt: the fans want it on the line.
 PT: {0} está há meio ano sem defender o cinturão: a torcida pede que o coloque em jogo.
+
+ES: Semifinales
+EN: Semifinals
+PT: Semifinais
+
+ES: Vender la promotora por
+EN: Sell the promotion for
+PT: Vender a promotora por
+
+ES: ¿LA VENDES?
+EN: SELL IT?
+PT: VAI VENDER?
+
+ES: Un grupo inversor se queda con la caja, las deudas y los contratos. Tú cobras
+EN: An investment group takes the cash, the debts and the contracts. You get
+PT: Um grupo investidor fica com o caixa, as dívidas e os contratos. Você recebe
+
+ES: Queda en tu legado.
+EN: It goes into your legacy.
+PT: Fica no seu legado.
+
+ES: Una última pelea en casa
+EN: One last fight at home
+PT: Uma última luta em casa
+
+ES: Retenerle por
+EN: Keep him for
+PT: Segurá-lo por
+
+ES: Tu hijo quiere pelear
+EN: Your son wants to fight
+PT: Seu filho quer lutar
+
+ES: Quiere pelear.
+EN: He wants to fight.
+PT: Ele quer lutar.
+
+ES: debuta en
+EN: debuts in
+PT: estreia no
+
+ES: con 0-0
+EN: at 0-0
+PT: com 0-0
+
+ES: Lleva toda la vida viéndote. Quiere que seas tú quien le lleve: sus entrenamientos, sus contratos y su esquina.
+EN: He has watched you his whole life. He wants you to run his career: his training, his contracts and his corner.
+PT: Ele te viu a vida toda. Quer que você cuide da carreira dele: os treinos, os contratos e o córner.
+
+ES: Ser su entrenador
+EN: Be his coach
+PT: Ser o treinador dele
+
+ES: Que le entrene otro
+EN: Let someone else coach him
+PT: Que outro o treine
+
+ES: Metas
+EN: Goals
+PT: Metas
+
+ES: cumplidas
+EN: completed
+PT: cumpridas
+
+ES: celebrados
+EN: held
+PT: realizados
+
+ES: Cuatro u ocho de un peso; el ganador pide el título
+EN: Four or eight from one division; the winner earns a title shot
+PT: Quatro ou oito de uma categoria; o vencedor pede o título
+
+ES: Un cuadro de cuatro u ocho de un peso, ronda a ronda en tus eventos. Las peleas del torneo venden más, la final más aún; el ganador se lleva el premio y pide el título.
+EN: A bracket of four or eight from one division, round by round at your events. Tournament fights sell more, the final even more; the winner takes the prize and asks for the title.
+PT: Uma chave de quatro ou oito de uma categoria, rodada a rodada nos seus eventos. As lutas do torneio vendem mais, a final mais ainda; o vencedor leva o prêmio e pede o título.
+
+ES: Necesitas cuatro con contrato en un peso (sin contar al campeón).
+EN: You need four under contract in one division (not counting the champion).
+PT: Você precisa de quatro com contrato em uma categoria (sem contar o campeão).
+
+ES: De
+EN: Of
+PT: De
+
+ES: ¿MONTAS EL TORNEO?
+EN: RUN THE TOURNAMENT?
+PT: MONTAR O TORNEIO?
+
+ES: Entran los
+EN: In go the
+PT: Entram os
+
+ES: mejores de
+EN: best of
+PT: melhores de
+
+ES: Premio para el ganador, de tu caja
+EN: Prize for the winner, from your cash
+PT: Prêmio para o vencedor, do seu caixa
+
+ES: Premio
+EN: Prize
+PT: Prêmio
+
+ES: En el cartel
+EN: On the card
+PT: No card
+
+ES: Meter la ronda en el cartel
+EN: Put the round on the card
+PT: Colocar a rodada no card
+
+ES: No cabe ninguna pelea del torneo: cartel lleno o alguien lesionado.
+EN: No tournament fight fits: the card is full or someone is injured.
+PT: Nenhuma luta do torneio cabe: card cheio ou alguém lesionado.
+
+ES: Se despide
+EN: Farewell
+PT: Despedida
+
+ES: La cara de la promotora
+EN: The face of the promotion
+PT: O rosto da promotora
+
+ES: Hacerle la cara de la promotora
+EN: Make him the face of the promotion
+PT: Fazer dele o rosto da promotora
+
+ES: ¿TU CARA?
+EN: YOUR FACE?
+PT: SEU ROSTO?
+
+ES: {0} vende más entradas cuando pelea, y más cuanto más gana. Si gana, llegan aficionados; si pierde, se van. Al renovar pedirá un 20% más.
+EN: {0} sells more tickets when he fights, and more the more he wins. If he wins, fans arrive; if he loses, they leave. He will ask for 20% more when renewing.
+PT: {0} vende mais ingressos quando luta, e mais quanto mais vence. Se vence, chegam fãs; se perde, eles vão embora. Na renovação vai pedir 20% a mais.
+
+ES: Vender la agencia por
+EN: Sell the agency for
+PT: Vender a agência por
+
+ES: Otra agencia se queda con tus clientes. Tú cobras
+EN: Another agency takes your clients. You get
+PT: Outra agência fica com seus clientes. Você recebe
+
+ES: {0}  ·  Kickboxing, a 3 asaltos
+EN: {0}  ·  Kickboxing, 3 rounds
+PT: {0}  ·  Kickboxing, 3 rounds
+
+ES: NOCHE DE KICKBOXING
+EN: KICKBOXING NIGHT
+PT: NOITE DE KICKBOXING
+
+ES: {0}  ·  3 asaltos  ·  Ámsterdam
+EN: {0}  ·  3 rounds  ·  Amsterdam
+PT: {0}  ·  3 rounds  ·  Amsterdã
+
+ES: Rico Verhagen
+EN: =
+PT: =
+
+ES: The Butcher
+EN: =
+PT: =
+
+ES: Saenchai Por Kiatphet
+EN: =
+PT: =
+
+ES: Iron Shin
+EN: =
+PT: =
+
+ES: Badr Hamadi
+EN: =
+PT: =
+
+ES: The Golden Boy
+EN: =
+PT: =
+
+ES: Superbon Kaewsamrit
+EN: =
+PT: =
+
+ES: Elbow Storm
+EN: =
+PT: =
+
+ES: Gökhan Saygin
+EN: =
+PT: =
+
+ES: Lion of Ankara
+EN: =
+PT: =
+
+ES: Joao Petrosian
+EN: =
+PT: =
+
+ES: Il Dottore
+EN: =
+PT: =
+
+ES: Retos
+EN: Challenges
+PT: Desafios
+
+ES: Reto cumplido: cobras ${0}.
+EN: Challenge complete: you collect ${0}.
+PT: Desafio cumprido: você recebe ${0}.
+
+ES: Noche de kickboxing
+EN: Kickboxing night
+PT: Noite de kickboxing
+
+ES: Llamada del kickboxing
+EN: Kickboxing calls
+PT: O kickboxing chama
+
+ES: Una promotora de kickboxing, con permiso de {0}, quiere a {1} contra {2} "{3}" ({4}), a tres asaltos, dentro de dos meses. Bolsa: ${5}{6}. Patadas y rodillas sí; derribos y suelo, no. No cuenta en tu récord de MMA.
+EN: A kickboxing promotion, with {0}'s permission, wants {1} against {2} "{3}" ({4}), over three rounds, in two months. Purse: ${5}{6}. Kicks and knees, yes; takedowns and ground, no. It does not count on your MMA record.
+PT: Uma promotora de kickboxing, com permissão do {0}, quer {1} contra {2} "{3}" ({4}), em três rounds, daqui a dois meses. Bolsa: ${5}{6}. Chutes e joelhadas sim; quedas e chão, não. Não conta no seu cartel de MMA.
+
+ES: Ámsterdam
+EN: Amsterdam
+PT: Amsterdã
+
+ES: ¡{0} se cruza al kickboxing! Tres asaltos contra {1} en Ámsterdam.
+EN: {0} crosses over to kickboxing! Three rounds against {1} in Amsterdam.
+PT: {0} cruza para o kickboxing! Três rounds contra {1} em Amsterdã.
+
+ES: Pelea firmada contra {0}. Dos meses de campamento de kickboxing.
+EN: Fight signed against {0}. Two months of kickboxing camp.
+PT: Luta assinada contra {0}. Dois meses de camp de kickboxing.
+
+ES: Empate con {0}.
+EN: Draw with {0}.
+PT: Empate com {0}.
+
+ES: Victoria en el kickboxing ante {0}
+EN: Kickboxing win over {0}
+PT: Vitória no kickboxing sobre {0}
+
+ES: ¡Ganas a {0} por {1} en su terreno!
+EN: You beat {0} by {1} on his own turf!
+PT: Você vence {0} por {1} no terreno dele!
+
+ES: ¡{0} gana a {1} por {2} en su cruce al kickboxing!
+EN: {0} beats {1} by {2} in his kickboxing crossover!
+PT: {0} vence {1} por {2} no seu cruzamento para o kickboxing!
+
+ES: {0} gana por {1}, pero le aguantas los tres asaltos de pie.
+EN: {0} wins by {1}, but you last all three rounds on your feet.
+PT: {0} vence por {1}, mas você aguenta os três rounds de pé.
+
+ES: {0} gana por {1}. Sus patadas eran de otro mundo.
+EN: {0} wins by {1}. His kicks were out of this world.
+PT: {0} vence por {1}. Os chutes dele eram de outro mundo.
+
+ES: Meta cumplida: {0}. ${1} y más nombre.
+EN: Goal complete: {0}. ${1} and a bigger name.
+PT: Meta cumprida: {0}. ${1} e mais nome.
+
+ES: Meta cumplida: {0}. Más nombre.
+EN: Goal complete: {0}. A bigger name.
+PT: Meta cumprida: {0}. Mais nome.
+
+ES: Tienes un evento con fecha: véndela después.
+EN: You have a scheduled event: sell it afterwards.
+PT: Você tem um evento marcado: venda depois.
+
+ES: Venta de la promotora
+EN: Promotion sale
+PT: Venda da promotora
+
+ES: Vendes {0} por ${1}.
+EN: You sell {0} for ${1}.
+PT: Você vende {0} por ${1}.
+
+ES: {0}: {1} eventos, prestigio {2}, {3} campeones a la vez. Vendida en {4} por ${5}.
+EN: {0}: {1} events, prestige {2}, {3} champions at once. Sold in {4} for ${5}.
+PT: {0}: {1} eventos, prestígio {2}, {3} campeões ao mesmo tempo. Vendida em {4} por ${5}.
+
+ES: {0} vende {1} por ${2}.
+EN: {0} sells {1} for ${2}.
+PT: {0} vende {1} por ${2}.
+
+ES: Venta de la agencia
+EN: Agency sale
+PT: Venda da agência
+
+ES: Tu agencia: {0} clientes, {1} títulos, ${2} en comisiones. Vendida en {3} por ${4}.
+EN: Your agency: {0} clients, {1} titles, ${2} in commissions. Sold in {3} for ${4}.
+PT: Sua agência: {0} clientes, {1} títulos, ${2} em comissões. Vendida em {3} por ${4}.
+
+ES: Vendes tu agencia por ${0}.
+EN: You sell your agency for ${0}.
+PT: Você vende sua agência por ${0}.
+
+ES: {0} se despide de tu afición y se va a {1}: pagan ${2} por su contrato.
+EN: {0} says goodbye to your fans and leaves for {1}: they pay ${2} for his contract.
+PT: {0} se despede da sua torcida e vai para o {1}: pagam ${2} pelo contrato dele.
+
+ES: Retienes a {0}: ahora cobra ${1} por pelea. Se queda contigo, y contento.
+EN: You keep {0}: he now earns ${1} per fight. He stays with you, and happy.
+PT: Você segura {0}: agora ganha ${1} por luta. Fica com você, e contente.
+
+ES: {0} se va a {1}, pero antes se despide en tu jaula. Ponle en un cartel: la despedida vende.
+EN: {0} is leaving for {1}, but first says goodbye in your cage. Put him on a card: a farewell sells.
+PT: {0} vai para o {1}, mas antes se despede no seu cage. Coloque-o num card: a despedida vende.
+
+ES: {0} es ahora la cara de {1}: sale en todos los carteles.
+EN: {0} is now the face of {1}: he is on every poster.
+PT: {0} agora é o rosto do {1}: aparece em todos os cartazes.
+
+ES: Ya tienes un torneo en marcha.
+EN: You already have a tournament running.
+PT: Você já tem um torneio em andamento.
+
+ES: Te faltan peleadores en ese peso para un torneo de {0}.
+EN: You don't have enough fighters in that division for a tournament of {0}.
+PT: Faltam lutadores nessa categoria para um torneio de {0}.
+
+ES: Montas el torneo de {0} de {1}: {2} peleadores y ${3} para el ganador.
+EN: You set up the {1} {0} tournament: {2} fighters and ${3} for the winner.
+PT: Você monta o torneio de {0} do {1}: {2} lutadores e ${3} para o vencedor.
+
+ES: {0} anuncia un torneo de {1}: {2} peleadores, un ganador.
+EN: {0} announces a {1} tournament: {2} fighters, one winner.
+PT: {0} anuncia um torneio de {1}: {2} lutadores, um vencedor.
+
+ES: El torneo de {0} se suspende: no queda nadie en un cruce.
+EN: The {0} tournament is called off: nobody is left in one bout.
+PT: O torneio de {0} é suspenso: não sobrou ninguém num confronto.
+
+ES: {0}: {1} pasa sin pelear
+EN: {0}: {1} advances without fighting
+PT: {0}: {1} avança sem lutar
+
+ES: {0} pasa de ronda en el torneo sin pelear: {1} ya no está.
+EN: {0} advances in the tournament without fighting: {1} is gone.
+PT: {0} avança no torneio sem lutar: {1} não está mais.
+
+ES: Torneo de {0}: pasan a {1} {2}.
+EN: {0} tournament: into the {1} go {2}.
+PT: Torneio de {0}: vão para as {1} {2}.
+
+ES: Premio del torneo
+EN: Tournament prize
+PT: Prêmio do torneio
+
+ES: {0} gana el torneo de {1} de {2}: se lleva ${3} y pide el título.
+EN: {0} wins the {2} {1} tournament: takes ${3} and asks for the title.
+PT: {0} vence o torneio de {1} do {2}: leva ${3} e pede o título.
+
+ES: {0} gana el torneo de {1}.
+EN: {0} wins the {1} tournament.
+PT: {0} vence o torneio do {1}.
+
+ES: {0}, la cara de {1}, gana: {2} aficionados nuevos.
+EN: {0}, the face of {1}, wins: {2} new fans.
+PT: {0}, o rosto do {1}, vence: {2} fãs novos.
+
+ES: Cae {0}, la cara de {1}: {2} aficionados se van.
+EN: {0}, the face of {1}, goes down: {2} fans leave.
+PT: Cai {0}, o rosto do {1}: {2} fãs vão embora.
+
+ES: {0}: {1} gana a {2}
+EN: {0}: {1} beats {2}
+PT: {0}: {1} vence {2}
+
+ES: {0} gana la final del torneo a {1}.
+EN: {0} beats {1} in the tournament final.
+PT: {0} vence {1} na final do torneio.
+
+ES: {0} pasa de ronda en el torneo.
+EN: {0} advances in the tournament.
+PT: {0} avança no torneio.
+
+ES: {0}: {1} eventos, prestigio {2}, {3} campeones a la vez. Cerrada en {4}.
+EN: {0}: {1} events, prestige {2}, {3} champions at once. Closed in {4}.
+PT: {0}: {1} eventos, prestígio {2}, {3} campeões ao mesmo tempo. Fechada em {4}.
+
+ES: Tu agencia: {0} clientes, {1} títulos, ${2} en comisiones. Cerrada en {3}.
+EN: Your agency: {0} clients, {1} titles, ${2} in commissions. Closed in {3}.
+PT: Sua agência: {0} clientes, {1} títulos, ${2} em comissões. Fechada em {3}.
+
+ES: {0} Jr.
+EN: =
+PT: =
+
+ES: Tu hijo {0} se hace peleador
+EN: Your son {0} becomes a fighter
+PT: Seu filho {0} vira lutador
+
+ES: Debuta en {0} con 0-0.
+EN: Debuts in {0} at 0-0.
+PT: Estreia no {0} com 0-0.
+
+ES: Papá, quiero pelear. Lo llevo viéndote toda la vida. ¿Me enseñas?
+EN: Dad, I want to fight. I've watched you my whole life. Will you teach me?
+PT: Pai, quero lutar. Te vejo fazer isso a vida toda. Me ensina?
+
+ES: {0}, hijo de {1}, se hace peleador: debuta en {2}.
+EN: {0}, son of {1}, becomes a fighter: debuts in {2}.
+PT: {0}, filho de {1}, vira lutador: estreia no {2}.
+
+ES: Tu hijo {0} entra en tu establo.
+EN: Your son {0} joins your stable.
+PT: Seu filho {0} entra na sua equipe.
+
+ES: Desde hoy entrenas a tu hijo, {0}.
+EN: From today you coach your son, {0}.
+PT: A partir de hoje você treina seu filho, {0}.
+
+ES: {0} buscará otro entrenador. Le seguirás de cerca.
+EN: {0} will look for another coach. You'll follow him closely.
+PT: {0} vai procurar outro treinador. Você vai acompanhá-lo de perto.
+
+ES: Se abren las puertas
+EN: The doors open
+PT: As portas se abrem
+
+ES: Celebra tu primer evento.
+EN: Hold your first event.
+PT: Realize seu primeiro evento.
+
+ES: Diez noches
+EN: Ten nights
+PT: Dez noites
+
+ES: Celebra diez eventos.
+EN: Hold ten events.
+PT: Realize dez eventos.
+
+ES: Una institución
+EN: An institution
+PT: Uma instituição
+
+ES: Celebra cincuenta eventos.
+EN: Hold fifty events.
+PT: Realize cinquenta eventos.
+
+ES: Mil gargantas
+EN: A thousand voices
+PT: Mil gargantas
+
+ES: Mete a mil personas en una noche.
+EN: Pack a thousand people into one night.
+PT: Coloque mil pessoas numa noite.
+
+ES: Pabellón lleno
+EN: Full arena
+PT: Ginásio lotado
+
+ES: Mete a cinco mil personas en una noche.
+EN: Pack five thousand people into one night.
+PT: Coloque cinco mil pessoas numa noite.
+
+ES: Noche de estadio
+EN: Stadium night
+PT: Noite de estádio
+
+ES: Mete a quince mil personas en una noche.
+EN: Pack fifteen thousand people into one night.
+PT: Coloque quinze mil pessoas numa noite.
+
+ES: Tres cinturones
+EN: Three belts
+PT: Três cinturões
+
+ES: Ten tres campeones a la vez.
+EN: Have three champions at once.
+PT: Tenha três campeões ao mesmo tempo.
+
+ES: En la tele
+EN: On TV
+PT: Na TV
+
+ES: Firma con una cadena.
+EN: Sign with a network.
+PT: Assine com uma emissora.
+
+ES: Pago por visión
+EN: Pay-per-view
+PT: Pay-per-view
+
+ES: Haz un evento en PPV.
+EN: Hold a PPV event.
+PT: Faça um evento em PPV.
+
+ES: Diez mil fieles
+EN: Ten thousand faithful
+PT: Dez mil fiéis
+
+ES: Llega a diez mil aficionados.
+EN: Reach ten thousand fans.
+PT: Chegue a dez mil fãs.
+
+ES: Marca global
+EN: Global brand
+PT: Marca global
+
+ES: Llega a cien mil aficionados.
+EN: Reach a hundred thousand fans.
+PT: Chegue a cem mil fãs.
+
+ES: Escaparate de la UFA
+EN: UFA showcase
+PT: Vitrine do UFA
+
+ES: Vende a uno de los tuyos a la UFA.
+EN: Sell one of your fighters to the UFA.
+PT: Venda um dos seus para o UFA.
+
+ES: Cuadro cerrado
+EN: Bracket complete
+PT: Chave fechada
+
+ES: Termina un torneo de tu promotora.
+EN: Finish a tournament of your promotion.
+PT: Termine um torneio da sua promotora.
+
+ES: Por encima de la UFA
+EN: Above the UFA
+PT: Acima do UFA
+
+ES: Supera a la UFA.
+EN: Overtake the UFA.
+PT: Supere o UFA.
+
+ES: Caja de un millón
+EN: Million in the bank
+PT: Caixa de um milhão
+
+ES: Ten un millón en la caja.
+EN: Have a million in cash.
+PT: Tenha um milhão no caixa.
+
+ES: Primer cliente
+EN: First client
+PT: Primeiro cliente
+
+ES: Representa a tu primer peleador.
+EN: Represent your first fighter.
+PT: Represente seu primeiro lutador.
+
+ES: Cartera
+EN: Roster
+PT: Carteira
+
+ES: Representa a cinco peleadores a la vez.
+EN: Represent five fighters at once.
+PT: Represente cinco lutadores ao mesmo tempo.
+
+ES: Tu primer cinturón
+EN: Your first belt
+PT: Seu primeiro cinturão
+
+ES: Que uno de los tuyos gane un título.
+EN: Have one of your clients win a title.
+PT: Que um dos seus ganhe um título.
+
+ES: Fábrica de campeones
+EN: Champion factory
+PT: Fábrica de campeões
+
+ES: Que los tuyos ganen cinco títulos.
+EN: Have your clients win five titles.
+PT: Que os seus ganhem cinco títulos.
+
+ES: En la UFA
+EN: In the UFA
+PT: No UFA
+
+ES: Ten a un cliente peleando en la UFA.
+EN: Have a client fighting in the UFA.
+PT: Tenha um cliente lutando no UFA.
+
+ES: Cien mil en comisiones
+EN: A hundred thousand in commissions
+PT: Cem mil em comissões
+
+ES: Gana cien mil en comisiones.
+EN: Earn a hundred thousand in commissions.
+PT: Ganhe cem mil em comissões.
+
+ES: Agente de estrellas
+EN: Agent of stars
+PT: Agente de estrelas
+
+ES: Gana un millón en comisiones.
+EN: Earn a million in commissions.
+PT: Ganhe um milhão em comissões.
+
+ES: Buen vendedor
+EN: Good salesman
+PT: Bom vendedor
+
+ES: Ten tres patrocinios para tus clientes a la vez.
+EN: Have three sponsorships for your clients at once.
+PT: Tenha três patrocínios para seus clientes ao mesmo tempo.
+
+ES: Un nombre en el oficio
+EN: A name in the business
+PT: Um nome no ramo
+
+ES: Llega a 50 de fama como agente.
+EN: Reach 50 fame as an agent.
+PT: Chegue a 50 de fama como agente.
+
+ES: El agente que todos quieren
+EN: The agent everyone wants
+PT: O agente que todos querem
+
+ES: Llega a 80 de fama como agente.
+EN: Reach 80 fame as an agent.
+PT: Chegue a 80 de fama como agente.
+
+ES: Acaba una pelea antes del límite
+EN: Finish a fight inside the distance
+PT: Termine uma luta antes do limite
+
+ES: Entrena {n} veces
+EN: Train {n} times
+PT: Treine {n} vezes
+
+ES: Gana {n} seguidores
+EN: Gain {n} followers
+PT: Ganhe {n} seguidores
+
+ES: Ingresa {n}
+EN: Earn {n}
+PT: Ganhe {n}
+
+ES: Celebra un evento de tu promotora
+EN: Hold an event with your promotion
+PT: Realize um evento da sua promotora
+
+ES: Ficha a un peleador para tu promotora
+EN: Sign a fighter for your promotion
+PT: Contrate um lutador para sua promotora
+
+ES: Gana {n} aficionados para tu promotora
+EN: Gain {n} fans for your promotion
+PT: Ganhe {n} fãs para sua promotora
+
+ES: Cobra {n} en comisiones
+EN: Collect {n} in commissions
+PT: Receba {n} em comissões
+
+ES: Que los de tu establo ganen una pelea
+EN: Have your stable win a fight
+PT: Que sua equipe vença uma luta
+
+ES: Hugo
+EN: =
+PT: =
+
+ES: Mateo
+EN: =
+PT: =
+
+ES: Martín
+EN: =
+PT: =
+
+ES: Lucas
+EN: =
+PT: =
+
+ES: Marco
+EN: =
+PT: =
+
+ES: Izan
+EN: =
+PT: =
+
+ES: Gael
+EN: =
+PT: =
+
+ES: Thiago
+EN: =
+PT: =
+
+ES: Enzo
+EN: =
+PT: =
+
+ES: Récord de kickboxing: {0}. No cuenta en el de MMA.
+EN: Kickboxing record: {0}. It does not count toward your MMA record.
+PT: Cartel de kickboxing: {0}. Não conta no de MMA.
+
+ES: RESUMEN
+EN: RECAP
+PT: RESUMO
+
+ES: Retos de la semana
+EN: Weekly challenges
+PT: Desafios da semana
+
+ES: Se renuevan cada lunes.
+EN: They refresh every Monday.
+PT: Renovam toda segunda-feira.
+
+ES: vs
+EN: =
+PT: =
+
+ES: A LA LONA
+EN: DOWN HE GOES
+PT: NA LONA
+
+ES: LLUVIA DE GOLPES
+EN: BARRAGE
+PT: CHUVA DE GOLPES
+
+ES: CASI SUMISIÓN
+EN: NEARLY SUBMITTED
+PT: QUASE FINALIZOU
+
+ES: KO
+EN: =
+PT: =
+
+ES: TKO
+EN: =
+PT: =
+
+ES: DECISIÓN
+EN: DECISION
+PT: DECISÃO
+
+ES: ASALTO
+EN: ROUND
+PT: ROUND
+
+ES: Repetir
+EN: Replay
+PT: Repetir
+
+ES: TU HIJO · LLEVA TU APELLIDO
+EN: YOUR SON · CARRIES YOUR NAME
+PT: SEU FILHO · LEVA SEU SOBRENOME
+
+ES: TU HIJO
+EN: YOUR SON
+PT: SEU FILHO
+
+ES: Tu hijo tiene
+EN: Your son's age:
+PT: Seu filho tem
+
+ES: Ya entrena con los tuyos cuando puede.
+EN: He already trains with your fighters when he can.
+PT: Já treina com os seus quando pode.
+
+ES: No se pierde una pelea de tu establo.
+EN: He never misses one of your stable's fights.
+PT: Não perde uma luta do seu estábulo.

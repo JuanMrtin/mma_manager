@@ -27,6 +27,7 @@ import 'save_game.dart';
 import 'widgets/mma_fighter_card.dart';
 import 'retirement_screen.dart';
 import 'despues_screen.dart';
+import 'widgets/retos_ui.dart';
 import 'noche.dart';
 import 'noche_screen.dart';
 import 'despues.dart';
@@ -45,6 +46,7 @@ import 'vida.dart';
 import 'campamento.dart';
 import 'pronostico.dart';
 import 'momentos.dart';
+import 'widgets/resumen_animado.dart';
 import 'entrenadores_rivales.dart';
 import 'rueda_prensa.dart';
 import 'app_lang.dart';
@@ -636,8 +638,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           opponentFighter: rival,
           cornerman: m.esquinaDeLaPelea,
           referee: m.assignedReferee,
-          cartel: '$noche  ·  Boxeo, a 12 asaltos',
-          asaltos: 12,
+          cartel: m.scheduledFight!.kick ? '$noche  ·  Kickboxing, a 3 asaltos' : '$noche  ·  Boxeo, a 12 asaltos',
+          asaltos: m.scheduledFight!.kick ? 3 : 12,
           alSonarCampana: () => SaveGame.marcarPelea(true),
           lugar: m.scheduledFight!.sede?.ciudad,
           obediencia: m.obedienciaDelPupilo,
@@ -645,6 +647,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           nerviosA: m.nerviosDeTuNoche,
           factorLesiones: m.opciones.factorLesiones,
           boxeo: true,
+          kick: m.scheduledFight!.kick,
         ),
       ),
     );
@@ -656,6 +659,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// Apunta la noche de boxeo y enseña el resultado.
   Future<void> _cerrarNocheDeBoxeo(ResultadoBoxeo r, Fighter rival, String noche, {String? nota}) async {
     final m = widget.manager;
+    final bool kick = m.scheduledFight?.kick ?? false;
     late String aviso;
     setState(() => aviso = m.resolverBoxeo(r));
     await SaveGame.marcarPelea(false);
@@ -668,7 +672,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     await Navigator.of(context).push(MaterialPageRoute<void>(
       fullscreenDialog: true,
       builder: (_) => PantallaBoxeo(
-          resultado: r, rival: rival, yo: m.currentFighter, aviso: nota == null ? aviso : '$nota $aviso', noche: noche),
+          resultado: r,
+          rival: rival,
+          yo: m.currentFighter,
+          aviso: nota == null ? aviso : '$nota $aviso',
+          noche: noche,
+          kick: kick),
     ));
     if (mounted) setState(() {});
   }
@@ -3472,8 +3481,16 @@ class PantallaBoxeo extends StatelessWidget {
   /// La noche: "UFA Boxing 6" o "Noche de boxeo".
   final String noche;
 
+  /// Una noche de kickboxing (lib/kickboxing.dart), no de boxeo.
+  final bool kick;
+
   const PantallaBoxeo(
-      {required this.resultado, required this.rival, required this.yo, required this.aviso, this.noche = 'Noche de boxeo'});
+      {required this.resultado,
+      required this.rival,
+      required this.yo,
+      required this.aviso,
+      this.noche = 'Noche de boxeo',
+      this.kick = false});
 
   @override
   Widget build(BuildContext context) {
@@ -3483,14 +3500,14 @@ class PantallaBoxeo extends StatelessWidget {
       backgroundColor: AppColors.bg,
       appBar: AppBar(
         backgroundColor: AppColors.bg,
-        title: Tx('NOCHE DE BOXEO', style: AppTheme.display(size: 18)),
+        title: Tx(kick ? 'NOCHE DE KICKBOXING' : 'NOCHE DE BOXEO', style: AppTheme.display(size: 18)),
         automaticallyImplyLeading: false,
       ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(14, 6, 14, 20),
           children: [
-            FightPoster(tu: yo, rival: rival, cabecera: '$noche  ·  12 asaltos  ·  Las Vegas'),
+            FightPoster(tu: yo, rival: rival, cabecera: kick ? '$noche  ·  3 asaltos  ·  Ámsterdam' : '$noche  ·  12 asaltos  ·  Las Vegas'),
             const SizedBox(height: 12),
             OctaCard(
               padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),

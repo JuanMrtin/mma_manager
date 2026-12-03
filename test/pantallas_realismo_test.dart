@@ -87,10 +87,17 @@ Manager _mgr({String liga = 'UFA'}) {
 
 final GlobalKey _marco = GlobalKey();
 
+/// Lleva [f] al centro de su lista antes de tocarlo: arriba lo puede tapar
+/// el aviso fijo del móvil.
+Future<void> _alCentro(WidgetTester t, Finder f) async {
+  await Scrollable.ensureVisible(t.element(f), alignment: 0.5);
+  await t.pump();
+}
+
 /// Los detalles de la pelea en el campamento van plegados: se despliegan.
 Future<void> _desplegarCamp(WidgetTester t) async {
   final f = find.byKey(const Key('detallesDelCamp'));
-  await t.ensureVisible(f);
+  await _alCentro(t, f);
   await t.pump(const Duration(milliseconds: 300));
   await t.tap(f);
   await t.pump(const Duration(milliseconds: 400));
@@ -182,7 +189,7 @@ void main() {
     await _montar(t, m);
     expect(find.textContaining('El viaje a Las Vegas'), findsOneWidget);
     await _foto(t, 'realismo_3_viaje');
-    await t.ensureVisible(find.text('LLEGAR JUSTO'));
+    await _alCentro(t, find.text('LLEGAR JUSTO'));
     await t.pump(const Duration(milliseconds: 300));
     await t.tap(find.text('LLEGAR JUSTO'));
     await t.pump(const Duration(milliseconds: 300));
@@ -323,7 +330,7 @@ void main() {
     await _desplegarCamp(t);
     expect(find.textContaining('Sin plan de pelea'), findsOneWidget);
     await _foto(t, 'tanda3_2_campamento');
-    await t.ensureVisible(find.textContaining('Sin plan de pelea'));
+    await _alCentro(t, find.textContaining('Sin plan de pelea'));
     await t.pump(const Duration(milliseconds: 300));
     await t.tap(find.textContaining('Sin plan de pelea'));
     await t.pump(const Duration(milliseconds: 500));
@@ -435,7 +442,7 @@ void main() {
     await _foto(t, 'establo_1b_gimnasio');
     // Cambiar lo que entrena alguien es un toque.
     final chip = find.byKey(Key('enfoque-${suyos[1].name}-sumisiones'));
-    await t.ensureVisible(chip);
+    await _alCentro(t, chip);
     await t.pump(const Duration(milliseconds: 300));
     await t.tap(chip);
     await t.pump(const Duration(milliseconds: 300));
@@ -443,7 +450,7 @@ void main() {
     await _foto(t, 'establo_1c_gimnasio_abajo');
     // El detalle: dos técnicas a mano.
     final detalle = find.byKey(Key('detalle-${suyos[1].name}'));
-    await t.ensureVisible(detalle);
+    await _alCentro(t, detalle);
     await t.pump(const Duration(milliseconds: 300));
     await t.tap(detalle);
     for (int i = 0; i < 6; i++) {
@@ -489,7 +496,7 @@ void main() {
       }
     }
     await t.scrollUntilVisible(find.byKey(const Key('especialista-golpeo')), 250, scrollable: _listaEstablo);
-    await t.ensureVisible(find.byKey(const Key('especialista-golpeo')));
+    await _alCentro(t, find.byKey(const Key('especialista-golpeo')));
     await t.pump(const Duration(milliseconds: 300));
     await t.tap(find.byKey(const Key('especialista-golpeo')));
     await t.pump(const Duration(milliseconds: 300));
@@ -563,7 +570,7 @@ void main() {
     // Vas a su esquina: la pelea se juega en la pantalla de combate.
     await _pestana(t, 'INICIO');
     final boton = find.byKey(Key('irALaEsquina-${suyos[0].name}'));
-    await t.ensureVisible(boton);
+    await _alCentro(t, boton);
     await t.pump(const Duration(milliseconds: 300));
     await t.tap(boton);
     for (int i = 0; i < 6; i++) {
@@ -589,7 +596,7 @@ void main() {
     await _montar(t, m);
     expect(find.textContaining('Objetivos de ${m.year}'), findsOneWidget);
     expect(find.textContaining('Deberes:'), findsOneWidget);
-    await t.ensureVisible(find.textContaining('Objetivos de ${m.year}'));
+    await _alCentro(t, find.textContaining('Objetivos de ${m.year}'));
     await t.pump(const Duration(milliseconds: 300));
     await _foto(t, 'tanda4_1_inicio_objetivos');
     await t.tap(find.textContaining('Objetivos de ${m.year}'));
@@ -611,7 +618,7 @@ void main() {
     await _montar(t, m);
     await _pestana(t, 'GIMNASIO');
     expect(find.byIcon(Icons.menu_book), findsNWidgets(2));
-    await t.ensureVisible(find.byIcon(Icons.menu_book).first);
+    await _alCentro(t, find.byIcon(Icons.menu_book).first);
     await t.pump(const Duration(milliseconds: 300));
     await _foto(t, 'tanda4_5_gimnasio_deberes');
   });
@@ -710,14 +717,14 @@ void main() {
     await _montar(t, m);
     await _desplegarCamp(t);
     expect(find.textContaining('Llegarías: cargado'), findsOneWidget);
-    await t.ensureVisible(find.textContaining('Llegarías'));
+    await _alCentro(t, find.textContaining('Llegarías'));
     await t.pump(const Duration(milliseconds: 300));
     await _foto(t, 'tanda5_1_llegada');
 
     expect(m.candidatosAAhijadoAhora, isNotEmpty);
     await _pestana(t, 'GIMNASIO');
     await t.scrollUntilVisible(find.text('APADRINAR'), 300, scrollable: find.byType(Scrollable).last);
-    await t.ensureVisible(find.text('APADRINAR').first);
+    await _alCentro(t, find.text('APADRINAR').first);
     await t.pump(const Duration(milliseconds: 300));
     await _foto(t, 'tanda5_2_apadrinar');
     await t.tap(find.text('APADRINAR').first);
@@ -795,7 +802,7 @@ void main() {
     ));
     await t.pump(const Duration(milliseconds: 400));
     expect(find.text('INFORME DEL RIVAL'), findsOneWidget);
-    await t.ensureVisible(find.text('INFORME DEL RIVAL'));
+    await _alCentro(t, find.text('INFORME DEL RIVAL'));
     await t.pump(const Duration(milliseconds: 300));
     await _foto(t, 'tanda6_1_informe');
     await t.drag(find.byType(Scrollable).first, const Offset(0, -900));
@@ -875,7 +882,7 @@ void main() {
     Future<void> toca(String texto) async {
       final f = find.textContaining(texto);
       expect(f, findsWidgets, reason: 'no encuentro "$texto"');
-      await t.ensureVisible(f.last);
+      await _alCentro(t, f.last);
       await t.tap(f.last, warnIfMissed: false);
       await espera();
     }
@@ -902,7 +909,7 @@ void main() {
     await t.pump(const Duration(seconds: 4));
     expect(find.text('NOTA DE LA ACTUACIÓN'), findsOneWidget);
     expect(m.currentFighter.history.first.nota, greaterThan(0));
-    await t.ensureVisible(find.text('NOTA DE LA ACTUACIÓN'));
+    await _alCentro(t, find.text('NOTA DE LA ACTUACIÓN'));
     await t.drag(find.byType(Scrollable).last, const Offset(0, 260));
     await t.pump(const Duration(milliseconds: 300));
     await _foto(t, 'tanda6_4_nota');
@@ -954,7 +961,7 @@ void main() {
     await t.pump(const Duration(milliseconds: 300));
     await _foto(t, 'tanda7_2_desbloqueado');
     await t.scrollUntilVisible(find.text('CARRERA DE ENTRENADOR'), 120, scrollable: find.byType(Scrollable).first);
-    await t.ensureVisible(find.text('CARRERA DE ENTRENADOR'));
+    await _alCentro(t, find.text('CARRERA DE ENTRENADOR'));
     await t.pump(const Duration(milliseconds: 200));
     await t.tap(find.text('CARRERA DE ENTRENADOR'));
     await espera(t);
@@ -963,7 +970,7 @@ void main() {
     await _foto(t, 'tanda7_3_quien_eres');
     await t.tap(find.byKey(const Key('botonEntrenador')));
     await espera(t);
-    await t.ensureVisible(find.text('EX CAMPEÓN'));
+    await _alCentro(t, find.text('EX CAMPEÓN'));
     await t.pump(const Duration(milliseconds: 200));
     await t.tap(find.text('EX CAMPEÓN'));
     await espera(t);
@@ -1075,7 +1082,7 @@ void main() {
       ..currentLeague = availableLeagues.firstWhere((l) => l.acronym == 'UFA');
     m.pendingRenewalOffers.clear();
     await _montar(t, m);
-    await t.ensureVisible(find.byType(FightPoster).first);
+    await _alCentro(t, find.byType(FightPoster).first);
     await t.pump(const Duration(milliseconds: 300));
     await _foto(t, 'tanda8_1_cartel');
     expect(find.textContaining(RegExp('UFA [0-9]+', caseSensitive: false)), findsWidgets);
@@ -1146,6 +1153,7 @@ void main() {
     await t.scrollUntilVisible(find.textContaining('Los expertos'), 300, scrollable: find.byType(Scrollable).last);
     await t.pump(const Duration(milliseconds: 300));
     await _foto(t, 'tanda10_1_inicio');
+    await _alCentro(t, find.textContaining('Irse fuera'));
     await t.tap(find.textContaining('Irse fuera'));
     for (int i = 0; i < 8; i++) {
       await t.pump(const Duration(milliseconds: 150));
@@ -1157,6 +1165,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 150));
     }
     expect(m.campamentoFuera, DestinoDeCampamento.tailandia);
+    await _alCentro(t, find.textContaining('Los expertos'));
     await t.tap(find.textContaining('Los expertos'));
     for (int i = 0; i < 8; i++) {
       await t.pump(const Duration(milliseconds: 150));

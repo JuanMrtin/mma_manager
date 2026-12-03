@@ -30,6 +30,11 @@ extension _TabPeleador on _HomeScreenState {
             padding: const EdgeInsets.only(top: AppSpace.sm),
             child: _notaEstado(Icons.sports_mma, 'Récord de boxeo: ${m.recordBoxeo}. No cuenta en el de MMA.'),
           ),
+        if (m.victoriasKick + m.derrotasKick + m.empatesKick > 0)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpace.sm),
+            child: _notaEstado(Icons.sports_martial_arts, 'Récord de kickboxing: ${m.recordKick}. No cuenta en el de MMA.'),
+          ),
         AppTheme.sectionHeader('Atributos'),
         OctaCard(
           padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),

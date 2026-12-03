@@ -18,7 +18,6 @@ import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/noche.dart';
-import 'package:mma_manager/promotora_pro.dart';
 import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/widgets/selector_de_rol.dart';
@@ -256,7 +255,8 @@ void main() {
     m.retire('Se retira', voluntaria: true);
     m.empezarComoEntrenador(m.candidatosAPupiloAhora(rng: Random(9)).first);
     m.entrenador!.victorias = 40;
-    m.empezarComoPromotor();
+    // Dos categorías, como una promotora de verdad: así el cartel casa pesos.
+    m.empezarComoPromotor(pesos: const ['Lightweight (155 lbs)', 'Welterweight (170 lbs)']);
     m.empezarComoManager();
     m.segundaVida!.promotora!.prestigio = 45;
     m.meterEnLaCaja(500000);
@@ -267,8 +267,8 @@ void main() {
       final p = m.segundaVida!.promotora!;
       if (m.eventoProgramado == null && m.nocheEnCurso == null && p.activa) {
         if (p.contratos.length < 8) {
-          for (final f in m.fichables(cuantos: 12).take(4)) {
-            m.fichar(f);
+          for (final w in m.pesosDeLaPromotora) {
+            m.completarElPeso(w, hasta: 4, baratos: true);
           }
         }
         if (p.cartel.length < 2) m.usarLaPropuesta();

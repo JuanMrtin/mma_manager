@@ -84,6 +84,18 @@ extension _TabInicio on _HomeScreenState {
               if (m.entrenando) _tarjetaAgendaDelEstablo(),
               if (m.entrenando && m.parteDelGimnasio.isNotEmpty) _tarjetaParteDelGimnasio(),
               if (m.objetivos.isNotEmpty) TutorialAncla(AnclaTutorial.objetivos, margen: const EdgeInsets.only(top: 10), child: _tiraObjetivos()),
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: TarjetaDeRetos(
+                  manager: m,
+                  alCobrar: (aviso) async {
+                    sfx(Sfx.success);
+                    Haptics.exito();
+                    _recarga(() {});
+                    await _autoSave();
+                  },
+                ),
+              ),
               if (m.entrenador != null) _filaFueraDelGimnasio(),
             ]),
           ),
@@ -480,7 +492,7 @@ extension _TabInicio on _HomeScreenState {
         ? (m.kotsRound == 1 ? 'K.O.T.S. Gran final, sin récord oficial' : 'K.O.T.S. Semifinal, sin récord oficial')
         // Una noche de boxeo no es una noche de MMA de tu promotora.
         : s.boxeo
-            ? '${m.nocheDeBoxeo}  ·  Boxeo, a 12 asaltos'
+            ? (s.kick ? '${m.nocheDeBoxeo}  ·  Kickboxing, a 3 asaltos' : '${m.nocheDeBoxeo}  ·  Boxeo, a 12 asaltos')
         : s.reality || s.nacional || s.granPrix || s.superpelea || !m.isProfessional || m.currentLeague == null
             ? (ciudad == null
                 ? (m.currentLeague?.name ?? 'Próxima pelea')

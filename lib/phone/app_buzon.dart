@@ -29,6 +29,7 @@ class _AppBuzonState extends State<AppBuzon> {
         'deberes' => (Icons.menu_book, AppColors.success),
         'mercado' => (Icons.swap_horiz, AppColors.cornerBlue),
         'expertos' => (Icons.insights, AppColors.violet),
+        'logro' => (Icons.flag, AppColors.success),
         _ => (Icons.notifications, AppColors.silver),
       };
 

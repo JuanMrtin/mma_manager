@@ -256,7 +256,9 @@ class _ElegirPupiloScreenState extends State<ElegirPupiloScreen> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.body(size: 14, color: AppColors.text, weight: FontWeight.w700)),
-            if (p.name == m.ahijado)
+            if (m.esTuHijo(p.name))
+              Tx('TU HIJO · LLEVA TU APELLIDO', style: AppTheme.label(size: 9, color: AppColors.gold))
+            else if (p.name == m.ahijado)
               Tx('TU AHIJADO · YA SE FÍA DE TI', style: AppTheme.label(size: 9, color: AppColors.gold)),
             Tx('${codigoDePais(m.paisDe(p))}  ·  ${p.age} años  ·  ${nombrePeso(p.weightClass)}  ·  '
                 '${p.wins}-${p.losses}-${p.draws}',

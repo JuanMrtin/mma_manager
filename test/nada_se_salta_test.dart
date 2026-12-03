@@ -104,6 +104,8 @@ Future<void> _esperar(WidgetTester t, [int veces = 8]) async {
 Future<void> _avanzar(WidgetTester t) async {
   final boton = find.byKey(const Key('avanzarGimnasio'));
   await t.scrollUntilVisible(boton, 250, scrollable: find.byType(Scrollable).first);
+  // Al centro: arriba lo puede tapar el aviso fijo del móvil.
+  await Scrollable.ensureVisible(t.element(boton), alignment: 0.5);
   await t.pump(const Duration(milliseconds: 300));
   await t.tap(boton);
   await _esperar(t);

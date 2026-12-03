@@ -379,6 +379,23 @@ class Promotora {
   /// antes: entonces cuentan los pesos de tu plantilla.
   List<String> pesos;
 
+  /// La cara de la promotora: la estrella con la que vendes todo.
+  String? cara;
+
+  /// Los que se van a una grande tras una última pelea en casa: nombre →
+  /// (siglas, rescisión, mes absoluto límite).
+  Map<String, (String, int, int)> despedidas;
+
+  /// Tu torneo, si hay uno en marcha.
+  TorneoDePromotora? torneo;
+
+  /// Torneos que has terminado y peleadores que vendiste a la UFA.
+  int torneosCelebrados;
+  int vendidosALaUfa;
+
+  /// El récord de campeones a la vez.
+  int masCampeones;
+
   Promotora({
     required this.nombre,
     required this.siglas,
@@ -413,7 +430,14 @@ class Promotora {
     List<String>? ganadoresDeLasSeries,
     this.superasteALaUfa = false,
     List<String>? pesos,
+    this.cara,
+    Map<String, (String, int, int)>? despedidas,
+    this.torneo,
+    this.torneosCelebrados = 0,
+    this.vendidosALaUfa = 0,
+    this.masCampeones = 0,
   })  : contratos = contratos ?? {},
+        despedidas = despedidas ?? {},
         pesos = pesos ?? [],
         rachas = rachas ?? {},
         campeones = campeones ?? {},
@@ -496,6 +520,12 @@ class Promotora {
         'gs': ganadoresDeLasSeries,
         'ufa': superasteALaUfa,
         'ps': pesos,
+        if (cara != null) 'cara': cara,
+        'dsp': {for (final e in despedidas.entries) e.key: [e.value.$1, e.value.$2, e.value.$3]},
+        if (torneo != null) 'tor': torneo!.toJson(),
+        'tc': torneosCelebrados,
+        'vu': vendidosALaUfa,
+        'mc': masCampeones,
       };
 
   static Promotora fromJson(Map raw) {
@@ -560,8 +590,115 @@ class Promotora {
       ganadoresDeLasSeries: [for (final x in (raw['gs'] as List? ?? const [])) '$x'],
       superasteALaUfa: raw['ufa'] == true,
       pesos: [for (final x in (raw['ps'] as List? ?? const [])) '$x'],
+      cara: raw['cara'] as String?,
+      despedidas: {
+        for (final e in ((raw['dsp'] as Map?) ?? const {}).entries)
+          if (e.value is List && (e.value as List).length == 3)
+            '${e.key}': (
+              '${(e.value as List)[0]}',
+              ((e.value as List)[1] as num).toInt(),
+              ((e.value as List)[2] as num).toInt(),
+            ),
+      },
+      torneo: raw['tor'] is Map ? TorneoDePromotora.fromJson(raw['tor'] as Map) : null,
+      torneosCelebrados: (raw['tc'] as num?)?.toInt() ?? 0,
+      vendidosALaUfa: (raw['vu'] as num?)?.toInt() ?? 0,
+      masCampeones: (raw['mc'] as num?)?.toInt() ?? 0,
     );
   }
+}
+
+/// El premio de un torneo de [cuantos] para una promotora de [prestigio]: lo
+/// que se lleva el ganador, de tu caja.
+int premioDelTorneo(int prestigio, int cuantos) =>
+    ((cuantos * 1500 + prestigio * prestigio * 3 * cuantos) / 500).round() * 500;
+
+/// Lo que vende la cara de la promotora cuando pelea: un 10%, y un 5% más por
+/// cada victoria seguida contigo (hasta un 25% más).
+double tironDeLaCara(int racha) => 1.10 + (racha * 0.05).clamp(0.0, 0.25);
+
+/// La última pelea en casa de quien se va a una grande vende un 25% más.
+const double kDemandaPorDespedida = 1.25;
+
+/// Las peleas del torneo venden un 15% más; la final, un 30%.
+const double kDemandaPorTorneo = 1.15;
+const double kDemandaPorFinalDelTorneo = 1.30;
+
+/// El torneo de tu promotora: un cuadro de cuatro u ocho en un peso, ronda a
+/// ronda en tus eventos. Quien lo gana se lleva el premio y pide el título.
+class TorneoDePromotora {
+  final String peso;
+
+  /// El cuadro en orden: 1 contra 2, 3 contra 4...
+  final List<String> cuadro;
+
+  /// Los que siguen vivos en la ronda de ahora, en orden de cuadro.
+  List<String> vivos;
+
+  /// Los que ya han ganado su pelea de esta ronda.
+  List<String> pasan;
+
+  /// Ronda 1 = la primera; con ocho, 1 cuartos, 2 semifinales, 3 final.
+  int ronda;
+
+  final int premio;
+  final int desde;
+
+  /// Las rondas ya jugadas, para el cuadro: "A gana a B".
+  List<String> resultados;
+
+  TorneoDePromotora({
+    required this.peso,
+    required this.cuadro,
+    List<String>? vivos,
+    List<String>? pasan,
+    this.ronda = 1,
+    required this.premio,
+    required this.desde,
+    List<String>? resultados,
+  })  : vivos = vivos ?? [...cuadro],
+        pasan = pasan ?? [],
+        resultados = resultados ?? [];
+
+  int get rondas => cuadro.length == 8 ? 3 : 2;
+
+  bool get enLaFinal => vivos.length == 2;
+
+  String get nombreDeLaRonda => vivos.length == 2 ? 'Final' : (vivos.length == 4 ? 'Semifinales' : 'Cuartos');
+
+  /// Los cruces de la ronda de ahora que faltan por pelear.
+  List<(String, String)> get crucesPendientes => [
+        for (int i = 0; i + 1 < vivos.length; i += 2)
+          if (!pasan.contains(vivos[i]) && !pasan.contains(vivos[i + 1])) (vivos[i], vivos[i + 1]),
+      ];
+
+  /// El campeón, cuando ya no queda nadie más.
+  String? get ganador => vivos.length == 1 ? vivos.first : null;
+
+  /// Si [a] contra [b] es un cruce pendiente del torneo.
+  bool esCruce(String a, String b) => crucesPendientes.any((c) => (c.$1 == a && c.$2 == b) || (c.$1 == b && c.$2 == a));
+
+  Map<String, dynamic> toJson() => {
+        'p': peso,
+        'c': cuadro,
+        'v': vivos,
+        'pa': pasan,
+        'r': ronda,
+        'pr': premio,
+        'd': desde,
+        're': resultados,
+      };
+
+  static TorneoDePromotora fromJson(Map raw) => TorneoDePromotora(
+        peso: '${raw['p']}',
+        cuadro: [for (final x in (raw['c'] as List? ?? const [])) '$x'],
+        vivos: [for (final x in (raw['v'] as List? ?? const [])) '$x'],
+        pasan: [for (final x in (raw['pa'] as List? ?? const [])) '$x'],
+        ronda: (raw['r'] as num?)?.toInt() ?? 1,
+        premio: (raw['pr'] as num?)?.toInt() ?? 0,
+        desde: (raw['d'] as num?)?.toInt() ?? 0,
+        resultados: [for (final x in (raw['re'] as List? ?? const [])) '$x'],
+      );
 }
 
 /// El nombre de tu promotora: tu apellido.
@@ -904,6 +1041,12 @@ class SegundaVida {
   /// lo que has puesto.
   int ganado;
 
+  /// Las metas de tus negocios ya cumplidas (lib/metas_de_negocio.dart).
+  Set<String> logros;
+
+  /// Tu legado: los negocios que cerraste o vendiste, en una línea cada uno.
+  List<String> legado;
+
   SegundaVida({
     required this.desde,
     required this.fama,
@@ -912,7 +1055,11 @@ class SegundaVida {
     this.agencia,
     List<String>? diario,
     this.ganado = 0,
-  }) : diario = diario ?? [];
+    Set<String>? logros,
+    List<String>? legado,
+  })  : diario = diario ?? [],
+        logros = logros ?? {},
+        legado = legado ?? [];
 
   /// Si tienes algún oficio en marcha.
   bool get algoEnMarcha => (mesa?.activa ?? false) || (promotora?.activa ?? false) || (agencia?.activa ?? false);
@@ -930,6 +1077,8 @@ class SegundaVida {
         if (agencia != null) 'ag': agencia!.toJson(),
         'di': diario,
         'g': ganado,
+        'lo': logros.toList(),
+        'le': legado,
       };
 
   static SegundaVida fromJson(Map raw) {
@@ -941,6 +1090,8 @@ class SegundaVida {
       agencia: raw['ag'] is Map ? Agencia.fromJson(raw['ag'] as Map) : null,
       diario: [for (final x in (raw['di'] as List? ?? const [])) '$x'],
       ganado: (raw['g'] as num?)?.toInt() ?? 0,
+      logros: {for (final x in (raw['lo'] as List? ?? const [])) '$x'},
+      legado: [for (final x in (raw['le'] as List? ?? const [])) '$x'],
     );
     // Las partidas de la primera versión tenían un solo oficio, con los datos
     // de la mesa en la raíz y la promotora sin caja propia.
