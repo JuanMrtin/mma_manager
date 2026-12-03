@@ -196,9 +196,37 @@ class _Huesos {
     );
   }
 
+  /// Los mismos huesos con algún extremo movido (por [_Toque]).
+  _Huesos con({
+    Offset? codoD,
+    Offset? punoD,
+    Offset? codoT,
+    Offset? punoT,
+    Offset? rodillaD,
+    Offset? pieD,
+    Offset? puntaD,
+    Offset? rodillaT,
+    Offset? pieT,
+    Offset? puntaT,
+  }) =>
+      _Huesos(cadera, cuello, hombro, cabeza, codoD ?? this.codoD, punoD ?? this.punoD, codoT ?? this.codoT,
+          punoT ?? this.punoT, rodillaD ?? this.rodillaD, pieD ?? this.pieD, puntaD ?? this.puntaD,
+          rodillaT ?? this.rodillaT, pieT ?? this.pieT, puntaT ?? this.puntaT, arribaCabeza, mira);
+
+  /// Hacia dónde mira la cara (perpendicular a lo alto de la cabeza).
+  Offset get frente => Offset(-arribaCabeza.dy, arribaCabeza.dx) * (mira >= 0 ? 1 : -1);
+
+  /// Hacia delante del tronco y hacia arriba por él.
+  Offset get delanteTronco => _Escena._delante(cuello, cadera, mira);
+  Offset get ejeTronco {
+    final Offset e = cuello - cadera;
+    return e.distance < 1e-6 ? const Offset(0, -1) : e / e.distance;
+  }
+
   Offset parte(_Parte q) => switch (q) {
         _Parte.manoD => punoD,
         _Parte.manoT => punoT,
+        _Parte.pieD => pieD,
         _Parte.pieT => pieT,
         _Parte.rodillaT => rodillaT,
         _Parte.codoT => codoT,
@@ -225,6 +253,201 @@ class _Huesos {
 
   double get izquierda => [cadera.dx, cabeza.dx, punoD.dx, punoT.dx, pieD.dx, pieT.dx].reduce(min);
   double get derecha => [cadera.dx, cabeza.dx, punoD.dx, punoT.dx, pieD.dx, pieT.dx].reduce(max);
+}
+
+// ── El contacto ──
+// Las posturas son ángulos: el puño llega "más o menos" a la cara. En el
+// instante del golpe y mientras dura una llave, el extremo que toca se lleva
+// a su sitio de verdad con cinemática inversa de dos huesos (hombro, codo y
+// puño; cadera, rodilla y pie), sin cambiar lo que miden los huesos.
+
+Offset _girar(Offset v, double a) => Offset(v.dx * cos(a) - v.dy * sin(a), v.dx * sin(a) + v.dy * cos(a));
+
+/// La diferencia entre dos ángulos (radianes), entre -pi y pi.
+double _difAngulo(double a, double b) {
+  double d = (b - a) % (2 * pi);
+  if (d > pi) d -= 2 * pi;
+  return d;
+}
+
+/// La articulación de en medio y el extremo para que el extremo llegue a
+/// [objetivo] (o lo más cerca que dé el brazo), doblando hacia el mismo lado
+/// que ahora.
+(Offset, Offset) _dosHuesos(Offset raiz, Offset medio, Offset fin, Offset objetivo, double l1, double l2) {
+  final Offset d = objetivo - raiz;
+  final double dist = d.distance;
+  if (dist < 1e-5) return (medio, fin);
+  final Offset u = d / dist;
+  final double l = dist.clamp((l1 - l2).abs() + 1e-4, (l1 + l2) * 0.999);
+  final double a = (l1 * l1 + l * l - l2 * l2) / (2 * l);
+  final double alto = sqrt(max(0.0, l1 * l1 - a * a));
+  final Offset n = Offset(-u.dy, u.dx);
+  final Offset antes = fin - raiz, codo = medio - raiz;
+  final double cruz = antes.dx * codo.dy - antes.dy * codo.dx;
+  final Offset nuevo = raiz + u * a + n * (alto * (cruz >= 0 ? 1 : -1));
+  return (nuevo, raiz + u * l);
+}
+
+/// Dónde se toca a alguien.
+enum _Blanco { cara, menton, nuca, garganta, pecho, higado, muslo, munecaD, antebrazoD, brazoD }
+
+Offset _punto(_Huesos h, _Blanco b) {
+  final Offset fr = h.frente, arriba = h.arribaCabeza;
+  final Offset eje = h.cuello - h.cadera, fT = h.delanteTronco;
+  Offset muneca() {
+    final Offset d = h.punoD - h.codoD;
+    return h.punoD - (d.distance < 1e-6 ? Offset.zero : d / d.distance * 0.034);
+  }
+
+  return switch (b) {
+    _Blanco.cara => h.cabeza + fr * 0.07 - arriba * 0.012,
+    _Blanco.menton => h.cabeza + fr * 0.05 - arriba * 0.088,
+    _Blanco.nuca => h.cabeza - fr * 0.07 - arriba * 0.02,
+    _Blanco.garganta => Offset.lerp(h.cuello, h.cabeza, 0.32)! + fr * 0.035,
+    _Blanco.pecho => h.cadera + eje * 0.74 + fT * 0.07,
+    _Blanco.higado => h.cadera + eje * 0.36 + fT * 0.06,
+    _Blanco.muslo => Offset.lerp(h.cadera, h.rodillaD, 0.55)!,
+    _Blanco.munecaD => muneca(),
+    _Blanco.antebrazoD => Offset.lerp(h.codoD, h.punoD, 0.5)!,
+    _Blanco.brazoD => Offset.lerp(h.hombro, h.codoD, 0.62)!,
+  };
+}
+
+/// Lo que se agarra en una llave: con qué ([parte], del que actúa o del que
+/// recibe) y a dónde ([blanco] del otro, o del mismo con [enSiMismo], para
+/// cerrar las manos), con un [ajuste] hacia delante y hacia arriba del tronco
+/// del que se agarra. Con [codo], primero el codo va a ese sitio y el
+/// antebrazo sigue hacia el blanco: el brazo que rodea un cuello. Con
+/// [encima], el guante se pinta por encima de lo que agarra.
+class _Agarre {
+  final bool delActor, enSiMismo, encima;
+  final _Parte parte;
+  final _Blanco blanco;
+  final Offset ajuste;
+  final _Blanco? codo;
+  final Offset ajusteCodo;
+
+  /// Si se suelta antes que la llave (la mano que luego golpea para rendirse).
+  final double? suelta;
+  const _Agarre(this.parte, this.blanco,
+      {this.suelta,
+      this.delActor = true,
+      this.enSiMismo = false,
+      this.encima = true,
+      this.ajuste = Offset.zero,
+      this.codo,
+      this.ajusteCodo = Offset.zero});
+}
+
+/// Las agarradas de una llave y cuándo duran (con su entrada y su salida).
+class _Agarres {
+  final double desde, hasta;
+  final List<_Agarre> lista;
+  const _Agarres(this.desde, this.hasta, this.lista);
+
+  double peso(double t) {
+    const double borde = 0.035;
+    if (t <= desde || t >= hasta) return 0;
+    return Curves.easeInOut.transform(min(1.0, min((t - desde) / borde, (hasta - t) / borde)));
+  }
+}
+
+extension _Toque on _Huesos {
+  /// Lleva el extremo [parte] hacia [objetivo] con [peso] (0-1).
+  _Huesos llevar(_Parte parte, Offset objetivo, double peso) {
+    if (peso <= 0) return this;
+    switch (parte) {
+      case _Parte.manoD:
+        final (Offset c, Offset p) =
+            _dosHuesos(hombro, codoD, punoD, Offset.lerp(punoD, objetivo, peso)!, _lBrazo, _lAntebrazo);
+        return con(codoD: c, punoD: p);
+      case _Parte.manoT:
+        final (Offset c, Offset p) =
+            _dosHuesos(hombro, codoT, punoT, Offset.lerp(punoT, objetivo, peso)!, _lBrazo, _lAntebrazo);
+        return con(codoT: c, punoT: p);
+      case _Parte.pieD:
+        final (Offset r, Offset p) =
+            _dosHuesos(cadera, rodillaD, pieD, Offset.lerp(pieD, objetivo, peso)!, _lMuslo, _lEspinilla);
+        final double giro = _difAngulo(atan2((pieD - rodillaD).dy, (pieD - rodillaD).dx), atan2((p - r).dy, (p - r).dx));
+        return con(rodillaD: r, pieD: p, puntaD: p + _girar(puntaD - pieD, giro));
+      case _Parte.pieT:
+        final (Offset r, Offset p) =
+            _dosHuesos(cadera, rodillaT, pieT, Offset.lerp(pieT, objetivo, peso)!, _lMuslo, _lEspinilla);
+        final double giro = _difAngulo(atan2((pieT - rodillaT).dy, (pieT - rodillaT).dx), atan2((p - r).dy, (p - r).dx));
+        return con(rodillaT: r, pieT: p, puntaT: p + _girar(puntaT - pieT, giro));
+      case _Parte.rodillaT:
+        final double giro = _difAngulo(atan2((rodillaT - cadera).dy, (rodillaT - cadera).dx),
+                atan2((objetivo - cadera).dy, (objetivo - cadera).dx)) *
+            peso;
+        final Offset r = cadera + _girar(rodillaT - cadera, giro), p = r + _girar(pieT - rodillaT, giro);
+        return con(rodillaT: r, pieT: p, puntaT: p + _girar(puntaT - pieT, giro));
+      case _Parte.codoT:
+        final double giro = _difAngulo(atan2((codoT - hombro).dy, (codoT - hombro).dx),
+                atan2((objetivo - hombro).dy, (objetivo - hombro).dx)) *
+            peso;
+        final Offset c = hombro + _girar(codoT - hombro, giro);
+        return con(codoT: c, punoT: c + _girar(punoT - codoT, giro));
+      default:
+        return this;
+    }
+  }
+
+  /// El brazo que rodea: el codo va a [codo] y el antebrazo apunta a [mano].
+  _Huesos rodear(bool delante, Offset codo, Offset mano, double peso) {
+    if (peso <= 0) return this;
+    final Offset c0 = delante ? codoD : codoT, p0 = delante ? punoD : punoT;
+    final Offset haciaCodo = Offset.lerp(c0, codo, peso)! - hombro;
+    final Offset c = hombro + haciaCodo / max(haciaCodo.distance, 1e-6) * _lBrazo;
+    final Offset haciaMano = Offset.lerp(p0, mano, peso)! - c;
+    final Offset p = c + haciaMano / max(haciaMano.distance, 1e-6) * _lAntebrazo;
+    return delante ? con(codoD: c, punoD: p) : con(codoT: c, punoT: p);
+  }
+}
+
+/// El radio de lo que pega, para que toque con la superficie y no se meta dentro.
+double _radioDe(_Parte p) => switch (p) {
+      _Parte.manoD || _Parte.manoT => 0.042,
+      _Parte.rodillaT => 0.042,
+      _Parte.codoT => 0.034,
+      _Parte.pieT || _Parte.pieD => 0.03,
+      _ => 0.03,
+    };
+
+/// Cuánto toca un golpe en [t]: entra antes del impacto, se queda un instante
+/// y se suelta (el guion ya lleva el puño de vuelta).
+double _pesoDelGolpe(double t, double t0) {
+  const double antes = 0.05, queda = 0.012, despues = 0.045;
+  if (t <= t0 - antes || t >= t0 + queda + despues) return 0;
+  if (t < t0) return Curves.easeIn.transform((t - (t0 - antes)) / antes);
+  if (t <= t0 + queda) return 1;
+  return 1 - Curves.easeOut.transform((t - t0 - queda) / despues);
+}
+
+/// Las partes que pegan.
+const Set<_Parte> _pegan = {_Parte.manoD, _Parte.manoT, _Parte.pieT, _Parte.rodillaT, _Parte.codoT};
+
+/// El sitio del cuerpo de [h] que queda más cerca de [p] (cabeza, pecho,
+/// hígado o muslo) y el punto de su superficie de cara a [p].
+Offset _dondeToca(_Huesos h, Offset p, double radio) {
+  final Offset eje = h.cuello - h.cadera;
+  final List<(Offset, double)> sitios = [
+    (h.cabeza + h.frente * 0.01, 0.078),
+    (h.cadera + eje * 0.74, 0.085),
+    (h.cadera + eje * 0.36, 0.08),
+    (Offset.lerp(h.cadera, h.rodillaD, 0.55)!, 0.06),
+  ];
+  (Offset, double) mejor = sitios.first;
+  double menos = double.infinity;
+  for (final s in sitios) {
+    final double d = (s.$1 - p).distance - s.$2;
+    if (d < menos) {
+      menos = d;
+      mejor = s;
+    }
+  }
+  final Offset hacia = p - mejor.$1;
+  final Offset u = hacia.distance < 1e-6 ? h.frente : hacia / hacia.distance;
+  return mejor.$1 + u * (mejor.$2 + radio);
 }
 
 // ── Las posturas ──
@@ -306,7 +529,7 @@ const _Postura _para2P = _Postura(tronco: 6, cabeza: 0, hD: 72, cD: 40, hT: 98, 
 // Las llaves. El que la hace (a) y el que la sufre (r), sacadas con un
 // visor de posturas por objetivos (dónde va cada mano y cada pie).
 const _Postura _armbarP =
-    _Postura(y: 0.12, tronco: -50, cabeza: 25, hD: 177, cD: 75, hT: 182, cT: 67, mD: 145, rD: 31, mT: 195, rT: -22);
+    _Postura(y: 0.1, tronco: -70, cabeza: 36, hD: 150, cD: 120, hT: 140, cT: 110, mD: 143, rD: -9, mT: 127, rT: 12);
 const _Postura _brazoTendidoP =
     _Postura(y: 0.075, tronco: -91, cabeza: -10, hD: -167, cD: -167, hT: 123, cT: 32, mD: 122, rD: 34, mT: 113, rT: 46);
 const _Postura _trianguloP =
@@ -364,7 +587,7 @@ class _Clave {
   const _Clave(this.t, this.a, this.r, {this.arbitro, this.curva = Curves.easeInOut, this.capas = _Capas.normal});
 }
 
-enum _Parte { manoD, manoT, pieT, rodillaT, codoT, cabeza, cadera }
+enum _Parte { manoD, manoT, pieD, pieT, rodillaT, codoT, cabeza, cadera }
 
 /// Lo que sufre en una llave: el cuello, el codo o el hombro del que recibe.
 enum _Junta { cuello, codo, hombro }
@@ -415,6 +638,13 @@ class _Guion {
   final _Junta? junta;
   final List<(double, double)> apuro;
 
+  /// Lo que se agarra en la llave, y cuándo.
+  final _Agarres? agarres;
+
+  /// En la llave, el brazo de delante del que actúa rodea el cuello: por
+  /// encima solo se ve hasta el codo; el antebrazo va por el otro lado.
+  final bool soloHombro;
+
   _Guion({
     required this.ms,
     required this.claves,
@@ -428,7 +658,71 @@ class _Guion {
     this.llave,
     this.junta,
     this.apuro = const [],
+    this.agarres,
+    this.soloHombro = false,
   });
+
+  /// Los dos, con lo que tocan en su sitio: el golpe en la superficie de la
+  /// cara o del cuerpo, y las manos de la llave en lo que agarran.
+  (_Huesos, _Huesos) tocar(double t, _Huesos actor, _Huesos receptor, (_Huesos, _Huesos) Function(double) crudo) {
+    for (final _Golpe g in golpes) {
+      if (!g.delActor || g.suelo || !_pegan.contains(g.parte)) continue;
+      final double w = _pesoDelGolpe(t, g.t);
+      if (w <= 0) continue;
+      // El sitio se elige con cómo estaban al pegar, para que no salte.
+      final (_Huesos a0, _Huesos r0) = crudo(g.t);
+      final Offset donde = _dondeToca(r0, a0.parte(g.parte), _radioDe(g.parte));
+      // Y se sigue al que recibe si se ha movido desde entonces.
+      final Offset objetivo = donde + (receptor.cabeza - r0.cabeza) * 0.5 + (receptor.cadera - r0.cadera) * 0.5;
+      actor = actor.llevar(g.parte, objetivo, w);
+    }
+    final _Agarres? ag = agarres;
+    if (ag != null) {
+      final double w = ag.peso(t);
+      if (w > 0) {
+        for (final _Agarre x in ag.lista) {
+          final double? suelta = x.suelta;
+          final double wx = suelta == null ? w : min(w, ((suelta - t) / 0.035).clamp(0.0, 1.0));
+          if (wx <= 0) continue;
+          final _Huesos quien = x.delActor ? actor : receptor;
+          final _Huesos otro = x.enSiMismo ? quien : (x.delActor ? receptor : actor);
+          Offset sitio(_Blanco b, Offset ajuste) =>
+              _punto(otro, b) + otro.delanteTronco * ajuste.dx + otro.ejeTronco * ajuste.dy;
+          final _Blanco? codo = x.codo;
+          final _Huesos nuevo = codo != null
+              ? quien.rodear(x.parte == _Parte.manoD, sitio(codo, x.ajusteCodo), sitio(x.blanco, x.ajuste), wx)
+              : quien.llevar(x.parte, sitio(x.blanco, x.ajuste), wx);
+          if (x.delActor) {
+            actor = nuevo;
+          } else {
+            receptor = nuevo;
+          }
+        }
+      }
+    }
+    return (actor, receptor);
+  }
+
+  /// Los guantes que se pintan encima en [t] (del que actúa o no, y cuál).
+  List<(bool, _Parte)> guantesEncima(double t) {
+    final _Agarres? ag = agarres;
+    if (ag == null || ag.peso(t) < 0.5) return const [];
+    return [
+      for (final x in ag.lista)
+        if (x.encima && (x.suelta == null || t < x.suelta! - 0.02)) (x.delActor, x.parte),
+    ];
+  }
+
+  /// El miembro de atrás del que actúa que pega ahora: se pinta delante para
+  /// que se vea el golpe (0 ninguno, 1 el brazo, 2 la pierna).
+  int atrasDelante(double t) {
+    for (final _Golpe g in golpes) {
+      if (!g.delActor || g.suelo || t < g.t - 0.1 || t > g.t + 0.08) continue;
+      if (g.parte == _Parte.manoT || g.parte == _Parte.codoT) return 1;
+      if (g.parte == _Parte.pieT || g.parte == _Parte.rodillaT) return 2;
+    }
+    return 0;
+  }
 
   /// El parón de cada golpe fuerte, en segundos: el golpe se queda clavado un
   /// instante, como en los juegos de lucha. La duración total no cambia: el
@@ -1307,6 +1601,8 @@ _Guion _guionDeLlave(ArmaDeFinal llave, bool fin) {
   late final _Junta junta;
   late final Offset foco;
   _Capas capas = _Capas.normal;
+  late final List<_Agarre> agarra;
+  bool soloHombro = false;
   // La mano que golpea la lona (o al otro) para rendirse.
   _Parte manoQueTapea = _Parte.manoT;
   final List<_Golpe> golpes = [
@@ -1322,19 +1618,30 @@ _Guion _guionDeLlave(ArmaDeFinal llave, bool fin) {
         _Clave(0.36, _montadoP.con(tronco: -4, cabeza: 0, hD: 130, cD: 150).en(0.44),
             _lonaP.con(hD: -120, cD: -140).en(0.25, -1)),
         // El giro, rápido: pasa la pierna por encima de la cabeza.
-        _Clave(0.39, _armbarP.con(y: 0.2, tronco: -15, cabeza: 10).en(0.50, -1),
-            _brazoTendidoP.con(hD: -150, cD: -150).en(0.25, -1), curva: Curves.easeIn),
+        _Clave(0.39, _armbarP.con(y: 0.2, tronco: -15, cabeza: 10).en(0.76, -1),
+            _brazoTendidoP.con(hD: -150, cD: -150).en(0.19, -1), curva: Curves.easeIn),
       ];
-      a = _armbarP.en(0.54, -1);
-      r = _brazoTendidoP.en(0.25, -1);
-      a2 = _armbarP.con(y: 0.16, tronco: -60, cabeza: 32).en(0.54, -1);
-      r2 = _brazoTendidoP.con(cabeza: -30, mD: 138, rD: 44).en(0.25, -1);
-      tap = (f) => _brazoTendidoP.con(cabeza: -30, mD: 138, rD: 44, hT: 95 + 30 * f, cT: 95 + 60 * f).en(0.25, -1);
+      a = _armbarP.en(0.83, -1);
+      r = _brazoTendidoP.con(cabeza: 25).en(0.19, -1);
+      a2 = _armbarP.con(y: 0.12, tronco: -80, cabeza: 44).en(0.83, -1);
+      r2 = _brazoTendidoP.con(cabeza: 30, mD: 138, rD: 44).en(0.19, -1);
+      tap = (f) => _brazoTendidoP.con(cabeza: 30, mD: 138, rD: 44, hT: 95 + 30 * f, cT: 95 + 60 * f).en(0.19, -1);
       rSuelta = _sentadoP.en(0.30, -1);
-      aGana = _victoriaP.en(0.66, -1);
+      aGana = _victoriaP.en(0.70, -1);
       junta = _Junta.codo;
-      foco = const Offset(0.40, -0.24);
+      foco = const Offset(0.50, -0.22);
       capas = _Capas.brazoDelReceptor;
+      // El brazo estirado hasta su pecho y sus dos manos en la muñeca.
+      // Tumbado de espaldas con la cadera pegada a su hombro: una pierna sobre
+      // la cara, la otra sobre el pecho, y su brazo estirado entre las piernas,
+      // el codo contra la cadera y la muñeca cogida con las dos manos.
+      agarra = const [
+        _Agarre(_Parte.pieD, _Blanco.pecho, ajuste: Offset(-0.02, -0.03), encima: false),
+        _Agarre(_Parte.pieT, _Blanco.higado, ajuste: Offset(-0.05, -0.04), encima: false),
+        _Agarre(_Parte.manoD, _Blanco.pecho, delActor: false, encima: false, ajuste: Offset(-0.05, -0.10)),
+        _Agarre(_Parte.manoD, _Blanco.munecaD),
+        _Agarre(_Parte.manoT, _Blanco.antebrazoD),
+      ];
     case ArmaDeFinal.triangulo:
       // Le agarra, se sienta y le mete en la guardia; las piernas suben por
       // encima del cuello y cierran el triángulo.
@@ -1363,6 +1670,11 @@ _Guion _guionDeLlave(ArmaDeFinal llave, bool fin) {
       junta = _Junta.cuello;
       foco = const Offset(0.22, -0.26);
       capas = _Capas.cabezaDelReceptor;
+      // Las dos manos le bajan la cabeza desde la nuca.
+      agarra = const [
+        _Agarre(_Parte.manoD, _Blanco.nuca, ajuste: Offset(0.0, 0.03)),
+        _Agarre(_Parte.manoT, _Blanco.nuca, ajuste: Offset(-0.03, 0.0)),
+      ];
     case ArmaDeFinal.guillotina:
       // Él entra a las piernas; le caza el cuello bajo el brazo y tira hacia
       // arriba, arqueándose.
@@ -1388,6 +1700,13 @@ _Guion _guionDeLlave(ArmaDeFinal llave, bool fin) {
       junta = _Junta.cuello;
       foco = const Offset(0.08, -0.52);
       capas = _Capas.receptorDelante;
+      // El brazo pasa por encima de la nuca y el antebrazo, por debajo de la
+      // garganta, por el otro lado; la otra mano cierra sobre la muñeca.
+      agarra = const [
+        _Agarre(_Parte.manoD, _Blanco.garganta, codo: _Blanco.nuca, ajusteCodo: Offset(-0.04, 0.02), encima: false),
+        _Agarre(_Parte.manoT, _Blanco.munecaD, enSiMismo: true, encima: false),
+      ];
+      soloHombro = true;
     case ArmaDeFinal.kimura:
       // Le tumba; él se hace bola y le saca el brazo por la espalda.
       entrada = [
@@ -1403,6 +1722,11 @@ _Guion _guionDeLlave(ArmaDeFinal llave, bool fin) {
       aGana = _victoriaP.en(0.66, -1);
       junta = _Junta.hombro;
       foco = const Offset(0.28, -0.34);
+      // Una mano en la muñeca y la otra en el antebrazo, empujándolo.
+      agarra = const [
+        _Agarre(_Parte.manoD, _Blanco.munecaD),
+        _Agarre(_Parte.manoT, _Blanco.antebrazoD),
+      ];
     default:
       // El mataleón: a la espalda, sentados, el brazo bajo la barbilla.
       entrada = [...alSuelo(0.30)];
@@ -1417,6 +1741,18 @@ _Guion _guionDeLlave(ArmaDeFinal llave, bool fin) {
       junta = _Junta.cuello;
       foco = const Offset(0.20, -0.32);
       capas = _Capas.receptorDelante;
+      // El codo bajo la barbilla, por delante; el antebrazo rodea el cuello
+      // por el otro lado, y la otra mano empuja la nuca.
+      agarra = const [
+        _Agarre(_Parte.manoD, _Blanco.nuca, codo: _Blanco.menton, ajusteCodo: Offset(0.02, -0.045),
+            ajuste: Offset(0.0, -0.05), encima: false),
+        _Agarre(_Parte.manoT, _Blanco.nuca, ajuste: Offset(-0.02, 0.03), encima: false),
+        // Él pelea el brazo que le estrangula, hasta que golpea para rendirse.
+        _Agarre(_Parte.manoD, _Blanco.brazoD, delActor: false, suelta: 0.64),
+        _Agarre(_Parte.manoT, _Blanco.brazoD,
+            delActor: false, encima: false, ajuste: Offset(0.045, -0.015), suelta: 0.64),
+      ];
+      soloHombro = true;
   }
   final List<_Clave> llaveDentro = [
     _Clave(0, g0, r0),
@@ -1443,6 +1779,8 @@ _Guion _guionDeLlave(ArmaDeFinal llave, bool fin) {
       rotulo: 'CASI SUMISIÓN',
       llave: llave.nombre,
       junta: junta,
+      agarres: _Agarres(0.38, 0.72, agarra),
+      soloHombro: soloHombro,
       apuro: const [(0.40, 0), (0.50, 0.55), (0.56, 0.45), (0.62, 0.8), (0.68, 0.55), (0.74, 0)],
       claves: [
         ...llaveDentro,
@@ -1464,6 +1802,8 @@ _Guion _guionDeLlave(ArmaDeFinal llave, bool fin) {
     grande: true,
     llave: llave.nombre,
     junta: junta,
+    agarres: _Agarres(0.38, 0.86, agarra),
+    soloHombro: soloHombro,
     apuro: const [(0.40, 0), (0.50, 0.55), (0.56, 0.5), (0.62, 0.8), (0.70, 1), (0.84, 1), (0.88, 0)],
     claves: [
       ...llaveDentro,
@@ -1615,13 +1955,21 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
     final double seg = real * g.ms / 1000;
     _Postura sitio(_Postura p) => espejo ? p.espejo() : p;
 
-    _Huesos huesos(double tt, int quien) {
-      final (_Postura a, _Postura r, _Postura? arb) = mov.en(tt.clamp(0.0, 1.0));
-      return _Huesos.de(sitio(quien == 0 ? a : (quien == 1 ? r : arb!)));
+    (_Huesos, _Huesos) crudo(double tt) {
+      final (_Postura a, _Postura r, _) = mov.en(tt.clamp(0.0, 1.0));
+      return (_Huesos.de(sitio(a)), _Huesos.de(sitio(r)));
     }
 
+    // Los dos con lo que tocan en su sitio.
+    (_Huesos, _Huesos) pareja(double tt) {
+      final (_Huesos a, _Huesos r) = crudo(tt);
+      return g.tocar(tt.clamp(0.0, 1.0), a, r, crudo);
+    }
+
+    _Huesos huesos(double tt, int quien) => quien == 0 ? pareja(tt).$1 : pareja(tt).$2;
+
     final (_, _, _Postura? arbitro) = mov.en(t);
-    final _Huesos actor = huesos(t, 0), receptor = huesos(t, 1);
+    final (_Huesos actor, _Huesos receptor) = pareja(t);
 
     // Las estelas de los golpes: el camino del puño o del pie que va rápido,
     // solo cuando va a pegar (no al levantar los brazos para celebrar).
@@ -1713,6 +2061,9 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
       receptor: receptor,
       arbitro: arbitro == null ? null : _Huesos.de(sitio(arbitro)),
       capas: g.capasEn(t),
+      atrasDelante: g.atrasDelante(t),
+      guantesEncima: g.guantesEncima(t),
+      soloHombro: g.soloHombro,
       arcos: arcos,
       apuro: apuro,
       dondeAprieta: dondeAprieta,
@@ -2126,6 +2477,16 @@ class _Fotograma {
   final _Huesos actor, receptor;
   final _Huesos? arbitro;
   final _Capas capas;
+
+  /// El brazo (1) o la pierna (2) de atrás del que actúa, pintados delante
+  /// mientras pega con ellos.
+  final int atrasDelante;
+
+  /// Los guantes que agarran, encima de todo.
+  final List<(bool, _Parte)> guantesEncima;
+
+  /// El brazo que pasa por encima del otro, solo hasta el codo.
+  final bool soloHombro;
   final List<(List<Offset>, double)> arcos;
   final double apuro;
   final Offset? dondeAprieta;
@@ -2147,6 +2508,9 @@ class _Fotograma {
     required this.receptor,
     required this.arbitro,
     required this.capas,
+    required this.atrasDelante,
+    required this.guantesEncima,
+    required this.soloHombro,
     required this.arcos,
     required this.apuro,
     required this.dondeAprieta,
@@ -2195,22 +2559,29 @@ class _Escena extends CustomPainter {
     final _Huesos ha = f.actor, hr = f.receptor;
     final _Aspecto aa = f.aspectoActor, ar = f.aspectoReceptor;
     final double da = f.dueleActor, dr = f.dueleReceptor;
+    final int atras = f.atrasDelante;
     switch (f.capas) {
       case _Capas.receptorDelante:
-        _luchador(canvas, ha, aa, da);
+        _luchador(canvas, ha, aa, da, atrasDelante: atras);
         _luchador(canvas, hr, ar, dr);
-        _luchador(canvas, ha, aa, da, soloBrazo: true);
+        _luchador(canvas, ha, aa, da, soloBrazo: true, soloHombro: f.soloHombro);
       case _Capas.brazoDelReceptor:
         _luchador(canvas, hr, ar, dr);
-        _luchador(canvas, ha, aa, da);
+        _luchador(canvas, ha, aa, da, atrasDelante: atras);
+        // La cara asoma entre las piernas y el brazo estirado va encima.
+        _luchador(canvas, hr, ar, dr, soloCabeza: true);
         _luchador(canvas, hr, ar, dr, soloBrazo: true);
       case _Capas.cabezaDelReceptor:
         _luchador(canvas, hr, ar, dr);
-        _luchador(canvas, ha, aa, da);
+        _luchador(canvas, ha, aa, da, atrasDelante: atras);
         _luchador(canvas, hr, ar, dr, soloCabeza: true);
       case _Capas.normal:
         _luchador(canvas, hr, ar, dr);
-        _luchador(canvas, ha, aa, da);
+        _luchador(canvas, ha, aa, da, atrasDelante: atras);
+    }
+    // Las manos que agarran, por encima de lo que agarran.
+    for (final (bool delActor, _Parte mano) in f.guantesEncima) {
+      _luchador(canvas, delActor ? ha : hr, delActor ? aa : ar, 0, soloGuante: mano);
     }
     final Offset? aprieta = f.dondeAprieta;
     if (aprieta != null) _apuro(canvas, aprieta, f.apuro);
@@ -2932,6 +3303,27 @@ class _Escena extends CustomPainter {
     return path..close();
   }
 
+  /// La envolvente convexa de [p] (cadena monótona), en orden.
+  static List<Offset> _envolvente(List<Offset> p) {
+    final List<Offset> s = [...p]..sort((a, b) => a.dx != b.dx ? a.dx.compareTo(b.dx) : a.dy.compareTo(b.dy));
+    if (s.length < 3) return s;
+    double cruz(Offset o, Offset a, Offset b) => (a.dx - o.dx) * (b.dy - o.dy) - (a.dy - o.dy) * (b.dx - o.dx);
+    final List<Offset> abajo = [], arriba = [];
+    for (final Offset q in s) {
+      while (abajo.length >= 2 && cruz(abajo[abajo.length - 2], abajo.last, q) <= 0) {
+        abajo.removeLast();
+      }
+      abajo.add(q);
+    }
+    for (final Offset q in s.reversed) {
+      while (arriba.length >= 2 && cruz(arriba[arriba.length - 2], arriba.last, q) <= 0) {
+        arriba.removeLast();
+      }
+      arriba.add(q);
+    }
+    return [...abajo.sublist(0, abajo.length - 1), ...arriba.sublist(0, arriba.length - 1)];
+  }
+
   /// [p] engordado [mas] hacia fuera, punto a punto: el contorno de una forma
   /// hecha con [_cerrada].
   static List<Offset> _engordar(List<Offset> p, double mas) {
@@ -3093,9 +3485,17 @@ class _Escena extends CustomPainter {
 
   /// Un luchador, por capas: lo de lejos, el tronco y la cabeza, lo de cerca.
   /// Con [soloBrazo], solo el brazo de delante (el que pasa por encima del
-  /// otro); con [soloCabeza], solo la cabeza (la que asoma atrapada entre las
-  /// piernas del otro). [duele] (0-1) se le ve en la cara.
-  void _luchador(Canvas c, _Huesos h, _Aspecto a, double duele, {bool soloBrazo = false, bool soloCabeza = false}) {
+  /// otro), y con [soloHombro], de ese brazo solo hasta el codo (el que rodea
+  /// un cuello); con [soloCabeza], solo la cabeza (la que asoma atrapada entre
+  /// las piernas del otro); con [soloGuante], solo ese guante (el que agarra).
+  /// [atrasDelante] pinta delante el brazo (1) o la pierna (2) de atrás, el
+  /// que pega. [duele] (0-1) se le ve en la cara.
+  void _luchador(Canvas c, _Huesos h, _Aspecto a, double duele,
+      {bool soloBrazo = false,
+      bool soloHombro = false,
+      bool soloCabeza = false,
+      _Parte? soloGuante,
+      int atrasDelante = 0}) {
     final double mira = h.mira;
     final Color tinta = a.contorno;
 
@@ -3142,6 +3542,22 @@ class _Escena extends CustomPainter {
       final (Path, Path) muslo = pieza(h.cadera, rodilla, 0.138, 0.084, bulto: 0.02, donde: 0.36);
       final (Path, Path) espinilla = pieza(rodilla, pie, 0.084, 0.046, bulto: 0.026, donde: 0.3, porDelante: false);
       final (Path, Path) pieP = (_pie(talon, punta, rodilla, mira), _pie(talon, punta, rodilla, mira, mas: _o));
+      // Toda la pierna, cortada en la línea recta de la cinturilla: ni el muslo
+      // ni la pernera asoman redondos por encima de la cintura al moverse.
+      // Solo se quita lo que cae dentro del tronco, para que una pierna que
+      // sube (un rodillazo, una llave) no se corte.
+      final Offset ejeT = h.ejeTronco, fT = h.delanteTronco;
+      final Offset cinturilla = h.cadera + ejeT * (_lTronco * 0.2 - 0.012);
+      c.save();
+      c.clipPath(Path()
+        ..fillType = PathFillType.evenOdd
+        ..addRect(Rect.fromCircle(center: h.cadera, radius: 6))
+        ..addPolygon([
+          cinturilla + fT * 0.084,
+          cinturilla - fT * 0.094,
+          cinturilla - fT * 0.094 + ejeT * 0.16,
+          cinturilla + fT * 0.084 + ejeT * 0.16,
+        ], true));
       if (a.arbitro) {
         _capa(c, [pieP], tinta, tono(a.pies), fondo: 0.6);
         _capa(c, [muslo, espinilla], tinta, tono(a.piernas), brillo: false, dentro: (_) {
@@ -3149,6 +3565,7 @@ class _Escena extends CustomPainter {
           _pincel(c, en(h.cadera, rodilla, 0.15, 0.012), en(rodilla, pie, 0.92, 0.008), 0.004,
               _enSombra(tono(a.piernas)));
         });
+        c.restore();
         return;
       }
       final Color piel = tono(a.piel);
@@ -3172,14 +3589,39 @@ class _Escena extends CustomPainter {
         sudor(h.cadera, rodilla, 0.62, 0.92, 0.04, 0.006, lejos);
         sudor(rodilla, pie, 0.14, 0.62, 0.026, 0.005, lejos);
       });
-      // El pantalón: ancho, recto abajo y hasta medio muslo. Sin contorno por
-      // encima de la cadera, que ahí se junta con la cintura.
+      // El pantalón: una sola pieza de la cinturilla, recta, al bajo de la
+      // pernera, también recto, que envuelve toda la cadera (y el glúteo) sea
+      // cual sea el ángulo del muslo. Sin contorno arriba, donde se junta con
+      // la cintura.
       final Offset uM = dir(h.cadera, rodilla);
       final Offset bajo = Offset.lerp(h.cadera, rodilla, 0.58)!;
       final Offset n = _delante(h.cadera, rodilla, mira);
-      final Path debajo = Path()..addPolygon([h.cadera + n, h.cadera - n, h.cadera - n + uM, h.cadera + n + uM], true);
+      final Offset arribaPantalon = cinturilla - ejeT * 0.002;
+      final List<Offset> puntos = [
+        arribaPantalon + fT * 0.074,
+        arribaPantalon - fT * 0.086,
+        bajo + n * 0.077,
+        bajo - n * 0.077,
+        for (int k = 0; k < 16; k++)
+          () {
+            final double ang = k * pi / 8;
+            return h.cadera + Offset(cos(ang), sin(ang)) * 0.078;
+          }(),
+      ];
+      // Lo de la cadera que quedaría por encima de la cinturilla no cuenta.
+      final List<Offset> casco = _envolvente([
+        for (final Offset p in puntos)
+          if ((p - arribaPantalon).dx * ejeT.dx + (p - arribaPantalon).dy * ejeT.dy <= 1e-6) p,
+      ]);
+      final Path debajo = Path()
+        ..addPolygon([
+          arribaPantalon + fT * 2 - ejeT * 0.004,
+          arribaPantalon - fT * 2 - ejeT * 0.004,
+          arribaPantalon - fT * 2 - ejeT * 3,
+          arribaPantalon + fT * 2 - ejeT * 3,
+        ], true);
       final Color calzon = tono(a.calzon), luz = tono(a.calzonLuz);
-      _capa(c, [pieza(h.cadera - uM * 0.02, bajo, 0.15, 0.152, plano: true)], tinta, calzon,
+      _capa(c, [(Path()..addPolygon(casco, true), Path()..addPolygon(_engordar(casco, _o), true))], tinta, calzon,
           soloBorde: debajo, brillo: false, fondo: 0.8, dentro: (_) {
         // El panel del lateral, del color claro, con su filo y la abertura del bajo.
         final Paint panel = Paint()
@@ -3204,12 +3646,13 @@ class _Escena extends CustomPainter {
           ..strokeWidth = 0.008);
         if (!lejos) jaulaDeOro(c, en(h.cadera, bajo, 0.55, 0.045), 0.012);
       });
+      c.restore();
     }
 
     // ── El brazo: hombro, bíceps y antebrazo de una pieza, y el guante de MMA
     // abierto (acolchado en los nudillos, los dedos fuera, la cincha y el
     // brillo del cuero).
-    void brazo(Offset codo, Offset puno, bool lejos) {
+    void brazo(Offset codo, Offset puno, bool lejos, {bool hombro = true, bool mano = true}) {
       Color tono(Color x) => lejos ? _lejos(x) : x;
       final Offset u = dir(codo, puno);
       final Offset nG = _delante(codo, puno, mira);
@@ -3225,7 +3668,8 @@ class _Escena extends CustomPainter {
       }
       final Color piel = tono(a.piel);
       final Color marca = _enSombra(piel).withValues(alpha: 0.6);
-      _capa(c, [arriba, deltoides, ante], tinta, piel, dentro: (_) {
+      if (hombro) {
+      _capa(c, [arriba, deltoides, if (mano) ante], tinta, piel, dentro: (_) {
         // El borde del deltoides, la raya entre bíceps y tríceps y el antebrazo.
         _pincel(c, en(h.hombro, codo, 0.5, 0.032), en(h.hombro, codo, 0.28, -0.034), 0.006, marca, comba: 0.01 * mira);
         _pincel(c, en(h.hombro, codo, 0.55, -0.004), en(h.hombro, codo, 0.94, -0.008), 0.0042, marca);
@@ -3241,8 +3685,10 @@ class _Escena extends CustomPainter {
           _pincel(c, en(codo, puno, 0.2, -0.016), en(codo, puno, 0.68, -0.012), 0.0024, tatuaje);
         }
         sudor(h.hombro, codo, 0.1, 0.55, 0.036, 0.0065, lejos);
-        sudor(codo, puno, 0.12, 0.6, 0.022, 0.005, lejos);
+        if (mano) sudor(codo, puno, 0.12, 0.6, 0.022, 0.005, lejos);
       });
+      }
+      if (!mano) return;
       final Color guante = tono(a.guante);
       _capa(c, [
         pieza(puno - u * 0.054, puno - u * 0.012, 0.07, 0.074),
@@ -3277,17 +3723,22 @@ class _Escena extends CustomPainter {
       });
     }
 
+    if (soloGuante != null) {
+      final bool d = soloGuante == _Parte.manoD;
+      brazo(d ? h.codoD : h.codoT, d ? h.punoD : h.punoT, !d, hombro: false);
+      return;
+    }
     if (soloBrazo) {
-      brazo(h.codoD, h.punoD, false);
+      brazo(h.codoD, h.punoD, false, mano: !soloHombro);
       return;
     }
     if (soloCabeza) {
       _cabeza(c, h, a, duele);
       return;
     }
-    // Detrás: la pierna y el brazo de lejos.
-    pierna(h.rodillaT, h.pieT, h.puntaT, true);
-    brazo(h.codoT, h.punoT, true);
+    // Detrás: la pierna y el brazo de lejos (si no son los que pegan).
+    if (atrasDelante != 2) pierna(h.rodillaT, h.pieT, h.puntaT, true);
+    if (atrasDelante != 1) brazo(h.codoT, h.punoT, true);
     // El cuello, con el esternocleidomastoideo; el tronco y la cintura del pantalón.
     final Offset ejeCuello = h.cabeza - h.cuello;
     final Offset fT = _delante(h.cuello, h.cadera, mira);
@@ -3353,9 +3804,11 @@ class _Escena extends CustomPainter {
         ..strokeWidth = 0.005);
     });
     _cabeza(c, h, a, duele);
-    // Delante: la pierna y el brazo que ve la cámara.
+    // Delante: la pierna y el brazo que ve la cámara, y el de atrás que pega.
     pierna(h.rodillaD, h.pieD, h.puntaD, false);
+    if (atrasDelante == 2) pierna(h.rodillaT, h.pieT, h.puntaT, false);
     brazo(h.codoD, h.punoD, false);
+    if (atrasDelante == 1) brazo(h.codoT, h.punoT, false);
   }
 
   // ── La cabeza, en sus coordenadas: x hacia delante y y hacia arriba,

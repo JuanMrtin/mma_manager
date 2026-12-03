@@ -7180,6 +7180,20 @@ que sí puede pasar es que tu hijo se haga peleador y seas su entrenador".
   claras). Tatuajes según el nombre (tribal en el hombro, frase en el antebrazo, pecho), pies descalzos con
   forma (`_pie`), guantes abiertos con los dedos fuera, músculos y sudor con trazos de pincel (`_trazo`). Visto
   en tiras de fotogramas a triple resolución y en el emulador; el rendimiento en un móvil real no se ha medido.
+  Séptima pasada ("golpes y llaves que se vean bien, que agarre el brazo bien; pantalones rectos por arriba"):
+  contacto de verdad. Cada golpe va a la superficie que toca (cara, mentón, pecho, hígado, muslo), elegida por
+  cercanía en el instante del impacto, y el puño o la tibia llegan con cinemática inversa de dos huesos
+  (`_dosHuesos`, `_Toque.llevar`) sin estirar los huesos; si golpea con el brazo o la pierna de atrás, ese miembro
+  se pinta delante (`atrasDelante`). Las llaves cogen lo que tienen que coger con `_Agarre` (parte, sitio del
+  otro, ajuste, codo, si va encima y cuándo `suelta`) dentro de una ventana `_Agarres`; la mano que agarra se
+  pinta encima de lo agarrado (`guantesEncima`). Mataleón y guillotina: del que aprieta solo se ve el brazo hasta
+  el codo (`soloHombro`), el antebrazo rodea el cuello por detrás y tapa parte de la cabeza; en el mataleón, el
+  que lo sufre tira con las dos manos del brazo que le ahoga hasta que golpea para rendirse. Llave de brazo
+  rehecha: el que la hace, tumbado de espaldas con la cadera en el hombro del rival, las piernas sobre el pecho
+  (pies con `_Parte.pieD`/`pieT`) y la muñeca cogida con las dos manos contra su cuerpo; el brazo estirado y la
+  cara del que la sufre, por encima de las piernas. El pantalón es la envolvente convexa de cintura, bajo y
+  cadera (`_envolvente`), recto por arriba con cualquier ángulo del muslo, y lo que la pierna asoma por encima
+  de la cintura dentro del tronco se recorta. Visto en fotogramas y en el emulador (demo del resumen).
 - Tests que se ajustaron en la pasada completa: las metas pagan a la caja (`despues_test`, `cinco_por_oficio_test`
   las dan por cobradas antes de medirla); el aviso fijo de arriba tapa lo que queda pegado al borde, así que
   `nada_se_salta_test` y `pantallas_realismo_test` centran el botón antes de tocarlo; y `noche_test` monta la
