@@ -137,6 +137,21 @@ class _Postura {
   }
 }
 
+/// Lo mínimo que se dobla una rodilla: ni de pie va bloqueada.
+const double _flexionMinima = 6;
+
+/// La rodilla solo se dobla hacia delante. Si el muslo [m] y la espinilla [r]
+/// la doblan hacia atrás (o la dejan bloqueada), la rodilla pasa al otro lado
+/// de la línea cadera-pie: como muslo y espinilla miden lo mismo, basta con
+/// repartir la flexión a los dos lados de esa línea, y el pie no se mueve.
+(double, double) _rodillaNatural(double m, double r) {
+  final double flexion = (m - r + 180) % 360 - 180;
+  if (flexion >= _flexionMinima) return (m, r);
+  final double linea = r + flexion / 2;
+  final double mitad = max(flexion.abs(), _flexionMinima) / 2;
+  return (linea + mitad, linea - mitad);
+}
+
 /// Las articulaciones de una postura, ya en el sitio.
 class _Huesos {
   final Offset cadera, cuello, hombro, cabeza, codoD, punoD, codoT, punoT;
@@ -159,8 +174,10 @@ class _Huesos {
     final Offset arribaCab = arriba(p.tronco + p.cabeza);
     final Offset cabeza = cuello + arribaCab * (_lCuello + _rCabeza);
     final Offset codoD = hombro + abajo(p.hD) * _lBrazo, codoT = hombro + abajo(p.hT) * _lBrazo;
-    final Offset rodD = cadera + abajo(p.mD) * _lMuslo, rodT = cadera + abajo(p.mT) * _lMuslo;
-    final Offset pieD = rodD + abajo(p.rD) * _lEspinilla, pieT = rodT + abajo(p.rT) * _lEspinilla;
+    final (double mD, double rD) = _rodillaNatural(p.mD, p.rD);
+    final (double mT, double rT) = _rodillaNatural(p.mT, p.rT);
+    final Offset rodD = cadera + abajo(mD) * _lMuslo, rodT = cadera + abajo(mT) * _lMuslo;
+    final Offset pieD = rodD + abajo(rD) * _lEspinilla, pieT = rodT + abajo(rT) * _lEspinilla;
     // La punta sigue a la espinilla en el aire; con el pie en la lona y la
     // pierna de pie, se queda plana (el pie pisa, no se clava).
     Offset punta(Offset pie, double r) {
@@ -173,8 +190,8 @@ class _Huesos {
       cadera, cuello, hombro, cabeza,
       codoD, codoD + abajo(p.cD) * _lAntebrazo,
       codoT, codoT + abajo(p.cT) * _lAntebrazo,
-      rodD, pieD, punta(pieD, p.rD),
-      rodT, pieT, punta(pieT, p.rT),
+      rodD, pieD, punta(pieD, rD),
+      rodT, pieT, punta(pieT, rT),
       arribaCab, p.mira,
     );
   }

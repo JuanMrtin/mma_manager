@@ -7151,6 +7151,10 @@ que sí puede pasar es que tu hijo se haga peleador y seas su entrenador".
   Los luchadores llevan luz cenital de contra (`_cenital`). Al pasar de un momento a otro cruza la cortinilla de la
   marca (`_pasaLaCortinilla`: franja de fuego con rayos, malla, filos de oro y el emblema), medio segundo. Visto en
   tiras de fotogramas y en el emulador con la APK de demostración; el rendimiento en un móvil real no se ha medido.
+  Las rodillas solo se doblan hacia delante (`_rodillaNatural`, al montar el esqueleto): la pierna de atrás de la
+  guardia y de casi todas las posturas de pie estaba definida con la rodilla hacia atrás. Como muslo y espinilla
+  miden lo mismo, basta con repartir la flexión a los dos lados de la línea cadera-pie y el pie no se mueve; de pie,
+  la rodilla nunca va bloqueada (6° como mínimo).
 - Tests que se ajustaron en la pasada completa: las metas pagan a la caja (`despues_test`, `cinco_por_oficio_test`
   las dan por cobradas antes de medirla); el aviso fijo de arriba tapa lo que queda pegado al borde, así que
   `nada_se_salta_test` y `pantallas_realismo_test` centran el botón antes de tocarlo; y `noche_test` monta la
