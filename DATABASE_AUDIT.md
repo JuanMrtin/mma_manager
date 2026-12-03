@@ -7167,6 +7167,19 @@ que sí puede pasar es que tu hijo se haga peleador y seas su entrenador".
   con la jaula de oro en cada panel, postes acolchados con banda de oro y larguero con luz; la lona más clara en el
   centro, con la línea de dentro y dos emblemas; la sombra de cada pie en la lona y el público de delante fuera
   de foco. Visto en tiras de fotogramas y en el emulador; el rendimiento en un móvil real no se ha medido.
+  Sexta pasada ("que no parezcan muñecos de IA, mejor pelo y de todo"): ilustración de cartel de pelea en vez de
+  pegatina. El sombreado (`_sombrear`) funde la sombra con el color (la forma corrida y desenfocada), deja el filo
+  de los focos del lado de la luz y, en el borde de la sombra, la luz de contra color brasa del anillo del
+  pabellón; los focos caen desde arriba (`_caida`: lo cercano a la lona, más oscuro). El contorno es fino del lado
+  de la luz y grueso del otro (`_alContorno`). La cabeza es un perfil de verdad (`_perfil`: frente, arco de la
+  ceja, nariz, labios, barbilla y mandíbula) con cuenca del ojo, ojo en almendra con iris y párpado, ceja gruesa,
+  surco de la nariz, oreja (de coliflor en algunos) y mejilla que se enrojece con el golpe. Ocho peinados hechos
+  de mechones sobre el cráneo (`_melena`, `_nacimiento`): rapado con grano y degradado, corto con flequillo,
+  calvo con brillo, cresta, moño, rizos, trenzas pegadas y coleta, todos con vetas de brillo hacia los focos; y
+  barba (sombra, perilla o completa). Seis pieles y seis colores de pelo (rubio y pelirrojo, solo en pieles
+  claras). Tatuajes según el nombre (tribal en el hombro, frase en el antebrazo, pecho), pies descalzos con
+  forma (`_pie`), guantes abiertos con los dedos fuera, músculos y sudor con trazos de pincel (`_trazo`). Visto
+  en tiras de fotogramas a triple resolución y en el emulador; el rendimiento en un móvil real no se ha medido.
 - Tests que se ajustaron en la pasada completa: las metas pagan a la caja (`despues_test`, `cinco_por_oficio_test`
   las dan por cobradas antes de medirla); el aviso fijo de arriba tapa lo que queda pegado al borde, así que
   `nada_se_salta_test` y `pantallas_realismo_test` centran el botón antes de tocarlo; y `noche_test` monta la
