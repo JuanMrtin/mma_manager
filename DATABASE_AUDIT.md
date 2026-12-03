@@ -7123,6 +7123,23 @@ que sí puede pasar es que tu hijo se haga peleador y seas su entrenador".
   cambia, `_Guion.tDe`), estela del puño o el pie rápido, y volumen en los cuerpos (sombra abajo, brillo con la luz
   de los focos, brillo en guantes y cabeza). Las posturas de las llaves se sacaron con un visor por objetivos (dónde
   va cada mano y cada pie, cinemática inversa de dos huesos) y se comprobaron en capturas y en el emulador.
+  Tercera pasada ("movimiento más realista y personajes mejor"): el movimiento sale de `_Movimiento`, que se calcula
+  una vez por momento a pasos de 4 ms y luego se lee (determinista). Cada ángulo va colgado de un muelle amortiguado
+  (`_muelles`: el tronco y los brazos con inercia, la cabeza suelta que latiguea, las piernas firmes) que mira un poco
+  por delante de la clave para que el puño llegue a tiempo; enredados en una llave, los muelles de brazos y cabeza
+  van más firmes. Cada golpe da un tirón a la cabeza, el tronco y los brazos del que lo recibe (la reacción física de
+  los juegos de lucha); contra la lona, la cabeza rebota. De pie, los pies pisan: se quedan clavados hasta que el
+  cuerpo se aleja y entonces dan un paso con su arco, con la pierna resuelta por cinemática inversa
+  (`_piernaHasta`); la punta del pie apoyado queda plana. De pie respiran: rebotan sobre las rodillas y la guardia
+  se mueve. El golpe que acaba un final va a cámara lenta (al 40 %, con franjas de cine) además del parón; el reloj
+  es un mapa por tramos (`_Guion.tDe`/`realDe`) y la duración total no cambia. Los luchadores: piel y pelo que salen
+  del nombre (cinco tonos, seis peinados, barba; si los dos se parecen, el rival cambia de tono), pantalón ancho y
+  guantes de MMA del color de su esquina, contorno teñido de ese color, músculo (cuádriceps, gemelo, bíceps,
+  deltoides), tronco con pecho y cintura, pies con talón y cara de perfil (mandíbula, nariz, oreja, ojo, ceja y
+  boca) que cierra los ojos con el golpe, en la llave y al quedar noqueado. El árbitro va de camisa y pantalón
+  oscuros. Sombreado por pieza con la luz de los focos; el sudor salta con cada golpe hacia donde va. Fuera los
+  fantasmas de cuerpo entero; la estela del puño solo al pegar. Comprobado en tiras de fotogramas de cada escena y
+  en el emulador; en pruebas, unos 40 ms el cálculo del momento y 4-6 ms por fotograma (en depuración).
 - Tests que se ajustaron en la pasada completa: las metas pagan a la caja (`despues_test`, `cinco_por_oficio_test`
   las dan por cobradas antes de medirla); el aviso fijo de arriba tapa lo que queda pegado al borde, así que
   `nada_se_salta_test` y `pantallas_realismo_test` centran el botón antes de tocarlo; y `noche_test` monta la
