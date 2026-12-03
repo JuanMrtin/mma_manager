@@ -3,7 +3,6 @@ import 'name_overrides.dart';
 import 'compresion_web.dart' if (dart.library.io) 'compresion_io.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'crash_log.dart';
-import 'retos.dart';
 import 'clausulas.dart';
 import 'equipo_tecnico.dart';
 import 'escenario.dart';
@@ -16,6 +15,7 @@ import 'manager.dart';
 import 'establo.dart';
 import 'entrenador_pro.dart';
 import 'imagen.dart';
+import 'realismo.dart';
 import 'despues.dart';
 import 'sede.dart';
 import 'estadisticas.dart';
@@ -751,8 +751,6 @@ class SaveGame {
     if (m.hijoPorEntrenar != null) 'hijoPorEntrenar': m.hijoPorEntrenar,
     'agendaDelEstablo': [for (final p in m.agendaDelEstablo) p.toJson()],
     'gimnasio': {for (final e in m.gimnasio.entries) e.key: e.value.toJson()},
-    'retos': m.retos?.toJson(),
-    'marcas': m.marcas,
     'parteDelGimnasio': m.parteDelGimnasio,
     'especialistas': [for (final e in m.especialistas) e.name],
     'normasDelGimnasio': m.normasDelGimnasio.name,
@@ -808,6 +806,42 @@ class SaveGame {
     'contraprogramado': m.contraprogramado,
     'gimnasioDeLosCompaneros': m.gimnasioDeLosCompaneros,
     'ultimaSesionPsicologo': m.ultimaSesionPsicologo,
+    // Veinte más de realismo (lib/realismo.dart).
+    'realismo': {
+      'lesionPorDecidir': m.lesionPorDecidir,
+      'peleaTocado': m.peleaTocado,
+      'fallosConLaPromotora': m.fallosConLaPromotora,
+      'pesosBuenosSeguidos': m.pesosBuenosSeguidos,
+      'sinTituloPorPeso': m.sinTituloPorPeso,
+      'rescisionPendiente': m.rescisionPendiente,
+      'idiomas': m.idiomas,
+      'claseDeIdioma': m.claseDeIdioma,
+      'cruceDelEstablo': m.cruceDelEstablo?.toJson(),
+      'amateur': {for (final e in m.amateur.entries) e.key: e.value.toJson()},
+      'ultimoTorneoAmateur': m.ultimoTorneoAmateur,
+      'becados': [...m.becados],
+      'becadosQueTriunfan': [...m.becadosQueTriunfan],
+      'sociosPorBecas': m.sociosPorBecas,
+      'marcaDelGimnasio': m.marcaDelGimnasio,
+      'ofertaDeMarcaDelGimnasio': m.ofertaDeMarcaDelGimnasio,
+      'contentoDeLaMarca': m.contentoDeLaMarca,
+      'visadoHasta': m.visadoHasta,
+      'asociacionFormada': m.asociacionFormada,
+      'peticionDeLaAsociacion': m.peticionDeLaAsociacion,
+      'subidaPorLaAsociacion': m.subidaPorLaAsociacion,
+      'huelgaHasta': m.huelgaHasta,
+      'ultimaPeticion': m.ultimaPeticion,
+      'antipirateria': m.antipirateria,
+      'credibilidadDelRanking': m.credibilidadDelRanking,
+      'estelarCaida': m.estelarCaida,
+      'marcaDeRopa': m.marcaDeRopa,
+      'ofertaDeRopa': m.ofertaDeRopa,
+      'tentaciones': [for (final t in m.tentaciones) t.toJson()],
+      'ultimaTentacionTuya': m.ultimaTentacionTuya,
+      'licenciasDeAgente': [...m.licenciasDeAgente],
+      'acompanadas': [...m.acompanadas],
+      'planesDeRetirada': [...m.planesDeRetirada],
+    },
     'kotsTrophies': m.kotsTrophies,
     'kotsRound': m.kotsRound,
     'kotsNextOffer': m.kotsNextOffer,
@@ -1256,10 +1290,6 @@ class SaveGame {
     m.companeros = [for (final n in (d['companeros'] as List? ?? const [])) '$n'];
     m.hijosPeleadores = [for (final n in (d['hijosPeleadores'] as List? ?? const [])) '$n'];
     m.hijoPorEntrenar = d['hijoPorEntrenar'] as String?;
-    m.retos = RetosDeLaSemana.fromJson(d['retos']);
-    m.marcas = {
-      for (final e in ((d['marcas'] as Map?) ?? const {}).entries) '${e.key}': (e.value as num?)?.toInt() ?? 0,
-    };
     m.agendaDelEstablo = [
       for (final x in (d['agendaDelEstablo'] as List? ?? const []))
         if (PeleaDelEstablo.fromJson(x) case final PeleaDelEstablo p) p,
@@ -1352,6 +1382,7 @@ class SaveGame {
     ];
     m.gimnasioDeLosCompaneros = d['gimnasioDeLosCompaneros'] as String? ?? '';
     m.ultimaSesionPsicologo = _i(d['ultimaSesionPsicologo'], -99);
+    _cargarRealismo(m, d['realismo']);
 
     final co = d['currentOffer'];
     if (co is Map<String, dynamic>) {
@@ -1631,4 +1662,56 @@ class SaveGame {
     segundos: _i(d['seg'], 0),
     nota: (d['nota'] as num?)?.toDouble() ?? 0,
   );
+}
+
+/// Lo de lib/realismo.dart: el peleador, el entrenador, el promotor y el
+/// agente. Una partida de antes no lo trae y empieza de cero.
+void _cargarRealismo(Manager m, Object? raw) {
+  final Map d = raw is Map ? raw : const {};
+  int i(String k, int def) => (d[k] as num?)?.toInt() ?? def;
+  Map<String, int> enteros(String k) => {
+        for (final e in ((d[k] as Map?) ?? const {}).entries)
+          if (e.value is num) '${e.key}': (e.value as num).toInt(),
+      };
+  Set<String> textos(String k) => {for (final x in (d[k] as List? ?? const [])) '$x'};
+  m.lesionPorDecidir = i('lesionPorDecidir', 0);
+  m.peleaTocado = i('peleaTocado', 0);
+  m.fallosConLaPromotora = enteros('fallosConLaPromotora');
+  m.pesosBuenosSeguidos = i('pesosBuenosSeguidos', 0);
+  m.sinTituloPorPeso = d['sinTituloPorPeso'] == true;
+  m.rescisionPendiente = d['rescisionPendiente'] == true;
+  m.idiomas = enteros('idiomas');
+  m.claseDeIdioma = d['claseDeIdioma'] as String?;
+  m.cruceDelEstablo = CruceEnElEstablo.fromJson(d['cruceDelEstablo']);
+  m.amateur = {
+    for (final e in ((d['amateur'] as Map?) ?? const {}).entries) '${e.key}': PalmaresAmateur.fromJson(e.value),
+  };
+  m.ultimoTorneoAmateur = enteros('ultimoTorneoAmateur');
+  m.becados = textos('becados');
+  m.becadosQueTriunfan = textos('becadosQueTriunfan');
+  m.sociosPorBecas = i('sociosPorBecas', 0);
+  m.marcaDelGimnasio = d['marcaDelGimnasio'] as String?;
+  m.ofertaDeMarcaDelGimnasio = d['ofertaDeMarcaDelGimnasio'] as String?;
+  m.contentoDeLaMarca = i('contentoDeLaMarca', 60);
+  m.visadoHasta = enteros('visadoHasta');
+  m.asociacionFormada = d['asociacionFormada'] == true;
+  m.peticionDeLaAsociacion = d['peticionDeLaAsociacion'] == true;
+  m.subidaPorLaAsociacion = i('subidaPorLaAsociacion', 0);
+  m.huelgaHasta = i('huelgaHasta', -1);
+  m.ultimaPeticion = i('ultimaPeticion', -99);
+  m.antipirateria = d['antipirateria'] == true;
+  m.credibilidadDelRanking = i('credibilidadDelRanking', kCredibilidadInicial);
+  m.estelarCaida = d['estelarCaida'] == true;
+  m.marcaDeRopa = d['marcaDeRopa'] as String?;
+  m.ofertaDeRopa = d['ofertaDeRopa'] as String?;
+  m.tentaciones = [
+    for (final x in (d['tentaciones'] as List? ?? const []))
+      if (Tentacion.fromJson(x) case final Tentacion t) t,
+  ];
+  m.ultimaTentacionTuya = i('ultimaTentacionTuya', -99);
+  m.licenciasDeAgente = textos('licenciasDeAgente');
+  m.acompanadas = textos('acompanadas');
+  m.planesDeRetirada = textos('planesDeRetirada');
+  // La lesión por decidir no se guarda como evento: se vuelve a preguntar.
+  if (m.lesionPorDecidir > 0 && m.pendingEvent == null) m.pendingEvent = m.eventoDeLesionOculta();
 }

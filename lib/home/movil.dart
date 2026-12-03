@@ -193,11 +193,6 @@ extension _Movil on _HomeScreenState {
           builder: (_) => _appArchivo(),
         ),
         PhoneApp(
-          id: 'tienda', label: 'Tienda', icon: Icons.shopping_bag,
-          colors: const [Color(0xFFFFD04D), Color(0xFFC2306B)],
-          builder: (_) => TiendaScreen(manager: widget.manager, enElMovil: true, alUsar: () => _recarga(() {})),
-        ),
-        PhoneApp(
           id: 'guia', label: 'Guía', icon: Icons.menu_book,
           colors: const [Color(0xFFB4E26B), Color(0xFF5E9A1F)],
           builder: (_) => _TutorialSheet(entrenador: widget.manager.entrenando),

@@ -374,6 +374,10 @@ extension _TabPeleador on _HomeScreenState {
           TagChip(nombrePeso(f.weightClass)),
           TagChip(widget.manager.paisDelJugador),
           TagChip('${f.age} años'),
+          // El cuerpo (lib/realismo.dart): estatura, envergadura y guardia.
+          TagChip('${estaturaDe(f)} cm', icono: Icons.height),
+          TagChip('${traducir('Alcance')} ${envergaduraDe(f)} cm', icono: Icons.straighten),
+          TagChip(guardiaDe(f)),
           // Cuándo es el cumpleaños: pelear esa semana tiene premio (huevos.dart).
           if (widget.manager.cumpleanos.isNotEmpty)
             TagChip(widget.manager.cumpleanos, icono: Icons.cake_outlined),

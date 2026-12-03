@@ -29,7 +29,6 @@ import 'widgets/anim.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/kit.dart';
-import 'widgets/retos_ui.dart';
 import 'widgets/selector_de_rol.dart';
 import 'widgets/tx.dart';
 import 'world_sim.dart' show ligaDeEtiqueta;
@@ -183,11 +182,6 @@ class _DespuesScreenState extends State<DespuesScreen> {
             Rol.agencia => const [Color(0xFF6C8CFF), Color(0xFF3446C9)],
             _ => const [Color(0xFF2ED1A3), Color(0xFF0E7C66)],
           }),
-      PhoneApp(
-        id: 'tienda', label: 'Tienda', icon: Icons.shopping_bag,
-        colors: const [Color(0xFFFFD04D), Color(0xFFC2306B)],
-        builder: (_) => TiendaScreen(manager: m, enElMovil: true, alUsar: cambio),
-      ),
     ];
     final Set<String> ids = {for (final a in apps) a.id};
     final List<String> dock = [
@@ -281,7 +275,15 @@ class _DespuesScreenState extends State<DespuesScreen> {
 
   void _cambiarRol(Rol r) {
     if (r == Rol.gimnasio || r == Rol.peleador) {
-      Navigator.of(context).maybePop();
+      // Desde el gimnasio o tu carrera se vuelve atrás; si esta es la primera
+      // pantalla (una partida de antes), se abre tu carrera en su lugar.
+      final NavigatorState nav = Navigator.of(context);
+      if (nav.canPop()) {
+        nav.pop();
+      } else {
+        _guardar();
+        nav.pushAndRemoveUntil(MaterialPageRoute(builder: (_) => HomeScreen(manager: m)), (route) => false);
+      }
       return;
     }
     setState(() {
@@ -300,10 +302,13 @@ class _DespuesScreenState extends State<DespuesScreen> {
         automaticallyImplyLeading: widget.desdeElGimnasio,
         backgroundColor: AppColors.bg,
         titleSpacing: widget.desdeElGimnasio ? 0 : 16,
+        // En un móvil estrecho, con cuatro botones a la derecha, la etiqueta del
+        // rol cede antes que desbordarse; el título de la página se corta.
         title: Row(children: [
-          ChipDeRol(manager: m, actual: _rol, conResumen: true, alElegir: _cambiarRol),
+          Flexible(flex: 3, child: ChipDeRol(manager: m, actual: _rol, conResumen: true, alElegir: _cambiarRol)),
           const SizedBox(width: 10),
           Expanded(
+            flex: 2,
             child: Tx(
               paginas == null ? (_rol == Rol.resumen ? 'Fuera de la jaula' : '') : paginas[pagina].$1,
               maxLines: 1,
@@ -316,6 +321,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
         actions: [
           IconButton(
             key: const Key('movilDeNegocios'),
+            visualDensity: VisualDensity.compact,
+            constraints: const BoxConstraints(minWidth: 40, minHeight: 44),
             tooltip: traducir('Tu móvil'),
             icon: Badge(
               isLabelVisible: _pendientesDelMovil > 0,
@@ -325,7 +332,22 @@ class _DespuesScreenState extends State<DespuesScreen> {
             onPressed: _abrirMovil,
           ),
           IconButton(
+            key: const Key('tiendaNegocios'),
+            visualDensity: VisualDensity.compact,
+            constraints: const BoxConstraints(minWidth: 40, minHeight: 44),
+            tooltip: traducir('Tienda'),
+            icon: const Icon(Icons.shopping_bag, color: AppColors.gold),
+            onPressed: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => TiendaScreen(manager: m, alUsar: () => setState(() {}))))
+                .then((_) {
+              if (mounted) setState(() {});
+              _guardar();
+            }),
+          ),
+          IconButton(
             key: const Key('ajustesNegocios'),
+            visualDensity: VisualDensity.compact,
+            constraints: const BoxConstraints(minWidth: 40, minHeight: 44),
             tooltip: traducir('Ajustes'),
             icon: const Icon(Icons.settings, color: AppColors.silver),
             onPressed: () => Navigator.of(context)
@@ -337,6 +359,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
           ),
           IconButton(
             key: const Key('ayudaDespues'),
+            visualDensity: VisualDensity.compact,
+            constraints: const BoxConstraints(minWidth: 40, minHeight: 44),
             tooltip: traducir('Cómo funciona'),
             icon: const Icon(Icons.help_outline, color: AppColors.muted),
             onPressed: _ayuda,
@@ -599,10 +623,6 @@ class _DespuesScreenState extends State<DespuesScreen> {
         ],
       ),
       ..._bloqueDelMes(),
-      if (m.isRetired && !m.entrenando) ...[
-        const SizedBox(height: AppSpace.md),
-        TarjetaDeRetos(manager: m, alCobrar: _hecho),
-      ],
       const SizedBox(height: AppSpace.md),
       _diario(),
       if (!widget.desdeElGimnasio && !m.entrenando) ...[

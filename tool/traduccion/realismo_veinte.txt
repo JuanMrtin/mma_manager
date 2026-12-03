@@ -1,0 +1,1070 @@
+# Veinte más de realismo (lib/realismo.dart): peleador, entrenador, promotor y agente.
+
+ES: {0} entra en tu establo. Viene de {1}: hasta que llegue su visado deportivo ({2} meses) entrena a medias. Un gestor lo acelera.
+EN: {0} joins your stable. They come from {1}: until their sports visa arrives ({2} months) they train at half pace. A visa agent speeds it up.
+PT: {0} entra no seu estábulo. Vem de {1}: até chegar o visto esportivo ({2} meses) treina pela metade. Um despachante acelera isso.
+
+ES: {0} se niega a pelear: está en huelga. La pelea se cae.
+EN: {0} refuses to fight: they're on strike. The fight is off.
+PT: {0} se recusa a lutar: está em greve. A luta cai.
+
+ES: SE CAE LA ESTELAR en la semana del evento. La tele pagará menos y habrá devoluciones.
+EN: THE MAIN EVENT FALLS THROUGH in fight week. TV will pay less and there will be refunds.
+PT: A LUTA PRINCIPAL CAI na semana do evento. A TV vai pagar menos e haverá reembolsos.
+
+ES: Sin la estelar, la tele paga un 30% menos y devuelves ${0} en entradas.
+EN: Without the main event, TV pays 30% less and you refund ${0} in tickets.
+PT: Sem a luta principal, a TV paga 30% menos e você devolve ${0} em ingressos.
+
+ES: La piratería se come {0} compras del PPV, pese al servicio que la persigue.
+EN: Piracy eats {0} PPV buys, despite the anti-piracy service.
+PT: A pirataria come {0} compras do PPV, apesar do serviço que a combate.
+
+ES: La piratería se come {0} compras del PPV. Un servicio antipiratería lo frenaría.
+EN: Piracy eats {0} PPV buys. An anti-piracy service would slow it down.
+PT: A pirataria come {0} compras do PPV. Um serviço antipirataria a frearia.
+
+ES: Le sacas {0} cm de envergadura: tu jab llega antes (+{1} golpeo).
+EN: You have {0} cm more reach: your jab lands first (+{1} striking).
+PT: Você tem {0} cm a mais de envergadura: seu jab chega antes (+{1} trocação).
+
+ES: Te saca {0} cm de envergadura: tendrás que acortar distancia ({1} golpeo).
+EN: They have {0} cm more reach: you'll have to close the distance ({1} striking).
+PT: Ele tem {0} cm a mais de envergadura: você vai ter que encurtar a distância ({1} trocação).
+
+ES: Eres zurdo y {0} no está acostumbrado (+{1} golpeo).
+EN: You're a southpaw and {0} isn't used to it (+{1} striking).
+PT: Você é canhoto e {0} não está acostumado (+{1} trocação).
+
+ES: {0} es zurdo: te cuesta encontrarle el ángulo ({1} golpeo).
+EN: {0} is a southpaw: you struggle to find the angle ({1} striking).
+PT: {0} é canhoto: é difícil achar o ângulo ({1} trocação).
+
+ES: UNA LESIÓN A DÍAS DE LA PELEA
+EN: AN INJURY DAYS BEFORE THE FIGHT
+PT: UMA LESÃO A DIAS DA LUTA
+
+ES: Te has hecho daño entrenando: {0} días de baja. Solo lo sabéis tu equipo y tú. Puedes callártelo y pelear tocado, o decirlo y que se caiga la pelea.
+EN: You got hurt in training: {0} days out. Only you and your team know. You can keep quiet and fight hurt, or say it and the fight falls through.
+PT: Você se machucou treinando: {0} dias de baixa. Só você e sua equipe sabem. Pode ficar calado e lutar machucado, ou contar e a luta cai.
+
+ES: Callar y pelear
+EN: Keep quiet and fight
+PT: Calar e lutar
+
+ES: Decirlo
+EN: Tell them
+PT: Contar
+
+ES: Te lo callas y entrenas con dolor. En la jaula pelearás tocado: −{0} golpeo, cardio y barbilla. Y el médico de la comisión puede verlo en la revisión del pesaje.
+EN: You keep quiet and train through the pain. In the cage you'll fight hurt: −{0} striking, cardio and chin. And the commission doctor may spot it at the weigh-in check.
+PT: Você fica calado e treina com dor. No cage vai lutar machucado: −{0} trocação, cardio e queixo. E o médico da comissão pode ver no exame da pesagem.
+
+ES: Lo dices: {0} días de baja.
+EN: You tell them: {0} days out.
+PT: Você conta: {0} dias de baixa.
+
+ES: {0} se lesiona entrenando y se cae de su pelea con {1}.
+EN: {0} gets injured in training and pulls out of the fight with {1}.
+PT: {0} se lesiona treinando e cai da luta com {1}.
+
+ES: Lo dices. Se cae la pelea con {0}, pero te curas bien: {1} días de baja.
+EN: You tell them. The fight with {0} is off, but you heal properly: {1} days out.
+PT: Você conta. A luta com {0} cai, mas você se cura direito: {1} dias de baixa.
+
+ES: El médico de la comisión retira a {0} en la revisión: escondía una lesión. Se cae la pelea con {1}.
+EN: The commission doctor pulls {0} at the medical check: they were hiding an injury. The fight with {1} is off.
+PT: O médico da comissão retira {0} no exame: escondia uma lesão. A luta com {1} cai.
+
+ES: EL MÉDICO LO VE. En la revisión te encuentra la lesión que escondías y no te deja pelear. Se cae la pelea con {0}, la promotora no está contenta y la prensa lo cuenta.
+EN: THE DOCTOR SPOTS IT. At the check he finds the injury you were hiding and won't clear you. The fight with {0} is off, the promotion isn't happy and the press reports it.
+PT: O MÉDICO VÊ. No exame ele encontra a lesão que você escondia e não te libera. A luta com {0} cai, a promotora não gosta e a imprensa noticia.
+
+ES: Pasas la revisión médica sin que vean la lesión. Esta noche peleas tocado: −{0} golpeo, cardio y barbilla.
+EN: You pass the medical without them seeing the injury. Tonight you fight hurt: −{0} striking, cardio and chin.
+PT: Você passa no exame médico sem que vejam a lesão. Hoje você luta machucado: −{0} trocação, cardio e queixo.
+
+ES: {0} sale de la jaula con una lesión que arrastraba de antes: {1} días de baja.
+EN: {0} leaves the cage with an injury they'd been carrying: {1} days out.
+PT: {0} sai do cage com uma lesão que vinha carregando: {1} dias de baixa.
+
+ES: La lesión que escondiste ha empeorado en la jaula: {0} días de baja.
+EN: The injury you hid got worse in the cage: {0} days out.
+PT: A lesão que você escondeu piorou no cage: {0} dias de baixa.
+
+ES: La lesión que escondiste aguanta: {0} días de baja para curarla bien.
+EN: The injury you hid held up: {0} days out to heal it properly.
+PT: A lesão que você escondeu aguentou: {0} dias de baixa para curar direito.
+
+ES: Esta pelea es la última con ella.
+EN: This fight is your last with them.
+PT: Esta luta é a última com ela.
+
+ES: Has dado el peso dos veces seguidas: la {0} vuelve a contar contigo para el título.
+EN: You've made weight twice in a row: the {0} is counting on you for the title again.
+PT: Você bateu o peso duas vezes seguidas: a {0} volta a contar com você para o título.
+
+ES: {0} rescinde el contrato de {1}: cinco pesos fallados. Agente libre.
+EN: {0} terminates {1}'s contract: five missed weigh-ins. Free agent.
+PT: {0} rescinde o contrato de {1}: cinco pesagens falhadas. Agente livre.
+
+ES: {0} rescinde tu contrato: eres agente libre.
+EN: {0} terminates your contract: you're a free agent.
+PT: {0} rescinde seu contrato: você é agente livre.
+
+ES: Ropa de la promotora
+EN: Promotion kit
+PT: Uniforme da promotora
+
+ES: Por salir con la ropa oficial de la {0}: ${1}. Tus marcas no salen en la jaula y pagan un 25% menos mientras estés aquí.
+EN: For walking out in the official {0} kit: ${1}. Your sponsors don't show in the cage and pay 25% less while you're here.
+PT: Por entrar com o uniforme oficial da {0}: ${1}. Suas marcas não aparecem no cage e pagam 25% menos enquanto você estiver aqui.
+
+ES: Dejas las clases de idiomas.
+EN: You quit language classes.
+PT: Você larga as aulas de idiomas.
+
+ES: Ya te defiendes en {0}.
+EN: You already get by in {0}.
+PT: Você já se vira em {0}.
+
+ES: Te apuntas a la academia: {0}, ${1} al mes.
+EN: You sign up at the academy: {0}, ${1} a month.
+PT: Você se matricula na escola: {0}, ${1} por mês.
+
+ES: Das las entrevistas en {0}: el público de {1} te adopta (más seguidores de esta pelea).
+EN: You give the interviews in {0}: the {1} crowd adopts you (more followers from this fight).
+PT: Você dá as entrevistas em {0}: o público de {1} te adota (mais seguidores desta luta).
+
+ES: Traductor
+EN: Interpreter
+PT: Tradutor
+
+ES: Sin hablar {0}, las entrevistas se pierden en la traducción: menos seguidores, y el traductor cuesta ${1}. Una academia de idiomas lo arregla.
+EN: Without speaking {0}, the interviews get lost in translation: fewer followers, and the interpreter costs ${1}. A language school fixes that.
+PT: Sem falar {0}, as entrevistas se perdem na tradução: menos seguidores, e o tradutor custa ${1}. Uma escola de idiomas resolve.
+
+ES: Clases de idiomas
+EN: Language classes
+PT: Aulas de idiomas
+
+ES: Academia de idiomas
+EN: Language school
+PT: Escola de idiomas
+
+ES: Ya te defiendes en {0}: las entrevistas fuera ya no se pierden en la traducción.
+EN: You now get by in {0}: interviews abroad no longer get lost in translation.
+PT: Você já se vira em {0}: as entrevistas fora já não se perdem na tradução.
+
+ES: La {0} quiere enfrentar a {1} y {2}, los dos de tu establo. Decide en Tu negocio.
+EN: The {0} wants to match {1} and {2}, both from your stable. Decide in Your business.
+PT: A {0} quer colocar {1} contra {2}, os dois do seu estábulo. Decida em Seu negócio.
+
+ES: El cruce ya no se puede hacer.
+EN: That matchup can't happen anymore.
+PT: Esse confronto já não pode acontecer.
+
+ES: Guerra en el gimnasio de {0}: {1} y {2}, compañeros, se pelean en {3}.
+EN: War in {0}'s gym: teammates {1} and {2} fight each other in {3}.
+PT: Guerra na academia de {0}: {1} e {2}, companheiros, se enfrentam na {3}.
+
+ES: Aceptas: {0} contra {1}. Cobras de los dos, pero el vestuario se resiente (−{2} química).
+EN: You accept: {0} vs {1}. You get paid from both, but the locker room suffers (−{2} chemistry).
+PT: Você aceita: {0} contra {1}. Recebe dos dois, mas o vestiário sente (−{2} química).
+
+ES: {0} no tiene a qué peso subir.
+EN: {0} has no weight class to move up to.
+PT: {0} não tem para que peso subir.
+
+ES: {0} sube a {1} para no cruzarse con {2}. Empieza de cero allí.
+EN: {0} moves up to {1} to avoid {2}. They start from scratch there.
+PT: {0} sobe para {1} para não cruzar com {2}. Começa do zero lá.
+
+ES: Te niegas. La {0} les buscará otros rivales, pero no le ha gustado, y a ellos tampoco esperar.
+EN: You refuse. The {0} will find them other opponents, but it didn't like it, and they don't like waiting either.
+PT: Você recusa. A {0} vai buscar outros rivais, mas não gostou, e eles também não gostam de esperar.
+
+ES: Al amateur solo van los que no han peleado como profesionales.
+EN: Only fighters with no pro fights can enter the amateurs.
+PT: No amador só entra quem não lutou como profissional.
+
+ES: {0} fue a un torneo hace nada: que descanse.
+EN: {0} just went to a tournament: let them rest.
+PT: {0} foi a um torneio agora há pouco: deixe descansar.
+
+ES: {0} está de baja.
+EN: {0} is injured.
+PT: {0} está lesionado.
+
+ES: No te llega: la inscripción cuesta ${0}.
+EN: Not enough: the entry fee is ${0}.
+PT: Não dá: a inscrição custa ${0}.
+
+ES: Torneos amateur
+EN: Amateur tournaments
+PT: Torneios amadores
+
+ES: {0}, del establo de {1}, oro en un torneo amateur.
+EN: {0}, from {1}'s stable, takes gold at an amateur tournament.
+PT: {0}, do estábulo de {1}, ouro num torneio amador.
+
+ES: ORO: {0} gana las cuatro peleas del torneo. Las promotoras toman nota. ({1})
+EN: GOLD: {0} wins all four fights of the tournament. Promotions take note. ({1})
+PT: OURO: {0} vence as quatro lutas do torneio. As promotoras tomam nota. ({1})
+
+ES: PLATA: {0} llega a la final y la pierde. ({1})
+EN: SILVER: {0} reaches the final and loses it. ({1})
+PT: PRATA: {0} chega à final e perde. ({1})
+
+ES: BRONCE: {0} cae en semifinales. ({1})
+EN: BRONZE: {0} falls in the semifinals. ({1})
+PT: BRONZE: {0} cai na semifinal. ({1})
+
+ES: {0} cae pronto en el torneo: {1}. Todo suma. ({2})
+EN: {0} goes out early in the tournament: {1}. It all counts. ({2})
+PT: {0} cai cedo no torneio: {1}. Tudo soma. ({2})
+
+ES: gana una pelea
+EN: wins one fight
+PT: vence uma luta
+
+ES: no gana ninguna
+EN: doesn't win any
+PT: não vence nenhuma
+
+ES: Le quitas la beca a {0}. No le ha sentado bien.
+EN: You take {0}'s scholarship away. They didn't take it well.
+PT: Você tira a bolsa de {0}. Não caiu bem.
+
+ES: Ya das {0} becas: no hay para más.
+EN: You already give {0} scholarships: no room for more.
+PT: Você já dá {0} bolsas: não há para mais.
+
+ES: Coach, no sé cómo agradecértelo. No te voy a fallar.
+EN: Coach, I don't know how to thank you. I won't let you down.
+PT: Coach, não sei como agradecer. Não vou te decepcionar.
+
+ES: {0} entrena becado: ${1} al mes. Mientras la tenga, no se irá de tu gimnasio.
+EN: {0} trains on a scholarship: ${1} a month. While they have it, they won't leave your gym.
+PT: {0} treina com bolsa: ${1} por mês. Enquanto a tiver, não sai da sua academia.
+
+ES: Le dices que no a {0}.
+EN: You say no to {0}.
+PT: Você diz não para {0}.
+
+ES: {0} patrocina el gimnasio de {1}.
+EN: {0} sponsors {1}'s gym.
+PT: {0} patrocina a academia de {1}.
+
+ES: {0} patrocina tu gimnasio: ${1} al mes. Quiere ver ganar a los tuyos.
+EN: {0} sponsors your gym: ${1} a month. They want to see your fighters win.
+PT: {0} patrocina sua academia: ${1} por mês. Quer ver os seus vencerem.
+
+ES: Dejas a {0}: tu gimnasio vuelve a ir sin marca.
+EN: You drop {0}: your gym goes unbranded again.
+PT: Você deixa {0}: sua academia volta a ficar sem marca.
+
+ES: Lo sentimos: los resultados no acompañan. Dejamos de patrocinar tu gimnasio.
+EN: We're sorry: the results aren't there. We're ending our sponsorship of your gym.
+PT: Sentimos muito: os resultados não acompanham. Deixamos de patrocinar sua academia.
+
+ES: {0} ya tiene sus papeles.
+EN: {0} already has their papers.
+PT: {0} já tem os papéis.
+
+ES: Su visado ya está al llegar.
+EN: Their visa is about to arrive.
+PT: O visto já está para chegar.
+
+ES: No te llega: el gestor cuesta ${0}.
+EN: Not enough: the visa agent costs ${0}.
+PT: Não dá: o despachante custa ${0}.
+
+ES: Gestor de extranjería
+EN: Visa agent
+PT: Despachante de imigração
+
+ES: Un gestor lleva los papeles de {0}: su visado llega el mes que viene.
+EN: A visa agent handles {0}'s paperwork: the visa arrives next month.
+PT: Um despachante cuida dos papéis de {0}: o visto chega no mês que vem.
+
+ES: Becas
+EN: Scholarships
+PT: Bolsas
+
+ES: {0}, becado del gimnasio de {1}, es campeón. Llueven las inscripciones: +{2} socios.
+EN: {0}, on a scholarship at {1}'s gym, is champion. Sign-ups pour in: +{2} members.
+PT: {0}, bolsista da academia de {1}, é campeão. Chovem inscrições: +{2} sócios.
+
+ES: {0}, becado del gimnasio de {1}, entra en el top 15. El barrio quiere entrenar allí: +{2} socios.
+EN: {0}, on a scholarship at {1}'s gym, breaks into the top 15. The neighbourhood wants to train there: +{2} members.
+PT: {0}, bolsista da academia de {1}, entra no top 15. O bairro quer treinar lá: +{2} sócios.
+
+ES: Patrocinador del gimnasio
+EN: Gym sponsor
+PT: Patrocinador da academia
+
+ES: Queremos poner nuestra marca en tu gimnasio: ${0} al mes. Contesta en Tu negocio.
+EN: We want to put our brand on your gym: ${0} a month. Reply in Your business.
+PT: Queremos colocar nossa marca na sua academia: ${0} por mês. Responda em Seu negócio.
+
+ES: Coach, ¡ya tengo los papeles! Ahora sí, a tope.
+EN: Coach, I've got my papers! Now it's full throttle.
+PT: Coach, já tenho os papéis! Agora sim, com tudo.
+
+ES: Aceptas: las bolsas suben un {0}%. Tus peleadores lo agradecen.
+EN: You accept: purses go up {0}%. Your fighters appreciate it.
+PT: Você aceita: as bolsas sobem {0}%. Seus lutadores agradecem.
+
+ES: Negocias: se quedan en un {0}%. Nadie sale contento, pero no hay huelga.
+EN: You negotiate: they settle at {0}%. Nobody's happy, but there's no strike.
+PT: Você negocia: fica em {0}%. Ninguém sai contente, mas não há greve.
+
+ES: Huelga en {0}: sus peleadores dicen que nadie les escucha.
+EN: Strike at {0}: its fighters say nobody listens to them.
+PT: Greve na {0}: os lutadores dizem que ninguém os escuta.
+
+ES: Les ignoras. Se declaran en huelga {0} meses: algunos no pelearán en tus eventos.
+EN: You ignore them. They go on strike for {0} months: some won't fight on your events.
+PT: Você os ignora. Entram em greve por {0} meses: alguns não vão lutar nos seus eventos.
+
+ES: Contratas un servicio antipiratería: ${0} al mes.
+EN: You hire an anti-piracy service: ${0} a month.
+PT: Você contrata um serviço antipirataria: ${0} por mês.
+
+ES: Dejas el servicio antipiratería.
+EN: You drop the anti-piracy service.
+PT: Você cancela o serviço antipirataria.
+
+ES: Los periodistas no lo entienden: {0} no {1} entre los dos primeros de tu ranking y pelea por el título. Tu ranking pierde credibilidad.
+EN: The journalists don't get it: {0} {1} not in the top two of your rankings and fights for the title. Your rankings lose credibility.
+PT: Os jornalistas não entendem: {0} não {1} entre os dois primeiros do seu ranking e luta pelo título. Seu ranking perde credibilidade.
+
+ES: está
+EN: is
+PT: está
+
+ES: están
+EN: are
+PT: estão
+
+ES: {0} firma con {1}: toda su plantilla vestirá la marca.
+EN: {0} signs with {1}: its whole roster will wear the brand.
+PT: {0} assina com {1}: todo o elenco vai vestir a marca.
+
+ES: Firmas con {0}: ${1} al mes. Tus estrellas pierden sus marcas y no les hace gracia.
+EN: You sign with {0}: ${1} a month. Your stars lose their own sponsors and they're not amused.
+PT: Você assina com {0}: ${1} por mês. Suas estrelas perdem as marcas delas e não gostam.
+
+ES: Rompes con {0}: cada peleador vuelve a sus marcas.
+EN: You break with {0}: each fighter goes back to their own sponsors.
+PT: Você rompe com {0}: cada lutador volta às suas marcas.
+
+ES: Se acaba la huelga de tus peleadores.
+EN: Your fighters' strike is over.
+PT: A greve dos seus lutadores acabou.
+
+ES: No has contestado a la asociación de peleadores. {0}
+EN: You didn't answer the fighters' association. {0}
+PT: Você não respondeu à associação de lutadores. {0}
+
+ES: La asociación de peleadores vuelve a la mesa: pide otra subida de las bolsas.
+EN: The fighters' association is back at the table: it wants another purse raise.
+PT: A associação de lutadores volta à mesa: pede outro aumento das bolsas.
+
+ES: Tus peleadores se organizan en una asociación: piden un porcentaje más de los ingresos en sus bolsas.
+EN: Your fighters organise into an association: they want a bigger share of revenue in their purses.
+PT: Seus lutadores se organizam numa associação: pedem uma porcentagem maior das receitas nas bolsas.
+
+ES: Servicio antipiratería
+EN: Anti-piracy service
+PT: Serviço antipirataria
+
+ES: Acuerdo de ropa
+EN: Apparel deal
+PT: Acordo de uniforme
+
+ES: {0} quiere vestir a toda tu plantilla: ${1} al mes. Contesta en el Despacho.
+EN: {0} wants to outfit your whole roster: ${1} a month. Reply in the Office.
+PT: {0} quer vestir todo o seu elenco: ${1} por mês. Responda no Escritório.
+
+ES: No te llega: un buen detalle cuesta ${0}.
+EN: Not enough: a proper gesture costs ${0}.
+PT: Não dá: um bom agrado custa ${0}.
+
+ES: Atenciones a clientes
+EN: Client care
+PT: Agrados a clientes
+
+ES: Cena, regalo y tiempo: {0} le dice que no a {1}.
+EN: Dinner, a gift and your time: {0} says no to {1}.
+PT: Jantar, presente e tempo: {0} diz não para {1}.
+
+ES: Su comisión ya está en el mínimo.
+EN: Their commission is already at the minimum.
+PT: A comissão já está no mínimo.
+
+ES: Le bajas la comisión al {0}%: {1} se queda contigo.
+EN: You cut the commission to {0}%: {1} stays with you.
+PT: Você baixa a comissão para {0}%: {1} fica com você.
+
+ES: {0} deja a su mánager y firma con {1}.
+EN: {0} leaves their manager and signs with {1}.
+PT: {0} deixa o empresário e assina com {1}.
+
+ES: {0} se va con {1}.
+EN: {0} leaves for {1}.
+PT: {0} vai para {1}.
+
+ES: {0} le dice que no a {1}: sigue contigo, de momento.
+EN: {0} says no to {1}: they stay with you, for now.
+PT: {0} diz não para {1}: continua com você, por enquanto.
+
+ES: Ya has intentado llevarte a alguien este mes.
+EN: You've already tried to poach someone this month.
+PT: Você já tentou levar alguém este mês.
+
+ES: No puedes atender a más clientes.
+EN: You can't take on more clients.
+PT: Você não pode atender mais clientes.
+
+ES: No te llega: tentar a alguien cuesta ${0}.
+EN: Not enough: poaching someone costs ${0}.
+PT: Não dá: tentar levar alguém custa ${0}.
+
+ES: Captación
+EN: Recruitment
+PT: Captação
+
+ES: {0} deja {1} y firma con {2}.
+EN: {0} leaves {1} and signs with {2}.
+PT: {0} deixa a {1} e assina com {2}.
+
+ES: {0} deja {1} y firma contigo ({2}%).
+EN: {0} leaves {1} and signs with you ({2}%).
+PT: {0} deixa a {1} e assina com você ({2}%).
+
+ES: {0} te escucha, pero se queda en {1}.
+EN: {0} hears you out, but stays at {1}.
+PT: {0} te escuta, mas fica na {1}.
+
+ES: No te llega: el examen y la licencia cuestan ${0}.
+EN: Not enough: the exam and licence cost ${0}.
+PT: Não dá: o exame e a licença custam ${0}.
+
+ES: Apruebas el examen: ya puedes negociar en {0} sin intermediarios (${1} al año de cuota).
+EN: You pass the exam: you can now negotiate in {0} without middlemen (${1} a year in fees).
+PT: Você passa no exame: já pode negociar em {0} sem intermediários (${1} por ano de taxa).
+
+ES: Sin licencia de agente en {0}, un intermediario de allí se lleva ${1} de tu comisión por {2}.
+EN: Without an agent licence in {0}, a local middleman takes ${1} of your commission for {2}.
+PT: Sem licença de agente em {0}, um intermediário de lá leva ${1} da sua comissão por {2}.
+
+ES: La ley de {0} pone un tope del {1}% a la comisión: por {2} cobras eso.
+EN: {0} law caps commission at {1}%: that's what you get for {2}.
+PT: A lei de {0} limita a comissão a {1}%: por {2} você recebe isso.
+
+ES: No irás a la pelea de {0}.
+EN: You won't go to {0}'s fight.
+PT: Você não vai à luta de {0}.
+
+ES: Ese mes ya vas a la pelea de otro cliente: no puedes estar en dos sitios.
+EN: That month you're already going to another client's fight: you can't be in two places.
+PT: Nesse mês você já vai à luta de outro cliente: não dá para estar em dois lugares.
+
+ES: Irás a la semana de pelea de {0}: viaje y hotel, ${1}.
+EN: You'll attend {0}'s fight week: travel and hotel, ${1}.
+PT: Você vai à semana de luta de {0}: viagem e hotel, ${1}.
+
+ES: Dejas el plan de retirada de {0}.
+EN: You drop {0}'s retirement plan.
+PT: Você cancela o plano de aposentadoria de {0}.
+
+ES: Plan de retirada para {0}: asesor, ahorro y cursos, ${1} al mes.
+EN: Retirement plan for {0}: adviser, savings and courses, ${1} a month.
+PT: Plano de aposentadoria para {0}: assessor, poupança e cursos, ${1} por mês.
+
+ES: {0} se retira con sus ahorros y un negocio montado. Habla bien de ti a quien quiera oírle.
+EN: {0} retires with savings and a business set up. They speak well of you to anyone who'll listen.
+PT: {0} se aposenta com economias e um negócio montado. Fala bem de você para quem quiser ouvir.
+
+ES: {0} se retira sin un duro y cuenta por ahí que nadie le ayudó a prepararse.
+EN: {0} retires broke and tells everyone nobody helped them prepare.
+PT: {0} se aposenta sem um tostão e conta por aí que ninguém o ajudou a se preparar.
+
+ES: No contestas a tiempo. {0}
+EN: You don't answer in time. {0}
+PT: Você não responde a tempo. {0}
+
+ES: Planes de retirada
+EN: Retirement plans
+PT: Planos de aposentadoria
+
+ES: Viajes a las peleas
+EN: Fight trips
+PT: Viagens às lutas
+
+ES: No fuiste a la noche grande de {0}: no te lo perdona del todo.
+EN: You skipped {0}'s big night: they don't entirely forgive you.
+PT: Você faltou à grande noite de {0}: ele não te perdoa totalmente.
+
+ES: {0} está tentando a {1}: le prometen más. Contesta en Contactos antes de fin de mes.
+EN: {0} is courting {1}: they're promising more. Reply in Contacts before the month ends.
+PT: {0} está assediando {1}: prometem mais. Responda em Contatos antes do fim do mês.
+
+ES: {0}: {1} días de baja, a nada de tu pelea. Nadie más lo sabe todavía.
+EN: {0}: {1} days out, right before your fight. Nobody else knows yet.
+PT: {0}: {1} dias de baixa, às vésperas da sua luta. Ninguém mais sabe ainda.
+
+ES: light heavy
+EN: =
+PT: =
+
+ES: Zurdo
+EN: Southpaw
+PT: Canhoto
+
+ES: Diestro
+EN: Orthodox
+PT: Destro
+
+ES: La {0} toma nota: es tu segundo peso fallado con ella.
+EN: The {0} takes note: it's your second missed weight with them.
+PT: A {0} toma nota: é sua segunda pesagem falhada com ela.
+
+ES: Tercer peso fallado con la {0}: multa extra del 15% y te quedas sin pelea por el título hasta que des el peso dos veces seguidas.
+EN: Third missed weight with the {0}: an extra 15% fine and no title fight until you make weight twice in a row.
+PT: Terceira pesagem falhada com a {0}: multa extra de 15% e sem luta pelo título até bater o peso duas vezes seguidas.
+
+ES: Cuarto peso fallado con la {0}: último aviso. Multa extra del 25%; al próximo, rescinden.
+EN: Fourth missed weight with the {0}: final warning. Extra 25% fine; next time, they terminate.
+PT: Quarta pesagem falhada com a {0}: último aviso. Multa extra de 25%; na próxima, rescindem.
+
+ES: Quinto peso fallado con la {0}: rescinde tu contrato.
+EN: Fifth missed weight with the {0}: they terminate your contract.
+PT: Quinta pesagem falhada com a {0}: rescinde seu contrato.
+
+ES: Inglés
+EN: English
+PT: Inglês
+
+ES: Portugués
+EN: Portuguese
+PT: Português
+
+ES: Nueva Zelanda
+EN: New Zealand
+PT: Nova Zelândia
+
+ES: Chile
+EN: =
+PT: =
+
+ES: Venezuela
+EN: =
+PT: =
+
+ES: Cuba
+EN: =
+PT: =
+
+ES: {0}-{1} amateur{2}
+EN: {0}-{1} amateur{2}
+PT: {0}-{1} amador{2}
+
+ES: {0} oro
+EN: {0} gold
+PT: {0} ouro
+
+ES: {0} plata
+EN: {0} silver
+PT: {0} prata
+
+ES: {0} bronce
+EN: {0} bronze
+PT: {0} bronze
+
+ES: Forja Fightwear
+EN: =
+PT: =
+
+ES: Nocaut Nutrition
+EN: =
+PT: =
+
+ES: Titán Gear
+EN: =
+PT: =
+
+ES: Brava Sport
+EN: =
+PT: =
+
+ES: Rumanía
+EN: Romania
+PT: Romênia
+
+ES: Grecia
+EN: Greece
+PT: Grécia
+
+ES: Finlandia
+EN: Finland
+PT: Finlândia
+
+ES: Lituania
+EN: Lithuania
+PT: Lituânia
+
+ES: Letonia
+EN: Latvia
+PT: Letônia
+
+ES: Estonia
+EN: Estonia
+PT: Estônia
+
+ES: Eslovenia
+EN: Slovenia
+PT: Eslovênia
+
+ES: Hungría
+EN: Hungary
+PT: Hungria
+
+ES: Bulgaria
+EN: Bulgaria
+PT: Bulgária
+
+ES: Luxemburgo
+EN: Luxembourg
+PT: Luxemburgo
+
+ES: Malta
+EN: =
+PT: =
+
+ES: Chipre
+EN: Cyprus
+PT: Chipre
+
+ES: Apex Fight Group
+EN: =
+PT: =
+
+ES: Vértice Management
+EN: =
+PT: =
+
+ES: Iron Mind Agency
+EN: =
+PT: =
+
+ES: Norte Fight Management
+EN: =
+PT: =
+
+ES: Cumbre Sports
+EN: =
+PT: =
+
+ES: {0} cm
+EN: {0} cm
+PT: {0} cm
+
+ES: {0} {1} cm
+EN: {0} {1} cm
+PT: {0} {1} cm
+
+ES: Alcance
+EN: Reach
+PT: Alcance
+
+ES: Tu cuerpo
+EN: Your body
+PT: Seu corpo
+
+ES: {0} cm · {1} {2} cm
+EN: {0} cm · {1} {2} cm
+PT: {0} cm · {1} {2} cm
+
+ES: envergadura
+EN: reach
+PT: envergadura
+
+ES: {0} cm · {1} {2} cm · {3}
+EN: {0} cm · {1} {2} cm · {3}
+PT: {0} cm · {1} {2} cm · {3}
+
+ES: Más envergadura, más golpeo de lejos. Un zurdo incomoda a un diestro; al revés, menos.
+EN: More reach, more striking from range. A southpaw troubles an orthodox fighter; the other way round, less so.
+PT: Mais envergadura, mais trocação de longe. Um canhoto incomoda um destro; o contrário, menos.
+
+ES: Tu historial con la báscula
+EN: Your record on the scale
+PT: Seu histórico na balança
+
+ES: Pesos fallados con la
+EN: Missed weights with the
+PT: Pesagens falhadas com a
+
+ES: Limpio. Que siga así.
+EN: Clean. Keep it that way.
+PT: Limpo. Que continue assim.
+
+ES: Uno. La promotora lo apunta.
+EN: One. The promotion notes it down.
+PT: Uma. A promotora anota.
+
+ES: Sin pelea por el título hasta que des el peso dos veces seguidas: llevas {0}.
+EN: No title fight until you make weight twice in a row: you're at {0}.
+PT: Sem luta pelo título até bater o peso duas vezes seguidas: você está em {0}.
+
+ES: Al tercero, multa extra y sin título. Al cuarto, último aviso. Al quinto, rescinden. Cada año se olvida uno.
+EN: On the third, extra fine and no title. On the fourth, final warning. On the fifth, they terminate. One is forgotten each year.
+PT: Na terceira, multa extra e sem título. Na quarta, último aviso. Na quinta, rescindem. A cada ano se esquece uma.
+
+ES: La ropa de la promotora
+EN: The promotion's kit
+PT: O uniforme da promotora
+
+ES: Sales a la jaula con la ropa oficial: la promotora paga según las peleas que llevas con ella. Tus marcas no salen y pagan un 25% menos.
+EN: You walk out in the official kit: the promotion pays by how many fights you've had with them. Your sponsors don't show and pay 25% less.
+PT: Você entra no cage com o uniforme oficial: a promotora paga conforme as lutas que você tem com ela. Suas marcas não aparecem e pagam 25% menos.
+
+ES: Idiomas
+EN: Languages
+PT: Idiomas
+
+ES: Pelear fuera sin hablar el idioma: las entrevistas se pierden (menos seguidores) y pagas traductor. Hablándolo, el público de allí te adopta.
+EN: Fighting abroad without the language: interviews get lost (fewer followers) and you pay an interpreter. Speak it, and the local crowd adopts you.
+PT: Lutar fora sem falar o idioma: as entrevistas se perdem (menos seguidores) e você paga tradutor. Falando, o público de lá te adota.
+
+ES: Te defiendes.
+EN: You get by.
+PT: Você se vira.
+
+ES: en clase
+EN: in class
+PT: em aula
+
+ES: Clases
+EN: Classes
+PT: Aulas
+
+ES: con carisma se aprende antes.
+EN: charisma helps you learn faster.
+PT: com carisma se aprende mais rápido.
+
+ES: Ni el alcance ni la guardia deciden esta pelea.
+EN: Neither reach nor stance decides this fight.
+PT: Nem o alcance nem a base decidem esta luta.
+
+ES: El cruce te favorece
+EN: The matchup favours you
+PT: O confronto te favorece
+
+ES: golpeo
+EN: striking
+PT: trocação
+
+ES: El cruce le favorece a él
+EN: The matchup favours them
+PT: O confronto favorece ele
+
+ES: Dos de los tuyos, cara a cara
+EN: Two of yours, face to face
+PT: Dois dos seus, frente a frente
+
+ES: La promotora quiere enfrentar a
+EN: The promotion wants to match
+PT: A promotora quer colocar frente a frente
+
+ES: Si aceptas, cobras de los dos pero el vestuario se resiente. Puedes subir a uno de peso o negarte.
+EN: If you accept, you get paid from both but the locker room suffers. You can move one up a weight or refuse.
+PT: Se aceitar, recebe dos dois mas o vestiário sente. Você pode subir um de peso ou recusar.
+
+ES: Subir de peso
+EN: Move up a weight
+PT: Subir de peso
+
+ES: Negarte
+EN: Refuse
+PT: Recusar
+
+ES: Circuito amateur
+EN: Amateur circuit
+PT: Circuito amador
+
+ES: Torneos de cuatro peleas para los que aún no son profesionales: medallas, récord aparte y una primera bolsa mejor. {0}: {1}.
+EN: Four-fight tournaments for those not yet pro: medals, a separate record and a better first purse. {0}: {1}.
+PT: Torneios de quatro lutas para quem ainda não é profissional: medalhas, cartel à parte e uma primeira bolsa melhor. {0}: {1}.
+
+ES: Inscripción
+EN: Entry fee
+PT: Inscrição
+
+ES: Nadie de tu establo está sin debutar.
+EN: Everyone in your stable has already debuted.
+PT: Ninguém do seu estábulo está sem estrear.
+
+ES: Sin torneos todavía.
+EN: No tournaments yet.
+PT: Sem torneios ainda.
+
+ES: Inscribir
+EN: Enter
+PT: Inscrever
+
+ES: cada una, hasta
+EN: each, up to
+PT: cada uma, até
+
+ES: Un becado no se va de tu gimnasio, y si llega arriba trae socios.
+EN: A scholarship fighter won't leave your gym, and if they make it big they bring in members.
+PT: Um bolsista não sai da sua academia, e se chegar lá em cima traz sócios.
+
+ES: Tu establo está vacío.
+EN: Your stable is empty.
+PT: Seu estábulo está vazio.
+
+ES: Becado
+EN: On scholarship
+PT: Bolsista
+
+ES: Sin beca
+EN: No scholarship
+PT: Sem bolsa
+
+ES: Socios que te han traído tus becados
+EN: Members brought in by your scholarship fighters
+PT: Sócios trazidos pelos seus bolsistas
+
+ES: Quiere patrocinar tu gimnasio
+EN: Wants to sponsor your gym
+PT: Quer patrocinar sua academia
+
+ES: contenta
+EN: happy
+PT: satisfeita
+
+ES: Dejarla
+EN: Drop it
+PT: Largar
+
+ES: Cada victoria de los tuyos la contenta; cada derrota, al revés. Si baja mucho, se va.
+EN: Every win by your fighters pleases it; every loss does the opposite. If it drops too low, it leaves.
+PT: Cada vitória dos seus a agrada; cada derrota, o contrário. Se cair muito, vai embora.
+
+ES: Las marcas se fijan en los gimnasios con nivel {0} o más. Ganar ayuda.
+EN: Brands look at gyms at level {0} or higher. Winning helps.
+PT: As marcas reparam nas academias com nível {0} ou mais. Vencer ajuda.
+
+ES: Visados
+EN: Visas
+PT: Vistos
+
+ES: Los de fuera entrenan a medias hasta que llega su visado deportivo.
+EN: Foreign fighters train at half pace until their sports visa arrives.
+PT: Os de fora treinam pela metade até chegar o visto esportivo.
+
+ES: Llega en
+EN: Arrives in
+PT: Chega em
+
+ES: Gestor ({0})
+EN: Visa agent ({0})
+PT: Despachante ({0})
+
+ES: Asociación de peleadores
+EN: Fighters' association
+PT: Associação de lutadores
+
+ES: Tus peleadores piden un porcentaje más de los ingresos en sus bolsas. Si no contestas este mes, se declaran en huelga.
+EN: Your fighters want a bigger share of revenue in their purses. If you don't answer this month, they'll go on strike.
+PT: Seus lutadores pedem uma porcentagem maior das receitas nas bolsas. Se não responder este mês, entram em greve.
+
+ES: Aceptar (+8%)
+EN: Accept (+8%)
+PT: Aceitar (+8%)
+
+ES: Negociar (+4%)
+EN: Negotiate (+4%)
+PT: Negociar (+4%)
+
+ES: Ignorarles
+EN: Ignore them
+PT: Ignorá-los
+
+ES: En huelga hasta dentro de {0} meses: algunos se niegan a pelear.
+EN: On strike for another {0} months: some refuse to fight.
+PT: Em greve por mais {0} meses: alguns se recusam a lutar.
+
+ES: Formada
+EN: Formed
+PT: Formada
+
+ES: Las bolsas llevan
+EN: Purses carry
+PT: As bolsas levam
+
+ES: por lo pactado con ella.
+EN: from what you agreed with it.
+PT: pelo que foi pactuado com ela.
+
+ES: Con {0} peleadores y {1} de prestigio, se organizarán.
+EN: With {0} fighters and {1} prestige, they'll organise.
+PT: Com {0} lutadores e {1} de prestígio, eles vão se organizar.
+
+ES: Piratería del PPV
+EN: PPV piracy
+PT: Pirataria do PPV
+
+ES: la piratería se come un 6% de las compras en vez de un 20%.
+EN: piracy eats 6% of buys instead of 20%.
+PT: a pirataria come 6% das compras em vez de 20%.
+
+ES: Ranking oficial
+EN: Official rankings
+PT: Ranking oficial
+
+ES: Lo votan los periodistas. Dar el título a quien no es de los dos primeros le quita credibilidad, y con menos credibilidad vende menos.
+EN: Journalists vote on it. Giving a title shot to someone outside the top two costs it credibility, and with less credibility it sells less.
+PT: Os jornalistas votam. Dar o título a quem não está entre os dois primeiros tira credibilidade, e com menos credibilidade vende menos.
+
+ES: Sin plantilla, no hay ranking.
+EN: No roster, no rankings.
+PT: Sem elenco, não há ranking.
+
+ES: Quiere vestir a toda tu plantilla
+EN: Wants to outfit your whole roster
+PT: Quer vestir todo o seu elenco
+
+ES: Romper
+EN: Break it
+PT: Romper
+
+ES: Tus estrellas pierden sus marcas: cada mes, algo menos de ánimo.
+EN: Your stars lose their sponsors: each month, a little less morale.
+PT: Suas estrelas perdem as marcas delas: a cada mês, um pouco menos de ânimo.
+
+ES: Con {0} de prestigio, alguna marca querrá vestir a tu plantilla.
+EN: With {0} prestige, some brand will want to outfit your roster.
+PT: Com {0} de prestígio, alguma marca vai querer vestir seu elenco.
+
+ES: Otras agencias tientan a los tuyos
+EN: Other agencies are courting your clients
+PT: Outras agências assediam os seus
+
+ES: Le prometen más. Contesta antes de fin de mes.
+EN: They're promising more. Reply before the month ends.
+PT: Prometem mais. Responda antes do fim do mês.
+
+ES: Detalle ({0})
+EN: Gesture ({0})
+PT: Agrado ({0})
+
+ES: Bajar comisión
+EN: Cut commission
+PT: Baixar comissão
+
+ES: Ignorar
+EN: Ignore
+PT: Ignorar
+
+ES: Tu agenda
+EN: Your schedule
+PT: Sua agenda
+
+ES: Ir a la semana de pelea de un cliente ({0}) le da confianza y algo en la jaula. Solo puedes estar en una por mes, y faltar a su noche grande se nota.
+EN: Attending a client's fight week ({0}) gives them confidence and a little edge in the cage. You can only be at one per month, and missing their big night shows.
+PT: Ir à semana de luta de um cliente ({0}) dá confiança e algo no cage. Você só pode estar em uma por mês, e faltar à grande noite dele pesa.
+
+ES: Ningún cliente tiene pelea pactada.
+EN: No client has a fight lined up.
+PT: Nenhum cliente tem luta acertada.
+
+ES: Este mes
+EN: This month
+PT: Este mês
+
+ES: Dentro de
+EN: In
+PT: Daqui a
+
+ES: No ir
+EN: Don't go
+PT: Não ir
+
+ES: Licencias y leyes
+EN: Licences and laws
+PT: Licenças e leis
+
+ES: Sin licencia en un país, un intermediario de allí se lleva el 35% de tu comisión por las peleas de allí.
+EN: Without a licence in a country, a local middleman takes 35% of your commission on fights there.
+PT: Sem licença num país, um intermediário de lá leva 35% da sua comissão pelas lutas de lá.
+
+ES: Licencia en
+EN: Licence in
+PT: Licença em
+
+ES: Examen
+EN: Exam
+PT: Exame
+
+ES: Sacarla
+EN: Get it
+PT: Tirar
+
+ES: En EE.UU. y Reino Unido, la ley pone un tope del 20% a tu comisión y las bolsas son públicas: tus clientes saben si cobran lo que toca.
+EN: In the USA and the UK, the law caps your commission at 20% and purses are public: your clients know whether they're paid what they should be.
+PT: Nos EUA e no Reino Unido, a lei limita sua comissão a 20% e as bolsas são públicas: seus clientes sabem se recebem o que devem.
+
+ES: Preparar la retirada
+EN: Preparing for retirement
+PT: Preparar a aposentadoria
+
+ES: Asesor, ahorro y cursos
+EN: Adviser, savings and courses
+PT: Assessor, poupança e cursos
+
+ES: Quien se retira bien habla bien de ti; quien acaba sin nada, al revés.
+EN: Whoever retires well speaks well of you; whoever ends up with nothing, the opposite.
+PT: Quem se aposenta bem fala bem de você; quem acaba sem nada, o contrário.
+
+ES: Ningún cliente tiene 30 años todavía.
+EN: No client is 30 yet.
+PT: Nenhum cliente tem 30 anos ainda.
+
+ES: Clientes de otras agencias
+EN: Other agencies' clients
+PT: Clientes de outras agências
+
+ES: Intentar llevarte a uno cuesta
+EN: Trying to poach one costs
+PT: Tentar levar um custa
+
+ES: una vez al mes, y depende de tu fama.
+EN: once a month, and it depends on your fame.
+PT: uma vez por mês, e depende da sua fama.
+
+ES: Tentar
+EN: Court
+PT: Assediar
+
+ES: ALTURA
+EN: HEIGHT
+PT: ALTURA
+
+ES: ALCANCE
+EN: REACH
+PT: ALCANCE
+
+# La tienda, fuera del móvil (barra de arriba).
+ES: La tienda y los ajustes
+EN: The shop and settings
+PT: A loja e os ajustes
+
+ES: Arriba, en cualquier pestaña: la bolsa abre la tienda y el engranaje, los ajustes (idioma, sonido, nombres y borrar la partida). En los ajustes está también el botón para volver a lanzar este tutorial.
+EN: Up top, on any tab: the bag opens the shop and the gear, the settings (language, sound, names and deleting the save). Settings also has the button to replay this tutorial.
+PT: No alto, em qualquer aba: a sacola abre a loja e a engrenagem, os ajustes (idioma, som, nomes e apagar o jogo salvo). Nos ajustes também fica o botão para ver este tutorial de novo.

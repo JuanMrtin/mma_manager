@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../app_lang.dart';
 import '../fighter.dart';
 import '../nacionalidad.dart';
+import '../realismo.dart';
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/marca.dart';
@@ -934,26 +935,34 @@ class TaleOfTheTape extends StatelessWidget {
     Widget fila(String label, int a, int b) => DuelRow(label, a, b, maximo: 100);
     String kilos(double v) => '${v.toStringAsFixed(1).replaceAll('.', ',')} kg';
     final double? a = pesoTu, b = pesoRival;
-
-    return Column(mainAxisSize: MainAxisSize.min, children: [
-      if (a != null && b != null)
-        Padding(
+    // Una fila de texto: lo que es más (el peso, la envergadura) se ilumina.
+    Widget texto(String label, String x, String y, {bool xMas = false, bool yMas = false}) => Padding(
           padding: const EdgeInsets.symmetric(vertical: 3),
           child: Row(children: [
             Expanded(
-              child: Tx(kilos(a),
+              child: Tx(x,
                   textAlign: TextAlign.right,
-                  style: AppTheme.stat(size: 14, color: a > b ? AppColors.text : AppColors.muted)),
+                  style: AppTheme.stat(size: 14, color: xMas ? AppColors.text : AppColors.muted)),
             ),
             SizedBox(
               width: 76,
-              child: Tx('PESO', textAlign: TextAlign.center, style: AppTheme.label(size: 9.5)),
+              child: Tx(label, textAlign: TextAlign.center, style: AppTheme.label(size: 9.5)),
             ),
             Expanded(
-              child: Tx(kilos(b), style: AppTheme.stat(size: 14, color: b > a ? AppColors.text : AppColors.muted)),
+              child: Tx(y, style: AppTheme.stat(size: 14, color: yMas ? AppColors.text : AppColors.muted)),
             ),
           ]),
-        ),
+        );
+    // Estatura, envergadura y guardia (lib/realismo.dart).
+    final int altoA = estaturaDe(tu), altoB = estaturaDe(rival);
+    final int alcA = envergaduraDe(tu), alcB = envergaduraDe(rival);
+
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      if (a != null && b != null) texto('PESO', kilos(a), kilos(b), xMas: a > b, yMas: b > a),
+      if (!compacta) texto('ALTURA', '$altoA cm', '$altoB cm', xMas: altoA > altoB, yMas: altoB > altoA),
+      texto('ALCANCE', '$alcA cm', '$alcB cm', xMas: alcA > alcB, yMas: alcB > alcA),
+      if (!compacta)
+        texto('GUARDIA', guardiaDe(tu), guardiaDe(rival), xMas: esZurdo(tu), yMas: esZurdo(rival)),
       fila('GOLPEO', tu.striking, rival.striking),
       fila('LUCHA', tu.grappling, rival.grappling),
       if (!compacta) fila('SUMISIÓN', tu.submissions, rival.submissions),

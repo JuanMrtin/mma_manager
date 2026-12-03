@@ -10,6 +10,7 @@ import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
+import 'package:mma_manager/realismo.dart';
 import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/world_sim.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -135,7 +136,8 @@ void main() {
     _fichar(m, 6);
     m.usarLaPropuesta();
     final c = m.celebrarEvento(kTiposDeRecinto[1], m.sedeDeCasa, kPromocion[1], rng: Random(2))!;
-    expect(c.tv, p.tele!.porEvento);
+    // Si se cae la estelar (lib/realismo.dart), la cadena paga menos.
+    expect(c.tv, anyOf(p.tele!.porEvento, (p.tele!.porEvento * kTeleSinEstelar).round()));
     // Al cerrar el año sin dar los eventos, la cadena se va.
     p.eventosDelAno = 0;
     while (m.month != 12) {

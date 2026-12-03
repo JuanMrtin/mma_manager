@@ -7201,3 +7201,94 @@ que sí puede pasar es que tu hijo se haga peleador y seas su entrenador".
   ya no casa carteles.
 - Pruebas: `test/promotora_mas_test.dart`, `test/kickboxing_test.dart`, `test/retos_test.dart`,
   `test/hijo_peleador_test.dart`, `test/resumen_animado_test.dart` (con `CAPTURAS=1`, PNG en `build/capturas/resumen/`).
+
+## Veinte más de realismo, cinco por oficio (3 de diciembre de 2026)
+
+El jugador pidió cinco ideas de realismo más por modo y luego: "haz todos menos el 3, que te castiguen si fallas
+mucho pero que no te rescindan salvo un caso extremo que no des 4 o 5 veces". Todo en `lib/realismo.dart` (sin
+interfaz); `Manager` lo engancha en la sección "VEINTE MÁS DE REALISMO", las apps de cada oficio lo enseñan
+(`lib/phone/apps_realismo.dart`, `part` de `apps_de_oficio.dart`) y `test/realismo_test.dart` lo prueba.
+
+**Peleador**
+- **Estatura, envergadura y guardia:** salen del nombre de siempre (`nombreOriginal`), así que no se guardan y son
+  las mismas en todas las partidas. Estatura = media de la categoría (de 163 en paja a 192 en pesado) ±6 cm;
+  envergadura = estatura −3 a +10; zurdo, uno de cada cinco. En tu pesaje: +1 de golpeo por cada 4 cm de
+  envergadura de más (hasta ±3); zurdo contra diestro +2, diestro contra zurdo −1, solo esa noche. En el mundo,
+  `ventajaFueraDelNivel` suma 0,15 de nivel por cada 10 cm y ±0,2 por la guardia, y `_disputarEnElMundo` sube el
+  golpeo del más largo y del zurdo durante la pelea. Se ven en la ficha (chips), en el cara a cara (ALTURA,
+  ALCANCE, GUARDIA) y en la app Imagen.
+- **Pelear lesionado a escondidas:** si una lesión de entreno de hasta 6 avances tiraría tu pelea, sale el suceso
+  "Callar y pelear" / "Decirlo". Callando: en la revisión del pesaje el médico lo ve una de cada cuatro (se cae la
+  pelea, baja de 2 avances más, −3 de reputación y −10 de satisfacción de la promotora); si no lo ve, peleas con
+  −(2 + baja) de golpeo, cardio y barbilla (entre 3 y 8). Después, entre un 25% y un 60% de que empeore (baja ×3).
+  La decisión pendiente se guarda y se vuelve a preguntar al cargar.
+- **El peso con memoria** (la versión del jugador): cada promotora apunta tus pesos fallados (`fallosConLaPromotora`,
+  se olvida uno al año). El 1.º y el 2.º, como siempre (al 2.º ya te subían de categoría). El 3.º: +15% de multa y
+  sin pelea por el título hasta dar el peso dos veces seguidas (la promotora no te da al campeón, tampoco en la
+  oferta de última hora). El 4.º: +25% y último aviso. Solo el 5.º rescinde: en el acto si no hay pelea, o después
+  de pelearla. Si vuelves algún día, llegas con dos apuntados.
+- **La ropa de las grandes:** en la UFA y la PFC tus marcas pagan como mucho el 75% (no salen en la jaula) y la
+  promotora paga por pelea según las que llevas con ella: 4.000 hasta 3, 5.000, 10.000, 15.000, 20.000 y 30.000
+  desde la 21; el campeón, 40.000. La PFC paga el 40% de eso.
+- **El idioma:** pelear en un país con otro idioma (inglés, portugués o español) sin hablarlo cuesta 400 de
+  traductor y deja el 80% de los seguidores ganados esa noche; hablándolo, el 125%. La academia cuesta 180 al mes
+  y avanza de 10 a 18 puntos al mes según el carisma (100 = te defiendes).
+
+**Entrenador**
+- **Dos del establo en el mismo peso:** al buscar rival, un 12% de las veces la promotora quiere cruzar a dos de
+  los tuyos de su liga y su peso. Aceptar: se pelean, cobras tu parte de los dos y la química baja 12. Subir a uno
+  de peso: empieza sin ranking en la categoría de arriba. Negarte: −3 de ánimo a los dos.
+- **Circuito amateur:** solo para los que no han debutado, 250 la inscripción, un torneo cada dos meses. Cuatro
+  rondas cada vez más duras: oro, plata o bronce; con dos victorias o más, +1 de lectura de pelea. El palmarés
+  (oro 3, plata 2, bronce 1) sube hasta un 50% sus primeras bolsas como profesional.
+- **Becas:** hasta tres, 300 al mes cada una. El becado no se va aunque esté hundido y, si llega al top 15 o al
+  cinturón, trae 12 o 40 socios (una vez cada cosa).
+- **Patrocinador del gimnasio:** desde nivel 2, una marca puede ofrecerse (12% al mes): 400 + 250 por nivel + 600
+  por campeón al mes. Cada victoria de los tuyos la contenta (+4, +10 si es por el título) y cada derrota −6; por
+  debajo de 25, se va.
+- **Visados:** fichar a alguien de fuera (sin contar la UE entre sí) le deja tres meses entrenando a la mitad; un
+  gestor (900) lo deja en uno.
+
+**Promotor**
+- **Asociación de peleadores:** con 8 en plantilla y 25 de prestigio, un 10% al mes de que pidan más (como mucho una
+  vez al año). Aceptar: bolsas +8% y +6 de ánimo. Negociar: +4%. Ignorar, o no contestar en un mes: dos meses de
+  huelga (−10 de ánimo y en cada pelea un 22% de que alguien se niegue).
+- **Piratería del PPV:** se come un 20% de las compras; con el servicio antipiratería (2.500 al mes), un 6%.
+- **Ranking oficial:** lo votan los periodistas (`puntosParaElRanking`: media + 3 por victoria seguida + medio por
+  victoria, hasta 20). La propuesta de cartel lleva al primero contra el campeón. Poner por el título a quien no
+  está entre los dos primeros quita 12 de credibilidad (sube 1 al mes); la demanda va de ×0,9 a ×1,1 con ella.
+- **La estelar se cae:** la primera pelea del cartel se cae 1,6 veces más que las demás. Si se cae, la tele paga el
+  70% y se devuelve el 12% de las entradas.
+- **Acuerdo de ropa:** desde 30 de prestigio, una marca puede querer vestir a la plantilla (prestigio × 120 +
+  plantilla × 150 al mes). A cambio, tus tres mejores pierden 2 de ánimo al mes.
+
+**Agente**
+- **Agencias rivales:** sustituyen al robo silencioso de antes. Cada mes, según lo contento que esté (2%, 6% o 14%),
+  otra agencia tienta a un cliente que valga más de 30.000. Tienes hasta que pase el mes: un detalle (1.500,
+  +10), bajarle tres puntos de comisión (+5) o ignorarlo (se va con un 15-70% según lo contento que esté). Tú
+  también puedes tentar a los buenos de otras: 3.000, una vez al mes, con más éxito cuanta más fama.
+- **Licencia por país:** EE.UU. (4.000 y 1.200 al año), Brasil (1.500 y 500) y Reino Unido (2.000 y 600). Sin ella,
+  un intermediario se lleva el 35% de tu comisión de las peleas de allí.
+- **Ley de protección:** en EE.UU. y Reino Unido la comisión tiene tope del 20% y las bolsas son públicas: si cobra
+  menos del 85% de lo de su puesto, −4; más del 115%, +3.
+- **Tu agenda:** ir a la semana de pelea de un cliente cuesta 1.200 y da +6 de satisfacción y +2 de lectura de pelea
+  esa noche; solo una por mes. Faltar a su pelea por el título, −8.
+- **La retirada:** plan de retirada a 250 al mes. Al retirarse, con plan, +3 de fama; sin él, un 20-35% de que
+  acabe sin nada y hable mal de ti (−2).
+
+Tests que se ajustaron en la pasada completa: `agencia_pro_test` (la comisión de una pelea pactada se mide con
+licencia en todas partes, porque sin ella el intermediario se lleva el 35%, y atendiendo al cliente si otra agencia
+lo tienta: sin contestar, un 5% de las veces se iba antes de pelear) y `promotora_pro_test` (si se cae la estelar,
+la tele paga el 70%). Los de peso no hizo falta tocarlos: la rescisión solo llega al quinto fallo con la misma
+promotora y esos tests no pasan de ahí. Nuevo: `realismo_test` (13 casos).
+
+### Lo que se quitó y se movió (3 de diciembre de 2026)
+
+- **Fuera los retos de la semana** (petición del jugador): `lib/retos.dart`, su tarjeta y su test. Las partidas
+  guardadas con `retos` y `marcas` cargan igual: esas claves se ignoran.
+- **La tienda, fuera del móvil:** la bolsa dorada junto al engranaje, en la barra de arriba del gimnasio y en la de
+  los negocios. El paso del tutorial de los ajustes enseña los dos.
+- **Peleador y promotor a la vez:** quien vuelve de la retirada con la promotora abierta abría la partida en los
+  negocios y "Peleador" no llevaba a ninguna parte (intentaba volver atrás sin nada detrás). Ahora la partida se
+  abre en la carrera, la etiqueta de la liga es el selector de rol y, desde los negocios, "Peleador" abre la carrera
+  si no hay nada detrás (`rol_peleador_test`).

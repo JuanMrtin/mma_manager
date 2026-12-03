@@ -84,18 +84,6 @@ extension _TabInicio on _HomeScreenState {
               if (m.entrenando) _tarjetaAgendaDelEstablo(),
               if (m.entrenando && m.parteDelGimnasio.isNotEmpty) _tarjetaParteDelGimnasio(),
               if (m.objetivos.isNotEmpty) TutorialAncla(AnclaTutorial.objetivos, margen: const EdgeInsets.only(top: 10), child: _tiraObjetivos()),
-              Padding(
-                padding: const EdgeInsets.only(top: 10),
-                child: TarjetaDeRetos(
-                  manager: m,
-                  alCobrar: (aviso) async {
-                    sfx(Sfx.success);
-                    Haptics.exito();
-                    _recarga(() {});
-                    await _autoSave();
-                  },
-                ),
-              ),
               if (m.entrenador != null) _filaFueraDelGimnasio(),
             ]),
           ),

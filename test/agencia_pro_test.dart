@@ -10,6 +10,7 @@ import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
+import 'package:mma_manager/realismo.dart';
 import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/world_sim.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -74,12 +75,19 @@ void main() {
 
   test('la pelea pactada se disputa en su mes y cobras tu comisión', () {
     final m = _manager();
+    // Con licencia en todas partes, sin intermediarios (lib/realismo.dart).
+    m.licenciasDeAgente.addAll(kLicenciasDeAgente.keys);
     final f = _cliente(m);
     m.buscarPelea(f.name, rng: Random(2));
     final o = _a(m).ofertas.single;
     m.aceptarOferta(o);
     final int peleas = f.wins + f.losses;
     for (int i = 0; i < 3 && _a(m).pactadas.isNotEmpty; i++) {
+      // Si otra agencia lo tienta, se le atiende (si no, a veces se va antes
+      // de pelear: lib/realismo.dart).
+      for (final t in [...m.tentaciones]) {
+        m.responderATentacion(t, RespuestaATentacion.atencion);
+      }
       m.pasarElMes();
     }
     expect(_a(m).pactadas, isEmpty);

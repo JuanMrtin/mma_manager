@@ -14,12 +14,16 @@ import '../fighter.dart';
 import '../imagen.dart';
 import '../league.dart';
 import '../manager.dart';
+import '../realismo.dart';
 import '../theme/app_theme.dart';
 import '../traduccion/traducir.dart';
 import '../widgets/kit.dart';
 import '../widgets/selector_de_rol.dart';
 import '../widgets/tx.dart';
+import '../agencia_pro.dart' show valorDeMercado;
 import '../world_sim.dart' show ligaDeEtiqueta;
+
+part 'apps_realismo.dart';
 
 /// Lo común a las apps: una lista con márgenes y un aviso abajo al actuar.
 abstract class _AppDeOficio extends StatefulWidget {
@@ -129,6 +133,7 @@ class _AppImagenState extends _EstadoDeApp<AppImagen> {
               )),
         ],
       ),
+      ...panelesDelPeleador(),
     ]);
   }
 }
@@ -211,6 +216,7 @@ class _AppTuGimnasioState extends _EstadoDeApp<AppTuGimnasio> {
           if (m.delMundo(p.peleador) case final Fighter f) f,
     ];
     return pagina(key: const Key('appTuGimnasio'), [
+      ...panelesDelEntrenador(),
       PanelCard(
         etiqueta: 'Clases para socios',
         icono: Icons.groups,
@@ -290,6 +296,7 @@ class _AppContactosState extends _EstadoDeApp<AppContactos> {
     final List<Fighter> clientes = [for (final n in a.representados.keys) if (m.delMundo(n) case final Fighter f) f];
     final Set<String> ligas = {for (final f in clientes) if (ligaDeEtiqueta(f.leagueTag) case final String l) l};
     return pagina(key: const Key('appContactos'), [
+      ...panelesDelAgente(a),
       if (m.exhibiciones.isNotEmpty)
         PanelCard(
           etiqueta: 'Exhibiciones',
@@ -396,6 +403,7 @@ class _AppDespachoState extends _EstadoDeApp<AppDespacho> {
     final Promotora? p = m.segundaVida?.promotora;
     if (p == null) return pagina([Tx('Sin promotora.', style: AppTheme.body(size: 12.5))]);
     return pagina(key: const Key('appDespacho'), [
+      ...panelesDelPromotor(p),
       if (m.rivalDelMes != null)
         PanelCard(
           etiqueta: 'Guerra de promotoras',

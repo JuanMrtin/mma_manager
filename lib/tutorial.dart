@@ -545,9 +545,9 @@ final List<PasoTutorial> kGuionDelTutorial = [
     fase: FaseTutorial.menus,
     cuentaSiempre: true,
     ancla: AnclaTutorial.movilAjustes,
-    titulo: 'Los ajustes',
-    cuerpo: 'El engranaje de arriba, en cualquier pestaña: idioma, sonido, nombres y borrar la partida. Aquí tienes '
-        'también el botón para volver a lanzar este tutorial cuando quieras.',
+    titulo: 'La tienda y los ajustes',
+    cuerpo: 'Arriba, en cualquier pestaña: la bolsa abre la tienda y el engranaje, los ajustes (idioma, sonido, nombres '
+        'y borrar la partida). En los ajustes está también el botón para volver a lanzar este tutorial.',
     visibleSi: (m, t) => !t.movilAbierto,
   ),
   const PasoTutorial(

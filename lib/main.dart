@@ -614,9 +614,10 @@ class MMAManagerApp extends StatelessWidget {
 // ═══════════════════════════════════════════════════════════════════════════
 /// La pantalla con la que se sigue una partida.
 Widget pantallaDeLaPartida(Manager manager) {
-  // La vida fuera de la jaula (la mesa, tu promotora, tu agencia), cuando no
-  // entrenas a nadie: entrenando, se abre el gimnasio y se llega desde Inicio.
-  if (manager.segundaVida != null && !manager.entrenando) return DespuesScreen(manager: manager);
+  // La vida fuera de la jaula (la mesa, tu promotora, tu agencia), cuando ya
+  // no peleas ni entrenas a nadie. Si vuelves a pelear con un negocio abierto,
+  // se abre tu carrera y los negocios quedan en el selector de rol de arriba.
+  if (manager.segundaVida != null && !manager.entrenando && manager.isRetired) return DespuesScreen(manager: manager);
   // Una carrera retirada no puede volver al dashboard: no avanza y no hay nada
   // que hacer en ella. Se abre directamente el legado, o a quién entrenar.
   if (manager.isRetired && manager.entrenador != null) return ElegirPupiloScreen(manager: manager);

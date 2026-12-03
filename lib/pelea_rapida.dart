@@ -22,6 +22,7 @@ import 'dart:math';
 import 'favoritos.dart';
 import 'fighter.dart';
 import 'world_sim.dart' show nivelDe;
+import 'realismo.dart';
 
 /// Derrotas seguidas al empezar su historial.
 int derrotasSeguidas(Fighter f) {
@@ -61,6 +62,8 @@ double ventajaFueraDelNivel(Fighter a, Fighter b, {int asaltos = 3, int ano = 0,
   // El óxido: más de catorce meses sin pelear.
   double oxido(Fighter f) => mesesParado(f, ano, mes) > 14 ? 0.5 : 0;
   d += oxido(b) - oxido(a);
+  // La envergadura y la guardia (lib/realismo.dart).
+  d += alcanceYGuardiaEnElMundo(a, b);
   return d;
 }
 

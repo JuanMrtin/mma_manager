@@ -24,6 +24,12 @@ extension _Marco on _HomeScreenState {
           Flexible(
               flex: 3,
               child: ChipDeRol(manager: m, actual: Rol.gimnasio, texto: 'Entrenador', alElegir: _irAlRol))
+        else if (rolesDe(m).length > 1)
+          // Peleando con un negocio abierto (volviste de la retirada): la
+          // etiqueta de tu liga lleva a la promotora, la agencia o la mesa.
+          Flexible(
+              flex: 3,
+              child: ChipDeRol(manager: m, actual: Rol.peleador, texto: liga?.siglas ?? 'LIBRE', alElegir: _irAlRol))
         else
           RotuloInclinado(
             child: Tx(liga?.siglas ?? 'LIBRE', style: AppTheme.display(size: 14, color: skin.onPrimary, spacing: 0.8)),
@@ -42,17 +48,29 @@ extension _Marco on _HomeScreenState {
         Tx(fmtDinero(m.money),
             style: AppTheme.stat(size: 20, color: m.money < 0 ? AppColors.danger : AppColors.gold)),
         const SizedBox(width: 4),
+        // La tienda y los ajustes, fuera del móvil y a mano en cualquier pestaña.
         TutorialAncla(
           AnclaTutorial.movilAjustes,
-          child: IconButton(
-            key: const Key('ajustesArriba'),
-            tooltip: traducir('Ajustes'),
-            visualDensity: VisualDensity.compact,
-            padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-            onPressed: _abrirAjustes,
-            icon: const Icon(Icons.settings, color: AppColors.silver, size: 22),
-          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            IconButton(
+              key: const Key('tiendaArriba'),
+              tooltip: traducir('Tienda'),
+              visualDensity: VisualDensity.compact,
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 44),
+              onPressed: _abrirTienda,
+              icon: const Icon(Icons.shopping_bag, color: AppColors.gold, size: 21),
+            ),
+            IconButton(
+              key: const Key('ajustesArriba'),
+              tooltip: traducir('Ajustes'),
+              visualDensity: VisualDensity.compact,
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 44),
+              onPressed: _abrirAjustes,
+              icon: const Icon(Icons.settings, color: AppColors.silver, size: 22),
+            ),
+          ]),
         ),
       ]),
     );
@@ -67,6 +85,17 @@ extension _Marco on _HomeScreenState {
                 alRepetirTutorial: _repetirTutorial,
                 alSalirAlMenu: _autoSave)))
         .then((_) => _recarga(() {}));
+  }
+
+  /// La tienda, desde la barra de arriba de cualquier pestaña.
+  void _abrirTienda() {
+    Navigator.of(context)
+        .push(MaterialPageRoute(
+            builder: (_) => TiendaScreen(manager: widget.manager, alUsar: () => _recarga(() {}))))
+        .then((_) async {
+      _recarga(() {});
+      await _autoSave();
+    });
   }
 
   /// Del gimnasio a otro de tus oficios: la promotora, la agencia o la mesa.
