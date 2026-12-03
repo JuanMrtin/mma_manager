@@ -2254,3 +2254,11 @@ PT: Já treina com os seus quando pode.
 ES: No se pierde una pelea de tu establo.
 EN: He never misses one of your stable's fights.
 PT: Não perde uma luta do seu estábulo.
+
+ES: REPETICIÓN
+EN: REPLAY
+PT: REPLAY
+
+ES: BESTAR
+EN: BESTAR
+PT: BESTAR

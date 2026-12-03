@@ -1577,6 +1577,9 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
 
   MomentoClave get _m => widget.momentos[_i];
 
+  /// Lo que dura la cortinilla que abre cada momento, en segundos.
+  static const double _cortinilla = 0.5;
+
   /// El que actúa es el rival: la escena se da la vuelta para que él venga
   /// desde la derecha y tú sigas a la izquierda.
   bool get _actuaElRival => _m.tono < 0 && !(_m.tipo == TipoDeMomento.decision && widget.empate);
@@ -1683,6 +1686,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
     return _Fotograma(
       seg: seg,
       lento: lento,
+      cortinilla: _quieto || seg > _cortinilla ? -1 : seg / _cortinilla,
       dueleActor: max(dueleActor, 0),
       dueleReceptor: max(dueleReceptor, apuro),
       zoom: zoom,
@@ -1739,7 +1743,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
                           alignment: Alignment.centerLeft,
                           child: FractionallySizedBox(
                             widthFactor: j < _i ? 1 : (j == _i ? (_quieto ? 1 : _c.value) : 0),
-                            child: Container(color: j == _i ? AppColors.chalk : AppColors.muted),
+                            child: Container(color: j == _i ? Marca.oro : AppColors.muted),
                           ),
                         ),
                       ),
@@ -1748,17 +1752,16 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
               ),
             ]),
           ),
-          // El marcador: quién es quién, y quién se lleva este momento.
+          // El marcador, como el de la tele: la placa de cada esquina y, en
+          // medio, la insignia. Se enciende la del que se lleva el momento.
           Padding(
             padding: const EdgeInsets.fromLTRB(AppSpace.lg, AppSpace.xs, AppSpace.lg, AppSpace.sm),
             child: Row(children: [
-              _franja(_colorTuyo),
-              const SizedBox(width: 8),
-              Expanded(child: _nombre(widget.yo, !_actuaElRival || m.tono == 0, TextAlign.left)),
-              Text('VS', style: AppTheme.display(size: 13, color: AppColors.faint)),
-              Expanded(child: _nombre(widget.rival, _actuaElRival || m.tono == 0, TextAlign.right)),
-              const SizedBox(width: 8),
-              _franja(_colorRival),
+              Expanded(child: _placa(widget.yo, _colorTuyo, !_actuaElRival || m.tono == 0, derecha: false)),
+              const SizedBox(width: 6),
+              const _Insignia(),
+              const SizedBox(width: 6),
+              Expanded(child: _placa(widget.rival, _colorRival, _actuaElRival || m.tono == 0, derecha: true)),
             ]),
           ),
           // La escena, de lado a lado. Tocar pasa al siguiente.
@@ -1773,9 +1776,28 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
                     animation: _c,
                     builder: (context, _) {
                       final double real = _quieto ? g.realDe(g.foto) : _c.value;
+                      final double lento = _quieto ? 0 : g.lentoEn(g.tDe(real));
                       return Stack(fit: StackFit.expand, children: [
                         CustomPaint(painter: _Escena(_fotograma(real))),
                         _rotulo(g, real, colorTono),
+                        // La repetición, como en la tele: el piloto rojo y el rótulo.
+                        if (lento > 0)
+                          Positioned(
+                            top: 10,
+                            right: AppSpace.lg,
+                            child: Opacity(
+                              opacity: lento,
+                              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                                Container(
+                                  width: 8,
+                                  height: 8,
+                                  decoration: const BoxDecoration(color: Marca.fuego, shape: BoxShape.circle),
+                                ),
+                                const SizedBox(width: 6),
+                                Tx('REPETICIÓN', style: AppTheme.label(size: 11, color: AppColors.chalk)),
+                              ]),
+                            ),
+                          ),
                       ]);
                     },
                   ),
@@ -1789,12 +1811,19 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
             child: ClipPath(
               clipper: const ShapeBorderClipper(shape: CorteBorder(cut: AppCut.card)),
               child: Container(
-                color: AppColors.surface,
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [AppColors.cardHigh, AppColors.surface],
+                  ),
+                  border: Border(top: BorderSide(color: Marca.oro, width: 2)),
+                ),
                 child: IntrinsicHeight(
                   child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     Container(
                       width: 58,
-                      color: colorTono,
+                      decoration: BoxDecoration(gradient: AppTheme.relieve(colorTono, 80, canto: 3)),
                       padding: const EdgeInsets.symmetric(vertical: AppSpace.sm),
                       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                         Tx('ASALTO', style: AppTheme.label(size: 9, color: Marca.tinta)),
@@ -1808,6 +1837,10 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
                           constraints: const BoxConstraints(minHeight: 58),
                           child: AnimatedSwitcher(
                             duration: AppMotion.of(context, AppMotion.medium),
+                            // La frase que se va se apaga antes de que entre la nueva:
+                            // nunca se leen dos a la vez.
+                            switchInCurve: const Interval(0.45, 1, curve: Curves.easeOut),
+                            switchOutCurve: const Interval(0.55, 1),
                             transitionBuilder: (hijo, a) => FadeTransition(
                               opacity: a,
                               child: SlideTransition(
@@ -1903,24 +1936,58 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
     );
   }
 
-  Widget _franja(Color c) => Container(width: 4, height: 26, color: c);
-
-  /// En el marcador va el apellido, como en la tele; el que se lleva el
-  /// momento se ve encendido.
-  Widget _nombre(String n, bool encendido, TextAlign a) {
+  /// La placa de una esquina: el apellido, como en la tele, sobre su color.
+  Widget _placa(String n, Color color, bool encendido, {required bool derecha}) {
     final List<String> p = n.trim().split(' ');
     final String apellido = (p.length > 1 ? p.last : p.first).toUpperCase();
-    return Text(apellido,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        textAlign: a,
-        style: AppTheme.display(size: 18, color: encendido ? AppColors.text : AppColors.faint));
+    final Color letra = color.computeLuminance() > 0.35 ? Marca.tinta : Colors.white;
+    return AnimatedOpacity(
+      opacity: encendido ? 1 : 0.42,
+      duration: AppMotion.of(context, AppMotion.quick),
+      child: Container(
+        height: 34,
+        decoration: ShapeDecoration(
+          shape: const CintaBorder(caida: 12, side: BorderSide(color: Marca.tinta, width: 1.5)),
+          gradient: AppTheme.relieve(color, 34, canto: 2),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        alignment: derecha ? Alignment.centerRight : Alignment.centerLeft,
+        child: Text(apellido,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTheme.display(size: 17, color: letra)),
+      ),
+    );
   }
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
 // El dibujo
 // ═══════════════════════════════════════════════════════════════════════════
+
+/// La insignia del marcador: la jaula de oro de la marca con el VS.
+class _Insignia extends StatelessWidget {
+  const _Insignia();
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+        dimension: 40,
+        child: CustomPaint(
+          painter: const _JaulaPequena(),
+          child: Center(child: Text('VS', style: AppTheme.display(size: 13, color: Marca.tinta))),
+        ),
+      );
+}
+
+class _JaulaPequena extends CustomPainter {
+  const _JaulaPequena();
+
+  @override
+  void paint(Canvas canvas, Size s) => _Escena.jaulaDeOro(canvas, s.center(Offset.zero), s.shortestSide / 2);
+
+  @override
+  bool shouldRepaint(covariant _JaulaPequena o) => false;
+}
 
 enum _Peinado { rapado, corto, calvo, cresta, mono, rizado }
 
@@ -1994,6 +2061,9 @@ class _Fotograma {
 
   /// La cámara lenta del golpe que acaba (0-1) y lo que le duele a cada uno.
   final double lento, dueleActor, dueleReceptor;
+
+  /// La cortinilla de la marca que abre cada momento (0-1), o -1.
+  final double cortinilla;
   final Offset foco, temblor;
   final _Huesos actor, receptor;
   final _Huesos? arbitro;
@@ -2009,6 +2079,7 @@ class _Fotograma {
   const _Fotograma({
     required this.seg,
     required this.lento,
+    required this.cortinilla,
     required this.dueleActor,
     required this.dueleReceptor,
     required this.zoom,
@@ -2044,7 +2115,10 @@ class _Escena extends CustomPainter {
   void paint(Canvas canvas, Size s) {
     final double u = min(s.height * 0.40, s.width * 0.46);
     final double sueloEnPantalla = s.height * 0.60 + 0.45 * u;
-    _fondo(canvas, s, sueloEnPantalla);
+    // Paralaje: el pabellón se mueve menos que la jaula cuando la cámara se
+    // desplaza, y el público de delante, más.
+    final Offset par = Offset(-f.foco.dx * u * f.zoom * 0.18, -(f.foco.dy + 0.45) * u * 0.12) + f.temblor * 0.35;
+    _fondo(canvas, s, sueloEnPantalla, par);
 
     canvas.save();
     canvas.translate(s.width / 2 + f.temblor.dx, s.height * 0.60 + f.temblor.dy);
@@ -2086,6 +2160,9 @@ class _Escena extends CustomPainter {
       e.suelo ? _polvo(canvas, e) : _impacto(canvas, e);
     }
     canvas.restore();
+    // El público de las primeras filas, a contraluz, por debajo del canto.
+    final double bordeLona = s.height * 0.60 + f.temblor.dy + (0.4455 - f.foco.dy) * f.zoom * u;
+    _publicoDelante(canvas, s, bordeLona, Offset(-f.foco.dx * u * f.zoom * 0.45, 0) + f.temblor);
 
     // Encima de todo: la viñeta, los rayos del rótulo, el fogonazo y el confeti.
     final Rect r = Offset.zero & s;
@@ -2119,30 +2196,231 @@ class _Escena extends CustomPainter {
     }
     if (f.fogonazo > 0) canvas.drawRect(r, Paint()..color = AppColors.chalk.withValues(alpha: f.fogonazo));
     if (f.confeti >= 0) _confeti(canvas, s);
+    if (f.cortinilla >= 0) _pasaLaCortinilla(canvas, s, f.cortinilla);
+  }
+
+  /// La jaula de oro del emblema de la marca, en pequeño.
+  static void jaulaDeOro(Canvas canvas, Offset c, double r) {
+    final Rect caja = Rect.fromCircle(center: c, radius: r);
+    canvas.drawPath(Marca.octogono(c.translate(0, r * 0.07), r), Paint()..color = const Color(0x59000000));
+    canvas.drawPath(Marca.octogono(c, r), Paint()..color = Marca.tinta);
+    canvas.drawPath(Marca.octogono(c, r * 0.92), Paint()..shader = Marca.metal.createShader(caja));
+    canvas.drawPath(Marca.octogono(c, r * 0.8), Paint()..color = Marca.tinta);
+    canvas.save();
+    canvas.clipPath(Marca.octogono(c, r * 0.74));
+    canvas.drawRect(
+      caja,
+      Paint()
+        ..shader = const RadialGradient(
+          colors: [Color(0xFFFFFEF4), Color(0xFFFFE95C), Color(0xFFFFB800)],
+          stops: [0, 0.6, 1],
+        ).createShader(caja),
+    );
+    Marca.rayos(canvas, c, r * 0.8, Colors.white.withValues(alpha: 0.5), cuantos: 12);
+    canvas.restore();
+  }
+
+  /// La cortinilla que abre cada momento, como las de la tele: una banda de
+  /// fuego inclinada, con la malla y el emblema, que cruza la pantalla.
+  void _pasaLaCortinilla(Canvas canvas, Size s, double k) {
+    final double e = Curves.easeInOutCubic.transform(k.clamp(0.0, 1.0));
+    final double ancho = s.width * 0.72, inclina = s.height * 0.32;
+    final double x = -ancho - inclina + (s.width + 2 * ancho + 2 * inclina) * e;
+    final Path banda = Path()
+      ..moveTo(x + inclina, 0)
+      ..lineTo(x + inclina + ancho, 0)
+      ..lineTo(x + ancho, s.height)
+      ..lineTo(x, s.height)
+      ..close();
+    final Rect caja = Rect.fromLTWH(x, 0, ancho + inclina, s.height);
+    canvas.drawPath(
+      banda,
+      Paint()
+        ..shader = const LinearGradient(
+          colors: [Marca.sangre, Marca.fuego, Marca.brasa, Marca.fuego, Marca.sangre],
+          stops: [0, 0.28, 0.5, 0.72, 1],
+        ).createShader(caja),
+    );
+    final Offset centro = Offset(x + inclina / 2 + ancho / 2, s.height / 2);
+    canvas.save();
+    canvas.clipPath(banda);
+    Marca.rayos(canvas, centro, s.height, const Color(0xFFFFB02E).withValues(alpha: 0.2));
+    Marca.malla(canvas, s, Colors.white.withValues(alpha: 0.07), paso: 22);
+    canvas.restore();
+    // Los cantos: tinta y oro.
+    for (final (Offset a, Offset b) in [
+      (Offset(x + inclina, 0), Offset(x, s.height)),
+      (Offset(x + inclina + ancho, 0), Offset(x + ancho, s.height)),
+    ]) {
+      canvas.drawLine(a, b, Paint()
+        ..color = Marca.tinta
+        ..strokeWidth = 11);
+      canvas.drawLine(a, b, Paint()
+        ..color = Marca.oro
+        ..strokeWidth = 5);
+    }
+    jaulaDeOro(canvas, centro, min(s.width, s.height) * 0.16);
+  }
+
+  /// Las primeras filas, delante de la cámara: siluetas con la luz del
+  /// octógono en el pelo y algún móvil grabando.
+  void _publicoDelante(Canvas canvas, Size s, double borde, Offset par) {
+    final double arriba = max(borde + s.height * 0.012, s.height * 0.7);
+    if (arriba >= s.height) return;
+    final Rect zona = Rect.fromLTRB(0, arriba - 40, s.width, s.height);
+    canvas.drawRect(
+      zona,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Colors.black.withValues(alpha: 0), Colors.black.withValues(alpha: 0.6)],
+          stops: const [0, 0.4],
+        ).createShader(zona),
+    );
+    final Random rnd = Random(23);
+    const Color silueta = Color(0xFF080306);
+    final Paint cuerpo = Paint()..color = silueta;
+    final Paint luz = Paint()
+      ..color = Marca.oroClaro.withValues(alpha: 0.28)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6
+      ..strokeCap = StrokeCap.round;
+    for (int i = 0; i < 9; i++) {
+      final double radio = s.width * (0.042 + rnd.nextDouble() * 0.02);
+      final double x = s.width * (-0.06 + i * 0.145) + (rnd.nextDouble() - 0.5) * 18 + par.dx;
+      final double y = arriba + radio * (1.0 + rnd.nextDouble() * 1.0);
+      final bool movil = rnd.nextDouble() < 0.32;
+      final double lado = rnd.nextBool() ? 1 : -1;
+      final Offset cabeza = Offset(x, y);
+      if (movil) {
+        // El brazo levantado y el móvil grabando.
+        final Offset m = cabeza + Offset(radio * 1.35 * lado, -radio * 1.5);
+        canvas.drawLine(m + Offset(0, radio * 0.5), cabeza + Offset(radio * 0.9 * lado, radio * 1.8), Paint()
+          ..color = silueta
+          ..strokeWidth = radio * 0.5
+          ..strokeCap = StrokeCap.round);
+        final RRect tel = RRect.fromRectAndRadius(
+            Rect.fromCenter(center: m, width: radio * 0.72, height: radio * 1.25), Radius.circular(radio * 0.12));
+        canvas.drawRRect(tel.inflate(radio * 0.5), Paint()..color = const Color(0xFFCFE2FF).withValues(alpha: 0.08));
+        canvas.drawRRect(tel, Paint()..color = const Color(0xFFDCE9FF).withValues(alpha: 0.85));
+      }
+      canvas.drawOval(
+          Rect.fromCenter(center: cabeza + Offset(0, radio * 2.2), width: radio * 4.6, height: radio * 2.8), cuerpo);
+      canvas.drawCircle(cabeza, radio, cuerpo);
+      canvas.drawArc(Rect.fromCircle(center: cabeza, radius: radio * 0.96), pi * 1.12, pi * 0.76, false, luz);
+    }
   }
 
   // ── El pabellón ──
 
-  void _fondo(Canvas canvas, Size s, double suelo) {
+  void _fondo(Canvas canvas, Size s, double suelo, Offset par) {
     final Rect r = Offset.zero & s;
+    final double w = s.width, h = s.height;
+    // El pabellón a oscuras, con el vino de la marca hacia la jaula.
     canvas.drawRect(
       r,
       Paint()
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color.lerp(Marca.tinta, Marca.sangre, 0.28)!, AppColors.bg],
+          colors: [
+            const Color(0xFF060205),
+            Color.lerp(Marca.tinta, Marca.sangre, 0.2)!,
+            Color.lerp(Marca.tinta, Marca.sangre, 0.42)!,
+            AppColors.bg,
+          ],
+          stops: const [0, 0.3, 0.52, 1],
         ).createShader(r),
     );
-    final Offset par = f.temblor * 0.35;
-    // Los focos del techo y sus haces.
-    for (final double x in const [0.18, 0.5, 0.82]) {
-      final double cx = s.width * x + par.dx;
+    // El humo encendido sobre la jaula.
+    final Offset brillo = Offset(w / 2 + par.dx * 0.6, h * 0.44);
+    final Rect cajaBrillo = Rect.fromCircle(center: brillo, radius: w * 0.8);
+    canvas.drawRect(
+      r,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [Marca.brasa.withValues(alpha: 0.16), Marca.fuego.withValues(alpha: 0.05), Colors.transparent],
+          stops: const [0, 0.45, 1],
+        ).createShader(cajaBrillo),
+    );
+    // Las gradas: filas de público, más oscuras y pequeñas cuanto más lejos;
+    // alguna cara cogida por la luz.
+    final Random rnd = Random(7);
+    final Paint gente = Paint();
+    for (int fila = 0; fila < 9; fila++) {
+      final double lejos = 1 - fila / 8;
+      final double y = h * (0.13 + fila * 0.042) + par.dy * (1 - lejos * 0.5);
+      final double radio = 2.0 + fila * 0.55;
+      final double dx = par.dx * (0.35 + 0.4 * (1 - lejos));
+      final Color base = Color.lerp(const Color(0xFF170B10), const Color(0xFF2A1820), 1 - lejos)!;
+      for (double x = (fila.isOdd ? radio * 1.3 : 0) - 40; x < w + 40; x += radio * 2.7) {
+        final double jx = (rnd.nextDouble() - 0.5) * radio, jy = (rnd.nextDouble() - 0.5) * radio * 0.8;
+        final double luz = (1 - ((x - w / 2).abs() / (w * 0.75))).clamp(0.0, 1.0);
+        final bool cara = rnd.nextDouble() < 0.16;
+        gente.color = cara
+            ? Color.lerp(base, const Color(0xFF9A6A55), 0.25 + 0.35 * luz * (1 - lejos * 0.6))!
+            : Color.lerp(base, AppColors.cardHigh, luz * 0.4 * (1 - lejos * 0.5))!;
+        final Offset c = Offset(x + jx + dx, y + jy);
+        canvas.drawOval(Rect.fromCenter(center: c + Offset(0, radio * 1.8), width: radio * 3.1, height: radio * 2), gente);
+        canvas.drawCircle(c, radio, gente);
+      }
+    }
+    // Los flashes de los móviles; en lo gordo, más.
+    final Random flashes = Random(11);
+    for (int i = 0; i < 46; i++) {
+      final Offset p = Offset(flashes.nextDouble() * w, h * (0.13 + flashes.nextDouble() * 0.34));
+      final double frecuencia = 0.35 + flashes.nextDouble() * 0.9, fase = flashes.nextDouble();
+      final double ciclo = (f.seg * frecuencia * (1 + 3 * f.bullicio) + fase) % 1;
+      if (ciclo > 0.05 + 0.05 * f.bullicio) continue;
+      final double a = 1 - ciclo / (0.05 + 0.05 * f.bullicio);
+      canvas.drawCircle(p + par * 0.5, 7, Paint()..color = Colors.white.withValues(alpha: 0.18 * a));
+      canvas.drawCircle(p + par * 0.5, 1.6, Paint()..color = Colors.white.withValues(alpha: 0.9 * a));
+    }
+    // El anillo de pantallas que rodea la jaula, con la marca corriendo.
+    final double yLed = h * 0.5 + par.dy * 0.6, alto = max(6.0, h * 0.02);
+    final Rect led = Rect.fromLTWH(0, yLed, w, alto);
+    canvas.drawRect(
+      led.inflate(alto * 0.7),
+      Paint()
+        ..color = Marca.fuego.withValues(alpha: 0.12)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, alto),
+    );
+    canvas.drawRect(
+      led,
+      Paint()
+        ..shader = const LinearGradient(
+          colors: [Marca.sangre, Marca.fuego, Marca.brasa, Marca.fuego, Marca.sangre],
+          stops: [0, 0.3, 0.5, 0.7, 1],
+        ).createShader(led),
+    );
+    final double paso = alto * 2.3;
+    final double corre = (f.seg * alto * 3 + par.dx * 0.6) % paso;
+    final Path flechas = Path();
+    for (double x = -paso + corre; x < w + paso; x += paso) {
+      flechas
+        ..moveTo(x, yLed)
+        ..lineTo(x + alto * 0.5, yLed)
+        ..lineTo(x + alto, yLed + alto / 2)
+        ..lineTo(x + alto * 0.5, yLed + alto)
+        ..lineTo(x, yLed + alto)
+        ..lineTo(x + alto * 0.5, yLed + alto / 2)
+        ..close();
+    }
+    canvas.drawPath(flechas, Paint()..color = Marca.oro.withValues(alpha: 0.5));
+    canvas.drawLine(Offset(0, yLed), Offset(w, yLed), Paint()
+      ..color = Marca.oroClaro.withValues(alpha: 0.45)
+      ..strokeWidth = 1);
+    // Los haces de los focos, que bajan juntándose sobre el octógono.
+    final double yFoco = h * 0.05 + par.dy * 0.3;
+    final List<double> focos = [for (int i = 0; i < 6; i++) w * (0.09 + i * 0.164) + par.dx * 0.3];
+    for (final double fx in focos) {
+      final double cx = w / 2 + (fx - w / 2) * 0.3 + par.dx;
       final Path haz = Path()
-        ..moveTo(cx - 5, 0)
-        ..lineTo(cx + 5, 0)
-        ..lineTo(cx + s.width * 0.22, suelo)
-        ..lineTo(cx - s.width * 0.22, suelo)
+        ..moveTo(fx - 4, yFoco)
+        ..lineTo(fx + 4, yFoco)
+        ..lineTo(cx + w * 0.11, suelo)
+        ..lineTo(cx - w * 0.11, suelo)
         ..close();
       canvas.drawPath(
         haz,
@@ -2150,50 +2428,41 @@ class _Escena extends CustomPainter {
           ..shader = LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Marca.oroClaro.withValues(alpha: 0.09), Marca.oroClaro.withValues(alpha: 0)],
-          ).createShader(Rect.fromLTRB(0, 0, s.width, suelo)),
+            colors: [Marca.oroClaro.withValues(alpha: 0.13), Marca.oroClaro.withValues(alpha: 0.015)],
+          ).createShader(Rect.fromLTRB(0, yFoco, w, suelo)),
       );
     }
-    for (int i = 0; i < 7; i++) {
-      final Offset l = Offset(s.width * (0.08 + i * 0.14) + par.dx, s.height * 0.045);
+    // La parrilla del techo y sus focos.
+    canvas.drawRect(Rect.fromLTWH(0, yFoco - 6, w, 12), Paint()..color = const Color(0xFF0A0508));
+    final Paint celosia = Paint()
+      ..color = const Color(0xFF2B1A21)
+      ..strokeWidth = 1;
+    for (double x = -12 + (par.dx * 0.3) % 12; x < w + 12; x += 12) {
+      canvas.drawLine(Offset(x, yFoco - 6), Offset(x + 12, yFoco + 6), celosia);
+    }
+    canvas.drawLine(Offset(0, yFoco - 6), Offset(w, yFoco - 6), celosia);
+    canvas.drawLine(Offset(0, yFoco + 6), Offset(w, yFoco + 6), celosia);
+    for (final double fx in focos) {
+      final Offset l = Offset(fx, yFoco + 3);
       canvas.drawCircle(
         l,
-        16,
+        24,
         Paint()
-          ..shader = RadialGradient(colors: [Marca.oroClaro.withValues(alpha: 0.35), Marca.oroClaro.withValues(alpha: 0)])
-              .createShader(Rect.fromCircle(center: l, radius: 16)),
+          ..shader = RadialGradient(colors: [Marca.oroClaro.withValues(alpha: 0.42), Marca.oroClaro.withValues(alpha: 0)])
+              .createShader(Rect.fromCircle(center: l, radius: 24)),
       );
-      canvas.drawCircle(l, 2.2, Paint()..color = Marca.oroClaro);
-    }
-    // El público: filas de cabezas y hombros, más grandes cuanto más cerca.
-    final Random rnd = Random(7);
-    final Paint gente = Paint();
-    final Color sombra = Color.lerp(AppColors.bg, AppColors.surface, 0.6)!;
-    for (int fila = 0; fila < 7; fila++) {
-      final double y = s.height * (0.15 + fila * 0.052) + par.dy;
-      final double radio = 2.2 + fila * 0.5;
-      for (double x = fila.isOdd ? radio * 1.2 : 0; x < s.width + radio * 3; x += radio * 2.6) {
-        final double jx = (rnd.nextDouble() - 0.5) * radio, jy = (rnd.nextDouble() - 0.5) * radio;
-        final double luz =
-            (1 - ((x - s.width / 2).abs() / (s.width * 0.7))).clamp(0.0, 1.0) * 0.55 + rnd.nextDouble() * 0.3;
-        gente.color = Color.lerp(sombra, AppColors.cardHigh, luz)!;
-        final Offset c = Offset(x + jx + par.dx, y + jy);
-        canvas.drawOval(Rect.fromCenter(center: c + Offset(0, radio * 1.7), width: radio * 3, height: radio * 1.8), gente);
-        canvas.drawCircle(c, radio, gente);
-      }
-    }
-    // Los flashes de los móviles; en lo gordo, más.
-    final Random flashes = Random(11);
-    for (int i = 0; i < 46; i++) {
-      final Offset p = Offset(flashes.nextDouble() * s.width, s.height * (0.15 + flashes.nextDouble() * 0.33));
-      final double frecuencia = 0.35 + flashes.nextDouble() * 0.9, fase = flashes.nextDouble();
-      final double ciclo = (f.seg * frecuencia * (1 + 3 * f.bullicio) + fase) % 1;
-      if (ciclo > 0.05 + 0.05 * f.bullicio) continue;
-      final double a = 1 - ciclo / (0.05 + 0.05 * f.bullicio);
-      canvas.drawCircle(p + par, 7, Paint()..color = Colors.white.withValues(alpha: 0.18 * a));
-      canvas.drawCircle(p + par, 1.6, Paint()..color = Colors.white.withValues(alpha: 0.9 * a));
+      final Paint destello = Paint()
+        ..color = Marca.oroClaro.withValues(alpha: 0.35)
+        ..strokeWidth = 1;
+      canvas.drawLine(l - const Offset(18, 0), l + const Offset(18, 0), destello);
+      canvas.drawLine(l - const Offset(0, 10), l + const Offset(0, 12), destello);
+      canvas.drawCircle(l, 6.5, Paint()..color = Marca.tinta);
+      canvas.drawCircle(l, 4.2, Paint()..color = const Color(0xFFFFFBE6));
     }
   }
+
+  /// El nombre de la lona, de la marca.
+  static TextPainter? _letreroLona;
 
   Offset _vertice(int i) {
     final double a = (22.5 + 45 * i) * _rad;
@@ -2211,35 +2480,68 @@ class _Escena extends CustomPainter {
       canto.lineTo(v[i].dx, v[i].dy + 0.1);
     }
     canto.close();
-    canvas.drawPath(canto, Paint()..color = AppColors.bg);
-    canvas.drawPath(Path()..addPolygon(v, true), Paint()..color = AppColors.card);
-    // La luz del foco en el centro.
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset.zero, width: 2.6, height: 0.62),
+    canvas.drawPath(
+      canto,
       Paint()
-        ..color = Marca.oroClaro.withValues(alpha: 0.07)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.18),
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF1A1014), Color(0xFF070305)],
+        ).createShader(Rect.fromLTRB(-_radioLona, 0.1, _radioLona, 0.46)),
     );
-    // El logo de la lona.
+    final Path lona = Path()..addPolygon(v, true);
+    final Rect cajaLona = Rect.fromCenter(center: Offset.zero, width: _radioLona * 2, height: _radioLona * 2 * _aplaste);
+    canvas.drawPath(
+      lona,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [Color.lerp(AppColors.cardHigh, Marca.oroClaro, 0.06)!, AppColors.card, AppColors.bg],
+          stops: const [0, 0.55, 1],
+        ).createShader(cajaLona),
+    );
+    // La luz de los focos en el centro.
+    canvas.drawOval(
+      Rect.fromCenter(center: Offset.zero, width: 2.4, height: 0.56),
+      Paint()
+        ..color = Marca.oroClaro.withValues(alpha: 0.1)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.16),
+    );
+    // El logo de la lona: la jaula de oro y el nombre, tumbados en el suelo.
     canvas.save();
     canvas.scale(1, _aplaste);
-    for (final (double radio, double alfa) in const [(0.44, 0.22), (0.52, 0.12)]) {
+    canvas.drawPath(Marca.octogono(Offset.zero, 0.5), Paint()..color = Marca.tinta.withValues(alpha: 0.28));
+    for (final (double radio, double alfa, double grueso) in const [(0.5, 0.3, 0.035), (0.44, 0.16, 0.015), (1.42, 0.1, 0.02)]) {
       canvas.drawPath(
         Marca.octogono(Offset.zero, radio),
         Paint()
           ..color = Marca.oro.withValues(alpha: alfa)
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.03,
+          ..strokeWidth = grueso,
       );
     }
+    final TextPainter letrero = _letreroLona ??= TextPainter(
+      text: TextSpan(text: 'BESTAR', style: AppTheme.display(size: 40, color: Marca.oro.withValues(alpha: 0.34), spacing: 4)),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final double k = 0.6 / letrero.width;
+    canvas.scale(k);
+    letrero.paint(canvas, Offset(-letrero.width / 2, -letrero.height / 2));
     canvas.restore();
-    // El borde acolchado de delante.
+    // El borde acolchado de delante, con su tira de luz.
     canvas.drawPoints(
       ui.PointMode.polygon,
       [v[0], v[1], v[2], v[3]],
       Paint()
         ..color = AppColors.borderStrong
         ..strokeWidth = 0.035
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.drawPoints(
+      ui.PointMode.polygon,
+      [for (final i in [0, 1, 2, 3]) v[i] + const Offset(0, 0.05)],
+      Paint()
+        ..color = Marca.fuego.withValues(alpha: 0.75)
+        ..strokeWidth = 0.012
         ..strokeCap = StrokeCap.round,
     );
   }
@@ -2410,6 +2712,9 @@ class _Escena extends CustomPainter {
       for (final (_, forma, pintura) in piezas) {
         c.drawPath(forma, pintura);
       }
+      for (final (_, forma, _) in piezas) {
+        _cenital(c, forma);
+      }
       for (final e in encima) {
         e();
       }
@@ -2490,6 +2795,7 @@ class _Escena extends CustomPainter {
     c.drawPath(cuB, contorno);
     c.drawPath(cuF, cuP);
     c.drawPath(troncoForma, _conLuz(medio, fT, 0.16, a.camisa));
+    _cenital(c, troncoForma);
     final Offset cintura = Offset.lerp(h.cadera, h.cuello, 0.2)!;
     if (!a.arbitro) {
       // El pecho: la sombra de debajo del pectoral.
@@ -2562,6 +2868,7 @@ class _Escena extends CustomPainter {
     c.drawCircle(centro, r, piel);
     c.drawCircle(mandibula, rMandibula, piel);
     c.drawPath(nariz, piel);
+    _cenital(c, Path()..addOval(Rect.fromCircle(center: centro, radius: r)));
     // La barba, por la mandíbula.
     if (a.barba) {
       c.save();
@@ -2645,6 +2952,20 @@ class _Escena extends CustomPainter {
 
   /// La luz viene de los focos, arriba y un poco a la izquierda.
   static const Offset _luz = Offset(-0.33, -0.94);
+
+  static final Paint _brilloCenital = Paint()
+    ..color = Marca.oroClaro.withValues(alpha: 0.3)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 0.02;
+
+  /// La luz de los focos del techo en el canto de arriba de cada pieza: el
+  /// filo que separa al luchador del fondo, como en la tele.
+  static void _cenital(Canvas c, Path forma) {
+    c.save();
+    c.clipPath(forma);
+    c.drawPath(forma.shift(const Offset(0.004, 0.013)), _brilloCenital);
+    c.restore();
+  }
 
   /// El rastro de un puño o un pie rápido: una cinta que se afila hacia atrás.
   void _arco(Canvas c, List<Offset> p, Color color, double alfa) {

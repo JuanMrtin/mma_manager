@@ -7140,6 +7140,17 @@ que sí puede pasar es que tu hijo se haga peleador y seas su entrenador".
   oscuros. Sombreado por pieza con la luz de los focos; el sudor salta con cada golpe hacia donde va. Fuera los
   fantasmas de cuerpo entero; la estela del puño solo al pegar. Comprobado en tiras de fotogramas de cada escena y
   en el emulador; en pruebas, unos 40 ms el cálculo del momento y 4-6 ms por fotograma (en depuración).
+  Cuarta pasada ("muy profesional y acorde al nivel de la app"): el resumen se ve como una retransmisión con la
+  marca "Fuego y Oro". Arriba, una placa por esquina (`_placa`: cinta inclinada con el relieve de los botones, la del
+  que actúa encendida y la otra apagada) y en medio la insignia de oro con VS (`_Insignia`); la barra de momentos,
+  con el actual en oro. Abajo, un rótulo de tele: el bloque del ASALTO con relieve y la línea de oro encima, y el
+  texto que entra cuando sale el anterior. Durante la cámara lenta, la marca REPETICIÓN con punto rojo. El pabellón:
+  estructura de focos con seis lentes y sus haces, anillo de LED con chevrones, nueve gradas de público con caras
+  iluminadas y flashes, bruma, y siluetas del público delante, abajo; todo con paralaje según mueve la cámara. La
+  jaula va en oro (`_Escena.jaulaDeOro`) y la lona lleva el logo BESTAR, foso de luz y tira de LED de fuego delante.
+  Los luchadores llevan luz cenital de contra (`_cenital`). Al pasar de un momento a otro cruza la cortinilla de la
+  marca (`_pasaLaCortinilla`: franja de fuego con rayos, malla, filos de oro y el emblema), medio segundo. Visto en
+  tiras de fotogramas y en el emulador con la APK de demostración; el rendimiento en un móvil real no se ha medido.
 - Tests que se ajustaron en la pasada completa: las metas pagan a la caja (`despues_test`, `cinco_por_oficio_test`
   las dan por cobradas antes de medirla); el aviso fijo de arriba tapa lo que queda pegado al borde, así que
   `nada_se_salta_test` y `pantallas_realismo_test` centran el botón antes de tocarlo; y `noche_test` monta la
