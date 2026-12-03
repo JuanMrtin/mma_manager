@@ -62,7 +62,14 @@ void main() {
         // semillas en diez años: lo peor es un 9% (la PFC en 81 de 89, el pluma
         // de M-2 en 46 de 50), y se reponen. Una plantilla que se hunde de verdad
         // sigue cayendo.
-        final int margen = max(3, (e.value * 0.10).ceil());
+        //
+        // Las grandes (diciembre de 2026) ya no se rellenan con inventados: su
+        // plantilla es la de la base y se repone fichando. En los pesos con
+        // poca gente real (el pesado de la ACL) baja algo más antes de
+        // reponerse: un 15%.
+        final bool grande = availableLeagues
+            .any((l) => l.acronym == e.key.split('|').first && l.prestige >= kPrestigioLigaDeEntrada);
+        final int margen = max(3, (e.value * (grande ? 0.15 : 0.10)).ceil());
         expect(cuenta[e.key] ?? 0, greaterThanOrEqualTo(e.value - margen), reason: '${e.key} en ${2027 + a}');
       }
     }

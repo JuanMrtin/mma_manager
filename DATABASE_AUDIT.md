@@ -7022,3 +7022,45 @@ hacerlo sola".
   sin dárselo, -4 de ánimo. Un campeón seis meses sin pelear contigo da aviso.
 - **Agencia:** puede nacer con dos clientes jóvenes de récord ganador y pesos distintos.
 - Pruebas: `test/promotora_inicial_test.dart`.
+
+## El mundo con gente de verdad (3 de diciembre de 2026)
+
+El jugador: "que todos los que lleguen a la UFC y a las ligas grandes vengan de otras y no sean inventados, al
+menos hasta que tenga que crearlos la máquina porque todos los de verdad ya se han retirado; que tengan potencial y
+se muevan de ligas realistamente".
+
+- **Quién es creado:** `Fighter.creado` marca a quien no viene de la base (promesas, relleno, fichajes de fuera).
+  Se guarda (columna 30 del mundo); en partidas de antes se deduce al cargar comparando con la base.
+- **En las grandes no se crea a nadie, nunca:** `minimoDePlantilla` es 18 (como la UFA) en toda liga de prestigio
+  48 o más; antes, 50, y al nacer el mundo había unos 1.300 inventados con carrera en las grandes (329 en la M-2).
+  Ahora, si una grande tiene menos de 18 reales (la M-2, el pesado de Oni), `rellenarPlantillasDelMundo` asciende a
+  los mejores sin puesto de las ligas de debajo, y son las menores las que se rellenan. `fichajeDeFuera` ya no
+  existe. El jugador: "que se creen en ligas menores y vayan ascendiendo a las mayores, que empiecen de 0".
+- **Los creados nacen abajo y con 0-0:** cada año, solo en las regionales (`nuevaPromesa`): una de cada treinta es
+  una joya y una de cada siete tiene techo alto. Los únicos creados con carrera son el relleno de las ligas menores
+  al nacer el mundo (una liga entera de 0-0 no existe).
+- **La joya, con techo de campeón (87-96) aunque nazca en la AFL.** Con el techo sacado de su nivel, una joya de 55
+  se quedaba en 85-90 y, al retirarse los de la base, el mejor de un peso de la UFA bajaba a 88 (el jugador: "no
+  quiero un campeón de la UFC con 77"). Medido en veinte años, el mejor de cada peso de la UFA: 93,9 de media al
+  empezar, 92,7 en el bache de los años 4-8 (ningún peso por debajo de 89,9) y 94,1 a los veinte; el top 5, de 91,9
+  a 92,5.
+- **Se reponen fichando:** tope de fichajes por división y año de un sexto de la plantilla (12 o más en la UFA, 8
+  en las demás grandes). El tope de salidas de una división es uno de cada doce al año y ahora se cumple de verdad
+  (antes se miraba al hacer la lista, y la ACL se llevaba once del wélter de AMK en un año). De una liga sin nombre
+  (AFL, WOW...) las grandes se llevan uno por peso y año, para que la AFL siga nutriendo a WOW. Si con eso no llega,
+  las grandes miran en cualquier liga con nombre de debajo, de cualquier región.
+- **Si falta gente, se ficha más abajo:** una grande por debajo del 88% de su plantilla ficha a quien esté a cinco
+  del nivel en cualquier liga con nombre de debajo que vaya sobrada; por debajo de 18, a diez y en cualquier liga.
+  La Contender (DWC) prueba a prospectos (29 años o menos, 4 victorias, 2 derrotas como mucho) de las regionales y
+  las medianas; antes se llenaba solo de inventados.
+- **A igualdad, el real:** +1,5 de atractivo a los de la base al fichar.
+- **Potencial según el perfil:** `asignarProyeccion` adelanta la tirada a quien ya está alto para su edad y gana
+  (hasta 30 puntos) y la atrasa a quien acumula derrotas (hasta 15).
+- **La barbilla se gasta:** cada derrota por KO del mundo quita un punto de mandíbula (70% pasados los 30, 45%
+  antes; mínimo 30).
+- **Medido, 20 años:** todas las ligas se mantienen cerca de su plantilla (UFA 620 de 664, ACL 736, Cage Warlords
+  460 de 461, WOW 400); el mundo, 14.793 de 14.747. Creados en las grandes: ninguno (antes, cientos: en seis años
+  120 en la UFA y 212 en la M-2). Las medias se mueven entre -1,2 y +4,4 (Oni, como antes). Siempre hay de 40 a 55
+  invictos con cinco victorias o más (el mejor, 10-0 o 12-0). Los de la base se van retirando: a los seis años son
+  el 75% de la UFA; a los doce, 375 de la UFA nacieron con 0-0 en una liga menor; a los veinte, casi todos.
+- Pruebas: `test/mundo_real_test.dart`; `test/plantillas_test.dart` da un 15% de margen a las grandes.

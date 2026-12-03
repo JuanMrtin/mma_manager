@@ -9,6 +9,7 @@ import 'escenario.dart';
 import 'mercado.dart';
 import 'opciones_partida.dart';
 import 'fighter.dart';
+import 'fighter_database.dart' show generateDatabase;
 import 'buzon.dart';
 import 'manager.dart';
 import 'establo.dart';
@@ -394,6 +395,8 @@ class SaveGame {
                 ],
                 // El apodo de la base si un paquete se lo cambió.
                 f.apodoOriginal ?? 0,
+                // Creado por el juego (no de la base).
+                f.creado ? 1 : 0,
               ])
           .toList(),
       'pesos': pesos,
@@ -418,6 +421,7 @@ class SaveGame {
     ];
     final metodos = ((d['metodos'] as List?) ?? const []).cast<String>();
     final filas = d['filas'] as List;
+    bool sinMarca = false;
 
     final mundo = <Fighter>[];
     for (final raw in filas) {
@@ -451,7 +455,20 @@ class SaveGame {
         }
       }
       if (r.length > 29 && r[29] is String) f.apodoOriginal = r[29] as String;
+      if (r.length > 30) {
+        f.creado = r[30] == 1;
+      } else {
+        sinMarca = true;
+      }
       mundo.add(f);
+    }
+    // Las partidas de antes no sabían quién era de la base: quien no está en
+    // ella lo creó el juego.
+    if (sinMarca) {
+      final Set<String> deLaBase = {for (final f in generateDatabase(conNombresVisibles: false)) f.name};
+      for (final f in mundo) {
+        f.creado = !deLaBase.contains(f.nombreOriginal ?? f.name);
+      }
     }
 
     m.objetivosMundo =

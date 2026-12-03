@@ -852,7 +852,12 @@ Manager({
       return MapEntry(k, max(v, minimo));
     });
     final int n = rellenarPlantillasDelMundo(_globalFighters, objetivosMundo, Random(),
-        nivelesBase: nivelesMundo.isEmpty ? null : nivelesMundo);
+        nivelesBase: nivelesMundo.isEmpty ? null : nivelesMundo,
+        intocables: {
+          currentFighter.name,
+          if (scheduledFight != null) scheduledFight!.opponent.name,
+          if (currentOffer != null) currentOffer!.opponent.name,
+        });
     if (n > 0 || cambia) {
       _leagueRosters.clear();
       _mundoForzado = true;
@@ -1173,6 +1178,7 @@ Manager({
       fightIq:          stat(-1),
       charisma:         25 + rng.nextInt(50),
     )
+      ..creado = true
       ..rank   = 99
       ..leagueTag = etiquetaPrincipal(league.acronym)
       ..wins   = wins

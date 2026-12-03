@@ -530,6 +530,13 @@ class Fighter {
   /// Apodo de la base si un paquete de la comunidad se lo ha cambiado (ver
   /// NameOverrides): para devolvérselo si el paquete se quita.
   String? apodoOriginal;
+
+  /// Creado por el juego (una promesa que debuta, el relleno de una
+  /// división): no viene de la base de peleadores reales. El jugador (diciembre
+  /// de 2026): "que todos los que lleguen a la UFC y a las ligas grandes vengan
+  /// de otras y no sean inventados, al menos hasta que tenga que crearlos la
+  /// máquina porque todos los de verdad ya se han retirado".
+  bool creado = false;
   List<FightRecord> history = [];
 
   // --- NUEVO: MORAL Y LÍMITES DE DAÑO ACUMULADO ---

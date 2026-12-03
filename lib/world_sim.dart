@@ -179,7 +179,11 @@ Fighter nuevaPromesa(League liga, String peso, double mediaLiga, Random rng,
   // mucho cuatro): la joya llega a la élite, pero en seis u ocho años.
   final double crecimiento =
       0.4 + rng.nextDouble() * 0.9 + (techoAlto ? 0.7 : 0) + (joya ? 1.0 : 0);
-  final int techo = (nivel + anosHasta29 * crecimiento).round().clamp(50, kTechoDelMundo);
+  int techo = (nivel + anosHasta29 * crecimiento).round().clamp(50, kTechoDelMundo);
+  // La joya tiene techo de campeón aunque nazca en la AFL. Con el techo
+  // sacado de su nivel, una joya de 55 se quedaba en 85-90: sin la gente de la
+  // base, que se va retirando, el mejor de un peso de la UFA llegaba a 88.
+  if (joya) techo = max(techo, 87 + rng.nextInt(10)).clamp(50, kTechoDelMundo);
 
   // Perfil: nadie sale igual en todo.
   final int sesgo = rng.nextInt(3); // 0 pegador, 1 luchador, 2 completo
@@ -205,6 +209,7 @@ Fighter nuevaPromesa(League liga, String peso, double mediaLiga, Random rng,
   );
 
   f
+    ..creado = true
     ..rank = 99
     ..leagueTag = etiquetaPrincipal(liga.acronym)
     ..wins = 0
@@ -213,30 +218,6 @@ Fighter nuevaPromesa(League liga, String peso, double mediaLiga, Random rng,
     ..subs = 0
     ..potentialCap = techo
     ..talent = joya ? 85 + rng.nextInt(14) : 30 + rng.nextInt(50);
-  return f;
-}
-
-/// Un fichaje de una promotora que no está en el juego: llega con carrera
-/// hecha y el nivel de la división. Solo para las ligas grandes que no
-/// encuentran a nadie dentro; la UFA, solo si se queda por debajo de tres
-/// cuartas partes de su plantilla.
-Fighter fichajeDeFuera(League liga, String peso, double nivelDivision, Random rng,
-    Set<String> usados) {
-  final f = nuevaPromesa(liga, peso, nivelDivision + 3, rng, usados);
-  f.age = 24 + rng.nextInt(7);
-  final int victorias = 8 + rng.nextInt(9);
-  final int derrotas = 1 + rng.nextInt(5);
-  final int kos = rng.nextInt((victorias ~/ 2) + 1);
-  f
-    ..wins = victorias
-    ..losses = derrotas
-    ..kos = kos
-    ..subs = rng.nextInt(((victorias - kos) ~/ 2) + 1);
-  // Su techo, el de cualquiera de su edad. Llevaba de tres a seis puntos por
-  // encima de la división; mientras solo se mejoraba hasta los 26 no se
-  // notaba, pero desde que se mejora hasta los 31 lo alcanzaban y las ligas
-  // que más fichan fuera (la PFC, la ACL) subían tres puntos en veinte años.
-  asignarProyeccion(f, rng);
   return f;
 }
 
@@ -369,7 +350,13 @@ void asignarProyeccion(Fighter f, Random rng) {
   final double nivel = nivelDe(f);
   final int e = f.age;
   final int anos = (29 - e).clamp(0, 12);
-  final int tirada = rng.nextInt(100);
+  // El perfil cuenta, como al ojear de verdad: quien ya está alto para su
+  // edad y gana casi siempre tiene más papeletas de ser un gran prospecto; el
+  // que lleva muchas derrotas, menos. Se adelanta la tirada (hasta 30 puntos).
+  final double precoz = (nivel - (60 + (e - 20).clamp(0, 10) * 1.2)) / 2 +
+      (f.wins + f.losses >= 3 ? (f.wins - f.losses * 2) / 2 : 0) +
+      (f.losses == 0 && f.wins >= 5 ? 4 : 0);
+  final int tirada = (rng.nextInt(100) - precoz.clamp(-15.0, 30.0)).round().clamp(0, 99);
   final double porAno = tirada < 4
       ? 2.0 + rng.nextDouble()
       : tirada < 20
@@ -558,6 +545,8 @@ void sumarPeleasDelAno(Fighter f, double mediaLiga, Random rng,
       f.winStreak = 0;
       resultado = 'L';
       (metodo, asalto) = rival == null ? metodoDeDerrota(f, rng) : metodoYAsalto(rival, f, rng);
+      // Cada KO se queda en la barbilla, más pasados los treinta.
+      if (isKoMethod(metodo) && rng.nextInt(100) < (f.age >= 30 ? 70 : 45)) f.chin = max(30, f.chin - 1);
     }
     if (rival != null && ano > 0) {
       anotarPelea(
@@ -785,6 +774,37 @@ BalanceAnual simularAno({
   // un 28% de su plantilla en cuatro años).
   final Map<String, int> salidas = {};
   String origenDe(Fighter f) => '${ligaDeEtiqueta(f.leagueTag)}|${f.weightClass}';
+  // Cuántos pueden salir aún de la división de f este año. El tope se cuenta
+  // también con los que ya van en la lista de esta ronda: antes solo se miraba
+  // al hacer la lista, y la ACL se llevaba once del wélter de AMK en un año.
+  // Lo mismo si se ficha lejos: con un tope mayor WOW perdía a dos tercios de
+  // su gente en seis años, y el jugador ya pidió que las ligas se renueven
+  // poco a poco.
+  //
+  // El tope es uno de cada doce al año (al menos uno). Medido (diciembre de
+  // 2026): con el de antes (uno, dos o tres) las grandes necesitaban unos 65
+  // fichajes por peso y año y las regionales solo daban 30; el resto eran
+  // inventados, y sin ellos Cage Warlords caía de 461 a 171 en veinte años.
+  int topeDeSalidas(Fighter f) {
+    final int tamano = porDivision['${f.leagueTag}|${f.weightClass}']?.length ?? 0;
+    return max(1, tamano ~/ 12);
+  }
+
+  // De una liga sin nombre (la AFL, WOW), las grandes se llevan uno por peso y
+  // año: el resto de su cupo es para su liga natural (de la AFL a WOW). Las
+  // grandes se miran primero, y se llevaban el cupo entero: a WOW le llegaban
+  // de la AFL 20 peleadores reales en seis años en vez de 100. Con todas las
+  // regionales, las grandes medianas (Cage Warlords, Oktagen) se quedaban sin
+  // cantera y caían a menos de la mitad.
+  final Map<String, int> saltosArriba = {};
+  bool deRegional(Fighter f) => (ligaPorAcronimo[ligaDeEtiqueta(f.leagueTag)]?.prestige ?? 0) < 28;
+
+  bool puedeSalir(Fighter f, List<Fighter> yaElegidos, {bool aUnaGrande = false}) {
+    final String o = origenDe(f);
+    final int yaVan = yaElegidos.where((g) => origenDe(g) == o).length;
+    if (aUnaGrande && deRegional(f) && (saltosArriba[o] ?? 0) + yaVan >= 1) return false;
+    return (salidas[o] ?? 0) + yaVan < topeDeSalidas(f);
+  }
 
   for (int i = escalera.length - 1; i >= 1; i--) {
     final liga = escalera[i];
@@ -803,7 +823,13 @@ BalanceAnual simularAno({
       // el ligero de la PFC (89) se quedaba siete por debajo. El tope crece con
       // ella, uno por cada doce.
       final bool esUfa = liga.acronym == 'UFA';
-      final int tope = max(esUfa ? 7 : 5, objetivos[clave]! ~/ 12);
+      // Las grandes ya no se rellenan con inventados: todo lo que pierden
+      // (retiradas, cortes, bajadas) lo reponen fichando. La UFC de verdad
+      // ficha más de cien peleadores al año; con siete por peso la UFA pasaba
+      // de 664 a 315 en veinte años.
+      final int tope = liga.prestige < kPrestigioLigaDeEntrada
+          ? max(5, objetivos[clave]! ~/ 12)
+          : max(esUfa ? 12 : 8, objetivos[clave]! ~/ 6);
       final int huecos = (objetivos[clave]! - (cuenta[clave] ?? 0)).clamp(0, tope);
 
       // Se ficha de los cuatro escalones de debajo; las grandes, de cualquier
@@ -833,8 +859,7 @@ BalanceAnual simularAno({
             if (esUfa && f.losses > f.wins) continue;
             if (!cerca && !deNombre && f.rank > 5) continue;
             if (parecida && nivelDe(f) < nivel + 1) continue;
-            final int tamano = porDivision['${f.leagueTag}|$peso']?.length ?? 0;
-            if ((salidas[origenDe(f)] ?? 0) >= (tamano < 60 ? 1 : (tamano < 100 ? 2 : 3))) continue;
+            if (!puedeSalir(f, const [], aUnaGrande: !regional)) continue;
             candidatos.add(f);
           }
         }
@@ -860,7 +885,9 @@ BalanceAnual simularAno({
           (f.losses == 0 && f.wins >= 5 ? 2 : 0) +
           (f.age <= 25 ? 1 : 0) +
           (regionDe(f) == liga.region ? 2 : (_mismoContinente(regionDe(f), liga.region) ? 1 : 0)) +
-          cantera(f);
+          cantera(f) +
+          // Los de la base (gente real) antes que los creados por el juego.
+          (f.creado ? 0 : 1.5);
       candidatos.sort((a, b) => atractivo(b).compareTo(atractivo(a)));
 
       // Primero quien llega al nivel; si faltan, quien se queda a poco. Si
@@ -883,7 +910,39 @@ BalanceAnual simularAno({
         for (final f in candidatos) {
           if (fichados.length >= huecos) break;
           if (fichados.contains(f) || nivelDe(f) + (cantera(f) > 0 ? 3 : 0) < nivel - umbral) continue;
+          if (!puedeSalir(f, fichados, aUnaGrande: !regional)) continue;
           fichados.add(f);
+        }
+      }
+      // Si con los de cerca no llega, se mira en cualquier liga de debajo, de
+      // cualquier región: la UFC ficha en Brasil, en Rusia o en Japón. Antes
+      // esos huecos los tapaba un inventado con carrera ("fichaje de fuera").
+      // Solo las grandes: una regional ficha en su región. Y nunca de una liga
+      // sin nombre (WOW, la AFL): de esas ya se ficha a su top 5 arriba; si no,
+      // las grandes se llevaban el cupo de salidas de la AFL y WOW se quedaba
+      // sin su cantera.
+      if (!regional && fichados.length < huecos) {
+        final Set<Fighter> vistos = {...candidatos};
+        final List<Fighter> lejos = [];
+        for (int j = i - 1; j >= 0; j--) {
+          if (escalera[j].prestige < 28) continue;
+          for (final tag in kEtiquetasPorLiga[escalera[j].acronym] ?? [escalera[j].acronym]) {
+            for (final f in porDivision['$tag|$peso'] ?? const <Fighter>[]) {
+              if (vistos.contains(f) || yaMovidos.contains(f) || f.age > 33 || campeonesQueSeQuedan.contains(f)) continue;
+              if (esUfa && f.losses > f.wins) continue;
+              if (!puedeSalir(f, const [], aUnaGrande: true)) continue;
+              lejos.add(f);
+            }
+          }
+        }
+        lejos.sort((a, b) => atractivo(b).compareTo(atractivo(a)));
+        for (final umbral in [3.0, 6.0, 9.0]) {
+          for (final f in lejos) {
+            if (fichados.length >= huecos) break;
+            if (fichados.contains(f) || nivelDe(f) < nivel - umbral) continue;
+            if (!puedeSalir(f, fichados, aUnaGrande: true)) continue;
+            fichados.add(f);
+          }
         }
       }
       // Una estrella se ficha aunque no haya hueco, y sale el peor de la casa.
@@ -904,6 +963,7 @@ BalanceAnual simularAno({
       for (final f in fichados) {
         final String origen = '${ligaDeEtiqueta(f.leagueTag)}|$peso';
         salidas[origenDe(f)] = (salidas[origenDe(f)] ?? 0) + 1;
+        if (!regional && deRegional(f)) saltosArriba[origenDe(f)] = (saltosArriba[origenDe(f)] ?? 0) + 1;
         cuenta[origen] = (cuenta[origen] ?? 1) - 1;
         cuenta[clave] = (cuenta[clave] ?? 0) + 1;
         mover(f, liga, fichaje: true);
@@ -940,30 +1000,53 @@ BalanceAnual simularAno({
         mundo.add(nuevo);
         balance.debutantes.add(nuevo);
       }
-    } else if (liga.acronym != 'UFA') {
-      // Una grande que no ha encontrado a nadie dentro ficha fuera, como en la
-      // realidad: hay promotoras que no están en el juego. Sin esto Oktagen
-      // pasaba de 142 a 48 peleadores en cuatro años y la élite se vaciaba.
-      // Como mucho doce por división y año: con cinco, y la plantilla mínima de
-      // 50, las de primera fila se vaciaban (Oktagen, de 401 a 213 en 15 años).
-      for (int n = 0; n < faltan.clamp(0, 12); n++) {
-        final nuevo = fichajeDeFuera(liga, partes[1], nivelDeEntrada(clave) + 2, rng, usados);
-        mundo.add(nuevo);
-        balance.debutantes.add(nuevo);
-      }
     } else {
-      // La UFA ficha de sus canteras; pero si con eso no llega, también de
-      // fuera, como la de verdad (de promotoras que no están en el juego).
-      // Medido (12-11-2026): sin esto pasaba de 664 peleadores a 317 en veinte
-      // años, se quedaba solo con la élite y su media subía casi cuatro
-      // puntos. Solo hasta las tres cuartas partes de su plantilla y cuatro al
-      // año por división, y entrando por la parte baja: se sigue llenando
-      // sobre todo de dentro.
-      final int hastaTresCuartos = objetivo * 3 ~/ 4 - (cuenta[clave] ?? 0);
-      for (int n = 0; n < hastaTresCuartos.clamp(0, 4); n++) {
-        final nuevo = fichajeDeFuera(liga, partes[1], nivelDeEntrada(clave) - 2, rng, usados);
-        mundo.add(nuevo);
-        balance.debutantes.add(nuevo);
+      // Las grandes (la UFA incluida) se llenan fichando de las ligas de
+      // debajo (paso 4b), y nunca se crea a nadie en ellas. El jugador
+      // (diciembre de 2026): "que se vayan creando en ligas menores y vayan
+      // ascendiendo a las mayores, que empiecen de 0 y vayan escalando". Antes
+      // llegaba un "fichaje de fuera" inventado con carrera si la división
+      // bajaba de su mínimo.
+      //
+      // Si aun así falta gente, se busca en cualquier liga con nombre de
+      // debajo, aunque se quede a cinco del nivel (a diez y en cualquier liga,
+      // si la división baja de su mínimo). Solo de divisiones que no se quedan
+      // cortas, y nunca a un campeón. Lo mismo si la división cae del 88% de su
+      // plantilla: las grandes medianas (Oktagen) fichan después de las de
+      // arriba y se quedaban con las sobras.
+      final int bajoMinimo0 = minimoDePlantilla(clave) - (cuenta[clave] ?? 0);
+      int bajoMinimo = max(bajoMinimo0, (objetivo * 0.88).ceil() - (cuenta[clave] ?? 0));
+      //
+      // La Contender (DWC) no está en la escalera: como la de verdad, prueba a
+      // prospectos de las regionales y de las medianas, jóvenes y con buen
+      // récord. Antes se llenaba solo con inventados: la mitad de su gente a
+      // los seis años.
+      if (bajoMinimo > 0) {
+        final bool contender = liga.acronym == 'DWC';
+        final int iLiga = contender ? escalera.length : escalera.indexWhere((l) => l.acronym == liga.acronym);
+        final bool urge = bajoMinimo0 > 0;
+        final double liston = nivelDeEntrada(clave) - (urge ? 10 : 5);
+        final List<Fighter> reales = [
+          for (int j = iLiga - 1; j >= 0; j--)
+            if (contender
+                ? escalera[j].prestige >= 12 && escalera[j].prestige < 75
+                : escalera[j].prestige >= (urge ? 12 : 28))
+              for (final tag in kEtiquetasPorLiga[escalera[j].acronym] ?? [escalera[j].acronym])
+                for (final f in porDivision['$tag|${partes[1]}'] ?? const <Fighter>[])
+                  if (!yaMovidos.contains(f) && f.rank != 0 && f.age <= 33 && f.losses <= f.wins &&
+                      (!contender || (f.age <= 29 && f.wins >= 4 && f.losses <= 2)) &&
+                      nivelDe(f) >= liston &&
+                      (cuenta[origenDe(f)] ?? 0) > (objetivos[origenDe(f)] ?? 0) * 0.85)
+                    f,
+        ]..sort((a, b) => (nivelDe(b) + (b.creado ? 0 : 1.5)).compareTo(nivelDe(a) + (a.creado ? 0 : 1.5)));
+        for (final f in reales) {
+          if (bajoMinimo <= 0) break;
+          if ((cuenta[origenDe(f)] ?? 0) <= (objetivos[origenDe(f)] ?? 0) * 0.85) continue;
+          cuenta[origenDe(f)] = (cuenta[origenDe(f)] ?? 1) - 1;
+          cuenta[clave] = (cuenta[clave] ?? 0) + 1;
+          mover(f, liga, fichaje: true);
+          bajoMinimo--;
+        }
       }
     }
   });
@@ -1072,8 +1155,16 @@ Map<String, int> objetivosDeDivision(List<Fighter> mundo) {
 /// El mínimo de una división (`ACR|peso`). La Contender es una prueba de una
 /// noche, no una liga con plantilla: se queda como está.
 int minimoDePlantilla(String division) {
-  if (division.startsWith('UFA|') || division.startsWith('DWC|')) return kPlantillaMinimaUfa;
-  if (kLigasDeNoviembre.contains(division.split('|').first)) return kPlantillaMinimaNuevas;
+  final String acr = division.split('|').first;
+  if (acr == 'UFA' || acr == 'DWC') return kPlantillaMinimaUfa;
+  // Las grandes, como la UFA: a ellas se llega fichado de otra liga, y su
+  // plantilla es la de la base. El jugador (diciembre de 2026): "que todos los
+  // que lleguen a la UFC y a las ligas grandes vengan de otras y no sean
+  // inventados". Antes se rellenaban hasta 50 por peso: unos 1.300 inventados
+  // con carrera en las grandes al nacer el mundo (329 en la M-2, 172 en Rizen).
+  final League? liga = availableLeagues.where((l) => l.acronym == acr).firstOrNull;
+  if (liga != null && liga.prestige >= kPrestigioLigaDeEntrada) return kPlantillaMinimaUfa;
+  if (kLigasDeNoviembre.contains(acr)) return kPlantillaMinimaNuevas;
   return kPlantillaMinima;
 }
 
@@ -1088,9 +1179,9 @@ const int kPlantillaMinimaNuevas = 30;
 /// lo que tendría una liga real, no una hornada de debutantes. Se usa al crear
 /// el mundo y al cargar una partida de antes del mínimo nuevo; durante el
 /// juego las divisiones se mantienen con las promesas y los fichajes del año.
-/// Devuelve cuántos ha añadido.
+/// Devuelve cuántos ha añadido o ascendido.
 int rellenarPlantillasDelMundo(List<Fighter> mundo, Map<String, int> objetivos, Random rng,
-    {Map<String, double>? nivelesBase}) {
+    {Map<String, double>? nivelesBase, Set<String> intocables = const {}}) {
   final Map<String, int> cuenta = {};
   final Set<String> usados = mundo.map((f) => f.name).toSet();
   for (final f in mundo) {
@@ -1101,11 +1192,54 @@ int rellenarPlantillasDelMundo(List<Fighter> mundo, Map<String, int> objetivos, 
   }
   final niveles = nivelesBase ?? nivelesDeDivision(mundo);
   final ligaPorAcronimo = {for (final l in availableLeagues) l.acronym: l};
-  int n = 0;
+
+  // Las grandes no se rellenan con creados: una división con menos de 18
+  // reales (la M-2, el pesado de Oni) asciende a los mejores sin puesto de las
+  // ligas de debajo, de arriba abajo; y las de debajo se rellenan luego. El
+  // jugador: "que se creen en ligas menores y vayan ascendiendo a mayores".
+  bool esGrande(String acr) {
+    final League? l = ligaPorAcronimo[acr];
+    return l != null && acr != 'UFA' && acr != 'DWC' && l.prestige >= kPrestigioLigaDeEntrada;
+  }
+
+  final List<String> grandes = objetivos.keys.where((k) => esGrande(k.split('|').first)).toList()
+    ..sort((a, b) =>
+        ligaPorAcronimo[b.split('|').first]!.prestige.compareTo(ligaPorAcronimo[a.split('|').first]!.prestige));
+  int n = 0; // creados y ascendidos: lo que cambia en el mundo
+  for (final clave in grandes) {
+    final partes = clave.split('|');
+    final League liga = ligaPorAcronimo[partes[0]]!;
+    int falta = min(objetivos[clave]!, kPlantillaMinimaUfa) - (cuenta[clave] ?? 0);
+    if (falta <= 0) continue;
+    String origen(Fighter f) => '${ligaDeEtiqueta(f.leagueTag)}|${f.weightClass}';
+    final List<Fighter> candidatos = mundo.where((f) {
+      if (f.weightClass != partes[1] || intocables.contains(f.name)) return false;
+      if ((f.rank >= 1 && f.rank <= 15) || f.rank == 0 || f.age > 34 || f.wins < f.losses) return false;
+      final League? o = ligaPorAcronimo[ligaDeEtiqueta(f.leagueTag)];
+      return o != null && o.acronym != 'DWC' && o.prestige < liga.prestige;
+    }).toList()
+      ..sort((a, b) => nivelDe(b).compareTo(nivelDe(a)));
+    for (final f in candidatos) {
+      if (falta <= 0) break;
+      final String o = origen(f);
+      // De otra grande, solo si no la deja por debajo de su mínimo.
+      if (esGrande(o.split('|').first) && (cuenta[o] ?? 0) <= kPlantillaMinimaUfa) continue;
+      cuenta[o] = (cuenta[o] ?? 1) - 1;
+      cuenta[clave] = (cuenta[clave] ?? 0) + 1;
+      f
+        ..leagueTag = etiquetaPrincipal(liga.acronym)
+        ..rank = 99;
+      falta--;
+      n++;
+    }
+  }
+
   objetivos.forEach((clave, objetivo) {
     final partes = clave.split('|');
     final League? liga = ligaPorAcronimo[partes[0]];
     if (liga == null || liga.acronym == 'UFA' || liga.acronym == 'DWC') return;
+    // En las grandes no se crea a nadie (ver arriba).
+    if (liga.prestige >= kPrestigioLigaDeEntrada) return;
     final double nivel = niveles[clave] ?? niveles[partes[0]] ?? 60;
     for (int i = cuenta[clave] ?? 0; i < objetivo; i++) {
       final f = nuevaPromesa(liga, partes[1], nivel + 2, rng, usados);
