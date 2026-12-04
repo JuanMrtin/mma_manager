@@ -2,7 +2,7 @@ name: mma_manager
 description: "Carrera de MMA: de amateur a campeón del mundo."
 publish_to: 'none'
 
-version: 1.0.1+8
+version: 1.0.2+9
 
 environment:
   sdk: ^3.11.4

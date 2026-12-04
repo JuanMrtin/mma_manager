@@ -346,7 +346,11 @@ void main() {
     await _paso(t, 'suceso');
     await _siguiente(t);
     expect(_tu.activo, isFalse);
-    m.pendingEvent = null;
+    // Se resuelve como en la partida: se decide y se lee el resultado. (Quitarlo
+    // por detrás ya no vale: cambiar de pestaña no rehace lo que no ha cambiado.)
+    await _tocar(t, find.byWidgetPredicate((w) => w is GhostButton && w.label.toLowerCase() == 'esta vez no'));
+    await _tocar(t, _boton('ENTENDIDO'));
+    expect(m.pendingEvent, isNull);
     // Al repintar el Inicio, el campamento.
     await t.tap(find.text('RANKING'));
     await _esperar(t, 2);

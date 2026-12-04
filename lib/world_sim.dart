@@ -75,12 +75,21 @@ String etiquetaPrincipal(String acronimo) =>
     kEtiquetasPorLiga[acronimo]?.first ?? acronimo;
 
 /// Liga a la que pertenece una etiqueta, o null si no es de ninguna.
-String? ligaDeEtiqueta(String etiqueta) {
+String? ligaDeEtiqueta(String etiqueta) => _ligaPorEtiqueta[etiqueta];
+
+/// [kEtiquetasPorLiga] al revés, hecho una vez. Antes se recorrían todas las
+/// ligas en cada pregunta, y el mundo pregunta cientos de miles de veces al
+/// cerrar el año: era lo que más tardaba del cambio de año. La primera liga
+/// que nombra una etiqueta es la suya, como en el recorrido.
+final Map<String, String> _ligaPorEtiqueta = () {
+  final Map<String, String> m = {};
   for (final e in kEtiquetasPorLiga.entries) {
-    if (e.value.contains(etiqueta)) return e.key;
+    for (final String etiqueta in e.value) {
+      m.putIfAbsent(etiqueta, () => e.key);
+    }
   }
-  return null;
-}
+  return m;
+}();
 
 /// Nivel general de un peleador: la media de lo que se pone en juego al pelear.
 double nivelDe(Fighter f) =>
@@ -523,7 +532,11 @@ void sumarPeleasDelAno(Fighter f, double mediaLiga, Random rng,
     {List<Fighter> rivales = const [], String liga = '', int ano = 0}) {
   final int objetivo = esEstrella(f) ? 1 : (esDeArriba(f) ? 1 + rng.nextInt(2) : 1 + rng.nextInt(3));
   final int peleas = max(0, objetivo - (ano > 0 ? peleasDelAno(f, ano) : 0));
-  final List<Fighter> posibles = rivales.where((r) => !identical(r, f)).toList();
+  // Los rivales sin él, sin copiar la división entera para cada peleador: se
+  // salta su sitio al contar. Sale el mismo rival que con la lista copiada.
+  final int suSitio = peleas > 0 ? rivales.indexWhere((r) => identical(r, f)) : -1;
+  final int cuantos = rivales.length - (suSitio >= 0 ? 1 : 0);
+  Fighter rivalNumero(int k) => rivales[suSitio >= 0 && k >= suSitio ? k + 1 : k];
   final double pGana =
       (0.5 + (nivelDe(f) - mediaLiga) * 0.03).clamp(0.2, 0.85);
   for (int i = 0; i < peleas; i++) {
@@ -532,7 +545,7 @@ void sumarPeleasDelAno(Fighter f, double mediaLiga, Random rng,
     int asalto;
     // El rival primero: el método sale de los dos estilos (pelea_rapida.dart).
     // Antes, al ganar, de sus porcentajes; al perder, al azar.
-    final Fighter? rival = posibles.isEmpty ? null : posibles[rng.nextInt(posibles.length)];
+    final Fighter? rival = cuantos <= 0 ? null : rivalNumero(rng.nextInt(cuantos));
     if (rng.nextDouble() < pGana) {
       f.wins++;
       f.winStreak++;
@@ -642,7 +655,9 @@ BalanceAnual simularAno({
       retirados.add(f);
     }
   }
-  mundo.removeWhere(retirados.contains);
+  // Con un conjunto: con la lista se miraba cada uno contra todos los retirados.
+  final Set<Fighter> fuera = retirados.toSet();
+  mundo.removeWhere(fuera.contains);
   balance.retirados.addAll(retirados);
 
   // 4. Mercado.
@@ -773,7 +788,11 @@ BalanceAnual simularAno({
   // varias ligas de arriba vaciaban a la vez la misma (Oktagen se quedaba con
   // un 28% de su plantilla en cuatro años).
   final Map<String, int> salidas = {};
-  String origenDe(Fighter f) => '${ligaDeEtiqueta(f.leagueTag)}|${f.weightClass}';
+  // Hecho una vez por etiqueta y peso: se pregunta por cada candidato de cada
+  // división, y montar el texto cada vez era lo que más tardaba de los fichajes.
+  final Map<String, Map<String, String>> origenes = {};
+  String origenDe(Fighter f) =>
+      (origenes[f.leagueTag] ??= {})[f.weightClass] ??= '${ligaDeEtiqueta(f.leagueTag)}|${f.weightClass}';
   // Cuántos pueden salir aún de la división de f este año. El tope se cuenta
   // también con los que ya van en la lista de esta ronda: antes solo se miraba
   // al hacer la lista, y la ACL se llevaba once del wélter de AMK en un año.
@@ -785,10 +804,10 @@ BalanceAnual simularAno({
   // 2026): con el de antes (uno, dos o tres) las grandes necesitaban unos 65
   // fichajes por peso y año y las regionales solo daban 30; el resto eran
   // inventados, y sin ellos Cage Warlords caía de 461 a 171 en veinte años.
-  int topeDeSalidas(Fighter f) {
-    final int tamano = porDivision['${f.leagueTag}|${f.weightClass}']?.length ?? 0;
-    return max(1, tamano ~/ 12);
-  }
+  // porDivision no cambia durante el mercado: el tope de cada división tampoco.
+  final Map<String, Map<String, int>> topes = {};
+  int topeDeSalidas(Fighter f) => (topes[f.leagueTag] ??= {})[f.weightClass] ??=
+      max(1, (porDivision['${f.leagueTag}|${f.weightClass}']?.length ?? 0) ~/ 12);
 
   // De una liga sin nombre (la AFL, WOW), las grandes se llevan uno por peso y
   // año: el resto de su cupo es para su liga natural (de la AFL a WOW). Las
@@ -888,7 +907,9 @@ BalanceAnual simularAno({
           cantera(f) +
           // Los de la base (gente real) antes que los creados por el juego.
           (f.creado ? 0 : 1.5);
-      candidatos.sort((a, b) => atractivo(b).compareTo(atractivo(a)));
+      // Cada uno se valora una vez, no en cada comparación: el orden es el mismo.
+      final Map<Fighter, double> valor = {for (final f in candidatos) f: atractivo(f)};
+      candidatos.sort((a, b) => valor[b]!.compareTo(valor[a]!));
 
       // Primero quien llega al nivel; si faltan, quien se queda a poco. Si
       // aun así no hay, en las grandes la división espera: nada de inventarse a
@@ -935,7 +956,8 @@ BalanceAnual simularAno({
             }
           }
         }
-        lejos.sort((a, b) => atractivo(b).compareTo(atractivo(a)));
+        final Map<Fighter, double> valorLejos = {for (final f in lejos) f: atractivo(f)};
+        lejos.sort((a, b) => valorLejos[b]!.compareTo(valorLejos[a]!));
         for (final umbral in [3.0, 6.0, 9.0]) {
           for (final f in lejos) {
             if (fichados.length >= huecos) break;

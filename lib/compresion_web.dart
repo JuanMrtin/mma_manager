@@ -10,3 +10,6 @@ String comprimirTexto(String s) => 'gz:${base64Encode(const GZipEncoder().encode
 
 String descomprimirTexto(String s) =>
     s.startsWith('gz:') ? utf8.decode(const GZipDecoder().decodeBytes(base64Decode(s.substring(3)))) : s;
+
+/// En el navegador no se corre `flutter test`.
+const bool enTestDeFlutter = false;

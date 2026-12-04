@@ -73,11 +73,31 @@ void main() {
     await t.tap(find.text('GIMNASIO'));
     await _espera(t);
     expect(find.byKey(const Key('barraDelGimnasio')), findsOneWidget);
-    m.pendingEvent = m.galaBenefica();
+    // Marcar qué entrenar ya no rehace la pantalla entera: el suceso llega al
+    // avanzar, como en la partida.
     await t.tap(find.text('Jab'));
+    await _espera(t);
+    m.pendingEvent = m.galaBenefica();
+    await t.tap(find.descendant(of: find.byKey(const Key('barraDelGimnasio')), matching: find.byType(CtaButton)));
     await _espera(t);
     expect(find.byKey(const Key('barraDelGimnasio')), findsNothing, reason: 'ya no es el gimnasio');
     expect(_pos(t).pixels, 0);
+    await _fin(t);
+  });
+
+  testWidgets('lo que cambia otra pantalla se ve al volver a la carrera', (t) async {
+    // Las pestañas no se rehacen si no ha cambiado nada (PestanaQuieta): lo que
+    // toca la partida desde encima (el móvil, la tienda) tiene que verse igual.
+    final m = _mgr();
+    await _montar(t, HomeScreen(manager: m));
+    expect(find.textContaining('hospital infantil'), findsNothing);
+    final NavigatorState nav = t.state<NavigatorState>(find.byType(Navigator).first);
+    nav.push(MaterialPageRoute<void>(builder: (_) => const Scaffold()));
+    await _espera(t);
+    m.pendingEvent = m.galaBenefica();
+    nav.pop();
+    await _espera(t);
+    expect(find.textContaining('hospital infantil'), findsOneWidget);
     await _fin(t);
   });
 

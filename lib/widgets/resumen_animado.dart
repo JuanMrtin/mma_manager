@@ -2526,6 +2526,50 @@ class _Fotograma {
   });
 }
 
+// Los difuminados con MaskFilter eran lo más caro de pintar del resumen: cada
+// uno pide a la tarjeta gráfica una pasada aparte, y un luchador llevaba una
+// docena. Medido en el emulador (diciembre de 2026): de 70-130 ms por
+// fotograma a unos 16. Se imitan con degradados y bordes a media luz, que
+// cuestan casi nada y se ven igual de suaves.
+
+/// Un óvalo con el borde difuminado unos [sigma]: un degradado radial.
+void _ovaloSuave(Canvas c, Rect r, Color color, double sigma) {
+  final Rect fuera = r.inflate(sigma * 1.6);
+  final double rx = fuera.width / 2, ry = fuera.height / 2;
+  if (rx <= 0 || ry <= 0 || color.a <= 0) return;
+  final double corto = min(rx, ry);
+  final double nucleo = (1 - sigma * 3.2 / corto).clamp(0.0, 0.92);
+  c.save();
+  c.translate(fuera.center.dx, fuera.center.dy);
+  c.scale(rx / corto, ry / corto);
+  c.drawCircle(
+    Offset.zero,
+    corto,
+    Paint()
+      ..shader = RadialGradient(
+        colors: [color, color, color.withValues(alpha: color.a * 0.4), color.withValues(alpha: 0)],
+        stops: [0, nucleo, nucleo + (1 - nucleo) * 0.5, 1],
+      ).createShader(Rect.fromCircle(center: Offset.zero, radius: corto)),
+  );
+  c.restore();
+}
+
+/// Una franja horizontal con los bordes de arriba y abajo difuminados.
+void _franjaSuave(Canvas c, Rect r, Color color, double sigma) {
+  final Rect fuera = Rect.fromLTRB(r.left, r.top - sigma * 1.6, r.right, r.bottom + sigma * 1.6);
+  final double k = (sigma * 3.2 / fuera.height).clamp(0.0, 0.5);
+  c.drawRect(
+    fuera,
+    Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [color.withValues(alpha: 0), color, color, color.withValues(alpha: 0)],
+        stops: [0, k, 1 - k, 1],
+      ).createShader(fuera),
+  );
+}
+
 class _Escena extends CustomPainter {
   final _Fotograma f;
   _Escena(this.f);
@@ -2710,15 +2754,22 @@ class _Escena extends CustomPainter {
     final Random rnd = Random(23);
     const Color silueta = Color(0xFF080306);
     // Tan cerca de la cámara, fuera de foco.
-    final Paint cuerpo = Paint()
-      ..color = silueta
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.2);
-    final Paint luz = Paint()
-      ..color = Marca.oroClaro.withValues(alpha: 0.3)
+    // (Sin MaskFilter: el borde a media luz y el halo hacen de desenfoque.)
+    final Paint cuerpo = Paint()..color = silueta;
+    final Paint cuerpoBorde = Paint()
+      ..color = silueta.withValues(alpha: 0.5)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..strokeCap = StrokeCap.round
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.4);
+      ..strokeWidth = 4.4;
+    final Paint luzHalo = Paint()
+      ..color = Marca.oroClaro.withValues(alpha: 0.1)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round;
+    final Paint luz = Paint()
+      ..color = Marca.oroClaro.withValues(alpha: 0.22)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8
+      ..strokeCap = StrokeCap.round;
     for (int i = 0; i < 9; i++) {
       final double radio = s.width * (0.05 + rnd.nextDouble() * 0.024);
       final double x = s.width * (-0.06 + i * 0.145) + (rnd.nextDouble() - 0.5) * 18 + par.dx;
@@ -2738,10 +2789,14 @@ class _Escena extends CustomPainter {
         canvas.drawRRect(tel.inflate(radio * 0.5), Paint()..color = const Color(0xFFCFE2FF).withValues(alpha: 0.08));
         canvas.drawRRect(tel, Paint()..color = const Color(0xFFDCE9FF).withValues(alpha: 0.85));
       }
-      canvas.drawOval(
-          Rect.fromCenter(center: cabeza + Offset(0, radio * 2.2), width: radio * 4.6, height: radio * 2.8), cuerpo);
+      final Rect torso = Rect.fromCenter(center: cabeza + Offset(0, radio * 2.2), width: radio * 4.6, height: radio * 2.8);
+      canvas.drawOval(torso, cuerpo);
+      canvas.drawOval(torso, cuerpoBorde);
       canvas.drawCircle(cabeza, radio, cuerpo);
-      canvas.drawArc(Rect.fromCircle(center: cabeza, radius: radio * 0.96), pi * 1.12, pi * 0.76, false, luz);
+      canvas.drawCircle(cabeza, radio, cuerpoBorde);
+      final Rect arco = Rect.fromCircle(center: cabeza, radius: radio * 0.96);
+      canvas.drawArc(arco, pi * 1.12, pi * 0.76, false, luzHalo);
+      canvas.drawArc(arco, pi * 1.12, pi * 0.76, false, luz);
     }
   }
 
@@ -2804,12 +2859,7 @@ class _Escena extends CustomPainter {
     // El anillo de pantallas que rodea la jaula, con la marca corriendo.
     final double yLed = h * 0.5 + par.dy * 0.6, alto = max(6.0, h * 0.02);
     final Rect led = Rect.fromLTWH(0, yLed, w, alto);
-    canvas.drawRect(
-      led.inflate(alto * 0.7),
-      Paint()
-        ..color = Marca.fuego.withValues(alpha: 0.12)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, alto),
-    );
+    _franjaSuave(canvas, led.inflate(alto * 0.7), Marca.fuego.withValues(alpha: 0.12), alto);
     canvas.drawRect(
       led,
       Paint()
@@ -3008,12 +3058,8 @@ class _Escena extends CustomPainter {
         ).createShader(cajaLona),
     );
     // La luz de los focos en el centro.
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset.zero, width: 2.4, height: 0.56),
-      Paint()
-        ..color = Marca.oroClaro.withValues(alpha: 0.13)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.16),
-    );
+    _ovaloSuave(canvas, Rect.fromCenter(center: Offset.zero, width: 2.4, height: 0.56),
+        Marca.oroClaro.withValues(alpha: 0.13), 0.16);
     // El logo de la lona: la jaula de oro y el nombre, tumbados en el suelo.
     canvas.save();
     canvas.scale(1, _aplaste);
@@ -3183,21 +3229,13 @@ class _Escena extends CustomPainter {
     final double alto = -h.cadera.dy;
     final double fuerza = (1 - ((alto - 0.5).clamp(0.0, 0.6) / 0.6)) * 0.55;
     final double ancho = max(0.4, h.derecha - h.izquierda + 0.12);
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset((h.izquierda + h.derecha) / 2, 0), width: ancho, height: 0.08),
-      Paint()
-        ..color = Colors.black.withValues(alpha: fuerza)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.025),
-    );
+    _ovaloSuave(canvas, Rect.fromCenter(center: Offset((h.izquierda + h.derecha) / 2, 0), width: ancho, height: 0.08),
+        Colors.black.withValues(alpha: fuerza), 0.025);
     for (final Offset pie in [h.pieD, h.pieT]) {
       final double sobre = -pie.dy;
       if (sobre > 0.12) continue;
-      canvas.drawOval(
-        Rect.fromCenter(center: Offset(pie.dx + 0.012, 0.004), width: 0.15, height: 0.032),
-        Paint()
-          ..color = Colors.black.withValues(alpha: 0.5 * (1 - sobre / 0.12))
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.01),
-      );
+      _ovaloSuave(canvas, Rect.fromCenter(center: Offset(pie.dx + 0.012, 0.004), width: 0.15, height: 0.032),
+          Colors.black.withValues(alpha: 0.5 * (1 - sobre / 0.12)), 0.01);
     }
   }
 
@@ -3434,11 +3472,18 @@ class _Escena extends CustomPainter {
     }
     c.drawPaint(Paint()..color = _aContraluz(color));
     c.drawPath(u.shift(_haciaLaLuz * 0.0042), Paint()..color = sombra);
+    // El paso de la luz a la sombra, suave: la forma y su borde a media luz
+    // (un MaskFilter aquí, una docena de veces por luchador, era lo que más
+    // costaba pintar del resumen).
+    final Path luz = u.shift(_haciaLaLuz * (0.024 * fondo));
+    c.drawPath(luz, Paint()..color = color);
     c.drawPath(
-        u.shift(_haciaLaLuz * (0.024 * fondo)),
+        luz,
         Paint()
-          ..color = color
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.0055));
+          ..color = color.withValues(alpha: 0.5)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.011
+          ..strokeJoin = StrokeJoin.round);
     if (brillo) c.restore();
   }
 
@@ -4043,23 +4088,20 @@ class _Escena extends CustomPainter {
       c.drawPath(
           _cerrada(todos(_sombraDeBarba)),
           Paint()
-            ..color = Color.lerp(piel, a.pelo, 0.55)!.withValues(alpha: a.barba == _Barba.sombra ? 0.4 : 0.3)
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.004));
+            ..color = Color.lerp(piel, a.pelo, 0.55)!.withValues(alpha: a.barba == _Barba.sombra ? 0.36 : 0.27));
     }
     // La cuenca del ojo bajo el arco de la ceja, el pómulo, el surco de la
     // nariz a la boca y la línea de la mandíbula.
     c.drawPath(
         ovalo(0.058, 0.005, 0.034, 0.024),
         Paint()
-          ..color = sombraPiel.withValues(alpha: 0.55)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.0045));
+          ..color = sombraPiel.withValues(alpha: 0.5));
     if (cierra > 0.3) {
       // El golpe enrojece la mejilla y la ceja.
       c.drawPath(
           ovalo(0.05, -0.018, 0.04, 0.03),
           Paint()
-            ..color = const Color(0xFFC0303A).withValues(alpha: 0.34 * cierra)
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.006));
+            ..color = const Color(0xFFC0303A).withValues(alpha: 0.3 * cierra));
     }
     _trazo(c, en(0.072, -0.022), en(0.066, -0.034), en(0.066, -0.046), 0.004, sombraPiel.withValues(alpha: 0.55));
     _trazo(c, en(-0.012, -0.046), en(0.016, -0.074), en(0.056, -0.086), 0.005, sombraPiel.withValues(alpha: 0.4));
@@ -4379,12 +4421,8 @@ class _Escena extends CustomPainter {
   void _polvo(Canvas c, _Efecto e) {
     final double k = e.edad, vivo = 1 - k;
     final double sale = Curves.easeOutCubic.transform(k);
-    c.drawOval(
-      Rect.fromCenter(center: e.donde, width: 0.25 + 1.0 * e.fuerza * sale, height: 0.05 + 0.08 * sale),
-      Paint()
-        ..color = AppColors.silver.withValues(alpha: 0.32 * vivo)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.03),
-    );
+    _ovaloSuave(c, Rect.fromCenter(center: e.donde, width: 0.25 + 1.0 * e.fuerza * sale, height: 0.05 + 0.08 * sale),
+        AppColors.silver.withValues(alpha: 0.32 * vivo), 0.03);
     final Random r = Random(e.semilla);
     for (int i = 0; i < 12; i++) {
       final double lado = r.nextBool() ? 1 : -1;

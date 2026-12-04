@@ -14,10 +14,10 @@ class CortePageTransitionsBuilder extends PageTransitionsBuilder {
   const CortePageTransitionsBuilder();
 
   @override
-  Duration get transitionDuration => const Duration(milliseconds: 340);
+  Duration get transitionDuration => const Duration(milliseconds: 300);
 
   @override
-  Duration get reverseTransitionDuration => const Duration(milliseconds: 260);
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 230);
 
   @override
   Widget buildTransitions<T>(
@@ -36,6 +36,15 @@ class CortePageTransitionsBuilder extends PageTransitionsBuilder {
   }
 }
 
+// El primer fotograma de una pantalla nueva es el caro: se construye entera.
+// Si el barrido arrancase ahí, el tirón se comería su comienzo y se vería a
+// saltos. Así que espera ese primer instante (un 12 % del tiempo, dos o tres
+// fotogramas) y después corre limpio. Al volver pasa lo mismo con la pantalla
+// de debajo, que se repinta con lo que haya cambiado.
+const Curve _salida = Interval(0.12, 1, curve: Curves.easeOutCubic);
+const Curve _ida = Interval(0.12, 1, curve: Curves.easeInOut);
+const Curve _vuelta = Interval(0, 0.88, curve: Curves.easeInCubic);
+
 class _Corte extends StatelessWidget {
   final Animation<double> entra;
   final Animation<double> debajo;
@@ -47,12 +56,12 @@ class _Corte extends StatelessWidget {
         animation: Listenable.merge([entra, debajo]),
         child: child,
         builder: (context, hijo) {
-          final double d = Curves.easeInOut.transform(debajo.value);
+          final double d = (debajo.status == AnimationStatus.reverse ? _vuelta : _ida).transform(debajo.value);
           // Siempre los mismos widgets alrededor: así la pantalla no pierde su estado.
           final bool barriendo = entra.value < 1;
           final double v = entra.status == AnimationStatus.reverse
-              ? Curves.easeInCubic.transform(entra.value)
-              : Curves.easeOutCubic.transform(entra.value);
+              ? _vuelta.transform(entra.value)
+              : _salida.transform(entra.value);
           return CustomPaint(
             foregroundPainter: barriendo && v > 0 ? _Filo(v) : null,
             child: ClipPath(

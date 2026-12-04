@@ -1,4 +1,6 @@
 import 'dart:convert';
+
+import 'package:flutter/foundation.dart' show compute, debugPrint;
 import 'name_overrides.dart';
 import 'compresion_web.dart' if (dart.library.io) 'compresion_io.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -61,6 +63,43 @@ class SaveSummary {
     required this.money,
   });
 }
+
+/// El mundo, en texto comprimido. De nivel superior para poder hacerlo en
+/// segundo plano con `compute`.
+String codificarMundo(Map<String, dynamic> mundo) => comprimirTexto(jsonEncode(mundo));
+
+/// [codificarMundo] fuera del hilo de la pantalla (en la web, `compute` ya lo
+/// hace en el mismo hilo). En los tests, a mano: ver [enTestDeFlutter].
+Future<String> _codificarMundoFuera(Map<String, dynamic> mundo) =>
+    enTestDeFlutter ? Future<String>.value(codificarMundo(mundo)) : compute(codificarMundo, mundo);
+
+/// Al revés: el texto guardado del mundo, descomprimido y leído.
+Map<String, dynamic> decodificarMundo(String raw) => jsonDecode(descomprimirTexto(raw)) as Map<String, dynamic>;
+
+/// El mundo leído: los peleadores ya montados y el resto de lo guardado.
+class MundoLeido {
+  /// Lo guardado, sin las filas de los peleadores.
+  final Map<String, dynamic> datos;
+  final List<Fighter> mundo;
+
+  /// Las promotoras del historial como se guardaron (sin la capa de nombres).
+  final List<String> ligas;
+
+  /// Una partida de antes, que no sabía quién era de la base.
+  final bool sinMarca;
+  const MundoLeido(this.datos, this.mundo, this.ligas, this.sinMarca);
+}
+
+/// El texto guardado del mundo, hasta los peleadores montados. Sin nada que
+/// dependa del estado del juego (la capa de nombres, la base): así se puede
+/// hacer en segundo plano con `compute`.
+MundoLeido leerMundo(String raw) => SaveGame._montarMundo(decodificarMundo(raw));
+
+/// [leerMundo] fuera del hilo de la pantalla: al continuar la partida, la
+/// pantalla se quedaba parada casi un segundo mientras se montaban los once mil
+/// peleadores del mundo.
+Future<MundoLeido> _leerMundoFuera(String raw) =>
+    enTestDeFlutter ? Future<MundoLeido>.value(leerMundo(raw)) : compute(leerMundo, raw);
 
 class SaveGame {
   /// Versión del formato. La partida la lleva escrita para poder migrar.
@@ -129,16 +168,23 @@ class SaveGame {
 
   // ── SEGUNDA OPORTUNIDAD ──────────────────────────────────────────────────
 
-  static (String, String?)? _antes;
+  static (String, Future<String?>)? _antes;
 
   /// Justo antes de pelear: cómo estaba todo. Se queda en memoria; solo se
-  /// escribe si se pierde.
+  /// escribe si se pierde. El mundo se pasa a texto en segundo plano: en el
+  /// hilo de la pantalla, el salto a la pelea se quedaba trabado.
   static void recordarAntesDeLaPelea(Manager m) {
     _antes = null;
     final String? pelea = m.peleaFirmada;
     if (pelea == null || pelea == m.peleaRepetida) return;
     try {
-      _antes = (jsonEncode(_toJson(m)), m.tieneMundo ? jsonEncode(_worldToJson(m)) : null);
+      final Future<String?> mundo = m.tieneMundo
+          ? _codificarMundoFuera(_worldToJson(m)).then<String?>((t) => t, onError: (Object e, StackTrace st) {
+              CrashLog.record(e, st, source: 'segunda');
+              return null;
+            })
+          : Future<String?>.value();
+      _antes = (jsonEncode(_toJson(m)), mundo);
     } catch (e, st) {
       CrashLog.record(e, st, source: 'segunda');
     }
@@ -156,10 +202,11 @@ class SaveGame {
         return;
       }
       await p.setString(_segundaKey, antes.$1);
-      if (antes.$2 == null) {
+      final String? mundo = await antes.$2;
+      if (mundo == null) {
         await p.remove(_segundaMundoKey);
       } else {
-        await p.setString(_segundaMundoKey, _comprimir(antes.$2!));
+        await p.setString(_segundaMundoKey, mundo);
       }
     } catch (e, st) {
       CrashLog.record(e, st, source: 'segunda');
@@ -184,7 +231,7 @@ class SaveGame {
     final String? mundo = p.getString(_segundaMundoKey);
     if (mundo != null) {
       try {
-        _restaurarMundo(m, jsonDecode(_descomprimir(mundo)) as Map<String, dynamic>);
+        _restaurarMundo(m, await _leerMundoFuera(mundo));
       } catch (e, st) {
         CrashLog.record(e, st, source: 'segunda');
         return null;
@@ -243,16 +290,58 @@ class SaveGame {
     }
   }
 
+  /// Lo último que se escribió en la partida. Si lo que hay sigue siendo eso,
+  /// ya se sabe que se lee bien: no hace falta descifrarlo entero en cada
+  /// guardado para pasarlo a la copia.
+  static String? _ultimoEscrito;
+
+  /// Solo en las compilaciones para medir (`--dart-define=MEDIR_FOTOGRAMAS=true`).
+  static const bool _medir = bool.fromEnvironment('MEDIR_FOTOGRAMAS');
+
+  /// El mundo que se va leyendo con el menú a la vista, y de qué texto sale.
+  static (String, Future<MundoLeido>)? _adelantado;
+
+  /// Con el menú a la vista, el mundo de la partida guardada se va leyendo en
+  /// segundo plano: al tocar "Continuar" ya está, en vez de casi un segundo de
+  /// espera. Si la partida cambia antes, no se usa.
+  static Future<void> adelantarLaCarga() async {
+    if (enTestDeFlutter) return;
+    try {
+      final p = await SharedPreferences.getInstance();
+      final String? raw = p.getString(_worldKey);
+      if (raw == null || p.getString(_key) == null) return;
+      // Sin oyente hasta "Continuar": que un fallo no salte antes como error suelto.
+      final Future<MundoLeido> leyendo = _leerMundoFuera(raw)..ignore();
+      _adelantado = (raw, leyendo);
+    } catch (_) {
+      // Sin adelanto, "Continuar" lee el mundo como siempre.
+    }
+  }
+
+  /// [raw] leído: el adelantado si es de este mismo texto, o se lee ahora.
+  static Future<MundoLeido> _mundoDe(String raw) {
+    final adelantado = _adelantado;
+    _adelantado = null;
+    if (adelantado != null && adelantado.$1 == raw) return adelantado.$2;
+    return _leerMundoFuera(raw);
+  }
+
   static Future<void> save(Manager m) async {
+    _adelantado = null;
     final p = await SharedPreferences.getInstance();
+    final Stopwatch? reloj = _medir ? (Stopwatch()..start()) : null;
     final anterior = p.getString(_key);
     final nuevo = jsonEncode(_toJson(m));
-    if (anterior != null && _legible(anterior)) {
+    if (reloj != null) debugPrint('mma_MEDIDA guardar: ${reloj.elapsedMilliseconds} ms (${nuevo.length ~/ 1024} KB)');
+    if (anterior != null && (anterior == _ultimoEscrito || _legible(anterior))) {
       await p.setString(_backupKey, anterior);
     }
     await p.setString(_key, nuevo);
+    _ultimoEscrito = nuevo;
     if (m.tocaGuardarMundo) {
-      await p.setString(_worldKey, _comprimir(jsonEncode(_worldToJson(m))));
+      // Medio mega de texto comprimido: fuera del hilo de la pantalla, que si
+      // no el juego se para un momento cada vez que toca guardar el mundo.
+      await p.setString(_worldKey, await _codificarMundoFuera(_worldToJson(m)));
       m.marcarMundoGuardado();
     }
   }
@@ -260,10 +349,7 @@ class SaveGame {
   /// El mundo se guarda comprimido, con "gz:" delante y en base64: con los
   /// ocho pesos peinados enteros (noviembre de 2026) pasaba de 2 MB en texto,
   /// y comprimido queda en unos pocos cientos de KB. Las partidas de antes,
-  /// con el JSON a pelo, se siguen leyendo.
-  static String _comprimir(String json) => comprimirTexto(json);
-
-  static String _descomprimir(String raw) => descomprimirTexto(raw);
+  /// con el JSON a pelo, se siguen leyendo (ver [decodificarMundo]).
 
   static Manager? _leer(String? raw) {
     if (raw == null) return null;
@@ -279,6 +365,7 @@ class SaveGame {
 
   static Future<Manager?> load() async {
     final p = await SharedPreferences.getInstance();
+    final Stopwatch? reloj = _medir ? (Stopwatch()..start()) : null;
     cargoLaCopia = false;
     Manager? m = _leer(p.getString(_key));
     if (m == null) {
@@ -290,7 +377,7 @@ class SaveGame {
     final rawMundo = p.getString(_worldKey);
     if (rawMundo != null) {
       try {
-        _restaurarMundo(m, jsonDecode(_descomprimir(rawMundo)) as Map<String, dynamic>);
+        _restaurarMundo(m, await _mundoDe(rawMundo));
       } catch (e, st) {
         // Sin mundo se regenera al entrar. Se pierde la historia de los NPCs,
         // nunca la carrera del jugador.
@@ -300,6 +387,7 @@ class SaveGame {
     m.sincronizarDefensas();
     // Las partidas de antes no traían país, o lo traían con otras reglas.
     m.ponerNacionalidades();
+    if (reloj != null) debugPrint('mma_MEDIDA cargar: ${reloj.elapsedMilliseconds} ms');
     return m;
   }
 
@@ -349,6 +437,7 @@ class SaveGame {
   }
 
   static Future<void> delete() async {
+    _adelantado = null;
     final p = await SharedPreferences.getInstance();
     await p.remove(_key);
     await p.remove(_backupKey);
@@ -371,12 +460,14 @@ class SaveGame {
     final rivales = <String>[];
     final ligas = <String>[];
     final metodos = <String>[];
-    int indice(List<String> lista, String v) {
-      final i = lista.indexOf(v);
-      if (i >= 0) return i;
-      lista.add(v);
-      return lista.length - 1;
-    }
+    // El país de cada uno, para que no se vuelva a deducir al cargar: tardaba
+    // y, si había cambiado de liga, le salía otro.
+    final paises = <String>[];
+    // Dónde está ya cada texto en su tabla. Con indexOf, cada pelea buscaba a
+    // su rival entre miles de nombres.
+    final Map<List<String>, Map<String, int>> sitios = Map.identity();
+    int indice(List<String> lista, String v) =>
+        (sitios[lista] ??= {})[v] ??= (lista..add(v)).length - 1;
 
     return {
       'v': 1,
@@ -398,6 +489,7 @@ class SaveGame {
                 f.apodoOriginal ?? 0,
                 // Creado por el juego (no de la base).
                 f.creado ? 1 : 0,
+                indice(paises, f.pais),
               ])
           .toList(),
       'pesos': pesos,
@@ -407,23 +499,24 @@ class SaveGame {
       // paquetes de la comunidad que haya puestos al guardarla.
       'ligas': [for (final l in ligas) NameOverrides.ligaCanonica(l)],
       'metodos': metodos,
+      'paises': paises,
       'objetivos': m.objetivosMundo,
       'niveles': m.nivelesMundo,
       'leyendas': m.leyendasRetiradas.map((l) => l.toRow()).toList(),
     };
   }
 
-  static void _restaurarMundo(Manager m, Map<String, dynamic> d) {
+  /// Las filas del mundo, en peleadores. Ver [leerMundo]: aquí nada de estado
+  /// del juego, que puede correr en otro hilo.
+  static MundoLeido _montarMundo(Map<String, dynamic> d) {
     final pesos = (d['pesos'] as List).cast<String>();
     final tags = (d['tags'] as List).cast<String>();
     final rivales = ((d['rivales'] as List?) ?? const []).cast<String>();
-    final ligas = [
-      for (final l in ((d['ligas'] as List?) ?? const []).cast<String>()) NameOverrides.ligaVisible(l),
-    ];
+    final ligas = ((d['ligas'] as List?) ?? const []).cast<String>();
     final metodos = ((d['metodos'] as List?) ?? const []).cast<String>();
-    final filas = d['filas'] as List;
+    final paises = ((d['paises'] as List?) ?? const []).cast<String>();
+    final filas = d.remove('filas') as List;
     bool sinMarca = false;
-
     final mundo = <Fighter>[];
     for (final raw in filas) {
       final r = raw as List;
@@ -461,11 +554,31 @@ class SaveGame {
       } else {
         sinMarca = true;
       }
+      // Las de antes no lo guardaban: se deduce al cargar (ponerNacionalidades).
+      if (r.length > 31 && r[31] is int && (r[31] as int) < paises.length) f.pais = paises[r[31] as int];
       mundo.add(f);
+    }
+    return MundoLeido(d, mundo, ligas, sinMarca);
+  }
+
+  static void _restaurarMundo(Manager m, MundoLeido leido) {
+    final Map<String, dynamic> d = leido.datos;
+    final List<Fighter> mundo = leido.mundo;
+    // Las promotoras con el nombre que se ve (editor y paquetes).
+    final Map<String, String> renombradas = {
+      for (final l in leido.ligas)
+        if (NameOverrides.ligaVisible(l) != l) l: NameOverrides.ligaVisible(l),
+    };
+    if (renombradas.isNotEmpty) {
+      for (final f in mundo) {
+        for (final h in f.history) {
+          h.leagueName = renombradas[h.leagueName] ?? h.leagueName;
+        }
+      }
     }
     // Las partidas de antes no sabían quién era de la base: quien no está en
     // ella lo creó el juego.
-    if (sinMarca) {
+    if (leido.sinMarca) {
       final Set<String> deLaBase = {for (final f in generateDatabase(conNombresVisibles: false)) f.name};
       for (final f in mundo) {
         f.creado = !deLaBase.contains(f.nombreOriginal ?? f.name);
@@ -483,6 +596,10 @@ class SaveGame {
           .map((r) => LeyendaRetirada.fromRow(r as List)));
     m.initGlobalFighters(mundo);
     m.marcarMundoGuardado();
+    // Un mundo guardado sin los países (antes de diciembre de 2026) los deduce
+    // en cada carga: casi medio segundo en un móvil. Se guarda con ellos en el
+    // próximo guardado y desde entonces se leen.
+    if (!d.containsKey('paises')) m.pedirGuardadoDelMundo();
   }
 
   static const List<String> _resultados = ['W', 'L', 'D', 'NC'];

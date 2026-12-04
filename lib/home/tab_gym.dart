@@ -11,7 +11,10 @@ extension _TabGym on _HomeScreenState {
     final bool diaDePelea = m.scheduledFight != null && semanas <= 0;
     final bool enCamp = m.scheduledFight != null && semanas > 0;
 
-    final Widget? barra = _barraDelGimnasio(enCamp, diaDePelea);
+    // La barra depende de lo elegido: se rehace sola al marcar una casilla.
+    final Widget? barra = _barraDelGimnasio(enCamp, diaDePelea) == null
+        ? null
+        : ListenableBuilder(listenable: _seleccion, builder: (_, _) => _barraDelGimnasio(enCamp, diaDePelea)!);
     final Widget lista = ListView(
       controller: _desliza[2],
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 20),
@@ -430,7 +433,7 @@ extension _TabGym on _HomeScreenState {
     final Set<String> elegidas = enCamp ? _campTrainSubSkills : _selectedSubSkills;
     final int maximo = enCamp ? 3 : 2;
 
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+    return ListenableBuilder(listenable: _seleccion, builder: (_, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       AppTheme.sectionHeader(
         'Qué entrenar',
         trailing: TagChip('${elegidas.length}/$maximo',
@@ -452,7 +455,7 @@ extension _TabGym on _HomeScreenState {
             ]),
           ),
         ),
-    ]);
+    ]));
   }
 
   Widget _filaHabilidad(String skill, int valor, Set<String> elegidas, int maximo) {
@@ -466,7 +469,7 @@ extension _TabGym on _HomeScreenState {
       scale: 0.99,
       sonido: Sfx.select,
       onTap: puede
-          ? () => _recarga(() {
+          ? () => _cambiarSeleccion(() {
                 if (marcada) {
                   elegidas.remove(skill);
                 } else {

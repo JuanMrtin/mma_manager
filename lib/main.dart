@@ -5,6 +5,7 @@ import 'dart:math';
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'fighter.dart';
 import 'fight_engine.dart';
@@ -544,6 +545,20 @@ class _AdPreviewDialogState extends State<_AdPreviewDialog> {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Para medir la fluidez en un móvil de verdad: compilado con
+  // --dart-define=MEDIR_FOTOGRAMAS=true, cada fotograma que no llega a tiempo
+  // sale en el registro (adb logcat). En la versión normal ni se compila.
+  if (const bool.fromEnvironment('MEDIR_FOTOGRAMAS')) {
+    SchedulerBinding.instance.addTimingsCallback((List<ui.FrameTiming> ts) {
+      for (final t in ts) {
+        if (t.totalSpan.inMicroseconds < 16700) continue;
+        debugPrint('mma_FOTOGRAMA construir ${(t.buildDuration.inMicroseconds / 1000).toStringAsFixed(1)} ms · '
+            'pintar ${(t.rasterDuration.inMicroseconds / 1000).toStringAsFixed(1)} ms · '
+            'total ${(t.totalSpan.inMicroseconds / 1000).toStringAsFixed(1)} ms');
+      }
+    });
+  }
+
   // Un fallo en el móvil de un jugador no debe desaparecer sin dejar rastro.
   FlutterError.onError = (FlutterErrorDetails d) {
     FlutterError.presentError(d);
@@ -652,6 +667,8 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
     _hasSave = await SaveGame.exists();
     _summary = _hasSave ? await SaveGame.getSummary() : null;
     if (mounted) setState(() => _loading = false);
+    // "Continuar" sin espera: el mundo se va leyendo ya, en segundo plano.
+    if (_hasSave) SaveGame.adelantarLaCarga();
   }
 
   Future<void> _startNewGame() async {

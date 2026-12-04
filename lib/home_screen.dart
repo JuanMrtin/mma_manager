@@ -24,6 +24,7 @@ import 'fighter_database.dart';
 import 'pesaje_screen.dart';
 import 'peso.dart';
 import 'save_game.dart';
+import 'widgets/pestana_quieta.dart';
 import 'widgets/mma_fighter_card.dart';
 import 'retirement_screen.dart';
 import 'despues_screen.dart';
@@ -160,6 +161,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// y necesitan repintarse con las mismas acciones que la pantalla principal.
   final ValueNotifier<int> _revision = ValueNotifier(0);
 
+  /// Las veces que solo se ha cambiado de pestaña. [_revision] menos esto es
+  /// lo que ha cambiado de verdad: si no ha cambiado nada, la pestaña que
+  /// vuelve a verse no se rehace (PestanaQuieta).
+  int _soloPestana = 0;
+
+  /// Las veces que se ha vuelto a la carrera desde otra pantalla (el móvil, la
+  /// tienda, un diálogo): lo de encima puede haber tocado la partida sin pasar
+  /// por aquí, y la pestaña que se ve se rehace al volver.
+  int _vueltas = 0;
+  bool _arriba = true;
+  int get _datos => _revision.value - _soloPestana + _vueltas;
+
   @override
   void setState(VoidCallback fn) {
     super.setState(fn);
@@ -230,6 +243,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// `setState` para las extensiones de `home/`.
   void _recarga(VoidCallback fn) => setState(fn);
 
+  /// Lo elegido para entrenar en el gimnasio. Marcar una casilla rehacía la
+  /// pantalla entera (barras, pestaña y todo); ahora solo lo que lo enseña: la
+  /// lista, su contador y la barra de abajo. El resto se entera por [_revision]
+  /// (el tutorial, el móvil y el Inicio cuando vuelva a verse).
+  final ValueNotifier<int> _seleccion = ValueNotifier(0);
+
+  void _cambiarSeleccion(VoidCallback fn) {
+    fn();
+    _seleccion.value++;
+    _revision.value++;
+  }
+
   /// La interfaz viste los colores de la promotora del jugador.
   void _actualizarPiel() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -245,6 +270,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       ..soltar(_revision);
     Tutorial.instancia.pestanaPedida.removeListener(_alPedirPestana);
     _revision.dispose();
+    _seleccion.dispose();
     for (final c in _desliza) {
       c.dispose();
     }
@@ -425,6 +451,23 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     await SaveGame.save(widget.manager);
   }
 
+  bool _guardadoEnCola = false;
+
+  /// El guardado de cada acción, justo después de pintar su respuesta. Antes
+  /// iba delante: pasar la partida a texto retrasaba el fotograma, y cada
+  /// botón tardaba en responder. Varias acciones en el mismo fotograma se
+  /// guardan una vez.
+  void _guardarTrasPintar() {
+    if (_guardadoEnCola) return;
+    _guardadoEnCola = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _guardadoEnCola = false;
+      // Aunque la pantalla ya no esté: la partida sigue siendo la misma.
+      _autoSave();
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
   /// Lo que se desliza de cada pestaña.
   final List<ScrollController> _desliza = List.generate(4, (_) => ScrollController());
 
@@ -466,6 +509,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (cambia && _selectedIndex != 0) {
+        _soloPestana++;
         setState(() => _selectedIndex = 0);
         Tutorial.instancia.pestanaActual.value = 0;
       }
@@ -476,6 +520,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void _onItemTapped(int index) {
     // La que ya está puesta: al principio de la página.
     if (index == _selectedIndex) alPrincipio(_desliza[index], context);
+    _soloPestana++;
     setState(() {
       _selectedIndex = index;
     });
@@ -1345,7 +1390,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // ── Límite de deuda: si < -5000 fuerza ver un anuncio ─────────────────
   // ── Chequeos post-acción: deuda y notificaciones ─────────────────────
   void _postActionChecks() {
-    _autoSave();
+    _guardarTrasPintar();
     _actualizarPiel();
     // Usar addPostFrameCallback para mostrar diálogos DESPUÉS del rebuild
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -1905,6 +1950,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // ==========================================================================
   @override
   Widget build(BuildContext context) {
+    // Depende de si la carrera es la pantalla de arriba: al volver, se rehace.
+    final bool arriba = ModalRoute.of(context)?.isCurrent ?? true;
+    if (arriba && !_arriba) _vueltas++;
+    _arriba = arriba;
     _llevarALoQueToca();
     return Scaffold(
       body: DecoratedBox(
@@ -1918,11 +1967,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 index: _selectedIndex,
                 // Entrenando, la segunda pestaña es tu establo, no la ficha de
                 // un peleador: tú eres el entrenador.
+                // Solo se rehace la pestaña que se ve (PestanaQuieta).
                 children: [
-                  PistaDeMas(child: _tabInicio()),
-                  PistaDeMas(child: widget.manager.entrenando ? _tabEstablo() : _tabPeleador()),
-                  _tabGym(),
-                  PistaDeMas(child: _tabRanking()),
+                  PestanaQuieta(visible: _selectedIndex == 0, version: _datos, calentarTras: const Duration(milliseconds: 1500), builder: (_) => PistaDeMas(child: _tabInicio())),
+                  PestanaQuieta(
+                      visible: _selectedIndex == 1,
+                      version: _datos,
+                      calentarTras: const Duration(milliseconds: 1200),
+                      builder: (_) => PistaDeMas(child: widget.manager.entrenando ? _tabEstablo() : _tabPeleador())),
+                  PestanaQuieta(visible: _selectedIndex == 2, version: _datos, calentarTras: const Duration(milliseconds: 1800), builder: (_) => _tabGym()),
+                  PestanaQuieta(visible: _selectedIndex == 3, version: _datos, calentarTras: const Duration(milliseconds: 2400), builder: (_) => PistaDeMas(child: _tabRanking())),
                 ],
               ),
             ),

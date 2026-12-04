@@ -59,17 +59,19 @@ class PhoneNotice {
   const PhoneNotice(this.texto, this.appId, this.icono);
 }
 
-/// Ruta para abrir el móvil con la animación de sacarlo del bolsillo.
+/// Ruta para abrir el móvil con la animación de sacarlo del bolsillo. Corta: se
+/// abre a cada rato. El fundido, solo al principio: mientras dura, la pantalla
+/// entera se pinta dos veces en cada fotograma.
 Route<void> phoneRoute(PhoneHubScreen pantalla) => PageRouteBuilder<void>(
-      transitionDuration: const Duration(milliseconds: 420),
-      reverseTransitionDuration: const Duration(milliseconds: 300),
+      transitionDuration: const Duration(milliseconds: 300),
+      reverseTransitionDuration: const Duration(milliseconds: 220),
       pageBuilder: (_, _, _) => pantalla,
       transitionsBuilder: (context, anim, _, child) {
         if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return child;
         final curved = CurvedAnimation(
             parent: anim, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
         return FadeTransition(
-          opacity: curved,
+          opacity: CurvedAnimation(parent: anim, curve: const Interval(0, 0.35)),
           child: SlideTransition(
             position: Tween(begin: const Offset(0, 0.18), end: Offset.zero).animate(curved),
             child: ScaleTransition(
@@ -195,8 +197,8 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
     final origen = desde ?? const Alignment(0, 0.3);
     return PageRouteBuilder<void>(
       settings: RouteSettings(name: 'app:${app.id}'),
-      transitionDuration: instantanea ? Duration.zero : const Duration(milliseconds: 340),
-      reverseTransitionDuration: const Duration(milliseconds: 260),
+      transitionDuration: instantanea ? Duration.zero : const Duration(milliseconds: 260),
+      reverseTransitionDuration: const Duration(milliseconds: 200),
       pageBuilder: (_, _, _) => _marco(app),
       transitionsBuilder: (context, anim, _, child) {
         if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return child;
@@ -204,7 +206,7 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
             parent: anim, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
         return FadeTransition(
           opacity: Tween(begin: 0.0, end: 1.0)
-              .animate(CurvedAnimation(parent: anim, curve: const Interval(0, 0.6))),
+              .animate(CurvedAnimation(parent: anim, curve: const Interval(0, 0.35))),
           child: ScaleTransition(
             alignment: origen,
             scale: Tween(begin: 0.12, end: 1.0).animate(curved),

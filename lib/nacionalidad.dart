@@ -86,7 +86,7 @@ const Set<String> _chinos = {
 /// La cultura que delata el apellido: terminaciones georgianas, armenias,
 /// eslavas, balcánicas, portuguesas, italianas, irlandesas, japonesas...
 String? culturaDelApellido(String nombre) {
-  final List<String> partes = nombre.trim().toLowerCase().split(RegExp(r'\s+'));
+  final List<String> partes = nombre.trim().toLowerCase().split(_espacios);
   if (partes.length < 2) return null;
   final String a = partes.sublist(1).join(' ');
   final String ultimo = partes.last;
@@ -109,7 +109,7 @@ String? culturaDelApellido(String nombre) {
   if (acaba(['sson', 'sen', 'strom', 'berg'])) return 'sc';
   if (acaba(['mann', 'meier', 'müller', 'schmidt'])) return 'de';
   if (ultimo.length >= 4 &&
-      RegExp(r'^(?:[kstnhmyrwgzdbpj]?[aeiou]|n|sh|ch|ts)+$').hasMatch(ultimo) &&
+      _silabasJaponesas.hasMatch(ultimo) &&
       acaba(['moto', 'mura', 'yama', 'kawa', 'hara', 'ta', 'shi', 'ki', 'ko', 'da', 'no', 'zaki', 'saki'])) {
     return 'jp';
   }
@@ -151,14 +151,27 @@ String _elegir(List<(String, int)> lista, String nombre) {
   return lista.first.$1;
 }
 
+final RegExp _espacios = RegExp(r'\s+');
+final RegExp _silabasJaponesas = RegExp(r'^(?:[kstnhmyrwgzdbpj]?[aeiou]|n|sh|ch|ts)+$');
+
+/// En qué listas de [kExtraFirstNames] sale cada nombre de pila, en su orden.
+/// Hecho una vez: buscarlo lista por lista para cada peleador nuevo era lo que
+/// más tardaba de dar nacionalidades al cerrar el año.
+final Map<String, List<String>> _culturasDePila = () {
+  final Map<String, List<String>> m = {};
+  for (final e in kExtraFirstNames.entries) {
+    for (final String pila in e.value.toSet()) {
+      (m[pila] ??= []).add(e.key);
+    }
+  }
+  return m;
+}();
+
 /// La cultura de un nombre de pila, si está en las listas. Si sale en varias,
 /// la que se prefiera de [preferidas].
 String? culturaDelNombre(String nombre, {Set<String> preferidas = const {}}) {
-  final String pila = nombre.trim().split(RegExp(r'\s+')).first;
-  final List<String> en = [
-    for (final e in kExtraFirstNames.entries)
-      if (e.value.contains(pila)) e.key,
-  ];
+  final String pila = nombre.trim().split(_espacios).first;
+  final List<String> en = _culturasDePila[pila] ?? const [];
   if (en.isEmpty) return null;
   return en.firstWhere(preferidas.contains, orElse: () => en.first);
 }
@@ -167,7 +180,7 @@ String? culturaDelNombre(String nombre, {Set<String> preferidas = const {}}) {
 /// [region]. [deGira]: su liga ficha de todo el mundo.
 String paisInferido(String nombre, {required String? region, required bool deGira}) {
   final Set<String> casa = region == null ? const {} : (_culturasDeRegion[region] ?? const {});
-  final String pila = nombre.trim().split(RegExp(r'\s+')).first.toLowerCase();
+  final String pila = nombre.trim().split(_espacios).first.toLowerCase();
   final String? cultura =
       culturaDelApellido(nombre) ?? _pilasConocidas[pila] ?? culturaDelNombre(nombre, preferidas: casa);
   if (!deGira && region != null) {
