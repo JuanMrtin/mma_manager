@@ -21,6 +21,7 @@ import 'theme/promo_skin.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/kit.dart';
+import 'widgets/anim.dart';
 import 'widgets/tx.dart';
 import 'traduccion/traducir.dart';
 
@@ -199,12 +200,12 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
           Expanded(child: medidor('HUMOR DE LA PROMOTORA', _mesa.humor, _colorHumor)),
           const SizedBox(width: 16),
           Expanded(
-            child: GestureDetector(
+            child: MarcaAlApoyar(child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => _cambia(() => _verPalanca = !_verPalanca),
               child: medidor('TU PALANCA', _palanca.valor, AppColors.cornerBlue,
                   icono: _verPalanca ? Icons.expand_less : Icons.expand_more),
-            ),
+            )),
           ),
         ]),
         if (_verPalanca) ...[
@@ -299,7 +300,7 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
       child: _bloque(
         padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          GestureDetector(
+          MarcaAlApoyar(child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => _cambia(() => _verDesglose = !_verDesglose),
             child: Padding(
@@ -311,7 +312,7 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
                 Icon(_verDesglose ? Icons.expand_less : Icons.expand_more, size: 18, color: AppColors.muted),
               ]),
             ),
-          ),
+          )),
           if (_verDesglose)
             for (final (nombre, peso) in partes)
               Padding(
@@ -349,12 +350,12 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
         color: AppColors.surface,
         shape: CorteBorder(cut: AppCut.small, side: BorderSide(color: color.withValues(alpha: 0.5))),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
+        child: MarcaAlApoyar(forma: const CorteBorder(cut: AppCut.small), activo: onTap != null, child: InkWell(
           onTap: onTap,
           splashFactory: NoSplash.splashFactory,
           highlightColor: AppColors.cardHigh,
           child: Icon(icono, size: 18, color: onTap == null ? AppColors.faint : color),
-        ),
+        )),
       ),
     );
   }

@@ -186,9 +186,13 @@ class CtaButton extends StatelessWidget {
     final OutlinedBorder forma = CintaBorder(
         caida: (height * 0.2).clamp(6, 12),
         side: BorderSide(color: onPressed == null ? AppColors.border : Marca.tinta, width: onPressed == null ? 1 : 1.5));
+    // Se oscurece al apoyar el dedo (AlApoyar), no cuando el reconocedor de
+    // toques se decide: en una lista eso eran 100 ms más 200 de fundido.
     return SizedBox(
       height: height,
-      child: Material(
+      child: AlApoyar(
+        activo: onPressed != null,
+        builder: (context, abajo, _) => Material(
         type: MaterialType.transparency,
         child: CustomPaint(
           foregroundPainter: onPressed == null
@@ -197,7 +201,10 @@ class CtaButton extends StatelessWidget {
           child: Ink(
           decoration: ShapeDecoration(
             color: onPressed == null ? fondo : null,
-            gradient: onPressed == null ? null : AppTheme.relieve(fondo, height),
+            gradient: onPressed == null
+                ? null
+                : AppTheme.relieve(
+                    abajo ? Color.alphaBlend(Colors.black.withValues(alpha: 0.22), fondo) : fondo, height),
             shape: forma,
           ),
           child: InkWell(
@@ -209,7 +216,7 @@ class CtaButton extends StatelessWidget {
                   onPressed!();
                 },
           splashFactory: NoSplash.splashFactory,
-          highlightColor: Colors.black.withValues(alpha: 0.22),
+          highlightColor: Colors.transparent,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 3),
             child: Center(
@@ -231,6 +238,7 @@ class CtaButton extends StatelessWidget {
               ),
             ),
           ),
+        ),
         ),
         ),
         ),
@@ -266,10 +274,16 @@ class GhostButton extends StatelessWidget {
             width: 1.5));
     return SizedBox(
       height: height,
-      child: Material(
+      child: AlApoyar(
+        activo: onPressed != null,
+        builder: (context, abajo, _) => Material(
         type: MaterialType.transparency,
         child: Ink(
-          decoration: ShapeDecoration(color: AppColors.surface.withValues(alpha: 0.92), shape: forma),
+          // Pulsado: más luz y el filo encendido con el color del texto, para
+          // que se note bajo el dedo (antes apenas cambiaba un tono).
+          decoration: ShapeDecoration(
+              color: abajo ? AppColors.cardHigh : AppColors.surface.withValues(alpha: 0.92),
+              shape: abajo ? forma.copyWith(side: BorderSide(color: tinta.withValues(alpha: 0.8), width: 1.5)) : forma),
           child: InkWell(
           customBorder: forma,
           onTap: onPressed == null
@@ -279,7 +293,7 @@ class GhostButton extends StatelessWidget {
                   onPressed!();
                 },
           splashFactory: NoSplash.splashFactory,
-          highlightColor: AppColors.card,
+          highlightColor: Colors.transparent,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Center(
@@ -297,6 +311,7 @@ class GhostButton extends StatelessWidget {
               ),
             ),
           ),
+        ),
         ),
         ),
       ),
@@ -330,11 +345,14 @@ class FilaLinea extends StatelessWidget {
     final Color c = color ?? AppTheme.skin.ink;
     return Padding(
       padding: margin,
-      child: Material(
+      child: AlApoyar(
+        activo: onTap != null,
+        builder: (context, abajo, _) => Material(
         type: MaterialType.transparency,
         child: Ink(
-          decoration: const ShapeDecoration(
-              color: AppColors.card, shape: CorteBorder(side: BorderSide(color: AppColors.border))),
+          decoration: ShapeDecoration(
+              color: abajo ? AppColors.cardHigh : AppColors.card,
+              shape: const CorteBorder(side: BorderSide(color: AppColors.border))),
           child: CustomPaint(
           painter: _LineaDeFila(c),
           child: InkWell(
@@ -346,7 +364,7 @@ class FilaLinea extends StatelessWidget {
                   onTap!();
                 },
           splashFactory: NoSplash.splashFactory,
-          highlightColor: AppColors.cardHigh,
+          highlightColor: Colors.transparent,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(19, 12, 12, 12),
             child: Row(children: [
@@ -367,6 +385,7 @@ class FilaLinea extends StatelessWidget {
               const Icon(Icons.chevron_right, color: AppColors.muted, size: 22),
             ]),
           ),
+        ),
         ),
         ),
         ),
@@ -1057,7 +1076,9 @@ class _SeccionPlegableState extends State<SeccionPlegable> {
         Semantics(
           button: true,
           expanded: _abierta,
-          child: GestureDetector(
+          child: MarcaAlApoyar(
+            forma: const CorteBorder(cut: AppCut.card),
+            child: GestureDetector(
             key: Key('seccion-${widget.id}'),
             behavior: HitTestBehavior.opaque,
             onTap: _alternar,
@@ -1105,6 +1126,7 @@ class _SeccionPlegableState extends State<SeccionPlegable> {
               ]),
             ),
           ),
+          ),
         ),
         // Con "reducir movimiento", sin AnimatedSize: no admite duración cero.
         if (d == Duration.zero) dentro else AnimatedSize(
@@ -1144,7 +1166,8 @@ class CeldaNav extends StatelessWidget {
     return Semantics(
       button: true,
       selected: activa,
-      child: GestureDetector(
+      child: MarcaAlApoyar(
+        child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: AnimatedContainer(
@@ -1182,6 +1205,7 @@ class CeldaNav extends StatelessWidget {
                 style: AppTheme.display(
                     size: 10.5, spacing: 0.6, weight: activa ? FontWeight.w700 : FontWeight.w500, color: tinta)),
           ]),
+        ),
         ),
       ),
     );

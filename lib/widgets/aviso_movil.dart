@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
+import 'anim.dart';
 import 'tx.dart';
 
 OverlayEntry? _activo;
@@ -117,7 +118,7 @@ class _AvisoState extends State<_Aviso> {
               color: AppColors.cardHigh,
               shape: CorteBorder(cut: AppCut.small, side: BorderSide(color: widget.color.withValues(alpha: 0.6))),
               clipBehavior: Clip.antiAlias,
-              child: InkWell(
+              child: MarcaAlApoyar(forma: const CorteBorder(cut: AppCut.small), child: InkWell(
                 onTap: widget.alTocar,
                 child: Padding(
                   padding: const EdgeInsets.all(10),
@@ -145,7 +146,7 @@ class _AvisoState extends State<_Aviso> {
                     ),
                   ]),
                 ),
-              ),
+              )),
             ),
           ),
         ),

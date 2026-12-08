@@ -253,11 +253,11 @@ extension _Movil on _HomeScreenState {
   Widget _resumenMovil(BuildContext ctx) {
     final m = widget.manager;
     final f = m.currentFighter;
-    Widget tocable(String app, Widget hijo) => GestureDetector(
+    Widget tocable(String app, Widget hijo) => MarcaAlApoyar(child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => PhoneHubScreen.abrirApp(ctx, app),
           child: hijo,
-        );
+        ));
     if (m.entrenando) return _resumenMovilDelEntrenador(tocable);
     final s = m.scheduledFight;
     Noticia? ultima;

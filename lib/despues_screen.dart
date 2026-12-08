@@ -217,11 +217,11 @@ class _DespuesScreenState extends State<DespuesScreen> {
   Widget _resumenDelMovil(BuildContext ctx) {
     final Promotora? p = (v?.promotora?.activa ?? false) ? v!.promotora : null;
     final Agencia? a = (v?.agencia?.activa ?? false) ? v!.agencia : null;
-    Widget tocable(String app, Widget hijo) => GestureDetector(
+    Widget tocable(String app, Widget hijo) => MarcaAlApoyar(child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => PhoneHubScreen.abrirApp(ctx, app),
           child: hijo,
-        );
+        ));
     return Row(children: [
       Expanded(
         child: tocable(

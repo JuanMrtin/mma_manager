@@ -10,6 +10,7 @@ import '../despues.dart';
 import '../manager.dart';
 import '../theme/app_theme.dart';
 import 'kit.dart';
+import 'anim.dart';
 import 'tx.dart';
 
 /// Los papeles que puedes llevar a la vez. [resumen] es la vista de todos tus
@@ -117,14 +118,14 @@ class ChipDeRol extends StatelessWidget {
     return Semantics(
       button: true,
       label: 'Cambiar de rol',
-      child: InkWell(
+      child: MarcaAlApoyar(child: InkWell(
         key: const Key('selectorDeRol'),
         onTap: () async {
           final Rol? r = await elegirRol(context, manager, actual, conResumen: conResumen);
           if (r != null && r != actual) alElegir(r);
         },
         child: rotulo,
-      ),
+      )),
     );
   }
 }

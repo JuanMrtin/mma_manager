@@ -10,6 +10,7 @@ import '../prensa_claves.dart';
 import '../theme/app_theme.dart';
 import '../traduccion/traducir.dart';
 import '../widgets/kit.dart' show fmtDinero;
+import '../widgets/anim.dart';
 import '../widgets/tx.dart';
 
 TextStyle _t(double size, {Color color = AppColors.text, FontWeight weight = FontWeight.w400, double? height}) =>
@@ -269,7 +270,7 @@ class _CalendarioDeAgendaState extends State<CalendarioDeAgenda> {
       final bool hoy = esteMes && d == widget.hoy;
       final bool elegido = d == _elegido;
       final List<Color> puntos = [for (final e in delMes) if (e.dia == d) e.color];
-      return GestureDetector(
+      return MarcaAlApoyar(child: GestureDetector(
         key: Key('dia-$d'),
         onTap: () => setState(() => _elegido = d),
         child: Container(
@@ -301,7 +302,7 @@ class _CalendarioDeAgendaState extends State<CalendarioDeAgenda> {
             ),
           ]),
         ),
-      );
+      ));
     }
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

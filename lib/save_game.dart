@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show compute, debugPrint;
@@ -173,25 +174,61 @@ class SaveGame {
   /// Justo antes de pelear: cómo estaba todo. Se queda en memoria; solo se
   /// escribe si se pierde. El mundo se pasa a texto en segundo plano: en el
   /// hilo de la pantalla, el salto a la pelea se quedaba trabado.
+  ///
+  /// La foto del mundo (miles de peleadores) se hace un momento después, con el
+  /// cartel ya en pantalla, o al sonar la campana si llega antes: hecha al tocar
+  /// "¡A pelear!", el botón tardaba lo que ella. Hasta la pelea nada del mundo
+  /// cambia (el rival firmado es una copia y el jugador no está en el mundo; si
+  /// lo estuviera, se hace en el acto, antes de los retoques de estilo).
   static void recordarAntesDeLaPelea(Manager m) {
     _antes = null;
+    _fotoPendiente = null;
     final String? pelea = m.peleaFirmada;
     if (pelea == null || pelea == m.peleaRepetida) return;
     try {
-      final Future<String?> mundo = m.tieneMundo
-          ? _codificarMundoFuera(_worldToJson(m)).then<String?>((t) => t, onError: (Object e, StackTrace st) {
-              CrashLog.record(e, st, source: 'segunda');
-              return null;
-            })
-          : Future<String?>.value();
-      _antes = (jsonEncode(_toJson(m)), mundo);
+      final String principal = jsonEncode(_toJson(m));
+      if (!m.tieneMundo) {
+        _antes = (principal, Future<String?>.value());
+        return;
+      }
+      final Completer<String?> mundo = Completer<String?>();
+      bool hecha = false;
+      void foto() {
+        if (hecha) return;
+        hecha = true;
+        if (identical(_fotoPendiente, foto)) _fotoPendiente = null;
+        try {
+          _codificarMundoFuera(_worldToJson(m)).then(mundo.complete, onError: (Object e, StackTrace st) {
+            CrashLog.record(e, st, source: 'segunda');
+            mundo.complete(null);
+          });
+        } catch (e, st) {
+          CrashLog.record(e, st, source: 'segunda');
+          mundo.complete(null);
+        }
+      }
+
+      _antes = (principal, mundo.future);
+      if (enTestDeFlutter || m.mundo.any((f) => identical(f, m.currentFighter))) {
+        foto();
+      } else {
+        _fotoPendiente = foto;
+        Timer(const Duration(milliseconds: 450), foto);
+      }
     } catch (e, st) {
       CrashLog.record(e, st, source: 'segunda');
     }
   }
 
+  static void Function()? _fotoPendiente;
+
+  /// Si la foto del mundo de antes de la pelea sigue pendiente, ahora: suena
+  /// la campana y desde ahí la pelea ya cuenta.
+  static void tomarLaFotoYa() => _fotoPendiente?.call();
+
   /// Tras la pelea: si se ha perdido, se guarda lo de antes; si no, se olvida.
   static Future<void> cerrarLaPelea({required bool perdida}) async {
+    tomarLaFotoYa();
     final antes = _antes;
     _antes = null;
     try {

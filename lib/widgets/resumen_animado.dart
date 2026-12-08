@@ -12,6 +12,7 @@
 // los momentos clave", y después: "que sea muy visual además de que se vean
 // las frases". Con "reducir movimiento", cada momento se queda en su instante
 // más fuerte, sin temblores ni sonidos, y se pasa tocando.
+import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
 
@@ -49,6 +50,24 @@ class ResumenAnimado extends StatefulWidget {
     final _Guion g = _guionDe(tipo, arma: arma);
     return g.realDe(g.foto);
   }
+
+  /// Pinta las gradas antes de que se abra el resumen (se llama desde el
+  /// resultado). Son lo más caro del fondo: sin esto, el primer fotograma del
+  /// resumen se atascaba unos 150 ms. Se hace un rato después, con la pantalla
+  /// quieta, y una sola vez por tamaño.
+  static void prepararElFondo(Size pantalla) {
+    if (_fondoEnCamino) return;
+    // La escena es la pantalla menos las barras de arriba y los mandos.
+    final Size escena = Size(pantalla.width, max(200.0, pantalla.height - 350));
+    if (_Escena.gradasValen(escena)) return;
+    _fondoEnCamino = true;
+    Timer(const Duration(milliseconds: 700), () {
+      _fondoEnCamino = false;
+      _Escena.prepararGradas(escena);
+    });
+  }
+
+  static bool _fondoEnCamino = false;
 
   @override
   State<ResumenAnimado> createState() => _ResumenAnimadoState();
@@ -2954,9 +2973,19 @@ class _Escena extends CustomPainter {
   static Size _gradasDe = Size.zero;
   static const double _margenGradas = 60, _altoGradas = 0.44;
 
+  /// Si las gradas ya pintadas sirven para una escena de este tamaño: mismo
+  /// ancho y un alto parecido (son una franja desenfocada; estirarla un poco
+  /// no se nota, y así las que se preparan antes valen).
+  static bool gradasValen(Size s) =>
+      _gradas != null && (_gradasDe.width - s.width).abs() < 1 && (_gradasDe.height - s.height).abs() <= s.height * 0.2;
+
+  static void prepararGradas(Size s) {
+    if (!gradasValen(s)) _lasGradas(s);
+  }
+
   static ui.Image _lasGradas(Size s) {
     final ui.Image? hecha = _gradas;
-    if (hecha != null && _gradasDe == s) return hecha;
+    if (hecha != null && gradasValen(s)) return hecha;
     const double escala = 2;
     final double w = s.width + 2 * _margenGradas, h = s.height * _altoGradas;
     final ui.PictureRecorder grabadora = ui.PictureRecorder();

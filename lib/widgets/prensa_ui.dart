@@ -15,6 +15,7 @@ import '../phone/estilo_apps.dart';
 import '../prensa.dart';
 import '../theme/app_theme.dart';
 import '../traduccion/traducir.dart';
+import 'anim.dart';
 import 'tx.dart';
 
 Color colorDeImportancia(int i) => switch (i) {
@@ -183,7 +184,7 @@ class PortadaNoticia extends StatelessWidget {
   const PortadaNoticia({super.key, required this.n, required this.onTap, this.cuando});
 
   @override
-  Widget build(BuildContext context) => InkWell(
+  Widget build(BuildContext context) => MarcaAlApoyar(forma: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)), child: InkWell(
         key: const Key('portadaPrensa'),
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
@@ -212,7 +213,7 @@ class PortadaNoticia extends StatelessWidget {
             ]),
           ]),
         ),
-      );
+      ));
 }
 
 /// Una noticia en la lista: el texto a la izquierda y su foto pequeña a la
@@ -227,7 +228,7 @@ class FilaNoticia extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool breve = n.tipo == 'breve' || n.cuerpo.isEmpty && n.entradilla.isEmpty;
-    return InkWell(
+    return MarcaAlApoyar(child: InkWell(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12),
@@ -272,7 +273,7 @@ class FilaNoticia extends StatelessWidget {
           ],
         ]),
       ),
-    );
+    ));
   }
 }
 

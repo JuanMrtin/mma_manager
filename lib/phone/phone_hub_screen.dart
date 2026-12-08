@@ -508,7 +508,7 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
                 child: Tx('Sin notificaciones.', style: AppTheme.body(size: 12, color: AppColors.muted)),
               ),
             for (final n in lista)
-              GestureDetector(
+              MarcaAlApoyar(child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () {
                   setState(() => _panel = false);
@@ -529,7 +529,7 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
                     ),
                   ]),
                 ),
-              ),
+              )),
           ],
         ),
       ),

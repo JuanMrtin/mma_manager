@@ -1,8 +1,8 @@
 // Sonido y vibración, traídos de Draft to Glory.
 //
-// Los efectos son WAV sintetizados (ver tool/sfx/build_sfx.py) y se reproducen
-// desde una pequeña piscina de reproductores, para que dos seguidos (el golpe y
-// la grada, por ejemplo) no se pisen.
+// Los efectos son WAV sintetizados (ver tool/sfx/build_sfx.py). Cada uno tiene
+// su reproductor de baja latencia con el sonido ya cargado, así que dos
+// seguidos (el golpe y la grada, por ejemplo) no se pisan.
 //
 // REGLAS:
 //  · El sonido NUNCA puede tumbar nada: cualquier fallo se traga y el efecto
@@ -56,23 +56,54 @@ class SfxService {
   SfxService._();
   static final SfxService instance = SfxService._();
 
-  static const _tamanoPiscina = 4;
-
-  final List<AudioPlayer> _piscina = [];
-  int _siguiente = 0;
+  /// Un reproductor por efecto, con su sonido ya cargado: al tocar solo hay
+  /// que darle a "suena". Antes era una piscina de cuatro que cargaba el
+  /// fichero en cada toque (y la primera vez lo copiaba a disco): el "clic"
+  /// llegaba tarde respecto al dedo.
+  final Map<Sfx, AudioPlayer> _reproductores = {};
+  final Map<Sfx, Future<void>> _listos = {};
   final Map<Sfx, DateTime> _ultimo = {};
+
+  static final AudioContext _contexto =
+      AudioContextConfig(focus: AudioContextConfigFocus.mixWithOthers).build();
 
   static bool get _bajoTest => !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
 
-  AudioPlayer _reproductor() {
-    if (_piscina.length < _tamanoPiscina) {
-      final p = AudioPlayer()..setReleaseMode(ReleaseMode.stop);
-      _piscina.add(p);
-      return p;
+  /// Deja todos los efectos cargados. Se llama después del primer fotograma:
+  /// no frena el arranque, y el primer toque ya suena en el acto.
+  Future<void> precalentar() async {
+    if (_bajoTest) return;
+    for (final Sfx s in Sfx.values) {
+      try {
+        await _preparar(s);
+      } catch (_) {
+        // Ese efecto se volverá a intentar al sonar.
+      }
     }
-    final p = _piscina[_siguiente];
-    _siguiente = (_siguiente + 1) % _tamanoPiscina;
-    return p;
+  }
+
+  Future<void> _preparar(Sfx s) {
+    final Future<void>? hecho = _listos[s];
+    if (hecho != null) return hecho;
+    final Future<void> f = () async {
+      // Sin seguimiento de la posición: un efecto no lo necesita, y el de
+      // audioplayers pide un fotograma en cada vsync mientras cree que suena.
+      // Si el aviso de "terminado" no llegaba, la app se quedaba pintando sin
+      // parar (unos 55 fotogramas por segundo con la pantalla quieta) desde
+      // el primer "tic" o "whoosh": batería, calor y tirones en todo lo demás.
+      final AudioPlayer p = _reproductores[s] ??= AudioPlayer()..positionUpdater = null;
+      // Que un clic no pida el foco del audio: con él, cada toque pausaba la
+      // música que el jugador tuviera puesta (y era una llamada más al sistema).
+      await p.setAudioContext(_contexto);
+      await p.setReleaseMode(ReleaseMode.stop);
+      // Baja latencia (SoundPool en Android): el modo de los efectos cortos.
+      await p.setPlayerMode(PlayerMode.lowLatency);
+      await p.setSource(AssetSource(s.asset));
+    }();
+    _listos[s] = f;
+    // Si falla, que el siguiente intento vuelva a cargarlo.
+    f.catchError((Object _) => _listos.remove(s));
+    return f;
   }
 
   void play(Sfx s, {double volumen = 1.0}) {
@@ -85,10 +116,11 @@ class SfxService {
 
   Future<void> _seguro(Sfx s, double volumen) async {
     try {
-      final p = _reproductor();
+      await _preparar(s);
+      final AudioPlayer p = _reproductores[s]!;
       await p.stop();
       await p.setVolume((s.gain * volumen).clamp(0.0, 1.0));
-      await p.play(AssetSource(s.asset));
+      await p.resume();
     } catch (e) {
       if (kDebugMode) debugPrint('SfxService: no suena ${s.file}: $e');
     }

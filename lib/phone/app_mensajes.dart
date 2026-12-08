@@ -16,6 +16,7 @@ import '../mensajes.dart';
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
 import '../traduccion/traducir.dart';
+import '../widgets/anim.dart';
 import '../widgets/tx.dart';
 import 'estilo_apps.dart';
 
@@ -195,7 +196,7 @@ class _AppMensajesState extends State<AppMensajes> {
     final bool pendiente = msgs.any((x) => x.pendiente);
     final bool silenciado = m.chatsSilenciados.contains(chat);
     final String previo = '${ultimo.mio || !_esGrupo(chat) ? '' : '${traducir(ultimo.de)}: '}${textoDe(ultimo)}';
-    return InkWell(
+    return MarcaAlApoyar(child: InkWell(
       key: Key('chat-$chat'),
       onTap: () {
         sfx(Sfx.select);
@@ -270,7 +271,7 @@ class _AppMensajesState extends State<AppMensajes> {
           ),
         ]),
       ),
-    );
+    ));
   }
 }
 
@@ -515,7 +516,7 @@ class _ConversacionScreenState extends State<ConversacionScreen> {
             child: Material(
               color: r.silenciosa ? Colors.transparent : ChatColors.burbuja,
               borderRadius: BorderRadius.circular(20),
-              child: InkWell(
+              child: MarcaAlApoyar(forma: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)), child: InkWell(
                 key: Key('respuesta-$i'),
                 borderRadius: BorderRadius.circular(20),
                 onTap: () => _responder(pendiente, i),
@@ -548,7 +549,7 @@ class _ConversacionScreenState extends State<ConversacionScreen> {
                     ),
                   ]),
                 ),
-              ),
+              )),
             ),
           ),
       ]),

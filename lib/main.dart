@@ -549,7 +549,38 @@ void main() async {
   // --dart-define=MEDIR_FOTOGRAMAS=true, cada fotograma que no llega a tiempo
   // sale en el registro (adb logcat). En la versión normal ni se compila.
   if (const bool.fromEnvironment('MEDIR_FOTOGRAMAS')) {
+    // Con la pantalla quieta no debe pintarse nada: si cada 2 s sale "ritmo",
+    // algo se queda pidiendo fotogramas (animaciones > 0: un Ticker vivo o un
+    // scheduleFrameCallback que se repite, como el que tenía el sonido).
+    int fotos = 0;
+    Timer.periodic(const Duration(seconds: 2), (_) {
+      if (fotos > 0) {
+        debugPrint('mma_RITMO fotogramas $fotos · animaciones ${SchedulerBinding.instance.transientCallbackCount}');
+      }
+      fotos = 0;
+    });
+    // Cada toque: lo que tarda el código del botón (lo que hace al soltar el
+    // dedo) y lo que tarda en estar construido el fotograma que lo enseña.
+    // Se envuelve el paquete de toques entero: el onTap corre dentro, sea
+    // cual sea el reconocedor que lo dispare.
+    final reloj = Stopwatch()..start();
+    final ui.PointerDataPacketCallback? original = ui.PlatformDispatcher.instance.onPointerDataPacket;
+    ui.PlatformDispatcher.instance.onPointerDataPacket = (ui.PointerDataPacket paquete) {
+      if (!paquete.data.any((d) => d.change == ui.PointerChange.up)) {
+        original?.call(paquete);
+        return;
+      }
+      final t0 = reloj.elapsedMicroseconds;
+      original?.call(paquete);
+      final int codigo = reloj.elapsedMicroseconds - t0;
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        final hasta = reloj.elapsedMicroseconds - t0;
+        debugPrint('mma_TOQUE código ${(codigo / 1000).toStringAsFixed(1)} ms · '
+            'fotograma ${(hasta / 1000).toStringAsFixed(1)} ms');
+      });
+    };
     SchedulerBinding.instance.addTimingsCallback((List<ui.FrameTiming> ts) {
+      fotos += ts.length;
       for (final t in ts) {
         if (t.totalSpan.inMicroseconds < 16700) continue;
         debugPrint('mma_FOTOGRAMA construir ${(t.buildDuration.inMicroseconds / 1000).toStringAsFixed(1)} ms · '
@@ -585,6 +616,11 @@ void main() async {
   // Después de arrancar: una red lenta no puede dejar la app en negro.
   unawaited(AdService.initialize());
   unawaited(Compras.instancia.conectar());
+  // Los efectos de sonido, cargados con la app ya en pantalla: el primer
+  // toque suena en el acto, sin cargar el fichero en ese momento.
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    Timer(const Duration(milliseconds: 600), () => unawaited(SfxService.instance.precalentar()));
+  });
 }
 
 /// El nombre del juego, tal como se escribe en todas partes.

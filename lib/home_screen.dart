@@ -627,7 +627,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           cartel: cartel,
           asaltos: asaltos,
           pesos: m.pesaje == null ? null : (tu: m.pesaje!.jaula, rival: m.pesaje!.rivalJaula),
-          alSonarCampana: () => SaveGame.marcarPelea(true),
+          alSonarCampana: () {
+            SaveGame.tomarLaFotoYa();
+            SaveGame.marcarPelea(true);
+          },
           alTerminar: (e) => SaveGame.guardarDesenlace(e.desenlace(player)),
           lugar: m.scheduledFight!.isKotsFight ? null : m.scheduledFight!.sede?.ciudad,
           localia: m.localiaDeLaPelea,
@@ -685,7 +688,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           referee: m.assignedReferee,
           cartel: m.scheduledFight!.kick ? '$noche  ·  Kickboxing, a 3 asaltos' : '$noche  ·  Boxeo, a 12 asaltos',
           asaltos: m.scheduledFight!.kick ? 3 : 12,
-          alSonarCampana: () => SaveGame.marcarPelea(true),
+          alSonarCampana: () {
+            SaveGame.tomarLaFotoYa();
+            SaveGame.marcarPelea(true);
+          },
           lugar: m.scheduledFight!.sede?.ciudad,
           obediencia: m.obedienciaDelPupilo,
           entrenador: m.entrenando ? m.entrenador!.nombre : null,
@@ -816,6 +822,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       final String bono = isKots || isAmateur || isReality || isNacional ? '' : resultEngine.bonoDeLaNoche(player);
       int dineroBono = 0;
 
+      // Con la versión de medida, cuánto se tarda en apuntar la pelea.
+      final Stopwatch? relojAsentar =
+          const bool.fromEnvironment('MEDIR_FOTOGRAMAS') ? (Stopwatch()..start()) : null;
       setState(() {
         int originalContractSize = m.contractSize;
         int basePurse = m.scheduledFight!.basePurse;
@@ -1000,6 +1009,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       if (lesionRival != null) {
         m.addSocialNews('${opponent.name} sale de la pelea con ${nombreDeLaLesion(lesionRival.zona)}.');
       }
+      if (relojAsentar != null) debugPrint('mma_MEDIDA asentar: ${relojAsentar.elapsedMilliseconds} ms');
       await _autoSave();
       await SaveGame.marcarPelea(false);
       if (!mounted) return;
@@ -1330,7 +1340,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Widget _campTabButton(String label, String action, IconData icon) {
     bool selected = _campAction == action;
     return Expanded(
-      child: GestureDetector(
+      child: MarcaAlApoyar(child: GestureDetector(
         onTap: () => setState(() { _campAction = action; }),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),
@@ -1354,7 +1364,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ),
           ]),
         ),
-      ),
+      )),
     );
   }
 
@@ -2174,7 +2184,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     required String label, required IconData icon,
     required Color color, required bool enabled, required VoidCallback onTap,
   }) {
-    return GestureDetector(
+    return MarcaAlApoyar(activo: enabled, forma: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)), child: GestureDetector(
       onTap: enabled ? onTap : null,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 9),
@@ -2195,7 +2205,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           ),
         ]),
       ),
-    );
+    ));
   }
 
   /// Una publicación: avatar, nombre (con verificado si es una cuenta grande),
@@ -2843,7 +2853,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final m = widget.manager;
     final gym = m.playerGym;
     final hasGym = gym != null;
-    return GestureDetector(
+    return MarcaAlApoyar(forma: const CorteBorder(cut: AppCut.chip), child: GestureDetector(
       onTap: () => _showOwnGymSheet(),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
@@ -2865,7 +2875,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           Icon(Icons.chevron_right, color: hasGym ? AppColors.gold : MmaColors.textMuted, size: 18),
         ]),
       ),
-    );
+    ));
   }
 
   void _showOwnGymSheet() {
@@ -2975,7 +2985,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 }) : null),
               const SizedBox(height: 6),
               // AD: 20% de descuento
-              GestureDetector(
+              MarcaAlApoyar(child: GestureDetector(
                 onTap: () async {
                   await AdService.showRewarded(
                     ctx,
@@ -3009,7 +3019,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             fontWeight: FontWeight.w900, letterSpacing: 0.5)),
                   ]),
                 ),
-              ),
+              )),
             ]),
           );
         }),
@@ -3154,12 +3164,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         title: Tx(t('installGear'), style: TextStyle(color: MmaColors.cyberCyan, fontWeight: FontWeight.w900)),
         content: SizedBox(width: double.maxFinite, child: Column(mainAxisSize: MainAxisSize.min, children: [
           SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: List.generate(cats.length, (i) =>
-            GestureDetector(onTap: () => setSt(() => catIdx = i), child: Container(
+            MarcaAlApoyar(forma: const CorteBorder(cut: AppCut.chip), child: GestureDetector(onTap: () => setSt(() => catIdx = i), child: Container(
               margin: const EdgeInsets.only(right: 6),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: ShapeDecoration(color: catIdx==i ? MmaColors.cyberCyan.withValues(alpha:0.15) : Colors.transparent, shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: catIdx==i ? MmaColors.cyberCyan : MmaColors.textMuted))),
               child: Tx(cats[i], style: TextStyle(color: catIdx==i ? MmaColors.cyberCyan : MmaColors.textMuted, fontSize: 11, fontWeight: FontWeight.w700)),
-            ))
+            )))
           ))),
           const SizedBox(height: 12),
           ConstrainedBox(constraints: const BoxConstraints(maxHeight: 300), child: filtered.isEmpty

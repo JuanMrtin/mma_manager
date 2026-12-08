@@ -10,6 +10,7 @@ import '../theme/app_theme.dart';
 import '../traduccion/traducir.dart';
 import '../widgets/glow_bar.dart';
 import '../widgets/prensa_ui.dart';
+import '../widgets/anim.dart';
 import '../widgets/tx.dart';
 import 'estilo_apps.dart';
 
@@ -105,7 +106,7 @@ class _AppPrensaState extends State<AppPrensa> {
                 (_Seccion.tuCarrera, 'Tu carrera'),
                 (_Seccion.mundo, 'El mundo'),
               ])
-                GestureDetector(
+                MarcaAlApoyar(child: GestureDetector(
                   key: Key('seccionPrensa-${s.name}'),
                   onTap: () => setState(() => _seccion = s),
                   child: Container(
@@ -122,7 +123,7 @@ class _AppPrensaState extends State<AppPrensa> {
                                 weight: FontWeight.w800)
                             .copyWith(fontStyle: FontStyle.normal)),
                   ),
-                ),
+                )),
             ]),
           ),
         ),
