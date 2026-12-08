@@ -28,6 +28,8 @@ import 'negociacion.dart';
 import 'huevos.dart';
 import 'medios.dart';
 import 'prensa.dart';
+import 'cuerpo.dart';
+import 'campamento_de_elite.dart';
 import 'comision.dart';
 import 'mente.dart';
 import 'variador.dart';
@@ -223,6 +225,12 @@ class ScheduledFight {
 
   /// Avances de campamento trabajando ese plan.
   int avancesConPlan = 0;
+
+  /// El presupuesto del campamento (índice de `NivelDeCampamento`), ya pagado.
+  int campamento = 0;
+
+  /// Avances de campamento con ese presupuesto.
+  int avancesConCampamento = 0;
   ScheduledFight(this.opponent, this.targetWeek, this.targetMonth, this.targetYear, this.basePurse,
       {this.isKotsFight = false, this.peso, this.sede, this.pocoAviso = false});
   String get dateString => "Día ${targetWeek * 2}, Mes $targetMonth / $targetYear";
@@ -1234,6 +1242,7 @@ Manager({
     _diaDeLaPromotora();
     final ScheduledFight? conPlan = scheduledFight;
     if (conPlan != null && conPlan.plan >= 0) conPlan.avancesConPlan++;
+    if (conPlan != null && conPlan.campamento > 0) conPlan.avancesConCampamento++;
 
     // Sin contrato no se es campeón de nada: el título quedó en la liga.
     if (currentLeague == null &&
@@ -1261,6 +1270,7 @@ Manager({
       if (currentGym != null) apuntar('Gimnasio', -currentGym!.monthlyCost);
       if (playerGym != null) apuntar('Gimnasio', -playerGym!.totalMonthlyCost);
       if (currentStaff.monthlyCost > 0) apuntar('Equipo', -currentStaff.monthlyCost);
+      _mesDelServicioMedico();
       
       // Coste de vida (escalonado y más realista)
       int lifestyleCost = 300;
@@ -1340,7 +1350,7 @@ Manager({
 
       // Envejecimiento y declive
       if (month == 6 || month == 12) {
-        currentFighter.applyAgeDecline(retraso: opciones.anosDeGracia);
+        _declinarConLosAnos();
         _musculoConLosAnos();
       }
       if (month > 12) {
@@ -3496,6 +3506,7 @@ Manager({
       castigoPorLlegada +
       (cabezaEnCasa ? 0.03 : 0.0) +
       castigoPorElEstudio -
+      efectoDelCampamento -
       0.015 * intensidadDeLaPelea;
 
   /// Lo que ven de ti los rivales en el vídeo (lib/estudio.dart).
@@ -5623,6 +5634,187 @@ Manager({
     _addSocialNews('${f.name} se opera de una lesión que arrastraba: ${baja * 2} días de baja.');
     return 'Operado. ${baja * 2} días de baja y la lesión, fuera para siempre.';
   }
+
+  // ========================================================================
+  // --- CUIDAR EL CUERPO (lib/cuerpo.dart) ---
+  // ========================================================================
+
+  /// El servicio médico que pagas cada mes.
+  ServicioMedico servicioMedico = ServicioMedico.ninguno;
+
+  /// Meses seguidos con él: lo que rinde sale de aquí.
+  int mesesConElServicio = 0;
+
+  /// Las veces que se ha hecho cada tratamiento (`Tratamiento.name`).
+  Map<String, int> tratamientosHechos = {};
+
+  /// El declive de la edad que queda por llegar: el servicio lo frena en
+  /// fracciones y cada vez que se junta uno entero, llega.
+  double declivePendiente = 0;
+
+  /// Lo que rinde el servicio ahora (0-1).
+  double get rendimientoDelServicio =>
+      servicioMedico == ServicioMedico.ninguno ? 0 : continuidad(mesesConElServicio);
+
+  /// La parte del declive de la edad que te ahorras ahora.
+  double get frenoDelDecliveActual => frenoDelDeclive(servicioMedico) * rendimientoDelServicio;
+
+  /// Los puntos que te ahorras de cada nocaut ahora.
+  int get alivioDelDanoActual => (alivioDelDano(servicioMedico) * rendimientoDelServicio).round();
+
+  String get efectoDelServicioEnTexto {
+    final int freno = (frenoDelDecliveActual * 100).round();
+    final int alivio = alivioDelDanoActual;
+    if (freno == 0 && alivio == 0) return 'Aún no te conocen: el primer mes no se nota.';
+    return 'Frena el $freno% del declive de la edad'
+        '${alivio > 0 ? ' y cada nocaut te quita $alivio ${alivio == 1 ? 'punto' : 'puntos'} menos de barbilla' : ''}.';
+  }
+
+  /// Contratas otro servicio (o lo dejas). Se paga cada mes, el primero al
+  /// empezar el mes que viene.
+  String contratarServicio(ServicioMedico s) {
+    if (s == servicioMedico) return '';
+    final int coste = costeDelServicio(s);
+    if (money < coste) return 'No te llega para pagar un mes (\$${cifraCorta(coste)}).';
+    final ServicioMedico antes = servicioMedico;
+    servicioMedico = s;
+    mesesConElServicio = s == ServicioMedico.ninguno ? 0 : mesesTrasCambiar(mesesConElServicio);
+    if (s == ServicioMedico.ninguno) {
+      return 'Dejas a tu ${nombreDelServicio(antes).toLowerCase()}. Lo que habías construido se pierde.';
+    }
+    return '${nombreDelServicio(s)}: \$${cifraCorta(coste)} al mes. '
+        'En $kMesesParaConocerte meses te conocerán a fondo.';
+  }
+
+  /// El mes del servicio médico: se paga, o se pierde.
+  void _mesDelServicioMedico() {
+    if (servicioMedico == ServicioMedico.ninguno) return;
+    if (isRetired) {
+      servicioMedico = ServicioMedico.ninguno;
+      mesesConElServicio = 0;
+      return;
+    }
+    final int coste = costeDelServicio(servicioMedico);
+    if (money < coste) {
+      alBuzon('Servicio médico', 'No has podido pagar a tu ${nombreDelServicio(servicioMedico).toLowerCase()} '
+          'y se ha ido. Lo que habían construido contigo se pierde.');
+      servicioMedico = ServicioMedico.ninguno;
+      mesesConElServicio = 0;
+      return;
+    }
+    apuntar('Servicio médico', -coste);
+    mesesConElServicio++;
+  }
+
+  /// El declive de la edad, frenado por el servicio.
+  void _declinarConLosAnos() {
+    declivePendiente += 1 - frenoDelDecliveActual;
+    if (declivePendiente < 1) return;
+    declivePendiente -= 1;
+    currentFighter.applyAgeDecline(retraso: opciones.anosDeGracia);
+  }
+
+  int vecesDe(Tratamiento t) => tratamientosHechos[t.name] ?? 0;
+  int precioDe(Tratamiento t) => precioDelTratamiento(t, vecesDe(t));
+  bool tratamientoAgotado(Tratamiento t) {
+    final int? tope = topeDelTratamiento(t);
+    return tope != null && vecesDe(t) >= tope;
+  }
+
+  /// Por qué no se puede hacer ahora, o null.
+  String? motivoParaNoTratamiento(Tratamiento t) {
+    if (isRetired) return 'Ya no peleas.';
+    if (tratamientoAgotado(t)) return 'Ya no da más de sí: el cuerpo no responde a otra vez.';
+    final int baja = bajaDelTratamiento(t);
+    final ScheduledFight? sf = scheduledFight;
+    if (baja > 0 && sf != null && weeksUntilFight() <= baja + injuredWeeks) {
+      return 'Con la pelea contra ${sf.opponent.name} firmada no llegarías: hazlo después.';
+    }
+    if (money < precioDe(t)) return 'Cuesta \$${cifraCorta(precioDe(t))} y no te llega.';
+    return null;
+  }
+
+  bool puedeTratamiento(Tratamiento t) => motivoParaNoTratamiento(t) == null;
+
+  /// Lo que se ve bajo cada tratamiento: las veces que quedan y la baja.
+  String lineaDelTratamiento(Tratamiento t) {
+    final int? tope = topeDelTratamiento(t);
+    final int baja = bajaDelTratamiento(t);
+    return [
+      if (tope != null) 'Hecho ${vecesDe(t)} de $tope',
+      if (baja > 0) '${baja * 2} días sin entrenar',
+    ].join(' · ');
+  }
+
+  String hacerTratamiento(Tratamiento t) {
+    final String? no = motivoParaNoTratamiento(t);
+    if (no != null) return no;
+    final int precio = precioDe(t);
+    apuntar('Tratamientos', -precio);
+    aplicarTratamiento(t, currentFighter);
+    tratamientosHechos[t.name] = vecesDe(t) + 1;
+    final int baja = bajaDelTratamiento(t);
+    if (baja > 0) {
+      injuredWeeks = max(injuredWeeks, baja);
+      _addSocialNews('${currentFighter.name} se toma ${baja * 2} días para un tratamiento: '
+          '${nombreDelTratamiento(t).toLowerCase()}.');
+      return '${nombreDelTratamiento(t)}: ${baja * 2} días sin entrenar. Vuelves con el cuerpo más entero.';
+    }
+    return '${nombreDelTratamiento(t)}: hecho.';
+  }
+
+  // ========================================================================
+  // --- EL PRESUPUESTO DEL CAMPAMENTO (lib/campamento_de_elite.dart) ---
+  // ========================================================================
+
+  NivelDeCampamento get nivelDelCampamento {
+    final int i = scheduledFight?.campamento ?? 0;
+    return i < 0 || i >= NivelDeCampamento.values.length ? NivelDeCampamento.casa : NivelDeCampamento.values[i];
+  }
+
+  /// Se puede pagar un campamento para la pelea firmada: la tuya, no la de un
+  /// pupilo ni una del K.O.T.S.
+  bool get puedePrepararElCampamento {
+    final ScheduledFight? sf = scheduledFight;
+    return sf != null && !sf.isKotsFight && !entrenando && isProfessional;
+  }
+
+  /// Lo que cuesta pasar al nivel [n] desde el que ya está pagado.
+  int costeDeSubirCampamento(NivelDeCampamento n) {
+    final ScheduledFight? sf = scheduledFight;
+    if (sf == null) return 0;
+    return max(0, costeDelNivel(n, sf.basePurse) - costeDelNivel(nivelDelCampamento, sf.basePurse));
+  }
+
+  String elegirCampamento(NivelDeCampamento n) {
+    final ScheduledFight? sf = scheduledFight;
+    if (sf == null || !puedePrepararElCampamento) return '';
+    if (n.index <= nivelDelCampamento.index) return 'Lo pagado, pagado está: solo se puede subir.';
+    final int coste = costeDeSubirCampamento(n);
+    if (money < coste) return 'Cuesta \$${cifraCorta(coste)} y no te llega.';
+    apuntar('Campamento', -coste);
+    sf.campamento = n.index;
+    _addSocialNews('${currentFighter.name} monta un ${nombreDelNivel(n).toLowerCase()} '
+        'para su pelea contra ${sf.opponent.name}.');
+    return '${nombreDelNivel(n)}: \$${cifraCorta(coste)}. Los sparrings llegan esta semana.';
+  }
+
+  /// Lo que el campamento quita del castigo de la noche (o suma a la forma).
+  double get efectoDelCampamento {
+    final ScheduledFight? sf = scheduledFight;
+    if (sf == null || sf.campamento <= 0) return 0;
+    final NivelDeCampamento n = nivelDelCampamento;
+    final double trabajo = trabajoDelCampamento(sf.avancesConCampamento);
+    final double estudio = castigoPorElEstudio;
+    return trabajo *
+        (formaDelNivel(n) +
+            max(0.0, castigoPorLlegada) * frenoDeLaLlegada(n) +
+            (estudio > 0 ? estudio * frenoDelEstudio(n) : 0));
+  }
+
+  /// Para los tests.
+  void debugDeclinarConLosAnos() => _declinarConLosAnos();
+  void debugSecuelas(String metodo) => _aplicarSecuelas(metodo);
 
   // ========================================================================
   // --- ESCÁNDALOS FUERA DE LA JAULA ---
@@ -18014,9 +18206,9 @@ Manager({
     final String m = metodo.toUpperCase();
     if (m.contains('CORTES') || m.contains('TOALLA') || m.contains('LESIÓN')) return;
     if (isKoMethod(metodo)) {
-      currentFighter.takePermanentDamage(1);
+      currentFighter.takePermanentDamage(1, alivio: alivioDelDanoActual);
     } else if (m.contains('SUB')) {
-      currentFighter.takePermanentDamage(2);
+      currentFighter.takePermanentDamage(2, alivio: alivioDelDanoActual);
     }
   }
 

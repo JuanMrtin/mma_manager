@@ -100,6 +100,8 @@ import 'widgets/tarjeta_oficial.dart';
 import 'traduccion/traducir.dart';
 import 'anuncios.dart';
 import 'compras.dart';
+import 'cuerpo.dart';
+import 'campamento_de_elite.dart';
 import 'tienda_screen.dart';
 import 'tutorial.dart';
 import 'widgets/tutorial_ui.dart';
@@ -1310,13 +1312,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     _postActionChecks();
   }
 
-  void _buyItem(ShopItem item) {
-    if (widget.manager.money >= item.price) {
-      setState(() {
-        widget.manager.apuntar('Tienda', -item.price);
-        item.applyEffect(widget.manager.currentFighter);      });
-    } else {    }
-  }
 
   // ==========================================================================
   // --- HELPERS DE UI ---

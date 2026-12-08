@@ -7292,3 +7292,42 @@ promotora y esos tests no pasan de ahí. Nuevo: `realismo_test` (13 casos).
   negocios y "Peleador" no llevaba a ninguna parte (intentaba volver atrás sin nada detrás). Ahora la partida se
   abre en la carrera, la etiqueta de la liga es el selector de rol y, desde los negocios, "Peleador" abre la carrera
   si no hay nada detrás (`rol_peleador_test`).
+
+### El dinero, con sentido (8 de diciembre de 2026)
+
+Aviso del jugador: "al final, cuando ya tienes bolsas muy grandes, el dinero no sirve para nada y lo tienes ahí
+acumulando" y "algunas bolsas de algunas promotoras pequeñas pagan demasiado". Medido con carreras simuladas
+(`tool/sim/carrera_dinero_test.dart`, el peleador fuerte de `economia_test`): quien llegaba a la UFA juntaba de
+10 a 24 millones en doce años y gastaba menos de 100.000 al año (gimnasio, coste de vida, médico). Además, la
+clínica del móvil vendía "+2 de barbilla máxima" por 15.000 y "+5 de cardio" por 3.000 sin límite: con dinero
+sobrante, la edad y los nocauts dejaban de existir.
+
+**Bolsas de las pequeñas** (la pelea entera, ganando; `lib/league.dart`). Iban en escalera con el prestigio
+(2.200 en Mangu, 7.000 en la LFA). En la realidad un debutante regional cobra de 500 a 2.000 por presentarse y otro
+tanto por ganar, y un veterano de las mejores regionales, de 3.000 a 10.000 (las búsquedas no dieron tablas
+oficiales de cada promotora: es el rango que publican las fuentes de pagos del MMA y lo que se sabe de la Brave y
+la Cage Warriors). Ahora: WOW 1.000, AKL 1.200, Mangu 1.200, Alash 1.300, Jungle (SLV) 900, Naiza 1.400, JCK 1.300,
+Shooto Brasil 1.000, Shooto 1.400, Octagon 1.500, Black Combat 1.300, Open FC 2.000, DEEP 1.600, Cage Fury 2.400,
+Road FC 2.200, Pancrase 1.800, Fury 2.200, Ares 3.000, RCC 3.000, Hexagone 2.500, FNC 3.000, Brave 4.500, LFA 4.500,
+Oktagon 6.000, M-1 5.000, UAE Warriors 6.000, AMC 7.000, Cage Warriors 6.500, KSW 12.000. AFL, Combate Global y la
+élite no cambian. Las partidas empezadas: el contrato en curso se respeta; la renovación ya cae bajo el techo nuevo.
+
+**En qué se gasta** (`lib/cuerpo.dart`, `lib/campamento_de_elite.dart`):
+- **Servicio médico** al mes: fisio 1.500, equipo médico 6.000, centro de alto rendimiento 20.000. Rinde con la
+  continuidad (6 meses para rendir entero; cambiar pierde la mitad; sin pagar, se va). Frena el 15/30/45% del
+  declive de la edad (en fracciones que se acumulan: `declivePendiente`) y quita 0/1/2 puntos a lo que deja cada
+  nocaut o sumisión con lesión (nunca menos de uno).
+- **Tratamientos** (sustituyen a la lista vieja; el psicólogo ya tenía sus sesiones): cuello y mandíbula (+3 de
+  barbilla máxima, 120.000, 24 días de baja), reconstrucción física (+2 de cardio y pegada máximos, 150.000, 30
+  días) y campaña de imagen (+6 de carisma, 25.000). Cada vez ×1,8; dos veces por carrera los físicos y cuatro la
+  imagen. No con una pelea firmada que no dé tiempo.
+- **Presupuesto del campamento** de cada pelea: profesional 10% de la bolsa (mínimo 250), élite 20% (800), sin
+  reparar en gastos 35% (2.500). Se paga al elegirlo, solo se sube y rinde con 12 días de campamento: +2/+3,5/+5%
+  de forma la noche de la pelea; el de élite quita la mitad del castigo por estar estudiado y un cuarto del de
+  llegar cargado; el total, todo el estudio y la mitad de la llegada.
+
+**Medido** (seis carreras de cada, mismo peleador, 20 años como mucho): sin gastar, retirada entre los 33 y los 38
+(media 35,5) con 8-42 millones parados. Gastando (alto rendimiento desde los 300.000 y el mejor campamento que
+cueste menos de un tercio del saldo), entre los 37 y los 41 (media 39,8), habiendo gastado 10-43 millones, la
+mayor parte en campamentos. Con los primeros valores (freno del 60%, 3 puntos por nocaut, tres tratamientos)
+nadie se retiraba por desgaste: se rebajaron. Test: `dinero_con_sentido_test` (14 casos).

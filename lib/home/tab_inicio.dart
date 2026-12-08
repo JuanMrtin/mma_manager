@@ -708,6 +708,10 @@ extension _TabInicio on _HomeScreenState {
             const SizedBox(height: 8),
             _lineaDelPlan(),
           ],
+          if (m.puedePrepararElCampamento) ...[
+            const SizedBox(height: 8),
+            _lineaDelCampamento(),
+          ],
           if (m.calorDeLaPelea >= 30) ...[
             const SizedBox(height: 6),
             Row(key: const Key('lineaNemesis'), children: [
@@ -1247,6 +1251,99 @@ extension _TabInicio on _HomeScreenState {
         const Icon(Icons.chevron_right, size: 18, color: AppColors.muted),
       ]),
     );
+  }
+
+  /// El presupuesto del campamento (lib/campamento_de_elite.dart).
+  Widget _lineaDelCampamento() {
+    final m = widget.manager;
+    final NivelDeCampamento n = m.nivelDelCampamento;
+    final int dias = (m.scheduledFight?.avancesConCampamento ?? 0) * 2;
+    final bool hecho = (m.scheduledFight?.avancesConCampamento ?? 0) >= kAvancesParaElCampamento;
+    final bool puedeSubir = n != NivelDeCampamento.total;
+    return Pressable(
+      key: const Key('lineaCampamento'),
+      onTap: puedeSubir ? _elegirCampamento : null,
+      scale: 0.99,
+      child: Row(children: [
+        Icon(Icons.groups, size: 16, color: n == NivelDeCampamento.casa ? AppColors.muted : AppColors.gold),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Tx(
+            n == NivelDeCampamento.casa
+                ? 'Campamento con lo de casa. ¿Traer sparrings y equipo?'
+                : '${nombreDelNivel(n)} · $dias días trabajado${hecho ? '' : ' (aún verde)'}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTheme.body(size: 12, color: n == NivelDeCampamento.casa ? AppColors.text : AppColors.gold),
+          ),
+        ),
+        if (puedeSubir) const Icon(Icons.chevron_right, size: 18, color: AppColors.muted),
+      ]),
+    );
+  }
+
+  /// Elegir cuánto se gasta en preparar la pelea. Solo se sube: lo pagado,
+  /// pagado está.
+  Future<void> _elegirCampamento() async {
+    final m = widget.manager;
+    final ScheduledFight? sf = m.scheduledFight;
+    if (sf == null) return;
+    final NivelDeCampamento actual = m.nivelDelCampamento;
+    final NivelDeCampamento? elegido = await showModalBottomSheet<NivelDeCampamento>(
+      context: context,
+      backgroundColor: AppColors.bg,
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Tx('PREPARAR LA PELEA', style: AppTheme.display(size: 17)),
+            const SizedBox(height: 4),
+            Tx('Lo que te gastas sale de tu bolsillo ahora y se nota en la forma de esa noche. '
+                'Hacen falta ${kAvancesParaElCampamento * 2} días de campamento para que rinda entero; '
+                'lo pagado no se devuelve.',
+                style: AppTheme.body(size: 12, color: AppColors.muted)),
+            const SizedBox(height: 10),
+            for (final n in NivelDeCampamento.values)
+              if (n != NivelDeCampamento.casa)
+                OctaCard(
+                  margin: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                  border: actual == n ? AppColors.gold : null,
+                  onTap: n.index > actual.index && m.money >= m.costeDeSubirCampamento(n)
+                      ? () => Navigator.of(ctx).pop(n)
+                      : null,
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Row(children: [
+                      Expanded(
+                        child: Tx(nombreDelNivel(n),
+                            style: AppTheme.body(
+                                size: 13.5,
+                                color: n.index < actual.index ? AppColors.muted : AppColors.text,
+                                weight: FontWeight.w700)),
+                      ),
+                      if (actual == n)
+                        TagChip('Pagado', color: AppColors.gold)
+                      else if (n.index > actual.index)
+                        Tx(fmtDinero(m.costeDeSubirCampamento(n)),
+                            style: AppTheme.stat(
+                                size: 13, color: m.money >= m.costeDeSubirCampamento(n) ? AppColors.gold : AppColors.muted)),
+                    ]),
+                    const SizedBox(height: 2),
+                    Tx(descripcionDelNivel(n), style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+                    const SizedBox(height: 2),
+                    Tx(efectoDelNivelEnTexto(n), style: AppTheme.body(size: 11.5, color: AppColors.chalk)),
+                  ]),
+                ),
+          ]),
+        ),
+      ),
+    );
+    if (elegido == null || !mounted) return;
+    final String r = m.elegirCampamento(elegido);
+    _recarga(() {});
+    if (r.isNotEmpty) _avisar(r);
+    _postActionChecks();
   }
 
   /// Elegir el plan, viendo lo que tiene él y lo que tienes tú en cada cosa.

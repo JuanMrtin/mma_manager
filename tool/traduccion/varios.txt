@@ -1802,10 +1802,6 @@ ES: Restaura tu Límite Máximo de Barbilla (+2 maxChin).
 EN: Restores your Max Chin Limit (+2 maxChin).
 PT: Restaura seu Limite Máximo de Queixo (+2 maxChin).
 
-ES: Terapia de Células Madre
-EN: Stem Cell Therapy
-PT: Terapia com Células-Tronco
-
 ES: Restaura Límite de Cardio y Poder (+2 Máximos).
 EN: Restores Cardio and Power Limit (+2 Max).
 PT: Restaura o Limite de Cardio e Potência (+2 Máximos).

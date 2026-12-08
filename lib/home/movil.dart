@@ -988,35 +988,100 @@ extension _Movil on _HomeScreenState {
                 style: AppTheme.body(size: 11.5, color: AppColors.muted)),
           ],
         ),
-      _buildBusinessSection(
-        title: t('investSurgery'),
-        sectionIcon: Icons.medical_services,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          for (final item in availableShopItems)
+      ..._cuidarElCuerpo(),
+    ]);
+  }
+
+  /// El servicio médico y los tratamientos (lib/cuerpo.dart).
+  List<Widget> _cuidarElCuerpo() {
+    final m = widget.manager;
+    final ServicioMedico s = m.servicioMedico;
+    final int rinde = (m.rendimientoDelServicio * 100).round();
+    return [
+      PanelCard(
+        key: const ValueKey('cl-servicio'),
+        etiqueta: 'Tu servicio médico',
+        icono: Icons.monitor_heart,
+        acento: s == ServicioMedico.ninguno ? null : AppColors.success,
+        children: [
+          Tx(
+            s == ServicioMedico.ninguno
+                ? 'Sin servicio médico: la edad y los golpes hacen su trabajo enteros.'
+                : '${nombreDelServicio(s)} · ${fmtDinero(costeDelServicio(s))}/mes · rinde al $rinde%',
+            style: AppTheme.body(
+                size: 12.5, color: s == ServicioMedico.ninguno ? AppColors.muted : AppColors.text, weight: FontWeight.w700),
+          ),
+          if (s != ServicioMedico.ninguno) ...[
+            const SizedBox(height: 2),
+            Tx(m.efectoDelServicioEnTexto, style: AppTheme.body(size: 11.5, color: AppColors.success)),
+          ],
+          const SizedBox(height: 4),
+          Tx('Necesita $kMesesParaConocerte meses contigo para rendir entero. Cambiar de servicio pierde la mitad de lo hecho.',
+              style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+          const SizedBox(height: 8),
+          for (final o in ServicioMedico.values)
+            if (o != s)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(children: [
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Tx(nombreDelServicio(o),
+                          style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+                      Tx(descripcionDelServicio(o), style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+                    ]),
+                  ),
+                  const SizedBox(width: 8),
+                  SizedBox(
+                    width: 96,
+                    child: GhostButton(
+                      label: o == ServicioMedico.ninguno ? 'Dejarlo' : '${fmtDinero(costeDelServicio(o))}/mes',
+                      height: 34,
+                      color: o != ServicioMedico.ninguno && m.money >= costeDelServicio(o) ? AppColors.gold : null,
+                      onPressed: m.money >= costeDelServicio(o)
+                          ? () => _recarga(() => _avisar(m.contratarServicio(o)))
+                          : null,
+                    ),
+                  ),
+                ]),
+              ),
+        ],
+      ),
+      PanelCard(
+        key: const ValueKey('cl-tratamientos'),
+        etiqueta: 'Tratamientos',
+        icono: Icons.medical_services,
+        children: [
+          Tx('Recuperan algo de lo que la edad y los golpes se llevan. Cada vez cuestan más, y el cuerpo no da para muchos.',
+              style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+          const SizedBox(height: 6),
+          for (final t in Tratamiento.values)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 5),
               child: Row(children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Tx(item.name, style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
-                    Tx(item.description, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+                    Tx(nombreDelTratamiento(t),
+                        style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+                    Tx(descripcionDelTratamiento(t), style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+                    Tx(m.lineaDelTratamiento(t), style: AppTheme.body(size: 11, color: AppColors.chalk)),
                   ]),
                 ),
                 const SizedBox(width: 8),
                 SizedBox(
-                  width: 86,
+                  width: 96,
                   child: GhostButton(
-                    label: fmtDinero(item.price),
+                    label: m.tratamientoAgotado(t) ? 'Agotado' : fmtDinero(m.precioDe(t)),
                     height: 34,
-                    color: m.money >= item.price ? AppColors.gold : null,
-                    onPressed: m.money >= item.price ? () => _buyItem(item) : null,
+                    color: m.puedeTratamiento(t) ? AppColors.gold : null,
+                    onPressed: m.puedeTratamiento(t) ? () => _recarga(() => _avisar(m.hacerTratamiento(t))) : null,
                   ),
                 ),
               ]),
             ),
-        ]),
+        ],
       ),
-    ]);
+    ];
   }
 
   Widget _appNegocios() {

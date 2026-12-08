@@ -1,0 +1,251 @@
+ES: Con lo de casa
+EN: With what you have at home
+PT: Com o que tem em casa
+
+ES: Campamento profesional
+EN: Professional camp
+PT: Campo profissional
+
+ES: Campamento de élite
+EN: Elite camp
+PT: Campo de elite
+
+ES: Sin reparar en gastos
+EN: No expense spared
+PT: Sem poupar gastos
+
+ES: Tu gimnasio y tus compañeros. No cuesta nada.
+EN: Your gym and your teammates. It costs nothing.
+PT: Sua academia e seus colegas. Não custa nada.
+
+ES: Dos sparrings de fuera que pelean como tu rival y un preparador físico.
+EN: Two outside sparring partners who fight like your opponent, and a strength coach.
+PT: Dois sparrings de fora que lutam como seu rival e um preparador físico.
+
+ES: Sparrings a medida, analista de vídeo, fisio diario y cocinero en el campamento.
+EN: Tailored sparring partners, a video analyst, a daily physio and a chef in camp.
+PT: Sparrings sob medida, analista de vídeo, fisioterapeuta diário e cozinheiro no campo.
+
+ES: Los mejores sparrings del mundo, un equipo de análisis, recuperación de primer nivel y todo lo que pidas.
+EN: The best sparring partners in the world, an analysis team, top-level recovery and anything you ask for.
+PT: Os melhores sparrings do mundo, uma equipe de análise, recuperação de primeiro nível e tudo o que pedir.
+
+ES: Nada de más.
+EN: Nothing extra.
+PT: Nada a mais.
+
+ES: +2% de forma la noche de la pelea.
+EN: +2% form on fight night.
+PT: +2% de forma na noite da luta.
+
+ES: +3,5% de forma; el analista te quita la mitad de lo que te tienen estudiado y llegas algo más fresco.
+EN: +3.5% form; the analyst takes away half of what they have studied on you and you arrive a bit fresher.
+PT: +3,5% de forma; o analista tira metade do que estudaram de você e você chega um pouco mais descansado.
+
+ES: +5% de forma; no te pillan nada de lo que tenían estudiado y llegas mucho más fresco.
+EN: +5% form; nothing they studied catches you and you arrive much fresher.
+PT: +5% de forma; nada do que estudaram te pega e você chega muito mais descansado.
+
+ES: Sin servicio médico
+EN: No medical service
+PT: Sem serviço médico
+
+ES: Fisio de confianza
+EN: Trusted physio
+PT: Fisioterapeuta de confiança
+
+ES: Equipo médico propio
+EN: Your own medical team
+PT: Equipe médica própria
+
+ES: Centro de alto rendimiento
+EN: High-performance center
+PT: Centro de alto rendimento
+
+ES: Te curas en la mutua y con lo que sepa tu entrenador.
+EN: You get treated by your health insurance and whatever your coach knows.
+PT: Você se trata pelo plano de saúde e com o que seu treinador souber.
+
+ES: Un fisioterapeuta que te conoce: descargas después de cada sesión y revisiones.
+EN: A physiotherapist who knows you: recovery work after every session and check-ups.
+PT: Um fisioterapeuta que te conhece: descargas depois de cada sessão e revisões.
+
+ES: Médico deportivo, fisio y preparador de prevención: cuello, articulaciones y pruebas cada mes.
+EN: Sports doctor, physio and prevention coach: neck, joints and tests every month.
+PT: Médico esportivo, fisioterapeuta e preparador de prevenção: pescoço, articulações e exames todo mês.
+
+ES: Lo de las estrellas: tu propio centro, con médicos, fisios, nutrición y seguimiento diario.
+EN: What the stars have: your own center, with doctors, physios, nutrition and daily monitoring.
+PT: O que as estrelas têm: seu próprio centro, com médicos, fisioterapeutas, nutrição e acompanhamento diário.
+
+ES: Rehabilitación de cuello y mandíbula
+EN: Neck and jaw rehabilitation
+PT: Reabilitação de pescoço e mandíbula
+
+ES: Reconstrucción física
+EN: Physical rebuild
+PT: Reconstrução física
+
+ES: Campaña de imagen
+EN: Image campaign
+PT: Campanha de imagem
+
+ES: Fortalecimiento del cuello, revisiones neurológicas y descanso pautado. Recupera +3 de barbilla máxima.
+EN: Neck strengthening, neurological check-ups and planned rest. Recovers +3 max chin.
+PT: Fortalecimento do pescoço, revisões neurológicas e descanso programado. Recupera +3 de queixo máximo.
+
+ES: Un bloque largo de fuerza y resistencia con especialistas. Recupera +2 de cardio y de pegada máximos.
+EN: A long strength and endurance block with specialists. Recovers +2 max cardio and max power.
+PT: Um bloco longo de força e resistência com especialistas. Recupera +2 de cardio e de pegada máximos.
+
+ES: Agencia, fotos y entrevistas en los grandes medios. +6 de carisma.
+EN: An agency, photo shoots and interviews in the big outlets. +6 charisma.
+PT: Agência, fotos e entrevistas nos grandes veículos. +6 de carisma.
+
+ES: Aún no te conocen: el primer mes no se nota.
+EN: They don't know you yet: the first month makes no difference.
+PT: Ainda não te conhecem: o primeiro mês não se nota.
+
+ES: Frena el {0}% del declive de la edad{1}.
+EN: Slows {0}% of the decline with age{1}.
+PT: Freia {0}% do declínio da idade{1}.
+
+ES: punto
+EN: point
+PT: ponto
+
+ES: puntos
+EN: points
+PT: pontos
+
+ES:  y cada nocaut te quita {0} {1} menos de barbilla
+EN:  and each knockout takes {0} fewer chin {1}
+PT:  e cada nocaute te tira {0} {1} a menos de queixo
+
+ES: No te llega para pagar un mes (${0}).
+EN: You can't afford a month (${0}).
+PT: Não dá para pagar um mês (${0}).
+
+ES: Dejas a tu {0}. Lo que habías construido se pierde.
+EN: You let go of your {0}. What you had built is lost.
+PT: Você dispensa seu {0}. O que tinha construído se perde.
+
+ES: {0}: ${1} al mes. En {2} meses te conocerán a fondo.
+EN: {0}: ${1} a month. In {2} months they will know you inside out.
+PT: {0}: ${1} por mês. Em {2} meses vão te conhecer a fundo.
+
+ES: Servicio médico
+EN: Medical service
+PT: Serviço médico
+
+ES: No has podido pagar a tu {0} y se ha ido. Lo que habían construido contigo se pierde.
+EN: You couldn't pay your {0} and they left. What they had built with you is lost.
+PT: Você não conseguiu pagar seu {0} e ele foi embora. O que tinham construído com você se perde.
+
+ES: Ya no peleas.
+EN: You don't fight anymore.
+PT: Você não luta mais.
+
+ES: Ya no da más de sí: el cuerpo no responde a otra vez.
+EN: It has nothing more to give: your body won't respond to another round.
+PT: Já não rende mais: o corpo não responde a mais uma vez.
+
+ES: Con la pelea contra {0} firmada no llegarías: hazlo después.
+EN: With the fight against {0} signed you wouldn't make it: do it afterwards.
+PT: Com a luta contra {0} assinada você não chegaria: faça depois.
+
+ES: Cuesta ${0} y no te llega.
+EN: It costs ${0} and you can't afford it.
+PT: Custa ${0} e não dá.
+
+ES: Hecho {0} de {1}
+EN: Done {0} of {1}
+PT: Feito {0} de {1}
+
+ES: {0} días sin entrenar
+EN: {0} days without training
+PT: {0} dias sem treinar
+
+ES: Tratamientos
+EN: Treatments
+PT: Tratamentos
+
+ES: {0} se toma {1} días para un tratamiento: {2}.
+EN: {0} takes {1} days off for a treatment: {2}.
+PT: {0} tira {1} dias para um tratamento: {2}.
+
+ES: {0}: {1} días sin entrenar. Vuelves con el cuerpo más entero.
+EN: {0}: {1} days without training. You come back with your body more intact.
+PT: {0}: {1} dias sem treinar. Você volta com o corpo mais inteiro.
+
+ES: {0}: hecho.
+EN: {0}: done.
+PT: {0}: feito.
+
+ES: Lo pagado, pagado está: solo se puede subir.
+EN: What's paid is paid: you can only go up.
+PT: O que está pago, está pago: só dá para subir.
+
+ES: Campamento
+EN: Camp
+PT: Campo
+
+ES: {0} monta un {1} para su pelea contra {2}.
+EN: {0} sets up a {1} for the fight against {2}.
+PT: {0} monta um {1} para a luta contra {2}.
+
+ES: {0}: ${1}. Los sparrings llegan esta semana.
+EN: {0}: ${1}. The sparring partners arrive this week.
+PT: {0}: ${1}. Os sparrings chegam esta semana.
+
+ES: Tu servicio médico
+EN: Your medical service
+PT: Seu serviço médico
+
+ES: Sin servicio médico: la edad y los golpes hacen su trabajo enteros.
+EN: No medical service: age and punishment do their full work.
+PT: Sem serviço médico: a idade e os golpes fazem todo o seu trabalho.
+
+ES: {0} · {1}/mes · rinde al {2}%
+EN: {0} · {1}/month · working at {2}%
+PT: {0} · {1}/mês · rendendo a {2}%
+
+ES: rinde al {0}%
+EN: working at {0}%
+PT: rendendo a {0}%
+
+ES: Necesita {0} meses contigo para rendir entero. Cambiar de servicio pierde la mitad de lo hecho.
+EN: It needs {0} months with you to work fully. Changing service loses half of what was built.
+PT: Precisa de {0} meses com você para render por completo. Trocar de serviço perde metade do que foi feito.
+
+ES: Recuperan algo de lo que la edad y los golpes se llevan. Cada vez cuestan más, y el cuerpo no da para muchos.
+EN: They win back some of what age and punishment take away. Each one costs more, and the body can't take many.
+PT: Recuperam algo do que a idade e os golpes levam. Cada vez custam mais, e o corpo não aguenta muitos.
+
+ES: Agotado
+EN: Used up
+PT: Esgotado
+
+ES: Campamento con lo de casa. ¿Traer sparrings y equipo?
+EN: Camp with what you have at home. Bring in sparring partners and staff?
+PT: Campo com o que tem em casa. Trazer sparrings e equipe?
+
+ES: {0} · {1} días trabajado{2}
+EN: {0} · {1} days of work{2}
+PT: {0} · {1} dias trabalhados{2}
+
+ES: PREPARAR LA PELEA
+EN: PREPARE THE FIGHT
+PT: PREPARAR A LUTA
+
+ES: Lo que te gastas sale de tu bolsillo ahora y se nota en la forma de esa noche. Hacen falta {0} días de campamento para que rinda entero; lo pagado no se devuelve.
+EN: What you spend comes out of your pocket now and shows in your form that night. It takes {0} days of camp to pay off fully; what you pay is not refunded.
+PT: O que você gasta sai do seu bolso agora e se nota na forma daquela noite. São precisos {0} dias de campo para render por completo; o que foi pago não é devolvido.
+
+ES: Pagado
+EN: Paid
+PT: Pago
+
+ES: Dejarlo
+EN: Drop it
+PT: Largar

@@ -1,4 +1,3 @@
-import 'fighter.dart';
 
 class Sponsor {
   String name;
@@ -35,53 +34,5 @@ List<Cornerman> availableCorners = [
   Cornerman("Esquina Legendaria", "El mejor equipo del mundo. Te curan como por arte de magia.", 12000, 25, 35),
 ];
 
-class ShopItem {
-  String name;
-  String description;
-  int price;
-  Function(Fighter) applyEffect;
-
-  ShopItem(this.name, this.description, this.price, this.applyEffect);
-}
-
-List<ShopItem> availableShopItems = [
-  ShopItem(
-    "Campamento en Altitud", 
-    "Sube +5 de Cardio de forma permanente.", 
-    3000, 
-    (f) => f.cardio = (f.cardio + 5).clamp(1, f.maxCardio)
-  ),
-  ShopItem(
-    "Campaña de Marketing", 
-    "Aumenta tu Atractivo Comercial (+10 Carisma).", 
-    5000, 
-    (f) => f.charisma = (f.charisma + 10).clamp(1, 100)
-  ),
-  // --- NUEVO: CIRUGÍAS PARA RECUPERAR DAÑO PERMANENTE ---
-  ShopItem(
-    "Cirugía Maxilofacial Premium", 
-    "Restaura tu Límite Máximo de Barbilla (+2 maxChin).", 
-    15000, 
-    (f) {
-      f.maxChin = (f.maxChin + 2).clamp(1, 100);
-      f.chin = (f.chin + 2).clamp(1, f.maxChin);
-    }
-  ),
-  ShopItem(
-    "Terapia de Células Madre", 
-    "Restaura Límite de Cardio y Poder (+2 Máximos).", 
-    20000, 
-    (f) {
-      f.maxCardio = (f.maxCardio + 2).clamp(1, 100);
-      f.cardio = (f.cardio + 2).clamp(1, f.maxCardio);
-      f.maxPower = (f.maxPower + 2).clamp(1, 100);
-      f.power = (f.power + 2).clamp(1, f.maxPower);
-    }
-  ),
-  ShopItem(
-    "Psicólogo Deportivo", 
-    "Sube tu Moral al 100%.", 
-    2500, 
-    (f) => f.morale = 100
-  ),
-];
+// La vieja lista de la clínica (+2 de barbilla por 15.000, +5 de cardio por
+// 3.000, sin límite) se quitó en diciembre de 2026: ahora es lib/cuerpo.dart.

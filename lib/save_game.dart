@@ -42,6 +42,7 @@ import 'prensa.dart';
 import 'league.dart';
 import 'agent.dart';
 import 'shop.dart';
+import 'cuerpo.dart';
 import 'gym.dart';
 import 'world_sim.dart';
 
@@ -761,6 +762,8 @@ class SaveGame {
             'nacional': m.scheduledFight!.nacional,
             'plan': m.scheduledFight!.plan,
             'avancesConPlan': m.scheduledFight!.avancesConPlan,
+            'campamento': m.scheduledFight!.campamento,
+            'avancesConCampamento': m.scheduledFight!.avancesConCampamento,
             'rivalLiga': m.scheduledFight!.rivalLiga,
           },
     // Ofertas pendientes. Menos grave que perder la pelea firmada —se acaban
@@ -886,6 +889,10 @@ class SaveGame {
     'rivalMotivado': m.rivalMotivado,
     'cabezaEnCasa': m.cabezaEnCasa,
     'campamentoFuera': m.campamentoFuera?.index,
+    'servicioMedico': m.servicioMedico.name,
+    'mesesConElServicio': m.mesesConElServicio,
+    'tratamientosHechos': m.tratamientosHechos,
+    'declivePendiente': m.declivePendiente,
     'duelos': m.duelosDeEntrenador,
     'guiaEntrenador': m.guiaEntrenadorVista,
     'peleadorDelMes': m.ultimoPeleadorDelMes,
@@ -1414,6 +1421,13 @@ class SaveGame {
     m.campamentoFuera = campFuera == null || campFuera < 0 || campFuera >= DestinoDeCampamento.values.length
         ? null
         : DestinoDeCampamento.values[campFuera];
+    m.servicioMedico =
+        ServicioMedico.values.where((x) => x.name == d['servicioMedico']).firstOrNull ?? ServicioMedico.ninguno;
+    m.mesesConElServicio = (d['mesesConElServicio'] as num?)?.toInt() ?? 0;
+    m.tratamientosHechos = {
+      for (final e in ((d['tratamientosHechos'] as Map?) ?? const {}).entries) '${e.key}': (e.value as num).toInt(),
+    };
+    m.declivePendiente = (d['declivePendiente'] as num?)?.toDouble() ?? 0;
     m.conocimientoTecho = {
       for (final e in ((d['conocimientoTecho'] as Map?) ?? const {}).entries)
         '${e.key}': (e.value as num).toInt(),
@@ -1616,6 +1630,8 @@ class SaveGame {
         ..nacional = sf['nacional'] == true
         ..plan = _i(sf['plan'], -1)
         ..avancesConPlan = _i(sf['avancesConPlan'], 0)
+        ..campamento = _i(sf['campamento'], 0)
+        ..avancesConCampamento = _i(sf['avancesConCampamento'], 0)
         ..rivalLiga = sf['rivalLiga'] as String? ?? '';
     }
 

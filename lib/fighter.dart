@@ -993,17 +993,19 @@ class Fighter {
   ///
   /// Ahora cuesta 5, y más si el cuerpo es frágil. Seis o siete nocauts
   /// serios acaban con una carrera, que es lo que pasa en la realidad.
-  void takePermanentDamage(int severity) {
+  /// [alivio] son los puntos que se ahorra con el servicio médico
+  /// (lib/cuerpo.dart): nunca menos de uno.
+  void takePermanentDamage(int severity, {int alivio = 0}) {
     // injuryProneness es RESISTENCIA (45-85): un cuerpo de cristal se lleva
     // la peor parte de cada golpe que no olvida.
     final int extra = injuryProneness >= 70 ? 0 : (injuryProneness >= 55 ? 1 : 2);
     if (severity == 1) { // KO brutal
-      final int coste = 5 + extra;
+      final int coste = max(1, 5 + extra - alivio);
       maxChin = (maxChin - coste).clamp(1, 100);
       chin = (chin - coste).clamp(1, maxChin);
       morale = (morale - 15).clamp(0, 100);
     } else if (severity == 2) { // Sumisión con lesión
-      final int coste = 4 + extra;
+      final int coste = max(1, 4 + extra - alivio);
       maxPower = (maxPower - coste).clamp(1, 100);
       power = (power - coste).clamp(1, maxPower);
       morale = (morale - 15).clamp(0, 100);
