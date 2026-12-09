@@ -291,6 +291,33 @@ class MarcaDeEleccion extends StatelessWidget {
   Widget build(BuildContext context) => _Marca(activa: activa, lado: lado);
 }
 
+/// La casilla de marcar varias (qué entrenar): la pieza con el corte de las
+/// tarjetas, rellena del color de tu promotora al marcarla.
+class CasillaDeMarca extends StatelessWidget {
+  final bool marcada;
+  final bool activa;
+  final double lado;
+  const CasillaDeMarca({super.key, required this.marcada, this.activa = true, this.lado = 18});
+
+  @override
+  Widget build(BuildContext context) {
+    final skin = AppTheme.skin;
+    return Container(
+      width: lado,
+      height: lado,
+      alignment: Alignment.center,
+      decoration: ShapeDecoration(
+        color: marcada ? skin.primary : Colors.transparent,
+        shape: CorteBorder(
+            cut: lado * 0.32,
+            side: BorderSide(
+                color: marcada ? skin.primary : (activa ? AppColors.muted : AppColors.border), width: 1.5)),
+      ),
+      child: marcada ? Icon(Icons.check, size: lado * 0.75, color: skin.onPrimary) : null,
+    );
+  }
+}
+
 class _Marca extends StatelessWidget {
   final bool activa;
   final double lado;
@@ -899,12 +926,26 @@ class EmptyNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // El hueco vacío también lleva la marca: el icono en el octógono del
+    // emblema, apagado, y el texto a una medida que se lee de un vistazo.
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 12),
+      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icono, color: AppColors.faint, size: 26),
-        const SizedBox(height: 8),
-        Tx(texto, textAlign: TextAlign.center, style: AppTheme.body(size: 13, color: AppColors.muted)),
+        Container(
+          width: 48,
+          height: 48,
+          alignment: Alignment.center,
+          decoration: ShapeDecoration(
+            color: Marca.tinta,
+            shape: OctagonBorder(cut: 14, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.3), width: 1.5)),
+          ),
+          child: Icon(icono, color: AppColors.gold.withValues(alpha: 0.65), size: 22),
+        ),
+        const SizedBox(height: 10),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 300),
+          child: Tx(texto, textAlign: TextAlign.center, style: AppTheme.body(size: 13, color: AppColors.muted, height: 1.4)),
+        ),
       ]),
     );
   }

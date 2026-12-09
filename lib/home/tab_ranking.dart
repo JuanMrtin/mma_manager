@@ -140,17 +140,47 @@ extension _TabRanking on _HomeScreenState {
                     : f.wins < 5
                         ? ('Para que te llame: cinco victorias en tu carrera (llevas ${f.wins}).', AppColors.gold)
                         : ('Demasiadas derrotas para un prospecto: la Contender ya no te llamará.', AppColors.muted);
+    // Lo que pide, uno a uno, con lo que llevas tú: se ve de un vistazo qué falta.
+    final int maxDerrotas = 3 + m.contendersPerdidas;
+    final bool abierta = !m.ganasteLaContender && !m.estuvisteEnLaUfa;
+    Widget requisito(String texto, String llevas, bool cumple) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Row(children: [
+            Container(
+              width: 20,
+              height: 20,
+              alignment: Alignment.center,
+              decoration: ShapeDecoration(
+                color: cumple ? AppColors.success.withValues(alpha: 0.18) : AppColors.surface,
+                shape: OctagonBorder(
+                    cut: 6, side: BorderSide(color: cumple ? AppColors.success : AppColors.borderStrong, width: 1.3)),
+              ),
+              child: Icon(cumple ? Icons.check : Icons.close, size: 13, color: cumple ? AppColors.success : AppColors.muted),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Tx(texto,
+                  style: AppTheme.body(size: 13, color: cumple ? AppColors.text : AppColors.silver, weight: FontWeight.w600)),
+            ),
+            Tx(llevas, style: AppTheme.stat(size: 13, color: cumple ? AppColors.success : AppColors.gold)),
+          ]),
+        );
     return [
-      OctaCard(
+      PanelCard(
         key: const Key('panelContender'),
-        margin: const EdgeInsets.only(bottom: AppSpace.md),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Tx('Cómo se entra', style: AppTheme.body(size: 15, color: AppColors.text, weight: FontWeight.w800)),
-          const SizedBox(height: 6),
-          Tx('No tiene plantilla. Cada verano llama a los prospectos que vienen ganando en las ligas por debajo de las '
-              'grandes: dos victorias seguidas, cinco en la carrera y tres derrotas como mucho. El que gana firma con '
-              'la UFA; el que pierde vuelve a su liga, y con otra racha puede volver.',
+        etiqueta: 'Cómo se entra',
+        icono: Icons.how_to_reg,
+        acento: AppColors.gold,
+        children: [
+          Tx('No tiene plantilla: cada verano llama a los prospectos que vienen ganando por debajo de las grandes. '
+              'El que gana firma con la UFA; el que pierde vuelve a su liga y, con otra racha, puede volver.',
               style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+          if (abierta) ...[
+            const SizedBox(height: 8),
+            requisito('$racha victorias seguidas', '${f.winStreak}/$racha', f.winStreak >= racha),
+            requisito('Cinco victorias en tu carrera', '${f.wins}/5', f.wins >= 5),
+            requisito('$maxDerrotas derrotas como mucho', '${f.losses}', f.losses <= maxDerrotas),
+          ],
           const SizedBox(height: 10),
           Tx(estado, style: AppTheme.body(size: 13, color: color, weight: FontWeight.w700)),
           if (m.contendersPerdidas > 0) ...[
@@ -158,16 +188,22 @@ extension _TabRanking on _HomeScreenState {
             Tx(m.contendersPerdidas == 1 ? 'Ya la perdiste una vez.' : 'Ya la has perdido ${m.contendersPerdidas} veces.',
                 style: AppTheme.body(size: 12, color: AppColors.muted)),
           ],
-        ]),
+        ],
       ),
-      OctaCard(
-        child: noches.isEmpty
-            ? const EmptyNote(icono: Icons.star_outline, texto: 'Aún no ha habido ninguna noche de la Contender en tu peso.')
-            : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Tx('Las últimas noches', style: AppTheme.body(size: 15, color: AppColors.text, weight: FontWeight.w800)),
-                const SizedBox(height: 6),
-                for (final c in noches) _filaContender(c),
-              ]),
+      PanelCard(
+        etiqueta: 'Las últimas noches',
+        icono: Icons.star,
+        acento: AppColors.gold,
+        extra: noches.isEmpty ? null : nombrePeso(f.weightClass),
+        children: [
+          if (noches.isEmpty)
+            const EmptyNote(icono: Icons.star_outline, texto: 'Aún no ha habido ninguna noche de la Contender en tu peso.')
+          else
+            for (int i = 0; i < noches.length; i++) ...[
+              if (i > 0) const Divider(height: 1),
+              _filaContender(noches[i]),
+            ],
+        ],
       ),
     ];
   }
@@ -175,23 +211,33 @@ extension _TabRanking on _HomeScreenState {
   Widget _filaContender(CombateDeContender c) {
     String siglas(String acr) => availableLeagues.where((l) => l.acronym == acr).firstOrNull?.siglas ?? acr;
     final String de = c.ligaGanador.isEmpty ? '' : ' (${siglas(c.ligaGanador)})';
+    // El ganador arriba, a quién y cómo debajo, y a la derecha si firmó.
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SizedBox(
           width: 42,
-          child: Tx('${c.ano}', style: AppTheme.stat(size: 13, color: c.jugador ? AppTheme.skin.ink : AppColors.muted)),
+          child: Text('${c.ano}', style: AppTheme.stat(size: 13, color: c.jugador ? AppColors.gold : AppColors.muted)),
         ),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Tx('${c.ganador}$de, ${c.record}',
-                style: AppTheme.body(size: 13, color: c.jugador ? AppTheme.skin.ink : AppColors.text, weight: FontWeight.w700)),
-            Tx(c.contrato
-                    ? 'Gana a ${c.perdedor} por ${c.metodo} en el ${c.asalto} y firma con la UFA'
-                    : 'Gana a ${c.perdedor} por ${c.metodo} en el ${c.asalto}, pero se queda sin contrato',
-                style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+            Tx('${c.ganador}$de',
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.body(size: 13, color: c.jugador ? AppColors.gold : AppColors.text, weight: FontWeight.w700)),
+            const SizedBox(height: 1),
+            Tx('a ${c.perdedor} · ${c.metodo} · R${c.asalto}',
+                maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
           ]),
         ),
+        const SizedBox(width: 8),
+        Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          Text(c.record, style: AppTheme.stat(size: 13, color: AppColors.chalk)),
+          const SizedBox(height: 3),
+          c.contrato
+              ? const TagChip('Firma', color: AppColors.gold, icono: Icons.edit_note)
+              : const TagChip('Sin contrato', color: AppColors.muted),
+        ]),
       ]),
     );
   }

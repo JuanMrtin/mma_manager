@@ -501,3 +501,54 @@ PT: POR MÊS
 ES: Nivel {0}  ·  {1}/mes  ·  {2} coach  ·  {3} equipos
 EN: Level {0}  ·  {1}/month  ·  {2} coach  ·  {3} pieces of equipment
 PT: Nível {0}  ·  {1}/mês  ·  {2} treinador  ·  {3} equipamentos
+
+# Diseño: la cabecera del patrimonio
+ES: Lista
+EN: List
+PT: Lista
+
+ES: Eres el más rico del MMA. Ahora, que no te alcancen.
+EN: You are the richest in MMA. Now, don't let them catch you.
+PT: Você é o mais rico do MMA. Agora, não deixe que te alcancem.
+
+ES: Para subir al puesto {0}: {1}
+EN: To climb to number {0}: {1}
+PT: Para subir ao posto {0}: {1}
+
+ES: Para entrar en la lista: {0}
+EN: To make the list: {0}
+PT: Para entrar na lista: {0}
+
+# Diseño: el panel de la Contender
+ES: No tiene plantilla: cada verano llama a los prospectos que vienen ganando por debajo de las grandes. El que gana firma con la UFA; el que pierde vuelve a su liga y, con otra racha, puede volver.
+EN: It has no roster: every summer it calls up the prospects who keep winning below the big leagues. The winner signs with the UFA; the loser goes back to their league and, with another streak, can return.
+PT: Não tem elenco: todo verão chama os prospectos que vêm vencendo abaixo das grandes. Quem vence assina com a UFA; quem perde volta para sua liga e, com outra sequência, pode voltar.
+
+ES: {0} victorias seguidas
+EN: {0} wins in a row
+PT: {0} vitórias seguidas
+
+ES: Cinco victorias en tu carrera
+EN: Five career wins
+PT: Cinco vitórias na carreira
+
+ES: {0} derrotas como mucho
+EN: {0} losses at most
+PT: {0} derrotas no máximo
+
+ES: a {0} · {1} · R{2}
+EN: over {0} · {1} · R{2}
+PT: sobre {0} · {1} · R{2}
+
+ES: Firma
+EN: Signs
+PT: Assina
+
+# Diseño: la nota del inicio
+ES: queda 1 pelea de contrato
+EN: 1 fight left on your contract
+PT: resta 1 luta de contrato
+
+ES: quedan {0} peleas de contrato
+EN: {0} fights left on your contract
+PT: restam {0} lutas de contrato

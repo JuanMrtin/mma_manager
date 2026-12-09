@@ -318,8 +318,7 @@ extension _InicioEntrenador on _HomeScreenState {
                                     color: elegidas.contains(k) ? AppTheme.skin.ink : AppColors.border, width: 3)),
                           ),
                           child: Row(children: [
-                            Icon(elegidas.contains(k) ? Icons.check_box : Icons.check_box_outline_blank,
-                                size: 18, color: elegidas.contains(k) ? AppTheme.skin.ink : AppColors.muted),
+                            CasillaDeMarca(marcada: elegidas.contains(k)),
                             const SizedBox(width: 10),
                             Expanded(
                               child: Tx(kSubSkillNames[k] ?? k,

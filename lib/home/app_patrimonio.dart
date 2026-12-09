@@ -8,7 +8,7 @@ extension _AppPatrimonio on _HomeScreenState {
     final m = widget.manager;
     final (List<Fortuna> lista, int puesto) = m.listaDeLosMasRicos();
     return _pagina([
-      _cabeceraPatrimonio(puesto),
+      _cabeceraPatrimonio(lista, puesto),
       _seccionCasa(),
       _seccionExtras(),
       if (!m.entrenando) _seccionTuGente(),
@@ -18,27 +18,90 @@ extension _AppPatrimonio on _HomeScreenState {
     ]);
   }
 
-  Widget _cabeceraPatrimonio(int puesto) {
+  /// Lo que vales, sobre el fuego de oro, con tu puesto en la lista y a quién
+  /// tienes delante: la meta siempre a la vista.
+  Widget _cabeceraPatrimonio(List<Fortuna> lista, int puesto) {
     final m = widget.manager;
-    return OctaCard(
+    final int yo = m.patrimonioNeto;
+    final bool enLista = puesto >= 1 && puesto <= 10;
+    // A quién hay que pasar: el de delante si ya estás dentro; el décimo si no.
+    final Fortuna? delante = puesto == 1
+        ? null
+        : (enLista ? lista[puesto - 2] : (lista.length >= 10 ? lista[9] : null));
+    final int falta = delante == null ? 0 : (delante.dinero - yo + 1).clamp(0, 1 << 40);
+    final double avance = delante == null || delante.dinero <= 0 ? 1 : (yo / delante.dinero).clamp(0.0, 1.0);
+    return Padding(
       key: const Key('patrimonioNeto'),
-      margin: const EdgeInsets.only(bottom: AppSpace.md),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Tx('Lo que vales', style: AppTheme.body(size: 12.5, color: AppColors.muted)),
-        const SizedBox(height: 2),
-        Tx(fmtDinero(m.patrimonioNeto), style: AppTheme.stat(size: 30, color: AppColors.gold)),
-        const SizedBox(height: 4),
-        Tx('Dinero, tu casa a precio de venta y lo invertido.', style: AppTheme.body(size: 11.5, color: AppColors.muted)),
-        const SizedBox(height: 8),
-        Tx(
-            puesto >= 1 && puesto <= 10
-                ? 'Puesto $puesto en la lista de los más ricos del MMA'
-                : puesto > 10
-                    ? 'Puesto $puesto en la lista de los más ricos del MMA: entran los diez primeros'
-                    : 'Aún no cuentas en la lista de los más ricos del MMA',
-            style: AppTheme.body(
-                size: 12.5, color: puesto >= 1 && puesto <= 10 ? AppColors.success : AppColors.text, weight: FontWeight.w700)),
-      ]),
+      padding: const EdgeInsets.only(bottom: AppSpace.md),
+      child: ClipPath(
+        clipper: const ShapeBorderClipper(shape: CorteBorder(cut: AppCut.hero)),
+        child: FondoMarca(
+          foco: const Alignment(0.7, -0.4),
+          piel: AppColors.gold,
+          child: Container(
+            decoration: ShapeDecoration(
+              shape: CorteBorder(cut: AppCut.hero, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.6), width: 1.5)),
+            ),
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Tx('Lo que vales'.toUpperCase(), style: AppTheme.label(size: 10, color: AppColors.chalk)),
+                    const SizedBox(height: 2),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(fmtDinero(yo), style: AppTheme.stat(size: 38, color: AppColors.gold)),
+                    ),
+                    Tx('Dinero, tu casa a precio de venta y lo invertido.',
+                        style: AppTheme.body(size: 11.5, color: AppColors.silver)),
+                  ]),
+                ),
+                const SizedBox(width: 10),
+                // El puesto, en el octógono del emblema.
+                Container(
+                  width: 58,
+                  height: 58,
+                  alignment: Alignment.center,
+                  decoration: ShapeDecoration(
+                    gradient: enLista ? Marca.metal : null,
+                    color: enLista ? null : Marca.tinta,
+                    shape: OctagonBorder(
+                        cut: 17, side: BorderSide(color: enLista ? Marca.tinta : AppColors.borderStrong, width: 2)),
+                  ),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Text(puesto >= 1 ? '#$puesto' : '-',
+                        style: AppTheme.stat(size: 20, color: enLista ? Marca.tinta : AppColors.silver)),
+                    Tx('Lista'.toUpperCase(), style: AppTheme.label(size: 7.5, color: enLista ? Marca.tinta : AppColors.muted)),
+                  ]),
+                ),
+              ]),
+              const SizedBox(height: 12),
+              if (puesto == 1)
+                Tx('Eres el más rico del MMA. Ahora, que no te alcancen.',
+                    style: AppTheme.body(size: 12.5, color: AppColors.gold, weight: FontWeight.w700))
+              else if (delante != null) ...[
+                Row(children: [
+                  Expanded(
+                    child: Tx(
+                        enLista ? 'Para subir al puesto ${puesto - 1}: ${delante.nombre}' : 'Para entrar en la lista: ${delante.nombre}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.body(size: 12, color: AppColors.chalk, weight: FontWeight.w600)),
+                  ),
+                  const SizedBox(width: 8),
+                  Text('-${fmtDinero(falta)}', style: AppTheme.stat(size: 13, color: AppColors.gold)),
+                ]),
+                const SizedBox(height: 6),
+                GlowBar(value: avance, color: AppColors.gold, height: 6),
+              ] else
+                Tx('Aún no cuentas en la lista de los más ricos del MMA',
+                    style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
+            ]),
+          ),
+        ),
+      ),
     );
   }
 
@@ -241,20 +304,28 @@ extension _AppPatrimonio on _HomeScreenState {
   }
 
   Widget _seccionLista(List<Fortuna> lista, int puesto) {
-    Widget fila(int n, Fortuna x) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
+    // La tuya, en una banda de oro; el podio, con el número en oro.
+    Widget fila(int n, Fortuna x) => Container(
+          margin: const EdgeInsets.symmetric(vertical: 1.5),
+          padding: const EdgeInsets.symmetric(vertical: 4.5, horizontal: 6),
+          decoration: x.tuya
+              ? ShapeDecoration(
+                  color: AppColors.gold.withValues(alpha: 0.12),
+                  shape: CintaBorder(caida: 6, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.6))),
+                )
+              : null,
           child: Row(children: [
             SizedBox(
               width: 30,
-              child: Tx('$n', style: AppTheme.stat(size: 14, color: x.tuya ? AppTheme.skin.ink : AppColors.muted)),
+              child: Text('$n', style: AppTheme.stat(size: 14, color: x.tuya || n <= 3 ? AppColors.gold : AppColors.muted)),
             ),
             Expanded(
               child: Tx(x.liga.isEmpty ? x.nombre : '${x.nombre} (${x.liga})',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTheme.body(size: 13, color: x.tuya ? AppTheme.skin.ink : AppColors.text, weight: FontWeight.w700)),
+                  style: AppTheme.body(size: 13, color: x.tuya ? AppColors.gold : AppColors.text, weight: FontWeight.w700)),
             ),
-            Tx(fmtDinero(x.dinero), style: AppTheme.stat(size: 13, color: x.tuya ? AppTheme.skin.ink : AppColors.gold)),
+            Text(fmtDinero(x.dinero), style: AppTheme.stat(size: 13, color: x.tuya ? AppColors.gold : AppColors.chalk)),
           ]),
         );
     final m = widget.manager;

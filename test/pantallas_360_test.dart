@@ -405,6 +405,22 @@ void _pruebas() {
     }
   });
 
+  // Cada pestaña de arriba abajo: lo que queda por debajo del primer
+  // pantallazo también tiene que caber y verse.
+  testWidgets('pestañas, de arriba abajo', (t) async {
+    final Manager m = _mgr();
+    await _montar(t, HomeScreen(manager: m));
+    for (final String pestana in ['INICIO', 'PELEADOR', 'GIMNASIO']) {
+      await t.tap(find.text(_t(pestana)));
+      await t.pump(const Duration(milliseconds: 400));
+      for (int i = 1; i <= 4; i++) {
+        await t.dragFrom(const Offset(180, 450), const Offset(0, -420));
+        await t.pumpAndSettle();
+        await _sinDesbordes(t, '$pestana abajo $i');
+      }
+    }
+  });
+
   // El gimnasio y el staff se eligen en una hoja de la casa, no en el
   // desplegable de Material: se abre, se elige y queda puesto.
   testWidgets('gimnasio: el selector de staff', (t) async {

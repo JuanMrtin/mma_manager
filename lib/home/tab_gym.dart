@@ -497,9 +497,7 @@ extension _TabGym on _HomeScreenState {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(children: [
-          Icon(marcada ? Icons.check_box : Icons.check_box_outline_blank,
-              size: 18,
-              color: marcada ? AppTheme.skin.ink : (puede ? AppColors.muted : AppColors.border)),
+          CasillaDeMarca(marcada: marcada, activa: puede),
           const SizedBox(width: 9),
           Expanded(
             flex: 5,

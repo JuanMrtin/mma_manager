@@ -58,7 +58,11 @@ extension _TabInicio on _HomeScreenState {
                 const SizedBox.shrink()
               else if (m.fightsLeftOnContract > 0 && m.currentOffer == null) ...[
                 _notaEstado(Icons.hourglass_empty,
-                    m.entrenando ? '${f.name} entrena. Su promotora aún no le ha ofrecido pelea.' : t('waitingCall')),
+                    m.entrenando ? '${f.name} entrena. Su promotora aún no le ha ofrecido pelea.' : t('waitingCall'),
+                    detalle: m.currentLeague == null
+                        ? null
+                        // Dos trozos pegados: el segundo, traducido por su lado.
+                        : '${m.currentLeague!.siglas} · ${traducir(m.fightsLeftOnContract == 1 ? 'queda 1 pelea de contrato' : 'quedan ${m.fightsLeftOnContract} peleas de contrato')}'),
                 if (m.puedesLlamarAlAgente)
                   Padding(
                     padding: const EdgeInsets.only(top: 10),
@@ -458,14 +462,33 @@ extension _TabInicio on _HomeScreenState {
     );
   }
 
-  Widget _notaEstado(IconData icono, String texto) {
+  /// Mientras no pasa nada: el icono en su octógono, lo que toca y, debajo,
+  /// cómo va el contrato.
+  Widget _notaEstado(IconData icono, String texto, {String? detalle}) {
     return OctaCard(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
       color: AppColors.surface,
       child: Row(children: [
-        Icon(icono, color: AppColors.muted, size: 18),
-        const SizedBox(width: 10),
-        Expanded(child: Tx(texto, style: AppTheme.body(size: 12.5, color: AppColors.muted))),
+        Container(
+          width: 36,
+          height: 36,
+          alignment: Alignment.center,
+          decoration: ShapeDecoration(
+            color: Marca.tinta,
+            shape: OctagonBorder(cut: 10.5, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.35), width: 1.3)),
+          ),
+          child: Icon(icono, color: AppColors.gold.withValues(alpha: 0.75), size: 18),
+        ),
+        const SizedBox(width: 11),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Tx(texto, style: AppTheme.body(size: 12.5, color: AppColors.chalk, weight: FontWeight.w500)),
+            if (detalle != null) ...[
+              const SizedBox(height: 2),
+              Tx(detalle, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+            ],
+          ]),
+        ),
       ]),
     );
   }
