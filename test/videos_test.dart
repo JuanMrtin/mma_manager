@@ -134,7 +134,16 @@ void main() {
     expect(normal.videos.any((x) => x.titulo.contains('GOAT') && x.sobreTi && x.canal != kIdMmarc), isFalse);
   });
 
-  test('las visitas crecen con el tiempo, más deprisa al principio', () {
+  test('al sembrar, ningún canal se abre vacío', () {
+    final Random r = Random(3);
+    final Tubo t = Tubo()..sembrar(_mundo(2026 * 360), Variador({}, r), r);
+    for (final c in kCanales) {
+      expect(t.videos.where((x) => x.canal == c.id), isNotEmpty, reason: c.id);
+    }
+    expect(t.nuevosSobreTi(), 0, reason: 'lo sembrado no avisa');
+  });
+
+    test('las visitas crecen con el tiempo, más deprisa al principio', () {
     final Tubo t = _unAno();
     final Video x = t.videos.firstWhere((v) => v.canal == kIdMmarc);
     final int d0 = x.visitasA(x.dia), d7 = x.visitasA(x.dia + 7), d30 = x.visitasA(x.dia + 30), d300 = x.visitasA(x.dia + 300);

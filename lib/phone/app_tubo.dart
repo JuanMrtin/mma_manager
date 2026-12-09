@@ -578,14 +578,16 @@ class _PaginaVideoState extends State<PaginaVideo> {
                 const SizedBox(height: 14),
                 // El canal.
                 Row(children: [
-                  _tocable(
+                  Expanded(
+                    child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: _tocable(
                     key: const Key('canalDelVideo'),
                     onTap: () => _abrirCanal(context, m, c, alCambiar: widget.alCambiar, alVolver: () => setState(() {})),
-                    child: Row(children: [
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
                       AvatarDeCanal(c, tam: 38),
                       const SizedBox(width: 10),
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 150),
+                      Flexible(
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Row(mainAxisSize: MainAxisSize.min, children: [
                             Flexible(
@@ -602,7 +604,9 @@ class _PaginaVideoState extends State<PaginaVideo> {
                       ),
                     ]),
                   ),
-                  const Spacer(),
+                  ),
+                  ),
+                  const SizedBox(width: 10),
                   _BotonSuscribirse(suscrito: suscrito, onTap: () => _suscribir(c)),
                 ]),
                 const SizedBox(height: 12),
@@ -844,7 +848,6 @@ class _PaginaCanalState extends State<PaginaCanal> {
   @override
   Widget build(BuildContext context) {
     final bool suscrito = m.tubo.suscripciones.contains(c.id);
-    final Color color = Color(c.color);
     return Scaffold(
       key: const Key('paginaCanal'),
       backgroundColor: VideoColors.fondo,
@@ -854,36 +857,10 @@ class _PaginaCanalState extends State<PaginaCanal> {
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               // La cabecera.
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: AspectRatio(
-                  aspectRatio: 1330 / 209,
-                  child: c.esMmarc
-                      ? LayoutBuilder(
-                          builder: (context, caja) => Image.asset(kCabeceraMmarc,
-                              fit: BoxFit.cover,
-                              cacheWidth: (caja.maxWidth * MediaQuery.devicePixelRatioOf(context)).round().clamp(200, 1330),
-                              filterQuality: FilterQuality.medium,
-                              errorBuilder: (_, _, _) => ColoredBox(color: color)),
-                        )
-                      : DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(colors: [
-                              Color.lerp(color, Colors.black, 0.25)!,
-                              Color.lerp(color, Colors.black, 0.8)!,
-                            ]),
-                          ),
-                          child: Center(
-                            child: Text(c.nombre.toUpperCase(),
-                                maxLines: 1,
-                                style: AppTheme.display(size: 22, color: Colors.white.withValues(alpha: 0.85), spacing: 2)),
-                          ),
-                        ),
-                ),
-              ),
+              CabeceraDeCanal(c),
               const SizedBox(height: 14),
               Row(children: [
-                AvatarDeCanal(c, tam: 72),
+                AvatarDeCanal(c, tam: 64),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -1,7 +1,14 @@
 // Las piezas de los canales de vídeo que se ven fuera de la app Tubo también:
 // el avatar de un canal (la foto de MMARC en Tubo, en las redes y en la
-// prensa) y la miniatura de un vídeo. Nada se anima: se pintan una vez y,
-// con su RepaintBoundary, no se repintan al desplazar la lista.
+// prensa; el logo de los demás), su cabecera y la miniatura de un vídeo.
+//
+// Todo se pinta en vector, salvo la cara de MMARC: nítido a cualquier tamaño.
+// La foto de MMARC sale de una captura y no se enseña a más de 64 puntos
+// (`kLadoMaximoFotoMmarc`); nada la estira a lo ancho de una miniatura.
+// Nada se anima: se pinta una vez y, con su RepaintBoundary, no se repinta al
+// desplazar la lista.
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../phone/estilo_apps.dart';
@@ -9,26 +16,78 @@ import '../theme/app_theme.dart';
 import '../videos.dart';
 import 'tx.dart';
 
+/// Lo más grande que se enseña la foto de MMARC (puntos): más, y se nota que
+/// sale de una captura.
+const double kLadoMaximoFotoMmarc = 64;
+
 /// La foto de MMARC, recortada en círculo. [tam] en puntos.
 class FotoDeMmarc extends StatelessWidget {
   final double tam;
-  const FotoDeMmarc({super.key, this.tam = 40});
+
+  /// Con un aro de su rojo alrededor (en las miniaturas y portadas).
+  final bool aro;
+  const FotoDeMmarc({super.key, this.tam = 40, this.aro = false});
 
   @override
   Widget build(BuildContext context) {
-    final int px = (tam * MediaQuery.devicePixelRatioOf(context)).ceil();
-    return ClipOval(
+    final double lado = min(tam, kLadoMaximoFotoMmarc);
+    final int px = (lado * MediaQuery.devicePixelRatioOf(context)).ceil();
+    final Widget foto = ClipOval(
       child: Image.asset(kFotoMmarc,
-          width: tam, height: tam, fit: BoxFit.cover, cacheWidth: px, filterQuality: FilterQuality.medium,
-          errorBuilder: (_, _, _) => _Iniciales('MMARC', const Color(kColorMmarc), tam)),
+          width: lado,
+          height: lado,
+          fit: BoxFit.cover,
+          alignment: const Alignment(0, -0.2),
+          cacheWidth: px,
+          filterQuality: FilterQuality.medium,
+          errorBuilder: (_, _, _) => _Emblema(_kEmblemaMmarc, lado)),
+    );
+    if (!aro) return foto;
+    return Container(
+      padding: EdgeInsets.all(lado * 0.045),
+      decoration: const BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: LinearGradient(colors: [Color(0xFFFF4A2E), Color(kColorMmarc), Color(0xFF7A0400)]),
+        boxShadow: [BoxShadow(color: Color(0x99000000), blurRadius: 10, offset: Offset(0, 3))],
+      ),
+      child: foto,
     );
   }
 }
 
 const int kColorMmarc = 0xFFE10600;
 
-/// El avatar de un canal: la foto de MMARC, y las iniciales en su color para
-/// los demás.
+// ── EL LOGO DE CADA CANAL ──────────────────────────────────────────────────
+
+/// Cómo se ve un canal: su icono, la trama de sus miniaturas y cabecera, y la
+/// letra de su logo si no lleva icono.
+class _Marca {
+  final IconData icono;
+  final _Trama trama;
+  const _Marca(this.icono, this.trama);
+}
+
+enum _Trama { red, rayas, rejilla, rayos, puntos, barras }
+
+const _Marca _kEmblemaMmarc = _Marca(Icons.play_arrow_rounded, _Trama.rayas);
+
+const Map<String, _Marca> _kMarcas = {
+  kIdMmarc: _kEmblemaMmarc,
+  'sala': _Marca(Icons.analytics_outlined, _Trama.rejilla),
+  'rincon': _Marca(Icons.newspaper, _Trama.rayas),
+  'grada': _Marca(Icons.stadium, _Trama.rayos),
+  'reja': _Marca(Icons.fence, _Trama.red),
+  'datos': _Marca(Icons.bar_chart_rounded, _Trama.barras),
+  'diez': _Marca(Icons.timer_outlined, _Trama.rayas),
+  'lab': _Marca(Icons.science_outlined, _Trama.puntos),
+  'kiko': _Marca(Icons.mic_rounded, _Trama.rayos),
+  'historias': _Marca(Icons.auto_stories_outlined, _Trama.puntos),
+  'tecnica': _Marca(Icons.sports_martial_arts, _Trama.red),
+};
+
+_Marca _marcaDe(Canal c) => _kMarcas[c.id] ?? const _Marca(Icons.sports_mma, _Trama.red);
+
+/// El avatar de un canal: la foto de MMARC, y el logo de los demás.
 class AvatarDeCanal extends StatelessWidget {
   final Canal canal;
   final double tam;
@@ -37,35 +96,50 @@ class AvatarDeCanal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (canal.esMmarc) return FotoDeMmarc(tam: tam);
-    return _Iniciales(canal.nombre, Color(canal.color), tam);
+    return _Emblema(_marcaDe(canal), tam, color: Color(canal.color));
   }
 }
 
-class _Iniciales extends StatelessWidget {
-  final String nombre;
-  final Color color;
+/// El logo de un canal: su color en degradado, un aro fino y su icono.
+class _Emblema extends StatelessWidget {
+  final _Marca marca;
   final double tam;
-  const _Iniciales(this.nombre, this.color, this.tam);
+  final Color color;
+  const _Emblema(this.marca, this.tam, {this.color = const Color(kColorMmarc)});
 
   @override
   Widget build(BuildContext context) {
-    final List<String> palabras = nombre.split(' ').where((w) => w.length > 2 || w == nombre).toList();
-    final String ini = palabras.take(2).map((w) => w[0]).join().toUpperCase();
-    return Container(
+    final Color claro = Color.lerp(color, Colors.white, 0.18)!;
+    final Color oscuro = Color.lerp(color, Colors.black, 0.62)!;
+    // Sobre un color claro (amarillo, verde), el icono va oscuro.
+    final bool fondoClaro = color.computeLuminance() > 0.45;
+    return SizedBox(
       width: tam,
       height: tam,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [color, Color.lerp(color, Colors.black, 0.55)!],
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            center: const Alignment(-0.35, -0.45),
+            radius: 1.05,
+            colors: [claro, color, oscuro],
+            stops: const [0, 0.45, 1],
+          ),
         ),
+        child: Stack(alignment: Alignment.center, children: [
+          // El aro de dentro, como el canto de una moneda.
+          Container(
+            width: tam * 0.84,
+            height: tam * 0.84,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                  color: (fondoClaro ? Colors.black : Colors.white).withValues(alpha: 0.22), width: max(1, tam * 0.025)),
+            ),
+          ),
+          Icon(marca.icono, size: tam * 0.5, color: fondoClaro ? const Color(0xFF1A1206) : Colors.white),
+        ]),
       ),
-      alignment: Alignment.center,
-      child: Text(ini,
-          style: AppTheme.body(size: tam * 0.38, color: Colors.white, weight: FontWeight.w900, height: 1)
-              .copyWith(letterSpacing: -0.5)),
     );
   }
 }
@@ -91,9 +165,202 @@ IconData _iconoDeTipo(String tipo) => switch (tipo) {
       _ => Icons.sports_mma,
     };
 
-/// La miniatura de un vídeo, 16:9: el color del canal, el texto grande que
-/// pone el creador y la duración. Las de MMARC llevan su cabecera de fondo,
-/// como sus miniaturas rojas.
+// ── LA TRAMA DE CADA CANAL ─────────────────────────────────────────────────
+
+/// El dibujo de fondo de las miniaturas y la cabecera de un canal: la red de
+/// la jaula, rayas, una rejilla, rayos, puntos o barras. Se pinta una vez.
+class _PintaTrama extends CustomPainter {
+  final _Trama trama;
+  final Color color;
+  final int semilla;
+  const _PintaTrama(this.trama, this.color, this.semilla);
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final Paint p = Paint()
+      ..color = color
+      ..strokeWidth = max(1, s.shortestSide / 120)
+      ..style = PaintingStyle.stroke;
+    switch (trama) {
+      case _Trama.red:
+        final double paso = s.shortestSide / 7;
+        for (double x = -s.height; x < s.width + s.height; x += paso) {
+          canvas.drawLine(Offset(x, 0), Offset(x + s.height, s.height), p);
+          canvas.drawLine(Offset(x + s.height, 0), Offset(x, s.height), p);
+        }
+      case _Trama.rayas:
+        p
+          ..style = PaintingStyle.fill
+          ..color = color;
+        final double ancho = s.width / 14;
+        for (double x = -s.height; x < s.width; x += ancho * 2.4) {
+          canvas.drawPath(
+              Path()
+                ..moveTo(x, s.height)
+                ..lineTo(x + ancho, s.height)
+                ..lineTo(x + ancho + s.height * 0.6, 0)
+                ..lineTo(x + s.height * 0.6, 0)
+                ..close(),
+              p);
+        }
+      case _Trama.rejilla:
+        final double paso = s.shortestSide / 6;
+        for (double x = paso / 2; x < s.width; x += paso) {
+          canvas.drawLine(Offset(x, 0), Offset(x, s.height), p);
+        }
+        for (double y = paso / 2; y < s.height; y += paso) {
+          canvas.drawLine(Offset(0, y), Offset(s.width, y), p);
+        }
+        // La flecha que sube, como en una gráfica.
+        final Random r = Random(semilla);
+        final Path l = Path()..moveTo(0, s.height * 0.85);
+        for (int i = 1; i <= 6; i++) {
+          l.lineTo(s.width * i / 6, s.height * (0.85 - i * 0.11 + (r.nextDouble() - 0.5) * 0.12));
+        }
+        canvas.drawPath(l, p..strokeWidth = max(2, s.shortestSide / 45));
+      case _Trama.rayos:
+        p
+          ..style = PaintingStyle.fill
+          ..color = color;
+        final Offset centro = Offset(s.width * 0.78, s.height * 0.45);
+        const int n = 18;
+        final double radio = s.longestSide * 1.2;
+        for (int i = 0; i < n; i += 2) {
+          final double a0 = i * 2 * pi / n, a1 = (i + 1) * 2 * pi / n;
+          canvas.drawPath(
+              Path()
+                ..moveTo(centro.dx, centro.dy)
+                ..lineTo(centro.dx + cos(a0) * radio, centro.dy + sin(a0) * radio)
+                ..lineTo(centro.dx + cos(a1) * radio, centro.dy + sin(a1) * radio)
+                ..close(),
+              p);
+        }
+      case _Trama.puntos:
+        p
+          ..style = PaintingStyle.fill
+          ..color = color;
+        final double paso = s.shortestSide / 9;
+        for (double y = paso / 2; y < s.height; y += paso) {
+          for (double x = paso / 2; x < s.width; x += paso) {
+            // Más grandes hacia la derecha: semitono.
+            canvas.drawCircle(Offset(x, y), paso * 0.08 + paso * 0.22 * (x / s.width), p);
+          }
+        }
+      case _Trama.barras:
+        p
+          ..style = PaintingStyle.fill
+          ..color = color;
+        final Random r = Random(semilla);
+        const int n = 9;
+        final double ancho = s.width / (n * 1.5);
+        for (int i = 0; i < n; i++) {
+          final double alto = s.height * (0.18 + 0.12 * i / n + r.nextDouble() * 0.45);
+          canvas.drawRect(Rect.fromLTWH(i * ancho * 1.5 + ancho * 0.25, s.height - alto, ancho, alto), p);
+        }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _PintaTrama old) => old.trama != trama || old.color != color || old.semilla != semilla;
+}
+
+/// El fondo de un canal: su color en degradado, su trama y una luz.
+class _FondoDeCanal extends StatelessWidget {
+  final Canal canal;
+  final int semilla;
+  const _FondoDeCanal(this.canal, this.semilla);
+
+  @override
+  Widget build(BuildContext context) {
+    final Color color = canal.esMmarc ? const Color(kColorMmarc) : Color(canal.color);
+    return Stack(fit: StackFit.expand, children: [
+      DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment(-1 + (semilla % 3) * 0.5, -1),
+            end: Alignment.bottomRight,
+            colors: canal.esMmarc
+                ? const [Color(0xFFB00500), Color(0xFF4A0200), Color(0xFF0E0303)]
+                : [
+                    // Un color claro (amarillo, dorado) se apaga más, para
+                    // que el texto se lea encima.
+                    Color.lerp(color, Colors.black, color.computeLuminance() > 0.45 ? 0.38 : 0.12)!,
+                    Color.lerp(color, Colors.black, 0.7)!,
+                    const Color(0xFF0B0B0B),
+                  ],
+            stops: const [0, 0.55, 1],
+          ),
+        ),
+      ),
+      CustomPaint(painter: _PintaTrama(_marcaDe(canal).trama, Colors.white.withValues(alpha: 0.07), semilla)),
+      // La luz de arriba a la derecha, como un foco.
+      DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+            center: const Alignment(0.7, -0.8),
+            radius: 0.9,
+            colors: [Color.lerp(color, Colors.white, 0.35)!.withValues(alpha: 0.35), Colors.transparent],
+          ),
+        ),
+      ),
+    ]);
+  }
+}
+
+// ── LA CABECERA DE UN CANAL ────────────────────────────────────────────────
+
+/// La cabecera de la página de un canal. La de MMARC es la suya (1330 px de
+/// ancho, más que la pantalla); la de los demás, su fondo con el logo y el
+/// nombre.
+class CabeceraDeCanal extends StatelessWidget {
+  final Canal canal;
+  const CabeceraDeCanal(this.canal, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final Canal c = canal;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: AspectRatio(
+        aspectRatio: 1330 / 209,
+        child: LayoutBuilder(builder: (context, caja) {
+          final double h = caja.maxHeight;
+          if (c.esMmarc) {
+            return Image.asset(kCabeceraMmarc,
+                fit: BoxFit.cover,
+                cacheWidth: (caja.maxWidth * MediaQuery.devicePixelRatioOf(context)).round().clamp(200, 1330),
+                filterQuality: FilterQuality.medium,
+                errorBuilder: (_, _, _) => _FondoDeCanal(c, 0));
+          }
+          return Stack(fit: StackFit.expand, children: [
+            _FondoDeCanal(c, c.nombre.length),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: h * 0.35),
+              child: Row(children: [
+                _Emblema(_marcaDe(c), h * 0.62, color: Color(c.color)),
+                SizedBox(width: h * 0.2),
+                Expanded(
+                  child: Text(c.nombre.toUpperCase(),
+                      maxLines: 1,
+                      overflow: TextOverflow.fade,
+                      softWrap: false,
+                      style: AppTheme.display(size: h * 0.3, color: Colors.white, spacing: 1.5).copyWith(
+                          shadows: const [Shadow(color: Color(0xAA000000), blurRadius: 6, offset: Offset(0, 2))])),
+                ),
+              ]),
+            ),
+          ]);
+        }),
+      ),
+    );
+  }
+}
+
+// ── LA MINIATURA DE UN VÍDEO ───────────────────────────────────────────────
+
+/// La miniatura de un vídeo, 16:9: el fondo de su canal, el texto grande que
+/// pone el creador y la duración. Las de MMARC, en su rojo, con su cara
+/// pequeña en un aro (nunca estirada) y su nombre de fondo.
 class Miniatura extends StatelessWidget {
   final Video video;
 
@@ -109,67 +376,51 @@ class Miniatura extends StatelessWidget {
   Widget build(BuildContext context) {
     final Video v = video;
     final Canal c = canalDe(v.canal);
-    final Color color = Color(c.color);
     final bool mmarc = c.esMmarc;
     final String ini = inicialesDe(v.protagonista);
     // Dos colores para el texto, como las miniaturas de verdad.
-    final Color tinta = mmarc ? Colors.white : (v.semilla.isEven ? Colors.white : const Color(0xFFFFE14D));
+    // Sobre un canal amarillo o dorado, siempre blanco.
+    final bool claro = Color(c.color).computeLuminance() > 0.45;
+    final Color tinta = mmarc || claro || v.semilla.isEven ? Colors.white : const Color(0xFFFFE14D);
     return RepaintBoundary(
       child: AspectRatio(
         aspectRatio: 16 / 9,
         child: ClipRRect(
           borderRadius: BorderRadius.circular(radio),
           child: LayoutBuilder(builder: (context, caja) {
-            final double w = caja.maxWidth;
+            final double w = caja.maxWidth, h = caja.maxHeight;
+            final double cara = min(h * 0.62, kLadoMaximoFotoMmarc);
             return Stack(fit: StackFit.expand, children: [
+              _FondoDeCanal(c, v.semilla),
               if (mmarc)
-                Image.asset(kCabeceraMmarc,
-                    fit: BoxFit.cover,
-                    // La cabecera es muy ancha: cada vídeo enseña otra parte.
-                    alignment: Alignment(-1 + (v.semilla % 5) * 0.5, 0),
-                    cacheWidth: (w * 3 * MediaQuery.devicePixelRatioOf(context)).clamp(200, 1330).round(),
-                    filterQuality: FilterQuality.medium,
-                    errorBuilder: (_, _, _) => const ColoredBox(color: Color(kColorMmarc)))
-              else
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment(-1 + (v.semilla % 3) * 0.5, -1),
-                      end: Alignment.bottomRight,
-                      colors: [
-                        Color.lerp(color, Colors.black, 0.15)!,
-                        Color.lerp(color, Colors.black, 0.72)!,
-                        const Color(0xFF0B0B0B),
-                      ],
-                      stops: const [0, 0.55, 1],
-                    ),
-                  ),
-                ),
-              if (mmarc)
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.centerRight,
-                      end: Alignment.centerLeft,
-                      colors: [Color(0x00000000), Color(0xCC000000)],
-                    ),
-                  ),
-                ),
-              if (!mmarc && ini.isNotEmpty)
+                // Su nombre de fondo, enorme y apenas visible.
+                Positioned(
+                  right: -w * 0.04,
+                  top: -h * 0.12,
+                  child: Text('MMARC',
+                      style: AppTheme.display(size: h * 0.62, color: Colors.white.withValues(alpha: 0.08), spacing: -1)),
+                )
+              else if (ini.isNotEmpty)
                 Align(
                   alignment: const Alignment(0.92, 0.2),
                   child: Text(ini,
                       style: AppTheme.display(size: w * 0.36, color: Colors.white.withValues(alpha: 0.16), spacing: -2)),
-                ),
-              if (!mmarc && ini.isEmpty)
+                )
+              else
                 Align(
                   alignment: const Alignment(0.85, 0),
                   child: Icon(_iconoDeTipo(v.tipo), size: w * 0.3, color: Colors.white.withValues(alpha: 0.14)),
                 ),
+              if (mmarc)
+                Positioned(
+                  right: w * 0.06,
+                  top: (h - cara) * 0.32,
+                  child: FotoDeMmarc(tam: cara, aro: true),
+                ),
               // El texto de la miniatura.
               Positioned(
                 left: w * 0.05,
-                right: w * (mmarc ? 0.3 : 0.25),
+                right: mmarc ? w * 0.06 + cara + w * 0.04 : w * 0.25,
                 bottom: w * 0.1,
                 child: Tx(v.miniatura,
                     maxLines: 2,
@@ -225,6 +476,45 @@ class Miniatura extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+// ── LA PORTADA DE SU COLUMNA ───────────────────────────────────────────────
+
+/// La foto de una columna de MMARC en la prensa: su rojo, la red de la jaula,
+/// su nombre de fondo y su cara pequeña con su firma. Sin estirar nada.
+class PortadaDeMmarc extends StatelessWidget {
+  final double alto;
+  const PortadaDeMmarc({super.key, required this.alto});
+
+  @override
+  Widget build(BuildContext context) {
+    final double cara = min(alto * 0.34, kLadoMaximoFotoMmarc);
+    return LayoutBuilder(builder: (context, caja) {
+      final double w = caja.maxWidth;
+      return Stack(fit: StackFit.expand, children: [
+        _FondoDeCanal(canalDe(kIdMmarc), 1),
+        Positioned(
+          right: -w * 0.03,
+          top: alto * 0.04,
+          child: Text('MMARC',
+              style: AppTheme.display(size: alto * 0.42, color: Colors.white.withValues(alpha: 0.09), spacing: -1)),
+        ),
+        Positioned(
+          left: alto * 0.1,
+          bottom: alto * 0.1,
+          child: Row(children: [
+            FotoDeMmarc(tam: cara, aro: true),
+            SizedBox(width: cara * 0.25),
+            Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+              Text('MMARC', style: AppTheme.display(size: max(14, cara * 0.36), color: Colors.white, spacing: 1)),
+              Tx('OPINIÓN',
+                  style: AppTheme.label(size: max(9, cara * 0.17), color: Colors.white.withValues(alpha: 0.75))),
+            ]),
+          ]),
+        ),
+      ]);
+    });
   }
 }
 

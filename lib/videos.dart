@@ -72,8 +72,10 @@ const String kMmarcTwitch = 'twitch.tv/marcmma';
 /// una cifra plausible hasta que la confirme.
 const int kMmarcSeguidoresX = 24000;
 
-/// La foto y la cabecera de MMARC, recortadas de las capturas de su canal que
-/// mandó el jugador. Si llega la foto original, se sustituye el archivo.
+/// La foto y la cabecera de MMARC, de las capturas de su canal que mandó el
+/// jugador. La foto es su cara en la cabecera (209 px, lo más nítido que hay):
+/// se enseña como mucho a 64 puntos. Si llega una foto original, se sustituye
+/// el archivo.
 const String kFotoMmarc = 'assets/canales/mmarc_foto.png';
 const String kCabeceraMmarc = 'assets/canales/mmarc_cabecera.jpg';
 
@@ -761,7 +763,7 @@ class Tubo {
             _b(v, 'd.perfil', [yo, m.yoLiga]),
             protagonista: yo, interes: max(0.4, m.interesDeTi), dia: dia, sobreTi: true, v: v, r: r));
       } else {
-        deMmarc.add(_deSiempre(m, ts, 'lista', 'v.mmarc.lista', 'm.mmarc', 'd.lista', 0.5, dia, v, r, canal: mmarc)!);
+        deMmarc.add(_deSiempre(m, ts, 'lista', 'v.mmarc.lista', 'm.lista', 'd.lista', 0.5, dia, v, r, canal: mmarc)!);
       }
     }
 
@@ -866,7 +868,7 @@ class Tubo {
     final String grande = m.ligaGrande;
     final Canal mmarc = canalDe(kIdMmarc);
     for (int k = 0; k < 8; k++) {
-      _deSiempre(m, const [], 'lista', 'v.mmarc.lista', 'm.mmarc', 'd.lista', 0.5, hoy - 2 - k * 7 - r.nextInt(3), v, r,
+      _deSiempre(m, const [], 'lista', 'v.mmarc.lista', 'm.lista', 'd.lista', 0.5, hoy - 2 - k * 7 - r.nextInt(3), v, r,
           canal: mmarc, contar: false);
     }
     for (int k = 0; k < 14; k++) {
@@ -888,6 +890,27 @@ class Tubo {
       if (c == null) continue;
       _nuevo(c, 'previa', _b(v, 'v.mundo.previa', [camp, asp, liga]), _b(v, 'm.previa'), _b(v, 'd.previa', [camp, asp]),
           protagonista: camp, interes: i, dia: hoy - 1 - r.nextInt(20), sobreTi: false, v: v, r: r, contar: false);
+    }
+    // Ningún canal se abre vacío: los que no han salido, con un par de
+    // vídeos de los suyos (o una lista, que hacen todos).
+    const List<(String, String, String, String, double)> deSiempre = [
+      ('lista', 'v.lista', 'm.lista', 'd.lista', 0.45),
+      ('historia', 'v.historia', 'm.historia', 'd.lista', 0.4),
+      ('tecnica', 'v.tecnica', 'm.tecnica', 'd.tecnica', 0.2),
+      ('noticias', 'v.noticias', 'm.noticias', 'd.noticias', 0.28),
+      ('ranking', 'v.ranking', 'm.ranking', 'd.ranking', 0.3),
+    ];
+    for (final c in kCanales) {
+      if (c.esMmarc || videos.any((x) => x.canal == c.id)) continue;
+      final List<(String, String, String, String, double)> suyos = [
+        for (final d in deSiempre)
+          if (kCanalesPorTipo[d.$1]?.contains(c.id) ?? false) d,
+      ];
+      for (int k = 0; k < 2; k++) {
+        final (tipo, clave, mini, desc, i) = suyos.isEmpty ? deSiempre.first : suyos[k % suyos.length];
+        _deSiempre(m, const [], tipo, clave, mini, desc, i, hoy - 2 - r.nextInt(50), v, r,
+            canal: c, liga: tipo == 'ranking' && m.cinturones.isNotEmpty ? m.cinturones.first.$3 : null, contar: false);
+      }
     }
     // Si ya eres alguien, ya hay quien habla de ti.
     final String? yo = m.yo;

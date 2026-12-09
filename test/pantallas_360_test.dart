@@ -35,6 +35,7 @@ import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/traduccion/traducir.dart';
 import 'package:mma_manager/variador.dart';
 import 'package:mma_manager/videos.dart';
+import 'package:mma_manager/phone/app_tubo.dart';
 import 'package:mma_manager/vida.dart';
 import 'package:mma_manager/widgets/canal_ui.dart';
 import 'package:mma_manager/world_sim.dart';
@@ -710,6 +711,17 @@ void _pruebas() {
     expect(find.byKey(const Key('masInformacion')), findsOneWidget);
     await _sinDesbordes(t, 'tubo, canal de MMARC, más información');
   });
+
+  // Los canales inventados: su logo y su cabecera, pintados en vector.
+  for (final id in ['kiko', 'lab']) {
+    testWidgets('Tubo: el canal $id', (t) async {
+      final Manager m = _mgr();
+      m.asegurarVideos();
+      await _montar(t, PaginaCanal(manager: m, canal: canalDe(id)));
+      expect(find.byKey(const Key('paginaCanal')), findsOneWidget);
+      await _sinDesbordes(t, 'tubo, canal $id');
+    });
+  }
 
   // MMARC también en las redes (con su foto) y en la prensa (su columna).
   testWidgets('MMARC en las redes y en la prensa', (t) async {

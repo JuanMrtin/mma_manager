@@ -124,15 +124,7 @@ class FotoDeNoticia extends StatelessWidget {
             ),
           ),
           if (n.medio == kIdMmarc)
-            LayoutBuilder(
-              // Encuadrada hacia su cara, a la izquierda de la cabecera.
-              builder: (context, caja) => Image.asset(kCabeceraMmarc,
-                  fit: BoxFit.cover,
-                  alignment: const Alignment(-0.92, 0),
-                  cacheHeight: (caja.maxHeight * MediaQuery.devicePixelRatioOf(context)).round().clamp(120, 209 * 3),
-                  filterQuality: FilterQuality.medium,
-                  errorBuilder: (_, _, _) => const SizedBox.shrink()),
-            )
+            PortadaDeMmarc(alto: alto)
           else
             CustomPaint(painter: _Red(Colors.white.withValues(alpha: 0.07))),
           if (ini.isNotEmpty && n.medio != kIdMmarc)
