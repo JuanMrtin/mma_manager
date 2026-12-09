@@ -2991,6 +2991,55 @@ Manager({
     return k;
   }
 
+  // Más recompensas a cambio de un anuncio (diciembre de 2026). El jugador:
+  // "metamos más anuncios recompensados, como aumentar la bolsa un 20%". Cada
+  // una, como las de arriba, una vez al mes y solo donde se decide esa cosa.
+
+  /// La bolsa de la oferta que tienes delante, un 20% más alta: tu agente
+  /// aprieta a la promotora.
+  int get bolsaApretada => ((currentOffer?.purse ?? 0) * 1.2 / 50).round() * 50;
+  bool get puedesSubirLaBolsa =>
+      currentOffer != null && isProfessional && !isRetired && _sinCobrar('bolsa') && bolsaApretada > currentOffer!.purse;
+
+  /// Lo que ha subido la bolsa (0 si no se podía).
+  int subirLaBolsa() {
+    if (!puedesSubirLaBolsa) return 0;
+    final FightOffer o = currentOffer!;
+    final int antes = o.purse;
+    o.purse = bolsaApretada;
+    _cobrada('bolsa');
+    return o.purse - antes;
+  }
+
+  /// Lo que pagan al mes todas tus marcas juntas.
+  int get mensualidadDeMarcas => activeSponsors.fold(0, (a, c) => a + c.sponsor.monthlyIncome);
+  bool get puedesHacerActoDeMarca => !isRetired && _sinCobrar('marca') && mensualidadDeMarcas > 0;
+
+  /// Un acto con tus patrocinadores (fotos, firma de autógrafos, un vídeo):
+  /// cobras una mensualidad más de tus marcas. Devuelve lo cobrado.
+  int hacerActoDeMarca() {
+    if (!puedesHacerActoDeMarca) return 0;
+    final int n = mensualidadDeMarcas;
+    apuntar('Patrocinios', n);
+    _cobrada('marca');
+    return n;
+  }
+
+  /// La sesión con el psicólogo, pagada por el anuncio. Solo si te cuesta
+  /// dinero, toca ya y hay dudas que quitar.
+  bool get puedesPsicologoGratis =>
+      _sinCobrar('psicologo') &&
+      !tienePsicologo &&
+      avancesParaPsicologo == 0 &&
+      costeSesionPsicologo > 0 &&
+      currentFighter.dudas > 0;
+
+  String sesionConPsicologoGratis() {
+    if (!puedesPsicologoGratis) return '';
+    _cobrada('psicologo');
+    return sesionConPsicologo(gratis: true);
+  }
+
   /// El rescate por deuda deja la cuenta en positivo, con lo justo para
   /// seguir. Antes daba 10.000-50.000 según la reputación: endeudarse salía a
   /// cuenta.
@@ -3662,10 +3711,10 @@ Manager({
       max(0, ultimaSesionPsicologo + kAvancesEntreSesiones - currentAbsWeek);
 
   /// Una sesión con el psicólogo: baja las dudas y sube algo la moral.
-  String sesionConPsicologo() {
+  String sesionConPsicologo({bool gratis = false}) {
     final f = currentFighter;
     if (avancesParaPsicologo > 0) return 'La próxima sesión es dentro de ${avancesParaPsicologo * 2} días.';
-    final int coste = tienePsicologo ? 0 : costeSesionPsicologo;
+    final int coste = tienePsicologo || gratis ? 0 : costeSesionPsicologo;
     if (money < coste) return 'La sesión cuesta \$$coste y no te llega.';
     if (coste > 0) apuntar('Médico', -coste);
     ultimaSesionPsicologo = currentAbsWeek;

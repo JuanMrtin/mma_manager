@@ -142,6 +142,22 @@ extension _Movil on _HomeScreenState {
                   _autoSave();
                 },
               ),
+            if (widget.manager.puedesHacerActoDeMarca)
+              BotonDeAnuncio(
+                key: const Key('actoDeMarca'),
+                titulo: 'Acto con tus marcas',
+                descripcion: 'Fotos, autógrafos y un vídeo para tus patrocinadores: te pagan una mensualidad más. '
+                    'Una vez al mes.',
+                premio: '+${fmtDinero(widget.manager.mensualidadDeMarcas)} de tus marcas',
+                alCobrar: () {
+                  int n = 0;
+                  _recarga(() => n = widget.manager.hacerActoDeMarca());
+                  if (n == 0) return;
+                  sfx(Sfx.coin);
+                  _autoSave();
+                  _avisar('Tus marcas te pagan ${fmtDinero(n)} por el acto');
+                },
+              ),
             _buildMultiSponsorSection(),
           ]),
         ),
@@ -935,6 +951,22 @@ extension _Movil on _HomeScreenState {
                 ? null
                 : () => _recarga(() => _avisar(m.sesionConPsicologo())),
           ),
+          if (m.puedesPsicologoGratis) ...[
+            const SizedBox(height: 10),
+            BotonDeAnuncio(
+              key: const Key('psicologoGratis'),
+              titulo: 'Sesión gratis con el psicólogo',
+              descripcion: 'La sesión te la paga el anuncio: menos dudas y algo más de moral. Una vez al mes.',
+              premio: 'Sesión gratis',
+              alCobrar: () {
+                String texto = '';
+                _recarga(() => texto = m.sesionConPsicologoGratis());
+                if (texto.isEmpty) return;
+                _autoSave();
+                _avisar(texto);
+              },
+            ),
+          ],
         ],
       ),
       PanelCard(

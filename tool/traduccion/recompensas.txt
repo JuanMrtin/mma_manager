@@ -1,0 +1,46 @@
+# Más recompensas a cambio de un anuncio (diciembre de 2026): la bolsa de la
+# oferta, el acto con tus marcas y la sesión gratis con el psicólogo.
+
+ES: Que tu agente apriete
+EN: Have your agent push
+PT: Que seu agente aperte
+
+ES: Tu agente vuelve a llamar a la promotora y la bolsa de esta pelea sube un 20%. Una vez al mes.
+EN: Your agent calls the promotion back and the purse for this fight goes up 20%. Once a month.
+PT: Seu agente liga de novo para a promotora e a bolsa desta luta sobe 20%. Uma vez por mês.
+
+ES: +{0} de bolsa
+EN: +{0} purse
+PT: +{0} de bolsa
+
+ES: La bolsa sube a {0}
+EN: The purse goes up to {0}
+PT: A bolsa sobe para {0}
+
+ES: Acto con tus marcas
+EN: Event with your sponsors
+PT: Evento com suas marcas
+
+ES: Fotos, autógrafos y un vídeo para tus patrocinadores: te pagan una mensualidad más. Una vez al mes.
+EN: Photos, autographs and a video for your sponsors: they pay you one more month. Once a month.
+PT: Fotos, autógrafos e um vídeo para seus patrocinadores: eles pagam uma mensalidade a mais. Uma vez por mês.
+
+ES: +{0} de tus marcas
+EN: +{0} from your sponsors
+PT: +{0} das suas marcas
+
+ES: Tus marcas te pagan {0} por el acto
+EN: Your sponsors pay you {0} for the event
+PT: Suas marcas pagam {0} pelo evento
+
+ES: Sesión gratis con el psicólogo
+EN: Free session with the psychologist
+PT: Sessão grátis com o psicólogo
+
+ES: La sesión te la paga el anuncio: menos dudas y algo más de moral. Una vez al mes.
+EN: The ad pays for the session: fewer doubts and a bit more morale. Once a month.
+PT: O anúncio paga a sessão: menos dúvidas e um pouco mais de moral. Uma vez por mês.
+
+ES: Sesión gratis
+EN: Free session
+PT: Sessão grátis
