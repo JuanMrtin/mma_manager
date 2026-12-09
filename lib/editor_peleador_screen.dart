@@ -9,6 +9,7 @@ import 'manager.dart';
 import 'save_game.dart';
 import 'sfx_service.dart';
 import 'theme/app_theme.dart';
+import 'widgets/glow_bar.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
 
@@ -60,62 +61,81 @@ class _EditorPeleadorScreenState extends State<EditorPeleadorScreen> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Tx(etiqueta.toUpperCase(), style: AppTheme.label(size: 11)),
           const SizedBox(height: 4),
-          TextField(
-            key: key,
-            controller: c,
-            enabled: activo,
-            maxLength: 30,
-            style: AppTheme.body(size: 15, color: activo ? AppColors.text : AppColors.muted),
-            decoration: const InputDecoration(counterText: '', filled: true, fillColor: AppColors.card),
+          // El campo de la casa, el mismo que al crear la carrera.
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            decoration: ShapeDecoration(
+              color: activo ? AppColors.surface : AppColors.bg,
+              shape: const CorteBorder(cut: AppCut.button, side: BorderSide(color: AppColors.border)),
+            ),
+            child: TextField(
+              key: key,
+              controller: c,
+              enabled: activo,
+              maxLength: 30,
+              textCapitalization: TextCapitalization.words,
+              style: AppTheme.body(size: 15, color: activo ? AppColors.text : AppColors.muted),
+              decoration: const InputDecoration(
+                counterText: '',
+                filled: false,
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                disabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+              ),
+            ),
           ),
         ]),
       );
 
-  Widget _desplegable<T>(String etiqueta, T valor, Map<T, String> opciones, ValueChanged<T> alElegir) => Padding(
+  /// Elegir de una lista: el selector de la casa, que abre la hoja de opciones.
+  Widget _desplegable<T>(String etiqueta, IconData icono, T valor, Map<T, String> opciones, ValueChanged<T> alElegir) =>
+      Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Tx(etiqueta.toUpperCase(), style: AppTheme.label(size: 11)),
-          const SizedBox(height: 4),
-          DropdownButtonFormField<T>(
-            initialValue: opciones.containsKey(valor) ? valor : null,
-            isExpanded: true,
-            dropdownColor: AppColors.card,
-            decoration: const InputDecoration(filled: true, fillColor: AppColors.card),
-            items: [
-              for (final o in opciones.entries)
-                DropdownMenuItem(value: o.key, child: Tx(o.value, style: AppTheme.body(size: 14, color: AppColors.text))),
-            ],
-            onChanged: (v) {
-              if (v != null) setState(() => alElegir(v));
-            },
-          ),
-        ]),
+        child: SelectorDeOpcion<T>(
+          key: Key('selector-$etiqueta'),
+          etiqueta: etiqueta,
+          icono: icono,
+          valor: valor,
+          opciones: opciones.keys.toList(),
+          titulo: (o) => opciones[o] ?? '$o',
+          alElegir: (v) => setState(() => alElegir(v)),
+        ),
       );
 
   Widget _atributo(AtributoEditable a) {
     final int v = _valores[a]!;
     final int minimo = m.minimoDe(a), maximo = m.maximoDe(a);
-    Widget boton(IconData i, int paso, bool activo, Key key) => IconButton(
-          key: key,
-          icon: Icon(i, color: activo ? AppTheme.skin.ink : AppColors.faint),
-          onPressed: activo ? () => setState(() => _valores[a] = v + paso) : null,
-        );
-    return Row(children: [
-      Expanded(child: Tx(nombreDelAtributo(a), style: AppTheme.body(size: 14, color: AppColors.text))),
-      boton(Icons.remove, -1, v > minimo, Key('menos-${a.name}')),
-      SizedBox(
-        width: 44,
-        child: Tx('$v', textAlign: TextAlign.center, style: AppTheme.stat(size: 20, color: statColor(v))),
-      ),
-      boton(Icons.add, 1, v < maximo, Key('mas-${a.name}')),
-    ]);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Row(children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Tx(nombreDelAtributo(a), style: AppTheme.body(size: 13.5, color: AppColors.text, weight: FontWeight.w700)),
+            const SizedBox(height: 5),
+            // Hasta dónde llega: la marca es su techo.
+            GlowBar(value: v / 100, color: statColor(v), height: 5, mark: maximo < 100 ? maximo / 100 : null),
+          ]),
+        ),
+        const SizedBox(width: 6),
+        Contador(
+          valor: '$v',
+          tamano: 20,
+          color: statColor(v),
+          claveMenos: Key('menos-${a.name}'),
+          claveMas: Key('mas-${a.name}'),
+          alMenos: v > minimo ? () => setState(() => _valores[a] = v - 1) : null,
+          alMas: v < maximo ? () => setState(() => _valores[a] = v + 1) : null,
+        ),
+      ]),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.bg,
-      appBar: AppBar(backgroundColor: AppColors.bg, title: Tx('EDITOR', style: AppTheme.display(size: 20))),
+      appBar: AppBar(backgroundColor: AppColors.bg, title: Tx('TU PELEADOR', style: AppTheme.display(size: 20))),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
@@ -129,9 +149,10 @@ class _EditorPeleadorScreenState extends State<EditorPeleadorScreen> {
               ),
             _campo('Apodo', _apodo),
             if (!m.entrenando)
-              _desplegable<String>('Nacionalidad', _pais, {for (final n in kNacionalidades) n: n}, (v) => _pais = v),
-            _desplegable<FightingStyle>('Estilo', _estilo, {for (final e in FightingStyle.values) e: e.displayName},
-                (v) => _estilo = v),
+              _desplegable<String>(
+                  'Nacionalidad', Icons.flag, _pais, {for (final n in kNacionalidades) n: n}, (v) => _pais = v),
+            _desplegable<FightingStyle>('Estilo', Icons.sports_mma, _estilo,
+                {for (final e in FightingStyle.values) e: e.displayName}, (v) => _estilo = v),
             AppTheme.sectionHeader('Atributos'),
             OctaCard(
               padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),

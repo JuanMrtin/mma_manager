@@ -741,3 +741,7 @@ PT: Resta 1 evento de contrato
 ES: Quedan {0} eventos de contrato
 EN: {0} events left on the contract
 PT: Restam {0} eventos de contrato
+
+ES: TU PELEADOR
+EN: YOUR FIGHTER
+PT: SEU LUTADOR

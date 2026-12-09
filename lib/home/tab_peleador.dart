@@ -114,14 +114,7 @@ extension _TabPeleador on _HomeScreenState {
             Tx('Confianza', style: AppTheme.label(size: 10)),
             const SizedBox(width: 10),
             Expanded(
-              child: ClipRect(
-                child: LinearProgressIndicator(
-                  value: e.confianza / 100,
-                  minHeight: 6,
-                  backgroundColor: AppColors.border,
-                  color: c,
-                ),
-              ),
+              child: GlowBar(value: e.confianza / 100, color: c, height: 6),
             ),
             const SizedBox(width: 10),
             Tx('${e.confianza}', style: AppTheme.stat(size: 14, color: c)),
