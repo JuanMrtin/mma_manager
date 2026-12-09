@@ -2806,65 +2806,58 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Widget _buildGymDropdown() {
-    const Color bgColor = AppColors.surface;
     final rep = widget.manager.currentFighter.reputation;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 4.0),
-      decoration: ShapeDecoration(color: bgColor, shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: MmaColors.textMuted, width: 1.0))),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<Gym>(
-          isExpanded: true,
-          value: () {
-            final filtered = availableGyms.where((g) => rep >= g.minReputation).toList();
-            final cur = widget.manager.currentGym;
-            if (cur != null && filtered.contains(cur)) return cur;
-            return filtered.isNotEmpty ? filtered.first : availableGyms.first;
-          }(),
-          dropdownColor: bgColor,
-          icon: Icon(Icons.arrow_drop_down, color: MmaColors.bloodRed),
-          items: availableGyms.where((g) => rep >= g.minReputation).map((Gym gym) =>
-            DropdownMenuItem<Gym>(
-              value: gym,
-              child: Tx('${gym.name}  —  \$${gym.monthlyCost}/mes',
-                  style: const TextStyle(color: MmaColors.textPrimary, fontWeight: FontWeight.w600, fontSize: 13.0)),
-            )
-          ).toList(),
-          onChanged: (Gym? newGym) => setState(() => widget.manager.currentGym = newGym),
-        ),
-      ),
+    final List<Gym> abiertos = availableGyms.where((g) => rep >= g.minReputation).toList();
+    final Gym? cur = widget.manager.currentGym;
+    final Gym valor = cur != null && abiertos.contains(cur)
+        ? cur
+        : (abiertos.isNotEmpty ? abiertos.first : availableGyms.first);
+    return SelectorDeOpcion<Gym>(
+      key: const Key('selectorGimnasio'),
+      etiqueta: 'Gimnasio',
+      icono: Icons.fitness_center,
+      valor: valor,
+      opciones: abiertos.isEmpty ? [valor] : abiertos,
+      titulo: (g) => g.name,
+      detalle: (g) => g.description,
+      precio: (g) => g.monthlyCost > 0 ? '${fmtDinero(g.monthlyCost)}/mes' : '',
+      alElegir: (g) => setState(() => widget.manager.currentGym = g),
     );
   }
 
+  /// Tu academia, cuando ya la tienes: en oro, con lo que tiene dentro.
   Widget _buildPlayerGymBadge(PlayerGym gym) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(colors: [AppColors.gold.withValues(alpha:0.12), AppColors.warning.withValues(alpha:0.06)]),
-        borderRadius: BorderRadius.circular(2),
-        border: Border.all(color: AppColors.gold.withValues(alpha:0.4)),
-      ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    Widget dato(String valor, String etiqueta) => Expanded(
+          child: Column(children: [
+            Tx(valor, maxLines: 1, style: AppTheme.stat(size: 16)),
+            const SizedBox(height: 2),
+            Tx(etiqueta, maxLines: 1, style: AppTheme.label(size: 8.5)),
+          ]),
+        );
+    return OctaCard(
+      margin: EdgeInsets.zero,
+      padding: const EdgeInsets.fromLTRB(12, 11, 12, 11),
+      color: Color.alphaBlend(AppColors.gold.withValues(alpha: 0.07), AppColors.card),
+      border: AppColors.gold.withValues(alpha: 0.5),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          const Icon(Icons.home_work, color: AppColors.gold, size: 16),
+          const Icon(Icons.home_work, color: AppColors.gold, size: 18),
           const SizedBox(width: 8),
-          Expanded(child: Tx(gym.name, style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w900, fontSize: 14))),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: BoxDecoration(color: AppColors.gold.withValues(alpha:0.2), borderRadius: BorderRadius.circular(2)),
-            child: Tx('NIV ${gym.level}', style: const TextStyle(fontFamily: 'Oswald', fontStyle: FontStyle.italic, color: AppColors.gold, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1.0)),
+          Expanded(
+            child: Tx(gym.name.toUpperCase(),
+                maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 16, color: AppColors.gold)),
           ),
+          TagChip('Nivel ${gym.level}', color: AppColors.gold),
         ]),
-        const SizedBox(height: 4),
-        Tx(gym.levelLabel, style: const TextStyle(color: MmaColors.textSecondary, fontSize: 11), overflow: TextOverflow.ellipsis, maxLines: 1),
-        const SizedBox(height: 6),
+        const SizedBox(height: 3),
+        Tx(gym.levelLabel,
+            maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+        const SizedBox(height: 10),
         Row(children: [
-          _buildContractStat('Calidad', '${gym.effectiveQualityMultiplier}x'),
-          const SizedBox(width: 10),
-          _buildContractStat('Coaches', '${gym.coaches.length}'),
-          const SizedBox(width: 10),
-          _buildContractStat('Equipos', '${gym.facilities.length}'),
-          const SizedBox(width: 10),
-          _buildContractStat('/mes', '\$${gym.totalMonthlyCost}'),
+          dato('${gym.effectiveQualityMultiplier}x', 'CALIDAD'),
+          dato('${gym.coaches.length}', 'COACHES'),
+          dato('${gym.facilities.length}', 'EQUIPOS'),
+          dato(fmtDinero(gym.totalMonthlyCost), 'AL MES'),
         ]),
       ]),
     );
@@ -2877,30 +2870,23 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Widget _buildOwnGymEntryButton() {
     final m = widget.manager;
     final gym = m.playerGym;
-    final hasGym = gym != null;
-    return MarcaAlApoyar(forma: const CorteBorder(cut: AppCut.chip), child: GestureDetector(
-      onTap: () => _showOwnGymSheet(),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-        decoration: ShapeDecoration(color: hasGym ? AppColors.gold.withValues(alpha:0.07) : Colors.white.withValues(alpha:0.03), shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: hasGym ? AppColors.gold.withValues(alpha:0.35) : MmaColors.borderDark))),
-        child: Row(children: [
-          Icon(Icons.home_work, color: hasGym ? AppColors.gold : MmaColors.textMuted, size: 18),
-          const SizedBox(width: 10),
-          Expanded(child: hasGym
-            ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Tx(gym.name, style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w900, fontSize: 13)),
-                Tx('NIV ${gym.level}  ·  \$${gym.totalMonthlyCost}/mes  ·  ${gym.coaches.length} coach  ·  ${gym.facilities.length} equipos',
-                    style: const TextStyle(color: MmaColors.textMuted, fontSize: 10)),
-              ])
-            : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Tx(t('myOwnGym'), style: TextStyle(fontFamily: 'Oswald', fontStyle: FontStyle.italic, color: MmaColors.textSecondary, fontWeight: FontWeight.w900, fontSize: 12, letterSpacing: 0.8)),
-                Tx('Construye tu propia academia. Necesitas \$1,000,000.', style: TextStyle(color: MmaColors.textMuted, fontSize: 10)),
-              ]),
-          ),
-          Icon(Icons.chevron_right, color: hasGym ? AppColors.gold : MmaColors.textMuted, size: 18),
-        ]),
-      ),
-    ));
+    if (gym != null) {
+      return FilaLinea(
+        key: const Key('tuAcademia'),
+        titulo: gym.name,
+        detalle: 'Nivel ${gym.level}  ·  ${fmtDinero(gym.totalMonthlyCost)}/mes  ·  ${gym.coaches.length} coach  ·  ${gym.facilities.length} equipos',
+        icono: Icons.home_work,
+        color: AppColors.gold,
+        onTap: _showOwnGymSheet,
+      );
+    }
+    return FilaLinea(
+      key: const Key('tuAcademia'),
+      titulo: t('myOwnGym'),
+      detalle: 'Construye tu propia academia. Necesitas \$1,000,000.',
+      icono: Icons.home_work,
+      onTap: _showOwnGymSheet,
+    );
   }
 
   void _showOwnGymSheet() {

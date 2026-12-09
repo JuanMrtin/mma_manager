@@ -476,3 +476,28 @@ PT: Em jogo
 ES: Las carreras que ya terminaron
 EN: Careers that are over
 PT: As carreiras que já terminaram
+
+# Diseño: el gimnasio y su academia
+ES: Nivel {0}
+EN: Level {0}
+PT: Nível {0}
+
+ES: CALIDAD
+EN: QUALITY
+PT: QUALIDADE
+
+ES: COACHES
+EN: COACHES
+PT: TREINADORES
+
+ES: EQUIPOS
+EN: EQUIPMENT
+PT: EQUIPAMENTOS
+
+ES: AL MES
+EN: PER MONTH
+PT: POR MÊS
+
+ES: Nivel {0}  ·  {1}/mes  ·  {2} coach  ·  {3} equipos
+EN: Level {0}  ·  {1}/month  ·  {2} coach  ·  {3} pieces of equipment
+PT: Nível {0}  ·  {1}/mês  ·  {2} treinador  ·  {3} equipamentos

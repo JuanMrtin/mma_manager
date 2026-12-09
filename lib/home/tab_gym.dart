@@ -731,57 +731,23 @@ extension _TabGym on _HomeScreenState {
         _paredDelGimnasio(),
       ],
       const SizedBox(height: AppSpace.sm),
-      _desplegable<GymStaff>(
-        valor: m.currentStaff,
-        items: availableStaff,
+      SelectorDeOpcion<GymStaff>(
+        key: const Key('selectorStaff'),
+        etiqueta: 'Staff',
         icono: Icons.people,
-        texto: (s) => s.monthlyCost > 0 ? '${s.name}  ·  ${fmtDinero(s.monthlyCost)}/mes' : s.name,
-        onChanged: (v) => _recarga(() => m.currentStaff = v),
+        valor: m.currentStaff,
+        opciones: availableStaff,
+        titulo: (s) => s.name,
+        detalle: (s) => s.description,
+        precio: (s) => s.monthlyCost > 0 ? '${fmtDinero(s.monthlyCost)}/mes' : '',
+        alElegir: (v) => _recarga(() => m.currentStaff = v),
       ),
-      Padding(
-        padding: const EdgeInsets.only(top: 6, bottom: AppSpace.md),
-        child: Tx(m.currentStaff.description, style: AppTheme.body(size: 12, color: AppColors.muted)),
-      ),
+      const SizedBox(height: AppSpace.md),
       if (m.isProfessional || m.playerGym != null) ...[
         _buildOwnGymEntryButton(),
         const SizedBox(height: AppSpace.md),
       ],
     ]);
-  }
-
-  /// Selector plano para listas cortas de opciones.
-  Widget _desplegable<T>({
-    required T valor,
-    required List<T> items,
-    required IconData icono,
-    required String Function(T) texto,
-    required ValueChanged<T> onChanged,
-  }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-      decoration: AppTheme.panel(color: AppColors.surface, cut: AppCut.button),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<T>(
-          isExpanded: true,
-          value: valor,
-          dropdownColor: AppColors.cardHigh,
-          icon: Icon(icono, color: AppColors.muted, size: 18),
-          items: [
-            for (final v in items)
-              DropdownMenuItem<T>(
-                value: v,
-                child: Tx(texto(v),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w500)),
-              ),
-          ],
-          onChanged: (v) {
-            if (v != null) onChanged(v);
-          },
-        ),
-      ),
-    );
   }
 
   Widget _seccionDieta() {
@@ -800,7 +766,8 @@ extension _TabGym on _HomeScreenState {
         for (final d in DietPlan.values)
           _opcionRadio(
             activa: m.currentDiet == d,
-            titulo: '${d.displayName}${d.monthlyCost > 0 ? '  ·  ${fmtDinero(d.monthlyCost)}/mes' : ''}',
+            titulo: d.displayName,
+            precio: d.monthlyCost > 0 ? '${fmtDinero(d.monthlyCost)}/mes' : '',
             texto: d.description,
             onTap: () => _recarga(() => m.currentDiet = d),
           ),
@@ -825,11 +792,14 @@ extension _TabGym on _HomeScreenState {
     );
   }
 
+  /// Una de varias (dieta, vida, esquina): la marca octogonal de la casa, el
+  /// nombre, lo que hace y, si cuesta, el precio a la derecha.
   Widget _opcionRadio({
     required bool activa,
     required String titulo,
     required String texto,
     required VoidCallback onTap,
+    String precio = '',
   }) {
     return Pressable(
       onTap: onTap,
@@ -840,10 +810,9 @@ extension _TabGym on _HomeScreenState {
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Padding(
             padding: const EdgeInsets.only(top: 1),
-            child: Icon(activa ? Icons.radio_button_checked : Icons.radio_button_off,
-                size: 17, color: activa ? AppTheme.skin.ink : AppColors.muted),
+            child: MarcaDeEleccion(activa: activa),
           ),
-          const SizedBox(width: 9),
+          const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Tx(titulo,
@@ -852,6 +821,10 @@ extension _TabGym on _HomeScreenState {
               Tx(texto, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
             ]),
           ),
+          if (precio.isNotEmpty) ...[
+            const SizedBox(width: 8),
+            Tx(precio, style: AppTheme.stat(size: 13, color: activa ? AppColors.gold : AppColors.silver)),
+          ],
         ]),
       ),
     );

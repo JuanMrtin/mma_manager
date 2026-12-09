@@ -149,6 +149,168 @@ class TarjetaDeOpcion extends StatelessWidget {
   }
 }
 
+/// Lo elegido de una lista corta (el gimnasio, el staff): la etiqueta, lo que
+/// hay ahora y su precio. Al tocarlo, la hoja con todas las opciones. Sustituye
+/// al desplegable de Material, que no era de la casa.
+class SelectorDeOpcion<T> extends StatelessWidget {
+  final String etiqueta;
+  final IconData icono;
+  final T valor;
+  final List<T> opciones;
+  final String Function(T) titulo;
+  final String Function(T)? detalle;
+  final String Function(T)? precio;
+  final ValueChanged<T> alElegir;
+
+  const SelectorDeOpcion({
+    super.key,
+    required this.etiqueta,
+    required this.icono,
+    required this.valor,
+    required this.opciones,
+    required this.titulo,
+    required this.alElegir,
+    this.detalle,
+    this.precio,
+  });
+
+  Future<void> _abrir(BuildContext context) async {
+    final T? r = await showModalBottomSheet<T>(
+      context: context,
+      backgroundColor: AppColors.surface,
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(ctx).height * 0.8),
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
+            children: [
+              Row(children: [
+                Icon(icono, color: AppColors.gold, size: 20),
+                const SizedBox(width: 8),
+                Expanded(child: Tx(etiqueta.toUpperCase(), style: AppTheme.display(size: 20))),
+              ]),
+              const SizedBox(height: 12),
+              for (final T o in opciones) _fila(ctx, o),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (r != null && r != valor) alElegir(r);
+  }
+
+  Widget _fila(BuildContext ctx, T o) {
+    final bool sel = o == valor;
+    final String? d = detalle?.call(o);
+    final String? p = precio?.call(o);
+    return OctaCard(
+      key: Key('opcion-${titulo(o)}'),
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.fromLTRB(12, 11, 12, 11),
+      color: sel ? Color.alphaBlend(AppColors.gold.withValues(alpha: 0.08), AppColors.card) : null,
+      border: sel ? AppColors.gold.withValues(alpha: 0.75) : null,
+      onTap: () {
+        Haptics.seleccion();
+        Navigator.of(ctx).pop(o);
+      },
+      child: Row(children: [
+        _Marca(activa: sel),
+        const SizedBox(width: 11),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Tx(titulo(o),
+                style: AppTheme.body(
+                    size: 14, color: sel ? AppColors.text : AppColors.chalk, weight: FontWeight.w700)),
+            if (d != null && d.isNotEmpty) ...[
+              const SizedBox(height: 2),
+              Tx(d, style: AppTheme.body(size: 12, color: AppColors.muted)),
+            ],
+          ]),
+        ),
+        if (p != null && p.isNotEmpty) ...[
+          const SizedBox(width: 10),
+          Tx(p, style: AppTheme.stat(size: 15, color: AppColors.gold)),
+        ],
+      ]),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final String? d = detalle?.call(valor);
+    final String? p = precio?.call(valor);
+    return OctaCard(
+      margin: EdgeInsets.zero,
+      padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+      onTap: () => _abrir(context),
+      child: Row(children: [
+        Container(
+          width: 38,
+          height: 38,
+          alignment: Alignment.center,
+          decoration: ShapeDecoration(
+            color: Marca.tinta,
+            shape: OctagonBorder(cut: 11, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.75), width: 1.5)),
+          ),
+          child: Icon(icono, color: AppColors.gold, size: 19),
+        ),
+        const SizedBox(width: 11),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Tx(etiqueta.toUpperCase(), style: AppTheme.label(size: 9.5)),
+            const SizedBox(height: 2),
+            Tx(titulo(valor),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.body(size: 14, color: AppColors.text, weight: FontWeight.w700)),
+            if (d != null && d.isNotEmpty)
+              Tx(d, maxLines: 2, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+          ]),
+        ),
+        if (p != null && p.isNotEmpty) ...[
+          const SizedBox(width: 8),
+          Tx(p, style: AppTheme.stat(size: 14, color: AppColors.gold)),
+        ],
+        const SizedBox(width: 4),
+        const Icon(Icons.unfold_more, color: AppColors.muted, size: 20),
+      ]),
+    );
+  }
+}
+
+/// La marca de elegir una entre varias: un octógono, relleno de oro si está
+/// elegida. Es el botón de radio de la casa.
+class MarcaDeEleccion extends StatelessWidget {
+  final bool activa;
+  final double lado;
+  const MarcaDeEleccion({super.key, required this.activa, this.lado = 18});
+
+  @override
+  Widget build(BuildContext context) => _Marca(activa: activa, lado: lado);
+}
+
+class _Marca extends StatelessWidget {
+  final bool activa;
+  final double lado;
+  const _Marca({required this.activa, this.lado = 18});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: lado,
+        height: lado,
+        alignment: Alignment.center,
+        decoration: ShapeDecoration(
+          gradient: activa ? Marca.metal : null,
+          shape: OctagonBorder(
+              cut: lado * 0.3,
+              side: BorderSide(color: activa ? Marca.tinta : AppColors.muted, width: activa ? 1.2 : 1.5)),
+        ),
+        child: activa ? Icon(Icons.check, size: lado * 0.7, color: Marca.tinta) : null,
+      );
+}
+
 /// Tarjeta con rótulo: barra inclinada, título y cuerpo debajo. Es el chasis de
 /// las decisiones, las ofertas y los paneles.
 class PanelCard extends StatelessWidget {

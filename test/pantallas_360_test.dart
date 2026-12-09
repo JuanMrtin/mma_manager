@@ -405,6 +405,34 @@ void _pruebas() {
     }
   });
 
+  // El gimnasio y el staff se eligen en una hoja de la casa, no en el
+  // desplegable de Material: se abre, se elige y queda puesto.
+  testWidgets('gimnasio: el selector de staff', (t) async {
+    final Manager m = _mgr();
+    await _montar(t, HomeScreen(manager: m));
+    await t.tap(find.text(_t('GIMNASIO')));
+    await t.pump(const Duration(milliseconds: 400));
+    final selector = find.byKey(const Key('selectorStaff'));
+    // La lista se construye al bajar: se arrastra hasta que aparece.
+    for (int i = 0; i < 25 && selector.evaluate().isEmpty; i++) {
+      await t.dragFrom(const Offset(180, 450), const Offset(0, -250));
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await t.ensureVisible(selector);
+    await t.pumpAndSettle();
+    await _sinDesbordes(t, 'gimnasio equipo');
+    await t.tap(selector);
+    await t.pumpAndSettle();
+    await _sinDesbordes(t, 'gimnasio staff');
+    final GymStaff otro = availableStaff.firstWhere((s) => s != m.currentStaff);
+    final opcion = find.byKey(Key('opcion-${otro.name}'));
+    await t.ensureVisible(opcion);
+    await t.pumpAndSettle();
+    await t.tap(opcion);
+    await t.pumpAndSettle();
+    expect(m.currentStaff, otro);
+  });
+
   // La Contender no tiene plantilla: en el ranking, cómo se entra y quién se la ha ganado.
   testWidgets('ranking: la Contender, sin plantilla', (t) async {
     final Manager m = _mgr();

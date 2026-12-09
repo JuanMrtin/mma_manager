@@ -1846,26 +1846,23 @@ class _DespuesScreenState extends State<DespuesScreen> {
           )
         else ...[
         const SizedBox(height: 10),
-        Tx('Ciudad', style: AppTheme.label(size: 10.5, color: AppColors.muted)),
-        const SizedBox(height: 6),
-        DropdownButton<String>(
+        SelectorDeOpcion<String>(
           key: const Key('elegirCiudad'),
-          isExpanded: true,
-          value: sede.ciudad,
-          dropdownColor: AppColors.surface,
-          items: [
-            for (final c in m.sedesPosibles)
-              DropdownMenuItem(
-                value: c.ciudad,
-                child: Tx(
-                    '${c.ciudad} (${traducir(c.pais)})${canonDeLaSede(c, p.prestigio) > 0 ? ' · ${traducir('paga por acogerte')}' : ''}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.body(size: 12.5, color: AppColors.text)),
-              ),
-          ],
-          onChanged: (x) => setState(() => _ciudad = x),
+          etiqueta: 'Ciudad',
+          icono: Icons.location_city,
+          valor: sede.ciudad,
+          opciones: [for (final c in m.sedesPosibles) c.ciudad],
+          titulo: (x) {
+            final c = m.sedesPosibles.firstWhere((s) => s.ciudad == x, orElse: () => sede);
+            return '${c.ciudad} (${traducir(c.pais)})';
+          },
+          detalle: (x) {
+            final c = m.sedesPosibles.firstWhere((s) => s.ciudad == x, orElse: () => sede);
+            return canonDeLaSede(c, p.prestigio) > 0 ? traducir('paga por acogerte') : '';
+          },
+          alElegir: (x) => setState(() => _ciudad = x),
         ),
+        const SizedBox(height: 6),
         Tx(
             '${traducir('Entrada')}: ${fmtDinero((precioDeLaEntrada(p.prestigio) * sede.precio).round())} · '
             '${traducir('afición')} ${(sede.aficion * 100).round()}% · ${traducir('comisión atlética')} ${sede.tasa}%',

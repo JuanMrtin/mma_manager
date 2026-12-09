@@ -37,7 +37,7 @@ sistema de fin de carrera, economía, progresión— está en `DATABASE_AUDIT.md
 | `lib/phone/apps_de_oficio.dart`, `lib/imagen.dart` | Las apps de cada oficio: Imagen (peleador), Vídeo y Tu negocio (entrenador), Contactos (agente), Despacho (promotor), Diario, Cuentas y el acceso a otro oficio. Las usan el móvil del gimnasio (`_appsDeOficio` en `home/movil.dart`) y el de los negocios (`despues_screen.dart`). `imagen.dart`: canción de entrada y lo demás de la imagen del peleador |
 | `lib/medios.dart`, `lib/prensa.dart`, `lib/widgets/prensa_ui.dart` | Medios y cuentas inventados de las redes; noticias al estilo de BeStar (crónica, previa, fichaje, breve) y su portada y página |
 | `lib/theme/` | `app_theme.dart` (tokens, `OctagonBorder`, `AppTheme`), `promo_skin.dart` (colores por promotora), `app_transitions.dart` |
-| `lib/widgets/kit.dart` | Componentes: `OctaCard`, `PanelCard`, `CtaButton`, `GhostButton`, `FilaLinea`, `TagChip`, `StatLine`, `DuelRow`, `FightPoster`, `TaleOfTheTape`, `SeccionPlegable` (capítulos plegables con resumen), `TarjetaDeOpcion` (elegir un camino: creación, retirada), `fmtDinero`, `nombrePeso` |
+| `lib/widgets/kit.dart` | Componentes: `OctaCard`, `PanelCard`, `CtaButton`, `GhostButton`, `FilaLinea`, `TagChip`, `StatLine`, `DuelRow`, `FightPoster`, `TaleOfTheTape`, `SeccionPlegable` (capítulos plegables con resumen), `TarjetaDeOpcion` (elegir un camino: creación, retirada), `SelectorDeOpcion` y `MarcaDeEleccion` (elegir de una lista corta y el botón de radio de la casa), `fmtDinero`, `nombrePeso` |
 | `lib/widgets/` | `anim.dart` (`Pressable`, `EntranceFade`), `glow_bar.dart`, `confetti_overlay.dart`, `sfx_hooks.dart`, `mma_fighter_card.dart` (`MmaColors` y el radar) |
 | `lib/manager.dart` | Lógica de juego central |
 | `lib/negociacion.dart`, `lib/mesa_negociacion.dart` | La mesa de negociación de contratos: términos, palanca, rondas y agente (sin UI), y su pantalla |
@@ -119,7 +119,8 @@ lo que se gana. Oswald cursiva para titulares y Roboto para el texto.
   `kEmblemaDeArranque` y `tool/icon/build_marca.py` van juntos.
 - **Transición:** el corte (`theme/app_transitions.dart`), para toda
   `MaterialPageRoute`.
-- **Botones:** siempre `CtaButton` y `GhostButton`, nunca `ElevatedButton` suelto.
+- **Botones:** siempre `CtaButton` y `GhostButton`, nunca `ElevatedButton` suelto. Para elegir de una lista,
+  `SelectorDeOpcion` (hoja de opciones) y `MarcaDeEleccion`, no `DropdownButton` ni el radio de Material.
   `siguiente: true` pone la flecha detrás del texto. Las filas de menú son
   `FilaLinea`, con la línea de color en el lado.
 - **Texto:** `AppTheme.display`, `.body`, `.stat`, `.label`, `.sectionHeader`.

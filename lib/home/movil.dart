@@ -608,7 +608,8 @@ extension _Movil on _HomeScreenState {
           for (final c in availableCorners)
             _opcionRadio(
               activa: m.currentCorner == c,
-              titulo: '${c.name}  ·  ${fmtDinero(c.costPerFight)} por pelea',
+              titulo: c.name,
+              precio: c.costPerFight > 0 ? '${fmtDinero(c.costPerFight)}/pelea' : '',
               texto: c.description,
               onTap: () => _recarga(() => m.currentCorner = c),
             ),
