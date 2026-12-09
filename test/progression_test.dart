@@ -137,18 +137,18 @@ void main() {
       final generacional = (cuenta['GENERACIONAL'] ?? 0) / 3000;
       expect(generacional, greaterThan(0.01),
           reason: 'un prospecto generacional tiene que ser posible');
-      expect(generacional, lessThan(0.10),
+      expect(generacional, lessThan(0.14),
           reason: 'pero raro: si sale a menudo deja de significar nada');
       // El jugador: "que salir como gran prospecto sea un poco más probable,
       // pero difícil", y luego "que salga más, que la gente se pique".
-      // Generacional y gran prospecto, en torno al 30%.
+      // Y "más generoso". Generacional y gran prospecto, en torno al 37%.
       final cracks = generacional + (cuenta['GRAN PROSPECTO'] ?? 0) / 3000;
-      expect(cracks, inInclusiveRange(0.26, 0.34), reason: '$cuenta');
-      // De prometedor para arriba, más de la mitad; los malos siguen saliendo.
+      expect(cracks, inInclusiveRange(0.33, 0.41), reason: '$cuenta');
+      // De prometedor para arriba, dos de cada tres; los malos siguen saliendo.
       final buenos = cracks + (cuenta['PROMETEDOR'] ?? 0) / 3000;
-      expect(buenos, inInclusiveRange(0.52, 0.62), reason: '$cuenta');
+      expect(buenos, inInclusiveRange(0.60, 0.70), reason: '$cuenta');
       final malos = ((cuenta['LIMITADO'] ?? 0) + (cuenta['DE OFICIO'] ?? 0)) / 3000;
-      expect(malos, inInclusiveRange(0.14, 0.22), reason: '$cuenta');
+      expect(malos, inInclusiveRange(0.11, 0.19), reason: '$cuenta');
     });
 
     test('el talento cambia de verdad el ritmo de progreso', () {

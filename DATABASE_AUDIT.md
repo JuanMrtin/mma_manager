@@ -4863,10 +4863,10 @@ montón (correcto, del 34% al 31%; limitado, del 19% al 16%; de oficio, del 7% a
 cada cuatro carreras siguen sin ser un prospecto.
 
 Diciembre de 2026, otra vuelta: "que salga más, lo oportuno para que la gente se pique y quiera
-hacer más carreras, que no se aburra". Ahora: generacional 8%, gran prospecto 22%, prometedor
-27%, correcto 25%, limitado 13% y de oficio 5%. Casi una de cada tres carreras sale crack y más
-de la mitad de prometedor para arriba; el generacional sigue siendo una de cada doce y casi una
-de cada cinco sale limitada o de oficio, para que haya reto y ganas de repetir.
+hacer más carreras, que no se aburra", y luego "más generoso". Ahora: generacional 10%, gran
+prospecto 27%, prometedor 28%, correcto 20%, limitado 11% y de oficio 4%. Más de una de cada
+tres carreras sale crack y dos de cada tres de prometedor para arriba; el generacional sigue
+siendo una de cada diez y un 15% sale limitado o de oficio, para que haya reto y ganas de repetir.
 `test/progression_test.dart` vigila las tres franjas.
 
 ### La UFA, poco flexible al principio y generosa si ganas

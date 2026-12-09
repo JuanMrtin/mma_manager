@@ -701,26 +701,27 @@ class Fighter {
     // poco más probable; me gusta que sea difícil, pero que salgan un poco
     // más". Era un 4% y un 13%; ahora un 6% y un 17%, a costa del montón.
     // Y en diciembre de 2026: "que salga más, que la gente se pique y quiera
-    // hacer más carreras, que no se aburra". Casi una de cada tres carreras
-    // sale crack (8% + 22%) y más de la mitad, de prometedor para arriba; el
-    // generacional sigue siendo raro (una de cada doce) para que valga algo.
-    // Lo malo no desaparece: un 18% sale limitado o de oficio, el reto.
-    if (roll < 8) {           // 8% — generacional
+    // hacer más carreras, que no se aburra", y luego "más generoso". Más de
+    // una de cada tres carreras sale crack (10% + 27%) y dos de cada tres, de
+    // prometedor para arriba; el generacional sigue siendo una de cada diez
+    // para que valga algo. Lo malo no desaparece: un 15% sale limitado o de
+    // oficio, el reto.
+    if (roll < 10) {          // 10% — generacional
       talent = 88 + r.nextInt(10);
       potentialCap = 92 + r.nextInt(6);
-    } else if (roll < 30) {   // 22% — gran prospecto
+    } else if (roll < 37) {   // 27% — gran prospecto
       talent = 72 + r.nextInt(16);
       potentialCap = 87 + r.nextInt(5);
-    } else if (roll < 57) {   // 27% — prometedor
+    } else if (roll < 65) {   // 28% — prometedor
       talent = 58 + r.nextInt(14);
       potentialCap = 83 + r.nextInt(4);
-    } else if (roll < 82) {   // 25% — correcto
+    } else if (roll < 85) {   // 20% — correcto
       talent = 42 + r.nextInt(16);
       potentialCap = 79 + r.nextInt(4);
-    } else if (roll < 95) {   // 13% — limitado
+    } else if (roll < 96) {   // 11% — limitado
       talent = 28 + r.nextInt(14);
       potentialCap = 75 + r.nextInt(4);
-    } else {                  // 5% — de oficio
+    } else {                  // 4% — de oficio
       talent = 15 + r.nextInt(13);
       potentialCap = 71 + r.nextInt(4);
     }
