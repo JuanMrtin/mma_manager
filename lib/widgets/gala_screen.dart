@@ -13,7 +13,11 @@ import 'tx.dart';
 class GalaScreen extends StatefulWidget {
   final GalaAnual gala;
 
-  const GalaScreen({super.key, required this.gala});
+  /// Lo que se puede cobrar al final, si has ganado algo (el premio doble con
+  /// anuncio): lo pone quien abre la gala.
+  final Widget? recompensa;
+
+  const GalaScreen({super.key, required this.gala, this.recompensa});
 
   @override
   State<GalaScreen> createState() => _GalaScreenState();
@@ -192,6 +196,7 @@ class _GalaScreenState extends State<GalaScreen> {
         style: AppTheme.body(size: 13.5, color: AppColors.silver),
       ),
       const SizedBox(height: AppSpace.lg),
+      if (ganados > 0 && widget.recompensa != null) widget.recompensa!,
       for (final PremioGala p in _premios)
         FilaLinea(
           titulo: p.titulo,

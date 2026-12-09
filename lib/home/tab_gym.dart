@@ -40,7 +40,24 @@ extension _TabGym on _HomeScreenState {
               String? cual;
               _recarga(() => cual = m.darSesionExtra());
               _autoSave();
-              if (cual != null) _avisarArriba('${traducir('Sesión extra')}: ${traducir(cual!)} +1');
+              if (cual != null) _avisarArriba('${traducir('Sesión extra')}: ${traducir(kSubSkillNames[cual!] ?? cual!)} +1');
+            },
+          ),
+        if (m.puedesEntrenarConCampeon)
+          BotonDeAnuncio(
+            key: const Key('campeonDeVisita'),
+            titulo: 'Un campeón de visita',
+            descripcion: 'Un excampeón pasa por tu gimnasio y se queda a trabajar contigo una tarde: sube un punto '
+                'en algo de lo que entrenas. Una vez al mes.',
+            premio: '+1 en una habilidad',
+            alCobrar: () {
+              String? cual;
+              _recarga(() => cual = m.entrenarConCampeon());
+              _autoSave();
+              if (cual != null) {
+                sfx(Sfx.success);
+                _avisarArriba('${traducir('Un campeón de visita')}: ${traducir(kSubSkillNames[cual!] ?? cual!)} +1');
+              }
             },
           ),
         if (m.injuredWeeks > 0)

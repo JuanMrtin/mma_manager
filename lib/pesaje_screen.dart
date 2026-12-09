@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'main.dart' show BotonDeAnuncio;
 import 'manager.dart';
 import 'peso.dart';
 import 'reglas.dart';
@@ -432,6 +433,22 @@ class _PesajeScreenState extends State<PesajeScreen> with SingleTickerProviderSt
           const SizedBox(height: 10),
         ],
         Tx(_texto, style: AppTheme.body(size: 13.5, color: AppColors.text, height: 1.45)),
+        if (m.puedesRehidratarte) ...[
+          const SizedBox(height: 12),
+          BotonDeAnuncio(
+            key: const Key('rehidratacion'),
+            titulo: 'Rehidratación con tu nutricionista',
+            descripcion: 'Sueros, sales y comida medida hasta la pelea: recuperas la mitad de lo que el corte te '
+                'quita esta noche. Una vez por pesaje.',
+            premio: 'La mitad de vuelta',
+            alCobrar: () {
+              final String t = widget.hacer(m.rehidratarte);
+              if (!mounted || t.isEmpty) return;
+              sfx(Sfx.success);
+              setState(() => _texto = '$_texto\n$t');
+            },
+          ),
+        ],
         if (p != null && m.scheduledFight != null) ...[
           const SizedBox(height: 12),
           _EnLaJaula(

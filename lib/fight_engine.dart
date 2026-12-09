@@ -615,6 +615,24 @@ class FightEngine {
     }
   }
 
+  /// El cutman de élite en tu taburete (un anuncio, una vez por pelea; solo
+  /// el jugador): cierra el corte y te da aire. Es lo que hace la mejor esquina
+  /// del mundo en un minuto, no más.
+  static const int kAireDelCutman = 8;
+  static const int kCuraDelCutman = 5;
+
+  /// true si hay algo que arreglar: sangras o vas justo de aire.
+  bool cutmanTieneTrabajo(Fighter f) => isBleedingA || f.currentStamina < 60 || f.currentHeadHealth < 70;
+
+  void cutmanDeElite(Fighter f) {
+    isBleedingA = false;
+    visionImpairedA = false;
+    breathingImpairedA = false;
+    cutsA.clear();
+    f.currentStamina = (f.currentStamina + kAireDelCutman).clamp(0.0, 100.0);
+    f.currentHeadHealth = (f.currentHeadHealth + kCuraDelCutman).clamp(0.0, 100.0);
+  }
+
   /// La forma de esta noche del peleador que se le pase. Se guarda por
   /// identidad para que cualquier parte del motor —lucha, sumisiones, clinch—
   /// pueda consultarla sin arrastrar el dato por media docena de firmas.

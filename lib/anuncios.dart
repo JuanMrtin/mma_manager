@@ -35,6 +35,16 @@ int pctDeLaBolsa({required bool ganaste}) => ganaste ? 25 : 20;
 int bonusDeLaNoche(int cobrado, {bool ganaste = true}) =>
     cobrado < 400 ? 0 : (cobrado * pctDeLaBolsa(ganaste: ganaste) / 100 / 50).round() * 50;
 
+/// El final que se hace viral: otra vez los seguidores que ha dado la pelea,
+/// con un suelo para quien empieza y un techo para quien ya es una estrella.
+int seguidoresDelViral(int ganados) => max(300, ganados).clamp(300, 120000);
+
+/// Lo que sube la bolsa la rueda de prensa caliente.
+const double kBolsaPorRuedaCaliente = 1.05;
+
+/// Lo que rinde de más el plan de pelea tras estudiar el vídeo del rival.
+const double kPlanConVideo = 1.3;
+
 /// Los seguidores de una campaña en redes.
 int seguidoresDeCampana(int tienes) => (tienes * 0.03).round().clamp(150, 40000);
 

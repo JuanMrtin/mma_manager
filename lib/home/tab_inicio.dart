@@ -694,6 +694,7 @@ extension _TabInicio on _HomeScreenState {
           const SizedBox(height: 8),
           _lineaDePeso(),
           const SizedBox(height: 8),
+          ..._recompensasDelCampamento(),
           // Aviso del jugador: "haz un desplegable de esto, para que no ocupe
           // tanto". Plegado, se ve cómo llegarías; abierto, todo.
           TutorialAncla(AnclaTutorial.detalles, child: _cabeceraDetallesDelCamp()),
@@ -1227,6 +1228,46 @@ extension _TabInicio on _HomeScreenState {
             maxLines: 2, style: AppTheme.body(size: 12, color: c)),
       ),
     ]);
+  }
+
+  /// El vídeo del rival y la rueda de prensa caliente: una vez por pelea,
+  /// cuando tocan (lib/manager.dart, "Ocho más").
+  List<Widget> _recompensasDelCampamento() {
+    final m = widget.manager;
+    final String rival = m.scheduledFight?.opponent.name ?? '';
+    return [
+      if (m.puedesVerElVideo)
+        BotonDeAnuncio(
+          key: const Key('videoDelRival'),
+          titulo: 'Vídeo del rival',
+          descripcion: 'Tu equipo estudia las últimas peleas de $rival: tu plan de pelea cuenta como trabajado '
+              'entero y rinde un 30% más. Si ataca lo que mejor hace, al menos no te castiga. Una vez por pelea.',
+          premio: 'Plan al 100% y +30%',
+          alCobrar: () {
+            _recarga(m.verElVideoDelRival);
+            _autoSave();
+            _avisarArriba(traducir('Vídeo estudiado: tu plan de pelea, a punto.'));
+          },
+        ),
+      if (m.puedesHacerRuedaCaliente)
+        BotonDeAnuncio(
+          key: const Key('ruedaCaliente'),
+          titulo: 'Rueda de prensa caliente',
+          descripcion: 'Vendes la pelea con $rival ante las cámaras sin que se te vaya de las manos: la promotora '
+              'sube tu bolsa un 5%, ganas seguidores y la rivalidad se calienta. Una vez por pelea.',
+          premio: 'Bolsa +5% y seguidores',
+          alCobrar: () {
+            ({int seguidores, int bolsa})? r;
+            _recarga(() => r = m.hacerRuedaCaliente());
+            _autoSave();
+            if (r != null && r!.bolsa > 0) {
+              sfx(Sfx.coin);
+              _avisarArriba('${traducir('Rueda de prensa caliente')}: '
+                  '${traducir('bolsa de')} ${fmtDinero(r!.bolsa)}, +${cifraCorta(r!.seguidores)} ${traducir('seguidores')}');
+            }
+          },
+        ),
+    ];
   }
 
   Widget _lineaDelPlan() {

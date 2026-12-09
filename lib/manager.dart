@@ -227,6 +227,13 @@ class ScheduledFight {
   /// Avances de campamento trabajando ese plan.
   int avancesConPlan = 0;
 
+  /// Tu equipo ha estudiado sus peleas en vídeo (anuncio): el plan cuenta
+  /// entero y rinde más.
+  bool videoDelRival = false;
+
+  /// La rueda de prensa caliente de la semana de pelea (anuncio).
+  bool ruedaCaliente = false;
+
   /// El presupuesto del campamento (índice de `NivelDeCampamento`), ya pagado.
   int campamento = 0;
 
@@ -2991,11 +2998,17 @@ Manager({
   /// La habilidad que ha subido un punto, o null.
   String? darSesionExtra({Random? rng}) {
     if (!puedesDarSesionExtra) return null;
+    _cobrada('sesion');
+    return _unPuntoMas(rng);
+  }
+
+  /// Sube un punto una de las habilidades que se entrenan (o cualquiera que
+  /// pueda subir) y devuelve cuál.
+  String _unPuntoMas(Random? rng) {
     final List<String> l = _paraSesionExtra;
     final String k = l[(rng ?? Random()).nextInt(l.length)];
     currentFighter.subSkills[k] = (currentFighter.subSkills[k]! + 1).clamp(1, 100);
     currentFighter.syncStatsFromSubSkills();
-    _cobrada('sesion');
     return k;
   }
 
@@ -3031,6 +3044,119 @@ Manager({
     if (!puedesPsicologoGratis) return '';
     _cobrada('psicologo');
     return sesionConPsicologo(gratis: true);
+  }
+
+  // Ocho más (diciembre de 2026). El jugador, de la lista propuesta: "hazlos
+  // todos tranquilamente y bien implementados". Cada una sale solo donde se
+  // decide esa cosa y con su tope: una vez por pelea, por contrato, por gala o
+  // al mes. Las de la esquina, el resultado y la gala viven en sus pantallas.
+
+  /// Un campeón de visita en tu gimnasio: el peleador (no el entrenador, que
+  /// tiene la sesión extra con su pupilo) sube un punto. Una vez al mes.
+  bool get puedesEntrenarConCampeon =>
+      !entrenando && !isRetired && _sinCobrar('campeon') && injuredWeeks <= 0 && _paraSesionExtra.isNotEmpty;
+
+  String? entrenarConCampeon({Random? rng}) {
+    if (!puedesEntrenarConCampeon) return null;
+    _cobrada('campeon');
+    return _unPuntoMas(rng);
+  }
+
+  /// La rehidratación con el nutricionista tras el pesaje: recuperas la mitad
+  /// de lo que el corte te quita esta noche. Una vez por pesaje.
+  bool get puedesRehidratarte {
+    final Pesaje? p = pesaje;
+    return p != null &&
+        scheduledFight != null &&
+        !p.rehidratado &&
+        p.pendiente == DecisionDePeso.ninguna &&
+        p.quitaCardio + p.quitaBarbilla + p.quitaPotencia >= 2;
+  }
+
+  String rehidratarte() {
+    if (!puedesRehidratarte) return '';
+    final Pesaje p = pesaje!;
+    int mitad(int n) => (n + 1) ~/ 2;
+    final int c = mitad(p.quitaCardio), b = mitad(p.quitaBarbilla), po = mitad(p.quitaPotencia);
+    _aplicarModCorte('cardio', c);
+    _aplicarModCorte('chin', b);
+    _aplicarModCorte('power', po);
+    p
+      ..rehidratado = true
+      ..quitaCardio -= c
+      ..quitaBarbilla -= b
+      ..quitaPotencia -= po;
+    final String t = 'Rehidratación con tu nutricionista: sueros, sales y comida medida. Esta noche recuperas '
+        '+$c cardio, +$b barbilla${po > 0 ? ' y +$po potencia' : ''}.';
+    p.texto = '${p.texto}\n$t';
+    return t;
+  }
+
+  /// El vídeo del rival: tu equipo estudia sus últimas peleas. Hace falta un
+  /// plan elegido; una vez por pelea.
+  bool get puedesVerElVideo {
+    final ScheduledFight? sf = scheduledFight;
+    return sf != null &&
+        !sf.videoDelRival &&
+        planActual != null &&
+        !sf.isKotsFight &&
+        !sf.boxeo &&
+        pesaje == null &&
+        !isRetired;
+  }
+
+  void verElVideoDelRival() {
+    if (puedesVerElVideo) scheduledFight!.videoDelRival = true;
+  }
+
+  /// La rueda de prensa caliente de la semana de pelea: vendes la pelea sin
+  /// que se te vaya de las manos. Una vez por pelea.
+  bool get puedesHacerRuedaCaliente {
+    final ScheduledFight? sf = scheduledFight;
+    if (sf == null || sf.ruedaCaliente || sf.isKotsFight || sf.reality || sf.nacional) return false;
+    if (!isProfessional || isRetired || pesaje != null || sf.basePurse <= 0) return false;
+    final int faltan = weeksUntilFight();
+    return faltan >= 0 && faltan <= 4;
+  }
+
+  /// Lo que deja: los seguidores ganados y la bolsa nueva.
+  ({int seguidores, int bolsa}) hacerRuedaCaliente() {
+    if (!puedesHacerRuedaCaliente) return (seguidores: 0, bolsa: 0);
+    final ScheduledFight sf = scheduledFight!;
+    final Fighter f = currentFighter;
+    sf.ruedaCaliente = true;
+    sf.basePurse = (sf.basePurse * kBolsaPorRuedaCaliente / 50).round() * 50;
+    final int fans = f.gainFollowers(8000);
+    calentar(sf.opponent.name, kCalorPorRuedaDePrensa);
+    promoterSatisfaction = (promoterSatisfaction + 3).clamp(0, 100);
+    _addSocialNews('Rueda de prensa de alto voltaje entre ${f.name} y ${sf.opponent.name}: la pelea se vende sola.');
+    return (seguidores: fans, bolsa: sf.basePurse);
+  }
+
+  /// El final que se hace viral: otra vez los seguidores que ha dado la pelea.
+  /// Lo pide la pantalla del resultado, una vez por pelea.
+  int hacerViralElFinal(int ganados) {
+    final int n = seguidoresDelViral(ganados);
+    currentFighter.socialMediaFollowers += n;
+    _addSocialNews('El final de ${currentFighter.name} da la vuelta a las redes.');
+    return n;
+  }
+
+  /// Una ronda más en la mesa de la oferta de ahora.
+  bool get puedesOtraRondaEnLaMesa {
+    final LeagueOffer? o = currentLeagueOffer;
+    return o != null && o.mesa != null && sePuedeReabrir(o.mesa!);
+  }
+
+  void otraRondaEnLaMesa() {
+    if (puedesOtraRondaEnLaMesa) reabrirLaMesa(currentLeagueOffer!.mesa!);
+  }
+
+  /// La gala doble: otra vez lo de los premios ganados.
+  int cobrarLaGalaDoble(GalaAnual g) {
+    final int n = g.ganados * g.dineroPorPremio;
+    if (n > 0) apuntar('Anuncios', n);
+    return n;
   }
 
   /// El rescate por deuda deja la cuenta en positivo, con lo justo para
@@ -3574,7 +3700,11 @@ Manager({
     final ScheduledFight? sf = scheduledFight;
     final PlanDePelea? p = planActual;
     if (sf == null || p == null) return null;
-    final double efecto = efectoDelPlan(p, currentFighter, sf.opponent, sf.avancesConPlan);
+    // Con el vídeo del rival estudiado, el plan cuenta como trabajado entero:
+    // rinde más si acierta y, si ataca lo que mejor hace, al menos no castiga.
+    final int avances = sf.videoDelRival ? kAvancesParaElPlan : sf.avancesConPlan;
+    double efecto = efectoDelPlan(p, currentFighter, sf.opponent, avances);
+    if (sf.videoDelRival) efecto = efecto > 0 ? efecto * kPlanConVideo : 0;
     return efecto > 0 && _conMetodo(MetodoEntrenador.lecturaDeRivales) ? efecto * 1.5 : efecto;
   }
 
@@ -14322,6 +14452,10 @@ Manager({
       _aplicarModCorte('cardio', -plan.cardio);
       _aplicarModCorte('chin', -plan.barbilla);
       _aplicarModCorte('power', -plan.potencia);
+      p
+        ..quitaCardio = plan.cardio
+        ..quitaBarbilla = plan.barbilla
+        ..quitaPotencia = plan.potencia;
       if (rng.nextInt(100) < plan.prob) {
         p.bascula = plan.bascula - rng.nextDouble() * 0.15;
         // Huevo de Pascua: alguna vez la báscula marca el límite clavado.
@@ -14498,6 +14632,9 @@ Manager({
     final double falta = p.bascula - (p.limite + p.tolerancia);
     _aplicarModCorte('cardio', -3);
     _aplicarModCorte('chin', -2);
+    p
+      ..quitaCardio += 3
+      ..quitaBarbilla += 2;
     if (p.pct >= 10 && rng.nextInt(100) < 4) return _alHospital(planDeCorte(1), rng);
     final int prob = (62 - falta * 30 + _ayudaConElPeso * 20).round().clamp(10, 85);
     if (rng.nextInt(100) < prob) {

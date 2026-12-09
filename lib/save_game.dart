@@ -764,6 +764,8 @@ class SaveGame {
             'nacional': m.scheduledFight!.nacional,
             'plan': m.scheduledFight!.plan,
             'avancesConPlan': m.scheduledFight!.avancesConPlan,
+            'videoDelRival': m.scheduledFight!.videoDelRival,
+            'ruedaCaliente': m.scheduledFight!.ruedaCaliente,
             'campamento': m.scheduledFight!.campamento,
             'avancesConCampamento': m.scheduledFight!.avancesConCampamento,
             'rivalLiga': m.scheduledFight!.rivalLiga,
@@ -1635,6 +1637,8 @@ class SaveGame {
         ..nacional = sf['nacional'] == true
         ..plan = _i(sf['plan'], -1)
         ..avancesConPlan = _i(sf['avancesConPlan'], 0)
+        ..videoDelRival = sf['videoDelRival'] == true
+        ..ruedaCaliente = sf['ruedaCaliente'] == true
         ..campamento = _i(sf['campamento'], 0)
         ..avancesConCampamento = _i(sf['avancesConCampamento'], 0)
         ..rivalLiga = sf['rivalLiga'] as String? ?? '';

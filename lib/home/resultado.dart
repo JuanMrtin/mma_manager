@@ -13,6 +13,8 @@ extension _Resultado on _HomeScreenState {
     _Cinturon cinturon = _Cinturon.nada,
     int cobrado = 0,
     ValueChanged<int>? alCobrarElBonus,
+    int Function(int ganados)? alViralizar,
+    int seguidoresGanados = 0,
     int? rangoAntes,
     String? nota,
     String bono = '',
@@ -37,6 +39,8 @@ extension _Resultado on _HomeScreenState {
           cinturon: cinturon,
           cobrado: cobrado,
           alCobrarElBonus: alCobrarElBonus,
+          alViralizar: alViralizar,
+          seguidoresGanados: seguidoresGanados,
           rangoAntes: rangoAntes,
           nota: nota,
           bono: bono,
@@ -62,6 +66,10 @@ class _SecuenciaResultado extends StatefulWidget {
   final _Cinturon cinturon;
   final int cobrado;
   final ValueChanged<int>? alCobrarElBonus;
+
+  /// El final viral (anuncio): recibe los seguidores de la pelea y devuelve los de más.
+  final int Function(int ganados)? alViralizar;
+  final int seguidoresGanados;
   final int? rangoAntes;
   final String? nota;
   final String bono;
@@ -80,6 +88,8 @@ class _SecuenciaResultado extends StatefulWidget {
     required this.cinturon,
     required this.cobrado,
     this.alCobrarElBonus,
+    this.alViralizar,
+    this.seguidoresGanados = 0,
     required this.rangoAntes,
     required this.nota,
     required this.bono,
@@ -118,6 +128,8 @@ class _SecuenciaResultadoState extends State<_SecuenciaResultado> {
         cinturon: widget.cinturon,
         cobrado: widget.cobrado,
         alCobrarElBonus: widget.alCobrarElBonus,
+        alViralizar: widget.alViralizar,
+        seguidoresGanados: widget.seguidoresGanados,
         rangoAntes: widget.rangoAntes,
         nota: widget.nota,
         bono: widget.bono,
@@ -142,6 +154,8 @@ class _PantallaResultado extends StatelessWidget {
 
   /// El bonus de la noche, si lo hay.
   final ValueChanged<int>? alCobrarElBonus;
+  final int Function(int ganados)? alViralizar;
+  final int seguidoresGanados;
 
   /// Dónde estaba antes de la pelea. null si esta pelea no mueve el ranking.
   final int? rangoAntes;
@@ -169,6 +183,8 @@ class _PantallaResultado extends StatelessWidget {
     required this.cinturon,
     required this.cobrado,
     this.alCobrarElBonus,
+    this.alViralizar,
+    this.seguidoresGanados = 0,
     required this.rangoAntes,
     required this.nota,
     required this.bono,
@@ -182,6 +198,9 @@ class _PantallaResultado extends StatelessWidget {
   });
 
   bool get _aDecision => engine.winMethod == 'DEC' || engine.winMethod == 'DRAW';
+
+  /// Un final de los que se ven en las redes: KO, TKO o sumisión.
+  bool get _antesDelFinal => !_aDecision && engine.winMethod != 'NC' && engine.winMethod != 'DQ';
 
   String get _comoAcabo {
     final String m = engine.winMethod;
@@ -234,6 +253,19 @@ class _PantallaResultado extends StatelessWidget {
               if (alCobrarElBonus != null && bonusDeLaNoche(cobrado, ganaste: ganaste) > 0)
                 _BonusDeLaNoche(
                     cantidad: bonusDeLaNoche(cobrado, ganaste: ganaste), ganaste: ganaste, alCobrar: alCobrarElBonus!),
+              if (alViralizar != null && ganaste && _antesDelFinal)
+                RecompensaUnaVez(
+                  key: const Key('finalViral'),
+                  titulo: 'Que se haga viral',
+                  descripcion: 'Tu equipo mueve el vídeo del final por todas las redes: otra vez los seguidores que te '
+                      'ha dado esta pelea. Solo tras ganar antes del límite.',
+                  premio: 'El doble de seguidores',
+                  alCobrar: () {
+                    final int n = alViralizar!(seguidoresGanados);
+                    sfx(Sfx.success);
+                    return '${traducir('El final da la vuelta a las redes')}: +${cifraCorta(n)} ${traducir('seguidores')}';
+                  },
+                ),
               if (actuacion != null && !sinResultado) _actuacion(actuacion!),
               if (entrevista != null && ganaste) _EntrevistaEnLaJaula(rival: entrevista!.rival, responder: entrevista!.responder),
               // Siempre que haya resultado: un KO rápido también tiene su momento.

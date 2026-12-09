@@ -12,6 +12,7 @@
 import 'package:flutter/material.dart';
 
 import 'league.dart';
+import 'main.dart' show BotonDeAnuncio;
 import 'manager.dart';
 import 'negociacion.dart';
 import 'save_game.dart';
@@ -89,6 +90,18 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
     } else {
       Haptics.confirma();
     }
+    _guardar();
+  }
+
+  void _otraRonda() {
+    if (!mounted) return;
+    setState(() {
+      m.otraRondaEnLaMesa();
+      _pedido = _mesa.oferta.copia();
+    });
+    sfx(Sfx.success);
+    Haptics.exito();
+    alPrincipio(_desliza, context);
     _guardar();
   }
 
@@ -176,7 +189,7 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10),
             child: Column(children: [
-              Tx('${_mesa.ronda}/${_mesa.maxRondas}', style: AppTheme.stat(size: 26, color: AppColors.text)),
+              Tx('${_mesa.ronda}/${_mesa.rondasMax}', style: AppTheme.stat(size: 26, color: AppColors.text)),
               Tx('RONDA', style: AppTheme.label(size: 8)),
             ]),
           ),
@@ -190,7 +203,7 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
         ]),
         const SizedBox(height: 12),
         Row(children: [
-          for (int i = 0; i < _mesa.maxRondas; i++) ...[
+          for (int i = 0; i < _mesa.rondasMax; i++) ...[
             if (i > 0) const SizedBox(width: 4),
             Expanded(child: Container(height: 5, color: i < _mesa.ronda ? _colorLiga : AppColors.border)),
           ],
@@ -685,6 +698,18 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
           ]),
         ],
         const SizedBox(height: 16),
+        if (m.puedesOtraRondaEnLaMesa) ...[
+          BotonDeAnuncio(
+            key: const Key('otraRonda'),
+            titulo: 'Una ronda más',
+            descripcion: _mesa.seLevantan
+                ? 'Tu agente les convence para volver a sentarse: una ronda más, con poca paciencia. Una vez por contrato.'
+                : 'Tu agente consigue un último café con la promotora: la mesa se reabre una ronda. Una vez por contrato.',
+            premio: '+1 ronda',
+            alCobrar: _otraRonda,
+          ),
+          const SizedBox(height: 4),
+        ],
         if (_mesa.seLevantan) ...[
           Tx('La oferta se retira. Esta promotora no volverá a llamar en una buena temporada.',
               style: AppTheme.body(size: 12, color: AppColors.muted)),

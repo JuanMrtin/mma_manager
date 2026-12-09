@@ -44,3 +44,141 @@ PT: O anúncio paga a sessão: menos dúvidas e um pouco mais de moral. Uma vez 
 ES: Sesión gratis
 EN: Free session
 PT: Sessão grátis
+
+# Ocho más (diciembre de 2026)
+
+ES: Premio doble
+EN: Double prize
+PT: Prêmio em dobro
+
+ES: Los patrocinadores de la gala doblan lo que te llevas esta noche.
+EN: The gala sponsors double what you take home tonight.
+PT: Os patrocinadores da gala dobram o que você leva esta noite.
+
+ES: El cutman de élite cierra el corte en el taburete y te da aire: +{0} aguante, +{1} salud de la cabeza.
+EN: The elite cutman closes the cut on the stool and gets you breathing: +{0} stamina, +{1} head health.
+PT: O cutman de elite fecha o corte no banquinho e te devolve o fôlego: +{0} resistência, +{1} saúde da cabeça.
+
+ES: El cutman de élite te baja la hinchazón y te da aire: +{0} aguante, +{1} salud de la cabeza.
+EN: The elite cutman brings the swelling down and gets you breathing: +{0} stamina, +{1} head health.
+PT: O cutman de elite baixa o inchaço e te devolve o fôlego: +{0} resistência, +{1} saúde da cabeça.
+
+ES: Cutman de élite
+EN: Elite cutman
+PT: Cutman de elite
+
+ES: El mejor cutman del circuito entra en tu esquina este descanso: cierra el corte, baja la hinchazón y te da aire. Una vez por pelea.
+EN: The best cutman on the circuit joins your corner this break: he closes the cut, brings the swelling down and gets you breathing. Once per fight.
+PT: O melhor cutman do circuito entra no seu corner neste intervalo: fecha o corte, baixa o inchaço e te devolve o fôlego. Uma vez por luta.
+
+ES: Corte cerrado y más aire
+EN: Cut closed, more air
+PT: Corte fechado e mais fôlego
+
+ES: Rehidratación con tu nutricionista: sueros, sales y comida medida. Esta noche recuperas +{0} cardio, +{1} barbilla{2}.
+EN: Rehydration with your nutritionist: IV fluids, salts and measured meals. Tonight you get back +{0} cardio, +{1} chin{2}.
+PT: Reidratação com seu nutricionista: soro, sais e comida medida. Esta noite você recupera +{0} cardio, +{1} queixo{2}.
+
+ES:  y +{0} potencia
+EN:  and +{0} power
+PT:  e +{0} potência
+
+ES: Rueda de prensa de alto voltaje entre {0} y {1}: la pelea se vende sola.
+EN: High-voltage press conference between {0} and {1}: the fight sells itself.
+PT: Coletiva de alta voltagem entre {0} e {1}: a luta se vende sozinha.
+
+ES: El final de {0} da la vuelta a las redes.
+EN: {0}'s finish goes around social media.
+PT: A finalização de {0} roda as redes.
+
+ES: Una ronda más
+EN: One more round
+PT: Mais uma rodada
+
+ES: Tu agente les convence para volver a sentarse: una ronda más, con poca paciencia. Una vez por contrato.
+EN: Your agent talks them into sitting back down: one more round, with little patience. Once per contract.
+PT: Seu agente os convence a sentar de novo: mais uma rodada, com pouca paciência. Uma vez por contrato.
+
+ES: Tu agente consigue un último café con la promotora: la mesa se reabre una ronda. Una vez por contrato.
+EN: Your agent gets one last coffee with the promotion: the table reopens for one round. Once per contract.
+PT: Seu agente consegue um último café com a promotora: a mesa reabre por uma rodada. Uma vez por contrato.
+
+ES: +1 ronda
+EN: +1 round
+PT: +1 rodada
+
+ES: Tu agente les convence para volver a sentarse: una ronda más, y sin tirar de la cuerda.
+EN: Your agent talks them into sitting back down: one more round, and don't push your luck.
+PT: Seu agente os convence a sentar de novo: mais uma rodada, e sem esticar a corda.
+
+ES: Tu agente consigue un último café con la promotora: una ronda más.
+EN: Your agent gets one last coffee with the promotion: one more round.
+PT: Seu agente consegue um último café com a promotora: mais uma rodada.
+
+ES: Rehidratación con tu nutricionista
+EN: Rehydration with your nutritionist
+PT: Reidratação com seu nutricionista
+
+ES: Sueros, sales y comida medida hasta la pelea: recuperas la mitad de lo que el corte te quita esta noche. Una vez por pesaje.
+EN: IV fluids, salts and measured meals until the fight: you get back half of what the cut takes from you tonight. Once per weigh-in.
+PT: Soro, sais e comida medida até a luta: você recupera metade do que o corte te tira esta noite. Uma vez por pesagem.
+
+ES: La mitad de vuelta
+EN: Half of it back
+PT: Metade de volta
+
+ES: Que se haga viral
+EN: Make it go viral
+PT: Que viralize
+
+ES: Tu equipo mueve el vídeo del final por todas las redes: otra vez los seguidores que te ha dado esta pelea. Solo tras ganar antes del límite.
+EN: Your team pushes the finish clip across every network: the followers this fight gave you, again. Only after a win inside the distance.
+PT: Sua equipe espalha o vídeo da finalização por todas as redes: de novo os seguidores que esta luta te deu. Só depois de vencer antes do limite.
+
+ES: El doble de seguidores
+EN: Double the followers
+PT: O dobro de seguidores
+
+ES: El final da la vuelta a las redes
+EN: The finish goes around social media
+PT: A finalização roda as redes
+
+ES: Un campeón de visita
+EN: A visiting champion
+PT: Um campeão de visita
+
+ES: Un excampeón pasa por tu gimnasio y se queda a trabajar contigo una tarde: sube un punto en algo de lo que entrenas. Una vez al mes.
+EN: A former champion drops by your gym and stays to work with you for an afternoon: +1 in something you're training. Once a month.
+PT: Um ex-campeão passa pela sua academia e fica uma tarde treinando com você: +1 em algo que você treina. Uma vez por mês.
+
+ES: Vídeo del rival
+EN: Opponent film study
+PT: Vídeo do rival
+
+ES: Tu equipo estudia las últimas peleas de {0}: tu plan de pelea cuenta como trabajado entero y rinde un 30% más. Si ataca lo que mejor hace, al menos no te castiga. Una vez por pelea.
+EN: Your team studies {0}'s last fights: your game plan counts as fully drilled and works 30% better. If it attacks what he does best, at least it won't hurt you. Once per fight.
+PT: Sua equipe estuda as últimas lutas de {0}: seu plano de luta conta como treinado por inteiro e rende 30% mais. Se ataca o que ele faz de melhor, ao menos não te prejudica. Uma vez por luta.
+
+ES: Plan al 100% y +30%
+EN: Plan at 100% and +30%
+PT: Plano a 100% e +30%
+
+ES: Vídeo estudiado: tu plan de pelea, a punto.
+EN: Film studied: your game plan is ready.
+PT: Vídeo estudado: seu plano de luta, no ponto.
+
+ES: Rueda de prensa caliente
+EN: Heated press conference
+PT: Coletiva quente
+
+ES: Vendes la pelea con {0} ante las cámaras sin que se te vaya de las manos: la promotora sube tu bolsa un 5%, ganas seguidores y la rivalidad se calienta. Una vez por pelea.
+EN: You sell the fight with {0} in front of the cameras without it getting out of hand: the promotion raises your purse 5%, you gain followers and the rivalry heats up. Once per fight.
+PT: Você vende a luta com {0} diante das câmeras sem perder o controle: a promotora sobe sua bolsa em 5%, você ganha seguidores e a rivalidade esquenta. Uma vez por luta.
+
+ES: Bolsa +5% y seguidores
+EN: Purse +5% and followers
+PT: Bolsa +5% e seguidores
+
+ES: bolsa de
+EN: purse of
+PT: bolsa de

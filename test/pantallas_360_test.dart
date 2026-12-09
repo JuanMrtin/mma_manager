@@ -334,6 +334,30 @@ void _pruebas() {
     await _sinDesbordes(t, 'combate');
   });
 
+  testWidgets('pelea: el cutman en el descanso, en la fila de los consejos', (t) async {
+    // Sin gasolina: en el primer descanso va justo de aire y el cutman tiene trabajo.
+    final Fighter yo = _f('Maximiliano Fernández de la Vega')
+      ..cardio = 12
+      ..maxCardio = 12;
+    await _montar(t, FightScreen(
+      playerFighter: yo,
+      opponentFighter: _f('Constantinopolitano Papadopoulos'),
+      cartel: 'Pelea por el título',
+    ));
+    await t.tap(find.text(_t('QUE SUENE LA CAMPANA')));
+    await t.pump(const Duration(milliseconds: 300));
+    // El vestuario: sin cutman (aún no hay nada que curar).
+    expect(find.byKey(const Key('cutmanDeElite')), findsNothing);
+    for (int i = 0; i < 5; i++) {
+      if (find.byKey(const Key('cutmanDeElite')).evaluate().isNotEmpty) break;
+      if (find.text(_t('SIGUIENTE MINUTO')).evaluate().isEmpty) break;
+      await t.tap(find.text(_t('SIGUIENTE MINUTO')), warnIfMissed: false);
+      await t.pump(const Duration(seconds: 2));
+    }
+    expect(find.byKey(const Key('cutmanDeElite')), findsOneWidget, reason: '$_idioma: tras el primer asalto, sin aire');
+    await _sinDesbordes(t, 'cutman');
+  });
+
   testWidgets('las cuatro pestañas', (t) async {
     await _montar(t, HomeScreen(manager: _mgr()));
     await _sinDesbordes(t, 'inicio');

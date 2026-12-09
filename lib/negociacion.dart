@@ -231,7 +231,13 @@ class Mesa {
   bool acuerdo;
   bool seLevantan;
   bool ultimaOferta;
+
+  /// Se reabrió con un anuncio: una ronda más que las de [maxRondas].
+  bool rondaExtra;
   final List<String> registro;
+
+  /// Las rondas que tiene la mesa, con la extra si se pidió.
+  int get rondasMax => maxRondas + (rondaExtra ? 1 : 0);
 
   Mesa({
     required this.apertura,
@@ -247,6 +253,7 @@ class Mesa {
     this.acuerdo = false,
     this.seLevantan = false,
     this.ultimaOferta = false,
+    this.rondaExtra = false,
     List<String>? registro,
   })  : oferta = oferta ?? apertura.copia(),
         registro = registro ?? [];
@@ -258,7 +265,7 @@ class Mesa {
         'maxRondas': maxRondas, 'humor': humor, 'palanca': palanca, 'techoTotal': techoTotal,
         'puedenLevantarse': puedenLevantarse, 'fichaje': fichaje, 'cerrada': cerrada,
         'acuerdo': acuerdo, 'seLevantan': seLevantan, 'ultimaOferta': ultimaOferta,
-        'registro': registro,
+        'rondaExtra': rondaExtra, 'registro': registro,
       };
 
   factory Mesa.fromJson(Map<String, dynamic> j) => Mesa(
@@ -275,6 +282,7 @@ class Mesa {
         acuerdo: j['acuerdo'] as bool? ?? false,
         seLevantan: j['seLevantan'] as bool? ?? false,
         ultimaOferta: j['ultimaOferta'] as bool? ?? false,
+        rondaExtra: j['rondaExtra'] as bool? ?? false,
         registro: [for (final r in (j['registro'] as List? ?? const [])) r as String],
       );
 }
@@ -432,10 +440,34 @@ void proponer(Mesa m, Contrato p) {
           ? 'Les parece excesivo, pero hacen un último gesto.'
           : 'Se acercan a tu posición, pero no del todo.'));
 
-  if (m.ronda >= m.maxRondas) {
+  if (m.ronda >= m.rondasMax) {
     m.cerrada = true;
     m.ultimaOferta = true;
     m.registro.add('"Hasta aquí podemos llegar. Esta es nuestra última oferta: tú decides."');
+  }
+}
+
+/// Se puede pedir una ronda más (con un anuncio): la mesa se ha cerrado sin
+/// acuerdo y aún no se ha pedido.
+bool sePuedeReabrir(Mesa m) => m.cerrada && !m.acuerdo && !m.rondaExtra;
+
+/// Tu agente pide un último café: la mesa se reabre una ronda. Si se habían
+/// levantado vuelven, pero con poca paciencia: pedir lo mismo los vuelve a
+/// levantar.
+void reabrirLaMesa(Mesa m) {
+  if (!sePuedeReabrir(m)) return;
+  m
+    ..rondaExtra = true
+    ..cerrada = false
+    ..ultimaOferta = false;
+  if (m.seLevantan) {
+    m
+      ..seLevantan = false
+      ..humor = max(m.humor, 20);
+    m.registro.add('Tu agente les convence para volver a sentarse: una ronda más, y sin tirar de la cuerda.');
+  } else {
+    m.humor = max(m.humor, 30);
+    m.registro.add('Tu agente consigue un último café con la promotora: una ronda más.');
   }
 }
 
@@ -492,7 +524,7 @@ Pulso pulsoDe(Mesa m, Contrato p) {
           'ultima' => (0.22 + humor / 400).clamp(0.2, 0.45).toDouble(),
           _ => (0.04 + humor / 600).clamp(0.02, 0.12).toDouble(),
         };
-  final bool ultima = m.ronda + 1 >= m.maxRondas;
+  final bool ultima = m.ronda + 1 >= m.rondasMax;
   final (Temperatura temp, String titulo, String detalle) = firman
       ? (Temperatura.hecho, 'Lo firman', 'Estás dentro de lo que pueden dar: si propones esto, hay acuerdo.')
       : levantan

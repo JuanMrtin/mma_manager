@@ -811,6 +811,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       final List<String> avisos = [];
       m.pausasVividas++;
       final int dineroAntes = m.money;
+      final int seguidoresAntes = player.socialMediaFollowers;
       final int rangoAntes = player.rank;
       final int rangoRival = opponent.rank;
       final bool eraRival = m.rivals.contains(opponent.name);
@@ -1040,6 +1041,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 m.apuntar('Anuncios', n);
                 _autoSave();
               },
+        alViralizar: isKots || isAmateur || exhibicion
+            ? null
+            : (int ganados) {
+                final int n = m.hacerViralElFinal(ganados);
+                _autoSave();
+                return n;
+              },
+        seguidoresGanados: player.socialMediaFollowers - seguidoresAntes,
         rangoAntes: isKots || isAmateur || isReality || isNacional ? null : rangoAntes,
         nota: nota,
         bono: bono,
@@ -1118,7 +1127,23 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     m.galaPendiente = null;
     await Navigator.of(context).push(MaterialPageRoute<void>(
       fullscreenDialog: true,
-      builder: (_) => GalaScreen(gala: gala),
+      builder: (_) => GalaScreen(
+        gala: gala,
+        recompensa: gala.ganados == 0
+            ? null
+            : RecompensaUnaVez(
+                key: const Key('galaDoble'),
+                titulo: 'Premio doble',
+                descripcion: 'Los patrocinadores de la gala doblan lo que te llevas esta noche.',
+                premio: '+${fmtDinero(gala.ganados * gala.dineroPorPremio)}',
+                alCobrar: () {
+                  final int n = m.cobrarLaGalaDoble(gala);
+                  sfx(Sfx.coin);
+                  _autoSave();
+                  return '${traducir('Premio doble')}: +${fmtDinero(n)}';
+                },
+              ),
+      ),
     ));
     if (!mounted) return;
     setState(() {});

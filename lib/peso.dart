@@ -400,6 +400,14 @@ class Pesaje {
   /// Lo que contó el pesaje, para enseñarlo otra vez.
   String texto;
 
+  /// Lo que el agua que no se recupera quita esta noche (solo si se cortó).
+  int quitaCardio;
+  int quitaBarbilla;
+  int quitaPotencia;
+
+  /// Ya pasó por la rehidratación con el nutricionista (anuncio).
+  bool rehidratado;
+
   Pesaje({
     required this.antes,
     required this.bascula,
@@ -414,6 +422,10 @@ class Pesaje {
     this.sinTitulo,
     this.pendiente = DecisionDePeso.ninguna,
     this.texto = '',
+    this.quitaCardio = 0,
+    this.quitaBarbilla = 0,
+    this.quitaPotencia = 0,
+    this.rehidratado = false,
   });
 
   bool get diste => sobra <= 0;
@@ -432,6 +444,10 @@ class Pesaje {
         'sinTitulo': sinTitulo,
         'pendiente': pendiente.index,
         'texto': texto,
+        'qc': quitaCardio,
+        'qb': quitaBarbilla,
+        'qp': quitaPotencia,
+        'rehidratado': rehidratado,
       };
 
   static Pesaje fromJson(Map<String, dynamic> d) {
@@ -451,6 +467,10 @@ class Pesaje {
       sinTitulo: d['sinTitulo'] as String?,
       pendiente: DecisionDePeso.values[p.clamp(0, DecisionDePeso.values.length - 1)],
       texto: d['texto'] as String? ?? '',
+      quitaCardio: (d['qc'] as num?)?.toInt() ?? 0,
+      quitaBarbilla: (d['qb'] as num?)?.toInt() ?? 0,
+      quitaPotencia: (d['qp'] as num?)?.toInt() ?? 0,
+      rehidratado: d['rehidratado'] as bool? ?? false,
     );
   }
 }

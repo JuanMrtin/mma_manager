@@ -18,7 +18,6 @@ import 'package:mma_manager/hitos.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/premios.dart';
 import 'package:mma_manager/retirement_screen.dart';
-import 'package:mma_manager/salon_de_la_fama.dart';
 import 'package:mma_manager/salon_de_la_fama_screen.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/widgets/kit.dart';

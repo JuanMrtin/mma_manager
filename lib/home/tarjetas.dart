@@ -201,7 +201,7 @@ extension _Tarjetas on _HomeScreenState {
                 color: mesa.acuerdo ? AppColors.success : AppColors.gold),
           ] else if (mesa != null && mesa.ronda > 0) ...[
             const SizedBox(height: 6),
-            TagChip('Mesa abierta: ronda ${mesa.ronda} de ${mesa.maxRondas}', color: AppColors.cornerBlue),
+            TagChip('Mesa abierta: ronda ${mesa.ronda} de ${mesa.rondasMax}', color: AppColors.cornerBlue),
           ],
         ],
         if (oferta.league.acronym == 'DWC') ...[

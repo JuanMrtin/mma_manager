@@ -492,8 +492,17 @@ class BotonDeAnuncio extends StatelessWidget {
   final String descripcion;
   final String premio;
   final VoidCallback alCobrar;
+
+  /// Lo que se hace al tocarlo, antes del anuncio (parar el modo automático
+  /// de la pelea, por ejemplo).
+  final VoidCallback? antes;
   const BotonDeAnuncio(
-      {super.key, required this.titulo, required this.descripcion, required this.premio, required this.alCobrar});
+      {super.key,
+      required this.titulo,
+      required this.descripcion,
+      required this.premio,
+      required this.alCobrar,
+      this.antes});
 
   @override
   Widget build(BuildContext context) =>
@@ -508,14 +517,69 @@ class BotonDeAnuncio extends StatelessWidget {
       icono: Compras.vip ? Icons.card_giftcard : Icons.play_circle_outline,
       color: AppColors.gold,
       margin: const EdgeInsets.only(bottom: 10),
-      onTap: () => AdService.showRewarded(
+      onTap: () {
+        antes?.call();
+        AdService.showRewarded(
         context,
         preguntar: true,
         title: titulo,
         description: descripcion,
         rewardLabel: premio,
         onRewarded: alCobrar,
-      ),
+        );
+      },
+    );
+  }
+}
+
+/// Un [BotonDeAnuncio] que se cobra una sola vez en esta pantalla: después
+/// queda lo que ha dado (lo que devuelve [alCobrar]; si es null, nada).
+class RecompensaUnaVez extends StatefulWidget {
+  final String titulo;
+  final String descripcion;
+  final String premio;
+  final String? Function() alCobrar;
+  final VoidCallback? antes;
+  const RecompensaUnaVez(
+      {super.key,
+      required this.titulo,
+      required this.descripcion,
+      required this.premio,
+      required this.alCobrar,
+      this.antes});
+
+  @override
+  State<RecompensaUnaVez> createState() => _RecompensaUnaVezState();
+}
+
+class _RecompensaUnaVezState extends State<RecompensaUnaVez> {
+  bool _cobrada = false;
+  String? _hecho;
+
+  @override
+  Widget build(BuildContext context) {
+    if (_cobrada) {
+      if (_hecho == null || _hecho!.isEmpty) return const SizedBox.shrink();
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Tx(_hecho!,
+            textAlign: TextAlign.center,
+            style: AppTheme.body(size: 13, color: AppColors.success, weight: FontWeight.w700)),
+      );
+    }
+    return BotonDeAnuncio(
+      titulo: widget.titulo,
+      descripcion: widget.descripcion,
+      premio: widget.premio,
+      antes: widget.antes,
+      alCobrar: () {
+        if (_cobrada || !mounted) return;
+        final String? h = widget.alCobrar();
+        setState(() {
+          _cobrada = true;
+          _hecho = h;
+        });
+      },
     );
   }
 }
@@ -2457,6 +2521,44 @@ class _FightScreenState extends State<FightScreen>
   /// Lo que acaba de decir la esquina rival, para no repetirlo.
   String? _fraseRival;
 
+  /// El cutman de élite (anuncio) ya pasó por tu taburete esta pelea.
+  bool _cutmanUsado = false;
+
+  bool get _cutmanDisponible =>
+      !_cutmanUsado &&
+      _consejoPendiente &&
+      engine.asaltos.isNotEmpty &&
+      !engine.isFinished &&
+      engine.cutmanTieneTrabajo(widget.playerFighter);
+
+  void _pararAuto() {
+    if (_autoModo == 0) return;
+    setState(() => _autoModo = 0);
+    _programarAuto();
+  }
+
+  void _llamarAlCutman() {
+    if (_cutmanUsado || engine.isFinished) return;
+    final bool sangraba = engine.isBleedingA;
+    engine.cutmanDeElite(widget.playerFighter);
+    sfx(Sfx.success);
+    Haptics.exito();
+    setState(() {
+      _cutmanUsado = true;
+      playByPlay.insert(0, {
+        'text': sangraba
+            ? 'El cutman de élite cierra el corte en el taburete y te da aire: '
+                '+${FightEngine.kAireDelCutman} aguante, +${FightEngine.kCuraDelCutman} salud de la cabeza.'
+            : 'El cutman de élite te baja la hinchazón y te da aire: '
+                '+${FightEngine.kAireDelCutman} aguante, +${FightEngine.kCuraDelCutman} salud de la cabeza.',
+        'isRound': false,
+        'color': AppColors.success,
+        'icon': Icons.healing,
+        'isHighlight': false,
+      });
+    });
+  }
+
   /// Antes de la campana, el vestuario: la última charla vale para el primer
   /// asalto. La esquina rival también habla.
   void _alVestuario() {
@@ -3321,6 +3423,11 @@ class _FightScreenState extends State<FightScreen>
         _botonConsejo(ConsejoDeEsquina.cuidado, Icons.shield_outlined, sugerido),
         const SizedBox(width: 6),
         _botonConsejo(ConsejoDeEsquina.ajuste, Icons.psychology_outlined, sugerido),
+        // En la misma fila: a 640 dp de alto, una fila más no cabe.
+        if (_cutmanDisponible && AdService.hayRecompensado && !Tutorial.instancia.activo) ...[
+          const SizedBox(width: 6),
+          _botonCutman(),
+        ],
       ]),
       const SizedBox(height: 5),
       Tx('Tu esquina sugiere ${nombreDelConsejo(sugerido).toLowerCase()}: ${descripcionDelConsejo(sugerido)}',
@@ -3328,6 +3435,46 @@ class _FightScreenState extends State<FightScreen>
           overflow: TextOverflow.ellipsis,
           style: AppTheme.body(size: 11, color: AppColors.muted)),
     ]);
+  }
+
+  /// El cutman de élite, con anuncio: un botón estrecho al lado de los consejos.
+  Widget _botonCutman() {
+    return SizedBox(
+      width: 58,
+      child: Pressable(
+        key: const Key('cutmanDeElite'),
+        sonido: Sfx.select,
+        onTap: () {
+          _pararAuto();
+          AdService.showRewarded(
+            context,
+            preguntar: true,
+            title: 'Cutman de élite',
+            description: 'El mejor cutman del circuito entra en tu esquina este descanso: cierra el corte, baja la '
+                'hinchazón y te da aire. Una vez por pelea.',
+            rewardLabel: 'Corte cerrado y más aire',
+            onRewarded: () {
+              if (mounted) _llamarAlCutman();
+            },
+          );
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 7),
+          decoration: ShapeDecoration(
+            color: AppColors.gold.withValues(alpha: 0.12),
+            shape: CorteBorder(cut: AppCut.small, side: const BorderSide(color: AppColors.gold)),
+          ),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(Compras.vip ? Icons.healing : Icons.play_circle_outline, color: AppColors.gold, size: 17),
+            const SizedBox(height: 3),
+            Tx('CUTMAN',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.display(size: 10.5, color: AppColors.gold)),
+          ]),
+        ),
+      ),
+    );
   }
 
   Widget _botonConsejo(ConsejoDeEsquina c, IconData icono, ConsejoDeEsquina sugerido) {
