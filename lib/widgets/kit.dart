@@ -291,6 +291,53 @@ class MarcaDeEleccion extends StatelessWidget {
   Widget build(BuildContext context) => _Marca(activa: activa, lado: lado);
 }
 
+/// Los botones de un diálogo, en lugar de los `TextButton` de Material: el que
+/// decide, lleno y arriba; el de no hacer nada, en fantasma debajo. Si lo que decide no tiene
+/// vuelta atrás (borrar, rendirse), [peligro] lo pinta en rojo. Sin [no], un
+/// solo botón a todo el ancho.
+class BotonesDeDialogo extends StatelessWidget {
+  final String? no;
+  final VoidCallback? alNo;
+  final String si;
+  final VoidCallback? alSi;
+  final bool peligro;
+  final Key? claveNo;
+  final Key? claveSi;
+
+  const BotonesDeDialogo({
+    super.key,
+    this.no,
+    this.alNo,
+    required this.si,
+    required this.alSi,
+    this.peligro = false,
+    this.claveNo,
+    this.claveSi,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget decide = CtaButton(
+      key: claveSi,
+      label: si,
+      height: 46,
+      color: peligro ? AppColors.danger : null,
+      onColor: peligro ? Colors.white : null,
+      onPressed: alSi,
+    );
+    if (no == null) return SizedBox(width: double.infinity, child: decide);
+    final Widget atras = GhostButton(key: claveNo, label: no!, height: 46, onPressed: alNo);
+    // Siempre uno encima del otro, el que decide arriba: dentro de un diálogo
+    // no se sabe el ancho de antemano (el diálogo se mide por dentro) y nunca
+    // hay que encoger la letra de un botón para que quepa.
+    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      decide,
+      const SizedBox(height: 8),
+      atras,
+    ]);
+  }
+}
+
 /// El interruptor de la casa, en lugar del `Switch` de Material: una cinta
 /// inclinada con una pieza de corte que se desliza. Encendido, del color de
 /// tu promotora. Sin `alCambiar` (null) queda apagado y no responde.

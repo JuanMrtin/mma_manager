@@ -750,9 +750,13 @@ class _DespuesScreenState extends State<DespuesScreen> {
         title: Tx(titulo, style: AppTheme.display(size: 22)),
         content: Tx(texto, style: AppTheme.body(size: 13.5)),
         actions: [
-          GhostButton(label: 'No', onPressed: () => Navigator.of(ctx).pop(false)),
-          const SizedBox(height: 8),
-          CtaButton(label: 'Sí', onPressed: () => Navigator.of(ctx).pop(true)),
+          BotonesDeDialogo(
+            no: 'No',
+            alNo: () => Navigator.of(ctx).pop(false),
+            si: 'Sí',
+            claveSi: const Key('confirmarSi'),
+            alSi: () => Navigator.of(ctx).pop(true),
+          ),
         ],
       ),
     );
@@ -2252,14 +2256,17 @@ class _DespuesScreenState extends State<DespuesScreen> {
             Tx('El tiempo pasa con el gimnasio: avanza desde el botón del entrenador y la noche llegará sola.',
                 style: AppTheme.body(size: 11.5, color: AppColors.muted)),
           const SizedBox(height: 6),
-          TextButton(
+          GhostButton(
             key: const Key('cancelarEvento'),
+            label: 'Cancelar el evento',
+            icon: Icons.event_busy,
+            height: 38,
+            color: AppColors.danger,
             onPressed: () async {
               if (!await _confirmar('¿CANCELAS EL EVENTO?', 'No cuesta nada, pero el cartel se queda sin fecha.')) return;
               m.cancelarEventoProgramado();
               await _hecho('');
             },
-            child: Tx('Cancelar el evento', style: AppTheme.body(size: 12, color: AppColors.muted)),
           ),
         ],
       ));

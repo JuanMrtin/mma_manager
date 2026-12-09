@@ -301,7 +301,7 @@ void main() {
 
     await t.tap(find.byKey(const Key('quitar-prueba')));
     await t.pumpAndSettle();
-    await t.tap(find.text('Quitar'));
+    await t.tap(find.byKey(const Key('quitarPaquete')));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('paquete-prueba')), findsNothing);
     expect(ServicioPaquetes.instancia.paquetes, isEmpty);

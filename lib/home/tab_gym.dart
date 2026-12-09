@@ -319,6 +319,7 @@ extension _TabGym on _HomeScreenState {
           if (arriba != null)
             Expanded(
               child: GhostButton(
+                key: const Key('subirDeCategoria'),
                 label: 'Subir',
                 icon: Icons.north,
                 height: 38,
@@ -423,8 +424,12 @@ extension _TabGym on _HomeScreenState {
             ),
         ]),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Tx(t('cancel2'))),
-          TextButton(onPressed: () => Navigator.of(ctx).pop(true), child: Tx(paso > 0 ? 'Subir' : 'Bajar')),
+          BotonesDeDialogo(
+            no: t('cancel2'),
+            alNo: () => Navigator.of(ctx).pop(false),
+            si: paso > 0 ? 'Subir' : 'Bajar',
+            alSi: () => Navigator.of(ctx).pop(true),
+          ),
         ],
       ),
     );

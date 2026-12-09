@@ -3258,20 +3258,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ),
       ]),
       actions: [
-        Row(children: [
-          Expanded(child: GhostButton(label: 'CANCELAR', height: 44, onPressed: () => Navigator.pop(ctx))),
-          const SizedBox(width: 10),
-          Expanded(
-            child: CtaButton(label: 'CONSTRUIR', onPressed: () {
-              Navigator.pop(ctx);
-              setState(() {
-                final msg = m.buildPlayerGym(ctrl.text.trim().isEmpty ? '${m.currentFighter.name} Academy' : ctrl.text.trim());
-                avisar(context, msg, color: AppColors.gold);
-              });
-              onChanged?.call();
-            }),
-          ),
-        ]),
+        BotonesDeDialogo(
+          no: 'CANCELAR',
+          alNo: () => Navigator.pop(ctx),
+          si: 'CONSTRUIR',
+          alSi: () {
+            Navigator.pop(ctx);
+            setState(() {
+              final msg = m.buildPlayerGym(ctrl.text.trim().isEmpty ? '${m.currentFighter.name} Academy' : ctrl.text.trim());
+              avisar(context, msg, color: AppColors.gold);
+            });
+            onChanged?.call();
+          },
+        ),
       ],
     ));
   }

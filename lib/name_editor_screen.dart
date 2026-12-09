@@ -74,13 +74,11 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
           ],
         ),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Tx(t('cancel2')),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, ctrl.text),
-            child: Tx(t('save2')),
+          BotonesDeDialogo(
+            no: t('cancel2'),
+            alNo: () => Navigator.pop(ctx),
+            si: t('save2'),
+            alSi: () => Navigator.pop(ctx, ctrl.text),
           ),
         ],
       ),
@@ -120,13 +118,12 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
           style: AppTheme.body(size: 14, height: 1.45),
         ),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Tx('No'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Tx(t('restore'), style: const TextStyle(color: AppColors.danger)),
+          BotonesDeDialogo(
+            no: 'No',
+            alNo: () => Navigator.pop(ctx, false),
+            si: t('restore'),
+            peligro: true,
+            alSi: () => Navigator.pop(ctx, true),
           ),
         ],
       ),

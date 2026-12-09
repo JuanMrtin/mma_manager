@@ -5670,7 +5670,7 @@ const Map<String, String> kEsEn = {
   'Tienes {0} peleadores y {1} plazas: los que vinieron contigo se quedan, pero no cabe nadie más. Cada nivel de entrenador abre sitio. Cobras el {2}% de las bolsas de los tuyos.': 'You have {0} fighters and {1} spots: those who came with you stay, but no one else fits. Each coach level opens room. You take {2}% of your fighters\' purses.',
   'Tiger Camp Phuket (Tailandia)': 'Tiger Camp Phuket (Thailand)',
   'Tino': 'Tino',
-  'Tirar la toalla': 'Throwing in the towel',
+  'Tirar la toalla': 'Throw in the towel',
   'Tirón': 'Draw',
   'Tirón con el público. Por encima de 50, en una liga con nombre, se cobra en taquilla. Sube con las buenas actuaciones y los finales; baja con las derrotas y con meses sin pelear.': 'Crowd pull. Above 50, in a league with a name, you earn box office money. It goes up with good performances and finishes; down with losses and months without fighting.',
   'Tirón con el público: de {0} a {1} ({2})': 'Crowd pull: from {0} to {1} ({2})',

@@ -150,11 +150,12 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
           ]),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Tx('Cancelar')),
-          TextButton(
-            key: const Key('leerPaquete'),
-            onPressed: () => Navigator.pop(ctx, ctrl.text),
-            child: const Tx('Leer paquete'),
+          BotonesDeDialogo(
+            no: 'Cancelar',
+            alNo: () => Navigator.pop(ctx),
+            si: 'Leer paquete',
+            claveSi: const Key('leerPaquete'),
+            alSi: () => Navigator.pop(ctx, ctrl.text),
           ),
         ],
       ),
@@ -183,8 +184,12 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
               style: AppTheme.body(size: 12, color: AppColors.muted)),
         ]),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Tx('Cancelar')),
-          TextButton(onPressed: () => Navigator.pop(ctx, ctrl.text), child: const Tx('Descargar')),
+          BotonesDeDialogo(
+            no: 'Cancelar',
+            alNo: () => Navigator.pop(ctx),
+            si: 'Descargar',
+            alSi: () => Navigator.pop(ctx, ctrl.text),
+          ),
         ],
       ),
     );
@@ -269,10 +274,13 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
         content: Tx('Los nombres vuelven a los del juego (o a los de otro paquete que tengas). Tu carrera no se toca.',
             style: AppTheme.body(size: 14, height: 1.45)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Tx('No')),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: const Tx('Quitar', style: TextStyle(color: AppColors.danger)),
+          BotonesDeDialogo(
+            no: 'No',
+            alNo: () => Navigator.pop(ctx, false),
+            si: 'Quitar',
+            peligro: true,
+            claveSi: const Key('quitarPaquete'),
+            alSi: () => Navigator.pop(ctx, true),
           ),
         ],
       ),

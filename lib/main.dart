@@ -855,10 +855,12 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
           content: Tx('Comenzar una nueva partida borrará tu progreso anterior. Esta acción no se puede deshacer.',
               style: AppTheme.body(size: 14, height: 1.45)),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Tx(t('cancel'))),
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Tx(t('deleteConfirm'), style: const TextStyle(color: AppColors.danger)),
+            BotonesDeDialogo(
+              no: t('cancel'),
+              alNo: () => Navigator.pop(ctx, false),
+              si: t('deleteConfirm'),
+              peligro: true,
+              alSi: () => Navigator.pop(ctx, true),
             ),
           ],
         ),
@@ -2795,10 +2797,14 @@ class _FightScreenState extends State<FightScreen>
         content: Tx('Tu esquina para el combate. Cuenta como derrota por TKO en tu récord.',
             style: AppTheme.body(size: 14, height: 1.45)),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Tx('Seguir peleando')),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Tx('Tirar la toalla', style: TextStyle(color: AppColors.danger)),
+          BotonesDeDialogo(
+            no: 'Seguir peleando',
+            alNo: () => Navigator.of(ctx).pop(false),
+            claveNo: const Key('seguirPeleando'),
+            si: 'Tirar la toalla',
+            peligro: true,
+            alSi: () => Navigator.of(ctx).pop(true),
+            claveSi: const Key('tirarLaToalla'),
           ),
         ],
       ),
@@ -3861,7 +3867,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         scrollable: true,
         title: Tx(t(titleKey).toUpperCase(), style: AppTheme.display(size: 20)),
         content: Tx(t(bodyKey), style: AppTheme.body(size: 13.5, height: 1.55)),
-        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Tx('OK'))],
+        actions: [BotonesDeDialogo(si: 'OK', alSi: () => Navigator.pop(ctx))],
       ),
     );
   }
@@ -3891,14 +3897,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ]),
         actions: [
           if (entradas.isNotEmpty)
-            TextButton(
-              onPressed: () async {
+            BotonesDeDialogo(
+              no: 'Cerrar',
+              alNo: () => Navigator.pop(ctx),
+              si: 'Vaciar',
+              peligro: true,
+              alSi: () async {
                 await CrashLog.clear();
                 if (ctx.mounted) Navigator.pop(ctx);
               },
-              child: const Tx('Vaciar'),
-            ),
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Tx('Cerrar')),
+            )
+          else
+            BotonesDeDialogo(si: 'Cerrar', alSi: () => Navigator.pop(ctx)),
         ],
       ),
     );
@@ -3911,10 +3921,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
         title: Tx(t('deleteSaveQ').toUpperCase(), style: AppTheme.display(size: 22, color: AppColors.danger)),
         content: Tx(t('deleteSaveWarn'), style: AppTheme.body(size: 14, height: 1.45)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Tx(t('cancel2'))),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: const Tx('Borrar', style: TextStyle(color: AppColors.danger)),
+          BotonesDeDialogo(
+            no: t('cancel2'),
+            alNo: () => Navigator.pop(ctx, false),
+            si: 'Borrar',
+            peligro: true,
+            alSi: () => Navigator.pop(ctx, true),
           ),
         ],
       ),

@@ -115,12 +115,12 @@ void main() {
     expect(s.volvio, isFalse, reason: 'una pelea empezada no se abandona gratis');
     expect(find.text('¿TIRAR LA TOALLA?'), findsOneWidget);
 
-    await t.tap(find.text('Seguir peleando'));
+    await t.tap(find.byKey(const Key('seguirPeleando')));
     await t.pump(const Duration(milliseconds: 400));
     expect(s.volvio, isFalse);
 
     await _atras(t);
-    await t.tap(find.text('Tirar la toalla'));
+    await t.tap(find.byKey(const Key('tirarLaToalla')));
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
 

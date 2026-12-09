@@ -10163,7 +10163,7 @@ EN: A good corner heals more between rounds, restores cardio and makes its advic
 PT: Um bom córner cura mais entre os rounds, recupera o cardio e faz os conselhos renderem mais.
 
 ES: Tirar la toalla
-EN: Throwing in the towel
+EN: Throw in the towel
 PT: Jogar a toalha
 
 ES: Una pelea empezada no se puede abandonar gratis: si sales, tu esquina tira la toalla y cuenta como derrota por TKO.

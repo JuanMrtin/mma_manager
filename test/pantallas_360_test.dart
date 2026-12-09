@@ -334,6 +334,14 @@ void _pruebas() {
     await _sinDesbordes(t, 'cartel');
     await t.tap(find.text(_t('QUE SUENE LA CAMPANA')));
     await t.pump(const Duration(milliseconds: 300));
+    // Atrás nada más sonar la campana (la pelea sigue seguro): el diálogo de
+    // tirar la toalla. Más tarde, un KO podría haberla acabado ya.
+    await t.binding.handlePopRoute();
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 400));
+    await _sinDesbordes(t, 'tirar la toalla');
+    await t.tap(find.byKey(const Key('seguirPeleando')));
+    await t.pump(const Duration(milliseconds: 400));
     for (int i = 0; i < 5; i++) {
       if (find.text(_t('SIGUIENTE MINUTO')).evaluate().isEmpty) break;
       await t.tap(find.text(_t('SIGUIENTE MINUTO')), warnIfMissed: false);
@@ -463,6 +471,24 @@ void _pruebas() {
       }
     });
   }
+
+  // Cambiar de categoría: el diálogo, con los botones de la casa.
+  testWidgets('gimnasio: subir de categoría', (t) async {
+    final Manager m = _mgr();
+    await _montar(t, HomeScreen(manager: m));
+    await t.tap(find.text(_t('GIMNASIO')));
+    await t.pump(const Duration(milliseconds: 400));
+    final subir = find.byKey(const Key('subirDeCategoria'));
+    for (int i = 0; i < 30 && subir.evaluate().isEmpty; i++) {
+      await t.dragFrom(const Offset(180, 450), const Offset(0, -250));
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await t.ensureVisible(subir);
+    await t.pumpAndSettle();
+    await t.tap(subir);
+    await t.pumpAndSettle();
+    await _sinDesbordes(t, 'subir de categoría');
+  });
 
   // El gimnasio y el staff se eligen en una hoja de la casa, no en el
   // desplegable de Material: se abre, se elige y queda puesto.
