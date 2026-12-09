@@ -5582,7 +5582,7 @@ const Map<String, String> kEsEn = {
   'Tu agencia: {0} clientes, {1} títulos, \${2} en comisiones. Vendida en {3} por \${4}.': 'Your agency: {0} clients, {1} titles, \${2} in commissions. Sold in {3} for \${4}.',
   'Tu agenda': 'Your schedule',
   'Tu agente': 'Your agent',
-  'Tu agente vuelve a llamar a la promotora y la bolsa de esta pelea sube un 20%. Una vez al mes.': 'Your agent calls the promotion back and the purse for this fight goes up 20%. Once a month.',
+  'Tu agente vuelve a llamar a la promotora y la bolsa de esta pelea sube un 20%.': 'Your agent calls the promotion back and the purse for this fight goes up 20%.',
   'Tu ahijado {0} gana en {1}. Le escribes nada más acabar.': 'Your godson {0} wins in {1}. You write to him as soon as it\'s over.',
   'Tu ahijado {0} pierde en {1}. Mañana lo veis juntos en vídeo.': 'Your godson {0} loses in {1}. Tomorrow you\'ll watch the tape together.',
   'Tu ahijado {0} ya no pelea. Lo que le enseñaste se queda.': 'Your godson {0} no longer fights. What you taught him stays.',

@@ -29,28 +29,21 @@ Manager _pro() {
   return m;
 }
 
-/// Pasa al mes siguiente sin tocar nada más.
-void _otroMes(Manager m) {
-  if (m.month == 12) {
-    m.month = 1;
-    m.year++;
-  } else {
-    m.month++;
-  }
-}
-
 void main() {
-  test('la bolsa de la oferta sube un 20%, una vez al mes', () {
+  test('la bolsa de la oferta sube un 20%, una vez por pelea', () {
     final m = _pro();
     expect(m.puedesSubirLaBolsa, isFalse, reason: 'sin oferta no hay bolsa que subir');
-    m.currentOffer = FightOffer(_f('Rival'), 2, 3, 2028, 2000);
+    final otra = FightOffer(_f('Otro'), 2, 3, 2028, 1500);
+    m.currentOffer = FightOffer(_f('Rival'), 2, 3, 2028, 2000, otras: [otra]);
     expect(m.puedesSubirLaBolsa, isTrue);
     expect(m.subirLaBolsa(), 400);
     expect(m.currentOffer!.purse, 2400);
-    expect(m.puedesSubirLaBolsa, isFalse, reason: 'una vez al mes');
+    expect(m.puedesSubirLaBolsa, isFalse, reason: 'la misma pelea, una vez');
     expect(m.subirLaBolsa(), 0);
-    _otroMes(m);
-    expect(m.puedesSubirLaBolsa, isTrue, reason: 'el mes siguiente, otra vez');
+    m.currentOffer = otra..otras = [FightOffer(_f('Rival'), 2, 3, 2028, 2400)..apretada = true];
+    expect(m.puedesSubirLaBolsa, isFalse, reason: 'ni cambiando de rival en la misma oferta');
+    m.currentOffer = FightOffer(_f('Siguiente'), 6, 3, 2028, 2000);
+    expect(m.puedesSubirLaBolsa, isTrue, reason: 'la pelea siguiente, otra vez, aunque sea el mismo mes');
     m.isProfessional = false;
     expect(m.puedesSubirLaBolsa, isFalse, reason: 'de amateur no hay bolsa que negociar');
   });

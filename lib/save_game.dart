@@ -1143,6 +1143,7 @@ class SaveGame {
     'superpelea': o.superpelea,
     'granPrix': o.granPrix,
     'rivalLiga': o.rivalLiga,
+    'apretada': o.apretada,
   };
 
   static Map<String, dynamic> _recordToJson(FightRecord r) => {
@@ -1567,7 +1568,8 @@ class SaveGame {
           )
             ..superpelea = o['superpelea'] == true
             ..granPrix = o['granPrix'] == true
-            ..rivalLiga = o['rivalLiga'] as String? ?? '';
+            ..rivalLiga = o['rivalLiga'] as String? ?? ''
+            ..apretada = o['apretada'] == true;
       m.currentOffer = oferta(co)
         ..otras = [
           for (final x in (co['otras'] as List? ?? const []))

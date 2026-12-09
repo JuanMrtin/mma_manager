@@ -5,9 +5,9 @@ ES: Que tu agente apriete
 EN: Have your agent push
 PT: Que seu agente aperte
 
-ES: Tu agente vuelve a llamar a la promotora y la bolsa de esta pelea sube un 20%. Una vez al mes.
-EN: Your agent calls the promotion back and the purse for this fight goes up 20%. Once a month.
-PT: Seu agente liga de novo para a promotora e a bolsa desta luta sobe 20%. Uma vez por mês.
+ES: Tu agente vuelve a llamar a la promotora y la bolsa de esta pelea sube un 20%.
+EN: Your agent calls the promotion back and the purse for this fight goes up 20%.
+PT: Seu agente liga de novo para a promotora e a bolsa desta luta sobe 20%.
 
 ES: +{0} de bolsa
 EN: +{0} purse

@@ -5582,7 +5582,7 @@ const Map<String, String> kEsPt = {
   'Tu agencia: {0} clientes, {1} títulos, \${2} en comisiones. Vendida en {3} por \${4}.': 'Sua agência: {0} clientes, {1} títulos, \${2} em comissões. Vendida em {3} por \${4}.',
   'Tu agenda': 'Sua agenda',
   'Tu agente': 'Seu empresário',
-  'Tu agente vuelve a llamar a la promotora y la bolsa de esta pelea sube un 20%. Una vez al mes.': 'Seu agente liga de novo para a promotora e a bolsa desta luta sobe 20%. Uma vez por mês.',
+  'Tu agente vuelve a llamar a la promotora y la bolsa de esta pelea sube un 20%.': 'Seu agente liga de novo para a promotora e a bolsa desta luta sobe 20%.',
   'Tu ahijado {0} gana en {1}. Le escribes nada más acabar.': 'Seu afilhado {0} vence no {1}. Você escreve logo que acaba.',
   'Tu ahijado {0} pierde en {1}. Mañana lo veis juntos en vídeo.': 'Seu afilhado {0} perde no {1}. Amanhã vocês veem o vídeo juntos.',
   'Tu ahijado {0} ya no pelea. Lo que le enseñaste se queda.': 'Seu afilhado {0} já não luta. O que você ensinou fica.',

@@ -560,8 +560,7 @@ extension _Tarjetas on _HomeScreenState {
               BotonDeAnuncio(
                 key: const Key('subirLaBolsa'),
                 titulo: 'Que tu agente apriete',
-                descripcion: 'Tu agente vuelve a llamar a la promotora y la bolsa de esta pelea sube un 20%. '
-                    'Una vez al mes.',
+                descripcion: 'Tu agente vuelve a llamar a la promotora y la bolsa de esta pelea sube un 20%.',
                 premio: '+${fmtDinero(m.bolsaApretada - oferta.purse)} de bolsa',
                 alCobrar: () {
                   int subida = 0;
