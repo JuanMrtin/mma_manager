@@ -4146,6 +4146,7 @@ const Map<String, String> kEsEn = {
   'Optica Vision Plus': 'Optica Vision Plus',
   'Opus Fight Club': 'Opus Fight Club',
   'Orbe Athletes Program': 'Orbe Athletes Program',
+  'Ordenar': 'Sort',
   'Orgullo en casa: {0} sigue haciendo crecer su nombre.': 'Pride at home: {0} keeps growing his name.',
   'Orgulloso de ti.': 'Proud of you.',
   'Orgulloso. No digo más que se me pone la voz rara hasta por escrito.': 'Proud. I won\'t say more, my voice goes funny even in writing.',

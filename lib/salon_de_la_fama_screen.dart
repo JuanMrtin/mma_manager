@@ -138,19 +138,23 @@ class _SalonDeLaFamaScreenState extends State<SalonDeLaFamaScreen> {
       });
   }
 
+  /// Cómo se ordena la lista: el elegido, lleno; el otro, para tocar. (Antes
+  /// el elegido era un botón apagado y parecía el que no se podía usar.)
   Widget _orden() {
-    Widget boton(String texto, bool activo, VoidCallback alTocar) => Expanded(
-          child: GhostButton(
-            label: texto,
-            height: 38,
-            color: activo ? AppColors.gold : null,
-            onPressed: activo ? null : alTocar,
-          ),
-        );
     return Row(children: [
-      boton('Por legado', _porLegado, () => setState(() => _porLegado = true)),
+      Tx('Ordenar', style: AppTheme.label(size: 10, color: AppColors.muted)),
       const SizedBox(width: 10),
-      boton('Las últimas', !_porLegado, () => setState(() => _porLegado = false)),
+      ChipCinta('Por legado',
+          key: const Key('ordenLegado'),
+          icono: Icons.emoji_events,
+          elegida: _porLegado,
+          onTap: () => setState(() => _porLegado = true)),
+      const SizedBox(width: 8),
+      ChipCinta('Las últimas',
+          key: const Key('ordenUltimas'),
+          icono: Icons.schedule,
+          elegida: !_porLegado,
+          onTap: () => setState(() => _porLegado = false)),
     ]);
   }
 
@@ -215,7 +219,7 @@ class _SalonDeLaFamaScreenState extends State<SalonDeLaFamaScreen> {
       });
     return SeccionPlegable(
       id: 'salon-ligas-de-todos',
-      titulo: 'Todas tus carreras, por ligas',
+      titulo: 'Por ligas',
       icono: Icons.public,
       resumen: '${ligas.length} ${ligas.length == 1 ? 'liga' : 'ligas'}  ·  más peleas en ${ligas.reduce((a, b) => a.peleas.length >= b.peleas.length ? a : b).nombre}',
       cifra: '${ligas.length}',

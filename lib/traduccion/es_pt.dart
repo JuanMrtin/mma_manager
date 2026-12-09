@@ -4146,6 +4146,7 @@ const Map<String, String> kEsPt = {
   'Optica Vision Plus': 'Optica Vision Plus',
   'Opus Fight Club': 'Opus Fight Club',
   'Orbe Athletes Program': 'Orbe Athletes Program',
+  'Ordenar': 'Ordenar',
   'Orgullo en casa: {0} sigue haciendo crecer su nombre.': 'Orgulho em casa: {0} continua fazendo o nome crescer.',
   'Orgulloso de ti.': 'Orgulhoso de você.',
   'Orgulloso. No digo más que se me pone la voz rara hasta por escrito.': 'Orgulhoso. Não digo mais, que até por escrito a voz fica estranha.',

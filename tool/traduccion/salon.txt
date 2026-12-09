@@ -320,3 +320,7 @@ PT: luta por título vencida
 ES: peleas por el título ganadas
 EN: title fights won
 PT: lutas por título vencidas
+
+ES: Ordenar
+EN: Sort
+PT: Ordenar
