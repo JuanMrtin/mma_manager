@@ -432,7 +432,7 @@ class _PesajeScreenState extends State<PesajeScreen> with SingleTickerProviderSt
           _filaDelRival(p),
           const SizedBox(height: 10),
         ],
-        Tx(_texto, style: AppTheme.body(size: 13.5, color: AppColors.text, height: 1.45)),
+        _lineas(_texto),
         if (m.puedesRehidratarte) ...[
           const SizedBox(height: 12),
           BotonDeAnuncio(
@@ -459,6 +459,35 @@ class _PesajeScreenState extends State<PesajeScreen> with SingleTickerProviderSt
         ],
       ]),
     );
+  }
+
+  /// Lo que ha pasado en la báscula: la primera frase, el titular; cada una
+  /// de las demás, en su línea con su marca, en vez de un bloque de texto.
+  Widget _lineas(String texto) {
+    final List<String> lineas = texto.split('\n').where((l) => l.trim().isNotEmpty).toList();
+    if (lineas.isEmpty) return const SizedBox.shrink();
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Tx(lineas.first, style: AppTheme.body(size: 14.5, color: AppColors.text, weight: FontWeight.w700, height: 1.35)),
+      for (final String l in lineas.skip(1))
+        Padding(
+          padding: const EdgeInsets.only(top: 7),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Container(
+                width: 7,
+                height: 7,
+                decoration: ShapeDecoration(
+                  color: AppColors.gold.withValues(alpha: 0.75),
+                  shape: const OctagonBorder(cut: 2),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(child: Tx(l, style: AppTheme.body(size: 13, color: AppColors.silver, height: 1.4))),
+          ]),
+        ),
+    ]);
   }
 
   Widget _dosBotones(Widget a, Widget b) =>

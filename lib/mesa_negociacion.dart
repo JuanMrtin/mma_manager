@@ -355,23 +355,9 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
     );
   }
 
-  Widget _paso(IconData icono, Color color, VoidCallback? onTap) {
-    return SizedBox(
-      width: 36,
-      height: 36,
-      child: Material(
-        color: AppColors.surface,
-        shape: CorteBorder(cut: AppCut.small, side: BorderSide(color: color.withValues(alpha: 0.5))),
-        clipBehavior: Clip.antiAlias,
-        child: MarcaAlApoyar(forma: const CorteBorder(cut: AppCut.small), activo: onTap != null, child: InkWell(
-          onTap: onTap,
-          splashFactory: NoSplash.splashFactory,
-          highlightColor: AppColors.cardHigh,
-          child: Icon(icono, size: 18, color: onTap == null ? AppColors.faint : color),
-        )),
-      ),
-    );
-  }
+  /// Pedir menos o más: el octógono de la casa, el mismo de todo el juego.
+  Widget _paso(IconData icono, VoidCallback? onTap) =>
+      BotonDePaso(icono: icono, alPulsar: onTap, ayuda: icono == Icons.add ? 'Más' : 'Menos', lado: 36);
 
   /// Un término: lo que dice, lo que ofrece la promotora y tu petición entre
   /// los dos botones.
@@ -401,7 +387,7 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
           ]),
         ),
         const SizedBox(width: 6),
-        _paso(Icons.remove, AppColors.danger, menos),
+        _paso(Icons.remove, menos),
         SizedBox(
           width: grande ? 96 : 78,
           child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -412,7 +398,7 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
             if (delta != null) ...[const SizedBox(height: 3), delta],
           ]),
         ),
-        _paso(Icons.add, AppColors.success, mas),
+        _paso(Icons.add, mas),
       ]),
     );
   }
