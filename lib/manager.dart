@@ -167,9 +167,6 @@ class FightOffer {
   /// oferta y deja la anterior entre las otras.
   List<FightOffer> otras;
 
-  /// Tu agente ya ha apretado la bolsa de esta pelea (un anuncio).
-  bool apretada = false;
-
   FightOffer(this.opponent, this.targetWeek, this.targetMonth, this.targetYear, this.purse,
       {this.peso, this.sede, this.pocoAviso = false, this.etiqueta, List<FightOffer>? otras})
       : otras = otras ?? [];
@@ -2995,33 +2992,9 @@ Manager({
   }
 
   // Más recompensas a cambio de un anuncio (diciembre de 2026). El jugador:
-  // "metamos más anuncios recompensados, como aumentar la bolsa un 20%". Las
-  // demás, una vez al mes y solo donde se decide esa cosa; la bolsa, en cada
-  // pelea ("pero que salga tras cada pelea").
-
-  /// La bolsa de la oferta que tienes delante, un 20% más alta: tu agente
-  /// aprieta a la promotora.
-  int get bolsaApretada => ((currentOffer?.purse ?? 0) * 1.2 / 50).round() * 50;
-
-  /// Una vez por pelea: ni la misma oferta dos veces, ni otra de las que te
-  /// dejan elegir a la vez.
-  bool get puedesSubirLaBolsa =>
-      currentOffer != null &&
-      isProfessional &&
-      !isRetired &&
-      !currentOffer!.apretada &&
-      !currentOffer!.otras.any((o) => o.apretada) &&
-      bolsaApretada > currentOffer!.purse;
-
-  /// Lo que ha subido la bolsa (0 si no se podía).
-  int subirLaBolsa() {
-    if (!puedesSubirLaBolsa) return 0;
-    final FightOffer o = currentOffer!;
-    final int antes = o.purse;
-    o.purse = bolsaApretada;
-    o.apretada = true;
-    return o.purse - antes;
-  }
+  // "metamos más anuncios recompensados, como aumentar la bolsa un 20%". Una
+  // vez al mes y solo donde se decide esa cosa. La bolsa no va aquí: es la de
+  // después de cada pelea (`bonusDeLaNoche`, lib/anuncios.dart), ganes o pierdas.
 
   /// Lo que pagan al mes todas tus marcas juntas.
   int get mensualidadDeMarcas => activeSponsors.fold(0, (a, c) => a + c.sponsor.monthlyIncome);

@@ -27,8 +27,13 @@ bool anuncioCaducado(DateTime? cargado, DateTime ahora) =>
 /// Tras fallar [veces] seguidas: 15 s, 30 s, 1 min... hasta 5.
 Duration esperaParaReintentar(int veces) => Duration(seconds: min(300, 15 * (1 << (veces - 1).clamp(0, 5))));
 
-/// El bonus de la noche: un cuarto de lo cobrado en la pelea.
-int bonusDeLaNoche(int cobrado) => cobrado < 400 ? 0 : (cobrado * 0.25 / 50).round() * 50;
+/// Lo que sube la bolsa con un anuncio tras cada pelea, ganes o pierdas. Antes
+/// solo al ganar; el jugador lo quiso "tras cada pelea" (diciembre de 2026).
+int pctDeLaBolsa({required bool ganaste}) => ganaste ? 25 : 20;
+
+/// La bolsa con anuncio: [pctDeLaBolsa] de lo cobrado en la pelea.
+int bonusDeLaNoche(int cobrado, {bool ganaste = true}) =>
+    cobrado < 400 ? 0 : (cobrado * pctDeLaBolsa(ganaste: ganaste) / 100 / 50).round() * 50;
 
 /// Los seguidores de una campaña en redes.
 int seguidoresDeCampana(int tienes) => (tienes * 0.03).round().clamp(150, 40000);

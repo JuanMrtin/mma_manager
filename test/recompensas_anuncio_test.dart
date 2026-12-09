@@ -1,8 +1,9 @@
 // Las recompensas de diciembre de 2026 a cambio de un anuncio (lib/manager.dart,
-// "Más recompensas a cambio de un anuncio"): la bolsa de la oferta un 20% más,
-// un acto con tus marcas y la sesión con el psicólogo gratis. Cada una, una vez
-// al mes y solo cuando tiene sentido.
+// "Más recompensas a cambio de un anuncio"): la bolsa tras cada pelea, ganes o
+// pierdas (lib/anuncios.dart), un acto con tus marcas y la sesión con el
+// psicólogo gratis, estas dos una vez al mes y solo cuando tienen sentido.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/anuncios.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/gym.dart';
 import 'package:mma_manager/league.dart';
@@ -30,22 +31,11 @@ Manager _pro() {
 }
 
 void main() {
-  test('la bolsa de la oferta sube un 20%, una vez por pelea', () {
-    final m = _pro();
-    expect(m.puedesSubirLaBolsa, isFalse, reason: 'sin oferta no hay bolsa que subir');
-    final otra = FightOffer(_f('Otro'), 2, 3, 2028, 1500);
-    m.currentOffer = FightOffer(_f('Rival'), 2, 3, 2028, 2000, otras: [otra]);
-    expect(m.puedesSubirLaBolsa, isTrue);
-    expect(m.subirLaBolsa(), 400);
-    expect(m.currentOffer!.purse, 2400);
-    expect(m.puedesSubirLaBolsa, isFalse, reason: 'la misma pelea, una vez');
-    expect(m.subirLaBolsa(), 0);
-    m.currentOffer = otra..otras = [FightOffer(_f('Rival'), 2, 3, 2028, 2400)..apretada = true];
-    expect(m.puedesSubirLaBolsa, isFalse, reason: 'ni cambiando de rival en la misma oferta');
-    m.currentOffer = FightOffer(_f('Siguiente'), 6, 3, 2028, 2000);
-    expect(m.puedesSubirLaBolsa, isTrue, reason: 'la pelea siguiente, otra vez, aunque sea el mismo mes');
-    m.isProfessional = false;
-    expect(m.puedesSubirLaBolsa, isFalse, reason: 'de amateur no hay bolsa que negociar');
+  test('la bolsa tras la pelea: un 25% si ganas y un 20% si pierdes', () {
+    expect(bonusDeLaNoche(10000), 2500);
+    expect(bonusDeLaNoche(10000, ganaste: false), 2000);
+    expect(bonusDeLaNoche(2050, ganaste: false), 400);
+    expect(bonusDeLaNoche(300, ganaste: false), 0, reason: 'por cuatro duros no hay anuncio');
   });
 
   test('el acto con tus marcas paga una mensualidad, una vez al mes', () {

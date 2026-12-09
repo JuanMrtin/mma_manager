@@ -1,21 +1,21 @@
-# Más recompensas a cambio de un anuncio (diciembre de 2026): la bolsa de la
-# oferta, el acto con tus marcas y la sesión gratis con el psicólogo.
+# Más recompensas a cambio de un anuncio (diciembre de 2026): la bolsa tras
+# cada pelea, el acto con tus marcas y la sesión gratis con el psicólogo.
 
-ES: Que tu agente apriete
-EN: Have your agent push
-PT: Que seu agente aperte
+ES: Bolsa +25%
+EN: Purse +25%
+PT: Bolsa +25%
 
-ES: Tu agente vuelve a llamar a la promotora y la bolsa de esta pelea sube un 20%.
-EN: Your agent calls the promotion back and the purse for this fight goes up 20%.
-PT: Seu agente liga de novo para a promotora e a bolsa desta luta sobe 20%.
+ES: Bolsa +20%
+EN: Purse +20%
+PT: Bolsa +20%
 
-ES: +{0} de bolsa
-EN: +{0} purse
-PT: +{0} de bolsa
+ES: Un 25% más de lo que has cobrado en esta pelea.
+EN: 25% more on top of what you earned in this fight.
+PT: 25% a mais do que você recebeu nesta luta.
 
-ES: La bolsa sube a {0}
-EN: The purse goes up to {0}
-PT: A bolsa sobe para {0}
+ES: Un 20% más de lo que has cobrado en esta pelea, aunque hayas perdido.
+EN: 20% more on top of what you earned in this fight, even though you lost.
+PT: 20% a mais do que você recebeu nesta luta, mesmo tendo perdido.
 
 ES: Acto con tus marcas
 EN: Event with your sponsors

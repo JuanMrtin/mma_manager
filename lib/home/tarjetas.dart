@@ -556,21 +556,6 @@ extension _Tarjetas on _HomeScreenState {
                 'si pierdes, antes de la comisión del agente.',
                 style: AppTheme.body(size: 11.5, color: AppColors.muted)),
             const SizedBox(height: 10),
-            if (m.puedesSubirLaBolsa)
-              BotonDeAnuncio(
-                key: const Key('subirLaBolsa'),
-                titulo: 'Que tu agente apriete',
-                descripcion: 'Tu agente vuelve a llamar a la promotora y la bolsa de esta pelea sube un 20%.',
-                premio: '+${fmtDinero(m.bolsaApretada - oferta.purse)} de bolsa',
-                alCobrar: () {
-                  int subida = 0;
-                  _recarga(() => subida = m.subirLaBolsa());
-                  if (subida == 0) return;
-                  sfx(Sfx.coin);
-                  _autoSave();
-                  _avisarArriba('La bolsa sube a ${fmtDinero(m.currentOffer?.purse ?? 0)}');
-                },
-              ),
             GhostButton(
               label: t('viewRival'),
               icon: Icons.person_search,

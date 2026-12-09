@@ -231,8 +231,9 @@ class _PantallaResultado extends StatelessWidget {
               if (cinturon != _Cinturon.nada) _bandaCinturon(),
               if (bono.isNotEmpty) _bandaBono(),
               _carrera(),
-              if (ganaste && alCobrarElBonus != null && bonusDeLaNoche(cobrado) > 0)
-                _BonusDeLaNoche(cantidad: bonusDeLaNoche(cobrado), alCobrar: alCobrarElBonus!),
+              if (alCobrarElBonus != null && bonusDeLaNoche(cobrado, ganaste: ganaste) > 0)
+                _BonusDeLaNoche(
+                    cantidad: bonusDeLaNoche(cobrado, ganaste: ganaste), ganaste: ganaste, alCobrar: alCobrarElBonus!),
               if (actuacion != null && !sinResultado) _actuacion(actuacion!),
               if (entrevista != null && ganaste) _EntrevistaEnLaJaula(rival: entrevista!.rival, responder: entrevista!.responder),
               // Siempre que haya resultado: un KO rápido también tiene su momento.
@@ -662,12 +663,13 @@ class _EntrevistaEnLaJaulaState extends State<_EntrevistaEnLaJaula> {
   }
 }
 
-/// El bonus de la noche: un cuarto más de lo cobrado, a cambio de un anuncio y
-/// una vez por pelea.
+/// La bolsa con anuncio: un 25% más de lo cobrado si has ganado y un 20% si has
+/// perdido, una vez por pelea.
 class _BonusDeLaNoche extends StatefulWidget {
   final int cantidad;
+  final bool ganaste;
   final ValueChanged<int> alCobrar;
-  const _BonusDeLaNoche({required this.cantidad, required this.alCobrar});
+  const _BonusDeLaNoche({required this.cantidad, required this.ganaste, required this.alCobrar});
 
   @override
   State<_BonusDeLaNoche> createState() => _BonusDeLaNocheState();
@@ -679,17 +681,20 @@ class _BonusDeLaNocheState extends State<_BonusDeLaNoche> {
   @override
   Widget build(BuildContext context) {
     final String premio = '+${fmtDinero(widget.cantidad)}';
+    final String titulo = widget.ganaste ? 'Bolsa +25%' : 'Bolsa +20%';
     if (_cobrado) {
       return Padding(
         padding: const EdgeInsets.only(bottom: 10),
-        child: Tx('${traducir('Bonus de la noche')}: $premio',
+        child: Tx('${traducir(titulo)}: $premio',
             textAlign: TextAlign.center, style: AppTheme.body(size: 13, color: AppColors.success, weight: FontWeight.w700)),
       );
     }
     return BotonDeAnuncio(
       key: const Key('bonusDeLaNoche'),
-      titulo: 'Bonus de la noche',
-      descripcion: 'Un cuarto más de lo que has cobrado en esta pelea.',
+      titulo: titulo,
+      descripcion: widget.ganaste
+          ? 'Un 25% más de lo que has cobrado en esta pelea.'
+          : 'Un 20% más de lo que has cobrado en esta pelea, aunque hayas perdido.',
       premio: premio,
       alCobrar: () {
         if (_cobrado || !mounted) return;
