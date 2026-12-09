@@ -205,11 +205,16 @@ void main() {
     await _esperar(t, 2);
     expect(_tu.pestanaActual.value, 0);
 
+    final (_, int totalAlEmpezar) = _tu.progreso;
     await _siguiente(t);
     await _paso(t, 'oferta');
+    expect(_tu.progreso, (2, totalAlEmpezar));
     await _tocar(t, _boton('Firmar'));
     expect(m.currentLeagueOffer, isNull);
     await _paso(t, 'tuEstado');
+    // La oferta ya no está, pero se enseñó: el contador sigue, no se repite
+    // el 2 ni cambia el total (antes, "2 / 16" y luego "2 / 15").
+    expect(_tu.progreso, (3, totalAlEmpezar));
     await _siguiente(t);
     await _paso(t, 'elegir');
     expect(_tu.pestanaActual.value, 2, reason: 'lleva solo a la pestaña');

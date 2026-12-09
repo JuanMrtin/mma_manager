@@ -138,6 +138,11 @@ class Tutorial extends ChangeNotifier {
   bool Function()? _inicioALaVista;
 
   bool _activo = false;
+
+  /// Los pasos de este pase que ya se han enseñado: cuentan siempre, aunque lo
+  /// que los hacía visibles ya no esté (la oferta, una vez firmada). Sin esto,
+  /// al firmar el contador pasaba de "2 / 16" a "2 / 15".
+  final Set<int> _mostrados = {};
   bool get activo => _activo;
 
   int _indice = 0;
@@ -254,7 +259,11 @@ class Tutorial extends ChangeNotifier {
     for (int i = 0; i < kGuionDelTutorial.length; i++) {
       final PasoTutorial p = kGuionDelTutorial[i];
       if (!_mismoBloque(p.fase) || p.fase.index < _desde.index) continue;
-      if (i != _indice && !p.cuentaSiempre && !_visible(p)) continue;
+      if (i < _indice) {
+        if (!_mostrados.contains(i)) continue;
+      } else if (i > _indice && !p.cuentaSiempre && !_visible(p)) {
+        continue;
+      }
       total++;
       if (i <= _indice) actual = total;
     }
@@ -275,6 +284,7 @@ class Tutorial extends ChangeNotifier {
     vioDescanso = false;
     pasoUnMinuto = false;
     _indice = kGuionDelTutorial.indexWhere((p) => p.fase == desde);
+    _mostrados.clear();
     _aPasoEstable();
     if (_activo) notifyListeners();
   }
@@ -320,6 +330,7 @@ class Tutorial extends ChangeNotifier {
       final bool hecho = m != null && p.avance == AvanceTutorial.accion && (p.avanzaSi?.call(m, this) ?? false);
       if (_visible(p) && !hecho) {
         _fase = p.fase;
+        _mostrados.add(_indice);
         return;
       }
       _indice++;
