@@ -700,22 +700,27 @@ class Fighter {
     // El jugador (noviembre de 2026): "que salir como gran prospecto sea un
     // poco más probable; me gusta que sea difícil, pero que salgan un poco
     // más". Era un 4% y un 13%; ahora un 6% y un 17%, a costa del montón.
-    if (roll < 6) {           // 6% — generacional
+    // Y en diciembre de 2026: "que salga más, que la gente se pique y quiera
+    // hacer más carreras, que no se aburra". Casi una de cada tres carreras
+    // sale crack (8% + 22%) y más de la mitad, de prometedor para arriba; el
+    // generacional sigue siendo raro (una de cada doce) para que valga algo.
+    // Lo malo no desaparece: un 18% sale limitado o de oficio, el reto.
+    if (roll < 8) {           // 8% — generacional
       talent = 88 + r.nextInt(10);
       potentialCap = 92 + r.nextInt(6);
-    } else if (roll < 23) {   // 17% — gran prospecto
+    } else if (roll < 30) {   // 22% — gran prospecto
       talent = 72 + r.nextInt(16);
       potentialCap = 87 + r.nextInt(5);
-    } else if (roll < 47) {   // 24% — prometedor
+    } else if (roll < 57) {   // 27% — prometedor
       talent = 58 + r.nextInt(14);
       potentialCap = 83 + r.nextInt(4);
-    } else if (roll < 78) {   // 31% — correcto
+    } else if (roll < 82) {   // 25% — correcto
       talent = 42 + r.nextInt(16);
       potentialCap = 79 + r.nextInt(4);
-    } else if (roll < 94) {   // 16% — limitado
+    } else if (roll < 95) {   // 13% — limitado
       talent = 28 + r.nextInt(14);
       potentialCap = 75 + r.nextInt(4);
-    } else {                  // 6% — de oficio
+    } else {                  // 5% — de oficio
       talent = 15 + r.nextInt(13);
       potentialCap = 71 + r.nextInt(4);
     }
