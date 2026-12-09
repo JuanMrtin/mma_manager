@@ -25,7 +25,7 @@ extension _Movil on _HomeScreenState {
   /// Globo del botón del móvil.
   int _pendientesMovil() =>
       _noticiasSinLeer + _mencionesSinLeer + _pendientesMarcas + widget.manager.mensajesSinLeer +
-      widget.manager.buzonSinLeer;
+      widget.manager.buzonSinLeer + widget.manager.tubo.nuevosSobreTi();
 
   /// El móvil cambia con cada oficio. Aviso del jugador: "el móvil cambiará
   /// para cada modo, o si eres varias cosas a la vez pues tendrás más apps".
@@ -124,6 +124,14 @@ extension _Movil on _HomeScreenState {
           colors: const [Color(0xFF5AA8FF), Color(0xFF2A5FD6)],
           badge: () => _mencionesSinLeer,
           builder: (_) => _buildSocialTab(),
+        ),
+        // Los vídeos (lib/phone/app_tubo.dart): análisis, reacciones, MMARC.
+        PhoneApp(
+          id: 'tubo', label: 'Tubo', icon: Icons.play_circle_fill,
+          colors: const [Color(0xFFFF8A3D), Color(0xFFC4120C)],
+          badge: () => widget.manager.tubo.nuevosSobreTi(),
+          pantallaCompleta: true,
+          builder: (_) => AppTubo(manager: widget.manager, alCambiar: () => _revision.value++),
         ),
         PhoneApp(
           id: 'marcas', label: 'Marcas', icon: Icons.workspace_premium,

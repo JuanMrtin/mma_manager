@@ -37,6 +37,8 @@ import 'pelea_rapida.dart';
 import 'anuncios.dart';
 import 'noche.dart';
 import 'prensa_banco.dart';
+import 'videos.dart';
+import 'videos_banco.dart';
 import 'sede.dart';
 import 'equipo.dart';
 import 'lesion_pelea.dart';
@@ -455,6 +457,9 @@ class Manager {
   // ── PRENSA ── (prensa.dart): el archivo de noticias, de la más nueva a la
   // más vieja, y hasta cuál ha visto el jugador.
   List<Noticia> noticias = [];
+
+  /// La app de vídeos del móvil (lib/videos.dart), con sus canales y vídeos.
+  Tubo tubo = Tubo();
   int contadorNoticias = 0;
   int ultimaNoticiaVista = 0;
 
@@ -791,6 +796,7 @@ Manager({
     noticias.clear();
     contadorNoticias = 0;
     ultimaNoticiaVista = 0;
+    tubo = Tubo();
     isProfessional = true;
     if (liga != null) {
       currentLeague = liga;
@@ -1349,6 +1355,9 @@ Manager({
 
       // ── SEGUIDORES — hacia lo que le toca a tu carrera ──
       _seguidoresDelMes();
+
+      // ── LOS VÍDEOS (lib/videos.dart): lo que se ha subido este mes ──
+      _mesDeLosVideos();
 
       // ── TU AHIJADO aprende de ti ──
       _tickAhijado();
@@ -14374,7 +14383,9 @@ Manager({
     final int ahora = year * 12 + month;
     if (nota < 8.5 || ultimoPeleadorDelMes == ahora) return;
     ultimoPeleadorDelMes = ahora;
-    final Medio medio = kMedios[_rng.nextInt(kMedios.length)];
+    // MMARC no da trofeos: es un canal, no un medio que elige.
+    final List<Medio> medios = [for (final x in kMedios) if (x.id != 'mmarc') x];
+    final Medio medio = medios[_rng.nextInt(medios.length)];
     final f = currentFighter;
     tiron = (tiron + 2).clamp(0, 100);
     bonusReputation += 1;
@@ -16404,6 +16415,16 @@ Manager({
               mes: month,
               ano: year, v: variador,
             ));
+            if (currentLeague!.prestige >= 40) {
+              _temaDeVideo(TemaDeVideo(
+                  tipo: 'tuFichaje',
+                  a: currentFighter.name,
+                  b: '',
+                  liga: currentLeague!.siglas,
+                  interes: interesDeSeguidores(currentFighter.socialMediaFollowers, currentLeague!.prestige) +
+                      (currentLeague!.prestige >= 95 ? 0.15 : 0),
+                  dia: diaAbsoluto));
+            }
           }
         }
       }
@@ -16838,6 +16859,13 @@ Manager({
           mes: month,
           ano: year, v: variador,
         ));
+        _temaDeVideo(TemaDeVideo(
+            tipo: 'tuPrevia',
+            a: currentFighter.name,
+            b: rival.name,
+            liga: liga.siglas,
+            interes: interesDeSeguidores(currentFighter.socialMediaFollowers, liga.prestige),
+            dia: diaAbsoluto));
       } else {
         _addSocialNews("¡${currentFighter.name} firma pelea contra ${rival.name}${liga == null ? '' : ' en ${liga.name}'}!");
       }
@@ -16984,6 +17012,118 @@ Manager({
   }
 
   int get _diaDelMes => week * 2;
+
+  // ========================================================================
+  // --- LOS VÍDEOS (lib/videos.dart, app Tubo) ---
+  // ========================================================================
+
+  /// El día de la partida contado desde el principio (meses de 30 días).
+  int get diaAbsoluto => (year * 12 + month - 1) * 30 + _diaDelMes;
+
+  /// Lo que necesitan los canales para hacer vídeos: tú, si peleas, y los
+  /// cinturones de las promotoras con nombre en tu peso.
+  MundoDeVideos get mundoDeVideos {
+    final f = currentFighter;
+    final League? liga = currentLeague;
+    final bool peleas = !entrenando && !isRetired && isProfessional && liga != null;
+    final List<(String, String, String, int, int)> cinturones = [];
+    for (final l in availableLeagues) {
+      if (l.prestige < 75 || !ligaTieneTitulo(l) || !ligaActiva(l)) continue;
+      final LeagueChampion? c = getChampion(l.acronym, f.weightClass);
+      if (c == null) continue;
+      final String aspirante = getLeagueRanking(l)
+              .where((x) => x.rank >= 1 && x.rank <= 3 && x.name != c.fighterName)
+              .fold<Fighter?>(null, (a, x) => a == null || x.rank < a.rank ? x : a)
+              ?.name ??
+          '';
+      cinturones.add((c.fighterName, aspirante, l.siglas, c.defenses, l.prestige));
+    }
+    final League? grande = availableLeagues.where((l) => l.acronym == 'UFA').firstOrNull;
+    return MundoDeVideos(
+      hoy: diaAbsoluto,
+      ligaGrande: grande?.siglas ?? 'UFA',
+      peso: nombrePeso(f.weightClass).toLowerCase(),
+      yo: peleas ? f.name : null,
+      yoLiga: liga?.siglas ?? '',
+      yoPrestigio: liga?.prestige ?? 0,
+      yoPuesto: liga != null && f.rank == 0 && !ligaTieneTitulo(liga) ? 1 : f.rank,
+      yoDefensas: f.titleDefenses,
+      yoTitulos: f.titleWins,
+      yoRacha: f.winStreak,
+      yoDerrotasSeguidas: currentLoseStreak,
+      yoSeguidores: f.socialMediaFollowers,
+      yoVictorias: f.wins,
+      cinturones: cinturones,
+    );
+  }
+
+  /// La primera vez que se abre (también en partidas de antes de la app):
+  /// dos meses de vídeos para que no esté vacía.
+  void asegurarVideos() {
+    if (!tubo.sembrado) tubo.sembrar(mundoDeVideos, variador, _rng);
+  }
+
+  /// Algo que da para vídeos: lo de cada día sale al momento; lo demás, a
+  /// final de mes. Si MMARC sube algo, lo cuenta en las redes.
+  void _temaDeVideo(TemaDeVideo t) {
+    final Video? deMmarc = tubo.alPasar(t, variador, _rng);
+    if (deMmarc != null) {
+      _postDeMmarc(fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.mmarc.video', [deMmarc.titulo]));
+    } else if (t.tipo == 'tuPelea' && t.gana && t.interes >= 0.3 && _rng.nextInt(100) < 35) {
+      _postDeMmarc(fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.mmarc.tuyo', [t.a]));
+    } else if (t.titulo && t.interes >= 0.4 && _rng.nextInt(100) < 40) {
+      _postDeMmarc(fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.mmarc.pelea', [t.a, t.b]));
+    }
+  }
+
+  void _postDeMmarc(String texto) {
+    if (texto.isEmpty) return;
+    _addPost(author: 'MMARC', handle: kMmarcX, content: texto, seguidoresAutor: kMmarcSeguidoresX);
+  }
+
+  /// El mes de los vídeos: lo que se sube, lo que crecen los canales, lo que
+  /// MMARC cuenta en las redes y, a veces, su columna en la prensa.
+  void _mesDeLosVideos() {
+    final MundoDeVideos m = mundoDeVideos;
+    if (!tubo.sembrado) {
+      tubo.sembrar(m, variador, _rng);
+      return;
+    }
+    final MesDeTubo mes = tubo.mes(m, variador, _rng);
+    // Lo último que ha subido, en las redes: uno, y a veces dos (sin llenar
+    // el muro de lo mismo).
+    final List<Video> suyos = [...mes.deMmarc]..sort((a, b) => b.dia.compareTo(a.dia));
+    for (final x in suyos.take(_rng.nextInt(100) < 35 ? 2 : 1).toList().reversed) {
+      _postDeMmarc(fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.mmarc.video', [x.titulo]));
+    }
+    // Su columna: casi seguro si ha pasado algo gordo; si no, de vez en cuando.
+    final TemaDeVideo? t = mes.temaFuerte;
+    if (t != null && _rng.nextInt(100) < (t.interes >= 0.3 ? 70 : 20)) _publicar(_columnaDeMmarc(t));
+  }
+
+  /// La columna de opinión de MMARC en la prensa.
+  Noticia _columnaDeMmarc(TemaDeVideo t) {
+    final Variador v = variador;
+    String b(String clave, List<String> args) => fraseDeBanco(v, kBancoVideos, kBancoVideosHuecos, clave, args);
+    final bool tuyo = t.tipo.startsWith('tu');
+    // El protagonista, el que gana.
+    final (String g, String p) = t.tipo == 'tuPelea' && !t.gana ? (t.b, t.a) : (t.a, t.b);
+    final List<String> a = [tuyo ? t.a : g, tuyo ? t.b : p, t.liga];
+    return Noticia(
+      numero: ++contadorNoticias,
+      medio: kIdMmarc,
+      firma: 'MMARC',
+      tipo: 'columna',
+      importancia: t.interes >= 0.5 ? 3 : 2,
+      antetitulo: 'OPINIÓN',
+      titular: b(tuyo ? 'col.titular.tuyo' : 'col.titular.mundo', a),
+      entradilla: b('col.abre', a),
+      cuerpo: [b('col.medio', a), b('col.medio', a), b('col.cierre', a)].toSet().join('\n\n'),
+      dia: _diaDelMes,
+      mes: month,
+      ano: year,
+    );
+  }
 
   void _breveDePrensa(String texto) {
     _publicar(breve(texto, Random(),
@@ -18484,6 +18624,24 @@ Manager({
         mes: month,
         ano: year, v: variador,
       ));
+      if (!isDraw && currentLeague != null && isProfessional) {
+        final League l = currentLeague!;
+        _temaDeVideo(TemaDeVideo(
+          tipo: 'tuPelea',
+          a: player.name,
+          b: opponent.name,
+          liga: l.siglas,
+          metodo: winMethod,
+          gana: playerWon,
+          titulo: isTitleFight,
+          defensa: isTitleFight && playerWon && puestoAntes == 0,
+          sorpresa: sorpresa,
+          polemica: decisionPolemica,
+          interes: interesDeSeguidores(player.socialMediaFollowers, l.prestige) * (isTitleFight ? 1.5 : 1) +
+              (sorpresa ? 0.08 : 0),
+          dia: diaAbsoluto,
+        ));
+      }
     }
 
     // La comisión: la suspensión médica.
@@ -19975,6 +20133,24 @@ Manager({
           ));
     }
     _peleaDeUnCompanero(ganador, perdedor, liga, titulo: titulo);
+    // Para los vídeos: lo que interesa (los rangos aún son los de antes).
+    if (liga.prestige >= 40 || titulo) {
+      final int pg = ganador.rank, pp = perdedor.rank;
+      final bool sorpresa = !titulo && pp >= 0 && pp <= 15 && (pg == 99 ? pp <= 10 : pg - pp >= 5);
+      _temaDeVideo(TemaDeVideo(
+        tipo: titulo ? 'titulo' : 'pelea',
+        a: ganador.name,
+        b: perdedor.name,
+        liga: liga.siglas,
+        metodo: metodo,
+        titulo: titulo,
+        defensa: titulo && pg == 0,
+        sorpresa: sorpresa,
+        polemica: metodo.toUpperCase() == 'SD' && liga.prestige >= 75,
+        interes: interesDePelea(liga.prestige, titulo: titulo, sorpresa: sorpresa),
+        dia: diaAbsoluto,
+      ));
+    }
   }
 
   void _simulateNpcRankedFights() {

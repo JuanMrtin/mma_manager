@@ -2,10 +2,11 @@
 
     python tool/bancos/generar.py
 
-Lee `mensajes.py` y `prensa.py` (cada frase en español, inglés y portugués) y
-escribe:
+Lee `mensajes.py`, `prensa.py` y `videos.py` (cada frase en español, inglés y
+portugués) y escribe:
   - lib/mensajes_banco.dart  (kBancoMensajes, kOpcionesMensajes)
   - lib/prensa_banco.dart    (kBancoPrensa)
+  - lib/videos_banco.dart    (kBancoVideos: la app Tubo, MMARC en redes y prensa)
   - tool/traduccion/bancos.txt (los bloques ES/EN/PT)
 Después hay que correr `python tool/traduccion/generar.py`.
 """
@@ -19,6 +20,7 @@ sys.path.insert(0, AQUI)
 import mensajes  # noqa: E402
 import prensa  # noqa: E402
 import interfaz  # noqa: E402
+import videos  # noqa: E402
 
 
 HUECO = __import__('re').compile(r'\{(\d+)\}')
@@ -105,14 +107,17 @@ def main():
     p = CABECERA + banco_dart('kBancoPrensa', prensa.B) + ['']
     open(os.path.join(RAIZ, 'lib', 'prensa_banco.dart'), 'w', encoding='utf-8', newline='\n').write('\n'.join(p))
 
+    v = CABECERA + banco_dart('kBancoVideos', videos.B) + ['']
+    open(os.path.join(RAIZ, 'lib', 'videos_banco.dart'), 'w', encoding='utf-8', newline='\n').write('\n'.join(v))
+
     todas = []
-    for banco in (mensajes.B, prensa.B):
+    for banco in (mensajes.B, prensa.B, videos.B):
         for frases in banco.values():
             todas += frases
     for lista in mensajes.O.values():
         for _, _, frases in lista:
             todas += frases
-    todas += mensajes.ROTULOS + prensa.ROTULOS + interfaz.ROTULOS
+    todas += mensajes.ROTULOS + prensa.ROTULOS + interfaz.ROTULOS + videos.ROTULOS
     vistas = set()
     bloques = ['# GENERADO por tool/bancos/generar.py. No editar a mano: cambiar tool/bancos/*.py.', '']
     for es, en, pt in todas:
@@ -126,6 +131,7 @@ def main():
     n_p = sum(len(v) for v in prensa.B.values())
     print(f'mensajes: {len(mensajes.B)} bancos, {n_m} frases, {len(mensajes.O)} grupos de respuestas')
     print(f'prensa: {len(prensa.B)} bancos, {n_p} frases')
+    print(f'vídeos: {len(videos.B)} bancos, {sum(len(x) for x in videos.B.values())} frases')
     print(f'traducciones: {len(vistas)}')
 
 

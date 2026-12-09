@@ -33,6 +33,7 @@ flutter:
     - assets/animations/fireworks.json
     - assets/audio/
     - assets/marca/
+    - assets/canales/
 
   # Oswald y Roboto van empaquetadas: el juego no depende de la red para pintar
   # su propia interfaz.

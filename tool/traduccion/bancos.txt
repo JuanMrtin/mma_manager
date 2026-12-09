@@ -2724,6 +2724,1830 @@ ES: {0} agradece el trabajo de su equipo en una exclusiva
 EN: {0} thanks his team in an exclusive
 PT: {0} agradece o trabalho da equipe numa exclusiva
 
+ES: {0} DURMIÓ a {1} | Reacción
+EN: {0} PUT {1} TO SLEEP | Reaction
+PT: {0} APAGOU {1} | Reação
+
+ES: El KO de {0} a {1} explicado golpe a golpe
+EN: {0}'s KO of {1} explained punch by punch
+PT: O nocaute de {0} em {1} explicado golpe a golpe
+
+ES: {0} no vio venir esto... {1} es otra cosa
+EN: {0} didn't see this coming... {1} is something else
+PT: {0} não viu isso chegando... {1} é outra coisa
+
+ES: Así noqueó {0} a {1} (análisis completo)
+EN: How {0} knocked out {1} (full breakdown)
+PT: Assim {0} nocauteou {1} (análise completa)
+
+ES: ¿El KO del año? {0} contra {1}
+EN: KO of the year? {0} vs {1}
+PT: O nocaute do ano? {0} contra {1}
+
+ES: {0} acaba de mandar un mensaje a toda la {1}
+EN: {0} just sent a message to the whole {1}
+PT: {0} acaba de mandar um recado para toda a {1}
+
+ES: REACCIONANDO al KO de {0}
+EN: REACTING to {0}'s KO
+PT: REAGINDO ao nocaute de {0}
+
+ES: Lo que nadie vio del KO de {0}
+EN: What nobody saw in {0}'s KO
+PT: O que ninguém viu no nocaute de {0}
+
+ES: {0} apaga a {1} y la {2} ya toma nota
+EN: {0} switches off {1} and the {2} takes note
+PT: {0} apaga {1} e a {2} já anota
+
+ES: Ese golpe de {0} no es normal
+EN: That shot from {0} is not normal
+PT: Esse golpe de {0} não é normal
+
+ES: {0} sometió a {1} y nadie habla de ello
+EN: {0} submitted {1} and nobody's talking about it
+PT: {0} finalizou {1} e ninguém fala disso
+
+ES: La llave de {0} a {1}, a cámara lenta
+EN: {0}'s submission of {1}, in slow motion
+PT: A finalização de {0} em {1}, em câmera lenta
+
+ES: ¿Es {0} el grappler más peligroso de la {1}?
+EN: Is {0} the most dangerous grappler in the {1}?
+PT: {0} é o grappler mais perigoso da {1}?
+
+ES: {0} tuvo que rendirse: así lo cazó {1}
+EN: {0} had to tap: this is how {1} caught him
+PT: {0} teve que desistir: assim {1} o pegou
+
+ES: Lección de jiu-jitsu de {0} contra {1}
+EN: A jiu-jitsu lesson from {0} against {1}
+PT: Aula de jiu-jitsu de {0} contra {1}
+
+ES: REACCIÓN: {0} finaliza a {1}
+EN: REACTION: {0} finishes {1}
+PT: REAÇÃO: {0} finaliza {1}
+
+ES: {0} encuentra el cuello de {1} | Análisis
+EN: {0} finds {1}'s neck | Breakdown
+PT: {0} encontra o pescoço de {1} | Análise
+
+ES: Del derribo a la llave: el plan perfecto de {0}
+EN: From takedown to tap: {0}'s perfect game plan
+PT: Da queda à finalização: o plano perfeito de {0}
+
+ES: {0} gana a {1} a los puntos: ¿fue justo?
+EN: {0} beats {1} on points: was it fair?
+PT: {0} vence {1} nos pontos: foi justo?
+
+ES: Así ganó {0} a {1} asalto a asalto
+EN: How {0} beat {1} round by round
+PT: Assim {0} venceu {1} round a round
+
+ES: {0} vs {1}: análisis tras la decisión
+EN: {0} vs {1}: breakdown after the decision
+PT: {0} x {1}: análise depois da decisão
+
+ES: ¿Aburrido o inteligente? La victoria de {0}
+EN: Boring or smart? {0}'s win
+PT: Chato ou inteligente? A vitória de {0}
+
+ES: {0} supera a {1} sin brillar: lo que tiene que mejorar
+EN: {0} gets past {1} without shining: what needs fixing
+PT: {0} supera {1} sem brilhar: o que precisa melhorar
+
+ES: Mis tarjetas de {0} contra {1}
+EN: My scorecards for {0} vs {1}
+PT: Minhas papeletas de {0} contra {1}
+
+ES: {0} controla a {1} de principio a fin
+EN: {0} controls {1} from start to finish
+PT: {0} controla {1} do início ao fim
+
+ES: {0} gana a {1}: el asalto que lo cambió todo
+EN: {0} beats {1}: the round that changed everything
+PT: {0} vence {1}: o round que mudou tudo
+
+ES: {0} contra {1}: tres asaltos analizados
+EN: {0} vs {1}: three rounds analysed
+PT: {0} contra {1}: três rounds analisados
+
+ES: Victoria de oficio de {0} ante {1}
+EN: A professional win for {0} over {1}
+PT: Vitória de experiência de {0} sobre {1}
+
+ES: ¿Le vale a {0} esta victoria para subir en la {1}?
+EN: Is this win enough for {0} to climb in the {1}?
+PT: Essa vitória basta para {0} subir na {1}?
+
+ES: ¿ROBO? {0} gana a {1} y la gente explota
+EN: ROBBERY? {0} beats {1} and people explode
+PT: ROUBO? {0} vence {1} e o povo explode
+
+ES: Los jueces la vuelven a liar: {0} contra {1}
+EN: The judges mess it up again: {0} vs {1}
+PT: Os juízes erram de novo: {0} contra {1}
+
+ES: Puntué {0} contra {1} asalto a asalto y esto salió
+EN: I scored {0} vs {1} round by round and this is what I got
+PT: Pontuei {0} contra {1} round a round e deu isso
+
+ES: ¿Merecía ganar {0}? Lo analizamos
+EN: Did {0} deserve the win? We break it down
+PT: {0} merecia vencer? Analisamos
+
+ES: La decisión de {0} contra {1} es una vergüenza
+EN: The {0} vs {1} decision is a disgrace
+PT: A decisão de {0} contra {1} é uma vergonha
+
+ES: Revancha YA: {0} contra {1} 2
+EN: Rematch NOW: {0} vs {1} 2
+PT: Revanche JÁ: {0} contra {1} 2
+
+ES: {0} contra {1}: la decisión que divide a la {2}
+EN: {0} vs {1}: the decision splitting the {2}
+PT: {0} contra {1}: a decisão que divide a {2}
+
+ES: Revisé {0} contra {1} tres veces. Esta es mi tarjeta
+EN: I rewatched {0} vs {1} three times. Here's my card
+PT: Revi {0} contra {1} três vezes. Esta é minha papeleta
+
+ES: ¿Tiene la culpa {0} de lo que decidieron los jueces?
+EN: Is {0} to blame for what the judges decided?
+PT: {0} tem culpa do que os juízes decidiram?
+
+ES: ¿Se acabó el hype de {0}?
+EN: Is the {0} hype over?
+PT: Acabou o hype de {0}?
+
+ES: Lo que le pasó a {0} contra {1}
+EN: What happened to {0} against {1}
+PT: O que aconteceu com {0} contra {1}
+
+ES: {0} desnudó a {1}: el análisis
+EN: {0} exposed {1}: the breakdown
+PT: {0} expôs {1}: a análise
+
+ES: {0} tiene un problema y {1} lo encontró
+EN: {0} has a problem and {1} found it
+PT: {0} tem um problema e {1} o encontrou
+
+ES: ¿Y ahora qué para {0}?
+EN: What now for {0}?
+PT: E agora, {0}?
+
+ES: {0} cae ante {1} | Reacción
+EN: {0} falls to {1} | Reaction
+PT: {0} cai diante de {1} | Reação
+
+ES: El error que le costó la pelea a {0}
+EN: The mistake that cost {0} the fight
+PT: O erro que custou a luta a {0}
+
+ES: {0} sorprende a {1} en la {2}
+EN: {0} shocks {1} in the {2}
+PT: {0} surpreende {1} na {2}
+
+ES: {0} ES CAMPEÓN de la {1} | Reacción
+EN: {0} IS THE {1} CHAMPION | Reaction
+PT: {0} É CAMPEÃO da {1} | Reação
+
+ES: NUEVO REY: {0} destrona a {1}
+EN: NEW KING: {0} dethrones {1}
+PT: NOVO REI: {0} destrona {1}
+
+ES: Cómo {0} le quitó el cinturón a {1}
+EN: How {0} took the belt from {1}
+PT: Como {0} tirou o cinturão de {1}
+
+ES: {0}, campeón: la historia que nadie te ha contado
+EN: {0}, champion: the story nobody told you
+PT: {0}, campeão: a história que ninguém te contou
+
+ES: {0} acaba de cambiar la {1} para siempre
+EN: {0} just changed the {1} forever
+PT: {0} acaba de mudar a {1} para sempre
+
+ES: De nadie a campeón: el camino de {0}
+EN: From nobody to champion: {0}'s road
+PT: De ninguém a campeão: o caminho de {0}
+
+ES: Lloré con el título de {0} (reacción)
+EN: I cried at {0}'s title win (reaction)
+PT: Chorei com o título de {0} (reação)
+
+ES: {0} campeón de la {1}: análisis de la pelea
+EN: {0} {1} champion: fight breakdown
+PT: {0} campeão da {1}: análise da luta
+
+ES: ¿Cuánto va a durar {0} con el cinturón?
+EN: How long will {0} keep the belt?
+PT: Quanto tempo {0} vai ficar com o cinturão?
+
+ES: {0} lo sabía: {1} venía a por todas
+EN: {0} knew it: {1} came for everything
+PT: {0} sabia: {1} vinha com tudo
+
+ES: El día que {0} se hizo campeón
+EN: The day {0} became champion
+PT: O dia em que {0} virou campeão
+
+ES: {0} lo vuelve a hacer: defensa ante {1}
+EN: {0} does it again: title defense against {1}
+PT: {0} faz de novo: defesa contra {1}
+
+ES: ¿Hay alguien en la {0} capaz de ganar a {1}?
+EN: Is there anyone in the {0} who can beat {1}?
+PT: Existe alguém na {0} capaz de vencer {1}?
+
+ES: {0} sigue siendo el rey | Reacción
+EN: {0} is still the king | Reaction
+PT: {0} continua sendo o rei | Reação
+
+ES: {0} lo intentó, pero {1} juega en otra liga
+EN: {0} tried, but {1} is in another league
+PT: {0} tentou, mas {1} joga em outro nível
+
+ES: Quién puede quitarle el cinturón a {0}
+EN: Who can take the belt from {0}
+PT: Quem pode tirar o cinturão de {0}
+
+ES: {0} defiende y ya piensa en el siguiente
+EN: {0} defends and is already thinking about the next one
+PT: {0} defende e já pensa no próximo
+
+ES: {0} RETIENE el cinturón ante {1} | Reacción
+EN: {0} RETAINS the belt against {1} | Reaction
+PT: {0} MANTÉM o cinturão contra {1} | Reação
+
+ES: Cómo defendió {0} el título ante {1}
+EN: How {0} defended the title against {1}
+PT: Como {0} defendeu o título contra {1}
+
+ES: ¿Está {0} vaciando la división de la {1}?
+EN: Is {0} cleaning out the {1} division?
+PT: {0} está limpando a divisão da {1}?
+
+ES: {0} contra {1}: la defensa, asalto a asalto
+EN: {0} vs {1}: the defense, round by round
+PT: {0} contra {1}: a defesa, round a round
+
+ES: El reinado de {0} va en serio
+EN: {0}'s reign is for real
+PT: O reinado de {0} é coisa séria
+
+ES: {0} no pudo: {1} sigue mandando en la {2}
+EN: {0} couldn't do it: {1} still rules the {2}
+PT: {0} não conseguiu: {1} segue mandando na {2}
+
+ES: {0} PIERDE EL CINTURÓN | Reacción
+EN: {0} LOSES THE BELT | Reaction
+PT: {0} PERDE O CINTURÃO | Reação
+
+ES: El final del reinado de {0}
+EN: The end of {0}'s reign
+PT: O fim do reinado de {0}
+
+ES: {0} destrona a {1}: lo que pasó de verdad
+EN: {0} dethrones {1}: what really happened
+PT: {0} destrona {1}: o que aconteceu de verdade
+
+ES: ¿Revancha inmediata? {0} contra {1} 2
+EN: Immediate rematch? {0} vs {1} 2
+PT: Revanche imediata? {0} contra {1} 2
+
+ES: {0} ya no es campeón y esto es lo que viene
+EN: {0} is no longer champion and this is what's next
+PT: {0} não é mais campeão e isso é o que vem
+
+ES: Qué falló en el plan de {0} contra {1}
+EN: What went wrong with {0}'s plan against {1}
+PT: O que falhou no plano de {0} contra {1}
+
+ES: {0} nuevo campeón de la {1}: ¿se lo vio venir {2}?
+EN: {0} new {1} champion: did {2} see it coming?
+PT: {0} novo campeão da {1}: {2} viu isso chegando?
+
+ES: Cómo puede recuperar {0} el cinturón
+EN: How {0} can win the belt back
+PT: Como {0} pode recuperar o cinturão
+
+ES: {0} ya es el GOAT
+EN: {0} is already the GOAT
+PT: {0} já é o GOAT
+
+ES: ¿Es {0} el mejor de la historia de la {1}?
+EN: Is {0} the best in {1} history?
+PT: {0} é o melhor da história da {1}?
+
+ES: Nadie habla de lo que está haciendo {0}
+EN: Nobody is talking about what {0} is doing
+PT: Ninguém fala do que {0} está fazendo
+
+ES: {0} está en otro nivel y te lo demuestro
+EN: {0} is on another level and I'll prove it
+PT: {0} está em outro nível e eu provo
+
+ES: Por qué {0} es el mejor libra por libra
+EN: Why {0} is the best pound for pound
+PT: Por que {0} é o melhor peso por peso
+
+ES: {0}: el debate del GOAT se ha terminado
+EN: {0}: the GOAT debate is over
+PT: {0}: o debate do GOAT acabou
+
+ES: Comparando a {0} con las leyendas
+EN: Comparing {0} with the legends
+PT: Comparando {0} com as lendas
+
+ES: Los números de {0} no son normales
+EN: {0}'s numbers are not normal
+PT: Os números de {0} não são normais
+
+ES: {0} está escribiendo la historia de la {1}
+EN: {0} is writing {1} history
+PT: {0} está escrevendo a história da {1}
+
+ES: {0} va a ser campeón de la {1}
+EN: {0} is going to be {1} champion
+PT: {0} vai ser campeão da {1}
+
+ES: El próximo gran nombre de la {0}: {1}
+EN: The next big name in the {0}: {1}
+PT: O próximo grande nome da {0}: {1}
+
+ES: Por qué {0} es el aspirante más peligroso
+EN: Why {0} is the most dangerous contender
+PT: Por que {0} é o desafiante mais perigoso
+
+ES: Todo lo que tienes que saber de {0}
+EN: Everything you need to know about {0}
+PT: Tudo o que você precisa saber sobre {0}
+
+ES: {0} no para de ganar: ¿hasta dónde llega?
+EN: {0} keeps winning: how far can he go?
+PT: {0} não para de ganhar: até onde vai?
+
+ES: Ojo con {0}: el campeón de la {1} debería preocuparse
+EN: Watch out for {0}: the {1} champion should be worried
+PT: Cuidado com {0}: o campeão da {1} deveria se preocupar
+
+ES: El prospecto que nadie conoce: {0}
+EN: The prospect nobody knows: {0}
+PT: O prospecto que ninguém conhece: {0}
+
+ES: ¿Llegará {0} a la {1}? Lo analizo
+EN: Will {0} make it to the {1}? I break it down
+PT: {0} vai chegar à {1}? Eu analiso
+
+ES: Ojo con este chaval de la {0}: {1}
+EN: Keep an eye on this kid from the {0}: {1}
+PT: Fique de olho nesse garoto da {0}: {1}
+
+ES: {0}: así pelea la nueva promesa
+EN: {0}: this is how the new hope fights
+PT: {0}: assim luta a nova promessa
+
+ES: He encontrado al próximo campeón en la {0}
+EN: I found the next champion in the {0}
+PT: Encontrei o próximo campeão na {0}
+
+ES: Antes de que sea famoso: {0}
+EN: Before he gets famous: {0}
+PT: Antes de ficar famoso: {0}
+
+ES: ¿Se acabó {0}?
+EN: Is {0} finished?
+PT: Acabou para {0}?
+
+ES: {0} necesita cambiar algo YA
+EN: {0} needs to change something NOW
+PT: {0} precisa mudar algo JÁ
+
+ES: Lo que le está pasando a {0}
+EN: What is happening to {0}
+PT: O que está acontecendo com {0}
+
+ES: {0} ya no es el mismo: los números lo dicen
+EN: {0} is not the same anymore: the numbers say so
+PT: {0} já não é o mesmo: os números dizem
+
+ES: ¿Debería {0} cambiar de gimnasio?
+EN: Should {0} change gyms?
+PT: {0} deveria trocar de academia?
+
+ES: Dos derrotas seguidas: el plan para salvar a {0}
+EN: Two losses in a row: the plan to save {0}
+PT: Duas derrotas seguidas: o plano para salvar {0}
+
+ES: {0} tiene que volver a lo básico
+EN: {0} needs to go back to basics
+PT: {0} precisa voltar ao básico
+
+ES: No os olvidéis de {0}: todavía puede volver
+EN: Don't forget about {0}: he can still come back
+PT: Não esqueçam de {0}: ele ainda pode voltar
+
+ES: {0} FIRMA con la {1} | Reacción
+EN: {0} SIGNS with the {1} | Reaction
+PT: {0} ASSINA com a {1} | Reação
+
+ES: ¿Está {0} preparado para la {1}?
+EN: Is {0} ready for the {1}?
+PT: {0} está pronto para a {1}?
+
+ES: {0} llega a la {1}: quién debería ser su primer rival
+EN: {0} joins the {1}: who should be his first opponent
+PT: {0} chega à {1}: quem deveria ser o primeiro rival
+
+ES: Bienvenido a la {0}, {1}
+EN: Welcome to the {0}, {1}
+PT: Bem-vindo à {0}, {1}
+
+ES: El fichaje de {0} por la {1}, analizado
+EN: {0}'s signing with the {1}, analysed
+PT: A contratação de {0} pela {1}, analisada
+
+ES: {0} en la {1}: los cinco rivales que más me gustan
+EN: {0} in the {1}: my five favourite matchups
+PT: {0} na {1}: os cinco rivais de que mais gosto
+
+ES: ¿Ha firmado {0} demasiado pronto con la {1}?
+EN: Did {0} sign with the {1} too soon?
+PT: {0} assinou cedo demais com a {1}?
+
+ES: {0} contra {1}: PREDICCIÓN
+EN: {0} vs {1}: PREDICTION
+PT: {0} contra {1}: PALPITE
+
+ES: Por qué {0} puede ganar a {1}
+EN: Why {0} can beat {1}
+PT: Por que {0} pode vencer {1}
+
+ES: {0} contra {1} | Previa y pronóstico
+EN: {0} vs {1} | Preview and prediction
+PT: {0} contra {1} | Prévia e palpite
+
+ES: La clave de {0} contra {1}
+EN: The key for {0} against {1}
+PT: A chave de {0} contra {1}
+
+ES: ¿Trampa para {0}? {1} es más peligroso de lo que parece
+EN: A trap for {0}? {1} is more dangerous than he looks
+PT: Armadilha para {0}? {1} é mais perigoso do que parece
+
+ES: {0} contra {1}: así lo veo yo
+EN: {0} vs {1}: how I see it
+PT: {0} contra {1}: assim eu vejo
+
+ES: {0} tiene la receta para ganar a {1}
+EN: {0} has the recipe to beat {1}
+PT: {0} tem a receita para vencer {1}
+
+ES: Si {0} hace esto, gana a {1}
+EN: If {0} does this, he beats {1}
+PT: Se {0} fizer isso, vence {1}
+
+ES: {0} contra {1}: estudio a fondo
+EN: {0} vs {1}: an in-depth study
+PT: {0} contra {1}: estudo a fundo
+
+ES: {0} NUEVO CAMPEÓN de la {1} | Reacción
+EN: {0} NEW {1} CHAMPION | Reaction
+PT: {0} NOVO CAMPEÃO da {1} | Reação
+
+ES: {0} PIERDE el cinturón ante {1}
+EN: {0} LOSES the belt to {1}
+PT: {0} PERDE o cinturão para {1}
+
+ES: Nadie lo vio venir: {0} destrona a {1}
+EN: Nobody saw it coming: {0} dethrones {1}
+PT: Ninguém viu chegar: {0} destrona {1}
+
+ES: Cómo ganó {0} a {1} (análisis)
+EN: How {0} beat {1} (breakdown)
+PT: Como {0} venceu {1} (análise)
+
+ES: Se acabó la era de {0}
+EN: The {0} era is over
+PT: Acabou a era de {0}
+
+ES: {0} contra {1}: la pelea explicada
+EN: {0} vs {1}: the fight explained
+PT: {0} contra {1}: a luta explicada
+
+ES: La {0} tiene nuevo rey: {1}
+EN: The {0} has a new king: {1}
+PT: A {0} tem novo rei: {1}
+
+ES: {0} conquista la {1}: análisis completo
+EN: {0} conquers the {1}: full breakdown
+PT: {0} conquista a {1}: análise completa
+
+ES: Las claves del cambio de campeón: {0} y {1}
+EN: The keys to the title change: {0} and {1}
+PT: As chaves da troca de campeão: {0} e {1}
+
+ES: ¿Qué le pasó a {0}? Así perdió el cinturón
+EN: What happened to {0}? How he lost the belt
+PT: O que aconteceu com {0}? Assim perdeu o cinturão
+
+ES: {0} es el campeón que la {1} necesitaba
+EN: {0} is the champion the {1} needed
+PT: {0} é o campeão de que a {1} precisava
+
+ES: Revancha {0} contra {1}: ¿tiene sentido?
+EN: A {0} vs {1} rematch: does it make sense?
+PT: Revanche {0} contra {1}: faz sentido?
+
+ES: Del ranking al trono: el camino de {0}
+EN: From the rankings to the throne: {0}'s road
+PT: Do ranking ao trono: o caminho de {0}
+
+ES: {0} DESTRONA a {1} | Mi reacción
+EN: {0} DETHRONES {1} | My reaction
+PT: {0} DESTRONA {1} | Minha reação
+
+ES: Cambio de era en la {0}
+EN: A new era in the {0}
+PT: Mudança de era na {0}
+
+ES: {0} retiene ante {1}: análisis
+EN: {0} retains against {1}: breakdown
+PT: {0} mantém contra {1}: análise
+
+ES: {0} sigue siendo campeón | Reacción
+EN: {0} is still champion | Reaction
+PT: {0} continua campeão | Reação
+
+ES: {0} lo intentó todo contra {1}
+EN: {0} tried everything against {1}
+PT: {0} tentou de tudo contra {1}
+
+ES: ¿Quién para a {0}? Los aspirantes de la {1}
+EN: Who stops {0}? The {1} contenders
+PT: Quem para {0}? Os desafiantes da {1}
+
+ES: {0} contra {1}: lo que no viste
+EN: {0} vs {1}: what you didn't see
+PT: {0} contra {1}: o que você não viu
+
+ES: Otra defensa de {0}: ¿el mejor campeón de la {1}?
+EN: Another {0} defense: the best {1} champion?
+PT: Mais uma defesa de {0}: o melhor campeão da {1}?
+
+ES: {0} DOMINA a {1} y sigue con el cinturón
+EN: {0} DOMINATES {1} and keeps the belt
+PT: {0} DOMINA {1} e segue com o cinturão
+
+ES: El plan de {0} contra {1}, explicado
+EN: {0}'s game plan against {1}, explained
+PT: O plano de {0} contra {1}, explicado
+
+ES: {0} no estaba preparado para {1}
+EN: {0} wasn't ready for {1}
+PT: {0} não estava pronto para {1}
+
+ES: ¿Está {0} vaciando la división?
+EN: Is {0} cleaning out the division?
+PT: {0} está limpando a divisão?
+
+ES: Defensa con nota de {0}: mis tarjetas
+EN: A top-marks defense from {0}: my scorecards
+PT: Defesa nota dez de {0}: minhas papeletas
+
+ES: Qué hizo {0} mal contra {1}
+EN: What {0} did wrong against {1}
+PT: O que {0} fez de errado contra {1}
+
+ES: {0} contra {1} | Reacción en el momento
+EN: {0} vs {1} | Reaction in the moment
+PT: {0} contra {1} | Reação na hora
+
+ES: El reinado de {0} en la {1} no tiene final
+EN: {0}'s reign in the {1} has no end in sight
+PT: O reinado de {0} na {1} não tem fim
+
+ES: {0} ya está entre los grandes campeones de la {1}
+EN: {0} is already among the great {1} champions
+PT: {0} já está entre os grandes campeões da {1}
+
+ES: Lo que {0} dijo después de ganar a {1}
+EN: What {0} said after beating {1}
+PT: O que {0} disse depois de vencer {1}
+
+ES: ¿Y ahora quién? El siguiente rival de {0}
+EN: Who's next? {0}'s next opponent
+PT: E agora, quem? O próximo rival de {0}
+
+ES: {0} tuvo su oportunidad y {1} no perdonó
+EN: {0} had his chance and {1} showed no mercy
+PT: {0} teve sua chance e {1} não perdoou
+
+ES: {0} NOQUEA a {1} | Reacción
+EN: {0} KNOCKS OUT {1} | Reaction
+PT: {0} NOCAUTEIA {1} | Reação
+
+ES: El KO de {0} que está rompiendo internet
+EN: The {0} KO that is breaking the internet
+PT: O nocaute de {0} que está quebrando a internet
+
+ES: {0} no se levantó: {1} es una bestia
+EN: {0} didn't get up: {1} is a beast
+PT: {0} não levantou: {1} é uma fera
+
+ES: Analizando el KO de {0} a {1}
+EN: Breaking down {0}'s KO of {1}
+PT: Analisando o nocaute de {0} em {1}
+
+ES: {0} apaga a {1} en la {2}
+EN: {0} switches off {1} in the {2}
+PT: {0} apaga {1} na {2}
+
+ES: {0} lo pagó caro: el KO de {1} a cámara lenta
+EN: {0} paid for it: {1}'s KO in slow motion
+PT: {0} pagou caro: o nocaute de {1} em câmera lenta
+
+ES: Ese KO de {0} va a dar que hablar
+EN: That {0} KO is going to get people talking
+PT: Esse nocaute de {0} vai dar o que falar
+
+ES: Una mano y se acabó: {0} contra {1}
+EN: One shot and it's over: {0} vs {1}
+PT: Uma mão e acabou: {0} contra {1}
+
+ES: ¿Paró tarde el árbitro? {0} contra {1}
+EN: Was the stoppage late? {0} vs {1}
+PT: O árbitro parou tarde? {0} contra {1}
+
+ES: {0} tiene la pegada más peligrosa de la {1}
+EN: {0} has the most dangerous power in the {1}
+PT: {0} tem a mão mais perigosa da {1}
+
+ES: Cómo preparó {0} el KO a {1}
+EN: How {0} set up the KO on {1}
+PT: Como {0} preparou o nocaute em {1}
+
+ES: {0} contra {1}: el KO frame a frame
+EN: {0} vs {1}: the KO frame by frame
+PT: {0} contra {1}: o nocaute quadro a quadro
+
+ES: {0} somete a {1}: la llave explicada
+EN: {0} submits {1}: the submission explained
+PT: {0} finaliza {1}: a finalização explicada
+
+ES: Jiu-jitsu de élite: {0} contra {1}
+EN: Elite jiu-jitsu: {0} vs {1}
+PT: Jiu-jitsu de elite: {0} contra {1}
+
+ES: {0} se rinde ante {1} | Reacción
+EN: {0} taps to {1} | Reaction
+PT: {0} desiste diante de {1} | Reação
+
+ES: {0} caza a {1} en el suelo
+EN: {0} hunts {1} down on the mat
+PT: {0} caça {1} no chão
+
+ES: {0} encontró la espalda de {1} y se acabó
+EN: {0} found {1}'s back and it was over
+PT: {0} pegou as costas de {1} e acabou
+
+ES: La transición de {0} que nadie vio
+EN: The {0} transition nobody saw
+PT: A transição de {0} que ninguém viu
+
+ES: {0} aguantó lo que pudo: {1} y su llave
+EN: {0} held on as long as he could: {1} and his submission
+PT: {0} aguentou o que pôde: {1} e sua finalização
+
+ES: ¿Es {0} el mejor del suelo en la {1}?
+EN: Is {0} the best on the mat in the {1}?
+PT: {0} é o melhor no chão da {1}?
+
+ES: {0} contra {1}: ajedrez en la lona
+EN: {0} vs {1}: chess on the canvas
+PT: {0} contra {1}: xadrez na lona
+
+ES: Finalización de {0} | Reacción y análisis
+EN: {0}'s submission | Reaction and breakdown
+PT: Finalização de {0} | Reação e análise
+
+ES: {0} contra {1}: ¿quién ganó de verdad?
+EN: {0} vs {1}: who really won?
+PT: {0} contra {1}: quem venceu de verdade?
+
+ES: Mis tarjetas: {0} contra {1}
+EN: My scorecards: {0} vs {1}
+PT: Minhas papeletas: {0} contra {1}
+
+ES: {0} gana a {1}, pero no convence
+EN: {0} beats {1}, but doesn't convince
+PT: {0} vence {1}, mas não convence
+
+ES: {0} contra {1}: guerra de quince minutos
+EN: {0} vs {1}: a fifteen-minute war
+PT: {0} contra {1}: guerra de quinze minutos
+
+ES: Puntué {0} contra {1} y no me sale lo mismo que a los jueces
+EN: I scored {0} vs {1} and didn't get what the judges got
+PT: Pontuei {0} contra {1} e não deu o mesmo que os juízes
+
+ES: {0} contra {1}: quince minutos de guerra táctica
+EN: {0} vs {1}: fifteen minutes of tactical war
+PT: {0} contra {1}: quinze minutos de guerra tática
+
+ES: Lo que decidió {0} contra {1}
+EN: What decided {0} vs {1}
+PT: O que decidiu {0} contra {1}
+
+ES: {0} gana a los puntos: ¿le sirve para el título?
+EN: {0} wins on points: does it earn him a title shot?
+PT: {0} vence nos pontos: serve para o título?
+
+ES: El asalto que le dio la pelea a {0}
+EN: The round that won {0} the fight
+PT: O round que deu a luta a {0}
+
+ES: {0} perdió a los puntos, pero ganó algo
+EN: {0} lost on points, but gained something
+PT: {0} perdeu nos pontos, mas ganhou algo
+
+ES: {0} contra {1} | Análisis tras la decisión
+EN: {0} vs {1} | Breakdown after the decision
+PT: {0} contra {1} | Análise depois da decisão
+
+ES: LA SORPRESA DEL AÑO: {0} gana a {1}
+EN: THE UPSET OF THE YEAR: {0} beats {1}
+PT: A ZEBRA DO ANO: {0} vence {1}
+
+ES: {0} perdió contra {1} y nadie lo entiende
+EN: {0} lost to {1} and nobody gets it
+PT: {0} perdeu para {1} e ninguém entende
+
+ES: {0} rompe todos los pronósticos ante {1}
+EN: {0} defies every prediction against {1}
+PT: {0} quebra todos os palpites contra {1}
+
+ES: Por qué perdió {0} contra {1}
+EN: Why {0} lost to {1}
+PT: Por que {0} perdeu para {1}
+
+ES: ¿QUÉ HA PASADO? {0} contra {1}
+EN: WHAT JUST HAPPENED? {0} vs {1}
+PT: O QUE ACONTECEU? {0} contra {1}
+
+ES: Nadie daba un duro por {0}... y ganó a {1}
+EN: Nobody gave {0} a chance... and he beat {1}
+PT: Ninguém dava nada por {0}... e ele venceu {1}
+
+ES: {0} subestimó a {1} y lo pagó
+EN: {0} underestimated {1} and paid for it
+PT: {0} subestimou {1} e pagou
+
+ES: El batacazo de {0} | Reacción
+EN: {0}'s shock win | Reaction
+PT: A zebra de {0} | Reação
+
+ES: {0} contra {1}: la sorpresa explicada
+EN: {0} vs {1}: the upset explained
+PT: {0} contra {1}: a zebra explicada
+
+ES: ¿Fue suerte? Lo que hizo {0} contra {1}
+EN: Was it luck? What {0} did against {1}
+PT: Foi sorte? O que {0} fez contra {1}
+
+ES: {0} cae y la {1} se pone patas arriba
+EN: {0} falls and the {1} turns upside down
+PT: {0} cai e a {1} vira de cabeça para baixo
+
+ES: {0} contra {1}: ¿la próxima gran pelea de la {2}?
+EN: {0} vs {1}: the next big fight in the {2}?
+PT: {0} contra {1}: a próxima grande luta da {2}?
+
+ES: ¿Puede {0} destronar a {1}?
+EN: Can {0} dethrone {1}?
+PT: {0} pode destronar {1}?
+
+ES: ¿Merece {0} pelear por el título?
+EN: Does {0} deserve a title shot?
+PT: {0} merece lutar pelo título?
+
+ES: Así le ganaría {0} a {1}
+EN: This is how {0} would beat {1}
+PT: Assim {0} venceria {1}
+
+ES: {0} contra {1}: mi predicción
+EN: {0} vs {1}: my prediction
+PT: {0} contra {1}: meu palpite
+
+ES: {0} contra {1}: las claves de la pelea
+EN: {0} vs {1}: the keys to the fight
+PT: {0} contra {1}: as chaves da luta
+
+ES: Lo que tiene que hacer {0} para ganar a {1}
+EN: What {0} has to do to beat {1}
+PT: O que {0} precisa fazer para vencer {1}
+
+ES: {0} contra {1}: estilos que chocan
+EN: {0} vs {1}: styles that clash
+PT: {0} contra {1}: estilos que se chocam
+
+ES: ¿Es {0} el peor rival posible para {1}?
+EN: Is {0} the worst possible matchup for {1}?
+PT: {0} é o pior rival possível para {1}?
+
+ES: {0} contra {1}: la cuenta atrás
+EN: {0} vs {1}: the countdown
+PT: {0} contra {1}: a contagem regressiva
+
+ES: La pelea que todos queremos: {0} contra {1}
+EN: The fight we all want: {0} vs {1}
+PT: A luta que todos queremos: {0} contra {1}
+
+ES: {0} viene a por el cinturón de {1}
+EN: {0} is coming for {1}'s belt
+PT: {0} vem atrás do cinturão de {1}
+
+ES: Por qué nadie le gana a {0}
+EN: Why nobody can beat {0}
+PT: Por que ninguém vence {0}
+
+ES: {0}: el campeón más infravalorado de la {1}
+EN: {0}: the most underrated champion in the {1}
+PT: {0}: o campeão mais subestimado da {1}
+
+ES: ¿Es {0} el mejor campeón de la historia de la {1}?
+EN: Is {0} the best champion in {1} history?
+PT: {0} é o melhor campeão da história da {1}?
+
+ES: El estilo de {0}, explicado
+EN: {0}'s style, explained
+PT: O estilo de {0}, explicado
+
+ES: Cómo ganarle a {0} (si es que se puede)
+EN: How to beat {0} (if it can be done)
+PT: Como vencer {0} (se é que dá)
+
+ES: {0}: así se construye un campeón
+EN: {0}: how a champion is built
+PT: {0}: assim se constrói um campeão
+
+ES: El punto débil de {0}
+EN: {0}'s weak spot
+PT: O ponto fraco de {0}
+
+ES: {0} y su reinado en la {1}, en números
+EN: {0} and his reign in the {1}, in numbers
+PT: {0} e seu reinado na {1}, em números
+
+ES: Todos los rivales que ha dejado atrás {0}
+EN: Every opponent {0} has left behind
+PT: Todos os rivais que {0} deixou para trás
+
+ES: ¿Cuánto le queda a {0} en lo más alto?
+EN: How long does {0} have left at the top?
+PT: Quanto tempo {0} ainda tem no topo?
+
+ES: Ranking de la {0} en {1}: ¿quién sube?
+EN: {0} rankings in {1}: who's rising?
+PT: Ranking da {0} em {1}: quem sobe?
+
+ES: Mi TOP {0} del {1} de la {2}
+EN: My TOP {0} at {1} in the {2}
+PT: Meu TOP {0} do {1} da {2}
+
+ES: El ranking de la {0} está MAL (y lo arreglo)
+EN: The {0} rankings are WRONG (and I fix them)
+PT: O ranking da {0} está ERRADO (e eu arrumo)
+
+ES: Los {0} mejores del {1} ahora mismo
+EN: The top {0} at {1} right now
+PT: Os {0} melhores do {1} agora
+
+ES: Quién sube y quién baja en la {0} este {1}
+EN: Who's up and who's down in the {0} this {1}
+PT: Quem sobe e quem desce na {0} neste {1}
+
+ES: Libra por libra en {0}: mi top {1} actualizado
+EN: Pound for pound in {0}: my updated top {1}
+PT: Peso por peso em {0}: meu top {1} atualizado
+
+ES: ¿Es {0} el número uno del {1}? El ranking a debate
+EN: Is {0} number one at {1}? The rankings debate
+PT: {0} é o número um do {1}? O ranking em debate
+
+ES: {0} por encima de {1}: mi ranking de la {2}
+EN: {0} above {1}: my {2} rankings
+PT: {0} acima de {1}: meu ranking da {2}
+
+ES: Ranking del {0} tras lo de {1}
+EN: {0} rankings after the {1} fight
+PT: Ranking do {0} depois do que {1} fez
+
+ES: Los {0} KOs más brutales de la {1}
+EN: The {0} most brutal KOs in the {1}
+PT: Os {0} nocautes mais brutais da {1}
+
+ES: Las {0} peleas más locas del año
+EN: The {0} craziest fights of the year
+PT: As {0} lutas mais loucas do ano
+
+ES: {0} campeones que ya nadie recuerda
+EN: {0} champions nobody remembers anymore
+PT: {0} campeões que ninguém lembra mais
+
+ES: Las {0} sumisiones más raras de la {1}
+EN: The {0} weirdest submissions in the {1}
+PT: As {0} finalizações mais raras da {1}
+
+ES: Los {0} peores cortes de peso de la historia
+EN: The {0} worst weight cuts in history
+PT: Os {0} piores cortes de peso da história
+
+ES: {0} peleadores que se retiraron demasiado tarde
+EN: {0} fighters who retired too late
+PT: {0} lutadores que se aposentaram tarde demais
+
+ES: Las {0} mayores sorpresas de la {1}
+EN: The {0} biggest upsets in the {1}
+PT: As {0} maiores zebras da {1}
+
+ES: Los {0} mejores pegadores de la {1} ahora mismo
+EN: The {0} best strikers in the {1} right now
+PT: Os {0} melhores trocadores da {1} agora
+
+ES: {0} rivalidades que acabaron en amistad
+EN: {0} rivalries that ended in friendship
+PT: {0} rivalidades que viraram amizade
+
+ES: Las {0} entradas al octógono más épicas
+EN: The {0} most epic octagon walkouts
+PT: As {0} entradas no octógono mais épicas
+
+ES: Los {0} mejores momentos de {1}
+EN: The {0} best moments of {1}
+PT: Os {0} melhores momentos de {1}
+
+ES: {0} cosas que no sabías de {1}
+EN: {0} things you didn't know about {1}
+PT: {0} coisas que você não sabia sobre {1}
+
+ES: Todos los rivales de {0}, del peor al mejor
+EN: Every {0} opponent, worst to best
+PT: Todos os rivais de {0}, do pior ao melhor
+
+ES: Las {0} peleas que tienen que pasar en {1}
+EN: The {0} fights that have to happen in {1}
+PT: As {0} lutas que precisam acontecer em {1}
+
+ES: {0} prospectos del {1} que van a reventar
+EN: {0} {1} prospects about to blow up
+PT: {0} prospectos do {1} que vão explodir
+
+ES: La historia de la {0}: de la nada a la élite
+EN: The story of the {0}: from nothing to the elite
+PT: A história da {0}: do nada à elite
+
+ES: El campeón olvidado de la {0}
+EN: The forgotten champion of the {0}
+PT: O campeão esquecido da {0}
+
+ES: Cómo era la {0} hace {1} años
+EN: What the {0} was like {1} years ago
+PT: Como era a {0} há {1} anos
+
+ES: La pelea que cambió las MMA para siempre
+EN: The fight that changed MMA forever
+PT: A luta que mudou o MMA para sempre
+
+ES: El día que un desconocido conquistó la {0}
+EN: The day an unknown conquered the {0}
+PT: O dia em que um desconhecido conquistou a {0}
+
+ES: Documental: la vida después del octógono
+EN: Documentary: life after the octagon
+PT: Documentário: a vida depois do octógono
+
+ES: {0}: la historia completa
+EN: {0}: the complete story
+PT: {0}: a história completa
+
+ES: De la calle al cinturón: el camino de {0}
+EN: From the streets to the belt: {0}'s road
+PT: Da rua ao cinturão: o caminho de {0}
+
+ES: Documental: {0} contra {1}, la rivalidad
+EN: Documentary: {0} vs {1}, the rivalry
+PT: Documentário: {0} contra {1}, a rivalidade
+
+ES: Cómo defender el derribo: {0} claves
+EN: How to defend the takedown: {0} keys
+PT: Como defender a queda: {0} chaves
+
+ES: El jab que usan todos los campeones
+EN: The jab every champion uses
+PT: O jab que todos os campeões usam
+
+ES: La guardia que está cambiando las MMA
+EN: The stance that is changing MMA
+PT: A guarda que está mudando o MMA
+
+ES: Por qué el wrestling sigue mandando
+EN: Why wrestling still rules
+PT: Por que o wrestling ainda manda
+
+ES: El arte de cortar la jaula
+EN: The art of cutting off the cage
+PT: A arte de cortar o octógono
+
+ES: Patadas a la pierna: el arma silenciosa
+EN: Leg kicks: the silent weapon
+PT: Chutes na perna: a arma silenciosa
+
+ES: Contragolpear como un campeón
+EN: Counter-striking like a champion
+PT: Contragolpear como um campeão
+
+ES: Así se mueve {0}: la técnica explicada
+EN: How {0} moves: the technique explained
+PT: Assim se move {0}: a técnica explicada
+
+ES: El truco de {0} que nadie copia
+EN: The {0} trick nobody copies
+PT: O truque de {0} que ninguém copia
+
+ES: {0} errores que cometes en el sparring
+EN: {0} mistakes you make in sparring
+PT: {0} erros que você comete no sparring
+
+ES: Noticias de la {0}: todo lo que ha pasado esta semana
+EN: {0} news: everything that happened this week
+PT: Notícias da {0}: tudo o que aconteceu nesta semana
+
+ES: Resumen semanal de las MMA: {0}, {1} y más
+EN: MMA weekly roundup: {0}, {1} and more
+PT: Resumo semanal do MMA: {0}, {1} e mais
+
+ES: Lo que viene en la {0} en {1}
+EN: What's coming in the {0} in {1}
+PT: O que vem na {0} em {1}
+
+ES: Noticias MMA: peleas cerradas, lesiones y rumores
+EN: MMA news: fights booked, injuries and rumours
+PT: Notícias MMA: lutas fechadas, lesões e rumores
+
+ES: La {0} ESTÁ LOCA: las noticias de la semana
+EN: The {0} IS CRAZY: news of the week
+PT: A {0} ESTÁ LOUCA: as notícias da semana
+
+ES: {0} y {1}: las noticias de la {2}
+EN: {0} and {1}: the {2} news
+PT: {0} e {1}: as notícias da {2}
+
+ES: ÚLTIMA HORA: lo de {0} y todo lo demás
+EN: BREAKING: the {0} story and everything else
+PT: URGENTE: o caso de {0} e todo o resto
+
+ES: Lo que se dice de {0} esta semana
+EN: What people are saying about {0} this week
+PT: O que se diz de {0} nesta semana
+
+ES: Noticias de {0}: {1} lo cambia todo
+EN: {0} news: {1} changes everything
+PT: Notícias de {0}: {1} muda tudo
+
+ES: Rumores de la {0}: ¿{1} contra {2}?
+EN: {0} rumours: {1} vs {2}?
+PT: Rumores da {0}: {1} contra {2}?
+
+ES: Reacción EN DIRECTO: noche de la {0}
+EN: LIVE reaction: {0} fight night
+PT: Reação AO VIVO: noite da {0}
+
+ES: DIRECTO: comentamos la velada de la {0}
+EN: LIVE: we watch the {0} card together
+PT: AO VIVO: comentamos o evento da {0}
+
+ES: Directo | La cartelera de la {0} con vosotros
+EN: Live | The {0} card with you
+PT: Ao vivo | O card da {0} com vocês
+
+ES: EN DIRECTO: {0} contra {1}
+EN: LIVE: {0} vs {1}
+PT: AO VIVO: {0} contra {1}
+
+ES: {0} contra {1} | Reacción en directo
+EN: {0} vs {1} | Live reaction
+PT: {0} contra {1} | Reação ao vivo
+
+ES: Velada de {0} en directo: {1}, {2} y toda la cartelera
+EN: {0} fight night live: {1}, {2} and the whole card
+PT: Evento de {0} ao vivo: {1}, {2} e o card inteiro
+
+ES: Las {0} Peores Decisiones de los Jueces en la {1}
+EN: The {0} Worst Judging Decisions in the {1}
+PT: As {0} Piores Decisões dos Juízes na {1}
+
+ES: {0} Peleadores que Desaparecieron del Mapa
+EN: {0} Fighters Who Vanished Off the Map
+PT: {0} Lutadores que Sumiram do Mapa
+
+ES: Los {0} Campeones Más Dominantes de la {1}
+EN: The {0} Most Dominant Champions in the {1}
+PT: Os {0} Campeões Mais Dominantes da {1}
+
+ES: Las {0} Mejores Remontadas en la Historia de la {1}
+EN: The {0} Best Comebacks in {1} History
+PT: As {0} Melhores Viradas da História da {1}
+
+ES: {0} Veces que el Trash Talk Salió MAL
+EN: {0} Times Trash Talk Went WRONG
+PT: {0} Vezes que o Trash Talk Deu ERRADO
+
+ES: Los {0} Pesajes Más Polémicos de la {1}
+EN: The {0} Most Controversial Weigh-ins in the {1}
+PT: As {0} Pesagens Mais Polêmicas da {1}
+
+ES: Las {0} Rivalidades Más Calientes de la {1}
+EN: The {0} Hottest Rivalries in the {1}
+PT: As {0} Rivalidades Mais Quentes da {1}
+
+ES: {0} Celebraciones que Salieron FATAL
+EN: {0} Celebrations That Went TERRIBLY
+PT: {0} Comemorações que Deram MUITO Errado
+
+ES: Los {0} KOs Más Rápidos de la Historia de la {1}
+EN: The {0} Fastest KOs in {1} History
+PT: Os {0} Nocautes Mais Rápidos da História da {1}
+
+ES: Las {0} Mayores Sorpresas en la Historia de la {1}
+EN: The {0} Biggest Upsets in {1} History
+PT: As {0} Maiores Zebras da História da {1}
+
+ES: {0} Errores de Novato en la Élite
+EN: {0} Rookie Mistakes at the Elite Level
+PT: {0} Erros de Novato na Elite
+
+ES: Los {0} Peleadores Más Infravalorados de la {1}
+EN: The {0} Most Underrated Fighters in the {1}
+PT: Os {0} Lutadores Mais Subestimados da {1}
+
+ES: Las {0} Peores Entradas al Octógono
+EN: The {0} Worst Octagon Walkouts
+PT: As {0} Piores Entradas no Octógono
+
+ES: Clasificando a TODOS los Campeones de la {0}
+EN: Ranking EVERY {0} Champion
+PT: Classificando TODOS os Campeões da {0}
+
+ES: Los {0} Combates Más Injustos que He Visto
+EN: The {0} Most Unfair Fights I've Ever Seen
+PT: As {0} Lutas Mais Injustas que Já Vi
+
+ES: {0} Peleas que la {1} Nunca Debió Hacer
+EN: {0} Fights the {1} Should Never Have Made
+PT: {0} Lutas que a {1} Nunca Deveria Ter Feito
+
+ES: Los {0} Momentos Más Locos de {1}
+EN: The {0} Craziest Moments of {1}
+PT: Os {0} Momentos Mais Loucos de {1}
+
+ES: ¿Por Qué Nadie Puede Ganar a {0}?
+EN: Why Can't Anyone Beat {0}?
+PT: Por Que Ninguém Consegue Vencer {0}?
+
+ES: Lo Que {0} No Quiere que Sepas
+EN: What {0} Doesn't Want You to Know
+PT: O Que {0} Não Quer que Você Saiba
+
+ES: {0} contra {1}: la Pelea que la {2} Nos Debe
+EN: {0} vs {1}: the Fight the {2} Owes Us
+PT: {0} contra {1}: a Luta que a {2} Nos Deve
+
+ES: Clasificando las {0} Peleas de {1} en la {2}
+EN: Ranking the {0} Fights of {1} in the {2}
+PT: Classificando as {0} Lutas de {1} na {2}
+
+ES: Los {0} Mejores KOs de {1}
+EN: The {0} Best KOs of {1}
+PT: Os {0} Melhores Nocautes de {1}
+
+ES: ¿QUÉ ESTABA PENSANDO {0}?
+EN: WHAT WAS {0} THINKING?
+PT: O QUE {0} ESTAVA PENSANDO?
+
+ES: {0} contra {1}: Lo que Nadie te Ha Contado
+EN: {0} vs {1}: What Nobody Told You
+PT: {0} contra {1}: O que Ninguém te Contou
+
+ES: {0} lo HIZO: análisis de su pelea con {1}
+EN: {0} DID IT: breakdown of his fight with {1}
+PT: {0} CONSEGUIU: análise da luta com {1}
+
+ES: La Pelea que Cambia la {0}: {1} contra {2}
+EN: The Fight That Changes the {0}: {1} vs {2}
+PT: A Luta que Muda a {0}: {1} contra {2}
+
+ES: Por qué {0} PERDIÓ contra {1}
+EN: Why {0} LOST to {1}
+PT: Por que {0} PERDEU para {1}
+
+ES: {0} contra {1} | Mi Análisis Completo
+EN: {0} vs {1} | My Full Breakdown
+PT: {0} contra {1} | Minha Análise Completa
+
+ES: {0} contra {1}: Así se Gana una Pelea Imposible
+EN: {0} vs {1}: How to Win an Impossible Fight
+PT: {0} contra {1}: Assim se Vence uma Luta Impossível
+
+ES: Lo de {0} con {1} NO es Normal
+EN: What {0} Did to {1} is NOT Normal
+PT: O que {0} Fez com {1} NÃO é Normal
+
+ES: {0} Cometió el Error que Nadie Debe Cometer
+EN: {0} Made the Mistake Nobody Should Make
+PT: {0} Cometeu o Erro que Ninguém Deve Cometer
+
+ES: Analizando a {0}: Cómo Ganó a {1}
+EN: Breaking Down {0}: How He Beat {1}
+PT: Analisando {0}: Como Venceu {1}
+
+ES: La {0} Nunca Volverá a Ser la Misma tras {1} contra {2}
+EN: The {0} Will Never Be the Same After {1} vs {2}
+PT: A {0} Nunca Mais Será a Mesma Depois de {1} contra {2}
+
+ES: {0}: la Historia del Peleador que Nadie Esperaba
+EN: {0}: the Story of the Fighter Nobody Expected
+PT: {0}: a História do Lutador que Ninguém Esperava
+
+ES: Por qué {0} Va a Dominar la {1}
+EN: Why {0} Is Going to Dominate the {1}
+PT: Por que {0} Vai Dominar a {1}
+
+ES: {0} es DIFERENTE (y te lo demuestro)
+EN: {0} is DIFFERENT (and I'll prove it)
+PT: {0} é DIFERENTE (e eu provo)
+
+ES: Todo lo que Hay que Saber de {0}
+EN: Everything You Need to Know About {0}
+PT: Tudo o que Você Precisa Saber Sobre {0}
+
+ES: ¿Es {0} el Futuro de la {1}?
+EN: Is {0} the Future of the {1}?
+PT: {0} é o Futuro da {1}?
+
+ES: ¿{0} ya es el GOAT de la {1}?
+EN: Is {0} already the {1} GOAT?
+PT: {0} já é o GOAT da {1}?
+
+ES: La Historia de {0}: de Nadie a la {1}
+EN: The Story of {0}: From Nobody to the {1}
+PT: A História de {0}: de Ninguém à {1}
+
+ES: Lo que {0} Está Haciendo NO Tiene Sentido
+EN: What {0} Is Doing Makes NO Sense
+PT: O que {0} Está Fazendo NÃO Faz Sentido
+
+ES: Por qué Todo el Mundo Habla de {0}
+EN: Why Everyone Is Talking About {0}
+PT: Por que Todo Mundo Fala de {0}
+
+ES: KO BRUTAL
+EN: BRUTAL KO
+PT: NOCAUTE BRUTAL
+
+ES: DORMIDO
+EN: ASLEEP
+PT: APAGADO
+
+ES: UN SOLO GOLPE
+EN: ONE PUNCH
+PT: UM SÓ GOLPE
+
+ES: SE APAGÓ
+EN: LIGHTS OUT
+PT: APAGOU
+
+ES: SE RINDE
+EN: TAPS OUT
+PT: DESISTE
+
+ES: LA LLAVE
+EN: THE CHOKE
+PT: A FINALIZAÇÃO
+
+ES: SIN SALIDA
+EN: NO ESCAPE
+PT: SEM SAÍDA
+
+ES: ¿JUSTO?
+EN: FAIR?
+PT: JUSTO?
+
+ES: A LOS PUNTOS
+EN: ON POINTS
+PT: NOS PONTOS
+
+ES: 30-27
+EN: 30-27
+PT: 30-27
+
+ES: ¿ROBO?
+EN: ROBBERY?
+PT: ROUBO?
+
+ES: ESCÁNDALO
+EN: SCANDAL
+PT: ESCÂNDALO
+
+ES: SE ACABÓ
+EN: IT'S OVER
+PT: ACABOU
+
+ES: EXPUESTO
+EN: EXPOSED
+PT: EXPOSTO
+
+ES: ¿Y AHORA?
+EN: WHAT NOW?
+PT: E AGORA?
+
+ES: ¡NUEVO REY!
+EN: NEW KING!
+PT: NOVO REI!
+
+ES: CAMPEÓN
+EN: CHAMPION
+PT: CAMPEÃO
+
+ES: HISTÓRICO
+EN: HISTORIC
+PT: HISTÓRICO
+
+ES: IMPARABLE
+EN: UNSTOPPABLE
+PT: IMPARÁVEL
+
+ES: SIGUE REINANDO
+EN: STILL KING
+PT: SEGUE REINANDO
+
+ES: NADIE PUEDE
+EN: NOBODY CAN
+PT: NINGUÉM PODE
+
+ES: GOAT
+EN: =
+PT: =
+
+ES: EL MEJOR
+EN: THE BEST
+PT: O MELHOR
+
+ES: LEYENDA
+EN: LEGEND
+PT: LENDA
+
+ES: EL ELEGIDO
+EN: THE CHOSEN ONE
+PT: O ESCOLHIDO
+
+ES: PRÓXIMO CAMPEÓN
+EN: NEXT CHAMP
+PT: PRÓXIMO CAMPEÃO
+
+ES: OJO
+EN: WATCH OUT
+PT: CUIDADO
+
+ES: PROMESA
+EN: PROSPECT
+PT: PROMESSA
+
+ES: DESCONOCIDO
+EN: UNKNOWN
+PT: DESCONHECIDO
+
+ES: UNA JOYA
+EN: A GEM
+PT: UMA JOIA
+
+ES: PREDICCIÓN
+EN: PREDICTION
+PT: PALPITE
+
+ES: ¿QUIÉN GANA?
+EN: WHO WINS?
+PT: QUEM VENCE?
+
+ES: VS
+EN: =
+PT: =
+
+ES: TOP 10
+EN: =
+PT: =
+
+ES: RANKING
+EN: RANKINGS
+PT: RANKING
+
+ES: ¿QUIÉN SUBE?
+EN: WHO'S UP?
+PT: QUEM SOBE?
+
+ES: BRUTAL
+EN: =
+PT: =
+
+ES: LA LISTA
+EN: THE LIST
+PT: A LISTA
+
+ES: LOS PEORES
+EN: THE WORST
+PT: OS PIORES
+
+ES: LOCURA
+EN: MADNESS
+PT: LOUCURA
+
+ES: HISTORIA
+EN: HISTORY
+PT: HISTÓRIA
+
+ES: OLVIDADO
+EN: FORGOTTEN
+PT: ESQUECIDO
+
+ES: LA VERDAD
+EN: THE TRUTH
+PT: A VERDADE
+
+ES: TÉCNICA
+EN: TECHNIQUE
+PT: TÉCNICA
+
+ES: EL SECRETO
+EN: THE SECRET
+PT: O SEGREDO
+
+ES: APRENDE
+EN: LEARN
+PT: APRENDA
+
+ES: NOTICIAS
+EN: NEWS
+PT: NOTÍCIAS
+
+ES: RUMORES
+EN: RUMOURS
+PT: RUMORES
+
+ES: EN DIRECTO
+EN: LIVE
+PT: AO VIVO
+
+ES: VELADA
+EN: FIGHT NIGHT
+PT: EVENTO
+
+ES: FIRMA
+EN: SIGNS
+PT: ASSINA
+
+ES: NADIE LO VIO
+EN: NOBODY SAW IT
+PT: NINGUÉM VIU
+
+ES: IMPOSIBLE
+EN: IMPOSSIBLE
+PT: IMPOSSÍVEL
+
+ES: ¿SE ACABÓ?
+EN: IS IT OVER?
+PT: ACABOU?
+
+ES: EN CRISIS
+EN: IN CRISIS
+PT: EM CRISE
+
+ES: ¿QUÉ ESTABA PENSANDO?
+EN: WHAT WAS HE THINKING?
+PT: O QUE ELE ESTAVA PENSANDO?
+
+ES: NADIE LO SABE
+EN: NOBODY KNOWS
+PT: NINGUÉM SABE
+
+ES: En el vídeo de hoy analizamos lo que pasó entre {0} y {1}: qué funcionó, qué falló y qué viene ahora.
+EN: In today's video we break down what happened between {0} and {1}: what worked, what failed and what's next.
+PT: No vídeo de hoje analisamos o que aconteceu entre {0} e {1}: o que funcionou, o que falhou e o que vem agora.
+
+ES: Repasamos la pelea de {0} contra {1} con las repeticiones y los números en la mano.
+EN: We go over {0} vs {1} with the replays and the numbers in hand.
+PT: Revisamos a luta de {0} contra {1} com os replays e os números na mão.
+
+ES: {0} y {1}, a cámara lenta. Hay detalles que en directo se pasan por alto.
+EN: {0} and {1}, in slow motion. Some details get missed live.
+PT: {0} e {1}, em câmera lenta. Tem detalhes que ao vivo passam batido.
+
+ES: Mi reacción en caliente a {0} contra {1}. Sin cortes y sin filtro.
+EN: My instant reaction to {0} vs {1}. No cuts, no filter.
+PT: Minha reação na hora a {0} contra {1}. Sem cortes e sem filtro.
+
+ES: Lo vimos juntos y esto es lo que pasó. {0} contra {1}, comentado en directo.
+EN: We watched it together and this is what happened. {0} vs {1}, commented live.
+PT: Assistimos juntos e foi isso que aconteceu. {0} contra {1}, comentado ao vivo.
+
+ES: No me lo podía creer. Os dejo mi reacción a lo de {0}.
+EN: I couldn't believe it. Here's my reaction to the {0} fight.
+PT: Eu não acreditava. Fica aqui minha reação ao que {0} fez.
+
+ES: La decisión de {0} contra {1} ha dividido a todo el mundo. Os dejo mis tarjetas y os leo en comentarios.
+EN: The {0} vs {1} decision has split everyone. Here are my scorecards, see you in the comments.
+PT: A decisão de {0} contra {1} dividiu todo mundo. Deixo minhas papeletas e leio vocês nos comentários.
+
+ES: Hablemos claro de lo que ha pasado con {0}. Hay cosas que no se pueden defender.
+EN: Let's talk straight about what happened with {0}. Some things can't be defended.
+PT: Vamos falar claro sobre o que aconteceu com {0}. Tem coisas que não dá para defender.
+
+ES: {0} contra {1}: estilos, números, campamento y mi pronóstico final.
+EN: {0} vs {1}: styles, numbers, camp and my final prediction.
+PT: {0} contra {1}: estilos, números, camp e meu palpite final.
+
+ES: Todo lo que tienes que saber antes de {0} contra {1}. ¿Quién gana? Te leo en comentarios.
+EN: Everything you need to know before {0} vs {1}. Who wins? Tell me in the comments.
+PT: Tudo o que você precisa saber antes de {0} contra {1}. Quem vence? Te leio nos comentários.
+
+ES: Quién es {0}, de dónde viene y hasta dónde puede llegar en la {1}.
+EN: Who {0} is, where he comes from and how far he can go in the {1}.
+PT: Quem é {0}, de onde vem e até onde pode chegar na {1}.
+
+ES: Repasamos la carrera de {0} pelea a pelea. Lo que está haciendo en la {1} no es normal.
+EN: We go through {0}'s career fight by fight. What he's doing in the {1} is not normal.
+PT: Revisamos a carreira de {0} luta a luta. O que ele está fazendo na {1} não é normal.
+
+ES: Así queda el ranking de la {0} después de lo que ha pasado este mes. ¿Estás de acuerdo?
+EN: This is how the {0} rankings look after this month. Do you agree?
+PT: Assim fica o ranking da {0} depois do que aconteceu neste mês. Você concorda?
+
+ES: Mi lista, con mis criterios. Discutámosla en comentarios.
+EN: My list, my criteria. Let's argue about it in the comments.
+PT: Minha lista, meus critérios. Vamos discutir nos comentários.
+
+ES: Una lista que llevabais tiempo pidiendo. Si me he dejado alguno, decídmelo en comentarios.
+EN: A list you've been asking for. If I missed one, tell me in the comments.
+PT: Uma lista que vocês pediam há tempo. Se esqueci algum, me digam nos comentários.
+
+ES: De menos a más. El número uno os va a sorprender.
+EN: From least to most. Number one will surprise you.
+PT: Do menor ao maior. O número um vai te surpreender.
+
+ES: Hoy toca repasar la historia de la {0}. Ponte cómodo, que este es largo.
+EN: Today we go through {0} history. Get comfortable, this one's long.
+PT: Hoje vamos revisar a história da {0}. Fica à vontade, que esse é longo.
+
+ES: Una técnica, tres errores comunes y cómo corregirlos. Para practicar en el gimnasio.
+EN: One technique, three common mistakes and how to fix them. To practise at the gym.
+PT: Uma técnica, três erros comuns e como corrigir. Para treinar na academia.
+
+ES: Lo que hacen los campeones y casi nadie ve. Explicado paso a paso.
+EN: What champions do that almost nobody sees. Explained step by step.
+PT: O que os campeões fazem e quase ninguém vê. Explicado passo a passo.
+
+ES: Las noticias de la semana en las MMA, en un solo vídeo: resultados, peleas nuevas y rumores.
+EN: The week's MMA news in one video: results, new fights and rumours.
+PT: As notícias da semana no MMA em um só vídeo: resultados, lutas novas e rumores.
+
+ES: Directo con vosotros para ver la velada de la {0} entera. Gracias a todos los que estuvisteis en el chat.
+EN: Live with you to watch the whole {0} card. Thanks to everyone who was in the chat.
+PT: Ao vivo com vocês para ver o evento inteiro da {0}. Obrigado a todos que estiveram no chat.
+
+ES: La noche de la {0}, comentada pelea a pelea. Lo mejor, en los capítulos.
+EN: The {0} fight night, commented fight by fight. The best bits are in the chapters.
+PT: A noite da {0}, comentada luta a luta. O melhor está nos capítulos.
+
+ES: Si te ha gustado, suscríbete y activa la campana.
+EN: If you liked it, subscribe and hit the bell.
+PT: Se gostou, se inscreva e ative o sininho.
+
+ES: Déjame en comentarios qué vídeo quieres para la semana que viene.
+EN: Tell me in the comments which video you want next week.
+PT: Me diga nos comentários qual vídeo você quer na semana que vem.
+
+ES: Gracias a los miembros del canal por hacer esto posible.
+EN: Thanks to the channel members for making this possible.
+PT: Obrigado aos membros do canal por tornarem isso possível.
+
+ES: Nuevo vídeo cada semana. Nos vemos en el próximo.
+EN: New video every week. See you in the next one.
+PT: Vídeo novo toda semana. Até o próximo.
+
+ES: El minuto 4 es oro puro
+EN: Minute 4 is pure gold
+PT: O minuto 4 é ouro puro
+
+ES: Este canal no falla nunca
+EN: This channel never misses
+PT: Esse canal nunca erra
+
+ES: Lo vi en directo y todavía no me lo creo
+EN: I watched it live and I still can't believe it
+PT: Vi ao vivo e ainda não acredito
+
+ES: Qué buen análisis, se nota el trabajo
+EN: Great breakdown, you can tell the work behind it
+PT: Que análise boa, dá para ver o trabalho
+
+ES: Primera vez que comento: gran vídeo
+EN: First time commenting: great video
+PT: Primeira vez que comento: ótimo vídeo
+
+ES: Pon más vídeos así, por favor
+EN: More videos like this, please
+PT: Mais vídeos assim, por favor
+
+ES: Lo de {0} no es normal
+EN: What {0} does is not normal
+PT: O que {0} faz não é normal
+
+ES: Yo dije que {0} ganaba y nadie me creyó
+EN: I said {0} would win and nobody believed me
+PT: Eu disse que {0} ganhava e ninguém acreditou
+
+ES: Le estáis dando demasiado bombo a {0}
+EN: You're hyping {0} way too much
+PT: Vocês estão dando hype demais para {0}
+
+ES: Vengo de las redes, qué locura
+EN: Came here from social media, what madness
+PT: Vim das redes, que loucura
+
+ES: Sin desmerecer a {0}, el otro no estaba bien
+EN: No disrespect to {0}, but the other guy wasn't right
+PT: Sem desmerecer {0}, o outro não estava bem
+
+ES: Esto en la tele no lo explican así
+EN: They don't explain it like this on TV
+PT: Na TV não explicam assim
+
+ES: Me tragué el vídeo entero sin parpadear
+EN: Watched the whole thing without blinking
+PT: Vi o vídeo inteiro sem piscar
+
+ES: Ojalá {0} lea esto: estamos contigo
+EN: Hope {0} reads this: we're with you
+PT: Tomara que {0} leia isso: estamos contigo
+
+ES: Sigo a {0} desde sus primeras peleas, se veía venir
+EN: I've followed {0} since his first fights, you could see it coming
+PT: Sigo {0} desde as primeiras lutas, dava para ver
+
+ES: {0} campeón, acordaos de este comentario
+EN: {0} champion, remember this comment
+PT: {0} campeão, lembrem deste comentário
+
+ES: Soy del gimnasio de {0} y es así de bueno entrenando
+EN: I train at {0}'s gym and he's that good in practice too
+PT: Treino na academia de {0} e ele é bom assim no treino também
+
+ES: {0} tiene que mejorar la defensa de derribos, se ve clarísimo
+EN: {0} has to improve his takedown defense, it's obvious
+PT: {0} precisa melhorar a defesa de queda, está claríssimo
+
+ES: Qué ganas de ver a {0} contra los mejores
+EN: Can't wait to see {0} against the best
+PT: Que vontade de ver {0} contra os melhores
+
+ES: Marc, haz uno de los peores pesajes de la historia
+EN: Marc, do one on the worst weigh-ins ever
+PT: Marc, faz um sobre as piores pesagens da história
+
+ES: Los vídeos de Marc son mi momento de la semana
+EN: Marc's videos are my moment of the week
+PT: Os vídeos do Marc são meu momento da semana
+
+ES: Cómo se nota que Marc se lo curra
+EN: You can tell Marc puts the work in
+PT: Dá para ver que o Marc ralou muito
+
+ES: El mejor canal de MMA en español, sin discusión
+EN: The best Spanish-language MMA channel, no question
+PT: O melhor canal de MMA em espanhol, sem discussão
+
+ES: Marc, ¿para cuándo un vídeo de {0}?
+EN: Marc, when are you doing a video on {0}?
+PT: Marc, quando sai um vídeo sobre {0}?
+
+ES: Ese montaje del principio, Marc, de diez
+EN: That opening edit, Marc, perfect ten
+PT: Essa edição do começo, Marc, nota dez
+
+ES: Nuevo vídeo en el canal: {0}
+EN: New video on the channel: {0}
+PT: Vídeo novo no canal: {0}
+
+ES: Ya está fuera: {0}
+EN: It's out now: {0}
+PT: Já está no ar: {0}
+
+ES: Vídeo nuevo, y este me ha costado: {0}
+EN: New video, and this one took some work: {0}
+PT: Vídeo novo, e esse deu trabalho: {0}
+
+ES: Hoy toca: {0}. Os leo en comentarios
+EN: Today's one: {0}. See you in the comments
+PT: Hoje tem: {0}. Leio vocês nos comentários
+
+ES: Lo de {0} anoche no es normal
+EN: What {0} did last night is not normal
+PT: O que {0} fez ontem não é normal
+
+ES: {0} tiene que replantearse muchas cosas después de esto
+EN: {0} has to rethink a lot of things after this
+PT: {0} precisa repensar muita coisa depois disso
+
+ES: {0}. No digo más.
+EN: {0}. That's all I'll say.
+PT: {0}. Não digo mais nada.
+
+ES: Mañana vídeo de {0} contra {1}, que hay mucho que contar
+EN: Video on {0} vs {1} tomorrow, there's a lot to talk about
+PT: Amanhã tem vídeo de {0} contra {1}, tem muito para contar
+
+ES: Ojo a {0}, que esto va en serio
+EN: Watch out for {0}, this is serious
+PT: Fiquem de olho em {0}, isso é sério
+
+ES: Lo de {0} da para un vídeo entero. Y lo voy a hacer
+EN: The {0} story deserves a full video. And I'm going to make it
+PT: A história de {0} dá um vídeo inteiro. E eu vou fazer
+
+ES: {0} es de lo mejor que he visto en años
+EN: {0} is some of the best I've seen in years
+PT: {0} é das melhores coisas que vi em anos
+
+ES: {0} contra {1}: lo que de verdad nos dejó la pelea
+EN: {0} vs {1}: what the fight really left us
+PT: {0} contra {1}: o que a luta realmente deixou
+
+ES: La lección de {0} que la {1} no debería olvidar
+EN: The {0} lesson the {1} should not forget
+PT: A lição de {0} que a {1} não deveria esquecer
+
+ES: Por qué la pelea de {0} importa más de lo que parece
+EN: Why the {0} fight matters more than it seems
+PT: Por que a luta de {0} importa mais do que parece
+
+ES: {0} y la pregunta que todos nos hacemos
+EN: {0} and the question we're all asking
+PT: {0} e a pergunta que todos fazemos
+
+ES: Lo que he visto en {0} y casi nadie cuenta
+EN: What I've seen in {0} that almost nobody talks about
+PT: O que eu vi em {0} e quase ninguém conta
+
+ES: {0} no es una moda
+EN: {0} is not a fad
+PT: {0} não é uma moda
+
+ES: Llevo años haciendo vídeos de MMA y pocas veces me he quedado tan pegado a la pantalla como con {0}.
+EN: I've been making MMA videos for years and rarely have I been glued to the screen like I was with {0}.
+PT: Faço vídeos de MMA há anos e poucas vezes fiquei tão grudado na tela quanto com {0}.
+
+ES: Lo dije en el canal y lo repito aquí: lo de {0} hay que verlo con calma.
+EN: I said it on the channel and I'll repeat it here: the {0} story needs to be watched calmly.
+PT: Eu disse no canal e repito aqui: o caso de {0} precisa ser visto com calma.
+
+ES: Hay peleas que se olvidan al día siguiente y peleas que te obligan a escribir. La de {0} es de las segundas.
+EN: Some fights are forgotten the next day and some force you to write. {0}'s is the second kind.
+PT: Tem lutas que se esquecem no dia seguinte e lutas que te obrigam a escrever. A de {0} é do segundo tipo.
+
+ES: Lo fácil es quedarse con el resultado. Lo interesante es cómo se llegó hasta él: los ajustes entre asaltos, la gestión del cardio y la cabeza fría cuando la pelea se puso fea.
+EN: The easy thing is to stick to the result. The interesting part is how it got there: the adjustments between rounds, the cardio management and the cool head when things got ugly.
+PT: O fácil é ficar com o resultado. O interessante é como se chegou até ele: os ajustes entre os rounds, a gestão do cardio e a cabeça fria quando a luta ficou feia.
+
+ES: {0} llegó con un plan claro y durante un rato funcionó. Pero en este deporte el plan dura hasta que te tocan, y ahí {1} fue mejor.
+EN: {0} came in with a clear plan and for a while it worked. But in this sport the plan lasts until you get hit, and that's where {1} was better.
+PT: {0} chegou com um plano claro e por um tempo funcionou. Mas neste esporte o plano dura até você ser atingido, e aí {1} foi melhor.
+
+ES: La {0} lleva tiempo buscando caras nuevas, y esta noche ha encontrado una historia que se cuenta sola.
+EN: The {0} has been looking for new faces for a while, and tonight it found a story that tells itself.
+PT: A {0} procura rostos novos há tempo, e esta noite encontrou uma história que se conta sozinha.
+
+ES: En el canal tenéis el análisis completo. Aquí me quedo con una idea: esto no ha hecho más que empezar.
+EN: The full breakdown is on the channel. Here I'll leave you with one idea: this is only getting started.
+PT: No canal tem a análise completa. Aqui fico com uma ideia: isso está só começando.
+
+ES: Dentro de un año volveremos a esta pelea y entenderemos muchas cosas. Apuntadlo.
+EN: A year from now we'll come back to this fight and understand a lot. Write it down.
+PT: Daqui a um ano voltaremos a esta luta e entenderemos muita coisa. Anotem.
+
+ES: Os leo, como siempre, en los comentarios del vídeo.
+EN: I'll read you, as always, in the video comments.
+PT: Leio vocês, como sempre, nos comentários do vídeo.
+
 ES: Gracias, mamá. Te quiero mucho.
 EN: Thanks, Mum. Love you lots.
 PT: Obrigado, mãe. Te amo muito.
@@ -3868,10 +5692,6 @@ ES: La estelar
 EN: The main event
 PT: A principal
 
-ES: EN DIRECTO
-EN: LIVE
-PT: AO VIVO
-
 ES: Estelar
 EN: Main event
 PT: Principal
@@ -3915,3 +5735,323 @@ PT: Antes de seguir, decida quem vai a cada córner.
 ES: Tienes {0} peleadores y {1} plazas: los que vinieron contigo se quedan, pero no cabe nadie más. Cada nivel de entrenador abre sitio. Cobras el {2}% de las bolsas de los tuyos.
 EN: You have {0} fighters and {1} spots: those who came with you stay, but no one else fits. Each coach level opens room. You take {2}% of your fighters' purses.
 PT: Você tem {0} lutadores e {1} vagas: os que vieram com você ficam, mas não cabe mais ninguém. Cada nível de treinador abre espaço. Você fica com {2}% das bolsas dos seus.
+
+ES: Tubo
+EN: =
+PT: =
+
+ES: el aspirante
+EN: the contender
+PT: o desafiante
+
+ES: TOP {0}
+EN: =
+PT: =
+
+ES: Todo
+EN: All
+PT: Tudo
+
+ES: Sobre ti
+EN: About you
+PT: Sobre você
+
+ES: Tendencias
+EN: Trending
+PT: Em alta
+
+ES: Suscripciones
+EN: Subscriptions
+PT: Inscrições
+
+ES: Análisis
+EN: Breakdowns
+PT: Análises
+
+ES: Polémicas
+EN: Controversies
+PT: Polêmicas
+
+ES: Rankings
+EN: =
+PT: =
+
+ES: Reacciones
+EN: Reactions
+PT: Reações
+
+ES: Previas
+EN: Previews
+PT: Prévias
+
+ES: Historia
+EN: History
+PT: História
+
+ES: Técnica
+EN: Technique
+PT: Técnica
+
+ES: Noticias
+EN: News
+PT: Notícias
+
+ES: Listas
+EN: Lists
+PT: Listas
+
+ES: Suscribirse
+EN: Subscribe
+PT: Inscrever-se
+
+ES: Suscrito
+EN: Subscribed
+PT: Inscrito
+
+ES: {0} suscriptores
+EN: {0} subscribers
+PT: {0} inscritos
+
+ES: {0} vídeos
+EN: {0} videos
+PT: {0} vídeos
+
+ES: {0} visualizaciones
+EN: {0} views
+PT: {0} visualizações
+
+ES: {0} comentarios
+EN: {0} comments
+PT: {0} comentários
+
+ES: Comentarios
+EN: Comments
+PT: Comentários
+
+ES: A continuación
+EN: Up next
+PT: A seguir
+
+ES: Más información
+EN: More about this channel
+PT: Mais informações
+
+ES: Enlaces
+EN: Links
+PT: Links
+
+ES: Se unió el {0}
+EN: Joined {0}
+PT: Entrou em {0}
+
+ES: Se unió el {0} {1} {2}
+EN: Joined {1} {0}, {2}
+PT: Entrou em {0} de {1} de {2}
+
+ES: {0} suscriptores · {1} vídeos
+EN: {0} subscribers · {1} videos
+PT: {0} inscritos · {1} vídeos
+
+ES: Inicio
+EN: Home
+PT: Início
+
+ES: Vídeos
+EN: Videos
+PT: Vídeos
+
+ES: ...más
+EN: ...more
+PT: ...mais
+
+ES: Mostrar menos
+EN: Show less
+PT: Mostrar menos
+
+ES: Compartir
+EN: Share
+PT: Compartilhar
+
+ES: Guardar
+EN: Save
+PT: Salvar
+
+ES: hace un momento
+EN: just now
+PT: agora mesmo
+
+ES: hace 1 día
+EN: 1 day ago
+PT: há 1 dia
+
+ES: hace {0} días
+EN: {0} days ago
+PT: há {0} dias
+
+ES: hace 1 semana
+EN: 1 week ago
+PT: há 1 semana
+
+ES: hace {0} semanas
+EN: {0} weeks ago
+PT: há {0} semanas
+
+ES: hace 1 mes
+EN: 1 month ago
+PT: há 1 mês
+
+ES: hace {0} meses
+EN: {0} months ago
+PT: há {0} meses
+
+ES: hace 1 año
+EN: 1 year ago
+PT: há 1 ano
+
+ES: hace {0} años
+EN: {0} years ago
+PT: há {0} anos
+
+ES: Capítulos
+EN: Chapters
+PT: Capítulos
+
+ES: Introducción
+EN: Intro
+PT: Introdução
+
+ES: El contexto
+EN: The context
+PT: O contexto
+
+ES: Las claves
+EN: The keys
+PT: As chaves
+
+ES: El momento decisivo
+EN: The decisive moment
+PT: O momento decisivo
+
+ES: Mi pronóstico
+EN: My prediction
+PT: Meu palpite
+
+ES: Lo que viene ahora
+EN: What's next
+PT: O que vem agora
+
+ES: Conclusión
+EN: Conclusion
+PT: Conclusão
+
+ES: El número uno
+EN: Number one
+PT: O número um
+
+ES: Menciones de honor
+EN: Honourable mentions
+PT: Menções honrosas
+
+ES: Los números
+EN: The numbers
+PT: Os números
+
+ES: Asalto por asalto
+EN: Round by round
+PT: Round a round
+
+ES: Fijado por {0}
+EN: Pinned by {0}
+PT: Fixado por {0}
+
+ES: NUEVO
+EN: NEW
+PT: NOVO
+
+ES: Sin vídeos todavía
+EN: No videos yet
+PT: Nenhum vídeo ainda
+
+ES: Cuando pase algo en el mundo de las MMA, los creadores subirán sus vídeos aquí.
+EN: When something happens in the MMA world, creators will upload their videos here.
+PT: Quando algo acontecer no mundo do MMA, os criadores vão postar seus vídeos aqui.
+
+ES: Aún no te has suscrito a ningún canal.
+EN: You haven't subscribed to any channel yet.
+PT: Você ainda não se inscreveu em nenhum canal.
+
+ES: Nadie ha subido vídeos sobre ti todavía.
+EN: Nobody has uploaded videos about you yet.
+PT: Ninguém postou vídeos sobre você ainda.
+
+ES: España
+EN: Spain
+PT: Espanha
+
+ES: Estados Unidos
+EN: United States
+PT: Estados Unidos
+
+ES: México
+EN: =
+PT: =
+
+ES: Argentina
+EN: =
+PT: =
+
+ES: Chile
+EN: =
+PT: =
+
+ES: Colombia
+EN: =
+PT: Colômbia
+
+ES: OPINIÓN
+EN: OPINION
+PT: OPINIÃO
+
+ES: Análisis, listas e historia de las MMA en español. Vídeo nuevo cada semana.
+EN: MMA breakdowns, lists and history in Spanish. New video every week.
+PT: Análises, listas e história do MMA em espanhol. Vídeo novo toda semana.
+
+ES: Análisis técnico de cada pelea importante, con repeticiones y datos.
+EN: Technical breakdown of every big fight, with replays and data.
+PT: Análise técnica de cada luta importante, com replays e dados.
+
+ES: Las noticias de las MMA todos los días: resultados, fichajes y rumores.
+EN: MMA news every day: results, signings and rumours.
+PT: As notícias do MMA todos os dias: resultados, contratações e rumores.
+
+ES: Reacciones en directo a cada velada. Aquí se grita.
+EN: Live reactions to every fight night. We shout here.
+PT: Reações ao vivo a cada evento. Aqui se grita.
+
+ES: Opinión sin filtro. Si algo huele mal, aquí se cuenta.
+EN: Unfiltered opinion. If something smells off, we say it here.
+PT: Opinião sem filtro. Se algo cheira mal, aqui se conta.
+
+ES: Rankings, estadísticas y récords. Los números no mienten.
+EN: Rankings, stats and records. Numbers don't lie.
+PT: Rankings, estatísticas e recordes. Os números não mentem.
+
+ES: Cada pelea importante, resumida en diez minutos.
+EN: Every big fight, summed up in ten minutes.
+PT: Cada luta importante, resumida em dez minutos.
+
+ES: Fight breakdowns for the international audience. Subtitulado al español.
+EN: Fight breakdowns for the international audience. Spanish subtitles.
+PT: Fight breakdowns for the international audience. Legendado em espanhol.
+
+ES: Reacciono a todo lo que pasa en las MMA. Directos casi cada noche.
+EN: I react to everything that happens in MMA. Streams almost every night.
+PT: Reajo a tudo o que acontece no MMA. Lives quase toda noite.
+
+ES: Documentales e historias de las MMA que merecen ser contadas.
+EN: MMA documentaries and stories that deserve to be told.
+PT: Documentários e histórias do MMA que merecem ser contadas.
+
+ES: Técnica de golpeo y de suelo explicada por entrenadores.
+EN: Striking and grappling technique explained by coaches.
+PT: Técnica de trocação e de chão explicada por treinadores.

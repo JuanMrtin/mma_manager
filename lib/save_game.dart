@@ -30,6 +30,7 @@ import 'deberes.dart';
 import 'actuacion.dart';
 import 'mensajes.dart';
 import 'variador.dart';
+import 'videos.dart';
 import 'noche.dart';
 import 'hitos.dart';
 import 'vida.dart';
@@ -1039,6 +1040,7 @@ class SaveGame {
     'noticias': [for (final n in m.noticias) n.toJson()],
     'contadorNoticias': m.contadorNoticias,
     'ultimaNoticiaVista': m.ultimaNoticiaVista,
+    'tubo': m.tubo.toJson(),
     'reinados': {
       for (final e in m.historiaTitulos.entries)
         e.key: [
@@ -1328,6 +1330,13 @@ class SaveGame {
     }
     m.contadorNoticias = _i(d['contadorNoticias'], m.noticias.isEmpty ? 0 : m.noticias.first.numero);
     m.ultimaNoticiaVista = _i(d['ultimaNoticiaVista'], m.contadorNoticias);
+    // La app de vídeos (diciembre de 2026). Una partida de antes la siembra al
+    // abrirla por primera vez.
+    try {
+      m.tubo = Tubo.fromJson(d['tubo']);
+    } catch (_) {
+      m.tubo = Tubo();
+    }
     (d['reinados'] as Map?)?.forEach((clave, lista) {
       m.historiaTitulos[clave as String] = [
         for (final raw in lista as List)

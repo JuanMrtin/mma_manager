@@ -93,6 +93,9 @@ import 'phone/apps_de_oficio.dart';
 import 'phone/app_buzon.dart';
 import 'phone/app_mensajes.dart';
 import 'phone/app_prensa.dart';
+import 'phone/app_tubo.dart';
+import 'widgets/canal_ui.dart';
+import 'videos.dart';
 import 'phone/apps_utiles.dart';
 import 'phone/estilo_apps.dart';
 import 'world_sim.dart' show puedePelear, CombateDeContender;
@@ -2250,6 +2253,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ]),
           ),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          // MMARC, con su foto (lib/videos.dart).
+          if (post.handle == kMmarcX)
+            const FotoDeMmarc(tam: 40)
+          else
           Container(
             width: 40,
             height: 40,

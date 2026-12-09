@@ -15,7 +15,9 @@ import '../phone/estilo_apps.dart';
 import '../prensa.dart';
 import '../theme/app_theme.dart';
 import '../traduccion/traducir.dart';
+import '../videos.dart';
 import 'anim.dart';
+import 'canal_ui.dart';
 import 'tx.dart';
 
 Color colorDeImportancia(int i) => switch (i) {
@@ -49,6 +51,8 @@ class LogoDeMedio extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // La columna de MMARC lleva su foto.
+    if (medioId == kIdMmarc) return FotoDeMmarc(tam: tam);
     final Medio m = medioDe(medioId);
     final String ini = m.nombre.split(' ').where((w) => w.length > 2 || w == m.nombre).map((w) => w[0]).take(2).join();
     return Container(
@@ -97,6 +101,7 @@ class FotoDeNoticia extends StatelessWidget {
         'previa' => Icons.event,
         'fichaje' => Icons.draw,
         'exclusiva' => Icons.mic,
+        'columna' => Icons.edit_note,
         _ => Icons.bolt,
       };
 
@@ -118,8 +123,19 @@ class FotoDeNoticia extends StatelessWidget {
               ),
             ),
           ),
-          CustomPaint(painter: _Red(Colors.white.withValues(alpha: 0.07))),
-          if (ini.isNotEmpty)
+          if (n.medio == kIdMmarc)
+            LayoutBuilder(
+              // Encuadrada hacia su cara, a la izquierda de la cabecera.
+              builder: (context, caja) => Image.asset(kCabeceraMmarc,
+                  fit: BoxFit.cover,
+                  alignment: const Alignment(-0.92, 0),
+                  cacheHeight: (caja.maxHeight * MediaQuery.devicePixelRatioOf(context)).round().clamp(120, 209 * 3),
+                  filterQuality: FilterQuality.medium,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink()),
+            )
+          else
+            CustomPaint(painter: _Red(Colors.white.withValues(alpha: 0.07))),
+          if (ini.isNotEmpty && n.medio != kIdMmarc)
             Align(
               alignment: const Alignment(0.75, 0.1),
               child: Text(ini,
@@ -320,6 +336,9 @@ class PaginaNoticia extends StatelessWidget {
           ],
           const SizedBox(height: 14),
           Row(children: [
+            if (n.firma == 'MMARC')
+              const FotoDeMmarc(tam: 32)
+            else
             Container(
               width: 32,
               height: 32,

@@ -55,6 +55,7 @@ abstract final class NewsColors {
         'cagereport' => const Color(0xFF3D7BFF),
         'arena' => const Color(0xFFFFC23D),
         'local' => const Color(0xFF26C6B0),
+        'mmarc' => const Color(0xFFE10600),
         _ => const Color(0xFF9BA1AB),
       };
 }
@@ -69,4 +70,19 @@ abstract final class SocialColors {
   static const rosa = Color(0xFFF91880);
   static const verde = Color(0xFF00BA7C);
   static const tarjeta = Color(0xFF16181C);
+}
+
+/// La app de vídeos (Tubo): el modo oscuro de una app de vídeos. El acento es
+/// el suyo, un rojo anaranjado; nada del logo de ninguna otra.
+abstract final class VideoColors {
+  static const fondo = Color(0xFF0F0F0F);
+  static const superficie = Color(0xFF212121);
+  static const chip = Color(0xFF272727);
+  static const chipActivo = Color(0xFFF1F1F1);
+  static const texto = Color(0xFFF1F1F1);
+  static const secundario = Color(0xFFAAAAAA);
+  static const divisor = Color(0xFF303030);
+  static const marca = Color(0xFFFF3B1F);
+  static const marcaOscuro = Color(0xFFC4120C);
+  static const enlace = Color(0xFF3EA6FF);
 }

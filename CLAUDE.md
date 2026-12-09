@@ -30,7 +30,9 @@ sistema de fin de carrera, economía, progresión— está en `DATABASE_AUDIT.md
 | `lib/phone/phone_hub_screen.dart` | El móvil: `PhoneApp`, `PhoneHubScreen`, `phoneRoute`, barra de navegación (Atrás, Inicio, Guardar) |
 | `lib/mensajes.dart`, `lib/phone/app_mensajes.dart`, `lib/variador.dart` | Los mensajes (quién escribe, cuándo, qué puedes contestar y su efecto, `Manager.responderMensaje`) y la app con aspecto de mensajería. El `Variador` no repite frases de un banco |
 | `tool/bancos/`, `lib/mensajes_banco.dart`, `lib/prensa_banco.dart` | Los bancos de frases de mensajes y prensa en tres idiomas. **Texto nuevo de mensajes o noticias: en `tool/bancos/*.py`, luego `python tool/bancos/generar.py` y `python tool/traduccion/generar.py`.** Los `_banco.dart` son generados |
-| `lib/phone/app_prensa.dart`, `lib/phone/estilo_apps.dart` | La app Prensa como app de noticias, y los colores de las apps que imitan a otras (mensajería, noticias, redes) |
+| `lib/phone/app_prensa.dart`, `lib/phone/estilo_apps.dart` | La app Prensa como app de noticias, y los colores de las apps que imitan a otras (mensajería, noticias, redes, vídeos: `VideoColors`) |
+| `lib/videos.dart`, `lib/videos_banco.dart`, `tool/bancos/videos.py` | Tubo, la app de vídeos, sin UI: los canales (`kCanales`, diez inventados y MMARC), los vídeos con sus visitas que crecen (`Video.visitasA`), los temas que anota `Manager` (sección "LOS VÍDEOS": tu pelea, tu previa, tu fichaje, las peleas del mundo) y el mes (`Tubo.mes`: análisis, listas, rankings, MMARC de cuatro a seis vídeos, las cuentas de cada canal). Se guarda en `SaveGame` (`tubo`); una partida de antes se siembra al abrir o al pasar el mes (`asegurarVideos`). Títulos, miniaturas, descripciones, comentarios, los tuits de MMARC y su columna, en el banco |
+| `lib/phone/app_tubo.dart`, `lib/widgets/canal_ui.dart`, `assets/canales/` | La app Tubo (inicio con filtros y la estantería de MMARC, página del vídeo con capítulos y comentarios, página del canal) y sus piezas: `Miniatura`, `AvatarDeCanal`, `FotoDeMmarc`, `LogoTubo`. La foto y la cabecera de MMARC salen de sus capturas del canal; también firman en Redes (`_buildFeedPostCard`) y en Prensa (`LogoDeMedio`, `FotoDeNoticia`, la firma) |
 | `lib/pelea_rapida.dart` | Las peleas del mundo que no pasan por el motor: quién gana (nivel, estilo, cardio, edad, racha, mandíbula, óxido), cómo y en qué asalto. Todas las peleas de NPC rápidas pasan por aquí |
 | `lib/noche.dart`, `lib/noche_screen.dart` | El evento de tu promotora con fecha y la noche pelea a pelea (programar, avanzar días, esquina de los tuyos, cuentas). En `Manager`, sección "LA NOCHE DEL EVENTO"; el tiempo de los negocios y el del gimnasio es el mismo (`avanzarDosDias`) |
 | `lib/phone/apps_utiles.dart` | Piezas de las apps que imitan a las de verdad: tarjeta y movimientos del banco, calendario de la agenda, anillo e insignias de logros |
@@ -144,7 +146,7 @@ lo que se gana. Oswald cursiva para titulares y Roboto para el texto.
                (entrenando: ESTABLO, tú y todos tus peleadores; la ficha del principal se abre desde ahí)
 2 - Gimnasio   entrenamiento y campamento
 3 - Ranking    por ligas, con las más importantes primero
-Centro: móvil  15 apps (mensajes, prensa, redes, marcas, banco, patrimonio, promotora, agente, esquina,
+Centro: móvil  16 apps (mensajes, prensa, redes, tubo, marcas, banco, patrimonio, promotora, agente, esquina,
                negocios, clínica, agenda, logros, archivo, guía)
 Arriba: la bolsa de la Tienda y el engranaje de Ajustes, en la barra superior de todas las
                pestañas y de los negocios (ya no están en el móvil)
@@ -354,7 +356,7 @@ privacidad publicada y Play Console.
 9. **Ver lo que se pinta:** un test que renderiza widgets reales con las fuentes reales y guarda PNG detecta más que el analizador
 10. **Probar en el emulador antes de dar algo por bueno:** el texto con `\$` en 135 frases, los diálogos legales vacíos, azul contra azul y el reloj descolocado pasaban todos los tests
 11. **`flutter test` usa una fuente ancha:** un desborde ahí suele ser real con textos largos. `test/pantallas_360_test.dart` recorre todas las pantallas a 360 dp
-12. **Ni un nombre real dentro del juego:** la base va retocada. Para peinarla, `tool/nombres/retocar.py reales`, peinar y `retocar.py cambiar`. Los tests corren con el paquete de los reales puesto (`test/flutter_test_config.dart`); lo publicado se prueba en `test/nombres_y_paquetes_test.dart`
+12. **Ni un nombre real dentro del juego:** la base va retocada. Para peinarla, `tool/nombres/retocar.py reales`, peinar y `retocar.py cambiar`. Los tests corren con el paquete de los reales puesto (`test/flutter_test_config.dart`); lo publicado se prueba en `test/nombres_y_paquetes_test.dart`. **La única excepción es MMARC** (`lib/videos.dart`), youtuber real que ha dado permiso expreso para salir con su nombre, su foto, su canal y sus cifras: canal en Tubo, cuenta en Redes y columna en Prensa (`kMedios`). Ningún otro canal, medio o firma real
 13. **Las siglas que se enseñan son `League.siglas`**; `acronym` es la clave interna (`UFA_peso`, rankings) y no cambia nunca
 14. **Nada de apuestas ni de sustancias** (dopaje, drogas, alcohol, tabaco, cripto; tampoco en patrocinios ni frases): es lo que se declara en Google Play. `test/sin_apuestas_test.dart` lo vigila
 

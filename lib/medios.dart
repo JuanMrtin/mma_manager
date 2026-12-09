@@ -33,6 +33,10 @@ const List<Medio> kMedios = [
   Medio('cagereport', 'Cage Report', '@cagereport', 1300000, 'internacional', ['Mike Dalton', 'Ben Harlow']),
   Medio('arena', 'Arena TV', '@arenatv_mma', 900000, 'tv', ['Lucía Prieto']),
   Medio('local', 'Crónica Local', '@cronicalocal', 30000, 'local', ['Andrés Vidal']),
+  // MMARC, el youtuber (lib/videos.dart): real y con su permiso. Firma
+  // columnas de opinión y opina en los pronósticos. Sus seguidores en X, por
+  // confirmar (`kMmarcSeguidoresX`).
+  Medio('mmarc', 'MMARC', '@mmarctw', 24000, 'opinion', ['MMARC']),
 ];
 
 Medio medioDe(String id) => kMedios.firstWhere((m) => m.id == id, orElse: () => kMedios.first);

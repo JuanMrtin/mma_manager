@@ -1,0 +1,733 @@
+# Banco de la app Tubo (los vídeos del móvil): títulos, textos de miniatura,
+# descripciones, comentarios, lo que publica MMARC en las redes y sus columnas
+# en la prensa. Cada frase en español, inglés y portugués; `generar.py` saca
+# `lib/videos_banco.dart`.
+#
+# Aviso del jugador (diciembre de 2026): "una app como YouTube, con creadores
+# que suben vídeos con títulos típicos, como «X ya es el GOAT»; también
+# análisis, previas, polémicas, rankings y reacciones a peleas del mundo".
+# Solo se cuenta lo que ha pasado en la partida: los huecos son nombres,
+# promotoras y pesos de verdad del mundo del juego.
+#
+# MMARC es un youtuber real que ha dado permiso para salir con su nombre (el
+# único nombre real del juego). Sus títulos imitan su estilo (listas con
+# mayúsculas, historia de la promotora grande), no copian los suyos.
+
+B = {}
+
+
+def b(clave, *frases):
+    B[clave] = list(frases)
+
+
+# ── SOBRE TI ────────────────────────────────────────────────────────────────
+# {0}: tú; {1}: el rival; {2}: la promotora (siglas).
+b('v.tuyo.ko',
+  ('{0} DURMIÓ a {1} | Reacción', '{0} PUT {1} TO SLEEP | Reaction', '{0} APAGOU {1} | Reação'),
+  ('El KO de {0} a {1} explicado golpe a golpe', '{0}\'s KO of {1} explained punch by punch', 'O nocaute de {0} em {1} explicado golpe a golpe'),
+  ('{1} no vio venir esto... {0} es otra cosa', '{1} didn\'t see this coming... {0} is something else', '{1} não viu isso chegando... {0} é outra coisa'),
+  ('Así noqueó {0} a {1} (análisis completo)', 'How {0} knocked out {1} (full breakdown)', 'Assim {0} nocauteou {1} (análise completa)'),
+  ('¿El KO del año? {0} contra {1}', 'KO of the year? {0} vs {1}', 'O nocaute do ano? {0} contra {1}'),
+  ('{0} acaba de mandar un mensaje a toda la {2}', '{0} just sent a message to the whole {2}', '{0} acaba de mandar um recado para toda a {2}'),
+  ('REACCIONANDO al KO de {0}', 'REACTING to {0}\'s KO', 'REAGINDO ao nocaute de {0}'),
+  ('Lo que nadie vio del KO de {0}', 'What nobody saw in {0}\'s KO', 'O que ninguém viu no nocaute de {0}'),
+  ('{0} apaga a {1} y la {2} ya toma nota', '{0} switches off {1} and the {2} takes note', '{0} apaga {1} e a {2} já anota'),
+  ('Ese golpe de {0} no es normal', 'That shot from {0} is not normal', 'Esse golpe de {0} não é normal'))
+b('v.tuyo.sub',
+  ('{0} sometió a {1} y nadie habla de ello', '{0} submitted {1} and nobody\'s talking about it', '{0} finalizou {1} e ninguém fala disso'),
+  ('La llave de {0} a {1}, a cámara lenta', '{0}\'s submission of {1}, in slow motion', 'A finalização de {0} em {1}, em câmera lenta'),
+  ('¿Es {0} el grappler más peligroso de la {2}?', 'Is {0} the most dangerous grappler in the {2}?', '{0} é o grappler mais perigoso da {2}?'),
+  ('{1} tuvo que rendirse: así lo cazó {0}', '{1} had to tap: this is how {0} caught him', '{1} teve que desistir: assim {0} o pegou'),
+  ('Lección de jiu-jitsu de {0} contra {1}', 'A jiu-jitsu lesson from {0} against {1}', 'Aula de jiu-jitsu de {0} contra {1}'),
+  ('REACCIÓN: {0} finaliza a {1}', 'REACTION: {0} finishes {1}', 'REAÇÃO: {0} finaliza {1}'),
+  ('{0} encuentra el cuello de {1} | Análisis', '{0} finds {1}\'s neck | Breakdown', '{0} encontra o pescoço de {1} | Análise'),
+  ('Del derribo a la llave: el plan perfecto de {0}', 'From takedown to tap: {0}\'s perfect game plan', 'Da queda à finalização: o plano perfeito de {0}'))
+b('v.tuyo.dec',
+  ('{0} gana a {1} a los puntos: ¿fue justo?', '{0} beats {1} on points: was it fair?', '{0} vence {1} nos pontos: foi justo?'),
+  ('Así ganó {0} a {1} asalto a asalto', 'How {0} beat {1} round by round', 'Assim {0} venceu {1} round a round'),
+  ('{0} vs {1}: análisis tras la decisión', '{0} vs {1}: breakdown after the decision', '{0} x {1}: análise depois da decisão'),
+  ('¿Aburrido o inteligente? La victoria de {0}', 'Boring or smart? {0}\'s win', 'Chato ou inteligente? A vitória de {0}'),
+  ('{0} supera a {1} sin brillar: lo que tiene que mejorar', '{0} gets past {1} without shining: what needs fixing', '{0} supera {1} sem brilhar: o que precisa melhorar'),
+  ('Mis tarjetas de {0} contra {1}', 'My scorecards for {0} vs {1}', 'Minhas papeletas de {0} contra {1}'),
+  ('{0} controla a {1} de principio a fin', '{0} controls {1} from start to finish', '{0} controla {1} do início ao fim'))
+b('v.tuyo.polemica',
+  ('¿ROBO? {0} gana a {1} y la gente explota', 'ROBBERY? {0} beats {1} and people explode', 'ROUBO? {0} vence {1} e o povo explode'),
+  ('Los jueces la vuelven a liar: {0} contra {1}', 'The judges mess it up again: {0} vs {1}', 'Os juízes erram de novo: {0} contra {1}'),
+  ('Puntué {0} contra {1} asalto a asalto y esto salió', 'I scored {0} vs {1} round by round and this is what I got', 'Pontuei {0} contra {1} round a round e deu isso'),
+  ('¿Merecía ganar {1}? Lo analizamos', 'Did {1} deserve the win? We break it down', '{1} merecia vencer? Analisamos'),
+  ('La decisión de {0} contra {1} es una vergüenza', 'The {0} vs {1} decision is a disgrace', 'A decisão de {0} contra {1} é uma vergonha'),
+  ('Revancha YA: {0} contra {1} 2', 'Rematch NOW: {0} vs {1} 2', 'Revanche JÁ: {0} contra {1} 2'))
+b('v.tuyo.pierde',
+  ('¿Se acabó el hype de {0}?', 'Is the {0} hype over?', 'Acabou o hype de {0}?'),
+  ('Lo que le pasó a {0} contra {1}', 'What happened to {0} against {1}', 'O que aconteceu com {0} contra {1}'),
+  ('{1} desnudó a {0}: el análisis', '{1} exposed {0}: the breakdown', '{1} expôs {0}: a análise'),
+  ('{0} tiene un problema y {1} lo encontró', '{0} has a problem and {1} found it', '{0} tem um problema e {1} o encontrou'),
+  ('¿Y ahora qué para {0}?', 'What now for {0}?', 'E agora, {0}?'),
+  ('{0} cae ante {1} | Reacción', '{0} falls to {1} | Reaction', '{0} cai diante de {1} | Reação'),
+  ('El error que le costó la pelea a {0}', 'The mistake that cost {0} the fight', 'O erro que custou a luta a {0}'),
+  ('{1} sorprende a {0} en la {2}', '{1} shocks {0} in the {2}', '{1} surpreende {0} na {2}'))
+b('v.tuyo.titulo',
+  ('{0} ES CAMPEÓN de la {2} | Reacción', '{0} IS THE {2} CHAMPION | Reaction', '{0} É CAMPEÃO da {2} | Reação'),
+  ('NUEVO REY: {0} destrona a {1}', 'NEW KING: {0} dethrones {1}', 'NOVO REI: {0} destrona {1}'),
+  ('Cómo {0} le quitó el cinturón a {1}', 'How {0} took the belt from {1}', 'Como {0} tirou o cinturão de {1}'),
+  ('{0}, campeón: la historia que nadie te ha contado', '{0}, champion: the story nobody told you', '{0}, campeão: a história que ninguém te contou'),
+  ('{0} acaba de cambiar la {2} para siempre', '{0} just changed the {2} forever', '{0} acaba de mudar a {2} para sempre'),
+  ('De nadie a campeón: el camino de {0}', 'From nobody to champion: {0}\'s road', 'De ninguém a campeão: o caminho de {0}'),
+  ('Lloré con el título de {0} (reacción)', 'I cried at {0}\'s title win (reaction)', 'Chorei com o título de {0} (reação)'))
+b('v.tuyo.defensa',
+  ('{0} lo vuelve a hacer: defensa ante {1}', '{0} does it again: title defense against {1}', '{0} faz de novo: defesa contra {1}'),
+  ('¿Hay alguien en la {2} capaz de ganar a {0}?', 'Is there anyone in the {2} who can beat {0}?', 'Existe alguém na {2} capaz de vencer {0}?'),
+  ('{0} sigue siendo el rey | Reacción', '{0} is still the king | Reaction', '{0} continua sendo o rei | Reação'),
+  ('{1} lo intentó, pero {0} juega en otra liga', '{1} tried, but {0} is in another league', '{1} tentou, mas {0} joga em outro nível'),
+  ('Quién puede quitarle el cinturón a {0}', 'Who can take the belt from {0}', 'Quem pode tirar o cinturão de {0}'),
+  ('{0} defiende y ya piensa en el siguiente', '{0} defends and is already thinking about the next one', '{0} defende e já pensa no próximo'))
+b('v.tuyo.pierde_titulo',
+  ('{0} PIERDE EL CINTURÓN | Reacción', '{0} LOSES THE BELT | Reaction', '{0} PERDE O CINTURÃO | Reação'),
+  ('El final del reinado de {0}', 'The end of {0}\'s reign', 'O fim do reinado de {0}'),
+  ('{1} destrona a {0}: lo que pasó de verdad', '{1} dethrones {0}: what really happened', '{1} destrona {0}: o que aconteceu de verdade'),
+  ('¿Revancha inmediata? {0} contra {1} 2', 'Immediate rematch? {0} vs {1} 2', 'Revanche imediata? {0} contra {1} 2'),
+  ('{0} ya no es campeón y esto es lo que viene', '{0} is no longer champion and this is what\'s next', '{0} não é mais campeão e isso é o que vem'))
+# {0}: tú; {1}: tu promotora (siglas).
+b('v.tuyo.goat',
+  ('{0} ya es el GOAT', '{0} is already the GOAT', '{0} já é o GOAT'),
+  ('¿Es {0} el mejor de la historia de la {1}?', 'Is {0} the best in {1} history?', '{0} é o melhor da história da {1}?'),
+  ('Nadie habla de lo que está haciendo {0}', 'Nobody is talking about what {0} is doing', 'Ninguém fala do que {0} está fazendo'),
+  ('{0} está en otro nivel y te lo demuestro', '{0} is on another level and I\'ll prove it', '{0} está em outro nível e eu provo'),
+  ('Por qué {0} es el mejor libra por libra', 'Why {0} is the best pound for pound', 'Por que {0} é o melhor peso por peso'),
+  ('{0}: el debate del GOAT se ha terminado', '{0}: the GOAT debate is over', '{0}: o debate do GOAT acabou'),
+  ('Comparando a {0} con las leyendas', 'Comparing {0} with the legends', 'Comparando {0} com as lendas'),
+  ('Los números de {0} no son normales', '{0}\'s numbers are not normal', 'Os números de {0} não são normais'),
+  ('{0} está escribiendo la historia de la {1}', '{0} is writing {1} history', '{0} está escrevendo a história da {1}'))
+b('v.tuyo.estrella',
+  ('{0} va a ser campeón de la {1}', '{0} is going to be {1} champion', '{0} vai ser campeão da {1}'),
+  ('El próximo gran nombre de la {1}: {0}', 'The next big name in the {1}: {0}', 'O próximo grande nome da {1}: {0}'),
+  ('Por qué {0} es el aspirante más peligroso', 'Why {0} is the most dangerous contender', 'Por que {0} é o desafiante mais perigoso'),
+  ('Todo lo que tienes que saber de {0}', 'Everything you need to know about {0}', 'Tudo o que você precisa saber sobre {0}'),
+  ('{0} no para de ganar: ¿hasta dónde llega?', '{0} keeps winning: how far can he go?', '{0} não para de ganhar: até onde vai?'),
+  ('Ojo con {0}: el campeón de la {1} debería preocuparse', 'Watch out for {0}: the {1} champion should be worried', 'Cuidado com {0}: o campeão da {1} deveria se preocupar'))
+# {0}: tú; {1}: tu promotora; {2}: la promotora grande.
+b('v.tuyo.prospecto',
+  ('El prospecto que nadie conoce: {0}', 'The prospect nobody knows: {0}', 'O prospecto que ninguém conhece: {0}'),
+  ('¿Llegará {0} a la {2}? Lo analizo', 'Will {0} make it to the {2}? I break it down', '{0} vai chegar à {2}? Eu analiso'),
+  ('Ojo con este chaval de la {1}: {0}', 'Keep an eye on this kid from the {1}: {0}', 'Fique de olho nesse garoto da {1}: {0}'),
+  ('{0}: así pelea la nueva promesa', '{0}: this is how the new hope fights', '{0}: assim luta a nova promessa'),
+  ('He encontrado al próximo campeón en la {1}', 'I found the next champion in the {1}', 'Encontrei o próximo campeão na {1}'),
+  ('Antes de que sea famoso: {0}', 'Before he gets famous: {0}', 'Antes de ficar famoso: {0}'))
+b('v.tuyo.crisis',
+  ('¿Se acabó {0}?', 'Is {0} finished?', 'Acabou para {0}?'),
+  ('{0} necesita cambiar algo YA', '{0} needs to change something NOW', '{0} precisa mudar algo JÁ'),
+  ('Lo que le está pasando a {0}', 'What is happening to {0}', 'O que está acontecendo com {0}'),
+  ('{0} ya no es el mismo: los números lo dicen', '{0} is not the same anymore: the numbers say so', '{0} já não é o mesmo: os números dizem'),
+  ('¿Debería {0} cambiar de gimnasio?', 'Should {0} change gyms?', '{0} deveria trocar de academia?'))
+# {0}: tú; {1}: la promotora que te ficha.
+b('v.tuyo.fichaje',
+  ('{0} FIRMA con la {1} | Reacción', '{0} SIGNS with the {1} | Reaction', '{0} ASSINA com a {1} | Reação'),
+  ('¿Está {0} preparado para la {1}?', 'Is {0} ready for the {1}?', '{0} está pronto para a {1}?'),
+  ('{0} llega a la {1}: quién debería ser su primer rival', '{0} joins the {1}: who should be his first opponent', '{0} chega à {1}: quem deveria ser o primeiro rival'),
+  ('Bienvenido a la {1}, {0}', 'Welcome to the {1}, {0}', 'Bem-vindo à {1}, {0}'),
+  ('El fichaje de {0} por la {1}, analizado', '{0}\'s signing with the {1}, analysed', 'A contratação de {0} pela {1}, analisada'))
+# {0}: tú; {1}: tu rival; {2}: la promotora.
+b('v.tuyo.previa',
+  ('{0} contra {1}: PREDICCIÓN', '{0} vs {1}: PREDICTION', '{0} contra {1}: PALPITE'),
+  ('Por qué {1} puede ganar a {0}', 'Why {1} can beat {0}', 'Por que {1} pode vencer {0}'),
+  ('{0} contra {1} | Previa y pronóstico', '{0} vs {1} | Preview and prediction', '{0} contra {1} | Prévia e palpite'),
+  ('La clave de {0} contra {1}', 'The key for {0} against {1}', 'A chave de {0} contra {1}'),
+  ('¿Trampa para {0}? {1} es más peligroso de lo que parece', 'A trap for {0}? {1} is more dangerous than he looks', 'Armadilha para {0}? {1} é mais perigoso do que parece'),
+  ('{0} contra {1}: así lo veo yo', '{0} vs {1}: how I see it', '{0} contra {1}: assim eu vejo'))
+
+# ── EL MUNDO ────────────────────────────────────────────────────────────────
+# {0}: el nuevo campeón; {1}: el que lo era; {2}: la promotora.
+b('v.mundo.titulo_nuevo',
+  ('{0} NUEVO CAMPEÓN de la {2} | Reacción', '{0} NEW {2} CHAMPION | Reaction', '{0} NOVO CAMPEÃO da {2} | Reação'),
+  ('{1} PIERDE el cinturón ante {0}', '{1} LOSES the belt to {0}', '{1} PERDE o cinturão para {0}'),
+  ('Nadie lo vio venir: {0} destrona a {1}', 'Nobody saw it coming: {0} dethrones {1}', 'Ninguém viu chegar: {0} destrona {1}'),
+  ('Cómo ganó {0} a {1} (análisis)', 'How {0} beat {1} (breakdown)', 'Como {0} venceu {1} (análise)'),
+  ('Se acabó la era de {1}', 'The {1} era is over', 'Acabou a era de {1}'),
+  ('{0} contra {1}: la pelea explicada', '{0} vs {1}: the fight explained', '{0} contra {1}: a luta explicada'),
+  ('La {2} tiene nuevo rey: {0}', 'The {2} has a new king: {0}', 'A {2} tem novo rei: {0}'))
+# {0}: el campeón; {1}: el aspirante; {2}: la promotora.
+b('v.mundo.titulo_defensa',
+  ('{0} retiene ante {1}: análisis', '{0} retains against {1}: breakdown', '{0} mantém contra {1}: análise'),
+  ('{0} sigue siendo campeón | Reacción', '{0} is still champion | Reaction', '{0} continua campeão | Reação'),
+  ('{1} lo intentó todo contra {0}', '{1} tried everything against {0}', '{1} tentou de tudo contra {0}'),
+  ('¿Quién para a {0}? Los aspirantes de la {2}', 'Who stops {0}? The {2} contenders', 'Quem para {0}? Os desafiantes da {2}'),
+  ('{0} contra {1}: lo que no viste', '{0} vs {1}: what you didn\'t see', '{0} contra {1}: o que você não viu'),
+  ('Otra defensa de {0}: ¿el mejor campeón de la {2}?', 'Another {0} defense: the best {2} champion?', 'Mais uma defesa de {0}: o melhor campeão da {2}?'))
+# {0}: el ganador; {1}: el perdedor; {2}: la promotora.
+b('v.mundo.ko',
+  ('{0} NOQUEA a {1} | Reacción', '{0} KNOCKS OUT {1} | Reaction', '{0} NOCAUTEIA {1} | Reação'),
+  ('El KO de {0} que está rompiendo internet', 'The {0} KO that is breaking the internet', 'O nocaute de {0} que está quebrando a internet'),
+  ('{1} no se levantó: {0} es una bestia', '{1} didn\'t get up: {0} is a beast', '{1} não levantou: {0} é uma fera'),
+  ('Analizando el KO de {0} a {1}', 'Breaking down {0}\'s KO of {1}', 'Analisando o nocaute de {0} em {1}'),
+  ('{0} apaga a {1} en la {2}', '{0} switches off {1} in the {2}', '{0} apaga {1} na {2}'))
+b('v.mundo.sub',
+  ('{0} somete a {1}: la llave explicada', '{0} submits {1}: the submission explained', '{0} finaliza {1}: a finalização explicada'),
+  ('Jiu-jitsu de élite: {0} contra {1}', 'Elite jiu-jitsu: {0} vs {1}', 'Jiu-jitsu de elite: {0} contra {1}'),
+  ('{1} se rinde ante {0} | Reacción', '{1} taps to {0} | Reaction', '{1} desiste diante de {0} | Reação'),
+  ('{0} caza a {1} en el suelo', '{0} hunts {1} down on the mat', '{0} caça {1} no chão'))
+b('v.mundo.dec',
+  ('{0} contra {1}: ¿quién ganó de verdad?', '{0} vs {1}: who really won?', '{0} contra {1}: quem venceu de verdade?'),
+  ('Mis tarjetas: {0} contra {1}', 'My scorecards: {0} vs {1}', 'Minhas papeletas: {0} contra {1}'),
+  ('{0} gana a {1}, pero no convence', '{0} beats {1}, but doesn\'t convince', '{0} vence {1}, mas não convence'),
+  ('{0} contra {1}: guerra de quince minutos', '{0} vs {1}: a fifteen-minute war', '{0} contra {1}: guerra de quinze minutos'))
+b('v.mundo.sorpresa',
+  ('LA SORPRESA DEL AÑO: {0} gana a {1}', 'THE UPSET OF THE YEAR: {0} beats {1}', 'A ZEBRA DO ANO: {0} vence {1}'),
+  ('{1} perdió contra {0} y nadie lo entiende', '{1} lost to {0} and nobody gets it', '{1} perdeu para {0} e ninguém entende'),
+  ('{0} rompe todos los pronósticos ante {1}', '{0} defies every prediction against {1}', '{0} quebra todos os palpites contra {1}'),
+  ('Por qué perdió {1} contra {0}', 'Why {1} lost to {0}', 'Por que {1} perdeu para {0}'),
+  ('¿QUÉ HA PASADO? {0} contra {1}', 'WHAT JUST HAPPENED? {0} vs {1}', 'O QUE ACONTECEU? {0} contra {1}'))
+# {0}: el campeón; {1}: el aspirante; {2}: la promotora.
+b('v.mundo.previa',
+  ('{0} contra {1}: ¿la próxima gran pelea de la {2}?', '{0} vs {1}: the next big fight in the {2}?', '{0} contra {1}: a próxima grande luta da {2}?'),
+  ('¿Puede {1} destronar a {0}?', 'Can {1} dethrone {0}?', '{1} pode destronar {0}?'),
+  ('¿Merece {1} pelear por el título?', 'Does {1} deserve a title shot?', '{1} merece lutar pelo título?'),
+  ('Así le ganaría {1} a {0}', 'This is how {1} would beat {0}', 'Assim {1} venceria {0}'),
+  ('{0} contra {1}: mi predicción', '{0} vs {1}: my prediction', '{0} contra {1}: meu palpite'))
+# {0}: el campeón; {1}: la promotora.
+b('v.mundo.campeon',
+  ('Por qué nadie le gana a {0}', 'Why nobody can beat {0}', 'Por que ninguém vence {0}'),
+  ('{0}: el campeón más infravalorado de la {1}', '{0}: the most underrated champion in the {1}', '{0}: o campeão mais subestimado da {1}'),
+  ('¿Es {0} el mejor campeón de la historia de la {1}?', 'Is {0} the best champion in {1} history?', '{0} é o melhor campeão da história da {1}?'),
+  ('El estilo de {0}, explicado', '{0}\'s style, explained', 'O estilo de {0}, explicado'),
+  ('Cómo ganarle a {0} (si es que se puede)', 'How to beat {0} (if it can be done)', 'Como vencer {0} (se é que dá)'))
+# ── LOS DE SIEMPRE ──────────────────────────────────────────────────────────
+# Todos con los mismos huecos, para que salgan títulos distintos cada mes:
+# {0}: la promotora; {1}: un número (5, 7, 10...); {2} y {3}: dos nombres del
+# mundo de este mes; {4}: el mes ("marzo"); {5}: el peso ("peso ligero").
+b('v.ranking',
+  ('Ranking de la {0} en {4}: ¿quién sube?', '{0} rankings in {4}: who\'s rising?', 'Ranking da {0} em {4}: quem sobe?'),
+  ('Mi TOP {1} del {5} de la {0}', 'My TOP {1} at {5} in the {0}', 'Meu TOP {1} do {5} da {0}'),
+  ('El ranking de la {0} está MAL (y lo arreglo)', 'The {0} rankings are WRONG (and I fix them)', 'O ranking da {0} está ERRADO (e eu arrumo)'),
+  ('Los {1} mejores del {5} ahora mismo', 'The top {1} at {5} right now', 'Os {1} melhores do {5} agora'),
+  ('Quién sube y quién baja en la {0} este {4}', 'Who\'s up and who\'s down in the {0} this {4}', 'Quem sobe e quem desce na {0} neste {4}'),
+  ('Libra por libra en {4}: mi top {1} actualizado', 'Pound for pound in {4}: my updated top {1}', 'Peso por peso em {4}: meu top {1} atualizado'),
+  ('¿Es {2} el número uno del {5}? El ranking a debate', 'Is {2} number one at {5}? The rankings debate', '{2} é o número um do {5}? O ranking em debate'),
+  ('{2} por encima de {3}: mi ranking de la {0}', '{2} above {3}: my {0} rankings', '{2} acima de {3}: meu ranking da {0}'),
+  ('Ranking del {5} tras lo de {2}', '{5} rankings after the {2} fight', 'Ranking do {5} depois do que {2} fez'))
+b('v.lista',
+  ('Los {1} KOs más brutales de la {0}', 'The {1} most brutal KOs in the {0}', 'Os {1} nocautes mais brutais da {0}'),
+  ('Las {1} peleas más locas del año', 'The {1} craziest fights of the year', 'As {1} lutas mais loucas do ano'),
+  ('{1} campeones que ya nadie recuerda', '{1} champions nobody remembers anymore', '{1} campeões que ninguém lembra mais'),
+  ('Las {1} sumisiones más raras de la {0}', 'The {1} weirdest submissions in the {0}', 'As {1} finalizações mais raras da {0}'),
+  ('Los {1} peores cortes de peso de la historia', 'The {1} worst weight cuts in history', 'Os {1} piores cortes de peso da história'),
+  ('{1} peleadores que se retiraron demasiado tarde', '{1} fighters who retired too late', '{1} lutadores que se aposentaram tarde demais'),
+  ('Las {1} mayores sorpresas de la {0}', 'The {1} biggest upsets in the {0}', 'As {1} maiores zebras da {0}'),
+  ('Los {1} mejores pegadores de la {0} ahora mismo', 'The {1} best strikers in the {0} right now', 'Os {1} melhores trocadores da {0} agora'),
+  ('{1} rivalidades que acabaron en amistad', '{1} rivalries that ended in friendship', '{1} rivalidades que viraram amizade'),
+  ('Las {1} entradas al octógono más épicas', 'The {1} most epic octagon walkouts', 'As {1} entradas no octógono mais épicas'),
+  ('Los {1} mejores momentos de {2}', 'The {1} best moments of {2}', 'Os {1} melhores momentos de {2}'),
+  ('{1} cosas que no sabías de {2}', '{1} things you didn\'t know about {2}', '{1} coisas que você não sabia sobre {2}'),
+  ('Todos los rivales de {2}, del peor al mejor', 'Every {2} opponent, worst to best', 'Todos os rivais de {2}, do pior ao melhor'),
+  ('Las {1} peleas que tienen que pasar en {4}', 'The {1} fights that have to happen in {4}', 'As {1} lutas que precisam acontecer em {4}'),
+  ('{1} prospectos del {5} que van a reventar', '{1} {5} prospects about to blow up', '{1} prospectos do {5} que vão explodir'))
+b('v.historia',
+  ('La historia de la {0}: de la nada a la élite', 'The story of the {0}: from nothing to the elite', 'A história da {0}: do nada à elite'),
+  ('El campeón olvidado de la {0}', 'The forgotten champion of the {0}', 'O campeão esquecido da {0}'),
+  ('Cómo era la {0} hace {1} años', 'What the {0} was like {1} years ago', 'Como era a {0} há {1} anos'),
+  ('La pelea que cambió las MMA para siempre', 'The fight that changed MMA forever', 'A luta que mudou o MMA para sempre'),
+  ('El día que un desconocido conquistó la {0}', 'The day an unknown conquered the {0}', 'O dia em que um desconhecido conquistou a {0}'),
+  ('Documental: la vida después del octógono', 'Documentary: life after the octagon', 'Documentário: a vida depois do octógono'),
+  ('{2}: la historia completa', '{2}: the complete story', '{2}: a história completa'),
+  ('De la calle al cinturón: el camino de {2}', 'From the streets to the belt: {2}\'s road', 'Da rua ao cinturão: o caminho de {2}'),
+  ('Documental: {2} contra {3}, la rivalidad', 'Documentary: {2} vs {3}, the rivalry', 'Documentário: {2} contra {3}, a rivalidade'))
+b('v.tecnica',
+  ('Cómo defender el derribo: {1} claves', 'How to defend the takedown: {1} keys', 'Como defender a queda: {1} chaves'),
+  ('El jab que usan todos los campeones', 'The jab every champion uses', 'O jab que todos os campeões usam'),
+  ('La guardia que está cambiando las MMA', 'The stance that is changing MMA', 'A guarda que está mudando o MMA'),
+  ('Por qué el wrestling sigue mandando', 'Why wrestling still rules', 'Por que o wrestling ainda manda'),
+  ('El arte de cortar la jaula', 'The art of cutting off the cage', 'A arte de cortar o octógono'),
+  ('Patadas a la pierna: el arma silenciosa', 'Leg kicks: the silent weapon', 'Chutes na perna: a arma silenciosa'),
+  ('Contragolpear como un campeón', 'Counter-striking like a champion', 'Contragolpear como um campeão'),
+  ('Así se mueve {2}: la técnica explicada', 'How {2} moves: the technique explained', 'Assim se move {2}: a técnica explicada'),
+  ('El truco de {2} que nadie copia', 'The {2} trick nobody copies', 'O truque de {2} que ninguém copia'),
+  ('{1} errores que cometes en el sparring', '{1} mistakes you make in sparring', '{1} erros que você comete no sparring'))
+b('v.noticias',
+  ('Noticias de la {0}: todo lo que ha pasado esta semana', '{0} news: everything that happened this week', 'Notícias da {0}: tudo o que aconteceu nesta semana'),
+  ('Resumen semanal de las MMA: {2}, {3} y más', 'MMA weekly roundup: {2}, {3} and more', 'Resumo semanal do MMA: {2}, {3} e mais'),
+  ('Lo que viene en la {0} en {4}', 'What\'s coming in the {0} in {4}', 'O que vem na {0} em {4}'),
+  ('Noticias MMA: peleas cerradas, lesiones y rumores', 'MMA news: fights booked, injuries and rumours', 'Notícias MMA: lutas fechadas, lesões e rumores'),
+  ('La {0} ESTÁ LOCA: las noticias de la semana', 'The {0} IS CRAZY: news of the week', 'A {0} ESTÁ LOUCA: as notícias da semana'),
+  ('{2} y {3}: las noticias de la {0}', '{2} and {3}: the {0} news', '{2} e {3}: as notícias da {0}'),
+  ('ÚLTIMA HORA: lo de {2} y todo lo demás', 'BREAKING: the {2} story and everything else', 'URGENTE: o caso de {2} e todo o resto'),
+  ('Lo que se dice de {2} esta semana', 'What people are saying about {2} this week', 'O que se diz de {2} nesta semana'),
+  ('Noticias de {4}: {2} lo cambia todo', '{4} news: {2} changes everything', 'Notícias de {4}: {2} muda tudo'),
+  ('Rumores de la {0}: ¿{2} contra {3}?', '{0} rumours: {2} vs {3}?', 'Rumores da {0}: {2} contra {3}?'))
+b('v.directo',
+  ('Reacción EN DIRECTO: noche de la {0}', 'LIVE reaction: {0} fight night', 'Reação AO VIVO: noite da {0}'),
+  ('DIRECTO: comentamos la velada de la {0}', 'LIVE: we watch the {0} card together', 'AO VIVO: comentamos o evento da {0}'),
+  ('Directo | La cartelera de la {0} con vosotros', 'Live | The {0} card with you', 'Ao vivo | O card da {0} com vocês'),
+  ('EN DIRECTO: {2} contra {3}', 'LIVE: {2} vs {3}', 'AO VIVO: {2} contra {3}'),
+  ('{2} contra {3} | Reacción en directo', '{2} vs {3} | Live reaction', '{2} contra {3} | Reação ao vivo'),
+  ('Velada de {4} en directo: {2}, {3} y toda la cartelera', '{4} fight night live: {2}, {3} and the whole card', 'Evento de {4} ao vivo: {2}, {3} e o card inteiro'))
+
+# ── MMARC ───────────────────────────────────────────────────────────────────
+# Los mismos huecos que los de siempre.
+b('v.mmarc.lista',
+  ('Las {1} Peores Decisiones de los Jueces en la {0}', 'The {1} Worst Judging Decisions in the {0}', 'As {1} Piores Decisões dos Juízes na {0}'),
+  ('{1} Peleadores que Desaparecieron del Mapa', '{1} Fighters Who Vanished Off the Map', '{1} Lutadores que Sumiram do Mapa'),
+  ('Los {1} Campeones Más Dominantes de la {0}', 'The {1} Most Dominant Champions in the {0}', 'Os {1} Campeões Mais Dominantes da {0}'),
+  ('Las {1} Mejores Remontadas en la Historia de la {0}', 'The {1} Best Comebacks in {0} History', 'As {1} Melhores Viradas da História da {0}'),
+  ('{1} Veces que el Trash Talk Salió MAL', '{1} Times Trash Talk Went WRONG', '{1} Vezes que o Trash Talk Deu ERRADO'),
+  ('Los {1} Pesajes Más Polémicos de la {0}', 'The {1} Most Controversial Weigh-ins in the {0}', 'As {1} Pesagens Mais Polêmicas da {0}'),
+  ('Las {1} Rivalidades Más Calientes de la {0}', 'The {1} Hottest Rivalries in the {0}', 'As {1} Rivalidades Mais Quentes da {0}'),
+  ('{1} Celebraciones que Salieron FATAL', '{1} Celebrations That Went TERRIBLY', '{1} Comemorações que Deram MUITO Errado'),
+  ('Los {1} KOs Más Rápidos de la Historia de la {0}', 'The {1} Fastest KOs in {0} History', 'Os {1} Nocautes Mais Rápidos da História da {0}'),
+  ('Las {1} Mayores Sorpresas en la Historia de la {0}', 'The {1} Biggest Upsets in {0} History', 'As {1} Maiores Zebras da História da {0}'),
+  ('{1} Errores de Novato en la Élite', '{1} Rookie Mistakes at the Elite Level', '{1} Erros de Novato na Elite'),
+  ('Los {1} Peleadores Más Infravalorados de la {0}', 'The {1} Most Underrated Fighters in the {0}', 'Os {1} Lutadores Mais Subestimados da {0}'),
+  ('Las {1} Peores Entradas al Octógono', 'The {1} Worst Octagon Walkouts', 'As {1} Piores Entradas no Octógono'),
+  ('Clasificando a TODOS los Campeones de la {0}', 'Ranking EVERY {0} Champion', 'Classificando TODOS os Campeões da {0}'),
+  ('Los {1} Combates Más Injustos que He Visto', 'The {1} Most Unfair Fights I\'ve Ever Seen', 'As {1} Lutas Mais Injustas que Já Vi'),
+  ('{1} Peleas que la {0} Nunca Debió Hacer', '{1} Fights the {0} Should Never Have Made', '{1} Lutas que a {0} Nunca Deveria Ter Feito'),
+  ('Los {1} Momentos Más Locos de {2}', 'The {1} Craziest Moments of {2}', 'Os {1} Momentos Mais Loucos de {2}'),
+  ('¿Por Qué Nadie Puede Ganar a {2}?', 'Why Can\'t Anyone Beat {2}?', 'Por Que Ninguém Consegue Vencer {2}?'),
+  ('Lo Que {2} No Quiere que Sepas', 'What {2} Doesn\'t Want You to Know', 'O Que {2} Não Quer que Você Saiba'),
+  ('{2} contra {3}: la Pelea que la {0} Nos Debe', '{2} vs {3}: the Fight the {0} Owes Us', '{2} contra {3}: a Luta que a {0} Nos Deve'),
+  ('Clasificando las {1} Peleas de {4} en la {0}', 'Ranking the {1} Fights of {4} in the {0}', 'Classificando as {1} Lutas de {4} na {0}'),
+  ('Los {1} Mejores KOs de {4}', 'The {1} Best KOs of {4}', 'Os {1} Melhores Nocautes de {4}'))
+# {0}: el ganador; {1}: el perdedor; {2}: la promotora.
+b('v.mmarc.pelea',
+  ('¿QUÉ ESTABA PENSANDO {1}?', 'WHAT WAS {1} THINKING?', 'O QUE {1} ESTAVA PENSANDO?'),
+  ('{0} contra {1}: Lo que Nadie te Ha Contado', '{0} vs {1}: What Nobody Told You', '{0} contra {1}: O que Ninguém te Contou'),
+  ('{0} lo HIZO: análisis de su pelea con {1}', '{0} DID IT: breakdown of his fight with {1}', '{0} CONSEGUIU: análise da luta com {1}'),
+  ('La Pelea que Cambia la {2}: {0} contra {1}', 'The Fight That Changes the {2}: {0} vs {1}', 'A Luta que Muda a {2}: {0} contra {1}'),
+  ('Por qué {1} PERDIÓ contra {0}', 'Why {1} LOST to {0}', 'Por que {1} PERDEU para {0}'),
+  ('{0} contra {1} | Mi Análisis Completo', '{0} vs {1} | My Full Breakdown', '{0} contra {1} | Minha Análise Completa'))
+# {0}: tú; {1}: tu promotora.
+b('v.mmarc.tuyo',
+  ('{0}: la Historia del Peleador que Nadie Esperaba', '{0}: the Story of the Fighter Nobody Expected', '{0}: a História do Lutador que Ninguém Esperava'),
+  ('Por qué {0} Va a Dominar la {1}', 'Why {0} Is Going to Dominate the {1}', 'Por que {0} Vai Dominar a {1}'),
+  ('{0} es DIFERENTE (y te lo demuestro)', '{0} is DIFFERENT (and I\'ll prove it)', '{0} é DIFERENTE (e eu provo)'),
+  ('Todo lo que Hay que Saber de {0}', 'Everything You Need to Know About {0}', 'Tudo o que Você Precisa Saber Sobre {0}'),
+  ('¿Es {0} el Futuro de la {1}?', 'Is {0} the Future of the {1}?', '{0} é o Futuro da {1}?'),
+  ('¿{0} ya es el GOAT de la {1}?', 'Is {0} already the {1} GOAT?', '{0} já é o GOAT da {1}?'))
+
+# ── TEXTO DE LAS MINIATURAS ─────────────────────────────────────────────────
+b('m.ko', ('KO BRUTAL', 'BRUTAL KO', 'NOCAUTE BRUTAL'), ('DORMIDO', 'ASLEEP', 'APAGADO'), ('UN SOLO GOLPE', 'ONE PUNCH', 'UM SÓ GOLPE'), ('SE APAGÓ', 'LIGHTS OUT', 'APAGOU'))
+b('m.sub', ('SE RINDE', 'TAPS OUT', 'DESISTE'), ('LA LLAVE', 'THE CHOKE', 'A FINALIZAÇÃO'), ('SIN SALIDA', 'NO ESCAPE', 'SEM SAÍDA'))
+b('m.dec', ('¿JUSTO?', 'FAIR?', 'JUSTO?'), ('A LOS PUNTOS', 'ON POINTS', 'NOS PONTOS'), ('30-27', '30-27', '30-27'))
+b('m.polemica', ('¿ROBO?', 'ROBBERY?', 'ROUBO?'), ('ESCÁNDALO', 'SCANDAL', 'ESCÂNDALO'), ('POLÉMICA', 'CONTROVERSY', 'POLÊMICA'))
+b('m.pierde', ('SE ACABÓ', 'IT\'S OVER', 'ACABOU'), ('EXPUESTO', 'EXPOSED', 'EXPOSTO'), ('¿Y AHORA?', 'WHAT NOW?', 'E AGORA?'))
+b('m.titulo', ('¡NUEVO REY!', 'NEW KING!', 'NOVO REI!'), ('CAMPEÓN', 'CHAMPION', 'CAMPEÃO'), ('HISTÓRICO', 'HISTORIC', 'HISTÓRICO'))
+b('m.defensa', ('IMPARABLE', 'UNSTOPPABLE', 'IMPARÁVEL'), ('SIGUE REINANDO', 'STILL KING', 'SEGUE REINANDO'), ('NADIE PUEDE', 'NOBODY CAN', 'NINGUÉM PODE'))
+b('m.goat', ('GOAT', '=', '='), ('EL MEJOR', 'THE BEST', 'O MELHOR'), ('LEYENDA', 'LEGEND', 'LENDA'))
+b('m.estrella', ('EL ELEGIDO', 'THE CHOSEN ONE', 'O ESCOLHIDO'), ('PRÓXIMO CAMPEÓN', 'NEXT CHAMP', 'PRÓXIMO CAMPEÃO'), ('OJO', 'WATCH OUT', 'CUIDADO'))
+b('m.prospecto', ('PROMESA', 'PROSPECT', 'PROMESSA'), ('DESCONOCIDO', 'UNKNOWN', 'DESCONHECIDO'), ('UNA JOYA', 'A GEM', 'UMA JOIA'))
+b('m.previa', ('PREDICCIÓN', 'PREDICTION', 'PALPITE'), ('¿QUIÉN GANA?', 'WHO WINS?', 'QUEM VENCE?'), ('VS', '=', '='))
+b('m.ranking', ('TOP 10', '=', '='), ('RANKING', 'RANKINGS', 'RANKING'), ('¿QUIÉN SUBE?', 'WHO\'S UP?', 'QUEM SOBE?'))
+b('m.lista', ('BRUTAL', '=', '='), ('LA LISTA', 'THE LIST', 'A LISTA'), ('LOS PEORES', 'THE WORST', 'OS PIORES'), ('LOCURA', 'MADNESS', 'LOUCURA'))
+b('m.historia', ('HISTORIA', 'HISTORY', 'HISTÓRIA'), ('OLVIDADO', 'FORGOTTEN', 'ESQUECIDO'), ('LA VERDAD', 'THE TRUTH', 'A VERDADE'))
+b('m.tecnica', ('TÉCNICA', 'TECHNIQUE', 'TÉCNICA'), ('EL SECRETO', 'THE SECRET', 'O SEGREDO'), ('APRENDE', 'LEARN', 'APRENDA'))
+b('m.noticias', ('NOTICIAS', 'NEWS', 'NOTÍCIAS'), ('ÚLTIMA HORA', 'BREAKING', 'URGENTE'), ('RUMORES', 'RUMOURS', 'RUMORES'))
+b('m.directo', ('EN DIRECTO', 'LIVE', 'AO VIVO'), ('VELADA', 'FIGHT NIGHT', 'EVENTO'))
+b('m.fichaje', ('FIRMA', 'SIGNS', 'ASSINA'), ('OFICIAL', 'OFFICIAL', 'OFICIAL'))
+b('m.sorpresa', ('SORPRESA', 'UPSET', 'ZEBRA'), ('NADIE LO VIO', 'NOBODY SAW IT', 'NINGUÉM VIU'), ('IMPOSIBLE', 'IMPOSSIBLE', 'IMPOSSÍVEL'))
+b('m.crisis', ('¿SE ACABÓ?', 'IS IT OVER?', 'ACABOU?'), ('EN CRISIS', 'IN CRISIS', 'EM CRISE'))
+b('m.mmarc', ('¿QUÉ ESTABA PENSANDO?', 'WHAT WAS HE THINKING?', 'O QUE ELE ESTAVA PENSANDO?'), ('LOS PEORES', 'THE WORST', 'OS PIORES'), ('HISTÓRICO', 'HISTORIC', 'HISTÓRICO'), ('LOCURA', 'MADNESS', 'LOUCURA'), ('NADIE LO SABE', 'NOBODY KNOWS', 'NINGUÉM SABE'))
+
+# ── DESCRIPCIONES ───────────────────────────────────────────────────────────
+# {0}: el protagonista; {1}: el otro (o la promotora).
+b('d.analisis',
+  ('En el vídeo de hoy analizamos lo que pasó entre {0} y {1}: qué funcionó, qué falló y qué viene ahora.',
+   'In today\'s video we break down what happened between {0} and {1}: what worked, what failed and what\'s next.',
+   'No vídeo de hoje analisamos o que aconteceu entre {0} e {1}: o que funcionou, o que falhou e o que vem agora.'),
+  ('Repasamos la pelea de {0} contra {1} con las repeticiones y los números en la mano.',
+   'We go over {0} vs {1} with the replays and the numbers in hand.',
+   'Revisamos a luta de {0} contra {1} com os replays e os números na mão.'),
+  ('{0} y {1}, a cámara lenta. Hay detalles que en directo se pasan por alto.',
+   '{0} and {1}, in slow motion. Some details get missed live.',
+   '{0} e {1}, em câmera lenta. Tem detalhes que ao vivo passam batido.'))
+b('d.reaccion',
+  ('Mi reacción en caliente a {0} contra {1}. Sin cortes y sin filtro.',
+   'My instant reaction to {0} vs {1}. No cuts, no filter.',
+   'Minha reação na hora a {0} contra {1}. Sem cortes e sem filtro.'),
+  ('Lo vimos juntos y esto es lo que pasó. {0} contra {1}, comentado en directo.',
+   'We watched it together and this is what happened. {0} vs {1}, commented live.',
+   'Assistimos juntos e foi isso que aconteceu. {0} contra {1}, comentado ao vivo.'),
+  ('No me lo podía creer. Os dejo mi reacción a lo de {0}.',
+   'I couldn\'t believe it. Here\'s my reaction to the {0} fight.',
+   'Eu não acreditava. Fica aqui minha reação ao que {0} fez.'))
+b('d.polemica',
+  ('La decisión de {0} contra {1} ha dividido a todo el mundo. Os dejo mis tarjetas y os leo en comentarios.',
+   'The {0} vs {1} decision has split everyone. Here are my scorecards, see you in the comments.',
+   'A decisão de {0} contra {1} dividiu todo mundo. Deixo minhas papeletas e leio vocês nos comentários.'),
+  ('Hablemos claro de lo que ha pasado con {0}. Hay cosas que no se pueden defender.',
+   'Let\'s talk straight about what happened with {0}. Some things can\'t be defended.',
+   'Vamos falar claro sobre o que aconteceu com {0}. Tem coisas que não dá para defender.'))
+b('d.previa',
+  ('{0} contra {1}: estilos, números, campamento y mi pronóstico final.',
+   '{0} vs {1}: styles, numbers, camp and my final prediction.',
+   '{0} contra {1}: estilos, números, camp e meu palpite final.'),
+  ('Todo lo que tienes que saber antes de {0} contra {1}. ¿Quién gana? Te leo en comentarios.',
+   'Everything you need to know before {0} vs {1}. Who wins? Tell me in the comments.',
+   'Tudo o que você precisa saber antes de {0} contra {1}. Quem vence? Te leio nos comentários.'))
+b('d.perfil',
+  ('Quién es {0}, de dónde viene y hasta dónde puede llegar en la {1}.',
+   'Who {0} is, where he comes from and how far he can go in the {1}.',
+   'Quem é {0}, de onde vem e até onde pode chegar na {1}.'),
+  ('Repasamos la carrera de {0} pelea a pelea. Lo que está haciendo en la {1} no es normal.',
+   'We go through {0}\'s career fight by fight. What he\'s doing in the {1} is not normal.',
+   'Revisamos a carreira de {0} luta a luta. O que ele está fazendo na {1} não é normal.'))
+b('d.ranking',
+  ('Así queda el ranking de la {0} después de lo que ha pasado este mes. ¿Estás de acuerdo?',
+   'This is how the {0} rankings look after this month. Do you agree?',
+   'Assim fica o ranking da {0} depois do que aconteceu neste mês. Você concorda?'),
+  ('Mi lista, con mis criterios. Discutámosla en comentarios.',
+   'My list, my criteria. Let\'s argue about it in the comments.',
+   'Minha lista, meus critérios. Vamos discutir nos comentários.'))
+b('d.lista',
+  ('Una lista que llevabais tiempo pidiendo. Si me he dejado alguno, decídmelo en comentarios.',
+   'A list you\'ve been asking for. If I missed one, tell me in the comments.',
+   'Uma lista que vocês pediam há tempo. Se esqueci algum, me digam nos comentários.'),
+  ('De menos a más. El número uno os va a sorprender.',
+   'From least to most. Number one will surprise you.',
+   'Do menor ao maior. O número um vai te surpreender.'),
+  ('Hoy toca repasar la historia de la {0}. Ponte cómodo, que este es largo.',
+   'Today we go through {0} history. Get comfortable, this one\'s long.',
+   'Hoje vamos revisar a história da {0}. Fica à vontade, que esse é longo.'))
+b('d.tecnica',
+  ('Una técnica, tres errores comunes y cómo corregirlos. Para practicar en el gimnasio.',
+   'One technique, three common mistakes and how to fix them. To practise at the gym.',
+   'Uma técnica, três erros comuns e como corrigir. Para treinar na academia.'),
+  ('Lo que hacen los campeones y casi nadie ve. Explicado paso a paso.',
+   'What champions do that almost nobody sees. Explained step by step.',
+   'O que os campeões fazem e quase ninguém vê. Explicado passo a passo.'))
+b('d.noticias',
+  ('Las noticias de la semana en las MMA, en un solo vídeo: resultados, peleas nuevas y rumores.',
+   'The week\'s MMA news in one video: results, new fights and rumours.',
+   'As notícias da semana no MMA em um só vídeo: resultados, lutas novas e rumores.'),)
+b('d.directo',
+  ('Directo con vosotros para ver la velada de la {0} entera. Gracias a todos los que estuvisteis en el chat.',
+   'Live with you to watch the whole {0} card. Thanks to everyone who was in the chat.',
+   'Ao vivo com vocês para ver o evento inteiro da {0}. Obrigado a todos que estiveram no chat.'),
+  ('La noche de la {0}, comentada pelea a pelea. Lo mejor, en los capítulos.',
+   'The {0} fight night, commented fight by fight. The best bits are in the chapters.',
+   'A noite da {0}, comentada luta a luta. O melhor está nos capítulos.'))
+b('d.cierre',
+  ('Si te ha gustado, suscríbete y activa la campana.', 'If you liked it, subscribe and hit the bell.', 'Se gostou, se inscreva e ative o sininho.'),
+  ('Déjame en comentarios qué vídeo quieres para la semana que viene.', 'Tell me in the comments which video you want next week.', 'Me diga nos comentários qual vídeo você quer na semana que vem.'),
+  ('Gracias a los miembros del canal por hacer esto posible.', 'Thanks to the channel members for making this possible.', 'Obrigado aos membros do canal por tornarem isso possível.'),
+  ('Nuevo vídeo cada semana. Nos vemos en el próximo.', 'New video every week. See you in the next one.', 'Vídeo novo toda semana. Até o próximo.'))
+
+# ── COMENTARIOS ─────────────────────────────────────────────────────────────
+# {0}: el protagonista del vídeo.
+b('c.general',
+  ('El minuto 4 es oro puro', 'Minute 4 is pure gold', 'O minuto 4 é ouro puro'),
+  ('Este canal no falla nunca', 'This channel never misses', 'Esse canal nunca erra'),
+  ('Lo vi en directo y todavía no me lo creo', 'I watched it live and I still can\'t believe it', 'Vi ao vivo e ainda não acredito'),
+  ('Qué buen análisis, se nota el trabajo', 'Great breakdown, you can tell the work behind it', 'Que análise boa, dá para ver o trabalho'),
+  ('Primera vez que comento: gran vídeo', 'First time commenting: great video', 'Primeira vez que comento: ótimo vídeo'),
+  ('Pon más vídeos así, por favor', 'More videos like this, please', 'Mais vídeos assim, por favor'),
+  ('Lo de {0} no es normal', 'What {0} does is not normal', 'O que {0} faz não é normal'),
+  ('Yo dije que {0} ganaba y nadie me creyó', 'I said {0} would win and nobody believed me', 'Eu disse que {0} ganhava e ninguém acreditou'),
+  ('Le estáis dando demasiado bombo a {0}', 'You\'re hyping {0} way too much', 'Vocês estão dando hype demais para {0}'),
+  ('Vengo de las redes, qué locura', 'Came here from social media, what madness', 'Vim das redes, que loucura'),
+  ('Sin desmerecer a {0}, el otro no estaba bien', 'No disrespect to {0}, but the other guy wasn\'t right', 'Sem desmerecer {0}, o outro não estava bem'),
+  ('Esto en la tele no lo explican así', 'They don\'t explain it like this on TV', 'Na TV não explicam assim'),
+  ('Me tragué el vídeo entero sin parpadear', 'Watched the whole thing without blinking', 'Vi o vídeo inteiro sem piscar'),
+  ('Ojalá {0} lea esto: estamos contigo', 'Hope {0} reads this: we\'re with you', 'Tomara que {0} leia isso: estamos contigo'))
+b('c.tuyo',
+  ('Sigo a {0} desde sus primeras peleas, se veía venir', 'I\'ve followed {0} since his first fights, you could see it coming', 'Sigo {0} desde as primeiras lutas, dava para ver'),
+  ('{0} campeón, acordaos de este comentario', '{0} champion, remember this comment', '{0} campeão, lembrem deste comentário'),
+  ('Soy del gimnasio de {0} y es así de bueno entrenando', 'I train at {0}\'s gym and he\'s that good in practice too', 'Treino na academia de {0} e ele é bom assim no treino também'),
+  ('{0} tiene que mejorar la defensa de derribos, se ve clarísimo', '{0} has to improve his takedown defense, it\'s obvious', '{0} precisa melhorar a defesa de queda, está claríssimo'),
+  ('Qué ganas de ver a {0} contra los mejores', 'Can\'t wait to see {0} against the best', 'Que vontade de ver {0} contra os melhores'))
+b('c.mmarc',
+  ('Marc, haz uno de los peores pesajes de la historia', 'Marc, do one on the worst weigh-ins ever', 'Marc, faz um sobre as piores pesagens da história'),
+  ('Los vídeos de Marc son mi momento de la semana', 'Marc\'s videos are my moment of the week', 'Os vídeos do Marc são meu momento da semana'),
+  ('Cómo se nota que Marc se lo curra', 'You can tell Marc puts the work in', 'Dá para ver que o Marc ralou muito'),
+  ('El mejor canal de MMA en español, sin discusión', 'The best Spanish-language MMA channel, no question', 'O melhor canal de MMA em espanhol, sem discussão'),
+  ('Marc, ¿para cuándo un vídeo de {0}?', 'Marc, when are you doing a video on {0}?', 'Marc, quando sai um vídeo sobre {0}?'),
+  ('Ese montaje del principio, Marc, de diez', 'That opening edit, Marc, perfect ten', 'Essa edição do começo, Marc, nota dez'))
+
+# ── MMARC EN LAS REDES ──────────────────────────────────────────────────────
+# {0}: el título del vídeo.
+b('x.mmarc.video',
+  ('Nuevo vídeo en el canal: {0}', 'New video on the channel: {0}', 'Vídeo novo no canal: {0}'),
+  ('Ya está fuera: {0}', 'It\'s out now: {0}', 'Já está no ar: {0}'),
+  ('Vídeo nuevo, y este me ha costado: {0}', 'New video, and this one took some work: {0}', 'Vídeo novo, e esse deu trabalho: {0}'),
+  ('Hoy toca: {0}. Os leo en comentarios', 'Today\'s one: {0}. See you in the comments', 'Hoje tem: {0}. Leio vocês nos comentários'))
+# {0}: el ganador; {1}: el perdedor.
+b('x.mmarc.pelea',
+  ('Lo de {0} anoche no es normal', 'What {0} did last night is not normal', 'O que {0} fez ontem não é normal'),
+  ('{1} tiene que replantearse muchas cosas después de esto', '{1} has to rethink a lot of things after this', '{1} precisa repensar muita coisa depois disso'),
+  ('{0}. No digo más.', '{0}. That\'s all I\'ll say.', '{0}. Não digo mais nada.'),
+  ('Mañana vídeo de {0} contra {1}, que hay mucho que contar', 'Video on {0} vs {1} tomorrow, there\'s a lot to talk about', 'Amanhã tem vídeo de {0} contra {1}, tem muito para contar'))
+# {0}: tú.
+b('x.mmarc.tuyo',
+  ('Ojo a {0}, que esto va en serio', 'Watch out for {0}, this is serious', 'Fiquem de olho em {0}, isso é sério'),
+  ('Lo de {0} da para un vídeo entero. Y lo voy a hacer', 'The {0} story deserves a full video. And I\'m going to make it', 'A história de {0} dá um vídeo inteiro. E eu vou fazer'),
+  ('{0} es de lo mejor que he visto en años', '{0} is some of the best I\'ve seen in years', '{0} é das melhores coisas que vi em anos'))
+
+# ── LA COLUMNA DE MMARC EN LA PRENSA ────────────────────────────────────────
+# {0}: el protagonista; {1}: el otro; {2}: la promotora.
+b('col.titular.mundo',
+  ('{0} contra {1}: lo que de verdad nos dejó la pelea', '{0} vs {1}: what the fight really left us', '{0} contra {1}: o que a luta realmente deixou'),
+  ('La lección de {0} que la {2} no debería olvidar', 'The {0} lesson the {2} should not forget', 'A lição de {0} que a {2} não deveria esquecer'),
+  ('Por qué la pelea de {0} importa más de lo que parece', 'Why the {0} fight matters more than it seems', 'Por que a luta de {0} importa mais do que parece'))
+b('col.titular.tuyo',
+  ('{0} y la pregunta que todos nos hacemos', '{0} and the question we\'re all asking', '{0} e a pergunta que todos fazemos'),
+  ('Lo que he visto en {0} y casi nadie cuenta', 'What I\'ve seen in {0} that almost nobody talks about', 'O que eu vi em {0} e quase ninguém conta'),
+  ('{0} no es una moda', '{0} is not a fad', '{0} não é uma moda'))
+b('col.abre',
+  ('Llevo años haciendo vídeos de MMA y pocas veces me he quedado tan pegado a la pantalla como con {0}.',
+   'I\'ve been making MMA videos for years and rarely have I been glued to the screen like I was with {0}.',
+   'Faço vídeos de MMA há anos e poucas vezes fiquei tão grudado na tela quanto com {0}.'),
+  ('Lo dije en el canal y lo repito aquí: lo de {0} hay que verlo con calma.',
+   'I said it on the channel and I\'ll repeat it here: the {0} story needs to be watched calmly.',
+   'Eu disse no canal e repito aqui: o caso de {0} precisa ser visto com calma.'),
+  ('Hay peleas que se olvidan al día siguiente y peleas que te obligan a escribir. La de {0} es de las segundas.',
+   'Some fights are forgotten the next day and some force you to write. {0}\'s is the second kind.',
+   'Tem lutas que se esquecem no dia seguinte e lutas que te obrigam a escrever. A de {0} é do segundo tipo.'))
+b('col.medio',
+  ('Lo fácil es quedarse con el resultado. Lo interesante es cómo se llegó hasta él: los ajustes entre asaltos, la gestión del cardio y la cabeza fría cuando la pelea se puso fea.',
+   'The easy thing is to stick to the result. The interesting part is how it got there: the adjustments between rounds, the cardio management and the cool head when things got ugly.',
+   'O fácil é ficar com o resultado. O interessante é como se chegou até ele: os ajustes entre os rounds, a gestão do cardio e a cabeça fria quando a luta ficou feia.'),
+  ('{1} llegó con un plan claro y durante un rato funcionó. Pero en este deporte el plan dura hasta que te tocan, y ahí {0} fue mejor.',
+   '{1} came in with a clear plan and for a while it worked. But in this sport the plan lasts until you get hit, and that\'s where {0} was better.',
+   '{1} chegou com um plano claro e por um tempo funcionou. Mas neste esporte o plano dura até você ser atingido, e aí {0} foi melhor.'),
+  ('La {2} lleva tiempo buscando caras nuevas, y esta noche ha encontrado una historia que se cuenta sola.',
+   'The {2} has been looking for new faces for a while, and tonight it found a story that tells itself.',
+   'A {2} procura rostos novos há tempo, e esta noite encontrou uma história que se conta sozinha.'))
+b('col.cierre',
+  ('En el canal tenéis el análisis completo. Aquí me quedo con una idea: esto no ha hecho más que empezar.',
+   'The full breakdown is on the channel. Here I\'ll leave you with one idea: this is only getting started.',
+   'No canal tem a análise completa. Aqui fico com uma ideia: isso está só começando.'),
+  ('Dentro de un año volveremos a esta pelea y entenderemos muchas cosas. Apuntadlo.',
+   'A year from now we\'ll come back to this fight and understand a lot. Write it down.',
+   'Daqui a um ano voltaremos a esta luta e entenderemos muita coisa. Anotem.'),
+  ('Os leo, como siempre, en los comentarios del vídeo.', 'I\'ll read you, as always, in the video comments.', 'Leio vocês, como sempre, nos comentários do vídeo.'))
+
+# ── RÓTULOS DE LA APP ───────────────────────────────────────────────────────
+
+# ── MÁS TÍTULOS ─────────────────────────────────────────────────────────────
+# Un mismo campeón puede defender cinco veces en un año y cada pelea trae
+# varios vídeos: estos bancos tienen que ser largos para no repetirse. Los
+# huecos son los mismos que en el banco de arriba con la misma clave.
+def mas(clave, *frases):
+    B[clave].extend(frases)
+
+
+mas('v.mundo.titulo_defensa',
+  ('{0} DOMINA a {1} y sigue con el cinturón', '{0} DOMINATES {1} and keeps the belt', '{0} DOMINA {1} e segue com o cinturão'),
+  ('El plan de {0} contra {1}, explicado', '{0}\'s game plan against {1}, explained', 'O plano de {0} contra {1}, explicado'),
+  ('{1} no estaba preparado para {0}', '{1} wasn\'t ready for {0}', '{1} não estava pronto para {0}'),
+  ('¿Está {0} vaciando la división?', 'Is {0} cleaning out the division?', '{0} está limpando a divisão?'),
+  ('Defensa con nota de {0}: mis tarjetas', 'A top-marks defense from {0}: my scorecards', 'Defesa nota dez de {0}: minhas papeletas'),
+  ('Qué hizo {1} mal contra {0}', 'What {1} did wrong against {0}', 'O que {1} fez de errado contra {0}'),
+  ('{0} contra {1} | Reacción en el momento', '{0} vs {1} | Reaction in the moment', '{0} contra {1} | Reação na hora'),
+  ('El reinado de {0} en la {2} no tiene final', '{0}\'s reign in the {2} has no end in sight', 'O reinado de {0} na {2} não tem fim'),
+  ('{0} ya está entre los grandes campeones de la {2}', '{0} is already among the great {2} champions', '{0} já está entre os grandes campeões da {2}'),
+  ('Lo que {0} dijo después de ganar a {1}', 'What {0} said after beating {1}', 'O que {0} disse depois de vencer {1}'),
+  ('¿Y ahora quién? El siguiente rival de {0}', 'Who\'s next? {0}\'s next opponent', 'E agora, quem? O próximo rival de {0}'),
+  ('{1} tuvo su oportunidad y {0} no perdonó', '{1} had his chance and {0} showed no mercy', '{1} teve sua chance e {0} não perdoou'))
+mas('v.mundo.titulo_nuevo',
+  ('{0} conquista la {2}: análisis completo', '{0} conquers the {2}: full breakdown', '{0} conquista a {2}: análise completa'),
+  ('Las claves del cambio de campeón: {0} y {1}', 'The keys to the title change: {0} and {1}', 'As chaves da troca de campeão: {0} e {1}'),
+  ('¿Qué le pasó a {1}? Así perdió el cinturón', 'What happened to {1}? How he lost the belt', 'O que aconteceu com {1}? Assim perdeu o cinturão'),
+  ('{0} es el campeón que la {2} necesitaba', '{0} is the champion the {2} needed', '{0} é o campeão de que a {2} precisava'),
+  ('Revancha {1} contra {0}: ¿tiene sentido?', 'A {1} vs {0} rematch: does it make sense?', 'Revanche {1} contra {0}: faz sentido?'),
+  ('Del ranking al trono: el camino de {0}', 'From the rankings to the throne: {0}\'s road', 'Do ranking ao trono: o caminho de {0}'),
+  ('{0} DESTRONA a {1} | Mi reacción', '{0} DETHRONES {1} | My reaction', '{0} DESTRONA {1} | Minha reação'),
+  ('Cambio de era en la {2}', 'A new era in the {2}', 'Mudança de era na {2}'))
+mas('v.mundo.ko',
+  ('{1} lo pagó caro: el KO de {0} a cámara lenta', '{1} paid for it: {0}\'s KO in slow motion', '{1} pagou caro: o nocaute de {0} em câmera lenta'),
+  ('Ese KO de {0} va a dar que hablar', 'That {0} KO is going to get people talking', 'Esse nocaute de {0} vai dar o que falar'),
+  ('Una mano y se acabó: {0} contra {1}', 'One shot and it\'s over: {0} vs {1}', 'Uma mão e acabou: {0} contra {1}'),
+  ('¿Paró tarde el árbitro? {0} contra {1}', 'Was the stoppage late? {0} vs {1}', 'O árbitro parou tarde? {0} contra {1}'),
+  ('{0} tiene la pegada más peligrosa de la {2}', '{0} has the most dangerous power in the {2}', '{0} tem a mão mais perigosa da {2}'),
+  ('Cómo preparó {0} el KO a {1}', 'How {0} set up the KO on {1}', 'Como {0} preparou o nocaute em {1}'),
+  ('{0} contra {1}: el KO frame a frame', '{0} vs {1}: the KO frame by frame', '{0} contra {1}: o nocaute quadro a quadro'))
+mas('v.mundo.sub',
+  ('{0} encontró la espalda de {1} y se acabó', '{0} found {1}\'s back and it was over', '{0} pegou as costas de {1} e acabou'),
+  ('La transición de {0} que nadie vio', 'The {0} transition nobody saw', 'A transição de {0} que ninguém viu'),
+  ('{1} aguantó lo que pudo: {0} y su llave', '{1} held on as long as he could: {0} and his submission', '{1} aguentou o que pôde: {0} e sua finalização'),
+  ('¿Es {0} el mejor del suelo en la {2}?', 'Is {0} the best on the mat in the {2}?', '{0} é o melhor no chão da {2}?'),
+  ('{0} contra {1}: ajedrez en la lona', '{0} vs {1}: chess on the canvas', '{0} contra {1}: xadrez na lona'),
+  ('Finalización de {0} | Reacción y análisis', '{0}\'s submission | Reaction and breakdown', 'Finalização de {0} | Reação e análise'))
+mas('v.mundo.dec',
+  ('Puntué {0} contra {1} y no me sale lo mismo que a los jueces', 'I scored {0} vs {1} and didn\'t get what the judges got', 'Pontuei {0} contra {1} e não deu o mesmo que os juízes'),
+  ('{0} contra {1}: quince minutos de guerra táctica', '{0} vs {1}: fifteen minutes of tactical war', '{0} contra {1}: quinze minutos de guerra tática'),
+  ('Lo que decidió {0} contra {1}', 'What decided {0} vs {1}', 'O que decidiu {0} contra {1}'),
+  ('{0} gana a los puntos: ¿le sirve para el título?', '{0} wins on points: does it earn him a title shot?', '{0} vence nos pontos: serve para o título?'),
+  ('El asalto que le dio la pelea a {0}', 'The round that won {0} the fight', 'O round que deu a luta a {0}'),
+  ('{1} perdió a los puntos, pero ganó algo', '{1} lost on points, but gained something', '{1} perdeu nos pontos, mas ganhou algo'),
+  ('{0} contra {1} | Análisis tras la decisión', '{0} vs {1} | Breakdown after the decision', '{0} contra {1} | Análise depois da decisão'))
+mas('v.mundo.sorpresa',
+  ('Nadie daba un duro por {0}... y ganó a {1}', 'Nobody gave {0} a chance... and he beat {1}', 'Ninguém dava nada por {0}... e ele venceu {1}'),
+  ('{1} subestimó a {0} y lo pagó', '{1} underestimated {0} and paid for it', '{1} subestimou {0} e pagou'),
+  ('El batacazo de {0} | Reacción', '{0}\'s shock win | Reaction', 'A zebra de {0} | Reação'),
+  ('{0} contra {1}: la sorpresa explicada', '{0} vs {1}: the upset explained', '{0} contra {1}: a zebra explicada'),
+  ('¿Fue suerte? Lo que hizo {0} contra {1}', 'Was it luck? What {0} did against {1}', 'Foi sorte? O que {0} fez contra {1}'),
+  ('{1} cae y la {2} se pone patas arriba', '{1} falls and the {2} turns upside down', '{1} cai e a {2} vira de cabeça para baixo'))
+mas('v.mundo.previa',
+  ('{0} contra {1}: las claves de la pelea', '{0} vs {1}: the keys to the fight', '{0} contra {1}: as chaves da luta'),
+  ('Lo que tiene que hacer {1} para ganar a {0}', 'What {1} has to do to beat {0}', 'O que {1} precisa fazer para vencer {0}'),
+  ('{0} contra {1}: estilos que chocan', '{0} vs {1}: styles that clash', '{0} contra {1}: estilos que se chocam'),
+  ('¿Es {1} el peor rival posible para {0}?', 'Is {1} the worst possible matchup for {0}?', '{1} é o pior rival possível para {0}?'),
+  ('{0} contra {1}: la cuenta atrás', '{0} vs {1}: the countdown', '{0} contra {1}: a contagem regressiva'),
+  ('La pelea que todos queremos: {0} contra {1}', 'The fight we all want: {0} vs {1}', 'A luta que todos queremos: {0} contra {1}'),
+  ('{1} viene a por el cinturón de {0}', '{1} is coming for {0}\'s belt', '{1} vem atrás do cinturão de {0}'))
+mas('v.mundo.campeon',
+  ('{0}: así se construye un campeón', '{0}: how a champion is built', '{0}: assim se constrói um campeão'),
+  ('El punto débil de {0}', '{0}\'s weak spot', 'O ponto fraco de {0}'),
+  ('{0} y su reinado en la {1}, en números', '{0} and his reign in the {1}, in numbers', '{0} e seu reinado na {1}, em números'),
+  ('Todos los rivales que ha dejado atrás {0}', 'Every opponent {0} has left behind', 'Todos os rivais que {0} deixou para trás'),
+  ('¿Cuánto le queda a {0} en lo más alto?', 'How long does {0} have left at the top?', 'Quanto tempo {0} ainda tem no topo?'))
+mas('v.tuyo.dec',
+  ('{0} gana a {1}: el asalto que lo cambió todo', '{0} beats {1}: the round that changed everything', '{0} vence {1}: o round que mudou tudo'),
+  ('{0} contra {1}: tres asaltos analizados', '{0} vs {1}: three rounds analysed', '{0} contra {1}: três rounds analisados'),
+  ('Victoria de oficio de {0} ante {1}', 'A professional win for {0} over {1}', 'Vitória de experiência de {0} sobre {1}'),
+  ('¿Le vale a {0} esta victoria para subir en la {2}?', 'Is this win enough for {0} to climb in the {2}?', 'Essa vitória basta para {0} subir na {2}?'))
+mas('v.tuyo.polemica',
+  ('{0} contra {1}: la decisión que divide a la {2}', '{0} vs {1}: the decision splitting the {2}', '{0} contra {1}: a decisão que divide a {2}'),
+  ('Revisé {0} contra {1} tres veces. Esta es mi tarjeta', 'I rewatched {0} vs {1} three times. Here\'s my card', 'Revi {0} contra {1} três vezes. Esta é minha papeleta'),
+  ('¿Tiene la culpa {0} de lo que decidieron los jueces?', 'Is {0} to blame for what the judges decided?', '{0} tem culpa do que os juízes decidiram?'))
+mas('v.tuyo.titulo',
+  ('{0} campeón de la {2}: análisis de la pelea', '{0} {2} champion: fight breakdown', '{0} campeão da {2}: análise da luta'),
+  ('¿Cuánto va a durar {0} con el cinturón?', 'How long will {0} keep the belt?', 'Quanto tempo {0} vai ficar com o cinturão?'),
+  ('{1} lo sabía: {0} venía a por todas', '{1} knew it: {0} came for everything', '{1} sabia: {0} vinha com tudo'),
+  ('El día que {0} se hizo campeón', 'The day {0} became champion', 'O dia em que {0} virou campeão'))
+mas('v.tuyo.defensa',
+  ('{0} RETIENE el cinturón ante {1} | Reacción', '{0} RETAINS the belt against {1} | Reaction', '{0} MANTÉM o cinturão contra {1} | Reação'),
+  ('Cómo defendió {0} el título ante {1}', 'How {0} defended the title against {1}', 'Como {0} defendeu o título contra {1}'),
+  ('¿Está {0} vaciando la división de la {2}?', 'Is {0} cleaning out the {2} division?', '{0} está limpando a divisão da {2}?'),
+  ('{0} contra {1}: la defensa, asalto a asalto', '{0} vs {1}: the defense, round by round', '{0} contra {1}: a defesa, round a round'),
+  ('El reinado de {0} va en serio', '{0}\'s reign is for real', 'O reinado de {0} é coisa séria'),
+  ('{1} no pudo: {0} sigue mandando en la {2}', '{1} couldn\'t do it: {0} still rules the {2}', '{1} não conseguiu: {0} segue mandando na {2}'))
+mas('v.tuyo.pierde_titulo',
+  ('Qué falló en el plan de {0} contra {1}', 'What went wrong with {0}\'s plan against {1}', 'O que falhou no plano de {0} contra {1}'),
+  ('{1} nuevo campeón de la {2}: ¿se lo vio venir {0}?', '{1} new {2} champion: did {0} see it coming?', '{1} novo campeão da {2}: {0} viu isso chegando?'),
+  ('Cómo puede recuperar {0} el cinturón', 'How {0} can win the belt back', 'Como {0} pode recuperar o cinturão'))
+mas('v.tuyo.crisis',
+  ('Dos derrotas seguidas: el plan para salvar a {0}', 'Two losses in a row: the plan to save {0}', 'Duas derrotas seguidas: o plano para salvar {0}'),
+  ('{0} tiene que volver a lo básico', '{0} needs to go back to basics', '{0} precisa voltar ao básico'),
+  ('No os olvidéis de {0}: todavía puede volver', 'Don\'t forget about {0}: he can still come back', 'Não esqueçam de {0}: ele ainda pode voltar'))
+mas('v.tuyo.fichaje',
+  ('{0} en la {1}: los cinco rivales que más me gustan', '{0} in the {1}: my five favourite matchups', '{0} na {1}: os cinco rivais de que mais gosto'),
+  ('¿Ha firmado {0} demasiado pronto con la {1}?', 'Did {0} sign with the {1} too soon?', '{0} assinou cedo demais com a {1}?'))
+mas('v.tuyo.previa',
+  ('{1} tiene la receta para ganar a {0}', '{1} has the recipe to beat {0}', '{1} tem a receita para vencer {0}'),
+  ('Si {0} hace esto, gana a {1}', 'If {0} does this, he beats {1}', 'Se {0} fizer isso, vence {1}'),
+  ('{0} contra {1}: estudio a fondo', '{0} vs {1}: an in-depth study', '{0} contra {1}: estudo a fundo'))
+mas('v.mmarc.pelea',
+  ('{0} contra {1}: Así se Gana una Pelea Imposible', '{0} vs {1}: How to Win an Impossible Fight', '{0} contra {1}: Assim se Vence uma Luta Impossível'),
+  ('Lo de {0} con {1} NO es Normal', 'What {0} Did to {1} is NOT Normal', 'O que {0} Fez com {1} NÃO é Normal'),
+  ('{1} Cometió el Error que Nadie Debe Cometer', '{1} Made the Mistake Nobody Should Make', '{1} Cometeu o Erro que Ninguém Deve Cometer'),
+  ('Analizando a {0}: Cómo Ganó a {1}', 'Breaking Down {0}: How He Beat {1}', 'Analisando {0}: Como Venceu {1}'),
+  ('La {2} Nunca Volverá a Ser la Misma tras {0} contra {1}', 'The {2} Will Never Be the Same After {0} vs {1}', 'A {2} Nunca Mais Será a Mesma Depois de {0} contra {1}'))
+mas('v.mmarc.tuyo',
+  ('La Historia de {0}: de Nadie a la {1}', 'The Story of {0}: From Nobody to the {1}', 'A História de {0}: de Ninguém à {1}'),
+  ('Lo que {0} Está Haciendo NO Tiene Sentido', 'What {0} Is Doing Makes NO Sense', 'O que {0} Está Fazendo NÃO Faz Sentido'),
+  ('Por qué Todo el Mundo Habla de {0}', 'Why Everyone Is Talking About {0}', 'Por que Todo Mundo Fala de {0}'))
+
+
+ROTULOS = [
+    ('Tubo', '=', '='),
+    ('Buscar', 'Search', 'Pesquisar'),
+    ('el aspirante', 'the contender', 'o desafiante'),
+    ('TOP {0}', '=', '='),
+    ('Todo', 'All', 'Tudo'),
+    ('Sobre ti', 'About you', 'Sobre você'),
+    ('Tendencias', 'Trending', 'Em alta'),
+    ('Suscripciones', 'Subscriptions', 'Inscrições'),
+    ('Análisis', 'Breakdowns', 'Análises'),
+    ('Polémicas', 'Controversies', 'Polêmicas'),
+    ('Rankings', '=', '='),
+    ('Reacciones', 'Reactions', 'Reações'),
+    ('Previas', 'Previews', 'Prévias'),
+    ('Historia', 'History', 'História'),
+    ('Técnica', 'Technique', 'Técnica'),
+    ('Noticias', 'News', 'Notícias'),
+    ('Listas', 'Lists', 'Listas'),
+    ('Suscribirse', 'Subscribe', 'Inscrever-se'),
+    ('Suscrito', 'Subscribed', 'Inscrito'),
+    ('{0} suscriptores', '{0} subscribers', '{0} inscritos'),
+    ('{0} vídeos', '{0} videos', '{0} vídeos'),
+    ('{0} visualizaciones', '{0} views', '{0} visualizações'),
+    ('{0} comentarios', '{0} comments', '{0} comentários'),
+    ('Comentarios', 'Comments', 'Comentários'),
+    ('A continuación', 'Up next', 'A seguir'),
+    ('Más información', 'More about this channel', 'Mais informações'),
+    ('Enlaces', 'Links', 'Links'),
+    ('Se unió el {0}', 'Joined {0}', 'Entrou em {0}'),
+    ('Se unió el {0} {1} {2}', 'Joined {1} {0}, {2}', 'Entrou em {0} de {1} de {2}'),
+    ('{0} suscriptores · {1} vídeos', '{0} subscribers · {1} videos', '{0} inscritos · {1} vídeos'),
+    ('Inicio', 'Home', 'Início'),
+    ('Vídeos', 'Videos', 'Vídeos'),
+    ('...más', '...more', '...mais'),
+    ('Mostrar menos', 'Show less', 'Mostrar menos'),
+    ('Compartir', 'Share', 'Compartilhar'),
+    ('Guardar', 'Save', 'Salvar'),
+    ('hace un momento', 'just now', 'agora mesmo'),
+    ('hace 1 día', '1 day ago', 'há 1 dia'),
+    ('hace {0} días', '{0} days ago', 'há {0} dias'),
+    ('hace 1 semana', '1 week ago', 'há 1 semana'),
+    ('hace {0} semanas', '{0} weeks ago', 'há {0} semanas'),
+    ('hace 1 mes', '1 month ago', 'há 1 mês'),
+    ('hace {0} meses', '{0} months ago', 'há {0} meses'),
+    ('hace 1 año', '1 year ago', 'há 1 ano'),
+    ('hace {0} años', '{0} years ago', 'há {0} anos'),
+    ('Capítulos', 'Chapters', 'Capítulos'),
+    ('Introducción', 'Intro', 'Introdução'),
+    ('El contexto', 'The context', 'O contexto'),
+    ('Las claves', 'The keys', 'As chaves'),
+    ('El momento decisivo', 'The decisive moment', 'O momento decisivo'),
+    ('Mi pronóstico', 'My prediction', 'Meu palpite'),
+    ('Lo que viene ahora', 'What\'s next', 'O que vem agora'),
+    ('Conclusión', 'Conclusion', 'Conclusão'),
+    ('El número uno', 'Number one', 'O número um'),
+    ('Menciones de honor', 'Honourable mentions', 'Menções honrosas'),
+    ('Los números', 'The numbers', 'Os números'),
+    ('Asalto por asalto', 'Round by round', 'Round a round'),
+    ('Fijado por {0}', 'Pinned by {0}', 'Fixado por {0}'),
+    ('EN DIRECTO', 'LIVE', 'AO VIVO'),
+    ('NUEVO', 'NEW', 'NOVO'),
+    ('Sin vídeos todavía', 'No videos yet', 'Nenhum vídeo ainda'),
+    ('Cuando pase algo en el mundo de las MMA, los creadores subirán sus vídeos aquí.',
+     'When something happens in the MMA world, creators will upload their videos here.',
+     'Quando algo acontecer no mundo do MMA, os criadores vão postar seus vídeos aqui.'),
+    ('Aún no te has suscrito a ningún canal.', 'You haven\'t subscribed to any channel yet.', 'Você ainda não se inscreveu em nenhum canal.'),
+    ('Nadie ha subido vídeos sobre ti todavía.', 'Nobody has uploaded videos about you yet.', 'Ninguém postou vídeos sobre você ainda.'),
+    ('España', 'Spain', 'Espanha'),
+    ('Estados Unidos', 'United States', 'Estados Unidos'),
+    ('México', '=', '='),
+    ('Argentina', '=', '='),
+    ('Chile', '=', '='),
+    ('Colombia', '=', 'Colômbia'),
+    ('OPINIÓN', 'OPINION', 'OPINIÃO'),
+    # Las descripciones de los canales.
+    ('Análisis, listas e historia de las MMA en español. Vídeo nuevo cada semana.',
+     'MMA breakdowns, lists and history in Spanish. New video every week.',
+     'Análises, listas e história do MMA em espanhol. Vídeo novo toda semana.'),
+    ('Análisis técnico de cada pelea importante, con repeticiones y datos.',
+     'Technical breakdown of every big fight, with replays and data.',
+     'Análise técnica de cada luta importante, com replays e dados.'),
+    ('Las noticias de las MMA todos los días: resultados, fichajes y rumores.',
+     'MMA news every day: results, signings and rumours.',
+     'As notícias do MMA todos os dias: resultados, contratações e rumores.'),
+    ('Reacciones en directo a cada velada. Aquí se grita.',
+     'Live reactions to every fight night. We shout here.',
+     'Reações ao vivo a cada evento. Aqui se grita.'),
+    ('Opinión sin filtro. Si algo huele mal, aquí se cuenta.',
+     'Unfiltered opinion. If something smells off, we say it here.',
+     'Opinião sem filtro. Se algo cheira mal, aqui se conta.'),
+    ('Rankings, estadísticas y récords. Los números no mienten.',
+     'Rankings, stats and records. Numbers don\'t lie.',
+     'Rankings, estatísticas e recordes. Os números não mentem.'),
+    ('Cada pelea importante, resumida en diez minutos.',
+     'Every big fight, summed up in ten minutes.',
+     'Cada luta importante, resumida em dez minutos.'),
+    ('Fight breakdowns for the international audience. Subtitulado al español.',
+     'Fight breakdowns for the international audience. Spanish subtitles.',
+     'Fight breakdowns for the international audience. Legendado em espanhol.'),
+    ('Reacciono a todo lo que pasa en las MMA. Directos casi cada noche.',
+     'I react to everything that happens in MMA. Streams almost every night.',
+     'Reajo a tudo o que acontece no MMA. Lives quase toda noite.'),
+    ('Documentales e historias de las MMA que merecen ser contadas.',
+     'MMA documentaries and stories that deserve to be told.',
+     'Documentários e histórias do MMA que merecem ser contadas.'),
+    ('Técnica de golpeo y de suelo explicada por entrenadores.',
+     'Striking and grappling technique explained by coaches.',
+     'Técnica de trocação e de chão explicada por treinadores.'),
+]

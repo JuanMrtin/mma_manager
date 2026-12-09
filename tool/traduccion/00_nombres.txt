@@ -1219,3 +1219,57 @@ PT: =
 ES: The Rising
 EN: =
 PT: =
+
+# Los canales de la app Tubo (lib/videos.dart): nombres propios.
+
+ES: La Sala de Análisis
+EN: =
+PT: =
+
+ES: El Rincón del Octágono
+EN: =
+PT: =
+
+ES: La Grada MMA
+EN: =
+PT: =
+
+ES: Contra la Reja
+EN: =
+PT: =
+
+ES: Datos de Jaula
+EN: =
+PT: =
+
+ES: Diez Minutos de Jaula
+EN: =
+PT: =
+
+ES: Breakdown Lab
+EN: =
+PT: =
+
+ES: Kiko Reacciona
+EN: =
+PT: =
+
+ES: Historias del Octágono
+EN: =
+PT: =
+
+ES: Puños y Palancas
+EN: =
+PT: =
+
+ES: Instagram
+EN: =
+PT: =
+
+ES: Twitch
+EN: =
+PT: =
+
+ES: MMARC
+EN: =
+PT: =

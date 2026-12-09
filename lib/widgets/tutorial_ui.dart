@@ -103,7 +103,8 @@ class TutorialCapa extends StatefulWidget {
 }
 
 class _TutorialCapaState extends State<TutorialCapa> with SingleTickerProviderStateMixin {
-  late final AnimationController _pulso = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
+  late final AnimationController _pulso =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 1100), value: 1);
   Timer? _medidor;
 
   /// El paso ya traído a la vista, y las veces que se ha intentado: después no
@@ -117,24 +118,50 @@ class _TutorialCapaState extends State<TutorialCapa> with SingleTickerProviderSt
     Tutorial.instancia.addListener(_alCambiar);
     // Se vuelve a medir cada poco: lo enfocado puede aparecer un momento
     // después (un cambio de pestaña, una pantalla que entra).
-    _medidor = Timer.periodic(const Duration(milliseconds: 260), (_) => _alCambiar());
+    // Solo se repinta si ha cambiado lo medido: el paso, dónde está lo
+    // enfocado y si se puede enseñar.
+    _medidor = Timer.periodic(const Duration(milliseconds: 260), (_) {
+      if (_reintentar || _firma() != _firmaPintada) _alCambiar();
+    });
   }
 
   void _alCambiar() {
     if (mounted) setState(() {});
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // Con "reducir movimiento", el marco no late.
-    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
-      _pulso
-        ..stop()
-        ..value = 1;
-    } else if (!_pulso.isAnimating) {
-      _pulso.repeat(reverse: true);
-    }
+  /// Queda por volver a traer lo enfocado a la vista (se intenta tres veces).
+  bool _reintentar = false;
+
+  /// Lo que decide lo que se pinta, para no repintar si no cambia.
+  String _firmaPintada = '';
+  String _firma() {
+    final Tutorial t = Tutorial.instancia;
+    final PasoTutorial? p = t.paso;
+    if (p == null) return '';
+    final BuildContext? ancla = p.ancla == null ? null : TutorialAncla.contextoDe(p.ancla!);
+    final Rect? foco = p.ancla == null ? null : TutorialAncla.rectDe(p.ancla!);
+    return '${p.id}|${t.inicioALaVista}|${ancla == null ? '-' : (ModalRoute.of(ancla)?.isCurrent ?? true)}|'
+        '${foco == null ? '-' : '${foco.left.round()},${foco.top.round()},${foco.width.round()},${foco.height.round()}'}';
+  }
+
+  /// El marco late solo mientras se pinta, y nunca con "reducir movimiento":
+  /// un controlador en bucle pide fotogramas aunque nadie lo mire.
+  bool _quiereLatir = false;
+  void _latir(bool si) {
+    final bool quieto = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final bool late = si && !quieto;
+    if (late == _quiereLatir && (late == _pulso.isAnimating)) return;
+    _quiereLatir = late;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (_quiereLatir && !_pulso.isAnimating) {
+        _pulso.repeat(reverse: true);
+      } else if (!_quiereLatir && _pulso.isAnimating) {
+        _pulso
+          ..stop()
+          ..value = 1;
+      }
+    });
   }
 
   @override
@@ -160,10 +187,12 @@ class _TutorialCapaState extends State<TutorialCapa> with SingleTickerProviderSt
       _pasoALaVista = p.id;
       _intentos = 0;
     }
+    _reintentar = false;
     if (p.ancla == null || _intentos >= 3) return;
     final BuildContext? ctx = TutorialAncla.contextoDe(p.ancla!);
     if (ctx == null || Scrollable.maybeOf(ctx) == null) return;
     _intentos++;
+    _reintentar = _intentos < 3;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final BuildContext? c = TutorialAncla.contextoDe(p.ancla!);
       if (!mounted || c == null || !c.mounted) return;
@@ -176,13 +205,23 @@ class _TutorialCapaState extends State<TutorialCapa> with SingleTickerProviderSt
   Widget build(BuildContext context) {
     final Tutorial t = Tutorial.instancia;
     final PasoTutorial? p = t.paso;
-    if (p == null) return const SizedBox.shrink();
+    _firmaPintada = _firma();
+    // Sin pintar, nada que reintentar: lo vuelve a pedir `_traerALaVista`.
+    _reintentar = false;
+    if (p == null) {
+      _latir(false);
+      return const SizedBox.shrink();
+    }
 
     // Un paso del Inicio espera a que el Inicio sea lo que se ve: con un
     // diálogo, la mesa o el resultado encima, no se pinta nada.
-    if (p.pestana != null && !t.inicioALaVista) return const SizedBox.shrink();
+    if (p.pestana != null && !t.inicioALaVista) {
+      _latir(false);
+      return const SizedBox.shrink();
+    }
     final BuildContext? ancla = p.ancla == null ? null : TutorialAncla.contextoDe(p.ancla!);
     if (p.avance == AvanceTutorial.accion && ancla != null && !(ModalRoute.of(ancla)?.isCurrent ?? true)) {
+      _latir(false);
       return const SizedBox.shrink();
     }
 
@@ -204,6 +243,7 @@ class _TutorialCapaState extends State<TutorialCapa> with SingleTickerProviderSt
         : (foco.center.dy > tam.height * 0.52 ? Alignment.topCenter : Alignment.bottomCenter);
 
     // Sin foco y con algo que hacer (jugar la pelea), no se oscurece nada.
+    _latir(!(foco == null && !bloquea));
     final Widget sombra = foco == null && !bloquea
         ? const SizedBox.expand()
         : AnimatedBuilder(

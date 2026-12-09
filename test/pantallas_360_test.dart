@@ -4,6 +4,7 @@
 // Con CAPTURAS=1 deja además PNG con las fuentes de verdad en
 // build/capturas/idiomas/, para mirarlos a ojo.
 import 'dart:io';
+import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -32,7 +33,10 @@ import 'package:mma_manager/retirement_screen.dart';
 import 'package:mma_manager/shop.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/traduccion/traducir.dart';
+import 'package:mma_manager/variador.dart';
+import 'package:mma_manager/videos.dart';
 import 'package:mma_manager/vida.dart';
+import 'package:mma_manager/widgets/canal_ui.dart';
 import 'package:mma_manager/world_sim.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -595,7 +599,7 @@ void _pruebas() {
     }
     await _sinDesbordes(t, 'móvil');
     for (final id in [
-      'buzon', 'prensa', 'redes', 'marcas', 'banco', 'patrimonio', 'promotora', 'agente', 'esquina',
+      'buzon', 'prensa', 'redes', 'tubo', 'marcas', 'banco', 'patrimonio', 'promotora', 'agente', 'esquina',
       'negocios', 'clinica', 'agenda', 'logros', 'archivo', 'guia',
     ]) {
       // Las apps que no caben en la primera página están en la siguiente: se
@@ -606,6 +610,147 @@ void _pruebas() {
         await t.pump(const Duration(milliseconds: 100));
       }
       await _sinDesbordes(t, id);
+      t.state<NavigatorState>(find.byType(Navigator).last).pop();
+      for (int i = 0; i < 6; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+    }
+  });
+
+  // Tubo, la app de vídeos: el inicio con lo tuyo y la estantería de MMARC,
+  // un vídeo con su descripción y sus comentarios, y el canal de MMARC con
+  // su foto, su cabecera y sus enlaces.
+  testWidgets('Tubo: inicio, vídeo y canal de MMARC', (t) async {
+    final Manager m = _mgr();
+    m.currentFighter.socialMediaFollowers = 650000;
+    m.asegurarVideos();
+    final Random r = Random(4);
+    final Variador v = Variador({}, r);
+    m.tubo.alPasar(
+        TemaDeVideo(
+            tipo: 'tuPelea', a: m.currentFighter.name, b: 'Iker Ramos Ugarte', liga: 'UFA', metodo: 'KO', gana: true,
+            interes: 0.6, dia: m.diaAbsoluto),
+        v,
+        r);
+    await _montar(t, HomeScreen(manager: m));
+    // Las imágenes de MMARC se decodifican de verdad, fuera del reloj falso.
+    Future<void> fotos() async {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+      await t.pump(const Duration(milliseconds: 100));
+    }
+
+    await t.tap(find.byKey(const Key('botonMovil')));
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await _irAlApp(t, 'tubo');
+    expect(m.tubo.nuevosSobreTi(), greaterThan(0), reason: 'el globo del icono');
+    await t.tap(find.byKey(const Key('app-tubo')), warnIfMissed: false);
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await fotos();
+    expect(find.byKey(const Key('appTubo')), findsOneWidget);
+    expect(m.tubo.nuevosSobreTi(), 0, reason: 'al abrir, ya está visto');
+    await _sinDesbordes(t, 'tubo');
+
+    // Lo que hablan de ti.
+    await t.tap(find.byKey(const Key('filtroTubo-sobreTi')));
+    await t.pump(const Duration(milliseconds: 300));
+    await fotos();
+    await _sinDesbordes(t, 'tubo, sobre ti');
+    await t.tap(find.byKey(const Key('filtroTubo-todo')));
+    await t.pump(const Duration(milliseconds: 300));
+
+    // La estantería de MMARC.
+    await t.scrollUntilVisible(find.byKey(const Key('estanteriaMmarc')), 300,
+        scrollable: find.descendant(of: find.byKey(const Key('listaTubo')), matching: find.byType(Scrollable)).first);
+    await t.drag(find.byKey(const Key('listaTubo')), const Offset(0, -120));
+    await t.pump(const Duration(milliseconds: 300));
+    await fotos();
+    await _sinDesbordes(t, 'tubo, estantería de MMARC');
+
+    // Un vídeo de MMARC.
+    await t.tap(find.descendant(of: find.byKey(const Key('listaTubo')), matching: find.byType(Miniatura)).hitTestable().first);
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await fotos();
+    expect(find.byKey(const Key('paginaVideo')), findsOneWidget);
+    await _sinDesbordes(t, 'tubo, vídeo');
+    await t.tap(find.byKey(const Key('descripcionVideo')));
+    await t.pump(const Duration(milliseconds: 300));
+    await _sinDesbordes(t, 'tubo, vídeo con la descripción');
+    await t.drag(find.byKey(const Key('paginaVideo')), const Offset(0, -500));
+    await t.pump(const Duration(milliseconds: 300));
+    await _sinDesbordes(t, 'tubo, vídeo, más abajo');
+
+    // El canal de MMARC.
+    t.state<NavigatorState>(find.byType(Navigator).last).pop();
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await t.ensureVisible(find.byKey(const Key('estanteriaMmarc')));
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(find.byKey(const Key('estanteriaMmarc')));
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await fotos();
+    expect(find.byKey(const Key('paginaCanal')), findsOneWidget);
+    expect(find.text('@MARC_MMA'), findsOneWidget);
+    await _sinDesbordes(t, 'tubo, canal de MMARC');
+    await t.tap(find.byKey(const Key('pestanaCanal-1')));
+    await t.pump(const Duration(milliseconds: 300));
+    await _sinDesbordes(t, 'tubo, canal de MMARC, vídeos');
+    await t.tap(find.byKey(const Key('masInformacionCanal')));
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byKey(const Key('masInformacion')), findsOneWidget);
+    await _sinDesbordes(t, 'tubo, canal de MMARC, más información');
+  });
+
+  // MMARC también en las redes (con su foto) y en la prensa (su columna).
+  testWidgets('MMARC en las redes y en la prensa', (t) async {
+    final Manager m = _mgr();
+    m.currentFighter.socialMediaFollowers = 650000;
+    for (int i = 0; i < 40 && !(m.socialFeed.any((x) => x.handle == kMmarcX) && m.noticias.any((n) => n.medio == kIdMmarc)); i++) {
+      m.advanceWeek();
+      m.pendingEvent = null;
+    }
+    expect(m.socialFeed.any((x) => x.handle == kMmarcX), isTrue);
+    // Lo de MMARC, arriba del todo, para verlo en la captura.
+    final mmarc = m.socialFeed.firstWhere((x) => x.handle == kMmarcX);
+    m.socialFeed
+      ..remove(mmarc)
+      ..insert(0, mmarc);
+    await _montar(t, HomeScreen(manager: m));
+    await t.tap(find.byKey(const Key('botonMovil')));
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    for (final id in ['redes', 'prensa']) {
+      await _irAlApp(t, id);
+      await t.tap(find.byKey(Key('app-$id')), warnIfMissed: false);
+      for (int i = 0; i < 6; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+      await t.pump(const Duration(milliseconds: 100));
+      if (id == 'redes') {
+        for (int i = 0; i < 20 && find.byType(FotoDeMmarc).evaluate().isEmpty; i++) {
+          await t.drag(find.byKey(const Key('appRedes')), const Offset(0, -300));
+          await t.pump(const Duration(milliseconds: 200));
+        }
+        await t.ensureVisible(find.byType(FotoDeMmarc).first);
+        await t.drag(find.byKey(const Key('appRedes')), const Offset(0, 120));
+        await t.pump(const Duration(milliseconds: 300));
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+        await t.pump(const Duration(milliseconds: 100));
+        expect(find.byType(FotoDeMmarc), findsWidgets);
+      }
+      await _sinDesbordes(t, 'MMARC en $id');
       t.state<NavigatorState>(find.byType(Navigator).last).pop();
       for (int i = 0; i < 6; i++) {
         await t.pump(const Duration(milliseconds: 100));
