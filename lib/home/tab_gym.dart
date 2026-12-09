@@ -579,9 +579,7 @@ extension _TabGym on _HomeScreenState {
           border: _campSparringPartner == p ? AppTheme.skin.ink : null,
           onTap: m.money >= p.cost ? () => _recarga(() => _campSparringPartner = p) : null,
           child: Row(children: [
-            Icon(_campSparringPartner == p ? Icons.radio_button_checked : Icons.radio_button_off,
-                size: 18,
-                color: _campSparringPartner == p ? AppTheme.skin.ink : AppColors.muted),
+            MarcaDeEleccion(activa: _campSparringPartner == p),
             const SizedBox(width: 10),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -292,6 +292,49 @@ class MarcaDeEleccion extends StatelessWidget {
   Widget build(BuildContext context) => _Marca(activa: activa, lado: lado);
 }
 
+/// Un paso arriba o abajo: un octógono con menos o más. Siempre 44 de dedo
+/// aunque la pieza se vea más pequeña; sin [alPulsar], apagado.
+class BotonDePaso extends StatelessWidget {
+  final IconData icono;
+  final VoidCallback? alPulsar;
+  final String ayuda;
+  final double lado;
+
+  const BotonDePaso({super.key, required this.icono, required this.alPulsar, required this.ayuda, this.lado = 34});
+
+  @override
+  Widget build(BuildContext context) {
+    final bool activo = alPulsar != null;
+    return Semantics(
+      button: true,
+      enabled: activo,
+      label: traducir(ayuda),
+      child: Pressable(
+        sonido: Sfx.select,
+        onTap: alPulsar,
+        child: SizedBox(
+          width: lado < 44 ? 44 : lado,
+          height: lado < 44 ? 44 : lado,
+          child: Center(
+            child: Container(
+              width: lado,
+              height: lado,
+              alignment: Alignment.center,
+              decoration: ShapeDecoration(
+                color: activo ? AppColors.card : Colors.transparent,
+                shape: OctagonBorder(
+                    cut: lado * 0.29,
+                    side: BorderSide(color: activo ? AppColors.gold.withValues(alpha: 0.6) : AppColors.border, width: 1.3)),
+              ),
+              child: Icon(icono, size: lado >= 40 ? 20 : 16, color: activo ? AppColors.gold : AppColors.faint),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Subir o bajar una cantidad (bolsa, personal): la cifra en medio y a los
 /// lados dos octógonos con menos y más, en lugar de los círculos de Material.
 /// Sin `alMenos` o `alMas` (null), ese lado queda apagado.
@@ -320,50 +363,16 @@ class Contador extends StatelessWidget {
     this.ancho = false,
   });
 
-  Widget _boton(BuildContext context, IconData icono, VoidCallback? alPulsar, Key? clave, String ayuda) {
-    final bool activo = alPulsar != null;
-    final double lado = ancho ? 44 : 34;
-    return Semantics(
-      button: true,
-      enabled: activo,
-      label: traducir(ayuda),
-      child: Pressable(
-        key: clave,
-        sonido: Sfx.select,
-        onTap: alPulsar,
-        // 44 de dedo aunque la pieza sea más pequeña.
-        child: SizedBox(
-          width: 44,
-          height: 44,
-          child: Center(
-            child: Container(
-              width: lado,
-              height: lado,
-              alignment: Alignment.center,
-              decoration: ShapeDecoration(
-                color: activo ? AppColors.card : Colors.transparent,
-                shape: OctagonBorder(
-                    cut: lado * 0.29,
-                    side: BorderSide(color: activo ? AppColors.gold.withValues(alpha: 0.6) : AppColors.border, width: 1.3)),
-              ),
-              child: Icon(icono, size: ancho ? 20 : 16, color: activo ? AppColors.gold : AppColors.faint),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final Widget cifra = Text(valor, style: AppTheme.stat(size: tamano, color: color ?? AppColors.text));
     return Row(mainAxisSize: ancho ? MainAxisSize.max : MainAxisSize.min, children: [
-      _boton(context, Icons.remove, alMenos, claveMenos, 'Menos'),
+      BotonDePaso(icono: Icons.remove, alPulsar: alMenos, key: claveMenos, ayuda: 'Menos', lado: ancho ? 44 : 34),
       if (ancho)
         Expanded(child: Center(child: cifra))
       else
         ConstrainedBox(constraints: const BoxConstraints(minWidth: 26), child: Center(child: cifra)),
-      _boton(context, Icons.add, alMas, claveMas, 'Más'),
+      BotonDePaso(icono: Icons.add, alPulsar: alMas, key: claveMas, ayuda: 'Más', lado: ancho ? 44 : 34),
     ]);
   }
 }

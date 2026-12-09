@@ -133,8 +133,7 @@ extension _TabEstablo on _HomeScreenState {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Row(children: [
-              Icon(m.especialistas.contains(e) ? Icons.check_circle : Icons.radio_button_unchecked,
-                  size: 16, color: m.especialistas.contains(e) ? AppColors.success : AppColors.muted),
+              MarcaDeEleccion(activa: m.especialistas.contains(e), lado: 17),
               const SizedBox(width: 8),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

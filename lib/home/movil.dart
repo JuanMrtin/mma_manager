@@ -710,8 +710,7 @@ extension _Movil on _HomeScreenState {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Row(children: [
-                Icon(e.tiene(mt) ? Icons.check_circle : Icons.radio_button_unchecked,
-                    size: 16, color: e.tiene(mt) ? AppColors.success : AppColors.muted),
+                MarcaDeEleccion(activa: e.tiene(mt), lado: 17),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -1335,11 +1334,19 @@ extension _Movil on _HomeScreenState {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Row(children: [
-              Icon(
-                o.cumplido ? Icons.check_circle : (o.fallado ? Icons.cancel : Icons.radio_button_unchecked),
-                size: 16,
-                color: o.cumplido ? AppColors.success : (o.fallado ? AppColors.danger : AppColors.muted),
-              ),
+              if (o.fallado)
+                Container(
+                  width: 17,
+                  height: 17,
+                  alignment: Alignment.center,
+                  decoration: const ShapeDecoration(
+                    color: AppColors.danger,
+                    shape: OctagonBorder(cut: 5),
+                  ),
+                  child: const Icon(Icons.close, size: 12, color: Colors.white),
+                )
+              else
+                MarcaDeEleccion(activa: o.cumplido, lado: 17),
               const SizedBox(width: 8),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

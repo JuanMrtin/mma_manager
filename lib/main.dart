@@ -1702,18 +1702,10 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         _campo(_nameCtrl, 'Ej: Javier Mendoza', foco: _focoNombre),
         const SizedBox(height: 16),
         _label('Edad'),
-        Row(children: [
-          _botonPaso(Icons.remove, _edadEntrenador > 25 ? () => setState(() => _edadEntrenador--) : null),
-          Expanded(child: Center(child: Tx('$_edadEntrenador años', style: AppTheme.stat(size: 24)))),
-          _botonPaso(Icons.add, _edadEntrenador < 70 ? () => setState(() => _edadEntrenador++) : null),
-        ]),
+        _edad(_edadEntrenador, 25, 70, (v) => _edadEntrenador = v),
         const SizedBox(height: 16),
-        _label('Nacionalidad'),
-        _desplegable(
-          _nationality,
-          {for (final n in _nationalities) n: n},
-          (v) => setState(() => _nationality = v),
-        ),
+        _desplegable('Nacionalidad', Icons.flag, _nationality,
+            {for (final n in _nationalities) n: n}, (v) => setState(() => _nationality = v)),
         const SizedBox(height: 16),
         _label('De dónde vienes'),
         for (final (String id, IconData icono, String titulo, String detalle) in const [
@@ -1889,23 +1881,15 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         _campo(_nicknameCtrl, 'Ej: El Profesor'),
         const SizedBox(height: 16),
         _label('Edad'),
-        Row(children: [
-          _botonPaso(Icons.remove, _edadEntrenador > 30 ? () => setState(() => _edadEntrenador--) : null),
-          Expanded(child: Center(child: Tx('$_edadEntrenador años', style: AppTheme.stat(size: 24)))),
-          _botonPaso(Icons.add, _edadEntrenador < 62 ? () => setState(() => _edadEntrenador++) : null),
-        ]),
+        _edad(_edadEntrenador, 30, 62, (v) => _edadEntrenador = v),
         Padding(
           padding: const EdgeInsets.only(top: 6),
           child: Tx('A los 72 se empieza a hablar de tu relevo; a los 76, cuelgas la pizarra.',
               style: AppTheme.body(size: 12, color: AppColors.muted)),
         ),
         const SizedBox(height: 16),
-        _label('Nacionalidad'),
-        _desplegable(
-          _nationality,
-          {for (final n in _nationalities) n: n},
-          (v) => setState(() => _nationality = v),
-        ),
+        _desplegable('Nacionalidad', Icons.flag, _nationality,
+            {for (final n in _nationalities) n: n}, (v) => setState(() => _nationality = v)),
       ],
     );
   }
@@ -2213,25 +2197,13 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         _campo(_nicknameCtrl, 'Ej: El Destructor'),
         const SizedBox(height: 16),
         _label('Edad de debut'),
-        Row(children: [
-          _botonPaso(Icons.remove, _age > 18 ? () => setState(() => _age--) : null),
-          Expanded(child: Center(child: Tx('$_age años', style: AppTheme.stat(size: 24)))),
-          _botonPaso(Icons.add, _age < 30 ? () => setState(() => _age++) : null),
-        ]),
+        _edad(_age, 18, 30, (v) => _age = v),
         const SizedBox(height: 16),
-        _label(t('weightClass')),
-        _desplegable(
-          _weightClass,
-          {for (final wc in weightClasses) wc: nombrePeso(wc)},
-          (v) => setState(() => _weightClass = v),
-        ),
-        const SizedBox(height: 16),
-        _label('Nacionalidad'),
-        _desplegable(
-          _nationality,
-          {for (final n in _nationalities) n: n},
-          (v) => setState(() => _nationality = v),
-        ),
+        _desplegable(t('weightClass'), Icons.monitor_weight, _weightClass,
+            {for (final wc in weightClasses) wc: nombrePeso(wc)}, (v) => setState(() => _weightClass = v)),
+        const SizedBox(height: 10),
+        _desplegable('Nacionalidad', Icons.flag, _nationality,
+            {for (final n in _nationalities) n: n}, (v) => setState(() => _nationality = v)),
       ],
     );
   }
@@ -2292,12 +2264,12 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       ),
       Expanded(child: GlowBar(value: total / 100, color: tierColor(total), height: 6)),
       const SizedBox(width: 4),
-      _botonPaso(Icons.remove, puedeRestar ? () => _removePoint(clave) : null, lado: 40),
+      _botonPaso(Icons.remove, puedeRestar ? () => _removePoint(clave) : null),
       SizedBox(
         width: 30,
         child: Tx('$total', textAlign: TextAlign.center, style: AppTheme.stat(size: 18, color: tierColor(total))),
       ),
-      _botonPaso(Icons.add, puedeSumar ? () => _addPoint(clave) : null, lado: 40),
+      _botonPaso(Icons.add, puedeSumar ? () => _addPoint(clave) : null),
     ]);
   }
 
@@ -2329,42 +2301,31 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     );
   }
 
-  Widget _botonPaso(IconData icono, VoidCallback? alTocar, {double lado = 46}) {
-    return Pressable(
-      sonido: Sfx.tick,
-      onTap: alTocar,
-      child: SizedBox(
-        width: lado,
-        height: lado,
-        child: Icon(icono, color: alTocar == null ? AppColors.faint : AppTheme.skin.ink, size: 20),
-      ),
-    );
-  }
+  Widget _botonPaso(IconData icono, VoidCallback? alTocar, {double lado = 34}) =>
+      BotonDePaso(icono: icono, alPulsar: alTocar, ayuda: icono == Icons.add ? 'Más' : 'Menos', lado: lado);
 
-  Widget _desplegable(String valor, Map<String, String> opciones, ValueChanged<String> alCambiar) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      decoration: ShapeDecoration(
-        color: AppColors.surface,
-        shape: const CorteBorder(cut: AppCut.button, side: BorderSide(color: AppColors.border)),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
-          value: valor,
-          dropdownColor: AppColors.cardHigh,
-          isExpanded: true,
-          icon: const Icon(Icons.expand_more, color: AppColors.muted),
-          style: AppTheme.body(size: 14.5, color: AppColors.text),
-          items: [
-            for (final o in opciones.entries) DropdownMenuItem(value: o.key, child: Tx(o.value)),
-          ],
-          onChanged: (v) {
-            if (v != null) alCambiar(v);
-          },
-        ),
-      ),
-    );
-  }
+  /// La edad, con el contador de la casa entre [min] y [max].
+  Widget _edad(int edad, int min, int max, ValueChanged<int> poner) => Contador(
+        ancho: true,
+        valor: '$edad ${traducir('años')}',
+        tamano: 24,
+        alMenos: edad > min ? () => setState(() => poner(edad - 1)) : null,
+        alMas: edad < max ? () => setState(() => poner(edad + 1)) : null,
+      );
+
+  /// Elegir de una lista (peso, nacionalidad): el selector de la casa, que abre
+  /// la hoja con todas las opciones.
+  Widget _desplegable(String etiqueta, IconData icono, String valor, Map<String, String> opciones,
+          ValueChanged<String> alCambiar) =>
+      SelectorDeOpcion<String>(
+        key: Key('selector-$etiqueta'),
+        etiqueta: etiqueta,
+        icono: icono,
+        valor: valor,
+        opciones: opciones.keys.toList(),
+        titulo: (k) => opciones[k] ?? k,
+        alElegir: alCambiar,
+      );
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
