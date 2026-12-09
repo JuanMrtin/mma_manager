@@ -29,6 +29,7 @@ import 'package:mma_manager/patrimonio.dart';
 import 'package:mma_manager/pesaje_screen.dart';
 import 'package:mma_manager/peso.dart';
 import 'package:mma_manager/retirement_screen.dart';
+import 'package:mma_manager/shop.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/traduccion/traducir.dart';
 import 'package:mma_manager/vida.dart';
@@ -425,9 +426,8 @@ void _pruebas() {
     }
   });
 
-  // El gimnasio y el staff se eligen en una hoja de la casa, no en el
-  // desplegable de Material: se abre, se elige y queda puesto.
-  // Tu academia: la hoja, antes de montarla y ya con gente y equipo dentro.
+  // Tu academia: la hoja, antes de montarla y ya con gente y equipo dentro;
+  // montada, también lo que se añade (contratar e instalar).
   for (final bool montada in [false, true]) {
     testWidgets('gimnasio: tu academia${montada ? ' montada' : ''}', (t) async {
       final Manager m = _mgr()..money = 5000000;
@@ -450,9 +450,22 @@ void _pruebas() {
       await t.tap(boton);
       await t.pumpAndSettle();
       await _sinDesbordes(t, montada ? 'academia montada' : 'academia');
+      if (!montada) return;
+      for (final String bloque in ['Entrenadores', 'Instalaciones']) {
+        final abrir = find.byKey(Key('academia-$bloque'));
+        await t.ensureVisible(abrir);
+        await t.pumpAndSettle();
+        await t.tap(abrir);
+        await t.pumpAndSettle();
+        await _sinDesbordes(t, 'academia $bloque');
+        await t.tap(find.text(_t('CERRAR')).last);
+        await t.pumpAndSettle();
+      }
     });
   }
 
+  // El gimnasio y el staff se eligen en una hoja de la casa, no en el
+  // desplegable de Material: se abre, se elige y queda puesto.
   testWidgets('gimnasio: el selector de staff', (t) async {
     final Manager m = _mgr();
     await _montar(t, HomeScreen(manager: m));
@@ -572,6 +585,25 @@ void _pruebas() {
         await t.pump(const Duration(milliseconds: 100));
       }
     }
+  });
+
+  // Marcas con un patrocinio a punto de acabar: la ficha con su logo y lo
+  // que paga, y los huecos que quedan.
+  testWidgets('marcas con patrocinio', (t) async {
+    final Manager m = _mgr();
+    m.activeSponsors.add(
+        ActiveSponsorContract(availableSponsors.firstWhere((s) => s.monthlyIncome > 0), 12, 2, m.month, m.year));
+    await _montar(t, HomeScreen(manager: m));
+    await t.tap(find.byKey(const Key('botonMovil')));
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await _irAlApp(t, 'marcas');
+    await t.tap(find.byKey(const Key('app-marcas')), warnIfMissed: false);
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await _sinDesbordes(t, 'marcas con patrocinio');
   });
 
   // El agente con contrato y otro que quiere ficharte a la vez: lo más

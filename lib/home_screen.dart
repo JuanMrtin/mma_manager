@@ -1354,14 +1354,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       child: MarcaAlApoyar(child: GestureDetector(
         onTap: () => setState(() { _campAction = action; }),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 150),
+          duration: AppMotion.of(context, AppMotion.quick),
           padding: const EdgeInsets.symmetric(vertical: 12.0),
           decoration: ShapeDecoration(
               gradient: selected ? AppTheme.relieve(AppTheme.skin.primary, 60) : null,
-              color: selected ? null : MmaColors.bgCard,
-              shape: CintaBorder(caida: 9, side: BorderSide(color: selected ? AppColors.gold : MmaColors.borderDark, width: selected ? 1.5 : 1.0))),
+              color: selected ? null : AppColors.card,
+              shape: CintaBorder(caida: 9, side: BorderSide(color: selected ? AppColors.gold : AppColors.border, width: selected ? 1.5 : 1.0))),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(icon, color: selected ? AppTheme.skin.onPrimary : MmaColors.textMuted, size: 18.0),
+            Icon(icon, color: selected ? AppTheme.skin.onPrimary : AppColors.muted, size: 18.0),
             const SizedBox(height: 4.0),
             FittedBox(
               fit: BoxFit.scaleDown,
@@ -1370,7 +1370,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 child: Tx(label,
                     maxLines: 1,
                     style: AppTheme.display(
-                        size: 12.5, spacing: 0.4, color: selected ? AppTheme.skin.onPrimary : MmaColors.textMuted)),
+                        size: 12.5, spacing: 0.4, color: selected ? AppTheme.skin.onPrimary : AppColors.muted)),
               ),
             ),
           ]),
@@ -1697,29 +1697,30 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       if (aviso != null)
         Container(
           margin: const EdgeInsets.only(bottom: 10),
-          padding: const EdgeInsets.all(13),
-          decoration: ShapeDecoration(color: MmaColors.bloodRed.withValues(alpha: 0.07), shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: MmaColors.bloodRed.withValues(alpha: 0.35), width: 1))),
+          padding: const EdgeInsets.all(12),
+          decoration: AppTheme.panel(
+            color: Color.alphaBlend(AppColors.danger.withValues(alpha: 0.08), AppColors.card),
+            border: AppColors.danger.withValues(alpha: 0.45),
+            cut: AppCut.chip,
+          ),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Icon(Icons.hourglass_bottom,
-                color: MmaColors.bloodRed, size: 18),
-            const SizedBox(width: 10),
+            Container(
+              width: 34,
+              height: 34,
+              alignment: Alignment.center,
+              decoration: ShapeDecoration(
+                color: AppColors.danger.withValues(alpha: 0.14),
+                shape: OctagonBorder(cut: 10, side: BorderSide(color: AppColors.danger.withValues(alpha: 0.6), width: 1.3)),
+              ),
+              child: const Icon(Icons.hourglass_bottom, color: AppColors.danger, size: 17),
+            ),
+            const SizedBox(width: 11),
             Expanded(
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Tx(t('clockRunning'),
-                        style: TextStyle(fontFamily: 'Oswald', fontStyle: FontStyle.italic, 
-                            color: MmaColors.bloodRed,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 1.0)),
-                    const SizedBox(height: 4),
-                    Tx(aviso,
-                        style: const TextStyle(
-                            color: MmaColors.textSecondary,
-                            fontSize: 12,
-                            height: 1.35)),
-                  ]),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Tx(t('clockRunning'), style: AppTheme.display(size: 13.5, color: AppColors.danger, spacing: 0.6)),
+                const SizedBox(height: 3),
+                Tx(aviso, style: AppTheme.body(size: 12, color: AppColors.silver, height: 1.4)),
+              ]),
             ),
           ]),
         ),
@@ -1807,11 +1808,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final bool firme = sesiones >= kClaro;
 
     final Color accent = !revelado
-        ? MmaColors.textMuted
+        ? AppColors.muted
         : f.talent >= 72
-            ? MmaColors.electricYellow
+            ? AppColors.gold
             : f.talent >= 42
-                ? MmaColors.cyberCyan
+                ? AppColors.success
                 : AppColors.warning;
 
     final String veredicto = !revelado
@@ -1831,55 +1832,47 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             : 'Con $sesiones sesiones ya se intuye algo, pero es pronto para '
                 'firmarlo. Sigue trabajando y el informe se cerrará.';
 
-    return Container(
+    return PanelCard(
+      etiqueta: 'Informe',
+      icono: Icons.auto_awesome,
+      acento: revelado ? accent : AppColors.gold,
       margin: const EdgeInsets.only(bottom: 12),
-      decoration: ShapeDecoration(color: MmaColors.bgCard, shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: accent.withValues(alpha: 0.45), width: 1.5))),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: const BoxDecoration(
-            color: MmaColors.bgSurface,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(2), topRight: Radius.circular(2)),
-            border: Border(bottom: BorderSide(color: MmaColors.borderDark)),
-          ),
-          child: Row(children: [
-            Icon(Icons.auto_awesome, color: accent, size: 15),
-            const SizedBox(width: 8),
-            const Tx('POTENCIAL', style: TextStyle(fontFamily: 'Oswald', fontStyle: FontStyle.italic, 
-                color: MmaColors.textSecondary, fontSize: 10,
-                fontWeight: FontWeight.w900, letterSpacing: 1.0)),
-            const Spacer(),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-              decoration: ShapeDecoration(color: accent.withValues(alpha: 0.12), shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: accent.withValues(alpha: 0.5)))),
-              child: Tx(veredicto, style: TextStyle(fontFamily: 'Oswald', fontStyle: FontStyle.italic, 
-                  color: accent, fontSize: 10, fontWeight: FontWeight.w900,
-                  letterSpacing: 1.0)),
+      trailing: TagChip(veredicto, color: accent),
+      children: [
+        Tx(texto, style: AppTheme.body(size: 12.5, color: AppColors.silver, height: 1.45)),
+        // Hasta que el informe se cierra, cuánto le queda: primero opinan,
+        // luego lo firman.
+        if (!firme) ...[
+          const SizedBox(height: 10),
+          Row(children: [
+            Expanded(
+              child: GlowBar(
+                value: (sesiones / kClaro).clamp(0.0, 1.0),
+                color: revelado ? accent : AppColors.gold,
+                height: 6,
+                mark: kVago / kClaro,
+              ),
             ),
+            const SizedBox(width: 10),
+            Text('$sesiones/$kClaro', style: AppTheme.stat(size: 12, color: AppColors.chalk)),
           ]),
-        ),
-        Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Tx(texto, style: const TextStyle(
-                color: MmaColors.textSecondary, fontSize: 12, height: 1.45)),
-            if (firme) ...[
-              const SizedBox(height: 10),
-              Row(children: [
-                Icon(Icons.trending_up, color: accent, size: 13),
-                const SizedBox(width: 7),
-                Expanded(child: Tx(
-                  'Techo natural en torno a ${f.potentialCap}. Pasado ese punto '
-                  'cada mejora cuesta cinco veces más trabajo.',
-                  style: const TextStyle(
-                      color: MmaColors.textMuted, fontSize: 11, height: 1.35),
-                )),
-              ]),
-            ],
+          const SizedBox(height: 4),
+          Tx(revelado ? 'Sesiones para cerrar el informe' : 'La marca: cuando empiezan a opinar',
+              style: AppTheme.body(size: 10.5, color: AppColors.muted)),
+        ],
+        if (firme) ...[
+          const SizedBox(height: 10),
+          Row(children: [
+            Icon(Icons.trending_up, color: accent, size: 14),
+            const SizedBox(width: 7),
+            Expanded(child: Tx(
+              'Techo natural en torno a ${f.potentialCap}. Pasado ese punto '
+              'cada mejora cuesta cinco veces más trabajo.',
+              style: AppTheme.body(size: 11.5, color: AppColors.muted, height: 1.35),
+            )),
           ]),
-        ),
-      ]),
+        ],
+      ],
     );
   }
 
@@ -2507,15 +2500,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         if (m.activeSponsors.isNotEmpty)
           Container(
             margin: const EdgeInsets.only(bottom: 10),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: ShapeDecoration(color: AppColors.gold.withValues(alpha: 0.08), shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.25)))),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+            decoration: ShapeDecoration(color: AppColors.gold.withValues(alpha: 0.08), shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.3)))),
+            // Lo que entra al mes y cuántos huecos están ocupados, cada cifra con su nombre.
             child: Row(children: [
-              const Icon(Icons.payments, color: AppColors.gold, size: 16),
-              const SizedBox(width: 8),
-              Tx(
- 'Ingresos: \$$totalIncome/mes  |  ${m.activeSponsors.length}/${Manager.maxSponsorSlots} slots',
-                style: const TextStyle(color: AppColors.gold,
-                    fontWeight: FontWeight.bold, fontSize: 13)),
+              const Icon(Icons.payments, color: AppColors.gold, size: 18),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Tx('Ingresos al mes'.toUpperCase(), style: AppTheme.label(size: 8.5)),
+                  Text(fmtDinero(totalIncome), style: AppTheme.stat(size: 18, color: AppColors.gold)),
+                ]),
+              ),
+              Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                Tx('Huecos'.toUpperCase(), style: AppTheme.label(size: 8.5)),
+                Text('${m.activeSponsors.length}/${Manager.maxSponsorSlots}', style: AppTheme.stat(size: 18, color: AppColors.text)),
+              ]),
             ]),
           ),
 
@@ -2598,9 +2598,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     return Container(
       margin: const EdgeInsets.only(bottom: 8, top: 2),
       padding: const EdgeInsets.all(12),
-      decoration: ShapeDecoration(color: MmaColors.bgVoid, shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: contract.isExpiring
-                ? AppColors.gold.withValues(alpha: 0.5)
-                : MmaColors.borderDark))),
+      decoration: AppTheme.panel(
+        color: AppColors.surface,
+        border: contract.isExpiring ? AppColors.gold.withValues(alpha: 0.5) : AppColors.border,
+        cut: AppCut.chip,
+      ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           // El logo de la marca: sus iniciales en su color.
@@ -2609,8 +2611,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             height: 38,
             margin: const EdgeInsets.only(right: 10),
             alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(9),
+            // Sin esquinas redondeadas: el corte de la casa.
+            decoration: ShapeDecoration(
+              shape: const CorteBorder(cut: 9),
               gradient: LinearGradient(colors: [
                 HSLColor.fromAHSL(1, (contract.sponsor.name.hashCode.abs() % 360).toDouble(), 0.6, 0.45).toColor(),
                 HSLColor.fromAHSL(1, (contract.sponsor.name.hashCode.abs() % 360).toDouble(), 0.6, 0.25).toColor(),
@@ -2620,18 +2623,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 contract.sponsor.name.split(' ').where((w) => w.isNotEmpty).take(2).map((w) => w[0]).join().toUpperCase(),
                 style: AppTheme.display(size: 16, color: Colors.white)),
           ),
-          Expanded(child: Tx(contract.sponsor.name,
-              style: const TextStyle(color: MmaColors.textPrimary,
-                  fontWeight: FontWeight.w900, fontSize: 13))),
-          Tx('\$${widget.manager.contractActualIncome(contract)}/mes',
-              style: const TextStyle(color: AppColors.gold,
-                  fontSize: 12, fontWeight: FontWeight.bold)),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx(contract.sponsor.name, maxLines: 1, overflow: TextOverflow.ellipsis,
+                  style: AppTheme.body(size: 13.5, color: AppColors.text, weight: FontWeight.w800)),
+              Tx('Quedan ${contract.monthsRemaining} mes(es)  ·  ${contract.durationLabel}',
+                  style: AppTheme.body(size: 11, color: contract.isExpiring ? AppColors.gold : AppColors.muted)),
+            ]),
+          ),
+          const SizedBox(width: 8),
+          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            Text(fmtDinero(widget.manager.contractActualIncome(contract)), style: AppTheme.stat(size: 16, color: AppColors.gold)),
+            Tx('Al mes'.toUpperCase(), style: AppTheme.label(size: 8)),
+          ]),
         ]),
-        const SizedBox(height: 4),
-        Tx('Quedan ${contract.monthsRemaining} mes(es)  ·  ${contract.durationLabel}',
-            style: TextStyle(
-                color: contract.isExpiring ? AppColors.gold : MmaColors.textMuted,
-                fontSize: 11)),
         // La letra pequeña (lib/clausulas.dart).
         for (final c in contract.clausulas)
           Padding(
@@ -2658,12 +2663,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             padding: const EdgeInsets.all(8),
             decoration: ShapeDecoration(color: AppColors.gold.withValues(alpha: 0.08), shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.3)))),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Tx(t('renewalOffer'),
-                  style: TextStyle(fontFamily: 'Oswald', fontStyle: FontStyle.italic, color: AppColors.gold,
-                      fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1.0)),
+              Tx(t('renewalOffer'), style: AppTheme.display(size: 13, color: AppColors.gold, spacing: 0.6)),
               const SizedBox(height: 4),
-              Tx(renewal.pitch,
-                  style: const TextStyle(color: MmaColors.textSecondary, fontSize: 11)),
+              Tx(renewal.pitch, style: AppTheme.body(size: 11.5, color: AppColors.silver, height: 1.4)),
               const SizedBox(height: 8),
               Row(children: [
                 Expanded(child: GhostButton(label: t('dontRenew'), onPressed: () => setState(() {
@@ -2965,7 +2967,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         if (boton != null)
           SizedBox(
             width: 132,
-            child: GhostButton(label: boton, icon: icono, height: 34, color: AppColors.gold, onPressed: alPulsar),
+            child: GhostButton(
+                key: Key('academia-$texto'), label: boton, icon: icono, height: 34, color: AppColors.gold, onPressed: alPulsar),
           ),
       ]),
     );
@@ -3184,31 +3187,91 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     ]);
   }
 
+  /// Una fila de lo que se puede añadir a la academia: emblema, nombre,
+  /// detalle, precio y su botón.
+  Widget _filaParaLaAcademia({
+    required IconData icono,
+    required String titulo,
+    Widget? junto,
+    required String detalle,
+    required String precio,
+    String? notaDelPrecio,
+    required String boton,
+    required VoidCallback? alPulsar,
+  }) {
+    final bool puede = alPulsar != null;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
+      decoration: AppTheme.panel(color: AppColors.surface, cut: AppCut.chip),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Container(
+            width: 32,
+            height: 32,
+            alignment: Alignment.center,
+            decoration: ShapeDecoration(
+              color: Marca.tinta,
+              shape: OctagonBorder(cut: 9.5, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.4), width: 1.2)),
+            ),
+            child: Icon(icono, color: AppColors.gold.withValues(alpha: 0.85), size: 16),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx(titulo, maxLines: 2, overflow: TextOverflow.ellipsis,
+                  style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+              if (junto != null) ...[const SizedBox(height: 2), junto],
+            ]),
+          ),
+        ]),
+        const SizedBox(height: 6),
+        Tx(detalle, style: AppTheme.body(size: 11.5, color: AppColors.muted, height: 1.35)),
+        const SizedBox(height: 8),
+        Row(children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx(precio, style: AppTheme.stat(size: 14, color: puede ? AppColors.gold : AppColors.danger)),
+              if (notaDelPrecio != null) Tx(notaDelPrecio, style: AppTheme.body(size: 10.5, color: AppColors.muted)),
+            ]),
+          ),
+          SizedBox(
+            width: 128,
+            child: GhostButton(label: boton, height: 36, color: puede ? AppColors.gold : null, onPressed: alPulsar),
+          ),
+        ]),
+      ]),
+    );
+  }
+
   void _showBuildGymDialog(Manager m, {VoidCallback? onChanged}) {
     final ctrl = TextEditingController(text: '${m.currentFighter.name} MMA Academy');
     showDialog(context: context, builder: (ctx) => AlertDialog(
-      title: Tx(t('buildMyGym'), style: AppTheme.display(size: 18, color: AppColors.gold)),
-      content: Column(mainAxisSize: MainAxisSize.min, children: [
-        Tx(t('gymNameAsk'), style: TextStyle(color: MmaColors.textSecondary, fontSize: 13)),
+      title: Tx(t('buildMyGym'), style: AppTheme.display(size: 20, color: AppColors.gold)),
+      content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Tx(t('gymNameAsk'), style: AppTheme.body(size: 13, color: AppColors.silver)),
         const SizedBox(height: 12),
         TextField(
           controller: ctrl,
-          style: const TextStyle(color: MmaColors.textPrimary),
-          decoration: InputDecoration(filled: true, fillColor: MmaColors.bgCard,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(2), borderSide: const BorderSide(color: MmaColors.textMuted)),
-              hintText: t('gymNameLabel'), hintStyle: const TextStyle(color: MmaColors.textMuted)),
+          style: AppTheme.body(size: 14, color: AppColors.text, weight: FontWeight.w600),
+          decoration: InputDecoration(hintText: t('gymNameLabel')),
         ),
       ]),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx), child: const Tx('CANCELAR', style: TextStyle(color: MmaColors.textMuted))),
-        CtaButton(label: 'CONSTRUIR', onPressed: () {
-            Navigator.pop(ctx);
-            setState(() {
-              final msg = m.buildPlayerGym(ctrl.text.trim().isEmpty ? '${m.currentFighter.name} Academy' : ctrl.text.trim());
-              avisar(context, msg, color: AppColors.gold);
-            });
-            onChanged?.call();
-          }),
+        Row(children: [
+          Expanded(child: GhostButton(label: 'CANCELAR', height: 44, onPressed: () => Navigator.pop(ctx))),
+          const SizedBox(width: 10),
+          Expanded(
+            child: CtaButton(label: 'CONSTRUIR', onPressed: () {
+              Navigator.pop(ctx);
+              setState(() {
+                final msg = m.buildPlayerGym(ctrl.text.trim().isEmpty ? '${m.currentFighter.name} Academy' : ctrl.text.trim());
+                avisar(context, msg, color: AppColors.gold);
+              });
+              onChanged?.call();
+            }),
+          ),
+        ]),
       ],
     ));
   }
@@ -3218,76 +3281,95 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final eligible = availableCoaches.where((c) =>
         rep >= c.minReputation && (m.playerGym?.coaches.every((e) => e.name != c.name) ?? true)).toList();
     showDialog(context: context, builder: (ctx) => AlertDialog(
-      title: Tx(t('hireCoach'), style: AppTheme.display(size: 18, color: AppColors.gold)),
+      title: Tx(t('hireCoach'), style: AppTheme.display(size: 20, color: AppColors.gold)),
       content: SizedBox(width: double.maxFinite,
         child: eligible.isEmpty
-            ? Tx(t('noCoachesLevel'), style: TextStyle(color: MmaColors.textSecondary))
+            ? EmptyNote(icono: Icons.sports_kabaddi, texto: t('noCoachesLevel'))
             : ListView.builder(shrinkWrap: true, itemCount: eligible.length, itemBuilder: (_, i) {
                 final c = eligible[i];
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 8),
-                  padding: const EdgeInsets.all(10),
-                  decoration: ShapeDecoration(color: MmaColors.bgCard, shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: MmaColors.borderDark))),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Row(children: [
-                      Expanded(child: Tx(c.name, style: const TextStyle(color: MmaColors.textPrimary, fontWeight: FontWeight.w900, fontSize: 13))),
-                      _estrellasDeCoach(c.quality),
-                    ]),
-                    Tx('${c.role}  ·  \$${c.monthlySalary}/mes', style: const TextStyle(color: MmaColors.textSecondary, fontSize: 11)),
-                    Tx(c.description, style: const TextStyle(color: MmaColors.textMuted, fontSize: 11, height: 1.3)),
-                    const SizedBox(height: 6),
-                    SizedBox(width: double.infinity, child: CtaButton(label: 'CONTRATAR', onPressed: () { Navigator.pop(ctx); setState(() { final msg = m.hireCoach(c); avisar(context, msg); }); onChanged?.call(); })),
+                return _filaParaLaAcademia(
+                  icono: Icons.person,
+                  titulo: c.name,
+                  junto: Row(children: [
+                    Flexible(
+                      child: Tx(c.role, maxLines: 1, overflow: TextOverflow.ellipsis,
+                          style: AppTheme.body(size: 11, color: AppColors.silver)),
+                    ),
+                    const SizedBox(width: 6),
+                    _estrellasDeCoach(c.quality),
                   ]),
+                  detalle: c.description,
+                  precio: '${fmtDinero(c.monthlySalary)}/${traducir('mes')}',
+                  boton: 'CONTRATAR',
+                  alPulsar: () {
+                    Navigator.pop(ctx);
+                    setState(() { final msg = m.hireCoach(c); avisar(context, msg); });
+                    onChanged?.call();
+                  },
                 );
               }),
       ),
-      actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Tx('CERRAR', style: TextStyle(color: MmaColors.textMuted)))],
+      actions: [GhostButton(label: 'CERRAR', height: 44, onPressed: () => Navigator.pop(ctx))],
     ));
   }
 
   void _showInstallFacilityDialog(Manager m, {VoidCallback? onChanged}) {
     final installed = m.playerGym?.facilities.map((f) => f.name).toSet() ?? <String>{};
     final available = availableFacilities.where((f) => !installed.contains(f.name)).toList();
-    final cats = ['striking','grappling','fitness','recovery','tech'];
+    // La clave interna de cada categoría y cómo se le llama en pantalla.
+    const cats = ['striking', 'grappling', 'fitness', 'recovery', 'tech'];
+    const nombres = {
+      'striking': 'Golpeo',
+      'grappling': 'Lucha',
+      'fitness': 'Físico',
+      'recovery': 'Recuperación',
+      'tech': 'Tecnología',
+    };
     int catIdx = 0;
     showDialog(context: context, builder: (ctx) => StatefulBuilder(builder: (ctx2, setSt) {
       final filtered = available.where((f) => f.category == cats[catIdx]).toList();
       return AlertDialog(
-        title: Tx(t('installGear'), style: AppTheme.display(size: 18, color: AppColors.gold)),
-        content: SizedBox(width: double.maxFinite, child: Column(mainAxisSize: MainAxisSize.min, children: [
-          SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: List.generate(cats.length, (i) =>
-            MarcaAlApoyar(forma: const CorteBorder(cut: AppCut.chip), child: GestureDetector(onTap: () => setSt(() => catIdx = i), child: Container(
-              margin: const EdgeInsets.only(right: 6),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: ShapeDecoration(color: catIdx==i ? AppColors.gold.withValues(alpha:0.15) : Colors.transparent, shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: catIdx==i ? AppColors.gold : MmaColors.textMuted))),
-              child: Tx(cats[i], style: TextStyle(color: catIdx==i ? AppColors.gold : MmaColors.textMuted, fontSize: 11, fontWeight: FontWeight.w700)),
-            )))
-          ))),
+        title: Tx(t('installGear'), style: AppTheme.display(size: 20, color: AppColors.gold)),
+        content: SizedBox(width: double.maxFinite, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(children: [
+              for (int i = 0; i < cats.length; i++) ...[
+                if (i > 0) const SizedBox(width: 6),
+                ChipCinta(
+                  nombres[cats[i]]!,
+                  key: Key('categoria-${cats[i]}'),
+                  elegida: catIdx == i,
+                  cifra: '${available.where((f) => f.category == cats[i]).length}',
+                  onTap: () => setSt(() => catIdx = i),
+                ),
+              ],
+            ]),
+          ),
           const SizedBox(height: 12),
-          ConstrainedBox(constraints: const BoxConstraints(maxHeight: 300), child: filtered.isEmpty
-              ? Tx(t('allInstalled'), style: TextStyle(color: MmaColors.textMuted))
+          ConstrainedBox(constraints: const BoxConstraints(maxHeight: 320), child: filtered.isEmpty
+              ? EmptyNote(icono: Icons.check_circle_outline, texto: t('allInstalled'))
               : ListView.builder(shrinkWrap: true, itemCount: filtered.length, itemBuilder: (_, i) {
                   final f = filtered[i];
                   final canAfford = m.money >= f.cost;
-                  return Container(
-                    margin: const EdgeInsets.only(bottom: 8),
-                    padding: const EdgeInsets.all(10),
-                    decoration: ShapeDecoration(color: MmaColors.bgCard, shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: MmaColors.borderDark))),
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Row(children: [
-                        Icon(facilityIconData(f.icon), color: AppColors.gold, size: 14),
-                        const SizedBox(width: 6),
-                        Tx(f.name, style: const TextStyle(color: MmaColors.textPrimary, fontWeight: FontWeight.w900, fontSize: 13)),
-                      ]),
-                      Tx(f.description, style: const TextStyle(color: MmaColors.textMuted, fontSize: 11, height: 1.3)),
-                      Tx('\$${f.cost}  ·  Mant: \$${f.monthlyMaintenance}/mes', style: TextStyle(color: canAfford ? AppColors.gold : MmaColors.bloodRed, fontSize: 11, fontWeight: FontWeight.bold)),
-                      const SizedBox(height: 6),
-                      SizedBox(width: double.infinity, child: CtaButton(label: canAfford ? 'INSTALAR' : 'FONDOS INSUFICIENTES', onPressed: canAfford ? () { Navigator.pop(ctx); setState(() { final msg = m.installFacility(f); avisar(context, msg); }); onChanged?.call(); } : null)),
-                    ]),
+                  return _filaParaLaAcademia(
+                    icono: facilityIconData(f.icon),
+                    titulo: f.name,
+                    detalle: f.description,
+                    precio: fmtDinero(f.cost),
+                    notaDelPrecio: '${traducir('mant.')} ${fmtDinero(f.monthlyMaintenance)}/${traducir('mes')}',
+                    boton: canAfford ? 'INSTALAR' : 'SIN FONDOS',
+                    alPulsar: canAfford
+                        ? () {
+                            Navigator.pop(ctx);
+                            setState(() { final msg = m.installFacility(f); avisar(context, msg); });
+                            onChanged?.call();
+                          }
+                        : null,
                   );
                 })),
         ])),
-        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Tx('CERRAR', style: TextStyle(color: MmaColors.textMuted)))],
+        actions: [GhostButton(label: 'CERRAR', height: 44, onPressed: () => Navigator.pop(ctx))],
       );
     }));
   }

@@ -4650,9 +4650,9 @@ ES: {0} ya instalado.
 EN: {0} already installed.
 PT: {0} já instalado.
 
-ES: {0} {1} instalado. Mant: ${2}/mes.
-EN: {0} {1} installed. Upkeep: ${2}/month.
-PT: {0} {1} instalado. Manut.: ${2}/mês.
+ES: {0} instalado. Mant: ${1}/mes.
+EN: {0} installed. Upkeep: ${1}/month.
+PT: {0} instalado. Manut.: ${1}/mês.
 
 ES: carrera brillante
 EN: brilliant career

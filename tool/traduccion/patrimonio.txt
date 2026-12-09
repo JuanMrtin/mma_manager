@@ -640,3 +640,40 @@ PT: Treinadores
 ES: Instalaciones
 EN: Facilities
 PT: Instalações
+
+# Diseño: el informe de potencial y los diálogos de la academia
+ES: Sesiones para cerrar el informe
+EN: Sessions until the report is final
+PT: Sessões para fechar o relatório
+
+ES: La marca: cuando empiezan a opinar
+EN: The mark: when they start to give an opinion
+PT: A marca: quando começam a opinar
+
+ES: Físico
+EN: Physical
+PT: Físico
+
+ES: Recuperación
+EN: Recovery
+PT: Recuperação
+
+ES: SIN FONDOS
+EN: NO FUNDS
+PT: SEM FUNDOS
+
+ES: mant.
+EN: upkeep
+PT: manut.
+
+ES: Informe
+EN: Report
+PT: Relatório
+
+ES: Ingresos al mes
+EN: Monthly income
+PT: Renda mensal
+
+ES: Huecos
+EN: Slots
+PT: Espaços

@@ -19930,7 +19930,7 @@ Manager({
     if (money < facility.cost) return 'Necesitas \$${facility.cost}. Tienes \$$money.';
     apuntar('Negocios', -facility.cost);
     playerGym!.facilities.add(facility);
-    return '${facility.icon} ${facility.name} instalado. Mant: \$${facility.monthlyMaintenance}/mes.';
+    return '${facility.name} instalado. Mant: \$${facility.monthlyMaintenance}/mes.';
   }
 
   double get gymRecoveryBonus => playerGym?.effectiveRecoveryBonus ?? 0.0;
