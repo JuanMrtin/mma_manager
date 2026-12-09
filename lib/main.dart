@@ -2115,7 +2115,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                 Tx(detalle, style: AppTheme.body(size: 12, color: AppColors.muted)),
               ]),
             ),
-            Switch(key: key, value: valor, onChanged: (v) => setState(() => alCambiar(v))),
+            Interruptor(key: key, value: valor, onChanged: (v) => setState(() => alCambiar(v))),
           ]),
         );
     Widget grados(String clave, String titulo, String detalle, Grado valor, ValueChanged<Grado> alCambiar) =>
@@ -3832,7 +3832,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             Tx(detalle, style: AppTheme.body(size: 12, color: AppColors.muted)),
           ]),
         ),
-        Switch(value: valor, onChanged: alCambiar),
+        Interruptor(value: valor, onChanged: alCambiar),
       ]),
     );
   }

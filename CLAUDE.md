@@ -121,6 +121,7 @@ lo que se gana. Oswald cursiva para titulares y Roboto para el texto.
   `MaterialPageRoute`.
 - **Botones:** siempre `CtaButton` y `GhostButton`, nunca `ElevatedButton` suelto. Para elegir de una lista,
   `SelectorDeOpcion` (hoja de opciones) y `MarcaDeEleccion`, no `DropdownButton` ni el radio de Material.
+  Encender o apagar: `Interruptor`, no `Switch`; marcar varias: `CasillaDeMarca`; elegir entre pocas a la vista: `ChipCinta`, no `ChoiceChip`.
   `siguiente: true` pone la flecha detrás del texto. Las filas de menú son
   `FilaLinea`, con la línea de color en el lado.
 - **Texto:** `AppTheme.display`, `.body`, `.stat`, `.label`, `.sectionHeader`.

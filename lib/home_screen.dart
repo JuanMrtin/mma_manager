@@ -2679,13 +2679,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           const SizedBox(height: 6),
           Align(
             alignment: Alignment.centerRight,
-            child: TextButton.icon(
-              icon: const Icon(Icons.cancel_outlined, color: MmaColors.bloodRed, size: 13),
-              label: Tx(t('terminate'),
-                  style: TextStyle(color: MmaColors.bloodRed, fontSize: 11)),
-              style: TextButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4)),
-              onPressed: () => setState(() => m.dropSponsorContract(idx)),
+            child: SizedBox(
+              width: 140,
+              child: GhostButton(
+                label: t('terminate'),
+                icon: Icons.cancel_outlined,
+                height: 34,
+                color: AppColors.danger,
+                onPressed: () => setState(() => m.dropSponsorContract(idx)),
+              ),
             ),
           ),
         ],
@@ -2921,8 +2923,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: MmaColors.bgVoid,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(2))),
+      backgroundColor: AppColors.bg,
+      shape: const CorteBorder(cut: AppCut.hero),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheetState) => DraggableScrollableSheet(
           initialChildSize: 0.75,
@@ -2931,9 +2933,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           expand: false,
           builder: (_, sc) => SingleChildScrollView(
             controller: sc,
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
             child: _buildOwnGymSection(
-              MmaColors.bgCard, MmaColors.bgVoid,
+              AppColors.card, AppColors.bg,
               onChanged: () { setSheetState((){}); setState((){}); },
             ),
           ),
@@ -2942,70 +2944,140 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
+  /// La calidad de un entrenador: cinco estrellas, las suyas en oro.
+  Widget _estrellasDeCoach(int calidad) => Semantics(
+        label: '$calidad/5',
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          for (int i = 0; i < 5; i++)
+            Icon(i < calidad ? Icons.star : Icons.star_border,
+                size: 12, color: i < calidad ? AppColors.gold : AppColors.faint),
+        ]),
+      );
+
+  /// El rótulo de cada bloque de la academia, con su botón a la derecha.
+  Widget _rotuloAcademia(String texto, {String? boton, IconData? icono, VoidCallback? alPulsar}) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 14, bottom: 8),
+      child: Row(children: [
+        Container(width: 4, height: 14, color: AppColors.gold),
+        const SizedBox(width: 8),
+        Expanded(child: Tx(texto.toUpperCase(), style: AppTheme.display(size: 14, color: AppColors.text))),
+        if (boton != null)
+          SizedBox(
+            width: 132,
+            child: GhostButton(label: boton, icon: icono, height: 34, color: AppColors.gold, onPressed: alPulsar),
+          ),
+      ]),
+    );
+  }
+
   Widget _buildOwnGymSection(Color cardColor, Color bgColor, {VoidCallback? onChanged}) {
     final m = widget.manager;
     final gym = m.playerGym;
 
     if (gym == null) {
+      final bool llega = m.money >= Manager.playerGymBuildCost;
       return Container(
         padding: const EdgeInsets.all(14),
-        decoration: ShapeDecoration(color: AppColors.gold.withValues(alpha:0.04), shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: AppColors.gold.withValues(alpha:0.2)))),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        decoration: AppTheme.panel(
+          color: Color.alphaBlend(AppColors.gold.withValues(alpha: 0.06), AppColors.card),
+          border: AppColors.gold.withValues(alpha: 0.4),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
-            Icon(Icons.home_work, color: AppColors.gold, size: 16),
-            SizedBox(width: 8),
-            Tx(t('myOwnGym'), style: TextStyle(fontFamily: 'Oswald', fontStyle: FontStyle.italic, color: AppColors.gold, fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1.0)),
+            Container(
+              width: 40,
+              height: 40,
+              alignment: Alignment.center,
+              decoration: ShapeDecoration(
+                gradient: Marca.metal,
+                shape: OctagonBorder(cut: 12, side: const BorderSide(color: Marca.tinta, width: 1.5)),
+              ),
+              child: const Icon(Icons.home_work, color: Marca.tinta, size: 19),
+            ),
+            const SizedBox(width: 11),
+            Expanded(child: Tx(t('myOwnGym'), style: AppTheme.display(size: 17, color: AppColors.gold))),
           ]),
-          const SizedBox(height: 8),
-          const Tx('Construye tu propio centro de entrenamiento. Contrata entrenadores, instala equipamiento de élite y crea las mejores condiciones posibles.',
-              style: TextStyle(color: MmaColors.textSecondary, fontSize: 12, height: 1.5)),
           const SizedBox(height: 10),
-          Row(children: [
-            const Icon(Icons.attach_money, color: AppColors.gold, size: 14),
-            const SizedBox(width: 4),
-            Tx('Inversión inicial: \$${Manager.playerGymBuildCost}', style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontSize: 13)),
-          ]),
-          const SizedBox(height: 4),
-          Tx('Tu dinero actual: \$${m.money}', style: TextStyle(color: m.money >= Manager.playerGymBuildCost ? MmaColors.cyberCyan : MmaColors.bloodRed, fontSize: 12)),
+          const Tx('Construye tu propio centro de entrenamiento. Contrata entrenadores, instala equipamiento de élite y crea las mejores condiciones posibles.',
+              style: TextStyle(color: AppColors.silver, fontSize: 12.5, height: 1.45)),
           const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: CtaButton(label: t('buildGym'), icon: Icons.construction, onPressed: m.money >= Manager.playerGymBuildCost ? () => _showBuildGymDialog(m, onChanged: onChanged) : null),
-          ),
+          Row(children: [
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Tx('Inversión'.toUpperCase(), style: AppTheme.label(size: 9)),
+                Text(fmtDinero(Manager.playerGymBuildCost), style: AppTheme.stat(size: 20, color: AppColors.gold)),
+              ]),
+            ),
+            Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              Tx('Tienes'.toUpperCase(), style: AppTheme.label(size: 9)),
+              Text(fmtDinero(m.money), style: AppTheme.stat(size: 20, color: llega ? AppColors.success : AppColors.danger)),
+            ]),
+          ]),
+          const SizedBox(height: 12),
+          CtaButton(label: t('buildGym'), icon: Icons.construction, onPressed: llega ? () => _showBuildGymDialog(m, onChanged: onChanged) : null),
         ]),
       );
     }
 
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Row(children: [
-        const Icon(Icons.home_work, color: AppColors.gold, size: 16),
-        const SizedBox(width: 8),
-        Tx(gym.name, style: const TextStyle(color: AppColors.gold, fontSize: 14, fontWeight: FontWeight.w900)),
-        const Spacer(),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          decoration: BoxDecoration(color: AppColors.gold.withValues(alpha:0.15), borderRadius: BorderRadius.circular(2)),
-          child: Tx('NIV ${gym.level}', style: const TextStyle(color: AppColors.gold, fontSize: 10, fontWeight: FontWeight.w900)),
-        ),
-      ]),
-      const SizedBox(height: 2),
-      Tx(gym.levelLabel, style: const TextStyle(color: MmaColors.textSecondary, fontSize: 11), overflow: TextOverflow.ellipsis, maxLines: 1),
-      // Huevo de Pascua: el lema de la pared.
-      if (esCobraKai(gym.name))
-        Padding(
-          padding: const EdgeInsets.only(top: 3),
-          child: Tx('«$kLemaCobraKai»',
-              style: AppTheme.display(size: 13, color: AppColors.danger, spacing: 1)),
-        ),
-      const SizedBox(height: 10),
+    Widget dato(String valor, String etiqueta) => Expanded(
+          child: Column(children: [
+            Text(valor, maxLines: 1, style: AppTheme.stat(size: 17, color: AppColors.text)),
+            const SizedBox(height: 2),
+            Tx(etiqueta.toUpperCase(), maxLines: 1, style: AppTheme.label(size: 8.5)),
+          ]),
+        );
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      // La cabecera: el nombre en oro, el nivel en el octógono.
       Container(
-        padding: const EdgeInsets.all(10),
-        decoration: ShapeDecoration(color: Colors.white.withValues(alpha:0.03), shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: MmaColors.borderDark))),
-        child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
-          _buildGymStat('Calidad', '${gym.effectiveQualityMultiplier}x', Icons.star, AppColors.gold),
-          _buildGymStat('Coaches', '${gym.coaches.length}', Icons.people, MmaColors.bloodRed),
-          _buildGymStat('Equipos', '${gym.facilities.length}', Icons.fitness_center, MmaColors.cyberCyan),
-          _buildGymStat('/mes', '\$${gym.totalMonthlyCost}', Icons.payments, AppColors.warning),
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+        decoration: AppTheme.panel(
+          color: Color.alphaBlend(AppColors.gold.withValues(alpha: 0.07), AppColors.card),
+          border: AppColors.gold.withValues(alpha: 0.45),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            Container(
+              width: 46,
+              height: 46,
+              alignment: Alignment.center,
+              decoration: ShapeDecoration(
+                gradient: Marca.metal,
+                shape: OctagonBorder(cut: 14, side: const BorderSide(color: Marca.tinta, width: 1.6)),
+              ),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Text('${gym.level}', style: AppTheme.stat(size: 18, color: Marca.tinta)),
+                Tx('Nivel'.toUpperCase(), style: AppTheme.label(size: 7, color: Marca.tinta)),
+              ]),
+            ),
+            const SizedBox(width: 11),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Tx(gym.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 17, color: AppColors.gold)),
+                Tx(gym.levelLabel, maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: AppTheme.body(size: 11.5, color: AppColors.silver)),
+                // Huevo de Pascua: el lema de la pared.
+                if (esCobraKai(gym.name))
+                  Padding(
+                    padding: const EdgeInsets.only(top: 3),
+                    child: Tx('«$kLemaCobraKai»',
+                        style: AppTheme.display(size: 13, color: AppColors.danger, spacing: 1)),
+                  ),
+              ]),
+            ),
+          ]),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 9),
+            decoration: AppTheme.panel(color: AppColors.surface, cut: AppCut.chip),
+            child: Row(children: [
+              dato('${gym.effectiveQualityMultiplier}x', 'Calidad'),
+              dato('${gym.coaches.length}', 'Coaches'),
+              dato('${gym.facilities.length}', 'Equipos'),
+              dato(fmtDinero(gym.totalMonthlyCost), 'Al mes'),
+            ]),
+          ),
         ]),
       ),
       const SizedBox(height: 12),
@@ -3013,128 +3085,109 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         Builder(builder: (ctx) {
           final fullCost = gym.upgradeCost ?? 0;
           final discCost = (fullCost * 0.80).toInt(); // 20% descuento
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Column(children: [
-              // Botón normal — precio completo
-              CtaButton(label: 'MEJORAR GYM — \$$fullCost', icon: Icons.upgrade, onPressed: m.money >= fullCost ? () => setState(() {
-                  final msg = m.upgradePlayerGym();
-                  onChanged?.call();
-                  avisar(ctx, msg, color: AppColors.gold);
-                }) : null),
-              const SizedBox(height: 6),
-              // AD: 20% de descuento
-              MarcaAlApoyar(child: GestureDetector(
-                onTap: () async {
-                  await AdService.showRewarded(
-                    ctx,
-                    title: t('gymDiscount20'),
-                    description:
-                        'Ve un anuncio y mejora tu gimnasio por \$$discCost en vez de \$$fullCost.',
-                    rewardLabel: '-20% — solo \$$discCost',
-                    onRewarded: () {
-                      if (m.money < discCost) {
-                        avisar(ctx, t('notEnoughEvenDiscount'), color: AppColors.danger);
-                        return;
-                      }
-                      setState(() {
-                        m.apuntar('Negocios', -discCost); // Paga el precio descontado
-                        m.playerGym!.level++; // Sube nivel directamente
-                        onChanged?.call();
-                      });
-                      avisar(ctx, 'Gym mejorado con 20% de descuento (\$$discCost)');
-                    },
-                  );
-                },
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  decoration: ShapeDecoration(color: MmaColors.bgSurface, shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: MmaColors.bloodRed.withValues(alpha: 0.35)))),
-                  child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Icon(Icons.play_circle_outline, color: MmaColors.bloodRed, size: 13),
-                    SizedBox(width: 6),
-                    Tx(Compras.vip ? '20% de descuento' : t('watchAd20'),
-                        style: TextStyle(color: MmaColors.bloodRed, fontSize: 11,
-                            fontWeight: FontWeight.w900, letterSpacing: 0.5)),
-                  ]),
-                ),
-              )),
-            ]),
-          );
+          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            // Botón normal — precio completo
+            CtaButton(label: 'MEJORAR GYM — \$$fullCost', icon: Icons.upgrade, onPressed: m.money >= fullCost ? () => setState(() {
+                final msg = m.upgradePlayerGym();
+                onChanged?.call();
+                avisar(ctx, msg, color: AppColors.gold);
+              }) : null),
+            const SizedBox(height: 8),
+            // AD: 20% de descuento
+            GhostButton(
+              label: Compras.vip ? '20% de descuento' : t('watchAd20'),
+              icon: Icons.play_circle_outline,
+              height: 40,
+              color: AppColors.gold,
+              onPressed: () async {
+                await AdService.showRewarded(
+                  ctx,
+                  title: t('gymDiscount20'),
+                  description:
+                      'Ve un anuncio y mejora tu gimnasio por \$$discCost en vez de \$$fullCost.',
+                  rewardLabel: '-20% — solo \$$discCost',
+                  onRewarded: () {
+                    if (m.money < discCost) {
+                      avisar(ctx, t('notEnoughEvenDiscount'), color: AppColors.danger);
+                      return;
+                    }
+                    setState(() {
+                      m.apuntar('Negocios', -discCost); // Paga el precio descontado
+                      m.playerGym!.level++; // Sube nivel directamente
+                      onChanged?.call();
+                    });
+                    avisar(ctx, 'Gym mejorado con 20% de descuento (\$$discCost)');
+                  },
+                );
+              },
+            ),
+          ]);
         }),
-      Row(children: [
-        const Tx('ENTRENADORES', style: TextStyle(fontFamily: 'Oswald', fontStyle: FontStyle.italic, color: MmaColors.textMuted, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1.0)),
-        const Spacer(),
-        TextButton.icon(
-          icon: const Icon(Icons.add, color: MmaColors.bloodRed, size: 14),
-          label: Tx(t('hire'), style: TextStyle(color: MmaColors.bloodRed, fontSize: 11)),
-          style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2)),
-          onPressed: () => _showHireCoachDialog(m, onChanged: onChanged),
-        ),
-      ]),
-      const SizedBox(height: 6),
+      _rotuloAcademia('Entrenadores', boton: t('hire'), icono: Icons.person_add,
+          alPulsar: () => _showHireCoachDialog(m, onChanged: onChanged)),
       if (gym.coaches.isEmpty)
-        Tx(t('noCoaches'), style: TextStyle(color: MmaColors.textMuted, fontSize: 11, fontStyle: FontStyle.italic))
+        EmptyNote(icono: Icons.sports_kabaddi, texto: t('noCoaches'))
       else
         ...gym.coaches.map((coach) => Container(
-          margin: const EdgeInsets.only(bottom: 6),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          decoration: ShapeDecoration(color: Colors.blue.withValues(alpha:0.06), shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: MmaColors.bloodRed.withValues(alpha:0.2)))),
+          margin: const EdgeInsets.only(bottom: 7),
+          padding: const EdgeInsets.fromLTRB(10, 8, 4, 8),
+          decoration: AppTheme.panel(color: AppColors.card, cut: AppCut.chip),
           child: Row(children: [
-            const Icon(Icons.person, color: MmaColors.bloodRed, size: 14),
-            const SizedBox(width: 8),
+            Container(
+              width: 32,
+              height: 32,
+              alignment: Alignment.center,
+              decoration: ShapeDecoration(
+                color: Marca.tinta,
+                shape: OctagonBorder(cut: 9.5, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.4), width: 1.2)),
+              ),
+              child: Icon(Icons.person, color: AppColors.gold.withValues(alpha: 0.85), size: 16),
+            ),
+            const SizedBox(width: 10),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Tx(coach.name, style: const TextStyle(color: MmaColors.textPrimary, fontWeight: FontWeight.w700, fontSize: 12)),
-              Tx('${coach.role}  ·  ${coach.qualityStars}  ·  \$${coach.monthlySalary}/mes', style: const TextStyle(color: MmaColors.textMuted, fontSize: 10)),
+              Tx(coach.name, maxLines: 1, overflow: TextOverflow.ellipsis,
+                  style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+              Row(children: [
+                Flexible(
+                  child: Tx(coach.role, maxLines: 1, overflow: TextOverflow.ellipsis,
+                      style: AppTheme.body(size: 11, color: AppColors.muted)),
+                ),
+                const SizedBox(width: 6),
+                _estrellasDeCoach(coach.quality),
+              ]),
             ])),
+            Text('${fmtDinero(coach.monthlySalary)}/${traducir('mes')}', style: AppTheme.stat(size: 12, color: AppColors.chalk)),
             IconButton(
-              icon: const Icon(Icons.person_remove, color: MmaColors.bloodRed, size: 16),
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(),
+              tooltip: traducir('Despedir'),
+              icon: const Icon(Icons.person_remove, color: AppColors.danger, size: 18),
               onPressed: () => setState(() { m.fireCoach(coach.name); onChanged?.call(); }),
             ),
           ]),
         )),
-      const SizedBox(height: 12),
-      Row(children: [
-        const Tx('INSTALACIONES', style: TextStyle(fontFamily: 'Oswald', fontStyle: FontStyle.italic, color: MmaColors.textMuted, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1.0)),
-        const Spacer(),
-        TextButton.icon(
-          icon: const Icon(Icons.add, color: MmaColors.cyberCyan, size: 14),
-          label: Tx(t('install'), style: TextStyle(color: MmaColors.cyberCyan, fontSize: 11)),
-          style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2)),
-          onPressed: () => _showInstallFacilityDialog(m, onChanged: onChanged),
-        ),
-      ]),
-      const SizedBox(height: 6),
+      _rotuloAcademia('Instalaciones', boton: t('install'), icono: Icons.add,
+          alPulsar: () => _showInstallFacilityDialog(m, onChanged: onChanged)),
       if (gym.facilities.isEmpty)
-        Tx(t('noGear'), style: TextStyle(color: MmaColors.textMuted, fontSize: 11, fontStyle: FontStyle.italic))
+        EmptyNote(icono: Icons.fitness_center, texto: t('noGear'))
       else
         Wrap(spacing: 6, runSpacing: 6, children: gym.facilities.map((f) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-          decoration: ShapeDecoration(color: MmaColors.cyberCyan.withValues(alpha:0.06), shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: MmaColors.cyberCyan.withValues(alpha:0.2)))),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          decoration: ShapeDecoration(
+            color: AppColors.gold.withValues(alpha: 0.08),
+            shape: CintaBorder(caida: 6, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.35))),
+          ),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Icon(facilityIconData(f.icon), color: MmaColors.cyberCyan, size: 12),
-            const SizedBox(width: 4),
-            Tx(f.name, style: const TextStyle(color: MmaColors.textSecondary, fontSize: 11)),
+            Icon(facilityIconData(f.icon), color: AppColors.gold, size: 13),
+            const SizedBox(width: 5),
+            Tx(f.name, style: AppTheme.body(size: 11.5, color: AppColors.chalk, weight: FontWeight.w600)),
           ]),
         )).toList()),
-    ]);
-  }
-
-  Widget _buildGymStat(String label, String value, IconData icon, Color color) {
-    return Column(children: [
-      Icon(icon, color: color, size: 14),
-      const SizedBox(height: 2),
-      Tx(value, style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w900)),
-      Tx(label, style: const TextStyle(color: MmaColors.textMuted, fontSize: 9)),
     ]);
   }
 
   void _showBuildGymDialog(Manager m, {VoidCallback? onChanged}) {
     final ctrl = TextEditingController(text: '${m.currentFighter.name} MMA Academy');
     showDialog(context: context, builder: (ctx) => AlertDialog(
-      title: Tx(t('buildMyGym'), style: TextStyle(color: MmaColors.electricYellow, fontWeight: FontWeight.w900)),
+      title: Tx(t('buildMyGym'), style: AppTheme.display(size: 18, color: AppColors.gold)),
       content: Column(mainAxisSize: MainAxisSize.min, children: [
         Tx(t('gymNameAsk'), style: TextStyle(color: MmaColors.textSecondary, fontSize: 13)),
         const SizedBox(height: 12),
@@ -3165,7 +3218,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final eligible = availableCoaches.where((c) =>
         rep >= c.minReputation && (m.playerGym?.coaches.every((e) => e.name != c.name) ?? true)).toList();
     showDialog(context: context, builder: (ctx) => AlertDialog(
-      title: Tx(t('hireCoach'), style: TextStyle(color: MmaColors.bloodRed, fontWeight: FontWeight.w900)),
+      title: Tx(t('hireCoach'), style: AppTheme.display(size: 18, color: AppColors.gold)),
       content: SizedBox(width: double.maxFinite,
         child: eligible.isEmpty
             ? Tx(t('noCoachesLevel'), style: TextStyle(color: MmaColors.textSecondary))
@@ -3178,7 +3231,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(children: [
                       Expanded(child: Tx(c.name, style: const TextStyle(color: MmaColors.textPrimary, fontWeight: FontWeight.w900, fontSize: 13))),
-                      Tx(c.qualityStars, style: const TextStyle(color: AppColors.gold, fontSize: 12)),
+                      _estrellasDeCoach(c.quality),
                     ]),
                     Tx('${c.role}  ·  \$${c.monthlySalary}/mes', style: const TextStyle(color: MmaColors.textSecondary, fontSize: 11)),
                     Tx(c.description, style: const TextStyle(color: MmaColors.textMuted, fontSize: 11, height: 1.3)),
@@ -3200,14 +3253,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     showDialog(context: context, builder: (ctx) => StatefulBuilder(builder: (ctx2, setSt) {
       final filtered = available.where((f) => f.category == cats[catIdx]).toList();
       return AlertDialog(
-        title: Tx(t('installGear'), style: TextStyle(color: MmaColors.cyberCyan, fontWeight: FontWeight.w900)),
+        title: Tx(t('installGear'), style: AppTheme.display(size: 18, color: AppColors.gold)),
         content: SizedBox(width: double.maxFinite, child: Column(mainAxisSize: MainAxisSize.min, children: [
           SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: List.generate(cats.length, (i) =>
             MarcaAlApoyar(forma: const CorteBorder(cut: AppCut.chip), child: GestureDetector(onTap: () => setSt(() => catIdx = i), child: Container(
               margin: const EdgeInsets.only(right: 6),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: ShapeDecoration(color: catIdx==i ? MmaColors.cyberCyan.withValues(alpha:0.15) : Colors.transparent, shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: catIdx==i ? MmaColors.cyberCyan : MmaColors.textMuted))),
-              child: Tx(cats[i], style: TextStyle(color: catIdx==i ? MmaColors.cyberCyan : MmaColors.textMuted, fontSize: 11, fontWeight: FontWeight.w700)),
+              decoration: ShapeDecoration(color: catIdx==i ? AppColors.gold.withValues(alpha:0.15) : Colors.transparent, shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: catIdx==i ? AppColors.gold : MmaColors.textMuted))),
+              child: Tx(cats[i], style: TextStyle(color: catIdx==i ? AppColors.gold : MmaColors.textMuted, fontSize: 11, fontWeight: FontWeight.w700)),
             )))
           ))),
           const SizedBox(height: 12),
@@ -3222,7 +3275,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     decoration: ShapeDecoration(color: MmaColors.bgCard, shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: MmaColors.borderDark))),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Row(children: [
-                        Icon(facilityIconData(f.icon), color: MmaColors.cyberCyan, size: 14),
+                        Icon(facilityIconData(f.icon), color: AppColors.gold, size: 14),
                         const SizedBox(width: 6),
                         Tx(f.name, style: const TextStyle(color: MmaColors.textPrimary, fontWeight: FontWeight.w900, fontSize: 13)),
                       ]),

@@ -152,10 +152,9 @@ extension _PanelesDeRealismo on _EstadoDeApp<_AppDeOficio> {
           if (equipo.isEmpty) _nota('Tu establo está vacío.'),
           for (final f in equipo)
             linea(f.name, m.becados.contains(f.name) ? traducir('Becado') : traducir('Sin beca'),
-                trailing: Switch(
+                trailing: Interruptor(
                   key: Key('beca-${f.name}'),
                   value: m.becados.contains(f.name),
-                  activeThumbColor: AppTheme.skin.ink,
                   onChanged: (x) => hecho(m.becar(f.name, x)),
                 )),
           if (m.sociosPorBecas > 0) _nota('${traducir('Socios que te han traído tus becados')}: ${m.sociosPorBecas}.'),
@@ -238,10 +237,9 @@ extension _PanelesDeRealismo on _EstadoDeApp<_AppDeOficio> {
         children: [
           linea('Servicio antipiratería',
               '${fmtDinero(kCosteAntipirateria)}/${traducir('mes')}: ${traducir('la piratería se come un 6% de las compras en vez de un 20%.')}',
-              trailing: Switch(
+              trailing: Interruptor(
                 key: const Key('antipirateria'),
                 value: m.antipirateria,
-                activeThumbColor: AppTheme.skin.ink,
                 onChanged: (x) => hecho(m.cambiarAntipirateria(x)),
               )),
         ],
@@ -357,10 +355,9 @@ extension _PanelesDeRealismo on _EstadoDeApp<_AppDeOficio> {
           if (veteranos.isEmpty) _nota('Ningún cliente tiene 30 años todavía.'),
           for (final f in veteranos)
             linea(f.name, '${f.age} ${traducir('años')}',
-                trailing: Switch(
+                trailing: Interruptor(
                   key: Key('retirada-${f.name}'),
                   value: m.planesDeRetirada.contains(f.name),
-                  activeThumbColor: AppTheme.skin.ink,
                   onChanged: (x) => hecho(m.planDeRetirada(f.name, x)),
                 )),
         ],

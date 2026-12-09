@@ -138,13 +138,14 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
               decoration: InputDecoration(hintText: traducir('Pega aquí el texto del paquete')),
             ),
             const SizedBox(height: 6),
-            TextButton.icon(
+            GhostButton(
+              label: 'Pegar del portapapeles',
+              icon: Icons.content_paste,
+              height: 38,
               onPressed: () async {
                 final d = await Clipboard.getData(Clipboard.kTextPlain);
                 if (d?.text != null) ctrl.text = d!.text!;
               },
-              icon: const Icon(Icons.content_paste, size: 16),
-              label: const Tx('Pegar del portapapeles'),
             ),
           ]),
         ),
@@ -307,7 +308,7 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
               ),
             ]),
           ),
-          Switch(
+          Interruptor(
             key: Key('activar-${p.id}'),
             value: e.activo,
             onChanged: (v) {

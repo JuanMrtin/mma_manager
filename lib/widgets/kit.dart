@@ -291,6 +291,74 @@ class MarcaDeEleccion extends StatelessWidget {
   Widget build(BuildContext context) => _Marca(activa: activa, lado: lado);
 }
 
+/// El interruptor de la casa, en lugar del `Switch` de Material: una cinta
+/// inclinada con una pieza de corte que se desliza. Encendido, del color de
+/// tu promotora. Sin `alCambiar` (null) queda apagado y no responde.
+class Interruptor extends StatelessWidget {
+  final bool value;
+  final ValueChanged<bool>? onChanged;
+
+  const Interruptor({super.key, required this.value, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    final skin = AppTheme.skin;
+    final bool activo = onChanged != null;
+    final Duration d = AppMotion.of(context, AppMotion.quick);
+    final Color pista = value ? skin.primary : AppColors.surface;
+    final Color borde = value ? skin.primary : (activo ? AppColors.borderStrong : AppColors.border);
+    return Semantics(
+      toggled: value,
+      enabled: activo,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: activo
+            ? () {
+                Haptics.seleccion();
+                onChanged!(!value);
+              }
+            : null,
+        // 48 de alto para el dedo; la pieza que se ve es más baja.
+        child: SizedBox(
+          width: 56,
+          height: 48,
+          child: Center(
+            child: Opacity(
+              opacity: activo ? 1 : 0.4,
+              child: AnimatedContainer(
+                duration: d,
+                curve: AppMotion.enter,
+                width: 50,
+                height: 26,
+                padding: const EdgeInsets.symmetric(horizontal: 5),
+                decoration: ShapeDecoration(
+                  color: pista,
+                  shape: CintaBorder(caida: 6, side: BorderSide(color: borde, width: 1.4)),
+                ),
+                child: AnimatedAlign(
+                  duration: d,
+                  curve: AppMotion.enter,
+                  alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+                  child: Container(
+                    width: 18,
+                    height: 16,
+                    alignment: Alignment.center,
+                    decoration: ShapeDecoration(
+                      color: value ? skin.onPrimary : AppColors.muted,
+                      shape: const CorteBorder(cut: 4),
+                    ),
+                    child: value ? Icon(Icons.check, size: 12, color: skin.primary) : null,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// La casilla de marcar varias (qué entrenar): la pieza con el corte de las
 /// tarjetas, rellena del color de tu promotora al marcarla.
 class CasillaDeMarca extends StatelessWidget {

@@ -16,6 +16,7 @@ import 'package:mma_manager/despues_screen.dart';
 import 'package:mma_manager/widgets/kit.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
+import 'package:mma_manager/gym.dart';
 import 'package:mma_manager/home_screen.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/main.dart';
@@ -426,6 +427,32 @@ void _pruebas() {
 
   // El gimnasio y el staff se eligen en una hoja de la casa, no en el
   // desplegable de Material: se abre, se elige y queda puesto.
+  // Tu academia: la hoja, antes de montarla y ya con gente y equipo dentro.
+  for (final bool montada in [false, true]) {
+    testWidgets('gimnasio: tu academia${montada ? ' montada' : ''}', (t) async {
+      final Manager m = _mgr()..money = 5000000;
+      if (montada) {
+        m.buildPlayerGym('Academia Vega');
+        m.hireCoach(availableCoaches.first);
+        m.installFacility(availableFacilities.first);
+        m.installFacility(availableFacilities[1]);
+      }
+      await _montar(t, HomeScreen(manager: m));
+      await t.tap(find.text(_t('GIMNASIO')));
+      await t.pump(const Duration(milliseconds: 400));
+      final boton = find.byKey(const Key('tuAcademia'));
+      for (int i = 0; i < 25 && boton.evaluate().isEmpty; i++) {
+        await t.dragFrom(const Offset(180, 450), const Offset(0, -250));
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      await t.ensureVisible(boton);
+      await t.pumpAndSettle();
+      await t.tap(boton);
+      await t.pumpAndSettle();
+      await _sinDesbordes(t, montada ? 'academia montada' : 'academia');
+    });
+  }
+
   testWidgets('gimnasio: el selector de staff', (t) async {
     final Manager m = _mgr();
     await _montar(t, HomeScreen(manager: m));

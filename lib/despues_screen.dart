@@ -908,9 +908,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
         ]),
         const SizedBox(height: 8),
         Row(children: [
-          Switch(
+          Interruptor(
             value: _teMojas,
-            activeTrackColor: AppTheme.skin.primary,
             onChanged: (x) => setState(() => _teMojas = x),
           ),
           const SizedBox(width: 6),
@@ -1166,7 +1165,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
                 Tx(detalle, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
               ]),
             ),
-            Switch(key: key, value: si, activeThumbColor: AppTheme.skin.ink, onChanged: (x) => setState(() => cambia(x))),
+            Interruptor(key: key, value: si, onChanged: (x) => setState(() => cambia(x))),
           ]),
         );
     return PanelCard(
@@ -1301,10 +1300,9 @@ class _DespuesScreenState extends State<DespuesScreen> {
                   style: AppTheme.body(size: 11.5, color: AppColors.muted)),
             ]),
           ),
-          Switch(
+          Interruptor(
               key: const Key('programaDeSalud'),
               value: m.programaDeSalud,
-              activeThumbColor: AppTheme.skin.ink,
               onChanged: (x) => _hecho(() {
                     m.cambiarProgramaDeSalud(x);
                     return '';
@@ -1318,10 +1316,9 @@ class _DespuesScreenState extends State<DespuesScreen> {
                   style: AppTheme.body(size: 11.5, color: AppColors.muted)),
             ]),
           ),
-          Switch(
+          Interruptor(
               key: const Key('contenido'),
               value: m.contenidoActivo,
-              activeThumbColor: AppTheme.skin.ink,
               onChanged: (x) => _hecho(() {
                     m.cambiarContenido(x);
                     return '';
@@ -1900,10 +1897,9 @@ class _DespuesScreenState extends State<DespuesScreen> {
         ]),
         if (m.puedeHacerPpv)
           Row(children: [
-            Switch(
+            Interruptor(
               key: const Key('ppv'),
               value: _ppv,
-              activeTrackColor: AppTheme.skin.primary,
               onChanged: (x) => setState(() => _ppv = x),
             ),
             const SizedBox(width: 6),
@@ -1928,14 +1924,11 @@ class _DespuesScreenState extends State<DespuesScreen> {
             Builder(builder: (_) {
               final String? no = m.motivoParaNoProgramar(tipo, sede, dias);
               final (int, int) f = _fechaDentroDe(dias);
-              return ChoiceChip(
+              return ChipCinta(
+                dias == 0 ? 'Esta noche' : '${f.$1} ${_mesCorto(f.$2)}',
                 key: Key('fecha-$dias'),
-                label: Tx(dias == 0 ? 'Esta noche' : '${f.$1} ${_mesCorto(f.$2)}',
-                    style: AppTheme.body(size: 12, color: _dias == dias ? Colors.white : (no == null ? AppColors.text : AppColors.muted))),
-                selected: _dias == dias,
-                selectedColor: AppTheme.skin.primary,
-                backgroundColor: AppColors.surface,
-                onSelected: no == null ? (_) => setState(() => _dias = dias) : null,
+                elegida: _dias == dias,
+                onTap: no == null ? () => setState(() => _dias = dias) : null,
               );
             }),
         ]),
@@ -2212,18 +2205,18 @@ class _DespuesScreenState extends State<DespuesScreen> {
             for (final n in tuyos)
               Row(children: [
                 Expanded(child: Tx(n, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 12.5, color: AppColors.text))),
-                ChoiceChip(
+                ChipCinta(
+                  'Tú',
                   key: Key('esquinaTu-$n'),
-                  label: Tx('Tú', style: AppTheme.body(size: 11.5)),
-                  selected: e.esquinaPropia.contains(n),
-                  onSelected: m.puedesIrALaEsquinaDe(n) ? (_) => setState(() => m.irALaEsquinaEnTuEvento(n, true)) : null,
+                  elegida: e.esquinaPropia.contains(n),
+                  onTap: m.puedesIrALaEsquinaDe(n) ? () => setState(() => m.irALaEsquinaEnTuEvento(n, true)) : null,
                 ),
                 const SizedBox(width: 6),
-                ChoiceChip(
+                ChipCinta(
+                  'Tu ayudante',
                   key: Key('esquinaAyudante-$n'),
-                  label: Tx('Tu ayudante', style: AppTheme.body(size: 11.5)),
-                  selected: !e.esquinaPropia.contains(n),
-                  onSelected: (_) => setState(() => m.irALaEsquinaEnTuEvento(n, false)),
+                  elegida: !e.esquinaPropia.contains(n),
+                  onTap: () => setState(() => m.irALaEsquinaEnTuEvento(n, false)),
                 ),
               ]),
           ],
@@ -2471,10 +2464,9 @@ class _DespuesScreenState extends State<DespuesScreen> {
           ),
         if (p.equipo != EquipoDePromotora.ninguno)
           Row(children: [
-            Switch(
+            Interruptor(
               key: const Key('organizaElEquipo'),
               value: p.organizaElEquipo,
-              activeTrackColor: AppTheme.skin.primary,
               onChanged: (x) async {
                 m.dejarQueOrganiceElEquipo(x);
                 await _hecho('');
@@ -2497,9 +2489,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
       children: [
         for (final puesto in PuestoDePersonal.values)
           Row(children: [
-            Switch(
+            Interruptor(
               value: p.tiene(puesto),
-              activeTrackColor: AppTheme.skin.primary,
               onChanged: (x) async {
                 m.cambiarPersonal(puesto, x);
                 await _hecho('');
@@ -3494,9 +3485,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
               ),
               const SizedBox(width: 6),
               Column(children: [
-                Switch(
+                Interruptor(
                   value: a.ojeadoresFijos.contains(d.nombre),
-                  activeTrackColor: AppTheme.skin.primary,
                   onChanged: (x) async {
                     m.cambiarOjeadorFijo(d.nombre, x);
                     await _hecho('');

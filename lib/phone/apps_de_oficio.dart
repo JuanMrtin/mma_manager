@@ -125,10 +125,9 @@ class _AppImagenState extends _EstadoDeApp<AppImagen> {
         icono: Icons.self_improvement,
         children: [
           linea('Desconectar de las redes', 'Hasta la pelea: menos nervios, pero no ganas seguidores.',
-              trailing: Switch(
+              trailing: Interruptor(
                 key: const Key('desconexion'),
                 value: m.desconectadoDeRedes,
-                activeThumbColor: AppTheme.skin.ink,
                 onChanged: (x) => hecho(m.desconectarDeRedes(x)),
               )),
         ],
@@ -223,10 +222,9 @@ class _AppTuGimnasioState extends _EstadoDeApp<AppTuGimnasio> {
         children: [
           linea('Clases abiertas',
               '${m.sociosAhora} ${traducir('socios')} · ${fmtDinero(m.sociosAhora * kCuotaDeSocio)}/${traducir('mes')}. ${traducir('Quita algo de tiempo al establo (un 5%).')}',
-              trailing: Switch(
+              trailing: Interruptor(
                 key: const Key('clasesAbiertas'),
                 value: m.clasesAbiertas,
-                activeThumbColor: AppTheme.skin.ink,
                 onChanged: (x) => hecho(() {
                   m.cambiarClases(x);
                   return '';
@@ -354,9 +352,8 @@ class _AppContactosState extends _EstadoDeApp<AppContactos> {
                 child: Tx('${traducir('Community manager')}: ${fmtDinero(kSueldoDelCommunity)}/${traducir('mes')}',
                     style: AppTheme.body(size: 11.5, color: AppColors.muted)),
               ),
-              Switch(
+              Interruptor(
                 value: m.communityManagers.contains(f.name),
-                activeThumbColor: AppTheme.skin.ink,
                 onChanged: (x) => hecho(m.cambiarCommunity(f.name, x)),
               ),
             ]),
@@ -374,10 +371,9 @@ class _AppContactosState extends _EstadoDeApp<AppContactos> {
         icono: Icons.calculate,
         children: [
           linea('Asesor fiscal', '${fmtDinero(kSueldoDelAsesorFiscal)}/${traducir('mes')}: a tus clientes les queda más dinero y lo notan.',
-              trailing: Switch(
+              trailing: Interruptor(
                 key: const Key('asesorFiscal'),
                 value: m.asesorFiscal,
-                activeThumbColor: AppTheme.skin.ink,
                 onChanged: (x) => hecho(() {
                   m.cambiarAsesorFiscal(x);
                   return '';
@@ -427,10 +423,9 @@ class _AppDespachoState extends _EstadoDeApp<AppDespacho> {
               p.prestigio >= kPrestigioParaPatrocinadorPrincipal
                   ? '${fmtDinero(pagoDelPatrocinadorPrincipal(p.prestigio))} ${traducir('por la noche')}.'
                   : '${traducir('Pide')} $kPrestigioParaPatrocinadorPrincipal ${traducir('de prestigio')}.',
-              trailing: Switch(
+              trailing: Interruptor(
                 key: const Key('patrocinadorPrincipal'),
                 value: m.patrocinadorPrincipal,
-                activeThumbColor: AppTheme.skin.ink,
                 onChanged: p.prestigio < kPrestigioParaPatrocinadorPrincipal
                     ? null
                     : (x) => hecho(() {

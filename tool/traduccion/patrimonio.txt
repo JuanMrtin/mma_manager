@@ -615,3 +615,28 @@ PT: 1 mês
 ES: Hueco {0}
 EN: Slot {0}
 PT: Espaço {0}
+
+# Diseño: tu academia
+ES: Inversión
+EN: Investment
+PT: Investimento
+
+ES: Tienes
+EN: You have
+PT: Você tem
+
+ES: Nivel
+EN: Level
+PT: Nível
+
+ES: Al mes
+EN: Per month
+PT: Por mês
+
+ES: Entrenadores
+EN: Coaches
+PT: Treinadores
+
+ES: Instalaciones
+EN: Facilities
+PT: Instalações
