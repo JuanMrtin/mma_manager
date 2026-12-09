@@ -27,6 +27,7 @@ import 'save_game.dart';
 import 'widgets/pestana_quieta.dart';
 import 'widgets/mma_fighter_card.dart';
 import 'retirement_screen.dart';
+import 'patrimonio.dart';
 import 'despues_screen.dart';
 import 'noche.dart';
 import 'noche_screen.dart';
@@ -94,7 +95,7 @@ import 'phone/app_mensajes.dart';
 import 'phone/app_prensa.dart';
 import 'phone/apps_utiles.dart';
 import 'phone/estilo_apps.dart';
-import 'world_sim.dart' show puedePelear;
+import 'world_sim.dart' show puedePelear, CombateDeContender;
 import 'widgets/rueda_prensa_screen.dart';
 import 'widgets/tarjeta_oficial.dart';
 import 'traduccion/traducir.dart';
@@ -117,6 +118,7 @@ part 'home/tab_ranking.dart';
 part 'home/tarjetas.dart';
 part 'home/resultado.dart';
 part 'home/movil.dart';
+part 'home/app_patrimonio.dart';
 IconData facilityIconData(String iconName) {
   switch (iconName) {
     case 'sports_mma':        return Icons.sports_mma;
@@ -3401,7 +3403,7 @@ class _TutorialSheetState extends State<_TutorialSheet> {
         ('Escalera', 'IMAF → AFL → WOW/AKL → Selva/Shoto/DEPTH/Road → Furia/Hexa/Legado → Oktagen/M-2/Cage Warlords/KSV → ACL/Rizen/ONI/PFC → UFA.'),
         ('Rankings', 'Ganar te da ranking en tu liga. Empieza Sin Ranking (NR), sube al top 15 y eventualmente lucha por el cinturón.'),
         ('Contratos', 'Cada contrato tiene N peleas. Al acabarlo, la liga puede renovar (o no) según tu desempeño.'),
-        ('DWC', 'La Dan Whitmore Contender Series es tu pasaporte a la UFA. Una sola oportunidad en toda la carrera. Ganar = contrato automático.'),
+        ('DWC', 'La Dan Whitmore Contender Series es tu pasaporte a la UFA. No tiene plantilla: llama a los prospectos que vienen ganando, a ti también. Ganar = contrato automático; si pierdes, otra racha te puede dar otra oportunidad.'),
         ('Paciencia', 'No saltes demasiado rápido. Un récord sólido de 8-0 en una liga media pesa más que un 2-0 en una liga alta.'),
       ],
     },

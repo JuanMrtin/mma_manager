@@ -1,0 +1,457 @@
+# La Contender por méritos y el patrimonio (diciembre de 2026): la app
+# Patrimonio del móvil, la lista de los más ricos y el panel de la Contender
+# en el ranking.
+
+ES: La Dan Whitmore Contender Series es tu pasaporte a la UFA. No tiene plantilla: llama a los prospectos que vienen ganando, a ti también. Ganar = contrato automático; si pierdes, otra racha te puede dar otra oportunidad.
+EN: The Dan Whitmore Contender Series is your ticket to the UFA. It has no roster: it calls up prospects on a winning run, you included. Win = automatic contract; lose, and another run can earn you another shot.
+PT: A Dan Whitmore Contender Series é o seu passaporte para a UFA. Não tem elenco: chama os prospectos que vêm vencendo, você também. Vencer = contrato automático; se perder, outra sequência pode te dar outra chance.
+
+ES: {0} ({1}) se gana la UFA en la Contender: gana a {2} por {3} en el {4}.
+EN: {0} ({1}) earns a UFA deal at the Contender: beats {2} by {3} in round {4}.
+PT: {0} ({1}) conquista a UFA na Contender: vence {2} por {3} no {4}º round.
+
+ES: {0} se gana la UFA en la Contender tras ganar a {1}.
+EN: {0} earns a UFA deal at the Contender after beating {1}.
+PT: {0} conquista a UFA na Contender depois de vencer {1}.
+
+ES: Perdiste en {0}. No habrá contrato con la UFA por ahora. Vuelve a tu liga y encadena otra racha: la Contender puede volver a llamarte.
+EN: You lost at the {0}. No UFA contract for now. Go back to your league and string together another run: the Contender may call you again.
+PT: Você perdeu na {0}. Não haverá contrato com a UFA por enquanto. Volte para sua liga e emende outra sequência: a Contender pode voltar a te chamar.
+
+ES: Tú ya te la ganaste.
+EN: You already won it.
+PT: Você já a venceu.
+
+ES: Ya has peleado en la UFA: la Contender es para los que aún no han llegado.
+EN: You've already fought in the UFA: the Contender is for those who haven't made it yet.
+PT: Você já lutou na UFA: a Contender é para quem ainda não chegou.
+
+ES: Te la has ganado: si llama, es tu noche.
+EN: You've earned it: if they call, it's your night.
+PT: Você mereceu: se ligarem, é a sua noite.
+
+ES: Para que te llame: {0} victorias seguidas (llevas {1}).
+EN: To get the call: {0} wins in a row (you have {1}).
+PT: Para te chamarem: {0} vitórias seguidas (você tem {1}).
+
+ES: Para que te llame: cinco victorias en tu carrera (llevas {0}).
+EN: To get the call: five career wins (you have {0}).
+PT: Para te chamarem: cinco vitórias na carreira (você tem {0}).
+
+ES: Demasiadas derrotas para un prospecto: la Contender ya no te llamará.
+EN: Too many losses for a prospect: the Contender won't call you anymore.
+PT: Derrotas demais para um prospecto: a Contender não vai mais te chamar.
+
+ES: Cómo se entra
+EN: How you get in
+PT: Como se entra
+
+ES: No tiene plantilla. Cada verano llama a los prospectos que vienen ganando en las ligas por debajo de las grandes: dos victorias seguidas, cinco en la carrera y tres derrotas como mucho. El que gana firma con la UFA; el que pierde vuelve a su liga, y con otra racha puede volver.
+EN: It has no roster. Every summer it calls up the prospects on a winning run in the leagues below the majors: two wins in a row, five in their career and three losses at most. The winner signs with the UFA; the loser goes back to their league and, with another run, can come back.
+PT: Não tem elenco. Todo verão chama os prospectos que vêm vencendo nas ligas abaixo das grandes: duas vitórias seguidas, cinco na carreira e três derrotas no máximo. Quem vence assina com a UFA; quem perde volta para sua liga e, com outra sequência, pode voltar.
+
+ES: Ya la perdiste una vez.
+EN: You already lost it once.
+PT: Você já a perdeu uma vez.
+
+ES: Ya la has perdido {0} veces.
+EN: You've already lost it {0} times.
+PT: Você já a perdeu {0} vezes.
+
+ES: Aún no ha habido ninguna noche de la Contender en tu peso.
+EN: There hasn't been a Contender night in your weight class yet.
+PT: Ainda não houve nenhuma noite da Contender na sua categoria.
+
+ES: Las últimas noches
+EN: The latest nights
+PT: As últimas noites
+
+ES: Gana a {0} por {1} en el {2} y firma con la UFA
+EN: Beats {0} by {1} in round {2} and signs with the UFA
+PT: Vence {0} por {1} no {2}º round e assina com a UFA
+
+ES: Gana a {0} por {1} en el {2}, pero se queda sin contrato
+EN: Beats {0} by {1} in round {2}, but gets no contract
+PT: Vence {0} por {1} no {2}º round, mas fica sem contrato
+
+# ── El patrimonio ──
+
+ES: Patrimonio
+EN: Wealth
+PT: Patrimônio
+
+ES: Tu casa
+EN: Your home
+PT: Sua casa
+
+ES: Documental
+EN: Documentary
+PT: Documentário
+
+ES: Fundación
+EN: Foundation
+PT: Fundação
+
+ES: Ya tienes esa casa o una mejor.
+EN: You already have that home or a better one.
+PT: Você já tem essa casa ou uma melhor.
+
+ES: Te faltan {0} para {1}.
+EN: You're {0} short for {1}.
+PT: Faltam {0} para {1}.
+
+ES: Te faltan {0}.
+EN: You're {0} short.
+PT: Faltam {0}.
+
+ES: {0} se compra una mansión. Las revistas ya piden entrar.
+EN: {0} buys a mansion. The magazines are already asking to come in.
+PT: {0} compra uma mansão. As revistas já pedem para entrar.
+
+ES: Tu primera casa en propiedad
+EN: Your first home of your own
+PT: Sua primeira casa própria
+
+ES: Te mudas: {0}
+EN: You move: {0}
+PT: Você se muda: {0}
+
+ES: Vives de alquiler: no hay nada que vender.
+EN: You rent: there's nothing to sell.
+PT: Você mora de aluguel: não há nada para vender.
+
+ES: Vendes {0} por {1}. Vuelves al alquiler.
+EN: You sell your {0} for {1}. Back to renting.
+PT: Você vende {0} por {1}. Volta ao aluguel.
+
+ES: Ya lo tienes.
+EN: You already have it.
+PT: Você já tem.
+
+ES: Para eso hace falta {0}.
+EN: For that you need a {0}.
+PT: Para isso é preciso ter {0}.
+
+ES: Tus padres ya tienen su casa.
+EN: Your parents already have their home.
+PT: Seus pais já têm a casa deles.
+
+ES: Le compras la casa a tus padres
+EN: You buy your parents a home
+PT: Você compra a casa dos seus pais
+
+ES: {0} le compra una casa a sus padres. El vídeo de la sorpresa da la vuelta a las redes.
+EN: {0} buys their parents a home. The video of the surprise goes around social media.
+PT: {0} compra uma casa para os pais. O vídeo da surpresa roda as redes.
+
+ES: Tus padres ya tienen su casa. No hay pelea que se pague con eso: la moral, por las nubes.
+EN: Your parents have their home. No fight pays for that feeling: morale through the roof.
+PT: Seus pais já têm a casa deles. Nenhuma luta paga isso: o moral, lá em cima.
+
+ES: Para eso hace falta pareja.
+EN: For that you need a partner.
+PT: Para isso é preciso ter um par.
+
+ES: Con una pelea firmada, el viaje tendrá que esperar.
+EN: With a fight signed, the trip will have to wait.
+PT: Com uma luta assinada, a viagem vai ter que esperar.
+
+ES: Hace poco del último: dentro de {0} meses.
+EN: The last one was recently: in {0} months.
+PT: A última foi há pouco: daqui a {0} meses.
+
+ES: Unos días fuera con {0}. Vuelves descansado, y en casa se nota.
+EN: A few days away with {0}. You come back rested, and it shows at home.
+PT: Uns dias fora com {0}. Você volta descansado, e em casa se nota.
+
+ES: Tus hijos ya tienen su fondo.
+EN: Your children already have their fund.
+PT: Seus filhos já têm o fundo deles.
+
+ES: Un fondo para los estudios de tu hijo
+EN: A college fund for your child
+PT: Um fundo para os estudos do seu filho
+
+ES: Un fondo para los estudios de tus hijos
+EN: A college fund for your children
+PT: Um fundo para os estudos dos seus filhos
+
+ES: Sus estudios, pagados pase lo que pase en la jaula.
+EN: Their education, paid for whatever happens in the cage.
+PT: Os estudos deles, pagos aconteça o que acontecer no cage.
+
+ES: Este año ya lo hiciste: el que viene.
+EN: You already did it this year: next year.
+PT: Você já fez isso este ano: no próximo.
+
+ES: Nace tu fundación
+EN: Your foundation is born
+PT: Nasce a sua fundação
+
+ES: {0} pone en marcha su fundación: "{1}" es lo primero.
+EN: {0} launches their foundation: "{1}" comes first.
+PT: {0} lança sua fundação: "{1}" é o primeiro passo.
+
+ES: {0}. +{1} de reputación y +{2} seguidores.
+EN: {0}. +{1} reputation and +{2} followers.
+PT: {0}. +{1} de reputação e +{2} seguidores.
+
+ES: Nadie lo produce con menos de {0} seguidores.
+EN: Nobody produces it with fewer than {0} followers.
+PT: Ninguém produz com menos de {0} seguidores.
+
+ES: Ya tienes uno en marcha o hace poco del último.
+EN: You already have one running, or the last one was recent.
+PT: Você já tem um em andamento, ou o último foi há pouco.
+
+ES: Se estrena tu {0}
+EN: Your {0} premieres
+PT: Estreia o seu {0}
+
+ES: Se estrena "{0}", {1} sobre su carrera.
+EN: "{0}" premieres, a {1} about their career.
+PT: Estreia "{0}", {1} sobre a carreira.
+
+ES: {0}: +{1} seguidores. Durante un año cobrarás {2} al mes.
+EN: {0}: +{1} followers. For a year you'll earn {2} a month.
+PT: {0}: +{1} seguidores. Durante um ano você vai receber {2} por mês.
+
+ES: El más rico del MMA
+EN: The richest in MMA
+PT: O mais rico do MMA
+
+ES: {0} encabeza la lista de los más ricos del MMA.
+EN: {0} tops the list of the richest in MMA.
+PT: {0} lidera a lista dos mais ricos do MMA.
+
+ES: Entras en la lista de los más ricos del MMA
+EN: You make the list of the richest in MMA
+PT: Você entra na lista dos mais ricos do MMA
+
+ES: Puesto {0}
+EN: Number {0}
+PT: Posição {0}
+
+ES: {0} entra en la lista de los más ricos del MMA: puesto {1}.
+EN: {0} makes the list of the richest in MMA: number {1}.
+PT: {0} entra na lista dos mais ricos do MMA: posição {1}.
+
+ES: Piso de alquiler
+EN: Rented flat
+PT: Apartamento alugado
+
+ES: Pagas alquiler: el coste de vida, entero.
+EN: You pay rent: the full cost of living.
+PT: Você paga aluguel: o custo de vida inteiro.
+
+ES: Piso en propiedad
+EN: Flat of your own
+PT: Apartamento próprio
+
+ES: Sin alquiler: el coste de vida baja un 30%. Descansas algo mejor.
+EN: No rent: the cost of living drops 30%. You rest a bit better.
+PT: Sem aluguel: o custo de vida cai 30%. Você descansa um pouco melhor.
+
+ES: Casa con jardín
+EN: House with a garden
+PT: Casa com jardim
+
+ES: Descansas mejor y en casa se respira: la carrera pesa menos.
+EN: You rest better and home feels calmer: your career weighs less on it.
+PT: Você descansa melhor e em casa se respira: a carreira pesa menos.
+
+ES: Casa con gimnasio
+EN: House with a gym
+PT: Casa com academia
+
+ES: Recuperas mucho mejor y tu familia te tiene más cerca.
+EN: You recover much better and your family has you closer.
+PT: Você se recupera muito melhor e sua família te tem mais perto.
+
+ES: Mansión
+EN: Mansion
+PT: Mansão
+
+ES: La mejor recuperación, y la casa que sale en las revistas: seguidores cada mes.
+EN: The best recovery, and the house the magazines feature: followers every month.
+PT: A melhor recuperação, e a casa que sai nas revistas: seguidores todo mês.
+
+ES: Sauna
+EN: Sauna
+PT: Sauna
+
+ES: Descansas algo mejor cada día.
+EN: You rest a bit better every day.
+PT: Você descansa um pouco melhor todo dia.
+
+ES: Jaula y tatami en casa
+EN: Cage and mats at home
+PT: Cage e tatame em casa
+
+ES: Entrenas también en casa: más opciones de mejorar.
+EN: You train at home too: better chances to improve.
+PT: Você treina também em casa: mais chances de melhorar.
+
+ES: Cámara hiperbárica
+EN: Hyperbaric chamber
+PT: Câmara hiperbárica
+
+ES: Las lesiones se curan un tercio antes.
+EN: Injuries heal a third faster.
+PT: As lesões se curam um terço mais rápido.
+
+ES: Material para un club de barrio
+EN: Gear for a neighbourhood club
+PT: Material para um clube de bairro
+
+ES: Becas para chavales sin recursos
+EN: Scholarships for kids without means
+PT: Bolsas para jovens sem recursos
+
+ES: Un gimnasio para tu barrio
+EN: A gym for your neighbourhood
+PT: Uma academia para o seu bairro
+
+ES: Serie para redes
+EN: Social media series
+PT: Série para as redes
+
+ES: Serie en una plataforma
+EN: Streaming series
+PT: Série numa plataforma
+
+ES: Lo que vales
+EN: What you're worth
+PT: Quanto você vale
+
+ES: Dinero, tu casa a precio de venta y lo invertido.
+EN: Cash, your home at sale price and your investments.
+PT: Dinheiro, sua casa a preço de venda e o investido.
+
+ES: Puesto {0} en la lista de los más ricos del MMA
+EN: Number {0} on the list of the richest in MMA
+PT: Posição {0} na lista dos mais ricos do MMA
+
+ES: Puesto {0} en la lista de los más ricos del MMA: entran los diez primeros
+EN: Number {0} on the list of the richest in MMA: only the top ten make it
+PT: Posição {0} na lista dos mais ricos do MMA: entram os dez primeiros
+
+ES: Aún no cuentas en la lista de los más ricos del MMA
+EN: You don't count on the list of the richest in MMA yet
+PT: Você ainda não conta na lista dos mais ricos do MMA
+
+ES: Mantenimiento: {0} al mes
+EN: Upkeep: {0} a month
+PT: Manutenção: {0} por mês
+
+ES: {0} {1} al mes.
+EN: {0} {1} a month.
+PT: {0} {1} por mês.
+
+ES: El precio ya descuenta lo que te dan por la de ahora.
+EN: The price already takes off what you get for your current one.
+PT: O preço já desconta o que te dão pela atual.
+
+ES: Vender por {0}
+EN: Sell for {0}
+PT: Vender por {0}
+
+ES: Dentro de casa
+EN: Inside your home
+PT: Dentro de casa
+
+ES: Lo tienes
+EN: Owned
+PT: Você tem
+
+ES: Hace falta {0}.
+EN: Needs a {0}.
+PT: É preciso ter {0}.
+
+ES: La casa de tus padres
+EN: Your parents' home
+PT: A casa dos seus pais
+
+ES: Ya la tienen.
+EN: They already have it.
+PT: Eles já têm.
+
+ES: Una vez en la carrera: la moral por las nubes y algo de fama.
+EN: Once in a career: morale through the roof and some fame.
+PT: Uma vez na carreira: o moral lá em cima e um pouco de fama.
+
+ES: Unos días fuera con {0}
+EN: A few days away with {0}
+PT: Uns dias fora com {0}
+
+ES: Con una pelea firmada, tendrá que esperar.
+EN: With a fight signed, it will have to wait.
+PT: Com uma luta assinada, vai ter que esperar.
+
+ES: El próximo, dentro de {0} meses.
+EN: The next one, in {0} months.
+PT: O próximo, daqui a {0} meses.
+
+ES: Baja mucho la tensión en casa y descansas.
+EN: Eases the tension at home a lot, and you rest.
+PT: Baixa muito a tensão em casa e você descansa.
+
+ES: Los estudios de tus hijos
+EN: Your children's education
+PT: Os estudos dos seus filhos
+
+ES: Pagados pase lo que pase.
+EN: Paid for, whatever happens.
+PT: Pagos, aconteça o que acontecer.
+
+ES: Un fondo por hijo: en casa se respira.
+EN: One fund per child: home feels calmer.
+PT: Um fundo por filho: em casa se respira.
+
+ES: Tu fundación
+EN: Your foundation
+PT: Sua fundação
+
+ES: Has donado {0} en tu carrera.
+EN: You've donated {0} in your career.
+PT: Você doou {0} na sua carreira.
+
+ES: Una de cada tamaño al año: reputación, seguidores y prensa.
+EN: One of each size a year: reputation, followers and press.
+PT: Uma de cada tamanho por ano: reputação, seguidores e imprensa.
+
+ES: +{0} de reputación, +{1} seguidores
+EN: +{0} reputation, +{1} followers
+PT: +{0} de reputação, +{1} seguidores
+
+ES: Este año ya: el que viene.
+EN: Done this year: next year.
+PT: Este ano já: no próximo.
+
+ES: Tu documental
+EN: Your documentary
+PT: Seu documentário
+
+ES: {0}: {1} al mes durante {2} meses más.
+EN: {0}: {1} a month for {2} more months.
+PT: {0}: {1} por mês durante mais {2} meses.
+
+ES: Se paga por adelantado y devuelve durante un año según tus seguidores: con los justos, pierdes dinero.
+EN: You pay up front and it pays back over a year depending on your followers: with just enough, you lose money.
+PT: Paga-se adiantado e devolve durante um ano conforme seus seguidores: com os justos, você perde dinheiro.
+
+ES: Hacen falta {0} seguidores.
+EN: Needs {0} followers.
+PT: São precisos {0} seguidores.
+
+ES: Devolvería unos {0} en un año.
+EN: Would pay back about {0} in a year.
+PT: Devolveria uns {0} em um ano.
+
+ES: Los más ricos del MMA
+EN: The richest in MMA
+PT: Os mais ricos do MMA
+
+ES: Lo de los demás es una estimación de la prensa: bolsas, cinturones y marcas.
+EN: Everyone else's figure is a press estimate: purses, belts and sponsors.
+PT: O dos outros é uma estimativa da imprensa: bolsas, cinturões e marcas.

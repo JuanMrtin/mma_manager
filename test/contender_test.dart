@@ -9,6 +9,7 @@ import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/save_game.dart';
+import 'package:mma_manager/world_sim.dart';
 
 Manager _m() {
   final yo = Fighter(
@@ -104,5 +105,129 @@ void main() {
   test('el contrato de la Contender no se negocia', () {
     final m = _m();
     expect(Manager.sePuedeNegociar(_ofertaDeLaContender(m)), isFalse);
+  });
+
+  // El jugador (diciembre de 2026): "algunos peleadores pone que son del
+  // Contender Series, eso no es así; los que pelean ahí, que sea porque se lo
+  // merecen y entran o no, igual que nosotros; puedes hacer más de un Contender
+  // si el primero lo pierdes y vuelves a tener una buena racha".
+  test('nadie es de la Contender: la base vuelve a ligas de su nivel', () {
+    final base = generateDatabase();
+    final int enLaBase = base.where((f) => ligaDeEtiqueta(f.leagueTag) == 'DWC').length;
+    expect(enLaBase, greaterThan(0), reason: 'la base trae gente de la Contender');
+    final m = _m();
+    expect(m.mundo.where((f) => ligaDeEtiqueta(f.leagueTag) == 'DWC'), isEmpty);
+    expect(m.objetivosMundo.keys.where((k) => k.startsWith('DWC|')), isEmpty);
+    // Una partida de antes, con plazas de la Contender guardadas, también.
+    final m2 = Manager(name: 'P', currentFighter: m.currentFighter)
+      ..objetivosMundo = {'DWC|Lightweight (155 lbs)': 12, ...m.objetivosMundo}
+      ..initGlobalFighters(generateDatabase());
+    expect(m2.mundo.where((f) => ligaDeEtiqueta(f.leagueTag) == 'DWC'), isEmpty);
+    expect(m2.objetivosMundo.keys.where((k) => k.startsWith('DWC|')), isEmpty);
+  });
+
+  test('el rival de la Contender también se la ha ganado, y viene de su liga', () {
+    final m = _m();
+    final mundo = m.mundo;
+    // Unos cuantos prospectos que vienen ganando en el peso del jugador.
+    int puestos = 0;
+    for (final f in mundo.where((f) => f.weightClass == m.currentFighter.weightClass)) {
+      final String? acr = ligaDeEtiqueta(f.leagueTag);
+      final liga = availableLeagues.where((l) => l.acronym == acr).firstOrNull;
+      if (!ligaDeCanteraParaLaContender(liga) || f.rank == 0) continue;
+      f
+        ..age = 25
+        ..wins = 7
+        ..losses = 1
+        ..winStreak = 3
+        ..history.clear();
+      if (++puestos >= 6) break;
+    }
+    for (int i = 0; i < 20; i++) {
+      final dwc = availableLeagues.firstWhere((l) => l.acronym == 'DWC');
+      final r = m.rivalDeLaContender(dwc, Random(i));
+      expect(meritoParaLaContender(r), isTrue, reason: '${r.name} ${r.wins}-${r.losses} racha ${r.winStreak}');
+      expect(ligaDeEtiqueta(r.leagueTag), isNot('DWC'));
+    }
+  });
+
+  test('perder la Contender no cierra la puerta: hace falta otra racha, más larga', () {
+    FightRecord pelea(String r, String liga) =>
+        FightRecord(opponentName: 'X', result: r, method: 'DEC', round: 3, leagueName: liga);
+    final m = _m();
+    final f = m.currentFighter;
+    f.history
+      ..clear()
+      ..addAll([pelea('W', 'Cage Warlords'), pelea('W', 'Cage Warlords'), pelea('L', nombreDeLaContender),
+                pelea('W', 'Cage Warlords'), pelea('W', 'Cage Warlords')]);
+    f.winStreak = 2;
+    f.losses = 2;
+    expect(m.contendersPerdidas, 1);
+    expect(m.puedeIrALaContender, isFalse, reason: 'tras perderla, dos seguidas no bastan');
+    f.history.insert(0, pelea('W', 'Cage Warlords'));
+    f.winStreak = 3;
+    expect(m.puedeIrALaContender, isTrue, reason: 'con tres seguidas, otra oportunidad');
+    // Quien la gana ya está en la UFA: no vuelve.
+    f.history.insert(0, pelea('W', nombreDeLaContender));
+    f.winStreak = 4;
+    expect(m.ganasteLaContender, isTrue);
+    expect(m.puedeIrALaContender, isFalse);
+  });
+
+  test('cada año el mundo tiene su Contender, y quien gana firma con la UFA', () {
+    final m = _m();
+    final mundo = m.mundo;
+    final List<Fighter> dignos = mundo.where(meritoParaLaContender).toList();
+    final noches = temporadaDeLaContender(
+      mundo: mundo,
+      pesosConUfa: {for (final f in mundo) if (f.leagueTag == 'UFA') f.weightClass},
+      intocables: const {},
+      rng: Random(7),
+      ano: 2027,
+    );
+    expect(noches, isNotEmpty);
+    for (final c in noches) {
+      final g = mundo.firstWhere((f) => f.name == c.ganador);
+      final p = mundo.firstWhere((f) => f.name == c.perdedor);
+      expect(dignos.contains(g) && dignos.contains(p), isTrue, reason: 'los dos se la habían ganado');
+      expect(g.history.first.leagueName, nombreDeLaContender);
+      expect(g.history.first.result, 'W');
+      expect(p.history.first.result, 'L');
+      expect(c.ligaGanador, isNot('DWC'));
+    }
+    // Dentro del año del mundo: el ganador acaba en la UFA, el perdedor no.
+    final balance = simularAno(
+      mundo: mundo,
+      objetivos: m.objetivosMundo,
+      intocables: const {},
+      yaRegistradosFuera: const {},
+      rng: Random(11),
+      ano: 2028,
+    );
+    expect(balance.contender, isNotEmpty);
+    expect(balance.contender.where((c) => c.contrato), isNotEmpty, reason: 'alguno firma');
+    for (final c in balance.contender) {
+      final g = mundo.where((f) => f.name == c.ganador).firstOrNull;
+      if (g != null && c.contrato) expect(ligaDeEtiqueta(g.leagueTag), 'UFA', reason: c.ganador);
+      if (g != null && !c.contrato) expect(ligaDeEtiqueta(g.leagueTag), isNot('UFA'), reason: c.ganador);
+    }
+    expect(mundo.where((f) => ligaDeEtiqueta(f.leagueTag) == 'DWC'), isEmpty);
+  });
+
+  test('si te gana en la Contender, tu rival firma con la UFA; y la noche se recuerda', () async {
+    final m = _m();
+    final oferta = _ofertaDeLaContender(m);
+    final rival = m.delMundo(oferta.rival!.name)!;
+    m.acceptLeagueOffer();
+    m.currentFighter.history.insert(
+        0, FightRecord(opponentName: rival.name, result: 'L', method: 'KO', round: 2, leagueName: nombreDeLaContender));
+    m.evaluateContractRenewal(1);
+    expect(ligaDeEtiqueta(rival.leagueTag), 'UFA');
+    expect(m.contenderDelMundo.first.ganador, rival.name);
+    expect(m.contenderDelMundo.first.jugador, isTrue);
+    expect(m.currentLeague, isNull);
+    await SaveGame.save(m);
+    final c = (await SaveGame.load())!;
+    expect(c.contenderDelMundo.first.ganador, rival.name);
   });
 }

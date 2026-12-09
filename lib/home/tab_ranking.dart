@@ -97,11 +97,13 @@ extension _TabRanking on _HomeScreenState {
                 margin: const EdgeInsets.only(bottom: AppSpace.md),
                 onTap: () => _abrirHistoriaCinturon(liga, f),
               ),
-            if (ranking.isEmpty)
+            if (liga.acronym == 'DWC')
+              ..._panelContender(f)
+            else if (ranking.isEmpty)
               OctaCard(
                 child: EmptyNote(
                   icono: Icons.leaderboard,
-                  texto: (liga.acronym == 'DWC' || liga.acronym == 'IMAF')
+                  texto: liga.acronym == 'IMAF'
                       ? 'Esta competición no tiene ranking: se entra por invitación.'
                       : 'No hay peleadores en esta liga para tu categoría.',
                 ),
@@ -118,6 +120,80 @@ extension _TabRanking on _HomeScreenState {
         ),
       ),
     ]);
+  }
+
+  /// La Contender no tiene plantilla: cómo se entra, cómo lo llevas tú y
+  /// quién se la ha ganado en tu peso.
+  List<Widget> _panelContender(Fighter f) {
+    final m = widget.manager;
+    final List<CombateDeContender> noches =
+        m.contenderDelMundo.where((c) => c.peso == f.weightClass).take(16).toList();
+    final int racha = switch (m.contendersPerdidas) { 0 => 2, 1 => 3, _ => 4 };
+    final (String estado, Color color) = m.ganasteLaContender
+        ? ('Tú ya te la ganaste.', AppColors.success)
+        : m.estuvisteEnLaUfa
+            ? ('Ya has peleado en la UFA: la Contender es para los que aún no han llegado.', AppColors.muted)
+            : m.puedeIrALaContender
+                ? ('Te la has ganado: si llama, es tu noche.', AppColors.success)
+                : f.winStreak < racha
+                    ? ('Para que te llame: $racha victorias seguidas (llevas ${f.winStreak}).', AppColors.gold)
+                    : f.wins < 5
+                        ? ('Para que te llame: cinco victorias en tu carrera (llevas ${f.wins}).', AppColors.gold)
+                        : ('Demasiadas derrotas para un prospecto: la Contender ya no te llamará.', AppColors.muted);
+    return [
+      OctaCard(
+        key: const Key('panelContender'),
+        margin: const EdgeInsets.only(bottom: AppSpace.md),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Tx('Cómo se entra', style: AppTheme.body(size: 15, color: AppColors.text, weight: FontWeight.w800)),
+          const SizedBox(height: 6),
+          Tx('No tiene plantilla. Cada verano llama a los prospectos que vienen ganando en las ligas por debajo de las '
+              'grandes: dos victorias seguidas, cinco en la carrera y tres derrotas como mucho. El que gana firma con '
+              'la UFA; el que pierde vuelve a su liga, y con otra racha puede volver.',
+              style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+          const SizedBox(height: 10),
+          Tx(estado, style: AppTheme.body(size: 13, color: color, weight: FontWeight.w700)),
+          if (m.contendersPerdidas > 0) ...[
+            const SizedBox(height: 4),
+            Tx(m.contendersPerdidas == 1 ? 'Ya la perdiste una vez.' : 'Ya la has perdido ${m.contendersPerdidas} veces.',
+                style: AppTheme.body(size: 12, color: AppColors.muted)),
+          ],
+        ]),
+      ),
+      OctaCard(
+        child: noches.isEmpty
+            ? const EmptyNote(icono: Icons.star_outline, texto: 'Aún no ha habido ninguna noche de la Contender en tu peso.')
+            : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Tx('Las últimas noches', style: AppTheme.body(size: 15, color: AppColors.text, weight: FontWeight.w800)),
+                const SizedBox(height: 6),
+                for (final c in noches) _filaContender(c),
+              ]),
+      ),
+    ];
+  }
+
+  Widget _filaContender(CombateDeContender c) {
+    String siglas(String acr) => availableLeagues.where((l) => l.acronym == acr).firstOrNull?.siglas ?? acr;
+    final String de = c.ligaGanador.isEmpty ? '' : ' (${siglas(c.ligaGanador)})';
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        SizedBox(
+          width: 42,
+          child: Tx('${c.ano}', style: AppTheme.stat(size: 13, color: c.jugador ? AppTheme.skin.ink : AppColors.muted)),
+        ),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Tx('${c.ganador}$de, ${c.record}',
+                style: AppTheme.body(size: 13, color: c.jugador ? AppTheme.skin.ink : AppColors.text, weight: FontWeight.w700)),
+            Tx(c.contrato
+                    ? 'Gana a ${c.perdedor} por ${c.metodo} en el ${c.asalto} y firma con la UFA'
+                    : 'Gana a ${c.perdedor} por ${c.metodo} en el ${c.asalto}, pero se queda sin contrato',
+                style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+          ]),
+        ),
+      ]),
+    );
   }
 
   /// Lo último del mercado de promotoras (lib/mercado.dart).
@@ -290,6 +366,7 @@ extension _TabRanking on _HomeScreenState {
     final bool sel = l == activa;
     final skin = PromoSkin.of(l.acronym);
     return Padding(
+      key: Key('chipLiga-${l.acronym}'),
       padding: const EdgeInsets.only(right: 6),
       child: Pressable(
         sonido: Sfx.select,

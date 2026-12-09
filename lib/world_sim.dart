@@ -241,6 +241,212 @@ class BalanceAnual {
 
   /// Fichajes con destino, para las noticias: [fighter, liga destino].
   final Map<Fighter, League> destinos = {};
+
+  /// Las noches de la Contender del año (los ganadores ya están en la UFA).
+  final List<CombateDeContender> contender = [];
+}
+
+// ── LA CONTENDER ─────────────────────────────────────────────────────────────
+//
+// El jugador (diciembre de 2026): "algunos peleadores pone que son del Contender
+// Series, eso no es así; los que pelean ahí, que sea porque se lo merecen y
+// entran o no, igual que nosotros". La Contender no tiene plantilla: cada año
+// invita a los prospectos que vienen ganando en las ligas por debajo de las
+// grandes, los empareja por nivel y el que gana firma con la UFA. El que pierde
+// vuelve a su liga, y con otra racha puede volver a intentarlo.
+
+/// Combates de la Contender por peso y año en el mundo (la de verdad, unos
+/// cincuenta al año entre todos los pesos).
+const int kNochesDeContenderPorPeso = 4;
+
+/// Las Contender que se recuerdan en la partida (la pestaña del ranking).
+const int kContenderGuardadas = 160;
+
+/// Un combate de la Contender, del mundo o del jugador.
+class CombateDeContender {
+  final int ano;
+  final String peso;
+  final String ganador;
+  final String perdedor;
+
+  /// La liga de la que venía cada uno.
+  final String ligaGanador;
+  final String ligaPerdedor;
+  final String metodo;
+  final int asalto;
+
+  /// El récord del ganador después de la pelea.
+  final String record;
+
+  /// Si fue la del jugador.
+  final bool jugador;
+
+  /// Si el ganador firmó con la UFA. Como en la de verdad, no siempre: si su
+  /// liga ya ha perdido este año a todos los que puede soltar, se queda.
+  final bool contrato;
+
+  const CombateDeContender({
+    required this.ano,
+    required this.peso,
+    required this.ganador,
+    required this.perdedor,
+    required this.ligaGanador,
+    required this.ligaPerdedor,
+    required this.metodo,
+    required this.asalto,
+    required this.record,
+    this.jugador = false,
+    this.contrato = true,
+  });
+
+  CombateDeContender sinContrato() => CombateDeContender(
+      ano: ano, peso: peso, ganador: ganador, perdedor: perdedor, ligaGanador: ligaGanador,
+      ligaPerdedor: ligaPerdedor, metodo: metodo, asalto: asalto, record: record, jugador: jugador, contrato: false);
+
+  List<Object> toRow() =>
+      [ano, peso, ganador, perdedor, ligaGanador, ligaPerdedor, metodo, asalto, record, jugador ? 1 : 0, contrato ? 1 : 0];
+
+  static CombateDeContender? fromRow(Object? raw) {
+    if (raw is! List || raw.length < 10) return null;
+    return CombateDeContender(
+      ano: (raw[0] as num).toInt(),
+      peso: raw[1] as String,
+      ganador: raw[2] as String,
+      perdedor: raw[3] as String,
+      ligaGanador: raw[4] as String,
+      ligaPerdedor: raw[5] as String,
+      metodo: raw[6] as String,
+      asalto: (raw[7] as num).toInt(),
+      record: raw[8] as String,
+      jugador: raw[9] == 1,
+      contrato: raw.length < 11 || raw[10] == 1,
+    );
+  }
+}
+
+/// El nombre de la Contender, como queda en los historiales.
+String get nombreDeLaContender =>
+    availableLeagues.where((l) => l.acronym == 'DWC').firstOrNull?.name ?? 'Contender Series';
+
+String get _nombreDeLaUfa => availableLeagues.where((l) => l.acronym == 'UFA').firstOrNull?.name ?? 'UFA';
+
+/// Si la liga es de las que mandan gente a la Contender: con nombre, pero por
+/// debajo de las grandes (de ahí no se va a una prueba: se ficha directamente).
+bool ligaDeCanteraParaLaContender(League? l) =>
+    l != null && !const {'UFA', 'DWC', 'IMAF'}.contains(l.acronym) && l.prestige >= 12 && l.prestige < 75;
+
+/// Si un peleador del mundo se ha ganado la llamada de la Contender: lo mismo
+/// que se le pide al jugador (`Manager.puedeIrALaContender`). Viene ganando (dos
+/// seguidas como poco), lleva cinco victorias y no más de tres derrotas, es
+/// joven, no es campeón (defiende su cinturón) y nunca ha peleado en la UFA.
+/// De quien aún no tiene historial (la base, el primer año) no se sabe la
+/// racha: le vale un récord de prospecto de verdad, dos derrotas como mucho.
+bool meritoParaLaContender(Fighter f) {
+  if (f.rank == 0 || f.age > 31 || f.wins < 5 || f.losses > 3) return false;
+  if (f.history.isEmpty && f.winStreak == 0) {
+    if (f.losses > 2) return false;
+  } else if (f.winStreak < 2 || (f.history.isNotEmpty && f.history.first.result != 'W')) {
+    return false;
+  }
+  final String ufa = _nombreDeLaUfa;
+  if (f.history.any((r) => r.leagueName == ufa)) return false;
+  final String? acr = ligaDeEtiqueta(f.leagueTag);
+  return ligaDeCanteraParaLaContender(availableLeagues.where((l) => l.acronym == acr).firstOrNull);
+}
+
+/// La Contender del año en el mundo: en cada peso con UFA, los que más lo
+/// merecen, emparejados por nivel (el mejor con el segundo, el tercero con el
+/// cuarto...). Apunta las peleas en los dos historiales; quien gana queda
+/// devuelto en la lista, y quien lo llama lo sube a la UFA.
+List<CombateDeContender> temporadaDeLaContender({
+  required List<Fighter> mundo,
+  required Set<String> pesosConUfa,
+  required Set<String> intocables,
+  required Random rng,
+  int ano = 0,
+  int porPeso = kNochesDeContenderPorPeso,
+}) {
+  final String nombre = nombreDeLaContender;
+  final Map<String, List<Fighter>> candidatos = {};
+  for (final f in mundo) {
+    if (intocables.contains(f.name) || !pesosConUfa.contains(f.weightClass)) continue;
+    if (meritoParaLaContender(f)) candidatos.putIfAbsent(f.weightClass, () => []).add(f);
+  }
+  final List<CombateDeContender> out = [];
+  candidatos.forEach((peso, lista) {
+    double merito(Fighter f) => nivelDe(f) + f.winStreak.clamp(0, 6) * 0.5 + (f.age <= 26 ? 1 : 0);
+    lista.sort((a, b) => merito(b).compareTo(merito(a)));
+    for (int k = 0; k + 1 < lista.length && k ~/ 2 < porPeso; k += 2) {
+      final Fighter a = lista[k], b = lista[k + 1];
+      final int mes = 8 + (k ~/ 2) % 3; // de agosto a octubre, como la de verdad
+      final PeleaRapida p = pelearRapido(a, b, rng, ano: ano, mes: mes);
+      final Fighter g = p.ganaA ? a : b, l = p.ganaA ? b : a;
+      g.wins++;
+      g.winStreak++;
+      if (p.metodo == 'KO') g.kos++;
+      if (p.metodo == 'SUB') g.subs++;
+      l.losses++;
+      l.winStreak = 0;
+      if (isKoMethod(p.metodo) && rng.nextInt(100) < (l.age >= 30 ? 70 : 45)) l.chin = max(30, l.chin - 1);
+      final String ligaG = ligaDeEtiqueta(g.leagueTag) ?? '', ligaL = ligaDeEtiqueta(l.leagueTag) ?? '';
+      if (ano > 0) {
+        anotarPelea(g, FightRecord(opponentName: l.name, result: 'W', method: p.metodo, round: p.asalto,
+            leagueName: nombre, ano: ano, mes: mes));
+        anotarPelea(l, FightRecord(opponentName: g.name, result: 'L', method: p.metodo, round: p.asalto,
+            leagueName: nombre, ano: ano, mes: mes));
+      }
+      out.add(CombateDeContender(
+        ano: ano,
+        peso: peso,
+        ganador: g.name,
+        perdedor: l.name,
+        ligaGanador: ligaG,
+        ligaPerdedor: ligaL,
+        metodo: p.metodo,
+        asalto: p.asalto,
+        record: '${g.wins}-${g.losses}${g.draws > 0 ? '-${g.draws}' : ''}',
+      ));
+    }
+  });
+  return out;
+}
+
+/// Saca de la Contender a quien la base o una partida de antes tenía en ella
+/// como si fuera su liga: cada uno va a la liga de cantera de su peso cuyo nivel
+/// mejor le cuadra (sin pasarse por arriba). Devuelve cuántos se han movido.
+/// Quita también las plazas de la Contender de [objetivos] y [niveles].
+int sacarDeLaContender(List<Fighter> mundo,
+    {required Map<String, int> objetivos, Map<String, double>? niveles, bool Function(League)? activa}) {
+  final List<League> cantera = [
+    for (final l in availableLeagues)
+      if (ligaDeCanteraParaLaContender(l) && (activa == null || activa(l))) l,
+  ];
+  final Map<String, double> nivel = niveles ?? nivelesDeDivision(mundo);
+  int movidos = 0;
+  for (final f in mundo) {
+    if (ligaDeEtiqueta(f.leagueTag) != 'DWC') continue;
+    final double n = nivelDe(f);
+    League? mejor;
+    double mejorDistancia = double.infinity;
+    for (final l in cantera) {
+      final String k = '${l.acronym}|${f.weightClass}';
+      if (!objetivos.containsKey(k)) continue;
+      final double suya = nivel[k] ?? nivel[l.acronym] ?? 70;
+      // Mejor una liga un poco por debajo que una por encima de su nivel.
+      final double d = (suya - n).abs() + (suya > n ? (suya - n) : 0);
+      if (d < mejorDistancia) {
+        mejorDistancia = d;
+        mejor = l;
+      }
+    }
+    if (mejor == null) continue;
+    f.leagueTag = etiquetaPrincipal(mejor.acronym);
+    f.rank = 99;
+    movidos++;
+  }
+  objetivos.removeWhere((k, _) => k.startsWith('DWC|'));
+  niveles?.removeWhere((k, _) => k == 'DWC' || k.startsWith('DWC|'));
+  return movidos;
 }
 
 /// Retirado notable, para que el mundo tenga memoria.
@@ -795,6 +1001,7 @@ BalanceAnual simularAno({
   //      otros". Van a la siguiente liga con su peso; sus huecos los cubren los
   //      fichajes de abajo.
   final int iUfa = escalera.indexWhere((l) => l.acronym == 'UFA');
+
   if (iUfa > 0) {
     for (final e in porDivision.entries) {
       if (!e.key.startsWith('UFA|')) continue;
@@ -928,6 +1135,38 @@ BalanceAnual simularAno({
     final int yaVan = yaElegidos.where((g) => origenDe(g) == o).length;
     if (aUnaGrande && deRegional(f) && (saltosArriba[o] ?? 0) + yaVan >= 1) return false;
     return (salidas[o] ?? 0) + yaVan < topeDeSalidas(f);
+  }
+
+  // 4·C. La Contender del año: los que se la han ganado, y el que gana, a la
+  //      UFA si su liga aún puede soltarlo este año (como en la de verdad, no
+  //      todos los ganadores firman). Antes de los fichajes, que ya cuentan
+  //      con ellos.
+  final League? ufa = ligaPorAcronimo['UFA'];
+  if (ufa != null) {
+    final noches = temporadaDeLaContender(
+      mundo: [for (final f in mundo) if (!yaMovidos.contains(f)) f],
+      pesosConUfa: {
+        for (final k in objetivos.keys)
+          if (k.startsWith('UFA|')) k.substring(4),
+      },
+      intocables: intocables,
+      rng: rng,
+      ano: ano,
+    );
+    for (final c in noches) {
+      final Fighter? g = (porPeso[c.peso] ?? const <Fighter>[]).where((f) => f.name == c.ganador).firstOrNull;
+      if (g == null || yaMovidos.contains(g) || !puedeSalir(g, const [], aUnaGrande: true)) {
+        balance.contender.add(c.sinContrato());
+        continue;
+      }
+      final String o = origenDe(g);
+      salidas[o] = (salidas[o] ?? 0) + 1;
+      if (deRegional(g)) saltosArriba[o] = (saltosArriba[o] ?? 0) + 1;
+      cuenta[o] = (cuenta[o] ?? 1) - 1;
+      cuenta['UFA|${c.peso}'] = (cuenta['UFA|${c.peso}'] ?? 0) + 1;
+      mover(g, ufa, fichaje: true);
+      balance.contender.add(c);
+    }
   }
 
   for (int i = escalera.length - 1; i >= 1; i--) {
@@ -1145,25 +1384,16 @@ BalanceAnual simularAno({
       // arriba y se quedaban con las sobras.
       final int bajoMinimo0 = minimoDePlantilla(clave) - (cuenta[clave] ?? 0);
       int bajoMinimo = max(bajoMinimo0, (objetivo * 0.88).ceil() - (cuenta[clave] ?? 0));
-      //
-      // La Contender (DWC) no está en la escalera: como la de verdad, prueba a
-      // prospectos de las regionales y de las medianas, jóvenes y con buen
-      // récord. Antes se llenaba solo con inventados: la mitad de su gente a
-      // los seis años.
       if (bajoMinimo > 0) {
-        final bool contender = liga.acronym == 'DWC';
-        final int iLiga = contender ? escalera.length : escalera.indexWhere((l) => l.acronym == liga.acronym);
+        final int iLiga = escalera.indexWhere((l) => l.acronym == liga.acronym);
         final bool urge = bajoMinimo0 > 0;
         final double liston = nivelDeEntrada(clave) - (urge ? 10 : 5);
         final List<Fighter> reales = [
           for (int j = iLiga - 1; j >= 0; j--)
-            if (contender
-                ? escalera[j].prestige >= 12 && escalera[j].prestige < 75
-                : escalera[j].prestige >= (urge ? 12 : 28))
+            if (escalera[j].prestige >= (urge ? 12 : 28))
               for (final tag in kEtiquetasPorLiga[escalera[j].acronym] ?? [escalera[j].acronym])
                 for (final f in porDivision['$tag|${partes[1]}'] ?? const <Fighter>[])
                   if (!yaMovidos.contains(f) && f.rank != 0 && f.age <= 33 && recordParaFichar(f, liga) &&
-                      (!contender || (f.age <= 29 && f.wins >= 4 && f.losses <= 2)) &&
                       nivelDe(f) >= liston &&
                       (cuenta[origenDe(f)] ?? 0) > (objetivos[origenDe(f)] ?? 0) * 0.85)
                     f,
@@ -1274,7 +1504,8 @@ Map<String, int> objetivosDeDivision(List<Fighter> mundo) {
   final Map<String, int> out = {};
   for (final f in mundo) {
     final String? a = ligaDeEtiqueta(f.leagueTag);
-    if (a == null) continue;
+    // La Contender no tiene plantilla: es una noche a la que se llega por méritos.
+    if (a == null || a == 'DWC') continue;
     final k = '$a|${f.weightClass}';
     out[k] = (out[k] ?? 0) + 1;
   }

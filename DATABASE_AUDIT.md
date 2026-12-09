@@ -7369,3 +7369,66 @@ Qué cambió, en `lib/world_sim.dart`:
 
 La UFA pierde unos cien peleadores de plantilla en veinte años: hay menos gente con récord para subir. Sigue por
 encima del 80% de la de partida (`test/records_realistas_test.dart`).
+
+## La Contender por méritos y el patrimonio (9 de diciembre de 2026)
+
+### La Contender
+
+El jugador: "algunos peleadores pone que son del Contender Series, eso no es así; los que pelean ahí, que sea
+porque se lo merecen y entran o no, igual que nosotros; puedes hacer más de un Contender si el primero lo
+pierdes y vuelves a tener una buena racha".
+
+- **Nadie es de la Contender.** La base trae gente con la etiqueta `DWCS`; al montar el mundo (también al
+  cargar una partida de antes) `sacarDeLaContender` lleva a cada uno a la liga de cantera de su peso cuyo nivel
+  mejor le cuadra, y las plazas `DWC|peso` desaparecen de los objetivos. La base no se toca.
+- **Se entra por méritos, con la misma regla que el jugador** (`meritoParaLaContender`): dos victorias
+  seguidas, cinco en la carrera, tres derrotas como mucho, 31 años o menos, sin cinturón, nunca en la UFA y
+  desde una liga con nombre por debajo de las grandes (prestigio 12 a 74). Sin historial (la base, el primer
+  año), dos derrotas como mucho.
+- **Cada año, en el cierre del mundo** (`temporadaDeLaContender`, paso 4·C de `simularAno`): en cada peso con
+  UFA, los ocho que más lo merecen, emparejados por nivel, cuatro noches de agosto a octubre. La pelea queda en
+  los dos historiales con el nombre de la Contender. El ganador firma con la UFA si su liga aún puede soltarlo
+  este año (el mismo tope que los fichajes); si no, gana pero se queda sin contrato, como en la de verdad.
+- **El rival del jugador** sale de la misma lista (el de nivel más parecido), sigue en su liga y, si gana,
+  firma con la UFA.
+- **El jugador puede volver**: perderla ya no cierra la puerta (`_dwcsCompleted` ya no bloquea). Hace falta otra
+  racha: de tres tras la primera derrota allí y de cuatro tras la segunda; con una derrota de margen más por
+  cada Contender perdida. Quien la gana, o ya ha estado en la UFA, no vuelve.
+- En el ranking, la Contender enseña cómo se entra, cómo lo llevas tú y sus últimas noches en tu peso
+  (`Manager.contenderDelMundo`, guardado con el mundo).
+
+Medido (`tool/sim/contender_y_ricos_test.dart`, diez años): 32 noches al año y 303 contratos de 320 (95%),
+entre 135 y 163 fichajes de la UFA al año en total. Los ganadores vienen de muchas ligas (KSV 29, Road Fight Club 25,
+Shoto Brasil 24, WOW 23, Combate Continental 22, Oktagen 17...). `plantillas_test` sigue en verde: con el ganador fuera del
+tope de su liga, la KSV se quedaba en 21 de 22 en el pesado.
+
+### El patrimonio
+
+El jugador: "quiero que metas más usos para el dinero, más gastos, que el dinero realmente sirva; tira de
+imaginación para que quieran ganar el máximo posible". Todo en `lib/patrimonio.dart` y la app Patrimonio del
+móvil; cada gasto hace algo:
+
+| Qué | Precio | Qué hace |
+|---|---:|---|
+| Piso en propiedad | 45.000 (+200/mes) | Coste de vida −30% (sin alquiler), +0,3 de fatiga por avance |
+| Casa con jardín | 160.000 (+600/mes) | +0,6 de fatiga, −2 de tensión en casa al mes |
+| Casa con gimnasio | 480.000 (+1.500/mes) | +0,9, −3 |
+| Mansión | 1.600.000 (+4.500/mes) | +1,2, −4, +2 de carisma y 2.500 seguidores al mes |
+| Sauna | 9.000 | +0,2 de fatiga por avance |
+| Jaula y tatami | 35.000 | Entrenar mejora un 8% más a menudo |
+| Cámara hiperbárica | 70.000 | Las bajas duran un tercio menos |
+| La casa de tus padres | 90.000, una vez | Moral +25, tensión −20, reputación y seguidores |
+| Viaje en pareja | 12.000, cada seis meses | Tensión −30, moral +10, fatiga −15 |
+| Fondo para tus hijos | 30.000 por hijo | Tensión −10, moral +5 |
+| Fundación | 10.000 / 50.000 / 250.000, una de cada al año | Reputación +1/+4/+12, seguidores y prensa |
+| Documental | 25.000 / 150.000 / 600.000 | Seguidores y carisma; devuelve en doce meses del 60% al 170% según tus seguidores frente a los que pide |
+
+La casa se vende al 85% (lo de dentro, al 50%); al mejorarla se paga la diferencia. La lista de los más ricos
+del MMA pone tu patrimonio (dinero, casa a precio de venta, capital invertido) contra lo estimado de los
+demás (`fortunaEstimada`: bolsas de su liga, más si es campeón o top 5, y sus seguidores). Entrar en el top
+10 y llegar al uno dejan hito y noticia. Medido: el décimo tiene entre 1,2 y 1,7 millones y el primero, de
+2,7 a 3 millones; un campeón de la UFA (pasa del millón) entra hacia el final de su carrera, y ser el primero
+pide una carrera larga arriba.
+
+Tests: `test/contender_test.dart` (seis nuevos), `test/patrimonio_test.dart` (ocho) y dos pantallas en
+`test/pantallas_360_test.dart`.

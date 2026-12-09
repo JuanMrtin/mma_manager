@@ -167,6 +167,11 @@ extension _Movil on _HomeScreenState {
           builder: (_) => _appBanco(),
         ),
         PhoneApp(
+          id: 'patrimonio', label: 'Patrimonio', icon: Icons.villa,
+          colors: const [Color(0xFFFFD36B), Color(0xFFB8860B)],
+          builder: (_) => _appPatrimonio(),
+        ),
+        PhoneApp(
           id: 'promotora', label: 'Promotora', icon: Icons.assignment,
           colors: const [Color(0xFFFF5C6C), Color(0xFFC21F3A)],
           builder: (_) => _appPromotora(),
@@ -415,9 +420,11 @@ extension _Movil on _HomeScreenState {
     final m = widget.manager;
     final int academia = m.academyLevel > 0 ? [0, 800, 2000, 4500][m.academyLevel] : 0;
     final int gym = (m.currentGym?.monthlyCost ?? 0) + (m.playerGym?.totalMonthlyCost ?? 0);
-    final int vida = m.money > 100000 ? 4000 : (m.money > 50000 ? 1500 : (m.money > 10000 ? 700 : 300));
-    final int ingresos = m.totalSponsorIncome + academia;
-    final int gastos = gym + m.currentStaff.monthlyCost + m.currentDiet.monthlyCost + vida;
+    final int vida = m.costeDeVida;
+    final int casa = m.mantenimientoDeLaCasa;
+    final int documental = m.patrimonio.mesesDeRegalias > 0 ? m.patrimonio.regaliaMensual : 0;
+    final int ingresos = m.totalSponsorIncome + academia + documental;
+    final int gastos = gym + m.currentStaff.monthlyCost + m.currentDiet.monthlyCost + vida + casa;
     return _pagina([
       TarjetaDelBanco(
         titular: m.entrenando ? (m.entrenador?.nombre ?? m.currentFighter.name) : m.currentFighter.name,
@@ -434,10 +441,12 @@ extension _Movil on _HomeScreenState {
           const SizedBox(height: 6),
           _filaImporte('Patrocinios', m.totalSponsorIncome),
           if (academia > 0) _filaImporte('Academia', academia),
+          if (documental > 0) _filaImporte('Documental', documental),
           _filaImporte('Gimnasio', -gym),
           if (m.currentStaff.monthlyCost > 0) _filaImporte('Staff', -m.currentStaff.monthlyCost),
           if (m.currentDiet.monthlyCost > 0) _filaImporte('Dieta', -m.currentDiet.monthlyCost),
           _filaImporte('Coste de vida', -vida),
+          if (casa > 0) _filaImporte('Tu casa', -casa),
           const Divider(height: 14),
           _filaImporte('Balance mensual', ingresos - gastos,
               color: ingresos >= gastos ? AppColors.success : AppColors.danger),

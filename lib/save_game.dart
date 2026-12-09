@@ -45,6 +45,7 @@ import 'shop.dart';
 import 'cuerpo.dart';
 import 'gym.dart';
 import 'world_sim.dart';
+import 'patrimonio.dart';
 
 class SaveSummary {
   final String fighterName;
@@ -541,6 +542,7 @@ class SaveGame {
       'objetivos': m.objetivosMundo,
       'niveles': m.nivelesMundo,
       'leyendas': m.leyendasRetiradas.map((l) => l.toRow()).toList(),
+      'contender': [for (final c in m.contenderDelMundo) c.toRow()],
     };
   }
 
@@ -632,6 +634,9 @@ class SaveGame {
       ..clear()
       ..addAll(((d['leyendas'] as List?) ?? const [])
           .map((r) => LeyendaRetirada.fromRow(r as List)));
+    m.contenderDelMundo
+      ..clear()
+      ..addAll([for (final r in (d['contender'] as List? ?? const [])) ?CombateDeContender.fromRow(r)]);
     m.initGlobalFighters(mundo);
     m.marcarMundoGuardado();
     // Un mundo guardado sin los países (antes de diciembre de 2026) los deduce
@@ -838,6 +843,7 @@ class SaveGame {
     'lifestyle': m.lifestyle.index,
     'rivals': m.rivals,
     'academyLevel': m.academyLevel,
+    'patrimonio': m.patrimonio.toJson(),
     'hasPersonalBrand': m.hasPersonalBrand,
     'medicalClearance': m.suspensionMedica,
     'suspensionHastaAlta': m.suspensionHastaAlta,
@@ -1340,6 +1346,7 @@ class SaveGame {
     final styleIdx = _i(d['fightingStyle'], 0);
     m.currentFighter.fightingStyle = FightingStyle.values[styleIdx.clamp(0, FightingStyle.values.length - 1)];
     m.academyLevel = _i(d['academyLevel'], 0);
+    m.patrimonio = Patrimonio.fromJson(d['patrimonio']);
     m.hasPersonalBrand = d['hasPersonalBrand'] as bool? ?? false;
     m.suspensionMedica = _i(d['medicalClearance'], 0);
     m.suspensionHastaAlta = d['suspensionHastaAlta'] == true;

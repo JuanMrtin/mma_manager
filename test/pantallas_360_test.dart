@@ -23,11 +23,14 @@ import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/mesa_negociacion.dart';
 import 'package:mma_manager/name_editor_screen.dart';
 import 'package:mma_manager/paquetes_screen.dart';
+import 'package:mma_manager/patrimonio.dart';
 import 'package:mma_manager/pesaje_screen.dart';
 import 'package:mma_manager/peso.dart';
 import 'package:mma_manager/retirement_screen.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/traduccion/traducir.dart';
+import 'package:mma_manager/vida.dart';
+import 'package:mma_manager/world_sim.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Fighter _f(String n) => Fighter(
@@ -358,6 +361,74 @@ void _pruebas() {
     await _sinDesbordes(t, 'cutman');
   });
 
+  // Diciembre de 2026: en qué se gasta el dinero (lib/patrimonio.dart), con
+  // todo a la vista: casa, familia, fundación, documental y la lista.
+  testWidgets('el patrimonio, con todo', (t) async {
+    final Manager m = _mgr();
+    m.vida
+      ..estado = EstadoSentimental.casado
+      ..pareja = 'Constantina'
+      ..hijos = 2;
+    m.patrimonio
+      ..casa = 2
+      ..extras.add(ExtraDeCasa.sauna)
+      ..documental = 1
+      ..regaliaMensual = 13750
+      ..mesesDeRegalias = 9
+      ..donado = 60000;
+    m.currentFighter.socialMediaFollowers = 400000;
+    await _montar(t, HomeScreen(manager: m));
+    await t.tap(find.byKey(const Key('botonMovil')));
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await _irAlApp(t, 'patrimonio');
+    await t.tap(find.byKey(const Key('app-patrimonio')), warnIfMissed: false);
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byKey(const Key('patrimonioNeto')), findsOneWidget);
+    await _sinDesbordes(t, 'patrimonio');
+    for (int i = 1; i <= 6; i++) {
+      await t.drag(find.byType(ListView).last, const Offset(0, -420));
+      await t.pump(const Duration(milliseconds: 200));
+      await _sinDesbordes(t, 'patrimonio, abajo $i');
+    }
+  });
+
+  // La Contender no tiene plantilla: en el ranking, cómo se entra y quién se la ha ganado.
+  testWidgets('ranking: la Contender, sin plantilla', (t) async {
+    final Manager m = _mgr();
+    m.contenderDelMundo.addAll([
+      for (int i = 0; i < 6; i++)
+        CombateDeContender(
+          ano: 2027 - i ~/ 2,
+          peso: m.currentFighter.weightClass,
+          ganador: 'Constantinopolitano Papadopoulos $i',
+          perdedor: 'Maximiliano Fernández de la Vega $i',
+          ligaGanador: 'CWL',
+          ligaPerdedor: 'OKT',
+          metodo: 'SUB',
+          asalto: 3,
+          record: '11-2',
+          contrato: i.isEven,
+        ),
+    ]);
+    await _montar(t, HomeScreen(manager: m));
+    await t.tap(find.text(_t('RANKING')));
+    await t.pump(const Duration(milliseconds: 400));
+    final chip = find.byKey(const Key('chipLiga-DWC'));
+    await t.ensureVisible(chip);
+    await t.pumpAndSettle();
+    await t.tap(find.descendant(of: chip, matching: find.byType(Container)).first);
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.byKey(const Key('panelContender')), findsOneWidget);
+    await _sinDesbordes(t, 'ranking, Contender');
+    await t.drag(find.byType(ListView).last, const Offset(0, -500));
+    await t.pump(const Duration(milliseconds: 200));
+    await _sinDesbordes(t, 'ranking, Contender abajo');
+  });
+
   testWidgets('las cuatro pestañas', (t) async {
     await _montar(t, HomeScreen(manager: _mgr()));
     await _sinDesbordes(t, 'inicio');
@@ -402,7 +473,7 @@ void _pruebas() {
     }
     await _sinDesbordes(t, 'móvil');
     for (final id in [
-      'buzon', 'prensa', 'redes', 'marcas', 'banco', 'promotora', 'agente', 'esquina',
+      'buzon', 'prensa', 'redes', 'marcas', 'banco', 'patrimonio', 'promotora', 'agente', 'esquina',
       'negocios', 'clinica', 'agenda', 'logros', 'archivo', 'guia',
     ]) {
       // Las apps que no caben en la primera página están en la siguiente: se
