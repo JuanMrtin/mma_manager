@@ -1315,9 +1315,9 @@ ES: Bolsa por pelea
 EN: Purse per fight
 PT: Bolsa por luta
 
-ES: Y otro tanto si gana: {0} si gana.
-EN: And the same again if he wins: {0} with the win.
-PT: E o mesmo se vencer: {0} se vencer.
+ES: Si gana, el doble: {0}.
+EN: If they win, double: {0}.
+PT: Se vencer, o dobro: {0}.
 
 ES: Peleas de contrato
 EN: Fights on the contract

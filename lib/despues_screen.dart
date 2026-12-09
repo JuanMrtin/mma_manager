@@ -25,6 +25,7 @@ import 'save_game.dart';
 import 'sfx_service.dart';
 import 'theme/app_theme.dart';
 import 'traduccion/traducir.dart';
+import 'theme/marca.dart';
 import 'widgets/anim.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/glow_bar.dart';
@@ -2958,24 +2959,18 @@ class _DespuesScreenState extends State<DespuesScreen> {
                   style: AppTheme.body(size: 12, color: AppColors.silver)),
               const SizedBox(height: 14),
               Tx('Bolsa por pelea', style: AppTheme.label(size: 11, color: AppTheme.skin.ink)),
-              Row(children: [
-                IconButton(
-                  key: const Key('menosBolsa'),
-                  tooltip: traducir('Menos'),
-                  onPressed: bolsa - paso >= (mercado / 2).round() ? () => set(() => bolsa -= paso) : null,
-                  icon: const Icon(Icons.remove_circle_outline, color: AppColors.silver),
-                ),
-                Expanded(
-                  child: Center(child: Text(fmtDinero(bolsa), style: AppTheme.stat(size: 26, color: AppColors.gold))),
-                ),
-                IconButton(
-                  key: const Key('masBolsa'),
-                  tooltip: traducir('Más'),
-                  onPressed: bolsa + paso <= mercado * 3 ? () => set(() => bolsa += paso) : null,
-                  icon: const Icon(Icons.add_circle_outline, color: AppColors.silver),
-                ),
-              ]),
-              Tx('Y otro tanto si gana: ${fmtDinero(bolsa * 2)} si gana.',
+              const SizedBox(height: 4),
+              Contador(
+                ancho: true,
+                valor: fmtDinero(bolsa),
+                tamano: 26,
+                color: AppColors.gold,
+                claveMenos: const Key('menosBolsa'),
+                claveMas: const Key('masBolsa'),
+                alMenos: bolsa - paso >= (mercado / 2).round() ? () => set(() => bolsa -= paso) : null,
+                alMas: bolsa + paso <= mercado * 3 ? () => set(() => bolsa += paso) : null,
+              ),
+              Tx('Si gana, el doble: ${fmtDinero(bolsa * 2)}.',
                   style: AppTheme.body(size: 11.5, color: AppColors.muted)),
               const SizedBox(height: 12),
               Tx('Peleas de contrato', style: AppTheme.label(size: 11, color: AppTheme.skin.ink)),
@@ -3223,19 +3218,94 @@ class _DespuesScreenState extends State<DespuesScreen> {
               final Representado rep = e.value;
               final int patrocinio =
                   a.patrocinios.where((x) => x.cliente == f.name).fold(0, (s, x) => s + x.mensual);
-              return FilaLinea(
-                key: Key('cliente-${f.name}'),
-                titulo: f.name,
-                detalle: '${_ligaDe(f)}${f.rank == 0 ? ' · ${traducir('campeón')}' : (f.rank <= 15 ? ' · #${f.rank}' : '')} · '
-                    '${_record(f)} · ${traducir('valor')} ${fmtDinero(valorDeMercado(f))} · '
-                    '${traducir('contento')} ${rep.satisfaccion} · ${rep.mesesSinPelear} ${traducir('meses sin pelear')}'
-                    '${patrocinio > 0 ? ' · ${traducir('patrocinio')} ${fmtDinero(patrocinio)}' : ''}'
-                    ' · ${traducir('contrato hasta')} ${_mesTexto(rep.hasta)}${rep.hasta - ahora <= 3 ? ' !' : ''}',
-                colorDetalle: rep.satisfaccion < 45 ? AppColors.warning : null,
-                onTap: () => _accionesDeCliente(f),
-              );
+              return _tarjetaDeCliente(f, rep, patrocinio: patrocinio, acaba: rep.hasta - ahora <= 3);
             }),
       ],
+    );
+  }
+
+  /// Un representado: quién es, cuánto vale y cómo está contigo.
+  Widget _tarjetaDeCliente(Fighter f, Representado rep, {required int patrocinio, required bool acaba}) {
+    final bool campeon = f.rank == 0;
+    final Color animo = rep.satisfaccion < 45
+        ? AppColors.warning
+        : (rep.satisfaccion >= 70 ? AppColors.success : AppTheme.skin.ink);
+    Widget dato(String rotulo, String valor, {Color? color}) => Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Tx(rotulo, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.label(size: 9.5, color: AppColors.muted)),
+            const SizedBox(height: 2),
+            Text(valor, maxLines: 1, style: AppTheme.stat(size: 14, color: color ?? AppColors.text)),
+          ]),
+        );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Pressable(
+        key: Key('cliente-${f.name}'),
+        onTap: () => _accionesDeCliente(f),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+          decoration: ShapeDecoration(
+            color: AppColors.card,
+            shape: CorteBorder(
+                cut: 10,
+                side: BorderSide(color: campeon ? AppColors.gold.withValues(alpha: 0.6) : AppColors.border)),
+          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              Container(
+                width: 38,
+                height: 38,
+                alignment: Alignment.center,
+                decoration: ShapeDecoration(
+                  color: campeon ? null : AppColors.surface,
+                  gradient: campeon ? Marca.metal : null,
+                  shape: OctagonBorder(
+                      cut: 11,
+                      side: BorderSide(color: campeon ? Marca.tinta : AppTheme.skin.ink.withValues(alpha: 0.5))),
+                ),
+                child: campeon
+                    ? const Icon(Icons.emoji_events, size: 19, color: Marca.tinta)
+                    : Text(f.rank <= 15 ? '#${f.rank}' : '—',
+                        style: AppTheme.stat(size: 13, color: AppTheme.skin.ink)),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Tx(f.name.toUpperCase(),
+                      maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 17)),
+                  Tx('${_ligaDe(f)} · ${traducir(nombrePeso(f.weightClass))} · ${_record(f)}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.body(size: 11.5, color: AppColors.silver)),
+                ]),
+              ),
+              const Icon(Icons.chevron_right, color: AppColors.muted),
+            ]),
+            const SizedBox(height: 10),
+            Row(children: [
+              dato('Valor', fmtDinero(valorDeMercado(f)), color: AppColors.gold),
+              dato('Sin pelear', '${rep.mesesSinPelear} ${traducir(rep.mesesSinPelear == 1 ? 'mes' : 'meses')}',
+                  color: rep.mesesSinPelear >= 6 ? AppColors.warning : null),
+              dato('Contrato hasta', _mesTexto(rep.hasta), color: acaba ? AppColors.warning : null),
+            ]),
+            const SizedBox(height: 10),
+            MiniMeter(
+              label: 'Contento contigo',
+              valor: '${rep.satisfaccion}',
+              fraccion: rep.satisfaccion / 100,
+              color: animo,
+              icono: Icons.favorite,
+            ),
+            if (patrocinio > 0 || acaba) ...[
+              const SizedBox(height: 8),
+              Wrap(spacing: 6, runSpacing: 6, children: [
+                if (patrocinio > 0) TagChip('${traducir('Patrocinio')} ${fmtDinero(patrocinio)}', color: AppColors.success),
+                if (acaba) const TagChip('El contrato acaba pronto', color: AppColors.warning),
+              ]),
+            ],
+          ]),
+        ),
+      ),
     );
   }
 
@@ -3435,19 +3505,16 @@ class _DespuesScreenState extends State<DespuesScreen> {
                   Tx(queHaceElPuestoDeAgencia(puesto), style: AppTheme.body(size: 11, color: AppColors.muted)),
                 ]),
               ),
-              IconButton(
-                icon: const Icon(Icons.remove_circle_outline, size: 20, color: AppColors.muted),
-                onPressed: a.cuantos(puesto) > 0
+              Contador(
+                valor: '${a.cuantos(puesto)}',
+                color: a.cuantos(puesto) > 0 ? AppColors.gold : AppColors.muted,
+                alMenos: a.cuantos(puesto) > 0
                     ? () async {
                         m.cambiarPersonalDeAgencia(puesto, -1);
                         await _hecho('');
                       }
                     : null,
-              ),
-              Tx('${a.cuantos(puesto)}', style: AppTheme.stat(size: 15)),
-              IconButton(
-                icon: const Icon(Icons.add_circle_outline, size: 20, color: AppColors.muted),
-                onPressed: () async {
+                alMas: () async {
                   m.cambiarPersonalDeAgencia(puesto, 1);
                   await _hecho('');
                 },
@@ -3482,26 +3549,35 @@ class _DespuesScreenState extends State<DespuesScreen> {
               _hecho('');
             },
           ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 6),
+          child: Row(children: [
+            Expanded(child: Tx('Destino y viaje', style: AppTheme.label(size: 10.5, color: AppColors.muted))),
+            Tx('${traducir('Ojeador fijo')} · ${fmtDinero(kSueldoDeOjeador)}/${traducir('mes')}',
+                style: AppTheme.label(size: 10.5, color: AppColors.muted)),
+          ]),
+        ),
         for (final d in kDestinosDeOjeo)
           Padding(
             padding: const EdgeInsets.only(bottom: 6),
             child: Row(children: [
               Expanded(
-                child: _opcion(d.nombre, fmtDinero(d.coste), false,
+                child: _opcion(
+                    d.nombre,
+                    a.ojeadoresFijos.contains(d.nombre)
+                        ? '${fmtDinero(d.coste)} · ${traducir('tienes a alguien allí')}'
+                        : fmtDinero(d.coste),
+                    a.ojeadoresFijos.contains(d.nombre),
                     faltan == 0 && m.money >= d.coste ? () => _viajar(d) : null),
               ),
-              const SizedBox(width: 6),
-              Column(children: [
-                Interruptor(
-                  value: a.ojeadoresFijos.contains(d.nombre),
-                  onChanged: (x) async {
-                    m.cambiarOjeadorFijo(d.nombre, x);
-                    await _hecho('');
-                  },
-                ),
-                Tx('${traducir('ojeador fijo')} ${fmtDinero(kSueldoDeOjeador)}',
-                    style: AppTheme.body(size: 9.5, color: AppColors.muted)),
-              ]),
+              const SizedBox(width: 4),
+              Interruptor(
+                value: a.ojeadoresFijos.contains(d.nombre),
+                onChanged: (x) async {
+                  m.cambiarOjeadorFijo(d.nombre, x);
+                  await _hecho('');
+                },
+              ),
             ]),
           ),
       ],

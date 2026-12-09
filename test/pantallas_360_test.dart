@@ -835,7 +835,23 @@ void _pruebas() {
         await t.pump(const Duration(milliseconds: 100));
       }
       await _sinDesbordes(t, 'promotora, quién pelea');
+      await t.binding.handlePopRoute();
+      for (int i = 0; i < 6; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
     }
+    // Negociar un fichaje: la bolsa con el contador de la casa.
+    await pagina(t, 'Plantilla');
+    final Finder negociar = find.byWidgetPredicate((w) => w.key is ValueKey<String> &&
+        (w.key! as ValueKey<String>).value.startsWith('negociar-'));
+    await t.scrollUntilVisible(negociar.first, 300, scrollable: lista('listaPromotora'));
+    await t.ensureVisible(negociar.first);
+    await t.pumpAndSettle();
+    await t.tap(negociar.first);
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await _sinDesbordes(t, 'promotora, negociar un fichaje');
   });
 
   testWidgets('tu agencia', (t) async {

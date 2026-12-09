@@ -10,6 +10,7 @@ import '../sfx_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/marca.dart';
 import '../theme/promo_skin.dart';
+import '../traduccion/traducir.dart';
 import 'anim.dart';
 import 'desplazar.dart';
 import 'glow_bar.dart';
@@ -289,6 +290,82 @@ class MarcaDeEleccion extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _Marca(activa: activa, lado: lado);
+}
+
+/// Subir o bajar una cantidad (bolsa, personal): la cifra en medio y a los
+/// lados dos octógonos con menos y más, en lugar de los círculos de Material.
+/// Sin `alMenos` o `alMas` (null), ese lado queda apagado.
+class Contador extends StatelessWidget {
+  final String valor;
+  final VoidCallback? alMenos;
+  final VoidCallback? alMas;
+  final Key? claveMenos;
+  final Key? claveMas;
+  final double tamano;
+  final Color? color;
+
+  /// Ocupa todo el ancho, con la cifra centrada (la bolsa); si no, tan
+  /// estrecho como puede (una fila de personal).
+  final bool ancho;
+
+  const Contador({
+    super.key,
+    required this.valor,
+    required this.alMenos,
+    required this.alMas,
+    this.claveMenos,
+    this.claveMas,
+    this.tamano = 15,
+    this.color,
+    this.ancho = false,
+  });
+
+  Widget _boton(BuildContext context, IconData icono, VoidCallback? alPulsar, Key? clave, String ayuda) {
+    final bool activo = alPulsar != null;
+    final double lado = ancho ? 44 : 34;
+    return Semantics(
+      button: true,
+      enabled: activo,
+      label: traducir(ayuda),
+      child: Pressable(
+        key: clave,
+        sonido: Sfx.select,
+        onTap: alPulsar,
+        // 44 de dedo aunque la pieza sea más pequeña.
+        child: SizedBox(
+          width: 44,
+          height: 44,
+          child: Center(
+            child: Container(
+              width: lado,
+              height: lado,
+              alignment: Alignment.center,
+              decoration: ShapeDecoration(
+                color: activo ? AppColors.card : Colors.transparent,
+                shape: OctagonBorder(
+                    cut: lado * 0.29,
+                    side: BorderSide(color: activo ? AppColors.gold.withValues(alpha: 0.6) : AppColors.border, width: 1.3)),
+              ),
+              child: Icon(icono, size: ancho ? 20 : 16, color: activo ? AppColors.gold : AppColors.faint),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget cifra = Text(valor, style: AppTheme.stat(size: tamano, color: color ?? AppColors.text));
+    return Row(mainAxisSize: ancho ? MainAxisSize.max : MainAxisSize.min, children: [
+      _boton(context, Icons.remove, alMenos, claveMenos, 'Menos'),
+      if (ancho)
+        Expanded(child: Center(child: cifra))
+      else
+        ConstrainedBox(constraints: const BoxConstraints(minWidth: 26), child: Center(child: cifra)),
+      _boton(context, Icons.add, alMas, claveMas, 'Más'),
+    ]);
+  }
 }
 
 /// Los botones de un diálogo, en lugar de los `TextButton` de Material: el que

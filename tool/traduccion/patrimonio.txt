@@ -677,3 +677,35 @@ PT: Renda mensal
 ES: Huecos
 EN: Slots
 PT: Espaços
+
+ES: Valor
+EN: Value
+PT: Valor
+
+ES: Sin pelear
+EN: Without a fight
+PT: Sem lutar
+
+ES: Contrato hasta
+EN: Contract until
+PT: Contrato até
+
+ES: Contento contigo
+EN: Happy with you
+PT: Contente com você
+
+ES: El contrato acaba pronto
+EN: The contract ends soon
+PT: O contrato acaba em breve
+
+ES: Destino y viaje
+EN: Destination and trip
+PT: Destino e viagem
+
+ES: Ojeador fijo
+EN: Resident scout
+PT: Olheiro fixo
+
+ES: tienes a alguien allí
+EN: you have someone there
+PT: você tem alguém lá
