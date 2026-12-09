@@ -50,7 +50,8 @@ void main() {
     m.retire('Te retiras invicto en tus propios términos.', voluntaria: true);
 
     await _render(tester, m);
-    expect(find.text('27-3'), findsOneWidget);
+    // El récord grande y el de su liga, que es la misma.
+    expect(find.text('27-3'), findsWidgets);
     expect(find.text('FIN DE LA CARRERA'), findsOneWidget);
     expect(find.textContaining('TÍTULOS MUNDIALES'), findsOneWidget);
     expect(find.text('LEYENDA'), findsOneWidget);

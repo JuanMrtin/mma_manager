@@ -73,6 +73,7 @@ import 'establo.dart';
 import 'entrenador_pro.dart';
 import 'imagen.dart';
 import 'realismo.dart';
+import 'salon_de_la_fama.dart';
 import 'dart:math';
 
 // ========================================================================
@@ -487,11 +488,18 @@ class Manager {
   Map<String, int> cuentasDelAno = {};
   Map<String, int> cuentasAnoPasado = {};
 
+  /// Las cuentas de toda la carrera, para el salón de la fama
+  /// (lib/salon_de_la_fama.dart), y desde qué año se llevan: 0, desde el
+  /// principio; las partidas de antes de diciembre de 2026 empiezan al cargar.
+  Map<String, int> cuentasDeLaCarrera = {};
+  int cuentasDesde = 0;
+
   /// Mueve dinero y lo apunta en las cuentas: positivo entra, negativo sale.
   void apuntar(String concepto, int cantidad) {
     if (cantidad == 0) return;
     money += cantidad;
     cuentasDelAno[concepto] = (cuentasDelAno[concepto] ?? 0) + cantidad;
+    cuentasDeLaCarrera[concepto] = (cuentasDeLaCarrera[concepto] ?? 0) + cantidad;
   }
 
   bool get tieneMundo => _globalFighters.isNotEmpty;
@@ -15774,6 +15782,7 @@ Manager({
       dineroFinal: money,
       seVaCampeon: seRetiroCampeon && (retirementAge == 0 ? f.age : retirementAge) >= 40,
       ligaDelAdios: ligaDelAdios,
+      detalle: DetalleDeCarrera.de(this),
     );
   }
 
@@ -20134,6 +20143,9 @@ class CareerSummary {
   final bool seVaCampeon;
   final String ligaDelAdios;
 
+  /// Todo lo demás, para el salón de la fama. null en las de entrenador.
+  final DetalleDeCarrera? detalle;
+
   const CareerSummary({
     required this.nombre,
     required this.apodo,
@@ -20159,6 +20171,7 @@ class CareerSummary {
     required this.dineroFinal,
     this.seVaCampeon = false,
     this.ligaDelAdios = '',
+    this.detalle,
   });
 
   String get record => draws > 0 ? '$wins-$losses-$draws' : '$wins-$losses';

@@ -13,6 +13,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'manager.dart';
+import 'salon_de_la_fama.dart';
 
 /// Una carrera terminada, reducida a lo que merece recordarse.
 class CareerRecord {
@@ -26,6 +27,19 @@ class CareerRecord {
   final int edadRetiro;
   final String ligaFinal;
 
+  // Desde diciembre de 2026: las carreras de antes no los tienen (0 o vacío).
+  final int victorias, derrotas, empates, kos, subs;
+  final int anosCarrera;
+  final String motivo;
+  final String veredicto;
+  final String amateur;
+  final int logros;
+  final int dineroFinal;
+
+  /// La ficha completa (lib/salon_de_la_fama.dart). null en las carreras de
+  /// antes y en las de entrenador.
+  final DetalleDeCarrera? detalle;
+
   const CareerRecord({
     required this.nombre,
     required this.apodo,
@@ -36,7 +50,30 @@ class CareerRecord {
     required this.legacyRank,
     required this.edadRetiro,
     required this.ligaFinal,
+    this.victorias = 0,
+    this.derrotas = 0,
+    this.empates = 0,
+    this.kos = 0,
+    this.subs = 0,
+    this.anosCarrera = 0,
+    this.motivo = '',
+    this.veredicto = '',
+    this.amateur = '',
+    this.logros = 0,
+    this.dineroFinal = 0,
+    this.detalle,
   });
+
+  /// Peleas profesionales; de las carreras de antes, sacadas del récord.
+  int get peleas {
+    if (victorias + derrotas + empates > 0) return victorias + derrotas + empates;
+    return record.split('-').map((x) => int.tryParse(x) ?? 0).fold(0, (a, b) => a + b);
+  }
+
+  /// Victorias; de las carreras de antes, sacadas del récord.
+  int get ganadas => victorias > 0 ? victorias : (int.tryParse(record.split('-').first) ?? 0);
+
+  bool get esEntrenador => ligaFinal == 'Entrenador';
 
   factory CareerRecord.deResumen(CareerSummary r) => CareerRecord(
         nombre: r.nombre,
@@ -48,6 +85,18 @@ class CareerRecord {
         legacyRank: r.legacyRank,
         edadRetiro: r.edadRetiro,
         ligaFinal: r.ligaFinal,
+        victorias: r.wins,
+        derrotas: r.losses,
+        empates: r.draws,
+        kos: r.kos,
+        subs: r.subs,
+        anosCarrera: r.anosCarrera,
+        motivo: r.motivo,
+        veredicto: r.veredicto,
+        amateur: r.amateur,
+        logros: r.logros,
+        dineroFinal: r.dineroFinal,
+        detalle: r.detalle,
       );
 
   Map<String, dynamic> toJson() => {
@@ -60,6 +109,18 @@ class CareerRecord {
         'k': legacyRank,
         'e': edadRetiro,
         'g': ligaFinal,
+        'w': victorias,
+        'lo': derrotas,
+        'dr': empates,
+        'ko': kos,
+        'su': subs,
+        'an': anosCarrera,
+        'mo': motivo,
+        've': veredicto,
+        'am': amateur,
+        'lg': logros,
+        'di': dineroFinal,
+        if (detalle != null) 'x': detalle!.toJson(),
       };
 
   factory CareerRecord.fromJson(Map<String, dynamic> j) => CareerRecord(
@@ -72,6 +133,18 @@ class CareerRecord {
         legacyRank: j['k'] as String? ?? 'NOVATO',
         edadRetiro: j['e'] as int? ?? 0,
         ligaFinal: j['g'] as String? ?? '—',
+        victorias: j['w'] as int? ?? 0,
+        derrotas: j['lo'] as int? ?? 0,
+        empates: j['dr'] as int? ?? 0,
+        kos: j['ko'] as int? ?? 0,
+        subs: j['su'] as int? ?? 0,
+        anosCarrera: j['an'] as int? ?? 0,
+        motivo: j['mo'] as String? ?? '',
+        veredicto: j['ve'] as String? ?? '',
+        amateur: j['am'] as String? ?? '',
+        logros: j['lg'] as int? ?? 0,
+        dineroFinal: j['di'] as int? ?? 0,
+        detalle: DetalleDeCarrera.fromJson(j['x']),
       );
 }
 
@@ -101,6 +174,14 @@ class CareerLegacy {
   static Future<void> registrar(CareerSummary resumen) async {
     final p = await SharedPreferences.getInstance();
     final previas = await cargar();
+    // La pantalla de la retirada vuelve a salir si se cierra el juego en ella:
+    // la misma carrera no entra dos veces, se pone al día.
+    if (previas.isNotEmpty &&
+        previas.first.nombre == resumen.nombre &&
+        previas.first.record == resumen.record &&
+        previas.first.edadRetiro == resumen.edadRetiro) {
+      previas.removeAt(0);
+    }
     final nuevas = <CareerRecord>[
       CareerRecord.deResumen(resumen),
       ...previas,

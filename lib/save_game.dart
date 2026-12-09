@@ -707,6 +707,8 @@ class SaveGame {
     'cuentas': m.cuentasDelAno,
     'anunciosMes': m.anunciosEsteMes,
     'cuentasPasado': m.cuentasAnoPasado,
+    'cuentasCarrera': m.cuentasDeLaCarrera,
+    'cuentasDesde': m.cuentasDesde,
     'isRetired': m.isRetired,
     'retirementReason': m.retirementReason,
     'retirementAge': m.retirementAge,
@@ -1198,6 +1200,9 @@ class SaveGame {
         : <String, int>{};
     m.cuentasDelAno = cuentas(d['cuentas']);
     m.cuentasAnoPasado = cuentas(d['cuentasPasado']);
+    // Las partidas de antes no llevaban las cuentas de la carrera: desde hoy.
+    m.cuentasDeLaCarrera = cuentas(d['cuentasCarrera']);
+    m.cuentasDesde = d.containsKey('cuentasCarrera') ? _i(d['cuentasDesde'], 0) : m.year;
     m.anunciosEsteMes = _i(d['anunciosMes']);
     m.retirementReason = d['retirementReason'] as String? ?? '';
     m.retirementAge = _i(d['retirementAge'], 0);

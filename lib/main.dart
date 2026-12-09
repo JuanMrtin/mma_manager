@@ -24,6 +24,7 @@ import 'save_game.dart';
 import 'shop.dart';
 import 'widgets/mma_fighter_card.dart';
 import 'retirement_screen.dart';
+import 'salon_de_la_fama_screen.dart';
 import 'despues_screen.dart';
 import 'despues.dart';
 import 'name_overrides.dart';
@@ -858,15 +859,21 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: IconButton(
+                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                        // Tus carreras terminadas (lib/salon_de_la_fama_screen.dart).
+                        IconButton(
+                          key: const Key('salonDelMenu'),
+                          tooltip: traducir('Salón de la fama'),
+                          onPressed: () => abrirSalonDeLaFama(context),
+                          icon: const Icon(Icons.emoji_events, color: AppColors.gold, size: 26),
+                        ),
+                        IconButton(
                           key: const Key('ajustesDelMenu'),
                           tooltip: traducir('Ajustes'),
                           onPressed: _abrirAjustes,
                           icon: const Icon(Icons.settings, color: Colors.white, size: 24),
                         ),
-                      ),
+                      ]),
                       // La marca se queda con todo el sitio que dejan los botones.
                       Expanded(child: _marca(t, acabado)),
                       const SizedBox(height: 14),

@@ -17,6 +17,7 @@ import 'elegir_pupilo_screen.dart';
 import 'main.dart';
 import 'despues_screen.dart';
 import 'save_game.dart';
+import 'salon_de_la_fama_screen.dart';
 import 'app_lang.dart';
 import 'theme/app_theme.dart';
 import 'widgets/anim.dart';
@@ -55,11 +56,7 @@ class _RetirementScreenState extends State<RetirementScreen> {
   @override
   Widget build(BuildContext context) {
     final r = widget.resumen;
-    final Color acento = r.titulos > 0
-        ? AppColors.gold
-        : r.legacyScore >= 100
-            ? AppTheme.skin.ink
-            : AppColors.chalk;
+    final Color acento = colorDelLegado(r.titulos, r.legacyScore);
 
     return Scaffold(
       backgroundColor: AppColors.bg,
@@ -70,16 +67,45 @@ class _RetirementScreenState extends State<RetirementScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _cabecera(r, acento),
+                CabeceraDeCarrera(
+                  nombre: r.nombre,
+                  apodo: r.apodo,
+                  acento: acento,
+                  etiqueta: t('careerEnd'),
+                  linea: 'Se retira a los ${r.edadRetiro} años, tras ${r.anosCarrera} '
+                      '${r.anosCarrera == 1 ? "año" : "años"} de carrera',
+                ),
                 const SizedBox(height: 16),
                 if (r.seVaCampeon) _despedidaDeCampeon(r) else _motivo(r),
-                _recordGrande(r, acento),
+                RecordGrande(
+                  record: r.record,
+                  acento: acento,
+                  linea: '${r.kos} KO/TKO, ${r.subs} sumisiones, ${r.tasaFinalizacion} % de finalización',
+                  amateur: r.amateur,
+                ),
                 _rejilla(r),
-                if (r.titulos > 0) _titulos(r),
+                if (r.titulos > 0) TitulosMundiales(r.titulos, r.defensas),
                 if (r.mejorVictoria != null) _mejorVictoria(r),
-                _ligas(r),
-                _legado(r, acento),
-                if (_anteriores.isNotEmpty) _salonDeLaFama(),
+                LegadoDeCarrera(rango: r.legacyRank, puntos: r.legacyScore, veredicto: r.veredicto, acento: acento),
+                // Todo lo demás, en secciones que se abren (lib/salon_de_la_fama_screen.dart).
+                if (r.detalle != null && r.detalle!.peleas.isNotEmpty)
+                  SeccionesDeCarrera(r.detalle!, id: 'retirada-${r.nombre}-${r.record}')
+                else
+                  _ligas(r),
+                if (_anteriores.isNotEmpty)
+                  _salonDeLaFama()
+                else
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: GhostButton(
+                      key: const Key('abrirSalonDeLaFama'),
+                      label: 'Ver el salón de la fama',
+                      icon: Icons.emoji_events,
+                      height: 40,
+                      color: AppColors.gold,
+                      onPressed: () => abrirSalonDeLaFama(context),
+                    ),
+                  ),
                 const SizedBox(height: 12),
                 _botones(context),
               ],
@@ -91,33 +117,6 @@ class _RetirementScreenState extends State<RetirementScreen> {
   }
 
   // ── Bloques ───────────────────────────────────────────────────────────
-
-  Widget _cabecera(CareerSummary r, Color acento) {
-    final List<String> partes = r.nombre.trim().split(RegExp(r'\s+'));
-    final String nombre = partes.length > 1 ? partes.sublist(0, partes.length - 1).join(' ') : '';
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Tx(t('careerEnd'), style: AppTheme.label(size: 11, color: acento)),
-      const SizedBox(height: 10),
-      if (nombre.isNotEmpty)
-        Tx(nombre.toUpperCase(),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTheme.display(size: 22, color: AppColors.silver, weight: FontWeight.w500)),
-      Tx(partes.last.toUpperCase(),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: AppTheme.display(size: 52, spacing: 0.3).copyWith(height: 1.05)),
-      if (r.apodo.isNotEmpty) ...[
-        const SizedBox(height: 2),
-        Tx('"${r.apodo}"', style: AppTheme.body(size: 15, color: AppColors.silver)),
-      ],
-      const SizedBox(height: 6),
-      Tx(
-          'Se retira a los ${r.edadRetiro} años, tras ${r.anosCarrera} '
-          '${r.anosCarrera == 1 ? "año" : "años"} de carrera',
-          style: AppTheme.body(size: 13, color: AppColors.muted)),
-    ]);
-  }
 
   Widget _motivo(CareerSummary r) {
     if (r.motivo.isEmpty) return const SizedBox.shrink();
@@ -152,26 +151,6 @@ class _RetirementScreenState extends State<RetirementScreen> {
     );
   }
 
-  Widget _recordGrande(CareerSummary r, Color acento) {
-    return OctaCard(
-      cut: AppCut.hero,
-      padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 14),
-      child: Column(children: [
-        Tx(t('proRecord'), style: AppTheme.label(size: 10)),
-        const SizedBox(height: 8),
-        Tx(r.record, style: AppTheme.stat(size: 68, color: acento)),
-        const SizedBox(height: 10),
-        Tx('${r.kos} KO/TKO, ${r.subs} sumisiones, ${r.tasaFinalizacion} % de finalización',
-            textAlign: TextAlign.center,
-            style: AppTheme.body(size: 13, color: AppColors.silver)),
-        if (r.amateur.isNotEmpty) ...[
-          const SizedBox(height: 4),
-          Tx('Amateur: ${r.amateur}', style: AppTheme.body(size: 12, color: AppColors.muted)),
-        ],
-      ]),
-    );
-  }
-
   Widget _rejilla(CareerSummary r) {
     Widget celda(String valor, String etiqueta) {
       return Expanded(
@@ -190,30 +169,6 @@ class _RetirementScreenState extends State<RetirementScreen> {
         celda('${r.logros}', 'LOGROS'),
         celda('${r.ligas.length}', 'LIGAS'),
         celda(fmtDinero(r.dineroFinal), 'SALDO'),
-      ]),
-    );
-  }
-
-  Widget _titulos(CareerSummary r) {
-    return OctaCard(
-      color: AppColors.gold.withValues(alpha: 0.1),
-      border: AppColors.gold.withValues(alpha: 0.5),
-      child: Row(children: [
-        const Icon(Icons.emoji_events, color: AppColors.gold, size: 28),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Tx(
-                '${r.titulos} ${r.titulos == 1 ? "TÍTULO MUNDIAL" : "TÍTULOS MUNDIALES"}',
-                style: AppTheme.display(size: 18, color: AppColors.gold)),
-            const SizedBox(height: 2),
-            Tx(
-                r.defensas == 0
-                    ? 'Sin defensas del cinturón'
-                    : '${r.defensas} ${r.defensas == 1 ? "defensa" : "defensas"} del cinturón',
-                style: AppTheme.body(size: 12.5, color: AppColors.silver)),
-          ]),
-        ),
       ]),
     );
   }
@@ -241,26 +196,6 @@ class _RetirementScreenState extends State<RetirementScreen> {
         Tx(titulo, style: AppTheme.label(size: 10)),
         const SizedBox(height: 6),
         Tx(cuerpo, style: AppTheme.body(size: 14, color: AppColors.text, height: 1.4)),
-      ]),
-    );
-  }
-
-  Widget _legado(CareerSummary r, Color acento) {
-    return OctaCard(
-      padding: const EdgeInsets.all(16),
-      border: acento.withValues(alpha: 0.45),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Tx('LEGADO', textAlign: TextAlign.center, style: AppTheme.label(size: 10)),
-        const SizedBox(height: 6),
-        Tx(r.legacyRank, textAlign: TextAlign.center, style: AppTheme.display(size: 34, color: acento)),
-        const SizedBox(height: 2),
-        Tx('${r.legacyScore} puntos de legado',
-            textAlign: TextAlign.center,
-            style: AppTheme.body(size: 12.5, color: AppColors.muted)),
-        const SizedBox(height: 10),
-        Tx(r.veredicto,
-            textAlign: TextAlign.center,
-            style: AppTheme.body(size: 14.5, color: AppColors.text, height: 1.45)),
       ]),
     );
   }
@@ -318,6 +253,15 @@ class _RetirementScreenState extends State<RetirementScreen> {
             child: Tx('y ${_anteriores.length - 5} más',
                 style: AppTheme.body(size: 11.5, color: AppColors.muted)),
           ),
+        const SizedBox(height: 10),
+        GhostButton(
+          key: const Key('abrirSalonDeLaFama'),
+          label: 'Ver el salón de la fama',
+          icon: Icons.emoji_events,
+          height: 40,
+          color: AppColors.gold,
+          onPressed: () => abrirSalonDeLaFama(context),
+        ),
       ]),
     );
   }

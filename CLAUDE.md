@@ -24,6 +24,7 @@ sistema de fin de carrera, economía, progresión— está en `DATABASE_AUDIT.md
 | `lib/main.dart` | Arranque, `AdService`, menú, creación, `FightScreen`, Ajustes |
 | `lib/home_screen.dart` | `_HomeScreenState`: estado de la carrera, acciones, pesaje, cierre de peleas |
 | `lib/judges.dart` | Jueces con criterio propio, puntuación por Reglas Unificadas, faltas y `Veredicto` |
+| `lib/salon_de_la_fama.dart`, `lib/salon_de_la_fama_screen.dart`, `lib/career_legacy.dart` | El salón de la fama: al retirarse, la ficha entera de la carrera (`DetalleDeCarrera.de`: peleas, ligas, cinturones, estadísticas, rivales, premios, dinero de `Manager.cuentasDeLaCarrera`, historia) se guarda aparte de la partida; la lista (trofeo del menú), la ficha de cada carrera y las secciones plegables que también usa la pantalla de la retirada |
 | `lib/premios.dart`, `lib/rueda_prensa.dart` | Gala anual, reinados y rueda de prensa: datos sin UI |
 | `lib/home/*.dart` | `part`s de `home_screen`, cada uno una extensión de `_HomeScreenState`: `marco` (barras), `tab_inicio`, `tab_peleador`, `tab_gym`, `tab_ranking`, `tarjetas` (ofertas y decisiones), `movil` (apps del móvil), `resultado` |
 | `lib/phone/phone_hub_screen.dart` | El móvil: `PhoneApp`, `PhoneHubScreen`, `phoneRoute`, barra de navegación (Atrás, Inicio, Guardar) |
