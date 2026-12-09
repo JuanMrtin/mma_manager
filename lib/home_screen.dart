@@ -2279,7 +2279,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
+                // El nombre manda sobre la @: como en las redes de verdad.
                 Flexible(
+                  flex: 3,
                   child: Tx(post.author,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -2292,6 +2294,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 ],
                 const SizedBox(width: 4),
                 Flexible(
+                  flex: 1,
                   child: Text(post.handle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

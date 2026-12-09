@@ -66,12 +66,13 @@ class _AppBuzonState extends State<AppBuzon> {
             ),
           ),
           if (nuevos > 0)
-            Flexible(
-              child: TextButton(
-                key: const Key('leerTodoElBuzon'),
-                onPressed: _leerTodo,
-                child: const Tx('Marcar todo como leído', maxLines: 1, overflow: TextOverflow.ellipsis),
-              ),
+            GhostButton(
+              key: const Key('leerTodoElBuzon'),
+              label: 'Leer todo',
+              icon: Icons.done_all,
+              height: 34,
+              color: AppColors.gold,
+              onPressed: _leerTodo,
             ),
         ]),
         const SizedBox(height: 8),
@@ -118,12 +119,9 @@ class _AppBuzonState extends State<AppBuzon> {
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.label(size: 10, color: color)),
                 ),
-                Flexible(
-                  child: Text('${c.dia} ${traducir(_meses[(c.mes - 1).clamp(0, 11)])} ${c.ano}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTheme.body(size: 10.5, color: AppColors.muted)),
-                ),
+                const SizedBox(width: 8),
+                Text('${c.dia} ${traducir(_meses[(c.mes - 1).clamp(0, 11)])} ${c.ano}',
+                    maxLines: 1, style: AppTheme.body(size: 10.5, color: AppColors.muted)),
                 if (!c.leido) ...[
                   const SizedBox(width: 6),
                   Container(

@@ -62,6 +62,93 @@ class OctaCard extends StatelessWidget {
   }
 }
 
+/// Una opción grande que se elige: el icono en su octógono de oro, el título y
+/// lo que supone. Es la de "¿Cómo empiezas?" y la de los caminos al retirarse.
+/// Sin [alElegir] queda apagada y [nota] dice por qué.
+class TarjetaDeOpcion extends StatelessWidget {
+  final IconData icono;
+  final String titulo, detalle;
+  final String? nota;
+  final bool elegida;
+  final VoidCallback? alElegir;
+
+  /// La que se recomienda: borde de oro aunque no esté elegida.
+  final bool destacada;
+
+  /// La flecha de que lleva a otra pantalla (no para elegir entre varias).
+  final bool flecha;
+
+  const TarjetaDeOpcion({
+    super.key,
+    required this.icono,
+    required this.titulo,
+    required this.detalle,
+    this.nota,
+    this.elegida = false,
+    this.destacada = false,
+    this.flecha = false,
+    required this.alElegir,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final skin = AppTheme.skin;
+    final bool activa = alElegir != null;
+    final Color principal = elegida ? skin.onPrimary : (activa ? AppColors.text : AppColors.muted);
+    final Color secundario = elegida ? skin.onPrimary.withValues(alpha: 0.85) : AppColors.silver;
+    final Color oro = activa ? AppColors.gold : AppColors.muted;
+    return Opacity(
+      opacity: activa ? 1 : 0.6,
+      child: OctaCard(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(14),
+        color: elegida ? skin.primary : null,
+        border: elegida ? skin.primary : (destacada && activa ? AppColors.gold.withValues(alpha: 0.7) : null),
+        onTap: !activa
+            ? null
+            : () {
+                Haptics.seleccion();
+                alElegir!();
+              },
+        child: Row(children: [
+          Container(
+            width: 42,
+            height: 42,
+            alignment: Alignment.center,
+            decoration: ShapeDecoration(
+              color: elegida ? Marca.tinta.withValues(alpha: 0.35) : Marca.tinta,
+              shape: OctagonBorder(
+                  cut: 12, side: BorderSide(color: elegida ? skin.onPrimary : oro.withValues(alpha: 0.8), width: 1.5)),
+            ),
+            child: Icon(icono, color: elegida ? skin.onPrimary : oro, size: 22),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx(titulo.toUpperCase(), style: AppTheme.display(size: 17, color: principal)),
+              const SizedBox(height: 3),
+              Tx(detalle, style: AppTheme.body(size: 12.5, color: secundario)),
+              if (nota != null && nota!.isNotEmpty) ...[
+                const SizedBox(height: 3),
+                Tx(nota!,
+                    style: AppTheme.body(
+                        size: 12,
+                        color: elegida ? skin.onPrimary : (activa ? skin.ink : AppColors.warning),
+                        weight: FontWeight.w500)),
+              ],
+            ]),
+          ),
+          const SizedBox(width: 8),
+          if (elegida)
+            Icon(Icons.check, color: skin.onPrimary, size: 20)
+          else if (activa && flecha)
+            Icon(Icons.chevron_right, color: AppColors.muted.withValues(alpha: 0.8), size: 20),
+        ]),
+      ),
+    );
+  }
+}
+
 /// Tarjeta con rótulo: barra inclinada, título y cuerpo debajo. Es el chasis de
 /// las decisiones, las ofertas y los paneles.
 class PanelCard extends StatelessWidget {

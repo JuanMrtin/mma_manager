@@ -1611,47 +1611,8 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     required bool elegida,
     required VoidCallback alElegir,
   }) {
-    final skin = AppTheme.skin;
-    final Color principal = elegida ? skin.onPrimary : AppColors.text;
-    final Color secundario = elegida ? skin.onPrimary.withValues(alpha: 0.85) : AppColors.silver;
-    return OctaCard(
-      key: key,
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(14),
-      color: elegida ? skin.primary : null,
-      border: elegida ? skin.primary : null,
-      onTap: () {
-        Haptics.seleccion();
-        alElegir();
-      },
-      child: Row(children: [
-        Container(
-          width: 42,
-          height: 42,
-          alignment: Alignment.center,
-          decoration: ShapeDecoration(
-            color: elegida ? Marca.tinta.withValues(alpha: 0.35) : Marca.tinta,
-            shape: OctagonBorder(
-                cut: 12, side: BorderSide(color: elegida ? skin.onPrimary : AppColors.gold.withValues(alpha: 0.8), width: 1.5)),
-          ),
-          child: Icon(icono, color: elegida ? skin.onPrimary : AppColors.gold, size: 22),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Tx(titulo.toUpperCase(), style: AppTheme.display(size: 17, color: principal)),
-            const SizedBox(height: 3),
-            Tx(detalle, style: AppTheme.body(size: 12.5, color: secundario)),
-            if (nota != null && nota.isNotEmpty) ...[
-              const SizedBox(height: 3),
-              Tx(nota, style: AppTheme.body(size: 12, color: elegida ? skin.onPrimary : skin.ink, weight: FontWeight.w500)),
-            ],
-          ]),
-        ),
-        const SizedBox(width: 8),
-        if (elegida) Icon(Icons.check, color: skin.onPrimary, size: 20),
-      ]),
-    );
+    return TarjetaDeOpcion(
+        key: key, icono: icono, titulo: titulo, detalle: detalle, nota: nota, elegida: elegida, alElegir: alElegir);
   }
 
   // ── PRIMERA PANTALLA: crear o elegir ──────────────────────────────────

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../prensa_claves.dart';
 import '../theme/app_theme.dart';
+import '../theme/marca.dart';
 import '../traduccion/traducir.dart';
 import '../widgets/kit.dart' show fmtDinero;
 import '../widgets/anim.dart';
@@ -426,12 +427,18 @@ class AnilloDeLogros extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double p = total == 0 ? 0 : hechos / total;
+    // La vitrina: el fuego de la marca detrás y el anillo de oro.
     return Container(
       key: const Key('anilloDeLogros'),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        gradient: LinearGradient(colors: [const Color(0xFF3B2A6B), AppColors.surface]),
+      decoration: AppTheme.panel(
+        cut: AppCut.hero,
+        border: AppColors.gold.withValues(alpha: 0.45),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Marca.sangre.withValues(alpha: 0.5), AppColors.surface],
+        ),
       ),
       child: Row(children: [
         SizedBox(
@@ -439,15 +446,15 @@ class AnilloDeLogros extends StatelessWidget {
           height: 84,
           child: CustomPaint(
             painter: _Anillo(p),
-            child: Center(child: Text('${(p * 100).round()}%', style: AppTheme.stat(size: 22, color: Colors.white))),
+            child: Center(child: Text('${(p * 100).round()}%', style: AppTheme.stat(size: 22, color: AppColors.gold))),
           ),
         ),
         const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Tx('Tus logros', style: _t(16, color: Colors.white, weight: FontWeight.w800)),
+            Tx('Tus logros'.toUpperCase(), style: AppTheme.display(size: 20)),
             const SizedBox(height: 4),
-            Text('$hechos / $total ${traducir('desbloqueados')}', style: _t(13, color: Colors.white.withValues(alpha: 0.8))),
+            Text('$hechos / $total ${traducir('desbloqueados')}', style: _t(13, color: AppColors.chalk)),
             Text('$secretos / $totalSecretos ${traducir('secretos')}', style: _t(12, color: AppColors.gold)),
           ]),
         ),
@@ -471,7 +478,7 @@ class _Anillo extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 8
       ..strokeCap = StrokeCap.round
-      ..shader = const SweepGradient(colors: [Color(0xFFB07CFF), AppColors.gold, Color(0xFFB07CFF)]).createShader(r);
+      ..shader = const SweepGradient(colors: [Marca.oroHondo, Marca.oro, Marca.oroClaro, Marca.oroHondo]).createShader(r);
     canvas.drawArc(r.deflate(4), 0, 2 * pi, false, fondo);
     if (p > 0) canvas.drawArc(r.deflate(4), -pi / 2, 2 * pi * p, false, arco);
   }
@@ -506,26 +513,32 @@ class InsigniaDeLogro extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool oculto = secreto && !hecho;
-    final Color c = hecho ? (secreto ? const Color(0xFFB07CFF) : AppColors.gold) : AppColors.faint;
+    // Las medallas son el octógono del emblema: de oro las normales y de
+    // fuego las secretas.
+    final Color c = hecho ? (secreto ? Marca.brasa : AppColors.gold) : AppColors.faint;
+    final Gradient medalla = secreto
+        ? const LinearGradient(
+            begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Marca.oro, Marca.brasa, Marca.fuego])
+        : Marca.metal;
     return Container(
       padding: const EdgeInsets.fromLTRB(10, 12, 10, 10),
-      decoration: BoxDecoration(
-        color: hecho ? c.withValues(alpha: 0.10) : AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: hecho ? c.withValues(alpha: 0.45) : AppColors.border),
+      decoration: AppTheme.panel(
+        color: hecho ? Color.alphaBlend(c.withValues(alpha: 0.10), AppColors.card) : AppColors.surface,
+        border: hecho ? c.withValues(alpha: 0.5) : AppColors.border,
       ),
       child: Column(children: [
         Container(
-          width: 46,
-          height: 46,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: hecho ? LinearGradient(colors: [c, c.withValues(alpha: 0.55)]) : null,
+          width: 48,
+          height: 48,
+          decoration: ShapeDecoration(
+            gradient: hecho ? medalla : null,
             color: hecho ? null : AppColors.bg,
-            border: Border.all(color: hecho ? Colors.white.withValues(alpha: 0.25) : AppColors.border),
+            shape: OctagonBorder(
+                cut: 14,
+                side: BorderSide(color: hecho ? Marca.tinta : AppColors.border, width: hecho ? 2 : 1)),
           ),
           child: Icon(hecho ? iconoDeLogro(id) : (oculto ? Icons.help_outline : Icons.lock_outline),
-              color: hecho ? Colors.black.withValues(alpha: 0.75) : AppColors.muted, size: 22),
+              color: hecho ? Marca.tinta : AppColors.muted, size: 22),
         ),
         const SizedBox(height: 8),
         Tx(oculto ? '???' : nombre,

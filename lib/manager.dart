@@ -8170,12 +8170,15 @@ Manager({
   /// La cadena que te ficharía con tu fama: la liga activa de más prestigio a
   /// tu alcance (las amateurs no se emiten).
   League? cadenaPara(int fama) {
+    // Ni el mundial amateur ni la Contender, que no tiene plantilla: no habría
+    // peleas que narrar.
+    bool narrable(League l) => l.acronym != 'IMAF' && l.acronym != 'DWC' && ligaActiva(l);
     final List<League> posibles = availableLeagues
-        .where((l) => l.acronym != 'IMAF' && ligaActiva(l) && l.prestige <= fama + 25)
+        .where((l) => narrable(l) && l.prestige <= fama + 25)
         .toList()
       ..sort((a, b) => b.prestige.compareTo(a.prestige));
     return posibles.firstOrNull ??
-        (availableLeagues.where((l) => l.acronym != 'IMAF' && ligaActiva(l)).toList()
+        (availableLeagues.where(narrable).toList()
               ..sort((a, b) => a.prestige.compareTo(b.prestige)))
             .firstOrNull;
   }
@@ -8400,7 +8403,7 @@ Manager({
       case Renovacion.teSuben:
         final League actual = _ligaPorSiglas(mesa.cadena)!;
         final League? mejor = (availableLeagues
-                .where((l) => l.acronym != 'IMAF' && ligaActiva(l) && l.prestige > actual.prestige && l.prestige <= v.fama + 35)
+                .where((l) => l.acronym != 'IMAF' && l.acronym != 'DWC' && ligaActiva(l) && l.prestige > actual.prestige && l.prestige <= v.fama + 35)
                 .toList()
               ..sort((a, b) => a.prestige.compareTo(b.prestige)))
             .firstOrNull;
@@ -8435,7 +8438,7 @@ Manager({
     if (mesa == null) return null;
     final League? actual = _ligaPorSiglas(mesa.cadena);
     final League? menor = (availableLeagues
-            .where((l) => l.acronym != 'IMAF' && ligaActiva(l) && l.prestige < (actual?.prestige ?? 0))
+            .where((l) => l.acronym != 'IMAF' && l.acronym != 'DWC' && ligaActiva(l) && l.prestige < (actual?.prestige ?? 0))
             .toList()
           ..sort((a, b) => b.prestige.compareTo(a.prestige)))
         .firstOrNull;

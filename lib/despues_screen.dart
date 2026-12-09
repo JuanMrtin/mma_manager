@@ -302,20 +302,10 @@ class _DespuesScreenState extends State<DespuesScreen> {
         automaticallyImplyLeading: widget.desdeElGimnasio,
         backgroundColor: AppColors.bg,
         titleSpacing: widget.desdeElGimnasio ? 0 : 16,
-        // En un móvil estrecho, con cuatro botones a la derecha, la etiqueta del
-        // rol cede antes que desbordarse; el título de la página se corta.
+        // Solo el rol: la página ya la dice la barra de abajo. Con el título al
+        // lado, en un móvil estrecho los dos salían cortados ("RESUM…", "Fuera …").
         title: Row(children: [
-          Flexible(flex: 3, child: ChipDeRol(manager: m, actual: _rol, conResumen: true, alElegir: _cambiarRol)),
-          const SizedBox(width: 10),
-          Expanded(
-            flex: 2,
-            child: Tx(
-              paginas == null ? (_rol == Rol.resumen ? 'Fuera de la jaula' : '') : paginas[pagina].$1,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTheme.display(size: 18),
-            ),
-          ),
+          Flexible(child: ChipDeRol(manager: m, actual: _rol, conResumen: true, alElegir: _cambiarRol)),
         ]),
         bottom: _barraDelTiempo(),
         actions: [
@@ -3644,38 +3634,32 @@ List<Widget> botonesDeSegundaVida(BuildContext context, Manager m) {
   }
 
   return [
-    GhostButton(
+    TarjetaDeOpcion(
       key: const Key('serComentarista'),
-      label: 'Ser comentarista',
-      icon: Icons.mic,
-      onPressed: cadena == null ? null : () => empezar(m.empezarComoComentarista),
+      icono: Icons.mic,
+      titulo: 'Ser comentarista',
+      flecha: true,
+      detalle: cadena == null
+          ? 'Ahora mismo ninguna cadena busca comentaristas.'
+          : '${traducir('Con tu fama')} ($fama), $cadena ${traducir('te sentaría en su mesa: narras la estelar y te mojas con un pronóstico.')}',
+      alElegir: cadena == null ? null : () => empezar(m.empezarComoComentarista),
     ),
-    const SizedBox(height: 6),
-    Tx(
-        cadena == null
-            ? 'Ahora mismo ninguna cadena busca comentaristas.'
-            : '${traducir('Con tu fama')} ($fama), $cadena ${traducir('te sentaría en su mesa: narras la estelar y te mojas con un pronóstico.')}',
-        style: AppTheme.body(size: 11.5, color: AppColors.muted)),
-    const SizedBox(height: 12),
-    GhostButton(
+    TarjetaDeOpcion(
       key: const Key('montarPromotora'),
-      label: 'Montar una promotora',
-      icon: Icons.stadium,
-      onPressed: sinPromotora == null ? () => empezar(m.empezarComoPromotor) : null,
+      icono: Icons.stadium,
+      titulo: 'Montar una promotora',
+      flecha: true,
+      detalle: 'Tu propia liga regional, con su caja: fichas, montas los carteles y cuadras las cuentas.',
+      nota: sinPromotora,
+      alElegir: sinPromotora == null ? () => empezar(m.empezarComoPromotor) : null,
     ),
-    const SizedBox(height: 6),
-    Tx(sinPromotora ?? 'Tu propia liga regional, con su caja: fichas, montas los carteles y cuadras las cuentas.',
-        style: AppTheme.body(size: 11.5, color: AppColors.muted)),
-    const SizedBox(height: 12),
-    GhostButton(
+    TarjetaDeOpcion(
       key: const Key('serManager'),
-      label: 'Ser mánager',
-      icon: Icons.handshake,
-      onPressed: () => empezar(m.empezarComoManager),
+      icono: Icons.handshake,
+      titulo: 'Ser mánager',
+      flecha: true,
+      detalle: 'Representa a peleadores, viaja a ojear promesas y cobra tu parte de cada bolsa. Todo se puede llevar a la vez.',
+      alElegir: () => empezar(m.empezarComoManager),
     ),
-    const SizedBox(height: 6),
-    Tx('Representa a peleadores, viaja a ojear promesas y cobra tu parte de cada bolsa. Todo se puede llevar a la vez.',
-        style: AppTheme.body(size: 11.5, color: AppColors.muted)),
-    const SizedBox(height: 12),
   ];
 }

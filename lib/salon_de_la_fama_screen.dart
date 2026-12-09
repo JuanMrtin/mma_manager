@@ -17,6 +17,7 @@ import 'fighter.dart';
 import 'hitos.dart';
 import 'salon_de_la_fama.dart';
 import 'theme/app_theme.dart';
+import 'theme/marca.dart';
 import 'traduccion/traducir.dart';
 import 'widgets/anim.dart';
 import 'widgets/glow_bar.dart';
@@ -68,30 +69,64 @@ class _SalonDeLaFamaScreenState extends State<SalonDeLaFamaScreen> {
     final List<CareerRecord>? c = _carreras;
     return Scaffold(
       backgroundColor: AppColors.bg,
-      appBar: AppBar(backgroundColor: AppColors.bg, title: Tx('SALÓN DE LA FAMA', style: AppTheme.display(size: 20))),
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0, scrolledUnderElevation: 0),
       body: c == null
           ? const SizedBox.shrink()
           : c.isEmpty
-              ? Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: EmptyNote(
-                    icono: Icons.emoji_events,
-                    texto: 'Aún no hay nadie. Cuando un peleador tuyo cuelgue los guantes, entrará aquí con '
-                        'toda su carrera: cada liga, cada cinturón y cada pelea.',
+              ? ListView(padding: EdgeInsets.zero, children: [
+                  _cabecera(),
+                  Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: EmptyNote(
+                      icono: Icons.emoji_events,
+                      texto: 'Aún no hay nadie. Cuando un peleador tuyo cuelgue los guantes, entrará aquí con '
+                          'toda su carrera: cada liga, cada cinturón y cada pelea.',
+                    ),
                   ),
-                )
+                ])
               : ListView(
                   key: const Key('salonDeLaFama'),
-                  padding: const EdgeInsets.fromLTRB(16, 6, 16, 28),
+                  padding: const EdgeInsets.only(bottom: 28),
                   children: [
+                    _cabecera(),
+                    Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     _totales(c),
                     _ligasDeTodos(c),
                     const SizedBox(height: 6),
                     _orden(),
                     const SizedBox(height: 8),
                     for (final (i, r) in _ordenadas(c).indexed) _TarjetaDeCarrera(r, puesto: _porLegado ? i + 1 : null),
+                    ]),
+                    ),
                   ],
                 ),
+    );
+  }
+
+  /// El rótulo, sobre el fuego de oro: aquí solo entra quien se ha retirado.
+  Widget _cabecera() {
+    return FondoMarca(
+      foco: const Alignment(0, 0.3),
+      piel: AppColors.gold,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(16, MediaQuery.paddingOf(context).top + kToolbarHeight - 14, 16, 20),
+        child: Column(children: [
+          const Icon(Icons.emoji_events, color: AppColors.gold, size: 34),
+          const SizedBox(height: 6),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: TituloMarca('Salón de la fama'.toUpperCase(), size: 40, color: AppColors.gold, maxLines: 1),
+            ),
+          ),
+          const SizedBox(height: 10),
+          const CintaMarca('Las carreras que ya terminaron', size: 12, color: AppColors.gold),
+        ]),
+      ),
     );
   }
 
@@ -281,20 +316,26 @@ class CarreraDelSalonScreen extends StatelessWidget {
     final DetalleDeCarrera? d = c.detalle;
     return Scaffold(
       backgroundColor: AppColors.bg,
-      appBar: AppBar(backgroundColor: AppColors.bg),
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0, scrolledUnderElevation: 0),
       body: ListView(
         key: const Key('fichaDelSalon'),
-        padding: const EdgeInsets.fromLTRB(18, 0, 18, 28),
+        padding: const EdgeInsets.only(bottom: 28),
         children: [
           CabeceraDeCarrera(
             nombre: c.nombre,
             apodo: c.apodo,
             acento: acento,
+            campeon: c.titulos > 0,
+            arriba: MediaQuery.paddingOf(context).top + kToolbarHeight - 12,
             linea: c.anosCarrera > 0 || c.edadRetiro > 0
                 ? 'Se retiró a los ${c.edadRetiro} años, tras ${c.anosCarrera} ${c.anosCarrera == 1 ? "año" : "años"} de carrera'
                 : '',
           ),
           const SizedBox(height: 14),
+          Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (c.motivo.isNotEmpty)
             OctaCard(child: Tx(c.motivo, style: AppTheme.body(size: 13, height: 1.45, color: AppColors.silver))),
           RecordGrande(
@@ -320,6 +361,8 @@ class CarreraDelSalonScreen extends StatelessWidget {
                 style: AppTheme.body(size: 12, color: AppColors.muted),
               ),
             ),
+          ]),
+          ),
         ],
       ),
     );
@@ -328,39 +371,62 @@ class CarreraDelSalonScreen extends StatelessWidget {
 
 // ── Piezas comunes con la pantalla de la retirada ─────────────────────────
 
+/// La cabecera de una carrera, como un cartel: el fuego del color de su
+/// legado (oro si fue campeón), el apellido con contorno y la cinta encima.
+/// Ocupa todo el ancho; [arriba] deja sitio a la barra de estado o a la de la app.
 class CabeceraDeCarrera extends StatelessWidget {
   final String nombre, apodo, linea, etiqueta;
   final Color acento;
+  final bool campeon;
+  final double arriba;
   const CabeceraDeCarrera(
-      {super.key, required this.nombre, required this.apodo, required this.acento, this.linea = '', this.etiqueta = ''});
+      {super.key,
+      required this.nombre,
+      required this.apodo,
+      required this.acento,
+      this.linea = '',
+      this.etiqueta = '',
+      this.campeon = false,
+      this.arriba = 0});
 
   @override
   Widget build(BuildContext context) {
     final List<String> partes = nombre.trim().split(RegExp(r'\s+'));
     final String nombrePila = partes.length > 1 ? partes.sublist(0, partes.length - 1).join(' ') : '';
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      if (etiqueta.isNotEmpty) ...[
-        Tx(etiqueta, style: AppTheme.label(size: 11, color: acento)),
-        const SizedBox(height: 10),
-      ],
-      if (nombrePila.isNotEmpty)
-        Tx(nombrePila.toUpperCase(),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTheme.display(size: 22, color: AppColors.silver, weight: FontWeight.w500)),
-      Tx(partes.last.toUpperCase(),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: AppTheme.display(size: 52, spacing: 0.3).copyWith(height: 1.05)),
-      if (apodo.isNotEmpty) ...[
-        const SizedBox(height: 2),
-        Tx('"$apodo"', style: AppTheme.body(size: 15, color: AppColors.silver)),
-      ],
-      if (linea.isNotEmpty) ...[
-        const SizedBox(height: 6),
-        Tx(linea, style: AppTheme.body(size: 13, color: AppColors.muted)),
-      ],
-    ]);
+    final Color color = campeon ? AppColors.gold : acento;
+    return FondoMarca(
+      foco: const Alignment(0, 0.2),
+      piel: color,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(16, arriba + 20, 16, 22),
+        child: Column(children: [
+          if (etiqueta.isNotEmpty) ...[
+            CintaMarca(etiqueta, size: 13, color: color),
+            const SizedBox(height: 16),
+          ],
+          if (nombrePila.isNotEmpty)
+            Tx(nombrePila.toUpperCase(),
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.display(size: 20, color: AppColors.silver, weight: FontWeight.w500)),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: TituloMarca(partes.last.toUpperCase(),
+                  size: 58, color: campeon ? AppColors.gold : Colors.white, maxLines: 1),
+            ),
+          ),
+          if (apodo.isNotEmpty)
+            Tx('"$apodo"', textAlign: TextAlign.center, style: AppTheme.body(size: 15, color: AppColors.chalk)),
+          if (linea.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Tx(linea, textAlign: TextAlign.center, style: AppTheme.body(size: 13, color: AppColors.silver)),
+          ],
+        ]),
+      ),
+    );
   }
 }
 

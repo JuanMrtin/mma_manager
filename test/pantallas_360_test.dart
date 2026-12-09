@@ -338,13 +338,22 @@ void _pruebas() {
   });
 
   testWidgets('pelea: el cutman en el descanso, en la fila de los consejos', (t) async {
-    // Sin gasolina: en el primer descanso va justo de aire y el cutman tiene trabajo.
+    // Corto de gasolina: en el primer descanso va por debajo de 60 de aire y el
+    // cutman tiene trabajo. Con 12 se ahogaba y la pelea se paraba antes del descanso.
+    // Y un rival que no puede acabar la pelea en el primer asalto: con el
+    // azar del motor, a veces la terminaba y no había descanso que enseñar.
     final Fighter yo = _f('Maximiliano Fernández de la Vega')
-      ..cardio = 12
-      ..maxCardio = 12;
+      ..cardio = 30
+      ..maxCardio = 30
+      ..chin = 99;
+    final Fighter rival = _f('Constantinopolitano Papadopoulos')
+      ..striking = 20
+      ..power = 20
+      ..grappling = 20
+      ..submissions = 20;
     await _montar(t, FightScreen(
       playerFighter: yo,
-      opponentFighter: _f('Constantinopolitano Papadopoulos'),
+      opponentFighter: rival,
       cartel: 'Pelea por el título',
     ));
     await t.tap(find.text(_t('QUE SUENE LA CAMPANA')));

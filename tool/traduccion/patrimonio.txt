@@ -455,3 +455,24 @@ PT: Os mais ricos do MMA
 ES: Lo de los demás es una estimación de la prensa: bolsas, cinturones y marcas.
 EN: Everyone else's figure is a press estimate: purses, belts and sponsors.
 PT: O dos outros é uma estimativa da imprensa: bolsas, cinturões e marcas.
+
+# Diseño: retirada, buzón y partidas
+ES: Y ahora
+EN: What now
+PT: E agora
+
+ES: Leer todo
+EN: Read all
+PT: Ler tudo
+
+ES: Ranura libre
+EN: Free slot
+PT: Espaço livre
+
+ES: En juego
+EN: In play
+PT: Em jogo
+
+ES: Las carreras que ya terminaron
+EN: Careers that are over
+PT: As carreiras que já terminaram

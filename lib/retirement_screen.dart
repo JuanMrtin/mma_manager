@@ -60,22 +60,24 @@ class _RetirementScreenState extends State<RetirementScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.bg,
-      body: SafeArea(
-        child: EntranceFade(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(18, 22, 18, 24),
+      body: EntranceFade(
+        child: SingleChildScrollView(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            CabeceraDeCarrera(
+              nombre: r.nombre,
+              apodo: r.apodo,
+              acento: acento,
+              campeon: r.titulos > 0,
+              etiqueta: t('careerEnd'),
+              arriba: MediaQuery.paddingOf(context).top,
+              linea: 'Se retira a los ${r.edadRetiro} años, tras ${r.anosCarrera} '
+                  '${r.anosCarrera == 1 ? "año" : "años"} de carrera',
+            ),
+            Padding(
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                CabeceraDeCarrera(
-                  nombre: r.nombre,
-                  apodo: r.apodo,
-                  acento: acento,
-                  etiqueta: t('careerEnd'),
-                  linea: 'Se retira a los ${r.edadRetiro} años, tras ${r.anosCarrera} '
-                      '${r.anosCarrera == 1 ? "año" : "años"} de carrera',
-                ),
-                const SizedBox(height: 16),
                 if (r.seVaCampeon) _despedidaDeCampeon(r) else _motivo(r),
                 RecordGrande(
                   record: r.record,
@@ -110,7 +112,8 @@ class _RetirementScreenState extends State<RetirementScreen> {
                 _botones(context),
               ],
             ),
-          ),
+            ),
+          ]),
         ),
       ),
     );
@@ -338,27 +341,28 @@ class _RetirementScreenState extends State<RetirementScreen> {
     final String? noVuelves = m?.motivoParaNoVolver;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (m != null && m.isProfessional) ...[
-        CtaButton(
-          label: 'Ser entrenador',
-          icon: Icons.sports,
-          onPressed: () => Navigator.of(context)
+        AppTheme.sectionHeader('Y ahora'),
+        TarjetaDeOpcion(
+          key: const Key('serEntrenador'),
+          icono: Icons.sports,
+          titulo: 'Ser entrenador',
+          detalle: 'Quédate en el gimnasio y lleva a una promesa: lo que mejor hacías es lo que mejor enseñarás.',
+          destacada: true,
+          flecha: true,
+          alElegir: () => Navigator.of(context)
               .push(MaterialPageRoute(builder: (_) => ElegirPupiloScreen(manager: m))),
         ),
-        const SizedBox(height: 6),
-        Tx('Quédate en el gimnasio y lleva a una promesa: lo que mejor hacías es lo que mejor enseñarás.',
-            style: AppTheme.body(size: 11.5, color: AppColors.muted)),
-        const SizedBox(height: 12),
         ...botonesDeSegundaVida(context, m),
-        GhostButton(
-          label: 'Esperar una llamada',
-          icon: Icons.phone_in_talk,
-          color: noVuelves == null ? AppColors.gold : null,
-          onPressed: noVuelves == null ? () => _esperarLlamada(context) : null,
+        TarjetaDeOpcion(
+          key: const Key('esperarLlamada'),
+          icono: Icons.phone_in_talk,
+          titulo: 'Esperar una llamada',
+          detalle: 'Pasarán uno o dos años. Si tu nombre aún vende, llamarán.',
+          nota: _llamada.isNotEmpty ? _llamada : noVuelves,
+          flecha: true,
+          alElegir: noVuelves == null ? () => _esperarLlamada(context) : null,
         ),
-        const SizedBox(height: 6),
-        Tx(_llamada.isNotEmpty ? _llamada : (noVuelves ?? 'Pasarán uno o dos años. Si tu nombre aún vende, llamarán.'),
-            style: AppTheme.body(size: 11.5, color: AppColors.muted)),
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
       ],
       CtaButton(
         label: t('newCareer'),
