@@ -1,0 +1,53 @@
+# El peso en el Mundial Amateur y la estatura al crear el peleador (diciembre de 2026)
+
+ES: ⚖️ Eliminado del IMAF en la báscula: no da el peso. Récord amateur: {0}. La {1} le da su primera oportunidad profesional.
+EN: ⚖️ Eliminated from the IMAF on the scale: missed weight. Amateur record: {0}. The {1} gives him his first professional chance.
+PT: ⚖️ Eliminado do IMAF na balança: não bateu o peso. Cartel amador: {0}. A {1} lhe dá sua primeira chance profissional.
+
+ES: FUERA DEL TORNEO: en el Mundial Amateur no hay multa ni otra fecha. Quien no da el peso, no pelea. Empiezas como profesional: la {0} te ofrece tu primer contrato.
+EN: OUT OF THE TOURNAMENT: at the Amateur Worlds there's no fine and no other date. Miss weight and you don't fight. You start as a professional: the {0} offers you your first contract.
+PT: FORA DO TORNEIO: no Mundial Amador não há multa nem outra data. Quem não bate o peso, não luta. Você começa como profissional: a {0} te oferece seu primeiro contrato.
+
+ES: FUERA DEL TORNEO: sin el visto bueno del médico no hay pelea, y en el Mundial Amateur no hay otra fecha. Empiezas como profesional: la {0} te ofrece tu primer contrato.
+EN: OUT OF THE TOURNAMENT: without the doctor's clearance there's no fight, and at the Amateur Worlds there's no other date. You start as a professional: the {0} offers you your first contract.
+PT: FORA DO TORNEIO: sem a liberação do médico não há luta, e no Mundial Amador não há outra data. Você começa como profissional: a {0} te oferece seu primeiro contrato.
+
+ES: El médico de la revisión ve la lesión que escondías: no te deja pelear.
+EN: The doctor at the medical check sees the injury you were hiding: he won't let you fight.
+PT: O médico do exame vê a lesão que você escondia: não te deixa lutar.
+
+ES: NO DAS EL PESO, A PROPÓSITO: la báscula marca {0}, {1} por encima del límite.
+EN: YOU MISS WEIGHT, ON PURPOSE: the scale reads {0}, {1} over the limit.
+PT: VOCÊ NÃO BATE O PESO, DE PROPÓSITO: a balança marca {0}, {1} acima do limite.
+
+ES: Te queda una hora para volver a intentarlo. Si no, te quedas fuera del torneo.
+EN: You have one hour to try again. If not, you're out of the tournament.
+PT: Você tem uma hora para tentar de novo. Se não, fica fora do torneio.
+
+ES: AL HOSPITAL. Tenías que sacar {0} de agua, un {1}, y el cuerpo ha dicho basta: deshidratación. {2} días de baja.
+EN: TO THE HOSPITAL. You had to cut {0} of water, {1}, and your body said enough: dehydration. {2} days out.
+PT: PARA O HOSPITAL. Você precisava tirar {0} de água, {1}, e o corpo disse chega: desidratação. {2} dias de afastamento.
+
+ES: Quedarme fuera
+EN: Stay out
+PT: Ficar de fora
+
+ES: Estatura
+EN: Height
+PT: Altura
+
+ES: Alto para tu peso: más alcance, pero más kilos que cortar y más campamento para bajarlos.
+EN: Tall for your weight: more reach, but more kilos to cut and a longer camp to shed them.
+PT: Alto para o seu peso: mais alcance, mas mais quilos para cortar e mais camp para perdê-los.
+
+ES: Bajo para tu peso: das el peso sin sufrir, pero casi todos te sacarán alcance.
+EN: Short for your weight: you make weight easily, but almost everyone will out-reach you.
+PT: Baixo para o seu peso: você bate o peso sem sofrer, mas quase todos terão mais alcance.
+
+ES: Lo normal en tu peso: das el peso sin pelearte con la báscula.
+EN: Normal for your weight: you make weight without fighting the scale.
+PT: Normal para o seu peso: você bate o peso sem brigar com a balança.
+
+ES: Lo normal en tu peso: de {0} a {1} cm.
+EN: Normal for your weight: {0} to {1} cm.
+PT: Normal para o seu peso: de {0} a {1} cm.

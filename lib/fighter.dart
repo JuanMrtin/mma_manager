@@ -860,6 +860,10 @@ class Fighter {
   /// Lo más que puede llegar a tener de músculo: su genética.
   double techoMagraKg = 0;
 
+  /// Lo que mide, si se eligió al crearlo (ver realismo.dart). null: sale del
+  /// nombre, como la de todos los demás.
+  int? estaturaCm;
+
   /// Cortes de agua extremos recientes (más de un 9,5%): se olvida uno al año.
   /// Cada uno hace más difícil el siguiente y, a partir del tercero, deja
   /// marca en la barbilla.

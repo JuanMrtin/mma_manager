@@ -49,7 +49,20 @@ int estaturaMediaDe(String peso) {
 }
 
 /// Lo que mide de alto, en centímetros.
-int estaturaDe(Fighter f) => estaturaMediaDe(f.weightClass) + (_semilla(f) % 13) - 6;
+int estaturaDe(Fighter f) => f.estaturaCm ?? estaturaMediaDe(f.weightClass) + (_semilla(f) % 13) - 6;
+
+/// Lo normal en cada categoría, para no pelearse con la báscula: cuatro
+/// centímetros arriba o abajo de la media.
+const int kRangoDeEstatura = 4;
+
+/// Lo que se puede elegir al crear el peleador: catorce arriba o abajo.
+const int kEstaturaExtrema = 14;
+
+/// El músculo que lleva encima quien mide [estatura] en [peso], frente al
+/// típico de la categoría: cada centímetro, un 1,2%. Más alto, más kilos que
+/// cortar y más campamento; más bajo, corte fácil y menos alcance.
+double factorDeEstatura(int estatura, String peso) =>
+    (1 + (estatura - estaturaMediaDe(peso)) * 0.012).clamp(0.82, 1.18);
 
 /// Su envergadura: de brazo a brazo, en centímetros. Casi siempre algo más que
 /// la estatura; algunos, mucho más.

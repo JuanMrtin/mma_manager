@@ -1788,14 +1788,31 @@ Manager({
 
 
   // Elimina al jugador del IMMAF por lesión/retirada — sin sumar pelea completada
-  void _eliminateFromImmafByInjury() {
+  void _eliminateFromImmafByInjury() => _fueraDelImaf(porPeso: false);
+
+  /// Fuera del torneo sin pelear (una lesión o el peso): es un torneo, no hay
+  /// otra fecha. Se pasa a profesional, como al caer en una ronda.
+  void _fueraDelImaf({required bool porPeso}) {
     League? afl = availableLeagues.firstWhere(
       (l) => l.acronym == 'AFL', orElse: () => availableLeagues[1]);
-    int offerFights = 2 + Random().nextInt(2);
+    int offerFights = porPeso ? 1 + Random().nextInt(2) : 2 + Random().nextInt(2);
     currentLeagueOffer = _primerContratoAfl(afl, offerFights, afl.basePurse);
     _firstLeagueOfferSent = true;
     isProfessional = true;
-    _addSocialNews("🚑 Eliminado del IMAF por lesión — retirada médica. Récord amateur: ${_getAmateurRecord()}. La ${afl.name} le da su primera oportunidad profesional.");
+    currentOffer = null;
+    _addSocialNews(porPeso
+        ? "⚖️ Eliminado del IMAF en la báscula: no da el peso. Récord amateur: ${_getAmateurRecord()}. La ${afl.name} le da su primera oportunidad profesional."
+        : "🚑 Eliminado del IMAF por lesión — retirada médica. Récord amateur: ${_getAmateurRecord()}. La ${afl.name} le da su primera oportunidad profesional.");
+  }
+
+  /// El texto de quedarse fuera del IMAF sin pelear, para el pesaje.
+  String _textoFueraDelImaf({required bool porPeso}) {
+    final String liga = currentLeagueOffer?.league.name ?? 'AFL';
+    return porPeso
+        ? 'FUERA DEL TORNEO: en el Mundial Amateur no hay multa ni otra fecha. Quien no da el peso, no pelea. '
+            'Empiezas como profesional: la $liga te ofrece tu primer contrato.'
+        : 'FUERA DEL TORNEO: sin el visto bueno del médico no hay pelea, y en el Mundial Amateur no hay otra fecha. '
+            'Empiezas como profesional: la $liga te ofrece tu primer contrato.';
   }
 
   // ========================================================================
@@ -2136,6 +2153,10 @@ Manager({
       f.masaMagraKg = (f.currentWeightKg * (1 - kGrasaDeCalle)).clamp(tipica * 0.92, tipica * 1.06);
       f.currentWeightKg = f.currentWeightKg
           .clamp(pesoConGrasa(f.masaMagraKg, kGrasaMinima), pesoConGrasa(f.masaMagraKg, 0.24));
+    } else if (f.estaturaCm != null) {
+      // Ha elegido lo que mide: el músculo va con la estatura.
+      f.masaMagraKg = tipica * factorDeEstatura(f.estaturaCm!, f.weightClass) * (0.98 + Random().nextDouble() * 0.04);
+      f.currentWeightKg = pesoConGrasa(f.masaMagraKg, kGrasaDeCalle);
     } else {
       f.masaMagraKg = tipica * (0.96 + Random().nextDouble() * 0.08);
       f.currentWeightKg = pesoConGrasa(f.masaMagraKg, kGrasaDeCalle);
@@ -10407,6 +10428,11 @@ Manager({
       promoterSatisfaction = (promoterSatisfaction - 10).clamp(0, 100);
       _addSocialNews('El médico de la comisión retira a ${currentFighter.name} en la revisión: escondía una lesión. '
           'Se cae la pelea con $rival.');
+      if (!isProfessional) {
+        _fueraDelImaf(porPeso: false);
+        return 'El médico de la revisión ve la lesión que escondías: no te deja pelear.\n'
+            '${_textoFueraDelImaf(porPeso: false)}';
+      }
       return 'EL MÉDICO LO VE. En la revisión te encuentra la lesión que escondías y no te deja pelear. Se cae '
           'la pelea con $rival, la promotora no está contenta y la prensa lo cuenta.';
     }
@@ -14666,8 +14692,10 @@ Manager({
         ayuda * 20 -
         f.cortesExtremos * 4 +
         (sauna && pct > 6 ? 12 : 0) -
-        _castigoPorBajar;
-    double hospital = riesgoDeHospitalBase(pct) * (sauna ? 1.6 : 1.0) * (1 - ayuda * 0.6);
+        _castigoPorBajar +
+        (isProfessional ? 0 : kAyudaDelEquipoNacional);
+    double hospital = riesgoDeHospitalBase(pct) * (sauna ? 1.6 : 1.0) * (1 - ayuda * 0.6) *
+        (isProfessional ? 1.0 : 0.3);
     if (hospital > 0) hospital += f.cortesExtremos * 1.5 + (f.age > 32 ? (f.age - 32) * 0.5 : 0);
     final double r = (recuperacionDelAgua(pct, sauna: sauna, edad: f.age) + ayuda * 0.05).clamp(0.55, 1.0);
     final double deficit = aSacar * (1 - r) / w * 100;
@@ -14689,6 +14717,12 @@ Manager({
       jaula: objetivo + aSacar * r,
     );
   }
+
+  /// En el Mundial Amateur el equipo nacional lleva su nutricionista y el
+  /// torneo pesa la víspera: lo normal es dar el peso (aviso del jugador: «en
+  /// amateur cuesta mucho dar el peso y muchas veces te vas al hospital»). Se
+  /// puede fallar si se hace mal, pero no es lo de siempre.
+  static const double kAyudaDelEquipoNacional = 10;
 
   /// Sube a la báscula con [metodo] (ver [planDeCorte]). Devuelve lo que ha
   /// pasado; si queda algo por decidir, lo dice [pesaje].
@@ -14730,8 +14764,10 @@ Manager({
     } else if (metodo == 2) {
       p.sobra = w - limite;
       activePursePenalty = 30;
-      partes.add('NO DAS EL PESO, A PROPÓSITO: la báscula marca ${kg(w)}, ${kg(p.sobra)} por encima del '
-          'límite. Multa del 30% de tu bolsa para $nombreRival.');
+      partes.add(isProfessional
+          ? 'NO DAS EL PESO, A PROPÓSITO: la báscula marca ${kg(w)}, ${kg(p.sobra)} por encima del '
+              'límite. Multa del 30% de tu bolsa para $nombreRival.'
+          : 'NO DAS EL PESO, A PROPÓSITO: la báscula marca ${kg(w)}, ${kg(p.sobra)} por encima del límite.');
     } else {
       // El hospital: los cortes peligrosos a veces acaban sin pelea.
       if (plan.hospital > 0 && rng.nextInt(100) < plan.hospital) return _alHospital(plan, rng);
@@ -14769,8 +14805,10 @@ Manager({
         partes.add(margen);
         if (p.bascula - tope <= 1.0) {
           p.pendiente = DecisionDePeso.reintentar;
-          partes.add('Te queda una hora para volver a intentarlo: más sauna, o aceptar la multa del '
-              '$activePursePenalty% de tu bolsa.');
+          partes.add(isProfessional
+              ? 'Te queda una hora para volver a intentarlo: más sauna, o aceptar la multa del '
+                  '$activePursePenalty% de tu bolsa.'
+              : 'Te queda una hora para volver a intentarlo. Si no, te quedas fuera del torneo.');
         }
       }
       if (plan.pct >= 9.5) partes.add(_corteExtremo());
@@ -14783,7 +14821,7 @@ Manager({
 
     // Pesa tu rival.
     final ScheduledFight? pelea = scheduledFight;
-    if (p.diste && rival != null && pelea != null &&
+    if (p.diste && rival != null && pelea != null && isProfessional &&
         rng.nextInt(100) < probabilidadDeFallarDe(rival.name, peso)) {
       p.rivalSobra = 0.3 + rng.nextDouble() * 1.5;
       p.rivalJaula += p.rivalSobra;
@@ -14851,6 +14889,11 @@ Manager({
     final String memoria = _memoriaDelPeso();
     _addSocialNews('${f.name}, ingresado por deshidratación en plena semana de pelea. Se cae la pelea con $rival.');
     _pesoFallado();
+    if (!isProfessional) {
+      _fueraDelImaf(porPeso: true);
+      return 'AL HOSPITAL. Tenías que sacar ${kg(plan.aSacar)} de agua, un ${pct1(plan.pct)}, y el cuerpo ha '
+          'dicho basta: deshidratación. ${injuredWeeks * 2} días de baja.\n${_textoFueraDelImaf(porPeso: true)}';
+    }
     final String t = 'AL HOSPITAL. Tenías que sacar ${kg(plan.aSacar)} de agua, un ${pct1(plan.pct)}, y el '
         'cuerpo ha dicho basta: deshidratación y los riñones tocados. No hay pelea ni bolsa, y '
         '${injuredWeeks * 2} días de baja.';
@@ -14875,6 +14918,15 @@ Manager({
   /// rival, que puede negarse a pelear.
   String _consecuenciasDeFallar(Pesaje p) {
     final f = currentFighter;
+    // En el Mundial Amateur no hay multa: quien no da el peso, fuera del torneo.
+    if (!isProfessional) {
+      f.morale = (f.morale - 10).clamp(0, 100);
+      activePursePenalty = 0;
+      _pesoFallado();
+      _cancelarPeleaPorPeso();
+      _fueraDelImaf(porPeso: true);
+      return _textoFueraDelImaf(porPeso: true);
+    }
     final String rival = scheduledFight?.opponent.name ?? 'Tu rival';
     final bool pro = isProfessional && scheduledFight?.isKotsFight != true;
     final bool otroPeso = peleaEnOtroPeso;

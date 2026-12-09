@@ -408,7 +408,10 @@ class _PesajeScreenState extends State<PesajeScreen> with SingleTickerProviderSt
       key: const Key('resultadoDelPesaje'),
       pie: switch (pendiente) {
         DecisionDePeso.reintentar => _dosBotones(
-            GhostButton(label: 'Aceptar la multa', height: 54, onPressed: () => _decidir(m.aceptarMulta)),
+            GhostButton(
+                label: m.isProfessional ? 'Aceptar la multa' : 'Quedarme fuera',
+                height: 54,
+                onPressed: () => _decidir(m.aceptarMulta)),
             CtaButton(
                 label: 'Volver a la sauna',
                 icon: Icons.hot_tub,

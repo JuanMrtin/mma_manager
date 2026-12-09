@@ -159,6 +159,14 @@ void _pruebas() {
     await t.tap(find.text(_t('SIGUIENTE')));
     await t.pump(const Duration(milliseconds: 500));
     await _sinDesbordes(t, 'identidad');
+    // La estatura: alto para su peso, con el aviso de la báscula.
+    await t.ensureVisible(find.byKey(const Key('estatura-mas')));
+    for (int i = 0; i < 8; i++) {
+      await t.tap(find.byKey(const Key('estatura-mas')));
+    }
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 1));
+    await _sinDesbordes(t, 'estatura alta');
     await t.enterText(find.byType(TextField).first, 'Nombre');
     await t.pump();
     await t.tap(find.text(_t('SIGUIENTE')));

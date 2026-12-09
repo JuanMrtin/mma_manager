@@ -20,6 +20,7 @@ import 'home_screen.dart';
 import 'fighter_database.dart';
 import 'league.dart';
 import 'world_sim.dart' show ligaDeEtiqueta;
+import 'realismo.dart' show estaturaMediaDe, kRangoDeEstatura, kEstaturaExtrema;
 import 'save_game.dart';
 import 'shop.dart';
 import 'widgets/mma_fighter_card.dart';
@@ -1106,6 +1107,8 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   String _fightingStyle = 'balanced';      // balanced | striker | grappler | wrestler | bjj
   String _nationality  = 'España';
   int    _age          = 23;
+  /// Lo que mide, en centímetros sobre la media de su peso (ver realismo.dart).
+  int    _difEstatura  = 0;
   int    _statPoints   = 8;
   String _difficulty   = 'normal';         // facil | normal | dificil
 
@@ -1410,7 +1413,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       injuryProneness: 60, // lo sobrescribe rollCareerPotential()
       fightIq: s['fightIq']!,
       charisma: 60,
-    );
+    )..estaturaCm = estaturaMediaDe(_weightClass) + _difEstatura;
     // Cada carrera reparte un talento y un techo distintos. El jugador no ve
     // el número: lo descubre entrenando y en el informe de ojeadores.
     fighter.rollCareerPotential();
@@ -2201,6 +2204,9 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         const SizedBox(height: 16),
         _desplegable(t('weightClass'), Icons.monitor_weight, _weightClass,
             {for (final wc in weightClasses) wc: nombrePeso(wc)}, (v) => setState(() => _weightClass = v)),
+        const SizedBox(height: 16),
+        _label('Estatura'),
+        _estatura(),
         const SizedBox(height: 10),
         _desplegable('Nacionalidad', Icons.flag, _nationality,
             {for (final n in _nationalities) n: n}, (v) => setState(() => _nationality = v)),
@@ -2312,6 +2318,36 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         alMenos: edad > min ? () => setState(() => poner(edad - 1)) : null,
         alMas: edad < max ? () => setState(() => poner(edad + 1)) : null,
       );
+
+  /// Lo que mide: la media de su peso, arriba o abajo. Se ve lo normal de la
+  /// categoría y lo que cambia con la báscula.
+  Widget _estatura() {
+    final int media = estaturaMediaDe(_weightClass);
+    final int cm = media + _difEstatura;
+    final int d = _difEstatura;
+    final String efecto = d > kRangoDeEstatura
+        ? 'Alto para tu peso: más alcance, pero más kilos que cortar y más campamento para bajarlos.'
+        : d < -kRangoDeEstatura
+            ? 'Bajo para tu peso: das el peso sin sufrir, pero casi todos te sacarán alcance.'
+            : 'Lo normal en tu peso: das el peso sin pelearte con la báscula.';
+    final bool fuera = d.abs() > kRangoDeEstatura;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Contador(
+        ancho: true,
+        valor: '$cm cm',
+        tamano: 24,
+        claveMenos: const Key('estatura-menos'),
+        claveMas: const Key('estatura-mas'),
+        alMenos: d > -kEstaturaExtrema ? () => setState(() => _difEstatura--) : null,
+        alMas: d < kEstaturaExtrema ? () => setState(() => _difEstatura++) : null,
+      ),
+      const SizedBox(height: 6),
+      Tx('Lo normal en tu peso: de ${media - kRangoDeEstatura} a ${media + kRangoDeEstatura} cm.',
+          style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+      const SizedBox(height: 2),
+      Tx(efecto, style: AppTheme.body(size: 12.5, color: fuera ? AppColors.warning : AppColors.success)),
+    ]);
+  }
 
   /// Elegir de una lista (peso, nacionalidad): el selector de la casa, que abre
   /// la hoja con todas las opciones.

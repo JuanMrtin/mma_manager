@@ -1135,6 +1135,7 @@ class SaveGame {
     'bodyWeight': f.currentWeightKg,
     'magra': f.masaMagraKg,
     'techoMagra': f.techoMagraKg,
+    if (f.estaturaCm != null) 'estatura': f.estaturaCm,
     'cortesExtremos': f.cortesExtremos,
     'chronicInjuries': f.chronicInjuries.map((ci) => {
       'location': ci.location.index,
@@ -1825,6 +1826,7 @@ class SaveGame {
     // Antes de la versión 5 no había músculo: se calcula de lo que pesaba.
     f.masaMagraKg = (d['magra'] as num?)?.toDouble() ?? 0.0;
     f.techoMagraKg = (d['techoMagra'] as num?)?.toDouble() ?? 0.0;
+    f.estaturaCm = (d['estatura'] as num?)?.toInt();
     f.cortesExtremos = _i(d['cortesExtremos'], 0);
 
     final chronicList = (d['chronicInjuries'] as List?) ?? [];
