@@ -428,7 +428,9 @@ extension _Tarjetas on _HomeScreenState {
     return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Icon(Icons.place, size: 15, color: c),
       const SizedBox(width: 8),
-      Expanded(child: Tx('${s.nombre}: ${partes.join(' · ')}.', style: AppTheme.body(size: 12, color: c))),
+      // Cada trozo por su lado: la línea entera no está en el diccionario y,
+      // traducida a trozos sueltos, salía "en casa, with el público de tu lado".
+      Expanded(child: Tx('${s.nombre}: ${partes.map(traducir).join(' · ')}.', style: AppTheme.body(size: 12, color: c))),
     ]);
   }
 

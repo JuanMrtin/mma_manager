@@ -489,8 +489,10 @@ extension _TabInicio on _HomeScreenState {
             : '${m.eventoDeLaPelea}  ·  ${nombreDePosicion(m.posicionDe(s.opponent))}';
     // Con la noche y el sitio arriba, la ciudad baja al pie.
     final bool conNoche = !kots && cabecera.startsWith(m.eventoDeLaPelea);
-    final String falta =
-        'Faltan ${semanas > 15 ? '${semanas ~/ 15} mes${semanas ~/ 15 > 1 ? 'es' : ''} y ${(semanas % 15) * 2} días' : '${semanas * 2} días'}';
+    // Traducida aquí: con la ciudad detrás, "Faltan {0}" se tragaba la línea
+    // entera y en inglés salía "2 to go months and 16 days", sin la ciudad.
+    final String falta = traducir(
+        'Faltan ${semanas > 15 ? '${semanas ~/ 15} mes${semanas ~/ 15 > 1 ? 'es' : ''} y ${(semanas % 15) * 2} días' : '${semanas * 2} días'}');
     final String cuenta = diaDePelea
         ? (conNoche && ciudad != null ? 'HOY ES EL DÍA  ·  $ciudad' : 'HOY ES EL DÍA')
         : (conNoche && ciudad != null ? '$falta  ·  $ciudad' : '$falta  ·  ${s.dateString}');

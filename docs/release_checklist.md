@@ -42,11 +42,29 @@ puedes hacer tú (cuentas, claves, capturas) y el APK/AAB, que se construye al f
 - [x] El ID de la aplicación (con `~`), en `android/app/build.gradle.kts` (`admobDeLaApp`).
 - [x] Los de los dos bloques (con `/`), en `lib/main.dart`, clase `AdIds`. En depuración, y mientras estén
       vacíos, se usan los de prueba. Sin los tres, el AAB no se construye.
-- [ ] AdMob → Privacidad y mensajes → Normativa europea: crea y **publica** el mensaje para esta app. Sin
-      él no se piden anuncios en la UE ni en el Reino Unido.
+- [x] AdMob → Privacidad y mensajes → Normativa europea: el mensaje está publicado (comprobado el 8-12-2026
+      en el emulador haciendo como si fuera la UE: sale el formulario con "Consentir / No consentir").
 - [ ] `docs/privacidad/app-ads.txt` en la raíz del dominio que pongas como web del desarrollador en Play Console.
 - [ ] Con los ID reales no pulses tus propios anuncios (en el emulador siempre salen los de prueba; en tu
       móvil, añádelo como dispositivo de prueba en AdMob).
+
+### Si los anuncios no dan dinero (8 de diciembre de 2026)
+En el panel salían 283 solicitudes, 74% de respuesta y **0 impresiones**, y en el móvil "no hay anuncios
+disponibles". Lo comprobado en el emulador con el build de publicación: pide, carga y enseña el recompensado
+(anuncio de prueba, porque el emulador siempre es aparato de prueba) y da la recompensa. Muchas de esas
+solicitudes respondidas serán del emulador, y los anuncios de prueba no pagan.
+En un móvil de verdad, lo que suele faltar en una app nueva:
+- [ ] **Publicarla en Google Play y vincularla en AdMob** (Aplicaciones → la app → Configuración → Añadir
+      tienda). Hasta que AdMob la revisa y la aprueba, sirve muy pocos anuncios o ninguno: "no hay anuncios".
+- [ ] `app-ads.txt` en la web del desarrollador (sección 4).
+- [ ] Si en el móvil se pulsó "No consentir", Google sirve "anuncios limitados" y casi no llegan. Se cambia en
+      Ajustes → Opciones de privacidad de anuncios.
+- [ ] Para probar en tu móvil sin riesgo: AdMob → Configuración → Dispositivos de prueba. El identificador
+      sale en el registro (`adb logcat | grep "addTestDeviceHashedId"`).
+- El juego deja rastro en el registro: `adb logcat | grep "\[anuncios\]"` dice si falta el consentimiento y
+  el código de cada fallo de carga (3 = no hay anuncio que servir, lo normal sin aprobar).
+- Para ver el formulario europeo desde fuera de la UE: build con
+  `--dart-define=ANUNCIOS_UE=<id cifrado del aparato>` (olvida el consentimiento al arrancar: solo para probar).
 
 ## 4. Privacidad
 - [ ] Repositorio público **aparte**, `JuanMrtin.github.io`, solo con los dos archivos de `docs/privacidad/`

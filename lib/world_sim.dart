@@ -326,6 +326,20 @@ double probabilidadRetiro(Fighter f, {double mediaLiga = 0}) {
   if (mediaLiga > 0 && nivelDe(f) < mediaLiga - 6) p *= 1.1;
   // Un veterano que ya no está al nivel de su liga cuelga los guantes.
   if (e >= 34 && mediaLiga > 0 && nivelDe(f) < mediaLiga - 2) p *= 1.3;
+  // Quien pierde más de lo que gana deja de tener sitio en una liga con nombre
+  // y deja el circuito (o pelea donde nadie lo apunta). En la vida real los
+  // récords negativos casi no se ven en las plantillas: se van antes.
+  final int t = f.wins + f.losses;
+  if (t >= 6 && f.rank != 0) {
+    final double pct = porcentajeDeVictorias(f);
+    // Poco: lo que limpia las ligas son los cortes. Con más (+0,30 y +0,15)
+    // se retiraban un 14% más al año y las plantillas no se reponían.
+    if (pct < 0.4) {
+      p += 0.10;
+    } else if (pct < 0.5) {
+      p += 0.04;
+    }
+  }
   return p.clamp(0.0, 0.97);
 }
 
@@ -537,9 +551,9 @@ void sumarPeleasDelAno(Fighter f, double mediaLiga, Random rng,
   final int suSitio = peleas > 0 ? rivales.indexWhere((r) => identical(r, f)) : -1;
   final int cuantos = rivales.length - (suSitio >= 0 ? 1 : 0);
   Fighter rivalNumero(int k) => rivales[suSitio >= 0 && k >= suSitio ? k + 1 : k];
-  final double pGana =
-      (0.5 + (nivelDe(f) - mediaLiga) * 0.03).clamp(0.2, 0.85);
+  final double pBase = 0.5 + (nivelDe(f) - mediaLiga) * 0.03;
   for (int i = 0; i < peleas; i++) {
+    final double pGana = (pBase + colchonDeRecord(f.wins + f.losses)).clamp(0.2, 0.9);
     String resultado;
     String metodo;
     int asalto;
@@ -575,6 +589,60 @@ void sumarPeleasDelAno(Fighter f, double mediaLiga, Random rng,
           ));
     }
   }
+}
+
+/// Lo que se suma a la probabilidad de ganar en los primeros combates. Aviso
+/// del jugador (diciembre de 2026): "la mayoría tienen récord regular incluso en
+/// la UFC; que haya invictos, prospectos y de todo". En la vida real los
+/// primeros rivales se eligen (debutantes, gente de relleno), y por eso los
+/// prospectos llegan 8-0 o 10-1. Sin esto cada liga ganaba la mitad de sus
+/// peleas y, en veinte años, la mediana de la UFA era 11-7.
+double colchonDeRecord(int peleas) => peleas < 4 ? 0.18 : (peleas < 8 ? 0.10 : (peleas < 12 ? 0.04 : 0.0));
+
+/// Parte de victorias de su carrera (1 sin peleas).
+double porcentajeDeVictorias(Fighter f) {
+  final int t = f.wins + f.losses;
+  return t == 0 ? 1.0 : f.wins / t;
+}
+
+/// ¿Corta la UFA a [f]? Como la de verdad: más derrotas que victorias, tres
+/// seguidas fuera del top 5, dos seguidas sin estar clasificado, o un récord
+/// flojo (menos del 60%) fuera del top 15 tras una derrota. Aviso del jugador
+/// (diciembre de 2026): "la mayoría tienen récord regular incluso en la UFC".
+/// Antes solo se cortaba con más derrotas que victorias o tres seguidas, y
+/// quedaban 11-11 en el top 8.
+bool cortaLaUfa(Fighter f) {
+  if (f.rank == 0) return false;
+  final List<String> ultimas = [for (final r in f.history.take(3)) r.result];
+  bool seguidas(int n) => ultimas.length >= n && ultimas.take(n).every((r) => r == 'L');
+  final bool clasificado = f.rank >= 1 && f.rank <= 15;
+  if (f.losses > f.wins) return true;
+  if (f.rank > 5 && seguidas(3)) return true;
+  if (!clasificado && seguidas(2)) return true;
+  if (!clasificado && ultimas.isNotEmpty && ultimas.first == 'L' && porcentajeDeVictorias(f) < 0.6) return true;
+  // Del 6 al 15 se aguanta más, pero no con un récord que no es de la élite.
+  if (f.rank > 5 && porcentajeDeVictorias(f) < 0.55 && ultimas.where((r) => r == 'L').length >= 2) return true;
+  return false;
+}
+
+/// ¿Deja ir una liga con nombre que no es la UFA a [f]?
+bool cortaUnaGrande(Fighter f) {
+  if (f.rank == 0 || (f.rank >= 1 && f.rank <= 5)) return false;
+  final List<String> ultimas = [for (final r in f.history.take(3)) r.result];
+  // Un récord claramente negativo: un 5-6 aún se queda (RIZIN, la KSW o la
+  // ONE aguantan a sus veteranos más que la UFC).
+  if (f.losses > f.wins + 1) return true;
+  return f.rank > 10 && ultimas.length == 3 && ultimas.every((r) => r == 'L');
+}
+
+/// El récord con el que se ficha en [liga]: la UFA quiere el doble de
+/// victorias que derrotas (los que llegan suelen traer 8-1, 10-3 o 12-4); las
+/// grandes, un 60%; las demás, no perder más de lo que se gana.
+bool recordParaFichar(Fighter f, League liga) {
+  final double pct = porcentajeDeVictorias(f);
+  if (liga.acronym == 'UFA') return f.wins >= 2 * f.losses;
+  if (liga.prestige >= 75) return pct >= 0.6;
+  return f.losses <= f.wins;
 }
 
 /// Simula un año entero sobre [mundo], que se modifica en el sitio.
@@ -730,16 +798,53 @@ BalanceAnual simularAno({
   if (iUfa > 0) {
     for (final e in porDivision.entries) {
       if (!e.key.startsWith('UFA|')) continue;
-      final destino = bajarA(iUfa, e.key.substring(4));
+      final String peso = e.key.substring(4);
+      final destino = bajarA(iUfa, peso);
       if (destino == null) continue;
+      // Los cortados se reparten entre las grandes de debajo, como los de la
+      // UFC entre la PFL, la ONE, la KSW u Oktagon. Todos a la de su región (la
+      // PFC) la llenaban de gente de la UFA: subía casi cuatro puntos en veinte
+      // años.
+      final List<League> salidas = [
+        for (int j = iUfa - 1; j >= 0; j--)
+          if (escalera[j].prestige >= 60 && objetivos.containsKey('${escalera[j].acronym}|$peso')) escalera[j],
+      ];
       for (final f in e.value) {
         if (yaMovidos.contains(f) || f.rank == 0) continue;
-        final ultimas = f.history.take(3).toList();
-        final bool tresSeguidas =
-            f.rank > 5 && ultimas.length == 3 && ultimas.every((r) => r.result == 'L');
-        if (f.losses > f.wins || tresSeguidas) {
-          mover(f, destino);
+        if (cortaLaUfa(f)) {
+          mover(f, salidas.isEmpty ? destino : salidas[rng.nextInt(salidas.length)]);
           balance.cortadosUfa.add(f);
+        }
+      }
+    }
+  }
+
+  // 4·1. Las demás ligas con nombre (de Shoto Pro a la PFC) también dejan ir a
+  //      quien pierde claramente más de lo que gana (dos derrotas más que
+  //      victorias) o encadena tres derrotas fuera de su
+  //      top 10. Antes solo bajaba quien perdía nivel, y en veinte años el 41%
+  //      de la PFC tenía récord negativo. Las de debajo (la AFL, WOW...) son las
+  //      de quien empieza o se busca la vida: ahí se queda todo el mundo.
+  for (int i = escalera.length - 1; i >= 1; i--) {
+    final liga = escalera[i];
+    if (liga.acronym == 'UFA' || liga.prestige < 28) continue;
+    for (final tag in kEtiquetasPorLiga[liga.acronym] ?? [liga.acronym]) {
+      for (final e in porDivision.entries) {
+        if (!e.key.startsWith('$tag|')) continue;
+        final String peso = e.key.substring(tag.length + 1);
+        final destino = bajarA(i, peso);
+        if (destino == null) continue;
+        // Una división corta se queda con quien tiene: no se despide a nadie
+        // por debajo de su plantilla (los pesados de la KSV se quedaban en 21).
+        int quedan = e.value.where((f) => f.rank != 0 && !yaMovidos.contains(f)).length;
+        final int objetivo = objetivos['${liga.acronym}|$peso'] ?? 0;
+        for (final f in e.value) {
+          if (quedan <= objetivo) break;
+          if (yaMovidos.contains(f) || f.rank == 0) continue;
+          if (cortaUnaGrande(f)) {
+            mover(f, destino);
+            quedan--;
+          }
         }
       }
     }
@@ -874,8 +979,8 @@ BalanceAnual simularAno({
         for (final tag in kEtiquetasPorLiga[escalera[j].acronym] ?? [escalera[j].acronym]) {
           for (final f in porDivision['$tag|$peso'] ?? const <Fighter>[]) {
             if (yaMovidos.contains(f) || f.age > 33 || campeonesQueSeQuedan.contains(f)) continue;
-            // La UFA no ficha a nadie con más derrotas que victorias.
-            if (esUfa && f.losses > f.wins) continue;
+            // La UFA y las grandes miran el récord, no solo el nivel.
+            if (!recordParaFichar(f, liga)) continue;
             if (!cerca && !deNombre && f.rank > 5) continue;
             if (parecida && nivelDe(f) < nivel + 1) continue;
             if (!puedeSalir(f, const [], aUnaGrande: !regional)) continue;
@@ -905,6 +1010,8 @@ BalanceAnual simularAno({
           (f.age <= 25 ? 1 : 0) +
           (regionDe(f) == liga.region ? 2 : (_mismoContinente(regionDe(f), liga.region) ? 1 : 0)) +
           cantera(f) +
+          // Un 12-1 antes que un 15-8 del mismo nivel.
+          (regional ? 0 : ((porcentajeDeVictorias(f) - 0.72) * 10).clamp(-3.0, 3.0)) +
           // Los de la base (gente real) antes que los creados por el juego.
           (f.creado ? 0 : 1.5);
       // Cada uno se valora una vez, no en cada comparación: el orden es el mismo.
@@ -950,7 +1057,7 @@ BalanceAnual simularAno({
           for (final tag in kEtiquetasPorLiga[escalera[j].acronym] ?? [escalera[j].acronym]) {
             for (final f in porDivision['$tag|$peso'] ?? const <Fighter>[]) {
               if (vistos.contains(f) || yaMovidos.contains(f) || f.age > 33 || campeonesQueSeQuedan.contains(f)) continue;
-              if (esUfa && f.losses > f.wins) continue;
+              if (!recordParaFichar(f, liga)) continue;
               if (!puedeSalir(f, const [], aUnaGrande: true)) continue;
               lejos.add(f);
             }
@@ -1055,7 +1162,7 @@ BalanceAnual simularAno({
                 : escalera[j].prestige >= (urge ? 12 : 28))
               for (final tag in kEtiquetasPorLiga[escalera[j].acronym] ?? [escalera[j].acronym])
                 for (final f in porDivision['$tag|${partes[1]}'] ?? const <Fighter>[])
-                  if (!yaMovidos.contains(f) && f.rank != 0 && f.age <= 33 && f.losses <= f.wins &&
+                  if (!yaMovidos.contains(f) && f.rank != 0 && f.age <= 33 && recordParaFichar(f, liga) &&
                       (!contender || (f.age <= 29 && f.wins >= 4 && f.losses <= 2)) &&
                       nivelDe(f) >= liston &&
                       (cuenta[origenDe(f)] ?? 0) > (objetivos[origenDe(f)] ?? 0) * 0.85)

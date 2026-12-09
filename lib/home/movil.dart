@@ -920,7 +920,8 @@ extension _Movil on _HomeScreenState {
         etiqueta: 'La cabeza',
         icono: Icons.psychology,
         children: [
-          Tx('${estadoMental(f)}. ${explicacionMental(f)}', style: AppTheme.body(size: 12.5)),
+          // Dos frases del diccionario pegadas: cada una por su lado.
+          Tx('${traducir(estadoMental(f))}. ${traducir(explicacionMental(f))}', style: AppTheme.body(size: 12.5)),
           const SizedBox(height: 10),
           GhostButton(
             label: esperaPsicologo > 0

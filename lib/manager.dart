@@ -12322,7 +12322,10 @@ Manager({
     final String? n = nemesis;
     if (n == null || entrenando) return;
     if (_rng.nextInt(100) < 30) {
-      calentar(n, 3);
+      // Un cruce en redes la mantiene viva, pero no frena el enfriamiento del
+      // mes siguiente como lo que haces tú: con `calentar`, en dos años sin
+      // nada la rivalidad subía una de cada nueve veces.
+      calorDeRivalidad[n] = (calorCon(n) + 3).clamp(0, 100);
       _addSocialNews(_rng.nextBool()
           ? '$n vuelve a cargar contra ${currentFighter.name} en redes. No se olvidan.'
           : '${currentFighter.name} contesta a $n en una entrevista. La guerra sigue.');

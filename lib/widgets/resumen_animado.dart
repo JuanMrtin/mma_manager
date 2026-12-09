@@ -13,6 +13,7 @@
 // las frases". Con "reducir movimiento", cada momento se queda en su instante
 // más fuerte, sin temblores ni sonidos, y se pasa tocando.
 import 'dart:async';
+import 'dart:isolate';
 import 'dart:math';
 import 'dart:ui' as ui;
 
@@ -51,23 +52,48 @@ class ResumenAnimado extends StatefulWidget {
     return g.realDe(g.foto);
   }
 
-  /// Pinta las gradas antes de que se abra el resumen (se llama desde el
-  /// resultado). Son lo más caro del fondo: sin esto, el primer fotograma del
-  /// resumen se atascaba unos 150 ms. Se hace un rato después, con la pantalla
-  /// quieta, y una sola vez por tamaño.
+  /// Pinta lo que no se mueve (gradas, pabellón, lona y reja) antes de que se
+  /// abra el resumen (se llama desde el resultado): sin esto, el primer
+  /// fotograma del resumen se atascaba. Se hace un rato después, con la
+  /// pantalla quieta, y una sola vez por tamaño.
   static void prepararElFondo(Size pantalla) {
     if (_fondoEnCamino) return;
     // La escena es la pantalla menos las barras de arriba y los mandos.
     final Size escena = Size(pantalla.width, max(200.0, pantalla.height - 350));
-    if (_Escena.gradasValen(escena)) return;
     _fondoEnCamino = true;
     Timer(const Duration(milliseconds: 700), () {
       _fondoEnCamino = false;
-      _Escena.prepararGradas(escena);
+      _Escena.prepararLoQuieto(_Escena.escenaDe(pantalla) ?? escena);
     });
   }
 
   static bool _fondoEnCamino = false;
+
+  /// Calcula de antemano el movimiento de cada momento (los muelles, los
+  /// pasos, los golpes que llegan), cada uno en su hilo, fuera del de la
+  /// pantalla. Hecho al abrir, hacía esperar al botón y daba un tirón en cada
+  /// cambio de momento. Se llama desde el resultado y al abrir el resumen; lo
+  /// que no haya llegado a tiempo se calcula al momento, como antes.
+  static void prepararElMovimiento(List<MomentoClave> momentos,
+      {bool empate = false, ArmaDeFinal? arma, bool vivo = true}) {
+    if (_movimientosHechos.length > 40) _movimientosHechos.clear();
+    for (int k = 0; k < momentos.length; k++) {
+      final String clave = _claveDelMovimiento(momentos, k, empate, arma, vivo);
+      if (_movimientosHechos.containsKey(clave) || !_movimientosEnCamino.add(clave)) continue;
+      final _Guion g = _guionDelMomento(momentos, k, empate, arma);
+      Isolate.run(() => _Movimiento(g, vivo: vivo))
+          // Si no se puede (un hilo que no arranca), lo calcula la pantalla.
+          .then<void>((m) => _movimientosHechos[clave] = m, onError: (Object _) {})
+          .whenComplete(() => _movimientosEnCamino.remove(clave))
+          .ignore();
+    }
+  }
+
+  static final Map<String, _Movimiento> _movimientosHechos = {};
+  static final Set<String> _movimientosEnCamino = {};
+
+  static String _claveDelMovimiento(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, bool vivo) =>
+      '${ms[k].tipo.name}|${ms[k].asalto}|$k|${ms[k].texto}|$empate|${arma?.name}|$vivo';
 
   @override
   State<ResumenAnimado> createState() => _ResumenAnimadoState();
@@ -1150,6 +1176,20 @@ const List<ArmaDeFinal> _llaves = [
 /// Las manos que tumban sin acabar: el gancho, la patada y el uppercut.
 const List<ArmaDeFinal> _derribadoras = [ArmaDeFinal.gancho, ArmaDeFinal.patadaAlta, ArmaDeFinal.uppercut];
 
+/// Con qué se cuenta cada momento: el final, con el arma de la pelea; los
+/// intentos de llave y las caídas de en medio, cada uno con una distinta.
+ArmaDeFinal? _armaDelMomento(List<MomentoClave> ms, int k, ArmaDeFinal? arma) {
+  final MomentoClave m = ms[k];
+  return switch (m.tipo) {
+    TipoDeMomento.sumision => _llaves[(m.asalto + k) % _llaves.length],
+    TipoDeMomento.caida => _derribadoras[(m.asalto + k) % _derribadoras.length],
+    _ => arma,
+  };
+}
+
+_Guion _guionDelMomento(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma) =>
+    _guionDe(ms[k].tipo, empate: empate, texto: ms[k].texto, arma: _armaDelMomento(ms, k, arma));
+
 /// El árbitro, fuera de plano a la derecha, hasta que le toca.
 final _Postura _arbitroFuera = _esperaP.en(1.8, -1);
 
@@ -1852,27 +1892,17 @@ _Guion _guionDeLlave(ArmaDeFinal llave, bool fin) {
 class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(vsync: this)..addListener(_alAvanzar);
   late final List<_Guion> _guiones = [
-    for (int k = 0; k < widget.momentos.length; k++)
-      _guionDe(widget.momentos[k].tipo, empate: widget.empate, texto: widget.momentos[k].texto, arma: _armaDe(k)),
+    for (int k = 0; k < widget.momentos.length; k++) _guionDelMomento(widget.momentos, k, widget.empate, widget.arma),
   ];
-
-  /// Con qué se cuenta cada momento: el final, con el arma de la pelea; los
-  /// intentos de llave y las caídas de en medio, cada uno con una distinta.
-  ArmaDeFinal? _armaDe(int k) {
-    final MomentoClave m = widget.momentos[k];
-    return switch (m.tipo) {
-      TipoDeMomento.sumision => _llaves[(m.asalto + k) % _llaves.length],
-      TipoDeMomento.caida => _derribadoras[(m.asalto + k) % _derribadoras.length],
-      _ => widget.arma,
-    };
-  }
   int _i = 0;
   bool _quieto = false;
   double _tAntes = 0;
 
   /// El movimiento de cada momento, calculado la primera vez que se ve.
   final Map<int, _Movimiento> _movimientos = {};
-  _Movimiento get _mov => _movimientos[_i] ??= _Movimiento(_guiones[_i], vivo: !_quieto);
+  _Movimiento get _mov => _movimientos[_i] ??= ResumenAnimado._movimientosHechos[ResumenAnimado._claveDelMovimiento(
+          widget.momentos, _i, widget.empate, widget.arma, !_quieto)] ??
+      _Movimiento(_guiones[_i], vivo: !_quieto);
 
   /// Quién es quién: la piel, el pelo y los colores de cada esquina.
   late final _Aspecto _aspectoTuyo = _Aspecto.de(widget.yo, _colorTuyo);
@@ -1882,6 +1912,8 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
   void didChangeDependencies() {
     super.didChangeDependencies();
     _quieto = AppMotion.of(context, AppMotion.slow) == Duration.zero;
+    // Los momentos que vienen, mientras se ve el primero.
+    ResumenAnimado.prepararElMovimiento(widget.momentos, empate: widget.empate, arma: widget.arma, vivo: !_quieto);
     if (_quieto) {
       _c.stop();
       _c.value = 1;
@@ -2598,8 +2630,9 @@ class _Escena extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size s) {
-    final double u = min(s.height * 0.40, s.width * 0.46);
-    final double sueloEnPantalla = s.height * 0.60 + 0.45 * u;
+    _ultimaEscena = s;
+    final double u = _unidad(s);
+    final double sueloEnPantalla = _sueloDe(s);
     // Paralaje: el pabellón se mueve menos que la jaula cuando la cámara se
     // desplaza, y el público de delante, más.
     final Offset par = Offset(-f.foco.dx * u * f.zoom * 0.18, -(f.foco.dy + 0.45) * u * 0.12) + f.temblor * 0.35;
@@ -2609,8 +2642,7 @@ class _Escena extends CustomPainter {
     canvas.translate(s.width / 2 + f.temblor.dx, s.height * 0.60 + f.temblor.dy);
     canvas.scale(f.zoom * u);
     canvas.translate(-f.foco.dx, -f.foco.dy);
-    _lona(canvas);
-    _reja(canvas);
+    _laJaulaEn(canvas, s);
     final _Huesos? arb = f.arbitro;
     for (final h in [f.receptor, f.actor, ?arb]) {
       _sombra(canvas, h);
@@ -2819,11 +2851,89 @@ class _Escena extends CustomPainter {
     }
   }
 
+  // Lo que no se mueve, pintado una vez. El pabellón, la lona y la reja no
+  // cambian de un fotograma a otro: solo los mueve la cámara. Pintados como
+  // vectores en cada fotograma eran más de la mitad de lo que costaba pintar el
+  // resumen (medido en diciembre de 2026); ahora son dos imágenes por tamaño de
+  // pantalla, y en cada fotograma solo se pinta lo que se mueve encima.
+
+  /// Los píxeles de verdad por punto de pantalla.
+  static double _densidad() => ui.PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 2;
+
+  /// Una altura de luchador, en puntos, para una escena de este tamaño.
+  static double _unidad(Size s) => min(s.height * 0.40, s.width * 0.46);
+
+  static final Paint _imagenSuave = Paint()..filterQuality = FilterQuality.low;
+
+  /// Prepara las imágenes de lo que no se mueve para una escena de este tamaño.
+  static void prepararLoQuieto(Size s) {
+    if (_elPabellonVale(s) && (_jaulaDe - _unidad(s)).abs() < 0.5) return;
+    _lasGradas(s);
+    _elPabellon(s);
+    _laJaula(s);
+  }
+
   // ── El pabellón ──
 
+  static ui.Image? _pabellon;
+  static Size _pabellonDe = Size.zero;
+
+  /// Lo que sobra por cada lado, para que el paralaje no enseñe el borde.
+  static const double _margenPabellon = 48;
+
+  /// Cuánto sigue el pabellón a la cámara (el paralaje).
+  static const double _paralajePabellon = 0.5;
+
+  static bool _elPabellonVale(Size s) =>
+      _pabellon != null && (_pabellonDe.width - s.width).abs() < 1 && (_pabellonDe.height - s.height).abs() < 1;
+
+  /// El tamaño de verdad de la escena la última vez que se pintó: con él se
+  /// preparan las imágenes antes de abrir el resumen.
+  static Size? _ultimaEscena;
+  static Size? escenaDe(Size pantalla) => _ultimaEscena?.width == pantalla.width ? _ultimaEscena : null;
+
+  static double _sueloDe(Size s) => s.height * 0.60 + 0.45 * _unidad(s);
+
+  static ui.Image _elPabellon(Size s) {
+    final ui.Image? hecha = _pabellon;
+    if (hecha != null && _elPabellonVale(s)) return hecha;
+    final double k = _densidad();
+    final ui.PictureRecorder grabadora = ui.PictureRecorder();
+    final Canvas c = Canvas(grabadora);
+    c.scale(k);
+    c.translate(_margenPabellon, _margenPabellon);
+    _pabellonQuieto(c, s, _sueloDe(s));
+    final ui.Picture dibujo = grabadora.endRecording();
+    final ui.Image imagen = dibujo.toImageSync(
+        ((s.width + 2 * _margenPabellon) * k).ceil(), ((s.height + 2 * _margenPabellon) * k).ceil());
+    dibujo.dispose();
+    _pabellon?.dispose();
+    _pabellon = imagen;
+    _pabellonDe = s;
+    return imagen;
+  }
+
   void _fondo(Canvas canvas, Size s, double suelo, Offset par) {
-    final Rect r = Offset.zero & s;
+    final Offset o = par * _paralajePabellon;
+    final ui.Image pabellon = _elPabellon(s);
+    canvas.drawImageRect(
+      pabellon,
+      Rect.fromLTWH(0, 0, pabellon.width.toDouble(), pabellon.height.toDouble()),
+      Rect.fromLTWH(-_margenPabellon + o.dx, -_margenPabellon + o.dy, s.width + 2 * _margenPabellon,
+          s.height + 2 * _margenPabellon),
+      _imagenSuave,
+    );
+    canvas.save();
+    canvas.translate(o.dx, o.dy);
+    _pabellonVivo(canvas, s, suelo);
+    canvas.restore();
+  }
+
+  /// El pabellón quieto: el fondo, el humo, las gradas, el anillo de
+  /// pantallas, los haces de los focos y la parrilla del techo.
+  static void _pabellonQuieto(Canvas canvas, Size s, double suelo) {
     final double w = s.width, h = s.height;
+    final Rect r = (Offset.zero & s).inflate(_margenPabellon);
     // El pabellón a oscuras, con el vino de la marca hacia la jaula.
     canvas.drawRect(
       r,
@@ -2838,10 +2948,10 @@ class _Escena extends CustomPainter {
             AppColors.bg,
           ],
           stops: const [0, 0.3, 0.52, 1],
-        ).createShader(r),
+        ).createShader(Offset.zero & s),
     );
     // El humo encendido sobre la jaula.
-    final Offset brillo = Offset(w / 2 + par.dx * 0.6, h * 0.44);
+    final Offset brillo = Offset(w / 2, h * 0.44);
     final Rect cajaBrillo = Rect.fromCircle(center: brillo, radius: w * 0.8);
     canvas.drawRect(
       r,
@@ -2856,28 +2966,13 @@ class _Escena extends CustomPainter {
     canvas.drawImageRect(
       gradas,
       Rect.fromLTWH(0, 0, gradas.width.toDouble(), gradas.height.toDouble()),
-      Rect.fromLTWH(-_margenGradas + par.dx * 0.5, h * 0.105 + par.dy * 0.75, w + 2 * _margenGradas, h * _altoGradas),
-      Paint()..filterQuality = FilterQuality.low,
+      Rect.fromLTWH(-_margenGradas, h * 0.105, w + 2 * _margenGradas, h * _altoGradas),
+      _imagenSuave,
     );
-    // Los flashes de los móviles; en lo gordo, más.
-    final Random flashes = Random(11);
-    for (int i = 0; i < 46; i++) {
-      final Offset p = Offset(flashes.nextDouble() * w, h * (0.13 + flashes.nextDouble() * 0.34));
-      final double frecuencia = 0.35 + flashes.nextDouble() * 0.9, fase = flashes.nextDouble();
-      final double ciclo = (f.seg * frecuencia * (1 + 3 * f.bullicio) + fase) % 1;
-      if (ciclo > 0.05 + 0.05 * f.bullicio) continue;
-      final double a = 1 - ciclo / (0.05 + 0.05 * f.bullicio);
-      // Desenfocado, el flash es un círculo de luz con el borde marcado.
-      canvas.drawCircle(p + par * 0.5, 6.5, Paint()..color = Colors.white.withValues(alpha: 0.16 * a));
-      canvas.drawCircle(p + par * 0.5, 6.5, Paint()
-        ..color = Colors.white.withValues(alpha: 0.12 * a)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1);
-      canvas.drawCircle(p + par * 0.5, 1.8, Paint()..color = Colors.white.withValues(alpha: 0.9 * a));
-    }
-    // El anillo de pantallas que rodea la jaula, con la marca corriendo.
-    final double yLed = h * 0.5 + par.dy * 0.6, alto = max(6.0, h * 0.02);
-    final Rect led = Rect.fromLTWH(0, yLed, w, alto);
+    // El anillo de pantallas que rodea la jaula (la marca que corre por
+    // encima va en lo que se mueve).
+    final double yLed = h * 0.5, alto = max(6.0, h * 0.02);
+    final Rect led = Rect.fromLTWH(-_margenPabellon, yLed, w + 2 * _margenPabellon, alto);
     _franjaSuave(canvas, led.inflate(alto * 0.7), Marca.fuego.withValues(alpha: 0.12), alto);
     canvas.drawRect(
       led,
@@ -2885,30 +2980,16 @@ class _Escena extends CustomPainter {
         ..shader = const LinearGradient(
           colors: [Marca.sangre, Marca.fuego, Marca.brasa, Marca.fuego, Marca.sangre],
           stops: [0, 0.3, 0.5, 0.7, 1],
-        ).createShader(led),
+        ).createShader(Rect.fromLTWH(0, yLed, w, alto)),
     );
-    final double paso = alto * 2.3;
-    final double corre = (f.seg * alto * 3 + par.dx * 0.6) % paso;
-    final Path flechas = Path();
-    for (double x = -paso + corre; x < w + paso; x += paso) {
-      flechas
-        ..moveTo(x, yLed)
-        ..lineTo(x + alto * 0.5, yLed)
-        ..lineTo(x + alto, yLed + alto / 2)
-        ..lineTo(x + alto * 0.5, yLed + alto)
-        ..lineTo(x, yLed + alto)
-        ..lineTo(x + alto * 0.5, yLed + alto / 2)
-        ..close();
-    }
-    canvas.drawPath(flechas, Paint()..color = Marca.oro.withValues(alpha: 0.5));
-    canvas.drawLine(Offset(0, yLed), Offset(w, yLed), Paint()
+    canvas.drawLine(Offset(-_margenPabellon, yLed), Offset(w + _margenPabellon, yLed), Paint()
       ..color = Marca.oroClaro.withValues(alpha: 0.45)
       ..strokeWidth = 1);
     // Los haces de los focos, que bajan juntándose sobre el octógono.
-    final double yFoco = h * 0.05 + par.dy * 0.3;
-    final List<double> focos = [for (int i = 0; i < 6; i++) w * (0.09 + i * 0.164) + par.dx * 0.3];
+    final double yFoco = h * 0.05;
+    final List<double> focos = [for (int i = 0; i < 6; i++) w * (0.09 + i * 0.164)];
     for (final double fx in focos) {
-      final double cx = w / 2 + (fx - w / 2) * 0.3 + par.dx;
+      final double cx = w / 2 + (fx - w / 2) * 0.3;
       final Path haz = Path()
         ..moveTo(fx - 4, yFoco)
         ..lineTo(fx + 4, yFoco)
@@ -2925,29 +3006,17 @@ class _Escena extends CustomPainter {
           ).createShader(Rect.fromLTRB(0, yFoco, w, suelo)),
       );
     }
-    // El polvo que flota en la luz.
-    final Random motas = Random(5);
-    final Paint mota = Paint();
-    final double altoPolvo = max(1.0, suelo - yFoco - 30);
-    for (int i = 0; i < 40; i++) {
-      final double x0 = motas.nextDouble() * w, y0 = motas.nextDouble();
-      final double vel = 3 + motas.nextDouble() * 7, fase = motas.nextDouble() * 6, tam = 0.6 + motas.nextDouble() * 1.1;
-      final double y = yFoco + 30 + (y0 * altoPolvo - f.seg * vel) % altoPolvo;
-      final double x = x0 + sin(f.seg * 0.5 + fase) * 7 + par.dx * 0.7;
-      final double cerca = 1 - ((x - w / 2).abs() / (w * 0.5)).clamp(0.0, 1.0);
-      mota.color = Marca.oroClaro.withValues(alpha: 0.08 + 0.26 * cerca);
-      canvas.drawCircle(Offset(x, y), tam, mota);
-    }
     // La parrilla del techo y sus focos.
-    canvas.drawRect(Rect.fromLTWH(0, yFoco - 6, w, 12), Paint()..color = const Color(0xFF0A0508));
+    canvas.drawRect(
+        Rect.fromLTWH(-_margenPabellon, yFoco - 6, w + 2 * _margenPabellon, 12), Paint()..color = const Color(0xFF0A0508));
     final Paint celosia = Paint()
       ..color = const Color(0xFF2B1A21)
       ..strokeWidth = 1;
-    for (double x = -12 + (par.dx * 0.3) % 12; x < w + 12; x += 12) {
+    for (double x = -_margenPabellon - 12; x < w + _margenPabellon + 12; x += 12) {
       canvas.drawLine(Offset(x, yFoco - 6), Offset(x + 12, yFoco + 6), celosia);
     }
-    canvas.drawLine(Offset(0, yFoco - 6), Offset(w, yFoco - 6), celosia);
-    canvas.drawLine(Offset(0, yFoco + 6), Offset(w, yFoco + 6), celosia);
+    canvas.drawLine(Offset(-_margenPabellon, yFoco - 6), Offset(w + _margenPabellon, yFoco - 6), celosia);
+    canvas.drawLine(Offset(-_margenPabellon, yFoco + 6), Offset(w + _margenPabellon, yFoco + 6), celosia);
     for (final double fx in focos) {
       final Offset l = Offset(fx, yFoco + 3);
       canvas.drawCircle(
@@ -2967,6 +3036,98 @@ class _Escena extends CustomPainter {
     }
   }
 
+  /// Lo que se mueve en el pabellón: los flashes de los móviles, la marca que
+  /// corre por el anillo de pantallas y el polvo en la luz.
+  void _pabellonVivo(Canvas canvas, Size s, double suelo) {
+    final double w = s.width, h = s.height;
+    // Los flashes de los móviles; en lo gordo, más.
+    final Random flashes = Random(11);
+    final Paint flash = Paint();
+    final Paint aro = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    for (int i = 0; i < 46; i++) {
+      final Offset p = Offset(flashes.nextDouble() * w, h * (0.13 + flashes.nextDouble() * 0.34));
+      final double frecuencia = 0.35 + flashes.nextDouble() * 0.9, fase = flashes.nextDouble();
+      final double ciclo = (f.seg * frecuencia * (1 + 3 * f.bullicio) + fase) % 1;
+      if (ciclo > 0.05 + 0.05 * f.bullicio) continue;
+      final double a = 1 - ciclo / (0.05 + 0.05 * f.bullicio);
+      // Desenfocado, el flash es un círculo de luz con el borde marcado.
+      canvas.drawCircle(p, 6.5, flash..color = Colors.white.withValues(alpha: 0.16 * a));
+      canvas.drawCircle(p, 6.5, aro..color = Colors.white.withValues(alpha: 0.12 * a));
+      canvas.drawCircle(p, 1.8, flash..color = Colors.white.withValues(alpha: 0.9 * a));
+    }
+    // La marca corriendo por el anillo de pantallas.
+    final double yLed = h * 0.5, alto = max(6.0, h * 0.02);
+    final double paso = alto * 2.3;
+    final double corre = (f.seg * alto * 3) % paso;
+    final Path flechas = Path();
+    for (double x = -_margenPabellon - paso + corre; x < w + _margenPabellon + paso; x += paso) {
+      flechas
+        ..moveTo(x, yLed)
+        ..lineTo(x + alto * 0.5, yLed)
+        ..lineTo(x + alto, yLed + alto / 2)
+        ..lineTo(x + alto * 0.5, yLed + alto)
+        ..lineTo(x, yLed + alto)
+        ..lineTo(x + alto * 0.5, yLed + alto / 2)
+        ..close();
+    }
+    canvas.drawPath(flechas, Paint()..color = Marca.oro.withValues(alpha: 0.5));
+    // El polvo que flota en la luz.
+    final double yFoco = h * 0.05;
+    final Random motas = Random(5);
+    final Paint mota = Paint();
+    final double altoPolvo = max(1.0, suelo - yFoco - 30);
+    for (int i = 0; i < 40; i++) {
+      final double x0 = motas.nextDouble() * w, y0 = motas.nextDouble();
+      final double vel = 3 + motas.nextDouble() * 7, fase = motas.nextDouble() * 6, tam = 0.6 + motas.nextDouble() * 1.1;
+      final double y = yFoco + 30 + (y0 * altoPolvo - f.seg * vel) % altoPolvo;
+      final double x = x0 + sin(f.seg * 0.5 + fase) * 7;
+      final double cerca = 1 - ((x - w / 2).abs() / (w * 0.5)).clamp(0.0, 1.0);
+      mota.color = Marca.oroClaro.withValues(alpha: 0.08 + 0.26 * cerca);
+      canvas.drawCircle(Offset(x, y), tam, mota);
+    }
+  }
+
+  // ── La lona y la reja ──
+
+  static ui.Image? _jaula;
+  static double _jaulaDe = 0;
+
+  /// Lo que ocupan la lona y la reja, en alturas de luchador.
+  static const Rect _cajaJaula = Rect.fromLTRB(-1.68, -1.4, 1.68, 0.56);
+
+  /// El zoom más cerrado de los planos (con el empujón de los golpes): la
+  /// imagen de la jaula se hace para que ahí tampoco se vea borrosa.
+  static const double _zoomMaximo = 1.45;
+
+  static ui.Image _laJaula(Size s) {
+    final double u = _unidad(s);
+    final ui.Image? hecha = _jaula;
+    if (hecha != null && (_jaulaDe - u).abs() < 0.5) return hecha;
+    final double k = min(u * _densidad() * _zoomMaximo, 4096 / _cajaJaula.width);
+    final ui.PictureRecorder grabadora = ui.PictureRecorder();
+    final Canvas c = Canvas(grabadora);
+    c.scale(k);
+    c.translate(-_cajaJaula.left, -_cajaJaula.top);
+    _lona(c);
+    _reja(c);
+    final ui.Picture dibujo = grabadora.endRecording();
+    final ui.Image imagen = dibujo.toImageSync((_cajaJaula.width * k).ceil(), (_cajaJaula.height * k).ceil());
+    dibujo.dispose();
+    _jaula?.dispose();
+    _jaula = imagen;
+    _jaulaDe = u;
+    return imagen;
+  }
+
+  /// La lona y la reja, ya con la cámara puesta.
+  static void _laJaulaEn(Canvas canvas, Size s) {
+    final ui.Image jaula = _laJaula(s);
+    canvas.drawImageRect(
+        jaula, Rect.fromLTWH(0, 0, jaula.width.toDouble(), jaula.height.toDouble()), _cajaJaula, _imagenSuave);
+  }
+
   /// Las gradas, pintadas una vez por tamaño de pantalla (son lo más caro del
   /// fondo) y desenfocadas: la cámara enfoca la jaula.
   static ui.Image? _gradas;
@@ -2979,9 +3140,6 @@ class _Escena extends CustomPainter {
   static bool gradasValen(Size s) =>
       _gradas != null && (_gradasDe.width - s.width).abs() < 1 && (_gradasDe.height - s.height).abs() <= s.height * 0.2;
 
-  static void prepararGradas(Size s) {
-    if (!gradasValen(s)) _lasGradas(s);
-  }
 
   static ui.Image _lasGradas(Size s) {
     final ui.Image? hecha = _gradas;
@@ -3051,12 +3209,12 @@ class _Escena extends CustomPainter {
   /// El nombre de la lona, de la marca.
   static TextPainter? _letreroLona;
 
-  Offset _vertice(int i) {
+  static Offset _vertice(int i) {
     final double a = (22.5 + 45 * i) * _rad;
     return Offset(cos(a) * _radioLona, sin(a) * _radioLona * _aplaste);
   }
 
-  void _lona(Canvas canvas) {
+  static void _lona(Canvas canvas) {
     final List<Offset> v = [for (int i = 0; i < 8; i++) _vertice(i)];
     // El canto de la plataforma, delante.
     final Path canto = Path()..moveTo(v[0].dx, v[0].dy);
@@ -3149,7 +3307,16 @@ class _Escena extends CustomPainter {
     );
   }
 
-  void _reja(Canvas canvas) {
+  /// Los alambres de la malla, en diagonal, de dos en dos puntos.
+  static final List<Offset> _alambres = [
+    for (double x = -3.2; x < 3.2; x += 0.07) ...[
+      Offset(x, -1.6), Offset(x + 1.8, 0.4),
+      Offset(x, -1.6), Offset(x - 1.8, 0.4),
+    ],
+  ];
+  static final List<Offset> _alambresSombra = [for (final p in _alambres) p + const Offset(0.004, 0.006)];
+
+  static void _reja(Canvas canvas) {
     // De la esquina de delante a la izquierda, por detrás, a la de la derecha.
     final List<Offset> abajo = [for (final i in [3, 4, 5, 6, 7, 0]) _vertice(i)];
     final List<Offset> arriba = [for (final p in abajo) p - const Offset(0, _altoReja)];
@@ -3174,13 +3341,10 @@ class _Escena extends CustomPainter {
         const [0, 0.5, 1],
       )
       ..strokeWidth = 0.005;
-    for (final Paint q in [sombraMalla, malla]) {
-      final Offset d = q == sombraMalla ? const Offset(0.004, 0.006) : Offset.zero;
-      for (double x = -3.2; x < 3.2; x += 0.07) {
-        canvas.drawLine(Offset(x, -1.6) + d, Offset(x + 1.8, 0.4) + d, q);
-        canvas.drawLine(Offset(x, -1.6) + d, Offset(x - 1.8, 0.4) + d, q);
-      }
-    }
+    // Todos los alambres de una pasada: eran casi 400 líneas sueltas por
+    // fotograma, lo segundo más caro de pintar del resumen.
+    canvas.drawPoints(ui.PointMode.lines, _alambresSombra, sombraMalla);
+    canvas.drawPoints(ui.PointMode.lines, _alambres, malla);
     canvas.restore();
     // Las almohadillas de abajo, con la jaula de oro en cada panel.
     final List<Offset> tope = [for (final p in abajo) p - const Offset(0, 0.13)];

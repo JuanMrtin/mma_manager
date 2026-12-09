@@ -100,7 +100,10 @@ class AdService {
   static Future<void> _arrancarSiSePuede() async {
     if (_initialized) return;
     try {
-      if (!await ConsentInformation.instance.canRequestAds()) return;
+      if (!await ConsentInformation.instance.canRequestAds()) {
+        _rastro('sin permiso para pedir: ${await ConsentInformation.instance.getConsentStatus()}');
+        return;
+      }
       _initialized = true;
       await MobileAds.instance.initialize();
     } catch (_) {
@@ -116,24 +119,43 @@ class AdService {
   static Future<void> _pedirConsentimiento() async {
     try {
       final hecho = Completer<void>();
+      if (_probarUe.isNotEmpty) await ConsentInformation.instance.reset();
       ConsentInformation.instance.requestConsentInfoUpdate(
-        ConsentRequestParameters(),
+        _parametrosDeConsentimiento(),
         () async {
+          _rastro('consentimiento: ${await ConsentInformation.instance.getConsentStatus()}, '
+              'formulario: ${await ConsentInformation.instance.isConsentFormAvailable()}');
           try {
-            await ConsentForm.loadAndShowConsentFormIfRequired((_) {
+            await ConsentForm.loadAndShowConsentFormIfRequired((error) {
+              _rastro('formulario cerrado: ${error?.errorCode} ${error?.message}');
               if (!hecho.isCompleted) hecho.complete();
             });
           } catch (_) {
             if (!hecho.isCompleted) hecho.complete();
           }
         },
-        (_) {
+        (error) {
+          _rastro('consentimiento sin actualizar: ${error.errorCode} ${error.message}');
           if (!hecho.isCompleted) hecho.complete();
         },
       );
       await hecho.future;
     } catch (_) {}
   }
+
+  /// Solo para probar desde fuera de Europa: con
+  /// `--dart-define=ANUNCIOS_UE=<id cifrado del aparato>` (sale en el registro
+  /// de UserMessagingPlatform) se pregunta como si se jugara en la UE.
+  static const String _probarUe = String.fromEnvironment('ANUNCIOS_UE');
+
+  static ConsentRequestParameters _parametrosDeConsentimiento() => _probarUe.isEmpty
+      ? ConsentRequestParameters()
+      : ConsentRequestParameters(
+          consentDebugSettings: ConsentDebugSettings(
+              debugGeography: DebugGeography.debugGeographyEea, testIdentifiers: [_probarUe]));
+
+  /// Lo que pasa con los anuncios, en el registro (`flutter` en logcat).
+  static void _rastro(String que) => debugPrint('[anuncios] $que');
 
   /// ¿Hay que ofrecer en Ajustes reabrir el formulario de consentimiento?
   static Future<bool> opcionesPrivacidadRequeridas() async {
@@ -205,7 +227,8 @@ class AdService {
           cambios.value++;
           Timer(kVidaDeUnAnuncio, _tirarCaducados);
         },
-        onAdFailedToLoad: (_) {
+        onAdFailedToLoad: (error) {
+          _rastro('recompensado sin cargar: ${error.code} ${error.message}');
           _isRewardedLoading = false;
           Timer(esperaParaReintentar(++_fallosRecompensado), _loadRewardedAd);
         },
@@ -227,7 +250,8 @@ class AdService {
           _isInterstitialLoading = false;
           Timer(kVidaDeUnAnuncio, _tirarCaducados);
         },
-        onAdFailedToLoad: (_) {
+        onAdFailedToLoad: (error) {
+          _rastro('intersticial sin cargar: ${error.code} ${error.message}');
           _isInterstitialLoading = false;
           Timer(esperaParaReintentar(++_fallosIntersticial), _loadInterstitialAd);
         },
@@ -296,15 +320,28 @@ class AdService {
         if (ok == true) onRewarded();
         return;
       }
-      avisar(context, 'Ahora mismo no hay anuncios disponibles. Prueba más tarde.');
+      avisar(
+          context,
+          _initialized
+              ? 'Ahora mismo no hay anuncios disponibles. Prueba más tarde.'
+              : 'Los anuncios no están activados: falta tu respuesta sobre la privacidad. Vuelve a tocar para darla.');
     }
 
+    // Si la privacidad se quedó sin contestar (se cerró el juego con el
+    // formulario abierto), se vuelve a preguntar ahora, que lo ha pedido él.
+    if (!_initialized) {
+      await _pedirConsentimiento();
+      await _arrancarSiSePuede();
+    }
     _tirarCaducados();
-    if (_rewardedAd == null) {
+    if (_rewardedAd == null && _initialized) {
       _loadRewardedAd();
-      for (int i = 0; i < 6; i++) {
-        await Future.delayed(const Duration(milliseconds: 500));
-        if (_rewardedAd != null) break;
+      // Un vídeo tarda en llegar en un móvil de verdad: antes se esperaban tres
+      // segundos y salía "no hay anuncios" con el vídeo a medio cargar.
+      if (context.mounted && !await _esperarAlRecompensado(context)) {
+        // Cancelado: lo imprescindible se da igual.
+        if (imprescindible) onRewarded();
+        return;
       }
     }
 
@@ -363,6 +400,43 @@ class AdService {
     );
     _rewardedAd!.show(onUserEarnedReward: (_, _) { rewarded = true; });
     await completer.future;
+  }
+
+  /// Hasta diez segundos con un aviso de que carga; se puede cancelar (false).
+  static Future<bool> _esperarAlRecompensado(BuildContext context) async {
+    bool cancelado = false;
+    bool abierto = true;
+    final NavigatorState nav = Navigator.of(context, rootNavigator: true);
+    unawaited(showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      useRootNavigator: true,
+      builder: (ctx) => AlertDialog(
+        content: Column(mainAxisSize: MainAxisSize.min, children: [
+          const SizedBox(height: 8),
+          const SizedBox(width: 28, height: 28, child: CircularProgressIndicator(strokeWidth: 3)),
+          const SizedBox(height: 16),
+          Tx('Cargando el anuncio...', style: AppTheme.body(size: 14)),
+          const SizedBox(height: 16),
+          GhostButton(
+            label: 'Cancelar',
+            height: 40,
+            onPressed: () {
+              cancelado = true;
+              abierto = false;
+              Navigator.of(ctx).pop();
+            },
+          ),
+        ]),
+      ),
+    ).whenComplete(() => abierto = false));
+    for (int i = 0; i < 40 && !cancelado && _rewardedAd == null; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+      // Falló la carga: no tiene sentido seguir esperando.
+      if (!_isRewardedLoading && _rewardedAd == null && i >= 4) break;
+    }
+    if (abierto) nav.pop();
+    return !cancelado;
   }
 
   /// Momento del último anuncio, del tipo que sea: entre dos se descansa

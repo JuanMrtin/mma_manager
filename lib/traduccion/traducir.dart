@@ -135,9 +135,24 @@ class _Idioma {
       }
     }
     final String? una = _linea(texto);
-    if (una != null) return una;
+    if (una != null) {
+      // Una plantilla puede tragarse una línea hecha de trozos con " · ":
+      // "-{0} moral" casaba con "-2 satisfacción de la promotora · -1 moral" y
+      // el primer trozo se quedaba en español. Si cada trozo se sabe, por trozos.
+      if (exacto.containsKey(texto) || sinMayusculas.containsKey(texto.toLowerCase())) return una;
+      if (_seSabeCadaTrozo(texto)) return _porTrozos(texto);
+      return una;
+    }
     if (texto.contains('\n')) return texto.split('\n').map(_porTrozos).join('\n');
     return _porTrozos(texto);
+  }
+
+  bool _seSabeCadaTrozo(String linea) {
+    for (final sep in const ['  ·  ', ' · ']) {
+      if (!linea.contains(sep)) continue;
+      return linea.split(sep).every((t) => _linea(t) != null);
+    }
+    return false;
   }
 
   String _narrado(String texto) {

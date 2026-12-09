@@ -204,9 +204,15 @@ void main() {
       // por debajo (relevo_test): con los ocho pesos peinados (12-11-2026) pierde
       // entre 2,9 y 3,1 en veinte años según la tirada, y con tope 3 fallaba una
       // de cada dos. Las demás se quedan por debajo de 3.
+      //
+      // Subir es otra cosa (8-12-2026): con los récords realistas la UFA corta
+      // más y las grandes dejan ir a quien pierde, y la PFC, que recoge a parte
+      // de los cortados, sube entre tres y cuatro puntos, como la PFL de verdad
+      // llena de gente que pasó por la UFC. Lo que no puede es dispararse.
       for (final l in ligas) {
-        expect((media(l) - antes[l]!).abs(), lessThan(l == 'WOW' ? 3.5 : 3),
+        expect(media(l) - antes[l]!, greaterThan(l == 'WOW' ? -3.5 : -3),
             reason: '$l pasa de ${antes[l]} a ${media(l)}');
+        expect(media(l) - antes[l]!, lessThan(4.5), reason: '$l pasa de ${antes[l]} a ${media(l)}');
       }
     });
 

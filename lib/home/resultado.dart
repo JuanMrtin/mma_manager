@@ -403,6 +403,10 @@ class _PantallaResultado extends StatelessWidget {
     );
     // Las gradas del resumen, pintadas mientras se lee el resultado.
     ResumenAnimado.prepararElFondo(MediaQuery.sizeOf(context));
+    ResumenAnimado.prepararElMovimiento(ms,
+        empate: engine.isDraw,
+        arma: engine.armaDelFinal,
+        vivo: AppMotion.of(context, AppMotion.slow) != Duration.zero);
     return Padding(
       padding: const EdgeInsets.only(top: AppSpace.md),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

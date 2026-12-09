@@ -1,0 +1,114 @@
+# Los efectos de los sucesos (lib/random_events.dart, _Efecto): cada trozo
+# de "+1 disciplina · -3 moral" se traduce por su cuenta.
+
+ES: +{0} moral
+EN: +{0} morale
+PT: +{0} moral
+
+ES: -{0} moral
+EN: -{0} morale
+PT: -{0} moral
+
+ES: +{0} fatiga
+EN: +{0} fatigue
+PT: +{0} fadiga
+
+ES: -{0} fatiga
+EN: -{0} fatigue
+PT: -{0} fadiga
+
+ES: +{0} carisma
+EN: +{0} charisma
+PT: +{0} carisma
+
+ES: -{0} carisma
+EN: -{0} charisma
+PT: -{0} carisma
+
+ES: +{0} disciplina
+EN: +{0} discipline
+PT: +{0} disciplina
+
+ES: -{0} disciplina
+EN: -{0} discipline
+PT: -{0} disciplina
+
+ES: +{0} visión de pelea
+EN: +{0} fight IQ
+PT: +{0} visão de luta
+
+ES: -{0} visión de pelea
+EN: -{0} fight IQ
+PT: -{0} visão de luta
+
+ES: +{0} cardio
+EN: +{0} cardio
+PT: +{0} cardio
+
+ES: -{0} cardio
+EN: -{0} cardio
+PT: -{0} cardio
+
+ES: +{0} striking
+EN: +{0} striking
+PT: +{0} striking
+
+ES: -{0} striking
+EN: -{0} striking
+PT: -{0} striking
+
+ES: +{0} lucha
+EN: +{0} wrestling
+PT: +{0} luta
+
+ES: -{0} lucha
+EN: -{0} wrestling
+PT: -{0} luta
+
+ES: +{0} sumisiones
+EN: +{0} submissions
+PT: +{0} finalizações
+
+ES: -{0} sumisiones
+EN: -{0} submissions
+PT: -{0} finalizações
+
+ES: +{0} potencia
+EN: +{0} power
+PT: +{0} potência
+
+ES: -{0} potencia
+EN: -{0} power
+PT: -{0} potência
+
+ES: +{0} reputación
+EN: +{0} reputation
+PT: +{0} reputação
+
+ES: -{0} reputación
+EN: -{0} reputation
+PT: -{0} reputação
+
+ES: +{0} satisfacción de la promotora
+EN: +{0} promotion satisfaction
+PT: +{0} satisfação da organização
+
+ES: -{0} satisfacción de la promotora
+EN: -{0} promotion satisfaction
+PT: -{0} satisfação da organização
+
+ES: +{0} defensa de derribo
+EN: +{0} takedown defence
+PT: +{0} defesa de queda
+
+ES: -{0} defensa de derribo
+EN: -{0} takedown defence
+PT: -{0} defesa de queda
+
+ES: +{0} resistencia a lesiones
+EN: +{0} injury resistance
+PT: +{0} resistência a lesões
+
+ES: -{0} resistencia a lesiones
+EN: -{0} injury resistance
+PT: -{0} resistência a lesões

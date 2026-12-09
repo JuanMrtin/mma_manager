@@ -41,7 +41,9 @@ Manager _libre({required List<String> ligas, int nivel = 86, int victorias = 20,
   return m;
 }
 
-/// Las ligas que le ofrecen contrato en [veces] intentos de quedar libre.
+/// Las ligas que le ofrecen contrato en [veces] intentos de quedar libre: la
+/// oferta y las que pujan con ella. Solo con la oferta, la UFA salía primero
+/// ocho de cada diez veces y, una de cada catorce, las doce eran suyas.
 Set<String> _ofertas(Manager Function() crear, {int veces = 12}) {
   final Set<String> ligas = {};
   for (int i = 0; i < veces; i++) {
@@ -52,7 +54,8 @@ Set<String> _ofertas(Manager Function() crear, {int veces = 12}) {
       m.advanceWeek();
       g++;
     }
-    if (m.currentLeagueOffer != null) ligas.add(m.currentLeagueOffer!.league.acronym);
+    final oferta = m.currentLeagueOffer;
+    if (oferta != null) ligas.addAll([oferta.league.acronym, for (final o in oferta.otras) o.league.acronym]);
   }
   return ligas;
 }

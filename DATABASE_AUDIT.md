@@ -7331,3 +7331,41 @@ Oktagon 6.000, M-1 5.000, UAE Warriors 6.000, AMC 7.000, Cage Warriors 6.500, KS
 cueste menos de un tercio del saldo), entre los 37 y los 41 (media 39,8), habiendo gastado 10-43 millones, la
 mayor parte en campamentos. Con los primeros valores (freno del 60%, 3 puntos por nocaut, tres tratamientos)
 nadie se retiraba por desgaste: se rebajaron. Test: `dinero_con_sentido_test` (14 casos).
+
+### Récords realistas con los años (8 de diciembre de 2026)
+
+Aviso del jugador: "la mayoría de peleadores tienen récord regular, incluso en la UFC; que echen y fichen
+según nivel y récord, que haya invictos, prospectos y de todo, no solo 15-11". La base empieza bien (UFA:
+mediana 14-4, 47% con un 80% de victorias o más, 6% invictos), pero cada liga gana la mitad de sus peleas y
+con los años todo iba al 50%. Medido con `tool/sim/records_test.dart` (semilla 7, sin jugador):
+
+| A los 20 años | Antes | Ahora |
+|---|---|---|
+| UFA, mediana | 11-7 | 12-4 |
+| UFA, ≥80% / 65-80% / 50-65% / negativo | 7 / 35 / 58 / 0 % | 25 / 65 / 11 / 0 % |
+| UFA, invictos | 1% | 4% |
+| PFC, récord negativo | 41% | 7% |
+| Shoto Pro, invictos / ≤1 derrota | 3 / 25 % | 8 / 30 % |
+| AFL, invictos | 3% | 7% |
+| Plantilla de la UFA | 608 | 553 |
+
+Qué cambió, en `lib/world_sim.dart`:
+- `colchonDeRecord`: los primeros combates se eligen (debutantes, gente de relleno): +18% de ganar en los
+  cuatro primeros, +10% hasta el octavo, +4% hasta el duodécimo. De ahí salen los 8-0 y los 10-1.
+- `probabilidadRetiro`: con seis peleas o más, quien gana menos del 40% deja el circuito con un 10% más cada
+  año; menos del 50%, un 4%. Primero se probó con un 30% y un 15%: se retiraba un 14% más de gente
+  (`relevo_test`: 5060 retirados en seis años, con tope en 4433) y las plantillas no se reponían.
+- `cortaLaUfa`: más derrotas que victorias, tres seguidas fuera del top 5, dos seguidas sin clasificar, o
+  menos del 60% fuera del top 15 viniendo de perder. Antes solo lo primero y tres seguidas.
+- `cortaUnaGrande`: las ligas con nombre (de Shoto Pro a la PFC) dejan ir a quien tiene dos derrotas más que
+  victorias o encadena tres fuera de su top 10, y nunca por debajo de la plantilla de la división (los
+  pesados de la KSV se quedaban en 21 de 22, y RIZIN conservaba el 52% de su gente en cuatro años, con un
+  mínimo del 55%). Algún 5-6 se queda, como en la PFL o la ONE. Las de abajo (AFL, WOW...) se quedan con todos.
+- `recordParaFichar`: la UFA ficha con el doble de victorias que derrotas (10-5 sí, 15-11 no); las grandes,
+  con un 60%. Y el récord suma al elegir (`atractivo`): un 12-1 antes que un 15-8 del mismo nivel.
+- Los cortados de la UFA se reparten entre las grandes de debajo (prestigio 60 o más), no todos a la PFC:
+  la llenaban de exUFA y subía casi cuatro puntos de nivel en veinte años (ahora unos tres, como la PFL real).
+  `world_sim_test` separa bajar de nivel (menos de 3) y subir (menos de 4,5).
+
+La UFA pierde unos cien peleadores de plantilla en veinte años: hay menos gente con récord para subir. Sigue por
+encima del 80% de la de partida (`test/records_realistas_test.dart`).
