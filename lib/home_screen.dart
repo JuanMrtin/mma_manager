@@ -1348,17 +1348,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
 
 
-  Widget _buildContractStat(String label, String value) {
-    return Column(children: [
-      Tx(value,
-          style: const TextStyle(
-              color: MmaColors.textPrimary, fontWeight: FontWeight.w900, fontSize: 16.0)),
-      const SizedBox(height: 2.0),
-      Tx(label,
-          style: const TextStyle(color: MmaColors.textMuted, fontSize: 10.0)),
-    ]);
-  }
-
   Widget _campTabButton(String label, String action, IconData icon) {
     bool selected = _campAction == action;
     return Expanded(
@@ -2531,35 +2520,40 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           ),
 
         // Los 3 slots
-        for (int si = 0; si < Manager.maxSponsorSlots; si++) ...[
-          if (si < m.activeSponsors.length)
-            _buildSponsorSlot(m, si)
-          else
-            Container(
-              margin: const EdgeInsets.only(bottom: 8, top: 2),
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-              decoration: ShapeDecoration(color: Colors.white.withValues(alpha: 0.02), shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: Colors.white.withValues(alpha: 0.08)))),
-              child: Row(children: [
-                Container(
-                  width: 38,
-                  height: 38,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(9),
-                    border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
+        for (int si = 0; si < m.activeSponsors.length && si < Manager.maxSponsorSlots; si++) _buildSponsorSlot(m, si),
+        // Los huecos libres, juntos en una fila: cuántos quedan se ve de un vistazo.
+        if (m.activeSponsors.length < Manager.maxSponsorSlots)
+          Container(
+            key: const Key('huecosDeMarca'),
+            margin: const EdgeInsets.only(bottom: 8, top: 2),
+            padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
+            decoration: AppTheme.panel(color: AppColors.surface, cut: AppCut.chip),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Row(children: [
+                for (int si = m.activeSponsors.length; si < Manager.maxSponsorSlots; si++) ...[
+                  if (si > m.activeSponsors.length) const SizedBox(width: 8),
+                  Expanded(
+                    child: Container(
+                      height: 54,
+                      alignment: Alignment.center,
+                      decoration: ShapeDecoration(
+                        shape: CorteBorder(
+                            cut: AppCut.chip, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.28), width: 1.2)),
+                      ),
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        Icon(Icons.add, color: AppColors.gold.withValues(alpha: 0.7), size: 18),
+                        const SizedBox(height: 2),
+                        Tx('Hueco ${si + 1}', style: AppTheme.label(size: 9, color: AppColors.muted)),
+                      ]),
+                    ),
                   ),
-                  child: const Icon(Icons.add, color: MmaColors.textMuted, size: 18),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Tx('Hueco ${si + 1} libre', style: AppTheme.body(size: 13, color: AppColors.chalk, weight: FontWeight.w700)),
-                    Tx('Las marcas llegan con victorias, seguidores y tirón.',
-                        style: AppTheme.body(size: 11.5, color: AppColors.muted)),
-                  ]),
-                ),
+                ],
               ]),
-            ),
-        ],
+              const SizedBox(height: 8),
+              Tx('Las marcas llegan con victorias, seguidores y tirón.',
+                  textAlign: TextAlign.center, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+            ]),
+          ),
 
         // Oferta nueva pendiente
         if (newOffer != null) ...[
@@ -2709,86 +2703,120 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final contract = m.agentContract;
     final offer = m.pendingAgentOffer;
     final agent = m.currentAgent;
+    // Un dato del contrato: la cifra arriba, en la letra de los números.
+    Widget dato(String valor, String etiqueta, {Color? color}) => Expanded(
+          child: Column(children: [
+            Tx(valor, maxLines: 1, style: AppTheme.stat(size: 17, color: color ?? AppColors.text)),
+            const SizedBox(height: 2),
+            Tx(etiqueta.toUpperCase(), maxLines: 1, style: AppTheme.label(size: 8.5)),
+          ]),
+        );
+    Widget emblema(IconData icono, Color color) => Container(
+          width: 40,
+          height: 40,
+          alignment: Alignment.center,
+          decoration: ShapeDecoration(
+            color: color.withValues(alpha: 0.12),
+            shape: OctagonBorder(cut: 12, side: BorderSide(color: color.withValues(alpha: 0.55), width: 1.4)),
+          ),
+          child: Icon(icono, color: color, size: 19),
+        );
 
     return _buildBusinessSection(
       title: 'REPRESENTANTE',
       sectionIcon: Icons.person_pin_outlined,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (contract != null) ...[
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: ShapeDecoration(color: MmaColors.bgCard, shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: contract.isExpiring
-                  ? AppColors.gold.withValues(alpha:0.5) : MmaColors.cyberCyan.withValues(alpha:0.2)))),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                const Icon(Icons.business_center, color: MmaColors.cyberCyan, size: 15),
-                const SizedBox(width: 8),
-                Expanded(child: Tx(agent.name, style: const TextStyle(color: MmaColors.textPrimary, fontWeight: FontWeight.w900, fontSize: 13))),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(color: MmaColors.cyberCyan.withValues(alpha:0.15), borderRadius: BorderRadius.circular(2)),
-                  child: Tx(agent.tier.toUpperCase(), style: const TextStyle(fontFamily: 'Oswald', fontStyle: FontStyle.italic, color: MmaColors.cyberCyan, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1.0)),
-                ),
+          Row(children: [
+            emblema(Icons.business_center, AppColors.gold),
+            const SizedBox(width: 11),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Tx(agent.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 17)),
+                const SizedBox(height: 3),
+                TagChip(agent.tier, color: AppColors.gold),
               ]),
-              const SizedBox(height: 6),
-              Tx(agent.description, style: const TextStyle(color: MmaColors.textSecondary, fontSize: 11, height: 1.4)),
-              const SizedBox(height: 8),
-              Row(children: [
-                _buildContractStat('Comisión', '${agent.feePercentage}%'),
-                const SizedBox(width: 12),
-                _buildContractStat('Rep bonus', '+${agent.reputationBonus}'),
-                const SizedBox(width: 12),
-                _buildContractStat('Quedan', '${contract.monthsRemaining} mes'),
-              ]),
-              if (contract.isExpiring)
-                Padding(
-                  padding: EdgeInsets.only(top: 6),
-                  child: Tx('️ Contrato a punto de expirar', style: TextStyle(color: AppColors.gold, fontSize: 11)),
-                ),
-            ]),
-          ),
-          const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton.icon(
-              icon: const Icon(Icons.person_remove, color: MmaColors.bloodRed, size: 13),
-              label: Tx(t('terminate'), style: TextStyle(color: MmaColors.bloodRed, fontSize: 11)),
-              style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4)),
-              onPressed: () => setState(() {
-                final msg = m.fireAgent();
-                avisar(context, msg, color: AppColors.danger);
-              }),
             ),
-          ),
-        ] else ...[
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            decoration: ShapeDecoration(color: Colors.white.withValues(alpha:0.03), shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: MmaColors.borderDark))),
-            child: Row(children: [
-              Icon(Icons.person_off, color: MmaColors.textMuted, size: 16),
-              SizedBox(width: 8),
-              Expanded(child: Tx(t('noManager'), style: TextStyle(color: MmaColors.textMuted, fontSize: 12, fontStyle: FontStyle.italic))),
-            ]),
-          ),
-        ],
-
-        if (offer != null) ...[
+          ]),
+          const SizedBox(height: 8),
+          Tx(agent.description, style: AppTheme.body(size: 12, color: AppColors.silver, height: 1.4)),
           const SizedBox(height: 10),
           Container(
+            padding: const EdgeInsets.symmetric(vertical: 9),
+            decoration: AppTheme.panel(color: AppColors.surface, cut: AppCut.chip),
+            child: Row(children: [
+              dato('${agent.feePercentage}%', 'Comisión'),
+              dato('+${agent.reputationBonus}', 'Tirón', color: AppColors.success),
+              dato(contract.monthsRemaining == 1 ? '1 mes' : '${contract.monthsRemaining} meses', 'Quedan',
+                  color: contract.isExpiring ? AppColors.gold : null),
+            ]),
+          ),
+          if (contract.isExpiring) ...[
+            const SizedBox(height: 8),
+            Row(children: [
+              const Icon(Icons.schedule, size: 14, color: AppColors.gold),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Tx('El contrato está a punto de acabar.',
+                    style: AppTheme.body(size: 12, color: AppColors.gold, weight: FontWeight.w600)),
+              ),
+            ]),
+          ],
+          const SizedBox(height: 10),
+          Align(
+            alignment: Alignment.centerRight,
+            child: SizedBox(
+              width: 150,
+              child: GhostButton(
+                label: t('terminate'),
+                icon: Icons.person_remove,
+                height: 36,
+                color: AppColors.danger,
+                onPressed: () => setState(() {
+                  final msg = m.fireAgent();
+                  avisar(context, msg, color: AppColors.danger);
+                }),
+              ),
+            ),
+          ),
+        ] else if (offer == null)
+          const EmptyNote(
+            icono: Icons.person_off,
+            texto: 'Sin representante: llevas tu carrera tú solo. Los agentes llaman cuando tu nombre tira: ganando y con público.',
+          ),
+        if (offer != null) ...[
+          if (contract != null) const SizedBox(height: 12),
+          Container(
             padding: const EdgeInsets.all(12),
-            decoration: ShapeDecoration(color: MmaColors.bgSurface, shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: MmaColors.bloodRed.withValues(alpha:0.35)))),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            decoration: AppTheme.panel(
+              color: Color.alphaBlend(AppColors.gold.withValues(alpha: 0.07), AppColors.surface),
+              border: AppColors.gold.withValues(alpha: 0.45),
+              cut: AppCut.chip,
+            ),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Row(children: [
-                const Icon(Icons.person_add, color: MmaColors.bloodRed, size: 14),
-                const SizedBox(width: 6),
-                Expanded(child: Tx('OFERTA: ${offer.agent.name}', style: const TextStyle(color: MmaColors.textPrimary, fontWeight: FontWeight.w900, fontSize: 13))),
+                emblema(Icons.person_add, AppColors.gold),
+                const SizedBox(width: 11),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Tx('Te quiere representar'.toUpperCase(), style: AppTheme.label(size: 9.5, color: AppColors.gold)),
+                    Tx(offer.agent.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 16)),
+                  ]),
+                ),
               ]),
-              const SizedBox(height: 4),
-              Tx(offer.pitch, style: const TextStyle(color: MmaColors.textSecondary, fontSize: 11, fontStyle: FontStyle.italic)),
-              const SizedBox(height: 6),
-              Tx('${offer.agent.feePercentage}% comisión  ·  +${offer.agent.reputationBonus} rep  ·  ${offer.proposedMonths} meses',
-                  style: const TextStyle(color: MmaColors.bloodRed, fontSize: 11, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              Tx(offer.pitch, style: AppTheme.body(size: 12, color: AppColors.silver, height: 1.4).copyWith(fontStyle: FontStyle.italic)),
+              const SizedBox(height: 10),
+              Row(children: [
+                dato('${offer.agent.feePercentage}%', 'Comisión'),
+                dato('+${offer.agent.reputationBonus}', 'Tirón', color: AppColors.success),
+                dato('${offer.proposedMonths}', 'Meses'),
+              ]),
+              if (contract != null) ...[
+                const SizedBox(height: 8),
+                Tx('Para firmar, antes tienes que romper con el que tienes.',
+                    style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+              ],
               const SizedBox(height: 10),
               Row(children: [
                 Expanded(child: GhostButton(label: 'RECHAZAR', onPressed: () => setState(() { m.declineAgentOffer(); }))),

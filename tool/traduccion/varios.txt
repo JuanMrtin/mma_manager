@@ -542,9 +542,9 @@ ES: Amir "Golden Boy" Hassan
 EN: =
 PT: =
 
-ES: El mejor del negocio. Habla con Dana, con el Sheikh de ONE y con los Fertitta el mismo día.
-EN: The best in the business. Talks to Dana, the Sheikh of ONE and the Fertittas on the same day.
-PT: O melhor do ramo. Fala com o Dana, com o Sheikh do ONE e com os Fertitta no mesmo dia.
+ES: El mejor del negocio. Habla con los dueños de la UFA, la PFC y la ONI el mismo día.
+EN: The best in the business. Talks to the owners of the UFA, the PFC and the ONI on the same day.
+PT: O melhor do ramo. Fala com os donos da UFA, da PFC e da ONI no mesmo dia.
 
 ES: defensa de sumisión
 EN: submission defence

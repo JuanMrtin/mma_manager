@@ -43,5 +43,5 @@ const List<Agent> availableAgents = [
   Agent(name:'EuroFight Agency', description:'Agencia con sede en Berlín. Contratos sólidos y buen trato mediático en Europa central.', feePercentage:13, reputationBonus:25, minReputation:35, contractMonths:12, tier:'regional'),
   Agent(name:'Global MMA Partners', description:'Representan a campeones de Rizen, ONI y PFC. Su agenda de contactos vale millones.', feePercentage:15, reputationBonus:38, minReputation:55, contractMonths:18, tier:'internacional'),
   Agent(name:'Apex Sports Group', description:'Top 5 de agencias del mundo. Negocian bonus, derechos de imagen y apariciones en medios.', feePercentage:17, reputationBonus:45, minReputation:75, contractMonths:18, tier:'internacional'),
-  Agent(name:'Amir "Golden Boy" Hassan', description:'El mejor del negocio. Habla con Dana, con el Sheikh de ONE y con los Fertitta el mismo día.', feePercentage:22, reputationBonus:60, minReputation:95, contractMonths:24, tier:'elite'),
+  Agent(name:'Amir "Golden Boy" Hassan', description:'El mejor del negocio. Habla con los dueños de la UFA, la PFC y la ONI el mismo día.', feePercentage:22, reputationBonus:60, minReputation:95, contractMonths:24, tier:'elite'),
 ];

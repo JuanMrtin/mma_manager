@@ -1176,6 +1176,45 @@ extension _Movil on _HomeScreenState {
     ]);
   }
 
+  /// Una cifra del vestuario: el número manda, grande y con su unidad al
+  /// lado; la frase, debajo.
+  Widget _cifraDeVestuario(IconData icono, String cifra, String unidad, String detalle, {Color? color}) {
+    final Color c = color ?? AppColors.text;
+    return OctaCard(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 11),
+      margin: const EdgeInsets.only(bottom: 7),
+      cut: 7,
+      child: Row(children: [
+        Container(
+          width: 34,
+          height: 34,
+          alignment: Alignment.center,
+          decoration: ShapeDecoration(
+            color: Marca.tinta,
+            shape: OctagonBorder(cut: 10, side: BorderSide(color: (color ?? AppColors.gold).withValues(alpha: 0.4), width: 1.2)),
+          ),
+          child: Icon(icono, size: 17, color: (color ?? AppColors.gold).withValues(alpha: 0.85)),
+        ),
+        const SizedBox(width: 11),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text.rich(
+              TextSpan(children: [
+                TextSpan(text: cifra, style: AppTheme.stat(size: 21, color: c)),
+                const TextSpan(text: '  '),
+                TextSpan(text: traducir(unidad), style: AppTheme.body(size: 12, color: AppColors.silver, weight: FontWeight.w600)),
+              ]),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            const SizedBox(height: 1),
+            Tx(detalle, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+          ]),
+        ),
+      ]),
+    );
+  }
+
   Widget _filaAgenda(IconData icono, String titulo, String detalle, {Color? color}) {
     return OctaCard(
       padding: const EdgeInsets.all(11),
@@ -1423,18 +1462,18 @@ extension _Movil on _HomeScreenState {
       Tx('Lo que no sale en ninguna estadística oficial.',
           style: AppTheme.body(size: 12.5, color: AppColors.muted)),
       const SizedBox(height: AppSpace.md),
-      _filaAgenda(Icons.sports_mma, '${miles(m.golpesDados)} golpes lanzados',
+      _cifraDeVestuario(Icons.sports_mma, miles(m.golpesDados), 'golpes lanzados',
           'En peleas profesionales. Encajados: ${miles(m.golpesRecibidos)}.'),
-      _filaAgenda(Icons.timer_outlined, jaula, 'Dentro de la jaula, contando cada asalto.'),
-      _filaAgenda(Icons.directions_run, '${miles(m.kmCorridos)} km corridos',
+      _cifraDeVestuario(Icons.timer_outlined, jaula, 'en la jaula', 'Contando cada asalto.'),
+      _cifraDeVestuario(Icons.directions_run, miles(m.kmCorridos), 'km corridos',
           'Calentamientos, carrera continua y escaleras del barrio.'),
-      _filaAgenda(Icons.water_drop_outlined, '${kg(m.kilosCortados)} de agua sacados',
+      _cifraDeVestuario(Icons.water_drop_outlined, kg(m.kilosCortados), 'de agua sacados',
           'En la sauna y con plásticos, semana de pelea tras semana de pelea.'),
-      _filaAgenda(Icons.fitness_center, '${m.trainingSessions} sesiones de entrenamiento',
+      _cifraDeVestuario(Icons.fitness_center, '${m.trainingSessions}', 'sesiones de entrenamiento',
           'Y ${m.pesosFalladosCarrera} ${m.pesosFalladosCarrera == 1 ? 'peso fallado' : 'pesos fallados'} en la báscula.'),
-      _filaAgenda(Icons.people_outline, '${f.followerString} seguidores',
+      _cifraDeVestuario(Icons.people_outline, f.followerString, 'seguidores',
           'Tu madre sigue siendo la que más comenta.'),
-      _filaAgenda(Icons.lock_open, '$secretos de $totalSecretos secretos encontrados',
+      _cifraDeVestuario(Icons.lock_open, '$secretos/$totalSecretos', 'secretos encontrados',
           secretos >= totalSecretos ? 'No queda nada por descubrir.' : 'Quedan cosas por descubrir.',
           color: AppColors.gold),
       AppTheme.sectionHeader('Créditos'),

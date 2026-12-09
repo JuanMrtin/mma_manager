@@ -552,3 +552,66 @@ PT: resta 1 luta de contrato
 ES: quedan {0} peleas de contrato
 EN: {0} fights left on your contract
 PT: restam {0} lutas de contrato
+
+# Diseño: el representante
+ES: El contrato está a punto de acabar.
+EN: The contract is about to end.
+PT: O contrato está prestes a acabar.
+
+ES: Sin representante: llevas tu carrera tú solo. Los agentes llaman cuando tu nombre tira: ganando y con público.
+EN: No manager: you run your career on your own. Agents call when your name draws: by winning and pulling a crowd.
+PT: Sem empresário: você cuida da carreira sozinho. Os agentes ligam quando seu nome atrai: vencendo e com público.
+
+ES: Te quiere representar
+EN: Wants to represent you
+PT: Quer te representar
+
+ES: Meses
+EN: Months
+PT: Meses
+
+ES: Para firmar, antes tienes que romper con el que tienes.
+EN: To sign, you first have to break with the one you have.
+PT: Para assinar, antes você precisa romper com o que tem.
+
+# Diseño: el vestuario
+ES: golpes lanzados
+EN: strikes thrown
+PT: golpes lançados
+
+ES: en la jaula
+EN: in the cage
+PT: no octógono
+
+ES: Contando cada asalto.
+EN: Counting every round.
+PT: Contando cada round.
+
+ES: km corridos
+EN: km run
+PT: km corridos
+
+ES: de agua sacados
+EN: of water cut
+PT: de água cortados
+
+ES: sesiones de entrenamiento
+EN: training sessions
+PT: sessões de treino
+
+ES: secretos encontrados
+EN: secrets found
+PT: segredos encontrados
+
+ES: Tirón
+EN: Draw
+PT: Apelo
+
+ES: 1 mes
+EN: 1 month
+PT: 1 mês
+
+# Diseño: los huecos de las marcas
+ES: Hueco {0}
+EN: Slot {0}
+PT: Espaço {0}

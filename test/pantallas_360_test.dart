@@ -19,6 +19,7 @@ import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/home_screen.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/main.dart';
+import 'package:mma_manager/agent.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/mesa_negociacion.dart';
 import 'package:mma_manager/name_editor_screen.dart';
@@ -317,7 +318,9 @@ void _pruebas() {
     await _sinDesbordes(t, 'vestuario');
     expect(m.unlockedAchievements, contains('vestuario'));
     expect(find.text(_t('VESTUARIO')), findsWidgets);
-    expect(find.text(_t('123.456 golpes lanzados')), findsOneWidget);
+    // La cifra va grande y la unidad al lado, en el mismo texto.
+    expect(find.textContaining('123.456', findRichText: true), findsOneWidget);
+    expect(find.textContaining(_t('golpes lanzados'), findRichText: true), findsOneWidget);
   });
 
   testWidgets('pelea', (t) async {
@@ -542,6 +545,31 @@ void _pruebas() {
         await t.pump(const Duration(milliseconds: 100));
       }
     }
+  });
+
+  // El agente con contrato y otro que quiere ficharte a la vez: lo más
+  // cargado que se pinta en la app.
+  testWidgets('agente con contrato y oferta', (t) async {
+    final Manager m = _mgr()
+      ..agentContract = AgentContract(agent: availableAgents.last, monthsRemaining: 2, monthsTotal: 12)
+      ..pendingAgentOffer = AgentOffer(
+          agent: availableAgents[availableAgents.length - 2],
+          proposedMonths: 12,
+          pitch: '"Los promotores ya hablan de ti. Yo hago que te llamen."');
+    await _montar(t, HomeScreen(manager: m));
+    await t.tap(find.byKey(const Key('botonMovil')));
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await _irAlApp(t, 'agente');
+    await t.tap(find.byKey(const Key('app-agente')), warnIfMissed: false);
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await _sinDesbordes(t, 'agente con contrato');
+    await t.dragFrom(const Offset(180, 500), const Offset(0, -400));
+    await t.pumpAndSettle();
+    await _sinDesbordes(t, 'agente con contrato abajo');
   });
 
   // Las opciones avanzadas de la partida: el mercado vivo y el resto.
