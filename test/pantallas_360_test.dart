@@ -844,7 +844,13 @@ void _pruebas() {
     await pagina(t, 'Plantilla');
     final Finder negociar = find.byWidgetPredicate((w) => w.key is ValueKey<String> &&
         (w.key! as ValueKey<String>).value.startsWith('negociar-'));
-    await t.scrollUntilVisible(negociar.first, 300, scrollable: lista('listaPromotora'));
+    // Sin scrollUntilVisible: con `.first` revienta si el botón aún no se ha
+    // construido en la lista (depende de cuántos fichables salgan).
+    for (int i = 0; i < 40 && negociar.evaluate().isEmpty; i++) {
+      await t.drag(lista('listaPromotora'), const Offset(0, -300));
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(negociar, findsWidgets);
     await t.ensureVisible(negociar.first);
     await t.pumpAndSettle();
     await t.tap(negociar.first);

@@ -8,6 +8,9 @@ extension _Marco on _HomeScreenState {
     final m = widget.manager;
     final skin = AppTheme.skin;
     final liga = m.ligaDelJugador;
+    // Con el selector de rol, la fecha va corta y en dos líneas ("4 abr" y el
+    // año): a 360 no cabían a la vez "ENTRENADOR" y "Día 4, Mes 4 / 2026".
+    final bool conSelector = m.entrenando || rolesDe(m).length > 1;
 
     return Container(
       height: 52,
@@ -15,33 +18,40 @@ extension _Marco on _HomeScreenState {
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: skin.primary.withValues(alpha: 0.55), width: 2)),
       ),
-      child: Row(children: [
-        // Entrenando eres el entrenador: la etiqueta dice tu rol y, si llevas
-        // más de uno (promotora, agencia, la mesa), sirve para cambiar.
-        // El rótulo cede antes que la fecha: con el engranaje al lado, en un
-        // móvil estrecho no cabe todo entero.
-        if (m.entrenando)
+      // El selector y la fecha corta van juntos a la izquierda y el dinero a la
+      // derecha: el selector se queda todo el sitio que sobra (un Spacer se
+      // llevaba la mitad y dejaba "EN...").
+      child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+        if (conSelector)
           Flexible(
-              flex: 3,
-              child: ChipDeRol(manager: m, actual: Rol.gimnasio, texto: 'Entrenador', alElegir: _irAlRol))
-        else if (rolesDe(m).length > 1)
-          // Peleando con un negocio abierto (volviste de la retirada): la
-          // etiqueta de tu liga lleva a la promotora, la agencia o la mesa.
-          Flexible(
-              flex: 3,
-              child: ChipDeRol(manager: m, actual: Rol.peleador, texto: liga?.siglas ?? 'LIBRE', alElegir: _irAlRol))
-        else
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              // Entrenando eres el entrenador: la etiqueta dice tu rol y, si
+              // llevas más de uno (promotora, agencia, la mesa), sirve para
+              // cambiar. Peleando con un negocio abierto (volviste de la
+              // retirada), la etiqueta de tu liga lleva a ellos.
+              Flexible(
+                child: m.entrenando
+                    ? ChipDeRol(manager: m, actual: Rol.gimnasio, texto: 'Entrenador', alElegir: _irAlRol)
+                    : ChipDeRol(manager: m, actual: Rol.peleador, texto: liga?.siglas ?? 'LIBRE', alElegir: _irAlRol),
+              ),
+              const SizedBox(width: 10),
+              _fechaCorta(m),
+            ]),
+          )
+        else ...[
           RotuloInclinado(
             child: Tx(liga?.siglas ?? 'LIBRE', style: AppTheme.display(size: 14, color: skin.onPrimary, spacing: 0.8)),
           ),
-        const SizedBox(width: 10),
-        Expanded(
-          flex: 2,
-          child: Tx(m.currentDate,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTheme.body(size: 12.5, color: AppColors.silver, weight: FontWeight.w500)),
-        ),
+          const SizedBox(width: 10),
+        ],
+        if (!conSelector)
+          Expanded(
+            child: Tx(m.currentDate,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.body(size: 12.5, color: AppColors.silver, weight: FontWeight.w500)),
+          ),
+        const SizedBox(width: 6),
         // Sin botón de anuncio: el dinero por anuncio sale en momentos concretos
         // (saldo bajo, rescate), no como un grifo. El jugador: "dos anuncios al
         // mes es demasiado; como salen está bien, de vez en cuando".
@@ -73,6 +83,21 @@ extension _Marco on _HomeScreenState {
           ]),
         ),
       ]),
+    );
+  }
+
+  /// "4 abr" y el año debajo, para la barra con el selector de rol.
+  Widget _fechaCorta(Manager m) {
+    const List<String> meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    final String dia = '${m.week * 2} ${traducir(meses[(m.month - 1).clamp(0, 11)])}';
+    return Semantics(
+      label: traducir(m.currentDate),
+      child: ExcludeSemantics(
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Tx(dia, maxLines: 1, style: AppTheme.body(size: 12.5, color: AppColors.silver, weight: FontWeight.w600, height: 1.1)),
+          Tx('${m.year}', maxLines: 1, style: AppTheme.body(size: 10.5, color: AppColors.muted, height: 1.1)),
+        ]),
+      ),
     );
   }
 
