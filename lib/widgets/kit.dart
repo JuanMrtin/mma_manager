@@ -797,6 +797,9 @@ class FilaLinea extends StatelessWidget {
   final VoidCallback? onTap;
   final EdgeInsetsGeometry margin;
 
+  /// Lo de la derecha, antes de la flecha: una cifra, un récord.
+  final Widget? trailing;
+
   const FilaLinea({
     super.key,
     required this.titulo,
@@ -806,6 +809,7 @@ class FilaLinea extends StatelessWidget {
     this.color,
     this.colorDetalle,
     this.margin = const EdgeInsets.only(bottom: 8),
+    this.trailing,
   });
 
   @override
@@ -849,8 +853,12 @@ class FilaLinea extends StatelessWidget {
                   ],
                 ]),
               ),
+              if (trailing != null) ...[
+                const SizedBox(width: 8),
+                trailing!,
+              ],
               const SizedBox(width: 8),
-              const Icon(Icons.chevron_right, color: AppColors.muted, size: 22),
+              if (onTap != null) const Icon(Icons.chevron_right, color: AppColors.muted, size: 22),
             ]),
           ),
         ),

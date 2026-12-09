@@ -1553,34 +1553,78 @@ extension _Movil on _HomeScreenState {
     ]);
   }
 
+  /// Una sección del archivo aún sin nada: una línea, no un hueco grande.
+  Widget _vacioDelArchivo(String texto) => Padding(
+        padding: const EdgeInsets.fromLTRB(4, 2, 4, 6),
+        child: Tx(texto, style: AppTheme.body(size: 12, color: AppColors.muted)),
+      );
+
+  /// Lo que irá llegando al archivo, con su icono.
+  Widget _queLlegaAlArchivo(IconData icono, String titulo, String texto) => Container(
+        margin: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        decoration: ShapeDecoration(
+          color: AppColors.card,
+          shape: CorteBorder(cut: 9, side: const BorderSide(color: AppColors.border)),
+        ),
+        child: Row(children: [
+          Icon(icono, size: 20, color: AppColors.gold.withValues(alpha: 0.7)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx(titulo, style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+              Tx(texto, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+            ]),
+          ),
+        ]),
+      );
+
   Widget _appArchivo() {
     final m = widget.manager;
     final leyendas = m.leyendasRetiradas;
     final List<CaraACara> caras = m.carasACara;
+    // Todo vacío (una carrera que empieza): una sola nota que cuenta qué
+    // irá llegando, no tres huecos iguales.
+    if (m.palmares.isEmpty && caras.isEmpty && leyendas.isEmpty) {
+      return _pagina([
+        const SizedBox(height: AppSpace.lg),
+        const EmptyNote(icono: Icons.inventory_2, texto: 'Tu archivo está vacío: la carrera acaba de empezar.'),
+        const SizedBox(height: AppSpace.md),
+        _queLlegaAlArchivo(Icons.emoji_events, 'Palmarés', 'Los premios de la gala de fin de año.'),
+        _queLlegaAlArchivo(Icons.compare_arrows, 'Cara a cara', 'Los nombres con los que tienes historia.'),
+        _queLlegaAlArchivo(Icons.history, 'Retirados', 'Los nombres importantes que cuelgan los guantes.'),
+      ]);
+    }
     return _pagina([
       AppTheme.sectionHeader('Palmarés'),
       if (m.palmares.isEmpty)
-        const EmptyNote(icono: Icons.emoji_events, texto: 'Los premios de la gala de fin de año aparecerán aquí.')
+        _vacioDelArchivo('Los premios de la gala de fin de año aparecerán aquí.')
       else
         for (final p in m.palmares)
           FilaLinea(titulo: p.titulo, detalle: '${p.ano}', icono: Icons.emoji_events, color: AppColors.gold, onTap: null),
       const SizedBox(height: AppSpace.md),
       AppTheme.sectionHeader('Cara a cara'),
       if (caras.isEmpty)
-        const EmptyNote(icono: Icons.compare_arrows, texto: 'Aquí estarán los nombres con los que tienes historia.')
+        _vacioDelArchivo('Aquí estarán los nombres con los que tienes historia.')
       else
         for (final c in caras)
           FilaLinea(
             titulo: c.nombre,
-            detalle: '${c.ganadas}-${c.perdidas}${c.empates > 0 ? '-${c.empates}' : ''}',
+            detalle: c.esRival ? traducir('Rival') : null,
             icono: Icons.compare_arrows,
             color: c.esRival ? AppColors.danger : AppColors.silver,
+            trailing: Text('${c.ganadas}-${c.perdidas}${c.empates > 0 ? '-${c.empates}' : ''}',
+                style: AppTheme.stat(
+                    size: 16,
+                    color: c.ganadas > c.perdidas
+                        ? AppColors.success
+                        : (c.ganadas < c.perdidas ? AppColors.danger : AppColors.silver))),
             onTap: () => _abrirCaraACara(c),
           ),
       const SizedBox(height: AppSpace.md),
       AppTheme.sectionHeader('Retirados'),
       if (leyendas.isEmpty)
-        const EmptyNote(icono: Icons.inventory_2, texto: 'Aún no se ha retirado ningún nombre importante.')
+        _vacioDelArchivo('Aún no se ha retirado ningún nombre importante.')
       else
         for (final l in leyendas.take(60))
           OctaCard(

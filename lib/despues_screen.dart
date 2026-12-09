@@ -839,14 +839,38 @@ class _DespuesScreenState extends State<DespuesScreen> {
         icono: Icons.mic,
         extra: _siglas(mesa.cadena),
         children: [
-          StatLine('Credibilidad', mesa.credibilidad),
-          StatLine('Con la promotora', mesa.relacion),
-          const SizedBox(height: 6),
-          Tx('${traducir('Aciertos')}: ${mesa.aciertos} · ${traducir('fallos')}: ${mesa.fallos}',
-              style: AppTheme.body(size: 12, color: AppColors.silver)),
-          Tx('${fmtDinero(mesa.sueldo)} ${traducir('por evento')} · ${traducir('quedan')} ${mesa.eventosQueQuedan} '
-              '${traducir('eventos de contrato')}',
-              style: AppTheme.body(size: 12, color: AppColors.muted)),
+          Row(children: [
+            _cifraDeMesa('Aciertos', '${mesa.aciertos}', AppColors.success),
+            _cifraDeMesa('Fallos', '${mesa.fallos}', mesa.fallos > mesa.aciertos ? AppColors.danger : AppColors.text),
+            _cifraDeMesa('Por evento', fmtDinero(mesa.sueldo), AppColors.gold),
+          ]),
+          const SizedBox(height: 12),
+          MiniMeter(
+            label: 'Credibilidad',
+            valor: '${mesa.credibilidad}',
+            fraccion: mesa.credibilidad / 100,
+            color: _colorDeMedidor(mesa.credibilidad),
+            icono: Icons.verified,
+          ),
+          const SizedBox(height: 10),
+          MiniMeter(
+            label: 'Con la promotora',
+            valor: '${mesa.relacion}',
+            fraccion: mesa.relacion / 100,
+            color: _colorDeMedidor(mesa.relacion),
+            icono: Icons.handshake,
+          ),
+          const SizedBox(height: 10),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TagChip(
+              traducir(mesa.eventosQueQuedan == 1
+                  ? 'Queda 1 evento de contrato'
+                  : 'Quedan ${mesa.eventosQueQuedan} eventos de contrato'),
+              icono: Icons.event_note,
+              color: mesa.eventosQueQuedan <= 2 ? AppColors.warning : AppColors.silver,
+            ),
+          ),
         ],
       ),
       if (mesa.narradaEsteMes)
@@ -866,6 +890,19 @@ class _DespuesScreenState extends State<DespuesScreen> {
       ..._bloqueDelMes(),
     ]);
   }
+
+  /// Una cifra de la mesa: aciertos, fallos, sueldo.
+  Widget _cifraDeMesa(String rotulo, String valor, Color color) => Expanded(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Tx(rotulo, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.label(size: 9.5, color: AppColors.muted)),
+          const SizedBox(height: 2),
+          Text(valor, maxLines: 1, style: AppTheme.stat(size: 20, color: color)),
+        ]),
+      );
+
+  /// Rojo si va mal, verde si va bien y el color de la casa en medio.
+  Color _colorDeMedidor(int v) =>
+      v < 35 ? AppColors.danger : (v >= 70 ? AppColors.success : AppTheme.skin.ink);
 
   Widget _estelar(MesaDeComentarista mesa) {
     final PeleaComentada? p = mesa.proxima ?? m.proximaPeleaComentada();

@@ -709,3 +709,35 @@ PT: Olheiro fixo
 ES: tienes a alguien allí
 EN: you have someone there
 PT: você tem alguém lá
+
+ES: Fallos
+EN: Misses
+PT: Erros
+
+ES: Por evento
+EN: Per event
+PT: Por evento
+
+ES: Tu archivo está vacío: la carrera acaba de empezar.
+EN: Your archive is empty: your career has just begun.
+PT: Seu arquivo está vazio: a carreira acabou de começar.
+
+ES: Los premios de la gala de fin de año.
+EN: The awards from the year-end gala.
+PT: Os prêmios da gala de fim de ano.
+
+ES: Los nombres con los que tienes historia.
+EN: The names you have history with.
+PT: Os nomes com quem você tem história.
+
+ES: Los nombres importantes que cuelgan los guantes.
+EN: The big names who hang up their gloves.
+PT: Os grandes nomes que penduram as luvas.
+
+ES: Queda 1 evento de contrato
+EN: 1 event left on the contract
+PT: Resta 1 evento de contrato
+
+ES: Quedan {0} eventos de contrato
+EN: {0} events left on the contract
+PT: Restam {0} eventos de contrato
