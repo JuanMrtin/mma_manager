@@ -2920,15 +2920,29 @@ class _DespuesScreenState extends State<DespuesScreen> {
             Builder(builder: (_) {
               final int? firma = m.bolsaParaQueFirme(f);
               final bool deCasa = m.paisDe(f) == p.paisDeCasa;
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 10),
+              final int interes = m.interesDe(f).clamp(0, 100).toInt();
+              final Color cInteres =
+                  interes >= 60 ? AppColors.success : (interes >= 40 ? AppColors.gold : AppColors.warning);
+              return Container(
+                margin: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.fromLTRB(11, 9, 9, 9),
+                decoration: const ShapeDecoration(
+                  color: AppColors.card,
+                  shape: CorteBorder(cut: 9, side: BorderSide(color: AppColors.border)),
+                ),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   Row(children: [
-                    Flexible(
-                      child: Tx(f.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Tx(f.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTheme.body(size: 13.5, color: AppColors.text, weight: FontWeight.w700)),
+                        Tx('${_ligaDe(f)} · ${_record(f)} · ${f.age} ${traducir('años')}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTheme.body(size: 11, color: AppColors.muted)),
+                      ]),
                     ),
                     if (deCasa) ...[
                       const SizedBox(width: 6),
@@ -2939,13 +2953,16 @@ class _DespuesScreenState extends State<DespuesScreen> {
                       const TagChip('Aún no', color: AppColors.warning),
                     ],
                   ]),
-                  Tx(
-                      '${_ligaDe(f)} · ${_record(f)} · ${f.age} ${traducir('años')} · '
-                      '${traducir('interés')} ${m.interesDe(f)}',
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTheme.body(size: 11, color: AppColors.muted)),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 7),
+                  // Cuánto le apetece firmar contigo.
+                  Row(children: [
+                    Tx('Interés', style: AppTheme.label(size: 9.5, color: AppColors.muted)),
+                    const SizedBox(width: 8),
+                    Expanded(child: GlowBar(value: interes / 100, color: cInteres, height: 5)),
+                    const SizedBox(width: 8),
+                    Text('$interes', style: AppTheme.stat(size: 13, color: cInteres)),
+                  ]),
+                  const SizedBox(height: 8),
                   Row(children: [
                     Expanded(
                       child: GhostButton(

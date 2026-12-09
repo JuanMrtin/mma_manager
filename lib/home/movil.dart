@@ -1126,47 +1126,65 @@ extension _Movil on _HomeScreenState {
     ];
   }
 
+  // Lo que cuesta cada nivel de la academia y lo que deja al mes (los mismos
+  // números que `Manager.buildAcademy`).
+  static const List<int> _precioDeAcademia = [25000, 60000, 120000];
+  static const List<int> _ingresoDeAcademia = [800, 2000, 4500];
+
   Widget _appNegocios() {
     final m = widget.manager;
     final int nivel = m.academyLevel;
+    const int precioMarca = 15000;
     return _pagina([
       _buildBusinessSection(
         title: t('mmaAcademy'),
         sectionIcon: Icons.school,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          if (nivel == 0) ...[
-            Tx(t('noAcademy'), style: AppTheme.body(size: 12.5, color: AppColors.muted)),
-            const SizedBox(height: 10),
+          Tx(nivel == 0 ? t('noAcademy') : 'Enseñas MMA y cobras cada mes, peleando o no.',
+              style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+          const SizedBox(height: 10),
+          // La escalera: los tres niveles, el tuyo en oro y el siguiente marcado.
+          Row(children: [
+            for (int n = 1; n <= 3; n++) ...[
+              if (n > 1) const SizedBox(width: 6),
+              Expanded(child: _escalonDeAcademia(n, nivel)),
+            ],
+          ]),
+          const SizedBox(height: 12),
+          if (nivel < 3) ...[
+            _precioDeNegocio(_precioDeAcademia[nivel], m.money),
+            const SizedBox(height: 8),
             CtaButton(
-              label: 'Abrir academia (${fmtDinero(25000)})',
-              height: 44,
+              key: const Key('negocioAcademia'),
+              label: nivel == 0 ? 'Abrir academia' : traducir('Mejorar a nivel ${nivel + 1}'),
+              icon: nivel == 0 ? Icons.school : Icons.trending_up,
+              height: 48,
               onPressed: () => _recarga(() => _avisar(m.buildAcademy())),
             ),
-          ] else ...[
-            Tx('Nivel $nivel/3  ·  +${fmtDinero([800, 2000, 4500][nivel - 1])}/mes',
-                style: AppTheme.body(size: 13, color: AppColors.gold, weight: FontWeight.w700)),
-            if (nivel < 3) ...[
-              const SizedBox(height: 10),
-              GhostButton(
-                label: 'Mejorar a nivel ${nivel + 1} (${fmtDinero([25000, 60000, 120000][nivel])})',
-                onPressed: () => _recarga(() => _avisar(m.buildAcademy())),
-              ),
-            ],
-          ],
+          ] else
+            const TagChip('Nivel máximo', icono: Icons.emoji_events, color: AppColors.gold),
         ]),
       ),
       _buildBusinessSection(
         title: t('personalBrand'),
         sectionIcon: Icons.verified,
         child: m.hasPersonalBrand
-            ? Tx(t('brandRegistered'), style: AppTheme.body(size: 13, color: AppColors.success))
+            ? Row(children: [
+                const MarcaDeEleccion(activa: true, lado: 20),
+                const SizedBox(width: 10),
+                Expanded(child: Tx(t('brandRegistered'), style: AppTheme.body(size: 13, color: AppColors.success))),
+              ])
             : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Tx(t('registerBrand'), style: AppTheme.body(size: 12.5, color: AppColors.muted)),
                 const SizedBox(height: 10),
+                _precioDeNegocio(precioMarca, m.money),
+                const SizedBox(height: 8),
                 CtaButton(
-                  label: 'Registrar marca (${fmtDinero(15000)})',
-                  height: 44,
-                  onPressed: m.money >= 15000
+                  key: const Key('negocioMarca'),
+                  label: 'Registrar marca',
+                  icon: Icons.verified,
+                  height: 48,
+                  onPressed: m.money >= precioMarca
                       ? () => _recarga(() => _avisar(m.buildPersonalBrand()))
                       : null,
                 ),
@@ -1174,6 +1192,51 @@ extension _Movil on _HomeScreenState {
       ),
     ]);
   }
+
+  /// Un nivel de la academia: lo que deja al mes y lo que cuesta, o la marca
+  /// de hecho si ya lo tienes.
+  Widget _escalonDeAcademia(int n, int nivel) {
+    final bool hecho = nivel >= n;
+    final bool siguiente = nivel + 1 == n;
+    final Color borde = hecho
+        ? AppColors.gold.withValues(alpha: 0.75)
+        : (siguiente ? AppTheme.skin.ink.withValues(alpha: 0.7) : AppColors.border);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(9, 8, 9, 9),
+      decoration: ShapeDecoration(
+        color: hecho ? Color.alphaBlend(AppColors.gold.withValues(alpha: 0.12), AppColors.card) : AppColors.card,
+        shape: CorteBorder(cut: 8, side: BorderSide(color: borde, width: hecho || siguiente ? 1.4 : 1)),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Expanded(
+            child: Tx('${traducir('Nivel')} $n',
+                maxLines: 1, style: AppTheme.label(size: 9.5, color: hecho ? AppColors.gold : AppColors.muted)),
+          ),
+          if (hecho) const Icon(Icons.check, size: 13, color: AppColors.gold),
+        ]),
+        const SizedBox(height: 4),
+        Text('+${fmtDinero(_ingresoDeAcademia[n - 1])}',
+            maxLines: 1, style: AppTheme.stat(size: 15, color: hecho ? AppColors.gold : AppColors.text)),
+        Tx('al mes', style: AppTheme.body(size: 10.5, color: AppColors.muted)),
+        if (!hecho) ...[
+          const SizedBox(height: 4),
+          Text(fmtDinero(_precioDeAcademia[n - 1]),
+              maxLines: 1, style: AppTheme.body(size: 11, color: AppColors.silver, weight: FontWeight.w700)),
+        ],
+      ]),
+    );
+  }
+
+  /// Lo que cuesta, y lo que te falta si no llegas.
+  Widget _precioDeNegocio(int precio, int dinero) => Row(children: [
+        Tx(traducir('Cuesta ${fmtDinero(precio)}'),
+            style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
+        const Spacer(),
+        if (dinero < precio)
+          Tx(traducir('Te faltan ${fmtDinero(precio - dinero)}'),
+              style: AppTheme.body(size: 12, color: AppColors.warning, weight: FontWeight.w700)),
+      ]);
 
   /// Una cifra del vestuario: el número manda, grande y con su unidad al
   /// lado; la frase, debajo.

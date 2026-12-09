@@ -745,3 +745,31 @@ PT: Restam {0} eventos de contrato
 ES: TU PELEADOR
 EN: YOUR FIGHTER
 PT: SEU LUTADOR
+
+ES: Enseñas MMA y cobras cada mes, peleando o no.
+EN: You teach MMA and get paid every month, fighting or not.
+PT: Você ensina MMA e recebe todo mês, lutando ou não.
+
+ES: Abrir academia
+EN: Open academy
+PT: Abrir academia
+
+ES: Mejorar a nivel {0}
+EN: Upgrade to level {0}
+PT: Melhorar para o nível {0}
+
+ES: Nivel máximo
+EN: Top level
+PT: Nível máximo
+
+ES: Cuesta {0}
+EN: Costs {0}
+PT: Custa {0}
+
+ES: Te faltan {0}
+EN: You're {0} short
+PT: Faltam {0}
+
+ES: Registrar marca
+EN: Register brand
+PT: Registrar marca
