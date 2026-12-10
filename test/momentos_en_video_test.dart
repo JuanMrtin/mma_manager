@@ -118,7 +118,11 @@ void main() {
       }
       await t.tap(boton, warnIfMissed: false);
       await t.pump();
-      await t.pump(const Duration(milliseconds: 600));
+      // El movimiento del vídeo se calcula en otro hilo antes de abrirlo: se
+      // le deja tiempo de verdad, y el reloj pasa de su tope de 600 ms.
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
+      await t.pump(const Duration(milliseconds: 700));
+      await t.pump();
     }
     expect(videos, greaterThan(0), reason: 'un 95 contra un 35 acaba antes del límite y se ve');
     expect(finalEnVideo, isTrue);

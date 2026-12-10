@@ -38,7 +38,7 @@ TEXTURAS = {
 
 
 # El paso alto de cada una: lo que se queda. En la tela, los pliegues brillantes.
-RADIO = {'piel': 40, 'tela': 70, 'cuero': 12, 'lona': 12}
+RADIO = {'piel': 40, 'tela': 70, 'cuero': 6, 'lona': 12}
 
 
 def generar():
@@ -64,14 +64,20 @@ def pasar():
     from PIL import Image, ImageFilter
     DESTINO.mkdir(parents=True, exist_ok=True)
     for nombre in [n for n in TEXTURAS if n != 'lona']:
-        im = Image.open(GENERADAS / f'{nombre}.png').convert('L').resize((512, 512), Image.LANCZOS)
+        # El cuero va en los guantes, que son pequeños: con 256 sobra.
+        lado = 256 if nombre == 'cuero' else 512
+        im = Image.open(GENERADAS / f'{nombre}.png').convert('L').resize((lado, lado), Image.LANCZOS)
         a = np.asarray(im, dtype=np.float32)
         # Paso alto: fuera lo grande (la luz de la foto), queda el detalle.
         fondo = np.asarray(im.filter(ImageFilter.GaussianBlur(RADIO[nombre])), dtype=np.float32)
         d = a - fondo
         d = d / (np.percentile(np.abs(d), 98) + 1e-3)
-        g = np.clip(128 + d * 70, 0, 255).astype('uint8')
-        Image.fromarray(g).save(DESTINO / f'{nombre}.webp', 'WEBP', quality=82, method=6)
+        # Blanco donde aclara y negro donde oscurece, con la fuerza en el alfa:
+        # el juego la pinta con la mezcla normal, que es la barata.
+        blanco = (d > 0).astype('uint8') * 255
+        alfa = np.clip(np.abs(d) * 150, 0, 255).astype('uint8')
+        rgba = np.dstack([blanco, blanco, blanco, alfa])
+        Image.fromarray(rgba, 'RGBA').save(DESTINO / f'{nombre}.webp', 'WEBP', quality=82, method=6)
         print(nombre, 'pasada')
 
 

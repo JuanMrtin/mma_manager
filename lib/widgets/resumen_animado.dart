@@ -77,6 +77,7 @@ class ResumenAnimado extends StatefulWidget {
     Timer(const Duration(milliseconds: 700), () {
       _fondoEnCamino = false;
       _Escena.prepararLoQuieto(_Escena.escenaDe(pantalla) ?? escena);
+      _Texturas.calentar();
     });
   }
 
@@ -92,18 +93,31 @@ class ResumenAnimado extends StatefulWidget {
     if (_movimientosHechos.length > 40) _movimientosHechos.clear();
     for (int k = 0; k < momentos.length; k++) {
       final String clave = _claveDelMovimiento(momentos, k, empate, arma, vivo);
-      if (_movimientosHechos.containsKey(clave) || !_movimientosEnCamino.add(clave)) continue;
+      if (_movimientosHechos.containsKey(clave) || _movimientosEnCamino.containsKey(clave)) continue;
       final _Guion g = _guionDelMomento(momentos, k, empate, arma);
-      Isolate.run(() => _Movimiento(g, vivo: vivo))
+      _movimientosEnCamino[clave] = Isolate.run(() => _Movimiento(g, vivo: vivo))
           // Si no se puede (un hilo que no arranca), lo calcula la pantalla.
           .then<void>((m) => _movimientosHechos[clave] = m, onError: (Object _) {})
-          .whenComplete(() => _movimientosEnCamino.remove(clave))
-          .ignore();
+          .whenComplete(() => _movimientosEnCamino.remove(clave));
     }
   }
 
+  /// Como [prepararElMovimiento], y termina cuando está hecho (o a los 600 ms,
+  /// lo que llegue antes). La pelea en directo lo espera antes de abrir el
+  /// vídeo: calculado al abrirlo, el primer fotograma tardaba 60 ms en el
+  /// emulador y se notaba el tirón.
+  static Future<void> tenerListo(List<MomentoClave> momentos,
+      {bool empate = false, ArmaDeFinal? arma, bool vivo = true}) {
+    prepararElMovimiento(momentos, empate: empate, arma: arma, vivo: vivo);
+    final List<Future<void>> faltan = [
+      for (int k = 0; k < momentos.length; k++) ?_movimientosEnCamino[_claveDelMovimiento(momentos, k, empate, arma, vivo)],
+    ];
+    if (faltan.isEmpty) return Future<void>.value();
+    return Future.wait(faltan).then<void>((_) {}).timeout(const Duration(milliseconds: 600), onTimeout: () {});
+  }
+
   static final Map<String, _Movimiento> _movimientosHechos = {};
-  static final Set<String> _movimientosEnCamino = {};
+  static final Map<String, Future<void>> _movimientosEnCamino = {};
 
   static String _claveDelMovimiento(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, bool vivo) =>
       '${ms[k].tipo.name}|${ms[k].asalto}|$k|${ms[k].texto}|$empate|${arma?.name}|$vivo';
@@ -1984,9 +1998,11 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Las texturas: si llegan con el resumen ya abierto, se repinta con ellas.
-    _Texturas.cargar().then((_) {
-      if (mounted) setState(() {});
-    }).ignore();
+    if (!_Texturas.cargadas) {
+      _Texturas.cargar().then((_) {
+        if (mounted) setState(() {});
+      }).ignore();
+    }
     _quieto = AppMotion.of(context, AppMotion.slow) == Duration.zero;
     // Los momentos que vienen, mientras se ve el primero.
     ResumenAnimado.prepararElMovimiento(widget.momentos, empate: widget.empate, arma: widget.arma, vivo: !_quieto);
@@ -2495,9 +2511,10 @@ enum _Barba { nada, sombra, perilla, completa }
 /// De qué es cada pieza, para su textura.
 enum _Material { piel, tela, cuero }
 
-/// Las texturas del resumen (`tool/imagenes/texturas.py`): en gris, solo el
-/// detalle (poros, trama, grano), pintadas en superposición sobre el color de
-/// cada pieza. El jugador (diciembre de 2026): «realista aunque sea en 2D, con
+/// Las texturas del resumen (`tool/imagenes/texturas.py`): solo el detalle
+/// (manchas, pliegues, grano), en blanco donde aclara y en negro donde
+/// oscurece, con la fuerza en el alfa; se pintan encima con la mezcla normal,
+/// que no obliga a leer lo de debajo (la superposición sí, y en cada pieza). El jugador (diciembre de 2026): «realista aunque sea en 2D, con
 /// texturas realistas, no muñecos animados». Sin ellas (aún sin cargar, o en
 /// los tests), se pinta como antes.
 class _Texturas {
@@ -2505,6 +2522,8 @@ class _Texturas {
   static Future<void>? _cargando;
 
   static Future<void> cargar() => _cargando ??= _cargar();
+
+  static bool get cargadas => piel != null;
 
   static Future<void> _cargar() async {
     Future<ui.Image?> una(String nombre) async {
@@ -2535,23 +2554,48 @@ class _Texturas {
         // piel, los pliegues de la tela), no los poros.
         _Material.piel => (0.45, 0.6),
         _Material.tela => (0.6, 0.45),
-        _Material.cuero => (0.4, 0.25),
+        _Material.cuero => (0.22, 0.25),
       };
+
+  /// El pincel de cada textura, hecho una vez: la imagen a su tamaño y su
+  /// fuerza. En cada pieza solo se corre el lienzo hasta ella.
+  static final Map<_Material, Paint> _pinceles = {};
+
+  static Paint? _pincelDe(_Material m) {
+    final Paint? hecho = _pinceles[m];
+    if (hecho != null) return hecho;
+    final ui.Image? img = de(m);
+    if (img == null) return null;
+    final (double fuerza, double tam) = medida(m);
+    final double k = tam / img.width;
+    return _pinceles[m] = Paint()
+      ..shader = ImageShader(img, TileMode.mirror, TileMode.mirror, Matrix4.diagonal3Values(k, k, 1).storage,
+          filterQuality: FilterQuality.low)
+      ..color = Color.fromRGBO(0, 0, 0, fuerza);
+  }
+
+  /// Las pinta una vez en una imagen diminuta: así suben a la tarjeta gráfica
+  /// con lo quieto, antes del primer vídeo, y no en su primer fotograma.
+  static void calentar() {
+    final ui.PictureRecorder grabadora = ui.PictureRecorder();
+    final Canvas c = Canvas(grabadora);
+    for (final _Material m in _Material.values) {
+      final Paint? pincel = _pincelDe(m);
+      if (pincel != null) c.drawRect(const Rect.fromLTWH(0, 0, 4, 4), pincel);
+    }
+    final ui.Picture dibujo = grabadora.endRecording();
+    dibujo.toImageSync(4, 4).dispose();
+    dibujo.dispose();
+  }
 
   /// La textura sobre lo que hay dentro del recorte, pegada a [ancla] (que se
   /// mueva con la pieza y no se deslice por encima).
   static void pintar(Canvas c, _Material m, Offset ancla) {
-    final ui.Image? img = de(m);
-    if (img == null) return;
-    final (double fuerza, double tam) = medida(m);
-    final double k = tam / img.width;
-    final Matrix4 mat = Matrix4.identity()
-      ..translateByDouble(ancla.dx, ancla.dy, 0, 1)
-      ..scaleByDouble(k, k, 1, 1);
-    c.drawPaint(Paint()
-      ..shader = ImageShader(img, TileMode.mirror, TileMode.mirror, mat.storage, filterQuality: FilterQuality.medium)
-      ..blendMode = BlendMode.overlay
-      ..color = Color.fromRGBO(0, 0, 0, fuerza));
+    final Paint? pincel = _pincelDe(m);
+    if (pincel == null) return;
+    c.translate(ancla.dx, ancla.dy);
+    c.drawPaint(pincel);
+    c.translate(-ancla.dx, -ancla.dy);
   }
 }
 
@@ -2574,9 +2618,10 @@ class _Aspecto {
       this.coliflor = false,
       this.arbitro = false})
       : contorno = Color.lerp(Marca.tinta, esquina, arbitro ? 0 : 0.08)!.withValues(alpha: 0.62),
-        calzon = arbitro ? const Color(0xFF2B2E35) : Color.lerp(esquina, Marca.tinta, 0.18)!,
-        calzonLuz = arbitro ? const Color(0xFF454A55) : Color.lerp(esquina, Colors.white, 0.6)!,
-        guante = arbitro ? const Color(0xFF3B4A7A) : Color.lerp(esquina, Marca.tinta, 0.06)!;
+        calzon = arbitro ? const Color(0xFF2B2E35) : _tele(Color.lerp(esquina, const Color(0xFF221B1D), 0.3)!),
+        calzonLuz = arbitro ? const Color(0xFF454A55) : _tele(Color.lerp(esquina, const Color(0xFFE8E2DC), 0.42)!),
+        // Los guantes de MMA son negros; la esquina, en la cincha y el ribete.
+        guante = arbitro ? const Color(0xFF3B4A7A) : _tele(Color.lerp(const Color(0xFF1E1C1D), esquina, 0.14)!);
 
   factory _Aspecto.de(String nombre, Color esquina, {_Aspecto? distintoDe}) {
     int h = 7;
@@ -2618,17 +2663,40 @@ class _Aspecto {
   Color get pies => arbitro ? const Color(0xFF111215) : piel;
 }
 
-const List<Color> _pieles = [
-  Color(0xFFF0C4A0),
-  Color(0xFFDDA27A),
-  Color(0xFFC4875A),
-  Color(0xFFA0663E),
-  Color(0xFF7A4A2C),
-  Color(0xFF55331F),
+/// El color de una retransmisión: saturación al 88 %, contraste al 112 % y las
+/// sombras un poco frías (diciembre de 2026, «que parezca un juego»). Se pone
+/// una vez, en los colores de los luchadores ([_tele]) y en las imágenes de lo
+/// quieto al grabarlas (`_Escena._alGrabar`); no como una capa encima de la escena entera,
+/// que costaba una pasada más en cada fotograma.
+const List<double> _matrizDeTele = [
+  1.12 * (0.2126 * 0.12 + 0.88), 1.12 * 0.7152 * 0.12, 1.12 * 0.0722 * 0.12, 0, -0.12 * 128 - 2,
+  1.12 * 0.2126 * 0.12, 1.12 * (0.7152 * 0.12 + 0.88), 1.12 * 0.0722 * 0.12, 0, -0.12 * 128,
+  1.12 * 0.2126 * 0.12, 1.12 * 0.7152 * 0.12, 1.12 * (0.0722 * 0.12 + 0.88), 0, -0.12 * 128 + 3,
+  0, 0, 0, 1, 0,
+];
+
+/// Un color con [_matrizDeTele].
+Color _tele(Color c) {
+  final List<double> m = _matrizDeTele;
+  final double r = c.r * 255, g = c.g * 255, b = c.b * 255;
+  int canal(int f) => (m[f] * r + m[f + 1] * g + m[f + 2] * b + m[f + 4]).round().clamp(0, 255);
+  return Color.fromARGB((c.a * 255).round(), canal(0), canal(5), canal(10));
+}
+
+final List<Color> _pieles = [for (final Color c in _pielesDeVerdad) _tele(c)];
+final List<Color> _pelos = [for (final Color c in _pelosDeVerdad) _tele(c)];
+
+const List<Color> _pielesDeVerdad = [
+  Color(0xFFE3BEA4),
+  Color(0xFFCFA084),
+  Color(0xFFB48463),
+  Color(0xFF936549),
+  Color(0xFF6E4833),
+  Color(0xFF4B3123),
 ];
 
 /// Negro, castaño oscuro, castaño, castaño claro, rubio oscuro y pelirrojo.
-const List<Color> _pelos = [
+const List<Color> _pelosDeVerdad = [
   Color(0xFF15110F),
   Color(0xFF2C1E15),
   Color(0xFF4F3321),
@@ -3004,6 +3072,10 @@ class _Escena extends CustomPainter {
 
   static final Paint _imagenSuave = Paint()..filterQuality = FilterQuality.low;
 
+  /// El color de tele, que se queda grabado en las imágenes de lo quieto al
+  /// hacerlas (una vez por tamaño): en cada fotograma no cuesta nada.
+  static final Paint _alGrabar = Paint()..colorFilter = const ColorFilter.matrix(_matrizDeTele);
+
   /// Prepara las imágenes de lo que no se mueve para una escena de este tamaño.
   static void prepararLoQuieto(Size s) {
     if (_elPabellonVale(s) && (_jaulaDe - _unidad(s)).abs() < 0.5) return;
@@ -3041,7 +3113,9 @@ class _Escena extends CustomPainter {
     final Canvas c = Canvas(grabadora);
     c.scale(k);
     c.translate(_margenPabellon, _margenPabellon);
+    c.saveLayer(null, _alGrabar);
     _pabellonQuieto(c, s, _sueloDe(s));
+    c.restore();
     final ui.Picture dibujo = grabadora.endRecording();
     final ui.Image imagen = dibujo.toImageSync(
         ((s.width + 2 * _margenPabellon) * k).ceil(), ((s.height + 2 * _margenPabellon) * k).ceil());
@@ -3249,8 +3323,10 @@ class _Escena extends CustomPainter {
     final Canvas c = Canvas(grabadora);
     c.scale(k);
     c.translate(-_cajaJaula.left, -_cajaJaula.top);
+    c.saveLayer(null, _alGrabar);
     _lona(c);
     _reja(c);
+    c.restore();
     final ui.Picture dibujo = grabadora.endRecording();
     final ui.Image imagen = dibujo.toImageSync((_cajaJaula.width * k).ceil(), (_cajaJaula.height * k).ceil());
     dibujo.dispose();
@@ -3736,6 +3812,23 @@ class _Escena extends CustomPainter {
 
   /// Un trazo de pincel de [a] a [b] que pasa por [m]: grueso en medio y
   /// afilado en las puntas, como entintado a mano.
+  /// El relieve de un músculo: no una raya, sino la sombra blanda del surco y
+  /// la luz que coge el borde de al lado, como el volumen de un juego.
+  static void _relieve(Canvas c, Offset a, Offset b, double grueso, Color color, {double comba = 0}) {
+    final Offset d = b - a;
+    final double l = d.distance;
+    if (l < 1e-6) return;
+    final Offset m = (a + b) / 2 + Offset(-d.dy, d.dx) / l * comba;
+    _relieveTrazo(c, a, m, b, grueso, color);
+  }
+
+  static void _relieveTrazo(Canvas c, Offset a, Offset m, Offset b, double grueso, Color color) {
+    final Offset luz = _haciaLaLuz * (grueso * 2.2);
+    _trazo(c, a + luz, m + luz, b + luz, grueso * 2.2, Colors.white.withValues(alpha: 0.06));
+    _trazo(c, a, m, b, grueso * 3.4, color.withValues(alpha: color.a * 0.35));
+    _trazo(c, a, m, b, grueso * 1.7, color.withValues(alpha: color.a * 0.5));
+  }
+
   static void _trazo(Canvas c, Offset a, Offset m, Offset b, double grueso, Color color) {
     final Offset d = b - a;
     final double l = d.distance;
@@ -3777,8 +3870,8 @@ class _Escena extends CustomPainter {
     final HSLColor h = HSLColor.fromColor(c);
     return h
         .withHue((h.hue - 7) % 360)
-        .withSaturation(min(1.0, h.saturation * 1.08 + 0.05))
-        .withLightness(h.lightness * 0.6)
+        .withSaturation(min(1.0, h.saturation * 1.02 + 0.02))
+        .withLightness(h.lightness * 0.52)
         .toColor();
   }
 
@@ -3792,7 +3885,7 @@ class _Escena extends CustomPainter {
   /// Los focos caen desde arriba: lo que está cerca de la lona queda más oscuro.
   static final Paint _caida = Paint()
     ..shader = ui.Gradient.linear(
-        const Offset(0, -0.75), const Offset(0, 0.03), const [Color(0x00000000), Color(0x5C080206)]);
+        const Offset(0, -0.8), const Offset(0, 0.03), const [Color(0x00000000), Color(0x8C080206)]);
 
   /// Pinta [u] (con el recorte ya puesto en [u]) con el sombreado de cartel:
   /// el filo de luz de los focos ([brillo]), el color, la sombra que se funde
@@ -3813,12 +3906,16 @@ class _Escena extends CustomPainter {
     // y no en bloques de cartel: la forma corrida hacia la luz, poco a poco,
     // del tono hondo al de la piel. Sin MaskFilter (una docena por luchador
     // era lo que más costaba pintar del resumen).
+    // Cuatro tonos bastan a tamaño de móvil, y se corre el lienzo en vez de
+    // hacer un trazado nuevo para cada uno.
     final double hasta = 0.026 * fondo;
-    const int pasos = 7;
+    const int pasos = 3;
     for (int i = 0; i <= pasos; i++) {
       final double k = i / pasos;
-      final Color tono = Color.lerp(hondo, color, Curves.easeInOutSine.transform(k))!;
-      c.drawPath(u.shift(_haciaLaLuz * (0.0035 + (hasta - 0.0035) * k)), Paint()..color = tono);
+      final Offset corre = _haciaLaLuz * (0.0035 + (hasta - 0.0035) * k);
+      c.translate(corre.dx, corre.dy);
+      c.drawPath(u, Paint()..color = Color.lerp(hondo, color, Curves.easeInOutSine.transform(k))!);
+      c.translate(-corre.dx, -corre.dy);
     }
     if (brillo) c.restore();
     // El brillo de la piel sudada bajo los focos: un velo claro que cae desde
@@ -3970,8 +4067,8 @@ class _Escena extends CustomPainter {
         _pincel(c, en(h.cadera, rodilla, 0.64, 0.05), en(h.cadera, rodilla, 0.97, 0.026), 0.006, marca,
             comba: 0.006 * mira);
         // La rótula y el gemelo partido en dos.
-        _pincel(c, en(rodilla, pie, -0.04, 0.038), en(rodilla, pie, 0.14, 0.034), 0.005, marca, comba: 0.008 * mira);
-        _pincel(c, en(rodilla, pie, 0.12, -0.032), en(rodilla, pie, 0.52, -0.014), 0.005, marca, comba: -0.006 * mira);
+        _relieve(c, en(rodilla, pie, -0.04, 0.038), en(rodilla, pie, 0.14, 0.034), 0.005, marca, comba: 0.008 * mira);
+        _relieve(c, en(rodilla, pie, 0.12, -0.032), en(rodilla, pie, 0.52, -0.014), 0.005, marca, comba: -0.006 * mira);
         // El tobillo y los dedos.
         final Offset d = punta - talon;
         Offset sobre = Offset(-d.dy, d.dx) / max(d.distance, 1e-6);
@@ -4039,7 +4136,7 @@ class _Escena extends CustomPainter {
         c.drawLine(b + n * 0.08, b - n * 0.08, Paint()
           ..color = luz
           ..strokeWidth = 0.008);
-        if (!lejos) jaulaDeOro(c, en(h.cadera, bajo, 0.55, 0.045), 0.012);
+        if (!lejos) jaulaDeOro(c, en(h.cadera, bajo, 0.55, 0.045), 0.008);
       });
       c.restore();
     }
@@ -4066,9 +4163,9 @@ class _Escena extends CustomPainter {
       if (hombro) {
       _capa(c, [arriba, deltoides, if (mano) ante], tinta, piel, material: _Material.piel, dentro: (_) {
         // El borde del deltoides, la raya entre bíceps y tríceps y el antebrazo.
-        _pincel(c, en(h.hombro, codo, 0.5, 0.032), en(h.hombro, codo, 0.28, -0.034), 0.006, marca, comba: 0.01 * mira);
-        _pincel(c, en(h.hombro, codo, 0.55, -0.004), en(h.hombro, codo, 0.94, -0.008), 0.0042, marca);
-        _pincel(c, en(codo, puno, 0.06, 0.024), en(codo, puno, 0.56, 0.004), 0.0042, marca, comba: 0.004 * mira);
+        _relieve(c, en(h.hombro, codo, 0.5, 0.032), en(h.hombro, codo, 0.28, -0.034), 0.006, marca, comba: 0.01 * mira);
+        _relieve(c, en(h.hombro, codo, 0.55, -0.004), en(h.hombro, codo, 0.94, -0.008), 0.0042, marca);
+        _relieve(c, en(codo, puno, 0.06, 0.024), en(codo, puno, 0.56, 0.004), 0.0042, marca, comba: 0.004 * mira);
         final Color tatuaje = tono(_tintaTatuaje).withValues(alpha: 0.62);
         if (a.tatuajeHombro) tatuar(h.hombro, codo, 0.05, tatuaje);
         if (a.tatuajeAntebrazo) {
@@ -4086,8 +4183,8 @@ class _Escena extends CustomPainter {
       if (!mano) return;
       final Color guante = tono(a.guante);
       _capa(c, [
-        pieza(puno - u * 0.054, puno - u * 0.012, 0.07, 0.074),
-        pieza(puno - u * 0.018, puno + u * 0.036, 0.086, 0.092, bulto: 0.005, donde: 0.6),
+        pieza(puno - u * 0.05, puno - u * 0.012, 0.06, 0.064),
+        pieza(puno - u * 0.016, puno + u * 0.03, 0.07, 0.074, bulto: 0.004, donde: 0.6),
       ], tinta, guante, material: _Material.cuero, dentro: (_) {
         final Color costura = _enSombra(guante);
         // Los dedos fuera del guante, doblados hacia la palma.
@@ -4105,16 +4202,15 @@ class _Escena extends CustomPainter {
         // La cincha de velcro, del color claro de la esquina, con su filo.
         final Offset m = puno - u * 0.034;
         c.drawLine(m + nG * 0.05, m - nG * 0.05, Paint()
-          ..color = tono(a.calzonLuz)
-          ..strokeWidth = 0.02);
-        c.drawLine(m - u * 0.011 + nG * 0.05, m - u * 0.011 - nG * 0.05, Paint()
+          ..color = tono(Color.lerp(a.esquina, Marca.tinta, 0.25)!)
+          ..strokeWidth = 0.016);
+        c.drawLine(m - u * 0.009 + nG * 0.05, m - u * 0.009 - nG * 0.05, Paint()
           ..color = costura
           ..strokeWidth = 0.003);
         // El brillo del cuero, del lado de los focos.
         final double l = nG.dx * _haciaLaLuz.dx + nG.dy * _haciaLaLuz.dy >= 0 ? 1 : -1;
         _pincel(c, puno - u * 0.01 + nG * (0.03 * l), puno + u * 0.026 + nG * (0.026 * l), 0.009,
-            Colors.white.withValues(alpha: lejos ? 0.2 : 0.42));
-        c.drawCircle(puno + u * 0.03 + nG * (0.014 * l), 0.003, Paint()..color = Colors.white.withValues(alpha: 0.5));
+            Colors.white.withValues(alpha: lejos ? 0.1 : 0.22));
       });
     }
 
@@ -4160,16 +4256,16 @@ class _Escena extends CustomPainter {
       final Color marca = _enSombra(a.piel).withValues(alpha: 0.3);
       Offset t(double s, double w) => h.cadera + eje * s + fT * w;
       // El pectoral, el dorsal, el serrato y los abdominales.
-      _trazo(c, t(0.76, 0.094), t(0.62, 0.076), t(0.6, 0.02), 0.008, marca);
-      _pincel(c, t(0.74, -0.05), t(0.46, -0.034), 0.006, marca, comba: 0.006 * mira);
+      _relieveTrazo(c, t(0.76, 0.094), t(0.62, 0.076), t(0.6, 0.02), 0.008, marca);
+      _relieve(c, t(0.74, -0.05), t(0.46, -0.034), 0.006, marca, comba: 0.006 * mira);
       for (final double s in const [0.47, 0.54, 0.61]) {
-        _pincel(c, t(s, 0.03), t(s - 0.035, 0.05), 0.004, marca);
+        _relieve(c, t(s, 0.03), t(s - 0.035, 0.05), 0.004, marca);
       }
       for (final double s in const [0.3, 0.4, 0.5]) {
-        _pincel(c, t(s, 0.052), t(s + 0.012, 0.07), 0.0042, marca);
+        _relieve(c, t(s, 0.052), t(s + 0.012, 0.07), 0.0042, marca);
       }
       // La uve de la cadera, que se mete en el pantalón.
-      _pincel(c, t(0.32, 0.03), t(0.18, 0.052), 0.005, marca, comba: 0.004 * mira);
+      _relieve(c, t(0.32, 0.03), t(0.18, 0.052), 0.005, marca, comba: 0.004 * mira);
       if (a.tatuajePecho) {
         final Color tatuaje = _tintaTatuaje.withValues(alpha: 0.6);
         for (int i = 0; i < 4; i++) {
@@ -4193,7 +4289,7 @@ class _Escena extends CustomPainter {
       _sombrear(c, u, a.calzon, brillo: false, fondo: 0.8);
       c.restore();
       c.drawLine(cintura - fT * 0.2, cintura + fT * 0.2, Paint()
-        ..color = a.calzonLuz
+        ..color = Color.lerp(a.calzon, const Color(0xFF15110F), 0.45)!
         ..strokeWidth = 0.024);
       c.drawLine(cintura - eje * 0.036 - fT * 0.2, cintura - eje * 0.036 + fT * 0.2, Paint()
         ..color = _enSombra(a.calzon)
@@ -4301,7 +4397,21 @@ class _Escena extends CustomPainter {
   /// mandíbula), la oreja, el ojo bajo la ceja, la barba y el pelo de cada uno
   /// hecho de mechones con su brillo. Con dolor, los ojos se aprietan, se
   /// enrojece la mejilla y asoma el protector de la boca.
+  /// Cuánto se encoge la cabeza respecto a la del dibujo: el cuerpo de una
+  /// persona mide unas siete cabezas y media; con la grande parecía un muñeco.
+  static const double _escalaCabeza = 0.86;
+
   void _cabeza(Canvas c, _Huesos h, _Aspecto a, double duele) {
+    final Offset base = h.cabeza - h.arribaCabeza * (_rCabeza * 0.9);
+    c.save();
+    c.translate(base.dx, base.dy);
+    c.scale(_escalaCabeza);
+    c.translate(-base.dx, -base.dy);
+    _cabezaEntera(c, h, a, duele);
+    c.restore();
+  }
+
+  void _cabezaEntera(Canvas c, _Huesos h, _Aspecto a, double duele) {
     final Offset centro = h.cabeza, arriba = h.arribaCabeza;
     final double lado = h.mira >= 0 ? 1 : -1;
     final Offset fr = Offset(-arriba.dy, arriba.dx) * lado;
@@ -4498,15 +4608,16 @@ class _Escena extends CustomPainter {
         ..quadraticBezierTo(arribaO.dx, arribaO.dy, ojoB.dx, ojoB.dy)
         ..quadraticBezierTo(abajoO.dx, abajoO.dy, ojoA.dx, ojoA.dy)
         ..close();
-      c.drawPath(ojo, Paint()..color = const Color(0xFFE8DCD0));
+      c.drawPath(ojo, Paint()..color = Color.lerp(const Color(0xFFCDBDB0), sombraPiel, 0.35)!);
       c.save();
       c.clipPath(ojo);
       c.drawCircle(en(0.0625, 0.0035), 0.0064, Paint()..color = const Color(0xFF3A2416));
       c.drawCircle(en(0.0632, 0.0035), 0.0032, tinta);
       c.drawPath(ovalo(0.057, 0.011, 0.03, 0.01), Paint()..color = sombraPiel.withValues(alpha: 0.35));
       c.restore();
-      c.drawCircle(en(0.0645, 0.006), 0.0016, Paint()..color = Colors.white.withValues(alpha: 0.9));
-      _trazo(c, en(0.045, 0.006), en(0.057, 0.0135), en(0.0695, 0.0015), 0.0048, tinta.color);
+      c.drawCircle(en(0.0645, 0.006), 0.0011, Paint()..color = Colors.white.withValues(alpha: 0.45));
+      _trazo(c, en(0.045, 0.006), en(0.057, 0.0135), en(0.0695, 0.0015), 0.0032,
+          Color.lerp(sombraPiel, Marca.tinta, 0.5)!);
       _trazo(c, en(0.05, 0.0), en(0.058, -0.0045), en(0.066, -0.0015), 0.0018, sombraPiel);
     } else {
       _trazo(c, en(0.047, 0.005), en(0.057, -0.001), en(0.068, 0.002), 0.0045, tinta.color);
@@ -4514,8 +4625,8 @@ class _Escena extends CustomPainter {
     }
     // La ceja, gruesa; baja y se frunce con el golpe.
     final double baja = 0.006 * cierra;
-    _trazo(c, en(0.043, 0.019 - baja * 0.3), en(0.058, 0.025 - baja), en(0.076, 0.018 - baja * 1.5), 0.009,
-        Color.lerp(a.pelo, Marca.tinta, 0.25)!);
+    _trazo(c, en(0.043, 0.019 - baja * 0.3), en(0.058, 0.025 - baja), en(0.076, 0.018 - baja * 1.5), 0.0065,
+        Color.lerp(a.pelo, sombraPiel, 0.35)!.withValues(alpha: 0.85));
 
     // La barba de pelo, con sus mechones hacia abajo.
     if (barba != null) {
@@ -4714,58 +4825,39 @@ class _Escena extends CustomPainter {
 
   void _impacto(Canvas c, _Efecto e) {
     final double k = e.edad, vivo = 1 - k;
-    final double entra = Curves.easeOutCubic.transform((k * 3).clamp(0.0, 1.0));
     final Random r = Random(e.semilla);
-    // La estrella del golpe, como en los tebeos.
-    final double fuera = (0.09 + 0.2 * e.fuerza) * entra, dentro = fuera * 0.42;
-    final double giro = r.nextDouble() * pi;
-    final Path estrella = Path();
-    for (int i = 0; i < 20; i++) {
-      final double ang = giro + i * pi / 10;
-      final double radio = i.isEven ? fuera * (0.75 + 0.25 * r.nextDouble()) : dentro;
-      final Offset q = e.donde + Offset(cos(ang) * radio, sin(ang) * radio);
-      i == 0 ? estrella.moveTo(q.dx, q.dy) : estrella.lineTo(q.dx, q.dy);
-    }
-    estrella.close();
-    final double brillo = pow(vivo, 1.6).toDouble();
-    c.drawPath(estrella, Paint()..color = Marca.oro.withValues(alpha: (0.35 + 0.45 * e.fuerza) * brillo));
-    c.drawCircle(e.donde, dentro * 0.9, Paint()..color = AppColors.chalk.withValues(alpha: brillo));
-    // El sudor que salta con el golpe, hacia donde va el golpe, y cae.
-    final int gotas = (4 + 14 * e.fuerza).round();
+    // Como en una retransmisión, no como en un tebeo (diciembre de 2026): un
+    // fogonazo corto de los focos sobre la piel mojada y el sudor que salta.
+    final double destello = pow(vivo, 3).toDouble();
+    final double radio = 0.05 + 0.1 * e.fuerza;
+    c.drawCircle(
+        e.donde,
+        radio,
+        Paint()
+          ..shader = ui.Gradient.radial(e.donde, radio, [
+            Colors.white.withValues(alpha: 0.75 * destello),
+            const Color(0xFFFFE9CC).withValues(alpha: 0.25 * destello),
+            const Color(0x00FFE9CC),
+          ], const [0, 0.35, 1]));
+    // El sudor que salta con el golpe, hacia donde va el golpe, y cae: una
+    // nube de gotas finas, cada una con su estela.
+    final int gotas = (10 + 26 * e.fuerza).round();
     for (int i = 0; i < gotas; i++) {
-      final double ang = (r.nextDouble() - 0.5) * 1.9 - 0.35;
-      final double vel = (0.5 + r.nextDouble() * 0.9) * (0.45 + e.fuerza);
+      final double ang = (r.nextDouble() - 0.5) * 2.2 - 0.3;
+      final double vel = (0.4 + r.nextDouble() * 1.1) * (0.45 + e.fuerza);
       final Offset v = Offset(cos(ang) * e.hacia, sin(ang)) * vel;
       final double tt = k * 0.6;
       final Offset p = e.donde + v * tt + Offset(0, 1.6 * tt * tt);
-      final double radio = 0.006 + 0.008 * r.nextDouble();
-      c.drawCircle(p, radio, Paint()..color = const Color(0xFFDDEFFF).withValues(alpha: 0.85 * vivo));
-      c.drawCircle(p - v * 0.012, radio * 0.7, Paint()..color = const Color(0xFFDDEFFF).withValues(alpha: 0.35 * vivo));
-    }
-    // La onda.
-    c.drawCircle(
-      e.donde,
-      (0.06 + 0.42 * e.fuerza) * Curves.easeOut.transform(k),
-      Paint()
-        ..color = AppColors.chalk.withValues(alpha: 0.75 * vivo)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.022 * vivo + 0.002,
-    );
-    // Chispas y sudor.
-    final int cuantas = 6 + (8 * e.fuerza).round();
-    for (int i = 0; i < cuantas; i++) {
-      final double ang = r.nextDouble() * 2 * pi;
-      final double vel = (0.35 + r.nextDouble() * 0.6) * (0.5 + e.fuerza);
-      final Offset dir = Offset(cos(ang), sin(ang));
-      final Offset p = e.donde + dir * vel * Curves.easeOut.transform(k) * 0.6 + Offset(0, 0.25 * k * k);
+      final double gota = 0.0025 + 0.005 * r.nextDouble() * r.nextDouble();
+      final double alfa = (0.55 + 0.4 * r.nextDouble()) * vivo;
       c.drawLine(
-        p - dir * 0.045 * vivo,
-        p,
-        Paint()
-          ..color = (i.isEven ? Marca.oroClaro : Marca.brasa).withValues(alpha: vivo)
-          ..strokeWidth = 0.014
-          ..strokeCap = StrokeCap.round,
-      );
+          p - v * 0.03,
+          p,
+          Paint()
+            ..color = const Color(0xFFEAF2F8).withValues(alpha: alfa * 0.35)
+            ..strokeWidth = gota * 1.2
+            ..strokeCap = StrokeCap.round);
+      c.drawCircle(p, gota, Paint()..color = const Color(0xFFF2F7FA).withValues(alpha: alfa));
     }
   }
 
@@ -4779,7 +4871,7 @@ class _Escena extends CustomPainter {
       final double lado = r.nextBool() ? 1 : -1;
       final Offset p = e.donde +
           Offset(lado * (0.1 + r.nextDouble() * 0.5) * sale * e.fuerza, -(0.04 + r.nextDouble() * 0.22) * sale);
-      c.drawCircle(p, 0.012 + 0.012 * r.nextDouble(), Paint()..color = AppColors.silver.withValues(alpha: 0.45 * vivo));
+      c.drawCircle(p, 0.004 + 0.006 * r.nextDouble(), Paint()..color = AppColors.silver.withValues(alpha: 0.3 * vivo));
     }
     // El golpe seco contra la lona: una raya que se abre.
     c.drawLine(

@@ -42,6 +42,7 @@ import 'theme/app_theme.dart';
 import 'theme/marca.dart';
 import 'theme/promo_skin.dart';
 import 'sfx_service.dart';
+import 'firma.dart' show ArmaDeFinal;
 import 'momentos.dart';
 import 'widgets/anim.dart';
 import 'widgets/glow_bar.dart';
@@ -2754,6 +2755,15 @@ class _FightScreenState extends State<FightScreen>
       'icon': Icons.timer,
       'isHighlight': false,
     });
+    // Lo quieto del vídeo (pabellón, lona y reja) y las texturas, preparados
+    // ya, con el cartel en pantalla: sin esto, el primer momento en vídeo de
+    // la pelea abría con un tirón de un cuarto de segundo (medido en el
+    // emulador, diciembre de 2026).
+    if (widget.momentosEnVideo && FightScreen.videosDeMomentos) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) ResumenAnimado.prepararElFondo(MediaQuery.sizeOf(context));
+      });
+    }
   }
 
   @override
@@ -2970,6 +2980,37 @@ class _FightScreenState extends State<FightScreen>
       return;
     }
     _viendoMomento = true;
+    // El movimiento del vídeo, calculado en otro hilo antes de abrirlo (no al
+    // abrirlo, que daba un tirón).
+    final ArmaDeFinal? arma = isFinish ? engine.armaDelFinal : null;
+    ResumenAnimado.tenerListo([video], arma: arma, vivo: AppMotion.of(context, AppMotion.slow) != Duration.zero)
+        .then((_) {
+      if (!mounted) return;
+      _abrirElVideo(video, arma, result,
+          isFinish: isFinish,
+          isKnock: isKnock,
+          isSubAttempt: isSubAttempt,
+          isCut: isCut,
+          isDanger: isDanger,
+          hayGolpe: hayGolpe,
+          falta: falta,
+          subName: subName,
+          roundChanged: roundChanged,
+          newRound: newRound);
+    });
+  }
+
+  void _abrirElVideo(MomentoClave video, ArmaDeFinal? arma, String result,
+      {required bool isFinish,
+      required bool isKnock,
+      required bool isSubAttempt,
+      required bool isCut,
+      required bool isDanger,
+      required bool hayGolpe,
+      required Falta? falta,
+      required String subName,
+      required bool roundChanged,
+      required int newRound}) {
     Navigator.of(context)
         .push(MaterialPageRoute<void>(
           fullscreenDialog: true,
@@ -2978,7 +3019,7 @@ class _FightScreenState extends State<FightScreen>
             momentos: [video],
             yo: widget.playerFighter.name,
             rival: widget.opponentFighter.name,
-            arma: isFinish ? engine.armaDelFinal : null,
+            arma: arma,
             avance: _avanceDe(video.tipo),
           ),
         ))
