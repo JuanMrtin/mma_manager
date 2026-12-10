@@ -1,0 +1,40 @@
+# La pelea en directo (diciembre de 2026): los vídeos nuevos de los momentos
+# (lib/widgets/resumen_animado.dart) y lo que se dice mientras se ven
+# (FightScreen._avanceDe en lib/main.dart). Las frases del narrador del minuto
+# van en tool/bancos/narrador.py.
+
+ES: Derribo defendido
+EN: Takedown defended
+PT: Queda defendida
+
+ES: Reversión
+EN: Reversal
+PT: Reversão
+
+ES: REVERSIÓN
+EN: REVERSAL
+PT: REVERSÃO
+
+ES: DERRIBO DEFENDIDO
+EN: TAKEDOWN DEFENDED
+PT: QUEDA DEFENDIDA
+
+ES: GUERRA DE PATADAS
+EN: KICKING WAR
+PT: GUERRA DE CHUTES
+
+ES: RODILLAZOS EN EL CLINCH
+EN: KNEES IN THE CLINCH
+PT: JOELHADAS NO CLINCH
+
+ES: ¡Se agarran contra la reja y saltan las rodillas!
+EN: They tie up against the fence and the knees start flying!
+PT: Eles se agarram na grade e as joelhadas começam a voar!
+
+ES: ¡Empiezan a castigarse las piernas!
+EN: They start chopping at each other's legs!
+PT: Começam a castigar as pernas um do outro!
+
+ES: ¡En el suelo, alguien busca darle la vuelta!
+EN: On the ground, someone is looking to turn it around!
+PT: No chão, alguém tenta virar o jogo!

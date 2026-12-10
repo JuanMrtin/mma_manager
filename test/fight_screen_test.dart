@@ -107,6 +107,26 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  testWidgets('cada minuto sale con su cabecera y varias líneas con su segundo', (t) async {
+    // Igualados, para que la pelea dure y se vean varios minutos.
+    await _abrirPelea(t, tu: 70, rival: 70);
+    await _campana(t);
+    for (int i = 0; i < 3; i++) {
+      final boton = find.text('SIGUIENTE MINUTO');
+      if (boton.evaluate().isEmpty) break;
+      await t.tap(boton, warnIfMissed: false);
+      await t.pump(const Duration(seconds: 1));
+    }
+    // El más nuevo, arriba.
+    expect(find.text('MINUTO 3'), findsOneWidget);
+    expect(find.text('MINUTO 2'), findsOneWidget);
+    expect(t.getTopLeft(find.text('MINUTO 3')).dy, lessThan(t.getTopLeft(find.text('MINUTO 2')).dy));
+    // Las líneas del último minuto llevan su reloj (m:ss) delante.
+    final relojes = find.textContaining(RegExp(r'^\d:\d\d$'));
+    expect(relojes.evaluate().length, greaterThanOrEqualTo(4), reason: 'varias líneas por minuto');
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('atrás a mitad de pelea pide tirar la toalla', (t) async {
     final s = await _abrirPelea(t, tu: 70, rival: 70);
     await _campana(t);

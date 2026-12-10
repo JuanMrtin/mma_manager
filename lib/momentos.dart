@@ -9,7 +9,10 @@ import 'judges.dart';
 /// Lo que pasó, para el resumen animado (lib/widgets/resumen_animado.dart).
 /// `intercambio`: los dos pegan y ninguno se lo lleva (solo en directo, en la
 /// pelea).
-enum TipoDeMomento { caida, sumision, paliza, derribos, ko, sumisionFinal, decision, intercambio }
+/// Qué se ve en el vídeo de un momento. Los cuatro últimos solo salen en la
+/// pelea en directo (diciembre de 2026): rodillazos en el clinch, un derribo
+/// defendido, una guerra de patadas bajas y una reversión en el suelo.
+enum TipoDeMomento { caida, sumision, paliza, derribos, ko, sumisionFinal, decision, intercambio, clinch, sprawl, patadas, reversion }
 
 class MomentoClave {
   final int asalto;

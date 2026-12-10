@@ -1383,6 +1383,14 @@ _Guion _guionDe(TipoDeMomento tipo, {bool empate = false, String texto = '', Arm
         ],
         sonidos: const [_Sonido(0.21, Sfx.whoosh), _Sonido(0.55, Sfx.crowd)],
       );
+    case TipoDeMomento.clinch:
+      return _guionDelClinch();
+    case TipoDeMomento.sprawl:
+      return _guionDelSprawl();
+    case TipoDeMomento.patadas:
+      return _guionDePatadas();
+    case TipoDeMomento.reversion:
+      return _guionDeReversion();
     case TipoDeMomento.sumision:
     case TipoDeMomento.sumisionFinal:
       final bool fin = tipo == TipoDeMomento.sumisionFinal;
@@ -1435,6 +1443,183 @@ _Guion _guionDe(TipoDeMomento tipo, {bool empate = false, String texto = '', Arm
         sonidos: const [_Sonido(0.44, Sfx.bellEnd), _Sonido(0.80, Sfx.crowd, vibra: true)],
       );
   }
+}
+
+/// Le agarra de la nuca contra la reja y le sube tres rodillazos; al final
+/// se separan.
+_Guion _guionDelClinch() {
+  final _Postura agarra = _clinchP.con(mT: 40, rT: -30).en(-0.18), rodilla = _rodillazoP.en(-0.18);
+  final _Postura cargado = _dobladoP.en(0.44, -1), encaja = _dobladoP.con(tronco: 30, cabeza: -40).en(0.46, -1);
+  return _Guion(
+    ms: 3400,
+    foto: 0.47,
+    tRotulo: 0.50,
+    rotulo: 'RODILLAZOS EN EL CLINCH',
+    claves: [
+      _Clave(0, _guardia(-0.32), _guardia(0.32, -1)),
+      _Clave(0.08, _guardia(-0.26, 1, 1), _guardia(0.30, -1, 1)),
+      _Clave(0.16, _jabP.en(-0.16), _guardia(0.30, -1)),
+      _Clave(0.22, _clinchP.en(-0.18), _tocado(0.34, -1, 0.4)),
+      _Clave(0.27, agarra, cargado),
+      _Clave(0.32, rodilla, cargado, curva: Curves.easeIn),
+      _Clave(0.36, agarra, encaja, curva: Curves.easeOut),
+      _Clave(0.42, agarra, cargado),
+      _Clave(0.47, rodilla, cargado, curva: Curves.easeIn),
+      _Clave(0.51, agarra, encaja, curva: Curves.easeOut),
+      _Clave(0.57, agarra, cargado),
+      _Clave(0.62, rodilla, cargado, curva: Curves.easeIn),
+      _Clave(0.66, agarra, encaja, curva: Curves.easeOut),
+      _Clave(0.74, _clinchP.en(-0.20), _dobladoP.con(tronco: 40).en(0.42, -1)),
+      _Clave(0.84, _guardia(-0.26, 1, 1), _guardia(0.36, -1, 0.5)),
+      _Clave(1, _guardia(-0.30), _guardia(0.34, -1)),
+    ],
+    golpes: const [
+      _Golpe(0.16, _Parte.manoD, 0.35),
+      _Golpe(0.32, _Parte.rodillaT, 0.6),
+      _Golpe(0.47, _Parte.rodillaT, 0.7),
+      _Golpe(0.62, _Parte.rodillaT, 0.85),
+    ],
+    planos: const [
+      _Plano(0, 1, 0, -0.45),
+      _Plano(0.24, 1.08, 0.06, -0.48),
+      _Plano(0.47, 1.26, 0.14, -0.5),
+      _Plano(0.70, 1.22, 0.14, -0.48),
+      _Plano(1, 1.04, 0.02, -0.45),
+    ],
+    sonidos: const [_Sonido(0.62, Sfx.crowd)],
+  );
+}
+
+/// El otro entra a las piernas y el que actúa echa la cadera atrás, le aplasta
+/// y se levanta; le espera de pie y le recibe con el jab.
+_Guion _guionDelSprawl() {
+  return _Guion(
+    ms: 3400,
+    foto: 0.40,
+    tRotulo: 0.42,
+    rotulo: 'DERRIBO DEFENDIDO',
+    claves: [
+      _Clave(0, _guardia(-0.32), _guardia(0.32, -1)),
+      _Clave(0.08, _guardia(-0.28, 1, 1), _guardia(0.30, -1, 1)),
+      _Clave(0.16, _guardia(-0.28), _guardia(0.26, -1)),
+      _Clave(0.23, _guardia(-0.26), _shootP.en(0.12, -1), curva: Curves.easeIn),
+      _Clave(0.30, _estampaP.en(-0.20), _shootP.en(0.02, -1)),
+      _Clave(0.38, _estampaP.con(tronco: 68, cabeza: 40).en(-0.24), _tortugaP.en(0.04, -1), curva: Curves.easeOut),
+      _Clave(0.48, _estampaP.con(tronco: 62).en(-0.26), _tortugaP.en(0.08, -1)),
+      _Clave(0.56, _guardia(-0.32, 1, 1), _tortugaP.con(cabeza: 10).en(0.12, -1)),
+      _Clave(0.64, _guardia(-0.34), _rodillaP.en(0.18, -1)),
+      _Clave(0.74, _guardia(-0.32, 1, 0.5), _guardia(0.26, -1, 0.5)),
+      _Clave(0.82, _jabP.en(-0.16), _guardia(0.30, -1)),
+      _Clave(0.87, _guardia(-0.20), _tocado(0.32, -1, 0.5)),
+      _Clave(1, _guardia(-0.28), _guardia(0.34, -1)),
+    ],
+    golpes: const [
+      _Golpe(0.30, _Parte.cadera, 0.5, delActor: false),
+      _Golpe(0.82, _Parte.manoD, 0.4),
+    ],
+    planos: const [
+      _Plano(0, 1, 0, -0.45),
+      _Plano(0.22, 1.08, -0.02, -0.4),
+      _Plano(0.38, 1.24, -0.06, -0.3),
+      _Plano(0.62, 1.1, -0.02, -0.4),
+      _Plano(1, 1.02, 0, -0.45),
+    ],
+    sonidos: const [_Sonido(0.23, Sfx.whoosh), _Sonido(0.40, Sfx.crowd)],
+  );
+}
+
+/// Patada baja por patada baja: el que actúa pega dos, recibe una y remata;
+/// el otro acaba cojeando.
+_Guion _guionDePatadas() {
+  final _Postura pega = _patadaBajaP.en(-0.20), pegaR = _patadaBajaP.en(0.22, -1);
+  return _Guion(
+    ms: 3600,
+    foto: 0.66,
+    tRotulo: 0.70,
+    rotulo: 'GUERRA DE PATADAS',
+    losDosPegan: true,
+    claves: [
+      _Clave(0, _guardia(-0.32), _guardia(0.32, -1)),
+      _Clave(0.08, _guardia(-0.28, 1, 1), _guardia(0.30, -1, 1)),
+      _Clave(0.15, _guardia(-0.26), _guardia(0.32, -1)),
+      _Clave(0.20, pega, _guardia(0.34, -1), curva: Curves.easeIn),
+      _Clave(0.25, _guardia(-0.26), _pataTocadaP.en(0.36, -1)),
+      _Clave(0.33, _guardia(-0.30), _guardia(0.32, -1)),
+      _Clave(0.38, _guardia(-0.30), pegaR, curva: Curves.easeIn),
+      _Clave(0.43, _pataTocadaP.en(-0.34), _guardia(0.30, -1)),
+      _Clave(0.51, _guardia(-0.30, 1, 1), _guardia(0.32, -1)),
+      _Clave(0.57, pega, _guardia(0.34, -1), curva: Curves.easeIn),
+      _Clave(0.62, _guardia(-0.24), _pataTocadaP.en(0.36, -1)),
+      _Clave(0.67, pega, _pataTocadaP.en(0.36, -1), curva: Curves.easeIn),
+      _Clave(0.72, _guardia(-0.22), _pataTocadaP.con(cabeza: 30, rD: 90).en(0.38, -1)),
+      _Clave(0.82, _guardia(-0.24, 1, 0.5), _pataTocadaP.en(0.40, -1)),
+      _Clave(0.92, _guardia(-0.26), _guardia(0.38, -1, 0.5)),
+      _Clave(1, _guardia(-0.28), _guardia(0.36, -1)),
+    ],
+    golpes: const [
+      _Golpe(0.20, _Parte.pieT, 0.55),
+      _Golpe(0.38, _Parte.pieT, 0.5, delActor: false),
+      _Golpe(0.57, _Parte.pieT, 0.6),
+      _Golpe(0.67, _Parte.pieT, 0.8),
+    ],
+    planos: const [
+      _Plano(0, 1, 0, -0.45),
+      _Plano(0.20, 1.1, 0, -0.32),
+      _Plano(0.45, 1.12, -0.04, -0.32),
+      _Plano(0.68, 1.22, 0.14, -0.3),
+      _Plano(1, 1.04, 0.04, -0.42),
+    ],
+    sonidos: const [_Sonido(0.70, Sfx.crowd)],
+  );
+}
+
+/// Debajo y aguantando golpes, hace el puente, le barre y acaba encima
+/// castigando.
+_Guion _guionDeReversion() {
+  final _Postura arriba = _montadoP.en(0.36), pega = _golpeAbajoP.en(0.36);
+  final _Postura abajo = _abajoP.en(0.30, -1), cubre = _abajo2P.en(0.30, -1);
+  // Al principio, al revés: el otro encima, mirando a la izquierda.
+  final _Postura elOtroArriba = _montadoP.en(0.30, -1), elOtroPega = _golpeAbajoP.en(0.30, -1);
+  final _Postura yoAbajo = _abajoP.en(0.36), yoCubro = _abajo2P.en(0.36);
+  return _Guion(
+    ms: 3600,
+    foto: 0.50,
+    tRotulo: 0.48,
+    rotulo: 'REVERSIÓN',
+    claves: [
+      _Clave(0, yoAbajo, elOtroArriba),
+      _Clave(0.08, yoCubro, elOtroPega, curva: Curves.easeIn),
+      _Clave(0.15, yoAbajo, elOtroArriba),
+      _Clave(0.21, yoCubro, elOtroPega, curva: Curves.easeIn),
+      _Clave(0.28, yoAbajo, elOtroArriba),
+      _Clave(0.35, _abajo2P.con(tronco: -70, y: 0.14).en(0.36), _montadoP.con(tronco: -10, y: 0.34).en(0.31, -1),
+          curva: Curves.easeOut),
+      _Clave(0.42, _shootP.con(y: 0.16).en(0.34), _cayendoP.en(0.34, -1), curva: Curves.easeIn),
+      _Clave(0.48, arriba, abajo, curva: Curves.easeIn),
+      _Clave(0.58, arriba, abajo),
+      _Clave(0.64, pega, cubre, curva: Curves.easeIn),
+      _Clave(0.72, arriba, abajo),
+      _Clave(0.78, pega, cubre, curva: Curves.easeIn),
+      _Clave(0.86, arriba, abajo),
+      _Clave(0.92, pega, cubre, curva: Curves.easeIn),
+      _Clave(1, arriba, abajo),
+    ],
+    golpes: const [
+      _Golpe(0.08, _Parte.manoT, 0.4, delActor: false),
+      _Golpe(0.21, _Parte.manoT, 0.45, delActor: false),
+      _Golpe(0.48, _Parte.cadera, 0.9, delActor: false, suelo: true),
+      _Golpe(0.64, _Parte.manoT, 0.55),
+      _Golpe(0.78, _Parte.manoT, 0.6),
+      _Golpe(0.92, _Parte.manoT, 0.7),
+    ],
+    planos: const [
+      _Plano(0, 1.2, 0.34, -0.22),
+      _Plano(0.30, 1.24, 0.34, -0.22),
+      _Plano(0.48, 1.3, 0.36, -0.2),
+      _Plano(1, 1.24, 0.40, -0.2),
+    ],
+    sonidos: const [_Sonido(0.48, Sfx.crowd)],
+  );
 }
 
 /// Bajar el nivel, entrar a las piernas, levantarle y estamparle: de 0.08 a

@@ -117,6 +117,30 @@ void main() {
     }
   });
 
+  testWidgets('los momentos del directo: clinch, derribo defendido, patadas y reversión', (t) async {
+    for (final TipoDeMomento tipo in [
+      TipoDeMomento.clinch,
+      TipoDeMomento.sprawl,
+      TipoDeMomento.patadas,
+      TipoDeMomento.reversion,
+    ]) {
+      for (final int tono in [1, -1]) {
+        await _montar(t, momentos: [MomentoClave(2, 'Asalto 2.', tono, tipo: tipo)]);
+        final int ms = ResumenAnimado.duracionDe(tipo).inMilliseconds;
+        int ya = 0;
+        for (final double f in [0.12, 0.30, 0.42, 0.55, 0.70, 0.95]) {
+          final int hasta = (ms * f).round();
+          await t.pump(Duration(milliseconds: hasta - ya));
+          ya = hasta;
+          if (tono > 0 || f == 0.55) await _foto(t, 'directo_${tipo.name}_${tono > 0 ? 'tuyo' : 'suyo'}_${(f * 100).round()}');
+          expect(t.takeException(), isNull, reason: '${tipo.name} $f');
+        }
+        await t.pump(Duration(milliseconds: ms));
+        await t.pumpWidget(const SizedBox());
+      }
+    }
+  });
+
   testWidgets('cada arma del final tiene su guion: las cinco llaves y los golpes', (t) async {
     for (final ArmaDeFinal arma in ArmaDeFinal.values) {
       final TipoDeMomento tipo = arma.esSumision ? TipoDeMomento.sumisionFinal : TipoDeMomento.ko;

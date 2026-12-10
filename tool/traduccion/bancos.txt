@@ -4548,6 +4548,386 @@ ES: Os leo, como siempre, en los comentarios del vídeo.
 EN: I'll read you, as always, in the video comments.
 PT: Leio vocês, como sempre, nos comentários do vídeo.
 
+ES: Se estudian en el centro de la jaula, midiendo la distancia.
+EN: They study each other in the centre of the cage, measuring the distance.
+PT: Eles se estudam no centro do octógono, medindo a distância.
+
+ES: {0} toma el centro y {1} gira por fuera, buscando el ángulo.
+EN: {0} takes the centre and {1} circles on the outside, looking for an angle.
+PT: {0} toma o centro e {1} circula por fora, procurando o ângulo.
+
+ES: {0} corta la jaula y empuja a {1} hacia la reja.
+EN: {0} cuts off the cage and walks {1} towards the fence.
+PT: {0} corta o octógono e empurra {1} para a grade.
+
+ES: {0} lanza fintas con el hombro buscando una reacción de {1}.
+EN: {0} throws shoulder feints looking for a reaction from {1}.
+PT: {0} faz fintas com o ombro buscando uma reação de {1}.
+
+ES: Mucho respeto: ninguno quiere dar el primer paso.
+EN: Lots of respect: neither wants to take the first step.
+PT: Muito respeito: nenhum quer dar o primeiro passo.
+
+ES: {0} cambia de guardia para confundir a {1}.
+EN: {0} switches stance to confuse {1}.
+PT: {0} troca de base para confundir {1}.
+
+ES: {0} tantea con el jab al aire, midiendo.
+EN: {0} paws with the jab, measuring.
+PT: {0} tateia com o jab no ar, medindo.
+
+ES: El público pide acción y los dos siguen midiéndose.
+EN: The crowd wants action and both keep measuring each other.
+PT: O público pede ação e os dois seguem se medindo.
+
+ES: {0} camina en círculos, lejos de la mano fuerte de {1}.
+EN: {0} circles away from the power hand of {1}.
+PT: {0} anda em círculos, longe da mão forte de {1}.
+
+ES: {0} mueve la cabeza y baila sobre los pies, sin soltar nada.
+EN: {0} moves the head and bounces on the feet, without throwing.
+PT: {0} mexe a cabeça e dança na ponta dos pés, sem soltar nada.
+
+ES: {0} estira el brazo adelantado para medir la distancia con {1}.
+EN: {0} reaches out with the lead hand to measure the distance to {1}.
+PT: {0} estica o braço da frente para medir a distância de {1}.
+
+ES: Pausa breve: {0} se recoloca y vuelve a la guardia.
+EN: Short pause: {0} resets and gets back in stance.
+PT: Pausa breve: {0} se reposiciona e volta à guarda.
+
+ES: {0} amaga el derribo y {1} baja las manos un instante.
+EN: {0} fakes the takedown and {1} drops the hands for a moment.
+PT: {0} finge a queda e {1} baixa as mãos por um instante.
+
+ES: {0} cambia de nivel sin entrar: solo para que {1} lo piense.
+EN: {0} changes levels without shooting: just to make {1} think.
+PT: {0} muda de nível sem entrar: só para {1} pensar.
+
+ES: {0} amenaza con la patada adelantada para mantener lejos a {1}.
+EN: {0} threatens with the lead-leg kick to keep {1} at bay.
+PT: {0} ameaça com o chute da perna da frente para manter {1} longe.
+
+ES: {0} levanta la rodilla como si fuera a patear y {1} se encoge.
+EN: {0} lifts the knee as if to kick and {1} flinches.
+PT: {0} levanta o joelho como se fosse chutar e {1} se encolhe.
+
+ES: {0} mete el jab en la cara de {1}.
+EN: {0} lands the jab on the face of {1}.
+PT: {0} acerta o jab no rosto de {1}.
+
+ES: {0} conecta un uno-dos limpio.
+EN: {0} lands a clean one-two.
+PT: {0} conecta um um-dois limpo.
+
+ES: {0} encuentra la barbilla de {1} con un directo.
+EN: {0} finds the chin of {1} with a straight.
+PT: {0} encontra o queixo de {1} com um direto.
+
+ES: Jab doble de {0} y un crochet que entra a {1}.
+EN: Double jab from {0} and a hook that gets through on {1}.
+PT: Jab duplo de {0} e um cruzado que entra em {1}.
+
+ES: {0} sale de la esquiva con un gancho que encuentra a {1}.
+EN: {0} comes out of the slip with a hook that finds {1}.
+PT: {0} sai da esquiva com um gancho que acha {1}.
+
+ES: {0} cuela la mano de atrás por encima de la guardia de {1}.
+EN: {0} sneaks the rear hand over the guard of {1}.
+PT: {0} encaixa a mão de trás por cima da guarda de {1}.
+
+ES: Contra rápida de {0}: un crochet corto a la sien de {1}.
+EN: Quick counter from {0}: a short hook to the temple of {1}.
+PT: Contra rápida de {0}: um cruzado curto na têmpora de {1}.
+
+ES: {0} encadena jab, directo y crochet: {1} se cubre como puede.
+EN: {0} strings together jab, cross and hook: {1} covers up as best he can.
+PT: {0} encadeia jab, direto e cruzado: {1} se cobre como pode.
+
+ES: {0} acorrala a {1} y le suelta una ráfaga de manos.
+EN: {0} corners {1} and lets go a flurry of punches.
+PT: {0} encurrala {1} e solta uma rajada de socos.
+
+ES: Combinación de cuatro golpes de {0}; los dos últimos entran limpios.
+EN: Four-punch combination from {0}; the last two land clean.
+PT: Combinação de quatro golpes de {0}; os dois últimos entram limpos.
+
+ES: {0} gana todos los intercambios: {1} no encuentra la distancia.
+EN: {0} wins every exchange: {1} can't find the range.
+PT: {0} vence todas as trocas: {1} não acha a distância.
+
+ES: {0} hunde un directo al estómago de {1}.
+EN: {0} digs a straight into the stomach of {1}.
+PT: {0} afunda um direto no estômago de {1}.
+
+ES: {0} castiga el hígado de {1} con un gancho corto.
+EN: {0} punishes the liver of {1} with a short hook.
+PT: {0} castiga o fígado de {1} com um gancho curto.
+
+ES: {0} baja al cuerpo con un crochet y sube con el jab.
+EN: {0} goes to the body with a hook and comes back up with the jab.
+PT: {0} desce ao corpo com um cruzado e sobe com o jab.
+
+ES: {0} trabaja arriba y abajo: dos al cuerpo y uno a la cabeza.
+EN: {0} works high and low: two to the body and one to the head.
+PT: {0} trabalha em cima e embaixo: dois no corpo e um na cabeça.
+
+ES: {0} se empeña en el cuerpo de {1}; cada golpe suena en todo el pabellón.
+EN: {0} keeps going to the body of {1}; every shot echoes around the arena.
+PT: {0} insiste no corpo de {1}; cada golpe ecoa no ginásio inteiro.
+
+ES: Patada al cuerpo de {0}: suena en todo el pabellón.
+EN: Body kick from {0}: it echoes around the arena.
+PT: Chute no corpo de {0}: ecoa no ginásio inteiro.
+
+ES: {0} cruza una patada a las costillas de {1}.
+EN: {0} lands a kick to the ribs of {1}.
+PT: {0} acerta um chute nas costelas de {1}.
+
+ES: {0} conecta la patada frontal al estómago y aleja a {1}.
+EN: {0} lands the front kick to the stomach and pushes {1} away.
+PT: {0} acerta o chute frontal no estômago e afasta {1}.
+
+ES: {0} lanza la patada alta y {1} la frena con el antebrazo.
+EN: {0} throws the head kick and {1} blocks it with the forearm.
+PT: {0} lança o chute alto e {1} bloqueia com o antebraço.
+
+ES: La patada alta de {0} roza la cabeza de {1}.
+EN: The head kick from {0} grazes the head of {1}.
+PT: O chute alto de {0} raspa a cabeça de {1}.
+
+ES: {0} pega una patada baja al muslo de {1}.
+EN: {0} lands a low kick to the thigh of {1}.
+PT: {0} acerta um chute baixo na coxa de {1}.
+
+ES: Patada a la pantorrilla de {0}: {1} lo nota en el apoyo.
+EN: Calf kick from {0}: {1} feels it on the lead leg.
+PT: Chute na panturrilha de {0}: {1} sente no apoio.
+
+ES: {0} chuta la pierna adelantada de {1}.
+EN: {0} kicks the lead leg of {1}.
+PT: {0} chuta a perna da frente de {1}.
+
+ES: {0} remata la combinación con una patada baja.
+EN: {0} finishes the combination with a low kick.
+PT: {0} fecha a combinação com um chute baixo.
+
+ES: {0} no deja de patear la pierna de {1}: ya cojea.
+EN: {0} keeps kicking the leg of {1}: he is limping now.
+PT: {0} não para de chutar a perna de {1}: já manca.
+
+ES: Tres patadas bajas seguidas de {0}; el muslo de {1} se pone rojo.
+EN: Three low kicks in a row from {0}; the thigh of {1} turns red.
+PT: Três chutes baixos seguidos de {0}; a coxa de {1} fica vermelha.
+
+ES: {0} desata una tormenta de golpes y {1} aguanta contra la reja.
+EN: {0} unleashes a storm of strikes and {1} survives against the fence.
+PT: {0} solta uma tempestade de golpes e {1} aguenta contra a grade.
+
+ES: {0} lo está pasando mal: {1} conecta todo lo que lanza.
+EN: {0} is having a rough time: {1} lands everything he throws.
+PT: {0} está sofrendo: {1} acerta tudo o que lança.
+
+ES: El árbitro se acerca: {0} castiga a {1} sin respuesta.
+EN: The referee moves in closer: {0} punishes {1} without reply.
+PT: O árbitro se aproxima: {0} castiga {1} sem resposta.
+
+ES: {0} encuentra el sitio y ya no para: {1} solo puede cubrirse.
+EN: {0} finds his range and does not stop: {1} can only cover up.
+PT: {0} acha a distância e não para mais: {1} só consegue se cobrir.
+
+ES: Intercambio en el centro: los dos conectan.
+EN: Exchange in the centre: both of them land.
+PT: Troca no centro: os dois acertam.
+
+ES: {0} y {1} se cruzan los golpes; nadie da un paso atrás.
+EN: {0} and {1} trade shots; nobody takes a step back.
+PT: {0} e {1} trocam golpes; ninguém dá um passo atrás.
+
+ES: {0} responde enseguida con una contra a la cara de {1}.
+EN: {0} answers straight away with a counter to the face of {1}.
+PT: {0} responde na hora com uma contra no rosto de {1}.
+
+ES: Golpe por golpe: {0} pega, {1} devuelve.
+EN: Shot for shot: {0} lands, {1} returns fire.
+PT: Golpe por golpe: {0} acerta, {1} devolve.
+
+ES: {0} esquiva el crochet de {1} y sale por el lado.
+EN: {0} slips the hook from {1} and steps out to the side.
+PT: {0} esquiva o cruzado de {1} e sai pelo lado.
+
+ES: {0} falla el directo por centímetros.
+EN: {0} misses the straight by inches.
+PT: {0} erra o direto por centímetros.
+
+ES: {0} bloquea la combinación de {1} con la guardia alta.
+EN: {0} blocks the combination from {1} with a high guard.
+PT: {0} bloqueia a combinação de {1} com a guarda alta.
+
+ES: {0} lanza mucho, pero {1} lo lee todo.
+EN: {0} throws a lot, but {1} reads it all.
+PT: {0} lança muito, mas {1} lê tudo.
+
+ES: Se agarran contra la reja: pelea de brazos por dentro.
+EN: They tie up against the fence: a battle for underhooks.
+PT: Eles se agarram contra a grade: briga por underhooks.
+
+ES: {0} empuja a {1} contra la jaula y le hace cargar su peso.
+EN: {0} pins {1} against the cage and makes him carry his weight.
+PT: {0} empurra {1} contra a grade e o faz carregar seu peso.
+
+ES: {0} busca el doble cuello en el clinch.
+EN: {0} looks for the double collar tie in the clinch.
+PT: {0} procura o clinch duplo na nuca.
+
+ES: {0} gira y se suelta del clinch de {1}.
+EN: {0} turns and breaks free from the clinch of {1}.
+PT: {0} gira e se solta do clinch de {1}.
+
+ES: {0} mete rodillazos al muslo de {1} en el clinch.
+EN: {0} drives knees into the thigh of {1} in the clinch.
+PT: {0} acerta joelhadas na coxa de {1} no clinch.
+
+ES: Codo corto de {0} al separarse del clinch.
+EN: Short elbow from {0} on the break from the clinch.
+PT: Cotovelada curta de {0} ao sair do clinch.
+
+ES: {0} castiga el cuerpo de {1} con golpes cortos contra la reja.
+EN: {0} punishes the body of {1} with short shots against the fence.
+PT: {0} castiga o corpo de {1} com golpes curtos contra a grade.
+
+ES: {0} trabaja desde arriba, pesado, sin dejar espacio.
+EN: {0} works from the top, heavy, leaving no space.
+PT: {0} trabalha por cima, pesado, sem deixar espaço.
+
+ES: {0} controla las muñecas de {1} desde la guardia.
+EN: {0} controls the wrists of {1} from guard.
+PT: {0} controla os punhos de {1} da guarda.
+
+ES: {0} busca un barrido, pero {1} mantiene la base.
+EN: {0} looks for a sweep, but {1} keeps his base.
+PT: {0} procura uma raspagem, mas {1} mantém a base.
+
+ES: {0} intenta pasar la guardia; {1} recupera la media guardia.
+EN: {0} tries to pass the guard; {1} recovers half guard.
+PT: {0} tenta passar a guarda; {1} recupera a meia-guarda.
+
+ES: {0} hace la gamba y busca la reja para levantarse.
+EN: {0} shrimps and looks for the fence to get up.
+PT: {0} faz a fuga de quadril e procura a grade para levantar.
+
+ES: {0} aprieta con el hombro en la cara de {1}.
+EN: {0} drives the shoulder into the face of {1}.
+PT: {0} pressiona com o ombro no rosto de {1}.
+
+ES: {0} suelta martillazos desde arriba.
+EN: {0} drops hammerfists from the top.
+PT: {0} solta marteladas por cima.
+
+ES: Codos de {0} desde la media guardia.
+EN: Elbows from {0} out of half guard.
+PT: Cotoveladas de {0} da meia-guarda.
+
+ES: {0} castiga el cuerpo de {1} con puñetazos cortos.
+EN: {0} punishes the body of {1} with short punches.
+PT: {0} castiga o corpo de {1} com socos curtos.
+
+ES: {0} se levanta un poco y deja caer la mano sobre {1}.
+EN: {0} postures up and drops a punch on {1}.
+PT: {0} se levanta um pouco e deixa cair a mão em {1}.
+
+ES: {0} pega codazos desde la espalda.
+EN: {0} throws elbows off his back.
+PT: {0} acerta cotoveladas de costas.
+
+ES: {0} golpea desde la guardia para que {1} no se acomode.
+EN: {0} strikes from guard so {1} cannot settle.
+PT: {0} golpeia da guarda para {1} não se acomodar.
+
+ES: {0} entra a las piernas, pero {1} echa la cadera atrás y lo frena.
+EN: {0} shoots for the legs, but {1} sprawls and stops it.
+PT: {0} entra nas pernas, mas {1} joga o quadril para trás e trava.
+
+ES: {0} lee el derribo de {1} y lo frena contra la reja.
+EN: {0} reads the takedown from {1} and stops it against the fence.
+PT: {0} lê a queda de {1} e a trava contra a grade.
+
+ES: {0} va a por el doble pierna; {1} se defiende con el brazo por dentro.
+EN: {0} goes for the double leg; {1} defends with the underhook.
+PT: {0} vai na dupla perna; {1} se defende com o underhook.
+
+ES: Intento de derribo de {0}. {1} se queda de pie.
+EN: Takedown attempt by {0}. {1} stays on his feet.
+PT: Tentativa de queda de {0}. {1} fica de pé.
+
+ES: {0} encadena con un derribo y lleva a {1} a la lona.
+EN: {0} chains into a takedown and puts {1} on the mat.
+PT: {0} encadeia uma queda e leva {1} para o chão.
+
+ES: Derribo de {0}: {1} cae de espaldas.
+EN: Takedown by {0}: {1} lands on his back.
+PT: Queda de {0}: {1} cai de costas.
+
+ES: {0} se levanta contra la reja y vuelven a estar de pie.
+EN: {0} stands up against the fence and they are back on the feet.
+PT: {0} se levanta contra a grade e eles voltam a ficar de pé.
+
+ES: {0} recupera los pies. Vuelven al centro.
+EN: {0} gets back to his feet. Back to the centre.
+PT: {0} recupera os pés. De volta ao centro.
+
+ES: {0} respira por la boca: el cardio empieza a pesar.
+EN: {0} is breathing through the mouth: the cardio starts to weigh.
+PT: {0} respira pela boca: o cardio começa a pesar.
+
+ES: A {0} le cuesta levantar las manos.
+EN: {0} is struggling to keep the hands up.
+PT: {0} tem dificuldade para levantar as mãos.
+
+ES: {0} baja el ritmo; se le ve cansado.
+EN: {0} slows the pace; he looks tired.
+PT: {0} diminui o ritmo; parece cansado.
+
+ES: La sangre de {0} mancha la lona.
+EN: The blood of {0} stains the canvas.
+PT: O sangue de {0} mancha a lona.
+
+ES: {0} se limpia la sangre del ojo con el guante.
+EN: {0} wipes the blood from the eye with the glove.
+PT: {0} limpa o sangue do olho com a luva.
+
+ES: Último minuto del asalto: {0} aprieta.
+EN: Last minute of the round: {0} turns up the pressure.
+PT: Último minuto do round: {0} aperta.
+
+ES: Suena el aviso de los diez segundos.
+EN: The ten-second clapper sounds.
+PT: Soa o aviso dos dez segundos.
+
+ES: {0} quiere robar el asalto en el último minuto.
+EN: {0} wants to steal the round in the last minute.
+PT: {0} quer roubar o round no último minuto.
+
+ES: La grada se pone de pie.
+EN: The crowd is on its feet.
+PT: A torcida se levanta.
+
+ES: El pabellón ruge con cada golpe.
+EN: The arena roars with every shot.
+PT: O ginásio ruge a cada golpe.
+
+ES: Desde la esquina de {0}: «¡Las manos arriba!»
+EN: From the corner of {0}: "Hands up!"
+PT: Do corner de {0}: "Mãos para cima!"
+
+ES: Desde la esquina de {0}: «¡Respira, respira!»
+EN: From the corner of {0}: "Breathe, breathe!"
+PT: Do corner de {0}: "Respira, respira!"
+
+ES: Desde la esquina de {0}: «¡Muévete, no te quedes quieto!»
+EN: From the corner of {0}: "Move, don't stand still!"
+PT: Do corner de {0}: "Se mexe, não fica parado!"
+
 ES: Gracias, mamá. Te quiero mucho.
 EN: Thanks, Mum. Love you lots.
 PT: Obrigado, mãe. Te amo muito.
@@ -6055,3 +6435,7 @@ PT: Documentários e histórias do MMA que merecem ser contadas.
 ES: Técnica de golpeo y de suelo explicada por entrenadores.
 EN: Striking and grappling technique explained by coaches.
 PT: Técnica de trocação e de chão explicada por treinadores.
+
+ES: MINUTO {0}
+EN: MINUTE {0}
+PT: MINUTO {0}

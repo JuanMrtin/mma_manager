@@ -44,6 +44,7 @@ import 'theme/promo_skin.dart';
 import 'sfx_service.dart';
 import 'firma.dart' show ArmaDeFinal;
 import 'momentos.dart';
+import 'narrador_minuto.dart';
 import 'widgets/anim.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/desplazar.dart';
@@ -2533,6 +2534,14 @@ class _FightScreenState extends State<FightScreen>
 
   /// El dado de si el pupilo hace caso: aparte del de la pelea.
   final Random _rngEsquina = Random();
+
+  /// Cuenta cada minuto en varias líneas (lib/narrador_minuto.dart). Con su
+  /// propio azar: el motor no se entera.
+  final NarradorDelMinuto _narrador = NarradorDelMinuto();
+
+  /// Para la clave de cada bloque de la narración: un minuto nuevo se monta
+  /// nuevo (y entra con su animación) aunque caiga en el mismo sitio.
+  int _bloques = 0;
   List<Map<String, dynamic>> playByPlay = [];
   Tactic playerTactic  = Tactic.balanced;
   Tactic opponentTactic = Tactic.balanced;
@@ -2767,9 +2776,49 @@ class _FightScreenState extends State<FightScreen>
     if (widget.momentosEnVideo && FightScreen.videosDeMomentos) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) ResumenAnimado.prepararElFondo(MediaQuery.sizeOf(context));
+        _precalentarVideos(1);
       });
     }
   }
+
+  /// El asalto cuyos vídeos ya se están preparando.
+  int _asaltoPrecalentado = 0;
+
+  /// El movimiento de cada vídeo que puede salir en [asalto], calculado ya en
+  /// otro hilo, uno detrás de otro: así el vídeo se abre al momento en vez de
+  /// esperar a calcularlo. En la web no hay otro hilo (`compute` corre en el
+  /// mismo) y se calcula al abrirlo, como antes.
+  Future<void> _precalentarVideos(int asalto) async {
+    if (kIsWeb || _asaltoPrecalentado >= asalto || !mounted) return;
+    _asaltoPrecalentado = asalto;
+    final bool vivo = AppMotion.of(context, AppMotion.slow) != Duration.zero;
+    for (final TipoDeMomento tipo in _textoDelVideo.keys) {
+      if (!mounted || engine.isFinished) return;
+      if (widget.boxeo && tipo != TipoDeMomento.caida && tipo != TipoDeMomento.paliza &&
+          tipo != TipoDeMomento.intercambio && !(widget.kick && (tipo == TipoDeMomento.clinch || tipo == TipoDeMomento.patadas))) {
+        continue;
+      }
+      await ResumenAnimado.tenerListo([_video(asalto, tipo, 1)], vivo: vivo);
+    }
+  }
+
+  /// Lo que dice cada vídeo de la pelea en directo. El texto es parte de la
+  /// clave del movimiento ya calculado: el que se precalienta y el que sale
+  /// tienen que decir lo mismo.
+  static const Map<TipoDeMomento, String> _textoDelVideo = {
+    TipoDeMomento.caida: 'Caída',
+    TipoDeMomento.sumision: 'Sumisión',
+    TipoDeMomento.paliza: 'Intercambio',
+    TipoDeMomento.reversion: 'Reversión',
+    TipoDeMomento.intercambio: 'Intercambio',
+    TipoDeMomento.clinch: 'Clinch',
+    TipoDeMomento.patadas: 'Patadas',
+    TipoDeMomento.sprawl: 'Derribo defendido',
+    TipoDeMomento.derribos: 'Derribo',
+  };
+
+  static MomentoClave _video(int asalto, TipoDeMomento tipo, int tono) =>
+      MomentoClave(asalto, _textoDelVideo[tipo]!, tono, tipo: tipo);
 
   @override
   void dispose() {
@@ -2926,6 +2975,7 @@ class _FightScreenState extends State<FightScreen>
     final int derribosTuyosAntes = engine.takedownsA;
     final int limpiosTuyosAntes = engine.sigStrikesA;
     final int limpiosSuyosAntes = engine.sigStrikesB;
+    final FotoDelMinuto foto = FotoDelMinuto.de(engine);
 
     final String result0 = engine.playNextMinute(
         widget.playerFighter,  tacticaDelMinuto,
@@ -2946,6 +2996,15 @@ class _FightScreenState extends State<FightScreen>
     final bool isDanger = !isFinish && !peligroAntes && _alguienEnPeligro;
     final bool hayGolpe = engine.sigStrikesA + engine.sigStrikesB > limpiosAntes;
     final Falta? falta = !isFinish && engine.faltas.length > faltasAntes ? engine.faltas.last : null;
+    final List<LineaDelMinuto> lineas = _narrador.narrar(
+        antes: foto,
+        e: engine,
+        a: widget.playerFighter,
+        b: widget.opponentFighter,
+        textoDelMotor: result,
+        boxeo: widget.boxeo && !widget.kick,
+        kick: widget.kick);
+    final _Minuto minuto = _Minuto(foto.asalto, foto.minuto, lineas);
 
     // Extraer nombre del agarre si hay intento
     final r = result.toUpperCase();
@@ -2981,10 +3040,11 @@ class _FightScreenState extends State<FightScreen>
             derriboTuyo: engine.takedownsA > derribosTuyosAntes,
             golpesTuyos: engine.sigStrikesA - limpiosTuyosAntes,
             golpesSuyos: engine.sigStrikesB - limpiosSuyosAntes,
+            foto: foto,
           );
     if (isFinish) widget.alTerminar?.call(engine);
     if (video == null) {
-      _contarElMinuto(result, isFinish: isFinish, isKnock: isKnock, isSubAttempt: isSubAttempt, isCut: isCut,
+      _contarElMinuto(result, minuto, isFinish: isFinish, isKnock: isKnock, isSubAttempt: isSubAttempt, isCut: isCut,
           isDanger: isDanger, hayGolpe: hayGolpe, falta: falta, subName: subName, roundChanged: roundChanged,
           newRound: newRound);
       return;
@@ -3003,7 +3063,7 @@ class _FightScreenState extends State<FightScreen>
     }
     listo.catchError((Object _) {}).then((_) {
       if (!mounted) return;
-      _abrirElVideo(video, arma, result,
+      _abrirElVideo(video, arma, result, minuto,
           isFinish: isFinish,
           isKnock: isKnock,
           isSubAttempt: isSubAttempt,
@@ -3017,7 +3077,7 @@ class _FightScreenState extends State<FightScreen>
     });
   }
 
-  void _abrirElVideo(MomentoClave video, ArmaDeFinal? arma, String result,
+  void _abrirElVideo(MomentoClave video, ArmaDeFinal? arma, String result, _Minuto minuto,
       {required bool isFinish,
       required bool isKnock,
       required bool isSubAttempt,
@@ -3045,15 +3105,18 @@ class _FightScreenState extends State<FightScreen>
         .whenComplete(() {
       _viendoMomento = false;
       if (!mounted) return;
-      _contarElMinuto(result, isFinish: isFinish, isKnock: isKnock, isSubAttempt: isSubAttempt, isCut: isCut,
+      _contarElMinuto(result, minuto, isFinish: isFinish, isKnock: isKnock, isSubAttempt: isSubAttempt, isCut: isCut,
           isDanger: isDanger, hayGolpe: hayGolpe, falta: falta, subName: subName, roundChanged: roundChanged,
           newRound: newRound);
     });
   }
 
   /// Qué momento del minuto merece el vídeo: el final y las caídas siempre.
-  /// Además, lo que pasa sin acabar la pelea: una llave, una paliza, un
-  /// derribo o un intercambio igualado, hasta dos por asalto (uno en
+  /// Además, lo que pasa sin acabar la pelea: una llave, una paliza, una
+  /// reversión en el suelo, un intercambio igualado, rodillazos en el clinch,
+  /// una guerra de patadas, un derribo defendido o uno que entra (los cuatro
+  /// nuevos, en diciembre de 2026: "muchas más opciones de vídeo"), hasta dos
+  /// por asalto (uno en
   /// automático, que si no la pelea es más vídeo que combate), con dos
   /// minutos al menos entre un vídeo y otro y sin repetir el mismo seguido.
   /// El jugador: "que salgan más intercambios y momentos aunque no acaben la
@@ -3071,6 +3134,7 @@ class _FightScreenState extends State<FightScreen>
     required bool derriboTuyo,
     required int golpesTuyos,
     required int golpesSuyos,
+    required FotoDelMinuto foto,
   }) {
     final int asalto = engine.currentRound;
     if (isFinish) {
@@ -3085,8 +3149,7 @@ class _FightScreenState extends State<FightScreen>
       return MomentoClave(asalto, como, tuyo ? 1 : -1, tipo: tipoDelFinal(como));
     }
     if (isKnock) {
-      return _apuntarVideo(MomentoClave(asalto, 'Caída', caidaTuya ? 1 : -1, tipo: TipoDeMomento.caida),
-          cuenta: false);
+      return _apuntarVideo(_video(asalto, TipoDeMomento.caida, caidaTuya ? 1 : -1), cuenta: false);
     }
     if (_asaltoDeLosVideos != asalto) {
       _asaltoDeLosVideos = asalto;
@@ -3095,19 +3158,38 @@ class _FightScreenState extends State<FightScreen>
     final int tope = _autoModo > 0 ? 1 : 2;
     if (_videosDelAsalto >= tope || _minutosJugados - _minutoDelUltimoVideo < 2) return null;
     final int dif = golpesTuyos - golpesSuyos;
+    final bool mma = !widget.boxeo;
+    final bool suelo0 = foto.estado != FightState.standing && foto.estado != FightState.clinch;
+    final bool suelo1 = engine.currentState != FightState.standing && engine.currentState != FightState.clinch;
+    // Se dan la vuelta en el suelo: arriba estaba uno y ahora el otro.
+    final bool reversion = mma && suelo0 && suelo1 && foto.iniciativaA != engine.aHasInitiative;
+    // En el clinch, uno conecta tres limpios o más que el otro.
+    final bool clinch = !(widget.boxeo && !widget.kick) &&
+        (foto.estado == FightState.clinch || engine.currentState == FightState.clinch) &&
+        dif.abs() >= 3;
+    // Uno pega tres patadas bajas o más que el otro.
+    final int piernasTuyas = engine.zonasA[2] - foto.zonasA[2], piernasSuyas = engine.zonasB[2] - foto.zonasB[2];
+    final bool patadas = !(widget.boxeo && !widget.kick) && (piernasTuyas - piernasSuyas).abs() >= 3;
+    // Uno entra a las piernas y no lo consigue.
+    final int fallidosTuyos = (engine.derribosIntentadosA - foto.intentosA) - (engine.takedownsA - foto.derribosA);
+    final int fallidosSuyos = (engine.derribosIntentadosB - foto.intentosB) - (engine.takedownsB - foto.derribosB);
+    final bool sprawl = mma && !isDerribo && (fallidosTuyos > 0 || fallidosSuyos > 0);
     final List<MomentoClave> candidatos = [
-      if (isSubAttempt && !widget.boxeo)
-        MomentoClave(asalto, 'Sumisión', llaveTuya ? 1 : -1, tipo: TipoDeMomento.sumision),
+      if (isSubAttempt && !widget.boxeo) _video(asalto, TipoDeMomento.sumision, llaveTuya ? 1 : -1),
       // Una paliza: uno conecta quince golpes limpios más que el otro en el
       // minuto (un 6-10% de los minutos, medido con el motor).
-      if (dif.abs() >= 15) MomentoClave(asalto, 'Intercambio', dif > 0 ? 1 : -1, tipo: TipoDeMomento.paliza),
+      if (dif.abs() >= 15) _video(asalto, TipoDeMomento.paliza, dif > 0 ? 1 : -1),
       // Y uno igualado: los dos conectan y ninguno se lo lleva (un 1-3%).
+      if (reversion) _video(asalto, TipoDeMomento.reversion, engine.aHasInitiative ? 1 : -1),
       if (golpesTuyos >= 1 && golpesSuyos >= 1 && golpesTuyos + golpesSuyos >= 4 && dif.abs() <= 4)
-        MomentoClave(asalto, 'Intercambio', 0, tipo: TipoDeMomento.intercambio),
+        _video(asalto, TipoDeMomento.intercambio, 0),
+      if (clinch) _video(asalto, TipoDeMomento.clinch, dif > 0 ? 1 : -1),
+      if (patadas) _video(asalto, TipoDeMomento.patadas, piernasTuyas > piernasSuyas ? 1 : -1),
+      // El que se defiende es el protagonista.
+      if (sprawl) _video(asalto, TipoDeMomento.sprawl, fallidosSuyos > 0 ? 1 : -1),
       // Un derribo (un 15-24% de los minutos): el que más sale, y el último en
       // la cola para que no lo tape todo.
-      if (isDerribo && !widget.boxeo)
-        MomentoClave(asalto, 'Derribo', derriboTuyo ? 1 : -1, tipo: TipoDeMomento.derribos),
+      if (isDerribo && !widget.boxeo) _video(asalto, TipoDeMomento.derribos, derriboTuyo ? 1 : -1),
     ];
     for (final MomentoClave m in candidatos) {
       if (m.tipo != _tipoDelUltimoVideo) return _apuntarVideo(m, cuenta: true);
@@ -3131,14 +3213,18 @@ class _FightScreenState extends State<FightScreen>
         TipoDeMomento.caida || TipoDeMomento.ko => '¡Se plantan en el centro y sueltan las manos!',
         TipoDeMomento.sumision || TipoDeMomento.sumisionFinal => '¡Van al suelo y alguien busca la llave!',
         TipoDeMomento.intercambio => '¡Se quedan en el centro y ninguno da un paso atrás!',
-        TipoDeMomento.derribos => '¡Alguien cambia de nivel y va a por las piernas!',
+        TipoDeMomento.derribos || TipoDeMomento.sprawl => '¡Alguien cambia de nivel y va a por las piernas!',
+        TipoDeMomento.clinch => '¡Se agarran contra la reja y saltan las rodillas!',
+        TipoDeMomento.patadas => '¡Empiezan a castigarse las piernas!',
+        TipoDeMomento.reversion => '¡En el suelo, alguien busca darle la vuelta!',
         _ => '¡Intercambio salvaje contra la reja!',
       };
 
   /// Cuenta el minuto: la narración, el rótulo, el sonido. Con vídeo, al
   /// cerrarlo.
   void _contarElMinuto(
-    String result, {
+    String result,
+    _Minuto minuto, {
     required bool isFinish,
     required bool isKnock,
     required bool isSubAttempt,
@@ -3151,6 +3237,18 @@ class _FightScreenState extends State<FightScreen>
     required int newRound,
   }) {
     setState(() {
+      // El minuto, con sus líneas; si con él acaba el asalto, encima va el
+      // descanso (la esquina rival y el asalto nuevo).
+      playByPlay.insert(0, {
+        'text': result,
+        'minuto': minuto,
+        'id': ++_bloques,
+        'color': _eventColor(result),
+        'icon': _eventIcon(result),
+        'isHighlight': isFinish || isKnock,
+        'isRound': false,
+      });
+
       // Insertar separador de round si cambió
       if (roundChanged) {
         // La esquina del rival también habla, y lo que dice cuenta: hace lo
@@ -3179,15 +3277,8 @@ class _FightScreenState extends State<FightScreen>
           'isHighlight': false,
         });
         _lastKnownRound = newRound;
+        if (widget.momentosEnVideo && FightScreen.videosDeMomentos) _precalentarVideos(newRound);
       }
-
-      playByPlay.insert(0, {
-        'text': result,
-        'color': _eventColor(result),
-        'icon': _eventIcon(result),
-        'isHighlight': isFinish || isKnock,
-        'isRound': false,
-      });
 
       if (isFinish) {
         _prepararTelon();
@@ -3589,6 +3680,89 @@ class _FightScreenState extends State<FightScreen>
     );
   }
 
+  /// Un minuto: la cabecera y sus líneas, cada una con su segundo del asalto.
+  /// El último, en tarjeta y entrando línea a línea; los anteriores, apagados.
+  Widget _bloqueDelMinuto(_Minuto m, {required Color color, required bool destacado, required bool reciente}) {
+    // En automático rápido no da tiempo a verlo entrar: se pinta ya.
+    final bool vivo = reciente && _autoModo < 2 && AppMotion.of(context, AppMotion.quick) != Duration.zero;
+    final List<Widget> filas = [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 5),
+        child: Row(children: [
+          Tx('MINUTO ${m.numero}',
+              style: AppTheme.display(size: reciente ? 12 : 10.5, color: reciente ? AppColors.gold : AppColors.muted)),
+          const SizedBox(width: 8),
+          Expanded(child: Container(height: 1, color: AppColors.border)),
+        ]),
+      ),
+      for (int k = 0; k < m.lineas.length; k++)
+        vivo ? EntranceFade(index: k, offsetY: 6, child: _lineaDelMinuto(m, m.lineas[k], reciente)) : _lineaDelMinuto(m, m.lineas[k], reciente),
+    ];
+    final Widget columna = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: filas);
+    if (!reciente && !destacado) {
+      return Padding(padding: const EdgeInsets.fromLTRB(2, 6, 2, 8), child: columna);
+    }
+    return Container(
+      margin: const EdgeInsets.only(bottom: 9),
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 6),
+      decoration: ShapeDecoration(
+        color: destacado ? color.withValues(alpha: 0.10) : AppColors.card,
+        shape: CorteBorder(
+          cut: AppCut.chip,
+          side: BorderSide(color: destacado ? color.withValues(alpha: 0.5) : AppColors.border),
+        ),
+      ),
+      child: columna,
+    );
+  }
+
+  Widget _lineaDelMinuto(_Minuto m, LineaDelMinuto l, bool reciente) {
+    final bool motor = l.tipo == TipoDeLinea.motor;
+    final Color color = motor
+        ? _eventColor(l.texto)
+        : l.lado > 0
+            ? _tuColor
+            : l.lado < 0
+                ? _rivalColor
+                : AppColors.muted;
+    final IconData icono = switch (l.tipo) {
+      TipoDeLinea.motor => _eventIcon(l.texto),
+      TipoDeLinea.estudio => Icons.visibility_outlined,
+      TipoDeLinea.golpe => Icons.sports_mma,
+      TipoDeLinea.suelo => Icons.sports_kabaddi,
+      TipoDeLinea.ambiente => Icons.campaign_outlined,
+    };
+    final int seg = (m.numero - 1) * 60 + l.segundo;
+    final String reloj = '${seg ~/ 60}:${(seg % 60).toString().padLeft(2, '0')}';
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        SizedBox(
+          width: 34,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Tx(reloj, style: AppTheme.stat(size: 10.5, color: AppColors.muted)),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 2, right: 7),
+          child: Icon(icono, size: reciente ? 14 : 12, color: color),
+        ),
+        Expanded(
+          child: Tx(
+            l.texto,
+            style: AppTheme.body(
+              size: reciente ? 13.5 : 12.5,
+              color: reciente ? (motor || l.tipo == TipoDeLinea.golpe ? AppColors.text : AppColors.silver) : AppColors.muted,
+              weight: motor && reciente ? FontWeight.w600 : FontWeight.w400,
+              height: 1.38,
+            ),
+          ),
+        ),
+      ]),
+    );
+  }
+
   Widget _narracion() {
     return ListView.builder(
       controller: _scrollCtrl,
@@ -3598,6 +3772,16 @@ class _FightScreenState extends State<FightScreen>
         final item = playByPlay[i];
         final String texto = item['text'] as String;
         if (item['isRound'] as bool? ?? false) return _separadorAsalto(texto);
+        final Object? minuto = item['minuto'];
+        if (minuto is _Minuto) {
+          return KeyedSubtree(
+            key: ValueKey<int>(item['id'] as int),
+            child: _bloqueDelMinuto(minuto,
+                color: item['color'] as Color? ?? AppColors.silver,
+                destacado: item['isHighlight'] as bool? ?? false,
+                reciente: i == 0),
+          );
+        }
         return _evento(
           texto,
           item['color'] as Color? ?? AppColors.silver,
@@ -3897,32 +4081,34 @@ class _FightScreenState extends State<FightScreen>
       child: IgnorePointer(
         child: SafeArea(
           top: false,
-          child: TweenAnimationBuilder<double>(
-            key: ValueKey(r),
-            tween: Tween(begin: 0, end: 1),
-            duration: AppMotion.of(context, AppMotion.quick),
-            curve: AppMotion.enter,
-            builder: (_, v, hijo) => Opacity(
-              opacity: v,
-              child: Transform.translate(offset: Offset(0, (1 - v) * 14), child: hijo),
-            ),
-            child: Container(
-              padding: const EdgeInsets.fromLTRB(12, 9, 14, 9),
-              decoration: ShapeDecoration(
-                color: AppColors.cardHigh,
-                shape: CorteBorder(cut: AppCut.button, side: BorderSide(color: r.color, width: 1.5)),
+          child: RepaintBoundary(
+            child: TweenAnimationBuilder<double>(
+              key: ValueKey(r),
+              tween: Tween(begin: 0, end: 1),
+              duration: AppMotion.of(context, AppMotion.quick),
+              curve: AppMotion.enter,
+              builder: (_, v, hijo) => Opacity(
+                opacity: v,
+                child: Transform.translate(offset: Offset(0, (1 - v) * 14), child: hijo),
               ),
-              child: Row(children: [
-                Icon(r.icono, color: r.color, size: 22),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                    Tx(r.titulo, style: AppTheme.display(size: 20, color: r.color)),
-                    if (r.detalle != null)
-                      Tx(r.detalle!, style: AppTheme.body(size: 12, color: AppColors.silver)),
-                  ]),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(12, 9, 14, 9),
+                decoration: ShapeDecoration(
+                  color: AppColors.cardHigh,
+                  shape: CorteBorder(cut: AppCut.button, side: BorderSide(color: r.color, width: 1.5)),
                 ),
-              ]),
+                child: Row(children: [
+                  Icon(r.icono, color: r.color, size: 22),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                      Tx(r.titulo, style: AppTheme.display(size: 20, color: r.color)),
+                      if (r.detalle != null)
+                        Tx(r.detalle!, style: AppTheme.body(size: 12, color: AppColors.silver)),
+                    ]),
+                  ),
+                ]),
+              ),
             ),
           ),
         ),
@@ -4038,7 +4224,7 @@ class _FightScreenState extends State<FightScreen>
                 _franjaSuperior(estado, estadoColor),
                 TutorialAncla(AnclaTutorial.marcador, child: _marcador()),
                 if (engine.asaltos.isNotEmpty) _tiraEsquina(),
-                Expanded(child: TutorialAncla(AnclaTutorial.relato, child: _narracion())),
+                Expanded(child: TutorialAncla(AnclaTutorial.relato, child: RepaintBoundary(child: _narracion()))),
                 _mandos(),
               ]),
             ),
@@ -4050,6 +4236,15 @@ class _FightScreenState extends State<FightScreen>
       ),
     );
   }
+}
+
+/// Un minuto de la pelea en la narración: su asalto, su número y lo que pasó.
+class _Minuto {
+  final int asalto;
+  final int numero;
+  final List<LineaDelMinuto> lineas;
+
+  const _Minuto(this.asalto, this.numero, this.lineas);
 }
 
 /// Lo que dice el rótulo de la retransmisión.
