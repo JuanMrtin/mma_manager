@@ -498,6 +498,29 @@ extension _TabInicio on _HomeScreenState {
   Widget _cartelProximaPelea(bool diaDePelea, int semanas) {
     final m = widget.manager;
     final s = m.scheduledFight!;
+    final (:cabecera, :cuenta) = _textosDelCartel(diaDePelea, semanas);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpace.md),
+      child: Pressable(
+        scale: 0.985,
+        onTap: () => _abrirPrepelea(),
+        child: FightPoster(
+          tu: m.currentFighter,
+          rival: s.opponent,
+          cabecera: cabecera,
+          pie: cuenta,
+          acento: s.isKotsFight ? AppColors.warning : null,
+          trailing: const TagChip('PREPELEA', color: AppColors.chalk, icono: Icons.insights),
+        ),
+      ),
+    );
+  }
+
+  /// Lo que dice el cartel de la pelea firmada: la noche y el sitio arriba,
+  /// cuánto falta y dónde abajo. Lo comparten el Inicio y el centro de prepelea.
+  ({String cabecera, String cuenta}) _textosDelCartel(bool diaDePelea, int semanas) {
+    final m = widget.manager;
+    final s = m.scheduledFight!;
     final bool kots = s.isKotsFight;
     final String? ciudad = s.sede?.ciudad;
     final String cabecera = kots
@@ -520,84 +543,7 @@ extension _TabInicio on _HomeScreenState {
     final String cuenta = diaDePelea
         ? (conNoche && ciudad != null ? 'HOY ES EL DÍA  ·  $ciudad' : 'HOY ES EL DÍA')
         : (conNoche && ciudad != null ? '$falta  ·  $ciudad' : '$falta  ·  ${s.dateString}');
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpace.md),
-      child: Pressable(
-        scale: 0.985,
-        onTap: diaDePelea ? null : _verFichaRival,
-        child: FightPoster(
-          tu: m.currentFighter,
-          rival: s.opponent,
-          cabecera: cabecera,
-          pie: cuenta,
-          acento: kots ? AppColors.warning : null,
-          trailing: diaDePelea
-              ? null
-              : const TagChip('FICHA', color: AppColors.chalk, icono: Icons.play_circle_outline),
-        ),
-      ),
-    );
-  }
-
-  /// Ficha completa del rival, a cambio de un anuncio.
-  Future<void> _verFichaRival() async {
-    final opponent = widget.manager.scheduledFight!.opponent;
-    // La copia firmada se queda en el día de la firma; sus peleas de después
-    // están en el mundo.
-    final List<FightRecord> peleas =
-        (widget.manager.delMundo(opponent.name) ?? opponent).history;
-    await AdService.showRewarded(
-      context,
-      preguntar: true,
-      title: 'Ficha completa: ${opponent.name}',
-      description: 'Ve un anuncio para desbloquear todos los stats de tu próximo rival.',
-      rewardLabel: 'Ficha desbloqueada',
-      onRewarded: () {
-        if (!mounted) return;
-        showModalBottomSheet<void>(
-          context: context,
-          isScrollControlled: true,
-          builder: (ctx) => SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Tx(opponent.name.toUpperCase(), style: AppTheme.display(size: 20)),
-                const SizedBox(height: 2),
-                Tx('${widget.manager.paisDe(opponent)}  ·  ${opponent.wins}-${opponent.losses}-${opponent.draws}  ·  ${opponent.rankString}',
-                    style: AppTheme.body(size: 12.5, color: AppColors.muted)),
-                const SizedBox(height: 14),
-                TaleOfTheTape(tu: widget.manager.currentFighter, rival: opponent),
-                const SizedBox(height: 18),
-                Builder(builder: (_) {
-                  final m = widget.manager;
-                  final c = m.entrenadorDelRival(opponent);
-                  final d = m.duelosDeEntrenador[c.nombre];
-                  return InformeRival(
-                    rival: m.delMundo(opponent.name) ?? opponent,
-                    yo: m.currentFighter,
-                    esquina: '${c.nombre}, ${c.gimnasio}${c.elite ? ' (élite)' : ''}',
-                    duelo: m.entrenando && d != null ? '${d[0]}-${d[1]}' : null,
-                  );
-                }),
-                if (dudasPorHistorial(opponent, widget.manager.year, widget.manager.month) >= 15) ...[
-                  const SizedBox(height: 8),
-                  Tx('Le noquearon en su última pelea, hace poco: puede llegar con dudas.',
-                      style: AppTheme.body(size: 12.5, color: AppColors.warning)),
-                ],
-                if (peleas.isNotEmpty) ...[
-                  const SizedBox(height: 14),
-                  Tx('Últimas peleas', style: AppTheme.body(size: 12, color: AppColors.muted, weight: FontWeight.w700)),
-                  for (int i = 0; i < peleas.length && i < 5; i++) ...[
-                    if (i > 0) const Divider(height: 1),
-                    _filaPelea(peleas[i]),
-                  ],
-                ],
-              ]),
-            ),
-          ),
-        );
-      },
-    );
+    return (cabecera: cabecera, cuenta: cuenta);
   }
 
   /// Lo que se puede hacer hoy. Es el corazón del juego.
@@ -718,44 +664,9 @@ extension _TabInicio on _HomeScreenState {
           const SizedBox(height: 8),
           _lineaDePeso(),
           const SizedBox(height: 8),
-          ..._recompensasDelCampamento(),
-          // Aviso del jugador: "haz un desplegable de esto, para que no ocupe
-          // tanto". Plegado, se ve cómo llegarías; abierto, todo.
-          TutorialAncla(AnclaTutorial.detalles, child: _cabeceraDetallesDelCamp()),
-          if (_detallesDelCamp) ...[
-          const SizedBox(height: 8),
-          AlAparecer(child: _lineaDeLlegada()),
-          if (!m.scheduledFight!.isKotsFight) ...[
-            const SizedBox(height: 8),
-            _lineaCampamentoFuera(),
-            const SizedBox(height: 8),
-            _lineaExpertos(m.scheduledFight!.opponent),
-          ],
-          if (!m.scheduledFight!.isKotsFight && !m.scheduledFight!.boxeo) ...[
-            const SizedBox(height: 8),
-            _lineaDelPlan(),
-          ],
-          if (m.puedePrepararElCampamento) ...[
-            const SizedBox(height: 8),
-            _lineaDelCampamento(),
-          ],
-          if (m.calorDeLaPelea >= 30) ...[
-            const SizedBox(height: 6),
-            Row(key: const Key('lineaNemesis'), children: [
-              const Icon(Icons.local_fire_department, size: 16, color: AppColors.danger),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Tx('${traducir(nombreDelCalor(m.calorDeLaPelea))}: '
-                    '${traducir('la pelea vende más y será una guerra')} (+${bonusDeBolsaPorCalor(m.calorDeLaPelea)}%)',
-                    maxLines: 2, style: AppTheme.body(size: 12, color: AppColors.danger)),
-              ),
-            ]),
-          ],
-          if (m.tamanoDeLaNoche != TamanoDeNoche.normal) ...[
-            const SizedBox(height: 6),
-            _lineaDeLaNoche(),
-          ],
-          ],
+          // Lo de la pelea (rival, plan, campamento, la noche) vive en el
+          // centro de prepelea (home/prepelea.dart); aquí, cómo llegarías.
+          TutorialAncla(AnclaTutorial.detalles, child: _botonDelCentro()),
           if (m.viajePorDecidir) ...[
             const SizedBox(height: 8),
             AlAparecer(child: _decisionViaje()),
@@ -944,39 +855,12 @@ extension _TabInicio on _HomeScreenState {
     );
   }
 
-  /// El plan de pelea del campamento: cuál es y cuánto se ha trabajado.
-  /// Dónde se prepara la pelea: en casa o fuera (lib/campamento.dart).
-  Widget _lineaCampamentoFuera() {
-    final m = widget.manager;
-    final DestinoDeCampamento? d = m.campamentoFuera;
-    final bool puede = m.puedeIrseDeCampamento;
-    return Pressable(
-      onTap: puede ? _elegirCampamentoFuera : null,
-      scale: 0.99,
-      child: Row(children: [
-        Icon(Icons.flight, size: 16, color: d != null ? AppColors.gold : (puede ? AppTheme.skin.ink : AppColors.muted)),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Tx(
-            d != null
-                ? 'Campamento en ${nombreDelDestino(d)}: '
-                    '${categoriaDelDestino(d) == null ? 'el cardio sube más' : '${nombreDeCategoria(categoriaDelDestino(d)!)} rinde un ${((kMejoraFuera - 1) * 100).round()}% más'}.'
-                : (puede ? 'Campamento en casa. ¿Irse fuera a prepararla?' : 'Campamento en casa.'),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: AppTheme.body(size: 12, color: d != null ? AppColors.gold : AppColors.text),
-          ),
-        ),
-        if (puede) const Icon(Icons.chevron_right, size: 18, color: AppColors.muted),
-      ]),
-    );
-  }
-
-  String nombreDeCategoria(String cat) => switch (cat) {
-        'striking' => 'el golpeo',
-        'grappling' => 'la lucha',
-        'submissions' => 'el jiu-jitsu',
-        _ => 'la defensa',
+  /// Lo que mejora un campamento fuera, para el centro de prepelea.
+  String _loQueMejoraFuera(String cat) => switch (cat) {
+        'striking' => 'El golpeo',
+        'grappling' => 'La lucha',
+        'submissions' => 'El jiu-jitsu',
+        _ => 'La defensa',
       };
 
   Future<void> _elegirCampamentoFuera() async {
@@ -1037,141 +921,6 @@ extension _TabInicio on _HomeScreenState {
     _recarga(() {});
     avisar(context, texto);
     _postActionChecks();
-  }
-
-  /// Lo que dicen los expertos (lib/pronostico.dart).
-  Widget _lineaExpertos(Fighter rival) {
-    final m = widget.manager;
-    final List<Pronostico> p = m.pronosticosContra(rival);
-    final int conmigo = p.where((x) => x.conmigo).length;
-    final bool favorito = conmigo * 2 > p.length;
-    return Pressable(
-      onTap: () => _verExpertos(rival, p),
-      scale: 0.99,
-      child: Row(children: [
-        Icon(Icons.how_to_vote, size: 16, color: favorito ? AppColors.success : AppColors.warning),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Tx(
-            favorito
-                ? 'Los expertos: $conmigo de ${p.length} van contigo.'
-                : 'Los expertos: ${p.length - conmigo} de ${p.length} van con ${rival.name.split(' ').last}.',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTheme.body(size: 12, color: AppColors.text),
-          ),
-        ),
-        const Icon(Icons.chevron_right, size: 18, color: AppColors.muted),
-      ]),
-    );
-  }
-
-  void _verExpertos(Fighter rival, List<Pronostico> p) {
-    final m = widget.manager;
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.surface,
-      builder: (ctx) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Tx('LOS EXPERTOS', style: AppTheme.display(size: 20)),
-            const SizedBox(height: 4),
-            Tx('Quién creen que gana. Callarles la boca también cuenta.',
-                style: AppTheme.body(size: 12.5, color: AppColors.muted)),
-            const SizedBox(height: 12),
-            for (final x in p)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Row(children: [
-                  Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Tx(x.experto, style: AppTheme.body(size: 13.5, color: AppColors.text, weight: FontWeight.w700)),
-                      Tx(x.medio, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
-                    ]),
-                  ),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Tx(
-                      (x.conmigo ? m.currentFighter.name : rival.name).split(' ').last.toUpperCase(),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTheme.display(size: 15, color: x.conmigo ? AppTheme.skin.ink : AppTheme.rival),
-                    ),
-                  ),
-                ]),
-              ),
-          ]),
-        ),
-      ),
-    );
-  }
-
-  /// La fila que pliega y despliega los detalles de la pelea. Plegada, enseña
-  /// cómo llegarías (lo que más cambia de un día a otro).
-  Widget _cabeceraDetallesDelCamp() {
-    final m = widget.manager;
-    final Llegada l = m.llegadaALaPelea;
-    final Color color = switch (l) {
-      Llegada.fresco => AppColors.success,
-      Llegada.aPunto => AppColors.text,
-      Llegada.cargado => AppColors.warning,
-      Llegada.pasado => AppColors.danger,
-    };
-    return Pressable(
-      key: const Key('detallesDelCamp'),
-      scale: 0.99,
-      onTap: () => _recarga(() => _detallesDelCamp = !_detallesDelCamp),
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(10, 8, 6, 8),
-        decoration: BoxDecoration(
-          color: AppColors.cardHigh,
-          border: Border(left: BorderSide(color: color, width: 3)),
-        ),
-        child: Row(children: [
-          Icon(Icons.insights, size: 16, color: color),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Tx(
-                _detallesDelCamp
-                    ? traducir('Detalles de la pelea')
-                    : '${traducir('Detalles de la pelea')} · ${traducir('llegarías')} '
-                        '${traducir(nombreDeLlegada(l).toLowerCase())} (${m.fatigue.round()}%)',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.body(size: 12, color: AppColors.text, weight: FontWeight.w700)),
-          ),
-          Icon(_detallesDelCamp ? Icons.expand_less : Icons.expand_more, size: 20, color: AppColors.muted),
-        ]),
-      ),
-    );
-  }
-
-  /// Cómo llegarías a la pelea si fuera hoy (lib/llegada.dart).
-  Widget _lineaDeLlegada() {
-    final m = widget.manager;
-    final Llegada l = m.llegadaALaPelea;
-    final Color color = switch (l) {
-      Llegada.fresco => AppColors.success,
-      Llegada.aPunto => AppColors.text,
-      Llegada.cargado => AppColors.warning,
-      Llegada.pasado => AppColors.danger,
-    };
-    return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Icon(Icons.battery_charging_full, size: 16, color: color),
-      const SizedBox(width: 8),
-      Expanded(
-        child: Tx.rich(
-          TextSpan(children: [
-            TextSpan(
-                text: 'Llegarías: ${nombreDeLlegada(l).toLowerCase()} (fatiga ${m.fatigue.round()}%). ',
-                style: AppTheme.body(size: 12, color: color, weight: FontWeight.w700)),
-            TextSpan(text: consejoDeLlegada(l), style: AppTheme.body(size: 12, color: AppColors.muted)),
-          ]),
-        ),
-      ),
-    ]);
   }
 
   /// Los deberes de la última pelea, a mano al elegir qué entrenar.
@@ -1252,101 +1001,6 @@ extension _TabInicio on _HomeScreenState {
             maxLines: 2, style: AppTheme.body(size: 12, color: c)),
       ),
     ]);
-  }
-
-  /// El vídeo del rival y la rueda de prensa caliente: una vez por pelea,
-  /// cuando tocan (lib/manager.dart, "Ocho más").
-  List<Widget> _recompensasDelCampamento() {
-    final m = widget.manager;
-    final String rival = m.scheduledFight?.opponent.name ?? '';
-    return [
-      if (m.puedesVerElVideo)
-        BotonDeAnuncio(
-          key: const Key('videoDelRival'),
-          titulo: 'Vídeo del rival',
-          descripcion: 'Tu equipo estudia las últimas peleas de $rival: tu plan de pelea cuenta como trabajado '
-              'entero y rinde un 30% más. Si ataca lo que mejor hace, al menos no te castiga. Una vez por pelea.',
-          premio: 'Plan al 100% y +30%',
-          alCobrar: () {
-            _recarga(m.verElVideoDelRival);
-            _autoSave();
-            _avisarArriba(traducir('Vídeo estudiado: tu plan de pelea, a punto.'));
-          },
-        ),
-      if (m.puedesHacerRuedaCaliente)
-        BotonDeAnuncio(
-          key: const Key('ruedaCaliente'),
-          titulo: 'Rueda de prensa caliente',
-          descripcion: 'Vendes la pelea con $rival ante las cámaras sin que se te vaya de las manos: la promotora '
-              'sube tu bolsa un 5%, ganas seguidores y la rivalidad se calienta. Una vez por pelea.',
-          premio: 'Bolsa +5% y seguidores',
-          alCobrar: () {
-            ({int seguidores, int bolsa})? r;
-            _recarga(() => r = m.hacerRuedaCaliente());
-            _autoSave();
-            if (r != null && r!.bolsa > 0) {
-              sfx(Sfx.coin);
-              _avisarArriba('${traducir('Rueda de prensa caliente')}: '
-                  '${traducir('bolsa de')} ${fmtDinero(r!.bolsa)}, +${cifraCorta(r!.seguidores)} ${traducir('seguidores')}');
-            }
-          },
-        ),
-    ];
-  }
-
-  Widget _lineaDelPlan() {
-    final m = widget.manager;
-    final PlanDePelea? p = m.planActual;
-    final int dias = (m.scheduledFight?.avancesConPlan ?? 0) * 2;
-    final bool hecho = (m.scheduledFight?.avancesConPlan ?? 0) >= kAvancesParaElPlan;
-    return Pressable(
-      onTap: _elegirPlan,
-      scale: 0.99,
-      child: Row(children: [
-        Icon(Icons.edit_note, size: 16, color: p == null ? AppColors.warning : AppTheme.skin.ink),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Tx(
-            p == null
-                ? 'Sin plan de pelea: estudia al rival y elige uno.'
-                : 'Plan: ${nombreDelPlan(p).toLowerCase()} · $dias días trabajado${hecho ? '' : ' (aún verde)'}',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTheme.body(size: 12, color: p == null ? AppColors.warning : AppColors.text),
-          ),
-        ),
-        const Icon(Icons.chevron_right, size: 18, color: AppColors.muted),
-      ]),
-    );
-  }
-
-  /// El presupuesto del campamento (lib/campamento_de_elite.dart).
-  Widget _lineaDelCampamento() {
-    final m = widget.manager;
-    final NivelDeCampamento n = m.nivelDelCampamento;
-    final int dias = (m.scheduledFight?.avancesConCampamento ?? 0) * 2;
-    final bool hecho = (m.scheduledFight?.avancesConCampamento ?? 0) >= kAvancesParaElCampamento;
-    final bool puedeSubir = n != NivelDeCampamento.total;
-    return Pressable(
-      key: const Key('lineaCampamento'),
-      onTap: puedeSubir ? _elegirCampamento : null,
-      scale: 0.99,
-      child: Row(children: [
-        Icon(Icons.groups, size: 16, color: n == NivelDeCampamento.casa ? AppColors.muted : AppColors.gold),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Tx(
-            n == NivelDeCampamento.casa
-                ? 'Campamento con lo de casa. ¿Traer sparrings y equipo?'
-                : '${nombreDelNivel(n)} · $dias días trabajado${hecho ? '' : ' (aún verde)'}',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTheme.body(size: 12, color: n == NivelDeCampamento.casa ? AppColors.text : AppColors.gold),
-          ),
-        ),
-        if (puedeSubir) const Icon(Icons.chevron_right, size: 18, color: AppColors.muted),
-      ]),
-    );
   }
 
   /// Elegir cuánto se gasta en preparar la pelea. Solo se sube: lo pagado,

@@ -94,13 +94,28 @@ Future<void> _alCentro(WidgetTester t, Finder f) async {
   await t.pump();
 }
 
-/// Los detalles de la pelea en el campamento van plegados: se despliegan.
-Future<void> _desplegarCamp(WidgetTester t) async {
+/// Lo de la pelea firmada vive en el centro de prepelea: se abre desde el
+/// campamento y, si se pide, se va a una de sus pestañas.
+Future<void> _desplegarCamp(WidgetTester t, {String? pestana}) async {
   final f = find.byKey(const Key('detallesDelCamp'));
   await _alCentro(t, f);
   await t.pump(const Duration(milliseconds: 300));
   await t.tap(f);
-  await t.pump(const Duration(milliseconds: 400));
+  for (int i = 0; i < 6; i++) {
+    await t.pump(const Duration(milliseconds: 150));
+  }
+  if (pestana != null) {
+    await t.tap(find.byKey(Key('prepelea_$pestana')));
+    await t.pump(const Duration(milliseconds: 300));
+  }
+}
+
+/// Cierra el centro de prepelea.
+Future<void> _cerrarPrepelea(WidgetTester t) async {
+  await t.tap(find.byKey(const Key('cerrarPrepelea')));
+  for (int i = 0; i < 6; i++) {
+    await t.pump(const Duration(milliseconds: 150));
+  }
 }
 
 /// La lista de la pestaña del establo, para desplazarse por ella.
@@ -327,7 +342,7 @@ void main() {
     final m = _mgr(liga: 'ONI');
     m.scheduledFight = ScheduledFight(_f('Rival Plan', rank: 4), m.week + 10, m.month, m.year, 60000);
     await _montar(t, m);
-    await _desplegarCamp(t);
+    await _desplegarCamp(t, pestana: 'preparacion');
     expect(find.textContaining('Sin plan de pelea'), findsOneWidget);
     await _foto(t, 'tanda3_2_campamento');
     await _alCentro(t, find.textContaining('Sin plan de pelea'));
@@ -715,11 +730,12 @@ void main() {
     m.fatigue = 44;
     m.scheduledFight = ScheduledFight(_f('Rival', rank: 4), m.week + 4, m.month, m.year, 900);
     await _montar(t, m);
-    await _desplegarCamp(t);
-    expect(find.textContaining('Llegarías: cargado'), findsOneWidget);
-    await _alCentro(t, find.textContaining('Llegarías'));
-    await t.pump(const Duration(milliseconds: 300));
+    expect(find.textContaining('llegarías cargado'), findsOneWidget);
+    await _desplegarCamp(t, pestana: 'preparacion');
+    // El titular del medidor y su franja encendida.
+    expect(find.text('CARGADO'), findsNWidgets(2));
     await _foto(t, 'tanda5_1_llegada');
+    await _cerrarPrepelea(t);
 
     expect(m.candidatosAAhijadoAhora, isNotEmpty);
     await _pestana(t, 'GIMNASIO');
@@ -1151,11 +1167,10 @@ void main() {
     final m = _mgr();
     m.scheduledFight = ScheduledFight(_f('Rival Del Campamento', rank: 4), m.week + 12, m.month, m.year, 60000);
     await _montar(t, m);
-    await _desplegarCamp(t);
-    await t.scrollUntilVisible(find.textContaining('Los expertos'), 300, scrollable: find.byType(Scrollable).last);
-    await t.pump(const Duration(milliseconds: 300));
+    await _desplegarCamp(t, pestana: 'preparacion');
     await _foto(t, 'tanda10_1_inicio');
     await _alCentro(t, find.textContaining('Irse fuera'));
+    await t.pump(const Duration(milliseconds: 300));
     await t.tap(find.textContaining('Irse fuera'));
     for (int i = 0; i < 8; i++) {
       await t.pump(const Duration(milliseconds: 150));
@@ -1167,12 +1182,16 @@ void main() {
       await t.pump(const Duration(milliseconds: 150));
     }
     expect(m.campamentoFuera, DestinoDeCampamento.tailandia);
-    await _alCentro(t, find.textContaining('Los expertos'));
-    await t.tap(find.textContaining('Los expertos'));
-    for (int i = 0; i < 8; i++) {
-      await t.pump(const Duration(milliseconds: 150));
+    expect(find.text('Tailandia'), findsWidgets);
+    // El aviso de arriba tapa las pestañas hasta que se va.
+    for (int i = 0; i < 40; i++) {
+      await t.pump(const Duration(milliseconds: 250));
     }
-    expect(find.text('LOS EXPERTOS'), findsOneWidget);
+    await t.tap(find.byKey(const Key('prepelea_noche')));
+    await t.pump(const Duration(milliseconds: 300));
+    await t.scrollUntilVisible(find.byKey(const Key('expertosPrepelea')), 300,
+        scrollable: find.descendant(of: find.byType(CustomScrollView), matching: find.byType(Scrollable)).first);
+    await t.pump(const Duration(milliseconds: 300));
     await _foto(t, 'tanda10_3_expertos');
   });
 

@@ -675,10 +675,10 @@ final List<PasoTutorial> kGuionDelTutorial = [
     pestana: 0,
     ancla: AnclaTutorial.detalles,
     titulo: 'Cómo llegas',
-    cuerpo: 'Aquí se ve cómo llegarías hoy. Ábrelo para irte de campamento fuera, leer a los expertos o elegir un plan '
-        'de pelea.',
-    cuerpoEntrenador: 'Aquí se ve cómo llegaría hoy tu pupilo. Ábrelo para irte de campamento fuera, leer a los expertos '
-        'o elegir un plan de pelea.',
+    cuerpo: 'Aquí se ve cómo llegarías hoy. Ábrelo: el centro de prepelea tiene al rival, tu plan de pelea, el '
+        'campamento y la noche, con los expertos.',
+    cuerpoEntrenador: 'Aquí se ve cómo llegaría hoy tu pupilo. Ábrelo: el centro de prepelea tiene al rival, el plan de '
+        'pelea, el campamento y la noche, con los expertos.',
   ),
   PasoTutorial(
     id: 'campAvanzar',

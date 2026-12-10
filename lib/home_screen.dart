@@ -74,6 +74,7 @@ import 'lesion_pelea.dart';
 import 'estadisticas.dart';
 import 'pospelea.dart';
 import 'widgets/pospelea_ui.dart';
+import 'widgets/prepelea_ui.dart';
 import 'grand_prix.dart';
 import 'reality.dart';
 import 'boxeo.dart';
@@ -123,6 +124,7 @@ part 'home/tab_gym.dart';
 part 'home/tab_ranking.dart';
 part 'home/tarjetas.dart';
 part 'home/resultado.dart';
+part 'home/prepelea.dart';
 part 'home/movil.dart';
 part 'home/app_patrimonio.dart';
 IconData facilityIconData(String iconName) {
@@ -308,9 +310,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // Estado del training camp semana a semana
   String _campAction = 'train'; // 'train' | 'sparring' | 'rest'
 
-  /// Los detalles de la pelea en el campamento (llegada, campamento fuera,
-  /// expertos, plan, rivalidad, la noche), plegados por defecto.
-  bool _detallesDelCamp = false;
+  /// El rival cuyo estudio completo se ha abierto con un anuncio: queda abierto
+  /// hasta la pelea (home/prepelea.dart).
+  String? _fichaDelRivalVista;
   Set<String> get _campTrainSubSkills => widget.manager.campTrainSkills;
   SparringPartner? _campSparringPartner;
 

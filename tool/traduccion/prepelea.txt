@@ -1,0 +1,185 @@
+# El centro de prepelea (lib/home/prepelea.dart, lib/widgets/prepelea_ui.dart)
+
+ES: Aquí se ve cómo llegarías hoy. Ábrelo: el centro de prepelea tiene al rival, tu plan de pelea, el campamento y la noche, con los expertos.
+EN: This shows how you'd arrive today. Open it: the pre-fight centre has your opponent, your game plan, the camp and the night, with the experts.
+PT: Aqui se vê como você chegaria hoje. Abra: a central pré-luta tem o rival, seu plano de luta, o camp e a noite, com os especialistas.
+
+ES: Aquí se ve cómo llegaría hoy tu pupilo. Ábrelo: el centro de prepelea tiene al rival, el plan de pelea, el campamento y la noche, con los expertos.
+EN: This shows how your fighter would arrive today. Open it: the pre-fight centre has the opponent, the game plan, the camp and the night, with the experts.
+PT: Aqui se vê como seu pupilo chegaria hoje. Abra: a central pré-luta tem o rival, o plano de luta, o camp e a noite, com os especialistas.
+
+ES: Ya no tienes esta pelea firmada.
+EN: This fight is no longer signed.
+PT: Você não tem mais esta luta assinada.
+
+ES: CENTRO DE PREPELEA
+EN: PRE-FIGHT CENTRE
+PT: CENTRAL PRÉ-LUTA
+
+ES: Centro de prepelea
+EN: Pre-fight centre
+PT: Central pré-luta
+
+ES: PREPELEA
+EN: PRE-FIGHT
+PT: PRÉ-LUTA
+
+ES: Tu plan
+EN: Your plan
+PT: Seu plano
+
+ES: La noche
+EN: Fight night
+PT: A noite
+
+ES: El estudio completo
+EN: The full study
+PT: O estudo completo
+
+ES: Estudio completo del rival
+EN: Full study of the opponent
+PT: Estudo completo do rival
+
+ES: Todos sus números frente a los tuyos, cómo gana, cómo pierde y quién lleva su esquina. Queda abierto hasta la pelea.
+EN: All his numbers against yours, how he wins, how he loses and who runs his corner. It stays open until the fight.
+PT: Todos os números dele contra os seus, como vence, como perde e quem comanda o corner. Fica aberto até a luta.
+
+ES: Sus últimas peleas
+EN: His last fights
+PT: Suas últimas lutas
+
+ES: Tus decisiones
+EN: Your decisions
+PT: Suas decisões
+
+ES: Plan de pelea
+EN: Game plan
+PT: Plano de luta
+
+ES: Sin plan de pelea
+EN: No game plan
+PT: Sem plano de luta
+
+ES: Estudia al rival y elige por dónde atacarle.
+EN: Study the opponent and choose where to attack him.
+PT: Estude o rival e escolha por onde atacá-lo.
+
+ES: {0} días trabajado{1}
+EN: {0} days of work{1}
+PT: {0} dias trabalhados{1}
+
+ES: Dónde te preparas
+EN: Where you train
+PT: Onde você se prepara
+
+ES: Campamento en casa
+EN: Camp at home
+PT: Camp em casa
+
+ES: El cardio sube más.
+EN: Cardio improves faster.
+PT: O cardio sobe mais.
+
+ES: {0} rinde un {1}% más.
+EN: {0} improves {1}% more.
+PT: {0} rende {1}% a mais.
+
+ES: ¿Irse fuera a prepararla?
+EN: Go abroad to prepare?
+PT: Ir para fora se preparar?
+
+ES: Equipo del campamento
+EN: Camp team
+PT: Equipe do camp
+
+ES: Lo de casa
+EN: Home setup
+PT: O de casa
+
+ES: ¿Traer sparrings y equipo?
+EN: Bring in sparring partners and staff?
+PT: Trazer sparrings e equipe?
+
+ES: Contigo
+EN: With you
+PT: Com você
+
+ES: Con él
+EN: With him
+PT: Com ele
+
+ES: EL PÚBLICO
+EN: THE CROWD
+PT: O PÚBLICO
+
+ES: Tu hora
+EN: Your time zone
+PT: Seu fuso
+
+ES: DIFERENCIA HORARIA
+EN: TIME DIFFERENCE
+PT: FUSO HORÁRIO
+
+ES: ALTITUD
+EN: ALTITUDE
+PT: ALTITUDE
+
+ES: TU BOLSA
+EN: YOUR PURSE
+PT: SUA BOLSA
+
+ES: LA FECHA
+EN: THE DATE
+PT: A DATA
+
+ES: Partes como favorito: {0} de {1} van contigo.
+EN: You're the favourite: {0} of {1} pick you.
+PT: Você é o favorito: {0} de {1} estão com você.
+
+ES: Los expertos, partidos por la mitad.
+EN: The experts are split down the middle.
+PT: Os especialistas, divididos ao meio.
+
+ES: Parte como favorito: {0} de {1} van con {2}.
+EN: He's the favourite: {0} of {1} pick {2}.
+PT: Ele é o favorito: {0} de {1} estão com {2}.
+
+ES: LLEGARÍAS
+EN: YOU'D ARRIVE
+PT: VOCÊ CHEGARIA
+
+ES: FATIGA
+EN: FATIGUE
+PT: FADIGA
+
+ES: El golpeo
+EN: Striking
+PT: A trocação
+
+ES: La lucha
+EN: Wrestling
+PT: A luta agarrada
+
+ES: El jiu-jitsu
+EN: Jiu-jitsu
+PT: O jiu-jítsu
+
+ES: La defensa
+EN: Defence
+PT: A defesa
+
+ES: Sin efecto
+EN: No effect
+PT: Sem efeito
+
+ES: Llegas antes
+EN: Arriving early
+PT: Chega antes
+
+ES: Se nota
+EN: You'll feel it
+PT: Vai pesar
+
+ES: EL VIAJE
+EN: THE TRIP
+PT: A VIAGEM
