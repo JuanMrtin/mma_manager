@@ -42,6 +42,19 @@ void aLaVista(BuildContext ctx, {double margen = 12}) {
   });
 }
 
+/// Lo mismo que [aLaVista] para algo que quizá no está construido (una fila de
+/// una lista perezosa): se da dónde empieza y dónde acaba en la página.
+void aLaFranja(ScrollPosition p, double inicio, double fin, BuildContext ctx, {double margen = 12}) {
+  if (Tutorial.instancia.activo || !p.hasContentDimensions || !p.hasViewportDimension) return;
+  final double principio = inicio - margen;
+  final double hasta = fin + margen - p.viewportDimension;
+  if (p.pixels > principio) {
+    _mover(p, principio, ctx);
+  } else if (p.pixels < hasta) {
+    _mover(p, math.min(principio, hasta), ctx);
+  }
+}
+
 /// Al principio de la página de [c].
 void alPrincipio(ScrollController c, BuildContext ctx) {
   WidgetsBinding.instance.addPostFrameCallback((_) {

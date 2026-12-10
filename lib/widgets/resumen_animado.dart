@@ -18,6 +18,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import '../firma.dart';
@@ -57,6 +58,35 @@ class ResumenAnimado extends StatefulWidget {
       this.arma,
       this.avance,
       this.cerrarSolo = false});
+
+  /// A medio ritmo: 30 fotogramas por segundo, uno cada dos refrescos de la
+  /// pantalla. Cada luchador son cientos de trazados que cambian en cada
+  /// fotograma; en un móvil que no llega a pintarlos a 60, el vídeo iba a
+  /// tirones (unos fotogramas a tiempo y otros no). A 30 fijos se ve seguido.
+  /// Lo decide [_medir] con lo que tarda de verdad este aparato, y se queda así
+  /// el resto de la sesión.
+  static bool aMedioRitmo = false;
+
+  /// Lo que tarda en hacerse un fotograma del vídeo a ritmo entero, para
+  /// decidir. En microsegundos, el peor de construir y pintar.
+  static final List<int> _muestras = [];
+
+  /// Con cuántos fotogramas se decide, y cuánto puede tardar uno para que el
+  /// ritmo entero se sostenga (un poco menos de los 16,7 ms de cada refresco).
+  static const int _muestrasParaDecidir = 40;
+  static const int _tope = 15000;
+
+  static void _medir(List<ui.FrameTiming> ts) {
+    if (aMedioRitmo) return;
+    for (final t in ts) {
+      _muestras.add(max(t.buildDuration.inMicroseconds, t.rasterDuration.inMicroseconds));
+    }
+    if (_muestras.length < _muestrasParaDecidir) return;
+    // Si uno de cada cuatro no llega, a medio ritmo.
+    final int lentos = _muestras.where((m) => m > _tope).length;
+    if (lentos * 4 > _muestras.length) aMedioRitmo = true;
+    _muestras.clear();
+  }
 
   /// Lo que se queda en pantalla el final de un momento que se cierra solo,
   /// para que se lea el rótulo; con "reducir movimiento", la foto entera.
@@ -2191,6 +2221,15 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
   /// El cierre solo, en automático ([ResumenAnimado.cerrarSolo]).
   Timer? _cierre;
 
+  /// A medio ritmo, cuándo empezó el momento (el reloj es el de los refrescos
+  /// de la pantalla, así cada fotograma cae a su hora) y la espera hasta el
+  /// refresco que toca (ver [ResumenAnimado.aMedioRitmo]). [_vuelta] sube con
+  /// cada momento que empieza: lo pedido para uno anterior ya no hace nada.
+  Duration? _inicio;
+  Timer? _pulso;
+  int _vuelta = 0;
+  bool _midiendo = false;
+
   void _cerrarEn(Duration espera) {
     if (!widget.cerrarSolo) return;
     _cierre?.cancel();
@@ -2232,17 +2271,62 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
 
   void _empezar() {
     _tAntes = 0;
+    _pulso?.cancel();
+    final int vuelta = ++_vuelta;
+    _c.duration = Duration(milliseconds: _guiones[_i].ms);
+    if (!ResumenAnimado.aMedioRitmo) {
+      // A ritmo entero se mide cuánto tarda cada fotograma, por si no llega.
+      if (!_midiendo && !kIsWeb) {
+        _midiendo = true;
+        SchedulerBinding.instance.addTimingsCallback(ResumenAnimado._medir);
+      }
+      _c.forward(from: 0).whenComplete(() {
+        if (vuelta == _vuelta) _alAcabar();
+      });
+      return;
+    }
     _c
-      ..duration = Duration(milliseconds: _guiones[_i].ms)
-      ..forward(from: 0).whenComplete(() {
-        if (!mounted || _quieto) return;
-        if (_i < widget.momentos.length - 1) {
-          setState(() => _i++);
-          _empezar();
+      ..stop()
+      ..value = 0;
+    _inicio = null;
+    _pulsar(vuelta);
+  }
+
+  /// Treinta por segundo: se espera casi lo que dura un fotograma de esos y
+  /// se pide el siguiente, que llega con el refresco de la pantalla que cae a
+  /// su hora (a 60 Hz, uno de cada dos; a 120, uno de cada cuatro). Así no se
+  /// pide ninguno en medio, y lo que ya está en pantalla no se vuelve a pintar.
+  void _pulsar(int vuelta) {
+    final double hz = View.maybeOf(context)?.display.refreshRate ?? 60;
+    final double refresco = 1000 / (hz.isFinite && hz >= 30 ? hz : 60);
+    final int espera = (1000 / 30 - refresco * 0.6).round().clamp(1, 33);
+    _pulso = Timer(Duration(milliseconds: espera), () {
+      if (!mounted || vuelta != _vuelta || _quieto) return;
+      SchedulerBinding.instance.scheduleFrameCallback((Duration ahora) {
+        if (!mounted || vuelta != _vuelta || _quieto) return;
+        // El primero que se pide sale ya un refresco y pico después de abrir.
+        final Duration inicio = _inicio ??= ahora - const Duration(milliseconds: 33);
+        final int total = _c.duration!.inMicroseconds;
+        final double v = total <= 0 ? 1 : ((ahora - inicio).inMicroseconds / total).clamp(0.0, 1.0);
+        _c.value = v;
+        if (v >= 1) {
+          _alAcabar();
         } else {
-          _cerrarEn(ResumenAnimado.esperaAlCerrarSolo);
+          _pulsar(vuelta);
         }
       });
+      SchedulerBinding.instance.scheduleFrame();
+    });
+  }
+
+  void _alAcabar() {
+    if (!mounted || _quieto) return;
+    if (_i < widget.momentos.length - 1) {
+      setState(() => _i++);
+      _empezar();
+    } else {
+      _cerrarEn(ResumenAnimado.esperaAlCerrarSolo);
+    }
   }
 
   /// Los sonidos y la vibración, al cruzar su instante.
@@ -2292,6 +2376,9 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
   @override
   void dispose() {
     _cierre?.cancel();
+    _pulso?.cancel();
+    _vuelta++;
+    if (_midiendo) SchedulerBinding.instance.removeTimingsCallback(ResumenAnimado._medir);
     _c.dispose();
     super.dispose();
   }

@@ -81,6 +81,16 @@ class NarradorDelMinuto {
 
   NarradorDelMinuto([Random? r]) : _r = r ?? Random(), _v = Variador.suelto(r);
 
+  /// Lo que ya se ha dicho del daño ("a-cabeza", "b-piernas"...): una vez.
+  final Set<String> _danoDicho = {};
+
+  /// Golpes limpios de A menos los de B en los minutos anteriores, el último
+  /// al final: para ver cuándo cambia la pelea.
+  final List<int> _ventajas = [];
+
+  /// Cómo estaba todo al empezar el asalto: para su resumen.
+  FotoDelMinuto? _alEmpezarElAsalto;
+
   /// Las palabras con las que el motor cuenta un derribo o que alguien se
   /// levanta: si ya lo dice, no se repite. La narración del motor sale
   /// siempre en español (se traduce al pintarla).
@@ -106,8 +116,11 @@ class NarradorDelMinuto {
     required String textoDelMotor,
     bool boxeo = false,
     bool kick = false,
+    Tactic tacticaA = Tactic.balanced,
+    Tactic tacticaB = Tactic.balanced,
   }) {
     final bool mma = !boxeo && !kick;
+    if (antes.minuto == 1 || _alEmpezarElAsalto?.asalto != antes.asalto) _alEmpezarElAsalto = antes;
     final String na = a.name, nb = b.name;
     final List<String> lineasDelMotor = [
       for (final String l in textoDelMotor.split('\n'))
@@ -206,12 +219,55 @@ class NarradorDelMinuto {
     golpes.shuffle(_r);
     previo.addAll(golpes);
 
+    // Lo que pidió la esquina, de vez en cuando, si se pelea de pie.
+    if (e0 == FightState.standing && previo.length < 3 && _p(0.3)) {
+      final List<(String, TipoDeLinea, int)> planes = [
+        if (_plan(tacticaA, mma) case final String c) (_frase(c, [na, nb]), TipoDeLinea.estudio, 1),
+        if (_plan(tacticaB, mma) case final String c) (_frase(c, [nb, na]), TipoDeLinea.estudio, -1),
+      ];
+      if (planes.isNotEmpty) previo.insert(0, planes[_r.nextInt(planes.length)]);
+    }
+
+    // Cambia la pelea: quien llevaba dos minutos recibiendo da la vuelta.
+    final int ventaja = dA - dB;
+    if (_ventajas.length >= 2 && !acabada && !enSuelo && !suelo1) {
+      final int antesDos = _ventajas[_ventajas.length - 1] + _ventajas[_ventajas.length - 2];
+      final bool reaccionaA = antesDos <= -6 && ventaja >= 4;
+      final bool reaccionaB = antesDos >= 6 && ventaja <= -4;
+      if ((reaccionaA || reaccionaB) && _p(0.8)) {
+        // Antes de sus golpes, que son los que lo cuentan.
+        previo.insert(previo.length - golpes.length,
+            (_frase('n.remonta', reaccionaA ? [na, nb] : [nb, na]), TipoDeLinea.golpe, reaccionaA ? 1 : -1));
+      }
+    }
+    _ventajas.add(ventaja);
+
     // Se levanta sin que el motor lo diga.
     // (Al acabar el asalto se vuelve de pie sin que nadie se levante.)
     final bool otroAsalto = e.currentRound != antes.asalto;
     if (suelo0 && !suelo1 && !acabada && !otroAsalto && !_diceQueSeLevanta.hasMatch(motor)) {
       final bool abajoA = !antes.iniciativaA;
       despues.add((_frase('n.arriba', [abajoA ? na : nb]), TipoDeLinea.suelo, abajoA ? 1 : -1));
+    }
+
+    // El daño que se acumula: cuando una barra baja de su raya (la cabeza,
+    // de la mitad; el cuerpo y las piernas, que bajan menos, del 70), se dice
+    // una vez. Solo uno por minuto, el de quien más lo sufre.
+    if (!acabada) {
+      final List<(String, double, String, String, int)> zonas = [
+        ('a-cabeza', a.currentHeadHealth / 50, 'n.dano.cabeza', na, -1),
+        ('a-cuerpo', a.currentBodyHealth / 70, 'n.dano.cuerpo', na, -1),
+        if (!boxeo) ('a-piernas', a.currentLegHealth / 70, 'n.dano.piernas', na, -1),
+        ('b-cabeza', b.currentHeadHealth / 50, 'n.dano.cabeza', nb, 1),
+        ('b-cuerpo', b.currentBodyHealth / 70, 'n.dano.cuerpo', nb, 1),
+        if (!boxeo) ('b-piernas', b.currentLegHealth / 70, 'n.dano.piernas', nb, 1),
+      ]..sort((x, y) => x.$2.compareTo(y.$2));
+      for (final (String id, double salud, String clave, String quien, int lado) in zonas) {
+        if (salud >= 1 || _danoDicho.contains(id)) continue;
+        _danoDicho.add(id);
+        despues.add((_frase(clave, [quien, quien == na ? nb : na]), TipoDeLinea.ambiente, lado));
+        break;
+      }
     }
 
     // El ambiente, si la pelea sigue: uno como mucho.
@@ -233,8 +289,9 @@ class NarradorDelMinuto {
       if (ambiente.isNotEmpty) despues.add(ambiente[_r.nextInt(ambiente.length)]);
     }
 
-    // Tres líneas al menos: si el minuto ha dado poco, se mide.
-    if (!acabada && previo.length + despues.length + lineasDelMotor.length < 3 && !tranquilo) {
+    // Tres líneas al menos: si el minuto ha dado poco, se mide (o se trabaja
+    // en el clinch o en el suelo). El banco no repite la frase.
+    for (int k = 0; k < 2 && !acabada && previo.length + despues.length + lineasDelMotor.length < 3; k++) {
       previo.insert(0, relleno()!);
     }
 
@@ -249,10 +306,17 @@ class NarradorDelMinuto {
       }
     }
 
+    // Se acaba el asalto (y la pelea sigue): sus números, al final.
+    final FotoDelMinuto? inicio = _alEmpezarElAsalto;
+    final (String, TipoDeLinea, int)? resumen = otroAsalto && !acabada && inicio != null
+        ? _resumen(antes.asalto, inicio, e, na, nb, mma)
+        : null;
+
     final List<(String, TipoDeLinea, int)> todas = [
       ...previo,
       for (final String l in lineasDelMotor) (l, TipoDeLinea.motor, 0),
       ...despues,
+      ?resumen,
     ];
 
     // Los segundos, en orden. Si la pelea acabó en este minuto, lo último
@@ -260,6 +324,7 @@ class NarradorDelMinuto {
     final int tope = acabada && e.segundoFinal > 0 ? ((e.segundoFinal - 1) % 60).clamp(4, 59) : 58;
     final List<int> segundos = [for (int i = 0; i < todas.length; i++) 2 + _r.nextInt(max(1, tope - 2))]..sort();
     if (acabada && e.segundoFinal > 0 && segundos.isNotEmpty) segundos[segundos.length - 1] = tope;
+    if (resumen != null) segundos[segundos.length - 1] = 59;
     for (int i = 1; i < segundos.length; i++) {
       if (segundos[i] <= segundos[i - 1]) segundos[i] = min(59, segundos[i - 1] + 1);
     }
@@ -298,6 +363,25 @@ class NarradorDelMinuto {
       _ => mucho ? 'n.cabeza.mucho' : 'n.cabeza.poco',
     };
     return (_frase(clave, args), TipoDeLinea.golpe, lado);
+  }
+
+  /// La clave de lo que pidió la esquina con [t], si pide algo.
+  static String? _plan(Tactic t, bool mma) => switch (t) {
+    Tactic.seekKnockout => 'n.plan.presion',
+    Tactic.takedownHeavy when mma => 'n.plan.derribo',
+    Tactic.keepDistance => 'n.plan.distancia',
+    _ => null,
+  };
+
+  /// Los números del asalto [asalto], de [inicio] a ahora.
+  (String, TipoDeLinea, int) _resumen(int asalto, FotoDelMinuto inicio, FightEngine e, String na, String nb, bool mma) {
+    final int gA = e.sigStrikesA - inicio.golpesA, gB = e.sigStrikesB - inicio.golpesB;
+    final int tA = e.takedownsA - inicio.derribosA, tB = e.takedownsB - inicio.derribosB;
+    final List<String> args = ['$asalto', na, '$gA', nb, '$gB'];
+    final String texto = mma && tA + tB > 0
+        ? _frase('n.resumen.derribos', [...args, '$tA', '$tB'])
+        : _frase('n.resumen', args);
+    return (texto, TipoDeLinea.ambiente, gA > gB ? 1 : (gB > gA ? -1 : 0));
   }
 
   static bool _esSuelo(FightState s) => s != FightState.standing && s != FightState.clinch;

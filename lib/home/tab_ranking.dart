@@ -13,6 +13,7 @@ extension _TabRanking on _HomeScreenState {
     final liga = _selectedRankLeague!;
     final campeon = m.getChampion(liga.acronym, f.weightClass);
     final ranking = m.getLeagueRanking(liga);
+    final List<Fighter> filas = ranking.where((x) => x.rank != 0).toList();
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       TutorialAncla(
@@ -32,94 +33,120 @@ extension _TabRanking on _HomeScreenState {
         ),
       ),
       Expanded(
-        child: ListView(
+        // Solo se construyen las filas que se ven: la plantilla de una grande
+        // pasa de cincuenta y montarla entera costaba un tirón al entrar.
+        child: CustomScrollView(
           // Otra liga, desde arriba.
           key: ValueKey('ranking-${liga.acronym}'),
           controller: _desliza[3],
-          cacheExtent: 1200,
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 20),
-          children: [
-            if (m.mercadoVivo && m.movimientosDelMercado.isNotEmpty) _tarjetaMercado(),
-            Tx(liga.name.toUpperCase(),
-                maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 22)),
-            const SizedBox(height: 2),
-            Tx('${nombrePeso(f.weightClass)}  ·  ${liga.region}',
-                maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: AppTheme.body(size: 12, color: AppColors.muted)),
-            // También clasificado en otra categoría de esta liga.
-            if (m.otrosRankings().isNotEmpty && m.currentLeague?.acronym == liga.acronym)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Tx('También: ${m.otrosRankings().join('  ·  ')}',
-                    style: AppTheme.body(size: 12, color: AppColors.gold)),
-              ),
-            const SizedBox(height: AppSpace.md),
-            if (ranking.any((x) => x.name == f.name && x.rank != 0)) ...[
-              GhostButton(
-                key: const Key('irAMiPuesto'),
-                label: 'Ir a mi puesto',
-                icon: Icons.my_location,
-                height: 42,
-                color: AppTheme.skin.ink,
-                onPressed: () {
-                  final BuildContext? c = _miFila.currentContext;
-                  if (c != null) aLaVista(c, margen: 90);
-                },
-              ),
-              const SizedBox(height: AppSpace.sm),
-            ],
-            FilaLinea(
-              titulo: 'Libra por libra',
-              icono: Icons.public,
-              color: AppTheme.skin.ink,
-              margin: const EdgeInsets.only(bottom: AppSpace.sm),
-              onTap: _abrirLibraPorLibra,
-            ),
-            FilaLinea(
-              titulo: 'Récords de ${liga.siglas}',
-              icono: Icons.menu_book,
-              color: AppColors.gold,
-              margin: const EdgeInsets.only(bottom: AppSpace.md),
-              onTap: () => _abrirRecords(liga),
-            ),
-            if (campeon != null)
-              TutorialAncla(
-                AnclaTutorial.ranking,
-                margen: kMargenDeTarjeta,
-                child: _tarjetaCampeon(campeon, liga, f,
-                    ficha: ranking.where((x) => x.name == campeon.fighterName).firstOrNull),
-              ),
-            if (campeon != null)
-              FilaLinea(
-                titulo: 'Historia del cinturón',
-                icono: Icons.history_edu,
-                color: AppColors.gold,
-                margin: const EdgeInsets.only(bottom: AppSpace.md),
-                onTap: () => _abrirHistoriaCinturon(liga, f),
-              ),
-            if (liga.acronym == 'DWC')
-              ..._panelContender(f)
-            else if (ranking.isEmpty)
-              OctaCard(
-                child: EmptyNote(
-                  icono: Icons.leaderboard,
-                  texto: liga.acronym == 'IMAF'
-                      ? 'Esta competición no tiene ranking: se entra por invitación.'
-                      : 'No hay peleadores en esta liga para tu categoría.',
+          cacheExtent: 600,
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+              sliver: SliverList.list(children: [
+                if (m.mercadoVivo && m.movimientosDelMercado.isNotEmpty) _tarjetaMercado(),
+                Tx(liga.name.toUpperCase(),
+                    maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 22)),
+                const SizedBox(height: 2),
+                Tx('${nombrePeso(f.weightClass)}  ·  ${liga.region}',
+                    maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: AppTheme.body(size: 12, color: AppColors.muted)),
+                // También clasificado en otra categoría de esta liga.
+                if (m.otrosRankings().isNotEmpty && m.currentLeague?.acronym == liga.acronym)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Tx('También: ${m.otrosRankings().join('  ·  ')}',
+                        style: AppTheme.body(size: 12, color: AppColors.gold)),
+                  ),
+                const SizedBox(height: AppSpace.md),
+                if (ranking.any((x) => x.name == f.name && x.rank != 0)) ...[
+                  GhostButton(
+                    key: const Key('irAMiPuesto'),
+                    label: 'Ir a mi puesto',
+                    icon: Icons.my_location,
+                    height: 42,
+                    color: AppTheme.skin.ink,
+                    onPressed: () => _irAMiPuesto(filas.indexWhere((x) => x.name == f.name)),
+                  ),
+                  const SizedBox(height: AppSpace.sm),
+                ],
+                FilaLinea(
+                  titulo: 'Libra por libra',
+                  icono: Icons.public,
+                  color: AppTheme.skin.ink,
+                  margin: const EdgeInsets.only(bottom: AppSpace.sm),
+                  onTap: _abrirLibraPorLibra,
                 ),
-              )
-            else
-              OctaCard(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-                child: Column(children: [
-                  // La plantilla entera: antes se cortaba en 40.
-                  for (final p in ranking.where((x) => x.rank != 0)) _filaRanking(p, f, liga),
-                ]),
+                FilaLinea(
+                  titulo: 'Récords de ${liga.siglas}',
+                  icono: Icons.menu_book,
+                  color: AppColors.gold,
+                  margin: const EdgeInsets.only(bottom: AppSpace.md),
+                  onTap: () => _abrirRecords(liga),
+                ),
+                if (campeon != null)
+                  TutorialAncla(
+                    AnclaTutorial.ranking,
+                    margen: kMargenDeTarjeta,
+                    child: _tarjetaCampeon(campeon, liga, f,
+                        ficha: ranking.where((x) => x.name == campeon.fighterName).firstOrNull),
+                  ),
+                if (campeon != null)
+                  FilaLinea(
+                    titulo: 'Historia del cinturón',
+                    icono: Icons.history_edu,
+                    color: AppColors.gold,
+                    margin: const EdgeInsets.only(bottom: AppSpace.md),
+                    onTap: () => _abrirHistoriaCinturon(liga, f),
+                  ),
+                if (liga.acronym == 'DWC')
+                  ..._panelContender(f)
+                else if (ranking.isEmpty)
+                  OctaCard(
+                    child: EmptyNote(
+                      icono: Icons.leaderboard,
+                      texto: liga.acronym == 'IMAF'
+                          ? 'Esta competición no tiene ranking: se entra por invitación.'
+                          : 'No hay peleadores en esta liga para tu categoría.',
+                    ),
+                  ),
+              ]),
+            ),
+            if (liga.acronym != 'DWC' && filas.isNotEmpty)
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, AppSpace.md),
+                sliver: DecoratedSliver(
+                  decoration: AppTheme.panel(),
+                  sliver: SliverPadding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+                    // La plantilla entera: antes se cortaba en 40. Todas las
+                    // filas miden lo mismo (la de muestra lo mide con el texto
+                    // del móvil), y así se sabe dónde está cada una sin montarla.
+                    sliver: SliverPrototypeExtentList.builder(
+                      key: _listaRanking,
+                      prototypeItem: _filaRanking(filas.first, f, liga, muestra: true),
+                      itemCount: filas.length,
+                      itemBuilder: (_, i) => _filaRanking(filas[i], f, liga),
+                    ),
+                  ),
+                ),
               ),
+            const SliverToBoxAdapter(child: SizedBox(height: 20)),
           ],
         ),
       ),
     ]);
+  }
+
+  /// Lleva a la fila [i] del ranking aunque no esté construida.
+  void _irAMiPuesto(int i) {
+    final RenderObject? r = _listaRanking.currentContext?.findRenderObject();
+    final ScrollController c = _desliza[3];
+    if (i < 0 || r is! RenderSliverFixedExtentBoxAdaptor || !r.attached || !c.hasClients) return;
+    final double? alto = r.itemExtent;
+    if (alto == null) return;
+    final double inicio = r.constraints.precedingScrollExtent + i * alto;
+    aLaFranja(c.position, inicio, inicio + alto, context, margen: 90);
   }
 
   /// La Contender no tiene plantilla: cómo se entra, cómo lo llevas tú y
@@ -458,10 +485,11 @@ extension _TabRanking on _HomeScreenState {
     );
   }
 
-  Widget _filaRanking(Fighter p, Fighter yo, League liga) {
+  /// [muestra]: la que mide la altura de todas, sin montarse en la lista.
+  Widget _filaRanking(Fighter p, Fighter yo, League liga, {bool muestra = false}) {
     final bool soyYo = p.name == yo.name;
     return Pressable(
-      key: soyYo ? _miFila : null,
+      key: soyYo && !muestra ? _miFila : null,
       scale: 0.99,
       sonido: Sfx.select,
       onTap: () => _abrirFichaPeleador(p, liga),

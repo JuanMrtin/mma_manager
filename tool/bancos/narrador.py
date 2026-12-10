@@ -343,6 +343,105 @@ b('n.esquina',
    'From the corner of {0}: "Move, don\'t stand still!"',
    'Do corner de {0}: "Se mexe, não fica parado!"'))
 
+# ── LO QUE PIDIÓ LA ESQUINA ─────────────────────────────────────────────────
+# La táctica de cada uno en ese minuto (presión, derribo, distancia).
+b('n.plan.presion',
+  ('{0} camina hacia delante sin parar: viene a por el final.',
+   '{0} keeps walking forward: he wants the finish.',
+   '{0} anda para frente sem parar: quer a finalização.'),
+  ('{0} aprieta el ritmo y no deja respirar a {1}.',
+   '{0} turns up the pace and won\'t let {1} breathe.',
+   '{0} acelera o ritmo e não deixa {1} respirar.'),
+  ('{0} carga cada mano con mala intención.',
+   '{0} loads up every punch with bad intentions.',
+   '{0} carrega cada mão com má intenção.'),
+  ('{0} encierra a {1} contra la reja y busca el golpe grande.',
+   '{0} traps {1} against the fence looking for the big shot.',
+   '{0} prende {1} na grade e procura o golpe grande.'))
+b('n.plan.derribo',
+  ('{0} baja el nivel una y otra vez: quiere la pelea en el suelo.',
+   '{0} keeps changing levels: he wants this on the ground.',
+   '{0} abaixa o nível sem parar: quer a luta no chão.'),
+  ('{0} busca las piernas de {1} en cuanto puede.',
+   '{0} goes for the legs of {1} at every chance.',
+   '{0} procura as pernas de {1} sempre que pode.'),
+  ('{0} amaga arriba para entrar abajo.',
+   '{0} feints high to shoot low.',
+   '{0} finge em cima para entrar embaixo.'))
+b('n.plan.distancia',
+  ('{0} trabaja desde fuera, con el jab y los pies.',
+   '{0} works from the outside with the jab and footwork.',
+   '{0} trabalha de fora, com o jab e os pés.'),
+  ('{0} entra, pega y sale antes de que {1} pueda contestar.',
+   '{0} steps in, scores and gets out before {1} can answer.',
+   '{0} entra, bate e sai antes que {1} possa responder.'),
+  ('{0} no deja que {1} acorte la distancia.',
+   '{0} won\'t let {1} close the distance.',
+   '{0} não deixa {1} encurtar a distância.'),
+  ('{0} gira hacia fuera y vuelve al centro: pelea de lejos.',
+   '{0} pivots out and back to the centre: fighting at range.',
+   '{0} gira para fora e volta ao centro: luta de longe.'))
+
+# ── EL DAÑO QUE SE VA ACUMULANDO ────────────────────────────────────────────
+# Una vez por peleador y zona, cuando la barra baja de la mitad.
+b('n.dano.cabeza',
+  ('{0} ya no tiene la mirada clara: los golpes en la cara le pasan factura.',
+   '{0} no longer has clear eyes: the shots to the face are adding up.',
+   '{0} já não tem o olhar limpo: os golpes no rosto cobram a conta.'),
+  ('A {0} le tiemblan un poco las piernas cuando le encuentran la cara.',
+   'The legs of {0} wobble a little every time they find his face.',
+   'As pernas de {0} tremem um pouco quando acham o rosto dele.'),
+  ('{0} tiene la cara marcada y {1} lo sabe.',
+   'The face of {0} is marked up and {1} knows it.',
+   '{0} está com o rosto marcado e {1} sabe disso.'))
+b('n.dano.cuerpo',
+  ('{0} baja los codos: el castigo al cuerpo empieza a notarse.',
+   '{0} drops the elbows: the body work is starting to tell.',
+   '{0} abaixa os cotovelos: o castigo no corpo começa a pesar.'),
+  ('{0} respira con la boca abierta después de tanto golpe al hígado.',
+   '{0} is breathing through the mouth after so many shots to the liver.',
+   '{0} respira de boca aberta depois de tanto golpe no fígado.'),
+  ('Cada golpe al cuerpo dobla un poco más a {0}.',
+   'Every body shot folds {0} a little more.',
+   'Cada golpe no corpo dobra {0} um pouco mais.'))
+b('n.dano.piernas',
+  ('{0} cojea: la pierna adelantada ya no aguanta las patadas.',
+   '{0} is limping: the lead leg can\'t take any more kicks.',
+   '{0} está mancando: a perna da frente já não aguenta os chutes.'),
+  ('{0} cambia de guardia para esconder la pierna dañada.',
+   '{0} switches stance to hide the damaged leg.',
+   '{0} troca de base para esconder a perna machucada.'),
+  ('La pierna de {0} está roja y {1} va a seguir ahí.',
+   'The leg of {0} is red and {1} will keep going there.',
+   'A perna de {0} está vermelha e {1} vai continuar ali.'),
+  ('{0} ya no apoya bien: le cuesta moverse.',
+   '{0} can\'t plant properly anymore: moving is a struggle.',
+   '{0} já não apoia direito: custa se mexer.'))
+
+# ── CAMBIA LA PELEA ─────────────────────────────────────────────────────────
+b('n.remonta',
+  ('{0} reacciona: ahora es él quien empuja.',
+   '{0} answers back: now he is the one pushing.',
+   '{0} reage: agora é ele quem empurra.'),
+  ('Cambio de guion: {0} se quita de encima a {1} y toma el mando.',
+   'Change of script: {0} shakes off {1} and takes over.',
+   'Mudança de roteiro: {0} se livra de {1} e assume o comando.'),
+  ('{0} había ido a menos y vuelve a la pelea.',
+   '{0} had been fading and is back in the fight.',
+   '{0} tinha caído de rendimento e volta para a luta.'))
+
+# ── FIN DEL ASALTO ──────────────────────────────────────────────────────────
+# Lo que dicen los contadores del asalto: el asalto, y cada uno con sus golpes
+# limpios (y derribos, si los hubo).
+b('n.resumen',
+  ('Fin del asalto {0}. Golpes limpios: {1}, {2}; {3}, {4}.',
+   'End of round {0}. Significant strikes: {1}, {2}; {3}, {4}.',
+   'Fim do round {0}. Golpes significativos: {1}, {2}; {3}, {4}.'))
+b('n.resumen.derribos',
+  ('Fin del asalto {0}. Golpes limpios: {1}, {2}; {3}, {4}. Derribos: {5} a {6}.',
+   'End of round {0}. Significant strikes: {1}, {2}; {3}, {4}. Takedowns: {5} to {6}.',
+   'Fim do round {0}. Golpes significativos: {1}, {2}; {3}, {4}. Quedas: {5} a {6}.'))
+
 ROTULOS = [
     ('MINUTO {0}', 'MINUTE {0}', 'MINUTO {0}'),
 ]

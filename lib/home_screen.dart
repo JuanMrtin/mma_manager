@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderSliverFixedExtentBoxAdaptor;
 import 'manager.dart';
 import 'mesa_negociacion.dart';
 import 'negociacion.dart';
@@ -491,6 +492,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   /// Tu fila en el ranking.
   final GlobalKey _miFila = GlobalKey();
+  final GlobalKey _listaRanking = GlobalKey();
 
   /// Lo que hay que decidir en el Inicio, para notar cuándo cambia.
   String? _porDecidir;

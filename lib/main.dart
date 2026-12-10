@@ -3003,7 +3003,9 @@ class _FightScreenState extends State<FightScreen>
         b: widget.opponentFighter,
         textoDelMotor: result,
         boxeo: widget.boxeo && !widget.kick,
-        kick: widget.kick);
+        kick: widget.kick,
+        tacticaA: tacticaDelMinuto,
+        tacticaB: opponentTactic);
     final _Minuto minuto = _Minuto(foto.asalto, foto.minuto, lineas);
 
     // Extraer nombre del agarre si hay intento

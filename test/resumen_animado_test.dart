@@ -89,6 +89,27 @@ void main() {
     expect(find.text('CERRAR'), findsOneWidget);
   });
 
+  // En un móvil que no llega a pintar el vídeo a 60, va a 30 fijos: un
+  // fotograma cada dos refrescos, y en medio no se pide ninguno.
+  testWidgets('a medio ritmo avanza igual y no pide fotogramas en medio', (t) async {
+    ResumenAnimado.aMedioRitmo = true;
+    addTearDown(() => ResumenAnimado.aMedioRitmo = false);
+    await _montar(t);
+    await t.pump();
+    int pedidos = 0, refrescos = 0;
+    for (int i = 0; i < _momentos.length; i++) {
+      final int ms = ResumenAnimado.duracionDe(_momentos[i].tipo).inMilliseconds;
+      for (int pasado = 0; pasado < ms + 120; pasado += 16) {
+        await t.pump(const Duration(milliseconds: 16));
+        refrescos++;
+        if (t.binding.hasScheduledFrame) pedidos++;
+      }
+      expect(t.takeException(), isNull);
+    }
+    expect(find.text('KO en el asalto 3.'), findsOneWidget, reason: 'llega al final como a ritmo entero');
+    expect(pedidos, lessThan(refrescos * 0.7), reason: 'no pide un fotograma en cada refresco');
+  });
+
   testWidgets('tocando se pasa al siguiente; con reducir movimiento no anima', (t) async {
     await _montar(t, sinAnimar: true);
     await t.pump();

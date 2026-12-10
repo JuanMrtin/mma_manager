@@ -151,6 +151,50 @@ const Map<String, List<String>> kBancoNarrador = {
     'Desde la esquina de {0}: «¡Respira, respira!»',
     'Desde la esquina de {0}: «¡Muévete, no te quedes quieto!»',
   ],
+  'n.plan.presion': [
+    '{0} camina hacia delante sin parar: viene a por el final.',
+    '{0} aprieta el ritmo y no deja respirar a {1}.',
+    '{0} carga cada mano con mala intención.',
+    '{0} encierra a {1} contra la reja y busca el golpe grande.',
+  ],
+  'n.plan.derribo': [
+    '{0} baja el nivel una y otra vez: quiere la pelea en el suelo.',
+    '{0} busca las piernas de {1} en cuanto puede.',
+    '{0} amaga arriba para entrar abajo.',
+  ],
+  'n.plan.distancia': [
+    '{0} trabaja desde fuera, con el jab y los pies.',
+    '{0} entra, pega y sale antes de que {1} pueda contestar.',
+    '{0} no deja que {1} acorte la distancia.',
+    '{0} gira hacia fuera y vuelve al centro: pelea de lejos.',
+  ],
+  'n.dano.cabeza': [
+    '{0} ya no tiene la mirada clara: los golpes en la cara le pasan factura.',
+    'A {0} le tiemblan un poco las piernas cuando le encuentran la cara.',
+    '{0} tiene la cara marcada y {1} lo sabe.',
+  ],
+  'n.dano.cuerpo': [
+    '{0} baja los codos: el castigo al cuerpo empieza a notarse.',
+    '{0} respira con la boca abierta después de tanto golpe al hígado.',
+    'Cada golpe al cuerpo dobla un poco más a {0}.',
+  ],
+  'n.dano.piernas': [
+    '{0} cojea: la pierna adelantada ya no aguanta las patadas.',
+    '{0} cambia de guardia para esconder la pierna dañada.',
+    'La pierna de {0} está roja y {1} va a seguir ahí.',
+    '{0} ya no apoya bien: le cuesta moverse.',
+  ],
+  'n.remonta': [
+    '{0} reacciona: ahora es él quien empuja.',
+    'Cambio de guion: {0} se quita de encima a {1} y toma el mando.',
+    '{0} había ido a menos y vuelve a la pelea.',
+  ],
+  'n.resumen': [
+    'Fin del asalto {0}. Golpes limpios: {1}, {2}; {3}, {4}.',
+  ],
+  'n.resumen.derribos': [
+    'Fin del asalto {0}. Golpes limpios: {1}, {2}; {3}, {4}. Derribos: {5} a {6}.',
+  ],
 };
 
 /// Qué argumento va en cada hueco cuando no es el orden de aparición.

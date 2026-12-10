@@ -4928,6 +4928,110 @@ ES: Desde la esquina de {0}: «¡Muévete, no te quedes quieto!»
 EN: From the corner of {0}: "Move, don't stand still!"
 PT: Do corner de {0}: "Se mexe, não fica parado!"
 
+ES: {0} camina hacia delante sin parar: viene a por el final.
+EN: {0} keeps walking forward: he wants the finish.
+PT: {0} anda para frente sem parar: quer a finalização.
+
+ES: {0} aprieta el ritmo y no deja respirar a {1}.
+EN: {0} turns up the pace and won't let {1} breathe.
+PT: {0} acelera o ritmo e não deixa {1} respirar.
+
+ES: {0} carga cada mano con mala intención.
+EN: {0} loads up every punch with bad intentions.
+PT: {0} carrega cada mão com má intenção.
+
+ES: {0} encierra a {1} contra la reja y busca el golpe grande.
+EN: {0} traps {1} against the fence looking for the big shot.
+PT: {0} prende {1} na grade e procura o golpe grande.
+
+ES: {0} baja el nivel una y otra vez: quiere la pelea en el suelo.
+EN: {0} keeps changing levels: he wants this on the ground.
+PT: {0} abaixa o nível sem parar: quer a luta no chão.
+
+ES: {0} busca las piernas de {1} en cuanto puede.
+EN: {0} goes for the legs of {1} at every chance.
+PT: {0} procura as pernas de {1} sempre que pode.
+
+ES: {0} amaga arriba para entrar abajo.
+EN: {0} feints high to shoot low.
+PT: {0} finge em cima para entrar embaixo.
+
+ES: {0} trabaja desde fuera, con el jab y los pies.
+EN: {0} works from the outside with the jab and footwork.
+PT: {0} trabalha de fora, com o jab e os pés.
+
+ES: {0} entra, pega y sale antes de que {1} pueda contestar.
+EN: {0} steps in, scores and gets out before {1} can answer.
+PT: {0} entra, bate e sai antes que {1} possa responder.
+
+ES: {0} no deja que {1} acorte la distancia.
+EN: {0} won't let {1} close the distance.
+PT: {0} não deixa {1} encurtar a distância.
+
+ES: {0} gira hacia fuera y vuelve al centro: pelea de lejos.
+EN: {0} pivots out and back to the centre: fighting at range.
+PT: {0} gira para fora e volta ao centro: luta de longe.
+
+ES: {0} ya no tiene la mirada clara: los golpes en la cara le pasan factura.
+EN: {0} no longer has clear eyes: the shots to the face are adding up.
+PT: {0} já não tem o olhar limpo: os golpes no rosto cobram a conta.
+
+ES: A {0} le tiemblan un poco las piernas cuando le encuentran la cara.
+EN: The legs of {0} wobble a little every time they find his face.
+PT: As pernas de {0} tremem um pouco quando acham o rosto dele.
+
+ES: {0} tiene la cara marcada y {1} lo sabe.
+EN: The face of {0} is marked up and {1} knows it.
+PT: {0} está com o rosto marcado e {1} sabe disso.
+
+ES: {0} baja los codos: el castigo al cuerpo empieza a notarse.
+EN: {0} drops the elbows: the body work is starting to tell.
+PT: {0} abaixa os cotovelos: o castigo no corpo começa a pesar.
+
+ES: {0} respira con la boca abierta después de tanto golpe al hígado.
+EN: {0} is breathing through the mouth after so many shots to the liver.
+PT: {0} respira de boca aberta depois de tanto golpe no fígado.
+
+ES: Cada golpe al cuerpo dobla un poco más a {0}.
+EN: Every body shot folds {0} a little more.
+PT: Cada golpe no corpo dobra {0} um pouco mais.
+
+ES: {0} cojea: la pierna adelantada ya no aguanta las patadas.
+EN: {0} is limping: the lead leg can't take any more kicks.
+PT: {0} está mancando: a perna da frente já não aguenta os chutes.
+
+ES: {0} cambia de guardia para esconder la pierna dañada.
+EN: {0} switches stance to hide the damaged leg.
+PT: {0} troca de base para esconder a perna machucada.
+
+ES: La pierna de {0} está roja y {1} va a seguir ahí.
+EN: The leg of {0} is red and {1} will keep going there.
+PT: A perna de {0} está vermelha e {1} vai continuar ali.
+
+ES: {0} ya no apoya bien: le cuesta moverse.
+EN: {0} can't plant properly anymore: moving is a struggle.
+PT: {0} já não apoia direito: custa se mexer.
+
+ES: {0} reacciona: ahora es él quien empuja.
+EN: {0} answers back: now he is the one pushing.
+PT: {0} reage: agora é ele quem empurra.
+
+ES: Cambio de guion: {0} se quita de encima a {1} y toma el mando.
+EN: Change of script: {0} shakes off {1} and takes over.
+PT: Mudança de roteiro: {0} se livra de {1} e assume o comando.
+
+ES: {0} había ido a menos y vuelve a la pelea.
+EN: {0} had been fading and is back in the fight.
+PT: {0} tinha caído de rendimento e volta para a luta.
+
+ES: Fin del asalto {0}. Golpes limpios: {1}, {2}; {3}, {4}.
+EN: End of round {0}. Significant strikes: {1}, {2}; {3}, {4}.
+PT: Fim do round {0}. Golpes significativos: {1}, {2}; {3}, {4}.
+
+ES: Fin del asalto {0}. Golpes limpios: {1}, {2}; {3}, {4}. Derribos: {5} a {6}.
+EN: End of round {0}. Significant strikes: {1}, {2}; {3}, {4}. Takedowns: {5} to {6}.
+PT: Fim do round {0}. Golpes significativos: {1}, {2}; {3}, {4}. Quedas: {5} a {6}.
+
 ES: Gracias, mamá. Te quiero mucho.
 EN: Thanks, Mum. Love you lots.
 PT: Obrigado, mãe. Te amo muito.
