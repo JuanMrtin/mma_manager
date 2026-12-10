@@ -72,6 +72,8 @@ import 'prensa.dart';
 import 'mente.dart';
 import 'lesion_pelea.dart';
 import 'estadisticas.dart';
+import 'pospelea.dart';
+import 'widgets/pospelea_ui.dart';
 import 'grand_prix.dart';
 import 'reality.dart';
 import 'boxeo.dart';

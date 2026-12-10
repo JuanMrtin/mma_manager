@@ -332,6 +332,24 @@ class FightEngine {
   int subAttemptsA = 0;  int subAttemptsB = 0;
   int derribosIntentadosA = 0;  int derribosIntentadosB = 0;
 
+  /// Golpes limpios de cada uno por zona: cabeza, cuerpo y piernas. Solo se
+  /// cuentan para el centro de pospelea; no deciden nada.
+  final List<int> zonasA = [0, 0, 0];
+  final List<int> zonasB = [0, 0, 0];
+
+  /// Anota [n] golpes limpios de un lado en [zona] y los devuelve.
+  int _enZona(bool deA, int n, [int zona = 0]) {
+    (deA ? zonasA : zonasB)[zona] += n;
+    return n;
+  }
+
+  /// Si [f] pelea en el lado A (el de `strikesA`, `asaltos[i].a`...).
+  bool esLadoA(Fighter f) => !identical(f, _refB);
+
+  /// Los golpes por zona de [f] (los que dio) y los que recibió.
+  (List<int> dados, List<int> recibidos) zonasDe(Fighter f) =>
+      identical(f, _refB) ? (zonasB, zonasA) : (zonasA, zonasB);
+
   // ----------------------------------------------------------------
   // SISTEMA DE CORTES ESPECÍFICOS
   // ----------------------------------------------------------------
@@ -1201,11 +1219,11 @@ String _executeStriking(
         attacker.currentHeadHealth = attacker.currentHeadHealth.clamp(0.5, 100.0);
         if (aHasInitiative) {
           strikesB += 1 + rng.nextInt(2);
-          sigStrikesB += rng.nextBool() ? 1 : 0;
+          sigStrikesB += _enZona(false, rng.nextBool() ? 1 : 0);
           roundDamageB += cosmDmg;
         } else {
           strikesA += 1 + rng.nextInt(2);
-          sigStrikesA += rng.nextBool() ? 1 : 0;
+          sigStrikesA += _enZona(true, rng.nextBool() ? 1 : 0);
           roundDamageA += cosmDmg;
         }
         // La narrativa de este intercambio será la del golpe del atacante igualmente,
@@ -1242,6 +1260,8 @@ String _executeStriking(
 
       // En boxeo no hay patadas a la pierna: cabeza o cuerpo.
       int target = rng.nextInt(_soloPunos ? 80 : 100);
+      _enZona(aHasInitiative, sigAtacante, target < 55 ? 0 : (target < 80 ? 1 : 2));
+      _enZona(!aHasInitiative, sigDefensor);
 
       // Daño por combo: rango 0.6–2.6 para que peleas duren y los stats importen menos por golpe
       // Limpieza del golpe: impacto limpio (diff alta) = más daño.
@@ -1499,14 +1519,14 @@ String _executeStriking(
       int attackerJabs = 2 + rng.nextInt(5);    // El atacante también lanza golpes de exploración
       if (aHasInitiative) {
         strikesB += incidentalHits;
-        sigStrikesB += 1 + rng.nextInt(3); // 1-3 sig strikes del defensor al moverse
+        sigStrikesB += _enZona(false, 1 + rng.nextInt(3)); // 1-3 sig strikes del defensor al moverse
         strikesA += attackerJabs;
-        sigStrikesA += rng.nextInt(2); // 0-1 para el atacante que falla
+        sigStrikesA += _enZona(true, rng.nextInt(2)); // 0-1 para el atacante que falla
       } else {
         strikesA += incidentalHits;
-        sigStrikesA += 1 + rng.nextInt(3);
+        sigStrikesA += _enZona(true, 1 + rng.nextInt(3));
         strikesB += attackerJabs;
-        sigStrikesB += rng.nextInt(2);
+        sigStrikesB += _enZona(false, rng.nextInt(2));
       }
 
       double ventaja = strDef - strAtk;
@@ -1521,9 +1541,9 @@ String _executeStriking(
 
           attacker.currentHeadHealth -= counterDmg;
           if (!aHasInitiative) {
-            strikesA++; sigStrikesA++; roundDamageA += counterDmg;
+            strikesA++; sigStrikesA += _enZona(true, 1); roundDamageA += counterDmg;
           } else {
-            strikesB++; sigStrikesB++; roundDamageB += counterDmg;
+            strikesB++; sigStrikesB += _enZona(false, 1); roundDamageB += counterDmg;
           }
 
           if (attacker.currentHeadHealth <= 0) {
@@ -1693,7 +1713,7 @@ String _executeStriking(
           : 15) + (reglas.golpesAlSuelo ? 12 : 0);
       if (rng.nextInt(100) < castigo) {
         attacker.currentHeadHealth -= (defender.power / 2);
-        if (!aHasInitiative) { sigStrikesA++; } else { sigStrikesB++; }
+        if (!aHasInitiative) { sigStrikesA += _enZona(true, 1); } else { sigStrikesB += _enZona(false, 1); }
 
         if (attacker.currentHeadHealth <= 0) {
           attacker.currentHeadHealth = 0;
@@ -1757,10 +1777,10 @@ String _executeStriking(
       dominated.currentBodyHealth -= (clinchDmg / 2);
 
       if (aDominates) { 
-        strikesA += 11 + rng.nextInt(8); sigStrikesA += 8; roundDamageA += clinchDmg;
+        strikesA += 11 + rng.nextInt(8); sigStrikesA += _enZona(true, 4) + _enZona(true, 4, 1); roundDamageA += clinchDmg;
         strikesB += 4 + rng.nextInt(5); // Dominado conecta golpes cortos defensivos
       } else { 
-        strikesB += 11 + rng.nextInt(8); sigStrikesB += 8; roundDamageB += clinchDmg;
+        strikesB += 11 + rng.nextInt(8); sigStrikesB += _enZona(false, 4) + _enZona(false, 4, 1); roundDamageB += clinchDmg;
         strikesA += 4 + rng.nextInt(5); // Dominado conecta golpes cortos defensivos
       }
 
@@ -2004,11 +2024,11 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     final bool enGuardia = currentState == FightState.groundGuard;
 
     if (aHasInitiative) {
-      strikesA += gnpStrikes; sigStrikesA += gnpSig;
-      if (enGuardia) { strikesB += abajoStrikes; sigStrikesB += abajoSig; }
+      strikesA += gnpStrikes; sigStrikesA += _enZona(true, gnpSig - gnpSig ~/ 4) + _enZona(true, gnpSig ~/ 4, 1);
+      if (enGuardia) { strikesB += abajoStrikes; sigStrikesB += _enZona(false, abajoSig); }
     } else {
-      strikesB += gnpStrikes; sigStrikesB += gnpSig;
-      if (enGuardia) { strikesA += abajoStrikes; sigStrikesA += abajoSig; }
+      strikesB += gnpStrikes; sigStrikesB += _enZona(false, gnpSig - gnpSig ~/ 4) + _enZona(false, gnpSig ~/ 4, 1);
+      if (enGuardia) { strikesA += abajoStrikes; sigStrikesA += _enZona(true, abajoSig); }
     }
 
     // Daño con varianza también en G&P
@@ -2365,6 +2385,18 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     _minTdB = takedownsB;
     _minCtrlA = roundControlA;
     _minCtrlB = roundControlB;
+  }
+
+  /// El asalto en el que acabó la pelea, si se cortó antes de la bocina: no
+  /// se puntúa ni entra en [asaltos], pero el centro de pospelea lo enseña.
+  ResumenAsalto? get asaltoSinTerminar {
+    if (currentRound > maxRounds || (asaltos.isNotEmpty && asaltos.last.numero >= currentRound)) return null;
+    final LadoAsalto a = _ladoDelAsalto(esA: true), b = _ladoDelAsalto(esA: false);
+    // Parada entre asaltos: del siguiente no se llegó a pelear nada.
+    if (a.golpes + b.golpes + a.derribos + b.derribos + a.caidas + b.caidas + a.sumisiones + b.sumisiones == 0) {
+      return null;
+    }
+    return ResumenAsalto(numero: currentRound, a: a, b: b);
   }
 
   LadoAsalto _ladoDelAsalto({required bool esA}) {

@@ -1,0 +1,209 @@
+# El centro de pospelea (lib/pospelea.dart, lib/widgets/pospelea_ui.dart, lib/home/resultado.dart)
+
+ES: una vez
+EN: once
+PT: uma vez
+
+ES: {0} veces
+EN: {0} times
+PT: {0} vezes
+
+ES: Terminaste la pelea en el asalto {0}
+EN: You finished the fight in round {0}
+PT: Você terminou a luta no round {0}
+
+ES: La pelea se te acabó en el asalto {0}
+EN: Your night ended in round {0}
+PT: A luta acabou para você no round {0}
+
+ES: Lo mandaste a la lona {0}
+EN: You dropped him {0}
+PT: Você o derrubou na lona {0}
+
+ES: Te tumbó {0}
+EN: He dropped you {0}
+PT: Ele te derrubou {0}
+
+ES: Ganaste el intercambio de pie: {0} golpes limpios por {1}
+EN: You won the stand-up: {0} significant strikes to {1}
+PT: Você venceu a trocação: {0} golpes significativos contra {1}
+
+ES: Perdiste el intercambio de pie: {0} golpes limpios por {1}
+EN: You lost the stand-up: {0} significant strikes to {1}
+PT: Você perdeu a trocação: {0} golpes significativos contra {1}
+
+ES: Golpeo preciso: conectaste el {0}%
+EN: Accurate striking: you landed {0}%
+PT: Golpes precisos: você conectou {0}%
+
+ES: Fallaste mucho: solo conectaste el {0}%
+EN: Too many misses: you only landed {0}%
+PT: Errou muito: só conectou {0}%
+
+ES: Trabajaste sus piernas: {0} patadas bajas
+EN: You chopped his legs: {0} low kicks
+PT: Você castigou as pernas dele: {0} chutes baixos
+
+ES: Castigaste el cuerpo: {0} golpes
+EN: You punished the body: {0} strikes
+PT: Você castigou o corpo: {0} golpes
+
+ES: Te castigó las piernas: {0} patadas bajas
+EN: He chopped your legs: {0} low kicks
+PT: Ele castigou suas pernas: {0} chutes baixos
+
+ES: Lo llevaste al suelo {0} veces
+EN: You took him down {0} times
+PT: Você o levou ao chão {0} vezes
+
+ES: Paraste sus {0} intentos de derribo
+EN: You stuffed all {0} of his takedown attempts
+PT: Você defendeu as {0} tentativas de queda dele
+
+ES: Te derribó {0} veces
+EN: He took you down {0} times
+PT: Ele te derrubou {0} vezes
+
+ES: Ningún derribo en {0} intentos
+EN: No takedowns in {0} attempts
+PT: Nenhuma queda em {0} tentativas
+
+ES: Mandaste en el suelo: {0} de control
+EN: You ruled the ground: {0} of control
+PT: Você mandou no chão: {0} de controle
+
+ES: Pasaste {0} debajo de él
+EN: You spent {0} underneath him
+PT: Você passou {0} por baixo dele
+
+ES: Buscaste la sumisión {0} veces
+EN: You hunted the submission {0} times
+PT: Você buscou a finalização {0} vezes
+
+ES: Te buscó la sumisión {0} veces
+EN: He hunted the submission {0} times
+PT: Ele buscou a finalização {0} vezes
+
+ES: Le abriste un corte
+EN: You opened a cut on him
+PT: Você abriu um corte nele
+
+ES: Le abriste {0} cortes
+EN: You opened {0} cuts on him
+PT: Você abriu {0} cortes nele
+
+ES: Acabaste con un corte
+EN: You finished with a cut
+PT: Você terminou com um corte
+
+ES: Acabaste con {0} cortes
+EN: You finished with {0} cuts
+PT: Você terminou com {0} cortes
+
+ES: Acabaste más fuerte que empezaste
+EN: You finished stronger than you started
+PT: Você terminou mais forte do que começou
+
+ES: Te vaciaste: el ritmo cayó al final
+EN: You gassed out: your pace dropped late
+PT: Você cansou: o ritmo caiu no final
+
+ES: Te quitaron un punto por faltas
+EN: You lost a point for fouls
+PT: Você perdeu um ponto por faltas
+
+ES: Te quitaron {0} puntos por faltas
+EN: You lost {0} points for fouls
+PT: Você perdeu {0} pontos por faltas
+
+ES: El árbitro te avisó por una falta
+EN: The referee warned you for a foul
+PT: O árbitro te advertiu por uma falta
+
+ES: El árbitro te avisó {0} veces
+EN: The referee warned you {0} times
+PT: O árbitro te advertiu {0} vezes
+
+ES: Datos
+EN: Stats
+PT: Dados
+
+ES: Asaltos
+EN: Rounds
+PT: Rounds
+
+ES: Lo que dejó la pelea
+EN: What the fight left
+PT: O que a luta deixou
+
+ES: La pelea se cerró sin ti delante: de ella solo queda el final.
+EN: The fight was settled without you watching: only the ending remains.
+PT: A luta terminou sem você assistir: dela só resta o final.
+
+ES: Precisión
+EN: Accuracy
+PT: Precisão
+
+ES: GOLPES LIMPIOS
+EN: SIGNIFICANT STRIKES
+PT: GOLPES SIGNIFICATIVOS
+
+ES: Dónde entraron los golpes
+EN: Where the strikes landed
+PT: Onde os golpes entraram
+
+ES: LOS QUE DISTE
+EN: LANDED
+PT: OS QUE VOCÊ DEU
+
+ES: LOS QUE RECIBISTE
+EN: ABSORBED
+PT: OS QUE VOCÊ RECEBEU
+
+ES: Control en el suelo
+EN: Ground control
+PT: Controle no chão
+
+ES: Golpes limpios por asalto
+EN: Significant strikes per round
+PT: Golpes significativos por round
+
+ES: Aquí se acabó
+EN: Ended here
+PT: Acabou aqui
+
+ES: POSITIVOS
+EN: POSITIVES
+PT: POSITIVOS
+
+ES: Poco que sacar de esta noche.
+EN: Not much to take from tonight.
+PT: Pouco a tirar desta noite.
+
+ES: NEGATIVOS
+EN: NEGATIVES
+PT: NEGATIVOS
+
+ES: Nada que reprochar.
+EN: Nothing to fault.
+PT: Nada a reclamar.
+
+ES: TABLAS
+EN: EVEN
+PT: EMPATE
+
+ES: DIVIDIDO
+EN: SPLIT
+PT: DIVIDIDO
+
+ES: CAÍDA
+EN: KNOCKDOWN
+PT: KNOCKDOWN
+
+ES: TUYO
+EN: YOURS
+PT: SEU
+
+ES: SUYO
+EN: HIS
+PT: DELE

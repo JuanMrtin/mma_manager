@@ -907,6 +907,8 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     if (find.text('VER LA TARJETA OFICIAL').evaluate().isNotEmpty) await toca('VER LA TARJETA OFICIAL');
     await t.pump(const Duration(seconds: 4));
+    // El centro de pospelea: el resultado arriba y la nota más abajo, en el resumen.
+    await t.scrollUntilVisible(find.text('NOTA DE LA ACTUACIÓN'), 300, scrollable: find.byType(Scrollable).last);
     expect(find.text('NOTA DE LA ACTUACIÓN'), findsOneWidget);
     expect(m.currentFighter.history.first.nota, greaterThan(0));
     await _alCentro(t, find.text('NOTA DE LA ACTUACIÓN'));
