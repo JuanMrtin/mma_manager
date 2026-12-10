@@ -99,3 +99,31 @@ PT: {0} não pode lutar agora.
 ES: {0} ya no puede pelear esa noche: su pelea con {1} se cae del cartel.
 EN: {0} can no longer fight that night: his bout with {1} is pulled from the card.
 PT: {0} já não pode lutar nessa noite: a luta dele com {1} cai do card.
+
+ES: {0} sigue vivo en el torneo de tu promotora.
+EN: {0} is still alive in your promotion's tournament.
+PT: {0} continua vivo no torneio da sua promotora.
+
+ES: {0} tiene una pelea con fecha en su peso.
+EN: {0} has a scheduled fight at his weight.
+PT: {0} tem uma luta marcada no peso dele.
+
+ES: {0} cambia de categoría: el cinturón de {1} de {2} queda vacante.
+EN: {0} changes weight class: the {2} {1} belt is vacant.
+PT: {0} muda de categoria: o cinturão do {1} da {2} fica vago.
+
+ES: {0} tiene contrato con tu promotora: hasta que acabe, no puede irse a otra.
+EN: {0} is under contract with your promotion: until it ends, he can't leave for another.
+PT: {0} tem contrato com sua promotora: até acabar, não pode ir para outra.
+
+ES: {0} tiene una pelea con fecha: primero, que la pelee.
+EN: {0} has a scheduled fight: he has to fight it first.
+PT: {0} tem uma luta marcada: primeiro, que ele lute.
+
+ES: {0}, campeón interino, pasa a campeón de {1} en {2}: el cinturón estaba vacante.
+EN: {0}, the interim champion, becomes {1} champion at {2}: the belt was vacant.
+PT: {0}, campeão interino, passa a campeão da {1} no {2}: o cinturão estava vago.
+
+ES: {0} pelea en tu próximo evento: el traspaso, después de la noche.
+EN: {0} fights at your next event: the transfer comes after the night.
+PT: {0} luta no seu próximo evento: a transferência fica para depois da noite.

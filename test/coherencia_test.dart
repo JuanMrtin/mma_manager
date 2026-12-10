@@ -7,14 +7,12 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mma_manager/agencia_pro.dart';
 import 'package:mma_manager/despues.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
-import 'package:mma_manager/promotora_pro.dart';
-import 'package:mma_manager/world_sim.dart' show ligaDeEtiqueta;
+import 'package:mma_manager/world_sim.dart' show ligaDeEtiqueta, nivelDe, objetivosDeDivision, simularAno;
 import 'package:shared_preferences/shared_preferences.dart';
 
 const String _ligero = 'Lightweight (155 lbs)';
@@ -122,9 +120,74 @@ void main() {
     expect(noche.avisos.join(' '), contains(l[0]));
   });
 
+  test('el año del mundo no mueve a los tuyos: sin peleas de relleno, sin cambiar de liga, sin retirarse', () {
+    final mundo = generateDatabase();
+    final objetivos = objetivosDeDivision(mundo);
+    final rng = Random(7);
+    // Los mejores de ligas pequeñas: los que la UFA y compañía querrían fichar.
+    final List<Fighter> tuyos = (mundo.where((f) => _prestigio(f) > 0 && _prestigio(f) < 50).toList()
+          ..sort((x, y) => nivelDe(y).compareTo(nivelDe(x))))
+        .take(30)
+        .toList();
+    for (final f in tuyos.take(5)) {
+      f.age = 41; // con edad de retirarse
+    }
+    final Map<String, (String, int)> antes = {for (final f in tuyos) f.name: (f.leagueTag, f.wins + f.losses)};
+    final Set<String> nombres = tuyos.map((f) => f.name).toSet();
+    simularAno(
+        mundo: mundo, objetivos: objetivos, intocables: {}, yaRegistradosFuera: {},
+        sinRelleno: nombres, atados: nombres, rng: rng, ano: 2027);
+    for (final f in tuyos) {
+      expect(mundo.contains(f), isTrue, reason: '${f.name} no se retira con contrato o fecha');
+      expect(f.leagueTag, antes[f.name]!.$1, reason: '${f.name} no cambia de liga');
+      expect(f.wins + f.losses, antes[f.name]!.$2, reason: '${f.name}: sin peleas inventadas');
+    }
+  });
+
+  test('un cliente no cambia de peso con una pelea con fecha, y si lo hace deja tu cinturón', () {
+    final m = _negocio();
+    final Promotora p = m.segundaVida!.promotora!;
+    final String n = p.contratos.keys.first;
+    final Fighter f = m.delMundo(n)!;
+    final String peso = f.weightClass;
+    m.segundaVida!.agencia!.representados[n] = Representado(desde: 0, comision: 10);
+    p.campeones[peso] = n;
+    // Con pelea en el cartel de tu próximo evento, no.
+    final String otro = p.contratos.keys.firstWhere((x) => x != n && m.delMundo(x)!.weightClass == peso);
+    p.cartel = [PeleaDelCartel(n, otro)];
+    m.programarEvento(kTiposDeRecinto[0], kCiudades.firstWhere((c) => c.ciudad == 'Madrid'), 0, dias: 14);
+    expect(m.cambiarDeCategoriaAlCliente(n, subir: true), contains('pelea con fecha'));
+    expect(f.weightClass, peso);
+    // Sin evento, sí, y el cinturón de tu promotora queda vacante.
+    m.eventoProgramado = null;
+    m.cambiarDeCategoriaAlCliente(n, subir: true);
+    expect(f.weightClass, isNot(peso));
+    expect(p.campeones[peso], isNull);
+    expect(p.cartel.any((x) => x.a == n || x.b == n), isFalse);
+  });
+
+  test('la agencia libre no subasta a quien tiene contrato con tu promotora', () {
+    final m = _negocio();
+    final String n = m.segundaVida!.promotora!.contratos.keys.first;
+    m.segundaVida!.agencia!.representados[n] = Representado(desde: 0, comision: 10);
+    expect(m.abrirAgenciaLibre(n), contains('contrato con tu promotora'));
+    expect(m.pujas[n], isNull);
+  });
+
   test('no te representas ni te fichas a ti mismo', () {
     final m = _negocio();
     expect(m.representar(m.currentFighter), contains('contigo'));
     expect(m.porQueNoFirma(m.currentFighter), contains('contigo'));
+  });
+
+  test('si el campeón se va, el interino pasa a campeón', () {
+    final m = _negocio();
+    final Promotora p = m.segundaVida!.promotora!;
+    final String interino = p.contratos.keys.first;
+    p.campeones.remove(_ligero);
+    m.interinos[_ligero] = interino;
+    m.pasarElMes();
+    expect(p.campeones[_ligero], interino);
+    expect(m.interinos, isEmpty);
   });
 }

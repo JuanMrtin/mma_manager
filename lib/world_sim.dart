@@ -856,11 +856,18 @@ bool recordParaFichar(Fighter f, League liga) {
 /// [intocables] son los nombres que no se tocan (el jugador y sus rivales
 /// firmados). [rangoJugador] reserva su puesto en [ligaJugador]: el top 15 se
 /// recalcula alrededor de él, nunca lo mueve.
+///
+/// [sinRelleno]: cumplen años y evolucionan, pero sus peleas las lleva el
+/// jugador (su establo entrenando, su promotora): el año no les inventa otras.
+/// [atados]: tienen pelea con fecha o contrato con la promotora del jugador:
+/// ni cambian de liga, ni van a la Contender, ni se retiran este año.
 BalanceAnual simularAno({
   required List<Fighter> mundo,
   required Map<String, int> objetivos,
   required Set<String> intocables,
   required Set<String> yaRegistradosFuera,
+  Set<String> sinRelleno = const {},
+  Set<String> atados = const {},
   required Random rng,
   String? ligaJugador,
   String? pesoJugador,
@@ -921,11 +928,13 @@ BalanceAnual simularAno({
     // Solo en su división (alguien recién llegado a una categoría vacía): el
     // rival sale de su peso en otra liga, para que la pelea quede apuntada.
     final List<Fighter> suyos = division['${f.leagueTag}|${f.weightClass}'] ?? const [];
-    sumarPeleasDelAno(f, m, rng,
-        rivales: suyos.length > 1 ? suyos : (porPeso[f.weightClass] ?? const []),
-        liga: nombreLiga[a] ?? '',
-        ano: ano);
-    if (rng.nextDouble() < probabilidadRetiro(f, mediaLiga: m)) {
+    if (!sinRelleno.contains(f.name)) {
+      sumarPeleasDelAno(f, m, rng,
+          rivales: suyos.length > 1 ? suyos : (porPeso[f.weightClass] ?? const []),
+          liga: nombreLiga[a] ?? '',
+          ano: ano);
+    }
+    if (!atados.contains(f.name) && rng.nextDouble() < probabilidadRetiro(f, mediaLiga: m)) {
       retirados.add(f);
     }
   }
@@ -954,7 +963,7 @@ BalanceAnual simularAno({
   // ligas de entrada. Así los nombres de la base van subiendo de verdad.
   final porDivision = <String, List<Fighter>>{};
   for (final f in mundo) {
-    if (intocables.contains(f.name)) continue;
+    if (intocables.contains(f.name) || atados.contains(f.name)) continue;
     porDivision.putIfAbsent('${f.leagueTag}|${f.weightClass}', () => []).add(f);
   }
   final Set<Fighter> yaMovidos = {};
@@ -1149,7 +1158,7 @@ BalanceAnual simularAno({
         for (final k in objetivos.keys)
           if (k.startsWith('UFA|')) k.substring(4),
       },
-      intocables: intocables,
+      intocables: {...intocables, ...atados},
       rng: rng,
       ano: ano,
     );
