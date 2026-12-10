@@ -197,7 +197,9 @@ void main() {
     expect(find.text('#1'), findsOneWidget);
     expect(find.text(m.plantillaDelPeso(_welter).first.name), findsOneWidget);
 
-    // Negociar con el primero de los fichajes del peso.
+    // Negociar con el primero de los fichajes del peso: en Fichar, arriba.
+    await t.tap(find.byKey(const Key('sub-Fichar')));
+    await espera();
     final Fighter f = m.fichablesDelPeso(_welter).firstWhere((x) => m.bolsaParaQueFirme(x) != null && !m.esDeTuGente(x));
     final Finder negociar = find.byKey(Key('negociar-${f.name}'));
     await t.scrollUntilVisible(negociar, 300,

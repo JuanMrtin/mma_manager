@@ -1,0 +1,153 @@
+# Los modos de fuera de la jaula, más guiados: subpáginas, el siguiente paso y el tutorial de cada oficio (diciembre de 2026)
+
+ES: Cartel
+EN: Card
+PT: Card
+
+ES: Promesas
+EN: Prospects
+PT: Promessas
+
+ES: Decidir lo pendiente
+EN: Decide what's pending
+PT: Decidir o pendente
+
+ES: Abrir una categoría
+EN: Open a division
+PT: Abrir uma categoria
+
+ES: Fichar en
+EN: Sign at
+PT: Contratar no
+
+ES: Montar el cartel
+EN: Build the card
+PT: Montar o card
+
+ES: Responder las ofertas
+EN: Answer the offers
+PT: Responder às ofertas
+
+ES: Buscar a quién representar
+EN: Find someone to represent
+PT: Buscar quem representar
+
+ES: Buscar pelea a tus clientes
+EN: Find fights for your clients
+PT: Buscar lutas para seus clientes
+
+ES: Narrar la estelar
+EN: Call the main event
+PT: Narrar a luta principal
+
+ES: Ver el tutorial de este modo
+EN: See this mode's tutorial
+PT: Ver o tutorial deste modo
+
+ES: Montas eventos, fichas peleadores y haces crecer la empresa. Te enseño dónde está cada cosa: son cinco pasos.
+EN: You put on events, sign fighters and grow the company. I'll show you where everything is: it's five steps.
+PT: Você monta eventos, contrata lutadores e faz a empresa crescer. Vou te mostrar onde está cada coisa: são cinco passos.
+
+ES: Lo que pide atención
+EN: What needs attention
+PT: O que pede atenção
+
+ES: En Hoy sale lo urgente y lo que espera una respuesta: la tele, las marcas, las renovaciones. Si no hay nada, una línea verde.
+EN: Today shows what's urgent and what's waiting for an answer: TV, brands, renewals. If there's nothing, a green line.
+PT: Em Hoje aparece o urgente e o que espera uma resposta: a TV, as marcas, as renovações. Se não houver nada, uma linha verde.
+
+ES: Ficha peleadores
+EN: Sign fighters
+PT: Contrate lutadores
+
+ES: Para montar una pelea necesitas dos peleadores listos del mismo peso. Al lado de cada uno ves por cuánto firma; arriba eliges el peso.
+EN: To make a fight you need two ready fighters in the same division. Next to each one you see what they'll sign for; pick the division up top.
+PT: Para montar uma luta você precisa de dois lutadores prontos do mesmo peso. Ao lado de cada um você vê por quanto assina; em cima você escolhe o peso.
+
+ES: Monta el cartel
+EN: Build the card
+PT: Monte o card
+
+ES: Añade peleas (o deja que tu matchmaker lo proponga), elige ciudad, recinto y fecha, y programa el evento. En Promoción, arriba, lo vendes.
+EN: Add fights (or let your matchmaker suggest them), pick the city, venue and date, and schedule the event. In Promotion, up top, you sell it.
+PT: Adicione lutas (ou deixe seu matchmaker propor), escolha cidade, local e data, e agende o evento. Em Promoção, em cima, você o vende.
+
+ES: Es de la empresa: de ella salen las bolsas, el recinto y los sueldos. Si cierras un mes con más de 20K en rojo, quiebras.
+EN: It belongs to the company: purses, the venue and salaries come out of it. If you close a month more than 20K in the red, you go bankrupt.
+PT: É da empresa: dela saem as bolsas, o local e os salários. Se fechar um mês com mais de 20K no vermelho, você vai à falência.
+
+ES: Siempre sabrás qué toca
+EN: You'll always know what's next
+PT: Você sempre saberá o que vem agora
+
+ES: Abajo, el siguiente paso: tócalo y te lleva a él. Pasar el mes avanza el tiempo hasta tu evento. El interrogante de arriba lo explica todo y repite este tutorial.
+EN: At the bottom, the next step: tap it and it takes you there. Next month moves time forward to your event. The question mark up top explains everything and replays this tutorial.
+PT: Embaixo, o próximo passo: toque e ele te leva lá. Passar o mês avança o tempo até o seu evento. O ponto de interrogação em cima explica tudo e repete este tutorial.
+
+ES: Representas peleadores: les buscas peleas, negocias sus bolsas y cobras tu comisión. Son cinco pasos.
+EN: You represent fighters: you find them fights, negotiate their purses and take your commission. It's five steps.
+PT: Você representa lutadores: busca lutas para eles, negocia as bolsas e cobra sua comissão. São cinco passos.
+
+ES: Las ofertas llegan a Hoy
+EN: Offers arrive in Today
+PT: As ofertas chegam em Hoje
+
+ES: Aceptar, pedir más (puede subir la bolsa o que la retiren) o decir que no. Aquí también sale quién está descontento.
+EN: Accept, ask for more (the purse may go up, or the offer may be pulled) or say no. Who's unhappy shows up here too.
+PT: Aceitar, pedir mais (a bolsa pode subir ou a oferta pode ser retirada) ou dizer não. Aqui também aparece quem está insatisfeito.
+
+ES: Promesas ojeadas y peleadores sin agente. Con una prima firman seguro. En Viajes, arriba, ojeas más.
+EN: Scouted prospects and fighters without an agent. With a bonus they sign for sure. In Trips, up top, you scout more.
+PT: Promessas observadas e lutadores sem agente. Com um bônus assinam com certeza. Em Viagens, em cima, você observa mais.
+
+ES: Cada uno con su valor y lo contento que está contigo. Tócalo para buscarle pelea, patrocinios o una promotora mayor.
+EN: Each one with their value and how happy they are with you. Tap them to find a fight, sponsors or a bigger promotion.
+PT: Cada um com seu valor e o quanto está satisfeito com você. Toque para buscar luta, patrocínios ou uma promotora maior.
+
+ES: Abajo, el siguiente paso: tócalo y te lleva a él. Pasar el mes avanza el tiempo y tus clientes pelean. El interrogante de arriba lo explica todo y repite este tutorial.
+EN: At the bottom, the next step: tap it and it takes you there. Next month moves time forward and your clients fight. The question mark up top explains everything and replays this tutorial.
+PT: Embaixo, o próximo passo: toque e ele te leva lá. Passar o mês avança o tempo e seus clientes lutam. O ponto de interrogação em cima explica tudo e repete este tutorial.
+
+ES: La mesa de comentaristas
+EN: The commentary desk
+PT: A mesa de comentaristas
+
+ES: Cada mes narras la estelar de tu cadena. Lo que aciertes y lo que falles decide tu carrera aquí.
+EN: Every month you call your network's main event. What you get right and wrong decides your career here.
+PT: Todo mês você narra a luta principal da sua emissora. O que você acertar e errar decide sua carreira aqui.
+
+ES: Quién gana y cómo
+EN: Who wins and how
+PT: Quem vence e como
+
+ES: Elige ganador y final, y narra. Mojarte en directo duplica lo que ganas o pierdes de credibilidad.
+EN: Pick the winner and the finish, and call it. Going out on a limb live doubles the credibility you win or lose.
+PT: Escolha o vencedor e o final, e narre. Se arriscar ao vivo dobra a credibilidade que você ganha ou perde.
+
+ES: Tu credibilidad
+EN: Your credibility
+PT: Sua credibilidade
+
+ES: Con ella te renuevan o te ficha una cadena mayor. Fallar con el gran favorito la hunde.
+EN: It gets you renewed or signed by a bigger network. Getting it wrong on a big favorite sinks it.
+PT: Com ela você é renovado ou contratado por uma emissora maior. Errar com o grande favorito a afunda.
+
+ES: Y a por el siguiente
+EN: On to the next one
+PT: E vamos ao próximo
+
+ES: Abajo, lo que toca. Pasar el mes trae la siguiente estelar.
+EN: At the bottom, what's next. Next month brings the next main event.
+PT: Embaixo, o que vem agora. Passar o mês traz a próxima luta principal.
+
+ES: Abre tus categorías
+EN: Open your divisions
+PT: Abra suas categorias
+
+ES: Cada peso que abres es una categoría de tu promotora. Abre una y ficha en ella: para montar una pelea hacen falta dos peleadores listos del mismo peso.
+EN: Each weight you open is a division of your promotion. Open one and sign fighters in it: to make a fight you need two ready fighters in the same division.
+PT: Cada peso que você abre é uma categoria da sua promotora. Abra uma e contrate nela: para montar uma luta são precisos dois lutadores prontos do mesmo peso.
+
+ES: Viajar a ojear
+EN: Go scouting
+PT: Viajar para observar

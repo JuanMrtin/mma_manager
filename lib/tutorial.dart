@@ -18,7 +18,11 @@ import 'package:flutter/foundation.dart';
 import 'app_prefs.dart';
 import 'manager.dart';
 
-enum FaseTutorial { inicio, menus, evento, campamento, pesaje, pelea, fin }
+enum FaseTutorial { inicio, menus, evento, campamento, pesaje, pelea, promotora, agencia, mesa, fin }
+
+/// Los pases de los oficios fuera de la jaula (`DespuesScreen`): cada uno sale
+/// la primera vez que se abre su oficio, se haya visto o no el de peleador.
+const Set<FaseTutorial> kPasesDeOficio = {FaseTutorial.promotora, FaseTutorial.agencia, FaseTutorial.mesa};
 
 /// Cómo se pasa de un paso al siguiente.
 enum AvanceTutorial {
@@ -74,6 +78,24 @@ class AnclaTutorial {
   static const tacticas = 'tacticas';
   static const mandos = 'mandos';
   static const resultado = 'resultado';
+
+  // Fuera de la jaula (lib/despues_screen.dart).
+  static const avisosOficio = 'avisosOficio';
+  static const paginasOficio = 'paginasOficio';
+  static const subpaginas = 'subpaginas';
+  static const loSiguiente = 'loSiguiente';
+  static const ayudaOficio = 'ayudaOficio';
+  static const promoCartel = 'promoCartel';
+  static const promoSemana = 'promoSemana';
+  static const promoFichajes = 'promoFichajes';
+  static const promoPlantilla = 'promoPlantilla';
+  static const promoCategorias = 'promoCategorias';
+  static const promoDinero = 'promoDinero';
+  static const agClientes = 'agClientes';
+  static const agRepresentables = 'agRepresentables';
+  static const agComision = 'agComision';
+  static const mesaEstelar = 'mesaEstelar';
+  static const mesaCredibilidad = 'mesaCredibilidad';
 }
 
 class PasoTutorial {
@@ -83,6 +105,11 @@ class PasoTutorial {
   /// Pestaña a la que llevar antes de mostrar el paso (0 Inicio, 1 Peleador o
   /// Establo, 2 Gimnasio, 3 Ranking).
   final int? pestana;
+
+  /// Fuera de la jaula: la página del oficio (0 Hoy...) y, si la tiene, su
+  /// subpágina (Cartel, Promoción...).
+  final int? pagina;
+  final int subpagina;
 
   /// Qué enfocar. null: tarjeta centrada.
   final String? ancla;
@@ -115,6 +142,8 @@ class PasoTutorial {
     required this.cuerpo,
     this.cuerpoEntrenador,
     this.pestana,
+    this.pagina,
+    this.subpagina = 0,
     this.ancla,
     this.avance = AvanceTutorial.siguiente,
     this.indicacion,
@@ -132,6 +161,15 @@ class Tutorial extends ChangeNotifier {
   /// La pestaña que se ve, y la que pide el paso (la atiende `HomeScreen`).
   final ValueNotifier<int> pestanaActual = ValueNotifier(0);
   final ValueNotifier<int?> pestanaPedida = ValueNotifier(null);
+
+  /// Lo mismo fuera de la jaula: la página y subpágina del oficio que se ve
+  /// (la apunta `DespuesScreen` al pintarse) y la que pide el paso.
+  (int, int) paginaDelOficio = (0, 0);
+  final ValueNotifier<(int, int)?> paginaPedida = ValueNotifier(null);
+
+  /// Las pantallas enganchadas, la de encima al final: los negocios abiertos
+  /// desde el gimnasio se enganchan encima y, al cerrarse, vuelve el gimnasio.
+  final List<(Manager, Listenable, bool Function())> _enganches = [];
 
   Manager? _m;
   Listenable? _revision;
@@ -173,6 +211,13 @@ class Tutorial extends ChangeNotifier {
   // ── Enganche a la partida ──────────────────────────────────────────────
 
   void adjuntar(Manager m, Listenable revision, {required bool Function() inicioALaVista}) {
+    _enganches
+      ..removeWhere((e) => identical(e.$2, revision))
+      ..add((m, revision, inicioALaVista));
+    _enganchar(m, revision, inicioALaVista);
+  }
+
+  void _enganchar(Manager m, Listenable revision, bool Function() inicioALaVista) {
     _revision?.removeListener(_alCambiarElJuego);
     if (_activo && !identical(_m, m)) _cerrar();
     _m = m;
@@ -182,14 +227,22 @@ class Tutorial extends ChangeNotifier {
 
   /// La partida se va (se borra, se retira, se sale al menú): el tutorial
   /// también. Si otra pantalla de la misma partida ya se ha enganchado, nada.
+  /// Si debajo queda otra pantalla enganchada (el gimnasio bajo los negocios),
+  /// vuelve a ser ella.
   void soltar(Listenable revision) {
-    if (!identical(_revision, revision)) return;
+    final bool eraLaDeArriba = identical(_revision, revision);
+    _enganches.removeWhere((e) => identical(e.$2, revision));
+    if (!eraLaDeArriba) return;
     _revision?.removeListener(_alCambiarElJuego);
     _revision = null;
     _m = null;
     _inicioALaVista = null;
     movilAbierto = false;
     if (_activo) _cerrar();
+    if (_enganches.isNotEmpty) {
+      final (Manager m, Listenable r, bool Function() v) = _enganches.last;
+      _enganchar(m, r, v);
+    }
   }
 
   /// El Inicio es lo que se ve, sin nada por encima.
@@ -275,7 +328,9 @@ class Tutorial extends ChangeNotifier {
   void empezar(FaseTutorial desde) {
     final Manager? m = _m;
     if (m == null) return;
-    AppPrefs.setTutorialVisto(true);
+    // Visto el de peleador: los pases de oficio no cuentan, que una carrera de
+    // peleador posterior aún tiene que enseñar el suyo.
+    if (!kPasesDeOficio.contains(desde)) AppPrefs.setTutorialVisto(true);
     _activo = true;
     _fase = desde;
     _desde = desde;
@@ -299,6 +354,30 @@ class Tutorial extends ChangeNotifier {
     AppPrefs.setPaseVisto(f.name, true);
     empezar(f);
     return true;
+  }
+
+  /// El pase de un oficio, la primera vez que se abre (no hace falta haber
+  /// visto el de peleador: se puede empezar de promotor).
+  bool quizaPaseDeOficio(FaseTutorial f) {
+    if (_activo || _m == null || AppPrefs.paseVisto(f.name)) return false;
+    AppPrefs.setPaseVisto(f.name, true);
+    empezar(f);
+    return true;
+  }
+
+  /// Repetir el pase de un oficio (desde "Cómo funciona").
+  void repetirOficio(FaseTutorial f) {
+    if (_m == null) return;
+    if (_activo) _cerrar();
+    AppPrefs.setPaseVisto(f.name, true);
+    empezar(f);
+  }
+
+  /// Se cambia de oficio a mitad del pase: se deja para la próxima vez.
+  void aplazarOficio() {
+    if (!_activo || !kPasesDeOficio.contains(_fase)) return;
+    AppPrefs.setPaseVisto(_fase.name, false);
+    _cerrar();
   }
 
   /// Desde Ajustes, cuando se quiera. Si la carrera está por estrenar, entero;
@@ -770,5 +849,152 @@ final List<PasoTutorial> kGuionDelTutorial = [
     cuerpo: 'Ya conoces lo básico. A partir de aquí la carrera es tuya. Puedes repetir este tutorial desde Ajustes, en el '
         'engranaje de arriba.',
     visibleSi: (m, t) => t.peleaAcabada,
+  ),
+
+  // ── FUERA DE LA JAULA: LA PROMOTORA ────────────────────────────────────
+  const PasoTutorial(
+    id: 'promoHola',
+    fase: FaseTutorial.promotora,
+    pagina: 0,
+    titulo: 'Tu promotora',
+    cuerpo: 'Montas eventos, fichas peleadores y haces crecer la empresa. Te enseño dónde está cada cosa: son cinco '
+        'pasos.',
+  ),
+  const PasoTutorial(
+    id: 'promoAvisos',
+    fase: FaseTutorial.promotora,
+    pagina: 0,
+    ancla: AnclaTutorial.avisosOficio,
+    titulo: 'Lo que pide atención',
+    cuerpo: 'En Hoy sale lo urgente y lo que espera una respuesta: la tele, las marcas, las renovaciones. Si no hay '
+        'nada, una línea verde.',
+  ),
+  PasoTutorial(
+    id: 'promoCategorias',
+    fase: FaseTutorial.promotora,
+    pagina: 2,
+    ancla: AnclaTutorial.promoCategorias,
+    titulo: 'Abre tus categorías',
+    cuerpo: 'Cada peso que abres es una categoría de tu promotora. Abre una y ficha en ella: para montar una pelea hacen '
+        'falta dos peleadores listos del mismo peso.',
+    visibleSi: (m, t) => m.pesosDeLaPromotora.isEmpty,
+  ),
+  PasoTutorial(
+    id: 'promoFichar',
+    fase: FaseTutorial.promotora,
+    pagina: 2,
+    subpagina: 1,
+    visibleSi: (m, t) => m.pesosDeLaPromotora.isNotEmpty,
+    ancla: AnclaTutorial.promoFichajes,
+    titulo: 'Ficha peleadores',
+    cuerpo: 'Para montar una pelea necesitas dos peleadores listos del mismo peso. Al lado de cada uno ves por cuánto '
+        'firma; arriba eliges el peso.',
+  ),
+  const PasoTutorial(
+    id: 'promoCartel',
+    fase: FaseTutorial.promotora,
+    pagina: 1,
+    ancla: AnclaTutorial.promoCartel,
+    titulo: 'Monta el cartel',
+    cuerpo: 'Añade peleas (o deja que tu matchmaker lo proponga), elige ciudad, recinto y fecha, y programa el evento. '
+        'En Promoción, arriba, lo vendes.',
+  ),
+  const PasoTutorial(
+    id: 'promoDinero',
+    fase: FaseTutorial.promotora,
+    pagina: 3,
+    ancla: AnclaTutorial.promoDinero,
+    titulo: 'La caja',
+    cuerpo: 'Es de la empresa: de ella salen las bolsas, el recinto y los sueldos. Si cierras un mes con más de 20K en '
+        'rojo, quiebras.',
+  ),
+  const PasoTutorial(
+    id: 'promoSiguiente',
+    fase: FaseTutorial.promotora,
+    ancla: AnclaTutorial.loSiguiente,
+    titulo: 'Siempre sabrás qué toca',
+    cuerpo: 'Abajo, el siguiente paso: tócalo y te lleva a él. Pasar el mes avanza el tiempo hasta tu evento. El '
+        'interrogante de arriba lo explica todo y repite este tutorial.',
+  ),
+
+  // ── FUERA DE LA JAULA: LA AGENCIA ──────────────────────────────────────
+  const PasoTutorial(
+    id: 'agHola',
+    fase: FaseTutorial.agencia,
+    pagina: 0,
+    titulo: 'Tu agencia',
+    cuerpo: 'Representas peleadores: les buscas peleas, negocias sus bolsas y cobras tu comisión. Son cinco pasos.',
+  ),
+  const PasoTutorial(
+    id: 'agAvisos',
+    fase: FaseTutorial.agencia,
+    pagina: 0,
+    ancla: AnclaTutorial.avisosOficio,
+    titulo: 'Las ofertas llegan a Hoy',
+    cuerpo: 'Aceptar, pedir más (puede subir la bolsa o que la retiren) o decir que no. Aquí también sale quién está '
+        'descontento.',
+  ),
+  const PasoTutorial(
+    id: 'agFichar',
+    fase: FaseTutorial.agencia,
+    pagina: 2,
+    ancla: AnclaTutorial.agRepresentables,
+    titulo: 'A quién representar',
+    cuerpo: 'Promesas ojeadas y peleadores sin agente. Con una prima firman seguro. En Viajes, arriba, ojeas más.',
+  ),
+  const PasoTutorial(
+    id: 'agClientes',
+    fase: FaseTutorial.agencia,
+    pagina: 1,
+    ancla: AnclaTutorial.agClientes,
+    titulo: 'Tus clientes',
+    cuerpo: 'Cada uno con su valor y lo contento que está contigo. Tócalo para buscarle pelea, patrocinios o una '
+        'promotora mayor.',
+  ),
+  const PasoTutorial(
+    id: 'agComision',
+    fase: FaseTutorial.agencia,
+    pagina: 3,
+    ancla: AnclaTutorial.agComision,
+    titulo: 'Tu comisión',
+    cuerpo: 'Con menos comisión firman más; con más, ganas más por cada uno.',
+  ),
+  const PasoTutorial(
+    id: 'agSiguiente',
+    fase: FaseTutorial.agencia,
+    ancla: AnclaTutorial.loSiguiente,
+    titulo: 'Siempre sabrás qué toca',
+    cuerpo: 'Abajo, el siguiente paso: tócalo y te lleva a él. Pasar el mes avanza el tiempo y tus clientes pelean. '
+        'El interrogante de arriba lo explica todo y repite este tutorial.',
+  ),
+
+  // ── FUERA DE LA JAULA: LA MESA ─────────────────────────────────────────
+  const PasoTutorial(
+    id: 'mesaHola',
+    fase: FaseTutorial.mesa,
+    titulo: 'La mesa de comentaristas',
+    cuerpo: 'Cada mes narras la estelar de tu cadena. Lo que aciertes y lo que falles decide tu carrera aquí.',
+  ),
+  PasoTutorial(
+    id: 'mesaEstelar',
+    fase: FaseTutorial.mesa,
+    ancla: AnclaTutorial.mesaEstelar,
+    titulo: 'Quién gana y cómo',
+    cuerpo: 'Elige ganador y final, y narra. Mojarte en directo duplica lo que ganas o pierdes de credibilidad.',
+    visibleSi: (m, t) => !(m.segundaVida?.mesa?.narradaEsteMes ?? true),
+  ),
+  const PasoTutorial(
+    id: 'mesaCredibilidad',
+    fase: FaseTutorial.mesa,
+    ancla: AnclaTutorial.mesaCredibilidad,
+    titulo: 'Tu credibilidad',
+    cuerpo: 'Con ella te renuevan o te ficha una cadena mayor. Fallar con el gran favorito la hunde.',
+  ),
+  const PasoTutorial(
+    id: 'mesaSiguiente',
+    fase: FaseTutorial.mesa,
+    ancla: AnclaTutorial.loSiguiente,
+    titulo: 'Y a por el siguiente',
+    cuerpo: 'Abajo, lo que toca. Pasar el mes trae la siguiente estelar.',
   ),
 ];

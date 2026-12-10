@@ -140,7 +140,7 @@ class _TutorialCapaState extends State<TutorialCapa> with SingleTickerProviderSt
     if (p == null) return '';
     final BuildContext? ancla = p.ancla == null ? null : TutorialAncla.contextoDe(p.ancla!);
     final Rect? foco = p.ancla == null ? null : TutorialAncla.rectDe(p.ancla!);
-    return '${p.id}|${t.inicioALaVista}|${ancla == null ? '-' : (ModalRoute.of(ancla)?.isCurrent ?? true)}|'
+    return '${p.id}|${t.inicioALaVista}|${t.paginaDelOficio}|${ancla == null ? '-' : (ModalRoute.of(ancla)?.isCurrent ?? true)}|'
         '${foco == null ? '-' : '${foco.left.round()},${foco.top.round()},${foco.width.round()},${foco.height.round()}'}';
   }
 
@@ -173,6 +173,15 @@ class _TutorialCapaState extends State<TutorialCapa> with SingleTickerProviderSt
   }
 
   void _llevarALaPestana(Tutorial t, PasoTutorial p) {
+    final int? pag = p.pagina;
+    if (pag != null && t.paginaDelOficio != (pag, p.subpagina)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && t.paso?.id == p.id && t.paginaDelOficio != (pag, p.subpagina)) {
+          t.paginaPedida.value = (pag, p.subpagina);
+        }
+      });
+      return;
+    }
     if (p.pestana == null || t.pestanaActual.value == p.pestana) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && t.paso?.id == p.id && t.pestanaActual.value != p.pestana) {
@@ -215,7 +224,13 @@ class _TutorialCapaState extends State<TutorialCapa> with SingleTickerProviderSt
 
     // Un paso del Inicio espera a que el Inicio sea lo que se ve: con un
     // diálogo, la mesa o el resultado encima, no se pinta nada.
-    if (p.pestana != null && !t.inicioALaVista) {
+    if ((p.pestana != null || kPasesDeOficio.contains(p.fase)) && !t.inicioALaVista) {
+      _latir(false);
+      return const SizedBox.shrink();
+    }
+    // Fuera de la jaula, se espera a que el oficio esté en la página del paso.
+    if (p.pagina != null && t.paginaDelOficio != (p.pagina!, p.subpagina)) {
+      _llevarALaPestana(t, p);
       _latir(false);
       return const SizedBox.shrink();
     }

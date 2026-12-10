@@ -861,9 +861,15 @@ void _pruebas() {
     await esperar(t);
   }
 
+  // "Eventos/Promoción": la página y, arriba, su subpágina.
   Future<void> pagina(WidgetTester t, String nombre) async {
-    await t.tap(find.byKey(Key('pagina-$nombre')));
+    final List<String> partes = nombre.split('/');
+    await t.tap(find.byKey(Key('pagina-${partes.first}')));
     await esperar(t);
+    if (partes.length > 1) {
+      await t.tap(find.byKey(Key('sub-${partes[1]}')));
+      await esperar(t);
+    }
   }
 
   Finder lista(String clave) =>
@@ -972,12 +978,12 @@ void _pruebas() {
     for (final (pag, k, nombre) in [
       ('Hoy', 'ofertaTele', 'promotora, la tele'),
       ('Hoy', 'irAEventos', 'promotora, hoy abajo'),
-      ('Eventos', 'semanaDePelea', 'promotora, semana de pelea'),
-      ('Eventos', 'celebrarEvento', 'promotora, el cartel'),
-      ('Eventos', 'celebrarSeries', 'promotora, las series'),
-      ('Plantilla', 'selectorDePesos', 'promotora, las categorías'),
-      ('Plantilla', 'plantillaDelPeso', 'promotora, la plantilla del peso'),
-      ('Plantilla', 'fichajes', 'promotora, fichajes'),
+      ('Eventos/Promoción', 'semanaDePelea', 'promotora, semana de pelea'),
+      ('Eventos/Cartel', 'celebrarEvento', 'promotora, el cartel'),
+      ('Eventos/Cartel', 'celebrarSeries', 'promotora, las series'),
+      ('Plantilla/Tu plantilla', 'selectorDePesos', 'promotora, las categorías'),
+      ('Plantilla/Tu plantilla', 'plantillaDelPeso', 'promotora, la plantilla del peso'),
+      ('Plantilla/Fichar', 'fichajes', 'promotora, fichajes'),
       ('Empresa', 'cuentasPromotora', 'promotora, las cuentas'),
       ('Empresa', 'equipoPromotora', 'promotora, el equipo'),
       ('Empresa', 'personalPromotora', 'promotora, el personal'),
@@ -991,7 +997,7 @@ void _pruebas() {
       await _sinDesbordes(t, nombre);
     }
     // Montar una pelea: la lista por pesos, con su puesto.
-    await pagina(t, 'Eventos');
+    await pagina(t, 'Eventos/Cartel');
     await t.scrollUntilVisible(find.byKey(const Key('anadirPelea')), 300, scrollable: lista('listaPromotora'));
     await t.pump();
     if (t.widget<GhostButton>(find.byKey(const Key('anadirPelea'))).onPressed != null) {
@@ -1006,7 +1012,7 @@ void _pruebas() {
       }
     }
     // Negociar un fichaje: la bolsa con el contador de la casa.
-    await pagina(t, 'Plantilla');
+    await pagina(t, 'Plantilla/Fichar');
     final Finder negociar = find.byWidgetPredicate((w) => w.key is ValueKey<String> &&
         (w.key! as ValueKey<String>).value.startsWith('negociar-'));
     // Sin scrollUntilVisible: con `.first` revienta si el botón aún no se ha
@@ -1055,8 +1061,8 @@ void _pruebas() {
     expect(m.segundaVida!.agencia!.pactadas.single.clausula, ClausulaDeBolsa.fija);
     for (final (pag, k, nombre) in [
       ('Clientes', 'representados', 'agencia, representados'),
-      ('Fichajes', 'representables', 'agencia, a quién representar'),
-      ('Fichajes', 'viajesDeOjeo', 'agencia, viajes'),
+      ('Fichajes/Promesas', 'representables', 'agencia, a quién representar'),
+      ('Fichajes/Viajes', 'viajesDeOjeo', 'agencia, viajes'),
       ('Oficina', 'comisionAgencia', 'agencia, comisión'),
       ('Oficina', 'personalAgencia', 'agencia, personal'),
       ('Oficina', 'relacionesPromotoras', 'agencia, relaciones'),

@@ -26,11 +26,13 @@ import 'sfx_service.dart';
 import 'theme/app_theme.dart';
 import 'traduccion/traducir.dart';
 import 'theme/marca.dart';
+import 'tutorial.dart';
 import 'widgets/anim.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/kit.dart';
 import 'widgets/selector_de_rol.dart';
+import 'widgets/tutorial_ui.dart';
 import 'widgets/tx.dart';
 import 'world_sim.dart' show ligaDeEtiqueta;
 
@@ -89,6 +91,68 @@ class _DespuesScreenState extends State<DespuesScreen> {
   /// La página de cada oficio (la promotora y la agencia tienen varias).
   final Map<Rol, int> _paginas = {};
 
+  /// Las páginas con mucho dentro se parten en subpáginas, con un selector
+  /// arriba. Aviso del jugador: "si algunas pestañas tienen muchas cosas puedes
+  /// crear más páginas para encontrarlo todo más fácil".
+  static const Map<String, List<(String, IconData)>> _subpaginasDe = {
+    'promotora-1': [('Cartel', Icons.view_list), ('Promoción', Icons.campaign)],
+    'promotora-2': [('Tu plantilla', Icons.groups), ('Fichar', Icons.person_add)],
+    'agencia-2': [('Promesas', Icons.person_search), ('Viajes', Icons.flight)],
+  };
+
+  /// La subpágina que se ve de cada página.
+  final Map<String, int> _subs = {};
+
+  int get _pagina => (_paginas[_rol] ?? 0).clamp(0, (_paginasDe[_rol]?.length ?? 1) - 1);
+  int _subDe(int pagina) => _subs['${_rol.name}-$pagina'] ?? 0;
+
+  /// Sube al volver a lo de hoy: la lista se rehace desde arriba.
+  int _vuelta = 0;
+
+  // ── El tutorial de cada oficio (lib/tutorial.dart) ──
+
+  /// Lo que escucha el tutorial: sube con cada cambio de esta pantalla.
+  final ValueNotifier<int> _revision = ValueNotifier(0);
+
+  @override
+  void setState(VoidCallback fn) {
+    super.setState(fn);
+    _revision.value++;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    Tutorial.instancia.adjuntar(m, _revision, inicioALaVista: () => mounted && (ModalRoute.of(context)?.isCurrent ?? true));
+    Tutorial.instancia.paginaPedida.addListener(_alPedirPagina);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _quizaTutorial());
+  }
+
+  /// El pase del oficio que se ve, la primera vez.
+  void _quizaTutorial() {
+    if (!mounted) return;
+    final FaseTutorial? f = _faseDe(_rol);
+    if (f != null) Tutorial.instancia.quizaPaseDeOficio(f);
+  }
+
+  FaseTutorial? _faseDe(Rol r) => switch (r) {
+        Rol.promotora when v?.promotora?.activa ?? false => FaseTutorial.promotora,
+        Rol.agencia when v?.agencia?.activa ?? false => FaseTutorial.agencia,
+        Rol.mesa when v?.mesa?.activa ?? false => FaseTutorial.mesa,
+        _ => null,
+      };
+
+  void _alPedirPagina() {
+    final (int, int)? x = Tutorial.instancia.paginaPedida.value;
+    if (x == null || !mounted) return;
+    Tutorial.instancia.paginaPedida.value = null;
+    setState(() {
+      _paginas[_rol] = x.$1;
+      _subs['${_rol.name}-${x.$1}'] = x.$2;
+      _aviso = '';
+    });
+  }
+
   /// Con un solo negocio se abre en él; con varios, o ninguno, en el resumen.
   Rol _rolPorDefecto() {
     final List<Rol> negocios = [for (final r in rolesDe(m)) if (r != Rol.gimnasio && r != Rol.peleador) r];
@@ -122,7 +186,10 @@ class _DespuesScreenState extends State<DespuesScreen> {
 
   @override
   void dispose() {
+    Tutorial.instancia.paginaPedida.removeListener(_alPedirPagina);
+    Tutorial.instancia.soltar(_revision);
     _revisionMovil.dispose();
+    _revision.dispose();
     super.dispose();
   }
 
@@ -287,16 +354,21 @@ class _DespuesScreenState extends State<DespuesScreen> {
       }
       return;
     }
+    Tutorial.instancia.aplazarOficio();
     setState(() {
       _rol = r;
       _aviso = '';
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _quizaTutorial());
   }
 
   @override
   Widget build(BuildContext context) {
     final List<(String, IconData, String)>? paginas = _paginasDe[_rol];
-    final int pagina = (_paginas[_rol] ?? 0).clamp(0, (paginas?.length ?? 1) - 1);
+    final int pagina = _pagina;
+    Tutorial.instancia.paginaDelOficio = (pagina, _subDe(pagina));
+    final _Paso? siguiente = _loSiguiente();
+    final bool conMes = _rol != Rol.resumen && !widget.desdeElGimnasio && (v?.algoEnMarcha ?? false);
     return Scaffold(
       backgroundColor: AppColors.bg,
       appBar: AppBar(
@@ -353,14 +425,14 @@ class _DespuesScreenState extends State<DespuesScreen> {
             visualDensity: VisualDensity.compact,
             constraints: const BoxConstraints(minWidth: 40, minHeight: 44),
             tooltip: traducir('Cómo funciona'),
-            icon: const Icon(Icons.help_outline, color: AppColors.muted),
+            icon: const TutorialAncla(AnclaTutorial.ayudaOficio, child: Icon(Icons.help_outline, color: AppColors.muted)),
             onPressed: _ayuda,
           ),
         ],
       ),
       body: SafeArea(
         child: KeyedSubtree(
-          key: Key('rol-${_rol.name}-$pagina'),
+          key: Key('rol-${_rol.name}-$pagina-${_subDe(pagina)}-$_vuelta'),
           child: switch (_rol) {
             Rol.mesa => _pestanaMesa(),
             Rol.promotora => _pestanaPromotora(pagina),
@@ -369,8 +441,160 @@ class _DespuesScreenState extends State<DespuesScreen> {
           },
         ),
       ),
-      bottomNavigationBar: paginas == null ? null : _barraDePaginas(paginas, pagina),
+      bottomNavigationBar: _rol == Rol.resumen
+          ? null
+          : Column(mainAxisSize: MainAxisSize.min, children: [
+              if (siguiente != null || conMes) _barraDeLoSiguiente(siguiente, conMes),
+              if (paginas != null) TutorialAncla(AnclaTutorial.paginasOficio, child: _barraDePaginas(paginas, pagina)),
+            ]),
     );
+  }
+
+  // ── LO SIGUIENTE ─────────────────────────────────────────────────────────
+  //
+  // Aviso del jugador: "que todos los modos scrolleen solos y te manden al
+  // siguiente botón igual que el de peleador, más sencillo e intuitivo". Abajo,
+  // fijo, el siguiente paso de tu oficio (te lleva a él) y pasar el mes.
+
+  _Paso? _loSiguiente() {
+    final SegundaVida? vida = v;
+    if (vida == null) return null;
+    switch (_rol) {
+      case Rol.promotora:
+        final Promotora? pr = vida.promotora;
+        if (pr == null || !pr.activa || m.esNocheDeEvento) return null;
+        if (_hayPendientesDeLaPromotora) {
+          return const _Paso('Decidir lo pendiente', Icons.notifications_active, 0, 0, 'pendientes');
+        }
+        final List<String> pesos = m.pesosDeLaPromotora;
+        if (pesos.isEmpty) return const _Paso('Abrir una categoría', Icons.add, 2, 0, 'selectorDePesos');
+        final String? corto = pesos.where((w) => m.disponiblesEnElPeso(w) < 2).firstOrNull;
+        if (corto != null) {
+          return _Paso('${traducir('Fichar en')} ${traducir(nombrePeso(corto)).toLowerCase()}', Icons.person_add, 2, 1,
+              'fichajes', peso: corto);
+        }
+        if (m.eventoProgramado != null) return null;
+        if (pr.cartel.isEmpty) return const _Paso('Montar el cartel', Icons.view_list, 1, 0, 'anadirPelea');
+        return const _Paso('Programar el evento', Icons.event_available, 1, 0, 'celebrarEvento');
+      case Rol.agencia:
+        final Agencia? ag = vida.agencia;
+        if (ag == null || !ag.activa) return null;
+        if (ag.ofertas.isNotEmpty) {
+          return _Paso('Responder las ofertas', Icons.sports_mma, 0, 0, 'oferta-${ag.ofertas.first.cliente}');
+        }
+        if (ag.representados.isEmpty) {
+          return m.representables().isEmpty
+              ? const _Paso('Viajar a ojear', Icons.flight, 2, 1, 'viajesDeOjeo')
+              : const _Paso('Buscar a quién representar', Icons.person_search, 2, 0, 'representables');
+        }
+        final Set<String> conPelea = {for (final o in [...ag.pactadas, ...ag.ofertas]) o.cliente};
+        if (ag.representados.entries.any((e) => e.value.mesesSinPelear >= 3 && !conPelea.contains(e.key))) {
+          return const _Paso('Buscar pelea a tus clientes', Icons.groups, 1, 0, 'representados');
+        }
+        return null;
+      case Rol.mesa:
+        final MesaDeComentarista? mesa = vida.mesa;
+        if (mesa == null || !mesa.activa || mesa.narradaEsteMes) return null;
+        return const _Paso('Narrar la estelar', Icons.mic, 0, 0, 'estelar');
+      default:
+        return null;
+    }
+  }
+
+  bool get _hayPendientesDeLaPromotora =>
+      p.ofertaDeTele != null || p.ofertaDePatrocinio != null || p.ofertasDeFuera.isNotEmpty || m.pendientesDeRenovar.isNotEmpty;
+
+  Widget _barraDeLoSiguiente(_Paso? paso, bool conMes) {
+    return TutorialAncla(
+      AnclaTutorial.loSiguiente,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+        decoration: const BoxDecoration(
+          color: AppColors.bg,
+          border: Border(top: BorderSide(color: AppColors.border)),
+        ),
+        child: Row(children: [
+          if (paso != null)
+            Expanded(
+              flex: conMes ? 6 : 1,
+              child: conMes
+                  ? GhostButton(
+                      key: const Key('loSiguiente'), label: paso.texto, icon: paso.icono, height: 46, onPressed: () => _irA(paso))
+                  : CtaButton(
+                      key: const Key('loSiguiente'),
+                      label: paso.texto,
+                      icon: paso.icono,
+                      height: 46,
+                      siguiente: true,
+                      onPressed: () => _irA(paso)),
+            ),
+          if (paso != null && conMes) const SizedBox(width: 8),
+          if (conMes)
+            Expanded(
+              flex: 5,
+              child: CtaButton(
+                key: const Key('pasarMes'),
+                label: m.algoDeHoy == AlgoDeHoy.nocheDelEvento ? 'Vivir la noche' : 'Pasar el mes',
+                icon: m.algoDeHoy == AlgoDeHoy.nocheDelEvento ? Icons.stadium : Icons.calendar_month,
+                height: 46,
+                onPressed: _pasarMes,
+              ),
+            ),
+        ]),
+      ),
+    );
+  }
+
+  /// Lleva al paso: su página y subpágina, y lo trae a la vista.
+  void _irA(_Paso paso) {
+    sfx(Sfx.select);
+    Haptics.seleccion();
+    final bool mismaPagina = _pagina == paso.pagina && _subDe(paso.pagina) == paso.sub;
+    setState(() {
+      _paginas[_rol] = paso.pagina;
+      _subs['${_rol.name}-${paso.pagina}'] = paso.sub;
+      if (paso.peso != null) _pesoVisto = paso.peso;
+      _aviso = '';
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _traer(paso.clave, mismaPagina ? 0 : 1));
+  }
+
+  /// Busca lo que tenga la clave y lo trae a la vista. La lista construye por
+  /// adelantado lo que hay debajo (`cacheExtent`), así que suele estar.
+  void _traer(String clave, [int espera = 0]) {
+    if (!mounted) return;
+    if (espera > 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _traer(clave, espera - 1));
+      return;
+    }
+    Element? hallado;
+    void mirar(Element e) {
+      if (hallado != null) return;
+      if (e.widget.key == Key(clave)) {
+        hallado = e;
+        return;
+      }
+      e.visitChildren(mirar);
+    }
+
+    (context as Element).visitChildren(mirar);
+    if (hallado != null) aLaVista(hallado!);
+  }
+
+  /// Tras pasar el mes, si llega algo que decidir, a Hoy y arriba: como el
+  /// Inicio del modo peleador.
+  void _aLoNuevo() {
+    final bool hay = switch (_rol) {
+      Rol.promotora => (v?.promotora?.activa ?? false) &&
+          (_hayPendientesDeLaPromotora || m.avisosDeLaPromotora.any((x) => x.$1)),
+      Rol.agencia => (v?.agencia?.activa ?? false) && (a.ofertas.isNotEmpty || m.crisisDeClientes.isNotEmpty),
+      _ => false,
+    };
+    if (!hay) return;
+    setState(() {
+      _paginas[_rol] = 0;
+      _vuelta++;
+    });
   }
 
   /// Las páginas de un oficio abajo, como la navegación del modo peleador.
@@ -395,6 +619,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
                   onTap: () {
                     sfx(Sfx.select);
                     setState(() {
+                      // La que ya está puesta: al principio, como en el gimnasio.
+                      if (i == actual) _vuelta++;
                       _paginas[_rol] = i;
                       _aviso = '';
                     });
@@ -403,6 +629,51 @@ class _DespuesScreenState extends State<DespuesScreen> {
               ),
           ]),
         ),
+      ),
+    );
+  }
+
+  /// Las subpáginas de una página, arriba: una cinta por cada una.
+  Widget _selectorDeSub(int pagina) {
+    final List<(String, IconData)>? subs = _subpaginasDe['${_rol.name}-$pagina'];
+    if (subs == null) return const SizedBox.shrink();
+    final int actual = _subDe(pagina);
+    return TutorialAncla(
+      AnclaTutorial.subpaginas,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: AppSpace.md),
+        child: Row(children: [
+          for (final (i, (nombre, icono)) in subs.indexed) ...[
+            Expanded(
+              // Llena su mitad; si el texto no cabe (inglés, letra grande), se
+              // encoge en vez de desbordar.
+              child: LayoutBuilder(
+                builder: (_, caja) => FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minWidth: caja.maxWidth),
+                    child: ChipCinta(
+                      key: Key('sub-$nombre'),
+                      nombre,
+                      icono: icono,
+                      elegida: i == actual,
+                      onTap: () {
+                        if (i == actual) return;
+                        sfx(Sfx.select);
+                        setState(() {
+                          _subs['${_rol.name}-$pagina'] = i;
+                          _aviso = '';
+                        });
+                      },
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            if (i < subs.length - 1) const SizedBox(width: 8),
+          ],
+        ]),
       ),
     );
   }
@@ -419,7 +690,10 @@ class _DespuesScreenState extends State<DespuesScreen> {
 
   /// Lo que necesita atención, arriba del todo de la página de hoy. Sin nada
   /// pendiente, una línea verde.
-  Widget _avisos(List<(bool, String)> avisos) {
+  Widget _avisos(List<(bool, String)> avisos) =>
+      TutorialAncla(AnclaTutorial.avisosOficio, margen: kMargenDeTarjeta, child: _avisosSinAncla(avisos));
+
+  Widget _avisosSinAncla(List<(bool, String)> avisos) {
     if (avisos.isEmpty) {
       return Padding(
         padding: const EdgeInsets.only(bottom: AppSpace.md),
@@ -456,6 +730,11 @@ class _DespuesScreenState extends State<DespuesScreen> {
   /// Pasar el mes, si el tiempo se lleva desde aquí (sin gimnasio).
   List<Widget> _bloqueDelMes() {
     final SegundaVida? vida = v;
+    // En las páginas de un oficio el botón va fijo abajo: aquí, lo que trae.
+    if (_rol != Rol.resumen && !widget.desdeElGimnasio) {
+      if (vida == null || !vida.algoEnMarcha) return const [];
+      return [Tx(_queTraeElMes(), style: AppTheme.body(size: 11.5, color: AppColors.muted))];
+    }
     if (widget.desdeElGimnasio) {
       return [
         Tx('El tiempo pasa con el gimnasio: cada mes la mesa, la promotora y la agencia siguen su curso.',
@@ -510,6 +789,19 @@ class _DespuesScreenState extends State<DespuesScreen> {
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
               children: [
                 Tx('CÓMO FUNCIONA', style: AppTheme.display(size: 20)),
+                if (_faseDe(_rol) case final FaseTutorial f) ...[
+                  const SizedBox(height: 10),
+                  GhostButton(
+                    key: const Key('repetirTutorialOficio'),
+                    label: 'Ver el tutorial de este modo',
+                    icon: Icons.school,
+                    height: 40,
+                    onPressed: () {
+                      Navigator.of(ctx).pop();
+                      Tutorial.instancia.repetirOficio(f);
+                    },
+                  ),
+                ],
                 for (final (titulo, items) in _guia) ...[
                   const SizedBox(height: 12),
                   Tx(titulo.toUpperCase(), style: AppTheme.label(size: 11, color: AppTheme.skin.ink)),
@@ -555,6 +847,9 @@ class _DespuesScreenState extends State<DespuesScreen> {
           child: PistaDeMas(
             child: ListView(
               key: key,
+              // Lo de debajo se construye ya: "lo siguiente" lo encuentra para
+              // traerlo a la vista.
+              cacheExtent: 2500,
               padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
               children: hijos,
             ),
@@ -673,6 +968,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
     final Rol? nuevo = rolesDe(m).where((r) => !antes.contains(r)).firstOrNull;
     if (nuevo != null) _rol = nuevo;
     await _hecho('');
+    WidgetsBinding.instance.addPostFrameCallback((_) => _quizaTutorial());
   }
 
   Future<void> _pasarMes() async {
@@ -691,6 +987,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
     await _hecho('');
     if (!mounted) return;
     if (m.esNocheDeEvento) return _vivirLaNoche();
+    _aLoNuevo();
     await _pausa(kAnuncioAlPasarElMes);
   }
 
@@ -834,7 +1131,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
       ]);
     }
     return _lista(key: const Key('listaMesa'), [
-      PanelCard(
+      TutorialAncla(AnclaTutorial.mesaCredibilidad, margen: kMargenDeTarjeta, child: PanelCard(
         etiqueta: 'Tu mesa',
         icono: Icons.mic,
         extra: _siglas(mesa.cadena),
@@ -872,11 +1169,12 @@ class _DespuesScreenState extends State<DespuesScreen> {
             ),
           ),
         ],
-      ),
+      )),
       if (mesa.narradaEsteMes)
         const OctaCard(child: EmptyNote(icono: Icons.check, texto: 'La estelar de este mes ya está narrada.'))
       else
-        _estelar(mesa),
+        TutorialAncla(AnclaTutorial.mesaEstelar,
+            margen: kMargenDeTarjeta, child: KeyedSubtree(key: const Key('estelar'), child: _estelar(mesa))),
       const SizedBox(height: 8),
       GhostButton(
         label: 'Dejar la mesa',
@@ -1094,26 +1392,35 @@ class _DespuesScreenState extends State<DespuesScreen> {
       ]);
     }
     return switch (pagina) {
+      // Primero el cartel y luego venderlo: antes la semana de pelea iba
+      // delante y el botón de programar quedaba a tres pantallas.
       1 => _lista(key: const Key('listaPromotora'), [
           _paraQue(1),
-          ..._tuProximoEvento(),
-          ..._revanchasEInterinos(),
-          _semanaDePelea(),
-          _torneo(),
-          _cartel(),
+          _selectorDeSub(1),
+          if (_subDe(1) == 0) ...[
+            ..._tuProximoEvento(),
+            ..._revanchasEInterinos(),
+            TutorialAncla(AnclaTutorial.promoCartel, margen: kMargenDeTarjeta, child: _cartel()),
+          ] else ...[
+            TutorialAncla(AnclaTutorial.promoSemana, margen: kMargenDeTarjeta, child: _semanaDePelea()),
+            _torneo(),
+          ],
         ]),
       2 => _lista(key: const Key('listaPromotora'), [
           _paraQue(2),
-          _selectorDePesos(),
-          _plantilla(),
-          _fichajes(),
-          if (m.tuyosSinFichar.isNotEmpty) _losTuyos(),
+          _selectorDeSub(2),
+          TutorialAncla(AnclaTutorial.promoCategorias, child: _selectorDePesos()),
+          if (_subDe(2) == 0) ...[
+            TutorialAncla(AnclaTutorial.promoPlantilla, margen: kMargenDeTarjeta, child: _plantilla()),
+            if (m.tuyosSinFichar.isNotEmpty) _losTuyos(),
+          ] else
+            TutorialAncla(AnclaTutorial.promoFichajes, margen: kMargenDeTarjeta, child: _fichajes()),
         ]),
       3 => _lista(key: const Key('listaPromotora'), [
           _paraQue(3),
           // Por capítulos plegables: con tanto que llevar, de un vistazo se
           // ve cómo va cada cosa.
-          SeccionPlegable(
+          TutorialAncla(AnclaTutorial.promoDinero, child: SeccionPlegable(
             id: 'promotora-dinero',
             titulo: 'El dinero',
             icono: Icons.account_balance,
@@ -1122,7 +1429,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
             aviso: p.caja < 0,
             abiertaAlEmpezar: true,
             children: [_cuentas()],
-          ),
+          )),
           SeccionPlegable(
             id: 'promotora-gente',
             titulo: 'Tu gente',
@@ -1189,7 +1496,11 @@ class _DespuesScreenState extends State<DespuesScreen> {
           _paraQue(0),
           _avisos(m.avisosDeLaPromotora),
           _tuPromotora(),
-          ..._pendientesDeLaPromotora(),
+          Column(
+            key: const Key('pendientes'),
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: _pendientesDeLaPromotora(),
+          ),
           _proximoEvento(),
           ..._bloqueDelMes(),
         ]),
@@ -3088,11 +3399,21 @@ class _DespuesScreenState extends State<DespuesScreen> {
       ]);
     }
     return switch (pagina) {
-      1 => _lista(key: const Key('listaAgencia'), [_paraQue(1), _representados()]),
-      2 => _lista(key: const Key('listaAgencia'), [_paraQue(2), _ojeadosYRepresentables(), _viajes()]),
+      1 => _lista(key: const Key('listaAgencia'), [
+          _paraQue(1),
+          TutorialAncla(AnclaTutorial.agClientes, margen: kMargenDeTarjeta, child: _representados()),
+        ]),
+      2 => _lista(key: const Key('listaAgencia'), [
+          _paraQue(2),
+          _selectorDeSub(2),
+          if (_subDe(2) == 0)
+            TutorialAncla(AnclaTutorial.agRepresentables, margen: kMargenDeTarjeta, child: _ojeadosYRepresentables())
+          else
+            _viajes(),
+        ]),
       3 => _lista(key: const Key('listaAgencia'), [
           _paraQue(3),
-          PanelCard(
+          TutorialAncla(AnclaTutorial.agComision, margen: kMargenDeTarjeta, child: PanelCard(
             key: const Key('comisionAgencia'),
             etiqueta: 'Tu comisión',
             icono: Icons.percent,
@@ -3110,7 +3431,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
                 ],
               ]),
             ],
-          ),
+          )),
           SeccionPlegable(
             id: 'agencia-personal',
             titulo: 'Tu personal',
@@ -3607,8 +3928,10 @@ class _DespuesScreenState extends State<DespuesScreen> {
           padding: const EdgeInsets.only(bottom: 6),
           child: Row(children: [
             Expanded(child: Tx('Destino y viaje', style: AppTheme.label(size: 10.5, color: AppColors.muted))),
-            Tx('${traducir('Ojeador fijo')} · ${fmtDinero(kSueldoDeOjeador)}/${traducir('mes')}',
-                style: AppTheme.label(size: 10.5, color: AppColors.muted)),
+            Flexible(
+              child: Tx('${traducir('Ojeador fijo')} · ${fmtDinero(kSueldoDeOjeador)}/${traducir('mes')}',
+                  textAlign: TextAlign.end, style: AppTheme.label(size: 10.5, color: AppColors.muted)),
+            ),
           ]),
         ),
         for (final d in kDestinosDeOjeo)
@@ -3786,4 +4109,19 @@ List<Widget> botonesDeSegundaVida(BuildContext context, Manager m) {
       alElegir: () => empezar(m.empezarComoManager),
     ),
   ];
+}
+
+/// El siguiente paso de un oficio: qué es, a qué página lleva y qué traer a la
+/// vista allí.
+class _Paso {
+  final String texto;
+  final IconData icono;
+  final int pagina;
+  final int sub;
+  final String clave;
+
+  /// En la plantilla, el peso que enseñar.
+  final String? peso;
+
+  const _Paso(this.texto, this.icono, this.pagina, this.sub, this.clave, {this.peso});
 }
