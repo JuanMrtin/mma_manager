@@ -130,6 +130,7 @@ part 'home/resultado.dart';
 part 'home/prepelea.dart';
 part 'home/desarrollo.dart';
 part 'home/tu_gimnasio.dart';
+part 'home/gimnasio_entrenador.dart';
 part 'home/movil.dart';
 part 'home/app_patrimonio.dart';
 IconData facilityIconData(String iconName) {

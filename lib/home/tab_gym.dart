@@ -7,6 +7,8 @@ part of '../home_screen.dart';
 extension _TabGym on _HomeScreenState {
   Widget _tabGym() {
     final m = widget.manager;
+    // Entrenando, la pestaña es la del gimnasio de todos (home/gimnasio_entrenador.dart).
+    if (m.entrenando) return _tabGimnasioDelEntrenador();
     final int semanas = m.weeksUntilFight();
     final bool diaDePelea = m.scheduledFight != null && semanas <= 0;
     final bool enCamp = m.scheduledFight != null && semanas > 0;

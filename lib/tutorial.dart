@@ -557,9 +557,8 @@ final List<PasoTutorial> kGuionDelTutorial = [
     fase: FaseTutorial.menus,
     pestana: 1,
     ancla: AnclaTutorial.capitulos,
-    titulo: 'Tu gimnasio, por capítulos',
-    cuerpo: 'El vestuario y el cuerpo técnico; fichar y ojear; y tu carrera, con los métodos que aprendes. Toca un '
-        'capítulo para abrirlo.',
+    titulo: 'Fichar y tu carrera',
+    cuerpo: 'Fichar y ojear promesas, y tu carrera, con los métodos que aprendes. Toca un capítulo para abrirlo.',
     visibleSi: (m, t) => m.entrenando,
   ),
   const PasoTutorial(
@@ -570,16 +569,18 @@ final List<PasoTutorial> kGuionDelTutorial = [
     titulo: 'Pestaña Gimnasio',
     cuerpo: 'Además de qué entrenar, aquí eliges gimnasio y equipo. Un gimnasio mejor hace subir más deprisa, pero se '
         'paga cada mes.',
+    cuerpoEntrenador: 'Dónde entrena tu establo, el vestuario, el cuerpo técnico y las normas. Todo lo de aquí cuenta '
+        'para todos tus peleadores; un gimnasio mejor les hace subir más deprisa, pero se paga cada mes.',
   ),
-  const PasoTutorial(
+  // Entrenando, el peso de cada pupilo va en su ficha.
+  PasoTutorial(
     id: 'peso',
     fase: FaseTutorial.menus,
     pestana: 2,
     ancla: AnclaTutorial.peso,
     titulo: 'El peso',
     cuerpo: 'Tu cuerpo, tu categoría y, más abajo, la dieta. Llegar muy por encima del límite se paga en el pesaje.',
-    cuerpoEntrenador: 'El cuerpo de tu pupilo, su categoría y, más abajo, la dieta. Llegar muy por encima del límite se '
-        'paga en el pesaje.',
+    visibleSi: (m, t) => !m.entrenando,
   ),
   const PasoTutorial(
     id: 'ligas',

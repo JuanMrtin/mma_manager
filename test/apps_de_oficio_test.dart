@@ -213,11 +213,15 @@ void main() {
     await t.scrollUntilVisible(find.byKey(const Key('seccion-establo-carrera')), 250, scrollable: lista);
     await t.pump(const Duration(milliseconds: 300));
     await _foto(t, 'oficio_6_establo_secciones');
-    expect(find.byKey(const Key('panelVestuario')), findsNothing, reason: 'plegado al empezar');
-    await t.tap(find.byKey(const Key('seccion-establo-gimnasio')));
+    // El vestuario, el cuerpo técnico y las normas, en la pestaña Gimnasio.
+    expect(find.byKey(const Key('panelVestuario')), findsNothing);
+    await t.tap(find.text('GIMNASIO').last);
     await _esperar(t, 4);
+    expect(find.byKey(const Key('gimnasioDelEntrenador')), findsOneWidget);
+    await t.scrollUntilVisible(find.byKey(const Key('panelVestuario')), 250,
+        scrollable: find.descendant(of: find.byKey(const Key('gimnasioDelEntrenador')), matching: find.byType(Scrollable)).first);
     expect(find.byKey(const Key('panelVestuario')), findsOneWidget);
-    await _foto(t, 'oficio_6b_establo_gimnasio_abierto');
+    await _foto(t, 'oficio_6b_gimnasio_del_entrenador');
   });
 
   testWidgets('negocios: el móvil de la promotora y la agencia', (t) async {

@@ -983,6 +983,8 @@ Manager({
     );
     // Los rosters en memoria quedan viejos: se reconstruyen al pedirlos.
     _leagueRosters.clear();
+    // Quien tenía contrato contigo y ahora es de una grande, se va.
+    _revisarExclusivas();
     _mundoForzado = true;
     _contarElAno(balance);
   }
@@ -4507,8 +4509,24 @@ Manager({
   List<PeleaDelEstablo> agendaDelEstablo = [];
 
   /// Si [nombre] tiene fecha en la agenda del establo, de un lado o del otro.
-  bool _enLaAgenda(String nombre) =>
-      agendaDelEstablo.any((p) => p.peleador == nombre || p.rival == nombre) || enTuProximoEvento.contains(nombre);
+  /// Si [nombre] no puede pelear en otra parte: tiene pelea con fecha en
+  /// algún sitio (el establo, la agencia, tu evento) o pelea solo para ti
+  /// (contrato con tu promotora). Es el mismo mundo: nadie pelea en dos sitios.
+  bool _enLaAgenda(String nombre) => tienePeleaPendiente(nombre) || peleaSoloParaTi(nombre);
+
+  /// [nombre] tiene una pelea con fecha: en el establo, pactada por tu agencia,
+  /// en el cartel de tu próximo evento o es el rival firmado de tu peleador.
+  bool tienePeleaPendiente(String nombre) => _peleaPendienteFuera(nombre) || enTuProximoEvento.contains(nombre);
+
+  /// Lo mismo, sin contar tu propio evento (para montar su cartel).
+  bool _peleaPendienteFuera(String nombre) =>
+      agendaDelEstablo.any((p) => p.peleador == nombre || p.rival == nombre) ||
+      (_agencia?.pactadas.any((o) => o.cliente == nombre || o.rival == nombre) ?? false) ||
+      scheduledFight?.opponent.name == nombre;
+
+  /// Con contrato vivo en tu promotora pelea solo para ti: su liga de antes no
+  /// le programa, ni el establo ni la agencia le buscan pelea fuera.
+  bool peleaSoloParaTi(String nombre) => (_promo?.contratos[nombre]?.peleas ?? 0) > 0;
 
   /// La pelea con fecha de [nombre], si la tiene.
   PeleaDelEstablo? peleaDelEstabloDe(String nombre) =>
@@ -8883,7 +8901,9 @@ Manager({
   List<Fighter> fichables({int cuantos = 10}) {
     final Promotora? p = _promo;
     if (p == null) return const [];
-    bool libre(Fighter f) => !p.contratos.containsKey(f.name) && f.age <= 37 && f.name != currentFighter.name;
+    // Quien está en exclusiva con una grande no sale: no podría firmar.
+    bool libre(Fighter f) =>
+        !p.contratos.containsKey(f.name) && f.age <= 37 && f.name != currentFighter.name && _exclusivaDe(f, p) == null;
     final List<Fighter> tuyos = [
       for (final n in _tuGente)
         if (delMundo(n) case final Fighter f)
@@ -8907,14 +8927,17 @@ Manager({
     final Promotora? p = _promo;
     if (p == null) return 'No tienes promotora.';
     if (p.contratos.length >= kPlantillaMaxima) return 'La plantilla está llena.';
-    final League? suLiga = _ligaPorSiglas(ligaDeEtiqueta(f.leagueTag) ?? '');
-    if (esDeTuGente(f)) {
-      // Los tuyos pelean para ti si su promotora no es de las grandes.
-      if (suLiga != null && suLiga.prestige >= 60 && suLiga.prestige > p.prestigio + 20) {
-        return '${f.name} tiene contrato con ${suLiga.name}: no puede pelear en tus carteles.';
-      }
-      return null;
+    if (f.name == currentFighter.name) return '${f.name} ya tiene su carrera contigo.';
+    // Las grandes tienen a los suyos en exclusiva: aunque sea de tu establo o
+    // tu cliente, no pelea en otra promotora más pequeña (antes, los tuyos
+    // podían, y peleaban a la vez en las dos).
+    if (_exclusivaDe(f, p) case final League liga) {
+      return '${f.name} tiene contrato en exclusiva con ${liga.name}: no puede pelear en tus carteles.';
     }
+    if (_peleaPendienteFuera(f.name)) {
+      return '${f.name} ya tiene una pelea firmada en otra parte: espera a que la pelee.';
+    }
+    if (esDeTuGente(f)) return null;
     final int interes = interesDe(f, bolsa: bolsa);
     if (interes < kInteresParaFirmar) {
       return '${f.name} no se ve en tu promotora (interés $interes): ofrécele más dinero o gana nombre.';
@@ -8941,6 +8964,36 @@ Manager({
     _vida.apunta(t);
     if (nivelDe(f) >= 70) _addSocialNews('${p.nombre} ficha a ${f.name}.');
     return t;
+  }
+
+  /// Prestigio desde el que una liga tiene a los suyos en exclusiva.
+  static const int kPrestigioDeExclusiva = 60;
+
+  /// La liga grande que tiene a [f] en exclusiva frente a tu promotora [p]
+  /// (una de las grandes y más grande que la tuya), o null.
+  League? _exclusivaDe(Fighter f, Promotora p) {
+    final League? liga = _ligaPorSiglas(ligaDeEtiqueta(f.leagueTag) ?? '');
+    if (liga == null) return null;
+    return liga.prestige >= kPrestigioDeExclusiva && liga.prestige > p.prestigio ? liga : null;
+  }
+
+  /// Tras el año del mundo: quien tenía contrato contigo y ha fichado por una
+  /// grande (en exclusiva) se va, y la grande paga lo que le quedaba.
+  void _revisarExclusivas() {
+    final Promotora? p = _promo;
+    if (p == null) return;
+    for (final n in p.contratos.keys.toList()) {
+      final Fighter? f = delMundo(n);
+      if (f == null) continue;
+      final League? liga = _exclusivaDe(f, p);
+      if (liga == null) continue;
+      final ContratoDePeleador c = p.contratos[n]!;
+      final int pago = c.bolsa * max(1, c.peleas);
+      soltar(n);
+      p.apuntar(year, month, 'Traspasos', pago);
+      alBuzon(p.siglas, '${liga.name} ficha a $n en exclusiva y paga lo que le quedaba de contrato contigo: '
+          '\$${cifraCorta(pago)}.');
+    }
   }
 
   void soltar(String nombre) {
@@ -9039,6 +9092,7 @@ Manager({
   /// es mucho mayor que la tuya (la UFA, solo para las más grandes).
   bool _alAlcance(Fighter f, Promotora p) {
     if (p.contratos.containsKey(f.name) || f.age > 37 || f.name == currentFighter.name) return false;
+    if (_exclusivaDe(f, p) != null) return false;
     if (esDeTuGente(f)) return true;
     final League? liga = _ligaPorSiglas(ligaDeEtiqueta(f.leagueTag) ?? '');
     if (liga == null) return true;
@@ -9574,10 +9628,9 @@ Manager({
   /// Si [f] puede pelear en tu cartel ahora: sin lesión y descansado.
   bool _disponible(Fighter f) {
     final ContratoDePeleador? c = _promo?.contratos[f.name];
-    // Si ya tiene pelea en otra parte (el establo, o es el rival de tu pupilo),
-    // no puede estar también en tu cartel: es el mismo mundo.
-    final bool ocupado = agendaDelEstablo.any((p) => p.peleador == f.name || p.rival == f.name) ||
-        scheduledFight?.opponent.name == f.name;
+    // Si ya tiene pelea en otra parte (el establo, la agencia, o es el rival
+    // de tu pupilo), no puede estar también en tu cartel: es el mismo mundo.
+    final bool ocupado = _peleaPendienteFuera(f.name);
     return !ocupado && puedePelear(f, year, month) && !(c?.lesionado(_mesAbs) ?? false) && (c?.peleas ?? 0) > 0;
   }
 
@@ -9660,8 +9713,12 @@ Manager({
     final Promotora? p = _promo;
     if (p == null) return 'No tienes promotora.';
     if (p.cartel.length >= kPeleasPorCartel) return 'El cartel está lleno.';
+    // Los dos: libres y fuera del cartel (antes solo se miraba al rival, y uno
+    // podía pelear dos veces la misma noche).
+    if (p.cartel.any((x) => x.a == a || x.b == a)) return '$a ya está en el cartel.';
+    final Fighter? fa = delMundo(a);
+    if (fa == null || !_disponible(fa)) return '$a no puede pelear ahora.';
     if (!rivalesPosibles(a).any((f) => f.name == b)) return 'Esa pelea no se puede hacer.';
-    final Fighter fa = delMundo(a)!;
     final String? campeon = p.campeones[fa.weightClass];
     final bool hayTitulo = titulo &&
         (campeon == null || campeon == a || campeon == b) &&
@@ -9719,8 +9776,18 @@ Manager({
     final double prob = p.tiene(PuestoDePersonal.medico) ? 0.02 : 0.045;
     final List<(Fighter, Fighter, bool)> quedan = [];
     final Set<String> usados = {for (final (a, b, _) in cartel) ...[a.name, b.name]};
+    final Set<String> yaPelean = {};
     for (int i = 0; i < cartel.length; i++) {
       final (Fighter a, Fighter b, bool t) = cartel[i];
+      // Desde que se montó el cartel, alguno puede haberse ido: otra pelea,
+      // una lesión, una grande que lo ficha, o ya pelea en otra del cartel.
+      final Fighter? fuera = [a, b].where((f) => yaPelean.contains(f.name) || !_disponible(f)).firstOrNull;
+      if (fuera != null) {
+        avisos.add('${fuera.name} ya no puede pelear esa noche: su pelea con '
+            '${identical(fuera, a) ? b.name : a.name} se cae del cartel.');
+        continue;
+      }
+      yaPelean.addAll([a.name, b.name]);
       // En huelga, alguno se niega a pelear (lib/realismo.dart).
       if (enHuelga && r.nextDouble() < kProbDeNegarseEnHuelga) {
         avisos.add('${r.nextBool() ? a.name : b.name} se niega a pelear: está en huelga. La pelea se cae.');
@@ -9744,6 +9811,7 @@ Manager({
       }
       if (sustituto != null) {
         usados.add(sustituto.name);
+        yaPelean.add(sustituto.name);
         quedan.add((sigue, sustituto, false));
         avisos.add('${baja.name} se cae del cartel; tu matchmaker trae a ${sustituto.name}.');
       } else {
@@ -11240,6 +11308,7 @@ Manager({
   String tentarA(Fighter f, {Random? rng}) {
     final Agencia? a = _agencia;
     if (a == null) return '';
+    if (f.name == currentFighter.name || a.representados.containsKey(f.name)) return '';
     if (ultimaTentacionTuya == _mesAbs) return 'Ya has intentado llevarte a alguien este mes.';
     if (a.representados.length >= representadosMaximosAhora) return 'No puedes atender a más clientes.';
     if (money < kCosteDeTentar) return 'No te llega: tentar a alguien cuesta \$${cifraCorta(kCosteDeTentar)}.';
@@ -12170,6 +12239,8 @@ Manager({
   String representar(Fighter f, {int primaDeFichaje = 0}) {
     final Agencia? a = _agencia;
     if (a == null) return 'No tienes agencia.';
+    if (f.name == currentFighter.name) return '${f.name} ya tiene su carrera contigo.';
+    if (a.representados.containsKey(f.name)) return '${f.name} ya es cliente tuyo.';
     if (a.representados.length >= representadosMaximosAhora) {
       return 'Ya llevas a ${a.representados.length}: con tu fama no puedes atender a más.';
     }
@@ -12210,8 +12281,13 @@ Manager({
     final String? liga = ligaDeEtiqueta(f.leagueTag);
     final League? l = liga == null ? null : _ligaPorSiglas(liga);
     if (l == null) return null;
-    final List<Fighter> div =
-        _divisionDelMundo(l.acronym, f.weightClass).where((x) => x.name != f.name && puedePelear(x, year, month)).toList();
+    // Quien ya tiene pelea, o pelea solo para tu promotora, no recibe ofertas
+    // de su liga; y el rival tampoco puede estar comprometido en otra parte.
+    if (_enLaAgenda(f.name)) return null;
+    final List<Fighter> div = _divisionDelMundo(l.acronym, f.weightClass)
+        .where((x) =>
+            x.name != f.name && x.name != currentFighter.name && !_enLaAgenda(x.name) && puedePelear(x, year, month))
+        .toList();
     if (div.isEmpty) return null;
     final Fighter rival;
     final PlanDeCarrera plan = planesDeCarrera[f.name] ?? PlanDeCarrera.dinero;
@@ -12242,6 +12318,8 @@ Manager({
     if (a == null || rep == null || f == null) return '';
     if (rep.ultimaBusqueda == _mesAbs) return 'Ya le has buscado pelea este mes.';
     if (a.pactadas.any((o) => o.cliente == nombre)) return '$nombre ya tiene una pelea pactada.';
+    if (peleaSoloParaTi(nombre)) return '$nombre tiene contrato con tu promotora: pelea en tus carteles.';
+    if (tienePeleaPendiente(nombre)) return '$nombre ya tiene una pelea con fecha.';
     rep.ultimaBusqueda = _mesAbs;
     final OfertaDePelea? o = _ofertaPara(f, rng ?? _rng);
     if (o == null) return 'Nadie quiere pelear con $nombre ahora mismo.';
@@ -12274,7 +12352,15 @@ Manager({
 
   String aceptarOferta(OfertaDePelea o, {ClausulaDeBolsa clausula = ClausulaDeBolsa.porVictoria}) {
     final Agencia? a = _agencia;
-    if (a == null || !a.ofertas.remove(o)) return '';
+    if (a == null || !a.ofertas.contains(o)) return '';
+    // Desde que llegó la oferta, uno de los dos puede haberse comprometido.
+    for (final n in [o.cliente, o.rival]) {
+      if (_enLaAgenda(n)) {
+        a.ofertas.remove(o);
+        return 'La oferta se cae: $n ya tiene otra pelea.';
+      }
+    }
+    a.ofertas.remove(o);
     o.clausula = clausula;
     _moverRelacion(o.liga, 3);
     a.pactadas.add(o);
@@ -16081,6 +16167,10 @@ Manager({
     roster
       ..clear()
       ..addAll(disponibles);
+    // Tampoco quien ya tiene pelea en otra parte o pelea solo para tu
+    // promotora: es el mismo mundo. En una copia: la lista es la del ranking.
+    final List<Fighter> sinCompromiso = roster.where((f) => !_enLaAgenda(f.name)).toList();
+    if (sinCompromiso.isNotEmpty) roster = sinCompromiso;
     if (roster.isEmpty) {
       return _generateLeagueLevelFighter(player, currentLeague!, rng);
     }
@@ -19714,7 +19804,10 @@ Manager({
   double _sparringInjuryBase(int qualityLevel) => 0.8 + qualityLevel * 0.4;
 
   /// Lo que multiplica tu gimnasio cada sesión: 1★ = 1,16 · 5★ = 1,80.
-  double get _multiplicadorDelGimnasio =>
+  double get _multiplicadorDelGimnasio => multiplicadorDelGimnasio;
+
+  /// Para enseñarlo: lo que rinde el gimnasio para todo el establo.
+  double get multiplicadorDelGimnasio =>
       1.0 + (playerGym != null ? playerGym!.effectiveQualityMultiplier : (currentGym?.qualityMultiplier ?? 1)) * 0.16;
 
   int _subSkillImproveChance(int currentValue, {String? clave}) {

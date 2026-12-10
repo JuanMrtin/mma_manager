@@ -1,0 +1,101 @@
+# Los modos entrenador, promotor y agente, más sencillos (diciembre de 2026)
+
+ES: Fichar y tu carrera
+EN: Signing and your career
+PT: Contratar e sua carreira
+
+ES: Fichar y ojear promesas, y tu carrera, con los métodos que aprendes. Toca un capítulo para abrirlo.
+EN: Sign and scout prospects, and your career, with the methods you learn. Tap a chapter to open it.
+PT: Contratar e observar promessas, e sua carreira, com os métodos que você aprende. Toque num capítulo para abri-lo.
+
+ES: Dónde entrena tu establo, el vestuario, el cuerpo técnico y las normas. Todo lo de aquí cuenta para todos tus peleadores; un gimnasio mejor les hace subir más deprisa, pero se paga cada mes.
+EN: Where your stable trains, the locker room, the coaching staff and the rules. Everything here counts for all your fighters; a better gym makes them improve faster, but it's paid every month.
+PT: Onde sua equipe treina, o vestiário, a comissão técnica e as regras. Tudo aqui vale para todos os seus lutadores; uma academia melhor os faz evoluir mais rápido, mas se paga todo mês.
+
+ES: Te quedas con tu pupilo principal después de cerrar: sube un punto en algo de lo que entrena. Una vez al mes.
+EN: You stay late with your main fighter after closing: he gains a point in something he's training. Once a month.
+PT: Você fica com seu pupilo principal depois de fechar: ele sobe um ponto em algo que treina. Uma vez por mês.
+
+ES: Dónde entrenáis
+EN: Where you train
+PT: Onde vocês treinam
+
+ES: PELEADORES
+EN: FIGHTERS
+PT: LUTADORES
+
+ES: VESTUARIO
+EN: LOCKER ROOM
+PT: VESTIÁRIO
+
+ES: TÉCNICOS
+EN: COACHES
+PT: TÉCNICOS
+
+ES: Todo lo de esta página cuenta para todos tus peleadores a la vez. Qué entrena cada uno se pone en Inicio, en «Esta semana».
+EN: Everything on this page counts for all your fighters at once. What each one trains is set in Home, under "This week".
+PT: Tudo nesta página vale para todos os seus lutadores de uma vez. O que cada um treina se define no Início, em «Esta semana».
+
+ES: Tiene una oferta
+EN: Has an offer
+PT: Tem uma oferta
+
+ES: Esperando rival
+EN: Waiting for an opponent
+PT: Esperando adversário
+
+ES: Pelea para {0}
+EN: A fight for {0}
+PT: Luta para {0}
+
+ES: Mueves el teléfono y llega una oferta de pelea para tu pupilo principal. Una vez al mes.
+EN: You work the phone and a fight offer arrives for your main fighter. Once a month.
+PT: Você mexe uns pauzinhos e chega uma oferta de luta para seu pupilo principal. Uma vez por mês.
+
+ES: {0} ya tiene su carrera contigo.
+EN: {0} already has his career with you.
+PT: {0} já tem a carreira com você.
+
+ES: {0} tiene contrato en exclusiva con {1}: no puede pelear en tus carteles.
+EN: {0} has an exclusive contract with {1}: he can't fight on your cards.
+PT: {0} tem contrato de exclusividade com a {1}: não pode lutar nos seus cards.
+
+ES: {0} ya tiene una pelea firmada en otra parte: espera a que la pelee.
+EN: {0} already has a fight signed elsewhere: wait until he's fought it.
+PT: {0} já tem uma luta assinada em outro lugar: espere até que ele lute.
+
+ES: Traspasos
+EN: Transfers
+PT: Transferências
+
+ES: {0} ficha a {1} en exclusiva y paga lo que le quedaba de contrato contigo: ${2}.
+EN: {0} signs {1} exclusively and pays what was left of his contract with you: ${2}.
+PT: A {0} contrata {1} com exclusividade e paga o que restava do contrato com você: ${2}.
+
+ES: {0} ya es cliente tuyo.
+EN: {0} is already your client.
+PT: {0} já é seu cliente.
+
+ES: {0} tiene contrato con tu promotora: pelea en tus carteles.
+EN: {0} is under contract with your promotion: he fights on your cards.
+PT: {0} tem contrato com sua promotora: luta nos seus cards.
+
+ES: {0} ya tiene una pelea con fecha.
+EN: {0} already has a scheduled fight.
+PT: {0} já tem uma luta marcada.
+
+ES: La oferta se cae: {0} ya tiene otra pelea.
+EN: The offer falls through: {0} already has another fight.
+PT: A oferta cai: {0} já tem outra luta.
+
+ES: {0} ya está en el cartel.
+EN: {0} is already on the card.
+PT: {0} já está no card.
+
+ES: {0} no puede pelear ahora.
+EN: {0} can't fight right now.
+PT: {0} não pode lutar agora.
+
+ES: {0} ya no puede pelear esa noche: su pelea con {1} se cae del cartel.
+EN: {0} can no longer fight that night: his bout with {1} is pulled from the card.
+PT: {0} já não pode lutar nessa noite: a luta dele com {1} cai do card.

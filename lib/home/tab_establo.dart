@@ -40,23 +40,11 @@ extension _TabEstablo on _HomeScreenState {
             style: AppTheme.body(size: 11.5, color: AppColors.muted),
           ),
         ),
-        // Lo demás, por capítulos plegables con su resumen: con tanto que
-        // llevar, de un vistazo se ve cómo va cada cosa.
+        // Lo demás, por capítulos plegables con su resumen. El vestuario, el
+        // cuerpo técnico y las normas están en la pestaña Gimnasio.
         TutorialAncla(
           AnclaTutorial.capitulos,
           child: SeccionPlegable(
-            id: 'establo-gimnasio',
-            titulo: 'Tu gimnasio',
-            icono: Icons.fitness_center,
-            resumen: '${traducir('Vestuario')}: ${traducir(estadoDeLaQuimica(m.quimica))} · '
-                '${m.especialistas.length} ${traducir(m.especialistas.length == 1 ? 'especialista' : 'especialistas')} · '
-                '${traducir('normas')}: ${traducir(nombreDeLasNormas(m.normasDelGimnasio)).toLowerCase()}',
-            cifra: '${m.quimica}',
-            aviso: m.quimica < 40,
-            children: [_panelVestuario(), _panelCuerpoTecnico(), _panelNormas()],
-          ),
-        ),
-        SeccionPlegable(
           id: 'establo-fichar',
           titulo: 'Fichar y ojear',
           icono: Icons.person_search,
@@ -65,6 +53,7 @@ extension _TabEstablo on _HomeScreenState {
               '${m.ojeados.length} ${traducir(m.ojeados.length == 1 ? 'ojeado' : 'ojeados')}',
           cifra: '${m.companeros.length}/${e.capacidadDelEstablo}',
           children: _piezasDelEntrenador(const ['pe-fichar', 'pe-ojeo']),
+        ),
         ),
         SeccionPlegable(
           id: 'establo-carrera',
@@ -76,6 +65,8 @@ extension _TabEstablo on _HomeScreenState {
           aviso: e.puntosLibres > 0,
           children: _piezasDelEntrenador(const ['pe-metodos', 'pe-seminarios', 'pe-duelos', 'pe-legado']),
         ),
+        // Tu historia (la línea del tiempo): la tuya, no la de tu pupilo.
+        if (m.hitos.isNotEmpty) _tarjetaHistoria(),
       ],
     );
   }

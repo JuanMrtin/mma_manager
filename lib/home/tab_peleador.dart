@@ -14,13 +14,18 @@ extension _TabPeleador on _HomeScreenState {
       children: [
         TutorialAncla(AnclaTutorial.ficha, margen: kMargenDeTarjeta, child: _fichaPeleador(f)),
         if (m.entrenador != null) _tarjetaEntrenador(m.entrenador!),
+        // Entrenando, el peso y la dieta de tu pupilo van en su ficha.
+        if (m.entrenando) ...[
+          TutorialAncla(AnclaTutorial.peso, margen: kMargenDeTarjeta, child: _seccionPeso()),
+          _seccionDieta(),
+        ],
         _tarjetaCabeza(f),
         _tarjetaFirma(f),
         _tarjetaEstudio(),
         _tarjetaNemesis(),
         _tarjetaLegado(f),
         _tarjetaTiron(f),
-        if (widget.manager.hitos.isNotEmpty) _tarjetaHistoria(),
+        if (widget.manager.hitos.isNotEmpty && !widget.manager.entrenando) _tarjetaHistoria(),
         if (!widget.manager.entrenando && widget.manager.isProfessional) _tarjetaVida(),
         _historial(f),
         _estadisticasCarrera(f),

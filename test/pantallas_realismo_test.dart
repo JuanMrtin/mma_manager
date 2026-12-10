@@ -499,31 +499,25 @@ void main() {
     for (final f in suyos) {
       await t.scrollUntilVisible(find.byKey(Key('establo-${f.name}')), 200, scrollable: _listaEstablo);
     }
-    // Tu gimnasio: vestuario, cuerpo técnico y normas, en su sección plegable.
-    final seccion = find.byKey(const Key('seccion-establo-gimnasio'));
-    await t.scrollUntilVisible(seccion, 250, scrollable: _listaEstablo);
-    await t.pump(const Duration(milliseconds: 300));
     await _foto(t, 'establo_3a_secciones');
-    if (!(SeccionPlegable.abiertas['establo-gimnasio'] ?? false)) {
-      await t.tap(seccion);
-      for (int i = 0; i < 4; i++) {
-        await t.pump(const Duration(milliseconds: 150));
-      }
-    }
-    await t.scrollUntilVisible(find.byKey(const Key('especialista-golpeo')), 250, scrollable: _listaEstablo);
+    // Tu gimnasio: vestuario, cuerpo técnico y normas, en la pestaña Gimnasio.
+    await _pestana(t, 'GIMNASIO');
+    final Finder gym =
+        find.descendant(of: find.byKey(const Key('gimnasioDelEntrenador')), matching: find.byType(Scrollable)).first;
+    await t.scrollUntilVisible(find.byKey(const Key('especialista-golpeo')), 250, scrollable: gym);
     await _alCentro(t, find.byKey(const Key('especialista-golpeo')));
     await t.pump(const Duration(milliseconds: 300));
     await t.tap(find.byKey(const Key('especialista-golpeo')));
     await t.pump(const Duration(milliseconds: 300));
     expect(m.especialistas, contains(Especialista.golpeo));
-    await t.drag(_listaEstablo, const Offset(0, 3000));
+    await t.drag(gym, const Offset(0, 3000));
     await t.pump(const Duration(milliseconds: 300));
     for (final (k, foto) in [
       ('panelVestuario', 'establo_3b_vestuario'),
       ('panelCuerpoTecnico', 'establo_3c_cuerpo_tecnico'),
       ('panelNormas', 'establo_3d_normas'),
     ]) {
-      await t.scrollUntilVisible(find.byKey(Key(k)), 250, scrollable: _listaEstablo);
+      await t.scrollUntilVisible(find.byKey(Key(k)), 250, scrollable: gym);
       await t.pump(const Duration(milliseconds: 300));
       await _foto(t, foto);
     }
@@ -532,11 +526,12 @@ void main() {
     // El aviso de arriba se va solo.
     await t.pump(const Duration(seconds: 5));
     expect(m.normasDelGimnasio, NormasDelGimnasio.estricto);
-    await t.scrollUntilVisible(find.byKey(const Key('sparringDeEquipo')), -250, scrollable: _listaEstablo);
+    await t.scrollUntilVisible(find.byKey(const Key('sparringDeEquipo')), -250, scrollable: gym);
     await t.pump(const Duration(milliseconds: 300));
     await t.tap(find.byKey(const Key('sparringDeEquipo')));
     await t.pump(const Duration(milliseconds: 300));
     expect(m.haySparringDeEquipo, isTrue);
+    await _pestana(t, 'ESTABLO');
     await t.drag(_listaEstablo, const Offset(0, 3000));
     await t.pump(const Duration(milliseconds: 300));
     ScaffoldMessenger.of(t.element(find.byKey(const Key('listaEstablo')))).clearSnackBars();

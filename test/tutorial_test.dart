@@ -468,7 +468,8 @@ void main() {
     await _paso(t, 'avanzar');
     await _tocar(t, find.byKey(const Key('avanzarGimnasio')));
     if (_tu.paso?.id == 'objetivos') await _siguiente(t);
-    for (final id in ['establo', 'peleadores', 'capitulos', 'gimnasio', 'peso', 'ligas']) {
+    // Sin el paso del peso: entrenando, el corte es cosa de cada peleador.
+    for (final id in ['establo', 'peleadores', 'capitulos', 'gimnasio', 'ligas']) {
       await _paso(t, id);
       await _siguiente(t);
     }

@@ -29,13 +29,16 @@ extension _Marco on _HomeScreenState {
               // llevas más de uno (promotora, agencia, la mesa), sirve para
               // cambiar. Peleando con un negocio abierto (volviste de la
               // retirada), la etiqueta de tu liga lleva a ellos.
+              // El rótulo y la fecha se reparten el sitio: con poco (letra
+              // grande, mucho dinero) ninguno deja al otro sin nada.
               Flexible(
+                flex: 3,
                 child: m.entrenando
                     ? ChipDeRol(manager: m, actual: Rol.gimnasio, texto: 'Entrenador', alElegir: _irAlRol)
                     : ChipDeRol(manager: m, actual: Rol.peleador, texto: liga?.siglas ?? 'LIBRE', alElegir: _irAlRol),
               ),
               const SizedBox(width: 10),
-              _fechaCorta(m),
+              Flexible(flex: 2, child: _fechaCorta(m)),
             ]),
           )
         else ...[
@@ -94,8 +97,16 @@ extension _Marco on _HomeScreenState {
       label: traducir(m.currentDate),
       child: ExcludeSemantics(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Tx(dia, maxLines: 1, style: AppTheme.body(size: 12.5, color: AppColors.silver, weight: FontWeight.w600, height: 1.1)),
-          Tx('${m.year}', maxLines: 1, style: AppTheme.body(size: 10.5, color: AppColors.muted, height: 1.1)),
+          Tx(dia,
+              maxLines: 1,
+              overflow: TextOverflow.clip,
+              softWrap: false,
+              style: AppTheme.body(size: 12.5, color: AppColors.silver, weight: FontWeight.w600, height: 1.1)),
+          Tx('${m.year}',
+              maxLines: 1,
+              overflow: TextOverflow.clip,
+              softWrap: false,
+              style: AppTheme.body(size: 10.5, color: AppColors.muted, height: 1.1)),
         ]),
       ),
     );

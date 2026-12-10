@@ -147,7 +147,12 @@ extension _InicioEntrenador on _HomeScreenState {
     final Color cAnimo = animo < 35 ? AppColors.danger : (animo < 55 ? AppColors.warning : AppColors.silver);
     String proxima = '';
     if (principal) {
-      if (m.scheduledFight != null) proxima = _cuandoPelea(max(0, m.weeksUntilFight() * 2));
+      // Su estado va en su fila, como el de los demás (antes, un aviso aparte).
+      proxima = m.scheduledFight != null
+          ? _cuandoPelea(max(0, m.weeksUntilFight() * 2))
+          : (m.currentOffer != null
+              ? traducir('Tiene una oferta')
+              : (m.fightsLeftOnContract <= 0 ? traducir('Sin contrato') : traducir('Esperando rival')));
     } else if (m.peleaDelEstabloDe(f.name) case final PeleaDelEstablo p) {
       proxima = _cuandoPelea(m.diasHasta(p));
     }

@@ -6,6 +6,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'anuncios.dart';
+import 'prensa.dart' show kMesesCortos;
 import 'favoritos.dart';
 import 'tienda_screen.dart';
 import 'despues.dart';
@@ -3017,7 +3018,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
       key: const Key('plantillaDelPeso'),
       etiqueta: nombrePeso(peso),
       icono: Icons.format_list_numbered,
-      extra: '${p.contratos.length}/$kPlantillaMaxima',
+      // Los de este peso: el total de la plantilla, arriba en "Tus categorías".
+      extra: '${l.length}',
       children: [
         Tx(
           campeon == null
@@ -3521,7 +3523,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
   String _mesTexto(int mesAbs) {
     final int ano = (mesAbs - 1) ~/ 12;
     final int mes = mesAbs - ano * 12;
-    return '${traducir('mes')} $mes/$ano';
+    return '${traducir(kMesesCortos[(mes - 1).clamp(0, 11)])} $ano';
   }
 
   List<Widget> _ofertasDeLaAgencia() {

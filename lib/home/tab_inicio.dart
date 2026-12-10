@@ -57,8 +57,9 @@ extension _TabInicio on _HomeScreenState {
               else if (m.suspendido)
                 const SizedBox.shrink()
               else if (m.fightsLeftOnContract > 0 && m.currentOffer == null) ...[
-                _notaEstado(Icons.hourglass_empty,
-                    m.entrenando ? '${f.name} entrena. Su promotora aún no le ha ofrecido pelea.' : t('waitingCall'),
+                // Entrenando, cómo está cada uno va en su fila de «Esta semana».
+                if (!m.entrenando)
+                _notaEstado(Icons.hourglass_empty, t('waitingCall'),
                     detalle: m.currentLeague == null
                         ? null
                         // Dos trozos pegados: el segundo, traducido por su lado.
@@ -68,8 +69,10 @@ extension _TabInicio on _HomeScreenState {
                     padding: const EdgeInsets.only(top: 10),
                     child: BotonDeAnuncio(
                       key: const Key('llamarAlAgente'),
-                      titulo: 'Que te busque pelea',
-                      descripcion: 'Llega una oferta de pelea sin esperar más. Una vez al mes.',
+                      titulo: m.entrenando ? 'Pelea para ${f.name.split(' ').first}' : 'Que te busque pelea',
+                      descripcion: m.entrenando
+                          ? 'Mueves el teléfono y llega una oferta de pelea para tu pupilo principal. Una vez al mes.'
+                          : 'Llega una oferta de pelea sin esperar más. Una vez al mes.',
                       premio: 'una oferta ya',
                       alCobrar: () {
                         _recarga(() => m.llamarAlAgente());
@@ -78,11 +81,8 @@ extension _TabInicio on _HomeScreenState {
                     ),
                   ),
               ]
-              else if (m.fightsLeftOnContract <= 0 && m.currentLeagueOffer == null)
-                _notaEstado(Icons.work_off,
-                    m.entrenando
-                        ? '${f.name} no tiene contrato. Avanza días para que le lleguen ofertas de las ligas.'
-                        : 'Eres agente libre. Avanza días para recibir ofertas de ligas.'),
+              else if (m.fightsLeftOnContract <= 0 && m.currentLeagueOffer == null && !m.entrenando)
+                _notaEstado(Icons.work_off, 'Eres agente libre. Avanza días para recibir ofertas de ligas.'),
               if (m.entrenando) TutorialAncla(AnclaTutorial.semana, margen: const EdgeInsets.only(top: AppSpace.md), child: _tarjetaGimnasioDeLaSemana()),
               _panelAccion(diaDePelea, semanas),
               if (m.entrenando) _tarjetaAgendaDelEstablo(),
