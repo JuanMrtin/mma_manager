@@ -56,6 +56,14 @@ ES: ¡Intercambio salvaje contra la reja!
 EN: Wild exchange against the fence!
 PT: Troca selvagem contra a grade!
 
+ES: ¡Alguien cambia de nivel y va a por las piernas!
+EN: Someone changes levels and shoots for the legs!
+PT: Alguém muda de nível e vai nas pernas!
+
+ES: Derribo
+EN: Takedown
+PT: Queda
+
 ES: Seguir la pelea
 EN: Back to the fight
 PT: Voltar à luta

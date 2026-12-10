@@ -133,4 +133,56 @@ void main() {
     await t.pump(const Duration(milliseconds: 400));
     expect(motor?.isFinished, isTrue);
   });
+
+  testWidgets('en automático los vídeos se cierran solos y la pelea llega al final', (t) async {
+    FightScreen.videosDeMomentos = true;
+    addTearDown(() => FightScreen.videosDeMomentos = false);
+    t.view.physicalSize = const Size(360 * 3, 720 * 3);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    FightEngine? acabada;
+    await t.pumpWidget(MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.theme,
+      home: Builder(
+        builder: (ctx) => TextButton(
+          onPressed: () => Navigator.push(
+            ctx,
+            MaterialPageRoute(
+              builder: (_) => FightScreen(
+                playerFighter: _f('Juan Tester', 72),
+                opponentFighter: _f('Rival Tester', 68),
+                momentosEnVideo: true,
+                alTerminar: (e) => acabada = e,
+              ),
+            ),
+          ),
+          child: const Text('ir'),
+        ),
+      ),
+    ));
+    await t.tap(find.text('ir'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 400));
+    await t.tap(find.text('QUE SUENE LA CAMPANA'));
+    await t.pump(const Duration(milliseconds: 200));
+    await t.tap(find.text('AUTO'));
+    await t.pump();
+
+    // Nadie toca nada más: ni los vídeos ni la pelea.
+    for (int i = 0; i < 600 && acabada == null; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
+      await t.pump(const Duration(milliseconds: 250));
+    }
+    expect(acabada?.isFinished, isTrue, reason: 'el automático no se queda parado en un vídeo');
+    // El vídeo del final (un KO dura unos seis segundos) también se cierra solo.
+    for (int k = 0; k < 40 && find.byKey(const Key('momentoEnVideo')).evaluate().isEmpty; k++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    for (int k = 0; k < 40 && find.byKey(const Key('momentoEnVideo')).evaluate().isNotEmpty; k++) {
+      await t.pump(const Duration(milliseconds: 500));
+    }
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.byKey(const Key('momentoEnVideo')), findsNothing);
+  });
 }

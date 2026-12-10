@@ -13,10 +13,10 @@
 // las frases". Con "reducir movimiento", cada momento se queda en su instante
 // más fuerte, sin temblores ni sonidos, y se pasa tocando.
 import 'dart:async';
-import 'dart:isolate';
 import 'dart:math';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -44,6 +44,10 @@ class ResumenAnimado extends StatefulWidget {
   /// a ella.
   final String? avance;
 
+  /// Con la pelea en automático: al acabar el último momento se cierra solo y
+  /// la pelea sigue, sin esperar a que lo toquen.
+  final bool cerrarSolo;
+
   const ResumenAnimado(
       {super.key,
       required this.momentos,
@@ -51,7 +55,13 @@ class ResumenAnimado extends StatefulWidget {
       required this.rival,
       this.empate = false,
       this.arma,
-      this.avance});
+      this.avance,
+      this.cerrarSolo = false});
+
+  /// Lo que se queda en pantalla el final de un momento que se cierra solo,
+  /// para que se lea el rótulo; con "reducir movimiento", la foto entera.
+  static const Duration esperaAlCerrarSolo = Duration(milliseconds: 900);
+  static const Duration esperaQuietoAlCerrarSolo = Duration(milliseconds: 2600);
 
   /// Lo que dura un momento de este tipo.
   static Duration duracionDe(TipoDeMomento tipo, {ArmaDeFinal? arma}) =>
@@ -95,7 +105,16 @@ class ResumenAnimado extends StatefulWidget {
       final String clave = _claveDelMovimiento(momentos, k, empate, arma, vivo);
       if (_movimientosHechos.containsKey(clave) || _movimientosEnCamino.containsKey(clave)) continue;
       final _Guion g = _guionDelMomento(momentos, k, empate, arma);
-      _movimientosEnCamino[clave] = Isolate.run(() => _Movimiento(g, vivo: vivo))
+      // Con `compute` y no con `Isolate.run`: en la web no hay hilos, e
+      // `Isolate.run` lanzaba al momento ("new RawReceivePort") y dejaba el
+      // vídeo en gris (diciembre de 2026). Allí se calcula en el mismo hilo.
+      Future<_Movimiento> calculo;
+      try {
+        calculo = compute((_Guion g) => _Movimiento(g, vivo: vivo), g);
+      } catch (e) {
+        calculo = Future<_Movimiento>.error(e);
+      }
+      _movimientosEnCamino[clave] = calculo
           // Si no se puede (un hilo que no arranca), lo calcula la pantalla.
           .then<void>((m) => _movimientosHechos[clave] = m, onError: (Object _) {})
           .whenComplete(() => _movimientosEnCamino.remove(clave));
@@ -1984,6 +2003,17 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
   bool _quieto = false;
   double _tAntes = 0;
 
+  /// El cierre solo, en automático ([ResumenAnimado.cerrarSolo]).
+  Timer? _cierre;
+
+  void _cerrarEn(Duration espera) {
+    if (!widget.cerrarSolo) return;
+    _cierre?.cancel();
+    _cierre = Timer(espera, () {
+      if (mounted) Navigator.of(context).maybePop();
+    });
+  }
+
   /// El movimiento de cada momento, calculado la primera vez que se ve.
   final Map<int, _Movimiento> _movimientos = {};
   _Movimiento get _mov => _movimientos[_i] ??= ResumenAnimado._movimientosHechos[ResumenAnimado._claveDelMovimiento(
@@ -2009,6 +2039,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
     if (_quieto) {
       _c.stop();
       _c.value = 1;
+      if (_cierre == null) _cerrarEn(ResumenAnimado.esperaQuietoAlCerrarSolo);
     } else if (!_c.isAnimating && _c.value == 0) {
       _empezar();
     }
@@ -2023,6 +2054,8 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
         if (_i < widget.momentos.length - 1) {
           setState(() => _i++);
           _empezar();
+        } else {
+          _cerrarEn(ResumenAnimado.esperaAlCerrarSolo);
         }
       });
   }
@@ -2057,6 +2090,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
   }
 
   void _repetir() {
+    _cierre?.cancel();
     setState(() => _i = 0);
     _seguir();
   }
@@ -2064,6 +2098,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
   void _seguir() {
     if (_quieto) {
       _c.value = 1;
+      if (_i == widget.momentos.length - 1) _cerrarEn(ResumenAnimado.esperaQuietoAlCerrarSolo);
     } else {
       _empezar();
     }
@@ -2071,6 +2106,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
 
   @override
   void dispose() {
+    _cierre?.cancel();
     _c.dispose();
     super.dispose();
   }

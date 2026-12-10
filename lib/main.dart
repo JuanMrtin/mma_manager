@@ -2652,8 +2652,13 @@ class _FightScreenState extends State<FightScreen>
   /// Con el vídeo de un momento abierto, el automático espera.
   bool _viendoMomento = false;
 
-  /// El asalto del último vídeo que no era caída ni final: uno por asalto.
-  int _asaltoDelUltimoVideo = 0;
+  /// Los vídeos de cada asalto que no son caída ni final: cuántos lleva este
+  /// asalto, en qué minuto salió el último y de qué era (no se repite seguido).
+  int _asaltoDeLosVideos = 0;
+  int _videosDelAsalto = 0;
+  int _minutosJugados = 0;
+  int _minutoDelUltimoVideo = -99;
+  TipoDeMomento? _tipoDelUltimoVideo;
   Timer? _rotuloTimer;
   Timer? _gradaTimer;
 
@@ -2917,6 +2922,8 @@ class _FightScreenState extends State<FightScreen>
     final bool peligroAntes = _alguienEnPeligro;
     final int caidasTuyasAntes = engine.knockdownsA;
     final int llavesTuyasAntes = engine.subAttemptsA;
+    final int derribosAntes = engine.takedownsA + engine.takedownsB;
+    final int derribosTuyosAntes = engine.takedownsA;
     final int limpiosTuyosAntes = engine.sigStrikesA;
     final int limpiosSuyosAntes = engine.sigStrikesB;
 
@@ -2925,6 +2932,7 @@ class _FightScreenState extends State<FightScreen>
         widget.opponentFighter, opponentTactic,
         cornerA: widget.cornerman,
         referee: widget.referee);
+    _minutosJugados++;
     final String result = noHaceCaso
         ? '${widget.playerFighter.name} no hace caso a ${widget.entrenador ?? 'la esquina'} y pelea a su aire.\n$result0'
         : result0;
@@ -2969,6 +2977,8 @@ class _FightScreenState extends State<FightScreen>
             caidaTuya: engine.knockdownsA > caidasTuyasAntes,
             isSubAttempt: isSubAttempt,
             llaveTuya: engine.subAttemptsA > llavesTuyasAntes,
+            isDerribo: !isFinish && engine.takedownsA + engine.takedownsB > derribosAntes,
+            derriboTuyo: engine.takedownsA > derribosTuyosAntes,
             golpesTuyos: engine.sigStrikesA - limpiosTuyosAntes,
             golpesSuyos: engine.sigStrikesB - limpiosSuyosAntes,
           );
@@ -2981,10 +2991,17 @@ class _FightScreenState extends State<FightScreen>
     }
     _viendoMomento = true;
     // El movimiento del vídeo, calculado en otro hilo antes de abrirlo (no al
-    // abrirlo, que daba un tirón).
+    // abrirlo, que daba un tirón). Si prepararlo falla, el vídeo se abre igual
+    // y lo calcula al abrirse: con el automático esperando a [_viendoMomento],
+    // un fallo aquí paraba la pelea entera (pasó en la web, diciembre de 2026).
     final ArmaDeFinal? arma = isFinish ? engine.armaDelFinal : null;
-    ResumenAnimado.tenerListo([video], arma: arma, vivo: AppMotion.of(context, AppMotion.slow) != Duration.zero)
-        .then((_) {
+    Future<void> listo;
+    try {
+      listo = ResumenAnimado.tenerListo([video], arma: arma, vivo: AppMotion.of(context, AppMotion.slow) != Duration.zero);
+    } catch (_) {
+      listo = Future<void>.value();
+    }
+    listo.catchError((Object _) {}).then((_) {
       if (!mounted) return;
       _abrirElVideo(video, arma, result,
           isFinish: isFinish,
@@ -3021,6 +3038,8 @@ class _FightScreenState extends State<FightScreen>
             rival: widget.opponentFighter.name,
             arma: arma,
             avance: _avanceDe(video.tipo),
+            // En automático, la pelea no espera a que se cierre.
+            cerrarSolo: _autoModo > 0,
           ),
         ))
         .whenComplete(() {
@@ -3032,15 +3051,24 @@ class _FightScreenState extends State<FightScreen>
     });
   }
 
-  /// Qué momento del minuto merece el vídeo: el final y las caídas siempre;
-  /// una llave o un intercambio muy desigual (en un 5% de los minutos), uno por
-  /// asalto. Una decisión no: se lee en las tarjetas.
+  /// Qué momento del minuto merece el vídeo: el final y las caídas siempre.
+  /// Además, lo que pasa sin acabar la pelea: una llave, una paliza, un
+  /// derribo o un intercambio igualado, hasta dos por asalto (uno en
+  /// automático, que si no la pelea es más vídeo que combate), con dos
+  /// minutos al menos entre un vídeo y otro y sin repetir el mismo seguido.
+  /// El jugador: "que salgan más intercambios y momentos aunque no acaben la
+  /// pelea" (diciembre de 2026). Medido con el motor, en una pelea de tres
+  /// asaltos: antes (uno por asalto, sin derribos) 1,4-2 vídeos; ahora unos 3
+  /// jugando a mano y 2,4-2,7 en automático. Una decisión no: se lee en las
+  /// tarjetas.
   MomentoClave? _momentoParaVideo({
     required bool isFinish,
     required bool isKnock,
     required bool caidaTuya,
     required bool isSubAttempt,
     required bool llaveTuya,
+    required bool isDerribo,
+    required bool derriboTuyo,
     required int golpesTuyos,
     required int golpesSuyos,
   }) {
@@ -3057,26 +3085,43 @@ class _FightScreenState extends State<FightScreen>
       return MomentoClave(asalto, como, tuyo ? 1 : -1, tipo: tipoDelFinal(como));
     }
     if (isKnock) {
-      return MomentoClave(asalto, 'Caída', caidaTuya ? 1 : -1, tipo: TipoDeMomento.caida);
+      return _apuntarVideo(MomentoClave(asalto, 'Caída', caidaTuya ? 1 : -1, tipo: TipoDeMomento.caida),
+          cuenta: false);
     }
-    if (_asaltoDelUltimoVideo == asalto) return null;
-    if (isSubAttempt && !widget.boxeo) {
-      _asaltoDelUltimoVideo = asalto;
-      return MomentoClave(asalto, 'Sumisión', llaveTuya ? 1 : -1, tipo: TipoDeMomento.sumision);
+    if (_asaltoDeLosVideos != asalto) {
+      _asaltoDeLosVideos = asalto;
+      _videosDelAsalto = 0;
     }
+    final int tope = _autoModo > 0 ? 1 : 2;
+    if (_videosDelAsalto >= tope || _minutosJugados - _minutoDelUltimoVideo < 2) return null;
     final int dif = golpesTuyos - golpesSuyos;
-    if (dif.abs() >= 18) {
-      _asaltoDelUltimoVideo = asalto;
-      return MomentoClave(asalto, 'Intercambio', dif > 0 ? 1 : -1, tipo: TipoDeMomento.paliza);
-    }
-    // Y uno igualado: los dos conectan y ninguno se lo lleva. En un minuto
-    // casi siempre pega uno solo; que peguen los dos y sumen cuatro o más pasa
-    // en un 4,5% de los minutos (medido con el motor, diciembre de 2026).
-    if (golpesTuyos >= 1 && golpesSuyos >= 1 && golpesTuyos + golpesSuyos >= 4 && dif.abs() <= 4) {
-      _asaltoDelUltimoVideo = asalto;
-      return MomentoClave(asalto, 'Intercambio', 0, tipo: TipoDeMomento.intercambio);
+    final List<MomentoClave> candidatos = [
+      if (isSubAttempt && !widget.boxeo)
+        MomentoClave(asalto, 'Sumisión', llaveTuya ? 1 : -1, tipo: TipoDeMomento.sumision),
+      // Una paliza: uno conecta quince golpes limpios más que el otro en el
+      // minuto (un 6-10% de los minutos, medido con el motor).
+      if (dif.abs() >= 15) MomentoClave(asalto, 'Intercambio', dif > 0 ? 1 : -1, tipo: TipoDeMomento.paliza),
+      // Y uno igualado: los dos conectan y ninguno se lo lleva (un 1-3%).
+      if (golpesTuyos >= 1 && golpesSuyos >= 1 && golpesTuyos + golpesSuyos >= 4 && dif.abs() <= 4)
+        MomentoClave(asalto, 'Intercambio', 0, tipo: TipoDeMomento.intercambio),
+      // Un derribo (un 15-24% de los minutos): el que más sale, y el último en
+      // la cola para que no lo tape todo.
+      if (isDerribo && !widget.boxeo)
+        MomentoClave(asalto, 'Derribo', derriboTuyo ? 1 : -1, tipo: TipoDeMomento.derribos),
+    ];
+    for (final MomentoClave m in candidatos) {
+      if (m.tipo != _tipoDelUltimoVideo) return _apuntarVideo(m, cuenta: true);
     }
     return null;
+  }
+
+  /// Apunta el vídeo que va a salir: el minuto y el tipo, y si cuenta para el
+  /// tope del asalto (una caída no).
+  MomentoClave _apuntarVideo(MomentoClave m, {required bool cuenta}) {
+    _minutoDelUltimoVideo = _minutosJugados;
+    _tipoDelUltimoVideo = m.tipo;
+    if (cuenta) _videosDelAsalto++;
+    return m;
   }
 
   /// Lo que dice el vídeo mientras se ve: que algo gordo viene, no qué. Una
@@ -3086,6 +3131,7 @@ class _FightScreenState extends State<FightScreen>
         TipoDeMomento.caida || TipoDeMomento.ko => '¡Se plantan en el centro y sueltan las manos!',
         TipoDeMomento.sumision || TipoDeMomento.sumisionFinal => '¡Van al suelo y alguien busca la llave!',
         TipoDeMomento.intercambio => '¡Se quedan en el centro y ninguno da un paso atrás!',
+        TipoDeMomento.derribos => '¡Alguien cambia de nivel y va a por las piernas!',
         _ => '¡Intercambio salvaje contra la reja!',
       };
 
@@ -3938,8 +3984,6 @@ class _FightScreenState extends State<FightScreen>
                     AnclaTutorial.resultado,
                     child: CtaButton(label: 'Ver el resultado', siguiente: true, onPressed: () => Navigator.pop(context, engine)),
                   ),
-                  const SizedBox(height: 8),
-                  GhostButton(label: 'Repasar la pelea', onPressed: () => setState(() => _telon = false)),
                 ],
               ),
             ),

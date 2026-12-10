@@ -99,7 +99,7 @@ void main() {
     final s = await _abrirPelea(t);
     await _campana(t);
     await _acabarPelea(t);
-    expect(find.text('REPASAR LA PELEA'), findsOneWidget, reason: 'el telón del final');
+    expect(find.text('VER EL RESULTADO'), findsWidgets, reason: 'el telón del final');
 
     await _atras(t);
     expect(s.motor?.isFinished, isTrue,
