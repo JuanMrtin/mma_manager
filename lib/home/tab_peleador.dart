@@ -22,7 +22,6 @@ extension _TabPeleador on _HomeScreenState {
         _tarjetaTiron(f),
         if (widget.manager.hitos.isNotEmpty) _tarjetaHistoria(),
         if (!widget.manager.entrenando && widget.manager.isProfessional) _tarjetaVida(),
-        _evolucion(f),
         _historial(f),
         _estadisticasCarrera(f),
         if (m.victoriasBoxeo + m.derrotasBoxeo + m.empatesBoxeo > 0)
@@ -35,35 +34,9 @@ extension _TabPeleador on _HomeScreenState {
             padding: const EdgeInsets.only(top: AppSpace.sm),
             child: _notaEstado(Icons.sports_martial_arts, 'Récord de kickboxing: ${m.recordKick}. No cuenta en el de MMA.'),
           ),
-        AppTheme.sectionHeader('Atributos'),
-        OctaCard(
-          padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
-          child: Column(children: [
-            TutorialAncla(
-              AnclaTutorial.atributos,
-              child: Column(children: [
-                StatLine('Golpeo', f.striking),
-                StatLine('Poder de KO', f.power, techo: f.maxPower),
-                StatLine('Lucha', f.grappling),
-                StatLine('Sumisiones', f.submissions),
-                StatLine('Defensa derribo', f.takedownDefense),
-                StatLine('Cardio', f.cardio, techo: f.maxCardio),
-                StatLine('Barbilla', f.chin, techo: f.maxChin),
-              ]),
-            ),
-            StatLine('Fight IQ', f.fightIq),
-            StatLine('Disciplina', f.discipline),
-            StatLine('Carisma', f.charisma),
-            StatLine('Resistencia', f.injuryProneness),
-            const SizedBox(height: 6),
-            Tx('La marca blanca es tu techo: los golpes recibidos lo bajan para siempre.',
-                style: AppTheme.body(size: 11, color: AppColors.muted)),
-          ]),
-        ),
-        _habilidadesPasivas(f),
-        AppTheme.sectionHeader('Potencial'),
-        _buildScoutingCard(),
-        _buildEndOfCareerBlock(),
+        // Atributos, habilidades, evolución, informe y retirada: en el centro
+        // de desarrollo (home/desarrollo.dart).
+        TutorialAncla(AnclaTutorial.atributos, child: _entradaAlDesarrollo()),
       ],
     );
   }
@@ -615,32 +588,6 @@ extension _TabPeleador on _HomeScreenState {
   }
 
   /// El nivel pelea a pelea. Hacen falta tres peleas con el dato guardado.
-  Widget _evolucion(Fighter f) {
-    final List<FightRecord> peleas = f.history.reversed.where((r) => r.media > 0).toList();
-    if (peleas.length < 3) return const SizedBox.shrink();
-
-    Color punto(FightRecord r) => switch (r.result) {
-          'W' => AppColors.success,
-          'L' => AppColors.danger,
-          _ => AppColors.muted,
-        };
-
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      AppTheme.sectionHeader('Evolución'),
-      OctaCard(
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-        child: GraficaEvolucion(
-          valores: [for (final r in peleas) r.media],
-          puntos: [for (final r in peleas) punto(r)],
-          desde: '${peleas.first.ano}',
-          hasta: '${peleas.last.ano}',
-          color: AppTheme.skin.ink,
-        ),
-      ),
-      const SizedBox(height: AppSpace.md),
-    ]);
-  }
-
   Widget _historial(Fighter f) {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       AppTheme.sectionHeader('Historial'),

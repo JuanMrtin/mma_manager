@@ -968,14 +968,19 @@ class Fighter {
   /// RESISTENCIA (45-85, se sortea al empezar): un cuerpo de cristal empieza a
   /// romperse a los 31 y se desgasta el doble de rápido; uno de hierro aguanta
   /// hasta los 36 y se deteriora despacio. Dos carreras ya no acaban igual.
+  /// La edad a la que la edad empieza a cobrarse el físico: más tarde cuanto
+  /// más resistente el cuerpo. [retraso]: los años de gracia de la partida.
+  int edadDelDeclive({int retraso = 0}) =>
+      retraso + (injuryProneness >= 75
+          ? 36
+          : injuryProneness >= 60
+              ? 34
+              : injuryProneness >= 50
+                  ? 32
+                  : 31);
+
   void applyAgeDecline({int retraso = 0}) {
-    final int inicio = retraso + (injuryProneness >= 75
-        ? 36
-        : injuryProneness >= 60
-            ? 34
-            : injuryProneness >= 50
-                ? 32
-                : 31);
+    final int inicio = edadDelDeclive(retraso: retraso);
     if (age < inicio) return;
 
     // Cuanto más frágil el cuerpo, más se acelera con los años.

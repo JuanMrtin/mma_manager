@@ -75,6 +75,8 @@ import 'estadisticas.dart';
 import 'pospelea.dart';
 import 'widgets/pospelea_ui.dart';
 import 'widgets/prepelea_ui.dart';
+import 'widgets/desarrollo_ui.dart';
+import 'desarrollo.dart';
 import 'grand_prix.dart';
 import 'reality.dart';
 import 'boxeo.dart';
@@ -125,6 +127,7 @@ part 'home/tab_ranking.dart';
 part 'home/tarjetas.dart';
 part 'home/resultado.dart';
 part 'home/prepelea.dart';
+part 'home/desarrollo.dart';
 part 'home/movil.dart';
 part 'home/app_patrimonio.dart';
 IconData facilityIconData(String iconName) {

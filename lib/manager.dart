@@ -57,6 +57,7 @@ import 'nacional.dart';
 import 'buzon.dart';
 import 'objetivos.dart';
 import 'deberes.dart';
+import 'desarrollo.dart';
 import 'llegada.dart';
 import 'records.dart';
 import 'mentores.dart';
@@ -1423,6 +1424,12 @@ Manager({
       // ── LÍMITE DE DEUDA: no se puede caer por debajo de -5.000€ ──
       // Si llegás a ese punto la promotora no te ofrece peleas hasta que pagues.
       if (money < -5000) money = -5000;
+
+      // La foto del mes que empieza (lib/desarrollo.dart): antes del declive
+      // de la edad, que es cosa del mes que se cierra.
+      if (!isRetired) {
+        apuntarFoto(fotosDelMes, currentFighter, ano: month > 12 ? year + 1 : year, mes: month > 12 ? 1 : month);
+      }
 
       // Envejecimiento y declive
       if (month == 6 || month == 12) {
@@ -7720,6 +7727,25 @@ Manager({
 
   /// Tu historia (lib/hitos.dart), en orden.
   List<Hito> hitos = [];
+
+  // --- EL DESARROLLO (lib/desarrollo.dart) ---
+
+  /// Cómo estaba el peleador al empezar cada mes.
+  List<FotoDelMes> fotosDelMes = [];
+
+  /// Las fotos del peleador de ahora, de la más vieja a la más nueva.
+  List<FotoDelMes> get fotosDelPeleador => fotosDe(fotosDelMes, currentFighter);
+
+  /// Lo que ha cambiado cada valor en los últimos [meses] meses, o null si
+  /// aún no hay foto de entonces.
+  Map<String, int>? cambiosEnLosUltimos(int meses) {
+    final FotoDelMes? f = fotoDeHace(fotosDelPeleador, ano: year, mes: month, meses: meses);
+    return f == null ? null : cambiosDesde(f, currentFighter);
+  }
+
+  /// La etapa de la carrera del peleador de ahora.
+  EtapaDeCarrera get etapaDeLaCarrera =>
+      etapaDe(currentFighter.age, currentFighter.edadDelDeclive(retraso: opciones.anosDeGracia));
 
   int get mensajesSinLeer => mensajes.where((x) => !x.leido && !chatsBloqueados.contains(x.chat)).length;
 

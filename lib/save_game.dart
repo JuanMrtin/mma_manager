@@ -27,6 +27,7 @@ import 'reality.dart';
 import 'entrenador.dart';
 import 'objetivos.dart';
 import 'deberes.dart';
+import 'desarrollo.dart';
 import 'actuacion.dart';
 import 'mensajes.dart';
 import 'variador.dart';
@@ -896,6 +897,7 @@ class SaveGame {
     'charlasRecientes': m.charlasRecientes,
     'semanaDePeleaAvisada': m.semanaDePeleaAvisada,
     'hitos': [for (final h in m.hitos) h.toJson()],
+    'fotosDelMes': [for (final f in m.fotosDelMes) f.toJson()],
     'vida': m.vida.toJson(),
     'rivalPedido': m.rivalPedido,
     'rivalMotivado': m.rivalMotivado,
@@ -1432,6 +1434,7 @@ class SaveGame {
     m.charlasRecientes = [for (final x in (d['charlasRecientes'] as List? ?? const [])) '$x'];
     m.semanaDePeleaAvisada = d['semanaDePeleaAvisada'] as String? ?? '';
     m.hitos = [for (final h in (d['hitos'] as List? ?? const [])) ?Hito.fromJson(h)];
+    m.fotosDelMes = [for (final f in (d['fotosDelMes'] as List? ?? const [])) ?FotoDelMes.fromJson(f)];
     m.vida = Vida.fromJson(d['vida']);
     m.rivalPedido = d['rivalPedido'] as String?;
     m.rivalMotivado = d['rivalMotivado'] == true;

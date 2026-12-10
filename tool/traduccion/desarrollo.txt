@@ -1,0 +1,109 @@
+# El centro de desarrollo (lib/home/desarrollo.dart, lib/widgets/desarrollo_ui.dart, lib/desarrollo.dart)
+
+ES: Media
+EN: Average
+PT: Média
+
+ES: Creciendo
+EN: Growing
+PT: Crescendo
+
+ES: En su plenitud
+EN: In his prime
+PT: No auge
+
+ES: Últimos años
+EN: Final years
+PT: Últimos anos
+
+ES: El cuerpo aún acompaña: cada mes de trabajo se nota.
+EN: The body still responds: every month of work shows.
+PT: O corpo ainda acompanha: cada mês de trabalho aparece.
+
+ES: Los mejores años. Lo que se gana ahora es lo que se lleva a las grandes noches.
+EN: The best years. What you gain now is what you take to the big nights.
+PT: Os melhores anos. O que se ganha agora é o que se leva para as grandes noites.
+
+ES: La edad empieza a cobrarse el físico: cardio, barbilla, poder y golpeo bajan cada seis meses.
+EN: Age starts taking its toll: cardio, chin, power and striking drop every six months.
+PT: A idade começa a cobrar o físico: cardio, queixo, poder e trocação caem a cada seis meses.
+
+ES: Cada medio año cuesta más. La cabeza y la experiencia sostienen lo que el cuerpo pierde.
+EN: Every half year costs more. Brains and experience hold up what the body loses.
+PT: Cada meio ano custa mais. A cabeça e a experiência sustentam o que o corpo perde.
+
+ES: Tu desarrollo
+EN: Your development
+PT: Seu desenvolvimento
+
+ES: Tus atributos, cómo cambian mes a mes y hasta dónde puedes llegar. Suben con lo que entrenas; los golpes recibidos bajan tu techo para siempre.
+EN: Your attributes, how they change month by month and how far you can go. They rise with what you train; the shots you take lower your ceiling for good.
+PT: Seus atributos, como mudam mês a mês e até onde você pode chegar. Sobem com o que você treina; os golpes recebidos baixam seu teto para sempre.
+
+ES: CENTRO DE DESARROLLO
+EN: DEVELOPMENT CENTRE
+PT: CENTRAL DE DESENVOLVIMENTO
+
+ES: +{0} este mes
+EN: +{0} this month
+PT: +{0} este mês
+
+ES: {0} este mes
+EN: {0} this month
+PT: {0} este mês
+
+ES: Techo {0}
+EN: Ceiling {0}
+PT: Teto {0}
+
+ES: Techo por ver
+EN: Ceiling unknown
+PT: Teto a ver
+
+ES: La marca blanca es tu techo: los golpes recibidos lo bajan para siempre. Lo que cambia cada mes se verá aquí desde el mes que viene.
+EN: The white mark is your ceiling: the shots you take lower it for good. What changes each month will show here from next month.
+PT: A marca branca é seu teto: os golpes recebidos o baixam para sempre. O que muda a cada mês vai aparecer aqui a partir do mês que vem.
+
+ES: La marca blanca es tu techo: los golpes recibidos lo bajan para siempre. A la derecha, lo que ha cambiado desde que empezó el mes.
+EN: The white mark is your ceiling: the shots you take lower it for good. On the right, what has changed since the month began.
+PT: A marca branca é seu teto: os golpes recebidos o baixam para sempre. À direita, o que mudou desde que o mês começou.
+
+ES: Tu media, mes a mes
+EN: Your average, month by month
+PT: Sua média, mês a mês
+
+ES: Cada mes se apunta cómo estás. Vuelve cuando empiece el mes que viene y aquí verás la línea.
+EN: Each month your state is recorded. Come back when next month starts and you'll see the line here.
+PT: Todo mês se anota como você está. Volte quando começar o mês que vem e verá a linha aqui.
+
+ES: Mes
+EN: Month
+PT: Mês
+
+ES: Cambios en un año
+EN: Changes in a year
+PT: Mudanças em um ano
+
+ES: Cambios desde la primera foto
+EN: Changes since the first record
+PT: Mudanças desde o primeiro registro
+
+ES: Tu nivel en cada pelea
+EN: Your level in each fight
+PT: Seu nível em cada luta
+
+ES: TU MOMENTO
+EN: WHERE YOU ARE
+PT: SEU MOMENTO
+
+ES: Con tu resistencia, la edad empieza a pesar a los {0}: te quedan {1} {2}.
+EN: With your durability, age starts to weigh at {0}: you have {1} {2} left.
+PT: Com sua resistência, a idade começa a pesar aos {0}: restam {1} {2}.
+
+ES: Con tu resistencia, la edad pesa desde los {0}. El servicio médico frena el declive.
+EN: With your durability, age weighs from {0} on. The medical team slows the decline.
+PT: Com sua resistência, a idade pesa a partir dos {0}. O serviço médico freia o declínio.
+
+ES: Atributos, evolución y potencial
+EN: Attributes, progress and potential
+PT: Atributos, evolução e potencial

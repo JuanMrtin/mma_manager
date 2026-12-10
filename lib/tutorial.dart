@@ -529,8 +529,9 @@ final List<PasoTutorial> kGuionDelTutorial = [
     fase: FaseTutorial.menus,
     pestana: 1,
     ancla: AnclaTutorial.atributos,
-    titulo: 'Tus atributos',
-    cuerpo: 'Suben con las habilidades que entrenas. La marca blanca es tu techo: los golpes recibidos lo bajan para siempre.',
+    titulo: 'Tu desarrollo',
+    cuerpo: 'Tus atributos, cómo cambian mes a mes y hasta dónde puedes llegar. Suben con lo que entrenas; los golpes '
+        'recibidos bajan tu techo para siempre.',
     visibleSi: (m, t) => !m.entrenando,
   ),
   PasoTutorial(
