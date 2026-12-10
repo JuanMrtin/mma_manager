@@ -1,0 +1,173 @@
+# Tu gimnasio atrae gente (lib/tu_gimnasio.dart, lib/widgets/tu_gimnasio_ui.dart, Manager)
+
+ES: ATRACTIVO
+EN: PULL
+PT: ATRATIVO
+
+ES: {0} empieza a entrenar en {1}.
+EN: {0} starts training at {1}.
+PT: {0} começa a treinar na {1}.
+
+ES: {0} peleadores nuevos empiezan a entrenar en {1}: {2}.
+EN: {0} new fighters start training at {1}: {2}.
+PT: {0} lutadores novos começam a treinar na {1}: {2}.
+
+ES: {0} deja {1}: busca un nivel que aquí ya no tiene.
+EN: {0} leaves {1}: looking for a level this gym no longer offers him.
+PT: {0} deixa a {1}: busca um nível que aqui já não tem.
+
+ES: {0} compañeros dejan {1}: buscan un nivel que aquí ya no tienen.
+EN: {0} teammates leave {1}: looking for a level this gym no longer offers them.
+PT: {0} companheiros deixam a {1}: buscam um nível que aqui já não têm.
+
+ES: {0} quiere entrenar contigo.
+EN: {0} wants to train with you.
+PT: {0} quer treinar com você.
+
+ES: {0} peleadores nuevos quieren entrenar contigo: {1}.
+EN: {0} new fighters want to train with you: {1}.
+PT: {0} lutadores novos querem treinar com você: {1}.
+
+ES: ¡{0} abierto! Mejóralo, contrata entrenadores e instala equipamiento.{1}
+EN: {0} is open! Upgrade it, hire coaches and install equipment.{1}
+PT: {0} aberta! Melhore, contrate treinadores e instale equipamentos.{1}
+
+ES: ¡Mejora completada! Tu gym: {0}.{1}
+EN: Upgrade complete! Your gym: {0}.{1}
+PT: Melhoria concluída! Sua academia: {0}.{1}
+
+ES: {0} contratado.{1}
+EN: {0} hired.{1}
+PT: {0} contratado.{1}
+
+ES: {0} instalado. Mant: ${1}/mes.{2}
+EN: {0} installed. Upkeep: ${1}/month.{2}
+PT: {0} instalado. Manut.: ${1}/mês.{2}
+
+ES: Gente de tu país
+EN: People from your country
+PT: Gente do seu país
+
+ES: Tu país y los de tu liga
+EN: Your country and your league
+PT: Seu país e os da sua liga
+
+ES: Vienen de todo el mundo
+EN: They come from all over the world
+PT: Vêm do mundo todo
+
+ES: Sparrings de dos estrellas
+EN: Two-star sparring partners
+PT: Sparrings de duas estrelas
+
+ES: Sparrings de tres estrellas
+EN: Three-star sparring partners
+PT: Sparrings de três estrelas
+
+ES: Llegan los de tu liga, sean de donde sean
+EN: Fighters from your league arrive, wherever they're from
+PT: Chegam os da sua liga, sejam de onde forem
+
+ES: Sparrings de cuatro estrellas
+EN: Four-star sparring partners
+PT: Sparrings de quatro estrelas
+
+ES: Sparrings de cinco estrellas
+EN: Five-star sparring partners
+PT: Sparrings de cinco estrelas
+
+ES: Nivel del local
+EN: Gym level
+PT: Nível da academia
+
+ES: Técnicos
+EN: Coaches
+PT: Técnicos
+
+ES: Tu nivel
+EN: Your level
+PT: Seu nível
+
+ES: Tu liga
+EN: Your league
+PT: Sua liga
+
+ES: Tu ranking
+EN: Your ranking
+PT: Seu ranking
+
+ES: Tu récord
+EN: Your record
+PT: Seu cartel
+
+ES: COMPAÑEROS
+EN: TEAMMATES
+PT: COMPANHEIROS
+
+ES: SU NIVEL
+EN: THEIR LEVEL
+PT: NÍVEL DELES
+
+ES: SPARRING
+EN: SPARRING
+PT: SPARRING
+
+ES: País
+EN: Country
+PT: País
+
+ES: Mundo
+EN: World
+PT: Mundo
+
+ES: DE DÓNDE
+EN: FROM
+PT: DE ONDE
+
+ES: QUIÉN QUIERE ENTRENAR AQUÍ
+EN: WHO WANTS TO TRAIN HERE
+PT: QUEM QUER TREINAR AQUI
+
+ES: Cuanto mejor es tu gimnasio y más nombre tienes, mejores peleadores quieren entrenar contigo: son tus sparrings, gratis, y cuanto mejores, más mejoras en cada sesión.
+EN: The better your gym and the bigger your name, the better the fighters who want to train with you: they're your sparring partners, free, and the better they are, the more you improve each session.
+PT: Quanto melhor sua academia e mais nome você tem, melhores lutadores querem treinar com você: são seus sparrings, de graça, e quanto melhores, mais você evolui em cada sessão.
+
+ES: A {0}: {1} (te faltan {2}).
+EN: At {0}: {1} ({2} to go).
+PT: Em {0}: {1} (faltam {2}).
+
+ES: GENTE
+EN: PEOPLE
+PT: GENTE
+
+ES: TU GIMNASIO
+EN: YOUR GYM
+PT: SUA ACADEMIA
+
+ES: Gente
+EN: People
+PT: Gente
+
+ES: Local
+EN: Facility
+PT: Espaço
+
+ES: Tu establo entrena aquí. Quién entra y quién sale se decide en la pestaña ESTABLO.
+EN: Your stable trains here. Who joins and who leaves is decided in the STABLE tab.
+PT: Sua equipe treina aqui. Quem entra e quem sai se decide na aba EQUIPE.
+
+ES: Entrenan contigo
+EN: Training with you
+PT: Treinam com você
+
+ES: Aún no viene nadie. Mejora el local o haz nombre en la jaula.
+EN: Nobody's coming yet. Upgrade the gym or make a name in the cage.
+PT: Ainda não vem ninguém. Melhore o espaço ou faça nome no octógono.
+
+ES: Son tus sparrings gratis en el campamento: las estrellas dicen cuánto te hacen mejorar. Si te ofrecen pelear con uno, puedes decir que no sin castigo.
+EN: They're your free sparring partners in camp: the stars show how much they help you improve. If you're offered a fight with one, you can say no without penalty.
+PT: São seus sparrings de graça no camp: as estrelas dizem o quanto te fazem evoluir. Se te oferecerem lutar com um, você pode recusar sem castigo.
+
+ES: Nivel {0}: +9 de atractivo. Más gente, y mejor, querrá entrenar aquí.
+EN: Level {0}: +9 pull. More fighters, and better ones, will want to train here.
+PT: Nível {0}: +9 de atrativo. Mais gente, e melhor, vai querer treinar aqui.

@@ -486,7 +486,10 @@ void _pruebas() {
       await t.pumpAndSettle();
       await _sinDesbordes(t, montada ? 'academia montada' : 'academia');
       if (!montada) return;
-      for (final String bloque in ['Entrenadores', 'Instalaciones']) {
+      for (final (String bloque, String pestana) in [('Entrenadores', 'tecnicos'), ('Instalaciones', 'local')]) {
+        await t.tap(find.byKey(Key('tuGimnasio_$pestana')));
+        await t.pumpAndSettle();
+        await _sinDesbordes(t, 'academia pestaña $pestana');
         final abrir = find.byKey(Key('academia-$bloque'));
         await t.ensureVisible(abrir);
         await t.pumpAndSettle();

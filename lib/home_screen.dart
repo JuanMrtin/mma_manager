@@ -76,6 +76,7 @@ import 'pospelea.dart';
 import 'widgets/pospelea_ui.dart';
 import 'widgets/prepelea_ui.dart';
 import 'widgets/desarrollo_ui.dart';
+import 'widgets/tu_gimnasio_ui.dart';
 import 'desarrollo.dart';
 import 'grand_prix.dart';
 import 'reality.dart';
@@ -104,7 +105,7 @@ import 'widgets/imagenes_apps.dart';
 import 'videos.dart';
 import 'phone/apps_utiles.dart';
 import 'phone/estilo_apps.dart';
-import 'world_sim.dart' show puedePelear, CombateDeContender;
+import 'world_sim.dart' show puedePelear, CombateDeContender, nivelDe;
 import 'widgets/rueda_prensa_screen.dart';
 import 'widgets/tarjeta_oficial.dart';
 import 'traduccion/traducir.dart';
@@ -128,6 +129,7 @@ part 'home/tarjetas.dart';
 part 'home/resultado.dart';
 part 'home/prepelea.dart';
 part 'home/desarrollo.dart';
+part 'home/tu_gimnasio.dart';
 part 'home/movil.dart';
 part 'home/app_patrimonio.dart';
 IconData facilityIconData(String iconName) {
@@ -2895,10 +2897,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           ]),
         );
     return OctaCard(
+      key: const Key('tuAcademia'),
       margin: EdgeInsets.zero,
       padding: const EdgeInsets.fromLTRB(12, 11, 12, 11),
       color: Color.alphaBlend(AppColors.gold.withValues(alpha: 0.07), AppColors.card),
       border: AppColors.gold.withValues(alpha: 0.5),
+      onTap: _abrirTuGimnasio,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           const Icon(Icons.home_work, color: AppColors.gold, size: 18),
@@ -2908,6 +2912,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 16, color: AppColors.gold)),
           ),
           TagChip('Nivel ${gym.level}', color: AppColors.gold),
+          const SizedBox(width: 4),
+          const Icon(Icons.chevron_right, color: AppColors.gold, size: 20),
         ]),
         const SizedBox(height: 3),
         Tx(gym.levelLabel,
@@ -2919,6 +2925,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           dato('${gym.facilities.length}', 'EQUIPOS'),
           dato(fmtDinero(gym.totalMonthlyCost), 'AL MES'),
         ]),
+        // Lo que atrae: cuánto y qué sparring da.
+        if (widget.manager.entrenador == null) ...[
+          const SizedBox(height: 10),
+          Row(children: [
+            Tx('ATRACTIVO', style: AppTheme.label(size: 8.5)),
+            const SizedBox(width: 8),
+            Expanded(
+              child: GlowBar(value: widget.manager.atractivoDeTuGimnasio / 100, color: AppColors.gold, height: 6),
+            ),
+            const SizedBox(width: 8),
+            Tx('${widget.manager.atractivoDeTuGimnasio}', style: AppTheme.stat(size: 13, color: AppColors.gold)),
+            const SizedBox(width: 8),
+            for (int i = 0; i < widget.manager.tironDeTuGimnasio.techoDeSparring; i++)
+              const Icon(Icons.star, color: AppColors.gold, size: 12),
+          ]),
+        ],
       ]),
     );
   }
@@ -2930,47 +2952,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Widget _buildOwnGymEntryButton() {
     final m = widget.manager;
     final gym = m.playerGym;
-    if (gym != null) {
-      return FilaLinea(
-        key: const Key('tuAcademia'),
-        titulo: gym.name,
-        detalle: 'Nivel ${gym.level}  ·  ${fmtDinero(gym.totalMonthlyCost)}/mes  ·  ${gym.coaches.length} coach  ·  ${gym.facilities.length} equipos',
-        icono: Icons.home_work,
-        color: AppColors.gold,
-        onTap: _showOwnGymSheet,
-      );
-    }
+    if (gym != null) return const SizedBox.shrink();
     return FilaLinea(
       key: const Key('tuAcademia'),
       titulo: t('myOwnGym'),
       detalle: 'Construye tu propia academia. Necesitas \$1,000,000.',
       icono: Icons.home_work,
-      onTap: _showOwnGymSheet,
-    );
-  }
-
-  void _showOwnGymSheet() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.bg,
-      shape: const CorteBorder(cut: AppCut.hero),
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setSheetState) => DraggableScrollableSheet(
-          initialChildSize: 0.75,
-          minChildSize: 0.4,
-          maxChildSize: 0.95,
-          expand: false,
-          builder: (_, sc) => SingleChildScrollView(
-            controller: sc,
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
-            child: _buildOwnGymSection(
-              AppColors.card, AppColors.bg,
-              onChanged: () { setSheetState((){}); setState((){}); },
-            ),
-          ),
-        ),
-      ),
+      onTap: _abrirTuGimnasio,
     );
   }
 
@@ -3002,55 +2990,55 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
-  Widget _buildOwnGymSection(Color cardColor, Color bgColor, {VoidCallback? onChanged}) {
+  /// Sin gimnasio: lo que cuesta y el botón de construirlo.
+  Widget _construirTuGimnasio() {
     final m = widget.manager;
-    final gym = m.playerGym;
-
-    if (gym == null) {
-      final bool llega = m.money >= Manager.playerGymBuildCost;
-      return Container(
-        padding: const EdgeInsets.all(14),
-        decoration: AppTheme.panel(
-          color: Color.alphaBlend(AppColors.gold.withValues(alpha: 0.06), AppColors.card),
-          border: AppColors.gold.withValues(alpha: 0.4),
-        ),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Row(children: [
-            Container(
-              width: 40,
-              height: 40,
-              alignment: Alignment.center,
-              decoration: ShapeDecoration(
-                gradient: Marca.metal,
-                shape: OctagonBorder(cut: 12, side: const BorderSide(color: Marca.tinta, width: 1.5)),
-              ),
-              child: const Icon(Icons.home_work, color: Marca.tinta, size: 19),
+    final bool llega = m.money >= Manager.playerGymBuildCost;
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: AppTheme.panel(
+        color: Color.alphaBlend(AppColors.gold.withValues(alpha: 0.06), AppColors.card),
+        border: AppColors.gold.withValues(alpha: 0.4),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Container(
+            width: 40,
+            height: 40,
+            alignment: Alignment.center,
+            decoration: ShapeDecoration(
+              gradient: Marca.metal,
+              shape: OctagonBorder(cut: 12, side: const BorderSide(color: Marca.tinta, width: 1.5)),
             ),
-            const SizedBox(width: 11),
-            Expanded(child: Tx(t('myOwnGym'), style: AppTheme.display(size: 17, color: AppColors.gold))),
-          ]),
-          const SizedBox(height: 10),
-          const Tx('Construye tu propio centro de entrenamiento. Contrata entrenadores, instala equipamiento de élite y crea las mejores condiciones posibles.',
-              style: TextStyle(color: AppColors.silver, fontSize: 12.5, height: 1.45)),
-          const SizedBox(height: 12),
-          Row(children: [
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Tx('Inversión'.toUpperCase(), style: AppTheme.label(size: 9)),
-                Text(fmtDinero(Manager.playerGymBuildCost), style: AppTheme.stat(size: 20, color: AppColors.gold)),
-              ]),
-            ),
-            Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              Tx('Tienes'.toUpperCase(), style: AppTheme.label(size: 9)),
-              Text(fmtDinero(m.money), style: AppTheme.stat(size: 20, color: llega ? AppColors.success : AppColors.danger)),
-            ]),
-          ]),
-          const SizedBox(height: 12),
-          CtaButton(label: t('buildGym'), icon: Icons.construction, onPressed: llega ? () => _showBuildGymDialog(m, onChanged: onChanged) : null),
+            child: const Icon(Icons.home_work, color: Marca.tinta, size: 19),
+          ),
+          const SizedBox(width: 11),
+          Expanded(child: Tx(t('myOwnGym'), style: AppTheme.display(size: 17, color: AppColors.gold))),
         ]),
-      );
-    }
+        const SizedBox(height: 10),
+        const Tx('Construye tu propio centro de entrenamiento. Contrata entrenadores, instala equipamiento de élite y crea las mejores condiciones posibles.',
+            style: TextStyle(color: AppColors.silver, fontSize: 12.5, height: 1.45)),
+        const SizedBox(height: 12),
+        Row(children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx('Inversión'.toUpperCase(), style: AppTheme.label(size: 9)),
+              Text(fmtDinero(Manager.playerGymBuildCost), style: AppTheme.stat(size: 20, color: AppColors.gold)),
+            ]),
+          ),
+          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            Tx('Tienes'.toUpperCase(), style: AppTheme.label(size: 9)),
+            Text(fmtDinero(m.money), style: AppTheme.stat(size: 20, color: llega ? AppColors.success : AppColors.danger)),
+          ]),
+        ]),
+        const SizedBox(height: 12),
+        CtaButton(label: t('buildGym'), icon: Icons.construction, onPressed: llega ? () => _showBuildGymDialog(m) : null),
+      ]),
+    );
+  }
 
+  /// La cabecera de tu gimnasio: el nombre en oro, el nivel en el octógono.
+  Widget _cabeceraDeTuGimnasio(PlayerGym gym) {
     Widget dato(String valor, String etiqueta) => Expanded(
           child: Column(children: [
             Text(valor, maxLines: 1, style: AppTheme.stat(size: 17, color: AppColors.text)),
@@ -3059,59 +3047,62 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           ]),
         );
 
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      // La cabecera: el nombre en oro, el nivel en el octógono.
-      Container(
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-        decoration: AppTheme.panel(
-          color: Color.alphaBlend(AppColors.gold.withValues(alpha: 0.07), AppColors.card),
-          border: AppColors.gold.withValues(alpha: 0.45),
-        ),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Row(children: [
-            Container(
-              width: 46,
-              height: 46,
-              alignment: Alignment.center,
-              decoration: ShapeDecoration(
-                gradient: Marca.metal,
-                shape: OctagonBorder(cut: 14, side: const BorderSide(color: Marca.tinta, width: 1.6)),
-              ),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Text('${gym.level}', style: AppTheme.stat(size: 18, color: Marca.tinta)),
-                Tx('Nivel'.toUpperCase(), style: AppTheme.label(size: 7, color: Marca.tinta)),
-              ]),
-            ),
-            const SizedBox(width: 11),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Tx(gym.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 17, color: AppColors.gold)),
-                Tx(gym.levelLabel, maxLines: 1, overflow: TextOverflow.ellipsis,
-                    style: AppTheme.body(size: 11.5, color: AppColors.silver)),
-                // Huevo de Pascua: el lema de la pared.
-                if (esCobraKai(gym.name))
-                  Padding(
-                    padding: const EdgeInsets.only(top: 3),
-                    child: Tx('«$kLemaCobraKai»',
-                        style: AppTheme.display(size: 13, color: AppColors.danger, spacing: 1)),
-                  ),
-              ]),
-            ),
-          ]),
-          const SizedBox(height: 12),
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+      decoration: AppTheme.panel(
+        color: Color.alphaBlend(AppColors.gold.withValues(alpha: 0.07), AppColors.card),
+        border: AppColors.gold.withValues(alpha: 0.45),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
           Container(
-            padding: const EdgeInsets.symmetric(vertical: 9),
-            decoration: AppTheme.panel(color: AppColors.surface, cut: AppCut.chip),
-            child: Row(children: [
-              dato('${gym.effectiveQualityMultiplier}x', 'Calidad'),
-              dato('${gym.coaches.length}', 'Coaches'),
-              dato('${gym.facilities.length}', 'Equipos'),
-              dato(fmtDinero(gym.totalMonthlyCost), 'Al mes'),
+            width: 46,
+            height: 46,
+            alignment: Alignment.center,
+            decoration: ShapeDecoration(
+              gradient: Marca.metal,
+              shape: OctagonBorder(cut: 14, side: const BorderSide(color: Marca.tinta, width: 1.6)),
+            ),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Text('${gym.level}', style: AppTheme.stat(size: 18, color: Marca.tinta)),
+              Tx('Nivel'.toUpperCase(), style: AppTheme.label(size: 7, color: Marca.tinta)),
+            ]),
+          ),
+          const SizedBox(width: 11),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx(gym.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 17, color: AppColors.gold)),
+              Tx(gym.levelLabel, maxLines: 1, overflow: TextOverflow.ellipsis,
+                  style: AppTheme.body(size: 11.5, color: AppColors.silver)),
+              // Huevo de Pascua: el lema de la pared.
+              if (esCobraKai(gym.name))
+                Padding(
+                  padding: const EdgeInsets.only(top: 3),
+                  child: Tx('«$kLemaCobraKai»',
+                      style: AppTheme.display(size: 13, color: AppColors.danger, spacing: 1)),
+                ),
             ]),
           ),
         ]),
-      ),
-      const SizedBox(height: 12),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.symmetric(vertical: 9),
+          decoration: AppTheme.panel(color: AppColors.surface, cut: AppCut.chip),
+          child: Row(children: [
+            dato('${gym.effectiveQualityMultiplier}x', 'Calidad'),
+            dato('${gym.coaches.length}', 'Coaches'),
+            dato('${gym.facilities.length}', 'Equipos'),
+            dato(fmtDinero(gym.totalMonthlyCost), 'Al mes'),
+          ]),
+        ),
+      ]),
+    );
+  }
+
+  /// Subir de nivel el local (y el descuento del anuncio).
+  List<Widget> _mejorarTuGimnasio(PlayerGym gym) {
+    final m = widget.manager;
+    return [
       if (!gym.isMaxLevel)
         Builder(builder: (ctx) {
           final fullCost = gym.upgradeCost ?? 0;
@@ -3120,8 +3111,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             // Botón normal — precio completo
             CtaButton(label: 'MEJORAR GYM — \$$fullCost', icon: Icons.upgrade, onPressed: m.money >= fullCost ? () => setState(() {
                 final msg = m.upgradePlayerGym();
-                onChanged?.call();
-                avisar(ctx, msg, color: AppColors.gold);
+                                avisar(ctx, msg, color: AppColors.gold);
               }) : null),
             const SizedBox(height: 8),
             // AD: 20% de descuento
@@ -3142,20 +3132,26 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       avisar(ctx, t('notEnoughEvenDiscount'), color: AppColors.danger);
                       return;
                     }
+                    late final String msg;
                     setState(() {
-                      m.apuntar('Negocios', -discCost); // Paga el precio descontado
-                      m.playerGym!.level++; // Sube nivel directamente
-                      onChanged?.call();
-                    });
-                    avisar(ctx, 'Gym mejorado con 20% de descuento (\$$discCost)');
+                      msg = m.upgradePlayerGym(precio: discCost);
+                                          });
+                    avisar(ctx, msg, color: AppColors.gold);
                   },
                 );
               },
             ),
           ]);
         }),
+    ];
+  }
+
+  /// El cuerpo técnico.
+  List<Widget> _entrenadoresDeTuGimnasio(PlayerGym gym) {
+    final m = widget.manager;
+    return [
       _rotuloAcademia('Entrenadores', boton: t('hire'), icono: Icons.person_add,
-          alPulsar: () => _showHireCoachDialog(m, onChanged: onChanged)),
+          alPulsar: () => _showHireCoachDialog(m)),
       if (gym.coaches.isEmpty)
         EmptyNote(icono: Icons.sports_kabaddi, texto: t('noCoaches'))
       else
@@ -3191,12 +3187,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             IconButton(
               tooltip: traducir('Despedir'),
               icon: const Icon(Icons.person_remove, color: AppColors.danger, size: 18),
-              onPressed: () => setState(() { m.fireCoach(coach.name); onChanged?.call(); }),
+              onPressed: () => setState(() { m.fireCoach(coach.name); }),
             ),
           ]),
         )),
+    ];
+  }
+
+  /// Lo instalado.
+  List<Widget> _instalacionesDeTuGimnasio(PlayerGym gym) {
+    final m = widget.manager;
+    return [
       _rotuloAcademia('Instalaciones', boton: t('install'), icono: Icons.add,
-          alPulsar: () => _showInstallFacilityDialog(m, onChanged: onChanged)),
+          alPulsar: () => _showInstallFacilityDialog(m)),
       if (gym.facilities.isEmpty)
         EmptyNote(icono: Icons.fitness_center, texto: t('noGear'))
       else
@@ -3212,7 +3215,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             Tx(f.name, style: AppTheme.body(size: 11.5, color: AppColors.chalk, weight: FontWeight.w600)),
           ]),
         )).toList()),
-    ]);
+    ];
   }
 
   /// Una fila de lo que se puede añadir a la academia: emblema, nombre,

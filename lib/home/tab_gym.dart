@@ -723,7 +723,8 @@ extension _TabGym on _HomeScreenState {
       AppTheme.sectionHeader('Equipo'),
       TutorialAncla(AnclaTutorial.equipo,
           child: m.playerGym != null ? _buildPlayerGymBadge(m.playerGym!) : _buildGymDropdown()),
-      if (m.equipo.isNotEmpty) ...[
+      // Con gimnasio propio, quién entrena contigo está en su centro.
+      if (m.equipo.isNotEmpty && (m.playerGym == null || m.entrenador != null)) ...[
         const SizedBox(height: AppSpace.sm),
         _tusCompaneros(),
       ],
@@ -744,7 +745,8 @@ extension _TabGym on _HomeScreenState {
         alElegir: (v) => _recarga(() => m.currentStaff = v),
       ),
       const SizedBox(height: AppSpace.md),
-      if (m.isProfessional || m.playerGym != null) ...[
+      // Con gimnasio propio, la entrada es su tarjeta de arriba.
+      if (m.isProfessional && m.playerGym == null) ...[
         _buildOwnGymEntryButton(),
         const SizedBox(height: AppSpace.md),
       ],

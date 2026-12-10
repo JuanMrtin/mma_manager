@@ -63,6 +63,7 @@ import 'records.dart';
 import 'mentores.dart';
 import 'actuacion.dart';
 import 'techo.dart';
+import 'tu_gimnasio.dart';
 import 'mensajes.dart';
 import 'hitos.dart';
 import 'cartelera.dart';
@@ -4251,11 +4252,140 @@ Manager({
       agendaDelEstablo.removeWhere((p) => p.peleador == n);
       _addMoment('$n, tu compañero de gimnasio, cuelga los guantes. El vestuario le despide.');
     }
+    // Al empezar el mes, tu gimnasio propio se pone al día con lo que atrae.
+    if (week == 1 && playerGym != null && entrenador == null) _renovarTuGimnasio(avisar: true);
+  }
+
+  // --- TU GIMNASIO ATRAE GENTE (lib/tu_gimnasio.dart) ---
+
+  /// Lo que pesa el local: nivel, instalaciones y técnicos.
+  ({int nivel, int instalaciones, int tecnicos})? get puntosDelLocalDeTuGimnasio =>
+      playerGym == null ? null : puntosDelLocal(playerGym!);
+
+  /// Lo que pesas tú: nivel, liga, ranking y récord.
+  ({int nivel, int liga, int ranking, int record}) get puntosTuyosEnElGimnasio => puntosTuyos(
+        media: currentFighter.mediaGeneral,
+        prestigioDeLiga: isProfessional ? (currentLeague?.prestige ?? 0) : 0,
+        rank: isProfessional ? currentFighter.rank : -1,
+        victorias: currentFighter.wins,
+        derrotas: currentFighter.losses,
+      );
+
+  /// De 0 a 100: cuánto quieren entrenar contigo.
+  int get atractivoDeTuGimnasio {
+    final l = puntosDelLocalDeTuGimnasio;
+    if (l == null) return 0;
+    final t = puntosTuyosEnElGimnasio;
+    return (l.nivel + l.instalaciones + l.tecnicos + t.nivel + t.liga + t.ranking + t.record).clamp(0, 100);
+  }
+
+  TironDelGimnasio get tironDeTuGimnasio => TironDelGimnasio(atractivoDeTuGimnasio);
+
+  /// Quién querría entrenar en tu gimnasio ahora, del mejor al peor.
+  List<Fighter> _quienQuiereVenir(TironDelGimnasio tiron) {
+    final String? miLiga = isProfessional ? currentLeague?.acronym : null;
+    bool llega(Fighter f) => switch (tiron.alcance) {
+          AlcanceDelGimnasio.pais => paisDe(f) == paisDelJugador,
+          AlcanceDelGimnasio.liga => paisDe(f) == paisDelJugador || (miLiga != null && ligaDeEtiqueta(f.leagueTag) == miLiga),
+          AlcanceDelGimnasio.mundo => true,
+        };
+    final Set<String> pesos = {
+      currentFighter.weightClass,
+      if (categoriaVecina(currentFighter.weightClass, 1) case final String a) a,
+      if (categoriaVecina(currentFighter.weightClass, -1) case final String b) b,
+    };
+    final List<Fighter> l = [
+      for (final f in _globalFighters)
+        if (!identical(f, currentFighter) &&
+            f.name != currentFighter.name &&
+            f.age <= 38 &&
+            f.wins + f.losses > 0 &&
+            nivelDe(f) >= tiron.minimo &&
+            nivelDe(f) <= tiron.maximo &&
+            llega(f))
+          f,
+    ];
+    // Primero los de tu peso y los vecinos (con ellos se hace sparring de
+    // verdad), y dentro, los mejores.
+    l.sort((a, b) {
+      final int pa = pesos.contains(a.weightClass) ? 0 : 1;
+      final int pb = pesos.contains(b.weightClass) ? 0 : 1;
+      return pa != pb ? pa.compareTo(pb) : nivelDe(b).compareTo(nivelDe(a));
+    });
+    return l;
+  }
+
+  /// Pone al día quién entrena en tu gimnasio: se quedan los que siguen
+  /// queriendo, se va quien se ha quedado muy por debajo y las plazas libres
+  /// las llenan los mejores que quieren venir. Devuelve quién llega.
+  List<String> _renovarTuGimnasio({bool avisar = false}) {
+    if (playerGym == null || entrenador != null || _globalFighters.isEmpty) return const [];
+    final TironDelGimnasio tiron = tironDeTuGimnasio;
+    gimnasioDeLosCompaneros = playerGym!.name;
+    // Quien se queda muy por debajo de lo que atraes busca otro sitio.
+    // Tus hijos peleadores entrenan siempre en casa.
+    final List<String> seVan = [
+      for (final n in companeros)
+        if (delMundo(n) case final Fighter f when nivelDe(f) < tiron.minimo - 8 && !esTuHijo(n)) n,
+    ];
+    final List<String> quedan = [
+      for (final h in hijosPeleadores)
+        if (delMundo(h) != null) h,
+      for (final n in companeros)
+        if (!seVan.contains(n) && delMundo(n) != null && !esTuHijo(n)) n,
+    ];
+    final List<String> llegan = [];
+    for (final f in _quienQuiereVenir(tiron)) {
+      if (quedan.length + llegan.length >= tiron.plazas) break;
+      if (quedan.contains(f.name)) continue;
+      llegan.add(f.name);
+    }
+    // Si sobran (has bajado), se van los de menos nivel.
+    final List<String> todos = [...quedan, ...llegan];
+    if (todos.length > tiron.plazas) {
+      todos.sort((a, b) => esTuHijo(a) != esTuHijo(b)
+          ? (esTuHijo(a) ? -1 : 1)
+          : nivelDe(delMundo(b)!).compareTo(nivelDe(delMundo(a)!)));
+      seVan.addAll(todos.sublist(tiron.plazas));
+      todos.removeRange(tiron.plazas, todos.length);
+    }
+    companeros = todos;
+    _sparringsEquipo = null;
+    if (avisar) {
+      final List<String> nuevos = [for (final n in llegan) if (todos.contains(n)) n];
+      final String gym = playerGym!.name;
+      if (nuevos.length == 1) {
+        _addMoment('${nuevos.single} empieza a entrenar en $gym.');
+      } else if (nuevos.length > 1) {
+        _addMoment('${nuevos.length} peleadores nuevos empiezan a entrenar en $gym: ${nuevos.take(3).join(', ')}.');
+      }
+      if (seVan.length == 1) {
+        _addMoment('${seVan.single} deja $gym: busca un nivel que aquí ya no tiene.');
+      } else if (seVan.length > 1) {
+        _addMoment('${seVan.length} compañeros dejan $gym: buscan un nivel que aquí ya no tienen.');
+      }
+    }
+    return [for (final n in llegan) if (todos.contains(n)) n];
+  }
+
+  /// Tras mejorar el gimnasio: quién llega por ello, en una línea aparte
+  /// (se traduce línea a línea) para decírselo al jugador.
+  String _quienLlegaPorLaMejora() {
+    final List<String> llegan = _renovarTuGimnasio();
+    if (llegan.isEmpty) return '';
+    return llegan.length == 1
+        ? '\n${llegan.single} quiere entrenar contigo.'
+        : '\n${llegan.length} peleadores nuevos quieren entrenar contigo: ${llegan.take(3).join(', ')}.';
   }
 
   void _formarEquipo(String gym) {
     gimnasioDeLosCompaneros = gym;
     _sparringsEquipo = null;
+    if (playerGym != null && entrenador == null) {
+      companeros = [];
+      _renovarTuGimnasio();
+      return;
+    }
     final Gym? fuera = playerGym == null ? currentGym : null;
     final GymTier tier = fuera?.tier ?? tierDeTuGimnasio(playerGym?.level ?? 1);
     final String region = fuera?.region ?? 'España';
@@ -4301,10 +4431,12 @@ Manager({
   /// de tu gimnasio. Se guardan los mismos objetos mientras el equipo no cambie
   /// para que la selección de la pantalla aguante entre repintados.
   List<SparringPartner> get sparringsDelEquipo {
-    final String clave = companeros.join('|');
-    if (_sparringsEquipo != null && clave == _claveSparrings) return _sparringsEquipo!;
     final Gym? fuera = playerGym == null ? currentGym : null;
-    final int techo = techoDeSparring(fuera?.tier ?? tierDeTuGimnasio(playerGym?.level ?? 1));
+    final int techo = playerGym != null && entrenador == null
+        ? tironDeTuGimnasio.techoDeSparring
+        : techoDeSparring(fuera?.tier ?? tierDeTuGimnasio(playerGym?.level ?? 1));
+    final String clave = '${companeros.join('|')}#$techo';
+    if (_sparringsEquipo != null && clave == _claveSparrings) return _sparringsEquipo!;
     _claveSparrings = clave;
     _sparringsEquipo = [
       for (final f in equipo)
@@ -20167,19 +20299,23 @@ Manager({
     _addSocialNews(esCobraKai(gymName)
         ? '¡${currentFighter.name} inaugura ${playerGym!.name}! En la pared, el lema: «$kLemaCobraKai»'
         : '¡${currentFighter.name} inaugura ${playerGym!.name}!');
-    return '¡${playerGym!.name} abierto! Mejóralo, contrata entrenadores e instala equipamiento.';
+    if (entrenador == null) companeros = [];
+    final String llegan = _quienLlegaPorLaMejora();
+    return '¡${playerGym!.name} abierto! Mejóralo, contrata entrenadores e instala equipamiento.$llegan';
   }
 
-  String upgradePlayerGym() {
+  /// Sube tu gimnasio un nivel. [precio]: lo que se paga si no es el de
+  /// siempre (el descuento del anuncio); el mantenimiento sube igual.
+  String upgradePlayerGym({int? precio}) {
     if (playerGym == null) return 'No tienes gimnasio propio.';
     if (playerGym!.isMaxLevel) return 'Tu gym ya está al máximo nivel.';
-    final cost = playerGym!.upgradeCost!;
+    final cost = precio ?? playerGym!.upgradeCost!;
     if (money < cost) return 'Necesitas \$$cost. Tienes \$$money.';
     apuntar('Negocios', -cost);
     playerGym!.level++;
     playerGym!.baseMonthlyMaintenanceCost += 2000 * (playerGym!.level - 1);
     _addSocialNews('${playerGym!.name} sube a Nivel ${playerGym!.level}: ${playerGym!.levelLabel}.');
-    return '¡Mejora completada! Tu gym: ${playerGym!.levelLabel}.';
+    return '¡Mejora completada! Tu gym: ${playerGym!.levelLabel}.${_quienLlegaPorLaMejora()}';
   }
 
   String hireCoach(Coach coach) {
@@ -20190,7 +20326,7 @@ Manager({
     }
     playerGym!.coaches.add(coach);
     _addSocialNews('${coach.name} se une a ${playerGym!.name} como ${coach.role}.');
-    return '${coach.name} contratado.';
+    return '${coach.name} contratado.${_quienLlegaPorLaMejora()}';
   }
 
   String fireCoach(String coachName) {
@@ -20198,6 +20334,7 @@ Manager({
     final idx = playerGym!.coaches.indexWhere((c) => c.name == coachName);
     if (idx == -1) return '$coachName no está en tu staff.';
     playerGym!.coaches.removeAt(idx);
+    _renovarTuGimnasio(avisar: true);
     return '$coachName despedido.';
   }
 
@@ -20207,7 +20344,7 @@ Manager({
     if (money < facility.cost) return 'Necesitas \$${facility.cost}. Tienes \$$money.';
     apuntar('Negocios', -facility.cost);
     playerGym!.facilities.add(facility);
-    return '${facility.name} instalado. Mant: \$${facility.monthlyMaintenance}/mes.';
+    return '${facility.name} instalado. Mant: \$${facility.monthlyMaintenance}/mes.${_quienLlegaPorLaMejora()}';
   }
 
   double get gymRecoveryBonus => playerGym?.effectiveRecoveryBonus ?? 0.0;
