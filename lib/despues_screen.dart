@@ -3071,7 +3071,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
                         ],
                       ]),
                       Tx(
-                          '${_record(f)} · ${fmtDinero(c.bolsa)} · ${c.peleas} ${traducir('peleas')} · ${traducir('ánimo')} ${c.animo}'
+                          '${traducir('media')} ${f.mediaGeneral} · ${_record(f)} · ${fmtDinero(c.bolsa)} · ${c.peleas} ${traducir('peleas')} · ${traducir('ánimo')} ${c.animo}'
                           '${racha >= 2 ? ' · ${traducir('racha')} $racha' : ''}',
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -3249,7 +3249,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTheme.body(size: 13.5, color: AppColors.text, weight: FontWeight.w700)),
-                        Tx('${_ligaDe(f)} · ${_record(f)} · ${f.age} ${traducir('años')}',
+                        // Su media de hoy: que no se fiche a ciegas.
+                        Tx('${_ligaDe(f)} · ${_record(f)} · ${f.age} ${traducir('años')} · ${traducir('media')} ${f.mediaGeneral}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTheme.body(size: 11, color: AppColors.muted)),

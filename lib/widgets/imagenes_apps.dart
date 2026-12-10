@@ -1,0 +1,157 @@
+// Las fotos de las apps del móvil (Tubo, Prensa, Redes): escenas de pelea,
+// caras de peleadores y retratos de quien no pelea. Generadas en local con
+// Stable Diffusion XL (`tool/imagenes/ia.py`) y pasadas a assets/imagenes/
+// en WebP por `tool/imagenes/elegir.py`. Todo inventado: nadie que exista,
+// sin marcas ni texto.
+//
+// A cada nombre le toca siempre la misma imagen (`_hash`): el mismo peleador
+// sale con la misma cara en un vídeo, en una noticia y en las redes. Las
+// imágenes se decodifican al tamaño en que se enseñan (`cacheWidth`).
+import 'package:flutter/material.dart';
+
+import 'imagenes_cuentas.dart';
+
+const String _kCarpeta = 'assets/imagenes';
+
+/// Lo que pasa en una foto de pelea.
+enum Escena { guardia, celebra, careo, golpe, suelo, entreno, prensa, firma, pabellon, historia }
+
+/// Cuántas fotos hay de [clase] (las que pasaron la revisión).
+int cuantasDe(String clase) => kCuentasDeImagenes[clase] ?? 0;
+
+/// Un número fijo para cada nombre (FNV-1a): el de `String.hashCode` puede
+/// cambiar entre versiones de Dart.
+int _hash(String s) {
+  int h = 0x811c9dc5;
+  for (final int c in s.codeUnits) {
+    h = ((h ^ c) * 0x01000193) & 0xffffffff;
+  }
+  return h;
+}
+
+/// La foto de [escena] que le toca a [clave] (un nombre o una semilla). Si de
+/// esa escena no hay ninguna, otra que se le parezca.
+String rutaDeEscena(Escena escena, Object clave) {
+  Escena e = escena;
+  if (cuantasDe(e.name) == 0) {
+    e = const [Escena.guardia, Escena.pabellon, Escena.celebra].firstWhere((x) => cuantasDe(x.name) > 0, orElse: () => e);
+  }
+  final int n = cuantasDe(e.name);
+  final int h = clave is int ? clave.abs() : _hash('$clave');
+  return '$_kCarpeta/escena_${e.name}_${n == 0 ? 0 : h % n}.webp';
+}
+
+/// Nombres de mujer que no acaban en a.
+const Set<String> _kNombresDeMujerSinA = {'beatriz', 'carmen', 'raquel', 'isabel', 'pilar', 'ines', 'bea', 'mercedes', 'rocio'};
+
+/// Si un nombre es de mujer, por el primero (en español y portugués casi
+/// siempre acaban en a). Para elegir el retrato; si falla, sale otro retrato.
+bool pareceDeMujer(String nombre) {
+  final String primero =
+      nombre.split(RegExp(r'[^\p{L}]', unicode: true)).firstWhere((w) => w.length > 1, orElse: () => '').toLowerCase();
+  // Sin tildes: «Inés» es «ines».
+  final String llano = primero.replaceAll('é', 'e').replaceAll('í', 'i');
+  if (primero.isEmpty) return false;
+  return _kNombresDeMujerSinA.contains(llano) || (primero.endsWith('a') && primero.length > 2);
+}
+
+/// El retrato de quien no pelea (periodistas, cuentas, quien comenta).
+String rutaDeRetrato(String nombre) {
+  final int h = _hash(nombre);
+  final bool mujer = pareceDeMujer(nombre) && cuantasDe('persona_m') > 0;
+  final int n = cuantasDe(mujer ? 'persona_m' : 'persona_h');
+  return '$_kCarpeta/${mujer ? 'persona_m' : 'persona_h'}_${n == 0 ? 0 : h % n}.webp';
+}
+
+/// La cara de un peleador.
+String rutaDeCaraDePeleador(String nombre) {
+  final int n = cuantasDe('cara');
+  if (n == 0) return rutaDeRetrato(nombre);
+  return '$_kCarpeta/cara_${_hash(nombre) % n}.webp';
+}
+
+/// Una imagen de la carpeta, decodificada al ancho que ocupa.
+Widget imagenDeApp(BuildContext context, String ruta,
+    {double? ancho, double? alto, BoxFit fit = BoxFit.cover, Alignment alignment = Alignment.center, Color? color, BlendMode? modo, Widget? siFalta}) {
+  final double dpr = MediaQuery.devicePixelRatioOf(context);
+  final double? w = ancho;
+  return Image.asset(
+    ruta,
+    width: ancho,
+    height: alto,
+    fit: fit,
+    alignment: alignment,
+    color: color,
+    colorBlendMode: modo,
+    cacheWidth: w == null || !w.isFinite ? null : (w * dpr).round().clamp(32, 1600),
+    filterQuality: FilterQuality.medium,
+    gaplessPlayback: true,
+    errorBuilder: (_, _, _) => siFalta ?? const SizedBox.shrink(),
+  );
+}
+
+/// Una foto de pelea que llena su caja. [color]: un velo suave del color de
+/// quien la publica, que la hace suya sin tapar la foto. [espejo]: volteada,
+/// para que la misma foto no se repita igual al lado.
+class FotoDeEscena extends StatelessWidget {
+  final Escena escena;
+  final Object clave;
+  final Color? color;
+  final bool espejo;
+  final Alignment alignment;
+  const FotoDeEscena(this.escena, this.clave, {super.key, this.color, this.espejo = false, this.alignment = Alignment.center});
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget img = LayoutBuilder(
+      builder: (context, caja) => imagenDeApp(context, rutaDeEscena(escena, clave),
+          ancho: caja.maxWidth,
+          alto: caja.maxHeight,
+          alignment: alignment,
+          siFalta: ColoredBox(color: Color.lerp(color ?? Colors.blueGrey, Colors.black, 0.6)!)),
+    );
+    return Stack(fit: StackFit.expand, children: [
+      espejo ? Transform.flip(flipX: true, child: img) : img,
+      if (color case final Color c)
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [c.withValues(alpha: 0.42), c.withValues(alpha: 0.0)],
+              stops: const [0, 0.7],
+            ),
+          ),
+        ),
+    ]);
+  }
+}
+
+/// La cara de una persona en un círculo: un retrato (creadores, periodistas,
+/// cuentas y quien comenta) o, con [peleador], la del peleador. [ruta] fija
+/// el retrato (Kiko lleva el suyo).
+class CaraDePersona extends StatelessWidget {
+  final String nombre;
+  final double tam;
+  final Color color;
+  final bool peleador;
+  final String? ruta;
+  const CaraDePersona(this.nombre, {super.key, this.tam = 36, required this.color, this.peleador = false, this.ruta});
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget siFalta = ColoredBox(
+      color: color.withValues(alpha: 0.3),
+      child: Center(
+        child: Text(nombre.isEmpty ? '?' : nombre.replaceAll('@', '').characters.first.toUpperCase(),
+            style: TextStyle(fontSize: tam * 0.42, fontWeight: FontWeight.w800, color: color)),
+      ),
+    );
+    final String r = ruta ?? (peleador ? rutaDeCaraDePeleador(nombre) : rutaDeRetrato(nombre));
+    return SizedBox(
+      width: tam,
+      height: tam,
+      child: ClipOval(child: imagenDeApp(context, r, ancho: tam, alto: tam, siFalta: siFalta)),
+    );
+  }
+}

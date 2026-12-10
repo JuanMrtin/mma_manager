@@ -15,6 +15,7 @@ import '../theme/app_theme.dart';
 import '../videos.dart';
 import '../widgets/anim.dart';
 import '../widgets/canal_ui.dart';
+import '../widgets/imagenes_apps.dart';
 import '../widgets/tx.dart';
 import 'estilo_apps.dart';
 
@@ -755,14 +756,7 @@ class _ComentarioFila extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(
-          width: 26,
-          height: 26,
-          decoration: BoxDecoration(shape: BoxShape.circle, color: color.withValues(alpha: 0.85)),
-          alignment: Alignment.center,
-          child: Text(c.autor.length > 1 ? c.autor[1].toUpperCase() : '?',
-              style: _estilo(12, color: Colors.white, weight: FontWeight.w800, height: 1)),
-        ),
+        CaraDePersona(c.autor, tam: 26, color: color),
         const SizedBox(width: 10),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

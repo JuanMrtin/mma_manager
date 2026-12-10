@@ -7,7 +7,9 @@
 import 'judges.dart';
 
 /// Lo que pasó, para el resumen animado (lib/widgets/resumen_animado.dart).
-enum TipoDeMomento { caida, sumision, paliza, derribos, ko, sumisionFinal, decision }
+/// `intercambio`: los dos pegan y ninguno se lo lleva (solo en directo, en la
+/// pelea).
+enum TipoDeMomento { caida, sumision, paliza, derribos, ko, sumisionFinal, decision, intercambio }
 
 class MomentoClave {
   final int asalto;

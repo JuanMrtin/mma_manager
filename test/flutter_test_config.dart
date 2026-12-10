@@ -12,11 +12,16 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:mma_manager/main.dart' show FightScreen;
 import 'package:mma_manager/name_overrides.dart';
 import 'package:mma_manager/paquetes.dart';
 
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   ponerPaqueteDeNombresReales();
+  // Los vídeos de los momentos de la pelea tapan el botón del minuto: los
+  // tests que juegan una pelea desde el gimnasio no los ven. El suyo los
+  // enciende (test/momentos_en_video_test.dart).
+  FightScreen.videosDeMomentos = false;
   await testMain();
 }
 

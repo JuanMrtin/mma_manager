@@ -101,6 +101,11 @@ Future<void> _sinDesbordes(WidgetTester t, String donde) async {
   final dynamic e = t.takeException();
   expect(e, isNull, reason: '$_idioma, $donde: $e');
   if (!_capturas) return;
+  // Las fotos se decodifican de verdad, fuera del reloj falso: que salgan.
+  for (int i = 0; i < 2; i++) {
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 500)));
+    await t.pump(const Duration(milliseconds: 50));
+  }
   await t.runAsync(() async {
     final boundary = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final ui.Image img = await boundary.toImage(pixelRatio: 2);
@@ -159,16 +164,25 @@ void _pruebas() {
     await t.tap(find.text(_t('SIGUIENTE')));
     await t.pump(const Duration(milliseconds: 500));
     await _sinDesbordes(t, 'identidad');
+    await t.enterText(find.byType(TextField).first, 'Nombre');
+    await t.pump();
     // La estatura: alto para su peso, con el aviso de la báscula.
-    await t.ensureVisible(find.byKey(const Key('estatura-mas')));
+    await t.scrollUntilVisible(find.byKey(const Key('estatura-mas')), 200,
+        scrollable: find.ancestor(of: find.byKey(const Key('usuarioDeRedes')), matching: find.byType(Scrollable)).first);
     for (int i = 0; i < 8; i++) {
       await t.tap(find.byKey(const Key('estatura-mas')));
     }
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));
     await _sinDesbordes(t, 'estatura alta');
-    await t.enterText(find.byType(TextField).first, 'Nombre');
+    // Tu @ en las redes: la pista sale de tu nombre.
+    await t.scrollUntilVisible(find.byKey(const Key('usuarioDeRedes')), -200,
+        scrollable: find.ancestor(of: find.byKey(const Key('estatura-mas')), matching: find.byType(Scrollable)).first);
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text('nombre'), findsOneWidget, reason: 'la pista del @ sale del nombre');
+    await t.enterText(find.descendant(of: find.byKey(const Key('usuarioDeRedes')), matching: find.byType(TextField)), 'el_toro.99');
     await t.pump();
+    await _sinDesbordes(t, 'usuario en redes');
     await t.tap(find.text(_t('SIGUIENTE')));
     await t.pump(const Duration(milliseconds: 500));
     await _sinDesbordes(t, 'estilo');

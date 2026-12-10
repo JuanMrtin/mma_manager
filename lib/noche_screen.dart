@@ -103,6 +103,7 @@ class _NocheScreenState extends State<NocheScreen> {
     final Object? fin = await Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => FightScreen(
         playerFighter: suyo,
+        momentosEnVideo: true,
         opponentFighter: rival,
         cornerman: m.esquinaDeLaPelea,
         cartel: '${n.evento.nombre}  ·  ${x.titulo ? traducir('Por el título') : '${traducir('Esquina de')} ${suyo.name}'}',

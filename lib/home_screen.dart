@@ -95,6 +95,7 @@ import 'phone/app_mensajes.dart';
 import 'phone/app_prensa.dart';
 import 'phone/app_tubo.dart';
 import 'widgets/canal_ui.dart';
+import 'widgets/imagenes_apps.dart';
 import 'videos.dart';
 import 'phone/apps_utiles.dart';
 import 'phone/estilo_apps.dart';
@@ -628,6 +629,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       MaterialPageRoute(
         builder: (context) => FightScreen(
           playerFighter: player,
+          momentosEnVideo: true,
           opponentFighter: opponent,
           cornerman: m.esquinaDeLaPelea,
           referee: m.assignedReferee,
@@ -690,6 +692,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       MaterialPageRoute(
         builder: (context) => FightScreen(
           playerFighter: yo,
+          momentosEnVideo: true,
           opponentFighter: rival,
           cornerman: m.esquinaDeLaPelea,
           referee: m.assignedReferee,
@@ -2020,7 +2023,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Widget _buildSocialTab() {
     final m = widget.manager;
     final f = m.currentFighter;
-    final String playerHandle = '@${f.name.replaceAll(' ', '').toLowerCase()}';
+    final String playerHandle = m.tuArroba;
     // Se listan las últimas menciones, estén marcadas como vistas o no: al
     // entrar en el tab se marcan todas, y si se filtrara por no vistas la
     // pantalla se quedaría en blanco justo al abrirla.
@@ -2061,11 +2064,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           SizedBox(
             height: 150,
             child: Stack(clipBehavior: Clip.none, children: [
-              Container(
+              // La cabecera: tú, con los brazos en alto.
+              SizedBox(
                 height: 96,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(colors: [piel.withValues(alpha: 0.85), AppTheme.skin.primary.withValues(alpha: 0.35)]),
-                ),
+                width: double.infinity,
+                child: FotoDeEscena(Escena.celebra, f.name, color: piel, alignment: const Alignment(0, -0.3)),
               ),
               Positioned(
                 left: 14,
@@ -2073,15 +2076,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 child: Container(
                   padding: const EdgeInsets.all(3),
                   decoration: const BoxDecoration(color: SocialColors.fondo, shape: BoxShape.circle),
-                  child: Container(
-                    width: 72,
-                    height: 72,
-                    decoration: BoxDecoration(shape: BoxShape.circle, color: piel.withValues(alpha: 0.25)),
-                    alignment: Alignment.center,
-                    child: Text(
-                        f.name.split(' ').where((w) => w.isNotEmpty).take(2).map((w) => w[0]).join().toUpperCase(),
-                        style: AppTheme.display(size: 28, color: piel)),
-                  ),
+                  // Tu cara: la del peleador del resumen de tus peleas.
+                  child: CaraDePersona(f.name, tam: 72, color: piel, peleador: true),
                 ),
               ),
               Positioned(
@@ -2220,6 +2216,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// visualizaciones. Las cifras salen de los me gusta, no del azar.
   Widget _buildFeedPostCard(SocialPost post) {
     final String ini = post.author.isNotEmpty ? post.author[0].toUpperCase() : '?';
+    final Medio? medio = kMedios.where((x) => x.handle == post.handle && x.id != kIdMmarc).firstOrNull;
+    final bool cuentaOficial = !post.isPlayer &&
+        (post.handle.endsWith('official') ||
+            post.handle.endsWith('_oficial') ||
+            post.handle == kPodcast.handle);
     final Color c = post.isPlayer ? AppTheme.skin.ink : ChatColors.deNombre(post.author);
     final bool verificado = post.isPlayer
         ? widget.manager.currentFighter.socialMediaFollowers >= 100000
@@ -2256,14 +2257,27 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           // MMARC, con su foto (lib/videos.dart).
           if (post.handle == kMmarcX)
             const FotoDeMmarc(tam: 40)
+          else if (medio != null)
+            LogoDeMedio(medio.id, tam: 40)
+          else if (cuentaOficial)
+            // Una promotora o una agencia: su escudo, no una cara.
+            Container(
+              width: 40,
+              height: 40,
+              decoration: ShapeDecoration(
+                shape: const OctagonBorder(cut: 11),
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color.lerp(c, Colors.white, 0.1)!, Color.lerp(c, Colors.black, 0.5)!],
+                ),
+              ),
+              alignment: Alignment.center,
+              child: Text(ini,
+                  style: AppTheme.display(size: 17, color: c.computeLuminance() > 0.5 ? const Color(0xFF1A1206) : Colors.white)),
+            )
           else
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: c.withValues(alpha: 0.22)),
-            alignment: Alignment.center,
-            child: Text(ini, style: AppTheme.body(size: 16, color: c, weight: FontWeight.w800).copyWith(fontStyle: FontStyle.normal)),
-          ),
+            CaraDePersona(post.author, tam: 40, color: c, peleador: post.isPlayer),
           const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -1,6 +1,6 @@
 // La app Prensa del móvil, con el aspecto de una app de noticias deportivas:
-// cada noticia con su foto (dibujada: la red de la jaula, el color del medio
-// y las iniciales del protagonista), el logo del medio, el antetítulo en
+// cada noticia con su foto (pintada: el pabellón con el color del medio y sus
+// peleadores, de `tool/imagenes`), el logo del medio, el antetítulo en
 // color, el titular en negrita, la firma con el tiempo de lectura, las
 // declaraciones destacadas, las cifras y lo que dicen otros medios. Aviso
 // del jugador: "que las apps se parezcan a las que imitan".
@@ -18,6 +18,7 @@ import '../traduccion/traducir.dart';
 import '../videos.dart';
 import 'anim.dart';
 import 'canal_ui.dart';
+import 'imagenes_apps.dart';
 import 'tx.dart';
 
 Color colorDeImportancia(int i) => switch (i) {
@@ -34,16 +35,23 @@ TextStyle _titular(double size, {Color color = NewsColors.texto}) =>
 int minutosDeLectura(Noticia n) =>
     max(1, (('${n.entradilla} ${n.cuerpo}').split(RegExp(r'\s+')).length / 200).ceil());
 
-/// El protagonista de una noticia, para la foto: el nombre del titular hasta
-/// el primer verbo (o sus dos primeras palabras).
-String _protagonista(Noticia n) {
-  final List<String> w = n.titular.replaceAll(RegExp(r'[«»"¡!¿?:,]'), ' ').split(RegExp(r'\s+')).where((x) => x.isNotEmpty).toList();
-  final List<String> nombre = [for (final x in w.take(2)) if (x[0] != x[0].toLowerCase()) x];
-  if (nombre.isEmpty) return '';
-  return nombre.map((x) => x[0]).join();
-}
+/// Cómo es el logo de cada medio: su icono, o sus letras, y su forma.
+typedef _Logo = ({IconData? icono, String letras, bool octogono, bool red});
 
-/// El logo de un medio: un cuadrado con su color y sus iniciales.
+const Map<String, _Logo> _kLogos = {
+  'ultimahora': (icono: Icons.bolt, letras: '', octogono: false, red: false),
+  'lajaula': (icono: null, letras: 'LJ', octogono: false, red: true),
+  'octagono': (icono: null, letras: 'O', octogono: true, red: false),
+  'cuerpo': (icono: null, letras: 'C·C', octogono: false, red: false),
+  'golpebajo': (icono: null, letras: 'GB', octogono: false, red: false),
+  'datos': (icono: Icons.leaderboard_rounded, letras: '', octogono: false, red: false),
+  'cagereport': (icono: null, letras: 'CR', octogono: false, red: true),
+  'arena': (icono: Icons.live_tv_rounded, letras: '', octogono: false, red: false),
+  'local': (icono: Icons.location_on_rounded, letras: '', octogono: false, red: false),
+};
+
+/// El logo de un medio: su color en degradado con su icono o sus letras (la
+/// revista Octágono, en un octógono; los de la jaula, con su red).
 class LogoDeMedio extends StatelessWidget {
   final String medioId;
   final double tam;
@@ -54,16 +62,56 @@ class LogoDeMedio extends StatelessWidget {
     // La columna de MMARC lleva su foto.
     if (medioId == kIdMmarc) return FotoDeMmarc(tam: tam);
     final Medio m = medioDe(medioId);
-    final String ini = m.nombre.split(' ').where((w) => w.length > 2 || w == m.nombre).map((w) => w[0]).take(2).join();
-    return Container(
+    final Color c = NewsColors.deMedio(medioId);
+    final _Logo logo = _kLogos[medioId] ??
+        (icono: null, letras: m.nombre.split(' ').where((w) => w.length > 2).map((w) => w[0]).take(2).join(), octogono: false, red: false);
+    // Sobre un color claro (el amarillo de la tele), la tinta va oscura.
+    final Color tinta = c.computeLuminance() > 0.5 ? const Color(0xFF1A1206) : Colors.white;
+    final Gradient degradado = LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [Color.lerp(c, Colors.white, 0.12)!, Color.lerp(c, Colors.black, 0.35)!],
+    );
+    final IconData? icono = logo.icono;
+    // El logo pintado (tool/imagenes); si falta, el de vector.
+    return SizedBox(
       width: tam,
       height: tam,
-      decoration: BoxDecoration(color: NewsColors.deMedio(medioId), borderRadius: BorderRadius.circular(tam * 0.22)),
-      alignment: Alignment.center,
-      child: Text(ini.toUpperCase(),
-          style: AppTheme.body(size: tam * 0.46, color: Colors.white, weight: FontWeight.w900, height: 1)
-              .copyWith(fontStyle: FontStyle.normal, letterSpacing: -0.3)),
+      child: imagenDeApp(context, 'assets/imagenes/medio_$medioId.webp', ancho: tam, alto: tam, siFalta: DecoratedBox(
+        decoration: logo.octogono
+            ? ShapeDecoration(gradient: degradado, shape: OctagonBorder(cut: tam * 0.28))
+            : BoxDecoration(gradient: degradado, borderRadius: BorderRadius.circular(tam * 0.22)),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(tam * 0.22),
+          child: Stack(alignment: Alignment.center, children: [
+            if (logo.red) CustomPaint(size: Size.square(tam), painter: _Red(tinta.withValues(alpha: 0.16), paso: tam * 0.3)),
+            if (icono != null)
+              Icon(icono, size: tam * 0.62, color: tinta)
+            else
+              Text(logo.letras.toUpperCase(),
+                  style: AppTheme.display(size: tam * (logo.letras.length > 2 ? 0.34 : 0.5), color: tinta, spacing: -0.3)
+                      .copyWith(height: 1)),
+          ]),
+        ),
+      )),
     );
+  }
+}
+
+/// Quien firma una pieza: su cara ilustrada, o el logo del medio si firma la
+/// redacción.
+class FirmaDeNoticia extends StatelessWidget {
+  final Noticia n;
+  final double tam;
+  const FirmaDeNoticia(this.n, {super.key, this.tam = 32});
+
+  @override
+  Widget build(BuildContext context) {
+    if (n.firma == 'MMARC') return FotoDeMmarc(tam: tam);
+    if (n.firma.isEmpty || n.firma.startsWith('Redacción') || n.firma.startsWith('Equipo')) {
+      return LogoDeMedio(n.medio, tam: tam);
+    }
+    return CaraDePersona(n.firma, tam: tam, color: NewsColors.deMedio(n.medio));
   }
 }
 
@@ -87,9 +135,10 @@ class EtiquetaMedio extends StatelessWidget {
       ]);
 }
 
-/// La "foto" de una noticia: la red de la jaula bajo el color del medio, las
-/// iniciales del protagonista y un icono según el tipo. Así cada noticia tiene
-/// su imagen sin fotos reales.
+/// La "foto" de una noticia: la red de la jaula bajo el color del medio y
+/// sus peleadores ilustrados (los mismos del resumen de la pelea): en la
+/// crónica, el que gana con los brazos en alto y el otro tocado; en la
+/// previa, cara a cara; en lo demás, el protagonista. Sin fotos reales.
 class FotoDeNoticia extends StatelessWidget {
   final Noticia n;
   final double alto;
@@ -108,37 +157,58 @@ class FotoDeNoticia extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color c = NewsColors.deMedio(n.medio);
-    final String ini = _protagonista(n);
-    return SizedBox(
-      height: alto,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(alto > 100 ? 12 : 8),
-        child: Stack(fit: StackFit.expand, children: [
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [c.withValues(alpha: 0.55), const Color(0xFF0B0C10)],
-              ),
-            ),
-          ),
-          if (n.medio == kIdMmarc)
-            PortadaDeMmarc(alto: alto)
-          else
-            CustomPaint(painter: _Red(Colors.white.withValues(alpha: 0.07))),
-          if (ini.isNotEmpty && n.medio != kIdMmarc)
-            Align(
-              alignment: const Alignment(0.75, 0.1),
-              child: Text(ini,
-                  style: AppTheme.display(size: alto * 0.62, color: Colors.white.withValues(alpha: 0.13))),
-            ),
-          if (conIcono)
-            Align(
-              alignment: const Alignment(-0.82, -0.7),
-              child: Icon(_icono, color: Colors.white.withValues(alpha: 0.85), size: alto * 0.16),
-            ),
-        ]),
+    // Las noticias de antes no guardan de quién van: el peleador sale del titular.
+    final String uno = n.quien.isNotEmpty ? n.quien.first : peleadorDeLaImagen('', n.numero);
+    final String? otro = n.quien.length > 1 && (n.tipo == 'cronica' || n.tipo == 'previa') ? n.quien[1] : null;
+    final bool empate = n.antetitulo == 'EMPATE';
+    final bool gana = n.tipo == 'cronica' && !empate;
+    return RepaintBoundary(
+      child: SizedBox(
+        height: alto,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(alto > 100 ? 12 : 8),
+          child: Builder(builder: (context) {
+            return Stack(fit: StackFit.expand, children: [
+              if (n.medio == kIdMmarc)
+                PortadaDeMmarc(alto: alto, peleador: alto > 100 ? uno : null)
+              else ...[
+                // En la crónica, el que gana con los brazos en alto; en la
+                // previa, el cara a cara; en el fichaje, la firma.
+                FotoDeEscena(
+                    switch (n.tipo) {
+                      'cronica' => gana ? Escena.celebra : Escena.golpe,
+                      'previa' => Escena.careo,
+                      'fichaje' => Escena.firma,
+                      'exclusiva' => Escena.prensa,
+                      _ => n.numero.isEven ? Escena.entreno : Escena.guardia,
+                    },
+                    otro == null ? '$uno·${n.tipo}' : '$uno·$otro',
+                    color: c,
+                    espejo: n.numero.isOdd),
+                // El suelo, oscuro, para que el texto de encima se lea.
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Colors.transparent, Colors.black.withValues(alpha: 0.5)],
+                      stops: const [0.6, 1],
+                    ),
+                  ),
+                ),
+              ],
+              if (conIcono)
+                Align(
+                  alignment: const Alignment(-0.82, -0.7),
+                  child: Container(
+                    padding: EdgeInsets.all(alto * 0.035),
+                    decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.35), shape: BoxShape.circle),
+                    child: Icon(_icono, color: Colors.white.withValues(alpha: 0.9), size: alto * 0.13),
+                  ),
+                ),
+            ]);
+          }),
+        ),
       ),
     );
   }
@@ -147,14 +217,14 @@ class FotoDeNoticia extends StatelessWidget {
 /// La red de la jaula: rombos.
 class _Red extends CustomPainter {
   final Color color;
-  const _Red(this.color);
+  final double paso;
+  const _Red(this.color, {this.paso = 14});
 
   @override
   void paint(Canvas canvas, Size size) {
     final Paint p = Paint()
       ..color = color
       ..strokeWidth = 1;
-    const double paso = 14;
     for (double x = -size.height; x < size.width; x += paso) {
       canvas.drawLine(Offset(x, 0), Offset(x + size.height, size.height), p);
       canvas.drawLine(Offset(x + size.height, 0), Offset(x, size.height), p);
@@ -162,7 +232,7 @@ class _Red extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _Red old) => old.color != color;
+  bool shouldRepaint(covariant _Red old) => old.color != color || old.paso != paso;
 }
 
 /// El antetítulo en el color de la sección.
@@ -328,17 +398,7 @@ class PaginaNoticia extends StatelessWidget {
           ],
           const SizedBox(height: 14),
           Row(children: [
-            if (n.firma == 'MMARC')
-              const FotoDeMmarc(tam: 32)
-            else
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: c.withValues(alpha: 0.2)),
-              alignment: Alignment.center,
-              child: Text(n.firma.isEmpty ? '?' : n.firma[0],
-                  style: AppTheme.body(size: 14, color: c, weight: FontWeight.w800).copyWith(fontStyle: FontStyle.normal)),
-            ),
+            FirmaDeNoticia(n),
             const SizedBox(width: 10),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

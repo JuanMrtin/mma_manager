@@ -128,16 +128,19 @@ void main() {
       return total / 20;
     }
 
-    final double alto = magra(media + 10), normal = magra(media), bajo = magra(media - 10);
-    expect(alto, greaterThan(normal * 1.08));
-    expect(bajo, lessThan(normal * 0.92));
-    expect(estaturaDe(_yo(estatura: media + 10)), media + 10);
-    expect(envergaduraDe(_yo(estatura: media + 10)), greaterThan(media + 5));
+    // Hasta kEstaturaExtrema de la media de su peso, y con un efecto acotado
+    // (diciembre de 2026: que nadie elija una estatura con la que no da el peso).
+    final double alto = magra(media + kEstaturaExtrema), normal = magra(media), bajo = magra(media - kEstaturaExtrema);
+    expect(alto, greaterThan(normal * 1.02));
+    expect(bajo, lessThan(normal * 0.98));
+    expect(estaturaDe(_yo(estatura: media + kEstaturaExtrema)), media + kEstaturaExtrema);
+    expect(envergaduraDe(_yo(estatura: media + kEstaturaExtrema)), greaterThan(media + 3));
 
-    final m = Manager(name: 'P', currentFighter: _yo(estatura: 186))..initGlobalFighters(generateDatabase());
+    final int alta = media + kEstaturaExtrema;
+    final m = Manager(name: 'P', currentFighter: _yo(estatura: alta))..initGlobalFighters(generateDatabase());
     await SaveGame.save(m);
     final c = (await SaveGame.load())!;
-    expect(c.currentFighter.estaturaCm, 186);
-    expect(estaturaDe(c.currentFighter), 186);
+    expect(c.currentFighter.estaturaCm, alta);
+    expect(estaturaDe(c.currentFighter), alta);
   });
 }

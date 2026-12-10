@@ -367,6 +367,36 @@ class Manager {
   bool agentRenewalRejected = false; // Si rechaza, no volver a ofrecer
   double difficultyGrowthMult = 0.85; // 1.0=fácil, 0.85=normal, 0.60=difícil
   int bonusReputation = 0; // Bonus acumulado por anuncios, eventos, etc.
+
+  /// Tu usuario en las redes, sin la @ (se elige al crear el peleador). Vacío:
+  /// sale de tu nombre.
+  String usuarioDeRedes = '';
+
+  /// Tu @ en las redes.
+  String get tuArroba {
+    final String u = usuarioDeRedes.isNotEmpty ? usuarioDeRedes : normalizarUsuario(currentFighter.name);
+    return '@$u';
+  }
+
+  /// Un usuario de redes válido: sin @, en minúsculas, solo letras sin tilde,
+  /// números, punto y guion bajo, y como mucho 20.
+  static String normalizarUsuario(String texto) {
+    // Las vocales con tilde, diéresis o circunflejo, la eñe y la cedilla.
+    // (En números: el texto del código se traduce, y esto no es texto.)
+    const List<int> con = [
+      0xe1, 0xe9, 0xed, 0xf3, 0xfa, 0xe0, 0xe8, 0xec, 0xf2, 0xf9, 0xe4, 0xeb, 0xef, 0xf6, 0xfc, //
+      0xe2, 0xea, 0xee, 0xf4, 0xfb, 0xf1, 0xe7,
+    ];
+    const String sin = 'aeiouaeiouaeiouaeiounc';
+    final StringBuffer b = StringBuffer();
+    for (final int u in texto.toLowerCase().runes) {
+      final int i = con.indexOf(u);
+      final String c = i >= 0 ? sin[i] : String.fromCharCode(u);
+      if (RegExp(r'[a-z0-9_.]').hasMatch(c)) b.write(c);
+    }
+    final String u = b.toString();
+    return u.length > 20 ? u.substring(0, 20) : u;
+  }
   Set<String> selectedTrainSkills = {}; // Selección de entrenamiento guardada
   Set<String> campTrainSkills = {}; // Selección de camp guardada
   Agent get currentAgent => agentContract?.agent ?? availableAgents[0];
@@ -7871,6 +7901,7 @@ Manager({
       tipo: 'exclusiva',
       importancia: 2,
       antetitulo: 'EXCLUSIVA',
+      quien: [yo],
       titular: fraseDeBanco(v, kBancoPrensa, kBancoPrensaHuecos, clave, [yo]),
       dia: _diaDelMes,
       mes: month,
@@ -16408,6 +16439,9 @@ Manager({
     // Si estás en racha, los eventos son más inminentes (pero nunca menos de 6 semanas)
     if (player.winStreak >= 2) base = (base - 4).clamp(22, 42);
 
+    // Alto para su peso: más kilos que bajar, más campamento.
+    if (player.estaturaCm != null) base += campamentoExtraPorEstatura(player.estaturaCm!, player.weightClass);
+
     return base;
   }
 
@@ -17167,6 +17201,7 @@ Manager({
       firma: 'MMARC',
       tipo: 'columna',
       importancia: t.interes >= 0.5 ? 3 : 2,
+      quien: [g],
       antetitulo: 'OPINIÓN',
       titular: b(tuyo ? 'col.titular.tuyo' : 'col.titular.mundo', a),
       entradilla: b('col.abre', a),
@@ -17178,8 +17213,15 @@ Manager({
   }
 
   void _breveDePrensa(String texto) {
+    final String yo = currentFighter.name;
     _publicar(breve(texto, Random(),
-        numero: ++contadorNoticias, dia: _diaDelMes, mes: month, ano: year, prensa: pressRating, v: variador));
+        numero: ++contadorNoticias,
+        dia: _diaDelMes,
+        mes: month,
+        ano: year,
+        prensa: pressRating,
+        v: variador,
+        quien: texto.contains(yo) ? [yo] : const []));
   }
 
   /// Noticias que el jugador aún no ha visto (el globo de la app Prensa).
@@ -17221,8 +17263,7 @@ Manager({
 
   // Post manual del jugador (desde la UI)
   void playerPost(String content) {
-    String handle = '@${currentFighter.name.replaceAll(' ', '').toLowerCase()}';
-    _addPost(author: currentFighter.name, handle: handle,
+    _addPost(author: currentFighter.name, handle: tuArroba,
         content: content, isPlayer: true);
     currentFighter.gainFollowers(Random().nextInt(500) + 50);
   }
@@ -20561,7 +20602,7 @@ Manager({
         f.gainFollowers(5000);
         _addPost(
             author: f.name,
-            handle: '@${f.name.replaceAll(' ', '').toLowerCase()}',
+            handle: tuArroba,
             content: 'Mejor regalo de cumpleaños imposible. Gracias a todos los que estabais ahí 🎂',
             isPlayer: true);
         _maybeUnlock('cumple', true);

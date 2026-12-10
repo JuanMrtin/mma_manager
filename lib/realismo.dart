@@ -56,13 +56,19 @@ int estaturaDe(Fighter f) => f.estaturaCm ?? estaturaMediaDe(f.weightClass) + (_
 const int kRangoDeEstatura = 4;
 
 /// Lo que se puede elegir al crear el peleador: catorce arriba o abajo.
-const int kEstaturaExtrema = 14;
+const int kEstaturaExtrema = 8;
 
 /// El músculo que lleva encima quien mide [estatura] en [peso], frente al
 /// típico de la categoría: cada centímetro, un 1,2%. Más alto, más kilos que
 /// cortar y más campamento; más bajo, corte fácil y menos alcance.
 double factorDeEstatura(int estatura, String peso) =>
-    (1 + (estatura - estaturaMediaDe(peso)) * 0.012).clamp(0.82, 1.18);
+    (1 + (estatura - estaturaMediaDe(peso)) * 0.004).clamp(0.968, 1.032);
+
+/// Los avances de campamento de más que necesita quien es alto para su peso:
+/// más kilos que bajar, campamentos más largos y menos peleas al año. Uno por
+/// cada centímetro pasado de lo normal (unos dos días).
+int campamentoExtraPorEstatura(int estatura, String peso) =>
+    (estatura - estaturaMediaDe(peso) - kRangoDeEstatura).clamp(0, kEstaturaExtrema);
 
 /// Su envergadura: de brazo a brazo, en centímetros. Casi siempre algo más que
 /// la estatura; algunos, mucho más.

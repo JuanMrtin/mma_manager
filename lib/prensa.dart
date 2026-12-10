@@ -52,6 +52,10 @@ class Noticia {
   final int ano;
   bool leida;
 
+  /// De quién va, para la foto: el que gana primero y, si son dos, el otro.
+  /// Vacío en las noticias de antes (la foto sale entonces del titular).
+  final List<String> quien;
+
   Noticia({
     required this.numero,
     required this.medio,
@@ -68,6 +72,7 @@ class Noticia {
     List<List<String>>? cifras,
     List<ReaccionMedio>? reacciones,
     this.leida = false,
+    this.quien = const [],
   })  : cifras = cifras ?? [],
         reacciones = reacciones ?? [];
 
@@ -87,6 +92,7 @@ class Noticia {
         if (reacciones.isNotEmpty) 'r': [for (final r in reacciones) r.toRow()],
         'd': [dia, mes, ano],
         if (leida) 'l': 1,
+        if (quien.isNotEmpty) 'q': quien,
       };
 
   factory Noticia.fromJson(Map<String, dynamic> j) {
@@ -107,6 +113,7 @@ class Noticia {
       mes: d[1] as int,
       ano: d[2] as int,
       leida: (j['l'] as int? ?? 0) == 1,
+      quien: [for (final x in (j['q'] as List?) ?? const []) '$x'],
     );
   }
 }
@@ -359,6 +366,7 @@ Noticia cronicaDePelea(DatosPelea d, Random r,
     cuerpo: p.join('\n\n'),
     cifras: cifras,
     reacciones: _reacciones(d, r, medio.id, v),
+    quien: d.gana || d.empate ? [yo, rival] : [rival, yo],
     dia: dia,
     mes: mes,
     ano: ano,
@@ -445,6 +453,7 @@ Noticia previaDePelea({
     firma: _uno(r, medio.firmas),
     tipo: 'previa',
     importancia: imp,
+    quien: [yo, rival],
     antetitulo: porTitulo ? 'POR EL TÍTULO' : 'PREVIA',
     titular: _b(v, porTitulo ? 'previa.titular.titulo' : 'previa.titular', a),
     entradilla: 'Duelo en $liga entre $yo ($recordYo) y $rival ($recordRival).',
@@ -484,6 +493,7 @@ Noticia fichaje({
     firma: _uno(r, medio.firmas),
     tipo: 'fichaje',
     importancia: imp,
+    quien: [yo],
     antetitulo: ufa ? 'HISTÓRICO' : 'OFICIAL',
     titular: _b(v, ufa ? 'fichaje.titular.ufa' : 'fichaje.titular', [yo, liga]),
     entradilla: 'Contrato de $peleas ${peleas == 1 ? 'pelea' : 'peleas'}. Llega con $record como profesional.',
@@ -520,7 +530,13 @@ String categoriaDeBreve(String texto) {
 /// [prensa] es la reputación en prensa del jugador: la prensa local cubre a
 /// quien empieza; a una estrella la cubren los medios grandes.
 Noticia breve(String texto, Random r,
-    {required int numero, required int dia, required int mes, required int ano, int prensa = 30, Variador? v}) {
+    {required int numero,
+    required int dia,
+    required int mes,
+    required int ano,
+    int prensa = 30,
+    Variador? v,
+    List<String> quien = const []}) {
   v ??= Variador.suelto(r);
   final String limpio = texto
       .replaceAll(RegExp(r'[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}]', unicode: true), '')
@@ -550,6 +566,7 @@ Noticia breve(String texto, Random r,
     firma: _uno(r, medio.firmas),
     tipo: 'breve',
     importancia: grande ? 2 : 1,
+    quien: quien,
     antetitulo: _b(v, 'breve.ante.$cat'),
     titular: limpio,
     cuerpo: _b(v, 'breve.cuerpo.$cat'),

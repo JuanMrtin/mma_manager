@@ -2,7 +2,10 @@
 // el avatar de un canal (la foto de MMARC en Tubo, en las redes y en la
 // prensa; el logo de los demás), su cabecera y la miniatura de un vídeo.
 //
-// Todo se pinta en vector, salvo la cara de MMARC: nítido a cualquier tamaño.
+// Los logos, las cabeceras, los pabellones de fondo, los peleadores y las caras
+// de los creadores y de quien comenta son imágenes pintadas por
+// `tool/imagenes/generar.py` (`imagenes_apps.dart`); si falta alguna, se pinta
+// en vector como antes. Lo único que no sale de ahí es la cara de MMARC.
 // La foto de MMARC sale de una captura y no se enseña a más de 64 puntos
 // (`kLadoMaximoFotoMmarc`); nada la estira a lo ancho de una miniatura.
 // Nada se anima: se pinta una vez y, con su RepaintBoundary, no se repinta al
@@ -14,6 +17,7 @@ import 'package:flutter/material.dart';
 import '../phone/estilo_apps.dart';
 import '../theme/app_theme.dart';
 import '../videos.dart';
+import 'imagenes_apps.dart';
 import 'tx.dart';
 
 /// Lo más grande que se enseña la foto de MMARC (puntos): más, y se nota que
@@ -96,9 +100,35 @@ class AvatarDeCanal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (canal.esMmarc) return FotoDeMmarc(tam: tam);
-    return _Emblema(_marcaDe(canal), tam, color: Color(canal.color));
+    if (kCanalesDePersona.contains(canal.id)) return CaraDePersona(canal.nombre, tam: tam, color: Color(canal.color), ruta: 'assets/imagenes/persona_${canal.id}.webp');
+    return SizedBox(
+      width: tam,
+      height: tam,
+      child: imagenDeApp(context, 'assets/imagenes/canal_${canal.id}.webp',
+          ancho: tam, alto: tam, siFalta: _Emblema(_marcaDe(canal), tam, color: Color(canal.color))),
+    );
   }
 }
+
+/// Los canales que son una persona y salen con su cara (el que reacciona en
+/// directo); los demás son una marca y llevan su logo.
+const Set<String> kCanalesDePersona = {'kiko'};
+
+/// El peleador de una miniatura o de una cabecera: el protagonista, o uno
+/// que sale de [semilla] si el vídeo no habla de nadie.
+String peleadorDeLaImagen(String protagonista, int semilla) =>
+    protagonista.isNotEmpty ? protagonista : '#${semilla % 997}';
+
+/// La foto de la miniatura de un vídeo, según de qué va.
+Escena escenaDelVideo(Video v) => switch (v.tipo) {
+      'previa' => Escena.careo,
+      'historia' => Escena.historia,
+      'noticias' => Escena.prensa,
+      'tecnica' => v.semilla.isEven ? Escena.suelo : Escena.entreno,
+      'analisis' => v.semilla % 3 == 0 ? Escena.suelo : Escena.golpe,
+      'reaccion' || 'polemica' || 'directo' => v.semilla.isEven ? Escena.golpe : Escena.celebra,
+      _ => v.semilla % 3 == 0 ? Escena.celebra : Escena.guardia,
+    };
 
 /// El logo de un canal: su color en degradado, un aro fino y su icono.
 class _Emblema extends StatelessWidget {
@@ -143,27 +173,6 @@ class _Emblema extends StatelessWidget {
     );
   }
 }
-
-/// Las iniciales del protagonista de un vídeo ("Ilia Topuria" → "IT").
-String inicialesDe(String nombre) {
-  final List<String> p = nombre.split(' ').where((w) => w.isNotEmpty && w[0].toUpperCase() != w[0].toLowerCase()).toList();
-  if (p.isEmpty) return '';
-  return (p.length == 1 ? p.first[0] : '${p.first[0]}${p.last[0]}').toUpperCase();
-}
-
-IconData _iconoDeTipo(String tipo) => switch (tipo) {
-      'reaccion' => Icons.sentiment_very_satisfied,
-      'polemica' => Icons.gavel,
-      'previa' => Icons.compare_arrows,
-      'ranking' => Icons.format_list_numbered,
-      'lista' => Icons.format_list_numbered,
-      'historia' => Icons.history_edu,
-      'tecnica' => Icons.sports_martial_arts,
-      'noticias' => Icons.campaign,
-      'directo' => Icons.sensors,
-      'perfil' => Icons.person,
-      _ => Icons.sports_mma,
-    };
 
 // ── LA TRAMA DE CADA CANAL ─────────────────────────────────────────────────
 
@@ -332,24 +341,27 @@ class CabeceraDeCanal extends StatelessWidget {
                 filterQuality: FilterQuality.medium,
                 errorBuilder: (_, _, _) => _FondoDeCanal(c, 0));
           }
-          return Stack(fit: StackFit.expand, children: [
-            _FondoDeCanal(c, c.nombre.length),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: h * 0.35),
-              child: Row(children: [
-                _Emblema(_marcaDe(c), h * 0.62, color: Color(c.color)),
-                SizedBox(width: h * 0.2),
-                Expanded(
-                  child: Text(c.nombre.toUpperCase(),
-                      maxLines: 1,
-                      overflow: TextOverflow.fade,
-                      softWrap: false,
-                      style: AppTheme.display(size: h * 0.3, color: Colors.white, spacing: 1.5).copyWith(
-                          shadows: const [Shadow(color: Color(0xAA000000), blurRadius: 6, offset: Offset(0, 2))])),
+          // La de los demás, pintada (tool/imagenes); si falta, en vector.
+          return imagenDeApp(context, 'assets/imagenes/cabecera_${c.id}.webp',
+              ancho: caja.maxWidth,
+              alto: h,
+              siFalta: Stack(fit: StackFit.expand, children: [
+                _FondoDeCanal(c, c.nombre.length),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: h * 0.35),
+                  child: Row(children: [
+                    _Emblema(_marcaDe(c), h * 0.62, color: Color(c.color)),
+                    SizedBox(width: h * 0.2),
+                    Expanded(
+                      child: Text(c.nombre.toUpperCase(),
+                          maxLines: 1,
+                          overflow: TextOverflow.fade,
+                          softWrap: false,
+                          style: AppTheme.display(size: h * 0.3, color: Colors.white, spacing: 1.5)),
+                    ),
+                  ]),
                 ),
-              ]),
-            ),
-          ]);
+              ]));
         }),
       ),
     );
@@ -377,7 +389,7 @@ class Miniatura extends StatelessWidget {
     final Video v = video;
     final Canal c = canalDe(v.canal);
     final bool mmarc = c.esMmarc;
-    final String ini = inicialesDe(v.protagonista);
+    final bool presentador = kCanalesDePersona.contains(c.id);
     // Dos colores para el texto, como las miniaturas de verdad.
     // Sobre un canal amarillo o dorado, siempre blanco.
     final bool claro = Color(c.color).computeLuminance() > 0.45;
@@ -389,38 +401,62 @@ class Miniatura extends StatelessWidget {
           borderRadius: BorderRadius.circular(radio),
           child: LayoutBuilder(builder: (context, caja) {
             final double w = caja.maxWidth, h = caja.maxHeight;
-            final double cara = min(h * 0.62, kLadoMaximoFotoMmarc);
+            final double cara = min(h * 0.4, kLadoMaximoFotoMmarc);
+            final bool caraAcara = v.tipo == 'previa';
             return Stack(fit: StackFit.expand, children: [
-              _FondoDeCanal(c, v.semilla),
+              FotoDeEscena(escenaDelVideo(v), v.protagonista.isEmpty ? v.semilla : '${v.protagonista}·${v.tipo}',
+                  color: mmarc ? const Color(kColorMmarc) : Color(c.color), espejo: v.semilla.isOdd),
               if (mmarc)
                 // Su nombre de fondo, enorme y apenas visible.
                 Positioned(
-                  right: -w * 0.04,
+                  left: -w * 0.02,
                   top: -h * 0.12,
                   child: Text('MMARC',
-                      style: AppTheme.display(size: h * 0.62, color: Colors.white.withValues(alpha: 0.08), spacing: -1)),
-                )
-              else if (ini.isNotEmpty)
-                Align(
-                  alignment: const Alignment(0.92, 0.2),
-                  child: Text(ini,
-                      style: AppTheme.display(size: w * 0.36, color: Colors.white.withValues(alpha: 0.16), spacing: -2)),
-                )
-              else
-                Align(
-                  alignment: const Alignment(0.85, 0),
-                  child: Icon(_iconoDeTipo(v.tipo), size: w * 0.3, color: Colors.white.withValues(alpha: 0.14)),
+                      style: AppTheme.display(size: h * 0.62, color: Colors.white.withValues(alpha: 0.07), spacing: -1)),
                 ),
+              // El suelo, en sombra: el peleador se funde por abajo.
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Colors.transparent, Colors.black.withValues(alpha: 0.5)],
+                    stops: const [0.6, 1],
+                  ),
+                ),
+              ),
+              // Una sombra bajo el texto, para que se lea encima del luchador.
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    colors: [Colors.black.withValues(alpha: 0.55), Colors.transparent],
+                    stops: const [0.3, 0.7],
+                  ),
+                ),
+              ),
+              // La cara de quien hace el vídeo, arriba a la izquierda: MMARC
+              // (su foto, como mucho a 64) o el que reacciona.
               if (mmarc)
+                Positioned(left: w * 0.045, top: w * 0.04, child: FotoDeMmarc(tam: cara, aro: true))
+              else if (presentador)
                 Positioned(
-                  right: w * 0.06,
-                  top: (h - cara) * 0.32,
-                  child: FotoDeMmarc(tam: cara, aro: true),
+                  left: w * 0.045,
+                  top: w * 0.04,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white, width: max(1.5, cara * 0.05)),
+                      boxShadow: const [BoxShadow(color: Color(0x99000000), blurRadius: 6)],
+                    ),
+                    child: CaraDePersona(c.nombre, tam: cara, color: Color(c.color), ruta: 'assets/imagenes/persona_${c.id}.webp'),
+                  ),
                 ),
               // El texto de la miniatura.
               Positioned(
                 left: w * 0.05,
-                right: mmarc ? w * 0.06 + cara + w * 0.04 : w * 0.25,
+                right: w * (caraAcara ? 0.5 : 0.42),
                 bottom: w * 0.1,
                 child: Tx(v.miniatura,
                     maxLines: 2,
@@ -485,7 +521,10 @@ class Miniatura extends StatelessWidget {
 /// su nombre de fondo y su cara pequeña con su firma. Sin estirar nada.
 class PortadaDeMmarc extends StatelessWidget {
   final double alto;
-  const PortadaDeMmarc({super.key, required this.alto});
+
+  /// El peleador del que habla, a la derecha.
+  final String? peleador;
+  const PortadaDeMmarc({super.key, required this.alto, this.peleador});
 
   @override
   Widget build(BuildContext context) {
@@ -493,7 +532,21 @@ class PortadaDeMmarc extends StatelessWidget {
     return LayoutBuilder(builder: (context, caja) {
       final double w = caja.maxWidth;
       return Stack(fit: StackFit.expand, children: [
-        _FondoDeCanal(canalDe(kIdMmarc), 1),
+        if (peleador case final String p)
+          FotoDeEscena(Escena.guardia, p, color: const Color(kColorMmarc), espejo: true)
+        else
+          const FotoDeEscena(Escena.pabellon, 2, color: Color(kColorMmarc)),
+        // Oscuro abajo, donde va su firma.
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Colors.transparent, Colors.black.withValues(alpha: 0.6)],
+              stops: const [0.4, 1],
+            ),
+          ),
+        ),
         Positioned(
           right: -w * 0.03,
           top: alto * 0.04,

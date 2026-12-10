@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'fighter.dart';
 import 'fight_engine.dart';
@@ -41,10 +42,12 @@ import 'theme/app_theme.dart';
 import 'theme/marca.dart';
 import 'theme/promo_skin.dart';
 import 'sfx_service.dart';
+import 'momentos.dart';
 import 'widgets/anim.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/kit.dart';
+import 'widgets/resumen_animado.dart';
 import 'widgets/sfx_hooks.dart';
 import 'anuncios.dart';
 import 'arranque.dart';
@@ -1103,6 +1106,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   final _nameCtrl     = TextEditingController();
   final FocusNode _focoNombre = FocusNode();
   final _nicknameCtrl = TextEditingController();
+  final _usuarioCtrl  = TextEditingController();
   String _weightClass  = weightClasses[3]; // Welterweight por defecto
   String _fightingStyle = 'balanced';      // balanced | striker | grappler | wrestler | bjj
   String _nationality  = 'España';
@@ -1225,6 +1229,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     _nameCtrl.dispose();
     _focoNombre.dispose();
     _nicknameCtrl.dispose();
+    _usuarioCtrl.dispose();
     _buscarCtrl.dispose();
     super.dispose();
   }
@@ -1431,7 +1436,8 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       'kickboxer': FightingStyle.kickboxer,
     }[_fightingStyle] ?? FightingStyle.allAround;
 
-    final manager = Manager(name: 'Tú (Mánager)', currentFighter: fighter);
+    final manager = Manager(name: 'Tú (Mánager)', currentFighter: fighter)
+      ..usuarioDeRedes = Manager.normalizarUsuario(_usuarioCtrl.text);
     // Aplicar multiplicador de dificultad al crecimiento de stats
     manager.difficultyGrowthMult = _difficulty == 'dificil' ? 0.60
         : (_difficulty == 'normal' ? 0.85 : 1.0);
@@ -2199,6 +2205,9 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         _label(t('nickname')),
         _campo(_nicknameCtrl, 'Ej: El Destructor'),
         const SizedBox(height: 16),
+        _label('Usuario en redes'),
+        _campoDeUsuario(),
+        const SizedBox(height: 16),
         _label('Edad de debut'),
         _edad(_age, 18, 30, (v) => _age = v),
         const SizedBox(height: 16),
@@ -2307,6 +2316,45 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     );
   }
 
+  /// Tu @ en las redes: lo que escribas, o el que sale de tu nombre.
+  Widget _campoDeUsuario() {
+    return Container(
+      key: const Key('usuarioDeRedes'),
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      decoration: const ShapeDecoration(
+        color: AppColors.surface,
+        shape: CorteBorder(cut: AppCut.button, side: BorderSide(color: AppColors.border)),
+      ),
+      child: ValueListenableBuilder<TextEditingValue>(
+        // La pista sigue al nombre: si no escribes nada, ese será tu @.
+        valueListenable: _nameCtrl,
+        builder: (_, nombre, _) {
+          final String deTuNombre = Manager.normalizarUsuario(nombre.text);
+          return TextField(
+            controller: _usuarioCtrl,
+            autocorrect: false,
+            enableSuggestions: false,
+            keyboardType: TextInputType.visiblePassword,
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9_.]')),
+              LengthLimitingTextInputFormatter(20),
+            ],
+            style: AppTheme.body(size: 15, color: AppColors.text),
+            decoration: InputDecoration(
+              prefixText: '@',
+              prefixStyle: AppTheme.body(size: 15, color: AppColors.muted),
+              hintText: deTuNombre.isEmpty ? traducir('tu_usuario') : deTuNombre,
+              filled: false,
+              border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   Widget _botonPaso(IconData icono, VoidCallback? alTocar, {double lado = 34}) =>
       BotonDePaso(icono: icono, alPulsar: alTocar, ayuda: icono == Icons.add ? 'Más' : 'Menos', lado: lado);
 
@@ -2326,9 +2374,12 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     final int cm = media + _difEstatura;
     final int d = _difEstatura;
     final String efecto = d > kRangoDeEstatura
-        ? 'Alto para tu peso: más alcance, pero más kilos que cortar y más campamento para bajarlos.'
+        ? 'Alto para tu peso: más alcance y más fuerza, pero llevas más músculo encima y te cuesta más dar el peso: '
+            'cortes más duros y más riesgo de fallar la báscula. Como necesitas más semanas para bajar, las promotoras '
+            'te ofrecen las peleas con más tiempo de campamento, así que peleas algo menos al año.'
         : d < -kRangoDeEstatura
-            ? 'Bajo para tu peso: das el peso sin sufrir, pero casi todos te sacarán alcance.'
+            ? 'Bajo para tu peso: das el peso sin sufrir y con campamentos cortos, pero casi todos te sacarán alcance '
+                'y te costará más llegar a ellos.'
             : 'Lo normal en tu peso: das el peso sin pelearte con la báscula.';
     final bool fuera = d.abs() > kRangoDeEstatura;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -2441,7 +2492,19 @@ class FightScreen extends StatefulWidget {
     this.intensidad = 0,
     this.boxeo = false,
     this.kick = false,
+    this.momentosEnVideo = false,
   });
+
+  /// Los momentos grandes (una caída, una llave, un intercambio fuerte, el
+  /// final) se ven primero en el resumen animado y después se cuentan. El
+  /// jugador: "que en los momentos clave salte el vídeo, y mientras lo ves no
+  /// sabes qué va a pasar; y luego el diálogo". En el juego va encendido; en los
+  /// tests de la pantalla, apagado.
+  final bool momentosEnVideo;
+
+  /// Para todas las peleas a la vez: los tests que juegan una carrera entera lo
+  /// apagan (test/flutter_test_config.dart), y el de los momentos lo enciende.
+  static bool videosDeMomentos = true;
 
   /// Una noche de boxeo: el mismo combate con reglas de boxeo (ver
   /// `FightEngine.boxeo`). Sin plan de derribo.
@@ -2584,6 +2647,12 @@ class _FightScreenState extends State<FightScreen>
   /// Rótulo de retransmisión de lo que acaba de pasar. Se va solo y nunca
   /// bloquea un toque.
   _Rotulo? _rotulo;
+
+  /// Con el vídeo de un momento abierto, el automático espera.
+  bool _viendoMomento = false;
+
+  /// El asalto del último vídeo que no era caída ni final: uno por asalto.
+  int _asaltoDelUltimoVideo = 0;
   Timer? _rotuloTimer;
   Timer? _gradaTimer;
 
@@ -2758,7 +2827,7 @@ class _FightScreenState extends State<FightScreen>
     _autoTimer = null;
     if (_autoModo == 0 || engine.isFinished) return;
     _autoTimer = Timer.periodic(Duration(milliseconds: _autoMs[_autoModo]), (_) {
-      if (!mounted) return;
+      if (!mounted || _viendoMomento) return;
       if (engine.isFinished) {
         _autoTimer?.cancel();
         setState(() => _autoModo = 0);
@@ -2836,6 +2905,10 @@ class _FightScreenState extends State<FightScreen>
     final int limpiosAntes = engine.sigStrikesA + engine.sigStrikesB;
     final int faltasAntes = engine.faltas.length;
     final bool peligroAntes = _alguienEnPeligro;
+    final int caidasTuyasAntes = engine.knockdownsA;
+    final int llavesTuyasAntes = engine.subAttemptsA;
+    final int limpiosTuyosAntes = engine.sigStrikesA;
+    final int limpiosSuyosAntes = engine.sigStrikesB;
 
     final String result0 = engine.playNextMinute(
         widget.playerFighter,  tacticaDelMinuto,
@@ -2877,6 +2950,119 @@ class _FightScreenState extends State<FightScreen>
     final newRound = engine.currentRound;
     final roundChanged = newRound > _lastKnownRound && !engine.isFinished;
 
+    // El momento que se ve antes de contarlo, si lo hay.
+    final MomentoClave? video = !widget.momentosEnVideo || !FightScreen.videosDeMomentos
+        ? null
+        : _momentoParaVideo(
+            isFinish: isFinish,
+            isKnock: isKnock,
+            caidaTuya: engine.knockdownsA > caidasTuyasAntes,
+            isSubAttempt: isSubAttempt,
+            llaveTuya: engine.subAttemptsA > llavesTuyasAntes,
+            golpesTuyos: engine.sigStrikesA - limpiosTuyosAntes,
+            golpesSuyos: engine.sigStrikesB - limpiosSuyosAntes,
+          );
+    if (isFinish) widget.alTerminar?.call(engine);
+    if (video == null) {
+      _contarElMinuto(result, isFinish: isFinish, isKnock: isKnock, isSubAttempt: isSubAttempt, isCut: isCut,
+          isDanger: isDanger, hayGolpe: hayGolpe, falta: falta, subName: subName, roundChanged: roundChanged,
+          newRound: newRound);
+      return;
+    }
+    _viendoMomento = true;
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(
+          fullscreenDialog: true,
+          builder: (_) => ResumenAnimado(
+            key: const Key('momentoEnVideo'),
+            momentos: [video],
+            yo: widget.playerFighter.name,
+            rival: widget.opponentFighter.name,
+            arma: isFinish ? engine.armaDelFinal : null,
+            avance: _avanceDe(video.tipo),
+          ),
+        ))
+        .whenComplete(() {
+      _viendoMomento = false;
+      if (!mounted) return;
+      _contarElMinuto(result, isFinish: isFinish, isKnock: isKnock, isSubAttempt: isSubAttempt, isCut: isCut,
+          isDanger: isDanger, hayGolpe: hayGolpe, falta: falta, subName: subName, roundChanged: roundChanged,
+          newRound: newRound);
+    });
+  }
+
+  /// Qué momento del minuto merece el vídeo: el final y las caídas siempre;
+  /// una llave o un intercambio muy desigual (en un 5% de los minutos), uno por
+  /// asalto. Una decisión no: se lee en las tarjetas.
+  MomentoClave? _momentoParaVideo({
+    required bool isFinish,
+    required bool isKnock,
+    required bool caidaTuya,
+    required bool isSubAttempt,
+    required bool llaveTuya,
+    required int golpesTuyos,
+    required int golpesSuyos,
+  }) {
+    final int asalto = engine.currentRound;
+    if (isFinish) {
+      final String m = engine.winMethod;
+      if (m == 'DEC' || m == 'DRAW' || m == 'NC' || m == 'DQ' || m.contains('Toalla')) return null;
+      final bool tuyo = engine.wonBy(widget.playerFighter);
+      final String como = m == 'SUB'
+          ? 'Sumisión'
+          : m.contains('Cortes')
+              ? 'TKO por cortes'
+              : (engine.detalleFinal == 'TKO' ? 'TKO' : 'KO');
+      return MomentoClave(asalto, como, tuyo ? 1 : -1, tipo: tipoDelFinal(como));
+    }
+    if (isKnock) {
+      return MomentoClave(asalto, 'Caída', caidaTuya ? 1 : -1, tipo: TipoDeMomento.caida);
+    }
+    if (_asaltoDelUltimoVideo == asalto) return null;
+    if (isSubAttempt && !widget.boxeo) {
+      _asaltoDelUltimoVideo = asalto;
+      return MomentoClave(asalto, 'Sumisión', llaveTuya ? 1 : -1, tipo: TipoDeMomento.sumision);
+    }
+    final int dif = golpesTuyos - golpesSuyos;
+    if (dif.abs() >= 18) {
+      _asaltoDelUltimoVideo = asalto;
+      return MomentoClave(asalto, 'Intercambio', dif > 0 ? 1 : -1, tipo: TipoDeMomento.paliza);
+    }
+    // Y uno igualado: los dos conectan y ninguno se lo lleva. En un minuto
+    // casi siempre pega uno solo; que peguen los dos y sumen cuatro o más pasa
+    // en un 4,5% de los minutos (medido con el motor, diciembre de 2026).
+    if (golpesTuyos >= 1 && golpesSuyos >= 1 && golpesTuyos + golpesSuyos >= 4 && dif.abs() <= 4) {
+      _asaltoDelUltimoVideo = asalto;
+      return MomentoClave(asalto, 'Intercambio', 0, tipo: TipoDeMomento.intercambio);
+    }
+    return null;
+  }
+
+  /// Lo que dice el vídeo mientras se ve: que algo gordo viene, no qué. Una
+  /// caída y un KO empiezan igual, y una llave que se escapa y una que acaba,
+  /// también.
+  static String _avanceDe(TipoDeMomento tipo) => switch (tipo) {
+        TipoDeMomento.caida || TipoDeMomento.ko => '¡Se plantan en el centro y sueltan las manos!',
+        TipoDeMomento.sumision || TipoDeMomento.sumisionFinal => '¡Van al suelo y alguien busca la llave!',
+        TipoDeMomento.intercambio => '¡Se quedan en el centro y ninguno da un paso atrás!',
+        _ => '¡Intercambio salvaje contra la reja!',
+      };
+
+  /// Cuenta el minuto: la narración, el rótulo, el sonido. Con vídeo, al
+  /// cerrarlo.
+  void _contarElMinuto(
+    String result, {
+    required bool isFinish,
+    required bool isKnock,
+    required bool isSubAttempt,
+    required bool isCut,
+    required bool isDanger,
+    required bool hayGolpe,
+    required Falta? falta,
+    required String subName,
+    required bool roundChanged,
+    required int newRound,
+  }) {
     setState(() {
       // Insertar separador de round si cambió
       if (roundChanged) {
@@ -2936,7 +3122,6 @@ class _FightScreenState extends State<FightScreen>
 
     // Sonido y vibración: uno por suceso.
     if (isFinish) {
-      widget.alTerminar?.call(engine);
       final bool aLosPuntos = engine.winMethod == 'DEC' || engine.winMethod == 'DRAW';
       if (aLosPuntos) {
         sfx(Sfx.bellEnd);

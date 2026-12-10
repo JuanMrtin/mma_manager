@@ -812,6 +812,7 @@ class SaveGame {
     'campTrainSkills': m.campTrainSkills.toList(),
     'agentRenewalRejected': m.agentRenewalRejected,
     'bonusReputation': m.bonusReputation,
+    if (m.usuarioDeRedes.isNotEmpty) 'usuarioDeRedes': m.usuarioDeRedes,
     'terribleAflRuns': m.terribleAflRuns,
     'anticipadoOfrecido': m.anticipadoOfrecido,
     'victoriasEnElContrato': m.victoriasEnElContrato,
@@ -1279,6 +1280,7 @@ class SaveGame {
     m.campTrainSkills = Set<String>.from((d['campTrainSkills'] as List?) ?? []);
     m.agentRenewalRejected = d['agentRenewalRejected'] as bool? ?? false;
     m.bonusReputation = _i(d['bonusReputation'], 0);
+    m.usuarioDeRedes = (d['usuarioDeRedes'] as String?) ?? '';
     m.terribleAflRuns = _i(d['terribleAflRuns'], 0);
     m.anticipadoOfrecido = d['anticipadoOfrecido'] as bool? ?? false;
     m.victoriasEnElContrato = _i(d['victoriasEnElContrato'], 0);
@@ -1756,6 +1758,18 @@ class SaveGame {
     m.amateurHistory = ((d['amateurHistory'] as List?) ?? [])
         .map((r) => _recordFromJson(r as Map<String, dynamic>))
         .toList();
+
+    // Partidas de antes con una estatura extrema (se podían ±14 cm y luego no
+    // se daba el peso nunca): al nuevo tope, y el músculo con ella.
+    final Fighter yo = m.currentFighter;
+    final int? cm = yo.estaturaCm;
+    if (cm != null) {
+      final int media = estaturaMediaDe(yo.weightClass);
+      final int bueno = cm.clamp(media - kEstaturaExtrema, media + kEstaturaExtrema);
+      if (bueno != cm) yo.estaturaCm = bueno;
+      final double tope = masaMagraTipica(yo.weightClass) * factorDeEstatura(bueno, yo.weightClass) * 1.03;
+      if (yo.masaMagraKg > tope) yo.masaMagraKg = tope;
+    }
 
     return m;
   }

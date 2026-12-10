@@ -34,6 +34,8 @@ flutter:
     - assets/audio/
     - assets/marca/
     - assets/canales/
+    - assets/imagenes/
+    - assets/texturas/
 
   # Oswald y Roboto van empaquetadas: el juego no depende de la red para pintar
   # su propia interfaz.

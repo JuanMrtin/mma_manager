@@ -199,7 +199,7 @@ extension _Movil on _HomeScreenState {
         PhoneApp(
           id: 'negocios', label: 'Negocios', icon: Icons.storefront,
           colors: const [Color(0xFFFFD04D), Color(0xFFE08A00)],
-          builder: (_) => _appNegocios(),
+          builder: (ctx) => _appNegocios(ctx),
         ),
         PhoneApp(
           id: 'clinica', label: 'Clínica', icon: Icons.local_hospital,
@@ -1139,11 +1139,42 @@ extension _Movil on _HomeScreenState {
   static const List<int> _precioDeAcademia = [25000, 60000, 120000];
   static const List<int> _ingresoDeAcademia = [800, 2000, 4500];
 
-  Widget _appNegocios() {
+  Widget _appNegocios(BuildContext ctx) {
     final m = widget.manager;
     final int nivel = m.academyLevel;
     const int precioMarca = 15000;
+    final SegundaVida? v = m.segundaVida;
+    final bool conAlguno =
+        (v?.promotora?.activa ?? false) || (v?.agencia?.activa ?? false) || (v?.mesa?.activa ?? false);
     return _pagina([
+      // Entrenando, también puedes ser promotor, mánager o comentarista: aquí
+      // es donde se busca (antes solo estaba al final del Inicio).
+      if (m.entrenador != null)
+        _buildBusinessSection(
+          title: 'Fuera del gimnasio',
+          sectionIcon: Icons.business_center,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Tx(
+                conAlguno
+                    ? 'Tu promotora, tu agencia y la mesa, a la vez que entrenas.'
+                    : 'Monta una promotora, una agencia de mánager o siéntate en la mesa de comentaristas, a la vez que entrenas.',
+                style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+            const SizedBox(height: 10),
+            CtaButton(
+              key: const Key('negociosFueraDelGimnasio'),
+              label: conAlguno ? 'Ir a tus negocios' : 'Montar una promotora o una agencia',
+              icon: Icons.stadium,
+              height: 48,
+              siguiente: true,
+              onPressed: () {
+                Navigator.of(ctx, rootNavigator: true).pop();
+                Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (_) => DespuesScreen(manager: m, desdeElGimnasio: true)))
+                    .then((_) => _recarga(() {}));
+              },
+            ),
+          ]),
+        ),
       _buildBusinessSection(
         title: t('mmaAcademy'),
         sectionIcon: Icons.school,

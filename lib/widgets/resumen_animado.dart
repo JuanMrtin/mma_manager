@@ -18,6 +18,7 @@ import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../firma.dart';
 import '../momentos.dart';
@@ -38,8 +39,19 @@ class ResumenAnimado extends StatefulWidget {
   /// con esa llave o ese golpe. Sin ella, la derecha o el mataleón.
   final ArmaDeFinal? arma;
 
+  /// En directo, durante la pelea: la frase de abajo no dice qué pasa, solo
+  /// que viene algo gordo (se cuenta al volver a la pelea), y el botón vuelve
+  /// a ella.
+  final String? avance;
+
   const ResumenAnimado(
-      {super.key, required this.momentos, required this.yo, required this.rival, this.empate = false, this.arma});
+      {super.key,
+      required this.momentos,
+      required this.yo,
+      required this.rival,
+      this.empate = false,
+      this.arma,
+      this.avance});
 
   /// Lo que dura un momento de este tipo.
   static Duration duracionDe(TipoDeMomento tipo, {ArmaDeFinal? arma}) =>
@@ -57,6 +69,7 @@ class ResumenAnimado extends StatefulWidget {
   /// fotograma del resumen se atascaba. Se hace un rato después, con la
   /// pantalla quieta, y una sola vez por tamaño.
   static void prepararElFondo(Size pantalla) {
+    _Texturas.cargar().ignore();
     if (_fondoEnCamino) return;
     // La escena es la pantalla menos las barras de arriba y los mandos.
     final Size escena = Size(pantalla.width, max(200.0, pantalla.height - 350));
@@ -690,6 +703,10 @@ class _Guion {
   /// encima solo se ve hasta el codo; el antebrazo va por el otro lado.
   final bool soloHombro;
 
+  /// Los golpes del que recibe también llegan a su sitio (un intercambio). En
+  /// los demás, los suyos son gestos (tapear, empujar) y se quedan donde van.
+  final bool losDosPegan;
+
   _Guion({
     required this.ms,
     required this.claves,
@@ -705,17 +722,25 @@ class _Guion {
     this.apuro = const [],
     this.agarres,
     this.soloHombro = false,
+    this.losDosPegan = false,
   });
 
   /// Los dos, con lo que tocan en su sitio: el golpe en la superficie de la
   /// cara o del cuerpo, y las manos de la llave en lo que agarran.
   (_Huesos, _Huesos) tocar(double t, _Huesos actor, _Huesos receptor, (_Huesos, _Huesos) Function(double) crudo) {
     for (final _Golpe g in golpes) {
-      if (!g.delActor || g.suelo || !_pegan.contains(g.parte)) continue;
+      if (g.suelo || !_pegan.contains(g.parte)) continue;
+      if (!g.delActor && !losDosPegan) continue;
       final double w = _pesoDelGolpe(t, g.t);
       if (w <= 0) continue;
       // El sitio se elige con cómo estaban al pegar, para que no salte.
       final (_Huesos a0, _Huesos r0) = crudo(g.t);
+      if (!g.delActor) {
+        final Offset donde = _dondeToca(a0, r0.parte(g.parte), _radioDe(g.parte));
+        final Offset objetivo = donde + (actor.cabeza - a0.cabeza) * 0.5 + (actor.cadera - a0.cadera) * 0.5;
+        receptor = receptor.llevar(g.parte, objetivo, w);
+        continue;
+      }
       final Offset donde = _dondeToca(r0, a0.parte(g.parte), _radioDe(g.parte));
       // Y se sigue al que recibe si se ha movido desde entonces.
       final Offset objetivo = donde + (receptor.cabeza - r0.cabeza) * 0.5 + (receptor.cadera - r0.cadera) * 0.5;
@@ -1241,6 +1266,53 @@ _Guion _guionDe(TipoDeMomento tipo, {bool empate = false, String texto = '', Arm
           _Plano(0.76, 1.2, 0.44, -0.52),
           _Plano(1, 1.06, 0.42, -0.45),
         ],
+      );
+    case TipoDeMomento.intercambio:
+      // Los dos en el centro, golpe por golpe, y al final se cruzan los
+      // ganchos a la vez. Nadie se lo lleva.
+      return _Guion(
+        ms: 3600,
+        foto: 0.73,
+        tRotulo: 0.76,
+        rotulo: 'CAMBIO DE GOLPES',
+        losDosPegan: true,
+        claves: [
+          _Clave(0, g0, r0),
+          _Clave(0.07, _guardia(-0.22, 1, 1), _guardia(0.24, -1, 1)),
+          _Clave(0.12, _jabP.en(-0.18), _tocado(0.26, -1, 0.3)),
+          _Clave(0.18, _tocado(-0.24, 1, 0.5), _directoP.en(0.22, -1)),
+          _Clave(0.25, _ganchoP.en(-0.10), _tocado(0.22, -1, 0.6)),
+          _Clave(0.31, _tocado(-0.18, 1, 0.6), _ganchoP.en(0.14, -1)),
+          _Clave(0.38, _guardia(-0.24, 1, 1), _guardia(0.26, -1, 1)),
+          _Clave(0.45, _patadaP.en(-0.16), _guardia(0.28, -1)),
+          _Clave(0.50, _guardia(-0.18), _tocado(0.30, -1, 0.5)),
+          _Clave(0.56, _tocado(-0.22, 1, 0.4), _jabP.en(0.22, -1)),
+          _Clave(0.61, _tocado(-0.24, 1, 0.7), _directoP.en(0.22, -1)),
+          _Clave(0.67, _directoP.en(-0.20), _tocado(0.26, -1, 0.7)),
+          _Clave(0.73, _ganchoP.en(-0.15), _ganchoP.en(0.16, -1), curva: Curves.easeIn),
+          _Clave(0.80, _tocado(-0.24, 1, 0.8), _tocado(0.24, -1, 0.8)),
+          _Clave(0.88, _guardia(-0.28, 1, 1), _guardia(0.28, -1, 1)),
+          _Clave(1, _guardia(-0.30), _guardia(0.30, -1)),
+        ],
+        golpes: const [
+          _Golpe(0.12, _Parte.manoD, 0.35),
+          _Golpe(0.18, _Parte.manoT, 0.5, delActor: false),
+          _Golpe(0.25, _Parte.manoT, 0.6),
+          _Golpe(0.31, _Parte.manoT, 0.6, delActor: false),
+          _Golpe(0.45, _Parte.pieT, 0.55),
+          _Golpe(0.56, _Parte.manoD, 0.4, delActor: false),
+          _Golpe(0.61, _Parte.manoT, 0.6, delActor: false),
+          _Golpe(0.67, _Parte.manoT, 0.7),
+          _Golpe(0.73, _Parte.manoT, 0.85),
+          _Golpe(0.73, _Parte.manoT, 0.85, delActor: false),
+        ],
+        planos: const [
+          _Plano(0, 1, 0, -0.45),
+          _Plano(0.45, 1.1, 0, -0.5),
+          _Plano(0.74, 1.25, 0, -0.52),
+          _Plano(1, 1.08, 0, -0.45),
+        ],
+        sonidos: const [_Sonido(0.76, Sfx.crowd)],
       );
     case TipoDeMomento.derribos:
       // Baja el nivel, entra a las piernas, le levanta, le estampa y castiga
@@ -1911,6 +1983,10 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    // Las texturas: si llegan con el resumen ya abierto, se repinta con ellas.
+    _Texturas.cargar().then((_) {
+      if (mounted) setState(() {});
+    }).ignore();
     _quieto = AppMotion.of(context, AppMotion.slow) == Duration.zero;
     // Los momentos que vienen, mientras se ve el primero.
     ResumenAnimado.prepararElMovimiento(widget.momentos, empate: widget.empate, arma: widget.arma, vivo: !_quieto);
@@ -2189,7 +2265,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
               behavior: HitTestBehavior.opaque,
               onTap: _siguiente,
               child: Semantics(
-                label: '${traducir('Asalto')} ${m.asalto}: ${traducir(m.texto)}',
+                label: '${traducir('Asalto')} ${m.asalto}: ${traducir(widget.avance ?? m.texto)}',
                 child: ClipRect(
                   child: AnimatedBuilder(
                     animation: _c,
@@ -2269,7 +2345,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
                             ),
                             layoutBuilder: (actual, antes) =>
                                 Stack(alignment: Alignment.centerLeft, children: [...antes, ?actual]),
-                            child: Tx(m.texto,
+                            child: Tx(widget.avance ?? m.texto,
                                 key: ValueKey(_i),
                                 style: AppTheme.body(size: 15, color: AppColors.text, weight: FontWeight.w600, height: 1.35)),
                           ),
@@ -2293,8 +2369,8 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
                 flex: 3,
                 child: CtaButton(
                   key: const Key('resumenSiguiente'),
-                  label: ultimo ? 'Cerrar' : 'Siguiente',
-                  siguiente: !ultimo,
+                  label: widget.avance != null ? 'Seguir la pelea' : (ultimo ? 'Cerrar' : 'Siguiente'),
+                  siguiente: !ultimo || widget.avance != null,
                   onPressed: _siguiente,
                 ),
               ),
@@ -2416,6 +2492,69 @@ enum _Barba { nada, sombra, perilla, completa }
 /// Cómo es cada uno: la piel, el pelo, la barba y los tatuajes le vienen del
 /// nombre (siempre los mismos para el mismo peleador); el pantalón y los
 /// guantes, del color de su esquina.
+/// De qué es cada pieza, para su textura.
+enum _Material { piel, tela, cuero }
+
+/// Las texturas del resumen (`tool/imagenes/texturas.py`): en gris, solo el
+/// detalle (poros, trama, grano), pintadas en superposición sobre el color de
+/// cada pieza. El jugador (diciembre de 2026): «realista aunque sea en 2D, con
+/// texturas realistas, no muñecos animados». Sin ellas (aún sin cargar, o en
+/// los tests), se pinta como antes.
+class _Texturas {
+  static ui.Image? piel, tela, cuero;
+  static Future<void>? _cargando;
+
+  static Future<void> cargar() => _cargando ??= _cargar();
+
+  static Future<void> _cargar() async {
+    Future<ui.Image?> una(String nombre) async {
+      try {
+        final ByteData d = await rootBundle.load('assets/texturas/$nombre.webp');
+        final ui.Codec codec = await ui.instantiateImageCodec(d.buffer.asUint8List());
+        return (await codec.getNextFrame()).image;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    piel = await una('piel');
+    tela = await una('tela');
+    cuero = await una('cuero');
+  }
+
+  static ui.Image? de(_Material m) => switch (m) {
+        _Material.piel => piel,
+        _Material.tela => tela,
+        _Material.cuero => cuero,
+      };
+
+  /// Cuánto se nota cada una, y su tamaño: cuánto mide la imagen entera en
+  /// alturas de luchador.
+  static (double, double) medida(_Material m) => switch (m) {
+        // Al tamaño del móvil, lo que se ve es lo mediano (las manchas de la
+        // piel, los pliegues de la tela), no los poros.
+        _Material.piel => (0.45, 0.6),
+        _Material.tela => (0.6, 0.45),
+        _Material.cuero => (0.4, 0.25),
+      };
+
+  /// La textura sobre lo que hay dentro del recorte, pegada a [ancla] (que se
+  /// mueva con la pieza y no se deslice por encima).
+  static void pintar(Canvas c, _Material m, Offset ancla) {
+    final ui.Image? img = de(m);
+    if (img == null) return;
+    final (double fuerza, double tam) = medida(m);
+    final double k = tam / img.width;
+    final Matrix4 mat = Matrix4.identity()
+      ..translateByDouble(ancla.dx, ancla.dy, 0, 1)
+      ..scaleByDouble(k, k, 1, 1);
+    c.drawPaint(Paint()
+      ..shader = ImageShader(img, TileMode.mirror, TileMode.mirror, mat.storage, filterQuality: FilterQuality.medium)
+      ..blendMode = BlendMode.overlay
+      ..color = Color.fromRGBO(0, 0, 0, fuerza));
+  }
+}
+
 class _Aspecto {
   final Color esquina, piel, pelo, contorno, calzon, calzonLuz, guante;
   final _Peinado peinado;
@@ -2434,7 +2573,7 @@ class _Aspecto {
       this.tatuajePecho = false,
       this.coliflor = false,
       this.arbitro = false})
-      : contorno = Color.lerp(Marca.tinta, esquina, arbitro ? 0 : 0.14)!,
+      : contorno = Color.lerp(Marca.tinta, esquina, arbitro ? 0 : 0.08)!.withValues(alpha: 0.62),
         calzon = arbitro ? const Color(0xFF2B2E35) : Color.lerp(esquina, Marca.tinta, 0.18)!,
         calzonLuz = arbitro ? const Color(0xFF454A55) : Color.lerp(esquina, Colors.white, 0.6)!,
         guante = arbitro ? const Color(0xFF3B4A7A) : Color.lerp(esquina, Marca.tinta, 0.06)!;
@@ -3625,8 +3764,12 @@ class _Escena extends CustomPainter {
 
   /// El contorno se corre hacia la sombra: casi nada del lado de la luz y
   /// grueso del otro, como entintado a mano.
-  static const double _o = 0.0088;
-  static const Offset _alContorno = Offset(0.0032, 0.0043);
+  ///
+  /// Fino y medio transparente (diciembre de 2026): el jugador quería que se
+  /// viera como un juego realista, «no muñecos animados». El contorno de tinta
+  /// grueso era lo que más lo hacía de dibujo; ahora es la sombra del borde.
+  static const double _o = 0.0042;
+  static const Offset _alContorno = Offset(0.0015, 0.002);
 
   /// El color en sombra: más oscuro, más saturado y un poco hacia el rojo,
   /// como la piel de verdad (no hacia el gris).
@@ -3658,26 +3801,39 @@ class _Escena extends CustomPainter {
   /// [fondo] dice cuánto entra la sombra.
   static void _sombrear(Canvas c, Path u, Color color, {double fondo = 1, bool brillo = true}) {
     final Color sombra = _enSombra(color);
+    // Lo más hondo de la sombra, donde ya no llega ni el rebote de la lona.
+    final Color hondo = Color.lerp(sombra, Marca.tinta, 0.22)!;
     if (brillo) {
       c.drawPaint(Paint()..color = _enLuz(color));
       c.save();
-      c.clipPath(u.shift(_haciaLaLuz * -0.0062));
+      c.clipPath(u.shift(_haciaLaLuz * -0.0055));
     }
-    c.drawPaint(Paint()..color = _aContraluz(color));
-    c.drawPath(u.shift(_haciaLaLuz * 0.0042), Paint()..color = sombra);
-    // El paso de la luz a la sombra, suave: la forma y su borde a media luz
-    // (un MaskFilter aquí, una docena de veces por luchador, era lo que más
-    // costaba pintar del resumen).
-    final Path luz = u.shift(_haciaLaLuz * (0.024 * fondo));
-    c.drawPath(luz, Paint()..color = color);
-    c.drawPath(
-        luz,
-        Paint()
-          ..color = color.withValues(alpha: 0.5)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.011
-          ..strokeJoin = StrokeJoin.round);
+    c.drawPaint(Paint()..color = Color.lerp(_aContraluz(color), hondo, 0.35)!);
+    // El paso de la luz a la sombra en degradado, como el volumen de un juego
+    // y no en bloques de cartel: la forma corrida hacia la luz, poco a poco,
+    // del tono hondo al de la piel. Sin MaskFilter (una docena por luchador
+    // era lo que más costaba pintar del resumen).
+    final double hasta = 0.026 * fondo;
+    const int pasos = 7;
+    for (int i = 0; i <= pasos; i++) {
+      final double k = i / pasos;
+      final Color tono = Color.lerp(hondo, color, Curves.easeInOutSine.transform(k))!;
+      c.drawPath(u.shift(_haciaLaLuz * (0.0035 + (hasta - 0.0035) * k)), Paint()..color = tono);
+    }
     if (brillo) c.restore();
+    // El brillo de la piel sudada bajo los focos: un velo claro que cae desde
+    // el lado de la luz.
+    if (brillo) {
+      final Rect r = u.getBounds();
+      c.drawRect(
+          r,
+          Paint()
+            ..shader = ui.Gradient.linear(
+              r.center + Offset(_haciaLaLuz.dx * r.width, _haciaLaLuz.dy * r.height) * 0.5,
+              r.center - Offset(_haciaLaLuz.dx * r.width, _haciaLaLuz.dy * r.height) * 0.1,
+              const [Color(0x2EFFF4E6), Color(0x00FFF4E6)],
+            ));
+    }
   }
 
   /// Una capa del luchador: el contorno de tinta de todas las piezas, y las
@@ -3685,7 +3841,7 @@ class _Escena extends CustomPainter {
   /// las rodillas ni en los codos. [dentro] pinta lo que va encima (músculos,
   /// costuras, tatuajes, brillos), ya recortado a la capa.
   static void _capa(Canvas c, List<(Path, Path)> piezas, Color tinta, Color color,
-      {void Function(Path u)? dentro, Path? soloBorde, double fondo = 1, bool brillo = true}) {
+      {void Function(Path u)? dentro, Path? soloBorde, double fondo = 1, bool brillo = true, _Material? material}) {
     final Paint borde = Paint()..color = tinta;
     if (soloBorde != null) {
       c.save();
@@ -3702,6 +3858,7 @@ class _Escena extends CustomPainter {
     c.save();
     c.clipPath(u);
     _sombrear(c, u, color, fondo: fondo, brillo: brillo);
+    if (material != null) _Texturas.pintar(c, material, u.getBounds().topLeft);
     dentro?.call(u);
     c.drawPaint(_caida);
     c.restore();
@@ -3807,8 +3964,8 @@ class _Escena extends CustomPainter {
         return;
       }
       final Color piel = tono(a.piel);
-      final Color marca = _enSombra(piel).withValues(alpha: 0.6);
-      _capa(c, [muslo, espinilla, pieP], tinta, piel, dentro: (_) {
+      final Color marca = _enSombra(piel).withValues(alpha: 0.3);
+      _capa(c, [muslo, espinilla, pieP], tinta, piel, material: _Material.piel, dentro: (_) {
         // El cuádriceps: la gota de encima de la rodilla.
         _pincel(c, en(h.cadera, rodilla, 0.64, 0.05), en(h.cadera, rodilla, 0.97, 0.026), 0.006, marca,
             comba: 0.006 * mira);
@@ -3860,7 +4017,7 @@ class _Escena extends CustomPainter {
         ], true);
       final Color calzon = tono(a.calzon), luz = tono(a.calzonLuz);
       _capa(c, [(Path()..addPolygon(casco, true), Path()..addPolygon(_engordar(casco, _o), true))], tinta, calzon,
-          soloBorde: debajo, brillo: false, fondo: 0.8, dentro: (_) {
+          material: _Material.tela, soloBorde: debajo, brillo: false, fondo: 0.8, dentro: (_) {
         // El panel del lateral, del color claro, con su filo y la abertura del bajo.
         final Paint panel = Paint()
           ..color = luz.withValues(alpha: 0.9)
@@ -3905,9 +4062,9 @@ class _Escena extends CustomPainter {
         return;
       }
       final Color piel = tono(a.piel);
-      final Color marca = _enSombra(piel).withValues(alpha: 0.6);
+      final Color marca = _enSombra(piel).withValues(alpha: 0.3);
       if (hombro) {
-      _capa(c, [arriba, deltoides, if (mano) ante], tinta, piel, dentro: (_) {
+      _capa(c, [arriba, deltoides, if (mano) ante], tinta, piel, material: _Material.piel, dentro: (_) {
         // El borde del deltoides, la raya entre bíceps y tríceps y el antebrazo.
         _pincel(c, en(h.hombro, codo, 0.5, 0.032), en(h.hombro, codo, 0.28, -0.034), 0.006, marca, comba: 0.01 * mira);
         _pincel(c, en(h.hombro, codo, 0.55, -0.004), en(h.hombro, codo, 0.94, -0.008), 0.0042, marca);
@@ -3931,7 +4088,7 @@ class _Escena extends CustomPainter {
       _capa(c, [
         pieza(puno - u * 0.054, puno - u * 0.012, 0.07, 0.074),
         pieza(puno - u * 0.018, puno + u * 0.036, 0.086, 0.092, bulto: 0.005, donde: 0.6),
-      ], tinta, guante, dentro: (_) {
+      ], tinta, guante, material: _Material.cuero, dentro: (_) {
         final Color costura = _enSombra(guante);
         // Los dedos fuera del guante, doblados hacia la palma.
         final Offset atras = Offset(-mira, 1);
@@ -3983,13 +4140,14 @@ class _Escena extends CustomPainter {
     final Offset eje = h.cuello - h.cadera;
     final Offset frCabeza = Offset(-h.arribaCabeza.dy, h.arribaCabeza.dx) * (mira >= 0 ? 1 : -1);
     _capa(c, [pieza(h.cuello - ejeCuello * 0.4, h.cuello + ejeCuello * 0.5, 0.1, 0.082)], tinta, a.piel,
-        dentro: (_) {
+        material: a.arbitro ? null : _Material.piel, dentro: (_) {
       if (a.arbitro) return;
       _pincel(c, h.cabeza - frCabeza * 0.004 - h.arribaCabeza * 0.05, h.cuello + fT * 0.036 - eje * 0.02, 0.006,
           _enSombra(a.piel).withValues(alpha: 0.5));
     });
     final Offset cintura = Offset.lerp(h.cadera, h.cuello, 0.2)!;
-    _capa(c, [(_tronco(h), _tronco(h, mas: _o))], tinta, a.camisa, brillo: !a.arbitro, dentro: (u) {
+    _capa(c, [(_tronco(h), _tronco(h, mas: _o))], tinta, a.camisa, brillo: !a.arbitro,
+        material: a.arbitro ? _Material.tela : _Material.piel, dentro: (u) {
       if (a.arbitro) {
         // El cuello de la camisa y la botonadura.
         c.drawLine(h.cuello - fT * 0.03, h.cuello + fT * 0.035, Paint()
@@ -3999,7 +4157,7 @@ class _Escena extends CustomPainter {
         _pincel(c, h.cuello + fT * 0.05, cintura + fT * 0.07, 0.004, const Color(0xFF30343C));
         return;
       }
-      final Color marca = _enSombra(a.piel).withValues(alpha: 0.6);
+      final Color marca = _enSombra(a.piel).withValues(alpha: 0.3);
       Offset t(double s, double w) => h.cadera + eje * s + fT * w;
       // El pectoral, el dorsal, el serrato y los abdominales.
       _trazo(c, t(0.76, 0.094), t(0.62, 0.076), t(0.6, 0.02), 0.008, marca);

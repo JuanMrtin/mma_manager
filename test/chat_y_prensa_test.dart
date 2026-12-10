@@ -247,6 +247,10 @@ void main() {
         final Noticia c = m.noticias.firstWhere((n) => n.tipo == 'cronica');
         titulares.add(c.titular);
         if (i == 6) victoria = c;
+        // La foto sabe de quién va: primero el que gana, y se guarda.
+        final String yo = m.currentFighter.name;
+        expect(c.quien, i.isEven ? [yo, 'Rival $i'] : ['Rival $i', yo]);
+        expect(Noticia.fromJson(c.toJson()).quien, c.quien);
       }
       expect(titulares.length, 8, reason: 'ocho crónicas, ocho titulares distintos');
       // La de la última victoria (el que pierde, a veces, no habla con la prensa).
