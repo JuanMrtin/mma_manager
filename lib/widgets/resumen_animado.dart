@@ -49,6 +49,9 @@ class ResumenAnimado extends StatefulWidget {
   /// la pelea sigue, sin esperar a que lo toquen.
   final bool cerrarSolo;
 
+  /// Solo para calentar ([ResumenAnimado.paraCalentar]).
+  final bool _calentando;
+
   const ResumenAnimado(
       {super.key,
       required this.momentos,
@@ -57,7 +60,29 @@ class ResumenAnimado extends StatefulWidget {
       this.empate = false,
       this.arma,
       this.avance,
-      this.cerrarSolo = false});
+      this.cerrarSolo = false})
+      : _calentando = false;
+
+  /// Un intercambio del rival y un final tuyo, mudos y a saltos (unos pocos
+  /// instantes de cada uno), para pintarlos escondidos antes de que hagan
+  /// falta: la pelea los pone debajo de su cartel de presentación. Así las
+  /// imágenes del pabellón ya están hechas para el tamaño de verdad (tiene que
+  /// ocupar la pantalla entera, como el de verdad) y lo que la tarjeta gráfica
+  /// prepara la primera vez (luchadores, texturas, la cinta y el sello del
+  /// rótulo, rayos, confeti) queda hecho. Medido en diciembre de 2026: al
+  /// cerrar el primer vídeo, de 210 a 45-85 ms; en automático, de 121 a 53.
+  const ResumenAnimado.paraCalentar({super.key})
+      : momentos = const [
+          MomentoClave(1, '', -1, tipo: TipoDeMomento.intercambio),
+          MomentoClave(1, '', 1, tipo: TipoDeMomento.ko),
+        ],
+        yo = 'A',
+        rival = 'B',
+        empate = false,
+        arma = null,
+        avance = null,
+        cerrarSolo = false,
+        _calentando = true;
 
   /// A medio ritmo: 30 fotogramas por segundo, uno cada dos refrescos de la
   /// pantalla. Cada luchador son cientos de trazados que cambian en cada
@@ -65,7 +90,9 @@ class ResumenAnimado extends StatefulWidget {
   /// tirones (unos fotogramas a tiempo y otros no). A 30 fijos se ve seguido.
   /// Lo decide [_medir] con lo que tarda de verdad este aparato, y se queda así
   /// el resto de la sesión.
-  static bool aMedioRitmo = false;
+  /// En la web va siempre así: allí no se mide (no hay tiempos de pintado de
+  /// fiar) y, a ritmo entero, un móvil que no llega lo enseñaba a tirones.
+  static bool aMedioRitmo = kIsWeb;
 
   /// Lo que tarda en hacerse un fotograma del vídeo a ritmo entero, para
   /// decidir. En microsegundos, el peor de construir y pintar.
@@ -140,7 +167,7 @@ class ResumenAnimado extends StatefulWidget {
       // vídeo en gris (diciembre de 2026). Allí se calcula en el mismo hilo.
       Future<_Movimiento> calculo;
       try {
-        calculo = compute((_Guion g) => _Movimiento(g, vivo: vivo), g);
+        calculo = kIsWeb ? _Movimiento.porPartes(g, vivo: vivo) : compute((_Guion g) => _Movimiento(g, vivo: vivo), g);
       } catch (e) {
         calculo = Future<_Movimiento>.error(e);
       }
@@ -152,7 +179,7 @@ class ResumenAnimado extends StatefulWidget {
   }
 
   /// Como [prepararElMovimiento], y termina cuando está hecho (o a los 600 ms,
-  /// lo que llegue antes). La pelea en directo lo espera antes de abrir el
+  /// 1,5 s en la web, lo que llegue antes). La pelea en directo lo espera antes de abrir el
   /// vídeo: calculado al abrirlo, el primer fotograma tardaba 60 ms en el
   /// emulador y se notaba el tirón.
   static Future<void> tenerListo(List<MomentoClave> momentos,
@@ -162,7 +189,11 @@ class ResumenAnimado extends StatefulWidget {
       for (int k = 0; k < momentos.length; k++) ?_movimientosEnCamino[_claveDelMovimiento(momentos, k, empate, arma, vivo)],
     ];
     if (faltan.isEmpty) return Future<void>.value();
-    return Future.wait(faltan).then<void>((_) {}).timeout(const Duration(milliseconds: 600), onTimeout: () {});
+    // En la web se calcula a trozos y tarda más: se espera algo más antes de
+    // abrirlo sin él (sin él, se calcula de golpe y la pantalla se congela).
+    return Future.wait(faltan)
+        .then<void>((_) {})
+        .timeout(Duration(milliseconds: kIsWeb ? 1500 : 600), onTimeout: () {});
   }
 
   static final Map<String, _Movimiento> _movimientosHechos = {};
@@ -1081,12 +1112,30 @@ class _Movimiento {
   factory _Movimiento(_Guion g, {bool vivo = true}) {
     final double dur = g.ms / 1000;
     final int n = max(2, (dur / _paso).ceil());
-    return _Movimiento._(
-      n,
-      _simula(g, 0, n, dur, vivo),
-      _simula(g, 1, n, dur, vivo),
-      _simula(g, 2, n, dur, vivo),
-    );
+    final List<List<_Postura?>> l = [for (int q = 0; q < 3; q++) List<_Postura?>.filled(n + 1, null)];
+    for (int q = 0; q < 3; q++) {
+      for (final _ in _simula(g, q, n, dur, vivo, l[q])) {}
+    }
+    return _Movimiento._(n, l[0], l[1], l[2]);
+  }
+
+  /// Lo mismo, a trozos de [trozo] y dejando pasar los fotogramas entre uno y
+  /// otro. Es para la web, donde no hay otro hilo (`compute` corre en el de la
+  /// pantalla): calculado de una vez, congelaba la pantalla al abrir el vídeo.
+  static Future<_Movimiento> porPartes(_Guion g,
+      {bool vivo = true, Duration trozo = const Duration(milliseconds: 3)}) async {
+    final double dur = g.ms / 1000;
+    final int n = max(2, (dur / _paso).ceil());
+    final List<List<_Postura?>> l = [for (int q = 0; q < 3; q++) List<_Postura?>.filled(n + 1, null)];
+    final Stopwatch reloj = Stopwatch()..start();
+    for (int q = 0; q < 3; q++) {
+      for (final _ in _simula(g, q, n, dur, vivo, l[q])) {
+        if (reloj.elapsed < trozo) continue;
+        await Future<void>.delayed(Duration.zero);
+        reloj.reset();
+      }
+    }
+    return _Movimiento._(n, l[0], l[1], l[2]);
   }
 
   static _Postura? _de((_Postura, _Postura, _Postura?) e, int quien) => switch (quien) {
@@ -1095,8 +1144,9 @@ class _Movimiento {
         _ => e.$3,
       };
 
-  static List<_Postura?> _simula(_Guion g, int quien, int n, double dur, bool vivo) {
-    final List<_Postura?> out = List.filled(n + 1, null);
+  /// Simula a [quien] paso a paso y deja cada postura en [out]; da un paso
+  /// por cada instante calculado (así se puede repartir en trozos).
+  static Iterable<void> _simula(_Guion g, int quien, int n, double dur, bool vivo, List<_Postura?> out) sync* {
     List<double>? x, v;
     // Lo que se adelanta cada muelle (en tiempo del guion) para llegar a tiempo.
     final List<double> adelanto = [for (final m in _muelles) m.retraso / dur];
@@ -1108,6 +1158,7 @@ class _Movimiento {
     double? xAntes;
     final double fase = quien * 2.1;
     for (int i = 0; i <= n; i++) {
+      yield null;
       final double t = i / n, seg = t * dur;
       final _Postura? k = _de(g.en(t), quien);
       if (k == null) {
@@ -1230,7 +1281,6 @@ class _Movimiento {
       }
       out[i] = p;
     }
-    return out;
   }
 
   static _Postura? _lee(List<_Postura?> l, int n, double t) {
@@ -2258,6 +2308,10 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
       }).ignore();
     }
     _quieto = AppMotion.of(context, AppMotion.slow) == Duration.zero;
+    if (widget._calentando) {
+      if (_vueltaDeCalor == 0) _calentarSiguiente();
+      return;
+    }
     // Los momentos que vienen, mientras se ve el primero.
     ResumenAnimado.prepararElMovimiento(widget.momentos, empate: widget.empate, arma: widget.arma, vivo: !_quieto);
     if (_quieto) {
@@ -2267,6 +2321,22 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
     } else if (!_c.isAnimating && _c.value == 0) {
       _empezar();
     }
+  }
+
+  /// Calentando, varios instantes del momento, uno en cada fotograma: la
+  /// cortinilla del principio, los golpes con sus estelas y el final con sus
+  /// rayos. Quieto no basta: sin la cortinilla ni las estelas, el primer vídeo
+  /// de verdad seguía abriendo con un tirón (medido, diciembre de 2026).
+  static const List<double> _instantesDeCalor = [0.03, 0.4, 0.9];
+  int _vueltaDeCalor = 0;
+
+  void _calentarSiguiente() {
+    if (!mounted || _vueltaDeCalor >= _instantesDeCalor.length * widget.momentos.length) return;
+    final int i = _vueltaDeCalor ~/ _instantesDeCalor.length;
+    if (i != _i) setState(() => _i = i);
+    _c.value = _instantesDeCalor[_vueltaDeCalor++ % _instantesDeCalor.length];
+    WidgetsBinding.instance.addPostFrameCallback((_) => _calentarSiguiente());
+    WidgetsBinding.instance.scheduleFrame();
   }
 
   void _empezar() {
@@ -2331,7 +2401,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
 
   /// Los sonidos y la vibración, al cruzar su instante.
   void _alAvanzar() {
-    if (_quieto) return;
+    if (_quieto || widget._calentando) return;
     final _Guion g = _guiones[_i];
     final double t = g.tDe(_c.value);
     for (final s in g.sonidos) {
@@ -2652,8 +2722,12 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: AppSpace.md),
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(minHeight: 58),
+                        // Siempre el mismo alto, el de tres líneas: si la frase
+                        // lo cambiaba, cambiaba el de la escena, y las imágenes
+                        // del pabellón se rehacían al abrir el vídeo (un tirón
+                        // de un tercio de segundo, medido en diciembre de 2026).
+                        child: SizedBox(
+                          height: max(58.0, MediaQuery.textScalerOf(context).scale(15) * 1.35 * 3 + 2),
                           child: AnimatedSwitcher(
                             duration: AppMotion.of(context, AppMotion.medium),
                             // La frase que se va se apaga antes de que entre la nueva:
@@ -2671,6 +2745,8 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
                                 Stack(alignment: Alignment.centerLeft, children: [...antes, ?actual]),
                             child: Tx(widget.avance ?? m.texto,
                                 key: ValueKey(_i),
+                                maxLines: 3,
+                                overflow: TextOverflow.ellipsis,
                                 style: AppTheme.body(size: 15, color: AppColors.text, weight: FontWeight.w600, height: 1.35)),
                           ),
                         ),

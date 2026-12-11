@@ -2661,10 +2661,11 @@ class _FightScreenState extends State<FightScreen>
   /// El marcador de antes del minuto que está saliendo (ver [_Marcador]).
   _Marcador? _marcadorAntes;
 
-  /// Lo que enseña el marcador ahora.
-  _Marcador get _mk => _goteandoId != null && _marcadorAntes != null
+  /// Lo que enseña el marcador ahora. Se toma una vez en cada `build`.
+  _Marcador _marcadorAhora() => _goteandoId != null && _marcadorAntes != null
       ? _marcadorAntes!
       : _Marcador.de(engine, widget.playerFighter, widget.opponentFighter);
+  late _Marcador _mk;
   Timer? _goteo;
   VoidCallback? _rematarGoteo;
 
@@ -2806,7 +2807,25 @@ class _FightScreenState extends State<FightScreen>
         if (mounted) ResumenAnimado.prepararElFondo(MediaQuery.sizeOf(context));
         _precalentarVideos(1);
       });
+      // Con el cartel ya quieto, se calienta el vídeo debajo de él.
+      _calor = Timer(const Duration(milliseconds: 1100), _calentar);
     }
+  }
+
+  /// El vídeo y el rótulo, pintados un momento debajo del cartel de
+  /// presentación, donde no se ven (`ResumenAnimado.paraCalentar`): lo que
+  /// se prepara la primera vez que se pintan se hace aquí, con el cartel
+  /// quieto, y no en mitad de la pelea. Medido en diciembre de 2026: al
+  /// volver del primer vídeo, de 210 a 45-85 ms; el rótulo de después, igual.
+  bool _calentando = false;
+  Timer? _calor;
+
+  void _calentar() {
+    if (!mounted || !_presentacion) return;
+    setState(() => _calentando = true);
+    _calor = Timer(const Duration(milliseconds: 900), () {
+      if (mounted && _calentando) setState(() => _calentando = false);
+    });
   }
 
   /// El asalto cuyos vídeos ya se están preparando.
@@ -2814,10 +2833,10 @@ class _FightScreenState extends State<FightScreen>
 
   /// El movimiento de cada vídeo que puede salir en [asalto], calculado ya en
   /// otro hilo, uno detrás de otro: así el vídeo se abre al momento en vez de
-  /// esperar a calcularlo. En la web no hay otro hilo (`compute` corre en el
-  /// mismo) y se calcula al abrirlo, como antes.
+  /// esperar a calcularlo. En la web, que no tiene otro hilo, a trozos entre
+  /// fotograma y fotograma (`ResumenAnimado.prepararElMovimiento`).
   Future<void> _precalentarVideos(int asalto) async {
-    if (kIsWeb || _asaltoPrecalentado >= asalto || !mounted) return;
+    if (_asaltoPrecalentado >= asalto || !mounted) return;
     _asaltoPrecalentado = asalto;
     final bool vivo = AppMotion.of(context, AppMotion.slow) != Duration.zero;
     for (final TipoDeMomento tipo in _textoDelVideo.keys) {
@@ -2854,6 +2873,7 @@ class _FightScreenState extends State<FightScreen>
     _rotuloTimer?.cancel();
     _gradaTimer?.cancel();
     _goteo?.cancel();
+    _calor?.cancel();
     _temblor.dispose();
     _scrollCtrl.dispose();
     super.dispose();
@@ -4293,6 +4313,7 @@ class _FightScreenState extends State<FightScreen>
 
   @override
   Widget build(BuildContext context) {
+    _mk = _marcadorAhora();
     _informarAlTutorial();
     String estado = '';
     Color estadoColor = AppColors.gold;
@@ -4328,22 +4349,42 @@ class _FightScreenState extends State<FightScreen>
           final double dx = v == 0 || v == 1 ? 0 : sin(v * pi * 6) * 7 * (1 - v);
           return Transform.translate(offset: Offset(dx, 0), child: hijo);
         },
-        child: Scaffold(
+        // En su capa: el temblor mueve la pantalla ya pintada, no la repinta
+        // entera en cada fotograma.
+        child: RepaintBoundary(
+          child: Scaffold(
           backgroundColor: AppColors.bg,
           body: Stack(children: [
             SafeArea(
+              // Cada bloque en su capa: una línea nueva del relato, el botón que
+              // se pulsa o el rótulo no repintan el marcador, ni al revés.
               child: Column(children: [
-                _franjaSuperior(estado, estadoColor),
-                TutorialAncla(AnclaTutorial.marcador, child: _marcador()),
-                if (_mk.asaltos > 0) _tiraEsquina(),
+                RepaintBoundary(
+                  child: Column(children: [
+                    _franjaSuperior(estado, estadoColor),
+                    TutorialAncla(AnclaTutorial.marcador, child: _marcador()),
+                    if (_mk.asaltos > 0) _tiraEsquina(),
+                  ]),
+                ),
                 Expanded(child: TutorialAncla(AnclaTutorial.relato, child: RepaintBoundary(child: _narracion()))),
-                _mandos(),
+                RepaintBoundary(child: _mandos()),
               ]),
             ),
             if (_rotulo != null) _vistaRotulo(_rotulo!),
             if (_telon) _vistaTelon(),
+            if (_calentando && _presentacion) ...[
+              const Positioned.fill(
+                child: ExcludeSemantics(
+                  child: IgnorePointer(
+                    child: ResumenAnimado.paraCalentar(),
+                  ),
+                ),
+              ),
+              _vistaRotulo(_Rotulo(Icons.flash_on, 'KNOCKDOWN', t('refCounts'), AppColors.gold)),
+            ],
             if (_presentacion) _cartelPresentacion(),
           ]),
+          ),
         ),
       ),
     );
