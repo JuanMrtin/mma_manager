@@ -1,20 +1,20 @@
-"""Genera el gráfico de funciones de Google Play (1024 x 500), uno por idioma: el
-puño del icono a la derecha, BeStar MMA y la frase de la casa. Lo importante,
-lejos de los bordes, que Google puede recortar.
+"""Genera el gráfico de funciones de Google Play (1024 x 500), uno por idioma,
+con la estética del inicio: el pabellón en penumbra, el emblema a la derecha,
+el logo del nombre a la izquierda y la frase de la casa. Lo importante, lejos de
+los bordes, que Google puede recortar.
 
 Uso, desde la raíz del proyecto:  python -X utf8 tool/icon/build_feature.py
 
 Escribe docs/store/feature_graphic.png (español), feature_graphic_en.png y
 feature_graphic_pt.png.
 """
-import base64
 import sys
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import arte  # noqa: E402
+import emblema_fuente  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[2]
 FRASES = {
@@ -22,38 +22,55 @@ FRASES = {
     '_en': ('FROM AMATEUR TO CHAMPION', 'FIGHTER · COACH · PROMOTER · MANAGER'),
     '_pt': ('DE AMADOR AO CINTURÃO', 'LUTADOR · TREINADOR · PROMOTOR · EMPRESÁRIO'),
 }
+W, H = 2048, 1000
+ORO = (255, 194, 31)
 
 
-def fuente():
-    def f(n):
-        return base64.b64encode((RAIZ / f'assets/fonts/Oswald-{n}.ttf').read_bytes()).decode()
-    return (f"<style>@font-face{{font-family:O;font-weight:700;src:url(data:font/ttf;base64,{f('Bold')})}}"
-            f"@font-face{{font-family:O;font-weight:600;src:url(data:font/ttf;base64,{f('SemiBold')})}}"
-            "text{font-family:O;font-style:normal}</style>")
+def fondo():
+    """El pabellón en blanco y negro, oscurecido y con viñeta, como el inicio."""
+    foto = Image.open(RAIZ / 'assets/imagenes/escena_pabellon_2.webp').convert('RGB')
+    foto = ImageOps.fit(foto, (W, H), Image.LANCZOS, centering=(0.5, 0.4))
+    foto = ImageEnhance.Brightness(ImageOps.grayscale(foto).convert('RGB')).enhance(0.55)
+    velo = Image.new('L', (W, H))
+    d = ImageDraw.Draw(velo)
+    for i in range(W):
+        # Más oscuro a la izquierda, donde va el texto.
+        d.line([(i, 0), (i, H)], fill=int(215 * max(0, 1 - i / (W * 0.62)) ** 1.2))
+    foto = Image.composite(Image.new('RGB', (W, H), (8, 8, 9)), foto, velo)
+    # El foco dorado sobre el emblema.
+    luz = Image.new('RGB', (W, H), (0, 0, 0))
+    ImageDraw.Draw(luz).ellipse((1150, 40, 1950, 960), fill=(120, 92, 30))
+    luz = luz.filter(ImageFilter.GaussianBlur(160))
+    return ImageChops.add(foto, luz)
 
 
 def grafico(frase, sub):
-    t = arte.TINTA
-    return f'''{fuente()}<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1000" viewBox="0 0 2048 1000">{arte.defs()}
-<rect width="2048" height="1000" fill="url(#fuego)"/>{arte.rayos(1490, 500, 22, 2200, "#ffb02e", .18)}
-<linearGradient id="velo" x1="0" x2="1"><stop offset="0" stop-color="#12030a" stop-opacity=".94"/><stop offset=".5" stop-color="#12030a" stop-opacity=".78"/><stop offset=".72" stop-color="#12030a" stop-opacity="0"/></linearGradient>
-<rect width="2048" height="1000" fill="url(#velo)"/>
-<g transform="translate(1012 8) scale(.96)">{arte.detras("fuego")}{arte.capa_puno()}</g>
-<g transform="skewX(-10)">
-<text x="212" y="420" font-size="320" font-weight="700" fill="#fff" stroke="{t}" stroke-width="24" paint-order="stroke" textLength="760" lengthAdjust="spacingAndGlyphs">BeStar</text>
-<text x="256" y="660" font-size="250" font-weight="700" fill="#ffc21f" stroke="{t}" stroke-width="24" paint-order="stroke" textLength="560" lengthAdjust="spacingAndGlyphs">MMA</text>
-<rect x="272" y="704" width="740" height="18" fill="#ff2438"/>
-<text x="290" y="802" font-size="66" font-weight="700" fill="#fff" textLength="740" lengthAdjust="spacingAndGlyphs">{frase}</text>
-<text x="304" y="866" font-size="38" font-weight="600" fill="#ffd9a0" textLength="740" lengthAdjust="spacingAndGlyphs">{sub}</text>
-</g></svg>'''
+    im = fondo().convert('RGBA')
+    lado = 760
+    sombra = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    em = emblema_fuente.recorte(lado)
+    sombra.paste((0, 0, 0, 150), (1170, 150), em.split()[3])
+    im.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(18)))
+    im.alpha_composite(em, (1160, 120))
+    logo = Image.open(RAIZ / 'assets/marca/logo_nombre.webp').convert('RGBA')
+    ancho = 1000
+    logo = logo.resize((ancho, int(ancho * logo.height / logo.width)), Image.LANCZOS)
+    im.alpha_composite(logo, (130, 150))
+    d = ImageDraw.Draw(im)
+    negrita = ImageFont.truetype(str(RAIZ / 'assets/fonts/Oswald-Bold.ttf'), 72)
+    media = ImageFont.truetype(str(RAIZ / 'assets/fonts/Oswald-SemiBold.ttf'), 40)
+    y = 150 + logo.height + 60
+    d.rectangle((150, y, 150 + 120, y + 10), fill=ORO)
+    d.text((150, y + 34), frase, font=negrita, fill=(255, 255, 255))
+    d.text((152, y + 134), sub, font=media, fill=(200, 200, 205))
+    return im.convert('RGB')
 
 
 def main():
     tienda = RAIZ / 'docs/store'
     for sufijo, (frase, sub) in FRASES.items():
         p = tienda / f'feature_graphic{sufijo}.png'
-        arte.pintar(grafico(frase, sub), p, 2048, 1000)
-        Image.open(p).convert('RGB').resize((1024, 500), Image.LANCZOS).save(p)
+        grafico(frase, sub).resize((1024, 500), Image.LANCZOS).save(p)
     print('Gráficos de funciones generados')
 
 

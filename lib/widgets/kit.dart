@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 // Piezas de interfaz del juego. Todo lo que se repite vive aquí para que las
 // pantallas solo digan QUÉ enseñan, nunca cómo se pinta.
 import 'package:flutter/material.dart';
@@ -39,6 +40,18 @@ class OctaCard extends StatelessWidget {
   final double cut;
   final VoidCallback? onTap;
 
+  /// Una foto a la derecha, fundida con la tarjeta: la escena de lo que
+  /// cuenta. [fotoRuta] pone una concreta (la cara de un peleador).
+  final Escena? foto;
+  final Object fotoClave;
+  final String? fotoRuta;
+
+  /// Cuánto ancho de la tarjeta ocupa la foto (0-1).
+  final double fotoAncho;
+
+  /// Un velo del color de la tarjeta sobre la foto (la elegida, la del rival).
+  final Color? fotoVelo;
+
   const OctaCard({
     super.key,
     required this.child,
@@ -48,14 +61,30 @@ class OctaCard extends StatelessWidget {
     this.border,
     this.cut = AppCut.card,
     this.onTap,
+    this.foto,
+    this.fotoClave = 0,
+    this.fotoRuta,
+    this.fotoAncho = 0.5,
+    this.fotoVelo,
   });
 
   @override
   Widget build(BuildContext context) {
+    final bool conFoto = foto != null || fotoRuta != null;
     final Widget caja = Container(
-      padding: padding,
+      padding: conFoto ? EdgeInsets.zero : padding,
       decoration: AppTheme.panel(color: color, border: border, cut: cut),
-      child: child,
+      child: conFoto
+          ? FotoEnTarjeta(
+              foto: foto,
+              clave: fotoClave,
+              ruta: fotoRuta,
+              ancho: fotoAncho,
+              velo: fotoVelo,
+              cut: cut,
+              child: Padding(padding: padding, child: child),
+            )
+          : child,
     );
     return Padding(
       padding: margin,
@@ -71,7 +100,10 @@ class FotoFundida extends StatelessWidget {
   final Widget child;
   final Alignment hacia;
   final double fuerza;
-  const FotoFundida({super.key, required this.child, this.hacia = Alignment.centerLeft, this.fuerza = 1});
+
+  /// Dónde (0-1, desde [hacia]) la foto ya se ve entera.
+  final double lleno;
+  const FotoFundida({super.key, required this.child, this.hacia = Alignment.centerLeft, this.fuerza = 1, this.lleno = 0.85});
 
   @override
   Widget build(BuildContext context) {
@@ -85,9 +117,146 @@ class FotoFundida extends StatelessWidget {
           Colors.black.withValues(alpha: 0.35 * fuerza),
           Colors.black.withValues(alpha: fuerza),
         ],
-        stops: const [0, 0.4, 0.85],
+        stops: [0, lleno * 0.47, lleno],
       ).createShader(r),
       child: child,
+    );
+  }
+}
+
+/// Lo de dentro de una tarjeta con la foto detrás, a la derecha: recortada a la
+/// forma de la tarjeta (un punto hacia dentro, para que el filo siga encima) y
+/// fundida hacia la izquierda.
+class FotoEnTarjeta extends StatelessWidget {
+  final Escena? foto;
+  final Object clave;
+  final String? ruta;
+  final double ancho;
+  final Color? velo;
+  final double cut;
+  final Widget child;
+  const FotoEnTarjeta({
+    super.key,
+    this.foto,
+    this.clave = 0,
+    this.ruta,
+    this.ancho = 0.5,
+    this.velo,
+    this.cut = AppCut.card,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget imagen = ruta != null
+        ? LayoutBuilder(
+            builder: (context, caja) => imagenDeApp(context, ruta!,
+                ancho: caja.maxWidth, alto: caja.maxHeight, alignment: const Alignment(0, -0.5)))
+        : FotoDeEscena(foto ?? Escena.pabellon, clave, color: velo, alignment: const Alignment(0.3, -0.2));
+    return Padding(
+      padding: const EdgeInsets.all(1),
+      child: ClipPath(
+        clipper: ShapeBorderClipper(shape: CorteBorder(cut: cut)),
+        child: Stack(children: [
+          Positioned.fill(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: FractionallySizedBox(
+                widthFactor: ancho,
+                heightFactor: 1,
+                child: FotoFundida(hacia: Alignment.centerLeft, child: imagen),
+              ),
+            ),
+          ),
+          child,
+        ]),
+      ),
+    );
+  }
+}
+
+/// Una banda de foto a lo ancho (dentro de un panel, bajo su cabecera) que se
+/// funde hacia abajo con el panel.
+class BandaDeFoto extends StatelessWidget {
+  final Escena foto;
+  final Object clave;
+  final double alto;
+  final Alignment encuadre;
+  const BandaDeFoto(this.foto, {super.key, this.clave = 0, this.alto = 92, this.encuadre = const Alignment(0, -0.2)});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: alto,
+      child: FotoFundida(
+        hacia: Alignment.bottomCenter,
+        lleno: 0.7,
+        child: FotoDeEscena(foto, clave, alignment: encuadre),
+      ),
+    );
+  }
+}
+
+/// El título de una pantalla sobre su foto: la escena de lo que se hace ahí,
+/// fundida con el fondo por abajo y por la izquierda, donde va el texto.
+class CabeceraConFoto extends StatelessWidget {
+  final String titulo;
+  final String? subtitulo;
+  final Escena foto;
+  final Object clave;
+  final List<Widget>? acciones;
+  const CabeceraConFoto(this.titulo, {super.key, this.subtitulo, required this.foto, this.clave = 0, this.acciones});
+
+  @override
+  Widget build(BuildContext context) {
+    final skin = AppTheme.skin;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpace.lg),
+      child: SizedBox(
+        height: 118,
+        child: Stack(fit: StackFit.expand, children: [
+          ClipPath(
+            clipper: const ShapeBorderClipper(shape: CorteBorder(cut: AppCut.hero)),
+            child: FotoFundida(
+              hacia: Alignment.bottomCenter,
+              lleno: 0.6,
+              child: FotoFundida(
+                hacia: Alignment.centerLeft,
+                lleno: 0.75,
+                child: FotoDeEscena(foto, clave, alignment: const Alignment(0.4, -0.3)),
+              ),
+            ),
+          ),
+          Align(
+            alignment: Alignment.bottomLeft,
+            child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                  if (subtitulo != null) ...[
+                    Tx(subtitulo!,
+                        style: AppTheme.body(size: 12, color: AppColors.silver),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis),
+                    const SizedBox(height: 4),
+                  ],
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Tx(titulo.toUpperCase(), style: AppTheme.display(size: 30, spacing: 0.5), maxLines: 1),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(children: [
+                    SlashMark(color: skin.primary, width: 46, height: 4),
+                    const SizedBox(width: 5),
+                    SlashMark(color: skin.secondary.withValues(alpha: 0.85), width: 12, height: 4),
+                  ]),
+                ]),
+              ),
+              if (acciones != null) ...acciones!,
+            ]),
+          ),
+        ]),
+      ),
     );
   }
 }
@@ -140,7 +309,11 @@ class TarjetaDeOpcion extends StatelessWidget {
       opacity: activa ? 1 : 0.6,
       child: OctaCard(
         margin: const EdgeInsets.only(bottom: 10),
-        padding: escena == null ? const EdgeInsets.all(14) : EdgeInsets.zero,
+        padding: escena == null ? const EdgeInsets.all(14) : const EdgeInsets.all(13),
+        foto: escena,
+        fotoClave: fotoClave,
+        // La elegida, con el velo de su color: sigue siendo una.
+        fotoVelo: elegida ? fondo : null,
         color: elegida ? skin.primary : null,
         border: elegida ? skin.primary : (destacada && activa ? AppColors.gold.withValues(alpha: 0.7) : null),
         onTap: !activa
@@ -149,7 +322,7 @@ class TarjetaDeOpcion extends StatelessWidget {
                 Haptics.seleccion();
                 alElegir!();
               },
-        child: _conFoto(escena, fondo, Row(children: [
+        child: Row(children: [
           Container(
             width: 42,
             height: 42,
@@ -186,40 +359,7 @@ class TarjetaDeOpcion extends StatelessWidget {
             Icon(Icons.check, color: skin.onPrimary, size: 20)
           else if (activa && flecha)
             Icon(Icons.chevron_right, color: AppColors.muted.withValues(alpha: 0.8), size: 20),
-        ])),
-      ),
-    );
-  }
-
-  /// La fila de la tarjeta y, si hay [escena], la foto a la derecha: recortada
-  /// a la forma de la tarjeta y fundida con [fondo] hacia la izquierda.
-  Widget _conFoto(Escena? escena, Color fondo, Widget fila) {
-    final bool elegida = this.elegida;
-    if (escena == null) return fila;
-    // Un punto hacia dentro: el filo de la tarjeta sigue viéndose encima.
-    return Padding(
-      padding: const EdgeInsets.all(1),
-      child: ClipPath(
-      clipper: const ShapeBorderClipper(shape: CorteBorder()),
-      child: Stack(children: [
-        Positioned.fill(
-          child: Align(
-            alignment: Alignment.centerRight,
-            child: FractionallySizedBox(
-              widthFactor: 0.5,
-              heightFactor: 1,
-              child: FotoFundida(
-                hacia: Alignment.centerLeft,
-                child: FotoDeEscena(escena, fotoClave,
-                    // La elegida, con el velo de su color: sigue siendo una.
-                    color: elegida ? fondo : null,
-                    alignment: const Alignment(0.3, -0.2)),
-              ),
-            ),
-          ),
-        ),
-        Padding(padding: const EdgeInsets.all(13), child: fila),
-      ]),
+        ]),
       ),
     );
   }
@@ -626,6 +766,10 @@ class PanelCard extends StatelessWidget {
   final EdgeInsetsGeometry margin;
   final EdgeInsetsGeometry padding;
 
+  /// Una banda de foto bajo la cabecera: la escena de lo que cuenta el panel.
+  final Escena? foto;
+  final Object fotoClave;
+
   const PanelCard({
     super.key,
     required this.etiqueta,
@@ -636,6 +780,8 @@ class PanelCard extends StatelessWidget {
     this.trailing,
     this.margin = const EdgeInsets.only(bottom: AppSpace.md),
     this.padding = const EdgeInsets.fromLTRB(14, 12, 14, 14),
+    this.foto,
+    this.fotoClave = 0,
   });
 
   @override
@@ -688,6 +834,8 @@ class PanelCard extends StatelessWidget {
               ]),
               ),
             ),
+            if (foto case final Escena e)
+              Padding(padding: const EdgeInsets.symmetric(horizontal: 1), child: BandaDeFoto(e, clave: fotoClave)),
             Padding(
               padding: padding,
               child: Column(
@@ -1268,7 +1416,7 @@ class _CartelPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final double w = size.width, h = size.height;
-    const double caida = 26;
+    const double caida = _kCaidaDelCartel;
     final double medio = w / 2;
     canvas.drawPath(
       Path()
@@ -1299,6 +1447,21 @@ class _CartelPainter extends CustomPainter {
           colors: [Colors.black.withValues(alpha: 0), Colors.black.withValues(alpha: 0.30)],
         ).createShader(Offset.zero & size),
     );
+  }
+
+  @override
+  bool shouldRepaint(covariant _CartelPainter old) =>
+      old.izquierda != izquierda || old.derecha != derecha;
+}
+
+/// La raya de oro que parte el cartel: encima de las caras.
+class _RayaDelCartel extends CustomPainter {
+  const _RayaDelCartel();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double h = size.height, medio = size.width / 2;
+    const double caida = _kCaidaDelCartel;
     final Offset arriba = Offset(medio + caida, 0), abajo = Offset(medio - caida, h);
     canvas.drawLine(
       arriba,
@@ -1317,8 +1480,38 @@ class _CartelPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _CartelPainter old) =>
-      old.izquierda != izquierda || old.derecha != derecha;
+  bool shouldRepaint(covariant _RayaDelCartel old) => false;
+}
+
+/// Cuánto se inclina la raya del cartel, en puntos a cada lado del centro.
+const double _kCaidaDelCartel = 26;
+
+/// La mitad de un lado del cartel, cortada por la raya.
+class _MitadDelCartel extends CustomClipper<Path> {
+  final bool derecha;
+  const _MitadDelCartel(this.derecha);
+
+  @override
+  Path getClip(Size s) {
+    final double medio = s.width / 2;
+    const double c = _kCaidaDelCartel;
+    return derecha
+        ? (Path()
+          ..moveTo(medio + c, 0)
+          ..lineTo(s.width, 0)
+          ..lineTo(s.width, s.height)
+          ..lineTo(medio - c, s.height)
+          ..close())
+        : (Path()
+          ..moveTo(0, 0)
+          ..lineTo(medio + c, 0)
+          ..lineTo(medio - c, s.height)
+          ..lineTo(0, s.height)
+          ..close());
+  }
+
+  @override
+  bool shouldReclip(covariant _MitadDelCartel old) => old.derecha != derecha;
 }
 
 /// Una esquina del cartel.
@@ -1420,12 +1613,9 @@ class FightPoster extends StatelessWidget {
         child: Stack(children: [
         // Las caras de los dos, hacia el centro y fundidas con su color: los
         // nombres, en los lados, quedan sobre el color liso.
-        Positioned.fill(
-          child: Row(children: [
-            Expanded(child: _CaraDelCartel(f: tu, derecha: false)),
-            Expanded(child: _CaraDelCartel(f: rival, derecha: true)),
-          ]),
-        ),
+        Positioned.fill(child: _CaraDelCartel(f: tu, derecha: false)),
+        Positioned.fill(child: _CaraDelCartel(f: rival, derecha: true)),
+        const Positioned.fill(child: CustomPaint(painter: _RayaDelCartel())),
         Padding(
           padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
@@ -1488,21 +1678,30 @@ class _CaraDelCartel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, caja) {
-      final double lado = caja.maxHeight.isFinite ? caja.maxHeight : 120;
+      final double alto = caja.maxHeight.isFinite ? caja.maxHeight : 120;
+      final double medio = caja.maxWidth / 2;
+      final double ancho = math.min(medio + _kCaidaDelCartel, alto * 1.2);
       final Widget img = imagenDeApp(context, rutaDeCaraDePeleador(f.name),
-          ancho: lado, alto: lado, alignment: const Alignment(0, -0.6));
-      return Align(
-        alignment: derecha ? Alignment.centerLeft : Alignment.centerRight,
-        child: SizedBox(
-          width: lado,
-          height: lado,
-          child: FotoFundida(
-            hacia: derecha ? Alignment.centerRight : Alignment.centerLeft,
-            fuerza: 0.5,
-            // El rival, volteado: los dos se miran.
-            child: derecha ? Transform.flip(flipX: true, child: img) : img,
+          ancho: ancho, alto: alto, alignment: const Alignment(0, -0.5));
+      // Pegada a la raya y recortada por ella: las dos caras se tocan en el
+      // centro y se van apagando hacia los nombres.
+      return ClipPath(
+        clipper: _MitadDelCartel(derecha),
+        child: Stack(children: [
+          Positioned(
+            top: 0,
+            bottom: 0,
+            width: ancho,
+            left: derecha ? medio - _kCaidaDelCartel : medio + _kCaidaDelCartel - ancho,
+            child: FotoFundida(
+              hacia: derecha ? Alignment.centerRight : Alignment.centerLeft,
+              fuerza: 0.95,
+              lleno: 0.55,
+              // El rival, volteado: los dos se miran.
+              child: derecha ? Transform.flip(flipX: true, child: img) : img,
+            ),
           ),
-        ),
+        ]),
       );
     });
   }

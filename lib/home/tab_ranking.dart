@@ -465,6 +465,9 @@ extension _TabRanking on _HomeScreenState {
       cut: AppCut.hero,
       padding: const EdgeInsets.all(14),
       border: AppColors.gold.withValues(alpha: 0.55),
+      // El campeón, con su cara.
+      fotoRuta: rutaDeCaraDePeleador(c.fighterName),
+      fotoAncho: 0.42,
       onTap: ficha == null ? null : () => _abrirFichaPeleador(ficha, liga),
       child: Row(children: [
         const Icon(Icons.emoji_events, color: AppColors.gold, size: 36),
@@ -504,6 +507,8 @@ extension _TabRanking on _HomeScreenState {
             child: Tx(p.rank > 15 ? 'NR' : '#${p.rank}',
                 style: AppTheme.stat(size: 15, color: soyYo ? AppTheme.skin.ink : AppColors.muted)),
           ),
+          CaraDePersona(p.name, tam: 32, color: soyYo ? AppTheme.skin.ink : AppColors.silver, peleador: true),
+          const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Tx(p.name,
@@ -541,9 +546,17 @@ extension _TabRanking on _HomeScreenState {
         );
 
     _abrirPagina('Ficha', [
-      Tx(p.name.toUpperCase(), style: AppTheme.display(size: 24)),
-      if (p.nickname.isNotEmpty)
-        Tx('"${p.nickname}"', style: AppTheme.body(size: 12.5, color: AppColors.silver)),
+      Row(children: [
+        FighterMark(p.name, color: soyYo ? AppTheme.skin.ink : AppColors.silver, size: 64, foto: true),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Tx(p.name.toUpperCase(), style: AppTheme.display(size: 24)),
+            if (p.nickname.isNotEmpty)
+              Tx('"${p.nickname}"', style: AppTheme.body(size: 12.5, color: AppColors.silver)),
+          ]),
+        ),
+      ]),
       const SizedBox(height: 2),
       Tx('$puesto en ${liga.siglas}  ·  ${p.age} años  ·  ${nombrePeso(p.weightClass)}',
           style: AppTheme.body(size: 12, color: AppColors.muted)),

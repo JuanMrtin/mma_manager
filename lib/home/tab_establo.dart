@@ -90,6 +90,8 @@ extension _TabEstablo on _HomeScreenState {
     return PanelCard(
       key: const Key('panelVestuario'),
       etiqueta: 'Vestuario',
+      foto: Escena.entreno,
+      fotoClave: 1,
       icono: Icons.diversity_3,
       extra: traducir(estadoDeLaQuimica(q)),
       children: [

@@ -1,6 +1,7 @@
 // El arranque: del icono que pinta Android al inicio, sin corte. El emblema está
-// donde lo deja la pantalla nativa, coge impulso, golpea (la tinta se abre en
-// octógono y deja ver el fuego) y se va a su sitio; entonces entran el título y
+// donde lo deja la pantalla nativa, a oscuras; se enciende un foco sobre él,
+// coge impulso, golpea (un fogonazo con chispas, y la noche se abre en octógono
+// con filo de acero y luz y deja ver el pabellón) y se va a su sitio; entonces entran el título y
 // los botones. Una sola pasada, se salta tocando y, con "reducir movimiento", no
 // hay animación.
 import 'dart:math' as math;
@@ -162,7 +163,8 @@ class _ArranqueState extends State<Arranque> with TickerProviderStateMixin {
                   child: CustomPaint(
                     painter: _TelonDeTinta(
                       abre: _tramo(_golpe, 0.66, Curves.easeOutCubic),
-                      estalla: _c.value < _golpe ? 0 : _tramo(_golpe, 0.56, Curves.easeOut),
+                      estalla: _c.value < _golpe ? 0 : _tramo(_golpe, 0.60, Curves.easeOut),
+                      foco: _tramo(0.0, 0.24, Curves.easeOut),
                       centro: centro,
                     ),
                   ),
@@ -184,67 +186,142 @@ class _ArranqueState extends State<Arranque> with TickerProviderStateMixin {
   }
 }
 
-/// La tinta, que se abre en octógono desde el golpe, con el canto de oro, y el
-/// estallido de detrás del puño.
+/// La noche del arranque: negro como la pantalla nativa, con el foco que se
+/// enciende sobre el emblema; al golpe, el fogonazo y las chispas, y la noche
+/// que se abre en octógono con filo de acero y luz.
 class _TelonDeTinta extends CustomPainter {
   final double abre;
   final double estalla;
+  final double foco;
   final Offset centro;
-  const _TelonDeTinta({required this.abre, required this.estalla, required this.centro});
+  const _TelonDeTinta({required this.abre, required this.estalla, required this.foco, required this.centro});
+
+  /// El negro de la pantalla nativa (android/.../values/colors.xml).
+  static const Color noche = Color(0xFF0B0B0C);
+  static const Color _luz = Color(0xFFFFF1C9);
+  static const Color _acero = Color(0xFF2B2B30);
 
   @override
   void paint(Canvas canvas, Size s) {
     final double maximo = s.longestSide * 1.15;
     if (abre < 1) {
       final Path tinta = Path()..addRect(Offset.zero & s);
+      final double r = maximo * abre;
       if (abre <= 0) {
-        canvas.drawPath(tinta, Paint()..color = AppColors.bg);
+        canvas.drawPath(tinta, Paint()..color = noche);
       } else {
-        // Rellenos con hueco, sin combinar trazados ni trazos gordos: barato para
-        // la GPU de cualquier móvil.
-        final double r = maximo * abre, canto = 22 * (1 - abre) + 4;
+        // Rellenos con hueco, sin combinar trazados: barato para cualquier GPU.
         canvas.drawPath(
           tinta
             ..addPath(Marca.octogono(centro, r), Offset.zero)
             ..fillType = PathFillType.evenOdd,
-          Paint()..color = AppColors.bg,
+          Paint()..color = noche,
+        );
+      }
+      // El foco: un cono de luz cálida desde arriba hasta el emblema, que se
+      // apaga cuando la noche se abre.
+      final double luz = foco * (1 - abre);
+      if (luz > 0) {
+        final double arriba = 0, abajo = centro.dy + 150;
+        final Path cono = Path()
+          ..moveTo(centro.dx - 46, arriba)
+          ..lineTo(centro.dx + 46, arriba)
+          ..lineTo(centro.dx + 190, abajo)
+          ..lineTo(centro.dx - 190, abajo)
+          ..close();
+        canvas.drawPath(
+          cono,
+          Paint()
+            ..shader = LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                _luz.withValues(alpha: 0.22 * luz),
+                _luz.withValues(alpha: 0.10 * luz),
+                _luz.withValues(alpha: 0),
+              ],
+              stops: const [0, 0.62, 1],
+            ).createShader(Rect.fromLTRB(0, arriba, s.width, abajo)),
+        );
+        // Donde cae, en el suelo: una elipse de luz.
+        canvas.save();
+        canvas.translate(centro.dx, centro.dy + 140);
+        canvas.scale(1, 0.18);
+        canvas.drawCircle(
+          Offset.zero,
+          170,
+          Paint()
+            ..shader = RadialGradient(colors: [_luz.withValues(alpha: 0.22 * luz), _luz.withValues(alpha: 0)])
+                .createShader(Rect.fromCircle(center: Offset.zero, radius: 170)),
+        );
+        canvas.restore();
+      }
+      if (abre > 0) {
+        // El filo: acero y un hilo de luz, que se adelgaza al abrirse.
+        final double canto = 18 * (1 - abre) + 5;
+        canvas.drawPath(
+          Path()
+            ..addPath(Marca.octogono(centro, r + canto * 0.6), Offset.zero)
+            ..addPath(Marca.octogono(centro, r), Offset.zero)
+            ..fillType = PathFillType.evenOdd,
+          Paint()..color = _acero.withValues(alpha: 1 - abre * 0.6),
         );
         canvas.drawPath(
           Path()
             ..addPath(Marca.octogono(centro, r), Offset.zero)
-            ..addPath(Marca.octogono(centro, math.max(0, r - canto)), Offset.zero)
+            ..addPath(Marca.octogono(centro, math.max(0, r - 3)), Offset.zero)
             ..fillType = PathFillType.evenOdd,
-          Paint()..color = AppColors.gold.withValues(alpha: 1 - abre),
+          Paint()..color = _luz.withValues(alpha: 1 - abre),
+        );
+        canvas.drawPath(
+          Path()
+            ..addPath(Marca.octogono(centro, math.max(0, r - 3)), Offset.zero)
+            ..addPath(Marca.octogono(centro, math.max(0, r - 3 - canto)), Offset.zero)
+            ..fillType = PathFillType.evenOdd,
+          Paint()..color = AppColors.gold.withValues(alpha: 0.35 * (1 - abre)),
         );
       }
     }
     if (estalla > 0 && estalla < 1) {
-      for (final (double r, Color c) in [
-        (1.0, Marca.tinta),
-        (0.92, AppColors.gold),
-        (0.74, const Color(0xFFFF3427)),
-      ]) {
-        canvas.drawPath(
-          _estallido(centro, (120 + 120 * estalla) * r),
-          Paint()..color = c.withValues(alpha: 1 - estalla * estalla),
+      // El fogonazo: luz de oro que crece y se apaga.
+      final double radio = 110 + 200 * estalla;
+      canvas.drawCircle(
+        centro,
+        radio,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              _luz.withValues(alpha: 0.85 * (1 - estalla)),
+              AppColors.gold.withValues(alpha: 0.45 * (1 - estalla)),
+              AppColors.gold.withValues(alpha: 0),
+            ],
+            stops: const [0, 0.35, 1],
+          ).createShader(Rect.fromCircle(center: centro, radius: radio)),
+      );
+      // Las chispas: salen disparadas, siempre las mismas.
+      final math.Random azar = math.Random(11);
+      final double vida = 1 - estalla;
+      for (int i = 0; i < 26; i++) {
+        final double a = azar.nextDouble() * math.pi * 2;
+        final double v = 120 + azar.nextDouble() * 260;
+        final double d = 70 + v * Curves.easeOut.transform(estalla);
+        final Offset o = centro + Offset(math.cos(a), math.sin(a)) * d;
+        final Offset cola = centro + Offset(math.cos(a), math.sin(a)) * math.max(70, d - 26 * vida);
+        canvas.drawLine(
+          cola,
+          o,
+          Paint()
+            ..color = Color.lerp(_luz, Marca.brasa, azar.nextDouble())!.withValues(alpha: vida)
+            ..strokeWidth = 1.2 + azar.nextDouble() * 1.8
+            ..strokeCap = StrokeCap.round,
         );
       }
     }
   }
 
-  static Path _estallido(Offset c, double r) {
-    final p = Path();
-    for (int i = 0; i < 28; i++) {
-      final double radio = (i.isEven ? r : r * 0.66) * (i % 4 == 0 ? 1.14 : 1);
-      final double a = math.pi * i / 14 + 0.07;
-      final o = Offset(c.dx + radio * math.cos(a), c.dy + radio * math.sin(a));
-      i == 0 ? p.moveTo(o.dx, o.dy) : p.lineTo(o.dx, o.dy);
-    }
-    return p..close();
-  }
-
   @override
-  bool shouldRepaint(covariant _TelonDeTinta o) => o.abre != abre || o.estalla != estalla || o.centro != centro;
+  bool shouldRepaint(covariant _TelonDeTinta o) =>
+      o.abre != abre || o.estalla != estalla || o.foco != foco || o.centro != centro;
 }
 
 /// Entra desde [de] hasta [a] de la secuencia: desde un lado ([lado]) o desde

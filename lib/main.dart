@@ -921,7 +921,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
   Widget _menu(Animation<double> t, bool acabado) {
     final bool hay = _hasSave && _summary != null;
     return Stack(fit: StackFit.expand, children: [
-        const FondoMarca(foco: Alignment(0, -0.42)),
+        const FondoMarca(foco: Alignment(0, -0.42), noche: true),
         if (!_loading)
           SafeArea(
             child: Padding(
@@ -963,7 +963,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                           CtaButton(
                             label: hay ? (_loadingGame ? 'Cargando' : 'Continuar partida') : 'Nueva partida',
                             icon: Icons.play_arrow,
-                            color: AppColors.gold,
+                            color: AppColors.oroLogo,
                             onColor: Marca.tinta,
                             onPressed: hay ? (_loadingGame ? null : _loadGame) : _startNewGame,
                           ),
@@ -1032,33 +1032,15 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                 // Hasta que llega volando, su sitio está vacío.
                 child: acabado ? Emblema(lado: lado) : null,
               ),
-              const SizedBox(height: 10),
-              // La marca se escribe siempre así, con sus mayúsculas: BeStar MMA.
-              Semantics(
-                header: true,
-                label: 'BeStar MMA',
-                child: ExcludeSemantics(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        EntraEnArranque(
-                            t: t, de: 0.62, a: 0.80, lado: -420, child: const TituloMarca('BeStar', size: 66, spacing: 0)),
-                        const SizedBox(width: 14),
-                        EntraEnArranque(
-                            t: t,
-                            de: 0.70,
-                            a: 0.88,
-                            lado: 420,
-                            child: const TituloMarca('MMA', size: 66, color: Marca.oro, spacing: 0)),
-                      ]),
-                    ),
-                  ),
-                ),
+              const SizedBox(height: 6),
+              // El nombre, con su logo: entra desde abajo cuando el puño ya está.
+              EntraEnArranque(
+                t: t,
+                de: 0.62,
+                a: 0.88,
+                sube: 380,
+                child: LogoDelNombre(ancho: math.min(caja.maxWidth - 20, lado * 1.45)),
               ),
-              const SizedBox(height: 10),
-              EntraEnArranque(t: t, de: 0.80, a: 0.94, lado: -460, child: const CintaMarca('DE AMATEUR AL CINTURÓN', size: 15)),
             ]),
           ),
         ),
@@ -1463,7 +1445,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         backgroundColor: AppColors.bg,
         body: FondoMarca(
           foco: const Alignment(0, -1.15),
-          piel: AppColors.cageRed,
+          noche: true,
           child: SafeArea(
           child: Column(children: [
             _cabecera(),
@@ -4079,7 +4061,7 @@ class _FightScreenState extends State<FightScreen>
                   label: 'Que suene la campana',
                   icon: Icons.notifications_active,
                   sonido: Sfx.bell,
-                  color: AppColors.gold,
+                  color: AppColors.oroLogo,
                   onColor: Marca.tinta,
                   onPressed: () {
                     Haptics.confirma();
@@ -4588,7 +4570,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ]),
             ),
             const SizedBox(height: 22),
-            Center(child: Tx('$kNombreDelJuego 1.0.0', style: AppTheme.body(size: 11.5, color: AppColors.faint))),
+            const Center(child: LogoDelNombre(ancho: 150)),
+            const SizedBox(height: 4),
+            Center(child: Tx('1.0.0', style: AppTheme.body(size: 11.5, color: AppColors.faint))),
           ],
         ),
       ),

@@ -47,6 +47,10 @@ class AppColors {
   /// Oro de cinturón: títulos, dinero y estatus.
   static const gold = Color(0xFFFFC21F);
 
+  /// El amarillo del logo (las letras de «MMA»): los botones principales de la
+  /// marca, los que no llevan el color de la promotora.
+  static const oroLogo = Color(0xFFF7CE50);
+
   /// Sumisiones y todo lo que pasa en el suelo.
   static const violet = Color(0xFFB07CFF);
 

@@ -23,9 +23,12 @@ extension _TabGym on _HomeScreenState {
       // Con el tutorial, todo montado: así se puede enfocar lo de más abajo.
       cacheExtent: Tutorial.instancia.activo ? 6000 : null,
       children: [
-        AppTheme.screenHeader(
+        CabeceraConFoto(
           enCamp ? 'Training camp' : 'Gimnasio',
-          subtitle: enCamp
+          // En el campamento, el peleador en guardia; si no, el gimnasio.
+          foto: enCamp ? Escena.guardia : Escena.entreno,
+          clave: enCamp ? 5 : 2,
+          subtitulo: enCamp
               ? 'Quedan ${semanas * 2} días para la pelea'
               : (m.currentGym?.name ??
                   (esCobraKai(m.playerGym?.name)

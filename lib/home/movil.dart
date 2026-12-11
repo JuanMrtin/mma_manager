@@ -923,6 +923,8 @@ extension _Movil on _HomeScreenState {
         PanelCard(
           key: const ValueKey('pe-legado'),
           etiqueta: 'Tu legado',
+          foto: Escena.historia,
+          fotoClave: 1,
           icono: Icons.history_edu,
           children: [
             for (final h in e.historial.reversed)
@@ -1589,7 +1591,7 @@ extension _Movil on _HomeScreenState {
       OctaCard(
         padding: const EdgeInsets.all(14),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Tx(kNombreDelJuego, style: AppTheme.display(size: 20)),
+          const LogoDelNombre(ancho: 190),
           const SizedBox(height: 6),
           Tx(
               'Hecho en España, entre semana y a deshoras. Diseñado, escrito y probado a golpes en un '

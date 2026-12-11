@@ -21,6 +21,7 @@ import 'theme/app_theme.dart';
 import 'theme/promo_skin.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/glow_bar.dart';
+import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/anim.dart';
 import 'widgets/tx.dart';
@@ -768,7 +769,7 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
                 tooltip: traducir('Volver sin decidir'),
               ),
               const SizedBox(width: 4),
-              Expanded(child: AppTheme.screenHeader('Mesa de negociación', subtitle: _liga.name)),
+              Expanded(child: CabeceraConFoto('Mesa de negociación', foto: Escena.firma, clave: 2, subtitulo: _liga.name)),
             ]),
             _cabecera(),
             if (abierta) ...[

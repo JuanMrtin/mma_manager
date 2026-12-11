@@ -18,7 +18,7 @@ extension _GimnasioDelEntrenador on _HomeScreenState {
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 24),
         cacheExtent: Tutorial.instancia.activo ? 6000 : null,
         children: [
-          AppTheme.screenHeader('Tu gimnasio', subtitle: '$sitio · ${m.base.ciudad}'),
+          CabeceraConFoto('Tu gimnasio', foto: Escena.entreno, clave: 0, subtitulo: '$sitio · ${m.base.ciudad}'),
           _resumenDelGimnasio(),
           if (m.puedesDarSesionExtra)
             BotonDeAnuncio(

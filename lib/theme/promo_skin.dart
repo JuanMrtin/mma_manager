@@ -23,9 +23,9 @@ class PromoSkin {
 
   const PromoSkin._(this.primary, this.secondary, this.onPrimary, this.ink);
 
-  /// Sin carrera activa (menú, creación de personaje): el rojo de la jaula.
+  /// Sin carrera activa (menú, creación de personaje): el amarillo del logo.
   static const brand = PromoSkin._(
-      AppColors.cageRed, AppColors.gold, Colors.white, Color(0xFFFF5A68));
+      AppColors.oroLogo, AppColors.gold, Color(0xFF14060A), AppColors.oroLogo);
 
   static final ValueNotifier<PromoSkin> notifier = ValueNotifier(brand);
 

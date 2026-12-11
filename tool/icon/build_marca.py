@@ -1,5 +1,6 @@
-"""El puño del icono, con fondo transparente, para el inicio del juego, y el
-emblema entero para la pantalla de arranque de Android e iOS.
+"""El emblema (el puño en la jaula de oro), recortado de `emblema_fuente.jpg`,
+para el inicio del juego, y el mismo emblema para la pantalla de arranque de
+Android e iOS.
 
 Uso, desde la raíz:  python -X utf8 tool/icon/build_marca.py
 """
@@ -9,38 +10,25 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import arte  # noqa: E402
+import emblema_fuente  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[2]
 
 
 def main():
-    f = RAIZ / 'assets/marca/puno.png'
+    # El de `Emblema` (lib/theme/marca.dart): el octógono de vértice a vértice.
+    f = RAIZ / 'assets/marca/emblema.webp'
     f.parent.mkdir(parents=True, exist_ok=True)
-    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">'
-           f'{arte.defs()}{arte.capa_puno(.9)}</svg>')
-    arte.pintar(svg, f)
-    Image.open(f).convert('RGBA').resize((640, 640), Image.LANCZOS).save(f, optimize=True)
+    emblema_fuente.recorte(768).save(f, 'WEBP', quality=92, method=6)
     print(f, f.stat().st_size)
 
-    # El emblema, con el mismo dibujo que `Emblema` (lib/theme/marca.dart): 176 dp
-    # dentro de los 288 que pide Android 12 (se ve el círculo de 192).
+    # El de arranque, a la misma medida que `Emblema`: 176 dp dentro de los 288
+    # que pide Android 12 (se ve el círculo de 192).
     px = 1152
-    c, r = px / 2, 176 * 4 / 2
-    e = 2 * r * 1.02 / 1024
-    rayos = arte.rayos(c, c, 12, r * .82, '#ffffff', .5)
-    emblema = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{px}" height="{px}" viewBox="0 0 {px} {px}">{arte.defs()}'
-        f'<clipPath id="o"><polygon points="{arte.octogono(c, c, r * .815)}"/></clipPath>'
-        f'<polygon points="{arte.octogono(c, c, r)}" fill="{arte.TINTA}"/>'
-        f'<polygon points="{arte.octogono(c, c, r * .95)}" fill="url(#oro)"/>'
-        f'<polygon points="{arte.octogono(c, c, r * .855)}" fill="{arte.TINTA}"/>'
-        f'<polygon points="{arte.octogono(c, c, r * .815)}" fill="url(#sol)"/><g clip-path="url(#o)">{rayos}</g>'
-        f'<g transform="translate({c - 512 * e} {c - 512 * e}) scale({e})">{arte.capa_puno(.9)}</g></svg>')
-    g = RAIZ / 'build/emblema.png'
-    g.parent.mkdir(exist_ok=True)
-    arte.pintar(emblema, g, px, px)
-    im = Image.open(g).convert('RGBA')
+    r = 176 * 4 / 2
+    im = Image.new('RGBA', (px, px), (0, 0, 0, 0))
+    lado = int(2 * r)
+    im.alpha_composite(emblema_fuente.recorte(lado), ((px - lado) // 2, (px - lado) // 2))
     for nombre, factor in {'mdpi': 1, 'hdpi': 1.5, 'xhdpi': 2, 'xxhdpi': 3, 'xxxhdpi': 4}.items():
         carpeta = RAIZ / f'android/app/src/main/res/drawable-{nombre}'
         carpeta.mkdir(exist_ok=True)

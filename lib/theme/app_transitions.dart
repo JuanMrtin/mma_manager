@@ -1,6 +1,6 @@
 // Transiciones de página: el corte. La pantalla nueva entra barrida por una
-// diagonal de tinta con canto de oro, como el corte del cartel, y la que se
-// queda debajo se hunde y se oscurece. Es corta a propósito: el juego se navega
+// diagonal de acero con un hilo de luz de oro, la del foco del pabellón, y su
+// canto proyecta sombra; la que se queda debajo se hunde a negro. Es corta a propósito: el juego se navega
 // mucho. Al volver, el barrido va al revés.
 //
 // Respeta "reducir movimiento": con la accesibilidad activada solo hay un
@@ -8,7 +8,6 @@
 import 'package:flutter/material.dart';
 
 import 'app_theme.dart';
-import 'marca.dart';
 
 class CortePageTransitionsBuilder extends PageTransitionsBuilder {
   const CortePageTransitionsBuilder();
@@ -86,7 +85,7 @@ class _Sombra extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size s) =>
-      canvas.drawRect(Offset.zero & s, Paint()..color = Colors.black.withValues(alpha: 0.45 * d));
+      canvas.drawRect(Offset.zero & s, Paint()..color = Colors.black.withValues(alpha: 0.6 * d));
 
   @override
   bool shouldRepaint(covariant _Sombra o) => o.d != d;
@@ -122,27 +121,53 @@ class _Barrido extends CustomClipper<Path> {
   bool shouldReclip(covariant _Barrido o) => o.v != v;
 }
 
-/// El filo: tinta, oro y tinta.
+/// El filo: acero, con un hilo de luz de oro que brilla, y la sombra que su
+/// canto echa sobre la pantalla que entra.
 class _Filo extends CustomPainter {
   final double v;
   const _Filo(this.v);
 
+  static const Color _acero = Color(0xFF2B2B30);
+  static const Color _luz = Color(0xFFFFF1C9);
+
   @override
   void paint(Canvas canvas, Size s) {
     final double caida = s.height * 0.22, x = _x(s, v);
-    for (final (double dx, double ancho, Color c) in [
-      (0.0, 26.0, Marca.tinta),
-      (-2.0, 6.0, AppColors.gold),
-      (-15.0, 3.0, AppColors.gold.withValues(alpha: 0.55)),
-    ]) {
-      canvas.drawLine(
-        Offset(x + dx, 0),
-        Offset(x - caida + dx, s.height),
-        Paint()
-          ..color = c
-          ..strokeWidth = ancho,
-      );
-    }
+    Offset a(double dx) => Offset(x + dx, 0);
+    Offset b(double dx) => Offset(x - caida + dx, s.height);
+    // La sombra del canto, sobre la que entra (a la derecha del corte).
+    const double sombra = 70;
+    canvas.drawPath(
+      Path()
+        ..moveTo(x, 0)
+        ..lineTo(x + sombra, 0)
+        ..lineTo(x - caida + sombra, s.height)
+        ..lineTo(x - caida, s.height)
+        ..close(),
+      Paint()
+        ..shader = LinearGradient(
+          colors: [Colors.black.withValues(alpha: 0.55), Colors.black.withValues(alpha: 0)],
+        ).createShader(Rect.fromLTWH(x - caida * 0.5, 0, sombra, s.height)),
+    );
+    // El acero.
+    canvas.drawLine(a(0), b(0), Paint()
+      ..color = _acero
+      ..strokeWidth = 16);
+    canvas.drawLine(a(-7), b(-7), Paint()
+      ..color = const Color(0xFF5A5A62)
+      ..strokeWidth = 1.5);
+    // El hilo de luz y su halo.
+    canvas.drawLine(a(3), b(3), Paint()
+      ..color = AppColors.gold.withValues(alpha: 0.75)
+      ..strokeWidth = 7
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6));
+    canvas.drawLine(a(3), b(3), Paint()
+      ..color = _luz
+      ..strokeWidth = 2.2);
+    // Una ascua detrás, en la que se va.
+    canvas.drawLine(a(-16), b(-16), Paint()
+      ..color = AppColors.gold.withValues(alpha: 0.35)
+      ..strokeWidth = 2);
   }
 
   @override

@@ -496,7 +496,7 @@ class _PaquetesScreenState extends State<PaquetesScreen> {
                       label: 'APLICAR A MI PARTIDA',
                       icon: Icons.refresh,
                       height: 48,
-                      color: AppColors.gold,
+                      color: AppColors.oroLogo,
                       onColor: Marca.tinta,
                       onPressed: _ocupado
                           ? null

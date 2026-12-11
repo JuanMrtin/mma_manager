@@ -109,7 +109,13 @@ lo que se gana. Oswald cursiva para titulares y Roboto para el texto.
 - **Relleno de los botones:** `AppTheme.relieve` (luz arriba, canto abajo). Barra de
   abajo: `CeldaNav`; rótulo de promotora u oficio: `RotuloInclinado`.
 - **Contraste:** `test/aspecto_test.dart` mide el texto sobre cada superficie y el botón
-  de cada promotora. El puño se genera con `tool/icon/build_marca.py`.
+  de cada promotora.
+- **Emblema y nombre:** el emblema (el puño con guantilla en la jaula de oro) sale de
+  `tool/icon/emblema_fuente.jpg`: `build_marca.py` (el del juego y el de arranque),
+  `build_icon.py` (iconos de Android, iOS, web y tienda) y `build_feature.py` (gráfico de
+  Google Play). Donde salga el nombre del juego, `LogoDelNombre` (`assets/marca/logo_nombre.webp`).
+  El inicio y la creación van en `FondoMarca(noche: true)`: el pabellón en grises. Los botones
+  de la marca, en `AppColors.oroLogo` (el amarillo de «MMA»); los de la promotora, con su piel.
 
 - **Colores:** siempre `AppColors` (`lib/theme/app_theme.dart`). `MmaColors` son
   alias históricos; en código nuevo se usa `AppColors`.

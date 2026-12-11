@@ -271,7 +271,7 @@ class _TiendaScreenState extends State<TiendaScreen> {
             label: c.comprando == a ? 'Un momento' : (precio ?? 'No disponible'),
             icon: precio == null ? null : Icons.shopping_bag,
             height: 42,
-            color: a.permanente || a.esPack ? AppColors.gold : null,
+            color: a.permanente || a.esPack ? AppColors.oroLogo : null,
             onColor: a.permanente || a.esPack ? AppColors.bg : null,
             onPressed: precio == null || c.comprando != null ? null : () => c.comprar(a),
           ),

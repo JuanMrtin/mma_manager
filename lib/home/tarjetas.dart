@@ -53,7 +53,7 @@ extension _Tarjetas on _HomeScreenState {
           label: AdService.etiqueta(rewardLabel),
           icon: Icons.play_circle_outline,
           height: 44,
-          color: AppColors.gold,
+          color: AppColors.oroLogo,
           onColor: AppColors.bg,
           sonido: Sfx.coin,
           onPressed: () => AdService.showRewarded(
@@ -135,6 +135,8 @@ extension _Tarjetas on _HomeScreenState {
                         : 'Oferta de liga';
     return PanelCard(
       etiqueta: etiqueta,
+      foto: Escena.firma,
+      fotoClave: 1,
       icono: esGrande ? Icons.workspace_premium : Icons.assignment,
       acento: esGrande ? AppColors.gold : colorLiga.ink,
       children: [
@@ -624,6 +626,8 @@ extension _Tarjetas on _HomeScreenState {
     final String? rival = gp.rivalDe(m.currentFighter.name);
     return PanelCard(
       etiqueta: '$nombre ${gp.ano}',
+      foto: Escena.golpe,
+      fotoClave: 3,
       icono: Icons.emoji_events,
       acento: AppColors.gold,
       padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),

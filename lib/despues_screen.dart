@@ -1135,6 +1135,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
     return _lista(key: const Key('listaMesa'), [
       TutorialAncla(AnclaTutorial.mesaCredibilidad, margen: kMargenDeTarjeta, child: PanelCard(
         etiqueta: 'Tu mesa',
+        foto: Escena.prensa,
+        fotoClave: 1,
         icono: Icons.mic,
         extra: _siglas(mesa.cadena),
         children: [
@@ -1526,6 +1528,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
     return PanelCard(
       key: const Key('semanaDePelea'),
       etiqueta: 'Semana de pelea',
+      foto: Escena.prensa,
+      fotoClave: 2,
       icono: Icons.campaign,
       children: [
         fila('Rueda de prensa', '${traducir('Cuesta')} ${fmtDinero(costeDeLaRuedaDePrensa(p.prestigio))}; vende un 12% más.',
@@ -1883,6 +1887,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
     return PanelCard(
       key: const Key('tuHijoQuierePelear'),
       etiqueta: 'Tu hijo quiere pelear',
+      foto: Escena.entreno,
+      fotoClave: 3,
       icono: Icons.family_restroom,
       acento: AppColors.gold,
       children: [
@@ -1972,6 +1978,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
     return PanelCard(
       key: const Key('legado'),
       etiqueta: 'Tu legado',
+      foto: Escena.historia,
+      fotoClave: 2,
       icono: Icons.history_edu,
       acento: AppColors.gold,
       children: [
@@ -2136,6 +2144,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
     return PanelCard(
       key: const Key('proximoEvento'),
       etiqueta: 'El cartel',
+      foto: Escena.careo,
+      fotoClave: 3,
       icono: Icons.event,
       extra: '${p.cartel.length}/$kPeleasPorCartel',
       children: [
@@ -2527,6 +2537,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
       l.add(PanelCard(
         key: const Key('esNocheDeEvento'),
         etiqueta: 'Noche de evento',
+        foto: Escena.pabellon,
+        fotoClave: 3,
         icono: Icons.stadium,
         acento: AppColors.danger,
         children: [
@@ -2543,6 +2555,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
       l.add(PanelCard(
         key: const Key('eventoProgramado'),
         etiqueta: 'Tu próximo evento',
+        foto: Escena.pabellon,
+        fotoClave: 1,
         icono: Icons.event_available,
         acento: AppTheme.skin.ink,
         extra: m.diasParaElEvento == 0 ? traducir('hoy') : '${m.diasParaElEvento} ${traducir('días')}',
@@ -3909,6 +3923,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
     return PanelCard(
       key: const Key('viajesDeOjeo'),
       etiqueta: 'Viajes de ojeo',
+      foto: Escena.entreno,
+      fotoClave: 2,
       icono: Icons.flight,
       children: [
         Tx(

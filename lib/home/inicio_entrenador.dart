@@ -103,6 +103,8 @@ extension _InicioEntrenador on _HomeScreenState {
       child: PanelCard(
         key: const Key('gimnasioDeLaSemana'),
         etiqueta: 'Esta semana',
+        foto: Escena.entreno,
+        fotoClave: 3,
         icono: Icons.fitness_center,
         extra: '${1 + establo.length}',
         margin: EdgeInsets.zero,

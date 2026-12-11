@@ -106,6 +106,8 @@ extension _TabInicio on _HomeScreenState {
         PanelCard(
           key: const Key('nocheDeEventoEnElGimnasio'),
           etiqueta: 'Noche de evento',
+          foto: Escena.pabellon,
+          fotoClave: 1,
           icono: Icons.stadium,
           acento: AppColors.danger,
           children: [
@@ -557,6 +559,8 @@ extension _TabInicio on _HomeScreenState {
       final bool pendiente = p != null && p.pendiente != DecisionDePeso.ninguna;
       return PanelCard(
         etiqueta: 'Día de pelea',
+        foto: Escena.guardia,
+        fotoClave: 7,
         icono: Icons.sports_mma,
         acento: AppColors.danger,
         children: [
@@ -733,6 +737,8 @@ extension _TabInicio on _HomeScreenState {
       return PanelCard(
         key: const Key('panelDelGimnasio'),
         etiqueta: 'El gimnasio',
+        foto: Escena.entreno,
+        fotoClave: widget.manager.month,
         icono: Icons.fitness_center,
         children: [
           Tx(
@@ -761,6 +767,8 @@ extension _TabInicio on _HomeScreenState {
     final skills = _selectedSubSkills;
     return PanelCard(
       etiqueta: 'Entrenamiento',
+      foto: Escena.entreno,
+      fotoClave: widget.manager.month,
       icono: Icons.fitness_center,
       children: [
         _resumenSeleccion(
