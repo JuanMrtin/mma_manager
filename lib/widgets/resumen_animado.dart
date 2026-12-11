@@ -4319,6 +4319,35 @@ class _Escena extends CustomPainter {
     }
   }
 
+  /// La cara: el tono de la piel, la sombra que entra en degradado desde el
+  /// lado contrario a los focos, el filo de la luz de contra en ese borde y el
+  /// velo de los focos. Todo suave: con [_sombrear] (la forma corrida en
+  /// escalones), los salientes pequeños de la nariz y los labios se repetían.
+  static void _sombrearCara(Canvas c, Path cara, Color piel, Offset centro) {
+    final Color sombra = Color.lerp(_enSombra(piel), Marca.tinta, 0.08)!;
+    final Color contra = _aContraluz(piel);
+    final Rect r = cara.getBounds().inflate(0.02);
+    final double lado = max(r.width, r.height);
+    c.drawPaint(Paint()..color = piel);
+    c.drawRect(
+        r,
+        Paint()
+          ..shader = ui.Gradient.linear(centro - _haciaLaLuz * (lado * 0.5), centro + _haciaLaLuz * (lado * 0.12),
+              [sombra.withValues(alpha: 0.9), sombra.withValues(alpha: 0.35), sombra.withValues(alpha: 0)], const [0, 0.45, 1]));
+    c.drawPath(
+        cara,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.008
+          ..shader = ui.Gradient.linear(centro - _haciaLaLuz * (lado * 0.5), centro,
+              [contra.withValues(alpha: 0.5), contra.withValues(alpha: 0)]));
+    c.drawRect(
+        r,
+        Paint()
+          ..shader = ui.Gradient.radial(centro + _haciaLaLuz * (lado * 0.3), lado * 0.6,
+              const [Color(0x30FFF4E6), Color(0x00FFF4E6)]));
+  }
+
   /// Una capa del luchador: el contorno de tinta de todas las piezas, y las
   /// piezas pintadas como una sola con [_sombrear], así que no se ven juntas en
   /// las rodillas ni en los codos. [dentro] pinta lo que va encima (músculos,
@@ -4697,10 +4726,14 @@ class _Escena extends CustomPainter {
   static const List<Offset> _perfil = [
     Offset(-0.040, -0.066), Offset(-0.066, -0.034), Offset(-0.075, 0.004), Offset(-0.068, 0.044),
     Offset(-0.046, 0.070), Offset(-0.012, 0.083), Offset(0.022, 0.080), Offset(0.048, 0.066),
-    Offset(0.066, 0.042), Offset(0.075, 0.016), Offset(0.069, 0.003), Offset(0.081, -0.014),
-    Offset(0.096, -0.027), Offset(0.080, -0.034), Offset(0.082, -0.043), Offset(0.076, -0.049),
-    Offset(0.079, -0.055), Offset(0.071, -0.063), Offset(0.077, -0.076), Offset(0.062, -0.088),
-    Offset(0.030, -0.086), Offset(-0.014, -0.066),
+    // La frente, el arco de la ceja y el puente de la nariz, sin escalones.
+    Offset(0.066, 0.042), Offset(0.074, 0.018), Offset(0.0705, 0.005), Offset(0.079, -0.009),
+    // La punta de la nariz, redonda, y por debajo hasta el labio.
+    Offset(0.0905, -0.022), Offset(0.0885, -0.029), Offset(0.079, -0.033),
+    // Los labios, la barbilla y la mandíbula.
+    Offset(0.0805, -0.041), Offset(0.0775, -0.0475), Offset(0.0795, -0.0535), Offset(0.0725, -0.0625),
+    Offset(0.0765, -0.0745), Offset(0.066, -0.0865), Offset(0.036, -0.0855), Offset(0.006, -0.0745),
+    Offset(-0.014, -0.058),
   ];
 
   /// El cráneo por fuera, de la nuca a la frente: por donde crece el pelo.
@@ -4764,11 +4797,15 @@ class _Escena extends CustomPainter {
   }();
 
   /// La barba entera, con el hueco de la boca.
+  ///
+  /// Por arriba baja en diagonal de la patilla a la comisura, como una barba
+  /// de verdad (era una raya recta a la altura de la nariz).
   static const List<Offset> _barbaLlena = [
-    Offset(0.020, -0.018), Offset(0.046, -0.026), Offset(0.068, -0.035), Offset(0.086, -0.04),
+    Offset(0.011, -0.011), Offset(0.03, -0.029), Offset(0.05, -0.038), Offset(0.064, -0.036), Offset(0.079, -0.034),
+    Offset(0.086, -0.04),
     Offset(0.085, -0.047), Offset(0.07, -0.047), Offset(0.067, -0.052), Offset(0.084, -0.058),
     Offset(0.089, -0.08), Offset(0.073, -0.1), Offset(0.034, -0.096), Offset(-0.016, -0.072),
-    Offset(-0.006, -0.04), Offset(0.008, -0.022),
+    Offset(-0.008, -0.04), Offset(0.002, -0.022),
   ];
   static const List<Offset> _bigote = [
     Offset(0.06, -0.034), Offset(0.084, -0.038), Offset(0.087, -0.045), Offset(0.074, -0.044), Offset(0.062, -0.046),
@@ -4777,11 +4814,6 @@ class _Escena extends CustomPainter {
     Offset(0.066, -0.055), Offset(0.083, -0.057), Offset(0.088, -0.08), Offset(0.074, -0.1), Offset(0.06, -0.09),
     Offset(0.062, -0.068),
   ];
-  static const List<Offset> _sombraDeBarba = [
-    Offset(0.018, -0.016), Offset(0.044, -0.024), Offset(0.07, -0.033), Offset(0.095, -0.04), Offset(0.095, -0.105),
-    Offset(0.03, -0.098), Offset(-0.02, -0.07), Offset(-0.006, -0.038), Offset(0.006, -0.02),
-  ];
-
   /// La cabeza de perfil: el perfil de verdad (frente, ceja, nariz, labios y
   /// mandíbula), la oreja, el ojo bajo la ceja, la barba y el pelo de cada uno
   /// hecho de mechones con su brillo. Con dolor, los ojos se aprietan, se
@@ -4931,26 +4963,42 @@ class _Escena extends CustomPainter {
     contorno(cara);
     if (casco != null) contorno(casco);
     if (hayEncima) contorno(encima);
-    if (barba != null) contorno(barba);
 
     // La cara.
     final double cierra = duele.clamp(0.0, 1.0);
     c.save();
     c.clipPath(cara);
-    _sombrear(c, cara, piel, fondo: 0.9);
-    // La sombra de la barba afeitada.
-    if (a.barba != _Barba.nada) {
-      c.drawPath(
-          _cerrada(todos(_sombraDeBarba)),
+    // La cara con degradados suaves, no con la forma corrida en escalones
+    // (en la nariz y los labios dejaba bordes repetidos, como fantasmas: el
+    // jugador, «mejora las caras para que sean más naturales»).
+    _sombrearCara(c, cara, piel, en(0.02, -0.01));
+    // Una mancha suave de [color] en el punto (x, y) de la cabeza.
+    void suave(double x, double y, double radio, Color color) {
+      final Offset p = en(x, y);
+      c.drawCircle(
+          p,
+          radio,
           Paint()
-            ..color = Color.lerp(piel, a.pelo, 0.55)!.withValues(alpha: a.barba == _Barba.sombra ? 0.36 : 0.27));
+            ..shader = ui.Gradient.radial(p, radio, [color, color.withValues(alpha: color.a * 0.5), color.withValues(alpha: 0)],
+                const [0, 0.45, 1]));
     }
-    // La cuenca del ojo bajo el arco de la ceja, el pómulo, el surco de la
-    // nariz a la boca y la línea de la mandíbula.
-    c.drawPath(
-        ovalo(0.058, 0.005, 0.034, 0.024),
-        Paint()
-          ..color = sombraPiel.withValues(alpha: 0.5));
+
+    // La sombra de la barba afeitada, fundida: alrededor de la barbilla y el
+    // bigote, sin bordes.
+    if (a.barba != _Barba.nada) {
+      final Color barbaRasa =
+          Color.lerp(piel, a.pelo, 0.55)!.withValues(alpha: a.barba == _Barba.sombra ? 0.42 : 0.3);
+      suave(0.055, -0.075, 0.05, barbaRasa);
+      suave(0.02, -0.06, 0.04, barbaRasa.withValues(alpha: barbaRasa.a * 0.7));
+      suave(0.077, -0.037, 0.011, barbaRasa);
+    }
+    // La cuenca del ojo bajo el arco de la ceja, la sombra bajo la nariz, el
+    // color de los labios, el pómulo, el surco de la nariz a la boca y la
+    // línea de la mandíbula.
+    suave(0.057, 0.006, 0.024, sombraPiel.withValues(alpha: 0.42));
+    suave(0.083, -0.032, 0.009, sombraPiel.withValues(alpha: 0.4));
+    suave(0.077, -0.05, 0.012, Color.lerp(piel, const Color(0xFFA8414E), 0.5)!.withValues(alpha: 0.3));
+    suave(0.03, -0.03, 0.03, const Color(0xFFD9675A).withValues(alpha: 0.07));
     if (cierra > 0.3) {
       // El golpe enrojece la mejilla y la ceja.
       c.drawPath(
@@ -4958,11 +5006,15 @@ class _Escena extends CustomPainter {
           Paint()
             ..color = const Color(0xFFC0303A).withValues(alpha: 0.3 * cierra));
     }
-    _trazo(c, en(0.072, -0.022), en(0.066, -0.034), en(0.066, -0.046), 0.004, sombraPiel.withValues(alpha: 0.55));
-    _trazo(c, en(-0.012, -0.046), en(0.016, -0.074), en(0.056, -0.086), 0.005, sombraPiel.withValues(alpha: 0.4));
-    _trazo(c, en(0.034, -0.004), en(0.048, -0.012), en(0.062, -0.014), 0.005, Colors.white.withValues(alpha: 0.16));
+    _trazo(c, en(0.073, -0.023), en(0.068, -0.033), en(0.068, -0.044), 0.0026, sombraPiel.withValues(alpha: 0.3));
+    _trazo(c, en(-0.012, -0.05), en(0.016, -0.075), en(0.054, -0.085), 0.003, sombraPiel.withValues(alpha: 0.2));
+    suave(0.046, -0.012, 0.016, Colors.white.withValues(alpha: 0.08));
+    // La aleta de la nariz y su ventana, y el brillo del labio de abajo.
+    _trazo(c, en(0.074, -0.02), en(0.071, -0.026), en(0.077, -0.03), 0.0018, sombraPiel.withValues(alpha: 0.55));
+    _trazo(c, en(0.08, -0.0295), en(0.084, -0.031), en(0.0875, -0.0295), 0.0016, Color.lerp(sombraPiel, Marca.tinta, 0.4)!.withValues(alpha: 0.6));
+    _trazo(c, en(0.071, -0.0535), en(0.075, -0.0555), en(0.079, -0.054), 0.0014, Colors.white.withValues(alpha: 0.2));
     // El brillo del sudor: la nariz y, sin pelo, la calva.
-    _pincel(c, en(0.074, 0.0), en(0.088, -0.02), 0.004, Colors.white.withValues(alpha: 0.3));
+    _pincel(c, en(0.076, -0.006), en(0.087, -0.02), 0.0028, Colors.white.withValues(alpha: 0.22));
     final bool calva = a.peinado == _Peinado.calvo;
     _trazo(c, polar(angLuz - 0.42, 0.064), polar(angLuz, 0.068), polar(angLuz + 0.42, 0.064), calva ? 0.012 : 0.007,
         Colors.white.withValues(alpha: calva ? 0.36 : 0.18));
@@ -4981,9 +5033,9 @@ class _Escena extends CustomPainter {
     c.drawPath(
         oreja,
         Paint()
-          ..color = sombraPiel
+          ..color = sombraPiel.withValues(alpha: 0.7)
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.0028);
+          ..strokeWidth = 0.0016);
     _trazo(c, en(-0.022, 0.006), en(-0.025, -0.008), en(-0.016, -0.019), 0.0035, sombraPiel);
     _pincel(c, en(-0.008, -0.002), en(-0.008, -0.012), 0.003, sombraPiel);
     if (a.coliflor) {
@@ -5025,23 +5077,53 @@ class _Escena extends CustomPainter {
     // La barba de pelo, con sus mechones hacia abajo.
     if (barba != null) {
       final Color colorBarba = Color.lerp(a.pelo, piel, 0.08)!;
+      final Color mecha = _enSombra(colorBarba), luzBarba = _enLuz(colorBarba);
       c.save();
       c.clipPath(barba);
-      _sombrear(c, barba, colorBarba, fondo: 0.7, brillo: false);
-      final Color mecha = _enSombra(colorBarba);
-      for (int i = 0; i < 7; i++) {
-        final double x = 0.0 + i * 0.013;
-        _pincel(c, en(x, -0.052 - (i % 2) * 0.006), en(x + 0.004, -0.088 + (i % 3) * 0.004), 0.003, mecha);
+      // El tono con su volumen (más oscuro abajo y atrás) y el pelo que cae.
+      c.drawPaint(Paint()..color = colorBarba);
+      final Rect rb = barba.getBounds();
+      c.drawRect(
+          rb,
+          Paint()
+            ..shader = ui.Gradient.linear(en(0.05, -0.1), en(0.06, -0.04),
+                [mecha.withValues(alpha: 0.75), mecha.withValues(alpha: 0)]));
+      final Random rr = Random(23);
+      for (int i = 0; i < 70; i++) {
+        final double x = -0.02 + rr.nextDouble() * 0.11, y = -0.03 - rr.nextDouble() * 0.075;
+        final double largo = 0.006 + rr.nextDouble() * 0.008;
+        _pincel(c, en(x, y), en(x + largo * 0.25, y - largo), 0.0012 + rr.nextDouble() * 0.0008,
+            rr.nextInt(3) == 0 ? luzBarba.withValues(alpha: 0.3) : mecha.withValues(alpha: 0.55),
+            comba: 0.001);
       }
-      _pincel(c, en(0.064, -0.039), en(0.084, -0.041), 0.0025, Colors.white.withValues(alpha: 0.16));
       c.restore();
+      // Por arriba, en la mejilla, pelillos que suben: se funde con la piel.
+      if (a.barba == _Barba.completa) {
+        for (int i = 0; i < 22; i++) {
+          final double t = i / 21;
+          final Offset p = Offset.lerp(const Offset(0.012, -0.014), const Offset(0.062, -0.039), t)!;
+          final double sube = 0.003 + (i % 3) * 0.0015;
+          _pincel(c, en(p.dx - 0.001, p.dy - 0.004), en(p.dx + 0.001, p.dy + sube), 0.0011,
+              (i.isEven ? colorBarba : mecha).withValues(alpha: 0.8), comba: 0.0006);
+        }
+      }
+      // Pelos que se escapan por abajo: el borde no es una pegatina.
+      for (int i = 0; i < 16; i++) {
+        final double t = i / 15;
+        final Offset p = a.barba == _Barba.perilla
+            ? Offset(0.062 + t * 0.024, -0.093 + sin(t * pi) * -0.006)
+            : Offset(-0.01 + t * 0.09, -0.07 - sin(t * pi * 0.9) * 0.028);
+        _pincel(c, en(p.dx, p.dy + 0.004), en(p.dx + 0.002, p.dy - 0.004), 0.0014,
+            i.isEven ? colorBarba : mecha, comba: 0.0008);
+      }
     }
     // La boca; si duele, se abre y asoma el protector del color de su esquina.
     if (cierra > 0.55 && !a.arbitro) {
       c.drawPath(ovalo(0.073, -0.05, 0.02, 0.013), tinta);
       c.drawPath(ovalo(0.075, -0.0495, 0.015, 0.0055), Paint()..color = a.calzonLuz);
     } else {
-      _trazo(c, en(0.063, -0.0495), en(0.072, -0.0507), en(0.08, -0.0495), 0.0028, Color.lerp(sombraPiel, Marca.tinta, 0.4)!);
+      _trazo(c, en(0.066, -0.049), en(0.073, -0.0502), en(0.0785, -0.0478), 0.0019,
+          Color.lerp(sombraPiel, Marca.tinta, 0.45)!.withValues(alpha: 0.85));
     }
 
     // El pelo encima de todo: el casco y lo que sale, con sus mechones y el
