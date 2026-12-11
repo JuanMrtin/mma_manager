@@ -2379,7 +2379,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(children: [
-                FighterMark(rival.name, color: AppTheme.rival, size: 52),
+                FighterMark(rival.name, color: AppTheme.rival, size: 56, foto: true),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -31,6 +31,7 @@ import 'tutorial.dart';
 import 'widgets/anim.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/glow_bar.dart';
+import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/selector_de_rol.dart';
 import 'widgets/tutorial_ui.dart';
@@ -4088,6 +4089,8 @@ List<Widget> botonesDeSegundaVida(BuildContext context, Manager m) {
       key: const Key('serComentarista'),
       icono: Icons.mic,
       titulo: 'Ser comentarista',
+      foto: Escena.prensa,
+      fotoClave: 0,
       flecha: true,
       detalle: cadena == null
           ? 'Ahora mismo ninguna cadena busca comentaristas.'
@@ -4098,6 +4101,8 @@ List<Widget> botonesDeSegundaVida(BuildContext context, Manager m) {
       key: const Key('montarPromotora'),
       icono: Icons.stadium,
       titulo: 'Montar una promotora',
+      foto: Escena.pabellon,
+      fotoClave: 1,
       flecha: true,
       detalle: 'Tu propia liga regional, con su caja: fichas, montas los carteles y cuadras las cuentas.',
       nota: sinPromotora,
@@ -4107,6 +4112,8 @@ List<Widget> botonesDeSegundaVida(BuildContext context, Manager m) {
       key: const Key('serManager'),
       icono: Icons.handshake,
       titulo: 'Ser mánager',
+      foto: Escena.firma,
+      fotoClave: 1,
       flecha: true,
       detalle: 'Representa a peleadores, viaja a ojear promesas y cobra tu parte de cada bolsa. Todo se puede llevar a la vez.',
       alElegir: () => empezar(m.empezarComoManager),

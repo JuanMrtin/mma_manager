@@ -48,6 +48,7 @@ import 'narrador_minuto.dart';
 import 'widgets/anim.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/desplazar.dart';
+import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/resumen_animado.dart';
 import 'widgets/sfx_hooks.dart';
@@ -1072,7 +1073,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
       color: Marca.tinta.withValues(alpha: 0.90),
       border: AppColors.gold.withValues(alpha: 0.45),
       child: Row(children: [
-        FighterMark(s.fighterName, color: AppColors.gold, size: 50),
+        FighterMark(s.fighterName, color: AppColors.gold, size: 56, foto: true),
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -1623,9 +1624,19 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     String? nota,
     required bool elegida,
     required VoidCallback alElegir,
+    Escena? foto,
+    int fotoClave = 0,
   }) {
     return TarjetaDeOpcion(
-        key: key, icono: icono, titulo: titulo, detalle: detalle, nota: nota, elegida: elegida, alElegir: alElegir);
+        key: key,
+        icono: icono,
+        titulo: titulo,
+        detalle: detalle,
+        nota: nota,
+        elegida: elegida,
+        alElegir: alElegir,
+        foto: foto,
+        fotoClave: fotoClave);
   }
 
   // ── PRIMERA PANTALLA: crear o elegir ──────────────────────────────────
@@ -1638,6 +1649,8 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         _opcion(
           icono: Icons.person_add_alt_1,
           titulo: 'Crear mi peleador',
+          foto: Escena.guardia,
+          fotoClave: 3,
           detalle: 'Tu nombre, tu estilo y tus puntos. Empiezas de amateur, desde abajo.',
           nota: 'Recomendado',
           elegida: false,
@@ -1650,6 +1663,8 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         _opcion(
           icono: Icons.manage_search,
           titulo: 'Elegir uno que ya existe',
+          foto: Escena.careo,
+          fotoClave: 1,
           detalle: 'Busca por nombre a cualquier peleador del juego y sigue su carrera donde está: su liga, su récord y su puesto.',
           elegida: false,
           alElegir: () => setState(() {
@@ -1661,6 +1676,8 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         _opcion(
           icono: Icons.sports,
           titulo: 'Carrera de entrenador',
+          foto: Escena.entreno,
+          fotoClave: 1,
           detalle: 'Empieza al otro lado: elige pupilo, llévale al cinturón y haz crecer tu escuela.',
           elegida: false,
           alElegir: () => setState(() {
@@ -1674,6 +1691,8 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
           key: const Key('modoPromotor'),
           icono: Icons.stadium,
           titulo: 'Llevar una promotora',
+          foto: Escena.pabellon,
+          fotoClave: 2,
           detalle: 'Monta tu liga desde un pabellón de barrio: ficha, haz carteles en distintas ciudades, '
               'consigue tele y patrocinadores, y crece hasta hacerle sombra a la UFA.',
           elegida: false,
@@ -1687,6 +1706,8 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
           key: const Key('modoManager'),
           icono: Icons.handshake,
           titulo: 'Ser mánager de peleadores',
+          foto: Escena.firma,
+          fotoClave: 0,
           detalle: 'Representa a peleadores: negocia sus bolsas, consígueles la pelea por el título y '
               'patrocinadores, y ojea promesas por el mundo.',
           elegida: false,

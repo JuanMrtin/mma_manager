@@ -14,6 +14,7 @@ import '../traduccion/traducir.dart';
 import 'anim.dart';
 import 'desplazar.dart';
 import 'glow_bar.dart';
+import 'imagenes_apps.dart';
 import 'tx.dart';
 // El nombre de cada peso vive en lib/peso.dart (lo usa también Manager).
 export '../peso.dart' show nombrePeso;
@@ -63,6 +64,34 @@ class OctaCard extends StatelessWidget {
   }
 }
 
+/// Una foto que se va desvaneciendo [hacia] un lado hasta dejar ver lo que hay
+/// debajo (la tarjeta, el cartel): así no queda una costura entre las dos.
+/// [fuerza] es lo opaca que llega a ser en su lado lleno.
+class FotoFundida extends StatelessWidget {
+  final Widget child;
+  final Alignment hacia;
+  final double fuerza;
+  const FotoFundida({super.key, required this.child, this.hacia = Alignment.centerLeft, this.fuerza = 1});
+
+  @override
+  Widget build(BuildContext context) {
+    return ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (r) => LinearGradient(
+        begin: hacia,
+        end: Alignment(-hacia.x, -hacia.y),
+        colors: [
+          Colors.transparent,
+          Colors.black.withValues(alpha: 0.35 * fuerza),
+          Colors.black.withValues(alpha: fuerza),
+        ],
+        stops: const [0, 0.4, 0.85],
+      ).createShader(r),
+      child: child,
+    );
+  }
+}
+
 /// Una opción grande que se elige: el icono en su octógono de oro, el título y
 /// lo que supone. Es la de "¿Cómo empiezas?" y la de los caminos al retirarse.
 /// Sin [alElegir] queda apagada y [nota] dice por qué.
@@ -79,6 +108,11 @@ class TarjetaDeOpcion extends StatelessWidget {
   /// La flecha de que lleva a otra pantalla (no para elegir entre varias).
   final bool flecha;
 
+  /// Una foto a la derecha que se funde con la tarjeta (la escena del camino
+  /// que se elige); [fotoClave] dice cuál de las de esa escena.
+  final Escena? foto;
+  final int fotoClave;
+
   const TarjetaDeOpcion({
     super.key,
     required this.icono,
@@ -88,6 +122,8 @@ class TarjetaDeOpcion extends StatelessWidget {
     this.elegida = false,
     this.destacada = false,
     this.flecha = false,
+    this.foto,
+    this.fotoClave = 0,
     required this.alElegir,
   });
 
@@ -98,11 +134,13 @@ class TarjetaDeOpcion extends StatelessWidget {
     final Color principal = elegida ? skin.onPrimary : (activa ? AppColors.text : AppColors.muted);
     final Color secundario = elegida ? skin.onPrimary.withValues(alpha: 0.85) : AppColors.silver;
     final Color oro = activa ? AppColors.gold : AppColors.muted;
+    final Escena? escena = foto;
+    final Color fondo = elegida ? skin.primary : AppColors.card;
     return Opacity(
       opacity: activa ? 1 : 0.6,
       child: OctaCard(
         margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.all(14),
+        padding: escena == null ? const EdgeInsets.all(14) : EdgeInsets.zero,
         color: elegida ? skin.primary : null,
         border: elegida ? skin.primary : (destacada && activa ? AppColors.gold.withValues(alpha: 0.7) : null),
         onTap: !activa
@@ -111,7 +149,7 @@ class TarjetaDeOpcion extends StatelessWidget {
                 Haptics.seleccion();
                 alElegir!();
               },
-        child: Row(children: [
+        child: _conFoto(escena, fondo, Row(children: [
           Container(
             width: 42,
             height: 42,
@@ -125,7 +163,10 @@ class TarjetaDeOpcion extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            // Con foto, el texto se queda en la parte lisa de la tarjeta.
+            child: Padding(
+              padding: EdgeInsets.only(right: escena == null ? 0 : 76),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Tx(titulo.toUpperCase(), style: AppTheme.display(size: 17, color: principal)),
               const SizedBox(height: 3),
               Tx(detalle, style: AppTheme.body(size: 12.5, color: secundario)),
@@ -138,13 +179,47 @@ class TarjetaDeOpcion extends StatelessWidget {
                         weight: FontWeight.w500)),
               ],
             ]),
+            ),
           ),
           const SizedBox(width: 8),
           if (elegida)
             Icon(Icons.check, color: skin.onPrimary, size: 20)
           else if (activa && flecha)
             Icon(Icons.chevron_right, color: AppColors.muted.withValues(alpha: 0.8), size: 20),
-        ]),
+        ])),
+      ),
+    );
+  }
+
+  /// La fila de la tarjeta y, si hay [escena], la foto a la derecha: recortada
+  /// a la forma de la tarjeta y fundida con [fondo] hacia la izquierda.
+  Widget _conFoto(Escena? escena, Color fondo, Widget fila) {
+    final bool elegida = this.elegida;
+    if (escena == null) return fila;
+    // Un punto hacia dentro: el filo de la tarjeta sigue viéndose encima.
+    return Padding(
+      padding: const EdgeInsets.all(1),
+      child: ClipPath(
+      clipper: const ShapeBorderClipper(shape: CorteBorder()),
+      child: Stack(children: [
+        Positioned.fill(
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: FractionallySizedBox(
+              widthFactor: 0.5,
+              heightFactor: 1,
+              child: FotoFundida(
+                hacia: Alignment.centerLeft,
+                child: FotoDeEscena(escena, fotoClave,
+                    // La elegida, con el velo de su color: sigue siendo una.
+                    color: elegida ? fondo : null,
+                    alignment: const Alignment(0.3, -0.2)),
+              ),
+            ),
+          ),
+        ),
+        Padding(padding: const EdgeInsets.all(13), child: fila),
+      ]),
       ),
     );
   }
@@ -1090,7 +1165,10 @@ class FighterMark extends StatelessWidget {
   final Color color;
   final double size;
 
-  const FighterMark(this.nombre, {super.key, required this.color, this.size = 54});
+  /// La cara del peleador (las fotos de las apps) en vez de las iniciales.
+  final bool foto;
+
+  const FighterMark(this.nombre, {super.key, required this.color, this.size = 54, this.foto = false});
 
   String get _iniciales {
     final partes = nombre.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
@@ -1120,7 +1198,26 @@ class FighterMark extends StatelessWidget {
           color: Color.alphaBlend(color.withValues(alpha: 0.16), Marca.tinta),
           shape: OctagonBorder(cut: size * 0.25),
         ),
-        child: Tx(_iniciales, style: AppTheme.display(size: size * 0.38, color: Color.lerp(color, Colors.white, 0.2), spacing: 0)),
+        child: foto ? _cara(context) : _letras(),
+      ),
+    );
+  }
+
+  Widget _letras() =>
+      Tx(_iniciales, style: AppTheme.display(size: size * 0.38, color: Color.lerp(color, Colors.white, 0.2), spacing: 0));
+
+  /// La foto es de medio cuerpo: se acerca a la cara.
+  Widget _cara(BuildContext context) {
+    final double lado = size * 0.85;
+    return ClipPath(
+      clipper: ShapeBorderClipper(shape: OctagonBorder(cut: size * 0.25)),
+      child: SizedBox.expand(
+        child: Transform.scale(
+          scale: 1.55,
+          alignment: const Alignment(0, -0.78),
+          child: imagenDeApp(context, rutaDeCaraDePeleador(nombre),
+              ancho: lado * 1.55, alto: lado * 1.55, siFalta: Center(child: _letras())),
+        ),
       ),
     );
   }
@@ -1320,7 +1417,16 @@ class FightPoster extends StatelessWidget {
       clipper: const ShapeBorderClipper(shape: CorteBorder(cut: AppCut.hero)),
       child: CustomPaint(
         painter: _CartelPainter(izquierda, derecha),
-        child: Padding(
+        child: Stack(children: [
+        // Las caras de los dos, hacia el centro y fundidas con su color: los
+        // nombres, en los lados, quedan sobre el color liso.
+        Positioned.fill(
+          child: Row(children: [
+            Expanded(child: _CaraDelCartel(f: tu, derecha: false)),
+            Expanded(child: _CaraDelCartel(f: rival, derecha: true)),
+          ]),
+        ),
+        Padding(
           padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
             Row(children: [
@@ -1366,9 +1472,39 @@ class FightPoster extends StatelessWidget {
             ],
           ]),
         ),
+        ]),
       ),
       ),
     );
+  }
+}
+
+/// La foto de un peleador en su mitad del cartel.
+class _CaraDelCartel extends StatelessWidget {
+  final Fighter f;
+  final bool derecha;
+  const _CaraDelCartel({required this.f, required this.derecha});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, caja) {
+      final double lado = caja.maxHeight.isFinite ? caja.maxHeight : 120;
+      final Widget img = imagenDeApp(context, rutaDeCaraDePeleador(f.name),
+          ancho: lado, alto: lado, alignment: const Alignment(0, -0.6));
+      return Align(
+        alignment: derecha ? Alignment.centerLeft : Alignment.centerRight,
+        child: SizedBox(
+          width: lado,
+          height: lado,
+          child: FotoFundida(
+            hacia: derecha ? Alignment.centerRight : Alignment.centerLeft,
+            fuerza: 0.5,
+            // El rival, volteado: los dos se miran.
+            child: derecha ? Transform.flip(flipX: true, child: img) : img,
+          ),
+        ),
+      );
+    });
   }
 }
 

@@ -21,6 +21,7 @@ import 'salon_de_la_fama_screen.dart';
 import 'app_lang.dart';
 import 'theme/app_theme.dart';
 import 'widgets/anim.dart';
+import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
 
@@ -346,6 +347,8 @@ class _RetirementScreenState extends State<RetirementScreen> {
           key: const Key('serEntrenador'),
           icono: Icons.sports,
           titulo: 'Ser entrenador',
+          foto: Escena.entreno,
+          fotoClave: 2,
           detalle: 'Quédate en el gimnasio y lleva a una promesa: lo que mejor hacías es lo que mejor enseñarás.',
           destacada: true,
           flecha: true,
@@ -357,6 +360,7 @@ class _RetirementScreenState extends State<RetirementScreen> {
           key: const Key('esperarLlamada'),
           icono: Icons.phone_in_talk,
           titulo: 'Esperar una llamada',
+          foto: Escena.historia,
           detalle: 'Pasarán uno o dos años. Si tu nombre aún vende, llamarán.',
           nota: _llamada.isNotEmpty ? _llamada : noVuelves,
           flecha: true,

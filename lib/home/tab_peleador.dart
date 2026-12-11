@@ -316,7 +316,7 @@ extension _TabPeleador on _HomeScreenState {
             key: const Key('emblemaPeleador'),
             behavior: HitTestBehavior.opaque,
             onTap: _tocarEmblema,
-            child: FighterMark(f.name, color: skin.ink, size: 64),
+            child: FighterMark(f.name, color: skin.ink, size: 72, foto: true),
           ),
           const SizedBox(width: 12),
           Expanded(
