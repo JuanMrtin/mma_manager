@@ -385,8 +385,13 @@ void _pruebas() {
     final Fighter yo = _f('Maximiliano Fernández de la Vega')
       ..cardio = 30
       ..maxCardio = 30
-      ..chin = 99;
+      ..chin = 99
+      // Y que tampoco la acabe él: a veces ganaba en el primer asalto.
+      ..striking = 20
+      ..power = 20
+      ..submissions = 20;
     final Fighter rival = _f('Constantinopolitano Papadopoulos')
+      ..chin = 99
       ..striking = 20
       ..power = 20
       ..grappling = 20
@@ -400,13 +405,16 @@ void _pruebas() {
     await t.pump(const Duration(milliseconds: 300));
     // El vestuario: sin cutman (aún no hay nada que curar).
     expect(find.byKey(const Key('cutmanDeElite')), findsNothing);
-    for (int i = 0; i < 5; i++) {
+    // Más toques que minutos: si un toque cae mientras salen las líneas del
+    // minuto, solo las cuenta de golpe y no pasa al siguiente.
+    for (int i = 0; i < 12; i++) {
       if (find.byKey(const Key('cutmanDeElite')).evaluate().isNotEmpty) break;
       if (find.text(_t('SIGUIENTE MINUTO')).evaluate().isEmpty) break;
       await t.tap(find.text(_t('SIGUIENTE MINUTO')), warnIfMissed: false);
       await t.pump(const Duration(seconds: 2));
     }
-    expect(find.byKey(const Key('cutmanDeElite')), findsOneWidget, reason: '$_idioma: tras el primer asalto, sin aire');
+    expect(find.byKey(const Key('cutmanDeElite')), findsOneWidget, reason: '$_idioma: tras el primer asalto, sin aire (aire ${yo.currentStamina.round()}, cabeza ${yo.currentHeadHealth.round()}, '
+            'botón ${find.text(_t('SIGUIENTE MINUTO')).evaluate().length}, descanso ${find.textContaining('DESCANSO').evaluate().length})');
     await _sinDesbordes(t, 'cutman');
   });
 
@@ -801,7 +809,7 @@ void _pruebas() {
 
   // Los canales inventados (su logo y su cabecera) y los de los creadores
   // reales (su foto y la cabecera de su canal, lib/creadores.dart).
-  for (final id in ['kiko', 'lab', 'sinlimites', 'diegoortiz', 'cesaralonso', 'luisrodriguez', 'doberdan']) {
+  for (final id in ['kiko', 'lab', 'sinlimites', 'diegoortiz', 'cesaralonso', 'luisrodriguez', 'doberdan', 'platano']) {
     testWidgets('Tubo: el canal $id', (t) async {
       final Manager m = _mgr();
       m.asegurarVideos();

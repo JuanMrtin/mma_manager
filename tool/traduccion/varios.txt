@@ -10868,3 +10868,7 @@ PT: Toda a atualidade das artes marciais mistas ao redor do globo, com prioridad
 ES: El lado humano del MMA. Información, análisis de las peleas y entrevistas en español.
 EN: The human side of MMA. News, fight breakdowns and interviews in Spanish.
 PT: O lado humano do MMA. Informação, análises das lutas e entrevistas em espanhol.
+
+ES: Cuenta parodia. Las ememea como nadie te las cuenta: reacciones, predicciones que fallan y la velada en directo. No coja.
+EN: Parody account. Emmay like nobody else tells it: reactions, predictions that miss and fight night live. Don't grab.
+PT: Conta paródia. O emeemeá como ninguém te conta: reações, palpites que erram e o evento ao vivo. Não agarre.

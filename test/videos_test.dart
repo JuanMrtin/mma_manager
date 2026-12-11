@@ -145,9 +145,9 @@ void main() {
     }
     final Tubo t = _unAno();
     final Set<String> conVideos = {for (final x in t.videos) x.canal};
-    expect(conVideos, containsAll(cifras.keys), reason: 'algún creador no sube nada');
+    expect(conVideos, containsAll([...cifras.keys, 'platano']), reason: 'algún creador no sube nada');
     // Con títulos suyos: alguno de los de su banco sale en su canal.
-    for (final id in ['sinlimites', 'diegoortiz', 'cesaralonso', 'doberdan']) {
+    for (final id in ['sinlimites', 'diegoortiz', 'cesaralonso', 'doberdan', 'platano']) {
       final List<String> suyos = [for (final x in t.videos) if (x.canal == id) x.titulo];
       final bool propio = suyos.any((s) => kBancoVideos.entries
           .where((e) => e.key.startsWith('v.$id.'))
@@ -303,6 +303,7 @@ void main() {
       'cesaralonso': '@CesarAlonsoM',
       'luisrodriguez': '@luisrguez_mma',
       'doberdan': '@eldoberdanMMA',
+      'platano': '@Platano',
       'zurawski': '@eldiammante',
     };
     expect({for (final c in kCreadores) c.id: c.handleX}, todos);

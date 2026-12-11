@@ -7,6 +7,10 @@
 //   - Tubo: su canal (lib/videos.dart, `kCanales`), con su foto y su cabecera.
 //   - Redes: su cuenta de X; dan las noticias, los hilos y las exclusivas.
 //   - Prensa: firman las piezas de los medios (lib/medios.dart).
+//   - Plátano (cuenta parodia de X), como los demás: lo pidió el jugador el
+//     11 de diciembre de 2026, con la foto y la cabecera que retocó él (sin
+//     marca, también en el nombre). No tiene canal de verdad: el de Tubo es
+//     pequeño y sus cifras, inventadas.
 //   - Alexandre Zurawski, solo en Redes y en los comentarios de Tubo, como
 //     aficionado.
 // Pidió también que en las redes y en la prensa no haya cuentas inventadas:
@@ -105,6 +109,14 @@ const List<Creador> kCreadores = [
       foto: 'assets/canales/doberdan_foto.webp',
       cabecera: 'assets/canales/doberdan_cabecera.webp',
       color: 0xFFD84315),
+  Creador('platano', 'Plátano 🍌', '@Platano', 3497,
+      firma: 'Plátano',
+      medio: 'Plátano',
+      tipo: 'opinion',
+      canal: 'platano',
+      foto: 'assets/canales/platano_foto.webp',
+      cabecera: 'assets/canales/platano_cabecera.webp',
+      color: 0xFFF2C230),
   Creador('zurawski', 'Alexandre Zurawski', '@eldiammante', 580,
       firma: 'Alexandre Zurawski',
       medio: '',

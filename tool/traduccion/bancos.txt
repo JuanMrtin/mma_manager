@@ -3932,6 +3932,38 @@ ES: Los {0} Mejores KOs de {1}
 EN: The {0} Best KOs of {1}
 PT: Os {0} Melhores Nocautes de {1}
 
+ES: Las {0} Peores Estrategias en la Historia de la {1}
+EN: The {0} Worst Game Plans in {1} History
+PT: As {0} Piores Estratégias da História da {1}
+
+ES: {0} Momentos de la {1} que se Convirtieron en MEMES
+EN: {0} {1} Moments That Became MEMES
+PT: {0} Momentos da {1} que Viraram MEMES
+
+ES: {0} Peleadores Que Pasaron de Odiados a Amados ({1})
+EN: {0} Fighters Who Went From Hated to Loved ({1})
+PT: {0} Lutadores Que Passaram de Odiados a Amados ({1})
+
+ES: {0} Invictos Que Perdieron El "0" Brutalmente ({1})
+EN: {0} Unbeaten Fighters Who Lost Their "0" Brutally ({1})
+PT: {0} Invictos Que Perderam o "0" Brutalmente ({1})
+
+ES: Los {0} Mejores Debuts en la Historia de la {1}
+EN: The {0} Best Debuts in {1} History
+PT: As {0} Melhores Estreias da História da {1}
+
+ES: {0} Peleadores que Ganaron con el Estilo del Rival ({1})
+EN: {0} Fighters Who Won With Their Opponent's Style ({1})
+PT: {0} Lutadores que Venceram com o Estilo do Rival ({1})
+
+ES: Las {0} Mejores Trilogías en la Historia de la {1}
+EN: The {0} Best Trilogies in {1} History
+PT: As {0} Melhores Trilogias da História da {1}
+
+ES: {0} Momentos Que Rompieron el Corazón de los Fans ({1})
+EN: {0} Moments That Broke the Fans' Hearts ({1})
+PT: {0} Momentos Que Partiram o Coração dos Fãs ({1})
+
 ES: ¿QUÉ ESTABA PENSANDO {0}?
 EN: WHAT WAS {0} THINKING?
 PT: O QUE {0} ESTAVA PENSANDO?
@@ -3975,6 +4007,18 @@ PT: Analisando {0}: Como Venceu {1}
 ES: La {0} Nunca Volverá a Ser la Misma tras {1} contra {2}
 EN: The {0} Will Never Be the Same After {1} vs {2}
 PT: A {0} Nunca Mais Será a Mesma Depois de {1} contra {2}
+
+ES: {0} DESTRUYE a {1} | RESUMEN {2}
+EN: {0} DESTROYS {1} | {2} RECAP
+PT: {0} DESTRÓI {1} | RESUMO {2}
+
+ES: {0} vs {1} | Un Evento Histórico (Documental)
+EN: {0} vs {1} | A Historic Event (Documentary)
+PT: {0} vs {1} | Um Evento Histórico (Documentário)
+
+ES: PELEAS POR HACER TRAS {0} vs {1}
+EN: FIGHTS TO MAKE AFTER {0} vs {1}
+PT: LUTAS PARA FAZER DEPOIS DE {0} vs {1}
 
 ES: {0}: la Historia del Peleador que Nadie Esperaba
 EN: {0}: the Story of the Fighter Nobody Expected
@@ -4072,6 +4116,22 @@ ES: TOP {0} peleas más esperadas del peso {1}
 EN: TOP {0} most anticipated fights at {1}
 PT: TOP {0} lutas mais esperadas do peso {1}
 
+ES: EL VÍDEO SE ACABA CUANDO SALGA ALGUIEN MEJOR QUE {0}
+EN: THE VIDEO ENDS WHEN SOMEONE BETTER THAN {0} SHOWS UP
+PT: O VÍDEO ACABA QUANDO APARECER ALGUÉM MELHOR QUE {0}
+
+ES: ¿Quién Tiene Mejor Carrera Que {0}?
+EN: Who Has a Better Career Than {0}?
+PT: Quem Tem Carreira Melhor Que {0}?
+
+ES: RESPONDO a los HATERS de {0}!
+EN: I ANSWER {0}'s HATERS!
+PT: RESPONDO aos HATERS de {0}!
+
+ES: LLEGAN LOS MMA SIN LÍMITES AWARDS! Lo mejor de la {0}
+EN: THE MMA SIN LÍMITES AWARDS ARE HERE! The best of the {0}
+PT: CHEGAM OS MMA SIN LÍMITES AWARDS! O melhor da {0}
+
 ES: Mi RANKING del peso {0} en la {1} | ¿Estás de acuerdo?
 EN: My {0} RANKING in the {1} | Do you agree?
 PT: Meu RANKING do peso {0} na {1} | Concorda?
@@ -4091,6 +4151,18 @@ PT: A HISTÓRIA de {0}: do nada à {1}
 ES: ¿Qué pasó con {0}? (Su historia)
 EN: What happened to {0}? (His story)
 PT: O que aconteceu com {0}? (Sua história)
+
+ES: {0}: Una Vida de Desgracias
+EN: {0}: A Life of Misfortune
+PT: {0}: Uma Vida de Desgraças
+
+ES: De la nada a la {0}: La Salvaje historia de {1}
+EN: From nothing to the {0}: The Wild story of {1}
+PT: Do nada à {0}: A história Selvagem de {1}
+
+ES: Él es {0}, el peleador MÁS MEDIÁTICO de la {1}
+EN: This is {0}, the {1}'s MOST FAMOUS fighter
+PT: Este é {0}, o lutador MAIS MIDIÁTICO da {1}
 
 ES: VELADA DE LA {0} EN DIRECTO | {1} vs {2}
 EN: {0} FIGHT NIGHT LIVE | {1} vs {2}
@@ -4135,6 +4207,14 @@ PT: {0} Vs {1}: A Luta pelo TRONO da {2}
 ES: {0} Vs {1} cara a cara ¡a punto de LLEGAR a las MANOS!
 EN: {0} Vs {1} face to face, about to COME to BLOWS!
 PT: {0} Vs {1} cara a cara, quase PARTINDO para a BRIGA!
+
+ES: Por qué {0} VA A PERDER ante {1}: Previa y Pronósticos
+EN: Why {0} IS GOING TO LOSE to {1}: Preview and Predictions
+PT: Por que {0} VAI PERDER para {1}: Prévia e Palpites
+
+ES: {0} Vs {1}: Nadie esperaba esta PREDICCIÓN
+EN: {0} Vs {1}: Nobody expected this PREDICTION
+PT: {0} Vs {1}: Ninguém esperava este PALPITE
 
 ES: {0} llega a la {1}: ¿por qué ahora?
 EN: {0} arrives in the {1}: why now?
@@ -4212,6 +4292,30 @@ ES: ¿CÓMO ENTRENA un CAMPEÓN de la {0}?
 EN: HOW does a {0} CHAMPION TRAIN?
 PT: COMO TREINA um CAMPEÃO da {0}?
 
+ES: COMBATE con {0} Por Segunda Vez
+EN: FIGHT with {0} For the Second Time
+PT: LUTA com {0} Pela Segunda Vez
+
+ES: La REALIDAD de cómo DEFENDERTE en la CALLE
+EN: The REALITY of how to DEFEND YOURSELF on the STREET
+PT: A REALIDADE de como SE DEFENDER na RUA
+
+ES: STREET COMBAT CHALLENGE #{0}
+EN: STREET COMBAT CHALLENGE #{0}
+PT: STREET COMBAT CHALLENGE #{0}
+
+ES: PODCAST con {0} | "MI SUEÑO ES GANAR CINTURONES"
+EN: PODCAST with {0} | "MY DREAM IS TO WIN BELTS"
+PT: PODCAST com {0} | "MEU SONHO É GANHAR CINTURÕES"
+
+ES: Me ENTRENA un TOP 10 de la {0} | {1} me ENSEÑA su TÉCNICA SECRETA
+EN: A {0} TOP 10 TRAINS ME | {1} TEACHES ME his SECRET TECHNIQUE
+PT: Um TOP 10 da {0} me TREINA | {1} me ENSINA sua TÉCNICA SECRETA
+
+ES: PELEO contra {0} (TOP 15 de la {1}) + VLOG
+EN: I FIGHT {0} ({1} TOP 15) + VLOG
+PT: LUTO contra {0} (TOP 15 da {1}) + VLOG
+
 ES: {0} DERRIBOS que FUNCIONAN en MMA
 EN: {0} TAKEDOWNS that WORK in MMA
 PT: {0} QUEDAS que FUNCIONAM no MMA
@@ -4232,6 +4336,18 @@ ES: {0} vs {1}: las CLAVES de la pelea #{2} #MMA
 EN: {0} vs {1}: the KEYS to the fight #{2} #MMA
 PT: {0} vs {1}: as CHAVES da luta #{2} #MMA
 
+ES: ENTREVISTA a {0}: "Si GANO a {1}, mi SIGUIENTE PELEA ES POR EL TÍTULO" | #{2}
+EN: INTERVIEW with {0}: "If I BEAT {1}, my NEXT FIGHT IS FOR THE TITLE" | #{2}
+PT: ENTREVISTA com {0}: "Se eu VENCER {1}, minha PRÓXIMA LUTA É PELO TÍTULO" | #{2}
+
+ES: "MI PELEA con {0} NO VA A PASAR DEL PRIMER ASALTO" | ENTREVISTA a {1}
+EN: "MY FIGHT with {0} WON'T GO PAST THE FIRST ROUND" | INTERVIEW with {1}
+PT: "MINHA LUTA com {0} NÃO VAI PASSAR DO PRIMEIRO ROUND" | ENTREVISTA com {1}
+
+ES: ENTREVISTO a {0} ANTES de la {1}: "TIENEN MIEDO a COMPETIR con un PELEADOR COMO YO"
+EN: I INTERVIEW {0} BEFORE the {1}: "THEY'RE AFRAID to COMPETE with a FIGHTER LIKE ME"
+PT: ENTREVISTO {0} ANTES da {1}: "TÊM MEDO de COMPETIR com um LUTADOR COMO EU"
+
 ES: {0}, RUMBO A LA ÉLITE | Su FICHAJE por la {1}
 EN: {0}, HEADED FOR THE ELITE | His SIGNING with the {1}
 PT: {0}, RUMO À ELITE | Sua CONTRATAÇÃO pela {1}
@@ -4239,6 +4355,10 @@ PT: {0}, RUMO À ELITE | Sua CONTRATAÇÃO pela {1}
 ES: ENTREVISTA a {0} | Su llegada a la {1} y los REAJUSTES CLAVE en su CARRERA
 EN: INTERVIEW with {0} | His arrival in the {1} and KEY ADJUSTMENTS in his CAREER
 PT: ENTREVISTA com {0} | Sua chegada à {1} e os AJUSTES CHAVE na CARREIRA
+
+ES: {0}: "NO VENGO A EXIGIR, VENGO A GANARME LO QUE ES MÍO" | Su FICHAJE por la {1}
+EN: {0}: "I'M NOT HERE TO DEMAND, I'M HERE TO EARN WHAT'S MINE" | His SIGNING with the {1}
+PT: {0}: "NÃO VENHO EXIGIR, VENHO CONQUISTAR O QUE É MEU" | Sua CONTRATAÇÃO pela {1}
 
 ES: {0}, el que QUIERE CONQUISTAR la {1} | Entrevista #MMA
 EN: {0}, the one who WANTS TO CONQUER the {1} | Interview #MMA
@@ -4251,6 +4371,14 @@ PT: A GRANDE HISTÓRIA de {0}: dos eventos pequenos à {1}
 ES: ENTREVISTA a {0} | Su presente en la {1}, su FUTURO y lo que viene
 EN: INTERVIEW with {0} | His present in the {1}, his FUTURE and what's next
 PT: ENTREVISTA com {0} | Seu presente na {1}, seu FUTURO e o que vem
+
+ES: VLOG | Nuestro VIAJE con {0} y UN DÍA CONMIGO #MMA
+EN: VLOG | Our TRIP with {0} and A DAY WITH ME #MMA
+PT: VLOG | Nossa VIAGEM com {0} e UM DIA COMIGO #MMA
+
+ES: {0}: "CADA PASO QUE DOY tiene un DESTINO y es la {1}"
+EN: {0}: "EVERY STEP I TAKE has a DESTINATION and it's the {1}"
+PT: {0}: "CADA PASSO QUE DOU tem um DESTINO e é a {1}"
 
 ES: La GRAN HISTORIA de {0}: del gimnasio de barrio a la {1}
 EN: The GREAT STORY of {0}: from the local gym to the {1}
@@ -4316,6 +4444,14 @@ ES: ¿Será esta la llave a la {0}? ENTREVISTA con {1}
 EN: Is this the key to the {0}? INTERVIEW with {1}
 PT: Será essa a chave para a {0}? ENTREVISTA com {1}
 
+ES: De la nada a la {0}: la historia real de {1} | Entrevista exclusiva
+EN: From nothing to the {0}: the real story of {1} | Exclusive interview
+PT: Do nada à {0}: a história real de {1} | Entrevista exclusiva
+
+ES: ¿La {0} protege a {1}? Su entrenador responde SIN FILTROS
+EN: Is the {0} protecting {1}? His coach answers UNFILTERED
+PT: A {0} protege {1}? O treinador responde SEM FILTROS
+
 ES: ¿LA {0} MIENTE? Toda la verdad sobre {1}
 EN: IS THE {0} LYING? The whole truth about {1}
 PT: A {0} MENTE? Toda a verdade sobre {1}
@@ -4323,6 +4459,18 @@ PT: A {0} MENTE? Toda a verdade sobre {1}
 ES: ¡BOMBA! {0} VS {1} en la {2}
 EN: BOMBSHELL! {0} VS {1} in the {2}
 PT: BOMBA! {0} VS {1} na {2}
+
+ES: NUEVA INFORMACIÓN DE {0} VS {1}
+EN: NEW INFORMATION ON {0} VS {1}
+PT: NOVA INFORMAÇÃO SOBRE {0} VS {1}
+
+ES: ¿QUÉ PASA CON {0}? Hablemos claro
+EN: WHAT'S GOING ON WITH {0}? Let's be clear
+PT: O QUE ESTÁ ACONTECENDO COM {0}? Vamos falar claro
+
+ES: CUÁNDO Y DÓNDE SERÁ EL REGRESO DE {0}
+EN: WHEN AND WHERE {0} WILL RETURN
+PT: QUANDO E ONDE SERÁ A VOLTA DE {0}
 
 ES: Cristian, haz uno de la historia de {0}
 EN: Cristian, do one on {0}'s story
@@ -4952,6 +5100,14 @@ ES: Cada vez que veo pelear a {0} entiendo menos cómo nadie le encuentra la vue
 EN: Every time I watch {0} fight I understand less how nobody figures him out
 PT: Toda vez que vejo {0} lutar entendo menos como ninguém acha a saída
 
+ES: {0}, VAMOS A POR TI. {1}, TUS DÍAS ESTÁN CONTADOS AMIGO
+EN: {0}, WE'RE COMING FOR YOU. {1}, YOUR DAYS ARE NUMBERED MY FRIEND
+PT: {0}, VAMOS COM TUDO. {1}, SEUS DIAS ESTÃO CONTADOS AMIGO
+
+ES: Horarios confirmados: el careo de {0} y {1} esta semana. Lo vemos en mi canal con todos los panas del chat
+EN: Times confirmed: {0} and {1} face off this week. We'll watch it on my channel with everyone in the chat
+PT: Horários confirmados: a encarada de {0} e {1} nesta semana. A gente assiste no meu canal com a galera do chat
+
 ES: Semana de montar vídeo. Si no contesto, es por eso
 EN: Editing week. If I don't reply, that's why
 PT: Semana de editar vídeo. Se eu não responder, é por isso
@@ -4960,9 +5116,29 @@ ES: Me habéis pedido muchas listas en los comentarios. Las estoy apuntando toda
 EN: You've asked for lots of lists in the comments. I'm writing them all down
 PT: Vocês pediram muitas listas nos comentários. Estou anotando todas
 
+ES: DECIDME VUESTRAS OPINIONES IMPOPULARES PARA QUE ENTREN EN MI PRÓXIMO VÍDEO!
+EN: TELL ME YOUR UNPOPULAR OPINIONS SO THEY MAKE IT INTO MY NEXT VIDEO!
+PT: ME DIGAM SUAS OPINIÕES IMPOPULARES PARA ENTRAREM NO MEU PRÓXIMO VÍDEO!
+
+ES: Amigos, tengo algo que contaros... ¡La {0} me ha ACREDITADO para la próxima gran velada! Sueño cumplido
+EN: Friends, I have something to tell you... The {0} has given me a PRESS PASS for the next big night! Dream come true
+PT: Amigos, tenho algo para contar... A {0} me CREDENCIOU para o próximo grande evento! Sonho realizado
+
+ES: Ya os voy avisando gente...
+EN: Just giving you a heads-up, folks...
+PT: Já vou avisando, galera...
+
 ES: {0} tiene que replantearse muchas cosas
 EN: {0} has to rethink a lot of things
 PT: {0} precisa repensar muita coisa
+
+ES: {0} AND STILL! Mi peleador favorito hasta el final de los tiempos
+EN: {0} AND STILL! My favourite fighter until the end of time
+PT: {0} AND STILL! Meu lutador favorito até o fim dos tempos
+
+ES: HISTORIA, AMIGOS. {0}
+EN: HISTORY, FRIENDS. {0}
+PT: HISTÓRIA, AMIGOS. {0}
 
 ES: Hilo: por qué {0} tiene más opciones contra {1} de lo que pensáis. 1/6
 EN: Thread: why {0} has a better shot against {1} than you think. 1/6
@@ -4979,6 +5155,18 @@ PT: Opinião impopular: {0} não é tão bom quanto diz a {1}
 ES: Nuevo hilo: la historia de {0}, de cero a campeón de la {1}. 1/8
 EN: New thread: the story of {0}, from zero to {1} champion. 1/8
 PT: Novo fio: a história de {0}, do zero a campeão da {1}. 1/8
+
+ES: Contando los días para esta salvajada de evento. {0} vs {1} #{2}
+EN: Counting the days to this wild event. {0} vs {1} #{2}
+PT: Contando os dias para esse evento selvagem. {0} vs {1} #{2}
+
+ES: Casi un año sin pisar la jaula {0}, y nada programado a día de hoy. ¿Qué pasa con él?
+EN: {0} almost a year out of the cage, and nothing booked as of today. What's going on with him?
+PT: {0} quase um ano sem pisar na jaula, e nada marcado até hoje. O que está acontecendo com ele?
+
+ES: Mis predicciones para la próxima de la {0}. {1} o {2}, ¿vosotros qué decís?
+EN: My predictions for the next {0} card. {1} or {2}, what do you say?
+PT: Meus palpites para o próximo da {0}. {1} ou {2}, o que vocês dizem?
 
 ES: Os reto: decidme una pelea de la {0} que no hayáis visto y la analizo
 EN: A challenge: name a {0} fight you haven't seen and I'll break it down
@@ -5004,6 +5192,18 @@ ES: {0} gana a {1}. ¿Sorpresa o se veía venir?
 EN: {0} beats {1}. Upset or did we see it coming?
 PT: {0} vence {1}. Zebra ou dava para ver?
 
+ES: {0} ha demostrado que sigue siendo élite. Ahora bien: me sirve como pelea de leyendas, no como pelea por el título
+EN: {0} proved he's still elite. That said: it works for me as a legends fight, not as a title fight
+PT: {0} mostrou que segue sendo elite. Agora: serve como luta de lendas, não como luta pelo título
+
+ES: {0} suma otra derrota. Hace unos años lo raro era que perdiera; hoy nos preguntamos cómo ganaba. ¿Qué sigue para él?
+EN: {0} adds another loss. A few years ago a loss was the anomaly; today we wonder how he used to win. What's next for him?
+PT: {0} soma outra derrota. Há alguns anos o estranho era ele perder; hoje a gente se pergunta como ganhava. O que vem para ele?
+
+ES: ¿Cómo os sentís tras la caída de {0}?
+EN: How are you feeling after {0}'s fall?
+PT: Como vocês estão depois da queda de {0}?
+
 ES: {0} vs {1}. Si se da, que me pongan a narrarla, hermanitos!!
 EN: {0} vs {1}. If it happens, let me call it, brothers!!
 PT: {0} vs {1}. Se acontecer, me coloquem para narrar, irmãos!!
@@ -5016,6 +5216,14 @@ ES: {0} se lo ha ganado. Que le den ya la oportunidad contra {1}
 EN: {0} has earned it. Give him his shot at {1} now
 PT: {0} mereceu. Deem logo a chance dele contra {1}
 
+ES: ¿QUIÉN GANA? Este sábado no te pierdas la narración de {0} vs {1} en el canal!!
+EN: WHO WINS? Don't miss the commentary of {0} vs {1} on the channel this Saturday!!
+PT: QUEM VENCE? Neste sábado não perca a narração de {0} vs {1} no canal!!
+
+ES: ¿CUENTO CONTIGO? NARRAREMOS DE NUEVO a {0} y TIENES que ESTAR como siempre!!
+EN: CAN I COUNT ON YOU? WE'RE CALLING {0} AGAIN and YOU HAVE to BE THERE as always!!
+PT: POSSO CONTAR CONTIGO? VAMOS NARRAR {0} DE NOVO e VOCÊ PRECISA ESTAR como sempre!!
+
 ES: Cómo me hacen sentir las MMA. Esto no se explica, se vive!!
 EN: How MMA makes me feel. You can't explain it, you live it!!
 PT: Como o MMA me faz sentir. Isso não se explica, se vive!!
@@ -5027,6 +5235,14 @@ PT: Escrevendo a prévia de sábado. Que vontade, irmãos
 ES: Gracias a todos los que seguís el canal. Somos una familia
 EN: Thanks to everyone who follows the channel. We're a family
 PT: Obrigado a todos que seguem o canal. Somos uma família
+
+ES: En horas te espero en la narración, hermanito!!
+EN: See you in a few hours for the commentary, brother!!
+PT: Em algumas horas te espero na narração, irmão!!
+
+ES: Amenazo con perder la garganta este sábado. Balonazos cordiales!!
+EN: I threaten to lose my voice this Saturday. Warm regards!!
+PT: Ameaço perder a voz neste sábado. Abraços cordiais!!
 
 ES: {0} KO {1}!! Qué noche, hermanitos!!
 EN: {0} KO {1}!! What a night, brothers!!
@@ -5064,6 +5280,14 @@ ES: Si tenéis una técnica que queráis ver explicada, dejadla aquí
 EN: If there's a technique you want explained, leave it here
 PT: Se tiverem uma técnica que querem ver explicada, deixem aqui
 
+ES: Hoy dando una clase fuera. Qué buen ambiente
+EN: Teaching a class away from home today. Great atmosphere
+PT: Hoje dando uma aula fora. Que clima bom
+
+ES: Nos adentramos en la defensa personal! Vídeo pronto
+EN: We're diving into self-defense! Video soon
+PT: Vamos entrar na defesa pessoal! Vídeo em breve
+
 ES: Qué ajuste el de {0}. Eso se entrena, no sale solo
 EN: What an adjustment from {0}. That's trained, it doesn't just happen
 PT: Que ajuste de {0}. Isso se treina, não sai sozinho
@@ -5096,6 +5320,10 @@ ES: Preparando la próxima entrevista. Viene con sorpresa
 EN: Preparing the next interview. There's a surprise coming
 PT: Preparando a próxima entrevista. Vem com surpresa
 
+ES: Acabo de apoyar a un creador pequeño de MMA. Hay que cuidarnos entre nosotros
+EN: Just backed a small MMA creator. We have to look out for each other
+PT: Acabei de apoiar um criador pequeno de MMA. Temos que cuidar uns dos outros
+
 ES: Enorme {0}. Se lo ha currado como nadie #MMA
 EN: Huge from {0}. He worked for it like nobody else #MMA
 PT: Enorme {0}. Ralou como ninguém #MMA
@@ -5115,6 +5343,14 @@ PT: Por trás de {0} tem uma história que pouca gente conhece
 ES: Dios mío lo que ha dicho {0} de {1}
 EN: My goodness what {0} said about {1}
 PT: Meu Deus o que {0} disse de {1}
+
+ES: {0} levanta la voz: asegura que tiene más armas que {1}. ¿Quién crees que se lo llevaría? Déjame tu predicción en los comentarios #MMA #{2}
+EN: {0} speaks up: he says he has more weapons than {1}. Who do you think would take it? Leave your prediction in the comments #MMA #{2}
+PT: {0} levanta a voz: garante que tem mais armas que {1}. Quem você acha que levaria? Deixe seu palpite nos comentários #MMA #{2}
+
+ES: ¿{0} TIENE MIEDO de {1}? Se lo pregunté sin filtros. Entrevista completa en el canal #MMA #Entrevista #SinFiltros
+EN: IS {0} AFRAID of {1}? I asked him, no filter. Full interview on the channel #MMA #Interview #NoFilter
+PT: {0} TEM MEDO de {1}? Perguntei sem filtros. Entrevista completa no canal #MMA #Entrevista #SemFiltros
 
 ES: El lado humano del MMA. Detrás de cada pelea hay una persona
 EN: The human side of MMA. Behind every fight there's a person
@@ -5139,6 +5375,14 @@ PT: Muito respeito a {0}. Perder também faz parte
 ES: ÚLTIMA HORA: {0} se impone a {1}
 EN: BREAKING: {0} beats {1}
 PT: ÚLTIMA HORA: {0} se impõe a {1}
+
+ES: "Sudor, sangre y voluntad". {0} gana a {1} #MMA #{2}
+EN: "Sweat, blood and will". {0} beats {1} #MMA #{2}
+PT: "Suor, sangue e vontade". {0} vence {1} #MMA #{2}
+
+ES: ¿{0} se ganará su sitio o solo habla de más? #MMA #Motivación
+EN: Will {0} earn his place or is he all talk? #MMA #Motivation
+PT: {0} vai conquistar seu lugar ou só fala demais? #MMA #Motivação
 
 ES: {0} es como un nueve de los de antes: no perdona
 EN: {0} is like an old-school striker: he never misses
@@ -5231,6 +5475,194 @@ PT: Daqui a um ano voltaremos a esta luta e entenderemos muita coisa. Anotem.
 ES: Os leo, como siempre, en los comentarios del vídeo.
 EN: I'll read you, as always, in the video comments.
 PT: Leio vocês, como sempre, nos comentários do vídeo.
+
+ES: {0} le come la tostada a {1} y yo con estos pelos #{2}
+EN: {0} eats {1}'s toast and look at the state of me #{2}
+PT: {0} come a torrada de {1} e eu nesse estado #{2}
+
+ES: Sislocura ehhh: {0} vs {1} REACCIÓN yuoooos
+EN: Thisiscrazy ehhh: {0} vs {1} REACTION osssss
+PT: Issoéloucura ehhh: {0} vs {1} REAÇÃO osssss
+
+ES: {0} cogió y pasó lo que pasó. NO COJA ({1} vs {2})
+EN: {0} grabbed and you saw what happened. DON'T GRAB ({1} vs {0})
+PT: {0} agarrou e deu no que deu. NÃO AGARRE ({1} vs {0})
+
+ES: Lo dije hace mmeses y nadie me creyó: {0} gana a {1}
+EN: I said it mmonths ago and nobody believed me: {0} beats {1}
+PT: Eu disse há mmeses e ninguém acreditou: {0} vence {1}
+
+ES: Así son las ememea de impredecibless: {0} vs {1}
+EN: That's how unpredictablee the emmay is: {0} vs {1}
+PT: Assim é o emeemeá de imprevisível: {0} vs {1}
+
+ES: {0} vs {1} pero lo cuenta un plátano
+EN: {0} vs {1} but a banana tells it
+PT: {0} vs {1} mas quem conta é uma banana
+
+ES: Si esto se confirMMA no quiero que pierda ninguno: {0} vs {1}
+EN: If this gets confirMMed I don't want either of them to lose: {0} vs {1}
+PT: Se isso se confirMMAr não quero que nenhum perca: {0} vs {1}
+
+ES: {0} vs {1}: mis predicciones, que van a fallar todas #{2}
+EN: {0} vs {1}: my predictions, all of which will be wrong #{2}
+PT: {0} vs {1}: meus palpites, que vão errar todos #{2}
+
+ES: Mmañana {0} vs {1} y yo sin uñas yuosss
+EN: Tomorrmmow {0} vs {1} and I have no nails left osss
+PT: Amanhmmã {0} vs {1} e eu sem unhas osss
+
+ES: {0} vs {1}: hermano no vea cómo viene esto
+EN: {0} vs {1}: brother you have no idea what's coming
+PT: {0} vs {1}: irmão nem imagina o que vem aí
+
+ES: {0} a la {1}: Sislocura ehhh
+EN: {0} to the {1}: Thisiscrazy ehhh
+PT: {0} na {1}: Issoéloucura ehhh
+
+ES: {0} ficha por la {1} y yo me entero por el grupo del gimnasio
+EN: {0} signs with the {1} and I find out from the gym group chat
+PT: {0} assina com a {1} e eu fico sabendo pelo grupo da academia
+
+ES: {0} peleas de la {1} que vi con un plátano en la mano
+EN: {0} {1} fights I watched with a banana in my hand
+PT: {0} lutas da {1} que vi com uma banana na mão
+
+ES: TOP {0} momentos de {1} en las ememea (el último me dolió)
+EN: TOP {0} emmay moments of {1} (the last one hurt)
+PT: TOP {0} momentos de {1} no emeemeá (o último doeu)
+
+ES: {0} veces que alguien cogió y no tenía que coger
+EN: {0} times someone grabbed when they shouldn't have
+PT: {0} vezes que alguém agarrou quando não devia
+
+ES: Los {0} del peso {1} que mmás se lo curran por 4 perras
+EN: The {0} at {1} who work the hardest for peanuts
+PT: Os {0} do peso {1} que mmais ralam por quatro trocados
+
+ES: Resumen de la semana de la {0} pero contado por un plátano
+EN: The {0} week in review, but told by a banana
+PT: Resumo da semana da {0}, mas contado por uma banana
+
+ES: ¿{0} vs {1} en la {2}? Con la que está cayendo, hermano
+EN: {0} vs {1} in the {2}? With everything going on, brother
+PT: {0} vs {1} na {2}? Com tudo isso acontecendo, irmão
+
+ES: Vivo con el miedo de entrar mmañana y que no haya nadie | {0} y {1}
+EN: I live in fear of logging on tomorrmmow and nobody being there | {0} and {1}
+PT: Vivo com medo de entrar amanhmmã e não ter ninguém | {0} e {1}
+
+ES: VELADA DE LA {0} EN DIRECTO con el plátano | {1} vs {2}
+EN: {0} FIGHT NIGHT LIVE with the banana | {1} vs {2}
+PT: EVENTO DA {0} AO VIVO com a banana | {1} vs {2}
+
+ES: EN DIRECTO: {0} vs {1}, yo con la tostada y vosotros en el chat yuoooos
+EN: LIVE: {0} vs {1}, me with my toast and you in the chat osssss
+PT: AO VIVO: {0} vs {1}, eu com a torrada e vocês no chat osssss
+
+ES: No coja
+EN: Don't grab
+PT: Não agarre
+
+ES: Yuoooos
+EN: Osssss
+PT: Osssss
+
+ES: Cada vez que el plátano dice mmañana me muero
+EN: Every time the banana says tomorrmmow I die
+PT: Toda vez que a banana fala amanhmmã eu morro
+
+ES: Plátano, haz uno de {0}, que se lo merece
+EN: Banana, do one on {0}, he deserves it
+PT: Banana, faz um sobre {0}, ele merece
+
+ES: Sislocura ehhh
+EN: Thisiscrazy ehhh
+PT: Issoéloucura ehhh
+
+ES: El mejor analista de las ememea es un plátano y no hay más que hablar
+EN: The best emmay analyst is a banana and that's that
+PT: O melhor analista de emeemeá é uma banana e ponto
+
+ES: Vídeo nuevo y mmás largo que nunca: {0} yuoooos
+EN: New video, lommnger than ever: {0} osssss
+PT: Vídeo novo e mmais longo do que nunca: {0} osssss
+
+ES: Ya está en el canal, no coja: {0}
+EN: It's on the channel, don't grab: {0}
+PT: Já está no canal, não agarre: {0}
+
+ES: Mmañana no, ya: {0}
+EN: Not tomorrmmow, now: {0}
+PT: Amanhmmã não, já: {0}
+
+ES: Si esto se confirMMA, no quiero que pierda ninguno. {0} vs {1} #{2}
+EN: If this gets confirMMed, I don't want either to lose. {0} vs {1} #{2}
+PT: Se isso se confirMMAr, não quero que nenhum perca. {0} vs {1} #{2}
+
+ES: Ya lo dije hace mmeses: {0} le va a comer la tostada a {1}
+EN: I said it mmonths ago: {0} is going to eat {1}'s toast
+PT: Eu disse há mmeses: {0} vai comer a torrada de {1}
+
+ES: Hermano {0}, no vea cómo la pones también
+EN: Brother {0}, you have no idea how you put it away too
+PT: Irmão {0}, nem imagina como você também acerta
+
+ES: {0} campeón de la {1} y yo aquí con estos pelos. No coja
+EN: {0} is {1} champion and here I am looking like this. Don't grab
+PT: {0} campeão da {1} e eu aqui nesse estado. Não agarre
+
+ES: {0} contra {1} y yo ya me estoy preparando la tostada yuosss
+EN: {0} vs {1} and I'm already making my toast osss
+PT: {0} contra {1} e eu já estou preparando a torrada osss
+
+ES: Vivo con el miedo de entrar Mmañana a este nuestro sitio de sabiduría de las ememea y que no haya nadie
+EN: I live in fear of logging on Tomorrmmow to this temple of emmay wisdom and finding nobody here
+PT: Vivo com medo de entrar Amanhmmã neste nosso templo da sabedoria do emeemeá e não ter ninguém
+
+ES: Peleadores de ememea ganando 4 perras. Los de alrededor ganando 10 veces mmás gracias a ellos. Sislocura ehhh
+EN: Emmay fighters earning peanuts. Everyone around them earning 10 times mmore thanks to them. Thisiscrazy ehhh
+PT: Lutadores de emeemeá ganhando quatro trocados. Os outros ganhando 10 vezes mmais graças a eles. Issoéloucura ehhh
+
+ES: Mmañana hay velada de la {0} y yo con la tostada preparada yuosss
+EN: Tomorrmmow there's a {0} fight night and my toast is ready osss
+PT: Amanhmmã tem evento da {0} e eu com a torrada pronta osss
+
+ES: A calzón quitao, tengo al gato hablando en canarito y de esta guisa yuosss
+EN: No holding back, I've got the cat talking like a canary and looking like this osss
+PT: Sem rodeios, tenho o gato falando como um canário e desse jeito osss
+
+ES: Un saludo a los que dijeron que esto de las ememea no iba a durar
+EN: Shout out to everyone who said this emmay thing wouldn't last
+PT: Um salve para quem disse que esse negócio de emeemeá não ia durar
+
+ES: Ya lo dije hace mmeses, pero así son las ememea de impredecibless #{0}
+EN: I said it mmonths ago, but that's how unpredictablee the emmay is #{0}
+PT: Eu disse há mmeses, mas assim é o emeemeá de imprevisível #{0}
+
+ES: {0} le ha comido la tostada a {1}. Yuoooos
+EN: {0} just ate {1}'s toast. Osssss
+PT: {0} comeu a torrada de {1}. Osssss
+
+ES: No coja, {0}. No coja
+EN: Don't grab, {0}. Don't grab
+PT: Não agarre, {0}. Não agarre
+
+ES: Sislocura ehhh lo de {0}
+EN: Thisiscrazy ehhh what {0} did
+PT: Issoéloucura ehhh o que {0} fez
+
+ES: NARRACIÓN EN DIRECTO: {0} vs {1} | Velada de la {2}
+EN: LIVE COMMENTARY: {0} vs {1} | {2} fight night
+PT: NARRAÇÃO AO VIVO: {0} vs {1} | Evento da {2}
+
+ES: ¿QUIÉN GANA? Narramos {0} vs {1} en directo!!
+EN: WHO WINS? We call {0} vs {1} live!!
+PT: QUEM VENCE? Narramos {0} vs {1} ao vivo!!
+
+ES: LA {0} EN DIRECTO con Diego Ortiz El Matador | {1} vs {2}
+EN: THE {0} LIVE with Diego Ortiz El Matador | {1} vs {2}
+PT: A {0} AO VIVO com Diego Ortiz El Matador | {1} vs {2}
 
 ES: Se estudian en el centro de la jaula, midiendo la distancia.
 EN: They study each other in the centre of the cage, measuring the distance.

@@ -1331,3 +1331,11 @@ PT: =
 ES: Luis Rodriguez MMA
 EN: =
 PT: =
+
+ES: Plátano
+EN: =
+PT: =
+
+ES: Plátano 🍌
+EN: =
+PT: =

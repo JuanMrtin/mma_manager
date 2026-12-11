@@ -100,6 +100,11 @@ const List<Canal> kCanales = [
   Canal('doberdan', 'eldoberdanMMA', '@eldoberdan13', 'reacciones', 17600, 598, 4200000, 0xFFD84315,
       'El lado humano del MMA. Información, análisis de las peleas y entrevistas en español.',
       pais: 'España', altaDia: 25, altaMes: 5, altaAno: 2020, ritmo: 2.5, real: true),
+  // Plátano no tiene canal de verdad (solo su cuenta de X): este es pequeño,
+  // con cifras inventadas, porque el jugador lo quería también en Tubo.
+  Canal('platano', 'Plátano', '@Platano', 'polemica', 2400, 64, 310000, 0xFFF2C230,
+      'Cuenta parodia. Las ememea como nadie te las cuenta: reacciones, predicciones que fallan y la velada en directo. No coja.',
+      pais: 'España', altaDia: 14, altaMes: 6, altaAno: 2022, ritmo: 1, real: true),
   Canal('sala', 'La Sala de Análisis', '@lasaladeanalisis', 'analisis', 412000, 640, 61200000, 0xFF3D7BFF,
       'Análisis técnico de cada pelea importante, con repeticiones y datos.',
       pais: 'España', altaDia: 14, altaMes: 2, altaAno: 2018, ritmo: 1.5),
@@ -136,16 +141,16 @@ Canal canalDe(String id) => kCanales.firstWhere((c) => c.id == id, orElse: () =>
 
 /// Qué canales hacen cada tipo de vídeo.
 const Map<String, List<String>> kCanalesPorTipo = {
-  'reaccion': ['grada', 'kiko', 'doberdan', 'sinlimites'],
+  'reaccion': ['grada', 'kiko', 'doberdan', 'sinlimites', 'platano'],
   'analisis': ['sala', 'lab', 'diez', 'tecnica', 'datos', 'cesaralonso', 'diegoortiz', 'sinlimites', 'doberdan'],
-  'polemica': ['reja', 'kiko', 'rincon', 'sinlimites', 'diegoortiz'],
-  'previa': ['sala', 'rincon', 'grada', 'lab', 'doberdan', 'diegoortiz', 'sinlimites', 'luisrodriguez'],
+  'polemica': ['reja', 'kiko', 'rincon', 'sinlimites', 'diegoortiz', 'platano'],
+  'previa': ['sala', 'rincon', 'grada', 'lab', 'doberdan', 'diegoortiz', 'sinlimites', 'luisrodriguez', 'platano'],
   'ranking': ['datos', 'rincon', 'sala', 'sinlimites'],
-  'lista': ['kiko', 'historias', 'reja', 'diez', 'sinlimites', 'cesaralonso'],
+  'lista': ['kiko', 'historias', 'reja', 'diez', 'sinlimites', 'cesaralonso', 'platano'],
   'historia': ['historias', 'sinlimites', 'luisrodriguez', 'diegoortiz'],
   'tecnica': ['tecnica', 'sala', 'cesaralonso'],
-  'noticias': ['rincon', 'doberdan', 'luisrodriguez'],
-  'directo': ['grada', 'kiko', 'sinlimites'],
+  'noticias': ['rincon', 'doberdan', 'luisrodriguez', 'platano'],
+  'directo': ['grada', 'kiko', 'sinlimites', 'diegoortiz', 'platano'],
   'perfil': ['sala', 'rincon', 'datos', 'historias', 'lab', 'luisrodriguez', 'doberdan', 'diegoortiz'],
 };
 
