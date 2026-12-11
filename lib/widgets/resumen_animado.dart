@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+import '../aspecto.dart';
 import '../firma.dart';
 import '../momentos.dart';
 import '../sfx_service.dart';
@@ -3007,7 +3008,21 @@ class _Aspecto {
         // Los guantes de MMA son negros; la esquina, en la cincha y el ribete.
         guante = arbitro ? const Color(0xFF3B4A7A) : _tele(Color.lerp(const Color(0xFF1E1C1D), esquina, 0.14)!);
 
+  /// El que eligió el jugador al crear su peleador (lib/aspecto.dart).
+  factory _Aspecto.elegido(AspectoElegido e, Color esquina) => _Aspecto._(
+        esquina,
+        _pieles[e.piel.clamp(0, _pieles.length - 1)],
+        _pelos[e.pelo.clamp(0, _pelos.length - 1)],
+        _Peinado.values[e.peinado.clamp(0, _Peinado.values.length - 1)],
+        _Barba.values[e.barba.clamp(0, _Barba.values.length - 1)],
+        tatuajeHombro: e.tatuajes == 1 || e.tatuajes == 3,
+        tatuajeAntebrazo: e.tatuajes == 2 || e.tatuajes == 3,
+        tatuajePecho: e.tatuajes == 4,
+      );
+
   factory _Aspecto.de(String nombre, Color esquina, {_Aspecto? distintoDe}) {
+    final AspectoElegido? elegido = AspectoElegido.registro[nombre];
+    if (elegido != null) return _Aspecto.elegido(elegido, esquina);
     int h = 7;
     for (final int c in nombre.trim().toLowerCase().codeUnits) {
       h = (h * 31 + c) & 0x3fffffff;
@@ -3021,7 +3036,8 @@ class _Aspecto {
       if ((piel - suya).abs() < 2) piel = (suya + 2 + h % 2) % _pieles.length;
     }
     // El pelo va con la piel: rubios y pelirrojos, solo en las pieles claras.
-    final int pelo = piel <= 1 ? (h ~/ 53) % _pelos.length : (h ~/ 53) % 3;
+    // Platino, solo quien lo elige; canas, alguno.
+    final int pelo = piel <= 1 ? (h ~/ 53) % (_pelos.length - 1) : ((h ~/ 53) % 9 == 0 ? 6 : (h ~/ 53) % 3);
     final int tatuajes = (h ~/ 977) % 6;
     return _Aspecto._(
       esquina,
@@ -3070,24 +3086,10 @@ Color _tele(Color c) {
 final List<Color> _pieles = [for (final Color c in _pielesDeVerdad) _tele(c)];
 final List<Color> _pelos = [for (final Color c in _pelosDeVerdad) _tele(c)];
 
-const List<Color> _pielesDeVerdad = [
-  Color(0xFFE3BEA4),
-  Color(0xFFCFA084),
-  Color(0xFFB48463),
-  Color(0xFF936549),
-  Color(0xFF6E4833),
-  Color(0xFF4B3123),
-];
+const List<Color> _pielesDeVerdad = kColoresDePiel;
 
-/// Negro, castaño oscuro, castaño, castaño claro, rubio oscuro y pelirrojo.
-const List<Color> _pelosDeVerdad = [
-  Color(0xFF15110F),
-  Color(0xFF2C1E15),
-  Color(0xFF4F3321),
-  Color(0xFF79522F),
-  Color(0xFFA77A43),
-  Color(0xFF7E3418),
-];
+/// Negro, castaños, rubio, pelirrojo, canoso y platino (lib/aspecto.dart).
+const List<Color> _pelosDeVerdad = kColoresDePelo;
 
 /// Lo de lejos (el brazo y la pierna del otro lado), en sombra.
 Color _lejos(Color c) => Color.lerp(c, Marca.tinta, 0.3)!;
@@ -4710,10 +4712,13 @@ class _Escena extends CustomPainter {
 
   /// Donde nace el pelo por la cara, de la frente a la nuca: la sien, la
   /// patilla y la vuelta a la oreja.
+  ///
+  /// La patilla, fina y corta delante de la oreja (era una pastilla gorda que
+  /// bajaba hasta la mandíbula: el jugador, «los peinados son muy falsos»).
   static const List<Offset> _nacimiento = [
-    Offset(0.058, 0.05), Offset(0.042, 0.042), Offset(0.03, 0.024), Offset(0.022, -0.006), Offset(0.02, -0.024),
-    Offset(0.008, -0.024), Offset(0.004, 0.006), Offset(-0.012, 0.022), Offset(-0.03, 0.012),
-    Offset(-0.036, -0.024), Offset(-0.04, -0.058),
+    Offset(0.058, 0.05), Offset(0.047, 0.046), Offset(0.035, 0.036), Offset(0.025, 0.021), Offset(0.017, 0.006),
+    Offset(0.014, -0.01), Offset(0.007, -0.011), Offset(0.002, 0.008), Offset(-0.009, 0.019),
+    Offset(-0.023, 0.02), Offset(-0.032, 0.009), Offset(-0.035, -0.016), Offset(-0.04, -0.05),
   ];
 
   static const Offset _centroCraneo = Offset(-0.004, 0.004);
@@ -4749,10 +4754,10 @@ class _Escena extends CustomPainter {
   static final List<Offset> _grano = () {
     final Random r = Random(9);
     return [
-      for (int i = 0; i < 60; i++)
+      for (int i = 0; i < 220; i++)
         () {
-          final double ang = (40 + r.nextDouble() * 190) * _rad;
-          final double radio = 0.05 + r.nextDouble() * 0.032;
+          final double ang = (36 + r.nextDouble() * 196) * _rad;
+          final double radio = 0.04 + r.nextDouble() * 0.04;
           return _centroCraneo + Offset(cos(ang), sin(ang)) * radio;
         }(),
     ];
@@ -4843,58 +4848,69 @@ class _Escena extends CustomPainter {
       hayEncima = true;
     }
 
-    final List<Path> rizos = [];
+    // Un mechón: una tira que se afila, por una espina suave (en coordenadas
+    // de la cabeza) con su ancho en cada punto.
+    Path tira(List<Offset> espina, List<double> ancho) {
+      final List<Offset> izq = [], der = [];
+      for (int i = 0; i < espina.length; i++) {
+        final Offset t = espina[min(i + 1, espina.length - 1)] - espina[max(i - 1, 0)];
+        final Offset n = Offset(-t.dy, t.dx) / t.distance * (ancho[i] / 2);
+        izq.add(enO(espina[i] + n));
+        der.add(enO(espina[i] - n));
+      }
+      return _cerrada([...izq, ...der.reversed]);
+    }
+
+    // Un punto del cráneo en coordenadas de la cabeza (ángulo en grados).
+    Offset sobre(double grados, double radio) =>
+        _centroCraneo + Offset(cos(grados * _rad), sin(grados * _rad)) * radio;
+
     switch (a.peinado) {
       case _Peinado.calvo:
         break;
       case _Peinado.rapado:
         casco = _cerrada(todos(_melena(_rapado)));
-        colorCasco = Color.lerp(piel, a.pelo, 0.62)!;
+        colorCasco = Color.lerp(piel, a.pelo, 0.58)!;
       case _Peinado.cresta:
         casco = _cerrada(todos(_melena(_rapado)));
-        colorCasco = Color.lerp(piel, a.pelo, 0.5)!;
-        // Los pinchos, de la frente a la coronilla, echados hacia atrás.
-        final List<Offset> cresta = [];
-        for (int k = 0; k <= 6; k++) {
-          final double ang = (52 + k * 19) * _rad;
-          cresta.add(polar(ang - 4 * _rad, 0.074));
-          if (k < 6) {
-            final double alto = 0.03 + 0.012 * sin(k / 5 * pi);
-            cresta.add(polar(ang + 16 * _rad, 0.078 + alto));
-          }
+        colorCasco = Color.lerp(piel, a.pelo, 0.42)!;
+        // La cresta: una base de la frente a la coronilla y encima mechones
+        // echados hacia atrás, montados unos sobre otros; más alta en medio.
+        sale(tira([sobre(56, 0.07), sobre(90, 0.082), sobre(130, 0.084), sobre(168, 0.076), sobre(186, 0.07)],
+            const [0.006, 0.02, 0.022, 0.016, 0.0]));
+        for (int k = 0; k < 7; k++) {
+          final double g = 62 + k * 17;
+          final double alto = 0.022 + 0.014 * sin((k + 0.5) / 7 * pi);
+          sale(tira([
+            sobre(g - 7, 0.068),
+            sobre(g + 4, 0.074 + alto * 0.55),
+            sobre(g + 15, 0.074 + alto),
+          ], const [0.03, 0.018, 0.0]));
         }
-        cresta.add(polar(170 * _rad, 0.06));
-        cresta.add(polar(55 * _rad, 0.06));
-        sale(_cerrada(cresta));
       case _Peinado.corto:
-        casco = _cerrada(todos(_melena(const [0.004, 0.006, 0.01, 0.016, 0.02, 0.022, 0.022, 0.019, 0.014],
-            puntas: 0.008, flequillo: 0.012)));
+        casco = _cerrada(todos(_melena(const [0.004, 0.006, 0.009, 0.013, 0.017, 0.021, 0.023, 0.022, 0.017],
+            flequillo: 0.006)));
       case _Peinado.mono:
         casco = _cerrada(todos(_melena(_peinadoAtras)));
-        sale(ovalo(-0.062, 0.068, 0.054, 0.05));
+        sale(ovalo(-0.06, 0.07, 0.05, 0.046));
       case _Peinado.coleta:
         casco = _cerrada(todos(_melena(_peinadoAtras)));
-        // La coleta cae por detrás del cuello.
-        const List<Offset> espina = [Offset(-0.066, 0.04), Offset(-0.096, 0.012), Offset(-0.107, -0.04), Offset(-0.094, -0.106)];
-        const List<double> ancho = [0.026, 0.028, 0.02, 0.002];
-        final List<Offset> izq = [], der = [];
-        for (int i = 0; i < espina.length; i++) {
-          final Offset t = espina[min(i + 1, espina.length - 1)] - espina[max(i - 1, 0)];
-          final Offset n = Offset(-t.dy, t.dx) / t.distance * (ancho[i] / 2);
-          izq.add(enO(espina[i] + n));
-          der.add(enO(espina[i] - n));
-        }
-        sale(_cerrada([...izq, ...der.reversed]));
+        // La coleta nace en la coronilla, por detrás, y cae con su curva.
+        sale(tira(const [
+          Offset(-0.05, 0.058), Offset(-0.078, 0.04), Offset(-0.094, 0.006), Offset(-0.098, -0.034),
+          Offset(-0.093, -0.074), Offset(-0.082, -0.108), Offset(-0.07, -0.13),
+        ], const [0.026, 0.032, 0.032, 0.029, 0.023, 0.014, 0.0]));
       case _Peinado.rizado:
-        casco = _cerrada(todos(_melena(const [0.008, 0.012, 0.016, 0.02, 0.022, 0.022, 0.02, 0.018, 0.012])));
-        for (int i = 0; i < 11; i++) {
-          final double ang = (36 + i * 18.5) * _rad;
-          final double r = 0.016 + 0.004 * ((i * 7) % 3 - 1);
-          final Offset p = polar(ang, 0.084 - (i > 8 ? 0.008 : 0));
-          final Path rizo = Path()..addOval(Rect.fromCircle(center: p, radius: r));
-          rizos.add(rizo);
-          sale(rizo);
+        // Una sola masa de rizos con volumen: el borde, ondulado de rizos
+        // pequeños que se montan; no un collar de bolas sueltas.
+        Path masa = _cerrada(todos(_melena(const [0.012, 0.017, 0.022, 0.026, 0.028, 0.028, 0.026, 0.022, 0.014])));
+        for (double g = 34; g <= 228; g += 9.5) {
+          final double fuera = 0.086 + (g > 60 && g < 200 ? 0.006 : 0) + 0.002 * sin(g * 0.7);
+          final double r = 0.0095 + 0.002 * sin(g * 1.3);
+          masa = Path.combine(ui.PathOperation.union, masa,
+              Path()..addOval(Rect.fromCircle(center: enO(sobre(g, fuera - r * 0.6)), radius: r)));
         }
+        casco = masa;
       case _Peinado.trenzas:
         casco = _cerrada(todos(_melena(const [0.004, 0.006, 0.007, 0.008, 0.008, 0.008, 0.008, 0.007, 0.005])));
     }
@@ -4914,13 +4930,7 @@ class _Escena extends CustomPainter {
     // Primero el contorno de todo, para que salga una sola silueta.
     contorno(cara);
     if (casco != null) contorno(casco);
-    if (hayEncima) {
-      if (rizos.isEmpty) {
-        contorno(encima);
-      } else {
-        rizos.forEach(contorno);
-      }
-    }
+    if (hayEncima) contorno(encima);
     if (barba != null) contorno(barba);
 
     // La cara.
@@ -5041,48 +5051,102 @@ class _Escena extends CustomPainter {
       _trazo(c, polar(a0, radio), polar(am, radio + comba), polar(a1, radio), grueso, color);
     }
 
+    final Color oscuro = _enSombra(a.pelo), claro = _enLuz(a.pelo);
+    // El brillo de los focos: una franja suave sobre el pelo y unas hebras
+    // largas de luz; nada de rayitas cortas (parecían dientes).
     void brilloDelPelo(double radio) {
-      // Las vetas de luz cortadas, como cada mechón la coge a su manera.
-      for (int k = -3; k <= 3; k++) {
-        final double ang = angLuz + k * 0.17;
-        mecha(ang - 0.06, ang + 0.06, radio + (k.isEven ? 0.003 : -0.002), 0.0055,
-            Colors.white.withValues(alpha: 0.32 - k.abs() * 0.05));
+      mecha(angLuz - 0.62, angLuz + 0.62, radio, 0.014, Colors.white.withValues(alpha: 0.07));
+      mecha(angLuz - 0.42, angLuz + 0.42, radio + 0.001, 0.007, Colors.white.withValues(alpha: 0.09));
+      for (int k = 0; k < 5; k++) {
+        final double d = (k - 2) * 0.05;
+        mecha(angLuz - 0.36 + d, angLuz + 0.3 + d * 1.5, radio - 0.006 + k * 0.003, 0.0018,
+            Colors.white.withValues(alpha: 0.22 - (k - 2).abs() * 0.04),
+            comba: 0.003);
       }
-      mecha(angLuz - 0.55, angLuz + 0.55, radio, 0.016, Colors.white.withValues(alpha: 0.08));
     }
 
-    final Color oscuro = _enSombra(a.pelo), claro = _enLuz(a.pelo);
+    // Hebras que siguen el peinado: de [g0] a [g1] grados (de atrás hacia
+    // delante o al revés), entre los radios [r0] y [r1].
+    void hebras(int n, int semilla, double g0, double g1, double r0, double r1, {double largo = 0.5}) {
+      final Random r = Random(semilla);
+      for (int i = 0; i < n; i++) {
+        final double ini = g0 + (g1 - g0) * r.nextDouble() * (1 - largo);
+        final double fin = ini + (g1 - g0) * largo * (0.6 + 0.4 * r.nextDouble());
+        final double radio = r0 + (r1 - r0) * r.nextDouble();
+        final bool luz = r.nextInt(3) == 0;
+        mecha(ini * _rad, fin * _rad, radio, 0.0012 + r.nextDouble() * 0.0012,
+            luz ? claro.withValues(alpha: 0.32) : oscuro.withValues(alpha: 0.55),
+            comba: 0.002 + r.nextDouble() * 0.003);
+      }
+    }
+
+    // Donde el pelo se encuentra con la frente y la sien: unos pelillos
+    // sueltos, que el borde no sea una pegatina.
+    void pelillos(Color color) {
+      final List<Offset> borde = _nacimiento;
+      for (int i = 0; i < 5; i++) {
+        final Offset p = borde[i], q = borde[i + 1];
+        for (int k = 0; k < 3; k++) {
+          final Offset m = Offset.lerp(p, q, (k + 0.5) / 3)!;
+          final Offset hacia = m - _centroCraneo;
+          final Offset fuera = Offset(hacia.dx, hacia.dy * 0.3);
+          final Offset u = fuera / fuera.distance;
+          _pincel(c, enO(m - u * 0.003), enO(m + u * 0.006), 0.0012, color.withValues(alpha: 0.5));
+        }
+      }
+    }
+
     if (casco != null) {
       c.save();
       c.clipPath(casco);
       _sombrear(c, casco, colorCasco, fondo: 0.75, brillo: false);
       switch (a.peinado) {
         case _Peinado.rapado || _Peinado.cresta:
-          // El grano de la máquina y el degradado hacia la piel por abajo.
+          // El grano de la máquina, fino, y el degradado hacia la piel por abajo.
           c.drawPoints(
               ui.PointMode.points,
               todos(_grano),
               Paint()
-                ..color = Color.lerp(a.pelo, Marca.tinta, 0.2)!.withValues(alpha: 0.5)
-                ..strokeWidth = 0.0032
+                ..color = Color.lerp(a.pelo, Marca.tinta, 0.15)!.withValues(alpha: 0.32)
+                ..strokeWidth = 0.0019
                 ..strokeCap = StrokeCap.round);
           c.drawPaint(Paint()
-            ..shader = ui.Gradient.linear(en(0, 0.02), en(0, -0.06), [piel.withValues(alpha: 0), piel.withValues(alpha: 0.55)]));
-          mecha(angLuz - 0.35, angLuz + 0.35, 0.072, 0.008, Colors.white.withValues(alpha: 0.16));
+            ..shader = ui.Gradient.linear(en(0, 0.02), en(0, -0.06), [piel.withValues(alpha: 0), piel.withValues(alpha: 0.5)]));
+          mecha(angLuz - 0.5, angLuz + 0.5, 0.074, 0.012, Colors.white.withValues(alpha: 0.08));
         case _Peinado.corto:
-          for (int k = 0; k < 8; k++) {
-            final double a0 = (150 - k * 12) * _rad, a1 = (100 - k * 10) * _rad;
-            mecha(a0, a1, 0.068 + (k % 3) * 0.006, 0.0045, k.isEven ? oscuro : claro.withValues(alpha: 0.5));
-          }
-          brilloDelPelo(0.078);
+          // Peinado hacia delante y arriba.
+          hebras(34, 3, 175, 70, 0.056, 0.088, largo: 0.45);
+          brilloDelPelo(0.079);
         case _Peinado.mono || _Peinado.coleta:
-          for (int k = 0; k < 7; k++) {
-            mecha(42 * _rad, (150 + k * 6) * _rad, 0.062 + k * 0.0035, 0.0035,
-                k.isEven ? oscuro : claro.withValues(alpha: 0.45), comba: 0.006);
-          }
-          brilloDelPelo(0.074);
+          // Recogido hacia atrás: las hebras van de la frente a la coronilla.
+          hebras(30, 5, 60, 158, 0.06, 0.08, largo: 0.6);
+          brilloDelPelo(0.076);
         case _Peinado.rizado:
-          brilloDelPelo(0.074);
+          // Los rizos por dentro: vueltas pequeñas en sombra con su brillo.
+          final Random r = Random(7);
+          // Primero la sombra de cada rizo (abajo, lejos de la luz) y luego su
+          // brillo arriba: textura prieta, sin círculos huecos.
+          // Repartidos por toda la masa (los que caen fuera, fuera).
+          final List<(Offset, double, double)> bucles = [];
+          for (int i = 0; i < 400 && bucles.length < 150; i++) {
+            final Offset q = enO(_centroCraneo + Offset(-0.1 + r.nextDouble() * 0.17, -0.07 + r.nextDouble() * 0.17));
+            if (casco.contains(q)) bucles.add((q, 0.0032 + r.nextDouble() * 0.0018, r.nextDouble() * 2 * pi));
+          }
+          for (final (Offset cen, double rr, double ini) in bucles) {
+            c.drawArc(Rect.fromCircle(center: cen, radius: rr), ini, 3.6, false, Paint()
+              ..color = oscuro.withValues(alpha: 0.6)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 0.0022
+              ..strokeCap = StrokeCap.round);
+          }
+          for (final (Offset cen, double rr, double ini) in bucles) {
+            c.drawArc(Rect.fromCircle(center: cen + Offset(0, -rr * 0.3), radius: rr * 0.8), ini + 3.8, 1.5, false, Paint()
+              ..color = claro.withValues(alpha: 0.3)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 0.0014
+              ..strokeCap = StrokeCap.round);
+          }
+          mecha(angLuz - 0.5, angLuz + 0.5, 0.08, 0.016, Colors.white.withValues(alpha: 0.06));
         case _Peinado.trenzas:
           // Las filas de trenzas pegadas, con la raya de piel entre ellas.
           for (int f = 0; f < 5; f++) {
@@ -5094,47 +5158,95 @@ class _Escena extends CustomPainter {
             }
             mecha(38 * _rad, 226 * _rad, radio - 0.0075, 0.0018, piel.withValues(alpha: 0.45), comba: 0);
           }
-          brilloDelPelo(0.074);
+          mecha(angLuz - 0.5, angLuz + 0.5, 0.078, 0.012, Colors.white.withValues(alpha: 0.06));
         case _Peinado.calvo:
           break;
       }
+      // La línea del pelo sobre la cara sin ribete: se pinta encima con el
+      // color del pelo, que se funda con la frente.
+      final Path linea = Path();
+      for (int i = 0; i < _nacimiento.length; i++) {
+        final Offset q = enO(_nacimiento[i]);
+        i == 0 ? linea.moveTo(q.dx, q.dy) : linea.lineTo(q.dx, q.dy);
+      }
+      c.drawPath(
+          linea,
+          Paint()
+            ..color = Color.lerp(colorCasco, oscuro, 0.25)!
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 0.005
+            ..strokeJoin = StrokeJoin.round);
       c.restore();
+      if (a.peinado != _Peinado.rapado && a.peinado != _Peinado.cresta && a.peinado != _Peinado.trenzas) {
+        pelillos(a.pelo);
+      }
+      // El borde de arriba, con hebras que se escapan: que no sea un casco.
+      if (a.peinado == _Peinado.corto) {
+        final Random r = Random(17);
+        for (int i = 0; i < 26; i++) {
+          final double g = 40 + i * 5.2 + r.nextDouble() * 3;
+          _pincel(c, enO(sobre(g + 6, 0.07)), enO(sobre(g - 4, 0.087 + 0.004 * r.nextDouble() + (g < 110 ? 0.003 : 0))),
+              0.0026, i.isEven ? a.pelo : oscuro, comba: 0.002);
+        }
+      }
     }
     if (hayEncima) {
       c.save();
       c.clipPath(encima);
       _sombrear(c, encima, a.pelo, fondo: 0.7, brillo: false);
       switch (a.peinado) {
-        case _Peinado.cresta:
-          for (int k = 0; k < 6; k++) {
-            final double ang = (52 + k * 19) * _rad;
-            _pincel(c, polar(ang, 0.07), polar(ang + 14 * _rad, 0.1), 0.004, k.isEven ? oscuro : claro.withValues(alpha: 0.5));
+        case _Peinado.cresta || _Peinado.corto:
+          // Cada mechón, con sus hebras a lo largo.
+          final Random r = Random(11);
+          final bool cresta = a.peinado == _Peinado.cresta;
+          for (int k = 0; k < (cresta ? 7 : 4); k++) {
+            final double g = cresta ? 62 + k * 17 : 66 + k * 11;
+            for (int j = 0; j < 3; j++) {
+              final double d = (j - 1) * 3.0 + r.nextDouble() * 2;
+              final Offset p0 = cresta ? sobre(g - 6 + d, 0.07) : sobre(g + 11 + d, 0.071);
+              final Offset p1 = cresta ? sobre(g + 15 + d * 0.3, 0.096 + 0.01 * sin((k + 0.5) / 7 * pi)) : sobre(g - 8 + d * 0.3, 0.088);
+              _pincel(c, enO(p0), enO(p1), 0.0016, j == 1 ? claro.withValues(alpha: 0.35) : oscuro.withValues(alpha: 0.6),
+                  comba: 0.002);
+            }
           }
         case _Peinado.mono:
           // El moño enrollado y la goma.
-          for (int k = 0; k < 3; k++) {
-            _trazo(c, en(-0.084, 0.062 + k * 0.01), en(-0.064, 0.074 + k * 0.008), en(-0.044, 0.062 + k * 0.01), 0.004,
-                k.isEven ? oscuro : claro.withValues(alpha: 0.45));
+          for (int k = 0; k < 4; k++) {
+            c.drawArc(
+                Rect.fromCircle(center: en(-0.06, 0.07), radius: 0.008 + k * 0.0045),
+                0.5 + k,
+                3.4,
+                false,
+                Paint()
+                  ..color = k.isEven ? oscuro.withValues(alpha: 0.7) : claro.withValues(alpha: 0.35)
+                  ..style = PaintingStyle.stroke
+                  ..strokeWidth = 0.002
+                  ..strokeCap = StrokeCap.round);
           }
-          _pincel(c, en(-0.05, 0.05), en(-0.044, 0.064), 0.007, Marca.tinta);
+          _pincel(c, en(-0.052, 0.047), en(-0.044, 0.06), 0.006, Marca.tinta);
         case _Peinado.coleta:
-          for (int k = 0; k < 3; k++) {
-            _trazo(c, en(-0.07 - k * 0.006, 0.03), en(-0.104 + k * 0.004, -0.03), en(-0.094 + k * 0.004, -0.096), 0.003,
-                k.isEven ? oscuro : claro.withValues(alpha: 0.4));
+          // Las hebras a lo largo de la coleta y la goma arriba.
+          const List<Offset> espina = [
+            Offset(-0.05, 0.058), Offset(-0.078, 0.04), Offset(-0.094, 0.006), Offset(-0.098, -0.034),
+            Offset(-0.093, -0.074), Offset(-0.082, -0.108), Offset(-0.07, -0.13),
+          ];
+          for (int j = 0; j < 7; j++) {
+            final double lado = (j - 3) / 3 * 0.011;
+            final List<Offset> l = [for (final Offset p in espina) p + Offset(lado * 0.9, lado * 0.3)];
+            final Path hebra = Path()..moveTo(enO(l.first).dx, enO(l.first).dy);
+            for (int i = 1; i < l.length - 1; i++) {
+              final Offset m = enO(l[i]), n = enO((l[i] + l[i + 1]) / 2);
+              hebra.quadraticBezierTo(m.dx, m.dy, n.dx, n.dy);
+            }
+            c.drawPath(
+                hebra,
+                Paint()
+                  ..color = j.isEven ? oscuro.withValues(alpha: 0.6) : claro.withValues(alpha: 0.3)
+                  ..style = PaintingStyle.stroke
+                  ..strokeWidth = 0.0016
+                  ..strokeCap = StrokeCap.round);
           }
-          _pincel(c, en(-0.064, 0.03), en(-0.08, 0.044), 0.008, Marca.tinta);
-        case _Peinado.rizado:
-          // Cada rizo, su vuelta en sombra y su brillo.
-          for (final Path rizo in rizos) {
-            final Rect r = rizo.getBounds();
-            c.drawArc(r.deflate(r.width * 0.22), 0.6, 3.6, false, Paint()
-              ..color = oscuro
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 0.0035
-              ..strokeCap = StrokeCap.round);
-            c.drawCircle(r.center + _haciaLaLuz * (r.width * 0.22), r.width * 0.12,
-                Paint()..color = Colors.white.withValues(alpha: 0.22));
-          }
+          _pincel(c, en(-0.057, 0.034), en(-0.075, 0.062), 0.0038, Color.lerp(oscuro, Marca.tinta, 0.6)!);
         default:
           break;
       }
@@ -5291,4 +5403,92 @@ class _Escena extends CustomPainter {
 
   @override
   bool shouldRepaint(_Escena o) => true;
+}
+
+/// Tu peleador de pie, en guardia, con el aspecto [aspecto]: la vista previa de
+/// la creación de carrera. Respira (un rebote suave) salvo con "reducir
+/// movimiento". Se pinta con lo mismo que el resumen de la pelea.
+class FiguraDeLuchador extends StatefulWidget {
+  final AspectoElegido aspecto;
+  final Color esquina;
+  final double alto;
+  const FiguraDeLuchador({super.key, required this.aspecto, required this.esquina, this.alto = 220});
+
+  @override
+  State<FiguraDeLuchador> createState() => _FiguraDeLuchadorState();
+}
+
+class _FiguraDeLuchadorState extends State<FiguraDeLuchador> with SingleTickerProviderStateMixin {
+  late final AnimationController _respira =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
+
+  @override
+  void initState() {
+    super.initState();
+    _Texturas.cargar().then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (AppMotion.of(context, const Duration(milliseconds: 1400)) == Duration.zero) {
+      _respira.stop();
+    } else if (!_respira.isAnimating) {
+      _respira.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _respira.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final _Aspecto a = _Aspecto.elegido(widget.aspecto, widget.esquina);
+    return SizedBox(
+      height: widget.alto,
+      width: widget.alto * 0.8,
+      child: RepaintBoundary(
+        child: AnimatedBuilder(
+          animation: _respira,
+          builder: (_, _) => CustomPaint(
+            painter: _Retrato(a, Curves.easeInOut.transform(_respira.value)),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Retrato extends CustomPainter {
+  final _Aspecto a;
+  final double rebote;
+  _Retrato(this.a, this.rebote);
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final _Huesos h = _Huesos.de(_guardia(0, 1, rebote * 0.35));
+    final _Escena e = _Escena(_Fotograma(
+      seg: 0, lento: 0, cortinilla: -1, dueleActor: 0, dueleReceptor: 0, zoom: 1,
+      foco: Offset.zero, temblor: Offset.zero, actor: h, receptor: h, arbitro: null,
+      capas: _Capas.normal, atrasDelante: 0, guantesEncima: const [], soloHombro: false,
+      arcos: const [], apuro: 0, dondeAprieta: null, aspectoActor: a, aspectoReceptor: a,
+      efectos: const [], fogonazo: 0, rayos: 0, segRotulo: 0, confeti: 0,
+      colorConfeti: Colors.transparent, bullicio: 0,
+    ));
+    final double u = s.height / 1.04;
+    canvas.save();
+    canvas.translate(s.width / 2, s.height * 0.96);
+    canvas.scale(u);
+    e._sombra(canvas, h);
+    e._luchador(canvas, h, a, 0);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_Retrato o) => o.rebote != rebote || !identical(o.a, a);
 }

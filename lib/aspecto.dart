@@ -1,0 +1,103 @@
+// El aspecto que el jugador elige para su peleador al crear la carrera (piel,
+// pelo, peinado, barba y tatuajes). El jugador (diciembre de 2026): "que al
+// crear el personaje deje personalizar el tuyo, aunque sea mínimo, pelo, piel y
+// poco más". A los demás el aspecto les sale de su nombre
+// (`_Aspecto.de` en widgets/resumen_animado.dart); al tuyo, de esto.
+//
+// Sin UI: lo pinta la creación de carrera (main.dart) y lo usa el resumen
+// animado de la pelea.
+import 'dart:ui' show Color;
+
+class AspectoElegido {
+  /// Índices en [kColoresDePiel], [kColoresDePelo], [kNombresDePeinado],
+  /// [kNombresDeBarba] y [kNombresDeTatuajes].
+  final int piel, pelo, peinado, barba, tatuajes;
+
+  const AspectoElegido({this.piel = 1, this.pelo = 1, this.peinado = 1, this.barba = 1, this.tatuajes = 0});
+
+  AspectoElegido con({int? piel, int? pelo, int? peinado, int? barba, int? tatuajes}) => AspectoElegido(
+        piel: piel ?? this.piel,
+        pelo: pelo ?? this.pelo,
+        peinado: peinado ?? this.peinado,
+        barba: barba ?? this.barba,
+        tatuajes: tatuajes ?? this.tatuajes,
+      );
+
+  Map<String, int> toJson() => {'piel': piel, 'pelo': pelo, 'peinado': peinado, 'barba': barba, 'tatuajes': tatuajes};
+
+  static AspectoElegido? fromJson(Object? j) {
+    if (j is! Map) return null;
+    int v(String k, int n) => ((j[k] as num?)?.toInt() ?? 0).clamp(0, n - 1);
+    return AspectoElegido(
+      piel: v('piel', kColoresDePiel.length),
+      pelo: v('pelo', kColoresDePelo.length),
+      peinado: v('peinado', kNombresDePeinado.length),
+      barba: v('barba', kNombresDeBarba.length),
+      tatuajes: v('tatuajes', kNombresDeTatuajes.length),
+    );
+  }
+
+  /// Uno al azar que quede bien (el pelo, acorde con la piel).
+  static AspectoElegido alAzar(int semilla) {
+    int h = semilla & 0x3fffffff;
+    int sig(int n) {
+      h = (h * 1103515245 + 12345) & 0x3fffffff;
+      return (h >> 8) % n;
+    }
+
+    final int piel = sig(kColoresDePiel.length);
+    return AspectoElegido(
+      piel: piel,
+      pelo: piel <= 1 ? sig(6) : sig(3),
+      peinado: sig(kNombresDePeinado.length),
+      barba: sig(kNombresDeBarba.length),
+      tatuajes: sig(kNombresDeTatuajes.length),
+    );
+  }
+
+  /// El aspecto elegido de cada peleador, por su nombre. Lo rellena
+  /// `Fighter.aspecto`; lo lee el resumen animado.
+  static final Map<String, AspectoElegido> registro = {};
+}
+
+/// Los tonos de piel, de claro a oscuro.
+const List<Color> kColoresDePiel = [
+  Color(0xFFE3BEA4),
+  Color(0xFFCFA084),
+  Color(0xFFB48463),
+  Color(0xFF936549),
+  Color(0xFF6E4833),
+  Color(0xFF4B3123),
+];
+
+/// Negro, castaño oscuro, castaño, castaño claro, rubio oscuro, pelirrojo,
+/// canoso y platino.
+const List<Color> kColoresDePelo = [
+  Color(0xFF15110F),
+  Color(0xFF2C1E15),
+  Color(0xFF4F3321),
+  Color(0xFF79522F),
+  Color(0xFFA77A43),
+  Color(0xFF7E3418),
+  Color(0xFF8E8A84),
+  Color(0xFFD9CFB8),
+];
+
+const List<String> kNombresDePelo = [
+  'Negro',
+  'Castaño oscuro',
+  'Castaño',
+  'Castaño claro',
+  'Rubio',
+  'Pelirrojo',
+  'Canoso',
+  'Platino',
+];
+
+/// En el orden de `_Peinado` (widgets/resumen_animado.dart).
+const List<String> kNombresDePeinado = ['Rapado', 'Corto', 'Calvo', 'Cresta', 'Moño', 'Rizado', 'Trenzas', 'Coleta'];
+
+/// En el orden de `_Barba`.
+const List<String> kNombresDeBarba = ['Sin barba', 'De tres días', 'Perilla', 'Barba completa'];
+
+const List<String> kNombresDeTatuajes = ['Sin tatuajes', 'Hombro', 'Antebrazo', 'Hombro y antebrazo', 'Pecho'];

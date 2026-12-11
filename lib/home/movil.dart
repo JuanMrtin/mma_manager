@@ -123,7 +123,11 @@ extension _Movil on _HomeScreenState {
           id: 'redes', label: 'Redes', icon: Icons.forum,
           colors: const [Color(0xFF5AA8FF), Color(0xFF2A5FD6)],
           badge: () => _mencionesSinLeer,
-          builder: (_) => _buildSocialTab(),
+          builder: (_) {
+            // Que salgan todos los creadores, también en partidas de antes.
+            widget.manager.asegurarCreadoresEnRedes();
+            return _buildSocialTab();
+          },
         ),
         // Los vídeos (lib/phone/app_tubo.dart): análisis, reacciones, MMARC.
         PhoneApp(

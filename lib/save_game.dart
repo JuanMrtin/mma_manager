@@ -11,6 +11,7 @@ import 'equipo_tecnico.dart';
 import 'escenario.dart';
 import 'mercado.dart';
 import 'opciones_partida.dart';
+import 'aspecto.dart';
 import 'fighter.dart';
 import 'fighter_database.dart' show generateDatabase;
 import 'buzon.dart';
@@ -1126,6 +1127,7 @@ class SaveGame {
     if (f.finalesPorArma.isNotEmpty) 'finalesPorArma': f.finalesPorArma,
     if (f.firmaSeguida) 'firmaSeguida': true,
     if (f.pais.isNotEmpty) 'pais': f.pais,
+    if (f.aspecto != null) 'aspecto': f.aspecto!.toJson(),
     'perkPoints': f.perkPoints,
     'followers': f.socialMediaFollowers,
     'perks': f.unlockedPerks.map((p) => p.index).toList(),
@@ -1820,6 +1822,7 @@ class SaveGame {
     };
     f.firmaSeguida = d['firmaSeguida'] == true;
     f.pais = d['pais'] as String? ?? '';
+    f.aspecto = AspectoElegido.fromJson(d['aspecto']);
     f.perkPoints = _i(d['perkPoints'], 0);
     f.socialMediaFollowers = _i(d['followers'], 1000);
 

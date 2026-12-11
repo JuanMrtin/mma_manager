@@ -52,6 +52,7 @@ import 'widgets/resumen_animado.dart';
 import 'entrenadores_rivales.dart';
 import 'rueda_prensa.dart';
 import 'app_lang.dart';
+import 'phone/perfil_redes.dart';
 import 'phone/phone_hub_screen.dart';
 import 'sfx_service.dart';
 import 'app_prefs.dart';
@@ -2087,8 +2088,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 child: Container(
                   padding: const EdgeInsets.all(3),
                   decoration: const BoxDecoration(color: SocialColors.fondo, shape: BoxShape.circle),
-                  // Tu cara: la del peleador del resumen de tus peleas.
-                  child: CaraDePersona(f.name, tam: 72, color: piel, peleador: true),
+                  // Tus iniciales, como en el ranking y en la ficha.
+                  child: _Iniciales(f.name, color: piel, tam: 72),
                 ),
               ),
               Positioned(
@@ -2272,7 +2273,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           ),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (creador != null)
-            FotoDeCreador(creador, tam: 40)
+            // Su foto lleva a su perfil en Redes (y de ahí, a su canal).
+            Builder(
+              builder: (ctx) => Pressable(
+                scale: 0.94,
+                sonido: Sfx.select,
+                onTap: () => abrirPerfilEnRedes(ctx, widget.manager, creador, alCambiar: () => _revision.value++),
+                child: FotoDeCreador(creador, tam: 40),
+              ),
+            )
           else if (medio != null)
             LogoDeMedio(medio.id, tam: 40)
           else if (cuentaOficial)
@@ -2292,8 +2301,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               child: Text(ini,
                   style: AppTheme.display(size: 17, color: c.computeLuminance() > 0.5 ? const Color(0xFF1A1206) : Colors.white)),
             )
+          else if (post.isPlayer)
+            _Iniciales(post.author, color: c, tam: 40)
           else
-            CaraDePersona(post.author, tam: 40, color: c, peleador: post.isPlayer),
+            CaraDePersona(post.author, tam: 40, color: c),
           const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -2383,7 +2394,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(children: [
-                FighterMark(rival.name, color: AppTheme.rival, size: 56, foto: true),
+                FighterMark(rival.name, color: AppTheme.rival, size: 56),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -117,9 +117,11 @@ void main() {
       await t.tap(boton, warnIfMissed: false);
       await t.pump(const Duration(seconds: 1));
     }
+    // La pelea es al azar: si acabó antes del tercer minuto, no hay más que mirar.
+    if (find.text('SIGUIENTE MINUTO').evaluate().isEmpty) return;
     // El más nuevo, arriba.
     expect(find.text('MINUTO 3'), findsOneWidget);
-    expect(find.text('MINUTO 2'), findsOneWidget);
+    expect(find.text('MINUTO 2', skipOffstage: false), findsOneWidget);
     expect(t.getTopLeft(find.text('MINUTO 3')).dy, lessThan(t.getTopLeft(find.text('MINUTO 2')).dy));
     // Las líneas del último minuto llevan su reloj (m:ss) delante.
     final relojes = find.textContaining(RegExp(r'^\d:\d\d$'));

@@ -14,6 +14,7 @@ import '../manager.dart';
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
 import '../videos.dart';
+import 'perfil_redes.dart';
 import '../widgets/anim.dart';
 import '../widgets/canal_ui.dart';
 import '../widgets/imagenes_apps.dart';
@@ -762,7 +763,6 @@ class _ComentarioFila extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color color = ChatColors.deNombre(c.autor);
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -770,7 +770,7 @@ class _ComentarioFila extends StatelessWidget {
         if (creadorDeCuenta('', c.autor) case final Creador real)
           FotoDeCreador(real, tam: 26)
         else
-          CaraDePersona(c.autor, tam: 26, color: color),
+          AvatarDeComentario(c.autor, tam: 26),
         const SizedBox(width: 10),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -849,7 +849,14 @@ class _PaginaCanalState extends State<PaginaCanal> {
       backgroundColor: VideoColors.superficie,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
-      builder: (ctx) => _MasInformacion(canal: c, tubo: m.tubo),
+      builder: (ctx) => _MasInformacion(
+        canal: c,
+        tubo: m.tubo,
+        alAbrirRedes: (cr) {
+          Navigator.of(ctx).pop();
+          abrirPerfilEnRedes(context, m, cr, alCambiar: widget.alCambiar);
+        },
+      ),
     );
   }
 
@@ -905,19 +912,29 @@ class _PaginaCanalState extends State<PaginaCanal> {
                     const SizedBox(width: 4),
                     Tx('...más', style: _estilo(13, weight: FontWeight.w700)),
                   ]),
-                  if (c.esMmarc || (c.real && creadorDelCanal(c.id) != null)) ...[
-                    const SizedBox(height: 6),
-                    Row(children: [
-                      const Icon(Icons.link, size: 16, color: VideoColors.enlace),
+                ]),
+              ),
+              // Su perfil en Redes, la red del juego (no las de verdad).
+              if (creadorDeCanal(c) case final Creador cr) ...[
+                const SizedBox(height: 6),
+                _tocable(
+                  key: const Key('enlaceRedesCanal'),
+                  onTap: () => abrirPerfilEnRedes(context, m, cr, alCambiar: widget.alCambiar),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 2),
+                    child: Row(children: [
+                      const Icon(Icons.forum, size: 16, color: VideoColors.enlace),
+                      const SizedBox(width: 6),
+                      Tx('Redes', style: _estilo(13, color: VideoColors.enlace, weight: FontWeight.w700)),
                       const SizedBox(width: 4),
                       Flexible(
-                        child: Text(c.esMmarc ? kMmarcInstagram : 'x.com/${creadorDelCanal(c.id)!.handleX.substring(1)}',
+                        child: Text(cr.handleX,
                             maxLines: 1, overflow: TextOverflow.ellipsis, style: _estilo(13, color: VideoColors.enlace)),
                       ),
                     ]),
-                  ],
-                ]),
-              ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 14),
               _BotonSuscribirse(suscrito: suscrito, onTap: _suscribir, ancho: true),
               const SizedBox(height: 10),
@@ -994,7 +1011,8 @@ class _PaginaCanalState extends State<PaginaCanal> {
 class _MasInformacion extends StatelessWidget {
   final Canal canal;
   final Tubo tubo;
-  const _MasInformacion({required this.canal, required this.tubo});
+  final void Function(Creador) alAbrirRedes;
+  const _MasInformacion({required this.canal, required this.tubo, required this.alAbrirRedes});
 
   @override
   Widget build(BuildContext context) {
@@ -1008,19 +1026,7 @@ class _MasInformacion extends StatelessWidget {
             Expanded(child: traducir ? Tx(texto, style: _estilo(14)) : Text(texto, style: _estilo(14))),
           ]),
         );
-    Widget enlace(IconData icono, String nombre, String url) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 7),
-          child: Row(children: [
-            Icon(icono, size: 22, color: VideoColors.texto),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(nombre, style: _estilo(14, weight: FontWeight.w600)),
-                Text(url, style: _estilo(13, color: VideoColors.enlace)),
-              ]),
-            ),
-          ]),
-        );
+    final Creador? cr = creadorDeCanal(c);
     return SafeArea(
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.8),
@@ -1032,18 +1038,29 @@ class _MasInformacion extends StatelessWidget {
             Text(c.nombre, style: _estilo(20, weight: FontWeight.w800)),
             const SizedBox(height: 12),
             Tx(c.descripcion, style: _estilo(14, height: 1.45)),
-            if (c.esMmarc) ...[
+            if (cr != null) ...[
               const SizedBox(height: 16),
               Tx('Enlaces', style: _estilo(17, weight: FontWeight.w800)),
               const SizedBox(height: 4),
-              enlace(Icons.photo_camera_outlined, 'Instagram', kMmarcInstagram),
-              enlace(Icons.alternate_email, 'X', 'x.com/${kMmarcX.substring(1)}'),
-              enlace(Icons.live_tv_outlined, 'Twitch', kMmarcTwitch),
-            ] else if (c.real && creadorDelCanal(c.id) != null) ...[
-              const SizedBox(height: 16),
-              Tx('Enlaces', style: _estilo(17, weight: FontWeight.w800)),
-              const SizedBox(height: 4),
-              enlace(Icons.alternate_email, 'X', 'x.com/${creadorDelCanal(c.id)!.handleX.substring(1)}'),
+              // Las redes del juego: al tocarlo, su perfil en Redes.
+              _tocable(
+                key: const Key('enlaceRedesMasInfo'),
+                onTap: () => alAbrirRedes(cr),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 7),
+                  child: Row(children: [
+                    const Icon(Icons.forum, size: 22, color: VideoColors.texto),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Tx('Redes', style: _estilo(14, weight: FontWeight.w600)),
+                        Text(cr.handleX, style: _estilo(13, color: VideoColors.enlace)),
+                      ]),
+                    ),
+                    const Icon(Icons.chevron_right, size: 20, color: VideoColors.secundario),
+                  ]),
+                ),
+              ),
             ],
             const SizedBox(height: 16),
             Tx('Más información', style: _estilo(17, weight: FontWeight.w800)),

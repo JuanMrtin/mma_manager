@@ -50,6 +50,7 @@ import 'widgets/glow_bar.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
+import 'aspecto.dart';
 import 'widgets/resumen_animado.dart';
 import 'widgets/sfx_hooks.dart';
 import 'anuncios.dart';
@@ -1098,6 +1099,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   int    _age          = 23;
   /// Lo que mide, en centímetros sobre la media de su peso (ver realismo.dart).
   int    _difEstatura  = 0;
+  AspectoElegido _aspecto = AspectoElegido.alAzar(DateTime.now().microsecondsSinceEpoch);
   int    _statPoints   = 8;
   String _difficulty   = 'normal';         // facil | normal | dificil
 
@@ -1248,7 +1250,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       _focoNombre.requestFocus();
       return;
     }
-    if (_page < 3) setState(() => _page++);
+    if (_page < 4) setState(() => _page++);
   }
   void _goPrev() { if (_page > 0) setState(() => _page--); }
 
@@ -1404,6 +1406,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       fightIq: s['fightIq']!,
       charisma: 60,
     )..estaturaCm = estaturaMediaDe(_weightClass) + _difEstatura;
+    fighter.aspecto = _aspecto;
     // Cada carrera reparte un talento y un techo distintos. El jugador no ve
     // el número: lo descubre entrenando y en el informe de ojeadores.
     fighter.rollCareerPotential();
@@ -1473,8 +1476,9 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                         : switch (_page) {
                             0 => _buildPageDificultad(key: const ValueKey(0)),
                             1 => _buildPageIdentidad(key: const ValueKey(1)),
-                            2 => _buildPageEstilo(key: const ValueKey(2)),
-                            _ => _buildPageStats(key: const ValueKey(3)),
+                            2 => _buildPageAspecto(key: const ValueKey(2)),
+                            3 => _buildPageEstilo(key: const ValueKey(3)),
+                            _ => _buildPageStats(key: const ValueKey(4)),
                           },
               ),
             ),
@@ -1538,10 +1542,10 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                                 : _startCareerExistente),
                       )
                     : CtaButton(
-                        label: _page < 3 ? t('next') : t('startCareer'),
-                        icon: _page < 3 ? null : Icons.sports_mma,
-                        siguiente: _page < 3,
-                        onPressed: _page < 3 ? _goNext : _startCareer,
+                        label: _page < 4 ? t('next') : t('startCareer'),
+                        icon: _page < 4 ? null : Icons.sports_mma,
+                        siguiente: _page < 4,
+                        onPressed: _page < 4 ? _goNext : _startCareer,
                       ),
               ),
           ]),
@@ -1571,7 +1575,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
               overflow: TextOverflow.ellipsis,
               style: AppTheme.display(size: 19)),
         ),
-        for (int i = 0; i < (_eligiendoModo ? 0 : (_negocio != null ? 3 : (_entrenador ? 3 : (_existente ? 2 : 4)))); i++)
+        for (int i = 0; i < (_eligiendoModo ? 0 : (_negocio != null ? 3 : (_entrenador ? 3 : (_existente ? 2 : 5)))); i++)
           Padding(
             padding: const EdgeInsets.only(left: 4),
             child: SlashMark(
@@ -2228,7 +2232,149 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     );
   }
 
-  // ── PÁGINA 2: Estilo de pelea ───────────────────────────────────────────
+  // ── PÁGINA 2: Tu aspecto ────────────────────────────────────────────────
+  // El jugador (diciembre de 2026): "que al crear el personaje deje
+  // personalizar el tuyo, aunque sea mínimo, pelo, piel y poco más, pero que
+  // quede bien, nada de cutre". Es el mismo luchador que sale en los vídeos de
+  // la pelea.
+  Widget _buildPageAspecto({Key? key}) {
+    final skin = AppTheme.skin;
+    final AspectoElegido a = _aspecto;
+    void poner(AspectoElegido n) => setState(() => _aspecto = n);
+    return ListView(
+      key: key,
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+      children: [
+        _titular('Tu aspecto', 'Así se te verá en la jaula, en los vídeos de tus peleas.'),
+        // El escenario: el foco desde arriba, la lona y tú en guardia.
+        Container(
+          key: const Key('vistaDelAspecto'),
+          height: 250,
+          decoration: ShapeDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color.alphaBlend(skin.primary.withValues(alpha: 0.16), const Color(0xFF15121A)),
+                const Color(0xFF0E0C11),
+              ],
+            ),
+            shape: CorteBorder(cut: AppCut.hero, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.35))),
+          ),
+          child: Stack(children: [
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: const Alignment(0, -1.1),
+                    radius: 1.05,
+                    colors: [AppColors.gold.withValues(alpha: 0.20), Colors.transparent],
+                  ),
+                ),
+              ),
+            ),
+            // La lona.
+            Positioned(
+              left: 30,
+              right: 30,
+              bottom: 12,
+              height: 26,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    radius: 0.9,
+                    colors: [Colors.white.withValues(alpha: 0.09), Colors.transparent],
+                  ),
+                ),
+              ),
+            ),
+            Align(
+              alignment: const Alignment(0, 0.85),
+              child: FiguraDeLuchador(aspecto: a, esquina: skin.primary, alto: 236),
+            ),
+            Positioned(
+              top: 10,
+              right: 10,
+              child: ChipCinta(
+                'Al azar',
+                key: const Key('aspectoAlAzar'),
+                elegida: false,
+                icono: Icons.shuffle,
+                onTap: () => poner(AspectoElegido.alAzar(DateTime.now().microsecondsSinceEpoch)),
+              ),
+            ),
+          ]),
+        ),
+        const SizedBox(height: 18),
+        _label('Piel'),
+        _muestras(kColoresDePiel, a.piel, (i) => poner(_aspecto.con(piel: i)), 'piel'),
+        const SizedBox(height: 16),
+        _label('Color de pelo'),
+        _muestras(kColoresDePelo, a.pelo, (i) => poner(_aspecto.con(pelo: i)), 'pelo', nombres: kNombresDePelo),
+        const SizedBox(height: 16),
+        _label('Peinado'),
+        _chipsDeAspecto(kNombresDePeinado, a.peinado, (i) => poner(_aspecto.con(peinado: i))),
+        const SizedBox(height: 16),
+        _label('Barba'),
+        _chipsDeAspecto(kNombresDeBarba, a.barba, (i) => poner(_aspecto.con(barba: i))),
+        const SizedBox(height: 16),
+        _label('Tatuajes'),
+        _chipsDeAspecto(kNombresDeTatuajes, a.tatuajes, (i) => poner(_aspecto.con(tatuajes: i))),
+      ],
+    );
+  }
+
+  /// Una fila de muestras de color (piel o pelo), la elegida marcada en oro.
+  Widget _muestras(List<Color> colores, int elegida, ValueChanged<int> alElegir, String clave,
+      {List<String>? nombres}) {
+    return Row(children: [
+      for (int i = 0; i < colores.length; i++) ...[
+        if (i > 0) const SizedBox(width: 6),
+        Expanded(child: Semantics(
+          button: true,
+          selected: i == elegida,
+          label: nombres == null ? null : traducir(nombres[i]),
+          child: Pressable(
+            key: Key('$clave-$i'),
+            sonido: Sfx.select,
+            onTap: () => alElegir(i),
+            child: AnimatedContainer(
+              duration: AppMotion.of(context, AppMotion.quick),
+              height: 40,
+              decoration: ShapeDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color.lerp(colores[i], Colors.white, 0.14)!, Color.lerp(colores[i], Colors.black, 0.22)!],
+                ),
+                shape: CintaBorder(
+                  caida: 8,
+                  side: BorderSide(
+                      color: i == elegida ? AppColors.gold : AppColors.border, width: i == elegida ? 2.5 : 1),
+                ),
+              ),
+              child: i == elegida
+                  ? Icon(Icons.check, size: 18,
+                      color: colores[i].computeLuminance() > 0.35 ? const Color(0xFF1A1414) : Colors.white)
+                  : null,
+            ),
+          ),
+        )),
+      ],
+    ]);
+  }
+
+  /// Elegir uno de pocos (peinado, barba, tatuajes) a la vista.
+  Widget _chipsDeAspecto(List<String> nombres, int elegida, ValueChanged<int> alElegir) => Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (int i = 0; i < nombres.length; i++)
+            ChipCinta(nombres[i], elegida: i == elegida, onTap: () => alElegir(i)),
+        ],
+      );
+
+  // ── PÁGINA 3: Estilo de pelea ───────────────────────────────────────────
   Widget _buildPageEstilo({Key? key}) {
     return ListView(
       key: key,
@@ -2248,7 +2394,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     );
   }
 
-  // ── PÁGINA 3: Distribución de stats ────────────────────────────────────
+  // ── PÁGINA 4: Distribución de stats ────────────────────────────────────
   Widget _buildPageStats({Key? key}) {
     final finalS = _getFinalStats();
     return ListView(
@@ -3879,11 +4025,13 @@ class _FightScreenState extends State<FightScreen>
           Expanded(child: Container(height: 1, color: AppColors.border)),
         ]),
       ),
-      for (int k = 0; k < cuantas; k++)
+      // Lo más nuevo arriba (el jugador, diciembre de 2026): la última línea
+      // que sale va debajo del minuto y empuja las de antes hacia abajo.
+      for (int k = cuantas - 1; k >= 0; k--)
         vivo
             ? EntranceFade(
                 key: ValueKey<int>(k),
-                index: goteo ? 0 : k,
+                index: goteo ? 0 : cuantas - 1 - k,
                 offsetY: 6,
                 child: _lineaDelMinuto(m, m.lineas[k], reciente, fuerte: fuerte))
             : _lineaDelMinuto(m, m.lineas[k], reciente, fuerte: fuerte),

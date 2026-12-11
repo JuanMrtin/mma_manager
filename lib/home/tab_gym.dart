@@ -578,7 +578,11 @@ extension _TabGym on _HomeScreenState {
       // Tus compañeros de equipo sustituyen al compañero genérico.
       for (final p in [
         ...m.sparringsDelEquipo,
-        ...availableSparringPartners.where((p) => p.cost > 0 || m.sparringsDelEquipo.isEmpty),
+        // Sin equipo, el compañero de siempre (gratis).
+        if (m.sparringsDelEquipo.isEmpty) availableSparringPartners.first,
+        // Los de pago, los que pasan por tu gimnasio ahora (región, nivel y
+        // tanda: cambian cada dos meses).
+        ...m.sparringsDePagoDelGimnasio,
       ])
         OctaCard(
           padding: const EdgeInsets.all(12),

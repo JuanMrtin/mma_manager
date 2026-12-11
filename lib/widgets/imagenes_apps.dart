@@ -160,3 +160,73 @@ class CaraDePersona extends StatelessWidget {
     );
   }
 }
+
+/// La foto de perfil de quien comenta en Tubo. Como en una app de vídeos de
+/// verdad, cada uno a su manera (el jugador, diciembre de 2026: "casi todos
+/// tienen la misma foto"): la letra sobre un color, un retrato (volteado o
+/// acercado), un trozo de una foto de pelea o un dibujo. Siempre la misma para
+/// el mismo nombre.
+class AvatarDeComentario extends StatelessWidget {
+  final String nombre;
+  final double tam;
+  const AvatarDeComentario(this.nombre, {super.key, this.tam = 26});
+
+  static const List<Color> _kColores = [
+    Color(0xFFE53935), Color(0xFF8E24AA), Color(0xFF3949AB), Color(0xFF039BE5), Color(0xFF00897B),
+    Color(0xFF7CB342), Color(0xFFF4511E), Color(0xFF6D4C41), Color(0xFF546E7A), Color(0xFFD81B60),
+    Color(0xFF5E35B1), Color(0xFF00ACC1), Color(0xFFFFB300), Color(0xFF43A047),
+  ];
+  static const List<IconData> _kIconos = [
+    Icons.sports_mma, Icons.pets, Icons.sports_soccer, Icons.music_note, Icons.local_fire_department,
+    Icons.bolt, Icons.sports_kabaddi, Icons.star, Icons.directions_bike, Icons.landscape,
+    Icons.headphones, Icons.sports_esports, Icons.fitness_center, Icons.nightlight_round,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final int h = _hash('comenta·$nombre');
+    final Color color = _kColores[h % _kColores.length];
+    final String letra = nombre.isEmpty ? '?' : nombre.replaceAll('@', '').characters.first.toUpperCase();
+    final int tipo = (h >> 4) % 100;
+    final Widget dentro;
+    if (tipo < 30) {
+      // La letra sobre un color: la de quien no ha puesto foto.
+      dentro = ColoredBox(
+        color: color,
+        child: Center(
+          child: Text(letra, style: TextStyle(fontSize: tam * 0.46, fontWeight: FontWeight.w600, color: Colors.white)),
+        ),
+      );
+    } else if (tipo < 52) {
+      // Un retrato, a veces volteado y más o menos cerca.
+      final double zoom = 1.0 + ((h >> 8) % 4) * 0.18;
+      final Widget foto = Transform.scale(
+        scale: zoom,
+        child: imagenDeApp(context, rutaDeRetrato(nombre), ancho: tam * zoom, alto: tam * zoom),
+      );
+      dentro = (h >> 12).isOdd ? Transform.flip(flipX: true, child: foto) : foto;
+    } else if (tipo < 78) {
+      // Un trozo de una foto de pelea, como quien se pone su momento favorito.
+      final Escena e = Escena.values[(h >> 8) % Escena.values.length];
+      final Alignment a = Alignment(((h >> 12) % 5 - 2) / 2, ((h >> 15) % 3 - 1) / 2);
+      dentro = Transform.scale(
+        scale: 1.6,
+        alignment: a,
+        child: imagenDeApp(context, rutaDeEscena(e, h), ancho: tam * 1.6, alto: tam * 1.6, alignment: a),
+      );
+    } else {
+      // Un dibujo sobre un degradado.
+      dentro = DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color.lerp(color, Colors.white, 0.25)!, Color.lerp(color, Colors.black, 0.45)!],
+          ),
+        ),
+        child: Icon(_kIconos[(h >> 9) % _kIconos.length], size: tam * 0.56, color: Colors.white),
+      );
+    }
+    return SizedBox(width: tam, height: tam, child: ClipOval(child: dentro));
+  }
+}

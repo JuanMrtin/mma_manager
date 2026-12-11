@@ -1,0 +1,401 @@
+# Diciembre de 2026: tu aspecto en la creación, los sparrings de cada gimnasio y el perfil de Redes.
+
+ES: Su canal en Tubo
+EN: Their Tubo channel
+PT: Canal dele no Tubo
+
+ES: Publicaciones
+EN: Posts
+PT: Publicações
+
+ES: Aún no ha publicado nada
+EN: Nothing posted yet
+PT: Ainda não publicou nada
+
+ES: Tu aspecto
+EN: Your look
+PT: Sua aparência
+
+ES: Así se te verá en la jaula, en los vídeos de tus peleas.
+EN: This is how you'll look in the cage, in your fight videos.
+PT: É assim que você vai aparecer no octógono, nos vídeos das suas lutas.
+
+ES: Al azar
+EN: Random
+PT: Aleatório
+
+ES: Piel
+EN: Skin
+PT: Pele
+
+ES: Color de pelo
+EN: Hair colour
+PT: Cor do cabelo
+
+ES: Peinado
+EN: Hairstyle
+PT: Penteado
+
+ES: Barba
+EN: Beard
+PT: Barba
+
+ES: Tatuajes
+EN: Tattoos
+PT: Tatuagens
+
+ES: Negro
+EN: Black
+PT: Preto
+
+ES: Castaño oscuro
+EN: Dark brown
+PT: Castanho-escuro
+
+ES: Castaño
+EN: Brown
+PT: Castanho
+
+ES: Castaño claro
+EN: Light brown
+PT: Castanho-claro
+
+ES: Rubio
+EN: Blond
+PT: Loiro
+
+ES: Pelirrojo
+EN: Red
+PT: Ruivo
+
+ES: Canoso
+EN: Grey
+PT: Grisalho
+
+ES: Platino
+EN: Platinum
+PT: Platinado
+
+ES: Rapado
+EN: Buzz cut
+PT: Raspado
+
+ES: Corto
+EN: Short
+PT: Curto
+
+ES: Calvo
+EN: Bald
+PT: Careca
+
+ES: Cresta
+EN: Mohawk
+PT: Moicano
+
+ES: Moño
+EN: Bun
+PT: Coque
+
+ES: Rizado
+EN: Curly
+PT: Cacheado
+
+ES: Trenzas
+EN: Braids
+PT: Tranças
+
+ES: Coleta
+EN: Ponytail
+PT: Rabo de cavalo
+
+ES: Sin barba
+EN: Clean-shaven
+PT: Sem barba
+
+ES: De tres días
+EN: Stubble
+PT: Por fazer
+
+ES: Perilla
+EN: Goatee
+PT: Cavanhaque
+
+ES: Barba completa
+EN: Full beard
+PT: Barba cheia
+
+ES: Sin tatuajes
+EN: No tattoos
+PT: Sem tatuagens
+
+ES: Hombro
+EN: Shoulder
+PT: Ombro
+
+ES: Antebrazo
+EN: Forearm
+PT: Antebraço
+
+ES: Hombro y antebrazo
+EN: Shoulder and forearm
+PT: Ombro e antebraço
+
+ES: Pecho
+EN: Chest
+PT: Peito
+
+ES: {0} se va de {1} y llega {2} a entrenar contigo.
+EN: {0} leaves {1} and {2} arrives to train with you.
+PT: {0} sai da {1} e {2} chega para treinar com você.
+
+ES: Llega un sparring nuevo a {0}: {1}.
+EN: A new sparring partner arrives at {0}: {1}.
+PT: Chega um novo sparring à {0}: {1}.
+
+ES: Sparrings nuevos en {0}: {1}.
+EN: New sparring partners at {0}: {1}.
+PT: Sparrings novos na {0}: {1}.
+
+ES: Boxeador de Valencia
+EN: Boxer from Valencia
+PT: Boxeador de Valência
+
+ES: Campeón autonómico de boxeo. Te afina las manos y la distancia.
+EN: Regional boxing champion. Sharpens your hands and your range.
+PT: Campeão regional de boxe. Afina suas mãos e a distância.
+
+ES: Luchador olímpico vasco
+EN: Basque Olympic wrestler
+PT: Lutador olímpico basco
+
+ES: Lucha libre de la selección. Derribos y clinch de verdad.
+EN: National team freestyle wrestler. Real takedowns and clinch work.
+PT: Luta livre da seleção. Quedas e clinche de verdade.
+
+ES: Kickboxer madrileño
+EN: Kickboxer from Madrid
+PT: Kickboxer de Madri
+
+ES: Campeón de España de K-1. Patadas que se notan al día siguiente.
+EN: Spanish K-1 champion. Kicks you'll feel the next day.
+PT: Campeão espanhol de K-1. Chutes que você sente no dia seguinte.
+
+ES: Cinturón negro de BJJ de Barcelona
+EN: BJJ black belt from Barcelona
+PT: Faixa-preta de BJJ de Barcelona
+
+ES: Medallista europeo de jiu-jitsu. El suelo deja de dar miedo.
+EN: European jiu-jitsu medallist. The ground stops being scary.
+PT: Medalhista europeu de jiu-jítsu. O chão deixa de dar medo.
+
+ES: Veterano de la LFC
+EN: LFC veteran
+PT: Veterano da LFC
+
+ES: Diez años en las jaulas de aquí. Sabe de todo un poco.
+EN: Ten years in the local cages. Knows a bit of everything.
+PT: Dez anos nas jaulas daqui. Sabe um pouco de tudo.
+
+ES: Excampeón europeo de kickboxing
+EN: Former European kickboxing champion
+PT: Ex-campeão europeu de kickboxing
+
+ES: Fue el mejor de Europa. Su golpeo está muy por encima del tuyo.
+EN: Was the best in Europe. His striking is far above yours.
+PT: Foi o melhor da Europa. A trocação dele está muito acima da sua.
+
+ES: Nak muay de Bangkok
+EN: Nak muay from Bangkok
+PT: Nak muay de Bangkok
+
+ES: Más de cien peleas en Tailandia. Rodillas, codos y clinch.
+EN: Over a hundred fights in Thailand. Knees, elbows and clinch.
+PT: Mais de cem lutas na Tailândia. Joelhadas, cotoveladas e clinche.
+
+ES: Judoka de Tokio
+EN: Judoka from Tokyo
+PT: Judoca de Tóquio
+
+ES: Cinturón negro de judo. Proyecciones y control en el suelo.
+EN: Judo black belt. Throws and control on the ground.
+PT: Faixa-preta de judô. Projeções e controle no chão.
+
+ES: Sambista kazajo
+EN: Kazakh sambo fighter
+PT: Sambista cazaque
+
+ES: Campeón de Asia de sambo. Derriba y busca la pierna.
+EN: Asian sambo champion. Takes you down and hunts for leg locks.
+PT: Campeão asiático de sambo. Derruba e busca a perna.
+
+ES: Luchador mongol
+EN: Mongolian wrestler
+PT: Lutador mongol
+
+ES: Lucha tradicional y libre. Una fuerza que no esperas.
+EN: Traditional and freestyle wrestling. Strength you don't see coming.
+PT: Luta tradicional e livre. Uma força que você não espera.
+
+ES: Kickboxer de Shanghái
+EN: Kickboxer from Shanghai
+PT: Kickboxer de Xangai
+
+ES: Campeón de sanda. Patadas rápidas y derribos de cadera.
+EN: Sanda champion. Fast kicks and hip throws.
+PT: Campeão de sanda. Chutes rápidos e quedas de quadril.
+
+ES: Excampeón del Lumpinee
+EN: Former Lumpinee champion
+PT: Ex-campeão do Lumpinee
+
+ES: Fue campeón en el estadio más famoso del muay thai.
+EN: Was champion at the most famous stadium in muay thai.
+PT: Foi campeão no estádio mais famoso do muay thai.
+
+ES: Boxeador de Tijuana
+EN: Boxer from Tijuana
+PT: Boxeador de Tijuana
+
+ES: Boxeo mexicano: al cuerpo y sin dar un paso atrás.
+EN: Mexican boxing: to the body and never a step back.
+PT: Boxe mexicano: na linha de cintura e sem dar um passo atrás.
+
+ES: Luchador cubano
+EN: Cuban wrestler
+PT: Lutador cubano
+
+ES: De la escuela cubana de lucha. Derribos de manual.
+EN: From the Cuban wrestling school. Textbook takedowns.
+PT: Da escola cubana de luta. Quedas de manual.
+
+ES: Cinturón negro de BJJ de Río
+EN: BJJ black belt from Rio
+PT: Faixa-preta de BJJ do Rio
+
+ES: Campeón brasileño de jiu-jitsu. Llaves desde cualquier sitio.
+EN: Brazilian jiu-jitsu champion. Submissions from anywhere.
+PT: Campeão brasileiro de jiu-jítsu. Finalizações de qualquer lugar.
+
+ES: Muay thai de Curitiba
+EN: Muay thai from Curitiba
+PT: Muay thai de Curitiba
+
+ES: Escuela brasileña de muay thai. Agresivo y con clinch.
+EN: Brazilian muay thai school. Aggressive, with a strong clinch.
+PT: Escola brasileira de muay thai. Agressivo e com clinche.
+
+ES: Veterano de las jaulas de Brasil
+EN: Veteran of Brazil's cages
+PT: Veterano das jaulas do Brasil
+
+ES: Años de vale tudo y de MMA. Duro como pocos.
+EN: Years of vale tudo and MMA. Tough like few others.
+PT: Anos de vale-tudo e de MMA. Duro como poucos.
+
+ES: Campeón mundial de BJJ
+EN: BJJ world champion
+PT: Campeão mundial de BJJ
+
+ES: Sumisiones Elite
+EN: Elite Submissions
+PT: Finalizações de Elite
+
+ES: Campeón del mundo de jiu-jitsu. Un seminario vale meses.
+EN: Jiu-jitsu world champion. One seminar is worth months.
+PT: Campeão mundial de jiu-jítsu. Um seminário vale meses.
+
+ES: Luchador universitario de Iowa
+EN: College wrestler from Iowa
+PT: Lutador universitário de Iowa
+
+ES: Lucha universitaria de primera. Ritmo y derribos sin parar.
+EN: Top-level college wrestling. Relentless pace and takedowns.
+PT: Luta universitária de primeira. Ritmo e quedas sem parar.
+
+ES: Boxeador de Las Vegas
+EN: Boxer from Las Vegas
+PT: Boxeador de Las Vegas
+
+ES: Guantes de oro. Juego de pies y manos rápidas.
+EN: Golden Gloves. Footwork and fast hands.
+PT: Luvas de Ouro. Jogo de pernas e mãos rápidas.
+
+ES: Kickboxer de Denver
+EN: Kickboxer from Denver
+PT: Kickboxer de Denver
+
+ES: Campeón nacional de kickboxing. Cambia de guardia sin avisar.
+EN: National kickboxing champion. Switches stance without warning.
+PT: Campeão nacional de kickboxing. Troca de base sem avisar.
+
+ES: Excampeón universitario
+EN: Former college champion
+PT: Ex-campeão universitário
+
+ES: Fue campeón de la universidad. Te va a tener abajo todo el asalto.
+EN: Was a college champion. He'll keep you down the whole round.
+PT: Foi campeão universitário. Vai te manter por baixo o round inteiro.
+
+ES: Veterano de la UFA
+EN: UFA veteran
+PT: Veterano da UFA
+
+ES: Quince años en la UFA. Mejora todo un poco.
+EN: Fifteen years in the UFA. Improves a bit of everything.
+PT: Quinze anos na UFA. Melhora um pouco de tudo.
+
+ES: Kickboxer de Montreal
+EN: Kickboxer from Montreal
+PT: Kickboxer de Montreal
+
+ES: Kickboxing de la escuela de Quebec. Distancia y patadas.
+EN: Quebec-school kickboxing. Range and kicks.
+PT: Kickboxing da escola de Quebec. Distância e chutes.
+
+ES: Luchador de Ontario
+EN: Wrestler from Ontario
+PT: Lutador de Ontário
+
+ES: Lucha libre de la selección. Te enseña a no caer.
+EN: National team freestyle wrestler. Teaches you not to go down.
+PT: Luta livre da seleção. Te ensina a não cair.
+
+ES: Cinturón negro de BJJ de Toronto
+EN: BJJ black belt from Toronto
+PT: Faixa-preta de BJJ de Toronto
+
+ES: Medallista panamericano. Guardia y llaves.
+EN: Pan-American medallist. Guard work and submissions.
+PT: Medalhista pan-americano. Guarda e finalizações.
+
+ES: Veterano canadiense de MMA
+EN: Canadian MMA veteran
+PT: Veterano canadense de MMA
+
+ES: Una carrera larga en las grandes. Sabe ganar asaltos.
+EN: A long career in the big leagues. Knows how to win rounds.
+PT: Uma carreira longa nas grandes. Sabe vencer rounds.
+
+ES: Excampeón de peso wélter
+EN: Former welterweight champion
+PT: Ex-campeão peso-meio-médio
+
+ES: Fue campeón en una grande. Un jab que no se olvida.
+EN: Was champion in a major promotion. A jab you won't forget.
+PT: Foi campeão numa grande. Um jab que não se esquece.
+
+ES: Leyenda retirada de la UFA
+EN: Retired UFA legend
+PT: Lenda aposentada da UFA
+
+ES: Excampeón de la UFA. Entrenar con él cambia carreras.
+EN: Former UFA champion. Training with him changes careers.
+PT: Ex-campeão da UFA. Treinar com ele muda carreiras.
+
+ES: Campeón del mundo en activo
+EN: Reigning world champion
+PT: Campeão mundial em atividade
+
+ES: Top 5 del mundo. Viene una semana a tu gimnasio.
+EN: World top 5. Comes to your gym for a week.
+PT: Top 5 do mundo. Vem passar uma semana na sua academia.

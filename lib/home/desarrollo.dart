@@ -87,9 +87,11 @@ extension _Desarrollo on _HomeScreenState {
         ),
         shape: CorteBorder(cut: AppCut.hero, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.6), width: 1.2)),
       ),
-      // Tu cara a la derecha, fundida con la tarjeta.
+      // Una foto del entreno a la derecha, fundida con la tarjeta (sin cara:
+      // las caras se repetían entre peleadores).
       child: FotoEnTarjeta(
-        ruta: rutaDeCaraDePeleador(f.name),
+        foto: Escena.entreno,
+        clave: f.name,
         ancho: 0.42,
         cut: AppCut.hero,
         child: Padding(

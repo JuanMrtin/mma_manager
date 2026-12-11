@@ -5652,6 +5652,166 @@ ES: Sislocura ehhh lo de {0}
 EN: Thisiscrazy ehhh what {0} did
 PT: Issoéloucura ehhh o que {0} fez
 
+ES: Llevo tres horas eligiendo la miniatura. El vídeo lo hice en una
+EN: Three hours choosing the thumbnail. The video took one
+PT: Três horas escolhendo a miniatura. O vídeo levou uma
+
+ES: Mi novia dice que hablo de MMA hasta dormido. Mentira, solo de rankings
+EN: My girlfriend says I talk MMA in my sleep. Not true, only rankings
+PT: Minha namorada diz que falo de MMA dormindo. Mentira, só de rankings
+
+ES: Abro el editor para un vídeo de diez minutos. Salen cuarenta. Como siempre
+EN: I open the editor for a ten-minute video. It ends up forty. As always
+PT: Abro o editor para um vídeo de dez minutos. Saem quarenta. Como sempre
+
+ES: Lo que más me cuesta del canal no es editar: es no hacer spoiler en los títulos
+EN: The hardest part of the channel isn't editing: it's not spoiling it in the titles
+PT: O mais difícil do canal não é editar: é não dar spoiler nos títulos
+
+ES: Hoy no hay vídeo. Hoy hay siesta. Mañana volvemos
+EN: No video today. Today is nap day. Back tomorrow
+PT: Hoje não tem vídeo. Hoje tem soneca. Amanhã voltamos
+
+ES: Encuesta: ¿qué es peor, un combate nulo o que se te corte la emisión en el tercero?
+EN: Poll: what's worse, a draw or your stream cutting out in the third?
+PT: Enquete: o que é pior, um empate ou a transmissão cair no terceiro?
+
+ES: Mi gato ha visto más peleas que muchos analistas. Y opina menos
+EN: My cat has watched more fights than many analysts. And says less
+PT: Meu gato viu mais lutas que muitos analistas. E opina menos
+
+ES: Si os digo cuántas pestañas de estadísticas tengo abiertas ahora mismo, no me creéis
+EN: If I told you how many stats tabs I have open right now, you wouldn't believe me
+PT: Se eu disser quantas abas de estatísticas tenho abertas agora, vocês não acreditam
+
+ES: Dato que nadie pidió: hoy he dormido cinco horas por culpa de una velada
+EN: Fact nobody asked for: I slept five hours today because of a fight night
+PT: Dado que ninguém pediu: dormi cinco horas hoje por causa de um evento
+
+ES: Responded con un emoji cómo llegáis al lunes
+EN: Reply with an emoji: how are you getting to Monday
+PT: Respondam com um emoji como vocês chegam na segunda
+
+ES: Hermanitos, he intentado hacer un mataleón a mi almohada. Ha ganado ella
+EN: Brothers, I tried a rear-naked choke on my pillow. The pillow won
+PT: Irmãos, tentei um mata-leão no meu travesseiro. Ele ganhou
+
+ES: Café, libreta y una velada por delante. Esto es felicidad
+EN: Coffee, notebook and a fight night ahead. That's happiness
+PT: Café, caderno e um evento pela frente. Isso é felicidade
+
+ES: Mi madre me pregunta cuándo voy a pelear yo. Mamá, yo hablo, ellos pelean
+EN: My mum asks when I'm going to fight. Mum, I talk, they fight
+PT: Minha mãe pergunta quando eu vou lutar. Mãe, eu falo, eles lutam
+
+ES: Hoy toca descanso. Mentira, estoy viendo peleas antiguas
+EN: Rest day today. Just kidding, I'm watching old fights
+PT: Hoje é descanso. Mentira, estou vendo lutas antigas
+
+ES: Gracias por los mensajes, familia. Leo todos, aunque tarde
+EN: Thanks for the messages, family. I read them all, even if late
+PT: Obrigado pelas mensagens, família. Leio todas, mesmo que demore
+
+ES: Pierna día. Mañana bajar escaleras va a ser un deporte de riesgo
+EN: Leg day. Tomorrow going downstairs will be an extreme sport
+PT: Dia de perna. Amanhã descer escada vai ser esporte radical
+
+ES: Explicar una técnica en vídeo: 3 minutos. Grabarla bien: 3 horas
+EN: Explaining a technique on video: 3 minutes. Filming it right: 3 hours
+PT: Explicar uma técnica em vídeo: 3 minutos. Gravar direito: 3 horas
+
+ES: Hoy un chaval de 16 me ha barrido en el tatami. El futuro viene fuerte
+EN: A 16-year-old swept me on the mats today. The future is coming strong
+PT: Hoje um moleque de 16 me raspou no tatame. O futuro vem forte
+
+ES: Consejo gratis: el estiramiento que no haces hoy lo pagas a los 40
+EN: Free advice: the stretch you skip today you pay for at 40
+PT: Conselho grátis: o alongamento que você não faz hoje você paga aos 40
+
+ES: El kimono huele a victoria. Bueno, a victoria no exactamente
+EN: The gi smells like victory. Well, not exactly victory
+PT: O kimono cheira a vitória. Bom, não exatamente vitória
+
+ES: Tengo una exclusiva... de que hoy no tengo exclusiva
+EN: I've got an exclusive... that I have no exclusive today
+PT: Tenho uma exclusiva... de que hoje não tenho exclusiva
+
+ES: El teléfono echa humo esta semana. Paciencia, que todo llega
+EN: My phone is on fire this week. Patience, everything comes
+PT: O telefone está pegando fogo esta semana. Paciência, tudo chega
+
+ES: Madrugón para una entrevista. El café va por el tercero
+EN: Early start for an interview. On my third coffee
+PT: Acordei cedo para uma entrevista. Já estou no terceiro café
+
+ES: Lo bonito de este trabajo: hoy un peleador me ha dado las gracias por contar su historia
+EN: The beauty of this job: a fighter thanked me today for telling his story
+PT: O bonito deste trabalho: hoje um lutador me agradeceu por contar a história dele
+
+ES: Fin de semana de velada y de no ver la luz del sol. Como debe ser
+EN: Fight weekend and no sunlight. As it should be
+PT: Fim de semana de evento e sem ver a luz do sol. Como deve ser
+
+ES: Hoy me han reconocido en el súper. Me han preguntado por una pelea. Me he dejado la compra
+EN: Got recognised at the supermarket today. They asked about a fight. I forgot my shopping
+PT: Hoje me reconheceram no mercado. Perguntaram de uma luta. Esqueci as compras
+
+ES: Entrevista de una hora. Me quedo con los diez minutos de después, sin cámara
+EN: One-hour interview. The best part was the ten minutes after, off camera
+PT: Entrevista de uma hora. Fico com os dez minutos depois, sem câmera
+
+ES: Doberdan sin velada el sábado es como un perro sin parque
+EN: Doberdan without a Saturday fight night is like a dog without a park
+PT: Doberdan sem evento no sábado é como cachorro sem parque
+
+ES: Lo de grabar con el micro apagado ya me ha pasado dos veces. No habrá tercera
+EN: Recording with the mic off has happened to me twice. There won't be a third
+PT: Gravar com o microfone desligado já aconteceu duas vezes. Não vai ter terceira
+
+ES: Un abrazo a los que me escribís a las tantas. Os leo
+EN: A hug to everyone who writes to me in the middle of the night. I read you
+PT: Um abraço para quem me escreve de madrugada. Eu leio
+
+ES: Me he comprado una báscula y me dice que estoy en el peso de la tostada. No coja
+EN: Bought a scale and it says I'm in toast-weight. Don't grab
+PT: Comprei uma balança e ela diz que estou no peso torrada. Não agarre
+
+ES: Mmañana empiezo el campamento. El de la siesta yuosss
+EN: Tomorrmmow I start camp. Nap camp osss
+PT: Amanhmmã começo o camp. O da soneca osss
+
+ES: Si me veis amarillo es que es mi color natural. Sislocura ehhh
+EN: If you see me yellow, that's my natural colour. Thisiscrazy ehhh
+PT: Se me virem amarelo é minha cor natural. Issoéloucura ehhh
+
+ES: Las ememea me han dado todo. Bueno, todo menos dormir
+EN: Emmay has given me everything. Well, everything but sleep
+PT: O emeemeá me deu tudo. Bom, tudo menos dormir
+
+ES: Hoy me han pelado. Literal. Yuoooos
+EN: Got peeled today. Literally. Osssss
+PT: Hoje me descascaram. Literal. Osssss
+
+ES: Rodé con un azul que pesaba 100 kilos. Sigo vivo, más o menos
+EN: Rolled with a 100-kilo blue belt. Still alive, more or less
+PT: Rolei com um faixa azul de 100 quilos. Sigo vivo, mais ou menos
+
+ES: En el partido de fútbol del domingo intenté un derribo. Tarjeta amarilla
+EN: Tried a takedown in Sunday's football match. Yellow card
+PT: Tentei uma queda no futebol de domingo. Cartão amarelo
+
+ES: Mi profe de BJJ dice que respire. Lo intento, pero tengo a uno encima
+EN: My BJJ coach says breathe. I'm trying, but there's a guy on top of me
+PT: Meu professor de BJJ diz para respirar. Estou tentando, mas tem um cara em cima
+
+ES: Velada el sábado y partido el domingo. Que nadie me llame este finde
+EN: Fight night Saturday and a match Sunday. Nobody call me this weekend
+PT: Evento no sábado e jogo no domingo. Ninguém me liga neste fim de semana
+
+ES: Lo mejor del tatami: llegas con un mal día y sales con una sonrisa (y un moratón)
+EN: Best thing about the mats: you arrive with a bad day and leave with a smile (and a bruise)
+PT: O melhor do tatame: você chega com um dia ruim e sai com um sorriso (e um roxo)
+
 ES: NARRACIÓN EN DIRECTO: {0} vs {1} | Velada de la {2}
 EN: LIVE COMMENTARY: {0} vs {1} | {2} fight night
 PT: NARRAÇÃO AO VIVO: {0} vs {1} | Evento da {2}

@@ -185,6 +185,11 @@ void _pruebas() {
     await _sinDesbordes(t, 'usuario en redes');
     await t.tap(find.text(_t('SIGUIENTE')));
     await t.pump(const Duration(milliseconds: 500));
+    await _sinDesbordes(t, 'aspecto');
+    await t.tap(find.byKey(const Key('piel-4')));
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(find.text(_t('SIGUIENTE')));
+    await t.pump(const Duration(milliseconds: 500));
     await _sinDesbordes(t, 'estilo');
     await t.tap(find.text(_t('SIGUIENTE')));
     await t.pump(const Duration(milliseconds: 500));

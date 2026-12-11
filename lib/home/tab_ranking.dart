@@ -545,7 +545,7 @@ extension _TabRanking on _HomeScreenState {
 
     _abrirPagina('Ficha', [
       Row(children: [
-        FighterMark(p.name, color: soyYo ? AppTheme.skin.ink : AppColors.silver, size: 64, foto: true),
+        FighterMark(p.name, color: soyYo ? AppTheme.skin.ink : AppColors.silver, size: 64),
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -604,7 +604,8 @@ extension _TabRanking on _HomeScreenState {
 class _Iniciales extends StatelessWidget {
   final String nombre;
   final Color color;
-  const _Iniciales(this.nombre, {required this.color});
+  final double tam;
+  const _Iniciales(this.nombre, {required this.color, this.tam = 32});
 
   static String de(String nombre) {
     final List<String> partes =
@@ -617,14 +618,14 @@ class _Iniciales extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        width: 32,
-        height: 32,
+        width: tam,
+        height: tam,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: color.withValues(alpha: 0.12),
+          color: Color.alphaBlend(color.withValues(alpha: 0.14), const Color(0xFF15151A)),
           border: Border.all(color: color.withValues(alpha: 0.45)),
         ),
-        child: Text(de(nombre), style: AppTheme.display(size: 13, color: color, spacing: 0.4)),
+        child: Text(de(nombre), style: AppTheme.display(size: tam * 0.4, color: color, spacing: 0.4)),
       );
 }

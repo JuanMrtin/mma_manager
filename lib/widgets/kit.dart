@@ -1456,8 +1456,9 @@ class EmptyNote extends StatelessWidget {
   }
 }
 
-/// Lámina del cartel, la de Draft to Glory: dos bloques sólidos, un corte en
-/// diagonal y dos franjas finas de velocidad paralelas a él.
+/// Lámina del cartel: dos bloques de color con su luz (claro arriba, hondo
+/// abajo), un corte en diagonal, franjas finas paralelas a él y los rayos que
+/// salen del centro.
 class _CartelPainter extends CustomPainter {
   final Color izquierda;
   final Color derecha;
@@ -1469,34 +1470,48 @@ class _CartelPainter extends CustomPainter {
     final double w = size.width, h = size.height;
     const double caida = _kCaidaDelCartel;
     final double medio = w / 2;
-    canvas.drawPath(
-      Path()
-        ..moveTo(0, 0)
-        ..lineTo(medio + caida, 0)
-        ..lineTo(medio - caida, h)
-        ..lineTo(0, h)
-        ..close(),
-      Paint()..color = izquierda,
-    );
-    canvas.drawPath(
-      Path()
-        ..moveTo(medio + caida, 0)
-        ..lineTo(w, 0)
-        ..lineTo(w, h)
-        ..lineTo(medio - caida, h)
-        ..close(),
-      Paint()..color = derecha,
-    );
+    final Rect todo = Offset.zero & size;
+    // Los rayos llegan lejos: que no pinten encima de la franja del título.
+    canvas.clipRect(todo);
+    Paint lado(Color c) => Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Color.lerp(c, Colors.white, 0.10)!, Color.lerp(c, Colors.black, 0.45)!],
+      ).createShader(todo);
+    final Path izq = Path()
+      ..moveTo(0, 0)
+      ..lineTo(medio + caida, 0)
+      ..lineTo(medio - caida, h)
+      ..lineTo(0, h)
+      ..close();
+    final Path der = Path()
+      ..moveTo(medio + caida, 0)
+      ..lineTo(w, 0)
+      ..lineTo(w, h)
+      ..lineTo(medio - caida, h)
+      ..close();
+    canvas.drawPath(izq, lado(izquierda));
+    canvas.drawPath(der, lado(derecha));
+    // Las franjas de velocidad, paralelas al corte.
+    final Paint franja = Paint()
+      ..color = Colors.white.withValues(alpha: 0.045)
+      ..strokeWidth = 1.2;
+    final double dx = caida * 2;
+    for (double x = -dx; x < w + dx; x += 9) {
+      canvas.drawLine(Offset(x + dx / 2, 0), Offset(x - dx / 2, h), franja);
+    }
     // Los rayos salen de donde se cruzan.
-    Marca.rayos(canvas, Offset(medio, h * 0.5), w, Colors.white.withValues(alpha: 0.055), cuantos: 20);
+    Marca.rayos(canvas, Offset(medio, h * 0.5), w, Colors.white.withValues(alpha: 0.06), cuantos: 20);
+    // Viñeta: los bordes, más hondos.
     canvas.drawRect(
-      Offset.zero & size,
+      todo,
       Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Colors.black.withValues(alpha: 0), Colors.black.withValues(alpha: 0.30)],
-        ).createShader(Offset.zero & size),
+        ..shader = RadialGradient(
+          center: Alignment.center,
+          radius: 1.1,
+          colors: [Colors.black.withValues(alpha: 0), Colors.black.withValues(alpha: 0.35)],
+        ).createShader(todo),
     );
   }
 
@@ -1537,34 +1552,6 @@ class _RayaDelCartel extends CustomPainter {
 /// Cuánto se inclina la raya del cartel, en puntos a cada lado del centro.
 const double _kCaidaDelCartel = 26;
 
-/// La mitad de un lado del cartel, cortada por la raya.
-class _MitadDelCartel extends CustomClipper<Path> {
-  final bool derecha;
-  const _MitadDelCartel(this.derecha);
-
-  @override
-  Path getClip(Size s) {
-    final double medio = s.width / 2;
-    const double c = _kCaidaDelCartel;
-    return derecha
-        ? (Path()
-          ..moveTo(medio + c, 0)
-          ..lineTo(s.width, 0)
-          ..lineTo(s.width, s.height)
-          ..lineTo(medio - c, s.height)
-          ..close())
-        : (Path()
-          ..moveTo(0, 0)
-          ..lineTo(medio + c, 0)
-          ..lineTo(medio - c, s.height)
-          ..lineTo(0, s.height)
-          ..close());
-  }
-
-  @override
-  bool shouldReclip(covariant _MitadDelCartel old) => old.derecha != derecha;
-}
-
 /// Una esquina del cartel.
 class _Esquina extends StatelessWidget {
   final Fighter f;
@@ -1600,9 +1587,14 @@ class _Esquina extends StatelessWidget {
                 softWrap: false,
                 style: AppTheme.display(size: grande, color: tinta, spacing: 0.3).copyWith(height: 1.05)),
           ),
-        const SizedBox(height: 3),
-        Tx('${f.pais.isEmpty ? '' : '${codigoDePais(f.pais)}  '}${f.wins}-${f.losses}-${f.draws}',
-            style: AppTheme.stat(size: grande * 0.62, color: tinta)),
+        const SizedBox(height: 6),
+        // El país y el récord, en su cinta oscura: se leen sobre cualquier color.
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
+          decoration: ShapeDecoration(color: Marca.tinta.withValues(alpha: 0.62), shape: const CintaBorder(caida: 6)),
+          child: Tx('${f.pais.isEmpty ? '' : '${codigoDePais(f.pais)}  '}${f.wins}-${f.losses}-${f.draws}',
+              style: AppTheme.stat(size: grande * 0.58, color: Colors.white)),
+        ),
       ],
     );
   }
@@ -1654,107 +1646,120 @@ class FightPoster extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color izquierda = _fondo(acento ?? AppTheme.skin.primary);
     final Color derecha = _fondo(AppTheme.rival);
+    final Widget franjaDeArriba = Container(
+      padding: const EdgeInsets.fromLTRB(14, 7, 12, 7),
+      decoration: BoxDecoration(
+        color: Marca.tinta,
+        border: Border(bottom: BorderSide(color: AppColors.gold.withValues(alpha: 0.7), width: 1.2)),
+      ),
+      child: Row(children: [
+        Container(
+          width: 6,
+          height: 6,
+          margin: const EdgeInsets.only(right: 8),
+          decoration: const ShapeDecoration(color: AppColors.gold, shape: OctagonBorder(cut: 1.8)),
+        ),
+        Expanded(
+          child: Tx(cabecera.toUpperCase(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTheme.label(size: 10, color: AppColors.gold)),
+        ),
+        if (trailing != null) trailing!,
+      ]),
+    );
     return Container(
       foregroundDecoration: ShapeDecoration(
           shape: CorteBorder(cut: AppCut.hero, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.85), width: 1.5))),
       child: ClipPath(
-      clipper: const ShapeBorderClipper(shape: CorteBorder(cut: AppCut.hero)),
-      child: CustomPaint(
-        painter: _CartelPainter(izquierda, derecha),
-        child: Stack(children: [
-        // Las caras de los dos, hacia el centro y fundidas con su color: los
-        // nombres, en los lados, quedan sobre el color liso.
-        Positioned.fill(child: _CaraDelCartel(f: tu, derecha: false)),
-        Positioned.fill(child: _CaraDelCartel(f: rival, derecha: true)),
-        const Positioned.fill(child: CustomPaint(painter: _RayaDelCartel())),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-            Row(children: [
-              Expanded(
-                child: Tx(cabecera.toUpperCase(),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.label(size: 10, color: Colors.white.withValues(alpha: 0.85))),
-              ),
-              if (trailing != null) trailing!,
-            ]),
-            const SizedBox(height: 10),
-            Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-              Expanded(child: _Esquina(f: tu, tinta: _tinta(izquierda), derecha: false, grande: grande)),
+        clipper: const ShapeBorderClipper(shape: CorteBorder(cut: AppCut.hero)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+          franjaDeArriba,
+          CustomPaint(
+            painter: _CartelPainter(izquierda, derecha),
+            child: Stack(clipBehavior: Clip.hardEdge, children: [
+              // Las iniciales de cada uno, enormes y apagadas, en su lado: el
+              // cartel tiene cuerpo sin fotos que no son de ellos.
+              Positioned.fill(child: _IniciasDeFondo(f: tu, derecha: false, grande: grande)),
+              Positioned.fill(child: _IniciasDeFondo(f: rival, derecha: true, grande: grande)),
+              const Positioned.fill(child: CustomPaint(painter: _RayaDelCartel())),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Transform(
-                  transform: Matrix4.skewX(-0.24),
-                  alignment: Alignment.center,
-                  child: Container(
-                    decoration: BoxDecoration(color: Marca.tinta, border: Border.all(color: AppColors.gold, width: 1.5)),
-                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-                    child: Tx('VS', style: AppTheme.display(size: 15, spacing: 1, color: AppColors.gold)),
+                padding: EdgeInsets.fromLTRB(14, grande * 0.6, 14, grande * 0.6),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                  Expanded(child: _Esquina(f: tu, tinta: _tinta(izquierda), derecha: false, grande: grande)),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: _InsigniaVs(lado: (grande * 2.1).clamp(40, 60)),
                   ),
-                ),
+                  Expanded(child: _Esquina(f: rival, tinta: _tinta(derecha), derecha: true, grande: grande)),
+                ]),
               ),
-              Expanded(child: _Esquina(f: rival, tinta: _tinta(derecha), derecha: true, grande: grande)),
             ]),
-            if (pie != null) ...[
-              const SizedBox(height: 10),
-              // Sobre su cinta: cruza el corte sin perderse.
-              Center(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                  decoration: ShapeDecoration(color: Marca.tinta.withValues(alpha: 0.78), shape: const CintaBorder(caida: 7)),
-                  child: Tx(pie!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: AppTheme.body(size: 12, color: Colors.white, weight: FontWeight.w500)),
-                ),
+          ),
+          if (pie != null)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+              decoration: BoxDecoration(
+                color: Marca.tinta,
+                border: Border(top: BorderSide(color: AppColors.gold.withValues(alpha: 0.5))),
               ),
-            ],
-          ]),
-        ),
+              child: Tx(pie!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: AppTheme.body(size: 12, color: Colors.white, weight: FontWeight.w600)),
+            ),
         ]),
-      ),
       ),
     );
   }
 }
 
-/// La foto de un peleador en su mitad del cartel.
-class _CaraDelCartel extends StatelessWidget {
+/// El «VS» del cartel: en el octógono de oro del emblema.
+class _InsigniaVs extends StatelessWidget {
+  final double lado;
+  const _InsigniaVs({required this.lado});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: lado,
+        height: lado,
+        alignment: Alignment.center,
+        decoration: ShapeDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF3A1D1F), Marca.tinta],
+          ),
+          shape: OctagonBorder(cut: lado * 0.29, side: const BorderSide(color: AppColors.gold, width: 2)),
+          shadows: const [BoxShadow(color: Color(0x99000000), offset: Offset(0, 3))],
+        ),
+        child: Tx('VS', style: AppTheme.display(size: lado * 0.38, spacing: 0.5, color: AppColors.gold)),
+      );
+}
+
+/// Las iniciales de un peleador, enormes y apagadas, en el borde de su lado.
+class _IniciasDeFondo extends StatelessWidget {
   final Fighter f;
   final bool derecha;
-  const _CaraDelCartel({required this.f, required this.derecha});
+  final double grande;
+  const _IniciasDeFondo({required this.f, required this.derecha, required this.grande});
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, caja) {
-      final double alto = caja.maxHeight.isFinite ? caja.maxHeight : 120;
-      final double medio = caja.maxWidth / 2;
-      final double ancho = math.min(medio + _kCaidaDelCartel, alto * 1.2);
-      final Widget img = imagenDeApp(context, rutaDeCaraDePeleador(f.name),
-          ancho: ancho, alto: alto, alignment: const Alignment(0, -0.5));
-      // Pegada a la raya y recortada por ella: las dos caras se tocan en el
-      // centro y se van apagando hacia los nombres.
-      return ClipPath(
-        clipper: _MitadDelCartel(derecha),
-        child: Stack(children: [
-          Positioned(
-            top: 0,
-            bottom: 0,
-            width: ancho,
-            left: derecha ? medio - _kCaidaDelCartel : medio + _kCaidaDelCartel - ancho,
-            child: FotoFundida(
-              hacia: derecha ? Alignment.centerRight : Alignment.centerLeft,
-              fuerza: 0.95,
-              lleno: 0.55,
-              // El rival, volteado: los dos se miran.
-              child: derecha ? Transform.flip(flipX: true, child: img) : img,
-            ),
-          ),
-        ]),
-      );
-    });
+    final List<String> p = f.name.trim().split(RegExp(r'\s+')).where((x) => x.isNotEmpty).toList();
+    final String ini = p.isEmpty ? '' : (p.length == 1 ? p.first[0] : p.first[0] + p.last[0]).toUpperCase();
+    return Align(
+      alignment: derecha ? Alignment.bottomRight : Alignment.bottomLeft,
+      child: FractionalTranslation(
+        translation: Offset(derecha ? 0.12 : -0.12, 0.22),
+        child: Text(ini,
+            maxLines: 1,
+            softWrap: false,
+            style: AppTheme.display(size: grande * 4.2, color: Colors.white.withValues(alpha: 0.07), spacing: -2)
+                .copyWith(height: 1)),
+      ),
+    );
   }
 }
 

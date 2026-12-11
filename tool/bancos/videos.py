@@ -1081,6 +1081,58 @@ b('x.platano.reaccion',
   ('Sislocura ehhh lo de {0}', 'Thisiscrazy ehhh what {0} did', 'Issoéloucura ehhh o que {0} fez'))
 
 
+# ── TUITS DE BROMA Y DEL DÍA A DÍA ──────────────────────────────────────────
+# El jugador (diciembre de 2026): que los creadores también pongan tuits
+# normales y chistes, no solo de peleas. Sin huecos.
+b('x.mmarc.broma',
+  ('Llevo tres horas eligiendo la miniatura. El vídeo lo hice en una', 'Three hours choosing the thumbnail. The video took one', 'Três horas escolhendo a miniatura. O vídeo levou uma'),
+  ('Mi novia dice que hablo de MMA hasta dormido. Mentira, solo de rankings', 'My girlfriend says I talk MMA in my sleep. Not true, only rankings', 'Minha namorada diz que falo de MMA dormindo. Mentira, só de rankings'),
+  ('Abro el editor para un vídeo de diez minutos. Salen cuarenta. Como siempre', 'I open the editor for a ten-minute video. It ends up forty. As always', 'Abro o editor para um vídeo de dez minutos. Saem quarenta. Como sempre'),
+  ('Lo que más me cuesta del canal no es editar: es no hacer spoiler en los títulos', 'The hardest part of the channel isn\'t editing: it\'s not spoiling it in the titles', 'O mais difícil do canal não é editar: é não dar spoiler nos títulos'),
+  ('Hoy no hay vídeo. Hoy hay siesta. Mañana volvemos', 'No video today. Today is nap day. Back tomorrow', 'Hoje não tem vídeo. Hoje tem soneca. Amanhã voltamos'))
+b('x.sinlimites.broma',
+  ('Encuesta: ¿qué es peor, un combate nulo o que se te corte la emisión en el tercero?', 'Poll: what\'s worse, a draw or your stream cutting out in the third?', 'Enquete: o que é pior, um empate ou a transmissão cair no terceiro?'),
+  ('Mi gato ha visto más peleas que muchos analistas. Y opina menos', 'My cat has watched more fights than many analysts. And says less', 'Meu gato viu mais lutas que muitos analistas. E opina menos'),
+  ('Si os digo cuántas pestañas de estadísticas tengo abiertas ahora mismo, no me creéis', 'If I told you how many stats tabs I have open right now, you wouldn\'t believe me', 'Se eu disser quantas abas de estatísticas tenho abertas agora, vocês não acreditam'),
+  ('Dato que nadie pidió: hoy he dormido cinco horas por culpa de una velada', 'Fact nobody asked for: I slept five hours today because of a fight night', 'Dado que ninguém pediu: dormi cinco horas hoje por causa de um evento'),
+  ('Responded con un emoji cómo llegáis al lunes', 'Reply with an emoji: how are you getting to Monday', 'Respondam com um emoji como vocês chegam na segunda'))
+b('x.diegoortiz.broma',
+  ('Hermanitos, he intentado hacer un mataleón a mi almohada. Ha ganado ella', 'Brothers, I tried a rear-naked choke on my pillow. The pillow won', 'Irmãos, tentei um mata-leão no meu travesseiro. Ele ganhou'),
+  ('Café, libreta y una velada por delante. Esto es felicidad', 'Coffee, notebook and a fight night ahead. That\'s happiness', 'Café, caderno e um evento pela frente. Isso é felicidade'),
+  ('Mi madre me pregunta cuándo voy a pelear yo. Mamá, yo hablo, ellos pelean', 'My mum asks when I\'m going to fight. Mum, I talk, they fight', 'Minha mãe pergunta quando eu vou lutar. Mãe, eu falo, eles lutam'),
+  ('Hoy toca descanso. Mentira, estoy viendo peleas antiguas', 'Rest day today. Just kidding, I\'m watching old fights', 'Hoje é descanso. Mentira, estou vendo lutas antigas'),
+  ('Gracias por los mensajes, familia. Leo todos, aunque tarde', 'Thanks for the messages, family. I read them all, even if late', 'Obrigado pelas mensagens, família. Leio todas, mesmo que demore'))
+b('x.cesaralonso.broma',
+  ('Pierna día. Mañana bajar escaleras va a ser un deporte de riesgo', 'Leg day. Tomorrow going downstairs will be an extreme sport', 'Dia de perna. Amanhã descer escada vai ser esporte radical'),
+  ('Explicar una técnica en vídeo: 3 minutos. Grabarla bien: 3 horas', 'Explaining a technique on video: 3 minutes. Filming it right: 3 hours', 'Explicar uma técnica em vídeo: 3 minutos. Gravar direito: 3 horas'),
+  ('Hoy un chaval de 16 me ha barrido en el tatami. El futuro viene fuerte', 'A 16-year-old swept me on the mats today. The future is coming strong', 'Hoje um moleque de 16 me raspou no tatame. O futuro vem forte'),
+  ('Consejo gratis: el estiramiento que no haces hoy lo pagas a los 40', 'Free advice: the stretch you skip today you pay for at 40', 'Conselho grátis: o alongamento que você não faz hoje você paga aos 40'),
+  ('El kimono huele a victoria. Bueno, a victoria no exactamente', 'The gi smells like victory. Well, not exactly victory', 'O kimono cheira a vitória. Bom, não exatamente vitória'))
+b('x.luisrodriguez.broma',
+  ('Tengo una exclusiva... de que hoy no tengo exclusiva', 'I\'ve got an exclusive... that I have no exclusive today', 'Tenho uma exclusiva... de que hoje não tenho exclusiva'),
+  ('El teléfono echa humo esta semana. Paciencia, que todo llega', 'My phone is on fire this week. Patience, everything comes', 'O telefone está pegando fogo esta semana. Paciência, tudo chega'),
+  ('Madrugón para una entrevista. El café va por el tercero', 'Early start for an interview. On my third coffee', 'Acordei cedo para uma entrevista. Já estou no terceiro café'),
+  ('Lo bonito de este trabajo: hoy un peleador me ha dado las gracias por contar su historia', 'The beauty of this job: a fighter thanked me today for telling his story', 'O bonito deste trabalho: hoje um lutador me agradeceu por contar a história dele'),
+  ('Fin de semana de velada y de no ver la luz del sol. Como debe ser', 'Fight weekend and no sunlight. As it should be', 'Fim de semana de evento e sem ver a luz do sol. Como deve ser'))
+b('x.doberdan.broma',
+  ('Hoy me han reconocido en el súper. Me han preguntado por una pelea. Me he dejado la compra', 'Got recognised at the supermarket today. They asked about a fight. I forgot my shopping', 'Hoje me reconheceram no mercado. Perguntaram de uma luta. Esqueci as compras'),
+  ('Entrevista de una hora. Me quedo con los diez minutos de después, sin cámara', 'One-hour interview. The best part was the ten minutes after, off camera', 'Entrevista de uma hora. Fico com os dez minutos depois, sem câmera'),
+  ('Doberdan sin velada el sábado es como un perro sin parque', 'Doberdan without a Saturday fight night is like a dog without a park', 'Doberdan sem evento no sábado é como cachorro sem parque'),
+  ('Lo de grabar con el micro apagado ya me ha pasado dos veces. No habrá tercera', 'Recording with the mic off has happened to me twice. There won\'t be a third', 'Gravar com o microfone desligado já aconteceu duas vezes. Não vai ter terceira'),
+  ('Un abrazo a los que me escribís a las tantas. Os leo', 'A hug to everyone who writes to me in the middle of the night. I read you', 'Um abraço para quem me escreve de madrugada. Eu leio'))
+b('x.platano.broma',
+  ('Me he comprado una báscula y me dice que estoy en el peso de la tostada. No coja', 'Bought a scale and it says I\'m in toast-weight. Don\'t grab', 'Comprei uma balança e ela diz que estou no peso torrada. Não agarre'),
+  ('Mmañana empiezo el campamento. El de la siesta yuosss', 'Tomorrmmow I start camp. Nap camp osss', 'Amanhmmã começo o camp. O da soneca osss'),
+  ('Si me veis amarillo es que es mi color natural. Sislocura ehhh', 'If you see me yellow, that\'s my natural colour. Thisiscrazy ehhh', 'Se me virem amarelo é minha cor natural. Issoéloucura ehhh'),
+  ('Las ememea me han dado todo. Bueno, todo menos dormir', 'Emmay has given me everything. Well, everything but sleep', 'O emeemeá me deu tudo. Bom, tudo menos dormir'),
+  ('Hoy me han pelado. Literal. Yuoooos', 'Got peeled today. Literally. Osssss', 'Hoje me descascaram. Literal. Osssss'))
+b('x.zurawski.broma',
+  ('Rodé con un azul que pesaba 100 kilos. Sigo vivo, más o menos', 'Rolled with a 100-kilo blue belt. Still alive, more or less', 'Rolei com um faixa azul de 100 quilos. Sigo vivo, mais ou menos'),
+  ('En el partido de fútbol del domingo intenté un derribo. Tarjeta amarilla', 'Tried a takedown in Sunday\'s football match. Yellow card', 'Tentei uma queda no futebol de domingo. Cartão amarelo'),
+  ('Mi profe de BJJ dice que respire. Lo intento, pero tengo a uno encima', 'My BJJ coach says breathe. I\'m trying, but there\'s a guy on top of me', 'Meu professor de BJJ diz para respirar. Estou tentando, mas tem um cara em cima'),
+  ('Velada el sábado y partido el domingo. Que nadie me llame este finde', 'Fight night Saturday and a match Sunday. Nobody call me this weekend', 'Evento no sábado e jogo no domingo. Ninguém me liga neste fim de semana'),
+  ('Lo mejor del tatami: llegas con un mal día y sales con una sonrisa (y un moratón)', 'Best thing about the mats: you arrive with a bad day and leave with a smile (and a bruise)', 'O melhor do tatame: você chega com um dia ruim e sai com um sorriso (e um roxo)'))
+
 # ── MÁS DE CADA CREADOR ─────────────────────────────────────────────────────
 # De sus canales y sus publicaciones (11 de diciembre de 2026): cómo titulan y
 # cómo escriben, sin copiar los suyos y con nombres del mundo del juego. Lo

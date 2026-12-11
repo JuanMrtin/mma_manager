@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'aspecto.dart';
 import 'estadisticas.dart';
 
 import 'huevos.dart';
@@ -537,6 +538,16 @@ class Fighter {
   /// de otras y no sean inventados, al menos hasta que tenga que crearlos la
   /// máquina porque todos los de verdad ya se han retirado".
   bool creado = false;
+
+  /// El aspecto que eligió el jugador para su peleador (lib/aspecto.dart);
+  /// los demás no tienen: el suyo sale del nombre.
+  AspectoElegido? _aspecto;
+  AspectoElegido? get aspecto => _aspecto;
+  set aspecto(AspectoElegido? a) {
+    _aspecto = a;
+    if (a != null) AspectoElegido.registro[name] = a;
+  }
+
   List<FightRecord> history = [];
 
   // --- NUEVO: MORAL Y LÍMITES DE DAÑO ACUMULADO ---

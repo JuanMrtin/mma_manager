@@ -41,6 +41,7 @@ import 'videos.dart';
 import 'videos_banco.dart';
 import 'sede.dart';
 import 'equipo.dart';
+import 'sparring_del_gimnasio.dart';
 import 'lesion_pelea.dart';
 import 'estadisticas.dart';
 import 'grand_prix.dart';
@@ -1540,10 +1541,13 @@ Manager({
     // Simular peleas de título NPC (~2/año por liga)
     _simulateNpcTitleFights();
     _simulateNpcRankedFights();
+    if (week == 1) _sanearRankings();
     // Post NPC ocasional
     if (Random().nextInt(100) < 20) _generateNpcPosts();
-    // Los creadores reales tuitean lo suyo, no solo sus vídeos.
-    if (_rng.nextInt(100) < 35) _tuitDeCreador();
+    // Los creadores reales tuitean lo suyo, no solo sus vídeos: dos a la
+    // semana, primero quien menos lleva en el muro (todos por igual).
+    _tuitDeCreador();
+    if (_rng.nextInt(100) < 70) _tuitDeCreador();
     // Oferta KOTS — solo si no hay evento pendiente ni pelea firmada
     if (pendingEvent == null && _eventCooldown == 0 && scheduledFight == null && isProfessional) {
       tryGenerateKotsOffer();
@@ -4265,6 +4269,84 @@ Manager({
     }
     // Al empezar el mes, tu gimnasio propio se pone al día con lo que atrae.
     if (week == 1 && playerGym != null && entrenador == null) _renovarTuGimnasio(avisar: true);
+    // En un gimnasio de fuera la gente también va y viene: alguno se muda y
+    // llega otro de la zona.
+    if (week == 1 && playerGym == null && entrenador == null && currentGym != null) _relevoEnElGimnasio(currentGym!);
+    // Y los sparrings de pago: cada dos meses, unos se van y llegan otros.
+    if (week == 1) _avisarDeLosSparringsNuevos();
+  }
+
+  /// Un compañero de un gimnasio de fuera se va (a veces) y llega otro de la
+  /// misma zona y del nivel del gimnasio.
+  void _relevoEnElGimnasio(Gym gym) {
+    if (companeros.isEmpty || _rng.nextInt(100) >= 30) return;
+    final Set<String> cantera = kCanteraDe[gym.region] ?? const {'España'};
+    final (double minimo, double maximo) = nivelDelEquipo(gym.tier);
+    final List<Fighter> candidatos = [
+      for (final f in _globalFighters)
+        if (!identical(f, currentFighter) &&
+            f.name != currentFighter.name &&
+            !companeros.contains(f.name) &&
+            f.age <= 38 &&
+            f.wins + f.losses > 0 &&
+            _regionDeEtiqueta(f.leagueTag, cantera) &&
+            nivelDe(f) >= minimo &&
+            nivelDe(f) <= maximo)
+          f,
+    ];
+    if (candidatos.isEmpty) return;
+    final String seVa = companeros[_rng.nextInt(companeros.length)];
+    final Fighter llega = candidatos[_rng.nextInt(candidatos.length)];
+    companeros[companeros.indexOf(seVa)] = llega.name;
+    _sparringsEquipo = null;
+    _addMoment('$seVa se va de ${gym.name} y llega ${llega.name} a entrenar contigo.');
+  }
+
+  // --- LOS SPARRINGS DE PAGO DEL GIMNASIO (lib/sparring_del_gimnasio.dart) ---
+
+  /// La región de tu gimnasio propio, por tu país.
+  String get _regionDeTuGimnasio => switch (paisDelJugador) {
+        'Brasil' || 'México' || 'Argentina' || 'Chile' || 'Colombia' || 'Perú' || 'Venezuela' || 'Cuba' => 'Latam',
+        'EE.UU.' => 'EE.UU.',
+        'Canadá' => 'Canadá',
+        'Japón' || 'China' || 'Corea del Sur' || 'Tailandia' || 'Filipinas' || 'Kazajistán' || 'Mongolia' => 'Asia',
+        _ => 'España',
+      };
+
+  /// Cada dos meses, una tanda nueva.
+  int get _tandaDeSparrings => (year * 12 + month) ~/ 2;
+
+  List<SparringPartner>? _sparringsDePago;
+  String _claveDePago = '';
+
+  /// Los sparrings de pago que pasan ahora por tu gimnasio: de su región y su
+  /// nivel, y cambian cada dos meses.
+  List<SparringPartner> get sparringsDePagoDelGimnasio {
+    final Gym? fuera = playerGym == null ? currentGym : null;
+    final String gym = playerGym?.name ?? fuera?.name ?? '';
+    final String region = fuera?.region ?? _regionDeTuGimnasio;
+    final GymTier tier = fuera?.tier ?? tierDeTuGimnasio(playerGym?.level ?? 1);
+    final int tanda = _tandaDeSparrings;
+    final String clave = '$gym#$region#${tier.name}#$tanda';
+    if (_sparringsDePago != null && clave == _claveDePago) return _sparringsDePago!;
+    _claveDePago = clave;
+    return _sparringsDePago = sparringsDePago(gimnasio: gym, region: region, tier: tier, tanda: tanda);
+  }
+
+  /// Al empezar una tanda, quién llega al gimnasio.
+  void _avisarDeLosSparringsNuevos() {
+    if ((year * 12 + month) % 2 != 0) return; // la tanda acaba de cambiar
+    final Gym? fuera = playerGym == null ? currentGym : null;
+    final String gym = playerGym?.name ?? fuera?.name ?? '';
+    if (gym.isEmpty) return;
+    final String region = fuera?.region ?? _regionDeTuGimnasio;
+    final GymTier tier = fuera?.tier ?? tierDeTuGimnasio(playerGym?.level ?? 1);
+    final List<SparringPartner> antes = sparringsDePago(gimnasio: gym, region: region, tier: tier, tanda: _tandaDeSparrings - 1);
+    final List<String> llegan = quienLlega(antes, sparringsDePagoDelGimnasio);
+    if (llegan.isEmpty) return;
+    _addMoment(llegan.length == 1
+        ? 'Llega un sparring nuevo a $gym: ${llegan.single}.'
+        : 'Sparrings nuevos en $gym: ${llegan.take(3).join(', ')}.');
   }
 
   // --- TU GIMNASIO ATRAE GENTE (lib/tu_gimnasio.dart) ---
@@ -5041,10 +5123,7 @@ Manager({
     } else if (!ganadorSinPuesto && winner.winStreak >= 3 && winner.rank > max(1, tope)) {
       _ponerEnPuesto(roster, winner, winner.rank - 1);
     }
-    final ultimas = loser.history.take(2).toList();
-    if (loser.rank >= 1 && loser.rank <= 15 && ultimas.length == 2 && ultimas.every((x) => x.result == 'L')) {
-      _ponerEnPuesto(roster, loser, loser.rank + 2);
-    }
+    _hundirAlQuePierde(roster, loser, winner);
   }
 
   // ========================================================================
@@ -16499,6 +16578,69 @@ Manager({
     return finalPool[rng.nextInt(finalPool.length)];
   }
 
+  /// Tras ganar a [vencido] (de más arriba): el jugador queda en [puesto] y
+  /// [vencido], justo detrás; los de en medio corren un puesto. El campeón no
+  /// se mueve. [antes]: el puesto que tenía el jugador.
+  void _ponerDelanteDe(List<Fighter> roster, int puesto, Fighter vencido, int antes) {
+    final Fighter yo = currentFighter;
+    final List<Fighter> orden = [
+      for (final f in roster)
+        if (f.name != yo.name && f.name != vencido.name && f.rank >= 1 && f.rank <= 15) f,
+    ]..sort((a, b) => a.rank.compareTo(b.rank));
+    final int i = (puesto - 1).clamp(0, orden.length);
+    orden.insert(i, yo);
+    orden.insert(i + 1, vencido);
+    for (final f in roster) {
+      if (f.name != yo.name && f.rank >= 1 && f.rank <= 15) f.rank = 99;
+    }
+    for (int k = 0; k < orden.length; k++) {
+      orden[k].rank = k < 15 ? k + 1 : 99;
+    }
+    if (antes > 15) {
+      // Quien estaba sin ranking: los que caen del 15 se quedan fuera.
+      for (final f in roster) {
+        if (f.name != yo.name && f.rank > 15) f.rank = 99;
+      }
+    }
+  }
+
+  /// Lo que hunde a quien pierde: además del puesto que le quita quien le
+  /// gana desde abajo, dos derrotas en las tres últimas le bajan tres
+  /// puestos y tres seguidas le sacan del top 15. Perder contra alguien de
+  /// arriba también cuesta un puesto. El jugador (diciembre de 2026): "muchas
+  /// veces veo un peleador con dos o tres derrotas en el top 1 o 3".
+  void _hundirAlQuePierde(List<Fighter> roster, Fighter loser, Fighter winner) {
+    if (loser.rank < 1 || loser.rank > 15 || loser.name == currentFighter.name) return;
+    final List<FightRecord> ultimas = loser.history.take(3).toList();
+    final int perdidas = ultimas.where((x) => x.result == 'L').length;
+    if (ultimas.length >= 3 && perdidas >= 3) {
+      _ponerEnPuesto(roster, loser, 15);
+      loser.rank = 99;
+    } else if (perdidas >= 2) {
+      _ponerEnPuesto(roster, loser, loser.rank + 3);
+    } else if (winner.rank >= 0 && winner.rank < loser.rank) {
+      _ponerEnPuesto(roster, loser, loser.rank + 1);
+    }
+  }
+
+  /// Una vez al mes: nadie del top 5 con dos derrotas en sus tres últimas
+  /// peleas (partidas de antes de la regla, o el mundo que se movió solo).
+  void _sanearRankings() {
+    for (final league in availableLeagues) {
+      if (!ligaActiva(league) || league.acronym == 'DWC' || league.acronym == 'IMAF') continue;
+      final List<Fighter> roster = getLeagueRanking(league);
+      if (roster.length < 6) continue;
+      for (final f in [for (final x in roster) if (x.rank >= 1 && x.rank <= 5) x]) {
+        if (f.name == currentFighter.name) continue;
+        final List<FightRecord> ultimas = f.history.take(3).toList();
+        if (ultimas.isNotEmpty && ultimas.first.result == 'L' && ultimas.where((x) => x.result == 'L').length >= 2) {
+          _ponerEnPuesto(roster, f, max(f.rank + 3, 6));
+        }
+      }
+      _compactRoster(roster, currentFighter);
+    }
+  }
+
   /// Elimina duplicados de ranking en el roster: garantiza un fighter por puesto.
   /// Pone a [f] en el puesto [nuevo] (1-15) y corre un puesto a los de en
   /// medio, como una escalera: quien gana al #4 se pone #4 y el #4 baja al #5.
@@ -17513,24 +17655,50 @@ Manager({
     }
   }
 
+  /// Cuántas publicaciones tiene [c] en el muro.
+  int _enElMuro(Creador c) => socialFeed.where((p) => !p.isPlayer && creadorDeCuenta(p.author, p.handle)?.id == c.id).length;
+
   /// Un tuit de un creador real (lib/creadores.dart), Zurawski incluido: lo
-  /// que opina de un campeón y su aspirante, o lo de su día.
-  void _tuitDeCreador() {
-    final Creador c = kCreadores[_rng.nextInt(kCreadores.length)];
+  /// que opina de un campeón y su aspirante, lo de su día o una broma. Le toca
+  /// a quien menos lleva en el muro (el jugador, diciembre de 2026: "todos por
+  /// igual"; antes, al azar, alguno no salía nunca).
+  void _tuitDeCreador([Creador? quien]) {
+    Creador c;
+    if (quien != null) {
+      c = quien;
+    } else {
+      final List<Creador> todos = [...kCreadores]..shuffle(_rng);
+      todos.sort((a, b) => _enElMuro(a).compareTo(_enElMuro(b)));
+      c = todos.first;
+    }
     final List<(String, String, String, int, int)> cint = mundoDeVideos.cinturones;
     final List<(String, String, String, int, int)> conAspirante = [for (final x in cint) if (x.$2.isNotEmpty) x];
-    final bool nombra = conAspirante.isNotEmpty && _rng.nextInt(100) < 60;
-    final (String, String, String, int, int)? x = nombra ? conAspirante[_rng.nextInt(conAspirante.length)] : null;
-    final String texto = x == null
-        ? fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.${c.id}.dia',
-            [cint.isNotEmpty ? cint.first.$3 : 'UFA'])
-        : fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.${c.id}.normal', [x.$1, x.$2, x.$3]);
+    final int tirada = _rng.nextInt(100);
+    final String texto;
+    if (tirada < 40 && conAspirante.isNotEmpty) {
+      final (String, String, String, int, int) x = conAspirante[_rng.nextInt(conAspirante.length)];
+      texto = fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.${c.id}.normal', [x.$1, x.$2, x.$3]);
+    } else if (tirada < 70) {
+      texto = fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.${c.id}.dia', [cint.isNotEmpty ? cint.first.$3 : 'UFA']);
+    } else {
+      texto = fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.${c.id}.broma', const []);
+    }
     _tuitDe(c, texto);
+  }
+
+  /// Que cada creador tenga algo en el muro (también en una partida de antes):
+  /// se llama al abrir las Redes y no hace nada si ya están todos.
+  void asegurarCreadoresEnRedes() {
+    for (final Creador c in kCreadores) {
+      if (_enElMuro(c) == 0) _tuitDeCreador(c);
+    }
   }
 
   void _tuitDe(Creador c, String texto) {
     if (texto.isEmpty) return;
-    _addPost(author: c.nombreX, handle: c.handleX, content: texto, seguidoresAutor: c.seguidoresX);
+    // Los me gusta, parecidos para todos: los que tienen pocos seguidores
+    // en X no se quedan con dos me gusta en cada tuit.
+    _addPost(author: c.nombreX, handle: c.handleX, content: texto, seguidoresAutor: max(c.seguidoresX, 9000));
   }
 
   void _postDeMmarc(String texto) {
@@ -18339,27 +18507,11 @@ Manager({
         int oldRank = currentFighter.rank;
         final bool frenado = newRank > opponent.rank;
 
-        // Si la diferencia es grande (ganaste a alguien muy superior),
-        // subir al puesto del rival. Si es pequeña, subir al puesto justo.
-        currentFighter.rank = newRank;
-
-        // Empujar a todos los que están entre el puesto nuevo y el viejo
-        for (var f in roster) {
-          if (f.name != currentFighter.name) {
-            if (f.rank >= newRank && f.rank < oldRank) {
-              f.rank++;
-              if (f.rank > 15) {
-                f.rank = 99;
-              }
-            }
-          }
-        }
-        if (!frenado) {
-          opponent.rank = (newRank + 1).clamp(1, 99);
-          if (opponent.rank > 15) {
-            opponent.rank = 99;
-          }
-        }
+        // Tú, en tu puesto nuevo, y el que pierde, justo detrás de ti: nunca
+        // por delante de quien le acaba de ganar. Con el freno del recorrido
+        // de la UFA se quedaba arriba (el jugador: "he ganado al 2 del
+        // ranking, me han puesto el 3 y él sigue el 2").
+        _ponerDelanteDe(roster, newRank, opponent, oldRank);
         _addSocialNews(frenado
             ? "${currentFighter.name} vence a ${opponent.name} y sube al #$newRank. Para estar más arriba en la ${currentLeague!.name} le falta recorrido."
             : "¡Increíble! Tras vencer a ${opponent.name}, ${currentFighter.name} sube al puesto #$newRank.");
@@ -20700,11 +20852,9 @@ Manager({
         // Tres seguidas, aunque sean contra los de abajo, también suben.
         _ponerEnPuesto(roster, winner, winner.rank - 1);
       }
-      // Dos derrotas seguidas: cae.
-      final ultimas = loser.history.take(2).toList();
-      if (loser.rank >= 1 && loser.rank <= 15 && ultimas.length == 2 && ultimas.every((r) => r.result == 'L')) {
-        _ponerEnPuesto(roster, loser, loser.rank + 2);
-      }
+      // Y quien pierde cae (lo que le quita quien gana, y más si viene
+      // perdiendo).
+      _hundirAlQuePierde(roster, loser, winner);
       if (roster.isNotEmpty) _compactRoster(roster, currentFighter);
     }
   }
