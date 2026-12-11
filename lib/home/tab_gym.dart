@@ -28,7 +28,7 @@ extension _TabGym on _HomeScreenState {
           // La misma foto con campamento y sin él, y baja: los botones del
           // día (entrenar, sparring, descansar) se ven sin deslizar.
           foto: Escena.entreno,
-          clave: 2,
+          clave: kFotoDelEntreno,
           baja: true,
           subtitulo: enCamp
               ? 'Quedan ${semanas * 2} días para la pelea'

@@ -9,6 +9,10 @@ part of '../home_screen.dart';
 ///  · Ningún aviso al entrenar.
 ///  · La barra de fatiga se pinta siempre, aunque marque 0%, para que el botón
 ///    de avanzar no cambie de sitio entre un día y el siguiente.
+/// La foto del entrenamiento: la misma en el Inicio y en el Gimnasio, con
+/// campamento y sin él (el jugador, diciembre de 2026: "que no cambie").
+const int kFotoDelEntreno = 2;
+
 extension _TabInicio on _HomeScreenState {
   Widget _tabInicio() {
     final m = widget.manager;
@@ -643,8 +647,11 @@ extension _TabInicio on _HomeScreenState {
       final bool sinElegir = skills.isEmpty && _campAction == 'train';
       return PanelCard(
         etiqueta: m.entrenando ? 'Campamento de ${m.currentFighter.name.split(' ').first}' : t('campActive'),
-        foto: Escena.guardia,
-        fotoClave: m.month,
+        // La misma foto con campamento y sin él (kFotoDelEntreno), y baja: los
+        // botones del día se ven sin deslizar.
+        foto: Escena.entreno,
+        fotoClave: kFotoDelEntreno,
+        fotoAlto: 46,
         icono: Icons.fitness_center,
         children: [
           if (m.entrenando)
@@ -739,8 +746,11 @@ extension _TabInicio on _HomeScreenState {
       return PanelCard(
         key: const Key('panelDelGimnasio'),
         etiqueta: 'El gimnasio',
+        // La misma foto con campamento y sin él (kFotoDelEntreno), y baja: los
+        // botones del día se ven sin deslizar.
         foto: Escena.entreno,
-        fotoClave: widget.manager.month,
+        fotoClave: kFotoDelEntreno,
+        fotoAlto: 46,
         icono: Icons.fitness_center,
         children: [
           Tx(
@@ -769,8 +779,11 @@ extension _TabInicio on _HomeScreenState {
     final skills = _selectedSubSkills;
     return PanelCard(
       etiqueta: 'Entrenamiento',
+      // La misma foto con campamento y sin él (kFotoDelEntreno), y baja: los
+      // botones del día se ven sin deslizar.
       foto: Escena.entreno,
-      fotoClave: widget.manager.month,
+      fotoClave: kFotoDelEntreno,
+      fotoAlto: 46,
       icono: Icons.fitness_center,
       children: [
         _resumenSeleccion(

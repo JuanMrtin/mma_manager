@@ -618,6 +618,39 @@ void _pruebas() {
       expect(t.getTopLeft(cabecera.first).dy, lessThan(barra - 60),
           reason: '$_idioma: las habilidades no se ven sin deslizar');
     });
+
+    // Y en el Inicio, la tarjeta del campamento: avanzar y descansar a la
+    // vista sin deslizar. (Sin campamento, esta partida enseña la oferta.)
+    if (camp) testWidgets('inicio${camp ? ' con campamento' : ''}: los botones del entrenamiento, sin deslizar', (t) async {
+      final Manager m = _mgr();
+      if (camp) {
+        m.scheduledFight = ScheduledFight(
+            m.mundo.firstWhere((f) => f.leagueTag == 'UFA' && f.weightClass == m.currentFighter.weightClass && f.rank > 3),
+            m.week, m.month + 1, m.year, 90000);
+      }
+      // Con algo elegido, como en la partida del jugador: así salen todos los botones.
+      final Set<String> dos = m.currentFighter.subSkills.keys.take(2).toSet();
+      m.selectedTrainSkills = {...dos};
+      m.campTrainSkills = {...dos};
+      await _montar(t, HomeScreen(manager: m));
+      await _sinDesbordes(t, 'inicio${camp ? ' con campamento' : ''} arriba');
+      // Arriba puede haber otras cosas (aquí, una oferta): lo que se mide es
+      // que la tarjeta, con el cartel encima (~130), quepa entre las dos barras.
+      final Finder avanzar =
+          find.byWidgetPredicate((w) => w is Text && (w.data ?? '').toUpperCase() == _t('Avanzar 2 días').toUpperCase());
+      await t.scrollUntilVisible(avanzar, 200, scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+      // «TRAINING CAMP ACTIVO / ACTIVE / ATIVO» con campamento.
+      final Finder cabeza = find.byWidgetPredicate((w) =>
+          w is Text && (camp ? (w.data ?? '').startsWith('TRAINING CAMP ') : w.data == _t('Entrenamiento').toUpperCase()));
+      Finder ultimo = find.byWidgetPredicate((w) =>
+          w is Text && [_t('Descansar'), _t('Descansar 2 días')].any((d) => (w.data ?? '').toUpperCase() == d.toUpperCase()));
+      if (ultimo.evaluate().isEmpty) ultimo = avanzar;
+      final double alto = t.getBottomLeft(ultimo.first).dy - t.getTopLeft(cabeza.first).dy;
+      final double hueco = t.getTopLeft(find.text(_t('PELEADOR'))).dy - 24 - 52;
+      await _sinDesbordes(t, 'inicio${camp ? ' con campamento' : ''} la tarjeta');
+      expect(alto + 130, lessThan(hueco), reason: '$_idioma: la tarjeta del entrenamiento mide $alto');
+    });
   }
 
   testWidgets('el móvil: las apps que no caben van a otra página, sin scroll', (t) async {

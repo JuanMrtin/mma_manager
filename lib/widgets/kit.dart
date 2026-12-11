@@ -775,6 +775,10 @@ class PanelCard extends StatelessWidget {
   final Escena? foto;
   final Object fotoClave;
 
+  /// El alto de la banda de foto: más baja donde lo de debajo tiene que verse
+  /// sin deslizar (el entrenamiento del Inicio).
+  final double fotoAlto;
+
   const PanelCard({
     super.key,
     required this.etiqueta,
@@ -787,6 +791,7 @@ class PanelCard extends StatelessWidget {
     this.padding = const EdgeInsets.fromLTRB(14, 12, 14, 14),
     this.foto,
     this.fotoClave = 0,
+    this.fotoAlto = 92,
   });
 
   @override
@@ -840,7 +845,7 @@ class PanelCard extends StatelessWidget {
               ),
             ),
             if (foto case final Escena e)
-              Padding(padding: const EdgeInsets.symmetric(horizontal: 1), child: BandaDeFoto(e, clave: fotoClave)),
+              Padding(padding: const EdgeInsets.symmetric(horizontal: 1), child: BandaDeFoto(e, clave: fotoClave, alto: fotoAlto)),
             Padding(
               padding: padding,
               child: Column(
