@@ -646,6 +646,101 @@ b('x.doberdan.video',
   ('Ya está fuera: {0}', 'It\'s out now: {0}', 'Já está no ar: {0}'),
   ('Dios mío lo que ha salido en este vídeo: {0}', 'My goodness what came out in this video: {0}', 'Meu Deus o que saiu neste vídeo: {0}'))
 
+# ── LOS CREADORES EN LAS REDES: LO DE CADA DÍA ──────────────────────────────
+# Tuits normales, no solo sus vídeos (el jugador, diciembre de 2026: "que
+# también pongan tweets normales"). Cada uno como escribe en su cuenta.
+#   .normal   {0}: un campeón; {1}: su aspirante; {2}: la promotora.
+#   .dia      sin nombres: su día, su oficio, lo que piensa del deporte.
+#   .reaccion {0}: quien gana; {1}: quien pierde; {2}: la promotora.
+b('x.mmarc.normal',
+  ('Estoy preparando algo sobre {0} que os va a volar la cabeza', 'I\'m preparing something on {0} that will blow your mind', 'Estou preparando algo sobre {0} que vai explodir a cabeça de vocês'),
+  ('{0} contra {1}. La {2} nos la debe', '{0} vs {1}. The {2} owes us this one', '{0} contra {1}. A {2} está nos devendo essa'),
+  ('Cada vez que veo pelear a {0} entiendo menos cómo nadie le encuentra la vuelta', 'Every time I watch {0} fight I understand less how nobody figures him out', 'Toda vez que vejo {0} lutar entendo menos como ninguém acha a saída'))
+b('x.mmarc.dia',
+  ('Semana de montar vídeo. Si no contesto, es por eso', 'Editing week. If I don\'t reply, that\'s why', 'Semana de editar vídeo. Se eu não responder, é por isso'),
+  ('Me habéis pedido muchas listas en los comentarios. Las estoy apuntando todas', 'You\'ve asked for lots of lists in the comments. I\'m writing them all down', 'Vocês pediram muitas listas nos comentários. Estou anotando todas'))
+b('x.mmarc.reaccion',
+  ('{0}. No digo más.', '{0}. That\'s all I\'ll say.', '{0}. Não digo mais nada.'),
+  ('{1} tiene que replantearse muchas cosas', '{1} has to rethink a lot of things', '{1} precisa repensar muita coisa'))
+
+b('x.sinlimites.normal',
+  ('Hilo: por qué {1} tiene más opciones contra {0} de lo que pensáis. 1/6', 'Thread: why {1} has a better shot against {0} than you think. 1/6', 'Fio: por que {1} tem mais chances contra {0} do que vocês pensam. 1/6'),
+  ('¿Quién gana, {0} o {1}? Os leo', 'Who wins, {0} or {1}? I\'m reading you', 'Quem vence, {0} ou {1}? Leio vocês'),
+  ('Opinión impopular: {0} no es tan bueno como dice la {2}', 'Unpopular opinion: {0} isn\'t as good as the {2} says', 'Opinião impopular: {0} não é tão bom quanto diz a {2}'),
+  ('Nuevo hilo: la historia de {0}, de cero a campeón de la {2}. 1/8', 'New thread: the story of {0}, from zero to {2} champion. 1/8', 'Novo fio: a história de {0}, do zero a campeão da {2}. 1/8'))
+b('x.sinlimites.dia',
+  ('Os reto: decidme una pelea de la {0} que no hayáis visto y la analizo', 'A challenge: name a {0} fight you haven\'t seen and I\'ll break it down', 'Desafio: me digam uma luta da {0} que vocês não viram e eu analiso'),
+  ('Los mejores hilos de las MMA, aquí. Actualidad, vídeos y opinión', 'The best MMA threads, right here. News, videos and opinion', 'Os melhores fios do MMA, aqui. Atualidade, vídeos e opinião'),
+  ('Pregunta seria: ¿cuál es el mejor KO que habéis visto en directo?', 'Serious question: what\'s the best KO you\'ve seen live?', 'Pergunta séria: qual o melhor nocaute que vocês viram ao vivo?'))
+b('x.sinlimites.reaccion',
+  ('{0} acaba de callar muchas bocas. Incluida la mía', '{0} just silenced a lot of people. Me included', '{0} acaba de calar muita gente. Eu incluído'),
+  ('Lo de {1} hoy me ha dolido. Mañana os cuento mi opinión', 'What happened to {1} today hurt. I\'ll give you my opinion tomorrow', 'O que aconteceu com {1} hoje doeu. Amanhã conto minha opinião'),
+  ('{0} gana a {1}. ¿Sorpresa o se veía venir?', '{0} beats {1}. Upset or did we see it coming?', '{0} vence {1}. Zebra ou dava para ver?'))
+
+b('x.diegoortiz.normal',
+  ('{0} vs {1}. Si se da, que me pongan a narrarla, hermanitos!!', '{0} vs {1}. If it happens, let me call it, brothers!!', '{0} vs {1}. Se acontecer, me coloquem para narrar, irmãos!!'),
+  ('Hermanito {0}, qué carrera estás haciendo en la {2}!!', 'Brother {0}, what a career you\'re having in the {2}!!', 'Irmão {0}, que carreira você está fazendo na {2}!!'),
+  ('{1} se lo ha ganado. Que le den ya la oportunidad contra {0}', '{1} has earned it. Give him his shot at {0} now', '{1} mereceu. Deem logo a chance dele contra {0}'))
+b('x.diegoortiz.dia',
+  ('Cómo me hacen sentir las MMA. Esto no se explica, se vive!!', 'How MMA makes me feel. You can\'t explain it, you live it!!', 'Como o MMA me faz sentir. Isso não se explica, se vive!!'),
+  ('Escribiendo la previa del sábado. Qué ganas, hermanitos', 'Writing Saturday\'s preview. Can\'t wait, brothers', 'Escrevendo a prévia de sábado. Que vontade, irmãos'),
+  ('Gracias a todos los que seguís el canal. Somos una familia', 'Thanks to everyone who follows the channel. We\'re a family', 'Obrigado a todos que seguem o canal. Somos uma família'))
+b('x.diegoortiz.reaccion',
+  ('{0} KO {1}!! Qué noche, hermanitos!!', '{0} KO {1}!! What a night, brothers!!', '{0} KO {1}!! Que noite, irmãos!!'),
+  ('Hermanito {0}, enorme!! Lo de hoy no se olvida', 'Brother {0}, huge!! Today won\'t be forgotten', 'Irmão {0}, enorme!! Hoje não se esquece'),
+  ('Mucho ánimo a {1}. Volverá más fuerte', 'Hang in there, {1}. He\'ll come back stronger', 'Muita força para {1}. Vai voltar mais forte'))
+
+b('x.cesaralonso.normal',
+  ('Esa forma de pasar la guardia de {0} hay que estudiarla en el tatami', 'The way {0} passes guard has to be studied on the mats', 'Esse jeito de {0} passar a guarda precisa ser estudado no tatame'),
+  ('{0} contra {1}: el que gane el suelo, gana la pelea', '{0} vs {1}: whoever wins on the ground wins the fight', '{0} contra {1}: quem vencer no chão, vence a luta'),
+  ('Me encantaría entrenar con {0} y grabarlo para el canal', 'I\'d love to train with {0} and film it for the channel', 'Adoraria treinar com {0} e gravar para o canal'))
+b('x.cesaralonso.dia',
+  ('Hoy entreno de grappling con los chicos. A darle', 'Grappling session with the guys today. Let\'s go', 'Hoje treino de grappling com a galera. Bora'),
+  ('Sparring duro esta mañana. El cuerpo lo nota, la cabeza lo agradece', 'Hard sparring this morning. The body feels it, the mind thanks it', 'Sparring duro hoje de manhã. O corpo sente, a cabeça agradece'),
+  ('Si tenéis una técnica que queráis ver explicada, dejadla aquí', 'If there\'s a technique you want explained, leave it here', 'Se tiverem uma técnica que querem ver explicada, deixem aqui'))
+b('x.cesaralonso.reaccion',
+  ('Qué ajuste el de {0}. Eso se entrena, no sale solo', 'What an adjustment from {0}. That\'s trained, it doesn\'t just happen', 'Que ajuste de {0}. Isso se treina, não sai sozinho'),
+  ('{1} cometió un error de base y {0} no perdonó', '{1} made a basic mistake and {0} showed no mercy', '{1} cometeu um erro básico e {0} não perdoou'))
+
+b('x.luisrodriguez.normal',
+  ('Pues sí, {0} es un tipazo. Y encima pelea como pocos #MMA', 'Yep, {0} is a great guy. And he fights like few others #MMA', 'Pois é, {0} é um cara incrível. E ainda luta como poucos #MMA'),
+  ('Me consta que en la {2} ya hablan de {0} contra {1}', 'I\'m told the {2} is already talking about {0} vs {1}', 'Sei que na {2} já se fala de {0} contra {1}'),
+  ('{1} lleva tiempo pidiendo su oportunidad. Ojalá llegue', '{1} has been asking for his shot for a while. Hope it comes', '{1} pede sua chance há tempo. Tomara que chegue'))
+b('x.luisrodriguez.dia',
+  ('Creer crea realidades.', 'Believing creates reality.', 'Acreditar cria realidades.'),
+  ('Ojo al deporte nacional: hay más nivel del que se cuenta #MMA', 'Keep an eye on the national scene: there\'s more talent than people say #MMA', 'Atenção ao esporte nacional: tem mais nível do que se conta #MMA'),
+  ('Preparando la próxima entrevista. Viene con sorpresa', 'Preparing the next interview. There\'s a surprise coming', 'Preparando a próxima entrevista. Vem com surpresa'))
+b('x.luisrodriguez.reaccion',
+  ('Enorme {0}. Se lo ha currado como nadie #MMA', 'Huge from {0}. He worked for it like nobody else #MMA', 'Enorme {0}. Ralou como ninguém #MMA'),
+  ('{0} gana a {1} en la {2}. Toda la información, en el canal', '{0} beats {1} in the {2}. All the info, on the channel', '{0} vence {1} na {2}. Toda a informação, no canal'))
+
+b('x.doberdan.normal',
+  ('ÚLTIMA HORA: en la {2} se habla de {0} contra {1}', 'BREAKING: the {2} is talking about {0} vs {1}', 'ÚLTIMA HORA: na {2} se fala de {0} contra {1}'),
+  ('Detrás de {0} hay una historia que poca gente conoce', 'Behind {0} there\'s a story few people know', 'Por trás de {0} tem uma história que pouca gente conhece'),
+  ('Dios mío lo que ha dicho {1} de {0}', 'My goodness what {1} said about {0}', 'Meu Deus o que {1} disse de {0}'))
+b('x.doberdan.dia',
+  ('El lado humano del MMA. Detrás de cada pelea hay una persona', 'The human side of MMA. Behind every fight there\'s a person', 'O lado humano do MMA. Por trás de cada luta tem uma pessoa'),
+  ('Hoy charlando en el barrio con un peleador que me ha emocionado. Pronto en el canal', 'Chatting in the neighbourhood today with a fighter who moved me. Soon on the channel', 'Hoje batendo papo no bairro com um lutador que me emocionou. Em breve no canal'),
+  ('Gracias por tanto cariño en cada entrevista. Seguimos', 'Thanks for so much love on every interview. We keep going', 'Obrigado por tanto carinho em cada entrevista. Seguimos'))
+b('x.doberdan.reaccion',
+  ('Dios mío lo de {0}', 'My goodness, {0}', 'Meu Deus, {0}'),
+  ('Mucho respeto a {1}. Perder también es parte de esto', 'Lots of respect to {1}. Losing is part of this too', 'Muito respeito a {1}. Perder também faz parte'),
+  ('ÚLTIMA HORA: {0} se impone a {1}', 'BREAKING: {0} beats {1}', 'ÚLTIMA HORA: {0} se impõe a {1}'))
+
+# Alexandre Zurawski: aficionado, cinturón morado de jiu-jitsu y futbolero.
+b('x.zurawski.normal',
+  ('{0} es como un nueve de los de antes: no perdona', '{0} is like an old-school striker: he never misses', '{0} é como um centroavante das antigas: não perdoa'),
+  ('{0} contra {1} sería una final de las que se recuerdan', '{0} vs {1} would be one of those finals people remember', '{0} contra {1} seria uma final daquelas que ficam'),
+  ('Como morado de BJJ: si {1} lleva a {0} al suelo, cuidado', 'As a BJJ purple belt: if {1} takes {0} down, watch out', 'Como faixa roxa de BJJ: se {1} levar {0} para o chão, cuidado'))
+b('x.zurawski.dia',
+  ('Hoy rodando en el tatami. El morado pesa, pero se disfruta', 'Rolling on the mats today. The purple belt weighs, but it\'s fun', 'Hoje rolando no tatame. A roxa pesa, mas é bom'),
+  ('Domingo de fútbol y por la noche velada. Plan perfecto', 'Football on Sunday and a fight night later. Perfect plan', 'Domingo de futebol e à noite evento. Plano perfeito'),
+  ('Ni el fútbol me tiene tan enganchado como las MMA últimamente', 'Not even football has me as hooked as MMA lately', 'Nem o futebol me prende tanto quanto o MMA ultimamente'))
+b('x.zurawski.reaccion',
+  ('Salta la sorpresa', 'And there\'s the upset', 'E vem a surpresa'),
+  ('Lo de {0} ha sido un golazo en el último minuto', 'What {0} did was a last-minute screamer', 'O que {0} fez foi um golaço no último minuto'),
+  ('{1} lo tenía y se le escapó. Como un penalti fallado', '{1} had it and let it slip. Like a missed penalty', '{1} tinha nas mãos e deixou escapar. Como um pênalti perdido'))
+
 # ── LA COLUMNA DE MMARC EN LA PRENSA ────────────────────────────────────────
 # {0}: el protagonista; {1}: el otro; {2}: la promotora.
 b('col.titular.mundo',

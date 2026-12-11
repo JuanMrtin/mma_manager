@@ -293,4 +293,57 @@ void main() {
     expect(m.tubo.subsDe(kIdMmarc), isNot(165000));
     expect(m.socialFeed.any((p) => p.handle == kMmarcX), isTrue, reason: 'MMARC no ha publicado nada');
   });
+
+  test('están todos los creadores que mandó el jugador y tuitean de lo suyo', () {
+    // Los que mandó (diciembre de 2026), con su @ de X.
+    const Map<String, String> todos = {
+      'mmarc': '@marcmma_',
+      'sinlimites': '@MMASINLIMITES',
+      'diegoortiz': '@MatadorDeMMA',
+      'cesaralonso': '@CesarAlonsoM',
+      'luisrodriguez': '@luisrguez_mma',
+      'doberdan': '@eldoberdanMMA',
+      'zurawski': '@eldiammante',
+    };
+    expect({for (final c in kCreadores) c.id: c.handleX}, todos);
+    // Canal en Tubo y firma en la prensa todos menos Zurawski, que es aficionado.
+    for (final c in kCreadores.where((c) => c.id != 'zurawski')) {
+      expect(kCanales.any((k) => k.id == c.canal && k.real), isTrue, reason: '${c.id} sin canal');
+      expect(kMedios.any((m) => m.id == c.id), isTrue, reason: '${c.id} sin medio');
+    }
+    expect(kCanales.any((k) => k.id == 'zurawski'), isFalse);
+    // Un año: cada uno tuitea, y no solo para anunciar vídeos.
+    final f = Fighter(
+      name: 'Pedro Salinas', nickname: '', age: 26, weightClass: 'Lightweight (155 lbs)',
+      striking: 80, grappling: 80, submissions: 80, takedownDefense: 80,
+      power: 80, cardio: 80, chin: 80, discipline: 70,
+      injuryProneness: 75, fightIq: 80, charisma: 60,
+    )..socialMediaFollowers = 900000;
+    final m = Manager(name: 'P', currentFighter: f)
+      ..initGlobalFighters(generateDatabase())
+      ..isProfessional = true
+      ..currentLeague = availableLeagues.firstWhere((l) => l.acronym == 'UFA')
+      ..fightsLeftOnContract = 5
+      ..money = 50000;
+    m.currentLeagueOffer = null;
+    m.asegurarVideos();
+    final Map<String, Set<String>> dichos = {};
+    for (int i = 0; i < 52; i++) {
+      m.advanceWeek();
+      m.pendingEvent = null;
+      for (final p in m.socialFeed) {
+        final Creador? c = creadorDeCuenta(p.author, p.handle);
+        if (c != null) (dichos[c.id] ??= {}).add(p.content);
+      }
+    }
+    for (final id in todos.keys) {
+      final Set<String> suyos = dichos[id] ?? {};
+      final Iterable<String> normales = suyos.where((t) => !t.contains('vídeo') && !t.contains('canal:'));
+      expect(normales, isNotEmpty, reason: '$id no ha tuiteado nada suyo: $suyos');
+    }
+    for (final t in dichos.values.expand((x) => x)) {
+      expect(t.contains('{'), isFalse, reason: t);
+      expect(_prohibido.hasMatch(t), isFalse, reason: t);
+    }
+  });
 }

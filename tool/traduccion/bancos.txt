@@ -4940,6 +4940,238 @@ ES: Dios mío lo que ha salido en este vídeo: {0}
 EN: My goodness what came out in this video: {0}
 PT: Meu Deus o que saiu neste vídeo: {0}
 
+ES: Estoy preparando algo sobre {0} que os va a volar la cabeza
+EN: I'm preparing something on {0} that will blow your mind
+PT: Estou preparando algo sobre {0} que vai explodir a cabeça de vocês
+
+ES: {0} contra {1}. La {2} nos la debe
+EN: {0} vs {1}. The {2} owes us this one
+PT: {0} contra {1}. A {2} está nos devendo essa
+
+ES: Cada vez que veo pelear a {0} entiendo menos cómo nadie le encuentra la vuelta
+EN: Every time I watch {0} fight I understand less how nobody figures him out
+PT: Toda vez que vejo {0} lutar entendo menos como ninguém acha a saída
+
+ES: Semana de montar vídeo. Si no contesto, es por eso
+EN: Editing week. If I don't reply, that's why
+PT: Semana de editar vídeo. Se eu não responder, é por isso
+
+ES: Me habéis pedido muchas listas en los comentarios. Las estoy apuntando todas
+EN: You've asked for lots of lists in the comments. I'm writing them all down
+PT: Vocês pediram muitas listas nos comentários. Estou anotando todas
+
+ES: {0} tiene que replantearse muchas cosas
+EN: {0} has to rethink a lot of things
+PT: {0} precisa repensar muita coisa
+
+ES: Hilo: por qué {0} tiene más opciones contra {1} de lo que pensáis. 1/6
+EN: Thread: why {0} has a better shot against {1} than you think. 1/6
+PT: Fio: por que {0} tem mais chances contra {1} do que vocês pensam. 1/6
+
+ES: ¿Quién gana, {0} o {1}? Os leo
+EN: Who wins, {0} or {1}? I'm reading you
+PT: Quem vence, {0} ou {1}? Leio vocês
+
+ES: Opinión impopular: {0} no es tan bueno como dice la {1}
+EN: Unpopular opinion: {0} isn't as good as the {1} says
+PT: Opinião impopular: {0} não é tão bom quanto diz a {1}
+
+ES: Nuevo hilo: la historia de {0}, de cero a campeón de la {1}. 1/8
+EN: New thread: the story of {0}, from zero to {1} champion. 1/8
+PT: Novo fio: a história de {0}, do zero a campeão da {1}. 1/8
+
+ES: Os reto: decidme una pelea de la {0} que no hayáis visto y la analizo
+EN: A challenge: name a {0} fight you haven't seen and I'll break it down
+PT: Desafio: me digam uma luta da {0} que vocês não viram e eu analiso
+
+ES: Los mejores hilos de las MMA, aquí. Actualidad, vídeos y opinión
+EN: The best MMA threads, right here. News, videos and opinion
+PT: Os melhores fios do MMA, aqui. Atualidade, vídeos e opinião
+
+ES: Pregunta seria: ¿cuál es el mejor KO que habéis visto en directo?
+EN: Serious question: what's the best KO you've seen live?
+PT: Pergunta séria: qual o melhor nocaute que vocês viram ao vivo?
+
+ES: {0} acaba de callar muchas bocas. Incluida la mía
+EN: {0} just silenced a lot of people. Me included
+PT: {0} acaba de calar muita gente. Eu incluído
+
+ES: Lo de {0} hoy me ha dolido. Mañana os cuento mi opinión
+EN: What happened to {0} today hurt. I'll give you my opinion tomorrow
+PT: O que aconteceu com {0} hoje doeu. Amanhã conto minha opinião
+
+ES: {0} gana a {1}. ¿Sorpresa o se veía venir?
+EN: {0} beats {1}. Upset or did we see it coming?
+PT: {0} vence {1}. Zebra ou dava para ver?
+
+ES: {0} vs {1}. Si se da, que me pongan a narrarla, hermanitos!!
+EN: {0} vs {1}. If it happens, let me call it, brothers!!
+PT: {0} vs {1}. Se acontecer, me coloquem para narrar, irmãos!!
+
+ES: Hermanito {0}, qué carrera estás haciendo en la {1}!!
+EN: Brother {0}, what a career you're having in the {1}!!
+PT: Irmão {0}, que carreira você está fazendo na {1}!!
+
+ES: {0} se lo ha ganado. Que le den ya la oportunidad contra {1}
+EN: {0} has earned it. Give him his shot at {1} now
+PT: {0} mereceu. Deem logo a chance dele contra {1}
+
+ES: Cómo me hacen sentir las MMA. Esto no se explica, se vive!!
+EN: How MMA makes me feel. You can't explain it, you live it!!
+PT: Como o MMA me faz sentir. Isso não se explica, se vive!!
+
+ES: Escribiendo la previa del sábado. Qué ganas, hermanitos
+EN: Writing Saturday's preview. Can't wait, brothers
+PT: Escrevendo a prévia de sábado. Que vontade, irmãos
+
+ES: Gracias a todos los que seguís el canal. Somos una familia
+EN: Thanks to everyone who follows the channel. We're a family
+PT: Obrigado a todos que seguem o canal. Somos uma família
+
+ES: {0} KO {1}!! Qué noche, hermanitos!!
+EN: {0} KO {1}!! What a night, brothers!!
+PT: {0} KO {1}!! Que noite, irmãos!!
+
+ES: Hermanito {0}, enorme!! Lo de hoy no se olvida
+EN: Brother {0}, huge!! Today won't be forgotten
+PT: Irmão {0}, enorme!! Hoje não se esquece
+
+ES: Mucho ánimo a {0}. Volverá más fuerte
+EN: Hang in there, {0}. He'll come back stronger
+PT: Muita força para {0}. Vai voltar mais forte
+
+ES: Esa forma de pasar la guardia de {0} hay que estudiarla en el tatami
+EN: The way {0} passes guard has to be studied on the mats
+PT: Esse jeito de {0} passar a guarda precisa ser estudado no tatame
+
+ES: {0} contra {1}: el que gane el suelo, gana la pelea
+EN: {0} vs {1}: whoever wins on the ground wins the fight
+PT: {0} contra {1}: quem vencer no chão, vence a luta
+
+ES: Me encantaría entrenar con {0} y grabarlo para el canal
+EN: I'd love to train with {0} and film it for the channel
+PT: Adoraria treinar com {0} e gravar para o canal
+
+ES: Hoy entreno de grappling con los chicos. A darle
+EN: Grappling session with the guys today. Let's go
+PT: Hoje treino de grappling com a galera. Bora
+
+ES: Sparring duro esta mañana. El cuerpo lo nota, la cabeza lo agradece
+EN: Hard sparring this morning. The body feels it, the mind thanks it
+PT: Sparring duro hoje de manhã. O corpo sente, a cabeça agradece
+
+ES: Si tenéis una técnica que queráis ver explicada, dejadla aquí
+EN: If there's a technique you want explained, leave it here
+PT: Se tiverem uma técnica que querem ver explicada, deixem aqui
+
+ES: Qué ajuste el de {0}. Eso se entrena, no sale solo
+EN: What an adjustment from {0}. That's trained, it doesn't just happen
+PT: Que ajuste de {0}. Isso se treina, não sai sozinho
+
+ES: {0} cometió un error de base y {1} no perdonó
+EN: {0} made a basic mistake and {1} showed no mercy
+PT: {0} cometeu um erro básico e {1} não perdoou
+
+ES: Pues sí, {0} es un tipazo. Y encima pelea como pocos #MMA
+EN: Yep, {0} is a great guy. And he fights like few others #MMA
+PT: Pois é, {0} é um cara incrível. E ainda luta como poucos #MMA
+
+ES: Me consta que en la {0} ya hablan de {1} contra {2}
+EN: I'm told the {0} is already talking about {1} vs {2}
+PT: Sei que na {0} já se fala de {1} contra {2}
+
+ES: {0} lleva tiempo pidiendo su oportunidad. Ojalá llegue
+EN: {0} has been asking for his shot for a while. Hope it comes
+PT: {0} pede sua chance há tempo. Tomara que chegue
+
+ES: Creer crea realidades.
+EN: Believing creates reality.
+PT: Acreditar cria realidades.
+
+ES: Ojo al deporte nacional: hay más nivel del que se cuenta #MMA
+EN: Keep an eye on the national scene: there's more talent than people say #MMA
+PT: Atenção ao esporte nacional: tem mais nível do que se conta #MMA
+
+ES: Preparando la próxima entrevista. Viene con sorpresa
+EN: Preparing the next interview. There's a surprise coming
+PT: Preparando a próxima entrevista. Vem com surpresa
+
+ES: Enorme {0}. Se lo ha currado como nadie #MMA
+EN: Huge from {0}. He worked for it like nobody else #MMA
+PT: Enorme {0}. Ralou como ninguém #MMA
+
+ES: {0} gana a {1} en la {2}. Toda la información, en el canal
+EN: {0} beats {1} in the {2}. All the info, on the channel
+PT: {0} vence {1} na {2}. Toda a informação, no canal
+
+ES: ÚLTIMA HORA: en la {0} se habla de {1} contra {2}
+EN: BREAKING: the {0} is talking about {1} vs {2}
+PT: ÚLTIMA HORA: na {0} se fala de {1} contra {2}
+
+ES: Detrás de {0} hay una historia que poca gente conoce
+EN: Behind {0} there's a story few people know
+PT: Por trás de {0} tem uma história que pouca gente conhece
+
+ES: Dios mío lo que ha dicho {0} de {1}
+EN: My goodness what {0} said about {1}
+PT: Meu Deus o que {0} disse de {1}
+
+ES: El lado humano del MMA. Detrás de cada pelea hay una persona
+EN: The human side of MMA. Behind every fight there's a person
+PT: O lado humano do MMA. Por trás de cada luta tem uma pessoa
+
+ES: Hoy charlando en el barrio con un peleador que me ha emocionado. Pronto en el canal
+EN: Chatting in the neighbourhood today with a fighter who moved me. Soon on the channel
+PT: Hoje batendo papo no bairro com um lutador que me emocionou. Em breve no canal
+
+ES: Gracias por tanto cariño en cada entrevista. Seguimos
+EN: Thanks for so much love on every interview. We keep going
+PT: Obrigado por tanto carinho em cada entrevista. Seguimos
+
+ES: Dios mío lo de {0}
+EN: My goodness, {0}
+PT: Meu Deus, {0}
+
+ES: Mucho respeto a {0}. Perder también es parte de esto
+EN: Lots of respect to {0}. Losing is part of this too
+PT: Muito respeito a {0}. Perder também faz parte
+
+ES: ÚLTIMA HORA: {0} se impone a {1}
+EN: BREAKING: {0} beats {1}
+PT: ÚLTIMA HORA: {0} se impõe a {1}
+
+ES: {0} es como un nueve de los de antes: no perdona
+EN: {0} is like an old-school striker: he never misses
+PT: {0} é como um centroavante das antigas: não perdoa
+
+ES: {0} contra {1} sería una final de las que se recuerdan
+EN: {0} vs {1} would be one of those finals people remember
+PT: {0} contra {1} seria uma final daquelas que ficam
+
+ES: Como morado de BJJ: si {0} lleva a {1} al suelo, cuidado
+EN: As a BJJ purple belt: if {0} takes {1} down, watch out
+PT: Como faixa roxa de BJJ: se {0} levar {1} para o chão, cuidado
+
+ES: Hoy rodando en el tatami. El morado pesa, pero se disfruta
+EN: Rolling on the mats today. The purple belt weighs, but it's fun
+PT: Hoje rolando no tatame. A roxa pesa, mas é bom
+
+ES: Domingo de fútbol y por la noche velada. Plan perfecto
+EN: Football on Sunday and a fight night later. Perfect plan
+PT: Domingo de futebol e à noite evento. Plano perfeito
+
+ES: Ni el fútbol me tiene tan enganchado como las MMA últimamente
+EN: Not even football has me as hooked as MMA lately
+PT: Nem o futebol me prende tanto quanto o MMA ultimamente
+
+ES: Lo de {0} ha sido un golazo en el último minuto
+EN: What {0} did was a last-minute screamer
+PT: O que {0} fez foi um golaço no último minuto
+
+ES: {0} lo tenía y se le escapó. Como un penalti fallado
+EN: {0} had it and let it slip. Like a missed penalty
+PT: {0} tinha nas mãos e deixou escapar. Como um pênalti perdido
+
 ES: {0} contra {1}: lo que de verdad nos dejó la pelea
 EN: {0} vs {1}: what the fight really left us
 PT: {0} contra {1}: o que a luta realmente deixou

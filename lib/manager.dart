@@ -1542,6 +1542,8 @@ Manager({
     _simulateNpcRankedFights();
     // Post NPC ocasional
     if (Random().nextInt(100) < 20) _generateNpcPosts();
+    // Los creadores reales tuitean lo suyo, no solo sus vídeos.
+    if (_rng.nextInt(100) < 35) _tuitDeCreador();
     // Oferta KOTS — solo si no hay evento pendiente ni pelea firmada
     if (pendingEvent == null && _eventCooldown == 0 && scheduledFight == null && isProfessional) {
       tryGenerateKotsOffer();
@@ -17501,6 +17503,34 @@ Manager({
     } else if (t.titulo && t.interes >= 0.4 && _rng.nextInt(100) < 40) {
       _postDeMmarc(fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.mmarc.pelea', [t.a, t.b]));
     }
+    // Y otro creador reacciona a la pelea (quien gana primero).
+    final bool pelea = t.tipo == 'tuPelea' || !t.tipo.startsWith('tu');
+    if (pelea && t.b.isNotEmpty && t.interes >= 0.12 && _rng.nextInt(100) < 35) {
+      final List<Creador> otros = [for (final c in kCreadores) if (c.id != kCreadorMmarc) c];
+      final Creador c = otros[_rng.nextInt(otros.length)];
+      final (String g, String p) = t.tipo == 'tuPelea' && !t.gana ? (t.b, t.a) : (t.a, t.b);
+      _tuitDe(c, fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.${c.id}.reaccion', [g, p, t.liga]));
+    }
+  }
+
+  /// Un tuit de un creador real (lib/creadores.dart), Zurawski incluido: lo
+  /// que opina de un campeón y su aspirante, o lo de su día.
+  void _tuitDeCreador() {
+    final Creador c = kCreadores[_rng.nextInt(kCreadores.length)];
+    final List<(String, String, String, int, int)> cint = mundoDeVideos.cinturones;
+    final List<(String, String, String, int, int)> conAspirante = [for (final x in cint) if (x.$2.isNotEmpty) x];
+    final bool nombra = conAspirante.isNotEmpty && _rng.nextInt(100) < 60;
+    final (String, String, String, int, int)? x = nombra ? conAspirante[_rng.nextInt(conAspirante.length)] : null;
+    final String texto = x == null
+        ? fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.${c.id}.dia',
+            [cint.isNotEmpty ? cint.first.$3 : 'UFA'])
+        : fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.${c.id}.normal', [x.$1, x.$2, x.$3]);
+    _tuitDe(c, texto);
+  }
+
+  void _tuitDe(Creador c, String texto) {
+    if (texto.isEmpty) return;
+    _addPost(author: c.nombreX, handle: c.handleX, content: texto, seguidoresAutor: c.seguidoresX);
   }
 
   void _postDeMmarc(String texto) {
