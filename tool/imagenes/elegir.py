@@ -33,8 +33,11 @@ def buenas(prefijo):
 
 def main():
     DESTINO.mkdir(parents=True, exist_ok=True)
-    hay_anchas = bool(buenas('ancha'))
-    prefijos = ('escena_', 'persona_', 'cara_', 'streamer_', 'fondo_', 'peleador_') + (('cabecera_',) if hay_anchas else ())
+    # Los canales inventados de Tubo se quitaron (diciembre de 2026): ya no se
+    # hacen sus cabeceras ni la cara de Kiko. Solo quedan los creadores reales,
+    # con sus imágenes en assets/canales/.
+    hay_anchas = False
+    prefijos = ('escena_', 'persona_', 'cara_', 'streamer_', 'fondo_', 'peleador_')
     for viejo in DESTINO.glob('*.webp'):
         if viejo.name.startswith(prefijos):
             viejo.unlink()
@@ -55,13 +58,6 @@ def main():
             x = (im.width - lado) // 2
             im = im.crop((x, 0, x + lado, lado)).resize((256, 256), Image.LANCZOS)
             im.save(DESTINO / f'{nombre}_{i}.webp', 'WEBP', quality=80, method=6)
-    # Kiko, el que reacciona en directo, es siempre el mismo.
-    for f in buenas('streamer')[:1]:
-        im = Image.open(f).convert('RGB')
-        lado = min(im.size)
-        x = (im.width - lado) // 2
-        im.crop((x, 0, x + lado, lado)).resize((256, 256), Image.LANCZOS).save(
-            DESTINO / 'persona_kiko.webp', 'WEBP', quality=80, method=6)
     if hay_anchas:
         cabeceras()
     cuentas_dart(cuentas)

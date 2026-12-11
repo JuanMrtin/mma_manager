@@ -56,7 +56,7 @@ class FotoDeMmarc extends StatelessWidget {
       decoration: const BoxDecoration(
         shape: BoxShape.circle,
         gradient: LinearGradient(colors: [Color(0xFFFF4A2E), Color(kColorMmarc), Color(0xFF7A0400)]),
-        boxShadow: [BoxShadow(color: Color(0x99000000), blurRadius: 10, offset: Offset(0, 3))],
+        boxShadow: [BoxShadow(color: Color(0x99000000), offset: Offset(0, 3))], // dura: sale en cada miniatura
       ),
       child: foto,
     );
@@ -81,16 +81,6 @@ const _Marca _kEmblemaMmarc = _Marca(Icons.play_arrow_rounded, _Trama.rayas);
 
 const Map<String, _Marca> _kMarcas = {
   kIdMmarc: _kEmblemaMmarc,
-  'sala': _Marca(Icons.analytics_outlined, _Trama.rejilla),
-  'rincon': _Marca(Icons.newspaper, _Trama.rayas),
-  'grada': _Marca(Icons.stadium, _Trama.rayos),
-  'reja': _Marca(Icons.fence, _Trama.red),
-  'datos': _Marca(Icons.bar_chart_rounded, _Trama.barras),
-  'diez': _Marca(Icons.timer_outlined, _Trama.rayas),
-  'lab': _Marca(Icons.science_outlined, _Trama.puntos),
-  'kiko': _Marca(Icons.mic_rounded, _Trama.rayos),
-  'historias': _Marca(Icons.auto_stories_outlined, _Trama.puntos),
-  'tecnica': _Marca(Icons.sports_martial_arts, _Trama.red),
 };
 
 _Marca _marcaDe(Canal c) => _kMarcas[c.id] ?? const _Marca(Icons.sports_mma, _Trama.red);
@@ -125,7 +115,7 @@ class FotoDeCreador extends StatelessWidget {
         shape: BoxShape.circle,
         gradient: LinearGradient(
             colors: [Color.lerp(color, Colors.white, 0.3)!, color, Color.lerp(color, Colors.black, 0.5)!]),
-        boxShadow: const [BoxShadow(color: Color(0x99000000), blurRadius: 10, offset: Offset(0, 3))],
+        boxShadow: const [BoxShadow(color: Color(0x99000000), offset: Offset(0, 3))], // dura: sale en cada miniatura
       ),
       child: foto,
     );
@@ -144,7 +134,6 @@ class AvatarDeCanal extends StatelessWidget {
     if (canal.esMmarc) return FotoDeMmarc(tam: tam);
     final Creador? creador = canal.real ? creadorDelCanal(canal.id) : null;
     if (creador != null) return FotoDeCreador(creador, tam: tam);
-    if (kCanalesDePersona.contains(canal.id)) return CaraDePersona(canal.nombre, tam: tam, color: Color(canal.color), ruta: 'assets/imagenes/persona_${canal.id}.webp');
     return SizedBox(
       width: tam,
       height: tam,
@@ -153,10 +142,6 @@ class AvatarDeCanal extends StatelessWidget {
     );
   }
 }
-
-/// Los canales que son una persona y salen con su cara (el que reacciona en
-/// directo); los demás son una marca y llevan su logo.
-const Set<String> kCanalesDePersona = {'kiko'};
 
 /// El peleador de una miniatura o de una cabecera: el protagonista, o uno
 /// que sale de [semilla] si el vídeo no habla de nadie.

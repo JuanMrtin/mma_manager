@@ -347,4 +347,18 @@ void main() {
       expect(_prohibido.hasMatch(t), isFalse, reason: t);
     }
   });
+
+  test('una partida de antes pierde los vídeos de los canales inventados', () {
+    Video de(String canal, int n) => Video(
+        numero: n, canal: canal, tipo: 'lista', titulo: 'T', miniatura: 'M', descripcion: 'D',
+        protagonista: '', segundos: 600, dia: 10, objetivo: 1000, sobreTi: false, semilla: n);
+    final Tubo viejo = Tubo()
+      ..videos = [de('kiko', 1), de('sinlimites', 2), de('lab', 3)]
+      ..suscripciones = {'kiko', 'sinlimites'};
+    viejo.suscriptores.addAll({'kiko': 744000, 'sinlimites': 28800});
+    final Tubo t = Tubo.fromJson(viejo.toJson());
+    expect(t.videos.map((v) => v.canal), ['sinlimites']);
+    expect(t.suscripciones, {'sinlimites'});
+    expect(t.suscriptores.keys, ['sinlimites']);
+  });
 }

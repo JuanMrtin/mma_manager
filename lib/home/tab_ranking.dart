@@ -465,9 +465,6 @@ extension _TabRanking on _HomeScreenState {
       cut: AppCut.hero,
       padding: const EdgeInsets.all(14),
       border: AppColors.gold.withValues(alpha: 0.55),
-      // El campeón, con su cara.
-      fotoRuta: rutaDeCaraDePeleador(c.fighterName),
-      fotoAncho: 0.42,
       onTap: ficha == null ? null : () => _abrirFichaPeleador(ficha, liga),
       child: Row(children: [
         const Icon(Icons.emoji_events, color: AppColors.gold, size: 36),
@@ -507,7 +504,8 @@ extension _TabRanking on _HomeScreenState {
             child: Tx(p.rank > 15 ? 'NR' : '#${p.rank}',
                 style: AppTheme.stat(size: 15, color: soyYo ? AppTheme.skin.ink : AppColors.muted)),
           ),
-          CaraDePersona(p.name, tam: 32, color: soyYo ? AppTheme.skin.ink : AppColors.silver, peleador: true),
+          // Sin foto: las caras se repiten entre tantos peleadores. Sus iniciales.
+          _Iniciales(p.name, color: soyYo ? AppTheme.skin.ink : AppColors.silver),
           const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -600,4 +598,33 @@ extension _TabRanking on _HomeScreenState {
       ),
     ]);
   }
+}
+
+/// Las iniciales de un peleador en un círculo (nombre y primer apellido).
+class _Iniciales extends StatelessWidget {
+  final String nombre;
+  final Color color;
+  const _Iniciales(this.nombre, {required this.color});
+
+  static String de(String nombre) {
+    final List<String> partes =
+        nombre.split(RegExp(r'\s+')).where((x) => x.isNotEmpty && RegExp(r'\p{L}', unicode: true).hasMatch(x[0])).toList();
+    if (partes.isEmpty) return '?';
+    final String a = partes.first.characters.first;
+    final String b = partes.length > 1 ? partes[1].characters.first : '';
+    return (a + b).toUpperCase();
+  }
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: 32,
+        height: 32,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: color.withValues(alpha: 0.12),
+          border: Border.all(color: color.withValues(alpha: 0.45)),
+        ),
+        child: Text(de(nombre), style: AppTheme.display(size: 13, color: color, spacing: 0.4)),
+      );
 }

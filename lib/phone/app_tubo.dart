@@ -218,6 +218,9 @@ class _AppTuboState extends State<AppTubo> {
               ? _Vacio(_filtro)
               : ListView.builder(
                   key: const Key('listaTubo'),
+                  // Las de más abajo se preparan antes de llegar: al deslizar
+                  // ya están pintadas.
+                  cacheExtent: 1400,
                   padding: EdgeInsets.only(bottom: 24 + MediaQuery.paddingOf(context).bottom),
                   itemCount: n,
                   itemBuilder: (context, i) {
@@ -525,7 +528,7 @@ class _PaginaVideoState extends State<PaginaVideo> {
     return Scaffold(
       key: const Key('paginaVideo'),
       backgroundColor: VideoColors.fondo,
-      body: SafeArea(child: CustomScrollView(slivers: [
+      body: SafeArea(child: CustomScrollView(cacheExtent: 1400, slivers: [
         SliverToBoxAdapter(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             // El reproductor: la miniatura con los mandos.
@@ -856,7 +859,7 @@ class _PaginaCanalState extends State<PaginaCanal> {
     return Scaffold(
       key: const Key('paginaCanal'),
       backgroundColor: VideoColors.fondo,
-      body: SafeArea(child: CustomScrollView(slivers: [
+      body: SafeArea(child: CustomScrollView(cacheExtent: 1400, slivers: [
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),

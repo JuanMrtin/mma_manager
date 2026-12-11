@@ -34,6 +34,7 @@ ROPA_M = ['black blazer', 'white blouse', 'grey turtleneck sweater', 'denim jack
 ESCENA = (1024, 576)
 CUADRADO = (768, 768)
 ANCHA = (1280, 512)
+RECORTE = (832, 1024)
 
 
 def encargos():
@@ -102,6 +103,19 @@ def encargos():
                   f'wearing black open-finger MMA gloves, {poses[i % 4]}, confident look at the camera, head and shoulders '
                   f'fully in frame with space above the head, dark arena background with spotlights and rim light, '
                   f'85mm photography, sharp focus, detailed skin', CUADRADO, 1400 + i))
+    # Los peleadores recortados de las miniaturas de Tubo: sobre verde liso,
+    # que `recortes.py` quita. De cintura para arriba y con aire alrededor.
+    # De la 14 en adelante, el verde pedido con más fuerza: a las primeras les
+    # salía a veces gris o apagado (recortes.py las descarta).
+    for i in range(30):
+        g = GENTES[(i + 5) % 8]
+        verde = ('isolated on a flat uniform pure bright green chroma key background' if i < 14 else
+                 'in front of a solid saturated pure green screen #00ff00 that fills the whole background, no gradient, no vignette, no grey')
+        l.append((f'recorte_{i}', f'waist up studio portrait of a {g} male MMA fighter, shirtless, muscular, '
+                  f'wearing black open-finger MMA gloves and black shorts, {poses[(i + 1) % 4]}, intense confident look at the camera, '
+                  f'whole head and both arms inside the frame with empty space around him, centered, '
+                  f'{verde}, even soft studio lighting, '
+                  f'85mm photography, sharp focus, detailed skin', RECORTE, 1600 + i))
     for i in range(6):
         l.append((f'ancha_{i}', f'wide panoramic photograph of a mixed martial arts arena interior, octagon cage lit by spotlights, '
                   f'smoke, crowd silhouettes in the dark, moody, {FOTO}', ANCHA, 1500 + i))
@@ -128,7 +142,9 @@ def main():
     pipe.vae.enable_tiling()
     t0 = time.time()
     for nombre, prompt, (w, h), semilla in lista:
-        img = pipe(prompt=prompt, negative_prompt=NEGATIVO, width=w, height=h, num_inference_steps=26,
+        neg = NEGATIVO + (', green skin, green gloves, green shorts, green light on the body, shadow on the background, '
+                          'cropped head, cropped arms' if nombre.startswith('recorte_') else '')
+        img = pipe(prompt=prompt, negative_prompt=neg, width=w, height=h, num_inference_steps=26,
                    guidance_scale=6.5, generator=torch.Generator('cpu').manual_seed(semilla)).images[0]
         img.save(SALIDA / f'{nombre}.png')
         print(nombre, f'{time.time() - t0:.0f}s', flush=True)

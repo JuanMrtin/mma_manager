@@ -2,14 +2,18 @@
 // (el jugador, diciembre de 2026: "que sean más parecidas a las de YouTube").
 // Lo que las hace reconocibles: la cara del peleador enorme y recortada sobre
 // un brillo de color, letras gordas con contorno negro y una palabra en una
-// caja de color, la flecha y el círculo rojos, el «VS» partido en diagonal de
+// caja de color, la flecha roja, el «VS» partido en diagonal de
 // las previas, el «TOP» gigante de las listas, la franja de última hora y la
 // foto en blanco y negro de las historias. Todo con colores más vivos que la
 // foto de partida (`_kViveza`).
 //
 // Cada vídeo elige su molde por su tipo (`_moldeDe`) y su semilla, así que el
-// mismo vídeo se ve siempre igual. Se pinta una vez: va dentro de un
-// RepaintBoundary y nada se anima.
+// mismo vídeo se ve siempre igual. Para que Tubo vaya fluido al deslizar, nada
+// de filtros, desenfoques ni capas al pintar: el color de miniatura y el brillo
+// de cada peleador vienen ya hechos en sus imágenes (tool/imagenes/recortes.py),
+// el de la foto de fondo se aplica al dibujarla y las sombras son duras.
+// Medido (versión de medida de Windows, diciembre de 2026): guardarlas como
+// imagen con toImageSync costaba más que pintarlas así, no volver a eso.
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -21,6 +25,7 @@ import '../traduccion/traducir.dart';
 import '../videos.dart';
 import 'canal_ui.dart';
 import 'imagenes_apps.dart';
+import 'recortes_datos.dart';
 import 'tx.dart';
 
 /// Cómo se compone cada miniatura.
@@ -34,7 +39,7 @@ enum _Molde {
   /// El «TOP» gigante y un podio de tres caras.
   top,
 
-  /// La foto con el círculo y la flecha rojos: mira aquí.
+  /// La técnica: como la cara, con más sitio para las letras.
   tecnica,
 
   /// La franja roja de última hora sobre la cara.
@@ -126,22 +131,24 @@ class Miniatura extends StatelessWidget {
 
   // ── Los moldes ─────────────────────────────────────────────────────────
 
-  /// La cara del peleador a la derecha, las letras a la izquierda. También la
-  /// técnica (círculo y flecha en vez de cara), la noticia (franja roja) y la
+  /// El peleador a la derecha, recortado con su contorno blanco, y las letras
+  /// a la izquierda. También la técnica, la noticia (franja roja) y la
   /// historia (en blanco y negro).
   List<Widget> _cara(BuildContext context, Video v, Canal c, Color acento, String texto, _Molde molde, double w, double h) {
     final bool gris = molde == _Molde.historia;
-    final bool conCara = molde != _Molde.tecnica;
-    final String quien = peleadorDeLaImagen(v.protagonista, v.semilla);
-    final Color brillo = gris ? Colors.white : Color.lerp(acento, Colors.white, 0.15)!;
-    final bool flecha = molde == _Molde.cara && v.semilla % 3 == 0;
-    final double ancho = w * (conCara ? 0.54 : 0.6);
+    final Color brillo = gris ? Colors.white : Color.lerp(acento, Colors.white, 0.2)!;
+    final bool espejo = v.semilla % 5 == 1;
+    final _Pose? pose = _Pose.de(peleadorDeLaImagen(v.protagonista, v.semilla), alto: h * 1.04, w: w, h: h, espejo: espejo,
+        derecha: w * 0.03, arriba: h * 0.05);
+    // La flecha, en algunas: de las letras a la cara.
+    final bool flecha = pose != null && molde == _Molde.cara && v.semilla % 3 == 0;
+    // Nada de círculos en la cara (el jugador, diciembre de 2026: no pegan).
+    final double ancho = w * (molde == _Molde.tecnica ? 0.56 : 0.54);
     return [
-      _Foto(
-        FotoDeEscena(escenaDelVideo(v), v.protagonista.isEmpty ? v.semilla : '${v.protagonista}·${v.tipo}',
-            color: gris ? null : acento, espejo: v.semilla.isOdd),
-        gris: gris,
-      ),
+      _Escena(escenaDelVideo(v), v.protagonista.isEmpty ? v.semilla : '${v.protagonista}·${v.tipo}',
+          color: gris ? null : acento, espejo: v.semilla.isOdd, gris: gris),
+      // El fondo, apagado: lo que manda es el peleador.
+      ColoredBox(color: Colors.black.withValues(alpha: 0.3)),
       if (c.esMmarc)
         // Su nombre de fondo, enorme y apenas visible.
         Positioned(
@@ -155,21 +162,18 @@ class Miniatura extends StatelessWidget {
           gradient: LinearGradient(colors: [Colors.black.withValues(alpha: 0.72), Colors.black.withValues(alpha: 0)], stops: const [0.25, 0.68]),
         ),
       ),
-      if (conCara)
-        Positioned(
-          right: w * 0.01,
-          top: h * 0.02,
-          bottom: 0,
-          width: h * 0.98,
-          child: _CaraRecortada(quien, brillo: brillo, gris: gris, espejo: v.semilla % 5 == 1),
-        ),
-      if (molde == _Molde.tecnica) Positioned.fill(child: CustomPaint(painter: _Circulo(Offset(w * 0.69, h * 0.46), w * 0.14, h * 0.25, w))),
-      if (flecha || molde == _Molde.tecnica)
+      if (pose != null) ...[
+        _Halo(pose, color: brillo),
+        Positioned.fromRect(rect: pose.caja, child: _Figura(pose, brillo: brillo, gris: gris)),
+      ],
+      if (flecha)
         Positioned.fill(
           child: CustomPaint(
-            painter: molde == _Molde.tecnica
-                ? _Flecha(Offset(w * 0.4, h * 0.2), Offset(w * 0.54, h * 0.36), w)
-                : _Flecha(Offset(w * 0.46, h * 0.18), Offset(w * 0.6, h * 0.36), w),
+            painter: _Flecha(
+              Offset(pose.cabeza.dx - w * 0.22, max(h * 0.1, pose.cabeza.dy - h * 0.16)),
+              Offset(pose.cabeza.dx - pose.radioCabeza * 1.35, pose.cabeza.dy),
+              w,
+            ),
           ),
         ),
       if (molde == _Molde.historia)
@@ -195,12 +199,18 @@ class Miniatura extends StatelessWidget {
   /// Los dos, partidos en diagonal: rojo contra azul y el «VS» en medio.
   List<Widget> _vs(BuildContext context, Video v, Canal c, String texto, double w, double h) {
     final String a = peleadorDeLaImagen(v.protagonista, v.semilla);
-    final String b = v.rival.isEmpty ? '#${v.semilla % 991}' : v.rival;
+    // Que no salgan dos iguales: si al rival le toca el mismo recorte, otro.
+    String b = v.rival.isEmpty ? '#${v.semilla % 991}' : v.rival;
+    for (int i = 1; i < 6 && recorteDePeleador(b) == recorteDePeleador(a); i++) {
+      b = '$b·$i';
+    }
     final bool sinTexto = texto == 'VS' || texto.isEmpty;
+    final _Pose? pa = _Pose.de(a, alto: h * 1.02, w: w, h: h, espejo: false, centroX: w * 0.25, arriba: h * 0.06);
+    final _Pose? pb = _Pose.de(b, alto: h * 1.02, w: w, h: h, espejo: true, centroX: w * 0.75, arriba: h * 0.06);
     return [
       const ColoredBox(color: Color(0xFF0B0B10)),
-      ClipPath(clipper: const _Mitad(izquierda: true), child: _Lado(a, color: _kRojo, espejo: false)),
-      ClipPath(clipper: const _Mitad(izquierda: false), child: _Lado(b, color: _kAzul, espejo: true)),
+      ClipPath(clipper: const _Mitad(izquierda: true), child: _Lado(pa, color: _kRojo, izquierda: true)),
+      ClipPath(clipper: const _Mitad(izquierda: false), child: _Lado(pb, color: _kAzul, izquierda: false)),
       Positioned.fill(child: CustomPaint(painter: _Corte(w))),
       Align(
         alignment: const Alignment(0.0, -0.12),
@@ -217,14 +227,27 @@ class Miniatura extends StatelessWidget {
     ];
   }
 
-  /// El «TOP» gigante a la izquierda y el podio de tres caras a la derecha.
+  /// El «TOP» gigante a la izquierda y el podio de tres a la derecha, cada uno
+  /// con su puesto junto a la cabeza.
   List<Widget> _top(BuildContext context, Video v, Canal c, Color acento, String texto, double w, double h) {
     final RegExpMatch? m = RegExp(r'^TOP\s*(\d+)$').firstMatch(texto);
-    final String n1 = peleadorDeLaImagen(v.protagonista, v.semilla);
-    final String n2 = '#${(v.semilla ~/ 7) % 983}', n3 = '#${(v.semilla ~/ 13) % 977}';
+    final List<String> nombres = [peleadorDeLaImagen(v.protagonista, v.semilla)];
+    // Tres distintos.
+    for (int i = 0; nombres.length < 3 && i < 40; i++) {
+      final String n = '#${(v.semilla ~/ 7 + i * 31) % 983}';
+      if (!nombres.any((x) => recorteDePeleador(x) == recorteDePeleador(n))) nombres.add(n);
+    }
+    while (nombres.length < 3) {
+      nombres.add('#${nombres.length}');
+    }
+    const Color plata = Color(0xFFCFD8DC), bronce = Color(0xFFD08A4E);
+    final _Pose? p2 = _Pose.de(nombres[1], alto: h * 0.7, w: w, h: h, espejo: false, centroX: w * 0.53, arriba: h * 0.32);
+    final _Pose? p3 = _Pose.de(nombres[2], alto: h * 0.7, w: w, h: h, espejo: true, centroX: w * 0.91, arriba: h * 0.32);
+    final _Pose? p1 = _Pose.de(nombres[0], alto: h * 0.96, w: w, h: h, espejo: v.semilla.isOdd, centroX: w * 0.72, arriba: h * 0.08);
+    final double t1 = h * 0.2, t2 = h * 0.16;
     return [
-      _Foto(FotoDeEscena(escenaDelVideo(v), v.semilla, color: acento, espejo: v.semilla.isOdd)),
-      ColoredBox(color: Colors.black.withValues(alpha: 0.45)),
+      _Escena(escenaDelVideo(v), v.semilla, color: acento, espejo: v.semilla.isOdd),
+      ColoredBox(color: Colors.black.withValues(alpha: 0.5)),
       DecoratedBox(
         decoration: BoxDecoration(
           gradient: RadialGradient(
@@ -234,25 +257,28 @@ class Miniatura extends StatelessWidget {
           ),
         ),
       ),
-      // El podio: el segundo y el tercero detrás, el primero delante.
-      Positioned(right: w * 0.3, bottom: 0, width: h * 0.62, height: h * 0.72, child: _CaraRecortada(n2, brillo: const Color(0xFFCFD8DC))),
-      Positioned(right: -w * 0.02, bottom: 0, width: h * 0.62, height: h * 0.72, child: _CaraRecortada(n3, brillo: const Color(0xFFD08A4E), espejo: true)),
-      Positioned(right: w * 0.1, bottom: 0, width: h * 0.9, height: h * 0.98, child: _CaraRecortada(n1, brillo: _kAmarillo)),
-      // Los puestos, al lado de cada cabeza y no encima.
-      Positioned(right: w * 0.37, top: h * 0.08, child: _Puesto(1, tam: h * 0.2)),
-      Positioned(right: w * 0.5, top: h * 0.4, child: _Puesto(2, tam: h * 0.16)),
-      Positioned(right: w * 0.02, top: h * 0.3, child: _Puesto(3, tam: h * 0.16)),
+      // El segundo y el tercero detrás, el primero delante; el puesto, en el
+      // hombro de fuera de cada uno.
+      for (final (_Pose? p, Color col, int n, double t) in [(p2, plata, 2, t2), (p3, bronce, 3, t2), (p1, _kAmarillo, 1, t1)])
+        if (p != null) ...[
+          Positioned.fromRect(rect: p.caja, child: _Figura(p, brillo: col)),
+          Positioned(
+            left: (n == 3 ? p.cabeza.dx + p.radioCabeza * 0.9 : p.cabeza.dx - p.radioCabeza * 0.9 - t).clamp(0.0, w - t),
+            top: p.cabeza.dy + p.radioCabeza * 0.7,
+            child: _Puesto(n, tam: t),
+          ),
+        ],
       Positioned(left: w * 0.035, top: w * 0.035, child: _Firma(c, tam: h * 0.22)),
       Positioned(
         left: w * 0.045,
         bottom: h * 0.07,
-        width: w * 0.42,
+        width: w * 0.36,
         child: m != null
             ? Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                 _Contorno('TOP', tam: h * 0.17, color: Colors.white),
                 _Contorno(m.group(1)!, tam: h * 0.44, color: _kAmarillo),
               ])
-            : _Rotulo(texto, ancho: w * 0.42, base: w * 0.11, semilla: v.semilla, acento: acento, maxLineas: 3),
+            : _Rotulo(texto, ancho: w * 0.36, base: w * 0.1, semilla: v.semilla, acento: acento, maxLineas: 3),
       ),
     ];
   }
@@ -304,90 +330,175 @@ class Miniatura extends StatelessWidget {
 
 // ── LAS PIEZAS ─────────────────────────────────────────────────────────────
 
-/// Una foto con el color de miniatura (o de archivo, en gris).
-class _Foto extends StatelessWidget {
-  final Widget child;
-  final bool gris;
-  const _Foto(this.child, {this.gris = false});
-
-  @override
-  Widget build(BuildContext context) => ColorFiltered(colorFilter: ColorFilter.matrix(gris ? _kArchivo : _kViveza), child: child);
-}
-
-/// La cara de un peleador como recortada: se funde por los bordes sobre un
-/// brillo de color, como el recorte de una miniatura de verdad.
-class _CaraRecortada extends StatelessWidget {
-  final String nombre;
-  final Color brillo;
-  final bool gris;
+/// La foto de fondo con el color de miniatura (o de archivo, en gris) y el
+/// velo del color del canal. El color se pone al dibujar la foto (en su
+/// pintura), no con una capa aparte: no cuesta nada al deslizar.
+class _Escena extends StatelessWidget {
+  final Escena escena;
+  final Object clave;
+  final Color? color;
   final bool espejo;
-  const _CaraRecortada(this.nombre, {required this.brillo, this.gris = false, this.espejo = false});
+  final bool gris;
+  const _Escena(this.escena, this.clave, {this.color, this.espejo = false, this.gris = false});
 
   @override
   Widget build(BuildContext context) {
+    final double dpr = MediaQuery.devicePixelRatioOf(context);
     return LayoutBuilder(builder: (context, caja) {
-      final Widget foto = imagenDeApp(context, rutaDeCaraDePeleador(nombre),
-          ancho: caja.maxWidth, alto: caja.maxHeight, alignment: Alignment.topCenter);
-      return Stack(fit: StackFit.expand, children: [
-        DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: RadialGradient(
-              center: const Alignment(0, -0.15),
-              radius: 0.62,
-              colors: [brillo.withValues(alpha: 0.7), brillo.withValues(alpha: 0)],
-            ),
+      final int ancho = (caja.maxWidth * dpr).round().clamp(32, 1600);
+      final Widget foto = DecoratedBox(
+        decoration: BoxDecoration(
+          color: const Color(0xFF15151A),
+          image: DecorationImage(
+            image: ResizeImage(AssetImage(rutaDeEscena(escena, clave)), width: ancho),
+            fit: BoxFit.cover,
+            filterQuality: FilterQuality.medium,
+            colorFilter: ColorFilter.matrix(gris ? _kArchivo : _kViveza),
           ),
         ),
-        ShaderMask(
-          blendMode: BlendMode.dstIn,
-          // Opaca en el centro y nada en los bordes: no se ve el cuadrado de
-          // la foto.
-          shaderCallback: (r) => RadialGradient(
-            center: const Alignment(0, -0.12),
-            radius: 0.5 * r.width / r.shortestSide,
-            colors: const [Colors.white, Colors.white, Colors.transparent],
-            stops: const [0, 0.62, 1],
-          ).createShader(r),
-          child: _Foto(espejo ? Transform.flip(flipX: true, child: foto) : foto, gris: gris),
-        ),
+      );
+      return Stack(fit: StackFit.expand, children: [
+        espejo ? Transform.flip(flipX: true, child: foto) : foto,
+        if (color case final Color c)
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [c.withValues(alpha: 0.42), c.withValues(alpha: 0.0)],
+                stops: const [0, 0.7],
+              ),
+            ),
+          ),
       ]);
     });
   }
 }
 
-/// Medio «VS»: la cara de uno, con su color por encima.
-class _Lado extends StatelessWidget {
-  final String nombre;
-  final Color color;
+/// Dónde va un peleador recortado en la miniatura: su caja y su cabeza.
+class _Pose {
+  /// El recorte (assets/imagenes/recorte_N.webp).
+  final int n;
+  final Rect caja;
   final bool espejo;
-  const _Lado(this.nombre, {required this.color, required this.espejo});
+
+  /// El centro de la cara y su radio aproximado, en la miniatura.
+  final Offset cabeza;
+  final double radioCabeza;
+  const _Pose(this.n, this.caja, this.espejo, this.cabeza, this.radioCabeza);
+
+  /// El recorte de [nombre] con el peleador de [alto] de alto, pegado a la
+  /// derecha (a [derecha] del borde) o centrado en [centroX]. La caja es algo
+  /// mayor: la imagen lleva aire para el brillo (`kMargenRecorte`). Null si no
+  /// hay recortes.
+  static _Pose? de(String nombre,
+      {required double alto, required double w, required double h, required bool espejo, double? derecha, double? centroX, required double arriba}) {
+    final int n = recorteDePeleador(nombre);
+    if (n < 0) return null;
+    final (double prop, double cx, double cy) = kRecortes[n];
+    final double margen = alto * kMargenRecorte;
+    final double altoTotal = alto + margen;
+    final double anchoTotal = altoTotal * prop;
+    final double anchoPeleador = anchoTotal - 2 * margen;
+    final double izquierda = centroX != null ? centroX - anchoPeleador / 2 : w - (derecha ?? 0) - anchoPeleador;
+    final Rect caja = Rect.fromLTWH(izquierda - margen, arriba - margen, anchoTotal, altoTotal);
+    final double fx = espejo ? 1 - cx : cx;
+    return _Pose(n, caja, espejo, Offset(caja.left + fx * anchoTotal, caja.top + cy * altoTotal), alto * 0.085);
+  }
+}
+
+/// El peleador recortado, con el contorno blanco que ya trae la imagen.
+class _Figura extends StatelessWidget {
+  final _Pose pose;
+  final Color brillo;
+  final bool gris;
+  const _Figura(this.pose, {required this.brillo, this.gris = false});
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, caja) {
-      final Widget foto = imagenDeApp(context, rutaDeCaraDePeleador(nombre),
-          ancho: caja.maxWidth * 0.62, alto: caja.maxHeight, alignment: Alignment.topCenter);
-      return Stack(fit: StackFit.expand, children: [
-        ColoredBox(color: Color.lerp(color, Colors.black, 0.55)!),
-        Align(
-          alignment: espejo ? const Alignment(0.9, 1) : const Alignment(-0.9, 1),
-          child: SizedBox(
-            width: caja.maxWidth * 0.62,
-            height: caja.maxHeight,
-            child: _Foto(espejo ? Transform.flip(flipX: true, child: foto) : foto),
-          ),
-        ),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: espejo ? Alignment.centerRight : Alignment.centerLeft,
-              end: espejo ? Alignment.centerLeft : Alignment.centerRight,
-              colors: [color.withValues(alpha: 0.05), color.withValues(alpha: 0.55)],
+    // Las dos imágenes vienen hechas (tool/imagenes/recortes.py): el peleador
+    // con su color de miniatura y su brillo ya difuminado, que solo se tiñe.
+    // Nada de filtros ni desenfoques al pintar.
+    final double w = pose.caja.width, h = pose.caja.height;
+    final Widget luz = imagenDeApp(context, 'assets/imagenes/brillo_${pose.n}.webp',
+        ancho: w / 2, alto: h, fit: BoxFit.fill, color: brillo.withValues(alpha: 0.9), modo: BlendMode.srcIn);
+    // En gris, con una matriz al dibujarla (respeta lo transparente; el modo
+    // de mezcla «saturation» pintaba una caja gris alrededor).
+    final double dpr = MediaQuery.devicePixelRatioOf(context);
+    final Widget img = gris
+        ? DecoratedBox(
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: ResizeImage(AssetImage('assets/imagenes/recorte_${pose.n}.webp'), width: (w * dpr).round().clamp(32, 1600)),
+                fit: BoxFit.fill,
+                filterQuality: FilterQuality.medium,
+                colorFilter: ColorFilter.matrix(_kArchivo),
+              ),
             ),
+          )
+        : imagenDeApp(context, 'assets/imagenes/recorte_${pose.n}.webp', ancho: w, alto: h, fit: BoxFit.fill);
+    final Widget figura = Stack(fit: StackFit.expand, children: [
+      SizedBox(width: w, height: h, child: luz),
+      img,
+    ]);
+    return pose.espejo ? Transform.flip(flipX: true, child: figura) : figura;
+  }
+}
+
+/// La luz de color detrás de la cabeza del peleador.
+class _Halo extends StatelessWidget {
+  final _Pose pose;
+  final Color color;
+  const _Halo(this.pose, {required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    final double r = pose.caja.height * 0.55;
+    return Positioned(
+      left: pose.cabeza.dx - r,
+      top: pose.cabeza.dy - r * 0.8,
+      width: r * 2,
+      height: r * 2,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: RadialGradient(colors: [color.withValues(alpha: 0.55), color.withValues(alpha: 0)]),
+        ),
+      ),
+    );
+  }
+}
+
+/// Medio «VS»: el color de su esquina, su luz y el peleador recortado.
+class _Lado extends StatelessWidget {
+  final _Pose? pose;
+  final Color color;
+  final bool izquierda;
+  const _Lado(this.pose, {required this.color, required this.izquierda});
+
+  @override
+  Widget build(BuildContext context) {
+    final _Pose? p = pose;
+    return Stack(fit: StackFit.expand, children: [
+      DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: izquierda ? Alignment.centerLeft : Alignment.centerRight,
+            end: izquierda ? Alignment.centerRight : Alignment.centerLeft,
+            colors: [Color.lerp(color, Colors.black, 0.25)!, Color.lerp(color, Colors.black, 0.75)!],
           ),
         ),
-      ]);
-    });
+      ),
+      DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+            center: Alignment(izquierda ? -0.5 : 0.5, -0.3),
+            radius: 0.7,
+            colors: [Colors.white.withValues(alpha: 0.35), Colors.white.withValues(alpha: 0)],
+          ),
+        ),
+      ),
+      if (p != null) Positioned.fromRect(rect: p.caja, child: _Figura(p, brillo: Color.lerp(color, Colors.white, 0.35)!)),
+    ]);
   }
 }
 
@@ -428,8 +539,7 @@ class _Corte extends CustomPainter {
     final Offset a = Offset(s.width * 0.56, 0), b = Offset(s.width * 0.44, s.height);
     canvas.drawLine(a, b, Paint()
       ..color = _kAmarillo.withValues(alpha: 0.5)
-      ..strokeWidth = w * 0.03
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, w * 0.012));
+      ..strokeWidth = w * 0.03);
     canvas.drawLine(a, b, Paint()
       ..color = Colors.white
       ..strokeWidth = max(1.5, w * 0.008));
@@ -549,7 +659,8 @@ class _Franja extends StatelessWidget {
         padding: EdgeInsets.only(left: alto * 0.4, right: alto * 0.3),
         decoration: BoxDecoration(
           gradient: const LinearGradient(colors: [Color(0xFFB00010), _kRojo]),
-          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.6), blurRadius: alto * 0.3)],
+          // Sombra sin desenfoque: dura, como las de las miniaturas.
+          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.55), offset: Offset(0, alto * 0.1))],
           border: Border(bottom: BorderSide(color: _kAmarillo, width: max(1.5, alto * 0.07))),
         ),
         alignment: Alignment.centerLeft,
@@ -578,15 +689,15 @@ class _Puesto extends StatelessWidget {
         shape: BoxShape.circle,
         color: c,
         border: Border.all(color: Colors.black, width: max(1.2, tam * 0.08)),
-        boxShadow: const [BoxShadow(color: Color(0x99000000), blurRadius: 4)],
+        boxShadow: [BoxShadow(color: const Color(0x99000000), offset: Offset(tam * 0.04, tam * 0.06))],
       ),
       child: Text('$n', style: AppTheme.display(size: tam * 0.62, color: Colors.black, weight: FontWeight.w700).copyWith(height: 1.0)),
     );
   }
 }
 
-/// La cara de quien hace el vídeo, en una esquina: el creador real con su
-/// foto, el presentador con la suya y nada en los canales que son una marca.
+/// La cara de quien hace el vídeo, en una esquina: MMARC o el creador real,
+/// con su foto.
 class _Firma extends StatelessWidget {
   final Canal canal;
   final double tam;
@@ -598,15 +709,7 @@ class _Firma extends StatelessWidget {
     if (c.esMmarc) return FotoDeMmarc(tam: tam, aro: true);
     final Creador? creador = c.real ? creadorDelCanal(c.id) : null;
     if (creador != null) return FotoDeCreador(creador, tam: tam, aro: true);
-    if (!kCanalesDePersona.contains(c.id)) return const SizedBox.shrink();
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(color: Colors.white, width: max(1.5, tam * 0.05)),
-        boxShadow: const [BoxShadow(color: Color(0x99000000), blurRadius: 6)],
-      ),
-      child: CaraDePersona(c.nombre, tam: tam, color: Color(c.color), ruta: 'assets/imagenes/persona_${c.id}.webp'),
-    );
+    return const SizedBox.shrink();
   }
 }
 
@@ -654,28 +757,4 @@ class _Flecha extends CustomPainter {
 
   @override
   bool shouldRepaint(_Flecha old) => old.desde != desde || old.hasta != hasta || old.w != w;
-}
-
-/// El círculo rojo de «mira aquí», con su borde blanco.
-class _Circulo extends CustomPainter {
-  final Offset centro;
-  final double rx, ry, w;
-  const _Circulo(this.centro, this.rx, this.ry, this.w);
-
-  @override
-  void paint(Canvas canvas, Size s) {
-    final Rect r = Rect.fromCenter(center: centro, width: rx * 2, height: ry * 2);
-    final double g = max(2.5, w * 0.016);
-    canvas.drawOval(r, Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = g * 1.8);
-    canvas.drawOval(r, Paint()
-      ..color = _kRojo
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = g);
-  }
-
-  @override
-  bool shouldRepaint(_Circulo old) => old.centro != centro || old.rx != rx || old.ry != ry;
 }

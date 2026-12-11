@@ -10,6 +10,7 @@
 import 'package:flutter/material.dart';
 
 import 'imagenes_cuentas.dart';
+import 'recortes_datos.dart';
 
 const String _kCarpeta = 'assets/imagenes';
 
@@ -62,6 +63,10 @@ String rutaDeRetrato(String nombre) {
   final int n = cuantasDe(mujer ? 'persona_m' : 'persona_h');
   return '$_kCarpeta/${mujer ? 'persona_m' : 'persona_h'}_${n == 0 ? 0 : h % n}.webp';
 }
+
+/// El peleador recortado (sin fondo) que le toca a [nombre] en las
+/// miniaturas de Tubo: su número en `kRecortes`, o -1 si no hay ninguno.
+int recorteDePeleador(String nombre) => kRecortes.isEmpty ? -1 : _hash(nombre) % kRecortes.length;
 
 /// La cara de un peleador.
 String rutaDeCaraDePeleador(String nombre) {

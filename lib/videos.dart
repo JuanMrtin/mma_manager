@@ -105,53 +105,23 @@ const List<Canal> kCanales = [
   Canal('platano', 'Plátano', '@Platano', 'polemica', 2400, 64, 310000, 0xFFF2C230,
       'Cuenta parodia. Las ememea como nadie te las cuenta: reacciones, predicciones que fallan y la velada en directo. No coja.',
       pais: 'España', altaDia: 14, altaMes: 6, altaAno: 2022, ritmo: 1, real: true),
-  Canal('sala', 'La Sala de Análisis', '@lasaladeanalisis', 'analisis', 412000, 640, 61200000, 0xFF3D7BFF,
-      'Análisis técnico de cada pelea importante, con repeticiones y datos.',
-      pais: 'España', altaDia: 14, altaMes: 2, altaAno: 2018, ritmo: 1.5),
-  Canal('rincon', 'El Rincón del Octágono', '@rincondeloctagono', 'noticias', 268000, 1890, 48900000, 0xFFFFB020,
-      'Las noticias de las MMA todos los días: resultados, fichajes y rumores.',
-      pais: 'México', altaDia: 3, altaMes: 9, altaAno: 2017, ritmo: 3),
-  Canal('grada', 'La Grada MMA', '@lagradamma', 'reacciones', 231000, 970, 30400000, 0xFF2BD47D,
-      'Reacciones en directo a cada velada. Aquí se grita.',
-      pais: 'Argentina', altaDia: 21, altaMes: 6, altaAno: 2020, ritmo: 1.5),
-  Canal('reja', 'Contra la Reja', '@contralareja', 'polemica', 178000, 510, 22100000, 0xFFFF5C8A,
-      'Opinión sin filtro. Si algo huele mal, aquí se cuenta.',
-      pais: 'España', altaDia: 8, altaMes: 1, altaAno: 2021, ritmo: 1.2),
-  Canal('datos', 'Datos de Jaula', '@datosdejaula', 'datos', 61000, 240, 5300000, 0xFF8E6CF0,
-      'Rankings, estadísticas y récords. Los números no mienten.',
-      pais: 'Chile', altaDia: 17, altaMes: 10, altaAno: 2022, ritmo: 1),
-  Canal('diez', 'Diez Minutos de Jaula', '@diezminutosdejaula', 'resumen', 538000, 820, 97300000, 0xFFFF8A00,
-      'Cada pelea importante, resumida en diez minutos.',
-      pais: 'Colombia', altaDia: 2, altaMes: 5, altaAno: 2019, ritmo: 1.5),
-  Canal('lab', 'Breakdown Lab', '@breakdownlab', 'internacional', 1870000, 1120, 402000000, 0xFF20C5E8,
-      'Fight breakdowns for the international audience. Subtitulado al español.',
-      pais: 'Estados Unidos', altaDia: 11, altaMes: 3, altaAno: 2015, ritmo: 1),
-  Canal('kiko', 'Kiko Reacciona', '@kikoreacciona', 'streamer', 744000, 2310, 156000000, 0xFFFFD23F,
-      'Reacciono a todo lo que pasa en las MMA. Directos casi cada noche.',
-      pais: 'España', altaDia: 27, altaMes: 11, altaAno: 2019, ritmo: 2),
-  Canal('historias', 'Historias del Octágono', '@historiasdeloctagono', 'historia', 289000, 156, 38700000, 0xFFB0835A,
-      'Documentales e historias de las MMA que merecen ser contadas.',
-      pais: 'España', altaDia: 30, altaMes: 8, altaAno: 2018, ritmo: 0.7),
-  Canal('tecnica', 'Puños y Palancas', '@punosypalancas', 'tecnica', 96000, 330, 9100000, 0xFF4FD1C5,
-      'Técnica de golpeo y de suelo explicada por entrenadores.',
-      pais: 'Argentina', altaDia: 9, altaMes: 7, altaAno: 2021, ritmo: 1),
 ];
 
 Canal canalDe(String id) => kCanales.firstWhere((c) => c.id == id, orElse: () => kCanales.first);
 
 /// Qué canales hacen cada tipo de vídeo.
 const Map<String, List<String>> kCanalesPorTipo = {
-  'reaccion': ['grada', 'kiko', 'doberdan', 'sinlimites', 'platano'],
-  'analisis': ['sala', 'lab', 'diez', 'tecnica', 'datos', 'cesaralonso', 'diegoortiz', 'sinlimites', 'doberdan'],
-  'polemica': ['reja', 'kiko', 'rincon', 'sinlimites', 'diegoortiz', 'platano'],
-  'previa': ['sala', 'rincon', 'grada', 'lab', 'doberdan', 'diegoortiz', 'sinlimites', 'luisrodriguez', 'platano'],
-  'ranking': ['datos', 'rincon', 'sala', 'sinlimites'],
-  'lista': ['kiko', 'historias', 'reja', 'diez', 'sinlimites', 'cesaralonso', 'platano'],
-  'historia': ['historias', 'sinlimites', 'luisrodriguez', 'diegoortiz'],
-  'tecnica': ['tecnica', 'sala', 'cesaralonso'],
-  'noticias': ['rincon', 'doberdan', 'luisrodriguez', 'platano'],
-  'directo': ['grada', 'kiko', 'sinlimites', 'diegoortiz', 'platano'],
-  'perfil': ['sala', 'rincon', 'datos', 'historias', 'lab', 'luisrodriguez', 'doberdan', 'diegoortiz'],
+  'reaccion': ['doberdan', 'sinlimites', 'platano', 'diegoortiz'],
+  'analisis': ['cesaralonso', 'diegoortiz', 'sinlimites', 'doberdan'],
+  'polemica': ['sinlimites', 'diegoortiz', 'platano', 'doberdan'],
+  'previa': ['doberdan', 'diegoortiz', 'sinlimites', 'luisrodriguez', 'platano'],
+  'ranking': ['sinlimites', 'diegoortiz', 'doberdan'],
+  'lista': ['sinlimites', 'cesaralonso', 'platano'],
+  'historia': ['sinlimites', 'luisrodriguez', 'diegoortiz'],
+  'tecnica': ['cesaralonso', 'sinlimites'],
+  'noticias': ['doberdan', 'luisrodriguez', 'platano', 'diegoortiz'],
+  'directo': ['sinlimites', 'diegoortiz', 'platano'],
+  'perfil': ['luisrodriguez', 'doberdan', 'diegoortiz', 'sinlimites'],
 };
 
 /// El título de un creador en su estilo: la clave `v.<canal>.<qué>` si el
@@ -554,14 +524,24 @@ class Tubo {
   /// Un canal de los que hacen [tipo] y llegan a un tema de [interes]: los
   /// grandes solo cubren lo que interesa; los pequeños, todo.
   Canal? _canalPara(String tipo, double interes, Random r, {Set<String> ya = const {}}) {
+    // Lo que ha subido cada uno en los últimos treinta días.
+    final int ultimo = videos.fold<int>(0, (a, x) => max(a, x.dia));
+    final Map<String, int> recientes = {};
+    for (final x in videos) {
+      if (x.dia > ultimo - 30) recientes[x.canal] = (recientes[x.canal] ?? 0) + 1;
+    }
     final List<Canal> l = [
       for (final id in kCanalesPorTipo[tipo] ?? const <String>[])
         if (!ya.contains(id))
-          if (_llega(canalDe(id), interes)) canalDe(id),
+          if (_llega(canalDe(id), interes) && (recientes[id] ?? 0) < _topeAlMes(canalDe(id))) canalDe(id),
     ];
     if (l.isEmpty) return null;
     return l[r.nextInt(l.length)];
   }
+
+  /// Cuántos vídeos sube como mucho al mes cada creador, según su ritmo:
+  /// son personas, no una redacción, y ninguno sube más que MMARC (4-6).
+  int _topeAlMes(Canal c) => min(4, (c.ritmo * 1.5).ceil() + 1);
 
   bool _llega(Canal c, double interes) {
     final int s = subsDe(c.id);
@@ -993,18 +973,22 @@ class Tubo {
     if (raw is! Map) return t;
     Map<String, int> mapa(Object? m) =>
         m is Map ? {for (final e in m.entries) if (e.value is num) '${e.key}': (e.value as num).toInt()} : {};
-    t.suscriptores.addAll(mapa(raw['s']));
-    t.numVideos.addAll(mapa(raw['nv']));
-    t.visitas.addAll(mapa(raw['vt']));
+    // Solo los canales que siguen: los inventados se quitaron en diciembre de
+    // 2026 y una partida de antes aún trae sus vídeos y sus cifras.
+    final Set<String> siguen = {for (final c in kCanales) c.id};
+    Map<String, int> deLosQueSiguen(Map<String, int> m) => {for (final e in m.entries) if (siguen.contains(e.key)) e.key: e.value};
+    t.suscriptores.addAll(deLosQueSiguen(mapa(raw['s'])));
+    t.numVideos.addAll(deLosQueSiguen(mapa(raw['nv'])));
+    t.visitas.addAll(deLosQueSiguen(mapa(raw['vt'])));
     t.videos = [
       for (final x in (raw['v'] as List?) ?? const [])
         if (x is Map) Video.fromJson(Map<String, dynamic>.from(x)),
-    ];
+    ]..removeWhere((v) => !siguen.contains(v.canal));
     t.temas = [
       for (final x in (raw['t'] as List?) ?? const [])
         if (x is Map) TemaDeVideo.fromJson(Map<String, dynamic>.from(x)),
     ];
-    t.suscripciones = {for (final x in (raw['u'] as List?) ?? const []) '$x'};
+    t.suscripciones = {for (final x in (raw['u'] as List?) ?? const []) if (siguen.contains('$x')) '$x'};
     t.vistos = {for (final x in (raw['vi'] as List?) ?? const []) if (x is num) x.toInt()};
     t.contador = (raw['c'] as num?)?.toInt() ?? t.videos.fold<int>(0, (a, x) => max(a, x.numero));
     t.ultimoVisto = (raw['uv'] as num?)?.toInt() ?? t.contador;

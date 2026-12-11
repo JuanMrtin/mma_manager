@@ -8,6 +8,7 @@ import 'package:mma_manager/videos.dart';
 import 'package:mma_manager/widgets/canal_ui.dart';
 import 'package:mma_manager/widgets/imagenes_apps.dart';
 import 'package:mma_manager/widgets/imagenes_cuentas.dart';
+import 'package:mma_manager/widgets/recortes_datos.dart';
 
 void main() {
   test('están todas las imágenes que pide la app', () {
@@ -15,10 +16,8 @@ void main() {
       for (final e in Escena.values)
         for (int i = 0; i < 60; i++) ...[rutaDeEscena(e, i), rutaDeEscena(e, 'Peleador $i')],
       for (int i = 0; i < 60; i++) ...[rutaDeRetrato('Persona $i'), rutaDeRetrato('Persona${i}a'), rutaDeCaraDePeleador('P $i')],
-      for (final c in kCanales.where((c) => !c.real)) ...[
-        'assets/imagenes/cabecera_${c.id}.webp',
-        kCanalesDePersona.contains(c.id) ? 'assets/imagenes/persona_${c.id}.webp' : 'assets/imagenes/canal_${c.id}.webp',
-      ],
+      // Los peleadores recortados de las miniaturas (tool/imagenes/recortes.py).
+      for (int i = 0; i < kRecortes.length; i++) 'assets/imagenes/recorte_$i.webp',
       // Los creadores reales (lib/creadores.dart): su foto y la cabecera de
       // su canal; los medios son ellos.
       for (final c in kCreadores) ...[c.foto, ?c.cabecera],
@@ -33,6 +32,10 @@ void main() {
       final int hay = Directory('assets/imagenes').listSync().where((f) => f.uri.pathSegments.last.startsWith(prefijo)).length;
       expect(hay, e.value, reason: e.key);
     }
+    expect(kRecortes, isNotEmpty, reason: 'correr python tool/imagenes/recortes.py');
+    expect(Directory('assets/imagenes').listSync().where((f) => f.uri.pathSegments.last.startsWith('recorte_')).length, kRecortes.length);
+    // En Tubo solo hay canales de verdad: los inventados se quitaron.
+    expect(kCanales.where((c) => !c.real).map((c) => c.id), isEmpty);
     // Y van en el paquete.
     expect(File('pubspec.yaml').readAsStringSync(), contains('assets/imagenes/'));
   });
