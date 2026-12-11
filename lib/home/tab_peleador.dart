@@ -56,6 +56,9 @@ extension _TabPeleador on _HomeScreenState {
       child: OctaCard(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
         border: AppColors.gold.withValues(alpha: 0.4),
+        foto: Escena.entreno,
+        fotoClave: e.nivel,
+        fotoAncho: 0.45,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
             const Icon(Icons.sports, size: 18, color: AppColors.gold),
@@ -271,6 +274,9 @@ extension _TabPeleador on _HomeScreenState {
       child: OctaCard(
         key: const Key('tarjetaNemesis'),
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        foto: Escena.careo,
+        fotoClave: calientes.first.key,
+        fotoAncho: 0.45,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
             const Icon(Icons.local_fire_department, size: 18, color: AppColors.danger),
@@ -309,6 +315,10 @@ extension _TabPeleador on _HomeScreenState {
     return OctaCard(
       cut: AppCut.hero,
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
+      // Detrás, una foto en guardia que se funde hacia el emblema.
+      foto: Escena.guardia,
+      fotoClave: f.name,
+      fotoAncho: 0.55,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           // Huevo de Pascua: siete toques seguidos al octógono abren el vestuario.
@@ -316,7 +326,7 @@ extension _TabPeleador on _HomeScreenState {
             key: const Key('emblemaPeleador'),
             behavior: HitTestBehavior.opaque,
             onTap: _tocarEmblema,
-            child: FighterMark(f.name, color: skin.ink, size: 72, foto: true),
+            child: FighterMark(f.name, color: skin.ink, size: 72),
           ),
           const SizedBox(width: 12),
           Expanded(

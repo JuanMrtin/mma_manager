@@ -110,6 +110,7 @@ class _SalonDeLaFamaScreenState extends State<SalonDeLaFamaScreen> {
   Widget _cabecera() {
     return FondoMarca(
       foco: const Alignment(0, 0.3),
+      noche: true,
       piel: AppColors.gold,
       child: Padding(
         padding: EdgeInsets.fromLTRB(16, MediaQuery.paddingOf(context).top + kToolbarHeight - 14, 16, 20),
@@ -400,6 +401,7 @@ class CabeceraDeCarrera extends StatelessWidget {
     final Color color = campeon ? AppColors.gold : acento;
     return FondoMarca(
       foco: const Alignment(0, 0.2),
+      noche: true,
       piel: color,
       child: Padding(
         padding: EdgeInsets.fromLTRB(16, arriba + 20, 16, 22),

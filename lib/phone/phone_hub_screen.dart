@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
+import '../theme/marca.dart';
 import '../traduccion/traducir.dart';
 import '../widgets/anim.dart';
 import '../widgets/kit.dart';
@@ -306,15 +307,12 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
         if (!didPop) _atras();
       },
       child: Scaffold(
-        backgroundColor: const Color(0xFF0A0406),
-        body: Container(
-          decoration: BoxDecoration(
-            gradient: RadialGradient(
-              center: const Alignment(0, -0.3),
-              radius: 1.1,
-              colors: [skin.primary.withValues(alpha: 0.14), const Color(0xFF0A0406)],
-            ),
-          ),
+        backgroundColor: AppColors.bg,
+        // Detrás del móvil, el pabellón a oscuras con el color de tu promotora.
+        body: FondoMarca(
+          foco: const Alignment(0, -0.3),
+          noche: true,
+          piel: skin.primary,
           child: SafeArea(
             child: LayoutBuilder(builder: (context, box) {
               final maxH = box.maxHeight - 20;

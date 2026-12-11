@@ -78,7 +78,6 @@ extension _Desarrollo on _HomeScreenState {
     final EtapaDeCarrera etapa = m.etapaDeLaCarrera;
     final int? mes = m.cambiosEnLosUltimos(1)?['media'];
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
       decoration: ShapeDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -88,6 +87,13 @@ extension _Desarrollo on _HomeScreenState {
         ),
         shape: CorteBorder(cut: AppCut.hero, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.6), width: 1.2)),
       ),
+      // Tu cara a la derecha, fundida con la tarjeta.
+      child: FotoEnTarjeta(
+        ruta: rutaDeCaraDePeleador(f.name),
+        ancho: 0.42,
+        cut: AppCut.hero,
+        child: Padding(
+      padding: const EdgeInsets.fromLTRB(13, 13, 13, 13),
       child: Row(children: [
         AnilloDeMedia(media: f.mediaGeneral, techo: _techoConocido, color: AppTheme.skin.ink),
         const SizedBox(width: 14),
@@ -112,6 +118,8 @@ extension _Desarrollo on _HomeScreenState {
           ]),
         ),
       ]),
+      ),
+      ),
     );
   }
 

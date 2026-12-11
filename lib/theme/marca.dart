@@ -13,7 +13,7 @@ import 'app_theme.dart';
 
 class Marca {
   /// La tinta de los contornos.
-  static const tinta = Color(0xFF14060A);
+  static const tinta = Color(0xFF111113);
   static const brasa = Color(0xFFFF6A2B);
   static const fuego = Color(0xFFF0142F);
   static const sangre = Color(0xFF7A0016);
@@ -91,7 +91,8 @@ class FondoMarca extends StatelessWidget {
   final Color? piel;
 
   /// La noche: el pabellón en blanco y negro, a oscuras, con un foco de oro
-  /// sobre la jaula y ascuas en el aire. Para el inicio y la creación.
+  /// sobre la jaula y ascuas en el aire. Con [piel], el halo y el filo de abajo
+  /// van de ese color (el de la promotora, el de quien gana).
   final bool noche;
   const FondoMarca({super.key, this.child, this.foco = const Alignment(0, -0.35), this.piel, this.foto, this.noche = false});
 
@@ -117,7 +118,7 @@ class FondoMarca extends StatelessWidget {
       child: Stack(fit: StackFit.passthrough, children: [
         Positioned.fill(child: noche ? ColorFiltered(colorFilter: _grises, child: imagen) : imagen),
         CustomPaint(
-          painter: noche ? _NochePainter(foco) : _FondoPainter(foco, piel),
+          painter: noche ? _NochePainter(foco, piel) : _FondoPainter(foco, piel),
           child: child ?? const SizedBox.expand(),
         ),
       ]),
@@ -129,7 +130,8 @@ class FondoMarca extends StatelessWidget {
 /// esquinas a negro y las ascuas que suben. Quieto: nada se pinta dos veces.
 class _NochePainter extends CustomPainter {
   final Alignment foco;
-  const _NochePainter(this.foco);
+  final Color? tinte;
+  const _NochePainter(this.foco, this.tinte);
 
   @override
   void paint(Canvas canvas, Size s) {
@@ -162,7 +164,7 @@ class _NochePainter extends CustomPainter {
       r,
       Paint()
         ..shader = RadialGradient(
-          colors: [Marca.oro.withValues(alpha: 0.20), Marca.oro.withValues(alpha: 0)],
+          colors: [(tinte ?? Marca.oro).withValues(alpha: tinte == null ? 0.20 : 0.30), (tinte ?? Marca.oro).withValues(alpha: 0)],
         ).createShader(Rect.fromCircle(center: c, radius: s.width * 0.75)),
     );
     // Las esquinas, a negro.
@@ -198,7 +200,7 @@ class _NochePainter extends CustomPainter {
         ..shader = RadialGradient(
           center: Alignment.bottomCenter,
           radius: 1.4,
-          colors: [Marca.sangre.withValues(alpha: 0.42), Marca.sangre.withValues(alpha: 0)],
+          colors: [(tinte ?? Marca.sangre).withValues(alpha: tinte == null ? 0.42 : 0.30), (tinte ?? Marca.sangre).withValues(alpha: 0)],
         ).createShader(Rect.fromLTWH(0, s.height * 0.86, s.width, s.height * 0.14)),
     );
     // Las ascuas: siempre las mismas (semilla fija), más abajo que arriba.
@@ -218,7 +220,7 @@ class _NochePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _NochePainter o) => o.foco != foco;
+  bool shouldRepaint(covariant _NochePainter o) => o.foco != foco || o.tinte != tinte;
 }
 
 class _FondoPainter extends CustomPainter {

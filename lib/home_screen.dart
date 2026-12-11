@@ -3051,11 +3051,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         );
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
       decoration: AppTheme.panel(
         color: Color.alphaBlend(AppColors.gold.withValues(alpha: 0.07), AppColors.card),
         border: AppColors.gold.withValues(alpha: 0.45),
       ),
+      // Tu local, con una foto del entreno a la derecha que se funde con la tarjeta.
+      child: FotoEnTarjeta(
+        foto: Escena.entreno,
+        clave: gym.name,
+        ancho: 0.55,
+        child: Padding(
+      padding: const EdgeInsets.fromLTRB(11, 11, 11, 11),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Container(
@@ -3099,6 +3105,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           ]),
         ),
       ]),
+      ),
+      ),
     );
   }
 

@@ -23,6 +23,7 @@ import 'promotora_pro.dart' show kTiposDeRecinto;
 import 'save_game.dart';
 import 'sfx_service.dart';
 import 'theme/app_theme.dart';
+import 'theme/marca.dart';
 import 'traduccion/traducir.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/glow_bar.dart';
@@ -183,15 +184,13 @@ class _NocheScreenState extends State<NocheScreen> {
             child: CustomScrollView(controller: _desliza, slivers: [
               // ── EL EVENTO ──
               SliverToBoxAdapter(
-                child: Container(
+                // El pabellón en penumbra, con el color de tu promotora.
+                child: FondoMarca(
+                  foco: const Alignment(0.4, -0.6),
+                  noche: true,
+                  piel: AppTheme.skin.primary,
+                  child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [AppTheme.skin.primary.withValues(alpha: 0.55), AppColors.bg],
-                    ),
-                  ),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(children: [
                       IconButton(
@@ -224,6 +223,7 @@ class _NocheScreenState extends State<NocheScreen> {
                     const SizedBox(height: 6),
                     GlowBar(value: aforo == 0 ? 0 : publico / aforo, color: piel, height: 6),
                   ]),
+                  ),
                 ),
               ),
               // ── EL CARTEL: de la primera a la estelar ──

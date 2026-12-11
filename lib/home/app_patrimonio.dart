@@ -37,6 +37,7 @@ extension _AppPatrimonio on _HomeScreenState {
         clipper: const ShapeBorderClipper(shape: CorteBorder(cut: AppCut.hero)),
         child: FondoMarca(
           foco: const Alignment(0.7, -0.4),
+          noche: true,
           piel: AppColors.gold,
           child: Container(
             decoration: ShapeDecoration(

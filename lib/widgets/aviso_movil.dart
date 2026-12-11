@@ -129,9 +129,9 @@ class _AvisoState extends State<_Aviso> {
                       alignment: Alignment.center,
                       decoration: ShapeDecoration(
                         color: widget.color,
-                        shape: const OctagonBorder(cut: 10, side: BorderSide(color: Color(0xFF14060A), width: 1.5)),
+                        shape: const OctagonBorder(cut: 10, side: BorderSide(color: Color(0xFF111113), width: 1.5)),
                       ),
-                      child: Icon(widget.icono, size: 19, color: const Color(0xFF14060A)),
+                      child: Icon(widget.icono, size: 19, color: const Color(0xFF111113)),
                     ),
                     const SizedBox(width: 10),
                     Expanded(

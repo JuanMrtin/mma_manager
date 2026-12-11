@@ -15,6 +15,7 @@ import 'theme/app_theme.dart';
 import 'theme/marca.dart';
 import 'traduccion/traducir.dart';
 import 'widgets/desplazar.dart';
+import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
 
@@ -190,6 +191,20 @@ class _TiendaScreenState extends State<TiendaScreen> {
     alPrincipio(_desliza, context);
   }
 
+  /// La foto de cada compra: lo que se parece a lo que da.
+  static (Escena, Object) _fotoDe(Articulo a) => switch (a) {
+        Articulo.vip => (Escena.pabellon, 2),
+        Articulo.partidas => (Escena.historia, 0),
+        Articulo.editor => (Escena.guardia, 3),
+        Articulo.rejuvenecer => (Escena.entreno, 1),
+        Articulo.segunda => (Escena.careo, 1),
+        Articulo.segunda3 => (Escena.careo, 2),
+        Articulo.puesta => (Escena.entreno, 0),
+        Articulo.bolsa => (Escena.firma, 2),
+        Articulo.packLeyenda => (Escena.celebra, 2),
+        Articulo.packCombate => (Escena.golpe, 2),
+      };
+
   Widget _fila(Articulo a) {
     final Compras c = Compras.instancia;
     final bool tienes = a.permanente && c.tiene(a);
@@ -201,7 +216,11 @@ class _TiendaScreenState extends State<TiendaScreen> {
     return OctaCard(
       key: Key('articulo-${a.id}'),
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      color: a == Articulo.packLeyenda ? Color.alphaBlend(Marca.fuego.withValues(alpha: 0.26), AppColors.card) : null,
+      // Cada compra con su foto; los packs, además, en oro.
+      color: a.esPack ? Color.alphaBlend(AppColors.gold.withValues(alpha: 0.08), AppColors.card) : null,
+      foto: _fotoDe(a).$1,
+      fotoClave: _fotoDe(a).$2,
+      fotoAncho: 0.45,
       border: a.esPack
           ? AppColors.gold.withValues(alpha: 0.9)
           : (a.permanente ? AppColors.gold.withValues(alpha: 0.45) : null),
@@ -395,6 +414,7 @@ class _CabeceraDeTienda extends StatelessWidget {
             height: 112,
             child: FondoMarca(
               foco: const Alignment(-0.62, 0),
+              noche: true,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
                 child: Row(children: [

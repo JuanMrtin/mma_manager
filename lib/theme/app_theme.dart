@@ -23,12 +23,13 @@ import 'promo_skin.dart';
 import '../widgets/tx.dart';
 
 class AppColors {
-  static const bg = Color(0xFF0C0608);
-  static const surface = Color(0xFF140B0E);
-  static const card = Color(0xFF1B1013);
-  static const cardHigh = Color(0xFF27181C);
-  static const border = Color(0xFF38252A);
-  static const borderStrong = Color(0xFF543A41);
+  // Grafito: negro y grises neutros, como el pabellón en penumbra del inicio.
+  static const bg = Color(0xFF0B0B0C);
+  static const surface = Color(0xFF131315);
+  static const card = Color(0xFF1A1A1D);
+  static const cardHigh = Color(0xFF212125);
+  static const border = Color(0xFF35353B);
+  static const borderStrong = Color(0xFF505058);
 
   /// Tiza: el neutro de los acentos. Es el color de la lona.
   static const chalk = Color(0xFFFFF4E2);
@@ -55,9 +56,9 @@ class AppColors {
   static const violet = Color(0xFFB07CFF);
 
   static const text = Color(0xFFFFFFFF);
-  static const silver = Color(0xFFD8CCC9);
-  static const muted = Color(0xFFA69495);
-  static const faint = Color(0xFF75636A);
+  static const silver = Color(0xFFD2D2D6);
+  static const muted = Color(0xFF9E9EA6);
+  static const faint = Color(0xFF6E6E77);
 }
 
 /// Familias de respaldo: dibuja los emojis del texto como iconos propios (ver

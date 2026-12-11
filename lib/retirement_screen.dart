@@ -136,6 +136,8 @@ class _RetirementScreenState extends State<RetirementScreen> {
     return OctaCard(
       key: const Key('despedidaDeCampeon'),
       cut: AppCut.hero,
+      foto: Escena.celebra,
+      fotoClave: r.nombre,
       color: AppColors.gold.withValues(alpha: 0.12),
       border: AppColors.gold.withValues(alpha: 0.7),
       padding: const EdgeInsets.all(16),

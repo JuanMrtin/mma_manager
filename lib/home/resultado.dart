@@ -306,8 +306,9 @@ class _PantallaResultadoState extends State<_PantallaResultado> {
     );
   }
 
-  /// El titular, sobre el fuego si has ganado; si no, sobre la noche. Debajo,
-  /// los dos nombres como en un marcador.
+  /// El titular sobre la noche: la foto de quien celebra si has ganado, la del
+  /// golpe si no, con el color de tu promotora o en gris. Debajo, los dos
+  /// nombres como en un marcador.
   Widget _cabeceraDelResultado(String titular, bool ganaste, bool nulo) {
     Widget nombre(String n, TextAlign a) => Expanded(
           child: Tx(_apellido(n),
@@ -320,6 +321,8 @@ class _PantallaResultadoState extends State<_PantallaResultado> {
       width: double.infinity,
       child: FondoMarca(
         foco: const Alignment(0, 0.1),
+        noche: true,
+        foto: AssetImage(rutaDeEscena(ganaste ? Escena.celebra : Escena.golpe, rival.name)),
         piel: ganaste ? AppTheme.skin.primary : (nulo ? AppColors.silver : AppColors.faint),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),

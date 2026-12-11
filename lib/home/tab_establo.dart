@@ -196,6 +196,9 @@ extension _TabEstablo on _HomeScreenState {
     return OctaCard(
       key: const Key('tarjetaDelEntrenador'),
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      foto: Escena.entreno,
+      fotoClave: e.nivel,
+      fotoAncho: 0.45,
       border: AppColors.gold.withValues(alpha: 0.45),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
@@ -380,6 +383,8 @@ extension _TabEstablo on _HomeScreenState {
                 const SizedBox(height: 12),
                 PanelCard(
                   etiqueta: p.titulo ? 'Pelea por el título' : 'Próxima pelea',
+                  foto: Escena.careo,
+                  fotoClave: p.rival,
                   icono: p.titulo ? Icons.emoji_events : Icons.event,
                   acento: p.titulo ? AppColors.gold : null,
                   margin: EdgeInsets.zero,

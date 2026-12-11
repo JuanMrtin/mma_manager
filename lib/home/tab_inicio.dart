@@ -643,6 +643,8 @@ extension _TabInicio on _HomeScreenState {
       final bool sinElegir = skills.isEmpty && _campAction == 'train';
       return PanelCard(
         etiqueta: m.entrenando ? 'Campamento de ${m.currentFighter.name.split(' ').first}' : t('campActive'),
+        foto: Escena.guardia,
+        fotoClave: m.month,
         icono: Icons.fitness_center,
         children: [
           if (m.entrenando)

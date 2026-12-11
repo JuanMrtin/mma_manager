@@ -1325,34 +1325,75 @@ class FighterMark extends StatelessWidget {
     return (partes.first[0] + partes.last[0]).toUpperCase();
   }
 
+  /// Como el emblema del juego: marco de oro con su raya de tinta y, dentro,
+  /// grafito con la luz del foco arriba y un toque del color de quien es.
   @override
   Widget build(BuildContext context) {
     return Container(
       width: size,
       height: size,
       alignment: Alignment.center,
-      padding: EdgeInsets.all(size * 0.075),
+      padding: EdgeInsets.all(size * 0.08),
       decoration: ShapeDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color.lerp(color, Colors.white, 0.45)!, color, Color.alphaBlend(Colors.black.withValues(alpha: 0.35), color)],
-        ),
-        shape: OctagonBorder(cut: size * 0.29),
+        gradient: Marca.metal,
+        shape: OctagonBorder(
+            cut: size * 0.29, side: BorderSide(color: Marca.tinta, width: math.max(1.2, size * 0.03))),
       ),
       child: Container(
         alignment: Alignment.center,
         decoration: ShapeDecoration(
-          color: Color.alphaBlend(color.withValues(alpha: 0.16), Marca.tinta),
-          shape: OctagonBorder(cut: size * 0.25),
+          gradient: RadialGradient(
+            center: const Alignment(0, -0.7),
+            radius: 1.1,
+            colors: [Color.alphaBlend(color.withValues(alpha: 0.22), const Color(0xFF34343A)), const Color(0xFF0E0E10)],
+          ),
+          shape: OctagonBorder(
+              cut: size * 0.25, side: BorderSide(color: Marca.tinta, width: math.max(1.0, size * 0.025))),
         ),
         child: foto ? _cara(context) : _letras(),
       ),
     );
   }
 
-  Widget _letras() =>
-      Tx(_iniciales, style: AppTheme.display(size: size * 0.38, color: Color.lerp(color, Colors.white, 0.2), spacing: 0));
+  /// Las iniciales como el nombre del logo: cursiva gruesa con su contorno,
+  /// centradas por su tinta y no por su caja (la cursiva las echa a la derecha
+  /// y la altura de línea de Oswald, arriba).
+  Widget _letras() {
+    final double fs = size * 0.38;
+    final TextStyle estilo = AppTheme.display(size: fs, spacing: 0);
+    final TextPainter tp = TextPainter(
+      text: TextSpan(text: _iniciales, style: estilo),
+      textDirection: TextDirection.ltr,
+      maxLines: 1,
+    )..layout();
+    final List<String> letras = _iniciales.characters.toList();
+    double izq = double.infinity, der = -double.infinity, arriba = double.infinity, abajo = -double.infinity;
+    int i = 0;
+    for (final String l in letras) {
+      final double x = tp.getOffsetForCaret(TextPosition(offset: i), Rect.zero).dx;
+      final double siguiente = tp.getOffsetForCaret(TextPosition(offset: i + l.length), Rect.zero).dx;
+      // Sin medir: como una letra recta de su ancho, con la cursiva.
+      final (double, double, double, double) t =
+          _tintaDeOswald[l] ?? (0.06, (siguiente - x) / fs + 0.14, 0.075, 0.885);
+      izq = math.min(izq, x + t.$1 * fs);
+      der = math.max(der, x + t.$2 * fs);
+      arriba = math.min(arriba, t.$3 * fs);
+      abajo = math.max(abajo, t.$4 * fs);
+      i += l.length;
+    }
+    final Offset desvio = Offset(tp.width / 2 - (izq + der) / 2, tp.height / 2 - (arriba + abajo) / 2);
+    tp.dispose();
+    return MediaQuery.withNoTextScaling(
+      child: OverflowBox(
+        maxWidth: double.infinity,
+        maxHeight: double.infinity,
+        child: Transform.translate(
+          offset: desvio,
+          child: TituloMarca(_iniciales, size: fs, color: Colors.white, spacing: 0, maxLines: 1),
+        ),
+      ),
+    );
+  }
 
   /// La foto es de medio cuerpo: se acerca a la cara.
   Widget _cara(BuildContext context) {
@@ -1723,16 +1764,22 @@ class DuelRow extends StatelessWidget {
     final bool ganaB = b > a;
     final int tope = maximo ?? (a > b ? a : b);
     double parte(int v) => v <= 0 || tope <= 0 ? 0.0 : (v / tope).clamp(0.03, 1.0);
+    // Cada barra sobre su carril; la de quien gana, encendida; la otra, a medias.
+    Widget barra(double p, Color color, bool gana, Alignment hacia) => Container(
+          height: 6,
+          color: Colors.white.withValues(alpha: 0.06),
+          alignment: hacia,
+          child: FractionallySizedBox(
+            widthFactor: p,
+            heightFactor: 1,
+            child: ColoredBox(color: color.withValues(alpha: gana ? 1 : (a == b ? 0.7 : 0.38))),
+          ),
+        );
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(children: [
-        Expanded(child: Align(
-          alignment: Alignment.centerRight,
-          child: FractionallySizedBox(
-            widthFactor: parte(a),
-            child: Container(height: 6, color: ganaA ? AppTheme.skin.ink : AppColors.borderStrong),
-          ),
-        )),
+        Expanded(child: barra(parte(a), AppTheme.skin.ink, ganaA, Alignment.centerRight)),
+        const SizedBox(width: 4),
         SizedBox(
           width: 28,
           child: Tx('$a',
@@ -1751,13 +1798,8 @@ class DuelRow extends StatelessWidget {
           width: 28,
           child: Tx('$b', style: AppTheme.stat(size: 14, color: ganaB ? AppColors.text : AppColors.muted)),
         ),
-        Expanded(child: Align(
-          alignment: Alignment.centerLeft,
-          child: FractionallySizedBox(
-            widthFactor: parte(b),
-            child: Container(height: 6, color: ganaB ? AppTheme.rival : AppColors.borderStrong),
-          ),
-        )),
+        const SizedBox(width: 4),
+        Expanded(child: barra(parte(b), AppTheme.rival, ganaB, Alignment.centerLeft)),
       ]),
     );
   }
@@ -2222,3 +2264,22 @@ class ChipCinta extends StatelessWidget {
     );
   }
 }
+
+/// Dónde cae la tinta de cada mayúscula de Oswald en cursiva, respecto a su
+/// caja (izquierda, derecha, arriba, abajo), en fracción del tamaño de letra.
+/// Medido pintándolas (la cursiva es sintética y cada letra tiene sus márgenes):
+/// así las iniciales de [FighterMark] quedan centradas de verdad.
+const Map<String, (double, double, double, double)> _tintaDeOswald = {
+  'A': (0.020, 0.580, 0.075, 0.885), 'B': (0.060, 0.690, 0.075, 0.885), 'C': (0.095, 0.685, 0.060, 0.900), 'D': (0.060, 0.695, 0.075, 0.885),
+  'E': (0.060, 0.630, 0.075, 0.885), 'F': (0.060, 0.615, 0.075, 0.885), 'G': (0.095, 0.690, 0.060, 0.900), 'H': (0.060, 0.750, 0.075, 0.885),
+  'I': (0.060, 0.445, 0.075, 0.885), 'J': (0.005, 0.495, 0.075, 0.910), 'K': (0.060, 0.755, 0.075, 0.885), 'L': (0.060, 0.455, 0.075, 0.885),
+  'M': (0.055, 0.835, 0.075, 0.885), 'N': (0.060, 0.705, 0.075, 0.885), 'O': (0.095, 0.695, 0.060, 0.900), 'P': (0.060, 0.705, 0.075, 0.885),
+  'Q': (0.095, 0.695, 0.060, 1.045), 'R': (0.060, 0.715, 0.075, 0.885), 'S': (0.090, 0.630, 0.060, 0.900), 'T': (0.130, 0.640, 0.075, 0.885),
+  'U': (0.100, 0.740, 0.075, 0.900), 'V': (0.165, 0.710, 0.075, 0.885), 'W': (0.125, 0.875, 0.075, 0.885), 'X': (0.005, 0.695, 0.075, 0.885),
+  'Y': (0.160, 0.690, 0.075, 0.885), 'Z': (0.030, 0.605, 0.075, 0.885), 'Á': (0.020, 0.720, -0.190, 0.885), 'É': (0.060, 0.690, -0.190, 0.885),
+  'Í': (0.060, 0.595, -0.190, 0.885), 'Ó': (0.095, 0.735, -0.190, 0.900), 'Ú': (0.100, 0.740, -0.190, 0.900), 'Ñ': (0.060, 0.705, -0.165, 0.885),
+  'Ç': (0.095, 0.685, 0.060, 1.165), 'Ö': (0.095, 0.730, -0.160, 0.900), 'Ü': (0.100, 0.740, -0.160, 0.900), 'À': (0.020, 0.580, -0.190, 0.885),
+  'È': (0.060, 0.630, -0.190, 0.885), 'Ò': (0.095, 0.695, -0.190, 0.900), 'Â': (0.020, 0.660, -0.190, 0.885), 'Ê': (0.060, 0.630, -0.190, 0.885),
+  'Ô': (0.095, 0.695, -0.190, 0.900), 'Ã': (0.020, 0.695, -0.165, 0.885), 'Õ': (0.095, 0.710, -0.165, 0.900), 'Ł': (0.065, 0.490, 0.075, 0.885),
+  'Š': (0.090, 0.690, -0.175, 0.900), 'Ž': (0.030, 0.650, -0.175, 0.885), 'Č': (0.095, 0.720, -0.175, 0.900),
+};

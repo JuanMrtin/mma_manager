@@ -1055,7 +1055,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
       color: Marca.tinta.withValues(alpha: 0.90),
       border: AppColors.gold.withValues(alpha: 0.45),
       child: Row(children: [
-        FighterMark(s.fighterName, color: AppColors.gold, size: 56, foto: true),
+        FighterMark(s.fighterName, color: AppColors.gold, size: 56),
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -4013,6 +4013,7 @@ class _FightScreenState extends State<FightScreen>
     return Positioned.fill(
       child: FondoMarca(
         foco: const Alignment(0, -0.25),
+        noche: true,
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
@@ -4042,9 +4043,12 @@ class _FightScreenState extends State<FightScreen>
               const SizedBox(height: 10),
               TutorialAncla(
                 AnclaTutorial.comparativa,
+                // Cristal sobre el pabellón, con el filo de oro de la marca.
                 child: OctaCard(
                   padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
                   margin: EdgeInsets.zero,
+                  color: Colors.black.withValues(alpha: 0.55),
+                  border: AppColors.gold.withValues(alpha: 0.45),
                   child: TaleOfTheTape(
                       tu: tu, rival: rival, pesoTu: widget.pesos?.tu, pesoRival: widget.pesos?.rival),
                 ),
@@ -4135,6 +4139,7 @@ class _FightScreenState extends State<FightScreen>
     return Positioned.fill(
       child: FondoMarca(
         foco: const Alignment(0, -0.2),
+        noche: true,
         piel: _telonColor,
         child: SafeArea(
           child: Padding(

@@ -141,6 +141,7 @@ class _PesajeScreenState extends State<PesajeScreen> with SingleTickerProviderSt
       child: Scaffold(
         backgroundColor: AppColors.bg,
         body: FondoMarca(
+          noche: true,
           piel: AppTheme.skin.primary,
           foco: const Alignment(0, -0.45),
           child: SafeArea(
@@ -757,10 +758,36 @@ class _Plataforma extends CustomPainter {
     canvas.drawPath(Marca.octogono(c, r * 0.98), Paint()..color = Marca.tinta);
     canvas.drawPath(Marca.octogono(c, r * 0.94), Paint()..shader = Marca.metal.createShader(caja));
     canvas.drawPath(Marca.octogono(c, r * 0.87), Paint()..color = Marca.tinta);
+    // El cristal de la báscula: grafito, con la luz del foco que cae arriba.
     canvas.drawPath(
       Marca.octogono(c, r * 0.83),
       Paint()
-        ..shader = const RadialGradient(colors: [Color(0xFF3A151C), Color(0xFF16080B)]).createShader(caja),
+        ..shader = const RadialGradient(
+          center: Alignment(0, -0.35),
+          radius: 0.95,
+          colors: [Color(0xFF34343A), Color(0xFF151517), Color(0xFF0B0B0C)],
+          stops: [0, 0.6, 1],
+        ).createShader(caja),
+    );
+    canvas.save();
+    canvas.clipPath(Marca.octogono(c, r * 0.83));
+    canvas.drawRect(
+      caja,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(0, -1),
+          radius: 0.9,
+          colors: [Marca.oro.withValues(alpha: 0.18), Marca.oro.withValues(alpha: 0)],
+        ).createShader(caja),
+    );
+    canvas.restore();
+    // Un filo de oro por dentro del marco.
+    canvas.drawPath(
+      Marca.octogono(c, r * 0.83),
+      Paint()
+        ..color = Marca.oro.withValues(alpha: 0.35)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2,
     );
     // Los postes de la jaula, hacia el centro.
     final Paint raya = Paint()
