@@ -2538,7 +2538,7 @@ class FightScreen extends StatefulWidget {
 }
 
 class _FightScreenState extends State<FightScreen>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late FightEngine engine;
 
   /// El dado de si el pupilo hace caso: aparte del de la pelea.
@@ -2682,6 +2682,10 @@ class _FightScreenState extends State<FightScreen>
 
   /// Temblor de pantalla en los golpes grandes.
   late final AnimationController _temblor;
+  // El fogonazo: la pantalla se tiñe un instante del color de lo que pasa
+  // (la caída, el corte, la llave, el final).
+  late final AnimationController _fogonazo;
+  Color _colorFogonazo = AppColors.danger;
 
   /// Rótulo de retransmisión de lo que acaba de pasar. Se va solo y nunca
   /// bloquea un toque.
@@ -2758,6 +2762,7 @@ class _FightScreenState extends State<FightScreen>
   void initState() {
     super.initState();
     _temblor = AnimationController(vsync: this, duration: AppMotion.slow);
+    _fogonazo = AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
 
     widget.playerFighter.resetFightStatus();
     widget.opponentFighter.resetFightStatus();
@@ -2875,6 +2880,7 @@ class _FightScreenState extends State<FightScreen>
     _goteo?.cancel();
     _calor?.cancel();
     _temblor.dispose();
+    _fogonazo.dispose();
     _scrollCtrl.dispose();
     super.dispose();
   }
@@ -2899,6 +2905,44 @@ class _FightScreenState extends State<FightScreen>
 
   void _temblar() {
     if (!MediaQuery.disableAnimationsOf(context)) _temblor.forward(from: 0);
+  }
+
+  void _encender(Color color) {
+    if (MediaQuery.disableAnimationsOf(context)) return;
+    _colorFogonazo = color;
+    _fogonazo.forward(from: 0);
+  }
+
+  /// El fogonazo: los bordes de la pantalla se encienden del color y se apagan.
+  Widget _vistaFogonazo() {
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: RepaintBoundary(
+          child: AnimatedBuilder(
+            animation: _fogonazo,
+            builder: (_, _) {
+              final double v = _fogonazo.value;
+              if (v == 0 || v == 1) return const SizedBox.shrink();
+              // Sube rápido y se apaga despacio.
+              final double a = (v < 0.12 ? v / 0.12 : (1 - v) / 0.88) * 0.42;
+              return DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    radius: 1.05,
+                    colors: [
+                      _colorFogonazo.withValues(alpha: 0),
+                      _colorFogonazo.withValues(alpha: a * 0.35),
+                      _colorFogonazo.withValues(alpha: a),
+                    ],
+                    stops: const [0.45, 0.75, 1.0],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
   }
 
   void _ponerRotulo(IconData icono, String titulo, String? detalle, Color color) {
@@ -3304,6 +3348,16 @@ class _FightScreenState extends State<FightScreen>
         'color': _eventColor(result),
         'icon': _eventIcon(result),
         'isHighlight': isFinish || isKnock,
+        // El color de lo gordo del minuto, para su línea del motor.
+        'fuerte': isFinish || isKnock
+            ? (_eventColor(result) == AppColors.silver ? AppColors.gold : _eventColor(result))
+            : isCut || isDanger
+                ? AppColors.danger
+                : isSubAttempt
+                    ? AppColors.violet
+                    : falta != null
+                        ? AppColors.warning
+                        : null,
         'isRound': false,
       });
     });
@@ -3316,17 +3370,24 @@ class _FightScreenState extends State<FightScreen>
       setState(() {
         if (isFinish) {
           _prepararTelon();
+          final bool aLosPuntos = engine.winMethod == 'DEC' || engine.winMethod == 'DRAW';
+          if (!aLosPuntos) _encender(engine.winMethod == 'SUB' ? AppColors.violet : AppColors.danger);
         } else if (isKnock) {
           _ponerRotulo(Icons.flash_on, 'KNOCKDOWN', t('refCounts'), AppColors.gold);
+          _encender(AppColors.gold);
         } else if (falta != null) {
           final bool punto = falta.castigo == CastigoFalta.punto;
           _ponerRotulo(Icons.gavel, punto ? 'PUNTO DEDUCIDO' : 'FALTA', falta.tipo.nombre, AppColors.warning);
+          _encender(AppColors.warning);
         } else if (isSubAttempt) {
           _ponerRotulo(Icons.back_hand, subName, t('subAttempt'), AppColors.violet);
+          _encender(AppColors.violet);
         } else if (isCut) {
           _ponerRotulo(Icons.bloodtype, t('openCut'), null, AppColors.danger);
+          _encender(AppColors.danger);
         } else if (isDanger) {
           _ponerRotulo(Icons.warning_rounded, t('inDanger'), null, AppColors.danger);
+          _encender(AppColors.danger);
         }
       });
       // Sonido y vibración: uno por suceso.
@@ -3802,7 +3863,7 @@ class _FightScreenState extends State<FightScreen>
   /// Un minuto: la cabecera y sus líneas, cada una con su segundo del asalto.
   /// El último, en tarjeta y entrando línea a línea; los anteriores, apagados.
   Widget _bloqueDelMinuto(_Minuto m,
-      {required Color color, required bool destacado, required bool reciente, int? visibles}) {
+      {required Color color, required bool destacado, required bool reciente, int? visibles, Color? fuerte}) {
     // En automático rápido no da tiempo a verlo entrar: se pinta ya.
     final bool vivo = reciente && _autoModo < 2 && AppMotion.of(context, AppMotion.quick) != Duration.zero;
     // Saliendo línea a línea, cada una entra sola (sin escalonar).
@@ -3820,8 +3881,12 @@ class _FightScreenState extends State<FightScreen>
       ),
       for (int k = 0; k < cuantas; k++)
         vivo
-            ? EntranceFade(key: ValueKey<int>(k), index: goteo ? 0 : k, offsetY: 6, child: _lineaDelMinuto(m, m.lineas[k], reciente))
-            : _lineaDelMinuto(m, m.lineas[k], reciente),
+            ? EntranceFade(
+                key: ValueKey<int>(k),
+                index: goteo ? 0 : k,
+                offsetY: 6,
+                child: _lineaDelMinuto(m, m.lineas[k], reciente, fuerte: fuerte))
+            : _lineaDelMinuto(m, m.lineas[k], reciente, fuerte: fuerte),
     ];
     final Widget columna = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: filas);
     if (!reciente && !destacado) {
@@ -3841,7 +3906,7 @@ class _FightScreenState extends State<FightScreen>
     );
   }
 
-  Widget _lineaDelMinuto(_Minuto m, LineaDelMinuto l, bool reciente) {
+  Widget _lineaDelMinuto(_Minuto m, LineaDelMinuto l, bool reciente, {Color? fuerte}) {
     final bool motor = l.tipo == TipoDeLinea.motor;
     final Color color = motor
         ? _eventColor(l.texto)
@@ -3859,6 +3924,51 @@ class _FightScreenState extends State<FightScreen>
     };
     final int seg = (m.numero - 1) * 60 + l.segundo;
     final String reloj = '${seg ~/ 60}:${(seg % 60).toString().padLeft(2, '0')}';
+    // Lo gordo (la caída, el golpazo, el corte y la sangre, la llave, la
+    // falta, el final) sale en su tarjeta, teñida de su color y en negrita,
+    // como antes de contar la pelea minuto a minuto. El jugador: "me gustaban
+    // los efectos de golpe fuerte en otro color, ahí se veía cuando había
+    // corte" (diciembre de 2026).
+    final Color porTexto = motor || l.tipo == TipoDeLinea.golpe ? _eventColor(l.texto) : AppColors.silver;
+    final Color tinte = porTexto != AppColors.silver ? porTexto : (motor ? fuerte : null) ?? AppColors.silver;
+    if (tinte != AppColors.silver) {
+      return Container(
+        margin: const EdgeInsets.only(top: 2, bottom: 6),
+        padding: const EdgeInsets.fromLTRB(8, 7, 10, 7),
+        decoration: ShapeDecoration(
+          color: tinte.withValues(alpha: reciente ? 0.16 : 0.08),
+          shape: CorteBorder(
+            cut: AppCut.chip,
+            side: BorderSide(color: tinte.withValues(alpha: reciente ? 0.6 : 0.3), width: reciente ? 1.5 : 1),
+          ),
+        ),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SizedBox(
+            width: 30,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Tx(reloj, style: AppTheme.stat(size: 10.5, color: tinte.withValues(alpha: 0.85))),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 1, right: 8),
+            child: Icon(_eventIcon(l.texto) == Icons.mic ? Icons.flash_on : _eventIcon(l.texto),
+                size: reciente ? 17 : 14, color: tinte),
+          ),
+          Expanded(
+            child: Tx(
+              l.texto,
+              style: AppTheme.body(
+                size: reciente ? 14 : 12.5,
+                color: reciente ? AppColors.text : AppColors.silver,
+                weight: FontWeight.w700,
+                height: 1.38,
+              ),
+            ),
+          ),
+        ]),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -3902,6 +4012,7 @@ class _FightScreenState extends State<FightScreen>
           return KeyedSubtree(
             key: ValueKey<int>(item['id'] as int),
             child: _bloqueDelMinuto(minuto,
+                fuerte: item['fuerte'] as Color?,
                 color: item['color'] as Color? ?? AppColors.silver,
                 destacado: item['isHighlight'] as bool? ?? false,
                 reciente: i == 0,
@@ -4355,6 +4466,21 @@ class _FightScreenState extends State<FightScreen>
           child: Scaffold(
           backgroundColor: AppColors.bg,
           body: Stack(children: [
+            // El calentamiento va al fondo de todo y tapado por el color de la
+            // pantalla: el cartel de presentación deja ver lo de debajo, y en
+            // la web se veía un instante a través de él.
+            if (_calentando && _presentacion)
+              Positioned.fill(
+                child: ExcludeSemantics(
+                  child: IgnorePointer(
+                    child: Stack(children: [
+                      const Positioned.fill(child: ResumenAnimado.paraCalentar()),
+                      _vistaRotulo(_Rotulo(Icons.flash_on, 'KNOCKDOWN', t('refCounts'), AppColors.gold)),
+                      const Positioned.fill(child: ColoredBox(color: AppColors.bg)),
+                    ]),
+                  ),
+                ),
+              ),
             SafeArea(
               // Cada bloque en su capa: una línea nueva del relato, el botón que
               // se pulsa o el rótulo no repintan el marcador, ni al revés.
@@ -4370,18 +4496,9 @@ class _FightScreenState extends State<FightScreen>
                 RepaintBoundary(child: _mandos()),
               ]),
             ),
+            _vistaFogonazo(),
             if (_rotulo != null) _vistaRotulo(_rotulo!),
             if (_telon) _vistaTelon(),
-            if (_calentando && _presentacion) ...[
-              const Positioned.fill(
-                child: ExcludeSemantics(
-                  child: IgnorePointer(
-                    child: ResumenAnimado.paraCalentar(),
-                  ),
-                ),
-              ),
-              _vistaRotulo(_Rotulo(Icons.flash_on, 'KNOCKDOWN', t('refCounts'), AppColors.gold)),
-            ],
             if (_presentacion) _cartelPresentacion(),
           ]),
           ),
