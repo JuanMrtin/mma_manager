@@ -174,6 +174,10 @@ class Video {
 
   /// De quién habla (para los comentarios); vacío si de nadie.
   final String protagonista;
+
+  /// El otro de la pelea, si va de dos (la miniatura los enfrenta); vacío si
+  /// no. Los vídeos guardados antes no lo tienen.
+  final String rival;
   final int segundos;
 
   /// Día absoluto de la partida en que se subió (`Manager.diaAbsoluto`).
@@ -192,6 +196,7 @@ class Video {
     required this.miniatura,
     required this.descripcion,
     required this.protagonista,
+    this.rival = '',
     required this.segundos,
     required this.dia,
     required this.objetivo,
@@ -221,6 +226,7 @@ class Video {
         'm': miniatura,
         if (descripcion.isNotEmpty) 'e': descripcion,
         if (protagonista.isNotEmpty) 'p': protagonista,
+        if (rival.isNotEmpty) 'b': rival,
         's': segundos,
         'd': dia,
         'o': objetivo,
@@ -236,6 +242,7 @@ class Video {
         miniatura: j['m'] as String? ?? '',
         descripcion: j['e'] as String? ?? '',
         protagonista: j['p'] as String? ?? '',
+        rival: j['b'] as String? ?? '',
         segundos: (j['s'] as num?)?.toInt() ?? 600,
         dia: (j['d'] as num?)?.toInt() ?? 0,
         objetivo: (j['o'] as num?)?.toInt() ?? 1000,
@@ -511,6 +518,7 @@ class Tubo {
 
   Video _nuevo(Canal c, String tipo, String titulo, String miniatura, String descripcion,
       {required String protagonista,
+      String rival = '',
       required double interes,
       required int dia,
       required bool sobreTi,
@@ -526,6 +534,7 @@ class Tubo {
       miniatura: miniatura,
       descripcion: [descripcion, cierre].where((s) => s.isNotEmpty).join('\n\n'),
       protagonista: protagonista,
+      rival: rival,
       segundos: _duracion(c, tipo, r),
       dia: dia,
       objetivo: _objetivo(c, interes, r, tipo: tipo),
@@ -631,7 +640,7 @@ class Tubo {
           desc = _b(v, tipo == 'reaccion' ? 'd.reaccion' : (tipo == 'polemica' ? 'd.polemica' : 'd.analisis'), [t.a, t.b]);
       }
       hechos.add(_nuevo(c, tipo, titulo, mini, desc,
-          protagonista: t.a, interes: t.interes, dia: dia, sobreTi: tuyo, v: v, r: r));
+          protagonista: t.a, rival: t.b, interes: t.interes, dia: dia, sobreTi: tuyo, v: v, r: r));
     }
     return hechos;
   }
@@ -641,7 +650,7 @@ class Tubo {
     // El ganador primero: en una derrota tuya, el ganador es el rival.
     final (String g, String p) = t.tipo == 'tuPelea' && !t.gana ? (t.b, t.a) : (t.a, t.b);
     return _nuevo(c, 'analisis', _b(v, 'v.mmarc.pelea', [g, p, t.liga]), _b(v, 'm.mmarc'), _b(v, 'd.analisis', [g, p]),
-        protagonista: g, interes: max(t.interes, 0.35), dia: dia, sobreTi: t.tipo.startsWith('tu'), v: v, r: r);
+        protagonista: g, rival: p, interes: max(t.interes, 0.35), dia: dia, sobreTi: t.tipo.startsWith('tu'), v: v, r: r);
   }
 
   // ── Lo que pasa al momento ─────────────────────────────────────────────
@@ -742,7 +751,7 @@ class Tubo {
         if (c != null) {
           _nuevo(c, 'previa', _b(v, _claveDe(c, 'previa', 'v.mundo.previa', r), [camp, asp, liga]), _b(v, 'm.previa'),
               _b(v, 'd.previa', [camp, asp]),
-              protagonista: camp, interes: i, dia: diaEntre(desde), sobreTi: false, v: v, r: r);
+              protagonista: camp, rival: asp, interes: i, dia: diaEntre(desde), sobreTi: false, v: v, r: r);
         }
       }
       if (r.nextInt(100) < 30) {
@@ -850,7 +859,7 @@ class Tubo {
     final bool conNumero = RegExp('(^|[^0-9])${a[1]}([^0-9]|\$)').hasMatch(titulo);
     final String m2 = conNumero && r.nextBool() ? 'TOP ${a[1]}' : _b(v, mini);
     return _nuevo(c, tipo, titulo, m2, _b(v, desc, a),
-        protagonista: prota, interes: interes, dia: dia, sobreTi: false, v: v, r: r, contar: contar);
+        protagonista: prota, rival: prota.isNotEmpty && titulo.contains(a[3]) ? a[3] : '', interes: interes, dia: dia, sobreTi: false, v: v, r: r, contar: contar);
   }
 
   /// Crecen los canales: los suscriptores con lo que se ha visto este mes, y
@@ -918,7 +927,7 @@ class Tubo {
       if (c == null) continue;
       _nuevo(c, 'previa', _b(v, _claveDe(c, 'previa', 'v.mundo.previa', r), [camp, asp, liga]), _b(v, 'm.previa'),
           _b(v, 'd.previa', [camp, asp]),
-          protagonista: camp, interes: i, dia: hoy - 1 - r.nextInt(20), sobreTi: false, v: v, r: r, contar: false);
+          protagonista: camp, rival: asp, interes: i, dia: hoy - 1 - r.nextInt(20), sobreTi: false, v: v, r: r, contar: false);
     }
     // Ningún canal se abre vacío: los que no han salido, con un par de
     // vídeos de los suyos (o una lista, que hacen todos).

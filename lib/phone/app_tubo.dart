@@ -550,14 +550,20 @@ class _PaginaVideoState extends State<PaginaVideo> {
                     ),
                   ),
                 ),
+                // El tiempo, en su pastilla oscura: encima de las letras de
+                // la miniatura también se lee.
                 Positioned(
-                  left: 10,
-                  bottom: 10,
-                  child: Text(
-                      v.directo
-                          ? duracionDeVideo(v.segundos)
-                          : '${duracionDeVideo((v.segundos * m.tubo.vistoDe(v)).round())} / ${duracionDeVideo(v.segundos)}',
-                      style: _estilo(11.5, color: Colors.white, weight: FontWeight.w600)),
+                  left: 8,
+                  bottom: 8,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(color: const Color(0xCC000000), borderRadius: BorderRadius.circular(4)),
+                    child: Text(
+                        v.directo
+                            ? duracionDeVideo(v.segundos)
+                            : '${duracionDeVideo((v.segundos * m.tubo.vistoDe(v)).round())} / ${duracionDeVideo(v.segundos)}',
+                        style: _estilo(11.5, color: Colors.white, weight: FontWeight.w600)),
+                  ),
                 ),
               ]),
             ),

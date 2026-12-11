@@ -22,6 +22,8 @@ import '../videos.dart';
 import 'imagenes_apps.dart';
 import 'tx.dart';
 
+export 'miniatura_ui.dart';
+
 /// Lo más grande que se enseña la foto de un creador (puntos): son de 384 px,
 /// así que hasta aquí se ven nítidas en cualquier pantalla.
 const double kLadoMaximoFotoMmarc = 128;
@@ -412,154 +414,7 @@ class CabeceraDeCanal extends StatelessWidget {
 }
 
 // ── LA MINIATURA DE UN VÍDEO ───────────────────────────────────────────────
-
-/// La miniatura de un vídeo, 16:9: el fondo de su canal, el texto grande que
-/// pone el creador y la duración. Las de MMARC, en su rojo, con su cara
-/// pequeña en un aro (nunca estirada) y su nombre de fondo.
-class Miniatura extends StatelessWidget {
-  final Video video;
-
-  /// Lo visto (0 a 1): la barra roja de abajo.
-  final double visto;
-  final double radio;
-
-  /// Grande (en la página del vídeo): texto más grande y sin la duración.
-  final bool grande;
-  const Miniatura(this.video, {super.key, this.visto = 0, this.radio = 12, this.grande = false});
-
-  @override
-  Widget build(BuildContext context) {
-    final Video v = video;
-    final Canal c = canalDe(v.canal);
-    final bool mmarc = c.esMmarc;
-    final bool presentador = kCanalesDePersona.contains(c.id);
-    final Creador? creador = c.real && !mmarc ? creadorDelCanal(c.id) : null;
-    // Dos colores para el texto, como las miniaturas de verdad.
-    // Sobre un canal amarillo o dorado, siempre blanco.
-    final bool claro = Color(c.color).computeLuminance() > 0.45;
-    final Color tinta = mmarc || claro || v.semilla.isEven ? Colors.white : const Color(0xFFFFE14D);
-    return RepaintBoundary(
-      child: AspectRatio(
-        aspectRatio: 16 / 9,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(radio),
-          child: LayoutBuilder(builder: (context, caja) {
-            final double w = caja.maxWidth, h = caja.maxHeight;
-            final double cara = min(h * 0.4, kLadoMaximoFotoMmarc);
-            final bool caraAcara = v.tipo == 'previa';
-            return Stack(fit: StackFit.expand, children: [
-              FotoDeEscena(escenaDelVideo(v), v.protagonista.isEmpty ? v.semilla : '${v.protagonista}·${v.tipo}',
-                  color: mmarc ? const Color(kColorMmarc) : Color(c.color), espejo: v.semilla.isOdd),
-              if (mmarc)
-                // Su nombre de fondo, enorme y apenas visible.
-                Positioned(
-                  left: -w * 0.02,
-                  top: -h * 0.12,
-                  child: Text('MMARC',
-                      style: AppTheme.display(size: h * 0.62, color: Colors.white.withValues(alpha: 0.07), spacing: -1)),
-                ),
-              // El suelo, en sombra: el peleador se funde por abajo.
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Colors.transparent, Colors.black.withValues(alpha: 0.5)],
-                    stops: const [0.6, 1],
-                  ),
-                ),
-              ),
-              // Una sombra bajo el texto, para que se lea encima del luchador.
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    colors: [Colors.black.withValues(alpha: 0.55), Colors.transparent],
-                    stops: const [0.3, 0.7],
-                  ),
-                ),
-              ),
-              // La cara de quien hace el vídeo, arriba a la izquierda: MMARC
-              // (su foto, como mucho a 64) o el que reacciona.
-              if (mmarc)
-                Positioned(left: w * 0.045, top: w * 0.04, child: FotoDeMmarc(tam: cara, aro: true))
-              else if (creador != null)
-                Positioned(left: w * 0.045, top: w * 0.04, child: FotoDeCreador(creador, tam: cara, aro: true))
-              else if (presentador)
-                Positioned(
-                  left: w * 0.045,
-                  top: w * 0.04,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: Colors.white, width: max(1.5, cara * 0.05)),
-                      boxShadow: const [BoxShadow(color: Color(0x99000000), blurRadius: 6)],
-                    ),
-                    child: CaraDePersona(c.nombre, tam: cara, color: Color(c.color), ruta: 'assets/imagenes/persona_${c.id}.webp'),
-                  ),
-                ),
-              // El texto de la miniatura.
-              Positioned(
-                left: w * 0.05,
-                right: w * (caraAcara ? 0.5 : 0.42),
-                bottom: w * 0.1,
-                child: Tx(v.miniatura,
-                    maxLines: 2,
-                    overflow: TextOverflow.clip,
-                    style: AppTheme.display(size: w * (grande ? 0.085 : 0.09), color: tinta, spacing: 0.2, weight: FontWeight.w700)
-                        .copyWith(height: 1.0, shadows: const [
-                      Shadow(color: Color(0xE6000000), blurRadius: 0, offset: Offset(2, 2)),
-                      Shadow(color: Color(0x99000000), blurRadius: 8),
-                    ])),
-              ),
-              if (v.directo)
-                Positioned(
-                  right: 6,
-                  bottom: 6,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                    decoration: BoxDecoration(color: VideoColors.marcaOscuro, borderRadius: BorderRadius.circular(4)),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      const Icon(Icons.sensors, size: 12, color: Colors.white),
-                      const SizedBox(width: 3),
-                      Tx('EN DIRECTO', style: AppTheme.body(size: 10.5, color: Colors.white, weight: FontWeight.w700, height: 1.2)),
-                    ]),
-                  ),
-                )
-              else if (!grande)
-                Positioned(
-                  right: 6,
-                  bottom: visto > 0 ? 9 : 6,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                    decoration: BoxDecoration(color: const Color(0xCC000000), borderRadius: BorderRadius.circular(4)),
-                    child: Text(duracionDeVideo(v.segundos),
-                        style: AppTheme.body(size: 11.5, color: Colors.white, weight: FontWeight.w600, height: 1.3)),
-                  ),
-                ),
-              if (visto > 0)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  height: 3.5,
-                  child: ColoredBox(
-                    color: const Color(0x66FFFFFF),
-                    child: FractionallySizedBox(
-                      alignment: Alignment.centerLeft,
-                      widthFactor: visto.clamp(0.0, 1.0),
-                      child: const ColoredBox(color: VideoColors.marca),
-                    ),
-                  ),
-                ),
-            ]);
-          }),
-        ),
-      ),
-    );
-  }
-}
+// En miniatura_ui.dart.
 
 // ── LA PORTADA DE SU COLUMNA ───────────────────────────────────────────────
 
