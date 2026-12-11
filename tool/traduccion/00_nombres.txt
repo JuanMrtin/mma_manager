@@ -1273,3 +1273,61 @@ PT: =
 ES: MMARC
 EN: =
 PT: =
+
+# Los creadores reales con su permiso (lib/creadores.dart): iguales en todos los idiomas.
+
+ES: Cristian
+EN: =
+PT: =
+
+ES: MMA Sin Límites
+EN: =
+PT: =
+
+ES: Diego Ortiz MMA Español
+EN: =
+PT: =
+
+ES: Diego Ortiz
+EN: =
+PT: =
+
+ES: MMA con Diego Ortiz
+EN: =
+PT: =
+
+ES: Cesar Alonso MMA
+EN: =
+PT: =
+
+ES: Cesar Alonso
+EN: =
+PT: =
+
+ES: Cesar Alonso Fight
+EN: =
+PT: =
+
+ES: Luis Rodríguez MMA
+EN: =
+PT: =
+
+ES: Luis Rodríguez
+EN: =
+PT: =
+
+ES: Doberdan MMA
+EN: =
+PT: =
+
+ES: Alexandre Zurawski
+EN: =
+PT: =
+
+ES: MMA SIN LÍMITES
+EN: =
+PT: =
+
+ES: Luis Rodriguez MMA
+EN: =
+PT: =

@@ -15,11 +15,15 @@ void main() {
       for (final e in Escena.values)
         for (int i = 0; i < 60; i++) ...[rutaDeEscena(e, i), rutaDeEscena(e, 'Peleador $i')],
       for (int i = 0; i < 60; i++) ...[rutaDeRetrato('Persona $i'), rutaDeRetrato('Persona${i}a'), rutaDeCaraDePeleador('P $i')],
-      for (final c in kCanales.where((c) => !c.esMmarc)) ...[
+      for (final c in kCanales.where((c) => !c.real)) ...[
         'assets/imagenes/cabecera_${c.id}.webp',
         kCanalesDePersona.contains(c.id) ? 'assets/imagenes/persona_${c.id}.webp' : 'assets/imagenes/canal_${c.id}.webp',
       ],
-      for (final m in kMedios.where((m) => m.id != kIdMmarc)) 'assets/imagenes/medio_${m.id}.webp',
+      // Los creadores reales (lib/creadores.dart): su foto y la cabecera de
+      // su canal; los medios son ellos.
+      for (final c in kCreadores) ...[c.foto, ?c.cabecera],
+      for (final c in kCanales.where((c) => c.real)) creadorDelCanal(c.id)!.foto,
+      for (final m in kMedios) creadorDe(m.id)!.foto,
     ];
     final List<String> faltan = rutas.toSet().where((r) => !File(r).existsSync()).toList();
     expect(faltan, isEmpty, reason: 'correr python tool/imagenes/elegir.py');

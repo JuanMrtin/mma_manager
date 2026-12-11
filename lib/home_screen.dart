@@ -103,7 +103,6 @@ import 'phone/app_prensa.dart';
 import 'phone/app_tubo.dart';
 import 'widgets/canal_ui.dart';
 import 'widgets/imagenes_apps.dart';
-import 'videos.dart';
 import 'phone/apps_utiles.dart';
 import 'phone/estilo_apps.dart';
 import 'world_sim.dart' show puedePelear, CombateDeContender, nivelDe;
@@ -2228,15 +2227,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// visualizaciones. Las cifras salen de los me gusta, no del azar.
   Widget _buildFeedPostCard(SocialPost post) {
     final String ini = post.author.isNotEmpty ? post.author[0].toUpperCase() : '?';
-    final Medio? medio = kMedios.where((x) => x.handle == post.handle && x.id != kIdMmarc).firstOrNull;
+    // Los creadores reales (lib/creadores.dart), con su foto, su nombre y su
+    // @ de X; también en lo guardado con las cuentas inventadas de antes.
+    final Creador? creador = post.isPlayer ? null : creadorDeCuenta(post.author, post.handle);
+    final String autor = creador?.nombreX ?? post.author;
+    final String arroba = creador?.handleX ?? post.handle;
+    final Medio? medio = creador != null ? null : kMedios.where((x) => x.handle == post.handle).firstOrNull;
     final bool cuentaOficial = !post.isPlayer &&
         (post.handle.endsWith('official') ||
             post.handle.endsWith('_oficial') ||
             post.handle == kPodcast.handle);
     final Color c = post.isPlayer ? AppTheme.skin.ink : ChatColors.deNombre(post.author);
+    // A una persona real no se le pone una insignia que no tiene.
     final bool verificado = post.isPlayer
         ? widget.manager.currentFighter.socialMediaFollowers >= 100000
-        : (post.likes >= 400 || post.handle.startsWith('@') && kMedios.any((x) => x.handle == post.handle));
+        : creador == null && post.likes >= 400;
     String cifra(int n) => n >= 1000000
         ? '${(n / 1000000).toStringAsFixed(1)}M'
         : n >= 1000
@@ -2266,9 +2271,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ]),
           ),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          // MMARC, con su foto (lib/videos.dart).
-          if (post.handle == kMmarcX)
-            const FotoDeMmarc(tam: 40)
+          if (creador != null)
+            FotoDeCreador(creador, tam: 40)
           else if (medio != null)
             LogoDeMedio(medio.id, tam: 40)
           else if (cuentaOficial)
@@ -2297,7 +2301,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 // El nombre manda sobre la @: como en las redes de verdad.
                 Flexible(
                   flex: 3,
-                  child: Tx(post.author,
+                  child: Tx(autor,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.body(size: 14, color: SocialColors.texto, weight: FontWeight.w800)
@@ -2310,7 +2314,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 const SizedBox(width: 4),
                 Flexible(
                   flex: 1,
-                  child: Text(post.handle,
+                  child: Text(arroba,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.body(size: 13, color: SocialColors.secundario)),

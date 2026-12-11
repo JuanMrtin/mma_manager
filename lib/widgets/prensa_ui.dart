@@ -59,8 +59,9 @@ class LogoDeMedio extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // La columna de MMARC lleva su foto.
-    if (medioId == kIdMmarc) return FotoDeMmarc(tam: tam);
+    // Los medios son creadores reales: su foto (lib/creadores.dart).
+    final Creador? creador = creadorDe(kAliasDeMedio[medioId] ?? medioId);
+    if (creador != null) return FotoDeCreador(creador, tam: tam);
     final Medio m = medioDe(medioId);
     final Color c = NewsColors.deMedio(medioId);
     final _Logo logo = _kLogos[medioId] ??
@@ -107,12 +108,20 @@ class FirmaDeNoticia extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (n.firma == 'MMARC') return FotoDeMmarc(tam: tam);
+    final Creador? creador = creadorDeFirma(n.firma) ?? creadorDe(kAliasDeMedio[n.medio] ?? n.medio);
+    if (creador != null) return FotoDeCreador(creador, tam: tam);
     if (n.firma.isEmpty || n.firma.startsWith('Redacción') || n.firma.startsWith('Equipo')) {
       return LogoDeMedio(n.medio, tam: tam);
     }
     return CaraDePersona(n.firma, tam: tam, color: NewsColors.deMedio(n.medio));
   }
+}
+
+/// Quien firma, como se enseña: las piezas guardadas de los medios de antes
+/// (con firmas inventadas) salen con la firma del creador que ocupa su sitio.
+String firmaDeLaNoticia(Noticia n) {
+  if (n.firma.isEmpty || n.firma.startsWith('Redacción') || n.firma.startsWith('Equipo')) return n.firma;
+  return (creadorDeFirma(n.firma) ?? creadorDe(kAliasDeMedio[n.medio] ?? n.medio))?.firma ?? n.firma;
 }
 
 /// El nombre del medio con su logo.
@@ -402,7 +411,7 @@ class PaginaNoticia extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${traducir('Por')} ${n.firma}',
+                Text('${traducir('Por')} ${firmaDeLaNoticia(n)}',
                     style: AppTheme.body(size: 13, color: NewsColors.texto, weight: FontWeight.w700)),
                 Text('${n.fecha}  ·  ${minutosDeLectura(n)} ${traducir('min de lectura')}',
                     style: AppTheme.body(size: 11.5, color: NewsColors.secundario)),

@@ -9,6 +9,7 @@
 // su RepaintBoundary, y las imágenes se decodifican al tamaño en que se ven.
 import 'package:flutter/material.dart';
 
+import '../creadores.dart';
 import '../manager.dart';
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
@@ -756,7 +757,11 @@ class _ComentarioFila extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        CaraDePersona(c.autor, tam: 26, color: color),
+        // Quien comenta y es real (Alexandre Zurawski), con su foto.
+        if (creadorDeCuenta('', c.autor) case final Creador real)
+          FotoDeCreador(real, tam: 26)
+        else
+          CaraDePersona(c.autor, tam: 26, color: color),
         const SizedBox(width: 10),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -891,13 +896,13 @@ class _PaginaCanalState extends State<PaginaCanal> {
                     const SizedBox(width: 4),
                     Tx('...más', style: _estilo(13, weight: FontWeight.w700)),
                   ]),
-                  if (c.esMmarc) ...[
+                  if (c.esMmarc || (c.real && creadorDelCanal(c.id) != null)) ...[
                     const SizedBox(height: 6),
                     Row(children: [
                       const Icon(Icons.link, size: 16, color: VideoColors.enlace),
                       const SizedBox(width: 4),
                       Flexible(
-                        child: Text(kMmarcInstagram,
+                        child: Text(c.esMmarc ? kMmarcInstagram : 'x.com/${creadorDelCanal(c.id)!.handleX.substring(1)}',
                             maxLines: 1, overflow: TextOverflow.ellipsis, style: _estilo(13, color: VideoColors.enlace)),
                       ),
                     ]),
@@ -1025,6 +1030,11 @@ class _MasInformacion extends StatelessWidget {
               enlace(Icons.photo_camera_outlined, 'Instagram', kMmarcInstagram),
               enlace(Icons.alternate_email, 'X', 'x.com/${kMmarcX.substring(1)}'),
               enlace(Icons.live_tv_outlined, 'Twitch', kMmarcTwitch),
+            ] else if (c.real && creadorDelCanal(c.id) != null) ...[
+              const SizedBox(height: 16),
+              Tx('Enlaces', style: _estilo(17, weight: FontWeight.w800)),
+              const SizedBox(height: 4),
+              enlace(Icons.alternate_email, 'X', 'x.com/${creadorDelCanal(c.id)!.handleX.substring(1)}'),
             ],
             const SizedBox(height: 16),
             Tx('Más información', style: _estilo(17, weight: FontWeight.w800)),

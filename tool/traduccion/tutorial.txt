@@ -455,9 +455,9 @@ ES: Hilo: por qué {0} contra {1} es más igualada de lo que dicen los expertos.
 EN: Thread: why {0} vs {1} is closer than the experts say. 1/7
 PT: Fio: por que {0} contra {1} é mais equilibrada do que dizem os especialistas. 1/7
 
-ES: En el episodio de hoy, nuestro pronóstico para {0} contra {1}. Hay división en la mesa.
-EN: On today's episode, our prediction for {0} vs {1}. The panel is split.
-PT: No episódio de hoje, nosso palpite para {0} contra {1}. A mesa está dividida.
+ES: Claves de la pelea de {0} contra {1}. Hoy previa en el canal, y hay mucho que contar.
+EN: Keys to the {0} vs {1} fight. Preview on the channel today, and there's a lot to talk about.
+PT: Chaves da luta de {0} contra {1}. Hoje tem prévia no canal, e tem muito para contar.
 
 ES: suscriptores
 EN: subscribers

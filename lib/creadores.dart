@@ -1,0 +1,172 @@
+// Los creadores de contenido de MMA que salen en el juego con su nombre, su
+// foto y sus cifras: son reales y han dado su permiso (el jugador, diciembre
+// de 2026). Son la única excepción a "ni un nombre real" (CLAUDE.md, regla 12)
+// junto a MMARC, que va aquí con ellos.
+//
+// Dónde sale cada uno:
+//   - Tubo: su canal (lib/videos.dart, `kCanales`), con su foto y su cabecera.
+//   - Redes: su cuenta de X; dan las noticias, los hilos y las exclusivas.
+//   - Prensa: firman las piezas de los medios (lib/medios.dart).
+//   - Alexandre Zurawski, solo en Redes y en los comentarios de Tubo, como
+//     aficionado.
+// Pidió también que en las redes y en la prensa no haya cuentas inventadas:
+// los medios y las cuentas de antes (La Jaula, Álex Herrera...) llevan a uno
+// de estos (`kAliasDeMedio`, `creadorDeCuenta`). Solo se inventan los que
+// comentan en Tubo.
+//
+// Las fotos salen de sus perfiles (assets/canales/<id>_foto.webp, 384 px);
+// donde se veía una marca (una camiseta, un guante), está borrada. La de
+// MMARC es la que mandó el jugador, tal cual: lo pidió así.
+
+class Creador {
+  final String id;
+
+  /// Su nombre en X, tal cual lo tiene.
+  final String nombreX;
+  final String handleX;
+  final int seguidoresX;
+
+  /// Cómo firma en la prensa y cómo se llama su medio.
+  final String firma;
+  final String medio;
+
+  /// diario | revista | web | opinion | agencia | aficionado
+  final String tipo;
+
+  /// Su canal en Tubo (`kCanales`), si tiene.
+  final String? canal;
+  final String foto;
+
+  /// La cabecera de su canal, si tiene canal.
+  final String? cabecera;
+  final int color;
+
+  const Creador(this.id, this.nombreX, this.handleX, this.seguidoresX,
+      {required this.firma,
+      required this.medio,
+      required this.tipo,
+      required this.foto,
+      required this.color,
+      this.canal,
+      this.cabecera});
+
+  bool get tieneMedio => tipo != 'aficionado';
+}
+
+const String kCreadorMmarc = 'mmarc';
+
+/// Sus cifras en X el 11 de diciembre de 2026 (las de Tubo, en `kCanales`).
+const List<Creador> kCreadores = [
+  Creador(kCreadorMmarc, 'MMARC', '@marcmma_', 10280,
+      firma: 'MMARC',
+      medio: 'MMARC',
+      tipo: 'opinion',
+      canal: 'mmarc',
+      foto: 'assets/canales/mmarc_foto.webp',
+      cabecera: 'assets/canales/mmarc_cabecera.jpg',
+      color: 0xFFE10600),
+  Creador('sinlimites', 'Cristian', '@MMASINLIMITES', 20695,
+      firma: 'Cristian',
+      medio: 'MMA Sin Límites',
+      tipo: 'opinion',
+      canal: 'sinlimites',
+      foto: 'assets/canales/sinlimites_foto.webp',
+      cabecera: 'assets/canales/sinlimites_cabecera.webp',
+      color: 0xFFE53935),
+  Creador('diegoortiz', 'Diego Ortiz MMA Español', '@MatadorDeMMA', 202,
+      firma: 'Diego Ortiz',
+      medio: 'MMA con Diego Ortiz',
+      tipo: 'revista',
+      canal: 'diegoortiz',
+      foto: 'assets/canales/diegoortiz_foto.webp',
+      cabecera: 'assets/canales/diegoortiz_cabecera.webp',
+      color: 0xFFC62828),
+  Creador('cesaralonso', 'Cesar Alonso MMA', '@CesarAlonsoM', 4028,
+      firma: 'Cesar Alonso',
+      medio: 'Cesar Alonso Fight',
+      tipo: 'web',
+      canal: 'cesaralonso',
+      foto: 'assets/canales/cesaralonso_foto.webp',
+      cabecera: 'assets/canales/cesaralonso_cabecera.webp',
+      color: 0xFF4FC3F7),
+  Creador('luisrodriguez', 'Luis Rodríguez MMA', '@luisrguez_mma', 1083,
+      firma: 'Luis Rodríguez',
+      medio: 'Luis Rodríguez MMA',
+      tipo: 'diario',
+      canal: 'luisrodriguez',
+      foto: 'assets/canales/luisrodriguez_foto.webp',
+      cabecera: 'assets/canales/luisrodriguez_cabecera.webp',
+      color: 0xFFF5C518),
+  Creador('doberdan', 'El_doberdan', '@eldoberdanMMA', 1385,
+      firma: 'El_doberdan',
+      medio: 'Doberdan MMA',
+      tipo: 'agencia',
+      canal: 'doberdan',
+      foto: 'assets/canales/doberdan_foto.webp',
+      cabecera: 'assets/canales/doberdan_cabecera.webp',
+      color: 0xFFD84315),
+  Creador('zurawski', 'Alexandre Zurawski', '@eldiammante', 580,
+      firma: 'Alexandre Zurawski',
+      medio: '',
+      tipo: 'aficionado',
+      foto: 'assets/canales/zurawski_foto.webp',
+      color: 0xFF7E57C2),
+];
+
+Creador? creadorDe(String id) => kCreadores.where((c) => c.id == id).firstOrNull;
+
+/// El creador de un canal de Tubo.
+Creador? creadorDelCanal(String canal) => kCreadores.where((c) => c.canal == canal).firstOrNull;
+
+/// Los medios inventados de antes y a quién llevan ahora: las noticias
+/// guardadas y las que siguen pidiendo esos medios salen con su firma.
+const Map<String, String> kAliasDeMedio = {
+  'ultimahora': 'doberdan',
+  'lajaula': 'luisrodriguez',
+  'octagono': 'diegoortiz',
+  'cuerpo': 'cesaralonso',
+  'golpebajo': 'sinlimites',
+  'datos': 'sinlimites',
+  'cagereport': 'luisrodriguez',
+  'arena': 'doberdan',
+  'local': 'diegoortiz',
+};
+
+/// Las cuentas de X de antes (medios, el periodista, el pódcast, el analista)
+/// y la de MMARC que se puso a ojo: las publicaciones guardadas con ellas
+/// salen ahora con su creador.
+const Map<String, String> _kHandlesDeAntes = {
+  '@ultimahoramma': 'doberdan',
+  '@lajauladiario': 'luisrodriguez',
+  '@revistaoctagono': 'diegoortiz',
+  '@cuerpoacuerpo': 'cesaralonso',
+  '@golpebajo_mma': 'sinlimites',
+  '@recordmma': 'sinlimites',
+  '@cagereport': 'luisrodriguez',
+  '@arenatv_mma': 'doberdan',
+  '@cronicalocal': 'diegoortiz',
+  '@mmarctw': kCreadorMmarc,
+  '@alexherrera_mma': 'luisrodriguez',
+  '@elvestuariopod': 'doberdan',
+  '@crismontero_analiza': 'sinlimites',
+};
+
+/// Quién escribe una publicación de las redes, por su @ o por su nombre (el
+/// aficionado lleva una @ hecha de su nombre).
+Creador? creadorDeCuenta(String autor, String handle) {
+  final String h = handle.toLowerCase();
+  for (final c in kCreadores) {
+    if (c.handleX.toLowerCase() == h) return c;
+  }
+  final String? antes = _kHandlesDeAntes[h];
+  if (antes != null) return creadorDe(antes);
+  for (final c in kCreadores) {
+    if (c.nombreX == autor || (c.tieneMedio && c.medio == autor)) return c;
+  }
+  return null;
+}
+
+/// El creador que firma con [firma] (también por su nombre de X: las
+/// exclusivas las firma el periodista con el nombre de su cuenta).
+Creador? creadorDeFirma(String firma) =>
+    kCreadores.where((c) => c.tieneMedio && (c.firma == firma || c.nombreX == firma)).firstOrNull;

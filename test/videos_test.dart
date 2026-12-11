@@ -127,6 +127,42 @@ void main() {
     expect(kMedios.any((m) => m.id == kIdMmarc && m.firmas.contains('MMARC')), isTrue);
   });
 
+  test('los creadores reales: su canal con sus cifras, títulos a su manera y su foto', () {
+    // Las cifras de sus canales el 11 de diciembre de 2026 (lib/creadores.dart).
+    const Map<String, (int, int)> cifras = {
+      'sinlimites': (28800, 81),
+      'diegoortiz': (39500, 732),
+      'cesaralonso': (211000, 441),
+      'luisrodriguez': (161, 50),
+      'doberdan': (17600, 598),
+    };
+    for (final e in cifras.entries) {
+      final Canal c = canalDe(e.key);
+      expect(c.id, e.key);
+      expect(c.real, isTrue);
+      expect((c.suscriptores, c.videos), e.value);
+      expect(creadorDelCanal(c.id), isNotNull);
+    }
+    final Tubo t = _unAno();
+    final Set<String> conVideos = {for (final x in t.videos) x.canal};
+    expect(conVideos, containsAll(cifras.keys), reason: 'algún creador no sube nada');
+    // Con títulos suyos: alguno de los de su banco sale en su canal.
+    for (final id in ['sinlimites', 'diegoortiz', 'cesaralonso', 'doberdan']) {
+      final List<String> suyos = [for (final x in t.videos) if (x.canal == id) x.titulo];
+      final bool propio = suyos.any((s) => kBancoVideos.entries
+          .where((e) => e.key.startsWith('v.$id.'))
+          .expand((e) => e.value)
+          .any((plantilla) => RegExp('^${RegExp.escape(plantilla).replaceAll(RegExp(r'\\\{\d+\\\}|\{\d+\}'), '.+')}\$').hasMatch(s)));
+      expect(propio, isTrue, reason: '$id no tiene títulos a su manera: $suyos');
+    }
+    // El canal pequeño no se hincha a mil suscriptores de golpe.
+    expect(t.subsDe('luisrodriguez'), lessThan(1000));
+    // Los medios de la prensa y las cuentas de antes llevan a ellos.
+    expect(medioDe('lajaula').id, 'luisrodriguez');
+    expect(creadorDeCuenta('Álex Herrera', '@alexherrera_mma')?.id, 'luisrodriguez');
+    expect(creadorDeCuenta('Alexandre Zurawski', '@alexandrezurawski42')?.handleX, '@eldiammante');
+  });
+
   test('el GOAT: «X ya es el GOAT» sale cuando lo eres, y no antes', () {
     bool hayGoat(Tubo t) => t.videos.any((x) => x.sobreTi && x.miniatura == 'GOAT' || x.titulo == 'Pedro Salinas ya es el GOAT');
     expect(hayGoat(_unAno(goat: true)) || hayGoat(_unAno(goat: true, semilla: 9)), isTrue);

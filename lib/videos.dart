@@ -64,19 +64,16 @@ class Canal {
 const String kIdMmarc = 'mmarc';
 
 /// MMARC en las otras redes (de su canal: "Enlaces").
-const String kMmarcX = '@mmarctw';
+const String kMmarcX = '@marcmma_';
 const String kMmarcInstagram = 'instagram.com/marc_mma';
 const String kMmarcTwitch = 'twitch.tv/marcmma';
 
-/// REVISAR con MMARC: seguidores de su cuenta en X. No sale en su canal; es
-/// una cifra plausible hasta que la confirme.
-const int kMmarcSeguidoresX = 24000;
+/// Seguidores de su cuenta en X (captura del 11 de diciembre de 2026).
+const int kMmarcSeguidoresX = 10280;
 
-/// La foto y la cabecera de MMARC, de las capturas de su canal que mandó el
-/// jugador. La foto es su cara en la cabecera (209 px, lo más nítido que hay):
-/// se enseña como mucho a 64 puntos. Si llega una foto original, se sustituye
-/// el archivo.
-const String kFotoMmarc = 'assets/canales/mmarc_foto.png';
+/// La foto y la cabecera de MMARC. La foto es la que mandó el jugador, tal
+/// cual (384 px); la cabecera, de las capturas de su canal.
+const String kFotoMmarc = 'assets/canales/mmarc_foto.webp';
 const String kCabeceraMmarc = 'assets/canales/mmarc_cabecera.jpg';
 
 const List<Canal> kCanales = [
@@ -85,6 +82,24 @@ const List<Canal> kCanales = [
   Canal(kIdMmarc, 'MMARC', '@MARC_MMA', 'mmarc', 165000, 283, 24781972, 0xFFE10600,
       'Análisis, listas e historia de las MMA en español. Vídeo nuevo cada semana.',
       pais: 'España', altaDia: 29, altaMes: 4, altaAno: 2023, ritmo: 4, real: true),
+  // Los creadores reales con su permiso (lib/creadores.dart): sus cifras de
+  // Tubo el 11 de diciembre de 2026 y su descripción. Las visitas totales y el
+  // alta, aproximadas (no salen en las capturas).
+  Canal('sinlimites', 'MMA SIN LÍMITES', '@MMASINLIMITES', 'analisis', 28800, 81, 2100000, 0xFFE53935,
+      'Canal dedicado a las MMA: la historia de los peleadores, tops, análisis y opiniones.',
+      pais: 'España', altaDia: 12, altaMes: 3, altaAno: 2022, ritmo: 1, real: true),
+  Canal('diegoortiz', 'MMA con Diego Ortiz', '@MatadorMMA', 'noticias', 39500, 732, 6500000, 0xFFC62828,
+      'Escritor, articulista y narrador de MMA. Previas, análisis y entrevistas a los peleadores.',
+      pais: 'España', altaDia: 6, altaMes: 10, altaAno: 2019, ritmo: 3, real: true),
+  Canal('cesaralonso', 'Cesar Alonso Fight', '@CesarAlonsoFight', 'tecnica', 211000, 441, 38000000, 0xFF4FC3F7,
+      'Contenido sobre artes marciales: tutoriales, reportajes y entrevistas.',
+      pais: 'España', altaDia: 18, altaMes: 1, altaAno: 2017, ritmo: 1.5, real: true),
+  Canal('luisrodriguez', 'Luis Rodriguez MMA', '@luisrodriguezMMA', 'historia', 161, 50, 9000, 0xFFF5C518,
+      'Toda la actualidad de las artes marciales mixtas alrededor del globo, con especial prioridad al deporte nacional.',
+      pais: 'España', altaDia: 2, altaMes: 9, altaAno: 2024, ritmo: 1, real: true),
+  Canal('doberdan', 'eldoberdanMMA', '@eldoberdan13', 'reacciones', 17600, 598, 4200000, 0xFFD84315,
+      'El lado humano del MMA. Información, análisis de las peleas y entrevistas en español.',
+      pais: 'España', altaDia: 25, altaMes: 5, altaAno: 2020, ritmo: 2.5, real: true),
   Canal('sala', 'La Sala de Análisis', '@lasaladeanalisis', 'analisis', 412000, 640, 61200000, 0xFF3D7BFF,
       'Análisis técnico de cada pelea importante, con repeticiones y datos.',
       pais: 'España', altaDia: 14, altaMes: 2, altaAno: 2018, ritmo: 1.5),
@@ -121,18 +136,26 @@ Canal canalDe(String id) => kCanales.firstWhere((c) => c.id == id, orElse: () =>
 
 /// Qué canales hacen cada tipo de vídeo.
 const Map<String, List<String>> kCanalesPorTipo = {
-  'reaccion': ['grada', 'kiko'],
-  'analisis': ['sala', 'lab', 'diez', 'tecnica', 'datos'],
-  'polemica': ['reja', 'kiko', 'rincon'],
-  'previa': ['sala', 'rincon', 'grada', 'lab'],
-  'ranking': ['datos', 'rincon', 'sala'],
-  'lista': ['kiko', 'historias', 'reja', 'diez'],
-  'historia': ['historias'],
-  'tecnica': ['tecnica', 'sala'],
-  'noticias': ['rincon'],
-  'directo': ['grada', 'kiko'],
-  'perfil': ['sala', 'rincon', 'datos', 'historias', 'lab'],
+  'reaccion': ['grada', 'kiko', 'doberdan', 'sinlimites'],
+  'analisis': ['sala', 'lab', 'diez', 'tecnica', 'datos', 'cesaralonso', 'diegoortiz', 'sinlimites', 'doberdan'],
+  'polemica': ['reja', 'kiko', 'rincon', 'sinlimites', 'diegoortiz'],
+  'previa': ['sala', 'rincon', 'grada', 'lab', 'doberdan', 'diegoortiz', 'sinlimites', 'luisrodriguez'],
+  'ranking': ['datos', 'rincon', 'sala', 'sinlimites'],
+  'lista': ['kiko', 'historias', 'reja', 'diez', 'sinlimites', 'cesaralonso'],
+  'historia': ['historias', 'sinlimites', 'luisrodriguez', 'diegoortiz'],
+  'tecnica': ['tecnica', 'sala', 'cesaralonso'],
+  'noticias': ['rincon', 'doberdan', 'luisrodriguez'],
+  'directo': ['grada', 'kiko', 'sinlimites'],
+  'perfil': ['sala', 'rincon', 'datos', 'historias', 'lab', 'luisrodriguez', 'doberdan', 'diegoortiz'],
 };
+
+/// El título de un creador en su estilo: la clave `v.<canal>.<qué>` si el
+/// banco la tiene (siete de cada diez veces); si no, la de todos.
+String _claveDe(Canal c, String que, String general, Random r) {
+  if (!c.real || c.esMmarc) return general;
+  final String propia = 'v.${c.id}.$que';
+  return (kBancoVideos[propia]?.isNotEmpty ?? false) && r.nextInt(10) < 7 ? propia : general;
+}
 
 // ── LOS VÍDEOS ─────────────────────────────────────────────────────────────
 
@@ -587,19 +610,23 @@ class Tubo {
       final String desc;
       switch (t.tipo) {
         case 'tuPrevia':
-          titulo = _b(v, 'v.tuyo.previa', [t.a, t.b, t.liga]);
+          titulo = _b(v, _claveDe(c, 'previa', 'v.tuyo.previa', r), [t.a, t.b, t.liga]);
           mini = _b(v, 'm.previa');
           desc = _b(v, 'd.previa', [t.a, t.b]);
         case 'tuFichaje':
-          titulo = _b(v, 'v.tuyo.fichaje', [t.a, t.liga]);
+          titulo = _b(v, _claveDe(c, 'fichaje', 'v.tuyo.fichaje', r), [t.a, t.liga]);
           mini = _b(v, 'm.fichaje');
           desc = _b(v, 'd.perfil', [t.a, t.liga]);
         case 'tuPelea':
-          titulo = _b(v, _claveTuya(t), [t.a, t.b, t.liga]);
+          // El ganador primero en los títulos de los creadores.
+          final String propia = _claveDe(c, 'pelea', '', r);
+          titulo = propia.isEmpty
+              ? _b(v, _claveTuya(t), [t.a, t.b, t.liga])
+              : _b(v, propia, t.gana ? [t.a, t.b, t.liga] : [t.b, t.a, t.liga]);
           mini = _mini(v, t);
           desc = _b(v, tipo == 'reaccion' ? 'd.reaccion' : (tipo == 'polemica' ? 'd.polemica' : 'd.analisis'), [t.a, t.b]);
         default:
-          titulo = _b(v, _claveMundo(t), [t.a, t.b, t.liga]);
+          titulo = _b(v, _claveDe(c, 'pelea', _claveMundo(t), r), [t.a, t.b, t.liga]);
           mini = _mini(v, t);
           desc = _b(v, tipo == 'reaccion' ? 'd.reaccion' : (tipo == 'polemica' ? 'd.polemica' : 'd.analisis'), [t.a, t.b]);
       }
@@ -699,7 +726,7 @@ class Tubo {
           final Canal? c = _canalPara('perfil', max(i, 0.05), r, ya: ya);
           if (c == null) break;
           ya.add(c.id);
-          _nuevo(c, 'perfil', _b(v, clave, [yo, m.yoLiga, m.ligaGrande]), _b(v, mini), _b(v, 'd.perfil', [yo, m.yoLiga]),
+          _nuevo(c, 'perfil', _b(v, _claveDe(c, 'perfil', clave, r), [yo, m.yoLiga, m.ligaGrande]), _b(v, mini), _b(v, 'd.perfil', [yo, m.yoLiga]),
               protagonista: yo, interes: i, dia: diaEntre(desde), sobreTi: true, v: v, r: r);
         }
       }
@@ -713,7 +740,8 @@ class Tubo {
       if (asp.isNotEmpty && r.nextInt(100) < 55) {
         final Canal? c = _canalPara('previa', i, r);
         if (c != null) {
-          _nuevo(c, 'previa', _b(v, 'v.mundo.previa', [camp, asp, liga]), _b(v, 'm.previa'), _b(v, 'd.previa', [camp, asp]),
+          _nuevo(c, 'previa', _b(v, _claveDe(c, 'previa', 'v.mundo.previa', r), [camp, asp, liga]), _b(v, 'm.previa'),
+              _b(v, 'd.previa', [camp, asp]),
               protagonista: camp, interes: i, dia: diaEntre(desde), sobreTi: false, v: v, r: r);
         }
       }
@@ -813,7 +841,7 @@ class Tubo {
     final Canal? c = canal ?? _canalPara(tipo, interes, r);
     if (c == null) return null;
     final List<String> a = _huecos(m, ts, r, liga: liga, pareja: pareja);
-    final String titulo = _b(v, clave, a);
+    final String titulo = _b(v, _claveDe(c, tipo, clave, r), a);
     // Si el título nombra a alguien, de eso va el vídeo (para los comentarios
     // y lo que viene a continuación).
     final String prota = titulo.contains(a[2]) ? a[2] : '';
@@ -843,7 +871,7 @@ class Tubo {
       // Uno de cada 250 que ve un vídeo se suscribe; y algo se va.
       final int ganados = (delMes * 0.004 + catalogo * 0.0006).round();
       final int perdidos = (s * 0.002).round();
-      suscriptores[c.id] = max(1000, s + ganados - perdidos);
+      suscriptores[c.id] = max(min(1000, c.suscriptores), s + ganados - perdidos);
     }
     diaDeLasCuentas = hoy;
   }
@@ -888,7 +916,8 @@ class Tubo {
       final double i = interesDePelea(prestigio, titulo: true) * 0.7;
       final Canal? c = _canalPara('previa', i, r);
       if (c == null) continue;
-      _nuevo(c, 'previa', _b(v, 'v.mundo.previa', [camp, asp, liga]), _b(v, 'm.previa'), _b(v, 'd.previa', [camp, asp]),
+      _nuevo(c, 'previa', _b(v, _claveDe(c, 'previa', 'v.mundo.previa', r), [camp, asp, liga]), _b(v, 'm.previa'),
+          _b(v, 'd.previa', [camp, asp]),
           protagonista: camp, interes: i, dia: hoy - 1 - r.nextInt(20), sobreTi: false, v: v, r: r, contar: false);
     }
     // Ningún canal se abre vacío: los que no han salido, con un par de
@@ -918,7 +947,7 @@ class Tubo {
       final String clave = m.yoGoat ? 'v.tuyo.goat' : (m.yoPuesto <= 5 && m.yoPrestigio >= 75 ? 'v.tuyo.estrella' : 'v.tuyo.prospecto');
       final Canal? c = _canalPara('perfil', m.interesDeTi, r);
       if (c != null) {
-        _nuevo(c, 'perfil', _b(v, clave, [yo, m.yoLiga, grande]), _b(v, m.yoGoat ? 'm.goat' : 'm.estrella'),
+        _nuevo(c, 'perfil', _b(v, _claveDe(c, 'perfil', clave, r), [yo, m.yoLiga, grande]), _b(v, m.yoGoat ? 'm.goat' : 'm.estrella'),
             _b(v, 'd.perfil', [yo, m.yoLiga]),
             protagonista: yo, interes: m.interesDeTi, dia: hoy - 3 - r.nextInt(20), sobreTi: true, v: v, r: r, contar: false);
       }
@@ -976,6 +1005,9 @@ class Tubo {
 /// Un comentario: quién, qué, cuántos me gusta y hace cuántos días.
 typedef Comentario = ({String autor, String texto, int meGusta, int dias, bool fijado});
 
+/// La @ con la que comenta Alexandre Zurawski (la de su cuenta).
+const String kComentaristaZurawski = '@eldiammante';
+
 const List<String> _comentaristas = [
   '@raulgarcia_mma', '@sergio.octogono', '@laurapena', '@kikefighter', '@dani_jaula', '@mariobjj', '@pabloruiz88',
   '@anallorente', '@javiko', '@toni_grappler', '@ruben.jiujitsu', '@beamorales', '@elnegro_mma', '@luciaboxeo',
@@ -992,14 +1024,23 @@ List<Comentario> comentariosDe(Video x, int hoy, {int cuantos = 6}) {
   final int dias = max(0, hoy - x.dia);
   final int megustas = max(4, x.meGustaA(hoy) ~/ 40);
   final List<String> autores = [..._comentaristas]..shuffle(r);
+  // Alexandre Zurawski, aficionado real con su permiso (lib/creadores.dart),
+  // comenta en uno de cada tres vídeos, con lo suyo.
+  final int zurawski = r.nextInt(3) == 0 ? 1 + r.nextInt(max(1, cuantos - 1)) : -1;
+  // Los creadores tienen comentarios que les hablan a ellos (`c.<canal>`).
+  final String suyos = 'c.${x.canal}';
+  final bool conSuyos = kBancoVideos[suyos]?.isNotEmpty ?? false;
   final List<Comentario> l = [];
   for (int i = 0; i < cuantos; i++) {
-    final String clave = x.canal == kIdMmarc && i.isEven
-        ? 'c.mmarc'
-        : (x.sobreTi && i % 3 == 1 ? 'c.tuyo' : 'c.general');
+    final bool esZurawski = i == zurawski;
+    final String clave = esZurawski
+        ? 'c.zurawski'
+        : conSuyos && i.isEven
+            ? suyos
+            : (x.sobreTi && i % 3 == 1 ? 'c.tuyo' : 'c.general');
     final String texto = fraseDeBanco(v, kBancoVideos, kBancoVideosHuecos, clave, [prota]);
     l.add((
-      autor: autores[i % autores.length],
+      autor: esZurawski ? kComentaristaZurawski : autores[i % autores.length],
       texto: texto,
       meGusta: (megustas / (1 + i * 0.9) * (0.6 + r.nextDouble() * 0.8)).round(),
       dias: (dias * r.nextDouble()).floor(),

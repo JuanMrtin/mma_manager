@@ -10846,3 +10846,25 @@ PT: direita
 ES: Página {0} de {1}
 EN: Page {0} of {1}
 PT: Página {0} de {1}
+
+# Las descripciones de los canales de los creadores reales (lib/videos.dart).
+
+ES: Canal dedicado a las MMA: la historia de los peleadores, tops, análisis y opiniones.
+EN: A channel dedicated to MMA: fighters' stories, top lists, breakdowns and opinions.
+PT: Canal dedicado ao MMA: a história dos lutadores, tops, análises e opiniões.
+
+ES: Escritor, articulista y narrador de MMA. Previas, análisis y entrevistas a los peleadores.
+EN: MMA writer, columnist and commentator. Previews, breakdowns and fighter interviews.
+PT: Escritor, articulista e narrador de MMA. Prévias, análises e entrevistas com os lutadores.
+
+ES: Contenido sobre artes marciales: tutoriales, reportajes y entrevistas.
+EN: Martial arts content: tutorials, features and interviews.
+PT: Conteúdo sobre artes marciais: tutoriais, reportagens e entrevistas.
+
+ES: Toda la actualidad de las artes marciales mixtas alrededor del globo, con especial prioridad al deporte nacional.
+EN: All the mixed martial arts news from around the globe, with a special focus on the national scene.
+PT: Toda a atualidade das artes marciais mistas ao redor do globo, com prioridade especial ao esporte nacional.
+
+ES: El lado humano del MMA. Información, análisis de las peleas y entrevistas en español.
+EN: The human side of MMA. News, fight breakdowns and interviews in Spanish.
+PT: O lado humano do MMA. Informação, análises das lutas e entrevistas em espanhol.

@@ -4,6 +4,8 @@
 // que se parezcan a las que imitan". Fuera del móvil manda `AppColors`.
 import 'package:flutter/material.dart';
 
+import '../creadores.dart';
+
 /// La app de mensajes.
 abstract final class ChatColors {
   static const fondo = Color(0xFF0B141A);
@@ -44,20 +46,12 @@ abstract final class NewsColors {
   static const exclusiva = Color(0xFFFFC23D);
   static const directo = Color(0xFFFF3B47);
 
-  /// Cada medio, con su color de marca (inventados como los medios).
-  static Color deMedio(String id) => switch (id) {
-        'ultimahora' => const Color(0xFFFF3B47),
-        'lajaula' => const Color(0xFFE5484D),
-        'octagono' => const Color(0xFF8E6CF0),
-        'cuerpo' => const Color(0xFF2EA8FF),
-        'golpebajo' => const Color(0xFFFF8A00),
-        'datos' => const Color(0xFF2BD47D),
-        'cagereport' => const Color(0xFF3D7BFF),
-        'arena' => const Color(0xFFFFC23D),
-        'local' => const Color(0xFF26C6B0),
-        'mmarc' => const Color(0xFFE10600),
-        _ => const Color(0xFF9BA1AB),
-      };
+  /// Cada medio, con el color de su creador (lib/creadores.dart); los de
+  /// antes, con el del creador que ocupa su sitio.
+  static Color deMedio(String id) {
+    final Creador? c = creadorDe(kAliasDeMedio[id] ?? id);
+    return c == null ? const Color(0xFF9BA1AB) : Color(c.color);
+  }
 }
 
 /// La app de redes.

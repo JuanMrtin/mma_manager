@@ -17523,6 +17523,19 @@ Manager({
     for (final x in suyos.take(_rng.nextInt(100) < 35 ? 2 : 1).toList().reversed) {
       _postDeMmarc(fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.mmarc.video', [x.titulo]));
     }
+    // Los otros creadores reales (lib/creadores.dart) también avisan en X de
+    // su último vídeo del mes, a su manera; uno, para no llenar el muro.
+    final Video? deOtro = tubo.videos
+        .where((x) => x.canal != kIdMmarc && x.dia >= m.hoy - 30 && creadorDelCanal(x.canal) != null)
+        .firstOrNull;
+    final Creador? quien = deOtro == null ? null : creadorDelCanal(deOtro.canal);
+    if (deOtro != null && quien != null && _rng.nextInt(100) < 60) {
+      final String texto =
+          fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.${quien.id}.video', [deOtro.titulo]);
+      if (texto.isNotEmpty) {
+        _addPost(author: quien.nombreX, handle: quien.handleX, content: texto, seguidoresAutor: quien.seguidoresX);
+      }
+    }
     // Su columna: casi seguro si ha pasado algo gordo; si no, de vez en cuando.
     final TemaDeVideo? t = mes.temaFuerte;
     if (t != null && _rng.nextInt(100) < (t.interes >= 0.3 ? 70 : 20)) _publicar(_columnaDeMmarc(t));
@@ -17641,7 +17654,7 @@ Manager({
         (kAnalista.nombre, kAnalista.handle, kAnalista.seguidores,
             'Hilo: por qué $yo contra $rival es más igualada de lo que dicen los expertos. 1/7'),
         (kPodcast.nombre, kPodcast.handle, kPodcast.seguidores,
-            'En el episodio de hoy, nuestro pronóstico para $yo contra $rival. Hay división en la mesa.'),
+            'Claves de la pelea de $yo contra $rival. Hoy previa en el canal, y hay mucho que contar.'),
         (fan, fanHandle, 200 + rng.nextInt(1800),
             'Ya tengo la entrada para ver a $yo contra $rival. Que nadie me diga que no va a ser una guerra.'),
       ],

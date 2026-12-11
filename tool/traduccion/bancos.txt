@@ -4012,6 +4012,414 @@ ES: Por qué Todo el Mundo Habla de {0}
 EN: Why Everyone Is Talking About {0}
 PT: Por que Todo Mundo Fala de {0}
 
+ES: ¿Por qué PERDIÓ {0} contra {1}? | MI OPINIÓN
+EN: Why did {0} LOSE to {1}? | MY OPINION
+PT: Por que {0} PERDEU para {1}? | MINHA OPINIÃO
+
+ES: ¿QUÉ SIGUE PARA {0}? ¿Y {1}?
+EN: WHAT'S NEXT FOR {0}? AND {1}?
+PT: O QUE VEM PARA {0}? E {1}?
+
+ES: {0} NO ES PARA TANTO... ¿o sí? Análisis y Opinión
+EN: {0} IS NOT THAT GOOD... or is he? Breakdown and Opinion
+PT: {0} NÃO É TUDO ISSO... ou é? Análise e Opinião
+
+ES: {0} vs {1}: Análisis y Opinión #{2}
+EN: {0} vs {1}: Breakdown and Opinion #{2}
+PT: {0} vs {1}: Análise e Opinião #{2}
+
+ES: ¿Victoria Agridulce de {0}?
+EN: A Bittersweet Win for {0}?
+PT: Vitória Agridoce de {0}?
+
+ES: {0} lo tenía y lo dejó escapar | MI OPINIÓN
+EN: {0} had it and let it slip | MY OPINION
+PT: {0} tinha nas mãos e deixou escapar | MINHA OPINIÃO
+
+ES: PREVIA Y PREDICCIÓN {0} vs {1}
+EN: PREVIEW AND PREDICTION {0} vs {1}
+PT: PRÉVIA E PALPITE {0} vs {1}
+
+ES: {0} vs {1}: ¿quién gana? | PREVIA #{2}
+EN: {0} vs {1}: who wins? | PREVIEW #{2}
+PT: {0} vs {1}: quem vence? | PRÉVIA #{2}
+
+ES: Todo lo que tienes que saber de {0} vs {1}
+EN: Everything you need to know about {0} vs {1}
+PT: Tudo o que você precisa saber sobre {0} vs {1}
+
+ES: {0} FIRMA con la {1}: ¿estará a la altura?
+EN: {0} SIGNS with the {1}: will he be up to it?
+PT: {0} ASSINA com a {1}: vai estar à altura?
+
+ES: ¿Quién es {0}? El nuevo de la {1}
+EN: Who is {0}? The {1}'s new signing
+PT: Quem é {0}? O novo da {1}
+
+ES: {0} rivales de {1} antes y después de la pelea
+EN: {0} of {1}'s opponents before and after the fight
+PT: {0} rivais de {1} antes e depois da luta
+
+ES: Los {0} peleadores que TIENES que ver en la {1}
+EN: The {0} fighters you HAVE to watch in the {1}
+PT: Os {0} lutadores que você PRECISA ver na {1}
+
+ES: TOP {0} KOs de {1} en la {2}
+EN: TOP {0} KOs of {1} in the {2}
+PT: TOP {0} nocautes de {1} na {2}
+
+ES: TOP {0} peleas más esperadas del peso {1}
+EN: TOP {0} most anticipated fights at {1}
+PT: TOP {0} lutas mais esperadas do peso {1}
+
+ES: Mi RANKING del peso {0} en la {1} | ¿Estás de acuerdo?
+EN: My {0} RANKING in the {1} | Do you agree?
+PT: Meu RANKING do peso {0} na {1} | Concorda?
+
+ES: ¡GUÍA PARA ENTENDER LA {0}! (reglas, ránkings, pesos, campeones)
+EN: A GUIDE TO UNDERSTANDING THE {0}! (rules, rankings, weights, champions)
+PT: GUIA PARA ENTENDER A {0}! (regras, rankings, pesos, campeões)
+
+ES: {0} - LA MENTALIDAD DEL ÉXITO (Su historia)
+EN: {0} - THE WINNING MINDSET (His story)
+PT: {0} - A MENTALIDADE DO SUCESSO (Sua história)
+
+ES: La HISTORIA de {0}: de la nada a la {1}
+EN: The STORY of {0}: from nothing to the {1}
+PT: A HISTÓRIA de {0}: do nada à {1}
+
+ES: ¿Qué pasó con {0}? (Su historia)
+EN: What happened to {0}? (His story)
+PT: O que aconteceu com {0}? (Sua história)
+
+ES: VELADA DE LA {0} EN DIRECTO | {1} vs {2}
+EN: {0} FIGHT NIGHT LIVE | {1} vs {2}
+PT: EVENTO DA {0} AO VIVO | {1} vs {2}
+
+ES: EN DIRECTO: {0} vs {1} | Comentamos toda la cartelera
+EN: LIVE: {0} vs {1} | We call the whole card
+PT: AO VIVO: {0} vs {1} | Comentamos o card inteiro
+
+ES: {0} vs {1}: ¿SORPRESA en la {2}?
+EN: {0} vs {1}: an UPSET in the {2}?
+PT: {0} vs {1}: ZEBRA na {2}?
+
+ES: {0} KO {1}!!
+EN: {0} KO {1}!!
+PT: {0} KO {1}!!
+
+ES: {0} tras su victoria ante {1}
+EN: {0} after his win over {1}
+PT: {0} depois da vitória sobre {1}
+
+ES: ANÁLISIS {0} Vs {1}
+EN: BREAKDOWN {0} Vs {1}
+PT: ANÁLISE {0} Vs {1}
+
+ES: {0} reflexionó sobre la derrota
+EN: {0} reflected on the defeat
+PT: {0} refletiu sobre a derrota
+
+ES: {0} Vs {1} 2, ¿será el principio del fin...?
+EN: {0} Vs {1} 2, the beginning of the end...?
+PT: {0} Vs {1} 2, será o começo do fim...?
+
+ES: {0} Vs {1} PREDICCIÓN
+EN: {0} Vs {1} PREDICTION
+PT: {0} Vs {1} PALPITE
+
+ES: {0} Vs {1}: El Combate por el TRONO de la {2}
+EN: {0} Vs {1}: The Fight for the {2} THRONE
+PT: {0} Vs {1}: A Luta pelo TRONO da {2}
+
+ES: {0} Vs {1} cara a cara ¡a punto de LLEGAR a las MANOS!
+EN: {0} Vs {1} face to face, about to COME to BLOWS!
+PT: {0} Vs {1} cara a cara, quase PARTINDO para a BRIGA!
+
+ES: {0} llega a la {1}: ¿por qué ahora?
+EN: {0} arrives in the {1}: why now?
+PT: {0} chega à {1}: por que agora?
+
+ES: Entrevista a {0} tras firmar con la {1}, por Diego Ortiz El Matador
+EN: Interview with {0} after signing with the {1}, by Diego Ortiz El Matador
+PT: Entrevista com {0} depois de assinar com a {1}, por Diego Ortiz El Matador
+
+ES: El REGRESO de {0} ¿por qué lo hace?
+EN: The RETURN of {0}: why is he doing it?
+PT: A VOLTA de {0}: por que ele faz isso?
+
+ES: {0}: así se vive la {1} desde dentro
+EN: {0}: what the {1} is like from the inside
+PT: {0}: assim se vive a {1} por dentro
+
+ES: Entrevista a {0}, por Diego Ortiz El Matador
+EN: Interview with {0}, by Diego Ortiz El Matador
+PT: Entrevista com {0}, por Diego Ortiz El Matador
+
+ES: Cómo es mi VIDA con las MMA, cómo me hacen SENTIR, VIBRAR
+EN: What my LIFE with MMA is like, how it makes me FEEL, VIBRATE
+PT: Como é minha VIDA com o MMA, como me faz SENTIR, VIBRAR
+
+ES: ¿Lesión de {0}? Lo que sabemos
+EN: Is {0} injured? What we know
+PT: Lesão de {0}? O que sabemos
+
+ES: ¿Es peligroso que {0} acelere su REGRESO?
+EN: Is it dangerous for {0} to rush his RETURN?
+PT: É perigoso {0} acelerar sua VOLTA?
+
+ES: COMENTANDO {0} vs {1}
+EN: COMMENTING {0} vs {1}
+PT: COMENTANDO {0} vs {1}
+
+ES: Así GANÓ {0}: la TÉCNICA que nadie vio
+EN: How {0} WON: the TECHNIQUE nobody saw
+PT: Assim {0} VENCEU: a TÉCNICA que ninguém viu
+
+ES: POLÉMICA en la {0}: {1} vs {2}
+EN: CONTROVERSY in the {0}: {1} vs {2}
+PT: POLÊMICA na {0}: {1} vs {2}
+
+ES: Los ERRORES de {0} contra {1} (explicados en el tatami)
+EN: {0}'s MISTAKES against {1} (explained on the mats)
+PT: Os ERROS de {0} contra {1} (explicados no tatame)
+
+ES: {0} TRIÁNGULOS para FINALIZAR todas TUS PELEAS
+EN: {0} TRIANGLES to FINISH all YOUR FIGHTS
+PT: {0} TRIÂNGULOS para FINALIZAR todas as SUAS LUTAS
+
+ES: Con estas LLAVES DE BRAZO podrás GANAR cualquier COMBATE
+EN: With these ARMLOCKS you can WIN any FIGHT
+PT: Com essas CHAVES DE BRAÇO você pode VENCER qualquer LUTA
+
+ES: ENTRENAMIENTO y ENTREVISTA con {0}
+EN: TRAINING and INTERVIEW with {0}
+PT: TREINO e ENTREVISTA com {0}
+
+ES: PELEO y ENTRENO con {0} (tutorial, entrevista...)
+EN: I FIGHT and TRAIN with {0} (tutorial, interview...)
+PT: LUTO e TREINO com {0} (tutorial, entrevista...)
+
+ES: SPARRING (con accidente) y ENTREVISTA a {0}
+EN: SPARRING (with an accident) and INTERVIEW with {0}
+PT: SPARRING (com acidente) e ENTREVISTA com {0}
+
+ES: LESIONES producidas por PALANCAS en BJJ/MMA
+EN: INJURIES caused by JOINT LOCKS in BJJ/MMA
+PT: LESÕES causadas por CHAVES no BJJ/MMA
+
+ES: ¿CÓMO ENTRENA un CAMPEÓN de la {0}?
+EN: HOW does a {0} CHAMPION TRAIN?
+PT: COMO TREINA um CAMPEÃO da {0}?
+
+ES: {0} DERRIBOS que FUNCIONAN en MMA
+EN: {0} TAKEDOWNS that WORK in MMA
+PT: {0} QUEDAS que FUNCIONAM no MMA
+
+ES: {0} ERRORES que te hacen PERDER en el SUELO
+EN: {0} MISTAKES that make you LOSE on the GROUND
+PT: {0} ERROS que te fazem PERDER no CHÃO
+
+ES: Las {0} mejores FINALIZACIONES de {1} en la {2}
+EN: The {0} best SUBMISSIONS of {1} in the {2}
+PT: As {0} melhores FINALIZAÇÕES de {1} na {2}
+
+ES: ENTREVISTO a {0} ANTES DE pelear con {1} | Su FUTURO en la {2}
+EN: I INTERVIEW {0} BEFORE fighting {1} | His FUTURE in the {2}
+PT: ENTREVISTO {0} ANTES de lutar com {1} | Seu FUTURO na {2}
+
+ES: {0} vs {1}: las CLAVES de la pelea #{2} #MMA
+EN: {0} vs {1}: the KEYS to the fight #{2} #MMA
+PT: {0} vs {1}: as CHAVES da luta #{2} #MMA
+
+ES: {0}, RUMBO A LA ÉLITE | Su FICHAJE por la {1}
+EN: {0}, HEADED FOR THE ELITE | His SIGNING with the {1}
+PT: {0}, RUMO À ELITE | Sua CONTRATAÇÃO pela {1}
+
+ES: ENTREVISTA a {0} | Su llegada a la {1} y los REAJUSTES CLAVE en su CARRERA
+EN: INTERVIEW with {0} | His arrival in the {1} and KEY ADJUSTMENTS in his CAREER
+PT: ENTREVISTA com {0} | Sua chegada à {1} e os AJUSTES CHAVE na CARREIRA
+
+ES: {0}, el que QUIERE CONQUISTAR la {1} | Entrevista #MMA
+EN: {0}, the one who WANTS TO CONQUER the {1} | Interview #MMA
+PT: {0}, quem QUER CONQUISTAR a {1} | Entrevista #MMA
+
+ES: La GRAN HISTORIA de {0}: de los carteles pequeños a la {1}
+EN: The GREAT STORY of {0}: from small cards to the {1}
+PT: A GRANDE HISTÓRIA de {0}: dos eventos pequenos à {1}
+
+ES: ENTREVISTA a {0} | Su presente en la {1}, su FUTURO y lo que viene
+EN: INTERVIEW with {0} | His present in the {1}, his FUTURE and what's next
+PT: ENTREVISTA com {0} | Seu presente na {1}, seu FUTURO e o que vem
+
+ES: La GRAN HISTORIA de {0}: del gimnasio de barrio a la {1}
+EN: The GREAT STORY of {0}: from the local gym to the {1}
+PT: A GRANDE HISTÓRIA de {0}: da academia do bairro à {1}
+
+ES: {0}, el que QUIERE CONQUISTAR el peso {1} | Entrevista #MMA
+EN: {0}, the one who WANTS TO CONQUER {1} | Interview #MMA
+PT: {0}, quem QUER CONQUISTAR o peso {1} | Entrevista #MMA
+
+ES: Lo que dejó {0} en las MMA | Toda la actualidad #MMA
+EN: What {0} left us in MMA | All the news #MMA
+PT: O que {0} deixou no MMA | Toda a atualidade #MMA
+
+ES: {0} y {1}: la ACTUALIDAD de la {2} esta semana
+EN: {0} and {1}: the {2} NEWS this week
+PT: {0} e {1}: a ATUALIDADE da {2} nesta semana
+
+ES: RESUMEN de la {0} | Lo próximo para {1}
+EN: {0} RECAP | What's next for {1}
+PT: RESUMO da {0} | O próximo passo de {1}
+
+ES: {0} podría lograr lo que no logró {1} | ANÁLISIS
+EN: {0} could achieve what {1} couldn't | BREAKDOWN
+PT: {0} pode conseguir o que {1} não conseguiu | ANÁLISE
+
+ES: ¡BOMBA! {0} se impone a {1} en la {2}
+EN: BOMBSHELL! {0} beats {1} in the {2}
+PT: BOMBA! {0} se impõe a {1} na {2}
+
+ES: {0} tras perder con {1}: el lado más humano
+EN: {0} after losing to {1}: the most human side
+PT: {0} depois de perder para {1}: o lado mais humano
+
+ES: Claves de la pelea de {0} VS {1} | PREVIA en español
+EN: Keys to the {0} VS {1} fight | PREVIEW in Spanish
+PT: Chaves da luta {0} VS {1} | PRÉVIA em espanhol
+
+ES: ÚLTIMA HORA: {0} VS {1}
+EN: BREAKING: {0} VS {1}
+PT: ÚLTIMA HORA: {0} VS {1}
+
+ES: Entrevista con {0} previa a pelear con {1} | {2}
+EN: Interview with {0} ahead of fighting {1} | {2}
+PT: Entrevista com {0} antes de lutar com {1} | {2}
+
+ES: ¡BOMBA! {0} FIRMA con la {1}
+EN: BOMBSHELL! {0} SIGNS with the {1}
+PT: BOMBA! {0} ASSINA com a {1}
+
+ES: {0}, sin filtros antes de su debut en la {1} | Entrevista exclusiva
+EN: {0}, unfiltered before his {1} debut | Exclusive interview
+PT: {0}, sem filtros antes da estreia na {1} | Entrevista exclusiva
+
+ES: ENTREVISTA A {0}: su lado más humano
+EN: INTERVIEW WITH {0}: his most human side
+PT: ENTREVISTA COM {0}: seu lado mais humano
+
+ES: CHARLANDO EN EL BARRIO CON {0}
+EN: CHATTING IN THE NEIGHBOURHOOD WITH {0}
+PT: BATENDO PAPO NO BAIRRO COM {0}
+
+ES: ¿Será esta la llave a la {0}? ENTREVISTA con {1}
+EN: Is this the key to the {0}? INTERVIEW with {1}
+PT: Será essa a chave para a {0}? ENTREVISTA com {1}
+
+ES: ¿LA {0} MIENTE? Toda la verdad sobre {1}
+EN: IS THE {0} LYING? The whole truth about {1}
+PT: A {0} MENTE? Toda a verdade sobre {1}
+
+ES: ¡BOMBA! {0} VS {1} en la {2}
+EN: BOMBSHELL! {0} VS {1} in the {2}
+PT: BOMBA! {0} VS {1} na {2}
+
+ES: Cristian, haz uno de la historia de {0}
+EN: Cristian, do one on {0}'s story
+PT: Cristian, faz um sobre a história de {0}
+
+ES: Los análisis de Cristian siempre al grano
+EN: Cristian's breakdowns always get to the point
+PT: As análises do Cristian sempre direto ao ponto
+
+ES: Vengo del hilo de X, buenísimo como siempre
+EN: Came from the X thread, great as always
+PT: Vim do fio no X, ótimo como sempre
+
+ES: No estoy de acuerdo con lo de {0}, pero gran vídeo
+EN: I don't agree about {0}, but great video
+PT: Não concordo sobre {0}, mas ótimo vídeo
+
+ES: Matador, cómo se nota que lo vives
+EN: Matador, you can tell how much you live it
+PT: Matador, dá para ver como você vive isso
+
+ES: Diego, la narración de diez, como siempre
+EN: Diego, top-notch narration, as always
+PT: Diego, narração nota dez, como sempre
+
+ES: Grande Diego, a ver si entrevistas a {0}
+EN: Great stuff Diego, hope you interview {0}
+PT: Grande Diego, tomara que entreviste {0}
+
+ES: Hermanito, qué buen análisis
+EN: Brother, what a great breakdown
+PT: Irmão, que análise boa
+
+ES: Cesar, lo probé ayer en el gimnasio y funciona
+EN: Cesar, I tried it at the gym yesterday and it works
+PT: Cesar, testei ontem na academia e funciona
+
+ES: Qué bien explicado, así da gusto aprender
+EN: So well explained, learning is a pleasure like this
+PT: Muito bem explicado, assim dá gosto aprender
+
+ES: Cesar, ¿para cuándo un entreno con {0}?
+EN: Cesar, when are you training with {0}?
+PT: Cesar, quando sai um treino com {0}?
+
+ES: El mejor canal de técnica en español
+EN: The best technique channel in Spanish
+PT: O melhor canal de técnica em espanhol
+
+ES: Luis, qué buenas preguntas le has hecho
+EN: Luis, what great questions you asked him
+PT: Luis, que perguntas boas você fez
+
+ES: Por más entrevistas así, apoyando el deporte nacional
+EN: More interviews like this, backing the national scene
+PT: Mais entrevistas assim, apoiando o esporte nacional
+
+ES: Creer crea realidades. Vamos {0}
+EN: Believing creates reality. Let's go {0}
+PT: Acreditar cria realidades. Vamos {0}
+
+ES: Doberdan, el lado humano del MMA, nadie lo cuenta así
+EN: Doberdan, the human side of MMA, nobody tells it like this
+PT: Doberdan, o lado humano do MMA, ninguém conta assim
+
+ES: Qué entrevista, se nota la confianza
+EN: What an interview, you can feel the trust
+PT: Que entrevista, dá para sentir a confiança
+
+ES: Doberdan siempre el primero con la última hora
+EN: Doberdan always first with the breaking news
+PT: Doberdan sempre o primeiro com a última hora
+
+ES: Ojalá entrevistes a {0} pronto
+EN: Hope you interview {0} soon
+PT: Tomara que você entreviste {0} logo
+
+ES: Salta la sorpresa
+EN: And there's the upset
+PT: E vem a surpresa
+
+ES: Como morado de BJJ te digo que esa llave estaba muy bien montada
+EN: As a BJJ purple belt I can tell you that submission was set up beautifully
+PT: Como faixa roxa de BJJ digo que essa finalização foi muito bem montada
+
+ES: {0} me recuerda a los que marcan en el último minuto: nunca lo des por muerto
+EN: {0} reminds me of the guys who score in the last minute: never count him out
+PT: {0} me lembra quem marca no último minuto: nunca o dê como morto
+
+ES: Qué bueno lo de {0}, lo veo en el top antes de un año
+EN: Great stuff from {0}, I see him in the top within a year
+PT: Muito bom o {0}, vejo ele no top em menos de um ano
+
+ES: Mañana lo comentamos en el tatami, que esto da para mucho
+EN: We'll talk it over on the mats tomorrow, there's a lot here
+PT: Amanhã a gente comenta no tatame, isso dá muito assunto
+
 ES: KO BRUTAL
 EN: BRUTAL KO
 PT: NOCAUTE BRUTAL
@@ -4487,6 +4895,50 @@ PT: A história de {0} dá um vídeo inteiro. E eu vou fazer
 ES: {0} es de lo mejor que he visto en años
 EN: {0} is some of the best I've seen in years
 PT: {0} é das melhores coisas que vi em anos
+
+ES: Mi opinión, ya en el canal. ¿Estáis de acuerdo? Os leo: {0}
+EN: My opinion, now on the channel. Do you agree? I'll read you: {0}
+PT: Minha opinião, já no canal. Concordam? Leio vocês: {0}
+
+ES: Ya disponible: {0}
+EN: Out now: {0}
+PT: Já disponível: {0}
+
+ES: Os dejo mi opinión en el último vídeo: {0}
+EN: My opinion in the latest video: {0}
+PT: Deixo minha opinião no último vídeo: {0}
+
+ES: Hermanitos, nuevo vídeo: {0}
+EN: Brothers, new video: {0}
+PT: Irmãos, vídeo novo: {0}
+
+ES: Cómo se vive esto!! Ya en el canal: {0}
+EN: What a feeling!! Now on the channel: {0}
+PT: Como se vive isso!! Já no canal: {0}
+
+ES: Vídeo nuevo en MMA con Diego Ortiz: {0}
+EN: New video on MMA con Diego Ortiz: {0}
+PT: Vídeo novo no MMA con Diego Ortiz: {0}
+
+ES: Probadlo en el gimnasio y me contáis. Vídeo nuevo: {0}
+EN: Try it at the gym and let me know. New video: {0}
+PT: Testem na academia e me contem. Vídeo novo: {0}
+
+ES: Nueva entrega en el canal: {0} #MMA
+EN: New episode on the channel: {0} #MMA
+PT: Novo episódio no canal: {0} #MMA
+
+ES: Creer crea realidades. Ya en el canal: {0}
+EN: Believing creates reality. Now on the channel: {0}
+PT: Acreditar cria realidades. Já no canal: {0}
+
+ES: El lado humano del MMA. Nuevo vídeo: {0}
+EN: The human side of MMA. New video: {0}
+PT: O lado humano do MMA. Vídeo novo: {0}
+
+ES: Dios mío lo que ha salido en este vídeo: {0}
+EN: My goodness what came out in this video: {0}
+PT: Meu Deus o que saiu neste vídeo: {0}
 
 ES: {0} contra {1}: lo que de verdad nos dejó la pelea
 EN: {0} vs {1}: what the fight really left us

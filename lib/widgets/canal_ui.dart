@@ -5,9 +5,10 @@
 // Los logos, las cabeceras, los pabellones de fondo, los peleadores y las caras
 // de los creadores y de quien comenta son imágenes pintadas por
 // `tool/imagenes/generar.py` (`imagenes_apps.dart`); si falta alguna, se pinta
-// en vector como antes. Lo único que no sale de ahí es la cara de MMARC.
-// La foto de MMARC sale de una captura y no se enseña a más de 64 puntos
-// (`kLadoMaximoFotoMmarc`); nada la estira a lo ancho de una miniatura.
+// en vector como antes. Lo que no sale de ahí son los creadores reales
+// (lib/creadores.dart): su foto (`FotoDeCreador`, 384 px; MMARC con
+// `FotoDeMmarc`) y su cabecera, de sus perfiles y con su permiso. Ninguna se
+// enseña a más de `kLadoMaximoFotoMmarc`: nada la estira.
 // Nada se anima: se pinta una vez y, con su RepaintBoundary, no se repinta al
 // desplazar la lista.
 import 'dart:math';
@@ -15,14 +16,15 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../phone/estilo_apps.dart';
+import '../creadores.dart';
 import '../theme/app_theme.dart';
 import '../videos.dart';
 import 'imagenes_apps.dart';
 import 'tx.dart';
 
-/// Lo más grande que se enseña la foto de MMARC (puntos): más, y se nota que
-/// sale de una captura.
-const double kLadoMaximoFotoMmarc = 64;
+/// Lo más grande que se enseña la foto de un creador (puntos): son de 384 px,
+/// así que hasta aquí se ven nítidas en cualquier pantalla.
+const double kLadoMaximoFotoMmarc = 128;
 
 /// La foto de MMARC, recortada en círculo. [tam] en puntos.
 class FotoDeMmarc extends StatelessWidget {
@@ -91,7 +93,45 @@ const Map<String, _Marca> _kMarcas = {
 
 _Marca _marcaDe(Canal c) => _kMarcas[c.id] ?? const _Marca(Icons.sports_mma, _Trama.red);
 
-/// El avatar de un canal: la foto de MMARC, y el logo de los demás.
+/// La foto de un creador real (lib/creadores.dart), recortada en círculo; con
+/// [aro], uno de su color alrededor. Si falta el archivo, su inicial.
+class FotoDeCreador extends StatelessWidget {
+  final Creador creador;
+  final double tam;
+  final bool aro;
+  const FotoDeCreador(this.creador, {super.key, this.tam = 40, this.aro = false});
+
+  @override
+  Widget build(BuildContext context) {
+    if (creador.id == kCreadorMmarc) return FotoDeMmarc(tam: tam, aro: aro);
+    final double lado = min(tam, kLadoMaximoFotoMmarc);
+    final int px = (lado * MediaQuery.devicePixelRatioOf(context)).ceil();
+    final Color color = Color(creador.color);
+    final Widget foto = ClipOval(
+      child: Image.asset(creador.foto,
+          width: lado,
+          height: lado,
+          fit: BoxFit.cover,
+          cacheWidth: px,
+          filterQuality: FilterQuality.medium,
+          errorBuilder: (_, _, _) => CaraDePersona(creador.nombreX, tam: lado, color: color)),
+    );
+    if (!aro) return foto;
+    return Container(
+      padding: EdgeInsets.all(lado * 0.045),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: LinearGradient(
+            colors: [Color.lerp(color, Colors.white, 0.3)!, color, Color.lerp(color, Colors.black, 0.5)!]),
+        boxShadow: const [BoxShadow(color: Color(0x99000000), blurRadius: 10, offset: Offset(0, 3))],
+      ),
+      child: foto,
+    );
+  }
+}
+
+/// El avatar de un canal: la foto de su creador si es real, y el logo de los
+/// demás.
 class AvatarDeCanal extends StatelessWidget {
   final Canal canal;
   final double tam;
@@ -100,6 +140,8 @@ class AvatarDeCanal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (canal.esMmarc) return FotoDeMmarc(tam: tam);
+    final Creador? creador = canal.real ? creadorDelCanal(canal.id) : null;
+    if (creador != null) return FotoDeCreador(creador, tam: tam);
     if (kCanalesDePersona.contains(canal.id)) return CaraDePersona(canal.nombre, tam: tam, color: Color(canal.color), ruta: 'assets/imagenes/persona_${canal.id}.webp');
     return SizedBox(
       width: tam,
@@ -334,10 +376,11 @@ class CabeceraDeCanal extends StatelessWidget {
         aspectRatio: 1330 / 209,
         child: LayoutBuilder(builder: (context, caja) {
           final double h = caja.maxHeight;
-          if (c.esMmarc) {
-            return Image.asset(kCabeceraMmarc,
+          final String? suya = c.esMmarc ? kCabeceraMmarc : (c.real ? creadorDelCanal(c.id)?.cabecera : null);
+          if (suya != null) {
+            return Image.asset(suya,
                 fit: BoxFit.cover,
-                cacheWidth: (caja.maxWidth * MediaQuery.devicePixelRatioOf(context)).round().clamp(200, 1330),
+                cacheWidth: (caja.maxWidth * MediaQuery.devicePixelRatioOf(context)).round().clamp(200, 1500),
                 filterQuality: FilterQuality.medium,
                 errorBuilder: (_, _, _) => _FondoDeCanal(c, 0));
           }
@@ -390,6 +433,7 @@ class Miniatura extends StatelessWidget {
     final Canal c = canalDe(v.canal);
     final bool mmarc = c.esMmarc;
     final bool presentador = kCanalesDePersona.contains(c.id);
+    final Creador? creador = c.real && !mmarc ? creadorDelCanal(c.id) : null;
     // Dos colores para el texto, como las miniaturas de verdad.
     // Sobre un canal amarillo o dorado, siempre blanco.
     final bool claro = Color(c.color).computeLuminance() > 0.45;
@@ -440,6 +484,8 @@ class Miniatura extends StatelessWidget {
               // (su foto, como mucho a 64) o el que reacciona.
               if (mmarc)
                 Positioned(left: w * 0.045, top: w * 0.04, child: FotoDeMmarc(tam: cara, aro: true))
+              else if (creador != null)
+                Positioned(left: w * 0.045, top: w * 0.04, child: FotoDeCreador(creador, tam: cara, aro: true))
               else if (presentador)
                 Positioned(
                   left: w * 0.045,

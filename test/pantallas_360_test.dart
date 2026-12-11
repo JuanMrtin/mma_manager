@@ -737,12 +737,15 @@ void _pruebas() {
     await _sinDesbordes(t, 'tubo, canal de MMARC, más información');
   });
 
-  // Los canales inventados: su logo y su cabecera, pintados en vector.
-  for (final id in ['kiko', 'lab']) {
+  // Los canales inventados (su logo y su cabecera) y los de los creadores
+  // reales (su foto y la cabecera de su canal, lib/creadores.dart).
+  for (final id in ['kiko', 'lab', 'sinlimites', 'diegoortiz', 'cesaralonso', 'luisrodriguez', 'doberdan']) {
     testWidgets('Tubo: el canal $id', (t) async {
       final Manager m = _mgr();
       m.asegurarVideos();
       await _montar(t, PaginaCanal(manager: m, canal: canalDe(id)));
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+      await t.pump(const Duration(milliseconds: 100));
       expect(find.byKey(const Key('paginaCanal')), findsOneWidget);
       await _sinDesbordes(t, 'tubo, canal $id');
     });
