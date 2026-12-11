@@ -2511,6 +2511,12 @@ class FightScreen extends StatefulWidget {
   /// apagan (test/flutter_test_config.dart), y el de los momentos lo enciende.
   static bool videosDeMomentos = true;
 
+  /// Las líneas de cada minuto salen una a una, como van pasando, y el minuto
+  /// siguiente no empieza hasta que se ha contado entero (el jugador, diciembre
+  /// de 2026: "evento a evento, y cuando salgan todos, el minuto 2"). Los tests
+  /// que juegan peleas enteras lo apagan (test/flutter_test_config.dart).
+  static bool sucesoASuceso = true;
+
   /// Una noche de boxeo: el mismo combate con reglas de boxeo (ver
   /// `FightEngine.boxeo`). Sin plan de derribo.
   final bool boxeo;
@@ -2645,6 +2651,25 @@ class _FightScreenState extends State<FightScreen>
       });
     });
   }
+
+  /// El minuto que está saliendo línea a línea ([FightScreen.sucesoASuceso]):
+  /// su bloque, cuántas líneas se ven ya, el reloj que saca la siguiente y lo
+  /// que lo cuenta entero de golpe (tocar «Siguiente minuto» mientras sale).
+  int? _goteandoId;
+  int _lineasVistas = 0;
+
+  /// El marcador de antes del minuto que está saliendo (ver [_Marcador]).
+  _Marcador? _marcadorAntes;
+
+  /// Lo que enseña el marcador ahora.
+  _Marcador get _mk => _goteandoId != null && _marcadorAntes != null
+      ? _marcadorAntes!
+      : _Marcador.de(engine, widget.playerFighter, widget.opponentFighter);
+  Timer? _goteo;
+  VoidCallback? _rematarGoteo;
+
+  /// Lo que tarda en salir cada línea del minuto: en automático rápido, menos.
+  Duration get _pasoDelGoteo => Duration(milliseconds: _autoModo == 2 ? 280 : 850);
 
   /// 0 apagado, 1 normal, 2 rápido: cada toque pasa al siguiente.
   int _autoModo = 0;
@@ -2828,6 +2853,7 @@ class _FightScreenState extends State<FightScreen>
     _autoTimer?.cancel();
     _rotuloTimer?.cancel();
     _gradaTimer?.cancel();
+    _goteo?.cancel();
     _temblor.dispose();
     _scrollCtrl.dispose();
     super.dispose();
@@ -2894,7 +2920,8 @@ class _FightScreenState extends State<FightScreen>
     _autoTimer = null;
     if (_autoModo == 0 || engine.isFinished) return;
     _autoTimer = Timer.periodic(Duration(milliseconds: _autoMs[_autoModo]), (_) {
-      if (!mounted || _viendoMomento) return;
+      // Mientras sale el minuto, el automático espera a que acabe.
+      if (!mounted || _viendoMomento || _rematarGoteo != null) return;
       if (engine.isFinished) {
         _autoTimer?.cancel();
         setState(() => _autoModo = 0);
@@ -2948,7 +2975,13 @@ class _FightScreenState extends State<FightScreen>
   }
 
   void _nextMinute() {
+    // Con un minuto saliendo, el botón lo cuenta entero: no se salta al otro.
+    if (_rematarGoteo case final VoidCallback rematar) {
+      rematar();
+      return;
+    }
     if (engine.isFinished) return;
+    _marcadorAntes = _Marcador.de(engine, widget.playerFighter, widget.opponentFighter);
     // Si no se eligió nada en el descanso, se hace lo que dice la esquina.
     if (_consejoPendiente) _darConsejo(_consejoSugerido);
 
@@ -3241,21 +3274,74 @@ class _FightScreenState extends State<FightScreen>
     required bool roundChanged,
     required int newRound,
   }) {
+    final int id = ++_bloques;
     setState(() {
-      // El minuto, con sus líneas; si con él acaba el asalto, encima va el
-      // descanso (la esquina rival y el asalto nuevo).
+      // El minuto, con sus líneas (que van saliendo una a una).
       playByPlay.insert(0, {
         'text': result,
         'minuto': minuto,
-        'id': ++_bloques,
+        'id': id,
         'color': _eventColor(result),
         'icon': _eventIcon(result),
         'isHighlight': isFinish || isKnock,
         'isRound': false,
       });
+    });
+    _alPrincipioDeLaNarracion();
 
-      // Insertar separador de round si cambió
-      if (roundChanged) {
+    final bool rotuloPropio = isFinish || isKnock || falta != null || isSubAttempt || isCut || isDanger;
+
+    // Lo que pasó: el rótulo, el telón, el sonido. Sale con la línea del motor.
+    void suceso() {
+      setState(() {
+        if (isFinish) {
+          _prepararTelon();
+        } else if (isKnock) {
+          _ponerRotulo(Icons.flash_on, 'KNOCKDOWN', t('refCounts'), AppColors.gold);
+        } else if (falta != null) {
+          final bool punto = falta.castigo == CastigoFalta.punto;
+          _ponerRotulo(Icons.gavel, punto ? 'PUNTO DEDUCIDO' : 'FALTA', falta.tipo.nombre, AppColors.warning);
+        } else if (isSubAttempt) {
+          _ponerRotulo(Icons.back_hand, subName, t('subAttempt'), AppColors.violet);
+        } else if (isCut) {
+          _ponerRotulo(Icons.bloodtype, t('openCut'), null, AppColors.danger);
+        } else if (isDanger) {
+          _ponerRotulo(Icons.warning_rounded, t('inDanger'), null, AppColors.danger);
+        }
+      });
+      // Sonido y vibración: uno por suceso.
+      if (isFinish) {
+        final bool aLosPuntos = engine.winMethod == 'DEC' || engine.winMethod == 'DRAW';
+        if (aLosPuntos) {
+          sfx(Sfx.bellEnd);
+          Haptics.confirma();
+        } else {
+          sfx(Sfx.impact);
+          Haptics.hito();
+          _temblar();
+        }
+        final Sfx? grada = engine.isDraw
+            ? Sfx.boo
+            : (engine.wonBy(widget.playerFighter) ? Sfx.crowd : null);
+        if (grada != null) {
+          _gradaTimer = Timer(const Duration(milliseconds: 700), () {
+            if (mounted) sfx(grada);
+          });
+        }
+      } else if (isKnock) {
+        sfx(Sfx.impact);
+        Haptics.exito();
+        _temblar();
+      } else if (hayGolpe && !roundChanged) {
+        sfx(Sfx.punch, volumen: 0.6);
+      }
+    }
+
+    // Con el minuto contado entero: si con él acaba el asalto, encima va el
+    // descanso (la esquina rival y el asalto nuevo).
+    void cierre() {
+      if (!roundChanged) return;
+      setState(() {
         // La esquina del rival también habla, y lo que dice cuenta: hace lo
         // que haría una esquina sensata, con la calidad que da su ranking.
         final ConsejoDeEsquina suyo = consejoRecomendado(
@@ -3283,57 +3369,64 @@ class _FightScreenState extends State<FightScreen>
         });
         _lastKnownRound = newRound;
         if (widget.momentosEnVideo && FightScreen.videosDeMomentos) _precalentarVideos(newRound);
-      }
-
-      if (isFinish) {
-        _prepararTelon();
-      } else if (isKnock) {
-        _ponerRotulo(Icons.flash_on, 'KNOCKDOWN', t('refCounts'), AppColors.gold);
-      } else if (falta != null) {
-        final bool punto = falta.castigo == CastigoFalta.punto;
-        _ponerRotulo(Icons.gavel, punto ? 'PUNTO DEDUCIDO' : 'FALTA', falta.tipo.nombre, AppColors.warning);
-      } else if (isSubAttempt) {
-        _ponerRotulo(Icons.back_hand, subName, t('subAttempt'), AppColors.violet);
-      } else if (isCut) {
-        _ponerRotulo(Icons.bloodtype, t('openCut'), null, AppColors.danger);
-      } else if (isDanger) {
-        _ponerRotulo(Icons.warning_rounded, t('inDanger'), null, AppColors.danger);
-      } else if (roundChanged) {
-        _ponerRotulo(Icons.notifications_active, 'ASALTO $newRound', null, AppColors.gold);
-      }
-    });
-
-    // Sonido y vibración: uno por suceso.
-    if (isFinish) {
-      final bool aLosPuntos = engine.winMethod == 'DEC' || engine.winMethod == 'DRAW';
-      if (aLosPuntos) {
-        sfx(Sfx.bellEnd);
+        if (!rotuloPropio) _ponerRotulo(Icons.notifications_active, 'ASALTO $newRound', null, AppColors.gold);
+      });
+      if (!isFinish && !isKnock) {
+        sfx(Sfx.bell);
         Haptics.confirma();
-      } else {
-        sfx(Sfx.impact);
-        Haptics.hito();
-        _temblar();
       }
-      final Sfx? grada = engine.isDraw
-          ? Sfx.boo
-          : (engine.wonBy(widget.playerFighter) ? Sfx.crowd : null);
-      if (grada != null) {
-        _gradaTimer = Timer(const Duration(milliseconds: 700), () {
-          if (mounted) sfx(grada);
-        });
-      }
-    } else if (isKnock) {
-      sfx(Sfx.impact);
-      Haptics.exito();
-      _temblar();
-    } else if (roundChanged) {
-      sfx(Sfx.bell);
-      Haptics.confirma();
-    } else if (hayGolpe) {
-      sfx(Sfx.punch, volumen: 0.6);
+      _alPrincipioDeLaNarracion();
     }
 
-    // Auto-scroll al último evento
+    final int n = minuto.lineas.length;
+    if (!FightScreen.sucesoASuceso || n <= 1) {
+      _goteandoId = null;
+      suceso();
+      cierre();
+      return;
+    }
+
+    // Línea a línea. El suceso, con la primera línea del motor (o al final).
+    final int conElSuceso = minuto.lineas.indexWhere((l) => l.tipo == TipoDeLinea.motor);
+    bool contado = false;
+    void acabar() {
+      _goteo?.cancel();
+      _goteo = null;
+      _rematarGoteo = null;
+      if (!mounted) return;
+      setState(() {
+        _lineasVistas = n;
+        _goteandoId = null;
+      });
+      if (!contado) {
+        contado = true;
+        suceso();
+      }
+      cierre();
+    }
+
+    void paso() {
+      if (!mounted) return;
+      setState(() => _lineasVistas = min(n, _lineasVistas + 1));
+      if (!contado && conElSuceso >= 0 && _lineasVistas > conElSuceso) {
+        contado = true;
+        suceso();
+        // Si con ella acaba la pelea, el telón: lo demás, ya.
+        if (isFinish) return acabar();
+      }
+      if (_lineasVistas >= n) acabar();
+    }
+
+    _goteo?.cancel();
+    _goteandoId = id;
+    _lineasVistas = 0;
+    _rematarGoteo = acabar;
+    paso();
+    _goteo = Timer.periodic(_pasoDelGoteo, (_) => paso());
+  }
+
+  /// Lleva la narración arriba, a lo último que ha pasado.
+  void _alPrincipioDeLaNarracion() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollCtrl.hasClients) {
         _scrollCtrl.animateTo(0,
@@ -3391,7 +3484,8 @@ class _FightScreenState extends State<FightScreen>
 
   Widget _lado(Fighter f, bool tuyo) {
     final Color color = tuyo ? _tuColor : _rivalColor;
-    final double cabeza = f.currentHeadHealth / 100;
+    final List<double> salud = tuyo ? _mk.saludA : _mk.saludB;
+    final double cabeza = salud[0] / 100;
     return Column(
       crossAxisAlignment: tuyo ? CrossAxisAlignment.start : CrossAxisAlignment.end,
       children: [
@@ -3399,9 +3493,9 @@ class _FightScreenState extends State<FightScreen>
         const SizedBox(height: 3),
         _barra(cabeza, cabeza < 0.25 ? AppColors.danger : color, alto: 11, tuyo: tuyo),
         const SizedBox(height: 1),
-        _barraMenor('CUERPO', f.currentBodyHealth / 100, color, tuyo),
-        _barraMenor('PIERNAS', f.currentLegHealth / 100, color, tuyo),
-        _barraMenor('CARDIO', f.currentStamina / 100, color, tuyo),
+        _barraMenor('CUERPO', salud[1] / 100, color, tuyo),
+        _barraMenor('PIERNAS', salud[2] / 100, color, tuyo),
+        _barraMenor('CARDIO', salud[3] / 100, color, tuyo),
       ],
     );
   }
@@ -3410,7 +3504,7 @@ class _FightScreenState extends State<FightScreen>
   Widget _bloqueNombre(Fighter f, Color color, {required bool tuyo}) {
     final Color fondo = Color.alphaBlend(Colors.black.withValues(alpha: 0.30), color);
     final Color tinta = fondo.computeLuminance() > 0.45 ? AppColors.bg : Colors.white;
-    final bool sangra = tuyo ? engine.isBleedingA : engine.isBleedingB;
+    final bool sangra = tuyo ? _mk.isBleedingA : _mk.isBleedingB;
     return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -3446,7 +3540,7 @@ class _FightScreenState extends State<FightScreen>
 
   /// Tanteo de los jueces sobre blanco y el reloj debajo, sobre negro.
   Widget _tanteo() {
-    final bool acabada = engine.isFinished;
+    final bool acabada = _mk.isFinished;
     return SizedBox(
       width: 100,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -3460,7 +3554,7 @@ class _FightScreenState extends State<FightScreen>
             padding: const EdgeInsets.symmetric(horizontal: 6),
             child: FittedBox(
               fit: BoxFit.scaleDown,
-              child: Tx('${engine.liveScoreA} - ${engine.liveScoreB}',
+              child: Tx('${_mk.liveScoreA} - ${_mk.liveScoreB}',
                   style: AppTheme.display(size: 32, color: Marca.tinta)),
             ),
           ),
@@ -3479,7 +3573,7 @@ class _FightScreenState extends State<FightScreen>
               ),
             ),
             const SizedBox(width: 6),
-            Tx(acabada ? 'FINAL' : '${engine.minutosPorAsalto + 1 - engine.currentMinute}:00',
+            Tx(acabada ? 'FINAL' : '${_mk.minutosPorAsalto + 1 - _mk.currentMinute}:00',
                 style: AppTheme.stat(size: 16)),
           ]),
         ),
@@ -3489,7 +3583,7 @@ class _FightScreenState extends State<FightScreen>
 
   /// Quién lleva la iniciativa: la barra crece desde el centro hacia su lado.
   Widget _tiraMomento() {
-    final double m = engine.momentumA.clamp(-1.0, 1.0);
+    final double m = _mk.momentumA.clamp(-1.0, 1.0);
     return Row(children: [
       Expanded(child: _barra(m > 0 ? m : 0, _tuColor, alto: 3, tuyo: true)),
       Padding(
@@ -3519,15 +3613,15 @@ class _FightScreenState extends State<FightScreen>
     }
 
     return Row(children: [
-      celda('GOLPES', engine.strikesA, engine.strikesB),
-      celda('LIMPIOS', engine.sigStrikesA, engine.sigStrikesB),
-      if (!widget.boxeo) celda('DERRIBOS', engine.takedownsA, engine.takedownsB),
-      celda('CAÍDAS', engine.knockdownsA, engine.knockdownsB),
+      celda('GOLPES', _mk.strikesA, _mk.strikesB),
+      celda('LIMPIOS', _mk.sigStrikesA, _mk.sigStrikesB),
+      if (!widget.boxeo) celda('DERRIBOS', _mk.takedownsA, _mk.takedownsB),
+      celda('CAÍDAS', _mk.knockdownsA, _mk.knockdownsB),
     ]);
   }
 
   Widget _franjaSuperior(String estado, Color estadoColor) {
-    final bool acabada = engine.isFinished;
+    final bool acabada = _mk.isFinished;
     return Container(
       color: AppColors.surface,
       padding: const EdgeInsets.fromLTRB(4, 2, 14, 2),
@@ -3544,11 +3638,11 @@ class _FightScreenState extends State<FightScreen>
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Row(children: [
-              Tx(acabada ? 'COMBATE TERMINADO' : 'ASALTO ${engine.currentRound}',
+              Tx(acabada ? 'COMBATE TERMINADO' : 'ASALTO ${_mk.currentRound}',
                   style: AppTheme.display(size: 19)),
               if (!acabada) ...[
                 const SizedBox(width: 5),
-                Tx('de ${engine.maxRounds}', style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+                Tx('de ${_mk.maxRounds}', style: AppTheme.body(size: 12.5, color: AppColors.muted)),
               ],
             ]),
           ),
@@ -3568,8 +3662,8 @@ class _FightScreenState extends State<FightScreen>
 
   Widget _marcador() {
     final double transcurrido =
-        (((engine.currentRound - 1) * engine.minutosPorAsalto + engine.currentMinute - 1) /
-                (engine.maxRounds * engine.minutosPorAsalto))
+        (((_mk.currentRound - 1) * _mk.minutosPorAsalto + _mk.currentMinute - 1) /
+                (_mk.maxRounds * _mk.minutosPorAsalto))
             .clamp(0.0, 1.0);
     return Column(children: [
       SizedBox(
@@ -3587,7 +3681,7 @@ class _FightScreenState extends State<FightScreen>
           color: AppColors.borderStrong,
           child: FractionallySizedBox(
             alignment: Alignment.centerLeft,
-            widthFactor: engine.isFinished ? 1 : transcurrido,
+            widthFactor: _mk.isFinished ? 1 : transcurrido,
             child: const ColoredBox(color: AppColors.gold),
           ),
         ),
@@ -3632,7 +3726,7 @@ class _FightScreenState extends State<FightScreen>
         child: Row(children: [
           Tx('TU ESQUINA', style: AppTheme.label(size: 9)),
           const SizedBox(width: 10),
-          for (final ResumenAsalto r in engine.asaltos) asalto(r),
+          for (final ResumenAsalto r in engine.asaltos.take(_mk.asaltos)) asalto(r),
         ]),
       ),
     );
@@ -3687,9 +3781,13 @@ class _FightScreenState extends State<FightScreen>
 
   /// Un minuto: la cabecera y sus líneas, cada una con su segundo del asalto.
   /// El último, en tarjeta y entrando línea a línea; los anteriores, apagados.
-  Widget _bloqueDelMinuto(_Minuto m, {required Color color, required bool destacado, required bool reciente}) {
+  Widget _bloqueDelMinuto(_Minuto m,
+      {required Color color, required bool destacado, required bool reciente, int? visibles}) {
     // En automático rápido no da tiempo a verlo entrar: se pinta ya.
     final bool vivo = reciente && _autoModo < 2 && AppMotion.of(context, AppMotion.quick) != Duration.zero;
+    // Saliendo línea a línea, cada una entra sola (sin escalonar).
+    final bool goteo = visibles != null;
+    final int cuantas = min(m.lineas.length, visibles ?? m.lineas.length);
     final List<Widget> filas = [
       Padding(
         padding: const EdgeInsets.only(bottom: 5),
@@ -3700,8 +3798,10 @@ class _FightScreenState extends State<FightScreen>
           Expanded(child: Container(height: 1, color: AppColors.border)),
         ]),
       ),
-      for (int k = 0; k < m.lineas.length; k++)
-        vivo ? EntranceFade(index: k, offsetY: 6, child: _lineaDelMinuto(m, m.lineas[k], reciente)) : _lineaDelMinuto(m, m.lineas[k], reciente),
+      for (int k = 0; k < cuantas; k++)
+        vivo
+            ? EntranceFade(key: ValueKey<int>(k), index: goteo ? 0 : k, offsetY: 6, child: _lineaDelMinuto(m, m.lineas[k], reciente))
+            : _lineaDelMinuto(m, m.lineas[k], reciente),
     ];
     final Widget columna = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: filas);
     if (!reciente && !destacado) {
@@ -3784,7 +3884,8 @@ class _FightScreenState extends State<FightScreen>
             child: _bloqueDelMinuto(minuto,
                 color: item['color'] as Color? ?? AppColors.silver,
                 destacado: item['isHighlight'] as bool? ?? false,
-                reciente: i == 0),
+                reciente: i == 0,
+                visibles: item['id'] == _goteandoId ? _lineasVistas : null),
           );
         }
         return _evento(
@@ -3959,7 +4060,8 @@ class _FightScreenState extends State<FightScreen>
   }
 
   Widget _mandos() {
-    final bool acabada = engine.isFinished;
+    // Saliendo el último minuto, aún no se sabe que se ha acabado.
+    final bool acabada = _mk.isFinished;
     return Container(
       color: AppColors.surface,
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
@@ -4194,7 +4296,7 @@ class _FightScreenState extends State<FightScreen>
     _informarAlTutorial();
     String estado = '';
     Color estadoColor = AppColors.gold;
-    switch (engine.currentState) {
+    switch (_mk.currentState) {
       case FightState.clinch:
         estado = 'CLINCH';
       case FightState.groundGuard:
@@ -4233,7 +4335,7 @@ class _FightScreenState extends State<FightScreen>
               child: Column(children: [
                 _franjaSuperior(estado, estadoColor),
                 TutorialAncla(AnclaTutorial.marcador, child: _marcador()),
-                if (engine.asaltos.isNotEmpty) _tiraEsquina(),
+                if (_mk.asaltos > 0) _tiraEsquina(),
                 Expanded(child: TutorialAncla(AnclaTutorial.relato, child: RepaintBoundary(child: _narracion()))),
                 _mandos(),
               ]),
@@ -4246,6 +4348,47 @@ class _FightScreenState extends State<FightScreen>
       ),
     );
   }
+}
+
+/// Lo que enseña el marcador de la pelea. Mientras un minuto sale línea a
+/// línea, se enseña el de antes de ese minuto: si no, las caídas, los golpes
+/// y el final se sabrían antes de leerlos.
+class _Marcador {
+  final int strikesA, strikesB, sigStrikesA, sigStrikesB, takedownsA, takedownsB, knockdownsA, knockdownsB;
+  final int liveScoreA, liveScoreB, currentRound, currentMinute, maxRounds, minutosPorAsalto;
+  final double momentumA;
+  final bool isFinished, isBleedingA, isBleedingB;
+  final FightState currentState;
+
+  /// Cuántos asaltos se han cerrado (la tira de tu esquina).
+  final int asaltos;
+
+  /// Cabeza, cuerpo, piernas y cardio de cada uno (0-100).
+  final List<double> saludA, saludB;
+
+  _Marcador.de(FightEngine e, Fighter a, Fighter b)
+      : strikesA = e.strikesA,
+        strikesB = e.strikesB,
+        sigStrikesA = e.sigStrikesA,
+        sigStrikesB = e.sigStrikesB,
+        takedownsA = e.takedownsA,
+        takedownsB = e.takedownsB,
+        knockdownsA = e.knockdownsA,
+        knockdownsB = e.knockdownsB,
+        liveScoreA = e.liveScoreA,
+        liveScoreB = e.liveScoreB,
+        currentRound = e.currentRound,
+        currentMinute = e.currentMinute,
+        maxRounds = e.maxRounds,
+        minutosPorAsalto = e.minutosPorAsalto,
+        momentumA = e.momentumA,
+        isFinished = e.isFinished,
+        isBleedingA = e.isBleedingA,
+        isBleedingB = e.isBleedingB,
+        currentState = e.currentState,
+        asaltos = e.asaltos.length,
+        saludA = [a.currentHeadHealth, a.currentBodyHealth, a.currentLegHealth, a.currentStamina],
+        saludB = [b.currentHeadHealth, b.currentBodyHealth, b.currentLegHealth, b.currentStamina];
 }
 
 /// Un minuto de la pelea en la narración: su asalto, su número y lo que pasó.

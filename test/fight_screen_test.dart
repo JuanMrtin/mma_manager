@@ -127,6 +127,47 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  // Suceso a suceso (el jugador, diciembre de 2026): las líneas del minuto
+  // salen una a una, y tocar el botón mientras salen cuenta el minuto entero
+  // en vez de pasar al siguiente.
+  testWidgets('las líneas de cada minuto salen una a una', (t) async {
+    FightScreen.sucesoASuceso = true;
+    addTearDown(() => FightScreen.sucesoASuceso = false);
+    await _abrirPelea(t, tu: 70, rival: 70);
+    await _campana(t);
+    // Lo que tiene m:ss: el reloj del asalto y el segundo de cada línea.
+    final relojes = find.textContaining(RegExp(r'^\d:\d\d$'));
+    final boton = find.text('SIGUIENTE MINUTO');
+    final int antes = relojes.evaluate().length;
+    await t.tap(boton);
+    await t.pump();
+    expect(relojes.evaluate().length, antes + 1, reason: 'al principio, solo la primera línea');
+    await t.pump(const Duration(milliseconds: 300));
+    expect(relojes.evaluate().length, antes + 1, reason: 'no salen todas a la vez');
+    // La pelea es al azar: si acabó en este minuto, no hay más que mirar.
+    if (boton.evaluate().isNotEmpty) {
+      // Tocar mientras sale: el minuto entero, y sigue siendo el primero.
+      await t.tap(boton);
+      await t.pump();
+      expect(relojes.evaluate().length, greaterThanOrEqualTo(antes + 2));
+      expect(find.text('MINUTO 2'), findsNothing);
+    }
+    if (boton.evaluate().isNotEmpty) {
+      // Con el minuto contado, el siguiente, y sus líneas van saliendo.
+      await t.tap(boton);
+      await t.pump();
+      expect(find.text('MINUTO 2'), findsOneWidget);
+      final int primera = relojes.evaluate().length;
+      await t.pump(const Duration(milliseconds: 900));
+      expect(relojes.evaluate().length, greaterThan(primera), reason: 'la segunda línea sale sola');
+    }
+    // Y sale solo hasta el final, sin nada pendiente.
+    await t.pump(const Duration(seconds: 10));
+    await _acabarPelea(t);
+    await t.pump(const Duration(seconds: 3));
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('atrás a mitad de pelea pide tirar la toalla', (t) async {
     final s = await _abrirPelea(t, tu: 70, rival: 70);
     await _campana(t);

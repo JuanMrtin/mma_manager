@@ -591,6 +591,35 @@ void _pruebas() {
     }
   });
 
+  // El gimnasio, con campamento y sin él: la misma foto, baja, y lo del día
+  // (entrenar, sparring, descansar y el botón de abajo) a la vista sin
+  // deslizar (el jugador, diciembre de 2026).
+  for (final bool camp in [false, true]) {
+    testWidgets('gimnasio${camp ? ' con campamento' : ''}: lo del día, sin deslizar', (t) async {
+      final Manager m = _mgr();
+      if (camp) {
+        m.scheduledFight = ScheduledFight(
+            m.mundo.firstWhere((f) => f.leagueTag == 'UFA' && f.weightClass == m.currentFighter.weightClass && f.rank > 3),
+            m.week, m.month + 1, m.year, 90000);
+      }
+      await _montar(t, HomeScreen(manager: m));
+      await t.tap(find.text(_t('GIMNASIO')));
+      await t.pump(const Duration(milliseconds: 400));
+      await _sinDesbordes(t, 'gimnasio${camp ? ' con campamento' : ''} arriba');
+      final double barra = t.getTopLeft(find.byKey(const Key('barraDelGimnasio'))).dy;
+      if (camp) {
+        for (final String b in ['Entrenar', 'Sparring', 'Descansar']) {
+          expect(t.getBottomLeft(find.text(_t(b)).first).dy, lessThan(barra), reason: '$_idioma: «$b» queda bajo la barra');
+        }
+      }
+      // Y la primera habilidad para elegir, también.
+      final Finder cabecera = find.byWidgetPredicate(
+          (w) => w is Text && (w.data ?? '').toUpperCase() == _t('Qué entrenar').toUpperCase());
+      expect(t.getTopLeft(cabecera.first).dy, lessThan(barra - 60),
+          reason: '$_idioma: las habilidades no se ven sin deslizar');
+    });
+  }
+
   testWidgets('el móvil: las apps que no caben van a otra página, sin scroll', (t) async {
     await _montar(t, HomeScreen(manager: _mgr()));
     await t.tap(find.byKey(const Key('botonMovil')));

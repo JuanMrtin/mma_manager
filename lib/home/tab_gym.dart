@@ -25,9 +25,11 @@ extension _TabGym on _HomeScreenState {
       children: [
         CabeceraConFoto(
           enCamp ? 'Training camp' : 'Gimnasio',
-          // En el campamento, el peleador en guardia; si no, el gimnasio.
-          foto: enCamp ? Escena.guardia : Escena.entreno,
-          clave: enCamp ? 5 : 2,
+          // La misma foto con campamento y sin él, y baja: los botones del
+          // día (entrenar, sparring, descansar) se ven sin deslizar.
+          foto: Escena.entreno,
+          clave: 2,
+          baja: true,
           subtitulo: enCamp
               ? 'Quedan ${semanas * 2} días para la pelea'
               : (m.currentGym?.name ??

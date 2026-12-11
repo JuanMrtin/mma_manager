@@ -205,15 +205,20 @@ class CabeceraConFoto extends StatelessWidget {
   final Escena foto;
   final Object clave;
   final List<Widget>? acciones;
-  const CabeceraConFoto(this.titulo, {super.key, this.subtitulo, required this.foto, this.clave = 0, this.acciones});
+
+  /// Baja: menos foto y título más pequeño, para que lo de debajo se vea sin
+  /// deslizar (el gimnasio).
+  final bool baja;
+  const CabeceraConFoto(this.titulo,
+      {super.key, this.subtitulo, required this.foto, this.clave = 0, this.acciones, this.baja = false});
 
   @override
   Widget build(BuildContext context) {
     final skin = AppTheme.skin;
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpace.lg),
+      padding: EdgeInsets.only(bottom: baja ? AppSpace.md : AppSpace.lg),
       child: SizedBox(
-        height: 118,
+        height: baja ? 72 : 118,
         child: Stack(fit: StackFit.expand, children: [
           ClipPath(
             clipper: const ShapeBorderClipper(shape: CorteBorder(cut: AppCut.hero)),
@@ -237,14 +242,14 @@ class CabeceraConFoto extends StatelessWidget {
                         style: AppTheme.body(size: 12, color: AppColors.silver),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis),
-                    const SizedBox(height: 4),
+                    SizedBox(height: baja ? 2 : 4),
                   ],
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
-                    child: Tx(titulo.toUpperCase(), style: AppTheme.display(size: 30, spacing: 0.5), maxLines: 1),
+                    child: Tx(titulo.toUpperCase(), style: AppTheme.display(size: baja ? 22 : 30, spacing: 0.5), maxLines: 1),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: baja ? 5 : 8),
                   Row(children: [
                     SlashMark(color: skin.primary, width: 46, height: 4),
                     const SizedBox(width: 5),

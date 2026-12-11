@@ -22,6 +22,9 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   // tests que juegan una pelea desde el gimnasio no los ven. El suyo los
   // enciende (test/momentos_en_video_test.dart).
   FightScreen.videosDeMomentos = false;
+  // Y las líneas de cada minuto salen todas a la vez: el suyo, en
+  // test/fight_screen_test.dart, las ve salir una a una.
+  FightScreen.sucesoASuceso = false;
   await testMain();
 }
 
