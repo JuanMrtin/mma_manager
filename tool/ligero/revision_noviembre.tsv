@@ -1,0 +1,42 @@
+accion	nombre	liga	peso	nota
+alta	Armands Gruznovs	CW	welter	CW 212 (Spanish Showcase), a 161 libras
+alta	Taylor Rose	CW	welter	CW 212, a 177 libras
+alta	Efstathios Piperigos	CW	ligero	CW 212, a 150 libras; su ficha, ligero
+alta	Ermil Xhaferi	CW	ligero	CW 212, a 165 libras; su ficha, ligero
+alta	Mohammad Hany Musleh	CW	ligero	CW 212, en el ligero
+alta	Simone Patrizi	CW	ligero	CW 212, a 161 libras; su ficha, ligero
+alta	Connor Patterson	CW	pluma	CW 212, a 150 libras; su ficha, pluma
+alta	Tommy Brunning	CW	pluma	CW 212, en el pluma
+alta	Omar Sargent	CW	gallo	CW 212, en el gallo
+alta	Maximilien Vallot	CW	mosca	CW 212, a 129 libras; su ficha, mosca
+alta	Cesar Arzamendia	WOW	welter	WOW 34 (21-11-2026), en el wélter
+alta	Tome Bokofo	WOW	welter	WOW 34, en el wélter
+alta	Samir Kadi	WOW	medio	WOW 34, en el medio
+alta	Michele Bitetti	WOW	pluma	WOW 34, debuta: 0-0, a la AFL
+alta	Adel Moussaoui	AFL	gallo	AFL 45 (22-11-2026), en el gallo
+alta	Kleider Alejandro Sandoval	AFL	gallo	AFL 45, en el gallo
+rehacer	Paddy Rutledge	CW	gallo	Español de Cage Warriors (4-1); la base le daba 9-4 en el pluma de KSW
+rehacer	Mattia Giordano	CW	gallo	Español de Cage Warriors (6-2); la base le daba 9-3 en la PFL
+peso	Abner Lloveras		ligero	Su ficha lo pone ya en el ligero (155 libras)
+record	Willmar Quirama			Empató en WOW 33 (24-10-2026): 4-0-1
+record	Kaique Modesto			Su ficha de hoy: 7-5
+record	Milton Afonso Cabral			Perdió en CW 212: 3-7
+borrar	Kazuo Misaki			Su última pelea, en 2012 (Sherdog): retirado
+borrar	Ryo Chonan			Su última pelea, en 2013 (Sherdog): retirado
+borrar	Hayato Sakurai			Su última pelea, en 2016 (Sherdog): retirado
+borrar	Abukar Yandiev			Su última pelea, en 2017 (Sherdog): retirado
+borrar	Takumi Nakayama			Su última pelea, en 2017 (Sherdog): retirado
+borrar	Shinya Murofushi			Su última pelea, en 2018 (Sherdog): retirado
+borrar	Piotr Hallmann			Su última pelea, en 2018 (Sherdog): retirado
+borrar	Murad Machaev			Su última pelea, en 2018 (Sherdog): retirado
+borrar	Rustam Khabilov			Su última pelea, en 2019 (Sherdog): retirado
+borrar	Ibragim Tibilov			Su última pelea, en 2020 (Sherdog): retirado
+borrar	Yoshitaka Naito			Su última pelea, en 2020 (Sherdog): retirado
+borrar	Edward Kelly			Su última pelea, en 2021 (Sherdog): retirado
+borrar	Andrey Lezhnev			Su última pelea, en 2021 (Sherdog): retirado
+borrar	Mikhail Malyutin			Su última pelea, en 2021 (Sherdog): retirado
+borrar	Magomedrasul Khasbulaev			Su última pelea, en 2021 (Sherdog): retirado
+borrar	Chas Skelly			Su última pelea, en 2022 (Sherdog): retirado
+borrar	Musa Khamanaev			Su última pelea, en 2022 (Sherdog): retirado
+borrar	Leandro Issa			Su última pelea, en 2022 (Sherdog): retirado
+borrar	Sergey Klyuev			Su última pelea, en 2022 (Sherdog): retirado

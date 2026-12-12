@@ -1,0 +1,326 @@
+# El salón de la fama y la ficha de cada carrera (lib/salon_de_la_fama_screen.dart,
+# diciembre de 2026).
+
+ES: Salón de la fama
+EN: Hall of fame
+PT: Hall da fama
+
+ES: SALÓN DE LA FAMA
+EN: HALL OF FAME
+PT: HALL DA FAMA
+
+ES: Ver el salón de la fama
+EN: See the hall of fame
+PT: Ver o hall da fama
+
+ES: {0}h {1}m
+EN: =
+PT: =
+
+ES: KO/TKO
+EN: =
+PT: =
+
+ES: BONOS
+EN: BONUSES
+PT: BÔNUS
+
+ES: CARRERAS
+EN: CAREERS
+PT: CARREIRAS
+
+ES: TÍTULOS
+EN: TITLES
+PT: TÍTULOS
+
+ES: SUMISIONES
+EN: SUBMISSIONS
+PT: FINALIZAÇÕES
+
+ES: Aún no hay nadie. Cuando un peleador tuyo cuelgue los guantes, entrará aquí con toda su carrera: cada liga, cada cinturón y cada pelea.
+EN: Nobody here yet. When one of your fighters hangs up the gloves, they'll come in here with their whole career: every league, every belt and every fight.
+PT: Ainda não há ninguém. Quando um lutador seu pendurar as luvas, entrará aqui com a carreira inteira: cada liga, cada cinturão e cada luta.
+
+ES: Por legado
+EN: By legacy
+PT: Por legado
+
+ES: Las últimas
+EN: Most recent
+PT: As últimas
+
+ES: Tu mejor carrera: {0}, {1}, {2} con {3} puntos de legado.
+EN: Your best career: {0}, {1}, {2} with {3} legacy points.
+PT: Sua melhor carreira: {0}, {1}, {2} com {3} pontos de legado.
+
+ES: Todas tus carreras, por ligas
+EN: All your careers, by league
+PT: Todas as suas carreiras, por liga
+
+ES: {0} {1}  ·  más peleas en {2}
+EN: {0} {1}  ·  most fights in {2}
+PT: {0} {1}  ·  mais lutas em {2}
+
+ES: liga
+EN: league
+PT: liga
+
+ES: ligas
+EN: leagues
+PT: ligas
+
+ES: retirado a los {0}
+EN: retired at {0}
+PT: aposentado aos {0}
+
+ES: Se retiró a los {0} años, tras {1} {2} de carrera
+EN: Retired at {0}, after {1} {2} as a pro
+PT: Aposentou-se aos {0} anos, depois de {1} {2} de carreira
+
+ES: De las carreras de entrenador se guarda el récord de las peleas que dirigiste y los campeones que hiciste.
+EN: Coaching careers keep the record of the fights you cornered and the champions you made.
+PT: Das carreiras de treinador fica o cartel das lutas que você dirigiu e os campeões que formou.
+
+ES: Esta carrera terminó antes de que el salón guardara el detalle: solo queda lo básico.
+EN: This career ended before the hall kept the details: only the basics remain.
+PT: Esta carreira terminou antes de o hall guardar os detalhes: só resta o básico.
+
+ES: RÉCORD PROFESIONAL
+EN: PRO RECORD
+PT: CARTEL PROFISSIONAL
+
+ES: Por ligas
+EN: By league
+PT: Por liga
+
+ES: Toda la carrera en {0}
+EN: The whole career in {0}
+PT: A carreira inteira em {0}
+
+ES: {0} ligas  ·  la más alta, {1} ({2})
+EN: {0} leagues  ·  the top one, {1} ({2})
+PT: {0} ligas  ·  a mais alta, {1} ({2})
+
+ES: Todas las peleas
+EN: Every fight
+PT: Todas as lutas
+
+ES: Las {0} últimas, de la última a la primera
+EN: The last {0}, from the latest to the first
+PT: As {0} últimas, da última à primeira
+
+ES: {0} peleas, de la última a la primera
+EN: {0} fights, from the latest to the first
+PT: {0} lutas, da última à primeira
+
+ES: Cinturones
+EN: Belts
+PT: Cinturões
+
+ES: {0} {1}  ·  {2} {3}  ·  {4} meses de campeón
+EN: {0} {1}  ·  {2} {3}  ·  {4} months as champion
+PT: {0} {1}  ·  {2} {3}  ·  {4} meses de campeão
+
+ES: reinado
+EN: reign
+PT: reinado
+
+ES: reinados
+EN: reigns
+PT: reinados
+
+ES: Se retiró campeón
+EN: Retired as champion
+PT: Aposentou-se campeão
+
+ES: Del {0} al {1}  ·  {2} meses
+EN: From {0} to {1}  ·  {2} months
+PT: De {0} a {1}  ·  {2} meses
+
+ES: Sin defensas
+EN: No defenses
+PT: Sem defesas
+
+ES: {0} {1} del título
+EN: {0} title {1}
+PT: {0} {1} do título
+
+ES: En la jaula
+EN: In the cage
+PT: No octógono
+
+ES: Racha más larga: {0}
+EN: Longest streak: {0}
+PT: Maior sequência: {0}
+
+ES: precisión {0}
+EN: accuracy {0}
+PT: precisão {0}
+
+ES: nota media {0}
+EN: average grade {0}
+PT: nota média {0}
+
+ES: Racha de victorias más larga
+EN: Longest win streak
+PT: Maior sequência de vitórias
+
+ES: Peleas por un título
+EN: Title fights
+PT: Lutas por título
+
+ES: Bonos de la noche
+EN: Fight night bonuses
+PT: Bônus da noite
+
+ES: Finales en el primer asalto
+EN: First-round finishes
+PT: Finalizações no primeiro round
+
+ES: Tiempo en la jaula
+EN: Time in the cage
+PT: Tempo no octógono
+
+ES: Nota media de tus actuaciones
+EN: Average performance grade
+PT: Nota média das suas atuações
+
+ES: Tu mejor actuación
+EN: Your best performance
+PT: Sua melhor atuação
+
+ES: {0} contra {1}
+EN: {0} against {1}
+PT: {0} contra {1}
+
+ES: El final más rápido
+EN: The fastest finish
+PT: A finalização mais rápida
+
+ES: Las estadísticas oficiales de {0} peleas
+EN: The official stats from {0} fights
+PT: As estatísticas oficiais de {0} lutas
+
+ES: Golpes conectados
+EN: Strikes landed
+PT: Golpes acertados
+
+ES: {0} de {1}  ({2})
+EN: {0} of {1}  ({2})
+PT: {0} de {1}  ({2})
+
+ES: Golpes recibidos
+EN: Strikes absorbed
+PT: Golpes recebidos
+
+ES: Diferencia de golpes
+EN: Strike differential
+PT: Diferença de golpes
+
+ES: Derribos que te hicieron
+EN: Takedowns against you
+PT: Quedas que sofreu
+
+ES: Caídas que diste
+EN: Knockdowns scored
+PT: Knockdowns aplicados
+
+ES: Caídas que sufriste
+EN: Knockdowns suffered
+PT: Knockdowns sofridos
+
+ES: Intentos de sumisión
+EN: Submission attempts
+PT: Tentativas de finalização
+
+ES: Tiempo de control
+EN: Control time
+PT: Tempo de controle
+
+ES: Golpes por pelea
+EN: Strikes per fight
+PT: Golpes por luta
+
+ES: Cómo ganaste y perdiste
+EN: How you won and lost
+PT: Como ganhou e perdeu
+
+ES: {0} victorias  ·  {1} derrotas
+EN: {0} wins  ·  {1} losses
+PT: {0} vitórias  ·  {1} derrotas
+
+ES: Rivales
+EN: Opponents
+PT: Rivais
+
+ES: Con {0} peleaste más de una vez  ·  {1}, {2} veces
+EN: You fought {0} more than once  ·  {1}, {2} times
+PT: Com {0} você lutou mais de uma vez  ·  {1}, {2} vezes
+
+ES: uno
+EN: one
+PT: um
+
+ES: {0} {1} de la gala anual
+EN: {0} {1} from the annual awards
+PT: {0} {1} da gala anual
+
+ES: Ganaste {0} y gastaste {1}
+EN: You earned {0} and spent {1}
+PT: Você ganhou {0} e gastou {1}
+
+ES: Las cuentas desde {0}
+EN: The books since {0}
+PT: As contas desde {0}
+
+ES: Así acabaste
+EN: How you finished
+PT: Como você terminou
+
+ES: Debut
+EN: =
+PT: Estreia
+
+ES: {0}, con {1} años
+EN: {0}, aged {1}
+PT: {0}, com {1} anos
+
+ES: Categoría
+EN: Division
+PT: Categoria
+
+ES: Mejor puesto libra por libra
+EN: Best pound-for-pound spot
+PT: Melhor posição peso por peso
+
+ES: Nunca entró
+EN: Never made it
+PT: Nunca entrou
+
+ES: Sus atributos al retirarse
+EN: Attributes at retirement
+PT: Atributos ao se aposentar
+
+ES: Su historia
+EN: The story
+PT: A história
+
+ES: {0} momentos, del debut a la retirada
+EN: {0} moments, from debut to retirement
+PT: {0} momentos, da estreia à aposentadoria
+
+ES: {0}% ganadas
+EN: {0}% won
+PT: {0}% vencidas
+
+ES: pelea por el título ganada
+EN: title fight won
+PT: luta por título vencida
+
+ES: peleas por el título ganadas
+EN: title fights won
+PT: lutas por título vencidas
+
+ES: Ordenar
+EN: Sort
+PT: Ordenar

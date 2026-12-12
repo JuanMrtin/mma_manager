@@ -1,0 +1,85 @@
+# Tu usuario en las redes, al crear el peleador (diciembre de 2026)
+
+ES: Usuario en redes
+EN: Social media handle
+PT: Usuário nas redes
+
+ES: tu_usuario
+EN: your_handle
+PT: seu_usuario
+
+ES: media
+EN: rating
+PT: média
+
+# Entrenando: los negocios desde la app Negocios del móvil
+
+ES: Fuera del gimnasio
+EN: Outside the gym
+PT: Fora da academia
+
+ES: Tu promotora, tu agencia y la mesa, a la vez que entrenas.
+EN: Your promotion, your agency and the desk, while you coach.
+PT: Sua promotora, sua agência e a bancada, enquanto você treina.
+
+ES: Monta una promotora, una agencia de mánager o siéntate en la mesa de comentaristas, a la vez que entrenas.
+EN: Start a promotion, a management agency or take a seat at the commentary desk, while you coach.
+PT: Monte uma promotora, uma agência de empresário ou sente-se na bancada de comentaristas, enquanto você treina.
+
+ES: Ir a tus negocios
+EN: Go to your businesses
+PT: Ir aos seus negócios
+
+ES: Montar una promotora o una agencia
+EN: Start a promotion or an agency
+PT: Montar uma promotora ou uma agência
+
+# La estatura al crear el peleador: pros, contras y el campamento
+
+ES: Alto para tu peso: más alcance y más fuerza, pero llevas más músculo encima y te cuesta más dar el peso: cortes más duros y más riesgo de fallar la báscula. Como necesitas más semanas para bajar, las promotoras te ofrecen las peleas con más tiempo de campamento, así que peleas algo menos al año.
+EN: Tall for your division: more reach and more strength, but you carry more muscle and making weight is harder: tougher cuts and more risk of missing weight. Since you need more weeks to get down, promotions offer you fights with a longer camp, so you fight a bit less each year.
+PT: Alto para a sua categoria: mais alcance e mais força, mas você carrega mais músculo e é mais difícil bater o peso: cortes mais duros e mais risco de falhar na balança. Como você precisa de mais semanas para baixar, as promotoras oferecem as lutas com mais tempo de camp, então você luta um pouco menos por ano.
+
+ES: Bajo para tu peso: das el peso sin sufrir y con campamentos cortos, pero casi todos te sacarán alcance y te costará más llegar a ellos.
+EN: Short for your division: you make weight without suffering and with short camps, but almost everyone will out-reach you and it will be harder to get to them.
+PT: Baixo para a sua categoria: você bate o peso sem sofrer e com camps curtos, mas quase todos terão mais alcance e será mais difícil chegar até eles.
+
+ES: ¡Se plantan en el centro y sueltan las manos!
+EN: They plant their feet in the center and let their hands go!
+PT: Eles se plantam no centro e soltam as mãos!
+
+ES: ¡Van al suelo y alguien busca la llave!
+EN: It goes to the ground and someone's hunting for the submission!
+PT: Vão para o chão e alguém busca a finalização!
+
+ES: ¡Intercambio salvaje contra la reja!
+EN: Wild exchange against the fence!
+PT: Troca selvagem contra a grade!
+
+ES: ¡Alguien cambia de nivel y va a por las piernas!
+EN: Someone changes levels and shoots for the legs!
+PT: Alguém muda de nível e vai nas pernas!
+
+ES: Derribo
+EN: Takedown
+PT: Queda
+
+ES: Seguir la pelea
+EN: Back to the fight
+PT: Voltar à luta
+
+ES: Caída
+EN: Knockdown
+PT: Knockdown
+
+ES: Intercambio
+EN: Exchange
+PT: Troca
+
+ES: ¡Se quedan en el centro y ninguno da un paso atrás!
+EN: They stand in the center and neither takes a step back!
+PT: Ficam no centro e nenhum dá um passo atrás!
+
+ES: CAMBIO DE GOLPES
+EN: TOE TO TOE
+PT: TROCAÇÃO

@@ -1,0 +1,256 @@
+
+ES: Semana de pelea
+EN: Fight week
+PT: Semana de luta
+
+ES: Rueda de prensa
+EN: Press conference
+PT: Coletiva de imprensa
+
+ES: {0} {1}; vende un 12% más.
+EN: {0} {1}; sells 12% more.
+PT: {0} {1}; vende 12% mais.
+
+ES: Cara a cara caliente
+EN: Heated face-off
+PT: Encarada quente
+
+ES: Vende un 8% más, pero puede acabar en tangana y multa.
+EN: Sells 8% more, but it may end in a scuffle and a fine.
+PT: Vende 8% mais, mas pode acabar em confusão e multa.
+
+ES: Precio de las entradas
+EN: Ticket prices
+PT: Preço dos ingressos
+
+ES: Si alguien no da el peso
+EN: If someone misses weight
+PT: Se alguém não bater o peso
+
+ES: Co-promocionar el evento
+EN: Co-promote the event
+PT: Co-promover o evento
+
+ES: Co-promoción con {0}
+EN: Co-promotion with {0}
+PT: Co-promoção com {0}
+
+ES: Con otra promotora: más público y nombres, a cambio de parte del beneficio.
+EN: With another promotion: bigger crowd and names, in exchange for part of the profit.
+PT: Com outra promotora: mais público e nomes, em troca de parte do lucro.
+
+ES: Toca para cambiar o hacerlo solo.
+EN: Tap to change it or go alone.
+PT: Toque para mudar ou fazer sozinho.
+
+ES: CO-PROMOCIÓN
+EN: CO-PROMOTION
+PT: CO-PROMOÇÃO
+
+ES: Promotoras de un prestigio parecido al tuyo.
+EN: Promotions with prestige similar to yours.
+PT: Promotoras com prestígio parecido ao seu.
+
+ES: Solo, sin socio
+EN: Alone, no partner
+PT: Sozinho, sem sócio
+
+ES: Lo que pide el público
+EN: What the fans want
+PT: O que o público pede
+
+ES: Cinturón interino
+EN: Interim title
+PT: Cinturão interino
+
+ES: El campeón está lesionado
+EN: The champion is injured
+PT: O campeão está lesionado
+
+ES: {0}: {1} vs {2}
+EN: {0}: {1} vs {2}
+PT: {0}: {1} vs {2}
+
+ES: Revancha
+EN: Rematch
+PT: Revanche
+
+ES: Tras una decisión polémica: vende un 15% más.
+EN: After a controversial decision: sells 15% more.
+PT: Depois de uma decisão polêmica: vende 15% mais.
+
+ES: Negocio
+EN: Business
+PT: Negócio
+
+ES: Contenido y documentales
+EN: Content and documentaries
+PT: Conteúdo e documentários
+
+ES: más aficionados cada mes
+EN: more fans every month
+PT: mais fãs todo mês
+
+ES: Tu plataforma
+EN: Your platform
+PT: Sua plataforma
+
+ES: Lanzar tu plataforma de streaming
+EN: Launch your streaming platform
+PT: Lançar sua plataforma de streaming
+
+ES: al mes en cuotas
+EN: a month in fees
+PT: por mês em mensalidades
+
+ES: Fan fest
+EN: Fan fest
+PT: Fan fest
+
+ES: aficionados nuevos en el país que elijas
+EN: new fans in the country you choose
+PT: novos fãs no país que escolher
+
+ES: FAN FEST
+EN: FAN FEST
+PT: FAN FEST
+
+ES: aficionados allí
+EN: fans there
+PT: fãs lá
+
+ES: El campeón de {0} está lesionado: puedes montar un interino en Eventos.
+EN: The {0} champion is injured: you can set up an interim title fight in Events.
+PT: O campeão do {0} está lesionado: pode montar um interino em Eventos.
+
+ES: {0} el público: en Eventos.
+EN: {0} by the fans: in Events.
+PT: {0} o público: em Eventos.
+
+ES: Una revancha que pide
+EN: A rematch requested
+PT: Uma revanche que pede
+
+ES: {0} revanchas que pide
+EN: {0} rematches requested
+PT: {0} revanches que pede
+
+ES: {0} no da el peso: se cancela su pelea con {1}.
+EN: {0} misses weight: the fight with {1} is cancelled.
+PT: {0} não bate o peso: cancela-se a luta com {1}.
+
+ES: {0} no da el peso: pelea igual, con multa del 20% de su bolsa para el rival.
+EN: {0} misses weight: fights anyway, with 20% of the purse going to the opponent.
+PT: {0} não bate o peso: luta mesmo assim, com multa de 20% da bolsa para o rival.
+
+ES: {0}, campeón interino de {1}.
+EN: {0}, interim {1} champion.
+PT: {0}, campeão interino do {1}.
+
+ES: Decisión polémica entre {0} y {1}: el público protesta y {2} pide la revancha.
+EN: Controversial decision between {0} and {1}: the crowd protests and {2} wants a rematch.
+PT: Decisão polêmica entre {0} e {1}: o público protesta e {2} pede revanche.
+
+ES: Multas de la comisión
+EN: Commission fines
+PT: Multas da comissão
+
+ES: El cara a cara acaba en tangana: la comisión te multa con ${0}. Se habla de la pelea.
+EN: The face-off ends in a scuffle: the commission fines you ${0}. Everyone talks about the fight.
+PT: A encarada acaba em confusão: a comissão te multa em ${0}. Todo mundo fala da luta.
+
+ES: Parte del socio
+EN: Partner's share
+PT: Parte do sócio
+
+ES: Co-promoción con {0}: se lleva ${1} del beneficio.
+EN: Co-promotion with {0}: takes ${1} of the profit.
+PT: Co-promoção com {0}: leva ${1} do lucro.
+
+ES: Ya tienes tu plataforma.
+EN: You already have your platform.
+PT: Você já tem sua plataforma.
+
+ES: Para tener plataforma propia hace falta {0} de prestigio: tienes {1}.
+EN: An own platform needs {0} prestige: you have {1}.
+PT: Para ter plataforma própria é preciso {0} de prestígio: você tem {1}.
+
+ES: La caja no llega: cuesta ${0}.
+EN: Not enough cash: it costs ${0}.
+PT: O caixa não dá: custa ${0}.
+
+ES: Plataforma
+EN: Platform
+PT: Plataforma
+
+ES: {0} lanza su propia plataforma de streaming.
+EN: {0} launches its own streaming platform.
+PT: {0} lança sua própria plataforma de streaming.
+
+ES: Hiciste uno hace poco: deja pasar unos meses.
+EN: You held one recently: let a few months pass.
+PT: Você fez um há pouco: deixe passar uns meses.
+
+ES: Fan fest en {0}: {1} aficionados nuevos en {2}.
+EN: Fan fest in {0}: {1} new fans in {2}.
+PT: Fan fest em {0}: {1} novos fãs em {2}.
+
+ES: Esa promotora no quiere ir contigo.
+EN: That promotion does not want to work with you.
+PT: Essa promotora não quer ir com você.
+
+ES: El próximo evento es solo tuyo.
+EN: The next event is yours alone.
+PT: O próximo evento é só seu.
+
+ES: El próximo evento, con {0}: más público y nombres, y se lleva el {1}% del beneficio.
+EN: The next event, with {0}: bigger crowd and names, and they take {1}% of the profit.
+PT: O próximo evento, com {0}: mais público e nomes, e leva {1}% do lucro.
+
+ES: No tienes a dos disponibles en ese peso para el interino.
+EN: You do not have two available fighters at that weight for the interim.
+PT: Você não tem dois disponíveis nesse peso para o interino.
+
+ES: Cinturón interino: {0} contra {1}, en el próximo cartel.
+EN: Interim title: {0} against {1}, on the next card.
+PT: Cinturão interino: {0} contra {1}, no próximo card.
+
+ES: Contenido
+EN: Content
+PT: Conteúdo
+
+ES: {0}, campeón interino, ya puede unificar contra {1}.
+EN: {0}, interim champion, can now unify against {1}.
+PT: {0}, campeão interino, já pode unificar contra {1}.
+
+ES: el campeón
+EN: the champion
+PT: o campeão
+
+ES: Popular
+EN: Cheap
+PT: Popular
+
+ES: Premium
+EN: Premium
+PT: Premium
+
+ES: Un 25% más barato: más público.
+EN: 25% cheaper: bigger crowd.
+PT: 25% mais barato: mais público.
+
+ES: El de siempre.
+EN: The usual.
+PT: O de sempre.
+
+ES: Un 35% más caro: menos público.
+EN: 35% dearer: smaller crowd.
+PT: 35% mais caro: menos público.
+
+ES: Multa y se pelea
+EN: Fine and fight
+PT: Multa e luta
+
+ES: Se cancela la pelea
+EN: Fight cancelled
+PT: Cancela-se a luta

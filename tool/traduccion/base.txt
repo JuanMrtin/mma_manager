@@ -1,0 +1,200 @@
+
+ES: La capital del MMA: los mejores gimnasios y sparrings del mundo en veinte minutos de coche.
+EN: The capital of MMA: the best gyms and sparring partners in the world within a twenty-minute drive.
+PT: A capital do MMA: as melhores academias e sparrings do mundo a vinte minutos de carro.
+
+ES: Phuket
+EN: =
+PT: =
+
+ES: Muay thai dos veces al día y la vida barata. Se vuelve pegando distinto.
+EN: Muay thai twice a day and cheap living. You come back striking differently.
+PT: Muay thai duas vezes por dia e a vida barata. Você volta batendo diferente.
+
+ES: Majachkalá
+EN: Makhachkala
+PT: Makhachkala
+
+ES: Lucha en cada esquina y montaña para el cardio. Duro, frío y barato.
+EN: Wrestling on every corner and mountains for cardio. Tough, cold and cheap.
+PT: Wrestling em cada esquina e montanha para o cardio. Duro, frio e barato.
+
+ES: La cuna del jiu-jitsu: tapiz por la mañana y por la tarde.
+EN: The cradle of jiu-jitsu: mats in the morning and in the afternoon.
+PT: O berço do jiu-jitsu: tatame de manhã e à tarde.
+
+ES: Sin impuestos y con dinero alrededor, pero lejos de todo y caro.
+EN: No taxes and money all around, but far from everything and expensive.
+PT: Sem impostos e com dinheiro por perto, mas longe de tudo e caro.
+
+ES: Buenos gimnasios y la familia cerca; Hacienda, también.
+EN: Good gyms and family nearby; the taxman too.
+PT: Boas academias e a família perto; a Receita, também.
+
+ES: Mucho nivel en los gimnasios y una ciudad que no perdona al bolsillo.
+EN: High-level gyms and a city that shows your wallet no mercy.
+PT: Muito nível nas academias e uma cidade que não perdoa o bolso.
+
+ES: Tu ciudad
+EN: Your city
+PT: Sua cidade
+
+ES: Donde empezó todo.
+EN: Where it all began.
+PT: Onde tudo começou.
+
+ES: Ya vives en {0}.
+EN: You already live in {0}.
+PT: Você já mora em {0}.
+
+ES: Con una pelea firmada no es momento de mudarse.
+EN: With a fight signed, it's no time to move.
+PT: Com uma luta assinada não é hora de se mudar.
+
+ES: La mudanza cuesta ${0} y no te llega.
+EN: The move costs ${0} and you can't afford it.
+PT: A mudança custa ${0} e não dá.
+
+ES: -${0} de mudanza
+EN: -${0} for the move
+PT: -${0} de mudança
+
+ES: en casa respiran
+EN: things at home ease up
+PT: em casa respiram
+
+ES: {0} no lo lleva bien
+EN: {0} isn't taking it well
+PT: {0} não está levando bem
+
+ES: {0} {1} contigo
+EN: {0} {1} with you
+PT: {0} {1} com você
+
+ES: no se muda
+EN: doesn't move
+PT: não se muda
+
+ES: no se mudan
+EN: don't move
+PT: não se mudam
+
+ES: {0} vuelve a casa: deja {1} y entrena otra vez donde empezó.
+EN: {0} goes back home: he leaves {1} and trains again where it all began.
+PT: {0} volta para casa: deixa {1} e treina de novo onde começou.
+
+ES: {0} abre su gimnasio en {1} y se lleva a {2}.
+EN: {0} opens his gym in {1} and takes {2} with him.
+PT: {0} abre sua academia em {1} e leva {2}.
+
+ES: {0} se muda a {1} para preparar sus peleas.
+EN: {0} moves to {1} to prepare his fights.
+PT: {0} se muda para {1} para preparar suas lutas.
+
+ES: Vuelves a casa
+EN: You go back home
+PT: Você volta para casa
+
+ES: Te mudas a {0}
+EN: You move to {0}
+PT: Você se muda para {0}
+
+ES: Te mudas a {0}: {1}.
+EN: You move to {0}: {1}.
+PT: Você se muda para {0}: {1}.
+
+ES: Vivienda
+EN: Housing
+PT: Moradia
+
+ES: {0} ya siente a {1} como uno de los suyos.
+EN: {0} now sees {1} as one of their own.
+PT: {0} já sente {1} como um dos seus.
+
+ES: Impuestos
+EN: Taxes
+PT: Impostos
+
+ES: Vivir en {0}: te ahorras ${1} de impuestos en esta bolsa.
+EN: Living in {0}: you save ${1} in taxes on this purse.
+PT: Morar em {0}: você economiza ${1} de impostos nesta bolsa.
+
+ES: Vivir en {0}: pagas ${1} más de impuestos en esta bolsa.
+EN: Living in {0}: you pay ${1} more in taxes on this purse.
+PT: Morar em {0}: você paga ${1} a mais de impostos nesta bolsa.
+
+ES: Impuestos de casa
+EN: Home taxes
+PT: Impostos de casa
+
+ES: Impuestos: un {0}% menos que en casa
+EN: Taxes: {0}% less than at home
+PT: Impostos: {0}% a menos que em casa
+
+ES: Impuestos: un {0}% más que en casa
+EN: Taxes: {0}% more than at home
+PT: Impostos: {0}% a mais que em casa
+
+ES: La sede del gimnasio
+EN: The gym's base
+PT: A sede da academia
+
+ES: Dónde vives
+EN: Where you live
+PT: Onde você mora
+
+ES: Te han adoptado
+EN: Adopted
+PT: Te adotaram
+
+ES: {0}  ·  Vivir: ${1}/mes
+EN: {0}  ·  Living: ${1}/month
+PT: {0}  ·  Viver: ${1}/mês
+
+ES: Lejos de casa: el público de allí te va olvidando y los viajes salen desde aquí.
+EN: Far from home: the crowd back there is slowly forgetting you, and trips start from here.
+PT: Longe de casa: o público de lá vai te esquecendo e as viagens saem daqui.
+
+ES: Llevar el gimnasio a otra ciudad
+EN: Move the gym to another city
+PT: Levar a academia para outra cidade
+
+ES: Mudarse
+EN: Move
+PT: Mudar-se
+
+ES: LLEVAR EL GIMNASIO
+EN: MOVE THE GYM
+PT: LEVAR A ACADEMIA
+
+ES: MUDARSE
+EN: MOVE
+PT: MUDAR-SE
+
+ES: Abres sede en otra ciudad. Tu pupilo viene contigo; no todo el establo se muda.
+EN: You open a base in another city. Your pupil comes with you; not all your stable moves.
+PT: Você abre sede em outra cidade. Seu pupilo vem junto; nem todo o estábulo se muda.
+
+ES: Cada sitio tiene sus impuestos, su coste de vida y lo que mejor se entrena allí.
+EN: Every place has its taxes, its cost of living and what trains best there.
+PT: Cada lugar tem seus impostos, seu custo de vida e o que melhor se treina lá.
+
+ES: Volver a casa: {0}
+EN: Go back home: {0}
+PT: Voltar para casa: {0}
+
+ES: Impuestos {0}%  ·  Vivir ${1}/mes  ·  Mudanza ${2}
+EN: Taxes {0}%  ·  Living ${1}/month  ·  Move ${2}
+PT: Impostos {0}%  ·  Viver ${1}/mês  ·  Mudança ${2}
+
+ES: La sede
+EN: The base
+PT: A sede
+
+ES: La mudanza
+EN: The move
+PT: A mudança
+
+ES: Emiratos
+EN: Emirates
+PT: Emirados

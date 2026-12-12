@@ -1,0 +1,2264 @@
+
+ES: Tutorial guiado
+EN: Guided tutorial
+PT: Tutorial guiado
+
+ES: Bienvenido a BeStar MMA
+EN: Welcome to BeStar MMA
+PT: Boas-vindas ao BeStar MMA
+
+ES: Te voy a enseñar el juego pantalla por pantalla: tu primer día, el gimnasio, el ranking y el móvil. Puedes tocar "Saltar tutorial" cuando quieras.
+EN: I'm going to show you the game screen by screen: your first day, the gym, the rankings and the phone. You can tap "Skip tutorial" whenever you like.
+PT: Vou te mostrar o jogo tela por tela: seu primeiro dia, a academia, o ranking e o celular. Você pode tocar em "Pular tutorial" quando quiser.
+
+ES: Tu primera oferta
+EN: Your first offer
+PT: Sua primeira oferta
+
+ES: Las ofertas llegan aquí, a Inicio. Para pelear hay que firmar: esta es la puerta de tu carrera.
+EN: Offers arrive here, on Home. To fight you have to sign: this is the door to your career.
+PT: As ofertas chegam aqui, no Início. Para lutar é preciso assinar: esta é a porta da sua carreira.
+
+ES: Las ofertas para tu pupilo llegan aquí, a Inicio. Sin contrato no pelea: léela y decide por él.
+EN: Offers for your fighter arrive here, on Home. Without a contract there are no fights: read it and make the call.
+PT: As ofertas para o seu pupilo chegam aqui, no Início. Sem contrato ele não luta: leia e decida por ele.
+
+ES: Firma la oferta o recházala
+EN: Sign the offer or decline it
+PT: Assine a oferta ou recuse
+
+ES: De un vistazo
+EN: At a glance
+PT: De relance
+
+ES: La campana
+EN: The bell
+PT: O gongo
+
+ES: La fatiga sube al entrenar: pasado de vueltas rindes peor y te lesionas. La moral sube ganando y baja perdiendo. Descansar quita fatiga.
+EN: Fatigue goes up as you train: overdo it and you perform worse and get injured. Morale rises when you win and drops when you lose. Resting takes fatigue away.
+PT: A fadiga sobe ao treinar: se passar do ponto, você rende menos e se lesiona. O moral sobe ganhando e cai perdendo. Descansar tira a fadiga.
+
+ES: Este eres tú: tu rango, tu nivel y las peleas que has dirigido. Subes de nivel con los resultados de tus peleadores.
+EN: This is you: your rank, your level and the fights you have cornered. You level up with your fighters' results.
+PT: Este é você: seu posto, seu nível e as lutas que dirigiu. Você sobe de nível com os resultados dos seus lutadores.
+
+ES: Elige qué entrenar
+EN: Choose what to train
+PT: Escolha o que treinar
+
+ES: Cada fila es una habilidad con su nivel. Toca una o dos: son las que trabajarás hasta que las cambies.
+EN: Each row is a skill with its level. Tap one or two: you'll work on them until you change them.
+PT: Cada linha é uma habilidade com o seu nível. Toque em uma ou duas: são as que você vai treinar até trocar.
+
+ES: Toca una habilidad
+EN: Tap a skill
+PT: Toque em uma habilidade
+
+ES: La semana del gimnasio
+EN: The gym's week
+PT: A semana da academia
+
+ES: Todos tus peleadores, con lo que trabaja cada uno. Toca lo que pone para cambiarlo; el que esté sobrecargado, que descanse.
+EN: All your fighters, with what each one is working on. Tap it to change it; whoever is overloaded should rest.
+PT: Todos os seus lutadores, com o que cada um treina. Toque para trocar; quem estiver sobrecarregado, que descanse.
+
+ES: Avanza el tiempo
+EN: Move time forward
+PT: Avance o tempo
+
+ES: Este es el botón del juego: cada avance son dos días. Se entrena, pasan cosas y llegan las peleas.
+EN: This is the button of the game: each tap is two days. You train, things happen and the fights come.
+PT: Este é o botão do jogo: cada avanço são dois dias. Treina-se, acontecem coisas e chegam as lutas.
+
+ES: Pulsa AVANZAR 2 DÍAS
+EN: Press ADVANCE 2 DAYS
+PT: Toque em AVANÇAR 2 DIAS
+
+ES: Inicio: los objetivos
+EN: Home: the goals
+PT: Início: os objetivos
+
+ES: Cada año hay objetivos. Cumplirlos paga; fallarlos pesa en la moral. Toca la tira para verlos en la Agenda.
+EN: Every year has its goals. Meeting them pays; missing them hurts morale. Tap the strip to see them in the Calendar.
+PT: Todo ano tem objetivos. Cumpri-los paga; falhar pesa no moral. Toque na faixa para vê-los na Agenda.
+
+ES: Pestaña Peleador
+EN: Fighter tab
+PT: Aba Lutador
+
+ES: Quién eres: tu ficha, tu récord y, más abajo, tu legado, tu historia y las estadísticas de tus peleas.
+EN: Who you are: your card, your record and, further down, your legacy, your story and your fight stats.
+PT: Quem você é: sua ficha, seu cartel e, mais abaixo, seu legado, sua história e as estatísticas das suas lutas.
+
+ES: Tus atributos
+EN: Your attributes
+PT: Seus atributos
+
+ES: Suben con las habilidades que entrenas. La marca blanca es tu techo: los golpes recibidos lo bajan para siempre.
+EN: They go up with the skills you train. The white mark is your ceiling: the punches you take lower it for good.
+PT: Sobem com as habilidades que você treina. A marca branca é o seu teto: os golpes recebidos o baixam para sempre.
+
+ES: Pestaña Establo
+EN: Stable tab
+PT: Aba Time
+
+ES: Tú como entrenador: tu nivel, tu especialidad y lo que te falta para subir.
+EN: You as a coach: your level, your specialty and what you need to move up.
+PT: Você como treinador: seu nível, sua especialidade e o que falta para subir.
+
+ES: Tu pupilo principal y, debajo, todos los demás con su próxima pelea. Toca a uno para abrir su ficha.
+EN: Your main fighter and, below, everyone else with their next fight. Tap one to open their card.
+PT: Seu pupilo principal e, abaixo, todos os outros com a próxima luta. Toque em um para abrir a ficha.
+
+ES: Tu gimnasio, por capítulos
+EN: Your gym, in chapters
+PT: Sua academia, por capítulos
+
+ES: El vestuario y el cuerpo técnico; fichar y ojear; y tu carrera, con los métodos que aprendes. Toca un capítulo para abrirlo.
+EN: The locker room and the coaching staff; signing and scouting; and your career, with the methods you learn. Tap a chapter to open it.
+PT: O vestiário e a comissão técnica; contratar e observar; e sua carreira, com os métodos que você aprende. Toque em um capítulo para abrir.
+
+ES: Pestaña Gimnasio
+EN: Gym tab
+PT: Aba Academia
+
+ES: Además de qué entrenar, aquí eliges gimnasio y equipo. Un gimnasio mejor hace subir más deprisa, pero se paga cada mes.
+EN: Besides what to train, here you choose your gym and your team. A better gym means faster progress, but you pay for it every month.
+PT: Além do que treinar, aqui você escolhe academia e equipe. Uma academia melhor faz evoluir mais rápido, mas se paga todo mês.
+
+ES: El peso
+EN: Weight
+PT: O peso
+
+ES: Tu cuerpo, tu categoría y, más abajo, la dieta. Llegar muy por encima del límite se paga en el pesaje.
+EN: Your body, your division and, further down, your diet. Arriving well over the limit costs you at the weigh-in.
+PT: Seu corpo, sua categoria e, mais abaixo, a dieta. Chegar muito acima do limite custa caro na pesagem.
+
+ES: El cuerpo de tu pupilo, su categoría y, más abajo, la dieta. Llegar muy por encima del límite se paga en el pesaje.
+EN: Your fighter's body, division and, further down, diet. Arriving well over the limit is costly at the weigh-in.
+PT: O corpo do seu pupilo, a categoria e, mais abaixo, a dieta. Chegar muito acima do limite custa caro na pesagem.
+
+ES: Pestaña Ranking
+EN: Rankings tab
+PT: Aba Ranking
+
+ES: Todas las promotoras, de la más grande a la más pequeña. Toca una para ver tu división en ella.
+EN: Every promotion, from the biggest to the smallest. Tap one to see your division there.
+PT: Todas as organizações, da maior à menor. Toque em uma para ver a sua divisão nela.
+
+ES: Todas las promotoras, de la más grande a la más pequeña. Toca una para ver la división de tu pupilo en ella.
+EN: Every promotion, from the biggest to the smallest. Tap one to see your fighter's division there.
+PT: Todas as organizações, da maior à menor. Toque em uma para ver a divisão do seu pupilo nela.
+
+ES: El camino al cinturón
+EN: The road to the belt
+PT: O caminho até o cinturão
+
+ES: Ganar sube puestos y perder los baja. Arriba y viniendo de ganar, te ofrecen al campeón. Debajo está la división entera: toca a cualquiera para ver su ficha.
+EN: Winning moves you up and losing moves you down. Near the top and coming off a win, you get offered the champion. Below is the whole division: tap anyone to see their card.
+PT: Ganhar sobe posições e perder faz cair. Lá em cima e vindo de vitória, oferecem o campeão. Abaixo está a divisão inteira: toque em qualquer um para ver a ficha.
+
+ES: El móvil
+EN: The phone
+PT: O celular
+
+ES: Todo lo que no es pelear ni entrenar está en el móvil. El globo rojo avisa de lo que está pendiente.
+EN: Everything that isn't fighting or training is on the phone. The red badge tells you what's pending.
+PT: Tudo o que não é lutar nem treinar está no celular. O balão vermelho avisa o que está pendente.
+
+ES: Toca el botón del móvil
+EN: Tap the phone button
+PT: Toque no botão do celular
+
+ES: Las apps
+EN: The apps
+PT: Os apps
+
+ES: Mensajes, prensa, marcas, banco, agente, clínica, agenda y más. Si no caben, desliza de lado. Si quieres el detalle de algo, la app Guía lo explica todo.
+EN: Messages, press, sponsors, bank, agent, clinic, calendar and more. If they don't fit, swipe sideways. If you want the detail on something, the Guide app explains it all.
+PT: Mensagens, imprensa, marcas, banco, agente, clínica, agenda e mais. Se não couberem, deslize para o lado. Se quiser o detalhe de algo, o app Guia explica tudo.
+
+ES: Los ajustes
+EN: Settings
+PT: Os ajustes
+
+ES: El engranaje de arriba, en cualquier pestaña: idioma, sonido, nombres y borrar la partida. Aquí tienes también el botón para volver a lanzar este tutorial cuando quieras.
+EN: The gear at the top, on any tab: language, sound, names and deleting the save. You also have the button here to launch this tutorial again whenever you like.
+PT: A engrenagem lá em cima, em qualquer aba: idioma, som, nomes e apagar o jogo salvo. Aqui também está o botão para rever este tutorial quando quiser.
+
+ES: Guarda el móvil
+EN: Put the phone away
+PT: Guarde o celular
+
+ES: La flecha de abajo lo guarda desde cualquier app. La de la izquierda vuelve atrás.
+EN: The down arrow puts it away from any app. The left one goes back.
+PT: A seta para baixo guarda o celular em qualquer app. A da esquerda volta.
+
+ES: Toca la flecha para guardarlo
+EN: Tap the arrow to put it away
+PT: Toque na seta para guardar
+
+ES: Ya sabes moverte
+EN: You know your way around
+PT: Você já sabe se virar
+
+ES: Sigue entrenando y avanzando: las peleas llegan. El primer suceso, el campamento, el pesaje y la pelea te los explico en cuanto aparezcan. ¡A por ello!
+EN: Keep training and moving forward: the fights will come. The first event, the camp, the weigh-in and the fight will be explained as soon as they show up. Go for it!
+PT: Continue treinando e avançando: as lutas chegam. O primeiro acontecimento, o camp, a pesagem e a luta eu explico assim que aparecerem. Vamos lá!
+
+ES: Pasan cosas
+EN: Things happen
+PT: Acontecem coisas
+
+ES: Entre día y día surgen sucesos que piden una decisión. Cada opción tiene consecuencias de verdad: dinero, moral, fatiga, fama. Al elegir se te dice qué ha pasado.
+EN: Between days, events come up that call for a decision. Each option has real consequences: money, morale, fatigue, fame. Once you choose, you're told what happened.
+PT: Entre um dia e outro surgem acontecimentos que pedem uma decisão. Cada opção tem consequências de verdade: dinheiro, moral, fadiga, fama. Ao escolher, você fica sabendo o que aconteceu.
+
+ES: La pelea tiene fecha
+EN: The fight has a date
+PT: A luta tem data
+
+ES: Empieza el campamento. El cartel dice contra quién, dónde y cuánto falta.
+EN: The camp begins. The poster says against whom, where and how long is left.
+PT: Começa o camp. O cartaz diz contra quem, onde e quanto falta.
+
+ES: Aquí se ve cómo llegarías hoy. Ábrelo para irte de campamento fuera, leer a los expertos o elegir un plan de pelea.
+EN: Here you see how you'd arrive today. Open it to go on a camp abroad, read the experts or choose a game plan.
+PT: Aqui se vê como você chegaria hoje. Abra para ir a um camp fora, ler os especialistas ou escolher um plano de luta.
+
+ES: Aquí se ve cómo llegaría hoy tu pupilo. Ábrelo para irte de campamento fuera, leer a los expertos o elegir un plan de pelea.
+EN: Here you see how your fighter would arrive today. Open it to go on a camp abroad, read the experts or choose a game plan.
+PT: Aqui se vê como o seu pupilo chegaria hoje. Abra para ir a um camp fora, ler os especialistas ou escolher um plano de luta.
+
+ES: Día a día hasta la pelea
+EN: Day by day until the fight
+PT: Dia a dia até a luta
+
+ES: Se avanza igual que siempre. También puedes encadenar los días hasta la pelea: se para si algo pide una decisión. Afloja al final para llegar fresco.
+EN: You move forward as usual. You can also chain the days until the fight: it stops if something calls for a decision. Ease off at the end to arrive fresh.
+PT: Avança-se como sempre. Você também pode encadear os dias até a luta: para se algo pedir uma decisão. Alivie no final para chegar descansado.
+
+ES: Avanza cuando quieras
+EN: Move forward when you're ready
+PT: Avance quando quiser
+
+ES: El día de la pelea
+EN: Fight day
+PT: O dia da luta
+
+ES: Antes de pelear hay que dar el peso en la báscula oficial.
+EN: Before fighting you have to make weight on the official scale.
+PT: Antes de lutar é preciso bater o peso na balança oficial.
+
+ES: Pulsa IR AL PESAJE OFICIAL
+EN: Press GO TO THE OFFICIAL WEIGH-IN
+PT: Toque em IR À PESAGEM OFICIAL
+
+ES: Cómo das el peso
+EN: How you make weight
+PT: Como você bate o peso
+
+ES: Cada método dice cuántas veces sale bien y lo que te cuesta en la jaula. Si ya estás en el peso, sube sin más.
+EN: Each method says how often it works and what it costs you in the cage. If you're already on weight, just step up.
+PT: Cada método diz quantas vezes dá certo e o que custa na jaula. Se você já está no peso, é só subir.
+
+ES: Cada método dice cuántas veces sale bien y lo que le cuesta a tu pupilo en la jaula. Si ya está en el peso, que suba sin más.
+EN: Each method says how often it works and what it costs your fighter in the cage. If the weight is already there, just step up.
+PT: Cada método diz quantas vezes dá certo e o que custa ao seu pupilo na jaula. Se ele já está no peso, é só subir.
+
+ES: Elige cómo dar el peso
+EN: Choose how to make weight
+PT: Escolha como bater o peso
+
+ES: A la jaula
+EN: Into the cage
+PT: Para a jaula
+
+ES: Pesaje hecho. Desde aquí se entra en la jaula.
+EN: Weigh-in done. This is the way into the cage.
+PT: Pesagem feita. Por aqui se entra na jaula.
+
+ES: Pulsa ¡A PELEAR!
+EN: Press LET'S FIGHT!
+PT: Toque em VAMOS LUTAR!
+
+ES: Compara lo tuyo con lo suyo antes de empezar. Todavía puedes volver atrás.
+EN: Compare yourself with your opponent before it starts. You can still go back.
+PT: Compare-se com o rival antes de começar. Ainda dá para voltar.
+
+ES: Compara a tu pupilo con su rival antes de empezar. Todavía puedes volver atrás.
+EN: Compare your fighter with the opponent before it starts. You can still go back.
+PT: Compare o seu pupilo com o rival antes de começar. Ainda dá para voltar.
+
+ES: Cuando suene ya no hay vuelta atrás: salir de la jaula cuenta como derrota.
+EN: Once it rings there's no way back: leaving the cage counts as a loss.
+PT: Quando tocar não tem volta: sair da jaula conta como derrota.
+
+ES: Pulsa QUE SUENE LA CAMPANA
+EN: Press RING THE BELL
+PT: Toque em QUE TOQUE O GONGO
+
+ES: Antes de salir y entre asaltos decides qué hacer. Lo que sugiere tu esquina va marcado en dorado.
+EN: Before walking out and between rounds you decide what to do. Your corner's suggestion is marked in gold.
+PT: Antes de sair e entre os rounds você decide o que fazer. O que o seu corner sugere vem marcado em dourado.
+
+ES: Antes de salir y entre asaltos le dices qué hacer. Lo recomendado va marcado en dorado; no siempre te hará caso.
+EN: Before walking out and between rounds you say what to do. The recommended option is marked in gold; your fighter won't always listen.
+PT: Antes de sair e entre os rounds você diz o que fazer. O recomendado vem marcado em dourado; nem sempre ele vai te ouvir.
+
+ES: Elige una de las cuatro
+EN: Choose one of the four
+PT: Escolha uma das quatro
+
+ES: El marcador
+EN: The scoreboard
+PT: O placar
+
+ES: Lo que le queda a cada uno de cabeza, cuerpo, piernas y cardio, y quién lleva la iniciativa.
+EN: What each one has left in head, body, legs and cardio, and who has the initiative.
+PT: O que resta a cada um de cabeça, corpo, pernas e cardio, e quem tem a iniciativa.
+
+ES: El relato
+EN: The play-by-play
+PT: A narração
+
+ES: La pelea contada minuto a minuto, con lo más reciente arriba.
+EN: The fight told minute by minute, with the latest on top.
+PT: A luta contada minuto a minuto, com o mais recente em cima.
+
+ES: La táctica
+EN: Tactics
+PT: A tática
+
+ES: Equilibrio, presión, derribo o distancia. Puedes cambiarla en cualquier minuto según cómo vaya la pelea.
+EN: Balance, pressure, takedown or distance. You can change it any minute depending on how the fight is going.
+PT: Equilíbrio, pressão, queda ou distância. Você pode trocar a qualquer minuto conforme a luta.
+
+ES: Los mandos
+EN: The controls
+PT: Os controles
+
+ES: La pelea te espera: avanza minuto a minuto, o pon AUTO para que corra sola.
+EN: The fight waits for you: move minute by minute, or set AUTO to let it run on its own.
+PT: A luta espera por você: avance minuto a minuto, ou ligue o AUTO para ela correr sozinha.
+
+ES: Pulsa SIGUIENTE MINUTO
+EN: Press NEXT MINUTE
+PT: Toque em PRÓXIMO MINUTO
+
+ES: El descanso
+EN: The break
+PT: O intervalo
+
+ES: Entre asaltos, un minuto en el taburete: tu esquina te lee el asalto y vuelves a elegir.
+EN: Between rounds, a minute on the stool: your corner reads the round for you and you choose again.
+PT: Entre os rounds, um minuto no banquinho: seu corner lê o round e você escolhe de novo.
+
+ES: Entre asaltos, un minuto con tu pupilo en el taburete: vuelves a elegir qué le dices.
+EN: Between rounds, a minute with your fighter on the stool: you choose again what to say.
+PT: Entre os rounds, um minuto com o seu pupilo no banquinho: você escolhe de novo o que dizer.
+
+ES: Llega al descanso y elige
+EN: Get to the break and choose
+PT: Chegue ao intervalo e escolha
+
+ES: Hasta el final
+EN: To the end
+PT: Até o fim
+
+ES: Puede acabar en cualquier momento. Si llega al límite, deciden los jueces.
+EN: It can end at any moment. If it goes the distance, the judges decide.
+PT: Pode acabar a qualquer momento. Se for até o limite, os juízes decidem.
+
+ES: Termina la pelea
+EN: Finish the fight
+PT: Termine a luta
+
+ES: Ahora, el resultado: las tarjetas, la nota de la actuación y lo que te llevas.
+EN: Now, the result: the scorecards, the performance rating and what you take home.
+PT: Agora, o resultado: as papeletas, a nota da atuação e o que você leva.
+
+ES: Pulsa VER EL RESULTADO
+EN: Press SEE THE RESULT
+PT: Toque em VER O RESULTADO
+
+ES: Tutorial completado
+EN: Tutorial complete
+PT: Tutorial concluído
+
+ES: Ya conoces lo básico. A partir de aquí la carrera es tuya. Puedes repetir este tutorial desde Ajustes, en el engranaje de arriba.
+EN: You know the basics now. From here on the career is yours. You can repeat this tutorial from Settings, under the gear at the top.
+PT: Você já conhece o básico. Daqui em diante a carreira é sua. Você pode repetir este tutorial em Ajustes, na engrenagem lá em cima.
+
+ES: Toca donde se indica para continuar
+EN: Tap where shown to continue
+PT: Toque onde indicado para continuar
+
+ES: ¿Salir del tutorial? Puedes repetirlo desde Ajustes.
+EN: Leave the tutorial? You can repeat it from Settings.
+PT: Sair do tutorial? Você pode repetir em Ajustes.
+
+ES: Saltar tutorial
+EN: Skip tutorial
+PT: Pular tutorial
+
+ES: Ahora no
+EN: Not now
+PT: Agora não
+
+ES: Lo deciden los jueces
+EN: The judges decide
+PT: Os juízes decidem
+
+ES: Eres muy favorito
+EN: You're the overwhelming favorite
+PT: Você é o grande favorito absoluto
+
+ES: Casi nadie cuenta contigo
+EN: Hardly anyone gives you a chance
+PT: Quase ninguém conta com você
+
+ES: muy favorito
+EN: overwhelming favorite
+PT: favorito absoluto
+
+ES: gran favorito
+EN: big favorite
+PT: grande favorito
+
+ES: no es favorito
+EN: not the favorite
+PT: não é favorito
+
+ES: el tapado
+EN: the underdog
+PT: o azarão
+
+ES: igualado
+EN: even
+PT: parelho
+
+ES: No se ve exacto: es un rango que se estrecha cada mes que trabajáis juntos. Elegir pupilo es un riesgo.
+EN: You can't see it exactly: it's a range that narrows every month you work together. Choosing a pupil is a risk.
+PT: Não se vê exato: é uma faixa que se estreita a cada mês que vocês trabalham juntos. Escolher pupilo é um risco.
+
+ES: Sorpresa: {0} gana a {1} siendo el tapado.
+EN: Upset: {0} beats {1} as the underdog.
+PT: Surpresa: {0} vence {1} sendo o azarão.
+
+ES: Batacazo: {0} pierde con {1} siendo gran favorito.
+EN: Shock: {0} loses to {1} as a big favorite.
+PT: Zebra: {0} perde para {1} sendo grande favorito.
+
+ES: Hilo: por qué {0} contra {1} es más igualada de lo que dicen los expertos. 1/7
+EN: Thread: why {0} vs {1} is closer than the experts say. 1/7
+PT: Fio: por que {0} contra {1} é mais equilibrada do que dizem os especialistas. 1/7
+
+ES: Claves de la pelea de {0} contra {1}. Hoy previa en el canal, y hay mucho que contar.
+EN: Keys to the {0} vs {1} fight. Preview on the channel today, and there's a lot to talk about.
+PT: Chaves da luta de {0} contra {1}. Hoje tem prévia no canal, e tem muito para contar.
+
+ES: suscriptores
+EN: subscribers
+PT: assinantes
+
+ES: Sale tu plataforma: los suscriptores llegan con tus aficionados y tus eventos.
+EN: Your platform launches: subscribers come with your fans and your events.
+PT: Sua plataforma é lançada: os assinantes chegam com seus fãs e seus eventos.
+
+ES: Entrevista desafortunada
+EN: Unfortunate interview
+PT: Entrevista infeliz
+
+ES: Programa de salud
+EN: Health program
+PT: Programa de saúde
+
+ES: revisiones médicas y más prestigio
+EN: medical checks and more prestige
+PT: exames médicos e mais prestígio
+
+ES: Capital Riesgo
+EN: Venture Capital
+PT: Capital de Risco
+
+ES: Empresas que empiezan. Puede multiplicarse o perderlo todo.
+EN: Young companies. It can multiply or lose it all.
+PT: Empresas que estão começando. Pode multiplicar ou perder tudo.
+
+ES: Escándalos
+EN: Scandals
+PT: Escândalos
+
+ES: Polémicas fuera de la jaula.
+EN: Controversies outside the cage.
+PT: Polêmicas fora da jaula.
+
+ES: Farmacia especializada en deportistas: vendas, cremas y fisioterapia.
+EN: A pharmacy for athletes: wraps, creams and physiotherapy.
+PT: Farmácia para atletas: bandagens, cremes e fisioterapia.
+
+ES: FrioMax Recovery
+EN: =
+PT: =
+
+ES: Crioterapia para deportistas. Muy de moda en el deporte.
+EN: Cryotherapy for athletes. Very trendy in sport.
+PT: Crioterapia para atletas. Muito na moda no esporte.
+
+ES: Aceites Guerrero
+EN: =
+PT: =
+
+ES: Almazara española que patrocina deportistas locales. Clásico.
+EN: A Spanish olive oil mill that sponsors local athletes. A classic.
+PT: Lagar de azeite espanhol que patrocina atletas locais. Clássico.
+
+ES: Lucha Motors
+EN: =
+PT: =
+
+ES: Concesionario que patrocina luchadores para darse a conocer.
+EN: A car dealer that sponsors fighters to make a name.
+PT: Concessionária que patrocina lutadores para ficar conhecida.
+
+ES: Maletas Nemov
+EN: Nemov Luggage
+PT: Malas Nemov
+
+ES: Maletas y mochilas para luchadores que viajan por Europa.
+EN: Suitcases and backpacks for fighters travelling around Europe.
+PT: Malas e mochilas para lutadores que viajam pela Europa.
+
+ES: Refrescos Combate
+EN: Combate Sodas
+PT: Refrigerantes Combate
+
+ES: Refrescos artesanos ligados al mundo MMA. Muy orgullosos de ello.
+EN: Craft sodas tied to the MMA world. Very proud of it.
+PT: Refrigerantes artesanais ligados ao mundo do MMA. Muito orgulhosos disso.
+
+ES: Cola Dorada (internacional)
+EN: Cola Dorada (international)
+PT: Cola Dorada (internacional)
+
+ES: El refresco oficial de muchos eventos de MMA. Contrato de imagen.
+EN: The official soft drink of many MMA events. Image contract.
+PT: O refrigerante oficial de muitos eventos de MMA. Contrato de imagem.
+
+ES: Vértigo Relojes
+EN: Vértigo Watches
+PT: Vértigo Relógios
+
+ES: Relojes de lujo que patrocinan al top 10 mundial.
+EN: Luxury watches that sponsor the world top 10.
+PT: Relógios de luxo que patrocinam o top 10 mundial.
+
+ES: Cabeza
+EN: Head
+PT: Cabeça
+
+ES: Sin anuncios VIP
+EN: Ad-free VIP
+PT: VIP sem anúncios
+
+ES: Tres partidas a la vez
+EN: Three careers at once
+PT: Três carreiras ao mesmo tempo
+
+ES: Editor de tu peleador
+EN: Fighter editor
+PT: Editor do seu lutador
+
+ES: Rejuvenecer
+EN: Rejuvenate
+PT: Rejuvenescer
+
+ES: Segunda oportunidad
+EN: Second chance
+PT: Segunda chance
+
+ES: Tres segundas oportunidades
+EN: Three second chances
+PT: Três segundas chances
+
+ES: Puesta a punto
+EN: Full recovery
+PT: Recuperação total
+
+ES: Bolsa del campeón
+EN: Champion's purse
+PT: Bolsa do campeão
+
+ES: Ningún anuncio, y las recompensas al momento, en todas tus partidas.
+EN: No ads, and instant rewards, in all your careers.
+PT: Nenhum anúncio e recompensas na hora, em todas as suas carreiras.
+
+ES: Lleva tres carreras a la vez: un peleador, un entrenador, un promotor… sin borrar nada.
+EN: Run three careers at once: a fighter, a coach, a promoter… without deleting anything.
+PT: Leve três carreiras ao mesmo tempo: um lutador, um treinador, um promotor… sem apagar nada.
+
+ES: Cambia su nombre, su apodo, su país, su estilo y sus atributos, hasta su techo.
+EN: Change their name, nickname, country, style and attributes, up to their ceiling.
+PT: Mude o nome, o apelido, o país, o estilo e os atributos, até o teto.
+
+ES: Vuelve a los 18 años con sus habilidades, su récord y sus cinturones, y el cuerpo nuevo.
+EN: Back to 18 with the same skills, record and belts, and a brand-new body.
+PT: Volta aos 18 anos com as habilidades, o cartel e os cinturões, e o corpo novo.
+
+ES: Vuelve a la noche de tu última derrota y pelea otra vez.
+EN: Go back to the night of your last loss and fight again.
+PT: Volte à noite da sua última derrota e lute de novo.
+
+ES: Tres segundas oportunidades, para cuando hagan falta.
+EN: Three second chances, for when you need them.
+PT: Três segundas chances, para quando precisar.
+
+ES: Fatiga, lesión y suspensión médica, a cero.
+EN: Fatigue, injury and medical suspension, all cleared.
+PT: Fadiga, lesão e suspensão médica, zeradas.
+
+ES: Dinero según tu nivel: unas seis bolsas de las tuyas.
+EN: Money to match your level: about six of your purses.
+PT: Dinheiro conforme o seu nível: umas seis bolsas das suas.
+
+ES: No se ha podido comprar. Prueba más tarde.
+EN: The purchase failed. Try again later.
+PT: Não foi possível comprar. Tente mais tarde.
+
+ES: Compras restauradas.
+EN: Purchases restored.
+PT: Compras restauradas.
+
+ES: No se han podido restaurar. Prueba más tarde.
+EN: They could not be restored. Try again later.
+PT: Não foi possível restaurar. Tente mais tarde.
+
+ES: El pago está pendiente: te lo daremos en cuanto se confirme.
+EN: The payment is pending: you will get it as soon as it is confirmed.
+PT: O pagamento está pendente: você recebe assim que for confirmado.
+
+ES: Gracias. Ya lo tienes.
+EN: Thank you. It is yours now.
+PT: Obrigado. Já é seu.
+
+ES: EDITOR
+EN: EDITOR
+PT: EDITOR
+
+ES: Entrenando, el nombre de tu pupilo no se cambia: lo conoce todo el mundo.
+EN: As a coach, you cannot rename your fighter: everybody knows them.
+PT: Como treinador, o nome do seu pupilo não muda: todo mundo o conhece.
+
+ES: Apodo
+EN: Nickname
+PT: Apelido
+
+ES: Cada uno llega hasta su techo.
+EN: Each one goes up to its ceiling.
+PT: Cada um vai até o seu teto.
+
+ES: Guardar cambios
+EN: Save changes
+PT: Salvar alterações
+
+ES: Se salda la deuda y te quedan {0} para seguir.
+EN: The debt is cleared and you are left with {0} to carry on.
+PT: A dívida é quitada e sobram {0} para seguir.
+
+ES: Recibir {0}
+EN: Get {0}
+PT: Receber {0}
+
+ES: 20% de descuento
+EN: 20% off
+PT: 20% de desconto
+
+ES: Mis partidas
+EN: My careers
+PT: Minhas carreiras
+
+ES: Guardar y salir al menú
+EN: Save and exit to menu
+PT: Salvar e sair ao menu
+
+ES: Compras
+EN: Purchases
+PT: Compras
+
+ES: Restaurar compras
+EN: Restore purchases
+PT: Restaurar compras
+
+ES: Solo con una carrera en marcha.
+EN: Only with a career under way.
+PT: Só com uma carreira em andamento.
+
+ES: Ya eres todo lo joven que se puede.
+EN: You are already as young as you can be.
+PT: Você já é tão jovem quanto possível.
+
+ES: Rejuvenece
+EN: Rejuvenated
+PT: Rejuvenesce
+
+ES: Vuelves a los {0} años.
+EN: You are {0} again.
+PT: Você volta aos {0} anos.
+
+ES: {0}, {1} años
+EN: {0}, aged {1}
+PT: {0}, {1} anos
+
+ES: {0} vuelve a tener {1} años.
+EN: {0} is {1} years old again.
+PT: {0} volta a ter {1} anos.
+
+ES: No te hace falta: estás entero.
+EN: You do not need it: you are in full health.
+PT: Você não precisa: está inteiro.
+
+ES: Como nuevo: sin fatiga, sin lesión y sin suspensión.
+EN: Good as new: no fatigue, no injury and no suspension.
+PT: Novo em folha: sem fadiga, sem lesão e sem suspensão.
+
+ES: Ponle un nombre.
+EN: Enter a name.
+PT: Coloque um nome.
+
+ES: Ya hay un peleador que se llama así.
+EN: There is already a fighter with that name.
+PT: Já existe um lutador com esse nome.
+
+ES: MIS PARTIDAS
+EN: MY CAREERS
+PT: MINHAS CARREIRAS
+
+ES: Vacía
+EN: Empty
+PT: Vazia
+
+ES: Empieza aquí otra carrera.
+EN: Start another career here.
+PT: Comece outra carreira aqui.
+
+ES: La elegida es la que se continúa, y en la que empieza una partida nueva.
+EN: The selected one is the one you continue, and where a new career starts.
+PT: A escolhida é a que continua, e onde começa uma carreira nova.
+
+ES: Se usa dentro de una partida.
+EN: Used inside a career.
+PT: Usa-se dentro de uma carreira.
+
+ES: Solo tras perder una pelea, y hasta la siguiente. Una vez por pelea.
+EN: Only after losing a fight, and until the next one. Once per fight.
+PT: Só depois de perder uma luta, e até a próxima. Uma vez por luta.
+
+ES: ¿A QUIÉN?
+EN: WHO?
+PT: QUEM?
+
+ES: A tu pupilo
+EN: Your fighter
+PT: Seu pupilo
+
+ES: A ti
+EN: You
+PT: Você
+
+ES: Vuelves a los {0} años. Tu nivel, tus métodos y tu legado se quedan como están.
+EN: You are {0} again. Your level, your methods and your legacy stay as they are.
+PT: Você volta aos {0} anos. Seu nível, seus métodos e seu legado ficam como estão.
+
+ES: vuelve a los 18 años. Se queda con sus habilidades, su récord y sus cinturones, y pierde el daño acumulado y las lesiones crónicas.
+EN: goes back to 18. Skills, record and belts stay; accumulated damage and chronic injuries are gone.
+PT: volta aos 18 anos. Ficam as habilidades, o cartel e os cinturões; somem o dano acumulado e as lesões crônicas.
+
+ES: Cambia de partida desde el menú principal.
+EN: Switch careers from the main menu.
+PT: Troque de carreira no menu principal.
+
+ES: Abrir el editor
+EN: Open the editor
+PT: Abrir o editor
+
+ES: Usar
+EN: Use
+PT: Usar
+
+ES: Un momento
+EN: One moment
+PT: Um momento
+
+ES: No disponible
+EN: Not available
+PT: Indisponível
+
+ES: Comprar otro
+EN: Buy another
+PT: Comprar outro
+
+ES: La tienda no está disponible ahora. Lo que ya tienes se puede usar igual.
+EN: The shop is not available right now. You can still use what you own.
+PT: A loja não está disponível agora. O que você já tem pode ser usado do mesmo jeito.
+
+ES: Para siempre
+EN: Forever
+PT: Para sempre
+
+ES: Para esta partida
+EN: For this career
+PT: Para esta carreira
+
+ES: El juego se acaba entero sin comprar nada. Lo de usar se queda guardado en este móvil hasta que lo uses.
+EN: You can finish the whole game without buying anything. Single-use items stay on this phone until you use them.
+PT: Dá para terminar o jogo inteiro sem comprar nada. Os itens de uso ficam neste celular até você usar.
+
+ES: TIENDA
+EN: SHOP
+PT: LOJA
+
+ES: SEGUNDA OPORTUNIDAD
+EN: SECOND CHANCE
+PT: SEGUNDA CHANCE
+
+ES: Vuelves a la noche de tu última derrota, con el pesaje hecho. Lo que ha pasado desde entonces se pierde, y esa pelea ya no se podrá repetir otra vez.
+EN: You go back to the night of your last loss, with the weigh-in done. Everything since then is lost, and that fight cannot be repeated again.
+PT: Você volta à noite da sua última derrota, com a pesagem feita. O que aconteceu desde então se perde, e essa luta não poderá ser repetida de novo.
+
+ES: Volver a pelear
+EN: Fight again
+PT: Lutar de novo
+
+ES: Vuelve a estar disponible en
+EN: Available again in
+PT: Volta a estar disponível em
+
+ES: reducir a {0} días
+EN: cut to {0} days
+PT: reduzir para {0} dias
+
+ES: en {0} días
+EN: in {0} days
+PT: em {0} dias
+
+ES: Pack Leyenda
+EN: Legend Pack
+PT: Pacote Lenda
+
+ES: Pack de combate
+EN: Fight Pack
+PT: Pacote de Luta
+
+ES: Todo lo permanente y una buena reserva para usar cuando quieras.
+EN: Everything permanent plus a good stock to use whenever you want.
+PT: Tudo o que é permanente e uma boa reserva para usar quando quiser.
+
+ES: Para las malas rachas: se guarda y lo usas cuando te haga falta.
+EN: For rough patches: it is kept and you use it when you need it.
+PT: Para as fases ruins: fica guardado e você usa quando precisar.
+
+ES: Ya lo tienes
+EN: You own it
+PT: Você já tem
+
+ES: Packs
+EN: Packs
+PT: Pacotes
+
+ES: Lo tuyo, para usar
+EN: Yours to use
+PT: O seu, para usar
+
+ES: Bonus de la noche
+EN: Night bonus
+PT: Bônus da noite
+
+ES: Un cuarto más de lo que has cobrado en esta pelea.
+EN: A quarter more of what you earned in this fight.
+PT: Um quarto a mais do que você recebeu nesta luta.
+
+ES: Que te busque pelea
+EN: Get me a fight
+PT: Procurar luta para mim
+
+ES: Llega una oferta de pelea sin esperar más. Una vez al mes.
+EN: A fight offer arrives without waiting any longer. Once a month.
+PT: Chega uma oferta de luta sem esperar mais. Uma vez por mês.
+
+ES: una oferta ya
+EN: an offer now
+PT: uma oferta agora
+
+ES: Campaña en redes
+EN: Social media campaign
+PT: Campanha nas redes
+
+ES: Más gente te sigue, y las marcas lo miran. Una vez al mes.
+EN: More people follow you, and brands notice. Once a month.
+PT: Mais gente te segue, e as marcas reparam. Uma vez por mês.
+
+ES: seguidores
+EN: followers
+PT: seguidores
+
+ES: Sesión extra
+EN: Extra session
+PT: Sessão extra
+
+ES: Te quedas con tu pupilo después de cerrar: sube un punto en algo de lo que entrena. Una vez al mes.
+EN: You stay with your fighter after closing: one point up in something they train. Once a month.
+PT: Você fica com seu pupilo depois de fechar: sobe um ponto em algo que treina. Uma vez por mês.
+
+ES: +1 en una habilidad
+EN: +1 in one skill
+PT: +1 em uma habilidade
+
+ES: Campaña del evento
+EN: Event campaign
+PT: Campanha do evento
+
+ES: Que se hable de tu noche: un 10% más de público, y si ya se llena, entradas un 10% más caras. Una vez por evento.
+EN: Get people talking about your night: 10% more crowd, or 10% pricier tickets if it already sells out. Once per event.
+PT: Que falem da sua noite: 10% mais público, ou ingressos 10% mais caros se já lotar. Uma vez por evento.
+
+ES: +10% de público
+EN: +10% crowd
+PT: +10% de público
+
+ES: Campaña en marcha: más público o entradas más caras.
+EN: Campaign under way: bigger crowd or pricier tickets.
+PT: Campanha em andamento: mais público ou ingressos mais caros.
+
+ES: Ojeo exprés
+EN: Express scouting
+PT: Observação expressa
+
+ES: Puedes volver a viajar sin esperar. El viaje se paga igual. Una vez al mes.
+EN: You can travel again without waiting. The trip still costs money. Once a month.
+PT: Você pode viajar de novo sem esperar. A viagem é paga do mesmo jeito. Uma vez por mês.
+
+ES: otro viaje ya
+EN: another trip now
+PT: outra viagem agora
+
+ES: CARA A CARA
+EN: FACE TO FACE
+PT: CARA A CARA
+
+ES: Precios claros y nada al azar.
+EN: Clear prices, nothing random.
+PT: Preços claros e nada ao acaso.
+
+ES: ELEGIR UN ARCHIVO
+EN: CHOOSE A FILE
+PT: ESCOLHER UM ARQUIVO
+
+ES: No se ha podido abrir el archivo.
+EN: The file could not be opened.
+PT: Não foi possível abrir o arquivo.
+
+ES: Ese enlace abre una página, no el archivo. Busca el de descarga directa, o baja el archivo y elígelo aquí.
+EN: That link opens a page, not the file. Find the direct download link, or download the file and choose it here.
+PT: Esse link abre uma página, não o arquivo. Procure o de download direto, ou baixe o arquivo e escolha-o aqui.
+
+ES: Consigue el archivo del paquete
+EN: Get the pack file
+PT: Consiga o arquivo do pacote
+
+ES: Termina en .json. Guárdalo en tu móvil o copia su enlace.
+EN: It ends in .json. Save it on your phone or copy its link.
+PT: Termina em .json. Salve no celular ou copie o link.
+
+ES: Ábrelo aquí
+EN: Open it here
+PT: Abra aqui
+
+ES: Elige el archivo, pega el enlace o pega su texto.
+EN: Choose the file, paste the link or paste its text.
+PT: Escolha o arquivo, cole o link ou cole o texto.
+
+ES: Mira lo que cambia e instálalo
+EN: See what changes and install it
+PT: Veja o que muda e instale
+
+ES: Se puede apagar o quitar cuando quieras. Tu carrera no se toca.
+EN: You can turn it off or remove it any time. Your career is not touched.
+PT: Dá para desligar ou remover quando quiser. Sua carreira não é alterada.
+
+ES: Tu partida todavía enseña los nombres de antes.
+EN: Your career still shows the old names.
+PT: Sua carreira ainda mostra os nomes de antes.
+
+ES: APLICAR A MI PARTIDA
+EN: APPLY TO MY CAREER
+PT: APLICAR À MINHA CARREIRA
+
+ES: No tienes ningún paquete todavía.
+EN: You don't have any packs yet.
+PT: Você ainda não tem nenhum pacote.
+
+ES: Las promotoras cambian en el acto. Los peleadores, al cargar la partida: si estás jugando, usa «Aplicar a mi partida».
+EN: Promotions change right away. Fighters, when the career is loaded: if you are playing, use «Apply to my career».
+PT: As organizações mudam na hora. Os lutadores, ao carregar a carreira: se estiver jogando, use «Aplicar à minha carreira».
+
+ES: PESAJE OFICIAL
+EN: OFFICIAL WEIGH-IN
+PT: PESAGEM OFICIAL
+
+ES: PESAS HOY
+EN: YOU WEIGH TODAY
+PT: SEU PESO HOJE
+
+ES: EN LA BÁSCULA
+EN: ON THE SCALE
+PT: NA BALANÇA
+
+ES: AL HOSPITAL
+EN: TO THE HOSPITAL
+PT: PARA O HOSPITAL
+
+ES: DAS EL PESO
+EN: YOU MAKE WEIGHT
+PT: VOCÊ BATE O PESO
+
+ES: FUERA DEL PESO
+EN: OVERWEIGHT
+PT: FORA DO PESO
+
+ES: Aquí se pesa por hidratación: no se puede sacar agua y te pesas como estás.
+EN: Weigh-ins here are hydration-tested: you can't cut water, so you step on as you are.
+PT: Aqui o peso é por hidratação: não dá para tirar água e você sobe na balança como está.
+
+ES: Te pesas como estás: no das el peso y tu rival puede negarse a pelear.
+EN: You step on as you are: you miss weight and your opponent can refuse to fight.
+PT: Você sobe como está: não bate o peso e o seu rival pode se negar a lutar.
+
+ES: {0} por encima
+EN: {0} over
+PT: {0} acima
+
+ES: Multa del 30% de tu bolsa
+EN: Fined 30% of your purse
+PT: Multa de 30% da sua bolsa
+
+ES: Pierdes el cinturón
+EN: You lose the belt
+PT: Você perde o cinturão
+
+ES: No puedes ganar el cinturón
+EN: You can't win the belt
+PT: Você não pode ganhar o cinturão
+
+ES: Llegas entero
+EN: You arrive at full strength
+PT: Você chega inteiro
+
+ES: Riesgo de hospital
+EN: Hospital risk
+PT: Risco de hospital
+
+ES: También da el peso
+EN: Makes weight too
+PT: Também bate o peso
+
+ES: Fallas
+EN: Miss
+PT: Não bate
+
+ES: En la jaula, ya rehidratados
+EN: In the cage, rehydrated
+PT: Na jaula, já reidratados
+
+ES: Elige cómo dar el peso y sube a la báscula
+EN: Choose how to make weight and step on the scale
+PT: Escolha como bater o peso e suba na balança
+
+ES: Con el margen de las peleas sin título, vale hasta {0}.
+EN: With the allowance for non-title fights, up to {0} is fine.
+PT: Com a margem das lutas sem título, vale até {0}.
+
+ES: Das el peso: {0} en la báscula, límite {1}.
+EN: You make weight: {0} on the scale, limit {1}.
+PT: Você bate o peso: {0} na balança, limite {1}.
+
+ES: Has sacado {0} de agua, un {1}: {2}.
+EN: You cut {0} of water, {1}: {2}.
+PT: Você tirou {0} de água, {1}: {2}.
+
+ES: NO DAS EL PESO: la báscula marca {0}, {1} por encima del límite.
+EN: YOU MISS WEIGHT: the scale reads {0}, {1} over the limit.
+PT: VOCÊ NÃO BATE O PESO: a balança marca {0}, {1} acima do limite.
+
+ES: TAMPOCO: la báscula marca {0}, {1} por encima del límite.
+EN: STILL NO: the scale reads {0}, {1} over the limit.
+PT: NEM ASSIM: a balança marca {0}, {1} acima do limite.
+
+ES: Peleas igualmente.
+EN: You fight anyway.
+PT: Você luta mesmo assim.
+
+ES: Te llevas ${0} de su multa.
+EN: You take ${0} of the fine.
+PT: Você leva ${0} da multa.
+
+ES: Él ya no puede ganar el cinturón.
+EN: Your opponent can no longer win the belt.
+PT: O seu rival já não pode ganhar o cinturão.
+
+ES: Sube más grande: {0}.
+EN: Your opponent steps in bigger: {0}.
+PT: O seu rival entra maior: {0}.
+
+ES: No peleas.
+EN: You don't fight.
+PT: Você não luta.
+
+ES: La promotora te paga lo de presentarte: ${0}.
+EN: The promotion pays your show money: ${0}.
+PT: A organização paga sua parte por se apresentar: ${0}.
+
+ES: La pelea no cuenta para tu contrato.
+EN: The fight doesn't count towards your contract.
+PT: A luta não conta para o seu contrato.
+
+ES: La pelea es a peso pactado: {0}, con medio kilo de margen.
+EN: The fight is at a catchweight: {0}, with half a kilo of allowance.
+PT: A luta é em peso combinado: {0}, com meio quilo de margem.
+
+ES: El límite de {0} es {1}, sin margen: es por el título.
+EN: The {0} limit is {1}, with no allowance: it's for the title.
+PT: O limite de {0} é {1}, sem margem: vale o título.
+
+ES: El límite de {0} es {1}, con medio kilo de margen.
+EN: The {0} limit is {1}, with half a kilo of allowance.
+PT: O limite de {0} é {1}, com meio quilo de margem.
+
+ES: Te toca sacar {0} de agua estos días, un {1}.
+EN: You have to cut {0} of water these days, {1}.
+PT: Você precisa tirar {0} de água nestes dias, {1}.
+
+ES: Subes más grande que tu rival.
+EN: You step in bigger than your opponent.
+PT: Você entra maior que o seu rival.
+
+ES: Subes más pequeño que tu rival.
+EN: You step in smaller than your opponent.
+PT: Você entra menor que o seu rival.
+
+ES: Decidir en el Inicio
+EN: Decide on Home
+PT: Decidir no Início
+
+ES: Elige con quién haces sparring.
+EN: Choose who you spar with.
+PT: Escolha com quem você faz sparring.
+
+ES: Elige arriba qué entrenar.
+EN: Choose what to train above.
+PT: Escolha acima o que treinar.
+
+ES: Ir a mi puesto
+EN: Go to my spot
+PT: Ir para a minha posição
+
+ES: Alta médica tras {0} días.
+EN: Cleared by the doctors after {0} days.
+PT: Alta médica depois de {0} dias.
+
+ES: Pasan {0} días y hay algo que mirar.
+EN: {0} days go by and there's something to look at.
+PT: Passam {0} dias e há algo para ver.
+
+ES: se cae de su pelea
+EN: drops out of his fight
+PT: fica fora da sua luta
+
+ES: {0} monta {1}: ocho peleadores de tu peso, cuartos, semifinal y final, y ${2} para el campeón. Te invitan. En cuartos te tocaría {3}. Las peleas cuentan en tu récord, pero no mueven el ranking: el torneo va aparte. Si pierdes o rechazas una pelea, quedas fuera.
+EN: {0} is staging {1}: eight fighters from your division, quarterfinals, semifinal and final, and ${2} for the winner. You're invited. In the quarterfinals you'd face {3}. The fights count on your record but don't move the rankings: the tournament is separate. Lose or turn down a fight and you're out.
+PT: {0} organiza {1}: oito lutadores do seu peso, quartas, semifinal e final, e ${2} para o campeão. Você foi convidado. Nas quartas enfrentaria {3}. As lutas contam no seu cartel, mas não mexem no ranking: o torneio é à parte. Se perder ou recusar uma luta, está fora.
+
+ES: Los expertos
+EN: The experts
+PT: Os especialistas
+
+ES: {0} suma {1} victorias en {2} y entra en el top 15 (#15).
+EN: {0} racks up {1} wins in {2} and enters the top 15 (#15).
+PT: {0} soma {1} vitórias na {2} e entra no top 15 (#15).
+
+ES: Buzón
+EN: Inbox
+PT: Caixa de entrada
+
+ES: Pasar la suspensión ({0} días)
+EN: Skip the suspension ({0} days)
+PT: Passar a suspensão ({0} dias)
+
+ES: Pasar la baja entera ({0} días)
+EN: Skip the whole layoff ({0} days)
+PT: Passar a lesão inteira ({0} dias)
+
+ES: Pelea del torneo: cuenta en tu récord, no en el ranking. Si la rechazas, quedas fuera del torneo.
+EN: Tournament fight: it counts on your record, not in the rankings. Turn it down and you're out of the tournament.
+PT: Luta do torneio: conta no seu cartel, não no ranking. Se recusar, fica fora do torneio.
+
+ES: Dejar el torneo
+EN: Leave the tournament
+PT: Deixar o torneio
+
+ES: Todo leído
+EN: All read
+PT: Tudo lido
+
+ES: 1 sin leer
+EN: 1 unread
+PT: 1 não lida
+
+ES: {0} sin leer
+EN: {0} unread
+PT: {0} não lidas
+
+ES: Marcar todo como leído
+EN: Mark all as read
+PT: Marcar tudo como lido
+
+ES: Aquí llegan los récords, la prensa que habla de ti, los premios de los medios y los deberes hechos: lo que no hace falta parar la partida para leer.
+EN: Records, press about you, media awards and homework done land here: things you don't need to stop the game to read.
+PT: Aqui chegam os recordes, a imprensa que fala de você, os prêmios da mídia e as tarefas cumpridas: o que não é preciso parar o jogo para ler.
+
+ES: Tus peleadores por peso, como un ranking, y a quién fichar en cada uno.
+EN: Your fighters by weight class, ranked, and who to sign in each one.
+PT: Seus lutadores por categoria, como um ranking, e quem contratar em cada uma.
+
+ES: Tus categorías
+EN: Your divisions
+PT: Suas categorias
+
+ES: Abrir otra
+EN: Open another
+PT: Abrir outra
+
+ES: Aún no tienes categorías: abre la primera para empezar a fichar.
+EN: You have no divisions yet: open the first one to start signing.
+PT: Você ainda não tem categorias: abra a primeira para começar a contratar.
+
+ES: ABRIR UNA CATEGORÍA
+EN: OPEN A DIVISION
+PT: ABRIR UMA CATEGORIA
+
+ES: Cada peso nuevo necesita al menos dos peleadores para montar una pelea.
+EN: Each new division needs at least two fighters to make a fight.
+PT: Cada nova categoria precisa de pelo menos dois lutadores para montar uma luta.
+
+ES: Cinturón vacante: monta una pelea por el título en Eventos.
+EN: Vacant belt: book a title fight in Events.
+PT: Cinturão vago: monte uma luta pelo título em Eventos.
+
+ES: Sin campeón todavía.
+EN: No champion yet.
+PT: Ainda sem campeão.
+
+ES: Nadie en este peso todavía: ficha abajo.
+EN: Nobody in this division yet: sign below.
+PT: Ninguém nesta categoria ainda: contrate abaixo.
+
+ES: Sin contrato
+EN: Out of contract
+PT: Sem contrato
+
+ES: ¿LE SUELTAS?
+EN: RELEASE HIM?
+PT: LIBERÁ-LO?
+
+ES: {0} queda libre y puede firmar con otra promotora.
+EN: {0} becomes a free agent and can sign with another promotion.
+PT: {0} fica livre e pode assinar com outra promotora.
+
+ES: Con menos de dos listos no puedes montar una pelea en este peso.
+EN: With fewer than two ready you can't make a fight in this division.
+PT: Com menos de dois prontos você não pode montar uma luta nesta categoria.
+
+ES: Fichar a cuatro
+EN: Sign four
+PT: Contratar quatro
+
+ES: Completar hasta cuatro
+EN: Fill up to four
+PT: Completar até quatro
+
+ES: Cerrar la categoría
+EN: Close the division
+PT: Fechar a categoria
+
+ES: Firman por tu prestigio, tu nombre, pelear en casa y el dinero. Al lado de cada uno, lo que pide por pelea (y otro tanto si gana); negociando eliges bolsa y peleas.
+EN: They sign for your prestige, your name, fighting at home and the money. Next to each one, what he asks per fight (and the same again if he wins); negotiating, you choose the purse and the number of fights.
+PT: Assinam pelo seu prestígio, seu nome, lutar em casa e o dinheiro. Ao lado de cada um, o que pede por luta (e o mesmo se vencer); negociando, você escolhe a bolsa e as lutas.
+
+ES: Nadie a tu alcance en este peso ahora mismo.
+EN: Nobody within your reach in this division right now.
+PT: Ninguém ao seu alcance nesta categoria agora.
+
+ES: De casa
+EN: Local
+PT: Da casa
+
+ES: Aún no
+EN: Not yet
+PT: Ainda não
+
+ES: No firma
+EN: Won't sign
+PT: Não assina
+
+ES: Bolsa por pelea
+EN: Purse per fight
+PT: Bolsa por luta
+
+ES: Si gana, el doble: {0}.
+EN: If they win, double: {0}.
+PT: Se vencer, o dobro: {0}.
+
+ES: Peleas de contrato
+EN: Fights on the contract
+PT: Lutas de contrato
+
+ES: 1 pelea
+EN: 1 fight
+PT: 1 luta
+
+ES: {0} peleas
+EN: {0} fights
+PT: {0} lutas
+
+ES: Interés
+EN: Interest
+PT: Interesse
+
+ES: Firma por esto.
+EN: He signs for this.
+PT: Assina por isso.
+
+ES: Tu cartera
+EN: Your roster
+PT: Sua carteira
+
+ES: Con quién abres la agencia. Luego ojeas y fichas a más.
+EN: Who you open the agency with. Then you scout and sign more.
+PT: Com quem você abre a agência. Depois observa e contrata mais.
+
+ES: Con dos promesas
+EN: With two prospects
+PT: Com duas promessas
+
+ES: Dos jóvenes con récord ganador, de pesos distintos, que se fían de ti sin cobrarte prima.
+EN: Two young fighters with winning records, in different divisions, who trust you without a signing fee.
+PT: Dois jovens com cartel vencedor, de categorias diferentes, que confiam em você sem cobrar luvas.
+
+ES: Desde cero
+EN: From scratch
+PT: Do zero
+
+ES: Sin clientes: los buscas tú en Fichajes.
+EN: No clients: you find them yourself in Signings.
+PT: Sem clientes: você os procura em Contratações.
+
+ES: En qué pesos montas peleas. Con pocos es más fácil llenar los carteles; puedes abrir más cuando crezcas.
+EN: Which divisions you put on fights in. With few it's easier to fill cards; you can open more as you grow.
+PT: Em quais categorias você monta lutas. Com poucas é mais fácil encher os cards; você pode abrir mais quando crescer.
+
+ES: Elige al menos una categoría.
+EN: Choose at least one division.
+PT: Escolha pelo menos uma categoria.
+
+ES: 1 categoría.
+EN: 1 division.
+PT: 1 categoria.
+
+ES: {0} categorías.
+EN: {0} divisions.
+PT: {0} categorias.
+
+ES: Tu primera plantilla
+EN: Your first roster
+PT: Seu primeiro elenco
+
+ES: Cuatro por peso
+EN: Four per division
+PT: Quatro por categoria
+
+ES: En cada categoría, un nombre conocido de tu zona y tres debutantes que cobran poco. Ya puedes montar dos peleas por peso.
+EN: In each division, a known local name and three cheap debutants. You can already make two fights per division.
+PT: Em cada categoria, um nome conhecido da sua região e três estreantes que cobram pouco. Já dá para montar duas lutas por categoria.
+
+ES: Dos por peso
+EN: Two per division
+PT: Dois por categoria
+
+ES: Lo justo para una pelea por categoría. Fichas el resto tú.
+EN: Just enough for one fight per division. You sign the rest.
+PT: O suficiente para uma luta por categoria. O resto você contrata.
+
+ES: Sin nadie: fichas tú a cada uno, peso a peso.
+EN: Nobody: you sign each one yourself, division by division.
+PT: Ninguém: você contrata cada um, categoria por categoria.
+
+ES: Las bolsas se pagan solo cuando pelean: firmar no cuesta nada.
+EN: Purses are only paid when they fight: signing costs nothing.
+PT: As bolsas só são pagas quando lutam: assinar não custa nada.
+
+ES: {0} abre la categoría de {1}.
+EN: {0} opens the {1} division.
+PT: {0} abre a categoria {1}.
+
+ES: En {0} tienes {1} con contrato: dales la carta de libertad antes de cerrarla.
+EN: In {0} you have {1} under contract: release them before closing it.
+PT: Em {0} você tem {1} com contrato: libere-os antes de fechá-la.
+
+ES: {0} cierra la categoría de {1}.
+EN: {0} closes the {1} division.
+PT: {0} fecha a categoria {1}.
+
+ES: En {0} ya tienes {1}.
+EN: In {0} you already have {1}.
+PT: Em {0} você já tem {1}.
+
+ES: Nadie más firma contigo en {0} por ahora: gana prestigio u ofrece más.
+EN: Nobody else will sign with you at {0} for now: gain prestige or offer more.
+PT: Ninguém mais assina com você em {0} por enquanto: ganhe prestígio ou ofereça mais.
+
+ES: Fichas en {0} a {1}: {2}.
+EN: You sign {1} at {0}: {2}.
+PT: Você contrata {1} em {0}: {2}.
+
+ES: Nadie quiere firmar todavía: ficha tú, uno a uno.
+EN: Nobody wants to sign yet: sign them yourself, one by one.
+PT: Ninguém quer assinar ainda: contrate você, um a um.
+
+ES: {0} arranca con {1} {2} en {3} {4}.
+EN: {0} starts with {1} {2} in {3} {4}.
+PT: {0} começa com {1} {2} em {3} {4}.
+
+ES: categoría
+EN: division
+PT: categoria
+
+ES: categorías
+EN: divisions
+PT: categorias
+
+ES: En {0} no tienes dos peleadores listos: no puedes montar pelea. Ficha en Plantilla.
+EN: At {0} you don't have two fighters ready: you can't make a fight. Sign in Roster.
+PT: Em {0} você não tem dois lutadores prontos: não pode montar luta. Contrate em Elenco.
+
+ES: En {0} categorías no tienes dos peleadores listos: ficha en Plantilla.
+EN: In {0} divisions you don't have two fighters ready: sign in Roster.
+PT: Em {0} categorias você não tem dois lutadores prontos: contrate em Elenco.
+
+ES: Eliges en qué pesos montas peleas y puedes abrir más. En Plantilla ves cada peso como un ranking de tu promotora: el campeón y, debajo, por racha y récord.
+EN: You choose which divisions you put on fights in and can open more. In Roster you see each division as your promotion's ranking: the champion and, below, by streak and record.
+PT: Você escolhe em quais categorias monta lutas e pode abrir mais. Em Elenco você vê cada categoria como um ranking da sua promotora: o campeão e, abaixo, por sequência e cartel.
+
+ES: Firman por interés: tu prestigio frente a su nivel, tu nombre, pelear en casa y el dinero. Al lado de cada uno ves por cuánto firma; negociando eliges bolsa y peleas. "Completar hasta cuatro" llena un peso de una vez. Tu gente (establo, representados, ojeados, ganadores de tus series) pelea para ti.
+EN: They sign out of interest: your prestige against their level, your name, fighting at home and the money. Next to each one you see what he signs for; negotiating, you choose purse and fights. "Fill up to four" fills a division in one go. Your people (stable, clients, scouted prospects, winners of your series) fight for you.
+PT: Assinam por interesse: seu prestígio frente ao nível deles, seu nome, lutar em casa e o dinheiro. Ao lado de cada um você vê por quanto assina; negociando, escolhe bolsa e lutas. "Completar até quatro" enche uma categoria de uma vez. Sua gente (equipe, representados, observados, vencedores das suas séries) luta para você.
+
+ES: El título
+EN: The title
+PT: O título
+
+ES: Quien encadena tres victorias contigo (dos con el cinturón vacante) pide pelear por él; si no se lo das, se impacienta. Un campeón que lleva medio año sin defender enfada a la afición.
+EN: Whoever strings together three wins with you (two with the belt vacant) asks to fight for it; if you don't give it to him, he grows impatient. A champion who goes half a year without defending angers the fans.
+PT: Quem encadeia três vitórias com você (duas com o cinturão vago) pede para lutar por ele; se você não der, ele fica impaciente. Um campeão que passa meio ano sem defender irrita a torcida.
+
+ES: pide el título
+EN: wants the title
+PT: pede o título
+
+ES: Pide el título
+EN: Wants the title
+PT: Pede o título
+
+ES: Sin defender
+EN: Inactive champ
+PT: Sem defender
+
+ES: {0} lleva {1} victorias seguidas y pide pelear por el título de {2}: dáselo en Eventos o se impacientará.
+EN: {0} has won {1} in a row and wants a shot at the {2} title: give it to him in Events or he'll grow impatient.
+PT: {0} tem {1} vitórias seguidas e pede para lutar pelo título {2}: dê a ele em Eventos ou ficará impaciente.
+
+ES: {0} lleva medio año sin defender el cinturón: la afición pide que lo ponga en juego.
+EN: {0} has gone half a year without defending the belt: the fans want it on the line.
+PT: {0} está há meio ano sem defender o cinturão: a torcida pede que o coloque em jogo.
+
+ES: Semifinales
+EN: Semifinals
+PT: Semifinais
+
+ES: Vender la promotora por
+EN: Sell the promotion for
+PT: Vender a promotora por
+
+ES: ¿LA VENDES?
+EN: SELL IT?
+PT: VAI VENDER?
+
+ES: Un grupo inversor se queda con la caja, las deudas y los contratos. Tú cobras
+EN: An investment group takes the cash, the debts and the contracts. You get
+PT: Um grupo investidor fica com o caixa, as dívidas e os contratos. Você recebe
+
+ES: Queda en tu legado.
+EN: It goes into your legacy.
+PT: Fica no seu legado.
+
+ES: Una última pelea en casa
+EN: One last fight at home
+PT: Uma última luta em casa
+
+ES: Retenerle por
+EN: Keep him for
+PT: Segurá-lo por
+
+ES: Tu hijo quiere pelear
+EN: Your son wants to fight
+PT: Seu filho quer lutar
+
+ES: Quiere pelear.
+EN: He wants to fight.
+PT: Ele quer lutar.
+
+ES: debuta en
+EN: debuts in
+PT: estreia no
+
+ES: con 0-0
+EN: at 0-0
+PT: com 0-0
+
+ES: Lleva toda la vida viéndote. Quiere que seas tú quien le lleve: sus entrenamientos, sus contratos y su esquina.
+EN: He has watched you his whole life. He wants you to run his career: his training, his contracts and his corner.
+PT: Ele te viu a vida toda. Quer que você cuide da carreira dele: os treinos, os contratos e o córner.
+
+ES: Ser su entrenador
+EN: Be his coach
+PT: Ser o treinador dele
+
+ES: Que le entrene otro
+EN: Let someone else coach him
+PT: Que outro o treine
+
+ES: Metas
+EN: Goals
+PT: Metas
+
+ES: cumplidas
+EN: completed
+PT: cumpridas
+
+ES: celebrados
+EN: held
+PT: realizados
+
+ES: Cuatro u ocho de un peso; el ganador pide el título
+EN: Four or eight from one division; the winner earns a title shot
+PT: Quatro ou oito de uma categoria; o vencedor pede o título
+
+ES: Un cuadro de cuatro u ocho de un peso, ronda a ronda en tus eventos. Las peleas del torneo venden más, la final más aún; el ganador se lleva el premio y pide el título.
+EN: A bracket of four or eight from one division, round by round at your events. Tournament fights sell more, the final even more; the winner takes the prize and asks for the title.
+PT: Uma chave de quatro ou oito de uma categoria, rodada a rodada nos seus eventos. As lutas do torneio vendem mais, a final mais ainda; o vencedor leva o prêmio e pede o título.
+
+ES: Necesitas cuatro con contrato en un peso (sin contar al campeón).
+EN: You need four under contract in one division (not counting the champion).
+PT: Você precisa de quatro com contrato em uma categoria (sem contar o campeão).
+
+ES: De
+EN: Of
+PT: De
+
+ES: ¿MONTAS EL TORNEO?
+EN: RUN THE TOURNAMENT?
+PT: MONTAR O TORNEIO?
+
+ES: Entran los
+EN: In go the
+PT: Entram os
+
+ES: mejores de
+EN: best of
+PT: melhores de
+
+ES: Premio para el ganador, de tu caja
+EN: Prize for the winner, from your cash
+PT: Prêmio para o vencedor, do seu caixa
+
+ES: Premio
+EN: Prize
+PT: Prêmio
+
+ES: En el cartel
+EN: On the card
+PT: No card
+
+ES: Meter la ronda en el cartel
+EN: Put the round on the card
+PT: Colocar a rodada no card
+
+ES: No cabe ninguna pelea del torneo: cartel lleno o alguien lesionado.
+EN: No tournament fight fits: the card is full or someone is injured.
+PT: Nenhuma luta do torneio cabe: card cheio ou alguém lesionado.
+
+ES: Se despide
+EN: Farewell
+PT: Despedida
+
+ES: La cara de la promotora
+EN: The face of the promotion
+PT: O rosto da promotora
+
+ES: Hacerle la cara de la promotora
+EN: Make him the face of the promotion
+PT: Fazer dele o rosto da promotora
+
+ES: ¿TU CARA?
+EN: YOUR FACE?
+PT: SEU ROSTO?
+
+ES: {0} vende más entradas cuando pelea, y más cuanto más gana. Si gana, llegan aficionados; si pierde, se van. Al renovar pedirá un 20% más.
+EN: {0} sells more tickets when he fights, and more the more he wins. If he wins, fans arrive; if he loses, they leave. He will ask for 20% more when renewing.
+PT: {0} vende mais ingressos quando luta, e mais quanto mais vence. Se vence, chegam fãs; se perde, eles vão embora. Na renovação vai pedir 20% a mais.
+
+ES: Vender la agencia por
+EN: Sell the agency for
+PT: Vender a agência por
+
+ES: Otra agencia se queda con tus clientes. Tú cobras
+EN: Another agency takes your clients. You get
+PT: Outra agência fica com seus clientes. Você recebe
+
+ES: {0}  ·  Kickboxing, a 3 asaltos
+EN: {0}  ·  Kickboxing, 3 rounds
+PT: {0}  ·  Kickboxing, 3 rounds
+
+ES: NOCHE DE KICKBOXING
+EN: KICKBOXING NIGHT
+PT: NOITE DE KICKBOXING
+
+ES: {0}  ·  3 asaltos  ·  Ámsterdam
+EN: {0}  ·  3 rounds  ·  Amsterdam
+PT: {0}  ·  3 rounds  ·  Amsterdã
+
+ES: Rico Verhagen
+EN: =
+PT: =
+
+ES: The Butcher
+EN: =
+PT: =
+
+ES: Saenchai Por Kiatphet
+EN: =
+PT: =
+
+ES: Iron Shin
+EN: =
+PT: =
+
+ES: Badr Hamadi
+EN: =
+PT: =
+
+ES: The Golden Boy
+EN: =
+PT: =
+
+ES: Superbon Kaewsamrit
+EN: =
+PT: =
+
+ES: Elbow Storm
+EN: =
+PT: =
+
+ES: Gökhan Saygin
+EN: =
+PT: =
+
+ES: Lion of Ankara
+EN: =
+PT: =
+
+ES: Joao Petrosian
+EN: =
+PT: =
+
+ES: Il Dottore
+EN: =
+PT: =
+
+ES: Retos
+EN: Challenges
+PT: Desafios
+
+ES: Reto cumplido: cobras ${0}.
+EN: Challenge complete: you collect ${0}.
+PT: Desafio cumprido: você recebe ${0}.
+
+ES: Noche de kickboxing
+EN: Kickboxing night
+PT: Noite de kickboxing
+
+ES: Llamada del kickboxing
+EN: Kickboxing calls
+PT: O kickboxing chama
+
+ES: Una promotora de kickboxing, con permiso de {0}, quiere a {1} contra {2} "{3}" ({4}), a tres asaltos, dentro de dos meses. Bolsa: ${5}{6}. Patadas y rodillas sí; derribos y suelo, no. No cuenta en tu récord de MMA.
+EN: A kickboxing promotion, with {0}'s permission, wants {1} against {2} "{3}" ({4}), over three rounds, in two months. Purse: ${5}{6}. Kicks and knees, yes; takedowns and ground, no. It does not count on your MMA record.
+PT: Uma promotora de kickboxing, com permissão do {0}, quer {1} contra {2} "{3}" ({4}), em três rounds, daqui a dois meses. Bolsa: ${5}{6}. Chutes e joelhadas sim; quedas e chão, não. Não conta no seu cartel de MMA.
+
+ES: Ámsterdam
+EN: Amsterdam
+PT: Amsterdã
+
+ES: ¡{0} se cruza al kickboxing! Tres asaltos contra {1} en Ámsterdam.
+EN: {0} crosses over to kickboxing! Three rounds against {1} in Amsterdam.
+PT: {0} cruza para o kickboxing! Três rounds contra {1} em Amsterdã.
+
+ES: Pelea firmada contra {0}. Dos meses de campamento de kickboxing.
+EN: Fight signed against {0}. Two months of kickboxing camp.
+PT: Luta assinada contra {0}. Dois meses de camp de kickboxing.
+
+ES: Empate con {0}.
+EN: Draw with {0}.
+PT: Empate com {0}.
+
+ES: Victoria en el kickboxing ante {0}
+EN: Kickboxing win over {0}
+PT: Vitória no kickboxing sobre {0}
+
+ES: ¡Ganas a {0} por {1} en su terreno!
+EN: You beat {0} by {1} on his own turf!
+PT: Você vence {0} por {1} no terreno dele!
+
+ES: ¡{0} gana a {1} por {2} en su cruce al kickboxing!
+EN: {0} beats {1} by {2} in his kickboxing crossover!
+PT: {0} vence {1} por {2} no seu cruzamento para o kickboxing!
+
+ES: {0} gana por {1}, pero le aguantas los tres asaltos de pie.
+EN: {0} wins by {1}, but you last all three rounds on your feet.
+PT: {0} vence por {1}, mas você aguenta os três rounds de pé.
+
+ES: {0} gana por {1}. Sus patadas eran de otro mundo.
+EN: {0} wins by {1}. His kicks were out of this world.
+PT: {0} vence por {1}. Os chutes dele eram de outro mundo.
+
+ES: Meta cumplida: {0}. ${1} y más nombre.
+EN: Goal complete: {0}. ${1} and a bigger name.
+PT: Meta cumprida: {0}. ${1} e mais nome.
+
+ES: Meta cumplida: {0}. Más nombre.
+EN: Goal complete: {0}. A bigger name.
+PT: Meta cumprida: {0}. Mais nome.
+
+ES: Tienes un evento con fecha: véndela después.
+EN: You have a scheduled event: sell it afterwards.
+PT: Você tem um evento marcado: venda depois.
+
+ES: Venta de la promotora
+EN: Promotion sale
+PT: Venda da promotora
+
+ES: Vendes {0} por ${1}.
+EN: You sell {0} for ${1}.
+PT: Você vende {0} por ${1}.
+
+ES: {0}: {1} eventos, prestigio {2}, {3} campeones a la vez. Vendida en {4} por ${5}.
+EN: {0}: {1} events, prestige {2}, {3} champions at once. Sold in {4} for ${5}.
+PT: {0}: {1} eventos, prestígio {2}, {3} campeões ao mesmo tempo. Vendida em {4} por ${5}.
+
+ES: {0} vende {1} por ${2}.
+EN: {0} sells {1} for ${2}.
+PT: {0} vende {1} por ${2}.
+
+ES: Venta de la agencia
+EN: Agency sale
+PT: Venda da agência
+
+ES: Tu agencia: {0} clientes, {1} títulos, ${2} en comisiones. Vendida en {3} por ${4}.
+EN: Your agency: {0} clients, {1} titles, ${2} in commissions. Sold in {3} for ${4}.
+PT: Sua agência: {0} clientes, {1} títulos, ${2} em comissões. Vendida em {3} por ${4}.
+
+ES: Vendes tu agencia por ${0}.
+EN: You sell your agency for ${0}.
+PT: Você vende sua agência por ${0}.
+
+ES: {0} se despide de tu afición y se va a {1}: pagan ${2} por su contrato.
+EN: {0} says goodbye to your fans and leaves for {1}: they pay ${2} for his contract.
+PT: {0} se despede da sua torcida e vai para o {1}: pagam ${2} pelo contrato dele.
+
+ES: Retienes a {0}: ahora cobra ${1} por pelea. Se queda contigo, y contento.
+EN: You keep {0}: he now earns ${1} per fight. He stays with you, and happy.
+PT: Você segura {0}: agora ganha ${1} por luta. Fica com você, e contente.
+
+ES: {0} se va a {1}, pero antes se despide en tu jaula. Ponle en un cartel: la despedida vende.
+EN: {0} is leaving for {1}, but first says goodbye in your cage. Put him on a card: a farewell sells.
+PT: {0} vai para o {1}, mas antes se despede no seu cage. Coloque-o num card: a despedida vende.
+
+ES: {0} es ahora la cara de {1}: sale en todos los carteles.
+EN: {0} is now the face of {1}: he is on every poster.
+PT: {0} agora é o rosto do {1}: aparece em todos os cartazes.
+
+ES: Ya tienes un torneo en marcha.
+EN: You already have a tournament running.
+PT: Você já tem um torneio em andamento.
+
+ES: Te faltan peleadores en ese peso para un torneo de {0}.
+EN: You don't have enough fighters in that division for a tournament of {0}.
+PT: Faltam lutadores nessa categoria para um torneio de {0}.
+
+ES: Montas el torneo de {0} de {1}: {2} peleadores y ${3} para el ganador.
+EN: You set up the {1} {0} tournament: {2} fighters and ${3} for the winner.
+PT: Você monta o torneio de {0} do {1}: {2} lutadores e ${3} para o vencedor.
+
+ES: {0} anuncia un torneo de {1}: {2} peleadores, un ganador.
+EN: {0} announces a {1} tournament: {2} fighters, one winner.
+PT: {0} anuncia um torneio de {1}: {2} lutadores, um vencedor.
+
+ES: El torneo de {0} se suspende: no queda nadie en un cruce.
+EN: The {0} tournament is called off: nobody is left in one bout.
+PT: O torneio de {0} é suspenso: não sobrou ninguém num confronto.
+
+ES: {0}: {1} pasa sin pelear
+EN: {0}: {1} advances without fighting
+PT: {0}: {1} avança sem lutar
+
+ES: {0} pasa de ronda en el torneo sin pelear: {1} ya no está.
+EN: {0} advances in the tournament without fighting: {1} is gone.
+PT: {0} avança no torneio sem lutar: {1} não está mais.
+
+ES: Torneo de {0}: pasan a {1} {2}.
+EN: {0} tournament: into the {1} go {2}.
+PT: Torneio de {0}: vão para as {1} {2}.
+
+ES: Premio del torneo
+EN: Tournament prize
+PT: Prêmio do torneio
+
+ES: {0} gana el torneo de {1} de {2}: se lleva ${3} y pide el título.
+EN: {0} wins the {2} {1} tournament: takes ${3} and asks for the title.
+PT: {0} vence o torneio de {1} do {2}: leva ${3} e pede o título.
+
+ES: {0} gana el torneo de {1}.
+EN: {0} wins the {1} tournament.
+PT: {0} vence o torneio do {1}.
+
+ES: {0}, la cara de {1}, gana: {2} aficionados nuevos.
+EN: {0}, the face of {1}, wins: {2} new fans.
+PT: {0}, o rosto do {1}, vence: {2} fãs novos.
+
+ES: Cae {0}, la cara de {1}: {2} aficionados se van.
+EN: {0}, the face of {1}, goes down: {2} fans leave.
+PT: Cai {0}, o rosto do {1}: {2} fãs vão embora.
+
+ES: {0}: {1} gana a {2}
+EN: {0}: {1} beats {2}
+PT: {0}: {1} vence {2}
+
+ES: {0} gana la final del torneo a {1}.
+EN: {0} beats {1} in the tournament final.
+PT: {0} vence {1} na final do torneio.
+
+ES: {0} pasa de ronda en el torneo.
+EN: {0} advances in the tournament.
+PT: {0} avança no torneio.
+
+ES: {0}: {1} eventos, prestigio {2}, {3} campeones a la vez. Cerrada en {4}.
+EN: {0}: {1} events, prestige {2}, {3} champions at once. Closed in {4}.
+PT: {0}: {1} eventos, prestígio {2}, {3} campeões ao mesmo tempo. Fechada em {4}.
+
+ES: Tu agencia: {0} clientes, {1} títulos, ${2} en comisiones. Cerrada en {3}.
+EN: Your agency: {0} clients, {1} titles, ${2} in commissions. Closed in {3}.
+PT: Sua agência: {0} clientes, {1} títulos, ${2} em comissões. Fechada em {3}.
+
+ES: {0} Jr.
+EN: =
+PT: =
+
+ES: Tu hijo {0} se hace peleador
+EN: Your son {0} becomes a fighter
+PT: Seu filho {0} vira lutador
+
+ES: Debuta en {0} con 0-0.
+EN: Debuts in {0} at 0-0.
+PT: Estreia no {0} com 0-0.
+
+ES: Papá, quiero pelear. Lo llevo viéndote toda la vida. ¿Me enseñas?
+EN: Dad, I want to fight. I've watched you my whole life. Will you teach me?
+PT: Pai, quero lutar. Te vejo fazer isso a vida toda. Me ensina?
+
+ES: {0}, hijo de {1}, se hace peleador: debuta en {2}.
+EN: {0}, son of {1}, becomes a fighter: debuts in {2}.
+PT: {0}, filho de {1}, vira lutador: estreia no {2}.
+
+ES: Tu hijo {0} entra en tu establo.
+EN: Your son {0} joins your stable.
+PT: Seu filho {0} entra na sua equipe.
+
+ES: Desde hoy entrenas a tu hijo, {0}.
+EN: From today you coach your son, {0}.
+PT: A partir de hoje você treina seu filho, {0}.
+
+ES: {0} buscará otro entrenador. Le seguirás de cerca.
+EN: {0} will look for another coach. You'll follow him closely.
+PT: {0} vai procurar outro treinador. Você vai acompanhá-lo de perto.
+
+ES: Se abren las puertas
+EN: The doors open
+PT: As portas se abrem
+
+ES: Celebra tu primer evento.
+EN: Hold your first event.
+PT: Realize seu primeiro evento.
+
+ES: Diez noches
+EN: Ten nights
+PT: Dez noites
+
+ES: Celebra diez eventos.
+EN: Hold ten events.
+PT: Realize dez eventos.
+
+ES: Una institución
+EN: An institution
+PT: Uma instituição
+
+ES: Celebra cincuenta eventos.
+EN: Hold fifty events.
+PT: Realize cinquenta eventos.
+
+ES: Mil gargantas
+EN: A thousand voices
+PT: Mil gargantas
+
+ES: Mete a mil personas en una noche.
+EN: Pack a thousand people into one night.
+PT: Coloque mil pessoas numa noite.
+
+ES: Pabellón lleno
+EN: Full arena
+PT: Ginásio lotado
+
+ES: Mete a cinco mil personas en una noche.
+EN: Pack five thousand people into one night.
+PT: Coloque cinco mil pessoas numa noite.
+
+ES: Noche de estadio
+EN: Stadium night
+PT: Noite de estádio
+
+ES: Mete a quince mil personas en una noche.
+EN: Pack fifteen thousand people into one night.
+PT: Coloque quinze mil pessoas numa noite.
+
+ES: Tres cinturones
+EN: Three belts
+PT: Três cinturões
+
+ES: Ten tres campeones a la vez.
+EN: Have three champions at once.
+PT: Tenha três campeões ao mesmo tempo.
+
+ES: En la tele
+EN: On TV
+PT: Na TV
+
+ES: Firma con una cadena.
+EN: Sign with a network.
+PT: Assine com uma emissora.
+
+ES: Pago por visión
+EN: Pay-per-view
+PT: Pay-per-view
+
+ES: Haz un evento en PPV.
+EN: Hold a PPV event.
+PT: Faça um evento em PPV.
+
+ES: Diez mil fieles
+EN: Ten thousand faithful
+PT: Dez mil fiéis
+
+ES: Llega a diez mil aficionados.
+EN: Reach ten thousand fans.
+PT: Chegue a dez mil fãs.
+
+ES: Marca global
+EN: Global brand
+PT: Marca global
+
+ES: Llega a cien mil aficionados.
+EN: Reach a hundred thousand fans.
+PT: Chegue a cem mil fãs.
+
+ES: Escaparate de la UFA
+EN: UFA showcase
+PT: Vitrine do UFA
+
+ES: Vende a uno de los tuyos a la UFA.
+EN: Sell one of your fighters to the UFA.
+PT: Venda um dos seus para o UFA.
+
+ES: Cuadro cerrado
+EN: Bracket complete
+PT: Chave fechada
+
+ES: Termina un torneo de tu promotora.
+EN: Finish a tournament of your promotion.
+PT: Termine um torneio da sua promotora.
+
+ES: Por encima de la UFA
+EN: Above the UFA
+PT: Acima do UFA
+
+ES: Supera a la UFA.
+EN: Overtake the UFA.
+PT: Supere o UFA.
+
+ES: Caja de un millón
+EN: Million in the bank
+PT: Caixa de um milhão
+
+ES: Ten un millón en la caja.
+EN: Have a million in cash.
+PT: Tenha um milhão no caixa.
+
+ES: Primer cliente
+EN: First client
+PT: Primeiro cliente
+
+ES: Representa a tu primer peleador.
+EN: Represent your first fighter.
+PT: Represente seu primeiro lutador.
+
+ES: Cartera
+EN: Roster
+PT: Carteira
+
+ES: Representa a cinco peleadores a la vez.
+EN: Represent five fighters at once.
+PT: Represente cinco lutadores ao mesmo tempo.
+
+ES: Tu primer cinturón
+EN: Your first belt
+PT: Seu primeiro cinturão
+
+ES: Que uno de los tuyos gane un título.
+EN: Have one of your clients win a title.
+PT: Que um dos seus ganhe um título.
+
+ES: Fábrica de campeones
+EN: Champion factory
+PT: Fábrica de campeões
+
+ES: Que los tuyos ganen cinco títulos.
+EN: Have your clients win five titles.
+PT: Que os seus ganhem cinco títulos.
+
+ES: En la UFA
+EN: In the UFA
+PT: No UFA
+
+ES: Ten a un cliente peleando en la UFA.
+EN: Have a client fighting in the UFA.
+PT: Tenha um cliente lutando no UFA.
+
+ES: Cien mil en comisiones
+EN: A hundred thousand in commissions
+PT: Cem mil em comissões
+
+ES: Gana cien mil en comisiones.
+EN: Earn a hundred thousand in commissions.
+PT: Ganhe cem mil em comissões.
+
+ES: Agente de estrellas
+EN: Agent of stars
+PT: Agente de estrelas
+
+ES: Gana un millón en comisiones.
+EN: Earn a million in commissions.
+PT: Ganhe um milhão em comissões.
+
+ES: Buen vendedor
+EN: Good salesman
+PT: Bom vendedor
+
+ES: Ten tres patrocinios para tus clientes a la vez.
+EN: Have three sponsorships for your clients at once.
+PT: Tenha três patrocínios para seus clientes ao mesmo tempo.
+
+ES: Un nombre en el oficio
+EN: A name in the business
+PT: Um nome no ramo
+
+ES: Llega a 50 de fama como agente.
+EN: Reach 50 fame as an agent.
+PT: Chegue a 50 de fama como agente.
+
+ES: El agente que todos quieren
+EN: The agent everyone wants
+PT: O agente que todos querem
+
+ES: Llega a 80 de fama como agente.
+EN: Reach 80 fame as an agent.
+PT: Chegue a 80 de fama como agente.
+
+ES: Acaba una pelea antes del límite
+EN: Finish a fight inside the distance
+PT: Termine uma luta antes do limite
+
+ES: Entrena {n} veces
+EN: Train {n} times
+PT: Treine {n} vezes
+
+ES: Gana {n} seguidores
+EN: Gain {n} followers
+PT: Ganhe {n} seguidores
+
+ES: Ingresa {n}
+EN: Earn {n}
+PT: Ganhe {n}
+
+ES: Celebra un evento de tu promotora
+EN: Hold an event with your promotion
+PT: Realize um evento da sua promotora
+
+ES: Ficha a un peleador para tu promotora
+EN: Sign a fighter for your promotion
+PT: Contrate um lutador para sua promotora
+
+ES: Gana {n} aficionados para tu promotora
+EN: Gain {n} fans for your promotion
+PT: Ganhe {n} fãs para sua promotora
+
+ES: Cobra {n} en comisiones
+EN: Collect {n} in commissions
+PT: Receba {n} em comissões
+
+ES: Que los de tu establo ganen una pelea
+EN: Have your stable win a fight
+PT: Que sua equipe vença uma luta
+
+ES: Hugo
+EN: =
+PT: =
+
+ES: Mateo
+EN: =
+PT: =
+
+ES: Martín
+EN: =
+PT: =
+
+ES: Lucas
+EN: =
+PT: =
+
+ES: Marco
+EN: =
+PT: =
+
+ES: Izan
+EN: =
+PT: =
+
+ES: Gael
+EN: =
+PT: =
+
+ES: Thiago
+EN: =
+PT: =
+
+ES: Enzo
+EN: =
+PT: =
+
+ES: Récord de kickboxing: {0}. No cuenta en el de MMA.
+EN: Kickboxing record: {0}. It does not count toward your MMA record.
+PT: Cartel de kickboxing: {0}. Não conta no de MMA.
+
+ES: RESUMEN
+EN: RECAP
+PT: RESUMO
+
+ES: Retos de la semana
+EN: Weekly challenges
+PT: Desafios da semana
+
+ES: Se renuevan cada lunes.
+EN: They refresh every Monday.
+PT: Renovam toda segunda-feira.
+
+ES: vs
+EN: =
+PT: =
+
+ES: A LA LONA
+EN: DOWN HE GOES
+PT: NA LONA
+
+ES: LLUVIA DE GOLPES
+EN: BARRAGE
+PT: CHUVA DE GOLPES
+
+ES: CASI SUMISIÓN
+EN: NEARLY SUBMITTED
+PT: QUASE FINALIZOU
+
+ES: KO
+EN: =
+PT: =
+
+ES: TKO
+EN: =
+PT: =
+
+ES: DECISIÓN
+EN: DECISION
+PT: DECISÃO
+
+ES: ASALTO
+EN: ROUND
+PT: ROUND
+
+ES: Repetir
+EN: Replay
+PT: Repetir
+
+ES: TU HIJO · LLEVA TU APELLIDO
+EN: YOUR SON · CARRIES YOUR NAME
+PT: SEU FILHO · LEVA SEU SOBRENOME
+
+ES: TU HIJO
+EN: YOUR SON
+PT: SEU FILHO
+
+ES: Tu hijo tiene
+EN: Your son's age:
+PT: Seu filho tem
+
+ES: Ya entrena con los tuyos cuando puede.
+EN: He already trains with your fighters when he can.
+PT: Já treina com os seus quando pode.
+
+ES: No se pierde una pelea de tu establo.
+EN: He never misses one of your stable's fights.
+PT: Não perde uma luta do seu estábulo.
+
+ES: REPETICIÓN
+EN: REPLAY
+PT: REPLAY
+
+ES: BESTAR
+EN: BESTAR
+PT: BESTAR

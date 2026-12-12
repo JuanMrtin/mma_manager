@@ -1,0 +1,39 @@
+# El rastro de los anuncios (AdService._rastro, lib/main.dart): va al registro
+# del móvil, no a la pantalla. Igual en todos los idiomas.
+
+ES: sin permiso para pedir: {0}
+EN: =
+PT: =
+
+ES: consentimiento: {0}, formulario: {1}
+EN: =
+PT: =
+
+ES: formulario cerrado: {0} {1}
+EN: =
+PT: =
+
+ES: consentimiento sin actualizar: {0} {1}
+EN: =
+PT: =
+
+ES: [anuncios] {0}
+EN: =
+PT: =
+
+ES: recompensado sin cargar: {0} {1}
+EN: =
+PT: =
+
+ES: intersticial sin cargar: {0} {1}
+EN: =
+PT: =
+
+# Los anuncios con recompensa (AdService, lib/main.dart).
+ES: Cargando el anuncio...
+EN: Loading the ad...
+PT: Carregando o anúncio...
+
+ES: Los anuncios no están activados: falta tu respuesta sobre la privacidad. Vuelve a tocar para darla.
+EN: Ads aren't switched on: your privacy choice is missing. Tap again to make it.
+PT: Os anúncios não estão ativados: falta sua resposta sobre a privacidade. Toque de novo para dá-la.

@@ -1,0 +1,1341 @@
+# Nombres propios inventados (personas, marcas, ligas, apodos, medios): iguales en todos los idiomas.
+
+ES: Sandra Vidal Management
+EN: =
+PT: =
+
+ES: EuroFight Agency
+EN: =
+PT: =
+
+ES: Global MMA Partners
+EN: =
+PT: =
+
+ES: Apex Sports Group
+EN: =
+PT: =
+
+ES: Royce Abernathy
+EN: =
+PT: =
+
+ES: Dion Castellanos
+EN: =
+PT: =
+
+ES: Malik Okonkwo
+EN: =
+PT: =
+
+ES: The Surgeon
+EN: =
+PT: =
+
+ES: Tavio Brennan
+EN: =
+PT: =
+
+ES: Irish Thunder
+EN: =
+PT: =
+
+ES: Emre Vasquez
+EN: =
+PT: =
+
+ES: Kenji Arakawa
+EN: =
+PT: =
+
+ES: Víctor Salas
+EN: =
+PT: =
+
+ES: Salas Fight Team
+EN: =
+PT: =
+
+ES: Duke Morrow
+EN: =
+PT: =
+
+ES: Morrow MMA
+EN: =
+PT: =
+
+ES: Anatoli Vorontsov
+EN: =
+PT: =
+
+ES: Escuela Vorontsov
+EN: =
+PT: =
+
+ES: Paulo Mendes
+EN: =
+PT: =
+
+ES: Mendes Jiu-Jitsu
+EN: =
+PT: =
+
+ES: Ray Calloway
+EN: =
+PT: =
+
+ES: Calloway Combat Club
+EN: =
+PT: =
+
+ES: Kenji Arata
+EN: =
+PT: =
+
+ES: Arata Dojo
+EN: =
+PT: =
+
+ES: Hugo Lemaire
+EN: =
+PT: =
+
+ES: Murad Aliev
+EN: =
+PT: =
+
+ES: Aliev Wrestling
+EN: =
+PT: =
+
+ES: Tom Brenner
+EN: =
+PT: =
+
+ES: Brenner Performance
+EN: =
+PT: =
+
+ES: Carmen Ortega
+EN: =
+PT: =
+
+ES: Ortega Team
+EN: =
+PT: =
+
+ES: Fight Club
+EN: =
+PT: =
+
+ES: Tony Brown
+EN: =
+PT: =
+
+ES: Hank Marrero
+EN: =
+PT: =
+
+ES: Mark Goddens
+EN: =
+PT: =
+
+ES: Centro MMA Iberia
+EN: =
+PT: =
+
+ES: Kiko Herrera
+EN: =
+PT: =
+
+ES: Buakhem Jr.
+EN: =
+PT: =
+
+ES: Sergei Nogueira
+EN: =
+PT: =
+
+ES: Rodolfo Vilela
+EN: =
+PT: =
+
+ES: Pavel Karchev
+EN: =
+PT: =
+
+ES: Jaula Octagonal MMA
+EN: =
+PT: =
+
+ES: Marta Quiroga
+EN: =
+PT: =
+
+ES: Ed Lindqvist
+EN: =
+PT: =
+
+ES: Rhys Calloway
+EN: =
+PT: =
+
+ES: Hana Sato
+EN: =
+PT: =
+
+ES: Viktor Beck
+EN: =
+PT: =
+
+ES: Dale Pruitt
+EN: =
+PT: =
+
+ES: Noor Haddad
+EN: =
+PT: =
+
+ES: Callum Reid
+EN: =
+PT: =
+
+ES: Olga Serrano
+EN: =
+PT: =
+
+ES: Tomasz Wrona
+EN: =
+PT: =
+
+ES: Priya Nair
+EN: =
+PT: =
+
+ES: IMAF World Amateur Championship
+EN: =
+PT: =
+
+ES: Ansgard Fighting League
+EN: =
+PT: =
+
+ES: Afrika Knockout League
+EN: =
+PT: =
+
+ES: Combate Continental
+EN: =
+PT: =
+
+ES: Mangol Pro League
+EN: =
+PT: =
+
+ES: Alasha Pride
+EN: =
+PT: =
+
+ES: Selva Fight
+EN: =
+PT: =
+
+ES: Naizar FC
+EN: =
+PT: =
+
+ES: Jue Sheng Kings
+EN: =
+PT: =
+
+ES: Shoto Brasil
+EN: =
+PT: =
+
+ES: Shoto Pro
+EN: =
+PT: =
+
+ES: Octagram League
+EN: =
+PT: =
+
+ES: Blackout Combat
+EN: =
+PT: =
+
+ES: Opus Fight Club
+EN: =
+PT: =
+
+ES: Cage Furor FC
+EN: =
+PT: =
+
+ES: Road Fight Club
+EN: =
+PT: =
+
+ES: Pankration Pro
+EN: =
+PT: =
+
+ES: Furia Fighting Championship
+EN: =
+PT: =
+
+ES: Aris Fighting Championship
+EN: =
+PT: =
+
+ES: Rus Cage Championship
+EN: =
+PT: =
+
+ES: Hexa MMA
+EN: =
+PT: =
+
+ES: Fight Nations Tour
+EN: =
+PT: =
+
+ES: Bravura Combat Federation
+EN: =
+PT: =
+
+ES: Legado Fight Alliance
+EN: =
+PT: =
+
+ES: Oktagen MMA
+EN: =
+PT: =
+
+ES: Gulf Warriors
+EN: =
+PT: =
+
+ES: AMK Fight Nights
+EN: =
+PT: =
+
+ES: Cage Warlords
+EN: =
+PT: =
+
+ES: KSV Fight Night
+EN: =
+PT: =
+
+ES: Absolute Championship League
+EN: =
+PT: =
+
+ES: Rizen FF
+EN: =
+PT: =
+
+ES: ONI Championship
+EN: =
+PT: =
+
+ES: Pro Fighters Championship
+EN: =
+PT: =
+
+ES: Dan Whitmore Contender Series
+EN: =
+PT: =
+
+ES: Ultimate Fighting Association
+EN: =
+PT: =
+
+ES: BeStar MMA
+EN: =
+PT: =
+
+ES: The Machine
+EN: =
+PT: =
+
+ES: Iron Fist
+EN: =
+PT: =
+
+ES: Iron Curtain
+EN: =
+PT: =
+
+ES: The Hammer
+EN: =
+PT: =
+
+ES: The Beast
+EN: =
+PT: =
+
+ES: Iron Will
+EN: =
+PT: =
+
+ES: The Predator
+EN: =
+PT: =
+
+ES: The Tiger
+EN: =
+PT: =
+
+ES: Iron Man
+EN: =
+PT: =
+
+ES: The Warrior
+EN: =
+PT: =
+
+ES: The Lion
+EN: =
+PT: =
+
+ES: The Destroyer
+EN: =
+PT: =
+
+ES: Magomed Khasbulaev
+EN: =
+PT: =
+
+ES: Alibek Dzhaksybekov
+EN: =
+PT: =
+
+ES: Zelim Dakhaev
+EN: =
+PT: =
+
+ES: Khamzat Murtazaliev
+EN: =
+PT: =
+
+ES: Ruslan Bagautdinov
+EN: =
+PT: =
+
+ES: Gabriel Quintela Jr.
+EN: =
+PT: =
+
+ES: Felipe Moraes Silva
+EN: =
+PT: =
+
+ES: Mateus Dias
+EN: =
+PT: =
+
+ES: Vitor Oliveira
+EN: =
+PT: =
+
+ES: Daniyar Sultanbekov
+EN: =
+PT: =
+
+ES: Shavkat Nurlanovich
+EN: =
+PT: =
+
+ES: Cyril Abdelkader Jr.
+EN: =
+PT: =
+
+ES: Sofiane Mamoum
+EN: =
+PT: =
+
+ES: Lasha Buadze
+EN: =
+PT: =
+
+ES: Giorgi Tughushi
+EN: =
+PT: =
+
+ES: Zaza Revazishvili
+EN: =
+PT: =
+
+ES: Jack Greenaway
+EN: =
+PT: =
+
+ES: Tom Reid
+EN: =
+PT: =
+
+ES: Danny Edwards
+EN: =
+PT: =
+
+ES: Paddy Connolly
+EN: =
+PT: =
+
+ES: Marcus Carter
+EN: =
+PT: =
+
+ES: Tyler Brooks
+EN: =
+PT: =
+
+ES: Kevin Walsh
+EN: =
+PT: =
+
+ES: Tatsuro Shimizu
+EN: =
+PT: =
+
+ES: Kenta Yamamoto
+EN: =
+PT: =
+
+ES: Nils Pettersson
+EN: =
+PT: =
+
+ES: Murat Altun
+EN: =
+PT: =
+
+ES: Omer Keles
+EN: =
+PT: =
+
+ES: Khalid Taji
+EN: =
+PT: =
+
+ES: Amine Zidane
+EN: =
+PT: =
+
+ES: Michal Wroblewski Jr.
+EN: =
+PT: =
+
+ES: Pawel Krawczyk
+EN: =
+PT: =
+
+ES: Lukas Binder
+EN: =
+PT: =
+
+ES: Marek Sindelar
+EN: =
+PT: =
+
+ES: Lorenzo Moretti
+EN: =
+PT: =
+
+ES: Giacomo Ferrara
+EN: =
+PT: =
+
+ES: Jonas Weber
+EN: =
+PT: =
+
+ES: Tobias Brandt
+EN: =
+PT: =
+
+ES: Protectores Íñigo
+EN: =
+PT: =
+
+ES: GymWear Outlet
+EN: =
+PT: =
+
+ES: Suplementos Nakamura
+EN: =
+PT: =
+
+ES: Zapatillas ProFight
+EN: =
+PT: =
+
+ES: Tienda Marcial Iberia
+EN: =
+PT: =
+
+ES: MMA Madness Blog
+EN: =
+PT: =
+
+ES: Fisio SportsClub
+EN: =
+PT: =
+
+ES: FightFuel Drinks
+EN: =
+PT: =
+
+ES: MMA Guerrero Shop
+EN: =
+PT: =
+
+ES: Farmacia Deporte Vital
+EN: =
+PT: =
+
+ES: Gimnasio Local Toro Loco
+EN: =
+PT: =
+
+ES: RumbleGear España
+EN: =
+PT: =
+
+ES: IronBody Nutrition
+EN: =
+PT: =
+
+ES: KnockOut España
+EN: =
+PT: =
+
+ES: FightZone TV
+EN: =
+PT: =
+
+ES: Clínica Dental Flores
+EN: =
+PT: =
+
+ES: Proteinex Labs
+EN: =
+PT: =
+
+ES: Combat Energy
+EN: =
+PT: =
+
+ES: MMA Express Podcast
+EN: =
+PT: =
+
+ES: FuerzaTech Iberia
+EN: =
+PT: =
+
+ES: EliteStack Nutrition
+EN: =
+PT: =
+
+ES: Rebel Combat
+EN: =
+PT: =
+
+ES: Unisport Combat
+EN: =
+PT: =
+
+ES: Lince Apparel
+EN: =
+PT: =
+
+ES: ProGuard Equipment
+EN: =
+PT: =
+
+ES: Academia Spartan Online
+EN: =
+PT: =
+
+ES: BossGear International
+EN: =
+PT: =
+
+ES: Omega Sports Lab
+EN: =
+PT: =
+
+ES: KettlePro España
+EN: =
+PT: =
+
+ES: Clinica RendimientoMax
+EN: =
+PT: =
+
+ES: Bebida Energética THUNDERX
+EN: =
+PT: =
+
+ES: Alianza Gym Oficial
+EN: =
+PT: =
+
+ES: Vizor Combat
+EN: =
+PT: =
+
+ES: Katana Premium
+EN: =
+PT: =
+
+ES: Scientia Nutrition Elite
+EN: =
+PT: =
+
+ES: ActionCam Athletes
+EN: =
+PT: =
+
+ES: Montestella MMA
+EN: =
+PT: =
+
+ES: Iron Armor Combat
+EN: =
+PT: =
+
+ES: Vipera Global
+EN: =
+PT: =
+
+ES: Apex Hydration
+EN: =
+PT: =
+
+ES: EliteForm Gym Chain
+EN: =
+PT: =
+
+ES: Dario Tech Sports
+EN: =
+PT: =
+
+ES: AlphaFit Global
+EN: =
+PT: =
+
+ES: Volkmotor Combat
+EN: =
+PT: =
+
+ES: Kinetik Fighting
+EN: =
+PT: =
+
+ES: Bisonte Energy Athletes
+EN: =
+PT: =
+
+ES: Adler Combat Elite
+EN: =
+PT: =
+
+ES: Chronos Prestige Athletes
+EN: =
+PT: =
+
+ES: Carniceria Hermanos Ruiz
+EN: =
+PT: =
+
+ES: Peluqueria Estilo Combate
+EN: =
+PT: =
+
+ES: Pizzeria Da Vinci
+EN: =
+PT: =
+
+ES: Autoescuela Rapida
+EN: =
+PT: =
+
+ES: Ferreteria Central
+EN: =
+PT: =
+
+ES: Copisteria Rapid
+EN: =
+PT: =
+
+ES: Herbolario Vida Sana
+EN: =
+PT: =
+
+ES: Lavanderia Express
+EN: =
+PT: =
+
+ES: Cafeteria Errante Coffee
+EN: =
+PT: =
+
+ES: Barberia Kings Cut
+EN: =
+PT: =
+
+ES: Tattoo Studio Ronin
+EN: =
+PT: =
+
+ES: Zumos Naturales BioFruit
+EN: =
+PT: =
+
+ES: Padel Indoor Center
+EN: =
+PT: =
+
+ES: Seguros Aguila
+EN: =
+PT: =
+
+ES: Ortopedia Movimiento
+EN: =
+PT: =
+
+ES: Academia Idiomas Fluent
+EN: =
+PT: =
+
+ES: Inmobiliaria TuCasa
+EN: =
+PT: =
+
+ES: Restaurante Brasa Negra
+EN: =
+PT: =
+
+ES: Optica Vision Plus
+EN: =
+PT: =
+
+ES: Videojuegos RetroBox
+EN: =
+PT: =
+
+ES: Telefonia MoviGo
+EN: =
+PT: =
+
+ES: Cadena Hotelera Nordic
+EN: =
+PT: =
+
+ES: Banco Digital Neo
+EN: =
+PT: =
+
+ES: Ropa Urbana STREETFIGHT
+EN: =
+PT: =
+
+ES: App Entrenamiento FitLoop
+EN: =
+PT: =
+
+ES: Bebida Isotonica AQUAFIGHT
+EN: =
+PT: =
+
+ES: Colchones DescansoPro
+EN: =
+PT: =
+
+ES: Clinica Capilar Renova
+EN: =
+PT: =
+
+ES: Snacks ProteinBite
+EN: =
+PT: =
+
+ES: Gafas Deportivas Kobra
+EN: =
+PT: =
+
+ES: Plataforma CombatePlus Iberia
+EN: =
+PT: =
+
+ES: Suplementos Titan Labs
+EN: =
+PT: =
+
+ES: Motos ScooterOne
+EN: =
+PT: =
+
+ES: Eterna Combat
+EN: =
+PT: =
+
+ES: Rhino Sports
+EN: =
+PT: =
+
+ES: Maximum Nutrition Pro
+EN: =
+PT: =
+
+ES: Navix Athletes
+EN: =
+PT: =
+
+ES: Hinchas Fight Merch
+EN: =
+PT: =
+
+ES: ZONA Fight Club
+EN: =
+PT: =
+
+ES: Boom Energy Athletes
+EN: =
+PT: =
+
+ES: Kumo Sports
+EN: =
+PT: =
+
+ES: Nordic Whey Elite
+EN: =
+PT: =
+
+ES: Sansei Sports Tech
+EN: =
+PT: =
+
+ES: Titan Fight Wear
+EN: =
+PT: =
+
+ES: Sanabria Global
+EN: =
+PT: =
+
+ES: Golfo Airways Athletes
+EN: =
+PT: =
+
+ES: Estrella-GT Combat
+EN: =
+PT: =
+
+ES: Helvetia Fight Legends
+EN: =
+PT: =
+
+ES: Orbe Athletes Program
+EN: =
+PT: =
+
+ES: Pantera Combat Elite
+EN: =
+PT: =
+
+ES: Golfo Sports Investment
+EN: =
+PT: =
+
+ES: Streamflix Sports Docs
+EN: =
+PT: =
+
+ES: Tokai Global Athletes
+EN: =
+PT: =
+
+ES: Paco Mena
+EN: =
+PT: =
+
+ES: Santi Vera
+EN: =
+PT: =
+
+ES: Kike Torres
+EN: =
+PT: =
+
+ES: Rubén Alonso
+EN: =
+PT: =
+
+ES: Adri Calvo
+EN: =
+PT: =
+
+ES: Nacho Serrano
+EN: =
+PT: =
+
+ES: Fran Campos
+EN: =
+PT: =
+
+ES: Javi Moreno
+EN: =
+PT: =
+
+ES: Leo Cardenas
+EN: =
+PT: =
+
+ES: Omar Rivas
+EN: =
+PT: =
+
+ES: Fer Castro
+EN: =
+PT: =
+
+ES: Dani Robles
+EN: =
+PT: =
+
+ES: Viktor Kravets
+EN: =
+PT: =
+
+ES: Hamza El-Fassi
+EN: =
+PT: =
+
+ES: Dmitri Sorokin
+EN: =
+PT: =
+
+ES: Artem Volkov
+EN: =
+PT: =
+
+ES: Kwame Asante
+EN: =
+PT: =
+
+ES: Ahmed Al-Rashid
+EN: =
+PT: =
+
+ES: Oleg Petrenko
+EN: =
+PT: =
+
+ES: Última Hora MMA
+EN: =
+PT: =
+
+ES: Marta Ruiz
+EN: =
+PT: =
+
+ES: Iván Soler
+EN: =
+PT: =
+
+ES: Paula Herrero
+EN: =
+PT: =
+
+ES: Diego Lamas
+EN: =
+PT: =
+
+ES: Sara Benítez
+EN: =
+PT: =
+
+ES: Javi Torres
+EN: =
+PT: =
+
+ES: Nuria Gil
+EN: =
+PT: =
+
+ES: Golpe Bajo
+EN: =
+PT: =
+
+ES: Ramón Ferrer
+EN: =
+PT: =
+
+ES: Récord MMA
+EN: =
+PT: =
+
+ES: Cage Report
+EN: =
+PT: =
+
+ES: Mike Dalton
+EN: =
+PT: =
+
+ES: Ben Harlow
+EN: =
+PT: =
+
+ES: Arena TV
+EN: =
+PT: =
+
+ES: Lucía Prieto
+EN: =
+PT: =
+
+ES: Crónica Local
+EN: =
+PT: =
+
+ES: Andrés Vidal
+EN: =
+PT: =
+
+ES: Álex Herrera
+EN: =
+PT: =
+
+ES: Cris Montero
+EN: =
+PT: =
+
+ES: Dana Blanco
+EN: =
+PT: =
+
+ES: Raúl G.
+EN: =
+PT: =
+
+ES: Laura Peña
+EN: =
+PT: =
+
+ES: Kike Fighter
+EN: =
+PT: =
+
+ES: Dani Octógono
+EN: =
+PT: =
+
+ES: Mario B.
+EN: =
+PT: =
+
+ES: Pablo Ruiz
+EN: =
+PT: =
+
+ES: Ana Llorente
+EN: =
+PT: =
+
+ES: Toni Grappler
+EN: =
+PT: =
+
+ES: Bea Morales
+EN: =
+PT: =
+
+ES: Marina Vidal
+EN: =
+PT: =
+
+ES: Octágono Hoy
+EN: =
+PT: =
+
+ES: Paco Reina
+EN: =
+PT: =
+
+ES: Sam Turner
+EN: =
+PT: =
+
+ES: Cageside Wire
+EN: =
+PT: =
+
+ES: Lucía Ferrer
+EN: =
+PT: =
+
+ES: Combate Total
+EN: =
+PT: =
+
+ES: Yuki Mori
+EN: =
+PT: =
+
+ES: Fight Week
+EN: =
+PT: =
+
+ES: Buenos Aires
+EN: =
+PT: =
+
+ES: Belo Horizonte
+EN: =
+PT: =
+
+ES: Kuala Lumpur
+EN: =
+PT: =
+
+ES: The Prospect
+EN: =
+PT: =
+
+ES: The Kid
+EN: =
+PT: =
+
+ES: The Natural
+EN: =
+PT: =
+
+ES: The Rising
+EN: =
+PT: =
+
+# Los canales de la app Tubo (lib/videos.dart): nombres propios.
+
+ES: La Sala de Análisis
+EN: =
+PT: =
+
+ES: El Rincón del Octágono
+EN: =
+PT: =
+
+ES: La Grada MMA
+EN: =
+PT: =
+
+ES: Contra la Reja
+EN: =
+PT: =
+
+ES: Datos de Jaula
+EN: =
+PT: =
+
+ES: Diez Minutos de Jaula
+EN: =
+PT: =
+
+ES: Breakdown Lab
+EN: =
+PT: =
+
+ES: Kiko Reacciona
+EN: =
+PT: =
+
+ES: Historias del Octágono
+EN: =
+PT: =
+
+ES: Puños y Palancas
+EN: =
+PT: =
+
+ES: Instagram
+EN: =
+PT: =
+
+ES: Twitch
+EN: =
+PT: =
+
+ES: MMARC
+EN: =
+PT: =
+
+# Los creadores reales con su permiso (lib/creadores.dart): iguales en todos los idiomas.
+
+ES: Cristian
+EN: =
+PT: =
+
+ES: MMA Sin Límites
+EN: =
+PT: =
+
+ES: Diego Ortiz MMA Español
+EN: =
+PT: =
+
+ES: Diego Ortiz
+EN: =
+PT: =
+
+ES: MMA con Diego Ortiz
+EN: =
+PT: =
+
+ES: Cesar Alonso MMA
+EN: =
+PT: =
+
+ES: Cesar Alonso
+EN: =
+PT: =
+
+ES: Cesar Alonso Fight
+EN: =
+PT: =
+
+ES: Luis Rodríguez MMA
+EN: =
+PT: =
+
+ES: Luis Rodríguez
+EN: =
+PT: =
+
+ES: Doberdan MMA
+EN: =
+PT: =
+
+ES: Alexandre Zurawski
+EN: =
+PT: =
+
+ES: MMA SIN LÍMITES
+EN: =
+PT: =
+
+ES: Luis Rodriguez MMA
+EN: =
+PT: =
+
+ES: Plátano
+EN: =
+PT: =
+
+ES: Plátano 🍌
+EN: =
+PT: =

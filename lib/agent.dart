@@ -1,40 +1,47 @@
-class Agent {
-  String name;
-  String description;
-  int feePercentage; // Porcentaje que se quedan de la bolsa de pelea (0 a 30)
-  int reputationBonus; // Bonus extra que suman a la reputación del peleador
+// agent.dart — Sistema de agentes con contratos y desbloqueo por reputación
 
-  Agent({
+class Agent {
+  final String name;
+  final String description;
+  final int feePercentage;
+  final int reputationBonus;
+  final int minReputation;
+  final int contractMonths;
+  final String tier;
+
+  const Agent({
     required this.name,
     required this.description,
     required this.feePercentage,
     required this.reputationBonus,
+    required this.minReputation,
+    required this.contractMonths,
+    required this.tier,
   });
 }
 
-List<Agent> availableAgents = [
-  Agent(
-    name: "Sin Agente (Tú mismo)",
-    description: "Negocias tus propios contratos. No pagas comisiones, pero nadie te ayuda a subir tu caché.",
-    feePercentage: 0,
-    reputationBonus: 0,
-  ),
-  Agent(
-    name: "Mánager Regional",
-    description: "Conoce a promotores locales. Te ayuda a entrar en ligas de nivel medio más rápido.",
-    feePercentage: 10,
-    reputationBonus: 15,
-  ),
-  Agent(
-    name: "Agencia Internacional",
-    description: "Tienen contactos en Europa y Asia. Imprescindible para dar el salto al extranjero.",
-    feePercentage: 15,
-    reputationBonus: 35,
-  ),
-  Agent(
-    name: "Súper Agente (Estilo Ali)",
-    description: "El mejor del negocio. Si estás con él, las puertas de la UFA se abren solas. Es muy caro.",
-    feePercentage: 25,
-    reputationBonus: 60,
-  ),
+class AgentContract {
+  final Agent agent;
+  int monthsRemaining;
+  int monthsTotal;
+  AgentContract({required this.agent, required this.monthsRemaining, required this.monthsTotal});
+  bool get isExpiring => monthsRemaining <= 2;
+}
+
+class AgentOffer {
+  final Agent agent;
+  final int proposedMonths;
+  final String pitch;
+  AgentOffer({required this.agent, required this.proposedMonths, required this.pitch});
+}
+
+const List<Agent> availableAgents = [
+  Agent(name:'Sin Representante', description:'Gestionas tu carrera tú solo. Sin comisiones, sin puertas abiertas.', feePercentage:0, reputationBonus:0, minReputation:0, contractMonths:0, tier:'libre'),
+  Agent(name:'Paco "El Tío" Ruiz', description:'Conoce a todos los promotores locales de España. Cobra poco y sabe cuándo empujar.', feePercentage:8, reputationBonus:8, minReputation:5, contractMonths:6, tier:'local'),
+  Agent(name:'Sandra Vidal Management', description:'Agencia pequeña pero ambiciosa. Buenas relaciones con WOW FC y ligas europeas.', feePercentage:10, reputationBonus:12, minReputation:10, contractMonths:6, tier:'local'),
+  Agent(name:'Mánager Regional López', description:'Especialista en el mercado europeo. Oktagen, KSV y Cage Warlords están en su agenda.', feePercentage:12, reputationBonus:20, minReputation:25, contractMonths:12, tier:'regional'),
+  Agent(name:'EuroFight Agency', description:'Agencia con sede en Berlín. Contratos sólidos y buen trato mediático en Europa central.', feePercentage:13, reputationBonus:25, minReputation:35, contractMonths:12, tier:'regional'),
+  Agent(name:'Global MMA Partners', description:'Representan a campeones de Rizen, ONI y PFC. Su agenda de contactos vale millones.', feePercentage:15, reputationBonus:38, minReputation:55, contractMonths:18, tier:'internacional'),
+  Agent(name:'Apex Sports Group', description:'Top 5 de agencias del mundo. Negocian bonus, derechos de imagen y apariciones en medios.', feePercentage:17, reputationBonus:45, minReputation:75, contractMonths:18, tier:'internacional'),
+  Agent(name:'Amir "Golden Boy" Hassan', description:'El mejor del negocio. Habla con los dueños de la UFA, la PFC y la ONI el mismo día.', feePercentage:22, reputationBonus:60, minReputation:95, contractMonths:24, tier:'elite'),
 ];

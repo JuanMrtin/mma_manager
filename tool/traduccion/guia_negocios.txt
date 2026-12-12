@@ -1,0 +1,136 @@
+
+ES: Cómo funciona
+EN: How it works
+PT: Como funciona
+
+ES: CÓMO FUNCIONA
+EN: HOW IT WORKS
+PT: COMO FUNCIONA
+
+ES: Cuatro maneras de jugar
+EN: Four ways to play
+PT: Quatro formas de jogar
+
+ES: Peleador, entrenador, promotor o mánager: los cuatro desde Nueva partida. Y al retirarte puedes seguir como entrenador, comentarista, promotor y mánager, todo a la vez.
+EN: Fighter, coach, promoter or manager: all four from New game. And when you retire you can carry on as coach, commentator, promoter and manager, all at once.
+PT: Lutador, treinador, promotor ou empresário: os quatro em Novo jogo. E ao se aposentar você pode seguir como treinador, comentarista, promotor e empresário, tudo ao mesmo tempo.
+
+ES: El tiempo
+EN: Time
+PT: O tempo
+
+ES: La mesa
+EN: The desk
+PT: A mesa
+
+ES: Tu promotora
+EN: Your promotion
+PT: Sua promotora
+
+ES: Tu agencia
+EN: Your agency
+PT: Sua agência
+
+ES: Pasar el mes
+EN: Next month
+PT: Passar o mês
+
+ES: Sin gimnasio, el mes pasa cuando tú lo dices. Entrenando, pasa con el gimnasio.
+EN: Without a gym, the month passes when you say so. While coaching, it passes with the gym.
+PT: Sem academia, o mês passa quando você decide. Treinando, passa com a academia.
+
+ES: Narrar y mojarse
+EN: Calling fights
+PT: Narrar e palpitar
+
+ES: Cada mes narras la estelar de tu cadena: aciertos contra las casas dan credibilidad; fallar con el gran favorito la quita. Con credibilidad te renuevan o te sube una cadena mayor.
+EN: Each month you call your network's main event: beating the bookies earns credibility; missing with a big favourite costs it. With credibility you get renewed or a bigger network signs you.
+PT: Todo mês você narra a luta principal da sua emissora: acertar contra as casas dá credibilidade; errar com o grande favorito tira. Com credibilidade renovam ou uma emissora maior te contrata.
+
+ES: La caja
+EN: The cash
+PT: O caixa
+
+ES: Es de la empresa: de ella salen bolsas, recinto, producción, oficina, equipo, personal y tu sueldo. El banco presta con intereses. Si cierra el mes con más de 20K en rojo, quiebra.
+EN: It belongs to the company: purses, venue, production, office, team, staff and your salary all come out of it. The bank lends with interest. If it ends a month more than 20K in the red, it goes bankrupt.
+PT: É da empresa: dele saem bolsas, local, produção, escritório, equipe, pessoal e seu salário. O banco empresta com juros. Se fechar o mês com mais de 20K no vermelho, quebra.
+
+ES: Fichar
+EN: Signing
+PT: Contratar
+
+ES: Firman por interés: tu prestigio frente a su nivel, tu nombre, pelear en casa y el dinero. Pagando más se ficha mejor. Tu gente (establo, representados, ojeados, ganadores de tus series) pelea para ti.
+EN: Fighters sign based on interest: your prestige against their level, your name, fighting at home and money. Pay more and you sign better. Your people (stable, clients, scouted prospects, series winners) fight for you.
+PT: Assinam por interesse: seu prestígio frente ao nível deles, seu nome, lutar em casa e o dinheiro. Pagando mais se contrata melhor. Sua gente (time, agenciados, observados, vencedores das séries) luta para você.
+
+ES: Contratos
+EN: Contracts
+PT: Contratos
+
+ES: Cada peleador firma varias peleas. Al acabar pide renovar, más si gana o tiene el cinturón; tu abogado puede hacerlo por ti. Sin pelear se enfrían y piden irse.
+EN: Each fighter signs for several fights. At the end he asks to renew, for more if he wins or holds the belt; your lawyer can do it for you. Without fights they cool off and ask to leave.
+PT: Cada lutador assina várias lutas. No fim pede para renovar, mais se vence ou tem o cinturão; seu advogado pode fazer isso por você. Sem lutar esfriam e pedem para sair.
+
+ES: Ciudades
+EN: Cities
+PT: Cidades
+
+ES: Cada ciudad tiene su público, sus precios y su comisión atlética. Fuera pagas viajes y, la primera vez, la licencia. Algunos gobiernos pagan por acogerte si tienes nombre.
+EN: Each city has its own crowd, prices and athletic commission. Abroad you pay travel and, the first time, the license. Some governments pay to host you if you have a name.
+PT: Cada cidade tem seu público, seus preços e sua comissão atlética. Fora você paga viagens e, na primeira vez, a licença. Alguns governos pagam para te receber se você tem nome.
+
+ES: Tele, PPV y marcas
+EN: TV, PPV and brands
+PT: TV, PPV e marcas
+
+ES: Llegan con el prestigio. La tele paga por evento y exige un número al año; con una plataforma o una gran cadena, tus grandes noches van en PPV.
+EN: They come with prestige. TV pays per event and requires a number per year; with a platform or a major network, your big nights go on PPV.
+PT: Chegam com o prestígio. A TV paga por evento e exige um número por ano; com uma plataforma ou uma grande emissora, suas grandes noites vão em PPV.
+
+ES: Series de aspirantes
+EN: Contender series
+PT: Série de aspirantes
+
+ES: Veladas baratas de promesas sin contrato: los que ganan quieren firmar contigo.
+EN: Cheap nights of unsigned prospects: the winners want to sign with you.
+PT: Noites baratas de promessas sem contrato: quem vence quer assinar com você.
+
+ES: Crecer
+EN: Growing
+PT: Crescer
+
+ES: El prestigio sube llenando recintos, con la tele, el PPV, los cinturones y las guerras; las grandes vendrán a por tus estrellas. Con años y cabeza, puedes superar a la UFA.
+EN: Prestige rises by filling venues, with TV, PPV, belts and wars; the big promotions will come for your stars. With years and good sense, you can overtake the UFA.
+PT: O prestígio sobe lotando locais, com TV, PPV, cinturões e guerras; as grandes virão atrás das suas estrelas. Com anos e cabeça, você pode superar a UFA.
+
+ES: Ofertas y bolsas
+EN: Offers and purses
+PT: Ofertas e bolsas
+
+ES: A tus representados les llegan ofertas (o las buscas tú). Pedir más puede subir la bolsa o hacer que la retiren. La pelea se disputa en su mes y cobras tu comisión.
+EN: Your clients get offers (or you look for them). Asking for more can raise the purse or get the offer pulled. The fight happens in its month and you collect your commission.
+PT: Seus agenciados recebem ofertas (ou você busca). Pedir mais pode subir a bolsa ou fazer a oferta ser retirada. A luta acontece no mês dela e você recebe sua comissão.
+
+ES: Hacer carrera
+EN: Building careers
+PT: Fazer carreira
+
+ES: Campaña por el título para un top 3, patrocinadores, campamentos de élite, rondas de medios y buscarles una promotora mayor.
+EN: Title campaigns for a top 3 fighter, sponsors, elite camps, media tours and finding them a bigger promotion.
+PT: Campanha pelo título para um top 3, patrocinadores, camps de elite, rodadas de mídia e buscar uma promotora maior.
+
+ES: Que estén contentos
+EN: Keep them happy
+PT: Mantê-los satisfeitos
+
+ES: Sin pelear se enfrían. Al acabar el contrato renuevan si están contentos; si no, otra agencia se los lleva.
+EN: Without fights they cool off. When the contract ends they renew if they're happy; if not, another agency takes them.
+PT: Sem lutar esfriam. No fim do contrato renovam se estão satisfeitos; senão, outra agência os leva.
+
+ES: Ojear
+EN: Scouting
+PT: Observar
+
+ES: Viaja a ojear o pon ojeadores fijos: te mandan promesas con su techo estimado.
+EN: Travel to scout or set up resident scouts: they send you prospects with an estimated ceiling.
+PT: Viaje para observar ou ponha olheiros fixos: eles mandam promessas com o teto estimado.

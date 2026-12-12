@@ -1,11 +1,11 @@
 {
-    "name": "mma_manager",
-    "short_name": "mma_manager",
+    "name": "BeStar MMA",
+    "short_name": "BeStar MMA",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#07080A",
+    "theme_color": "#07080A",
+    "description": "Dirige la carrera de un luchador de MMA, del amateur al cinturón.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

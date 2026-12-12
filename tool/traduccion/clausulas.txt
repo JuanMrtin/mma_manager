@@ -1,0 +1,176 @@
+
+ES: ropa y equipamiento
+EN: clothing and gear
+PT: roupa e equipamento
+
+ES: bebidas
+EN: drinks
+PT: bebidas
+
+ES: suplementos
+EN: supplements
+PT: suplementos
+
+ES: tecnología
+EN: technology
+PT: tecnologia
+
+ES: motor
+EN: motoring
+PT: automóveis
+
+ES: comercio local
+EN: local business
+PT: comércio local
+
+ES: otros
+EN: others
+PT: outros
+
+ES: Prima de ${0} por cada victoria
+EN: ${0} bonus for every win
+PT: Bônus de ${0} por cada vitória
+
+ES: Prima de ${0} si acabas antes del límite
+EN: ${0} bonus if you finish inside the distance
+PT: Bônus de ${0} se finalizar antes do limite
+
+ES: Te descuentan ${0} por cada derrota
+EN: ${0} deducted for every loss
+PT: Descontam ${0} por cada derrota
+
+ES: Exclusividad: ninguna otra marca de {0}
+EN: Exclusivity: no other {0} brand
+PT: Exclusividade: nenhuma outra marca de {0}
+
+ES: {0} publicaciones al mes en tus redes
+EN: {0} posts a month on your socials
+PT: {0} publicações por mês nas suas redes
+
+ES: {0} {1} al mes con la marca (cansan)
+EN: {0} {1} a month with the brand (tiring)
+PT: {0} {1} por mês com a marca (cansam)
+
+ES: evento
+EN: event
+PT: evento
+
+ES: eventos
+EN: events
+PT: eventos
+
+ES: Cláusula moral: tras un escándalo rescinde y reclama ${0}
+EN: Morality clause: after a scandal they terminate and claim ${0}
+PT: Cláusula moral: depois de um escândalo rescinde e cobra ${0}
+
+ES: Rendimiento: con {0} derrotas seguidas puede irse
+EN: Performance: after {0} straight losses they can leave
+PT: Rendimento: com {0} derrotas seguidas pode sair
+
+ES: Prima de ${0} por cada victoria de tu establo
+EN: ${0} bonus for every win by your stable
+PT: Bônus de ${0} por cada vitória do seu estábulo
+
+ES: Letra pequeña:
+EN: Fine print:
+PT: Letras miúdas:
+
+ES: Prima de ${0} por cada victoria.
+EN: ${0} bonus for every win.
+PT: Bônus de ${0} por cada vitória.
+
+ES: Prima de ${0} si acabas antes del límite.
+EN: ${0} bonus if you finish inside the distance.
+PT: Bônus de ${0} se finalizar antes do limite.
+
+ES: Te descuentan ${0} por cada derrota.
+EN: ${0} deducted for every loss.
+PT: Descontam ${0} por cada derrota.
+
+ES: Exclusividad: ninguna otra marca de {0}.
+EN: Exclusivity: no other {0} brand.
+PT: Exclusividade: nenhuma outra marca de {0}.
+
+ES: {0} publicaciones al mes en tus redes.
+EN: {0} posts a month on your socials.
+PT: {0} publicações por mês nas suas redes.
+
+ES: {0} {1} al mes con la marca (cansan).
+EN: {0} {1} a month with the brand (tiring).
+PT: {0} {1} por mês com a marca (cansam).
+
+ES: Cláusula moral: tras un escándalo rescinde y reclama ${0}.
+EN: Morality clause: after a scandal they terminate and claim ${0}.
+PT: Cláusula moral: depois de um escândalo rescinde e cobra ${0}.
+
+ES: Rendimiento: con {0} derrotas seguidas puede irse.
+EN: Performance: after {0} straight losses they can leave.
+PT: Rendimento: com {0} derrotas seguidas pode sair.
+
+ES: Prima de ${0} por cada victoria de tu establo.
+EN: ${0} bonus for every win by your stable.
+PT: Bônus de ${0} por cada vitória do seu estábulo.
+
+ES: +${0} en primas de tus marcas
+EN: +${0} in bonuses from your brands
+PT: +${0} em bônus das suas marcas
+
+ES: -${0} de rebaja por la derrota
+EN: -${0} deducted for the loss
+PT: -${0} de desconto pela derrota
+
+ES: {0} se va tras la mala racha
+EN: {0} leaves after the losing streak
+PT: {0} sai depois da má fase
+
+ES: Marcas: {0}.
+EN: Brands: {0}.
+PT: Marcas: {0}.
+
+ES: {0} rompe con {1} tras {2} derrotas seguidas.
+EN: {0} drops {1} after {2} straight losses.
+PT: {0} rompe com {1} depois de {2} derrotas seguidas.
+
+ES: {0} aplica la cláusula moral y rompe con {1}.
+EN: {0} invokes the morality clause and drops {1}.
+PT: {0} aplica a cláusula moral e rompe com {1}.
+
+ES: {0} {1} la cláusula moral: rescinden y reclaman ${2}.
+EN: {0} {1} the morality clause: they terminate and claim ${2}.
+PT: {0} {1} a cláusula moral: rescindem e cobram ${2}.
+
+ES: aplica
+EN: invokes
+PT: aplica
+
+ES: aplican
+EN: invoke
+PT: aplicam
+
+ES: isotónic
+EN: =
+PT: =
+
+ES: café
+EN: =
+PT: =
+
+ES: rent a car
+EN: =
+PT: =
+
+ES: aerolínea
+EN: =
+PT: =
+
+ES: equipación
+EN: =
+PT: =
+
+ES: móvil
+EN: =
+PT: =
+
+ES: cámara
+EN: =
+PT: =

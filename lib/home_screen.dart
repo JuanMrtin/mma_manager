@@ -1,14 +1,160 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderSliverFixedExtentBoxAdaptor;
 import 'manager.dart';
+import 'mesa_negociacion.dart';
+import 'negociacion.dart';
 import 'fighter.dart';
+import 'base.dart';
+import 'clausulas.dart';
+import 'equipo_tecnico.dart';
+import 'escenario.dart';
+import 'estudio.dart';
+import 'firma.dart';
+import 'nemesis.dart';
+import 'grappling.dart';
 import 'gym.dart';
 import 'league.dart';
 import 'agent.dart';
 import 'shop.dart';
 import 'main.dart';
 import 'fight_engine.dart';
+import 'huevos.dart';
+import 'judges.dart';
 import 'fighter_database.dart';
+import 'pesaje_screen.dart';
+import 'peso.dart';
 import 'save_game.dart';
+import 'widgets/pestana_quieta.dart';
+import 'widgets/mma_fighter_card.dart';
+import 'retirement_screen.dart';
+import 'patrimonio.dart';
+import 'despues_screen.dart';
+import 'noche.dart';
+import 'noche_screen.dart';
+import 'despues.dart';
+import 'name_overrides.dart';
+import 'premios.dart';
+import 'objetivos.dart';
+import 'deberes.dart';
+import 'llegada.dart';
+import 'records.dart';
+import 'actuacion.dart';
+import 'widgets/informe_rival.dart';
+import 'hitos.dart';
+import 'cartelera.dart';
+import 'entrevista.dart';
+import 'vida.dart';
+import 'campamento.dart';
+import 'pronostico.dart';
+import 'momentos.dart';
+import 'widgets/resumen_animado.dart';
+import 'entrenadores_rivales.dart';
+import 'rueda_prensa.dart';
+import 'app_lang.dart';
+import 'phone/perfil_redes.dart';
+import 'phone/phone_hub_screen.dart';
+import 'sfx_service.dart';
+import 'app_prefs.dart';
+import 'theme/app_theme.dart';
+import 'theme/marca.dart';
+import 'theme/promo_skin.dart';
+import 'widgets/anim.dart';
+import 'widgets/aviso_movil.dart';
+import 'widgets/confetti_overlay.dart';
+import 'widgets/desplazar.dart';
+import 'widgets/gala_screen.dart';
+import 'widgets/glow_bar.dart';
+import 'widgets/grafica_evolucion.dart';
+import 'widgets/grafica_peso.dart';
+import 'widgets/kit.dart';
+import 'widgets/minijuegos.dart';
+import 'widgets/prensa_ui.dart';
+import 'prensa.dart';
+import 'mente.dart';
+import 'lesion_pelea.dart';
+import 'estadisticas.dart';
+import 'pospelea.dart';
+import 'widgets/pospelea_ui.dart';
+import 'widgets/prepelea_ui.dart';
+import 'widgets/desarrollo_ui.dart';
+import 'widgets/tu_gimnasio_ui.dart';
+import 'desarrollo.dart';
+import 'grand_prix.dart';
+import 'reality.dart';
+import 'boxeo.dart';
+import 'elegir_pupilo_screen.dart';
+import 'career_legacy.dart';
+import 'entrenador.dart';
+import 'nacional.dart';
+import 'reglas.dart';
+import 'plan_de_pelea.dart';
+import 'favoritos.dart';
+import 'nacionalidad.dart';
+import 'realismo.dart';
+import 'sede.dart';
+import 'medios.dart';
+import 'establo.dart';
+import 'entrenador_pro.dart';
+import 'widgets/selector_de_rol.dart';
+import 'phone/apps_de_oficio.dart';
+import 'phone/app_buzon.dart';
+import 'phone/app_mensajes.dart';
+import 'phone/app_prensa.dart';
+import 'phone/app_tubo.dart';
+import 'widgets/canal_ui.dart';
+import 'widgets/imagenes_apps.dart';
+import 'phone/apps_utiles.dart';
+import 'phone/estilo_apps.dart';
+import 'world_sim.dart' show puedePelear, CombateDeContender, nivelDe;
+import 'widgets/rueda_prensa_screen.dart';
+import 'widgets/tarjeta_oficial.dart';
+import 'traduccion/traducir.dart';
+import 'anuncios.dart';
+import 'compras.dart';
+import 'cuerpo.dart';
+import 'campamento_de_elite.dart';
+import 'tienda_screen.dart';
+import 'tutorial.dart';
+import 'widgets/tutorial_ui.dart';
+import 'widgets/tx.dart';
+
+part 'home/marco.dart';
+part 'home/tab_inicio.dart';
+part 'home/tab_peleador.dart';
+part 'home/tab_establo.dart';
+part 'home/inicio_entrenador.dart';
+part 'home/tab_gym.dart';
+part 'home/tab_ranking.dart';
+part 'home/tarjetas.dart';
+part 'home/resultado.dart';
+part 'home/prepelea.dart';
+part 'home/desarrollo.dart';
+part 'home/tu_gimnasio.dart';
+part 'home/gimnasio_entrenador.dart';
+part 'home/movil.dart';
+part 'home/app_patrimonio.dart';
+IconData facilityIconData(String iconName) {
+  switch (iconName) {
+    case 'sports_mma':        return Icons.sports_mma;
+    case 'crop_square':       return Icons.crop_square;
+    case 'fitness_center':    return Icons.fitness_center;
+    case 'self_improvement':  return Icons.self_improvement;
+    case 'hexagon':           return Icons.hexagon;
+    case 'accessibility_new': return Icons.accessibility_new;
+    case 'directions_run':    return Icons.directions_run;
+    case 'sports_gymnastics': return Icons.sports_gymnastics;
+    case 'stadium':           return Icons.stadium;
+    case 'ac_unit':           return Icons.ac_unit;
+    case 'local_hospital':    return Icons.local_hospital;
+    case 'severe_cold':       return Icons.severe_cold;
+    case 'hot_tub':           return Icons.hot_tub;
+    case 'videocam':          return Icons.videocam;
+    case 'science':           return Icons.science;
+    case 'landscape':         return Icons.landscape;
+    default:                  return Icons.build;
+  }
+}
 
 class HomeScreen extends StatefulWidget {
   final Manager manager;
@@ -22,42 +168,301 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
-  late List<Fighter> globalFighters;
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   int _selectedIndex = 0;
 
+  /// Con la pantalla de pelea abierta el peleador lleva los bonus de estilo
+  /// puestos: ahí no se guarda.
+  bool _enPelea = false;
+
+  /// Cada cambio de estado se avisa aquí: las apps del móvil viven en otra ruta
+  /// y necesitan repintarse con las mismas acciones que la pantalla principal.
+  final ValueNotifier<int> _revision = ValueNotifier(0);
+
+  /// Las veces que solo se ha cambiado de pestaña. [_revision] menos esto es
+  /// lo que ha cambiado de verdad: si no ha cambiado nada, la pestaña que
+  /// vuelve a verse no se rehace (PestanaQuieta).
+  int _soloPestana = 0;
+
+  /// Las veces que se ha vuelto a la carrera desde otra pantalla (el móvil, la
+  /// tienda, un diálogo): lo de encima puede haber tocado la partida sin pasar
+  /// por aquí, y la pestaña que se ve se rehace al volver.
+  int _vueltas = 0;
+  bool _arriba = true;
+  int get _datos => _revision.value - _soloPestana + _vueltas;
+
+  @override
+  void setState(VoidCallback fn) {
+    super.setState(fn);
+    _revision.value++;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _quizaPaseDelTutorial());
+  }
+
+  // ── El tutorial guiado (lib/tutorial.dart) ──
+
+  /// Se puede repetir la última derrota (lib/tienda_screen.dart).
+  bool _haySegunda = false;
+
+  /// Asentando la pelea: el Inicio está debajo, pero no es lo que toca ver.
+  bool _asentando = false;
+
+  bool get _inicioALaVista => mounted && !_enPelea && !_asentando && (ModalRoute.of(context)?.isCurrent ?? true);
+
+  void _alCambiarElTutorial() {
+    if (!mounted) return;
+    super.setState(() {});
+    WidgetsBinding.instance.addPostFrameCallback((_) => _quizaPaseDelTutorial());
+  }
+
+  void _alPedirPestana() {
+    final int? i = Tutorial.instancia.pestanaPedida.value;
+    if (i == null || !mounted) return;
+    Tutorial.instancia.pestanaPedida.value = null;
+    if (i != _selectedIndex) _onItemTapped(i);
+  }
+
+  /// El tutorial sale solo en la primera carrera, cuando el Inicio es ya lo que
+  /// se ve (no mientras la creación sigue por encima).
+  void _quizaTutorial([int intento = 0]) {
+    if (!mounted || intento > 40 || Tutorial.instancia.activo || !widget.manager.carreraNueva) return;
+    if (!_inicioALaVista) {
+      Future.delayed(const Duration(milliseconds: 200), () => _quizaTutorial(intento + 1));
+      return;
+    }
+    widget.manager.carreraNueva = false;
+    if (!AppPrefs.tutorialVisto) Tutorial.instancia.empezar(FaseTutorial.inicio);
+  }
+
+  /// Lo que se explica en vivo, la primera vez que pasa: el suceso, el
+  /// campamento, y el pesaje con la pelea.
+  void _quizaPaseDelTutorial() {
+    if (!mounted || Tutorial.instancia.activo || !AppPrefs.tutorialVisto) return;
+    if (_selectedIndex != 0 || !_inicioALaVista) return;
+    final m = widget.manager;
+    if (m.pendingEvent != null) {
+      Tutorial.instancia.quizaPase(FaseTutorial.evento);
+      return;
+    }
+    final s = m.scheduledFight;
+    if (s == null || _resultadoTexto.isNotEmpty || m.clausulaPendiente) return;
+    if (m.weeksUntilFight() > 0) {
+      Tutorial.instancia.quizaPase(FaseTutorial.campamento);
+    } else if (!s.boxeo && m.algoDeHoy == AlgoDeHoy.peleaPropia) {
+      Tutorial.instancia.quizaPase(FaseTutorial.pesaje);
+    }
+  }
+
+  /// Desde Ajustes, dentro del móvil: se guarda el móvil y empieza.
+  void _repetirTutorial() {
+    Navigator.of(context, rootNavigator: true).popUntil((r) => r == ModalRoute.of(context) || r.isFirst);
+    Tutorial.instancia.repetir();
+  }
+
+  /// `setState` para las extensiones de `home/`.
+  void _recarga(VoidCallback fn) => setState(fn);
+
+  /// Lo elegido para entrenar en el gimnasio. Marcar una casilla rehacía la
+  /// pantalla entera (barras, pestaña y todo); ahora solo lo que lo enseña: la
+  /// lista, su contador y la barra de abajo. El resto se entera por [_revision]
+  /// (el tutorial, el móvil y el Inicio cuando vuelva a verse).
+  final ValueNotifier<int> _seleccion = ValueNotifier(0);
+
+  void _cambiarSeleccion(VoidCallback fn) {
+    fn();
+    _seleccion.value++;
+    _revision.value++;
+  }
+
+  /// La interfaz viste los colores de la promotora del jugador.
+  void _actualizarPiel() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) PromoSkin.setLeague(widget.manager.ligaDelJugador?.acronym);
+    });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    Tutorial.instancia
+      ..removeListener(_alCambiarElTutorial)
+      ..soltar(_revision);
+    Tutorial.instancia.pestanaPedida.removeListener(_alPedirPestana);
+    _revision.dispose();
+    _seleccion.dispose();
+    for (final c in _desliza) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  /// Al salir de la app se guarda todo, también el mundo, que normalmente se
+  /// escribe solo de vez en cuando.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState estado) {
+    if (_enPelea) return;
+    if (estado == AppLifecycleState.paused || estado == AppLifecycleState.detached) {
+      widget.manager.pedirGuardadoDelMundo();
+      _autoSave();
+    }
+  }
+
+  /// La última noticia que ya pudo bajar como aviso.
+  late String? _ultimoAviso = widget.manager.socialNewsFeed.firstOrNull;
+
   // --- NUEVO SISTEMA DE ENTRENAMIENTO ---
   // Hasta 2 sub-habilidades seleccionadas para entrenar en la semana normal
-  Set<String> _selectedSubSkills = {};
+  Set<String> get _selectedSubSkills => widget.manager.selectedTrainSkills;
 
   // Estado del training camp semana a semana
   String _campAction = 'train'; // 'train' | 'sparring' | 'rest'
-  Set<String> _campTrainSubSkills = {kJab}; // Hasta 3 habilidades en camp
+
+  /// El rival cuyo estudio completo se ha abierto con un anuncio: queda abierto
+  /// hasta la pelea (home/prepelea.dart).
+  String? _fichaDelRivalVista;
+  Set<String> get _campTrainSubSkills => widget.manager.campTrainSkills;
   SparringPartner? _campSparringPartner;
 
-  // Flag para evitar que el diálogo de corte de peso se repita tras la pelea
-  bool _weighInDone = false;
+  // Modificadores de estilo aplicados temporalmente durante el combate
+  final Map<String, int> _savedStyleStats = {};
+
+  void _applyStyleBoosts(Fighter f) {
+    _savedStyleStats.clear();
+    f.fightingStyle.fightModifiers.forEach((key, delta) {
+      switch (key) {
+        case 'striking':        _savedStyleStats['striking'] = f.striking;               f.striking        = (f.striking + delta).clamp(1, 99); break;
+        case 'grappling':       _savedStyleStats['grappling'] = f.grappling;             f.grappling       = (f.grappling + delta).clamp(1, 99); break;
+        case 'submissions':     _savedStyleStats['submissions'] = f.submissions;         f.submissions     = (f.submissions + delta).clamp(1, 99); break;
+        case 'takedownDefense': _savedStyleStats['takedownDefense'] = f.takedownDefense; f.takedownDefense = (f.takedownDefense + delta).clamp(1, 99); break;
+        case 'power':           _savedStyleStats['power'] = f.power;                     f.power           = (f.power + delta).clamp(1, 99); break;
+        case 'cardio':          _savedStyleStats['cardio'] = f.cardio;                   f.cardio          = (f.cardio + delta).clamp(1, 99); break;
+        case 'chin':            _savedStyleStats['chin'] = f.chin;                       f.chin            = (f.chin + delta).clamp(1, 99); break;
+        case 'fightIq':         _savedStyleStats['fightIq'] = f.fightIq;                 f.fightIq         = (f.fightIq + delta).clamp(1, 99); break;
+      }
+    });
+  }
+
+  void _revertStyleBoosts(Fighter f) {
+    _savedStyleStats.forEach((key, val) {
+      switch (key) {
+        case 'striking':        f.striking        = val; break;
+        case 'grappling':       f.grappling       = val; break;
+        case 'submissions':     f.submissions     = val; break;
+        case 'takedownDefense': f.takedownDefense = val; break;
+        case 'power':           f.power           = val; break;
+        case 'cardio':          f.cardio          = val; break;
+        case 'chin':            f.chin            = val; break;
+        case 'fightIq':         f.fightIq         = val; break;
+      }
+    });
+    _savedStyleStats.clear();
+  }
+
+  bool _showMoneyAdCard = false;
+  String _moneyAdMsg = '';
 
   // Ranking tab: liga seleccionada
   League? _selectedRankLeague;
 
-  // Social tab: controlador del campo de texto
-  final TextEditingController _socialController = TextEditingController();
+  // Social tab: menciones descartadas en esta sesión (no borran el feed, solo ocultan el panel)
+  final Set<SocialPost> _dismissedMentions = {}; // índice de mención activa en el panel
 
   @override
   void initState() {
     super.initState();
 
-    if (widget.manager.currentGym == null) {
-      widget.manager.currentGym = availableGyms.last;
+    // Red de seguridad para partidas guardadas sin gimnasio: las nuevas ya lo
+    // reciben en el constructor de Manager. Antes esto asignaba
+    // availableGyms.last = XTREME COUTURE ($7.000/mes, minReputation 90), que
+    // arruinaba al jugador en dos meses sin que hubiera hecho nada.
+    // Si tienes gimnasio propio, currentGym es null a propósito (save_game lo
+    // anula al cargar). No asignar aquí uno de alquiler: advanceWeek() cobra
+    // currentGym Y playerGym, así que pagarías las dos cuotas.
+    if (widget.manager.currentGym == null && widget.manager.playerGym == null) {
+      widget.manager.currentGym = starterGym;
     }
 
-    globalFighters = generateDatabase();
-    widget.manager.initGlobalFighters(globalFighters);
+    // Entrenando, el principal tiene siempre su plan de la semana.
+    widget.manager.asegurarPlanDelPrincipal();
+
+    // Garantizar que campTrainSkills tiene al menos una selección por defecto
+    if (widget.manager.campTrainSkills.isEmpty) {
+      widget.manager.campTrainSkills.add(kJab);
+    }
+
+    // Renombrados del jugador: se aplican a la base recién generada, antes de
+    // que el Manager la reparta por ligas. A partir de aquí el resto del
+    // juego lee los nombres como siempre y no sabe que esto existe.
+    if (widget.manager.tieneMundo) {
+      // Partida cargada: el mundo ya viene con sus años vividos. Lo que la
+      // partida recuerda por nombre se renombra con él.
+      // Lo que se añadió a la base después de empezar la partida (altas y
+      // mudanzas, lib/novedades_base.dart), una sola vez.
+      widget.manager.aplicarNovedadesDeLaBase();
+      // Una partida de cuando el mínimo por división era 18 se amplía.
+      widget.manager.rellenarPlantillas();
+      widget.manager.renombrarPeleadores(
+          NameOverrides.aplicarAPeleadores(widget.manager.mundo));
+    } else {
+      // La base ya sale con los nombres que se ven (editor y paquetes).
+      final List<Fighter> base = generateDatabase();
+      // El peleador del jugador no está dos veces en el mundo: si ha elegido
+      // uno que ya existe (o se ha puesto su nombre), sale de la base.
+      base.removeWhere((f) => f.name == widget.manager.currentFighter.name);
+      widget.manager.initGlobalFighters(base);
+      widget.manager.marcarNovedadesAlDia();
+      widget.manager.rellenarPlantillas();
+      widget.manager.ponerMundoAlDia();
+      // Si es uno que ya existía, conserva su número en el ranking.
+      widget.manager.respetarPuestoDelJugador();
+    }
+
+    // Quien ya entrena (también en partidas de antes) tiene el modo abierto.
+    if (widget.manager.entrenador != null) AppPrefs.desbloquearModoEntrenador();
+    // La primera vez que se entra entrenando, la guía del entrenador se abre
+    // sola. Si es la primera carrera sale el tutorial guiado, que ya es para
+    // entrenadores, y la guía queda en el móvil.
+    final bool conTutorial = widget.manager.carreraNueva && !AppPrefs.tutorialVisto;
+    if (widget.manager.entrenando && !widget.manager.guiaEntrenadorVista) {
+      widget.manager.guiaEntrenadorVista = true;
+      if (!conTutorial) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _abrirMovil(app: 'guia');
+        });
+      }
+    }
+    Tutorial.instancia
+      ..adjuntar(widget.manager, _revision, inicioALaVista: () => _inicioALaVista)
+      ..addListener(_alCambiarElTutorial);
+    Tutorial.instancia.pestanaPedida.addListener(_alPedirPestana);
+    Tutorial.instancia.pestanaActual.value = _selectedIndex;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _quizaTutorial();
+      _quizaPaseDelTutorial();
+    });
 
     // Inicializar sub-habilidades del peleador del jugador
     widget.manager.currentFighter.initSubSkills();
+    _actualizarPiel();
+
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _revisarPeleaInterrumpida());
+    SaveGame.haySegundaOportunidad().then((hay) {
+      if (mounted && hay) setState(() => _haySegunda = true);
+    });
+
+    // Guardar nada mas arrancar la carrera. Sin esto, un jugador que crea el
+    // peleador y cierra la app antes de su primera accion pierde la partida
+    // entera: el autoguardado solo corria al entrenar, pelear o retirarse.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _autoSave();
+    });
+
+    // Si la partida se carga con un evento u oferta pendiente, sacarlo como
+    // popup nada más entrar en vez de dejarlo escondido en el scroll.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _showNotifPopups();
+    });
   }
 
   /// Guarda automáticamente el estado del juego.
@@ -65,10 +470,89 @@ class _HomeScreenState extends State<HomeScreen> {
     await SaveGame.save(widget.manager);
   }
 
+  bool _guardadoEnCola = false;
+
+  /// El guardado de cada acción, justo después de pintar su respuesta. Antes
+  /// iba delante: pasar la partida a texto retrasaba el fotograma, y cada
+  /// botón tardaba en responder. Varias acciones en el mismo fotograma se
+  /// guardan una vez.
+  void _guardarTrasPintar() {
+    if (_guardadoEnCola) return;
+    _guardadoEnCola = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _guardadoEnCola = false;
+      // Aunque la pantalla ya no esté: la partida sigue siendo la misma.
+      _autoSave();
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
+  /// Lo que se desliza de cada pestaña.
+  final List<ScrollController> _desliza = List.generate(4, (_) => ScrollController());
+
+  /// Tu fila en el ranking.
+  final GlobalKey _miFila = GlobalKey();
+  final GlobalKey _listaRanking = GlobalKey();
+
+  /// Lo que hay que decidir en el Inicio, para notar cuándo cambia.
+  String? _porDecidir;
+
+  /// Lo que para la partida hasta que lo leas o lo decidas.
+  bool get _paradoEnInicio {
+    final m = widget.manager;
+    return m.pendingEvent != null ||
+        _resultadoTexto.isNotEmpty ||
+        m.clausulaPendiente ||
+        (m.scheduledFight != null && m.weeksUntilFight() <= 0);
+  }
+
+  /// Si acaba de llegar algo que decidir (o se acaba de resolver), el Inicio se
+  /// pone arriba, que es donde sale. Si para la partida y estás en otra pestaña,
+  /// te lleva.
+  void _llevarALoQueToca() {
+    final m = widget.manager;
+    final String ahora = [
+      m.pendingEvent?.title,
+      _resultadoTexto,
+      m.clausulaPendiente,
+      identityHashCode(m.currentLeagueOffer),
+      m.currentOffer?.opponent.name,
+      identityHashCode(m.pendingAgentOffer),
+      identityHashCode(m.pendingAgentRenewalOffer),
+      m.scheduledFight?.opponent.name,
+      m.scheduledFight != null && m.weeksUntilFight() <= 0,
+    ].join('|');
+    final String? antes = _porDecidir;
+    _porDecidir = ahora;
+    if (antes == null || antes == ahora || Tutorial.instancia.activo) return;
+    final bool cambia = _selectedIndex != 0 && _paradoEnInicio;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (cambia && _selectedIndex != 0) {
+        _soloPestana++;
+        setState(() => _selectedIndex = 0);
+        Tutorial.instancia.pestanaActual.value = 0;
+      }
+      alPrincipio(_desliza[0], context);
+    });
+  }
+
   void _onItemTapped(int index) {
+    // La que ya está puesta: al principio de la página.
+    if (index == _selectedIndex) alPrincipio(_desliza[index], context);
+    _soloPestana++;
     setState(() {
       _selectedIndex = index;
     });
+    Tutorial.instancia.pestanaActual.value = index;
+    sfx(Sfx.select);
+    Haptics.seleccion();
+  }
+
+  void _marcarMencionesVistas() {
+    final f = widget.manager.currentFighter;
+    _dismissedMentions.addAll(widget.manager.socialFeed
+        .where((p) => !p.isPlayer && p.content.contains(f.name)));
   }
 
   // ==========================================================================
@@ -80,19 +564,7 @@ class _HomeScreenState extends State<HomeScreen> {
       int weeksLeft = m.weeksUntilFight();
       if (m.injuredWeeks >= weeksLeft && weeksLeft > 0) {
         m.scheduledFight = null;
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(
-                'COMBATE CANCELADO POR LESIÓN. Los médicos han retirado tu licencia para esta pelea.',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-              backgroundColor: Colors.deepOrange,
-              duration: Duration(seconds: 5),
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
-        }
+        if (mounted) {        }
       }
     }
   }
@@ -100,397 +572,635 @@ class _HomeScreenState extends State<HomeScreen> {
   // ==========================================================================
   // --- SISTEMA DE PESAJE ANTES DEL COMBATE ---
   // ==========================================================================
+  /// A la báscula: elegir cómo dar el peso y ver qué marca.
   void _showWeighInDialog() {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: const Color(0xFF1A1A1A),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.0),
-            side: const BorderSide(color: Color(0xFFD4AF37), width: 2.0),
-          ),
-          title: const Text(
-            'BÁSCULA OFICIAL — CORTE DE PESO',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Color(0xFFD4AF37),
-              fontWeight: FontWeight.w900,
-              fontSize: 20.0,
-              letterSpacing: 1.5,
-            ),
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text(
-                'El pesaje es mañana. Elige cómo afrontarás las últimas 24 horas de deshidratación. Tu decisión marcará el combate.',
-                style: TextStyle(color: Colors.white60, fontSize: 14.0, height: 1.5),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 24.0),
-
-              // Opción 1: Corte Normal
-              _buildWeighInButton(
-                label: 'CORTE NORMAL',
-                sublabel: 'Equilibrado — sin penalizaciones',
-                color: Colors.blue[800]!,
-                icon: Icons.balance,
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  _executeWeighIn(0);
-                },
-              ),
-              const SizedBox(height: 10.0),
-
-              // Opción 2: Corte Extremo
-              _buildWeighInButton(
-                label: 'CORTE AGRESIVO',
-                sublabel: 'Mas fuerza en pelea — Cardio y Barbilla penalizados',
-                color: Colors.red[800]!,
-                icon: Icons.whatshot,
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  _executeWeighIn(1);
-                },
-              ),
-              const SizedBox(height: 10.0),
-
-              // Opción 3: Fallar Peso
-              _buildWeighInButton(
-                label: 'NO CORTAR — FALLAR PESO',
-                sublabel: 'Multa del 20% sobre la bolsa',
-                color: const Color(0xFF2C2C2C),
-                icon: Icons.money_off,
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  _executeWeighIn(2);
-                },
-              ),
-            ],
-          ),
-        );
-      },
-    );
+    if (_paraEnElMomentoClave(antesDeTuPelea: true)) return;
+    Tutorial.instancia.informar('pesaje');
+    _abrirPesaje();
   }
 
-  Widget _buildWeighInButton({
-    required String label,
-    required String sublabel,
-    required Color color,
-    required IconData icon,
-    required VoidCallback onPressed,
-  }) {
-    return Material(
-      color: color,
-      borderRadius: BorderRadius.circular(12.0),
-      child: InkWell(
-        onTap: onPressed,
-        borderRadius: BorderRadius.circular(12.0),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 14.0, horizontal: 16.0),
-          child: Row(
-            children: [
-              Icon(icon, color: Colors.white70, size: 20.0),
-              const SizedBox(width: 12.0),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(label,
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w900,
-                            fontSize: 13.0,
-                            letterSpacing: 0.8)),
-                    const SizedBox(height: 2.0),
-                    Text(sublabel,
-                        style: const TextStyle(
-                            color: Colors.white54, fontSize: 11.0)),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
+  /// [soloResultado]: ya te has pesado y quedaba algo por decidir.
+  Future<void> _abrirPesaje({bool soloResultado = false}) async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => PesajeScreen(
+        manager: widget.manager,
+        soloResultado: soloResultado,
+        hacer: (accion) {
+          String r = '';
+          _recarga(() => r = accion());
+          return r;
+        },
       ),
-    );
-  }
-
-  void _executeWeighIn(int aggressionLevel) {
-    setState(() {
-      _weighInDone = true; // Bloquear re-apertura del diálogo
-      String resultMessage =
-          widget.manager.attemptWeightCut(aggressionLevel);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            resultMessage,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0),
-          ),
-          backgroundColor: resultMessage.contains('FALLASTE')
-              ? Colors.redAccent
-              : Colors.teal,
-          duration: const Duration(seconds: 4),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-    });
-
-    // Pequeño delay para que el jugador lea el Snackbar antes de ir a pelear
-    Future.delayed(const Duration(seconds: 2), () {
-      _launchFight();
-    });
+    ));
+    if (mounted) _recarga(() {});
   }
 
   // ==========================================================================
   // --- LANZAMIENTO DEL COMBATE Y RESULTADOS ---
   // ==========================================================================
-  void _launchFight() {
-    if (widget.manager.scheduledFight == null) return;
+  bool _esPorTitulo(Fighter rival) =>
+      widget.manager.isProfessional &&
+      widget.manager.scheduledFight?.isKotsFight != true &&
+      widget.manager.esPeleaPorTitulo(rival);
 
-    Fighter player = widget.manager.currentFighter;
-    Fighter opponent = widget.manager.scheduledFight!.opponent;
+  void _launchFight() {
+    final m = widget.manager;
+    if (m.scheduledFight == null) return;
+    if (_paraEnElMomentoClave(antesDeTuPelea: true)) return;
+    if (m.scheduledFight!.boxeo) {
+      _nocheDeBoxeo();
+      return;
+    }
+
+    final Fighter player = m.currentFighter;
+    final Fighter opponent = m.scheduledFight!.opponent;
+    final int asaltos = m.asaltosDe(opponent);
+    final String cartel = m.scheduledFight!.isKotsFight
+        ? t('kotsTournament')
+        : !m.isProfessional
+            ? 'Pelea amateur'
+            : m.scheduledFight!.reality
+                ? '$kNombreReality: ${m.reality?.nombreFase ?? 'pelea'}'
+            : m.scheduledFight!.nacional
+                ? '${m.nacional?.nombre ?? 'Campeonato nacional'}: ${m.nacional?.nombreFase ?? 'pelea'}'
+            : m.scheduledFight!.superpelea
+                ? 'Superpelea: campeón de ${m.scheduledFight!.rivalLiga} contra campeón'
+            : _esPorTitulo(opponent)
+                ? 'Pelea por el título, a $asaltos asaltos'
+                : asaltos == 5
+                    ? '${m.eventoDeLaPelea}  ·  Combate estelar, a 5 asaltos'
+                    : '${m.eventoDeLaPelea}  ·  ${nombreDePosicion(m.posicionDe(opponent))}';
+
+    SaveGame.recordarAntesDeLaPelea(m); // por si hace falta una segunda oportunidad
+    _applyStyleBoosts(player); // Activa bonus de estilo durante el combate
+    m.prepararRival(); // sus dudas, si le noquearon hace poco
+    _enPelea = true;
 
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => FightScreen(
           playerFighter: player,
+          momentosEnVideo: true,
           opponentFighter: opponent,
+          cornerman: m.esquinaDeLaPelea,
+          referee: m.assignedReferee,
+          cartel: cartel,
+          asaltos: asaltos,
+          pesos: m.pesaje == null ? null : (tu: m.pesaje!.jaula, rival: m.pesaje!.rivalJaula),
+          alSonarCampana: () {
+            SaveGame.tomarLaFotoYa();
+            SaveGame.marcarPelea(true);
+          },
+          alTerminar: (e) => SaveGame.guardarDesenlace(e.desenlace(player)),
+          lugar: m.scheduledFight!.isKotsFight ? null : m.scheduledFight!.sede?.ciudad,
+          localia: m.localiaDeLaPelea,
+          castigoFormaA: m.castigoFormaJugador,
+          castigoFormaB: m.castigoFormaRival,
+          reglas: m.reglasDeLaPelea,
+          obediencia: m.obedienciaDelPupilo,
+          entrenador: m.entrenando ? m.entrenador!.nombre : null,
+          entrenadorRival: m.isProfessional ? m.entrenadorDelRival(opponent).nombre : null,
+          nerviosA: m.nerviosDeTuNoche,
+          nerviosB: m.nerviosDelRival,
+          factorLesiones: m.opciones.factorLesiones,
+          intensidad: m.intensidadDeLaPelea,
         ),
       ),
-    ).then((resultEngine) {
-      if (resultEngine != null &&
-          resultEngine is FightEngine &&
-          resultEngine.isFinished) {
-        // MOSTRAR RESULTADOS AL FINALIZAR COMBATE
-        showDialog(
-          context: context,
-          barrierDismissible: false,
-          builder: (BuildContext context) {
-            final bool playerWon =
-                resultEngine.fightWinner?.name == player.name;
-            final bool isDraw = resultEngine.winMethod == 'DRAW';
-
-            return AlertDialog(
-              backgroundColor: const Color(0xFF1A1A1A),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20.0),
-                side: BorderSide(
-                  color: isDraw
-                      ? Colors.grey
-                      : (playerWon
-                          ? const Color(0xFFD4AF37)
-                          : Colors.redAccent),
-                  width: 2.0,
-                ),
-              ),
-              title: Column(
-                children: [
-                  Icon(
-                    isDraw
-                        ? Icons.handshake
-                        : (playerWon
-                            ? Icons.emoji_events
-                            : Icons.sentiment_very_dissatisfied),
-                    color: isDraw
-                        ? Colors.grey
-                        : (playerWon
-                            ? const Color(0xFFD4AF37)
-                            : Colors.redAccent),
-                    size: 40.0,
-                  ),
-                  const SizedBox(height: 10.0),
-                  const Text(
-                    'RESULTADO OFICIAL',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Color(0xFFD4AF37),
-                      fontWeight: FontWeight.w900,
-                      fontSize: 18.0,
-                      letterSpacing: 2.0,
-                    ),
-                  ),
-                ],
-              ),
-              content: Text(
-                resultEngine.matchResult,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 15.0,
-                  height: 1.5,
-                ),
-              ),
-              actions: [
-                Center(
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFD4AF37),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 40.0, vertical: 15.0),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0),
-                      ),
-                    ),
-                    onPressed: () => Navigator.of(context).pop(),
-                    child: const Text(
-                      'CONTINUAR',
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 1.5,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            );
-          },
-        );
-
-        setState(() {
-          final bool isAmateur = !widget.manager.isProfessional;
-          int originalContractSize = widget.manager.contractSize;
-          int basePurse = widget.manager.scheduledFight!.basePurse;
-
-          int agentFee = (basePurse *
-                  widget.manager.currentAgent.feePercentage) ~/
-              100;
-          int weightPenalty =
-              (basePurse * widget.manager.activePursePenalty) ~/ 100;
-          int finalPurse = basePurse - agentFee - weightPenalty;
-
-          final bool playerWonResult =
-              resultEngine.fightWinner?.name == player.name;
-          final bool isDrawResult = resultEngine.winMethod == 'DRAW';
-          String recordResult =
-              isDrawResult ? 'D' : (playerWonResult ? 'W' : 'L');
-
-          if (isAmateur) {
-            // ── PELEA AMATEUR: NO toca wins/losses del récord profesional ──
-            widget.manager.resolveAmateurFight(
-              playerWonResult,
-              FightRecord(
-                opponentName: opponent.name,
-                result: recordResult,
-                method: resultEngine.winMethod,
-                round: resultEngine.currentRound,
-                leagueName: widget.manager.currentLeague?.name ?? 'Amateur',
-              ),
-            );
-            widget.manager.scheduledFight = null;
-            _weighInDone = false;
-            widget.manager.advanceWeek();
-
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(playerWonResult
-                    ? '¡Victoria amateur! No cuenta en el récord profesional.'
-                    : 'Derrota amateur. Sigue aprendiendo. No cuenta en el récord.'),
-                backgroundColor:
-                    playerWonResult ? Colors.green[800] : Colors.red[800],
-                duration: const Duration(seconds: 4),
-              ),
-            );
-          } else {
-            // ── PELEA PROFESIONAL: lógica completa ──
-            widget.manager.money += finalPurse;
-            widget.manager.fightsLeftOnContract -= 1;
-
-            if (isDrawResult) {
-              player.draws++;
-              player.winStreak = 0;
-            } else if (playerWonResult) {
-              player.wins++;
-              player.winStreak++;
-              if (resultEngine.winMethod == 'KO') player.kos++;
-              if (resultEngine.winMethod == 'SUB') player.subs++;
-
-              // Perks: comprobar punto de habilidad cada 5 victorias
-              player.checkAndGrantPerkPoint();
-
-              // Robar ranking si ganas a alguien superior
-              if (opponent.rank < player.rank) {
-                int oldRank = player.rank;
-                player.rank = opponent.rank;
-                opponent.rank = oldRank == 99 ? 99 : oldRank;
-              }
-
-              // Subida de moral por victoria
-              player.morale = (player.morale + 10).clamp(0, 100);
-            } else {
-              player.losses++;
-              player.winStreak = 0;
-
-              // KO recibido: daño permanente
-              if (resultEngine.winMethod == 'KO') {
-                player.takePermanentDamage(1);
-              } else if (resultEngine.winMethod == 'SUB') {
-                player.takePermanentDamage(2);
-              }
-
-              if (player.rank == 0) player.rank = 1;
-            }
-
-            // Guardar en historial profesional
-            player.history.insert(
-                0,
-                FightRecord(
-                  opponentName: opponent.name,
-                  result: recordResult,
-                  method: resultEngine.winMethod,
-                  round: resultEngine.currentRound,
-                  leagueName: widget.manager.currentLeague!.name,
-                ));
-
-            // Actualizar campeón si corresponde
-            widget.manager.checkAndUpdateChampion(playerWonResult, opponent);
-
-            // Actualizar satisfacción de la promotora
-            widget.manager.updatePromoterSatisfaction(playerWonResult, isDrawResult);
-
-            // Limpiar estado de la pelea y avanzar
-            widget.manager.scheduledFight = null;
-            _weighInDone = false; // Resetear para la próxima pelea
-            widget.manager.weeksSinceLastFight = 0;
-            widget.manager.advanceWeek();
-
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  weightPenalty > 0
-                      ? 'Bolsa: \$$basePurse  |  Agente: -\$$agentFee  |  Multa Peso: -\$$weightPenalty  |  NETO: \$$finalPurse'
-                      : 'Bolsa: \$$basePurse  |  Agente: -\$$agentFee  |  NETO: \$$finalPurse',
-                ),
-                backgroundColor: Colors.green[800],
-                duration: const Duration(seconds: 5),
-              ),
-            );
-
-            // Comprobar renovación de contrato
-            if (widget.manager.fightsLeftOnContract == 0) {
-              widget.manager.evaluateContractRenewal(originalContractSize);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    widget.manager.currentLeagueOffer != null
-                        ? 'Tienes una oferta de renovación esperando tu firma.'
-                        : 'Contrato expirado. La promotora te ha dejado libre.',
-                  ),
-                  backgroundColor: widget.manager.currentLeagueOffer != null
-                      ? Colors.purple[800]
-                      : Colors.orange[800],
-                  duration: const Duration(seconds: 5),
-                ),
-              );
-            }
-          }
-        });
-        _autoSave();
+    ).then((resultEngine) async {
+      _revertStyleBoosts(player); // Revierte los bonus de estilo después del combate
+      _enPelea = false;
+      if (!mounted) return;
+      if (resultEngine is FightEngine && resultEngine.isFinished) {
+        Tutorial.instancia.informar('fuera');
+        _asentando = true;
+        final bool perdida = !resultEngine.wonBy(player) && !resultEngine.isDraw && resultEngine.winMethod != 'NC';
+        await SaveGame.cerrarLaPelea(perdida: perdida);
+        if (!mounted) return;
+        _haySegunda = perdida && await SaveGame.haySegundaOportunidad();
+        if (!mounted) return;
+        await _asentarPelea(resultEngine, player, opponent);
+        _asentando = false;
+        Tutorial.instancia.informar('asentada');
+        if (mounted) _recarga(() {});
+      } else {
+        Tutorial.instancia.dejarParaLuego();
       }
     });
+  }
+
+  /// La noche de boxeo: se pelea en la pantalla de combate, con el mismo motor
+  /// y reglas de boxeo (aviso del jugador: "que se simule igual que la de MMA
+  /// pero con reglas de boxeo"). Después se apunta y se cuenta.
+  Future<void> _nocheDeBoxeo() async {
+    final m = widget.manager;
+    final Fighter yo = m.currentFighter;
+    final Fighter rival = m.scheduledFight!.opponent;
+    final String noche = m.nocheDeBoxeo;
+    m.prepararseParaElBoxeo();
+    _enPelea = true;
+    final Object? fin = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => FightScreen(
+          playerFighter: yo,
+          momentosEnVideo: true,
+          opponentFighter: rival,
+          cornerman: m.esquinaDeLaPelea,
+          referee: m.assignedReferee,
+          cartel: m.scheduledFight!.kick ? '$noche  ·  Kickboxing, a 3 asaltos' : '$noche  ·  Boxeo, a 12 asaltos',
+          asaltos: m.scheduledFight!.kick ? 3 : 12,
+          alSonarCampana: () {
+            SaveGame.tomarLaFotoYa();
+            SaveGame.marcarPelea(true);
+          },
+          lugar: m.scheduledFight!.sede?.ciudad,
+          obediencia: m.obedienciaDelPupilo,
+          entrenador: m.entrenando ? m.entrenador!.nombre : null,
+          nerviosA: m.nerviosDeTuNoche,
+          factorLesiones: m.opciones.factorLesiones,
+          boxeo: true,
+          kick: m.scheduledFight!.kick,
+        ),
+      ),
+    );
+    _enPelea = false;
+    if (!mounted || fin is! FightEngine || !fin.isFinished) return;
+    await _cerrarNocheDeBoxeo(m.resultadoDelBoxeo(fin), rival, noche);
+  }
+
+  /// Apunta la noche de boxeo y enseña el resultado.
+  Future<void> _cerrarNocheDeBoxeo(ResultadoBoxeo r, Fighter rival, String noche, {String? nota}) async {
+    final m = widget.manager;
+    final bool kick = m.scheduledFight?.kick ?? false;
+    late String aviso;
+    setState(() => aviso = m.resolverBoxeo(r));
+    await SaveGame.marcarPelea(false);
+    await _autoSave();
+    if (!mounted) return;
+    if (r.gano) {
+      sfx(Sfx.success);
+      Haptics.exito();
+    }
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      fullscreenDialog: true,
+      builder: (_) => PantallaBoxeo(
+          resultado: r,
+          rival: rival,
+          yo: m.currentFighter,
+          aviso: nota == null ? aviso : '$nota $aviso',
+          noche: noche,
+          kick: kick),
+    ));
+    if (mounted) setState(() {});
+  }
+
+  /// La app se cerró con una pelea en marcha. El combate no se repite: se
+  /// disputa sin el jugador, con la misma IA que usa el rival.
+  Future<void> _revisarPeleaInterrumpida() async {
+    if (!await SaveGame.hayPeleaInterrumpida() || !mounted) return;
+    final m = widget.manager;
+    final ScheduledFight? pelea = m.scheduledFight;
+    if (pelea == null) {
+      await SaveGame.marcarPelea(false);
+      return;
+    }
+
+    final Fighter yo = m.currentFighter;
+    final Fighter rival = pelea.opponent;
+
+    // La noche de boxeo se resuelve sola, con el mismo motor.
+    if (pelea.boxeo) {
+      final String noche = m.nocheDeBoxeo;
+      await _cerrarNocheDeBoxeo(m.pelearBoxeo(), rival, noche,
+          nota: 'Cerraste la app con la pelea en marcha: el combate se decidió sin ti.');
+      return;
+    }
+
+    // Si llegó a terminar, cuenta como acabó: no se vuelve a disputar.
+    final desenlace = await SaveGame.desenlaceGuardado();
+    if (!mounted) return;
+    if (desenlace != null) {
+      await _asentarPelea(FightEngine()..aplicarDesenlace(desenlace, yo, rival), yo, rival);
+      return;
+    }
+
+    _applyStyleBoosts(yo);
+    yo.resetFightStatus();
+    rival.resetFightStatus();
+    m.prepararRival();
+    final engine = FightEngine()
+      ..maxRounds = m.asaltosDe(rival)
+      ..localia = m.localiaDeLaPelea
+      ..castigoFormaA = m.castigoFormaJugador
+      ..castigoFormaB = m.castigoFormaRival
+      ..reglas = m.reglasDeLaPelea
+      ..nerviosA = m.nerviosDeTuNoche
+      ..nerviosB = m.nerviosDelRival
+      ..factorLesiones = m.opciones.factorLesiones
+      ..intensidad = m.intensidadDeLaPelea;
+    while (!engine.isFinished) {
+      engine.playNextMinute(
+        yo, engine.decidirTactica(yo, rival, esLadoA: true),
+        rival, engine.decidirTactica(rival, yo, esLadoA: false),
+        cornerA: m.esquinaDeLaPelea,
+        referee: m.assignedReferee,
+      );
+    }
+    _revertStyleBoosts(yo);
+
+    await _asentarPelea(
+      engine,
+      yo,
+      rival,
+      nota: 'Cerraste la app con la pelea en marcha: el combate se decidió sin ti.',
+    );
+  }
+
+  /// Anota en la carrera una pelea terminada y enseña el resultado.
+  Future<void> _asentarPelea(FightEngine resultEngine, Fighter player, Fighter opponent, {String? nota}) async {
+      final m = widget.manager;
+      final bool isKots = m.scheduledFight!.isKotsFight;
+      final bool isReality = m.scheduledFight!.reality;
+      final bool isNacional = m.scheduledFight!.nacional;
+      final bool isAmateur = !m.isProfessional;
+      // Hay que mirarlo aquí: al resolver la pelea los rangos ya se han movido.
+      final bool porTitulo = _esPorTitulo(opponent);
+      final bool eraCampeon = porTitulo && player.rank == 0;
+
+      final List<String> avisos = [];
+      m.pausasVividas++;
+      final int dineroAntes = m.money;
+      final int seguidoresAntes = player.socialMediaFollowers;
+      final int rangoAntes = player.rank;
+      final int rangoRival = opponent.rank;
+      final bool eraRival = m.rivals.contains(opponent.name);
+      final int bolsaBase = m.scheduledFight!.basePurse;
+      final PosicionEnCartel posicion = m.posicionDe(opponent);
+      // El tamaño de la noche y los nervios, antes de que cambie el puesto.
+      final TamanoDeNoche tamano = m.tamanoDeLaNoche;
+      final double nervios = m.nerviosDeTuNoche;
+      final int expertosConmigo = m.pronosticosContra(opponent).where((p) => p.conmigo).length;
+      final bool exhibicion = isReality && !(m.reality?.esLaFinal ?? false);
+      final String bono = isKots || isAmateur || isReality || isNacional ? '' : resultEngine.bonoDeLaNoche(player);
+      int dineroBono = 0;
+
+      // Con la versión de medida, cuánto se tarda en apuntar la pelea.
+      final Stopwatch? relojAsentar =
+          const bool.fromEnvironment('MEDIR_FOTOGRAMAS') ? (Stopwatch()..start()) : null;
+      setState(() {
+        int originalContractSize = m.contractSize;
+        int basePurse = m.scheduledFight!.basePurse;
+
+        int agentFee = (basePurse * m.currentAgent.feePercentage) ~/ 100;
+        int weightPenalty = (basePurse * m.activePursePenalty) ~/ 100;
+        int finalPurse = basePurse - agentFee - weightPenalty;
+
+        final bool playerWonResult = resultEngine.wonBy(player);
+        final bool isDrawResult = resultEngine.isDraw;
+        String recordResult = resultEngine.winMethod == 'NC'
+            ? 'NC'
+            : (isDrawResult ? 'D' : (playerWonResult ? 'W' : 'L'));
+
+        if (isKots) {
+          // ── PELEA KOTS: sin impacto en récord oficial — solo mejoras físicas ──
+          // OJO: resolveKotsFight() programa la GRAN FINAL si ganas la
+          // semifinal. Antes se hacía `scheduledFight = null` justo después,
+          // lo que borraba esa final recién creada y el torneo se quedaba
+          // colgado para siempre en la semifinal. Solo se limpia si el
+          // torneo ha terminado de verdad.
+          m.resolveKotsFight(playerWonResult, resultEngine.winMethod);
+          if (!m.isInKots) {
+            m.scheduledFight = null;
+          }
+          m.checkAchievements();
+          m.advanceWeek();
+        } else if (isNacional) {
+          // ── EL CAMPEONATO NACIONAL: oficial, pero fuera del contrato ──
+          final String texto = m.resolverPeleaNacional(
+            gano: playerWonResult && !isDrawResult,
+            empate: isDrawResult,
+            metodo: resultEngine.winMethod,
+            asalto: resultEngine.asaltoFinal,
+            rival: opponent,
+            estadisticas: resultEngine.estadisticasDe(player),
+            segundos: resultEngine.segundosDePelea,
+          );
+          if (texto.isNotEmpty) avisos.add(texto);
+        } else if (isReality) {
+          // ── EL REALITY: exhibiciones en la casa; la final, oficial ──
+          final String texto = m.resolverPeleaDelReality(
+            gano: playerWonResult && !isDrawResult,
+            metodo: resultEngine.winMethod,
+            asalto: resultEngine.asaltoFinal,
+            rival: opponent,
+            estadisticas: resultEngine.estadisticasDe(player),
+            segundos: resultEngine.segundosDePelea,
+          );
+          if (texto.isNotEmpty) avisos.add(texto);
+        } else if (isAmateur) {
+          // ── PELEA AMATEUR: NO toca wins/losses del récord profesional ──
+          m.resolveAmateurFight(
+            playerWonResult,
+            FightRecord(
+              opponentName: opponent.name,
+              result: recordResult,
+              method: resultEngine.winMethod,
+              round: resultEngine.asaltoFinal,
+              leagueName: m.currentLeague?.name ?? 'Amateur',
+              detalle: resultEngine.resumenOficial,
+              stats: resultEngine.estadisticasDe(player),
+              segundos: resultEngine.segundosDePelea,
+            ),
+          );
+          m.scheduledFight = null;
+          m.advanceWeek();
+        } else {
+          // ── PELEA PROFESIONAL ──
+          // Toda la lógica (dinero, récord, ranking, moral, historial,
+          // prensa, contrato) vive en `Manager.resolveProfessionalFight`.
+          // Estaba aquí dentro, y eso dejaba lo más importante del juego sin
+          // un solo test y hacía imposible simular una carrera sin pintar
+          // pantalla. Aquí ya solo quedan los avisos, que sí son de UI.
+          final ajuste = m.resolveProfessionalFight(
+            opponent: opponent,
+            playerWon: playerWonResult,
+            isDraw: isDrawResult,
+            winMethod: resultEngine.winMethod,
+            round: resultEngine.asaltoFinal,
+            finalPurse: finalPurse,
+            originalContractSize: originalContractSize,
+            detalle: resultEngine.resumenOficial,
+            decisionPolemica: resultEngine.decisionPolemica,
+            bono: bono,
+            segundoFinal: resultEngine.segundoFinal,
+            sobreLaBocina: resultEngine.sobreLaBocina,
+            golpesDados: resultEngine.strikesA,
+            golpesRecibidos: resultEngine.strikesB,
+            segundosDePelea: resultEngine.segundosDePelea,
+            estadisticas: resultEngine.asaltos.isEmpty && resultEngine.sigStrikesA == 0 &&
+                    resultEngine.sigStrikesB == 0
+                ? null // pelea recuperada de un cierre: no hay números de la jaula
+                : resultEngine.estadisticasDe(player),
+          );
+          dineroBono = ajuste.dineroBono;
+          final String? fiscal = m.impuestosDeLaBase(finalPurse);
+          if (fiscal != null) avisos.add(fiscal);
+
+          if (ajuste.perkUnlocked) avisos.add(t('perkUnlocked'));
+          final String? delEntrenador = m.avisoDelEntrenador;
+          if (delEntrenador != null) avisos.add(delEntrenador);
+          m.avisoDelEntrenador = null;
+          final String? suspension = ajuste.suspension;
+          if (suspension != null && suspension.isNotEmpty) avisos.add(suspension);
+          final aviso = ajuste.breakthroughNotice;
+          if (aviso != null) avisos.add(aviso);
+        }
+      });
+      // La lesión de la pelea, si la hubo: la baja empieza ahora.
+      final lesion = resultEngine.lesionDe(player);
+      if (lesion != null) {
+        final String aviso = m.lesionarseEnLaPelea(lesion);
+        avisos.insert(0, aviso);
+        setState(() {});
+      }
+      // Con qué acabó: el golpe de firma (lib/firma.dart). Cuenta en las peleas
+      // de verdad, no en las exhibiciones del reality ni en el underground.
+      if (!isKots && !exhibicion) {
+        final String? firma = m.apuntarFinal(resultEngine.armaDe(player));
+        if (firma != null) avisos.add(firma);
+        // Una noche más de rodaje (lib/escenario.dart).
+        final String? noche = m.apuntarNoche(
+            tamano: tamano, nervios: nervios, gano: resultEngine.wonBy(player) && !resultEngine.isDraw);
+        if (noche != null) avisos.add(noche);
+      }
+      // La rivalidad se calienta (lib/nemesis.dart).
+      if (!isKots && !isAmateur && !exhibicion && resultEngine.winMethod != 'NC') {
+        final String? nemesis = m.calentarTrasLaPelea(
+          rival: opponent,
+          finalizacion: isFinishMethod(resultEngine.winMethod),
+          polemica: resultEngine.decisionPolemica,
+          titulo: porTitulo,
+        );
+        if (nemesis != null) avisos.add(nemesis);
+      }
+      // La letra pequeña de las marcas: primas, rebajas y la que se va.
+      if (!isKots && !isAmateur && !exhibicion) {
+        final bool gano = resultEngine.wonBy(player) && !resultEngine.isDraw;
+        final String? marcas = m.primasDeMarcas(
+            gano: gano, finalizo: gano && isFinishMethod(resultEngine.winMethod), empate: resultEngine.isDraw);
+        if (marcas != null) avisos.add(marcas);
+      }
+      // Lo que deja la pelea para el gimnasio, y los objetivos del año.
+      if (!isKots) {
+        final String resultado = resultEngine.winMethod == 'NC'
+            ? 'NC'
+            : (resultEngine.isDraw ? 'D' : (resultEngine.wonBy(player) ? 'W' : 'L'));
+        final bool sinNumeros =
+            resultEngine.asaltos.isEmpty && resultEngine.sigStrikesA == 0 && resultEngine.sigStrikesB == 0;
+        final String? deberes = m.ponerDeberes(
+            resultado: resultado,
+            metodo: resultEngine.winMethod,
+            stats: sinNumeros ? null : resultEngine.estadisticasDe(player));
+        if (deberes != null) avisos.add(deberes);
+      }
+      // La nota de la actuación y el tirón con el público (lib/actuacion.dart).
+      ({NotaDeActuacion nota, int tironAntes, int taquilla})? calificacion;
+      if (!isKots) {
+        calificacion = m.calificarPelea(
+          resultado: resultEngine.winMethod == 'NC'
+              ? 'NC'
+              : (resultEngine.isDraw ? 'D' : (resultEngine.wonBy(player) ? 'W' : 'L')),
+          metodo: resultEngine.winMethod,
+          asalto: resultEngine.asaltoFinal,
+          maxAsaltos: resultEngine.maxRounds,
+          rival: opponent.name,
+          stats: resultEngine.asaltos.isEmpty && resultEngine.sigStrikesA == 0 && resultEngine.sigStrikesB == 0
+              ? null
+              : resultEngine.estadisticasDe(player),
+          tituloGanado: porTitulo && !eraCampeon && player.rank == 0,
+          cuentaParaTiron: !isAmateur && !exhibicion,
+          bolsa: bolsaBase,
+          posicion: posicion,
+          expertosConmigo: isAmateur || exhibicion ? null : expertosConmigo,
+        );
+      }
+      m.revisarObjetivos();
+      avisos.addAll(m.avisosDeTemporada);
+      m.avisosDeTemporada.clear();
+      final lesionRival = resultEngine.lesionDe(opponent);
+      if (lesionRival != null) {
+        m.addSocialNews('${opponent.name} sale de la pelea con ${nombreDeLaLesion(lesionRival.zona)}.');
+      }
+      if (relojAsentar != null) debugPrint('mma_MEDIDA asentar: ${relojAsentar.elapsedMilliseconds} ms');
+      await _autoSave();
+      await SaveGame.marcarPelea(false);
+      if (!mounted) return;
+
+      final bool esCampeon = player.rank == 0;
+      final _Cinturon cinturon = !porTitulo
+          ? _Cinturon.nada
+          : (eraCampeon
+              ? (esCampeon ? _Cinturon.retenido : _Cinturon.perdido)
+              : (esCampeon ? _Cinturon.ganado : _Cinturon.nada));
+
+      // Si se leen las tarjetas, suena al leer el veredicto.
+      if (resultEngine.wonBy(player) && !resultEngine.seLeenTarjetas) {
+        sfx(Sfx.success);
+        Haptics.exito();
+      }
+      await _mostrarResultado(
+        resultEngine,
+        player,
+        opponent,
+        cinturon: cinturon,
+        cobrado: m.money - dineroAntes,
+        alCobrarElBonus: isKots || isAmateur || exhibicion
+            ? null
+            : (int n) {
+                m.apuntar('Anuncios', n);
+                _autoSave();
+              },
+        alViralizar: isKots || isAmateur || exhibicion
+            ? null
+            : (int ganados) {
+                final int n = m.hacerViralElFinal(ganados);
+                _autoSave();
+                return n;
+              },
+        seguidoresGanados: player.socialMediaFollowers - seguidoresAntes,
+        rangoAntes: isKots || isAmateur || isReality || isNacional ? null : rangoAntes,
+        nota: nota,
+        bono: bono,
+        dineroBono: dineroBono,
+        actuacion: calificacion?.nota,
+        // El micrófono, si has ganado una pelea que cuenta.
+        entrevista: resultEngine.wonBy(player) && !isKots && !isAmateur && !exhibicion
+            ? (
+                rival: m.rivalParaPedir()?.name,
+                responder: (OpcionEntrevista o) {
+                  final String texto = m.responderEntrevista(o);
+                  _autoSave();
+                  return texto;
+                },
+              )
+            : null,
+        tironAntes: calificacion == null || isAmateur || exhibicion ? null : calificacion.tironAntes,
+        tironAhora: m.tiron,
+        taquilla: calificacion?.taquilla ?? 0,
+        registro: isAmateur
+            ? '${m.amateurHistory.where((r) => r.result == 'W').length}-'
+                '${m.amateurHistory.where((r) => r.result == 'L').length}'
+            : '${player.wins}-${player.losses}-${player.draws}',
+      );
+      if (!mounted) return;
+
+      if (!isKots && !isAmateur && !isReality && !isNacional) {
+        final SituacionPrensa? situacion = situacionTrasPelea(
+          polemica: resultEngine.decisionPolemica,
+          gano: resultEngine.wonBy(player),
+          empate: resultEngine.isDraw,
+          ganoTitulo: cinturon == _Cinturon.ganado,
+          perdioTitulo: cinturon == _Cinturon.perdido,
+          esRival: eraRival,
+          finalizo: isFinishMethod(resultEngine.winMethod),
+          rangoRival: rangoRival,
+          retuvoTitulo: cinturon == _Cinturon.retenido,
+          eresCampeon: player.rank == 0,
+        );
+        if (situacion != null) await _ruedaDePrensa(situacion, opponent);
+        if (!mounted) return;
+      }
+
+      for (final String aviso in avisos) {
+        avisar(context, aviso);
+      }
+
+      // Uno a pantalla completa tras ganar; tras perder no, y en las primeras
+      // peleas de la carrera tampoco.
+      if (resultEngine.wonBy(player) && m.pausasVividas > kPausasSinAnuncios) {
+        await AdService.showInterstitialIfNeeded(context);
+      }
+      if (mounted) await _abrirGala();
+  }
+
+  Future<void> _ruedaDePrensa(SituacionPrensa situacion, Fighter rival) async {
+    final m = widget.manager;
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      fullscreenDialog: true,
+      builder: (_) => RuedaPrensaScreen(
+        pregunta: preguntaPara(situacion, Random()),
+        nombreRival: rival.name,
+        alResponder: (r) => m.responderPrensa(r, rival),
+      ),
+    ));
+    if (!mounted) return;
+    setState(() {});
+    await _autoSave();
+  }
+
+  /// La gala salta en cuanto se cierra el año: los premios ya están anotados.
+  Future<void> _abrirGala() async {
+    final m = widget.manager;
+    final GalaAnual? gala = m.galaPendiente;
+    if (gala == null) return;
+    m.galaPendiente = null;
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      fullscreenDialog: true,
+      builder: (_) => GalaScreen(
+        gala: gala,
+        recompensa: gala.ganados == 0
+            ? null
+            : RecompensaUnaVez(
+                key: const Key('galaDoble'),
+                titulo: 'Premio doble',
+                descripcion: 'Los patrocinadores de la gala doblan lo que te llevas esta noche.',
+                premio: '+${fmtDinero(gala.ganados * gala.dineroPorPremio)}',
+                alCobrar: () {
+                  final int n = m.cobrarLaGalaDoble(gala);
+                  sfx(Sfx.coin);
+                  _autoSave();
+                  return '${traducir('Premio doble')}: +${fmtDinero(n)}';
+                },
+              ),
+      ),
+    ));
+    if (!mounted) return;
+    setState(() {});
+    await _autoSave();
+  }
+
+  /// Si la última noticia va de ti, baja el aviso del móvil.
+  /// Objetivos cumplidos y deberes hechos: se cuentan como aviso del móvil.
+  bool _avisarTemporada() {
+    final m = widget.manager;
+    // Con el tutorial delante no bajan avisos: se guardan para después.
+    if (Tutorial.instancia.activo) return false;
+    if (m.avisosDeTemporada.isEmpty) return false;
+    final String texto = m.avisosDeTemporada.join('\n');
+    m.avisosDeTemporada.clear();
+    mostrarAvisoMovil(
+      context,
+      app: 'Agenda',
+      icono: Icons.flag,
+      color: AppColors.gold,
+      texto: texto,
+      alTocar: () => _abrirMovil(app: 'agenda'),
+    );
+    return true;
+  }
+
+  void _avisarNoticia() {
+    final m = widget.manager;
+    if (m.socialNewsFeed.isEmpty || Tutorial.instancia.activo) return;
+    final String ultima = m.socialNewsFeed.first;
+    if (ultima == _ultimoAviso) return;
+    _ultimoAviso = ultima;
+    if (!ultima.contains(m.currentFighter.name)) return;
+    // Al buzón, sin aviso: bajaba uno en cada paso (el jugador: "que no salgan
+    // tantos").
+    m.alBuzon('Prensa', ultima, tipo: 'prensa');
+    if (mounted) setState(() {});
   }
 
   // ==========================================================================
@@ -498,2686 +1208,814 @@ class _HomeScreenState extends State<HomeScreen> {
   // ==========================================================================
 
   void _doSubSkillTraining() {
-    if (_selectedSubSkills.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Selecciona al menos 1 habilidad para entrenar.'),
-        backgroundColor: Colors.orange,
-        behavior: SnackBarBehavior.floating,
-      ));
+    if (_paraEnElMomentoClave()) return;
+    if (_selectedSubSkills.isEmpty) { return; }
+    // Si no se puede, se dice por qué: antes el botón no hacía nada.
+    final String? motivo = widget.manager.motivoParaNoEntrenar(_selectedSubSkills.toList());
+    if (motivo != null) {
+      avisar(context, motivo);
       return;
     }
     setState(() {
-      String result = widget.manager.trainSubSkills(_selectedSubSkills.toList());
+      widget.manager.trainSubSkills(_selectedSubSkills.toList());
       _checkInjuryCancelsFight();
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(result, style: const TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: result.contains('LESION') ? Colors.redAccent : Colors.teal,
-        behavior: SnackBarBehavior.floating,
-      ));
     });
-    _autoSave();
+    _postActionChecks();
+  }
+
+  /// Una sesión jugada: el minijuego decide su calidad (de ×0,7 a ×1,3).
+  /// Aviso del jugador: "minijuegos para entrenar igual que en Draft to Glory".
+  Future<void> _jugarSesion({required bool camp}) async {
+    final m = widget.manager;
+    final List<String> skills = (camp ? _campTrainSubSkills : _selectedSubSkills).toList();
+    if (skills.isEmpty || _paraEnElMomentoClave()) return;
+    final String? motivo = camp ? null : m.motivoParaNoEntrenar(skills);
+    if (motivo != null) {
+      avisar(context, motivo);
+      return;
+    }
+    final double? precision = await jugarSesion(context, minijuegoPara(skills),
+        entrenando: skills.map((k) => kSubSkillNames[k] ?? k).join(' + '));
+    if (precision == null || !mounted) return;
+    final double calidad = calidadDeSesion(precision);
+    setState(() {
+      if (camp) {
+        m.conductCampWeekTrainingMulti(skills, calidad: calidad);
+      } else {
+        m.trainSubSkills(skills, calidad: calidad);
+      }
+      _checkInjuryCancelsFight();
+    });
+    _postActionChecks();
   }
 
   void _executeCampWeek() {
+    if (_paraEnElMomentoClave()) return;
+    bool didAct = false;
     setState(() {
-      String result;
       if (_campAction == 'train') {
-        result = widget.manager.conductCampWeekTrainingMulti(_campTrainSubSkills.toList());
+        widget.manager.conductCampWeekTrainingMulti(_campTrainSubSkills.toList());
+        didAct = true;
       } else if (_campAction == 'sparring' && _campSparringPartner != null) {
-        result = widget.manager.conductCampWeekSparring(_campSparringPartner!);
+        widget.manager.conductCampWeekSparring(_campSparringPartner!);
+        didAct = true;
       } else if (_campAction == 'rest') {
-        result = widget.manager.conductCampWeekRest();
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Selecciona un sparring partner primero.'),
-          backgroundColor: Colors.orange, behavior: SnackBarBehavior.floating,
-        ));
-        return;
+        widget.manager.conductCampWeekRest();
+        didAct = true;
       }
-      _checkInjuryCancelsFight();
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(result, style: const TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: result.contains('LESION') ? Colors.redAccent
-            : result.contains('excelente') || result.contains('Mejoras') ? Colors.indigo
-            : Colors.blueGrey,
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 4),
-      ));
+      if (didAct) _checkInjuryCancelsFight();
     });
-    _autoSave();
+    if (!didAct) return;
+    _postActionChecks();
   }
 
+  /// Encadena semanas de camp hasta que haya algo que decidir de verdad.
+  ///
+  /// Un camp dura 22-35 avances (`_calculateCampWeeks`), y eso son 22-35
+  /// pulsaciones idénticas del mismo botón por pelea: el tiempo de juego es
+  /// realista, pero repetir el gesto no aporta nada. Esto lo salta sin
+  /// regalar nada —cada vuelta ejecuta la MISMA acción de camp elegida, con
+  /// sus mismas ganancias y su misma fatiga— y **se para en cuanto aparece
+  /// una decisión**: un evento, una oferta, una lesión, o la fatiga alta,
+  /// que es justo cuando el jugador querría cambiar a descansar.
+  void _skipCampWeeks() {
+    final m = widget.manager;
+    if (_campAction == 'train' && _campTrainSubSkills.isEmpty) return;
+    if (_paraEnElMomentoClave()) return;
+
+    setState(() {
+      // El tope de 40 es una red de seguridad: el camp más largo son 35.
+      for (int i = 0; i < 40; i++) {
+        if (m.isRetired) break;
+        if (m.weeksUntilFight() <= 0) break;
+        // Lo que no se salta: una pelea de los tuyos, la noche de tu evento.
+        if (m.algoDeHoy != null) break;
+        if (m.pendingEvent != null) break;
+        if (m.currentOffer != null || m.currentLeagueOffer != null) break;
+        if (m.pendingSponsorOffer != null) break;
+        if (m.pendingAgentOffer != null || m.pendingAgentRenewalOffer != null) break;
+        if (m.injuredWeeks > 0) break;
+        if (m.viajePorDecidir) break; // cuándo viajas a la pelea
+        if (m.fatigue >= 50) break; // toca decidir si se descansa
+
+        if (_campAction == 'sparring' && _campSparringPartner != null) {
+          m.conductCampWeekSparring(_campSparringPartner!);
+        } else if (_campAction == 'rest') {
+          m.conductCampWeekRest();
+        } else {
+          m.conductCampWeekTrainingMulti(_campTrainSubSkills.toList());
+        }
+        _checkInjuryCancelsFight();
+        if (m.scheduledFight == null) break; // la pelea se canceló
+      }
+    });
+    _postActionChecks();
+  }
+
+  // El resultado de entrenar no se muestra: el jugador no lo quiere ni
+  // como notificación ni como línea fija.
+
   void _restFatigue() {
+    if (_paraEnElMomentoClave()) return;
     setState(() {
       widget.manager.restFighter();
       _checkInjuryCancelsFight();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Semana de descanso completada. Has recuperado energía y moral.',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
-          backgroundColor: Colors.lightBlue,
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
     });
-    _autoSave();
+    _postActionChecks();
+  }
+
+  /// Pasa la baja o la suspensión de una vez, descansando, hasta el alta. Se
+  /// para si llega algo que decidir.
+  void _saltarHastaElAlta() {
+    final m = widget.manager;
+    if (_paraEnElMomentoClave()) return;
+    final int antes = m.currentAbsWeek;
+    setState(() {
+      for (int i = 0; i < 400; i++) {
+        if (m.injuredWeeks <= 0 && !m.suspendido) break;
+        if (m.isRetired || m.algoDeHoy != null || m.pendingEvent != null || m.galaPendiente != null) break;
+        if (m.currentOffer != null || m.currentLeagueOffer != null || m.pendingSponsorOffer != null) break;
+        if (m.pendingAgentOffer != null || m.pendingAgentRenewalOffer != null || m.clausulaPendiente) break;
+        if (m.money <= -5000) break;
+        m.descansarLesionado();
+      }
+    });
+    final int dias = (m.currentAbsWeek - antes) * 2;
+    if (dias > 0) {
+      _avisarArriba(m.injuredWeeks <= 0 && !m.suspendido
+          ? 'Alta médica tras $dias días.'
+          : 'Pasan $dias días y hay algo que mirar.');
+    }
+    _postActionChecks();
   }
 
   void _restInjury() {
+    if (_paraEnElMomentoClave()) return;
     setState(() {
-      widget.manager.advanceWeek();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Has descansado 1 semana para recuperarte de la lesión.',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
-          backgroundColor: Colors.orange,
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      widget.manager.descansarLesionado();
     });
-    _autoSave();
+    _postActionChecks();
   }
 
-  void _buyItem(ShopItem item) {
-    if (widget.manager.money >= item.price) {
-      setState(() {
-        widget.manager.money -= item.price;
-        item.applyEffect(widget.manager.currentFighter);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content:
-                Text('${item.name} aplicado con éxito.'),
-            backgroundColor: Colors.green[800],
-          ),
-        );
-      });
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Fondos insuficientes.'),
-          backgroundColor: Colors.red,
-        ),
-      );
-    }
-  }
 
   // ==========================================================================
   // --- HELPERS DE UI ---
   // ==========================================================================
-  Widget _buildStatColumn(String label, int value) {
-    const Color accentColor = Color(0xFFD4AF37);
-    Color valueColor = value >= 80
-        ? Colors.greenAccent
-        : (value >= 50 ? accentColor : Colors.redAccent);
 
-    return Column(
-      children: [
-        Text(
-          '$value',
-          style: TextStyle(
-            fontSize: 22.0,
-            fontWeight: FontWeight.w900,
-            color: valueColor,
-          ),
-        ),
-        const SizedBox(height: 4.0),
-        Text(
-          label,
-          style: const TextStyle(
-            color: Colors.white54,
-            fontSize: 11.0,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 1.0,
-          ),
-        ),
-      ],
-    );
-  }
 
-  Widget _buildContractStat(String label, String value) {
-    return Column(children: [
-      Text(value,
-          style: const TextStyle(
-              color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16.0)),
-      const SizedBox(height: 2.0),
-      Text(label,
-          style: const TextStyle(color: Colors.grey, fontSize: 10.0)),
-    ]);
-  }
+
+
 
   Widget _campTabButton(String label, String action, IconData icon) {
     bool selected = _campAction == action;
     return Expanded(
-      child: GestureDetector(
+      child: MarcaAlApoyar(child: GestureDetector(
         onTap: () => setState(() { _campAction = action; }),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 150),
-          padding: const EdgeInsets.symmetric(vertical: 10.0),
-          decoration: BoxDecoration(
-            color: selected ? Colors.indigo[700] : const Color(0xFF2A2A2A),
-            borderRadius: BorderRadius.circular(8.0),
-            border: Border.all(
-              color: selected ? Colors.indigoAccent : Colors.white12,
-              width: selected ? 1.5 : 1.0,
-            ),
-          ),
+          duration: AppMotion.of(context, AppMotion.quick),
+          padding: const EdgeInsets.symmetric(vertical: 12.0),
+          decoration: ShapeDecoration(
+              gradient: selected ? AppTheme.relieve(AppTheme.skin.primary, 60) : null,
+              color: selected ? null : AppColors.card,
+              shape: CintaBorder(caida: 9, side: BorderSide(color: selected ? AppColors.gold : AppColors.border, width: selected ? 1.5 : 1.0))),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(icon, color: selected ? Colors.white : Colors.white38, size: 18.0),
+            Icon(icon, color: selected ? AppTheme.skin.onPrimary : AppColors.muted, size: 18.0),
             const SizedBox(height: 4.0),
-            Text(label, style: TextStyle(
-              color: selected ? Colors.white : Colors.white38,
-              fontSize: 10.0, fontWeight: FontWeight.bold, letterSpacing: 0.5)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Tx(label,
+                    maxLines: 1,
+                    style: AppTheme.display(
+                        size: 12.5, spacing: 0.4, color: selected ? AppTheme.skin.onPrimary : AppColors.muted)),
+              ),
+            ),
           ]),
+        ),
+      )),
+    );
+  }
+
+
+
+
+  // ==========================================================================
+  // ══════════════════════════════════════════════════════════════════════
+  // TUTORIAL / GUÍA DEL JUEGO
+  // ══════════════════════════════════════════════════════════════════════
+  // ── Notificaciones ocasionales de anuncio ───────────────────────────────
+  // Aparece raramente (~5% de los avances) cuando el dinero es bajo
+  void _maybeShowAdNotification() {
+    final rng = Random();
+    // Salia demasiado. Baja del 5% al 1% por avance y solo con el saldo
+    // realmente bajo, no con 50.000 en la cuenta.
+    if (rng.nextInt(100) >= 1) return;
+    if (widget.manager.money > 8000) return;
+    if (!widget.manager.quedanAnuncios) return;
+    if (_showMoneyAdCard) return; // Ya hay una activa
+    final msgs = [
+      'Tu saldo está bajo. Un vídeo de 5 segundos te da monedas extra.',
+      '¿Necesitas más efectivo? Hay una forma rápida de conseguirlo.',
+      'Consigue monedas extra viendo un breve anuncio.',
+      'Dinero escaso. Un anuncio puede cambiar tu situación.',
+    ];
+    setState(() {
+      _showMoneyAdCard = true;
+      _moneyAdMsg = msgs[rng.nextInt(msgs.length)];
+    });
+  }
+
+  // ── Límite de deuda: si < -5000 fuerza ver un anuncio ─────────────────
+  // ── Chequeos post-acción: deuda y notificaciones ─────────────────────
+  void _postActionChecks() {
+    _guardarTrasPintar();
+    _actualizarPiel();
+    // Usar addPostFrameCallback para mostrar diálogos DESPUÉS del rebuild
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      // El fin de carrera manda sobre cualquier otra notificación: si el
+      // peleador se ha retirado esta semana no tiene sentido ofrecerle
+      // patrocinios ni rescates de deuda.
+      if (widget.manager.isRetired) {
+        _goToRetirement();
+        return;
+      }
+      if (widget.manager.money <= -5000) {
+        _showDebtRescueDialog();
+      } else if (widget.manager.galaPendiente != null) {
+        _abrirGala();
+      } else {
+        _maybeShowAdNotification();
+        _showNotifPopups();
+        if (!_avisarTemporada()) _avisarNoticia();
+        _llevarAlMomentoClave();
+      }
+    });
+  }
+
+  // ── Lo que no se salta ──
+  //
+  // Aviso del jugador: "puede que al avanzar alguno de nuestros peleadores
+  // pelee; eso no se puede saltar: que te lleve a la pantalla de la esquina.
+  // Igual si hay velada mía". Antes, el avance siguiente lo resolvía solo
+  // (tu ayudante a la esquina, la noche sin ti) aunque no lo hubieras visto.
+
+  /// El día y el momento al que ya se te llevó solo, para no insistir.
+  String _momentoLlevado = '';
+
+  /// Antes de pasar el día: si hoy hay algo que no se salta, te lleva a ello
+  /// y no avanza. Antes de tu pelea solo cuentan la noche y los tuyos.
+  bool _paraEnElMomentoClave({bool antesDeTuPelea = false}) {
+    final m = widget.manager;
+    final AlgoDeHoy? mc = m.algoDeHoy;
+    if (mc == null || m.pendingEvent != null) return false;
+    if (mc == AlgoDeHoy.peleaPropia) {
+      if (antesDeTuPelea) return false;
+      if (_selectedIndex != 0) _onItemTapped(0);
+      _avisarArriba(m.entrenando
+          ? 'Hoy pelea ${m.currentFighter.name}: primero, el pesaje.'
+          : 'Hoy peleas: primero, el pesaje.');
+      return true;
+    }
+    _abrirMomentoClave(mc);
+    return true;
+  }
+
+  /// Después de avanzar: si el día nuevo trae algo que no se salta, te lleva.
+  void _llevarAlMomentoClave() {
+    final m = widget.manager;
+    final AlgoDeHoy? mc = m.algoDeHoy;
+    if (mc == null || mc == AlgoDeHoy.peleaPropia || m.pendingEvent != null) return;
+    // Con un resultado o una cláusula por leer, primero eso: el freno de los
+    // botones de avanzar lleva luego al momento.
+    if (_resultadoTexto.isNotEmpty || m.clausulaPendiente) return;
+    final String marca = '${m.currentAbsWeek}-${mc.name}';
+    if (marca == _momentoLlevado) return;
+    _momentoLlevado = marca;
+    _abrirMomentoClave(mc);
+  }
+
+  void _abrirMomentoClave(AlgoDeHoy mc) {
+    if (mc == AlgoDeHoy.nocheDelEvento) {
+      _vivirLaNocheDesdeElGimnasio();
+    } else if (mc == AlgoDeHoy.peleaDelEstablo) {
+      if (_selectedIndex != 0) _onItemTapped(0);
+      _decidirLasEsquinasDeHoy();
+    }
+  }
+
+  void _avisarArriba(String texto) => avisar(context, texto);
+
+  /// La noche de tu evento, pelea a pelea, desde el gimnasio.
+  Future<void> _vivirLaNocheDesdeElGimnasio() async {
+    final m = widget.manager;
+    final NocheDelEvento? antes = m.ultimaNoche;
+    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => NocheScreen(manager: m)));
+    await _autoSave();
+    if (!mounted) return;
+    setState(() {});
+    if (!identical(antes, m.ultimaNoche) && ++m.pausasVividas > kPausasSinAnuncios) {
+      await AdService.showInterstitialIfNeeded(context, probabilidad: kAnuncioTrasTuEvento);
+    }
+  }
+
+  /// Las peleas de los tuyos que son hoy: a qué esquina vas. Se cierra sola
+  /// cuando ya no queda ninguna por decidir.
+  Future<void> _decidirLasEsquinasDeHoy() async {
+    final m = widget.manager;
+    if (m.peleasDelEstabloHoy.isEmpty) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppColors.surface,
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(ctx).height * 0.8),
+          child: ListView(
+            key: const Key('esquinasDeHoy'),
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+            children: [
+              Tx('Hoy pelean los tuyos', style: AppTheme.display(size: 21)),
+              Tx('Antes de seguir, decide quién va a cada esquina.',
+                  style: AppTheme.body(size: 12.5, color: AppColors.silver)),
+              const SizedBox(height: 10),
+              for (final p in m.peleasDelEstabloHoy) ...[
+                OctaCard(
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+                  border: (p.titulo ? AppColors.gold : AppColors.danger).withValues(alpha: 0.5),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    Tx('${p.peleador} vs ${p.rival}',
+                        style: AppTheme.body(size: 14, color: AppColors.text, weight: FontWeight.w700)),
+                    Tx('${_siglasDeLiga(p.liga)} · ${p.titulo ? traducir('Por el título') : traducir('a tres asaltos')}',
+                        style: AppTheme.body(size: 12, color: AppColors.silver)),
+                    if (!m.puedesIrALaEsquina(p))
+                      Tx('Tu pupilo principal pelea hoy: a esta esquina va tu ayudante.',
+                          style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+                    const SizedBox(height: 8),
+                    Row(children: [
+                      if (m.puedesIrALaEsquina(p)) ...[
+                        Expanded(
+                          child: CtaButton(
+                            key: Key('hojaEsquina-${p.peleador}'),
+                            label: 'Ir a su esquina',
+                            height: 40,
+                            onPressed: () {
+                              Navigator.of(ctx).pop();
+                              _irALaEsquinaDelEstablo(p).then((_) {
+                                if (mounted) _decidirLasEsquinasDeHoy();
+                              });
+                            },
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                      ],
+                      Expanded(
+                        child: GhostButton(
+                          key: Key('hojaAyudante-${p.peleador}'),
+                          label: 'Que vaya tu ayudante',
+                          height: 40,
+                          onPressed: () async {
+                            Navigator.of(ctx).pop();
+                            final String r = m.resolverPeleaDelEstablo(p);
+                            await _autoSave();
+                            if (!mounted) return;
+                            _recarga(() => _avisar(r));
+                            _decidirLasEsquinasDeHoy();
+                          },
+                        ),
+                      ),
+                    ]),
+                  ]),
+                ),
+                const SizedBox(height: 8),
+              ],
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildGymStatBar({
-    required String label,
-    required double value,
-    required String displayText,
-    required Color color,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(label,
-                style: const TextStyle(
-                    color: Colors.grey,
-                    fontSize: 10.0,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1.0)),
-            Text(displayText,
-                style: TextStyle(
-                    color: color,
-                    fontSize: 10.0,
-                    fontWeight: FontWeight.bold)),
-          ],
+  // ==========================================================================
+  // --- RESOLUCIÓN DE EVENTOS ---
+  //
+  // Antes la UI llamaba directamente a `ev.onOptionA(manager)` y hacía un
+  // setState. Como los handlers no devolvían nada, el jugador elegía y no veía
+  // absolutamente nada: si el efecto era +2 de disciplina, parecía que el
+  // botón estaba roto. Ahora el manager devuelve el texto de lo que ha pasado
+  // y se enseña en un diálogo antes de seguir.
+  // ==========================================================================
+
+  /// Resultado pendiente de leer. Se enseña como tarjeta dentro del
+  /// Dashboard, igual que el evento: aquí no hay diálogos.
+  String _resultadoTexto = '';
+
+  // Huevo de Pascua: los toques al octógono de la ficha (ver `_tocarEmblema`).
+  int _toquesEmblema = 0;
+  DateTime _ultimoToqueEmblema = DateTime(2000);
+
+  /// Siete toques seguidos al octógono de la ficha abren el vestuario, una app
+  /// escondida del móvil que desde entonces se queda.
+  void _tocarEmblema() {
+    final DateTime ahora = DateTime.now();
+    if (ahora.difference(_ultimoToqueEmblema) > const Duration(milliseconds: 1500)) _toquesEmblema = 0;
+    _ultimoToqueEmblema = ahora;
+    _toquesEmblema++;
+    Haptics.seleccion();
+    if (_toquesEmblema < 7) return;
+    _toquesEmblema = 0;
+    sfx(Sfx.success);
+    Haptics.exito();
+    setState(() => widget.manager.encontrarVestuario());
+    _abrirMovil(app: 'vestuario');
+  }
+  String _resultadoTitulo = '';
+
+  void _resolveEvent({required bool optionA}) {
+    final m = widget.manager;
+    final String titulo = m.pendingEvent?.title ?? '';
+    // El montaje de entrenamiento (huevos.dart) arranca con su música.
+    if (optionA && m.pendingEvent?.epico == true) {
+      sfx(Sfx.levelUp);
+      Haptics.hito();
+    }
+    final String resultado = m.resolveEvent(optionA: optionA);
+    if (!mounted) return;
+    setState(() {
+      _resultadoTitulo = titulo;
+      _resultadoTexto = resultado;
+    });
+    _postActionChecks();
+  }
+
+  /// Tarjeta con lo que ha pasado tras decidir. Mismo chasis que el evento.
+  Widget _buildOutcomeCard() {
+    if (_resultadoTexto.isEmpty) return const SizedBox.shrink();
+    return _decisionCard(
+      etiqueta: 'RESULTADO',
+      icono: Icons.check_circle_outline,
+      titulo: _resultadoTitulo.isEmpty ? 'Lo que ha pasado' : _resultadoTitulo,
+      descripcion: _resultadoTexto,
+      opcionA: 'ENTENDIDO',
+      onA: () {
+        setState(() {
+          _resultadoTexto = '';
+          _resultadoTitulo = '';
+        });
+        // Leído el resultado, lo que no se salta de hoy (la esquina de los
+        // tuyos, la noche de tu evento).
+        _llevarAlMomentoClave();
+      },
+    );
+  }
+
+  // ==========================================================================
+  // --- FIN DE CARRERA ---
+  // ==========================================================================
+
+  bool _retirementShown = false;
+
+  /// Lleva a la pantalla de legado. El flag evita que un segundo
+  /// `_postActionChecks` (autoguardado, rebuild) apile dos veces la pantalla.
+  void _goToRetirement() {
+    if (_retirementShown || !mounted) return;
+    _retirementShown = true;
+    // Entrenando, la retirada del pupilo cierra una etapa: toca elegir otro.
+    if (widget.manager.entrenador != null) {
+      // El pupilo que se retira entra en el salón de la fama, como cualquiera.
+      final hist = widget.manager.entrenador!.historial;
+      if (hist.isNotEmpty && hist.last.fin == 'se retiró') {
+        CareerLegacy.registrar(widget.manager.buildCareerSummary());
+      }
+      SaveGame.save(widget.manager);
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => ElegirPupiloScreen(manager: widget.manager)),
+        (route) => false,
+      );
+      return;
+    }
+    final resumen = widget.manager.buildCareerSummary();
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => RetirementScreen(resumen: resumen, manager: widget.manager)),
+      (route) => false,
+    );
+  }
+
+  /// Bloque de fin de carrera al pie del PERFIL: el aviso de que el cuerpo
+  /// empieza a pasar factura y el botón de colgar los guantes. Solo aparece
+  /// cuando ya eres profesional; un amateur no tiene nada que retirar.
+  Widget _buildEndOfCareerBlock() {
+    final m = widget.manager;
+    if (!m.isProfessional || m.isRetired) return const SizedBox.shrink();
+    final aviso = m.retirementWarning;
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (aviso != null)
+        Container(
+          margin: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.all(12),
+          decoration: AppTheme.panel(
+            color: Color.alphaBlend(AppColors.danger.withValues(alpha: 0.08), AppColors.card),
+            border: AppColors.danger.withValues(alpha: 0.45),
+            cut: AppCut.chip,
+          ),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Container(
+              width: 34,
+              height: 34,
+              alignment: Alignment.center,
+              decoration: ShapeDecoration(
+                color: AppColors.danger.withValues(alpha: 0.14),
+                shape: OctagonBorder(cut: 10, side: BorderSide(color: AppColors.danger.withValues(alpha: 0.6), width: 1.3)),
+              ),
+              child: const Icon(Icons.hourglass_bottom, color: AppColors.danger, size: 17),
+            ),
+            const SizedBox(width: 11),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Tx(t('clockRunning'), style: AppTheme.display(size: 13.5, color: AppColors.danger, spacing: 0.6)),
+                const SizedBox(height: 3),
+                Tx(aviso, style: AppTheme.body(size: 12, color: AppColors.silver, height: 1.4)),
+              ]),
+            ),
+          ]),
         ),
-        const SizedBox(height: 6.0),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(4.0),
-          child: LinearProgressIndicator(
-            value: value.clamp(0.0, 1.0),
-            backgroundColor: Colors.white12,
-            color: color,
-            minHeight: 7.0,
+      SizedBox(
+        height: 50,
+        child: GhostButton(label: t('hangGloves'), icon: Icons.flag_outlined, onPressed: _confirmRetire),
+      ),
+    ]);
+  }
+
+  /// Retirada voluntaria: colgar los guantes cuando el jugador quiera.
+  Future<void> _confirmRetire() async {
+    final m = widget.manager;
+    // Misma forma que cualquier otra decisión del juego, con el acento en rojo
+    // porque no tiene vuelta atrás.
+    final ok = await showDialog<bool>(
+      context: context,
+      barrierColor: MmaColors.bgVoid.withValues(alpha: 0.94),
+      builder: (ctx) => Dialog(
+        backgroundColor: Colors.transparent,
+        // Arriba, no en el centro: es donde el jugador ya está mirando.
+        alignment: Alignment.topCenter,
+        insetPadding: const EdgeInsets.fromLTRB(14, 18, 14, 40),
+        child: SingleChildScrollView(
+          child: _decisionCard(
+            etiqueta: 'RETIRADA',
+            icono: Icons.flag_outlined,
+            acento: MmaColors.bloodRed,
+            titulo: '¿Colgar los guantes?',
+            descripcion:
+                'Te retirarías a los ${m.currentFighter.age} años con un '
+                'récord de ${m.currentFighter.wins}-${m.currentFighter.losses}.'
+                '\n\nEsto termina la carrera. No hay vuelta atrás.',
+            opcionA: 'RETIRARME',
+            opcionB: 'SEGUIR PELEANDO',
+            onA: () => Navigator.pop(ctx, true),
+            onB: () => Navigator.pop(ctx, false),
           ),
         ),
+      ),
+    );
+    if (ok != true || !mounted) return;
+    m.retire('Te retiras en tus propios términos, sin que nadie te empuje.',
+        voluntaria: true);
+    await _autoSave();
+    if (!mounted) return;
+    _goToRetirement();
+  }
+
+  // ==========================================================================
+  // --- NOTIFICACIONES COMO POPUP CENTRADO ---
+  // Antes eran tarjetas dentro del scroll del Dashboard: si estabas abajo
+  // tenías que deslizar hacia arriba para verlas. Ahora salen centradas sobre
+  // la pantalla, igual que el diálogo de deuda. La tarjeta inline se mantiene
+  // detrás como respaldo: ambas dependen de la misma condición, así que
+  // desaparecen a la vez y ninguna notificación queda inaccesible.
+  // ==========================================================================
+
+
+  /// Ya no queda nada que enseñar en popup.
+  ///
+  /// Los eventos se resuelven en su tarjeta dentro del Dashboard, y las
+  /// ofertas de pelea, de liga, de representante y la tarjeta opcional de
+  /// dinero siempre fueron inline. El único diálogo que sobrevive es el
+  /// rescate de deuda, que es bloqueante por definición y va aparte.
+  Future<void> _showNotifPopups() async {
+    if (mounted) setState(() {});
+  }
+
+  // ==========================================================================
+  // --- INFORME DE OJEADORES ---
+  // El talento de la carrera está sorteado y oculto. No se enseña el número:
+  // se va revelando a medida que el peleador acumula sesiones de trabajo, que
+  // es cuando en la vida real un gimnasio empieza a saber lo que tiene entre
+  // manos. Antes de eso el informe es honestamente vago.
+  // ==========================================================================
+  Widget _buildScoutingCard() {
+    final m = widget.manager;
+    final f = m.currentFighter;
+    final int sesiones = m.trainingSessions;
+    const int kVago = 20;   // por debajo: nadie se moja
+    const int kClaro = 55;  // por encima: veredicto firme
+
+    final bool revelado = sesiones >= kVago;
+    final bool firme = sesiones >= kClaro;
+
+    final Color accent = !revelado
+        ? AppColors.muted
+        : f.talent >= 72
+            ? AppColors.gold
+            : f.talent >= 42
+                ? AppColors.success
+                : AppColors.warning;
+
+    final String veredicto = !revelado
+        ? 'EVALUANDO'
+        : firme
+            ? f.talentGrade
+            : '${f.talentGrade} (provisional)';
+
+    final String texto = !revelado
+        ? 'Llevas $sesiones ${sesiones == 1 ? "sesión" : "sesiones"} de trabajo. '
+            'Aún es pronto para que nadie se moje sobre tu techo. '
+            'Entrena ${kVago - sesiones} más y los entrenadores empezarán a opinar.'
+        : firme
+            ? 'Tras $sesiones sesiones, en el gimnasio lo tienen claro: tu '
+                'capacidad de asimilar trabajo es ${f.talentGrade.toLowerCase()}. '
+                'Cada carrera reparte una mano distinta, y esta es la tuya.'
+            : 'Con $sesiones sesiones ya se intuye algo, pero es pronto para '
+                'firmarlo. Sigue trabajando y el informe se cerrará.';
+
+    return PanelCard(
+      etiqueta: 'Informe',
+      icono: Icons.auto_awesome,
+      acento: revelado ? accent : AppColors.gold,
+      margin: const EdgeInsets.only(bottom: 12),
+      trailing: TagChip(veredicto, color: accent),
+      children: [
+        Tx(texto, style: AppTheme.body(size: 12.5, color: AppColors.silver, height: 1.45)),
+        // Hasta que el informe se cierra, cuánto le queda: primero opinan,
+        // luego lo firman.
+        if (!firme) ...[
+          const SizedBox(height: 10),
+          Row(children: [
+            Expanded(
+              child: GlowBar(
+                value: (sesiones / kClaro).clamp(0.0, 1.0),
+                color: revelado ? accent : AppColors.gold,
+                height: 6,
+                mark: kVago / kClaro,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Text('$sesiones/$kClaro', style: AppTheme.stat(size: 12, color: AppColors.chalk)),
+          ]),
+          const SizedBox(height: 4),
+          Tx(revelado ? 'Sesiones para cerrar el informe' : 'La marca: cuando empiezan a opinar',
+              style: AppTheme.body(size: 10.5, color: AppColors.muted)),
+        ],
+        if (firme) ...[
+          const SizedBox(height: 10),
+          Row(children: [
+            Icon(Icons.trending_up, color: accent, size: 14),
+            const SizedBox(width: 7),
+            Expanded(child: Tx(
+              'Techo natural en torno a ${f.potentialCap}. Pasado ese punto '
+              'cada mejora cuesta cinco veces más trabajo.',
+              style: AppTheme.body(size: 11.5, color: AppColors.muted, height: 1.35),
+            )),
+          ]),
+        ],
       ],
     );
   }
 
-  Widget _buildDetailedStat(
-      String label, int value, int maxValue, Color color) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 14.0),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                label,
-                style: const TextStyle(
-                  color: Colors.white70,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 0.5,
-                ),
-              ),
-              Text(
-                '$value / $maxValue',
-                style: TextStyle(
-                  color: color,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8.0),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6.0),
-            child: LinearProgressIndicator(
-              value: value / 100,
-              backgroundColor: Colors.white12,
-              color: color,
-              minHeight: 10.0,
+  // La crónica "ESTOS DÍAS" se ha quitado del Dashboard a petición del
+  // jugador: ocupaba alto y empujaba el botón de descansar fuera de pantalla.
+  // Los momentos siguen ocurriendo y siguen moviendo fatiga, moral y stats
+  // (Manager.recentMoments los guarda); simplemente ya no se listan aquí.
+
+
+
+  /// Tarjeta del evento aleatorio pendiente. Se usa inline en el Dashboard y
+  /// dentro del popup centrado.
+  Widget _buildPendingEventCard() {
+    final ev = widget.manager.pendingEvent;
+    if (ev == null) return const SizedBox.shrink();
+    // Hay eventos que no son una elección: el de campeón mundial amateur, por
+    // ejemplo, trae las dos opciones con el MISMO texto y salían dos botones
+    // idénticos uno encima de otro. Cuando ambas coinciden se pinta uno solo.
+    final bool esUnica = ev.optionA == ev.optionB;
+    return _decisionCard(
+      etiqueta: 'EVENTO',
+      icono: Icons.campaign,
+      titulo: ev.title,
+      descripcion: ev.description,
+      opcionA: ev.optionA,
+      opcionB: esUnica ? null : ev.optionB,
+      onA: () => _resolveEvent(optionA: true),
+      onB: esUnica ? null : () => _resolveEvent(optionA: false),
+    );
+  }
+
+  // ── Diálogo de rescate bloqueante — no se puede cerrar sin ver el ad ──
+  void _showDebtRescueDialog() {
+    if (!mounted) return;
+    // Lo justo para volver a positivo. Antes daba 10.000-50.000 según la
+    // reputación y endeudarse salía a cuenta.
+    final int reward = widget.manager.rescateDeDeuda;
+    final String rewardLabel = '+${fmtDinero(reward)}';
+    final String saldo = fmtDinero(widget.manager.money + reward);
+    // Misma forma que el resto de decisiones, pero sin segunda opcion y sin
+    // salida: aqui no hay eleccion que tomar, la carrera esta bloqueada hasta
+    // que entre dinero.
+    showDialog(
+      context: context,
+      barrierDismissible: false, // NO se puede cerrar tocando fuera
+      barrierColor: MmaColors.bgVoid.withValues(alpha: 0.94),
+      builder: (ctx) => PopScope(
+        canPop: false, // Bloquear boton atras
+        child: Dialog(
+          backgroundColor: Colors.transparent,
+          alignment: Alignment.topCenter,
+          insetPadding: const EdgeInsets.fromLTRB(14, 18, 14, 40),
+          child: SingleChildScrollView(
+            child: _decisionCard(
+              etiqueta: t('criticalDebt'),
+              icono: Icons.warning_amber_rounded,
+              acento: MmaColors.bloodRed,
+              titulo: 'Sin fondos',
+              descripcion:
+                  'Has alcanzado el límite de deuda. Necesitas fondos de '
+                  'emergencia para continuar tu carrera.\n\n'
+                  '${traducir(Compras.vip ? 'Se salda la deuda y te quedan $saldo para seguir.' : 'Un anuncio salda la deuda y te deja $saldo para seguir.')}',
+              opcionA: Compras.vip ? 'Recibir $rewardLabel' : 'VER ANUNCIO — RECIBIR $rewardLabel',
+              onA: () async {
+                await AdService.showRewarded(
+                  context,
+                  title: t('financialRescue'),
+                  description:
+                      'Tu carrera está en riesgo. Este anuncio te saca de la deuda.',
+                  rewardLabel: rewardLabel,
+                  imprescindible: true,
+                  onRewarded: () => setState(() {
+                    widget.manager.apuntar('Anuncios', reward);
+                  }),
+                );
+                if (ctx.mounted) Navigator.of(ctx).pop();
+              },
             ),
           ),
-        ],
+        ),
       ),
     );
   }
 
-  List<Widget> _buildRankingList(Fighter playerFighter) {
-    List<Fighter> weightClassFighters = globalFighters
-        .where((f) => f.weightClass == playerFighter.weightClass)
-        .toList();
-    if (!weightClassFighters.contains(playerFighter)) {
-      weightClassFighters.add(playerFighter);
-    }
-    weightClassFighters.sort((a, b) => a.rank.compareTo(b.rank));
 
-    return weightClassFighters.where((f) => f.rank <= 15).map((f) {
-      bool isPlayer = f == playerFighter;
-      return ListTile(
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 0.0, vertical: 4.0),
-        leading: CircleAvatar(
-          backgroundColor: f.rank == 0
-              ? Colors.amber.withOpacity(0.2)
-              : Colors.white12,
-          child: Text(
-            f.rank == 0 ? 'C' : '${f.rank}',
-            style: TextStyle(
-              color: f.rank == 0 ? Colors.amber : Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 16.0,
-            ),
-          ),
-        ),
-        title: Text(
-          f.name,
-          style: TextStyle(
-            color: isPlayer ? Colors.greenAccent : Colors.white,
-            fontWeight: isPlayer ? FontWeight.w900 : FontWeight.bold,
-            letterSpacing: 0.5,
-          ),
-        ),
-        trailing: Text(
-          f.recordString,
-          style: const TextStyle(
-            color: Colors.grey,
-            fontSize: 13.0,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      );
-    }).toList();
-  }
 
-  // ==========================================================================
+
   // --- BUILD PRINCIPAL ---
   // ==========================================================================
   @override
   Widget build(BuildContext context) {
-    Fighter f = widget.manager.currentFighter;
-    const Color bgColor = Color(0xFF0D0D0D);
-    const Color cardColor = Color(0xFF1A1A1A);
-    const Color cardBorder = Color(0xFF2A2A2A);
-    const Color accentColor = Color(0xFFD4AF37);
-
-    int totalReputation =
-        f.reputation + widget.manager.currentAgent.reputationBonus;
-    int weeksToFight = widget.manager.weeksUntilFight();
-    bool isFightWeek =
-        widget.manager.scheduledFight != null && weeksToFight <= 0;
-    bool isInjured = widget.manager.injuredWeeks > 0;
-
-    Color fatigueColor = widget.manager.fatigue > 75.0
-        ? Colors.redAccent
-        : (widget.manager.fatigue > 40.0
-            ? Colors.orangeAccent
-            : Colors.greenAccent);
-    Color moraleColor = f.morale < 40
-        ? Colors.redAccent
-        : (f.morale < 70 ? Colors.amberAccent : Colors.blueAccent);
-
-    // -------------------------------------------------------------------------
-    // PANEL DINERO / FECHA
-    // -------------------------------------------------------------------------
-    Widget panelDinero = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
-      decoration: BoxDecoration(
-        color: cardColor,
-        borderRadius: BorderRadius.circular(14.0),
-        border: Border.all(color: cardBorder, width: 1.0),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              const Icon(Icons.account_balance_wallet,
-                  color: Colors.greenAccent, size: 18.0),
-              const SizedBox(width: 10.0),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('SALDO',
-                      style: TextStyle(
-                          color: Colors.grey,
-                          fontSize: 10.0,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 1.0)),
-                  const SizedBox(height: 2.0),
-                  Text(
-                    '\$${widget.manager.money}',
-                    style: const TextStyle(
-                      fontSize: 20.0,
-                      color: Colors.greenAccent,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-          Row(
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  const Text('CALENDARIO',
-                      style: TextStyle(
-                          color: Colors.grey,
-                          fontSize: 10.0,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 1.0)),
-                  const SizedBox(height: 2.0),
-                  Text(
-                    widget.manager.currentDate,
-                    style: const TextStyle(
-                      fontSize: 15.0,
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(width: 10.0),
-              const Icon(Icons.calendar_today,
-                  color: Colors.white38, size: 16.0),
-            ],
-          ),
-        ],
-      ),
-    );
-
-    // -------------------------------------------------------------------------
-    // PANEL PELEADOR
-    // -------------------------------------------------------------------------
-    Widget panelPeleador = Container(
-      padding: const EdgeInsets.all(20.0),
-      decoration: BoxDecoration(
-        color: cardColor,
-        borderRadius: BorderRadius.circular(16.0),
-        border: Border.all(color: cardBorder, width: 1.0),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      f.name.toUpperCase(),
-                      style: const TextStyle(
-                        fontSize: 22.0,
-                        fontWeight: FontWeight.w900,
-                        color: Colors.white,
-                        letterSpacing: 1.2,
-                      ),
-                    ),
-                    const SizedBox(height: 3.0),
-                    Text(
-                      '"${f.nickname}"',
-                      style: const TextStyle(
-                        fontSize: 15.0,
-                        color: accentColor,
-                        fontStyle: FontStyle.italic,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 5.0),
-                    Text(
-                      '${f.weightClass}  |  Edad: ${f.age}  |  ${f.rankString}',
-                      style: TextStyle(
-                        color: Colors.grey[500],
-                        fontSize: 12.0,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 12.0, vertical: 6.0),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF0D0D0D),
-                  borderRadius: BorderRadius.circular(18.0),
-                  border: Border.all(color: cardBorder, width: 1.0),
-                ),
-                child: Text(
-                  f.recordString,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w900,
-                    fontSize: 14.0,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-            ],
-          ),
-
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 18.0),
-            child: Divider(color: Color(0xFF2A2A2A), height: 1.0),
-          ),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _buildStatColumn('STR', f.striking),
-              _buildStatColumn('GRP', f.grappling),
-              _buildStatColumn('CAR', f.cardio),
-              _buildStatColumn('REP', totalReputation),
-            ],
-          ),
-
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 18.0),
-            child: Divider(color: Color(0xFF2A2A2A), height: 1.0),
-          ),
-
-          // Barras de fatiga y moral
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text('FATIGA',
-                            style: TextStyle(
-                                color: Colors.grey,
-                                fontSize: 10.0,
-                                fontWeight: FontWeight.bold,
-                                letterSpacing: 1.0)),
-                        Text('${widget.manager.fatigue.toInt()}%',
-                            style: TextStyle(
-                                color: fatigueColor,
-                                fontSize: 10.0,
-                                fontWeight: FontWeight.bold)),
-                      ],
-                    ),
-                    const SizedBox(height: 6.0),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4.0),
-                      child: LinearProgressIndicator(
-                        value: widget.manager.fatigue / 100.0,
-                        backgroundColor: Colors.white12,
-                        color: fatigueColor,
-                        minHeight: 6.0,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 20.0),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text('MORAL',
-                            style: TextStyle(
-                                color: Colors.grey,
-                                fontSize: 10.0,
-                                fontWeight: FontWeight.bold,
-                                letterSpacing: 1.0)),
-                        Text('${f.morale}%',
-                            style: TextStyle(
-                                color: moraleColor,
-                                fontSize: 10.0,
-                                fontWeight: FontWeight.bold)),
-                      ],
-                    ),
-                    const SizedBox(height: 6.0),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4.0),
-                      child: LinearProgressIndicator(
-                        value: f.morale / 100.0,
-                        backgroundColor: Colors.white12,
-                        color: moraleColor,
-                        minHeight: 6.0,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-
+    // Depende de si la carrera es la pantalla de arriba: al volver, se rehace.
+    final bool arriba = ModalRoute.of(context)?.isCurrent ?? true;
+    if (arriba && !_arriba) _vueltas++;
+    _arriba = arriba;
+    _llevarALoQueToca();
     return Scaffold(
-      backgroundColor: bgColor,
-      appBar: AppBar(
-        title: const Text(
-          'CENTRO DE MANDO',
-          style: TextStyle(
-            fontWeight: FontWeight.w900,
-            letterSpacing: 2.0,
-            fontSize: 16.0,
-            color: Colors.white,
-          ),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0.0,
-        centerTitle: true,
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16.0),
-            child: Row(
-              children: [
-                const Icon(Icons.people_alt, color: Colors.white38, size: 16.0),
-                const SizedBox(width: 5.0),
-                Text(
-                  f.followerString,
-                  style: const TextStyle(
-                    color: Colors.white54,
-                    fontSize: 13.0,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
+      body: DecoratedBox(
+        decoration: BoxDecoration(gradient: AppTheme.stageGradient()),
+        child: SafeArea(
+          bottom: false,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            _barraSuperior(),
+            Expanded(
+              child: IndexedStack(
+                index: _selectedIndex,
+                // Entrenando, la segunda pestaña es tu establo, no la ficha de
+                // un peleador: tú eres el entrenador.
+                // Solo se rehace la pestaña que se ve (PestanaQuieta).
+                children: [
+                  PestanaQuieta(visible: _selectedIndex == 0, version: _datos, calentarTras: const Duration(milliseconds: 1500), builder: (_) => PistaDeMas(child: _tabInicio())),
+                  PestanaQuieta(
+                      visible: _selectedIndex == 1,
+                      version: _datos,
+                      calentarTras: const Duration(milliseconds: 1200),
+                      builder: (_) => PistaDeMas(child: widget.manager.entrenando ? _tabEstablo() : _tabPeleador())),
+                  PestanaQuieta(visible: _selectedIndex == 2, version: _datos, calentarTras: const Duration(milliseconds: 1800), builder: (_) => _tabGym()),
+                  PestanaQuieta(visible: _selectedIndex == 3, version: _datos, calentarTras: const Duration(milliseconds: 2400), builder: (_) => PistaDeMas(child: _tabRanking())),
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16.0, 4.0, 16.0, 12.0),
-            child: panelDinero,
-          ),
-          Expanded(
-            child: IndexedStack(
-              index: _selectedIndex,
-              children: [
-
-                // ==============================================================
-                // TAB 0: DASHBOARD — INICIO Y ACCIÓN SEMANAL
-                // ==============================================================
-                ListView(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 16.0, vertical: 4.0),
-                  children: [
-
-                    // EVENTO ALEATORIO PENDIENTE
-                    if (widget.manager.pendingEvent != null)
-                      Container(
-                        padding: const EdgeInsets.all(24.0),
-                        margin: const EdgeInsets.only(bottom: 20.0),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              Colors.indigo[900]!,
-                              Colors.blueGrey[900]!
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          border:
-                              Border.all(color: Colors.indigoAccent, width: 2.0),
-                          borderRadius: BorderRadius.circular(20.0),
-                          boxShadow: [
-                            BoxShadow(
-                                color: Colors.indigoAccent.withOpacity(0.3),
-                                blurRadius: 10.0,
-                                spreadRadius: 2.0),
-                          ],
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            const Icon(Icons.campaign,
-                                color: Colors.amber, size: 36.0),
-                            const SizedBox(height: 10.0),
-                            Text(
-                              widget.manager.pendingEvent!.title.toUpperCase(),
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w900,
-                                fontSize: 17.0,
-                                letterSpacing: 1.2,
-                              ),
-                            ),
-                            const SizedBox(height: 12.0),
-                            Text(
-                              widget.manager.pendingEvent!.description,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: Colors.white70,
-                                fontSize: 14.0,
-                                height: 1.4,
-                              ),
-                            ),
-                            const SizedBox(height: 22.0),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                ElevatedButton(
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.white12,
-                                    padding: const EdgeInsets.symmetric(
-                                        vertical: 14.0),
-                                    shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(12.0)),
-                                  ),
-                                  onPressed: () {
-                                    setState(() {
-                                      widget.manager.pendingEvent!
-                                          .onOptionA(widget.manager);
-                                    });
-                                  },
-                                  child: Text(
-                                    widget.manager.pendingEvent!.optionA,
-                                    style: const TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold),
-                                  ),
-                                ),
-                                const SizedBox(height: 10.0),
-                                ElevatedButton(
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.black26,
-                                    padding: const EdgeInsets.symmetric(
-                                        vertical: 14.0),
-                                    shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(12.0)),
-                                  ),
-                                  onPressed: () {
-                                    setState(() {
-                                      widget.manager.pendingEvent!
-                                          .onOptionB(widget.manager);
-                                    });
-                                  },
-                                  child: Text(
-                                    widget.manager.pendingEvent!.optionB,
-                                    style: const TextStyle(
-                                        color: Colors.grey,
-                                        fontWeight: FontWeight.bold),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-
-                    // BLOQUEAR UI SI HAY EVENTO PENDIENTE
-                    Opacity(
-                      opacity: widget.manager.pendingEvent != null ? 0.3 : 1.0,
-                      child: IgnorePointer(
-                        ignoring: widget.manager.pendingEvent != null,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-
-                            panelPeleador,
-                            const SizedBox(height: 20.0),
-
-                            // OFERTA DE LIGA
-                            if (widget.manager.currentLeagueOffer != null)
-                              _buildLeagueOfferCard(cardColor, bgColor),
-
-                            // OFERTA DE PELEA
-                            if (widget.manager.currentOffer != null)
-                              _buildFightOfferCard(cardColor),
-
-                            // CALENDARIO DE PELEA ACTIVA
-                            if (widget.manager.scheduledFight != null)
-                              _buildFightCalendarCard(
-                                  cardColor, isFightWeek, weeksToFight)
-                            else if (widget.manager.fightsLeftOnContract > 0 &&
-                                widget.manager.currentOffer == null)
-                              _buildWaitingCard(cardColor)
-                            else if (widget.manager.fightsLeftOnContract <= 0 &&
-                                widget.manager.currentLeagueOffer == null)
-                              _buildFreeAgentCard(cardColor),
-
-                            const SizedBox(height: 20.0),
-
-                            // =================================================
-                            // PANEL DE ACCIÓN SEMANAL (EL CORAZÓN DEL JUEGO)
-                            // =================================================
-                            Container(
-                              padding: const EdgeInsets.all(20.0),
-                              decoration: BoxDecoration(
-                                color: cardColor,
-                                borderRadius: BorderRadius.circular(16.0),
-                                border: Border.all(
-                                  color: isFightWeek
-                                      ? Colors.redAccent.withOpacity(0.6)
-                                      : cardBorder,
-                                  width: isFightWeek ? 2.0 : 1.0,
-                                ),
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Icon(
-                                        isFightWeek
-                                            ? Icons.sports_mma
-                                            : (isInjured
-                                                ? Icons.local_hospital
-                                                : Icons.fitness_center),
-                                        color: isFightWeek
-                                            ? Colors.redAccent
-                                            : (isInjured
-                                                ? Colors.orange
-                                                : accentColor),
-                                        size: 18.0,
-                                      ),
-                                      const SizedBox(width: 10.0),
-                                      Text(
-                                        isFightWeek
-                                            ? 'SEMANA DE PELEA'
-                                            : (isInjured
-                                                ? 'BAJA MÉDICA'
-                                                : 'ACCIÓN SEMANAL'),
-                                        style: TextStyle(
-                                          color: isFightWeek
-                                              ? Colors.redAccent
-                                              : (isInjured
-                                                  ? Colors.orange
-                                                  : Colors.grey),
-                                          fontSize: 11.0,
-                                          fontWeight: FontWeight.w900,
-                                          letterSpacing: 1.5,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 16.0),
-
-                                  // CASO 1: SEMANA DE PELEA
-                                  if (isFightWeek) ...[
-                                    Text(
-                                      _weighInDone
-                                          ? 'Pesaje completado. El combate es inminente. ¡Descansa y espera!'
-                                          : 'El combate es esta semana. No puedes entrenar ni descansar. Solo puedes ir al pesaje.',
-                                      style: TextStyle(
-                                          color: Colors.grey[500],
-                                          fontSize: 13.0,
-                                          height: 1.4),
-                                    ),
-                                    const SizedBox(height: 20.0),
-                                    if (!_weighInDone)
-                                      _buildPrimaryActionButton(
-                                        label: 'IR AL PESAJE OFICIAL',
-                                        icon: Icons.monitor_weight,
-                                        color: Colors.redAccent[700]!,
-                                        borderColor: Colors.red,
-                                        onPressed: _showWeighInDialog,
-                                      )
-                                    else
-                                      Container(
-                                        padding: const EdgeInsets.all(14.0),
-                                        decoration: BoxDecoration(
-                                          color: Colors.green.withOpacity(0.08),
-                                          borderRadius: BorderRadius.circular(10.0),
-                                          border: Border.all(color: Colors.green.withOpacity(0.3)),
-                                        ),
-                                        child: const Row(children: [
-                                          Icon(Icons.check_circle, color: Colors.greenAccent, size: 18.0),
-                                          SizedBox(width: 10.0),
-                                          Expanded(child: Text(
-                                            'Pesaje superado. Estás en el límite. ¡A pelear!',
-                                            style: TextStyle(color: Colors.greenAccent, fontSize: 13.0),
-                                          )),
-                                        ]),
-                                      ),
-                                  ]
-
-                                  // CASO 2: LESIONADO
-                                  else if (isInjured) ...[
-                                    Text(
-                                      'Los médicos te han prohibido entrenar. Te quedan ${widget.manager.injuredWeeks} semana(s) de recuperación.',
-                                      style: TextStyle(
-                                          color: Colors.grey[500],
-                                          fontSize: 13.0,
-                                          height: 1.4),
-                                    ),
-                                    const SizedBox(height: 20.0),
-                                    _buildPrimaryActionButton(
-                                      label: 'DESCANSAR 1 SEMANA',
-                                      icon: Icons.healing,
-                                      color: Colors.orange[800]!,
-                                      borderColor: Colors.orange,
-                                      onPressed: _restInjury,
-                                    ),
-                                  ]
-
-                                  // CASO 3: TRAINING CAMP (si hay pelea agendada) o entrenamiento normal
-                                  else if (widget.manager.scheduledFight != null && weeksToFight > 0) ...[
-                                    // ── TRAINING CAMP desde Inicio ──
-                                    const Text(
-                                      'TRAINING CAMP ACTIVO',
-                                      style: TextStyle(
-                                        color: Colors.indigoAccent,
-                                        fontSize: 11.0,
-                                        fontWeight: FontWeight.w900,
-                                        letterSpacing: 1.5,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 6.0),
-                                    Text(
-                                      '$weeksToFight semana(s) hasta el combate. Ve al tab GYM para el camp completo.',
-                                      style: const TextStyle(color: Colors.white54, fontSize: 12.0),
-                                    ),
-                                    const SizedBox(height: 14.0),
-                                    _buildPrimaryActionButton(
-                                      label: 'IR AL TRAINING CAMP',
-                                      icon: Icons.sports_mma,
-                                      color: Colors.indigo[700]!,
-                                      borderColor: Colors.indigoAccent,
-                                      onPressed: () => setState(() => _selectedIndex = 2),
-                                    ),
-                                  ]
-
-                                  // CASO 4: ENTRENAMIENTO NORMAL — la selección de habilidades se hace en el tab GYM
-                                  else ...[
-                                    // Indicador de fatiga
-                                    if (widget.manager.fatigue > 0)
-                                      Padding(
-                                        padding: const EdgeInsets.only(bottom: 10.0),
-                                        child: Container(
-                                          padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 7.0),
-                                          decoration: BoxDecoration(
-                                            color: fatigueColor.withOpacity(0.08),
-                                            borderRadius: BorderRadius.circular(8.0),
-                                            border: Border.all(color: fatigueColor.withOpacity(0.3), width: 1.0),
-                                          ),
-                                          child: Row(children: [
-                                            Icon(widget.manager.fatigue > 75
-                                                ? Icons.warning_amber_rounded : Icons.battery_charging_full,
-                                                color: fatigueColor, size: 13.0),
-                                            const SizedBox(width: 7.0),
-                                            Expanded(child: Text(
-                                              widget.manager.fatigue > 75
-                                                  ? 'Fatiga critica (${widget.manager.fatigue.toInt()}%) — lesion probable si entrenas.'
-                                                  : 'Fatiga ${widget.manager.fatigue.toInt()}% — rendimiento ${widget.manager.fatigue > 40 ? "reducido" : "normal"}.',
-                                              style: TextStyle(color: fatigueColor, fontSize: 11.0),
-                                            )),
-                                          ]),
-                                        ),
-                                      ),
-
-                                    // Resumen de habilidades seleccionadas
-                                    Container(
-                                      padding: const EdgeInsets.all(12.0),
-                                      decoration: BoxDecoration(
-                                        color: _selectedSubSkills.isEmpty
-                                            ? Colors.white.withOpacity(0.03)
-                                            : const Color(0xFF1E3A5F).withOpacity(0.4),
-                                        borderRadius: BorderRadius.circular(10.0),
-                                        border: Border.all(
-                                          color: _selectedSubSkills.isEmpty
-                                              ? Colors.white12 : Colors.blueAccent.withOpacity(0.4),
-                                          width: 1.0,
-                                        ),
-                                      ),
-                                      child: Row(children: [
-                                        Icon(
-                                          _selectedSubSkills.isEmpty ? Icons.touch_app : Icons.check_circle_outline,
-                                          color: _selectedSubSkills.isEmpty ? Colors.white24 : Colors.blueAccent,
-                                          size: 16.0,
-                                        ),
-                                        const SizedBox(width: 10.0),
-                                        Expanded(child: Text(
-                                          _selectedSubSkills.isEmpty
-                                              ? 'Ve al tab GYM y selecciona las habilidades que quieres entrenar esta semana.'
-                                              : 'Esta semana entrenas: ${_selectedSubSkills.map((k) => kSubSkillNames[k] ?? k).join(' + ')}.',
-                                          style: TextStyle(
-                                            color: _selectedSubSkills.isEmpty ? Colors.white38 : Colors.white70,
-                                            fontSize: 12.0, height: 1.4,
-                                          ),
-                                        )),
-                                      ]),
-                                    ),
-                                    const SizedBox(height: 14.0),
-
-                                    _buildPrimaryActionButton(
-                                      label: _selectedSubSkills.isEmpty
-                                          ? 'SELECCIONA HABILIDADES EN GYM'
-                                          : 'AVANZAR SEMANA — ENTRENAR',
-                                      icon: _selectedSubSkills.isEmpty ? Icons.fitness_center : Icons.arrow_forward,
-                                      color: _selectedSubSkills.isEmpty
-                                          ? const Color(0xFF1A1A1A) : const Color(0xFF1E3A5F),
-                                      borderColor: _selectedSubSkills.isEmpty
-                                          ? Colors.white24 : Colors.blueAccent,
-                                      onPressed: _doSubSkillTraining,
-                                    ),
-                                    const SizedBox(height: 8.0),
-                                    _buildSecondaryActionButton(
-                                      label: 'Semana libre — Descanso (-40% fatiga)',
-                                      icon: Icons.bed,
-                                      onPressed: _restFatigue,
-                                    ),
-                                  ],
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 30.0),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-
-                // ==============================================================
-                // TAB 1: STATS E HISTORIAL
-                // ==============================================================
-                ListView(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 16.0, vertical: 4.0),
-                  children: [
-                    panelPeleador,
-                    const SizedBox(height: 20.0),
-
-                    Container(
-                      padding: const EdgeInsets.all(24.0),
-                      decoration: BoxDecoration(
-                        color: cardColor,
-                        borderRadius: BorderRadius.circular(16.0),
-                        border: Border.all(color: cardBorder, width: 1.0),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'HISTORIAL PROFESIONAL',
-                            style: TextStyle(
-                              color: Colors.grey,
-                              fontSize: 11.0,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 1.5,
-                            ),
-                          ),
-                          const SizedBox(height: 15.0),
-                          f.history.isEmpty
-                              ? Container(
-                                  padding: const EdgeInsets.all(20.0),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white12,
-                                    borderRadius: BorderRadius.circular(10.0),
-                                  ),
-                                  child: const Center(
-                                    child: Text(
-                                      'Sin peleas registradas en tu palmarés.',
-                                      style: TextStyle(
-                                          color: Colors.white54,
-                                          fontStyle: FontStyle.italic),
-                                    ),
-                                  ),
-                                )
-                              : ListView.separated(
-                                  shrinkWrap: true,
-                                  physics:
-                                      const NeverScrollableScrollPhysics(),
-                                  itemCount: f.history.length,
-                                  separatorBuilder: (context, index) =>
-                                      const Divider(
-                                          color: Colors.white12, height: 1.0),
-                                  itemBuilder: (context, index) {
-                                    var record = f.history[index];
-                                    Color resColor = record.result == 'W'
-                                        ? Colors.green
-                                        : (record.result == 'L'
-                                            ? Colors.red
-                                            : Colors.grey);
-                                    return ListTile(
-                                      contentPadding:
-                                          const EdgeInsets.symmetric(
-                                              horizontal: 0.0, vertical: 8.0),
-                                      leading: CircleAvatar(
-                                        radius: 22.0,
-                                        backgroundColor:
-                                            resColor.withOpacity(0.15),
-                                        child: Text(
-                                          record.result,
-                                          style: TextStyle(
-                                              color: resColor,
-                                              fontWeight: FontWeight.w900,
-                                              fontSize: 18.0),
-                                        ),
-                                      ),
-                                      title: Text(
-                                        'vs ${record.opponentName}',
-                                        style: const TextStyle(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 15.0),
-                                      ),
-                                      subtitle: Padding(
-                                        padding:
-                                            const EdgeInsets.only(top: 4.0),
-                                        child: Text(
-                                          '${record.leagueName}  |  ${record.method} (R${record.round})',
-                                          style: const TextStyle(
-                                              color: Colors.white54,
-                                              fontSize: 12.0),
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                ),
-
-                          const Padding(
-                            padding: EdgeInsets.symmetric(vertical: 22.0),
-                            child: Divider(color: Color(0xFF2A2A2A)),
-                          ),
-
-                          const Text(
-                            'ATRIBUTOS DE COMBATE',
-                            style: TextStyle(
-                              color: Colors.grey,
-                              fontSize: 11.0,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 1.5,
-                            ),
-                          ),
-                          const SizedBox(height: 15.0),
-
-                          _buildDetailedStat(
-                              'Striking', f.striking, 100, Colors.redAccent),
-                          _buildDetailedStat(
-                              'Grappling', f.grappling, 100, Colors.blueAccent),
-                          _buildDetailedStat('Sumisiones', f.submissions, 100,
-                              Colors.purpleAccent),
-                          _buildDetailedStat('Defensa de Derribo',
-                              f.takedownDefense, 100, Colors.orangeAccent),
-
-                          const SizedBox(height: 6.0),
-                          const Text(
-                            'El Poder, Cardio y Barbilla pueden reducirse de forma permanente por KOs severos.',
-                            style: TextStyle(
-                                color: Colors.white30,
-                                fontSize: 11.0,
-                                fontStyle: FontStyle.italic),
-                          ),
-                          const SizedBox(height: 12.0),
-
-                          _buildDetailedStat(
-                              'Poder de KO', f.power, f.maxPower, Colors.red),
-                          _buildDetailedStat('Cardio', f.cardio, f.maxCardio,
-                              Colors.greenAccent),
-                          _buildDetailedStat(
-                              'Barbilla', f.chin, f.maxChin, Colors.tealAccent),
-
-                          const Padding(
-                            padding: EdgeInsets.symmetric(vertical: 22.0),
-                            child: Divider(color: Color(0xFF2A2A2A)),
-                          ),
-
-                          // PERKS DESBLOQUEADOS
-                          const Text(
-                            'HABILIDADES PASIVAS (PERKS)',
-                            style: TextStyle(
-                              color: Colors.grey,
-                              fontSize: 11.0,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 1.5,
-                            ),
-                          ),
-                          const SizedBox(height: 12.0),
-
-                          if (f.perkPoints > 0)
-                            Container(
-                              padding: const EdgeInsets.all(12.0),
-                              margin: const EdgeInsets.only(bottom: 12.0),
-                              decoration: BoxDecoration(
-                                color: Colors.amber.withOpacity(0.1),
-                                borderRadius: BorderRadius.circular(10.0),
-                                border: Border.all(
-                                    color: Colors.amber.withOpacity(0.4)),
-                              ),
-                              child: Row(
-                                children: [
-                                  const Icon(Icons.star,
-                                      color: Colors.amber, size: 16.0),
-                                  const SizedBox(width: 8.0),
-                                  Text(
-                                    'Tienes ${f.perkPoints} punto(s) de habilidad disponibles.',
-                                    style: const TextStyle(
-                                        color: Colors.amber,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 13.0),
-                                  ),
-                                ],
-                              ),
-                            ),
-
-                          ...Perk.values.map((perk) {
-                            bool unlocked = f.hasPerk(perk);
-                            bool canAfford = f.perkPoints >= perk.cost;
-                            return Padding(
-                              padding: const EdgeInsets.only(bottom: 10.0),
-                              child: Material(
-                                color: unlocked
-                                    ? Colors.amber.withOpacity(0.08)
-                                    : Colors.white.withOpacity(0.03),
-                                borderRadius: BorderRadius.circular(10.0),
-                                child: InkWell(
-                                  borderRadius: BorderRadius.circular(10.0),
-                                  onTap: (!unlocked && canAfford)
-                                      ? () {
-                                          setState(() {
-                                            String msg = f.unlockPerk(perk);
-                                            ScaffoldMessenger.of(context)
-                                                .showSnackBar(SnackBar(
-                                                    content: Text(msg),
-                                                    backgroundColor:
-                                                        Colors.amber[800]));
-                                          });
-                                        }
-                                      : null,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(12.0),
-                                    child: Row(
-                                      children: [
-                                        Icon(
-                                          unlocked
-                                              ? Icons.lock_open
-                                              : Icons.lock,
-                                          color: unlocked
-                                              ? Colors.amber
-                                              : Colors.white38,
-                                          size: 18.0,
-                                        ),
-                                        const SizedBox(width: 12.0),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                perk.displayName,
-                                                style: TextStyle(
-                                                  color: unlocked
-                                                      ? Colors.amber
-                                                      : Colors.white,
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 13.0,
-                                                ),
-                                              ),
-                                              const SizedBox(height: 2.0),
-                                              Text(
-                                                perk.description,
-                                                style: const TextStyle(
-                                                    color: Colors.white38,
-                                                    fontSize: 11.0),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        if (!unlocked)
-                                          Container(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 8.0, vertical: 4.0),
-                                            decoration: BoxDecoration(
-                                              color: canAfford
-                                                  ? Colors.amber
-                                                      .withOpacity(0.2)
-                                                  : Colors.white12,
-                                              borderRadius:
-                                                  BorderRadius.circular(6.0),
-                                            ),
-                                            child: Text(
-                                              '${perk.cost}pt',
-                                              style: TextStyle(
-                                                color: canAfford
-                                                    ? Colors.amber
-                                                    : Colors.white38,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 11.0,
-                                              ),
-                                            ),
-                                          ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            );
-                          }).toList(),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 30.0),
-                  ],
-                ),
-
-                // ==============================================================
-                // TAB 2: GIMNASIO Y CAMPAMENTOS
-                // ==============================================================
-                ListView(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 16.0, vertical: 4.0),
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(24.0),
-                      decoration: BoxDecoration(
-                        color: cardColor,
-                        borderRadius: BorderRadius.circular(16.0),
-                        border: Border.all(color: cardBorder, width: 1.0),
-                      ),
-                      child: isInjured
-
-                          // --- ESTADO: ENFERMERÍA ---
-                          ? Column(
-                              children: [
-                                const Icon(Icons.local_hospital,
-                                    color: Colors.redAccent, size: 56.0),
-                                const SizedBox(height: 20.0),
-                                const Text(
-                                  'BAJA MÉDICA OBLIGATORIA',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 18.0,
-                                    fontWeight: FontWeight.w900,
-                                    letterSpacing: 1.2,
-                                  ),
-                                ),
-                                const SizedBox(height: 12.0),
-                                Text(
-                                  'Los médicos te han prohibido entrenar.\nTe quedan ${widget.manager.injuredWeeks} semana(s) de recuperación.',
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(
-                                      color: Colors.white54,
-                                      fontSize: 14.0,
-                                      height: 1.5),
-                                ),
-                                const SizedBox(height: 8.0),
-                                const Text(
-                                  'Ve al tab de Inicio para descansar y avanzar el tiempo.',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                      color: Colors.orange,
-                                      fontSize: 13.0,
-                                      fontStyle: FontStyle.italic),
-                                ),
-                              ],
-                            )
-
-                          // --- ESTADO: SEMANA DE PELEA — GYM BLOQUEADO ---
-                          : isFightWeek
-                              ? Column(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.all(20.0),
-                                      decoration: BoxDecoration(
-                                        color:
-                                            Colors.red[900]!.withOpacity(0.2),
-                                        borderRadius:
-                                            BorderRadius.circular(12.0),
-                                        border: Border.all(
-                                            color: Colors.redAccent,
-                                            width: 1.5),
-                                      ),
-                                      child: Column(
-                                        children: [
-                                          const Icon(Icons.sports_mma,
-                                              color: Colors.redAccent,
-                                              size: 40.0),
-                                          const SizedBox(height: 14.0),
-                                          const Text(
-                                            'SEMANA DE PELEA',
-                                            style: TextStyle(
-                                              color: Colors.redAccent,
-                                              fontWeight: FontWeight.w900,
-                                              fontSize: 16.0,
-                                              letterSpacing: 1.5,
-                                            ),
-                                          ),
-                                          const SizedBox(height: 8.0),
-                                          const Text(
-                                            'El gimnasio está cerrado para ti esta semana. Tu trabajo ya está hecho. Ve al tab de Inicio y afronta el pesaje.',
-                                            textAlign: TextAlign.center,
-                                            style: TextStyle(
-                                              color: Colors.white54,
-                                              fontSize: 13.0,
-                                              height: 1.5,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                )
-
-                              // --- ESTADO: GIMNASIO OPERATIVO ---
-                              : Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    // Selector de gimnasio
-                                    const Text(
-                                      'GIMNASIO AFILIADO',
-                                      style: TextStyle(
-                                          color: Colors.grey,
-                                          fontSize: 11.0,
-                                          fontWeight: FontWeight.w900,
-                                          letterSpacing: 1.5),
-                                    ),
-                                    const SizedBox(height: 10.0),
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 14.0, vertical: 4.0),
-                                      decoration: BoxDecoration(
-                                        color: bgColor,
-                                        borderRadius:
-                                            BorderRadius.circular(12.0),
-                                        border: Border.all(
-                                            color: Colors.white24, width: 1.0),
-                                      ),
-                                      child: DropdownButtonHideUnderline(
-                                        child: DropdownButton<Gym>(
-                                          isExpanded: true,
-                                          value: widget.manager.currentGym,
-                                          dropdownColor: bgColor,
-                                          icon: const Icon(Icons.arrow_drop_down,
-                                              color: accentColor),
-                                          items: availableGyms.map((Gym gym) {
-                                            return DropdownMenuItem<Gym>(
-                                              value: gym,
-                                              child: Text(
-                                                '${gym.name}  —  \$${gym.monthlyCost}/mes',
-                                                style: const TextStyle(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.w600,
-                                                    fontSize: 13.0),
-                                              ),
-                                            );
-                                          }).toList(),
-                                          onChanged: (Gym? newGym) {
-                                            setState(() {
-                                              widget.manager.currentGym =
-                                                  newGym;
-                                            });
-                                          },
-                                        ),
-                                      ),
-                                    ),
-
-                                    // Staff especializado
-                                    const SizedBox(height: 20.0),
-                                    const Text(
-                                      'STAFF ESPECIALIZADO',
-                                      style: TextStyle(
-                                          color: Colors.grey,
-                                          fontSize: 11.0,
-                                          fontWeight: FontWeight.w900,
-                                          letterSpacing: 1.5),
-                                    ),
-                                    const SizedBox(height: 10.0),
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 14.0, vertical: 4.0),
-                                      decoration: BoxDecoration(
-                                        color: bgColor,
-                                        borderRadius:
-                                            BorderRadius.circular(12.0),
-                                        border: Border.all(
-                                            color: Colors.white24, width: 1.0),
-                                      ),
-                                      child: DropdownButtonHideUnderline(
-                                        child: DropdownButton<GymStaff>(
-                                          isExpanded: true,
-                                          value: widget.manager.currentStaff,
-                                          dropdownColor: bgColor,
-                                          icon: const Icon(Icons.people,
-                                              color: Colors.blueAccent,
-                                              size: 18.0),
-                                          items:
-                                              availableStaff.map((GymStaff s) {
-                                            return DropdownMenuItem<GymStaff>(
-                                              value: s,
-                                              child: Text(
-                                                s.monthlyCost > 0
-                                                    ? '${s.name}  —  \$${s.monthlyCost}/mes'
-                                                    : s.name,
-                                                style: const TextStyle(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.w600,
-                                                    fontSize: 13.0),
-                                              ),
-                                            );
-                                          }).toList(),
-                                          onChanged: (GymStaff? val) {
-                                            setState(() {
-                                              widget.manager.currentStaff =
-                                                  val!;
-                                            });
-                                          },
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 6.0),
-                                    Text(
-                                      widget.manager.currentStaff.description,
-                                      style: TextStyle(
-                                          color: Colors.grey[600],
-                                          fontSize: 12.0,
-                                          fontStyle: FontStyle.italic),
-                                    ),
-
-                                    const Padding(
-                                      padding: EdgeInsets.symmetric(vertical: 22.0),
-                                      child: Divider(color: Color(0xFF2A2A2A)),
-                                    ),
-
-                                    // CAMPAMENTO INTENSIVO
-                                    if (widget.manager.scheduledFight != null &&
-                                        weeksToFight > 0) ...[
-                                      const Text(
-                                        'TRAINING CAMP — SEMANA A SEMANA',
-                                        style: TextStyle(
-                                          color: Colors.indigoAccent,
-                                          fontSize: 11.0,
-                                          fontWeight: FontWeight.w900,
-                                          letterSpacing: 1.5,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 4.0),
-                                      Text(
-                                        '$weeksToFight semana(s) restantes de campamento.',
-                                        style: const TextStyle(color: Colors.white54, fontSize: 12.0),
-                                      ),
-                                      const SizedBox(height: 14.0),
-
-                                      // Selector de acción: 3 botones estilo tab
-                                      Row(children: [
-                                        _campTabButton('Entrenar', 'train', Icons.fitness_center),
-                                        const SizedBox(width: 8.0),
-                                        _campTabButton('Sparring', 'sparring', Icons.people),
-                                        const SizedBox(width: 8.0),
-                                        _campTabButton('Descansar', 'rest', Icons.bed),
-                                      ]),
-                                      const SizedBox(height: 14.0),
-
-                                      // Contenido según acción
-                                      if (_campAction == 'train') ...[
-                                        Text(
-                                          _campTrainSubSkills.isEmpty
-                                              ? 'Elige hasta 3 habilidades para esta semana de camp:'
-                                              : 'Seleccionadas: ${_campTrainSubSkills.map((k) => kSubSkillNames[k] ?? k).join(' + ')}',
-                                          style: TextStyle(
-                                            color: _campTrainSubSkills.isEmpty ? Colors.white54 : Colors.indigoAccent,
-                                            fontSize: 12.0,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 10.0),
-                                        // Chips por categoría — hasta 3 seleccionables
-                                        ...kSubSkillsByCategory.entries.map((catEntry) => Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Padding(
-                                              padding: const EdgeInsets.only(top: 6.0, bottom: 5.0),
-                                              child: Text(
-                                                kSubSkillCategoryLabel[catEntry.key] ?? catEntry.key,
-                                                style: const TextStyle(color: Colors.grey, fontSize: 10.0,
-                                                    fontWeight: FontWeight.w900, letterSpacing: 1.2),
-                                              ),
-                                            ),
-                                            Wrap(spacing: 6.0, runSpacing: 5.0,
-                                              children: catEntry.value.map((skillKey) {
-                                                bool sel = _campTrainSubSkills.contains(skillKey);
-                                                int sv = f.subSkills[skillKey] ?? 60;
-                                                bool canSel = sel || _campTrainSubSkills.length < 3;
-                                                return FilterChip(
-                                                  label: Text(
-                                                    '${kSubSkillNames[skillKey] ?? skillKey}  $sv',
-                                                    style: TextStyle(
-                                                      fontSize: 11.5,
-                                                      color: sel ? Colors.white : (canSel ? Colors.white70 : Colors.white30),
-                                                      fontWeight: sel ? FontWeight.w900 : FontWeight.normal,
-                                                    ),
-                                                  ),
-                                                  selected: sel,
-                                                  onSelected: canSel || sel
-                                                      ? (val) => setState(() {
-                                                          if (val && _campTrainSubSkills.length < 3) {
-                                                            _campTrainSubSkills.add(skillKey);
-                                                          } else {
-                                                            _campTrainSubSkills.remove(skillKey);
-                                                          }
-                                                        })
-                                                      : null,
-                                                  selectedColor: Colors.indigoAccent,
-                                                  checkmarkColor: Colors.white,
-                                                  backgroundColor: canSel
-                                                      ? const Color(0xFF2A2A2A) : const Color(0xFF1A1A1A),
-                                                  padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
-                                                  side: BorderSide(
-                                                    color: sel
-                                                        ? Colors.indigoAccent
-                                                        : (canSel ? Colors.white24 : Colors.white12),
-                                                    width: 1.0,
-                                                  ),
-                                                );
-                                              }).toList(),
-                                            ),
-                                          ],
-                                        )).toList(),
-                                      ] else if (_campAction == 'sparring') ...[
-                                        const Text('Invitar sparring partner:',
-                                            style: TextStyle(color: Colors.white54, fontSize: 12.0)),
-                                        const SizedBox(height: 8.0),
-                                        ...availableSparringPartners.map((partner) {
-                                          bool selected = _campSparringPartner == partner;
-                                          bool canAfford = widget.manager.money >= partner.cost;
-                                          return GestureDetector(
-                                            onTap: canAfford ? () => setState(() { _campSparringPartner = partner; }) : null,
-                                            child: AnimatedContainer(
-                                              duration: const Duration(milliseconds: 150),
-                                              margin: const EdgeInsets.only(bottom: 6.0),
-                                              padding: const EdgeInsets.all(10.0),
-                                              decoration: BoxDecoration(
-                                                color: selected
-                                                    ? Colors.indigo.withOpacity(0.25)
-                                                    : Colors.white.withOpacity(canAfford ? 0.04 : 0.02),
-                                                borderRadius: BorderRadius.circular(10.0),
-                                                border: Border.all(
-                                                  color: selected ? Colors.indigoAccent : (canAfford ? Colors.white12 : Colors.white.withOpacity(0.05)),
-                                                  width: selected ? 1.5 : 1.0,
-                                                ),
-                                              ),
-                                              child: Row(children: [
-                                                Icon(
-                                                  selected ? Icons.check_circle : Icons.radio_button_unchecked,
-                                                  color: selected ? Colors.indigoAccent : Colors.white24,
-                                                  size: 16.0,
-                                                ),
-                                                const SizedBox(width: 10.0),
-                                                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                                  Row(children: [
-                                                    Text(partner.name,
-                                                        style: TextStyle(
-                                                          color: canAfford ? Colors.white : Colors.white38,
-                                                          fontWeight: FontWeight.bold, fontSize: 13.0)),
-                                                    const SizedBox(width: 6.0),
-                                                    // Quality stars
-                                                    ...List.generate(partner.qualityLevel, (_) =>
-                                                      const Icon(Icons.star, color: Color(0xFFD4AF37), size: 10.0)),
-                                                  ]),
-                                                  Text(partner.specialty,
-                                                      style: const TextStyle(color: Colors.grey, fontSize: 11.0)),
-                                                ])),
-                                                Text(
-                                                  partner.cost == 0 ? 'GRATIS' : '\$${partner.cost}',
-                                                  style: TextStyle(
-                                                    color: canAfford ? Colors.greenAccent : Colors.red[300],
-                                                    fontWeight: FontWeight.bold, fontSize: 12.0),
-                                                ),
-                                              ]),
-                                            ),
-                                          );
-                                        }).toList(),
-                                      ] else ...[
-                                        Container(
-                                          padding: const EdgeInsets.all(14.0),
-                                          decoration: BoxDecoration(
-                                            color: Colors.lightBlue.withOpacity(0.08),
-                                            borderRadius: BorderRadius.circular(10.0),
-                                            border: Border.all(color: Colors.lightBlue.withOpacity(0.3)),
-                                          ),
-                                          child: const Row(children: [
-                                            Icon(Icons.bed, color: Colors.lightBlueAccent, size: 18.0),
-                                            SizedBox(width: 10.0),
-                                            Expanded(child: Text(
-                                              'Semana de recuperacion activa. Fatiga -30%, moral +8. No hay mejoras de habilidad pero evitas lesionarte.',
-                                              style: TextStyle(color: Colors.lightBlueAccent, fontSize: 12.0, height: 1.4),
-                                            )),
-                                          ]),
-                                        ),
-                                      ],
-
-                                      const SizedBox(height: 16.0),
-                                      ElevatedButton(
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor: _campAction == 'rest'
-                                              ? Colors.lightBlue[800]
-                                              : Colors.indigo[600],
-                                          foregroundColor: Colors.white,
-                                          padding: const EdgeInsets.symmetric(vertical: 16.0),
-                                          minimumSize: const Size(double.infinity, 50.0),
-                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
-                                          elevation: 5.0,
-                                        ),
-                                        onPressed: _executeCampWeek,
-                                        child: Text(
-                                          _campAction == 'train'
-                                              ? 'EJECUTAR SEMANA — CAMP${_campTrainSubSkills.isEmpty ? " (SELECCIONA HABILIDADES)" : ": ${_campTrainSubSkills.map((k) => kSubSkillNames[k] ?? k).join(" + ")}"}'
-                                              : _campAction == 'sparring'
-                                                  ? 'EJECUTAR SEMANA — SPARRING${_campSparringPartner != null ? " CON ${_campSparringPartner!.name.toUpperCase()}" : " (SELECCIONA UN PARTNER)"}'
-                                                  : 'EJECUTAR SEMANA — DESCANSO',
-                                          style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 12.0, letterSpacing: 0.8),
-                                        ),
-                                      ),
-                                    ] else ...[
-                                      Container(
-                                        padding: const EdgeInsets.all(16.0),
-                                        decoration: BoxDecoration(
-                                          color: Colors.white12,
-                                          borderRadius: BorderRadius.circular(10.0),
-                                        ),
-                                        child: const Center(child: Text(
-                                          'Sin peleas agendadas. Acepta un combate para activar el Training Camp.',
-                                          textAlign: TextAlign.center,
-                                          style: TextStyle(color: Colors.white38, fontStyle: FontStyle.italic, fontSize: 13.0),
-                                        )),
-                                      ),
-                                    ],
-
-                                    // --- SELECTOR DE ENTRENAMIENTO SEMANAL ---
-                                    const Text(
-                                      'SELECCION DE ENTRENAMIENTO SEMANAL',
-                                      style: TextStyle(
-                                        color: Colors.blueAccent,
-                                        fontSize: 11.0,
-                                        fontWeight: FontWeight.w900,
-                                        letterSpacing: 1.5,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 4.0),
-                                    Text(
-                                      _selectedSubSkills.isEmpty
-                                          ? 'Elige hasta 2 habilidades para la proxima semana de entrenamiento.'
-                                          : 'Seleccionadas: ${_selectedSubSkills.map((k) => kSubSkillNames[k] ?? k).join(' + ')}.',
-                                      style: TextStyle(
-                                        color: _selectedSubSkills.isEmpty ? Colors.white38 : Colors.blueAccent,
-                                        fontSize: 12.0,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 12.0),
-
-                                    // Chips por categoría
-                                    ...kSubSkillsByCategory.entries.map((catEntry) => Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Padding(
-                                          padding: const EdgeInsets.only(top: 6.0, bottom: 5.0),
-                                          child: Text(
-                                            kSubSkillCategoryLabel[catEntry.key] ?? catEntry.key,
-                                            style: const TextStyle(color: Colors.grey, fontSize: 10.0,
-                                                fontWeight: FontWeight.w900, letterSpacing: 1.2),
-                                          ),
-                                        ),
-                                        Wrap(spacing: 6.0, runSpacing: 5.0,
-                                          children: catEntry.value.map((skillKey) {
-                                            bool selected = _selectedSubSkills.contains(skillKey);
-                                            int sv = f.subSkills[skillKey] ?? 60;
-                                            bool canSelect = selected || _selectedSubSkills.length < 2;
-                                            return FilterChip(
-                                              label: Text(
-                                                '${kSubSkillNames[skillKey] ?? skillKey}  $sv',
-                                                style: TextStyle(
-                                                  fontSize: 11.5,
-                                                  color: selected ? Colors.black : (canSelect ? Colors.white70 : Colors.white30),
-                                                  fontWeight: selected ? FontWeight.w900 : FontWeight.normal,
-                                                ),
-                                              ),
-                                              selected: selected,
-                                              onSelected: canSelect || selected
-                                                  ? (val) => setState(() {
-                                                      if (val && _selectedSubSkills.length < 2) {
-                                                        _selectedSubSkills.add(skillKey);
-                                                      } else {
-                                                        _selectedSubSkills.remove(skillKey);
-                                                      }
-                                                    })
-                                                  : null,
-                                              selectedColor: const Color(0xFFD4AF37),
-                                              checkmarkColor: Colors.black,
-                                              backgroundColor: canSelect
-                                                  ? const Color(0xFF2A2A2A) : const Color(0xFF1A1A1A),
-                                              padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
-                                              side: BorderSide(
-                                                color: selected
-                                                    ? const Color(0xFFD4AF37)
-                                                    : (canSelect ? Colors.white24 : Colors.white12),
-                                                width: 1.0,
-                                              ),
-                                            );
-                                          }).toList(),
-                                        ),
-                                      ],
-                                    )).toList(),
-
-                                    const Padding(
-                                      padding: EdgeInsets.symmetric(vertical: 22.0),
-                                      child: Divider(color: Color(0xFF2A2A2A)),
-                                    ),
-
-                                    // --- SIEMPRE: HABILIDADES DE COMBATE ---
-                                    const Padding(
-                                      padding: EdgeInsets.symmetric(vertical: 22.0),
-                                      child: Divider(color: Color(0xFF2A2A2A)),
-                                    ),
-                                    const Text('HABILIDADES DE COMBATE',
-                                        style: TextStyle(color: Colors.grey, fontSize: 11.0,
-                                            fontWeight: FontWeight.w900, letterSpacing: 1.5)),
-                                    const SizedBox(height: 4.0),
-                                    const Text('Mejora con entrenamiento o invierte dinero (hasta nivel 80).',
-                                        style: TextStyle(color: Colors.white30, fontSize: 11.0, fontStyle: FontStyle.italic)),
-                                    const SizedBox(height: 14.0),
-
-                                    // Sub-habilidades por categoría
-                                    ...kSubSkillsByCategory.entries.map((catEntry) => Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Padding(
-                                          padding: const EdgeInsets.only(bottom: 8.0, top: 6.0),
-                                          child: Text(
-                                            kSubSkillCategoryLabel[catEntry.key] ?? catEntry.key,
-                                            style: const TextStyle(color: Colors.grey, fontSize: 10.0,
-                                                fontWeight: FontWeight.w900, letterSpacing: 1.5),
-                                          ),
-                                        ),
-                                        ...catEntry.value.map((skillKey) {
-                                          int sv = f.subSkills[skillKey] ?? 60;
-                                          int cost = subSkillBuyCost(sv);
-                                          Color tierColor = sv >= 86 ? Colors.blueAccent
-                                              : sv >= 76 ? const Color(0xFFD4AF37)
-                                              : sv >= 66 ? Colors.grey
-                                              : Colors.brown;
-
-                                          return Padding(
-                                            padding: const EdgeInsets.only(bottom: 10.0),
-                                            child: Row(children: [
-                                              SizedBox(
-                                                width: 85.0,
-                                                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                                  Text(kSubSkillNames[skillKey] ?? skillKey,
-                                                      style: const TextStyle(color: Colors.white70, fontSize: 11.0, fontWeight: FontWeight.bold)),
-                                                  Text(subSkillTierLabel(sv),
-                                                      style: TextStyle(color: tierColor, fontSize: 9.0, fontWeight: FontWeight.w900, letterSpacing: 0.5)),
-                                                ]),
-                                              ),
-                                              const SizedBox(width: 8.0),
-                                              Expanded(
-                                                child: ClipRRect(
-                                                  borderRadius: BorderRadius.circular(4.0),
-                                                  child: LinearProgressIndicator(
-                                                    value: sv / 100.0,
-                                                    backgroundColor: Colors.white12,
-                                                    color: tierColor,
-                                                    minHeight: 7.0,
-                                                  ),
-                                                ),
-                                              ),
-                                              const SizedBox(width: 8.0),
-                                              Text('$sv', style: TextStyle(color: tierColor, fontSize: 12.0, fontWeight: FontWeight.bold)),
-                                              const SizedBox(width: 8.0),
-                                              if (cost >= 0)
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    setState(() {
-                                                      String result = widget.manager.buySubSkillUpgrade(skillKey);
-                                                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                                                        content: Text(result, style: const TextStyle(fontWeight: FontWeight.bold)),
-                                                        backgroundColor: result.contains('insuf') || result.contains('ya') ? Colors.red : Colors.green[800],
-                                                        behavior: SnackBarBehavior.floating,
-                                                      ));
-                                                    });
-                                                  },
-                                                  child: Container(
-                                                    padding: const EdgeInsets.symmetric(horizontal: 7.0, vertical: 4.0),
-                                                    decoration: BoxDecoration(
-                                                      color: widget.manager.money >= cost
-                                                          ? Colors.green[900]
-                                                          : Colors.white.withOpacity(0.04),
-                                                      borderRadius: BorderRadius.circular(6.0),
-                                                      border: Border.all(
-                                                        color: widget.manager.money >= cost
-                                                            ? Colors.greenAccent.withOpacity(0.4)
-                                                            : Colors.white12,
-                                                        width: 1.0,
-                                                      ),
-                                                    ),
-                                                    child: Text(
-                                                      '\$$cost',
-                                                      style: TextStyle(
-                                                        color: widget.manager.money >= cost
-                                                            ? Colors.greenAccent
-                                                            : Colors.white24,
-                                                        fontSize: 10.0,
-                                                        fontWeight: FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                )
-                                              else
-                                                Container(
-                                                  padding: const EdgeInsets.symmetric(horizontal: 7.0, vertical: 4.0),
-                                                  decoration: BoxDecoration(
-                                                    color: Colors.amber.withOpacity(0.06),
-                                                    borderRadius: BorderRadius.circular(6.0),
-                                                    border: Border.all(color: Colors.amber.withOpacity(0.2)),
-                                                  ),
-                                                  child: const Text('MAX \$', style: TextStyle(color: Colors.amber, fontSize: 9.0)),
-                                                ),
-                                            ]),
-                                          );
-                                        }).toList(),
-                                      ],
-                                    )).toList(),
-                                  ],
-                                ),
-                    ),
-                    const SizedBox(height: 30.0),
-                  ],
-                ),
-
-                // ==============================================================
-                // TAB 3: NEGOCIOS
-                // ==============================================================
-                ListView(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 16.0, vertical: 4.0),
-                  children: [
-
-                    // ── CONTRATO CON PROMOTORA ────────────────────────────
-                    _buildBusinessSection(
-                      title: 'CONTRATO CON PROMOTORA',
-                      bgColor: bgColor, cardColor: cardColor, cardBorder: cardBorder,
-                      child: widget.manager.currentLeague == null
-                          ? const Text('Sin contrato activo. Eres agente libre.',
-                              style: TextStyle(color: Colors.orangeAccent,
-                                  fontStyle: FontStyle.italic))
-                          : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                              // Liga nombre
-                              Row(children: [
-                                const Icon(Icons.workspace_premium,
-                                    color: Color(0xFFD4AF37), size: 18.0),
-                                const SizedBox(width: 8.0),
-                                Text(widget.manager.currentLeague!.name,
-                                    style: const TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.w900,
-                                        fontSize: 16.0)),
-                              ]),
-                              const SizedBox(height: 12.0),
-                              // Datos del contrato
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  _buildContractStat('Peleas restantes',
-                                      '${widget.manager.fightsLeftOnContract}'),
-                                  _buildContractStat('Bolsa por pelea',
-                                      '\$${widget.manager.currentContractPurse}'),
-                                  _buildContractStat('Total contrato',
-                                      '${widget.manager.contractSize} peleas'),
-                                ],
-                              ),
-                              const SizedBox(height: 14.0),
-                              // Satisfacción de la promotora
-                              const Text('SATISFACCIÓN DE LA PROMOTORA',
-                                  style: TextStyle(
-                                      color: Colors.grey,
-                                      fontSize: 10.0,
-                                      fontWeight: FontWeight.w900,
-                                      letterSpacing: 1.2)),
-                              const SizedBox(height: 6.0),
-                              Row(children: [
-                                Expanded(
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(4.0),
-                                    child: LinearProgressIndicator(
-                                      value: widget.manager.promoterSatisfaction / 100.0,
-                                      backgroundColor: Colors.white12,
-                                      color: widget.manager.promoterSatisfaction >= 60
-                                          ? Colors.greenAccent
-                                          : widget.manager.promoterSatisfaction >= 30
-                                              ? Colors.orange
-                                              : Colors.redAccent,
-                                      minHeight: 8.0,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 10.0),
-                                Text(widget.manager.promoterSatisfactionLabel,
-                                    style: const TextStyle(
-                                        color: Colors.white70,
-                                        fontSize: 11.0)),
-                              ]),
-                            ]),
-                    ),
-
-                    const SizedBox(height: 16.0),
-
-                    // ── PATROCINIO ACTIVO ─────────────────────────────────
-                    _buildBusinessSection(
-                      title: 'PATROCINIO ACTIVO',
-                      bgColor: bgColor, cardColor: cardColor, cardBorder: cardBorder,
-                      child: widget.manager.activeSponsorContract == null &&
-                              widget.manager.pendingSponsorOffer == null
-                          ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                              const Text('Sin patrocinador activo. Las marcas te contactarán cuando crezcas.',
-                                  style: TextStyle(color: Colors.white38,
-                                      fontStyle: FontStyle.italic, fontSize: 12.0)),
-                            ])
-                          : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                              // Oferta de patrocinio pendiente (nueva)
-                              if (widget.manager.pendingSponsorOffer != null &&
-                                  widget.manager.pendingRenewalOffer == null) ...[
-                                Container(
-                                  padding: const EdgeInsets.all(14.0),
-                                  decoration: BoxDecoration(
-                                    color: Colors.green[900]!.withOpacity(0.2),
-                                    borderRadius: BorderRadius.circular(12.0),
-                                    border: Border.all(color: Colors.greenAccent.withOpacity(0.4)),
-                                  ),
-                                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                    Row(children: [
-                                      const Icon(Icons.star, color: Colors.greenAccent, size: 16.0),
-                                      const SizedBox(width: 6.0),
-                                      Text(widget.manager.pendingSponsorOffer!.sponsor.name,
-                                          style: const TextStyle(color: Colors.white,
-                                              fontWeight: FontWeight.w900, fontSize: 15.0)),
-                                    ]),
-                                    const SizedBox(height: 6.0),
-                                    Text(widget.manager.pendingSponsorOffer!.pitch,
-                                        style: const TextStyle(color: Colors.white60, fontSize: 12.0)),
-                                    const SizedBox(height: 4.0),
-                                    Text('+\$${widget.manager.pendingSponsorOffer!.sponsor.monthlyIncome}/mes',
-                                        style: const TextStyle(color: Colors.greenAccent,
-                                            fontWeight: FontWeight.bold)),
-                                    const SizedBox(height: 12.0),
-                                    Row(children: [
-                                      Expanded(
-                                        child: OutlinedButton(
-                                          style: OutlinedButton.styleFrom(
-                                            foregroundColor: Colors.white54,
-                                            side: const BorderSide(color: Colors.white24),
-                                            shape: RoundedRectangleBorder(
-                                                borderRadius: BorderRadius.circular(8.0)),
-                                          ),
-                                          onPressed: () => setState(() {
-                                            widget.manager.declineSponsorOffer();
-                                          }),
-                                          child: const Text('RECHAZAR'),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 10.0),
-                                      Expanded(
-                                        child: ElevatedButton(
-                                          style: ElevatedButton.styleFrom(
-                                            backgroundColor: Colors.green[700],
-                                            shape: RoundedRectangleBorder(
-                                                borderRadius: BorderRadius.circular(8.0)),
-                                          ),
-                                          onPressed: () => setState(() {
-                                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                                              content: Text(widget.manager.acceptSponsorOffer()),
-                                              backgroundColor: Colors.green[800],
-                                            ));
-                                          }),
-                                          child: const Text('ACEPTAR',
-                                              style: TextStyle(color: Colors.white,
-                                                  fontWeight: FontWeight.bold)),
-                                        ),
-                                      ),
-                                    ]),
-                                  ]),
-                                ),
-                              ],
-
-                              // Contrato activo
-                              if (widget.manager.activeSponsorContract != null) ...[
-                                Row(children: [
-                                  const Icon(Icons.handshake, color: Colors.greenAccent, size: 18.0),
-                                  const SizedBox(width: 8.0),
-                                  Text(widget.manager.activeSponsorContract!.sponsor.name,
-                                      style: const TextStyle(color: Colors.white,
-                                          fontWeight: FontWeight.w900, fontSize: 15.0)),
-                                ]),
-                                const SizedBox(height: 8.0),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    _buildContractStat('Mensualidad',
-                                        '\$${widget.manager.activeSponsorContract!.sponsor.monthlyIncome}'),
-                                    _buildContractStat('Meses restantes',
-                                        '${widget.manager.activeSponsorContract!.monthsRemaining}'),
-                                    _buildContractStat('Duración total',
-                                        widget.manager.activeSponsorContract!.durationLabel),
-                                  ],
-                                ),
-                                const SizedBox(height: 10.0),
-                                // Oferta de renovación
-                                if (widget.manager.pendingRenewalOffer != null) ...[
-                                  Container(
-                                    margin: const EdgeInsets.only(top: 6.0),
-                                    padding: const EdgeInsets.all(12.0),
-                                    decoration: BoxDecoration(
-                                      color: Colors.amber[900]!.withOpacity(0.15),
-                                      borderRadius: BorderRadius.circular(10.0),
-                                      border: Border.all(color: Colors.amber.withOpacity(0.4)),
-                                    ),
-                                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                      const Text('⏳ OFERTA DE RENOVACIÓN',
-                                          style: TextStyle(color: Colors.amber,
-                                              fontWeight: FontWeight.w900, fontSize: 11.0)),
-                                      const SizedBox(height: 4.0),
-                                      Text(widget.manager.pendingRenewalOffer!.pitch,
-                                          style: const TextStyle(color: Colors.white60, fontSize: 12.0)),
-                                      const SizedBox(height: 10.0),
-                                      Row(children: [
-                                        Expanded(
-                                          child: OutlinedButton(
-                                            style: OutlinedButton.styleFrom(
-                                              foregroundColor: Colors.white54,
-                                              side: const BorderSide(color: Colors.white24),
-                                              shape: RoundedRectangleBorder(
-                                                  borderRadius: BorderRadius.circular(8.0)),
-                                            ),
-                                            onPressed: () => setState(
-                                                () => widget.manager.dropSponsorContract()),
-                                            child: const Text('NO RENOVAR'),
-                                          ),
-                                        ),
-                                        const SizedBox(width: 10.0),
-                                        Expanded(
-                                          child: ElevatedButton(
-                                            style: ElevatedButton.styleFrom(
-                                              backgroundColor: Colors.amber[700],
-                                              shape: RoundedRectangleBorder(
-                                                  borderRadius: BorderRadius.circular(8.0)),
-                                            ),
-                                            onPressed: () => setState(
-                                                () => widget.manager.renewSponsorContract()),
-                                            child: const Text('RENOVAR',
-                                                style: TextStyle(color: Colors.white,
-                                                    fontWeight: FontWeight.bold)),
-                                          ),
-                                        ),
-                                      ]),
-                                    ]),
-                                  ),
-                                ] else ...[
-                                  OutlinedButton.icon(
-                                    icon: const Icon(Icons.cancel_outlined,
-                                        color: Colors.red, size: 16.0),
-                                    label: const Text('Rescindir contrato',
-                                        style: TextStyle(color: Colors.red, fontSize: 12.0)),
-                                    style: OutlinedButton.styleFrom(
-                                      side: const BorderSide(color: Colors.red, width: 0.8),
-                                      shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(8.0)),
-                                      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
-                                    ),
-                                    onPressed: () => setState(
-                                        () => widget.manager.dropSponsorContract()),
-                                  ),
-                                ],
-                              ],
-                            ]),
-                    ),
-
-                    const SizedBox(height: 16.0),
-
-                    // ── REPRESENTANTE ─────────────────────────────────────
-                    _buildBusinessSection(
-                      title: 'REPRESENTANTE',
-                      bgColor: bgColor, cardColor: cardColor, cardBorder: cardBorder,
-                      child: _buildDropdownContainer(
-                        bgColor: bgColor,
-                        child: DropdownButtonHideUnderline(
-                          child: DropdownButton<Agent>(
-                            isExpanded: true,
-                            value: widget.manager.currentAgent,
-                            dropdownColor: bgColor,
-                            icon: const Icon(Icons.business_center,
-                                color: Colors.white38, size: 18.0),
-                            items: availableAgents
-                                .map((Agent a) => DropdownMenuItem<Agent>(
-                                      value: a,
-                                      child: Text(
-                                        '${a.name}  —  ${a.feePercentage}% comisión',
-                                        style: const TextStyle(color: Colors.white,
-                                            fontWeight: FontWeight.w600, fontSize: 13.0),
-                                      ),
-                                    ))
-                                .toList(),
-                            onChanged: (Agent? val) =>
-                                setState(() => widget.manager.currentAgent = val!),
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 16.0),
-
-                    // ── EQUIPO DE ESQUINA ─────────────────────────────────
-                    _buildBusinessSection(
-                      title: 'EQUIPO DE ESQUINA',
-                      bgColor: bgColor, cardColor: cardColor, cardBorder: cardBorder,
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        _buildDropdownContainer(
-                          bgColor: bgColor,
-                          child: DropdownButtonHideUnderline(
-                            child: DropdownButton<Cornerman>(
-                              isExpanded: true,
-                              value: widget.manager.currentCorner,
-                              dropdownColor: bgColor,
-                              icon: const Icon(Icons.group,
-                                  color: Colors.blueAccent, size: 18.0),
-                              items: availableCorners
-                                  .map((Cornerman cm) => DropdownMenuItem<Cornerman>(
-                                        value: cm,
-                                        child: Text(
-                                          '${cm.name}  —  -\$${cm.costPerFight} por pelea',
-                                          style: const TextStyle(color: Colors.white,
-                                              fontWeight: FontWeight.bold, fontSize: 13.0),
-                                        ),
-                                      ))
-                                  .toList(),
-                              onChanged: (Cornerman? val) =>
-                                  setState(() => widget.manager.currentCorner = val!),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 6.0),
-                        const Text('Tu esquina curará vida y estamina entre rounds durante la pelea.',
-                            style: TextStyle(color: Colors.grey, fontSize: 12.0,
-                                fontStyle: FontStyle.italic)),
-                      ]),
-                    ),
-
-                    const SizedBox(height: 16.0),
-
-                    // ── INVERSIONES Y CIRUGÍAS ────────────────────────────
-                    _buildBusinessSection(
-                      title: 'INVERSIONES Y CIRUGÍAS',
-                      bgColor: bgColor, cardColor: cardColor, cardBorder: cardBorder,
-                      child: Column(
-                        children: availableShopItems.map((item) {
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 10.0),
-                            child: Row(children: [
-                              Expanded(
-                                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                  Text(item.name,
-                                      style: const TextStyle(color: Colors.white,
-                                          fontWeight: FontWeight.bold, fontSize: 14.0)),
-                                  const SizedBox(height: 3.0),
-                                  Text(item.description,
-                                      style: const TextStyle(color: Colors.grey, fontSize: 12.0)),
-                                ]),
-                              ),
-                              const SizedBox(width: 12.0),
-                              ElevatedButton(
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.green[800],
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(8.0)),
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 14.0, vertical: 10.0),
-                                ),
-                                onPressed: () => _buyItem(item),
-                                child: Text('\$${item.price}',
-                                    style: const TextStyle(color: Colors.white,
-                                        fontWeight: FontWeight.w900)),
-                              ),
-                            ]),
-                          );
-                        }).toList(),
-                      ),
-                    ),
-
-                    const SizedBox(height: 30.0),
-                  ],
-                ),
-
-                // ==============================================================
-                // TAB 4: REDES SOCIALES
-                // ==============================================================
-                Column(children: [
-                  // Campo de texto para postear
-                  Container(
-                    padding: const EdgeInsets.all(12.0),
-                    color: cardColor,
-                    child: Row(children: [
-                      Expanded(
-                        child: TextField(
-                          controller: _socialController,
-                          style: const TextStyle(color: Colors.white, fontSize: 13.0),
-                          maxLines: 2,
-                          decoration: InputDecoration(
-                            hintText: '¿Qué quieres decirle al mundo?',
-                            hintStyle: const TextStyle(color: Colors.white38),
-                            filled: true,
-                            fillColor: bgColor,
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.0),
-                              borderSide: BorderSide.none,
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 12.0, vertical: 10.0),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8.0),
-                      ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF1DA1F2),
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(20.0)),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 16.0, vertical: 12.0),
-                        ),
-                        onPressed: () {
-                          final text = _socialController.text.trim();
-                          if (text.isNotEmpty) {
-                            setState(() {
-                              widget.manager.playerPost(text);
-                              _socialController.clear();
-                            });
-                          }
-                        },
-                        child: const Text('Publicar',
-                            style: TextStyle(
-                                color: Colors.white, fontWeight: FontWeight.bold)),
-                      ),
-                    ]),
-                  ),
-                  // Feed de posts
-                  Expanded(
-                    child: widget.manager.socialFeed.isEmpty
-                        ? const Center(
-                            child: Text('El feed está vacío. ¡Pelea y haz ruido!',
-                                style: TextStyle(
-                                    color: Colors.white38,
-                                    fontStyle: FontStyle.italic)))
-                        : ListView.builder(
-                            itemCount: widget.manager.socialFeed.length,
-                            itemBuilder: (ctx, i) {
-                              final post = widget.manager.socialFeed[i];
-                              return Container(
-                                margin: const EdgeInsets.symmetric(
-                                    horizontal: 12.0, vertical: 4.0),
-                                padding: const EdgeInsets.all(14.0),
-                                decoration: BoxDecoration(
-                                  color: post.isHighlight
-                                      ? Colors.amber[900]!.withOpacity(0.15)
-                                      : post.isPlayer
-                                          ? const Color(0xFF1DA1F2).withOpacity(0.08)
-                                          : cardColor,
-                                  borderRadius: BorderRadius.circular(14.0),
-                                  border: Border.all(
-                                    color: post.isHighlight
-                                        ? Colors.amber.withOpacity(0.4)
-                                        : post.isPlayer
-                                            ? const Color(0xFF1DA1F2).withOpacity(0.3)
-                                            : Colors.white12,
-                                    width: 1.0,
-                                  ),
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(children: [
-                                      CircleAvatar(
-                                        radius: 18.0,
-                                        backgroundColor: post.isPlayer
-                                            ? const Color(0xFF1DA1F2)
-                                            : Colors.white24,
-                                        child: Text(
-                                          post.author.isNotEmpty
-                                              ? post.author[0].toUpperCase()
-                                              : '?',
-                                          style: const TextStyle(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 10.0),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Text(post.author,
-                                                style: const TextStyle(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.w900,
-                                                    fontSize: 13.0)),
-                                            Text(post.handle,
-                                                style: const TextStyle(
-                                                    color: Colors.white38,
-                                                    fontSize: 11.0)),
-                                          ],
-                                        ),
-                                      ),
-                                      Text(post.timeLabel,
-                                          style: const TextStyle(
-                                              color: Colors.white38,
-                                              fontSize: 11.0)),
-                                    ]),
-                                    const SizedBox(height: 10.0),
-                                    Text(post.content,
-                                        style: const TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 13.0,
-                                            height: 1.4)),
-                                    const SizedBox(height: 10.0),
-                                    Row(children: [
-                                      const Icon(Icons.favorite_border,
-                                          color: Colors.white38, size: 14.0),
-                                      const SizedBox(width: 4.0),
-                                      Text('${post.likes}',
-                                          style: const TextStyle(
-                                              color: Colors.white38,
-                                              fontSize: 11.0)),
-                                      const SizedBox(width: 16.0),
-                                      const Icon(Icons.repeat,
-                                          color: Colors.white38, size: 14.0),
-                                      const SizedBox(width: 4.0),
-                                      Text('${post.retweets}',
-                                          style: const TextStyle(
-                                              color: Colors.white38,
-                                              fontSize: 11.0)),
-                                    ]),
-                                  ],
-                                ),
-                              );
-                            },
-                          ),
-                  ),
-                ]),
-
-                // ==============================================================
-                // TAB 5: RANKING POR LIGAS
-                // ==============================================================
-                StatefulBuilder(
-                  builder: (context, setRankState) {
-                    // Liga seleccionada (por defecto: la del jugador o UFA)
-                    _selectedRankLeague ??= widget.manager.currentLeague ??
-                        availableLeagues.last;
-                    final selLeague = _selectedRankLeague!;
-                    final champion = widget.manager.getChampion(
-                        selLeague.acronym, f.weightClass);
-                    final ranking = widget.manager.getLeagueRanking(selLeague);
-                    return ListView(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16.0, vertical: 4.0),
-                      children: [
-                        // Selector de liga
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 14.0, vertical: 4.0),
-                          decoration: BoxDecoration(
-                            color: cardColor,
-                            borderRadius: BorderRadius.circular(12.0),
-                            border: Border.all(color: cardBorder),
-                          ),
-                          child: DropdownButtonHideUnderline(
-                            child: DropdownButton<League>(
-                              isExpanded: true,
-                              value: selLeague,
-                              dropdownColor: cardColor,
-                              icon: const Icon(Icons.arrow_drop_down,
-                                  color: accentColor),
-                              items: availableLeagues
-                                  .where((l) => l.acronym != 'HDH')
-                                  .map((l) => DropdownMenuItem(
-                                        value: l,
-                                        child: Text('${l.name}  (${l.acronym})',
-                                            style: const TextStyle(
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 13.0)),
-                                      ))
-                                  .toList(),
-                              onChanged: (l) =>
-                                  setRankState(() => _selectedRankLeague = l),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 12.0),
-
-                        // Card campeón
-                        if (champion != null)
-                          Container(
-                            margin: const EdgeInsets.only(bottom: 12.0),
-                            padding: const EdgeInsets.all(16.0),
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: [Colors.amber[900]!.withOpacity(0.4),
-                                         Colors.amber[700]!.withOpacity(0.15)],
-                              ),
-                              borderRadius: BorderRadius.circular(14.0),
-                              border: Border.all(
-                                  color: Colors.amber[600]!, width: 1.5),
-                            ),
-                            child: Row(children: [
-                              const Icon(Icons.emoji_events,
-                                  color: Colors.amber, size: 32.0),
-                              const SizedBox(width: 12.0),
-                              Expanded(child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const Text('CAMPEÓN',
-                                      style: TextStyle(
-                                          color: Colors.amber,
-                                          fontSize: 10.0,
-                                          fontWeight: FontWeight.w900,
-                                          letterSpacing: 1.5)),
-                                  Text(champion.fighterName,
-                                      style: TextStyle(
-                                          color: champion.fighterName ==
-                                                  f.name
-                                              ? Colors.greenAccent
-                                              : Colors.white,
-                                          fontSize: 18.0,
-                                          fontWeight: FontWeight.w900)),
-                                  Text(
-                                      '${champion.defenses} defensa(s) · Desde ${champion.monthWon}/${champion.yearWon}',
-                                      style: const TextStyle(
-                                          color: Colors.white54,
-                                          fontSize: 11.0)),
-                                ],
-                              )),
-                            ]),
-                          ),
-
-                        // Ranking
-                        Container(
-                          padding: const EdgeInsets.all(20.0),
-                          decoration: BoxDecoration(
-                            color: cardColor,
-                            borderRadius: BorderRadius.circular(16.0),
-                            border: Border.all(color: cardBorder),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'RANKING ${selLeague.name.toUpperCase()}',
-                                style: TextStyle(
-                                    color: Colors.amber[400],
-                                    fontSize: 11.0,
-                                    fontWeight: FontWeight.w900,
-                                    letterSpacing: 1.5),
-                              ),
-                              Text(f.weightClass,
-                                  style: const TextStyle(
-                                      color: Colors.grey, fontSize: 12.0)),
-                              const Padding(
-                                padding:
-                                    EdgeInsets.symmetric(vertical: 10.0),
-                                child: Divider(
-                                    color: Color(0xFF2A2A2A), height: 1.0),
-                              ),
-                              if (ranking.isEmpty)
-                                const Text(
-                                    'No hay peleadores en esta liga para tu clase de peso.',
-                                    style: TextStyle(
-                                        color: Colors.white38,
-                                        fontStyle: FontStyle.italic))
-                              else
-                                ...ranking.take(15).toList().asMap().entries.map((e) {
-                                  final idx = e.key;
-                                  final fighter = e.value;
-                                  final bool isChamp =
-                                      fighter.name == champion?.fighterName;
-                                  final bool isMe = fighter.name == f.name;
-                                  return ListTile(
-                                    contentPadding:
-                                        const EdgeInsets.symmetric(
-                                            horizontal: 0.0, vertical: 2.0),
-                                    leading: CircleAvatar(
-                                      backgroundColor: isChamp
-                                          ? Colors.amber.withOpacity(0.25)
-                                          : Colors.white12,
-                                      child: Text(
-                                        isChamp ? 'C' : '${idx + 1}',
-                                        style: TextStyle(
-                                            color: isChamp
-                                                ? Colors.amber
-                                                : Colors.white,
-                                            fontWeight: FontWeight.bold),
-                                      ),
-                                    ),
-                                    title: Text(
-                                      fighter.name +
-                                          (isChamp ? '  🏆' : '') +
-                                          (isMe ? '  ← TÚ' : ''),
-                                      style: TextStyle(
-                                          color: isMe
-                                              ? Colors.greenAccent
-                                              : Colors.white,
-                                          fontWeight: isMe
-                                              ? FontWeight.w900
-                                              : FontWeight.bold,
-                                          fontSize: 13.0),
-                                    ),
-                                    subtitle: Text(
-                                      '${fighter.wins}V-${fighter.losses}D · ${fighter.weightClass.split(' ').first}',
-                                      style: const TextStyle(
-                                          color: Colors.white38,
-                                          fontSize: 11.0),
-                                    ),
-                                  );
-                                }),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 30.0),
-                      ],
-                    );
-                  },
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          border:
-              const Border(top: BorderSide(color: Color(0xFF2A2A2A), width: 1.0)),
-          color: cardColor,
-        ),
-        child: BottomNavigationBar(
-          type: BottomNavigationBarType.fixed,
-          backgroundColor: cardColor,
-          elevation: 0.0,
-          items: const <BottomNavigationBarItem>[
-            BottomNavigationBarItem(
-              icon: Padding(
-                  padding: EdgeInsets.only(bottom: 3.0),
-                  child: Icon(Icons.home_outlined)),
-              activeIcon: Padding(
-                  padding: EdgeInsets.only(bottom: 3.0),
-                  child: Icon(Icons.home)),
-              label: 'Inicio',
-            ),
-            BottomNavigationBarItem(
-              icon: Padding(
-                  padding: EdgeInsets.only(bottom: 3.0),
-                  child: Icon(Icons.person_outline)),
-              activeIcon: Padding(
-                  padding: EdgeInsets.only(bottom: 3.0),
-                  child: Icon(Icons.person)),
-              label: 'Perfil',
-            ),
-            BottomNavigationBarItem(
-              icon: Padding(
-                  padding: EdgeInsets.only(bottom: 3.0),
-                  child: Icon(Icons.fitness_center_outlined)),
-              activeIcon: Padding(
-                  padding: EdgeInsets.only(bottom: 3.0),
-                  child: Icon(Icons.fitness_center)),
-              label: 'Gym',
-            ),
-            BottomNavigationBarItem(
-              icon: Padding(
-                  padding: EdgeInsets.only(bottom: 3.0),
-                  child: Icon(Icons.work_outline)),
-              activeIcon: Padding(
-                  padding: EdgeInsets.only(bottom: 3.0),
-                  child: Icon(Icons.work)),
-              label: 'Negocios',
-            ),
-            BottomNavigationBarItem(
-              icon: Padding(
-                  padding: EdgeInsets.only(bottom: 3.0),
-                  child: Icon(Icons.tag_outlined)),
-              activeIcon: Padding(
-                  padding: EdgeInsets.only(bottom: 3.0),
-                  child: Icon(Icons.tag)),
-              label: 'Social',
-            ),
-            BottomNavigationBarItem(
-              icon: Padding(
-                  padding: EdgeInsets.only(bottom: 3.0),
-                  child: Icon(Icons.leaderboard_outlined)),
-              activeIcon: Padding(
-                  padding: EdgeInsets.only(bottom: 3.0),
-                  child: Icon(Icons.leaderboard)),
-              label: 'Ranking',
-            ),
-          ],
-          currentIndex: _selectedIndex,
-          selectedItemColor: accentColor,
-          unselectedItemColor: Colors.grey[600],
-          selectedLabelStyle:
-              const TextStyle(fontWeight: FontWeight.bold, fontSize: 10.0),
-          unselectedLabelStyle:
-              const TextStyle(fontWeight: FontWeight.normal, fontSize: 10.0),
-          onTap: _onItemTapped,
+          ]),
         ),
       ),
+      bottomNavigationBar: _barraNavegacion(),
     );
   }
 
@@ -3185,73 +2023,329 @@ class _HomeScreenState extends State<HomeScreen> {
   // --- WIDGETS DE APOYO PARA EL BUILD ---
   // ==========================================================================
 
-  Widget _buildPrimaryActionButton({
-    required String label,
-    required IconData icon,
-    required Color color,
-    required Color borderColor,
-    required VoidCallback onPressed,
-  }) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: color,
-          foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(vertical: 20.0),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14.0),
-            side: BorderSide(color: borderColor.withOpacity(0.6), width: 1.5),
-          ),
-          elevation: 4.0,
-        ),
-        onPressed: onPressed,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 20.0),
-            const SizedBox(width: 10.0),
-            Text(
-              label,
-              style: const TextStyle(
-                fontSize: 14.0,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 1.2,
-              ),
+  // REDES SOCIALES: panel de respuestas predefinidas a menciones
+  // ============================================================
+  // SOCIAL TAB
+  // ============================================================
+
+  /// Las redes, como una red social de verdad: tu perfil con su cabecera, lo
+  /// que dicen de ti y lo que se cuenta, en publicaciones sin cajas, con
+  /// verificado, respuestas, reposts, me gusta y visualizaciones. Aviso del
+  /// jugador: "que las apps se parezcan a las que imitan".
+  Widget _buildSocialTab() {
+    final m = widget.manager;
+    final f = m.currentFighter;
+    final String playerHandle = m.tuArroba;
+    // Se listan las últimas menciones, estén marcadas como vistas o no: al
+    // entrar en el tab se marcan todas, y si se filtrara por no vistas la
+    // pantalla se quedaría en blanco justo al abrirla.
+    final pendingMentions = m.socialFeed
+        .where((p) => !p.isPlayer && p.content.contains(f.name))
+        .toList();
+    // El feed general excluye lo que ya sale en HABLAN DE TI: si no, el mismo
+    // post aparecía dos veces seguidas en la misma pantalla.
+    final mostradasArriba = pendingMentions.take(4).toSet();
+    final otrosPosts =
+        m.socialFeed.where((p) => !mostradasArriba.contains(p)).toList();
+
+    final bool hasFight = m.scheduledFight != null;
+    final bool alreadyTrashTalked = f.trashTalkPending;
+    final bool alreadyRespectful = f.wasRespectfulPending;
+    final Color piel = AppTheme.skin.ink;
+
+    Widget cabecera(String texto, {String? extra}) => Container(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+          decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: SocialColors.divisor))),
+          child: Row(children: [
+            Expanded(
+              child: Tx(texto,
+                  style: AppTheme.body(size: 17, color: SocialColors.texto, weight: FontWeight.w800)
+                      .copyWith(fontStyle: FontStyle.normal)),
             ),
+            if (extra != null) Text(extra, style: AppTheme.body(size: 12, color: SocialColors.secundario)),
+          ]),
+        );
+
+    return ColoredBox(
+      key: const Key('appRedes'),
+      color: SocialColors.fondo,
+      child: ListView(
+        padding: const EdgeInsets.only(bottom: 24),
+        children: [
+          // ── PERFIL ───────────────────────────────────────────
+          SizedBox(
+            height: 150,
+            child: Stack(clipBehavior: Clip.none, children: [
+              // La cabecera: tú, con los brazos en alto.
+              SizedBox(
+                height: 96,
+                width: double.infinity,
+                child: FotoDeEscena(Escena.celebra, f.name, color: piel, alignment: const Alignment(0, -0.3)),
+              ),
+              Positioned(
+                left: 14,
+                top: 60,
+                child: Container(
+                  padding: const EdgeInsets.all(3),
+                  decoration: const BoxDecoration(color: SocialColors.fondo, shape: BoxShape.circle),
+                  // Tus iniciales, como en el ranking y en la ficha.
+                  child: _Iniciales(f.name, color: piel, tam: 72),
+                ),
+              ),
+              Positioned(
+                right: 14,
+                top: 106,
+                child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                  Text(f.followerString,
+                      style: AppTheme.body(size: 17, color: SocialColors.texto, weight: FontWeight.w800)),
+                  Tx('seguidores', style: AppTheme.body(size: 11.5, color: SocialColors.secundario)),
+                ]),
+              ),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 2, 16, 12),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Flexible(
+                  child: Tx(f.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.body(size: 18, color: SocialColors.texto, weight: FontWeight.w800)
+                          .copyWith(fontStyle: FontStyle.normal)),
+                ),
+                if (f.socialMediaFollowers >= 100000) ...[
+                  const SizedBox(width: 4),
+                  const Icon(Icons.verified, size: 18, color: SocialColors.azul),
+                ],
+              ]),
+              Text(playerHandle, style: AppTheme.body(size: 13, color: SocialColors.secundario)),
+            ]),
+          ),
+
+          // ── ACCIONES PRE-PELEA (solo si hay rival programado) ────
+          if (hasFight)
+            Container(
+              margin: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+              decoration: BoxDecoration(color: SocialColors.tarjeta, borderRadius: BorderRadius.circular(14)),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [
+                  const Icon(Icons.sports_mma, color: SocialColors.rosa, size: 15),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Tx('vs ${m.scheduledFight!.opponent.name}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.body(size: 13.5, color: SocialColors.texto, weight: FontWeight.w700)),
+                  ),
+                ]),
+                const SizedBox(height: 10),
+                Row(children: [
+                  Expanded(child: _socialActionButton(
+                    label: alreadyTrashTalked ? 'TRASH TALK ✓' : 'TRASH TALK',
+                    icon: Icons.whatshot,
+                    color: SocialColors.rosa,
+                    enabled: !alreadyTrashTalked && !alreadyRespectful,
+                    // `doTrashTalk` ya publica el mensaje en el feed, que está
+                    // justo debajo: el snackbar solo repetía lo mismo tapándolo.
+                    onTap: () => setState(() => m.doTrashTalk()),
+                  )),
+                  const SizedBox(width: 8),
+                  Expanded(child: _socialActionButton(
+                    label: alreadyRespectful ? 'RESPETAR ✓' : 'RESPETAR',
+                    icon: Icons.handshake_outlined,
+                    color: SocialColors.azul,
+                    enabled: !alreadyTrashTalked && !alreadyRespectful,
+                    onTap: () => setState(() => m.beRespectful()),
+                  )),
+                ]),
+                if (alreadyTrashTalked || alreadyRespectful)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Tx(
+                      alreadyTrashTalked ? 'Has retado al rival. Los medios te observan.' : 'Has mostrado respeto. La clase suma puntos.',
+                      style: AppTheme.body(size: 12, color: SocialColors.secundario),
+                    ),
+                  ),
+              ]),
+            ),
+
+          // Aquí iba el bloque de PUBLICAR con cuatro frases hechas. Fuera: el
+          // jugador no quiere poder publicar ni responder nada. Las redes son
+          // una ventana a lo que se dice de él, no una herramienta más.
+
+          // ── LO QUE DICEN DE TI ────────────────────────────────
+          if (pendingMentions.isNotEmpty) ...[
+            cabecera(t('theyTalk')),
+            ...pendingMentions.take(4).map(_buildFeedPostCard),
           ],
-        ),
+
+          // ── FEED ─────────────────────────────────────────────
+          cabecera('Actualidad', extra: '${otrosPosts.length} posts'),
+          if (otrosPosts.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 32),
+              child: Center(child: Tx(t('noFeed'), style: AppTheme.body(size: 13, color: SocialColors.secundario))),
+            )
+          else
+            ...otrosPosts.map(_buildFeedPostCard),
+        ],
       ),
     );
   }
 
-  Widget _buildSecondaryActionButton({
-    required String label,
-    required IconData icon,
-    required VoidCallback onPressed,
+  Widget _socialActionButton({
+    required String label, required IconData icon,
+    required Color color, required bool enabled, required VoidCallback onTap,
   }) {
-    return SizedBox(
-      width: double.infinity,
-      child: OutlinedButton(
-        style: OutlinedButton.styleFrom(
-          foregroundColor: Colors.lightBlueAccent,
-          padding: const EdgeInsets.symmetric(vertical: 14.0),
-          side: const BorderSide(color: Colors.lightBlueAccent, width: 1.0),
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12.0)),
+    return MarcaAlApoyar(activo: enabled, forma: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)), child: GestureDetector(
+      onTap: enabled ? onTap : null,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 9),
+        decoration: BoxDecoration(
+          color: enabled ? color : Colors.transparent,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: enabled ? color : SocialColors.divisor),
         ),
-        onPressed: onPressed,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 16.0),
-            const SizedBox(width: 8.0),
-            Text(label,
-                style: const TextStyle(
-                    fontWeight: FontWeight.bold, fontSize: 13.0)),
-          ],
-        ),
+        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Icon(icon, color: enabled ? Colors.white : SocialColors.secundario, size: 15),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Tx(label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.body(size: 12.5, color: enabled ? Colors.white : SocialColors.secundario, weight: FontWeight.w800)
+                    .copyWith(fontStyle: FontStyle.normal)),
+          ),
+        ]),
       ),
+    ));
+  }
+
+  /// Una publicación: avatar, nombre (con verificado si es una cuenta grande),
+  /// usuario y hora, el texto y la fila de respuestas, reposts, me gusta y
+  /// visualizaciones. Las cifras salen de los me gusta, no del azar.
+  Widget _buildFeedPostCard(SocialPost post) {
+    final String ini = post.author.isNotEmpty ? post.author[0].toUpperCase() : '?';
+    // Los creadores reales (lib/creadores.dart), con su foto, su nombre y su
+    // @ de X; también en lo guardado con las cuentas inventadas de antes.
+    final Creador? creador = post.isPlayer ? null : creadorDeCuenta(post.author, post.handle);
+    final String autor = creador?.nombreX ?? post.author;
+    final String arroba = creador?.handleX ?? post.handle;
+    final Medio? medio = creador != null ? null : kMedios.where((x) => x.handle == post.handle).firstOrNull;
+    final bool cuentaOficial = !post.isPlayer &&
+        (post.handle.endsWith('official') ||
+            post.handle.endsWith('_oficial') ||
+            post.handle == kPodcast.handle);
+    final Color c = post.isPlayer ? AppTheme.skin.ink : ChatColors.deNombre(post.author);
+    // A una persona real no se le pone una insignia que no tiene.
+    final bool verificado = post.isPlayer
+        ? widget.manager.currentFighter.socialMediaFollowers >= 100000
+        : creador == null && post.likes >= 400;
+    String cifra(int n) => n >= 1000000
+        ? '${(n / 1000000).toStringAsFixed(1)}M'
+        : n >= 1000
+            ? '${(n / 1000).toStringAsFixed(1)}K'
+            : '$n';
+    Widget accion(IconData i, int n, {Color color = SocialColors.secundario}) => Expanded(
+          child: Row(children: [
+            Icon(i, size: 16, color: color),
+            const SizedBox(width: 4),
+            Flexible(
+              child: Text(cifra(n),
+                  maxLines: 1, overflow: TextOverflow.clip, style: AppTheme.body(size: 12, color: color)),
+            ),
+          ]),
+        );
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 8),
+      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: SocialColors.divisor))),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        if (post.isHighlight)
+          Padding(
+            padding: const EdgeInsets.only(left: 30, bottom: 4),
+            child: Row(children: [
+              const Icon(Icons.trending_up, size: 13, color: SocialColors.secundario),
+              const SizedBox(width: 6),
+              Tx('Viral', style: AppTheme.body(size: 12, color: SocialColors.secundario, weight: FontWeight.w700)),
+            ]),
+          ),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          if (creador != null)
+            // Su foto lleva a su perfil en Redes (y de ahí, a su canal).
+            Builder(
+              builder: (ctx) => Pressable(
+                scale: 0.94,
+                sonido: Sfx.select,
+                onTap: () => abrirPerfilEnRedes(ctx, widget.manager, creador, alCambiar: () => _revision.value++),
+                child: FotoDeCreador(creador, tam: 40),
+              ),
+            )
+          else if (medio != null)
+            LogoDeMedio(medio.id, tam: 40)
+          else if (cuentaOficial)
+            // Una promotora o una agencia: su escudo, no una cara.
+            Container(
+              width: 40,
+              height: 40,
+              decoration: ShapeDecoration(
+                shape: const OctagonBorder(cut: 11),
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color.lerp(c, Colors.white, 0.1)!, Color.lerp(c, Colors.black, 0.5)!],
+                ),
+              ),
+              alignment: Alignment.center,
+              child: Text(ini,
+                  style: AppTheme.display(size: 17, color: c.computeLuminance() > 0.5 ? const Color(0xFF1A1206) : Colors.white)),
+            )
+          else if (post.isPlayer)
+            _Iniciales(post.author, color: c, tam: 40)
+          else
+            CaraDePersona(post.author, tam: 40, color: c),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                // El nombre manda sobre la @: como en las redes de verdad.
+                Flexible(
+                  flex: 3,
+                  child: Tx(autor,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.body(size: 14, color: SocialColors.texto, weight: FontWeight.w800)
+                          .copyWith(fontStyle: FontStyle.normal)),
+                ),
+                if (verificado) ...[
+                  const SizedBox(width: 3),
+                  const Icon(Icons.verified, size: 15, color: SocialColors.azul),
+                ],
+                const SizedBox(width: 4),
+                Flexible(
+                  flex: 1,
+                  child: Text(arroba,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.body(size: 13, color: SocialColors.secundario)),
+                ),
+                Text(' · ${traducir(post.timeLabel)}', style: AppTheme.body(size: 13, color: SocialColors.secundario)),
+              ]),
+              const SizedBox(height: 2),
+              Tx(post.content, style: AppTheme.body(size: 14.5, color: SocialColors.texto, height: 1.35)),
+              const SizedBox(height: 8),
+              Row(children: [
+                accion(Icons.chat_bubble_outline, post.likes ~/ 14 + post.retweets ~/ 3),
+                accion(Icons.repeat, post.retweets, color: post.isHighlight ? SocialColors.verde : SocialColors.secundario),
+                accion(post.isHighlight ? Icons.favorite : Icons.favorite_border, post.likes,
+                    color: post.isHighlight ? SocialColors.rosa : SocialColors.secundario),
+                accion(Icons.bar_chart, post.likes * 38 + post.retweets * 120),
+              ]),
+            ]),
+          ),
+        ]),
+      ]),
     );
   }
 
@@ -3259,9 +2353,6 @@ class _HomeScreenState extends State<HomeScreen> {
   // --- FICHA DEL RIVAL ---
   // ==========================================================================
   void _showRivalInfoDialog(Fighter rival) {
-    const Color bgColor = Color(0xFF0D0D0D);
-    const Color cardBorder = Color(0xFF2A2A2A);
-
     // Determinar estilo de lucha dominante
     String fightingStyle;
     int maxStat = [rival.striking, rival.grappling, rival.submissions].reduce((a, b) => a > b ? a : b);
@@ -3277,140 +2368,89 @@ class _HomeScreenState extends State<HomeScreen> {
 
     // Tendencia KO vs SUB
     String finishTendency = '';
-    if (rival.kos > rival.subs * 2) finishTendency = 'Finalizador por KO';
-    else if (rival.subs > rival.kos * 2) finishTendency = 'Finalizador por Sumision';
+    if (rival.kos > rival.subs * 2) {
+      finishTendency = 'Finalizador por KO';
+    } else if (rival.subs > rival.kos * 2) finishTendency = 'Finalizador por Sumision';
     else if (rival.kos + rival.subs > 0) finishTendency = 'Finalizador mixto';
     else finishTendency = 'Tiende a la decision';
 
     // Racha actual
     String streakInfo;
-    if (rival.winStreak >= 3) streakInfo = 'Racha ganadora: ${rival.winStreak} victorias seguidas';
-    else if (rival.winStreak == 0 && rival.losses > 0) streakInfo = 'Viene de una derrota reciente';
+    if (rival.winStreak >= 3) {
+      streakInfo = 'Racha ganadora: ${rival.winStreak} victorias seguidas';
+    } else if (rival.winStreak == 0 && rival.losses > 0) streakInfo = 'Viene de una derrota reciente';
     else streakInfo = 'En forma (${rival.winStreak} victorias seguidas)';
+
+    final List<FightRecord> peleas = (widget.manager.delMundo(rival.name) ?? rival).history;
 
     showDialog(
       context: context,
-      builder: (context) => Dialog(
-        backgroundColor: const Color(0xFF1A1A1A),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20.0),
-          side: const BorderSide(color: Color(0xFF2A2A2A), width: 1.0),
-        ),
+      builder: (ctx) => Dialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24.0),
+          padding: const EdgeInsets.all(18),
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Cabecera
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(10.0),
-                    decoration: BoxDecoration(
-                      color: Colors.redAccent.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(10.0),
-                    ),
-                    child: const Icon(Icons.person_search, color: Colors.redAccent, size: 24.0),
-                  ),
-                  const SizedBox(width: 12.0),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(rival.name.toUpperCase(),
-                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 18.0)),
-                        Text('"${rival.nickname}"',
-                            style: const TextStyle(color: Color(0xFFD4AF37), fontStyle: FontStyle.italic, fontSize: 13.0)),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
-                    decoration: BoxDecoration(
-                      color: Colors.white12,
-                      borderRadius: BorderRadius.circular(8.0),
-                    ),
-                    child: Text(rival.rankString,
-                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12.0)),
-                  ),
-                ],
-              ),
-
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 16.0),
-                child: Divider(color: Color(0xFF2A2A2A)),
-              ),
-
-              // Record y datos básicos
-              _rivalInfoRow(Icons.sports_mma, 'Record Oficial', rival.recordString),
-              const SizedBox(height: 8.0),
-              _rivalInfoRow(Icons.cake, 'Edad', '${rival.age} años — ${rival.weightClass}'),
-              const SizedBox(height: 8.0),
-              _rivalInfoRow(Icons.trending_up, 'Estado de forma', streakInfo),
-              const SizedBox(height: 8.0),
-              _rivalInfoRow(Icons.style, 'Estilo de combate', fightingStyle),
-              const SizedBox(height: 8.0),
+              Row(children: [
+                FighterMark(rival.name, color: AppTheme.rival, size: 56),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Tx(rival.name.toUpperCase(),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.display(size: 20)),
+                    // 70 peleadores de la base no tienen apodo: sin esto
+                    // les sale un par de comillas vacías bajo el nombre.
+                    if (rival.nickname.trim().isNotEmpty)
+                      Tx('"${rival.nickname}"', style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+                  ]),
+                ),
+                const SizedBox(width: 8),
+                TagChip(rival.rankString, color: AppTheme.rival),
+              ]),
+              const SizedBox(height: 14),
+              _rivalInfoRow(Icons.sports_mma, 'Récord', rival.recordString),
+              _rivalInfoRow(Icons.cake, 'Edad', '${rival.age} años, ${nombrePeso(rival.weightClass).toLowerCase()}'),
+              _rivalInfoRow(Icons.trending_up, 'Forma', streakInfo),
+              _rivalInfoRow(Icons.style, 'Estilo', fightingStyle),
               _rivalInfoRow(Icons.flash_on, 'Tendencia', finishTendency),
-
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 16.0),
-                child: Divider(color: Color(0xFF2A2A2A)),
-              ),
-
-              // Stats clave
-              const Text('ATRIBUTOS PRINCIPALES',
-                  style: TextStyle(color: Colors.grey, fontSize: 10.0, fontWeight: FontWeight.w900, letterSpacing: 1.5)),
-              const SizedBox(height: 12.0),
-              _rivalStatBar('Striking', rival.striking, Colors.redAccent),
-              _rivalStatBar('Grappling', rival.grappling, Colors.blueAccent),
-              _rivalStatBar('Sumisiones', rival.submissions, Colors.purpleAccent),
-              _rivalStatBar('Def. Derribo', rival.takedownDefense, Colors.orangeAccent),
-              _rivalStatBar('Poder de KO', rival.power, Colors.red),
-              _rivalStatBar('Cardio', rival.cardio, Colors.greenAccent),
-              _rivalStatBar('Barbilla', rival.chin, Colors.tealAccent),
-
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 16.0),
-                child: Divider(color: Color(0xFF2A2A2A)),
-              ),
-
-              // Consejo táctico
-              Container(
-                padding: const EdgeInsets.all(14.0),
-                decoration: BoxDecoration(
-                  color: Colors.amber.withOpacity(0.05),
-                  borderRadius: BorderRadius.circular(10.0),
-                  border: Border.all(color: Colors.amber.withOpacity(0.2)),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(Icons.lightbulb_outline, color: Colors.amber, size: 16.0),
-                    const SizedBox(width: 8.0),
-                    Expanded(
-                      child: Text(
-                        _getRivalTacticalAdvice(rival, widget.manager.currentFighter),
-                        style: const TextStyle(color: Colors.amber, fontSize: 12.0, height: 1.4),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 20.0),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2A2A2A),
-                    padding: const EdgeInsets.symmetric(vertical: 14.0),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+              const SizedBox(height: 10),
+              AppTheme.sectionHeader(t('mainAttributes'), color: AppTheme.rival),
+              StatLine('Golpeo', rival.striking),
+              StatLine('Lucha', rival.grappling),
+              StatLine('Sumisiones', rival.submissions),
+              StatLine('Defensa derribo', rival.takedownDefense),
+              StatLine('Poder de KO', rival.power),
+              StatLine('Cardio', rival.cardio),
+              StatLine('Barbilla', rival.chin),
+              if (peleas.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                AppTheme.sectionHeader('Últimas peleas', color: AppTheme.rival),
+                for (int i = 0; i < peleas.length && i < 5; i++) ...[
+                  if (i > 0) const Divider(height: 1),
+                  _filaPelea(peleas[i]),
+                ],
+              ],
+              const SizedBox(height: 12),
+              OctaCard(
+                color: AppColors.gold.withValues(alpha: 0.08),
+                border: AppColors.gold.withValues(alpha: 0.3),
+                margin: EdgeInsets.zero,
+                padding: const EdgeInsets.all(12),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  const Icon(Icons.lightbulb_outline, color: AppColors.gold, size: 16),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Tx(_getRivalTacticalAdvice(rival, widget.manager.currentFighter),
+                        style: AppTheme.body(size: 12.5, color: AppColors.gold, height: 1.4)),
                   ),
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('CERRAR', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                ),
+                ]),
               ),
+              const SizedBox(height: 14),
+              GhostButton(label: 'Cerrar', onPressed: () => Navigator.of(ctx).pop()),
             ],
           ),
         ),
@@ -3419,39 +2459,22 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _rivalInfoRow(IconData icon, String label, String value) {
-    return Row(
-      children: [
-        Icon(icon, color: Colors.white38, size: 14.0),
-        const SizedBox(width: 8.0),
-        Text('$label: ', style: const TextStyle(color: Colors.grey, fontSize: 12.0)),
-        Expanded(
-          child: Text(value, style: const TextStyle(color: Colors.white, fontSize: 12.0, fontWeight: FontWeight.bold)),
-        ),
-      ],
-    );
-  }
-
-  Widget _rivalStatBar(String label, int value, Color color) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8.0),
-      child: Row(
-        children: [
-          SizedBox(width: 90.0, child: Text(label, style: const TextStyle(color: Colors.white54, fontSize: 11.0))),
-          Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(4.0),
-              child: LinearProgressIndicator(
-                value: value / 100,
-                backgroundColor: Colors.white12,
-                color: color,
-                minHeight: 6.0,
-              ),
-            ),
-          ),
-          const SizedBox(width: 8.0),
-          Text('$value', style: TextStyle(color: color, fontSize: 11.0, fontWeight: FontWeight.bold)),
-        ],
-      ),
+      padding: const EdgeInsets.only(bottom: 7),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Icon(icon, color: AppColors.muted, size: 14),
+        ),
+        const SizedBox(width: 8),
+        SizedBox(
+          width: 72,
+          child: Tx(label, style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+        ),
+        Expanded(
+          child: Tx(value, style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w500)),
+        ),
+      ]),
     );
   }
 
@@ -3473,385 +2496,1340 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  Widget _buildLeagueOfferCard(Color cardColor, Color bgColor) {
-    return Container(
-      padding: const EdgeInsets.all(20.0),
-      margin: const EdgeInsets.only(bottom: 16.0),
-      decoration: BoxDecoration(
-        color: Colors.purple[900]!.withOpacity(0.3),
-        border: Border.all(color: Colors.purpleAccent, width: 1.5),
-        borderRadius: BorderRadius.circular(16.0),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(Icons.assignment, color: Colors.purpleAccent, size: 18.0),
-              const SizedBox(width: 8.0),
-              Text(
-                widget.manager.currentLeagueOffer!.isRenewal
-                    ? 'OFERTA DE RENOVACION'
-                    : 'OFERTA DE LIGA RECIBIDA',
-                style: const TextStyle(
-                    color: Colors.purpleAccent,
-                    fontWeight: FontWeight.w900,
-                    fontSize: 13.0,
-                    letterSpacing: 1.0),
-              ),
-            ],
-          ),
-          const Padding(
-              padding: EdgeInsets.symmetric(vertical: 10.0),
-              child: Divider(color: Colors.white24)),
-          Text(
-            widget.manager.currentLeagueOffer!.league.name,
-            style: const TextStyle(
-                color: Colors.white, fontSize: 16.0, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 4.0),
-          Text(
-            '\$${widget.manager.currentLeagueOffer!.purse} por pelea  —  ${widget.manager.currentLeagueOffer!.fights} peleas',
-            style: const TextStyle(color: Colors.greenAccent, fontSize: 14.0),
-          ),
-          const SizedBox(height: 16.0),
-          if (widget.manager.currentLeagueOffer!.isFirstPro) ...[
-            // Primer contrato profesional: obligatorio, solo se puede aceptar
-            const Text(
-              '¡Tu primer contrato profesional! Debes aceptarlo para comenzar tu carrera.',
-              style: TextStyle(
-                  color: Colors.amberAccent,
-                  fontSize: 12.0,
-                  fontStyle: FontStyle.italic),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 10.0),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green[700],
-                  padding: const EdgeInsets.symmetric(vertical: 14.0),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.0)),
-                ),
-                onPressed: () =>
-                    setState(() => widget.manager.acceptLeagueOffer()),
-                child: const Text('FIRMAR CONTRATO PROFESIONAL',
-                    style: TextStyle(
-                        color: Colors.white, fontWeight: FontWeight.bold)),
-              ),
-            ),
-          ] else
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.white54,
-                      side: const BorderSide(color: Colors.white24),
-                      padding: const EdgeInsets.symmetric(vertical: 12.0),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10.0)),
-                    ),
-                    onPressed: () =>
-                        setState(() => widget.manager.declineLeagueOffer()),
-                    child: const Text('RECHAZAR',
-                        style: TextStyle(fontWeight: FontWeight.bold)),
-                  ),
-                ),
-                const SizedBox(width: 12.0),
-                Expanded(
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.green[700],
-                      padding: const EdgeInsets.symmetric(vertical: 12.0),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10.0)),
-                    ),
-                    onPressed: () =>
-                        setState(() => widget.manager.acceptLeagueOffer()),
-                    child: const Text('FIRMAR',
-                        style: TextStyle(
-                            color: Colors.white, fontWeight: FontWeight.bold)),
-                  ),
-                ),
-              ],
-            ),
-        ],
-      ),
-    );
-  }
 
-  Widget _buildFightOfferCard(Color cardColor) {
-    final opponent = widget.manager.currentOffer!.opponent;
-    return Container(
-      padding: const EdgeInsets.all(20.0),
-      margin: const EdgeInsets.only(bottom: 16.0),
-      decoration: BoxDecoration(
-        color: Colors.blueGrey[900]!.withOpacity(0.5),
-        border: Border.all(color: Colors.blueAccent, width: 1.5),
-        borderRadius: BorderRadius.circular(16.0),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(Icons.sports_mma, color: Colors.blueAccent, size: 18.0),
-              const SizedBox(width: 8.0),
-              const Text('OFERTA DE PELEA',
-                  style: TextStyle(
-                      color: Colors.blueAccent,
-                      fontWeight: FontWeight.w900,
-                      fontSize: 13.0,
-                      letterSpacing: 1.0)),
-            ],
-          ),
-          const Padding(
-              padding: EdgeInsets.symmetric(vertical: 10.0),
-              child: Divider(color: Colors.white24)),
-          Text(
-            '${opponent.name}  (${opponent.rankString})',
-            style: const TextStyle(
-                color: Colors.white, fontSize: 16.0, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 4.0),
-          Text(
-            '\$${widget.manager.currentOffer!.purse}  —  Semana ${widget.manager.currentOffer!.targetWeek}, Mes ${widget.manager.currentOffer!.targetMonth}/${widget.manager.currentOffer!.targetYear}',
-            style: const TextStyle(color: Colors.white54, fontSize: 13.0),
-          ),
-          const SizedBox(height: 14.0),
 
-          // Botón ficha del rival
-          OutlinedButton(
-            style: OutlinedButton.styleFrom(
-              foregroundColor: Colors.blueAccent,
-              side: const BorderSide(color: Colors.blueAccent, width: 1.0),
-              padding: const EdgeInsets.symmetric(vertical: 10.0),
-              minimumSize: const Size(double.infinity, 40.0),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
-            ),
-            onPressed: () => _showRivalInfoDialog(opponent),
-            child: const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.person_search, size: 16.0),
-                SizedBox(width: 6.0),
-                Text('VER FICHA DEL RIVAL', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.0)),
-              ],
-            ),
-          ),
-          const SizedBox(height: 10.0),
 
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.white38,
-                    side: BorderSide(
-                        color: widget.manager.rejectedFights >= 3
-                            ? Colors.white12
-                            : Colors.white24),
-                    padding: const EdgeInsets.symmetric(vertical: 12.0),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0)),
-                  ),
-                  onPressed: widget.manager.rejectedFights >= 3
-                      ? null
-                      : () => setState(() => widget.manager.declineOffer()),
-                  child: Text(
-                    'RECHAZAR (${3 - widget.manager.rejectedFights} restantes)',
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12.0),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12.0),
-              Expanded(
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.green[700],
-                    padding: const EdgeInsets.symmetric(vertical: 12.0),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0)),
-                  ),
-                  onPressed: () => setState(() => widget.manager.acceptOffer()),
-                  child: const Text('ACEPTAR',
-                      style: TextStyle(
-                          color: Colors.white, fontWeight: FontWeight.bold)),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
 
-  Widget _buildFightCalendarCard(
-      Color cardColor, bool isFightWeek, int weeksToFight) {
-    return Container(
-      padding: const EdgeInsets.all(20.0),
-      margin: const EdgeInsets.only(bottom: 16.0),
-      decoration: BoxDecoration(
-        color: cardColor,
-        border: Border.all(
-            color: isFightWeek
-                ? Colors.redAccent.withOpacity(0.7)
-                : Colors.white24,
-            width: isFightWeek ? 2.0 : 1.0),
-        borderRadius: BorderRadius.circular(16.0),
-      ),
-      child: Column(
-        children: [
-          const Text('CALENDARIO OFICIAL DE PELEA',
-              style: TextStyle(
-                  color: Colors.grey,
-                  fontWeight: FontWeight.w900,
-                  fontSize: 11.0,
-                  letterSpacing: 1.5)),
-          const SizedBox(height: 14.0),
-          Text(
-            'vs ${widget.manager.scheduledFight!.opponent.name.toUpperCase()}',
-            style: const TextStyle(
-                color: Colors.white,
-                fontSize: 20.0,
-                fontWeight: FontWeight.w900),
+
+
+
+
+
+
+
+
+  // =========================================================================
+  // --- SECCIÓN PATROCINADORES ---
+  // =========================================================================
+  Widget _buildMultiSponsorSection() {
+    final m = widget.manager;
+    final newOffer = m.pendingSponsorOffer;
+    final totalIncome = m.totalSponsorIncome;
+
+    // Lo que miran las marcas, arriba: seguidores, tirón y prensa.
+    Widget dato(String valor, String texto, IconData icono) => Expanded(
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(10, 8, 8, 8),
+            decoration: BoxDecoration(color: AppColors.bg, borderRadius: BorderRadius.circular(10)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(icono, size: 15, color: AppColors.gold),
+              const SizedBox(height: 4),
+              Text(valor, style: AppTheme.stat(size: 16, color: AppColors.text)),
+              Tx(texto, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 10.5, color: AppColors.muted)),
+            ]),
           ),
-          const SizedBox(height: 6.0),
-          Text(
-            widget.manager.scheduledFight!.dateString,
-            style: const TextStyle(
-                color: Color(0xFFD4AF37),
-                fontSize: 14.0,
-                fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 12.0),
+        );
+    return _buildBusinessSection(
+      title: 'PATROCINADORES',
+      sectionIcon: Icons.attach_money,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Tx('Tu valor para las marcas', style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w800)),
+        const SizedBox(height: 6),
+        Row(children: [
+          dato(m.currentFighter.followerString, 'seguidores', Icons.groups),
+          const SizedBox(width: 6),
+          dato('${m.tiron}', 'tirón', Icons.local_fire_department),
+          const SizedBox(width: 6),
+          dato('${m.pressRating}', 'prensa', Icons.newspaper),
+        ]),
+        const SizedBox(height: 12),
+
+        // Ingresos totales
+        if (m.activeSponsors.isNotEmpty)
           Container(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 14.0, vertical: 6.0),
-            decoration: BoxDecoration(
-              color: isFightWeek
-                  ? Colors.redAccent.withOpacity(0.15)
-                  : Colors.white12,
-              borderRadius: BorderRadius.circular(8.0),
+            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+            decoration: ShapeDecoration(color: AppColors.gold.withValues(alpha: 0.08), shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.3)))),
+            // Lo que entra al mes y cuántos huecos están ocupados, cada cifra con su nombre.
+            child: Row(children: [
+              const Icon(Icons.payments, color: AppColors.gold, size: 18),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Tx('Ingresos al mes'.toUpperCase(), style: AppTheme.label(size: 8.5)),
+                  Text(fmtDinero(totalIncome), style: AppTheme.stat(size: 18, color: AppColors.gold)),
+                ]),
+              ),
+              Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                Tx('Huecos'.toUpperCase(), style: AppTheme.label(size: 8.5)),
+                Text('${m.activeSponsors.length}/${Manager.maxSponsorSlots}', style: AppTheme.stat(size: 18, color: AppColors.text)),
+              ]),
+            ]),
+          ),
+
+        // Los 3 slots
+        for (int si = 0; si < m.activeSponsors.length && si < Manager.maxSponsorSlots; si++) _buildSponsorSlot(m, si),
+        // Los huecos libres, juntos en una fila: cuántos quedan se ve de un vistazo.
+        if (m.activeSponsors.length < Manager.maxSponsorSlots)
+          Container(
+            key: const Key('huecosDeMarca'),
+            margin: const EdgeInsets.only(bottom: 8, top: 2),
+            padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
+            decoration: AppTheme.panel(color: AppColors.surface, cut: AppCut.chip),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Row(children: [
+                for (int si = m.activeSponsors.length; si < Manager.maxSponsorSlots; si++) ...[
+                  if (si > m.activeSponsors.length) const SizedBox(width: 8),
+                  Expanded(
+                    child: Container(
+                      height: 54,
+                      alignment: Alignment.center,
+                      decoration: ShapeDecoration(
+                        shape: CorteBorder(
+                            cut: AppCut.chip, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.28), width: 1.2)),
+                      ),
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        Icon(Icons.add, color: AppColors.gold.withValues(alpha: 0.7), size: 18),
+                        const SizedBox(height: 2),
+                        Tx('Hueco ${si + 1}', style: AppTheme.label(size: 9, color: AppColors.muted)),
+                      ]),
+                    ),
+                  ),
+                ],
+              ]),
+              const SizedBox(height: 8),
+              Tx('Las marcas llegan con victorias, seguidores y tirón.',
+                  textAlign: TextAlign.center, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+            ]),
+          ),
+
+        // Oferta nueva pendiente
+        if (newOffer != null) ...[
+          const SizedBox(height: 6),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: ShapeDecoration(color: AppColors.gold.withValues(alpha: 0.08), shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.35)))),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                const Icon(Icons.star, color: AppColors.gold, size: 14),
+                const SizedBox(width: 6),
+                Expanded(child: Tx('NUEVA OFERTA: ${newOffer.sponsor.name}',
+                    style: const TextStyle(color: MmaColors.textPrimary,
+                        fontWeight: FontWeight.w900, fontSize: 13))),
+              ]),
+              const SizedBox(height: 4),
+              Tx(newOffer.pitch, style: const TextStyle(color: MmaColors.textSecondary, fontSize: 11)),
+              const SizedBox(height: 4),
+              Tx('+\$${newOffer.sponsor.monthlyIncome}/mes base',
+                  style: const TextStyle(color: AppColors.gold,
+                      fontWeight: FontWeight.bold, fontSize: 12)),
+              const SizedBox(height: 10),
+              Row(children: [
+                Expanded(child: GhostButton(label: 'RECHAZAR', onPressed: () => setState(() => m.declineSponsorOffer()))),
+                const SizedBox(width: 10),
+                Expanded(child: CtaButton(label: m.activeSponsors.length >= Manager.maxSponsorSlots ? 'SLOTS LLENOS' : 'FIRMAR', onPressed: m.activeSponsors.length >= Manager.maxSponsorSlots
+                      ? null
+                      : () => setState(() => m.acceptSponsorOffer()))),
+              ]),
+            ]),
+          ),
+        ],
+      ]),
+    );
+  }
+
+  Widget _buildSponsorSlot(Manager m, int idx) {
+    final contract = m.activeSponsors[idx];
+    final renewal = m.pendingRenewalOffers
+        .where((o) => o.sponsor.name == contract.sponsor.name)
+        .firstOrNull;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8, top: 2),
+      padding: const EdgeInsets.all(12),
+      decoration: AppTheme.panel(
+        color: AppColors.surface,
+        border: contract.isExpiring ? AppColors.gold.withValues(alpha: 0.5) : AppColors.border,
+        cut: AppCut.chip,
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          // El logo de la marca: sus iniciales en su color.
+          Container(
+            width: 38,
+            height: 38,
+            margin: const EdgeInsets.only(right: 10),
+            alignment: Alignment.center,
+            // Sin esquinas redondeadas: el corte de la casa.
+            decoration: ShapeDecoration(
+              shape: const CorteBorder(cut: 9),
+              gradient: LinearGradient(colors: [
+                HSLColor.fromAHSL(1, (contract.sponsor.name.hashCode.abs() % 360).toDouble(), 0.6, 0.45).toColor(),
+                HSLColor.fromAHSL(1, (contract.sponsor.name.hashCode.abs() % 360).toDouble(), 0.6, 0.25).toColor(),
+              ]),
             ),
             child: Text(
-              isFightWeek
-                  ? 'SEMANA DE COMBATE — VE AL INICIO'
-                  : 'Faltan $weeksToFight semana(s)',
-              style: TextStyle(
-                  color: isFightWeek ? Colors.redAccent : Colors.white54,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 13.0),
+                contract.sponsor.name.split(' ').where((w) => w.isNotEmpty).take(2).map((w) => w[0]).join().toUpperCase(),
+                style: AppTheme.display(size: 16, color: Colors.white)),
+          ),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx(contract.sponsor.name, maxLines: 1, overflow: TextOverflow.ellipsis,
+                  style: AppTheme.body(size: 13.5, color: AppColors.text, weight: FontWeight.w800)),
+              Tx('Quedan ${contract.monthsRemaining} mes(es)  ·  ${contract.durationLabel}',
+                  style: AppTheme.body(size: 11, color: contract.isExpiring ? AppColors.gold : AppColors.muted)),
+            ]),
+          ),
+          const SizedBox(width: 8),
+          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            Text(fmtDinero(widget.manager.contractActualIncome(contract)), style: AppTheme.stat(size: 16, color: AppColors.gold)),
+            Tx('Al mes'.toUpperCase(), style: AppTheme.label(size: 8)),
+          ]),
+        ]),
+        // La letra pequeña (lib/clausulas.dart).
+        for (final c in contract.clausulas)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(
+                  tonoDeClausula(c.tipo) > 0
+                      ? Icons.add_circle_outline
+                      : (tonoDeClausula(c.tipo) < 0 ? Icons.error_outline : Icons.schedule),
+                  size: 13,
+                  color: tonoDeClausula(c.tipo) > 0
+                      ? AppColors.success
+                      : (tonoDeClausula(c.tipo) < 0 ? AppColors.warning : AppColors.muted)),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Tx(textoDeClausula(c, contract.categoria),
+                    style: AppTheme.body(size: 11, color: AppColors.chalk)),
+              ),
+            ]),
+          ),
+        if (renewal != null) ...[
+          const SizedBox(height: 8),
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: ShapeDecoration(color: AppColors.gold.withValues(alpha: 0.08), shape: CorteBorder(cut: AppCut.chip, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.3)))),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx(t('renewalOffer'), style: AppTheme.display(size: 13, color: AppColors.gold, spacing: 0.6)),
+              const SizedBox(height: 4),
+              Tx(renewal.pitch, style: AppTheme.body(size: 11.5, color: AppColors.silver, height: 1.4)),
+              const SizedBox(height: 8),
+              Row(children: [
+                Expanded(child: GhostButton(label: t('dontRenew'), onPressed: () => setState(() {
+                    m.pendingRenewalOffers
+                        .removeWhere((o) => o.sponsor.name == contract.sponsor.name);
+                  }))),
+                const SizedBox(width: 8),
+                Expanded(child: CtaButton(label: 'RENOVAR', onPressed: () => setState(() => m.renewSponsorContractAt(idx)))),
+              ]),
+            ]),
+          ),
+        ] else ...[
+          const SizedBox(height: 6),
+          Align(
+            alignment: Alignment.centerRight,
+            child: SizedBox(
+              width: 140,
+              child: GhostButton(
+                label: t('terminate'),
+                icon: Icons.cancel_outlined,
+                height: 34,
+                color: AppColors.danger,
+                onPressed: () => setState(() => m.dropSponsorContract(idx)),
+              ),
             ),
           ),
         ],
-      ),
+      ]),
     );
   }
 
-  Widget _buildWaitingCard(Color cardColor) {
-    return Container(
-      padding: const EdgeInsets.all(24.0),
-      margin: const EdgeInsets.only(bottom: 16.0),
-      decoration: BoxDecoration(
-        color: cardColor,
-        borderRadius: BorderRadius.circular(16.0),
-        border: Border.all(color: Colors.white12, width: 1.0),
-      ),
-      child: const Center(
-        child: Column(
-          children: [
-            Icon(Icons.hourglass_empty, color: Colors.white24, size: 28.0),
-            SizedBox(height: 10.0),
-            Text(
-              'Entrenando duro. Esperando la llamada de los promotores...',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  color: Colors.grey,
-                  fontStyle: FontStyle.italic,
-                  fontSize: 13.0),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 
-  Widget _buildFreeAgentCard(Color cardColor) {
-    return Container(
-      padding: const EdgeInsets.all(24.0),
-      margin: const EdgeInsets.only(bottom: 16.0),
-      decoration: BoxDecoration(
-        color: cardColor,
-        borderRadius: BorderRadius.circular(16.0),
-        border: Border.all(color: Colors.white12, width: 1.0),
-      ),
-      child: const Center(
-        child: Column(
-          children: [
-            Icon(Icons.work_off, color: Colors.orangeAccent, size: 28.0),
-            SizedBox(height: 10.0),
-            Text(
-              'Eres Agente Libre.\nVe a la pestana de Negocios o avanza semanas para recibir ofertas de ligas.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  color: Colors.white54,
-                  fontStyle: FontStyle.italic,
-                  fontSize: 13.0),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 
-  Widget _buildBusinessSection({
-    required String title,
-    required Color cardColor,
-    required Color bgColor,
-    required Color cardBorder,
-    required Widget child,
-  }) {
-    return Container(
-      padding: const EdgeInsets.all(20.0),
-      decoration: BoxDecoration(
-        color: cardColor,
-        borderRadius: BorderRadius.circular(16.0),
-        border: Border.all(color: cardBorder, width: 1.0),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-                color: Colors.grey,
-                fontSize: 11.0,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 1.5),
+  // =========================================================================
+  // --- SECCIÓN REPRESENTANTE ---
+  // =========================================================================
+  Widget _buildAgentSection() {
+    final m = widget.manager;
+    final contract = m.agentContract;
+    final offer = m.pendingAgentOffer;
+    final agent = m.currentAgent;
+    // Un dato del contrato: la cifra arriba, en la letra de los números.
+    Widget dato(String valor, String etiqueta, {Color? color}) => Expanded(
+          child: Column(children: [
+            Tx(valor, maxLines: 1, style: AppTheme.stat(size: 17, color: color ?? AppColors.text)),
+            const SizedBox(height: 2),
+            Tx(etiqueta.toUpperCase(), maxLines: 1, style: AppTheme.label(size: 8.5)),
+          ]),
+        );
+    Widget emblema(IconData icono, Color color) => Container(
+          width: 40,
+          height: 40,
+          alignment: Alignment.center,
+          decoration: ShapeDecoration(
+            color: color.withValues(alpha: 0.12),
+            shape: OctagonBorder(cut: 12, side: BorderSide(color: color.withValues(alpha: 0.55), width: 1.4)),
           ),
-          const SizedBox(height: 14.0),
-          child,
+          child: Icon(icono, color: color, size: 19),
+        );
+
+    return _buildBusinessSection(
+      title: 'REPRESENTANTE',
+      sectionIcon: Icons.person_pin_outlined,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (contract != null) ...[
+          Row(children: [
+            emblema(Icons.business_center, AppColors.gold),
+            const SizedBox(width: 11),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Tx(agent.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 17)),
+                const SizedBox(height: 3),
+                TagChip(agent.tier, color: AppColors.gold),
+              ]),
+            ),
+          ]),
+          const SizedBox(height: 8),
+          Tx(agent.description, style: AppTheme.body(size: 12, color: AppColors.silver, height: 1.4)),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 9),
+            decoration: AppTheme.panel(color: AppColors.surface, cut: AppCut.chip),
+            child: Row(children: [
+              dato('${agent.feePercentage}%', 'Comisión'),
+              dato('+${agent.reputationBonus}', 'Tirón', color: AppColors.success),
+              dato(contract.monthsRemaining == 1 ? '1 mes' : '${contract.monthsRemaining} meses', 'Quedan',
+                  color: contract.isExpiring ? AppColors.gold : null),
+            ]),
+          ),
+          if (contract.isExpiring) ...[
+            const SizedBox(height: 8),
+            Row(children: [
+              const Icon(Icons.schedule, size: 14, color: AppColors.gold),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Tx('El contrato está a punto de acabar.',
+                    style: AppTheme.body(size: 12, color: AppColors.gold, weight: FontWeight.w600)),
+              ),
+            ]),
+          ],
+          const SizedBox(height: 10),
+          Align(
+            alignment: Alignment.centerRight,
+            child: SizedBox(
+              width: 150,
+              child: GhostButton(
+                label: t('terminate'),
+                icon: Icons.person_remove,
+                height: 36,
+                color: AppColors.danger,
+                onPressed: () => setState(() {
+                  final msg = m.fireAgent();
+                  avisar(context, msg, color: AppColors.danger);
+                }),
+              ),
+            ),
+          ),
+        ] else if (offer == null)
+          const EmptyNote(
+            icono: Icons.person_off,
+            texto: 'Sin representante: llevas tu carrera tú solo. Los agentes llaman cuando tu nombre tira: ganando y con público.',
+          ),
+        if (offer != null) ...[
+          if (contract != null) const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: AppTheme.panel(
+              color: Color.alphaBlend(AppColors.gold.withValues(alpha: 0.07), AppColors.surface),
+              border: AppColors.gold.withValues(alpha: 0.45),
+              cut: AppCut.chip,
+            ),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Row(children: [
+                emblema(Icons.person_add, AppColors.gold),
+                const SizedBox(width: 11),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Tx('Te quiere representar'.toUpperCase(), style: AppTheme.label(size: 9.5, color: AppColors.gold)),
+                    Tx(offer.agent.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 16)),
+                  ]),
+                ),
+              ]),
+              const SizedBox(height: 8),
+              Tx(offer.pitch, style: AppTheme.body(size: 12, color: AppColors.silver, height: 1.4).copyWith(fontStyle: FontStyle.italic)),
+              const SizedBox(height: 10),
+              Row(children: [
+                dato('${offer.agent.feePercentage}%', 'Comisión'),
+                dato('+${offer.agent.reputationBonus}', 'Tirón', color: AppColors.success),
+                dato('${offer.proposedMonths}', 'Meses'),
+              ]),
+              if (contract != null) ...[
+                const SizedBox(height: 8),
+                Tx('Para firmar, antes tienes que romper con el que tienes.',
+                    style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+              ],
+              const SizedBox(height: 10),
+              Row(children: [
+                Expanded(child: GhostButton(label: 'RECHAZAR', onPressed: () => setState(() { m.declineAgentOffer(); }))),
+                const SizedBox(width: 10),
+                Expanded(child: CtaButton(label: 'ACEPTAR', onPressed: contract != null ? null : () => setState(() {
+                    final msg = m.acceptAgentOffer();
+                    avisar(context, msg);
+                  }))),
+              ]),
+            ]),
+          ),
         ],
+      ]),
+    );
+  }
+
+  Widget _buildGymDropdown() {
+    final rep = widget.manager.currentFighter.reputation;
+    final List<Gym> abiertos = availableGyms.where((g) => rep >= g.minReputation).toList();
+    final Gym? cur = widget.manager.currentGym;
+    final Gym valor = cur != null && abiertos.contains(cur)
+        ? cur
+        : (abiertos.isNotEmpty ? abiertos.first : availableGyms.first);
+    return SelectorDeOpcion<Gym>(
+      key: const Key('selectorGimnasio'),
+      etiqueta: 'Gimnasio',
+      icono: Icons.fitness_center,
+      valor: valor,
+      opciones: abiertos.isEmpty ? [valor] : abiertos,
+      titulo: (g) => g.name,
+      detalle: (g) => g.description,
+      precio: (g) => g.monthlyCost > 0 ? '${fmtDinero(g.monthlyCost)}/mes' : '',
+      alElegir: (g) => setState(() => widget.manager.currentGym = g),
+    );
+  }
+
+  /// Tu academia, cuando ya la tienes: en oro, con lo que tiene dentro.
+  Widget _buildPlayerGymBadge(PlayerGym gym) {
+    Widget dato(String valor, String etiqueta) => Expanded(
+          child: Column(children: [
+            Tx(valor, maxLines: 1, style: AppTheme.stat(size: 16)),
+            const SizedBox(height: 2),
+            Tx(etiqueta, maxLines: 1, style: AppTheme.label(size: 8.5)),
+          ]),
+        );
+    return OctaCard(
+      key: const Key('tuAcademia'),
+      margin: EdgeInsets.zero,
+      padding: const EdgeInsets.fromLTRB(12, 11, 12, 11),
+      color: Color.alphaBlend(AppColors.gold.withValues(alpha: 0.07), AppColors.card),
+      border: AppColors.gold.withValues(alpha: 0.5),
+      onTap: _abrirTuGimnasio,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          const Icon(Icons.home_work, color: AppColors.gold, size: 18),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Tx(gym.name.toUpperCase(),
+                maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 16, color: AppColors.gold)),
+          ),
+          TagChip('Nivel ${gym.level}', color: AppColors.gold),
+          const SizedBox(width: 4),
+          const Icon(Icons.chevron_right, color: AppColors.gold, size: 20),
+        ]),
+        const SizedBox(height: 3),
+        Tx(gym.levelLabel,
+            maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+        const SizedBox(height: 10),
+        Row(children: [
+          dato('${gym.effectiveQualityMultiplier}x', 'CALIDAD'),
+          dato('${gym.coaches.length}', 'COACHES'),
+          dato('${gym.facilities.length}', 'EQUIPOS'),
+          dato(fmtDinero(gym.totalMonthlyCost), 'AL MES'),
+        ]),
+        // Lo que atrae: cuánto y qué sparring da.
+        if (widget.manager.entrenador == null) ...[
+          const SizedBox(height: 10),
+          Row(children: [
+            Tx('ATRACTIVO', style: AppTheme.label(size: 8.5)),
+            const SizedBox(width: 8),
+            Expanded(
+              child: GlowBar(value: widget.manager.atractivoDeTuGimnasio / 100, color: AppColors.gold, height: 6),
+            ),
+            const SizedBox(width: 8),
+            Tx('${widget.manager.atractivoDeTuGimnasio}', style: AppTheme.stat(size: 13, color: AppColors.gold)),
+            const SizedBox(width: 8),
+            for (int i = 0; i < widget.manager.tironDeTuGimnasio.techoDeSparring; i++)
+              const Icon(Icons.star, color: AppColors.gold, size: 12),
+          ]),
+        ],
+      ]),
+    );
+  }
+
+  // =========================================================================
+  // --- GYM PROPIO: BOTÓN DE ENTRADA + BOTTOM SHEET ---
+  // =========================================================================
+
+  Widget _buildOwnGymEntryButton() {
+    final m = widget.manager;
+    final gym = m.playerGym;
+    if (gym != null) return const SizedBox.shrink();
+    return FilaLinea(
+      key: const Key('tuAcademia'),
+      titulo: t('myOwnGym'),
+      detalle: 'Construye tu propia academia. Necesitas \$1,000,000.',
+      icono: Icons.home_work,
+      onTap: _abrirTuGimnasio,
+    );
+  }
+
+  /// La calidad de un entrenador: cinco estrellas, las suyas en oro.
+  Widget _estrellasDeCoach(int calidad) => Semantics(
+        label: '$calidad/5',
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          for (int i = 0; i < 5; i++)
+            Icon(i < calidad ? Icons.star : Icons.star_border,
+                size: 12, color: i < calidad ? AppColors.gold : AppColors.faint),
+        ]),
+      );
+
+  /// El rótulo de cada bloque de la academia, con su botón a la derecha.
+  Widget _rotuloAcademia(String texto, {String? boton, IconData? icono, VoidCallback? alPulsar}) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 14, bottom: 8),
+      child: Row(children: [
+        Container(width: 4, height: 14, color: AppColors.gold),
+        const SizedBox(width: 8),
+        Expanded(child: Tx(texto.toUpperCase(), style: AppTheme.display(size: 14, color: AppColors.text))),
+        if (boton != null)
+          SizedBox(
+            width: 132,
+            child: GhostButton(
+                key: Key('academia-$texto'), label: boton, icon: icono, height: 34, color: AppColors.gold, onPressed: alPulsar),
+          ),
+      ]),
+    );
+  }
+
+  /// Sin gimnasio: lo que cuesta y el botón de construirlo.
+  Widget _construirTuGimnasio() {
+    final m = widget.manager;
+    final bool llega = m.money >= Manager.playerGymBuildCost;
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: AppTheme.panel(
+        color: Color.alphaBlend(AppColors.gold.withValues(alpha: 0.06), AppColors.card),
+        border: AppColors.gold.withValues(alpha: 0.4),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Container(
+            width: 40,
+            height: 40,
+            alignment: Alignment.center,
+            decoration: ShapeDecoration(
+              gradient: Marca.metal,
+              shape: OctagonBorder(cut: 12, side: const BorderSide(color: Marca.tinta, width: 1.5)),
+            ),
+            child: const Icon(Icons.home_work, color: Marca.tinta, size: 19),
+          ),
+          const SizedBox(width: 11),
+          Expanded(child: Tx(t('myOwnGym'), style: AppTheme.display(size: 17, color: AppColors.gold))),
+        ]),
+        const SizedBox(height: 10),
+        const Tx('Construye tu propio centro de entrenamiento. Contrata entrenadores, instala equipamiento de élite y crea las mejores condiciones posibles.',
+            style: TextStyle(color: AppColors.silver, fontSize: 12.5, height: 1.45)),
+        const SizedBox(height: 12),
+        Row(children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx('Inversión'.toUpperCase(), style: AppTheme.label(size: 9)),
+              Text(fmtDinero(Manager.playerGymBuildCost), style: AppTheme.stat(size: 20, color: AppColors.gold)),
+            ]),
+          ),
+          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            Tx('Tienes'.toUpperCase(), style: AppTheme.label(size: 9)),
+            Text(fmtDinero(m.money), style: AppTheme.stat(size: 20, color: llega ? AppColors.success : AppColors.danger)),
+          ]),
+        ]),
+        const SizedBox(height: 12),
+        CtaButton(label: t('buildGym'), icon: Icons.construction, onPressed: llega ? () => _showBuildGymDialog(m) : null),
+      ]),
+    );
+  }
+
+  /// La cabecera de tu gimnasio: el nombre en oro, el nivel en el octógono.
+  Widget _cabeceraDeTuGimnasio(PlayerGym gym) {
+    Widget dato(String valor, String etiqueta) => Expanded(
+          child: Column(children: [
+            Text(valor, maxLines: 1, style: AppTheme.stat(size: 17, color: AppColors.text)),
+            const SizedBox(height: 2),
+            Tx(etiqueta.toUpperCase(), maxLines: 1, style: AppTheme.label(size: 8.5)),
+          ]),
+        );
+
+    return Container(
+      decoration: AppTheme.panel(
+        color: Color.alphaBlend(AppColors.gold.withValues(alpha: 0.07), AppColors.card),
+        border: AppColors.gold.withValues(alpha: 0.45),
+      ),
+      // Tu local, con una foto del entreno a la derecha que se funde con la tarjeta.
+      child: FotoEnTarjeta(
+        foto: Escena.entreno,
+        clave: gym.name,
+        ancho: 0.55,
+        child: Padding(
+      padding: const EdgeInsets.fromLTRB(11, 11, 11, 11),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Container(
+            width: 46,
+            height: 46,
+            alignment: Alignment.center,
+            decoration: ShapeDecoration(
+              gradient: Marca.metal,
+              shape: OctagonBorder(cut: 14, side: const BorderSide(color: Marca.tinta, width: 1.6)),
+            ),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Text('${gym.level}', style: AppTheme.stat(size: 18, color: Marca.tinta)),
+              Tx('Nivel'.toUpperCase(), style: AppTheme.label(size: 7, color: Marca.tinta)),
+            ]),
+          ),
+          const SizedBox(width: 11),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx(gym.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 17, color: AppColors.gold)),
+              Tx(gym.levelLabel, maxLines: 1, overflow: TextOverflow.ellipsis,
+                  style: AppTheme.body(size: 11.5, color: AppColors.silver)),
+              // Huevo de Pascua: el lema de la pared.
+              if (esCobraKai(gym.name))
+                Padding(
+                  padding: const EdgeInsets.only(top: 3),
+                  child: Tx('«$kLemaCobraKai»',
+                      style: AppTheme.display(size: 13, color: AppColors.danger, spacing: 1)),
+                ),
+            ]),
+          ),
+        ]),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.symmetric(vertical: 9),
+          decoration: AppTheme.panel(color: AppColors.surface, cut: AppCut.chip),
+          child: Row(children: [
+            dato('${gym.effectiveQualityMultiplier}x', 'Calidad'),
+            dato('${gym.coaches.length}', 'Coaches'),
+            dato('${gym.facilities.length}', 'Equipos'),
+            dato(fmtDinero(gym.totalMonthlyCost), 'Al mes'),
+          ]),
+        ),
+      ]),
+      ),
       ),
     );
   }
 
-  Widget _buildDropdownContainer({
-    required Color bgColor,
-    required Widget child,
+  /// Subir de nivel el local (y el descuento del anuncio).
+  List<Widget> _mejorarTuGimnasio(PlayerGym gym) {
+    final m = widget.manager;
+    return [
+      if (!gym.isMaxLevel)
+        Builder(builder: (ctx) {
+          final fullCost = gym.upgradeCost ?? 0;
+          final discCost = (fullCost * 0.80).toInt(); // 20% descuento
+          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            // Botón normal — precio completo
+            CtaButton(label: 'MEJORAR GYM — \$$fullCost', icon: Icons.upgrade, onPressed: m.money >= fullCost ? () => setState(() {
+                final msg = m.upgradePlayerGym();
+                                avisar(ctx, msg, color: AppColors.gold);
+              }) : null),
+            const SizedBox(height: 8),
+            // AD: 20% de descuento
+            GhostButton(
+              label: Compras.vip ? '20% de descuento' : t('watchAd20'),
+              icon: Icons.play_circle_outline,
+              height: 40,
+              color: AppColors.gold,
+              onPressed: () async {
+                await AdService.showRewarded(
+                  ctx,
+                  title: t('gymDiscount20'),
+                  description:
+                      'Ve un anuncio y mejora tu gimnasio por \$$discCost en vez de \$$fullCost.',
+                  rewardLabel: '-20% — solo \$$discCost',
+                  onRewarded: () {
+                    if (m.money < discCost) {
+                      avisar(ctx, t('notEnoughEvenDiscount'), color: AppColors.danger);
+                      return;
+                    }
+                    late final String msg;
+                    setState(() {
+                      msg = m.upgradePlayerGym(precio: discCost);
+                                          });
+                    avisar(ctx, msg, color: AppColors.gold);
+                  },
+                );
+              },
+            ),
+          ]);
+        }),
+    ];
+  }
+
+  /// El cuerpo técnico.
+  List<Widget> _entrenadoresDeTuGimnasio(PlayerGym gym) {
+    final m = widget.manager;
+    return [
+      _rotuloAcademia('Entrenadores', boton: t('hire'), icono: Icons.person_add,
+          alPulsar: () => _showHireCoachDialog(m)),
+      if (gym.coaches.isEmpty)
+        EmptyNote(icono: Icons.sports_kabaddi, texto: t('noCoaches'))
+      else
+        ...gym.coaches.map((coach) => Container(
+          margin: const EdgeInsets.only(bottom: 7),
+          padding: const EdgeInsets.fromLTRB(10, 8, 4, 8),
+          decoration: AppTheme.panel(color: AppColors.card, cut: AppCut.chip),
+          child: Row(children: [
+            Container(
+              width: 32,
+              height: 32,
+              alignment: Alignment.center,
+              decoration: ShapeDecoration(
+                color: Marca.tinta,
+                shape: OctagonBorder(cut: 9.5, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.4), width: 1.2)),
+              ),
+              child: Icon(Icons.person, color: AppColors.gold.withValues(alpha: 0.85), size: 16),
+            ),
+            const SizedBox(width: 10),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx(coach.name, maxLines: 1, overflow: TextOverflow.ellipsis,
+                  style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+              Row(children: [
+                Flexible(
+                  child: Tx(coach.role, maxLines: 1, overflow: TextOverflow.ellipsis,
+                      style: AppTheme.body(size: 11, color: AppColors.muted)),
+                ),
+                const SizedBox(width: 6),
+                _estrellasDeCoach(coach.quality),
+              ]),
+            ])),
+            Text('${fmtDinero(coach.monthlySalary)}/${traducir('mes')}', style: AppTheme.stat(size: 12, color: AppColors.chalk)),
+            IconButton(
+              tooltip: traducir('Despedir'),
+              icon: const Icon(Icons.person_remove, color: AppColors.danger, size: 18),
+              onPressed: () => setState(() { m.fireCoach(coach.name); }),
+            ),
+          ]),
+        )),
+    ];
+  }
+
+  /// Lo instalado.
+  List<Widget> _instalacionesDeTuGimnasio(PlayerGym gym) {
+    final m = widget.manager;
+    return [
+      _rotuloAcademia('Instalaciones', boton: t('install'), icono: Icons.add,
+          alPulsar: () => _showInstallFacilityDialog(m)),
+      if (gym.facilities.isEmpty)
+        EmptyNote(icono: Icons.fitness_center, texto: t('noGear'))
+      else
+        Wrap(spacing: 6, runSpacing: 6, children: gym.facilities.map((f) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          decoration: ShapeDecoration(
+            color: AppColors.gold.withValues(alpha: 0.08),
+            shape: CintaBorder(caida: 6, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.35))),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(facilityIconData(f.icon), color: AppColors.gold, size: 13),
+            const SizedBox(width: 5),
+            Tx(f.name, style: AppTheme.body(size: 11.5, color: AppColors.chalk, weight: FontWeight.w600)),
+          ]),
+        )).toList()),
+    ];
+  }
+
+  /// Una fila de lo que se puede añadir a la academia: emblema, nombre,
+  /// detalle, precio y su botón.
+  Widget _filaParaLaAcademia({
+    required IconData icono,
+    required String titulo,
+    Widget? junto,
+    required String detalle,
+    required String precio,
+    String? notaDelPrecio,
+    required String boton,
+    required VoidCallback? alPulsar,
   }) {
+    final bool puede = alPulsar != null;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 4.0),
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(12.0),
-        border: Border.all(color: Colors.white24, width: 1.0),
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
+      decoration: AppTheme.panel(color: AppColors.surface, cut: AppCut.chip),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Container(
+            width: 32,
+            height: 32,
+            alignment: Alignment.center,
+            decoration: ShapeDecoration(
+              color: Marca.tinta,
+              shape: OctagonBorder(cut: 9.5, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.4), width: 1.2)),
+            ),
+            child: Icon(icono, color: AppColors.gold.withValues(alpha: 0.85), size: 16),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx(titulo, maxLines: 2, overflow: TextOverflow.ellipsis,
+                  style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+              if (junto != null) ...[const SizedBox(height: 2), junto],
+            ]),
+          ),
+        ]),
+        const SizedBox(height: 6),
+        Tx(detalle, style: AppTheme.body(size: 11.5, color: AppColors.muted, height: 1.35)),
+        const SizedBox(height: 8),
+        Row(children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx(precio, style: AppTheme.stat(size: 14, color: puede ? AppColors.gold : AppColors.danger)),
+              if (notaDelPrecio != null) Tx(notaDelPrecio, style: AppTheme.body(size: 10.5, color: AppColors.muted)),
+            ]),
+          ),
+          SizedBox(
+            width: 128,
+            child: GhostButton(label: boton, height: 36, color: puede ? AppColors.gold : null, onPressed: alPulsar),
+          ),
+        ]),
+      ]),
+    );
+  }
+
+  void _showBuildGymDialog(Manager m, {VoidCallback? onChanged}) {
+    final ctrl = TextEditingController(text: '${m.currentFighter.name} MMA Academy');
+    showDialog(context: context, builder: (ctx) => AlertDialog(
+      title: Tx(t('buildMyGym'), style: AppTheme.display(size: 20, color: AppColors.gold)),
+      content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Tx(t('gymNameAsk'), style: AppTheme.body(size: 13, color: AppColors.silver)),
+        const SizedBox(height: 12),
+        TextField(
+          controller: ctrl,
+          style: AppTheme.body(size: 14, color: AppColors.text, weight: FontWeight.w600),
+          decoration: InputDecoration(hintText: t('gymNameLabel')),
+        ),
+      ]),
+      actions: [
+        BotonesDeDialogo(
+          no: 'CANCELAR',
+          alNo: () => Navigator.pop(ctx),
+          si: 'CONSTRUIR',
+          alSi: () {
+            Navigator.pop(ctx);
+            setState(() {
+              final msg = m.buildPlayerGym(ctrl.text.trim().isEmpty ? '${m.currentFighter.name} Academy' : ctrl.text.trim());
+              avisar(context, msg, color: AppColors.gold);
+            });
+            onChanged?.call();
+          },
+        ),
+      ],
+    ));
+  }
+
+  void _showHireCoachDialog(Manager m, {VoidCallback? onChanged}) {
+    final rep = m.currentFighter.reputation;
+    final eligible = availableCoaches.where((c) =>
+        rep >= c.minReputation && (m.playerGym?.coaches.every((e) => e.name != c.name) ?? true)).toList();
+    showDialog(context: context, builder: (ctx) => AlertDialog(
+      title: Tx(t('hireCoach'), style: AppTheme.display(size: 20, color: AppColors.gold)),
+      content: SizedBox(width: double.maxFinite,
+        child: eligible.isEmpty
+            ? EmptyNote(icono: Icons.sports_kabaddi, texto: t('noCoachesLevel'))
+            : ListView.builder(shrinkWrap: true, itemCount: eligible.length, itemBuilder: (_, i) {
+                final c = eligible[i];
+                return _filaParaLaAcademia(
+                  icono: Icons.person,
+                  titulo: c.name,
+                  junto: Row(children: [
+                    Flexible(
+                      child: Tx(c.role, maxLines: 1, overflow: TextOverflow.ellipsis,
+                          style: AppTheme.body(size: 11, color: AppColors.silver)),
+                    ),
+                    const SizedBox(width: 6),
+                    _estrellasDeCoach(c.quality),
+                  ]),
+                  detalle: c.description,
+                  precio: '${fmtDinero(c.monthlySalary)}/${traducir('mes')}',
+                  boton: 'CONTRATAR',
+                  alPulsar: () {
+                    Navigator.pop(ctx);
+                    setState(() { final msg = m.hireCoach(c); avisar(context, msg); });
+                    onChanged?.call();
+                  },
+                );
+              }),
       ),
-      child: child,
+      actions: [GhostButton(label: 'CERRAR', height: 44, onPressed: () => Navigator.pop(ctx))],
+    ));
+  }
+
+  void _showInstallFacilityDialog(Manager m, {VoidCallback? onChanged}) {
+    final installed = m.playerGym?.facilities.map((f) => f.name).toSet() ?? <String>{};
+    final available = availableFacilities.where((f) => !installed.contains(f.name)).toList();
+    // La clave interna de cada categoría y cómo se le llama en pantalla.
+    const cats = ['striking', 'grappling', 'fitness', 'recovery', 'tech'];
+    const nombres = {
+      'striking': 'Golpeo',
+      'grappling': 'Lucha',
+      'fitness': 'Físico',
+      'recovery': 'Recuperación',
+      'tech': 'Tecnología',
+    };
+    int catIdx = 0;
+    showDialog(context: context, builder: (ctx) => StatefulBuilder(builder: (ctx2, setSt) {
+      final filtered = available.where((f) => f.category == cats[catIdx]).toList();
+      return AlertDialog(
+        title: Tx(t('installGear'), style: AppTheme.display(size: 20, color: AppColors.gold)),
+        content: SizedBox(width: double.maxFinite, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(children: [
+              for (int i = 0; i < cats.length; i++) ...[
+                if (i > 0) const SizedBox(width: 6),
+                ChipCinta(
+                  nombres[cats[i]]!,
+                  key: Key('categoria-${cats[i]}'),
+                  elegida: catIdx == i,
+                  cifra: '${available.where((f) => f.category == cats[i]).length}',
+                  onTap: () => setSt(() => catIdx = i),
+                ),
+              ],
+            ]),
+          ),
+          const SizedBox(height: 12),
+          ConstrainedBox(constraints: const BoxConstraints(maxHeight: 320), child: filtered.isEmpty
+              ? EmptyNote(icono: Icons.check_circle_outline, texto: t('allInstalled'))
+              : ListView.builder(shrinkWrap: true, itemCount: filtered.length, itemBuilder: (_, i) {
+                  final f = filtered[i];
+                  final canAfford = m.money >= f.cost;
+                  return _filaParaLaAcademia(
+                    icono: facilityIconData(f.icon),
+                    titulo: f.name,
+                    detalle: f.description,
+                    precio: fmtDinero(f.cost),
+                    notaDelPrecio: '${traducir('mant.')} ${fmtDinero(f.monthlyMaintenance)}/${traducir('mes')}',
+                    boton: canAfford ? 'INSTALAR' : 'SIN FONDOS',
+                    alPulsar: canAfford
+                        ? () {
+                            Navigator.pop(ctx);
+                            setState(() { final msg = m.installFacility(f); avisar(context, msg); });
+                            onChanged?.call();
+                          }
+                        : null,
+                  );
+                })),
+        ])),
+        actions: [GhostButton(label: 'CERRAR', height: 44, onPressed: () => Navigator.pop(ctx))],
+      );
+    }));
+  }
+
+  // ── AGENT SECTION ─────────────────────────────────────────────────────────
+
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// WIDGET: TUTORIAL / GUÍA DEL JUEGO
+// ═══════════════════════════════════════════════════════════════════════════
+class _TutorialSheet extends StatefulWidget {
+  /// Entrenando, la guía empieza por lo del entrenador.
+  final bool entrenador;
+
+  const _TutorialSheet({this.entrenador = false});
+  @override
+  State<_TutorialSheet> createState() => _TutorialSheetState();
+}
+
+class _TutorialSheetState extends State<_TutorialSheet> {
+  int _section = 0;
+
+  /// La guía de quien pelea.
+  static const List<Map<String, dynamic>> _sections = [
+    {
+      'icon': Icons.sports_mma,
+      'title': 'VISIÓN GENERAL',
+      'items': [
+        ('Objetivo', 'Empieza en el IMAF World Amateur Championship (torneo de 3 peleas). Gana las 3 y serás Campeón Mundial Amateur. Luego escala por la AFL, la WOW y más hasta la UFA.'),
+        ('Tiempo', 'Cada avance son 2 días. Entrena, descansa, acepta peleas y gestiona contratos. Un mes tiene 30 días: planifica bien.'),
+        ('Dinero', 'Necesitas dinero para el gimnasio, la esquina, los sparrings y los campamentos. La bolsa de cada pelea es tu principal ingreso; con tirón con el público, también la taquilla.'),
+        ('Reputación', 'Sube ganando peleas. Cuanta más reputación, mejores ligas te ofrecen contrato.'),
+        ('Cuatro maneras de jugar', 'Peleador, entrenador, promotor o mánager: los cuatro desde Nueva partida. Y al retirarte puedes seguir como entrenador, comentarista, promotor y mánager, todo a la vez.'),
+      ],
+    },
+    {
+      'icon': Icons.campaign,
+      'title': 'DECISIONES',
+      'items': [
+        ('Pasan cosas entre día y día', 'Un rival te provoca, un promotor turbio te ofrece dinero, un compañero te pide un favor. Salen en Inicio y hay que elegir.'),
+        ('Todo tiene consecuencia', 'Ninguna opción es de relleno: cada una mueve dinero, moral, fatiga, reputación, stats o seguidores. Al elegir se te dice exactamente qué ha pasado.'),
+        ('No hay opción correcta', 'Ganar dinero suele costar disciplina o respeto; hacer lo decente suele costar tiempo o bolsa. Elige el peleador que quieres ser.'),
+        ('Lo que no interrumpe', 'Además pasan cosas pequeñas que se aplican solas: una buena sesión, una lesión tonta, una factura. No hay que hacer nada con ellas.'),
+      ],
+    },
+    {
+      'icon': Icons.stadium,
+      'title': 'LA NOCHE DE LA PELEA',
+      'items': [
+        ('La cartelera', 'Cada noche tiene nombre y cada pelea su sitio: estelar, coestelar, cartel principal o preliminares. Cuanto más arriba, más se mueve tu tirón con el público, para bien y para mal.'),
+        ('El informe del rival', 'Toca el cartel para ver cómo gana, cómo ha perdido, su forma, quién lleva su esquina y el choque de estilos con el tuyo. Los expertos de los medios dicen quién creen que gana.'),
+        ('Cómo llegas', 'El cansancio del día de la pelea cuenta: fresco sales mejor y pasado de vueltas, bastante peor. Afloja los últimos días.'),
+        ('El vestuario y el descanso', 'Antes de la campana y entre asaltos eliges qué hacer: respirar, ir a por él, no arriesgar o el ajuste de tu esquina. Tu esquina te sugiere uno.'),
+        ('La nota', 'Cada actuación lleva nota del 1 al 10: ataque, defensa, control y cómo acabó. Las notas altas suben tu tirón y pueden darte el premio al peleador del mes.'),
+        ('La entrevista', 'Tras ganar, el micrófono es tuyo: dar las gracias, pedir a un rival por su nombre o calentar al público.'),
+        ('La noche después', 'Celebrarlo o descansar; si pierdes, ver el vídeo o desconectar. También cuenta.'),
+      ],
+    },
+    {
+      'icon': Icons.emoji_events,
+      'title': 'EL CINTURÓN',
+      'items': [
+        ('Se escala peleando', 'Entras sin clasificar. Cada victoria te sube puestos; cada derrota te baja. Las ligas de entrada (AFL) no reparten título.'),
+        ('La oportunidad llega arriba', 'Metido en el top 3 y viniendo de ganar, la promotora empieza a ofrecerte al campeón.'),
+        ('Defender cuenta', 'Ganar el cinturón es media historia. Cada defensa pesa en tu legado mucho más que una victoria normal.'),
+        ('Los récords', 'Cada promotora tiene su libro de récords (más victorias, KO, sumisiones). Batir uno es noticia y da reputación. Lo ves en Ranking.'),
+      ],
+    },
+    {
+      'icon': Icons.flag,
+      'title': 'TU TEMPORADA',
+      'items': [
+        ('Objetivos del año', 'Cada año tu equipo se marca tres objetivos según dónde estás. Cumplirlos paga; fallarlos al cerrar el año pesa en la moral. Los ves en Inicio y en la Agenda.'),
+        ('Deberes', 'Tras cada pelea, la esquina te dice qué falló. Entrenar esas habilidades rinde más unas semanas; con cuatro sesiones, la lección se queda.'),
+        ('Campamento fuera', 'Con una pelea firmada puedes irte a prepararla a Tailandia, Daguestán, Brasil o la altura. Se entrena mejor lo de allí, pero cuesta y cansa.'),
+        ('Tu historia', 'Tu carrera queda en una línea del tiempo en la ficha: el debut, el primer KO, los cinturones, los récords.'),
+        ('Mensajes', 'Tu madre, tu entrenador, tu agente o el rival te escriben según lo que pasa. Los tienes en el móvil.'),
+      ],
+    },
+    {
+      'icon': Icons.favorite,
+      'title': 'FUERA DE LA JAULA',
+      'items': [
+        ('Tu vida', 'Conocer a alguien, irse a vivir juntos, la boda, los hijos. Cada paso es una decisión, y una vida de campamentos pesa en casa: vigila la tensión en la ficha.'),
+        ('Apadrinar', 'Con galones puedes apadrinar a un chaval de tu gimnasio. Mejora contigo y, el día que te retires, querrá que le entrenes.'),
+        ('Leyendas de visita', 'A veces un campeón retirado pasa por tu gimnasio y ofrece una semana de su especialidad, pagando.'),
+        ('Galas benéficas', 'Te pueden invitar a una exhibición benéfica: público y moral, a cambio de algo de cansancio.'),
+      ],
+    },
+    {
+      'icon': Icons.explore,
+      'title': 'TU CARRERA, A FONDO',
+      'items': [
+        ('Tu golpe de firma', 'Acaba tres peleas con la misma arma (un cruzado, una patada alta, un mataleón) y será tu firma: la buscas más y hace más daño. Los rivales la conocen: sale en su informe.'),
+        ('Te estudian', 'Si siempre ganas igual, los rivales lo preparan y llegas algo peor. Un plan de pelea que no esperan te da ventaja. Lo ves en la ficha y al elegir el plan.'),
+        ('Las grandes noches', 'Estelares, títulos y estadios llenos pesan: sin rodaje, los nervios gastan aire y precisión en los primeros asaltos. Cada noche grande que pasas te curte; un psicólogo ayuda.'),
+        ('La letra pequeña', 'Los patrocinios traen cláusulas: primas por ganar o acabar la pelea, rebajas si pierdes, exclusividad, publicaciones, actos y una cláusula moral. Léelas antes de firmar.'),
+        ('Torneos de grappling', 'Si tu suelo lo vale, te invitarán (o podrás apuntarte) a torneos de jiu-jitsu y grappling: medallas, nombre y algo de cansancio.'),
+        ('Tu base', 'Desde Gimnasio puedes mudarte a Las Vegas, Phuket, Majachkala, Río, Dubái, Madrid o Londres: cambian los impuestos, el coste de vida y lo que mejor se entrena allí. Tras un año, aquel público te siente suyo.'),
+        ('Tu equipo técnico', 'Tu entrenador y tu esquina tienen carácter y lealtad: piden subidas, chocan entre ellos y otros gimnasios intentan llevárselos. Unidos entrenan mejor. Lo ves en la app Esquina.'),
+        ('Rivalidades', 'Las peleas duras, las ruedas de prensa y los encontronazos calientan una rivalidad. Con calor la pelea vende más y es una guerra; el de más calor es tu némesis. Si no pasa nada, se enfría.'),
+        ('Un mundo que se mueve', 'Con el mercado vivo (opciones avanzadas al crear la partida), las promotoras quiebran, se compran, se fusionan y se roban peleadores. Lo ves en Ranking.'),
+        ('Tu partida, a tu manera', 'En las opciones avanzadas eliges también cuántas lesiones y eventos hay, si la economía es generosa, si hay tentaciones y si la carrera dura unos años más.'),
+      ],
+    },
+    {
+      'icon': Icons.smartphone,
+      'title': 'EL MÓVIL',
+      'items': [
+        ('Tu carrera, en el bolsillo', 'Mensajes, noticias, redes, patrocinios, banco, contrato, agente, esquina, negocios, clínica, agenda y logros viven en el móvil. El botón central de la barra lo abre.'),
+        ('Globos rojos', 'Un globo en un icono avisa de que hay algo pendiente en esa app.'),
+        ('El mundo no te espera', 'Los veteranos se retiran, llegan promesas nuevas y la gente sube y baja de liga. Prensa te cuenta el balance de cada año.'),
+      ],
+    },
+    {
+      'icon': Icons.flag_outlined,
+      'title': 'EL FINAL',
+      'items': [
+        ('Las carreras terminan', 'Por edad, por daño acumulado tras varios nocauts, o porque encadenas derrotas y dejan de llamarte. Cada carrera acaba a su manera.'),
+        ('El cuerpo que te toca', 'Unos aguantan hasta los 37 y otros se rompen a los 33. Se sortea al empezar y no se ve: se nota.'),
+        ('Colgar los guantes', 'También puedes retirarte tú, desde la pestaña Peleador, cuando creas que es el momento.'),
+        ('Después de la jaula', 'Al retirarte puedes entrenar, sentarte en la mesa de comentaristas, montar tu propia promotora y ser mánager de otros, todo a la vez. O esperar a que alguien te llame para volver.'),
+        ('Tu promotora', 'Es una empresa con su caja: de ella salen bolsas, recinto, producción, oficina, tu equipo y tu sueldo. Montas tú los carteles o contratas a un matchmaker que los propone u organiza solo. Tu establo y tus representados pueden pelear en ella.'),
+        ('Mánager y ojeador', 'Representas a peleadores y te llevas una comisión de cada bolsa. Viajas a ojear promesas y les buscas promotoras mejores; si no pelean en ocho meses, se van.'),
+        ('Queda constancia', 'Al retirarte ves tu legado, y esa carrera pasa a tu salón de la fama: sobrevive aunque empieces una partida nueva.'),
+      ],
+    },
+    {
+      'icon': Icons.fitness_center,
+      'title': 'ENTRENAMIENTO',
+      'items': [
+        ('Subhabilidades', 'Entrenas subhabilidades concretas: Jab, Cruzado, Derribos, etc. Estas dan valor a las stats principales (Striking, Grappling...).'),
+        ('Entrenas la disciplina entera', 'Al trabajar una habilidad, sus hermanas de categoría también suben, a la mitad de ritmo. Una tarde de boxeo no mejora solo el jab.'),
+        ('Cardio', 'El Cardio sube con cualquier entrenamiento, y respeta el techo de tu carrera como todo lo demás.'),
+        ('Barbilla', 'La Barbilla mejora entrenando Striking y con sparring de contacto. Aguantar golpes endurece la mandíbula.'),
+        ('Poder de KO', 'El Poder sube entrenando Striking o Grappling explosivo. Viene del físico general.'),
+        ('Fight IQ: la clave de todo', 'Sale de Movimiento, Trabajo de Guardia, Def. Sumisión y Def. Clinch. Y no es un stat más: cuanta más visión de pelea tienes, más rápido aprendes todo lo demás.'),
+        ('Gimnasio', 'El gimnasio multiplica la velocidad de mejora. El Gimnasio Local es lento. El American Elite Team es el más rápido pero carísimo.'),
+        ('La fatiga se paga', 'Entrenar reventado rinde mucho menos: al 50% de fatiga pierdes casi el 40% de lo que sacarías fresco. Y llegar cansado a la pelea, también se paga.'),
+        ('Tu techo', 'Cada carrera nace con un talento y un límite distintos. Se descubre jugando, en el informe de los ojeadores.'),
+      ],
+    },
+    {
+      'icon': Icons.groups,
+      'title': 'SPARRING PARTNERS',
+      'items': [
+        ('Qué son', 'Sparrings de pago que vienen a tu camp y suben varias subhabilidades a la vez. Solo disponibles cuando tienes una pelea programada.'),
+        ('Calidad', 'Nivel 1-2: mejoran lo básico y son baratos. Nivel 3-4: mejoran varias skills de golpe. Nivel 5 (Campeón Mundial): el mejor boost posible.'),
+        ('Especialización', 'Cada sparring tiene especialidad: Striking, Grappling, BJJ o MMA Completo. Elige según tu siguiente rival.'),
+        ('Tus compañeros', 'La gente de tu gimnasio hace de sparring gratis. Si te ofrecen pelear con uno, puedes decir que no sin castigo.'),
+        ('Riesgo', 'Los sparrings intensos pueden causar lesiones, especialmente si tu fatiga es alta. Descansa antes de sparrings duros.'),
+      ],
+    },
+    {
+      'icon': Icons.person_pin,
+      'title': 'REPRESENTANTE',
+      'items': [
+        ('Sin agente', 'Negocias tú. Sin comisión pero sin ventajas. Las ligas mediocres tardan más en llamarte.'),
+        ('Mánager Regional', '10% comisión. +15 reputación bonus. Abre puertas en ligas de nivel medio más rápido.'),
+        ('Agencia Internacional', '15% comisión. +35 reputación bonus. Imprescindible para dar el salto a Europa y Asia.'),
+        ('Súper Agente', '25% comisión. +60 reputación bonus. Las puertas de la UFA se abren solas. Solo para cuando ya estés en élite.'),
+        ('Consejo', 'El bonus de reputación del agente se suma a tu reputación al calcular si una liga te hace oferta. Con buen agente, llegas antes a ligas altas.'),
+      ],
+    },
+    {
+      'icon': Icons.local_fire_department,
+      'title': 'PELEAS Y TÁCTICA',
+      'items': [
+        ('Iniciativa', 'Quien tiene más Fight IQ, Striking y Cardio controla el ritmo. Es el factor más importante para dominar intercambios.'),
+        ('Táctica: Distancia', 'Puntea y muévete. Reduce el daño recibido pero haces menos daño. Ideal si eres el peleador más técnico.'),
+        ('Táctica: Presionar', 'Golpeas más duro pero consumes más cardio. Úsalo si tienes ventaja física clara.'),
+        ('Táctica: Derribar', 'Llevas la pelea al suelo. Útil si tu grappling supera al rival. Mal si tiene mejor defensa de derribo.'),
+        ('El plan de pelea', 'En el campamento eliges un plan contra el rival. Si ataca su punto débil y tienes con qué, llegas mejor; necesita días de trabajo.'),
+        ('Esquina', 'Una buena esquina cura más entre asaltos, recupera cardio y hace que sus consejos rindan más.'),
+        ('Tirar la toalla', 'Una pelea empezada no se puede abandonar gratis: si sales, tu esquina tira la toalla y cuenta como derrota por TKO.'),
+      ],
+    },
+    {
+      'icon': Icons.leaderboard,
+      'title': 'LIGAS Y PROGRESIÓN',
+      'items': [
+        ('Escalera', 'IMAF → AFL → WOW/AKL → Selva/Shoto/DEPTH/Road → Furia/Hexa/Legado → Oktagen/M-2/Cage Warlords/KSV → ACL/Rizen/ONI/PFC → UFA.'),
+        ('Rankings', 'Ganar te da ranking en tu liga. Empieza Sin Ranking (NR), sube al top 15 y eventualmente lucha por el cinturón.'),
+        ('Contratos', 'Cada contrato tiene N peleas. Al acabarlo, la liga puede renovar (o no) según tu desempeño.'),
+        ('DWC', 'La Dan Whitmore Contender Series es tu pasaporte a la UFA. No tiene plantilla: llama a los prospectos que vienen ganando, a ti también. Ganar = contrato automático; si pierdes, otra racha te puede dar otra oportunidad.'),
+        ('Paciencia', 'No saltes demasiado rápido. Un récord sólido de 8-0 en una liga media pesa más que un 2-0 en una liga alta.'),
+      ],
+    },
+  ];
+
+  /// La guía de quien entrena: va delante de la general cuando eres entrenador.
+  static const List<Map<String, dynamic>> _seccionesEntrenador = [
+    {
+      'icon': Icons.sports,
+      'title': 'ERES EL ENTRENADOR',
+      'items': [
+        ('Tu papel', 'Ya no peleas tú: peleas a través de tu pupilo. Decides su entrenamiento, sus contratos y su campamento, y vas en su esquina.'),
+        ('Lo que mejor enseñas', 'Tu especialidad (golpeo, lucha, sumisiones o preparación física) hace que tu pupilo la entrene más deprisa.'),
+        ('En la pelea', 'Le dices qué hacer, en el vestuario y entre asaltos. Pero no siempre te hace caso: depende de cuánto se fíe de ti y de su disciplina.'),
+        ('Tu sueldo', 'El gimnasio te paga cada mes, más cuantos más campeones haces. Puedes cobrar también dando seminarios.'),
+      ],
+    },
+    {
+      'icon': Icons.person,
+      'title': 'TU PUPILO',
+      'items': [
+        ('La confianza', 'Sube con las victorias y los objetivos cumplidos; baja con las derrotas y el sobreentrenamiento. Por debajo de 30, buscará otro entrenador.'),
+        ('Su carácter', 'Rebelde, disciplinado, showman o trabajador. Cada uno te hace caso a su manera y te pide cosas distintas.'),
+        ('Lo que pide', 'Grabar el campamento, pelear ya, entrenar a su manera, planificar el año. Decir que sí o que no mueve su confianza.'),
+        ('Su techo', 'No se ve exacto: es un rango que se estrecha cada mes que trabajáis juntos. Elegir pupilo es un riesgo.'),
+        ('Si se va', 'Puedes dejarle ir o puede irse a otro gimnasio. No desaparece: sigue su carrera en el mundo.'),
+      ],
+    },
+    {
+      'icon': Icons.trending_up,
+      'title': 'CRECER COMO ENTRENADOR',
+      'items': [
+        ('Experiencia', 'Suma con cada pelea dirigida, cada campeón, cada premio, cada pupilo, los objetivos cumplidos, las victorias de tu establo y los seminarios.'),
+        ('Niveles y rangos', 'Ocho niveles: de ayudante a maestro. Cada nivel te da un método nuevo que aprender en la app Equipo.'),
+        ('Los métodos', 'Lectura de rivales, gestión del peso, preparación física, psicología, esquina de élite, disciplina, ojeador y motivador. Elige los que encajan con tu manera de entrenar.'),
+        ('Tu pasado', 'Si empezaste desde cero, quien fuiste cuenta: un ex campeón genera confianza antes y quien nunca peleó lee mejor las peleas.'),
+      ],
+    },
+    {
+      'icon': Icons.groups,
+      'title': 'TU ESTABLO',
+      'items': [
+        ('Más gente', 'Además del pupilo puedes fichar promesas para tu establo, con cupo según tu nivel. Entrenan contigo, hacen de sparring y sus cinturones cuentan como tuyos.'),
+        ('Tu esquina en sus peleas', 'Cuando la gente de tu establo pelea en el mundo, nota tu esquina; y te escribe después.'),
+        ('El ojeo', 'Cada cuatro meses puedes viajar a ver torneos amateur y volver con las promesas que mejor pintan. Pintar no es ser.'),
+        ('Tu escuela', 'Un pupilo que se retira contigo puede acabar entrenando a otros. Es parte de tu legado.'),
+      ],
+    },
+    {
+      'icon': Icons.compare_arrows,
+      'title': 'TU NOMBRE',
+      'items': [
+        ('Duelos', 'Cada pelea de tu pupilo es un duelo contra el entrenador de enfrente. Llevas la cuenta en la app Equipo; ganar a uno de élite es noticia.'),
+        ('Seminarios', 'Una vez al mes puedes dar un seminario: cobras según tu nombre y ganas oficio, pero tu pupilo entrena solo ese fin de semana.'),
+        ('Premios', 'El entrenador del año sale de los campeones y las victorias. Hay logros propios de entrenador.'),
+        ('Rivalidad entre gimnasios', 'Cruzarte una y otra vez con el mismo entrenador calienta la rivalidad entre las dos escuelas: esas peleas venden más y son más duras.'),
+      ],
+    },
+    {
+      'icon': Icons.flag_outlined,
+      'title': 'EL FINAL DEL ENTRENADOR',
+      'items': [
+        ('La edad', 'Desde los 72 se empieza a hablar de tu relevo y a los 76 cuelgas la pizarra.'),
+        ('Colgar la pizarra', 'También puedes dejarlo tú. Tu carrera de entrenador entra en el salón de la fama, con tus pupilos y tus campeones.'),
+        ('Fuera del gimnasio', 'Mientras entrenas también puedes comentar, tener tu promotora y ser mánager: se llega desde Inicio y cada oficio sigue su curso con los meses. Al colgar la pizarra, la partida sigue con ellos.'),
+      ],
+    },
+  ];
+
+  List<Map<String, dynamic>> get _todas =>
+      widget.entrenador ? [..._seccionesEntrenador, ..._sections] : _sections;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Map<String, dynamic>> secciones = _todas;
+    final section = secciones[_section.clamp(0, secciones.length - 1)];
+    final items = section['items'] as List;
+    final bool ultima = _section >= secciones.length - 1;
+    final Color tinta = AppTheme.skin.ink;
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      SizedBox(
+        height: 54,
+        child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(14, 8, 14, 6),
+          itemCount: secciones.length,
+          itemBuilder: (_, i) {
+            final bool sel = i == _section;
+            return Padding(
+              padding: const EdgeInsets.only(right: 7),
+              child: Pressable(
+                sonido: Sfx.select,
+                onTap: () => setState(() => _section = i),
+                child: Container(
+                  width: 44,
+                  alignment: Alignment.center,
+                  decoration: ShapeDecoration(
+                    color: sel ? tinta.withValues(alpha: 0.14) : AppColors.card,
+                    shape: CorteBorder(cut: AppCut.chip,
+                      side: BorderSide(color: sel ? tinta : AppColors.border),
+                    ),
+                  ),
+                  child: Icon(secciones[i]['icon'] as IconData,
+                      color: sel ? tinta : AppColors.muted, size: 19),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+      Expanded(
+        child: ListView(
+          // Cada apartado, desde arriba.
+          key: ValueKey('guia-$_section'),
+          padding: const EdgeInsets.fromLTRB(14, 6, 14, 12),
+          children: [
+            Tx((section['title'] as String), style: AppTheme.display(size: 24)),
+            const SizedBox(height: 10),
+            for (final item in items.cast<(String, String)>())
+              OctaCard(
+                margin: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.all(13),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Tx(item.$1, style: AppTheme.body(size: 14, color: AppColors.text, weight: FontWeight.w700)),
+                  const SizedBox(height: 4),
+                  Tx(item.$2, style: AppTheme.body(size: 13, height: 1.5)),
+                ]),
+              ),
+          ],
+        ),
+      ),
+      Padding(
+        // En el móvil, por encima de su barra de navegación.
+        padding: EdgeInsets.fromLTRB(14, 6, 14, 12 + MediaQuery.paddingOf(context).bottom),
+        child: Row(children: [
+          if (_section > 0) ...[
+            Expanded(child: GhostButton(label: t('prev'), onPressed: () => setState(() => _section--))),
+            const SizedBox(width: 10),
+          ],
+          Expanded(
+            child: CtaButton(
+              label: ultima ? 'Entendido' : 'Siguiente',
+              siguiente: !ultima,
+              onPressed: ultima ? () => Navigator.pop(context) : () => setState(() => _section++),
+            ),
+          ),
+        ]),
+      ),
+    ]);
+  }
+}
+
+/// La noche de boxeo contada: el cartel, los asaltos uno a uno y el veredicto.
+class PantallaBoxeo extends StatelessWidget {
+  final ResultadoBoxeo resultado;
+  final Fighter rival;
+  final Fighter yo;
+  final String aviso;
+
+  /// La noche: "UFA Boxing 6" o "Noche de boxeo".
+  final String noche;
+
+  /// Una noche de kickboxing (lib/kickboxing.dart), no de boxeo.
+  final bool kick;
+
+  const PantallaBoxeo(
+      {required this.resultado,
+      required this.rival,
+      required this.yo,
+      required this.aviso,
+      this.noche = 'Noche de boxeo',
+      this.kick = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final r = resultado;
+    final Color color = r.empate ? AppColors.gold : (r.gano ? AppColors.success : AppColors.danger);
+    return Scaffold(
+      backgroundColor: AppColors.bg,
+      appBar: AppBar(
+        backgroundColor: AppColors.bg,
+        title: Tx(kick ? 'NOCHE DE KICKBOXING' : 'NOCHE DE BOXEO', style: AppTheme.display(size: 18)),
+        automaticallyImplyLeading: false,
+      ),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(14, 6, 14, 20),
+          children: [
+            FightPoster(tu: yo, rival: rival, cabecera: kick ? '$noche  ·  3 asaltos  ·  Ámsterdam' : '$noche  ·  12 asaltos  ·  Las Vegas'),
+            const SizedBox(height: 12),
+            OctaCard(
+              padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+              border: color.withValues(alpha: 0.6),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Tx(r.empate ? 'EMPATE' : (r.gano ? 'VICTORIA' : 'DERROTA'),
+                    style: AppTheme.display(size: 28, color: color)),
+                Tx(r.antesDelLimite ? '${r.metodo}, asalto ${r.asalto}' : r.metodo,
+                    style: AppTheme.body(size: 13, color: AppColors.text)),
+                if (!r.antesDelLimite)
+                  Tx('Tarjetas: ${r.tarjetas.map((t) => '${t.$1}-${t.$2}').join(', ')}',
+                      style: AppTheme.body(size: 12, color: AppColors.muted)),
+                const SizedBox(height: 8),
+                Tx(aviso, style: AppTheme.body(size: 12.5, color: AppColors.chalk)),
+              ]),
+            ),
+            const SizedBox(height: 12),
+            for (final linea in r.asaltos)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Tx(linea, style: AppTheme.body(size: 12.5, color: AppColors.text)),
+              ),
+            const SizedBox(height: 16),
+            CtaButton(label: 'Continuar', siguiente: true, onPressed: () => Navigator.of(context).pop()),
+          ],
+        ),
+      ),
     );
   }
 }
+

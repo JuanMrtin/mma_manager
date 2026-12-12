@@ -1,0 +1,172 @@
+
+ES: Otra defensa con éxito. ¿Quién es el siguiente?
+EN: Another successful defense. Who's next?
+PT: Outra defesa bem-sucedida. Quem é o próximo?
+
+ES: El que me pongan. Este cinturón no se esconde de nadie.
+EN: Whoever they put in front of me. This belt doesn't hide from anyone.
+PT: Quem colocarem. Este cinturão não se esconde de ninguém.
+
+ES: {yo} retiene el cinturón y espera al siguiente
+EN: {yo} retains the belt and waits for the next one
+PT: {yo} mantém o cinturão e espera o próximo
+
+ES: Quiero una superpelea. Aquí ya no queda nadie para mí.
+EN: I want a superfight. There's nobody left here for me.
+PT: Quero uma superluta. Aqui já não sobrou ninguém para mim.
+
+ES: {yo} pide una superpelea tras retener el cinturón
+EN: {yo} asks for a superfight after retaining the belt
+PT: {yo} pede uma superluta após manter o cinturão
+
+ES: {rival} me lo puso difícil. Vuelvo al gimnasio a mejorar.
+EN: {rival} made it hard for me. Back to the gym to get better.
+PT: {rival} dificultou para mim. Volto à academia para melhorar.
+
+ES: {yo} reconoce el mérito de {rival}
+EN: {yo} gives {rival} credit
+PT: {yo} reconhece o mérito de {rival}
+
+ES: Detalles de la pelea
+EN: Fight details
+PT: Detalhes da luta
+
+ES: llegarías
+EN: you'd arrive
+PT: chegaria
+
+ES: {0} llega a {1} con cartel: su primera pelea será contra alguien del ranking.
+EN: {0} arrives at {1} with a name: the first fight will be against a ranked opponent.
+PT: {0} chega ao {1} com cartaz: sua primeira luta será contra alguém do ranking.
+
+ES: {0} llega a {1} con cartel: le ahorran los rivales más flojos.
+EN: {0} arrives at {1} with a name: they skip the weakest opponents.
+PT: {0} chega ao {1} com cartaz: poupam-lhe os rivais mais fracos.
+
+ES: {0} cinturones
+EN: {0} belts
+PT: {0} cinturões
+
+ES: invicto ({0}-0)
+EN: unbeaten ({0}-0)
+PT: invicto ({0}-0)
+
+ES: nivel de los mejores
+EN: top-level
+PT: nível dos melhores
+
+ES: nivel de ranking
+EN: ranked level
+PT: nível de ranking
+
+ES: mucho futuro
+EN: big future
+PT: muito futuro
+
+ES: {0} Fight Night
+EN: {0} Fight Night
+PT: {0} Fight Night
+
+ES: {0}, la promotora de boxeo de la propia UFA,
+EN: {0}, the UFA's own boxing promotion,
+PT: {0}, a promotora de boxe da própria UFA,
+
+ES: Una promotora de boxeo, con permiso de {0},
+EN: A boxing promotion, with permission from {0},
+PT: Uma promotora de boxe, com permissão de {0},
+
+ES: ¡{0} se cruza al boxeo con {1}! Doce asaltos contra {2} en Las Vegas.
+EN: {0} crosses over to boxing with {1}! Twelve rounds against {2} in Las Vegas.
+PT: {0} migra para o boxe com o {1}! Doze rounds contra {2} em Las Vegas.
+
+ES: Noche de boxeo
+EN: Boxing night
+PT: Noite de boxe
+
+ES: Boxeo, a 12 asaltos
+EN: Boxing, 12 rounds
+PT: Boxe, 12 rounds
+
+ES: Descalificación
+EN: Disqualification
+PT: Desqualificação
+
+ES: Decisión mayoritaria
+EN: Majority decision
+PT: Decisão majoritária
+
+ES: KO! {0} hunde un gancho en el higado de {1}, que hinca la rodilla y no llega a la cuenta. KO al cuerpo!
+EN: KO! {0} digs a hook into {1}'s liver; down on one knee, there's no beating the count. Body KO!
+PT: KO! {0} crava um gancho no fígado de {1}, que se ajoelha e não vence a contagem. KO no corpo!
+
+ES: KO! {0} lo manda a la lona y {1} no llega a la cuenta de diez. KO!
+EN: KO! {0} drops {1}, who can't beat the ten count. KO!
+PT: KO! {0} manda o rival à lona e {1} não vence a contagem de dez. KO!
+
+ES: TKO! Tercera caida de {0} en el asalto: el arbitro detiene la pelea. TKO!
+EN: TKO! {0}'s third knockdown of the round: the referee stops the fight. TKO!
+PT: TKO! Terceira queda de {0} no round: o árbitro interrompe a luta. TKO!
+
+ES: A LA LONA! {0} tumba a {1}, que se levanta a la cuenta de ocho. Sigue la pelea.
+EN: DOWN GOES {1}! {0} drops the opponent, who rises at the count of eight. The fight goes on.
+PT: NA LONA! {0} derruba {1}, que se levanta na contagem de oito. A luta continua.
+
+ES: {0}  ·  Boxeo, a 12 asaltos
+EN: {0}  ·  Boxing, 12 rounds
+PT: {0}  ·  Boxe, 12 rounds
+
+ES: {0}  ·  12 asaltos  ·  Las Vegas
+EN: {0}  ·  12 rounds  ·  Las Vegas
+PT: {0}  ·  12 rounds  ·  Las Vegas
+
+ES: UFA Boxing
+EN: UFA Boxing
+PT: UFA Boxing
+
+ES: {0} quiere a {1} contra {2} "{3}" ({4}), a doce asaltos, dentro de tres meses. Bolsa: ${5}{6}. Es otro deporte: sin patadas ni lucha, y doce asaltos son muchos. No cuenta en tu récord de MMA.
+EN: {0} wants {1} against {2} "{3}" ({4}), over twelve rounds, in three months. Purse: ${5}{6}. It's another sport: no kicks or wrestling, and twelve rounds is a lot. It doesn't count on your MMA record.
+PT: {0} quer {1} contra {2} "{3}" ({4}), em doze rounds, daqui a três meses. Bolsa: ${5}{6}. É outro esporte: sem chutes nem luta agarrada, e doze rounds são muitos. Não conta no seu cartel de MMA.
+
+ES: Unánime
+EN: Unanimous
+PT: Unânime
+
+ES: Mayoritaria
+EN: Majority
+PT: Majoritária
+
+ES: patada|kick|codo|codazo|rodill|espinilla|tibia|jaula|reja|octógono|derrib|lucha|suelo|pisot|clinch|muay|pierna
+EN: =
+PT: =
+
+ES: Paula
+EN: =
+PT: =
+
+ES: Cristina
+EN: =
+PT: =
+
+ES: Alba
+EN: =
+PT: =
+
+ES: Claudia
+EN: =
+PT: =
+
+ES: Raquel
+EN: =
+PT: =
+
+ES: Natalia
+EN: =
+PT: =
+
+ES: Silvia
+EN: =
+PT: =
+
+ES: Beatriz
+EN: =
+PT: =

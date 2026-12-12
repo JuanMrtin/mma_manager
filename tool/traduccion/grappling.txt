@@ -1,0 +1,148 @@
+
+ES: Open de Jiu-Jitsu
+EN: Jiu-Jitsu Open
+PT: Open de Jiu-Jitsu
+
+ES: Campeonato Nacional de Grappling
+EN: National Grappling Championship
+PT: Campeonato Nacional de Grappling
+
+ES: Copa Mundial de Grappling
+EN: Grappling World Cup
+PT: Copa Mundial de Grappling
+
+ES: Octavos
+EN: Round of 16
+PT: Oitavas
+
+ES: estrangulación por la espalda
+EN: rear-naked choke
+PT: mata-leão
+
+ES: llave de brazo
+EN: armbar
+PT: chave de braço
+
+ES: guillotina
+EN: guillotine
+PT: guilhotina
+
+ES: kimura
+EN: =
+PT: =
+
+ES: llave de talón
+EN: heel hook
+PT: chave de calcanhar
+
+ES: estrangulación de brazo
+EN: arm-triangle choke
+PT: estrangulamento de braço
+
+ES: Oro
+EN: Gold
+PT: Ouro
+
+ES: Plata
+EN: Silver
+PT: Prata
+
+ES: Bronce
+EN: Bronze
+PT: Bronze
+
+ES: Sin medalla
+EN: No medal
+PT: Sem medalha
+
+ES: oro
+EN: gold
+PT: ouro
+
+ES: plata
+EN: silver
+PT: prata
+
+ES: bronce
+EN: bronze
+PT: bronze
+
+ES: {0}: ganas a {1} por {2}.
+EN: {0}: you beat {1} by {2}.
+PT: {0}: você vence {1} por {2}.
+
+ES: {0}: ganas a {1} por puntos.
+EN: {0}: you beat {1} on points.
+PT: {0}: você vence {1} por pontos.
+
+ES: {0}: caes con {1} por {2}.
+EN: {0}: you lose to {1} by {2}.
+PT: {0}: você perde para {1} por {2}.
+
+ES: {0}: caes con {1} por puntos.
+EN: {0}: you lose to {1} on points.
+PT: {0}: você perde para {1} por pontos.
+
+ES: {0} en el {1}
+EN: {0} at the {1}
+PT: {0} no {1}
+
+ES: Sin golpes, en el tapiz.
+EN: No strikes, on the mats.
+PT: Sem golpes, no tatame.
+
+ES: {0}, {1} en la {2}. El mundo del grappling ya le conoce.
+EN: {0}, {1} at the {2}. The grappling world knows him now.
+PT: {0}, {1} na {2}. O mundo do grappling já o conhece.
+
+ES: {0} gana el {1}: {2} de {3} combates por sumisión.
+EN: {0} wins the {1}: {2} of {3} matches by submission.
+PT: {0} vence o {1}: {2} de {3} lutas por finalização.
+
+ES: Medalla de {0}
+EN: {0} medal
+PT: Medalha de {0}
+
+ES: +${0} de premio
+EN: +${0} in prize money
+PT: +${0} de prêmio
+
+ES: -${0} de inscripción
+EN: -${0} entry fee
+PT: -${0} de inscrição
+
+ES: {0} +1
+EN: {0} +1
+PT: {0} +1
+
+ES: Te vas sin medalla, pero con horas de tapiz.
+EN: You leave without a medal, but with hours on the mats.
+PT: Você sai sem medalha, mas com horas de tatame.
+
+ES: Te llevas un tirón en la rodilla. {0}
+EN: You tweak your knee. {0}
+PT: Você sente um estiramento no joelho. {0}
+
+ES: Tu establo: {0} {1}{2}. Horas de tapiz sin arriesgar el récord.
+EN: Your stable: {0} {1}{2}. Hours on the mats without risking their records.
+PT: Seu estábulo: {0} {1}{2}. Horas de tatame sem arriscar o cartel.
+
+ES: podio
+EN: podium
+PT: pódio
+
+ES: podios
+EN: podiums
+PT: pódios
+
+ES: , {0} de oro
+EN: , {0} gold
+PT: , {0} de ouro
+
+ES: Grappling: {0}.
+EN: Grappling: {0}.
+PT: Grappling: {0}.
+
+ES: {0} de {1}
+EN: {0} {1}
+PT: {0} de {1}

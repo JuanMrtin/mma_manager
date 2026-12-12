@@ -1,0 +1,157 @@
+// Aviso del jugador: "minijuegos para entrenar igual que en Draft to Glory".
+// Cada sesión se puede jugar: la precisión la hace de ×0,7 a ×1,3.
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mma_manager/fighter.dart';
+import 'package:mma_manager/fighter_database.dart';
+import 'package:mma_manager/league.dart';
+import 'package:mma_manager/manager.dart';
+import 'package:mma_manager/theme/app_theme.dart';
+import 'package:mma_manager/theme/promo_skin.dart';
+import 'package:mma_manager/widgets/minijuegos.dart';
+
+Manager _m() {
+  final yo = Fighter(
+    name: 'Yo', nickname: '', age: 24, weightClass: 'Lightweight (155 lbs)',
+    striking: 60, grappling: 60, submissions: 60, takedownDefense: 60,
+    power: 60, cardio: 60, chin: 60, discipline: 70,
+    injuryProneness: 99, fightIq: 60, charisma: 60,
+  );
+  final m = Manager(name: 'P', currentFighter: yo)
+    ..initGlobalFighters(generateDatabase())
+    ..isProfessional = true
+    ..currentLeague = availableLeagues.firstWhere((l) => l.acronym == 'AFL');
+  m.currentLeagueOffer = null;
+  return m;
+}
+
+Widget _app(Widget hijo) => MaterialApp(theme: AppTheme.theme, home: Scaffold(body: Center(child: hijo)));
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    PromoSkin.setLeague('AFL');
+  });
+
+  test('cada trabajo tiene su juego y la precisión da la calidad de la sesión', () {
+    expect(minijuegoPara([kJab]), Minijuego.manoplas);
+    expect(minijuegoPara([kPatadas]), Minijuego.saco);
+    expect(minijuegoPara([kDerribo]), Minijuego.entrada);
+    expect(minijuegoPara([kEstrang]), Minijuego.entrada);
+    expect(minijuegoPara([kSprawl]), Minijuego.esquiva);
+    expect(minijuegoPara([kMovimiento]), Minijuego.esquiva);
+    expect(calidadDeSesion(0), closeTo(0.7, 1e-9));
+    expect(calidadDeSesion(1), closeTo(1.3, 1e-9));
+  });
+
+  test('una sesión bien jugada mejora más que una floja', () {
+    int mejoras(double calidad) {
+      final m = _m();
+      int n = 0;
+      for (int i = 0; i < 600; i++) {
+        m.currentFighter.initSubSkills();
+        m.currentFighter.subSkills[kJab] = 60;
+        m.fatigue = 0;
+        m.injuredWeeks = 0;
+        m.pendingEvent = null;
+        m.trainSubSkills([kJab], calidad: calidad);
+        if ((m.currentFighter.subSkills[kJab] ?? 60) > 60) n++;
+      }
+      return n;
+    }
+
+    final int floja = mejoras(0.7), perfecta = mejoras(1.3);
+    expect(perfecta, greaterThan(floja * 1.3), reason: 'floja $floja, perfecta $perfecta');
+  });
+
+  testWidgets('manoplas: tocar da una precisión', (t) async {
+    double? p;
+    await t.pumpWidget(_app(ManoplasGame(alResolver: (v) => p = v)));
+    await t.pump(const Duration(milliseconds: 475)); // la manopla pasa por el centro
+    await t.tap(find.byType(ManoplasGame));
+    await t.pump();
+    expect(p, isNotNull);
+    expect(p, inInclusiveRange(0.0, 1.0));
+  });
+
+  testWidgets('saco: soltar en la franja es buena patada', (t) async {
+    double? p;
+    await t.pumpWidget(_app(SacoGame(alResolver: (v) => p = v)));
+    final g = await t.startGesture(t.getCenter(find.byType(SacoGame)));
+    await t.pump(); // la carga arranca en este fotograma
+    await t.pump(const Duration(milliseconds: 1066)); // 0,82 de la carga
+    await g.up();
+    await t.pump();
+    expect(p, greaterThan(0.85));
+  });
+
+  testWidgets('entrada: adelantarse falla, entrar rápido acierta', (t) async {
+    double? p;
+    await t.pumpWidget(_app(EntradaGame(alResolver: (v) => p = v, esperaFija: const Duration(milliseconds: 500))));
+    await t.tap(find.byType(EntradaGame));
+    await t.pump();
+    expect(p, 0, reason: 'antes de que baje la guardia');
+
+    p = null;
+    await t.pumpWidget(_app(EntradaGame(key: UniqueKey(), alResolver: (v) => p = v, esperaFija: const Duration(milliseconds: 500))));
+    await t.pump(const Duration(milliseconds: 520));
+    await t.pump(const Duration(milliseconds: 100));
+    await t.tap(find.byType(EntradaGame));
+    await t.pump();
+    expect(p, greaterThan(0.9));
+    await t.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('esquiva: apartarse al lado del golpe es comérselo', (t) async {
+    double? p;
+    await t.pumpWidget(_app(EsquivaGame(alResolver: (v) => p = v, ladoFijo: 1)));
+    await t.pump(const Duration(milliseconds: 720));
+    await t.pump(const Duration(milliseconds: 100));
+    await t.tap(find.text('DERECHA'));
+    await t.pump();
+    expect(p, 0);
+
+    p = null;
+    await t.pumpWidget(_app(EsquivaGame(key: UniqueKey(), alResolver: (v) => p = v, ladoFijo: 1)));
+    await t.pump(const Duration(milliseconds: 720));
+    await t.pump(const Duration(milliseconds: 100));
+    await t.tap(find.text('IZQUIERDA'));
+    await t.pump();
+    expect(p, greaterThan(0.9));
+    await t.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('la sesión: explicación, juego y resultado; cancelar no entrena', (t) async {
+    double? devuelto = -1;
+    await t.pumpWidget(MaterialApp(
+      theme: AppTheme.theme,
+      home: Builder(
+        builder: (ctx) => Scaffold(
+          body: TextButton(
+            onPressed: () async => devuelto = await jugarSesion(ctx, Minijuego.manoplas, entrenando: 'Jab'),
+            child: const Text('abrir'),
+          ),
+        ),
+      ),
+    ));
+    await t.tap(find.text('abrir'));
+    await t.pumpAndSettle();
+    expect(find.text('MANOPLAS'), findsOneWidget);
+    await t.tap(find.text('CANCELAR'));
+    await t.pumpAndSettle();
+    expect(devuelto, isNull);
+
+    await t.tap(find.text('abrir'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('EMPEZAR'));
+    await t.pump(const Duration(milliseconds: 475));
+    await t.tap(find.byType(ManoplasGame));
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.textContaining('Sesión ×'), findsOneWidget);
+    await t.tap(find.text('CONTINUAR'));
+    await t.pumpAndSettle();
+    expect(devuelto, inInclusiveRange(0.0, 1.0));
+  });
+}

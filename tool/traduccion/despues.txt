@@ -1,0 +1,523 @@
+ES: Comentarista
+EN: Commentator
+PT: Comentarista
+
+ES: Promotor
+EN: Promoter
+PT: Promotor
+
+ES: Pabellón municipal
+EN: Municipal sports hall
+PT: Ginásio municipal
+
+ES: Polideportivo
+EN: Sports center
+PT: Poliesportivo
+
+ES: Arena
+EN: Arena
+PT: Arena
+
+ES: {0} Fighting Championship
+EN: =
+PT: =
+
+ES: LA MESA DE COMENTARISTAS
+EN: THE COMMENTARY DESK
+PT: A MESA DE COMENTARISTAS
+
+ES: TU PROMOTORA
+EN: YOUR PROMOTION
+PT: SUA PROMOTORA
+
+ES: Dejarlo
+EN: Quit
+PT: Largar
+
+ES: Año
+EN: Year
+PT: Ano
+
+ES: Fama
+EN: Fame
+PT: Fama
+
+ES: Lo último
+EN: Latest
+PT: O mais recente
+
+ES: Se acabó
+EN: It's over
+PT: Acabou
+
+ES: Años en el oficio
+EN: Years in the job
+PT: Anos no ofício
+
+ES: Lo ganado
+EN: Earnings
+PT: O que ganhou
+
+ES: Pronósticos
+EN: Predictions
+PT: Palpites
+
+ES: aciertos
+EN: correct
+PT: acertos
+
+ES: fallos
+EN: wrong
+PT: erros
+
+ES: mejor entrada
+EN: best crowd
+PT: melhor público
+
+ES: Buscar otra cadena
+EN: Look for another network
+PT: Procurar outra emissora
+
+ES: Terminar
+EN: Finish
+PT: Terminar
+
+ES: Ninguna cadena te quiere ya en su mesa.
+EN: No network wants you at their desk anymore.
+PT: Nenhuma emissora te quer mais na mesa.
+
+ES: ¿LO DEJAS?
+EN: QUIT?
+PT: VAI LARGAR?
+
+ES: Dejas la mesa de comentaristas. No hay vuelta atrás.
+EN: You leave the commentary desk. There's no going back.
+PT: Você deixa a mesa de comentaristas. Não tem volta.
+
+ES: Cierras la promotora y das la carta de libertad a todos. No hay vuelta atrás.
+EN: You close the promotion and release everyone. There's no going back.
+PT: Você fecha a promotora e libera todos. Não tem volta.
+
+ES: Seguir
+EN: Continue
+PT: Seguir
+
+ES: Tu mesa
+EN: Your desk
+PT: Sua mesa
+
+ES: Credibilidad
+EN: Credibility
+PT: Credibilidade
+
+ES: Con la promotora
+EN: With the promotion
+PT: Com a promotora
+
+ES: Aciertos
+EN: Correct
+PT: Acertos
+
+ES: por evento
+EN: per event
+PT: por evento
+
+ES: quedan
+EN: left:
+PT: restam
+
+ES: eventos de contrato
+EN: events on the contract
+PT: eventos de contrato
+
+ES: Este mes no hay estelar que narrar.
+EN: There's no main event to call this month.
+PT: Este mês não há luta principal para narrar.
+
+ES: La estelar: por el título
+EN: The main event: for the title
+PT: A luta principal: pelo título
+
+ES: La estelar
+EN: The main event
+PT: A luta principal
+
+ES: ¿Quién gana?
+EN: Who wins?
+PT: Quem vence?
+
+ES: ¿Cómo?
+EN: How?
+PT: Como?
+
+ES: Mojarte en directo: si aciertas, el doble de credibilidad; si fallas, el doble de palos.
+EN: Go out on a limb live: get it right and you earn double credibility; get it wrong and you take double the heat.
+PT: Se arriscar ao vivo: se acertar, o dobro de credibilidade; se errar, o dobro de pancada.
+
+ES: Narrar la pelea
+EN: Call the fight
+PT: Narrar a luta
+
+ES: Elige ganador y cómo acaba.
+EN: Pick the winner and how it ends.
+PT: Escolha o vencedor e como termina.
+
+ES: ¡LO CLAVASTE!
+EN: NAILED IT!
+PT: CRAVOU!
+
+ES: ACERTASTE
+EN: YOU GOT IT
+PT: ACERTOU
+
+ES: FALLASTE
+EN: YOU MISSED
+PT: ERROU
+
+ES: gana a
+EN: beats
+PT: vence
+
+ES: asalto
+EN: round
+PT: round
+
+ES: de credibilidad
+EN: credibility
+PT: de credibilidade
+
+ES: EN DIRECTO
+EN: LIVE
+PT: AO VIVO
+
+ES: La decisión deja dudas y el presentador te pregunta en directo qué te ha parecido la puntuación de los jueces.
+EN: The decision leaves doubts and the host asks you, live, what you made of the judges' scorecards.
+PT: A decisão deixa dúvidas e o apresentador te pergunta ao vivo o que achou da pontuação dos juízes.
+
+ES: Decir lo que piensas
+EN: Say what you think
+PT: Dizer o que pensa
+
+ES: Ser diplomático
+EN: Be diplomatic
+PT: Ser diplomático
+
+ES: Prestigio
+EN: Prestige
+PT: Prestígio
+
+ES: balance
+EN: balance
+PT: saldo
+
+ES: La tele te paga
+EN: TV pays you
+PT: A TV te paga
+
+ES: Sin tele hasta 25 de prestigio.
+EN: No TV until 25 prestige.
+PT: Sem TV até 25 de prestígio.
+
+ES: Próximo evento
+EN: Next event
+PT: Próximo evento
+
+ES: Aún no hay cartel: ficha al menos a dos peleadores del mismo peso.
+EN: No card yet: sign at least two fighters in the same weight class.
+PT: Ainda não há card: contrate pelo menos dois lutadores do mesmo peso.
+
+ES: {0} vs {1}
+EN: =
+PT: =
+
+ES: Título
+EN: Title
+PT: Título
+
+ES: Recinto
+EN: Venue
+PT: Local
+
+ES: plazas
+EN: seats
+PT: lugares
+
+ES: Promoción
+EN: Promotion
+PT: Divulgação
+
+ES: Boca a boca
+EN: Word of mouth
+PT: Boca a boca
+
+ES: Carteles y redes
+EN: Posters and social media
+PT: Cartazes e redes
+
+ES: Campaña
+EN: Campaign
+PT: Campanha
+
+ES: Gastos fijos
+EN: Fixed costs
+PT: Custos fixos
+
+ES: bolsas
+EN: purses
+PT: bolsas
+
+ES: más las de victoria
+EN: plus win bonuses
+PT: mais as de vitória
+
+ES: Celebrar el evento
+EN: Hold the event
+PT: Realizar o evento
+
+ES: espectadores
+EN: spectators
+PT: espectadores
+
+ES: Entradas
+EN: Tickets
+PT: Ingressos
+
+ES: Tele
+EN: TV
+PT: TV
+
+ES: Patrocinio
+EN: Sponsorship
+PT: Patrocínio
+
+ES: Seguro médico
+EN: Medical insurance
+PT: Seguro médico
+
+ES: Resultado
+EN: Result
+PT: Resultado
+
+ES: Tu plantilla
+EN: Your roster
+PT: Seu elenco
+
+ES: Nadie todavía.
+EN: Nobody yet.
+PT: Ninguém ainda.
+
+ES: racha
+EN: streak
+PT: sequência
+
+ES: Darle la carta de libertad
+EN: Release him
+PT: Liberá-lo
+
+ES: Fichajes
+EN: Signings
+PT: Contratações
+
+ES: Peleadores de las ligas pequeñas. Cobran por pelea y otro tanto si ganan.
+EN: Fighters from the small leagues. They get paid per fight, and the same again if they win.
+PT: Lutadores das ligas pequenas. Recebem por luta e o mesmo valor se vencerem.
+
+ES: pide
+EN: wants
+PT: pede
+
+ES: de prestigio
+EN: prestige
+PT: de prestígio
+
+ES: por pelea
+EN: per fight
+PT: por luta
+
+ES: Ser comentarista
+EN: Become a commentator
+PT: Ser comentarista
+
+ES: Ahora mismo ninguna cadena busca comentaristas.
+EN: No network is looking for commentators right now.
+PT: Nenhuma emissora procura comentaristas agora.
+
+ES: Con tu fama
+EN: With your fame
+PT: Com a sua fama
+
+ES: te sentaría en su mesa: narras la estelar y te mojas con un pronóstico.
+EN: would give you a seat at its desk: you call the main event and go on record with a prediction.
+PT: te colocaria na mesa: você narra a luta principal e se arrisca com um palpite.
+
+ES: Montar una promotora
+EN: Start a promotion
+PT: Montar uma promotora
+
+ES: Tu propia liga regional: fichas, eliges recinto y cuadras las cuentas de cada evento.
+EN: Your own regional league: you sign fighters, pick the venue and balance the books of every event.
+PT: Sua própria liga regional: você contrata, escolhe o local e fecha as contas de cada evento.
+
+ES: Necesitas ${0} para la licencia, la jaula y el seguro.
+EN: You need ${0} for the license, the cage and the insurance.
+PT: Você precisa de ${0} para a licença, a jaula e o seguro.
+
+ES: {0} te ficha para su mesa de comentaristas.
+EN: {0} hires you for its commentary desk.
+PT: {0} te contrata para a mesa de comentaristas.
+
+ES: {0} se sienta en la mesa de comentaristas de {1}.
+EN: {0} takes a seat at the {1} commentary desk.
+PT: {0} se senta na mesa de comentaristas do {1}.
+
+ES: Nace {0}. Licencia, jaula y seguro: ${1}.
+EN: {0} is born. License, cage and insurance: ${1}.
+PT: Nasce o {0}. Licença, jaula e seguro: ${1}.
+
+ES: {0} monta su propia promotora: {1}.
+EN: {0} starts his own promotion: {1}.
+PT: {0} monta a própria promotora: {1}.
+
+ES: {0} lo vio venir: dijo {1} cuando nadie daba un duro por él.
+EN: {0} saw it coming: picked {1} when nobody gave him a chance.
+PT: {0} previu: foi com {1} quando ninguém dava nada por ele.
+
+ES: Las redes se ceban con {0}: se mojó con {1} y salió {2}.
+EN: Social media piles on {0}: went all in on {1} and {2} won.
+PT: As redes caem em cima de {0}: se arriscou com {1} e deu {2}.
+
+ES: {0} gana a {1} por el título ({2}, asalto {3}). {4} {5} de credibilidad.
+EN: {0} beats {1} for the title ({2}, round {3}). {4} {5} credibility.
+PT: {0} vence {1} pelo título ({2}, round {3}). {4} {5} de credibilidade.
+
+ES: {0} gana a {1} ({2}, asalto {3}). {4} {5} de credibilidad.
+EN: {0} beats {1} ({2}, round {3}). {4} {5} credibility.
+PT: {0} vence {1} ({2}, round {3}). {4} {5} de credibilidade.
+
+ES: Lo clavaste.
+EN: You nailed it.
+PT: Você cravou.
+
+ES: Acertaste el ganador.
+EN: You got the winner right.
+PT: Acertou o vencedor.
+
+ES: Fallaste.
+EN: You missed.
+PT: Errou.
+
+ES: Dices en directo lo que piensas. Al público le encanta; a la promotora, no.
+EN: You say what you think on air. The fans love it; the promotion doesn't.
+PT: Você diz ao vivo o que pensa. O público adora; a promotora, não.
+
+ES: Al público le encanta: +2 de fama. A la promotora, no tanto.
+EN: The fans love it: +2 fame. The promotion, not so much.
+PT: O público adora: +2 de fama. A promotora, nem tanto.
+
+ES: Te muerdes la lengua en directo. La promotora lo agradece.
+EN: You bite your tongue on air. The promotion appreciates it.
+PT: Você morde a língua ao vivo. A promotora agradece.
+
+ES: La promotora lo agradece. Algunos dicen que eres un vendido.
+EN: The promotion appreciates it. Some say you've sold out.
+PT: A promotora agradece. Alguns dizem que você é vendido.
+
+ES: {0} te ficha para su mesa: ${1} por evento.
+EN: {0} hires you for its desk: ${1} per event.
+PT: {0} te contrata para a mesa: ${1} por evento.
+
+ES: {0} te renueva con subida: ${1} por evento.
+EN: {0} renews you with a raise: ${1} per event.
+PT: {0} renova com aumento: ${1} por evento.
+
+ES: Te renuevan otro año, con el mismo sueldo.
+EN: They renew you for another year, same pay.
+PT: Renovam por mais um ano, com o mesmo salário.
+
+ES: No te renuevan: los pronósticos no han convencido.
+EN: They don't renew you: your predictions didn't convince.
+PT: Não renovam: os palpites não convenceram.
+
+ES: No te renuevan: la promotora no te quiere en su mesa.
+EN: They don't renew you: the promotion doesn't want you at its desk.
+PT: Não renovam: a promotora não te quer na mesa.
+
+ES: La plantilla está llena.
+EN: The roster is full.
+PT: O elenco está cheio.
+
+ES: {0} no firma con una promotora sin nombre: pide {1} de prestigio.
+EN: {0} won't sign with a no-name promotion: he wants {1} prestige.
+PT: {0} não assina com uma promotora sem nome: pede {1} de prestígio.
+
+ES: Fichas a {0}: ${1} por pelea, otro tanto si gana.
+EN: You sign {0}: ${1} per fight, the same again if he wins.
+PT: Você contrata {0}: ${1} por luta, o mesmo valor se vencer.
+
+ES: Le das la carta de libertad a {0}.
+EN: You release {0}.
+PT: Você libera {0}.
+
+ES: No tienes promotora.
+EN: You don't have a promotion.
+PT: Você não tem promotora.
+
+ES: Necesitas al menos dos peleas: ficha a más peleadores del mismo peso.
+EN: You need at least two fights: sign more fighters in the same weight class.
+PT: Você precisa de pelo menos duas lutas: contrate mais lutadores do mesmo peso.
+
+ES: {0}: no te lo alquilan hasta {1} de prestigio.
+EN: {0}: they won't rent it to you until {1} prestige.
+PT: {0}: não alugam até {1} de prestígio.
+
+ES: {0}, nuevo campeón de {1}.
+EN: {0}, new {1} champion.
+PT: {0}, novo campeão do {1}.
+
+ES: {0} gana a {1} (título): {2}, asalto {3}
+EN: {0} beats {1} (title): {2}, round {3}
+PT: {0} vence {1} (título): {2}, round {3}
+
+ES: {0} gana a {1}: {2}, asalto {3}
+EN: {0} beats {1}: {2}, round {3}
+PT: {0} vence {1}: {2}, round {3}
+
+ES: Una cadena regional emitirá tus eventos.
+EN: A regional network will broadcast your events.
+PT: Uma emissora regional vai transmitir seus eventos.
+
+ES: {0} se va a una liga grande tras su racha contigo. Tu cantera da que hablar: +2 de prestigio.
+EN: {0} moves to a big league after his run with you. Your talent pipeline gets people talking: +2 prestige.
+PT: {0} vai para uma liga grande depois da sequência com você. Sua base dá o que falar: +2 de prestígio.
+
+ES: {0} {1}: {2} espectadores en {3}. {4} ${5}.
+EN: {0} {1}: {2} spectators at {3}. {4} ${5}.
+PT: {0} {1}: {2} espectadores em {3}. {4} ${5}.
+
+ES: Ganas
+EN: You make
+PT: Você ganha
+
+ES: Pierdes
+EN: You lose
+PT: Você perde
+
+ES: {0} cierra: las deudas se la comen.
+EN: {0} shuts down: the debts eat it alive.
+PT: {0} fecha: as dívidas a engolem.
+
+ES: Cierra {0}, la promotora de {1}.
+EN: {0}, {1}'s promotion, shuts down.
+PT: Fecha o {0}, a promotora de {1}.
+
+ES: {0} te da una oportunidad: ${1} por evento.
+EN: {0} gives you a chance: ${1} per event.
+PT: {0} te dá uma chance: ${1} por evento.
+
+ES: Lo dejas por voluntad propia.
+EN: You walk away on your own terms.
+PT: Você sai por vontade própria.
+
+ES: Producción
+EN: Production
+PT: Produção

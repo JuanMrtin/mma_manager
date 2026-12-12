@@ -1,0 +1,848 @@
+
+ES: Diario
+EN: Diary
+PT: Diário
+
+ES: Cuentas
+EN: Accounts
+PT: Contas
+
+ES: Despacho
+EN: Office
+PT: Escritório
+
+ES: Contactos
+EN: Contacts
+PT: Contatos
+
+ES: DINERO
+EN: MONEY
+PT: DINHEIRO
+
+ES: PROMOTORA
+EN: PROMOTION
+PT: PROMOTORA
+
+ES: prestigio
+EN: prestige
+PT: prestígio
+
+ES: AGENCIA
+EN: AGENCY
+PT: AGÊNCIA
+
+ES: DIARIO
+EN: DIARY
+PT: DIÁRIO
+
+ES: La
+EN: The
+PT: A
+
+ES: monta evento en tu país el mes que viene
+EN: is holding an event in your country next month
+PT: faz um evento no seu país no mês que vem
+
+ES: Pujan por
+EN: Bids for
+PT: Lances por
+
+ES: Exhibición para
+EN: Exhibition for
+PT: Exibição para
+
+ES: Tu móvil
+EN: Your phone
+PT: Seu celular
+
+ES: El dinero
+EN: The money
+PT: O dinheiro
+
+ES: puestos de personal
+EN: staff positions
+PT: cargos de pessoal
+
+ES: el equipo organiza
+EN: your team organizes
+PT: a equipe organiza
+
+ES: organizas tú
+EN: you organize
+PT: você organiza
+
+ES: El negocio
+EN: The business
+PT: O negócio
+
+ES: patrocinios
+EN: sponsorships
+PT: patrocínios
+
+ES: sin tele
+EN: no TV
+PT: sem TV
+
+ES: plataforma propia
+EN: own platform
+PT: plataforma própria
+
+ES: Tu sitio
+EN: Your standing
+PT: Sua posição
+
+ES: aficionados
+EN: fans
+PT: torcedores
+
+ES: Tu personal
+EN: Your staff
+PT: Sua equipe
+
+ES: personas en nómina
+EN: people on the payroll
+PT: pessoas na folha
+
+ES: ojeadores fijos
+EN: permanent scouts
+PT: olheiros fixos
+
+ES: Las promotoras
+EN: The promotions
+PT: As promotoras
+
+ES: Cómo te llevas con cada una: con buena relación, mejores bolsas.
+EN: How you get along with each one: a good relationship means better purses.
+PT: Como você se dá com cada uma: com boa relação, bolsas melhores.
+
+ES: Licencia de cutman
+EN: Cutman licence
+PT: Licença de cutman
+
+ES: Nutrición deportiva
+EN: Sports nutrition
+PT: Nutrição esportiva
+
+ES: Análisis de vídeo
+EN: Video analysis
+PT: Análise de vídeo
+
+ES: En la esquina cierras cortes y curas más entre asaltos.
+EN: In the corner you close cuts and heal more between rounds.
+PT: No córner você fecha cortes e recupera mais entre os rounds.
+
+ES: Entrenar cansa un 10% menos a todos.
+EN: Training tires everyone 10% less.
+PT: Treinar cansa todos 10% menos.
+
+ES: Un 30% menos de fallos en el peso.
+EN: 30% fewer missed weights.
+PT: 30% menos falhas na balança.
+
+ES: Estudiar a un rival da un punto más de lectura de pelea.
+EN: Studying an opponent gives one more point of fight IQ.
+PT: Estudar um rival dá um ponto a mais de leitura de luta.
+
+ES: Épica
+EN: Epic
+PT: Épica
+
+ES: Rap
+EN: Rap
+PT: Rap
+
+ES: Flamenco
+EN: Flamenco
+PT: Flamenco
+
+ES: Rock
+EN: Rock
+PT: Rock
+
+ES: Sin música
+EN: No music
+PT: Sem música
+
+ES: Banda sonora de película: el público se viene arriba.
+EN: Movie soundtrack: the crowd gets fired up.
+PT: Trilha de filme: o público se empolga.
+
+ES: Con carisma, conecta con la gente joven.
+EN: With charisma, it connects with young people.
+PT: Com carisma, conecta com os jovens.
+
+ES: En casa (España), el pabellón se cae.
+EN: At home (Spain), the arena comes down.
+PT: Em casa (Espanha), o ginásio vem abaixo.
+
+ES: Clásica: suma algo, siempre.
+EN: A classic: it always adds something.
+PT: Clássica: sempre soma algo.
+
+ES: Sale concentrado, sin teatro: menos nervios, menos tirón.
+EN: Walks out focused, no theatre: fewer nerves, less draw.
+PT: Entra concentrado, sem teatro: menos nervos, menos apelo.
+
+ES: Clases del gimnasio
+EN: Gym classes
+PT: Aulas da academia
+
+ES: Patrocinador principal
+EN: Title sponsor
+PT: Patrocinador principal
+
+ES: El patrocinador principal pone nombre a la noche: ${0}.
+EN: The title sponsor names the night: ${0}.
+PT: O patrocinador principal dá nome à noite: ${0}.
+
+ES: Derechos internacionales
+EN: International rights
+PT: Direitos internacionais
+
+ES: Sin pelea firmada no hay campamento del que desconectar.
+EN: With no fight signed there is no camp to disconnect for.
+PT: Sem luta assinada não há camp para se desconectar.
+
+ES: Redes fuera hasta la pelea: llegarás con menos nervios, pero no ganarás seguidores.
+EN: Off social media until the fight: you'll arrive calmer, but you won't gain followers.
+PT: Fora das redes até a luta: você chegará com menos nervos, mas não ganhará seguidores.
+
+ES: Vuelves a las redes.
+EN: You're back on social media.
+PT: Você volta às redes.
+
+ES: Ya hiciste un encuentro este mes.
+EN: You already did a meet and greet this month.
+PT: Você já fez um encontro este mês.
+
+ES: A menos de dos semanas de la pelea, el campamento es sagrado.
+EN: Less than two weeks out from the fight, camp is sacred.
+PT: A menos de duas semanas da luta, o camp é sagrado.
+
+ES: Una tarde de fotos y firmas: +{0} seguidores.
+EN: An afternoon of photos and autographs: +{0} followers.
+PT: Uma tarde de fotos e autógrafos: +{0} seguidores.
+
+ES: Ya hiciste una aparición este mes.
+EN: You already made an appearance this month.
+PT: Você já fez uma aparição este mês.
+
+ES: Apariciones
+EN: Appearances
+PT: Aparições
+
+ES: Una aparición pagada: ${0}.
+EN: A paid appearance: ${0}.
+PT: Uma aparição paga: ${0}.
+
+ES: Ya estás en el programa.
+EN: You're already in the programme.
+PT: Você já está no programa.
+
+ES: Te apuntas: habrá más controles por sorpresa, y la gente lo valora.
+EN: You sign up: there will be more surprise tests, and people value it.
+PT: Você se inscreve: haverá mais testes surpresa, e as pessoas valorizam isso.
+
+ES: Sin pelea con fecha no hay rival que estudiar.
+EN: With no fight date there's no opponent to study.
+PT: Sem luta marcada não há rival para estudar.
+
+ES: Ya tenéis estudiado a {0}.
+EN: You've already studied {0}.
+PT: Vocês já estudaram {0}.
+
+ES: No te llega: el estudio cuesta ${0}.
+EN: Not enough money: the study costs ${0}.
+PT: Não dá: o estudo custa ${0}.
+
+ES: Sala de vídeo
+EN: Video room
+PT: Sala de vídeo
+
+ES: Horas de vídeo de {0}: {1} sabrá lo que viene.
+EN: Hours of footage of {0}: {1} will know what's coming.
+PT: Horas de vídeo de {0}: {1} saberá o que vem.
+
+ES: Hiciste pruebas hace poco.
+EN: You held tryouts recently.
+PT: Você fez testes há pouco.
+
+ES: No te llega: las pruebas cuestan ${0}.
+EN: Not enough money: tryouts cost ${0}.
+PT: Não dá: os testes custam ${0}.
+
+ES: Pruebas de acceso
+EN: Tryouts
+PT: Testes de seleção
+
+ES: Nadie con nivel en las pruebas esta vez.
+EN: Nobody good enough at the tryouts this time.
+PT: Ninguém com nível nos testes desta vez.
+
+ES: Vienen {0} chavales a probar: {1}.
+EN: {0} kids come to try out: {1}.
+PT: Vêm {0} garotos fazer o teste: {1}.
+
+ES: Ya hiciste ese curso.
+EN: You've already taken that course.
+PT: Você já fez esse curso.
+
+ES: No te llega: el curso cuesta ${0}.
+EN: Not enough money: the course costs ${0}.
+PT: Não dá: o curso custa ${0}.
+
+ES: Cursos
+EN: Courses
+PT: Cursos
+
+ES: {0}: aprobado. {1}
+EN: {0}: passed. {1}
+PT: {0}: aprovado. {1}
+
+ES: El entrenamiento abierto se hace en las semanas antes de una pelea.
+EN: Open workouts happen in the weeks before a fight.
+PT: O treino aberto acontece nas semanas antes de uma luta.
+
+ES: Ya hizo su entrenamiento abierto.
+EN: Already did their open workout.
+PT: Já fez seu treino aberto.
+
+ES: Entrenamiento abierto de {0}: cámaras, aficionados y {1}.
+EN: {0}'s open workout: cameras, fans and {1}.
+PT: Treino aberto de {0}: câmeras, torcedores e {1}.
+
+ES: un show
+EN: a show
+PT: um show
+
+ES: buenas sensaciones
+EN: good vibes
+PT: boas sensações
+
+ES: Cenasteis hace poco.
+EN: You had dinner recently.
+PT: Vocês jantaram há pouco.
+
+ES: No te llega para la cena.
+EN: Not enough money for the dinner.
+PT: Não dá para o jantar.
+
+ES: Cenas y contactos
+EN: Dinners and contacts
+PT: Jantares e contatos
+
+ES: Cena con el matchmaker de la {0}: la relación mejora.
+EN: Dinner with the {0} matchmaker: the relationship improves.
+PT: Jantar com o matchmaker da {0}: a relação melhora.
+
+ES: {0} ya probó la agencia libre este año.
+EN: {0} already tested free agency this year.
+PT: {0} já testou a agência livre este ano.
+
+ES: Para que pujen por él hace falta estar en el top 10 o tener nombre.
+EN: For anyone to bid, they need to be top 10 or have a name.
+PT: Para que deem lances, é preciso estar no top 10 ou ter nome.
+
+ES: Nadie puja por {0} esta vez.
+EN: Nobody bids for {0} this time.
+PT: Ninguém dá lance por {0} desta vez.
+
+ES: {0} {1} por {2}.
+EN: {0} {1} for {2}.
+PT: {0} {1} por {2}.
+
+ES: promotora puja
+EN: promotion bids
+PT: promotora dá lance
+
+ES: promotoras pujan
+EN: promotions bid
+PT: promotoras dão lance
+
+ES: {0} gana la puja por {1}, representado por {2}.
+EN: {0} wins the bidding for {1}, represented by {2}.
+PT: {0} vence a disputa por {1}, representado por {2}.
+
+ES: {0} ficha a {1} con ${2} de prima. Tu comisión: ${3}.
+EN: {0} signs {1} with a ${2} bonus. Your commission: ${3}.
+PT: {0} contrata {1} com ${2} de bônus. Sua comissão: ${3}.
+
+ES: {0} tiene community manager: sus redes crecerán cada mes.
+EN: {0} has a community manager: their socials will grow every month.
+PT: {0} tem community manager: as redes vão crescer todo mês.
+
+ES: {0} se queda sin community manager.
+EN: {0} no longer has a community manager.
+PT: {0} fica sem community manager.
+
+ES: Exhibición de grappling de {0}: ${1}, sin tocar su récord. Tu comisión: ${2}.
+EN: {0}'s grappling exhibition: ${1}, without touching their record. Your commission: ${2}.
+PT: Exibição de grappling de {0}: ${1}, sem mexer no cartel. Sua comissão: ${2}.
+
+ES: Community managers
+EN: Community managers
+PT: Community managers
+
+ES: Asesor fiscal
+EN: Tax adviser
+PT: Assessor fiscal
+
+ES: Ofrecen a {0} una exhibición de grappling: dinero sin tocar su récord.
+EN: {0} is offered a grappling exhibition: money without touching their record.
+PT: Oferecem a {0} uma exibição de grappling: dinheiro sem mexer no cartel.
+
+ES: Ya estás contraprogramando.
+EN: You're already counter-programming.
+PT: Você já está contraprogramando.
+
+ES: La caja no llega.
+EN: The cash box can't cover it.
+PT: O caixa não dá.
+
+ES: Contraprogramación
+EN: Counter-programming
+PT: Contraprogramação
+
+ES: Pones toda la carne en el asador: la noche será tuya y no de la {0}.
+EN: You go all in: the night will be yours, not {0}'s.
+PT: Você vai com tudo: a noite será sua e não da {0}.
+
+ES: La gala de premios es en diciembre.
+EN: The awards gala is in December.
+PT: A gala de prêmios é em dezembro.
+
+ES: Ya celebraste la gala de este año.
+EN: You've already held this year's gala.
+PT: Você já fez a gala deste ano.
+
+ES: La caja no llega: la gala cuesta ${0}.
+EN: The cash box can't cover it: the gala costs ${0}.
+PT: O caixa não dá: a gala custa ${0}.
+
+ES: Gala anual
+EN: Annual gala
+PT: Gala anual
+
+ES: Gala anual de {0}: premios, alfombra roja y toda la plantilla en el escenario.
+EN: {0}'s annual gala: awards, red carpet and the whole roster on stage.
+PT: Gala anual de {0}: prêmios, tapete vermelho e todo o elenco no palco.
+
+ES: Gala anual: la plantilla, contenta; los aficionados, encantados.
+EN: Annual gala: the roster is happy; the fans are delighted.
+PT: Gala anual: o elenco contente; os torcedores, encantados.
+
+ES: Ya tienes vendidos los derechos.
+EN: You've already sold the rights.
+PT: Você já vendeu os direitos.
+
+ES: Fuera solo te compran con {0} de prestigio: tienes {1}.
+EN: Abroad they only buy with {0} prestige: you have {1}.
+PT: Lá fora só compram com {0} de prestígio: você tem {1}.
+
+ES: Sin tele en casa, nadie compra los derechos de fuera.
+EN: Without TV at home, nobody buys the foreign rights.
+PT: Sem TV em casa, ninguém compra os direitos de fora.
+
+ES: Derechos internacionales vendidos por un año: ${0} más por evento.
+EN: International rights sold for a year: ${0} more per event.
+PT: Direitos internacionais vendidos por um ano: ${0} a mais por evento.
+
+ES: Ya tienes tu centro.
+EN: You already have your centre.
+PT: Você já tem seu centro.
+
+ES: Centro de alto rendimiento
+EN: High-performance centre
+PT: Centro de alto rendimento
+
+ES: {0} abre su centro de alto rendimiento.
+EN: {0} opens its high-performance centre.
+PT: {0} abre seu centro de alto rendimento.
+
+ES: Abre tu centro: tu plantilla entrenará y se recuperará mejor.
+EN: Your centre opens: your roster will train and recover better.
+PT: Seu centro abre: seu elenco vai treinar e se recuperar melhor.
+
+ES: La {0} monta evento en {1} el mes que viene: si haces el tuyo allí, te quitará público.
+EN: {0} is holding an event in {1} next month: if you hold yours there, it will take your crowd.
+PT: A {0} faz evento em {1} no mês que vem: se fizer o seu lá, vai tirar público.
+
+ES: Imagen
+EN: Image
+PT: Imagem
+
+ES: Vídeo
+EN: Video
+PT: Vídeo
+
+ES: Tu negocio
+EN: Your business
+PT: Seu negócio
+
+ES: ESTABLO
+EN: STABLE
+PT: EQUIPE
+
+ES: dirigidas
+EN: cornered
+PT: dirigidas
+
+ES: SOCIOS
+EN: MEMBERS
+PT: SÓCIOS
+
+ES: Sin clases
+EN: No classes
+PT: Sem aulas
+
+ES: Ábrelas en Tu negocio
+EN: Open them in Your business
+PT: Abra em Seu negócio
+
+ES: PRÓXIMA PELEA DEL ESTABLO
+EN: NEXT STABLE FIGHT
+PT: PRÓXIMA LUTA DA EQUIPE
+
+ES: sin estudiar
+EN: not studied
+PT: sem estudar
+
+ES: especialista
+EN: specialist
+PT: especialista
+
+ES: especialistas
+EN: specialists
+PT: especialistas
+
+ES: normas
+EN: rules
+PT: regras
+
+ES: Fichar y ojear
+EN: Sign and scout
+PT: Contratar e observar
+
+ES: plaza libre
+EN: free spot
+PT: vaga livre
+
+ES: plazas libres
+EN: free spots
+PT: vagas livres
+
+ES: ojeado
+EN: scouted
+PT: observado
+
+ES: ojeados
+EN: scouted
+PT: observados
+
+ES: Tu carrera
+EN: Your career
+PT: Sua carreira
+
+ES: nivel
+EN: level
+PT: nível
+
+ES: Tu canción de entrada
+EN: Your walkout song
+PT: Sua música de entrada
+
+ES: Encuentro con aficionados
+EN: Meet and greet
+PT: Encontro com fãs
+
+ES: Una tarde de fotos y firmas: seguidores y tirón. Cansa un poco.
+EN: An afternoon of photos and autographs: followers and draw. A bit tiring.
+PT: Uma tarde de fotos e autógrafos: seguidores e apelo. Cansa um pouco.
+
+ES: Hacerlo
+EN: Do it
+PT: Fazer
+
+ES: Aparición pagada
+EN: Paid appearance
+PT: Aparição paga
+
+ES: Una firma o un evento de marca
+EN: A signing or a brand event
+PT: Uma sessão de autógrafos ou evento de marca
+
+ES: En las dos últimas semanas antes de una pelea, el campamento es sagrado.
+EN: In the last two weeks before a fight, camp is sacred.
+PT: Nas duas últimas semanas antes de uma luta, o camp é sagrado.
+
+ES: Cabeza y reputación
+EN: Mind and reputation
+PT: Cabeça e reputação
+
+ES: Desconectar de las redes
+EN: Go offline
+PT: Desconectar das redes
+
+ES: Hasta la pelea: menos nervios, pero no ganas seguidores.
+EN: Until the fight: fewer nerves, but you don't gain followers.
+PT: Até a luta: menos nervos, mas você não ganha seguidores.
+
+ES: Más controles por sorpresa, más reputación. Limpio, no tienes nada que temer.
+EN: More surprise tests, more reputation. Clean, you've nothing to fear.
+PT: Mais testes surpresa, mais reputação. Limpo, não há nada a temer.
+
+ES: Apuntarse
+EN: Sign up
+PT: Inscrever-se
+
+ES: El analista de vídeo estudia al rival de cada uno: en la jaula suma lectura de pelea. {0} por rival.
+EN: The video analyst studies each fighter's opponent: in the cage it adds fight IQ. {0} per opponent.
+PT: O analista de vídeo estuda o rival de cada um: no cage soma leitura de luta. {0} por rival.
+
+ES: Nadie del establo tiene fecha ahora mismo.
+EN: Nobody in the stable has a fight date right now.
+PT: Ninguém da equipe tem luta marcada agora.
+
+ES: Estudiado: lo sabe todo de él.
+EN: Studied: knows everything about them.
+PT: Estudado: sabe tudo sobre ele.
+
+ES: Sin estudiar.
+EN: Not studied.
+PT: Sem estudar.
+
+ES: Estudiar
+EN: Study
+PT: Estudar
+
+ES: gana por KO el
+EN: wins by KO
+PT: vence por KO
+
+ES: por sumisión el
+EN: by submission
+PT: por finalização
+
+ES: Clases para socios
+EN: Classes for members
+PT: Aulas para sócios
+
+ES: Clases abiertas
+EN: Open classes
+PT: Aulas abertas
+
+ES: socios
+EN: members
+PT: sócios
+
+ES: Quita algo de tiempo al establo (un 5%).
+EN: Takes some time from the stable (5%).
+PT: Tira um pouco de tempo da equipe (5%).
+
+ES: Abrir pruebas
+EN: Hold tryouts
+PT: Abrir testes
+
+ES: Vienen chavales de tu zona a probar
+EN: Local kids come to try out
+PT: Garotos da sua região vêm fazer o teste
+
+ES: Abrir
+EN: Open
+PT: Abrir
+
+ES: Tu formación
+EN: Your training
+PT: Sua formação
+
+ES: Hacer
+EN: Take
+PT: Fazer
+
+ES: Entrenamiento abierto
+EN: Open workout
+PT: Treino aberto
+
+ES: Cámaras y aficionados en las semanas antes de una pelea: seguidores y ánimo.
+EN: Cameras and fans in the weeks before a fight: followers and morale.
+PT: Câmeras e torcedores nas semanas antes de uma luta: seguidores e ânimo.
+
+ES: Nadie pelea en las próximas cuatro semanas.
+EN: Nobody fights in the next four weeks.
+PT: Ninguém luta nas próximas quatro semanas.
+
+ES: Hecho
+EN: Done
+PT: Feito
+
+ES: Sin agencia.
+EN: No agency.
+PT: Sem agência.
+
+ES: Grappling, una noche aparte: dinero sin tocar su récord.
+EN: Grappling, a separate night: money without touching their record.
+PT: Grappling, uma noite à parte: dinheiro sem mexer no cartel.
+
+ES: prima
+EN: bonus
+PT: bônus
+
+ES: Cambia de promotora y empieza sin ranking.
+EN: Changes promotion and starts unranked.
+PT: Muda de promotora e começa sem ranking.
+
+ES: Elegir
+EN: Choose
+PT: Escolher
+
+ES: Que se quede
+EN: Let them stay
+PT: Que fique
+
+ES: Cenas con los matchmakers
+EN: Dinners with matchmakers
+PT: Jantares com os matchmakers
+
+ES: {0}: la relación con la promotora sube.
+EN: {0}: the relationship with the promotion improves.
+PT: {0}: a relação com a promotora sobe.
+
+ES: Sin clientes, sin promotoras a las que invitar.
+EN: No clients, no promotions to invite.
+PT: Sem clientes, sem promotoras para convidar.
+
+ES: Relación
+EN: Relationship
+PT: Relação
+
+ES: Invitar
+EN: Invite
+PT: Convidar
+
+ES: Tus clientes
+EN: Your clients
+PT: Seus clientes
+
+ES: Community manager
+EN: Community manager
+PT: Community manager
+
+ES: Agencia libre
+EN: Free agency
+PT: Agência livre
+
+ES: {0}/{1}: a tus clientes les queda más dinero y lo notan.
+EN: {0}/{1}: your clients keep more money and notice it.
+PT: {0}/{1}: seus clientes ficam com mais dinheiro e percebem.
+
+ES: Sin promotora.
+EN: No promotion.
+PT: Sem promotora.
+
+ES: Guerra de promotoras
+EN: Promotion war
+PT: Guerra de promotoras
+
+ES: monta evento en
+EN: is holding an event in
+PT: faz evento em
+
+ES: el mes que viene: si haces el tuyo allí, te quita un 15% del público.
+EN: next month: if you hold yours there, it takes 15% of your crowd.
+PT: no mês que vem: se fizer o seu lá, tira 15% do público.
+
+ES: Contraprogramado: la noche será tuya.
+EN: Counter-programmed: the night will be yours.
+PT: Contraprogramado: a noite será sua.
+
+ES: Contraprogramar ({0})
+EN: Counter-program ({0})
+PT: Contraprogramar ({0})
+
+ES: Que ponga nombre al próximo evento
+EN: Have them name the next event
+PT: Que dê nome ao próximo evento
+
+ES: por la noche
+EN: for the night
+PT: pela noite
+
+ES: Pide
+EN: Requires
+PT: Pede
+
+ES: Vendidos
+EN: Sold
+PT: Vendidos
+
+ES: Vender por un año
+EN: Sell for a year
+PT: Vender por um ano
+
+ES: más por evento. Piden
+EN: more per event. Requires
+PT: a mais por evento. Pedem
+
+ES: de prestigio y tele en casa.
+EN: prestige and TV at home.
+PT: de prestígio e TV em casa.
+
+ES: Abierto
+EN: Open
+PT: Aberto
+
+ES: Construirlo
+EN: Build it
+PT: Construí-lo
+
+ES: tu plantilla mejora y se recupera antes.
+EN: your roster improves and recovers faster.
+PT: seu elenco melhora e se recupera mais rápido.
+
+ES: Construir
+EN: Build
+PT: Construir
+
+ES: Premios del año, en diciembre
+EN: Awards of the year, in December
+PT: Prêmios do ano, em dezembro
+
+ES: {0}: aficionados, prestigio y una plantilla contenta.
+EN: {0}: fans, prestige and a happy roster.
+PT: {0}: torcedores, prestígio e um elenco contente.
+
+ES: Celebrar
+EN: Hold
+PT: Celebrar
+
+ES: Nada aún.
+EN: Nothing yet.
+PT: Nada ainda.
+
+ES: Noticias
+EN: News
+PT: Notícias
+
+ES: Sin movimientos este año.
+EN: No transactions this year.
+PT: Sem movimentos este ano.
+
+ES: Tu dinero
+EN: Your money
+PT: Seu dinheiro
+
+ES: Promotora · {0}
+EN: Promotion · {0}
+PT: Promotora · {0}
+
+ES: Agencia · {0}
+EN: Agency · {0}
+PT: Agência · {0}
+
+ES: Tú · {0}
+EN: You · {0}
+PT: Você · {0}
+
+ES: Ir
+EN: Go
+PT: Ir

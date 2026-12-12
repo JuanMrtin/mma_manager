@@ -1,0 +1,60 @@
+
+ES: el KO
+EN: the KO
+PT: o nocaute
+
+ES: la sumisión
+EN: the submission
+PT: a finalização
+
+ES: los puntos
+EN: points
+PT: os pontos
+
+ES: El equipo de {0} lo tiene claro: "Sabemos lo que va a hacer {1}. Va a buscar {2} y le estaremos esperando."
+EN: {0}'s team is clear about it: "We know what {1} is going to do. He'll go for {2} and we'll be waiting."
+PT: A equipe de {0} não tem dúvida: "Sabemos o que {1} vai fazer. Vai buscar {2} e vamos estar esperando."
+
+ES: Te esperan por {0}: su campamento se ha preparado para eso. Un plan que no esperan les pilla sin preparar.
+EN: They expect you to go for {0}: their camp has prepared for it. A plan they don't expect catches them unprepared.
+PT: Esperam você por {0}: o camp deles se preparou para isso. Um plano que não esperam os pega despreparados.
+
+ES: Lo esperan
+EN: Expected
+PT: Esperado
+
+ES: Sorpresa
+EN: Surprise
+PT: Surpresa
+
+ES: Previsible: {0}/100
+EN: Predictable: {0}/100
+PT: Previsível: {0}/100
+
+ES: Difícil de leer: {0}/100
+EN: Hard to read: {0}/100
+PT: Difícil de ler: {0}/100
+
+ES: Gana{0} casi siempre por {1} ({2} de {3}). Los rivales llegan preparados para eso; un plan de pelea distinto les pilla a contrapié.
+EN: {0?You win:He wins} almost always by {1} ({2} of {3}). Opponents arrive prepared for it; a different fight plan catches them off guard.
+PT: {0?Você vence:Ele vence} quase sempre por {1} ({2} de {3}). Os rivais chegam preparados para isso; um plano de luta diferente os pega no contrapé.
+
+ES: Los rivales no saben por dónde va a salir {0}: ganar de varias maneras es lo que mejor protege.
+EN: Opponents don't know what {0} will come out with: winning in different ways is the best protection.
+PT: Os rivais não sabem por onde {0} vai sair: vencer de várias formas é o que melhor protege.
+
+ES: tu pupilo
+EN: your pupil
+PT: seu pupilo
+
+ES: tú
+EN: you
+PT: você
+
+ES: MÉDICA
+EN: =
+PT: =
+
+ES: MEDICA
+EN: =
+PT: =

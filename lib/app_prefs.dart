@@ -1,0 +1,112 @@
+// Preferencias del jugador que se aplican en toda la app.
+//
+// Ajustes tenía cuatro interruptores (Vibración, Animaciones, Mostrar consejos y
+// Guardado automático) que solo cambiaban un booleano de la propia pantalla: no
+// los leía nadie y se perdían al salir. Ahora los que siguen en Ajustes hacen de
+// verdad lo que dicen y se guardan. Los otros dos se han quitado: no había
+// consejos que mostrar, y apagar el guardado solo servía para perder partidas.
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class AppPrefs {
+  AppPrefs._();
+
+  static const _kSonido = 'mma_pref_sonido';
+  static const _kVibracion = 'mma_pref_vibracion';
+  static const _kAnimaciones = 'mma_pref_animaciones';
+  static const _kModoEntrenador = 'mma_modo_entrenador';
+  static const _kTutorial = 'mma_tutorial_visto';
+  static const _kPase = 'mma_tutorial_pase_';
+
+  /// Avisa a la raíz de la app para que aplique el cambio de animaciones.
+  static final ValueNotifier<int> cambios = ValueNotifier(0);
+
+  static bool sonido = true;
+  static bool vibracion = true;
+  static bool animaciones = true;
+
+  /// El modo entrenador como carrera libre: se desbloquea la primera vez que
+  /// alguien se hace entrenador al acabar su carrera. Vale para todas las
+  /// partidas, no solo para la que lo desbloqueó.
+  static bool modoEntrenador = false;
+
+  /// El tutorial guiado (lib/tutorial.dart) sale solo una vez, no una por
+  /// carrera; y cada cosa que explica en vivo, la primera vez que aparece.
+  static bool tutorialVisto = false;
+  static final Set<String> _pasesVistos = {};
+
+  static bool paseVisto(String pase) => _pasesVistos.contains(pase);
+
+  static Future<void> cargar() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      sonido = p.getBool(_kSonido) ?? true;
+      vibracion = p.getBool(_kVibracion) ?? true;
+      animaciones = p.getBool(_kAnimaciones) ?? true;
+      modoEntrenador = p.getBool(_kModoEntrenador) ?? false;
+      tutorialVisto = p.getBool(_kTutorial) ?? false;
+      _pasesVistos
+        ..clear()
+        ..addAll([
+          for (final k in p.getKeys())
+            if (k.startsWith(_kPase) && p.getBool(k) == true) k.substring(_kPase.length),
+        ]);
+    } catch (_) {
+      // Sin preferencias se juega con los valores por defecto; y si no se puede
+      // saber si el tutorial ya se vio, mejor no molestar con él.
+      tutorialVisto = true;
+    }
+  }
+
+  static Future<void> _guardar(String clave, bool valor) async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setBool(clave, valor);
+    } catch (_) {
+      // Vale para esta sesión aunque no se haya podido guardar.
+    }
+  }
+
+  static Future<void> setSonido(bool v) async {
+    sonido = v;
+    await _guardar(_kSonido, v);
+  }
+
+  static Future<void> setVibracion(bool v) async {
+    vibracion = v;
+    await _guardar(_kVibracion, v);
+  }
+
+  /// Desbloquea el modo entrenador. Devuelve true si se acaba de desbloquear
+  /// (la primera vez), para enseñar el logro una sola vez.
+  static Future<bool> desbloquearModoEntrenador() async {
+    if (modoEntrenador) return false;
+    modoEntrenador = true;
+    await _guardar(_kModoEntrenador, true);
+    return true;
+  }
+
+  static Future<void> setTutorialVisto(bool v) async {
+    tutorialVisto = v;
+    await _guardar(_kTutorial, v);
+  }
+
+  static Future<void> setPaseVisto(String pase, bool v) async {
+    v ? _pasesVistos.add(pase) : _pasesVistos.remove(pase);
+    await _guardar('$_kPase$pase', v);
+  }
+
+  /// Borrar la partida es empezar de cero: el tutorial vuelve a ofrecerse.
+  static Future<void> olvidarTutorial() async {
+    await setTutorialVisto(false);
+    for (final pase in _pasesVistos.toList()) {
+      await setPaseVisto(pase, false);
+    }
+  }
+
+  static Future<void> setAnimaciones(bool v) async {
+    animaciones = v;
+    cambios.value++;
+    await _guardar(_kAnimaciones, v);
+  }
+}

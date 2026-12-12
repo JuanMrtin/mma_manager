@@ -1,0 +1,320 @@
+
+ES: Doble si gana
+EN: Double if they win
+PT: Dobro se vencer
+
+ES: Prima por finalizar
+EN: Finish bonus
+PT: Bônus por finalização
+
+ES: Bolsa fija
+EN: Flat purse
+PT: Bolsa fixa
+
+ES: Lo de siempre: el doble si gana.
+EN: The usual: double if they win.
+PT: O de sempre: o dobro se vencer.
+
+ES: Ganando por KO o sumisión, casi dos veces y media; a los puntos, algo más de lo normal; perdiendo, menos.
+EN: Winning by KO or submission, almost two and a half times; on points, a bit more than usual; losing, less.
+PT: Vencendo por nocaute ou finalização, quase duas vezes e meia; nos pontos, um pouco mais do normal; perdendo, menos.
+
+ES: Un 45% más pase lo que pase: lo seguro.
+EN: 45% more whatever happens: the safe option.
+PT: 45% a mais aconteça o que acontecer: o seguro.
+
+ES: A por el título
+EN: Title run
+PT: Rumo ao cinturão
+
+ES: Hacer caja
+EN: Cash in
+PT: Fazer caixa
+
+ES: Rodaje
+EN: Development
+PT: Rodagem
+
+ES: Rivales de más arriba: se sube rápido o se cae.
+EN: Higher-ranked opponents: rise fast or fall.
+PT: Rivais mais acima: sobe rápido ou cai.
+
+ES: Las bolsas mejores, aunque no acerquen al cinturón.
+EN: The best purses, even if they do not lead to the belt.
+PT: As melhores bolsas, mesmo que não aproximem do cinturão.
+
+ES: Rivales a su alcance para ganar experiencia sin riesgos.
+EN: Beatable opponents to gain experience without risks.
+PT: Rivais ao alcance para ganhar experiência sem riscos.
+
+ES: Polémica en redes
+EN: Social media storm
+PT: Polêmica nas redes
+
+ES: Comunicado y disculpa
+EN: Statement and apology
+PT: Comunicado e desculpas
+
+ES: Silencio
+EN: Silence
+PT: Silêncio
+
+ES: Los dos son tuyos: cobras de los dos, pero el que pierda te lo tendrá en cuenta.
+EN: Both are yours: you get paid by both, but the loser will hold it against you.
+PT: Os dois são seus: você recebe dos dois, mas quem perder vai lembrar.
+
+ES: CÓMO SE COBRA
+EN: HOW IT PAYS
+PT: COMO SE RECEBE
+
+ES: {0} vs {1} · {2} {3}
+EN: {0} vs {1} · {2} {3}
+PT: {0} vs {1} · {2} {3}
+
+ES: Crisis de imagen
+EN: Image crisis
+PT: Crise de imagem
+
+ES: Comunicado: barato y se pasa página. Abogado: lo arregla (gratis si lo tienes en plantilla). Silencio: puede olvidarse o costarle los patrocinios.
+EN: Statement: cheap and the page turns. Lawyer: fixes it (free if on staff). Silence: it may be forgotten or cost the sponsorships.
+PT: Comunicado: barato e vira-se a página. Advogado: resolve (grátis se estiver na equipe). Silêncio: pode ser esquecido ou custar os patrocínios.
+
+ES: Comunicado
+EN: Statement
+PT: Comunicado
+
+ES: Relación con las promotoras
+EN: Relationship with promotions
+PT: Relação com as promotoras
+
+ES: Cuando representes a alguien, aquí verás cómo te llevas con su promotora.
+EN: Once you represent someone, you will see here how you get on with their promotion.
+PT: Quando representar alguém, verá aqui como se dá com a promotora.
+
+ES: Sube aceptando sus ofertas; baja rechazando y apretando. Con buena relación llegan más ofertas y mejor pagadas.
+EN: It rises by accepting their offers and drops by rejecting and pushing. A good relationship brings more and better-paid offers.
+PT: Sobe aceitando as ofertas; baixa recusando e apertando. Com boa relação chegam mais ofertas e mais bem pagas.
+
+ES: PLAN DE CARRERA
+EN: CAREER PLAN
+PT: PLANO DE CARREIRA
+
+ES: ahora
+EN: current
+PT: atual
+
+ES: Plan de carrera de
+EN: Career plan for
+PT: Plano de carreira de
+
+ES: IMAGEN Y NEGOCIO
+EN: IMAGE AND BUSINESS
+PT: IMAGEM E NEGÓCIO
+
+ES: Provocar en redes a uno de arriba
+EN: Call out someone above on social media
+PT: Provocar nas redes alguém de cima
+
+ES: Si cuela, pelea grande y mejor bolsa; si no, el ridículo.
+EN: If it works, a big fight and a better purse; if not, embarrassment.
+PT: Se colar, luta grande e bolsa melhor; se não, o ridículo.
+
+ES: Su línea de ropa
+EN: Their clothing line
+PT: Sua linha de roupa
+
+ES: Lanzar su línea de ropa
+EN: Launch a clothing line
+PT: Lançar sua linha de roupa
+
+ES: {0} de ventas al mes; el {1}% es tuyo.
+EN: {0} in sales a month; {1}% is yours.
+PT: {0} de vendas por mês; {1}% é seu.
+
+ES: {0} {1}; hace falta nombre en redes.
+EN: {0} {1}; needs a name on social media.
+PT: {0} {1}; é preciso nome nas redes.
+
+ES: Cuesta
+EN: Costs
+PT: Custa
+
+ES: Adelantarle {0}
+EN: Advance {0}
+PT: Adiantar {0}
+
+ES: Lo devuelve de sus bolsas. Le ganas para siempre.
+EN: Paid back from their purses. Loyal to you for good.
+PT: Devolve das bolsas. Fica fiel a você para sempre.
+
+ES: CATEGORÍA
+EN: WEIGHT CLASS
+PT: CATEGORIA
+
+ES: Subir de categoría
+EN: Move up a weight class
+PT: Subir de categoria
+
+ES: Más rápido, pero pega menos para el peso. Empieza sin ranking.
+EN: Faster, but hits softer for the weight. Starts unranked.
+PT: Mais rápido, mas bate menos para o peso. Começa sem ranking.
+
+ES: Bajar de categoría
+EN: Move down a weight class
+PT: Descer de categoria
+
+ES: Más grande y duro, pero el corte le quita aire. Empieza sin ranking.
+EN: Bigger and tougher, but the cut costs cardio. Starts unranked.
+PT: Maior e mais duro, mas o corte tira fôlego. Começa sem ranking.
+
+ES: El visado de {0} no llega a tiempo: se cae su pelea contra {1}. Un asistente lo habría evitado.
+EN: {0}'s visa does not arrive in time: the fight against {1} is off. An assistant would have prevented it.
+PT: O visto de {0} não chega a tempo: cai a luta contra {1}. Um assistente teria evitado.
+
+ES: {0} pierde contra otro cliente tuyo y no te lo perdona del todo.
+EN: {0} loses to another client of yours and does not fully forgive you.
+PT: {0} perde para outro cliente seu e não te perdoa de todo.
+
+ES: Adelantos devueltos
+EN: Advances repaid
+PT: Adiantamentos devolvidos
+
+ES: {0} cambió de categoría hace poco: espera.
+EN: {0} changed weight class recently: wait.
+PT: {0} mudou de categoria há pouco: espere.
+
+ES: No hay categoría {0}.
+EN: There is no weight class {0}.
+PT: Não há categoria {0}.
+
+ES: {0} tiene una pelea pactada en su peso.
+EN: {0} has a fight booked at this weight.
+PT: {0} tem uma luta marcada no seu peso.
+
+ES: {0} {1} a {2}: empieza sin ranking.
+EN: {0} {1} to {2}: starts unranked.
+PT: {0} {1} para {2}: começa sem ranking.
+
+ES: {0} {1} de categoría por consejo de su mánager: ahora, {2}.
+EN: {0} {1} a weight class on the manager's advice: now, {2}.
+PT: {0} {1} de categoria por conselho do empresário: agora, {2}.
+
+ES: {0} {1} a {2}. Empieza sin ranking.
+EN: {0} {1} to {2}. Starts unranked.
+PT: {0} {1} para {2}. Começa sem ranking.
+
+ES: Para provocar a los de arriba hay que estar en el top 10.
+EN: To call out those above you have to be in the top 10.
+PT: Para provocar os de cima é preciso estar no top 10.
+
+ES: Ya provocó hace poco: no quemes la jugada.
+EN: Already called someone out recently: do not burn the move.
+PT: Já provocou há pouco: não queime a jogada.
+
+ES: {0} ya tiene pelea pactada.
+EN: {0} already has a fight booked.
+PT: {0} já tem luta marcada.
+
+ES: No hay nadie por encima a quien provocar.
+EN: There is nobody above to call out.
+PT: Não há ninguém acima para provocar.
+
+ES: {0} llama a {1} en redes y la {2} recoge el guante.
+EN: {0} calls out {1} on social media and the {2} takes the bait.
+PT: {0} provoca {1} nas redes e o {2} aceita o desafio.
+
+ES: Cuela: la {0} ofrece {1} contra {2}{3}.
+EN: It works: the {0} offers {1} against {2}{3}.
+PT: Colou: o {0} oferece {1} contra {2}{3}.
+
+ES: {0} provoca a {1}, que ni contesta.
+EN: {0} calls out {1}, who does not even answer.
+PT: {0} provoca {1}, que nem responde.
+
+ES: {0} ni contesta y la {1} no lo ve. {2} queda algo en evidencia.
+EN: {0} does not even answer and the {1} is not interested. {2} looks a bit foolish.
+PT: {0} nem responde e o {1} não se interessa. {2} fica meio exposto.
+
+ES: Crisis de clientes
+EN: Client crises
+PT: Crises de clientes
+
+ES: Comunicado y disculpa de {0}: se pasa la página.
+EN: Statement and apology from {0}: the page turns.
+PT: Comunicado e desculpas de {0}: vira-se a página.
+
+ES: Tu abogado lo arregla{0}. {1} te lo agradece.
+EN: Your lawyer fixes it{0}. {1} is grateful.
+PT: Seu advogado resolve{0}. {1} agradece.
+
+ES: Silencio: la gente se olvida. Esta vez ha salido bien.
+EN: Silence: people forget. This time it worked out.
+PT: Silêncio: as pessoas esquecem. Desta vez deu certo.
+
+ES: La polémica de {0} sigue creciendo: pierde a sus patrocinadores.
+EN: The controversy around {0} keeps growing: the sponsors walk away.
+PT: A polêmica de {0} continua crescendo: perde os patrocinadores.
+
+ES: El silencio no funciona: {0} pierde sus patrocinios y tu agencia, nombre.
+EN: Silence does not work: {0} loses the sponsorships and your agency, its name.
+PT: O silêncio não funciona: {0} perde os patrocínios e sua agência, nome.
+
+ES: {0} ya tiene su línea de ropa.
+EN: {0} already has a clothing line.
+PT: {0} já tem sua linha de roupa.
+
+ES: Para vender ropa hacen falta {0} seguidores; tiene {1}.
+EN: Selling clothes needs {0} followers; has {1}.
+PT: Para vender roupa são precisos {0} seguidores; tem {1}.
+
+ES: No te llega: lanzarla cuesta ${0}.
+EN: Not enough money: launching it costs ${0}.
+PT: Não dá: lançar custa ${0}.
+
+ES: Línea de ropa
+EN: Clothing line
+PT: Linha de roupa
+
+ES: {0} lanza su línea de ropa.
+EN: {0} launches a clothing line.
+PT: {0} lança sua linha de roupa.
+
+ES: Sale la línea de ropa de {0}: unas ${1} de ventas al mes.
+EN: {0}'s clothing line is out: about ${1} in sales a month.
+PT: Sai a linha de roupa de {0}: umas ${1} de vendas por mês.
+
+ES: {0} aún te debe el último adelanto.
+EN: {0} still owes you the last advance.
+PT: {0} ainda te deve o último adiantamento.
+
+ES: No te llega para adelantarle nada.
+EN: You do not have enough to advance anything.
+PT: Não dá para adiantar nada.
+
+ES: Adelantos
+EN: Advances
+PT: Adiantamentos
+
+ES: Le adelantas ${0} a {1}: lo devolverá de sus bolsas.
+EN: You advance ${0} to {1}: it will be paid back from the purses.
+PT: Você adianta ${0} a {1}: vai devolver das bolsas.
+
+ES: Crisis: {0} de {1}. Hay que responder.
+EN: Crisis: {0} involving {1}. You have to respond.
+PT: Crise: {0} de {1}. É preciso responder.
+
+ES: La {0} quiere enfrentar a dos de los tuyos: {1} contra {2}.
+EN: The {0} wants to match two of yours: {1} against {2}.
+PT: O {0} quer enfrentar dois dos seus: {1} contra {2}.
+
+ES: {0}: el plan "{1}" {2} este año.
+EN: {0}: the "{1}" plan {2} this year.
+PT: {0}: o plano "{1}" {2} este ano.
+
+ES: se cumple
+EN: is met
+PT: se cumpre
+
+ES: no se cumple
+EN: is not met
+PT: não se cumpre

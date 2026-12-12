@@ -1,0 +1,87 @@
+ES: {0} y {1}: ya no es una rivalidad, es algo personal.
+EN: {0} and {1}: it's not a rivalry anymore, it's personal.
+PT: {0} e {1}: já não é uma rivalidade, é algo pessoal.
+
+ES: Némesis: {0}
+EN: Nemesis: {0}
+PT: Nêmesis: {0}
+
+ES: Ya es algo personal.
+EN: Now it's personal.
+PT: Agora é pessoal.
+
+ES: {0} ya es tu némesis: la próxima vez la pelea venderá sola y será una guerra.
+EN: {0} is now your nemesis: next time the fight will sell itself and it will be a war.
+PT: {0} agora é seu nêmesis: da próxima vez a luta vai se vender sozinha e será uma guerra.
+
+ES: {0} vuelve a cargar contra {1} en redes. No se olvidan.
+EN: {0} goes after {1} on social media again. They don't forget.
+PT: {0} volta a atacar {1} nas redes. Eles não esquecem.
+
+ES: {0} contesta a {1} en una entrevista. La guerra sigue.
+EN: {0} fires back at {1} in an interview. The war goes on.
+PT: {0} responde a {1} em uma entrevista. A guerra continua.
+
+ES: Encontronazo con {0}
+EN: Run-in with {0}
+PT: Encontrão com {0}
+
+ES: Coincides con {0} en la gala de un evento. Te ve, se acerca y suelta algo delante de las cámaras. Todo el mundo mira.
+EN: You cross paths with {0} at an event gala. He sees you, walks over and says something in front of the cameras. Everyone is watching.
+PT: Você encontra {0} na gala de um evento. Ele te vê, se aproxima e solta algo na frente das câmeras. Todo mundo olha.
+
+ES: Pasar de largo
+EN: Walk on by
+PT: Passar direto
+
+ES: Encontronazo entre {0} y {1} en plena gala.
+EN: Run-in between {0} and {1} in the middle of the gala.
+PT: Encontrão entre {0} e {1} em plena gala.
+
+ES: Le plantas cara delante de todos: +{0} seguidores. La rivalidad arde.
+EN: You stand up to him in front of everyone: +{0} followers. The rivalry is on fire.
+PT: Você o enfrenta na frente de todos: +{0} seguidores. A rivalidade pega fogo.
+
+ES: Sigues andando. Que hable él. +1 disciplina; la rivalidad se enfría un poco.
+EN: You keep walking. Let him talk. +1 discipline; the rivalry cools down a little.
+PT: Você segue andando. Deixa ele falar. +1 disciplina; a rivalidade esfria um pouco.
+
+ES: Odio declarado
+EN: Open hatred
+PT: Ódio declarado
+
+ES: Némesis
+EN: Nemesis
+PT: Nêmesis
+
+ES: Rivalidad
+EN: Rivalry
+PT: Rivalidade
+
+ES: Cuentas pendientes
+EN: Unfinished business
+PT: Contas a acertar
+
+ES: Sin historia
+EN: No history
+PT: Sem história
+
+ES: la pelea vende más y será una guerra
+EN: the fight sells more and it will be a war
+PT: a luta vende mais e será uma guerra
+
+ES: Rivalidades
+EN: Rivalries
+PT: Rivalidades
+
+ES: Con calor, la pelea vende más y es una guerra. Si no pasa nada, se enfría.
+EN: With heat, the fight sells more and it's a war. If nothing happens, it cools down.
+PT: Com calor, a luta vende mais e é uma guerra. Se nada acontece, esfria.
+
+ES: duelos
+EN: duels
+PT: duelos
+
+ES: Rivalidades: peleadores y gimnasios
+EN: Rivalries: fighters and gyms
+PT: Rivalidades: lutadores e academias

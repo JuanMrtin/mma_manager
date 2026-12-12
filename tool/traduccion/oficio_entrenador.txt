@@ -1,0 +1,284 @@
+
+ES: Entrenador de golpeo
+EN: Striking coach
+PT: Treinador de trocação
+
+ES: Entrenador de lucha
+EN: Wrestling coach
+PT: Treinador de wrestling
+
+ES: Profesor de BJJ
+EN: BJJ instructor
+PT: Professor de BJJ
+
+ES: Preparador físico
+EN: Strength and conditioning coach
+PT: Preparador físico
+
+ES: Nutricionista
+EN: Nutritionist
+PT: Nutricionista
+
+ES: El golpeo de todos rinde un 25% más.
+EN: Everyone's striking work yields 25% more.
+PT: A trocação de todos rende 25% mais.
+
+ES: La lucha y la defensa de derribo rinden un 25% más.
+EN: Wrestling and takedown defense yield 25% more.
+PT: O wrestling e a defesa de queda rendem 25% mais.
+
+ES: Las sumisiones rinden un 25% más y las graduaciones llegan antes.
+EN: Submissions yield 25% more and promotions come sooner.
+PT: As finalizações rendem 25% mais e as graduações chegam antes.
+
+ES: Entrenar cansa un 25% menos.
+EN: Training is 25% less tiring.
+PT: Treinar cansa 25% menos.
+
+ES: La mitad de lesiones entrenando y las bajas duran menos.
+EN: Half the training injuries and shorter layoffs.
+PT: Metade das lesões treinando e as baixas duram menos.
+
+ES: Casi nadie falla el peso y la fatiga se recupera antes.
+EN: Hardly anyone misses weight and fatigue recovers faster.
+PT: Quase ninguém perde o peso e a fadiga se recupera antes.
+
+ES: Familiar
+EN: Family
+PT: Familiar
+
+ES: Estricto
+EN: Strict
+PT: Rígido
+
+ES: Buen rollo: el ánimo sube cada mes, pero se entrena algo menos.
+EN: Good vibes: morale rises every month, but training is a bit lighter.
+PT: Bom clima: o ânimo sobe todo mês, mas se treina um pouco menos.
+
+ES: Ni mano dura ni manga ancha.
+EN: Neither iron fist nor free rein.
+PT: Nem mão de ferro nem rédea solta.
+
+ES: Horarios y disciplina: se entrena un 10% más, pero rebeldes y showmen lo llevan mal.
+EN: Schedules and discipline: 10% more training, but rebels and showmen struggle with it.
+PT: Horários e disciplina: treina-se 10% mais, mas rebeldes e showmen lidam mal.
+
+ES: Una piña
+EN: Tight-knit
+PT: Unidos
+
+ES: Buen ambiente
+EN: Good atmosphere
+PT: Bom clima
+
+ES: Tensión
+EN: Tension
+PT: Tensão
+
+ES: Vestuario roto
+EN: Broken locker room
+PT: Vestiário rachado
+
+ES: Presión
+EN: Pressure
+PT: Pressão
+
+ES: Contragolpe
+EN: Counter
+PT: Contra-ataque
+
+ES: A los puntos
+EN: On points
+PT: Nos pontos
+
+ES: marrón
+EN: brown
+PT: marrom
+
+ES: Cuerpo técnico
+EN: Coaching staff
+PT: Comissão técnica
+
+ES: {0} no da el peso para su pelea con {1}: pierde el 20% de la bolsa.
+EN: {0} misses weight for the fight with {1}: loses 20% of the purse.
+PT: {0} não bate o peso para a luta com {1}: perde 20% da bolsa.
+
+ES: {0} falla el peso: pelea igual contra {1}, pero con multa.
+EN: {0} misses weight: still fights {1}, but with a fine.
+PT: {0} perde o peso: luta mesmo assim contra {1}, mas com multa.
+
+ES: {0} ficha un {1} para su gimnasio.
+EN: {0} hires a {1} for the gym.
+PT: {0} contrata um {1} para a academia.
+
+ES: {0} contratado: ${1} al mes.
+EN: {0} hired: ${1} a month.
+PT: {0} contratado: ${1} por mês.
+
+ES: {0}: le despides.
+EN: {0}: let go.
+PT: {0}: dispensado.
+
+ES: El sparring de equipo ya está en marcha.
+EN: Team sparring is already on.
+PT: O sparring de equipe já está em andamento.
+
+ES: Para un sparring de equipo hace falta equipo.
+EN: Team sparring needs a team.
+PT: Para um sparring de equipe é preciso uma equipe.
+
+ES: Dos semanas de sparring duro entre todos.
+EN: Two weeks of hard sparring for everyone.
+PT: Duas semanas de sparring duro para todos.
+
+ES: Dos semanas de sparring duro: más lectura de pelea y vestuario más unido, pero cansa.
+EN: Two weeks of hard sparring: better fight reading and a closer locker room, but it is tiring.
+PT: Duas semanas de sparring duro: mais leitura de luta e vestiário mais unido, mas cansa.
+
+ES: Sin pelea con fecha no hay campamento.
+EN: No fight date, no camp.
+PT: Sem luta marcada não há camp.
+
+ES: Ya está de campamento fuera.
+EN: Already at a camp abroad.
+PT: Já está num camp fora.
+
+ES: No te llega: el campamento cuesta ${0}.
+EN: Not enough money: the camp costs ${0}.
+PT: Não dá: o camp custa ${0}.
+
+ES: Campamentos del establo
+EN: Stable camps
+PT: Camps do time
+
+ES: {0} se va de campamento a {1}.
+EN: {0} goes to camp in {1}.
+PT: {0} vai fazer camp em {1}.
+
+ES: {0} se va a {1} hasta su pelea.
+EN: {0} goes to {1} until the fight.
+PT: {0} vai para {1} até a luta.
+
+ES: Ya tiene sparring invitado.
+EN: Already has a guest sparring partner.
+PT: Já tem sparring convidado.
+
+ES: No te llega: cuesta ${0}.
+EN: Not enough money: it costs ${0}.
+PT: Não dá: custa ${0}.
+
+ES: Llega un sparring de nivel para el campamento de {0}.
+EN: A top sparring partner arrives for {0}'s camp.
+PT: Chega um sparring de nível para o camp de {0}.
+
+ES: A menos de dos semanas, la pelea ya no se cae.
+EN: Within two weeks of the fight, it cannot be pulled.
+PT: A menos de duas semanas, a luta já não cai.
+
+ES: Aconsejas a {0} no pelear contra {1}: se cae la pelea.
+EN: You advise {0} not to fight {1}: the fight is off.
+PT: Você aconselha {0} a não lutar contra {1}: a luta cai.
+
+ES: {0} se retira de su pelea contra {1} por consejo de su entrenador.
+EN: {0} withdraws from the fight against {1} on the coach's advice.
+PT: {0} sai da luta contra {1} por conselho do treinador.
+
+ES: Se cae la pelea contra {0}. No le ha hecho gracia, pero te escucha.
+EN: The fight against {0} is off. Not happy about it, but listens to you.
+PT: A luta contra {0} cai. Não gostou, mas te escuta.
+
+ES: Con {0} años aún tiene carrera.
+EN: At {0} there is still a career ahead.
+PT: Com {0} anos ainda tem carreira.
+
+ES: {0} no quiere ni oír hablar de eso: viene de ganar.
+EN: {0} will not hear of it: just won.
+PT: {0} não quer nem ouvir falar: vem de vitória.
+
+ES: {0} cuelga los guantes por consejo tuyo.
+EN: {0} hangs up the gloves on your advice.
+PT: {0} pendura as luvas por conselho seu.
+
+ES: {0} se retira a los {1} años con {2}-{3}. Lo anuncia junto a su entrenador.
+EN: {0} retires at {1} with a {2}-{3} record, announced alongside the coach.
+PT: {0} se aposenta aos {1} anos com {2}-{3}. Anuncia junto do treinador.
+
+ES: {0} cuelga los guantes. Se va con {1}-{2} y la cabeza en su sitio.
+EN: {0} hangs up the gloves. Leaves at {1}-{2} with a clear head.
+PT: {0} pendura as luvas. Sai com {1}-{2} e a cabeça no lugar.
+
+ES: {0} recibe el cinturón {1} de BJJ.
+EN: {0} receives the {1} BJJ belt.
+PT: {0} recebe a faixa {1} de BJJ.
+
+ES: {0} recibe el cinturón negro de BJJ de manos de {1}.
+EN: {0} receives the BJJ black belt from {1}.
+PT: {0} recebe a faixa preta de BJJ das mãos de {1}.
+
+ES: cuerpo técnico
+EN: staff
+PT: comissão técnica
+
+ES: sparring de equipo
+EN: team sparring
+PT: sparring de equipe
+
+ES: Tu gimnasio
+EN: Your gym
+PT: Sua academia
+
+ES: Un vestuario unido entrena mejor: de un 10% menos a un 10% más. Suben las victorias, el sparring de equipo y el tiempo juntos; bajan las derrotas y quien se va.
+EN: A united locker room trains better: from 10% less to 10% more. Wins, team sparring and time together raise it; losses and departures lower it.
+PT: Um vestiário unido treina melhor: de 10% menos a 10% mais. Sobem as vitórias, o sparring de equipe e o tempo juntos; baixam as derrotas e quem sai.
+
+ES: Sparring de equipo: quedan {0} días
+EN: Team sparring: {0} days left
+PT: Sparring de equipe: faltam {0} dias
+
+ES: Dos semanas de sparring de equipo
+EN: Two weeks of team sparring
+PT: Duas semanas de sparring de equipe
+
+ES: Despedir
+EN: Let go
+PT: Dispensar
+
+ES: Contratar
+EN: Hire
+PT: Contratar
+
+ES: Normas
+EN: Rules
+PT: Regras
+
+ES: Cinturón de BJJ
+EN: BJJ belt
+PT: Faixa de BJJ
+
+ES: Aconsejar la retirada
+EN: Advise retirement
+PT: Aconselhar a aposentadoria
+
+ES: PLAN DE PELEA
+EN: GAME PLAN
+PT: PLANO DE LUTA
+
+ES: El número es lo que suma (o resta) a su lectura de pelea frente a lo que ves de {0} en vídeo.
+EN: The number is what it adds (or takes away) from fight reading against what you see of {0} on tape.
+PT: O número é o que soma (ou tira) da leitura de luta frente ao que você vê de {0} em vídeo.
+
+ES: Con sparring
+EN: With sparring
+PT: Com sparring
+
+ES: Sparring invitado
+EN: Guest sparring
+PT: Sparring convidado
+
+ES: No está listo: pedir que la cancelen
+EN: Not ready: ask to cancel
+PT: Não está pronto: pedir que cancelem
+
+ES: Lo de allí rinde un {0}% más hasta su pelea.
+EN: What they teach there yields {0}% more until the fight.
+PT: O que se ensina lá rende {0}% mais até a luta.

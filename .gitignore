@@ -43,3 +43,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# La clave de firma no se sube nunca.
+key.properties
+*.jks
+*.keystore
