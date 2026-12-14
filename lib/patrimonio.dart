@@ -262,15 +262,40 @@ class Fortuna {
   const Fortuna(this.nombre, this.dinero, this.liga, {this.tuya = false});
 }
 
-/// Lo que tiene ahorrado un peleador del mundo, estimado por lo que ha cobrado:
-/// las bolsas de su liga (más si es campeón o del top 5), lo que se queda tras
-/// impuestos, equipo y vida, y las marcas que le dan sus seguidores.
-int fortunaEstimada(Fighter f, League? liga) {
+/// Lo que tiene un peleador del mundo, estimado por lo que ha cobrado: las
+/// peleas de arriba a la bolsa de su puesto ([techo] es lo más que paga su
+/// liga por pelea), las de antes a la de abajo, lo que se queda tras
+/// impuestos y equipo, lo que le dan las marcas según su carisma y lo que
+/// rinde con los años. Crece con cada pelea y cada año que pasa.
+///
+/// Aviso del jugador (diciembre de 2026): "los más ricos tienen 2-3 millones y
+/// yo 1000; ellos deben tener algo más y que su patrimonio vaya aumentando".
+/// Las cifras reales: McGregor, unos 200 millones (con sus negocios); Khabib,
+/// unos 40; GSP o Lesnar, unos 20; un campeón de los de ahora, de 5 a 15.
+int fortunaEstimada(Fighter f, League? liga, {int? techo}) {
   if (liga == null || liga.basePurse <= 0) return 0;
-  final double porPelea = liga.basePurse * (f.rank == 0 ? 3.5 : (f.rank >= 1 && f.rank <= 5 ? 2.2 : 1.3));
-  final double bolsas = porPelea * (f.wins + 0.5 * f.losses) * 0.45;
-  final double marcas = min(f.socialMediaFollowers, 3000000) * 0.4;
-  return (bolsas + marcas).round();
+  final double tope = (techo ?? liga.basePurse * 10).toDouble();
+  final double campeon = tope * 0.65;
+  final double arriba = f.rank == 0
+      ? campeon
+      : (f.rank >= 1 && f.rank <= 5 ? tope * 0.22 : (f.rank <= 15 ? tope * 0.08 : liga.basePurse * 1.3));
+  final double abajo = liga.basePurse * 1.0;
+  final int peleas = f.wins + f.losses;
+  // Las últimas, ya arriba (como mucho doce); el resto, subiendo. Quien ganó
+  // el cinturón y lo perdió no devuelve lo que cobró de campeón: cada título
+  // ganado cuenta dos noches a la bolsa del campeón.
+  final int deArriba = min(peleas, f.rank <= 15 ? 12 : 6);
+  final int titulos = max(f.titleWins, f.history.where((r) => r.porTitulo && r.result == 'W').length);
+  final int deCampeon = f.rank == 0 ? deArriba : min(deArriba, titulos * 2);
+  final double bolsas =
+      (deCampeon * campeon + (deArriba - deCampeon) * arriba + (peleas - deArriba) * abajo) * 0.4;
+  // Las marcas: solo el carisma de verdad vende (ropa, bebidas, cine); con
+  // 99, cuatro veces lo de las bolsas, como quien tiene su propia marca.
+  final double carisma = ((f.charisma - 85) / 14).clamp(0.0, 1.0);
+  final double marcas = bolsas * carisma * carisma * 3 + min(f.socialMediaFollowers, 3000000) * 0.4;
+  // Lo que rinde lo ahorrado: un 4% al año desde los 27.
+  final double anos = (f.age - 27).clamp(0, 20).toDouble();
+  return ((bolsas + marcas) * pow(1.04, anos)).round();
 }
 
 /// Las ligas desde las que se puede estar en la lista: las que pagan de verdad.

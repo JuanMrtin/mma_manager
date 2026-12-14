@@ -18,6 +18,9 @@ import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/home_screen.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/main.dart';
+import 'package:mma_manager/world_sim.dart' show ligaDeEtiqueta;
+import 'package:mma_manager/widgets/kit.dart';
+import 'package:mma_manager/tutorial.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/noche.dart';
 import 'package:mma_manager/promotora_pro.dart';
@@ -86,6 +89,23 @@ Manager _promotor() {
   return m;
 }
 
+/// Mete en el establo a alguien del mundo, para la clase magistral.
+Fighter _otroEnElEstablo(Manager m) {
+  final Fighter f = m.mundo.firstWhere((x) => x.name != m.currentFighter.name && x.wins > 0);
+  f.initSubSkills();
+  f.potentialCap = 99;
+  m.companeros.add(f.name);
+  return f;
+}
+
+Manager _agente() {
+  final m = _mgr()..isRetired = true;
+  m.empezarComoManager();
+  final Fighter f = m.mundo.firstWhere((x) => x.wins > 0 && ligaDeEtiqueta(x.leagueTag) != null);
+  m.segundaVida!.agencia!.representados[f.name] = Representado(desde: mesAbsoluto(m.year, m.month))..satisfaccion = 50;
+  return m;
+}
+
 final GlobalKey _marco = GlobalKey();
 
 Future<void> _fuentes() async {
@@ -116,6 +136,16 @@ Future<void> _montar(WidgetTester t, Widget pantalla, String nombre) async {
     await t.pump(const Duration(milliseconds: 150));
   }
   await _captura(t, nombre);
+}
+
+/// Trae a la vista el botón de [clave] y espera a que la lista se pare.
+Future<void> _aLaVista(WidgetTester t, String clave) async {
+  final boton = find.byKey(Key(clave));
+  await t.scrollUntilVisible(boton, 200, scrollable: find.byType(Scrollable).first);
+  await t.pump(const Duration(milliseconds: 400));
+  expect(boton, findsOneWidget, reason: clave);
+  // El botón se pinta (en el tutorial guiado se queda vacío).
+  expect(find.descendant(of: boton, matching: find.byType(FilaLinea)), findsOneWidget, reason: clave);
 }
 
 Future<void> _captura(WidgetTester t, String nombre) async {
@@ -307,11 +337,17 @@ void main() {
         expect(find.byKey(const Key('campanaEnRedes')), findsOneWidget);
         await _captura(t, '${idioma}_2_marcas');
 
-        await _montar(t, HomeScreen(manager: _entrenador()..currentFighter.initSubSkills()), '${idioma}_3_entrenador');
+        final e = _entrenador()..currentFighter.initSubSkills();
+        _otroEnElEstablo(e);
+        await _montar(t, HomeScreen(manager: e), '${idioma}_3_entrenador');
         await t.tap(find.byIcon(Icons.fitness_center).last);
         await t.pump(const Duration(milliseconds: 600));
         expect(find.byKey(const Key('sesionExtra')), findsOneWidget);
         await _captura(t, '${idioma}_4_gimnasio');
+        await _aLaVista(t, 'marcaDelGimnasio');
+        await _aLaVista(t, 'comidaDeEquipo');
+        await _aLaVista(t, 'claseMagistral');
+        await _captura(t, '${idioma}_4b_gimnasio_marca_comida_y_clase');
 
         final m = _promotor();
         m.programarEvento(kTiposDeRecinto[0], kCiudades.firstWhere((c) => c.ciudad == 'Madrid'), 0, dias: 14);
@@ -320,11 +356,36 @@ void main() {
         await t.pump(const Duration(milliseconds: 600));
         expect(find.byKey(const Key('campanaDelEvento')), findsOneWidget);
         await _captura(t, '${idioma}_6_evento');
+        // El pase de la promotora esconde los anuncios: se salta.
+        Tutorial.instancia.saltar();
+        await t.tap(find.byKey(const Key('pagina-Hoy')));
+        for (int i = 0; i < 8; i++) {
+          await t.pump(const Duration(milliseconds: 250));
+        }
+        await _aLaVista(t, 'patrocinioDeLaNoche');
+        await _aLaVista(t, 'giraDePromocion');
+        await _aLaVista(t, 'galaBenefica');
+        await _captura(t, '${idioma}_6b_promotora_patrocinio_y_gira');
 
         final a = _mgr()..isRetired = true;
         a.empezarComoManager();
         a.viajarAOjear(kDestinosDeOjeo.first);
-        await _montar(t, DespuesScreen(manager: a), '${idioma}_7_agencia');
+        final Fighter cliente = a.mundo.firstWhere((x) => x.wins > 0 && ligaDeEtiqueta(x.leagueTag) != null);
+        a.segundaVida!.agencia!.representados[cliente.name] = Representado(desde: mesAbsoluto(a.year, a.month))
+          ..satisfaccion = 50;
+        await _montar(t, DespuesScreen(manager: a, rolInicial: Rol.agencia), '${idioma}_7_agencia');
+        await _aLaVista(t, 'cenaConClientes');
+        await _aLaVista(t, 'podcastDeAgencia');
+        await _aLaVista(t, 'rondaDeLlamadas');
+        await _captura(t, '${idioma}_7b_agencia_cena_y_podcast');
+
+        final c = _mgr()..isRetired = true;
+        c.empezarComoComentarista();
+        await _montar(t, DespuesScreen(manager: c, rolInicial: Rol.mesa), '${idioma}_8_mesa');
+        await _aLaVista(t, 'clipDeLaMesa');
+        await _aLaVista(t, 'invitadoEnOtroPrograma');
+        await _aLaVista(t, 'comidaConLaPromotora');
+        await _captura(t, '${idioma}_8b_mesa_clip');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 3));
       });
@@ -363,6 +424,123 @@ void main() {
       await t.tap(find.byType(BotonDeAnuncio));
       await t.pump();
       expect(cobrado, 1);
+    });
+  });
+
+  group('anuncios de los otros oficios: uno al mes cada uno', () {
+    test('entrenador: una marca en el gimnasio y la comida de equipo', () {
+      final m = _entrenador();
+      expect(m.puedesConseguirMarcaDelGimnasio, isTrue);
+      final int antes = m.money;
+      final int n = m.conseguirMarcaDelGimnasio();
+      expect(n, m.premioAnuncio);
+      expect(m.money, antes + n);
+      expect(m.puedesConseguirMarcaDelGimnasio, isFalse);
+      expect(m.conseguirMarcaDelGimnasio(), 0);
+
+      m.quimica = 50;
+      expect(m.hacerComidaDeEquipo(), kQuimicaPorComida);
+      expect(m.quimica, 50 + kQuimicaPorComida);
+      expect(m.puedesHacerComidaDeEquipo, isFalse);
+      m.pasarElMes();
+      expect(m.puedesHacerComidaDeEquipo, isTrue, reason: 'otro mes, otra comida');
+    });
+
+    test('promotora: patrocinador de la noche y gira de promoción', () {
+      final m = _promotor();
+      final p = m.segundaVida!.promotora!;
+      final int caja = p.caja;
+      expect(m.buscarPatrocinioDeLaNoche(), patrocinioPorAnuncio(50));
+      expect(p.caja, caja + patrocinioPorAnuncio(50));
+      expect(m.puedesBuscarPatrocinioDeLaNoche, isFalse);
+
+      final int fans = p.fans;
+      final int n = m.hacerGiraDePromocion();
+      expect(n, greaterThanOrEqualTo(300));
+      expect(p.fans, fans + n);
+      expect(m.puedesHacerGiraDePromocion, isFalse);
+    });
+
+    test('agencia: cena con los clientes y podcast', () {
+      final m = _agente();
+      final a = m.segundaVida!.agencia!;
+      expect(m.hacerCenaConClientes(), 1);
+      expect(a.representados.values.single.satisfaccion, 50 + kSatisfaccionPorCena);
+      expect(m.puedesHacerCenaConClientes, isFalse);
+
+      a.fama = 40;
+      expect(m.irAlPodcast(), kFamaPorPodcast);
+      expect(a.fama, 40 + kFamaPorPodcast);
+      expect(m.puedesIrAlPodcast, isFalse);
+    });
+
+    test('mesa: la narración viral sube la credibilidad', () {
+      final m = _mgr()..isRetired = true;
+      m.empezarComoComentarista();
+      final mesa = m.segundaVida!.mesa!..credibilidad = 50;
+      expect(m.hacerViralTuNarracion(), kCredibilidadPorClip);
+      expect(mesa.credibilidad, 50 + kCredibilidadPorClip);
+      expect(m.puedesHacerViralTuNarracion, isFalse);
+    });
+
+    test('entrenador: la clase magistral sube a uno del establo, no al principal', () {
+      final m = _entrenador();
+      // Los que ya estaban, sin nada que subir: así solo puede tocarle al nuevo.
+      for (final f in m.equipo) {
+        f.potentialCap = 1;
+      }
+      expect(m.puedesDarClaseMagistral, isFalse, reason: 'nadie del establo puede subir');
+      final Fighter otro = _otroEnElEstablo(m);
+      final int antes = otro.subSkills.values.fold(0, (a, b) => a + b);
+      final r = m.darClaseMagistral(rng: Random(1))!;
+      expect(r.quien, otro.name);
+      expect(otro.subSkills.values.fold(0, (a, b) => a + b), antes + 1);
+      expect(m.puedesDarClaseMagistral, isFalse);
+    });
+
+    test('promotora: la gala benéfica da prestigio', () {
+      final m = _promotor();
+      expect(m.hacerGalaBenefica(), kPrestigioPorGala);
+      expect(m.segundaVida!.promotora!.prestigio, 50 + kPrestigioPorGala);
+      expect(m.puedesHacerGalaBenefica, isFalse);
+    });
+
+    test('agencia: la ronda de llamadas mejora la relación con las promotoras de tus clientes', () {
+      final m = _agente();
+      final String acr = ligaDeEtiqueta(m.delMundo(m.segundaVida!.agencia!.representados.keys.single)!.leagueTag)!;
+      final int antes = m.relacionCon(acr);
+      expect(m.hacerRondaDeLlamadas(), 1);
+      expect(m.relacionCon(acr), (antes + kRelacionPorLlamadas).clamp(0, 100));
+      expect(m.puedesHacerRondaDeLlamadas, isFalse);
+    });
+
+    test('mesa: invitado en otro programa y comida con la promotora', () {
+      final m = _mgr()..isRetired = true;
+      m.empezarComoComentarista();
+      final mesa = m.segundaVida!.mesa!..relacion = 50;
+      final int dinero = m.money;
+      expect(m.irDeInvitado(), mesa.sueldo);
+      expect(m.money, dinero + mesa.sueldo);
+      expect(m.puedesIrDeInvitado, isFalse);
+      expect(m.comerConLaPromotora(), kRelacionPorComidaDeMesa);
+      expect(mesa.relacion, 50 + kRelacionPorComidaDeMesa);
+      expect(m.puedesComerConLaPromotora, isFalse);
+    });
+
+    test('sin el oficio no sale ninguno', () {
+      final m = _mgr();
+      expect(m.puedesConseguirMarcaDelGimnasio, isFalse);
+      expect(m.puedesHacerComidaDeEquipo, isFalse);
+      expect(m.puedesBuscarPatrocinioDeLaNoche, isFalse);
+      expect(m.puedesHacerGiraDePromocion, isFalse);
+      expect(m.puedesHacerCenaConClientes, isFalse);
+      expect(m.puedesIrAlPodcast, isFalse);
+      expect(m.puedesHacerViralTuNarracion, isFalse);
+      expect(m.puedesDarClaseMagistral, isFalse);
+      expect(m.puedesHacerGalaBenefica, isFalse);
+      expect(m.puedesHacerRondaDeLlamadas, isFalse);
+      expect(m.puedesIrDeInvitado, isFalse);
+      expect(m.puedesComerConLaPromotora, isFalse);
     });
   });
 }

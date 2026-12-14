@@ -38,4 +38,11 @@ const List<NovedadDeLaBase> kNovedadesDeLaBase = [
     ],
     mudanzas: {'Enrique Marinas': 'WOW'},
   ),
+  // Los treinta españoles del jugador (diciembre de 2026): Gabriel Gómez entra
+  // en la AFL; Jonathan García pelea en la AFL y David Mora en la PFL.
+  NovedadDeLaBase(
+    'espanoles-2026-12',
+    altas: ['Gabriel Gomar'],
+    mudanzas: {'Jonathan Garcés': 'AFL', 'David Moraes': 'PFC'},
+  ),
 ];

@@ -22,7 +22,9 @@ Manager _m() {
     ..isProfessional = true
     ..currentLeague = availableLeagues.firstWhere((l) => l.acronym == 'AFL')
     ..fightsLeftOnContract = 5
-    ..currentContractPurse = 10000;
+    // Una bolsa de la AFL de verdad: con 10.000 (doce veces su base) la
+    // revancha chocaba con el techo de la liga y no podía pagar más.
+    ..currentContractPurse = 1000;
   m.currentLeagueOffer = null;
   return m;
 }

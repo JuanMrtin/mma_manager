@@ -1,0 +1,197 @@
+# Anuncios con recompensa de los otros oficios (diciembre de 2026): entrenador,
+# promotora, agencia y mesa de comentaristas.
+
+ES: Una marca en tu gimnasio
+EN: A sponsor for your gym
+PT: Uma marca na sua academia
+
+ES: Una marca de material pone su logo en tus paredes y en las camisetas del equipo. Una vez al mes.
+EN: A gear brand puts its logo on your walls and on the team's shirts. Once a month.
+PT: Uma marca de equipamentos coloca o logo nas suas paredes e nas camisetas da equipe. Uma vez por mês.
+
+ES: Comida de equipo
+EN: Team meal
+PT: Almoço da equipe
+
+ES: Invitas a todo el vestuario a comer: se habla de algo más que de peleas y el grupo se une. Una vez al mes.
+EN: You take the whole locker room out to eat: they talk about more than fights and the group bonds. Once a month.
+PT: Você leva todo o vestiário para comer: falam de algo além de lutas e o grupo se une. Uma vez por mês.
+
+ES: de química
+EN: chemistry
+PT: de química
+
+ES: +{0} de química
+EN: +{0} chemistry
+PT: +{0} de química
+
+ES: Tu narración, viral
+EN: Your call goes viral
+PT: Sua narração viraliza
+
+ES: Un clip de tu mejor narración da la vuelta a las redes: más gente se fía de lo que dices. Una vez al mes.
+EN: A clip of your best call goes around social media: more people trust what you say. Once a month.
+PT: Um clipe da sua melhor narração roda as redes: mais gente confia no que você diz. Uma vez por mês.
+
+ES: de credibilidad
+EN: credibility
+PT: de credibilidade
+
+ES: +{0} de credibilidad
+EN: +{0} credibility
+PT: +{0} de credibilidade
+
+ES: Patrocinador de la noche
+EN: Sponsor of the night
+PT: Patrocinador da noite
+
+ES: Una marca pone su nombre en tu próximo evento: el dinero va a la caja de la promotora. Paga más cuanto más prestigio tienes. Una vez al mes.
+EN: A brand puts its name on your next event: the money goes to the promotion's coffers. It pays more the more prestige you have. Once a month.
+PT: Uma marca coloca o nome no seu próximo evento: o dinheiro vai para o caixa da promotora. Paga mais quanto mais prestígio você tem. Uma vez por mês.
+
+ES: a la caja
+EN: to the coffers
+PT: para o caixa
+
+ES: +{0} a la caja
+EN: +{0} to the coffers
+PT: +{0} para o caixa
+
+ES: Gira de promoción
+EN: Promo tour
+PT: Turnê de divulgação
+
+ES: Tus peleadores recorren la ciudad: carteles, firmas y entrevistas en la radio. Más aficionados para tu promotora. Una vez al mes.
+EN: Your fighters tour the city: posters, signings and radio interviews. More fans for your promotion. Once a month.
+PT: Seus lutadores percorrem a cidade: cartazes, autógrafos e entrevistas na rádio. Mais fãs para sua promotora. Uma vez por mês.
+
+ES: +{0} aficionados
+EN: +{0} fans
+PT: +{0} fãs
+
+ES: Cena con tus clientes
+EN: Dinner with your clients
+PT: Jantar com seus clientes
+
+ES: Invitas a cenar a todos los que representas: se sienten cuidados y se quejan menos. Una vez al mes.
+EN: You take everyone you represent out to dinner: they feel looked after and complain less. Once a month.
+PT: Você leva para jantar todos que representa: eles se sentem cuidados e reclamam menos. Uma vez por mês.
+
+ES: de contento a cada uno
+EN: happiness for each one
+PT: de satisfação para cada um
+
+ES: +{0} de contento a cada uno
+EN: +{0} happiness for each one
+PT: +{0} de satisfação para cada um
+
+ES: Entrevista en un podcast
+EN: Podcast interview
+PT: Entrevista em um podcast
+
+ES: Te sientas en un podcast de MMA a contar cómo llevas a tus peleadores. Tu agencia gana nombre y más peleadores querrán firmar contigo. Una vez al mes.
+EN: You sit down on an MMA podcast to talk about how you manage your fighters. Your agency gains a name and more fighters will want to sign with you. Once a month.
+PT: Você participa de um podcast de MMA para contar como cuida dos seus lutadores. Sua agência ganha nome e mais lutadores vão querer assinar com você. Uma vez por mês.
+
+ES: de nombre
+EN: reputation
+PT: de nome
+
+ES: +{0} de nombre
+EN: +{0} reputation
+PT: +{0} de nome
+
+ES: seguimiento iOS: {0}
+EN: iOS tracking: {0}
+PT: rastreamento iOS: {0}
+
+# Cinco más: clase magistral, gala benéfica, ronda de llamadas, invitado en
+# otro programa y comida con la promotora.
+
+ES: Clase magistral
+EN: Masterclass
+PT: Aula magna
+
+ES: Una clase solo para el resto de tu establo: uno de ellos sube un punto en algo que aún puede mejorar. Una vez al mes.
+EN: A class just for the rest of your stable: one of them gains a point in something they can still improve. Once a month.
+PT: Uma aula só para o resto do seu time: um deles sobe um ponto em algo que ainda pode melhorar. Uma vez por mês.
+
+ES: +1 a uno de tu establo
+EN: +1 for someone in your stable
+PT: +1 para alguém do seu time
+
+ES: Tus peleadores firman guantes y entrenan con niños del barrio para una buena causa. La prensa lo cuenta y tu promotora gana prestigio. Una vez al mes.
+EN: Your fighters sign gloves and train with local kids for a good cause. The press covers it and your promotion gains prestige. Once a month.
+PT: Seus lutadores autografam luvas e treinam com crianças do bairro por uma boa causa. A imprensa conta e sua promotora ganha prestígio. Uma vez por mês.
+
+ES: {0} organiza una gala benéfica con sus peleadores.
+EN: {0} holds a charity gala with its fighters.
+PT: {0} organiza uma gala beneficente com seus lutadores.
+
+ES: Ronda de llamadas
+EN: Round of calls
+PT: Rodada de ligações
+
+ES: Una mañana al teléfono con los matchmakers de las promotoras de tus clientes. Con mejor relación, mejores bolsas. Una vez al mes.
+EN: A morning on the phone with the matchmakers of your clients' promotions. Better relations, better purses. Once a month.
+PT: Uma manhã ao telefone com os matchmakers das promotoras dos seus clientes. Com melhor relação, melhores bolsas. Uma vez por mês.
+
+ES: con cada promotora
+EN: with each promotion
+PT: com cada promotora
+
+ES: +{0} con cada promotora
+EN: +{0} with each promotion
+PT: +{0} com cada promotora
+
+ES: Invitado en otro programa
+EN: Guest on another show
+PT: Convidado em outro programa
+
+ES: Otro programa de deportes te quiere de invitado para analizar la semana. Cobras lo mismo que por un evento. Una vez al mes.
+EN: Another sports show wants you as a guest to break down the week. You earn the same as for an event. Once a month.
+PT: Outro programa de esportes quer você como convidado para analisar a semana. Você recebe o mesmo que por um evento. Uma vez por mês.
+
+ES: Comida con la promotora
+EN: Lunch with the promotion
+PT: Almoço com a promotora
+
+ES: Comes con la gente de la promotora que retransmites: se fían de ti y te dan mejores noches. Una vez al mes.
+EN: You have lunch with the people of the promotion you call: they trust you and give you better nights. Once a month.
+PT: Você almoça com o pessoal da promotora que você narra: confiam em você e te dão noites melhores. Uma vez por mês.
+
+ES: con la promotora
+EN: with the promotion
+PT: com a promotora
+
+ES: +{0} con la promotora
+EN: +{0} with the promotion
+PT: +{0} com a promotora
+
+ES: +{0} de prestigio
+EN: +{0} prestige
+PT: +{0} de prestígio
+
+# El título vacante con el que empieza el mundo (wélter de Cage Warlords).
+
+ES: {0} anuncia la pelea por el cinturón vacante del peso wélter: {1} contra {2}, en junio.
+EN: {0} announces the fight for the vacant welterweight belt: {1} against {2}, in June.
+PT: {0} anuncia a luta pelo cinturão vago do peso meio-médio: {1} contra {2}, em junho.
+
+ES: {0} gana a {1} y es el nuevo campeón wélter de {2}.
+EN: {0} beats {1} and is the new {2} welterweight champion.
+PT: {0} vence {1} e é o novo campeão meio-médio do {2}.
+
+# Nombres de lib/novedades_base.dart (no se traducen).
+
+ES: Gabriel Gomar
+EN: Gabriel Gomar
+PT: Gabriel Gomar
+
+ES: Jonathan Garcés
+EN: Jonathan Garcés
+PT: Jonathan Garcés
+
+ES: David Moraes
+EN: David Moraes
+PT: David Moraes

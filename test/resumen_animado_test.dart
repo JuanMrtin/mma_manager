@@ -67,6 +67,17 @@ Future<void> _montar(WidgetTester t,
 }
 
 void main() {
+  test('en el boxeo, los vídeos solo tienen puños: ni patadas, ni rodillas, ni codos', () {
+    for (final tipo in TipoDeMomento.values) {
+      for (final arma in [null, ...ArmaDeFinal.values]) {
+        final Set<String> partes = ResumenAnimado.partesQuePegan(tipo, arma: arma, soloPunos: true);
+        expect(partes.difference({'manoD', 'manoT'}), isEmpty, reason: '${tipo.name} con ${arma?.name}: $partes');
+      }
+    }
+    // En MMA sí: la paliza lleva su patada.
+    expect(ResumenAnimado.partesQuePegan(TipoDeMomento.paliza), contains('pieT'));
+  });
+
   setUpAll(_fuentes);
 
   testWidgets('avanza solo momento a momento y se pinta sin desbordar', (t) async {

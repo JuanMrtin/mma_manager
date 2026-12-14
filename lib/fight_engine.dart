@@ -517,6 +517,9 @@ class FightEngine {
   /// Solo puños: el boxeo de verdad, no el kickboxing.
   bool get _soloPunos => boxeo && !kick;
 
+  /// Boxeo: solo puños (también en los vídeos de los momentos).
+  bool get soloPunos => _soloPunos;
+
   /// Minutos de cada asalto: cinco en MMA, tres en boxeo.
   int get minutosPorAsalto => boxeo ? 3 : 5;
 

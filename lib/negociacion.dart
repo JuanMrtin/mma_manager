@@ -321,13 +321,15 @@ Topes topesDe(Mesa m) {
   // Por firmar se paga a quien tiene a otras promotoras detrás: un fichaje
   // con palanca, o una renovación con mucha.
   final int prima = m.fichaje
-      ? primaBase + (a.total * (lev - 0.35).clamp(0.0, 1.0) * 1.2).round()
-      : primaBase + (a.total * (lev - 0.6).clamp(0.0, 1.0) * 1.0).round();
+      ? primaBase + (a.total * (lev - 0.35).clamp(0.0, 1.0) * 0.8).round()
+      : primaBase + (a.total * (lev - 0.6).clamp(0.0, 1.0) * 0.6).round();
   return Topes(
-    bolsa: min((a.bolsa * (1 + lev * 0.6)).round(), m.techoTotal),
-    bonus: (a.bonus * (1 + lev * 0.8)).round(),
+    // Menos margen que antes (era 0,6 y 0,8): las promotoras no se dejan
+    // subir tanto de golpe.
+    bolsa: min((a.bolsa * (1 + lev * 0.35)).round(), m.techoTotal),
+    bonus: (a.bonus * (1 + lev * 0.45)).round(),
     prima: m.puedenLevantarse ? prima : 0,
-    escalada: min(25, a.escalada + (lev * 10).round()),
+    escalada: min(20, a.escalada + (lev * 6).round()),
     // Menos peleas es llegar antes a ser libre: eso lo da la palanca. Más
     // peleas a un prospecto barato las firman encantados; a uno caro, no.
     peleasMin: max(1, a.peleas - (lev * 3).round()),

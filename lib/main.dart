@@ -3032,7 +3032,7 @@ class _FightScreenState extends State<FightScreen>
           tipo != TipoDeMomento.intercambio && !(widget.kick && (tipo == TipoDeMomento.clinch || tipo == TipoDeMomento.patadas))) {
         continue;
       }
-      await ResumenAnimado.tenerListo([_video(asalto, tipo, 1)], vivo: vivo);
+      await ResumenAnimado.tenerListo([_video(asalto, tipo, 1)], vivo: vivo, soloPunos: _soloPunos);
     }
   }
 
@@ -3341,7 +3341,8 @@ class _FightScreenState extends State<FightScreen>
     final ArmaDeFinal? arma = isFinish ? engine.armaDelFinal : null;
     Future<void> listo;
     try {
-      listo = ResumenAnimado.tenerListo([video], arma: arma, vivo: AppMotion.of(context, AppMotion.slow) != Duration.zero);
+      listo = ResumenAnimado.tenerListo([video],
+          arma: arma, vivo: AppMotion.of(context, AppMotion.slow) != Duration.zero, soloPunos: _soloPunos);
     } catch (_) {
       listo = Future<void>.value();
     }
@@ -3382,6 +3383,7 @@ class _FightScreenState extends State<FightScreen>
             rival: widget.opponentFighter.name,
             arma: arma,
             avance: _avanceDe(video.tipo),
+            soloPunos: _soloPunos,
             // En automático, la pelea no espera a que se cierre.
             cerrarSolo: _autoModo > 0,
           ),
@@ -3408,6 +3410,9 @@ class _FightScreenState extends State<FightScreen>
   /// asaltos: antes (uno por asalto, sin derribos) 1,4-2 vídeos; ahora unos 3
   /// jugando a mano y 2,4-2,7 en automático. Una decisión no: se lee en las
   /// tarjetas.
+  /// Boxeo (no kickboxing): en los vídeos, solo puños.
+  bool get _soloPunos => widget.boxeo && !widget.kick;
+
   MomentoClave? _momentoParaVideo({
     required bool isFinish,
     required bool isKnock,

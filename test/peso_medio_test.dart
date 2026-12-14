@@ -66,7 +66,8 @@ void main() {
     kEtiquetasPorLiga.forEach((liga, _) {
       final d = de(liga);
       if (d.isEmpty || liga == 'DWC') return;
-      expect(d.where((f) => f.rank == 0), hasLength(1), reason: liga);
+      // WOW, sin campeón: Hervías es #1 y sus títulos son amateurs (diciembre de 2026).
+      if (liga != 'WOW') expect(d.where((f) => f.rank == 0), hasLength(1), reason: liga);
       final puestos = d.where((f) => f.rank >= 1 && f.rank <= 15).map((f) => f.rank).toList()..sort();
       expect(puestos, List.generate(puestos.length, (i) => i + 1), reason: liga);
     });

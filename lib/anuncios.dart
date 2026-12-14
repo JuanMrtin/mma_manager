@@ -50,3 +50,32 @@ int seguidoresDeCampana(int tienes) => (tienes * 0.03).round().clamp(150, 40000)
 
 /// El público de más de una campaña del promotor.
 const double kPublicoPorCampana = 1.10;
+
+// ── Los otros oficios (diciembre de 2026) ──
+
+/// La química que sube una comida con el vestuario (entrenando).
+const int kQuimicaPorComida = 6;
+
+/// Lo que paga la marca que patrocina la próxima noche de tu promotora.
+int patrocinioPorAnuncio(int prestigio) => ((1500 + prestigio.clamp(0, 100) * 100) / 50).round() * 50;
+
+/// Los aficionados de más de una gira de promoción.
+int aficionadosDeGira(int tienes) => (tienes * 0.04).round().clamp(300, 50000);
+
+/// Lo que sube el contento de cada cliente tras una cena.
+const int kSatisfaccionPorCena = 8;
+
+/// El nombre que da a tu agencia una entrevista en un podcast.
+const int kFamaPorPodcast = 3;
+
+/// La credibilidad que da a tu mesa un clip viral.
+const int kCredibilidadPorClip = 4;
+
+/// El prestigio que da a tu promotora una gala benéfica.
+const int kPrestigioPorGala = 2;
+
+/// La relación que gana tu agencia con cada promotora tras una ronda de llamadas.
+const int kRelacionPorLlamadas = 3;
+
+/// La relación de la mesa con la promotora tras una comida.
+const int kRelacionPorComidaDeMesa = 5;

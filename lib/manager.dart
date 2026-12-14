@@ -1013,6 +1013,7 @@ Manager({
         leyendasRetiradas.insert(0, LeyendaRetirada(
           f.name, '${f.wins}-${f.losses}-${f.draws}', f.age, year,
           liga.isNotEmpty ? liga.first.name : '', f.rank == 0,
+          fortuna: _fortunaAlRetirarse(f),
         ));
       }
       if (notable && f.weightClass == peso && contados < 3) {
@@ -1022,7 +1023,14 @@ Manager({
       }
     }
     if (leyendasRetiradas.length > 300) {
-      leyendasRetiradas.removeRange(300, leyendasRetiradas.length);
+      // Las más ricas no se borran: siguen en la lista de los más ricos.
+      final Set<LeyendaRetirada> ricas = (leyendasRetiradas.where((l) => l.fortuna > 0).toList()
+            ..sort((x, y) => y.fortuna.compareTo(x.fortuna)))
+          .take(20)
+          .toSet();
+      for (int i = leyendasRetiradas.length - 1; i >= 0 && leyendasRetiradas.length > 300; i--) {
+        if (!ricas.contains(leyendasRetiradas[i])) leyendasRetiradas.removeAt(i);
+      }
     }
 
     for (final f in balance.fichados) {
@@ -1159,7 +1167,8 @@ Manager({
         // Si no hay campeón explícito (rank=0), promover al #1. Solo donde
         // hay cinturón: en una liga sin título el #1 sigue siendo el #1.
         // Quien acaba de perder el cinturón no lo recupera sin pelear.
-        if (ligaTieneTitulo(league) && !roster.any((f) => f.rank == 0) && toRank.isNotEmpty) {
+        if (ligaTieneTitulo(league) && !roster.any((f) => f.rank == 0) && toRank.isNotEmpty &&
+            !tituloVacanteDeSalidaPendiente(league.acronym, wc)) {
           final Fighter heredero =
               toRank.where((f) => !perdioPorElTituloHacePoco(f, year, month)).firstOrNull ?? toRank.first;
           toRank.remove(heredero);
@@ -1364,6 +1373,7 @@ Manager({
       // Coste de vida (escalonado y más realista); sin alquiler si la casa es tuya.
       apuntar('Coste de vida', -costeDeVida);
       _mesDelPatrimonio();
+      _mesDelTituloVacanteDeSalida();
       
       // Ingresos de todos los patrocinadores activos (escalan con reputación)
       apuntar('Patrocinios', (totalSponsorIncome * multiplicadorDeMarcas).round());
@@ -2126,8 +2136,16 @@ Manager({
       if (f.name == currentFighter.name) continue;
       final League? l = ligas[ligaDeEtiqueta(f.leagueTag)];
       if (l == null || l.basePurse < kBolsaParaLaLista) continue;
-      final int d = fortunaEstimada(f, l);
+      final int d = fortunaEstimada(f, l, techo: techoDeEstrella(l));
       if (d > 0) todas.add(Fortuna(f.name, d, l.siglas));
+    }
+    // Los retirados siguen en la lista, como McGregor o Khabib: con lo que
+    // tenían al irse, que les rinde un 3% al año.
+    final Set<String> vistos = {for (final x in todas) x.nombre};
+    for (final r in leyendasRetiradas) {
+      if (r.fortuna <= 0 || !vistos.add(r.nombre)) continue;
+      final League? l = availableLeagues.where((x) => x.name == r.liga).firstOrNull;
+      todas.add(Fortuna(r.nombre, (r.fortuna * pow(1.03, max(0, year - r.ano))).round(), l?.siglas ?? ''));
     }
     final int yo = patrimonioNeto;
     final String miLiga = currentLeague?.siglas ?? '';
@@ -2136,6 +2154,85 @@ Manager({
       ..sort((a, b) => b.dinero.compareTo(a.dinero));
     final int puesto = yo <= 0 ? 0 : todas.indexWhere((x) => x.tuya) + 1;
     return (todas.take(cuantos).toList(), puesto);
+  }
+
+  // ========================================================================
+  // --- EL TÍTULO VACANTE CON EL QUE EMPIEZA EL MUNDO ---
+  // ========================================================================
+
+  /// El wélter de Cage Warlords empieza sin campeón (diciembre de 2026): el
+  /// campeón subió a medio y Manuel del Valle (#1) espera pelear por el
+  /// cinturón vacante contra el #2. Aviso del jugador: "que cuando empiece el
+  /// juego esté así, disputando el cinturón con otro". Se anuncia el primer mes
+  /// y se pelea en [mes] del primer año; hasta entonces nadie lo hereda sin
+  /// pelear.
+  static const ({String liga, String peso, int anuncio, int mes}) kTituloVacanteDeSalida =
+      (liga: 'CWL', peso: 'Welterweight (170 lbs)', anuncio: 5, mes: 6);
+
+  /// Si el cinturón de [liga] en [peso] espera aún su pelea.
+  bool tituloVacanteDeSalidaPendiente(String liga, String peso) {
+    final t = kTituloVacanteDeSalida;
+    return liga == t.liga && peso == t.peso && year == kAnoBaseMundo && month < t.mes;
+  }
+
+  /// Los dos primeros del ranking (sin el jugador) y la liga, si la pelea sigue en pie.
+  (League, Fighter, Fighter)? _aspirantesAlTituloDeSalida() {
+    final t = kTituloVacanteDeSalida;
+    if (year != kAnoBaseMundo) return null;
+    final League? liga = availableLeagues.where((l) => l.acronym == t.liga).firstOrNull;
+    if (liga == null) return null;
+    final List<String> tags = kEtiquetasPorLiga[liga.acronym] ?? [liga.acronym];
+    final List<Fighter> suyos =
+        _globalFighters.where((f) => f.weightClass == t.peso && tags.contains(f.leagueTag)).toList();
+    if (suyos.any((f) => f.rank == 0)) return null;
+    final List<Fighter> aspirantes = suyos
+        .where((f) => f.name != currentFighter.name && f.rank >= 1 && f.rank <= 15)
+        .toList()
+      ..sort((a, b) => a.rank.compareTo(b.rank));
+    if (aspirantes.length < 2) return null;
+    return (liga, aspirantes[0], aspirantes[1]);
+  }
+
+  /// Cada mes del primer año: el anuncio y, llegado el mes, la pelea.
+  void _mesDelTituloVacanteDeSalida() {
+    final t = kTituloVacanteDeSalida;
+    if (year != kAnoBaseMundo || (month != t.anuncio && month != t.mes)) return;
+    final asp = _aspirantesAlTituloDeSalida();
+    if (asp == null) return;
+    final (League liga, Fighter a, Fighter b) = asp;
+    if (month == t.anuncio) {
+      _addSocialNews('${liga.name} anuncia la pelea por el cinturón vacante del peso wélter: '
+          '${a.name} contra ${b.name}, en junio.');
+      return;
+    }
+    final Random rng = Random();
+    final PeleaRapida pr = pelearRapido(a, b, rng, asaltos: 5, ano: year, mes: month);
+    final Fighter g = pr.ganaA ? a : b;
+    final Fighter p = pr.ganaA ? b : a;
+    g.wins++;
+    p.losses++;
+    _anotarPeleaNpc(g, p, liga, rng, titulo: true, metodo: pr.metodo, asalto: pr.asalto);
+    final List<String> tags = kEtiquetasPorLiga[liga.acronym] ?? [liga.acronym];
+    final List<Fighter> resto = _globalFighters
+        .where((f) => f.weightClass == t.peso && tags.contains(f.leagueTag) && f.rank >= 1 && f.rank <= 15 && f != g)
+        .toList()
+      ..sort((x, y) => x.rank.compareTo(y.rank));
+    g.rank = 0;
+    for (int i = 0; i < resto.length; i++) {
+      resto[i].rank = i + 1;
+    }
+    _nuevoCampeon('${liga.acronym}_${t.peso}',
+        LeagueChampion(liga.acronym, t.peso, g.name, monthWon: month, yearWon: year));
+    _leagueRosters.clear();
+    _mundoForzado = true;
+    _addSocialNews('${g.name} gana a ${p.name} y es el nuevo campeón wélter de ${liga.name}.');
+  }
+
+  /// Lo que se lleva quien se retira, para la lista de los más ricos.
+  int _fortunaAlRetirarse(Fighter f) {
+    final League? l = availableLeagues.where((x) => x.acronym == ligaDeEtiqueta(f.leagueTag)).firstOrNull;
+    if (l == null || l.basePurse < kBolsaParaLaLista) return 0;
+    return fortunaEstimada(f, l, techo: techoDeEstrella(l));
   }
 
   /// Cada mes: si entras en la lista (top 10) o llegas al uno, se cuenta.
@@ -3068,6 +3165,65 @@ Manager({
   static int techoDeBolsa(League l) =>
       l.basePurse * (l.prestige >= 82 ? 10 : (l.prestige >= 40 ? 5 : 3));
 
+  /// Lo más que cobra por pelea (bolsa y bonus) la mayor estrella de una
+  /// promotora, con todo: el extra de campeón, la revancha, la otra categoría.
+  /// El PPV y los bonos de la noche van aparte; la superpelea, un poco más. Aviso del jugador
+  /// (diciembre de 2026): "Topuria cobrará 3-4 millones por pelea, no mucho
+  /// más". Medido antes: las subidas se multiplicaban sin techo y una estrella
+  /// llegaba a cobrar miles de millones por pelea
+  /// (tool/sim/estrella_dinero_test.dart). La UFC real: Topuria, unos 3,5
+  /// millones con todo en la UFC 317; Makhachev, 200.000 fijos más el PPV.
+  static int techoDeEstrella(League l) {
+    if (l.acronym == 'UFA') return kTechoDeEstrellaUfa;
+    // Las demás, sobre el techo de renovación de siempre (`techoDeBolsa`): el
+    // extra de campeón (x2,5) y un 25% para la revancha o la otra categoría.
+    // Así la economía de abajo no cambia; la PFC queda en un millón y ONI en
+    // 875.000.
+    return (techoDeBolsa(l) * 2.5 * 1.25).round();
+  }
+
+  static const int kTechoDeEstrellaUfa = 3200000;
+
+  /// Lo que se lleva Hacienda (y el equipo de una estrella) de una noche de
+  /// mucho dinero: nada hasta 150.000, un 30% hasta el millón y un 40% de ahí
+  /// para arriba. Lo de abajo no lo toca: la economía del regional sigue
+  /// igual de justa. Una estrella real paga un 40-50% entre impuestos,
+  /// entrenadores y mánager; sin esto, una carrera de campeón acababa con
+  /// cientos de millones (tool/sim/estrella_dinero_test.dart).
+  static int impuestoDeEstrella(int ingreso) {
+    if (ingreso <= 150000) return 0;
+    final int medio = min(ingreso, 1000000) - 150000;
+    final int alto = max(0, ingreso - 1000000);
+    return (medio * 0.30 + alto * 0.40).round();
+  }
+
+  /// Lo más que se firma por pelea en un contrato: el techo de la estrella sin
+  /// el extra de campeón (x2,5), que se suma al programar cada pelea. Con
+  /// todo (subidas por victoria, contrato adelantado, cláusula y mesa).
+  static int techoDeContrato(League l) => redondearDinero(techoDeEstrella(l) / 2.5);
+
+  /// La bolsa de una pelea, sin pasar del techo de la liga.
+  int _bolsaDePelea(int bolsa, {bool superpelea = false}) {
+    final League? l = currentLeague;
+    if (l == null || l.basePurse <= 0) return bolsa;
+    return min(bolsa, (techoDeEstrella(l) * (superpelea ? 1.4 : 1.0)).round());
+  }
+
+  /// La bolsa de ahora y la del contrato, sin pasar del techo de la liga.
+  void _bolsaAlTecho() {
+    final League? l = currentLeague;
+    if (l == null || l.basePurse <= 0) return;
+    final int techo = techoDeContrato(l);
+    if (currentContractPurse > techo) currentContractPurse = techo;
+    final Contrato? c = contrato;
+    if (c != null && c.total > techo) {
+      final double k = techo / c.total;
+      c
+        ..bolsa = redondearDinero(c.bolsa * k)
+        ..bonus = redondearDinero(c.bonus * k);
+    }
+  }
+
   /// La bolsa con la que se calculan los pagos de una pelea fuera de contrato:
   /// la del contrato, o la de la liga si no hay.
   int get bolsaDeReferencia =>
@@ -3519,6 +3675,200 @@ Manager({
     return n;
   }
 
+  // Los otros oficios (diciembre de 2026). El jugador: "mete más bloques de
+  // anuncios para los demás modos, que casi que nada más hay en el modo
+  // peleador, del mismo estilo". Uno al mes cada uno y solo cuando sirve.
+
+  /// Entrenando: una marca de material pone su logo en tu gimnasio este mes.
+  /// Cobras lo mismo que un anuncio de dinero del peleador (media bolsa de la
+  /// liga). El seminario es otra cosa: se da sin anuncio, en el móvil.
+  bool get puedesConseguirMarcaDelGimnasio => entrenando && _sinCobrar('marcaGym');
+
+  int conseguirMarcaDelGimnasio() {
+    if (!puedesConseguirMarcaDelGimnasio) return 0;
+    final int n = premioAnuncio;
+    apuntar('Patrocinios', n);
+    _cobrada('marcaGym');
+    return n;
+  }
+
+  /// Entrenando: una comida con todo el vestuario. Sube la química.
+  bool get puedesHacerComidaDeEquipo => entrenando && _sinCobrar('comida') && quimica < 100;
+
+  int hacerComidaDeEquipo() {
+    if (!puedesHacerComidaDeEquipo) return 0;
+    final int antes = quimica;
+    quimica = (quimica + kQuimicaPorComida).clamp(0, 100);
+    _cobrada('comida');
+    return quimica - antes;
+  }
+
+  /// Promotora: una marca patrocina tu próxima noche. A la caja, según tu
+  /// prestigio.
+  int get patrocinioDeLaNoche => patrocinioPorAnuncio(_promo?.prestigio ?? 0);
+  bool get puedesBuscarPatrocinioDeLaNoche => _promo != null && _sinCobrar('patrocinioPromo');
+
+  int buscarPatrocinioDeLaNoche() {
+    if (!puedesBuscarPatrocinioDeLaNoche) return 0;
+    final Promotora p = _promo!;
+    final int n = patrocinioDeLaNoche;
+    p.apuntar(year, month, 'Patrocinios', n);
+    _cobrada('patrocinioPromo');
+    return n;
+  }
+
+  /// Promotora: una gira de promoción por la ciudad. Más aficionados.
+  bool get puedesHacerGiraDePromocion => _promo != null && _sinCobrar('giraPromo');
+
+  int hacerGiraDePromocion() {
+    if (!puedesHacerGiraDePromocion) return 0;
+    final Promotora p = _promo!;
+    final int n = aficionadosDeGira(p.fans);
+    p.fans += n;
+    _cobrada('giraPromo');
+    return n;
+  }
+
+  /// Agencia: una cena con tus clientes. Todos un poco más contentos.
+  bool get puedesHacerCenaConClientes =>
+      _agencia != null &&
+      _sinCobrar('cenaClientes') &&
+      _agencia!.representados.values.any((r) => r.satisfaccion < 100);
+
+  int hacerCenaConClientes() {
+    if (!puedesHacerCenaConClientes) return 0;
+    final Agencia a = _agencia!;
+    for (final r in a.representados.values) {
+      r.satisfaccion = (r.satisfaccion + kSatisfaccionPorCena).clamp(0, 100);
+    }
+    _cobrada('cenaClientes');
+    return a.representados.length;
+  }
+
+  /// Agencia: te entrevistan en un podcast. Más nombre.
+  bool get puedesIrAlPodcast => _agencia != null && _sinCobrar('podcast') && _agencia!.fama < 100;
+
+  int irAlPodcast() {
+    if (!puedesIrAlPodcast) return 0;
+    final Agencia a = _agencia!;
+    final int antes = a.fama;
+    a.fama = (a.fama + kFamaPorPodcast).clamp(0, 100);
+    _cobrada('podcast');
+    return a.fama - antes;
+  }
+
+  /// La mesa: un clip de tu narración se hace viral. Más credibilidad.
+  bool get puedesHacerViralTuNarracion {
+    final MesaDeComentarista? mesa = segundaVida?.mesa;
+    return mesa != null && mesa.activa && mesa.credibilidad < 100 && _sinCobrar('clipMesa');
+  }
+
+  int hacerViralTuNarracion() {
+    if (!puedesHacerViralTuNarracion) return 0;
+    final MesaDeComentarista mesa = segundaVida!.mesa!;
+    final int antes = mesa.credibilidad;
+    mesa.credibilidad = (mesa.credibilidad + kCredibilidadPorClip).clamp(0, 100);
+    _cobrada('clipMesa');
+    return mesa.credibilidad - antes;
+  }
+
+  // Cinco más (diciembre de 2026). El jugador: "incluye más anuncios
+  // opcionales de este estilo". Mismo criterio: uno al mes y solo si sirve.
+
+  /// Entrenando: los de tu establo que aún pueden subir algo (sin el principal,
+  /// que tiene su sesión extra).
+  List<Fighter> get _paraClaseMagistral => [
+        for (final f in equipo)
+          if (f.name != currentFighter.name && f.subSkills.values.any((v) => v < f.potentialCap)) f,
+      ];
+
+  bool get puedesDarClaseMagistral => entrenando && _sinCobrar('claseMagistral') && _paraClaseMagistral.isNotEmpty;
+
+  /// Una clase magistral para el resto del establo: uno de ellos sube un punto.
+  /// Devuelve quién y en qué, o null.
+  ({String quien, String que})? darClaseMagistral({Random? rng}) {
+    if (!puedesDarClaseMagistral) return null;
+    final Random r = rng ?? Random();
+    final List<Fighter> l = _paraClaseMagistral;
+    final Fighter f = l[r.nextInt(l.length)];
+    final List<String> suben = [
+      for (final e in f.subSkills.entries)
+        if (e.value < f.potentialCap) e.key,
+    ];
+    final String k = suben[r.nextInt(suben.length)];
+    f.subSkills[k] = (f.subSkills[k]! + 1).clamp(1, 100);
+    f.syncStatsFromSubSkills();
+    _cobrada('claseMagistral');
+    return (quien: f.name, que: k);
+  }
+
+  /// Promotora: una gala benéfica con tus peleadores. Más prestigio.
+  bool get puedesHacerGalaBenefica =>
+      _promo != null && _sinCobrar('galaBenefica') && _promo!.prestigio < kPrestigioMaximo;
+
+  int hacerGalaBenefica() {
+    if (!puedesHacerGalaBenefica) return 0;
+    final Promotora p = _promo!;
+    final int antes = p.prestigio;
+    p.prestigio = (p.prestigio + kPrestigioPorGala).clamp(0, kPrestigioMaximo);
+    _cobrada('galaBenefica');
+    _addSocialNews('${p.nombre} organiza una gala benéfica con sus peleadores.');
+    return p.prestigio - antes;
+  }
+
+  /// Agencia: las promotoras en las que pelean tus clientes.
+  Set<String> get _ligasDeTusClientes => {
+        for (final n in _agencia?.representados.keys ?? const <String>[])
+          if (delMundo(n) case final Fighter f)
+            if (ligaDeEtiqueta(f.leagueTag) case final String acr) acr,
+      };
+
+  bool get puedesHacerRondaDeLlamadas =>
+      _agencia != null &&
+      _sinCobrar('rondaLlamadas') &&
+      _ligasDeTusClientes.any((acr) => relacionCon(acr) < 100);
+
+  /// Una ronda de llamadas a las promotoras de tus clientes: mejor relación con
+  /// todas. Devuelve con cuántas.
+  int hacerRondaDeLlamadas() {
+    if (!puedesHacerRondaDeLlamadas) return 0;
+    final Set<String> ligas = _ligasDeTusClientes;
+    for (final acr in ligas) {
+      _moverRelacion(acr, kRelacionPorLlamadas);
+    }
+    _cobrada('rondaLlamadas');
+    return ligas.length;
+  }
+
+  /// La mesa: te invitan a otro programa. Cobras lo de un evento más.
+  bool get puedesIrDeInvitado {
+    final MesaDeComentarista? mesa = segundaVida?.mesa;
+    return mesa != null && mesa.activa && mesa.sueldo > 0 && _sinCobrar('invitadoMesa');
+  }
+
+  int irDeInvitado() {
+    if (!puedesIrDeInvitado) return 0;
+    final int n = segundaVida!.mesa!.sueldo;
+    _bolsillo('Comentarista', n);
+    _cobrada('invitadoMesa');
+    return n;
+  }
+
+  /// La mesa: una comida con la gente de la promotora. Mejor relación.
+  bool get puedesComerConLaPromotora {
+    final MesaDeComentarista? mesa = segundaVida?.mesa;
+    return mesa != null && mesa.activa && mesa.relacion < 100 && _sinCobrar('comidaMesa');
+  }
+
+  int comerConLaPromotora() {
+    if (!puedesComerConLaPromotora) return 0;
+    final MesaDeComentarista mesa = segundaVida!.mesa!;
+    final int antes = mesa.relacion;
+    mesa.relacion = (mesa.relacion + kRelacionPorComidaDeMesa).clamp(0, 100);
+    _cobrada('comidaMesa');
+    return mesa.relacion - antes;
+  }
+
   /// El rescate por deuda deja la cuenta en positivo, con lo justo para
   /// seguir. Antes daba 10.000-50.000 según la reputación: endeudarse salía a
   /// cuenta.
@@ -3790,7 +4140,7 @@ Manager({
     final f = _fechaDentroDe(7 + rng.nextInt(5));
     int bolsa = currentContractPurse;
     if (currentFighter.rank == 0) bolsa = (bolsa * 2.5).toInt();
-    bolsa = (bolsa * 1.2 / 50).round() * 50;
+    bolsa = _bolsaDePelea((bolsa * 1.2 / 50).round() * 50);
     return FightOffer(rival, f.$1, f.$2, f.$3, bolsa, sede: _sedeNueva(liga, rng), pocoAviso: true);
   }
 
@@ -5246,7 +5596,8 @@ Manager({
     gimnasio.remove(nombre);
     _globalFighters.removeWhere((x) => identical(x, f));
     _leagueRosters.clear();
-    leyendasRetiradas.insert(0, LeyendaRetirada(f.name, '${f.wins}-${f.losses}-${f.draws}', f.age, year, liga, f.titleWins > 0));
+    leyendasRetiradas.insert(0, LeyendaRetirada(f.name, '${f.wins}-${f.losses}-${f.draws}', f.age, year, liga, f.titleWins > 0,
+        fortuna: _fortunaAlRetirarse(f)));
     _quizaEntraEnTuEscuela(f);
     _apuntarParte('$nombre cuelga los guantes por consejo tuyo.');
     _addSocialNews('$nombre se retira a los ${f.age} años con ${f.wins}-${f.losses}. Lo anuncia junto a su entrenador.');
@@ -14841,7 +15192,8 @@ Manager({
     _globalFighters.removeWhere((x) => identical(x, r));
     _leagueRosters.clear();
     leyendasRetiradas.insert(
-        0, LeyendaRetirada(r.name, '${r.wins}-${r.losses}-${r.draws}', r.age, year, liga, r.titleWins > 0));
+        0, LeyendaRetirada(r.name, '${r.wins}-${r.losses}-${r.draws}', r.age, year, liga, r.titleWins > 0,
+            fortuna: _fortunaAlRetirarse(r)));
     _addSocialNews('${r.name} anuncia su retirada en la misma jaula, a los ${r.age} años, tras perder con '
         '${currentFighter.name}. Se va con ${r.wins}-${r.losses}.');
     if (r.wins >= 15 || r.titleWins > 0) {
@@ -15759,7 +16111,8 @@ Manager({
     if (anticipadoOfrecido) return;
     anticipadoOfrecido = true;
     final int peleas = 4;
-    final int bolsa = redondearDinero(currentContractPurse * (f.rank == 0 ? 1.5 : (f.rank <= 5 ? 1.4 : 1.25)));
+    final int bolsa = min(techoDeContrato(liga),
+        redondearDinero(currentContractPurse * (f.rank == 0 ? 1.5 : (f.rank <= 5 ? 1.4 : 1.25))));
     currentLeagueOffer = LeagueOffer(liga, peleas, bolsa, isRenewal: true, anticipada: true);
     _addSocialNews('La UFA quiere atar a ${currentFighter.name}: le ofrece un contrato nuevo antes de tiempo, '
         '$peleas peleas a \$$bolsa por pelea si gana. Si no lo firma, sigue con el suyo.');
@@ -16121,6 +16474,7 @@ Manager({
     }
 
     // El campeón que ya ha defendido puede recibir la superpelea.
+    finalPurse = _bolsaDePelea(finalPurse);
     final FightOffer? superpelea = _quizaSuperpelea(tWeek, tMonth, tYear, finalPurse, rng);
     if (superpelea != null) {
       currentOffer = superpelea;
@@ -16184,7 +16538,7 @@ Manager({
     if (defensas < 1 || rng.nextInt(100) >= 18) return null;
     final (Fighter, League)? otro = _otroCampeon();
     if (otro == null) return null;
-    return FightOffer(otro.$1, w, mo, y, (bolsa * 1.6 / 50).round() * 50, sede: _sedeNueva(liga, rng))
+    return FightOffer(otro.$1, w, mo, y, _bolsaDePelea((bolsa * 1.6 / 50).round() * 50, superpelea: true), sede: _sedeNueva(liga, rng))
       ..superpelea = true
       ..rivalLiga = otro.$2.siglas;
   }
@@ -16949,6 +17303,7 @@ Manager({
       fightsLeftOnContract = currentLeagueOffer!.fights;
       contractSize = currentLeagueOffer!.fights;
       currentContractPurse = currentLeagueOffer!.purse;
+      _bolsaAlTecho();
       rejectedFights = 0;
 
       if (currentContractPurse == 0 && !isProfessional) {
@@ -17183,8 +17538,10 @@ Manager({
 
   /// Lo que puede llegar a pagar por pelea una liga, tengas la palanca que
   /// tengas: un club pequeño no puede pagar lo que la UFA.
+  // Lo que se puede sacar de más en la mesa sobre lo que te ofrecen. Era 2,0 en
+  // la UFA: "me deja subirle 2 millones del tirón" (diciembre de 2026).
   static double _factorDeTecho(League l) =>
-      l.prestige >= 95 ? 2.0 : (l.prestige >= 72 ? 1.7 : (l.prestige >= kPrestigioNoRegional ? 1.45 : 1.25));
+      l.prestige >= 95 ? 1.35 : (l.prestige >= 72 ? 1.3 : (l.prestige >= kPrestigioNoRegional ? 1.3 : 1.2));
 
   /// Tu poder en la mesa con [o], y de dónde sale.
   Palanca palancaPara(LeagueOffer o) {
@@ -17258,7 +17615,7 @@ Manager({
   Mesa mesaDe(LeagueOffer o) => o.mesa ??= Mesa(
         apertura: aperturaDe(o),
         palanca: palancaPara(o).valor,
-        techoTotal: redondearDinero(o.purse * _factorDeTecho(o.league)),
+        techoTotal: min(max(o.purse, techoDeContrato(o.league)), redondearDinero(o.purse * _factorDeTecho(o.league))),
         humor: o.isFirstPro ? 60 : (o.isRenewal ? (40 + promoterSatisfaction ~/ 2).clamp(30, 85) : 70),
         maxRondas: o.isFirstPro ? 3 : 4,
         puedenLevantarse: !o.isFirstPro,
@@ -18174,6 +18531,11 @@ Manager({
   Fighter? _resolverCorona(League league, List<Fighter> roster) {
     if (roster.isEmpty) return null;
     final String key = '${league.acronym}_${currentFighter.weightClass}';
+    // El cinturón vacante con el que empieza el mundo se gana peleando.
+    if (tituloVacanteDeSalidaPendiente(league.acronym, currentFighter.weightClass) &&
+        !roster.any((f) => f.rank == 0)) {
+      return null;
+    }
 
     final String? registrado = leagueChampions[key]?.fighterName;
     if (registrado != null) {
@@ -18997,6 +19359,7 @@ Manager({
       pactado
         ..bolsa = redondearDinero(pactado.bolsa * k)
         ..bonus = redondearDinero(pactado.bonus * k);
+      _bolsaAlTecho();
     }
 
     // ── BONO DE LA NOCHE ──
@@ -19036,6 +19399,11 @@ Manager({
             '${player.name} es parte del evento más visto del mes.');
       }
     }
+
+    // Lo de una noche grande no llega entero.
+    final int impuesto = impuestoDeEstrella(
+        (cobraEntera ? finalPurse : (finalPurse * fija).round()) + ppvBonus + dineroBono);
+    if (impuesto > 0) apuntar('Impuestos', -impuesto);
 
     _cobrosDelContrato(opponent);
 
@@ -19586,6 +19954,7 @@ Manager({
     // Alargar al campeón con las condiciones de antes no se sostiene: la
     // promotora le sube la bolsa para que no proteste.
     currentContractPurse = ((currentContractPurse * 1.1) / 50).round() * 50;
+    _bolsaAlTecho();
     final String quedan = alarguesPorCinturon >= kAlarguesPorCinturon
         ? 'Es la última vez: al acabar esta pelea toca sentarse a negociar.'
         : 'Puede volver a pasar una vez más; luego toca negociar.';

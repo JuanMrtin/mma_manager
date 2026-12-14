@@ -50,6 +50,10 @@ class ResumenAnimado extends StatefulWidget {
   /// la pelea sigue, sin esperar a que lo toquen.
   final bool cerrarSolo;
 
+  /// Pelea de boxeo: solo puños. Las patadas y rodillas de los guiones se
+  /// cambian por golpes de mano.
+  final bool soloPunos;
+
   /// Solo para calentar ([ResumenAnimado.paraCalentar]).
   final bool _calentando;
 
@@ -61,7 +65,8 @@ class ResumenAnimado extends StatefulWidget {
       this.empate = false,
       this.arma,
       this.avance,
-      this.cerrarSolo = false})
+      this.cerrarSolo = false,
+      this.soloPunos = false})
       : _calentando = false;
 
   /// Un intercambio del rival y un final tuyo, mudos y a saltos (unos pocos
@@ -83,6 +88,7 @@ class ResumenAnimado extends StatefulWidget {
         arma = null,
         avance = null,
         cerrarSolo = false,
+        soloPunos = false,
         _calentando = true;
 
   /// A medio ritmo: 30 fotogramas por segundo, uno cada dos refrescos de la
@@ -122,13 +128,21 @@ class ResumenAnimado extends StatefulWidget {
   static const Duration esperaQuietoAlCerrarSolo = Duration(milliseconds: 2600);
 
   /// Lo que dura un momento de este tipo.
-  static Duration duracionDe(TipoDeMomento tipo, {ArmaDeFinal? arma}) =>
-      Duration(milliseconds: _guionDe(tipo, arma: arma).ms);
+  static Duration duracionDe(TipoDeMomento tipo, {ArmaDeFinal? arma, bool soloPunos = false}) =>
+      Duration(milliseconds: _guionDe(tipo, arma: arma, soloPunos: soloPunos).ms);
+
+  /// Con qué pega quien pega en este momento (para los tests: en el boxeo,
+  /// solo manos).
+  @visibleForTesting
+  static Set<String> partesQuePegan(TipoDeMomento tipo, {ArmaDeFinal? arma, bool soloPunos = false}) => {
+        for (final g in _guionDe(tipo, arma: arma, soloPunos: soloPunos).golpes)
+          if (_pegan.contains(g.parte)) g.parte.name,
+      };
 
   /// El instante (0-1 del tiempo de verdad) que mejor cuenta el momento: el
   /// que se ve sin animar.
-  static double instanteFuerte(TipoDeMomento tipo, {ArmaDeFinal? arma}) {
-    final _Guion g = _guionDe(tipo, arma: arma);
+  static double instanteFuerte(TipoDeMomento tipo, {ArmaDeFinal? arma, bool soloPunos = false}) {
+    final _Guion g = _guionDe(tipo, arma: arma, soloPunos: soloPunos);
     return g.realDe(g.foto);
   }
 
@@ -157,12 +171,12 @@ class ResumenAnimado extends StatefulWidget {
   /// cambio de momento. Se llama desde el resultado y al abrir el resumen; lo
   /// que no haya llegado a tiempo se calcula al momento, como antes.
   static void prepararElMovimiento(List<MomentoClave> momentos,
-      {bool empate = false, ArmaDeFinal? arma, bool vivo = true}) {
+      {bool empate = false, ArmaDeFinal? arma, bool vivo = true, bool soloPunos = false}) {
     if (_movimientosHechos.length > 40) _movimientosHechos.clear();
     for (int k = 0; k < momentos.length; k++) {
-      final String clave = _claveDelMovimiento(momentos, k, empate, arma, vivo);
+      final String clave = _claveDelMovimiento(momentos, k, empate, arma, vivo, soloPunos);
       if (_movimientosHechos.containsKey(clave) || _movimientosEnCamino.containsKey(clave)) continue;
-      final _Guion g = _guionDelMomento(momentos, k, empate, arma);
+      final _Guion g = _guionDelMomento(momentos, k, empate, arma, soloPunos: soloPunos);
       // Con `compute` y no con `Isolate.run`: en la web no hay hilos, e
       // `Isolate.run` lanzaba al momento ("new RawReceivePort") y dejaba el
       // vídeo en gris (diciembre de 2026). Allí se calcula en el mismo hilo.
@@ -184,10 +198,11 @@ class ResumenAnimado extends StatefulWidget {
   /// vídeo: calculado al abrirlo, el primer fotograma tardaba 60 ms en el
   /// emulador y se notaba el tirón.
   static Future<void> tenerListo(List<MomentoClave> momentos,
-      {bool empate = false, ArmaDeFinal? arma, bool vivo = true}) {
-    prepararElMovimiento(momentos, empate: empate, arma: arma, vivo: vivo);
+      {bool empate = false, ArmaDeFinal? arma, bool vivo = true, bool soloPunos = false}) {
+    prepararElMovimiento(momentos, empate: empate, arma: arma, vivo: vivo, soloPunos: soloPunos);
     final List<Future<void>> faltan = [
-      for (int k = 0; k < momentos.length; k++) ?_movimientosEnCamino[_claveDelMovimiento(momentos, k, empate, arma, vivo)],
+      for (int k = 0; k < momentos.length; k++)
+        ?_movimientosEnCamino[_claveDelMovimiento(momentos, k, empate, arma, vivo, soloPunos)],
     ];
     if (faltan.isEmpty) return Future<void>.value();
     // En la web se calcula a trozos y tarda más: se espera algo más antes de
@@ -200,8 +215,9 @@ class ResumenAnimado extends StatefulWidget {
   static final Map<String, _Movimiento> _movimientosHechos = {};
   static final Map<String, Future<void>> _movimientosEnCamino = {};
 
-  static String _claveDelMovimiento(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, bool vivo) =>
-      '${ms[k].tipo.name}|${ms[k].asalto}|$k|${ms[k].texto}|$empate|${arma?.name}|$vivo';
+  static String _claveDelMovimiento(
+          List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, bool vivo, bool soloPunos) =>
+      '${ms[k].tipo.name}|${ms[k].asalto}|$k|${ms[k].texto}|$empate|${arma?.name}|$vivo|$soloPunos';
 
   @override
   State<ResumenAnimado> createState() => _ResumenAnimadoState();
@@ -1326,14 +1342,42 @@ ArmaDeFinal? _armaDelMomento(List<MomentoClave> ms, int k, ArmaDeFinal? arma) {
   };
 }
 
-_Guion _guionDelMomento(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma) =>
-    _guionDe(ms[k].tipo, empate: empate, texto: ms[k].texto, arma: _armaDelMomento(ms, k, arma));
+_Guion _guionDelMomento(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, {bool soloPunos = false}) =>
+    _guionDe(ms[k].tipo, empate: empate, texto: ms[k].texto, arma: _armaDelMomento(ms, k, arma), soloPunos: soloPunos);
+
+/// Con qué se puede acabar en el boxeo: con los puños. Lo demás, un cruzado.
+ArmaDeFinal? _armaDeBoxeo(ArmaDeFinal? arma) => switch (arma) {
+      null || ArmaDeFinal.cruzado || ArmaDeFinal.gancho || ArmaDeFinal.uppercut || ArmaDeFinal.higado => arma,
+      _ => ArmaDeFinal.cruzado,
+    };
+
+/// Lo que no se ve en el boxeo (suelo, llaves, clinch, patadas), contado como
+/// un intercambio de golpes.
+TipoDeMomento _tipoDeBoxeo(TipoDeMomento tipo) => switch (tipo) {
+      TipoDeMomento.patadas ||
+      TipoDeMomento.clinch ||
+      TipoDeMomento.derribos ||
+      TipoDeMomento.sprawl ||
+      TipoDeMomento.sumision ||
+      TipoDeMomento.reversion =>
+        TipoDeMomento.intercambio,
+      TipoDeMomento.sumisionFinal => TipoDeMomento.ko,
+      _ => tipo,
+    };
 
 /// El árbitro, fuera de plano a la derecha, hasta que le toca.
 final _Postura _arbitroFuera = _esperaP.en(1.8, -1);
 
-_Guion _guionDe(TipoDeMomento tipo, {bool empate = false, String texto = '', ArmaDeFinal? arma}) {
+_Guion _guionDe(TipoDeMomento tipo,
+    {bool empate = false, String texto = '', ArmaDeFinal? arma, bool soloPunos = false}) {
+  if (soloPunos) {
+    tipo = _tipoDeBoxeo(tipo);
+    arma = _armaDeBoxeo(arma);
+  }
   final _Postura g0 = _guardia(-0.32), r0 = _guardia(0.32, -1);
+  // En el boxeo, la patada de las combinaciones es un directo.
+  final _Postura patada = soloPunos ? _directoP : _patadaP;
+  final _Parte pie = soloPunos ? _Parte.manoT : _Parte.pieT;
   switch (tipo) {
     case TipoDeMomento.caida:
       return _guionDeCaida(arma != null && _derribadoras.contains(arma) ? arma : ArmaDeFinal.gancho);
@@ -1352,7 +1396,7 @@ _Guion _guionDe(TipoDeMomento tipo, {bool empate = false, String texto = '', Arm
           _Clave(0.12, _jabP.en(-0.12), _guardia(0.32, -1)),
           _Clave(0.17, _directoP.en(-0.10), _tocado(0.36, -1, 0.4)),
           _Clave(0.23, _guardia(-0.08), _tocado(0.40, -1, 0.5)),
-          _Clave(0.31, _patadaP.en(-0.02), _guardia(0.42, -1)),
+          _Clave(0.31, patada.en(-0.02), _guardia(0.42, -1)),
           _Clave(0.37, _guardia(0.02), _tocado(0.47, -1, 0.6)),
           _Clave(0.44, _jabP.en(0.06), _tocado(0.50, -1, 0.3)),
           _Clave(0.49, _directoP.en(0.09), _tocado(0.54, -1, 0.7)),
@@ -1364,15 +1408,15 @@ _Guion _guionDe(TipoDeMomento tipo, {bool empate = false, String texto = '', Arm
           _Clave(0.90, _guardia(0.20), _guardia(0.68, -1, 0.5)),
           _Clave(1, _guardia(0.18), _guardia(0.68, -1)),
         ],
-        golpes: const [
-          _Golpe(0.12, _Parte.manoD, 0.35),
-          _Golpe(0.17, _Parte.manoT, 0.5),
-          _Golpe(0.31, _Parte.pieT, 0.6),
-          _Golpe(0.44, _Parte.manoD, 0.4),
-          _Golpe(0.49, _Parte.manoT, 0.6),
-          _Golpe(0.55, _Parte.manoT, 0.7),
-          _Golpe(0.68, _Parte.manoD, 0.4),
-          _Golpe(0.74, _Parte.manoT, 0.9),
+        golpes: [
+          const _Golpe(0.12, _Parte.manoD, 0.35),
+          const _Golpe(0.17, _Parte.manoT, 0.5),
+          _Golpe(0.31, pie, 0.6),
+          const _Golpe(0.44, _Parte.manoD, 0.4),
+          const _Golpe(0.49, _Parte.manoT, 0.6),
+          const _Golpe(0.55, _Parte.manoT, 0.7),
+          const _Golpe(0.68, _Parte.manoD, 0.4),
+          const _Golpe(0.74, _Parte.manoT, 0.9),
         ],
         planos: const [
           _Plano(0, 1, 0, -0.45),
@@ -1398,7 +1442,7 @@ _Guion _guionDe(TipoDeMomento tipo, {bool empate = false, String texto = '', Arm
           _Clave(0.25, _ganchoP.en(-0.10), _tocado(0.22, -1, 0.6)),
           _Clave(0.31, _tocado(-0.18, 1, 0.6), _ganchoP.en(0.14, -1)),
           _Clave(0.38, _guardia(-0.24, 1, 1), _guardia(0.26, -1, 1)),
-          _Clave(0.45, _patadaP.en(-0.16), _guardia(0.28, -1)),
+          _Clave(0.45, patada.en(-0.16), _guardia(0.28, -1)),
           _Clave(0.50, _guardia(-0.18), _tocado(0.30, -1, 0.5)),
           _Clave(0.56, _tocado(-0.22, 1, 0.4), _jabP.en(0.22, -1)),
           _Clave(0.61, _tocado(-0.24, 1, 0.7), _directoP.en(0.22, -1)),
@@ -1408,17 +1452,17 @@ _Guion _guionDe(TipoDeMomento tipo, {bool empate = false, String texto = '', Arm
           _Clave(0.88, _guardia(-0.28, 1, 1), _guardia(0.28, -1, 1)),
           _Clave(1, _guardia(-0.30), _guardia(0.30, -1)),
         ],
-        golpes: const [
-          _Golpe(0.12, _Parte.manoD, 0.35),
-          _Golpe(0.18, _Parte.manoT, 0.5, delActor: false),
-          _Golpe(0.25, _Parte.manoT, 0.6),
-          _Golpe(0.31, _Parte.manoT, 0.6, delActor: false),
-          _Golpe(0.45, _Parte.pieT, 0.55),
-          _Golpe(0.56, _Parte.manoD, 0.4, delActor: false),
-          _Golpe(0.61, _Parte.manoT, 0.6, delActor: false),
-          _Golpe(0.67, _Parte.manoT, 0.7),
-          _Golpe(0.73, _Parte.manoT, 0.85),
-          _Golpe(0.73, _Parte.manoT, 0.85, delActor: false),
+        golpes: [
+          const _Golpe(0.12, _Parte.manoD, 0.35),
+          const _Golpe(0.18, _Parte.manoT, 0.5, delActor: false),
+          const _Golpe(0.25, _Parte.manoT, 0.6),
+          const _Golpe(0.31, _Parte.manoT, 0.6, delActor: false),
+          _Golpe(0.45, pie, 0.55),
+          const _Golpe(0.56, _Parte.manoD, 0.4, delActor: false),
+          const _Golpe(0.61, _Parte.manoT, 0.6, delActor: false),
+          const _Golpe(0.67, _Parte.manoT, 0.7),
+          const _Golpe(0.73, _Parte.manoT, 0.85),
+          const _Golpe(0.73, _Parte.manoT, 0.85, delActor: false),
         ],
         planos: const [
           _Plano(0, 1, 0, -0.45),
@@ -1492,7 +1536,7 @@ _Guion _guionDe(TipoDeMomento tipo, {bool empate = false, String texto = '', Arm
           _Clave(0.13, _guardia(-0.20), _tocado(0.32, -1, 0.3), arbitro: fuera),
           _Clave(0.20, _guardia(-0.20), _directoP.en(0.24, -1), arbitro: fuera),
           _Clave(0.25, _tocado(-0.24, 1, 0.4), _guardia(0.28, -1), arbitro: fuera),
-          _Clave(0.33, _patadaP.en(-0.16), _guardia(0.28, -1), arbitro: fuera),
+          _Clave(0.33, patada.en(-0.16), _guardia(0.28, -1), arbitro: fuera),
           _Clave(0.40, _guardia(-0.20), _tocado(0.32, -1, 0.4), arbitro: fuera),
           _Clave(0.48, _esperaP.en(-0.40), _esperaP.en(0.44, -1), arbitro: fuera),
           _Clave(0.52, _esperaP.en(-0.32), _esperaP.en(0.36, -1), arbitro: _andar(1.2, 1)),
@@ -1509,10 +1553,10 @@ _Guion _guionDe(TipoDeMomento tipo, {bool empate = false, String texto = '', Arm
           _Clave(1, _brazoArriba(-0.22).con(tronco: -8, cabeza: -18), empate ? _brazoArriba(0.22, -1) : _abatidoP.en(0.28, -1),
               arbitro: _esperaP.con(hD: 150, cD: 170, hT: empate ? -150 : -6, cT: empate ? -170 : 8).en(0, -1)),
         ],
-        golpes: const [
-          _Golpe(0.08, _Parte.manoD, 0.35),
-          _Golpe(0.20, _Parte.manoT, 0.45, delActor: false),
-          _Golpe(0.33, _Parte.pieT, 0.6),
+        golpes: [
+          const _Golpe(0.08, _Parte.manoD, 0.35),
+          const _Golpe(0.20, _Parte.manoT, 0.45, delActor: false),
+          _Golpe(0.33, pie, 0.6),
         ],
         planos: [
           const _Plano(0, 1, 0, -0.45),
@@ -2263,7 +2307,7 @@ _Guion _guionDeLlave(ArmaDeFinal llave, bool fin) {
 class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(vsync: this)..addListener(_alAvanzar);
   late final List<_Guion> _guiones = [
-    for (int k = 0; k < widget.momentos.length; k++) _guionDelMomento(widget.momentos, k, widget.empate, widget.arma),
+    for (int k = 0; k < widget.momentos.length; k++) _guionDelMomento(widget.momentos, k, widget.empate, widget.arma, soloPunos: widget.soloPunos),
   ];
   int _i = 0;
   bool _quieto = false;
@@ -2292,7 +2336,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
   /// El movimiento de cada momento, calculado la primera vez que se ve.
   final Map<int, _Movimiento> _movimientos = {};
   _Movimiento get _mov => _movimientos[_i] ??= ResumenAnimado._movimientosHechos[ResumenAnimado._claveDelMovimiento(
-          widget.momentos, _i, widget.empate, widget.arma, !_quieto)] ??
+          widget.momentos, _i, widget.empate, widget.arma, !_quieto, widget.soloPunos)] ??
       _Movimiento(_guiones[_i], vivo: !_quieto);
 
   /// Quién es quién: la piel, el pelo y los colores de cada esquina.
@@ -2314,7 +2358,8 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
       return;
     }
     // Los momentos que vienen, mientras se ve el primero.
-    ResumenAnimado.prepararElMovimiento(widget.momentos, empate: widget.empate, arma: widget.arma, vivo: !_quieto);
+    ResumenAnimado.prepararElMovimiento(widget.momentos,
+        empate: widget.empate, arma: widget.arma, vivo: !_quieto, soloPunos: widget.soloPunos);
     if (_quieto) {
       _c.stop();
       _c.value = 1;

@@ -236,7 +236,7 @@ void main() {
     await t.pump();
     await t.pump(const Duration(milliseconds: 100));
     await t.pumpAndSettle();
-    expect(find.textContaining('11.667'), findsWidgets, reason: 'cambia a todos');
+    expect(find.textContaining('11.668'), findsWidgets, reason: 'cambia a todos');
     await t.ensureVisible(find.byKey(const Key('instalarPaquete')));
     await t.tap(find.byKey(const Key('instalarPaquete')));
     await t.runAsync(() => Future<void>.delayed(const Duration(seconds: 2)));

@@ -34,6 +34,51 @@ extension _GimnasioDelEntrenador on _HomeScreenState {
                 if (cual != null) _avisarArriba('${traducir('Sesión extra')}: ${traducir(kSubSkillNames[cual!] ?? cual!)} +1');
               },
             ),
+          if (m.puedesConseguirMarcaDelGimnasio)
+            BotonDeAnuncio(
+              key: const Key('marcaDelGimnasio'),
+              titulo: 'Una marca en tu gimnasio',
+              descripcion: 'Una marca de material pone su logo en tus paredes y en las camisetas del equipo. '
+                  'Una vez al mes.',
+              premio: '+${fmtDinero(m.premioAnuncio)}',
+              alCobrar: () {
+                int n = 0;
+                _recarga(() => n = m.conseguirMarcaDelGimnasio());
+                _autoSave();
+                if (n > 0) _avisarArriba('${traducir('Una marca en tu gimnasio')}: +${fmtDinero(n)}');
+              },
+            ),
+          if (m.puedesHacerComidaDeEquipo)
+            BotonDeAnuncio(
+              key: const Key('comidaDeEquipo'),
+              titulo: 'Comida de equipo',
+              descripcion: 'Invitas a todo el vestuario a comer: se habla de algo más que de peleas y el grupo se une. '
+                  'Una vez al mes.',
+              premio: '+$kQuimicaPorComida ${traducir('de química')}',
+              alCobrar: () {
+                int n = 0;
+                _recarga(() => n = m.hacerComidaDeEquipo());
+                _autoSave();
+                if (n > 0) _avisarArriba('${traducir('Comida de equipo')}: +$n ${traducir('de química')}');
+              },
+            ),
+          if (m.puedesDarClaseMagistral)
+            BotonDeAnuncio(
+              key: const Key('claseMagistral'),
+              titulo: 'Clase magistral',
+              descripcion: 'Una clase solo para el resto de tu establo: uno de ellos sube un punto en algo que aún '
+                  'puede mejorar. Una vez al mes.',
+              premio: '+1 a uno de tu establo',
+              alCobrar: () {
+                ({String quien, String que})? r;
+                _recarga(() => r = m.darClaseMagistral());
+                _autoSave();
+                if (r != null) {
+                  _avisarArriba('${traducir('Clase magistral')}: ${r!.quien.split(' ').first}, '
+                      '${traducir(kSubSkillNames[r!.que] ?? r!.que)} +1');
+                }
+              },
+            ),
           AppTheme.sectionHeader('Dónde entrenáis'),
           TutorialAncla(
             AnclaTutorial.equipo,

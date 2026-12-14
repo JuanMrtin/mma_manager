@@ -6986,7 +6986,7 @@ hacerlo sola".
 - **Paquetes.** Antes solo se podía pegar o descargar, y el de los nombres reales (791 KB) no cabe en el portapapeles
   de Android. Ahora se elige un archivo, los enlaces de compartir de GitHub, Gist, Drive, Dropbox y Pastebin se
   convierten solos, y "Aplicar a mi partida" recarga la partida: los peleadores solo cambian de nombre al cargarla.
-  Probado con el paquete entero: 11.667 peleadores, 754 apodos, 38 promotoras, ningún choque.
+  Probado con el paquete entero: 11.667 peleadores (11.668 desde diciembre), 754 apodos, 38 promotoras, ningún choque.
 - **Pesaje.** De dos diálogos a una pantalla. Los textos del pesaje van en líneas: juntos, una plantilla con un hueco
   al final se tragaba el resto sin traducir. `traducir` ahora va línea a línea antes que entera (afectaba a cualquier
   texto de varias líneas en inglés y portugués).
@@ -7439,3 +7439,80 @@ pide una carrera larga arriba.
 
 Tests: `test/contender_test.dart` (seis nuevos), `test/patrimonio_test.dart` (ocho) y dos pantallas en
 `test/pantallas_360_test.dart`.
+
+### Las bolsas de las estrellas y los más ricos (diciembre de 2026)
+
+El jugador: "los sueldos de UFC cuando eres una estrella son demasiado altos; Topuria cobrará 3-4 millones
+por pelea, no mucho más; que no deje negociar tanto, que me deja subirle 2 millones del tirón. Los más ricos
+tienen 2-3 millones y yo 1000 millones; ellos deben tener algo más, yo muchísimo menos, y que su patrimonio
+vaya aumentando".
+
+Lo real: Topuria, unos 3,5 millones con todo en la UFC 317 y 308 (unos 850.000 fijos); Makhachev, 200.000
+fijos en la UFC 311 más el PPV; Peña, 1,39 millones en la UFC 316. Fortunas: McGregor unos 200 millones (con
+sus negocios), Khabib unos 40, GSP o Lesnar unos 20.
+
+Medido antes (`tool/sim/estrella_dinero_test.dart`, una estrella que pide el máximo en cada mesa): las subidas
+por victoria (+15%), el contrato adelantado (x1,5), la cláusula de campeón (+10%) y la mesa (techo al doble
+de la oferta) se multiplicaban sin techo, y el x2,5 del campeón iba encima. Un campeón cobraba 15, 300 y hasta
+miles de millones por pelea; patrimonio a los doce años: de 300 a 500.000 millones. Los NPC, de 2 a 3.
+
+Ahora:
+- **Techo por pelea** (`Manager.techoDeEstrella`): 3,2 millones en la UFA (bolsa y bonus, con el extra de
+  campeón, la revancha y la otra categoría); la superpelea, un 40% más. Las demás, sobre su techo de
+  renovación de siempre (`techoDeBolsa`) por 2,5 (campeón) y un 25% de margen: la PFC queda en un millón y
+  ONI en 875.000, y la economía de abajo no cambia. El PPV y los bonos de la noche van aparte (hasta unos
+  480.000 de PPV).
+- **Techo del contrato** (`techoDeContrato`): el de la pelea entre 2,5 (el x2,5 del campeón se suma al
+  programar): 1,28 millones en la UFA. Lo vigila `_bolsaAlTecho` tras cada subida.
+- **La mesa, menos flexible**: el techo de lo que se puede sacar sobre la oferta pasa del x2 al x1,35 en la
+  UFA (x1,3 en las demás, x1,2 en las regionales) y nunca pasa del techo del contrato; el margen de la bolsa
+  y el bonus con toda la palanca, del +60/80% al +35/45%; la prima por firmar y la escalada, también menos.
+- **Impuestos y equipo de una noche grande** (`impuestoDeEstrella`): nada hasta 150.000, un 30% hasta el
+  millón y un 40% por encima. Lo de abajo no cambia.
+- **Los demás** (`fortunaEstimada`): las últimas peleas (doce como mucho) a la bolsa de su puesto, con las de
+  campeón guardadas aunque pierda el cinturón (`titleWins` y el historial); las de antes a la base de su liga;
+  el 40% se queda; las marcas según el carisma (de 85 a 99: hasta cuatro veces más); un 4% al año desde los
+  27. Los retirados siguen en la lista con lo que tenían al irse (`LeyendaRetirada.fortuna`, se guarda),
+  que les rinde un 3% al año; las veinte leyendas más ricas no se borran con el tope de 300.
+
+Medido después: un campeón cobra 3,2 millones por pelea (4,5 en una superpelea) y su contrato llega a 1,28.
+Una estrella dominante acaba la década con 20-50 millones, y llega a la cabeza de la lista hacia el noveno
+o décimo año. La lista: el décimo con unos 14 millones y el primero con 27 al empezar; 31-34 a los cinco y
+diez años; unos 35 a los veinte.
+
+### Los treinta españoles del jugador y sus prospectos (diciembre de 2026)
+
+El jugador mandó treinta españoles con su récord y gimnasio, y marcó seis grandes prospectos (Hervías, Pepe
+Torres, Manuel del Valle, Miguel Navarro, Diego Esteche, Daniel Richardson) y dos buenos (Antonio Fofirca, Theo
+Bashford): "los grandes prospectos son buenos y quiero que lleguen a la UFC casi siempre, aunque luego se
+desarrollen más o menos según la partida; como mínimo nivel de top 15, y luego dependerá de sus victorias.
+Los buenos, buenos pero no tanto".
+
+Fuentes: las fichas de next-fight.com (récord, peso, gimnasio y última pelea) y combatreg.com para Gabriel
+Gómez (2-0 en gallo en Inglaterra: Lilius Barnatt es un gimnasio inglés). Donde la lista del jugador trae un
+récord más alto, manda la lista. Combat-edge pide comprobación de navegador: no se rodea. Lo aplica
+`tool/ligero/espanoles_diciembre.py` (se puede repetir):
+- Estaban 29 de 30; entra Gabriel Gómez (AFL, gallo).
+- Miguel Navarro pasa a ligero y a WOW (pelea en WOW 35); Jonathan García a la AFL (AFL 46); David Mora a la PFC
+  (dos peleas en la PFL en 2026). Récords al día: Hervías 4-0, Pepe Torres 12-1, Oriol Arenas 6-0, Diego Esteche
+  2-0, Jonathan García 7-2, Enrique Expósito 5-2, Josep Florido 3-0.
+- Hervías no tiene cinturón profesional (sus títulos de WOW son del campeonato de España amateur): #1 del medio
+  de WOW, sin campeón.
+- El wélter de Cage Warlords, vacante: Justin Burlinson ganó el título en abril de 2025 y en diciembre de 2026
+  ya pelea en medio (11-2). Del Valle #1 y Callum Bellamy #2 (no hay rival anunciado; Ross Houston no pelea
+  desde 2020). `Manager.kTituloVacanteDeSalida`: se anuncia en mayo del primer año y se pelea en junio; hasta
+  entonces nadie hereda el cinturón sin pelear.
+- Dudas que quedan: Óscar Márquez (la lista dice 2-0 en The Fighters Club Sur; la base, 3-0 en ligero de la
+  AFL; la ficha de next-fight, 4-0 y debut en ONE, puede ser otro) y Javier Cabrera (3-0 en la lista; ya va 3-1
+  tras perder en ONE Friday Fights 175, como está en la base).
+
+Los prospectos (`kProspectosFijos`, en fighter_database.dart): el techo no sale de la tirada. El listón es el
+15.º mejor nivel de la UFA en su peso, con ranking o sin él (con el último del ranking se quedaban en media
+tabla); el gran prospecto, de dos a cinco puntos por encima; el bueno, uno o dos por debajo. Talento alto, y
+crecen al ritmo de un joven hasta los 33 (el mundo corta a los 31 y los de 29-31 no llegaban). Los de 29-31
+salen ya cerca del listón (Pepe Torres 85,5; Del Valle 81,6; Hervías 81,3), los jóvenes más abajo.
+
+Medido (`tool/sim/prospectos_espanoles_test.dart`, seis mundos de ocho años): llegan a la UFA en 4-6 de 6
+(casi siempre en el primer o segundo año); entran en el top 15 Hervías 5/6, Del Valle 6/6, Navarro 6/6,
+Pepe Torres 3/6, Fofirca 5/6, Richardson 1-3/6, Bashford 0/6 y Esteche 0/6 (en el mosca ficha verde y le
+cortan a la PFC). Antes del cambio: tres de ocho llegaban a la UFA y ninguno al top 15.

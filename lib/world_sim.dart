@@ -22,6 +22,7 @@ import 'dart:math';
 import 'pelea_rapida.dart';
 
 import 'fighter.dart';
+import 'prospectos.dart';
 import 'league.dart';
 import 'name_pools.dart';
 
@@ -458,14 +459,19 @@ class LeyendaRetirada {
   final String liga;
   final bool fueCampeon;
 
-  LeyendaRetirada(this.nombre, this.record, this.edad, this.ano, this.liga,
-      this.fueCampeon);
+  /// Lo que tenía al retirarse (`fortunaEstimada`): sigue en la lista de los
+  /// más ricos y le rinde con los años. 0 en las partidas de antes.
+  final int fortuna;
 
-  List<Object> toRow() => [nombre, record, edad, ano, liga, fueCampeon ? 1 : 0];
+  LeyendaRetirada(this.nombre, this.record, this.edad, this.ano, this.liga,
+      this.fueCampeon, {this.fortuna = 0});
+
+  List<Object> toRow() => [nombre, record, edad, ano, liga, fueCampeon ? 1 : 0, fortuna];
 
   factory LeyendaRetirada.fromRow(List<dynamic> r) => LeyendaRetirada(
       r[0] as String, r[1] as String, r[2] as int, r[3] as int, r[4] as String,
-      (r[5] as int) == 1);
+      (r[5] as int) == 1,
+      fortuna: r.length > 6 ? (r[6] as num).toInt() : 0);
 }
 
 /// Probabilidad de retirarse este año, entre 0 y 1.
@@ -600,16 +606,36 @@ void asignarProyeccion(Fighter f, Random rng) {
   // El talento acompaña al techo: quien tiene mucho margen aprende rápido.
   f.talent = (30 + porAno * 22 + rng.nextInt(10)).round().clamp(15, 97);
 }
+// Los prospectos señalados por el jugador (`kProspectosFijos`), en lib/prospectos.dart.
+// fighter_database.dart, con la base: son datos, y retocar.py los renombra con ella.
 
 /// La proyección de toda la base, la misma cada vez para cada peleador (la
 /// semilla sale de su nombre).
 void proyectarBase(List<Fighter> base) {
+  // El listón de los prospectos: el nivel del 15.º mejor de la UFA en cada
+  // peso, con ranking o sin él. Con el último del ranking se quedaban en
+  // media tabla: en la UFA hay muchos sin puesto por encima de ese nivel.
+  final Map<String, List<double>> niveles = {};
+  for (final f in base) {
+    if (ligaDeEtiqueta(f.leagueTag) == 'UFA') (niveles[f.weightClass] ??= []).add(nivelDe(f));
+  }
+  final Map<String, double> listonUfa = {
+    for (final e in niveles.entries)
+      e.key: (e.value..sort((a, b) => b.compareTo(a)))[min(14, e.value.length - 1)],
+  };
   for (final f in base) {
     int h = 0x811c9dc5;
     for (final c in f.name.codeUnits) {
       h = ((h ^ c) * 0x01000193) & 0x7fffffff;
     }
     asignarProyeccion(f, Random(h));
+    final int? prospecto = kProspectosFijos[f.name];
+    final double? liston = listonUfa[f.weightClass];
+    if (prospecto == null || liston == null) continue;
+    final Random r = Random(h ^ 0x5bd1e995);
+    final int techo = (liston + (prospecto == 2 ? 2 + r.nextInt(4) : r.nextInt(2) - 2)).round();
+    f.potentialCap = max(f.potentialCap, min(techo, kTechoDelMundo));
+    f.talent = max(f.talent, prospecto == 2 ? 88 + r.nextInt(8) : 76 + r.nextInt(6));
   }
 }
 
@@ -650,13 +676,18 @@ void _subirNivel(Fighter f, double cuanto, Random rng) {
 void evolucionar(Fighter f, Random rng) {
   final int e = f.age;
   final double nivel = nivelDe(f);
-  if (e <= 31 && nivel < f.potentialCap) {
+  // Los prospectos señalados (kProspectosFijos) siguen creciendo hasta los 33:
+  // los de 29-31 no llegaban nunca a su techo.
+  final bool prospecto = kProspectosFijos.containsKey(f.nombreOriginal ?? f.name);
+  if ((e <= 31 || (prospecto && e <= 33)) && nivel < f.potentialCap) {
     // Lo que sube en un año: más cuanto más joven y más margen le queda, y
     // nunca de golpe (como mucho cuatro puntos de media en un año). Antes
     // subía hasta cinco puntos en cada atributo cada año hasta los 26, y una
     // promesa con techo alto se plantaba en la élite con 4-1.
     final double margen = f.potentialCap - nivel;
-    final double ritmo = e <= 23 ? 0.40 : (e <= 26 ? 0.32 : (e <= 29 ? 0.24 : 0.16));
+    final double ritmo = prospecto
+        ? (e <= 23 ? 0.40 : 0.32)
+        : (e <= 23 ? 0.40 : (e <= 26 ? 0.32 : (e <= 29 ? 0.24 : 0.16)));
     final double sube = min(margen, (margen * ritmo * (0.7 + rng.nextDouble() * 0.6)).clamp(0.3, 4.0));
     _subirNivel(f, sube, rng);
   } else if (e >= 33) {

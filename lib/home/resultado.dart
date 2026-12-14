@@ -543,7 +543,8 @@ class _PantallaResultadoState extends State<_PantallaResultado> {
     ResumenAnimado.prepararElMovimiento(ms,
         empate: engine.isDraw,
         arma: engine.armaDelFinal,
-        vivo: AppMotion.of(context, AppMotion.slow) != Duration.zero);
+        vivo: AppMotion.of(context, AppMotion.slow) != Duration.zero,
+        soloPunos: engine.soloPunos);
     return Padding(
       padding: const EdgeInsets.only(top: AppSpace.md),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -556,7 +557,12 @@ class _PantallaResultadoState extends State<_PantallaResultado> {
           onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
             fullscreenDialog: true,
             builder: (_) => ResumenAnimado(
-                momentos: ms, yo: yo.name, rival: rival.name, empate: engine.isDraw, arma: engine.armaDelFinal),
+                momentos: ms,
+                yo: yo.name,
+                rival: rival.name,
+                empate: engine.isDraw,
+                arma: engine.armaDelFinal,
+                soloPunos: engine.soloPunos),
           )),
         ),
         const SizedBox(height: AppSpace.sm),

@@ -61,7 +61,8 @@ void main() {
 
   test('el nivel de un español sale de sus puntos de Fight Matrix, no de su liga de antes', () {
     expect(_media(uno('Fabia Sintes')), greaterThanOrEqualTo(73), reason: 'el suelo de la UFA');
-    expect(_media(uno('Manuel del Valle')), lessThan(78), reason: 'llevaba el nivel de KSW');
+    // Gran prospecto desde diciembre: 81-82, cerca del top 15 de la UFA (lib/prospectos.dart).
+    expect(_media(uno('Manuel del Valle')), lessThan(84), reason: 'llevaba el nivel de KSW');
   });
 
   test('los nombres cambiados del circuito son ya los reales, y los inventados no están', () {
@@ -88,7 +89,9 @@ void main() {
       kEtiquetasPorLiga.forEach((liga, _) {
         final d = de(liga, peso);
         if (d.isEmpty) return;
-        if (liga != 'DWC') expect(d.where((f) => f.rank == 0), hasLength(1), reason: '$liga $peso');
+        // Vacantes de salida (diciembre de 2026): el wélter de Cage Warlords y el medio de WOW.
+        final bool vacante = (liga == 'CWL' && peso.startsWith('Welter')) || (liga == 'WOW' && peso.startsWith('Middle'));
+        if (liga != 'DWC' && !vacante) expect(d.where((f) => f.rank == 0), hasLength(1), reason: '$liga $peso');
         final puestos = d.where((f) => f.rank >= 1 && f.rank <= 15).map((f) => f.rank).toList()..sort();
         expect(puestos, List.generate(puestos.length, (i) => i + 1), reason: '$liga $peso');
       });

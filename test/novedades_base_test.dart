@@ -27,7 +27,7 @@ void main() {
     final pepe = base.firstWhere((f) => _id(f) == 'Pepe Torrejón');
     expect(ligaDeEtiqueta(pepe.leagueTag), 'WOW');
     expect(pepe.weightClass, 'Featherweight (145 lbs)');
-    expect((pepe.wins, pepe.losses), (11, 1));
+    expect((pepe.wins, pepe.losses), (12, 1)); // 12-1 desde diciembre
     expect(ligaDeEtiqueta(base.firstWhere((f) => _id(f) == 'Enrique Marinas').leagueTag), 'WOW');
     for (final n in kNovedadesDeLaBase.expand((n) => n.altas)) {
       expect(base.where((f) => _id(f) == n), hasLength(1), reason: '$n, una vez');

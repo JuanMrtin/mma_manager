@@ -1179,6 +1179,42 @@ class _DespuesScreenState extends State<DespuesScreen> {
       else
         TutorialAncla(AnclaTutorial.mesaEstelar,
             margen: kMargenDeTarjeta, child: KeyedSubtree(key: const Key('estelar'), child: _estelar(mesa))),
+      if (m.puedesHacerViralTuNarracion)
+        BotonDeAnuncio(
+          key: const Key('clipDeLaMesa'),
+          titulo: 'Tu narración, viral',
+          descripcion: 'Un clip de tu mejor narración da la vuelta a las redes: más gente se fía de lo que dices. '
+              'Una vez al mes.',
+          premio: '+$kCredibilidadPorClip ${traducir('de credibilidad')}',
+          alCobrar: () async {
+            final int n = m.hacerViralTuNarracion();
+            await _hecho(n > 0 ? '${traducir('Tu narración, viral')}: +$n ${traducir('de credibilidad')}' : '');
+          },
+        ),
+      if (m.puedesIrDeInvitado)
+        BotonDeAnuncio(
+          key: const Key('invitadoEnOtroPrograma'),
+          titulo: 'Invitado en otro programa',
+          descripcion: 'Otro programa de deportes te quiere de invitado para analizar la semana. '
+              'Cobras lo mismo que por un evento. Una vez al mes.',
+          premio: '+${fmtDinero(mesa.sueldo)}',
+          alCobrar: () async {
+            final int n = m.irDeInvitado();
+            await _hecho(n > 0 ? '${traducir('Invitado en otro programa')}: +${fmtDinero(n)}' : '');
+          },
+        ),
+      if (m.puedesComerConLaPromotora)
+        BotonDeAnuncio(
+          key: const Key('comidaConLaPromotora'),
+          titulo: 'Comida con la promotora',
+          descripcion: 'Comes con la gente de la promotora que retransmites: se fían de ti y te dan mejores noches. '
+              'Una vez al mes.',
+          premio: '+$kRelacionPorComidaDeMesa ${traducir('con la promotora')}',
+          alCobrar: () async {
+            final int n = m.comerConLaPromotora();
+            await _hecho(n > 0 ? '${traducir('Comida con la promotora')}: +$n ${traducir('con la promotora')}' : '');
+          },
+        ),
       const SizedBox(height: 8),
       GhostButton(
         label: 'Dejar la mesa',
@@ -1378,6 +1414,46 @@ class _DespuesScreenState extends State<DespuesScreen> {
         ]),
       );
 
+  /// Los anuncios con recompensa de la promotora: una vez al mes cada uno.
+  List<Widget> _anunciosDeLaPromotora() => [
+        if (m.puedesBuscarPatrocinioDeLaNoche)
+          BotonDeAnuncio(
+            key: const Key('patrocinioDeLaNoche'),
+            titulo: 'Patrocinador de la noche',
+            descripcion: 'Una marca pone su nombre en tu próximo evento: el dinero va a la caja de la promotora. '
+                'Paga más cuanto más prestigio tienes. Una vez al mes.',
+            premio: '+${fmtDinero(m.patrocinioDeLaNoche)} ${traducir('a la caja')}',
+            alCobrar: () async {
+              final int n = m.buscarPatrocinioDeLaNoche();
+              await _hecho(n > 0 ? '${traducir('Patrocinador de la noche')}: +${fmtDinero(n)} ${traducir('a la caja')}' : '');
+            },
+          ),
+        if (m.puedesHacerGiraDePromocion)
+          BotonDeAnuncio(
+            key: const Key('giraDePromocion'),
+            titulo: 'Gira de promoción',
+            descripcion: 'Tus peleadores recorren la ciudad: carteles, firmas y entrevistas en la radio. '
+                'Más aficionados para tu promotora. Una vez al mes.',
+            premio: '+${cifraCorta(aficionadosDeGira(p.fans))} ${traducir('aficionados')}',
+            alCobrar: () async {
+              final int n = m.hacerGiraDePromocion();
+              await _hecho(n > 0 ? '${traducir('Gira de promoción')}: +${cifraCorta(n)} ${traducir('aficionados')}' : '');
+            },
+          ),
+        if (m.puedesHacerGalaBenefica)
+          BotonDeAnuncio(
+            key: const Key('galaBenefica'),
+            titulo: 'Gala benéfica',
+            descripcion: 'Tus peleadores firman guantes y entrenan con niños del barrio para una buena causa. '
+                'La prensa lo cuenta y tu promotora gana prestigio. Una vez al mes.',
+            premio: '+$kPrestigioPorGala ${traducir('de prestigio')}',
+            alCobrar: () async {
+              final int n = m.hacerGalaBenefica();
+              await _hecho(n > 0 ? '${traducir('Gala benéfica')}: +$n ${traducir('de prestigio')}' : '');
+            },
+          ),
+      ];
+
   Widget _pestanaPromotora(int pagina) {
     if (!p.activa) {
       return _lista([
@@ -1506,6 +1582,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
             children: _pendientesDeLaPromotora(),
           ),
           _proximoEvento(),
+          ..._anunciosDeLaPromotora(),
           ..._bloqueDelMes(),
         ]),
     };
@@ -3401,6 +3478,46 @@ class _DespuesScreenState extends State<DespuesScreen> {
 
   Agencia get a => v!.agencia!;
 
+  /// Los anuncios con recompensa de la agencia: una vez al mes cada uno.
+  List<Widget> _anunciosDeLaAgencia() => [
+        if (m.puedesHacerCenaConClientes)
+          BotonDeAnuncio(
+            key: const Key('cenaConClientes'),
+            titulo: 'Cena con tus clientes',
+            descripcion: 'Invitas a cenar a todos los que representas: se sienten cuidados y se quejan menos. '
+                'Una vez al mes.',
+            premio: '+$kSatisfaccionPorCena ${traducir('de contento a cada uno')}',
+            alCobrar: () async {
+              final int n = m.hacerCenaConClientes();
+              await _hecho(n > 0 ? '${traducir('Cena con tus clientes')}: +$kSatisfaccionPorCena ${traducir('de contento a cada uno')}' : '');
+            },
+          ),
+        if (m.puedesIrAlPodcast)
+          BotonDeAnuncio(
+            key: const Key('podcastDeAgencia'),
+            titulo: 'Entrevista en un podcast',
+            descripcion: 'Te sientas en un podcast de MMA a contar cómo llevas a tus peleadores. '
+                'Tu agencia gana nombre y más peleadores querrán firmar contigo. Una vez al mes.',
+            premio: '+$kFamaPorPodcast ${traducir('de nombre')}',
+            alCobrar: () async {
+              final int n = m.irAlPodcast();
+              await _hecho(n > 0 ? '${traducir('Entrevista en un podcast')}: +$n ${traducir('de nombre')}' : '');
+            },
+          ),
+        if (m.puedesHacerRondaDeLlamadas)
+          BotonDeAnuncio(
+            key: const Key('rondaDeLlamadas'),
+            titulo: 'Ronda de llamadas',
+            descripcion: 'Una mañana al teléfono con los matchmakers de las promotoras de tus clientes. '
+                'Con mejor relación, mejores bolsas. Una vez al mes.',
+            premio: '+$kRelacionPorLlamadas ${traducir('con cada promotora')}',
+            alCobrar: () async {
+              final int n = m.hacerRondaDeLlamadas();
+              await _hecho(n > 0 ? '${traducir('Ronda de llamadas')}: +$kRelacionPorLlamadas ${traducir('con cada promotora')}' : '');
+            },
+          ),
+      ];
+
   Widget _pestanaAgencia(int pagina) {
     if (!a.activa) {
       return _lista([
@@ -3520,6 +3637,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
           ),
           ..._crisisDeLosClientes(),
           ..._ofertasDeLaAgencia(),
+          // Lo urgente (crisis, ofertas) antes que los anuncios.
+          ..._anunciosDeLaAgencia(),
           if (a.ofertas.isEmpty && a.pactadas.isEmpty)
             FilaLinea(
               key: const Key('irAClientes'),

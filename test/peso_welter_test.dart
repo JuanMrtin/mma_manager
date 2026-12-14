@@ -68,7 +68,8 @@ void main() {
     kEtiquetasPorLiga.forEach((liga, _) {
       final d = de(liga);
       if (d.isEmpty || liga == 'DWC') return;
-      expect(d.where((f) => f.rank == 0), hasLength(1), reason: liga);
+      // Cage Warlords, vacante: del Valle y el #2 lo pelean en junio (Manager.kTituloVacanteDeSalida).
+      if (liga != 'CWL') expect(d.where((f) => f.rank == 0), hasLength(1), reason: liga);
       final puestos = d.where((f) => f.rank >= 1 && f.rank <= 15).map((f) => f.rank).toList()..sort();
       expect(puestos, List.generate(puestos.length, (i) => i + 1), reason: liga);
       expect(d.where((f) => f.rank > 15 && f.rank != 99), isEmpty, reason: liga);
