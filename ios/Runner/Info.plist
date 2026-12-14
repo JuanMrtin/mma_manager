@@ -35,7 +35,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>Para enseñarte anuncios más acordes contigo. To show you more relevant ads.</string>
+	<string>BeStar MMA usa este identificador para mostrarte anuncios más relevantes y medir cómo funcionan. BeStar MMA uses this identifier to show you more relevant ads and measure their performance.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>

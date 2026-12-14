@@ -117,12 +117,29 @@ class AdService {
     try {
       final estado = await AppTrackingTransparency.trackingAuthorizationStatus;
       if (estado == TrackingStatus.notDetermined) {
+        // iOS ignora la petición si la app aún no está activa (recién
+        // arrancada): el aviso no sale y Apple rechaza la revisión por no
+        // encontrarlo. Se espera a que la app esté en primer plano.
+        await _esperarAppActiva();
         final respuesta = await AppTrackingTransparency.requestTrackingAuthorization();
         _rastro('seguimiento iOS: $respuesta');
       }
     } catch (_) {
       // Si ATT no está disponible, los anuncios se piden sin IDFA.
     }
+  }
+
+  static Future<void> _esperarAppActiva() async {
+    if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+      final activa = Completer<void>();
+      final oyente = AppLifecycleListener(onStateChange: (s) {
+        if (s == AppLifecycleState.resumed && !activa.isCompleted) activa.complete();
+      });
+      await activa.future.timeout(const Duration(seconds: 30), onTimeout: () {});
+      oyente.dispose();
+    }
+    // Un respiro para que el sistema deje de animar la apertura.
+    await Future<void>.delayed(const Duration(milliseconds: 600));
   }
 
   static Future<void> _arrancarSiSePuede() async {
