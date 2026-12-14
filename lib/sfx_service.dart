@@ -21,15 +21,18 @@ import 'package:flutter/services.dart';
 import 'app_prefs.dart';
 
 enum Sfx {
-  tap('tap', 0.5),
-  select('select', 0.5),
-  confirm('confirm', 0.7),
-  success('success', 0.8),
-  error('error', 0.6),
-  notify('notify', 0.7),
-  whoosh('whoosh', 0.3),
-  coin('coin', 0.7),
-  levelUp('levelup', 0.8),
+  // Los de la interfaz (tocar, avanzar, confirmar, avisos) no suenan: el
+  // jugador los quitó porque quedaban mal. Siguen aquí para no tocar cada
+  // llamada; solo suenan los efectos de la pelea y el ambiente.
+  tap('tap', 0.5, interfaz: true),
+  select('select', 0.5, interfaz: true),
+  confirm('confirm', 0.7, interfaz: true),
+  success('success', 0.8, interfaz: true),
+  error('error', 0.6, interfaz: true),
+  notify('notify', 0.7, interfaz: true),
+  whoosh('whoosh', 0.3, interfaz: true),
+  coin('coin', 0.7, interfaz: true),
+  levelUp('levelup', 0.8, interfaz: true),
   tick('tick', 0.4),
   bell('bell', 0.85),
   bellEnd('bell_end', 0.8),
@@ -40,7 +43,10 @@ enum Sfx {
 
   final String file;
   final double gain;
-  const Sfx(this.file, this.gain);
+
+  /// Sonido de botones y pantallas: callado.
+  final bool interfaz;
+  const Sfx(this.file, this.gain, {this.interfaz = false});
 
   String get asset => 'audio/$file.wav';
 }
@@ -74,6 +80,7 @@ class SfxService {
   Future<void> precalentar() async {
     if (_bajoTest) return;
     for (final Sfx s in Sfx.values) {
+      if (s.interfaz) continue;
       try {
         await _preparar(s);
       } catch (_) {
@@ -107,7 +114,7 @@ class SfxService {
   }
 
   void play(Sfx s, {double volumen = 1.0}) {
-    if (!AppPrefs.sonido || _bajoTest) return;
+    if (s.interfaz || !AppPrefs.sonido || _bajoTest) return;
     final ahora = DateTime.now();
     if (!sfxPermitido(ultimo: _ultimo[s], ahora: ahora)) return;
     _ultimo[s] = ahora;
