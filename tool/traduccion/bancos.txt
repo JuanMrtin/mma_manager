@@ -4172,6 +4172,22 @@ ES: EN DIRECTO: {0} vs {1} | Comentamos toda la cartelera
 EN: LIVE: {0} vs {1} | We call the whole card
 PT: AO VIVO: {0} vs {1} | Comentamos o card inteiro
 
+ES: {0} vs {1}: mi lectura de la pelea
+EN: {0} vs {1}: my read on the fight
+PT: {0} vs {1}: minha leitura da luta
+
+ES: La victoria de {0} sobre {1}, punto por punto
+EN: {0} beating {1}, point by point
+PT: A vitória de {0} sobre {1}, ponto a ponto
+
+ES: {0} y {1}: lo que dejó realmente la pelea
+EN: {0} and {1}: what the fight really told us
+PT: {0} e {1}: o que a luta realmente mostrou
+
+ES: Mi opinión sobre {0} vs {1} en la {2}
+EN: My opinion on {0} vs {1} in the {2}
+PT: Minha opinião sobre {0} vs {1} na {2}
+
 ES: {0} vs {1}: ¿SORPRESA en la {2}?
 EN: {0} vs {1}: an UPSET in the {2}?
 PT: {0} vs {1}: ZEBRA na {2}?
@@ -5203,6 +5219,54 @@ PT: {0} soma outra derrota. Há alguns anos o estranho era ele perder; hoje a ge
 ES: ¿Cómo os sentís tras la caída de {0}?
 EN: How are you feeling after {0}'s fall?
 PT: Como vocês estão depois da queda de {0}?
+
+ES: Nuevo análisis en el canal: {0}
+EN: New analysis on the channel: {0}
+PT: Nova análise no canal: {0}
+
+ES: Ya está arriba mi opinión sobre la pelea: {0}
+EN: My take on the fight is now up: {0}
+PT: Minha opinião sobre a luta já está no ar: {0}
+
+ES: {0} vs {1}: la clave está en cómo se pelea la distancia. Os leo
+EN: {0} vs {1}: the key is how range is fought. I'm reading you
+PT: {0} vs {1}: a chave está em como se luta na distância. Leio vocês
+
+ES: Mi lectura: {0} tiene herramientas para complicarle la noche a {1}
+EN: My read: {0} has the tools to make it a difficult night for {1}
+PT: Minha leitura: {0} tem ferramentas para complicar a noite de {1}
+
+ES: {0} campeón de la {1}: merece un análisis más allá del resultado
+EN: {0} as {1} champion: it deserves an analysis beyond the result
+PT: {0} campeão da {1}: merece uma análise além do resultado
+
+ES: Hoy toca revisar tarjetas y aprender de los detalles de la {0}
+EN: Today is for reviewing scorecards and learning from the {0} details
+PT: Hoje é dia de rever cartões e aprender com os detalhes da {0}
+
+ES: Una pelea puede ser cerrada sin ser confusa. Hablemos de criterios
+EN: A fight can be close without being confusing. Let's talk criteria
+PT: Uma luta pode ser apertada sem ser confusa. Vamos falar de critérios
+
+ES: {0} resolvió mejor los momentos importantes que {1}. Esa es mi lectura
+EN: {0} handled the key moments better than {1}. That's my read
+PT: {0} resolveu melhor os momentos importantes que {1}. Essa é minha leitura
+
+ES: Lo de {0} fue un ajuste táctico muy serio
+EN: What {0} did was a very serious tactical adjustment
+PT: O que {0} fez foi um ajuste tático muito sério
+
+ES: {0} tendrá que revisar la distancia y el ritmo. {1} lo leyó muy bien
+EN: {0} will need to revisit range and pace. {1} read it very well
+PT: {0} terá de rever distância e ritmo. {1} leu muito bem
+
+ES: He pausado la repetición cinco veces y aún sigo viendo cosas nuevas
+EN: I paused the replay five times and I'm still seeing new things
+PT: Pausei o replay cinco vezes e ainda vejo coisas novas
+
+ES: Mi plan para hoy: repetir la pelea, apuntar detalles y debatir sin gritar
+EN: My plan today: rewatch the fight, note details and debate without shouting
+PT: Meu plano hoje: rever a luta, anotar detalhes e debater sem gritar
 
 ES: {0} vs {1}. Si se da, que me pongan a narrarla, hermanitos!!
 EN: {0} vs {1}. If it happens, let me call it, brothers!!

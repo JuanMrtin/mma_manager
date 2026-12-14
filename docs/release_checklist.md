@@ -134,6 +134,7 @@ El juego sale con los nombres retocados. Los reales van en `paquetes/nombres_rea
 
 ## 9. iOS (preparado, sin compilar)
 - [x] Paquete `com.bestar.mma`, nombre, icono, ID de AdMob (`ios/Runner/Info.plist` y `AdIds`), texto de
-      seguimiento y la declaración de cifrado.
+      seguimiento, aviso ATT al abrir por primera vez y la declaración de cifrado.
 - [ ] Un Mac (o compilación en la nube) y cuenta de desarrollador de Apple. Nada de iOS se ha compilado ni
-      probado. Antes de enviarlo: la lista completa de SKAdNetwork de Google, y el mensaje IDFA en AdMob.
+      probado. Antes de enviarlo: la lista completa de SKAdNetwork de Google, crear/publicar el mensaje IDFA
+      en AdMob y comprobar en un iPhone recién instalado el aviso ATT.

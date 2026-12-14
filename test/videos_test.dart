@@ -163,6 +163,17 @@ void main() {
     expect(creadorDeCuenta('Alexandre Zurawski', '@alexandrezurawski42')?.handleX, '@eldiammante');
   });
 
+  test('UFACombis es un perfil de opinión', () {
+    final Canal canal = canalDe('ufacombis');
+    final creador = creadorDelCanal('ufacombis')!;
+    expect(canal.real, isTrue);
+    expect(canal.estilo, 'analisis');
+    expect(canal.descripcion, contains('Opinión y análisis'));
+    expect(creador.tipo, 'opinion');
+    expect(creador.foto, 'assets/canales/ufacombis_foto.png');
+    expect(creador.cabecera, 'assets/canales/ufacombis_cabecera.png');
+  });
+
   test('el GOAT: «X ya es el GOAT» sale cuando lo eres, y no antes', () {
     bool hayGoat(Tubo t) => t.videos.any((x) => x.sobreTi && x.miniatura == 'GOAT' || x.titulo == 'Pedro Salinas ya es el GOAT');
     expect(hayGoat(_unAno(goat: true)) || hayGoat(_unAno(goat: true, semilla: 9)), isTrue);

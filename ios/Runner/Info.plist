@@ -35,7 +35,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>Para enseñarte anuncios más acordes contigo. To show you more relevant ads.</string>
+	<string>Usamos el identificador de tu dispositivo para mostrar anuncios personalizados y medir su rendimiento.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>

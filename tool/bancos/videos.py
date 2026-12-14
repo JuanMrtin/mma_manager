@@ -347,6 +347,14 @@ b('v.sinlimites.directo',
   ('VELADA DE LA {0} EN DIRECTO | {2} vs {3}', '{0} FIGHT NIGHT LIVE | {2} vs {3}', 'EVENTO DA {0} AO VIVO | {2} vs {3}'),
   ('EN DIRECTO: {2} vs {3} | Comentamos toda la cartelera', 'LIVE: {2} vs {3} | We call the whole card', 'AO VIVO: {2} vs {3} | Comentamos o card inteiro'))
 
+# UFACombis: canal de opinión y análisis; sus previas son lecturas deportivas
+# de los estilos y las tarjetas.
+b('v.ufacombis.pelea',
+  ('{0} vs {1}: mi lectura de la pelea', '{0} vs {1}: my read on the fight', '{0} vs {1}: minha leitura da luta'),
+  ('La victoria de {0} sobre {1}, punto por punto', '{0} beating {1}, point by point', 'A vitória de {0} sobre {1}, ponto a ponto'),
+  ('{0} y {1}: lo que dejó realmente la pelea', '{0} and {1}: what the fight really told us', '{0} e {1}: o que a luta realmente mostrou'),
+  ('Mi opinión sobre {0} vs {1} en la {2}', 'My opinion on {0} vs {1} in the {2}', 'Minha opinião sobre {0} vs {1} na {2}'))
+
 # Diego Ortiz, «El Matador»: previas, análisis, entrevistas, el regreso de
 # alguien; «Hermanito» en X; la emoción de vivir las MMA.
 b('v.diegoortiz.pelea',
@@ -676,6 +684,25 @@ b('x.sinlimites.reaccion',
   ('{0} acaba de callar muchas bocas. Incluida la mía', '{0} just silenced a lot of people. Me included', '{0} acaba de calar muita gente. Eu incluído'),
   ('Lo de {1} hoy me ha dolido. Mañana os cuento mi opinión', 'What happened to {1} today hurt. I\'ll give you my opinion tomorrow', 'O que aconteceu com {1} hoje doeu. Amanhã conto minha opinião'),
   ('{0} gana a {1}. ¿Sorpresa o se veía venir?', '{0} beats {1}. Upset or did we see it coming?', '{0} vence {1}. Zebra ou dava para ver?'))
+
+# UFACombis: lectura de estilos, tarjetas y debate.
+b('x.ufacombis.video',
+  ('Nuevo análisis en el canal: {0}', 'New analysis on the channel: {0}', 'Nova análise no canal: {0}'),
+  ('Ya está arriba mi opinión sobre la pelea: {0}', 'My take on the fight is now up: {0}', 'Minha opinião sobre a luta já está no ar: {0}'))
+b('x.ufacombis.normal',
+  ('{0} vs {1}: la clave está en cómo se pelea la distancia. Os leo', '{0} vs {1}: the key is how range is fought. I\'m reading you', '{0} vs {1}: a chave está em como se luta na distância. Leio vocês'),
+  ('Mi lectura: {0} tiene herramientas para complicarle la noche a {1}', 'My read: {0} has the tools to make it a difficult night for {1}', 'Minha leitura: {0} tem ferramentas para complicar a noite de {1}'),
+  ('{0} campeón de la {2}: merece un análisis más allá del resultado', '{0} as {2} champion: it deserves an analysis beyond the result', '{0} campeão da {2}: merece uma análise além do resultado'))
+b('x.ufacombis.dia',
+  ('Hoy toca revisar tarjetas y aprender de los detalles de la {0}', 'Today is for reviewing scorecards and learning from the {0} details', 'Hoje é dia de rever cartões e aprender com os detalhes da {0}'),
+  ('Una pelea puede ser cerrada sin ser confusa. Hablemos de criterios', 'A fight can be close without being confusing. Let\'s talk criteria', 'Uma luta pode ser apertada sem ser confusa. Vamos falar de critérios'))
+b('x.ufacombis.reaccion',
+  ('{0} resolvió mejor los momentos importantes que {1}. Esa es mi lectura', '{0} handled the key moments better than {1}. That\'s my read', '{0} resolveu melhor os momentos importantes que {1}. Essa é minha leitura'),
+  ('Lo de {0} fue un ajuste táctico muy serio', 'What {0} did was a very serious tactical adjustment', 'O que {0} fez foi um ajuste tático muito sério'),
+  ('{1} tendrá que revisar la distancia y el ritmo. {0} lo leyó muy bien', '{1} will need to revisit range and pace. {0} read it very well', '{1} terá de rever distância e ritmo. {0} leu muito bem'))
+b('x.ufacombis.broma',
+  ('He pausado la repetición cinco veces y aún sigo viendo cosas nuevas', 'I paused the replay five times and I\'m still seeing new things', 'Pausei o replay cinco vezes e ainda vejo coisas novas'),
+  ('Mi plan para hoy: repetir la pelea, apuntar detalles y debatir sin gritar', 'My plan today: rewatch the fight, note details and debate without shouting', 'Meu plano hoje: rever a luta, anotar detalhes e debater sem gritar'))
 
 b('x.diegoortiz.normal',
   ('{0} vs {1}. Si se da, que me pongan a narrarla, hermanitos!!', '{0} vs {1}. If it happens, let me call it, brothers!!', '{0} vs {1}. Se acontecer, me coloquem para narrar, irmãos!!'),

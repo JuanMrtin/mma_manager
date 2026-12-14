@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'fighter.dart';
 import 'fight_engine.dart';
@@ -100,10 +101,28 @@ class AdService {
   static Future<void> initialize() async {
     // Con la compra "Sin anuncios VIP" no se prepara ninguno.
     if (!_soportado || Compras.vip) return;
-    // Con el consentimiento de otra vez, los anuncios se preparan ya.
-    await _arrancarSiSePuede();
+    // UMP gestiona las opciones de privacidad de Google. En iOS, ATT pide
+    // aparte permiso para usar el IDFA; los anuncios se cargan solo después de
+    // que ambos flujos hayan terminado.
     await _pedirConsentimiento();
+    await _pedirPermisoDeSeguimientoIos();
     await _arrancarSiSePuede();
+  }
+
+  /// ATT es independiente del consentimiento UMP. Si se rechaza, AdMob sigue
+  /// funcionando sin IDFA; no se vuelve a mostrar porque iOS recuerda la
+  /// decisión del usuario.
+  static Future<void> _pedirPermisoDeSeguimientoIos() async {
+    if (!Platform.isIOS) return;
+    try {
+      final estado = await AppTrackingTransparency.trackingAuthorizationStatus;
+      if (estado == TrackingStatus.notDetermined) {
+        final respuesta = await AppTrackingTransparency.requestTrackingAuthorization();
+        _rastro('seguimiento iOS: $respuesta');
+      }
+    } catch (_) {
+      // Si ATT no está disponible, los anuncios se piden sin IDFA.
+    }
   }
 
   static Future<void> _arrancarSiSePuede() async {

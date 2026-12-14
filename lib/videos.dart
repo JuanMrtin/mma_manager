@@ -105,6 +105,9 @@ const List<Canal> kCanales = [
   Canal('platano', 'Plátano', '@Platano', 'polemica', 2400, 64, 310000, 0xFFF2C230,
       'Cuenta parodia. Las ememea como nadie te las cuenta: reacciones, predicciones que fallan y la velada en directo. No coja.',
       pais: 'España', altaDia: 14, altaMes: 6, altaAno: 2022, ritmo: 1, real: true),
+  Canal('ufacombis', 'UFACombis', '@UFACombis', 'analisis', 3200, 92, 260000, 0xFFB00000,
+      'Opinión y análisis de MMA: peleas, tarjetas y actualidad.',
+      pais: 'España', altaDia: 8, altaMes: 9, altaAno: 2023, ritmo: 1.5, real: true),
 ];
 
 Canal canalDe(String id) => kCanales.firstWhere((c) => c.id == id, orElse: () => kCanales.first);
@@ -112,16 +115,16 @@ Canal canalDe(String id) => kCanales.firstWhere((c) => c.id == id, orElse: () =>
 /// Qué canales hacen cada tipo de vídeo.
 const Map<String, List<String>> kCanalesPorTipo = {
   'reaccion': ['doberdan', 'sinlimites', 'platano', 'diegoortiz'],
-  'analisis': ['cesaralonso', 'diegoortiz', 'sinlimites', 'doberdan'],
-  'polemica': ['sinlimites', 'diegoortiz', 'platano', 'doberdan'],
-  'previa': ['doberdan', 'diegoortiz', 'sinlimites', 'luisrodriguez', 'platano'],
-  'ranking': ['sinlimites', 'diegoortiz', 'doberdan'],
-  'lista': ['sinlimites', 'cesaralonso', 'platano'],
+  'analisis': ['cesaralonso', 'diegoortiz', 'sinlimites', 'doberdan', 'ufacombis'],
+  'polemica': ['sinlimites', 'diegoortiz', 'platano', 'doberdan', 'ufacombis'],
+  'previa': ['doberdan', 'diegoortiz', 'sinlimites', 'luisrodriguez', 'platano', 'ufacombis'],
+  'ranking': ['sinlimites', 'diegoortiz', 'doberdan', 'ufacombis'],
+  'lista': ['sinlimites', 'cesaralonso', 'platano', 'ufacombis'],
   'historia': ['sinlimites', 'luisrodriguez', 'diegoortiz'],
   'tecnica': ['cesaralonso', 'sinlimites'],
   'noticias': ['doberdan', 'luisrodriguez', 'platano', 'diegoortiz'],
   'directo': ['sinlimites', 'diegoortiz', 'platano'],
-  'perfil': ['luisrodriguez', 'doberdan', 'diegoortiz', 'sinlimites'],
+  'perfil': ['luisrodriguez', 'doberdan', 'diegoortiz', 'sinlimites', 'ufacombis'],
 };
 
 /// El título de un creador en su estilo: la clave `v.<canal>.<qué>` si el

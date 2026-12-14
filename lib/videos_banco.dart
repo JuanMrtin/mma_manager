@@ -440,6 +440,12 @@ const Map<String, List<String>> kBancoVideos = {
     'VELADA DE LA {0} EN DIRECTO | {1} vs {2}',
     'EN DIRECTO: {0} vs {1} | Comentamos toda la cartelera',
   ],
+  'v.ufacombis.pelea': [
+    '{0} vs {1}: mi lectura de la pelea',
+    'La victoria de {0} sobre {1}, punto por punto',
+    '{0} y {1}: lo que dejó realmente la pelea',
+    'Mi opinión sobre {0} vs {1} en la {2}',
+  ],
   'v.diegoortiz.pelea': [
     '{0} vs {1}: ¿SORPRESA en la {2}?',
     '{0} KO {1}!!',
@@ -854,6 +860,28 @@ const Map<String, List<String>> kBancoVideos = {
     '{0} ha demostrado que sigue siendo élite. Ahora bien: me sirve como pelea de leyendas, no como pelea por el título',
     '{0} suma otra derrota. Hace unos años lo raro era que perdiera; hoy nos preguntamos cómo ganaba. ¿Qué sigue para él?',
     '¿Cómo os sentís tras la caída de {0}?',
+  ],
+  'x.ufacombis.video': [
+    'Nuevo análisis en el canal: {0}',
+    'Ya está arriba mi opinión sobre la pelea: {0}',
+  ],
+  'x.ufacombis.normal': [
+    '{0} vs {1}: la clave está en cómo se pelea la distancia. Os leo',
+    'Mi lectura: {0} tiene herramientas para complicarle la noche a {1}',
+    '{0} campeón de la {1}: merece un análisis más allá del resultado',
+  ],
+  'x.ufacombis.dia': [
+    'Hoy toca revisar tarjetas y aprender de los detalles de la {0}',
+    'Una pelea puede ser cerrada sin ser confusa. Hablemos de criterios',
+  ],
+  'x.ufacombis.reaccion': [
+    '{0} resolvió mejor los momentos importantes que {1}. Esa es mi lectura',
+    'Lo de {0} fue un ajuste táctico muy serio',
+    '{0} tendrá que revisar la distancia y el ritmo. {1} lo leyó muy bien',
+  ],
+  'x.ufacombis.broma': [
+    'He pausado la repetición cinco veces y aún sigo viendo cosas nuevas',
+    'Mi plan para hoy: repetir la pelea, apuntar detalles y debatir sin gritar',
   ],
   'x.diegoortiz.normal': [
     '{0} vs {1}. Si se da, que me pongan a narrarla, hermanitos!!',
@@ -1292,6 +1320,8 @@ const Map<String, List<int>> kBancoVideosHuecos = {
   'x.sinlimites.reaccion#1': [1],
   'x.sinlimites.reaccion#4': [1],
   'x.sinlimites.reaccion#5': [1],
+  'x.ufacombis.normal#2': [0, 2],
+  'x.ufacombis.reaccion#2': [1, 0],
   'x.diegoortiz.normal#1': [0, 2],
   'x.diegoortiz.normal#2': [1, 0],
   'x.diegoortiz.reaccion#2': [1],

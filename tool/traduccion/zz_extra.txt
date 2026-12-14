@@ -196,3 +196,11 @@ PT: Falta {0} mês e {1} dias
 ES: Faltan {0} meses y {1} días
 EN: {0} months and {1} days to go
 PT: Faltam {0} meses e {1} dias
+
+ES: UFACombis
+EN: =
+PT: =
+
+ES: Opinión y análisis de MMA: peleas, tarjetas y actualidad.
+EN: MMA opinion and analysis: fights, scorecards and current events.
+PT: Opinião e análise de MMA: lutas, cartões e atualidade.
