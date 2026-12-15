@@ -9,7 +9,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/despues.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
-import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 
 Fighter _f(String n) => Fighter(

@@ -619,7 +619,14 @@ class _PaginaVideoState extends State<PaginaVideo> {
                   ),
                   ),
                   const SizedBox(width: 10),
-                  _BotonSuscribirse(suscrito: suscrito, onTap: () => _suscribir(c)),
+                  // Con letra grande o un idioma largo, el botón encoge: que se lea el canal.
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 170),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: _BotonSuscribirse(suscrito: suscrito, onTap: () => _suscribir(c)),
+                    ),
+                  ),
                 ]),
                 const SizedBox(height: 12),
                 // Me gusta, compartir, guardar.

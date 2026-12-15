@@ -5,7 +5,6 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/medios.dart';
 import 'package:mma_manager/videos.dart';
-import 'package:mma_manager/widgets/canal_ui.dart';
 import 'package:mma_manager/widgets/imagenes_apps.dart';
 import 'package:mma_manager/widgets/imagenes_cuentas.dart';
 import 'package:mma_manager/widgets/recortes_datos.dart';

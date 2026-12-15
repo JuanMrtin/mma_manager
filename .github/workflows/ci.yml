@@ -17,4 +17,5 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
-      - run: flutter test --test-randomize-ordering-seed random
+      # Sin test/tmp: son capturas que se sacan a mano.
+      - run: flutter test --test-randomize-ordering-seed random test/*_test.dart
