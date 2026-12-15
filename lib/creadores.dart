@@ -11,6 +11,11 @@
 //     11 de diciembre de 2026, con la foto y la cabecera que retocó él (sin
 //     marca, también en el nombre). No tiene canal de verdad: el de Tubo es
 //     pequeño y sus cifras, inventadas.
+//   - SPANISH MMA (@spanish_mma), la cuenta de información del MMA español:
+//     la pidió el jugador el 15 de diciembre de 2026, con su calavera en llamas
+//     y la cabecera negra. Habla sobre todo de los españoles (resultados,
+//     rankings) y firma en la prensa lo que va de ellos. Su canal de Tubo es
+//     pequeño y sus cifras, inventadas (tiene 33,6 mil en Instagram).
 //   - Alexandre Zurawski, solo en Redes y en los comentarios de Tubo, como
 //     aficionado.
 // Pidió también que en las redes y en la prensa no haya cuentas inventadas:
@@ -58,6 +63,10 @@ class Creador {
 }
 
 const String kCreadorMmarc = 'mmarc';
+
+/// La cuenta del MMA español: cuenta los resultados y los rankings de los
+/// españoles y firma sus noticias.
+const String kCreadorSpanishMma = 'spanishmma';
 
 /// Sus cifras en X el 11 de diciembre de 2026 (las de Tubo, en `kCanales`).
 const List<Creador> kCreadores = [
@@ -117,6 +126,14 @@ const List<Creador> kCreadores = [
       foto: 'assets/canales/platano_foto.webp',
       cabecera: 'assets/canales/platano_cabecera.webp',
       color: 0xFFF2C230),
+  Creador(kCreadorSpanishMma, 'SPANISH MMA', '@spanish_mma', 2185,
+      firma: 'SPANISH MMA',
+      medio: 'SPANISH MMA',
+      tipo: 'agencia',
+      canal: kCreadorSpanishMma,
+      foto: 'assets/canales/spanishmma_foto.webp',
+      cabecera: 'assets/canales/spanishmma_cabecera.webp',
+      color: 0xFFD32F2F),
   Creador('zurawski', 'Alexandre Zurawski', '@eldiammante', 580,
       firma: 'Alexandre Zurawski',
       medio: '',

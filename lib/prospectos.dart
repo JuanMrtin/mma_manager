@@ -14,3 +14,19 @@ const Map<String, int> kProspectosFijos = {
   'Antonio Fofirco': 1,
   'Theo Bashfield': 1,
 };
+
+/// Los españoles que SPANISH MMA sigue fuera de las ligas de España (AFL y
+/// WOW, donde vale su nacionalidad): los treinta que mandó el jugador en
+/// diciembre de 2026 y los de la UFA. El país que se deduce del nombre no
+/// basta fuera de casa: un «Mauricio» de la UFA salía español.
+const Set<String> kEspanolesConocidos = {
+  'David Hervás', 'Pepe Torrejón', 'Manuel del Vallejo', 'Oriol Arezki', 'Miguel Navarros',
+  'Luis Felipe Pico Garros', 'Antonio Fofirco', 'Diego Esteban', 'Jonathan Garcés', 'Theo Bashfield',
+  'Gino van Steijn', 'Zebenzui Ruizo', 'Kevin Perdoso', 'Ignacio Campillo', 'Diego G. Levantino',
+  'Ahmed El Idrissy', 'Kevin Corderas', 'Ignacio Capellán', 'Pablo Colgan', 'Ruben Diao',
+  'Javier Cabrero', 'Daniel Richardet', 'Enrique Expositos', 'Josep Flores', 'Borja Garcés',
+  'David Moraes', 'Diego Visanzaya', 'Dario Monroe', 'Oscar Marques', 'Gabriel Gomar',
+  // En la UFA.
+  'Ilia Topurava', 'Aleksandre Topurava', 'Joel Alvarado', 'Fabia Sintas', 'Hecher Sosua',
+  'Abner Lloveros', 'Daniel Barao',
+};

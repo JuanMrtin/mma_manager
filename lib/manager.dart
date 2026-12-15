@@ -28,6 +28,7 @@ import 'negociacion.dart';
 import 'huevos.dart';
 import 'medios.dart';
 import 'prensa.dart';
+import 'prospectos.dart';
 import 'cuerpo.dart';
 import 'campamento_de_elite.dart';
 import 'comision.dart';
@@ -17926,6 +17927,13 @@ Manager({
   /// Publica una noticia: al archivo y, si importa, a las redes desde la
   /// cuenta del medio que la firma.
   void _publicar(Noticia n) {
+    // Lo que va de un español lo firma a menudo SPANISH MMA.
+    if (n.medio != kCreadorMmarc && n.quien.any(_esEspanol) && _rng.nextInt(100) < 55) {
+      final Medio sm = medioDe(kCreadorSpanishMma);
+      n
+        ..medio = sm.id
+        ..firma = sm.firmas.first;
+    }
     noticias.insert(0, n);
     recortarArchivo(noticias);
     if (n.importancia >= 2) {
@@ -17954,6 +17962,15 @@ Manager({
     final f = currentFighter;
     final League? liga = currentLeague;
     final bool peleas = !entrenando && !isRetired && isProfessional && liga != null;
+    // Los españoles con puesto, para el canal de SPANISH MMA: nombre y liga.
+    final List<(String, String)> espanoles = [];
+    for (final x in _globalFighters) {
+      if (x.rank > 15) continue;
+      final String? acr = ligaDeEtiqueta(x.leagueTag);
+      if (acr == null || !_esEspanolF(x)) continue;
+      final League? l = availableLeagues.where((y) => y.acronym == acr).firstOrNull;
+      if (l != null) espanoles.add((x.name, l.siglas));
+    }
     final List<(String, String, String, int, int)> cinturones = [];
     for (final l in availableLeagues) {
       if (l.prestige < 75 || !ligaTieneTitulo(l) || !ligaActiva(l)) continue;
@@ -17982,6 +17999,7 @@ Manager({
       yoSeguidores: f.socialMediaFollowers,
       yoVictorias: f.wins,
       cinturones: cinturones,
+      espanoles: espanoles,
     );
   }
 
@@ -17994,6 +18012,7 @@ Manager({
   /// Algo que da para vídeos: lo de cada día sale al momento; lo demás, a
   /// final de mes. Si MMARC sube algo, lo cuenta en las redes.
   void _temaDeVideo(TemaDeVideo t) {
+    if (!t.espanol && (_esEspanol(t.a) || (t.b.isNotEmpty && _esEspanol(t.b)))) t = t.conEspanol();
     final Video? deMmarc = tubo.alPasar(t, variador, _rng);
     if (deMmarc != null) {
       _postDeMmarc(fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.mmarc.video', [deMmarc.titulo]));
@@ -18001,6 +18020,15 @@ Manager({
       _postDeMmarc(fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.mmarc.tuyo', [t.a]));
     } else if (t.titulo && t.interes >= 0.4 && _rng.nextInt(100) < 40) {
       _postDeMmarc(fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.mmarc.pelea', [t.a, t.b]));
+    }
+    // Tu pelea, si eres español: SPANISH MMA la cuenta casi siempre.
+    if (t.tipo == 'tuPelea' && t.b.isNotEmpty && paisDelJugador == 'España' && _rng.nextInt(100) < 70) {
+      final Fighter yo = currentFighter;
+      final String peso = yo.weightClass.split(' (').first.toLowerCase();
+      _tuitDe(
+          creadorDe(kCreadorSpanishMma)!,
+          fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, t.gana ? 'x.spanishmma.gana' : 'x.spanishmma.pierde',
+              [yo.name, '${yo.wins}-${yo.losses}', t.b, t.liga, peso]));
     }
     // Y otro creador reacciona a la pelea (quien gana primero).
     final bool pelea = t.tipo == 'tuPelea' || !t.tipo.startsWith('tu');
@@ -18028,6 +18056,8 @@ Manager({
       todos.sort((a, b) => _enElMuro(a).compareTo(_enElMuro(b)));
       c = todos.first;
     }
+    // SPANISH MMA habla sobre todo de los españoles: cómo van en su ranking.
+    if (c.id == kCreadorSpanishMma && _rng.nextInt(100) < 65 && _fichaDeUnEspanol()) return;
     final List<(String, String, String, int, int)> cint = mundoDeVideos.cinturones;
     final List<(String, String, String, int, int)> conAspirante = [for (final x in cint) if (x.$2.isNotEmpty) x];
     final int tirada = _rng.nextInt(100);
@@ -18036,11 +18066,75 @@ Manager({
       final (String, String, String, int, int) x = conAspirante[_rng.nextInt(conAspirante.length)];
       texto = fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.${c.id}.normal', [x.$1, x.$2, x.$3]);
     } else if (tirada < 70) {
-      texto = fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.${c.id}.dia', [cint.isNotEmpty ? cint.first.$3 : 'UFA']);
+      // SPANISH MMA, de las veladas de casa.
+      final String liga = c.id == kCreadorSpanishMma
+          ? (availableLeagues.where((l) => l.acronym == (_rng.nextBool() ? 'WOW' : 'AFL')).firstOrNull?.siglas ?? 'WOW')
+          : (cint.isNotEmpty ? cint.first.$3 : 'UFA');
+      texto = fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.${c.id}.dia', [liga]);
     } else {
       texto = fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.${c.id}.broma', const []);
     }
     _tuitDe(c, texto);
+  }
+
+  // ── SPANISH MMA: LOS ESPAÑOLES ──────────────────────────────────────────
+
+  /// Si [nombre] es un peleador español (tú incluido).
+  bool _esEspanol(String nombre) {
+    if (nombre == currentFighter.name) return paisDelJugador == 'España';
+    final Fighter? f = _globalFighters.where((x) => x.name == nombre).firstOrNull;
+    return f != null && _esEspanolF(f);
+  }
+
+  /// Español para SPANISH MMA: los conocidos (lib/prospectos.dart) y, en las
+  /// ligas de España, quien lo es. Fuera, el país del nombre no basta.
+  bool _esEspanolF(Fighter f) {
+    if (identical(f, currentFighter)) return paisDelJugador == 'España';
+    if (kEspanolesConocidos.contains(f.nombreOriginal ?? f.name)) return true;
+    final String? acr = ligaDeEtiqueta(f.leagueTag);
+    return (acr == 'AFL' || acr == 'WOW') && paisDe(f) == 'España';
+  }
+
+  /// Cuántos resultados de españoles ha contado este mes (no llena el muro).
+  int _mesDeSpanishMma = -1;
+  int _resultadosDeSpanishMma = 0;
+
+  /// Una pelea del mundo con un español dentro: SPANISH MMA da el resultado.
+  void _resultadoDeUnEspanol(Fighter ganador, Fighter perdedor, League liga) {
+    final bool gEs = _esEspanolF(ganador), pEs = _esEspanolF(perdedor);
+    if (!gEs && !pEs) return;
+    final int ahora = year * 12 + month;
+    if (ahora != _mesDeSpanishMma) {
+      _mesDeSpanishMma = ahora;
+      _resultadosDeSpanishMma = 0;
+    }
+    if (_resultadosDeSpanishMma >= 3 || _rng.nextInt(100) >= 30) return;
+    _resultadosDeSpanishMma++;
+    final Fighter es = gEs ? ganador : perdedor;
+    final Fighter otro = gEs ? perdedor : ganador;
+    final String peso = es.weightClass.split(' (').first.toLowerCase();
+    _tuitDe(
+        creadorDe(kCreadorSpanishMma)!,
+        fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, gEs ? 'x.spanishmma.gana' : 'x.spanishmma.pierde',
+            [es.name, '${es.wins}-${es.losses}', otro.name, liga.siglas, peso]));
+  }
+
+  /// Cómo va un español con ranking. false si no hay ninguno.
+  bool _fichaDeUnEspanol() {
+    final List<Fighter> conPuesto = [
+      for (final f in _globalFighters)
+        if (f.rank >= 1 && f.rank <= 15 && ligaDeEtiqueta(f.leagueTag) != null && _esEspanolF(f)) f
+    ];
+    if (conPuesto.isEmpty) return false;
+    final Fighter f = conPuesto[_rng.nextInt(conPuesto.length)];
+    final String acr = ligaDeEtiqueta(f.leagueTag)!;
+    final League? liga = availableLeagues.where((l) => l.acronym == acr).firstOrNull;
+    if (liga == null) return false;
+    _tuitDe(
+        creadorDe(kCreadorSpanishMma)!,
+        fraseDeBanco(variador, kBancoVideos, kBancoVideosHuecos, 'x.spanishmma.ficha',
+            [f.name, '${f.wins}-${f.losses}', '${f.rank}', liga.siglas, f.weightClass.split(' (').first.toLowerCase()]));
+    return true;
   }
 
   /// Que cada creador tenga algo en el muro (también en una partida de antes):
@@ -21139,6 +21233,7 @@ Manager({
           ));
     }
     _peleaDeUnCompanero(ganador, perdedor, liga, titulo: titulo);
+    _resultadoDeUnEspanol(ganador, perdedor, liga);
     // Para los vídeos: lo que interesa (los rangos aún son los de antes).
     if (liga.prestige >= 40 || titulo) {
       final int pg = ganador.rank, pp = perdedor.rank;

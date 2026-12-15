@@ -1081,6 +1081,65 @@ b('x.platano.reaccion',
   ('Sislocura ehhh lo de {0}', 'Thisiscrazy ehhh what {0} did', 'Issoéloucura ehhh o que {0} fez'))
 
 
+# ── SPANISH MMA ─────────────────────────────────────────────────────────────
+# SPANISH MMA (@spanish_mma, la calavera en llamas): cuenta de información del
+# MMA español. La pidió el jugador el 15 de diciembre de 2026, como los demás
+# creadores, con canal, cuenta y firma. Cómo escribe: «🚨 Breaking!», el
+# récord entre paréntesis, «regresa a la jaula para enfrentar a», «en la
+# categoría welterweight» (el peso en inglés) y las etiquetas al final entre
+# corchetes: «[ #AFL | #MMASPAIN ]». Sobre todo, los españoles.
+# Los de los españoles: {0} el español, {1} su récord, {2} el otro, {3} la
+# liga, {4} el peso en inglés (sin traducir, como lo escribe él).
+b('x.spanishmma.gana',
+  ('🚨 Breaking! El español {0} ({1}) se impone a {2} en la {3} y suma una victoria más en la categoría {4}. [ #{3} | #MMASPAIN ]', '🚨 Breaking! Spain\'s {0} ({1}) beats {2} in the {3} and adds another win at {4}. [ #{3} | #MMASPAIN ]', '🚨 Breaking! O espanhol {0} ({1}) vence {2} na {3} e soma mais uma vitória na categoria {4}. [ #{3} | #MMASPAIN ]'),
+  ('🚨 Victoria española en la {3}: {0} ({1}) derrota a {2} en la categoría {4}. [ #{3} | #MMASPAIN ]', '🚨 Spanish win in the {3}: {0} ({1}) defeats {2} at {4}. [ #{3} | #MMASPAIN ]', '🚨 Vitória espanhola na {3}: {0} ({1}) derrota {2} na categoria {4}. [ #{3} | #MMASPAIN ]'),
+  ('{0} ({1}) no falla: gana a {2} en la {3}. Orgullo nacional en la categoría {4}. [ #{3} | #MMASPAIN ]', '{0} ({1}) delivers: beats {2} in the {3}. National pride at {4}. [ #{3} | #MMASPAIN ]', '{0} ({1}) não falha: vence {2} na {3}. Orgulho nacional na categoria {4}. [ #{3} | #MMASPAIN ]'))
+b('x.spanishmma.pierde',
+  ('El español {0} ({1}) cae ante {2} en la {3}, en la categoría {4}. Toca levantarse. [ #{3} | #MMASPAIN ]', 'Spain\'s {0} ({1}) falls to {2} in the {3}, at {4}. Time to get back up. [ #{3} | #MMASPAIN ]', 'O espanhol {0} ({1}) cai diante de {2} na {3}, na categoria {4}. Hora de levantar. [ #{3} | #MMASPAIN ]'),
+  ('🚨 Derrota de {0} ({1}) frente a {2} en la {3}. Seguiremos informando. [ #{3} | #MMASPAIN ]', '🚨 Loss for {0} ({1}) against {2} in the {3}. More to follow. [ #{3} | #MMASPAIN ]', '🚨 Derrota de {0} ({1}) diante de {2} na {3}. Seguiremos informando. [ #{3} | #MMASPAIN ]'))
+# {0} el español, {1} su récord, {2} su puesto, {3} la liga, {4} el peso en inglés.
+b('x.spanishmma.ficha',
+  ('El español {0} ({1}) es el número {2} de la categoría {4} en la {3}. Ojo a él. [ #{3} | #MMASPAIN ]', 'Spain\'s {0} ({1}) is number {2} at {4} in the {3}. Keep an eye on him. [ #{3} | #MMASPAIN ]', 'O espanhol {0} ({1}) é o número {2} da categoria {4} na {3}. Fiquem de olho. [ #{3} | #MMASPAIN ]'),
+  ('🚨 Así está el ranking: {0} ({1}), #{2} del peso {4} en la {3}, sigue apretando arriba. [ #{3} | #MMASPAIN ]', '🚨 Rankings check: {0} ({1}), #{2} at {4} in the {3}, keeps pushing up. [ #{3} | #MMASPAIN ]', '🚨 Assim está o ranking: {0} ({1}), #{2} do peso {4} na {3}, segue apertando lá em cima. [ #{3} | #MMASPAIN ]'),
+  ('Nombre a seguir: {0} ({1}), #{2} de la {3} en la categoría {4}. El MMA español viene fuerte. [ #{3} | #MMASPAIN ]', 'Name to watch: {0} ({1}), #{2} in the {3} at {4}. Spanish MMA is coming strong. [ #{3} | #MMASPAIN ]', 'Nome para acompanhar: {0} ({1}), #{2} da {3} na categoria {4}. O MMA espanhol vem forte. [ #{3} | #MMASPAIN ]'))
+b('x.spanishmma.normal',
+  ('🚨 Breaking! {1} va a por el cinturón de {0} en la {2}. Seguiremos informando. [ #{2} ]', '🚨 Breaking! {1} is going after {0}\'s belt in the {2}. More to follow. [ #{2} ]', '🚨 Breaking! {1} vai atrás do cinturão de {0} na {2}. Seguiremos informando. [ #{2} ]'),
+  ('{0} defiende el título de la {2} ante {1}. Os lo contamos todo. [ #{2} | #MMASPAIN ]', '{0} defends the {2} title against {1}. We\'ll tell you everything. [ #{2} | #MMASPAIN ]', '{0} defende o título da {2} diante de {1}. Contamos tudo. [ #{2} | #MMASPAIN ]'))
+b('x.spanishmma.dia',
+  ('Semana de velada en la {0}. Toda la información del MMA español, aquí. [ #{0} | #MMASPAIN ]', 'Fight week in the {0}. All the Spanish MMA news, right here. [ #{0} | #MMASPAIN ]', 'Semana de evento na {0}. Toda a informação do MMA espanhol, aqui. [ #{0} | #MMASPAIN ]'),
+  ('Cartel, resultados y última hora del MMA nacional: en esta cuenta. #MMASPAIN', 'Cards, results and breaking news from Spanish MMA: on this account. #MMASPAIN', 'Card, resultados e última hora do MMA nacional: nesta conta. #MMASPAIN'),
+  ('Seguimos de cerca a todos los españoles de la {0}. [ #{0} | #MMASPAIN ]', 'We\'re following every Spaniard in the {0} closely. [ #{0} | #MMASPAIN ]', 'Acompanhamos de perto todos os espanhóis da {0}. [ #{0} | #MMASPAIN ]'))
+b('x.spanishmma.reaccion',
+  ('🚨 Breaking! {0} se impone a {1} en la {2}. [ #{2} ]', '🚨 Breaking! {0} beats {1} in the {2}. [ #{2} ]', '🚨 Breaking! {0} vence {1} na {2}. [ #{2} ]'),
+  ('Resultado: {0} gana a {1} en la {2}. Seguiremos informando. #MMASPAIN', 'Result: {0} beats {1} in the {2}. More to follow. #MMASPAIN', 'Resultado: {0} vence {1} na {2}. Seguiremos informando. #MMASPAIN'))
+b('x.spanishmma.broma',
+  ('Fin de semana con tres veladas a la vez. Que alguien nos preste otro par de ojos #MMASPAIN', 'Weekend with three fight nights at once. Someone lend us another pair of eyes #MMASPAIN', 'Fim de semana com três eventos ao mesmo tempo. Alguém empresta outro par de olhos #MMASPAIN'),
+  ('Hoy tocaba descanso. Mentira, estamos poniendo al día los récords de todos los españoles', 'Today was a rest day. Just kidding, we\'re updating every Spaniard\'s record', 'Hoje era dia de descanso. Mentira, estamos atualizando os cartéis de todos os espanhóis'),
+  ('Si hay un español peleando, lo contamos. Aunque sea a las cuatro de la mañana', 'If a Spaniard is fighting, we cover it. Even at four in the morning', 'Se tem um espanhol lutando, a gente conta. Mesmo às quatro da manhã'))
+b('x.spanishmma.video',
+  ('Nuevo vídeo en el canal: {0} #MMASPAIN', 'New video on the channel: {0} #MMASPAIN', 'Vídeo novo no canal: {0} #MMASPAIN'),
+  ('🚨 Ya disponible en el canal: {0}', '🚨 Now up on the channel: {0}', '🚨 Já disponível no canal: {0}'))
+b('v.spanishmma.pelea',
+  ('BREAKING: {0} gana a {1} en la {2} | MMA español', 'BREAKING: {0} beats {1} in the {2} | Spanish MMA', 'BREAKING: {0} vence {1} na {2} | MMA espanhol'),
+  ('RESULTADO: {0} vs {1} en la {2} #MMASPAIN', 'RESULT: {0} vs {1} in the {2} #MMASPAIN', 'RESULTADO: {0} vs {1} na {2} #MMASPAIN'))
+b('v.spanishmma.previa',
+  ('{0} regresa a la jaula para enfrentar a {1} en la {2}', '{0} returns to the cage to face {1} in the {2}', '{0} volta ao cage para enfrentar {1} na {2}'),
+  ('PREVIA: {0} vs {1} | {2} #MMASPAIN', 'PREVIEW: {0} vs {1} | {2} #MMASPAIN', 'PRÉVIA: {0} vs {1} | {2} #MMASPAIN'))
+b('v.spanishmma.fichaje',
+  ('BREAKING: {0} firma con la {1}', 'BREAKING: {0} signs with the {1}', 'BREAKING: {0} assina com a {1}'),
+  ('{0} da el salto a la {1} | MMA español', '{0} makes the jump to the {1} | Spanish MMA', '{0} dá o salto para a {1} | MMA espanhol'))
+b('v.spanishmma.noticias',
+  ('Toda la actualidad del MMA español: {2}, {3} y la {0}', 'All the Spanish MMA news: {2}, {3} and the {0}', 'Toda a atualidade do MMA espanhol: {2}, {3} e a {0}'),
+  ('ÚLTIMA HORA de la {0}: {2} y {3} #MMASPAIN', 'BREAKING from the {0}: {2} and {3} #MMASPAIN', 'ÚLTIMA HORA da {0}: {2} e {3} #MMASPAIN'))
+b('v.spanishmma.perfil',
+  ('Conoce a {0}: el que pelea en la {2}', 'Meet {0}: the one fighting in the {2}', 'Conheça {0}: quem luta na {2}'),
+  ('{0}, de los carteles pequeños a la {2} | MMA español', '{0}, from small cards to the {2} | Spanish MMA', '{0}, dos eventos pequenos à {2} | MMA espanhol'))
+b('c.spanishmma',
+  ('La mejor cuenta de MMA español, sin duda', 'The best Spanish MMA account, no doubt', 'A melhor conta de MMA espanhol, sem dúvida'),
+  ('Gracias por apoyar siempre a los nuestros', 'Thanks for always backing our guys', 'Obrigado por sempre apoiar os nossos'),
+  ('Vamos {0}, a por todas', 'Let\'s go {0}, all the way', 'Vamos {0}, com tudo'),
+  ('Siempre los primeros con la información', 'Always first with the news', 'Sempre os primeiros com a informação'))
+
 # ── TUITS DE BROMA Y DEL DÍA A DÍA ──────────────────────────────────────────
 # El jugador (diciembre de 2026): que los creadores también pongan tuits
 # normales y chistes, no solo de peleas. Sin huecos.

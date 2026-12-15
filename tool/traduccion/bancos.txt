@@ -5652,6 +5652,142 @@ ES: Sislocura ehhh lo de {0}
 EN: Thisiscrazy ehhh what {0} did
 PT: Issoéloucura ehhh o que {0} fez
 
+ES: 🚨 Breaking! El español {0} ({1}) se impone a {2} en la {3} y suma una victoria más en la categoría {4}. [ #{5} | #MMASPAIN ]
+EN: 🚨 Breaking! Spain's {0} ({1}) beats {2} in the {3} and adds another win at {4}. [ #{3} | #MMASPAIN ]
+PT: 🚨 Breaking! O espanhol {0} ({1}) vence {2} na {3} e soma mais uma vitória na categoria {4}. [ #{3} | #MMASPAIN ]
+
+ES: 🚨 Victoria española en la {0}: {1} ({2}) derrota a {3} en la categoría {4}. [ #{5} | #MMASPAIN ]
+EN: 🚨 Spanish win in the {0}: {1} ({2}) defeats {3} at {4}. [ #{0} | #MMASPAIN ]
+PT: 🚨 Vitória espanhola na {0}: {1} ({2}) derrota {3} na categoria {4}. [ #{0} | #MMASPAIN ]
+
+ES: {0} ({1}) no falla: gana a {2} en la {3}. Orgullo nacional en la categoría {4}. [ #{5} | #MMASPAIN ]
+EN: {0} ({1}) delivers: beats {2} in the {3}. National pride at {4}. [ #{3} | #MMASPAIN ]
+PT: {0} ({1}) não falha: vence {2} na {3}. Orgulho nacional na categoria {4}. [ #{3} | #MMASPAIN ]
+
+ES: El español {0} ({1}) cae ante {2} en la {3}, en la categoría {4}. Toca levantarse. [ #{5} | #MMASPAIN ]
+EN: Spain's {0} ({1}) falls to {2} in the {3}, at {4}. Time to get back up. [ #{3} | #MMASPAIN ]
+PT: O espanhol {0} ({1}) cai diante de {2} na {3}, na categoria {4}. Hora de levantar. [ #{3} | #MMASPAIN ]
+
+ES: 🚨 Derrota de {0} ({1}) frente a {2} en la {3}. Seguiremos informando. [ #{4} | #MMASPAIN ]
+EN: 🚨 Loss for {0} ({1}) against {2} in the {3}. More to follow. [ #{3} | #MMASPAIN ]
+PT: 🚨 Derrota de {0} ({1}) diante de {2} na {3}. Seguiremos informando. [ #{3} | #MMASPAIN ]
+
+ES: El español {0} ({1}) es el número {2} de la categoría {3} en la {4}. Ojo a él. [ #{5} | #MMASPAIN ]
+EN: Spain's {0} ({1}) is number {2} at {3} in the {4}. Keep an eye on him. [ #{4} | #MMASPAIN ]
+PT: O espanhol {0} ({1}) é o número {2} da categoria {3} na {4}. Fiquem de olho. [ #{4} | #MMASPAIN ]
+
+ES: 🚨 Así está el ranking: {0} ({1}), #{2} del peso {3} en la {4}, sigue apretando arriba. [ #{5} | #MMASPAIN ]
+EN: 🚨 Rankings check: {0} ({1}), #{2} at {3} in the {4}, keeps pushing up. [ #{4} | #MMASPAIN ]
+PT: 🚨 Assim está o ranking: {0} ({1}), #{2} do peso {3} na {4}, segue apertando lá em cima. [ #{4} | #MMASPAIN ]
+
+ES: Nombre a seguir: {0} ({1}), #{2} de la {3} en la categoría {4}. El MMA español viene fuerte. [ #{5} | #MMASPAIN ]
+EN: Name to watch: {0} ({1}), #{2} in the {3} at {4}. Spanish MMA is coming strong. [ #{3} | #MMASPAIN ]
+PT: Nome para acompanhar: {0} ({1}), #{2} da {3} na categoria {4}. O MMA espanhol vem forte. [ #{3} | #MMASPAIN ]
+
+ES: 🚨 Breaking! {0} va a por el cinturón de {1} en la {2}. Seguiremos informando. [ #{3} ]
+EN: 🚨 Breaking! {0} is going after {1}'s belt in the {2}. More to follow. [ #{2} ]
+PT: 🚨 Breaking! {0} vai atrás do cinturão de {1} na {2}. Seguiremos informando. [ #{2} ]
+
+ES: {0} defiende el título de la {1} ante {2}. Os lo contamos todo. [ #{3} | #MMASPAIN ]
+EN: {0} defends the {1} title against {2}. We'll tell you everything. [ #{1} | #MMASPAIN ]
+PT: {0} defende o título da {1} diante de {2}. Contamos tudo. [ #{1} | #MMASPAIN ]
+
+ES: Semana de velada en la {0}. Toda la información del MMA español, aquí. [ #{1} | #MMASPAIN ]
+EN: Fight week in the {0}. All the Spanish MMA news, right here. [ #{0} | #MMASPAIN ]
+PT: Semana de evento na {0}. Toda a informação do MMA espanhol, aqui. [ #{0} | #MMASPAIN ]
+
+ES: Cartel, resultados y última hora del MMA nacional: en esta cuenta. #MMASPAIN
+EN: Cards, results and breaking news from Spanish MMA: on this account. #MMASPAIN
+PT: Card, resultados e última hora do MMA nacional: nesta conta. #MMASPAIN
+
+ES: Seguimos de cerca a todos los españoles de la {0}. [ #{1} | #MMASPAIN ]
+EN: We're following every Spaniard in the {0} closely. [ #{0} | #MMASPAIN ]
+PT: Acompanhamos de perto todos os espanhóis da {0}. [ #{0} | #MMASPAIN ]
+
+ES: 🚨 Breaking! {0} se impone a {1} en la {2}. [ #{3} ]
+EN: 🚨 Breaking! {0} beats {1} in the {2}. [ #{2} ]
+PT: 🚨 Breaking! {0} vence {1} na {2}. [ #{2} ]
+
+ES: Resultado: {0} gana a {1} en la {2}. Seguiremos informando. #MMASPAIN
+EN: Result: {0} beats {1} in the {2}. More to follow. #MMASPAIN
+PT: Resultado: {0} vence {1} na {2}. Seguiremos informando. #MMASPAIN
+
+ES: Fin de semana con tres veladas a la vez. Que alguien nos preste otro par de ojos #MMASPAIN
+EN: Weekend with three fight nights at once. Someone lend us another pair of eyes #MMASPAIN
+PT: Fim de semana com três eventos ao mesmo tempo. Alguém empresta outro par de olhos #MMASPAIN
+
+ES: Hoy tocaba descanso. Mentira, estamos poniendo al día los récords de todos los españoles
+EN: Today was a rest day. Just kidding, we're updating every Spaniard's record
+PT: Hoje era dia de descanso. Mentira, estamos atualizando os cartéis de todos os espanhóis
+
+ES: Si hay un español peleando, lo contamos. Aunque sea a las cuatro de la mañana
+EN: If a Spaniard is fighting, we cover it. Even at four in the morning
+PT: Se tem um espanhol lutando, a gente conta. Mesmo às quatro da manhã
+
+ES: Nuevo vídeo en el canal: {0} #MMASPAIN
+EN: New video on the channel: {0} #MMASPAIN
+PT: Vídeo novo no canal: {0} #MMASPAIN
+
+ES: 🚨 Ya disponible en el canal: {0}
+EN: 🚨 Now up on the channel: {0}
+PT: 🚨 Já disponível no canal: {0}
+
+ES: BREAKING: {0} gana a {1} en la {2} | MMA español
+EN: BREAKING: {0} beats {1} in the {2} | Spanish MMA
+PT: BREAKING: {0} vence {1} na {2} | MMA espanhol
+
+ES: RESULTADO: {0} vs {1} en la {2} #MMASPAIN
+EN: RESULT: {0} vs {1} in the {2} #MMASPAIN
+PT: RESULTADO: {0} vs {1} na {2} #MMASPAIN
+
+ES: {0} regresa a la jaula para enfrentar a {1} en la {2}
+EN: {0} returns to the cage to face {1} in the {2}
+PT: {0} volta ao cage para enfrentar {1} na {2}
+
+ES: PREVIA: {0} vs {1} | {2} #MMASPAIN
+EN: PREVIEW: {0} vs {1} | {2} #MMASPAIN
+PT: PRÉVIA: {0} vs {1} | {2} #MMASPAIN
+
+ES: BREAKING: {0} firma con la {1}
+EN: BREAKING: {0} signs with the {1}
+PT: BREAKING: {0} assina com a {1}
+
+ES: {0} da el salto a la {1} | MMA español
+EN: {0} makes the jump to the {1} | Spanish MMA
+PT: {0} dá o salto para a {1} | MMA espanhol
+
+ES: Toda la actualidad del MMA español: {0}, {1} y la {2}
+EN: All the Spanish MMA news: {0}, {1} and the {2}
+PT: Toda a atualidade do MMA espanhol: {0}, {1} e a {2}
+
+ES: ÚLTIMA HORA de la {0}: {1} y {2} #MMASPAIN
+EN: BREAKING from the {0}: {1} and {2} #MMASPAIN
+PT: ÚLTIMA HORA da {0}: {1} e {2} #MMASPAIN
+
+ES: Conoce a {0}: el que pelea en la {1}
+EN: Meet {0}: the one fighting in the {1}
+PT: Conheça {0}: quem luta na {1}
+
+ES: {0}, de los carteles pequeños a la {1} | MMA español
+EN: {0}, from small cards to the {1} | Spanish MMA
+PT: {0}, dos eventos pequenos à {1} | MMA espanhol
+
+ES: La mejor cuenta de MMA español, sin duda
+EN: The best Spanish MMA account, no doubt
+PT: A melhor conta de MMA espanhol, sem dúvida
+
+ES: Gracias por apoyar siempre a los nuestros
+EN: Thanks for always backing our guys
+PT: Obrigado por sempre apoiar os nossos
+
+ES: Vamos {0}, a por todas
+EN: Let's go {0}, all the way
+PT: Vamos {0}, com tudo
+
+ES: Siempre los primeros con la información
+EN: Always first with the news
+PT: Sempre os primeiros com a informação
+
 ES: Llevo tres horas eligiendo la miniatura. El vídeo lo hice en una
 EN: Three hours choosing the thumbnail. The video took one
 PT: Três horas escolhendo a miniatura. O vídeo levou uma

@@ -31,8 +31,11 @@ class ReaccionMedio {
 class Noticia {
   /// Orden de publicación: dice cuáles son nuevas.
   final int numero;
-  final String medio;
-  final String firma;
+
+  /// Quién la publica; se puede cambiar antes de publicarla (lo que va de
+  /// los españoles lo firma SPANISH MMA, `Manager._publicar`).
+  String medio;
+  String firma;
 
   /// cronica | previa | fichaje | breve
   final String tipo;

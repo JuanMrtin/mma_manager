@@ -1339,3 +1339,7 @@ PT: =
 ES: Plátano 🍌
 EN: =
 PT: =
+
+ES: SPANISH MMA
+EN: SPANISH MMA
+PT: SPANISH MMA

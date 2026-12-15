@@ -304,6 +304,7 @@ void main() {
       'luisrodriguez': '@luisrguez_mma',
       'doberdan': '@eldoberdanMMA',
       'platano': '@Platano',
+      'spanishmma': '@spanish_mma',
       'zurawski': '@eldiammante',
     };
     expect({for (final c in kCreadores) c.id: c.handleX}, todos);

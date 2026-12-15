@@ -105,23 +105,28 @@ const List<Canal> kCanales = [
   Canal('platano', 'Plátano', '@Platano', 'polemica', 2400, 64, 310000, 0xFFF2C230,
       'Cuenta parodia. Las ememea como nadie te las cuenta: reacciones, predicciones que fallan y la velada en directo. No coja.',
       pais: 'España', altaDia: 14, altaMes: 6, altaAno: 2022, ritmo: 1, real: true),
+  // SPANISH MMA vive en X e Instagram (33,6 mil): el canal es pequeño y con
+  // cifras inventadas, porque el jugador lo quería también en Tubo.
+  Canal('spanishmma', 'SPANISH MMA', '@spanish_mma', 'noticias', 3100, 140, 420000, 0xFFD32F2F,
+      'Noticias y medios de comunicación. Toda la información del MMA español: carteles, resultados y última hora.',
+      pais: 'España', altaDia: 8, altaMes: 3, altaAno: 2022, ritmo: 1.5, real: true),
 ];
 
 Canal canalDe(String id) => kCanales.firstWhere((c) => c.id == id, orElse: () => kCanales.first);
 
 /// Qué canales hacen cada tipo de vídeo.
 const Map<String, List<String>> kCanalesPorTipo = {
-  'reaccion': ['doberdan', 'sinlimites', 'platano', 'diegoortiz'],
+  'reaccion': ['doberdan', 'sinlimites', 'platano', 'diegoortiz', 'spanishmma'],
   'analisis': ['cesaralonso', 'diegoortiz', 'sinlimites', 'doberdan'],
   'polemica': ['sinlimites', 'diegoortiz', 'platano', 'doberdan'],
-  'previa': ['doberdan', 'diegoortiz', 'sinlimites', 'luisrodriguez', 'platano'],
+  'previa': ['doberdan', 'diegoortiz', 'sinlimites', 'luisrodriguez', 'platano', 'spanishmma'],
   'ranking': ['sinlimites', 'diegoortiz', 'doberdan'],
   'lista': ['sinlimites', 'cesaralonso', 'platano'],
   'historia': ['sinlimites', 'luisrodriguez', 'diegoortiz'],
   'tecnica': ['cesaralonso', 'sinlimites'],
-  'noticias': ['doberdan', 'luisrodriguez', 'platano', 'diegoortiz'],
+  'noticias': ['doberdan', 'luisrodriguez', 'platano', 'diegoortiz', 'spanishmma'],
   'directo': ['sinlimites', 'diegoortiz', 'platano'],
-  'perfil': ['luisrodriguez', 'doberdan', 'diegoortiz', 'sinlimites'],
+  'perfil': ['luisrodriguez', 'doberdan', 'diegoortiz', 'sinlimites', 'spanishmma'],
 };
 
 /// El título de un creador en su estilo: la clave `v.<canal>.<qué>` si el
@@ -252,6 +257,9 @@ class TemaDeVideo {
   final double interes;
   final int dia;
 
+  /// Hay un español dentro: lo cubre SPANISH MMA (lib/creadores.dart).
+  final bool espanol;
+
   const TemaDeVideo({
     required this.tipo,
     required this.a,
@@ -265,7 +273,13 @@ class TemaDeVideo {
     this.defensa = false,
     this.sorpresa = false,
     this.polemica = false,
+    this.espanol = false,
   });
+
+  /// El mismo tema, marcado como de un español.
+  TemaDeVideo conEspanol() => TemaDeVideo(
+      tipo: tipo, a: a, b: b, liga: liga, interes: interes, dia: dia, metodo: metodo, gana: gana,
+      titulo: titulo, defensa: defensa, sorpresa: sorpresa, polemica: polemica, espanol: true);
 
   bool get ko => metodo.toUpperCase().contains('KO');
   bool get sub => metodo.toUpperCase().contains('SUB');
@@ -277,7 +291,7 @@ class TemaDeVideo {
         'l': liga,
         'm': metodo,
         'g': gana ? 1 : 0,
-        'f': [titulo ? 1 : 0, defensa ? 1 : 0, sorpresa ? 1 : 0, polemica ? 1 : 0],
+        'f': [titulo ? 1 : 0, defensa ? 1 : 0, sorpresa ? 1 : 0, polemica ? 1 : 0, espanol ? 1 : 0],
         'i': interes,
         'd': dia,
       };
@@ -296,6 +310,7 @@ class TemaDeVideo {
       defensa: bit(1),
       sorpresa: bit(2),
       polemica: bit(3),
+      espanol: bit(4),
       interes: (j['i'] as num?)?.toDouble() ?? 0.2,
       dia: (j['d'] as num?)?.toInt() ?? 0,
     );
@@ -330,6 +345,10 @@ class MundoDeVideos {
   /// Las promotoras con cinturón: (campeón, aspirante, siglas, defensas, prestigio).
   final List<(String, String, String, int, int)> cinturones;
 
+  /// Los españoles con puesto (nombre y siglas de su liga): de ellos habla el
+  /// canal de SPANISH MMA.
+  final List<(String, String)> espanoles;
+
   const MundoDeVideos({
     required this.hoy,
     required this.ligaGrande,
@@ -345,6 +364,7 @@ class MundoDeVideos {
     this.yoSeguidores = 0,
     this.yoVictorias = 0,
     this.cinturones = const [],
+    this.espanoles = const [],
   });
 
   /// Cuánto interesas tú: tus seguidores y tu promotora.
@@ -523,7 +543,11 @@ class Tubo {
 
   /// Un canal de los que hacen [tipo] y llegan a un tema de [interes]: los
   /// grandes solo cubren lo que interesa; los pequeños, todo.
-  Canal? _canalPara(String tipo, double interes, Random r, {Set<String> ya = const {}}) {
+  ///
+  /// SPANISH MMA solo cubre lo de los españoles ([espanol]); con [solo], solo
+  /// ese canal, si le toca y puede.
+  Canal? _canalPara(String tipo, double interes, Random r,
+      {Set<String> ya = const {}, bool espanol = false, String? solo}) {
     // Lo que ha subido cada uno en los últimos treinta días.
     final int ultimo = videos.fold<int>(0, (a, x) => max(a, x.dia));
     final Map<String, int> recientes = {};
@@ -532,7 +556,7 @@ class Tubo {
     }
     final List<Canal> l = [
       for (final id in kCanalesPorTipo[tipo] ?? const <String>[])
-        if (!ya.contains(id))
+        if (!ya.contains(id) && (solo == null || id == solo) && (id != 'spanishmma' || espanol))
           if (_llega(canalDe(id), interes) && (recientes[id] ?? 0) < _topeAlMes(canalDe(id))) canalDe(id),
     ];
     if (l.isEmpty) return null;
@@ -596,7 +620,12 @@ class Tubo {
         _ when t.polemica => i == 0 ? 'polemica' : (r.nextBool() ? 'polemica' : 'analisis'),
         _ => i == 0 ? 'reaccion' : (i == 1 ? 'analisis' : (r.nextInt(3) == 0 ? 'polemica' : 'analisis')),
       };
-      final Canal? c = _canalPara(tipo, t.interes, r, ya: ya) ?? _canalPara('analisis', t.interes, r, ya: ya);
+      // Lo de un español, primero en SPANISH MMA.
+      final Canal? c = (t.espanol && i == 0
+              ? _canalPara(tipo, t.interes, r, ya: ya, espanol: true, solo: 'spanishmma')
+              : null) ??
+          _canalPara(tipo, t.interes, r, ya: ya) ??
+          _canalPara('analisis', t.interes, r, ya: ya);
       if (c == null) break;
       ya.add(c.id);
       final String titulo;
@@ -834,6 +863,14 @@ class Tubo {
       {String? liga, (String, String)? pareja, Canal? canal, bool contar = true}) {
     final Canal? c = canal ?? _canalPara(tipo, interes, r);
     if (c == null) return null;
+    // SPANISH MMA solo habla de españoles: dos de la misma liga si puede.
+    if (c.id == 'spanishmma' && m.espanoles.length >= 2) {
+      final (String n1, String l1) = m.espanoles[r.nextInt(m.espanoles.length)];
+      final List<(String, String)> misma = [for (final e in m.espanoles) if (e.$2 == l1 && e.$1 != n1) e];
+      final List<(String, String)> otros = misma.isNotEmpty ? misma : [for (final e in m.espanoles) if (e.$1 != n1) e];
+      pareja = (n1, otros[r.nextInt(otros.length)].$1);
+      liga = l1;
+    }
     final List<String> a = _huecos(m, ts, r, liga: liga, pareja: pareja);
     final String titulo = _b(v, _claveDe(c, tipo, clave, r), a);
     // Si el título nombra a alguien, de eso va el vídeo (para los comentarios

@@ -10872,3 +10872,7 @@ PT: O lado humano do MMA. Informação, análises das lutas e entrevistas em esp
 ES: Cuenta parodia. Las ememea como nadie te las cuenta: reacciones, predicciones que fallan y la velada en directo. No coja.
 EN: Parody account. Emmay like nobody else tells it: reactions, predictions that miss and fight night live. Don't grab.
 PT: Conta paródia. O emeemeá como ninguém te conta: reações, palpites que erram e o evento ao vivo. Não agarre.
+
+ES: Noticias y medios de comunicación. Toda la información del MMA español: carteles, resultados y última hora.
+EN: News and media. All the Spanish MMA news: fight cards, results and breaking news.
+PT: Notícias e meios de comunicação. Toda a informação do MMA espanhol: cards, resultados e última hora.
