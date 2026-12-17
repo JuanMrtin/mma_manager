@@ -832,6 +832,10 @@ Manager({
     ultimaNoticiaVista = 0;
     tubo = Tubo();
     isProfessional = true;
+    // Ya debutó: al acabar su contrato le llegan ofertas como a cualquier
+    // profesional, no el primer contrato de la AFL (el jugador, diciembre de
+    // 2026: "solo te llega el contrato de AFL y te obliga").
+    _firstLeagueOfferSent = true;
     if (liga != null) {
       currentLeague = liga;
       // Su casa es su país: el de su nombre o el de su liga, como cualquiera.
@@ -1590,6 +1594,13 @@ Manager({
         }
       }
       return; // Bloqueamos el resto de ofertas profesionales mientras sea amateur
+    }
+
+    // Quien ya tiene peleas de profesional ya debutó: las partidas de antes
+    // con un peleador que ya existía no lo tenían apuntado y, al acabar su
+    // contrato, les llegaba el primer contrato de la AFL, obligatorio.
+    if (!_firstLeagueOfferSent && currentFighter.wins + currentFighter.losses + currentFighter.draws > 0) {
+      _firstLeagueOfferSent = true;
     }
 
     // 2. DEBUT PROFESIONAL: El primer contrato es siempre AFL (Iberian Fight League)

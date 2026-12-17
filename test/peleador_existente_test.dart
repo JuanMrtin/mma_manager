@@ -39,6 +39,37 @@ void main() {
     expect(m.currentFighter.socialMediaFollowers, inInclusiveRange(1000, 20000));
   });
 
+  // El jugador (diciembre de 2026): "cuando seleccionas un peleador que existe
+  // y acabas el contrato que ya tenías, solo te llega el contrato de AFL y te
+  // obliga". Ya es profesional: le llegan ofertas normales, que puede rechazar.
+  for (final antes in [false, true]) {
+    test('al acabar su contrato no le llega el primer contrato de la AFL${antes ? ' (partida de antes)' : ''}', () {
+      final f = _de((f) => f.leagueTag == 'NZF' && f.rank >= 1 && f.rank <= 5 && f.wins + f.losses > 5);
+      final m = Manager(name: 'P', currentFighter: f)
+        ..initGlobalFighters(generateDatabase()..removeWhere((x) => x.name == f.name))
+        ..empezarConPeleadorExistente();
+      expect(m.firstLeagueOfferSent, isTrue);
+      // Se acaba el contrato que traía.
+      m
+        ..currentLeague = null
+        ..fightsLeftOnContract = 0
+        ..currentLeagueOffer = null
+        ..money = 50000;
+      // Una partida guardada antes del arreglo no lo tenía apuntado.
+      if (antes) m.firstLeagueOfferSent = false;
+      bool oferta = false;
+      for (int i = 0; i < 80 && !oferta; i++) {
+        m.advanceWeek();
+        m.pendingEvent = null;
+        final o = m.currentLeagueOffer;
+        if (o == null) continue;
+        expect(o.isFirstPro, isFalse, reason: 'le llegó el primer contrato de ${o.league.acronym}');
+        oferta = true;
+      }
+      expect(oferta, isTrue, reason: 'ninguna promotora le ha ofrecido nada');
+    });
+  }
+
   test('un amateur empieza como cualquier carrera nueva', () {
     final f = _de((f) => f.leagueTag == 'AFL' && f.wins + f.losses == 0);
     final m = Manager(name: 'P', currentFighter: f)..empezarConPeleadorExistente();
