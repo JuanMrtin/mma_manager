@@ -335,9 +335,9 @@ b('v.sinlimites.lista',
   ('{1} rivales de {2} antes y después de la pelea', '{1} of {2}\'s opponents before and after the fight', '{1} rivais de {2} antes e depois da luta'),
   ('Los {1} peleadores que TIENES que ver en la {0}', 'The {1} fighters you HAVE to watch in the {0}', 'Os {1} lutadores que você PRECISA ver na {0}'),
   ('TOP {1} KOs de {4} en la {0}', 'TOP {1} KOs of {4} in the {0}', 'TOP {1} nocautes de {4} na {0}'),
-  ('TOP {1} peleas más esperadas del peso {5}', 'TOP {1} most anticipated fights at {5}', 'TOP {1} lutas mais esperadas do peso {5}'))
+  ('TOP {1} peleas más esperadas del {5}', 'TOP {1} most anticipated fights at {5}', 'TOP {1} lutas mais esperadas do {5}'))
 b('v.sinlimites.ranking',
-  ('Mi RANKING del peso {5} en la {0} | ¿Estás de acuerdo?', 'My {5} RANKING in the {0} | Do you agree?', 'Meu RANKING do peso {5} na {0} | Concorda?'),
+  ('Mi RANKING del {5} en la {0} | ¿Estás de acuerdo?', 'My {5} RANKING in the {0} | Do you agree?', 'Meu RANKING do {5} na {0} | Concorda?'),
   ('¡GUÍA PARA ENTENDER LA {0}! (reglas, ránkings, pesos, campeones)', 'A GUIDE TO UNDERSTANDING THE {0}! (rules, rankings, weights, champions)', 'GUIA PARA ENTENDER A {0}! (regras, rankings, pesos, campeões)'))
 b('v.sinlimites.historia',
   ('{2} - LA MENTALIDAD DEL ÉXITO (Su historia)', '{2} - THE WINNING MINDSET (His story)', '{2} - A MENTALIDADE DO SUCESSO (Sua história)'),
@@ -406,7 +406,7 @@ b('v.luisrodriguez.perfil',
   ('ENTREVISTA a {0} | Su presente en la {1}, su FUTURO y lo que viene', 'INTERVIEW with {0} | His present in the {1}, his FUTURE and what\'s next', 'ENTREVISTA com {0} | Seu presente na {1}, seu FUTURO e o que vem'))
 b('v.luisrodriguez.historia',
   ('La GRAN HISTORIA de {2}: del gimnasio de barrio a la {0}', 'The GREAT STORY of {2}: from the local gym to the {0}', 'A GRANDE HISTÓRIA de {2}: da academia do bairro à {0}'),
-  ('{2}, el que QUIERE CONQUISTAR el peso {5} | Entrevista #MMA', '{2}, the one who WANTS TO CONQUER {5} | Interview #MMA', '{2}, quem QUER CONQUISTAR o peso {5} | Entrevista #MMA'))
+  ('{2}, el que QUIERE CONQUISTAR el {5} | Entrevista #MMA', '{2}, the one who WANTS TO CONQUER {5} | Interview #MMA', '{2}, quem QUER CONQUISTAR o {5} | Entrevista #MMA'))
 b('v.luisrodriguez.noticias',
   ('Lo que dejó {4} en las MMA | Toda la actualidad #MMA', 'What {4} left us in MMA | All the news #MMA', 'O que {4} deixou no MMA | Toda a atualidade #MMA'),
   ('{2} y {3}: la ACTUALIDAD de la {0} esta semana', '{2} and {3}: the {0} NEWS this week', '{2} e {3}: a ATUALIDADE da {0} nesta semana'))
@@ -1043,7 +1043,7 @@ b('v.platano.lista',
   ('{1} peleas de la {0} que vi con un plátano en la mano', '{1} {0} fights I watched with a banana in my hand', '{1} lutas da {0} que vi com uma banana na mão'),
   ('TOP {1} momentos de {4} en las ememea (el último me dolió)', 'TOP {1} emmay moments of {4} (the last one hurt)', 'TOP {1} momentos de {4} no emeemeá (o último doeu)'),
   ('{1} veces que alguien cogió y no tenía que coger', '{1} times someone grabbed when they shouldn\'t have', '{1} vezes que alguém agarrou quando não devia'),
-  ('Los {1} del peso {5} que mmás se lo curran por 4 perras', 'The {1} at {5} who work the hardest for peanuts', 'Os {1} do peso {5} que mmais ralam por quatro trocados'))
+  ('Los {1} del {5} que mmás se lo curran por 4 perras', 'The {1} at {5} who work the hardest for peanuts', 'Os {1} do {5} que mmais ralam por quatro trocados'))
 b('v.platano.noticias',
   ('Resumen de la semana de la {0} pero contado por un plátano', 'The {0} week in review, but told by a banana', 'Resumo da semana da {0}, mas contado por uma banana'),
   ('¿{2} vs {3} en la {0}? Con la que está cayendo, hermano', '{2} vs {3} in the {0}? With everything going on, brother', '{2} vs {3} na {0}? Com tudo isso acontecendo, irmão'),
@@ -1304,3 +1304,585 @@ mas('x.doberdan.normal',
 mas('x.doberdan.reaccion',
   ('"Sudor, sangre y voluntad". {0} gana a {1} #MMA #{2}', '"Sweat, blood and will". {0} beats {1} #MMA #{2}', '"Suor, sangue e vontade". {0} vence {1} #MMA #{2}'),
   ('¿{0} se ganará su sitio o solo habla de más? #MMA #Motivación', 'Will {0} earn his place or is he all talk? #MMA #Motivation', '{0} vai conquistar seu lugar ou só fala demais? #MMA #Motivação'))
+
+
+# ── LOS CREADORES, MÁS PARECIDOS A COMO SON (17 de diciembre de 2026) ───────
+# El jugador: "investiga como suele publicar y como habla cada uno para que sea
+# igual que en la vida real y añade más variedad de títulos, publicaciones y
+# miniaturas, muchas más". De sus canales y de sus cuentas de X ese día: se
+# imita cómo titulan y escriben, no se copia nada suyo, y solo salen nombres
+# del mundo del juego. Fuera lo que no va en el juego (política, religión,
+# apuestas, sustancias, marcas). Los huecos, los de arriba con la misma clave.
+# Las claves `m.<canal>` son las palabras de miniatura de cada uno: las usa a
+# veces en lugar de las de todos (`Tubo._nuevo`).
+def anade(clave, *frases):
+    B.setdefault(clave, []).extend(frases)
+
+
+# MMARC: Mayúsculas en Cada Palabra, el evento como documental, «BOOM!»,
+# «SE VIENE!», «LO HIZO:», «Se acaba de liar:», «Esto no me lo esperaba...»,
+# sus formatos fijos (Opiniones Impopulares, MMARC AWARDS, Decisiones
+# Imposibles, Q&A de miembros) y en X «AND STILL!», «HISTORIA, AMIGOS», los
+# panas del chat y «Ya os voy avisando gente…».
+anade('v.mmarc.lista',
+  ('Vuestras Opiniones Impopulares Sobre la {0}', 'Your Unpopular Opinions About the {0}', 'Suas Opiniões Impopulares Sobre a {0}'),
+  ('MMARC AWARDS🏆 Lo Mejor y lo Peor de {4}', 'MMARC AWARDS🏆 The Best and Worst of {4}', 'MMARC AWARDS🏆 O Melhor e o Pior de {4}'),
+  ('DECISIONES IMPOSIBLES DE LA {0} #{1}', 'IMPOSSIBLE {0} DECISIONS #{1}', 'DECISÕES IMPOSSÍVEIS DA {0} #{1}'),
+  ('{1} Récords de la {0} Que NUNCA Se Romperán', '{1} {0} Records That Will NEVER Be Broken', '{1} Recordes da {0} Que NUNCA Serão Quebrados'),
+  ('Lo MEJOR y lo PEOR del {5}', 'The BEST and WORST of {5}', 'O MELHOR e o PIOR do {5}'),
+  ('Peleadores ANTES y DESPUÉS de Enfrentarse a {2}', 'Fighters BEFORE and AFTER Facing {2}', 'Lutadores ANTES e DEPOIS de Enfrentar {2}'),
+  ('{1} Momentos de {2} que se Convirtieron en MEMES', '{1} {2} Moments That Became MEMES', '{1} Momentos de {2} que Viraram MEMES'),
+  ('PELEAS POR HACER TRAS LA ÚLTIMA VELADA DE LA {0}!', 'FIGHTS TO MAKE AFTER THE LATEST {0} CARD!', 'LUTAS A FAZER DEPOIS DO ÚLTIMO EVENTO DA {0}!'),
+  ('Todos Los Campeones del {5} de la {0}', 'Every {0} {5} Champion', 'Todos os Campeões do {5} da {0}'),
+  ('ESTE EVENTO NO TIENE NINGÚN SENTIDO: {2} vs {3}', 'THIS EVENT MAKES NO SENSE: {2} vs {3}', 'ESTE EVENTO NÃO FAZ NENHUM SENTIDO: {2} vs {3}'),
+  ('La Mejor Pelea de Cada Mes en la {0}', 'The Best Fight of Every Month in the {0}', 'A Melhor Luta de Cada Mês na {0}'),
+  ('Q&A MIEMBROS: {2}, {3} y Vuestras Preguntas', 'MEMBERS Q&A: {2}, {3} and Your Questions', 'Q&A MEMBROS: {2}, {3} e Suas Perguntas'),
+  ('Las {1} Peores Decisiones de la Historia de la {0}', 'The {1} Worst Decisions in {0} History', 'As {1} Piores Decisões da História da {0}'),
+  ('Peleadores Que Se Retiraron DEMASIADO Pronto', 'Fighters Who Retired WAY Too Soon', 'Lutadores Que Se Aposentaram CEDO DEMAIS'))
+anade('v.mmarc.pelea',
+  ('BOOM! {0} lo HIZO contra {1}', 'BOOM! {0} DID IT against {1}', 'BOOM! {0} CONSEGUIU contra {1}'),
+  ('Esto no me lo esperaba... {0} vs {1}', 'I did not see this coming... {0} vs {1}', 'Eu não esperava isso... {0} vs {1}'),
+  ('PELEAS POR HACER TRAS {0} vs {1}!', 'FIGHTS TO MAKE AFTER {0} vs {1}!', 'LUTAS A FAZER DEPOIS DE {0} vs {1}!'),
+  ('{2}: {0} vs {1} | Una Noche Histórica (Documental)', '{2}: {0} vs {1} | A Historic Night (Documentary)', '{2}: {0} vs {1} | Uma Noite Histórica (Documentário)'),
+  ('Se acaba de liar: {0} y {1} en la {2}', 'It just kicked off: {0} and {1} in the {2}', 'Acabou de pegar fogo: {0} e {1} na {2}'),
+  ('Hasta aquí hemos llegado, {1}...', 'This is where it ends, {1}...', 'Chegamos até aqui, {1}...'),
+  ('{0} vs {1} | RESUMEN de la Pelea Que Nadie Vio Venir', '{0} vs {1} | RECAP of the Fight Nobody Saw Coming', '{0} vs {1} | RESUMO da Luta Que Ninguém Viu Chegar'))
+anade('v.mmarc.tuyo',
+  ('LO HIZO: {0} y la {1} ya No Pueden Ignorarlo', 'HE DID IT: {0}, and the {1} Can No Longer Ignore It', 'ELE CONSEGUIU: {0}, e a {1} Já Não Pode Ignorar'),
+  ('SE VIENE! El Momento de {0} en la {1}', "IT'S COMING! {0}'s Moment in the {1}", 'VEM AÍ! O Momento de {0} na {1}'))
+anade('x.mmarc.video',
+  ('🟣Vídeo nuevo! {0}', '🟣New video! {0}', '🟣Vídeo novo! {0}'),
+  ('SE VIENE! {0}', "IT'S COMING! {0}", 'VEM AÍ! {0}'),
+  ('Ya os voy avisando gente… mañana sale esto: {0}', "Heads up everyone… this drops tomorrow: {0}", 'Já vou avisando, galera… amanhã sai isso: {0}'))
+anade('x.mmarc.normal',
+  ('👀¿Qué os parece {0} contra {1}? ¿Tenéis hype? Yo admito que no lloré de alegría… pero será MUY entretenida', "👀What do you think of {0} vs {1}? Are you hyped? I admit I didn't cry with joy… but it'll be VERY entertaining", '👀O que acham de {0} contra {1}? Estão animados? Admito que não chorei de alegria… mas vai ser MUITO divertida'),
+  ('VAMOS A POR TI, {0}. TUS DÍAS ESTÁN CONTADOS AMIGO (firmado: {1})', 'COMING FOR YOU, {0}. YOUR DAYS ARE NUMBERED MY FRIEND (signed: {1})', 'VAMOS ATRÁS DE VOCÊ, {0}. SEUS DIAS ESTÃO CONTADOS AMIGO (assinado: {1})'),
+  ('Se me olvidó preguntaros: ¿quién gana, {0} o {1}?', 'I forgot to ask you: who wins, {0} or {1}?', 'Esqueci de perguntar: quem vence, {0} ou {1}?'))
+anade('x.mmarc.dia',
+  ('⏰Horarios de la {0} confirmados! Ya os voy avisando gente…', '⏰{0} start times confirmed! Heads up everyone…', '⏰Horários da {0} confirmados! Já vou avisando, galera…'),
+  ('Amigos, tengo algo que contaros…', 'Friends, I have something to tell you…', 'Amigos, tenho algo para contar…'),
+  ('Esta noche velada de la {0} con todos los panas del chat', 'Tonight, {0} fight night with all the homies in the chat', 'Hoje à noite, evento da {0} com toda a galera do chat'))
+anade('x.mmarc.reaccion',
+  ('AND STILL! {0}', 'AND STILL! {0}', 'AND STILL! {0}'),
+  ('HISTORIA, AMIGOS. {0} gana a {1}', 'HISTORY, FRIENDS. {0} beats {1}', 'HISTÓRIA, AMIGOS. {0} vence {1}'),
+  ('LO HIZO. {0}. Mañana vídeo', 'HE DID IT. {0}. Video tomorrow', 'ELE CONSEGUIU. {0}. Amanhã tem vídeo'))
+anade('x.mmarc.broma',
+  ('Un peleador de dos metros salvaje apareció! (Por eso yo parezco bajito)', "A wild two-metre fighter appeared! (That's why I look short)", 'Um lutador de dois metros selvagem apareceu! (Por isso eu pareço baixinho)'),
+  ('Me llena de orgullo ver cuánto ha crecido el MMA en español. GRACIAS', 'It fills me with pride to see how much MMA in Spanish has grown. THANK YOU', 'Me enche de orgulho ver o quanto o MMA em espanhol cresceu. OBRIGADO'))
+anade('c.mmarc',
+  ('Marc, saca ya Decisiones Imposibles #2 por favor', 'Marc, put out Impossible Decisions #2 already please', 'Marc, solta logo Decisões Impossíveis #2 por favor'),
+  ('Vengo del directo con los panas del chat, qué noche', 'Came from the stream with the homies in the chat, what a night', 'Vim da live com a galera do chat, que noite'),
+  ('Que {0} salga en los MMARC AWARDS sí o sí', '{0} has to be in the MMARC AWARDS, no question', '{0} tem que estar no MMARC AWARDS sim ou sim'))
+# Las palabras de miniatura de cada uno tienen que valer para cualquier vídeo
+# suyo (una lista, una previa, una historia): nada de «CANCELADA» ni «AND STILL».
+anade('m.mmarc',
+  ('BOOM!', '=', '='), ('NO TIENE SENTIDO', 'MAKES NO SENSE', 'NÃO FAZ SENTIDO'), ('INCREÍBLE', 'INCREDIBLE', 'INCRÍVEL'))
+
+# MMA Sin Límites (Cristian): «¿Qué sigue para…?», «NO ES PARA TANTO»,
+# historias de shorts («Una Vida de Desgracias #storytelling», «¿Quién es…? El
+# villano de…», «De … a …: La Salvaje historia de…»), retos («EL VÍDEO SE
+# ACABA CUANDO…», «Elige A Tu Peleador Favorito»), resúmenes semanales; en X,
+# hilos con 🧵👇, «‼️TREMENDOOOO‼️», «✖️ … 😟 Qué sigue para…?», «Contando los
+# días… ⏳» y «… ha demostrado que sigue siendo élite 👏🏻 Ahora bien…».
+anade('v.sinlimites.pelea',
+  ('{1} suma otra derrota 😟 ¿Qué sigue para {1}?', "{1} adds another loss 😟 What's next for {1}?", '{1} soma outra derrota 😟 O que vem para {1}?'),
+  ('{0} ha demostrado que sigue siendo ÉLITE 👏🏻 Ahora bien…', "{0} has shown he's still ELITE 👏🏻 That said…", '{0} mostrou que continua sendo ELITE 👏🏻 Agora, porém…'),
+  ('Me faltan palabras para lo de {0} en la {2}', "I'm lost for words about {0} in the {2}", 'Faltam palavras para o que {0} fez na {2}'),
+  ('RESPONDO a los HATERS de {0}!', "I ANSWER {0}'s HATERS!", 'RESPONDO aos HATERS de {0}!'),
+  ('{0} ESTÁ LOCO 🤓 Lo que hizo contra {1} | Resumen', '{0} IS CRAZY 🤓 What he did against {1} | Recap', '{0} É LOUCO 🤓 O que fez contra {1} | Resumo'))
+anade('v.sinlimites.perfil',
+  ('¿Quién es {0}? El villano de la {1}', 'Who is {0}? The villain of the {1}', 'Quem é {0}? O vilão da {1}'),
+  ('{0}: Una Vida de Desgracias #storytelling', '{0}: A Life of Misfortune #storytelling', '{0}: Uma Vida de Desgraças #storytelling'),
+  ('De la {1} a la {2}: La SALVAJE historia de {0}', 'From the {1} to the {2}: The WILD story of {0}', 'Da {1} à {2}: A história SELVAGEM de {0}'),
+  ('¿{0} está SOBREVALORADO?', 'Is {0} OVERRATED?', '{0} está SUPERVALORIZADO?'),
+  ('¿Quién Tiene Mejor Carrera Que {0}?', 'Who Has a Better Career Than {0}?', 'Quem Tem Carreira Melhor Que {0}?'),
+  ('ESTE ES {0}, el peleador del que todos hablan en la {1}', 'THIS IS {0}, the fighter everyone in the {1} is talking about', 'ESTE É {0}, o lutador de quem todos falam na {1}'),
+  ('CÓMO PELEA {0}? ¿Llegará a la {2}?', 'HOW DOES {0} FIGHT? Will he make the {2}?', 'COMO LUTA {0}? Vai chegar à {2}?'))
+anade('v.sinlimites.noticias',
+  ('Resumen Semanal de la {0} | Peleas oficiales, rumores y {2}', '{0} Weekly Recap | Official fights, rumours and {2}', 'Resumo Semanal da {0} | Lutas oficiais, rumores e {2}'),
+  ('🔥 CARTELERA COMPLETA de la {0}: {2} vs {3} y mucho más', '🔥 FULL {0} CARD: {2} vs {3} and much more', '🔥 CARD COMPLETO da {0}: {2} vs {3} e muito mais'),
+  ('Toda La Información Que Necesitas de {2} vs {3}!', 'All The Info You Need on {2} vs {3}!', 'Toda a Informação Que Você Precisa de {2} vs {3}!'),
+  ('¿A Qué Hora Pelea {2}? Horarios de la {0}', 'What Time Does {2} Fight? {0} Start Times', 'Que Horas {2} Luta? Horários da {0}'))
+anade('v.sinlimites.lista',
+  ('EL VÍDEO SE ACABA CUANDO aparezca {2}', 'THE VIDEO ENDS WHEN {2} shows up', 'O VÍDEO ACABA QUANDO {2} aparecer'),
+  ('Elige A Tu Peleador Favorito del {5}', 'Pick Your Favourite {5} Fighter', 'Escolha Seu Lutador Favorito do {5}'),
+  ('EL INCREÍBLE RÉCORD DE {2} Y {3} 🔥', 'THE INCREDIBLE RECORD OF {2} AND {3} 🔥', 'O INCRÍVEL CARTEL DE {2} E {3} 🔥'),
+  ('Los Canales de MMA en Español que TIENES que Ver', 'The Spanish-Language MMA Channels You HAVE to Watch', 'Os Canais de MMA em Espanhol que Você PRECISA Ver'))
+anade('v.sinlimites.ranking',
+  ('{2} ENTRA EN EL TOP! Así queda el {5} de la {0}', "{2} BREAKS INTO THE TOP! Here's the {0} {5} now", '{2} ENTRA NO TOP! Assim fica o {5} da {0}'))
+anade('x.sinlimites.normal',
+  ('🗣️ En la {2} se habló anoche de {0} contra {1}. Hago un resumido hilo por si te lo perdiste 🧵👇', "🗣️ The {2} talked about {0} vs {1} last night. Here's a short thread in case you missed it 🧵👇", '🗣️ Na {2} se falou ontem de {0} contra {1}. Faço um fio resumido caso você tenha perdido 🧵👇'),
+  ('{1} acaba de llegar y ya está a las puertas de una oportunidad por el cinturón de {0}', "{1} just got here and he's already knocking on the door of a title shot against {0}", '{1} acabou de chegar e já está às portas de uma chance pelo cinturão de {0}'),
+  ('Contando los días para {0} vs {1} 🤩 ⏳', 'Counting the days to {0} vs {1} 🤩 ⏳', 'Contando os dias para {0} vs {1} 🤩 ⏳'))
+anade('x.sinlimites.dia',
+  ('Estoy de vuelta por el canal! Vídeo nuevo esta semana', "I'm back on the channel! New video this week", 'Estou de volta no canal! Vídeo novo esta semana'),
+  ('✈️ Siguiente parada: la {0} 🔥 Cartelera con varios invictos', '✈️ Next stop: the {0} 🔥 A card with several unbeaten fighters', '✈️ Próxima parada: a {0} 🔥 Card com vários invictos'),
+  ('¿Cómo os sentís después de la velada de la {0}?', 'How are you feeling after the {0} fight night?', 'Como vocês estão depois do evento da {0}?'))
+anade('x.sinlimites.reaccion',
+  ('‼️TREMENDOOOO‼️ {0}', '‼️HUUUUGE‼️ {0}', '‼️TREMENDOOOO‼️ {0}'),
+  ('✖️ {1} cae ante {0} 😟 ¿Qué sigue para {1}?', "✖️ {1} falls to {0} 😟 What's next for {1}?", '✖️ {1} cai diante de {0} 😟 O que vem para {1}?'),
+  ('Llevo horas callado porque lo de {1} necesitaba reposo, no ruido. Mañana os cuento', "I've kept quiet for hours because {1}'s loss needed rest, not noise. I'll tell you tomorrow", 'Fiquei calado por horas porque a derrota de {1} pedia descanso, não barulho. Amanhã conto'))
+anade('x.sinlimites.video',
+  ('Nuevo vídeo 🧵👇 {0}', 'New video 🧵👇 {0}', 'Vídeo novo 🧵👇 {0}'))
+anade('c.sinlimites',
+  ('Cristian, el hilo de {0} de diez 🧵', 'Cristian, the {0} thread was top-notch 🧵', 'Cristian, o fio do {0} nota dez 🧵'),
+  ('Lo de los haters de {0} había que decirlo', 'Someone had to say it about {0} haters', 'Alguém tinha que falar dos haters do {0}'))
+anade('m.sinlimites',
+  ('MI OPINIÓN', 'MY OPINION', 'MINHA OPINIÃO'), ('¿QUÉ SIGUE?', "WHAT'S NEXT?", 'O QUE VEM?'),
+  ('SOBREVALORADO', 'OVERRATED', 'SUPERVALORIZADO'), ('SU HISTORIA', 'HIS STORY', 'SUA HISTÓRIA'),
+  ('TREMENDO', 'HUGE', 'TREMENDO'),
+  ('NO ES PARA TANTO', 'NOT THAT GOOD', 'NÃO É TUDO ISSO'))
+
+# Diego Ortiz, «El Matador»: «¿QUIÉN GANA Y CÓMO?», «Por Qué X VA A PERDER
+# ante Y», «Nadie esperaba esta PREDICCIÓN», «CARA A CARA: … en ESPAÑOL»,
+# «😱 TERRIBLE!!», «MOMENTO ÉPICO», «… CANCELADA!!», «EN VIVO HOY…!!!», «¿CUENTO
+# CONTIGO?»; en X, «… es oficial!! … pero aún quedan muchos datos por saber!!!»,
+# «Tiene buena pinta sin duda, pero MUUUCHO…», «GRANDES.» y «Balonazos
+# cordiales!!!».
+anade('v.diegoortiz.previa',
+  ('Por Qué {0} VA A PERDER ante {1}: Previa y Pronósticos', 'Why {0} WILL LOSE to {1}: Preview and Predictions', 'Por Que {0} VAI PERDER para {1}: Prévia e Palpites'),
+  ('Nadie esperaba esta PREDICCIÓN: {0} Vs {1}', 'Nobody expected this PREDICTION: {0} Vs {1}', 'Ninguém esperava este PALPITE: {0} Vs {1}'),
+  ('CARA A CARA: {0} Vs {1} en ESPAÑOL', 'FACE-OFF: {0} Vs {1} in SPANISH', 'CARA A CARA: {0} Vs {1} em ESPANHOL'),
+  ('¿QUIÉN GANA Y CÓMO? {0} Vs {1} #{2}', 'WHO WINS AND HOW? {0} Vs {1} #{2}', 'QUEM VENCE E COMO? {0} Vs {1} #{2}'))
+anade('v.diegoortiz.pelea',
+  ('😱 TERRIBLE!! {0} Vs {1}', '😱 TERRIBLE!! {0} Vs {1}', '😱 TERRÍVEL!! {0} Vs {1}'),
+  ('MOMENTO ÉPICO: {0} ante {1}', 'EPIC MOMENT: {0} against {1}', 'MOMENTO ÉPICO: {0} diante de {1}'),
+  ('Opinión de {0} tras ganar a {1}', 'What {0} said after beating {1}', 'A opinião de {0} depois de vencer {1}'))
+anade('v.diegoortiz.fichaje',
+  ('🔵 {0} tras conseguir el CONTRATO con la {1}', '🔵 {0} after landing the {1} CONTRACT', '🔵 {0} depois de conseguir o CONTRATO com a {1}'))
+anade('v.diegoortiz.noticias',
+  ('{2} Vs {3} es OFICIAL para la {0}!!', '{2} Vs {3} is OFFICIAL for the {0}!!', '{2} Vs {3} é OFICIAL para a {0}!!'),
+  ('{2} Vs {3} CANCELADA!!', '{2} Vs {3} CANCELLED!!', '{2} Vs {3} CANCELADA!!'),
+  ('PREVIA {0}: {2} Vs {3} y todo el cartel de {4}', '{0} PREVIEW: {2} Vs {3} and the whole {4} card', 'PRÉVIA {0}: {2} Vs {3} e todo o card de {4}'))
+anade('v.diegoortiz.directo',
+  ('EN VIVO HOY EN MMA ESPAÑOL!!! {2} Vs {3}', 'LIVE TODAY IN SPANISH MMA!!! {2} Vs {3}', 'AO VIVO HOJE NO MMA EM ESPANHOL!!! {2} Vs {3}'),
+  ('¿CUENTO CONTIGO? NARRAMOS la {0}: {2} Vs {3}', 'CAN I COUNT ON YOU? We CALL the {0}: {2} Vs {3}', 'POSSO CONTAR CONTIGO? NARRAMOS a {0}: {2} Vs {3}'))
+anade('x.diegoortiz.normal',
+  ('¿QUIÉN GANA? {0} Vs {1}. Este sábado no te pierdas la narración, hermanitos!!', "WHO WINS? {0} Vs {1}. Don't miss the commentary this Saturday, brothers!!", 'QUEM VENCE? {0} Vs {1}. Não perca a narração neste sábado, irmãos!!'),
+  ('{0} Vs {1}. Tiene buena pinta sin duda, pero MUUUCHO va a tener que ofrecernos la {2}', '{0} Vs {1}. Looks good no doubt, but the {2} is going to have to give us A LOOOT', '{0} Vs {1}. Parece boa sem dúvida, mas a {2} vai ter que nos oferecer MUUUITO'),
+  ('{0} Vs {1} es oficial!! Ya sabéis la estelar, pero aún quedan muchos datos por saber!!!', "{0} Vs {1} is official!! Now you know the main event, but there's still a lot to find out!!!", '{0} Vs {1} é oficial!! Já sabem a principal, mas ainda faltam muitos detalhes!!!'))
+anade('x.diegoortiz.dia',
+  ('EN HORAS TE ESPERO EN LA NARRACIÓN de la {0}!!', "IN A FEW HOURS I'LL SEE YOU AT THE {0} COMMENTARY!!", 'EM POUCAS HORAS TE ESPERO NA NARRAÇÃO da {0}!!'),
+  ('Las MMA no son prensa rosa. Hablemos de peleas, hermanitos', "MMA isn't gossip press. Let's talk fights, brothers", 'MMA não é imprensa de fofoca. Vamos falar de lutas, irmãos'))
+anade('x.diegoortiz.reaccion',
+  ('{0}. GRANDES.', '{0}. CLASS.', '{0}. GRANDES.'),
+  ('Amenazo con perder la garganta con lo de {0}!! Balonazos cordiales!!!', 'I nearly lost my voice over {0}!! Warmest wallops!!!', 'Quase perdi a garganta com o {0}!! Boladas cordiais!!!'))
+anade('c.diegoortiz',
+  ('Matador, qué narración la del sábado, se me puso la piel de gallina', 'Matador, what a call on Saturday, I got goosebumps', 'Matador, que narração a de sábado, fiquei arrepiado'),
+  ('¿Quién gana y cómo? Yo digo {0} por KO', 'Who wins and how? I say {0} by KO', 'Quem vence e como? Eu digo {0} por nocaute'))
+anade('m.diegoortiz',
+  ('MOMENTO ÉPICO', 'EPIC MOMENT', 'MOMENTO ÉPICO'), ('EN ESPAÑOL', 'IN SPANISH', 'EM ESPANHOL'),
+  ('GRANDES', 'CLASS', 'GRANDES'), ('HERMANITOS', 'BROTHERS', 'IRMÃOS'), ('CÓMO SE VIVE', 'WHAT A FEELING', 'COMO SE VIVE'))
+
+# Cesar Alonso: técnica en shorts («Defiende como X», «Pasa a la espalda como
+# X», «Derriba como X», «Finaliza como X», «El truco de X», «¿Tú cuál
+# prefieres?», «¿A vosotros también os pasa?»), pelear y entrenar con
+# peleadores («PELEO contra X (Top 15) + VLOG», «ENTRENO con X 💎», «PODCAST
+# con X», «Todo lo que hay DETRÁS de…», «STREET COMBAT CHALLENGE #N») y en X,
+# «Vídeo dando una clase…😉💪🏼», «Nos adentramos en la defensa personal!».
+anade('v.cesaralonso.tecnica',
+  ('Defiende como {2}', 'Defend like {2}', 'Defenda como {2}'),
+  ('Pasa a la espalda como {2}', 'Take the back like {2}', 'Pegue as costas como {2}'),
+  ('Derriba como {2}', 'Take them down like {2}', 'Derrube como {2}'),
+  ('Finaliza como {2}', 'Finish like {2}', 'Finalize como {2}'),
+  ('El truco de {2} que nadie te enseña', 'The {2} trick nobody teaches you', 'O truque de {2} que ninguém te ensina'),
+  ('{1} opciones desde la guardia cerrada ¿Tú cuál prefieres?', '{1} options from closed guard. Which do you prefer?', '{1} opções da guarda fechada. Qual você prefere?'),
+  ('Escapando de la montada: {1} salidas que funcionan', 'Escaping the mount: {1} exits that work', 'Escapando da montada: {1} saídas que funcionam'),
+  ('PELEO contra {2} (Top 15 de la {0}) + VLOG', 'I FIGHT {2} ({0} Top 15) + VLOG', 'LUTO contra {2} (Top 15 da {0}) + VLOG'),
+  ('PODCAST con {2}: inicios, entrenamientos y cabeza', 'PODCAST with {2}: early days, training and mindset', 'PODCAST com {2}: começo, treinos e cabeça'),
+  ('Todo lo que hay DETRÁS de una velada de la {0}', 'Everything BEHIND a {0} fight night', 'Tudo o que há POR TRÁS de um evento da {0}'),
+  ('STREET COMBAT CHALLENGE #{1}: el reto con {2}', 'STREET COMBAT CHALLENGE #{1}: the challenge with {2}', 'STREET COMBAT CHALLENGE #{1}: o desafio com {2}'),
+  ('La REALIDAD de la DEFENSA PERSONAL: lo que funciona y lo que no', 'The TRUTH about SELF-DEFENCE: what works and what doesn\'t', 'A REALIDADE da DEFESA PESSOAL: o que funciona e o que não'))
+anade('v.cesaralonso.pelea',
+  ('Defiende como {0}: lo que hizo contra {1}', 'Defend like {0}: what he did against {1}', 'Defenda como {0}: o que fez contra {1}'),
+  ('Finaliza como {0} | La llave a {1}, explicada en el tatami', 'Finish like {0} | The submission on {1}, explained on the mats', 'Finalize como {0} | A finalização em {1}, explicada no tatame'))
+anade('v.cesaralonso.perfil',
+  ('ENTRENO con {0} 💎 de la {1}', 'I TRAIN with {0} 💎 of the {1}', 'TREINO com {0} 💎 da {1}'),
+  ('PELEO con {0} | Sparrings y Entrevista', 'I FIGHT {0} | Sparring and Interview', 'LUTO com {0} | Sparrings e Entrevista'),
+  ('{0} nos habla de sus ENTRENAMIENTOS para llegar a la {2}', '{0} tells us about his TRAINING to reach the {2}', '{0} fala dos seus TREINOS para chegar à {2}'))
+anade('x.cesaralonso.normal',
+  ('Lo de pasar la guardia de {0} lo explico en el canal. ¿Os interesa?', "I'll explain {0}'s guard passing on the channel. Interested?", 'Vou explicar a passagem de guarda de {0} no canal. Interessa?'),
+  ('{1} tiene que cuidar la espalda contra {0} o lo va a pasar mal', '{1} has to protect his back against {0} or he\'s in trouble', '{1} precisa cuidar das costas contra {0} ou vai sofrer'))
+anade('x.cesaralonso.dia',
+  ('Vídeo dando una clase. Gracias a todos los que vinisteis 😉💪🏼', 'Video teaching a class. Thanks everyone who came 😉💪🏼', 'Vídeo dando uma aula. Obrigado a todos que vieram 😉💪🏼'),
+  ('Nos adentramos en la defensa personal! Pronto en el canal', 'We\'re diving into self-defence! Soon on the channel', 'Vamos entrar na defesa pessoal! Em breve no canal'),
+  ('¿A vosotros también os pasa que el lunes no podéis ni levantar el brazo?', 'Does it happen to you too that on Monday you can\'t even lift your arm?', 'Vocês também ficam sem conseguir levantar o braço na segunda?'))
+anade('x.cesaralonso.reaccion',
+  ('¿Dónde estaba la defensa de {1}? {0} no perdona #{2}', "Where was {1}'s defence? {0} doesn't forgive #{2}", 'Cadê a defesa de {1}? {0} não perdoa #{2}'))
+anade('c.cesaralonso',
+  ('Defiende como {0} es lo mejor que has subido', 'Defend like {0} is the best thing you\'ve uploaded', 'Defenda como {0} é o melhor que você postou'),
+  ('Cesar, ¿para cuándo el STREET COMBAT CHALLENGE siguiente?', 'Cesar, when is the next STREET COMBAT CHALLENGE?', 'Cesar, quando sai o próximo STREET COMBAT CHALLENGE?'))
+anade('m.cesaralonso',
+  ('DEFIENDE ASÍ', 'DEFEND LIKE THIS', 'DEFENDA ASSIM'), ('EL TRUCO', 'THE TRICK', 'O TRUQUE'),
+  ('¿CUÁL PREFIERES?', 'WHICH ONE?', 'QUAL VOCÊ PREFERE?'), ('NO FALLA', 'NEVER FAILS', 'NÃO FALHA'),
+  ('EXPLICADO', 'EXPLAINED', 'EXPLICADO'))
+
+# Luis Rodríguez, periodista: shorts con un emoji delante y almohadillas
+# («🙌 ASÍ FUE…», «🤔 ¿Qué le falta a X para recibir la llamada…?», «📝 TEST de
+# PREGUNTAS RÁPIDAS», «🗣️ Las PALABRAS de X antes de…», «✨ Mi PREDICCIÓN…»,
+# «📝 Las 3 MEJORES NOTICIAS de la semana», «🏟 ASÍ se VIVIÓ… desde PIE DE
+# JAULA»); en X, «Pues sí…», «De puro random:», «💥 Directo BOMBA… 🕢 A LAS
+# 21:00», «Ya dijo en alguna ocasión que era su objetivo… ¡Ganas de ver…!» y
+# «Es triste para nosotros por el resultado, pero sin banderas…».
+anade('v.luisrodriguez.pelea',
+  ('🏟 ASÍ se VIVIÓ {0} vs {1} desde PIE DE JAULA | #{2} #MMA', '🏟 HOW {0} vs {1} FELT from CAGESIDE | #{2} #MMA', '🏟 ASSIM foi VIVIDO {0} vs {1} da BEIRA DO CAGE | #{2} #MMA'),
+  ('🙌 ASÍ FUE la NOCHE de {0} en la #{2} | #MMA', '🙌 THIS WAS {0}\'s NIGHT in the #{2} | #MMA', '🙌 ASSIM FOI a NOITE de {0} na #{2} | #MMA'),
+  ('Sin banderas: {0} vs {1} fue una pelea SALVAJE | #MMA', 'No flags: {0} vs {1} was a WILD fight | #MMA', 'Sem bandeiras: {0} vs {1} foi uma luta SELVAGEM | #MMA'),
+  ('🗣️ Las PALABRAS de {0} tras ganar a {1} | #{2}', '🗣️ {0}\'s WORDS after beating {1} | #{2}', '🗣️ As PALAVRAS de {0} depois de vencer {1} | #{2}'))
+anade('v.luisrodriguez.perfil',
+  ('🤔 ¿Qué le falta a {0} para recibir la llamada de la #{2}?', '🤔 What does {0} need to get the #{2} call?', '🤔 O que falta para {0} receber a ligação da #{2}?'),
+  ('📝 TEST de PREGUNTAS RÁPIDAS con {0}', '📝 QUICK-FIRE QUESTIONS with {0}', '📝 TESTE de PERGUNTAS RÁPIDAS com {0}'),
+  ('✨ ¿QUÉ SIGNIFICA pelear en la {1} para {0}?', '✨ WHAT DOES fighting in the {1} MEAN to {0}?', '✨ O QUE SIGNIFICA lutar na {1} para {0}?'),
+  ('🔥 {0} da su VISIÓN de la {2}', '🔥 {0} gives his VIEW on the {2}', '🔥 {0} dá sua VISÃO da {2}'))
+anade('v.luisrodriguez.previa',
+  ('🗣️ Las PALABRAS de {0} antes de pelear con {1} | #{2}', '🗣️ {0}\'s WORDS before fighting {1} | #{2}', '🗣️ As PALAVRAS de {0} antes de lutar com {1} | #{2}'),
+  ('✨ Mi PREDICCIÓN de {0} vs {1} | #{2} #MMA', '✨ My PREDICTION for {0} vs {1} | #{2} #MMA', '✨ Meu PALPITE para {0} vs {1} | #{2} #MMA'))
+anade('v.luisrodriguez.noticias',
+  ('📝 Las {1} MEJORES NOTICIAS de la semana en las #MMA', '📝 The {1} BEST #MMA news stories of the week', '📝 As {1} MELHORES NOTÍCIAS da semana no #MMA'),
+  ('👀 ¡LAS {1} POSIBLES FECHAS del regreso de {2}!', '👀 THE {1} POSSIBLE DATES for {2}\'s return!', '👀 AS {1} POSSÍVEIS DATAS da volta de {2}!'),
+  ('💥 Directo BOMBA esta noche: {2}, {3} y toda la {0}', '💥 BOMBSHELL live show tonight: {2}, {3} and the whole {0}', '💥 Live BOMBA hoje à noite: {2}, {3} e toda a {0}'))
+anade('x.luisrodriguez.normal',
+  ('{1} contra {0} en la {2}. Ya dijo en alguna ocasión que era su objetivo. ¡Ganas de verlo! #MMA', '{1} vs {0} in the {2}. He said more than once it was his goal. Can\'t wait to see it! #MMA', '{1} contra {0} na {2}. Ele já disse algumas vezes que era seu objetivo. Que vontade de ver! #MMA'),
+  ('De puro random: viendo peleas antiguas de {0} y qué barbaridad #MMA', 'Totally random: watching old {0} fights and wow #MMA', 'Do nada: vendo lutas antigas de {0} e que absurdo #MMA'))
+anade('x.luisrodriguez.dia',
+  ('💥 Directo BOMBA el de esta noche 🕢 A LAS 21:00, en nuestro canal', '💥 BOMBSHELL live show tonight 🕢 AT 9 PM, on our channel', '💥 Live BOMBA hoje à noite 🕢 ÀS 21:00, no nosso canal'),
+  ('Coincidir con toda la gente del MMA nacional es siempre un placer. Sólo hay grandes personas', 'Running into everyone from the national MMA scene is always a pleasure. Nothing but great people', 'Encontrar todo o pessoal do MMA nacional é sempre um prazer. Só tem gente boa'),
+  ('Maratón de peleas de la {0} este finde. Díganme sus favoritas #MMA', '{0} fight marathon this weekend. Tell me your favourites #MMA', 'Maratona de lutas da {0} neste fim de semana. Me digam as favoritas #MMA'))
+anade('x.luisrodriguez.reaccion',
+  ('Triste para {1} por el resultado, pero sin banderas: qué pelea. Un deleite de ida y vuelta #MMA #{2}', 'Sad for {1} with the result, but no flags: what a fight. A back-and-forth delight #MMA #{2}', 'Triste para {1} pelo resultado, mas sem bandeiras: que luta. Um deleite de ida e volta #MMA #{2}'))
+anade('c.luisrodriguez',
+  ('Luis, el test de preguntas rápidas con {0} buenísimo', 'Luis, the quick-fire questions with {0} were brilliant', 'Luis, o teste de perguntas rápidas com {0} ficou ótimo'),
+  ('Ese walkout desde pie de jaula, qué ambiente', 'That walkout from cageside, what an atmosphere', 'Esse walkout da beira do cage, que clima'))
+anade('m.luisrodriguez',
+  ('ENTREVISTA', 'INTERVIEW', 'ENTREVISTA'), ('RUMBO A LA ÉLITE', 'TO THE ELITE', 'RUMO À ELITE'),
+  ('PIE DE JAULA', 'CAGESIDE', 'BEIRA DO CAGE'), ('SU FUTURO', 'HIS FUTURE', 'SEU FUTURO'),
+  ('LA LLAMADA', 'THE CALL', 'A LIGAÇÃO'))
+
+# El_doberdan: «ULTIMA HORA:», «¡BOMBA!», «¿QUÉ PASA CON X? Hablemos claro»,
+# «CUÁNDO Y DÓNDE SERÁ EL REGRESO DE X», «La historia real de X… | Entrevista
+# exclusiva», «Vuelve X: "…"», «El lado más humano de X»; en X, «como ya
+# adelanté en exclusiva», «… teníamos razón… la realidad es la que es», «Más
+# claro agua», «Dios mío…» y las almohadillas de ánimo.
+anade('v.doberdan.pelea',
+  ('ULTIMA HORA: declaraciones BRUTALES de {0} tras ganar a {1}', 'BREAKING: {0}\'s BRUTAL words after beating {1}', 'ÚLTIMA HORA: declarações BRUTAIS de {0} depois de vencer {1}'),
+  ('¿QUÉ PASA CON {1}? Hablemos claro', 'WHAT\'S GOING ON WITH {1}? Let\'s be clear', 'O QUE ACONTECE COM {1}? Vamos falar claro'),
+  ('{0} VS {1}: teníamos razón | ANÁLISIS', '{0} VS {1}: we were right | BREAKDOWN', '{0} VS {1}: tínhamos razão | ANÁLISE'))
+anade('v.doberdan.perfil',
+  ('De la nada a la {1} 😱 La historia real de {0} | Entrevista exclusiva', 'From nothing to the {1} 😱 The real story of {0} | Exclusive interview', 'Do nada à {1} 😱 A história real de {0} | Entrevista exclusiva'),
+  ('Vuelve {0}: "Espero pelear en los próximos meses"', '{0} is back: "I hope to fight in the coming months"', 'Volta {0}: "Espero lutar nos próximos meses"'),
+  ('El lado más humano de {0}', 'The most human side of {0}', 'O lado mais humano de {0}'),
+  ('¿La {2} protege a {0}? Su entrenador responde SIN FILTROS', 'Does the {2} protect {0}? His coach answers WITH NO FILTER', 'A {2} protege {0}? Seu treinador responde SEM FILTROS'))
+anade('v.doberdan.noticias',
+  ('CUÁNDO Y DÓNDE SERÁ EL REGRESO DE {2}', 'WHEN AND WHERE {2} WILL RETURN', 'QUANDO E ONDE SERÁ A VOLTA DE {2}'),
+  ('NUEVA INFORMACIÓN sobre {2} VS {3}', 'NEW INFORMATION on {2} VS {3}', 'NOVA INFORMAÇÃO sobre {2} VS {3}'))
+anade('x.doberdan.normal',
+  ('La {2} pretende {0} contra {1}. Todavía no hay fecha, pero la idea está, como ya adelanté en exclusiva #MMA', 'The {2} wants {0} vs {1}. No date yet, but the idea is there, as I revealed in an exclusive #MMA', 'A {2} quer {0} contra {1}. Ainda não tem data, mas a ideia existe, como adiantei em exclusiva #MMA'),
+  ('Más claro agua: {1} se ha ganado la pelea con {0}', 'Crystal clear: {1} has earned the fight with {0}', 'Mais claro impossível: {1} mereceu a luta com {0}'),
+  ('Crees que {1} se ganará su sitio contra {0} o solo habla de más? 👊', 'Do you think {1} will earn his place against {0} or is he all talk? 👊', 'Você acha que {1} vai conquistar seu lugar contra {0} ou só fala demais? 👊'))
+anade('x.doberdan.dia',
+  ('🔥 La {0} abre el mes con un bombazo 🔥 Comenta cuál de las peleas te emociona más', '🔥 The {0} opens the month with a bombshell 🔥 Comment which fight excites you most', '🔥 A {0} abre o mês com uma bomba 🔥 Comente qual luta te empolga mais'),
+  ('¿Quién ganará este sábado en la {0}? #Perseverancia #MentalidadDeCampeón', 'Who will win this Saturday in the {0}? #Perseverance #ChampionMindset', 'Quem vai vencer neste sábado na {0}? #Perseverança #MentalidadeDeCampeão'))
+anade('x.doberdan.reaccion',
+  ('Dios mío lo que ha hecho {0} en la {2}', 'My goodness what {0} did in the {2}', 'Meu Deus o que {0} fez na {2}'),
+  ('Teníamos razón. Por más que se quiera disfrazar, la realidad es la que es: {0} #{2}', 'We were right. However you dress it up, reality is what it is: {0} #{2}', 'Tínhamos razão. Por mais que se tente disfarçar, a realidade é o que é: {0} #{2}'))
+anade('c.doberdan',
+  ('Hablemos claro: nadie hace entrevistas así', "Let's be clear: nobody does interviews like this", 'Vamos falar claro: ninguém faz entrevistas assim'),
+  ('Lo adelantaste en exclusiva y se ha cumplido, crack', 'You called it as an exclusive and it came true, legend', 'Você adiantou em exclusiva e aconteceu, craque'))
+anade('m.doberdan',
+  ('¡BOMBA!', 'BOMBSHELL!', 'BOMBA!'), ('ÚLTIMA HORA', 'BREAKING', 'ÚLTIMA HORA'),
+  ('SIN FILTROS', 'NO FILTER', 'SEM FILTROS'), ('HABLEMOS CLARO', "LET'S BE CLEAR", 'VAMOS FALAR CLARO'),
+  ('LADO HUMANO', 'HUMAN SIDE', 'LADO HUMANO'), ('EXCLUSIVA', 'EXCLUSIVE', 'EXCLUSIVA'))
+
+# Plátano, SPANISH MMA y Zurawski: alguna más, a su manera.
+anade('v.platano.pelea',
+  ('{0} a calzón quitao contra {1}. Sislocura ehhh #{2}', '{0} going all out against {1}. Thisiscrazy ehhh #{2}', '{0} sem dó contra {1}. Issoéloucura ehhh #{2}'),
+  ('Hermano no vea lo de {0}. {1} todavía buscando la tostada', 'Bro, you won\'t believe {0}. {1} still looking for his toast', 'Mano, nem te conto o {0}. {1} ainda procurando a torrada'))
+anade('x.platano.normal',
+  ('{0} contra {1} en la {2}. ConfirMMAdo por mí, que no sé nada. No coja', '{0} vs {1} in the {2}. ConfirMMed by me, who knows nothing. Don\'t grab', '{0} contra {1} na {2}. ConfirMMado por mim, que não sei nada. Não agarre'))
+anade('m.platano',
+  ('NO COJA', "DON'T GRAB", 'NÃO AGARRE'), ('SISLOCURA', 'THISISCRAZY', 'ISSOÉLOUCURA'),
+  ('LA TOSTADA', 'THE TOAST', 'A TORRADA'), ('YUOOOS', 'OSSSS', 'OSSSS'), ('EMEMEA', 'EMMAY', 'EMEEMEÁ'))
+anade('x.spanishmma.dia',
+  ('🚨BREAKING! ¡Exclusiva! Bombazo en el cartel de la {0}. Seguiremos informando. [ #{0} | #MMASPAIN ]', '🚨BREAKING! Exclusive! Bombshell on the {0} card. More to follow. [ #{0} | #MMASPAIN ]', '🚨BREAKING! Exclusiva! Bomba no card da {0}. Seguiremos informando. [ #{0} | #MMASPAIN ]'))
+anade('v.spanishmma.noticias',
+  ('🚨 BREAKING: Bombazo en la {0} con {2} y {3}', '🚨 BREAKING: Bombshell in the {0} with {2} and {3}', '🚨 BREAKING: Bomba na {0} com {2} e {3}'))
+anade('m.spanishmma',
+  ('BREAKING', '=', '='), ('#MMASPAIN', '=', '='), ('ORGULLO', 'PRIDE', 'ORGULHO'), ('EXCLUSIVA', 'EXCLUSIVE', 'EXCLUSIVA'))
+anade('x.zurawski.reaccion',
+  ('Hundido', 'Gutted', 'Arrasado'),
+  ('💔 {1}', '💔 {1}', '💔 {1}'))
+anade('x.zurawski.dia',
+  ('Los espectáculos del speaker en la {0} dan bastante vergüenza ajena', "The announcer's antics at the {0} are pretty cringe", 'Os shows do locutor na {0} dão bastante vergonha alheia'))
+anade('c.zurawski',
+  ('Hundido con lo de {0}', 'Gutted about {0}', 'Arrasado com o {0}'))
+
+# ── UFACOMBIS ───────────────────────────────────────────────────────────────
+# UFACombis (en X, @UFCombis; la serpiente roja): lo pidió el jugador el 17 de
+# diciembre de 2026, para Redes y Tubo, y "que hable de opinión, no apuestas".
+# En X escribe en MAYÚSCULAS, con ✅, «EVENTAZO #LIGA», «UNA PENA ESE KO QUE NO
+# PUDO CONSEGUIR…», «PERO INCREÍBLE DÍA IGUAL 😄», «NOS VEMOS EN EL SIGUIENTE A
+# POR MÁS Y GRACIAS POR EL APOYO 🫶», «X 🤯 #LIGA», «… EN UNA PELEA EN LA QUE EL
+# BOXEO BRILLÓ POR SU AUSENCIA» y alguna frase en inglés («… NEEDS…»). Aquí
+# solo su opinión de cada pelea y cada velada: ni picks, ni cuotas, ni
+# aciertos, ni nada que suene a apostar.
+b('v.ufacombis.pelea',
+  ('EVENTAZO #{2}: {0} VS {1} | NUESTRA OPINIÓN', 'WHAT AN EVENT #{2}: {0} VS {1} | OUR TAKE', 'EVENTAÇO #{2}: {0} VS {1} | NOSSA OPINIÃO'),
+  ('{0} 🤯 LO QUE HIZO CONTRA {1}', '{0} 🤯 WHAT HE DID AGAINST {1}', '{0} 🤯 O QUE ELE FEZ CONTRA {1}'),
+  ('UNA PENA LO DE {1}... PERO QUÉ NOCHE DE {0} 😄', 'A SHAME ABOUT {1}... BUT WHAT A NIGHT FOR {0} 😄', 'UMA PENA O {1}... MAS QUE NOITE DE {0} 😄'),
+  ('✅ {0} GANA A {1}: ANÁLISIS Y OPINIÓN #{2}', '✅ {0} BEATS {1}: BREAKDOWN AND OPINION #{2}', '✅ {0} VENCE {1}: ANÁLISE E OPINIÃO #{2}'),
+  ('{0} VS {1}: ¿LA MEJOR PELEA DEL AÑO EN LA {2}?', '{0} VS {1}: THE {2} FIGHT OF THE YEAR?', '{0} VS {1}: A MELHOR LUTA DO ANO NA {2}?'),
+  ('REPASAMOS LA {2} PELEA A PELEA: {0}, {1} Y MÁS ✅', 'THE {2} FIGHT BY FIGHT: {0}, {1} AND MORE ✅', 'REVISAMOS A {2} LUTA A LUTA: {0}, {1} E MAIS ✅'))
+b('v.ufacombis.previa',
+  ('{0} VS {1} 👀 NUESTRA OPINIÓN PELEA A PELEA #{2}', '{0} VS {1} 👀 OUR TAKE FIGHT BY FIGHT #{2}', '{0} VS {1} 👀 NOSSA OPINIÃO LUTA A LUTA #{2}'),
+  ('¿QUIÉN GANA? {0} VS {1} | PREVIA #{2} 🥋', 'WHO WINS? {0} VS {1} | PREVIEW #{2} 🥋', 'QUEM VENCE? {0} VS {1} | PRÉVIA #{2} 🥋'),
+  ('SEMANA DE #{2} 🔥 {0} VS {1} Y TODA LA CARTELERA', '#{2} WEEK 🔥 {0} VS {1} AND THE WHOLE CARD', 'SEMANA DE #{2} 🔥 {0} VS {1} E TODO O CARD'))
+b('v.ufacombis.directo',
+  ('EN DIRECTO 🔴 #{0}: {2} VS {3} | LA VIVIMOS CON VOSOTROS', 'LIVE 🔴 #{0}: {2} VS {3} | WATCHING IT WITH YOU', 'AO VIVO 🔴 #{0}: {2} VS {3} | VIVENDO COM VOCÊS'),
+  ('EVENTAZO EN DIRECTO ✅ #{0} {2} VS {3}', 'LIVE EVENT ✅ #{0} {2} VS {3}', 'EVENTAÇO AO VIVO ✅ #{0} {2} VS {3}'))
+b('x.ufacombis.video',
+  ('NUEVO VÍDEO 👀 {0}', 'NEW VIDEO 👀 {0}', 'VÍDEO NOVO 👀 {0}'),
+  ('YA EN EL CANAL ✅ {0}', 'NOW ON THE CHANNEL ✅ {0}', 'JÁ NO CANAL ✅ {0}'))
+b('x.ufacombis.normal',
+  ('{0} VS {1} EN LA {2} 👀 PELEÓN ASEGURADO', '{0} VS {1} IN THE {2} 👀 A WAR GUARANTEED', '{0} VS {1} NA {2} 👀 LUTAÇA GARANTIDA'),
+  ('PARA NOSOTROS {0} SIGUE SIENDO EL REY, PERO OJO CON {1} 🥋', 'FOR US {0} IS STILL THE KING, BUT WATCH OUT FOR {1} 🥋', 'PARA NÓS {0} CONTINUA SENDO O REI, MAS CUIDADO COM {1} 🥋'),
+  ('{1} SE HA GANADO LA OPORTUNIDAD. QUE LA {2} LE DÉ YA A {0} ✅', '{1} HAS EARNED THE SHOT. THE {2} SHOULD GIVE HIM {0} NOW ✅', '{1} MERECEU A CHANCE. QUE A {2} DÊ LOGO {0} PARA ELE ✅'),
+  ('OPINIÓN: {0} NECESITA UN RIVAL COMO {1} PARA DEMOSTRAR QUE ES EL MEJOR', 'OPINION: {0} NEEDS A RIVAL LIKE {1} TO PROVE HE IS THE BEST', 'OPINIÃO: {0} PRECISA DE UM RIVAL COMO {1} PARA PROVAR QUE É O MELHOR'))
+b('x.ufacombis.dia',
+  ('EVENTAZO #{0} 🔥 NOS VEMOS EN EL SIGUIENTE A POR MÁS Y GRACIAS POR EL APOYO 🫶', 'WHAT AN EVENT #{0} 🔥 SEE YOU AT THE NEXT ONE FOR MORE AND THANKS FOR THE SUPPORT 🫶', 'EVENTAÇO #{0} 🔥 NOS VEMOS NO PRÓXIMO EM BUSCA DE MAIS E OBRIGADO PELO APOIO 🫶'),
+  ('SEMANA DE #{0} 👀🥋 ¿QUÉ PELEA OS TIENE MÁS HYPEADOS?', '#{0} WEEK 👀🥋 WHICH FIGHT HAS YOU MOST HYPED?', 'SEMANA DE #{0} 👀🥋 QUAL LUTA DEIXA VOCÊS MAIS ANIMADOS?'),
+  ('LISTOS PARA LA #{0} ✅ LA CARTELERA, PELEA A PELEA, EN EL CANAL', 'READY FOR #{0} ✅ THE CARD, FIGHT BY FIGHT, ON THE CHANNEL', 'PRONTOS PARA A #{0} ✅ O CARD, LUTA A LUTA, NO CANAL'),
+  ('INCREÍBLE DÍA DE MMA AYER. LA #{0} NO FALLA 😄', 'INCREDIBLE MMA DAY YESTERDAY. THE #{0} NEVER FAILS 😄', 'DIA INCRÍVEL DE MMA ONTEM. A #{0} NÃO FALHA 😄'))
+b('x.ufacombis.reaccion',
+  ('{0} 🤯 #{2}', '{0} 🤯 #{2}', '{0} 🤯 #{2}'),
+  ('✅ {0} GANA A {1}. EVENTAZO #{2}', '✅ {0} BEATS {1}. WHAT AN EVENT #{2}', '✅ {0} VENCE {1}. EVENTAÇO #{2}'),
+  ('UNA PENA LO DE {1}, PERO {0} HA ESTADO A OTRO NIVEL 😄 #{2}', 'A SHAME FOR {1}, BUT {0} WAS ON ANOTHER LEVEL 😄 #{2}', 'UMA PENA O {1}, MAS {0} ESTEVE EM OUTRO NÍVEL 😄 #{2}'),
+  ('{0} GANA A {1} EN UNA PELEA EN LA QUE EL GOLPEO BRILLÓ POR SU AUSENCIA #{2}', '{0} BEATS {1} IN A FIGHT WHERE THE STRIKING WAS NOWHERE TO BE SEEN #{2}', '{0} VENCE {1} NUMA LUTA EM QUE A TROCAÇÃO BRILHOU PELA AUSÊNCIA #{2}'),
+  ('{1} NEEDS A BREAK 🫶 RESPETO TOTAL #{2}', '{1} NEEDS A BREAK 🫶 TOTAL RESPECT #{2}', '{1} NEEDS A BREAK 🫶 RESPEITO TOTAL #{2}'))
+b('x.ufacombis.broma',
+  ('NOS HEMOS QUEDADO SIN VOZ CON LA ÚLTIMA VELADA. LITERAL 😄', 'WE LOST OUR VOICES AT THE LAST FIGHT NIGHT. LITERALLY 😄', 'FICAMOS SEM VOZ NO ÚLTIMO EVENTO. LITERALMENTE 😄'),
+  ('DESPERTADOR A LAS 4 PARA VER LA ESTELAR. MERECE LA PENA SIEMPRE 🥋', 'ALARM AT 4 AM FOR THE MAIN EVENT. ALWAYS WORTH IT 🥋', 'DESPERTADOR ÀS 4 PARA VER A PRINCIPAL. SEMPRE VALE A PENA 🥋'),
+  ('SI NOS VEIS ESCRIBIENDO EN MAYÚSCULAS ES PORQUE LAS MMA SE VIVEN ASÍ ✅', 'IF YOU SEE US WRITING IN CAPS, IT\'S BECAUSE MMA IS LIVED THAT WAY ✅', 'SE VIREM A GENTE ESCREVENDO EM MAIÚSCULAS É PORQUE O MMA SE VIVE ASSIM ✅'),
+  ('OTRO FINDE SIN SALIR DE CASA POR LAS MMA. NO NOS ARREPENTIMOS 🫶', 'ANOTHER WEEKEND STUCK AT HOME FOR MMA. NO REGRETS 🫶', 'MAIS UM FIM DE SEMANA SEM SAIR DE CASA POR CAUSA DO MMA. SEM ARREPENDIMENTOS 🫶'))
+b('c.ufacombis',
+  ('EVENTAZO, como siempre 🫶', 'WHAT AN EVENT, as always 🫶', 'EVENTAÇO, como sempre 🫶'),
+  ('Vuestra opinión de {0} es la mía, tal cual', 'Your take on {0} is exactly mine', 'A opinião de vocês sobre {0} é igualzinha à minha'),
+  ('Lo de las mayúsculas ya es marca de la casa jajaja', 'The all-caps thing is your trademark by now haha', 'As maiúsculas já são marca registrada da casa kkkk'),
+  ('Os sigo desde los primeros vídeos, seguid así', 'Been following you since the first videos, keep it up', 'Sigo vocês desde os primeiros vídeos, continuem assim'))
+b('m.ufacombis',
+  ('EVENTAZO', 'WHAT AN EVENT', 'EVENTAÇO'), ('INCREÍBLE', 'INCREDIBLE', 'INCRÍVEL'), ('UNA PENA', 'A SHAME', 'UMA PENA'),
+  ('A POR MÁS', 'FOR MORE', 'EM BUSCA DE MAIS'), ('NUESTRA OPINIÓN', 'OUR TAKE', 'NOSSA OPINIÃO'), ('PELEÓN', 'A WAR', 'LUTAÇA'))
+
+# ── GONZALO CAMPOS ──────────────────────────────────────────────────────────
+# Gonzalo Campos (@campos_gon), periodista, comentarista y presentador: lo
+# pidió el jugador el 17 de diciembre de 2026, en Prensa, Redes y Tubo. Titula
+# como su canal y el programa que presenta: mayúsculas en lo que importa,
+# «¡…!» y «¿…?», el guion que une dos temas («PREVIA A vs B - …»), «REVIEW»,
+# «EXPLICADO», «EL GRAN SECRETO DE X ¿Por qué es tan bueno?», «Previa Completa
+# / Express en español», «ASÍ SON los RIVALES de X - CONOCE la DIVISIÓN»,
+# «HISTORIA de …», «DEBATE:», «¡BOMBAZO!». En X: «No sé por qué…», «Si
+# preguntas a expertos…», «Cuando peor estaba… ¡…!», «Tiempo de X! #LIGA»,
+# algo de fútbol, «Lol» y «I can and I will». El programa y las marcas donde
+# trabaja no se nombran.
+b('v.gonzalocampos.pelea',
+  ('¡{0} VUELVE A LA CIMA! - REVIEW {2}: {0}, {1}…', '{0} BACK ON TOP! - {2} REVIEW: {0}, {1}…', '{0} VOLTA AO TOPO! - REVIEW {2}: {0}, {1}…'),
+  ('¡DECEPCIONANTE DERROTA de {1}! - {0} SÚPER ESTRELLA', 'DISAPPOINTING LOSS for {1}! - {0} SUPERSTAR', 'DERROTA DECEPCIONANTE de {1}! - {0} SUPERESTRELA'),
+  ('ANÁLISIS {2} - {0} CALLA a sus CRÍTICOS ante {1}', '{2} BREAKDOWN - {0} SILENCES his CRITICS against {1}', 'ANÁLISE {2} - {0} CALA seus CRÍTICOS diante de {1}'),
+  ('LAS CLAVES de la DERROTA de {1} - ¿VOLVERÁ a SER el MISMO?', 'THE KEYS to {1}\'s DEFEAT - WILL HE EVER BE THE SAME?', 'AS CHAVES da DERROTA de {1} - VAI VOLTAR a SER o MESMO?'),
+  ('¡Qué noche de {0} ante {1}! ¡Vídeo reacción en directo!', 'What a night for {0} against {1}! Live reaction video!', 'Que noite de {0} diante de {1}! Vídeo reação ao vivo!'),
+  ('Cuando peor estaba… ¡{0} dio la vuelta a la pelea con {1}!', 'When things looked worst… {0} turned the fight around against {1}!', 'Quando pior estava… {0} virou a luta contra {1}!'),
+  ('{0} ¡IM-PA-RA-BLE! - El PRÓXIMO RIVAL tras ganar a {1}', '{0} UN-STOP-PA-BLE! - The NEXT OPPONENT after beating {1}', '{0} IM-PA-RÁ-VEL! - O PRÓXIMO RIVAL depois de vencer {1}'),
+  ('DEBATE: ¿{1} PIERDE la PELEA POR CULPA DEL ÁRBITRO? - {0} vs {1}', 'DEBATE: did {1} LOSE the FIGHT because of the REFEREE? - {0} vs {1}', 'DEBATE: {1} PERDEU a LUTA POR CULPA DO ÁRBITRO? - {0} vs {1}'))
+b('v.gonzalocampos.previa',
+  ('PREVIA {0} vs {1} {2} en español - ANÁLISIS y CLAVES', '{0} vs {1} {2} PREVIEW in Spanish - BREAKDOWN and KEYS', 'PRÉVIA {0} vs {1} {2} em espanhol - ANÁLISE e CHAVES'),
+  ('{0} vs {1} | Previa Completa en español', '{0} vs {1} | Full Preview in Spanish', '{0} vs {1} | Prévia Completa em espanhol'),
+  ('{0} vs {1} | Previa Express en español', '{0} vs {1} | Express Preview in Spanish', '{0} vs {1} | Prévia Express em espanhol'),
+  ('{0} vs {1} ¡Menudas Bestias! | La Previa', '{0} vs {1} What Beasts! | The Preview', '{0} vs {1} Que Feras! | A Prévia'),
+  ('¡BOMBAZO! {0} vs {1} en la {2} - PRONÓSTICOS y FAVORITOS', 'BOMBSHELL! {0} vs {1} in the {2} - PREDICTIONS and FAVOURITES', 'BOMBA! {0} vs {1} na {2} - PALPITES e FAVORITOS'))
+b('v.gonzalocampos.fichaje',
+  ('¡BOMBAZO! - ¡{0} llega a la {1}!', 'BOMBSHELL! - {0} joins the {1}!', 'BOMBA! - {0} chega à {1}!'),
+  ('{0} CONTINÚA su SUEÑO en la {1}', '{0} CONTINUES his DREAM in the {1}', '{0} CONTINUA seu SONHO na {1}'))
+b('v.gonzalocampos.perfil',
+  ('EL GRAN SECRETO DE {0} ¿Por qué es tan bueno?', 'THE GREAT SECRET OF {0}: Why is he so good?', 'O GRANDE SEGREDO DE {0}: Por que ele é tão bom?'),
+  ('¡TODOS LOS SECRETOS DE {0}! ¿Por qué es tan bueno?', "ALL OF {0}'s SECRETS! Why is he so good?", 'TODOS OS SEGREDOS DE {0}! Por que ele é tão bom?'),
+  ('El futuro de {0}', 'The future of {0}', 'O futuro de {0}'),
+  ('{0} ¿SUERTE o REALIDAD?', '{0}: LUCK or THE REAL DEAL?', '{0}: SORTE ou REALIDADE?'),
+  ('¿Qué ha hecho {0} para LLEGAR a la CIMA de la {1}?', 'What has {0} done to REACH the TOP of the {1}?', 'O que {0} fez para CHEGAR ao TOPO da {1}?'),
+  ('Los CAMBIOS que HA HECHO {0} desde su PRIMERA PELEA', 'The CHANGES {0} HAS MADE since his FIRST FIGHT', 'As MUDANÇAS que {0} FEZ desde sua PRIMEIRA LUTA'),
+  ('¿QUÉ HA PASADO CON {0} en la {1}?', 'WHAT HAPPENED TO {0} in the {1}?', 'O QUE ACONTECEU COM {0} na {1}?'),
+  ('LAS MAYORES LOCURAS DE {0}', 'THE CRAZIEST MOMENTS OF {0}', 'AS MAIORES LOUCURAS DE {0}'))
+b('v.gonzalocampos.lista',
+  ('Las PELEAS que NO te puedes PERDER de la {0} - ¿Quién es el GOAT del {5}?', "The FIGHTS you CAN'T MISS in the {0} - Who's the {5} GOAT?", 'As LUTAS que você NÃO pode PERDER na {0} - Quem é o GOAT do {5}?'),
+  ('TOP {1} PELEADORES MÁS FAMOSOS de la {0}', 'TOP {1} MOST FAMOUS FIGHTERS in the {0}', 'TOP {1} LUTADORES MAIS FAMOSOS da {0}'),
+  ('{2} y {3}: DOS FORMAS DE AFRONTAR LA DERROTA', '{2} and {3}: TWO WAYS OF HANDLING DEFEAT', '{2} e {3}: DUAS FORMAS DE ENCARAR A DERROTA'),
+  ('PARECIDOS RAZONABLES de la {0}: {2}, {3}…', '{0} LOOKALIKES: {2}, {3}…', 'SÓSIAS da {0}: {2}, {3}…'),
+  ('LA PELEA que NADIE QUIERE VER: {2} vs {3}', 'THE FIGHT NOBODY WANTS TO SEE: {2} vs {3}', 'A LUTA que NINGUÉM QUER VER: {2} vs {3}'))
+b('v.gonzalocampos.ranking',
+  ('ASÍ SON los RIVALES de {2} - CONOCE la DIVISIÓN del {5} de la {0}', "THESE ARE {2}'s RIVALS - MEET the {0} {5} DIVISION", 'ASSIM SÃO os RIVAIS de {2} - CONHEÇA a DIVISÃO do {5} da {0}'),
+  ('¿ES {2} MÁS GRANDE QUE {3}? - El {5} de la {0} a debate', 'IS {2} GREATER THAN {3}? - The {0} {5} up for debate', '{2} É MAIOR QUE {3}? - O {5} da {0} em debate'),
+  ('El Top 3 de Gonzalo Campos: el {5} de la {0}', "Gonzalo Campos's Top 3: the {0} {5}", 'O Top 3 de Gonzalo Campos: o {5} da {0}'))
+b('v.gonzalocampos.historia',
+  ('El {5} - HISTORIA de la {0}: {2}, {3}...', 'The {5} - {0} HISTORY: {2}, {3}...', 'O {5} - HISTÓRIA da {0}: {2}, {3}...'),
+  ('TODO lo que TIENES que SABER de la {0} en 30 MINUTOS', 'EVERYTHING you NEED to KNOW about the {0} in 30 MINUTES', 'TUDO o que você PRECISA SABER da {0} em 30 MINUTOS'),
+  ('La DOLOROSA HISTORIA de {2}, el MEJOR NOQUEADOR del {5}', 'The PAINFUL STORY of {2}, the BEST KNOCKOUT ARTIST at {5}', 'A HISTÓRIA DOLOROSA de {2}, o MELHOR NOCAUTEADOR do {5}'),
+  ('Padres criadores de campeones: la historia de {2}', 'Parents who raise champions: the story of {2}', 'Pais criadores de campeões: a história de {2}'),
+  ('Cómo se construyen los apodos y las historias de los luchadores: {2} y {3}', "How fighters' nicknames and stories are built: {2} and {3}", 'Como se constroem os apelidos e as histórias dos lutadores: {2} e {3}'))
+b('v.gonzalocampos.noticias',
+  ('¡VUELVE {2}! ANUNCIO {2} vs {3} - PRÓXIMOS RIVALES en la {0}', '{2} IS BACK! {2} vs {3} ANNOUNCED - NEXT OPPONENTS in the {0}', 'VOLTA {2}! ANÚNCIO {2} vs {3} - PRÓXIMOS RIVAIS na {0}'),
+  ('¡LA NUEVA LOCURA DE LA {0}! - {2} TIENE QUE SER EL RIVAL DE {3}', "THE {0}'s LATEST MADNESS! - {2} HAS TO BE {3}'s OPPONENT", 'A NOVA LOUCURA DA {0}! - {2} TEM QUE SER O RIVAL DE {3}'),
+  ('{2} QUIERE PELEAR con {3} - DEBATE: ¿PELEAR ENTRE COMPAÑEROS?', '{2} WANTS TO FIGHT {3} - DEBATE: TEAMMATES FIGHTING EACH OTHER?', '{2} QUER LUTAR com {3} - DEBATE: LUTAR ENTRE COMPANHEIROS?'),
+  ('¡REVELADO lo que GANAN los ÁRBITROS de la {0}!', 'REVEALED: what {0} REFEREES EARN!', 'REVELADO quanto GANHAM os ÁRBITROS da {0}!'),
+  ('EXPLICADO el MES de {4} en la {0}: {2}, {3}…', '{4} in the {0} EXPLAINED: {2}, {3}…', 'EXPLICADO o MÊS de {4} na {0}: {2}, {3}…'),
+  ('La TEORÍA de POR QUÉ {2} NO VA a PELEAR', "The THEORY of WHY {2} WON'T FIGHT", 'A TEORIA de POR QUE {2} NÃO VAI LUTAR'),
+  ('{2} se ENFADA con la {0}', '{2} gets ANGRY with the {0}', '{2} se IRRITA com a {0}'))
+b('v.gonzalocampos.tecnica',
+  ('La habilidad gana a la condición física: {2} y {3}, analizados', 'Skill beats conditioning: {2} and {3}, analysed', 'A habilidade vence o condicionamento: {2} e {3}, analisados'),
+  ('La evolución de la defensa de derribo en el {5}', 'The evolution of takedown defence at {5}', 'A evolução da defesa de queda no {5}'),
+  ('El STRIKING de {2} - ¿Por qué es tan bueno?', "{2}'s STRIKING - Why is it so good?", 'A TROCAÇÃO de {2} - Por que é tão boa?'),
+  ('La CIENCIA de los cortes de peso: el caso del {5}', 'The SCIENCE of weight cuts: the {5} case', 'A CIÊNCIA dos cortes de peso: o caso do {5}'),
+  ('Las reglas de la {0} bajo la lupa: golpes prohibidos y puntuación', 'The {0} rules under the microscope: illegal strikes and scoring', 'As regras da {0} na lupa: golpes proibidos e pontuação'))
+b('x.gonzalocampos.video',
+  ('¡NUEVO VÍDEO! {0}', 'NEW VIDEO! {0}', 'VÍDEO NOVO! {0}'),
+  ('Ya tenéis colgado el nuevo vídeo: {0}', 'The new video is up: {0}', 'O vídeo novo já está no ar: {0}'),
+  ('¿Qué os parece el nuevo vídeo? {0}', 'What do you think of the new video? {0}', 'O que acham do vídeo novo? {0}'))
+b('x.gonzalocampos.normal',
+  ('No sé por qué se hace eco de ciertos rankings. Si preguntas a expertos, {1} no está por delante de {0}', "I don't know why certain rankings get so much coverage. Ask the experts: {1} is not ahead of {0}", 'Não sei por que certos rankings repercutem tanto. Pergunte aos especialistas: {1} não está à frente de {0}'),
+  ('¡NUEVO VÍDEO! ¿Puede ganar {1} a {0}?', 'NEW VIDEO! Can {1} beat {0}?', 'VÍDEO NOVO! {1} pode vencer {0}?'),
+  ('¿Creéis que {1} llegará a pelear por el cinturón de la {2} alguna vez?', 'Do you think {1} will ever fight for the {2} belt?', 'Vocês acham que {1} vai lutar pelo cinturão da {2} algum dia?'),
+  ('{0} contra {1} me parece la pelea más lógica de la {2} ahora mismo', '{0} vs {1} looks like the most logical fight in the {2} right now', '{0} contra {1} me parece a luta mais lógica da {2} agora'))
+b('x.gonzalocampos.dia',
+  ('¡Tiempo de MMA! #{0}', 'MMA time! #{0}', 'Hora do MMA! #{0}'),
+  ('Hoy me toca comentar la #{0}. I can and I will.', 'Calling the #{0} today. I can and I will.', 'Hoje comento a #{0}. I can and I will.'),
+  ('¿De qué peleadores os gustaría que hiciésemos un especial?', 'Which fighters would you like us to do a special on?', 'De quais lutadores vocês gostariam que fizéssemos um especial?'),
+  ('¿Qué contenido os gusta más del canal? Os leo', 'What content do you like most on the channel? I\'m reading you', 'Qual conteúdo vocês mais gostam no canal? Leio vocês'))
+b('x.gonzalocampos.reaccion',
+  ('Cuando peor estaba… ¡{0} le ha dado la vuelta! #{2}', 'When it looked worst… {0} turned it around! #{2}', 'Quando pior estava… {0} virou! #{2}'),
+  ('Tiempo de {0}! #{2}', 'Time for {0}! #{2}', 'Hora de {0}! #{2}'),
+  ('Decepcionante lo de {1}. Toca analizar con calma qué ha pasado', "Disappointing from {1}. Time to calmly analyse what happened", 'Decepcionante o {1}. Hora de analisar com calma o que aconteceu'))
+b('x.gonzalocampos.broma',
+  ('Lol', '=', '='),
+  ('Tremendo lo que está pasando en el fútbol esta temporada. Y luego dicen que las MMA son imprevisibles', "Crazy what's going on in football this season. And they say MMA is unpredictable", 'Impressionante o que está acontecendo no futebol nesta temporada. E depois dizem que o MMA é imprevisível'),
+  ('Lo que no se ve de los comentaristas: tres horas sin levantarse y el café ya frío', "What you don't see of commentators: three hours without getting up and the coffee gone cold", 'O que não se vê dos comentaristas: três horas sem levantar e o café já frio'),
+  ('Me preguntan si prefiero comentar o presentar. Las dos. I can and I will.', 'People ask if I prefer commentating or presenting. Both. I can and I will.', 'Me perguntam se prefiro comentar ou apresentar. Os dois. I can and I will.'))
+b('c.gonzalocampos',
+  ('Gonzalo, el mejor comentarista en español, sin discusión', 'Gonzalo, the best Spanish-language commentator, no question', 'Gonzalo, o melhor comentarista em espanhol, sem discussão'),
+  ('Gonzalo, haz un especial de {0} por favor', 'Gonzalo, do a special on {0} please', 'Gonzalo, faz um especial do {0} por favor'),
+  ('Qué gusto escucharte en las previas, Gonzalo', 'Such a pleasure listening to you in the previews, Gonzalo', 'Que prazer te ouvir nas prévias, Gonzalo'),
+  ('I can and I will. Grande Gonzalo', 'I can and I will. Great stuff Gonzalo', 'I can and I will. Grande Gonzalo'))
+b('m.gonzalocampos',
+  ('EXPLICADO', 'EXPLAINED', 'EXPLICADO'), ('EL GRAN SECRETO', 'THE BIG SECRET', 'O GRANDE SEGREDO'), ('REVIEW', '=', '='),
+  ('¡BOMBAZO!', 'BOMBSHELL!', 'BOMBA!'), ('¿POR QUÉ ES TAN BUENO?', 'WHY SO GOOD?', 'POR QUE É TÃO BOM?'),
+  ('DEBATE', '=', '='), ('A LA CIMA', 'TO THE TOP', 'AO TOPO'))
+
+# ── A SOBRE LIMPIO (David, @asobrelimpio) ──────────────────────────────────
+# Abre sobres de cartas de MMA, enseña su colección, cambia repetidas y opina
+# de las actuaciones: «BRUTAL …🙌🙌», «lo siento por …, pero voy con …», «da
+# gusto verle pelear», 😍🔥🤠. Nada de marcas de cartas ni de la promotora de
+# verdad, y nada de lo que vale una carta: colección, no dinero.
+b('v.asobrelimpio.pelea',
+  ('ABRO SOBRES tras la victoria de {0}: ¿saldrá su carta? 😍', 'OPENING PACKS after {0}\'s win: will his card show up? 😍', 'ABRO PACOTES depois da vitória de {0}: será que sai o card dele? 😍'),
+  ('BRUTAL {0} 🙌 Abro un sobre de la {2} para celebrarlo', 'BRUTAL {0} 🙌 Opening a {2} pack to celebrate', 'BRUTAL {0} 🙌 Abro um pacote da {2} para comemorar'),
+  ('Lo siento por {1}, pero qué actuación de {0}. Mi opinión + opening', 'Sorry for {1}, but what a performance from {0}. My take + pack opening', 'Pena do {1}, mas que atuação de {0}. Minha opinião + abertura de pacotes'),
+  ('La actuación de {0} ante {1}, comentada carta a carta', '{0}\'s performance against {1}, card by card', 'A atuação de {0} contra {1}, comentada card a card'),
+  ('¿Qué carta merece {0} después de esto? Opening de la {2} 🔥', 'What card does {0} deserve after this? {2} pack opening 🔥', 'Que card {0} merece depois disso? Abertura da {2} 🔥'),
+  ('{0} gana a {1} y su carta pasa a la primera página del álbum 😍', '{0} beats {1} and his card moves to the first page of the binder 😍', '{0} vence {1} e o card dele vai para a primeira página do álbum 😍'))
+b('v.asobrelimpio.previa',
+  ('{0} vs {1}: abro sobres buscando a los dos antes de la pelea', '{0} vs {1}: opening packs looking for both before the fight', '{0} vs {1}: abro pacotes procurando os dois antes da luta'),
+  ('Esta madrugada voy con {0}. Opening especial de la {2}', 'Tonight I\'m with {0}. Special {2} pack opening', 'Esta madrugada eu vou com {0}. Abertura especial da {2}'),
+  ('¿Saldrá {0} o {1}? Opening de la semana de pelea #{2}', 'Will it be {0} or {1}? Fight week pack opening #{2}', 'Vai sair {0} ou {1}? Abertura da semana de luta #{2}'))
+b('v.asobrelimpio.perfil',
+  ('Mi colección de {0}: todas sus cartas desde la {1}', 'My {0} collection: all his cards since {1}', 'Minha coleção de {0}: todos os cards dele desde a {1}'),
+  ('Por fin tengo la carta FIRMADA de {0} 😍😍', 'I finally got the SIGNED card of {0} 😍😍', 'Finalmente tenho o card AUTOGRAFADO de {0} 😍😍'),
+  ('¿Llegará {0} a la {2}? Le busco en sobres de la {1}', 'Will {0} make it to the {2}? Hunting for him in {1} packs', 'Será que {0} chega à {2}? Procuro ele nos pacotes da {1}'),
+  ('Por qué {0} es uno de mis peleadores favoritos (y sus cartas)', 'Why {0} is one of my favourite fighters (and his cards)', 'Por que {0} é um dos meus lutadores favoritos (e os cards dele)'))
+b('v.asobrelimpio.lista',
+  ('Las {1} cartas más bonitas de mi colección de la {0}', 'The {1} most beautiful {0} cards in my collection', 'Os {1} cards mais bonitos da minha coleção da {0}'),
+  ('TOP {1} cartas del {5}: {2}, {3}...', 'TOP {1} cards of the {5}: {2}, {3}...', 'TOP {1} cards do {5}: {2}, {3}...'),
+  ('Mis {1} cartas favoritas de {4}', 'My {1} favourite cards of {4}', 'Meus {1} cards favoritos de {4}'),
+  ('{1} cartas que me faltan para completar la {0}', '{1} cards I\'m missing to complete the {0} set', '{1} cards que me faltam para completar a {0}'))
+b('v.asobrelimpio.historia',
+  ('Las cartas más buscadas de la historia de la {0}', 'The most wanted cards in {0} history', 'Os cards mais procurados da história da {0}'),
+  ('De la primera carta de {2} a la última: su carrera en cromos', 'From {2}\'s first card to the latest: his career in cards', 'Do primeiro card de {2} ao último: a carreira dele em figurinhas'))
+b('v.asobrelimpio.directo',
+  ('EN DIRECTO 🔴 Abriendo sobres mientras vemos la {0}: {2} vs {3}', 'LIVE 🔴 Opening packs while we watch the {0}: {2} vs {3}', 'AO VIVO 🔴 Abrindo pacotes enquanto vemos a {0}: {2} vs {3}'),
+  ('Opening en directo + la velada de la {0} 🔥', 'Live pack opening + the {0} card 🔥', 'Abertura ao vivo + o evento da {0} 🔥'))
+b('x.asobrelimpio.video',
+  ('Nuevo vídeo en el canal 📦 {0}', 'New video on the channel 📦 {0}', 'Vídeo novo no canal 📦 {0}'),
+  ('{0} 😍 Ya en el canal. ¿Qué os ha salido a vosotros?', '{0} 😍 Out now on the channel. What did you pull?', '{0} 😍 Já no canal. O que saiu para vocês?'))
+b('x.asobrelimpio.normal',
+  ('Lo siento por {0}, que también me encanta, pero voy con {1}. Siempre es un gustazo verle pelear, sea cual sea el resultado 🔥',
+   'Sorry for {0}, who I also love, but I\'m with {1}. Always a treat to watch him fight, whatever the result 🔥',
+   'Pena do {0}, que eu também adoro, mas eu vou com {1}. Sempre é um prazer ver ele lutar, seja qual for o resultado 🔥'),
+  ('Tengo las cartas de {0} y {1} en la misma página del álbum. Que se vean ya en la {2} 😍',
+   'I\'ve got {0} and {1}\'s cards on the same binder page. Make it happen, {2} 😍',
+   'Tenho os cards de {0} e {1} na mesma página do álbum. Que se enfrentem logo na {2} 😍'),
+  ('¿Alguien tiene la carta de {1} para cambiar? Me falta para completar la página de la {2}',
+   'Anyone got {1}\'s card to trade? It\'s the last one for my {2} page',
+   'Alguém tem o card do {1} para trocar? Falta para completar a página da {2}'),
+  ('{0} es campeón y {1} se lo ha ganado. Yo ya tengo las dos cartas preparadas 🤠',
+   '{0} is champ and {1} has earned it. I\'ve already got both cards ready 🤠',
+   '{0} é campeão e {1} mereceu. Eu já tenho os dois cards prontos 🤠'))
+b('x.asobrelimpio.dia',
+  ('Hoy toca opening de sobres antes de la #{0} 📦🔥', 'Pack opening before #{0} today 📦🔥', 'Hoje tem abertura de pacotes antes da #{0} 📦🔥'),
+  ('Semana de #{0}: álbum preparado y sobres por abrir. ¿Con quién vais?', '#{0} week: binder ready and packs to open. Who are you going with?', 'Semana de #{0}: álbum pronto e pacotes para abrir. Vocês vão com quem?'),
+  ('¿Quieres cambiar cromos de MMA? ¡Escríbeme! Esta semana de #{0} cambio repetidas', 'Want to trade MMA cards? Message me! Trading my doubles this #{0} week', 'Quer trocar figurinhas de MMA? Me escreve! Nesta semana de #{0} troco as repetidas'),
+  ('Madrugada de #{0} con las cartas de la estelar en la mesa 🤠', '#{0} late night with the main event cards on the table 🤠', 'Madrugada de #{0} com os cards da luta principal na mesa 🤠'))
+b('x.asobrelimpio.reaccion',
+  ('BRUTAL {0} 🙌🙌🙌🙌', 'BRUTAL {0} 🙌🙌🙌🙌', 'BRUTAL {0} 🙌🙌🙌🙌'),
+  ('Aquí bancamos a {0} desde el primer día 😍 Qué gusto verle pelear #{2}', 'We\'ve backed {0} since day one 😍 Such a joy to watch him fight #{2}', 'Aqui a gente apoia {0} desde o primeiro dia 😍 Que prazer ver ele lutar #{2}'),
+  ('Lo siento por {1}, pero qué actuación de {0}. Su carta va directa a la vitrina 🔥 #{2}', 'Sorry for {1}, but what a performance from {0}. His card goes straight into the display case 🔥 #{2}', 'Pena do {1}, mas que atuação de {0}. O card dele vai direto para a vitrine 🔥 #{2}'),
+  ('No esperábamos que {0} lo hiciera así ante {1}. Fenómeno 😍😍 #{2}', 'Didn\'t expect {0} to do it like that against {1}. A phenomenon 😍😍 #{2}', 'Não esperávamos que {0} fizesse assim contra {1}. Fenômeno 😍😍 #{2}'))
+b('x.asobrelimpio.broma',
+  ('Me prometí no abrir más sobres este mes. Llevo tres 🙃', 'I promised myself no more packs this month. I\'m on three 🙃', 'Prometi não abrir mais pacotes este mês. Já vou em três 🙃'),
+  ('Fundas, protectores rígidos y paciencia. El coleccionismo también es un deporte de contacto 🥊', 'Sleeves, top loaders and patience. Collecting is a contact sport too 🥊', 'Sleeves, protetores rígidos e paciência. Colecionar também é esporte de contato 🥊'),
+  ('Me ha salido repetida por quinta vez la misma carta. Si alguien la quiere, ¡escribidme!', 'Pulled the same card for the fifth time. If anyone wants it, message me!', 'Saiu repetido pela quinta vez o mesmo card. Se alguém quiser, me escreve!'),
+  ('En casa preguntan por qué hay un álbum de cartas en la mesa del salón. Es por el MMA 😂', 'They\'re asking at home why there\'s a card binder on the living room table. It\'s for MMA 😂', 'Em casa perguntam por que tem um álbum de cards na mesa da sala. É pelo MMA 😂'))
+b('c.asobrelimpio',
+  ('¿Qué te salió al final, David?', 'What did you pull in the end, David?', 'O que saiu no fim, David?'),
+  ('Te cambio la de {0} por dos repetidas', 'I\'ll trade you the {0} one for two doubles', 'Te troco o do {0} por dois repetidos'),
+  ('Esa carta firmada es una pasada 😍', 'That signed card is amazing 😍', 'Esse card autografado é demais 😍'),
+  ('Abre más sobres en directo, porfa', 'Open more packs live, please', 'Abre mais pacotes ao vivo, por favor'),
+  ('Lo de {0} anoche fue brutal, igual que tu opening', 'What {0} did last night was brutal, just like your opening', 'O que {0} fez ontem foi brutal, igual à sua abertura'))
+b('m.asobrelimpio',
+  ('BRUTAL', '=', '='), ('OPENING', 'PACK OPENING', 'ABERTURA'), ('¿SALDRÁ?', 'WILL IT HIT?', 'VAI SAIR?'),
+  ('MI COLECCIÓN', 'MY COLLECTION', 'MINHA COLEÇÃO'), ('¡LA TENGO!', 'GOT IT!', 'CONSEGUI!'), ('ABRO SOBRES', 'OPENING PACKS', 'ABRO PACOTES'))
+
+b('v.asobrelimpio.fichaje',
+  ('{0} ficha por la {1}: ¿cuándo saldrá su primera carta? 📦', '{0} signs with {1}: when will his first card drop? 📦', '{0} assina com a {1}: quando sai o primeiro card dele? 📦'),
+  ('Busco a {0} en sobres de la {1} tras su fichaje', 'Hunting for {0} in {1} packs after his signing', 'Procuro {0} nos pacotes da {1} depois da contratação'),
+  ('{0} llega a la {1} y yo ya le hago sitio en el álbum 😍', '{0} joins {1} and I\'m already making room in the binder 😍', '{0} chega à {1} e eu já abro espaço no álbum 😍'))
+b('d.asobrelimpio',
+  ('Abro sobres, enseño lo que me sale y comento a los peleadores. Si quieres cambiar repetidas, ¡escríbeme!', 'I open packs, show what I pull and talk about the fighters. Want to trade doubles? Message me!', 'Abro pacotes, mostro o que sai e comento os lutadores. Quer trocar repetidas? Me escreve!'),
+  ('Opening de sobres y mi opinión de la velada. Dime en los comentarios qué carta te falta.', 'Pack opening and my take on the card. Tell me in the comments which card you\'re missing.', 'Abertura de pacotes e minha opinião sobre o evento. Me diz nos comentários que card falta para você.'),
+  ('Cartas, colección y MMA. Todo lo que sale en el vídeo es de mi colección.', 'Cards, collecting and MMA. Everything in the video is from my collection.', 'Cards, coleção e MMA. Tudo o que aparece no vídeo é da minha coleção.'))
+anade('m.asobrelimpio',
+  ('FIRMADA', 'SIGNED', 'AUTOGRAFADO'), ('REPETIDA', 'DOUBLE', 'REPETIDO'), ('NUMERADA', 'NUMBERED', 'NUMERADO'),
+  ('¡QUÉ CARTA!', 'WHAT A CARD!', 'QUE CARD!'), ('SOBRE A SOBRE', 'PACK BY PACK', 'PACOTE A PACOTE'))
+anade('x.asobrelimpio.normal',
+  ('Para mí {1} merece ya la oportunidad ante {0}. Peleón asegurado en la {2} 🔥', 'For me {1} has earned the shot at {0}. A guaranteed war in the {2} 🔥', 'Para mim {1} já merece a chance contra {0}. Pegação garantida na {2} 🔥'),
+  ('{0} sigue siendo de mis favoritos, pero ojo con {1}. Tiene algo especial', '{0} is still one of my favourites, but watch out for {1}. There\'s something special there', '{0} continua entre os meus favoritos, mas cuidado com {1}. Ele tem algo especial'))
+anade('x.asobrelimpio.reaccion',
+  ('Qué gustazo ver pelear a {0}, sea cual sea el rival. {1} lo intentó hasta el final #{2}', 'Such a joy watching {0} fight, whoever the opponent. {1} kept trying until the end #{2}', 'Que prazer ver {0} lutar, seja quem for o rival. {1} tentou até o fim #{2}'),
+  ('Ánimo a {1}, que volverá. Pero lo de {0} hoy ha sido otro nivel 🙌 #{2}', 'Hang in there {1}, he\'ll be back. But {0} was on another level today 🙌 #{2}', 'Força, {1}, ele vai voltar. Mas {0} hoje esteve em outro nível 🙌 #{2}'))
+
+# ── MÁS TEXTO DE MINIATURA PARA TODOS ───────────────────────────────────────
+anade('m.ko',
+  ('KO DEL AÑO', 'KO OF THE YEAR', 'NOCAUTE DO ANO'), ('NI LO VIO', 'NEVER SAW IT', 'NEM VIU'),
+  ('A DORMIR', 'NIGHT NIGHT', 'BOA NOITE'))
+anade('m.sub',
+  ('LE DURMIÓ', 'PUT HIM TO SLEEP', 'FEZ DORMIR'), ('TAP TAP', '=', '='))
+anade('m.dec',
+  ('25 MINUTOS DE GUERRA', '25 MINUTES OF WAR', '25 MINUTOS DE GUERRA'), ('DIVIDIDA', 'SPLIT', 'DIVIDIDA'))
+anade('m.polemica',
+  ('NO ES NORMAL', 'NOT NORMAL', 'NÃO É NORMAL'), ('VERGÜENZA', 'SHAMEFUL', 'VERGONHA'))
+anade('m.pierde',
+  ('HUNDIDO', 'GUTTED', 'ARRASADO'), ('¿FIN DE ERA?', 'END OF AN ERA?', 'FIM DE UMA ERA?'))
+anade('m.titulo',
+  ('NUEVO CAMPEÓN', 'NEW CHAMP', 'NOVO CAMPEÃO'), ('LO LOGRÓ', 'HE DID IT', 'CONSEGUIU'))
+anade('m.previa',
+  ('CARA A CARA', 'FACE-OFF', 'CARA A CARA'), ('LAS CLAVES', 'THE KEYS', 'AS CHAVES'))
+anade('m.noticias',
+  ('BOMBAZO', 'BOMBSHELL', 'BOMBA'), ('OFICIAL', 'OFFICIAL', 'OFICIAL'))
+anade('m.historia',
+  ('SU HISTORIA', 'HIS STORY', 'SUA HISTÓRIA'), ('DOCUMENTAL', 'DOCUMENTARY', 'DOCUMENTÁRIO'))
+anade('m.tecnica',
+  ('ASÍ SE HACE', "HOW IT'S DONE", 'ASSIM SE FAZ'), ('PASO A PASO', 'STEP BY STEP', 'PASSO A PASSO'))

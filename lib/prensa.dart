@@ -256,9 +256,9 @@ Noticia cronicaDePelea(DatosPelea d, Random r,
   v ??= Variador.suelto(r);
   final int imp = importanciaDePelea(d);
   final String medioId = imp >= 4
-      ? _uno(r, ['lajaula', 'arena'])
+      ? _uno(r, ['lajaula', 'arena', 'gonzalocampos'])
       : d.prestigio >= 48
-          ? _uno(r, ['lajaula', 'cuerpo', 'octagono'])
+          ? _uno(r, ['lajaula', 'cuerpo', 'octagono', 'gonzalocampos'])
           : _uno(r, ['cuerpo', 'local']);
   final Medio medio = medioDe(medioId);
   final String yo = d.yo, rival = d.rival, liga = d.liga;
@@ -430,7 +430,7 @@ Noticia previaDePelea({
   v ??= Variador.suelto(r);
   final List<String> a = [yo, rival, liga];
   final int imp = ((prestigio >= 95 ? 3 : 2) + (porTitulo ? 1 : 0)).clamp(1, 5);
-  final Medio medio = medioDe(prestigio >= 48 ? _uno(r, ['lajaula', 'octagono']) : _uno(r, ['cuerpo', 'local']));
+  final Medio medio = medioDe(prestigio >= 48 ? _uno(r, ['lajaula', 'octagono', 'gonzalocampos']) : _uno(r, ['cuerpo', 'local']));
   final int py = _peleas(recordYo), pr = _peleas(recordRival);
   final String claves = pr >= py + 6 ? 'previa.claves.veterano' : (py >= pr + 6 ? 'previa.claves.novato' : 'previa.claves.igual');
   final String cuerpo = [
@@ -489,7 +489,7 @@ Noticia fichaje({
   v ??= Variador.suelto(r);
   final bool ufa = prestigio >= 95;
   final int imp = ufa ? 5 : (prestigio >= 75 ? 4 : (prestigio >= 48 ? 3 : 2));
-  final Medio medio = medioDe(imp >= 4 ? 'lajaula' : _uno(r, ['cuerpo', 'local']));
+  final Medio medio = medioDe(imp >= 4 ? _uno(r, ['lajaula', 'gonzalocampos']) : _uno(r, ['cuerpo', 'local']));
   return Noticia(
     numero: numero,
     medio: medio.id,
@@ -550,11 +550,11 @@ Noticia breve(String texto, Random r,
   final String medioId = l.contains('récord') || l.contains('racha')
       ? 'datos'
       : cat == 'titulo'
-          ? 'lajaula'
+          ? _uno(r, ['lajaula', 'gonzalocampos'])
           : cat == 'rivalidad' || cat == 'sancion'
               ? _uno(r, ['golpebajo', 'ultimahora', 'arena'])
               : _uno(r, prensa >= 70
-                  ? ['ultimahora', 'cagereport', 'arena', 'lajaula']
+                  ? ['ultimahora', 'cagereport', 'arena', 'lajaula', 'gonzalocampos']
                   : prensa >= 40
                       ? ['ultimahora', 'cuerpo', 'lajaula']
                       : ['ultimahora', 'cuerpo', 'local']);

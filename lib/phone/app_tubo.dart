@@ -7,6 +7,8 @@
 // Rendimiento: las listas son perezosas (builder), lo filtrado se calcula al
 // cambiar de filtro y no en cada build, las miniaturas no se animan y van con
 // su RepaintBoundary, y las imágenes se decodifican al tamaño en que se ven.
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../creadores.dart';
@@ -524,7 +526,9 @@ class _PaginaVideoState extends State<PaginaVideo> {
     final Canal c = canalDe(v.canal);
     final bool suscrito = m.tubo.suscripciones.contains(c.id);
     final int meGusta = v.meGustaA(_hoy) + (_meGusta ? 1 : 0);
-    final int nComentarios = v.comentariosA(_hoy);
+    // Nunca menos de los que se enseñan: un vídeo pequeño marcaba 0 con
+    // comentarios a la vista.
+    final int nComentarios = max(v.comentariosA(_hoy), _comentarios.length);
     final List<String> parrafos = v.descripcion.split('\n\n');
     return Scaffold(
       key: const Key('paginaVideo'),

@@ -110,23 +110,38 @@ const List<Canal> kCanales = [
   Canal('spanishmma', 'SPANISH MMA', '@spanish_mma', 'noticias', 3100, 140, 420000, 0xFFD32F2F,
       'Noticias y medios de comunicación. Toda la información del MMA español: carteles, resultados y última hora.',
       pais: 'España', altaDia: 8, altaMes: 3, altaAno: 2022, ritmo: 1.5, real: true),
+  // UFACombis vive en X (alta en noviembre de 2024): canal pequeño, cifras
+  // inventadas. Solo su opinión de cada evento: nada de apuestas.
+  Canal('ufacombis', 'UFACombis', '@UFACombis', 'reacciones', 950, 38, 61000, 0xFFD3202A,
+      'Unos apasionados de las MMA comentando cada evento: lo que pasó, lo que viene y nuestra opinión. EVENTAZO tras EVENTAZO.',
+      pais: 'España', altaDia: 21, altaMes: 11, altaAno: 2024, ritmo: 1, real: true),
+  // Gonzalo Campos: su canal el 17 de diciembre de 2026, 17,4 mil suscriptores
+  // y 78 vídeos; su descripción. Las visitas y el alta, aproximadas.
+  Canal('gonzalocampos', 'Gonzalo Campos MMA', '@GonzaloCamposMMA', 'analisis', 17400, 78, 1900000, 0xFF1E88E5,
+      'Bienvenido a este espacio dedicado a las Artes Marciales Mixtas, el deporte más espectacular del planeta.',
+      pais: 'España', altaDia: 3, altaMes: 2, altaAno: 2016, ritmo: 2, real: true),
+  // David, A Sobre Limpio, vive en X (cartas de MMA y su opinión): canal
+  // pequeño, cifras inventadas. Abre sobres y comenta las actuaciones.
+  Canal('asobrelimpio', 'A Sobre Limpio', '@asobrelimpio', 'reacciones', 310, 24, 21000, 0xFFFF6A13,
+      'Soy David. Abro sobres, comparto mi colección de cartas de MMA y opino sobre MMA. ¿Quieres cambiar cromos? ¡Escríbeme!',
+      pais: 'España', altaDia: 12, altaMes: 10, altaAno: 2025, ritmo: 1, real: true),
 ];
 
 Canal canalDe(String id) => kCanales.firstWhere((c) => c.id == id, orElse: () => kCanales.first);
 
 /// Qué canales hacen cada tipo de vídeo.
 const Map<String, List<String>> kCanalesPorTipo = {
-  'reaccion': ['doberdan', 'sinlimites', 'platano', 'diegoortiz', 'spanishmma'],
-  'analisis': ['cesaralonso', 'diegoortiz', 'sinlimites', 'doberdan'],
-  'polemica': ['sinlimites', 'diegoortiz', 'platano', 'doberdan'],
-  'previa': ['doberdan', 'diegoortiz', 'sinlimites', 'luisrodriguez', 'platano', 'spanishmma'],
-  'ranking': ['sinlimites', 'diegoortiz', 'doberdan'],
-  'lista': ['sinlimites', 'cesaralonso', 'platano'],
-  'historia': ['sinlimites', 'luisrodriguez', 'diegoortiz'],
-  'tecnica': ['cesaralonso', 'sinlimites'],
-  'noticias': ['doberdan', 'luisrodriguez', 'platano', 'diegoortiz', 'spanishmma'],
-  'directo': ['sinlimites', 'diegoortiz', 'platano'],
-  'perfil': ['luisrodriguez', 'doberdan', 'diegoortiz', 'sinlimites', 'spanishmma'],
+  'reaccion': ['doberdan', 'sinlimites', 'platano', 'diegoortiz', 'spanishmma', 'ufacombis', 'asobrelimpio'],
+  'analisis': ['cesaralonso', 'diegoortiz', 'sinlimites', 'doberdan', 'gonzalocampos'],
+  'polemica': ['sinlimites', 'diegoortiz', 'platano', 'doberdan', 'gonzalocampos', 'ufacombis'],
+  'previa': ['doberdan', 'diegoortiz', 'sinlimites', 'luisrodriguez', 'platano', 'spanishmma', 'gonzalocampos', 'ufacombis', 'asobrelimpio'],
+  'ranking': ['sinlimites', 'diegoortiz', 'doberdan', 'gonzalocampos'],
+  'lista': ['sinlimites', 'cesaralonso', 'platano', 'gonzalocampos', 'asobrelimpio'],
+  'historia': ['sinlimites', 'luisrodriguez', 'diegoortiz', 'gonzalocampos', 'asobrelimpio'],
+  'tecnica': ['cesaralonso', 'sinlimites', 'gonzalocampos'],
+  'noticias': ['doberdan', 'luisrodriguez', 'platano', 'diegoortiz', 'spanishmma', 'gonzalocampos'],
+  'directo': ['sinlimites', 'diegoortiz', 'platano', 'ufacombis', 'asobrelimpio'],
+  'perfil': ['luisrodriguez', 'doberdan', 'diegoortiz', 'sinlimites', 'spanishmma', 'gonzalocampos', 'asobrelimpio'],
 };
 
 /// El título de un creador en su estilo: la clave `v.<canal>.<qué>` si el
@@ -134,8 +149,21 @@ const Map<String, List<String>> kCanalesPorTipo = {
 String _claveDe(Canal c, String que, String general, Random r) {
   if (!c.real || c.esMmarc) return general;
   final String propia = 'v.${c.id}.$que';
-  return (kBancoVideos[propia]?.isNotEmpty ?? false) && r.nextInt(10) < 7 ? propia : general;
+  // Los que solo hablan de lo suyo (las cartas de A Sobre Limpio), siempre.
+  final bool tiene = kBancoVideos[propia]?.isNotEmpty ?? false;
+  final String clave = tiene && (kSoloLoSuyo.contains(c.id) || r.nextInt(10) < 7) ? propia : general;
+  _ultimaClave = clave;
+  return clave;
 }
+
+/// La última clave de título que ha salido de `_claveDe`: si es la propia del
+/// canal, el vídeo va de lo suyo (las cartas de A Sobre Limpio).
+String? _ultimaClave;
+
+/// Los canales que solo suben lo suyo: A Sobre Limpio, solo cartas y
+/// openings (el jugador, 17 de diciembre de 2026). Siempre sus títulos, sus
+/// palabras de miniatura y sus descripciones; en Redes opina de todo.
+const Set<String> kSoloLoSuyo = {'asobrelimpio'};
 
 // ── LOS VÍDEOS ─────────────────────────────────────────────────────────────
 
@@ -521,6 +549,22 @@ class Tubo {
       required Random r,
       bool contar = true}) {
     final String cierre = _b(v, 'd.cierre');
+    // Cada creador real tiene sus palabras de miniatura (`m.<canal>`, como
+    // rotula él): a veces van las suyas. El «VS» de las previas y el «TOP» de
+    // las listas, no: la miniatura se compone con ellos.
+    final String suya = 'm.${c.id}';
+    final bool tituloSuyo = _ultimaClave?.startsWith('v.${c.id}.') ?? false;
+    _ultimaClave = null;
+    final bool soloLoSuyo = kSoloLoSuyo.contains(c.id);
+    if (c.real &&
+        (tituloSuyo || !soloLoSuyo) &&
+        miniatura != 'VS' &&
+        !miniatura.startsWith('TOP ') &&
+        (kBancoVideos[suya]?.isNotEmpty ?? false) &&
+        (soloLoSuyo || r.nextInt(100) < 35)) {
+      miniatura = _b(v, suya);
+    }
+    if (soloLoSuyo && (kBancoVideos['d.${c.id}']?.isNotEmpty ?? false)) descripcion = _b(v, 'd.${c.id}');
     final Video x = Video(
       numero: ++contador,
       canal: c.id,
@@ -770,7 +814,8 @@ class Tubo {
       }
       if (r.nextInt(100) < 30) {
         final Canal? c = _canalPara('perfil', i, r);
-        if (c != null) {
+        // Este título no es de nadie: quien solo sube lo suyo, no lo hace.
+        if (c != null && !kSoloLoSuyo.contains(c.id)) {
           _nuevo(c, 'perfil', _b(v, 'v.mundo.campeon', [camp, liga]), _b(v, 'm.defensa'), _b(v, 'd.perfil', [camp, liga]),
               protagonista: camp, interes: i, dia: diaEntre(desde), sobreTi: false, v: v, r: r);
         }

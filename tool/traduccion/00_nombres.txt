@@ -1343,3 +1343,23 @@ PT: =
 ES: SPANISH MMA
 EN: SPANISH MMA
 PT: SPANISH MMA
+
+ES: UFACombis
+EN: UFACombis
+PT: UFACombis
+
+ES: Gonzalo Campos MMA
+EN: Gonzalo Campos MMA
+PT: Gonzalo Campos MMA
+
+ES: Gonzalo Campos
+EN: Gonzalo Campos
+PT: Gonzalo Campos
+
+ES: David
+EN: David
+PT: David
+
+ES: A Sobre Limpio
+EN: A Sobre Limpio
+PT: A Sobre Limpio

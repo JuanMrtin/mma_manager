@@ -18,6 +18,26 @@
 //     pequeño y sus cifras, inventadas (tiene 33,6 mil en Instagram).
 //   - Alexandre Zurawski, solo en Redes y en los comentarios de Tubo, como
 //     aficionado.
+//   - UFACombis (en X, @UFCombis; en el juego, con la A de la promotora): lo
+//     pidió el jugador el 17 de diciembre de 2026, con su serpiente de foto y
+//     la cabecera del cinturón (borradas las siglas de verdad). Solo en Redes y
+//     en Tubo, y solo con su opinión: en X también publica de apuestas, y eso
+//     en el juego no sale nunca (CLAUDE.md, regla 14). No firma en la prensa
+//     (`prensa: false`). Escribe en mayúsculas, con ✅ y «EVENTAZO #LIGA». No
+//     tiene canal de verdad: el de Tubo es pequeño y sus cifras, inventadas.
+//   - Gonzalo Campos (@campos_gon), periodista y comentarista: lo pidió el
+//     jugador el 17 de diciembre de 2026, en Prensa, Redes y Tubo. Su canal
+//     (17,4 mil) es el de verdad; sus títulos imitan los del programa que
+//     presenta (mayúsculas en lo que importa, «PREVIA … - …», «¡…!», «REVIEW»,
+//     «EXPLICADO»), sin nombrar el programa ni sus marcas.
+//   - David, A Sobre Limpio (@asobrelimpio): lo pidió el jugador el 17 de
+//     diciembre de 2026, en Redes y en Tubo (no firma en la prensa). Abre
+//     sobres de cartas de MMA, enseña su colección, busca cambiar repetidas y
+//     opina de las actuaciones («BRUTAL …🙌», «lo siento por …, pero voy con
+//     …»). Su foto y su cabecera son las suyas, sin el nombre de la promotora
+//     de verdad ni el de ninguna marca de cartas. No tiene canal de verdad:
+//     el de Tubo es pequeño y sus cifras, inventadas. Más adelante tendrá un
+//     evento de cartas entre semana (el jugador, 17 de diciembre de 2026).
 // Pidió también que en las redes y en la prensa no haya cuentas inventadas:
 // los medios y las cuentas de antes (La Jaula, Álex Herrera...) llevan a uno
 // de estos (`kAliasDeMedio`, `creadorDeCuenta`). Solo se inventan los que
@@ -50,6 +70,9 @@ class Creador {
   final String? cabecera;
   final int color;
 
+  /// Si firma en la prensa. UFACombis y A Sobre Limpio no: solo Redes y Tubo.
+  final bool prensa;
+
   const Creador(this.id, this.nombreX, this.handleX, this.seguidoresX,
       {required this.firma,
       required this.medio,
@@ -57,9 +80,10 @@ class Creador {
       required this.foto,
       required this.color,
       this.canal,
-      this.cabecera});
+      this.cabecera,
+      this.prensa = true});
 
-  bool get tieneMedio => tipo != 'aficionado';
+  bool get tieneMedio => tipo != 'aficionado' && prensa;
 }
 
 const String kCreadorMmarc = 'mmarc';
@@ -134,6 +158,33 @@ const List<Creador> kCreadores = [
       foto: 'assets/canales/spanishmma_foto.webp',
       cabecera: 'assets/canales/spanishmma_cabecera.webp',
       color: 0xFFD32F2F),
+  // Sus cifras en X el 17 de diciembre de 2026.
+  Creador('ufacombis', 'UFACombis', '@UFACombis', 1293,
+      firma: 'UFACombis',
+      medio: 'UFACombis',
+      tipo: 'opinion',
+      canal: 'ufacombis',
+      prensa: false,
+      foto: 'assets/canales/ufacombis_foto.webp',
+      cabecera: 'assets/canales/ufacombis_cabecera.webp',
+      color: 0xFFD3202A),
+  Creador('gonzalocampos', 'Gonzalo Campos MMA', '@campos_gon', 21500,
+      firma: 'Gonzalo Campos',
+      medio: 'Gonzalo Campos MMA',
+      tipo: 'diario',
+      canal: 'gonzalocampos',
+      foto: 'assets/canales/gonzalocampos_foto.webp',
+      cabecera: 'assets/canales/gonzalocampos_cabecera.webp',
+      color: 0xFF1E88E5),
+  Creador('asobrelimpio', 'David', '@asobrelimpio', 5,
+      firma: 'David',
+      medio: 'A Sobre Limpio',
+      tipo: 'opinion',
+      canal: 'asobrelimpio',
+      prensa: false,
+      foto: 'assets/canales/asobrelimpio_foto.webp',
+      cabecera: 'assets/canales/asobrelimpio_cabecera.webp',
+      color: 0xFFFF6A13),
   Creador('zurawski', 'Alexandre Zurawski', '@eldiammante', 580,
       firma: 'Alexandre Zurawski',
       medio: '',

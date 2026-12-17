@@ -47,9 +47,34 @@ enum _Molde {
 
   /// En blanco y negro, como una foto de archivo.
   historia,
+
+  /// Quien hace el vídeo, con su cara grande abajo, reaccionando al peleador
+  /// (los creadores reales, diciembre de 2026: más variedad de miniaturas).
+  creador,
+
+  /// El peleador dentro de una carta coleccionable, torcida a la derecha: la
+  /// de A Sobre Limpio, que abre sobres de cartas (diciembre de 2026).
+  carta,
+}
+
+/// El canal de las cartas (lib/creadores.dart).
+const String _kCanalDeCartas = 'asobrelimpio';
+
+/// Si el vídeo es de un creador real con foto, que no sea MMARC (su cara no
+/// se agranda: `kLadoMaximoFotoMmarc`).
+bool _deCreador(Video v) {
+  final Canal c = canalDe(v.canal);
+  return c.real && !c.esMmarc && creadorDelCanal(c.id) != null;
 }
 
 _Molde _moldeDe(Video v) => switch (v.tipo) {
+      // Las de A Sobre Limpio, casi siempre con la carta del peleador.
+      'reaccion' || 'perfil' || 'previa' || 'historia' || 'directo' || 'analisis'
+          when v.canal == _kCanalDeCartas && v.semilla % 5 != 1 =>
+        _Molde.carta,
+      // Una de cada cinco opiniones de un creador real, con su cara.
+      'reaccion' || 'polemica' || 'analisis' || 'perfil' || 'noticias' when v.semilla % 5 == 2 && _deCreador(v) =>
+        _Molde.creador,
       'previa' => v.rival.isNotEmpty ? _Molde.vs : _Molde.cara,
       'directo' => v.rival.isNotEmpty ? _Molde.vs : _Molde.noticia,
       'lista' || 'ranking' => _Molde.top,
@@ -117,6 +142,8 @@ class Miniatura extends StatelessWidget {
             final List<Widget> capas = switch (molde) {
               _Molde.vs => _vs(context, v, c, texto, w, h),
               _Molde.top => _top(context, v, c, acento, texto, w, h),
+              _Molde.creador => _creador(context, v, c, acento, texto, w, h),
+              _Molde.carta => _carta(context, v, c, acento, texto, w, h),
               _ => _cara(context, v, c, acento, texto, molde, w, h),
             };
             return Stack(fit: StackFit.expand, clipBehavior: Clip.hardEdge, children: [
@@ -144,6 +171,8 @@ class Miniatura extends StatelessWidget {
     final bool flecha = pose != null && molde == _Molde.cara && v.semilla % 3 == 0;
     // Nada de círculos en la cara (el jugador, diciembre de 2026: no pegan).
     final double ancho = w * (molde == _Molde.tecnica ? 0.56 : 0.54);
+    // Algunas, con las letras arriba y la firma abajo.
+    final bool arriba = molde == _Molde.cara && !flecha && v.semilla % 7 == 3;
     return [
       _Escena(escenaDelVideo(v), v.protagonista.isEmpty ? v.semilla : '${v.protagonista}·${v.tipo}',
           color: gris ? null : acento, espejo: v.semilla.isOdd, gris: gris),
@@ -183,16 +212,180 @@ class Miniatura extends StatelessWidget {
             gradient: RadialGradient(radius: 0.95, colors: [Colors.transparent, Colors.black.withValues(alpha: 0.55)], stops: const [0.6, 1]),
           ),
         ),
-      Positioned(left: w * 0.035, top: w * 0.035, child: _Firma(c, tam: h * 0.3)),
+      if (arriba)
+        Positioned(left: w * 0.035, bottom: w * 0.035, child: _Firma(c, tam: h * 0.3))
+      else
+        Positioned(left: w * 0.035, top: w * 0.035, child: _Firma(c, tam: h * 0.3)),
       if (molde == _Molde.noticia)
         Positioned(left: 0, bottom: h * 0.13, width: w * 0.62, child: _Franja(texto, alto: h * 0.25))
       else
         Positioned(
           left: w * 0.045,
-          bottom: h * 0.09,
+          top: arriba ? h * 0.08 : null,
+          bottom: arriba ? null : h * 0.09,
           width: ancho,
           child: _Rotulo(texto, ancho: ancho, base: w * 0.105, semilla: v.semilla, acento: acento, maxLineas: 2),
         ),
+    ];
+  }
+
+  /// La cara de quien hace el vídeo, grande abajo a la izquierda con el aro
+  /// de su color, mirando al peleador de la derecha; las letras, arriba.
+  List<Widget> _creador(BuildContext context, Video v, Canal c, Color acento, String texto, double w, double h) {
+    final Creador? quien = creadorDelCanal(c.id);
+    final Color brillo = Color.lerp(acento, Colors.white, 0.2)!;
+    final _Pose? pose = _Pose.de(peleadorDeLaImagen(v.protagonista, v.semilla), alto: h * 1.04, w: w, h: h, espejo: v.semilla % 3 == 1,
+        derecha: w * 0.01, arriba: h * 0.05);
+    final double cara = min(h * 0.62, kLadoMaximoFotoMmarc);
+    final double ancho = w * 0.58;
+    return [
+      _Escena(escenaDelVideo(v), v.protagonista.isEmpty ? v.semilla : '${v.protagonista}·${v.tipo}', color: acento, espejo: v.semilla.isOdd),
+      ColoredBox(color: Colors.black.withValues(alpha: 0.34)),
+      DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(colors: [Colors.black.withValues(alpha: 0.7), Colors.black.withValues(alpha: 0)], stops: const [0.2, 0.7]),
+        ),
+      ),
+      if (pose != null) ...[
+        _Halo(pose, color: brillo),
+        Positioned.fromRect(rect: pose.caja, child: _Figura(pose, brillo: brillo)),
+      ],
+      if (quien != null)
+        Positioned(
+          left: w * 0.04,
+          bottom: -cara * 0.06,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              // Sombra dura, como las de las miniaturas.
+              boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.75), offset: Offset(cara * 0.04, cara * 0.05))],
+            ),
+            child: FotoDeCreador(quien, tam: cara, aro: true),
+          ),
+        ),
+      Positioned(
+        left: w * 0.045,
+        top: h * 0.07,
+        width: ancho,
+        child: _Rotulo(texto, ancho: ancho, base: w * 0.095, semilla: v.semilla, acento: acento, maxLineas: 2),
+      ),
+    ];
+  }
+
+  /// La carta del peleador, torcida a la derecha, con su marco, su placa con
+  /// el nombre y un brillo en diagonal; las letras a la izquierda y abajo la
+  /// cara de quien abre los sobres.
+  List<Widget> _carta(BuildContext context, Video v, Canal c, Color acento, String texto, double w, double h) {
+    final Creador? quien = creadorDelCanal(c.id);
+    final String nombre = peleadorDeLaImagen(v.protagonista, v.semilla);
+    final double ch = h * 0.84, cw = ch * 0.72;
+    final double marco = cw * 0.045;
+    final double iw = cw - 2 * marco, ih = ch - 2 * marco;
+    final Color oscuro = Color.lerp(acento, Colors.black, 0.6)!;
+    final Color brillo = Color.lerp(acento, Colors.white, 0.35)!;
+    final _Pose? pose = _Pose.de(nombre, alto: ih * 0.9, w: iw, h: ih, espejo: v.semilla % 3 == 1, centroX: iw / 2, arriba: ih * 0.07);
+    final String placa = v.protagonista.isEmpty ? '' : v.protagonista.toUpperCase();
+    final double cara = min(h * 0.4, kLadoMaximoFotoMmarc);
+    final double ancho = w * 0.5;
+    final Widget carta = SizedBox(
+      width: cw,
+      height: ch,
+      child: Container(
+        padding: EdgeInsets.all(marco),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(color: Colors.black, width: max(1.0, cw * 0.012)),
+          borderRadius: BorderRadius.circular(cw * 0.05),
+          // Sombra dura, como las de las miniaturas.
+          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.8), offset: Offset(cw * 0.05, cw * 0.06))],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(cw * 0.025),
+          child: Stack(clipBehavior: Clip.hardEdge, children: [
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(center: const Alignment(0, -0.25), radius: 0.95, colors: [brillo, acento, oscuro], stops: const [0, 0.45, 1]),
+                ),
+              ),
+            ),
+            // Las franjas del fondo de la carta.
+            Positioned.fill(child: CustomPaint(painter: _FranjasDeCarta(Colors.white.withValues(alpha: 0.12)))),
+            if (pose != null) ...[
+              _Halo(pose, color: Colors.white),
+              Positioned.fromRect(rect: pose.caja, child: _Figura(pose, brillo: Colors.white)),
+            ],
+            // El brillo de las cartas buenas: una franja clara en diagonal.
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Colors.white.withValues(alpha: 0), Colors.white.withValues(alpha: 0.32), Colors.white.withValues(alpha: 0)],
+                    stops: const [0.3, 0.42, 0.54],
+                  ),
+                ),
+              ),
+            ),
+            if (placa.isNotEmpty)
+              Positioned(
+                left: iw * 0.06,
+                right: iw * 0.06,
+                bottom: ih * 0.05,
+                height: ih * 0.13,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(color: Colors.black, border: Border.all(color: acento, width: max(1.0, iw * 0.015))),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: iw * 0.04),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(placa,
+                          softWrap: false,
+                          style: AppTheme.display(size: ih * 0.085, color: Colors.white, weight: FontWeight.w700, spacing: 0.3).copyWith(height: 1.0)),
+                    ),
+                  ),
+                ),
+              ),
+          ]),
+        ),
+      ),
+    );
+    return [
+      _Escena(escenaDelVideo(v), v.protagonista.isEmpty ? v.semilla : '${v.protagonista}·carta', color: acento, espejo: v.semilla.isOdd),
+      ColoredBox(color: Colors.black.withValues(alpha: 0.45)),
+      DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+            center: const Alignment(0.55, 0),
+            radius: 0.75,
+            colors: [acento.withValues(alpha: 0.75), acento.withValues(alpha: 0)],
+          ),
+        ),
+      ),
+      Positioned(
+        right: w * 0.08,
+        top: (h - ch) / 2,
+        child: Transform.rotate(angle: v.semilla.isEven ? 0.07 : -0.05, child: carta),
+      ),
+      if (quien != null)
+        Positioned(
+          left: w * 0.04,
+          bottom: -cara * 0.06,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.75), offset: Offset(cara * 0.04, cara * 0.05))],
+            ),
+            child: FotoDeCreador(quien, tam: cara, aro: true),
+          ),
+        ),
+      Positioned(
+        left: w * 0.045,
+        top: h * 0.07,
+        width: ancho,
+        child: _Rotulo(texto, ancho: ancho, base: w * 0.09, semilla: v.semilla, acento: acento, maxLineas: 2),
+      ),
     ];
   }
 
@@ -711,6 +904,31 @@ class _Firma extends StatelessWidget {
     if (creador != null) return FotoDeCreador(creador, tam: tam, aro: true);
     return const SizedBox.shrink();
   }
+}
+
+/// Las franjas en diagonal del fondo de una carta.
+class _FranjasDeCarta extends CustomPainter {
+  final Color color;
+  const _FranjasDeCarta(this.color);
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final Paint p = Paint()..color = color;
+    final double paso = s.width * 0.16;
+    for (double x = -s.height; x < s.width; x += paso) {
+      canvas.drawPath(
+          Path()
+            ..moveTo(x, s.height)
+            ..lineTo(x + paso * 0.45, s.height)
+            ..lineTo(x + paso * 0.45 + s.height, 0)
+            ..lineTo(x + s.height, 0)
+            ..close(),
+          p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_FranjasDeCarta old) => old.color != color;
 }
 
 /// La flecha roja de las miniaturas, curva, con su borde blanco.

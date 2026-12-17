@@ -305,15 +305,32 @@ void main() {
       'doberdan': '@eldoberdanMMA',
       'platano': '@Platano',
       'spanishmma': '@spanish_mma',
+      'ufacombis': '@UFACombis',
+      'gonzalocampos': '@campos_gon',
+      'asobrelimpio': '@asobrelimpio',
       'zurawski': '@eldiammante',
     };
     expect({for (final c in kCreadores) c.id: c.handleX}, todos);
-    // Canal en Tubo y firma en la prensa todos menos Zurawski, que es aficionado.
+    // Canal en Tubo y firma en la prensa todos menos Zurawski, que es
+    // aficionado, y UFACombis y A Sobre Limpio, que solo salen en Redes y
+    // Tubo (con canal).
     for (final c in kCreadores.where((c) => c.id != 'zurawski')) {
       expect(kCanales.any((k) => k.id == c.canal && k.real), isTrue, reason: '${c.id} sin canal');
+      if (c.id == 'ufacombis' || c.id == 'asobrelimpio') continue;
       expect(kMedios.any((m) => m.id == c.id), isTrue, reason: '${c.id} sin medio');
     }
     expect(kCanales.any((k) => k.id == 'zurawski'), isFalse);
+    expect(kMedios.any((m) => m.id == 'ufacombis'), isFalse, reason: 'UFACombis no firma en la prensa');
+    expect(kMedios.any((m) => m.id == 'asobrelimpio'), isFalse, reason: 'A Sobre Limpio no firma en la prensa');
+    // Todos con sus palabras de miniatura, y las de UFACombis, solo opinión.
+    for (final c in kCreadores.where((c) => c.canal != null)) {
+      expect(kBancoVideos['m.${c.id}'], isNotEmpty, reason: '${c.id} sin miniaturas propias');
+    }
+    for (final e in kBancoVideos.entries.where((e) => e.key.contains('ufacombis'))) {
+      for (final t in e.value) {
+        expect(RegExp(r'\b(PICKS?|LOTTOS?|CUOTAS?|PREDIS|STAKE)\b', caseSensitive: false).hasMatch(t), isFalse, reason: t);
+      }
+    }
     // Un año: cada uno tuitea, y no solo para anunciar vídeos.
     final f = Fighter(
       name: 'Pedro Salinas', nickname: '', age: 26, weightClass: 'Lightweight (155 lbs)',
@@ -342,6 +359,15 @@ void main() {
       final Set<String> suyos = dichos[id] ?? {};
       final Iterable<String> normales = suyos.where((t) => !t.contains('vídeo') && !t.contains('canal:'));
       expect(normales, isNotEmpty, reason: '$id no ha tuiteado nada suyo: $suyos');
+    }
+    // A Sobre Limpio solo sube cartas y openings (en Redes opina de todo).
+    final RegExp deCartas = RegExp(r'carta|sobre|opening|cromo|álbum|colecci', caseSensitive: false);
+    final List<Video> suyos = [for (final x in m.tubo.videos) if (x.canal == 'asobrelimpio') x];
+    expect(suyos, isNotEmpty, reason: 'A Sobre Limpio no ha subido nada');
+    for (final x in suyos) {
+      expect(deCartas.hasMatch(x.titulo), isTrue, reason: x.titulo);
+      expect(x.miniatura == 'VS' || x.miniatura.startsWith('TOP ') || kBancoVideos['m.asobrelimpio']!.contains(x.miniatura), isTrue,
+          reason: '${x.titulo}: ${x.miniatura}');
     }
     for (final t in dichos.values.expand((x) => x)) {
       expect(t.contains('{'), isFalse, reason: t);
