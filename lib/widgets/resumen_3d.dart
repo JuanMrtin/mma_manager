@@ -1194,6 +1194,52 @@ extension _En3d on _ResumenAnimadoState {
   }
 
   /// Como `_fotograma`, con los luchadores en 3D.
+  /// Dónde tiene la cadera y la cabeza (metros, sin espejo) quien sigue la
+  /// pista [p] en el segundo [t].
+  static (double, double) _cuerpoEn(_Pista p, double t) {
+    final _Tramo tr = p.en(t);
+    final _Clip3d? c = Sprites3d._clips?[tr.clip];
+    final double x = tr.xEn(t);
+    if (c == null) return (x, x);
+    final double ct = tr.clipEn(t);
+    return (x + tr.signo * c.cadH(ct), x + tr.signo * c.cabH(ct));
+  }
+
+  /// La cámara de la retransmisión en 3D: los dos luchadores, de la cabeza a
+  /// los pies, ocupando media pantalla de alto; se abre solo lo que haga falta
+  /// para que quepan los dos (también uno tumbado) y se adelanta a lo que va a
+  /// pasar (mira medio segundo antes y después), así que no da tirones. Del
+  /// guion solo toma el acercamiento en el golpe que decide.
+  (double, Offset) _camara3d(_Coreo c, _Guion g, double t, double ts, Size escena, double empujon, Offset mecer) {
+    final double u = _Escena._unidad(escena);
+    final double total = g.ms / 1000;
+    const List<double> desfases = [-0.45, -0.22, 0, 0.22, 0.45];
+    const List<double> pesos = [1, 2, 3, 2, 1];
+    double medio = 0, peso = 0, ancho = 0;
+    for (int i = 0; i < desfases.length; i++) {
+      final double tt = (ts + desfases[i]).clamp(0.0, total);
+      final (double a1, double a2) = _cuerpoEn(c.actor, tt);
+      final (double r1, double r2) = _cuerpoEn(c.receptor, tt);
+      final double izq = min(min(a1, a2), min(r1, r2)) * _uPorMetro, der = max(max(a1, a2), max(r1, r2)) * _uPorMetro;
+      medio += (izq + der) / 2 * pesos[i];
+      peso += pesos[i];
+      ancho = max(ancho, der - izq);
+    }
+    medio /= peso;
+    // De alto, el luchador ocupa la mitad de la pantalla; de ancho, caben los
+    // dos con brazos y piernas (un cuarto de luchador a cada lado).
+    final double deAlto = (0.5 * escena.height / u).clamp(1.0, 1.45);
+    final double deAncho = escena.width / (u * (ancho + 0.5));
+    // El acercamiento del guion en el golpe que decide (hasta un 15 %).
+    final double acerca = (g.camara(t).$1 / g.camara(0).$1).clamp(1.0, 1.15);
+    final double zoom = max(0.95, min(deAlto, deAncho)) * acerca * (1 + 0.05 * empujon);
+    // La mitad del luchador, un poco por debajo del centro (arriba van los
+    // nombres y el rótulo).
+    final Offset foco = Offset(medio, -0.5 + 0.04 * escena.height / (u * zoom)) + mecer / zoom;
+    if (!Sprites3d._escenarioListo) return (zoom, foco);
+    return _Pintor3d.encuadrar(escena, zoom, foco);
+  }
+
   _Fotograma _fotograma3d(double real, _Coreo c) {
     final _Guion g = c.guion;
     final double t = g.tDe(real);
@@ -1222,33 +1268,10 @@ extension _En3d on _ResumenAnimadoState {
       fogonazo = 0;
       empujon = 0;
     }
-    final (double zoomGuion, Offset focoGuion) = g.camara(t);
-    // La cámara del guion apunta a donde se mueven los dibujados; en 3D los
-    // luchadores acaban en otro sitio (un KO cae metro y medio atrás). Mira
-    // entre los dos y se abre si no caben.
-    double zoomPlano = zoomGuion;
-    Offset focoPlano = focoGuion;
-    if (sa != null && sr != null) {
-      // De la cabeza o la cadera más a la izquierda a la más a la derecha,
-      // con lo que asoman brazos y piernas.
-      final double izq = min(min(sa.cadera, sa.cabeza), min(sr.cadera, sr.cabeza)) - 0.28;
-      final double der = max(max(sa.cadera, sa.cabeza), max(sr.cadera, sr.cabeza)) + 0.28;
-      final double medio = (izq + der) / 2 * (espejo ? -1 : 1);
-      focoPlano = Offset(medio * 0.85 + focoGuion.dx * 0.15, focoGuion.dy);
-      final Size? escena = _Escena._ultimaEscena;
-      if (escena != null) {
-        final double ancho = escena.width / _Escena._unidad(escena);
-        zoomPlano = min(zoomGuion, max(0.72, ancho / (der - izq)));
-      }
-    }
-    // Sin salirse del escenario renderizado.
     final Size? escena = _Escena._ultimaEscena;
-    final (double zoom, Offset foco) = escena == null || !Sprites3d._escenarioListo
-        ? (zoomPlano * (1 + 0.05 * empujon), focoPlano)
-        : _Pintor3d.encuadrar(
-            escena,
-            zoomPlano * (1 + 0.05 * empujon),
-            _quieto ? focoPlano : focoPlano + Offset(sin(seg * 0.9) * 0.006, cos(seg * 0.7) * 0.004) / zoomPlano);
+    final (double zoom, Offset foco) = escena == null
+        ? g.camara(t)
+        : _camara3d(c, g, t, ts, escena, empujon, _quieto ? Offset.zero : Offset(sin(seg * 0.9) * 0.006, cos(seg * 0.7) * 0.004));
     final double segRotulo = (real - g.realDe(g.tRotulo)) * g.ms / 1000;
     final bool ganasTu = !_actuaElRival && !(_m.tipo == TipoDeMomento.decision && widget.empate);
     final bool esFinal = g.grande;

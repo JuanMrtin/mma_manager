@@ -3428,7 +3428,8 @@ class _Escena extends CustomPainter {
     final double u = _unidad(s);
     // El público de las primeras filas, a contraluz, por debajo del canto.
     final double bordeLona = s.height * 0.60 + f.temblor.dy + (0.4455 - f.foco.dy) * f.zoom * u;
-    _publicoDelante(canvas, s, bordeLona, Offset(-f.foco.dx * u * f.zoom * 0.45, 0) + f.temblor);
+    // (El escenario renderizado no lo lleva: sería dibujo sobre foto.)
+    if (!f.escenario3d) _publicoDelante(canvas, s, bordeLona, Offset(-f.foco.dx * u * f.zoom * 0.45, 0) + f.temblor);
 
     // Encima de todo: la viñeta, los rayos del rótulo, el fogonazo y el confeti.
     final Rect r = Offset.zero & s;

@@ -1,8 +1,11 @@
 """El escenario de los luchadores en 3D, renderizado en Blender.
 
-Con la misma cámara que los luchadores (render.py): ortográfica, de lado (mira
-hacia +X, la derecha de la imagen es -Y) e inclinada los mismos grados. Así la
-lona, la jaula y los pies cuadran sin trucos. Salen dos capas:
+Con la cámara de los luchadores (render.py: de lado, mira hacia +X, la derecha
+de la imagen es -Y, inclinada los mismos grados), pero con perspectiva, como
+una cámara de televisión a --distancia metros: en el plano de los luchadores
+mide lo mismo que la de ellos (los pies cuadran), y lo de detrás se ve más
+pequeño, como de verdad. Sin perspectiva, la reja del fondo salía del tamaño
+de los luchadores y la jaula parecía enorme. Salen dos capas:
 
 - jaula.png (con transparencia): la lona del octógono con su logo, la jaula de
   atrás y de los lados y el suelo hasta la banda de luces. Va con la escena.
@@ -34,6 +37,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--salida', required=True)
 ap.add_argument('--fuente', required=True, help='Oswald-Bold.ttf, la de los titulares del juego')
 ap.add_argument('--inclinacion', type=float, default=8, help='la misma que render.py')
+ap.add_argument('--distancia', type=float, default=11, help='de la cámara al centro de la lona, en metros')
 ap.add_argument('--px-jaula', type=float, default=240)
 ap.add_argument('--px-lejos', type=float, default=120)
 ap.add_argument('--muestras', type=int, default=64)
@@ -49,7 +53,7 @@ random.seed(7)
 
 INC = math.radians(A.inclinacion)
 R = 4.6           # radio del octógono (a las esquinas), unos 9 m de lado a lado
-ALTO_REJA = 1.85
+ALTO_REJA = 1.75   # como la de una jaula de verdad (5 pies y 9 pulgadas)
 
 # ── Escena vacía ─────────────────────────────────────────────────────────────
 for o in list(bpy.data.objects):
@@ -125,10 +129,10 @@ def con_ruido(m, escala, fuerza=0.15, oscurece=0.25):
     return m
 
 
-LONA = con_ruido(principled('lona', (0.024, 0.024, 0.028), 0.85), 260, 0.08, 0.35)
+LONA = con_ruido(principled('lona', (0.026, 0.025, 0.026), 0.85), 260, 0.08, 0.35)
 SUELO = principled('suelo', (0.004, 0.004, 0.005), 0.7)
 ORO = principled('oro', (0.85, 0.62, 0.16), 0.35, 0.8)
-PINTURA_ORO = principled('pintura_oro', (0.62, 0.45, 0.12), 0.55, 0.2)
+PINTURA_ORO = principled('pintura_oro', (0.30, 0.21, 0.06), 0.7, 0.15)
 NEGRO = principled('negro', (0.015, 0.015, 0.017), 0.3, 0.5)
 ROJO = con_ruido(principled('acolchado_rojo', (0.55, 0.02, 0.03), 0.35), 40, 0.05, 0.15)
 FALDON = con_ruido(principled('faldon', (0.03, 0.03, 0.035), 0.45), 40, 0.05, 0.2)
@@ -320,7 +324,7 @@ for k, (x, y) in enumerate(ESQ):
         continue
     cilindro('poste_%d' % k, (x, y, 0), (x, y, ALTO_REJA + 0.12), 0.075, 'jaula', NEGRO)
     # La protección de oro del poste, como en el dibujo.
-    cilindro('proteccion_%d' % k, (x, y, 1.42), (x, y, 1.66), 0.095, 'jaula', ORO)
+    cilindro('proteccion_%d' % k, (x, y, ALTO_REJA - 0.43), (x, y, ALTO_REJA - 0.19), 0.095, 'jaula', ORO)
 
 # ── El pabellón (lejos) ──────────────────────────────────────────────────────
 DISTANCIA_GRADA = 6.6
@@ -462,9 +466,9 @@ def area(nombre, loc, e, col, tam, capa, hacia=(0, 0, 1.0)):
 # principal por delante-arriba, relleno frío y contraluz, como en render.py).
 # El cenital, un foco que solo alumbra la lona (fuera, oscuro).
 _l = bpy.data.lights.new('cenital', 'SPOT')
-_l.energy = 6500
+_l.energy = 5200
 _l.spot_size = math.radians(58)
-_l.spot_blend = 0.35
+_l.spot_blend = 0.7
 _l.shadow_soft_size = 1.2
 _l.color = (1, 0.93, 0.82)
 _o = bpy.data.objects.new('cenital', _l)
@@ -479,7 +483,8 @@ area('banda_luz', (5.6, 0, 0.6), 180, (1, 0.3, 0.08), 10, 'lejos', (0, 0, 0.3))
 
 # ── La cámara ────────────────────────────────────────────────────────────────
 cam_d = bpy.data.cameras.new('cam')
-cam_d.type = 'ORTHO'
+cam_d.type = 'PERSP'
+cam_d.sensor_fit = 'HORIZONTAL'
 cam_d.clip_start = 0.1
 cam_d.clip_end = 200
 cam = bpy.data.objects.new('cam', cam_d)
@@ -490,9 +495,11 @@ arriba = Vector((math.sin(INC), 0, math.cos(INC)))
 ancho_m = 2 * A.ancho
 alto_m = A.arriba - A.abajo
 centro = arriba * ((A.arriba + A.abajo) / 2)
-cam.location = centro - mira * 40
+# El centro de la lona está en el plano que la cámara ve a su distancia: ahí
+# mide ancho_m de lado a lado (los píxeles por metro de los luchadores).
+cam.location = centro - mira * A.distancia
 cam.rotation_euler = (math.pi / 2 - INC, 0, -math.pi / 2)
-cam_d.ortho_scale = max(ancho_m, alto_m)
+cam_d.lens = cam_d.sensor_width * A.distancia / ancho_m
 
 datos = {'inclinacion': A.inclinacion}
 for nombre, px in (('lejos', A.px_lejos), ('jaula', A.px_jaula)):
