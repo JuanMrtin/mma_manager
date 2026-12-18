@@ -57,6 +57,8 @@ import 'widgets/sfx_hooks.dart';
 import 'anuncios.dart';
 import 'arranque.dart';
 import 'compras.dart';
+import 'cuenta.dart';
+import 'mi_perfil_screen.dart';
 import 'tienda_screen.dart';
 import 'tutorial.dart';
 import 'widgets/tutorial_ui.dart';
@@ -969,7 +971,12 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Row(children: [
+                        // Tu cuenta en este móvil (lib/mi_perfil_screen.dart).
+                        ChipDeMiPerfil(alVolver: () {
+                          if (mounted) _checkSave();
+                        }),
+                        const Spacer(),
                         // Tus carreras terminadas (lib/salon_de_la_fama_screen.dart).
                         IconButton(
                           key: const Key('salonDelMenu'),
@@ -1143,6 +1150,9 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   final OpcionesDePartida _opciones = OpcionesDePartida();
   bool _verAvanzadas = false;
 
+  /// Gastar una ventaja de salida de Mi perfil (lib/cuenta.dart), si hay.
+  bool _usarVentaja = true;
+
   static const int _topePuntos = 80;
   static const int _sueloPuntos = 48;
 
@@ -1246,6 +1256,46 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   };
 
   static const List<String> _nationalities = kNacionalidades;
+
+  @override
+  void initState() {
+    super.initState();
+    // Las ventajas de salida que haya en Mi perfil.
+    Cuenta.cargar().then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  /// Una ventaja de salida, si se ha elegido y queda alguna: algo de dinero y
+  /// de seguidores para empezar.
+  void _aplicarVentaja(Manager m) {
+    if (_usarVentaja) aplicarVentajaDeSalida(m);
+  }
+
+  /// Usar una ventaja de salida: solo si tienes alguna.
+  Widget _ventajaDeSalida() {
+    final int n = Cuenta.enMemoria?.ventajasDisponibles ?? 0;
+    if (n == 0) return const SizedBox.shrink();
+    return OctaCard(
+      key: const Key('ventajaDeSalida'),
+      color: AppColors.success.withValues(alpha: 0.08),
+      border: AppColors.success.withValues(alpha: 0.5),
+      padding: const EdgeInsets.all(12),
+      child: Row(children: [
+        const Icon(Icons.rocket_launch, color: AppColors.success),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Tx('Usar una ventaja de salida', style: AppTheme.body(size: 14, color: AppColors.text, weight: FontWeight.w600)),
+            Tx('Empiezas con 5.000 más y 1.000 seguidores más. Te quedan $n.',
+                style: AppTheme.body(size: 12, color: AppColors.muted)),
+          ]),
+        ),
+        const SizedBox(width: 8),
+        Interruptor(key: const Key('usarVentaja'), value: _usarVentaja, onChanged: (v) => setState(() => _usarVentaja = v)),
+      ]),
+    );
+  }
 
   @override
   void dispose() {
@@ -1373,6 +1423,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       ..opciones = _opciones
       ..aplicarLigas();
     manager.empezarConPeleadorExistente();
+    _aplicarVentaja(manager);
     manager.carreraNueva = true;
     Navigator.pushReplacement(context,
         MaterialPageRoute(builder: (_) => HomeScreen(manager: manager)));
@@ -1469,6 +1520,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       ..opciones = _opciones
       ..aplicarLigas()
       ..carreraNueva = true;
+    _aplicarVentaja(manager);
     Navigator.pushReplacement(context,
         MaterialPageRoute(builder: (_) => HomeScreen(manager: manager)));
   }
@@ -2137,6 +2189,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
           elegida: _difficulty == 'dificil',
           alElegir: () => setState(() => _difficulty = 'dificil'),
         ),
+        _ventajaDeSalida(),
         _opcionesAvanzadas(),
       ],
     );

@@ -34,6 +34,8 @@
 	<string>ca-app-pub-1268808441017292~6572631171</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>BeStar MMA usa la cámara solo para leer el código QR del perfil de un amigo. No guarda ni envía imágenes. BeStar MMA uses the camera only to read a friend's profile QR code. No images are stored or sent.</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>BeStar MMA usa este identificador para mostrarte anuncios más relevantes y medir cómo funcionan. BeStar MMA uses this identifier to show you more relevant ads and measure their performance.</string>
 	<key>SKAdNetworkItems</key>

@@ -325,6 +325,11 @@ class SocialPost {
 /// Año en el que arranca toda partida.
 const int kAnoInicial = 2026;
 
+/// Un id para una carrera: la hora y algo al azar. Con su propio azar, para
+/// no mover el de la partida.
+String nuevoIdDeCarrera() =>
+    '${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}${Random().nextInt(1 << 30).toRadixString(36)}';
+
 class Manager {
   String name;
   int money;
@@ -467,6 +472,11 @@ class Manager {
   // voluntaria o forzada, y un resumen de legado.
   bool isRetired = false;
   String retirementReason = '';
+
+  /// Quién es esta carrera para la cuenta del móvil (lib/cuenta.dart): cada
+  /// carrera nueva nace con el suyo; las partidas de antes lo reciben al
+  /// guardarse.
+  String idDeCarrera = nuevoIdDeCarrera();
   int retirementAge = 0;
   int retirementYear = 0;
 

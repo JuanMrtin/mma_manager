@@ -22,6 +22,9 @@ import 'package:mma_manager/home_screen.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/main.dart';
 import 'package:mma_manager/agent.dart';
+import 'package:mma_manager/amigos_screen.dart';
+import 'package:mma_manager/cuenta.dart';
+import 'package:mma_manager/mi_perfil_screen.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/mesa_negociacion.dart';
 import 'package:mma_manager/name_editor_screen.dart';
@@ -40,6 +43,8 @@ import 'package:mma_manager/vida.dart';
 import 'package:mma_manager/widgets/canal_ui.dart';
 import 'package:mma_manager/world_sim.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'ayudas/cuenta_llena.dart';
 
 Fighter _f(String n) => Fighter(
       name: n, nickname: 'El Test', age: 27,
@@ -138,6 +143,8 @@ void main() {
     group(idioma, () {
       setUp(() async {
         SharedPreferences.setMockInitialValues({});
+        // La cuenta de Mi perfil vive en memoria: cada prueba, sin la de la anterior.
+        Cuenta.olvidar();
         await setLang(idioma);
         _idioma = idioma;
       });
@@ -153,6 +160,65 @@ void _pruebas() {
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
     await t.pump(const Duration(seconds: 1));
     await _sinDesbordes(t, 'menú');
+  });
+
+  testWidgets('Mi perfil, vacío y lleno', (t) async {
+    Cuenta.olvidar();
+    await t.runAsync(Cuenta.cargar);
+    await _montar(t, const MiPerfilScreen());
+    await _sinDesbordes(t, 'mi perfil vacío');
+    await cuentaLlena(t);
+    await _montar(t, const MainMenuScreen());
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await t.pump(const Duration(seconds: 1));
+    await _sinDesbordes(t, 'menú con Mi perfil');
+    await _montar(t, const MiPerfilScreen(key: ValueKey('lleno')));
+    await _sinDesbordes(t, 'mi perfil lleno');
+    // Cada grupo de logros abierto, y hasta el final.
+    for (final (g, _) in kGruposDeLogros) {
+      final f = find.byKey(Key('grupo-$g'));
+      await t.ensureVisible(f);
+      await t.pumpAndSettle();
+      await t.tapAt(t.getTopLeft(f) + const Offset(60, 20));
+      await t.pump(const Duration(milliseconds: 400));
+      await _sinDesbordes(t, 'logros $g');
+    }
+    for (final k in ['titulosYMarcos', 'tusAmigos']) {
+      await t.ensureVisible(find.byKey(Key(k)));
+      await t.pump(const Duration(milliseconds: 300));
+      await _sinDesbordes(t, 'mi perfil $k');
+    }
+  });
+
+  testWidgets('invitar, comparar y la comparación', (t) async {
+    final e = await cuentaLlena(t);
+    await _montar(t, const InvitarScreen());
+    await _sinDesbordes(t, 'invitar');
+    await t.drag(find.byType(Scrollable).first, const Offset(0, -2500));
+    await t.pump(const Duration(milliseconds: 300));
+    await _sinDesbordes(t, 'invitar, abajo');
+    await _montar(t, const CompararScreen());
+    await _sinDesbordes(t, 'comparar');
+    await t.drag(find.byType(Scrollable).first, const Offset(0, -2500));
+    await t.pump(const Duration(milliseconds: 300));
+    await _sinDesbordes(t, 'comparar, abajo');
+    final amigo = e.amigos.values.firstWhere((a) => a.loInvitaste).perfil;
+    await _montar(t, ComparacionScreen(amigo: amigo, guardado: true));
+    await _sinDesbordes(t, 'comparación');
+    await t.drag(find.byType(Scrollable).first, const Offset(0, -3000));
+    await t.pump(const Duration(milliseconds: 300));
+    await _sinDesbordes(t, 'comparación, abajo');
+  });
+
+  testWidgets('creación con ventaja de salida', (t) async {
+    final e = await cuentaLlena(t);
+    expect(e.ventajasDisponibles, greaterThan(0));
+    await _montar(t, const CharacterCreationScreen());
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await t.tap(find.text(_t('CREAR MI PELEADOR')));
+    await t.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const Key('ventajaDeSalida')), findsOneWidget);
+    await _sinDesbordes(t, 'dificultad con ventaja');
   });
 
   testWidgets('creación, paso a paso', (t) async {

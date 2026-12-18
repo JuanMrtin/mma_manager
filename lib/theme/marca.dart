@@ -388,8 +388,16 @@ class TituloMarca extends StatelessWidget {
   final TextAlign align;
   final int? maxLines;
   final double spacing;
+  /// Texto que no se traduce: un nombre que escribe el jugador.
+  final bool literal;
   const TituloMarca(this.texto,
-      {super.key, this.size = 40, this.color = Colors.white, this.align = TextAlign.center, this.maxLines, this.spacing = 0.4});
+      {super.key,
+      this.size = 40,
+      this.color = Colors.white,
+      this.align = TextAlign.center,
+      this.maxLines,
+      this.spacing = 0.4,
+      this.literal = false});
 
   @override
   Widget build(BuildContext context) {
@@ -403,7 +411,7 @@ class TituloMarca extends StatelessWidget {
           maxLines: maxLines,
           textScaler: MediaQuery.textScalerOf(context),
           text: TextSpan(
-            text: traducir(texto),
+            text: literal ? texto : traducir(texto),
             // Sobre el estilo heredado, para que caiga justo debajo del texto.
             style: DefaultTextStyle.of(context).style.merge(base).copyWith(
               foreground: Paint()
@@ -415,7 +423,10 @@ class TituloMarca extends StatelessWidget {
           ),
         ),
       ),
-      Tx(texto, textAlign: align, maxLines: maxLines, style: base.copyWith(color: color)),
+      if (literal)
+        Text(texto, textAlign: align, maxLines: maxLines, style: base.copyWith(color: color))
+      else
+        Tx(texto, textAlign: align, maxLines: maxLines, style: base.copyWith(color: color)),
     ]);
   }
 }

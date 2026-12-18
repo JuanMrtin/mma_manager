@@ -6,6 +6,7 @@ import 'name_overrides.dart';
 import 'compresion_web.dart' if (dart.library.io) 'compresion_io.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'crash_log.dart';
+import 'cuenta.dart';
 import 'clausulas.dart';
 import 'equipo_tecnico.dart';
 import 'escenario.dart';
@@ -370,6 +371,9 @@ class SaveGame {
 
   static Future<void> save(Manager m) async {
     _adelantado = null;
+    // Una partida de antes de la cuenta del móvil recibe aquí su id.
+    final bool sinId = m.idDeCarrera.isEmpty;
+    if (sinId) m.idDeCarrera = nuevoIdDeCarrera();
     final p = await SharedPreferences.getInstance();
     final Stopwatch? reloj = _medir ? (Stopwatch()..start()) : null;
     final anterior = p.getString(_key);
@@ -386,6 +390,15 @@ class SaveGame {
       await p.setString(_worldKey, await _codificarMundoFuera(_worldToJson(m)));
       m.marcarMundoGuardado();
     }
+    // La carrera en Mi perfil (lib/cuenta.dart). Nunca falla.
+    await Cuenta.anotarPartida(m, ranuraSinId: sinId ? _ranura : null);
+  }
+
+  /// La partida de una ranura, sin el mundo y sin cambiar la activa: para
+  /// sembrar la cuenta del móvil con las carreras que ya hay.
+  static Future<Manager?> partidaDeRanura(int r) async {
+    final p = await SharedPreferences.getInstance();
+    return _leer(p.getString(_de('mma_manager_save_v1', r))) ?? _leer(p.getString(_de('mma_manager_save_backup_v1', r)));
   }
 
   /// El mundo se guarda comprimido, con "gz:" delante y en base64: con los
@@ -1038,6 +1051,7 @@ class SaveGame {
     'kotsUFARisk': m.kotsUFARisk,
     'pressRating': m.pressRating,
     'unlockedAchievements': m.unlockedAchievements.toList(),
+    'idCarrera': m.idDeCarrera,
     'rivalryFights': m.rivalryFights,
     'rachaParaVolver': m.rachaParaVolver,
     'palmares': [for (final p in m.palmares) {'ano': p.ano, 'titulo': p.titulo}],
@@ -1320,6 +1334,8 @@ class SaveGame {
     m.kotsUFARisk = d['kotsUFARisk'] as bool? ?? false;
     m.pressRating = _i(d['pressRating'], 30);
     m.unlockedAchievements = Set<String>.from((d['unlockedAchievements'] as List?) ?? []);
+    // Las partidas de antes de la cuenta no lo tienen: se les da al guardar.
+    m.idDeCarrera = d['idCarrera'] as String? ?? '';
     m.rivalryFights = Map<String, int>.from((d['rivalryFights'] as Map?) ?? {});
     m.rachaParaVolver = Map<String, int>.from((d['rachaParaVolver'] as Map?) ?? {});
     m.palmares = [

@@ -1,0 +1,1044 @@
+# Mi perfil (diciembre de 2026): la cuenta del móvil, sus logros, la racha de
+# días, el nivel, los títulos y marcos, invitar con enlace y QR, canjear un
+# código y comparar perfiles (lib/cuenta.dart, lib/mi_perfil_screen.dart,
+# lib/amigos_screen.dart).
+
+ES: ABC-DEFG
+EN: =
+PT: =
+
+ES: ABCDEFGHJKLMNPQRSTUVWXYZ23456789
+EN: =
+PT: =
+
+ES: Copiado: pégalo donde quieras.
+EN: Copied: paste it wherever you like.
+PT: Copiado: cole onde quiser.
+
+ES: ¡Juega a BeStar MMA conmigo! Canjea mi código {0} en Mi perfil y empezarás con ventaja: {1}
+EN: Play BeStar MMA with me! Redeem my code {0} in My profile and you'll start with an edge: {1}
+PT: Jogue BeStar MMA comigo! Resgate meu código {0} em Meu perfil e você começa com vantagem: {1}
+
+ES: Mi perfil de BeStar MMA. Para compararte conmigo, pega este código en Mi perfil, Comparar: {0}
+EN: My BeStar MMA profile. To compare yourself with me, paste this code in My profile, Compare: {0}
+PT: Meu perfil do BeStar MMA. Para se comparar comigo, cole este código em Meu perfil, Comparar: {0}
+
+ES: Canjear un código
+EN: Redeem a code
+PT: Resgatar um código
+
+ES: El código de invitación de un amigo, o su enlace. Solo se puede canjear uno.
+EN: A friend's invite code, or their link. You can only redeem one.
+PT: O código de convite de um amigo, ou o link dele. Só dá para resgatar um.
+
+ES: Pegar
+EN: Paste
+PT: Colar
+
+ES: Canjear
+EN: Redeem
+PT: Resgatar
+
+ES: ¡Código canjeado! Tienes una ventaja de salida, el título Recomendado y el marco Amistad.
+EN: Code redeemed! You get a head start, the Referred title and the Friendship frame.
+PT: Código resgatado! Você ganhou uma vantagem inicial, o título Indicado e a moldura Amizade.
+
+ES: Ya canjeaste un código: solo se puede una vez.
+EN: You already redeemed a code: it only works once.
+PT: Você já resgatou um código: só dá uma vez.
+
+ES: Ese es tu propio código.
+EN: That's your own code.
+PT: Esse é o seu próprio código.
+
+ES: Ese código no vale. Revisa que esté bien copiado.
+EN: That code isn't valid. Check it was copied correctly.
+PT: Esse código não vale. Confira se foi copiado direito.
+
+ES: Ese amigo canjeó tu código: no podéis canjearos el uno al otro.
+EN: That friend redeemed your code: you can't redeem each other's.
+PT: Esse amigo resgatou o seu código: vocês não podem resgatar um o do outro.
+
+ES: Tu código QR
+EN: Your QR code
+PT: Seu código QR
+
+ES: Invita a tus amigos
+EN: Invite your friends
+PT: Convide seus amigos
+
+ES: Y empezáis los dos con ventaja
+EN: And you both start with an edge
+PT: E vocês dois começam com vantagem
+
+ES: Compartir invitación
+EN: Share invite
+PT: Compartilhar convite
+
+ES: Si tu amigo no tiene el juego, este QR le lleva a Google Play. Si ya lo tiene, que lo escanee desde Mi perfil, Comparar.
+EN: If your friend doesn't have the game, this QR takes them to Google Play. If they do, they can scan it from My profile, Compare.
+PT: Se o seu amigo não tem o jogo, este QR leva ao Google Play. Se já tem, pode escanear em Meu perfil, Comparar.
+
+ES: Canjear el código de un amigo
+EN: Redeem a friend's code
+PT: Resgatar o código de um amigo
+
+ES: TU CÓDIGO DE INVITACIÓN
+EN: YOUR INVITE CODE
+PT: SEU CÓDIGO DE CONVITE
+
+ES: Copiar código
+EN: Copy code
+PT: Copiar código
+
+ES: Código copiado.
+EN: Code copied.
+PT: Código copiado.
+
+ES: Lo que ganáis
+EN: What you both get
+PT: O que vocês ganham
+
+ES: Tu amigo, al canjear tu código: una ventaja de salida, el título Recomendado y el marco Amistad.
+EN: Your friend, when they redeem your code: a head start, the Referred title and the Friendship frame.
+PT: Seu amigo, ao resgatar seu código: uma vantagem inicial, o título Indicado e a moldura Amizade.
+
+ES: Tú, por cada amigo que lo canjee: una ventaja de salida (hasta diez). Con el primero, el marco Amistad; con tres, el título Embajador; con diez, Capitán del vestuario.
+EN: You, for each friend who redeems it: a head start (up to ten). With the first, the Friendship frame; with three, the Ambassador title; with ten, Locker Room Captain.
+PT: Você, por cada amigo que resgatar: uma vantagem inicial (até dez). Com o primeiro, a moldura Amizade; com três, o título Embaixador; com dez, Capitão do vestiário.
+
+ES: Una ventaja de salida: al crear una carrera de peleador, 5.000 más y 1.000 seguidores más.
+EN: A head start: when you create a fighter career, 5,000 more and 1,000 more followers.
+PT: Uma vantagem inicial: ao criar uma carreira de lutador, 5.000 a mais e 1.000 seguidores a mais.
+
+ES: Amigos invitados: {0}
+EN: Friends invited: {0}
+PT: Amigos convidados: {0}
+
+ES: Cómo cuenta un amigo
+EN: How a friend counts
+PT: Como um amigo conta
+
+ES: El juego no usa servidores ni pide tus contactos. Cuando tu amigo haya canjeado tu código, comparaos: escanea su QR desde Comparar y su perfil dirá que vino de tu parte.
+EN: The game uses no servers and never asks for your contacts. Once your friend has redeemed your code, compare yourselves: scan their QR from Compare and their profile will show they came through you.
+PT: O jogo não usa servidores nem pede seus contatos. Depois que seu amigo resgatar seu código, comparem-se: escaneie o QR do seu amigo em Comparar e o perfil vai mostrar que veio por você.
+
+ES: Pegar su código
+EN: Paste their code
+PT: Colar o código do amigo
+
+ES: El texto que te mandó tu amigo con Compartir mi perfil.
+EN: The text your friend sent you with Share mine.
+PT: O texto que seu amigo te mandou com Compartilhar o meu.
+
+ES: Pega aquí su código
+EN: Paste their code here
+PT: Cole aqui o código do amigo
+
+ES: Comparar
+EN: Compare
+PT: Comparar
+
+ES: Eso no es un perfil de BeStar MMA, o está mal copiado.
+EN: That isn't a BeStar MMA profile, or it was copied wrong.
+PT: Isso não é um perfil do BeStar MMA, ou foi copiado errado.
+
+ES: Ese es tu propio perfil.
+EN: That's your own profile.
+PT: Esse é o seu próprio perfil.
+
+ES: Comparar perfiles
+EN: Compare profiles
+PT: Comparar perfis
+
+ES: Tú contra tus amigos
+EN: You against your friends
+PT: Você contra seus amigos
+
+ES: Escanear el QR de un amigo
+EN: Scan a friend's QR
+PT: Escanear o QR de um amigo
+
+ES: Compartir el mío
+EN: Share mine
+PT: Compartilhar o meu
+
+ES: TU QR
+EN: YOUR QR
+PT: SEU QR
+
+ES: Que tu amigo lo escanee desde su Mi perfil, Comparar. Solo lleva tu nombre de mánager, tu nivel y lo que suman tus carreras: nada personal.
+EN: Have your friend scan it from their My profile, Compare. It only carries your manager name, your level and your career totals: nothing personal.
+PT: Peça para seu amigo escanear em Meu perfil, Comparar. Só leva seu nome de empresário, seu nível e o total das suas carreiras: nada pessoal.
+
+ES: Ese QR no es un perfil de BeStar MMA.
+EN: That QR isn't a BeStar MMA profile.
+PT: Esse QR não é um perfil do BeStar MMA.
+
+ES: Escanea su QR
+EN: Scan their QR
+PT: Escaneie o QR
+
+ES: Apunta al QR de Mi perfil de tu amigo. La cámara solo lee el código: no se guarda ninguna imagen.
+EN: Point at the QR in your friend's My profile. The camera only reads the code: no image is saved.
+PT: Aponte para o QR do Meu perfil do seu amigo. A câmera só lê o código: nenhuma imagem é salva.
+
+ES: Sin permiso para usar la cámara. Puedes darlo en los ajustes del móvil, o pegar el código de tu amigo.
+EN: No permission to use the camera. You can grant it in your phone's settings, or paste your friend's code.
+PT: Sem permissão para usar a câmera. Você pode dar nas configurações do celular, ou colar o código do seu amigo.
+
+ES: No se puede abrir la cámara. Pega el código de tu amigo.
+EN: The camera can't be opened. Paste your friend's code.
+PT: Não dá para abrir a câmera. Cole o código do seu amigo.
+
+ES: Carreras
+EN: Careers
+PT: Carreiras
+
+ES: % de victorias
+EN: Win %
+PT: % de vitórias
+
+ES: Defensas
+EN: Defenses
+PT: Defesas
+
+ES: Mejor legado
+EN: Best legacy
+PT: Melhor legado
+
+ES: Mejor racha
+EN: Best streak
+PT: Melhor sequência
+
+ES: Años de carrera
+EN: Career years
+PT: Anos de carreira
+
+ES: Dinero ganado
+EN: Money earned
+PT: Dinheiro ganho
+
+ES: Logros de cuenta
+EN: Account achievements
+PT: Conquistas da conta
+
+ES: Racha de días
+EN: Day streak
+PT: Sequência de dias
+
+ES: Amigos invitados
+EN: Friends invited
+PT: Amigos convidados
+
+ES: Empatados: {0} a {1}
+EN: Tied: {0} to {1}
+PT: Empatados: {0} a {1}
+
+ES: Vas por delante: {0} a {1}
+EN: You're ahead: {0} to {1}
+PT: Você está na frente: {0} a {1}
+
+ES: Vas por detrás: {0} a {1}
+EN: You're behind: {0} to {1}
+PT: Você está atrás: {0} a {1}
+
+ES: ¡Canjeó tu código! Cuenta como amigo invitado y te llevas una ventaja de salida.
+EN: They redeemed your code! They count as an invited friend and you get a head start.
+PT: Resgatou seu código! Conta como amigo convidado e você ganha uma vantagem inicial.
+
+ES: Canjeó tu código: es un amigo invitado por ti.
+EN: They redeemed your code: a friend you invited.
+PT: Resgatou seu código: é um amigo convidado por você.
+
+ES: ¿Te invitó? Canjea su código
+EN: Did they invite you? Redeem their code
+PT: Te convidou? Resgate o código do seu amigo
+
+ES: Su perfil, tal como estaba la última vez que os comparasteis. Escanea su QR otra vez para ponerlo al día.
+EN: Their profile as it was the last time you compared. Scan their QR again to update it.
+PT: O perfil do seu amigo como estava da última vez que vocês se compararam. Escaneie o QR de novo para atualizar.
+
+ES: Su mejor carrera
+EN: Best career
+PT: Melhor carreira
+
+ES: Hazañas de una carrera
+EN: Single-career feats
+PT: Façanhas de uma carreira
+
+ES: Otros oficios
+EN: Other trades
+PT: Outras profissões
+
+ES: Colección
+EN: Collection
+PT: Coleção
+
+ES: Constancia
+EN: Consistency
+PT: Constância
+
+ES: Amigos
+EN: Friends
+PT: Amigos
+
+ES: Primer paso
+EN: First step
+PT: Primeiro passo
+
+ES: Empieza tu primera carrera.
+EN: Start your first career.
+PT: Comece sua primeira carreira.
+
+ES: Tres vidas
+EN: Three lives
+PT: Três vidas
+
+ES: Juega 3 carreras.
+EN: Play 3 careers.
+PT: Jogue 3 carreiras.
+
+ES: Diez vidas
+EN: Ten lives
+PT: Dez vidas
+
+ES: Juega 10 carreras.
+EN: Play 10 careers.
+PT: Jogue 10 carreiras.
+
+ES: Una vida entera
+EN: A whole lifetime
+PT: Uma vida inteira
+
+ES: Juega 25 carreras.
+EN: Play 25 careers.
+PT: Jogue 25 carreiras.
+
+ES: Retira a uno de tus peleadores.
+EN: Retire one of your fighters.
+PT: Aposente um dos seus lutadores.
+
+ES: Cinco despedidas
+EN: Five farewells
+PT: Cinco despedidas
+
+ES: Retira a cinco peleadores.
+EN: Retire five fighters.
+PT: Aposente cinco lutadores.
+
+ES: Una década
+EN: A decade
+PT: Uma década
+
+ES: Suma 10 años de carreras.
+EN: Add up 10 years of careers.
+PT: Some 10 anos de carreiras.
+
+ES: Medio siglo
+EN: Half a century
+PT: Meio século
+
+ES: Suma 50 años de carreras.
+EN: Add up 50 years of careers.
+PT: Some 50 anos de carreiras.
+
+ES: Toda una vida
+EN: A lifetime
+PT: Uma vida toda
+
+ES: Juega una sola carrera de 15 años.
+EN: Play a single 15-year career.
+PT: Jogue uma única carreira de 15 anos.
+
+ES: Primeras batallas
+EN: First battles
+PT: Primeiras batalhas
+
+ES: Pelea 10 veces, sumando tus carreras.
+EN: Fight 10 times, across your careers.
+PT: Lute 10 vezes, somando suas carreiras.
+
+ES: Cien noches
+EN: A hundred nights
+PT: Cem noites
+
+ES: Pelea 100 veces, sumando tus carreras.
+EN: Fight 100 times, across your careers.
+PT: Lute 100 vezes, somando suas carreiras.
+
+ES: Quinientas noches
+EN: Five hundred nights
+PT: Quinhentas noites
+
+ES: Pelea 500 veces, sumando tus carreras.
+EN: Fight 500 times, across your careers.
+PT: Lute 500 vezes, somando suas carreiras.
+
+ES: Gana 25 peleas, sumando tus carreras.
+EN: Win 25 fights, across your careers.
+PT: Vença 25 lutas, somando suas carreiras.
+
+ES: Cien victorias
+EN: A hundred wins
+PT: Cem vitórias
+
+ES: Gana 100 peleas, sumando tus carreras.
+EN: Win 100 fights, across your careers.
+PT: Vença 100 lutas, somando suas carreiras.
+
+ES: Trescientas
+EN: Three hundred
+PT: Trezentas
+
+ES: Gana 300 peleas, sumando tus carreras.
+EN: Win 300 fights, across your careers.
+PT: Vença 300 lutas, somando suas carreiras.
+
+ES: Mano pesada
+EN: Heavy hands
+PT: Mão pesada
+
+ES: Gana 10 peleas por KO o TKO.
+EN: Win 10 fights by KO or TKO.
+PT: Vença 10 lutas por KO ou TKO.
+
+ES: Gana 50 peleas por KO o TKO.
+EN: Win 50 fights by KO or TKO.
+PT: Vença 50 lutas por KO ou TKO.
+
+ES: Rey del KO
+EN: King of the KO
+PT: Rei do KO
+
+ES: Gana 150 peleas por KO o TKO.
+EN: Win 150 fights by KO or TKO.
+PT: Vença 150 lutas por KO ou TKO.
+
+ES: Llave maestra
+EN: Master key
+PT: Chave mestra
+
+ES: Gana 10 peleas por sumisión.
+EN: Win 10 fights by submission.
+PT: Vença 10 lutas por finalização.
+
+ES: Anaconda
+EN: =
+PT: =
+
+ES: Gana 50 peleas por sumisión.
+EN: Win 50 fights by submission.
+PT: Vença 50 lutas por finalização.
+
+ES: Gana 50 peleas por decisión.
+EN: Win 50 fights by decision.
+PT: Vença 50 lutas por decisão.
+
+ES: Llévate 10 bonos de la noche.
+EN: Take home 10 night bonuses.
+PT: Leve 10 bônus da noite.
+
+ES: Gana un cinturón en cualquier carrera.
+EN: Win a belt in any career.
+PT: Conquiste um cinturão em qualquer carreira.
+
+ES: Escuela de campeones
+EN: School of champions
+PT: Escola de campeões
+
+ES: Gana un cinturón con tres carreras distintas.
+EN: Win a belt in three different careers.
+PT: Conquiste um cinturão em três carreiras diferentes.
+
+ES: Vitrina llena
+EN: Full trophy case
+PT: Estante cheia
+
+ES: Gana 10 cinturones, sumando tus carreras.
+EN: Win 10 belts, across your careers.
+PT: Conquiste 10 cinturões, somando suas carreiras.
+
+ES: Muralla
+EN: The wall
+PT: Muralha
+
+ES: Defiende un título 10 veces, sumando tus carreras.
+EN: Defend a title 10 times, across your careers.
+PT: Defenda um título 10 vezes, somando suas carreiras.
+
+ES: Trotamundos
+EN: Globetrotter
+PT: Andarilho
+
+ES: Lleva el cinturón de cinco promotoras distintas, sumando carreras.
+EN: Hold the belt of five different promotions, across careers.
+PT: Tenha o cinturão de cinco organizações diferentes, somando carreiras.
+
+ES: Doble campeón
+EN: Double champion
+PT: Campeão duplo
+
+ES: Gana el cinturón de dos promotoras con el mismo peleador.
+EN: Win the belt of two promotions with the same fighter.
+PT: Conquiste o cinturão de duas organizações com o mesmo lutador.
+
+ES: El gran escenario
+EN: The big stage
+PT: O grande palco
+
+ES: Llega a la UFA con un peleador.
+EN: Reach the UFA with a fighter.
+PT: Chegue à UFA com um lutador.
+
+ES: Fábrica de estrellas
+EN: Star factory
+PT: Fábrica de estrelas
+
+ES: Llega a la UFA con tres peleadores distintos.
+EN: Reach the UFA with three different fighters.
+PT: Chegue à UFA com três lutadores diferentes.
+
+ES: Campeón de la UFA
+EN: UFA champion
+PT: Campeão da UFA
+
+ES: Gana el cinturón de la UFA en cualquier carrera.
+EN: Win the UFA belt in any career.
+PT: Conquiste o cinturão da UFA em qualquer carreira.
+
+ES: Dinastía
+EN: Dynasty
+PT: Dinastia
+
+ES: Campeón de la UFA con tres peleadores distintos.
+EN: UFA champion with three different fighters.
+PT: Campeão da UFA com três lutadores diferentes.
+
+ES: Llega a 20 victorias sin perder en una carrera.
+EN: Reach 20 wins without a loss in one career.
+PT: Chegue a 20 vitórias sem perder em uma carreira.
+
+ES: Nadie pudo
+EN: Nobody could
+PT: Ninguém conseguiu
+
+ES: Retírate invicto, con al menos 10 victorias.
+EN: Retire undefeated, with at least 10 wins.
+PT: Aposente-se invicto, com pelo menos 10 vitórias.
+
+ES: Avalancha
+EN: Avalanche
+PT: Avalanche
+
+ES: Gana 15 peleas seguidas en una carrera.
+EN: Win 15 fights in a row in one career.
+PT: Vença 15 lutas seguidas em uma carreira.
+
+ES: Leyenda
+EN: Legend
+PT: Lenda
+
+ES: Llega a 500 de legado en una carrera.
+EN: Reach 500 legacy in one career.
+PT: Chegue a 500 de legado em uma carreira.
+
+ES: Panteón
+EN: Pantheon
+PT: Panteão
+
+ES: Tres carreras con 500 de legado.
+EN: Three careers with 500 legacy.
+PT: Três carreiras com 500 de legado.
+
+ES: Hasta los 40
+EN: Until 40
+PT: Até os 40
+
+ES: Retírate pasados los 40.
+EN: Retire after turning 40.
+PT: Aposente-se depois dos 40.
+
+ES: Millonario
+EN: Millionaire
+PT: Milionário
+
+ES: Gana un millón en una sola carrera.
+EN: Earn a million in a single career.
+PT: Ganhe um milhão em uma única carreira.
+
+ES: Magnate
+EN: Tycoon
+PT: Magnata
+
+ES: Gana 10 millones, sumando tus carreras.
+EN: Earn 10 million, across your careers.
+PT: Ganhe 10 milhões, somando suas carreiras.
+
+ES: Fenómeno de masas
+EN: Crowd phenomenon
+PT: Fenômeno de massas
+
+ES: Un peleador tuyo llega al millón de seguidores.
+EN: One of your fighters reaches a million followers.
+PT: Um lutador seu chega a um milhão de seguidores.
+
+ES: Desde la esquina
+EN: From the corner
+PT: Do corner
+
+ES: Juega una carrera de entrenador.
+EN: Play a coach career.
+PT: Jogue uma carreira de treinador.
+
+ES: Forjador
+EN: Forger
+PT: Forjador
+
+ES: Cien desde la esquina
+EN: A hundred from the corner
+PT: Cem do corner
+
+ES: Gana 100 peleas como entrenador.
+EN: Win 100 fights as a coach.
+PT: Vença 100 lutas como treinador.
+
+ES: Del otro lado
+EN: The other side
+PT: Do outro lado
+
+ES: Abre una promotora o una agencia.
+EN: Open a promotion or an agency.
+PT: Abra uma organização ou uma agência.
+
+ES: Todoterreno
+EN: All-rounder
+PT: Faz-tudo
+
+ES: Juega como peleador, entrenador, promotor y mánager.
+EN: Play as a fighter, coach, promoter and manager.
+PT: Jogue como lutador, treinador, promotor e empresário.
+
+ES: Cazador de logros
+EN: Achievement hunter
+PT: Caçador de conquistas
+
+ES: Consigue 25 logros de carrera, sumando tus carreras.
+EN: Earn 25 career achievements, across your careers.
+PT: Consiga 25 conquistas de carreira, somando suas carreiras.
+
+ES: Vitrina de logros
+EN: Achievement showcase
+PT: Vitrine de conquistas
+
+ES: Consigue 100 logros de carrera, sumando tus carreras.
+EN: Earn 100 career achievements, across your careers.
+PT: Consiga 100 conquistas de carreira, somando suas carreiras.
+
+ES: Coleccionista
+EN: Collector
+PT: Colecionador
+
+ES: Consigue cada logro de carrera al menos una vez.
+EN: Earn every career achievement at least once.
+PT: Consiga cada conquista de carreira pelo menos uma vez.
+
+ES: Encuentra un logro secreto.
+EN: Find a secret achievement.
+PT: Encontre uma conquista secreta.
+
+ES: Detective
+EN: =
+PT: Detetive
+
+ES: Encuentra cinco logros secretos distintos.
+EN: Find five different secret achievements.
+PT: Encontre cinco conquistas secretas diferentes.
+
+ES: Constante
+EN: Steady
+PT: Constante
+
+ES: Juega 3 días seguidos.
+EN: Play 3 days in a row.
+PT: Jogue 3 dias seguidos.
+
+ES: Semana completa
+EN: Full week
+PT: Semana completa
+
+ES: Juega 7 días seguidos.
+EN: Play 7 days in a row.
+PT: Jogue 7 dias seguidos.
+
+ES: Un mes sin fallar
+EN: A month without missing
+PT: Um mês sem falhar
+
+ES: Juega 30 días seguidos.
+EN: Play 30 days in a row.
+PT: Jogue 30 dias seguidos.
+
+ES: Cien días
+EN: A hundred days
+PT: Cem dias
+
+ES: Juega 100 días seguidos.
+EN: Play 100 days in a row.
+PT: Jogue 100 dias seguidos.
+
+ES: Habitual
+EN: Regular
+PT: Habitual
+
+ES: Juega 30 días distintos.
+EN: Play on 30 different days.
+PT: Jogue em 30 dias diferentes.
+
+ES: Un año en la jaula
+EN: A year in the cage
+PT: Um ano no octógono
+
+ES: Juega 365 días distintos.
+EN: Play on 365 different days.
+PT: Jogue em 365 dias diferentes.
+
+ES: Nivel 10
+EN: Level 10
+PT: Nível 10
+
+ES: Llega al nivel 10 de tu perfil.
+EN: Reach level 10 on your profile.
+PT: Chegue ao nível 10 do seu perfil.
+
+ES: Nivel 25
+EN: Level 25
+PT: Nível 25
+
+ES: Llega al nivel 25 de tu perfil.
+EN: Reach level 25 on your profile.
+PT: Chegue ao nível 25 do seu perfil.
+
+ES: Nivel 50
+EN: Level 50
+PT: Nível 50
+
+ES: Llega al nivel 50 de tu perfil.
+EN: Reach level 50 on your profile.
+PT: Chegue ao nível 50 do seu perfil.
+
+ES: Canjea el código de invitación de un amigo.
+EN: Redeem a friend's invite code.
+PT: Resgate o código de convite de um amigo.
+
+ES: Compara tu perfil con el de un amigo.
+EN: Compare your profile with a friend's.
+PT: Compare seu perfil com o de um amigo.
+
+ES: Compara tu perfil con cinco amigos distintos.
+EN: Compare your profile with five different friends.
+PT: Compare seu perfil com cinco amigos diferentes.
+
+ES: Buen compañero
+EN: Good teammate
+PT: Bom parceiro
+
+ES: Un amigo empieza a jugar con tu código.
+EN: A friend starts playing with your code.
+PT: Um amigo começa a jogar com seu código.
+
+ES: Embajador
+EN: Ambassador
+PT: Embaixador
+
+ES: Tres amigos empiezan a jugar con tu código.
+EN: Three friends start playing with your code.
+PT: Três amigos começam a jogar com seu código.
+
+ES: Capitán del vestuario
+EN: Locker Room Captain
+PT: Capitão do vestiário
+
+ES: Diez amigos empiezan a jugar con tu código.
+EN: Ten friends start playing with your code.
+PT: Dez amigos começam a jogar com seu código.
+
+ES: Por delante
+EN: Ahead
+PT: Na frente
+
+ES: Ten más victorias que un amigo con el que te comparas.
+EN: Have more wins than a friend you compare yourself with.
+PT: Tenha mais vitórias que um amigo com quem você se compara.
+
+ES: De serie
+EN: Standard
+PT: De série
+
+ES: Novato
+EN: Rookie
+PT: Novato
+
+ES: Aspirante
+EN: Contender
+PT: Aspirante
+
+ES: Profesional
+EN: Professional
+PT: Profissional
+
+ES: Eterno
+EN: Eternal
+PT: Eterno
+
+ES: Forjador de campeones
+EN: Champion maker
+PT: Forjador de campeões
+
+ES: Invicto
+EN: Undefeated
+PT: Invicto
+
+ES: Leyenda viva
+EN: Living legend
+PT: Lenda viva
+
+ES: Incansable
+EN: Tireless
+PT: Incansável
+
+ES: Fiel a la jaula
+EN: True to the cage
+PT: Fiel ao octógono
+
+ES: Centenario
+EN: Centurion
+PT: Centenário
+
+ES: Tinta
+EN: Ink
+PT: Tinta
+
+ES: Diamante
+EN: Diamond
+PT: Diamante
+
+ES: Amistad
+EN: Friendship
+PT: Amizade
+
+ES: Fuego
+EN: Fire
+PT: Fogo
+
+ES: Cinturón
+EN: Belt
+PT: Cinturão
+
+ES: Medianoche
+EN: Midnight
+PT: Meia-noite
+
+ES: Ventaja de salida
+EN: Head start
+PT: Vantagem inicial
+
+ES: Usar una ventaja de salida
+EN: Use a head start
+PT: Usar uma vantagem inicial
+
+ES: Empiezas con 5.000 más y 1.000 seguidores más. Te quedan {0}.
+EN: You start with 5,000 more and 1,000 more followers. You have {0} left.
+PT: Você começa com 5.000 a mais e 1.000 seguidores a mais. Restam {0}.
+
+ES: Mi perfil
+EN: My profile
+PT: Meu perfil
+
+ES: Cambiar tu nombre
+EN: Change your name
+PT: Mudar seu nome
+
+ES: {0} / {1} XP
+EN: =
+PT: =
+
+ES: Tu cuenta en este móvil: suma todas tus carreras y se queda aunque borres una partida.
+EN: Your account on this phone: it adds up all your careers and stays even if you delete a save.
+PT: Sua conta neste celular: soma todas as suas carreiras e fica mesmo que você apague um jogo salvo.
+
+ES: Tu nombre de mánager
+EN: Your manager name
+PT: Seu nome de empresário
+
+ES: Cómo te verán tus amigos
+EN: How your friends will see you
+PT: Como seus amigos vão te ver
+
+ES: Lo ven tus amigos al compararos. No pongas tu nombre completo ni nada personal.
+EN: Your friends see it when you compare. Don't use your full name or anything personal.
+PT: Seus amigos veem quando vocês se comparam. Não coloque seu nome completo nem nada pessoal.
+
+ES: Invitar a un amigo
+EN: Invite a friend
+PT: Convidar um amigo
+
+ES: Comparar con un amigo
+EN: Compare with a friend
+PT: Comparar com um amigo
+
+ES: SEGUIDOS
+EN: IN A ROW
+PT: SEGUIDOS
+
+ES: TU MEJOR
+EN: YOUR BEST
+PT: SEU MELHOR
+
+ES: DÍAS JUGADOS
+EN: DAYS PLAYED
+PT: DIAS JOGADOS
+
+ES: Cada día que abres el juego suma. Un día sin jugar se perdona una vez por semana.
+EN: Every day you open the game counts. One missed day is forgiven once a week.
+PT: Cada dia que você abre o jogo conta. Um dia sem jogar é perdoado uma vez por semana.
+
+ES: Cada día que abres el juego suma; a los {0} días seguidos hay premio. Un día sin jugar se perdona una vez por semana.
+EN: Every day you open the game counts; at {0} days in a row there's a reward. One missed day is forgiven once a week.
+PT: Cada dia que você abre o jogo conta; com {0} dias seguidos tem prêmio. Um dia sem jogar é perdoado uma vez por semana.
+
+ES: Todas tus carreras
+EN: All your careers
+PT: Todas as suas carreiras
+
+ES: RETIRADAS
+EN: RETIRED
+PT: APOSENTADAS
+
+ES: AÑOS
+EN: YEARS
+PT: ANOS
+
+ES: CINTURONES
+EN: BELTS
+PT: CINTURÕES
+
+ES: MEJOR RACHA
+EN: BEST STREAK
+PT: MELHOR SEQUÊNCIA
+
+ES: GANADO
+EN: EARNED
+PT: GANHO
+
+ES: VICTORIAS DE ENTRENADOR
+EN: COACHING WINS
+PT: VITÓRIAS COMO TREINADOR
+
+ES: PUPILOS CAMPEONES
+EN: CHAMPION PUPILS
+PT: PUPILOS CAMPEÕES
+
+ES: PROMOTORAS
+EN: PROMOTIONS
+PT: ORGANIZAÇÕES
+
+ES: AGENCIAS
+EN: AGENCIES
+PT: AGÊNCIAS
+
+ES: Logros de carrera
+EN: Career achievements
+PT: Conquistas de carreira
+
+ES: {0} ({1} distintos)
+EN: {0} ({1} different)
+PT: {0} ({1} diferentes)
+
+ES: Promotoras con tu cinturón
+EN: Promotions with your belt
+PT: Organizações com seu cinturão
+
+ES: Carreras en la UFA
+EN: Careers in the UFA
+PT: Carreiras na UFA
+
+ES: Tu mejor carrera
+EN: Your best career
+PT: Sua melhor carreira
+
+ES: Aún no hay carreras. Empieza una y todo lo que hagas se irá sumando aquí.
+EN: No careers yet. Start one and everything you do will add up here.
+PT: Ainda não há carreiras. Comece uma e tudo o que você fizer vai somar aqui.
+
+ES: Ventajas de salida
+EN: Head starts
+PT: Vantagens iniciais
+
+ES: No tienes ninguna. Se ganan invitando a amigos, canjeando el código de uno, con algunos logros y al subir a los niveles 10, 25 y 50.
+EN: You have none. You earn them by inviting friends, redeeming a friend's code, with some achievements and on reaching levels 10, 25 and 50.
+PT: Você não tem nenhuma. Ganha convidando amigos, resgatando o código de um, com algumas conquistas e ao chegar aos níveis 10, 25 e 50.
+
+ES: Tienes {0}. Al crear una carrera de peleador puedes usar una: empiezas con 5.000 más y 1.000 seguidores más.
+EN: You have {0}. When you create a fighter career you can use one: you start with 5,000 more and 1,000 more followers.
+PT: Você tem {0}. Ao criar uma carreira de lutador você pode usar uma: começa com 5.000 a mais e 1.000 seguidores a mais.
+
+ES: Se ganan invitando a amigos, canjeando el código de uno, con algunos logros y al subir a los niveles 10, 25 y 50.
+EN: You earn them by inviting friends, redeeming a friend's code, with some achievements and on reaching levels 10, 25 and 50.
+PT: Você ganha convidando amigos, resgatando o código de um, com algumas conquistas e ao chegar aos níveis 10, 25 e 50.
+
+ES: Títulos y marcos
+EN: Titles and frames
+PT: Títulos e molduras
+
+ES: Elige qué título y qué marco luce tu perfil. Tus amigos los ven al compararos.
+EN: Choose which title and frame your profile shows. Your friends see them when you compare.
+PT: Escolha qual título e qual moldura seu perfil mostra. Seus amigos veem quando vocês se comparam.
+
+ES: Tus amigos
+EN: Your friends
+PT: Seus amigos
+
+ES: Aún no te has comparado con nadie. Escanea el QR de un amigo desde Comparar.
+EN: You haven't compared yourself with anyone yet. Scan a friend's QR from Compare.
+PT: Você ainda não se comparou com ninguém. Escaneie o QR de um amigo em Comparar.
+
+ES: Invitados por ti: {0}
+EN: Invited by you: {0}
+PT: Convidados por você: {0}
+
+ES: Te invitó el código {0}.
+EN: You were invited with code {0}.
+PT: Você foi convidado com o código {0}.
+
+ES: ¿Te invitó alguien? Canjea su código
+EN: Did someone invite you? Redeem their code
+PT: Alguém te convidou? Resgate o código
+
+ES: Invitado
+EN: Invited
+PT: Convidado
+
+ES: Logros de tu cuenta
+EN: Your account achievements
+PT: Conquistas da sua conta
+
+ES: {0} de {1} conseguidos
+EN: {0} of {1} earned
+PT: {0} de {1} conseguidas
+
+ES: {0} nuevos desde la última vez
+EN: {0} new since last time
+PT: {0} novas desde a última vez
+
+ES: Suman todas tus carreras. Los de cada carrera siguen en la app Logros del móvil de esa partida.
+EN: They add up all your careers. Each career's own achievements are still in the Achievements app on that save's phone.
+PT: Somam todas as suas carreiras. As conquistas de cada carreira continuam no app Conquistas do celular daquele jogo.
+
+ES: Nuevo
+EN: New
+PT: Novo
+
+ES: 1 día
+EN: 1 day
+PT: 1 dia

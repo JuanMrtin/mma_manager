@@ -7516,3 +7516,36 @@ Medido (`tool/sim/prospectos_espanoles_test.dart`, seis mundos de ocho años): l
 (casi siempre en el primer o segundo año); entran en el top 15 Hervías 5/6, Del Valle 6/6, Navarro 6/6,
 Pepe Torres 3/6, Fofirca 5/6, Richardson 1-3/6, Bashford 0/6 y Esteche 0/6 (en el mosca ficha verde y le
 cortan a la PFC). Antes del cambio: tres de ocho llegaban a la UFA y ninguno al top 15.
+
+## Mi perfil, invitar y comparar (18 de diciembre de 2026)
+
+La cuenta del móvil (`lib/cuenta.dart`), aparte de las partidas: `SharedPreferences` `mma_cuenta_v1`; si no se
+puede leer se aparta a `mma_cuenta_v1_ilegible` y se empieza otra. Borrar una partida no la toca.
+
+- **Una foto por carrera** (`FotoDeCarrera`), por `Manager.idDeCarrera` (nuevo; las partidas de antes lo reciben
+  al guardarse y su foto de ranura `ranura:<r>:<nombre>` se adopta). Se pone al día en cada `SaveGame.save` y al
+  retirarse. Tres partes que se juntan por separado (peleador, entrenador, negocio): hacerse entrenador no borra
+  lo que se hizo peleando. La última foto sustituye a la anterior (no el máximo), para respetar la segunda
+  oportunidad. La primera vez se siembra del salón de la fama (`salon:<nombre>:<récord>:<edad>`) y de las tres
+  ranuras, sin contar dos veces la misma carrera. Ojo: las carreras de pupilos del salón (entrenando) cuentan
+  como carreras al sembrar.
+- **Logros de cuenta** (`kLogrosDeCuenta`, 67 en ocho grupos): de varias carreras (juega 10 carreras, 100
+  victorias en total, cinturón en tres promotoras...) y de una sola (retírate invicto...). Nivel por XP
+  (`xpParaNivel(n) = 50·(n−1)·n`, tope 99). Títulos y marcos se ganan con logros o nivel.
+- **Racha de días**: un día sin jugar se perdona una vez por semana; si el reloj va hacia atrás, no cuenta.
+- **Ventajas de salida**: +$5.000 y +1.000 seguidores al crear un peleador (solo peleador, una por carrera, se
+  puede no usar). Salen de canjear un código, de cada amigo invitado (hasta diez), de algunos logros y de los
+  niveles 10, 25 y 50. Disponibles = concedidas − usadas.
+- **Invitar**: código de 6 letras y una de control (alfabeto sin 0/O/1/I), enlace a Google Play con
+  `referrer=inv%3DCODIGO` y QR. Canjear: una vez; no vale el tuyo ni el de quien canjeó el tuyo.
+- **Comparar**: el perfil público en `BSM1.<json base64url>.<suma FNV-1a>` (sin datos personales: alias,
+  nivel, título, marco y cifras), por QR con la cámara (`mobile_scanner`, ML Kit sin empaquetar:
+  `android/gradle.properties`) o pegado. Un amigo cuenta como invitado cuando os comparáis y su perfil dice que
+  canjeó tu código.
+
+Lo que no se puede sin servidor: comprobar de verdad que un invitado es otra persona (dos móviles del mismo
+jugador valen), aplicar el código solo al instalar (Play Install Referrer: el `referrer` del enlace ya va
+preparado), ni abrir el juego desde el enlace (App Links con `assetlinks.json` en un dominio propio; Firebase
+Dynamic Links ya no existe). El enlace a Google Play no funciona hasta que el juego esté publicado. Para la
+ficha de Datos: la cámara solo lee el QR en el móvil; no se guarda ni se envía nada.
+

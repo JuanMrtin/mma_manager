@@ -11,6 +11,7 @@
 // ============================================================================
 import 'package:flutter/material.dart';
 import 'career_legacy.dart';
+import 'cuenta.dart';
 import 'manager.dart';
 import 'home_screen.dart';
 import 'elegir_pupilo_screen.dart';
@@ -51,6 +52,9 @@ class _RetirementScreenState extends State<RetirementScreen> {
   Future<void> _registrar() async {
     final previas = await CareerLegacy.cargar();
     await CareerLegacy.registrar(widget.resumen);
+    // Y en Mi perfil (lib/cuenta.dart), ya retirada.
+    final Manager? m = widget.manager;
+    if (m != null) await Cuenta.anotarPartida(m);
     if (mounted) setState(() => _anteriores = previas);
   }
 
