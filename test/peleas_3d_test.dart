@@ -73,8 +73,13 @@ void main() {
       }
     }
     // ignore: avoid_print
-    print('golpes distintos: ${golpes.length}, reacciones distintas: ${reacciones.length}');
+    const Set<String> defensas = {'Center Block', 'Center Block (1)', 'Left Block', 'Right Block', 'Dodging'};
+    final Set<String> defendidas = reacciones.intersection(defensas);
+    // ignore: avoid_print
+    print('golpes distintos: ${golpes.length}, reacciones distintas: ${reacciones.length}, defensas: $defendidas');
     expect(golpes.length, greaterThanOrEqualTo(10));
     expect(reacciones.length, greaterThanOrEqualTo(8));
+    // Si las defensas están en el atlas, alguna sale: no todo golpe entra.
+    if (Sprites3d.hayClip('Center Block') || Sprites3d.hayClip('Dodging')) expect(defendidas, isNotEmpty);
   });
 }

@@ -281,6 +281,10 @@ class Sprites3d {
   /// Para los tests: la coreografía del momento k, y dónde está cada uno en
   /// cada golpe. Cada golpe dice el hueco medido y el que hay de verdad entre
   /// los anclajes, y en qué instante va la reacción y en cuál tenía que ir.
+  /// Si el clip está en el atlas de los dos personajes (para los tests).
+  @visibleForTesting
+  static bool hayClip(String clip) => _atlas.isNotEmpty && _atlas.values.every((a) => a.containsKey(clip));
+
   @visibleForTesting
   static List<Map<String, Object>>? probar(List<MomentoClave> ms, int k,
       {bool empate = false, ArmaDeFinal? arma, bool soloPunos = false}) {
@@ -986,7 +990,7 @@ class _Coreografo {
   void celebrar(_Lado l, double t) {
     if (t > total - 0.4) return;
     final List<String> l2 = [
-      for (final c in ['Victory', 'Taunt', 'Taunt (1)', 'Dancing Running Man'])
+      for (final c in ['Victory', 'Taunt', 'Taunt (1)', 'Dancing Running Man', 'Macarena Dance'])
         if (_hay(c)) c,
     ];
     if (l2.isEmpty) return;

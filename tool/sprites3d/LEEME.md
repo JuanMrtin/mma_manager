@@ -3,9 +3,10 @@
 Los momentos de la pelea pueden verse con luchadores renderizados en 3D en vez
 del dibujo (Ajustes → "Luchadores en 3D", apagado por defecto). El juego no
 lleva ningún motor 3D: cada animación se renderiza aquí una vez, de lado y con
-fondo transparente, y el juego pinta los fotogramas (atlas WebP) dentro del
-mismo pabellón, jaula, cámara y efectos del dibujo
-(`lib/widgets/resumen_3d.dart`, parte de `resumen_animado.dart`).
+fondo transparente, y el juego pinta los fotogramas (atlas WebP) con la misma
+cámara y efectos del dibujo (`lib/widgets/resumen_3d.dart`, parte de
+`resumen_animado.dart`). El pabellón y la jaula también se renderizan aquí
+(`escenario.py`) y sustituyen a los dibujados cuando hay 3D.
 
 Todo se hace en local, en el PC, con Blender. Nada en la nube.
 
@@ -26,22 +27,37 @@ COMUN="--blend handoff/handoff/modelo/lean.blend --ayudas handoff/handoff/script
        --animaciones C:/Users/JUANM/OneDrive/Escritorio/Animaciones
        --impactos handoff/handoff/datos/catalogo_impactos.json --clips tool/sprites3d/clips.txt"
 
-# 1. Renderizar (Eevee en la GPU, ~1 s por fotograma; unas 3,5 horas los dos
-#    personajes). Un clip ya hecho se salta: se puede cortar y seguir.
-$B -b --factory-startup -P tool/sprites3d/render.py -- $COMUN --personajes A,B \
-   --salida build/sprites3d/lote --muestras 16
-
-# 2. Medir los huesos de cada clip a 30 fps (sin renderizar, ~25 s).
+# 1. Medir los huesos de cada clip a 30 fps (sin renderizar, ~25 s).
 $B -b --factory-startup -P tool/sprites3d/render.py -- $COMUN \
    --salida build/sprites3d/lote --medir build/sprites3d/medidas.json
 
-# 3. Medir las parejas golpe-reacción y quedarse con las que cuadran.
+# 2. Medir las parejas golpe-reacción (y golpe-defensa) y quedarse con las
+#    que cuadran.
 python tool/sprites3d/coreografia.py build/sprites3d/medidas.json \
    handoff/handoff/datos/tabla.csv assets/sprites3d/coreografia.json \
    --informe tool/sprites3d/parejas.md
 
-# 4. Empaquetar en atlas para el juego.
-python tool/sprites3d/empaquetar.py build/sprites3d/lote assets/sprites3d --alto-luchador 420
+# 3. Repartir: lo rápido (golpes, reacciones, caídas, derribo) a 30 fps y
+#    recortado a lo que se usa; lo lento (guardias, celebraciones) a 15.
+#    Lo que la coreografía no usa no se renderiza.
+python tool/sprites3d/repartir.py tool/sprites3d/clips.txt assets/sprites3d/coreografia.json build/sprites3d
+
+# 4. Renderizar (Eevee en la GPU, ~1 s por fotograma; unas 2-3 horas los dos
+#    personajes). Un clip ya hecho se salta: se puede cortar y seguir.
+$B -b --factory-startup -P tool/sprites3d/render.py -- $COMUN --personajes A,B \
+   --clips build/sprites3d/clips_30.txt --salida build/sprites3d/lote30 --paso 1 --px-por-metro 240 --muestras 16
+$B -b --factory-startup -P tool/sprites3d/render.py -- $COMUN --personajes A,B \
+   --clips build/sprites3d/clips_15.txt --salida build/sprites3d/lote --paso 2 --muestras 16
+
+# 5. El escenario (~2 minutos a 64 muestras).
+$B -b --factory-startup -P tool/sprites3d/escenario.py -- --salida build/sprites3d/escenario \
+   --fuente assets/fonts/Oswald-Bold.ttf --muestras 64
+
+# 6. Empaquetar en atlas para el juego (el render a 30 manda sobre el de 15).
+python tool/sprites3d/empaquetar.py build/sprites3d/lote build/sprites3d/lote30 \
+   --salida assets/sprites3d --alto-luchador 420 \
+   --clips build/sprites3d/clips_15.txt build/sprites3d/clips_30.txt \
+   --escenario build/sprites3d/escenario
 ```
 
 Después, `flutter test test/peleas_3d_test.dart`: comprueba en todos los
@@ -55,8 +71,22 @@ suyo y que los dos están a la distancia medida (1 cm de margen).
   `= derribo | Atacante | Víctima | -1.40` (una pareja con la misma cámara).
 - `render.py`: el render por lotes (Eevee o Cycles), y con `--medir`, los huesos.
 - `coreografia.py`: la medida de las parejas. Su informe, `parejas.md`.
+- `repartir.py`: qué clip va a 15 y cuál a 30 fps, y dónde se corta.
+- `escenario.py`: el pabellón y la jaula en dos capas: `lejos` (público,
+  focos, pantallas; se desenfoca al empaquetar y se mueve menos con la cámara)
+  y `jaula` (lona, postes, reja, con fondo transparente). En la lona, solo
+  BESTAR: ninguna marca real.
 - `empaquetar.py`: los atlas (páginas de 2048×2048 como mucho, cada fotograma
-  recortado a lo suyo) y `indice.json`.
+  recortado a lo suyo), el escenario y `indice.json`.
+
+## Cómo va en el móvil
+
+- Las imágenes se cargan por momento: las del que se ve y las del siguiente.
+  Las de antes se sueltan si pasan de 64 MB. Un momento ocupa 50-150 MB en
+  memoria por luchador.
+- Sin capas, filtros ni opacidades en el luchador: un `drawRawAtlas` por
+  luchador y fotograma, con las listas preparadas de antemano.
+- En 3D no se calcula el movimiento dibujado (solo lo usa el dibujo).
 
 ## Cómo se sincroniza golpe y reacción
 
@@ -74,6 +104,11 @@ reacción:
 
 En las combinaciones (varios golpes en un clip), cada golpe lleva su reacción y
 el que pega se ajusta entre golpe y golpe como mucho 40 cm (un paso).
+
+Las defensas se miden igual: en el bloqueo el golpe da en los guantes cuando la
+cabeza empieza a irse; en la esquiva pasa por encima de la coronilla cuando
+está más baja. Empiezan antes del golpe (se ve venir). Uno de cada tres golpes
+que no deciden se para o se esquiva, siempre golpes sueltos.
 
 ## Lo que no está
 
