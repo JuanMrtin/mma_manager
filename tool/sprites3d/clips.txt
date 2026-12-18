@@ -1,0 +1,120 @@
+# Los clips de Mixamo que se renderizan (nombre del FBX, sin extensión).
+# Fuera: los bailes, el calentamiento, la entrada y el derribo de pareja
+# (Double Leg Takedown: roto, lanza al rival por el aire; ver HANDOFF.md).
+# Guardia
+Fighting Idle
+Idle
+Idle (1)
+Mma Guardia parado
+# Golpes de puño
+Lead Jab
+Lead Jab (1)
+Lead Jab (2)
+Lead Jab (3)
+Jab Cross
+Jab Cross (1)
+Body Jab Cross
+Hook
+Hook (1)
+Hook (2)
+Hook (3)
+Combo Punch
+Punch Combo
+Boxing
+Boxing (1)
+Boxing (2)
+Boxing (3)
+Boxing (4)
+Boxing (5)
+Boxing (6)
+Boxing (7)
+Boxing (8)
+# Codos y rodillas
+Elbow Punch
+Illegal Elbow Punch
+Illegal Elbow Punch (1)
+Illegal Elbow Punch (2)
+Illegal Knee
+Illegal Knee (1)
+Flying Knee Punch Combo
+# Patadas
+Kicking
+Mma Kick High
+Mma Kick low
+Mma Kick mid
+Mma Kick frontal
+Mma Kick alta giratoria
+Mma Kick spin back
+Martelo 2
+Martelo 3
+Martelo Do Chau Sem Mao
+# Reacciones
+Head Hit
+Head Hit (1)
+Head Hit (2)
+Head Hit (3)
+Head Hit (4)
+Head Hit (5)
+Head Hit (6)
+Hit Reaction
+Receive Punch To The Face
+Big Hit To Head
+Big Hit To Head (1)
+Big Hit To Head (2)
+Hit To Body
+Hit To Body (1)
+Hit To Body (2)
+Hit To Body (3)
+Hit To Body (4)
+Kidney Hit
+Rib Hit
+Stomach Hit
+Big Kidney Hit
+Big Rib Hit
+Big Side Hit
+Big Stomach Hit
+Receiving A Big Uppercut
+Receiving An Uppercut
+Stunned
+# Defensa y movimiento
+Body Block
+Center Block
+Center Block (1)
+Left Block
+Right Block
+Right Block (1)
+Dodging
+Dodging (1)
+Medium Step Forward
+Short Step Forward
+Step Backward
+Step Backward (1)
+Step Backward (2)
+Left Pivot
+Right Pivot
+Walking Backwards
+# Caídas y suelo
+Knocked Out
+Knocked Out (1)
+Knocked Down
+Livershot Knockdown
+Getting Up
+Laying Moaning
+# Final
+Victory
+Defeat
+Taunt
+Taunt (1)
+
+# Más celebración: los bailes, recortados (enteros duran 8-11 s).
+Dancing Running Man @ 1-90
+Macarena Dance @ 1-90
+# Pasos de lado (de cara a la cámara se ven como moverse en el sitio).
+Short Right Side Step
+Medium Left Side Step
+Medium Right Side Step
+Long Left Side Step
+Long Right Side Step
+# El derribo: pareja con la misma cámara (ver render.py).
+= derribo | Double Leg Takedown - Attacker (1) | Double Leg Takedown - Victim | -1.40
+= derribo_largo | Double Leg Takedown - Attacker | Double Leg Takedown - Victim (1) | -1.40
