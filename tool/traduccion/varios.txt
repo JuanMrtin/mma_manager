@@ -10888,3 +10888,11 @@ PT: Bem-vindo a este espaço dedicado às Artes Marciais Mistas, o esporte mais 
 ES: Soy David. Abro sobres, comparto mi colección de cartas de MMA y opino sobre MMA. ¿Quieres cambiar cromos? ¡Escríbeme!
 EN: I'm David. I open packs, share my MMA card collection and give my take on MMA. Want to trade cards? Message me!
 PT: Sou o David. Abro pacotes, mostro minha coleção de cards de MMA e dou minha opinião sobre MMA. Quer trocar figurinhas? Me escreve!
+
+ES: Luchadores en 3D
+EN: 3D fighters
+PT: Lutadores em 3D
+
+ES: Los momentos de la pelea con luchadores realistas. Apagado, el dibujo de siempre.
+EN: Fight moments with realistic fighters. Off, the usual drawing.
+PT: Os momentos da luta com lutadores realistas. Desligado, o desenho de sempre.

@@ -13,6 +13,7 @@
 // las frases". Con "reducir movimiento", cada momento se queda en su instante
 // más fuerte, sin temblores ni sonidos, y se pasa tocando.
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 import 'dart:ui' as ui;
 
@@ -21,6 +22,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+import '../app_prefs.dart';
 import '../aspecto.dart';
 import '../firma.dart';
 import '../momentos.dart';
@@ -30,6 +32,8 @@ import '../theme/marca.dart';
 import '../traduccion/traducir.dart';
 import 'kit.dart';
 import 'tx.dart';
+
+part 'resumen_3d.dart';
 
 class ResumenAnimado extends StatefulWidget {
   final List<MomentoClave> momentos;
@@ -172,6 +176,8 @@ class ResumenAnimado extends StatefulWidget {
   /// que no haya llegado a tiempo se calcula al momento, como antes.
   static void prepararElMovimiento(List<MomentoClave> momentos,
       {bool empate = false, ArmaDeFinal? arma, bool vivo = true, bool soloPunos = false}) {
+    // Con los luchadores en 3D, sus imágenes también.
+    Sprites3d.preparar(momentos, empate: empate, arma: arma, soloPunos: soloPunos).ignore();
     if (_movimientosHechos.length > 40) _movimientosHechos.clear();
     for (int k = 0; k < momentos.length; k++) {
       final String clave = _claveDelMovimiento(momentos, k, empate, arma, vivo, soloPunos);
@@ -203,13 +209,17 @@ class ResumenAnimado extends StatefulWidget {
     final List<Future<void>> faltan = [
       for (int k = 0; k < momentos.length; k++)
         ?_movimientosEnCamino[_claveDelMovimiento(momentos, k, empate, arma, vivo, soloPunos)],
+      // Las imágenes en 3D: decodificarlas lleva más que el movimiento.
+      if (AppPrefs.peleas3d)
+        Sprites3d.preparar(momentos, empate: empate, arma: arma, soloPunos: soloPunos)
+            .timeout(const Duration(milliseconds: 2500), onTimeout: () {}),
     ];
     if (faltan.isEmpty) return Future<void>.value();
     // En la web se calcula a trozos y tarda más: se espera algo más antes de
     // abrirlo sin él (sin él, se calcula de golpe y la pantalla se congela).
     return Future.wait(faltan)
         .then<void>((_) {})
-        .timeout(Duration(milliseconds: kIsWeb ? 1500 : 600), onTimeout: () {});
+        .timeout(Duration(milliseconds: kIsWeb ? 1500 : (AppPrefs.peleas3d ? 2500 : 600)), onTimeout: () {});
   }
 
   static final Map<String, _Movimiento> _movimientosHechos = {};
@@ -2313,6 +2323,17 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
   bool _quieto = false;
   double _tAntes = 0;
 
+  /// En 3D, la coreografía de cada momento (null: con el dibujo). Se decide
+  /// la primera vez que se ve cada uno: si sus imágenes no están, dibujo.
+  final Map<int, _Coreo?> _coreos = {};
+  _Coreo? get _coreo => widget._calentando
+      ? null
+      : _coreos.putIfAbsent(_i, () => Sprites3d._lista(widget.momentos, _i, widget.empate, widget.arma, widget.soloPunos));
+
+  /// El guion del momento que se ve: el de la coreografía en 3D (con los
+  /// golpes donde caen) o el del dibujo.
+  _Guion get _guion => _coreo?.guion ?? _guiones[_i];
+
   /// El cierre solo, en automático ([ResumenAnimado.cerrarSolo]).
   Timer? _cierre;
 
@@ -2389,7 +2410,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
     _tAntes = 0;
     _pulso?.cancel();
     final int vuelta = ++_vuelta;
-    _c.duration = Duration(milliseconds: _guiones[_i].ms);
+    _c.duration = Duration(milliseconds: _guion.ms);
     if (!ResumenAnimado.aMedioRitmo) {
       // A ritmo entero se mide cuánto tarda cada fotograma, por si no llega.
       if (!_midiendo && !kIsWeb) {
@@ -2448,7 +2469,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
   /// Los sonidos y la vibración, al cruzar su instante.
   void _alAvanzar() {
     if (_quieto || widget._calentando) return;
-    final _Guion g = _guiones[_i];
+    final _Guion g = _guion;
     final double t = g.tDe(_c.value);
     for (final s in g.sonidos) {
       if (_tAntes < s.t && t >= s.t) {
@@ -2495,6 +2516,13 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
     _pulso?.cancel();
     _vuelta++;
     if (_midiendo) SchedulerBinding.instance.removeTimingsCallback(ResumenAnimado._medir);
+    // Las imágenes en 3D se quedan para el siguiente vídeo de la pelea, sin
+    // pasar del tope; al salir de la pelea o del resumen, fuera todas.
+    if (widget.cerrarSolo || widget.key == const Key('momentoEnVideo')) {
+      Sprites3d._recortar(const {});
+    } else {
+      Sprites3d.soltar();
+    }
     _c.dispose();
     super.dispose();
   }
@@ -2649,7 +2677,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
   @override
   Widget build(BuildContext context) {
     final MomentoClave m = _m;
-    final _Guion g = _guiones[_i];
+    final _Guion g = _guion;
     final bool ultimo = _i == widget.momentos.length - 1;
     final Color colorTono = m.tono == 0 ? AppColors.muted : _colorDelActor;
     return Scaffold(
@@ -2713,7 +2741,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
                       final double real = _quieto ? g.realDe(g.foto) : _c.value;
                       final double lento = _quieto ? 0 : g.lentoEn(g.tDe(real));
                       return Stack(fit: StackFit.expand, children: [
-                        CustomPaint(painter: _Escena(_fotograma(real))),
+                        CustomPaint(painter: _Escena(_coreo != null ? _fotograma3d(real, _coreo!) : _fotograma(real))),
                         _rotulo(g, real, colorTono),
                         // La repetición, como en la tele: el piloto rojo y el rótulo.
                         if (lento > 0)
@@ -3184,6 +3212,10 @@ class _Fotograma {
   final double fogonazo, rayos, segRotulo, confeti, bullicio;
   final Color colorConfeti;
 
+  /// Con los luchadores en 3D, los dos (el de atrás primero) en vez de los
+  /// dibujados.
+  final List<_Sprite3d> sprites;
+
   const _Fotograma({
     required this.seg,
     required this.lento,
@@ -3212,6 +3244,7 @@ class _Fotograma {
     required this.confeti,
     required this.colorConfeti,
     required this.bullicio,
+    this.sprites = const [],
   });
 }
 
@@ -3281,6 +3314,27 @@ class _Escena extends CustomPainter {
     canvas.scale(f.zoom * u);
     canvas.translate(-f.foco.dx, -f.foco.dy);
     _laJaulaEn(canvas, s);
+    if (f.sprites.isNotEmpty) {
+      for (final _Sprite3d x in f.sprites) {
+        _Pintor3d.sombra(canvas, x);
+      }
+      for (final _Sprite3d x in f.sprites) {
+        _Pintor3d.luchador(canvas, x);
+      }
+    } else {
+      _losDibujados(canvas);
+    }
+    final Offset? aprieta = f.dondeAprieta;
+    if (aprieta != null) _apuro(canvas, aprieta, f.apuro);
+    for (final e in f.efectos) {
+      e.suelo ? _polvo(canvas, e) : _impacto(canvas, e);
+    }
+    canvas.restore();
+    _loDeEncima(canvas, s);
+  }
+
+  /// Los luchadores dibujados, con sus sombras y estelas.
+  void _losDibujados(Canvas canvas) {
     final _Huesos? arb = f.arbitro;
     for (final h in [f.receptor, f.actor, ?arb]) {
       _sombra(canvas, h);
@@ -3316,12 +3370,12 @@ class _Escena extends CustomPainter {
     for (final (bool delActor, _Parte mano) in f.guantesEncima) {
       _luchador(canvas, delActor ? ha : hr, delActor ? aa : ar, 0, soloGuante: mano);
     }
-    final Offset? aprieta = f.dondeAprieta;
-    if (aprieta != null) _apuro(canvas, aprieta, f.apuro);
-    for (final e in f.efectos) {
-      e.suelo ? _polvo(canvas, e) : _impacto(canvas, e);
-    }
-    canvas.restore();
+  }
+
+  /// Lo que va por delante de la jaula: el público, la viñeta, los rayos, la
+  /// cámara lenta, el fogonazo, el confeti y la cortinilla.
+  void _loDeEncima(Canvas canvas, Size s) {
+    final double u = _unidad(s);
     // El público de las primeras filas, a contraluz, por debajo del canto.
     final double bordeLona = s.height * 0.60 + f.temblor.dy + (0.4455 - f.foco.dy) * f.zoom * u;
     _publicoDelante(canvas, s, bordeLona, Offset(-f.foco.dx * u * f.zoom * 0.45, 0) + f.temblor);

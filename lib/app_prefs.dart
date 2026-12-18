@@ -14,6 +14,7 @@ class AppPrefs {
   static const _kSonido = 'mma_pref_sonido';
   static const _kVibracion = 'mma_pref_vibracion';
   static const _kAnimaciones = 'mma_pref_animaciones';
+  static const _kPeleas3d = 'mma_pref_peleas_3d';
   static const _kModoEntrenador = 'mma_modo_entrenador';
   static const _kTutorial = 'mma_tutorial_visto';
   static const _kPase = 'mma_tutorial_pase_';
@@ -24,6 +25,11 @@ class AppPrefs {
   static bool sonido = true;
   static bool vibracion = true;
   static bool animaciones = true;
+
+  /// Los momentos de la pelea con los luchadores renderizados en 3D
+  /// (lib/widgets/resumen_3d.dart) en vez del dibujo. Apagado: el dibujo de
+  /// siempre, para poder volver a él sin tocar código.
+  static bool peleas3d = false;
 
   /// El modo entrenador como carrera libre: se desbloquea la primera vez que
   /// alguien se hace entrenador al acabar su carrera. Vale para todas las
@@ -43,6 +49,7 @@ class AppPrefs {
       sonido = p.getBool(_kSonido) ?? true;
       vibracion = p.getBool(_kVibracion) ?? true;
       animaciones = p.getBool(_kAnimaciones) ?? true;
+      peleas3d = p.getBool(_kPeleas3d) ?? false;
       modoEntrenador = p.getBool(_kModoEntrenador) ?? false;
       tutorialVisto = p.getBool(_kTutorial) ?? false;
       _pasesVistos
@@ -102,6 +109,11 @@ class AppPrefs {
     for (final pase in _pasesVistos.toList()) {
       await setPaseVisto(pase, false);
     }
+  }
+
+  static Future<void> setPeleas3d(bool v) async {
+    peleas3d = v;
+    await _guardar(_kPeleas3d, v);
   }
 
   static Future<void> setAnimaciones(bool v) async {

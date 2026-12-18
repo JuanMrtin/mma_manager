@@ -40,6 +40,9 @@ flutter:
     - assets/canales/
     - assets/imagenes/
     - assets/texturas/
+    # Peleas en 3D (rama peleas-3d): atlas de los luchadores renderizados en
+    # Blender (tool/sprites3d/). De momento, solo los de la prueba de medida.
+    - assets/sprites3d/
 
   # Oswald y Roboto van empaquetadas: el juego no depende de la red para pintar
   # su propia interfaz.

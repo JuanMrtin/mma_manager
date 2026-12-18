@@ -3117,6 +3117,8 @@ class _FightScreenState extends State<FightScreen>
     _temblor.dispose();
     _fogonazo.dispose();
     _scrollCtrl.dispose();
+    // Las imágenes de los luchadores en 3D, fuera al acabar la pelea.
+    Sprites3d.soltar();
     super.dispose();
   }
 
@@ -5013,6 +5015,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             }),
             _interruptor('Animaciones', 'Apagadas, todo aparece ya colocado.', AppPrefs.animaciones, (v) async {
               await AppPrefs.setAnimaciones(v);
+              if (mounted) setState(() {});
+            }),
+            _interruptor('Luchadores en 3D', 'Los momentos de la pelea con luchadores realistas. Apagado, el dibujo de siempre.',
+                AppPrefs.peleas3d, (v) async {
+              await AppPrefs.setPeleas3d(v);
               if (mounted) setState(() {});
             }),
             if (widget.alRepetirTutorial != null) ...[

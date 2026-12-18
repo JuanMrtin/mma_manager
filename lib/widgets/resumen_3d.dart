@@ -1,0 +1,1119 @@
+part of 'resumen_animado.dart';
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Los luchadores en 3D
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// Con "Luchadores en 3D" encendido en Ajustes (`AppPrefs.peleas3d`), los
+// momentos de pie (golpes, caídas, KO, decisión y el derribo) se ven con
+// luchadores renderizados en Blender en vez del dibujo: atlas WebP con cada
+// fotograma recortado (tool/sprites3d/empaquetar.py) y lo medido de cada clip
+// (tool/sprites3d/coreografia.py). El pabellón, la jaula, la cámara, los
+// rótulos, los destellos y el sonido son los mismos del dibujo. Las llaves, el
+// suelo y el sprawl siguen con el dibujo: no hay clips que valgan para eso.
+//
+// Golpe y reacción van a la vez porque se colocan con lo medido: el golpe cae
+// en el fotograma en que el puño llega más lejos, la reacción empieza a
+// moverse un fotograma después (`_Pareja3d.desde`) y los dos están a la
+// distancia justa para que el guante toque la cara (`_Pareja3d.hueco`). Solo
+// se usan las parejas que pasaron la medida (tool/sprites3d/parejas.md). El
+// sonido, el temblor y el destello salen de esos mismos instantes: el guion
+// del momento se rehace con ellos ([_Coreo.guion]).
+//
+// Medidas en metros, de lado: h hacia donde mira el luchador en su atlas, z
+// hacia arriba, desde su cadera en el primer fotograma (el anclaje del atlas).
+// En la escena, en alturas de luchador (1,80 m = 1).
+
+const double _uPorMetro = 1 / 1.80;
+
+class _Impacto3d {
+  final double t, h, z;
+  final String miembro, objetivo;
+  const _Impacto3d(this.t, this.miembro, this.objetivo, this.h, this.z);
+}
+
+/// Lo medido de un clip: cuánto dura, dónde está la cadera en cada fotograma
+/// (a 30 por segundo), cuándo llega a la lona y sus golpes.
+class _Clip3d {
+  final String nombre;
+  final double dur;
+  final Float32List cad;
+  final double? suelo;
+  final List<_Impacto3d> imp;
+  _Clip3d(this.nombre, this.dur, this.cad, this.suelo, this.imp);
+
+  double cadH(double t) => _en(t, 0);
+  double cadZ(double t) => _en(t, 1);
+
+  double _en(double t, int k) {
+    final int n = cad.length ~/ 2;
+    final double f = (t * 30).clamp(0.0, (n - 1).toDouble());
+    final int i = f.floor();
+    final int j = min(i + 1, n - 1);
+    final double w = f - i;
+    return cad[i * 2 + k] * (1 - w) + cad[j * 2 + k] * w;
+  }
+}
+
+/// Una pareja golpe-reacción que pasó la medida.
+class _Pareja3d {
+  final String golpe, reaccion, fuerza, objetivo;
+  final int impacto;
+
+  /// El instante de la reacción en el que llega el golpe (justo antes de que
+  /// empiece a moverse), y la distancia entre los dos anclajes para que el
+  /// golpe toque.
+  final double desde, hueco;
+  const _Pareja3d(this.golpe, this.impacto, this.reaccion, this.objetivo, this.desde, this.hueco, this.fuerza);
+}
+
+/// Un clip en el atlas de un personaje: por fotograma, la página, el recorte y
+/// dónde va el recorte respecto al anclaje.
+class _Atlas3d {
+  final double fps, ppm, anclaX, anclaY;
+  final List<String> paginas;
+  final Float32List f;
+  _Atlas3d(this.fps, this.ppm, this.anclaX, this.anclaY, this.paginas, this.f);
+  int get n => f.length ~/ 7;
+}
+
+(Map<String, dynamic>, Map<String, dynamic>) _decodificar3d((String, String) textos) =>
+    (jsonDecode(textos.$1) as Map<String, dynamic>, jsonDecode(textos.$2) as Map<String, dynamic>);
+
+/// Los datos y las imágenes de los luchadores en 3D. Las imágenes se
+/// decodifican antes de abrir el resumen ([ResumenAnimado.tenerListo]) y se
+/// sueltan al salir de la pelea y del resumen ([soltar]).
+class Sprites3d {
+  Sprites3d._();
+
+  static Map<String, _Clip3d>? _clips;
+  static List<_Pareja3d> _parejas = const [];
+  static final Map<String, Map<String, _Atlas3d>> _atlas = {};
+  static Future<void>? _leyendo;
+
+  /// Las páginas decodificadas, la última usada al final.
+  static final Map<String, ui.Image> _imagenes = {};
+  static final Map<String, Future<void>> _enCamino = {};
+  static int _bytes = 0;
+
+  /// Lo que puede ocupar lo decodificado mientras se pelea.
+  static const int _tope = 160 << 20;
+
+  static bool get _hayDatos => _clips != null && _atlas.isNotEmpty;
+
+  static Future<void> _leerDatos() => _leyendo ??= () async {
+        try {
+          final String a = await rootBundle.loadString('assets/sprites3d/indice.json');
+          final String b = await rootBundle.loadString('assets/sprites3d/coreografia.json');
+          final (Map<String, dynamic> ind, Map<String, dynamic> cor) =
+              kIsWeb ? _decodificar3d((a, b)) : await compute(_decodificar3d, (a, b));
+          final Map<String, _Clip3d> clips = {};
+          (cor['clips'] as Map<String, dynamic>).forEach((nombre, v) {
+            final Map<String, dynamic> c = v as Map<String, dynamic>;
+            final List<dynamic> cad = c['cad'] as List<dynamic>;
+            final Float32List l = Float32List(cad.length * 2);
+            for (int i = 0; i < cad.length; i++) {
+              final List<dynamic> p = cad[i] as List<dynamic>;
+              l[i * 2] = (p[0] as num) / 100;
+              l[i * 2 + 1] = (p[1] as num) / 100;
+            }
+            clips[nombre] = _Clip3d(nombre, (c['dur'] as num).toDouble(), l, (c['suelo'] as num?)?.toDouble(), [
+              for (final x in (c['imp'] as List<dynamic>? ?? const []))
+                _Impacto3d((x['t'] as num).toDouble(), x['m'] as String, x['o'] as String, (x['h'] as num).toDouble(),
+                    (x['z'] as num).toDouble()),
+            ]);
+          });
+          _parejas = [
+            for (final x in cor['parejas'] as List<dynamic>)
+              _Pareja3d(x['g'] as String, x['i'] as int, x['r'] as String, x['o'] as String,
+                  (x['desde'] as num).toDouble(), (x['hueco'] as num).toDouble(), x['fuerza'] as String),
+          ];
+          (ind['personajes'] as Map<String, dynamic>).forEach((pj, v) {
+            final Map<String, _Atlas3d> suyos = _atlas[pj] = {};
+            (v as Map<String, dynamic>).forEach((nombre, a) {
+              final Map<String, dynamic> m = a as Map<String, dynamic>;
+              final List<dynamic> fs = m['f'] as List<dynamic>;
+              final Float32List f = Float32List(fs.length * 7);
+              for (int i = 0; i < fs.length; i++) {
+                final List<dynamic> e = fs[i] as List<dynamic>;
+                for (int k = 0; k < 7; k++) {
+                  f[i * 7 + k] = (e[k] as num).toDouble();
+                }
+              }
+              final List<dynamic> ancla = m['ancla'] as List<dynamic>;
+              suyos[nombre] = _Atlas3d((m['fps'] as num).toDouble(), (m['ppm'] as num).toDouble(),
+                  (ancla[0] as num).toDouble(), (ancla[1] as num).toDouble(), [
+                for (final p in m['paginas'] as List<dynamic>) p as String,
+              ], f);
+            });
+          });
+          _clips = clips;
+        } catch (e) {
+          // Sin los atlas (o con unos rotos), el dibujo de siempre.
+          debugPrint('sprites3d: sin datos ($e)');
+          _clips = null;
+        }
+      }();
+
+  /// Decodifica las páginas que faltan de [nombres].
+  static Future<void> _cargar(Iterable<String> nombres) => Future.wait([
+        for (final n in nombres) _cargarPagina(n),
+      ]);
+
+  static Future<void> _cargarPagina(String nombre) {
+    final ui.Image? ya = _imagenes.remove(nombre);
+    if (ya != null) {
+      _imagenes[nombre] = ya;
+      return Future<void>.value();
+    }
+    return _enCamino[nombre] ??= () async {
+      try {
+        final ui.ImmutableBuffer buf = await ui.ImmutableBuffer.fromAsset('assets/sprites3d/$nombre');
+        final ui.ImageDescriptor d = await ui.ImageDescriptor.encoded(buf);
+        final ui.Codec codec = await d.instantiateCodec();
+        final ui.FrameInfo fi = await codec.getNextFrame();
+        codec.dispose();
+        d.dispose();
+        buf.dispose();
+        _imagenes[nombre] = fi.image;
+        _bytes += fi.image.width * fi.image.height * 4;
+      } catch (e) {
+        debugPrint('sprites3d: no se pudo abrir $nombre ($e)');
+      } finally {
+        _enCamino.remove(nombre);
+      }
+    }();
+  }
+
+  /// Si se pasa del tope, fuera las que hace más que no se usan (menos las
+  /// de [enUso]).
+  static void _recortar(Set<String> enUso) {
+    for (final String n in _imagenes.keys.toList()) {
+      if (_bytes <= _tope) break;
+      if (enUso.contains(n)) continue;
+      final ui.Image im = _imagenes.remove(n)!;
+      _bytes -= im.width * im.height * 4;
+      im.dispose();
+    }
+  }
+
+  /// Suelta todas las imágenes (al salir de la pelea o del resumen).
+  static void soltar() {
+    for (final ui.Image im in _imagenes.values) {
+      im.dispose();
+    }
+    _imagenes.clear();
+    _bytes = 0;
+  }
+
+  static bool _todasListas(_Coreo c) => c.paginas.every(_imagenes.containsKey);
+
+  /// Para los tests: lee los datos de [coreografia] (el JSON de
+  /// coreografia.py) con un atlas vacío para cada clip, sin imágenes.
+  @visibleForTesting
+  static void probarCon(String coreografia) {
+    _hechas.clear();
+    _atlas.clear();
+    _leyendo = null;
+    final Map<String, dynamic> cor = jsonDecode(coreografia) as Map<String, dynamic>;
+    _clips = {
+      for (final MapEntry<String, dynamic> e in (cor['clips'] as Map<String, dynamic>).entries)
+        e.key: () {
+          final Map<String, dynamic> c = e.value as Map<String, dynamic>;
+          final List<dynamic> cad = c['cad'] as List<dynamic>;
+          final Float32List l = Float32List(cad.length * 2);
+          for (int i = 0; i < cad.length; i++) {
+            l[i * 2] = ((cad[i] as List<dynamic>)[0] as num) / 100;
+            l[i * 2 + 1] = ((cad[i] as List<dynamic>)[1] as num) / 100;
+          }
+          return _Clip3d(e.key, (c['dur'] as num).toDouble(), l, (c['suelo'] as num?)?.toDouble(), [
+            for (final x in (c['imp'] as List<dynamic>? ?? const []))
+              _Impacto3d((x['t'] as num).toDouble(), x['m'] as String, x['o'] as String, (x['h'] as num).toDouble(),
+                  (x['z'] as num).toDouble()),
+          ]);
+        }(),
+    };
+    _parejas = [
+      for (final x in cor['parejas'] as List<dynamic>)
+        _Pareja3d(x['g'] as String, x['i'] as int, x['r'] as String, x['o'] as String, (x['desde'] as num).toDouble(),
+            (x['hueco'] as num).toDouble(), x['fuerza'] as String),
+    ];
+    for (final pj in ['A', 'B']) {
+      _atlas[pj] = {for (final c in _clips!.keys) c: _Atlas3d(15, 233, 0, 0, ['$pj.webp'], Float32List(7))};
+    }
+  }
+
+  /// Para los tests: la coreografía del momento k, y dónde está cada uno en
+  /// cada golpe. Cada golpe dice el hueco medido y el que hay de verdad entre
+  /// los anclajes, y en qué instante va la reacción y en cuál tenía que ir.
+  @visibleForTesting
+  static List<Map<String, Object>>? probar(List<MomentoClave> ms, int k,
+      {bool empate = false, ArmaDeFinal? arma, bool soloPunos = false}) {
+    final _Coreo? c = _coreo(ms, k, empate, arma, soloPunos);
+    if (c == null) return null;
+    return [
+      for (final x in c.comprobar)
+        () {
+          final double t = x['t']! as double;
+          final bool delActor = x['delActor']! as bool;
+          final _Pista pa = delActor ? c.actor : c.receptor, pd = delActor ? c.receptor : c.actor;
+          final _Tramo ta = pa.en(t), td = pd.en(t);
+          return {
+            ...x,
+            'clipDelQuePega': ta.clip,
+            'instanteDelGolpe': ta.clipEn(t),
+            'clipDelQueRecibe': td.clip,
+            'instanteDeLaReaccion': td.clipEn(t),
+            'huecoDeVerdad': (td.xEn(t) - ta.xEn(t)).abs(),
+            'mismoLado': (td.xEn(t) - ta.xEn(t)) * (delActor ? 1 : -1) > 0,
+          };
+        }(),
+    ];
+  }
+
+  /// Para los tests: la pista de cada uno (clip y desde cuándo).
+  @visibleForTesting
+  static List<List<(String, double)>>? pistas(List<MomentoClave> ms, int k,
+      {bool empate = false, ArmaDeFinal? arma, bool soloPunos = false}) {
+    final _Coreo? c = _coreo(ms, k, empate, arma, soloPunos);
+    if (c == null) return null;
+    return [
+      for (final p in [c.actor, c.receptor])
+        [for (final t in p.tramos) (t.clip, t.t0)],
+    ];
+  }
+
+  // ── Las coreografías ──────────────────────────────────────────────────────
+
+  static final Map<String, _Coreo?> _hechas = {};
+
+  /// El personaje de cada esquina: el que viste el color del rival es el
+  /// rival. Hay dos renderizados: A (calzona azul) y B (roja).
+  static String get _pjRival => AppTheme.rival == AppColors.cornerRed ? 'B' : 'A';
+  static String get _pjTuyo => _pjRival == 'A' ? 'B' : 'A';
+
+  static String _clave(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, bool soloPunos) =>
+      '${ResumenAnimado._claveDelMovimiento(ms, k, empate, arma, true, soloPunos)}|$_pjRival';
+
+  /// La coreografía del momento k, o null si va con el dibujo.
+  static _Coreo? _coreo(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, bool soloPunos) {
+    if (!_hayDatos) return null;
+    final String clave = _clave(ms, k, empate, arma, soloPunos);
+    if (_hechas.containsKey(clave)) return _hechas[clave];
+    if (_hechas.length > 40) _hechas.clear();
+    _Coreo? c;
+    try {
+      final MomentoClave m = ms[k];
+      final bool actuaElRival = m.tono < 0 && !(m.tipo == TipoDeMomento.decision && empate);
+      c = _Coreografo(
+        guion: _guionDelMomento(ms, k, empate, arma, soloPunos: soloPunos),
+        momento: m,
+        arma: _armaDelMomento(ms, k, arma),
+        empate: empate,
+        // Siempre la misma para el mismo momento (Object.hash cambia de una
+        // ejecución a otra).
+        semilla: clave.codeUnits.fold<int>(0x811c9dc5, (h, c) => ((h ^ c) * 0x01000193) & 0x7fffffff),
+        pjActor: actuaElRival ? _pjRival : _pjTuyo,
+        pjReceptor: actuaElRival ? _pjTuyo : _pjRival,
+      ).hacer();
+    } catch (e) {
+      debugPrint('sprites3d: coreografía imposible ($e)');
+      c = null;
+    }
+    return _hechas[clave] = c;
+  }
+
+  /// Prepara los momentos en 3D: los datos, la coreografía y las imágenes.
+  static Future<void> preparar(List<MomentoClave> ms, {bool empate = false, ArmaDeFinal? arma, bool soloPunos = false}) async {
+    if (!AppPrefs.peleas3d) return;
+    await _leerDatos();
+    if (!_hayDatos) return;
+    final Set<String> paginas = {};
+    for (int k = 0; k < ms.length; k++) {
+      paginas.addAll(_coreo(ms, k, empate, arma, soloPunos)?.paginas ?? const []);
+    }
+    await _cargar(paginas);
+    _recortar(paginas);
+  }
+
+  /// La coreografía del momento si ya se puede pintar (datos e imágenes).
+  static _Coreo? _lista(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, bool soloPunos) {
+    if (!AppPrefs.peleas3d || !_hayDatos) return null;
+    final _Coreo? c = _coreo(ms, k, empate, arma, soloPunos);
+    return c != null && _todasListas(c) ? c : null;
+  }
+}
+
+// ── La coreografía de un momento ─────────────────────────────────────────────
+
+/// Un trozo de la pista de un luchador: un clip desde [t0] (segundos del
+/// guion) empezando en su instante [c0]. El anclaje (sus pies) se desliza
+/// entre los puntos de [xs]: así llega a la distancia del siguiente golpe.
+class _Tramo {
+  final String clip;
+  final double t0, c0, dur;
+  final bool bucle, espejo;
+
+  /// (instante, anclaje en metros), en orden. Entre dos, suave.
+  final List<(double, double)> xs;
+  _Tramo(this.clip, this.t0, this.c0, this.dur, double x, {required this.espejo, this.bucle = false}) : xs = [(t0, x)];
+
+  double xEn(double t) {
+    if (t <= xs.first.$1) return xs.first.$2;
+    for (int i = 0; i < xs.length - 1; i++) {
+      final (double ta, double xa) = xs[i];
+      final (double tb, double xb) = xs[i + 1];
+      if (t <= tb) return tb - ta < 1e-6 ? xb : xa + (xb - xa) * Curves.easeInOut.transform(((t - ta) / (tb - ta)).clamp(0.0, 1.0));
+    }
+    return xs.last.$2;
+  }
+
+  /// El instante del clip en [t]: en bucle da la vuelta; si no, se queda en
+  /// el último fotograma (el que cae, en la lona).
+  double clipEn(double t) {
+    final double c = c0 + (t - t0);
+    if (bucle) return c % dur;
+    return c.clamp(0.0, max(0.0, dur - 1 / 30));
+  }
+
+  double get signo => espejo ? -1 : 1;
+}
+
+class _Pista {
+  final List<_Tramo> tramos = [];
+  _Tramo en(double t) {
+    for (int i = tramos.length - 1; i > 0; i--) {
+      if (t >= tramos[i].t0) return tramos[i];
+    }
+    return tramos.first;
+  }
+}
+
+/// Lo que se ve de un momento en 3D: las dos pistas, el guion con los golpes
+/// donde caen de verdad, dónde fue cada golpe y las páginas que necesita.
+class _Coreo {
+  final _Pista actor, receptor;
+  final _Guion guion;
+  final List<Offset> donde;
+  final String pjActor, pjReceptor;
+  final Set<String> paginas;
+
+  /// El de delante: el que actúa, salvo que se diga otra cosa.
+  final bool receptorDelante;
+
+  /// Cada golpe, para comprobarlo: cuándo, quién, qué clips, dónde tenía
+  /// que estar el que pega y en qué instante tenía que estar la reacción.
+  final List<Map<String, Object>> comprobar;
+  _Coreo(this.actor, this.receptor, this.guion, this.donde, this.pjActor, this.pjReceptor, this.paginas,
+      {this.receptorDelante = false, this.comprobar = const []});
+}
+
+/// Un clip de golpe y, para cada golpe suyo que se ve, su reacción. [clave]
+/// es el que cae en el instante del guion.
+class _Plan {
+  final String clip;
+
+  /// Cada golpe que se ve (su índice en el clip) con las reacciones que
+  /// valen: al colocarlo se elige la que menos obliga a moverse al que pega.
+  final List<(int, List<_Pareja3d>)> imps;
+  final int clave;
+  const _Plan(this.clip, this.imps, this.clave);
+}
+
+/// Un golpe del guion, ya con quién lo da.
+class _Ev {
+  final double t, fuerza;
+  final bool delActor;
+  final _Parte parte;
+  _Ev(this.t, this.fuerza, this.delActor, this.parte);
+}
+
+class _Lado {
+  final _Pista pista = _Pista();
+
+  /// Hacia dónde mira: el que actúa a la derecha (1), el otro a la izquierda.
+  final double s;
+
+  /// Desde cuándo puede empezar otra cosa.
+  double libre = 0;
+  final String guardia;
+  final double faseGuardia;
+  _Lado(this.s, this.guardia, this.faseGuardia);
+}
+
+class _Coreografo {
+  final _Guion guion;
+  final MomentoClave momento;
+  final ArmaDeFinal? arma;
+  final bool empate;
+  final String pjActor, pjReceptor;
+  final Random azar;
+  _Coreografo({
+    required this.guion,
+    required this.momento,
+    required this.arma,
+    required this.empate,
+    required int semilla,
+    required this.pjActor,
+    required this.pjReceptor,
+  }) : azar = Random(semilla);
+
+  Map<String, _Clip3d> get _clips => Sprites3d._clips!;
+  late final double total = guion.ms / 1000;
+  late final _Lado act = _Lado(1, _elige(['Fighting Idle', 'Mma Guardia parado']), 0);
+  late final _Lado rec = _Lado(-1, _elige(['Fighting Idle', 'Mma Guardia parado']), 0.7);
+  final List<_Golpe> golpes = [];
+  final List<Offset> donde = [];
+  final List<Map<String, Object>> comprobar = [];
+  String? _ultimoGolpe;
+
+  T2 _elige<T2>(List<T2> l) => l[azar.nextInt(l.length)];
+
+  bool _hay(String clip) =>
+      _clips.containsKey(clip) &&
+      (Sprites3d._atlas[pjActor]?.containsKey(clip) ?? false) &&
+      (Sprites3d._atlas[pjReceptor]?.containsKey(clip) ?? false);
+
+  // ── Las pistas ──
+
+  /// Dónde está la cadera de [l] en [t] (metros, en la escena).
+  double cadera(_Lado l, double t) {
+    final _Tramo tr = l.pista.en(t);
+    return tr.xEn(t) + tr.signo * _clips[tr.clip]!.cadH(tr.clipEn(t));
+  }
+
+  /// Pone [clip] en la pista de [l] desde [t0]: corta lo anterior y, si no se
+  /// da [x], sigue donde estaba la cadera.
+  _Tramo poner(_Lado l, String clip, double t0, {double c0 = 0, bool bucle = false, double? x, bool? espejo}) {
+    final _Clip3d c = _clips[clip]!;
+    final bool esp = espejo ?? l.s < 0;
+    final double xc = l.pista.tramos.isEmpty ? 0 : cadera(l, t0) - (esp ? -1 : 1) * c.cadH(c0);
+    l.pista.tramos.removeWhere((tr) => tr.t0 >= t0 - 1e-6);
+    final _Tramo tr = _Tramo(clip, t0, c0, c.dur, x ?? xc, espejo: esp, bucle: bucle);
+    l.pista.tramos.add(tr);
+    return tr;
+  }
+
+  /// En guardia hasta [t] si lo último ya ha acabado (no después de caer).
+  void guardiaHasta(_Lado l, double t) {
+    if (l.pista.tramos.isEmpty) return;
+    final _Tramo u = l.pista.tramos.last;
+    if (u.bucle) return;
+    final double fin = u.t0 + u.dur - u.c0;
+    if (fin < t - 0.05 && !_seQuedaEnElSuelo(u.clip)) {
+      poner(l, l.guardia, fin, c0: l.faseGuardia, bucle: true);
+    }
+  }
+
+  bool _seQuedaEnElSuelo(String clip) => _clips[clip]?.suelo != null;
+
+  /// Lleva el anclaje de [l] a [x] en [t]: en la guardia de antes, si da
+  /// tiempo (se acerca o se aleja moviéndose), y si no, al empezar el clip.
+  void llevar(_Lado l, _Tramo nuevo, double xQuiere, double t, double hasta) {
+    final double d = xQuiere - nuevo.xs.first.$2;
+    if (d.abs() < 0.005) return;
+    final int i = l.pista.tramos.indexOf(nuevo);
+    final _Tramo? antes = i > 0 ? l.pista.tramos[i - 1] : null;
+    if (antes != null && antes.bucle && t - antes.t0 >= 0.3) {
+      final double a = max(antes.t0, t - 0.7);
+      final double xa = antes.xEn(a);
+      antes.xs
+        ..removeWhere((p) => p.$1 >= a)
+        ..add((a, xa))
+        ..add((t - 0.04, xa + d));
+      nuevo.xs[0] = (nuevo.t0, nuevo.xs[0].$2 + d);
+      return;
+    }
+    nuevo.xs
+      ..clear()
+      ..add((nuevo.t0, xQuiere - d))
+      ..add((hasta, xQuiere));
+  }
+
+  // ── Elegir golpe y reacción ──
+
+  static const Map<_Parte, List<String>> _miembros = {
+    _Parte.manoD: ['puno_L'],
+    _Parte.manoT: ['puno_R'],
+    _Parte.codoT: ['codo_R', 'codo_L'],
+    _Parte.rodillaT: ['rod_R', 'rod_L'],
+    _Parte.pieT: ['pie_R', 'pie_L'],
+    _Parte.pieD: ['pie_L', 'pie_R'],
+  };
+
+  /// Lo que se deja seguir un clip de golpe después de su último golpe: lo
+  /// que tarda en volver a la guardia.
+  static const double _corte = 0.45;
+
+  /// Las reacciones medidas al golpe [i] de [clip], de la primera fuerza de
+  /// [fuerzas] que tenga alguna.
+  List<_Pareja3d> _reaccionesA(String clip, int i, List<String> fuerzas) {
+    for (final String fz in fuerzas) {
+      final List<_Pareja3d> l = [
+        for (final p in Sprites3d._parejas)
+          if (p.golpe == clip && p.impacto == i && p.fuerza == fz && _hay(p.reaccion)) p,
+      ];
+      if (l.isNotEmpty) return l;
+    }
+    return const [];
+  }
+
+  /// Un clip de golpe con la reacción de cada golpe suyo que se ve. Un clip
+  /// con varios golpes es una combinación: cada golpe lleva su reacción, y
+  /// ninguno se queda en el aire.
+  _Plan? _armar(_Pareja3d p, bool decisivo) {
+    final _Clip3d c = _clips[p.golpe]!;
+    final double ti = c.imp[p.impacto].t;
+    final List<(int, List<_Pareja3d>)> imps = [];
+    if (decisivo) {
+      // Después del que acaba, nada: el otro ya se va al suelo.
+      if (c.imp.any((x) => x.t > ti && x.t <= ti + _corte)) return null;
+      for (int j = 0; j < c.imp.length; j++) {
+        if (c.imp[j].t >= ti) continue;
+        final List<_Pareja3d> q = _reaccionesA(p.golpe, j, const ['leve', 'fuerte']);
+        if (q.isEmpty) return null;
+        imps.add((j, q));
+      }
+      imps.add((p.impacto, [p]));
+      return _Plan(p.golpe, imps, imps.length - 1);
+    }
+    // Si no, el primero del clip, y los que le siguen de seguido.
+    if (c.imp.any((x) => x.t < ti)) return null;
+    imps.add((p.impacto, [p]));
+    double ultimo = ti;
+    for (int j = 0; j < c.imp.length; j++) {
+      final double tj = c.imp[j].t;
+      if (tj <= ti) continue;
+      if (tj > ultimo + _corte) break;
+      final List<_Pareja3d> q = _reaccionesA(p.golpe, j, const ['leve', 'fuerte']);
+      if (q.isEmpty) return null;
+      imps.add((j, q));
+      ultimo = tj;
+    }
+    return _Plan(p.golpe, imps, 0);
+  }
+
+  _Plan? elegir(_Parte parte, List<String> objetivos, List<String> fuerzas,
+      {required bool decisivo, Set<String> evitar = const {}}) {
+    final List<String> pedidos = _miembros[parte] ?? const ['puno_L'];
+    String familia(String m) => m.split('_').first;
+    // Primero con lo que pide el guion; si no hay, con la misma familia
+    // (cualquier puño) y, si tampoco, con lo que haya.
+    final List<bool Function(String)> niveles = [
+      (m) => pedidos.contains(m),
+      (m) => pedidos.any((x) => familia(x) == familia(m)),
+      (m) => true,
+    ];
+    for (final String fz in fuerzas) {
+      for (final bool Function(String) vale in niveles) {
+        for (final String obj in objetivos) {
+          final List<_Pareja3d> l = [
+            for (final p in Sprites3d._parejas)
+              if (p.fuerza == fz &&
+                  p.objetivo == obj &&
+                  !evitar.contains(p.golpe) &&
+                  _hay(p.golpe) &&
+                  _hay(p.reaccion) &&
+                  _clips[p.golpe]!.imp.length > p.impacto &&
+                  vale(_clips[p.golpe]!.imp[p.impacto].miembro))
+                p,
+          ]..shuffle(azar);
+          // Que no se repita el mismo golpe dos veces seguidas.
+          l.sort((x, y) => (x.golpe == _ultimoGolpe ? 1 : 0) - (y.golpe == _ultimoGolpe ? 1 : 0));
+          for (final p in l) {
+            final _Plan? plan = _armar(p, decisivo);
+            if (plan != null) {
+              _ultimoGolpe = p.golpe;
+              return plan;
+            }
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  /// A qué va cada golpe: la cabeza casi siempre con las manos; las patadas,
+  /// según el arma.
+  List<String> objetivosDe(_Parte parte, bool decisivo) {
+    if (decisivo) {
+      switch (arma) {
+        case ArmaDeFinal.higado:
+          return ['body'];
+        case ArmaDeFinal.patadaBaja:
+          return ['pierna', 'body'];
+        case ArmaDeFinal.patadaAlta:
+          return ['head', 'body'];
+        default:
+          return ['head', 'body'];
+      }
+    }
+    final double r = azar.nextDouble();
+    return switch (parte) {
+      _Parte.pieT || _Parte.pieD => r < 0.4 ? ['body', 'head', 'pierna'] : (r < 0.7 ? ['pierna', 'body'] : ['head', 'body']),
+      _Parte.rodillaT => ['body', 'head'],
+      _ => r < 0.7 ? ['head', 'body'] : ['body', 'head'],
+    };
+  }
+
+  /// La parte con la que acaba según el arma del final.
+  _Parte parteDelArma(_Parte deGuion) => switch (arma) {
+        ArmaDeFinal.patadaAlta || ArmaDeFinal.patadaBaja => _Parte.pieT,
+        ArmaDeFinal.rodilla => _Parte.rodillaT,
+        ArmaDeFinal.codo => _Parte.codoT,
+        ArmaDeFinal.cruzado || ArmaDeFinal.gancho || ArmaDeFinal.uppercut || ArmaDeFinal.higado => _Parte.manoT,
+        _ => deGuion,
+      };
+
+  // ── El momento ──
+
+  _Coreo? hacer() {
+    final TipoDeMomento tipo = momento.tipo;
+    if (tipo == TipoDeMomento.sumision ||
+        tipo == TipoDeMomento.sumisionFinal ||
+        tipo == TipoDeMomento.sprawl ||
+        tipo == TipoDeMomento.reversion ||
+        (tipo == TipoDeMomento.ko && arma == ArmaDeFinal.gnp)) {
+      return null;
+    }
+    if (!_hay(act.guardia) || !_hay(rec.guardia)) return null;
+    poner(act, act.guardia, 0, c0: act.faseGuardia, bucle: true, x: -0.55);
+    poner(rec, rec.guardia, 0, c0: rec.faseGuardia, bucle: true, x: 0.55);
+
+    if (tipo == TipoDeMomento.derribos) {
+      if (!derribo()) return null;
+    } else {
+      golpesDelGuion(tipo);
+    }
+    if (tipo == TipoDeMomento.decision) decision();
+    if (tipo == TipoDeMomento.ko) celebrar(act, max(act.libre, guion.tRotulo * total - 0.25));
+    guardiaHasta(act, total);
+    guardiaHasta(rec, total);
+    centrar();
+    return terminar(receptorDelante: tipo == TipoDeMomento.derribos);
+  }
+
+  void golpesDelGuion(TipoDeMomento tipo) {
+    final List<_Ev> evs = [
+      for (final g in guion.golpes)
+        if (!g.suelo && _pegan.contains(g.parte) && (g.delActor || guion.losDosPegan))
+          _Ev(g.t * total, g.fuerza, g.delActor, g.parte),
+    ]..sort((a, b) => a.t.compareTo(b.t));
+    final bool conFinal = tipo == TipoDeMomento.ko || tipo == TipoDeMomento.caida;
+    double tFuerte = -1;
+    double fz = -1;
+    for (final e in evs) {
+      if (e.delActor && e.fuerza >= fz) {
+        fz = e.fuerza;
+        tFuerte = e.t;
+      }
+    }
+    // En la decisión, solo hasta que se separan a esperar.
+    final double hasta = tipo == TipoDeMomento.decision ? 0.46 * total : total - 0.3;
+    for (final e in evs) {
+      if (e.t > hasta) continue;
+      final bool decisivo = conFinal && e.delActor && (e.t - tFuerte).abs() < 1e-6;
+      // Lo que ya va dentro de una combinación de antes, ya está.
+      if (!decisivo && e.t < (e.delActor ? act : rec).libre - _corte) continue;
+      final _Parte parte = decisivo ? parteDelArma(e.parte) : e.parte;
+      final List<String> fuerzas = decisivo
+          ? (tipo == TipoDeMomento.ko
+              ? (arma == ArmaDeFinal.higado || arma == ArmaDeFinal.patadaBaja
+                  ? ['caida', 'ko', 'fuerte']
+                  : ['ko', 'caida', 'fuerte'])
+              : ['caida', 'fuerte'])
+          : (e.fuerza >= 0.8 ? ['fuerte', 'leve'] : ['leve', 'fuerte']);
+      final List<String> objetivos = objetivosDe(parte, decisivo);
+      final Set<String> probados = {};
+      for (int intento = 0; intento < 8; intento++) {
+        final _Plan? plan = elegir(parte, objetivos, fuerzas, decisivo: decisivo, evitar: probados);
+        if (plan == null) break;
+        if (golpe(e, plan, decisivo: decisivo, limite: decisivo || !conFinal || tFuerte < e.t ? null : tFuerte - 0.6)) {
+          break;
+        }
+        probados.add(plan.clip);
+      }
+    }
+  }
+
+  /// En una combinación, lo más que se desliza el que pega entre golpe y
+  /// golpe (un paso corto).
+  static const double _pasoMaximo = 0.40;
+
+  /// Un clip de golpe con sus reacciones. Si no cabe en su sitio, se retrasa
+  /// un poco o, si no es el decisivo, se deja (true: hecho). Si la
+  /// combinación obliga al que pega a deslizarse demasiado, false: otro clip.
+  bool golpe(_Ev e, _Plan plan, {required bool decisivo, double? limite}) {
+    final _Lado a = e.delActor ? act : rec, d = e.delActor ? rec : act;
+    final _Clip3d cg = _clips[plan.clip]!;
+    // La reacción entra dos fotogramas antes de su golpe, ya en el instante
+    // del clip en que va a empezar a moverse (algunos, como el KO, tienen
+    // medio segundo quieto al principio).
+    double antesDe(_Pareja3d p) => min(p.desde, 2 / 30);
+    final double antes0 = plan.imps.first.$2.map(antesDe).reduce(max);
+    final double tPrimero = cg.imp[plan.imps.first.$1].t, tClave = cg.imp[plan.imps[plan.clave].$1].t;
+    final double tUltimo = cg.imp[plan.imps.last.$1].t;
+    double tg0 = max(e.t - tClave, max(a.libre, d.libre - (tPrimero - antes0)));
+    tg0 = max(tg0, max(0.05, antes0 + 0.05 - tPrimero));
+    final double tImpClave = tg0 + tClave;
+    if (!decisivo &&
+        (tImpClave > e.t + 0.4 || (limite != null && tg0 + tUltimo > limite) || tg0 + tUltimo > total - 0.25)) {
+      return true;
+    }
+    guardiaHasta(a, tg0);
+    guardiaHasta(d, tg0 + tPrimero - antes0);
+
+    // El ensayo: para cada golpe, la reacción con la que el que pega menos
+    // se mueve desde el golpe anterior, y dónde queda cada uno.
+    final List<_Pareja3d> elegidas = [];
+    final List<double> xRs = [], xQs = [], tr0s = [];
+    for (int k = 0; k < plan.imps.length; k++) {
+      final (int j, List<_Pareja3d> opciones) = plan.imps[k];
+      final double tImp = tg0 + cg.imp[j].t;
+      _Pareja3d? mejor;
+      double mejorPaso = double.infinity, xR = 0, xQ = 0, tr0 = 0;
+      for (final _Pareja3d p in opciones) {
+        final double antes = antesDe(p), c0 = p.desde - antes, t0 = tImp - antes;
+        final double caderaD = k == 0
+            ? cadera(d, t0)
+            : xRs[k - 1] + d.s * _clips[elegidas[k - 1].reaccion]!.cadH(elegidas[k - 1].desde - antesDe(elegidas[k - 1]) + t0 - tr0s[k - 1]);
+        final double x = caderaD - d.s * _clips[p.reaccion]!.cadH(c0);
+        final double q = x - a.s * p.hueco;
+        final double paso = k == 0 ? 0 : (q - xQs[k - 1]).abs() + azar.nextDouble() * 0.03;
+        if (paso < mejorPaso) {
+          mejorPaso = paso;
+          mejor = p;
+          xR = x;
+          xQ = q;
+          tr0 = t0;
+        }
+      }
+      if (mejor == null || (k > 0 && mejorPaso > _pasoMaximo)) return false;
+      elegidas.add(mejor);
+      xRs.add(xR);
+      xQs.add(xQ);
+      tr0s.add(tr0);
+    }
+
+    final _Tramo g = poner(a, plan.clip, tg0);
+    double tr0 = tg0, antes = 0, c0 = 0;
+    for (int k = 0; k < plan.imps.length; k++) {
+      final int j = plan.imps[k].$1;
+      final _Pareja3d p = elegidas[k];
+      final _Impacto3d im = cg.imp[j];
+      final double tImp = tg0 + im.t;
+      antes = antesDe(p);
+      c0 = p.desde - antes;
+      tr0 = tImp - antes;
+      // El que recibe: sigue donde está.
+      guardiaHasta(d, tr0);
+      final _Tramo r = poner(d, p.reaccion, tr0, c0: c0);
+      final double xR = r.xs.first.$2;
+      // El que pega, a la distancia justa: su puño en la cara del otro, justo
+      // en el instante del golpe. En una combinación, se ajusta un poco entre
+      // golpe y golpe.
+      final double xQuiere = xR - a.s * p.hueco;
+      if (k == 0) llevar(a, g, xQuiere, tg0, tg0 + min(im.t * 0.7, 0.3));
+      g.xs
+        ..removeWhere((x) => x.$1 >= tImp - 1e-6)
+        ..add((tImp, xQuiere));
+      final bool clave = k == plan.clave;
+      golpes.add(_Golpe(tImp / total, e.parte, clave ? (decisivo ? 1 : e.fuerza) : (p.fuerza == 'leve' ? 0.4 : 0.7),
+          delActor: e.delActor));
+      comprobar.add({
+        't': tImp,
+        'delActor': e.delActor,
+        'golpe': p.golpe,
+        'reaccion': p.reaccion,
+        'objetivo': p.objetivo,
+        'hueco': p.hueco,
+        'desde': p.desde,
+        'impactoDelClip': im.t,
+        'paso': k == 0 ? 0.0 : (xQuiere - xQs[k - 1]).abs(),
+      });
+      donde.add(Offset((xQuiere + a.s * (im.h - 0.03)) * _uPorMetro, -im.z * _uPorMetro));
+    }
+    final _Pareja3d ultima = elegidas.last;
+    a.libre = tg0 + min(cg.dur, tUltimo + 0.4);
+    final _Clip3d cr = _clips[ultima.reaccion]!;
+    final bool cae = cr.suelo != null;
+    d.libre = cae ? total : tr0 + min(cr.dur - c0, antes + (ultima.fuerza == 'leve' ? 0.45 : 0.75));
+    if (cae) {
+      final double tSuelo = tr0 + cr.suelo! - c0;
+      if (tSuelo < total) {
+        golpes.add(_Golpe(tSuelo / total, _Parte.cadera, 0.85, delActor: !e.delActor, suelo: true));
+        donde.add(Offset(cadera(d, tSuelo) * _uPorMetro, 0));
+      }
+      // En una caída, se levanta para acabar.
+      if (momento.tipo == TipoDeMomento.caida && _hay('Getting Up')) {
+        final double dur = _clips['Getting Up']!.dur;
+        final double tArriba = max(tSuelo + 0.7, total - dur - 0.15);
+        if (tArriba < total - 0.6) {
+          poner(d, 'Getting Up', tArriba);
+          d.libre = tArriba + dur;
+        }
+      }
+    }
+    return true;
+  }
+
+  /// El derribo: una pareja renderizada con la misma cámara. Los dos en
+  /// espejo sobre el mismo anclaje (el sitio del que cae).
+  bool derribo() {
+    final List<(String, String)> parejas = [
+      for (final (String n) in ['derribo', 'derribo_largo'])
+        if (_hay('$n ataca') && _hay('$n recibe')) ('$n ataca', '$n recibe'),
+    ];
+    if (parejas.isEmpty) return false;
+    final (String ca, String cr) = parejas.first;
+    final _Clip3d cR = _clips[cr]!;
+    final _Golpe? suelo = guion.golpes.where((g) => g.suelo).firstOrNull;
+    final double tSuelo = suelo == null ? 0.55 * total : suelo.t * total;
+    final double t0 = max(0.45, tSuelo - (cR.suelo ?? 1.3));
+    guardiaHasta(rec, t0);
+    guardiaHasta(act, t0);
+    final _Tramo r = poner(rec, cr, t0, espejo: true);
+    final double xV = r.xs.first.$2;
+    final _Tramo a = poner(act, ca, t0, espejo: true);
+    llevar(act, a, xV, t0, t0 + 0.2);
+    act.libre = rec.libre = total;
+    if (cR.suelo != null && t0 + cR.suelo! < total) {
+      golpes.add(_Golpe((t0 + cR.suelo!) / total, _Parte.cadera, 0.85, delActor: false, suelo: true));
+      donde.add(Offset(cadera(rec, t0 + cR.suelo!) * _uPorMetro, 0));
+    }
+    return true;
+  }
+
+  /// La decisión: se separan, esperan y el árbitro levanta la mano. El que
+  /// gana celebra y el otro baja la cabeza (empate: los dos celebran).
+  void decision() {
+    final double tEspera = max(0.5 * total, max(act.libre, rec.libre));
+    final double tMano = guion.tRotulo * total - 0.15;
+    for (final _Lado l in [act, rec]) {
+      if (_hay('Idle')) {
+        poner(l, 'Idle', tEspera, c0: l == act ? 0 : 0.9, bucle: true);
+        l.libre = tEspera;
+      }
+    }
+    if (tMano < total - 0.5) {
+      celebrar(act, tMano);
+      if (empate) {
+        celebrar(rec, tMano);
+      } else if (_hay('Defeat')) {
+        poner(rec, 'Defeat', tMano);
+        rec.libre = total;
+      }
+    }
+  }
+
+  void celebrar(_Lado l, double t) {
+    if (t > total - 0.4) return;
+    final List<String> l2 = [
+      for (final c in ['Victory', 'Taunt', 'Taunt (1)', 'Dancing Running Man'])
+        if (_hay(c)) c,
+    ];
+    if (l2.isEmpty) return;
+    guardiaHasta(l, t);
+    poner(l, _elige(l2), t);
+    l.libre = total;
+  }
+
+  /// Que el golpe decisivo (o el primero) caiga en el centro de la escena.
+  void centrar() {
+    double x = 0;
+    final int k = golpes.lastIndexWhere((g) => !g.suelo && g.fuerza >= 1);
+    if (k >= 0) {
+      x = donde[k].dx / _uPorMetro;
+    } else if (golpes.isNotEmpty) {
+      x = donde.first.dx / _uPorMetro;
+    } else {
+      x = (cadera(act, 0) + cadera(rec, 0)) / 2;
+    }
+    final double mover = -x + 0.05;
+    for (final _Lado l in [act, rec]) {
+      for (final tr in l.pista.tramos) {
+        for (int i = 0; i < tr.xs.length; i++) {
+          tr.xs[i] = (tr.xs[i].$1, tr.xs[i].$2 + mover);
+        }
+      }
+    }
+    for (int i = 0; i < donde.length; i++) {
+      donde[i] = donde[i].translate(mover * _uPorMetro, 0);
+    }
+  }
+
+  _Coreo terminar({required bool receptorDelante}) {
+    // Los golpes del guion de dibujo cambian por los que caen de verdad; lo
+    // demás (planos, rótulo, sonidos) se queda.
+    final List<int> orden = List<int>.generate(golpes.length, (i) => i)..sort((a, b) => golpes[a].t.compareTo(golpes[b].t));
+    final _Guion g = _Guion(
+      ms: guion.ms,
+      claves: guion.claves,
+      golpes: [for (final i in orden) golpes[i]],
+      planos: guion.planos,
+      sonidos: guion.sonidos,
+      foto: guion.foto,
+      tRotulo: guion.tRotulo,
+      rotulo: guion.rotulo,
+      grande: guion.grande,
+      llave: guion.llave,
+      junta: guion.junta,
+      apuro: guion.apuro,
+      agarres: guion.agarres,
+      soloHombro: guion.soloHombro,
+      losDosPegan: guion.losDosPegan,
+    );
+    final Set<String> paginas = {
+      for (final (String pj, _Lado l) in [(pjActor, act), (pjReceptor, rec)])
+        for (final tr in l.pista.tramos) ...Sprites3d._atlas[pj]![tr.clip]!.paginas,
+    };
+    return _Coreo(act.pista, rec.pista, g, [for (final i in orden) donde[i]], pjActor, pjReceptor, paginas,
+        receptorDelante: receptorDelante, comprobar: comprobar);
+  }
+}
+
+// ── Pintar ───────────────────────────────────────────────────────────────────
+
+/// Un luchador en un instante: la página, el recorte y dónde va.
+class _Sprite3d {
+  final ui.Image imagen;
+  final double sx, sy, sw, sh;
+
+  /// El anclaje en la escena (x) y la escala (alturas de luchador por píxel).
+  final double x, escala, dx, dy;
+  final bool espejo;
+
+  /// Su cadera (para la sombra) y lo alta que está.
+  final double cadera, altura;
+  const _Sprite3d(this.imagen, this.sx, this.sy, this.sw, this.sh, this.x, this.escala, this.dx, this.dy, this.espejo,
+      this.cadera, this.altura);
+}
+
+class _Pintor3d {
+  static final Float32List _rst = Float32List(4);
+  static final Float32List _rect = Float32List(4);
+  static final Paint _paint = Paint()..filterQuality = FilterQuality.low;
+
+  static void luchador(Canvas canvas, _Sprite3d s) {
+    canvas.save();
+    canvas.translate(s.x, 0);
+    if (s.espejo) canvas.scale(-1, 1);
+    _rst[0] = s.escala;
+    _rst[1] = 0;
+    _rst[2] = s.dx;
+    _rst[3] = s.dy;
+    _rect[0] = s.sx;
+    _rect[1] = s.sy;
+    _rect[2] = s.sx + s.sw;
+    _rect[3] = s.sy + s.sh;
+    canvas.drawRawAtlas(s.imagen, _rst, _rect, null, null, null, _paint);
+    canvas.restore();
+  }
+
+  static void sombra(Canvas canvas, _Sprite3d s) {
+    // De pie, una sombra corta y oscura; tumbado, larga.
+    final double tumbado = ((0.9 - s.altura) / 0.6).clamp(0.0, 1.0);
+    final double ancho = 0.30 + 0.45 * tumbado;
+    _ovaloSuave(canvas, Rect.fromCenter(center: Offset(s.cadera, 0), width: ancho, height: 0.07),
+        Colors.black.withValues(alpha: 0.5), 0.025);
+  }
+}
+
+extension _En3d on _ResumenAnimadoState {
+  /// El sprite de un luchador en [t] (segundos del guion), o null si falta su
+  /// imagen.
+  _Sprite3d? _sprite(_Pista pista, String pj, double t, bool espejoEscena) {
+    final _Tramo tr = pista.en(t);
+    final _Atlas3d? a = Sprites3d._atlas[pj]?[tr.clip];
+    final _Clip3d? c = Sprites3d._clips?[tr.clip];
+    if (a == null || c == null || a.n == 0) return null;
+    final double ct = tr.clipEn(t);
+    final int k = (ct * a.fps).floor().clamp(0, a.n - 1);
+    final int o = k * 7;
+    final ui.Image? im = Sprites3d._imagenes[a.paginas[a.f[o].toInt()]];
+    if (im == null) return null;
+    final double esc = _uPorMetro / a.ppm;
+    final double ex = espejoEscena ? -1 : 1;
+    final double xAncla = tr.xEn(t) * _uPorMetro * ex;
+    final bool espejo = tr.espejo != espejoEscena;
+    final double cad = (tr.xEn(t) + tr.signo * c.cadH(ct)) * _uPorMetro * ex;
+    return _Sprite3d(im, a.f[o + 1], a.f[o + 2], a.f[o + 3], a.f[o + 4], xAncla, esc, (a.f[o + 5] - a.anclaX) * esc,
+        (a.f[o + 6] - a.anclaY) * esc, espejo, cad, c.cadZ(ct));
+  }
+
+  /// Como `_fotograma`, con los luchadores en 3D.
+  _Fotograma _fotograma3d(double real, _Coreo c) {
+    final _Guion g = c.guion;
+    final double t = g.tDe(real);
+    final double ts = t * g.ms / 1000;
+    final bool espejo = _actuaElRival;
+    final double seg = real * g.ms / 1000;
+    final _Sprite3d? sa = _sprite(c.actor, c.pjActor, ts, espejo);
+    final _Sprite3d? sr = _sprite(c.receptor, c.pjReceptor, ts, espejo);
+
+    final List<_Efecto> efectos = [];
+    double temblor = 0, fogonazo = 0, empujon = 0;
+    for (int k = 0; k < g.golpes.length; k++) {
+      final _Golpe golpe = g.golpes[k];
+      if (t < golpe.t) continue;
+      final double edad = (real - g.realDe(golpe.t)) * g.ms / 1000;
+      if (edad > 0.6) continue;
+      final Offset p = c.donde[k];
+      final double hacia = (golpe.delActor ? 1 : -1) * (espejo ? -1 : 1);
+      efectos.add(_Efecto(Offset(espejo ? -p.dx : p.dx, p.dy), edad / 0.6, golpe.fuerza, golpe.suelo, k * 31 + _i * 7, hacia));
+      if (edad < 0.35) temblor += golpe.fuerza * golpe.fuerza * 9 * (1 - edad / 0.35);
+      if (!golpe.suelo && edad < 0.3) empujon = max(empujon, golpe.fuerza * (1 - edad / 0.3));
+      if (golpe.fuerza >= 1 && !golpe.suelo && edad < 0.12) fogonazo = max(fogonazo, 0.32 * (1 - edad / 0.12));
+    }
+    if (_quieto) {
+      temblor = 0;
+      fogonazo = 0;
+      empujon = 0;
+    }
+    final (double zoomGuion, Offset focoGuion) = g.camara(t);
+    final double zoom = zoomGuion * (1 + 0.05 * empujon);
+    final Offset foco = _quieto
+        ? focoGuion
+        : focoGuion + Offset(sin(seg * 0.9) * 0.006, cos(seg * 0.7) * 0.004) / zoomGuion;
+    final double segRotulo = (real - g.realDe(g.tRotulo)) * g.ms / 1000;
+    final bool ganasTu = !_actuaElRival && !(_m.tipo == TipoDeMomento.decision && widget.empate);
+    final bool esFinal = g.grande;
+    final double lento = _quieto ? 0 : g.lentoEn(t);
+    return _Fotograma(
+      seg: seg,
+      lento: lento,
+      cortinilla: _quieto || seg > _ResumenAnimadoState._cortinilla ? -1 : seg / _ResumenAnimadoState._cortinilla,
+      dueleActor: 0,
+      dueleReceptor: 0,
+      zoom: zoom,
+      foco: Offset(espejo ? -foco.dx : foco.dx, foco.dy),
+      temblor: Offset(sin(seg * 93) * temblor, cos(seg * 71) * temblor * 0.7),
+      actor: _quietos3d,
+      receptor: _quietos3d,
+      arbitro: null,
+      capas: _Capas.normal,
+      atrasDelante: 0,
+      guantesEncima: const [],
+      soloHombro: false,
+      arcos: const [],
+      apuro: 0,
+      dondeAprieta: null,
+      aspectoActor: espejo ? _aspectoRival : _aspectoTuyo,
+      aspectoReceptor: espejo ? _aspectoTuyo : _aspectoRival,
+      efectos: efectos,
+      fogonazo: fogonazo,
+      rayos: esFinal && segRotulo >= 0 ? (_quieto ? 1 : (segRotulo / 0.4).clamp(0.0, 1.0)) : 0,
+      segRotulo: max(0, segRotulo),
+      confeti: esFinal && ganasTu && segRotulo >= 0 ? (_quieto ? 1.2 : segRotulo) : -1,
+      colorConfeti: _colorDelActor,
+      bullicio: esFinal && segRotulo >= 0 ? 1 : (temblor / 9).clamp(0.0, 1.0),
+      sprites: [
+        // El de atrás primero.
+        if (c.receptorDelante) ...[?sa, ?sr] else ...[?sr, ?sa],
+      ],
+    );
+  }
+}
+
+/// Huesos de relleno para el fotograma en 3D (no se pintan).
+final _Huesos _quietos3d = _Huesos.de(_guardia(0));
