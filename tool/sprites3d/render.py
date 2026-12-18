@@ -102,6 +102,16 @@ arm.location.z = -zmin
 # 90° en X): las parejas giran sobre esto, no lo pisan.
 GIRO0 = tuple(arm.rotation_euler)
 SITIO0 = tuple(arm.location)
+# Las mallas van con el esqueleto: sin padre, al girar o mover el esqueleto
+# (el atacante de una pareja, girado 180° y a 1,40 m) el modificador
+# Armature las deformaba desde el sitio de antes y salían estiradas en arcos.
+bpy.context.view_layer.update()
+for o in bpy.data.objects:
+    if o.type == 'MESH' and o.parent is None and any(md.type == 'ARMATURE' for md in o.modifiers):
+        mw = o.matrix_world.copy()
+        o.parent = arm
+        o.matrix_parent_inverse = arm.matrix_world.inverted()
+        o.matrix_world = mw
 sub = cu.modifiers.new('sub', 'SUBSURF')
 sub.levels = 0
 sub.render_levels = 0
