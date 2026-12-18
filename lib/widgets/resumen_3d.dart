@@ -874,8 +874,8 @@ class _Coreografo {
   }
 
   /// En una combinación, lo más que se desliza el que pega entre golpe y
-  /// golpe (un paso corto).
-  static const double _pasoMaximo = 0.40;
+  /// golpe (medio paso: más se nota que patina).
+  static const double _pasoMaximo = 0.28;
 
   /// Un clip de golpe con sus reacciones. Si no cabe en su sitio, se retrasa
   /// un poco o, si no es el decisivo, se deja (true: hecho). Si la

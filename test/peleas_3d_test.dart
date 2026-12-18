@@ -48,7 +48,7 @@ void main() {
               expect((g['huecoDeVerdad']! as double) - (g['hueco']! as double), closeTo(0, 0.01), reason: quien);
               expect(g['mismoLado'], isTrue, reason: quien);
               // En una combinación, el que pega no se desliza más de un paso corto entre golpe y golpe.
-              expect(g['paso']! as double, lessThanOrEqualTo(0.45), reason: '$quien: se desliza ${g['paso']} m');
+              expect(g['paso']! as double, lessThanOrEqualTo(0.33), reason: '$quien: se desliza ${g['paso']} m');
               // Quien recibe no se le echa encima a quien pega (un KO no le atraviesa).
               expect(g['cerca']! as double, greaterThanOrEqualTo(0.40 - 1e-9), reason: '$quien: llega a ${g['cerca']} m');
             }
