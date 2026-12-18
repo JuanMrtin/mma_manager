@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/app_prefs.dart';
 import 'package:mma_manager/firma.dart';
 import 'package:mma_manager/momentos.dart';
 import 'package:mma_manager/theme/app_theme.dart';
@@ -78,7 +79,12 @@ void main() {
     expect(ResumenAnimado.partesQuePegan(TipoDeMomento.paliza), contains('pieT'));
   });
 
-  setUpAll(_fuentes);
+  setUpAll(() async {
+    // Estas pruebas son del dibujo (2D); el 3D tiene las suyas en
+    // peleas_3d_test.dart.
+    AppPrefs.peleas3d = false;
+    await _fuentes();
+  });
 
   testWidgets('avanza solo momento a momento y se pinta sin desbordar', (t) async {
     await _montar(t);

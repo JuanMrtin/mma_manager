@@ -10889,10 +10889,22 @@ ES: Soy David. Abro sobres, comparto mi colección de cartas de MMA y opino sobr
 EN: I'm David. I open packs, share my MMA card collection and give my take on MMA. Want to trade cards? Message me!
 PT: Sou o David. Abro pacotes, mostro minha coleção de cards de MMA e dou minha opinião sobre MMA. Quer trocar figurinhas? Me escreve!
 
-ES: Luchadores en 3D
-EN: 3D fighters
-PT: Lutadores em 3D
+ES: Momentos de la pelea
+EN: Fight moments
+PT: Momentos da luta
 
-ES: Los momentos de la pelea con luchadores realistas. Apagado, el dibujo de siempre.
-EN: Fight moments with realistic fighters. Off, the usual drawing.
-PT: Os momentos da luta com lutadores realistas. Desligado, o desenho de sempre.
+ES: Luchadores realistas en 3D, con su jaula y su público.
+EN: Realistic 3D fighters, with their cage and their crowd.
+PT: Lutadores realistas em 3D, com sua jaula e seu público.
+
+ES: El dibujo de siempre: más ligero en móviles antiguos.
+EN: The classic drawing: lighter on older phones.
+PT: O desenho de sempre: mais leve em celulares antigos.
+
+ES: 3D
+EN: =
+PT: =
+
+ES: 2D
+EN: =
+PT: =

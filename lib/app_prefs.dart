@@ -27,9 +27,9 @@ class AppPrefs {
   static bool animaciones = true;
 
   /// Los momentos de la pelea con los luchadores renderizados en 3D
-  /// (lib/widgets/resumen_3d.dart) en vez del dibujo. Apagado: el dibujo de
-  /// siempre, para poder volver a él sin tocar código.
-  static bool peleas3d = false;
+  /// (lib/widgets/resumen_3d.dart), lo de salida; si no, el dibujo de
+  /// siempre. Cada jugador lo elige en Ajustes.
+  static bool peleas3d = true;
 
   /// El modo entrenador como carrera libre: se desbloquea la primera vez que
   /// alguien se hace entrenador al acabar su carrera. Vale para todas las
@@ -49,7 +49,7 @@ class AppPrefs {
       sonido = p.getBool(_kSonido) ?? true;
       vibracion = p.getBool(_kVibracion) ?? true;
       animaciones = p.getBool(_kAnimaciones) ?? true;
-      peleas3d = p.getBool(_kPeleas3d) ?? false;
+      peleas3d = p.getBool(_kPeleas3d) ?? true;
       modoEntrenador = p.getBool(_kModoEntrenador) ?? false;
       tutorialVisto = p.getBool(_kTutorial) ?? false;
       _pasesVistos

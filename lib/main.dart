@@ -4860,6 +4860,36 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  /// Cómo se ven los momentos clave de la pelea: luchadores en 3D (lo de
+  /// salida) o el dibujo de siempre.
+  Widget _comoVerLosMomentos() {
+    Future<void> elegir(bool en3d) async {
+      if (AppPrefs.peleas3d == en3d) return;
+      await AppPrefs.setPeleas3d(en3d);
+      if (mounted) setState(() {});
+    }
+
+    return OctaCard(
+      key: const Key('comoVerLosMomentos'),
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Tx('Momentos de la pelea', style: AppTheme.body(size: 14, color: AppColors.text, weight: FontWeight.w500)),
+        Tx(
+            AppPrefs.peleas3d
+                ? 'Luchadores realistas en 3D, con su jaula y su público.'
+                : 'El dibujo de siempre: más ligero en móviles antiguos.',
+            style: AppTheme.body(size: 12, color: AppColors.muted)),
+        const SizedBox(height: 10),
+        Row(children: [
+          ChipCinta('3D', key: const Key('momentos3d'), icono: Icons.view_in_ar, elegida: AppPrefs.peleas3d, onTap: () => elegir(true)),
+          const SizedBox(width: 8),
+          ChipCinta('2D', key: const Key('momentos2d'), icono: Icons.brush_outlined, elegida: !AppPrefs.peleas3d, onTap: () => elegir(false)),
+        ]),
+      ]),
+    );
+  }
+
   String _detallePaquetes() {
     final activos = ServicioPaquetes.instancia.paquetes.where((p) => p.activo).toList();
     if (activos.isEmpty) return 'Nombres que comparte la comunidad.';
@@ -5017,11 +5047,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               await AppPrefs.setAnimaciones(v);
               if (mounted) setState(() {});
             }),
-            _interruptor('Luchadores en 3D', 'Los momentos de la pelea con luchadores realistas. Apagado, el dibujo de siempre.',
-                AppPrefs.peleas3d, (v) async {
-              await AppPrefs.setPeleas3d(v);
-              if (mounted) setState(() {});
-            }),
+            _comoVerLosMomentos(),
             if (widget.alRepetirTutorial != null) ...[
               const SizedBox(height: 4),
               GhostButton(
