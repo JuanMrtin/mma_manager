@@ -722,10 +722,12 @@ class _Coreografo {
     String familia(String m) => m.split('_').first;
     // Primero con lo que pide el guion; si no hay, con la misma familia
     // (cualquier puño) y, si tampoco, con lo que haya.
+    final bool cerca = pedidos.any((m) => m.startsWith('rod') || m.startsWith('codo'));
     final List<bool Function(String)> niveles = [
       (m) => pedidos.contains(m),
       (m) => pedidos.any((x) => familia(x) == familia(m)),
-      (m) => true,
+      // Lo de cerca (rodilla, codo) no se cambia por una patada.
+      (m) => !cerca || !m.startsWith('pie'),
     ];
     // Leve y fuerte van juntas: manda que la reacción sea la de ese golpe
     // (un gancho, de lado; un uppercut, hacia arriba) y, a igualdad, la
@@ -740,7 +742,10 @@ class _Coreografo {
       }
     }
     for (final List<String> tanda in tandas) {
-      for (final bool Function(String) vale in niveles) {
+      // Una defensa solo contra el golpe pedido (o su familia): si no hay,
+      // el golpe entra limpio (la tanda siguiente), no otro golpe cualquiera.
+      final bool defensa = tanda.every((x) => x == 'bloqueo' || x == 'esquiva');
+      for (final bool Function(String) vale in defensa ? niveles.take(2) : niveles) {
         for (final String obj in objetivos) {
           final List<_Pareja3d> l = [
             for (final p in Sprites3d._parejas)
