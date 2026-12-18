@@ -182,6 +182,8 @@ class ResumenAnimado extends StatefulWidget {
     for (int k = 0; k < momentos.length; k++) {
       final String clave = _claveDelMovimiento(momentos, k, empate, arma, vivo, soloPunos);
       if (_movimientosHechos.containsKey(clave) || _movimientosEnCamino.containsKey(clave)) continue;
+      // Lo que se ve en 3D no usa el movimiento dibujado: ni se calcula.
+      if (Sprites3d._en3d(momentos, k, empate, arma, soloPunos)) continue;
       final _Guion g = _guionDelMomento(momentos, k, empate, arma, soloPunos: soloPunos);
       // Con `compute` y no con `Isolate.run`: en la web no hay hilos, e
       // `Isolate.run` lanzaba al momento ("new RawReceivePort") y dejaba el
@@ -204,22 +206,24 @@ class ResumenAnimado extends StatefulWidget {
   /// vídeo: calculado al abrirlo, el primer fotograma tardaba 60 ms en el
   /// emulador y se notaba el tirón.
   static Future<void> tenerListo(List<MomentoClave> momentos,
-      {bool empate = false, ArmaDeFinal? arma, bool vivo = true, bool soloPunos = false}) {
+      {bool empate = false, ArmaDeFinal? arma, bool vivo = true, bool soloPunos = false}) async {
+    // En 3D, primero las imágenes del primer momento (y los datos, que dicen
+    // qué momentos se ven en 3D y no necesitan el movimiento dibujado).
+    if (AppPrefs.peleas3d) {
+      await Sprites3d.preparar(momentos, empate: empate, arma: arma, soloPunos: soloPunos)
+          .timeout(const Duration(milliseconds: 2500), onTimeout: () {});
+    }
     prepararElMovimiento(momentos, empate: empate, arma: arma, vivo: vivo, soloPunos: soloPunos);
     final List<Future<void>> faltan = [
       for (int k = 0; k < momentos.length; k++)
         ?_movimientosEnCamino[_claveDelMovimiento(momentos, k, empate, arma, vivo, soloPunos)],
-      // Las imágenes en 3D: decodificarlas lleva más que el movimiento.
-      if (AppPrefs.peleas3d)
-        Sprites3d.preparar(momentos, empate: empate, arma: arma, soloPunos: soloPunos)
-            .timeout(const Duration(milliseconds: 2500), onTimeout: () {}),
     ];
-    if (faltan.isEmpty) return Future<void>.value();
+    if (faltan.isEmpty) return;
     // En la web se calcula a trozos y tarda más: se espera algo más antes de
     // abrirlo sin él (sin él, se calcula de golpe y la pantalla se congela).
     return Future.wait(faltan)
         .then<void>((_) {})
-        .timeout(Duration(milliseconds: kIsWeb ? 1500 : (AppPrefs.peleas3d ? 2500 : 600)), onTimeout: () {});
+        .timeout(Duration(milliseconds: kIsWeb ? 1500 : 600), onTimeout: () {});
   }
 
   static final Map<String, _Movimiento> _movimientosHechos = {};
@@ -2324,11 +2328,33 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
   double _tAntes = 0;
 
   /// En 3D, la coreografía de cada momento (null: con el dibujo). Se decide
-  /// la primera vez que se ve cada uno: si sus imágenes no están, dibujo.
+  /// al empezar cada uno ([_empezar]): si sus imágenes no llegan, dibujo.
   final Map<int, _Coreo?> _coreos = {};
-  _Coreo? get _coreo => widget._calentando
-      ? null
-      : _coreos.putIfAbsent(_i, () => Sprites3d._lista(widget.momentos, _i, widget.empate, widget.arma, widget.soloPunos));
+  _Coreo? get _coreo => widget._calentando ? null : _coreos[_i];
+
+  /// Las imágenes en 3D del momento, antes de empezarlo: si faltan, espera a
+  /// que se decodifiquen (1,5 s como mucho) y vuelve a [_empezar]. Así, si
+  /// no llegan, el momento entero va con el dibujo, no la mitad.
+  bool _esperarAl3d(int vuelta) {
+    if (widget._calentando || !AppPrefs.peleas3d) return false;
+    final int i = _i;
+    _Coreo? listo() => Sprites3d._lista(widget.momentos, i, widget.empate, widget.arma, widget.soloPunos);
+    final Future<void> cargando = Sprites3d.alEmpezar(widget.momentos, i, widget.empate, widget.arma, widget.soloPunos);
+    final _Coreo? ya = listo();
+    // Ya está, o este momento va con el dibujo (una llave, el suelo).
+    if (ya != null ||
+        Sprites3d._hayDatos && Sprites3d._coreo(widget.momentos, i, widget.empate, widget.arma, widget.soloPunos) == null) {
+      _coreos[i] = ya;
+      return false;
+    }
+    _coreos.remove(i);
+    cargando.timeout(const Duration(milliseconds: 1500), onTimeout: () {}).whenComplete(() {
+      if (!mounted || vuelta != _vuelta || _i != i) return;
+      setState(() => _coreos[i] = listo());
+      if (!_quieto) _empezar(yaVisto: true);
+    });
+    return true;
+  }
 
   /// El guion del momento que se ve: el de la coreografía en 3D (con los
   /// golpes donde caen) o el del dibujo.
@@ -2384,6 +2410,8 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
     if (_quieto) {
       _c.stop();
       _c.value = 1;
+      // Quieto también se ve en 3D, si llegan sus imágenes.
+      _esperarAl3d(++_vuelta);
       if (_cierre == null) _cerrarEn(ResumenAnimado.esperaQuietoAlCerrarSolo);
     } else if (!_c.isAnimating && _c.value == 0) {
       _empezar();
@@ -2406,10 +2434,16 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
     WidgetsBinding.instance.scheduleFrame();
   }
 
-  void _empezar() {
+  void _empezar({bool yaVisto = false}) {
     _tAntes = 0;
     _pulso?.cancel();
     final int vuelta = ++_vuelta;
+    if (!yaVisto && _esperarAl3d(vuelta)) {
+      _c
+        ..stop()
+        ..value = 0;
+      return;
+    }
     _c.duration = Duration(milliseconds: _guion.ms);
     if (!ResumenAnimado.aMedioRitmo) {
       // A ritmo entero se mide cuánto tarda cada fotograma, por si no llega.
@@ -2504,6 +2538,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
   void _seguir() {
     if (_quieto) {
       _c.value = 1;
+      _esperarAl3d(++_vuelta);
       if (_i == widget.momentos.length - 1) _cerrarEn(ResumenAnimado.esperaQuietoAlCerrarSolo);
     } else {
       _empezar();
@@ -3216,6 +3251,9 @@ class _Fotograma {
   /// dibujados.
   final List<_Sprite3d> sprites;
 
+  /// Con el escenario renderizado (luchadores en 3D) en vez del dibujado.
+  final bool escenario3d;
+
   const _Fotograma({
     required this.seg,
     required this.lento,
@@ -3245,6 +3283,7 @@ class _Fotograma {
     required this.colorConfeti,
     required this.bullicio,
     this.sprites = const [],
+    this.escenario3d = false,
   });
 }
 
@@ -3307,13 +3346,21 @@ class _Escena extends CustomPainter {
     // Paralaje: el pabellón se mueve menos que la jaula cuando la cámara se
     // desplaza, y el público de delante, más.
     final Offset par = Offset(-f.foco.dx * u * f.zoom * 0.18, -(f.foco.dy + 0.45) * u * 0.12) + f.temblor * 0.35;
-    _fondo(canvas, s, sueloEnPantalla, par);
+    if (f.escenario3d) {
+      _Pintor3d.lejos(canvas, s, u, f.zoom, f.foco, f.temblor);
+    } else {
+      _fondo(canvas, s, sueloEnPantalla, par);
+    }
 
     canvas.save();
     canvas.translate(s.width / 2 + f.temblor.dx, s.height * 0.60 + f.temblor.dy);
     canvas.scale(f.zoom * u);
     canvas.translate(-f.foco.dx, -f.foco.dy);
-    _laJaulaEn(canvas, s);
+    if (f.escenario3d) {
+      _Pintor3d.jaula(canvas);
+    } else {
+      _laJaulaEn(canvas, s);
+    }
     if (f.sprites.isNotEmpty) {
       for (final _Sprite3d x in f.sprites) {
         _Pintor3d.sombra(canvas, x);
@@ -3374,6 +3421,9 @@ class _Escena extends CustomPainter {
 
   /// Lo que va por delante de la jaula: el público, la viñeta, los rayos, la
   /// cámara lenta, el fogonazo, el confeti y la cortinilla.
+  static final Paint _vineta = Paint();
+  static Size? _vinetaPara;
+
   void _loDeEncima(Canvas canvas, Size s) {
     final double u = _unidad(s);
     // El público de las primeras filas, a contraluz, por debajo del canto.
@@ -3382,16 +3432,17 @@ class _Escena extends CustomPainter {
 
     // Encima de todo: la viñeta, los rayos del rótulo, el fogonazo y el confeti.
     final Rect r = Offset.zero & s;
-    canvas.drawRect(
-      r,
-      Paint()
-        ..shader = RadialGradient(
-          center: const Alignment(0, 0.1),
-          radius: 0.95,
-          colors: [Colors.transparent, Colors.black.withValues(alpha: 0.6)],
-          stops: const [0.55, 1],
-        ).createShader(r),
-    );
+    // La viñeta se hace una vez por tamaño de pantalla, no en cada fotograma.
+    if (_vinetaPara != s) {
+      _vinetaPara = s;
+      _vineta.shader = RadialGradient(
+        center: const Alignment(0, 0.1),
+        radius: 0.95,
+        colors: [Colors.transparent, Colors.black.withValues(alpha: 0.6)],
+        stops: const [0.55, 1],
+      ).createShader(r);
+    }
+    canvas.drawRect(r, _vineta);
     if (f.rayos > 0) {
       canvas.save();
       final Offset c = Offset(s.width / 2, s.height * 0.13);

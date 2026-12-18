@@ -65,6 +65,10 @@ class _Pareja3d {
   /// golpe toque.
   final double desde, hueco;
   const _Pareja3d(this.golpe, this.impacto, this.reaccion, this.objetivo, this.desde, this.hueco, this.fuerza);
+
+  /// Un bloqueo o una esquiva: el golpe no entra. Empieza antes del golpe
+  /// (lo ve venir), desde el principio del clip.
+  bool get defensa => fuerza == 'bloqueo' || fuerza == 'esquiva';
 }
 
 /// Un clip en el atlas de un personaje: por fotograma, la página, el recorte y
@@ -75,6 +79,25 @@ class _Atlas3d {
   final Float32List f;
   _Atlas3d(this.fps, this.ppm, this.anclaX, this.anclaY, this.paginas, this.f);
   int get n => f.length ~/ 7;
+}
+
+/// Una capa del escenario renderizado: su imagen y dónde va en la escena
+/// (alturas de luchador, con el centro de la lona en el origen). Los
+/// rectángulos se hacen una vez: pintarla no crea nada.
+class _Capa3d {
+  final String pagina;
+  final Rect src, dst;
+  _Capa3d(this.pagina, double ancho, double alto, double ppm, double anclaX, double anclaY)
+      : src = Rect.fromLTWH(0, 0, ancho, alto),
+        dst = Rect.fromLTWH(-anclaX * _uPorMetro / ppm, -anclaY * _uPorMetro / ppm, ancho * _uPorMetro / ppm,
+            alto * _uPorMetro / ppm);
+
+  static _Capa3d? de(Object? j) {
+    if (j is! Map<String, dynamic>) return null;
+    final List<dynamic> a = j['ancla'] as List<dynamic>;
+    return _Capa3d(j['pagina'] as String, (j['ancho'] as num).toDouble(), (j['alto'] as num).toDouble(),
+        (j['ppm'] as num).toDouble(), (a[0] as num).toDouble(), (a[1] as num).toDouble());
+  }
 }
 
 (Map<String, dynamic>, Map<String, dynamic>) _decodificar3d((String, String) textos) =>
@@ -89,6 +112,14 @@ class Sprites3d {
   static Map<String, _Clip3d>? _clips;
   static List<_Pareja3d> _parejas = const [];
   static final Map<String, Map<String, _Atlas3d>> _atlas = {};
+
+  /// El escenario: la jaula con la lona y, detrás, el pabellón.
+  static _Capa3d? _jaula, _lejos;
+  static Set<String> get _paginasDelEscenario => {?_jaula?.pagina, ?_lejos?.pagina};
+
+  /// Las dos capas del escenario, decodificadas.
+  static bool get _escenarioListo =>
+      _jaula != null && _lejos != null && _imagenes.containsKey(_jaula!.pagina) && _imagenes.containsKey(_lejos!.pagina);
   static Future<void>? _leyendo;
 
   /// Las páginas decodificadas, la última usada al final.
@@ -96,8 +127,9 @@ class Sprites3d {
   static final Map<String, Future<void>> _enCamino = {};
   static int _bytes = 0;
 
-  /// Lo que puede ocupar lo decodificado mientras se pelea.
-  static const int _tope = 160 << 20;
+  /// Lo que puede ocupar lo decodificado sin que se use. Lo del momento que
+  /// se ve y el siguiente se queda siempre (cada uno, 50-200 MB).
+  static const int _tope = 64 << 20;
 
   static bool get _hayDatos => _clips != null && _atlas.isNotEmpty;
 
@@ -147,6 +179,9 @@ class Sprites3d {
               ], f);
             });
           });
+          final Map<String, dynamic>? esc = ind['escenario'] as Map<String, dynamic>?;
+          _jaula = _Capa3d.de(esc?['jaula']);
+          _lejos = _Capa3d.de(esc?['lejos']);
           _clips = clips;
         } catch (e) {
           // Sin los atlas (o con unos rotos), el dibujo de siempre.
@@ -323,18 +358,44 @@ class Sprites3d {
     return _hechas[clave] = c;
   }
 
-  /// Prepara los momentos en 3D: los datos, la coreografía y las imágenes.
+  /// Las páginas de los momentos [desde] a [desde] + [cuantos] - 1.
+  static Set<String> _paginasDe(List<MomentoClave> ms, int desde, int cuantos, bool empate, ArmaDeFinal? arma,
+      bool soloPunos) {
+    final Set<String> paginas = {};
+    for (int k = max(0, desde); k < min(ms.length, desde + cuantos); k++) {
+      paginas.addAll(_coreo(ms, k, empate, arma, soloPunos)?.paginas ?? const []);
+    }
+    return paginas;
+  }
+
+  /// Prepara los momentos en 3D: los datos, la coreografía y las imágenes del
+  /// primero (las de los demás, al llegar al anterior: [alEmpezar]). Todas a
+  /// la vez no caben en un móvil modesto.
   static Future<void> preparar(List<MomentoClave> ms, {bool empate = false, ArmaDeFinal? arma, bool soloPunos = false}) async {
     if (!AppPrefs.peleas3d) return;
     await _leerDatos();
     if (!_hayDatos) return;
-    final Set<String> paginas = {};
-    for (int k = 0; k < ms.length; k++) {
-      paginas.addAll(_coreo(ms, k, empate, arma, soloPunos)?.paginas ?? const []);
-    }
-    await _cargar(paginas);
-    _recortar(paginas);
+    await _cargar({..._paginasDelEscenario, ..._paginasDe(ms, 0, 1, empate, arma, soloPunos)});
   }
+
+  /// Al empezar el momento k: sus imágenes, ya; las del siguiente, mientras
+  /// se ve; las de antes, fuera si pasan del tope. Termina cuando están las
+  /// de k (enseguida si ya estaban).
+  static Future<void> alEmpezar(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, bool soloPunos) async {
+    if (!AppPrefs.peleas3d) return;
+    await _leerDatos();
+    if (!_hayDatos) return;
+    final Set<String> ahora = {..._paginasDelEscenario, ..._paginasDe(ms, k, 1, empate, arma, soloPunos)};
+    final Set<String> luego = _paginasDe(ms, k + 1, 1, empate, arma, soloPunos);
+    _recortar({...ahora, ...luego});
+    await _cargar(ahora);
+    _cargar(luego).ignore();
+  }
+
+  /// Si el momento k se verá en 3D (con los datos ya leídos; si no, no se sabe
+  /// aún y se dice que no).
+  static bool _en3d(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, bool soloPunos) =>
+      AppPrefs.peleas3d && _hayDatos && _coreo(ms, k, empate, arma, soloPunos) != null;
 
   /// La coreografía del momento si ya se puede pintar (datos e imágenes).
   static _Coreo? _lista(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, bool soloPunos) {
@@ -722,7 +783,11 @@ class _Coreografo {
                   ? ['caida', 'ko', 'fuerte']
                   : ['ko', 'caida', 'fuerte'])
               : ['caida', 'fuerte'])
-          : (e.fuerza >= 0.8 ? ['fuerte', 'leve'] : ['leve', 'fuerte']);
+          : [
+              // Uno de cada tres que no deciden, lo para o lo esquiva.
+              if (e.fuerza < 0.8 && azar.nextDouble() < 0.33) ...(azar.nextBool() ? ['bloqueo', 'esquiva'] : ['esquiva', 'bloqueo']),
+              ...(e.fuerza >= 0.8 ? ['fuerte', 'leve'] : ['leve', 'fuerte']),
+            ];
       final List<String> objetivos = objetivosDe(parte, decisivo);
       final Set<String> probados = {};
       for (int intento = 0; intento < 8; intento++) {
@@ -749,7 +814,11 @@ class _Coreografo {
     // La reacción entra dos fotogramas antes de su golpe, ya en el instante
     // del clip en que va a empezar a moverse (algunos, como el KO, tienen
     // medio segundo quieto al principio).
-    double antesDe(_Pareja3d p) => min(p.desde, 2 / 30);
+    // Una defensa, desde su principio.
+    double antesDe(_Pareja3d p) => p.defensa ? p.desde : min(p.desde, 2 / 30);
+    // Defenderse y que el siguiente golpe de la combinación entre cortaría
+    // la defensa a medias: solo golpes sueltos.
+    if (plan.imps.first.$2.first.defensa && plan.imps.length > 1) return false;
     final double antes0 = plan.imps.first.$2.map(antesDe).reduce(max);
     final double tPrimero = cg.imp[plan.imps.first.$1].t, tClave = cg.imp[plan.imps[plan.clave].$1].t;
     final double tUltimo = cg.imp[plan.imps.last.$1].t;
@@ -818,8 +887,14 @@ class _Coreografo {
         ..removeWhere((x) => x.$1 >= tImp - 1e-6)
         ..add((tImp, xQuiere));
       final bool clave = k == plan.clave;
-      golpes.add(_Golpe(tImp / total, e.parte, clave ? (decisivo ? 1 : e.fuerza) : (p.fuerza == 'leve' ? 0.4 : 0.7),
-          delActor: e.delActor));
+      // La esquiva no suena ni tiembla; el bloqueo, un golpe sordo en los guantes.
+      if (p.fuerza != 'esquiva') {
+        golpes.add(_Golpe(
+            tImp / total,
+            e.parte,
+            p.fuerza == 'bloqueo' ? 0.2 : (clave ? (decisivo ? 1 : e.fuerza) : (p.fuerza == 'leve' ? 0.4 : 0.7)),
+            delActor: e.delActor));
+      }
       comprobar.add({
         't': tImp,
         'delActor': e.delActor,
@@ -831,7 +906,7 @@ class _Coreografo {
         'impactoDelClip': im.t,
         'paso': k == 0 ? 0.0 : (xQuiere - xQs[k - 1]).abs(),
       });
-      donde.add(Offset((xQuiere + a.s * (im.h - 0.03)) * _uPorMetro, -im.z * _uPorMetro));
+      if (p.fuerza != 'esquiva') donde.add(Offset((xQuiere + a.s * (im.h - 0.03)) * _uPorMetro, -im.z * _uPorMetro));
     }
     final _Pareja3d ultima = elegidas.last;
     a.libre = tg0 + min(cg.dur, tUltimo + 0.4);
@@ -847,8 +922,10 @@ class _Coreografo {
       // En una caída, se levanta para acabar.
       if (momento.tipo == TipoDeMomento.caida && _hay('Getting Up')) {
         final double dur = _clips['Getting Up']!.dur;
-        final double tArriba = max(tSuelo + 0.7, total - dur - 0.15);
-        if (tArriba < total - 0.6) {
+        // Un respiro en el suelo y arriba; si no da tiempo a levantarse del
+        // todo, el momento acaba con él a medio levantar.
+        final double tArriba = max(tSuelo + 0.45, total - dur - 0.15);
+        if (tArriba < total - 0.9) {
           poner(d, 'Getting Up', tArriba);
           d.libre = tArriba + dur;
         }
@@ -1010,6 +1087,28 @@ class _Pintor3d {
     canvas.restore();
   }
 
+  /// El pabellón, detrás de todo: se mueve menos que la jaula con la cámara
+  /// (está lejos) y tiembla menos.
+  static void lejos(Canvas canvas, Size s, double u, double zoom, Offset foco, Offset temblor) {
+    final _Capa3d? c = Sprites3d._lejos;
+    final ui.Image? im = c == null ? null : Sprites3d._imagenes[c.pagina];
+    if (c == null || im == null) return;
+    canvas.save();
+    canvas.translate(s.width / 2 + temblor.dx * 0.35, s.height * 0.60 + temblor.dy * 0.35);
+    canvas.scale((1 + (zoom - 1) * 0.5) * u);
+    canvas.translate(-foco.dx * 0.8, 0.45 - (foco.dy + 0.45) * 0.8);
+    canvas.drawImageRect(im, c.src, c.dst, _paint);
+    canvas.restore();
+  }
+
+  /// La lona y la jaula, con la escena (en sus coordenadas).
+  static void jaula(Canvas canvas) {
+    final _Capa3d? c = Sprites3d._jaula;
+    final ui.Image? im = c == null ? null : Sprites3d._imagenes[c.pagina];
+    if (c == null || im == null) return;
+    canvas.drawImageRect(im, c.src, c.dst, _paint);
+  }
+
   static void sombra(Canvas canvas, _Sprite3d s) {
     // De pie, una sombra corta y oscura; tumbado, larga.
     final double tumbado = ((0.9 - s.altura) / 0.6).clamp(0.0, 1.0);
@@ -1071,10 +1170,26 @@ extension _En3d on _ResumenAnimadoState {
       empujon = 0;
     }
     final (double zoomGuion, Offset focoGuion) = g.camara(t);
-    final double zoom = zoomGuion * (1 + 0.05 * empujon);
+    // La cámara del guion apunta a donde se mueven los dibujados; en 3D los
+    // luchadores acaban en otro sitio (un KO cae metro y medio atrás). Mira
+    // entre los dos y se abre si no caben.
+    double zoomPlano = zoomGuion;
+    Offset focoPlano = focoGuion;
+    if (sa != null && sr != null) {
+      final double a = espejo ? -sa.cadera : sa.cadera, r = espejo ? -sr.cadera : sr.cadera;
+      final double medio = (a + r) / 2;
+      focoPlano = Offset(medio * 0.8 + focoGuion.dx * 0.2, focoGuion.dy);
+      final Size? escena = _Escena._ultimaEscena;
+      if (escena != null) {
+        final double ancho = escena.width / _Escena._unidad(escena);
+        // Las caderas y, a cada lado, lo que ocupa uno tumbado (casi su altura).
+        zoomPlano = min(zoomGuion, max(0.72, ancho / ((a - r).abs() + 1.7)));
+      }
+    }
+    final double zoom = zoomPlano * (1 + 0.05 * empujon);
     final Offset foco = _quieto
-        ? focoGuion
-        : focoGuion + Offset(sin(seg * 0.9) * 0.006, cos(seg * 0.7) * 0.004) / zoomGuion;
+        ? focoPlano
+        : focoPlano + Offset(sin(seg * 0.9) * 0.006, cos(seg * 0.7) * 0.004) / zoomPlano;
     final double segRotulo = (real - g.realDe(g.tRotulo)) * g.ms / 1000;
     final bool ganasTu = !_actuaElRival && !(_m.tipo == TipoDeMomento.decision && widget.empate);
     final bool esFinal = g.grande;
@@ -1107,6 +1222,7 @@ extension _En3d on _ResumenAnimadoState {
       confeti: esFinal && ganasTu && segRotulo >= 0 ? (_quieto ? 1.2 : segRotulo) : -1,
       colorConfeti: _colorDelActor,
       bullicio: esFinal && segRotulo >= 0 ? 1 : (temblor / 9).clamp(0.0, 1.0),
+      escenario3d: Sprites3d._escenarioListo,
       sprites: [
         // El de atrás primero.
         if (c.receptorDelante) ...[?sa, ?sr] else ...[?sr, ?sa],
