@@ -1,7 +1,8 @@
 # Luchadores en 3D (sprites renderizados en Blender)
 
-Los momentos de la pelea pueden verse con luchadores renderizados en 3D en vez
-del dibujo (Ajustes → "Luchadores en 3D", apagado por defecto). El juego no
+Los momentos de la pelea se ven con luchadores renderizados en 3D (lo de
+salida) o con el dibujo de siempre: cada jugador lo elige en Ajustes →
+"Momentos de la pelea" (`AppPrefs.peleas3d`). El juego no
 lleva ningún motor 3D: cada animación se renderiza aquí una vez, de lado y con
 fondo transparente, y el juego pinta los fotogramas (atlas WebP) con la misma
 cámara y efectos del dibujo (`lib/widgets/resumen_3d.dart`, parte de
@@ -27,12 +28,14 @@ COMUN="--blend handoff/handoff/modelo/lean.blend --ayudas handoff/handoff/script
        --animaciones C:/Users/JUANM/OneDrive/Escritorio/Animaciones
        --impactos handoff/handoff/datos/catalogo_impactos.json --clips tool/sprites3d/clips.txt"
 
-# 1. Medir los huesos de cada clip a 30 fps (sin renderizar, ~25 s).
+# 1. Medir los huesos de cada clip a 30 fps (sin renderizar, ~25 s): hacia
+#    delante, arriba y de lado (el lado dice si un golpe es un gancho y hacia
+#    dónde se va la cabeza en cada reacción).
 $B -b --factory-startup -P tool/sprites3d/render.py -- $COMUN \
    --salida build/sprites3d/lote --medir build/sprites3d/medidas.json
 
-# 2. Medir las parejas golpe-reacción (y golpe-defensa) y quedarse con las
-#    que cuadran.
+# 2. Medir las parejas golpe-reacción (y golpe-defensa), quedarse con las
+#    que cuadran y darle a cada una su afinidad (0-2) con ese tipo de golpe.
 python tool/sprites3d/coreografia.py build/sprites3d/medidas.json \
    handoff/handoff/datos/tabla.csv assets/sprites3d/coreografia.json \
    --informe tool/sprites3d/parejas.md
@@ -49,11 +52,13 @@ $B -b --factory-startup -P tool/sprites3d/render.py -- $COMUN --personajes A,B \
 $B -b --factory-startup -P tool/sprites3d/render.py -- $COMUN --personajes A,B \
    --clips build/sprites3d/clips_15.txt --salida build/sprites3d/lote --paso 2 --muestras 16
 
-# 5. El escenario (~2 minutos a 64 muestras).
+# 5. El escenario (unos 20 s a 64 muestras).
 $B -b --factory-startup -P tool/sprites3d/escenario.py -- --salida build/sprites3d/escenario \
-   --fuente assets/fonts/Oswald-Bold.ttf --muestras 64
+   --fuente assets/fonts/Oswald-Bold.ttf --muestras 64 --ancho 7.2 --abajo -2.4 --arriba 5.0
 
 # 6. Empaquetar en atlas para el juego (el render a 30 manda sobre el de 15).
+#    Los derribos se quedan con un fotograma de cada dos y el WebP va a
+#    calidad 78: unos 73 MB los dos luchadores con el escenario.
 python tool/sprites3d/empaquetar.py build/sprites3d/lote build/sprites3d/lote30 \
    --salida assets/sprites3d --alto-luchador 420 \
    --clips build/sprites3d/clips_15.txt build/sprites3d/clips_30.txt \
@@ -62,7 +67,8 @@ python tool/sprites3d/empaquetar.py build/sprites3d/lote build/sprites3d/lote30 
 
 Después, `flutter test test/peleas_3d_test.dart`: comprueba en todos los
 momentos que cada golpe llega en su fotograma, que la reacción empieza en el
-suyo y que los dos están a la distancia medida (1 cm de margen).
+suyo, que los dos están a la distancia medida (1 cm de margen), que nadie cae
+encima del otro y que casi todos los golpes llevan la reacción de su tipo.
 
 ## Qué hay en cada archivo
 
@@ -70,12 +76,18 @@ suyo y que los dos están a la distancia medida (1 cm de margen).
   `Nombre @ 1-90` (solo esos fotogramas: los bailes enteros duran 8-11 s) y
   `= derribo | Atacante | Víctima | -1.40` (una pareja con la misma cámara).
 - `render.py`: el render por lotes (Eevee o Cycles), y con `--medir`, los huesos.
+  Las mallas del modelo se enganchan al esqueleto al abrirlo: sin eso, el
+  atacante del derribo (girado 180° y a 1,40 m) salía estirado en arcos.
 - `coreografia.py`: la medida de las parejas. Su informe, `parejas.md`.
 - `repartir.py`: qué clip va a 15 y cuál a 30 fps, y dónde se corta.
 - `escenario.py`: el pabellón y la jaula en dos capas: `lejos` (público,
   focos, pantallas; se desenfoca al empaquetar y se mueve menos con la cámara)
-  y `jaula` (lona, postes, reja, con fondo transparente). En la lona, solo
-  BESTAR: ninguna marca real.
+  y `jaula` (lona, postes, reja, con fondo transparente), con una cámara en
+  perspectiva a 11 m que en el plano de los luchadores mide como la suya: la
+  reja del fondo sale más pequeña, como de verdad. Reja de 1,75 m. Marcas: BESTAR
+  (lona, faldón y la lona roja del fondo) y los patrocinadores inventados del
+  juego (`kMarcasDePeleadores`, `kMarcasDeGimnasio`) en las lonas de la reja y
+  en la lona; ninguna real, ni bebidas ni suplementos.
 - `empaquetar.py`: los atlas (páginas de 2048×2048 como mucho, cada fotograma
   recortado a lo suyo), el escenario y `indice.json`.
 
@@ -103,12 +115,23 @@ reacción:
    si los cuerpos se meten uno en otro.
 
 En las combinaciones (varios golpes en un clip), cada golpe lleva su reacción y
-el que pega se ajusta entre golpe y golpe como mucho 40 cm (un paso).
+el que pega se ajusta entre golpe y golpe como mucho 28 cm (medio paso).
+
+Cada golpe tiene su tipo (directo, gancho, uppercut, codo, rodilla, patada
+alta, media o baja) y cada reacción su afinidad con él: un gancho echa la
+cabeza hacia su lado, un uppercut hacia arriba, una patada alta o un codo dan
+una reacción grande, una rodilla dobla por el estómago, una patada baja hace
+ceder la pierna. Se elige primero la más afín y sin repetir la de antes.
+
+Al elegir, manda el arma: un KO de rodilla acaba con una rodilla, uno de gancho
+con un gancho. Nadie cae encima del otro: quien cae tumbado queda como poco a
+40 cm de la cadera del que pega; quien cae de rodillas, a 15.
 
 Las defensas se miden igual: en el bloqueo el golpe da en los guantes cuando la
 cabeza empieza a irse; en la esquiva pasa por encima de la coronilla cuando
 está más baja. Empiezan antes del golpe (se ve venir). Uno de cada tres golpes
-que no deciden se para o se esquiva, siempre golpes sueltos.
+que no deciden se para o se esquiva, siempre golpes sueltos y solo los que la
+defensa tiene medidos (golpes a la cara): si no, el golpe entra limpio.
 
 ## Lo que no está
 
@@ -122,4 +145,8 @@ que no deciden se para o se esquiva, siempre golpes sueltos.
   B, calzona roja y piel más oscura). El rival es el que viste su color. Las
   capas de pelo, barba, tatuajes y el tinte de la calzona según
   `lib/aspecto.dart` están por hacer: cada capa multiplica los fotogramas.
+- El KO de patada baja acaba con un golpe al cuerpo y el que recibe cae de
+  rodillas: no hay ninguna caída medida por una patada a la pierna.
 - Medido solo en el emulador y en Windows; falta un móvil de gama baja real.
+  En el emulador el 3D va algo más fluido que el dibujo (26 ms por fotograma
+  frente a 31) y los dos tienen los mismos tirones, que son del emulador.
