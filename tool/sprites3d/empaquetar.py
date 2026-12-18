@@ -27,8 +27,9 @@ Deja en la salida <personaje>_<clip>_<página>.webp y indice.json:
      "f": [[página, x, y, ancho, alto, dx, dy], ...]   (dx, dy: dónde va el
           recorte respecto a la esquina del clip),
   }}},
-   "escenario": {"jaula": {"pagina": "escenario_jaula.webp", "ppm": ..., "ancho": ..., "alto": ...,
-                           "ancla": [x, y] (el centro de la lona)}, "lejos": {...}}}
+   "escenario": {"jaula": {"ppm": ..., "alto": ..., "ancla": [x, y] (el centro de la lona),
+                           "trozos": [["escenario_jaula_0.webp", x, ancho], ...]}, "lejos": {...}}}
+(el escenario va en tiras verticales de --tope de ancho como mucho).
 Todo en píxeles del atlas, con el luchador mirando a la derecha.
 """
 import argparse
@@ -184,13 +185,21 @@ if A.escenario:
             caja = im.getchannel('A').point(lambda a: 255 if a > 3 else 0).getbbox()
             im = im.crop(caja)
             ax, ay = ax - caja[0], ay - caja[1]
-        nombre = 'escenario_%s.webp' % capa
-        im.save(os.path.join(A.salida, nombre), 'WEBP', quality=84 if capa == 'lejos' else 88, alpha_quality=90, method=6)
-        indice['escenario'][capa] = {'pagina': nombre, 'ppm': e['px_por_metro'], 'ancho': im.width, 'alto': im.height,
-                                     'ancla': [round(ax, 1), round(ay, 1)]}
-        total_kb += os.path.getsize(os.path.join(A.salida, nombre)) / 1024
+        # En tiras iguales de --tope de ancho como mucho (más ancho no va en
+        # todas las GPU).
+        n = -(-im.width // A.tope)
+        trozos = []
+        for k in range(n):
+            x0, x1 = im.width * k // n, im.width * (k + 1) // n
+            nombre = 'escenario_%s_%d.webp' % (capa, k)
+            im.crop((x0, 0, x1, im.height)).save(os.path.join(A.salida, nombre), 'WEBP',
+                                                 quality=84 if capa == 'lejos' else 88, alpha_quality=90, method=6)
+            trozos.append([nombre, x0, x1 - x0])
+            total_kb += os.path.getsize(os.path.join(A.salida, nombre)) / 1024
         total_mb += im.width * im.height * 4 / 1e6
-        print('escenario %s %dx%d' % (capa, im.width, im.height), flush=True)
+        indice['escenario'][capa] = {'ppm': e['px_por_metro'], 'alto': im.height, 'ancla': [round(ax, 1), round(ay, 1)],
+                                     'trozos': trozos}
+        print('escenario %s %dx%d en %d tira(s)' % (capa, im.width, im.height, n), flush=True)
 
 json.dump(indice, open(os.path.join(A.salida, 'indice.json'), 'w', encoding='utf-8'), ensure_ascii=False,
           separators=(',', ':'))

@@ -37,21 +37,43 @@ class _Impacto3d {
 class _Clip3d {
   final String nombre;
   final double dur;
-  final Float32List cad;
+  final Float32List cad, cab;
   final double? suelo;
   final List<_Impacto3d> imp;
-  _Clip3d(this.nombre, this.dur, this.cad, this.suelo, this.imp);
+  _Clip3d(this.nombre, this.dur, this.cad, this.cab, this.suelo, this.imp);
 
-  double cadH(double t) => _en(t, 0);
-  double cadZ(double t) => _en(t, 1);
+  /// De coreografia.json (centímetros a 30 fps).
+  factory _Clip3d.de(String nombre, Map<String, dynamic> c) {
+    Float32List metros(Object? l) {
+      final List<dynamic> pts = l as List<dynamic>? ?? const [];
+      final Float32List m = Float32List(pts.length * 2);
+      for (int i = 0; i < pts.length; i++) {
+        final List<dynamic> p = pts[i] as List<dynamic>;
+        m[i * 2] = (p[0] as num) / 100;
+        m[i * 2 + 1] = (p[1] as num) / 100;
+      }
+      return m;
+    }
 
-  double _en(double t, int k) {
-    final int n = cad.length ~/ 2;
+    return _Clip3d(nombre, (c['dur'] as num).toDouble(), metros(c['cad']), metros(c['cab']),
+        (c['suelo'] as num?)?.toDouble(), [
+      for (final x in (c['imp'] as List<dynamic>? ?? const []))
+        _Impacto3d((x['t'] as num).toDouble(), x['m'] as String, x['o'] as String, (x['h'] as num).toDouble(),
+            (x['z'] as num).toDouble()),
+    ]);
+  }
+
+  double cadH(double t) => _en(cad, t, 0);
+  double cadZ(double t) => _en(cad, t, 1);
+  double cabH(double t) => cab.isEmpty ? cadH(t) : _en(cab, t, 0);
+
+  static double _en(Float32List l, double t, int k) {
+    final int n = l.length ~/ 2;
     final double f = (t * 30).clamp(0.0, (n - 1).toDouble());
     final int i = f.floor();
     final int j = min(i + 1, n - 1);
     final double w = f - i;
-    return cad[i * 2 + k] * (1 - w) + cad[j * 2 + k] * w;
+    return l[i * 2 + k] * (1 - w) + l[j * 2 + k] * w;
   }
 }
 
@@ -81,22 +103,41 @@ class _Atlas3d {
   int get n => f.length ~/ 7;
 }
 
-/// Una capa del escenario renderizado: su imagen y dónde va en la escena
-/// (alturas de luchador, con el centro de la lona en el origen). Los
-/// rectángulos se hacen una vez: pintarla no crea nada.
+/// Una capa del escenario renderizado: sus tiras (cada una, una imagen de
+/// 2048 px de ancho como mucho) y dónde va cada una en la escena (alturas de
+/// luchador, con el centro de la lona en el origen). Los rectángulos se hacen
+/// una vez: pintarla no crea nada.
 class _Capa3d {
-  final String pagina;
-  final Rect src, dst;
-  _Capa3d(this.pagina, double ancho, double alto, double ppm, double anclaX, double anclaY)
-      : src = Rect.fromLTWH(0, 0, ancho, alto),
-        dst = Rect.fromLTWH(-anclaX * _uPorMetro / ppm, -anclaY * _uPorMetro / ppm, ancho * _uPorMetro / ppm,
-            alto * _uPorMetro / ppm);
+  final List<String> paginas;
+  final List<Rect> src, dst;
+
+  /// Lo que ocupa entera.
+  final Rect caja;
+  _Capa3d(this.paginas, this.src, this.dst) : caja = dst.reduce((a, b) => a.expandToInclude(b));
 
   static _Capa3d? de(Object? j) {
     if (j is! Map<String, dynamic>) return null;
     final List<dynamic> a = j['ancla'] as List<dynamic>;
-    return _Capa3d(j['pagina'] as String, (j['ancho'] as num).toDouble(), (j['alto'] as num).toDouble(),
-        (j['ppm'] as num).toDouble(), (a[0] as num).toDouble(), (a[1] as num).toDouble());
+    final double esc = _uPorMetro / (j['ppm'] as num).toDouble(), alto = (j['alto'] as num).toDouble();
+    final double ax = (a[0] as num).toDouble(), ay = (a[1] as num).toDouble();
+    final List<String> paginas = [];
+    final List<Rect> src = [], dst = [];
+    for (final t in j['trozos'] as List<dynamic>) {
+      final double x = (t[1] as num).toDouble(), w = (t[2] as num).toDouble();
+      paginas.add(t[0] as String);
+      src.add(Rect.fromLTWH(0, 0, w, alto));
+      dst.add(Rect.fromLTWH((x - ax) * esc, -ay * esc, w * esc, alto * esc));
+    }
+    return paginas.isEmpty ? null : _Capa3d(paginas, src, dst);
+  }
+
+  bool get lista => paginas.every(Sprites3d._imagenes.containsKey);
+
+  void pintar(Canvas canvas, Paint paint) {
+    for (int i = 0; i < paginas.length; i++) {
+      final ui.Image? im = Sprites3d._imagenes[paginas[i]];
+      if (im != null) canvas.drawImageRect(im, src[i], dst[i], paint);
+    }
   }
 }
 
@@ -115,11 +156,10 @@ class Sprites3d {
 
   /// El escenario: la jaula con la lona y, detrás, el pabellón.
   static _Capa3d? _jaula, _lejos;
-  static Set<String> get _paginasDelEscenario => {?_jaula?.pagina, ?_lejos?.pagina};
+  static Set<String> get _paginasDelEscenario => {...?_jaula?.paginas, ...?_lejos?.paginas};
 
   /// Las dos capas del escenario, decodificadas.
-  static bool get _escenarioListo =>
-      _jaula != null && _lejos != null && _imagenes.containsKey(_jaula!.pagina) && _imagenes.containsKey(_lejos!.pagina);
+  static bool get _escenarioListo => (_jaula?.lista ?? false) && (_lejos?.lista ?? false);
   static Future<void>? _leyendo;
 
   /// Las páginas decodificadas, la última usada al final.
@@ -141,19 +181,7 @@ class Sprites3d {
               kIsWeb ? _decodificar3d((a, b)) : await compute(_decodificar3d, (a, b));
           final Map<String, _Clip3d> clips = {};
           (cor['clips'] as Map<String, dynamic>).forEach((nombre, v) {
-            final Map<String, dynamic> c = v as Map<String, dynamic>;
-            final List<dynamic> cad = c['cad'] as List<dynamic>;
-            final Float32List l = Float32List(cad.length * 2);
-            for (int i = 0; i < cad.length; i++) {
-              final List<dynamic> p = cad[i] as List<dynamic>;
-              l[i * 2] = (p[0] as num) / 100;
-              l[i * 2 + 1] = (p[1] as num) / 100;
-            }
-            clips[nombre] = _Clip3d(nombre, (c['dur'] as num).toDouble(), l, (c['suelo'] as num?)?.toDouble(), [
-              for (final x in (c['imp'] as List<dynamic>? ?? const []))
-                _Impacto3d((x['t'] as num).toDouble(), x['m'] as String, x['o'] as String, (x['h'] as num).toDouble(),
-                    (x['z'] as num).toDouble()),
-            ]);
+            clips[nombre] = _Clip3d.de(nombre, v as Map<String, dynamic>);
           });
           _parejas = [
             for (final x in cor['parejas'] as List<dynamic>)
@@ -253,20 +281,7 @@ class Sprites3d {
     final Map<String, dynamic> cor = jsonDecode(coreografia) as Map<String, dynamic>;
     _clips = {
       for (final MapEntry<String, dynamic> e in (cor['clips'] as Map<String, dynamic>).entries)
-        e.key: () {
-          final Map<String, dynamic> c = e.value as Map<String, dynamic>;
-          final List<dynamic> cad = c['cad'] as List<dynamic>;
-          final Float32List l = Float32List(cad.length * 2);
-          for (int i = 0; i < cad.length; i++) {
-            l[i * 2] = ((cad[i] as List<dynamic>)[0] as num) / 100;
-            l[i * 2 + 1] = ((cad[i] as List<dynamic>)[1] as num) / 100;
-          }
-          return _Clip3d(e.key, (c['dur'] as num).toDouble(), l, (c['suelo'] as num?)?.toDouble(), [
-            for (final x in (c['imp'] as List<dynamic>? ?? const []))
-              _Impacto3d((x['t'] as num).toDouble(), x['m'] as String, x['o'] as String, (x['h'] as num).toDouble(),
-                  (x['z'] as num).toDouble()),
-          ]);
-        }(),
+        e.key: _Clip3d.de(e.key, e.value as Map<String, dynamic>),
     };
     _parejas = [
       for (final x in cor['parejas'] as List<dynamic>)
@@ -925,13 +940,19 @@ class _Coreografo {
       }
       // En una caída, se levanta para acabar.
       if (momento.tipo == TipoDeMomento.caida && _hay('Getting Up')) {
-        final double dur = _clips['Getting Up']!.dur;
-        // Un respiro en el suelo y arriba; si no da tiempo a levantarse del
-        // todo, el momento acaba con él a medio levantar.
-        final double tArriba = max(tSuelo + 0.45, total - dur - 0.15);
-        if (tArriba < total - 0.9) {
-          poner(d, 'Getting Up', tArriba);
-          d.libre = tArriba + dur;
+        final _Clip3d gu = _clips['Getting Up']!;
+        // El clip empieza tumbado y quieto: se entra justo antes de que la
+        // cadera empiece a subir. Un respiro en la lona y arriba; si no da
+        // tiempo a levantarse del todo, acaba a medio levantar.
+        double c0 = 0;
+        while (c0 < gu.dur - 0.5 && gu.cadZ(c0) < gu.cadZ(0) + 0.03) {
+          c0 += 1 / 30;
+        }
+        c0 = max(0, c0 - 0.1);
+        final double tArriba = max(tSuelo + 0.25, total - (gu.dur - c0) - 0.15);
+        if (tArriba < total - 0.5) {
+          poner(d, 'Getting Up', tArriba, c0: c0);
+          d.libre = tArriba + gu.dur - c0;
         }
       }
     }
@@ -1064,10 +1085,11 @@ class _Sprite3d {
   final double x, escala, dx, dy;
   final bool espejo;
 
-  /// Su cadera (para la sombra) y lo alta que está.
-  final double cadera, altura;
+  /// Su cadera (para la sombra), lo alta que está y dónde tiene la cabeza
+  /// (para la cámara).
+  final double cadera, altura, cabeza;
   const _Sprite3d(this.imagen, this.sx, this.sy, this.sw, this.sh, this.x, this.escala, this.dx, this.dy, this.espejo,
-      this.cadera, this.altura);
+      this.cadera, this.altura, this.cabeza);
 }
 
 class _Pintor3d {
@@ -1095,22 +1117,49 @@ class _Pintor3d {
   /// (está lejos) y tiembla menos.
   static void lejos(Canvas canvas, Size s, double u, double zoom, Offset foco, Offset temblor) {
     final _Capa3d? c = Sprites3d._lejos;
-    final ui.Image? im = c == null ? null : Sprites3d._imagenes[c.pagina];
-    if (c == null || im == null) return;
+    if (c == null) return;
     canvas.save();
     canvas.translate(s.width / 2 + temblor.dx * 0.35, s.height * 0.60 + temblor.dy * 0.35);
-    canvas.scale((1 + (zoom - 1) * 0.5) * u);
-    canvas.translate(-foco.dx * 0.8, 0.45 - (foco.dy + 0.45) * 0.8);
-    canvas.drawImageRect(im, c.src, c.dst, _paint);
+    canvas.scale(_zoomLejos(zoom) * u);
+    canvas.translate(-foco.dx * _lejosX, -_focoLejosY(foco.dy));
+    c.pintar(canvas, _paintEscenario);
     canvas.restore();
   }
 
+  /// Cómo sigue el pabellón a la cámara: se acerca la mitad y se desplaza
+  /// un 80 %.
+  static double _zoomLejos(double zoom) => 1 + (zoom - 1) * 0.5;
+  static const double _lejosX = 0.8;
+  static double _focoLejosY(double fy) => (fy + 0.45) * _lejosX - 0.45;
+
   /// La lona y la jaula, con la escena (en sus coordenadas).
-  static void jaula(Canvas canvas) {
-    final _Capa3d? c = Sprites3d._jaula;
-    final ui.Image? im = c == null ? null : Sprites3d._imagenes[c.pagina];
-    if (c == null || im == null) return;
-    canvas.drawImageRect(im, c.src, c.dst, _paint);
+  static void jaula(Canvas canvas) => Sprites3d._jaula?.pintar(canvas, _paintEscenario);
+
+  /// Sin suavizar los bordes: las tiras se tocan sin raya entre ellas.
+  static final Paint _paintEscenario = Paint()
+    ..filterQuality = FilterQuality.low
+    ..isAntiAlias = false;
+
+  /// El zoom y el foco más cercanos a los pedidos con los que no se ve nada
+  /// fuera del escenario (con un 3 % de margen para el temblor).
+  static (double, Offset) encuadrar(Size s, double zoom, Offset foco) {
+    final _Capa3d? j = Sprites3d._jaula, l = Sprites3d._lejos;
+    if (j == null || l == null || s.isEmpty) return (zoom, foco);
+    final double u = _Escena._unidad(s) / 1.03;
+    double z = zoom;
+    for (int i = 0; i < 16; i++) {
+      final double zl = _zoomLejos(z);
+      final double mx = s.width / (2 * u * z), abajo = 0.4 * s.height / (u * z);
+      final double mxl = s.width / (2 * u * zl), arribaL = 0.6 * s.height / (u * zl), abajoL = 0.4 * s.height / (u * zl);
+      // Arriba, la jaula es transparente: manda el pabellón.
+      final double x0 = max(j.caja.left + mx, (l.caja.left + mxl) / _lejosX);
+      final double x1 = min(j.caja.right - mx, (l.caja.right - mxl) / _lejosX);
+      final double y0 = (l.caja.top + arribaL + 0.45) / _lejosX - 0.45;
+      final double y1 = min(j.caja.bottom - abajo, (l.caja.bottom - abajoL + 0.45) / _lejosX - 0.45);
+      if (x0 <= x1 && y0 <= y1) return (z, Offset(foco.dx.clamp(x0, x1), foco.dy.clamp(y0, y1)));
+      z *= 1.05;
+    }
+    return (z, foco);
   }
 
   static void sombra(Canvas canvas, _Sprite3d s) {
@@ -1141,7 +1190,7 @@ extension _En3d on _ResumenAnimadoState {
     final bool espejo = tr.espejo != espejoEscena;
     final double cad = (tr.xEn(t) + tr.signo * c.cadH(ct)) * _uPorMetro * ex;
     return _Sprite3d(im, a.f[o + 1], a.f[o + 2], a.f[o + 3], a.f[o + 4], xAncla, esc, (a.f[o + 5] - a.anclaX) * esc,
-        (a.f[o + 6] - a.anclaY) * esc, espejo, cad, c.cadZ(ct));
+        (a.f[o + 6] - a.anclaY) * esc, espejo, cad, c.cadZ(ct), (tr.xEn(t) + tr.signo * c.cabH(ct)) * _uPorMetro * ex);
   }
 
   /// Como `_fotograma`, con los luchadores en 3D.
@@ -1180,20 +1229,26 @@ extension _En3d on _ResumenAnimadoState {
     double zoomPlano = zoomGuion;
     Offset focoPlano = focoGuion;
     if (sa != null && sr != null) {
-      final double a = espejo ? -sa.cadera : sa.cadera, r = espejo ? -sr.cadera : sr.cadera;
-      final double medio = (a + r) / 2;
-      focoPlano = Offset(medio * 0.8 + focoGuion.dx * 0.2, focoGuion.dy);
+      // De la cabeza o la cadera más a la izquierda a la más a la derecha,
+      // con lo que asoman brazos y piernas.
+      final double izq = min(min(sa.cadera, sa.cabeza), min(sr.cadera, sr.cabeza)) - 0.28;
+      final double der = max(max(sa.cadera, sa.cabeza), max(sr.cadera, sr.cabeza)) + 0.28;
+      final double medio = (izq + der) / 2 * (espejo ? -1 : 1);
+      focoPlano = Offset(medio * 0.85 + focoGuion.dx * 0.15, focoGuion.dy);
       final Size? escena = _Escena._ultimaEscena;
       if (escena != null) {
         final double ancho = escena.width / _Escena._unidad(escena);
-        // Las caderas y, a cada lado, lo que ocupa uno tumbado (casi su altura).
-        zoomPlano = min(zoomGuion, max(0.72, ancho / ((a - r).abs() + 1.7)));
+        zoomPlano = min(zoomGuion, max(0.72, ancho / (der - izq)));
       }
     }
-    final double zoom = zoomPlano * (1 + 0.05 * empujon);
-    final Offset foco = _quieto
-        ? focoPlano
-        : focoPlano + Offset(sin(seg * 0.9) * 0.006, cos(seg * 0.7) * 0.004) / zoomPlano;
+    // Sin salirse del escenario renderizado.
+    final Size? escena = _Escena._ultimaEscena;
+    final (double zoom, Offset foco) = escena == null || !Sprites3d._escenarioListo
+        ? (zoomPlano * (1 + 0.05 * empujon), focoPlano)
+        : _Pintor3d.encuadrar(
+            escena,
+            zoomPlano * (1 + 0.05 * empujon),
+            _quieto ? focoPlano : focoPlano + Offset(sin(seg * 0.9) * 0.006, cos(seg * 0.7) * 0.004) / zoomPlano);
     final double segRotulo = (real - g.realDe(g.tRotulo)) * g.ms / 1000;
     final bool ganasTu = !_actuaElRival && !(_m.tipo == TipoDeMomento.decision && widget.empate);
     final bool esFinal = g.grande;
