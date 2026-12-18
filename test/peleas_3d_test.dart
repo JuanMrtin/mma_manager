@@ -50,7 +50,8 @@ void main() {
               // En una combinación, el que pega no se desliza más de un paso corto entre golpe y golpe.
               expect(g['paso']! as double, lessThanOrEqualTo(0.33), reason: '$quien: se desliza ${g['paso']} m');
               // Quien recibe no se le echa encima a quien pega (un KO no le atraviesa).
-              expect(g['cerca']! as double, greaterThanOrEqualTo(0.40 - 1e-9), reason: '$quien: llega a ${g['cerca']} m');
+              expect(g['cerca']! as double, greaterThanOrEqualTo((g['minimo']! as double) - 1e-9),
+                  reason: '$quien: llega a ${g['cerca']} m');
             }
           }
         }

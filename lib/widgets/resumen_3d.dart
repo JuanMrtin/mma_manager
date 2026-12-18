@@ -672,11 +672,22 @@ class _Coreografo {
 
   /// Si el que recibe, al reaccionar, se le echa encima al que pega: un KO que
   /// cae hacia delante, la cabeza o la cadera a menos de 40 cm de la cadera
-  /// del otro. Esa pareja no se usa: que caiga donde no hay nadie.
-  bool atraviesa(_Pareja3d p) {
+  /// del otro. Esa pareja no se usa: que caiga donde no hay nadie. Quien se
+  /// queda de rodillas (el hígado, un rodillazo) puede acabar a sus pies, a
+  /// 15 cm: no le atraviesa, se dobla delante de él.
+  bool atraviesa(_Pareja3d p) => cercania(p) < minimoDe(p);
+
+  /// Lo más cerca que llega quien recibe (cabeza o cadera) a la cadera de
+  /// quien pega, en metros.
+  double cercania(_Pareja3d p) {
     final _Clip3d? cr = _clips[p.reaccion], cg = _clips[p.golpe];
-    if (cr == null || cg == null || cg.imp.length <= p.impacto) return false;
-    return p.hueco - cg.cadH(cg.imp[p.impacto].t) - cr.adelanteDesde(p.desde) < 0.40;
+    if (cr == null || cg == null || cg.imp.length <= p.impacto) return 9;
+    return p.hueco - cg.cadH(cg.imp[p.impacto].t) - cr.adelanteDesde(p.desde);
+  }
+
+  double minimoDe(_Pareja3d p) {
+    final _Clip3d? cr = _clips[p.reaccion];
+    return cr != null && cr.cadZ(cr.dur) > 0.5 ? 0.15 : 0.40;
   }
 
   String? _ultimaReaccion;
@@ -741,12 +752,21 @@ class _Coreografo {
         tandas.add([fz]);
       }
     }
-    for (final List<String> tanda in tandas) {
-      // Una defensa solo contra el golpe pedido (o su familia): si no hay,
-      // el golpe entra limpio (la tanda siguiente), no otro golpe cualquiera.
-      final bool defensa = tanda.every((x) => x == 'bloqueo' || x == 'esquiva');
-      for (final bool Function(String) vale in defensa ? niveles.take(2) : niveles) {
-        for (final String obj in objetivos) {
+    // Manda el arma: antes un rodillazo al cuerpo que un puñetazo a la
+    // cabeza (un KO de rodilla que acabe con un puño no se entiende); y un KO
+    // de gancho o de uppercut, primero con ese golpe. Luego, la fuerza
+    // (defensa, golpe, KO) y el sitio.
+    final String? tipoPedido = decisivo ? _tipoDelArma : null;
+    for (final bool soloTipo in [if (tipoPedido != null) true, false]) {
+      for (int n = 0; n < niveles.length; n++) {
+        final bool Function(String) vale = niveles[n];
+        for (final List<String> tanda in tandas) {
+          // Una defensa solo contra el golpe pedido (o su familia): si no
+          // hay, el golpe entra limpio (la tanda siguiente), no otro golpe
+          // cualquiera.
+          final bool defensa = tanda.every((x) => x == 'bloqueo' || x == 'esquiva');
+          if (defensa && n == niveles.length - 1) continue;
+          for (final String obj in objetivos) {
           final List<_Pareja3d> l = [
             for (final p in Sprites3d._parejas)
               if (tanda.contains(p.fuerza) &&
@@ -756,6 +776,7 @@ class _Coreografo {
                   _hay(p.golpe) &&
                   _hay(p.reaccion) &&
                   _clips[p.golpe]!.imp.length > p.impacto &&
+                  (!soloTipo || _clips[p.golpe]!.imp[p.impacto].tipo == tipoPedido) &&
                   vale(_clips[p.golpe]!.imp[p.impacto].miembro))
                 p,
           ];
@@ -780,6 +801,7 @@ class _Coreografo {
           }
         }
       }
+    }
     }
     return null;
   }
@@ -806,6 +828,15 @@ class _Coreografo {
       _ => r < 0.7 ? ['head', 'body'] : ['body', 'head'],
     };
   }
+
+  /// El tipo de golpe con el que acaba un KO de puño (un KO de gancho, con
+  /// un gancho).
+  String? get _tipoDelArma => switch (arma) {
+        ArmaDeFinal.cruzado => 'directo',
+        ArmaDeFinal.gancho => 'gancho',
+        ArmaDeFinal.uppercut => 'uppercut',
+        _ => null,
+      };
 
   /// La parte con la que acaba según el arma del final.
   _Parte parteDelArma(_Parte deGuion) => switch (arma) {
@@ -1002,7 +1033,8 @@ class _Coreografo {
         'afin': p.afin,
         'tipo': im.tipo,
         // Lo más cerca que llega quien recibe a la cadera de quien pega.
-        'cerca': p.hueco - cg.cadH(im.t) - _clips[p.reaccion]!.adelanteDesde(p.desde),
+        'cerca': cercania(p),
+        'minimo': minimoDe(p),
       });
       if (p.fuerza != 'esquiva') donde.add(Offset((xQuiere + a.s * (im.h - 0.03)) * _uPorMetro, -im.z * _uPorMetro));
     }
