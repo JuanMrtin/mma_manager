@@ -258,6 +258,7 @@ class Sprites3d {
         codec.dispose();
         d.dispose();
         buf.dispose();
+        await _subir(fi.image);
         _imagenes[nombre] = fi.image;
         _bytes += fi.image.width * fi.image.height * 4;
       } catch (e) {
@@ -266,6 +267,18 @@ class Sprites3d {
         _enCamino.remove(nombre);
       }
     }();
+  }
+
+  /// Sube [im] a la tarjeta gráfica ya, pintando un punto suyo fuera de la
+  /// pantalla: si no, la sube el primer fotograma que la usa y ese fotograma
+  /// se para (medido: hasta 0,4 s en el emulador con cada golpe nuevo).
+  static Future<void> _subir(ui.Image im) async {
+    final ui.PictureRecorder rec = ui.PictureRecorder();
+    Canvas(rec).drawImageRect(im, const Rect.fromLTWH(0, 0, 1, 1), const Rect.fromLTWH(0, 0, 1, 1), Paint());
+    final ui.Picture pic = rec.endRecording();
+    final ui.Image punto = await pic.toImage(1, 1);
+    punto.dispose();
+    pic.dispose();
   }
 
   /// Si se pasa del tope, fuera las que hace más que no se usan (menos las
