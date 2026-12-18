@@ -45,8 +45,11 @@ ap.add_argument('--clips', nargs='*', default=None, help='listas de clips (repar
 ap.add_argument('--escenario', default=None, help='la carpeta de escenario.py')
 ap.add_argument('--desenfoque', type=float, default=3.5, help='del pabellón, en píxeles de su imagen')
 ap.add_argument('--alto-luchador', type=float, default=420)
-ap.add_argument('--calidad', type=int, default=86)
+ap.add_argument('--calidad', type=int, default=78, help='78: a doble tamaño no se distingue de 86 y pesa un 13 %% menos')
 ap.add_argument('--tope', type=int, default=2048)
+ap.add_argument('--a-medio', nargs='*', default=['derribo ataca', 'derribo recibe', 'derribo_largo ataca',
+                                                 'derribo_largo recibe'],
+                help='clips que se quedan con un fotograma de cada dos (lentos y largos: los derribos)')
 A = ap.parse_args()
 
 if os.path.isdir(A.salida):
@@ -128,7 +131,10 @@ for (per, _), (d, carpeta, meta) in sorted(fuentes.items()):
     indice['personajes'].setdefault(per, {})
     esc = A.alto_luchador / (1.80 * meta['px_por_metro'])
     recortes, tams, origen = [], [], []
-    for k in range(meta['fotogramas']):
+    # Un derribo es lento y largo (hasta 218 fotogramas, 15 páginas): a la
+    # mitad de fotogramas no se nota y pesa la mitad.
+    salto = 2 if meta['clip'] in A.a_medio and meta['fps'] > 20 else 1
+    for k in range(0, meta['fotogramas'], salto):
         im = Image.open(os.path.join(d, 'f_%03d.png' % k)).convert('RGBA')
         caja = im.getchannel('A').point(lambda a: 255 if a > 3 else 0).getbbox() or (0, 0, 1, 1)
         caja = (max(0, caja[0] - 1), max(0, caja[1] - 1), min(im.width, caja[2] + 1), min(im.height, caja[3] + 1))
@@ -161,14 +167,14 @@ for (per, _), (d, carpeta, meta) in sorted(fuentes.items()):
     # Solo lo que pinta el juego: los golpes y los huesos van aparte, en
     # coreografia.json (medidos a 30 fps, no en los fotogramas del render).
     indice['personajes'][per][meta['clip']] = {
-        'fps': meta['fps'],
+        'fps': meta['fps'] / salto,
         'ppm': round(meta['px_por_metro'] * esc, 3),
         'ancla': esc_p(meta['ancla_pies']),
         'paginas': nombres,
         'f': f,
     }
     print('%s %-28s %3d fotogramas, %d página(s) %s' % (
-        per, meta['clip'], meta['fotogramas'], len(lienzos), ' '.join('%dx%d' % l.size for l in lienzos)), flush=True)
+        per, meta['clip'], len(recortes), len(lienzos), ' '.join('%dx%d' % l.size for l in lienzos)), flush=True)
 
 if A.escenario:
     E = json.load(open(os.path.join(A.escenario, 'escenario.json'), encoding='utf-8'))

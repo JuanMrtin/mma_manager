@@ -19,7 +19,9 @@ Y escenario.json con los píxeles por metro y el píxel del centro de la lona
     blender -b --factory-startup -P tool/sprites3d/escenario.py -- \\
         --salida build/sprites3d/escenario --fuente assets/fonts/Oswald-Bold.ttf
 
-Nada de marcas: el único nombre es el del juego (BESTAR), en la lona.
+Ninguna marca real: en la lona, BESTAR (el juego) y, en las lonas de la reja,
+en el faldón y en la lona, los patrocinadores inventados del propio juego
+(kMarcasDePeleadores y kMarcasDeGimnasio): ni bebidas ni suplementos.
 """
 import argparse
 import json
@@ -283,6 +285,7 @@ def caja(nombre, centro, tam, capa, material, giro=0.0):
 malla('suelo', [(-14, -16, -0.02), (6.3, -16, -0.02), (6.3, 16, -0.02), (-14, 16, -0.02)], [[0, 1, 2, 3]], 'jaula', SUELO)
 octogono('lona', R, 0.0, 'jaula', LONA)
 anillo('borde_oro', R - 0.32, R - 0.26, 0.002, 'jaula', PINTURA_ORO)
+BLANCO_LONA = principled('blanco_lona', (0.16, 0.15, 0.14), 0.85)
 anillo('logo_fuera', 1.35, 1.43, 0.002, 'jaula', PINTURA_ORO)
 anillo('logo_dentro', 1.22, 1.25, 0.002, 'jaula', PINTURA_ORO)
 fuente = bpy.data.fonts.load(os.path.abspath(A.fuente))
@@ -299,6 +302,73 @@ txt.location = (0, 0, 0.003)
 # Que se lea de izquierda a derecha en la imagen (la derecha es -Y).
 txt.rotation_euler = (0, 0, -math.pi / 2)
 poner(txt, 'jaula')
+# Los patrocinadores pintados en la lona, entre el logo y el borde.
+for marca, x, y in (('OCTO SPORT', 2.75, 0.0), ('KIMURA WEAR', -2.75, 0.0),
+                    ('GUANTE ROJO', 0.0, 2.75), ('RELOJES LINCE', 0.0, -2.75)):
+    cu = bpy.data.curves.new('lona_' + marca, 'FONT')
+    cu.body = marca
+    cu.font = fuente
+    cu.align_x = 'CENTER'
+    cu.align_y = 'CENTER'
+    cu.size = 0.34
+    cu.shear = 0.18
+    o = bpy.data.objects.new('lona_' + marca, cu)
+    o.data.materials.append(BLANCO_LONA)
+    o.location = (x, y, 0.003)
+    o.rotation_euler = (0, 0, -math.pi / 2)
+    poner(o, 'jaula')
+
+BLANCO_ROTULO = principled('blanco_rotulo', (0.72, 0.69, 0.63), 0.55)
+FONDO_ROTULO = con_ruido(principled('fondo_rotulo', (0.035, 0.012, 0.014), 0.6), 30, 0.05, 0.15)
+ROJO_ROTULO = principled('rojo_rotulo', (0.42, 0.03, 0.02), 0.5)
+ORO_ROTULO = principled('oro_rotulo', (0.85, 0.60, 0.14), 0.45)
+
+
+def texto(cuerpo, tam, material, ancho_max):
+    """Un rótulo en la fuente del juego, de pie sobre el plano XZ local
+    (se lee hacia +X y mira a -Y), encogido si no cabe en [ancho_max]."""
+    cu = bpy.data.curves.new('rotulo', 'FONT')
+    cu.body = cuerpo
+    cu.font = fuente
+    cu.align_x = 'CENTER'
+    cu.align_y = 'CENTER'
+    cu.size = tam
+    cu.shear = 0.18
+    o = bpy.data.objects.new('rotulo_' + cuerpo, cu)
+    o.data.materials.append(material)
+    bpy.context.scene.collection.objects.link(o)
+    bpy.context.view_layer.update()
+    if o.dimensions.x > ancho_max:
+        cu.size = tam * ancho_max / o.dimensions.x
+    bpy.context.scene.collection.objects.unlink(o)
+    return o
+
+
+def de_pie(o, centro, z, hacia_dentro, lectura):
+    """Coloca un rótulo de texto() de pie en [centro] a la altura [z],
+    mirando [hacia_dentro] y leyéndose en la dirección [lectura]."""
+    th = math.atan2(lectura[1], lectura[0])
+    mira = (math.sin(th), -math.cos(th))
+    if mira[0] * hacia_dentro[0] + mira[1] * hacia_dentro[1] < 0:
+        th += math.pi
+    o.rotation_euler = (math.pi / 2, 0, th)
+    o.location = (centro[0], centro[1], z)
+    return poner(o, 'jaula')
+
+
+def lectura_en_imagen(a0, a1):
+    """La dirección del lado que en la imagen va hacia la derecha (-Y): así
+    los rótulos se leen bien desde la cámara."""
+    d = (a1[0] - a0[0], a1[1] - a0[1])
+    n = math.hypot(*d)
+    d = (d[0] / n, d[1] / n)
+    return d if d[1] < 0 or (d[1] == 0 and d[0] > 0) else (-d[0], -d[1])
+
+
+# Los patrocinadores de cada lado de la reja (inventados, los del juego), de
+# izquierda a derecha en la imagen; BESTAR en el del fondo.
+LONAS_DE_REJA = {0: ['BESTAR'], 45: ['KIMURA WEAR', 'OCTO SPORT'], -45: ['GUANTE ROJO', 'RELOJES LINCE'],
+                 90: ['TITÁN GEAR', 'VOLTIO'], -90: ['BRAVA SPORT', 'FORJA FIGHTWEAR']}
 
 # La jaula: de los lados y de atrás (lo de delante taparía a los luchadores).
 for k in range(8):
@@ -319,6 +389,23 @@ for k in range(8):
     c = ((a0[0] + a1[0]) / 2, (a0[1] + a1[1]) / 2)
     caja('faldon_%d' % k, (c[0], c[1], 0.14), (largo, 0.12, 0.28), 'jaula', FALDON, giro)
     caja('linea_%d' % k, (c[0] * 0.985, c[1] * 0.985, 0.285), (largo, 0.03, 0.02), 'jaula', ORO, giro)
+    # Las lonas de los patrocinadores, por detrás de la malla, como en una
+    # jaula de verdad; y BESTAR en el faldón.
+    dentro = (-c[0] / math.hypot(*c), -c[1] / math.hypot(*c))
+    lee = lectura_en_imagen(a0, a1)
+    marcas = LONAS_DE_REJA.get(round(medio), [])
+    trozo = (largo - 0.5) / max(1, len(marcas))
+    for i, marca in enumerate(marcas):
+        desp = -(largo - 0.5) / 2 + trozo * (i + 0.5)
+        m = (c[0] - dentro[0] * 0.035 + lee[0] * desp, c[1] - dentro[1] * 0.035 + lee[1] * desp)
+        caja('lona_%d_%d' % (k, i), (m[0], m[1], 0.62), (trozo - 0.12, 0.01, 0.46), 'jaula',
+             ROJO_ROTULO if marca == 'BESTAR' else FONDO_ROTULO, giro)
+        caja('lona_oro_%d_%d' % (k, i), (m[0] - dentro[0] * 0.008, m[1] - dentro[1] * 0.008, 0.62),
+             (trozo - 0.06, 0.004, 0.50), 'jaula', ORO, giro)
+        t = texto(marca, 0.30, ORO_ROTULO if marca == 'BESTAR' else BLANCO_ROTULO, trozo - 0.3)
+        de_pie(t, (m[0] + dentro[0] * 0.012, m[1] + dentro[1] * 0.012), 0.62, dentro, lee)
+    t = texto('BESTAR', 0.15, PINTURA_ORO, largo * 0.5)
+    de_pie(t, (c[0] + dentro[0] * 0.065, c[1] + dentro[1] * 0.065), 0.15, dentro, lee)
 for k, (x, y) in enumerate(ESQ):
     if x < -2.0:
         continue
