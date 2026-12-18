@@ -1195,14 +1195,14 @@ extension _En3d on _ResumenAnimadoState {
 
   /// Como `_fotograma`, con los luchadores en 3D.
   /// Dónde tiene la cadera y la cabeza (metros, sin espejo) quien sigue la
-  /// pista [p] en el segundo [t].
-  static (double, double) _cuerpoEn(_Pista p, double t) {
+  /// pista [p] en el segundo [t], y a qué altura la cadera.
+  static (double, double, double) _cuerpoEn(_Pista p, double t) {
     final _Tramo tr = p.en(t);
     final _Clip3d? c = Sprites3d._clips?[tr.clip];
     final double x = tr.xEn(t);
-    if (c == null) return (x, x);
+    if (c == null) return (x, x, 0.9);
     final double ct = tr.clipEn(t);
-    return (x + tr.signo * c.cadH(ct), x + tr.signo * c.cabH(ct));
+    return (x + tr.signo * c.cadH(ct), x + tr.signo * c.cabH(ct), c.cadZ(ct));
   }
 
   /// La cámara de la retransmisión en 3D: los dos luchadores, de la cabeza a
@@ -1216,23 +1216,39 @@ extension _En3d on _ResumenAnimadoState {
     const List<double> desfases = [-0.45, -0.22, 0, 0.22, 0.45];
     const List<double> pesos = [1, 2, 3, 2, 1];
     double medio = 0, peso = 0, ancho = 0;
+    // El que manda si no caben los dos: el que está en la lona (o el que
+    // recibe), siempre entero.
+    // (Medio segundo alrededor, como lo demás: sin tirones.)
+    final double protaZ = min(_cuerpoEn(c.actor, ts).$3, _cuerpoEn(c.receptor, ts).$3);
+    final bool protaActor = _cuerpoEn(c.actor, ts).$3 < _cuerpoEn(c.receptor, ts).$3 - 0.25;
+    double protaIzq = 0, protaDer = 0;
     for (int i = 0; i < desfases.length; i++) {
       final double tt = (ts + desfases[i]).clamp(0.0, total);
-      final (double a1, double a2) = _cuerpoEn(c.actor, tt);
-      final (double r1, double r2) = _cuerpoEn(c.receptor, tt);
+      final (double a1, double a2, _) = _cuerpoEn(c.actor, tt);
+      final (double r1, double r2, _) = _cuerpoEn(c.receptor, tt);
+      protaIzq += (protaActor ? min(a1, a2) : min(r1, r2)) * _uPorMetro * pesos[i];
+      protaDer += (protaActor ? max(a1, a2) : max(r1, r2)) * _uPorMetro * pesos[i];
       final double izq = min(min(a1, a2), min(r1, r2)) * _uPorMetro, der = max(max(a1, a2), max(r1, r2)) * _uPorMetro;
       medio += (izq + der) / 2 * pesos[i];
       peso += pesos[i];
       ancho = max(ancho, der - izq);
     }
     medio /= peso;
+    protaIzq /= peso;
+    protaDer /= peso;
     // De alto, el luchador ocupa la mitad de la pantalla; de ancho, caben los
     // dos con brazos y piernas (un cuarto de luchador a cada lado).
     final double deAlto = (0.5 * escena.height / u).clamp(1.0, 1.45);
     final double deAncho = escena.width / (u * (ancho + 0.5));
     // El acercamiento del guion en el golpe que decide (hasta un 15 %).
     final double acerca = (g.camara(t).$1 / g.camara(0).$1).clamp(1.0, 1.15);
-    final double zoom = max(0.95, min(deAlto, deAncho)) * acerca * (1 + 0.05 * empujon);
+    final double zoom = max(1.05, min(deAlto, deAncho)) * acerca * (1 + 0.05 * empujon);
+    // Si no caben, el que manda entero (con un sexto de luchador de aire) y
+    // el otro, lo que quepa.
+    final double mitad = escena.width / (2 * u * zoom);
+    final double aire = protaZ < 0.6 ? 0.17 : 0.12;
+    final double desde = protaDer + aire - mitad, hasta = protaIzq - aire + mitad;
+    if (desde <= hasta) medio = medio.clamp(desde, hasta);
     // La mitad del luchador, un poco por debajo del centro (arriba van los
     // nombres y el rótulo).
     final Offset foco = Offset(medio, -0.5 + 0.04 * escena.height / (u * zoom)) + mecer / zoom;
