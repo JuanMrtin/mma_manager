@@ -78,6 +78,10 @@ android {
             if (admobDeLaApp.isNotEmpty()) manifestPlaceholders["admobAppId"] = admobDeLaApp
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
+        // La versión de medida (--profile) se instala como otra app: va firmada
+        // con la clave de debug y, con el mismo paquete, obligaría a desinstalar
+        // el juego (y su partida) para probar una demo de medida.
+        maybeCreate("profile").applicationIdSuffix = ".perfil"
     }
 }
 
