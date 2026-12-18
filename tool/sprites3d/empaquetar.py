@@ -1,7 +1,14 @@
-"""Empaqueta todos los clips renderizados (render.py) en atlas WebP para el
-juego, con un índice JSON.
+"""Empaqueta los clips renderizados (render.py) en atlas WebP para el juego,
+con un índice JSON, y el escenario (escenario.py).
 
-  python tool/sprites3d/empaquetar.py build/sprites3d/lote assets/sprites3d --alto-luchador 420
+  python tool/sprites3d/empaquetar.py build/sprites3d/lote build/sprites3d/lote30 \
+      --salida assets/sprites3d --alto-luchador 420 \
+      --clips build/sprites3d/clips_15.txt build/sprites3d/clips_30.txt \
+      --escenario build/sprites3d/escenario
+
+Con varias carpetas de entrada, un clip que esté en dos sale de la última (el
+render a 30 fps manda sobre el de 15). Con --clips, solo los clips de esas
+listas (las de repartir.py): lo que la coreografía no usa no va en el juego.
 
 Cada fotograma se recorta a lo suyo (lo que no es transparente) y se coloca
 por estantes en páginas de 2048×2048 como mucho: más grandes iban por un
@@ -19,20 +26,23 @@ Deja en la salida <personaje>_<clip>_<página>.webp y indice.json:
      "paginas": ["a_lead_jab_0.webp"],
      "f": [[página, x, y, ancho, alto, dx, dy], ...]   (dx, dy: dónde va el
           recorte respecto a la esquina del clip),
-     "impactos": [{"t": s, "miembro": "puno_L", "objetivo": "head", "punto": [x, y]}],
-     "puntos": {"cabeza": [[x, y], ...], "pecho": [...], "cadera": [...]}}}}}
+  }}},
+   "escenario": {"jaula": {"pagina": "escenario_jaula.webp", "ppm": ..., "ancho": ..., "alto": ...,
+                           "ancla": [x, y] (el centro de la lona)}, "lejos": {...}}}
 Todo en píxeles del atlas, con el luchador mirando a la derecha.
 """
 import argparse
 import json
 import os
-import shutil
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 ap = argparse.ArgumentParser()
-ap.add_argument('entrada')
-ap.add_argument('salida')
+ap.add_argument('entradas', nargs='+')
+ap.add_argument('--salida', required=True)
+ap.add_argument('--clips', nargs='*', default=None, help='listas de clips (repartir.py); sin ellas, todos')
+ap.add_argument('--escenario', default=None, help='la carpeta de escenario.py')
+ap.add_argument('--desenfoque', type=float, default=3.5, help='del pabellón, en píxeles de su imagen')
 ap.add_argument('--alto-luchador', type=float, default=420)
 ap.add_argument('--calidad', type=int, default=86)
 ap.add_argument('--tope', type=int, default=2048)
@@ -70,68 +80,117 @@ def estantes(tams, tope):
     return sitios, paginas
 
 
+def nombres_de_listas(listas):
+    """Los nombres de clip de las listas de clips (como en clip.json)."""
+    nombres = set()
+    for ruta in listas:
+        for l in open(ruta, encoding='utf-8'):
+            l = l.split('#')[0].strip()
+            if not l:
+                continue
+            if l.startswith('='):
+                n = l[1:].split('|')[0].strip()
+                nombres |= {n + ' ataca', n + ' recibe'}
+            else:
+                nombres.add(l.split('@')[0].strip())
+    return nombres
+
+
+QUIERO = nombres_de_listas(A.clips) if A.clips else None
+
+# Cada clip, de la última entrada que lo tenga.
+fuentes = {}
+for entrada in A.entradas:
+    for per in sorted(os.listdir(entrada)):
+        dper = os.path.join(entrada, per)
+        if not os.path.isdir(dper):
+            continue
+        for carpeta in sorted(os.listdir(dper)):
+            d = os.path.join(dper, carpeta)
+            ruta_meta = os.path.join(d, 'clip.json')
+            if not os.path.exists(ruta_meta):
+                continue
+            meta = json.load(open(ruta_meta, encoding='utf-8'))
+            if QUIERO is not None and meta['clip'] not in QUIERO:
+                continue
+            fuentes[(per, meta['clip'])] = (d, carpeta, meta)
+if QUIERO is not None:
+    for per in sorted({p for p, _ in fuentes}):
+        faltan = sorted(QUIERO - {c for p, c in fuentes if p == per})
+        if faltan:
+            print('AVISO: a %s le faltan %d clips: %s' % (per, len(faltan), ', '.join(faltan)), flush=True)
+
 indice = {'alto': A.alto_luchador, 'personajes': {}}
 total_kb = 0
 total_mb = 0.0
-for per in sorted(os.listdir(A.entrada)):
-    dper = os.path.join(A.entrada, per)
-    if not os.path.isdir(dper):
-        continue
-    indice['personajes'][per] = {}
-    for carpeta in sorted(os.listdir(dper)):
-        d = os.path.join(dper, carpeta)
-        ruta_meta = os.path.join(d, 'clip.json')
-        if not os.path.exists(ruta_meta):
-            continue
-        meta = json.load(open(ruta_meta, encoding='utf-8'))
-        esc = A.alto_luchador / (1.80 * meta['px_por_metro'])
-        recortes, tams, origen = [], [], []
-        for k in range(meta['fotogramas']):
-            im = Image.open(os.path.join(d, 'f_%03d.png' % k)).convert('RGBA')
-            caja = im.getchannel('A').point(lambda a: 255 if a > 3 else 0).getbbox() or (0, 0, 1, 1)
-            caja = (max(0, caja[0] - 1), max(0, caja[1] - 1), min(im.width, caja[2] + 1), min(im.height, caja[3] + 1))
-            # El recorte, ya a escala; su esquina en píxeles del atlas.
-            x0, y0 = caja[0] * esc, caja[1] * esc
-            w = max(1, round((caja[2] - caja[0]) * esc))
-            h = max(1, round((caja[3] - caja[1]) * esc))
-            recortes.append(im.crop(caja).resize((w, h), Image.LANCZOS))
-            tams.append((w + 1, h + 1))  # un píxel de aire entre recortes
-            origen.append((round(x0, 1), round(y0, 1)))
-        sitios, paginas = estantes(tams, A.tope)
-        prefijo = '%s_%s' % (per.lower(), carpeta)
-        lienzos = [Image.new('RGBA', (max(1, p[0]), max(1, p[1])), (0, 0, 0, 0)) for p in paginas]
-        f = []
-        for k, (pag, x, y) in enumerate(sitios):
-            lienzos[pag].paste(recortes[k], (x, y))
-            w, h = recortes[k].size
-            f.append([pag, x, y, w, h, origen[k][0], origen[k][1]])
-        nombres = []
-        for p, lienzo in enumerate(lienzos):
-            nombre = '%s_%d.webp' % (prefijo, p)
-            lienzo.save(os.path.join(A.salida, nombre), 'WEBP', quality=A.calidad, alpha_quality=85, method=5)
-            nombres.append(nombre)
-            total_kb += os.path.getsize(os.path.join(A.salida, nombre)) / 1024
-            total_mb += lienzo.width * lienzo.height * 4 / 1e6
+for (per, _), (d, carpeta, meta) in sorted(fuentes.items()):
+    indice['personajes'].setdefault(per, {})
+    esc = A.alto_luchador / (1.80 * meta['px_por_metro'])
+    recortes, tams, origen = [], [], []
+    for k in range(meta['fotogramas']):
+        im = Image.open(os.path.join(d, 'f_%03d.png' % k)).convert('RGBA')
+        caja = im.getchannel('A').point(lambda a: 255 if a > 3 else 0).getbbox() or (0, 0, 1, 1)
+        caja = (max(0, caja[0] - 1), max(0, caja[1] - 1), min(im.width, caja[2] + 1), min(im.height, caja[3] + 1))
+        # El recorte, ya a escala; su esquina en píxeles del atlas.
+        x0, y0 = caja[0] * esc, caja[1] * esc
+        w = max(1, round((caja[2] - caja[0]) * esc))
+        h = max(1, round((caja[3] - caja[1]) * esc))
+        recortes.append(im.crop(caja).resize((w, h), Image.LANCZOS))
+        tams.append((w + 1, h + 1))  # un píxel de aire entre recortes
+        origen.append((round(x0, 1), round(y0, 1)))
+    sitios, paginas = estantes(tams, A.tope)
+    prefijo = '%s_%s' % (per.lower(), carpeta)
+    lienzos = [Image.new('RGBA', (max(1, p[0]), max(1, p[1])), (0, 0, 0, 0)) for p in paginas]
+    f = []
+    for k, (pag, x, y) in enumerate(sitios):
+        lienzos[pag].paste(recortes[k], (x, y))
+        w, h = recortes[k].size
+        f.append([pag, x, y, w, h, origen[k][0], origen[k][1]])
+    nombres = []
+    for p, lienzo in enumerate(lienzos):
+        nombre = '%s_%d.webp' % (prefijo, p)
+        lienzo.save(os.path.join(A.salida, nombre), 'WEBP', quality=A.calidad, alpha_quality=85, method=5)
+        nombres.append(nombre)
+        total_kb += os.path.getsize(os.path.join(A.salida, nombre)) / 1024
+        total_mb += lienzo.width * lienzo.height * 4 / 1e6
 
-        def esc_p(p):
-            return [round(p[0] * esc, 1), round(p[1] * esc, 1)]
+    def esc_p(p):
+        return [round(p[0] * esc, 1), round(p[1] * esc, 1)]
 
-        fps_clip = meta.get('fps_clip', meta['fps'])
-        indice['personajes'][per][meta['clip']] = {
-            'fps': meta['fps'],
-            'ppm': round(meta['px_por_metro'] * esc, 3),
-            'ancla': esc_p(meta['ancla_pies']),
-            'paginas': nombres,
-            'f': f,
-            'impactos': [
-                {'t': round((im['f'] - 1) / fps_clip, 4), 'miembro': im['limb'], 'objetivo': im['tg'],
-                 'alcance_m': im['reach'], 'punto': esc_p(im['px'])}
-                for im in meta['impactos']
-            ],
-            'puntos': {k: [esc_p(p) for p in v] for k, v in meta.get('puntos', {}).items()},
-        }
-        print('%s %-28s %3d fotogramas, %d página(s) %s' % (
-            per, meta['clip'], meta['fotogramas'], len(lienzos), ' '.join('%dx%d' % l.size for l in lienzos)), flush=True)
+    # Solo lo que pinta el juego: los golpes y los huesos van aparte, en
+    # coreografia.json (medidos a 30 fps, no en los fotogramas del render).
+    indice['personajes'][per][meta['clip']] = {
+        'fps': meta['fps'],
+        'ppm': round(meta['px_por_metro'] * esc, 3),
+        'ancla': esc_p(meta['ancla_pies']),
+        'paginas': nombres,
+        'f': f,
+    }
+    print('%s %-28s %3d fotogramas, %d página(s) %s' % (
+        per, meta['clip'], meta['fotogramas'], len(lienzos), ' '.join('%dx%d' % l.size for l in lienzos)), flush=True)
+
+if A.escenario:
+    E = json.load(open(os.path.join(A.escenario, 'escenario.json'), encoding='utf-8'))
+    indice['escenario'] = {}
+    for capa in ('lejos', 'jaula'):
+        e = E[capa]
+        im = Image.open(os.path.join(A.escenario, e['archivo'])).convert('RGBA')
+        ax, ay = e['centro_lona']
+        if capa == 'lejos':
+            # Desenfocado como lo saca una cámara enfocada en la jaula.
+            im = im.filter(ImageFilter.GaussianBlur(A.desenfoque)).convert('RGB')
+        else:
+            # Lo transparente de arriba (sobre la jaula), fuera.
+            caja = im.getchannel('A').point(lambda a: 255 if a > 3 else 0).getbbox()
+            im = im.crop(caja)
+            ax, ay = ax - caja[0], ay - caja[1]
+        nombre = 'escenario_%s.webp' % capa
+        im.save(os.path.join(A.salida, nombre), 'WEBP', quality=84 if capa == 'lejos' else 88, alpha_quality=90, method=6)
+        indice['escenario'][capa] = {'pagina': nombre, 'ppm': e['px_por_metro'], 'ancho': im.width, 'alto': im.height,
+                                     'ancla': [round(ax, 1), round(ay, 1)]}
+        total_kb += os.path.getsize(os.path.join(A.salida, nombre)) / 1024
+        total_mb += im.width * im.height * 4 / 1e6
+        print('escenario %s %dx%d' % (capa, im.width, im.height), flush=True)
 
 json.dump(indice, open(os.path.join(A.salida, 'indice.json'), 'w', encoding='utf-8'), ensure_ascii=False,
           separators=(',', ':'))
