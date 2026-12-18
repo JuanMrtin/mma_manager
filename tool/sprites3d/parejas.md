@@ -2,9 +2,9 @@
 
 Generado por `coreografia.py` con los huesos de cada clip a 30 fps. No editar a mano.
 
-39 clips de golpe, 69 golpes que llegan, 62 con alguna reacción que cuadra; 780 parejas buenas y 491 descartadas.
+39 clips de golpe, 69 golpes que llegan, 62 con alguna reacción que cuadra; 905 parejas buenas y 780 descartadas.
 
-Por qué se descartan: altura (263), no se dobla ni se va hacia atrás (104), la cabeza no se va hacia atrás (2 cm) (35), la cabeza va hacia el golpe (28 cm) (35), la cabeza va hacia el golpe (7 cm) (35), se meten uno en otro (13), hueco imposible (6).
+Por qué se descartan: altura (310), la defensa es de golpes a la cara (204), no se dobla ni se va hacia atrás (104), la cabeza no se va hacia atrás (2 cm) (35), la cabeza va hacia el golpe (28 cm) (35), la cabeza va hacia el golpe (7 cm) (35), el bloqueo no echa la cabeza atrás (35), se meten uno en otro (13), hueco imposible (9).
 
 ### Lead Jab
 

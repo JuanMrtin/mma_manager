@@ -24,6 +24,14 @@ Qué se mide, pareja a pareja:
   instante (12 cm de margen en la cara), que la reacción se vaya hacia atrás
   (no hacia el golpe) y que los cuerpos no se metan uno en otro.
 Lo que no pasa alguna, fuera, con el motivo en el informe.
+
+Las defensas, igual de medidas:
+- Bloqueo: los guantes suben a la cara y la cabeza se va atrás. El golpe da en
+  los guantes (no en la cara) justo cuando la cabeza empieza a irse.
+- Agacharse: el golpe va a donde estaba la cara y pasa por encima de la
+  coronilla en el instante en que la cabeza está más baja.
+Las dos empiezan antes del golpe (se ve venir), desde el principio del clip:
+"desde" dice cuánto antes del impacto.
 """
 import argparse
 import csv
@@ -236,6 +244,64 @@ for g in golpes:
                            i, im['miembro'], ' o '.join({'head': 'la cabeza', 'body': 'el cuerpo', 'pierna': 'la pierna'}[o] for o in im['objetivos']),
                            im['f'], im['f'] * DT, im['z'], im['v'], len(buenas),
                            (' (' + ', '.join('%s a %.2f m' % (b['r'], b['hueco']) for b in buenas[:6]) + (', ...' if len(buenas) > 6 else '') + ')') if buenas else ''))
+
+
+# Las defensas: bloquear con los guantes o agacharse. Right Block (1) y
+# Dodging (1) van hacia el golpe en vez de apartarse: fuera.
+DEFENSAS = {'Center Block': 'bloqueo', 'Center Block (1)': 'bloqueo', 'Body Block': 'bloqueo',
+            'Dodging': 'esquiva', 'Left Block': 'esquiva', 'Right Block': 'esquiva'}
+
+
+def defensa(g, im, r, clase):
+    """La pareja de un golpe a la cara con una defensa, o el motivo de que no valga."""
+    if 'head' not in im['objetivos']:
+        return None, 'la defensa es de golpes a la cara'
+    P = M[r]['puntos']
+    n = M[r]['fotogramas']
+    if clase == 'bloqueo':
+        a = arranque(r, 'head')
+        if a is None or a[2]:
+            return None, 'el bloqueo no echa la cabeza atrás'
+        desde = max(0, a[0] - 1)
+        manos = [P[k][desde] for k in ('puno_L', 'puno_R')]
+        h_obj = max(m[0] for m in manos) + 0.05
+        z0, z1 = min(m[1] for m in manos) - 0.15, max(m[1] for m in manos) + 0.15
+        if not z0 <= im['z'] <= z1:
+            return None, 'altura: el golpe va a %.2f m y los guantes están entre %.2f y %.2f' % (im['z'], z0, z1)
+    else:
+        # El instante en que la cabeza está más baja (en la primera mitad).
+        tope = max(2, int(n * 0.6))
+        desde = min(range(1, tope), key=lambda f: P['coronilla'][f][1])
+        baja = P['coronilla'][0][1] - P['coronilla'][desde][1]
+        if baja < 0.15:
+            return None, 'no se agacha lo bastante (%.0f cm)' % (baja * 100)
+        # Va a donde estaba la cara al principio, y pasa por encima.
+        h_obj, (z0, z1) = superficie(r, 0, 'head')
+        if not z0 <= im['z'] <= z1:
+            return None, 'altura: el golpe no va a la cara (%.2f m)' % im['z']
+        if im['z'] < P['coronilla'][desde][1] + 0.06:
+            return None, 'el golpe no pasa por encima de la cabeza agachada'
+    hueco = im['h'] + h_obj
+    caderas = hueco - p(g, 'cadera', im['f'])[0] - p(r, 'cadera', desde)[0]
+    if caderas < 0.45:
+        return None, 'se meten uno en otro: caderas a %.2f m' % caderas
+    if not 0.5 <= hueco <= 2.2:
+        return None, 'hueco imposible: %.2f m' % hueco
+    return {'g': g, 'i': None, 'r': r, 'o': 'head', 'desde': round(desde * DT, 4), 'hueco': round(hueco, 3),
+            'fuerza': clase, 'atras': 0}, None
+
+
+for g in golpes:
+    for i, im in enumerate(imp_de[g]):
+        for r, clase in DEFENSAS.items():
+            if r not in M:
+                continue
+            par, motivo = defensa(g, im, r, clase)
+            if motivo:
+                rechazos[(g, i, r)] = motivo
+                continue
+            par['i'] = i
+            parejas.append(par)
 
 
 def suelo_de(clip):
