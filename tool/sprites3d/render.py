@@ -450,7 +450,8 @@ if A.medir:
     for o in bpy.data.objects:
         if o.type == 'MESH':
             o.hide_viewport = True
-    # De lado: h hacia donde mira el luchador (-Y), z arriba, en metros.
+    # De lado: h hacia donde mira el luchador (-Y), z arriba y l de lado (+X,
+    # hacia el fondo de la imagen), en metros.
     MEDIR = {'cabeza': 'Head', 'coronilla': 'HeadTop_End', 'pecho': 'Spine2', 'cadera': 'Hips',
              **{k: v for k, v in MIEMBRO.items()}}
     medidas = {}
@@ -467,6 +468,7 @@ if A.medir:
         f0, f1 = tramo(poner_accion(nombre, giro, dy), rango)
         sc.frame_set(f0)
         h0 = -hueso('Hips').y if h_fijo is None else h_fijo
+        l0 = hueso('Hips').x
         datos = {k: [] for k in MEDIR}
         for f in range(f0, f1 + 1):
             sc.frame_set(f)
@@ -474,7 +476,7 @@ if A.medir:
                 if PRE + n not in arm.pose.bones:
                     continue
                 p = hueso(n)
-                datos[k].append([round(-p.y - h0, 3), round(p.z, 3)])
+                datos[k].append([round(-p.y - h0, 3), round(p.z, 3), round(p.x - l0, 3)])
         medidas[clave] = {'fps': sc.render.fps / sc.render.fps_base, 'fotogramas': f1 - f0 + 1,
                            'impactos': IMPACTOS.get(nombre, []), 'puntos': datos}
         print('MEDIDO', clave, flush=True)

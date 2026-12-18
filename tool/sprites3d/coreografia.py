@@ -25,6 +25,14 @@ Qué se mide, pareja a pareja:
   (no hacia el golpe) y que los cuerpos no se metan uno en otro.
 Lo que no pasa alguna, fuera, con el motivo en el informe.
 
+Cada golpe tiene su reacción (la "afinidad" de la pareja, de 0 a 2): un gancho
+llega de lado y la cabeza se va hacia ese lado; un uppercut sube y la cabeza
+salta hacia atrás; un directo la echa atrás; una patada alta o un codo, una
+reacción grande; una rodilla al cuerpo dobla al otro; una patada al costado, el
+costado; una patada baja, la pierna que cede. El tipo de golpe sale de cómo
+llega el miembro (hacia delante, hacia arriba o de lado, m/s en los tres
+fotogramas de antes) y el de la reacción, de cómo se mueve su cabeza.
+
 Las defensas, igual de medidas:
 - Bloqueo: los guantes suben a la cara y la cabeza se va atrás. El golpe da en
   los guantes (no en la cara) justo cuando la cabeza empieza a irse.
@@ -94,6 +102,11 @@ def objetivo_de_reaccion(clip):
 
 
 def p(clip, k, f):
+    """(h, z) del punto k en el fotograma f; el lado, con p3."""
+    return p3(clip, k, f)[:2]
+
+
+def p3(clip, k, f):
     pts = M[clip]['puntos'][k]
     return pts[max(0, min(len(pts) - 1, f))]
 
@@ -192,6 +205,77 @@ def superficie(clip, f, obj):
     return rx + 0.07, (0.15, rz + 0.25)
 
 
+def tipo_de_golpe(g, im):
+    """directo, gancho, uppercut, codo, rodilla, patada_alta, patada_media o
+    patada_baja, y el lado hacia el que llega (+1, -1 o 0)."""
+    f = im['f']
+    pts = M[g]['puntos'][im['miembro']]
+    a, b = pts[max(0, f - 3)], pts[f]
+    sube = (b[1] - a[1]) / (3 * DT)
+    lado = (b[2] - a[2]) / (3 * DT) if len(b) > 2 else 0.0
+    signo = (1 if lado > 0 else -1) if abs(lado) >= 1.5 else 0
+    t = tipo(im['miembro'])
+    if t == 'pie':
+        return {'head': 'patada_alta', 'body': 'patada_media'}.get(im['objetivo'], 'patada_baja'), signo
+    if t == 'rod':
+        return ('rodilla', signo) if im['objetivo'] != 'pierna' else ('patada_baja', signo)
+    if t == 'codo':
+        return 'codo', signo
+    if sube >= 1.5 and sube > abs(lado):
+        return 'uppercut', signo
+    if signo:
+        return 'gancho', signo
+    return 'directo', 0
+
+
+def lado_de_reaccion(r):
+    """Hacia qué lado se va la cabeza de la reacción (+1, -1 o 0) y cuánto."""
+    P = M[r]['puntos']
+    cab = P['coronilla'] if 'coronilla' in P else P['cabeza']
+    n = len(cab)
+    on = next((f for f in range(1, n) if math.dist(P['cabeza'][f][:2], P['cabeza'][0][:2]) > 0.02), None)
+    if on is None or len(cab[0]) < 3:
+        return 0, 0.0
+    b = cab[on - 1]
+    l = max((cab[f][2] - b[2] for f in range(on, min(n, on + 9))), key=abs)
+    return ((1 if l > 0 else -1) if abs(l) >= 0.15 else 0), abs(l)
+
+
+# A qué reacciones va bien cada tipo de golpe (2: la suya; 1: vale).
+DIRECTO_CARA = {'Receive Punch To The Face': 2, 'Head Hit': 2, 'Head Hit (3)': 2, 'Head Hit (5)': 2}
+CUERPO_RECTO = {'Stomach Hit': 2, 'Hit To Body': 2, 'Hit To Body (1)': 2, 'Hit To Body (2)': 2, 'Hit To Body (3)': 2,
+                'Hit To Body (4)': 2, 'Big Stomach Hit': 1}
+COSTADO = {'Rib Hit': 2, 'Big Side Hit': 2, 'Big Rib Hit': 2, 'Kidney Hit': 1, 'Big Kidney Hit': 1}
+UPPERCUT = {'Receiving An Uppercut': 2, 'Receiving A Big Uppercut': 2}
+GRANDE_CARA = {'Big Hit To Head': 2, 'Big Hit To Head (1)': 2, 'Big Hit To Head (2)': 2}
+
+
+def afinidad(kind, signo, r, obj):
+    if fuerza_de(r) in ('ko', 'caida'):
+        return 1
+    if obj == 'pierna':
+        return 2 if r == 'Hit Reaction' else 0
+    if obj == 'body':
+        if kind in ('patada_media', 'patada_alta', 'gancho'):
+            return COSTADO.get(r, 0)
+        if kind in ('rodilla', 'uppercut'):
+            return {'Big Stomach Hit': 2, 'Stomach Hit': 2}.get(r, 1 if r in CUERPO_RECTO else 0)
+        return CUERPO_RECTO.get(r, 1 if r in COSTADO else 0)
+    # A la cara: el lado tiene que cuadrar si el golpe llega de lado.
+    lr, cuanto = lado_de_reaccion(r)
+    if signo and lr == -signo:
+        return 0
+    if kind == 'uppercut' or kind == 'rodilla':
+        return UPPERCUT.get(r, 1 if r in DIRECTO_CARA else 0)
+    if kind in ('patada_alta', 'codo'):
+        if r in GRANDE_CARA:
+            return 2 if (lr == signo or not signo) else 1
+        return 1 if cuanto >= 0.2 else 0
+    if kind == 'gancho':
+        return 2 if lr == signo else (1 if r in GRANDE_CARA else 0)
+    return DIRECTO_CARA.get(r, 1 if lr == 0 else 0)
+
+
 reacciones = [c for c in M if objetivo_de_reaccion(c)]
 golpes = [c for c in M if es_golpe(c)]
 parejas, informe, imp_de = [], [], {}
@@ -205,11 +289,13 @@ for g in golpes:
         informe.append('- Sin golpes que lleguen: no se usa.\n')
     for i, im in enumerate(imps):
         buenas = []
+        kind, signo = tipo_de_golpe(g, im)
+        im['k'] = kind
         for r in reacciones:
             ro = objetivo_de_reaccion(r)
             if ro in im['objetivos']:
                 obj = ro
-            elif im['objetivo'] == 'pierna' and ro == 'body' and fuerza_de(r) == 'leve':
+            elif im['objetivo'] == 'pierna' and (ro == 'body' and fuerza_de(r) == 'leve' or r == 'Hit Reaction'):
                 obj = 'pierna'
             else:
                 continue
@@ -236,7 +322,7 @@ for g in golpes:
                 rechazos[(g, i, r)] = motivo
                 continue
             par = {'g': g, 'i': i, 'r': r, 'o': obj, 'desde': round(desde * DT, 4), 'hueco': round(hueco, 3),
-                   'fuerza': fuerza_de(r), 'atras': round(atras, 3)}
+                   'fuerza': fuerza_de(r), 'atras': round(atras, 3), 'afin': afinidad(kind, signo, r, obj)}
             parejas.append(par)
             buenas.append(par)
         informe.append('- Golpe %d: %s a %s, fotograma %d (%.2f s), a %.2f m de altura, llega a %.1f m/s. '
@@ -288,7 +374,7 @@ def defensa(g, im, r, clase):
     if not 0.5 <= hueco <= 2.2:
         return None, 'hueco imposible: %.2f m' % hueco
     return {'g': g, 'i': None, 'r': r, 'o': 'head', 'desde': round(desde * DT, 4), 'hueco': round(hueco, 3),
-            'fuerza': clase, 'atras': 0}, None
+            'fuerza': clase, 'atras': 0, 'afin': 1}, None
 
 
 for g in golpes:
@@ -321,12 +407,12 @@ for c, d in M.items():
         'dur': round(d['fotogramas'] * DT, 4),
         # La cadera y la cabeza en cada fotograma (para seguir donde acaba un
         # clip, la sombra y la cámara), en centímetros.
-        'cad': [[round(x * 100), round(z * 100)] for x, z in cad],
-        'cab': [[round(x * 100), round(z * 100)] for x, z in cab],
+        'cad': [[round(x * 100), round(z * 100)] for x, z, *_ in cad],
+        'cab': [[round(x * 100), round(z * 100)] for x, z, *_ in cab],
         'suelo': suelo_de(c),
     }
     if c in imp_de:
-        clips[c]['imp'] = [{'t': round(im['f'] * DT, 4), 'm': im['miembro'], 'o': im['objetivo'],
+        clips[c]['imp'] = [{'t': round(im['f'] * DT, 4), 'm': im['miembro'], 'o': im['objetivo'], 'k': im.get('k', ''),
                             'h': round(im['h'], 3), 'z': round(im['z'], 3)} for im in imp_de[c]]
 
 json.dump({'clips': clips, 'parejas': parejas}, open(A.salida, 'w', encoding='utf-8'), ensure_ascii=False,

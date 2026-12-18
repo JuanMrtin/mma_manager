@@ -2,9 +2,9 @@
 
 Generado por `coreografia.py` con los huesos de cada clip a 30 fps. No editar a mano.
 
-39 clips de golpe, 69 golpes que llegan, 62 con alguna reacción que cuadra; 905 parejas buenas y 780 descartadas.
+39 clips de golpe, 69 golpes que llegan, 62 con alguna reacción que cuadra; 908 parejas buenas y 784 descartadas.
 
-Por qué se descartan: altura (310), la defensa es de golpes a la cara (204), no se dobla ni se va hacia atrás (104), la cabeza no se va hacia atrás (2 cm) (35), la cabeza va hacia el golpe (28 cm) (35), la cabeza va hacia el golpe (7 cm) (35), el bloqueo no echa la cabeza atrás (35), se meten uno en otro (13), hueco imposible (9).
+Por qué se descartan: altura (313), la defensa es de golpes a la cara (204), no se dobla ni se va hacia atrás (104), la cabeza no se va hacia atrás (2 cm) (35), la cabeza va hacia el golpe (28 cm) (35), la cabeza va hacia el golpe (7 cm) (35), el bloqueo no echa la cabeza atrás (35), se meten uno en otro (13), hueco imposible (10).
 
 ### Lead Jab
 
@@ -118,7 +118,7 @@ Catálogo del traspaso: nada
 ### Boxing (5)
 
 Catálogo del traspaso: nada
-- Golpe 0: pie_R a la pierna, fotograma 29 (0.97 s), a 0.32 m de altura, llega a 2.4 m/s. Reacciones que cuadran: 6 (Hit To Body a 1.83 m, Hit To Body (1) a 1.83 m, Hit To Body (2) a 1.82 m, Hit To Body (3) a 1.84 m, Hit To Body (4) a 1.84 m, Rib Hit a 1.83 m)
+- Golpe 0: pie_R a la pierna, fotograma 29 (0.97 s), a 0.32 m de altura, llega a 2.4 m/s. Reacciones que cuadran: 7 (Hit Reaction a 1.86 m, Hit To Body a 1.83 m, Hit To Body (1) a 1.83 m, Hit To Body (2) a 1.82 m, Hit To Body (3) a 1.84 m, Hit To Body (4) a 1.84 m, ...)
 
 ### Boxing (6)
 
@@ -188,7 +188,7 @@ Catálogo del traspaso: [(16, 'rod_R', 'body'), (23, 'pie_R', 'head')]
 
 Catálogo del traspaso: [(13, 'puno_R', 'head'), (19, 'pie_R', 'pierna')]
 - Golpe 0: puno_R a la cabeza o el cuerpo, fotograma 12 (0.40 s), a 1.39 m de altura, llega a 3.3 m/s. Reacciones que cuadran: 21 (Head Hit a 0.91 m, Head Hit (1) a 0.91 m, Head Hit (2) a 0.92 m, Head Hit (3) a 0.92 m, Head Hit (4) a 0.93 m, Head Hit (6) a 0.92 m, ...)
-- Golpe 1: pie_R a la pierna, fotograma 18 (0.60 s), a 0.55 m de altura, llega a 5.6 m/s. Reacciones que cuadran: 6 (Hit To Body a 1.65 m, Hit To Body (1) a 1.64 m, Hit To Body (2) a 1.64 m, Hit To Body (3) a 1.66 m, Hit To Body (4) a 1.66 m, Rib Hit a 1.65 m)
+- Golpe 1: pie_R a la pierna, fotograma 18 (0.60 s), a 0.55 m de altura, llega a 5.6 m/s. Reacciones que cuadran: 7 (Hit Reaction a 1.68 m, Hit To Body a 1.65 m, Hit To Body (1) a 1.64 m, Hit To Body (2) a 1.64 m, Hit To Body (3) a 1.66 m, Hit To Body (4) a 1.66 m, ...)
 - Golpe 2: rod_R a la pierna, fotograma 18 (0.60 s), a 0.76 m de altura, llega a 1.3 m/s. Reacciones que cuadran: 0
 
 ### Mma Kick mid
@@ -235,5 +235,5 @@ Catálogo del traspaso: [(28, 'puno_R', 'head'), (38, 'pie_R', 'body'), (49, 'pu
 - Golpe 1: puno_R a la cabeza, fotograma 27 (0.90 s), a 1.49 m de altura, llega a 4.5 m/s. Reacciones que cuadran: 15 (Head Hit a 1.42 m, Head Hit (1) a 1.42 m, Head Hit (2) a 1.42 m, Head Hit (3) a 1.43 m, Head Hit (4) a 1.43 m, Head Hit (6) a 1.43 m, ...)
 - Golpe 2: pie_R a la cabeza o el cuerpo, fotograma 36 (1.20 s), a 1.33 m de altura, llega a 8.1 m/s. Reacciones que cuadran: 22 (Head Hit a 1.93 m, Head Hit (1) a 1.93 m, Head Hit (2) a 1.94 m, Head Hit (3) a 1.94 m, Head Hit (4) a 1.95 m, Head Hit (6) a 1.94 m, ...)
 - Golpe 3: puno_L a el cuerpo, fotograma 48 (1.60 s), a 1.05 m de altura, llega a 2.5 m/s. Reacciones que cuadran: 11 (Hit To Body a 1.51 m, Hit To Body (1) a 1.50 m, Hit To Body (2) a 1.50 m, Hit To Body (3) a 1.51 m, Hit To Body (4) a 1.52 m, Rib Hit a 1.50 m, ...)
-- Golpe 4: puno_L a la pierna, fotograma 67 (2.23 s), a 0.62 m de altura, llega a 1.6 m/s. Reacciones que cuadran: 6 (Hit To Body a 1.75 m, Hit To Body (1) a 1.75 m, Hit To Body (2) a 1.74 m, Hit To Body (3) a 1.76 m, Hit To Body (4) a 1.76 m, Rib Hit a 1.75 m)
+- Golpe 4: puno_L a la pierna, fotograma 67 (2.23 s), a 0.62 m de altura, llega a 1.6 m/s. Reacciones que cuadran: 7 (Hit Reaction a 1.78 m, Hit To Body a 1.75 m, Hit To Body (1) a 1.75 m, Hit To Body (2) a 1.74 m, Hit To Body (3) a 1.76 m, Hit To Body (4) a 1.76 m, ...)
 - Golpe 5: puno_L a el cuerpo, fotograma 86 (2.87 s), a 0.98 m de altura, llega a 1.5 m/s. Reacciones que cuadran: 11 (Hit To Body a 1.52 m, Hit To Body (1) a 1.51 m, Hit To Body (2) a 1.51 m, Hit To Body (3) a 1.51 m, Hit To Body (4) a 1.53 m, Rib Hit a 1.50 m, ...)

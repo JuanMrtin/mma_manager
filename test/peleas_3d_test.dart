@@ -49,6 +49,8 @@ void main() {
               expect(g['mismoLado'], isTrue, reason: quien);
               // En una combinación, el que pega no se desliza más de un paso corto entre golpe y golpe.
               expect(g['paso']! as double, lessThanOrEqualTo(0.45), reason: '$quien: se desliza ${g['paso']} m');
+              // Quien recibe no se le echa encima a quien pega (un KO no le atraviesa).
+              expect(g['cerca']! as double, greaterThanOrEqualTo(0.40 - 1e-9), reason: '$quien: llega a ${g['cerca']} m');
             }
           }
         }
@@ -60,6 +62,25 @@ void main() {
     for (final TipoDeMomento tipo in [TipoDeMomento.sumision, TipoDeMomento.sumisionFinal, TipoDeMomento.sprawl, TipoDeMomento.reversion]) {
       expect(Sprites3d.probar([MomentoClave(1, 'prueba', 1, tipo: tipo)], 0), isNull, reason: tipo.name);
     }
+  });
+
+  test('cada golpe con su reacción: casi siempre la de ese tipo de golpe', () {
+    int ideal = 0, total = 0;
+    final Map<String, Set<String>> porTipo = {};
+    for (final TipoDeMomento tipo in enTresD) {
+      for (int asalto = 1; asalto <= 12; asalto++) {
+        for (final g in Sprites3d.probar([MomentoClave(asalto, 'a$asalto', 1, tipo: tipo)], 0) ?? const <Map<String, Object>>[]) {
+          const Set<String> defensas = {'Center Block', 'Center Block (1)', 'Left Block', 'Right Block', 'Dodging'};
+          if (defensas.contains(g['reaccion'])) continue;
+          total++;
+          if (g['afin'] == 2) ideal++;
+          (porTipo[g['tipo']! as String] ??= {}).add(g['reaccion']! as String);
+        }
+      }
+    }
+    // ignore: avoid_print
+    print('reacción ideal en $ideal de $total golpes; por tipo: $porTipo');
+    expect(ideal / total, greaterThanOrEqualTo(0.7));
   });
 
   test('hay variedad: muchos golpes y reacciones distintos', () {

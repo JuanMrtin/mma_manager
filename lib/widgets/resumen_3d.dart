@@ -28,8 +28,11 @@ const double _uPorMetro = 1 / 1.80;
 
 class _Impacto3d {
   final double t, h, z;
-  final String miembro, objetivo;
-  const _Impacto3d(this.t, this.miembro, this.objetivo, this.h, this.z);
+
+  /// [tipo]: directo, gancho, uppercut, codo, rodilla, patada_alta,
+  /// patada_media o patada_baja (de coreografia.py).
+  final String miembro, objetivo, tipo;
+  const _Impacto3d(this.t, this.miembro, this.objetivo, this.h, this.z, [this.tipo = '']);
 }
 
 /// Lo medido de un clip: cuánto dura, dónde está la cadera en cada fotograma
@@ -59,13 +62,24 @@ class _Clip3d {
         (c['suelo'] as num?)?.toDouble(), [
       for (final x in (c['imp'] as List<dynamic>? ?? const []))
         _Impacto3d((x['t'] as num).toDouble(), x['m'] as String, x['o'] as String, (x['h'] as num).toDouble(),
-            (x['z'] as num).toDouble()),
+            (x['z'] as num).toDouble(), x['k'] as String? ?? ''),
     ]);
   }
 
   double cadH(double t) => _en(cad, t, 0);
   double cadZ(double t) => _en(cad, t, 1);
   double cabH(double t) => cab.isEmpty ? cadH(t) : _en(cab, t, 0);
+
+  /// Lo más adelante que llegan su cadera o su cabeza desde el segundo [t]
+  /// (hacia donde mira; en una caída hacia delante, mucho).
+  double adelanteDesde(double t) {
+    double m = -9;
+    for (int i = (t * 30).floor().clamp(0, cad.length ~/ 2 - 1); i < cad.length ~/ 2; i++) {
+      m = max(m, cad[i * 2]);
+      if (i * 2 < cab.length) m = max(m, cab[i * 2]);
+    }
+    return m;
+  }
 
   static double _en(Float32List l, double t, int k) {
     final int n = l.length ~/ 2;
@@ -86,7 +100,15 @@ class _Pareja3d {
   /// empiece a moverse), y la distancia entre los dos anclajes para que el
   /// golpe toque.
   final double desde, hueco;
-  const _Pareja3d(this.golpe, this.impacto, this.reaccion, this.objetivo, this.desde, this.hueco, this.fuerza);
+  /// Lo bien que va esta reacción con este golpe (2: la suya, como un gancho
+  /// que echa la cabeza de lado; 1: vale; 0: solo si no hay otra).
+  final int afin;
+  const _Pareja3d(this.golpe, this.impacto, this.reaccion, this.objetivo, this.desde, this.hueco, this.fuerza,
+      [this.afin = 1]);
+
+  static _Pareja3d de(Map<String, dynamic> x) => _Pareja3d(x['g'] as String, x['i'] as int, x['r'] as String,
+      x['o'] as String, (x['desde'] as num).toDouble(), (x['hueco'] as num).toDouble(), x['fuerza'] as String,
+      (x['afin'] as num?)?.toInt() ?? 1);
 
   /// Un bloqueo o una esquiva: el golpe no entra. Empieza antes del golpe
   /// (lo ve venir), desde el principio del clip.
@@ -184,9 +206,7 @@ class Sprites3d {
             clips[nombre] = _Clip3d.de(nombre, v as Map<String, dynamic>);
           });
           _parejas = [
-            for (final x in cor['parejas'] as List<dynamic>)
-              _Pareja3d(x['g'] as String, x['i'] as int, x['r'] as String, x['o'] as String,
-                  (x['desde'] as num).toDouble(), (x['hueco'] as num).toDouble(), x['fuerza'] as String),
+            for (final x in cor['parejas'] as List<dynamic>) _Pareja3d.de(x as Map<String, dynamic>),
           ];
           (ind['personajes'] as Map<String, dynamic>).forEach((pj, v) {
             final Map<String, _Atlas3d> suyos = _atlas[pj] = {};
@@ -284,9 +304,7 @@ class Sprites3d {
         e.key: _Clip3d.de(e.key, e.value as Map<String, dynamic>),
     };
     _parejas = [
-      for (final x in cor['parejas'] as List<dynamic>)
-        _Pareja3d(x['g'] as String, x['i'] as int, x['r'] as String, x['o'] as String, (x['desde'] as num).toDouble(),
-            (x['hueco'] as num).toDouble(), x['fuerza'] as String),
+      for (final x in cor['parejas'] as List<dynamic>) _Pareja3d.de(x as Map<String, dynamic>),
     ];
     for (final pj in ['A', 'B']) {
       _atlas[pj] = {for (final c in _clips!.keys) c: _Atlas3d(15, 233, 0, 0, ['$pj.webp'], Float32List(7))};
@@ -625,18 +643,30 @@ class _Coreografo {
   /// que tarda en volver a la guardia.
   static const double _corte = 0.45;
 
-  /// Las reacciones medidas al golpe [i] de [clip], de la primera fuerza de
-  /// [fuerzas] que tenga alguna.
+  /// Las reacciones medidas al golpe [i] de [clip] con alguna de [fuerzas],
+  /// las que van mejor con ese golpe primero (y las de la fuerza que va antes
+  /// en la lista, a igualdad).
   List<_Pareja3d> _reaccionesA(String clip, int i, List<String> fuerzas) {
-    for (final String fz in fuerzas) {
-      final List<_Pareja3d> l = [
-        for (final p in Sprites3d._parejas)
-          if (p.golpe == clip && p.impacto == i && p.fuerza == fz && _hay(p.reaccion)) p,
-      ];
-      if (l.isNotEmpty) return l;
-    }
-    return const [];
+    final List<_Pareja3d> l = [
+      for (final p in Sprites3d._parejas)
+        if (p.golpe == clip && p.impacto == i && fuerzas.contains(p.fuerza) && _hay(p.reaccion) && !atraviesa(p)) p,
+    ];
+    final Map<_Pareja3d, double> orden = {
+      for (final p in l) p: -p.afin * 10.0 + fuerzas.indexOf(p.fuerza) + (p.reaccion == _ultimaReaccion ? 3 : 0) + azar.nextDouble(),
+    };
+    return l..sort((x, y) => orden[x]!.compareTo(orden[y]!));
   }
+
+  /// Si el que recibe, al reaccionar, se le echa encima al que pega: un KO que
+  /// cae hacia delante, la cabeza o la cadera a menos de 40 cm de la cadera
+  /// del otro. Esa pareja no se usa: que caiga donde no hay nadie.
+  bool atraviesa(_Pareja3d p) {
+    final _Clip3d? cr = _clips[p.reaccion], cg = _clips[p.golpe];
+    if (cr == null || cg == null || cg.imp.length <= p.impacto) return false;
+    return p.hueco - cg.cadH(cg.imp[p.impacto].t) - cr.adelanteDesde(p.desde) < 0.40;
+  }
+
+  String? _ultimaReaccion;
 
   /// Un clip de golpe con la reacción de cada golpe suyo que se ve. Un clip
   /// con varios golpes es una combinación: cada golpe lleva su reacción, y
@@ -684,26 +714,49 @@ class _Coreografo {
       (m) => pedidos.any((x) => familia(x) == familia(m)),
       (m) => true,
     ];
+    // Leve y fuerte van juntas: manda que la reacción sea la de ese golpe
+    // (un gancho, de lado; un uppercut, hacia arriba) y, a igualdad, la
+    // fuerza pedida. Las defensas y las caídas, cada una en su sitio.
+    final List<List<String>> tandas = [];
     for (final String fz in fuerzas) {
+      final bool normal = fz == 'leve' || fz == 'fuerte';
+      if (normal && tandas.isNotEmpty && tandas.last.every((x) => x == 'leve' || x == 'fuerte')) {
+        tandas.last.add(fz);
+      } else {
+        tandas.add([fz]);
+      }
+    }
+    for (final List<String> tanda in tandas) {
       for (final bool Function(String) vale in niveles) {
         for (final String obj in objetivos) {
           final List<_Pareja3d> l = [
             for (final p in Sprites3d._parejas)
-              if (p.fuerza == fz &&
+              if (tanda.contains(p.fuerza) &&
                   p.objetivo == obj &&
+                  !atraviesa(p) &&
                   !evitar.contains(p.golpe) &&
                   _hay(p.golpe) &&
                   _hay(p.reaccion) &&
                   _clips[p.golpe]!.imp.length > p.impacto &&
                   vale(_clips[p.golpe]!.imp[p.impacto].miembro))
                 p,
-          ]..shuffle(azar);
-          // Que no se repita el mismo golpe dos veces seguidas.
-          l.sort((x, y) => (x.golpe == _ultimoGolpe ? 1 : 0) - (y.golpe == _ultimoGolpe ? 1 : 0));
+          ];
+          // La más afín primero; que no se repita el mismo golpe ni la misma
+          // reacción dos veces seguidas; y, si no, al azar.
+          final Map<_Pareja3d, double> orden = {
+            for (final p in l)
+              p: -p.afin * 10.0 +
+                  tanda.indexOf(p.fuerza) +
+                  (p.golpe == _ultimoGolpe ? 5 : 0) +
+                  (p.reaccion == _ultimaReaccion ? 3 : 0) +
+                  azar.nextDouble() * 2,
+          };
+          l.sort((x, y) => orden[x]!.compareTo(orden[y]!));
           for (final p in l) {
             final _Plan? plan = _armar(p, decisivo);
             if (plan != null) {
               _ultimoGolpe = p.golpe;
+              _ultimaReaccion = p.reaccion;
               return plan;
             }
           }
@@ -859,7 +912,7 @@ class _Coreografo {
       final (int j, List<_Pareja3d> opciones) = plan.imps[k];
       final double tImp = tg0 + cg.imp[j].t;
       _Pareja3d? mejor;
-      double mejorPaso = double.infinity, xR = 0, xQ = 0, tr0 = 0;
+      double mejorNota = double.infinity, xR = 0, xQ = 0, tr0 = 0;
       for (final _Pareja3d p in opciones) {
         final double antes = antesDe(p), c0 = p.desde - antes, t0 = tImp - antes;
         final double caderaD = k == 0
@@ -868,15 +921,19 @@ class _Coreografo {
         final double x = caderaD - d.s * _clips[p.reaccion]!.cadH(c0);
         final double q = x - a.s * p.hueco;
         final double paso = k == 0 ? 0 : (q - xQs[k - 1]).abs() + azar.nextDouble() * 0.03;
-        if (paso < mejorPaso) {
-          mejorPaso = paso;
+        if (k > 0 && paso > _pasoMaximo) continue;
+        // La reacción de ese golpe antes que otra, si no obliga a deslizarse
+        // mucho más.
+        final double nota = paso + (2 - p.afin) * 0.25;
+        if (nota < mejorNota) {
+          mejorNota = nota;
           mejor = p;
           xR = x;
           xQ = q;
           tr0 = t0;
         }
       }
-      if (mejor == null || (k > 0 && mejorPaso > _pasoMaximo)) return false;
+      if (mejor == null) return false;
       elegidas.add(mejor);
       xRs.add(xR);
       xQs.add(xQ);
@@ -924,6 +981,10 @@ class _Coreografo {
         'desde': p.desde,
         'impactoDelClip': im.t,
         'paso': k == 0 ? 0.0 : (xQuiere - xQs[k - 1]).abs(),
+        'afin': p.afin,
+        'tipo': im.tipo,
+        // Lo más cerca que llega quien recibe a la cadera de quien pega.
+        'cerca': p.hueco - cg.cadH(im.t) - _clips[p.reaccion]!.adelanteDesde(p.desde),
       });
       if (p.fuerza != 'esquiva') donde.add(Offset((xQuiere + a.s * (im.h - 0.03)) * _uPorMetro, -im.z * _uPorMetro));
     }
