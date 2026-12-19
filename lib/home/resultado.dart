@@ -542,7 +542,7 @@ class _PantallaResultadoState extends State<_PantallaResultado> {
     ResumenAnimado.prepararElFondo(MediaQuery.sizeOf(context));
     // En vídeo, los que se ven con la opción de Ajustes (en 3D, nada del
     // suelo sin final); en la lista, todos.
-    final List<MomentoClave> enVideo = ResumenAnimado.losQueSeVen(ms);
+    final List<MomentoClave> enVideo = ResumenAnimado.losQueSeVen(ms, arma: engine.armaDelFinal);
     ResumenAnimado.prepararElMovimiento(enVideo,
         empate: engine.isDraw,
         arma: engine.armaDelFinal,

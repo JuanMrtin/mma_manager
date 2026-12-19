@@ -65,15 +65,17 @@ void main() {
     }
   });
 
-  test('los finales en el suelo, en 3D: la palanca de brazo entera; las demás llaves y los golpes abajo, tras el derribo', () {
-    for (final (TipoDeMomento tipo, ArmaDeFinal arma) in [
-      for (final a in [ArmaDeFinal.armbar, ArmaDeFinal.mataleon, ArmaDeFinal.triangulo, ArmaDeFinal.kimura, ArmaDeFinal.guillotina])
-        (TipoDeMomento.sumisionFinal, a),
-      (TipoDeMomento.ko, ArmaDeFinal.gnp),
-    ]) {
-      for (final int tono in [1, -1]) {
-        expect(Sprites3d.probar([MomentoClave(2, 'prueba', tono, tipo: tipo)], 0, arma: arma), isNotNull,
-            reason: '${tipo.name} con ${arma.name}');
+  test('los finales en el suelo, en 3D: la palanca de brazo entera y los golpes abajo tras el derribo; las demás llaves, aún no', () {
+    for (final int tono in [1, -1]) {
+      expect(Sprites3d.probar([MomentoClave(2, 'prueba', tono, tipo: TipoDeMomento.sumisionFinal)], 0, arma: ArmaDeFinal.armbar),
+          isNotNull, reason: 'palanca de brazo');
+      expect(Sprites3d.probar([MomentoClave(2, 'prueba', tono, tipo: TipoDeMomento.ko)], 0, arma: ArmaDeFinal.gnp), isNotNull,
+          reason: 'ground and pound');
+      // Por ahora la única sumisión en 3D es la palanca: las demás se añadirán
+      // más adelante y mientras tanto no se enseñan en vídeo.
+      for (final ArmaDeFinal a in [ArmaDeFinal.mataleon, ArmaDeFinal.triangulo, ArmaDeFinal.kimura, ArmaDeFinal.guillotina]) {
+        expect(Sprites3d.probar([MomentoClave(2, 'prueba', tono, tipo: TipoDeMomento.sumisionFinal)], 0, arma: a), isNull,
+            reason: a.name);
       }
     }
   });

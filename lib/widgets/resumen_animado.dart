@@ -152,12 +152,15 @@ class ResumenAnimado extends StatefulWidget {
 
   /// Si el momento se ve en vídeo con la opción elegida en Ajustes. En 2D,
   /// todos; en 3D, todo menos lo del suelo que no acaba la pelea (la llave
-  /// que no entra, el sprawl, la reversión): no hay animaciones para eso y no
-  /// se mezcla el dibujo con el 3D.
-  static bool seVe(MomentoClave m) => !AppPrefs.peleas3d || _seVeEn3d(m.tipo);
+  /// que no entra, el sprawl, la reversión) y, por ahora, las sumisiones que
+  /// acaban la pelea salvo la palanca de brazo: no hay animaciones para eso y
+  /// no se mezcla el dibujo con el 3D. [arma] es con qué acabó la pelea
+  /// (`FightEngine.armaDelFinal`).
+  static bool seVe(MomentoClave m, {ArmaDeFinal? arma}) => !AppPrefs.peleas3d || _seVeEn3d(m.tipo, arma);
 
   /// Los momentos de [ms] que se ven en vídeo ([seVe]).
-  static List<MomentoClave> losQueSeVen(List<MomentoClave> ms) => [for (final m in ms) if (seVe(m)) m];
+  static List<MomentoClave> losQueSeVen(List<MomentoClave> ms, {ArmaDeFinal? arma}) =>
+      [for (final m in ms) if (seVe(m, arma: arma)) m];
 
   /// Pinta lo que no se mueve (gradas, pabellón, lona y reja) antes de que se
   /// abra el resumen (se llama desde el resultado): sin esto, el primer

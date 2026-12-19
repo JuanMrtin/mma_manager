@@ -457,9 +457,15 @@ class Sprites3d {
 
 /// Lo que se ve en 3D: todo menos lo que pasa en el suelo sin acabar la
 /// pelea (la llave que no entra, el sprawl, la reversión), que no tiene
-/// animaciones. Un final en el suelo sí: el derribo y el que gana celebra.
-bool _seVeEn3d(TipoDeMomento tipo) =>
-    tipo != TipoDeMomento.sumision && tipo != TipoDeMomento.sprawl && tipo != TipoDeMomento.reversion;
+/// animaciones. De las sumisiones que acaban la pelea, por ahora solo la
+/// palanca de brazo ([ArmaDeFinal.armbar]); las demás llaves se añadirán más
+/// adelante y mientras tanto se cuentan con texto. El ground and pound final
+/// sí: el derribo y el que gana celebra.
+bool _seVeEn3d(TipoDeMomento tipo, ArmaDeFinal? arma) =>
+    tipo != TipoDeMomento.sumision &&
+    tipo != TipoDeMomento.sprawl &&
+    tipo != TipoDeMomento.reversion &&
+    (tipo != TipoDeMomento.sumisionFinal || arma == ArmaDeFinal.armbar);
 
 // ── La coreografía de un momento ─────────────────────────────────────────────
 
@@ -873,7 +879,7 @@ class _Coreografo {
     final TipoDeMomento tipo = momento.tipo;
     // En el suelo no hay animaciones: las llaves que no acaban la pelea, el
     // sprawl y la reversión no se ven en 3D (ver [ResumenAnimado.seVe]).
-    if (!_seVeEn3d(tipo)) return null;
+    if (!_seVeEn3d(tipo, arma)) return null;
     if (!_hay(act.guardia) || !_hay(rec.guardia)) return null;
     poner(act, act.guardia, 0, c0: act.faseGuardia, bucle: true, x: -0.55);
     poner(rec, rec.guardia, 0, c0: rec.faseGuardia, bucle: true, x: 0.55);

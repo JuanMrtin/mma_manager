@@ -168,11 +168,13 @@ defensa tiene medidos (golpes a la cara): si no, el golpe entra limpio.
 
 - En 3D, lo del suelo que no acaba la pelea (llaves que no cierran, sprawl,
   reversión) no se enseña en vídeo: se cuenta con texto. Se ve en el dibujo
-  (Ajustes, 2D). Los finales en el suelo sí: la palanca de brazo entera; las
-  demás llaves y el ground and pound, con el derribo y el que gana se levanta
-  a celebrar mientras el otro se queda en la lona. No hay clips del
-  estrangulamiento, el triángulo o la kimura; la guillotina se abandonó en el
-  traspaso (brazos cortos del esqueleto).
+  (Ajustes, 2D). De las sumisiones que acaban la pelea, por ahora **solo la
+  palanca de brazo** sale en 3D (entera, con los dos en la misma imagen); el
+  mataleón, el triángulo, la kimura y la guillotina no se enseñan en vídeo en
+  3D (se cuentan con texto) hasta que tengan su propia llave grabada. Lo
+  decide `_seVeEn3d` (`resumen_3d.dart`) con el arma del final. El ground and
+  pound final sí: con el derribo, y el que gana se levanta a celebrar mientras
+  el otro se queda en la lona.
 - El derribo: los clips de Mixamo no están rotos (el traspaso decía que sí):
   el atacante va girado 180° y a 1,40 m. Medido: manos en las piernas del rival
   a 7-14 cm durante el agarre.
