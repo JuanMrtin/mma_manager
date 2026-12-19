@@ -93,8 +93,12 @@ def nombres_de_listas(listas):
             if not l:
                 continue
             if l.startswith('='):
-                n = l[1:].split('|')[0].strip()
-                nombres |= {n + ' ataca', n + ' recibe'}
+                campos = [c.strip() for c in l[1:].split('|')]
+                n = campos[0]
+                if len(campos) > 4 and campos[4].startswith('juntos'):
+                    nombres.add(n)  # los dos en la misma imagen
+                else:
+                    nombres |= {n + ' ataca', n + ' recibe'}
             else:
                 nombres.add(l.split('@')[0].strip())
     return nombres

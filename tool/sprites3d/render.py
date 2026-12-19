@@ -44,6 +44,7 @@ cada pareja dura lo mismo.
 Los materiales y la luz son los del prototipo (pelea_render3.py).
 """
 import argparse
+import glob
 import json
 import math
 import os
@@ -52,7 +53,7 @@ import time
 
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
-from mathutils import Vector
+from mathutils import Quaternion, Vector
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 ap = argparse.ArgumentParser()
@@ -60,6 +61,8 @@ ap.add_argument('--blend', required=True)
 ap.add_argument('--ayudas', required=True, help='scripts_blender del traspaso (vestir.py, ojos_mat.py)')
 ap.add_argument('--animaciones', required=True, help='carpeta con los FBX de Mixamo')
 ap.add_argument('--clips', required=True, help='un clip por línea (nombre del FBX sin extensión)')
+ap.add_argument('--llaves', default=None,
+                help='carpeta con más FBX que no son de Mixamo (las llaves, tool/sprites3d/llaves): se buscan antes')
 ap.add_argument('--personajes', default='A,B')
 ap.add_argument('--impactos', default=None)
 ap.add_argument('--salida', required=True)
@@ -313,6 +316,11 @@ def cargar_accion(nombre):
         return ACCIONES[nombre]
     antes = set(bpy.data.objects)
     antes_a = set(bpy.data.actions)
+    if A.llaves and os.path.exists(os.path.join(A.llaves, nombre + '.fbx')):
+        acc = copiar_llave(os.path.join(A.llaves, nombre + '.fbx'), nombre)
+        acc.use_fake_user = True
+        ACCIONES[nombre] = acc
+        return acc
     bpy.ops.import_scene.fbx(filepath=os.path.join(A.animaciones, nombre + '.fbx'))
     for o in [o for o in bpy.data.objects if o not in antes]:
         bpy.data.objects.remove(o, do_unlink=True)
@@ -322,18 +330,110 @@ def cargar_accion(nombre):
     return acc
 
 
-def poner_accion(nombre, giro=False, dy=0.0):
-    accion = cargar_accion(nombre)
+def copiar_llave(ruta, nombre):
+    """Una llave grabada en otro esqueleto de Mixamo cuyo reposo no es la T
+    (el de la palanca es su primer fotograma): sus giros no valen tal cual.
+    Se copia dónde está cada hueso en el mundo, fotograma a fotograma, y se
+    pasa a giros sobre el reposo de este esqueleto (y el sitio de la cadera)."""
+    antes = set(bpy.data.objects)
+    bpy.ops.import_scene.fbx(filepath=ruta)
+    nuevos = [o for o in bpy.data.objects if o not in antes]
+    src = [o for o in nuevos if o.type == 'ARMATURE'][0]
+    f0, f1 = (int(round(x)) for x in src.animation_data.action.frame_range)
+    # Los arreglos de arreglar_llave.py: tirones que se rehacen entre vecinos
+    # y huesos girados un poco para que nadie atraviese a nadie.
+    tirones, giros = set(), {}
+    for j in glob.glob(os.path.join(os.path.dirname(ruta), '*_arreglos.json')):
+        d = json.load(open(j, encoding='utf-8'))
+        if nombre in d:
+            tirones = set(d.get('tirones', []))
+            giros = d[nombre]
+    for pb in src.pose.bones:
+        pb.rotation_mode = 'QUATERNION'
+    arm.rotation_euler = GIRO0
+    arm.location = SITIO0
+    bpy.context.view_layer.update()
+    if arm.animation_data:
+        arm.animation_data.action = None
+    for pb in arm.pose.bones:
+        pb.rotation_mode = 'QUATERNION'
+    a_mundo_inv = arm.matrix_world.inverted()
+    huesos = sorted(arm.pose.bones, key=lambda pb: len(pb.parent_recursive))
+    claves = {pb.name: [] for pb in huesos}
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f)
+        if str(f) in giros:
+            for n, q in giros[str(f)].items():
+                spb = src.pose.bones.get(PRE + n)
+                if spb is not None:
+                    spb.rotation_quaternion = spb.rotation_quaternion @ Quaternion(q)
+            bpy.context.view_layer.update()
+        pose = {}
+        for pb in huesos:
+            if pb.name not in src.pose.bones:
+                continue
+            pose[pb.name] = a_mundo_inv @ src.matrix_world @ src.pose.bones[pb.name].matrix
+        for pb in huesos:
+            if pb.name not in pose:
+                continue
+            reposo = pb.bone.matrix_local
+            if pb.parent is not None and pb.parent.name in pose:
+                rel = pb.parent.bone.matrix_local.inverted() @ reposo
+                base = rel.inverted() @ pose[pb.parent.name].inverted() @ pose[pb.name]
+            else:
+                base = reposo.inverted() @ pose[pb.name]
+            claves[pb.name].append((f, base.to_quaternion().normalized(), base.translation.copy()))
+    for o in nuevos:
+        bpy.data.objects.remove(o, do_unlink=True)
+    # Los tirones, entre el fotograma bueno de antes y el de después.
+    for n, ks in claves.items():
+        buenos = [k for k in ks if k[0] not in tirones]
+        for i, (f, q, t) in enumerate(ks):
+            if f not in tirones or not buenos:
+                continue
+            a = max((k for k in buenos if k[0] < f), default=None, key=lambda k: k[0])
+            b = min((k for k in buenos if k[0] > f), default=None, key=lambda k: k[0])
+            if a is None or b is None:
+                a = b = a or b
+            u = 0.0 if b[0] == a[0] else (f - a[0]) / (b[0] - a[0])
+            qb = b[1] if a[1].dot(b[1]) >= 0 else -b[1]
+            ks[i] = (f, a[1].slerp(qb, u), a[2].lerp(b[2], u))
     arm.animation_data_create()
-    arm.animation_data.action = accion
+    for pb in huesos:
+        q_antes = None
+        for f, q, t in claves[pb.name]:
+            # Sin saltos de signo entre un fotograma y el siguiente.
+            if q_antes is not None and q.dot(q_antes) < 0:
+                q.negate()
+            q_antes = q
+            pb.rotation_quaternion = q
+            pb.keyframe_insert('rotation_quaternion', frame=f)
+            if pb.parent is None:
+                pb.location = t
+                pb.keyframe_insert('location', frame=f)
+    acc = arm.animation_data.action
+    acc.name = nombre
+    arm.animation_data.action = None
+    return acc
+
+
+def poner_accion(nombre, giro=False, dy=0.0, yaw=0.0, esq=None):
+    """La acción en el esqueleto [esq] (el del luchador, si no se dice). [yaw]:
+    grados que se gira la escena sobre la vertical (las llaves, a tres cuartos)."""
+    esq = esq or arm
+    accion = cargar_accion(nombre)
+    esq.animation_data_create()
+    esq.animation_data.action = accion
     try:
-        arm.animation_data.action_slot = accion.slots[0]
+        esq.animation_data.action_slot = accion.slots[0]
     except Exception:
         pass
-    quitar_dedos_de_accion(arm)
-    curvar_puños(arm)
-    arm.rotation_euler = (GIRO0[0], GIRO0[1], GIRO0[2] + (math.pi if giro else 0))
-    arm.location = (SITIO0[0], SITIO0[1] + dy, SITIO0[2])
+    quitar_dedos_de_accion(esq)
+    curvar_puños(esq)
+    g = math.radians(yaw)
+    esq.rotation_euler = (GIRO0[0], GIRO0[1], GIRO0[2] + (math.pi if giro else 0) + g)
+    x, y = SITIO0[0], SITIO0[1] + dy
+    esq.location = (x * math.cos(g) - y * math.sin(g), x * math.sin(g) + y * math.cos(g), SITIO0[2])
     return accion
 
 
@@ -434,6 +534,125 @@ def render_clip(nombre, carpeta, rango=None, giro=False, dy=0.0, caja=None, pare
     }, open(os.path.join(carpeta, 'clip.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 
 
+def copiar_luchador():
+    """Otro luchador igual: el esqueleto y todo lo que cuelga de él, con sus
+    mallas y materiales propios (vestir al original no le cambia)."""
+    viejos = [arm] + list(arm.children_recursive)
+    sueltas = [o.name for o in bpy.data.objects if o.type == 'MESH' and o not in viejos]
+    if sueltas:
+        print('AVISO: mallas que no cuelgan del esqueleto (no se copian):', sueltas, flush=True)
+    # Con el operador de Blender: reengancha modificadores, padres y lo demás
+    # (copiado a mano, la malla de la copia salía estirada en arcos).
+    for o in bpy.context.view_layer.objects:
+        o.select_set(False)
+    ocultos = [o for o in viejos if o.hide_get() or o.hide_viewport]
+    for o in viejos:
+        o.hide_set(False)
+        o.hide_viewport = False
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = arm
+    antes = set(bpy.data.objects)
+    bpy.ops.object.duplicate(linked=False)
+    copias = [o for o in bpy.data.objects if o not in antes]
+    for o in ocultos:
+        o.hide_viewport = True
+    esq2 = [o for o in copias if o.type == 'ARMATURE'][0]
+    for c in copias:
+        if c.type == 'MESH':
+            if c.data.users > 1:
+                c.data = c.data.copy()
+            for i, m in enumerate(c.data.materials):
+                if m is not None:
+                    c.data.materials[i] = m.copy()
+                    c.data.materials[i].use_fake_user = True
+    return esq2, copias
+
+
+def render_juntos(nombre, ata, vic, yaw, quien_ataca, quien_recibe, carpeta):
+    """Una pareja en la misma imagen: [quien_ataca] con la acción [ata] y
+    [quien_recibe] con [vic], cada uno con su ropa, girados [yaw] grados. Se
+    tapan uno a otro como de verdad (en una llave, piernas y brazos se cruzan)."""
+    # Las dos acciones, antes de copiar (cargar una llave usa el esqueleto).
+    cargar_accion(vic)
+    cargar_accion(ata)
+    vestir(PERSONAJES[quien_ataca])
+    esq2, copias = copiar_luchador()
+    visibles = {c: c.hide_render for c in copias}
+    mats = {c: list(c.data.materials) for c in copias if c.type == 'MESH'}
+    vestir(PERSONAJES[quien_recibe])
+    for c, h in visibles.items():
+        c.hide_render = h
+    for c, ms in mats.items():
+        c.data.materials.clear()
+        for m in ms:
+            c.data.materials.append(m)
+    acc_v = poner_accion(vic, yaw=yaw)
+    acc_a = poner_accion(ata, yaw=yaw, esq=esq2)
+    f0, f1 = tramo(acc_v, None)
+
+    def huesos_de(e, n):
+        return e.matrix_world @ e.pose.bones[PRE + n].head
+
+    ys, zs = [], []
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f)
+        for e in (arm, esq2):
+            for n in PUNTAS:
+                p = huesos_de(e, n)
+                ys.append(p.y)
+                zs.append(p.z)
+    m = A.margen
+    y_min, y_max = min(ys) - m, max(ys) + m
+    z_min, z_max = min(0.0, min(zs) - m) - 0.04, max(zs) + m
+    inc = math.radians(A.inclinacion)
+    alto_m = (z_max - z_min) * math.cos(inc) + 1.6 * math.sin(inc)
+    ancho_m = y_max - y_min
+    px = A.px_por_metro
+    res_x = int(math.ceil(ancho_m * px / 2) * 2)
+    res_y = int(math.ceil(alto_m * px / 2) * 2)
+    cam_d.ortho_scale = max(ancho_m, alto_m)
+    cy, cz = (y_min + y_max) / 2, (z_min + z_max) / 2
+    dist = 10.0
+    cam.location = (-dist * math.cos(inc), cy, cz + dist * math.sin(inc))
+    cam.rotation_euler = (math.pi / 2 - inc, 0, -math.pi / 2)
+    sc.render.resolution_x, sc.render.resolution_y = res_x, res_y
+
+    def a_pixel(p):
+        v = world_to_camera_view(sc, cam, p)
+        return [round(v.x * res_x, 1), round((1 - v.y) * res_y, 1)]
+
+    ultimo = f1 if not A.solo else min(f1, f0 + A.solo - 1)
+    os.makedirs(carpeta, exist_ok=True)
+    puntos = {'cabeza': [], 'pecho': [], 'cadera': []}
+    marcos = list(range(f0, ultimo + 1, A.paso))
+    for f in marcos:
+        sc.frame_set(f)
+        puntos['cabeza'].append(a_pixel(huesos_de(arm, 'Head')))
+        puntos['pecho'].append(a_pixel(huesos_de(arm, 'Spine2')))
+        puntos['cadera'].append(a_pixel(huesos_de(arm, 'Hips')))
+    sc.frame_start, sc.frame_end, sc.frame_step = f0, ultimo, A.paso
+    sc.render.filepath = os.path.join(os.path.abspath(carpeta), 'r_')
+    bpy.ops.render.render(animation=True)
+    for k, f in enumerate(marcos):
+        os.replace(os.path.join(carpeta, 'r_%04d.png' % f), os.path.join(carpeta, 'f_%03d.png' % k))
+    fps_clip = sc.render.fps / sc.render.fps_base
+    json.dump({
+        'clip': nombre, 'fbx': '%s + %s' % (ata, vic), 'contra': quien_recibe,
+        'fps': round(fps_clip / A.paso, 3), 'fps_clip': round(fps_clip, 3), 'paso': A.paso,
+        'fotogramas': len(marcos), 'ancho': res_x, 'alto': res_y, 'px_por_metro': px,
+        'inclinacion': A.inclinacion, 'giro': yaw, 'ancla_pies': a_pixel(Vector((0.0, 0.0, 0.0))),
+        'impactos': [], 'puntos': puntos,
+    }, open(os.path.join(carpeta, 'clip.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    # Fuera la copia: el luchador vuelve a estar solo.
+    for c in copias:
+        for mm in (c.data.materials if c.type == 'MESH' else []):
+            if mm is not None:
+                mm.use_fake_user = False
+        bpy.data.objects.remove(c, do_unlink=True)
+    arm.rotation_euler = GIRO0
+    arm.location = SITIO0
+
+
 def carpeta_de(nombre):
     return ''.join(c if c.isalnum() else '_' for c in nombre.lower()).strip('_').replace('__', '_')
 
@@ -445,8 +664,16 @@ def leer_clips():
         if not l:
             continue
         if l.startswith('='):
-            nombre, ata, vic, dy = (x.strip() for x in l[1:].split('|'))
-            trabajos.append(('pareja', nombre, ata, vic, float(dy)))
+            # = nombre | atacante | víctima | dy [| tal cual]: "tal cual" si
+            # las dos acciones ya están colocadas una frente a otra (las
+            # llaves, grabadas en el mismo origen): ni se gira ni se aparta.
+            # "juntos G": además, los dos en la misma imagen (se tapan bien
+            # uno a otro: una llave), con la escena girada G grados.
+            partes = [x.strip() for x in l[1:].split('|')]
+            nombre, ata, vic, dy = partes[:4]
+            extra = partes[4] if len(partes) > 4 else ''
+            juntos = float(extra.split()[1]) if extra.startswith('juntos') else None
+            trabajos.append(('pareja', nombre, ata, vic, float(dy), not extra, juntos))
         else:
             rango = None
             if '@' in l:
@@ -468,14 +695,20 @@ if A.medir:
     trabajos = []
     for tr in leer_clips():
         if tr[0] == 'clip':
-            trabajos.append((tr[1], tr[1], tr[2], False, 0.0, None))
+            trabajos.append((tr[1], tr[1], tr[2], False, 0.0, None, 0.0))
         else:
             # La pareja: medida desde el sitio de la víctima, como su anclaje.
-            _, nombre, ata, vic, dy = tr
-            trabajos.append((nombre + ' ataca', ata, None, True, dy, 0.0))
-            trabajos.append((nombre + ' recibe', vic, None, False, 0.0, 0.0))
-    for clave, nombre, rango, giro, dy, h_fijo in trabajos:
-        f0, f1 = tramo(poner_accion(nombre, giro, dy), rango)
+            _, nombre, ata, vic, dy, gira, juntos = tr
+            if juntos is not None:
+                # Una sola imagen: el clip se mide con el que recibe (el
+                # anclaje) y "gana" con el otro, para que la cámara siga a los dos.
+                trabajos.append((nombre, vic, None, False, 0.0, 0.0, juntos))
+                trabajos.append((nombre + ' gana', ata, None, False, 0.0, 0.0, juntos))
+                continue
+            trabajos.append((nombre + ' ataca', ata, None, gira, dy, 0.0, 0.0))
+            trabajos.append((nombre + ' recibe', vic, None, False, 0.0, 0.0, 0.0))
+    for clave, nombre, rango, giro, dy, h_fijo, yaw in trabajos:
+        f0, f1 = tramo(poner_accion(nombre, giro, dy, yaw=yaw or 0.0), rango)
         sc.frame_set(f0)
         h0 = -hueso('Hips').y if h_fijo is None else h_fijo
         l0 = hueso('Hips').x
@@ -505,14 +738,30 @@ for clave in A.personajes.split(','):
                 continue
             render_clip(nombre, carpeta, rango)
         else:
-            _, nombre, ata, vic, dy = tr
-            ca = recuadro(ata, giro=True, dy=dy)
+            _, nombre, ata, vic, dy, gira, juntos = tr
+            if juntos is not None:
+                continue
+            ca = recuadro(ata, giro=gira, dy=dy)
             cv = recuadro(vic)
             caja = (min(ca[0], cv[0]), max(ca[1], cv[1]), min(ca[2], cv[2]), max(ca[3], cv[3]))
-            for lado, fbx, giro, d in (('ataca', ata, True, dy), ('recibe', vic, False, 0.0)):
+            for lado, fbx, giro, d in (('ataca', ata, gira, dy), ('recibe', vic, False, 0.0)):
                 carpeta = os.path.join(A.salida, clave, '%s_%s' % (carpeta_de(nombre), lado))
                 if os.path.exists(os.path.join(carpeta, 'clip.json')):
                     continue
                 render_clip(fbx, carpeta, giro=giro, dy=d, caja=caja, pareja='%s %s' % (nombre, lado))
         print('HECHO %s %s %.1f s' % (clave, tr[1], time.time() - t), flush=True)
+
+# Las parejas juntas, al final (copian al luchador y lo visten de los dos).
+for clave in A.personajes.split(','):
+    for tr in leer_clips():
+        if tr[0] != 'pareja' or tr[6] is None:
+            continue
+        t = time.time()
+        _, nombre, ata, vic, dy, gira, juntos = tr
+        carpeta = os.path.join(A.salida, clave, carpeta_de(nombre))
+        if os.path.exists(os.path.join(carpeta, 'clip.json')):
+            continue
+        otro = 'B' if clave == 'A' else 'A'
+        render_juntos(nombre, ata, vic, juntos, clave, otro, carpeta)
+        print('HECHO %s %s %.1f s' % (clave, nombre, time.time() - t), flush=True)
 print('FIN', flush=True)

@@ -26,7 +26,8 @@ Todo se hace en local, en el PC, con Blender. Nada en la nube.
 B=C:/Users/JUANM/ia_imagenes/blender/blender-5.3.1-windows-x64/blender.exe
 COMUN="--blend handoff/handoff/modelo/lean.blend --ayudas handoff/handoff/scripts_blender
        --animaciones C:/Users/JUANM/OneDrive/Escritorio/Animaciones
-       --impactos handoff/handoff/datos/catalogo_impactos.json --clips tool/sprites3d/clips.txt"
+       --impactos handoff/handoff/datos/catalogo_impactos.json --clips tool/sprites3d/clips.txt
+       --llaves $(pwd)/tool/sprites3d/llaves"
 
 # 1. Medir los huesos de cada clip a 30 fps (sin renderizar, ~25 s): hacia
 #    delante, arriba y de lado (el lado dice si un golpe es un gancho y hacia
@@ -74,7 +75,21 @@ encima del otro y que casi todos los golpes llevan la reacción de su tipo.
 
 - `clips.txt`: los clips que se renderizan. Además del nombre del FBX:
   `Nombre @ 1-90` (solo esos fotogramas: los bailes enteros duran 8-11 s) y
-  `= derribo | Atacante | Víctima | -1.40` (una pareja con la misma cámara).
+  `= derribo | Atacante | Víctima | -1.40` (una pareja con la misma cámara: el
+  atacante se gira 180° y se pinta aparte; con `| tal cual`, sin girarlo) y
+  `= palanca | Gana | Pierde | 0 | juntos -40` (los dos en la misma imagen,
+  girados 40°: se tapan como de verdad; el atlas de cada luchador lo tiene
+  ganando y el juego no pinta al otro, que solo cuenta para la cámara).
+- `llaves/`: los FBX de la palanca de brazo (`--llaves`), hechos con otro
+  esqueleto: `render.py` los pasa al del modelo copiando la posición de cada
+  hueso en el mundo. En esos FBX el "atacante" es el que acaba con el brazo
+  estirado: gana el "defensor".
+- `arreglar_llave.py`: busca en una llave de dos los fotogramas con un tirón
+  suelto (se rehacen entre sus vecinos) y gira un poco tronco, cuello y piernas
+  donde un cuerpo se mete en el otro (los brazos no, para no romper el agarre).
+  Deja `llaves/<llave>_arreglos.json`, que `render.py` aplica solo. En la
+  palanca: 9 tirones y, después, nada se mete más de 4 mm (con cápsulas por
+  hueso).
 - `render.py`: el render por lotes (Eevee o Cycles), y con `--medir`, los huesos.
   Las mallas del modelo se enganchan al esqueleto al abrirlo: sin eso, el
   atacante del derribo (girado 180° y a 1,40 m) salía estirado en arcos.
@@ -135,9 +150,13 @@ defensa tiene medidos (golpes a la cara): si no, el golpe entra limpio.
 
 ## Lo que no está
 
-- Las llaves, el suelo (ground and pound) y el sprawl siguen con el dibujo: no
-  hay clips de Mixamo que valgan. La guillotina se abandonó en el traspaso
-  (brazos cortos del esqueleto).
+- En 3D, lo del suelo que no acaba la pelea (llaves que no cierran, sprawl,
+  reversión) no se enseña en vídeo: se cuenta con texto. Se ve en el dibujo
+  (Ajustes, 2D). Los finales en el suelo sí: la palanca de brazo entera; las
+  demás llaves y el ground and pound, con el derribo y el que gana se levanta
+  a celebrar mientras el otro se queda en la lona. No hay clips del
+  estrangulamiento, el triángulo o la kimura; la guillotina se abandonó en el
+  traspaso (brazos cortos del esqueleto).
 - El derribo: los clips de Mixamo no están rotos (el traspaso decía que sí):
   el atacante va girado 180° y a 1,40 m. Medido: manos en las piernas del rival
   a 7-14 cm durante el agarre.
@@ -145,8 +164,8 @@ defensa tiene medidos (golpes a la cara): si no, el golpe entra limpio.
   B, calzona roja y piel más oscura). El rival es el que viste su color. Las
   capas de pelo, barba, tatuajes y el tinte de la calzona según
   `lib/aspecto.dart` están por hacer: cada capa multiplica los fotogramas.
-- El KO de patada baja acaba con un golpe al cuerpo y el que recibe cae de
-  rodillas: no hay ninguna caída medida por una patada a la pierna.
+- El KO de patada baja acaba con una patada baja y la caída que se dobla
+  (Livershot Knockdown, afinidad 1): no hay una caída hecha para la pierna.
 - Medido solo en el emulador y en Windows; falta un móvil de gama baja real.
   En el emulador el 3D va algo más fluido que el dibujo (26 ms por fotograma
   frente a 31) y los dos tienen los mismos tirones, que son del emulador.
