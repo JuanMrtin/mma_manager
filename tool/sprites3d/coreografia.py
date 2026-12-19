@@ -88,6 +88,12 @@ def fuerza_de(clip):
     return 'leve'
 
 
+# Lo que vale para una patada a la pierna: la pierna que cede y, si es la
+# que acaba la pelea, doblarse y caer al suelo.
+# (Knocked Down no: sale despedido hacia atrás, de más para una patada a la pierna.)
+PIERNA = ('Hit Reaction', 'Livershot Knockdown')
+
+
 def objetivo_de_reaccion(clip):
     cat, sub = CAT.get(clip, ('', ''))
     if clip == 'Livershot Knockdown':
@@ -254,7 +260,8 @@ def afinidad(kind, signo, r, obj):
     if fuerza_de(r) in ('ko', 'caida'):
         return 1
     if obj == 'pierna':
-        return 2 if r == 'Hit Reaction' else 0
+        # La pierna cede; con un KO de patada baja, se va al suelo.
+        return 2 if r == 'Hit Reaction' else (1 if r in PIERNA else 0)
     if obj == 'body':
         if kind in ('patada_media', 'patada_alta', 'gancho'):
             return COSTADO.get(r, 0)
@@ -295,7 +302,7 @@ for g in golpes:
             ro = objetivo_de_reaccion(r)
             if ro in im['objetivos']:
                 obj = ro
-            elif im['objetivo'] == 'pierna' and (ro == 'body' and fuerza_de(r) == 'leve' or r == 'Hit Reaction'):
+            elif im['objetivo'] == 'pierna' and (ro == 'body' and fuerza_de(r) == 'leve' or r in PIERNA):
                 obj = 'pierna'
             else:
                 continue
