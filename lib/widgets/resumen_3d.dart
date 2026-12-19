@@ -1123,9 +1123,10 @@ class _Coreografo {
     return true;
   }
 
-  /// La palanca de brazo (los FBX de `tool/sprites3d/llaves`): el que gana,
-  /// de rodillas sobre el otro, pasa la pierna, cae de espaldas con el brazo
-  /// estirado y el otro palmea. Los dos van en la misma imagen (se tapan como
+  /// La palanca de brazo (`tool/sprites3d/llaves`, pulida con
+  /// `pulir_palanca.py`): el que gana, de espaldas con el otro de rodillas en
+  /// su guardia, le coge el brazo, le pasa la pierna por encima de la cabeza,
+  /// lo tumba y se lo estira; el otro palmea. Los dos van en la misma imagen (se tapan como
   /// de verdad): la pinta el que gana y el que pierde no se pinta, pero su
   /// cuerpo cuenta para la cámara. El rótulo, cuando empieza a palmear.
   bool palanca() {
@@ -1138,9 +1139,9 @@ class _Coreografo {
     return true;
   }
 
-  /// Cuándo empieza a palmear en la palanca (fotograma 52 del clip, a 30 por
-  /// segundo).
-  static const double _palmea = 52 / 30;
+  /// Cuándo empieza a palmear en la palanca (fotograma 60 del clip, a 30 por
+  /// segundo: la mano ya está en la espinilla del que gana).
+  static const double _palmea = 60 / 30;
 
   /// El instante del rótulo, si el 3D lo pone en otro sitio que el dibujo.
   double? tRotuloPropio;

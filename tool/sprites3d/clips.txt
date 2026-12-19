@@ -120,6 +120,6 @@ Long Right Side Step
 = derribo_largo | Double Leg Takedown - Attacker | Double Leg Takedown - Victim (1) | -1.40
 
 # La palanca de brazo (tool/sprites3d/llaves, con --llaves): los dos FBX en el mismo origen,
-# arreglados con arreglar_llave.py y pintados juntos (se tapan bien), vistos a -40 grados como el vídeo.
-# Ojo: en los FBX el "atacante" es el que acaba con el brazo estirado; gana el "defensor".
-= palanca | armbar_v6_defensor | armbar_v6_atacante | 0 | juntos -40
+# pulidos con pulir_palanca.py (armbar_v7_*.json) y pintados juntos (se tapan bien), vistos a -40 grados como el vídeo.
+# Gana el "atacante": tumbado boca arriba, hace la palanca desde la guardia.
+= palanca | armbar_v7_atacante | armbar_v7_defensor | 0 | juntos -40

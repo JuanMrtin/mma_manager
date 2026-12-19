@@ -80,16 +80,32 @@ encima del otro y que casi todos los golpes llevan la reacción de su tipo.
   `= palanca | Gana | Pierde | 0 | juntos -40` (los dos en la misma imagen,
   girados 40°: se tapan como de verdad; el atlas de cada luchador lo tiene
   ganando y el juego no pinta al otro, que solo cuenta para la cámara).
-- `llaves/`: los FBX de la palanca de brazo (`--llaves`), hechos con otro
-  esqueleto: `render.py` los pasa al del modelo copiando la posición de cada
-  hueso en el mundo. En esos FBX el "atacante" es el que acaba con el brazo
-  estirado: gana el "defensor".
-- `arreglar_llave.py`: busca en una llave de dos los fotogramas con un tirón
-  suelto (se rehacen entre sus vecinos) y gira un poco tronco, cuello y piernas
-  donde un cuerpo se mete en el otro (los brazos no, para no romper el agarre).
-  Deja `llaves/<llave>_arreglos.json`, que `render.py` aplica solo. En la
-  palanca: 9 tirones y, después, nada se mete más de 4 mm (con cápsulas por
-  hueso).
+- `llaves/`: la palanca de brazo. Los FBX (`armbar_v6_*.fbx`, hechos con otro
+  esqueleto: en ellos el "atacante" es el que está abajo y gana) y lo que se
+  pinta, `armbar_v7_*.json`: la palanca ya pasada al esqueleto del modelo y
+  pulida. `render.py` carga `llaves/<nombre>.json` si existe, y si no, el FBX
+  (copiando dónde está cada hueso en el mundo: los giros no valen tal cual).
+- `pulir_palanca.py`: hace los `armbar_v7_*.json` desde los FBX, dentro de
+  `render.py` (`--pulir`), con las medidas de este modelo. Rehace los tirones
+  de la captura y la suaviza; estira el brazo atrapado con el codo sobre la
+  cadera del que gana y lo pasa de recto (la hiperextensión); lleva las manos
+  del que gana a esa muñeca; le pasa la pierna derecha por encima de la cabeza
+  del otro y la izquierda por el pecho; el que pierde dobla las rodillas y
+  palmea en la espinilla. Luego, con las mallas de verdad, mira qué vértices de
+  uno quedan dentro del otro (el más cercano y su normal, y si un rayo cruza la
+  malla un número impar de veces) y aparta el brazo o la pierna que toque, poco
+  a poco y suave en el tiempo. Para rehacerla:
+
+  ```
+  $B -b --factory-startup -P tool/sprites3d/render.py -- $COMUN --personajes A \
+     --clips <una lista con la línea de la palanca en v6> --salida build/sprites3d/pulir \
+     --pulir tool/sprites3d/pulir_palanca.py
+  ```
+
+  Escribe `llaves/armbar_v7_*.json` y cuenta lo que queda: la media de lo que
+  se mete un cuerpo en el otro (mm) y los fotogramas que pasan de 1,5 cm.
+  `--choques <json>` mide lo mismo en cualquier pareja `juntos` sin pulir y
+  `--fotogramas 2,40,78` pinta solo esos (para mirar sin esperar al clip).
 - `render.py`: el render por lotes (Eevee o Cycles), y con `--medir`, los huesos.
   Las mallas del modelo se enganchan al esqueleto al abrirlo: sin eso, el
   atacante del derribo (girado 180° y a 1,40 m) salía estirado en arcos.

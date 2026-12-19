@@ -55,7 +55,9 @@ def main():
         if not l:
             continue
         if l.startswith('='):
-            rapidos.append(l)  # el derribo, entero
+            # El derribo, entero y a 30; una llave de los dos juntos (la
+            # palanca: lenta y larga), a 15.
+            (lentos if 'juntos' in l.split('|')[-1] else rapidos).append(l)
             continue
         nombre = l.split('@')[0].strip()
         vistos.add(nombre)

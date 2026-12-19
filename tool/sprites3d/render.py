@@ -44,7 +44,6 @@ cada pareja dura lo mismo.
 Los materiales y la luz son los del prototipo (pelea_render3.py).
 """
 import argparse
-import glob
 import json
 import math
 import os
@@ -53,7 +52,7 @@ import time
 
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
-from mathutils import Quaternion, Vector
+from mathutils import Matrix, Vector
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 ap = argparse.ArgumentParser()
@@ -73,6 +72,11 @@ ap.add_argument('--muestras', type=int, default=32)
 ap.add_argument('--inclinacion', type=float, default=8, help='grados que mira hacia abajo la cámara')
 ap.add_argument('--margen', type=float, default=0.18, help='metros alrededor de los huesos')
 ap.add_argument('--solo', type=int, default=0, help='solo los N primeros fotogramas (pruebas)')
+ap.add_argument('--choques', default=None,
+                help='en vez de pintar las parejas juntas, mide cuánto se mete una malla en la otra (JSON)')
+ap.add_argument('--pulir', default=None,
+                help='script que retoca una pareja juntos en este esqueleto (pulir_palanca.py) y la guarda en --llaves')
+ap.add_argument('--fotogramas', default=None, help='solo estos fotogramas del clip, separados por comas (pruebas)')
 ap.add_argument('--medir', default=None,
                 help='no renderiza: guarda en este JSON los huesos de cada clip a 30 fps (para coreografia.py)')
 A = ap.parse_args(argv)
@@ -316,6 +320,11 @@ def cargar_accion(nombre):
         return ACCIONES[nombre]
     antes = set(bpy.data.objects)
     antes_a = set(bpy.data.actions)
+    if A.llaves and os.path.exists(os.path.join(A.llaves, nombre + '.json')):
+        acc = accion_de_json(os.path.join(A.llaves, nombre + '.json'), nombre)
+        acc.use_fake_user = True
+        ACCIONES[nombre] = acc
+        return acc
     if A.llaves and os.path.exists(os.path.join(A.llaves, nombre + '.fbx')):
         acc = copiar_llave(os.path.join(A.llaves, nombre + '.fbx'), nombre)
         acc.use_fake_user = True
@@ -340,14 +349,6 @@ def copiar_llave(ruta, nombre):
     nuevos = [o for o in bpy.data.objects if o not in antes]
     src = [o for o in nuevos if o.type == 'ARMATURE'][0]
     f0, f1 = (int(round(x)) for x in src.animation_data.action.frame_range)
-    # Los arreglos de arreglar_llave.py: tirones que se rehacen entre vecinos
-    # y huesos girados un poco para que nadie atraviese a nadie.
-    tirones, giros = set(), {}
-    for j in glob.glob(os.path.join(os.path.dirname(ruta), '*_arreglos.json')):
-        d = json.load(open(j, encoding='utf-8'))
-        if nombre in d:
-            tirones = set(d.get('tirones', []))
-            giros = d[nombre]
     for pb in src.pose.bones:
         pb.rotation_mode = 'QUATERNION'
     arm.rotation_euler = GIRO0
@@ -362,12 +363,6 @@ def copiar_llave(ruta, nombre):
     claves = {pb.name: [] for pb in huesos}
     for f in range(f0, f1 + 1):
         sc.frame_set(f)
-        if str(f) in giros:
-            for n, q in giros[str(f)].items():
-                spb = src.pose.bones.get(PRE + n)
-                if spb is not None:
-                    spb.rotation_quaternion = spb.rotation_quaternion @ Quaternion(q)
-            bpy.context.view_layer.update()
         pose = {}
         for pb in huesos:
             if pb.name not in src.pose.bones:
@@ -385,19 +380,6 @@ def copiar_llave(ruta, nombre):
             claves[pb.name].append((f, base.to_quaternion().normalized(), base.translation.copy()))
     for o in nuevos:
         bpy.data.objects.remove(o, do_unlink=True)
-    # Los tirones, entre el fotograma bueno de antes y el de después.
-    for n, ks in claves.items():
-        buenos = [k for k in ks if k[0] not in tirones]
-        for i, (f, q, t) in enumerate(ks):
-            if f not in tirones or not buenos:
-                continue
-            a = max((k for k in buenos if k[0] < f), default=None, key=lambda k: k[0])
-            b = min((k for k in buenos if k[0] > f), default=None, key=lambda k: k[0])
-            if a is None or b is None:
-                a = b = a or b
-            u = 0.0 if b[0] == a[0] else (f - a[0]) / (b[0] - a[0])
-            qb = b[1] if a[1].dot(b[1]) >= 0 else -b[1]
-            ks[i] = (f, a[1].slerp(qb, u), a[2].lerp(b[2], u))
     arm.animation_data_create()
     for pb in huesos:
         q_antes = None
@@ -503,6 +485,8 @@ def render_clip(nombre, carpeta, rango=None, giro=False, dy=0.0, caja=None, pare
     os.makedirs(carpeta, exist_ok=True)
     puntos = {'cabeza': [], 'pecho': [], 'cadera': []}
     marcos = list(range(f0, ultimo + 1, A.paso))
+    if A.fotogramas:
+        marcos = [int(x) for x in A.fotogramas.split(',')]
     for f in marcos:
         sc.frame_set(f)
         puntos['cabeza'].append(a_pixel(hueso('Head')))
@@ -510,9 +494,14 @@ def render_clip(nombre, carpeta, rango=None, giro=False, dy=0.0, caja=None, pare
         puntos['cadera'].append(a_pixel(hueso('Hips')))
     # Todo el clip en una sola llamada: fotograma a fotograma, cada render
     # se pasaba ~2 s preparándose (con 8 muestras o con 32, igual).
-    sc.frame_start, sc.frame_end, sc.frame_step = f0, ultimo, A.paso
     sc.render.filepath = os.path.join(os.path.abspath(carpeta), 'r_')
-    bpy.ops.render.render(animation=True)
+    if A.fotogramas:
+        for f in marcos:
+            sc.frame_start = sc.frame_end = f
+            bpy.ops.render.render(animation=True)
+    else:
+        sc.frame_start, sc.frame_end, sc.frame_step = f0, ultimo, A.paso
+        bpy.ops.render.render(animation=True)
     for k, f in enumerate(marcos):
         os.replace(os.path.join(carpeta, 'r_%04d.png' % f), os.path.join(carpeta, 'f_%03d.png' % k))
 
@@ -532,6 +521,46 @@ def render_clip(nombre, carpeta, rango=None, giro=False, dy=0.0, caja=None, pare
         'impactos': impactos,
         'puntos': puntos,
     }, open(os.path.join(carpeta, 'clip.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+
+
+def es_dedo(n):
+    return 'Hand' in n and any(k in n for k in ('Thumb', 'Index', 'Middle', 'Ring', 'Pinky'))
+
+
+def accion_a_json(esq, f0, f1, ruta):
+    """La acción de [esq], ya en este esqueleto: el giro de cada hueso (sin los
+    dedos, que van en puño) y el sitio de la cadera, fotograma a fotograma."""
+    huesos = [pb for pb in esq.pose.bones if not es_dedo(pb.name)]
+    d = {'f0': f0, 'giros': {pb.name.replace(PRE, ''): [] for pb in huesos}, 'cadera': []}
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f)
+        for pb in huesos:
+            d['giros'][pb.name.replace(PRE, '')].append([round(x, 5) for x in pb.rotation_quaternion])
+        d['cadera'].append([round(x, 5) for x in esq.pose.bones[PRE + 'Hips'].location])
+    json.dump(d, open(ruta, 'w', encoding='utf-8'), separators=(',', ':'))
+
+
+def accion_de_json(ruta, nombre):
+    """Lo que guarda accion_a_json, otra vez acción."""
+    d = json.load(open(ruta, encoding='utf-8'))
+    arm.animation_data_create()
+    arm.animation_data.action = None
+    for n, qs in d['giros'].items():
+        pb = arm.pose.bones.get(PRE + n)
+        if pb is None:
+            continue
+        pb.rotation_mode = 'QUATERNION'
+        for i, q in enumerate(qs):
+            pb.rotation_quaternion = q
+            pb.keyframe_insert('rotation_quaternion', frame=d['f0'] + i)
+    cad = arm.pose.bones[PRE + 'Hips']
+    for i, t in enumerate(d['cadera']):
+        cad.location = t
+        cad.keyframe_insert('location', frame=d['f0'] + i)
+    acc = arm.animation_data.action
+    acc.name = nombre
+    arm.animation_data.action = None
+    return acc
 
 
 def copiar_luchador():
@@ -589,6 +618,22 @@ def render_juntos(nombre, ata, vic, yaw, quien_ataca, quien_recibe, carpeta):
     acc_v = poner_accion(vic, yaw=yaw)
     acc_a = poner_accion(ata, yaw=yaw, esq=esq2)
     f0, f1 = tramo(acc_v, None)
+    if A.pulir:
+        # El retoque, aquí: con los huesos y las mallas que se pintan.
+        ns = {'bpy': bpy, 'pierde': arm, 'gana': esq2, 'copias': copias, 'f0': f0, 'f1': f1, 'sc': sc, 'PRE': PRE,
+              'es_dedo': es_dedo, 'cuerpo_pierde': bpy.data.objects['cuerpo'],
+              'cuerpo_gana': [c for c in copias if c.type == 'MESH' and c.name.split('.')[0] == 'cuerpo'][0],
+              '__file__': os.path.abspath(A.pulir), '__name__': 'pulir'}
+        exec(compile(open(A.pulir, encoding='utf-8').read(), A.pulir, 'exec'), ns)
+        for esq, n in ((arm, vic), (esq2, ata)):
+            ruta = os.path.join(A.llaves, ns['NOMBRE'](n) + '.json')
+            accion_a_json(esq, f0, f1, ruta)
+            print('GUARDADA', ruta, flush=True)
+    if A.choques:
+        medir_choques(nombre, f0, f1, copias)
+    if A.choques or A.pulir:
+        limpiar_copia(copias)
+        return
 
     def huesos_de(e, n):
         return e.matrix_world @ e.pose.bones[PRE + n].head
@@ -625,14 +670,21 @@ def render_juntos(nombre, ata, vic, yaw, quien_ataca, quien_recibe, carpeta):
     os.makedirs(carpeta, exist_ok=True)
     puntos = {'cabeza': [], 'pecho': [], 'cadera': []}
     marcos = list(range(f0, ultimo + 1, A.paso))
+    if A.fotogramas:
+        marcos = [int(x) for x in A.fotogramas.split(',')]
     for f in marcos:
         sc.frame_set(f)
         puntos['cabeza'].append(a_pixel(huesos_de(arm, 'Head')))
         puntos['pecho'].append(a_pixel(huesos_de(arm, 'Spine2')))
         puntos['cadera'].append(a_pixel(huesos_de(arm, 'Hips')))
-    sc.frame_start, sc.frame_end, sc.frame_step = f0, ultimo, A.paso
     sc.render.filepath = os.path.join(os.path.abspath(carpeta), 'r_')
-    bpy.ops.render.render(animation=True)
+    if A.fotogramas:
+        for f in marcos:
+            sc.frame_start = sc.frame_end = f
+            bpy.ops.render.render(animation=True)
+    else:
+        sc.frame_start, sc.frame_end, sc.frame_step = f0, ultimo, A.paso
+        bpy.ops.render.render(animation=True)
     for k, f in enumerate(marcos):
         os.replace(os.path.join(carpeta, 'r_%04d.png' % f), os.path.join(carpeta, 'f_%03d.png' % k))
     fps_clip = sc.render.fps / sc.render.fps_base
@@ -643,7 +695,11 @@ def render_juntos(nombre, ata, vic, yaw, quien_ataca, quien_recibe, carpeta):
         'inclinacion': A.inclinacion, 'giro': yaw, 'ancla_pies': a_pixel(Vector((0.0, 0.0, 0.0))),
         'impactos': [], 'puntos': puntos,
     }, open(os.path.join(carpeta, 'clip.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    # Fuera la copia: el luchador vuelve a estar solo.
+    limpiar_copia(copias)
+
+
+def limpiar_copia(copias):
+    """Fuera la copia: el luchador vuelve a estar solo."""
     for c in copias:
         for mm in (c.data.materials if c.type == 'MESH' else []):
             if mm is not None:
@@ -651,6 +707,102 @@ def render_juntos(nombre, ata, vic, yaw, quien_ataca, quien_recibe, carpeta):
         bpy.data.objects.remove(c, do_unlink=True)
     arm.rotation_euler = GIRO0
     arm.location = SITIO0
+
+
+def medir_choques(nombre, f0, f1, copias):
+    """Cuánto se mete cada luchador en el otro, fotograma a fotograma, con la
+    malla del cuerpo (la única casi cerrada; calzona y guantes son láminas con
+    grosor): un vértice está dentro si queda detrás de la cara más cercana del
+    otro, a menos de 12 cm, y los rayos que salen de él cruzan esa malla un
+    número impar de veces (dos de tres). Por pareja de huesos, lo más hondo."""
+    from mathutils.bvhtree import BVHTree
+    rayos = [Vector((0, 0, 1)), Vector((0.8, 0.6, 0)), Vector((-0.6, 0.8, -0.1)).normalized()]
+
+    def dentro(arbol, p):
+        impares = 0
+        for d in rayos:
+            n, q = 0, p
+            for _ in range(16):
+                loc, _, _, _ = arbol.ray_cast(q, d, 3.0)
+                if loc is None:
+                    break
+                n += 1
+                q = loc + d * 1e-4
+            impares += n % 2
+        return impares >= 2
+
+    def mallas(objs):
+        return [o for o in objs if o.type == 'MESH' and o.name.split('.')[0] == 'cuerpo']
+
+    orig = mallas(arm.children_recursive)
+    copia = mallas(copias)
+    subs = []
+    for o in orig + copia:
+        for md in o.modifiers:
+            if md.type == 'SUBSURF':
+                subs.append((md, md.levels))
+                md.levels = 0
+
+    def grupos(o):
+        nombres = {g.index: g.name.replace(PRE, '') for g in o.vertex_groups}
+        out = []
+        for v in o.data.vertices:
+            g = max(v.groups, key=lambda x: x.weight, default=None)
+            out.append(nombres.get(g.group, '?') if g else '?')
+        return out
+
+    info = {o.name: grupos(o) for o in orig + copia}
+
+    def nube(objs, dg):
+        vs, caras, quien = [], [], []
+        for o in objs:
+            ev = o.evaluated_get(dg)
+            m = ev.to_mesh()
+            base = len(vs)
+            mw = ev.matrix_world
+            g = info[o.name]
+            for i, v in enumerate(m.vertices):
+                vs.append(mw @ v.co)
+                quien.append(g[i] if i < len(g) else '?')
+            caras += [[base + i for i in p.vertices] for p in m.polygons]
+            ev.to_mesh_clear()
+        return vs, caras, quien
+
+    res = []
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f)
+        dg = bpy.context.evaluated_depsgraph_get()
+        a = nube(copia, dg)   # el que gana (la copia lleva la acción del que ataca)
+        b = nube(orig, dg)
+        fila = {'f': f, 'suelo_gana': round(min(v.z for v in a[0]), 3), 'suelo_pierde': round(min(v.z for v in b[0]), 3)}
+        for clave, (va, _, qa), (vb, cb, qb) in (('gana_en_pierde', a, b), ('pierde_en_gana', b, a)):
+            arbol = BVHTree.FromPolygons(vb, cb)
+            peor = {}
+            for v, q in zip(va, qa):
+                loc, nor, idx, d = arbol.find_nearest(v, 0.12)
+                if loc is None or (v - loc).dot(nor) >= 0 or not dentro(arbol, v):
+                    continue
+                otro = qb[cb[idx][0]]
+                k = q + '>' + otro
+                if d > peor.get(k, 0):
+                    peor[k] = d
+            fila[clave] = sorted(((round(d, 3), k) for k, d in peor.items()), reverse=True)[:6]
+        res.append(fila)
+        print('CHOQUE', f, fila['suelo_gana'], fila['suelo_pierde'], fila['gana_en_pierde'][:2], fila['pierde_en_gana'][:2],
+              flush=True)
+        if f in (60, f1):
+            # El relieve del que pierde (sin el giro de la escena): lo más alto
+            # de su cuerpo en cada cuadro de 5 cm, para saber por dónde pasar.
+            giro = Matrix.Rotation(-arm.rotation_euler.z + GIRO0[2], 4, 'Z')
+            rel = {}
+            for v in b[0]:
+                p = giro @ v
+                k = (round(p.x / 0.05), round(p.y / 0.05))
+                rel[k] = max(rel.get(k, -1.0), p.z)
+            fila['relieve'] = {'%d,%d' % k: round(z, 3) for k, z in rel.items()}
+    for md, lv in subs:
+        md.levels = lv
+    json.dump(res, open(A.choques, 'w', encoding='utf-8'), indent=0)
 
 
 def carpeta_de(nombre):
