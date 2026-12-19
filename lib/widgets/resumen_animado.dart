@@ -150,6 +150,15 @@ class ResumenAnimado extends StatefulWidget {
     return g.realDe(g.foto);
   }
 
+  /// Si el momento se ve en vídeo con la opción elegida en Ajustes. En 2D,
+  /// todos; en 3D, todo menos lo del suelo que no acaba la pelea (la llave
+  /// que no entra, el sprawl, la reversión): no hay animaciones para eso y no
+  /// se mezcla el dibujo con el 3D.
+  static bool seVe(MomentoClave m) => !AppPrefs.peleas3d || _seVeEn3d(m.tipo);
+
+  /// Los momentos de [ms] que se ven en vídeo ([seVe]).
+  static List<MomentoClave> losQueSeVen(List<MomentoClave> ms) => [for (final m in ms) if (seVe(m)) m];
+
   /// Pinta lo que no se mueve (gradas, pabellón, lona y reja) antes de que se
   /// abra el resumen (se llama desde el resultado): sin esto, el primer
   /// fotograma del resumen se atascaba. Se hace un rato después, con la
@@ -231,7 +240,7 @@ class ResumenAnimado extends StatefulWidget {
 
   static String _claveDelMovimiento(
           List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, bool vivo, bool soloPunos) =>
-      '${ms[k].tipo.name}|${ms[k].asalto}|$k|${ms[k].texto}|$empate|${arma?.name}|$vivo|$soloPunos';
+      '${ms[k].tipo.name}|${ms[k].tono}|${ms[k].asalto}|$k|${ms[k].texto}|$empate|${arma?.name}|$vivo|$soloPunos';
 
   @override
   State<ResumenAnimado> createState() => _ResumenAnimadoState();

@@ -455,6 +455,12 @@ class Sprites3d {
   }
 }
 
+/// Lo que se ve en 3D: todo menos lo que pasa en el suelo sin acabar la
+/// pelea (la llave que no entra, el sprawl, la reversión), que no tiene
+/// animaciones. Un final en el suelo sí: el derribo y el que gana celebra.
+bool _seVeEn3d(TipoDeMomento tipo) =>
+    tipo != TipoDeMomento.sumision && tipo != TipoDeMomento.sprawl && tipo != TipoDeMomento.reversion;
+
 // ── La coreografía de un momento ─────────────────────────────────────────────
 
 /// Un trozo de la pista de un luchador: un clip desde [t0] (segundos del
@@ -465,9 +471,18 @@ class _Tramo {
   final double t0, c0, dur;
   final bool bucle, espejo;
 
+  /// El atlas que se pinta, si no es el de [clip] (que da las medidas): en la
+  /// palanca, los dos van en la misma imagen.
+  final String? dibujo;
+
+  /// No se pinta (va dentro de la imagen del otro), pero cuenta para la cámara.
+  final bool oculto;
+
   /// (instante, anclaje en metros), en orden. Entre dos, suave.
   final List<(double, double)> xs;
-  _Tramo(this.clip, this.t0, this.c0, this.dur, double x, {required this.espejo, this.bucle = false}) : xs = [(t0, x)];
+  _Tramo(this.clip, this.t0, this.c0, this.dur, double x,
+      {required this.espejo, this.bucle = false, this.dibujo, this.oculto = false})
+      : xs = [(t0, x)];
 
   double xEn(double t) {
     if (t <= xs.first.$1) return xs.first.$2;
@@ -547,6 +562,9 @@ class _Lado {
 
   /// Desde cuándo puede empezar otra cosa.
   double libre = 0;
+
+  /// En un derribo, cuándo acaba el clip del que derriba (ya de pie).
+  double libreDelDerribo = 0;
   final String guardia;
   final double faseGuardia;
   _Lado(this.s, this.guardia, this.faseGuardia);
@@ -595,12 +613,13 @@ class _Coreografo {
 
   /// Pone [clip] en la pista de [l] desde [t0]: corta lo anterior y, si no se
   /// da [x], sigue donde estaba la cadera.
-  _Tramo poner(_Lado l, String clip, double t0, {double c0 = 0, bool bucle = false, double? x, bool? espejo}) {
+  _Tramo poner(_Lado l, String clip, double t0,
+      {double c0 = 0, bool bucle = false, double? x, bool? espejo, String? dibujo, bool oculto = false}) {
     final _Clip3d c = _clips[clip]!;
     final bool esp = espejo ?? l.s < 0;
     final double xc = l.pista.tramos.isEmpty ? 0 : cadera(l, t0) - (esp ? -1 : 1) * c.cadH(c0);
     l.pista.tramos.removeWhere((tr) => tr.t0 >= t0 - 1e-6);
-    final _Tramo tr = _Tramo(clip, t0, c0, c.dur, x ?? xc, espejo: esp, bucle: bucle);
+    final _Tramo tr = _Tramo(clip, t0, c0, c.dur, x ?? xc, espejo: esp, bucle: bucle, dibujo: dibujo, oculto: oculto);
     l.pista.tramos.add(tr);
     return tr;
   }
@@ -829,12 +848,13 @@ class _Coreografo {
     };
   }
 
-  /// El tipo de golpe con el que acaba un KO de puño (un KO de gancho, con
-  /// un gancho).
+  /// El tipo de golpe con el que acaba un KO (uno de gancho, con un gancho;
+  /// uno de patada baja, con una patada a la pierna).
   String? get _tipoDelArma => switch (arma) {
         ArmaDeFinal.cruzado => 'directo',
         ArmaDeFinal.gancho => 'gancho',
         ArmaDeFinal.uppercut => 'uppercut',
+        ArmaDeFinal.patadaBaja => 'patada_baja',
         _ => null,
       };
 
@@ -851,18 +871,23 @@ class _Coreografo {
 
   _Coreo? hacer() {
     final TipoDeMomento tipo = momento.tipo;
-    if (tipo == TipoDeMomento.sumision ||
-        tipo == TipoDeMomento.sumisionFinal ||
-        tipo == TipoDeMomento.sprawl ||
-        tipo == TipoDeMomento.reversion ||
-        (tipo == TipoDeMomento.ko && arma == ArmaDeFinal.gnp)) {
-      return null;
-    }
+    // En el suelo no hay animaciones: las llaves que no acaban la pelea, el
+    // sprawl y la reversión no se ven en 3D (ver [ResumenAnimado.seVe]).
+    if (!_seVeEn3d(tipo)) return null;
     if (!_hay(act.guardia) || !_hay(rec.guardia)) return null;
     poner(act, act.guardia, 0, c0: act.faseGuardia, bucle: true, x: -0.55);
     poner(rec, rec.guardia, 0, c0: rec.faseGuardia, bucle: true, x: 0.55);
 
-    if (tipo == TipoDeMomento.derribos) {
+    // El final en el suelo (una llave, golpes abajo): lo derriba, se levanta
+    // y celebra; el otro se queda en la lona.
+    final bool finalEnElSuelo = tipo == TipoDeMomento.sumisionFinal || (tipo == TipoDeMomento.ko && arma == ArmaDeFinal.gnp);
+    if (tipo == TipoDeMomento.sumisionFinal && arma == ArmaDeFinal.armbar && palanca()) {
+      // La palanca de brazo, entera: ya en el suelo, hasta que palmea.
+    } else if (finalEnElSuelo) {
+      if (!derribo()) return null;
+      act.libre = act.libreDelDerribo;
+      celebrar(act, max(act.libre, guion.tRotulo * total - 0.25));
+    } else if (tipo == TipoDeMomento.derribos) {
       if (!derribo()) return null;
     } else {
       golpesDelGuion(tipo);
@@ -1090,12 +1115,35 @@ class _Coreografo {
     final _Tramo a = poner(act, ca, t0, espejo: true);
     llevar(act, a, xV, t0, t0 + 0.2);
     act.libre = rec.libre = total;
+    act.libreDelDerribo = t0 + _clips[ca]!.dur;
     if (cR.suelo != null && t0 + cR.suelo! < total) {
       golpes.add(_Golpe((t0 + cR.suelo!) / total, _Parte.cadera, 0.85, delActor: false, suelo: true));
       donde.add(Offset(cadera(rec, t0 + cR.suelo!) * _uPorMetro, 0));
     }
     return true;
   }
+
+  /// La palanca de brazo (los FBX de `tool/sprites3d/llaves`): el que gana,
+  /// de rodillas sobre el otro, pasa la pierna, cae de espaldas con el brazo
+  /// estirado y el otro palmea. Los dos van en la misma imagen (se tapan como
+  /// de verdad): la pinta el que gana y el que pierde no se pinta, pero su
+  /// cuerpo cuenta para la cámara. El rótulo, cuando empieza a palmear.
+  bool palanca() {
+    if (!_clips.containsKey('palanca') || !_clips.containsKey('palanca gana')) return false;
+    if (!(Sprites3d._atlas[pjActor]?.containsKey('palanca') ?? false)) return false;
+    poner(rec, 'palanca', 0, espejo: true, x: 0, oculto: true);
+    poner(act, 'palanca gana', 0, espejo: true, x: 0, dibujo: 'palanca');
+    act.libre = rec.libre = total;
+    tRotuloPropio = min(0.9, _palmea / total);
+    return true;
+  }
+
+  /// Cuándo empieza a palmear en la palanca (fotograma 52 del clip, a 30 por
+  /// segundo).
+  static const double _palmea = 52 / 30;
+
+  /// El instante del rótulo, si el 3D lo pone en otro sitio que el dibujo.
+  double? tRotuloPropio;
 
   /// La decisión: se separan, esperan y el árbitro levanta la mano. El que
   /// gana celebra y el otro baja la cabeza (empate: los dos celebran).
@@ -1166,7 +1214,7 @@ class _Coreografo {
       planos: guion.planos,
       sonidos: guion.sonidos,
       foto: guion.foto,
-      tRotulo: guion.tRotulo,
+      tRotulo: tRotuloPropio ?? guion.tRotulo,
       rotulo: guion.rotulo,
       grande: guion.grande,
       llave: guion.llave,
@@ -1178,7 +1226,8 @@ class _Coreografo {
     );
     final Set<String> paginas = {
       for (final (String pj, _Lado l) in [(pjActor, act), (pjReceptor, rec)])
-        for (final tr in l.pista.tramos) ...Sprites3d._atlas[pj]![tr.clip]!.paginas,
+        for (final tr in l.pista.tramos)
+          if (!tr.oculto) ...Sprites3d._atlas[pj]![tr.dibujo ?? tr.clip]!.paginas,
     };
     return _Coreo(act.pista, rec.pista, g, [for (final i in orden) donde[i]], pjActor, pjReceptor, paginas,
         receptorDelante: receptorDelante, comprobar: comprobar);
@@ -1287,7 +1336,8 @@ extension _En3d on _ResumenAnimadoState {
   /// imagen.
   _Sprite3d? _sprite(_Pista pista, String pj, double t, bool espejoEscena) {
     final _Tramo tr = pista.en(t);
-    final _Atlas3d? a = Sprites3d._atlas[pj]?[tr.clip];
+    if (tr.oculto) return null;
+    final _Atlas3d? a = Sprites3d._atlas[pj]?[tr.dibujo ?? tr.clip];
     final _Clip3d? c = Sprites3d._clips?[tr.clip];
     if (a == null || c == null || a.n == 0) return null;
     final double ct = tr.clipEn(t);
@@ -1305,15 +1355,20 @@ extension _En3d on _ResumenAnimadoState {
   }
 
   /// Como `_fotograma`, con los luchadores en 3D.
-  /// Dónde tiene la cadera y la cabeza (metros, sin espejo) quien sigue la
-  /// pista [p] en el segundo [t], y a qué altura la cadera.
+  /// De dónde a dónde llega (metros, sin espejo; cadera, cabeza y, tumbado,
+  /// pies) quien sigue la pista [p] en el segundo [t], y a qué altura la cadera.
   static (double, double, double) _cuerpoEn(_Pista p, double t) {
     final _Tramo tr = p.en(t);
     final _Clip3d? c = Sprites3d._clips?[tr.clip];
     final double x = tr.xEn(t);
     if (c == null) return (x, x, 0.9);
     final double ct = tr.clipEn(t);
-    return (x + tr.signo * c.cadH(ct), x + tr.signo * c.cabH(ct), c.cadZ(ct));
+    final double cad = x + tr.signo * c.cadH(ct), cab = x + tr.signo * c.cabH(ct), z = c.cadZ(ct);
+    // Tumbado, los pies quedan al otro lado de la cadera, más lejos que la
+    // cabeza (la pierna es más larga que el tronco): que también quepan.
+    final double tumbado = ((0.6 - z) / 0.3).clamp(0.0, 1.0);
+    final double pies = cad + (cad - cab) * 1.3 * tumbado;
+    return (min(min(cad, cab), pies), max(max(cad, cab), pies), z);
   }
 
   /// La cámara de la retransmisión en 3D: los dos luchadores, de la cabeza a
@@ -1357,7 +1412,8 @@ extension _En3d on _ResumenAnimadoState {
     // Si no caben, el que manda entero (con un sexto de luchador de aire) y
     // el otro, lo que quepa.
     final double mitad = escena.width / (2 * u * zoom);
-    final double aire = protaZ < 0.6 ? 0.17 : 0.12;
+    // (Tumbado, los brazos y el pelo pasan de la cabeza: más aire.)
+    final double aire = protaZ < 0.6 ? 0.3 : 0.12;
     final double desde = protaDer + aire - mitad, hasta = protaIzq - aire + mitad;
     if (desde <= hasta) medio = medio.clamp(desde, hasta);
     // La mitad del luchador, un poco por debajo del centro (arriba van los

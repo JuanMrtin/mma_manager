@@ -540,7 +540,10 @@ class _PantallaResultadoState extends State<_PantallaResultado> {
     );
     // Las gradas del resumen, pintadas mientras se lee el resultado.
     ResumenAnimado.prepararElFondo(MediaQuery.sizeOf(context));
-    ResumenAnimado.prepararElMovimiento(ms,
+    // En vídeo, los que se ven con la opción de Ajustes (en 3D, nada del
+    // suelo sin final); en la lista, todos.
+    final List<MomentoClave> enVideo = ResumenAnimado.losQueSeVen(ms);
+    ResumenAnimado.prepararElMovimiento(enVideo,
         empate: engine.isDraw,
         arma: engine.armaDelFinal,
         vivo: AppMotion.of(context, AppMotion.slow) != Duration.zero,
@@ -549,7 +552,7 @@ class _PantallaResultadoState extends State<_PantallaResultado> {
       padding: const EdgeInsets.only(top: AppSpace.md),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         AppTheme.sectionHeader('Momentos clave'),
-        GhostButton(
+        if (enVideo.isNotEmpty) GhostButton(
           key: const Key('verElResumen'),
           label: 'Ver el resumen',
           icon: Icons.play_circle_outline,
@@ -557,7 +560,7 @@ class _PantallaResultadoState extends State<_PantallaResultado> {
           onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
             fullscreenDialog: true,
             builder: (_) => ResumenAnimado(
-                momentos: ms,
+                momentos: enVideo,
                 yo: yo.name,
                 rival: rival.name,
                 empate: engine.isDraw,

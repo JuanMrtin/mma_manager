@@ -59,9 +59,34 @@ void main() {
     }
   }
 
-  test('las llaves, el sprawl y el suelo siguen con el dibujo', () {
-    for (final TipoDeMomento tipo in [TipoDeMomento.sumision, TipoDeMomento.sumisionFinal, TipoDeMomento.sprawl, TipoDeMomento.reversion]) {
+  test('lo del suelo que no acaba la pelea no tiene 3D (y en 3D no se enseña)', () {
+    for (final TipoDeMomento tipo in [TipoDeMomento.sumision, TipoDeMomento.sprawl, TipoDeMomento.reversion]) {
       expect(Sprites3d.probar([MomentoClave(1, 'prueba', 1, tipo: tipo)], 0), isNull, reason: tipo.name);
+    }
+  });
+
+  test('los finales en el suelo, en 3D: la palanca de brazo entera; las demás llaves y los golpes abajo, tras el derribo', () {
+    for (final (TipoDeMomento tipo, ArmaDeFinal arma) in [
+      for (final a in [ArmaDeFinal.armbar, ArmaDeFinal.mataleon, ArmaDeFinal.triangulo, ArmaDeFinal.kimura, ArmaDeFinal.guillotina])
+        (TipoDeMomento.sumisionFinal, a),
+      (TipoDeMomento.ko, ArmaDeFinal.gnp),
+    ]) {
+      for (final int tono in [1, -1]) {
+        expect(Sprites3d.probar([MomentoClave(2, 'prueba', tono, tipo: tipo)], 0, arma: arma), isNotNull,
+            reason: '${tipo.name} con ${arma.name}');
+      }
+    }
+  });
+
+  test('el KO por patada baja acaba con una patada baja que tumba', () {
+    for (int asalto = 1; asalto <= 12; asalto++) {
+      for (final int tono in [1, -1]) {
+        final List<Map<String, Object>> golpes =
+            Sprites3d.probar([MomentoClave(asalto, 'k$asalto', tono, tipo: TipoDeMomento.ko)], 0, arma: ArmaDeFinal.patadaBaja)!;
+        final Map<String, Object> ultimo = golpes.last;
+        expect(ultimo['tipo'], 'patada_baja', reason: 'asalto $asalto: ${ultimo['golpe']}');
+        expect(ultimo['reaccion'], 'Livershot Knockdown', reason: 'asalto $asalto');
+      }
     }
   });
 

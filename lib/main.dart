@@ -3382,7 +3382,8 @@ class _FightScreenState extends State<FightScreen>
             foto: foto,
           );
     if (isFinish) widget.alTerminar?.call(engine);
-    if (video == null) {
+    // En 3D, lo del suelo que no acaba la pelea no se ve: se cuenta.
+    if (video == null || !ResumenAnimado.seVe(video)) {
       _contarElMinuto(result, minuto, isFinish: isFinish, isKnock: isKnock, isSubAttempt: isSubAttempt, isCut: isCut,
           isDanger: isDanger, hayGolpe: hayGolpe, falta: falta, subName: subName, roundChanged: roundChanged,
           newRound: newRound);
