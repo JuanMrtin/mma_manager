@@ -2,11 +2,13 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show compute, debugPrint;
+import 'de_sparring.dart';
 import 'name_overrides.dart';
 import 'compresion_web.dart' if (dart.library.io) 'compresion_io.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'crash_log.dart';
 import 'cuenta.dart';
+import 'catalogo.dart';
 import 'clausulas.dart';
 import 'equipo_tecnico.dart';
 import 'escenario.dart';
@@ -50,6 +52,11 @@ import 'cuerpo.dart';
 import 'gym.dart';
 import 'world_sim.dart';
 import 'patrimonio.dart';
+import 'persona.dart';
+import 'archivo.dart';
+import 'memoria.dart';
+import 'caracter.dart';
+import 'historias.dart';
 
 class SaveSummary {
   final String fighterName;
@@ -118,7 +125,9 @@ class SaveGame {
   /// 8: patrocinios de la élite por estatus (se recalculan a la baja al cargar).
   /// 9: los reinados van en lista (`_reinado` lee también los de antes) y las
   /// opciones llevan la configuración de realismo.
-  static const int version = 9;
+  /// 10: cada persona lleva su número (lib/persona.dart); el gimnasio, la
+  /// esquina y el técnico van por su clave y no por su sitio en la lista.
+  static const int version = 10;
 
   /// Las ranuras: la de siempre y dos más (compra "Tres partidas a la vez").
   static const int kRanuras = 3;
@@ -150,6 +159,10 @@ class SaveGame {
   /// El mundo va en su propia clave: pesa mucho más que la partida, se escribe
   /// menos a menudo, y si se corrompe la carrera del jugador sigue intacta.
   static String get _worldKey => _de('mma_manager_world_v1', _ranura);
+
+  /// La memoria del mundo (lib/archivo.dart). La partida apunta hasta qué hecho llega: si se vuelve atrás,
+  /// lo de después se quita.
+  static String get _archivoKey => _de('mma_manager_archivo_v1', _ranura);
 
   /// La ranura activa, al arrancar.
   static Future<void> cargarRanura() async {
@@ -271,16 +284,18 @@ class SaveGame {
   static Future<Manager?> usarSegundaOportunidad() async {
     final p = await SharedPreferences.getInstance();
     final String? partida = p.getString(_segundaKey);
-    final Manager? m = _leer(partida);
-    if (m == null) return null;
     final String? mundo = p.getString(_segundaMundoKey);
-    if (mundo != null) {
-      try {
-        _restaurarMundo(m, await _leerMundoFuera(mundo));
-      } catch (e, st) {
-        CrashLog.record(e, st, source: 'segunda');
-        return null;
-      }
+    final Manager? m;
+    try {
+      final MundoLeido? leido = mundo == null ? null : await _leerMundoFuera(mundo);
+      final Archivo? archivo = _leerArchivo(p);
+      m = _leer(partida, _cambiosDeNombre(leido, archivo));
+      if (m == null) return null;
+      if (leido != null) _restaurarMundo(m, leido);
+      _ponerArchivo(m, archivo);
+    } catch (e, st) {
+      CrashLog.record(e, st, source: 'segunda');
+      return null;
     }
     m
       ..sincronizarDefensas()
@@ -378,6 +393,10 @@ class SaveGame {
     if (sinId) m.idDeCarrera = nuevoIdDeCarrera();
     final p = await SharedPreferences.getInstance();
     final Stopwatch? reloj = _medir ? (Stopwatch()..start()) : null;
+    // Antes de escribir nada: la partida lleva la cuenta de los números y el
+    // mundo, los números. Si los diera el mundo, la cuenta se quedaría atrás.
+    m.repartirIds();
+    m.mirarTuGente();
     final anterior = p.getString(_key);
     final nuevo = jsonEncode(_toJson(m));
     if (reloj != null) debugPrint('mma_MEDIDA guardar: ${reloj.elapsedMilliseconds} ms (${nuevo.length ~/ 1024} KB)');
@@ -391,6 +410,12 @@ class SaveGame {
       // no el juego se para un momento cada vez que toca guardar el mundo.
       await p.setString(_worldKey, await _codificarMundoFuera(_worldToJson(m)));
       m.marcarMundoGuardado();
+    }
+    // Después de la partida, que es lo primero que no se puede perder: si el
+    // móvil mata la app aquí, faltarían los últimos recuerdos, nada más.
+    if (m.archivo.sucio) {
+      m.archivo.sucio = false;
+      await p.setString(_archivoKey, await _codificarMundoFuera(m.archivo.toJson()));
     }
     // La carrera en Mi perfil (lib/cuenta.dart). Nunca falla.
     await Cuenta.anotarPartida(m, ranuraSinId: sinId ? _ranura : null);
@@ -408,10 +433,11 @@ class SaveGame {
   /// y comprimido queda en unos pocos cientos de KB. Las partidas de antes,
   /// con el JSON a pelo, se siguen leyendo (ver [decodificarMundo]).
 
-  static Manager? _leer(String? raw) {
+  static Manager? _leer(String? raw, [Map<String, String> cambios = const {}]) {
     if (raw == null) return null;
     try {
-      return _fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      final d = jsonDecode(raw) as Map<String, dynamic>;
+      return _fromJson(_conNombresAlDia(d, cambios));
     } catch (e, st) {
       // El error se queda en el registro de Ajustes: una partida que no carga
       // es justo lo que hay que poder diagnosticar.
@@ -420,27 +446,130 @@ class SaveGame {
     }
   }
 
+  /// Los cambios de nombre (editor y paquetes de la comunidad) que hay que
+  /// llevar a la partida: los del mundo, que se renombra aquí, y los de quien ya
+  /// no está en él pero se recuerda.
+  ///
+  /// Hasta la versión 9 la partida se renombraba campo a campo, y faltaban
+  /// muchos: con un paquete puesto a media partida, tus compañeros, tu establo y
+  /// tu agenda se quedaban con el nombre de antes y el juego no los reconocía.
+  static Map<String, String> _cambiosDeNombre(MundoLeido? leido, Archivo? archivo) {
+    if (leido == null) return {};
+    final Map<String, String> cambios = NameOverrides.aplicarAPeleadores(leido.mundo);
+    final Map<String, String> puestos = NameOverrides.peleadoresPuestos;
+    if (puestos.isNotEmpty) {
+      final Set<String> estan = {for (final f in leido.mundo) f.name};
+      puestos.forEach((base, visible) {
+        if (base != visible && !estan.contains(base)) cambios.putIfAbsent(base, () => visible);
+      });
+    }
+    // Los que ya se fueron, que tienen ficha: también de vuelta, si se quita el
+    // paquete.
+    for (final f in archivo?.fichas.values ?? const <Ficha>[]) {
+      if (f.base == '') continue;
+      final String suyo = NameOverrides.de(f.base ?? f.nombre);
+      if (suyo != f.nombre) cambios.putIfAbsent(f.nombre, () => suyo);
+    }
+    if (cambios.isEmpty) return cambios;
+    archivo?.renombrar(cambios);
+    for (final f in leido.mundo) {
+      for (final h in f.history) {
+        h.opponentName = cambios[h.opponentName] ?? h.opponentName;
+      }
+    }
+    for (final k in const ['leyendas', 'contender']) {
+      if (leido.datos[k] != null) leido.datos[k] = renombrarTodo(leido.datos[k], cambios);
+    }
+    return cambios;
+  }
+
+  /// La partida con los nombres de ahora. El tuyo no se toca: lo elegiste tú.
+  static Map<String, dynamic> _conNombresAlDia(Map<String, dynamic> d, Map<String, String> cambios) {
+    final Object? yo = d['fighter'], coach = d['entrenador'];
+    if (yo is! Map) return d;
+    final Map<String, String> c = {...cambios};
+    if (coach is Map) {
+      c.remove(coach['nombre']);
+      // Tu pupilo no está en el mundo, pero es uno más.
+      final Object? base = yo['base'], ahora = yo['name'];
+      if (ahora is String) {
+        final String suyo = NameOverrides.de(base is String ? base : ahora);
+        if (suyo != ahora) {
+          c[ahora] = suyo;
+          yo['base'] = base is String ? base : ahora;
+        } else {
+          c.remove(ahora);
+        }
+        if (yo['base'] == suyo) yo.remove('base');
+      }
+    } else {
+      c.remove(yo['name']);
+    }
+    if (c.isEmpty) return d;
+    final Object? deLaBase = yo['base'];
+    final r = renombrarTodo(d, c) as Map<String, dynamic>;
+    if (deLaBase is String) (r['fighter'] as Map)['base'] = deLaBase;
+    return r;
+  }
+
+  static Archivo? _leerArchivo(SharedPreferences p) {
+    final String? raw = p.getString(_archivoKey);
+    if (raw == null) return null;
+    try {
+      return Archivo.fromJson(decodificarMundo(raw));
+    } catch (e, st) {
+      CrashLog.record(e, st, source: 'archivo');
+      return null;
+    }
+  }
+
+  /// El archivo en su partida. Una de antes (o si se perdió) empieza con lo que
+  /// la partida ya recordaba.
+  static void _ponerArchivo(Manager m, Archivo? a) {
+    if (a != null && m.archivoHasta > 0) {
+      m.archivo = a..volverA(m.archivoHasta);
+      return;
+    }
+    try {
+      m.importarHistoria();
+    } catch (e, st) {
+      CrashLog.record(e, st, source: 'archivo');
+    }
+  }
+
   static Future<Manager?> load() async {
     final p = await SharedPreferences.getInstance();
     final Stopwatch? reloj = _medir ? (Stopwatch()..start()) : null;
     cargoLaCopia = false;
-    Manager? m = _leer(p.getString(_key));
-    if (m == null) {
-      m = _leer(p.getString(_backupKey));
-      cargoLaCopia = m != null;
-    }
-    if (m == null) return null;
-
+    final String? raw = p.getString(_key), copia = p.getString(_backupKey);
+    if (raw == null && copia == null) return null;
+    MundoLeido? leido;
     final rawMundo = p.getString(_worldKey);
     if (rawMundo != null) {
       try {
-        _restaurarMundo(m, await _mundoDe(rawMundo));
+        leido = await _mundoDe(rawMundo);
       } catch (e, st) {
         // Sin mundo se regenera al entrar. Se pierde la historia de los NPCs,
         // nunca la carrera del jugador.
         CrashLog.record(e, st, source: 'save');
       }
     }
+    final Archivo? archivo = _leerArchivo(p);
+    final Map<String, String> cambios = _cambiosDeNombre(leido, archivo);
+    Manager? m = _leer(raw, cambios);
+    if (m == null) {
+      m = _leer(copia, cambios);
+      cargoLaCopia = m != null;
+    }
+    if (m == null) return null;
+    if (leido != null) {
+      try {
+        _restaurarMundo(m, leido);
+      } catch (e, st) {
+        CrashLog.record(e, st, source: 'save');
+      }
+    }
+    _ponerArchivo(m, archivo);
     m.sincronizarDefensas();
     // Las partidas de antes no traían país, o lo traían con otras reglas.
     m.ponerNacionalidades();
@@ -499,6 +628,7 @@ class SaveGame {
     await p.remove(_key);
     await p.remove(_backupKey);
     await p.remove(_worldKey);
+    await p.remove(_archivoKey);
     await p.remove(_peleaKey);
     await p.remove(_desenlaceKey);
     await p.remove(_segundaKey);
@@ -509,6 +639,7 @@ class SaveGame {
   // ── El mundo ─────────────────────────────────────────────────────────────
 
   static Map<String, dynamic> _worldToJson(Manager m) {
+    m.repartirIds();
     final pesos = <String>[];
     final tags = <String>[];
     // El historial de cada peleador va en un número por pelea, con rivales,
@@ -547,6 +678,7 @@ class SaveGame {
                 // Creado por el juego (no de la base).
                 f.creado ? 1 : 0,
                 indice(paises, f.pais),
+                f.id,
               ])
           .toList(),
       'pesos': pesos,
@@ -614,6 +746,7 @@ class SaveGame {
       }
       // Las de antes no lo guardaban: se deduce al cargar (ponerNacionalidades).
       if (r.length > 31 && r[31] is int && (r[31] as int) < paises.length) f.pais = paises[r[31] as int];
+      if (r.length > 32) f.id = _i(r[32]);
       mundo.add(f);
     }
     return MundoLeido(d, mundo, ligas, sinMarca);
@@ -655,8 +788,12 @@ class SaveGame {
     m.contenderDelMundo
       ..clear()
       ..addAll([for (final r in (d['contender'] as List? ?? const [])) ?CombateDeContender.fromRow(r)]);
+    // Una partida de antes de los números: se guarda con ellos en cuanto se
+    // pueda, o en la próxima carga serían otros.
+    final bool sinNumeros = mundo.any((f) => f.id <= 0);
     m.initGlobalFighters(mundo);
     m.marcarMundoGuardado();
+    if (sinNumeros) m.pedirGuardadoDelMundo();
     // Un mundo guardado sin los países (antes de diciembre de 2026) los deduce
     // en cada carga: casi medio segundo en un móvil. Se guarda con ellos en el
     // próximo guardado y desde entonces se leen.
@@ -707,8 +844,24 @@ class SaveGame {
 
   // ── Serialización ────────────────────────────────────────────────────────
 
-  static Map<String, dynamic> _toJson(Manager m) => {
+  static Map<String, dynamic> _toJson(Manager m) {
+    // El rival firmado y el de la oferta son copias: con el número del suyo.
+    m.idDe(m.currentFighter);
+    if (m.scheduledFight != null) m.idDe(m.scheduledFight!.opponent);
+    if (m.currentOffer != null) m.idDe(m.currentOffer!.opponent);
+    return _partidaToJson(m);
+  }
+
+  static Map<String, dynamic> _partidaToJson(Manager m) => {
     'v': version,
+    'personas': m.personas.toJson(),
+    'archivoHasta': m.archivo.siguiente,
+    if (m.idTuyo > 0) 'idTuyo': m.idTuyo,
+    if (m.tuGente != null) 'tuGente': [...m.tuGente!],
+    'historias': m.historias.toJson(),
+    'sparring': m.deSparring?.toJson(),
+    'mejorasDeSucesos': [m.mejorasDeSucesos.$1, m.mejorasDeSucesos.$2],
+    if (m.metas.isNotEmpty) 'metas': {for (final e in m.metas.entries) '${e.key}': e.value.toRow()},
     'money': m.money,
     'week': m.week,
     'month': m.month,
@@ -737,17 +890,17 @@ class SaveGame {
     'retirementAge': m.retirementAge,
     'retirementYear': m.retirementYear,
     'leagueAcronym': m.currentLeague?.acronym,
-    'agentContractAgent': m.agentContract?.agent.name,
+    'agentContractAgent': m.agentContract?.agent.clave,
     'agentContractMonthsLeft': m.agentContract?.monthsRemaining,
     'agentContractMonthsTotal': m.agentContract?.monthsTotal,
-    'cornerIdx': availableCorners.indexOf(m.currentCorner).clamp(0, availableCorners.length - 1),
-    'gymIdx': m.currentGym != null ? availableGyms.indexOf(m.currentGym!).clamp(0, availableGyms.length - 1) : -1,
+    'esquina': m.currentCorner.clave,
+    if (m.currentGym != null) 'gimnasioDe': m.currentGym!.clave,
     'playerGymName': m.playerGym?.name,
     'playerGymLevel': m.playerGym?.level,
     'playerGymMaintCost': m.playerGym?.baseMonthlyMaintenanceCost,
-    'playerGymCoaches': m.playerGym?.coaches.map((c) => c.name).toList(),
+    'playerGymCoaches': m.playerGym?.coaches.map((c) => c.clave).toList(),
     'playerGymFacilities': m.playerGym?.facilities.map((f) => f.name).toList(),
-    'staffIdx': availableStaff.indexOf(m.currentStaff).clamp(0, availableStaff.length - 1),
+    'personal': m.currentStaff.clave,
     'activeSponsors': m.activeSponsors.map((c) => {
       'name': c.sponsor.name,
       'description': c.sponsor.description,
@@ -887,7 +1040,7 @@ class SaveGame {
     'mesesEnLaBase': m.mesesEnLaBase,
     'calorDeRivalidad': m.calorDeRivalidad,
     if (m.segundaVida != null) 'segundaVida': m.segundaVida!.toJson(),
-    'equipoTecnico': {for (final e in m.equipoTecnico.entries) e.key: e.value.toJson()},
+    'equipoTecnico': {for (final e in m.equipoTecnico.entries) claveDelNombre(e.key): e.value.toJson()},
     'opciones': m.opciones.toJson(),
     'estadoDeLigas': {for (final e in m.estadoDeLigas.entries) e.key: e.value.toJson()},
     'movimientosMercado': [for (final x in m.movimientosDelMercado) x.toJson()],
@@ -1103,7 +1256,9 @@ class SaveGame {
   }
 
   static Map<String, dynamic> _fighterToJson(Fighter f) => {
+    if (f.id > 0) 'id': f.id,
     'name': f.name,
+    if (f.nombreOriginal != null) 'base': f.nombreOriginal,
     'nickname': f.nickname,
     'age': f.age,
     'weightClass': f.weightClass,
@@ -1205,6 +1360,20 @@ class SaveGame {
       currentFighter: fighter,
     );
 
+    m.personas = Personas.fromJson(d['personas']);
+    m.idTuyo = _i(d['idTuyo']);
+    if (d['tuGente'] is List) m.tuGente = {for (final x in d['tuGente'] as List) '$x'};
+    m.archivoHasta = _i(d['archivoHasta']);
+    m.historias = Historias.fromJson(d['historias']);
+    m.deSparring = DiasDeSparring.fromJson(d['sparring']);
+    if (d['mejorasDeSucesos'] case [final num a, final num n]) m.mejorasDeSucesos = (a.toInt(), n.toInt());
+    if (d['metas'] is Map) {
+      for (final e in (d['metas'] as Map).entries) {
+        final int? id = int.tryParse('${e.key}');
+        final MetaDePersona? meta = MetaDePersona.fromRow(e.value);
+        if (id != null && meta != null) m.metas[id] = meta;
+      }
+    }
     m.week = _i(d['week']);
     m.month = _i(d['month']);
     m.year = _i(d['year']);
@@ -1261,33 +1430,27 @@ class SaveGame {
     final agentName = d['agentContractAgent'] as String?;
     final agentMonthsLeft = d['agentContractMonthsLeft'] as int?;
     final agentMonthsTotal = d['agentContractMonthsTotal'] as int?;
-    if (agentName != null && agentMonthsLeft != null && agentMonthsTotal != null) {
-      try {
-        final agent = availableAgents.firstWhere((a) => a.name == agentName);
-        m.agentContract = AgentContract(agent: agent, monthsRemaining: agentMonthsLeft, monthsTotal: agentMonthsTotal);
-      } catch (_) {}
+    final Agent? agent = agenteGuardado(agentName);
+    if (agent != null && agentMonthsLeft != null && agentMonthsTotal != null) {
+      m.agentContract = AgentContract(agent: agent, monthsRemaining: agentMonthsLeft, monthsTotal: agentMonthsTotal);
     }
 
-    final cornerIdx = (_i(d['cornerIdx'])).clamp(0, availableCorners.length - 1);
-    m.currentCorner = availableCorners[cornerIdx];
-
-    final gymIdx = _i(d['gymIdx'], -1);
-    if (gymIdx >= 0 && gymIdx < availableGyms.length) m.currentGym = availableGyms[gymIdx];
+    m.currentCorner = esquinaGuardada(d['esquina'], d['cornerIdx']);
+    m.currentGym = gimnasioGuardado(d['gimnasioDe'], d['gymIdx']) ?? m.currentGym;
     final pgName = d['playerGymName'] as String?;
     if (pgName != null) {
       final pg = PlayerGym(name: pgName);
       pg.level = _i(d['playerGymLevel'], 1);
       pg.baseMonthlyMaintenanceCost = _i(d['playerGymMaintCost'], 2000);
       final coachNames = List<String>.from(d['playerGymCoaches'] as List? ?? []);
-      pg.coaches.addAll(availableCoaches.where((c) => coachNames.contains(c.name)));
+      pg.coaches.addAll(availableCoaches.where((c) => coachNames.contains(c.clave) || coachNames.contains(c.name)));
       final facilNames = List<String>.from(d['playerGymFacilities'] as List? ?? []);
       pg.facilities.addAll(availableFacilities.where((f) => facilNames.contains(f.name)));
       m.playerGym = pg;
       m.currentGym = null;
     }
 
-    final staffIdx = (_i(d['staffIdx'])).clamp(0, availableStaff.length - 1);
-    m.currentStaff = availableStaff[staffIdx];
+    m.currentStaff = personalGuardado(d['personal'], d['staffIdx']);
 
     m.difficultyGrowthMult = (d['diffGrowthMult'] as num?)?.toDouble() ?? 0.85;
     m.selectedTrainSkills = Set<String>.from((d['selectedTrainSkills'] as List?) ?? []);
@@ -1402,7 +1565,7 @@ class SaveGame {
     };
     m.equipoTecnico = {
       for (final e in ((d['equipoTecnico'] as Map?) ?? const {}).entries)
-        if (e.value is Map) '${e.key}': EstadoDelMiembro.fromJson(e.value as Map),
+        if (e.value is Map) nombreDeLaClave('${e.key}'): EstadoDelMiembro.fromJson(e.value as Map),
     };
     m.ultimoTorneoDeGrappling = (d['ultimoTorneoGrappling'] as num?)?.toInt() ?? -99;
     // Las opciones: las partidas de antes, las de siempre (mercado encendido).
@@ -1802,6 +1965,8 @@ class SaveGame {
       charisma: _i(d['charisma']),
     );
 
+    f.id = _i(d['id']);
+    f.nombreOriginal = d['base'] as String?;
     f.wins = _i(d['wins']);
     f.losses = _i(d['losses']);
     f.draws = _i(d['draws'], 0);

@@ -70,7 +70,7 @@ void main() {
     await SaveGame.save(_mgr());
     final p = await SharedPreferences.getInstance();
     final d = jsonDecode(p.getString(_clave)!) as Map<String, dynamic>;
-    d.remove('cornerIdx');
+    d.remove('esquina');
     d.remove('rejected');
     (d['fighter'] as Map<String, dynamic>).remove('wins');
     await p.setString(_clave, jsonEncode(d));

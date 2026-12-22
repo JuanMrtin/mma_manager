@@ -61,6 +61,9 @@ class NameOverrides {
   /// Nombre a mostrar para [original] (un peleador o el nombre de una liga).
   static String de(String original) => _mapa[original] ?? _capa.peleadores[original] ?? original;
 
+  /// Los nombres de peleador que hay puestos ahora: el de la base → el que se ve.
+  static Map<String, String> get peleadoresPuestos => {..._capa.peleadores, ..._mapa};
+
   /// Pone la capa de los paquetes. La llama `ServicioPaquetes`.
   static void ponerCapa(CapaDeNombres c) {
     _capa = c;
@@ -195,12 +198,17 @@ class NameOverrides {
   /// Devuelve los cambios de nombre hechos (anterior → nuevo): una partida
   /// guardada tiene que renombrar también lo que recuerda por nombre, o el
   /// mismo peleador queda con dos identidades.
+  ///
+  /// El editor y los paquetes hablan de la gente de la base. Alguien creado
+  /// durante la partida que se llame igual que un nombre de la base es otra
+  /// persona: no se renombra (antes cambiaba de nombre al volver a entrar).
   static Map<String, String> aplicarAPeleadores(List<Fighter> fighters) {
     final Map<String, String> cambios = {};
     for (final f in fighters) {
       final String antes = f.name;
       final String base = f.nombreOriginal ?? f.name;
-      final String? nuevo = _mapa[base] ?? _capa.peleadores[base];
+      final String? nuevo =
+          f.creado && f.nombreOriginal == null ? null : _mapa[base] ?? _capa.peleadores[base];
       if (nuevo != null) {
         f.nombreOriginal = base;
         f.name = nuevo;

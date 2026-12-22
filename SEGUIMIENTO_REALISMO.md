@@ -5,7 +5,7 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 
 **Estados:** ○ no existe · ◐ a medias · ● ya estaba, se amplía · ✔ cumplido (con su prueba en la última columna)
 
-**Ahora:** 33 sin empezar, 69 a medias, 9 que ya estaban, 1 cumplido(s) según la especificación.
+**Ahora:** 57 sin empezar, 71 a medias, 9 que ya estaban, 2 cumplido(s) según la especificación (contando los escenarios).
 
 ## 1. Fases
 
@@ -13,7 +13,8 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 |---|---|
 | 0. Auditoría | ✔ |
 | 1. Red de seguridad, cinturones y configuración | ✔ |
-| 2 a 10 | Pendientes |
+| 2. Identidad, memoria, relaciones, historias y un solo reloj | ✔ |
+| 3 a 10 | Pendientes |
 
 ## 2. Requisitos
 
@@ -22,9 +23,9 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 | **2** | **Sistema de realismo configurable: cada jugador elige su experiencia** | | | |
 | 2.1 | Perfiles de realismo predefinidos | 1 → 10 | ◐ | Cuatro perfiles en `realismo_config.dart` (`realismo_config_test`); sin pantalla y con tres sistemas que obedecen |
 | 2.2 | Configuración personalizada | 1 → 10 | ◐ | `realismo_config.dart` (`realismo_config_test`); falta la pantalla |
-| 2.3 | Opciones individuales de simulación | 1 → 10 | ◐ | 24 sistemas con activo, profundidad, gestión y avisos; obedecen mercado, eventos y escándalos |
+| 2.3 | Opciones individuales de simulación | 1 → 10 | ◐ | 24 sistemas con activo, profundidad, gestión y avisos; obedecen mercado, eventos, escándalos, archivo y relaciones |
 | 2.3.A | Vida personal | 1 → 10 | ○ | La clave existe; cada fase conecta la suya |
-| 2.3.B | Relaciones | 1 → 10 | ○ | La clave existe; cada fase conecta la suya |
+| 2.3.B | Relaciones | 1 → 10 | ◐ | Apagadas: nadie cambia, ni metas ni historias (`caracter_test`, `historias_test`); falta la pantalla |
 | 2.3.C | Carrera deportiva | 1 → 10 | ○ | La clave existe; cada fase conecta la suya |
 | 2.3.D | Mundo MMA | 1 → 10 | ○ | La clave existe; cada fase conecta la suya |
 | 2.3.E | Economía | 1 → 10 | ○ | La clave existe; cada fase conecta la suya |
@@ -43,18 +44,18 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 | 3.3 | Vida personal y equilibrio | 4 | ◐ | `vida.dart`, solo peleando |
 | 3.4 | Familia y entorno cercano | 4 | ◐ | `vida.dart`, solo peleando |
 | **4** | **Sistema de personalidad profundo y evolutivo** | | | |
-| 4.1 | Rasgos de personalidad | 2 → 4 | ◐ | `caracterDe`, equipo técnico |
-| 4.2 | La personalidad debe cambiar | 2 → 4 | ◐ | `caracterDe`, equipo técnico |
-| 4.3 | Personalidad y comportamiento autónomo | 2 → 4 | ◐ | `caracterDe`, equipo técnico |
+| 4.1 | Rasgos de personalidad | 2 → 4 | ◐ | 20 rasgos graduales en `caracter.dart` (`caracter_test`); falta que se vayan conociendo en pantalla |
+| 4.2 | La personalidad debe cambiar | 2 → 4 | ◐ | Con la edad y lo vivido, distinto en cada uno (`caracter_test`) |
+| 4.3 | Personalidad y comportamiento autónomo | 2 → 4 | ◐ | Decide cómo te contestan en las historias; el resto de decisiones, en las fases 3 y 4 |
 | **5** | **Sistema de objetivos, sueños y motivaciones** | | | |
-| 5.1 | Objetivos personales | 2 → 4 | ◐ | Solo metas de temporada del jugador |
-| 5.2 | Objetivos cambiantes | 2 → 4 | ◐ | Solo metas de temporada del jugador |
-| 5.3 | Objetivos ocultos | 2 → 4 | ◐ | Solo metas de temporada del jugador |
-| 5.4 | Conflictos entre objetivos | 2 → 4 | ◐ | Solo metas de temporada del jugador |
+| 5.1 | Objetivos personales | 2 → 4 | ◐ | 17 metas (`caracter_test`); falta que muevan decisiones |
+| 5.2 | Objetivos cambiantes | 2 → 4 | ◐ | Cambian con la situación y queda apuntado por qué (`Manager.mesDeLaGente`) |
+| 5.3 | Objetivos ocultos | 2 → 4 | ◐ | `metaQueSeCalla`; falta poder descubrirlas |
+| 5.4 | Conflictos entre objetivos | 2 → 4 | ◐ | `choquesDeMetas` los encuentra (`caracter_test`); faltan sus consecuencias |
 | **6** | **Sistema de relaciones y memoria social** | | | |
-| 6.1 | Tipos de relaciones | 2 → 4 | ◐ | Cifras sueltas, sin memoria de hechos |
-| 6.2 | Memoria de acontecimientos | 2 → 4 | ◐ | Cifras sueltas, sin memoria de hechos |
-| 6.3 | Reencuentros | 2 → 4 | ◐ | Cifras sueltas, sin memoria de hechos |
+| 6.1 | Tipos de relaciones | 2 → 4 | ◐ | 13 tipos, en una dirección, en `relaciones.dart` (`caracter_test`) |
+| 6.2 | Memoria de acontecimientos | 2 → 4 | ◐ | La relación sale de los hechos del archivo (`archivo_test`); más tipos de hecho, en cada fase |
+| 6.3 | Reencuentros | 2 → 4 | ◐ | Antiguo rival y antiguo compañero de trabajo (`historias_test`); solo peleando o entrenando, aún no desde los negocios |
 | **7** | **Sistema de reputación y percepción social** | | | |
 | 7.1 | Reputaciones | 4 → 7 | ◐ | Reputación, prensa, tirón, promotoras |
 | 7.2 | Percepción y realidad | 4 → 7 | ◐ | Reputación, prensa, tirón, promotoras |
@@ -69,10 +70,10 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 | 9.2 | Hitos personales y profesionales | 7 | ◐ | `hitos.dart`, sin lugar ni personajes |
 | 9.3 | Recuerdos destacados | 7 | ◐ | `hitos.dart`, sin lugar ni personajes |
 | **10** | **Sistema de narrativa emergente y acontecimientos encadenados** | | | |
-| 10.1 | Causas antes que acontecimientos | 2 → 7 | ◐ | Eventos sueltos con efecto real |
-| 10.2 | Historias con múltiples desenlaces | 2 → 7 | ◐ | Eventos sueltos con efecto real |
-| 10.3 | Narrador contextual | 2 → 7 | ◐ | Eventos sueltos con efecto real |
-| 10.4 | Variedad narrativa | 2 → 7 | ◐ | Eventos sueltos con efecto real |
+| 10.1 | Causas antes que acontecimientos | 2 → 7 | ◐ | Cada hecho guarda su causa y las historias nacen de uno; los unos 40 eventos sueltos de antes siguen sin causa |
+| 10.2 | Historias con múltiples desenlaces | 2 → 7 | ◐ | Doce historias por etapas; lo que sigue depende de lo que hiciste, de cómo es el otro y de lo que pasó (`historias_test`, `historias_escenas_test`) |
+| 10.3 | Narrador contextual | 2 → 7 | ◐ | El reencuentro cuenta cuándo fue, quién ganó y qué había en juego |
+| 10.4 | Variedad narrativa | 2 → 7 | ◐ | Enfriamiento por persona, por tipo y entre historias; doce tipos; sale 2,8 al año (`tool/sim/historias_sim_test.dart`). Falta más texto |
 | **11** | **Sistema de calendario, rutinas y gestión del tiempo** | | | |
 | 11.1 | Agenda | 4 | ◐ | Días y campamento; sin delegación |
 | 11.2 | Tiempo limitado | 4 | ◐ | Días y campamento; sin delegación |
@@ -92,15 +93,15 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 | 14.3 | Mundo independiente | 1 → 5C | ◐ | Los títulos se pelean en todos los pesos (`cinturones_test`); lo demás, en 5C |
 | 15 | Sistema de documentales, medios y archivo histórico | 5D → 7 | ● | Prensa y Tubo; falta beber del archivo |
 | **16** | **Sistema de legado y continuidad después de la retirada** | | | |
-| 16.1 | Profesiones posteriores | 2 → 6 | ● | Cuatro oficios; falta un solo reloj |
-| 16.2 | Continuidad del mundo | 2 → 6 | ● | Cuatro oficios; falta un solo reloj |
+| 16.1 | Profesiones posteriores | 2 → 6 | ● | Cuatro oficios |
+| 16.2 | Continuidad del mundo | 2 → 6 | ● | Un solo reloj: retirado, el mundo sigue igual (`historias_test`); faltan tu familia y los sucesos |
 | 16.3 | Legado generacional | 7 | ◐ | Hijo peleador, pupilos |
 | 17 | Sistema de personalización y construcción de identidad | 4 → 7 | ◐ | `imagen.dart`, estilo, base |
 | 18 | Sistema de progresión y desbloqueo natural | 6 | ◐ | Metas de negocio, logros |
-| 19 | Sistema de decisiones con consecuencias reales | 2 → 4 | ◐ | Efectos inmediatos; pocos a largo plazo |
+| 19 | Sistema de decisiones con consecuencias reales | 2 → 4 | ◐ | Las historias por etapas se acuerdan de lo que hiciste (`historias_escenas_test`); ir de sparring cuesta ocho días, cansa y puede lesionar (`de_sparring_test`); lo que da un suceso ya no se borra al entrenar; faltan las decisiones de película (familia, amigos, traiciones): fases 3 a 7, en `PLAN_REALISMO.md` |
 | **20** | **Arquitectura: sistemas interconectados** | | | |
 | 20.1 | Arquitectura de configuración | 1 | ✔ | `realismo_config_test`, `partidas_antiguas_test` |
-| 20.2 | Compatibilidad y rendimiento | 1 → 8 | ◐ | `tool/sim/mundo_largo_test.dart`: +2 % por avance. Los niveles de simulación, en la Fase 2 |
+| 20.2 | Compatibilidad y rendimiento | 1 → 8 | ◐ | `tool/sim/mundo_largo_test.dart`: el avance no se nota y el guardado crece un 24 % en 30 años con el archivo. Solo quien tiene trato contigo lleva metas; los niveles de simulación, en la Fase 8 |
 | 27 | Mundo MMA autónomo: una simulación que no gira alrededor del jugador | 1 → 5C | ◐ | Títulos de todos los pesos sin mirar al jugador (`cinturones_test`) |
 | 28 | Gimnasios como instituciones con historia y personalidad | 5A | ◐ | 14 gimnasios fijos; el tuyo evoluciona |
 | 29 | Entrenadores: biografía, capacidad docente y relaciones | 3 → 5A | ◐ | Sin estado ni biografía |
@@ -118,7 +119,7 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 | 41 | Adaptación entre disciplinas y desarrollo transferible | 7M | ○ |  |
 | 42 | Organizaciones, mercado y ecosistema autónomo multidisciplinar | 7M | ○ |  |
 | 43 | Interfaz de carrera multidisciplinar | 7M | ○ |  |
-| 44 | Arquitectura técnica de la ampliación | 2 → 7M | ○ |  |
+| 44 | Arquitectura técnica de la ampliación | 2 → 7M | ◐ | Identidad, archivo, relaciones e historias, sin interfaz y cada uno con sus pruebas; falta lo de las disciplinas |
 | **49** | **Sistema avanzado de aficionados, comunidades y cultura del MMA** | | | |
 | 49.1 | Diferentes perfiles de aficionados | 5D | ○ |  |
 | 49.2 | Fidelidad, identificación y abandono | 5D | ○ |  |
@@ -160,7 +161,7 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 | C | Conflicto de gimnasio | 5 | ○ |
 | D | Retirada y segunda carrera | 6 | ○ |
 | E | Mundo autónomo | 1 → 5 | ○ |
-| F | Memoria histórica | 2 → 7 | ○ |
+| F | Memoria histórica | 2 → 7 | ✔ |
 | G | Economía | 6 | ○ |
 | H | Narrativa emergente | 3 | ○ |
 | I | Experiencia rápida | 4 → 10 | ○ |

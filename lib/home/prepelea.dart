@@ -186,6 +186,7 @@ extension _Prepelea on _HomeScreenState {
           ],
         ]),
       ),
+      ..._vuestraHistoria(vivo),
       AppTheme.sectionHeader('El estudio completo'),
       if (estudiado) ...[
         TaleOfTheTape(tu: m.currentFighter, rival: rival),
@@ -235,6 +236,22 @@ extension _Prepelea on _HomeScreenState {
           ]),
         ),
       ],
+    ];
+  }
+
+  /// Lo que habéis vivido, si no es la primera vez (lib/archivo.dart).
+  List<Widget> _vuestraHistoria(Fighter rival) {
+    final m = widget.manager;
+    final List<(Hecho, String)> lineas = m.lineasDeVuestraHistoria(rival);
+    if (lineas.isEmpty) return const [];
+    return [
+      AppTheme.sectionHeader('Vuestra historia'),
+      VuestraHistoria(
+        key: const Key('vuestraHistoria'),
+        resumen: m.comoEstais(rival),
+        lineas: [for (final (h, t) in lineas.take(5)) ('${h.mes}/${h.ano}', t)],
+        deMas: max(0, lineas.length - 5),
+      ),
     ];
   }
 

@@ -76,6 +76,14 @@ extension _TabGym on _HomeScreenState {
           )
         else if (diaDePelea)
           OctaCard(child: EmptyNote(icono: Icons.sports_mma, texto: t('gymClosed')))
+        else if (m.deSparring case final s?)
+          OctaCard(
+            child: EmptyNote(
+              icono: Icons.luggage,
+              texto: 'Estás de sparring con ${m.nombreDeId(s.quien)}: te quedan ${s.quedan * 2} días. '
+                  'Lo tuyo se entrena al volver.',
+            ),
+          )
         else ...[
           if (enCamp) ...[
             _selectorCamp(),
@@ -108,7 +116,7 @@ extension _TabGym on _HomeScreenState {
   /// hasta el final de las habilidades, o volver al Inicio.
   Widget? _barraDelGimnasio(bool enCamp, bool diaDePelea) {
     final m = widget.manager;
-    if (m.injuredWeeks > 0 || diaDePelea) return null;
+    if (m.injuredWeeks > 0 || diaDePelea || m.deSparring != null) return null;
     final bool parado = m.pendingEvent != null || _resultadoTexto.isNotEmpty || m.clausulaPendiente;
     final Set<String> elegidas = enCamp ? _campTrainSubSkills : _selectedSubSkills;
     final bool nada = enCamp

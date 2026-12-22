@@ -18,20 +18,22 @@ List<Sponsor> availableSponsors = [
 
 // --- NUEVO: ENTRENADORES DE ESQUINA (CORNERS) ---
 class Cornerman {
+  /// Con esto se guarda y se recuerda: no cambia aunque cambie el nombre.
+  final String clave;
   String name;
   String description;
   int costPerFight;
   int healBonus; // Cuánta salud curan entre rounds
   int staminaBonus; // Cuánta estamina recuperan entre rounds
 
-  Cornerman(this.name, this.description, this.costPerFight, this.healBonus, this.staminaBonus);
+  Cornerman(this.name, this.description, this.costPerFight, this.healBonus, this.staminaBonus, {this.clave = ''});
 }
 
 List<Cornerman> availableCorners = [
-  Cornerman("Tu Hermano (Amateur)", "Grita mucho, ayuda poco. Gratis.", 0, 0, 0),
-  Cornerman("Cutman Local", "Sabe cerrar cortes y poner hielo.", 1000, 10, 5),
-  Cornerman("Coach de Élite", "Lectura táctica perfecta y masajes recuperadores.", 4000, 15, 20),
-  Cornerman("Esquina Legendaria", "El mejor equipo del mundo. Te curan como por arte de magia.", 12000, 25, 35),
+  Cornerman("Tu Hermano (Amateur)", "Grita mucho, ayuda poco. Gratis.", 0, 0, 0, clave: 'esquina.hermano'),
+  Cornerman("Cutman Local", "Sabe cerrar cortes y poner hielo.", 1000, 10, 5, clave: 'esquina.cutman'),
+  Cornerman("Coach de Élite", "Lectura táctica perfecta y masajes recuperadores.", 4000, 15, 20, clave: 'esquina.elite'),
+  Cornerman("Esquina Legendaria", "El mejor equipo del mundo. Te curan como por arte de magia.", 12000, 25, 35, clave: 'esquina.legendaria'),
 ];
 
 // La vieja lista de la clínica (+2 de barbilla por 15.000, +5 de cardio por

@@ -135,6 +135,7 @@ void main() {
       for (int i = 0; i < 40; i++) {
         _semanaDePelea(m, 80, rival);
         m.fallosDePeso = 0;
+        m.fallosConLaPromotora.clear(); // sin la memoria de la promotora, que sube la multa
         final int potenciaAntes = m.currentFighter.power;
         m.attemptWeightCut(2);
         if (m.scheduledFight == null) continue; // el rival no quiso pelear

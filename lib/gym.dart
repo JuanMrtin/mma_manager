@@ -4,6 +4,8 @@ enum GymSpecialty { striking, grappling, wrestling, bjj, balanced, mma }
 enum GymTier { basico, medio, elite, legendary }
 
 class Gym {
+  /// Con esto se guarda y se recuerda: no cambia aunque cambie el nombre.
+  final String clave;
   final String name;
   final String description;
   final GymSpecialty specialty;
@@ -12,12 +14,13 @@ class Gym {
   final GymTier tier;
   final int minReputation;
   final String region;
-  const Gym({required this.name, required this.description, required this.specialty, required this.monthlyCost, required this.qualityMultiplier, required this.tier, required this.minReputation, required this.region});
+  const Gym({required this.clave, required this.name, required this.description, required this.specialty, required this.monthlyCost, required this.qualityMultiplier, required this.tier, required this.minReputation, required this.region});
 }
 
 enum CoachSpecialty { striking, grappling, wrestling, bjj, conditioning, nutrition, sports_psych }
 
 class Coach {
+  final String clave;
   final String name;
   final String role;
   final String description;
@@ -29,7 +32,7 @@ class Coach {
   final double injuryReduction;
   final double weightCutBonus;
   final double recoveryBonus;
-  const Coach({required this.name, required this.role, required this.description, required this.monthlySalary, required this.specialty, required this.quality, required this.minReputation, this.trainingBonus=0.0, this.injuryReduction=0.0, this.weightCutBonus=0.0, this.recoveryBonus=0.0});
+  const Coach({required this.clave, required this.name, required this.role, required this.description, required this.monthlySalary, required this.specialty, required this.quality, required this.minReputation, this.trainingBonus=0.0, this.injuryReduction=0.0, this.weightCutBonus=0.0, this.recoveryBonus=0.0});
   String get qualityStars => '★'*quality + '☆'*(5-quality);
 }
 
@@ -82,34 +85,34 @@ class PlayerGym {
 }
 
 const List<Gym> availableGyms = [
-  Gym(name:'Gimnasio Local (Tu Barrio)',description:'Lo básico para empezar. Sacos viejos, una jaula oxidada y muchas ganas.',specialty:GymSpecialty.balanced,monthlyCost:300,qualityMultiplier:1,tier:GymTier.basico,minReputation:0,region:'España'),
-  Gym(name:'Club de Boxeo Rincón',description:'Viejo club de boxeo reconvertido. Buen striking básico.',specialty:GymSpecialty.striking,monthlyCost:450,qualityMultiplier:1,tier:GymTier.basico,minReputation:0,region:'España'),
-  Gym(name:'Dojo Zen (Madrid)',description:'Especialistas en sumisiones y ground game.',specialty:GymSpecialty.bjj,monthlyCost:500,qualityMultiplier:1,tier:GymTier.basico,minReputation:0,region:'España'),
-  Gym(name:'Centro MMA Iberia',description:'El mejor gym polivalente de España. Entrenadores decentes en todas las áreas.',specialty:GymSpecialty.mma,monthlyCost:1200,qualityMultiplier:2,tier:GymTier.medio,minReputation:15,region:'España'),
-  Gym(name:'Tiger Camp Phuket (Tailandia)',description:'Striking brutal y poder de KO. Uno de los mejores en golpeo del mundo.',specialty:GymSpecialty.striking,monthlyCost:1600,qualityMultiplier:2,tier:GymTier.medio,minReputation:20,region:'Asia'),
-  Gym(name:'Nova Guardia (Brasil)',description:'Cantera histórica del BJJ de competición. Guardias avanzadas y finalizaciones letales.',specialty:GymSpecialty.bjj,monthlyCost:1400,qualityMultiplier:2,tier:GymTier.medio,minReputation:20,region:'Latam'),
-  Gym(name:'Sanda Academy (Shanghai)',description:'Especialistas en wrestling con base en sanda chino. Control y derribo explosivo.',specialty:GymSpecialty.wrestling,monthlyCost:1300,qualityMultiplier:2,tier:GymTier.medio,minReputation:15,region:'Asia'),
-  Gym(name:'Coloso Fight Gym (México)',description:'Muy completo para el mercado latinoamericano. Buena base de grappling y acondicionamiento.',specialty:GymSpecialty.mma,monthlyCost:1000,qualityMultiplier:2,tier:GymTier.medio,minReputation:12,region:'Latam'),
-  Gym(name:'Atlantic Elite Team (Florida)',description:'Uno de los gyms más laureados del mundo. Campeones del circuito mundial entrenando a tu lado.',specialty:GymSpecialty.mma,monthlyCost:3500,qualityMultiplier:3,tier:GymTier.elite,minReputation:50,region:'EE.UU.'),
-  Gym(name:'Brazilian Masters (Río)',description:'La élite del Jiu-Jitsu y el ground-and-pound. Formaron a generaciones de campeones.',specialty:GymSpecialty.grappling,monthlyCost:3200,qualityMultiplier:3,tier:GymTier.elite,minReputation:45,region:'Latam'),
-  Gym(name:'Northstar Gym (Montreal)',description:'Un laboratorio de entrenamiento inteligente: cargas medidas y muy pocas lesiones.',specialty:GymSpecialty.mma,monthlyCost:3800,qualityMultiplier:3,tier:GymTier.elite,minReputation:60,region:'Canadá'),
-  Gym(name:'AKC (American Kombat Center)',description:'La fábrica de campeones del peso pesado. Wrestling y MMA de primer nivel.',specialty:GymSpecialty.wrestling,monthlyCost:4000,qualityMultiplier:3,tier:GymTier.elite,minReputation:65,region:'EE.UU.'),
-  Gym(name:'Desert Mind MMA (Albuquerque)',description:'El mejor gym estratégico del mundo. Sus fighters son los más inteligentes tácticamente.',specialty:GymSpecialty.mma,monthlyCost:6000,qualityMultiplier:4,tier:GymTier.legendary,minReputation:85,region:'EE.UU.'),
-  Gym(name:'APEX FIGHT LAB (Las Vegas)',description:'El hogar de los campeones del circuito mayor. Instalaciones de última generación.',specialty:GymSpecialty.mma,monthlyCost:7000,qualityMultiplier:4,tier:GymTier.legendary,minReputation:90,region:'EE.UU.'),
+  Gym(clave:'gimnasio.barrio',name:'Gimnasio Local (Tu Barrio)',description:'Lo básico para empezar. Sacos viejos, una jaula oxidada y muchas ganas.',specialty:GymSpecialty.balanced,monthlyCost:300,qualityMultiplier:1,tier:GymTier.basico,minReputation:0,region:'España'),
+  Gym(clave:'gimnasio.rincon',name:'Club de Boxeo Rincón',description:'Viejo club de boxeo reconvertido. Buen striking básico.',specialty:GymSpecialty.striking,monthlyCost:450,qualityMultiplier:1,tier:GymTier.basico,minReputation:0,region:'España'),
+  Gym(clave:'gimnasio.zen',name:'Dojo Zen (Madrid)',description:'Especialistas en sumisiones y ground game.',specialty:GymSpecialty.bjj,monthlyCost:500,qualityMultiplier:1,tier:GymTier.basico,minReputation:0,region:'España'),
+  Gym(clave:'gimnasio.iberia',name:'Centro MMA Iberia',description:'El mejor gym polivalente de España. Entrenadores decentes en todas las áreas.',specialty:GymSpecialty.mma,monthlyCost:1200,qualityMultiplier:2,tier:GymTier.medio,minReputation:15,region:'España'),
+  Gym(clave:'gimnasio.tiger',name:'Tiger Camp Phuket (Tailandia)',description:'Striking brutal y poder de KO. Uno de los mejores en golpeo del mundo.',specialty:GymSpecialty.striking,monthlyCost:1600,qualityMultiplier:2,tier:GymTier.medio,minReputation:20,region:'Asia'),
+  Gym(clave:'gimnasio.guardia',name:'Nova Guardia (Brasil)',description:'Cantera histórica del BJJ de competición. Guardias avanzadas y finalizaciones letales.',specialty:GymSpecialty.bjj,monthlyCost:1400,qualityMultiplier:2,tier:GymTier.medio,minReputation:20,region:'Latam'),
+  Gym(clave:'gimnasio.sanda',name:'Sanda Academy (Shanghai)',description:'Especialistas en wrestling con base en sanda chino. Control y derribo explosivo.',specialty:GymSpecialty.wrestling,monthlyCost:1300,qualityMultiplier:2,tier:GymTier.medio,minReputation:15,region:'Asia'),
+  Gym(clave:'gimnasio.coloso',name:'Coloso Fight Gym (México)',description:'Muy completo para el mercado latinoamericano. Buena base de grappling y acondicionamiento.',specialty:GymSpecialty.mma,monthlyCost:1000,qualityMultiplier:2,tier:GymTier.medio,minReputation:12,region:'Latam'),
+  Gym(clave:'gimnasio.atlantic',name:'Atlantic Elite Team (Florida)',description:'Uno de los gyms más laureados del mundo. Campeones del circuito mundial entrenando a tu lado.',specialty:GymSpecialty.mma,monthlyCost:3500,qualityMultiplier:3,tier:GymTier.elite,minReputation:50,region:'EE.UU.'),
+  Gym(clave:'gimnasio.masters',name:'Brazilian Masters (Río)',description:'La élite del Jiu-Jitsu y el ground-and-pound. Formaron a generaciones de campeones.',specialty:GymSpecialty.grappling,monthlyCost:3200,qualityMultiplier:3,tier:GymTier.elite,minReputation:45,region:'Latam'),
+  Gym(clave:'gimnasio.northstar',name:'Northstar Gym (Montreal)',description:'Un laboratorio de entrenamiento inteligente: cargas medidas y muy pocas lesiones.',specialty:GymSpecialty.mma,monthlyCost:3800,qualityMultiplier:3,tier:GymTier.elite,minReputation:60,region:'Canadá'),
+  Gym(clave:'gimnasio.akc',name:'AKC (American Kombat Center)',description:'La fábrica de campeones del peso pesado. Wrestling y MMA de primer nivel.',specialty:GymSpecialty.wrestling,monthlyCost:4000,qualityMultiplier:3,tier:GymTier.elite,minReputation:65,region:'EE.UU.'),
+  Gym(clave:'gimnasio.desert',name:'Desert Mind MMA (Albuquerque)',description:'El mejor gym estratégico del mundo. Sus fighters son los más inteligentes tácticamente.',specialty:GymSpecialty.mma,monthlyCost:6000,qualityMultiplier:4,tier:GymTier.legendary,minReputation:85,region:'EE.UU.'),
+  Gym(clave:'gimnasio.apex',name:'APEX FIGHT LAB (Las Vegas)',description:'El hogar de los campeones del circuito mayor. Instalaciones de última generación.',specialty:GymSpecialty.mma,monthlyCost:7000,qualityMultiplier:4,tier:GymTier.legendary,minReputation:90,region:'EE.UU.'),
 ];
 
 const List<Coach> availableCoaches = [
-  Coach(name:'Kiko Herrera',role:'Entrenador de Boxeo',description:'Ex boxeador profesional español. Sólido en fundamentos, sin grandes alardes.',monthlySalary:1500,specialty:CoachSpecialty.striking,quality:2,minReputation:0,trainingBonus:0.08),
-  Coach(name:'Marco "La Fiera" Tonetti',role:'Coach de Striking / Kickboxing',description:'Campeón europeo de K-1. Mejora el striking de pies y manos de forma significativa.',monthlySalary:3500,specialty:CoachSpecialty.striking,quality:4,minReputation:30,trainingBonus:0.18),
-  Coach(name:'Buakhem Jr.',role:'Especialista en Muay Thai',description:'Hijo de leyenda, tiene la misma ferocidad. Rodillas, codos y teeps que destrozan.',monthlySalary:6000,specialty:CoachSpecialty.striking,quality:5,minReputation:65,trainingBonus:0.28),
-  Coach(name:'Dra. Ana Castillo',role:'Profesora de BJJ',description:'Cinturón negro con experiencia en competición. Mejora las sumisiones y el guard.',monthlySalary:1800,specialty:CoachSpecialty.bjj,quality:3,minReputation:0,trainingBonus:0.10),
-  Coach(name:'Sergei Nogueira',role:'Coach de Grappling y Control',description:'Ex campeón de sambo. Derribo y control en tierra de nivel world-class.',monthlySalary:4500,specialty:CoachSpecialty.grappling,quality:4,minReputation:40,trainingBonus:0.20),
-  Coach(name:'Rodolfo Vilela',role:'Maestro de BJJ',description:'Múltiple campeón mundial. Su presencia en el gym atrae a los mejores sparring partners.',monthlySalary:8000,specialty:CoachSpecialty.bjj,quality:5,minReputation:75,trainingBonus:0.30),
-  Coach(name:'Pavel Karchev',role:'Entrenador de Wrestling',description:'Ex olímpico ruso. Derribo explosivo y control de cadera que pocos pueden igualar.',monthlySalary:3000,specialty:CoachSpecialty.wrestling,quality:3,minReputation:20,trainingBonus:0.14),
-  Coach(name:'Tomás "El Motor" Díaz',role:'Preparador Físico',description:'Especialista en cardio y potencia. Sus atletas nunca se cansan en el tercer asalto.',monthlySalary:2000,specialty:CoachSpecialty.conditioning,quality:3,minReputation:0,trainingBonus:0.05,recoveryBonus:0.3),
-  Coach(name:'Dr. Erik Holmberg',role:'Científico del Deporte',description:'PhD en fisiología del ejercicio. Optimiza cada sesión con datos y periodización.',monthlySalary:5000,specialty:CoachSpecialty.conditioning,quality:5,minReputation:50,trainingBonus:0.10,recoveryBonus:0.5),
-  Coach(name:'Dra. Kim Nguyen',role:'Nutricionista Deportiva',description:'Especialista en corte de peso sin pérdida de rendimiento. Salva peleas.',monthlySalary:2500,specialty:CoachSpecialty.nutrition,quality:4,minReputation:0,weightCutBonus:0.40,injuryReduction:5.0),
-  Coach(name:'Prof. James Whelan',role:'Psicólogo Deportivo',description:'Trabaja la mentalidad de campeón. Reduce el impacto de las derrotas en la moral.',monthlySalary:3200,specialty:CoachSpecialty.sports_psych,quality:4,minReputation:20,trainingBonus:0.08,recoveryBonus:0.2),
+  Coach(clave:'tecnico.herrera',name:'Kiko Herrera',role:'Entrenador de Boxeo',description:'Ex boxeador profesional español. Sólido en fundamentos, sin grandes alardes.',monthlySalary:1500,specialty:CoachSpecialty.striking,quality:2,minReputation:0,trainingBonus:0.08),
+  Coach(clave:'tecnico.tonetti',name:'Marco "La Fiera" Tonetti',role:'Coach de Striking / Kickboxing',description:'Campeón europeo de K-1. Mejora el striking de pies y manos de forma significativa.',monthlySalary:3500,specialty:CoachSpecialty.striking,quality:4,minReputation:30,trainingBonus:0.18),
+  Coach(clave:'tecnico.buakhem',name:'Buakhem Jr.',role:'Especialista en Muay Thai',description:'Hijo de leyenda, tiene la misma ferocidad. Rodillas, codos y teeps que destrozan.',monthlySalary:6000,specialty:CoachSpecialty.striking,quality:5,minReputation:65,trainingBonus:0.28),
+  Coach(clave:'tecnico.castillo',name:'Dra. Ana Castillo',role:'Profesora de BJJ',description:'Cinturón negro con experiencia en competición. Mejora las sumisiones y el guard.',monthlySalary:1800,specialty:CoachSpecialty.bjj,quality:3,minReputation:0,trainingBonus:0.10),
+  Coach(clave:'tecnico.nogueira',name:'Sergei Nogueira',role:'Coach de Grappling y Control',description:'Ex campeón de sambo. Derribo y control en tierra de nivel world-class.',monthlySalary:4500,specialty:CoachSpecialty.grappling,quality:4,minReputation:40,trainingBonus:0.20),
+  Coach(clave:'tecnico.vilela',name:'Rodolfo Vilela',role:'Maestro de BJJ',description:'Múltiple campeón mundial. Su presencia en el gym atrae a los mejores sparring partners.',monthlySalary:8000,specialty:CoachSpecialty.bjj,quality:5,minReputation:75,trainingBonus:0.30),
+  Coach(clave:'tecnico.karchev',name:'Pavel Karchev',role:'Entrenador de Wrestling',description:'Ex olímpico ruso. Derribo explosivo y control de cadera que pocos pueden igualar.',monthlySalary:3000,specialty:CoachSpecialty.wrestling,quality:3,minReputation:20,trainingBonus:0.14),
+  Coach(clave:'tecnico.diaz',name:'Tomás "El Motor" Díaz',role:'Preparador Físico',description:'Especialista en cardio y potencia. Sus atletas nunca se cansan en el tercer asalto.',monthlySalary:2000,specialty:CoachSpecialty.conditioning,quality:3,minReputation:0,trainingBonus:0.05,recoveryBonus:0.3),
+  Coach(clave:'tecnico.holmberg',name:'Dr. Erik Holmberg',role:'Científico del Deporte',description:'PhD en fisiología del ejercicio. Optimiza cada sesión con datos y periodización.',monthlySalary:5000,specialty:CoachSpecialty.conditioning,quality:5,minReputation:50,trainingBonus:0.10,recoveryBonus:0.5),
+  Coach(clave:'tecnico.nguyen',name:'Dra. Kim Nguyen',role:'Nutricionista Deportiva',description:'Especialista en corte de peso sin pérdida de rendimiento. Salva peleas.',monthlySalary:2500,specialty:CoachSpecialty.nutrition,quality:4,minReputation:0,weightCutBonus:0.40,injuryReduction:5.0),
+  Coach(clave:'tecnico.whelan',name:'Prof. James Whelan',role:'Psicólogo Deportivo',description:'Trabaja la mentalidad de campeón. Reduce el impacto de las derrotas en la moral.',monthlySalary:3200,specialty:CoachSpecialty.sports_psych,quality:4,minReputation:20,trainingBonus:0.08,recoveryBonus:0.2),
 ];
 
 const List<GymFacility> availableFacilities = [

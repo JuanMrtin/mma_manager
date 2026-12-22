@@ -7607,3 +7607,52 @@ de la versión 8 con su pelea entera, cerrar y reabrir, y una carrera nueva con 
 Coste frente al código anterior, los dos seguidos en la misma máquina (10 años): 4,8 → 4,9 ms por avance; el cierre de
 año, igual (~200 ms).
 
+---
+
+## Realismo, fase 2: identidad, memoria, relaciones e historias (22 de diciembre de 2026)
+
+- **Cada persona, un número** (`lib/persona.dart`) que no cambia al renombrarla ni al poner un paquete de nombres.
+  Gimnasios, técnicos, agentes y esquinas se guardan por clave (`lib/catalogo.dart`), no por su puesto en la lista.
+  Partida, versión 10.
+- **El archivo de hechos** (`lib/archivo.dart`, `lib/memoria.dart`): peleas, títulos, retiradas, fichajes, gente que
+  entra y sale de tu equipo... con fecha, protagonistas y causa. Lo pequeño se olvida (a los 5 o 10 años); lo tuyo y lo
+  que explica otra cosa, nunca. Va aparte de la partida: si se estropea, la partida se abre igual.
+- **Carácter, metas y relaciones** (`lib/caracter.dart`, `lib/relaciones.dart`): salen de la persona y de lo vivido, no
+  se guardan. Donde ya había una cifra (lealtad del equipo, calor de una rivalidad), manda ella.
+- **Historias** (`lib/historias.dart`): el reencuentro con un antiguo rival o con quien trabajó contigo; el otro
+  responde semanas después según cómo es y lo que le hiciste, con cinco finales. Con la pelea firmada nadie propone
+  entrenar juntos, y si peleáis antes de que conteste, la jaula lo cierra.
+- **Diez historias más** (`lib/historias_escenas.dart`), cada una con lo que hiciste y lo que pasó de verdad después: el
+  compañero gana o pierde su siguiente pelea, el préstamo vuelve o no, pedir la revancha pone ese rival en la mesa.
+- **Ir de sparring cuesta** (`lib/de_sparring.dart`): ocho días en el campamento de otro sin entrenar lo tuyo. En 160
+  sesiones con fatiga 20, a tope: 61 puntos y 5 lesiones; con cabeza: 31 puntos y 2.
+- **Un solo reloj:** el mes del mundo y el de lo que tienes son los mismos entrenando y en los negocios.
+
+**Fallos de antes que han salido al hacerlo, corregidos:**
+- Al poner un paquete de nombres, media partida seguía con los viejos.
+- Cambiarte el nombre borraba la gráfica de evolución.
+- Los nombres de los retirados se reutilizaban (1.265 en 15 años): dos personas distintas parecían la misma.
+- Un suceso que llegaba con otro sin contestar lo borraba. Ahora espera su turno, y caduca si ya no viene a cuento.
+- Con un paquete de nombres, a quien había creado el juego con el mismo nombre que alguien de la base le cambiaba el
+  nombre al volver a entrar (10 personas en dos mundos de cinco años). Un paquete solo habla de la gente de la base.
+- Los puntos de golpeo, lucha, sumisiones, defensa y visión que daba un suceso se borraban en el siguiente entrenamiento.
+  Ahora van a una habilidad concreta y se quedan, tres al año como mucho. Nivel tras diez años (seis carreras que deciden
+  al azar): 85,8 antes; 88,7 ahora; sin el tope eran 94,4.
+- Al retirarte se paraban el mercado de promotoras, los vídeos, tus inversiones y los derechos del documental.
+
+**Medido** (`tool/sim/mundo_largo_test.dart`, 30 años, semilla 1; este ordenador, modo de pruebas):
+
+| Año | Partida + mundo antes | Ahora, con el archivo | Del archivo | Hechos |
+|---|---|---|---|---|
+| 1 | 1.066 KB | 1.144 KB | 33 KB | 939 |
+| 10 | 1.675 KB | 1.893 KB | 192 KB | 6.271 |
+| 20 | 1.698 KB | 2.047 KB | 293 KB | 9.248 |
+| 30 | 1.773 KB | 2.193 KB (+23,7 %) | 367 KB | 11.708 |
+
+Cada cuánto salen (`tool/sim/historias_sim_test.dart`, 4 carreras de 12 años): 2,8 historias al año, antes 1,2, y todos
+los sucesos juntos 24,6 al año, antes 24,0. El reencuentro baja de 56 a 18 en 48 años y deja sitio a las demás. La
+charla ante las cámaras no salió ninguna vez: pide una rivalidad con calor, y quien decide al azar no las calienta.
+
+El tope era un 25 %. Para no pasarse, los títulos de las ligas pequeñas y los fichajes menores se olvidan (el reinado
+queda siempre en la historia de su cinturón) y el archivo no lleva copia. El avance sigue en 5-8 ms; guardar, de unos
+250 a unos 330 ms al año 30.

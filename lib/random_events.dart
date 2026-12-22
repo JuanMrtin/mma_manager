@@ -14,7 +14,7 @@
 //
 //  1. **Lo que dice, pasa.** Si te cambian el rival, `scheduledFight` tiene
 //     otro rival; si se aplaza, otra fecha; si te ofrecen una pelea, queda
-//     firmada. Cada opción devuelve el texto que construye `_Efecto` a medida
+//     firmada. Cada opción devuelve el texto que construye `Efecto` a medida
 //     que aplica los cambios, así que lo que se enseña es lo que se ha hecho.
 //  2. **Solo sale cuando encaja.** Cada evento mira el estado de la partida y
 //     devuelve null si no tiene sentido: los de la pelea, solo con pelea
@@ -27,6 +27,7 @@
 //     sus propias tarjetas.
 // ============================================================================
 import 'dart:math';
+import 'azar.dart';
 import 'fighter.dart';
 import 'manager.dart';
 import 'eventos_texto.dart';
@@ -40,107 +41,106 @@ typedef EventBuilder = RandomEvent? Function(Manager m, Random rng);
 // ============================================================================
 // Aplicador de efectos: muta y narra a la vez.
 // ============================================================================
-class _Efecto {
+/// Puntos de habilidad que pueden regalar los sucesos en un año.
+const int kMejorasDeSucesosAlAno = 3;
+
+class Efecto {
   final Manager m;
   final List<String> _partes = [];
-  _Efecto(this.m);
+  Efecto(this.m);
 
   Fighter get _f => m.currentFighter;
 
   /// Apunta lo que de verdad ha cambiado. Con la moral a 98, "+6 moral" son
   /// dos puntos, y eso es lo que se dice; si ya estaba en el tope, no se dice
   /// nada.
-  _Efecto _apunta(num antes, num despues, String que) {
+  Efecto _apunta(num antes, num despues, String que) {
     final int d = (despues - antes).round();
     if (d != 0) _partes.add('${_s(d)} $que');
     return this;
   }
 
-  _Efecto dinero(int n) {
+  Efecto dinero(int n) {
     m.apuntar('Eventos', n);
-    _partes.add(n >= 0 ? '+${_usd(n)}' : '-${_usd(-n)}');
+    _partes.add(n >= 0 ? '+${enDolares(n)}' : '-${enDolares(-n)}');
     return this;
   }
 
-  _Efecto moral(int n) {
+  Efecto moral(int n) {
     final int a = _f.morale;
     _f.morale = (a + n).clamp(0, 100);
     return _apunta(a, _f.morale, 'moral');
   }
 
-  _Efecto fatiga(int n) {
+  Efecto fatiga(int n) {
     final double a = m.fatigue;
     m.fatigue = (a + n).clamp(0.0, 100.0);
     return _apunta(a, m.fatigue, 'fatiga');
   }
 
-  _Efecto carisma(int n) {
+  Efecto carisma(int n) {
     final int a = _f.charisma;
     _f.charisma = (a + n).clamp(0, 99);
     return _apunta(a, _f.charisma, 'carisma');
   }
 
-  _Efecto disciplina(int n) {
+  Efecto disciplina(int n) {
     final int a = _f.discipline;
     _f.discipline = (a + n).clamp(0, 99);
     return _apunta(a, _f.discipline, 'disciplina');
   }
 
-  _Efecto iq(int n) {
-    final int a = _f.fightIq;
-    _f.fightIq = (a + n).clamp(0, 99);
-    return _apunta(a, _f.fightIq, 'visión de pelea');
+  /// Una habilidad de las de [claves], con su nombre (Fighter.moverUnaHabilidad).
+  /// Los sucesos suben [kMejorasDeSucesosAlAno] puntos al año como mucho: medido
+  /// en seis carreras, sin tope regalaban ocho de nivel en diez años. Pasado el
+  /// tope, lo que deja una buena decisión es moral.
+  Efecto _habilidad(List<String> claves, int n) {
+    if (n > 0) {
+      n = min(n, m.mejorasDeSucesosQueQuedan);
+      if (n <= 0) return moral(3);
+      m.apuntarMejoraDeSuceso(n);
+    }
+    final r = _f.moverUnaHabilidad(claves, n, nuevoAzar());
+    if (r != null) _partes.add('${_s(r.$2)} ${kSubSkillNames[r.$1]}');
+    return this;
   }
 
-  _Efecto cardio(int n) {
+  /// Leer mejor la pelea: sale de las habilidades tácticas.
+  Efecto iq(int n) => _habilidad(const [kMovimiento, kGuardWork, kDefSub, kDefClinch], n);
+
+  Efecto cardio(int n) {
     final int a = _f.cardio;
     _f.cardio = (a + n).clamp(0, _f.maxCardio);
     return _apunta(a, _f.cardio, 'cardio');
   }
 
-  _Efecto pegada(int n) {
-    final int a = _f.striking;
-    _f.striking = (a + n).clamp(0, 99);
-    return _apunta(a, _f.striking, 'striking');
-  }
+  Efecto pegada(int n) => _habilidad(kSubSkillsByCategory['striking']!, n);
 
-  _Efecto lucha(int n) {
-    final int a = _f.grappling;
-    _f.grappling = (a + n).clamp(0, 99);
-    return _apunta(a, _f.grappling, 'lucha');
-  }
+  Efecto lucha(int n) => _habilidad(kSubSkillsByCategory['grappling']!, n);
 
-  _Efecto sumisiones(int n) {
-    final int a = _f.submissions;
-    _f.submissions = (a + n).clamp(0, 99);
-    return _apunta(a, _f.submissions, 'sumisiones');
-  }
+  Efecto sumisiones(int n) => _habilidad(kSubSkillsByCategory['submissions']!, n);
 
-  _Efecto potencia(int n) {
+  Efecto potencia(int n) {
     final int a = _f.power;
     _f.power = (a + n).clamp(0, _f.maxPower);
     return _apunta(a, _f.power, 'potencia');
   }
 
-  _Efecto defensaDerribo(int n) {
-    final int a = _f.takedownDefense;
-    _f.takedownDefense = (a + n).clamp(0, 99);
-    return _apunta(a, _f.takedownDefense, 'defensa de derribo');
-  }
+  Efecto defensaDerribo(int n) => _habilidad(kSubSkillsByCategory['defense']!, n);
 
   /// injuryProneness es RESISTENCIA a lesionarse: más es mejor.
-  _Efecto propension(int n) {
+  Efecto propension(int n) {
     final int a = _f.injuryProneness;
     _f.injuryProneness = (a + n).clamp(0, 99);
     return _apunta(a, _f.injuryProneness, 'resistencia a lesiones');
   }
 
-  _Efecto reputacion(int n) {
+  Efecto reputacion(int n) {
     m.bonusReputation += n;
     return _apunta(0, n, 'reputación');
   }
 
-  _Efecto promotora(int n) {
+  Efecto promotora(int n) {
     final int a = m.promoterSatisfaction;
     m.promoterSatisfaction = (a + n).clamp(0, 100);
     return _apunta(a, m.promoterSatisfaction, 'satisfacción de la promotora');
@@ -148,7 +148,7 @@ class _Efecto {
 
   /// [n] es lo que notaría un peleador de la UFA de media tabla; cada uno lo
   /// nota en proporción a su tamaño (`Fighter.gainFollowers`).
-  _Efecto seguidores(int n) {
+  Efecto seguidores(int n) {
     final int d = _f.gainFollowers(n);
     if (d != 0) {
       _partes.add(d > 0 ? '+${cifraCorta(d)} seguidores' : '-${cifraCorta(-d)} seguidores');
@@ -158,39 +158,43 @@ class _Efecto {
 
   /// Una baja de [avances] (de dos días). Si no llegas a la pelea firmada, la
   /// pelea se cae, y el texto lo dice.
-  _Efecto lesion(int avances) {
+  Efecto lesion(int avances) {
     _partes.add(m.bajaPorEvento(avances));
     return this;
   }
 
   /// Kilos de golpe, que el cuerpo devuelve solo con los días.
-  _Efecto kilos(double n) {
+  Efecto kilos(double n) {
     final String ahora = m.cambiarPeso(n);
     _partes.add('+${kg(n)} (pesas $ahora)');
     return this;
   }
 
   /// Frase narrativa que no corresponde a ningún número.
-  _Efecto nota(String t) {
+  Efecto nota(String t) {
     _partes.add(t);
     return this;
   }
 
-  _Efecto noticia(String t) {
+  Efecto noticia(String t) {
     m.addSocialNews(t);
     return this;
   }
 
   String get texto => _partes.isEmpty ? 'Sin consecuencias.' : _partes.join(' · ');
 
+  /// Para las historias, que siguen más adelante: vacío si hoy no cambia nada
+  /// (con la moral al máximo salía «Sin consecuencias» y no era verdad).
+  String get deHoy => _partes.isEmpty ? '' : texto;
+
   static String _s(int n) => n >= 0 ? '+$n' : '$n';
 }
 
-_Efecto _e(Manager m) => _Efecto(m);
+Efecto _e(Manager m) => Efecto(m);
 
 /// Dinero como lo enseña el resto del juego (`fmtDinero` en `widgets/kit.dart`,
 /// que no se importa aquí para no meter la interfaz en la lógica).
-String _usd(int n) {
+String enDolares(int n) {
   if (n >= 1000000) return '\$${(n / 1000000).toStringAsFixed(n >= 10000000 ? 1 : 2)}M';
   if (n >= 10000) return '\$${(n / 1000).toStringAsFixed(1)}K';
   return '\$$n';
@@ -199,8 +203,8 @@ String _usd(int n) {
 /// Una opción que cuesta [coste]. Los eventos de pago solo salen si te llega,
 /// pero el dinero puede haberse ido entre que sale y eliges: entonces no se
 /// cobra nada y se dice.
-String _pagar(Manager m, int coste, _Efecto Function(_Efecto e) que) {
-  if (m.money < coste) return _e(m).nota(notaEv('sinDinero', {'coste': _usd(coste)})).texto;
+String _pagar(Manager m, int coste, Efecto Function(Efecto e) que) {
+  if (m.money < coste) return _e(m).nota(notaEv('sinDinero', {'coste': enDolares(coste)})).texto;
   return que(_e(m).dinero(-coste)).texto;
 }
 
@@ -291,7 +295,7 @@ final List<_Plantilla> _kCatalogo = [
     final int coste = _importe(m, 0.2, 200, 3000);
     if (m.money < coste * 2) return null;
     final bool luchador = r.grappling + r.submissions > r.striking + r.power;
-    return _tarjeta(luchador ? 'sparringLuchador' : 'sparringPegador', {'rival': r.name, 'coste': _usd(coste)},
+    return _tarjeta(luchador ? 'sparringLuchador' : 'sparringPegador', {'rival': r.name, 'coste': enDolares(coste)},
         (m) => _pagar(m, coste, (e) => luchador ? e.defensaDerribo(2).fatiga(6) : e.iq(2).fatiga(6)),
         _ahorras);
   }),
@@ -309,7 +313,7 @@ final List<_Plantilla> _kCatalogo = [
           'llegada': kg(llegada),
           'agua': pct1(m.aguaParaLlegada(llegada)),
           'limite': kg(m.limiteDeLaPelea + 2.3),
-          'multa': _usd(multa),
+          'multa': enDolares(multa),
         },
         (m) {
           m.pactarPeso(2.3);
@@ -364,7 +368,7 @@ final List<_Plantilla> _kCatalogo = [
           'dias': dias,
           'rival': o.opponent.name,
           'ficha': _ficha(o.opponent),
-          'bolsa': _usd(o.purse),
+          'bolsa': enDolares(o.purse),
           'llegada': kg(llegada),
           'agua': pct1(m.aguaParaOferta(o, llegada)),
         },
@@ -380,13 +384,13 @@ final List<_Plantilla> _kCatalogo = [
     if (m.currentFighter.history.isEmpty && m.amateurHistory.isEmpty) return null;
     final int coste = _importe(m, 0.3, 300, 5000);
     if (m.money < coste * 2) return null;
-    return _tarjeta('vacaciones', {'coste': _usd(coste)},
+    return _tarjeta('vacaciones', {'coste': enDolares(coste)},
         (m) => _pagar(m, coste, (e) => e.fatiga(-30).moral(10).kilos(1.0)),
         (m) => _e(m).disciplina(1).nota(notaEv('vacaciones.b')).texto);
   }),
 
   // Dos semanas fuera, en un gimnasio que sabe de una cosa más que nadie.
-  for (final (id, mejora) in <(String, _Efecto Function(_Efecto))>[
+  for (final (id, mejora) in <(String, Efecto Function(Efecto))>[
     ('campDagestan', (e) => e.lucha(1).defensaDerribo(1)),
     ('campTailandia', (e) => e.pegada(1).cardio(1)),
     ('campBrasil', (e) => e.sumisiones(1).lucha(1)),
@@ -395,14 +399,14 @@ final List<_Plantilla> _kCatalogo = [
       if (m.scheduledFight != null || !m.isProfessional) return null;
       final int coste = _importe(m, 0.5, 500, 6000);
       if (m.money < coste * 2) return null;
-      return _tarjeta(id, {'coste': _usd(coste)},
+      return _tarjeta(id, {'coste': enDolares(coste)},
           (m) => _pagar(m, coste, (e) => mejora(e).fatiga(15)), _ahorras);
     }),
 
   _Plantilla('clasesParticulares', (m, rng) {
     if (m.scheduledFight != null) return null;
     final int pago = _importe(m, 0.15, 100, 1500);
-    return _tarjeta('clasesParticulares', {'pago': _usd(pago)},
+    return _tarjeta('clasesParticulares', {'pago': enDolares(pago)},
         (m) => _e(m).dinero(pago).fatiga(6).texto,
         (m) => _e(m).fatiga(-6).nota(notaEv('clasesParticulares.b')).texto);
   }),
@@ -427,14 +431,14 @@ final List<_Plantilla> _kCatalogo = [
   _Plantilla('seminarioLucha', (m, rng) {
     final int coste = _importe(m, 0.25, 150, 2500);
     if (m.money < coste * 2) return null;
-    return _tarjeta('seminarioLucha', {'coste': _usd(coste)},
+    return _tarjeta('seminarioLucha', {'coste': enDolares(coste)},
         (m) => _pagar(m, coste, (e) => e.lucha(1).defensaDerribo(1).fatiga(5)), _ahorras);
   }),
 
   _Plantilla('seminarioBoxeo', (m, rng) {
     final int coste = _importe(m, 0.25, 150, 2500);
     if (m.money < coste * 2) return null;
-    return _tarjeta('seminarioBoxeo', {'coste': _usd(coste)},
+    return _tarjeta('seminarioBoxeo', {'coste': enDolares(coste)},
         (m) => _pagar(m, coste, (e) => e.pegada(1).iq(1).fatiga(5)), _ahorras);
   }),
 
@@ -464,7 +468,7 @@ final List<_Plantilla> _kCatalogo = [
     if (m.fatigue < 35) return null;
     final int coste = _importe(m, 0.12, 100, 1500);
     if (m.money < coste * 2) return null;
-    return _tarjeta('fisioRecuperacion', {'coste': _usd(coste)},
+    return _tarjeta('fisioRecuperacion', {'coste': enDolares(coste)},
         (m) => _pagar(m, coste, (e) => e.fatiga(-20)), _ahorras);
   }),
 
@@ -482,7 +486,7 @@ final List<_Plantilla> _kCatalogo = [
   // ── Dinero ──────────────────────────────────────────────────────────────
   _Plantilla('fotosMarcaLocal', (m, rng) {
     final int pago = max(150, (_importe(m, 0.3, 150, 4000) * (0.5 + m.exposicion) / 50).round() * 50);
-    return _tarjeta('fotosMarcaLocal', {'pago': _usd(pago)},
+    return _tarjeta('fotosMarcaLocal', {'pago': enDolares(pago)},
         (m) => _e(m).dinero(pago).fatiga(3).texto,
         (m) => _e(m).nota(notaEv('fotosMarcaLocal.b')).texto);
   }),
@@ -493,7 +497,7 @@ final List<_Plantilla> _kCatalogo = [
     if (m.money < 8000 || m.anoDeHacienda == m.year) return null;
     final int deuda = ((m.money * 0.03).clamp(300, 12000) / 50).round() * 50;
     final bool ganas = rng.nextBool();
-    return _tarjeta('cartaHacienda', {'deuda': _usd(deuda)},
+    return _tarjeta('cartaHacienda', {'deuda': enDolares(deuda)},
         (m) {
           m.anoDeHacienda = m.year;
           return _e(m).dinero(-deuda).texto;
@@ -509,7 +513,7 @@ final List<_Plantilla> _kCatalogo = [
   _Plantilla('cocheAveriado', (m, rng) {
     if (m.money < 1500) return null;
     final int coste = ((m.money * 0.02).clamp(250, 1500) / 50).round() * 50;
-    return _tarjeta('cocheAveriado', {'coste': _usd(coste)},
+    return _tarjeta('cocheAveriado', {'coste': enDolares(coste)},
         (m) => _pagar(m, coste, (e) => e.nota(notaEv('cocheAveriado.a'))),
         (m) => _e(m).fatiga(8).moral(-3).nota(notaEv('cocheAveriado.b')).texto);
   }),
@@ -526,7 +530,7 @@ final List<_Plantilla> _kCatalogo = [
     if (_sinNombre(m, 40)) return null;
     final int pago = _importe(m, 0.1, 500, 5000);
     final int fans = _fans(m, 20000);
-    return _tarjeta('teleNacional', {'pago': _usd(pago)},
+    return _tarjeta('teleNacional', {'pago': enDolares(pago)},
         (m) => _e(m).dinero(pago).seguidores(fans).carisma(2).fatiga(4).texto,
         (m) => _e(m).nota(notaEv('teleNacional.b')).texto);
   }),
@@ -534,7 +538,7 @@ final List<_Plantilla> _kCatalogo = [
   _Plantilla('anuncioNacional', (m, rng) {
     if (_sinNombre(m, 40) || (m.scheduledFight != null && m.weeksUntilFight() < 8)) return null;
     final int pago = _importe(m, 0.3, 2000, 30000);
-    return _tarjeta('anuncioNacional', {'pago': _usd(pago)},
+    return _tarjeta('anuncioNacional', {'pago': enDolares(pago)},
         (m) => _e(m).dinero(pago).fatiga(8).carisma(1).texto,
         (m) => _e(m).nota(notaEv('anuncioNacional.b')).texto);
   }),
@@ -579,11 +583,11 @@ final List<_Plantilla> _kCatalogo = [
           'torneo': t.nombre,
           'como': t.porInvitacion
               ? notaEv('torneoGrappling.invitado')
-              : notaEv('torneoGrappling.inscripcion', {'coste': _usd(t.inscripcion)}),
-          'premio': _usd(t.premioOro),
+              : notaEv('torneoGrappling.inscripcion', {'coste': enDolares(t.inscripcion)}),
+          'premio': enDolares(t.premioOro),
         },
         (m) => m.money < t.inscripcion
-            ? _e(m).nota(notaEv('sinDinero', {'coste': _usd(t.inscripcion)})).texto
+            ? _e(m).nota(notaEv('sinDinero', {'coste': enDolares(t.inscripcion)})).texto
             : m.competirEnGrappling(rng: rng),
         (m) => _e(m).fatiga(-4).nota(notaEv('torneoGrappling.b')).texto);
   }),
@@ -612,7 +616,7 @@ final List<_Plantilla> _kCatalogo = [
     if (_sinNombre(m, 20)) return null;
     final int pago = _importe(m, 0.08, 200, 4000);
     final int fans = _fans(m, 2500);
-    return _tarjeta('firmasTienda', {'pago': _usd(pago)},
+    return _tarjeta('firmasTienda', {'pago': enDolares(pago)},
         (m) => _e(m).dinero(pago).seguidores(fans).fatiga(3).texto,
         (m) => _e(m).nota(notaEv('firmasTienda.b')).moral(1).texto);
   }),
@@ -628,7 +632,7 @@ final List<_Plantilla> _kCatalogo = [
     if (m.scheduledFight != null && m.weeksUntilFight() < 8) return null;
     final int coste = _importe(m, 0.25, 600, 4000);
     if (m.money < coste * 2) return null;
-    return _tarjeta('mudanzaGimnasio', {'coste': _usd(coste)},
+    return _tarjeta('mudanzaGimnasio', {'coste': enDolares(coste)},
         (m) => _pagar(m, coste, (e) => e.fatiga(-10).moral(4).disciplina(1).nota(notaEv('mudanzaGimnasio.a'))),
         _ahorras);
   }),
@@ -636,7 +640,7 @@ final List<_Plantilla> _kCatalogo = [
   _Plantilla('nuevaNutricionista', (m, rng) {
     final int coste = _importe(m, 0.12, 150, 2000);
     if (m.money < coste * 2) return null;
-    return _tarjeta('nuevaNutricionista', {'coste': _usd(coste)},
+    return _tarjeta('nuevaNutricionista', {'coste': enDolares(coste)},
         (m) => _pagar(m, coste, (e) => e.kilos(-0.8).disciplina(1).nota(notaEv('nuevaNutricionista.a'))),
         _ahorras);
   }),
@@ -657,7 +661,7 @@ final List<_Plantilla> _kCatalogo = [
     final liga = m.currentLeague;
     if (liga == null || _sinNombre(m, 30)) return null;
     final int pago = _importe(m, 0.1, 400, 6000);
-    return _tarjeta('comentaristaTele', {'liga': liga.name, 'pago': _usd(pago)},
+    return _tarjeta('comentaristaTele', {'liga': liga.name, 'pago': enDolares(pago)},
         (m) => _e(m).dinero(pago).iq(1).carisma(1).fatiga(2).nota(notaEv('comentaristaTele.a')).texto,
         (m) => _e(m).fatiga(-3).nota(notaEv('comentaristaTele.b')).texto);
   }),
@@ -666,7 +670,7 @@ final List<_Plantilla> _kCatalogo = [
     if (!_conPelea(m, 4)) return null;
     final int coste = _importe(m, 0.15, 200, 3000);
     if (m.money < coste * 2) return null;
-    return _tarjeta('excompaneroRival', {'rival': m.scheduledFight!.opponent.name, 'coste': _usd(coste)},
+    return _tarjeta('excompaneroRival', {'rival': m.scheduledFight!.opponent.name, 'coste': enDolares(coste)},
         (m) => _pagar(m, coste, (e) => e.iq(2).nota(notaEv('excompaneroRival.a'))),
         (m) => _e(m).disciplina(1).moral(2).nota(notaEv('excompaneroRival.b')).texto);
   }),

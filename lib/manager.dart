@@ -1,3 +1,10 @@
+import 'de_sparring.dart';
+import 'archivo.dart';
+import 'memoria.dart';
+import 'caracter.dart';
+import 'historias.dart';
+import 'historias_escenas.dart';
+import 'relaciones.dart';
 import 'azar.dart';
 import 'fighter.dart';
 import 'base.dart';
@@ -16,7 +23,9 @@ import 'metas_de_negocio.dart';
 import 'fight_engine.dart';
 import 'nemesis.dart';
 import 'opciones_partida.dart';
+import 'persona.dart';
 import 'premios.dart';
+import 'realismo_config.dart';
 import 'rueda_prensa.dart';
 import 'gym.dart';
 import 'league.dart';
@@ -430,8 +439,35 @@ class Manager {
   RandomEvent? _pendingEvent;
   RandomEvent? get pendingEvent => _pendingEvent;
   set pendingEvent(RandomEvent? v) {
+    // Uno que llega con otro sin contestar espera su turno: antes lo pisaba y
+    // el primero se perdía sin que el jugador lo decidiera.
+    if (v != null && _pendingEvent != null && !identical(v, _pendingEvent)) {
+      if (_enEspera.length < 2) _enEspera.add((v, currentAbsWeek, scheduledFight));
+      return;
+    }
     _pendingEvent = v;
     if (v != null) _eventCooldown = 4;
+  }
+
+  /// Los que esperan: el suceso, cuándo llegó y la pelea que había firmada.
+  final List<(RandomEvent, int, ScheduledFight?)> _enEspera = [];
+  int get sucesosEnEspera => _enEspera.length;
+
+  /// Empieza otra etapa: lo que estaba sin contestar ya no va contigo.
+  void _olvidarSucesos() {
+    _enEspera.clear();
+    pendingEvent = null;
+  }
+
+  /// Lo que aguanta uno en espera, en avances: después ya no viene a cuento.
+  static const int _kEsperaMaxima = 8;
+
+  /// Saca el siguiente de la cola, si no hay otro y sigue teniendo sentido: si
+  /// la pelea firmada es otra, lo que iba de ella ya no vale.
+  void _sacarDeLaEspera() {
+    _enEspera.removeWhere((x) => currentAbsWeek - x.$2 > _kEsperaMaxima || !identical(x.$3, scheduledFight));
+    if (_pendingEvent != null || _eventCooldown > 0 || _enEspera.isEmpty) return;
+    pendingEvent = _enEspera.removeAt(0).$1;
   }
   final Random _rng = nuevoAzar();
 
@@ -571,12 +607,64 @@ class Manager {
 
   /// El peleador del mundo con ese nombre: el rival firmado es una copia y su
   /// historial se queda en el día que se firmó.
-  Fighter? delMundo(String nombre) {
-    for (final f in _globalFighters) {
-      if (f.name == nombre) return f;
-    }
-    return null;
+  Fighter? delMundo(String nombre) => _indice.porNombre(_globalFighters, nombre);
+
+  // ── QUIÉN ES CADA UNO (lib/persona.dart) ──
+
+  Personas personas = Personas();
+
+  // ── LA MEMORIA DEL MUNDO (lib/archivo.dart, lib/memoria.dart) ──
+  Archivo archivo = Archivo();
+
+  /// Tu número (ver [MemoriaDelMundo.tuId]) y quién trabaja contigo, para ver
+  /// qué cambia de un día a otro. Null hasta la primera vez que se mira.
+  int idTuyo = 0;
+
+  /// Hasta qué hecho llega la partida cargada (0: no llevaba archivo).
+  int archivoHasta = 0;
+  Set<String>? tuGente;
+
+  /// Lo que quiere cada uno de los que tienes cerca (lib/caracter.dart).
+  Map<int, MetaDePersona> metas = {};
+
+  /// Las historias abiertas (lib/historias.dart).
+  Historias historias = Historias();
+  final IndiceDelMundo _indice = IndiceDelMundo();
+
+  /// Quien tiene ese número, si sigue en activo (o eres tú).
+  Fighter? persona(int id) =>
+      id > 0 && currentFighter.id == id ? currentFighter : _indice.porId(_globalFighters, id);
+
+  /// El número de [f]. Una copia (el rival firmado) lleva el del original.
+  int idDe(Fighter f) {
+    if (f.id > 0) return f.id;
+    final Fighter? suyo = f.name == currentFighter.name ? currentFighter : delMundo(f.name);
+    if (suyo != null && !identical(suyo, f)) return f.id = idDe(suyo);
+    // El mundo guardado tiene que llevar el número que ya usa la partida.
+    _mundoForzado = true;
+    return f.id = personas.nuevo();
   }
+
+  /// Todos con su número: al montar el mundo y después de cada alta.
+  void repartirIds() {
+    if (personas.repartir([currentFighter, ..._globalFighters]) > 0) _mundoForzado = true;
+  }
+
+  /// Los nombres que nadie nuevo puede estrenar: los de quien está y los de
+  /// quien se recuerda (en un historial, un palmarés o el salón de los que se
+  /// fueron). Sin esto, el debutante heredaba las peleas del retirado.
+  Set<String> get nombresOcupados => {
+        currentFighter.name,
+        for (final h in currentFighter.history) h.opponentName,
+        for (final h in amateurHistory) h.opponentName,
+        for (final f in _globalFighters) ...[f.name, for (final h in f.history) h.opponentName],
+        for (final l in leyendasRetiradas) l.nombre,
+        for (final x in archivo.fichas.values) x.nombre,
+        for (final r in historiaTitulos.values) ...[for (final x in r) x.nombre],
+        ...rivals,
+        // Ni los de la base que un paquete o el editor enseñan con otro nombre.
+        ...NameOverrides.peleadoresPuestos.keys,
+      };
 
   /// Guardar el mundo entero cuesta unos 550 KB con el historial de cada
   /// peleador: se hace al cambiar algo gordo
@@ -893,6 +981,7 @@ Manager({
   void initGlobalFighters(List<Fighter> fighters) {
     _globalFighters = fighters;
     _leagueRosters.clear();
+    repartirIds();
     final bool mundoNuevo = objetivosMundo.isEmpty;
     if (mundoNuevo) {
       objetivosMundo = objetivosDeDivision(fighters);
@@ -953,6 +1042,7 @@ Manager({
     });
     final int n = rellenarPlantillasDelMundo(_globalFighters, objetivosMundo, nuevoAzar(),
         nivelesBase: nivelesMundo.isEmpty ? null : nivelesMundo,
+        ocupados: nombresOcupados,
         intocables: {
           currentFighter.name,
           if (scheduledFight != null) scheduledFight!.opponent.name,
@@ -960,6 +1050,7 @@ Manager({
         });
     if (n > 0 || cambia) {
       _leagueRosters.clear();
+      repartirIds();
       _mundoForzado = true;
     }
   }
@@ -985,7 +1076,7 @@ Manager({
         if (scheduledFight != null) scheduledFight!.opponent.name,
         if (currentOffer != null) currentOffer!.opponent.name,
       },
-      yaRegistradosFuera: {currentFighter.name},
+      yaRegistradosFuera: nombresOcupados,
       // Lo tuyo no lo mueve el año: tu establo y tu promotora pelean cuando
       // tú lo programas, y quien tiene fecha o contrato contigo no se va.
       sinRelleno: {
@@ -1008,6 +1099,8 @@ Manager({
     );
     // Los rosters en memoria quedan viejos: se reconstruyen al pedirlos.
     _leagueRosters.clear();
+    repartirIds();
+    archivo.olvidar(ano: anoCerrado ?? year - 1, tu: tuId);
     // Quien tenía contrato contigo y ahora es de una grande, se va.
     _revisarExclusivas();
     _mundoForzado = true;
@@ -1023,6 +1116,7 @@ Manager({
     final retirados = List<Fighter>.from(balance.retirados)
       ..sort((a, b) => a.rank.compareTo(b.rank));
     for (final f in retirados) {
+      recordarRetirada(f);
       final bool notable = f.rank <= 15 && f.wins >= 8;
       if (notable) {
         final String? a = ligaDeEtiqueta(f.leagueTag);
@@ -1052,6 +1146,7 @@ Manager({
 
     for (final f in balance.fichados) {
       final liga = balance.destinos[f];
+      if (liga != null) recordarFichaje(f, liga);
       if (liga?.acronym == 'UFA' && f.weightClass == peso && contados < 5) {
         _addSocialNews('${f.name}, ${f.age} años, ficha por la UFA. '
             'Llega a tu división con ${f.wins}-${f.losses}.');
@@ -1338,6 +1433,9 @@ Manager({
     // corriendo detrás de la pantalla de legado: se cobraba el gimnasio, el
     // coste de vida y los patrocinios de un peleador que ya no compite.
     if (isRetired) return;
+    // Si los días se van en otra cosa, ya no estás allí.
+    if (!_enSesionDeSparring) _sparring = null;
+    mirarTuGente();
 
     // El establo: lo que tocaba hoy y no se decidió lo lleva tu ayudante, y la
     // promotora busca rival a quien esté para pelear.
@@ -1389,7 +1487,7 @@ Manager({
       
       // Coste de vida (escalonado y más realista); sin alquiler si la casa es tuya.
       apuntar('Coste de vida', -costeDeVida);
-      _mesDelPatrimonio();
+      _mesDeLoQueTienes();
       _mesDelTituloVacanteDeSalida();
       
       // Ingresos de todos los patrocinadores activos (escalan con reputación)
@@ -1401,9 +1499,6 @@ Manager({
         final int academyIncome = [0, 800, 2000, 4500][academyLevel];
         apuntar('Academia', academyIncome);
       }
-
-      // ── INVERSIONES — cada mes ──
-      _tickInvestments();
 
       // Las clases de idiomas y lo que escondes (lib/realismo.dart).
       mesDelPeleadorRealista();
@@ -1425,14 +1520,7 @@ Manager({
       // ── SEGUIDORES — hacia lo que le toca a tu carrera ──
       _seguidoresDelMes();
 
-      // ── LOS VÍDEOS (lib/videos.dart): lo que se ha subido este mes ──
-      _mesDeLosVideos();
-
-      // ── TU AHIJADO aprende de ti ──
-      _tickAhijado();
-
-      // ── Conoces mejor a los que tienes cerca (su techo) ──
-      _tickConocimiento();
+      _mesDelMundo();
 
       // ── La vida fuera de la jaula ──
       _tickVida();
@@ -1442,9 +1530,6 @@ Manager({
 
       // ── TICK DE TODOS LOS CONTRATOS DE PATROCINIO ──
       _tickAllSponsorContracts();
-
-      // ── EL MERCADO DE PROMOTORAS (lib/mercado.dart) ──
-      _mesDelMercado();
 
       // ── DÓNDE VIVES (lib/base.dart) ──
       _mesEnLaBase();
@@ -1478,8 +1563,6 @@ Manager({
         final int anoCerrado = year;
         month = 1;
         year++;
-        cuentasAnoPasado = cuentasDelAno;
-        cuentasDelAno = {};
         currentFighter.age++;
         if (!entrenando && isProfessional) {
           for (final e in felicitaciones(variador, edad: currentFighter.age, companeros: [for (final f in equipo) f.name])) {
@@ -1487,14 +1570,14 @@ Manager({
           }
         }
         _olvidarCortes();
-        _tickMundoAnual(anoCerrado: anoCerrado);
-        ponerNacionalidades();
+        _cambiaElAno(anoCerrado);
         _cerrarTemporada(anoCerrado);
         _cierreDeAnoDelEntrenador(anoCerrado);
         _prepararGala(anoCerrado);
       }
       _caducarRangosEnOtrosPesos();
       _mesDeLosCinturones();
+      mesDeLaGente();
     }
 
     // Fin de carrera. Se comprueba después de envejecer y solo fuera de una
@@ -1521,6 +1604,8 @@ Manager({
     // El resultado es que casi cada avance trae algo, pero solo se interrumpe
     // al jugador cuando de verdad hay que decidir.
     if (_eventCooldown > 0) _eventCooldown--;
+    _sacarDeLaEspera();
+    _avanzarLasHistorias();
 
     // Los últimos días antes de la pelea son del pesaje: salió una charla en un
     // colegio el mismo día del combate.
@@ -4213,7 +4298,7 @@ Manager({
     final ev = pendingEvent;
     if (ev == null) return '';
     pendingEvent = null;
-    final String texto = optionA ? ev.onOptionA(this) : ev.onOptionB(this);
+    final String texto = (optionA ? ev.onOptionA(this) : ev.onOptionB(this)).trimRight();
     lastEventOutcome = texto;
     lastEventTitle = ev.title;
     return texto;
@@ -5433,6 +5518,9 @@ Manager({
     campamentoFueraDelEstablo.remove(a.name);
     entrenamientosAbiertos.remove(a.name);
     final bool gana = identical(g, a);
+    recordarPelea(a, b,
+        resultado: gana ? 'W' : 'L',
+        metodo: g.history.firstOrNull?.method ?? '', asalto: asalto, titulo: p.titulo, org: liga.acronym);
     quimica = (quimica + (gana ? 2 : -1)).clamp(0, 100);
     s
       ..fatiga = 30
@@ -5621,6 +5709,7 @@ Manager({
     gimnasio.remove(nombre);
     _globalFighters.removeWhere((x) => identical(x, f));
     _leagueRosters.clear();
+    recordarRetirada(f, contigo: true);
     leyendasRetiradas.insert(0, LeyendaRetirada(f.name, '${f.wins}-${f.losses}-${f.draws}', f.age, year, liga, f.titleWins > 0,
         fortuna: _fortunaAlRetirarse(f)));
     _quizaEntraEnTuEscuela(f);
@@ -5646,6 +5735,7 @@ Manager({
   /// Aceptas pelear contra un compañero: se va del gimnasio y queda la cuenta.
   void _romperConCompanero(Fighter rival) {
     if (!esCompanero(rival.name)) return;
+    recordar(TipoDeHecho.desplante, quien: [tuId, rival], importancia: 3, datos: {'que': 'companero'});
     companeros.remove(rival.name);
     _sparringsEquipo = null;
     if (!rivals.contains(rival.name)) rivals.add(rival.name);
@@ -5997,7 +6087,7 @@ Manager({
     final f = currentFighter;
     final int base = (nivelDe(f) - 5 + r.fase * 2 + rng.nextInt(8)).round().clamp(42, 85);
     int stat(int mas) => (base + mas + rng.nextInt(7) - 3).clamp(38, 92);
-    final Set<String> usados = {for (final x in _globalFighters) x.name, f.name};
+    final Set<String> usados = nombresOcupados;
     final rival = Fighter(
       name: generarNombre(kRegionesParaNombres[_rng.nextInt(kRegionesParaNombres.length)], rng, usados),
       nickname: '',
@@ -7117,6 +7207,7 @@ Manager({
   /// marcas, rivales, sanciones); lo tuyo se queda (dinero, gimnasio, negocios,
   /// equipo).
   void empezarComoEntrenador(Fighter pupilo) {
+    tuId; // Tu número es el del peleador que fuiste: se fija antes de cambiar.
     final bool primera = entrenador == null;
     entrenador ??= CarreraDeEntrenador.desde(currentFighter, year);
     final CarreraDeEntrenador e = entrenador!;
@@ -7176,7 +7267,7 @@ Manager({
     assignedReferee = null;
     currentOffer = null;
     currentLeagueOffer = null;
-    pendingEvent = null;
+    _olvidarSucesos();
     pendingSponsorOffer = null;
     pendingRenewalOffers.clear();
     activeSponsors.clear();
@@ -7734,7 +7825,7 @@ Manager({
     currentLeagueOffer = null;
     currentOffer = null;
     scheduledFight = null;
-    pendingEvent = null;
+    _olvidarSucesos();
     socialNewsFeed.clear();
     _maybeUnlock('coach_mode', true);
     _familiaDelEntrenador(e);
@@ -8615,6 +8706,9 @@ Manager({
 
   void _hito(TipoHito tipo, String titulo, {String detalle = ''}) {
     hitos.add(Hito(ano: year, mes: month, tipo: tipo, titulo: titulo, detalle: detalle));
+    if (tipo == TipoHito.vida) {
+      recordar(TipoDeHecho.vida, quien: [tuId], importancia: 3, datos: {'que': titulo});
+    }
   }
 
   // ── EL GOLPE DE FIRMA (lib/firma.dart) ──────────────────────────────
@@ -8737,26 +8831,62 @@ Manager({
   /// Pasa un mes sin gimnasio: lo de cada oficio y el calendario (al cerrar el
   /// año, el mundo sigue y cumples años).
   void pasarElMes({Random? rng}) {
+    mirarTuGente();
     _mesDeLaSegundaVida(rng: rng);
     month++;
     week = 1;
+    anunciosEsteMes = 0;
+    final int tenias = money;
+    _mesDeLoQueTienes();
+    // Sin bolsas que cobrar, la casa no puede dejarte a deber.
+    if (money < 0 && money < tenias) money = min(tenias, 0);
+    _mesDelMundo();
+    if (month > 12) {
+      month = 1;
+      final int cerrado = year;
+      year++;
+      final CarreraDeEntrenador? e = entrenador;
+      if (e != null) {
+        e.edad++;
+      } else {
+        currentFighter.age++;
+      }
+      _cambiaElAno(cerrado);
+    }
     _diaDeLaPromotora(rng: rng);
-    if (month <= 12) {
-      _mesDeLosCinturones(rng: rng);
-      return;
-    }
-    month = 1;
-    final int cerrado = year;
-    year++;
-    final CarreraDeEntrenador? e = entrenador;
-    if (e != null) {
-      e.edad++;
-    } else {
-      currentFighter.age++;
-    }
+    _mesDeLosCinturones(rng: rng);
+    mesDeLaGente();
+  }
+
+  // ── UN SOLO RELOJ ──
+  // Lo que pasa cada mes pelees, entrenes o solo lleves tus negocios. Antes el
+  // mes de los negocios se saltaba el mercado, los vídeos, tus inversiones y tu
+  // casa: el mundo se paraba al retirarte.
+
+  /// El mundo: las promotoras, los medios y la gente que sigues.
+  void _mesDelMundo() {
+    // Los vídeos (lib/videos.dart): lo que se ha subido este mes.
+    _mesDeLosVideos();
+    _tickAhijado();
+    // Conoces mejor a los que tienes cerca (su techo).
+    _tickConocimiento();
+    // El mercado de promotoras (lib/mercado.dart).
+    _mesDelMercado();
+  }
+
+  /// Lo que tienes se mueve: tu casa, los derechos del documental y lo
+  /// invertido. El coste de vida, solo compitiendo o entrenando: el de quien
+  /// vive de sus negocios va con la economía (Fase 6 del plan de realismo).
+  void _mesDeLoQueTienes() {
+    _mesDelPatrimonio();
+    _tickInvestments();
+  }
+
+  void _cambiaElAno(int cerrado) {
+    cuentasAnoPasado = cuentasDelAno;
+    cuentasDelAno = {};
     _tickMundoAnual(anoCerrado: cerrado);
     ponerNacionalidades();
-    _mesDeLosCinturones(rng: rng);
   }
 
   /// Lo de cada mes de cada oficio. Entrenando, lo llama el mes del gimnasio.
@@ -13582,6 +13712,12 @@ Manager({
     if (cuanto == 0) return;
     calorDeRivalidad[nombre] = (calorCon(nombre) + cuanto).clamp(0, 100);
     _avivadasEsteMes.add(nombre);
+    // Lo que se dicen queda en la memoria; lo de dentro de la jaula ya lo
+    // cuenta la pelea.
+    if (cuanto == kCalorPorRuedaDePrensa || cuanto == kCalorPorEncontronazo) {
+      final Fighter? f = delMundo(nombre);
+      if (f != null) recordar(TipoDeHecho.provocacion, quien: [tuId, f], importancia: 2);
+    }
   }
 
   /// Tu némesis: el de más calor, si llega.
@@ -13675,6 +13811,286 @@ Manager({
           return 'Sigues andando. Que hable él. +1 disciplina; la rivalidad se enfría un poco.';
         },
       );
+
+  // ── LAS HISTORIAS (lib/historias.dart) ───────────────────────────────
+
+  /// Cada avance: la que toca sigue, y a veces empieza una. Piden una decisión,
+  /// así que respetan lo mismo que los demás sucesos.
+  void _avanzarLasHistorias() {
+    if (!opciones.realismo.activo(Sistema.relaciones)) return;
+    if (pendingEvent != null || _eventCooldown > 0 || pesaje != null) return;
+    if (scheduledFight != null && weeksUntilFight() <= 2) return;
+    final Historia? h = historias.laQueToca(currentAbsWeek);
+    if (h != null) {
+      _contarHistoria(h);
+      return;
+    }
+    if (_rng.nextDouble() < 0.08 * opciones.factorEventos) quizaUnaHistoria();
+  }
+
+  /// Empieza una de las que hoy encajan. Se prueban en un orden al azar, para
+  /// que no gane siempre la que más gente tiene donde elegir; casi siempre,
+  /// primero las de ahora o nunca (un KO reciente, un rival firmado).
+  bool quizaUnaHistoria() {
+    final int mes = mesAbsoluto(year, min(month, 12)) - 1;
+    if (!historias.cabeOtra(mes)) return false;
+    final List<TipoDeHistoria> orden = [
+      for (final t in TipoDeHistoria.values)
+        // El reencuentro mira los dos tipos de una vez.
+        if (t != TipoDeHistoria.viejoCompanero &&
+            (t != TipoDeHistoria.viejoRival || mes - (historias.porTipo[t] ?? -1000) >= kMesesEntreElMismoTipo))
+          t,
+    ]..shuffle(_rng);
+    if (_rng.nextInt(100) < 75) orden.sort((a, b) => (a.deAhora ? 0 : 1) - (b.deAhora ? 0 : 1));
+    for (final t in orden) {
+      if (t == TipoDeHistoria.viejoRival ? quizaUnReencuentro() : empezarHistoria(t)) return true;
+    }
+    return false;
+  }
+
+  /// Lo que piden las escenas (lib/historias_escenas.dart).
+  Random get azarDeHistorias => _rng;
+  void contarHistoria(Historia h) => _contarHistoria(h);
+  void acabarHistoria(Historia h, Desenlace d) => _acabarHistoria(h, d);
+
+  /// Busca a alguien de tu pasado con quien haya algo que contar. Va primero tu
+  /// próximo rival, si ya os conocéis.
+  bool quizaUnReencuentro({int? con}) {
+    final int ahora = mesAbsoluto(year, min(month, 12)) - 1;
+    final int tu = tuId;
+    final Set<int> conocidos = {
+      ?con,
+      if (con == null) ...{
+        if (scheduledFight != null) idPorNombre(scheduledFight!.opponent.name),
+        for (final h in archivo.de(tu)) ...h.quien,
+      },
+    }..removeWhere((q) => q <= 0 || q == tu);
+    final List<(Historia, double)> posibles = [];
+    for (final int id in conocidos) {
+      if (!historias.puedeEmpezar(id, ahora) || nombreDeId(id).isEmpty) continue;
+      final r = reencuentroPosible(archivo.entre(tu, id), tu: tu, otro: id, ahora: ahora);
+      if (r == null) continue;
+      final Relacion x = relacion(tu, id);
+      // Cuanto más hubo, más fácil que os volváis a encontrar.
+      posibles.add((
+        Historia(r.$1, id, r.$2.id, toca: currentAbsWeek),
+        1.0 + r.$2.importancia + x.rivalidad / 20 + x.recuerdos.length,
+      ));
+    }
+    if (posibles.isEmpty) return false;
+    double t = _rng.nextDouble() * posibles.fold(0.0, (a, b) => a + b.$2);
+    Historia elegida = posibles.last.$1;
+    for (final (h, peso) in posibles) {
+      t -= peso;
+      if (t < 0) {
+        elegida = h;
+        break;
+      }
+    }
+    historias.empezar(elegida, ahora);
+    _contarHistoria(elegida);
+    return true;
+  }
+
+  /// La etapa que toca, como suceso. La historia no avanza hasta que decides:
+  /// si se cierra el juego antes, al volver se cuenta otra vez.
+  void _contarHistoria(Historia h) {
+    final String el = nombreDeId(h.quien);
+    final Hecho? origen = archivo.hecho(h.origen);
+    if (el.isEmpty || origen == null) {
+      historias.abiertas.remove(h);
+      return;
+    }
+    if (!h.tipo.reencuentro) {
+      final RandomEvent? ev = escenaDe(h, el, origen);
+      if (ev != null) pendingEvent = ev;
+      return;
+    }
+    if ((h.etapa == Etapa.contesta || h.etapa == Etapa.seEnfria) &&
+        ultimoGesto(archivo.entre(tuId, h.quien))?.tipo == TipoDeHecho.pelea) {
+      // Ya os lo habéis dicho en la jaula.
+      historias.abiertas.remove(h);
+      return;
+    }
+    if (h.etapa == Etapa.propone && scheduledFight?.opponent.name == el) {
+      // Nadie entrena con quien va a tener delante: después de la pelea.
+      h.toca = currentAbsWeek + max<int>(0, weeksUntilFight()) + 4;
+      return;
+    }
+    final int hace = max(2, (mesAbsoluto(year, min(month, 12)) - 1 - origen.cuando) ~/ 12);
+    pendingEvent = switch (h.etapa) {
+      Etapa.encuentro => h.tipo == TipoDeHistoria.viejoRival
+          ? _encuentroConUnRival(h, el, origen, hace)
+          : _encuentroConUnCompanero(h, el, hace),
+      Etapa.propone => _teProponeAlgo(h, el),
+      Etapa.contesta => _teContesta(h, el),
+      Etapa.seEnfria || Etapa.sigue => _seQuedaAhi(h, el),
+    };
+  }
+
+  RandomEvent _encuentroConUnRival(Historia h, String el, Hecho origen, int hace) {
+    final bool ganaste = origen.quien.first == tuId || (entrenando && origen.datos['s'] == origen.quien.first);
+    final bool empate = origen.datos.containsKey('r');
+    final bool titulo = origen.datos.containsKey('t');
+    final bool retirado = (archivo.fichas[h.quien]?.fin ?? 0) > 0;
+    final String donde = retirado
+        ? 'Hace tiempo que $el no pelea. Os cruzáis en la grada de una velada.'
+        : (scheduledFight?.opponent.name == el
+            ? 'Vuelves a tener delante a $el, esta vez para firmar el cartel.'
+            : 'Coincides con $el en el hotel de un evento.');
+    final String que = empate
+        ? 'Hace $hace años que peleasteis y aquello acabó sin ganador.'
+        : titulo
+            ? (ganaste ? 'Hace $hace años le ganaste con un cinturón en juego.' : 'Hace $hace años te ganó con un cinturón en juego.')
+            : (ganaste ? 'Hace $hace años que le ganaste.' : 'Hace $hace años que te ganó.');
+    return RandomEvent(
+      'Reencuentro con $el',
+      // Una frase por línea: cada una se traduce entera.
+      '$donde\n$que\nSe acerca y no sabes qué cara va a poner.',
+      'Darle la mano',
+      ganaste && !empate ? 'Recordarle cómo acabó' : 'Decirle que le debes una',
+      (m) {
+        m._trasElEncuentro(h, tendisteLaMano: true);
+        return 'Le das la mano. Habláis un rato de aquella noche, sin cámaras.';
+      },
+      (m) {
+        m._trasElEncuentro(h, tendisteLaMano: false);
+        return 'Se le borra la sonrisa. Alguien lo ha grabado con el móvil.';
+      },
+    );
+  }
+
+  RandomEvent _encuentroConUnCompanero(Historia h, String el, int hace) => RandomEvent(
+        'Un mensaje de $el',
+        'Hace $hace años que dejasteis de trabajar juntos. Hoy $el te escribe: está en tu ciudad y quiere verte.',
+        'Quedar a tomar algo',
+        'Dejarlo en visto',
+        (m) {
+          m._trasElEncuentro(h, tendisteLaMano: true);
+          return 'Os ponéis al día. Hay cosas que no se habían dicho.';
+        },
+        (m) {
+          m._trasElEncuentro(h, tendisteLaMano: false);
+          return 'No contestas. $el ve que lo has leído.';
+        },
+      );
+
+  /// Apunta el encuentro y lo que hiciste, y decide qué hará el otro.
+  void _trasElEncuentro(Historia h, {required bool tendisteLaMano}) {
+    final Relacion siente = relacion(h.quien, tuId);
+    final Hecho? cruce = recordar(TipoDeHecho.reencuentro,
+        quien: [tuId, h.quien], importancia: 3, causa: archivo.hecho(h.origen));
+    recordar(
+      tendisteLaMano
+          ? TipoDeHecho.respeto
+          : (h.tipo == TipoDeHistoria.viejoRival ? TipoDeHecho.provocacion : TipoDeHecho.desplante),
+      quien: [tuId, h.quien],
+      importancia: 3,
+      causa: cruce,
+    );
+    h
+      ..etapa = respuestaDelOtro(
+          tendisteLaMano: tendisteLaMano, suya: personalidad(h.quien), siente: siente, dado: _rng.nextDouble())
+      ..toca = currentAbsWeek + 6 + _rng.nextInt(8);
+  }
+
+  RandomEvent _teProponeAlgo(Historia h, String el) {
+    final bool rival = h.tipo == TipoDeHistoria.viejoRival;
+    return RandomEvent(
+      '$el te llama',
+      rival
+          ? 'Desde que os visteis, $el le ha dado vueltas. Te propone pasar unos días entrenando: '
+              'nadie conoce mejor tus fallos que quien los tuvo delante.'
+          : '$el te conoce de cuando empezabais. Se ofrece a pasar unos días contigo en el gimnasio, sin cobrar.',
+      'Aceptar',
+      'Agradecérselo y seguir a lo tuyo',
+      (m) {
+        m._acabarHistoria(h, Desenlace.amistad);
+        final f = m.currentFighter;
+        f.morale = (f.morale + 8).clamp(0, 100);
+        if (!m.entrenando) {
+          m.irDeSparring(h.quien, sesiones: 2);
+          return 'Quedáis para mañana. Cuatro días los dos solos en la jaula, sin nadie mirando.';
+        }
+        return 'Unos días de los que no se olvidan.\n${Efecto(m).iq(1).fatiga(6).deHoy}';
+      },
+      (m) {
+        m._acabarHistoria(h, Desenlace.respeto);
+        return 'Lo entiende. Queda la puerta abierta.';
+      },
+    );
+  }
+
+  RandomEvent _teContesta(Historia h, String el) {
+    final bool rival = h.tipo == TipoDeHistoria.viejoRival;
+    return RandomEvent(
+      '$el habla de ti',
+      rival
+          ? 'Lo del otro día no se le ha olvidado. $el cuenta en un programa que te falta clase y que lo de '
+              'aquella noche no se repetiría.'
+          : '$el cuenta en un programa cómo acabasteis. No sales bien parado.',
+      'Contestarle en público',
+      'Llamarle y cerrarlo en privado',
+      (m) {
+        m._acabarHistoria(h, Desenlace.reavivada);
+        final int fans = m.currentFighter.gainFollowers(3000);
+        m._addSocialNews('$el y ${m.tuNombreDeSiempre} vuelven a cruzarse, y no precisamente con flores.');
+        return 'Le contestas y se monta: +${cifraCorta(fans)} seguidores. Entre vosotros, otra vez guerra.';
+      },
+      (m) {
+        m._acabarHistoria(h, Desenlace.respeto);
+        return 'Cuesta, pero habláis. Nadie se entera, y se queda en nada.';
+      },
+    );
+  }
+
+  RandomEvent _seQuedaAhi(Historia h, String el) {
+    // Depende de lo último que le hiciste, no solo de que se calle.
+    final TipoDeHecho? gesto = ultimoGesto(archivo.entre(tuId, h.quien))?.tipo;
+    final bool teMetiste = gesto == TipoDeHecho.provocacion;
+    final bool leDejaste = gesto == TipoDeHecho.desplante;
+    return RandomEvent(
+        'Sin noticias de $el',
+        teMetiste
+            ? 'Han pasado unas semanas desde que te metiste con $el y no ha entrado al trapo.'
+            : leDejaste
+                ? 'Han pasado unas semanas desde que dejaste en visto a $el y no ha vuelto a escribir.'
+                : 'Han pasado unas semanas desde que supiste de $el y no ha vuelto a dar señales.',
+        teMetiste ? 'Pedirle perdón' : (leDejaste ? 'Escribirle ahora' : 'Escribirle otra vez'),
+        'Dejarlo estar',
+        (m) {
+          final bool contesta = m._rng.nextInt(100) < 30 + m.relacion(h.quien, m.tuId).afecto ~/ 3;
+          m._acabarHistoria(h, contesta ? Desenlace.respeto : Desenlace.distancia);
+          return contesta
+              ? 'Te contesta por la noche. Cuatro líneas, pero buenas.'
+              : 'Silencio. Ya lo has intentado.';
+        },
+        (m) {
+          m._acabarHistoria(h, Desenlace.pasado);
+          return 'Cada uno por su lado. Hay historias que se quedan donde estaban.';
+        },
+      );
+  }
+
+  /// El final queda escrito, enlazado con lo que lo provocó.
+  void _acabarHistoria(Historia h, Desenlace d) {
+    historias.abiertas.remove(h);
+    final Hecho? causa = archivo.entre(tuId, h.quien).lastOrNull;
+    final (TipoDeHecho, List<int>)? que = switch (d) {
+      Desenlace.amistad => (TipoDeHecho.ayuda, [h.quien, tuId]),
+      Desenlace.respeto => (TipoDeHecho.respeto, [h.quien, tuId]),
+      Desenlace.reavivada => (TipoDeHecho.provocacion, [h.quien, tuId]),
+      Desenlace.distancia => (TipoDeHecho.desplante, [h.quien, tuId]),
+      Desenlace.pasado => null,
+    };
+    if (que != null) recordar(que.$1, quien: que.$2, importancia: 3, causa: causa, datos: {'fin': d.name});
+    final String el = nombreDeId(h.quien);
+    if (d == Desenlace.reavivada && persona(h.quien) != null) {
+      calorDeRivalidad[el] = (calorCon(el) + 15).clamp(0, 100);
+      if (!rivals.contains(el)) rivals.add(el);
+    }
+    if ((d == Desenlace.amistad || d == Desenlace.respeto) && calorDeRivalidad.containsKey(el)) calentar(el, -10);
+  }
 
   // ── EL EQUIPO TÉCNICO (lib/equipo_tecnico.dart) ──────────────────────
 
@@ -13995,6 +14411,8 @@ Manager({
 
   void _registrarMovimiento(TipoDeMovimiento t, League l, String otra, String texto) {
     movimientosDelMercado.insert(0, MovimientoDelMercado(t, l.acronym, otra, _anoReal, _mesReal, texto));
+    recordar(TipoDeHecho.organizacion,
+        org: l.acronym, importancia: 3, datos: {'que': t.name, if (otra.isNotEmpty) 'otra': otra});
     if (movimientosDelMercado.length > 20) movimientosDelMercado.removeRange(20, movimientosDelMercado.length);
     _addSocialNews(texto);
   }
@@ -14247,7 +14665,7 @@ Manager({
     final Fighter f = currentFighter;
     final TorneoDeGrappling t = torneoDeGrappling;
     ultimoTorneoDeGrappling = year * 12 + month;
-    final Set<String> usados = {for (final x in _globalFighters) x.name, f.name};
+    final Set<String> usados = nombresOcupados;
     String nombre() => generarNombre(kRegionesParaNombres[r.nextInt(kRegionesParaNombres.length)], r, usados);
     final ResultadoDeGrappling res = disputarTorneo(t, f, r, fatiga: fatigue, nombres: nombre);
     final List<String> lineas = [for (final c in res.combates) lineaDeCombate(c)];
@@ -14710,7 +15128,7 @@ Manager({
     final Random r = rng ?? _rng;
     final String padre = tuNombreDeSiempre;
     final String apellido = padre.trim().split(' ').last;
-    final Set<String> usados = {for (final f in _globalFighters) f.name, currentFighter.name};
+    final Set<String> usados = nombresOcupados;
     String nombre = '${kNombresDeHijo[r.nextInt(kNombresDeHijo.length)]} $apellido';
     for (int i = 0; usados.contains(nombre) && i < 30; i++) {
       nombre = '${kNombresDeHijo[r.nextInt(kNombresDeHijo.length)]} $apellido';
@@ -15225,6 +15643,7 @@ Manager({
     final String liga = availableLeagues.where((l) => l.acronym == acr).firstOrNull?.name ?? '';
     _globalFighters.removeWhere((x) => identical(x, r));
     _leagueRosters.clear();
+    recordarRetirada(r, contigo: true);
     leyendasRetiradas.insert(
         0, LeyendaRetirada(r.name, '${r.wins}-${r.losses}-${r.draws}', r.age, year, liga, r.titleWins > 0,
             fortuna: _fortunaAlRetirarse(r)));
@@ -17176,6 +17595,7 @@ Manager({
     retirementReason = reason;
     retirementAge = currentFighter.age;
     retirementYear = year;
+    recordarRetirada(currentFighter, contigo: true);
     _hito(TipoHito.retirada, 'Cuelgas los guantes',
         detalle: 'A los ${currentFighter.age} años, con ${currentFighter.wins}-${currentFighter.losses}-${currentFighter.draws}.');
     // Huevo de Pascua: irse con el cinturón puesto pasados los 40.
@@ -17185,7 +17605,7 @@ Manager({
     scheduledFight = null;
     currentOffer = null;
     currentLeagueOffer = null;
-    pendingEvent = null;
+    _olvidarSucesos();
     _addSocialNews(voluntaria
         ? '🥊 ${currentFighter.name} anuncia su retirada a los $retirementAge '
             'años. Cuelga los guantes con ${currentFighter.wins}-'
@@ -18117,7 +18537,7 @@ Manager({
   /// Si [nombre] es un peleador español (tú incluido).
   bool _esEspanol(String nombre) {
     if (nombre == currentFighter.name) return paisDelJugador == 'España';
-    final Fighter? f = _globalFighters.where((x) => x.name == nombre).firstOrNull;
+    final Fighter? f = delMundo(nombre);
     return f != null && _esEspanolF(f);
   }
 
@@ -18587,6 +19007,12 @@ Manager({
     if (sf != null) sf.opponent.name = n(sf.opponent.name);
     final of = currentOffer;
     if (of != null) of.opponent.name = n(of.opponent.name);
+    archivo.renombrar(cambios);
+    // Tu evolución, las noticias y los vídeos también van por nombre: al
+    // cambiártelo en el editor se perdía la gráfica entera.
+    fotosDelMes = [for (final f in fotosDelMes) ?FotoDelMes.fromJson(renombrarTodo(f.toJson(), cambios))];
+    noticias = [for (final x in noticias) Noticia.fromJson(renombrarTodo(x.toJson(), cambios) as Map<String, dynamic>)];
+    tubo = Tubo.fromJson(renombrarTodo(tubo.toJson(), cambios));
     _leagueRosters.clear();
   }
 
@@ -18627,6 +19053,10 @@ Manager({
       if (lista.length > 40) lista.removeAt(0);
     }
     leagueChampions[key] = c;
+    if (anterior?.fighterName != c.fighterName) {
+      recordarTitulo(c.leagueAcronym, c.weightClass, c.fighterName,
+          anterior: anterior?.fighterName, defensas: anterior?.defenses ?? 0);
+    }
   }
 
   void _cerrarReinado(Reinado r, int defensas) {
@@ -18767,6 +19197,7 @@ Manager({
       if (lista != null && lista.isNotEmpty && lista.last.vigente) {
         _cerrarReinado(lista.last, c.defenses);
       }
+      recordarVacante(c.leagueAcronym, c.weightClass, c.fighterName, c.defenses);
       return true;
     });
   }
@@ -18865,6 +19296,7 @@ Manager({
       final List<Reinado>? lista = historiaTitulos[clave];
       if (lista != null && lista.isNotEmpty && lista.last.vigente) _cerrarReinado(lista.last, registrado.defenses);
       leagueChampions.remove(clave);
+      recordarVacante(liga.acronym, peso, registrado.fighterName, registrado.defenses);
       return;
     }
     final Fighter campeon = coronas.where((f) => f.name == registrado?.fighterName).firstOrNull ?? coronas.first;
@@ -19724,6 +20156,15 @@ Manager({
           stats: estadisticas,
           segundos: segundosDePelea,
         ));
+
+    // Lo que dijiste de él antes de la pelea también queda.
+    if (player.trashTalkPending || player.wasRespectfulPending) {
+      recordar(player.trashTalkPending ? TipoDeHecho.provocacion : TipoDeHecho.respeto,
+          quien: [tuId, opponent], importancia: 2);
+    }
+    recordarPelea(player, opponent,
+        resultado: sinResultado ? 'NC' : (isDraw ? 'D' : (playerWon ? 'W' : 'L')),
+        metodo: winMethod, asalto: round, titulo: isTitleFight, org: currentLeague?.acronym ?? '');
 
     // El rival también la recuerda: es lo que se ve en su ficha.
     final Fighter rivalDelMundo = _globalFighters.firstWhere(
@@ -20874,6 +21315,116 @@ Manager({
     if (rng.nextInt(100) < (baseChance ~/ 4)) {
       f.discipline = (f.discipline + 1).clamp(1, 100);
     }
+  }
+
+  /// Lo que han dado los sucesos: el año y cuántos puntos (random_events.dart).
+  (int, int) mejorasDeSucesos = (0, 0);
+  int get mejorasDeSucesosQueQuedan =>
+      kMejorasDeSucesosAlAno - (mejorasDeSucesos.$1 == year ? mejorasDeSucesos.$2 : 0);
+  void apuntarMejoraDeSuceso(int n) =>
+      mejorasDeSucesos = (year, n + (mejorasDeSucesos.$1 == year ? mejorasDeSucesos.$2 : 0));
+
+  // ========================================================================
+  // --- DE SPARRING (lib/de_sparring.dart) ---
+  // ========================================================================
+
+  DiasDeSparring? _sparring;
+  bool _enSesionDeSparring = false;
+
+  /// Los días que llevas de sparring con otro, si es que estás. Mientras duran
+  /// no se entrena lo tuyo; lo que se los lleve por delante (una lesión, el día
+  /// de tu pelea) los acaba.
+  DiasDeSparring? get deSparring =>
+      isRetired || entrenando || injuredWeeks > 0 || (scheduledFight != null && weeksUntilFight() <= 0)
+          ? null
+          : _sparring;
+  set deSparring(DiasDeSparring? s) => _sparring = s;
+
+  void irDeSparring(int quien, {required int sesiones, int pago = 0}) {
+    if (entrenando || isRetired || injuredWeeks > 0) return;
+    _sparring = DiasDeSparring(quien, sesiones, pago: pago);
+  }
+
+  /// Una sesión (dos días). Devuelve lo que ha pasado; al acabar, el resumen.
+  String sesionDeSparring(Ritmo ritmo) {
+    final DiasDeSparring? s = deSparring;
+    if (s == null) return '';
+    final Random rng = nuevoAzar();
+    final Fighter yo = currentFighter..initSubSkills();
+    final Fighter? el = persona(s.quien);
+    _enSesionDeSparring = true;
+    try {
+      final String? lesion = _lesionDeSesion(ritmo.riesgo, 'LESIÓN DE SPARRING', rng);
+      if (lesion != null) {
+        _sparring = null;
+        return [lesion, 'Haces la maleta antes de tiempo.', ..._cuentasDelSparring(s)].join('\n');
+      }
+      final List<String> claves = (el == null ? [...kSubSkillsByCategory['striking']!] : loQueEnsena(el))..shuffle(rng);
+      final List<String> hoy = [];
+      for (final String k in claves.take(3)) {
+        final int v = yo.subSkills[k] ?? 60;
+        if (rng.nextInt(100) >= (_subSkillImproveChance(v, clave: k) * ritmo.mejora).round().clamp(1, 40)) continue;
+        yo.subSkills[k] = (v + 1).clamp(1, 100);
+        s.mejoras[k] = (s.mejoras[k] ?? 0) + 1;
+        hoy.add(k);
+      }
+      yo.syncStatsFromSubSkills();
+      if (ritmo == Ritmo.aTope) _tryMainStatGrowth(claves, rng, sparringBonus: true);
+      trainingSessions++;
+      fatigue = (fatigue + ritmo.fatiga + rng.nextDouble() * 3).clamp(0.0, 100.0);
+      _sesionDeFuerza = true;
+      if (s.pago > 0) {
+        apuntar('Sparring', s.pago);
+        s.cobrado += s.pago;
+      }
+      // Con quien es mejor que tú se sufre; con quien no, se coge confianza.
+      final bool teSupera = el != null && nivelDe(el) > nivelDe(yo) + 3;
+      s
+        ..quedan -= 1
+        ..ultima = hoy.isNotEmpty
+            ? hoy.map((k) => 'Hoy mejoras en ${kSubSkillNames[k] ?? k}: +1.').join('\n')
+            : (ritmo == Ritmo.conCabeza
+                    ? const [
+                        'Asaltos tranquilos. Sales entero y con poco nuevo.',
+                        'Mucha técnica y ninguna prisa. Hoy, nada nuevo.',
+                      ]
+                    : teSupera
+                        ? const [
+                            'Te ha llevado contra la reja toda la mañana.',
+                            'Te ha cazado dos veces con la misma mano.',
+                          ]
+                        : const [
+                            'Asaltos duros. Ha acabado respirando peor que tú.',
+                            'Le has hecho parar a coger aire.',
+                          ])
+                .firstWhere((x) => x != s.ultima);
+      if (ritmo == Ritmo.aTope) yo.morale = (yo.morale + (teSupera ? -3 : 2)).clamp(0, 100);
+      advanceWeek();
+      if (s.quedan > 0) return s.ultima;
+      _sparring = null;
+      return [if (s.mejoras.isEmpty) s.ultima, 'Se acabó: vuelves a tu gimnasio.', ..._cuentasDelSparring(s)].join('\n');
+    } finally {
+      _enSesionDeSparring = false;
+    }
+  }
+
+  List<String> _cuentasDelSparring(DiasDeSparring s) => [
+        // Una por línea: cada una se traduce entera.
+        for (final e in s.mejoras.entries) 'De allí te traes ${kSubSkillNames[e.key] ?? e.key}: +${e.value}.',
+        if (s.cobrado > 0) 'Has cobrado ${enDolares(s.cobrado)}.',
+      ];
+
+  /// Irte antes: cobras lo hecho, y a quien contaba contigo no se le olvida.
+  String dejarElSparring() {
+    final DiasDeSparring? s = _sparring;
+    if (s == null) return '';
+    _sparring = null;
+    final String el = nombreDeId(s.quien);
+    recordar(TipoDeHecho.desplante, quien: [tuId, s.quien], importancia: 3, datos: {'que': 'sparring'});
+    for (final h in historias.abiertas.where((h) => h.quien == s.quien).toList()) {
+      acabarHistoria(h, Desenlace.distancia);
+    }
+    return ['Te vas antes de tiempo. $el contaba contigo y no se le va a olvidar.', ..._cuentasDelSparring(s)].join('\n');
   }
 
   /// Por qué no se puede entrenar ahora mismo, o null si se puede.

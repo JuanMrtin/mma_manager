@@ -552,6 +552,72 @@ extension _TabInicio on _HomeScreenState {
     return (cabecera: cabecera, cuenta: cuenta);
   }
 
+  /// Unos días de sparring con otro (lib/de_sparring.dart): esto y nada más.
+  Widget _panelDeSparring(DiasDeSparring s) {
+    final m = widget.manager;
+    return PanelCard(
+      key: const Key('panelDeSparring'),
+      etiqueta: 'De sparring',
+      foto: Escena.entreno,
+      fotoClave: kFotoDelEntreno,
+      fotoAlto: 46,
+      icono: Icons.luggage,
+      children: [
+        Tx(
+          'Estás con ${m.nombreDeId(s.quien)}. Te quedan ${s.quedan * 2} días y no entrenas lo tuyo hasta volver.',
+          style: AppTheme.body(size: 13.5),
+        ),
+        if (s.pago > 0) ...[
+          const SizedBox(height: 4),
+          Tx('Cobras ${enDolares(s.pago ~/ 2)} al día.', style: AppTheme.body(size: 12.5, color: AppColors.silver)),
+        ],
+        if (s.ultima.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Tx(s.ultima, style: AppTheme.body(size: 12.5, color: AppColors.gold)),
+        ],
+        const SizedBox(height: 12),
+        CtaButton(label: 'Ir a tope', icon: Icons.local_fire_department, onPressed: () => _sesionDeSparring(Ritmo.aTope)),
+        const SizedBox(height: 4),
+        Tx('Aprendes más. Te cansas mucho y te puedes lesionar.',
+            textAlign: TextAlign.center, style: AppTheme.body(size: 12, color: AppColors.muted)),
+        const SizedBox(height: 10),
+        GhostButton(
+            label: 'Ir con cabeza', icon: Icons.shield_outlined, onPressed: () => _sesionDeSparring(Ritmo.conCabeza)),
+        const SizedBox(height: 4),
+        Tx('Aprendes menos y casi no hay riesgo.',
+            textAlign: TextAlign.center, style: AppTheme.body(size: 12, color: AppColors.muted)),
+        const SizedBox(height: 10),
+        GhostButton(label: 'Irte antes', icon: Icons.logout, color: AppColors.muted, onPressed: _irteDelSparring),
+      ],
+    );
+  }
+
+  void _sesionDeSparring(Ritmo ritmo) {
+    if (_paraEnElMomentoClave()) return;
+    final m = widget.manager;
+    final String el = m.nombreDeId(m.deSparring?.quien ?? 0);
+    _recarga(() {
+      final String r = m.sesionDeSparring(ritmo);
+      // Lo de cada día se lee en el panel; el final, en su tarjeta.
+      if (m.deSparring == null && r.isNotEmpty) {
+        _resultadoTitulo = 'De sparring con $el';
+        _resultadoTexto = r;
+      }
+      _checkInjuryCancelsFight();
+    });
+    _postActionChecks();
+  }
+
+  void _irteDelSparring() {
+    final m = widget.manager;
+    final String el = m.nombreDeId(m.deSparring?.quien ?? 0);
+    _recarga(() {
+      _resultadoTexto = m.dejarElSparring();
+      _resultadoTitulo = 'De sparring con $el';
+    });
+    _postActionChecks();
+  }
+
   /// Lo que se puede hacer hoy. Es el corazón del juego.
   Widget _panelAccion(bool diaDePelea, int semanas) {
     final m = widget.manager;
@@ -641,6 +707,8 @@ extension _TabInicio on _HomeScreenState {
         ],
       );
     }
+
+    if (m.deSparring case final s?) return _panelDeSparring(s);
 
     if (enCamp) {
       final skills = _campTrainSubSkills;

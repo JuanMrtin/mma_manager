@@ -82,14 +82,7 @@ class PeleaDeCarrera {
     if (detalle.isNotEmpty) return detalle;
     if (resultado == 'NC') return 'Sin resultado';
     if (resultado == 'D') return 'Empate';
-    final String m = metodo.toUpperCase();
-    if (m == 'DQ') return 'Descalificación';
-    if (m.contains('CORTES')) return 'TKO por cortes';
-    if (m.contains('TOALLA')) return 'TKO por toalla';
-    if (m.contains('LESIÓN')) return 'TKO por lesión';
-    if (m == 'DEC') return 'Decisión';
-    if (m.contains('SUB')) return 'Sumisión';
-    return metodo;
+    return metodoEnPalabras(metodo);
   }
 
   Map<String, dynamic> toJson() => {

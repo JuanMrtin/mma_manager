@@ -122,7 +122,7 @@ void main() {
     // El más nuevo, arriba.
     expect(find.text('MINUTO 3'), findsOneWidget);
     expect(find.text('MINUTO 2', skipOffstage: false), findsOneWidget);
-    expect(t.getTopLeft(find.text('MINUTO 3')).dy, lessThan(t.getTopLeft(find.text('MINUTO 2')).dy));
+    expect(t.getTopLeft(find.text('MINUTO 3')).dy, lessThan(t.getTopLeft(find.text('MINUTO 2', skipOffstage: false)).dy));
     // Las líneas del último minuto llevan su reloj (m:ss) delante.
     final relojes = find.textContaining(RegExp(r'^\d:\d\d$'));
     expect(relojes.evaluate().length, greaterThanOrEqualTo(4), reason: 'varias líneas por minuto');

@@ -160,6 +160,8 @@ extension PerkExtension on Perk {
 // --- STAFF ESPECIALIZADO DEL GIMNASIO ---
 // ========================================================================
 class GymStaff {
+  /// Con esto se guarda y se recuerda: no cambia aunque cambie el nombre.
+  final String clave;
   String name;
   String role;
   String description;
@@ -170,6 +172,7 @@ class GymStaff {
   double injuryReduction;   // Fisioterapeuta: reduce injuryProneness efectivo
 
   GymStaff({
+    this.clave = '',
     required this.name,
     required this.role,
     required this.description,
@@ -182,12 +185,14 @@ class GymStaff {
 
 final List<GymStaff> availableStaff = [
   GymStaff(
+    clave: 'personal.ninguno',
     name: "Sin Staff Adicional",
     role: "Ninguno",
     description: "Entrenas solo con el gimnasio afiliado.",
     monthlyCost: 0,
   ),
   GymStaff(
+    clave: 'personal.mendoza',
     name: "Coach Mendoza",
     role: "Entrenador de Boxeo",
     description: "Ex campeón regional. Mejora tu precisión de striking en cada sesión.",
@@ -195,6 +200,7 @@ final List<GymStaff> availableStaff = [
     strikingBonus: 2,
   ),
   GymStaff(
+    clave: 'personal.kimura',
     name: "Dra. Kimura",
     role: "Nutricionista de Élite",
     description: "Especialista en cortes de peso. Reduce drásticamente el impacto negativo en barbilla y cardio.",
@@ -202,6 +208,7 @@ final List<GymStaff> availableStaff = [
     weightCutBonus: 0.5,
   ),
   GymStaff(
+    clave: 'personal.antonov',
     name: "Fisio Antonov",
     role: "Fisioterapeuta",
     description: "Reduce la probabilidad de lesiones durante el campamento tratando micro-lesiones antes de que se agraven.",
@@ -275,6 +282,19 @@ String subSkillTierLabel(int v) {
 }
 
 // Precio de mejora con dinero (solo hasta 80)
+/// Cómo acabó una pelea, en palabras: el historial, el salón de la fama y
+/// «Vuestra historia» lo dicen igual.
+String metodoEnPalabras(String metodo) {
+  final String m = metodo.toUpperCase();
+  if (m == 'DQ') return 'Descalificación';
+  if (m.contains('CORTES')) return 'TKO por cortes';
+  if (m.contains('TOALLA')) return 'TKO por toalla';
+  if (m.contains('LESIÓN')) return 'TKO por lesión';
+  if (m == 'DEC') return 'Decisión';
+  if (m.contains('SUB')) return 'Sumisión';
+  return metodo;
+}
+
 /// true si el método de victoria cuenta como KO/TKO.
 ///
 /// El motor genera "KO", "TKO (Cortes)" y variantes, pero todo el juego
@@ -509,6 +529,10 @@ const List<Map<String, dynamic>> availableInvestments = [
 ];
 
 class Fighter {
+  /// Quién es, aunque cambie de nombre (lib/persona.dart). 0 hasta que entra
+  /// en una partida.
+  int id = 0;
+
   String name;           
   String nickname;       
   int age;
@@ -841,6 +865,26 @@ class Fighter {
                 subSkills[kGuardWork]!  * 0.25 +
                 subSkills[kDefSub]!     * 0.20 +
                 subSkills[kDefClinch]!  * 0.20)).round().clamp(1, 100);
+  }
+
+  /// Sube o baja UNA de las habilidades [claves], y se queda. Devuelve cuál y
+  /// cuánto, o null si no ha cambiado nada (por encima de tu techo no se regala).
+  ///
+  /// Los sucesos tocaban el atributo entero, que sale de estas: el siguiente
+  /// entrenamiento lo recalculaba y el punto se perdía. Y sumárselo a todas las
+  /// de la categoría eran diez puntos de más en diez años.
+  (String, int)? moverUnaHabilidad(List<String> claves, int n, Random rng) {
+    initSubSkills();
+    final List<String> posibles = [
+      for (final k in claves)
+        if (n < 0 ? subSkills[k]! > 1 : subSkills[k]! < min(potentialCap, 100)) k,
+    ];
+    if (n == 0 || posibles.isEmpty) return null;
+    final String k = posibles[rng.nextInt(posibles.length)];
+    final int antes = subSkills[k]!;
+    subSkills[k] = (antes + n).clamp(1, 100);
+    syncStatsFromSubSkills();
+    return (k, subSkills[k]! - antes);
   }
 
   // Devuelve el nivel promedio de una categoría de sub-habilidades

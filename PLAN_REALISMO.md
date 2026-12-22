@@ -222,7 +222,7 @@ F4 y F5A pueden ir en cualquier orden. F7M solo necesita F2 y la vitrina: se pue
 | **Pruebas** | Tras 20 años, todas las divisiones con peleadores suficientes tienen campeón. Cada cambio deja su reinado. Las cinco partidas de muestra cargan, guardan y vuelven a cargar igual. `champion_integrity`, `campeones_del_ano`, `titulo_vacante_de_salida`, `world_sim` y `save_*` siguen verdes |
 | **Terminado** | Lo anterior y un avance que no cueste más de un 20 % extra |
 
-### Fase 2. Fundamentos de simulación
+### Fase 2. Fundamentos de simulación — HECHA (22-12-2026)
 
 **Objetivo.** Que cada persona sea alguien, que el mundo recuerde y que lo que pasa tenga causa. Sin pantallas nuevas.
 
@@ -236,6 +236,16 @@ F4 y F5A pueden ir en cualquier orden. F7M solo necesita F2 y la vitrina: se pue
 | **Terminado** | Todo probado sin interfaz; el guardado crece menos de un 25 % en 30 años |
 
 Si hay que repartirla en entregas: 2.1-2.2, 2.3, 2.4-2.5 y 2.6.
+
+**Cómo ha quedado.** El número es lo que no cambia; lo que ya se guardaba por nombre sigue así (el nombre es único en
+la partida y, al renombrar, se cambia en toda ella), porque pasarlo todo a números era mucho riesgo y no arreglaba nada
+más. Lo nuevo, siempre por número. El guardado es la versión 10. Lo que se ve: los reencuentros y «Vuestra historia» en
+el centro de prepelea. Las historias aún no salen llevando solo negocios.
+
+**Añadido a petición:** diez historias más (`lib/historias_escenas.dart`): te llaman para un campamento, un compañero en
+mala racha, un préstamo, la despedida de un rival, pedir la revancha, un chaval que quiere aprender, a quien noqueaste no
+vuelve, la charla ante las cámaras, el que conoce a tu rival y el pacto de no pelear. Aceptar ir de sparring son ocho
+días sin entrenar lo tuyo, con cansancio y riesgo de lesión (`lib/de_sparring.dart`).
 
 ### Fase 3. Primer escenario completo: a tu entrenador le hacen una oferta
 
@@ -260,6 +270,22 @@ Si hay que repartirla en entregas: 2.1-2.2, 2.3, 2.4-2.5 y 2.6.
 | **Riesgos** | Saturar de avisos: tope mensual por perfil y todo lo menor, al buzón. La elección de pareja de hoy no se cambia |
 | **Pruebas** | En 10 años, ningún evento se repite antes de su enfriamiento. Con la vida desactivada no hay efectos personales. Escenarios B, I y K |
 | **Terminado** | Dos carreras con decisiones opuestas dan vidas visiblemente distintas |
+
+**Decisiones de película (petición del dueño del juego, 22-12-2026).** Elecciones difíciles y polémicas, con familia,
+amigos y traiciones, que hacen a tu peleador mejor o peor. Se hacen en su fase y por orden:
+
+| Fase | Qué decisiones |
+|---|---|
+| 3 | La primera traición: tu entrenador y quien se lo lleva. Igualar, dejarle ir, enfrentarte; y años después, en la otra esquina |
+| 4 | El grueso. Familia: un padre enfermo la semana de la pelea, un hermano que te pide dinero o vive de tu nombre, tu pareja o el campamento, un hijo que quiere pelear. Amigos: el de siempre que te vende a la prensa, el que te pide que mientas por él, pelear contra tu amigo por el título. Polémicas: tapar una lesión, contar algo que hunde a otro, aceptar una pelea que nadie ve limpia |
+| 5A y 5B | Traiciones del oficio: el compañero que se va con tu rival y le cuenta tu plan, el agente que cobra por los dos lados, el gimnasio que te echa |
+| 6 | Dinero: el socio que te engaña, la familia que depende de ti, arruinarte por ayudar |
+| 7 | Lo que hiciste, contado: vuelve en reencuentros, documentales y despedidas |
+
+Reglas: ninguna opción es la buena evidente; lo que se gana y lo que se pierde se ve en sitios distintos (nivel, cuerpo,
+cabeza, dinero, gente); una parte llega meses o años después y se puede consultar por qué; nadie traiciona sin un motivo
+que estuviera a la vista; el nivel que se gana o se pierde así tiene tope al año. Ni apuestas ni sustancias, y ninguna
+persona real en una traición o un escándalo inventado sobre su vida.
 
 ### Fase 5. Ecosistema MMA
 

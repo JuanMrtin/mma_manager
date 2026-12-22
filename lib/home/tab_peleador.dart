@@ -751,14 +751,7 @@ extension _TabPeleador on _HomeScreenState {
     if (r.detalle.isNotEmpty) return r.detalle;
     if (r.result == 'NC') return 'Sin resultado';
     if (r.result == 'D') return 'Empate';
-    final String m = r.method.toUpperCase();
-    if (m == 'DQ') return 'Descalificación';
-    if (m.contains('CORTES')) return 'TKO por cortes';
-    if (m.contains('TOALLA')) return 'TKO por toalla';
-    if (m.contains('LESIÓN')) return 'TKO por lesión';
-    if (m == 'DEC') return 'Decisión';
-    if (m.contains('SUB')) return 'Sumisión';
-    return r.method;
+    return metodoEnPalabras(r.method);
   }
 
   Widget _habilidadesPasivas(Fighter f) {

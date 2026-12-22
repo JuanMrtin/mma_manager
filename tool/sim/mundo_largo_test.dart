@@ -81,6 +81,14 @@ void main() {
           '(el peor ${us.last ~/ 1000})'} | guardar $guardar ms | partida ${kb('mma_manager_save_v1')} KB, mundo '
           '${kb('mma_manager_world_v1')} KB | gente ${m.mundo.length} | divisiones con campeón $conCampeon/$divisiones '
           '(UFA $ufa) | reinados $reinados | sin nombre $novatos');
+      final cuenta = <String, int>{};
+      for (final h in m.archivo.hechos) {
+        final String k = '${h.tipo.name} ${h.importancia}';
+        cuenta[k] = (cuenta[k] ?? 0) + 1;
+      }
+      print('       $cuenta');
+      print('       archivo ${kb('mma_manager_archivo_v1')} KB, ${m.archivo.hechos.length} hechos, '
+          '${m.archivo.fichas.length} fichas');
       print('       vacantes de más de seis meses: ${vacantes.values.where((v) => v > 6).length}; la más larga, '
           '$laPeorVacante meses ($cual)');
     }

@@ -528,6 +528,30 @@ void _pruebas() {
     }
   });
 
+  // De sparring con otro (lib/de_sparring.dart): lo del día, el final y que en
+  // el gimnasio no se entrene lo tuyo.
+  testWidgets('de sparring', (t) async {
+    final Manager m = _mgr()..scheduledFight = null;
+    m.currentFighter.injuryProneness = 99;
+    m.irDeSparring(m.idDe(m.mundo.first), sesiones: 2, pago: 1500);
+    await _montar(t, HomeScreen(manager: m));
+    expect(find.byKey(const Key('panelDeSparring')), findsOneWidget);
+    await _sinDesbordes(t, 'de sparring');
+    await t.tap(find.text(_t('GIMNASIO')));
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.byKey(const Key('barraDelGimnasio')), findsNothing);
+    await _sinDesbordes(t, 'gimnasio, de sparring');
+    await t.tap(find.text(_t('INICIO')));
+    await t.pump(const Duration(milliseconds: 400));
+    final int antes = m.currentAbsWeek;
+    await t.ensureVisible(find.text(_t('Ir con cabeza').toUpperCase()));
+    await t.pump(const Duration(milliseconds: 400));
+    await t.tap(find.text(_t('Ir con cabeza').toUpperCase()));
+    await t.pump(const Duration(milliseconds: 600));
+    expect(m.currentAbsWeek, antes + 1);
+    await _sinDesbordes(t, 'de sparring, tras una sesión');
+  });
+
   // Cada pestaña de arriba abajo: lo que queda por debajo del primer
   // pantallazo también tiene que caber y verse.
   testWidgets('pestañas, de arriba abajo', (t) async {

@@ -1,6 +1,8 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderSliverFixedExtentBoxAdaptor;
+import 'de_sparring.dart';
+import 'random_events.dart' show enDolares;
 import 'azar.dart';
 import 'manager.dart';
 import 'mesa_negociacion.dart';
@@ -78,6 +80,8 @@ import 'estadisticas.dart';
 import 'pospelea.dart';
 import 'widgets/pospelea_ui.dart';
 import 'widgets/prepelea_ui.dart';
+import 'archivo.dart';
+import 'memoria.dart';
 import 'widgets/desarrollo_ui.dart';
 import 'widgets/tu_gimnasio_ui.dart';
 import 'desarrollo.dart';

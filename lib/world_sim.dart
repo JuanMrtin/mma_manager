@@ -1627,9 +1627,9 @@ const int kPlantillaMinimaNuevas = 30;
 /// juego las divisiones se mantienen con las promesas y los fichajes del año.
 /// Devuelve cuántos ha añadido o ascendido.
 int rellenarPlantillasDelMundo(List<Fighter> mundo, Map<String, int> objetivos, Random rng,
-    {Map<String, double>? nivelesBase, Set<String> intocables = const {}}) {
+    {Map<String, double>? nivelesBase, Set<String> intocables = const {}, Set<String> ocupados = const {}}) {
   final Map<String, int> cuenta = {};
-  final Set<String> usados = mundo.map((f) => f.name).toSet();
+  final Set<String> usados = {...ocupados, ...mundo.map((f) => f.name)};
   for (final f in mundo) {
     final String? a = ligaDeEtiqueta(f.leagueTag);
     if (a == null) continue;

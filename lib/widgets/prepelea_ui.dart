@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../llegada.dart';
 import '../theme/app_theme.dart';
 import 'anim.dart';
+import 'kit.dart';
 import 'tx.dart';
 
 Color colorDeLlegada(Llegada l) => switch (l) {
@@ -238,6 +239,44 @@ class DatoDeLaNoche extends StatelessWidget {
             Tx(etiqueta, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.label(size: 8.5)),
           ]),
         ),
+      ]),
+    );
+  }
+}
+
+/// Lo que ya habéis vivido: en qué punto estáis y cada cosa con su fecha, de la
+/// última a la primera.
+class VuestraHistoria extends StatelessWidget {
+  final String resumen;
+  final List<(String, String)> lineas;
+
+  /// Las que no caben.
+  final int deMas;
+
+  const VuestraHistoria({super.key, required this.resumen, required this.lineas, this.deMas = 0});
+
+  @override
+  Widget build(BuildContext context) {
+    return OctaCard(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          const Icon(Icons.history, size: 18, color: AppColors.gold),
+          const SizedBox(width: 8),
+          Expanded(child: Tx(resumen.toUpperCase(), style: AppTheme.display(size: 17, color: AppColors.gold))),
+        ]),
+        const SizedBox(height: 6),
+        for (int i = 0; i < lineas.length; i++) ...[
+          if (i > 0) const Divider(height: 1, color: AppColors.border),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              SizedBox(width: 62, child: Tx(lineas[i].$1, style: AppTheme.label(size: 10.5, color: AppColors.muted))),
+              Expanded(child: Tx(lineas[i].$2, style: AppTheme.body(size: 13, color: AppColors.text, height: 1.3))),
+            ]),
+          ),
+        ],
+        if (deMas > 0) Tx(deMas == 1 ? 'Y una cosa más' : 'Y $deMas cosas más', style: AppTheme.body(size: 11.5, color: AppColors.muted)),
       ]),
     );
   }
