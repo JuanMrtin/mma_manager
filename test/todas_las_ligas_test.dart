@@ -65,6 +65,12 @@ void main() {
         final m = _en(l, peso: peso);
         final r = _rk(m);
         if (r.isEmpty) continue;
+        // El que empieza vacante a propósito se pelea en junio
+        // (`Manager.kTituloVacanteDeSalida`): hasta entonces, sin campeón.
+        if (m.tituloVacanteDeSalidaPendiente(l.acronym, peso)) {
+          expect(r.where((f) => f.rank == 0), isEmpty);
+          continue;
+        }
         final coronas = r.where((f) => f.rank == 0).toList();
         expect(coronas, hasLength(1), reason: '${l.acronym} $peso');
         expect(m.getChampion(l.acronym, peso)?.fighterName, coronas.single.name, reason: '${l.acronym} $peso');

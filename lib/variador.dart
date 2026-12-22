@@ -7,6 +7,8 @@
 // repite de una sesión a otra.
 import 'dart:math';
 
+import 'azar.dart';
+
 class Variador {
   /// Banco → últimos índices usados, el más reciente al final.
   final Map<String, List<int>> recientes;
@@ -15,7 +17,7 @@ class Variador {
   Variador(this.recientes, this.r);
 
   /// Uno nuevo, sin memoria (tests y textos sueltos).
-  factory Variador.suelto([Random? r]) => Variador({}, r ?? Random());
+  factory Variador.suelto([Random? r]) => Variador({}, r ?? nuevoAzar());
 
   /// Cuántos índices recuerda un banco de [n] frases: casi todos, para que se
   /// recorra el banco entero antes de repetir.

@@ -8,17 +8,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fight_engine.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/main.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 
 Fighter _f(String n, int nivel) => Fighter(
-      name: n, nickname: '', age: 27, weightClass: 'Lightweight (155 lbs)',
-      striking: nivel, grappling: nivel, submissions: nivel, takedownDefense: nivel,
-      power: nivel, cardio: nivel, chin: nivel, discipline: 65,
-      injuryProneness: 70, fightIq: nivel, charisma: 60,
-    );
+  name: n,
+  nickname: '',
+  age: 27,
+  weightClass: 'Lightweight (155 lbs)',
+  striking: nivel,
+  grappling: nivel,
+  submissions: nivel,
+  takedownDefense: nivel,
+  power: nivel,
+  cardio: nivel,
+  chin: nivel,
+  discipline: 65,
+  injuryProneness: 70,
+  fightIq: nivel,
+  charisma: 60,
+);
 
 final bool _capturas = Platform.environment['CAPTURAS'] != null;
 final GlobalKey _marco = GlobalKey();
@@ -35,7 +47,8 @@ Future<void> _fuentes() async {
     await loader.load();
   }
   final iconos = FontLoader('MaterialIcons');
-  final ruta = '${Platform.environment['FLUTTER_ROOT'] ?? ''}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
+  final ruta =
+      '${Platform.environment['FLUTTER_ROOT'] ?? ''}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
   if (File(ruta).existsSync()) {
     iconos.addFont(Future.value(ByteData.sublistView(File(ruta).readAsBytesSync())));
     await iconos.load();
@@ -55,84 +68,89 @@ Future<void> _captura(WidgetTester t, String nombre) async {
 }
 
 void main() {
-  testWidgets('el final se ve en vídeo sin destripar y luego se cuenta', (t) async {
-    FightScreen.videosDeMomentos = true;
-    addTearDown(() => FightScreen.videosDeMomentos = false);
-    if (_capturas) await _fuentes();
-    t.view.physicalSize = const Size(360 * 3, 720 * 3);
-    t.view.devicePixelRatio = 3;
-    addTearDown(t.view.reset);
-    FightEngine? motor;
-    await t.pumpWidget(MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.theme,
-      builder: (_, hijo) => RepaintBoundary(key: _marco, child: hijo),
-      home: Builder(
-        builder: (ctx) => TextButton(
-          onPressed: () async {
-            final r = await Navigator.push(
-              ctx,
-              MaterialPageRoute(
-                builder: (_) => FightScreen(
-                  playerFighter: _f('Juan Tester', 95),
-                  opponentFighter: _f('Rival Tester', 35),
-                  momentosEnVideo: true,
-                ),
-              ),
-            );
-            motor = r is FightEngine ? r : null;
-          },
-          child: const Text('ir'),
+  // Con semilla, cada pelea es siempre la misma. Unas acaban por KO o por una
+  // llave que se ve, otras sin vídeo del final: ninguna puede destriparse.
+  for (final semilla in [1, 2, 3, 4, 13]) {
+    testWidgets('el final se ve en vídeo sin destripar y luego se cuenta (semilla $semilla)', (t) async {
+      FightScreen.videosDeMomentos = true;
+      addTearDown(() => FightScreen.videosDeMomentos = false);
+      if (_capturas) await _fuentes();
+      t.view.physicalSize = const Size(360 * 3, 720 * 3);
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+      sembrarAzar(semilla);
+      addTearDown(() => sembrarAzar(null));
+      FightEngine? motor;
+      await t.pumpWidget(
+        MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.theme,
+          builder: (_, hijo) => RepaintBoundary(key: _marco, child: hijo),
+          home: Builder(
+            builder: (ctx) => TextButton(
+              onPressed: () async {
+                final r = await Navigator.push(
+                  ctx,
+                  MaterialPageRoute(
+                    builder: (_) => FightScreen(
+                      playerFighter: _f('Juan Tester', 95),
+                      opponentFighter: _f('Rival Tester', 35),
+                      momentosEnVideo: true,
+                    ),
+                  ),
+                );
+                motor = r is FightEngine ? r : null;
+              },
+              child: const Text('ir'),
+            ),
+          ),
         ),
-      ),
-    ));
-    await t.tap(find.text('ir'));
-    await t.pump();
-    await t.pump(const Duration(milliseconds: 400));
-    await t.tap(find.text('QUE SUENE LA CAMPANA'));
-    await t.pump(const Duration(milliseconds: 200));
+      );
+      await t.tap(find.text('ir'));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 400));
+      await t.tap(find.text('QUE SUENE LA CAMPANA'));
+      await t.pump(const Duration(milliseconds: 200));
 
-    int videos = 0;
-    bool finalEnVideo = false;
-    for (int i = 0; i < 40; i++) {
-      final video = find.byKey(const Key('momentoEnVideo'));
-      if (video.evaluate().isNotEmpty) {
-        videos++;
-        // Mientras se ve, la frase solo avisa: ni KO ni sumisión ni caída.
-        final String avance = (t.widget(find.byKey(const Key('momentoEnVideo'))) as dynamic).avance as String;
-        expect(avance, isNot(contains('KO')));
-        expect(find.textContaining(RegExp('seguir la pelea', caseSensitive: false)), findsOneWidget);
-        await t.pump(const Duration(milliseconds: 1500));
-        await _captura(t, 'momento_en_video_$videos');
-        await t.pump(const Duration(seconds: 3));
-        await t.tap(find.byKey(const Key('resumenSiguiente')));
+      int videos = 0;
+      for (int i = 0; i < 40; i++) {
+        final video = find.byKey(const Key('momentoEnVideo'));
+        if (video.evaluate().isNotEmpty) {
+          videos++;
+          // Mientras se ve, la frase solo avisa: ni KO ni sumisión ni caída.
+          final String avance = (t.widget(find.byKey(const Key('momentoEnVideo'))) as dynamic).avance as String;
+          expect(avance, isNot(contains('KO')));
+          expect(find.textContaining(RegExp('seguir la pelea', caseSensitive: false)), findsOneWidget);
+          await t.pump(const Duration(milliseconds: 1500));
+          await _captura(t, 'momento_en_video_$videos');
+          await t.pump(const Duration(seconds: 3));
+          await t.tap(find.byKey(const Key('resumenSiguiente')));
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 600));
+          await _captura(t, 'momento_contado_$videos');
+          continue;
+        }
+        final boton = find.text('SIGUIENTE MINUTO');
+        if (boton.evaluate().isEmpty) break;
+        await t.tap(boton, warnIfMissed: false);
         await t.pump();
-        await t.pump(const Duration(milliseconds: 600));
-        await _captura(t, 'momento_contado_$videos');
-        continue;
+        // El movimiento del vídeo se calcula en otro hilo antes de abrirlo: se
+        // le deja tiempo de verdad, y el reloj pasa de su tope de 600 ms.
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
+        await t.pump(const Duration(milliseconds: 700));
+        await t.pump();
       }
-      final boton = find.text('SIGUIENTE MINUTO');
-      if (boton.evaluate().isEmpty) {
-        finalEnVideo = videos > 0;
-        break;
-      }
-      await t.tap(boton, warnIfMissed: false);
+      // Ya contado: el telón está y la pelea entrega el resultado al salir.
+      await t.pump(const Duration(seconds: 3));
+      await t.binding.handlePopRoute();
       await t.pump();
-      // El movimiento del vídeo se calcula en otro hilo antes de abrirlo: se
-      // le deja tiempo de verdad, y el reloj pasa de su tope de 600 ms.
-      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
-      await t.pump(const Duration(milliseconds: 700));
-      await t.pump();
-    }
-    expect(videos, greaterThan(0), reason: 'un 95 contra un 35 acaba antes del límite y se ve');
-    expect(finalEnVideo, isTrue);
-    // Ya contado: el telón está y la pelea entrega el resultado al salir.
-    await t.pump(const Duration(seconds: 3));
-    await t.binding.handlePopRoute();
-    await t.pump();
-    await t.pump(const Duration(milliseconds: 400));
-    expect(motor?.isFinished, isTrue);
-  });
+      await t.pump(const Duration(milliseconds: 400));
+      expect(motor?.isFinished, isTrue);
+      // Se ha visto algo, salvo que acabe de una forma que no tiene vídeo.
+      final bool sinVideo = motor!.winMethod == 'NC' || motor!.winMethod == 'DQ' || motor!.winMethod == 'DEC';
+      if (!sinVideo) expect(videos, greaterThan(0), reason: '${motor!.winMethod} ${motor!.armaDelFinal}');
+    });
+  }
 
   testWidgets('en automático los vídeos se cierran solos y la pelea llega al final', (t) async {
     FightScreen.videosDeMomentos = true;
@@ -141,26 +159,28 @@ void main() {
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
     FightEngine? acabada;
-    await t.pumpWidget(MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.theme,
-      home: Builder(
-        builder: (ctx) => TextButton(
-          onPressed: () => Navigator.push(
-            ctx,
-            MaterialPageRoute(
-              builder: (_) => FightScreen(
-                playerFighter: _f('Juan Tester', 72),
-                opponentFighter: _f('Rival Tester', 68),
-                momentosEnVideo: true,
-                alTerminar: (e) => acabada = e,
+    await t.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.theme,
+        home: Builder(
+          builder: (ctx) => TextButton(
+            onPressed: () => Navigator.push(
+              ctx,
+              MaterialPageRoute(
+                builder: (_) => FightScreen(
+                  playerFighter: _f('Juan Tester', 72),
+                  opponentFighter: _f('Rival Tester', 68),
+                  momentosEnVideo: true,
+                  alTerminar: (e) => acabada = e,
+                ),
               ),
             ),
+            child: const Text('ir'),
           ),
-          child: const Text('ir'),
         ),
       ),
-    ));
+    );
     await t.tap(find.text('ir'));
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));

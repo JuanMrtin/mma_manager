@@ -80,7 +80,7 @@ extension _Tarjetas on _HomeScreenState {
     _actualizarPiel();
     _autoSave();
     // Un anuncio no corta el tutorial guiado.
-    if (!Tutorial.instancia.activo && AdService.hayRecompensado && Random().nextInt(100) < 30) {
+    if (!Tutorial.instancia.activo && AdService.hayRecompensado && nuevoAzar().nextInt(100) < 30) {
       await AdService.showRewarded(
         context,
         preguntar: true,

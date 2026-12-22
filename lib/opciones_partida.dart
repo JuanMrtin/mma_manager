@@ -7,26 +7,56 @@
 //   · la economía: lo que pagan las bolsas de todas las ligas;
 //   · los escándalos fuera de la jaula (`tentaciones`);
 //   · la duración de la carrera: el cuerpo envejece unos años más tarde.
-// Sin interfaz (test/opciones_partida_test.dart).
+//
+// Dos clases de opciones. Las que dan o quitan ventaja (lesiones, economía,
+// carrera larga) son DIFICULTAD y viven aquí. Las que cambian cómo se vive el
+// mundo (mercado, eventos, escándalos) son REALISMO: aquí solo se asoman, y
+// quien las guarda es `ConfiguracionDeRealismo` (lib/realismo_config.dart).
+// Sin interfaz (test/realismo_config_test.dart).
+
+import 'realismo_config.dart';
 
 enum Grado { bajo, normal, alto }
 
 class OpcionesDePartida {
-  bool mercadoVivo;
   Grado lesiones;
-  Grado eventos;
   Grado economia;
-  bool tentaciones;
   bool carreraLarga;
 
+  /// Cómo funciona cada sistema del mundo.
+  final ConfiguracionDeRealismo realismo;
+
   OpcionesDePartida({
-    this.mercadoVivo = true,
+    bool? mercadoVivo,
     this.lesiones = Grado.normal,
-    this.eventos = Grado.normal,
+    Grado? eventos,
     this.economia = Grado.normal,
-    this.tentaciones = true,
+    bool? tentaciones,
     this.carreraLarga = false,
-  });
+    ConfiguracionDeRealismo? realismo,
+  }) : realismo = realismo ?? ConfiguracionDeRealismo() {
+    if (mercadoVivo != null) this.mercadoVivo = mercadoVivo;
+    if (eventos != null) this.eventos = eventos;
+    if (tentaciones != null) this.tentaciones = tentaciones;
+  }
+
+  bool get mercadoVivo => realismo.activo(Sistema.organizaciones);
+  set mercadoVivo(bool v) =>
+      realismo.poner(Sistema.organizaciones, realismo.ajuste(Sistema.organizaciones).copia(activo: v));
+
+  bool get tentaciones => realismo.activo(Sistema.escandalos);
+  set tentaciones(bool v) => realismo.poner(Sistema.escandalos, realismo.ajuste(Sistema.escandalos).copia(activo: v));
+
+  Grado get eventos => switch (realismo.frecuencia) {
+        Frecuencia.muyBaja || Frecuencia.baja => Grado.bajo,
+        Frecuencia.normal => Grado.normal,
+        Frecuencia.alta => Grado.alto,
+      };
+  set eventos(Grado g) => realismo.frecuencia = switch (g) {
+        Grado.bajo => Frecuencia.baja,
+        Grado.normal => Frecuencia.normal,
+        Grado.alto => Frecuencia.alta,
+      };
 
   /// Lo que se multiplica la probabilidad de lesionarse.
   double get factorLesiones => switch (lesiones) {
@@ -36,11 +66,7 @@ class OpcionesDePartida {
       };
 
   /// Lo que se multiplica la frecuencia de los eventos con decisión.
-  double get factorEventos => switch (eventos) {
-        Grado.bajo => 0.6,
-        Grado.normal => 1.0,
-        Grado.alto => 1.6,
-      };
+  double get factorEventos => realismo.factorDeFrecuencia;
 
   /// Lo que se multiplican las bolsas de todas las ligas.
   double get factorBolsas => switch (economia) {
@@ -64,12 +90,23 @@ class OpcionesDePartida {
         'economia': economia.name,
         'tentaciones': tentaciones,
         'carreraLarga': carreraLarga,
+        'realismo': realismo.toJson(),
       };
 
   static Grado _grado(Object? v) => Grado.values.where((g) => g.name == v).firstOrNull ?? Grado.normal;
 
   static OpcionesDePartida fromJson(Object? raw) {
     if (raw is! Map) return OpcionesDePartida();
+    final Object? realismo = raw['realismo'];
+    if (realismo is Map) {
+      return OpcionesDePartida(
+        lesiones: _grado(raw['lesiones']),
+        economia: _grado(raw['economia']),
+        carreraLarga: raw['carreraLarga'] == true,
+        realismo: ConfiguracionDeRealismo.fromJson(realismo),
+      );
+    }
+    // Una partida de antes: lo que eligió al crearla, y lo demás como estaba.
     return OpcionesDePartida(
       mercadoVivo: raw['mercado'] != false,
       lesiones: _grado(raw['lesiones']),

@@ -7549,3 +7549,61 @@ preparado), ni abrir el juego desde el enlace (App Links con `assetlinks.json` e
 Dynamic Links ya no existe). El enlace a Google Play no funciona hasta que el juego esté publicado. Para la
 ficha de Datos: la cámara solo lee el QR en el móvil; no se guarda ni se envía nada.
 
+## Realismo, fase 1: red de seguridad, cinturones y configuración (22 de diciembre de 2026)
+
+Primera fase de `PLAN_REALISMO.md`. El control de requisitos va en `SEGUIMIENTO_REALISMO.md`.
+
+- **Los cinturones de los otros pesos se perdían.** Entre peleadores del mundo solo se peleaba por el título en el
+  peso del jugador, y nadie heredaba un cinturón vacante: a los 20 años quedaban 31 campeones en su peso y 1 entre los
+  otros siete. `lib/cinturones.dart` (reglas) y `Manager._mesDeLosCinturones` (una vez al mes, peleando y en los
+  negocios): el campeón defiende algo más de una vez al año y el vacante lo pelean los dos mejores que estén listos.
+  No pelean por su cuenta tu rival, tu gente ni los de una oferta sin contestar; un cinturón tuyo de otro peso y el
+  vacante de salida de la CWL no se tocan. Noticia, solo en la UFA; los reinados se apuntan en todas.
+- **`getChampion` de otro peso** apuntaba en su registro al campeón del tuyo. Corregido.
+- **Dos peleas en el mismo mes.** El cierre de año y la Contender elegían mes sin mirar el historial: 146 casos en
+  70.000 peleas. `mesesLibres` busca el hueco más lejano de las demás: ahora, ninguno.
+- **Campeones llamados «Novato 180».** `generarNombre` agotaba los cruces de nombre y apellido hacia el año 15. Antes
+  de rendirse prueba con dos apellidos.
+- **El final de la pelea se leía antes del vídeo.** Mientras se preparaba, el marcador ya decía «COMBATE TERMINADO» y
+  un toque podía saltárselo. `_marcadorAhora` se congela también con `_viendoMomento`.
+- **Ventajas de cada estilo**, en la creación, y el «contra» del resultado: salían en español en los otros idiomas.
+- **Azar con semilla** (`lib/azar.dart`): todo el juego pide el azar con `nuevoAzar()`; `sembrarAzar(n)` hace que una
+  prueba o una simulación salga siempre igual. `test/azar_test.dart` no deja usar `Random()` a secas en `lib/`.
+- **Configuración de realismo** (`lib/realismo_config.dart`), sin pantalla: 24 sistemas, cada uno con activo,
+  profundidad, gestión y avisos, y una sola pregunta para todos (`modoDe`). Hoy obedecen tres (`kEnUso`): el mercado de
+  promotoras, los eventos y los escándalos. `OpcionesDePartida` lee y escribe ahí; lesiones, economía y carrera larga
+  son dificultad y no las toca ningún perfil.
+- **Partida, versión 9:** los reinados van en lista (los de antes, en mapa, se siguen leyendo) y las opciones llevan la
+  configuración. `test/partidas_antiguas_test.dart` abre seis partidas de verdad de la versión 8.
+- **Mirar el ranking te bajaba un puesto.** Al cargar, la plantilla se monta sin ti y los de detrás cierran tu hueco:
+  empatabais en el puesto y ganaba la calidad. En `_normalizeRoster`, a igual puesto vas tú delante.
+- **Enero era el mes 13.** `advanceWeek` corre lo de cada mes antes de cambiar de año: las promotoras quebradas no
+  volvían nunca, el dinero de los fondos no se acababa y había noticias del «13/2028». `_mesReal` y `_anoReal`; `Noticia`
+  corrige su fecha. Quien escriba algo en el cierre de mes, con esas dos.
+- **Rival repetido.** La oferta en el peso de al lado (un 8 %) no miraba tus tres últimos rivales.
+- **Montar el mundo, de 0,37 s a 0,04 s:** el país por el apellido recorría todas las listas por cada peleador; ahora hay
+  un índice (`_culturasDeApellido`), con los mismos resultados. `contract_renewal_test`, que pasaba de los 20 minutos,
+  también lo nota.
+- **Kickboxers:** seis nombres inventados se parecían demasiado a peleadores reales. Cambiados; se guardan por número,
+  así que una pelea firmada no se pierde.
+
+**Medido** (`tool/sim/mundo_largo_test.dart`, semilla 1; este ordenador, modo de pruebas):
+
+| Año | Avance (mediana / el peor) | Guardar | Partida / mundo | Gente | Divisiones con campeón | UFA |
+|---|---|---|---|---|---|---|
+| 0 | — | 178 ms | 6 / 462 KB | 11.668 | 260 de 262 | 8 de 8 |
+| 1 | 4,9 / 450 ms | 172 ms | 175 / 891 KB | 14.501 | 255 de 282 | 8 de 8 |
+| 5 | 5,0 / 187 ms | 184 ms | 248 / 1.369 KB | 14.639 | 240 de 282 | 7 de 8 |
+| 10 | 5,8 / 270 ms | 178 ms | 305 / 1.370 KB | 14.919 | 258 de 274 | 7 de 8 |
+| 15 | 5,2 / 227 ms | 173 ms | 339 / 1.362 KB | 14.706 | 251 de 274 | 8 de 8 |
+| 20 | 5,2 / 196 ms | 189 ms | 372 / 1.326 KB | 14.595 | 255 de 274 | 8 de 8 |
+
+Se mide justo al cerrar el año, cuando se acaban de retirar los campeones: es el peor momento. Un vacante dura como
+mucho seis o siete meses (`kVacanteComoMucho`; con solo un 35 % al mes, a alguno le tocaban trece).
+
+Comprobado: batería completa (1.526 pruebas; 48 de siempre se omiten sin sus variables) y, en el emulador, una partida
+de la versión 8 con su pelea entera, cerrar y reabrir, y una carrera nueva con las opciones avanzadas cambiadas.
+
+Coste frente al código anterior, los dos seguidos en la misma máquina (10 años): 4,8 → 4,9 ms por avance; el cierre de
+año, igual (~200 ms).
+

@@ -116,7 +116,9 @@ class SaveGame {
   /// 7: la mesa de negociación (un contrato de antes recibe los términos de su
   /// liga al cargar).
   /// 8: patrocinios de la élite por estatus (se recalculan a la baja al cargar).
-  static const int version = 8;
+  /// 9: los reinados van en lista (`_reinado` lee también los de antes) y las
+  /// opciones llevan la configuración de realismo.
+  static const int version = 9;
 
   /// Las ranuras: la de siempre y dos más (compra "Tres partidas a la vez").
   static const int kRanuras = 3;
@@ -1062,15 +1064,9 @@ class SaveGame {
     'reinados': {
       for (final e in m.historiaTitulos.entries)
         e.key: [
-          for (final r in e.value)
-            {
-              'nombre': r.nombre,
-              'desdeMes': r.desdeMes,
-              'desdeAno': r.desdeAno,
-              'hastaMes': r.hastaMes,
-              'hastaAno': r.hastaAno,
-              'defensas': r.defensas,
-            },
+          // En lista y no en mapa: son los reinados de todos los pesos de todas
+          // las ligas, y con las claves escritas pesaban el triple.
+          for (final r in e.value) [r.nombre, r.desdeMes, r.desdeAno, r.hastaMes, r.hastaAno, r.defensas],
         ],
     },
     // Quién lleva cada cinturón. Sin esto, recargar devolvía todos los títulos
@@ -1362,15 +1358,7 @@ class SaveGame {
     }
     (d['reinados'] as Map?)?.forEach((clave, lista) {
       m.historiaTitulos[clave as String] = [
-        for (final raw in lista as List)
-          Reinado(
-            nombre: (raw as Map)['nombre'] as String? ?? '',
-            desdeMes: _i(raw['desdeMes'], 1),
-            desdeAno: _i(raw['desdeAno'], m.year),
-            hastaMes: _i(raw['hastaMes'], 0),
-            hastaAno: _i(raw['hastaAno'], 0),
-            defensas: _i(raw['defensas'], 0),
-          ),
+        for (final raw in lista as List) ?_reinado(raw, m.year),
       ];
     });
 
@@ -1947,4 +1935,27 @@ void _cargarRealismo(Manager m, Object? raw) {
   m.planesDeRetirada = textos('planesDeRetirada');
   // La lesión por decidir no se guarda como evento: se vuelve a preguntar.
   if (m.lesionPorDecidir > 0 && m.pendingEvent == null) m.pendingEvent = m.eventoDeLesionOculta();
+}
+
+/// Un reinado guardado: en lista, o en mapa en las partidas hasta la versión 8.
+Reinado? _reinado(Object? raw, int ano) {
+  if (raw is List && raw.length >= 6) {
+    return Reinado(
+      nombre: raw[0] as String? ?? '',
+      desdeMes: SaveGame._i(raw[1], 1),
+      desdeAno: SaveGame._i(raw[2], ano),
+      hastaMes: SaveGame._i(raw[3], 0),
+      hastaAno: SaveGame._i(raw[4], 0),
+      defensas: SaveGame._i(raw[5], 0),
+    );
+  }
+  if (raw is! Map) return null;
+  return Reinado(
+    nombre: raw['nombre'] as String? ?? '',
+    desdeMes: SaveGame._i(raw['desdeMes'], 1),
+    desdeAno: SaveGame._i(raw['desdeAno'], ano),
+    hastaMes: SaveGame._i(raw['hastaMes'], 0),
+    hastaAno: SaveGame._i(raw['hastaAno'], 0),
+    defensas: SaveGame._i(raw['defensas'], 0),
+  );
 }

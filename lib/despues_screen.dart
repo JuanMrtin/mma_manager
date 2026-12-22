@@ -6,6 +6,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'anuncios.dart';
+import 'azar.dart';
 import 'prensa.dart' show kMesesCortos;
 import 'favoritos.dart';
 import 'tienda_screen.dart';
@@ -1362,7 +1363,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
     if (!mounted ||
         !(v?.mesa?.activa ?? false) ||
         r.metodo != MetodoPronosticado.decision ||
-        Random().nextInt(100) >= 40) {
+        nuevoAzar().nextInt(100) >= 40) {
       return;
     }
     final bool? sinPelos = await showDialog<bool>(

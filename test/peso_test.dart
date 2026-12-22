@@ -8,6 +8,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/gym.dart';
@@ -85,6 +86,7 @@ void _otraVez(Manager m, double peso, Fighter rival) {
     ..fatigue = 0
     ..injuredWeeks = 0
     ..fallosDePeso = 0
+    ..fallosConLaPromotora.clear() // si no, la multa sube por reincidir
     ..subidaObligada = false;
   _firmar(m, rival, 0);
 }
@@ -132,7 +134,12 @@ void _otraVez(Manager m, double peso, Fighter rival) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  // Con semilla: pocos pesajes acaban en multa y a veces no llegaban a salir.
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    sembrarAzar(5);
+  });
+  tearDown(() => sembrarAzar(null));
 
   test('cada categoría tiene su límite real, y un ligero típico corta lo normal', () {
     expect(limiteKg(_lw), 70.3);

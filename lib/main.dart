@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'azar.dart';
 import 'widgets/aviso_movil.dart';
 import 'dart:io';
 import 'dart:math';
@@ -33,6 +34,7 @@ import 'despues.dart';
 import 'name_overrides.dart';
 import 'paquetes.dart';
 import 'opciones_partida.dart';
+import 'realismo_config.dart';
 import 'paquetes_screen.dart';
 import 'name_editor_screen.dart';
 import 'dart:ui' as ui;
@@ -497,7 +499,7 @@ class AdService {
     // Un anuncio no corta el tutorial guiado, y con VIP no hay.
     if (Tutorial.instancia.activo || Compras.vip || _mostrando) return;
     if (!tocaIntersticial(
-        ahora: DateTime.now(), ultimo: _ultimoAnuncio, tirada: Random().nextInt(100), probabilidad: probabilidad)) {
+        ahora: DateTime.now(), ultimo: _ultimoAnuncio, tirada: nuevoAzar().nextInt(100), probabilidad: probabilidad)) {
       return;
     }
     _tirarCaducados();
@@ -1147,7 +1149,8 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   String _difficulty   = 'normal';         // facil | normal | dificil
 
   /// Las opciones avanzadas de la partida (lib/opciones_partida.dart).
-  final OpcionesDePartida _opciones = OpcionesDePartida();
+  final OpcionesDePartida _opciones = OpcionesDePartida(
+      realismo: ConfiguracionDeRealismo(creada: DateTime.now().toIso8601String().substring(0, 10)));
   bool _verAvanzadas = false;
 
   /// Gastar una ventaja de salida de Mi perfil (lib/cuenta.dart), si hay.
@@ -1317,7 +1320,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   /// El bonus de un estilo, escrito a partir de los números que se aplican.
   String _resumenEstilo(String estilo) {
     final bonus = _styleBonuses[estilo] ?? const <String, int>{};
-    return bonus.entries.map((e) => '+${e.value} ${_statNames[e.key]}').join(', ');
+    return bonus.entries.map((e) => '+${e.value} ${traducir(_statNames[e.key]!)}').join(', ');
   }
 
   void _addPoint(String stat) {
@@ -1498,7 +1501,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     // el número: lo descubre entrenando y en el informe de ojeadores.
     fighter.rollCareerPotential();
     // Un amateur que empieza: la familia, el gimnasio y los amigos del barrio.
-    fighter.socialMediaFollowers = 300 + Random().nextInt(400);
+    fighter.socialMediaFollowers = 300 + nuevoAzar().nextInt(400);
     // Los apodos con premio (ver huevos.dart). Sin pistas en la creación.
     aplicarHuevosDeCreacion(fighter);
     // Aplicar estilo de pelea al Fighter
@@ -2777,7 +2780,7 @@ class _FightScreenState extends State<FightScreen>
   late FightEngine engine;
 
   /// El dado de si el pupilo hace caso: aparte del de la pelea.
-  final Random _rngEsquina = Random();
+  final Random _rngEsquina = nuevoAzar();
 
   /// Cuenta cada minuto en varias líneas (lib/narrador_minuto.dart). Con su
   /// propio azar: el motor no se entera.
@@ -2897,7 +2900,9 @@ class _FightScreenState extends State<FightScreen>
   _Marcador? _marcadorAntes;
 
   /// Lo que enseña el marcador ahora. Se toma una vez en cada `build`.
-  _Marcador _marcadorAhora() => _goteandoId != null && _marcadorAntes != null
+  /// También mientras se prepara y se ve el vídeo: si no, el marcador decía
+  /// «COMBATE TERMINADO» antes de que se abriera.
+  _Marcador _marcadorAhora() => (_goteandoId != null || _viendoMomento) && _marcadorAntes != null
       ? _marcadorAntes!
       : _Marcador.de(engine, widget.playerFighter, widget.opponentFighter);
   late _Marcador _mk;
@@ -3281,7 +3286,8 @@ class _FightScreenState extends State<FightScreen>
       rematar();
       return;
     }
-    if (engine.isFinished) return;
+    // Con un vídeo en camino, este minuto aún no se ha contado.
+    if (engine.isFinished || _viendoMomento) return;
     _marcadorAntes = _Marcador.de(engine, widget.playerFighter, widget.opponentFighter);
     // Si no se eligió nada en el descanso, se hace lo que dice la esquina.
     if (_consejoPendiente) _darConsejo(_consejoSugerido);

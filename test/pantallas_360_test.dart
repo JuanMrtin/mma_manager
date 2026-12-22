@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/app_lang.dart';
 import 'package:mma_manager/despues.dart';
 import 'package:mma_manager/despues_screen.dart';
@@ -467,6 +468,9 @@ void _pruebas() {
       ..power = 20
       ..grappling = 20
       ..submissions = 20;
+    // Y el azar, fijo: 4 de cada 100 veces ganaba por sumisión antes del descanso.
+    sembrarAzar(1);
+    addTearDown(() => sembrarAzar(null));
     await _montar(t, FightScreen(
       playerFighter: yo,
       opponentFighter: rival,
@@ -845,6 +849,9 @@ void _pruebas() {
     await fotos();
     expect(find.byKey(const Key('paginaVideo')), findsOneWidget);
     await _sinDesbordes(t, 'tubo, vídeo');
+    // Con un título de dos líneas, su centro queda bajo la barra del móvil.
+    await Scrollable.ensureVisible(t.element(find.byKey(const Key('descripcionVideo'))), alignment: 0.5);
+    await t.pump(const Duration(milliseconds: 300));
     await t.tap(find.byKey(const Key('descripcionVideo')));
     await t.pump(const Duration(milliseconds: 300));
     await _sinDesbordes(t, 'tubo, vídeo con la descripción');

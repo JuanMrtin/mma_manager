@@ -13,6 +13,7 @@
 // el del motor, así que los resultados de las peleas no cambian. Sin UI.
 import 'dart:math';
 
+import 'azar.dart';
 import 'fight_engine.dart';
 import 'fighter.dart';
 import 'narrador_banco.dart';
@@ -79,7 +80,7 @@ class NarradorDelMinuto {
   final Variador _v;
   final Random _r;
 
-  NarradorDelMinuto([Random? r]) : _r = r ?? Random(), _v = Variador.suelto(r);
+  NarradorDelMinuto([Random? r]) : _r = r ?? nuevoAzar(), _v = Variador.suelto(r);
 
   /// Lo que ya se ha dicho del daño ("a-cabeza", "b-piernas"...): una vez.
   final Set<String> _danoDicho = {};

@@ -10,6 +10,8 @@
 // Sin interfaz (test/objetivos_test.dart).
 import 'dart:math';
 
+import 'azar.dart';
+
 enum TipoObjetivo { victorias, peleas, finalizaciones, top, titulo, defensas, invicto, seguidores, ascenso }
 
 class Objetivo {
@@ -140,7 +142,7 @@ int reputacionDelObjetivo(TipoObjetivo t) => t == TipoObjetivo.titulo ? 4 : (pes
 /// [mes] es el mes en que se fijan: empezados tarde, piden menos.
 /// [ligaMaxima]: ya estás en la liga de más prestigio y no hay a dónde subir.
 List<Objetivo> objetivosPara(MarcadorDeTemporada m, {required int mes, required bool ligaMaxima, Random? rng}) {
-  final Random r = rng ?? Random();
+  final Random r = rng ?? nuevoAzar();
   final bool tarde = mes >= 7;
   int n(int x) => tarde ? max(1, x ~/ 2) : x;
   final int seguidoresMeta = ((max(m.seguidores, 1000) * (tarde ? 1.15 : 1.3)) / 500).ceil() * 500;

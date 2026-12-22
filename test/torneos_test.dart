@@ -1,5 +1,6 @@
 // Elegir rival, superpeleas, el torneo de la PFC y el reality de la UFA.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/grand_prix.dart';
@@ -116,6 +117,9 @@ void main() {
   });
 
   test('el torneo de la PFC: invitación en marzo, tres peleas y el millón', () {
+    // Con semilla: otro suceso del mes puede quitarle el sitio a la invitación.
+    sembrarAzar(1);
+    addTearDown(() => sembrarAzar(null));
     final m = _en('PFC');
     m.month = 3;
     m.week = 1;

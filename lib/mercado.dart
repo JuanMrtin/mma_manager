@@ -81,7 +81,10 @@ class MovimientoDelMercado {
   final int ano, mes;
   final String texto;
 
-  const MovimientoDelMercado(this.tipo, this.liga, this.otra, this.ano, this.mes, this.texto);
+  /// Como en las noticias, enero podía llegar (y está guardado) como mes 13.
+  const MovimientoDelMercado(this.tipo, this.liga, this.otra, int ano, int mes, this.texto)
+      : ano = mes > 12 ? ano + 1 : ano,
+        mes = mes > 12 ? mes - 12 : mes;
 
   Map<String, dynamic> toJson() => {'t': tipo.name, 'l': liga, 'o': otra, 'a': ano, 'm': mes, 'x': texto};
 

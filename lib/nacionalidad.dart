@@ -90,9 +90,13 @@ String? culturaDelApellido(String nombre) {
   if (partes.length < 2) return null;
   final String a = partes.sublist(1).join(' ');
   final String ultimo = partes.last;
-  for (final e in kExtraLastNames.entries) {
-    if (e.value.any((x) => x.toLowerCase() == ultimo)) return e.key;
-  }
+  // De un apellido compuesto con guion, la última mitad (`generarNombre`).
+  final String cola = ultimo.split('-').last;
+  final (int, String)? entero = _culturasDeApellido[ultimo];
+  final (int, String)? mitad = cola == ultimo ? null : _culturasDeApellido[cola];
+  // Si salen los dos, la lista que va antes.
+  final (int, String)? suya = entero == null || (mitad != null && mitad.$1 < entero.$1) ? mitad : entero;
+  if (suya != null) return suya.$2;
   if (_coreanos.contains(ultimo)) return 'kr';
   if (_chinos.contains(ultimo)) return 'cn';
   if (a.startsWith('mc') || a.startsWith('mac') || a.startsWith("o'")) return 'ie';
@@ -153,6 +157,21 @@ String _elegir(List<(String, int)> lista, String nombre) {
 
 final RegExp _espacios = RegExp(r'\s+');
 final RegExp _silabasJaponesas = RegExp(r'^(?:[kstnhmyrwgzdbpj]?[aeiou]|n|sh|ch|ts)+$');
+
+/// La primera lista de [kExtraLastNames] en la que sale cada apellido, con su
+/// orden. Hecho una vez: recorrerlas todas por cada peleador eran 0,35 s al
+/// crear una carrera (22-12-2026).
+final Map<String, (int, String)> _culturasDeApellido = () {
+  final Map<String, (int, String)> m = {};
+  int orden = 0;
+  for (final e in kExtraLastNames.entries) {
+    for (final String x in e.value) {
+      m.putIfAbsent(x.toLowerCase(), () => (orden, e.key));
+    }
+    orden++;
+  }
+  return m;
+}();
 
 /// En qué listas de [kExtraFirstNames] sale cada nombre de pila, en su orden.
 /// Hecho una vez: buscarlo lista por lista para cada peleador nuevo era lo que

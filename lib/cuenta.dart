@@ -31,6 +31,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'azar.dart';
 import 'career_legacy.dart';
 import 'crash_log.dart';
 import 'huevos.dart' show kLogrosSecretos;
@@ -1278,7 +1279,7 @@ class Cuenta {
     } catch (er, st) {
       CrashLog.record(er, st, source: 'cuenta');
     }
-    e ??= EstadoDeCuenta.nueva(hoy, Random());
+    e ??= EstadoDeCuenta.nueva(hoy, nuevoAzar());
     if (!e.sembrada) {
       try {
         await _sembrar(e);

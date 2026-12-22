@@ -13,12 +13,12 @@ import 'fighter.dart';
 
 /// Kickboxers y thais del mundo del kickboxing. Inventados.
 const List<Boxeador> kKickboxers = [
-  Boxeador('Rico Verhagen', 'The Butcher', 88, 86, 82, 74, 9, 51),
-  Boxeador('Saenchai Por Kiatphet', 'Iron Shin', 90, 78, 84, 128, 22, 37),
-  Boxeador('Badr Hamadi', 'The Golden Boy', 86, 92, 76, 41, 6, 33),
-  Boxeador('Superbon Kaewsamrit', 'Elbow Storm', 87, 80, 83, 95, 30, 28),
-  Boxeador('Gökhan Saygin', 'Lion of Ankara', 82, 84, 80, 38, 8, 27),
-  Boxeador('Joao Petrosian', 'Il Dottore', 91, 76, 87, 82, 3, 31),
+  Boxeador('Ruud Verkerk', 'The Butcher', 88, 86, 82, 74, 9, 51),
+  Boxeador('Somchai Rattanakul', 'Iron Shin', 90, 78, 84, 128, 22, 37),
+  Boxeador('Yassine Berkane', 'The Golden Boy', 86, 92, 76, 41, 6, 33),
+  Boxeador('Niran Thongdee', 'Elbow Storm', 87, 80, 83, 95, 30, 28),
+  Boxeador('Emir Karaduman', 'Lion of Ankara', 82, 84, 80, 38, 8, 27),
+  Boxeador('Matteo Rinaldi', 'Il Dottore', 91, 76, 87, 82, 3, 31),
 ];
 
 /// Lo que vale de kickboxing un peleador de MMA: el golpeo cuenta casi entero

@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderSliverFixedExtentBoxAdaptor;
+import 'azar.dart';
 import 'manager.dart';
 import 'mesa_negociacion.dart';
 import 'negociacion.dart';
@@ -1129,7 +1130,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     await Navigator.of(context).push(MaterialPageRoute<void>(
       fullscreenDialog: true,
       builder: (_) => RuedaPrensaScreen(
-        pregunta: preguntaPara(situacion, Random()),
+        pregunta: preguntaPara(situacion, nuevoAzar()),
         nombreRival: rival.name,
         alResponder: (r) => m.responderPrensa(r, rival),
       ),
@@ -1407,7 +1408,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // ── Notificaciones ocasionales de anuncio ───────────────────────────────
   // Aparece raramente (~5% de los avances) cuando el dinero es bajo
   void _maybeShowAdNotification() {
-    final rng = Random();
+    final rng = nuevoAzar();
     // Salia demasiado. Baja del 5% al 1% por avance y solo con el saldo
     // realmente bajo, no con 50.000 en la cuenta.
     if (rng.nextInt(100) >= 1) return;

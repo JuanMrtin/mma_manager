@@ -56,6 +56,25 @@ void main() {
     expect(vuelve, inInclusiveRange(m.year + 2, m.year + 3));
   });
 
+  test('en enero, con la carrera en marcha, vuelve la quebrada y se acaba el dinero del fondo', () {
+    final m = _mgr('UFA');
+    m.quebrarLiga(_liga('OKT'));
+    m.comprarLiga(_liga('KSV'));
+    final int fin = [m.estadoDeLigas['OKT']!.vuelve, m.estadoDeLigas['KSV']!.hasta].reduce((a, b) => a > b ? a : b);
+    for (int i = 0; i < 1200 && (m.year < fin || m.month < 2); i++) {
+      m
+        ..pendingEvent = null
+        ..currentOffer = null
+        ..currentLeagueOffer = null;
+      m.advanceWeek();
+    }
+    final tipos = [for (final x in m.movimientosDelMercado) (x.tipo, x.liga)];
+    expect(tipos, contains((TipoDeMovimiento.relanzamiento, 'OKT')));
+    expect(tipos, contains((TipoDeMovimiento.finDelDinero, 'KSV')));
+    expect(m.movimientosDelMercado.every((x) => x.mes >= 1 && x.mes <= 12), isTrue);
+    expect(m.noticias.every((x) => x.mes >= 1 && x.mes <= 12), isTrue);
+  });
+
   test('un fondo compra una liga: más prestigio, bolsas dobles y ficha estrellas', () {
     final m = _mgr('UFA');
     final League l = _liga('KSV');

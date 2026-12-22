@@ -15,10 +15,10 @@
 // Los tiempos se miden con AnimationController, no con el reloj: así
 // `tester.pump` los avanza en las pruebas.
 import 'dart:async';
-import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../azar.dart';
 import '../fighter.dart';
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
@@ -445,7 +445,7 @@ class _EntradaGameState extends State<EntradaGame> with SingleTickerProviderStat
     _reloj.addStatusListener((s) {
       if (s == AnimationStatus.completed) _resuelve(0); // se cerró el hueco
     });
-    _espera = Timer(widget.esperaFija ?? Duration(milliseconds: 900 + Random().nextInt(1400)), () {
+    _espera = Timer(widget.esperaFija ?? Duration(milliseconds: 900 + nuevoAzar().nextInt(1400)), () {
       if (!mounted) return;
       setState(() => _abierto = true);
       _reloj.forward(from: 0);
@@ -523,8 +523,8 @@ class _EsquivaGameState extends State<EsquivaGame> with SingleTickerProviderStat
   static const int _rapido = 160, _lento = 620;
   static const Duration _ventana = Duration(milliseconds: 1100);
   late final AnimationController _reloj = AnimationController(vsync: this, duration: _ventana);
-  late final int _golpe = widget.ladoFijo ?? (Random().nextBool() ? -1 : 1);
-  late final int _amago = Random().nextBool() ? -1 : 1;
+  late final int _golpe = widget.ladoFijo ?? (nuevoAzar().nextBool() ? -1 : 1);
+  late final int _amago = nuevoAzar().nextBool() ? -1 : 1;
   Timer? _espera;
   bool _lanzado = false;
   double? _resultado;

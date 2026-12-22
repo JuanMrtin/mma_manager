@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'azar.dart';
 import 'fighter.dart';
 import 'huevos.dart';
 import 'judges.dart';
@@ -146,7 +147,7 @@ class FightEngine {
   final Random rng;
 
   /// `rng` permite reproducir una pelea entera con una semilla en los tests.
-  FightEngine({Random? rng}) : rng = rng ?? Random();
+  FightEngine({Random? rng}) : rng = rng ?? nuevoAzar();
 
   /// Las lesiones tiran de su propio dado, sacado una sola vez del de la
   /// pelea: con semilla, la misma pelea trae la misma lesión, y cada minuto de

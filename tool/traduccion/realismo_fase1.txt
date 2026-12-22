@@ -1,0 +1,13 @@
+# Los cinturones de los otros pesos (lib/cinturones.dart, Manager._resolverTituloDelMundo).
+
+ES: {0} gana a {1} y es el nuevo campeón del {2} de {3}.
+EN: {0} beats {1} and is the new {2} champion of {3}.
+PT: {0} vence {1} e é o novo campeão do {2} do {3}.
+
+ES: {0} gana a {1} y se queda con el cinturón vacante del {2} de {3}.
+EN: {0} beats {1} to claim the vacant {2} belt of {3}.
+PT: {0} vence {1} e fica com o cinturão vago do {2} do {3}.
+
+ES: contra
+EN: vs
+PT: contra

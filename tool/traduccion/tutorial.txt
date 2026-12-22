@@ -1647,7 +1647,7 @@ ES: {0}  ·  3 asaltos  ·  Ámsterdam
 EN: {0}  ·  3 rounds  ·  Amsterdam
 PT: {0}  ·  3 rounds  ·  Amsterdã
 
-ES: Rico Verhagen
+ES: Ruud Verkerk
 EN: =
 PT: =
 
@@ -1655,7 +1655,7 @@ ES: The Butcher
 EN: =
 PT: =
 
-ES: Saenchai Por Kiatphet
+ES: Somchai Rattanakul
 EN: =
 PT: =
 
@@ -1663,7 +1663,7 @@ ES: Iron Shin
 EN: =
 PT: =
 
-ES: Badr Hamadi
+ES: Yassine Berkane
 EN: =
 PT: =
 
@@ -1671,7 +1671,7 @@ ES: The Golden Boy
 EN: =
 PT: =
 
-ES: Superbon Kaewsamrit
+ES: Niran Thongdee
 EN: =
 PT: =
 
@@ -1679,7 +1679,7 @@ ES: Elbow Storm
 EN: =
 PT: =
 
-ES: Gökhan Saygin
+ES: Emir Karaduman
 EN: =
 PT: =
 
@@ -1687,7 +1687,7 @@ ES: Lion of Ankara
 EN: =
 PT: =
 
-ES: Joao Petrosian
+ES: Matteo Rinaldi
 EN: =
 PT: =
 

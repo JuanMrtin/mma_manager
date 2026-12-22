@@ -7,6 +7,7 @@
 // agotaba en pocos años, y además un clasificado sin rival en su banda caía en
 // la lógica de los que no tienen ranking.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
@@ -113,18 +114,23 @@ void main() {
     }
   });
 
-  test('no se repite rival en peleas consecutivas', () {
-    final m = _en('UFA', 5);
-    final ultimos = <String>[];
-    for (int i = 0; i < 40; i++) {
-      final rival = _siguienteRival(m);
-      expect(rival, isNotNull);
-      expect(ultimos.take(3), isNot(contains(rival!.name)),
-          reason: 'pelea $i: revancha inmediata contra ${rival.name}');
-      ultimos.insert(0, rival.name);
-      _ganar(m, rival);
-    }
-  });
+  // Ni tampoco cuando la oferta es en el peso de al lado (un 8% de las veces).
+  for (int semilla = 1; semilla <= 8; semilla++) {
+    test('no se repite rival en peleas consecutivas (semilla $semilla)', () {
+      sembrarAzar(semilla);
+      addTearDown(() => sembrarAzar(null));
+      final m = _en('UFA', 5);
+      final ultimos = <String>[];
+      for (int i = 0; i < 40; i++) {
+        final rival = _siguienteRival(m);
+        expect(rival, isNotNull);
+        expect(ultimos.take(3), isNot(contains(rival!.name)),
+            reason: 'pelea $i: revancha inmediata contra ${rival.name}');
+        ultimos.insert(0, rival.name);
+        _ganar(m, rival);
+      }
+    });
+  }
 
   test('tras 40 peleas ya ha habido revanchas: eso es la élite', () {
     final m = _en('UFA', 5);
@@ -169,6 +175,8 @@ void main() {
       for (final f in m.getLeagueRanking(liga)) {
         final int? antesRank = antes[f.name];
         if (antesRank == null || antesRank < 1 || antesRank > 10) continue;
+        // Con tres seguidas sí se sale del top 15 (`_hundirAlQuePierde`).
+        if (f.history.length >= 3 && f.history.take(3).every((r) => r.result == 'L')) continue;
         expect(f.rank, lessThanOrEqualTo(15),
             reason: '${f.name} era #$antesRank y ha caído a ${f.rank} en un solo avance');
       }

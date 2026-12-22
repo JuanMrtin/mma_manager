@@ -152,7 +152,22 @@ String generarNombre(String region, Random rng, Set<String> usados) {
         '${apellidos[rng.nextInt(apellidos.length)]}';
     if (usados.add(nombre)) return nombre;
   }
-  // Mil cruces agotados: prácticamente imposible, pero nunca repetir.
+  // Los cruces de esa región, casi agotados: pasa en partidas de quince años o
+  // más (la UFA llegó a tener de campeón a un «Novato 180», 22-12-2026). Con
+  // dos apellidos hay miles más, y siguen siendo de donde toca.
+  for (int i = 0; i < 400; i++) {
+    final c = culturas[rng.nextInt(culturas.length)];
+    final nombres = kExtraFirstNames[c] ?? kExtraFirstNames['en']!;
+    final apellidos = kExtraLastNames[c] ?? kExtraLastNames['en']!;
+    final String uno = apellidos[rng.nextInt(apellidos.length)];
+    final String dos = apellidos[rng.nextInt(apellidos.length)];
+    if (uno == dos) continue;
+    // En español y portugués van sueltos; en el resto, con guion.
+    final String une = c == 'es' || c == 'br' ? ' ' : '-';
+    final nombre = '${nombres[rng.nextInt(nombres.length)]} $uno$une$dos';
+    if (usados.add(nombre)) return nombre;
+  }
+  // Prácticamente imposible, pero nunca repetir.
   int n = 2;
   while (true) {
     final nombre = 'Novato $n';
@@ -379,7 +394,18 @@ List<CombateDeContender> temporadaDeLaContender({
     lista.sort((a, b) => merito(b).compareTo(merito(a)));
     for (int k = 0; k + 1 < lista.length && k ~/ 2 < porPeso; k += 2) {
       final Fighter a = lista[k], b = lista[k + 1];
-      final int mes = 8 + (k ~/ 2) % 3; // de agosto a octubre, como la de verdad
+      // De agosto a octubre, como la de verdad, y en el mes que mejor les venga
+      // a los dos según lo que ya hayan peleado este año.
+      final List<int> peleados = [
+        if (ano > 0)
+          for (final r in [...a.history, ...b.history])
+            if (r.ano == ano) r.mes,
+      ];
+      int hueco(int m) => peleados.fold(12, (d, x) => min(d, (x - m).abs()));
+      int mes = 8 + (k ~/ 2) % 3;
+      for (final int otro in const [8, 9, 10]) {
+        if (hueco(otro) > hueco(mes)) mes = otro;
+      }
       final PeleaRapida p = pelearRapido(a, b, rng, ano: ano, mes: mes);
       final Fighter g = p.ganaA ? a : b, l = p.ganaA ? b : a;
       g.wins++;
@@ -772,6 +798,24 @@ bool puedePelear(Fighter f, int ano, int mes) {
   return (ano * 12 + mes) - (ultima.ano * 12 + ultima.mes) >= mesesEntrePeleas(f);
 }
 
+/// En qué meses caben [n] peleas más en un año con peleas ya en [ocupados]:
+/// lo más lejos posible de las demás. Antes iban siempre a los mismos meses y
+/// había quien salía con dos peleas en junio (22-12-2026).
+List<int> mesesLibres(List<int> ocupados, int n) {
+  if (ocupados.isEmpty) return [for (int i = 0; i < n; i++) ((i + 1) * 12 ~/ (n + 1)).clamp(1, 12)];
+  final List<int> todos = [...ocupados], nuevos = [];
+  for (int i = 0; i < n; i++) {
+    int mejor = 1, lejos = -1;
+    for (int mes = 1; mes <= 12; mes++) {
+      final int d = todos.map((x) => (x - mes).abs()).reduce(min);
+      if (d > lejos) (mejor, lejos) = (mes, d);
+    }
+    todos.add(mejor);
+    nuevos.add(mejor);
+  }
+  return nuevos..sort();
+}
+
 /// Las peleas del año de un peleador que no se simula pelea a pelea.
 ///
 /// Aviso del jugador: "que se pueda ver el historial de peleas de cada
@@ -789,6 +833,8 @@ void sumarPeleasDelAno(Fighter f, double mediaLiga, Random rng,
   final int cuantos = rivales.length - (suSitio >= 0 ? 1 : 0);
   Fighter rivalNumero(int k) => rivales[suSitio >= 0 && k >= suSitio ? k + 1 : k];
   final double pBase = 0.5 + (nivelDe(f) - mediaLiga) * 0.03;
+  final List<int> meses =
+      mesesLibres([if (ano > 0) for (final r in f.history) if (r.ano == ano) r.mes], peleas);
   for (int i = 0; i < peleas; i++) {
     final double pGana = (pBase + colchonDeRecord(f.wins + f.losses)).clamp(0.2, 0.9);
     String resultado;
@@ -822,7 +868,7 @@ void sumarPeleasDelAno(Fighter f, double mediaLiga, Random rng,
             round: asalto,
             leagueName: liga,
             ano: ano,
-            mes: ((i + 1) * 12 ~/ (peleas + 1)).clamp(1, 12),
+            mes: meses[i],
           ));
     }
   }

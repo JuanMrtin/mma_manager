@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'aspecto.dart';
+import 'azar.dart';
 import 'estadisticas.dart';
 
 import 'huevos.dart';
@@ -704,7 +705,7 @@ class Fighter {
   /// Sortea talento y techo para una carrera nueva. La mayoría son del montón;
   /// un prospecto generacional es raro, como debe ser.
   void rollCareerPotential([Random? rng]) {
-    final r = rng ?? Random();
+    final r = rng ?? nuevoAzar();
     // Huevo de Pascua: con el apodo "The Great" (el de Volkanovski) la carrera
     // sale siempre generacional. Sin pistas en la creación.
     final roll = apodoEspecial(nickname) == Apodo.theGreat ? 0 : r.nextInt(100);

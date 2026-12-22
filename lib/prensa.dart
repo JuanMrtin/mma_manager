@@ -67,8 +67,8 @@ class Noticia {
     required this.importancia,
     required this.titular,
     required this.dia,
-    required this.mes,
-    required this.ano,
+    required int mes,
+    required int ano,
     this.antetitulo = '',
     this.entradilla = '',
     this.cuerpo = '',
@@ -76,7 +76,10 @@ class Noticia {
     List<ReaccionMedio>? reacciones,
     this.leida = false,
     this.quien = const [],
-  })  : cifras = cifras ?? [],
+  })  : // Lo que sale al pasar de diciembre a enero llega como mes 13.
+        mes = mes > 12 ? mes - 12 : mes,
+        ano = mes > 12 ? ano + 1 : ano,
+        cifras = cifras ?? [],
         reacciones = reacciones ?? [];
 
   String get fecha => '$dia ${kMesesCortos[(mes - 1).clamp(0, 11)]} $ano';

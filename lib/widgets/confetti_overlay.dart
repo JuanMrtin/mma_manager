@@ -5,11 +5,11 @@
 // Se reproduce una vez y nunca tapa nada: los toques pasan a través y, con
 // "reducir movimiento", no se pinta en absoluto. Lo que se celebra ya está
 // escrito en la pantalla de debajo.
-import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
+import '../azar.dart';
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
 
@@ -51,7 +51,7 @@ class _ConfettiOverlayState extends State<ConfettiOverlay> with SingleTickerProv
 
   late final AnimationController _ctrl;
   final List<_Particula> _particulas = [];
-  final _rng = Random();
+  final _rng = nuevoAzar();
   bool _lanzado = false;
 
   @override
