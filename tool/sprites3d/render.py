@@ -50,9 +50,12 @@ import os
 import sys
 import time
 
+import bmesh
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 ap = argparse.ArgumentParser()
@@ -226,6 +229,36 @@ def vestir(per):
             bpy.data.materials.remove(m)
 
 
+def quitar_piel_tapada():
+    """La piel de debajo del pantalón, fuera: con la cadera muy doblada
+    asomaba a través de la tela. Cerca de los bordes (cintura y perneras) se
+    queda, que por ahí se ve."""
+    cuerpo, short = bpy.data.objects['cuerpo'], bpy.data.objects['short']
+    ms = short.data
+    a_cuerpo = cuerpo.matrix_world.inverted() @ short.matrix_world
+    pts = [a_cuerpo @ v.co for v in ms.vertices]
+    tela = BVHTree.FromPolygons(pts, [p.vertices[:] for p in ms.polygons])
+    caras = {}
+    for p in ms.polygons:
+        for e in p.edge_keys:
+            caras[e] = caras.get(e, 0) + 1
+    sueltos = {i for e, n in caras.items() if n == 1 for i in e}
+    borde = KDTree(len(sueltos))
+    for i in sueltos:
+        borde.insert(pts[i], i)
+    borde.balance()
+    fuera = set()
+    for v in cuerpo.data.vertices:
+        if tela.find_nearest(v.co, 0.04)[0] is not None and borde.find(v.co)[2] > 0.05:
+            fuera.add(v.index)
+    bm = bmesh.new()
+    bm.from_mesh(cuerpo.data)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(v.index in fuera for v in f.verts)], context='FACES')
+    bm.to_mesh(cuerpo.data)
+    bm.free()
+    print('PIEL TAPADA', len(fuera), 'puntos; bordes', len(sueltos), flush=True)
+
+
 # Fuera todo lo que no es el luchador (suelos, cámaras y luces de la escena).
 for o in list(bpy.data.objects):
     if o.type in ('CAMERA', 'LIGHT') or (o.type == 'MESH' and o.parent is None
@@ -234,6 +267,9 @@ for o in list(bpy.data.objects):
                                         and not any(md.type == 'ARMATURE' for md in o.modifiers)):
         print('QUITO', o.name, o.type, flush=True)
         bpy.data.objects.remove(o, do_unlink=True)
+
+if not (A.medir or A.choques or A.pulir):
+    quitar_piel_tapada()
 
 # ── El render ────────────────────────────────────────────────────────────────
 sc = bpy.context.scene
@@ -597,6 +633,12 @@ def copiar_luchador():
     return esq2, copias
 
 
+def conservar_volumen(si):
+    for md in bpy.data.objects['short'].modifiers:
+        if md.type == 'ARMATURE':
+            md.use_deform_preserve_volume = si
+
+
 def render_juntos(nombre, ata, vic, yaw, quien_ataca, quien_recibe, carpeta):
     """Una pareja en la misma imagen: [quien_ataca] con la acción [ata] y
     [quien_recibe] con [vic], cada uno con su ropa, girados [yaw] grados. Se
@@ -604,6 +646,9 @@ def render_juntos(nombre, ata, vic, yaw, quien_ataca, quien_recibe, carpeta):
     # Las dos acciones, antes de copiar (cargar una llave usa el esqueleto).
     cargar_accion(vic)
     cargar_accion(ata)
+    # En el suelo la cadera gira cerca de 180° y «conservar volumen» rompe la
+    # tela en tiras: aquí, sin él (la copia lo hereda).
+    conservar_volumen(False)
     vestir(PERSONAJES[quien_ataca])
     esq2, copias = copiar_luchador()
     visibles = {c: c.hide_render for c in copias}
@@ -705,6 +750,7 @@ def limpiar_copia(copias):
             if mm is not None:
                 mm.use_fake_user = False
         bpy.data.objects.remove(c, do_unlink=True)
+    conservar_volumen(True)
     arm.rotation_euler = GIRO0
     arm.location = SITIO0
 

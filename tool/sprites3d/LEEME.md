@@ -59,7 +59,8 @@ $B -b --factory-startup -P tool/sprites3d/escenario.py -- --salida build/sprites
 
 # 6. Empaquetar en atlas para el juego (el render a 30 manda sobre el de 15).
 #    Los derribos se quedan con un fotograma de cada dos y el WebP va a
-#    calidad 78: unos 73 MB los dos luchadores con el escenario.
+#    calidad 78: unos 69 MB los dos luchadores con el escenario. Dos
+#    fotogramas seguidos que no se distinguen (--igual) comparten dibujo.
 python tool/sprites3d/empaquetar.py build/sprites3d/lote build/sprites3d/lote30 \
    --salida assets/sprites3d --alto-luchador 420 \
    --clips build/sprites3d/clips_15.txt build/sprites3d/clips_30.txt \
@@ -94,7 +95,9 @@ encima del otro y que casi todos los golpes llevan la reacción de su tipo.
   palmea en la espinilla. Luego, con las mallas de verdad, mira qué vértices de
   uno quedan dentro del otro (el más cercano y su normal, y si un rayo cruza la
   malla un número impar de veces) y aparta el brazo o la pierna que toque, poco
-  a poco y suave en el tiempo. Para rehacerla:
+  a poco y suave en el tiempo (dos extremidades, por la línea que une sus
+  huesos). La guardia del principio va algo más abierta que en la captura, que
+  metía las espinillas en los muslos. Para rehacerla:
 
   ```
   $B -b --factory-startup -P tool/sprites3d/render.py -- $COMUN --personajes A \
@@ -111,8 +114,11 @@ encima del otro y que casi todos los golpes llevan la reacción de su tipo.
   atacante del derribo (girado 180° y a 1,40 m) salía estirado en arcos.
 - `coreografia.py`: la medida de las parejas. Su informe, `parejas.md`.
 - `repartir.py`: qué clip va a 15 y cuál a 30 fps, y dónde se corta.
-- `escenario.py`: el pabellón y la jaula en dos capas: `lejos` (público,
-  focos, pantallas; se desenfoca al empaquetar y se mueve menos con la cámara)
+- `render.py` quita la piel tapada por el pantalón (asomaba con la cadera muy
+  doblada) y, en las llaves (`juntos`), la tela va sin «conservar volumen», que
+  con giros de cerca de 180° la rompía en tiras.
+- `escenario.py`: el pabellón y la jaula en dos capas: `lejos` (gradas con
+  público, pasillos, franja de luz y focos; se desenfoca al empaquetar y se mueve menos con la cámara)
   y `jaula` (lona, postes, reja, con fondo transparente), con una cámara en
   perspectiva a 11 m que en el plano de los luchadores mide como la suya: la
   reja del fondo sale más pequeña, como de verdad. Reja de 1,75 m. Marcas: BESTAR

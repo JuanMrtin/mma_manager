@@ -76,6 +76,7 @@ AJ = {
     'palmea_en': 0.45, 'palmea_alto': 0.05, 'palmea_cada': 8,
     'pierde_rodillas': [40, 56], 'pierde_pie_lejos': 0.42, 'pierde_abre': 0.06,
     'pierde_tobillo': 0.08, 'pierde_rodilla_z': 0.42,
+    'guardia': [9, 20], 'guardia_rodilla': 0.15, 'guardia_pie': 0.28,
     'suave': 1, 'latigazo': [33, 43], 'suave_latigazo': 3,
     'raiz_cerrada': 0.5,      # cuánto se aparta aún el cuerpo entero ya cerrada la llave
     'suelo': 0.004,           # lo que queda entre lo más bajo de cada uno y la lona
@@ -87,6 +88,9 @@ AJ = {
 }
 if os.environ.get('AJUSTES_PALANCA'):
     AJ.update(json.load(open(os.environ['AJUSTES_PALANCA'], encoding='utf-8')))
+
+
+DEPURAR = int(os.environ.get('DEPURAR_PALANCA', '-1'))
 
 
 def NOMBRE(n):
@@ -434,7 +438,15 @@ def pose_de(f):
     for ld, base, k in (('Right', cuello, 'der'), ('Left', pecho, 'izq')):
         c = 'pierna' + ld[0]
         if w <= 0:
-            ps.tal_cual(G, c)
+            # La guardia del principio, algo más abierta: en la captura las
+            # espinillas atravesaban los muslos del que está de rodillas.
+            abre = 1.0 - suave(f, AJ['guardia'])
+            if abre > 0:
+                fuera = horiz(ps.p(G, ld + 'UpLeg') - ps.p(G, 'Hips')).normalized() * abre
+                ps.cadena(G, c, ps.p(G, ld + 'Leg') + fuera * AJ['guardia_rodilla'],
+                          ps.p(G, ld + 'Foot') + fuera * AJ['guardia_pie'], directa=True)
+            else:
+                ps.tal_cual(G, c)
             continue
         sobre = horiz(base) + hacia_cabeza * AJ[k + '_hacia_cabeza']
         rod_obj = sobre - otro_lado * AJ[k + '_atras']
@@ -518,6 +530,28 @@ def salida(arbol, v, nor, d, pref=None):
     return mejor * (largo + AJ['holgura'])
 
 
+HIJO = {'UpLeg': 'Leg', 'Leg': 'Foot', 'Arm': 'ForeArm', 'ForeArm': 'Hand'}
+
+
+def segmento(ps, r, g):
+    """El hueso [g] de [r] como segmento (de su cabeza a la de su hijo), o None."""
+    for lado in ('Left', 'Right'):
+        if g.startswith(lado) and g[len(lado):] in HIJO:
+            return ps.p(r, g), ps.p(r, lado + HIJO[g[len(lado):]])
+    return None
+
+
+def entre_segmentos(a0, a1, b0, b1):
+    """Los puntos más cercanos de dos segmentos."""
+    u, v, w = a1 - a0, b1 - b0, a0 - b0
+    aa, bb, cc, dd, ee = u.dot(u), u.dot(v), v.dot(v), u.dot(w), v.dot(w)
+    den = aa * cc - bb * bb
+    s = 0.0 if den < 1e-9 else max(0.0, min(1.0, (bb * ee - cc * dd) / den))
+    t = max(0.0, min(1.0, (bb * s + ee) / cc)) if cc > 1e-9 else 0.0
+    s = max(0.0, min(1.0, (bb * t - dd) / aa)) if aa > 1e-9 else 0.0
+    return a0 + u * s, b0 + v * t
+
+
 def dentro(arbol, p):
     """Por paridad: un punto está dentro si los rayos cruzan la malla un número
     impar de veces (dos de tres rayos; el cuerpo tiene algún agujero)."""
@@ -584,6 +618,7 @@ def choques(ps, contar=False):
     def cuerpo(vec):
         empujes.setdefault('raiz', ([], []))[1].append((1.0, vec))
 
+    hondo_dep = []
     for x, y in ((P, G), (G, P)):
         ix, iy = INFO[x.name], INFO[y.name]
         arbol = arboles[y.name]
@@ -618,6 +653,14 @@ def choques(ps, contar=False):
             # (si no, el pie se queda en el aire en vez de bajar al otro lado).
             pref = ARRIBA if pierna_x and ix['tramo'][i] == 0 else None
             vec = salida(arbol, v, nor, d, pref)
+            # Dos extremidades: se separan por la línea que une sus huesos (si
+            # cada punto saliera por su lado más corto, al rodear una pierna a
+            # la otra los empujes se anularían).
+            sa, sb = segmento(ps, x, ix['grupo'][i]), segmento(ps, y, iy['grupo'][j])
+            if sa and sb and pref is None:
+                qa, qb = entre_segmentos(sa[0], sa[1], sb[0], sb[1])
+                if (qa - qb).length > 0.01:
+                    vec = (qa - qb).normalized() * (d + AJ['holgura'])
             hecho = False
             if pierna_y and not pierna_x and ma <= 0:
                 hecho = True  # ya lo cuenta la pierna desde su lado
@@ -626,6 +669,11 @@ def choques(ps, contar=False):
                     hecho = empujar(x, ca, ix['tramo'][i], v, vec * (ma / (ma + mb)))
                 if mb > 0:
                     hecho = empujar(y, cb, iy['tramo'][j], loc, -vec * (mb / (ma + mb))) or hecho
+            if contar and DEPURAR == ps.f and d > 0.03 and len(hondo_dep) < 14:
+                hondo_dep.append(1)
+                print('DEP f%d %s %s>%s d=%.3f z=%.2f vec=(%.2f %.2f %.2f) ma=%.2f mb=%.2f tramos=%d,%d hecho=%s' % (
+                    ps.f, 'P>G' if x is P else 'G>P', ix['grupo'][i], iy['grupo'][j], d, v.z, *vec, ma, mb,
+                    ix['tramo'][i], iy['tramo'][j], hecho), flush=True)
             if not hecho:
                 # Tronco contra tronco (o pegado a la cadera): se aparta el que pierde.
                 cuerpo(vec if x is P else -vec)
@@ -712,7 +760,7 @@ quedan = []
 for f in FS:
     _, peor, hondo = choques(pose_de(f), contar=True)
     quedan.append(peor)
-    if peor > 0.015 and f % 3 == 0:
+    if peor > 0.015:
         top = sorted(hondo.items(), key=lambda kv: -kv[1])[:3]
         print('QUEDA f%d %.3f %s' % (f, peor, ', '.join('%s %.3f' % kv for kv in top)), flush=True)
 print('QUEDA_PEOR %.3f  fotogramas con más de 1,5 cm: %d de %d' % (
