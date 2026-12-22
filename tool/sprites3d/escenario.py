@@ -437,27 +437,43 @@ malla('grada', [(DISTANCIA_GRADA + 0.4, -14, 0.9), (DISTANCIA_GRADA + 0.4, 14, 0
                 (DISTANCIA_GRADA + 4.0, 14, 7.5), (DISTANCIA_GRADA + 4.0, -14, 7.5)], [[0, 1, 2, 3]], 'lejos', GRADA)
 
 ROPA = [principled('ropa_%d' % i, c, 0.7) for i, c in enumerate(
-    [(0.02, 0.02, 0.025), (0.07, 0.015, 0.015), (0.01, 0.02, 0.05), (0.08, 0.08, 0.085), (0.04, 0.03, 0.02),
-     (0.16, 0.14, 0.12), (0.015, 0.04, 0.025), (0.01, 0.01, 0.01)])]
+    [(0.03, 0.03, 0.04), (0.2, 0.04, 0.04), (0.05, 0.08, 0.18), (0.34, 0.33, 0.33), (0.1, 0.08, 0.07),
+     (0.26, 0.21, 0.16), (0.04, 0.04, 0.05), (0.28, 0.18, 0.05), (0.12, 0.12, 0.14)])]
 PIEL_PUBLICO = [principled('piel_%d' % i, c, 0.6) for i, c in enumerate(
-    [(0.3, 0.2, 0.15), (0.2, 0.12, 0.08), (0.11, 0.07, 0.05), (0.34, 0.25, 0.2), (0.04, 0.03, 0.03)])]
-MOVIL = principled('movil', (1, 1, 1), 0.5, emision=(1, 0.97, 0.9), fuerza=18)
+    [(0.55, 0.36, 0.27), (0.36, 0.21, 0.14), (0.18, 0.11, 0.08), (0.6, 0.43, 0.34)])]
+PELO_PUBLICO = [principled('pelo_%d' % i, c, 0.6) for i, c in enumerate(
+    [(0.015, 0.012, 0.01), (0.06, 0.035, 0.02), (0.22, 0.14, 0.06)])]
+MOVIL = principled('movil', (1, 1, 1), 0.5, emision=(0.85, 0.92, 1), fuerza=7)
 
 
-def persona_malla(ropa, piel):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, radius=1)
-    cuerpo = bpy.context.active_object
-    cuerpo.scale = (0.11, 0.16, 0.2)
-    bpy.ops.object.transform_apply(scale=True)
-    cuerpo.data.materials.append(ropa)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, radius=0.075, location=(0, 0, 0.27))
-    cabeza = bpy.context.active_object
-    cabeza.data.materials.append(piel)
-    cuerpo.select_set(True)
-    bpy.context.view_layer.objects.active = cuerpo
+def persona_malla(ropa, piel, pelo, brazos):
+    """Uno del público, de cara a la jaula: tronco, hombros, cabeza con pelo y,
+    si celebra, los [brazos] (0, 1 o 2) en alto."""
+    piezas = []
+
+    def bola(radio, loc, escala, mat, giro=(0, 0, 0)):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=radio, location=loc, rotation=giro)
+        o = bpy.context.active_object
+        o.scale = escala
+        o.data.materials.append(mat)
+        piezas.append(o)
+
+    bola(1, (0, 0, 0), (0.12, 0.19, 0.26), ropa)
+    bola(1, (0, 0, 0.17), (0.09, 0.23, 0.08), ropa)
+    bola(0.088, (0.02, 0, 0.36), (1, 0.88, 1.15), piel)
+    bola(0.092, (-0.018, 0, 0.385), (1, 0.95, 1.1), pelo)
+    for k in range(brazos):
+        lado = 1 if k else -1
+        bola(1, (0.03, lado * 0.25, 0.36), (0.045, 0.045, 0.2), ropa, (lado * 0.25, 0, 0))
+        bola(0.05, (0.03, lado * 0.2, 0.57), (1, 1, 1), piel)
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in piezas:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = piezas[0]
     bpy.ops.object.join()
-    o = bpy.context.active_object
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
     bpy.ops.object.shade_smooth()
+    o = bpy.context.active_object
     me = o.data
     for c in o.users_collection:
         c.objects.unlink(o)
@@ -465,30 +481,50 @@ def persona_malla(ropa, piel):
     return me
 
 
-MODELOS = [persona_malla(random.choice(ROPA), random.choice(PIEL_PUBLICO)) for _ in range(14)]
+MODELOS = [persona_malla(random.choice(ROPA), random.choice(PIEL_PUBLICO), random.choice(PELO_PUBLICO), b)
+           for b in [0] * 16 + [1] * 5 + [2] * 5]
+# Dos alturas con una franja luminosa entre medias y pasillos con luz en los
+# escalones: así se lee un pabellón y no una pared.
+LED = principled('led', (1, 0.6, 0.15), 0.5, emision=(1, 0.33, 0.04), fuerza=0.9)
+ESCALON = principled('escalon', (1, 0.8, 0.5), 0.5, emision=(1, 0.6, 0.28), fuerza=0.45)
+PASILLOS = (-7.8, -2.6, 2.6, 7.8)
+Z_FRANJA = 3.95
+
+
+def x_de_grada(z):
+    return DISTANCIA_GRADA + 0.4 + (z - 0.9) / 6.6 * 3.6
+
+
 n_publico = 0
 fila = 0
-z = 1.05
-while z < 7.3:
-    x = DISTANCIA_GRADA + 0.4 + (z - 0.9) / 6.6 * 3.6 + 0.12
-    y = -13.0 + random.uniform(0, 0.2)
+z = 1.1
+while z < 7.4:
+    x = x_de_grada(z) - 0.12
+    if abs(z - Z_FRANJA) < 0.22:
+        caja('franja', (x - 0.12, 0, z + 0.02), (0.06, 27, 0.16), 'lejos', LED)
+        z += 0.42
+        continue
+    for yp in PASILLOS:
+        caja('escalon', (x, yp, z - 0.08), (0.05, 0.42, 0.025), 'lejos', ESCALON)
+    y = -13.0 + random.uniform(0, 0.4)
     while y < 13:
-        o = bpy.data.objects.new('p', random.choice(MODELOS))
-        o.location = (x, y, z)
-        o.rotation_euler = (0, 0, math.pi + random.uniform(-0.4, 0.4))
-        o.scale = [random.uniform(0.85, 1.1)] * 3
-        poner(o, 'lejos')
-        n_publico += 1
-        # Alguno con el móvil en alto: los puntos de luz del público.
-        if random.random() < 0.035:
-            bpy.ops.mesh.primitive_plane_add(size=0.05, location=(x - 0.15, y, z + 0.42), rotation=(0, -math.pi / 2, 0))
-            pl = bpy.context.active_object
-            pl.data.materials.append(MOVIL)
-            for c in pl.users_collection:
-                c.objects.unlink(pl)
-            poner(pl, 'lejos')
-        y += random.uniform(0.2, 0.3)
-    z += 0.33
+        if all(abs(y - yp) > 0.42 for yp in PASILLOS) and random.random() > 0.05:
+            o = bpy.data.objects.new('p', random.choice(MODELOS))
+            o.location = (x + random.uniform(-0.05, 0.05), y, z + random.uniform(-0.04, 0.07))
+            o.rotation_euler = (0, 0, math.pi + random.uniform(-0.35, 0.35))
+            o.scale = [random.uniform(0.92, 1.12)] * 3
+            poner(o, 'lejos')
+            n_publico += 1
+            # Alguno graba con el móvil: los puntos de luz del público.
+            if random.random() < 0.03:
+                bpy.ops.mesh.primitive_plane_add(size=0.06, location=(x - 0.22, y, z + 0.5), rotation=(0, -math.pi / 2, 0))
+                pl = bpy.context.active_object
+                pl.data.materials.append(MOVIL)
+                for c in pl.users_collection:
+                    c.objects.unlink(pl)
+                poner(pl, 'lejos')
+        y += random.uniform(0.42, 0.52)
+    z += 0.44
     fila += 1
 print('PUBLICO', n_publico, 'en', fila, 'filas', flush=True)
 
@@ -507,7 +543,7 @@ for i, y in enumerate([-4.6, -2.75, -0.92, 0.92, 2.75, 4.6]):
     poner(le, 'lejos')
     # El haz: un foco de verdad hacia el centro de la lona.
     l = bpy.data.lights.new('haz_%d' % i, 'SPOT')
-    l.energy = 900
+    l.energy = 1500
     l.spot_size = math.radians(14)
     l.spot_blend = 0.6
     l.color = (1, 0.9, 0.75)
@@ -564,8 +600,11 @@ poner(_o, 'jaula')
 area('principal', (-3.5, -3.0, 4.0), 260, (1, 0.95, 0.88), 3, 'jaula', (0, 0, 0.8))
 area('relleno', (-3.5, 2.5, 3.0), 120, (0.8, 0.85, 1), 3, 'jaula', (0, 0, 0.8))
 area('contra', (4.0, 0, 3.5), 220, (1, 0.6, 0.45), 4, 'jaula', (0, 0, 1.0))
-# En las gradas, poca luz y cálida, y el reflejo de la banda.
-area('grada_luz', (3, 0, 6), 380, (1, 0.5, 0.38), 12, 'lejos', (10, 0, 3))
+# En las gradas: la luz cálida que rebota de la lona, una fría de lado a cada
+# extremo que recorta a la gente, y el reflejo de la banda.
+area('grada_luz', (1.5, 0, 4.5), 210, (1, 0.7, 0.5), 9, 'lejos', (9, 0, 3.2))
+area('grada_fria_i', (5.5, 11, 8), 330, (0.35, 0.5, 1), 5, 'lejos', (8.5, 4, 3))
+area('grada_fria_d', (5.5, -11, 8), 330, (0.35, 0.5, 1), 5, 'lejos', (8.5, -4, 3))
 area('banda_luz', (5.6, 0, 0.6), 180, (1, 0.3, 0.08), 10, 'lejos', (0, 0, 0.3))
 
 # ── La cámara ────────────────────────────────────────────────────────────────

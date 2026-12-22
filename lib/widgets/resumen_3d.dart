@@ -123,6 +123,11 @@ class _Atlas3d {
   final Float32List f;
   _Atlas3d(this.fps, this.ppm, this.anclaX, this.anclaY, this.paginas, this.f);
   int get n => f.length ~/ 7;
+
+  /// El fotograma del clip en su instante [ct].
+  int fotograma(double ct) => (ct * fps).floor().clamp(0, n - 1);
+
+  String paginaDe(int fotograma) => paginas[f[fotograma * 7].toInt()];
 }
 
 /// Una capa del escenario renderizado: sus tiras (cada una, una imagen de
@@ -300,6 +305,28 @@ class Sprites3d {
     }
     _imagenes.clear();
     _bytes = 0;
+  }
+
+  /// Para los tests, con los atlas de verdad: las páginas que carga el
+  /// momento k, las que se pintan (a 60 por segundo) y las que tienen en total
+  /// sus clips.
+  @visibleForTesting
+  static Future<({Set<String> carga, Set<String> pinta, Set<String> clips})?> probarPaginas(MomentoClave m,
+      {ArmaDeFinal? arma}) async {
+    await _leerDatos();
+    final _Coreo? c = _coreo([m], 0, false, arma, false);
+    if (c == null) return null;
+    final Set<String> pinta = {}, clips = {};
+    for (final (_Pista p, String pj) in [(c.actor, c.pjActor), (c.receptor, c.pjReceptor)]) {
+      for (double t = 0; t <= c.guion.ms / 1000; t += 1 / 60) {
+        final _Tramo tr = p.en(t);
+        if (tr.oculto) continue;
+        final _Atlas3d a = _atlas[pj]![tr.dibujo ?? tr.clip]!;
+        pinta.add(a.paginaDe(a.fotograma(tr.clipEn(t))));
+        clips.addAll(a.paginas);
+      }
+    }
+    return (carga: c.paginas, pinta: pinta, clips: clips);
   }
 
   static bool _todasListas(_Coreo c) => c.paginas.every(_imagenes.containsKey);
@@ -518,6 +545,28 @@ class _Pista {
       if (t >= tramos[i].t0) return tramos[i];
     }
     return tramos.first;
+  }
+
+  /// Las páginas del atlas de [pj] que se ven de 0 a [total] segundos: de cada
+  /// clip, solo las del trozo que sale (una caída larga ocupa 45 MB y a veces
+  /// solo se ve el principio).
+  Set<String> paginasDe(String pj, double total) {
+    final Set<String> r = {};
+    for (int i = 0; i < tramos.length; i++) {
+      final _Tramo tr = tramos[i];
+      if (tr.oculto) continue;
+      final _Atlas3d a = Sprites3d._atlas[pj]![tr.dibujo ?? tr.clip]!;
+      if (a.n == 0 || a.paginas.length == 1) {
+        r.addAll(a.paginas);
+        continue;
+      }
+      // Medio fotograma a cada paso (no se salta ninguno) y uno de margen.
+      final double fin = (i + 1 < tramos.length ? tramos[i + 1].t0 : total) + 1 / a.fps;
+      for (double t = i == 0 ? 0 : tr.t0; t <= fin; t += 0.5 / a.fps) {
+        r.add(a.paginaDe(a.fotograma(tr.clipEn(t))));
+      }
+    }
+    return r;
   }
 }
 
@@ -1231,11 +1280,7 @@ class _Coreografo {
       soloHombro: guion.soloHombro,
       losDosPegan: guion.losDosPegan,
     );
-    final Set<String> paginas = {
-      for (final (String pj, _Lado l) in [(pjActor, act), (pjReceptor, rec)])
-        for (final tr in l.pista.tramos)
-          if (!tr.oculto) ...Sprites3d._atlas[pj]![tr.dibujo ?? tr.clip]!.paginas,
-    };
+    final Set<String> paginas = {...act.pista.paginasDe(pjActor, total), ...rec.pista.paginasDe(pjReceptor, total)};
     return _Coreo(act.pista, rec.pista, g, [for (final i in orden) donde[i]], pjActor, pjReceptor, paginas,
         receptorDelante: receptorDelante, comprobar: comprobar);
   }
@@ -1348,9 +1393,9 @@ extension _En3d on _ResumenAnimadoState {
     final _Clip3d? c = Sprites3d._clips?[tr.clip];
     if (a == null || c == null || a.n == 0) return null;
     final double ct = tr.clipEn(t);
-    final int k = (ct * a.fps).floor().clamp(0, a.n - 1);
+    final int k = a.fotograma(ct);
     final int o = k * 7;
-    final ui.Image? im = Sprites3d._imagenes[a.paginas[a.f[o].toInt()]];
+    final ui.Image? im = Sprites3d._imagenes[a.paginaDe(k)];
     if (im == null) return null;
     final double esc = _uPorMetro / a.ppm;
     final double ex = espejoEscena ? -1 : 1;

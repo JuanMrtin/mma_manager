@@ -36,6 +36,9 @@ import argparse
 import json
 import os
 
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
 from PIL import Image, ImageFilter
 
 ap = argparse.ArgumentParser()
@@ -43,10 +46,12 @@ ap.add_argument('entradas', nargs='+')
 ap.add_argument('--salida', required=True)
 ap.add_argument('--clips', nargs='*', default=None, help='listas de clips (repartir.py); sin ellas, todos')
 ap.add_argument('--escenario', default=None, help='la carpeta de escenario.py')
-ap.add_argument('--desenfoque', type=float, default=3.5, help='del pabellón, en píxeles de su imagen')
+ap.add_argument('--desenfoque', type=float, default=2.2, help='del pabellón, en píxeles de su imagen')
 ap.add_argument('--alto-luchador', type=float, default=420)
 ap.add_argument('--calidad', type=int, default=78, help='78: a doble tamaño no se distingue de 86 y pesa un 13 %% menos')
 ap.add_argument('--tope', type=int, default=2048)
+ap.add_argument('--igual', type=float, default=12,
+                help='de 255: hasta aquí dos fotogramas seguidos son el mismo dibujo')
 ap.add_argument('--a-medio', nargs='*', default=['derribo ataca', 'derribo recibe', 'derribo_largo ataca',
                                                  'derribo_largo recibe'],
                 help='clips que se quedan con un fotograma de cada dos (lentos y largos: los derribos)')
@@ -106,6 +111,31 @@ def nombres_de_listas(listas):
 
 QUIERO = nombres_de_listas(A.clips) if A.clips else None
 
+HILOS = ThreadPoolExecutor(6)
+
+
+def leer(ruta, esc):
+    """Un fotograma: su recorte ya a escala, la esquina en píxeles del atlas y
+    una copia pequeña, sin recortar, para compararlo con los demás."""
+    im = Image.open(ruta).convert('RGBA')
+    chica = np.asarray(im.resize((im.width // 2, im.height // 2), Image.BILINEAR)).astype(np.float32)
+    chica[..., :3] *= chica[..., 3:] / 255
+    caja = im.getchannel('A').point(lambda a: 255 if a > 3 else 0).getbbox() or (0, 0, 1, 1)
+    caja = (max(0, caja[0] - 1), max(0, caja[1] - 1), min(im.width, caja[2] + 1), min(im.height, caja[3] + 1))
+    w = max(1, round((caja[2] - caja[0]) * esc))
+    h = max(1, round((caja[3] - caja[1]) * esc))
+    return (im.crop(caja).resize((w, h), Image.LANCZOS),
+            (round(caja[0] * esc, 1), round(caja[1] * esc, 1)), chica)
+
+
+def distintos(a, b):
+    """Si se nota el cambio: más de un 3 % del dibujo cambia más de --igual."""
+    dentro = np.maximum(a[..., 3], b[..., 3]) > 8
+    if not dentro.any():
+        return False
+    return np.percentile(np.abs(a - b).max(-1)[dentro], 97) > A.igual
+
+
 # Cada clip, de la última entrada que lo tenga.
 fuentes = {}
 for entrada in A.entradas:
@@ -134,34 +164,34 @@ total_mb = 0.0
 for (per, _), (d, carpeta, meta) in sorted(fuentes.items()):
     indice['personajes'].setdefault(per, {})
     esc = A.alto_luchador / (1.80 * meta['px_por_metro'])
-    recortes, tams, origen = [], [], []
     # Un derribo es lento y largo (hasta 218 fotogramas, 15 páginas): a la
     # mitad de fotogramas no se nota y pesa la mitad.
     salto = 2 if meta['clip'] in A.a_medio and meta['fps'] > 20 else 1
-    for k in range(0, meta['fotogramas'], salto):
-        im = Image.open(os.path.join(d, 'f_%03d.png' % k)).convert('RGBA')
-        caja = im.getchannel('A').point(lambda a: 255 if a > 3 else 0).getbbox() or (0, 0, 1, 1)
-        caja = (max(0, caja[0] - 1), max(0, caja[1] - 1), min(im.width, caja[2] + 1), min(im.height, caja[3] + 1))
-        # El recorte, ya a escala; su esquina en píxeles del atlas.
-        x0, y0 = caja[0] * esc, caja[1] * esc
-        w = max(1, round((caja[2] - caja[0]) * esc))
-        h = max(1, round((caja[3] - caja[1]) * esc))
-        recortes.append(im.crop(caja).resize((w, h), Image.LANCZOS))
-        tams.append((w + 1, h + 1))  # un píxel de aire entre recortes
-        origen.append((round(x0, 1), round(y0, 1)))
+    recortes, tams, origen, cual = [], [], [], []
+    ultima = None
+    rutas = [os.path.join(d, 'f_%03d.png' % k) for k in range(0, meta['fotogramas'], salto)]
+    for recorte, esquina, chica in HILOS.map(lambda ruta: leer(ruta, esc), rutas):
+        # Casi igual que el último guardado (el que ya está quieto en la
+        # lona): los dos fotogramas usan el mismo dibujo.
+        if ultima is None or distintos(ultima, chica):
+            recortes.append(recorte)
+            tams.append((recorte.width + 1, recorte.height + 1))  # un píxel de aire entre recortes
+            origen.append(esquina)
+            ultima = chica
+        cual.append(len(recortes) - 1)
     sitios, paginas = estantes(tams, A.tope)
     prefijo = '%s_%s' % (per.lower(), carpeta)
     lienzos = [Image.new('RGBA', (max(1, p[0]), max(1, p[1])), (0, 0, 0, 0)) for p in paginas]
     f = []
     for k, (pag, x, y) in enumerate(sitios):
         lienzos[pag].paste(recortes[k], (x, y))
-        w, h = recortes[k].size
-        f.append([pag, x, y, w, h, origen[k][0], origen[k][1]])
-    nombres = []
-    for p, lienzo in enumerate(lienzos):
-        nombre = '%s_%d.webp' % (prefijo, p)
-        lienzo.save(os.path.join(A.salida, nombre), 'WEBP', quality=A.calidad, alpha_quality=85, method=5)
-        nombres.append(nombre)
+    for k in cual:
+        pag, x, y = sitios[k]
+        f.append([pag, x, y, *recortes[k].size, *origen[k]])
+    nombres = ['%s_%d.webp' % (prefijo, p) for p in range(len(lienzos))]
+    list(HILOS.map(lambda par: par[0].save(os.path.join(A.salida, par[1]), 'WEBP', quality=A.calidad,
+                                           alpha_quality=85, method=5), zip(lienzos, nombres)))
+    for lienzo, nombre in zip(lienzos, nombres):
         total_kb += os.path.getsize(os.path.join(A.salida, nombre)) / 1024
         total_mb += lienzo.width * lienzo.height * 4 / 1e6
 
@@ -177,8 +207,8 @@ for (per, _), (d, carpeta, meta) in sorted(fuentes.items()):
         'paginas': nombres,
         'f': f,
     }
-    print('%s %-28s %3d fotogramas, %d página(s) %s' % (
-        per, meta['clip'], len(recortes), len(lienzos), ' '.join('%dx%d' % l.size for l in lienzos)), flush=True)
+    print('%s %-28s %3d fotogramas (%d dibujos), %d página(s) %s' % (
+        per, meta['clip'], len(cual), len(recortes), len(lienzos), ' '.join('%dx%d' % l.size for l in lienzos)), flush=True)
 
 if A.escenario:
     E = json.load(open(os.path.join(A.escenario, 'escenario.json'), encoding='utf-8'))
