@@ -141,5 +141,7 @@ Primeira versão do BeStar MMA. Crie seu lutador e comece o caminho até o cintu
 - Icono 512 x 512: `docs/store/icon_512.png` (`python -X utf8 tool/icon/build_icon.py` lo rehace todo: tienda,
   Android e iOS). El dibujo está en `tool/icon/arte.py`.
 - Gráfico de funciones 1024 x 500, uno por idioma: `docs/store/feature_graphic*.png` (`tool/icon/build_feature.py`).
-- Capturas 1080 x 1920, siete por idioma: `docs/store/capturas/<es|en|pt>/` (con nombres inventados). Se
-  rehacen con `CAPTURAS=1 FLUTTER_ROOT=C:/dev/flutter flutter test test/capturas_tienda_test.dart`.
+- Capturas para Google Play: ocho por idioma y aparato en `docs/store/capturas/<es|en|pt>/<movil|tableta7|tableta10>/`.
+- Capturas para App Store: ocho por idioma y aparato en `docs/store/capturas_ios/<es|en|pt>/<iphone|ipad>/`:
+  iPhone 1179 x 2556 e iPad de 13 pulgadas 2064 x 2752. Se rehacen con
+  `python -X utf8 tool/tienda/build_capturas.py ios` después de generar las crudas.

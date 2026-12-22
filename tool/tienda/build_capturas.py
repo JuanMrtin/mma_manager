@@ -5,9 +5,15 @@ el trozo que se destaca.
 Uso, desde la raíz:
   CAPTURAS=1 FLUTTER_ROOT=C:/dev/flutter flutter test test/capturas_tienda_test.dart
   python -X utf8 tool/tienda/build_capturas.py [aparato] [idioma] [p:pantalla]
+  python -X utf8 tool/tienda/build_capturas.py ios [iphone|ipad] [idioma] [p:pantalla]
 
 Escribe docs/store/capturas/<idioma>/<aparato>/N-nombre.jpg: móvil a 1080 x 1920 y
 tabletas a 1440 x 2560 (9:16, lo que pide Google).
+
+Con el filtro `ios`, escribe las variantes específicas de App Store en
+docs/store/capturas_ios/<idioma>/<iphone|ipad>/: iPhone 1179 x 2556 e iPad
+13 pulgadas 2064 x 2752. Usa las capturas crudas de móvil y tableta10,
+respectivamente, pero recompone la composición para cada proporción.
 """
 import json
 import sys
@@ -22,6 +28,7 @@ import arte  # noqa: E402
 
 CRUDAS = RAIZ / 'build/capturas/crudas'
 SALIDA = RAIZ / 'docs/store/capturas'
+SALIDA_IOS = RAIZ / 'docs/store/capturas_ios'
 OSWALD = (RAIZ / 'assets/fonts/Oswald-Bold.ttf')
 
 # pantalla: fondo, (dos líneas y apoyo) por idioma.
@@ -65,6 +72,14 @@ APARATOS = {
     'movil': dict(lienzo=(1080, 1920), ancho=700, arriba=500, marco=16, radio=70),
     'tableta7': dict(lienzo=(1440, 2560), ancho=800, arriba=500, marco=24, radio=44),
     'tableta10': dict(lienzo=(1440, 2560), ancho=850, arriba=510, marco=26, radio=40),
+}
+
+# Formatos requeridos por App Store Connect. `lienzoBase` conserva las
+# coordenadas de composición antes de escalar; `fuente` indica qué captura
+# real del juego se inserta en el marco.
+APARATOS_IOS = {
+    'iphone': dict(lienzo=(1179, 2556), lienzoBase=(1080, 2340), fuente='movil', ancho=700, arriba=500, marco=16, radio=70),
+    'ipad': dict(lienzo=(2064, 2752), lienzoBase=(1080, 1440), fuente='tableta10', ancho=600, arriba=420, marco=24, radio=44),
 }
 
 # Cómo se pone el trozo que se destaca: ancho, y por encima de dónde está.
@@ -124,12 +139,13 @@ def titular(l1, l2, apoyo, acento, w):
             f'<text x="0" y="57" font-size="46" font-weight="700" fill="#fff">{apoyo}</text></g></g></svg>')
 
 
-def componer(aparato, idioma, n, pantalla, estilo, textos):
-    a = APARATOS[aparato]
+def componer(aparato, idioma, n, pantalla, estilo, textos, *, ios=False):
+    a = (APARATOS_IOS if ios else APARATOS)[aparato]
     W, H = a['lienzo']
-    w, h = 1080, 1920
+    w, h = a.get('lienzoBase', (1080, 1920))
     z = W / w
-    cruda = CRUDAS / aparato / idioma / f'{pantalla}.png'
+    fuente = a.get('fuente', aparato)
+    cruda = CRUDAS / fuente / idioma / f'{pantalla}.png'
     iw, ih = Image.open(cruda).size
     ancho, marco = a['ancho'], a['marco']
     alto = ancho * ih / iw
@@ -137,7 +153,7 @@ def componer(aparato, idioma, n, pantalla, estilo, textos):
     giro = GIROS[pantalla]
     izq = (w - ancho) / 2
     uri = cruda.as_uri()
-    rect = json.loads((CRUDAS / aparato / idioma / f'{pantalla}.json').read_text(encoding='utf-8'))
+    rect = json.loads((CRUDAS / fuente / idioma / f'{pantalla}.json').read_text(encoding='utf-8'))
     pop = ''
     if rect and pantalla in DESTACA:
         d = DESTACA[pantalla]
@@ -172,11 +188,11 @@ def componer(aparato, idioma, n, pantalla, estilo, textos):
         f'<img src="{uri}" style="width:100%;display:block"></div>'
         f'<div style="position:absolute;inset:{marco}px;border-radius:{a["radio"] - marco}px;'
         f'background:linear-gradient(115deg,rgba(255,255,255,.10) 0,rgba(255,255,255,.03) 22%,transparent 23%)"></div></div>')
+    destino = (SALIDA_IOS if ios else SALIDA) / idioma / aparato
+    destino.mkdir(parents=True, exist_ok=True)
     html = (f'<style>@font-face{{font-family:O;font-weight:700;src:url({OSWALD.as_uri()})}}</style>'
             f'<div style="position:absolute;left:0;top:0;width:{w}px;height:{h}px;overflow:hidden;transform-origin:0 0;transform:scale({z})">'
             f'{fondo(estilo, w, h, cy)}{aparato_html}{pop}{adorno}{titular(*textos, ACENTO[estilo], w)}</div>')
-    destino = SALIDA / idioma / aparato
-    destino.mkdir(parents=True, exist_ok=True)
     f = destino / f'{n}-{pantalla}.png'
     arte.pintar(html, f, W, H)
     # En JPEG, que Google también admite: pesan una cuarta parte.
@@ -188,10 +204,15 @@ def componer(aparato, idioma, n, pantalla, estilo, textos):
 
 def main():
     filtro = sys.argv[1:]
-    tareas = [(ap, id_, n, p, e, t[id_]) for ap in APARATOS for id_ in ('es', 'en', 'pt')
+    ios = 'ios' in filtro
+    filtro = [x for x in filtro if x != 'ios']
+    aparatos = APARATOS_IOS if ios else APARATOS
+    tareas = [(ap, id_, n, p, e, t[id_]) for ap in aparatos for id_ in ('es', 'en', 'pt')
               for n, (p, e, t) in enumerate(PANTALLAS, 1) if all(x in (ap, id_) or x == f'p:{p}' for x in filtro)]
-    with ThreadPoolExecutor(3) as ex:
-        for f in ex.map(lambda t: componer(*t), tareas):
+    # Los lienzos de App Store son mucho mayores; un renderizado cada vez evita
+    # que Chrome agote sus recursos al componer 48 capturas en paralelo.
+    with ThreadPoolExecutor(1 if ios else 3) as ex:
+        for f in ex.map(lambda t: componer(*t, ios=ios), tareas):
             print(f.relative_to(RAIZ))
 
 
