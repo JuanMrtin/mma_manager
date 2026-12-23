@@ -58,6 +58,8 @@ void main() {
     final e = (await t.runAsync(Cuenta.cargar))!;
     final amigo = EstadoDeCuenta.nueva(20261218, Random(3));
     await _montar(t, const MiPerfilScreen());
+    // Lo de abajo se construye fotograma a fotograma.
+    await t.pumpAndSettle();
     await t.ensureVisible(find.byKey(const Key('canjearDesdePerfil')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('canjearDesdePerfil')));

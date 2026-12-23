@@ -1636,7 +1636,7 @@ extension _Movil on _HomeScreenState {
             '${f.titleWins} ${f.titleWins == 1 ? 'título' : 'títulos'} y ${f.titleDefenses} ${f.titleDefenses == 1 ? 'defensa' : 'defensas'}',
             'Cinturones de tu carrera', color: AppColors.gold),
       // Primero los conseguidos, como en las consolas.
-      RejillaDeLogros([
+      ...filasDeLogros([
         for (final hecho in [true, false])
           for (final def in normales)
             if (m.unlockedAchievements.contains(def['id']) == hecho)
@@ -1653,7 +1653,7 @@ extension _Movil on _HomeScreenState {
         child: Tx('$hechosSecretos de ${secretos.length} encontrados',
             style: AppTheme.body(size: 12.5, color: AppColors.muted)),
       ),
-      RejillaDeLogros([
+      ...filasDeLogros([
         for (final def in secretos)
           InsigniaDeLogro(
             id: def['id'] as String,

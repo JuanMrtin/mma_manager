@@ -12,6 +12,7 @@
 // Nada se anima: se pinta una vez y, con su RepaintBoundary, no se repinta al
 // desplazar la lista.
 import 'dart:math';
+import 'dart:ui' show PointMode;
 
 import 'package:flutter/material.dart';
 
@@ -222,33 +223,33 @@ class _PintaTrama extends CustomPainter {
     switch (trama) {
       case _Trama.red:
         final double paso = s.shortestSide / 7;
-        for (double x = -s.height; x < s.width + s.height; x += paso) {
-          canvas.drawLine(Offset(x, 0), Offset(x + s.height, s.height), p);
-          canvas.drawLine(Offset(x + s.height, 0), Offset(x, s.height), p);
-        }
+        canvas.drawPoints(PointMode.lines, [
+          for (double x = -s.height; x < s.width + s.height; x += paso) ...[
+            Offset(x, 0), Offset(x + s.height, s.height), //
+            Offset(x + s.height, 0), Offset(x, s.height),
+          ],
+        ], p);
       case _Trama.rayas:
         p
           ..style = PaintingStyle.fill
           ..color = color;
         final double ancho = s.width / 14;
+        final Path rayas = Path();
         for (double x = -s.height; x < s.width; x += ancho * 2.4) {
-          canvas.drawPath(
-              Path()
-                ..moveTo(x, s.height)
-                ..lineTo(x + ancho, s.height)
-                ..lineTo(x + ancho + s.height * 0.6, 0)
-                ..lineTo(x + s.height * 0.6, 0)
-                ..close(),
-              p);
+          rayas
+            ..moveTo(x, s.height)
+            ..lineTo(x + ancho, s.height)
+            ..lineTo(x + ancho + s.height * 0.6, 0)
+            ..lineTo(x + s.height * 0.6, 0)
+            ..close();
         }
+        canvas.drawPath(rayas, p);
       case _Trama.rejilla:
         final double paso = s.shortestSide / 6;
-        for (double x = paso / 2; x < s.width; x += paso) {
-          canvas.drawLine(Offset(x, 0), Offset(x, s.height), p);
-        }
-        for (double y = paso / 2; y < s.height; y += paso) {
-          canvas.drawLine(Offset(0, y), Offset(s.width, y), p);
-        }
+        canvas.drawPoints(PointMode.lines, [
+          for (double x = paso / 2; x < s.width; x += paso) ...[Offset(x, 0), Offset(x, s.height)],
+          for (double y = paso / 2; y < s.height; y += paso) ...[Offset(0, y), Offset(s.width, y)],
+        ], p);
         // La flecha que sube, como en una gráfica.
         final Random r = Random(semilla);
         final Path l = Path()..moveTo(0, s.height * 0.85);
@@ -263,27 +264,29 @@ class _PintaTrama extends CustomPainter {
         final Offset centro = Offset(s.width * 0.78, s.height * 0.45);
         const int n = 18;
         final double radio = s.longestSide * 1.2;
+        final Path rayos = Path();
         for (int i = 0; i < n; i += 2) {
           final double a0 = i * 2 * pi / n, a1 = (i + 1) * 2 * pi / n;
-          canvas.drawPath(
-              Path()
-                ..moveTo(centro.dx, centro.dy)
-                ..lineTo(centro.dx + cos(a0) * radio, centro.dy + sin(a0) * radio)
-                ..lineTo(centro.dx + cos(a1) * radio, centro.dy + sin(a1) * radio)
-                ..close(),
-              p);
+          rayos
+            ..moveTo(centro.dx, centro.dy)
+            ..lineTo(centro.dx + cos(a0) * radio, centro.dy + sin(a0) * radio)
+            ..lineTo(centro.dx + cos(a1) * radio, centro.dy + sin(a1) * radio)
+            ..close();
         }
+        canvas.drawPath(rayos, p);
       case _Trama.puntos:
         p
           ..style = PaintingStyle.fill
           ..color = color;
         final double paso = s.shortestSide / 9;
+        final Path puntos = Path();
         for (double y = paso / 2; y < s.height; y += paso) {
           for (double x = paso / 2; x < s.width; x += paso) {
             // Más grandes hacia la derecha: semitono.
-            canvas.drawCircle(Offset(x, y), paso * 0.08 + paso * 0.22 * (x / s.width), p);
+            puntos.addOval(Rect.fromCircle(center: Offset(x, y), radius: paso * 0.08 + paso * 0.22 * (x / s.width)));
           }
         }
+        canvas.drawPath(puntos, p);
       case _Trama.barras:
         p
           ..style = PaintingStyle.fill

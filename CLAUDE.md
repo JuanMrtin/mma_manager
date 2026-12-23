@@ -128,7 +128,8 @@ sistema de fin de carrera, economía, progresión— está en `DATABASE_AUDIT.md
 | `tool/` | `sfx/build_sfx.py` (efectos), `icon/build_icon.py` (icono) |
 | `tool/sim/mundo_largo_test.dart` | La medida fija de una partida larga: tiempo, tamaño y campeones (`ANOS`, `SEMILLA`). Correrla antes y después de tocar el mundo |
 | `lib/theme/sin_tiron.dart` | Las transiciones sin saltos: `SinTiron` no deja avanzar la animación hasta que el primer fotograma de la pantalla nueva está pintado, en los dos sentidos. **Toda ruta con transición propia pasa por él** (`app_transitions.dart`, `phoneRoute`, `_rutaApp`) |
-| `tool/sim/fluidez.dart` | El juego compilado que se recorre solo (pestañas, todas las apps del móvil, Mi perfil, Deportes, entrenador y promotor) y apunta lo que cuesta construir y pintar cada paso. Correrlo sin nada más en marcha, antes y después de tocar algo que se pinte |
+| `lib/widgets/foto_fundida.dart`, `lib/widgets/por_partes.dart` | Para que nada se pinte dos veces: `FotoFundida`, la foto que se desvanece hacia un lado, en una malla con la transparencia puesta (**nada de `ShaderMask`**: era una capa por foto en cada fotograma); `ColumnaPorPartes` construye una página larga en varios fotogramas. El fondo de `FondoMarca` se pinta una vez y se guarda como imagen (`_FondoGuardado`). Apagar algo en una lista: mezclar el color, no `Opacity`. **Convertir en imagen (`toImageSync`) la pantalla que se mueve en una transición se midió y es peor:** 30-65 ms de golpe al empezar, contra 5-10 pintándola |
+| `tool/sim/fluidez.dart` | El juego compilado que se recorre solo (pestañas, todas las apps del móvil, Mi perfil, Deportes, entrenador y promotor) y apunta lo que cuesta construir y pintar cada paso. Correrlo sin nada más en marcha, antes y después de tocar algo que se pinte. En Android: APK `--profile` con `-t` a él, partidas por `python -m http.server 8099 -d test/partidas/v8` y `adb reverse tcp:8099 tcp:8099`; sale por `adb logcat -s flutter`, y un `solo.txt` servido dice qué medir (`dias`, `videos`, `pantallas`). En la web, `tool/sim/web/medir.mjs`. Lo que manda es Android e iOS; la web es para probar: se compila con `--wasm` (cuatro veces más rápida pintando) y `web/_headers` le da su hilo en Netlify |
 | `tool/sim/vivir_sim_test.dart` | Carreras enteras en cualquier deporte, jugadas solas: hasta dónde se llega, de qué se vive y quién llama (`DEPORTE`, `ANOS`, `CARRERAS`, `EDAD`) |
 | `tool/sim/decadas_test.dart`, `perfiles_test.dart`, `rendimiento_test.dart`, `compilado.dart` | Cuarenta años en cualquiera de los cinco modos con el estado del mundo cada diez (`PARTIDA`, `SEMILLA`, `ANOS`, `CADA`, `TRAZA`, `CUENTAS`); los cuatro perfiles comparados; y tiempos y tamaños, en pruebas y con el juego compilado |
 | `test/partidas/v8/` | Partidas de verdad de versiones anteriores. No se regeneran: si cambia el formato, carpeta nueva |
@@ -175,6 +176,7 @@ lo que se gana. Oswald cursiva para titulares y Roboto para el texto.
 - **Arranque:** `lib/arranque.dart`, del emblema de la pantalla nativa al inicio
   (1,75 s, se salta tocando). El emblema nativo y `Emblema` miden lo mismo:
   `kEmblemaDeArranque` y `tool/icon/build_marca.py` van juntos.
+- **Barra de arriba con una cabecera debajo** (`extendBodyBehindAppBar`): `barraSobreCabecera()`, que se vuelve sólida al bajar.
 - **Transición:** el corte (`theme/app_transitions.dart`), para toda
   `MaterialPageRoute`.
 - **Botones:** siempre `CtaButton` y `GhostButton`, nunca `ElevatedButton` suelto. Para elegir de una lista,
@@ -223,7 +225,10 @@ las caídas y, una vez por asalto, una llave o un intercambio muy desigual se ve
 `ResumenAnimado` con `avance` (la frase no destripa) y se cuentan al cerrarlo (`_contarElMinuto`).
 El resumen se pinta con contorno fino, sombra en degradado y texturas de verdad en piel, pantalón y
 guantes (`_Texturas`, `assets/texturas/`, generadas con `tool/imagenes/texturas.py`): que parezca un juego,
-no un dibujo.
+no un dibujo. **El 3D está aparcado** (diciembre de 2026, petición del dueño): `AppPrefs.hay3d` es falso, sus
+imágenes no van en el juego y la opción no sale en Ajustes; cómo volver, en `tool/sprites3d/LEEME.md`.
+Lo pequeño que se pinta a docenas (músculos, sudor, polvo, gotas, confeti) va en una sola malla (`_Malla`) y las cabezas
+son imágenes ya hechas (`_cabezas`): un trazado suelto por hebra era lo que hacía ir a tirones el vídeo en un móvil.
 
 ### Métodos de acción
 - `_postActionChecks()` → **llamar tras toda acción** (también lleva a lo que no se salta de hoy)

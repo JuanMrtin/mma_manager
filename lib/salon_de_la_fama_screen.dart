@@ -70,7 +70,7 @@ class _SalonDeLaFamaScreenState extends State<SalonDeLaFamaScreen> {
     return Scaffold(
       backgroundColor: AppColors.bg,
       extendBodyBehindAppBar: true,
-      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0, scrolledUnderElevation: 0),
+      appBar: barraSobreCabecera(),
       body: c == null
           ? const SizedBox.shrink()
           : c.isEmpty
@@ -322,7 +322,7 @@ class CarreraDelSalonScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.bg,
       extendBodyBehindAppBar: true,
-      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0, scrolledUnderElevation: 0),
+      appBar: barraSobreCabecera(),
       body: ListView(
         key: const Key('fichaDelSalon'),
         padding: const EdgeInsets.only(bottom: 28),

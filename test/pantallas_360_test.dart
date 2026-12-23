@@ -174,6 +174,8 @@ void _pruebas() {
     await t.pump(const Duration(seconds: 1));
     await _sinDesbordes(t, 'menú con Mi perfil');
     await _montar(t, const MiPerfilScreen(key: ValueKey('lleno')));
+    // La página se construye por partes: que acabe.
+    await t.pumpAndSettle();
     await _sinDesbordes(t, 'mi perfil lleno');
     // Cada grupo de logros abierto, y hasta el final.
     for (final (g, _) in kGruposDeLogros) {

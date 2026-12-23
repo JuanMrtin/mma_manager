@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:math';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderSliverFixedExtentBoxAdaptor;
 import 'de_sparring.dart';
@@ -334,6 +336,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
 
   @override
   void dispose() {
+    _guardadoWeb?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     Tutorial.instancia
       ..removeListener(_alCambiarElTutorial)
@@ -352,7 +355,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
   @override
   void didChangeAppLifecycleState(AppLifecycleState estado) {
     if (_enPelea) return;
-    if (estado == AppLifecycleState.paused || estado == AppLifecycleState.detached) {
+    if (estado == AppLifecycleState.paused ||
+        estado == AppLifecycleState.detached ||
+        (kIsWeb && estado == AppLifecycleState.hidden)) {
       widget.manager.pedirGuardadoDelMundo();
       _autoSave();
     }
@@ -535,11 +540,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
   }
 
   /// Guarda automáticamente el estado del juego.
-  Future<void> _autoSave() async {
-    await SaveGame.save(widget.manager);
+  Future<void> _autoSave({bool conCalma = false}) async {
+    _guardadoWeb?.cancel();
+    await SaveGame.save(widget.manager, conCalma: conCalma);
   }
 
   bool _guardadoEnCola = false;
+  Timer? _guardadoWeb;
 
   /// El guardado de cada acción, justo después de pintar su respuesta. Antes
   /// iba delante: pasar la partida a texto retrasaba el fotograma, y cada
@@ -551,7 +558,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _guardadoEnCola = false;
       // Aunque la pantalla ya no esté: la partida sigue siendo la misma.
-      _autoSave();
+      // En el navegador todo va en un hilo: se espera a que dejes de tocar, y
+      // varias acciones seguidas se guardan una vez.
+      if (kIsWeb) {
+        _guardadoWeb?.cancel();
+        _guardadoWeb = Timer(const Duration(milliseconds: 450), () {
+          if (mounted) _autoSave(conCalma: true);
+        });
+      } else {
+        _autoSave(conCalma: true);
+      }
     });
     WidgetsBinding.instance.ensureVisualUpdate();
   }

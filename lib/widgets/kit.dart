@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' show PointMode;
 // Piezas de interfaz del juego. Todo lo que se repite vive aquí para que las
 // pantallas solo digan QUÉ enseñan, nunca cómo se pinta.
 import 'package:flutter/material.dart';
@@ -15,6 +16,7 @@ import '../traduccion/traducir.dart';
 import 'anim.dart';
 import 'desplazar.dart';
 import 'glow_bar.dart';
+import 'foto_fundida.dart';
 import 'imagenes_apps.dart';
 import 'tx.dart';
 // El nombre de cada peso vive en lib/peso.dart (lo usa también Manager).
@@ -93,37 +95,6 @@ class OctaCard extends StatelessWidget {
   }
 }
 
-/// Una foto que se va desvaneciendo [hacia] un lado hasta dejar ver lo que hay
-/// debajo (la tarjeta, el cartel): así no queda una costura entre las dos.
-/// [fuerza] es lo opaca que llega a ser en su lado lleno.
-class FotoFundida extends StatelessWidget {
-  final Widget child;
-  final Alignment hacia;
-  final double fuerza;
-
-  /// Dónde (0-1, desde [hacia]) la foto ya se ve entera.
-  final double lleno;
-  const FotoFundida({super.key, required this.child, this.hacia = Alignment.centerLeft, this.fuerza = 1, this.lleno = 0.85});
-
-  @override
-  Widget build(BuildContext context) {
-    return ShaderMask(
-      blendMode: BlendMode.dstIn,
-      shaderCallback: (r) => LinearGradient(
-        begin: hacia,
-        end: Alignment(-hacia.x, -hacia.y),
-        colors: [
-          Colors.transparent,
-          Colors.black.withValues(alpha: 0.35 * fuerza),
-          Colors.black.withValues(alpha: fuerza),
-        ],
-        stops: [0, lleno * 0.47, lleno],
-      ).createShader(r),
-      child: child,
-    );
-  }
-}
-
 /// Lo de dentro de una tarjeta con la foto detrás, a la derecha: recortada a la
 /// forma de la tarjeta (un punto hacia dentro, para que el filo siga encima) y
 /// fundida hacia la izquierda.
@@ -148,11 +119,10 @@ class FotoEnTarjeta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const List<Desvanecido> haciaElTexto = [(hacia: Alignment.centerLeft, lleno: 0.85)];
     final Widget imagen = ruta != null
-        ? LayoutBuilder(
-            builder: (context, caja) => imagenDeApp(context, ruta!,
-                ancho: caja.maxWidth, alto: caja.maxHeight, alignment: const Alignment(0, -0.5)))
-        : FotoDeEscena(foto ?? Escena.pabellon, clave, color: velo, alignment: const Alignment(0.3, -0.2));
+        ? FotoFundida(ruta!, lados: haciaElTexto, alignment: const Alignment(0, -0.5))
+        : FotoFundida(rutaDeEscena(foto ?? Escena.pabellon, clave), lados: haciaElTexto, velo: velo, alignment: const Alignment(0.3, -0.2));
     return Padding(
       padding: const EdgeInsets.all(1),
       child: ClipPath(
@@ -164,7 +134,7 @@ class FotoEnTarjeta extends StatelessWidget {
               child: FractionallySizedBox(
                 widthFactor: ancho,
                 heightFactor: 1,
-                child: FotoFundida(hacia: Alignment.centerLeft, child: imagen),
+                child: imagen,
               ),
             ),
           ),
@@ -188,14 +158,20 @@ class BandaDeFoto extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       height: alto,
-      child: FotoFundida(
-        hacia: Alignment.bottomCenter,
-        lleno: 0.7,
-        child: FotoDeEscena(foto, clave, alignment: encuadre),
-      ),
+      child: FotoFundida(rutaDeEscena(foto, clave),
+          lados: const [(hacia: Alignment.bottomCenter, lleno: 0.7)], alignment: encuadre),
     );
   }
 }
+
+/// La barra de una pantalla con la cabecera debajo de ella: transparente arriba y
+/// del fondo al bajar, para que lo que se desliza no se monte con la hora ni con
+/// la flecha de volver. Va con `extendBodyBehindAppBar`.
+AppBar barraSobreCabecera() => AppBar(
+      backgroundColor: WidgetStateColor.resolveWith((s) => s.contains(WidgetState.scrolledUnder) ? AppColors.bg : Colors.transparent),
+      elevation: 0,
+      scrolledUnderElevation: 0,
+    );
 
 /// El título de una pantalla sobre su foto: la escena de lo que se hace ahí,
 /// fundida con el fondo por abajo y por la izquierda, donde va el texto.
@@ -223,13 +199,9 @@ class CabeceraConFoto extends StatelessWidget {
           ClipPath(
             clipper: const ShapeBorderClipper(shape: CorteBorder(cut: AppCut.hero)),
             child: FotoFundida(
-              hacia: Alignment.bottomCenter,
-              lleno: 0.6,
-              child: FotoFundida(
-                hacia: Alignment.centerLeft,
-                lleno: 0.75,
-                child: FotoDeEscena(foto, clave, alignment: const Alignment(0.4, -0.3)),
-              ),
+              rutaDeEscena(foto, clave),
+              lados: const [(hacia: Alignment.bottomCenter, lleno: 0.6), (hacia: Alignment.centerLeft, lleno: 0.75)],
+              alignment: const Alignment(0.4, -0.3),
             ),
           ),
           Align(
@@ -1502,9 +1474,9 @@ class _CartelPainter extends CustomPainter {
       ..color = Colors.white.withValues(alpha: 0.045)
       ..strokeWidth = 1.2;
     final double dx = caida * 2;
-    for (double x = -dx; x < w + dx; x += 9) {
-      canvas.drawLine(Offset(x + dx / 2, 0), Offset(x - dx / 2, h), franja);
-    }
+    canvas.drawPoints(PointMode.lines, [
+      for (double x = -dx; x < w + dx; x += 9) ...[Offset(x + dx / 2, 0), Offset(x - dx / 2, h)],
+    ], franja);
     // Los rayos salen de donde se cruzan.
     Marca.rayos(canvas, Offset(medio, h * 0.5), w, Colors.white.withValues(alpha: 0.06), cuantos: 20);
     // Viñeta: los bordes, más hondos.

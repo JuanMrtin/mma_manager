@@ -15,6 +15,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
+import 'dart:typed_data' show Uint16List;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
@@ -64,8 +65,9 @@ class ResumenAnimado extends StatefulWidget {
   /// dibujado: el 3D es la jaula de MMA y sus guantillas.
   static LugarDelVideo lugar = LugarDelVideo.jaula;
 
-  /// Si toca verlo en 3D: lo elegido en Ajustes, y solo en la jaula.
-  static bool get en3d => AppPrefs.peleas3d && lugar == LugarDelVideo.jaula;
+  /// Si toca verlo en 3D (aparcado: [AppPrefs.hay3d]): lo elegido en Ajustes, y
+  /// solo en la jaula.
+  static bool get en3d => AppPrefs.hay3d && AppPrefs.peleas3d && lugar == LugarDelVideo.jaula;
 
   final List<MomentoClave> momentos;
   final String yo;
@@ -438,6 +440,10 @@ class _Huesos {
       _Huesos(cadera, cuello, hombro, cabeza, codoD ?? this.codoD, punoD ?? this.punoD, codoT ?? this.codoT,
           punoT ?? this.punoT, rodillaD ?? this.rodillaD, pieD ?? this.pieD, puntaD ?? this.puntaD,
           rodillaT ?? this.rodillaT, pieT ?? this.pieT, puntaT ?? this.puntaT, arribaCabeza, mira);
+
+  /// Los mismos con la cabeza en [centro], con lo alto hacia [arriba].
+  _Huesos conCabeza(Offset centro, Offset arriba) => _Huesos(cadera, cuello, hombro, centro, codoD, punoD, codoT, punoT,
+      rodillaD, pieD, puntaD, rodillaT, pieT, puntaT, arriba, mira);
 
   /// Hacia dónde mira la cara (perpendicular a lo alto de la cabeza).
   Offset get frente => Offset(-arribaCabeza.dy, arribaCabeza.dx) * (mira >= 0 ? 1 : -1);
@@ -2600,6 +2606,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
       Sprites3d._recortar(const {});
     } else {
       Sprites3d.soltar();
+      _Escena._soltarCabezas();
     }
     _c.dispose();
     super.dispose();
@@ -3147,6 +3154,9 @@ class _Aspecto {
   final bool coliflor;
   final bool arbitro;
 
+  /// Todo lo que se ve de su cabeza: dos con la misma son la misma imagen.
+  late final Object clave = (esquina, piel, pelo, peinado, barba, coliflor, arbitro);
+
   _Aspecto._(this.esquina, this.piel, this.pelo, this.peinado, this.barba,
       {this.tatuajeHombro = false,
       this.tatuajeAntebrazo = false,
@@ -3330,6 +3340,136 @@ class _Fotograma {
   });
 }
 
+/// Lo pequeño que se pinta a docenas (los trazos de los músculos y del sudor,
+/// las motas, las gotas, el confeti), junto en una sola malla de triángulos.
+///
+/// Un fotograma eran unas mil órdenes sueltas (620 trazados): en un móvil de
+/// verdad el vídeo no llegaba ni a 30 por segundo (diciembre de 2026). Cada
+/// punta lleva su color, y el borde se funde a transparente: sale igual de
+/// suave que un trazado, en una orden por capa.
+class _Malla {
+  _Malla._();
+  static Float32List _xy = Float32List(1 << 13);
+  static Int32List _col = Int32List(1 << 12);
+  static Uint16List _idx = Uint16List(1 << 14);
+  static int _nv = 0, _ni = 0;
+
+  /// Con ella abierta, [_Escena._trazo] va a la malla y no al lienzo.
+  static bool abierta = false;
+
+  static final Paint _pincel = Paint();
+
+  static void abrir() => abierta = true;
+
+  /// Pinta lo juntado y la deja vacía (y cerrada).
+  static void volcar(Canvas c) {
+    abierta = false;
+    _pintar(c);
+  }
+
+  static void _pintar(Canvas c) {
+    if (_ni > 0) {
+      final ui.Vertices v = ui.Vertices.raw(ui.VertexMode.triangles, Float32List.sublistView(_xy, 0, _nv * 2),
+          colors: Int32List.sublistView(_col, 0, _nv), indices: Uint16List.sublistView(_idx, 0, _ni));
+      c.drawVertices(v, BlendMode.dst, _pincel);
+      v.dispose();
+    }
+    _nv = 0;
+    _ni = 0;
+  }
+
+  static void _hueco(int v, int i) {
+    if ((_nv + v) * 2 > _xy.length) {
+      _xy = Float32List(_xy.length * 2)..setAll(0, _xy);
+      _col = Int32List(_col.length * 2)..setAll(0, _col);
+    }
+    if (_ni + i > _idx.length) _idx = Uint16List(_idx.length * 2)..setAll(0, _idx);
+  }
+
+  static int _punta(double x, double y, int color) {
+    _xy[_nv * 2] = x;
+    _xy[_nv * 2 + 1] = y;
+    _col[_nv] = color;
+    return _nv++;
+  }
+
+  static void _tri(int a, int b, int c) {
+    _idx[_ni] = a;
+    _idx[_ni + 1] = b;
+    _idx[_ni + 2] = c;
+    _ni += 3;
+  }
+
+  static int _argb(Color c, [double fuerza = 1]) => c.withValues(alpha: c.a * fuerza).toARGB32();
+
+  /// Un trazo de pincel de [a] a [b] con el paso en [k] (el control de la
+  /// curva): grueso en medio y afilado en las puntas. [f], lo que se funde el borde.
+  static void lente(Offset a, Offset k, Offset b, double grueso, Color color, {double f = 0.0012}) {
+    final double dx = b.dx - a.dx, dy = b.dy - a.dy, l = sqrt(dx * dx + dy * dy);
+    if (l < 1e-6) return;
+    final double nx = -dy / l, ny = dx / l;
+    const int tramos = 6;
+    if (_nv > 60000) return;
+    _hueco((tramos + 1) * 4, tramos * 18);
+    final int base = _nv, nada = _argb(color, 0), lleno = _argb(color);
+    for (int i = 0; i <= tramos; i++) {
+      final double t = i / tramos, u = 1 - t;
+      final double x = u * u * a.dx + 2 * u * t * k.dx + t * t * b.dx, y = u * u * a.dy + 2 * u * t * k.dy + t * t * b.dy;
+      final double w = 2 * u * t * grueso, dentro = max(0, w - f / 2), fuera = w + f / 2;
+      final double fuerza = w / (f * 0.6);
+      final int color = fuerza >= 1 ? lleno : _argb(_deInt(lleno), fuerza);
+      _punta(x - nx * fuera, y - ny * fuera, nada);
+      _punta(x - nx * dentro, y - ny * dentro, color);
+      _punta(x + nx * dentro, y + ny * dentro, color);
+      _punta(x + nx * fuera, y + ny * fuera, nada);
+    }
+    for (int i = 0; i < tramos; i++) {
+      final int p = base + i * 4;
+      for (int j = 0; j < 3; j++) {
+        _tri(p + j, p + j + 1, p + j + 4);
+        _tri(p + j + 1, p + j + 5, p + j + 4);
+      }
+    }
+  }
+
+  static Color _deInt(int c) => Color(c);
+
+  static final List<(double, double)> _rueda = [for (int i = 0; i < 8; i++) (cos(i * pi / 4), sin(i * pi / 4))];
+
+  /// Un punto de radio [r] con el borde fundido.
+  static void disco(double x, double y, double r, Color color, double f) {
+    if (_nv > 60000) return;
+    _hueco(17, 72);
+    final int nada = _argb(color, 0), lleno = _argb(color);
+    final int centro = _punta(x, y, lleno);
+    final double dentro = max(0, r - f / 2), fuera = r + f / 2;
+    for (final (double cx, double cy) in _rueda) {
+      _punta(x + cx * dentro, y + cy * dentro, lleno);
+      _punta(x + cx * fuera, y + cy * fuera, nada);
+    }
+    for (int i = 0; i < 8; i++) {
+      final int p = centro + 1 + i * 2, q = centro + 1 + ((i + 1) % 8) * 2;
+      _tri(centro, p, q);
+      _tri(p, p + 1, q);
+      _tri(p + 1, q + 1, q);
+    }
+  }
+
+  /// Un rectángulo de [w] por [h] girado [giro] alrededor de su centro.
+  static void papel(double x, double y, double w, double h, double giro, Color color) {
+    if (_nv > 60000) return;
+    _hueco(4, 6);
+    final double c = cos(giro), s = sin(giro), ax = c * w / 2, ay = s * w / 2, bx = -s * h / 2, by = c * h / 2;
+    final int k = color.toARGB32();
+    final int p = _punta(x - ax - bx, y - ay - by, k);
+    _punta(x + ax - bx, y + ay - by, k);
+    _punta(x + ax + bx, y + ay + by, k);
+    _punta(x - ax + bx, y - ay + by, k);
+    _tri(p, p + 1, p + 2);
+    _tri(p, p + 2, p + 3);
+  }
+}
+
 // Los difuminados con MaskFilter eran lo más caro de pintar del resumen: cada
 // uno pide a la tarjeta gráfica una pasada aparte, y un luchador llevaba una
 // docena. Medido en el emulador (diciembre de 2026): de 70-130 ms por
@@ -3385,6 +3525,8 @@ class _Escena extends CustomPainter {
   void paint(Canvas canvas, Size s) {
     _ultimaEscena = s;
     final double u = _unidad(s);
+    // En una tableta, algo menos que lo justo: son sesenta y no se nota.
+    _pixelesDeCabeza = min(900, u * _densidad() * _zoomMaximo);
     final double sueloEnPantalla = _sueloDe(s);
     // Paralaje: el pabellón se mueve menos que la jaula cuando la cámara se
     // desplaza, y el público de delante, más.
@@ -3510,6 +3652,24 @@ class _Escena extends CustomPainter {
     if (f.cortinilla >= 0) _pasaLaCortinilla(canvas, s, f.cortinilla);
   }
 
+  /// La del pantalón mide unos píxeles: una imagen hecha una vez, y no doce
+  /// trazados en cada fotograma.
+  static ui.Image? _emblema;
+  static void _emblemaDelCalzon(Canvas c, Offset p, double r) {
+    const double lado = 48;
+    final ui.Image im = _emblema ??= () {
+      final ui.PictureRecorder g = ui.PictureRecorder();
+      jaulaDeOro(Canvas(g), const Offset(lado / 2, lado / 2), lado / 2.4);
+      final ui.Picture d = g.endRecording();
+      final ui.Image i = d.toImageSync(lado.toInt(), lado.toInt());
+      d.dispose();
+      return i;
+    }();
+    c.drawImageRect(im, const Rect.fromLTWH(0, 0, lado, lado), Rect.fromCircle(center: p, radius: r * 1.2), _imagenMedia);
+  }
+
+  static final Paint _imagenMedia = Paint()..filterQuality = FilterQuality.medium;
+
   /// La jaula de oro del emblema de la marca, en pequeño.
   static void jaulaDeOro(Canvas canvas, Offset c, double r) {
     final Rect caja = Rect.fromCircle(center: c, radius: r);
@@ -3589,6 +3749,39 @@ class _Escena extends CustomPainter {
           stops: const [0, 0.4],
         ).createShader(zona),
     );
+    // Las siluetas no cambian: una imagen, que se corre con la cámara.
+    final ui.Image im = _siluetas(s);
+    canvas.drawImageRect(im, Rect.fromLTWH(0, 0, im.width.toDouble(), im.height.toDouble()),
+        Rect.fromLTWH(par.dx - _margenPublico, arriba - _margenPublico, s.width + 2 * _margenPublico, _altoPublico(s)),
+        _imagenSuave);
+  }
+
+  static ui.Image? _publico;
+  static Size _publicoDe = Size.zero;
+  static const double _margenPublico = 60;
+  static double _altoPublico(Size s) => _margenPublico + s.width * 0.42;
+
+  static ui.Image _siluetas(Size s) {
+    final ui.Image? hecha = _publico;
+    if (hecha != null && (_publicoDe.width - s.width).abs() < 1) return hecha;
+    // Tan cerca de la cámara van fuera de foco: a menos resolución no se nota.
+    final double k = min(2, _densidad());
+    final ui.PictureRecorder grabadora = ui.PictureRecorder();
+    final Canvas canvas = Canvas(grabadora)
+      ..scale(k)
+      ..translate(_margenPublico, _margenPublico);
+    _pintarSiluetas(canvas, s);
+    final ui.Picture dibujo = grabadora.endRecording();
+    final ui.Image imagen =
+        dibujo.toImageSync(((s.width + 2 * _margenPublico) * k).ceil(), (_altoPublico(s) * k).ceil());
+    dibujo.dispose();
+    _publico?.dispose();
+    _publico = imagen;
+    _publicoDe = s;
+    return imagen;
+  }
+
+  static void _pintarSiluetas(Canvas canvas, Size s) {
     final Random rnd = Random(23);
     const Color silueta = Color(0xFF080306);
     // Tan cerca de la cámara, fuera de foco.
@@ -3610,8 +3803,8 @@ class _Escena extends CustomPainter {
       ..strokeCap = StrokeCap.round;
     for (int i = 0; i < 9; i++) {
       final double radio = s.width * (0.05 + rnd.nextDouble() * 0.024);
-      final double x = s.width * (-0.06 + i * 0.145) + (rnd.nextDouble() - 0.5) * 18 + par.dx;
-      final double y = arriba + radio * (1.0 + rnd.nextDouble() * 1.0);
+      final double x = s.width * (-0.06 + i * 0.145) + (rnd.nextDouble() - 0.5) * 18;
+      final double y = radio * (1.0 + rnd.nextDouble() * 1.0);
       final bool movil = rnd.nextDouble() < 0.32;
       final double lado = rnd.nextBool() ? 1 : -1;
       final Offset cabeza = Offset(x, y);
@@ -3658,6 +3851,7 @@ class _Escena extends CustomPainter {
 
   /// Prepara las imágenes de lo que no se mueve para una escena de este tamaño.
   static void prepararLoQuieto(Size s) {
+    _siluetas(s);
     if (_elPabellonVale(s) && _lugarDeLaImagen == ResumenAnimado.lugar && (_jaulaDe - _unidad(s)).abs() < 0.5) return;
     _lasGradas(s);
     _elPabellon(s);
@@ -3835,10 +4029,6 @@ class _Escena extends CustomPainter {
     final double w = s.width, h = s.height;
     // Los flashes de los móviles; en lo gordo, más.
     final Random flashes = Random(11);
-    final Paint flash = Paint();
-    final Paint aro = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1;
     for (int i = 0; i < 46; i++) {
       final Offset p = Offset(flashes.nextDouble() * w, h * (0.13 + flashes.nextDouble() * 0.34));
       final double frecuencia = 0.35 + flashes.nextDouble() * 0.9, fase = flashes.nextDouble();
@@ -3846,10 +4036,10 @@ class _Escena extends CustomPainter {
       if (ciclo > 0.05 + 0.05 * f.bullicio) continue;
       final double a = 1 - ciclo / (0.05 + 0.05 * f.bullicio);
       // Desenfocado, el flash es un círculo de luz con el borde marcado.
-      canvas.drawCircle(p, 6.5, flash..color = Colors.white.withValues(alpha: 0.16 * a));
-      canvas.drawCircle(p, 6.5, aro..color = Colors.white.withValues(alpha: 0.12 * a));
-      canvas.drawCircle(p, 1.8, flash..color = Colors.white.withValues(alpha: 0.9 * a));
+      _Malla.disco(p.dx, p.dy, 6.8, Colors.white.withValues(alpha: 0.18 * a), 1.2);
+      _Malla.disco(p.dx, p.dy, 1.8, Colors.white.withValues(alpha: 0.9 * a), 0.7);
     }
+    _Malla.volcar(canvas);
     // La marca corriendo por el anillo de pantallas.
     final double yLed = h * 0.5, alto = max(6.0, h * 0.02);
     final double paso = alto * 2.3;
@@ -3869,7 +4059,6 @@ class _Escena extends CustomPainter {
     // El polvo que flota en la luz.
     final double yFoco = h * 0.05;
     final Random motas = Random(5);
-    final Paint mota = Paint();
     final double altoPolvo = max(1.0, suelo - yFoco - 30);
     for (int i = 0; i < 40; i++) {
       final double x0 = motas.nextDouble() * w, y0 = motas.nextDouble();
@@ -3877,9 +4066,9 @@ class _Escena extends CustomPainter {
       final double y = yFoco + 30 + (y0 * altoPolvo - f.seg * vel) % altoPolvo;
       final double x = x0 + sin(f.seg * 0.5 + fase) * 7;
       final double cerca = 1 - ((x - w / 2).abs() / (w * 0.5)).clamp(0.0, 1.0);
-      mota.color = Marca.oroClaro.withValues(alpha: 0.08 + 0.26 * cerca);
-      canvas.drawCircle(Offset(x, y), tam, mota);
+      _Malla.disco(x, y, tam, Marca.oroClaro.withValues(alpha: 0.08 + 0.26 * cerca), 0.6);
     }
+    _Malla.volcar(canvas);
   }
 
   // ── La lona y la reja ──
@@ -4550,8 +4739,9 @@ class _Escena extends CustomPainter {
     final Offset d = b - a;
     final double l = d.distance;
     if (l < 1e-6) return;
-    final Offset n = Offset(-d.dy, d.dx) / l * grueso;
     final Offset k = m * 2 - (a + b) / 2;
+    if (_Malla.abierta) return _Malla.lente(a, k, b, grueso, color);
+    final Offset n = Offset(-d.dy, d.dx) / l * grueso;
     c.drawPath(
         Path()
           ..moveTo(a.dx, a.dy)
@@ -4583,7 +4773,11 @@ class _Escena extends CustomPainter {
 
   /// El color en sombra: más oscuro, más saturado y un poco hacia el rojo,
   /// como la piel de verdad (no hacia el gris).
-  static Color _enSombra(Color c) {
+  static Color _enSombra(Color c) => _sombras[c] ??= _haciaLaSombra(c);
+  static final Map<Color, Color> _sombras = {};
+
+  static Color _haciaLaSombra(Color c) {
+    if (_sombras.length > 400) _sombras.clear();
     final HSLColor h = HSLColor.fromColor(c);
     return h
         .withHue((h.hue - 7) % 360)
@@ -4690,9 +4884,12 @@ class _Escena extends CustomPainter {
       c.save();
       c.clipPath(soloBorde);
     }
+    // Todas las piezas en un trazado (van en el mismo sentido: sin agujeros).
+    final Path contorno = Path();
     for (final (_, b) in piezas) {
-      c.drawPath(b.shift(_alContorno), borde);
+      contorno.addPath(b, _alContorno);
     }
+    c.drawPath(contorno, borde);
     if (soloBorde != null) c.restore();
     final Path u = Path();
     for (final (f, _) in piezas) {
@@ -4702,7 +4899,11 @@ class _Escena extends CustomPainter {
     c.clipPath(u);
     _sombrear(c, u, color, fondo: fondo, brillo: brillo);
     if (material != null) _Texturas.pintar(c, material, u.getBounds().topLeft);
-    dentro?.call(u);
+    if (dentro != null) {
+      _Malla.abrir();
+      dentro(u);
+      _Malla.volcar(c);
+    }
     c.drawPaint(_caida);
     c.restore();
   }
@@ -4882,7 +5083,7 @@ class _Escena extends CustomPainter {
         c.drawLine(b + n * 0.08, b - n * 0.08, Paint()
           ..color = luz
           ..strokeWidth = 0.008);
-        if (!lejos) jaulaDeOro(c, en(h.cadera, bajo, 0.55, 0.045), 0.008);
+        if (!lejos) _emblemaDelCalzon(c, en(h.cadera, bajo, 0.55, 0.045), 0.008);
       });
       c.restore();
     }
@@ -5062,7 +5263,9 @@ class _Escena extends CustomPainter {
       final double l = fT.dx * _haciaLaLuz.dx + fT.dy * _haciaLaLuz.dy >= 0 ? 1 : -1;
       _pincel(c, t(0.85, 0.07 * l), t(0.55, 0.074 * l), 0.008, Colors.white.withValues(alpha: 0.2),
           comba: 0.006 * l * mira);
-      // La cintura del pantalón, sombreada igual que el tronco.
+      // La cintura del pantalón, sombreada igual que el tronco (por encima de
+      // los músculos).
+      _Malla.volcar(c);
       c.save();
       c.clipPath(Path()
         ..addPolygon([
@@ -5192,13 +5395,63 @@ class _Escena extends CustomPainter {
   /// persona mide unas siete cabezas y media; con la grande parecía un muñeco.
   static const double _escalaCabeza = 0.86;
 
+  /// Los píxeles que mide una altura de luchador donde más cerca se ve: a ese
+  /// tamaño se hacen las cabezas. Lo pone quien pinta.
+  static double _pixelesDeCabeza = 700;
+
+  /// Las cabezas ya hechas, la última usada al final. Una cabeza son unos
+  /// doscientos trazados (el pelo y la barba, hebra a hebra) y no se dobla:
+  /// se hace una vez por cada gesto e inclinación y luego solo se coloca.
+  static final Map<Object, ui.Image> _cabezas = {};
+  static const int _topeDeCabezas = 64;
+
+  static void _soltarCabezas() {
+    for (final ui.Image im in _cabezas.values) {
+      im.dispose();
+    }
+    _cabezas.clear();
+  }
+
+  /// Lo que ocupa una cabeza con su pelo, su coleta y su barba, y cada cuánto
+  /// giro se hace otra (la luz viene siempre del mismo lado).
+  static const double _radioDeCabeza = 0.17, _giroDeCabeza = pi / 18;
+
   void _cabeza(Canvas c, _Huesos h, _Aspecto a, double duele) {
-    final Offset base = h.cabeza - h.arribaCabeza * (_rCabeza * 0.9);
+    final double giro = atan2(h.arribaCabeza.dx, -h.arribaCabeza.dy);
+    final int k = (giro / _giroDeCabeza).round();
+    // Cuanto más cerca de la lona, más oscura (_caida).
+    final int nivel = (h.cabeza.dy / 0.12).round().clamp(-8, 0);
+    final int gesto = (duele.clamp(0.0, 1.0) * 6).round();
+    final bool derecha = h.mira >= 0;
+    final double px = _pixelesDeCabeza;
+    final Object clave = (a.clave, k, nivel, gesto, derecha, px.round());
+    final int lado = (2 * _radioDeCabeza * px).ceil();
+    final ui.Image im = _cabezas.remove(clave) ??
+        () {
+          final double g = k * _giroDeCabeza;
+          final Offset arriba = Offset(sin(g), -cos(g)), centro = Offset(0, nivel * 0.12);
+          final ui.PictureRecorder grabadora = ui.PictureRecorder();
+          final Canvas cc = Canvas(grabadora)
+            ..scale(px)
+            ..translate(_radioDeCabeza - centro.dx, _radioDeCabeza - centro.dy);
+          final Offset base = centro - arriba * (_rCabeza * 0.9);
+          cc
+            ..translate(base.dx, base.dy)
+            ..scale(_escalaCabeza)
+            ..translate(-base.dx, -base.dy);
+          _cabezaEntera(cc, h.conCabeza(centro, arriba), a, gesto / 6);
+          final ui.Picture dibujo = grabadora.endRecording();
+          final ui.Image hecha = dibujo.toImageSync(lado, lado);
+          dibujo.dispose();
+          return hecha;
+        }();
+    _cabezas[clave] = im;
+    if (_cabezas.length > _topeDeCabezas) _cabezas.remove(_cabezas.keys.first)!.dispose();
     c.save();
-    c.translate(base.dx, base.dy);
-    c.scale(_escalaCabeza);
-    c.translate(-base.dx, -base.dy);
-    _cabezaEntera(c, h, a, duele);
+    c.translate(h.cabeza.dx, h.cabeza.dy);
+    c.rotate(giro - k * _giroDeCabeza);
+    c.drawImageRect(im, Rect.fromLTWH(0, 0, 2 * _radioDeCabeza * px, 2 * _radioDeCabeza * px),
+        const Rect.fromLTWH(-_radioDeCabeza, -_radioDeCabeza, 2 * _radioDeCabeza, 2 * _radioDeCabeza), _imagenMedia);
     c.restore();
   }
 
@@ -5798,15 +6051,11 @@ class _Escena extends CustomPainter {
       final Offset p = e.donde + v * tt + Offset(0, 1.6 * tt * tt);
       final double gota = 0.0025 + 0.005 * r.nextDouble() * r.nextDouble();
       final double alfa = (0.55 + 0.4 * r.nextDouble()) * vivo;
-      c.drawLine(
-          p - v * 0.03,
-          p,
-          Paint()
-            ..color = const Color(0xFFEAF2F8).withValues(alpha: alfa * 0.35)
-            ..strokeWidth = gota * 1.2
-            ..strokeCap = StrokeCap.round);
-      c.drawCircle(p, gota, Paint()..color = const Color(0xFFF2F7FA).withValues(alpha: alfa));
+      final Offset cola = p - v * 0.03;
+      _Malla.lente(cola, (cola + p) / 2, p, gota * 1.3, const Color(0xFFEAF2F8).withValues(alpha: alfa * 0.4));
+      _Malla.disco(p.dx, p.dy, gota, const Color(0xFFF2F7FA).withValues(alpha: alfa), 0.0014);
     }
+    _Malla.volcar(c);
   }
 
   void _polvo(Canvas c, _Efecto e) {
@@ -5819,8 +6068,9 @@ class _Escena extends CustomPainter {
       final double lado = r.nextBool() ? 1 : -1;
       final Offset p = e.donde +
           Offset(lado * (0.1 + r.nextDouble() * 0.5) * sale * e.fuerza, -(0.04 + r.nextDouble() * 0.22) * sale);
-      c.drawCircle(p, 0.004 + 0.006 * r.nextDouble(), Paint()..color = AppColors.silver.withValues(alpha: 0.3 * vivo));
+      _Malla.disco(p.dx, p.dy, 0.004 + 0.006 * r.nextDouble(), AppColors.silver.withValues(alpha: 0.3 * vivo), 0.002);
     }
+    _Malla.volcar(c);
     // El golpe seco contra la lona: una raya que se abre.
     c.drawLine(
       e.donde - Offset(0.3 * e.fuerza * sale, 0),
@@ -5834,7 +6084,6 @@ class _Escena extends CustomPainter {
   void _confeti(Canvas canvas, Size s) {
     final Random r = Random(3);
     final List<Color> colores = [Marca.oro, Marca.oroClaro, f.colorConfeti, Marca.brasa];
-    final Paint p = Paint();
     for (int i = 0; i < 70; i++) {
       final double x0 = r.nextDouble() * s.width, y0 = -10 - r.nextDouble() * s.height * 0.7;
       final double cae = s.height * (0.28 + r.nextDouble() * 0.3);
@@ -5842,15 +6091,11 @@ class _Escena extends CustomPainter {
       final double y = y0 + f.confeti * cae;
       if (y > s.height + 10) continue;
       final double x = x0 + sin(f.confeti * 3 + fase) * vaiven;
-      canvas.save();
-      canvas.translate(x, y);
-      canvas.rotate(fase + f.confeti * giro);
       // Gira sobre sí mismo: se estrecha y se ensancha.
-      canvas.scale(1, cos(f.confeti * giro * 1.3 + fase).abs() * 0.8 + 0.2);
-      p.color = colores[i % colores.length];
-      canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: 7, height: 3.5), p);
-      canvas.restore();
+      final double ancho = cos(f.confeti * giro * 1.3 + fase).abs() * 0.8 + 0.2;
+      _Malla.papel(x, y, 7, 3.5 * ancho, fase + f.confeti * giro, colores[i % colores.length]);
     }
+    _Malla.volcar(canvas);
   }
 
   @override
@@ -5933,6 +6178,7 @@ class _Retrato extends CustomPainter {
       colorConfeti: Colors.transparent, bullicio: 0,
     ));
     final double u = s.height / 1.04;
+    _Escena._pixelesDeCabeza = u * _Escena._densidad();
     canvas.save();
     canvas.translate(s.width / 2, s.height * 0.96);
     canvas.scale(u);

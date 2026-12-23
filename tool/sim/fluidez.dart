@@ -8,11 +8,16 @@
 //
 // Sin nada más corriendo a la vez. Por paso: el peor fotograma al abrir y, al
 // deslizar, el del 95 % y el peor (construir / pintar, en ms).
+//
+// En el navegador: tool/sim/web/medir.mjs. En Android: --target-platform
+// android-x64 y servir las partidas (soporte_io.dart). SOLO=dias,videos,pantallas
+// (o solo.txt en lo que se sirve, sin volver a compilar) mide solo eso.
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
+import 'dart:math' show max;
 import 'dart:ui';
 
+import 'package:archive/archive.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -30,10 +35,16 @@ import 'package:mma_manager/phone/phone_hub_screen.dart';
 import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/tutorial.dart';
+import 'package:mma_manager/firma.dart';
+import 'package:mma_manager/momentos.dart';
+import 'package:mma_manager/widgets/kit.dart';
+import 'package:mma_manager/widgets/resumen_animado.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const String _salida = String.fromEnvironment('SALIDA');
-const String _raiz = String.fromEnvironment('RAIZ');
+import 'soporte_io.dart' if (dart.library.js_interop) 'soporte_web.dart';
+
+String _solo = '';
+bool _mide(String que) => _solo.isEmpty || _solo.split(',').contains(que);
 
 final StringBuffer _out = StringBuffer();
 final List<FrameTiming> _t = [];
@@ -59,14 +70,16 @@ Future<void> main() async {
   await _pausa(1200);
   try {
     AppPrefs.tutorialVisto = true;
+    AppPrefs.peleas3d = false;
+    _solo = await queMedir();
     await _todo();
     _calentando = false;
     await _todo();
   } catch (e, s) {
     _out.writeln('FALLO $e\n$s');
   }
-  File(_salida).writeAsStringSync('$_out');
-  exit(0);
+  escribe('$_out');
+  cierra();
 }
 
 /// La primera vez que sale algo, Windows compila sus sombreadores (200-400 ms
@@ -77,7 +90,7 @@ Future<void> _pausa(int ms) => Future<void>.delayed(Duration(milliseconds: ms));
 
 Future<Manager> _partida(String cual) async {
   sembrarAzar(1);
-  final guardado = jsonDecode(utf8.decode(gzip.decode(File('$_raiz/test/partidas/v8/$cual.json.gz').readAsBytesSync()))) as Map;
+  final guardado = jsonDecode(utf8.decode(const GZipDecoder().decodeBytes(await leerPartida(cual)))) as Map;
   // ignore: invalid_use_of_visible_for_testing_member
   SharedPreferences.setMockInitialValues(guardado.cast<String, Object>());
   return (await SaveGame.load())!
@@ -96,10 +109,17 @@ Future<void> _paso(String nombre, FutureOr<void> Function() que, {int espera = 7
   }
   await _pausa(180);
   _t.clear();
-  final sw = Stopwatch()..start();
+  // Lo más que la pantalla ha estado sin hacer caso a nadie (guardar, calcular...).
+  final reloj = Stopwatch()..start();
+  int antes = 0, atasco = 0;
+  final pulso = Timer.periodic(const Duration(milliseconds: 4), (_) {
+    final int ahora = reloj.elapsedMilliseconds;
+    atasco = max(atasco, ahora - antes);
+    antes = ahora;
+  });
   await que();
-  final int sincrono = sw.elapsedMilliseconds;
   await _pausa(espera);
+  pulso.cancel();
   final l = [..._t];
   if (l.isEmpty) {
     _out.writeln('${nombre.padRight(34)} sin fotogramas');
@@ -107,9 +127,15 @@ Future<void> _paso(String nombre, FutureOr<void> Function() que, {int espera = 7
   }
   Duration peor(Duration Function(FrameTiming) f) => l.map(f).reduce((a, b) => a > b ? a : b);
   Duration p95(Duration Function(FrameTiming) f) => (l.map(f).toList()..sort())[l.length * 95 ~/ 100];
+  Duration medio(Duration Function(FrameTiming) f) => (l.map(f).toList()..sort())[l.length ~/ 2];
+  // Los que no llegan a su hora: uno suelto cerca de 17 suele ser la espera a la
+  // pantalla (sobre todo en el emulador); lo que cuenta es la mediana y cuántos.
+  final int largos = l.where((x) => x.buildDuration.inMilliseconds > 14 || x.rasterDuration.inMilliseconds > 14).length;
   _out.writeln('${nombre.padRight(34)} n ${'${l.length}'.padLeft(3)} | construir p95 ${_ms(p95((x) => x.buildDuration)).padLeft(5)} peor ${_ms(peor((x) => x.buildDuration)).padLeft(6)}'
-      ' | pintar p95 ${_ms(p95((x) => x.rasterDuration)).padLeft(5)} peor ${_ms(peor((x) => x.rasterDuration)).padLeft(6)}${sincrono > 40 && espera == 700 ? ' | toque $sincrono' : ''}');
-  File(_salida).writeAsStringSync('$_out');
+      ' | pintar p95 ${_ms(p95((x) => x.rasterDuration)).padLeft(5)} peor ${_ms(peor((x) => x.rasterDuration)).padLeft(6)} | medio ${_ms(medio((x) => x.buildDuration)).padLeft(4)} / ${_ms(medio((x) => x.rasterDuration)).padLeft(4)}${largos > 0 ? ' | largos $largos' : ''}${atasco > 24 ? ' | atasco $atasco' : ''}');
+  // Con «cortas», fotograma a fotograma: construir/pintar.
+  if (_solo.contains('cortas')) _out.writeln('    ${[for (final x in l) '${x.buildDuration.inMilliseconds}/${x.rasterDuration.inMilliseconds}'].join(' ')}');
+  escribe('$_out');
 }
 
 void _busca(Element raiz, bool Function(Element) f) {
@@ -164,7 +190,7 @@ Future<void> _pestanas(String de) async {
   }
 }
 
-Future<void> _movil(String de) async {
+Future<void> _movil(String de, {Set<String>? solo}) async {
   await _paso('$de móvil', () => _toca(const Key('botonMovil')));
   PhoneHubScreen? hub;
   Element? dentro;
@@ -192,6 +218,7 @@ Future<void> _movil(String de) async {
   }
 
   for (final a in hub!.apps) {
+    if (solo != null && !solo.contains(a.id)) continue;
     await _paso('$de app ${a.id}', () => PhoneHubScreen.abrirApp(ahi(), a.id));
     await _desliza('$de app ${a.id}');
     await _paso('$de app ${a.id} · volver', () => nav!.popUntil((r) => r.isFirst), espera: 450);
@@ -207,7 +234,103 @@ Future<void> _suelta(String nombre, Widget w) async {
   await _paso('$nombre · volver', () => _nav.currentState!.popUntil((r) => r.isFirst));
 }
 
+/// Los días: tocar «Avanzar 2 días» y lo que tarda en verse la respuesta y en
+/// quedar todo guardado, peleando y entrenando.
+Future<void> _dias() async {
+  for (final cual in const ['campeon', 'entrenador']) {
+    final m = await _partida(cual);
+    _casa.value = HomeScreen(key: ValueKey('d$cual$_calentando'), manager: m);
+    await _pausa(1500);
+    _nav.currentState!.popUntil((r) => r.isFirst);
+    for (int i = 0; i < (_calentando ? 3 : 32); i++) {
+      m
+        ..pendingEvent = null
+        ..currentOffer = null
+        ..currentLeagueOffer = null
+        ..injuredWeeks = 0
+        ..scheduledFight = null
+        ..money = m.money < 0 ? 50000 : m.money;
+      m.historias.abiertas.clear();
+      if (m.selectedTrainSkills.isEmpty) m.selectedTrainSkills.add('boxing');
+      _nav.currentState!.popUntil((r) => r.isFirst);
+      Tutorial.instancia.pestanaPedida.value = 0;
+      // Lo que se acaba de quitar (una oferta, un suceso), también de la pantalla.
+      _repinta();
+      await _pausa(_calentando ? 250 : 400);
+      final String antes = '${m.year}-${m.month}-${m.week}';
+      if (!_hayBoton('Avanzar 2 días')) {
+        _out.writeln('  sin botón ($antes)');
+        m.advanceWeek();
+        continue;
+      }
+      await _paso('$cual día $antes', () => _tocaBoton('Avanzar 2 días'), espera: 600);
+      if ('${m.year}-${m.month}-${m.week}' == antes && !_calentando) _out.writeln('  no avanzó');
+    }
+  }
+}
+
+void _repinta() => _busca(_raizDelArbol, (e) {
+      if (e.widget is! HomeScreen) return false;
+      e.markNeedsBuild();
+      return true;
+    });
+
+VoidCallback? _boton(String label) {
+  VoidCallback? r;
+  _busca(_raizDelArbol, (e) {
+    if (e.widget case CtaButton(label: final l, onPressed: final f?) when l == label) r ??= f;
+    return r != null;
+  });
+  return r;
+}
+
+bool _hayBoton(String label) => _boton(label) != null;
+
+/// Sin pasar por el dedo: el botón puede estar más abajo de lo que se ve.
+void _tocaBoton(String label) => _boton(label)!();
+
+/// Los vídeos de los momentos: cada tipo, a ritmo normal.
+Future<void> _videos() async {
+  _casa.value = const Scaffold(backgroundColor: Colors.black);
+  await _pausa(300);
+  for (final (tipo, arma) in const [
+    (TipoDeMomento.intercambio, null),
+    (TipoDeMomento.derribos, null),
+    (TipoDeMomento.ko, ArmaDeFinal.gancho),
+    (TipoDeMomento.sumisionFinal, ArmaDeFinal.mataleon),
+  ]) {
+    final ms = [MomentoClave(1, 'Un momento de la pelea.', 1, tipo: tipo)];
+    ResumenAnimado.prepararElFondo(const Size(411, 800));
+    await _pausa(1200);
+    await _paso('vídeo ${tipo.name} · preparar', () => ResumenAnimado.tenerListo(ms, arma: arma));
+    await _paso('vídeo ${tipo.name}', () {
+      _nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => ResumenAnimado(momentos: ms, yo: 'Pedro Salinas', rival: 'Juan Ruiz', arma: arma)));
+    }, espera: ResumenAnimado.duracionDe(tipo, arma: arma).inMilliseconds + 900);
+    await _paso('vídeo ${tipo.name} · cerrar', () => _nav.currentState!.popUntil((r) => r.isFirst));
+  }
+}
+
 Future<void> _todo() async {
+  if (_mide('dias')) await _dias();
+  if (_mide('videos')) await _videos();
+  if (_mide('pantallas')) await _pantallas();
+  if (_solo.contains('cortas')) await _cortas();
+}
+
+/// Unas pocas, para probar un cambio en un minuto.
+Future<void> _cortas() async {
+  final m = await _partida('campeon');
+  _casa.value = HomeScreen(key: ValueKey('c$_calentando'), manager: m);
+  await _pausa(3500);
+  for (final int i in const [1, 2, 0]) {
+    await _paso('pestaña $i', () => Tutorial.instancia.pestanaPedida.value = i);
+  }
+  await _movil('campeón', solo: const {'prensa', 'banco', 'tubo', 'vitrina'});
+  await _suelta('mi perfil', const MiPerfilScreen());
+  await _suelta('deportes', DeportesScreen(manager: m, pagina: PaginaDeDeportes.donde, deporte: Deporte.judo));
+}
+
+Future<void> _pantallas() async {
   final m = await _partida('campeon');
   await _paso('campeón: abrir', () => _casa.value = HomeScreen(key: ValueKey('a$_calentando'), manager: m), espera: 1500);
   await _pestanas('campeón');

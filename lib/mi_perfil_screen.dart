@@ -21,6 +21,7 @@ import 'widgets/anim.dart';
 import 'widgets/aviso_movil.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/kit.dart';
+import 'widgets/por_partes.dart';
 import 'widgets/tx.dart';
 
 /// Abre Mi perfil.
@@ -52,11 +53,17 @@ class AvatarDePerfil extends StatelessWidget {
   final int nivel;
   final String marco;
   final double lado;
-  const AvatarDePerfil({super.key, required this.nivel, required this.marco, this.lado = 64});
+
+  /// Sin conseguir: a un tercio, sobre la tarjeta. Mezclado en el color, no con
+  /// un `Opacity`: sería una capa por cada uno en cada fotograma.
+  final bool apagado;
+  const AvatarDePerfil({super.key, required this.nivel, required this.marco, this.lado = 64, this.apagado = false});
 
   @override
   Widget build(BuildContext context) {
-    final List<Color> c = coloresDelMarco(marco);
+    Color ap(Color x) => apagado ? Color.alphaBlend(x.withValues(alpha: x.a * 0.35), AppColors.card) : x;
+    final List<Color> c = [for (final x in coloresDelMarco(marco)) ap(x)];
+    final Color tinta = ap(Marca.tinta);
     return Semantics(
       label: '${traducir('Nivel')} $nivel',
       child: Container(
@@ -64,12 +71,12 @@ class AvatarDePerfil extends StatelessWidget {
         height: lado,
         decoration: ShapeDecoration(
           gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: c),
-          shape: OctagonBorder(cut: lado * 0.29, side: BorderSide(color: Marca.tinta, width: max(2, lado / 26))),
+          shape: OctagonBorder(cut: lado * 0.29, side: BorderSide(color: tinta, width: max(2, lado / 26))),
         ),
         padding: EdgeInsets.all(lado * 0.1),
         child: Container(
           decoration: ShapeDecoration(
-            color: Marca.tinta,
+            color: tinta,
             shape: OctagonBorder(cut: lado * 0.23),
           ),
           alignment: Alignment.center,
@@ -221,7 +228,7 @@ class _MiPerfilScreenState extends State<MiPerfilScreen> {
     return Scaffold(
       backgroundColor: AppColors.bg,
       extendBodyBehindAppBar: true,
-      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0, scrolledUnderElevation: 0),
+      appBar: barraSobreCabecera(),
       body: e == null
           ? const SizedBox.shrink()
           : ListView(
@@ -231,7 +238,7 @@ class _MiPerfilScreenState extends State<MiPerfilScreen> {
                 _cabecera(e),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  child: ColumnaPorPartes(alAbrir: 3, children: [
                     _botones(),
                     const SizedBox(height: 14),
                     _racha(e),
@@ -600,7 +607,7 @@ class _MiPerfilScreenState extends State<MiPerfilScreen> {
           width: 62,
           child: Column(children: [
             Stack(alignment: Alignment.center, children: [
-              Opacity(opacity: ganado ? 1 : 0.35, child: AvatarDePerfil(nivel: nivel, marco: m.id, lado: 48)),
+              AvatarDePerfil(nivel: nivel, marco: m.id, lado: 48, apagado: !ganado),
               if (!ganado) const Icon(Icons.lock, size: 18, color: AppColors.silver),
               if (puesto)
                 const Positioned(right: 0, bottom: 0, child: MarcaDeEleccion(activa: true, lado: 16)),

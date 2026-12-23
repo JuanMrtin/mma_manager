@@ -40,6 +40,7 @@ import 'name_overrides.dart';
 import 'paquetes.dart';
 import 'opciones_partida.dart';
 import 'realismo_config.dart';
+import 'deportes_de_la_partida.dart';
 import 'paquetes_screen.dart';
 import 'name_editor_screen.dart';
 import 'dart:ui' as ui;
@@ -940,6 +941,9 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
       avisar(context, t('loadError'));
       return;
     }
+    // La gente de los otros deportes, si a la partida aún le falta: aquí ya se
+    // está esperando; más adelante sería un tirón al tocar un botón.
+    if (manager.mundo.isNotEmpty && manager.modoDeDeportes != Modo.apagado) manager.abrirLosDeportes();
 
     Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => pantallaDeLaPartida(manager)));
   }
@@ -5246,7 +5250,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               await AppPrefs.setAnimaciones(v);
               if (mounted) setState(() {});
             }),
-            _comoVerLosMomentos(),
+            if (AppPrefs.hay3d) _comoVerLosMomentos(),
             if (widget.alRepetirTutorial != null) ...[
               const SizedBox(height: 4),
               GhostButton(

@@ -557,13 +557,9 @@ class InsigniaDeLogro extends StatelessWidget {
   }
 }
 
-/// Dos columnas de insignias (Column de Rows: dentro de una lista).
-class RejillaDeLogros extends StatelessWidget {
-  final List<InsigniaDeLogro> insignias;
-  const RejillaDeLogros(this.insignias, {super.key});
-
-  @override
-  Widget build(BuildContext context) => Column(children: [
+/// Las insignias de dos en dos. Cada fila, suelta en la lista de la página: así
+/// solo se construyen las que se ven.
+List<Widget> filasDeLogros(List<InsigniaDeLogro> insignias) => [
         for (int i = 0; i < insignias.length; i += 2)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
@@ -575,5 +571,4 @@ class RejillaDeLogros extends StatelessWidget {
               ]),
             ),
           ),
-      ]);
-}
+    ];

@@ -3,6 +3,7 @@
 // grandes (el inicio, el resultado, una cabecera): el resto del juego va sereno.
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 import 'dart:ui' show PointMode, VertexMode, Vertices;
 
 import 'package:flutter/material.dart';
@@ -96,6 +97,44 @@ class FondoMarca extends StatelessWidget {
   final bool noche;
   const FondoMarca({super.key, this.child, this.foco = const Alignment(0, -0.35), this.piel, this.foto, this.noche = false});
 
+  @override
+  Widget build(BuildContext context) => RepaintBoundary(
+        child: Stack(fit: StackFit.passthrough, children: [
+          Positioned.fill(
+            child: LayoutBuilder(
+              builder: (context, caja) => _FondoGuardado((
+                caja: caja.biggest,
+                dpr: math.min(2, MediaQuery.devicePixelRatioOf(context)),
+                foto: foto ?? kFotoDelFondo,
+                foco: foco,
+                piel: piel,
+                noche: noche,
+              )),
+            ),
+          ),
+          child ?? const SizedBox.expand(),
+        ]),
+      );
+}
+
+/// Todo lo que decide cómo es un fondo: dos iguales son la misma imagen.
+typedef _ComoEs = ({Size caja, double dpr, ImageProvider foto, Alignment foco, Color? piel, bool noche});
+
+/// El fondo, pintado una vez y guardado como imagen: son la foto, cinco
+/// degradados y más de cien ascuas, y el móvil lo tiene detrás en todas las
+/// apps. Se pinta en vivo mientras llega la foto y entra la pantalla; después,
+/// la imagen. Los dos últimos se quedan para la próxima vez.
+class _FondoGuardado extends StatefulWidget {
+  final _ComoEs como;
+  const _FondoGuardado(this.como);
+
+  @override
+  State<_FondoGuardado> createState() => _FondoGuardadoState();
+}
+
+class _FondoGuardadoState extends State<_FondoGuardado> {
+  static final Map<_ComoEs, ui.Image> _hechos = {};
+
   /// Blanco y negro con un punto más de contraste.
   static const ColorFilter _grises = ColorFilter.matrix([
     0.26, 0.86, 0.09, 0, -14, //
@@ -104,41 +143,116 @@ class FondoMarca extends StatelessWidget {
     0, 0, 0, 1, 0,
   ]);
 
+  ui.Image? _hecho;
+  _ComoEs? _guardando;
+  ImageStream? _llega;
+  ImageInfo? _foto;
+  Animation<double>? _entra;
+  late final ImageStreamListener _oye = ImageStreamListener((info, _) {
+    _foto?.dispose();
+    _foto = info;
+    _guarda();
+  }, onError: (_, _) {});
+
+  CustomPainter get _pintor => widget.como.noche ? _NochePainter(widget.como.foco, widget.como.piel) : _FondoPainter(widget.como.foco, widget.como.piel);
+
   @override
-  Widget build(BuildContext context) {
-    final Widget imagen = Image(
-      image: foto ?? kFotoDelFondo,
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final Animation<double>? a = ModalRoute.of(context)?.animation;
+    if (!identical(a, _entra)) {
+      _entra?.removeStatusListener(_alEntrar);
+      _entra = a?..addStatusListener(_alEntrar);
+    }
+    if (_hecho == null && _llega == null) _busca();
+  }
+
+  @override
+  void didUpdateWidget(_FondoGuardado old) {
+    super.didUpdateWidget(old);
+    if (old.como == widget.como) return;
+    _hecho?.dispose();
+    _hecho = null;
+    _busca();
+  }
+
+  void _busca() {
+    _hecho = _hechos[widget.como]?.clone();
+    if (_hecho != null) return;
+    final ImageStream s = widget.como.foto.resolve(createLocalImageConfiguration(context));
+    if (s.key == _llega?.key) {
+      _guarda();
+      return;
+    }
+    _llega?.removeListener(_oye);
+    _llega = s..addListener(_oye);
+  }
+
+  void _alEntrar(AnimationStatus s) {
+    if (s == AnimationStatus.completed) _guarda();
+  }
+
+  /// Con la foto en la mano y la pantalla ya quieta: a mitad de la animación
+  /// sería un tirón.
+  Future<void> _guarda() async {
+    final ui.Image? f = _foto?.image;
+    final _ComoEs c = widget.como;
+    if (!mounted || f == null || _guardando == c || _hecho != null || c.caja.isEmpty || !(_entra?.isCompleted ?? true)) return;
+    _guardando = c;
+    final ui.PictureRecorder r = ui.PictureRecorder();
+    final Canvas lienzo = Canvas(r)..scale(c.dpr);
+    paintImage(
+      canvas: lienzo,
+      rect: Offset.zero & c.caja,
+      image: f,
       fit: BoxFit.cover,
       alignment: const Alignment(0, -0.2),
       filterQuality: FilterQuality.medium,
-      gaplessPlayback: true,
-      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+      colorFilter: c.noche ? _grises : null,
     );
-    return RepaintBoundary(
-      child: Stack(fit: StackFit.passthrough, children: [
-        // El gris se pone al dibujar la foto: un ColorFiltered es una capa de
-        // pantalla entera en cada fotograma.
-        Positioned.fill(
-          child: noche
-              ? DecoratedBox(
-                  decoration: BoxDecoration(
-                    image: DecorationImage(
-                      image: foto ?? kFotoDelFondo,
-                      fit: BoxFit.cover,
-                      alignment: const Alignment(0, -0.2),
-                      filterQuality: FilterQuality.medium,
-                      colorFilter: _grises,
-                      onError: (_, _) {},
-                    ),
-                  ),
-                )
-              : imagen,
+    _pintor.paint(lienzo, c.caja);
+    final ui.Picture dibujo = r.endRecording();
+    final ui.Image hecho;
+    try {
+      hecho = await dibujo.toImage((c.caja.width * c.dpr).round(), (c.caja.height * c.dpr).round());
+    } catch (_) {
+      return; // Se queda pintándolo en vivo.
+    } finally {
+      dibujo.dispose();
+    }
+    _hechos.remove(c)?.dispose();
+    _hechos[c] = hecho;
+    if (_hechos.length > 2) _hechos.remove(_hechos.keys.first)?.dispose();
+    if (mounted && widget.como == c && _hecho == null) setState(() => _hecho = hecho.clone());
+  }
+
+  @override
+  void dispose() {
+    _entra?.removeStatusListener(_alEntrar);
+    _llega?.removeListener(_oye);
+    _foto?.dispose();
+    _hecho?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ui.Image? h = _hecho;
+    if (h != null) return RawImage(image: h, fit: BoxFit.fill, filterQuality: FilterQuality.low);
+    // El gris se pone al dibujar la foto: un ColorFiltered es una capa de
+    // pantalla entera en cada fotograma.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: widget.como.foto,
+          fit: BoxFit.cover,
+          alignment: const Alignment(0, -0.2),
+          filterQuality: FilterQuality.medium,
+          colorFilter: widget.como.noche ? _grises : null,
+          onError: (_, _) {},
         ),
-        CustomPaint(
-          painter: noche ? _NochePainter(foco, piel) : _FondoPainter(foco, piel),
-          child: child ?? const SizedBox.expand(),
-        ),
-      ]),
+      ),
+      child: CustomPaint(painter: _pintor, size: Size.infinite),
     );
   }
 }

@@ -7,16 +7,16 @@
 //
 // Escribe el resultado en SALIDA y se cierra solo.
 import 'dart:convert';
-import 'dart:io';
 
+import 'package:archive/archive.dart';
 import 'package:flutter/material.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/save_game.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const String _salida = String.fromEnvironment('SALIDA');
-const String _raiz = String.fromEnvironment('RAIZ');
+import 'soporte_io.dart' if (dart.library.js_interop) 'soporte_web.dart';
+
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,18 +25,18 @@ Future<void> main() async {
   try {
     for (final (cual, anos) in [('campeon', 10), ('entrenador', 30), ('promotor', 40)]) {
       await _mide(cual, anos, out);
-      File(_salida).writeAsStringSync('$out');
+      escribe('$out');
     }
   } catch (e, s) {
     out.writeln('FALLO $e\n$s');
   }
-  File(_salida).writeAsStringSync('$out');
-  exit(0);
+  escribe('$out');
+  cierra();
 }
 
 Future<void> _mide(String cual, int anos, StringBuffer out) async {
   sembrarAzar(1);
-  final guardado = jsonDecode(utf8.decode(gzip.decode(File('$_raiz/test/partidas/v8/$cual.json.gz').readAsBytesSync()))) as Map;
+  final guardado = jsonDecode(utf8.decode(const GZipDecoder().decodeBytes(await leerPartida(cual)))) as Map;
   // ignore: invalid_use_of_visible_for_testing_member
   SharedPreferences.setMockInitialValues(guardado.cast<String, Object>());
   int us(void Function() f) {
@@ -83,5 +83,5 @@ Future<void> _mide(String cual, int anos, StringBuffer out) async {
   }
   final p = await SharedPreferences.getInstance();
   final int kb = p.getKeys().fold(0, (s, k) => s + (p.get(k) is String ? p.getString(k)!.length : 0)) ~/ 1024;
-  out.writeln('  guardar todo ${t(guarda)} | en disco $kb KB | memoria ${ProcessInfo.currentRss ~/ 1048576} MB | archivo ${m.archivo.hechos.length} hechos');
+  out.writeln('  guardar todo ${t(guarda)} | en disco $kb KB | memoria ${memoriaMb()} MB | archivo ${m.archivo.hechos.length} hechos');
 }

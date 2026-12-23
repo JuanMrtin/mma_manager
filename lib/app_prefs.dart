@@ -26,9 +26,15 @@ class AppPrefs {
   static bool vibracion = true;
   static bool animaciones = true;
 
-  /// Los momentos de la pelea con los luchadores renderizados en 3D
-  /// (lib/widgets/resumen_3d.dart), lo de salida; si no, el dibujo de
-  /// siempre. Cada jugador lo elige en Ajustes.
+  /// Los momentos en 3D están aparcados hasta una actualización futura (petición
+  /// del dueño, 23-12-2026): el juego sale solo con el dibujo, sin la opción de
+  /// Ajustes y sin sus 70 MB de imágenes. Para volver a probarlos: descomentar
+  /// `assets/sprites3d/` en pubspec.yaml y compilar con
+  /// `--dart-define=PELEAS_3D=true`.
+  static const bool hay3d = bool.fromEnvironment('PELEAS_3D');
+
+  /// Con [hay3d], los momentos de la pelea con los luchadores renderizados en
+  /// 3D (lib/widgets/resumen_3d.dart); si no, el dibujo de siempre.
   static bool peleas3d = true;
 
   /// El modo entrenador como carrera libre: se desbloquea la primera vez que

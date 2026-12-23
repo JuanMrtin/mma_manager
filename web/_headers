@@ -1,0 +1,6 @@
+# Para Netlify (se copia solo a build/web). Con estas dos cabeceras el navegador
+# deja usar varios hilos y el juego se pinta en uno aparte: los botones no
+# esperan a que acabe el dibujo.
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless

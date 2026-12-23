@@ -679,20 +679,26 @@ class _FondoDeChat extends CustomPainter {
       ..strokeWidth = 1.2;
     const double paso = 56;
     int k = 0;
+    // Todo en un trazo: son más de cien dibujitos y está detrás del chat.
+    final Path dibujo = Path();
     for (double y = 12; y < size.height; y += paso) {
       for (double x = (k.isEven ? 10 : 38); x < size.width; x += paso) {
         switch ((x ~/ paso + y ~/ paso) % 3) {
           case 0:
-            canvas.drawCircle(Offset(x, y), 6, p);
+            dibujo.addOval(Rect.fromCircle(center: Offset(x, y), radius: 6));
           case 1:
-            canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(x, y), width: 12, height: 9), const Radius.circular(3)), p);
+            dibujo.addRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(x, y), width: 12, height: 9), const Radius.circular(3)));
           default:
-            canvas.drawLine(Offset(x - 5, y), Offset(x + 5, y), p);
-            canvas.drawLine(Offset(x, y - 5), Offset(x, y + 5), p);
+            dibujo
+              ..moveTo(x - 5, y)
+              ..lineTo(x + 5, y)
+              ..moveTo(x, y - 5)
+              ..lineTo(x, y + 5);
         }
       }
       k++;
     }
+    canvas.drawPath(dibujo, p);
   }
 
   @override

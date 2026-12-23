@@ -7879,3 +7879,27 @@ Medido con `tool/sim/casas_sim_test.dart` (cuatro carreras de seis años por pro
 - **Segunda oportunidad:** fallaba si la app se cerraba a mitad de pelea, y no existía en boxeo, kickboxing, los otros deportes ni los torneos.
 - **Bolsa del campeón y objetivos** usaban la bolsa de la jaula aunque se viviera de otro deporte.
 - **Creadores:** Gonzalo Campos es el periodista (el de antes, inventado, cambia de nombre en las partidas empezadas); entran Desde La Jaula y El Rookie.
+
+## Todo más fluido para salir (23-12-2026)
+
+Aviso del dueño probando la web: «va muy pillado, los botones tardan y las animaciones de los momentos van a tirones». Medido con
+`tool/sim/fluidez.dart` en el emulador de Android (compilado, con gráfica) y en Chrome con el procesador frenado cuatro veces.
+
+- **Los momentos (vídeo 2D):** cada fotograma eran unas mil órdenes (620 trazados, 58 recortes). Ahora son 109 trazados y unas 24 mallas:
+  los trazos de músculo, sudor, polvo, gotas y confeti van juntos (`_Malla`), la cabeza es una imagen hecha una vez por gesto (`_cabezas`),
+  y el público de delante y el emblema del pantalón, otras. Se ve igual. Pintar un fotograma, en Android: de 17-20 ms a unos 10.
+- **3D aparcado** (`AppPrefs.hay3d`): 70 MB menos de juego.
+- **Avanzar días**, en Android: la respuesta se construye en 4-10 ms y guardar la partida son 3-7. Lo único que se notaba era el cambio de
+  mes, que guarda el mundo: ahora espera a que la pantalla esté quieta (`SaveGame.save(conCalma: true)`).
+- **La web** no tiene segundo plano: comprimir el mundo y el archivo paraba el juego. Ahora comprime el propio navegador
+  (`comprimirFuera`), y varias acciones seguidas se guardan una vez. Compilada con `--wasm` y con las cabeceras de `web/_headers`, los
+  vídeos van cuatro veces mejor que con la compilación normal.
+- **Pantallas y botones (24-12-2026):** las fotos que se desvanecen eran un `ShaderMask` cada una (una capa en cada fotograma): ahora, una
+  malla (`FotoFundida`; comparada píxel a píxel con la de antes, 3 de 255 de diferencia como mucho). El fondo de noche se guarda como
+  imagen, Mi perfil se construye por partes (`ColumnaPorPartes`), Logros solo construye las filas que se ven, y el cartel, el chat y las tramas
+  de los canales van en un trazado. Los otros deportes de una partida de antes se siembran mientras carga.
+- **Lo que se probó y se quitó:** convertir en imagen la pantalla que se mueve en una transición (`toImageSync`). Cada transición empezaba con un
+  golpe de 30-65 ms y pintaba a 15 de media; pintándola de verdad, 3-5 de media y 5-10 de pico.
+- **Cómo queda, en Android** (emulador, `cortas`/`pantallas`/`dias`, p95 en ms): deslizar, 1-3 de construir y 4-5 de pintar; volver de una
+  app, 1-2 y 5-9; pasar un día, 3-8 y 4-7. Las medias de pintado de «16» de algunas filas son la espera a la pantalla del emulador, no trabajo:
+  la misma fila sale a 3-5 en otra pasada.

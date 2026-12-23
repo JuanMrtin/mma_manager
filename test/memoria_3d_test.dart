@@ -1,6 +1,7 @@
 // Las páginas de los atlas 3D que carga cada momento, con los de verdad
 // (assets/sprites3d): todas las que se pintan y ninguna de sobra. Cada página
 // ocupa de 8 a 17 MB de memoria.
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -24,6 +25,9 @@ double _mb(String pagina) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  // Aparcadas, no van en el paquete del juego (pubspec.yaml): del disco.
+  setUpAll(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMessageHandler('flutter/assets',
+      (m) async => ByteData.sublistView(File(utf8.decode(m!.buffer.asUint8List(m.offsetInBytes, m.lengthInBytes))).readAsBytesSync())));
 
   test('cada momento carga las páginas que se ven, y solo esas', () async {
     double antes = 0, ahora = 0, peorAntes = 0, peorAhora = 0;

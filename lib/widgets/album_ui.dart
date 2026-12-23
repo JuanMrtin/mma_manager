@@ -68,7 +68,8 @@ class FotoDelAlbum extends StatelessWidget {
         decoration: ShapeDecoration(
           color: AppColors.card,
           shape: CorteBorder(cut: AppCut.card, side: BorderSide(color: c.withValues(alpha: grande ? 0.7 : 0.35), width: grande ? 1.4 : 1)),
-          shadows: [BoxShadow(color: Colors.black.withValues(alpha: 0.35), blurRadius: 10, offset: const Offset(0, 4))],
+          // Dura, sin difuminar: hay una lista de fotos y se desliza.
+          shadows: [BoxShadow(color: Colors.black.withValues(alpha: 0.3), offset: const Offset(0, 3))],
         ),
         child: ClipPath(
           clipper: ShapeBorderClipper(shape: CorteBorder(cut: AppCut.card)),

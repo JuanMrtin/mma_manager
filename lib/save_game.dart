@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart' show compute, debugPrint;
+import 'package:flutter/foundation.dart' show compute, debugPrint, kIsWeb;
 import 'de_sparring.dart';
 import 'name_overrides.dart';
 import 'compresion_web.dart' if (dart.library.io) 'compresion_io.dart';
@@ -96,13 +96,28 @@ class SaveSummary {
 /// segundo plano con `compute`.
 String codificarMundo(Map<String, dynamic> mundo) => comprimirTexto(jsonEncode(mundo));
 
-/// [codificarMundo] fuera del hilo de la pantalla (en la web, `compute` ya lo
-/// hace en el mismo hilo). En los tests, a mano: ver [enTestDeFlutter].
-Future<String> _codificarMundoFuera(Map<String, dynamic> mundo) =>
-    enTestDeFlutter ? Future<String>.value(codificarMundo(mundo)) : compute(codificarMundo, mundo);
+/// [codificarMundo] fuera del hilo de la pantalla. En la web `compute` va en el
+/// mismo hilo: ahí comprime el navegador, que es lo que tardaba. En los tests, a
+/// mano: ver [enTestDeFlutter].
+Future<String> _codificarMundoFuera(Map<String, dynamic> mundo) => enTestDeFlutter
+    ? Future<String>.value(codificarMundo(mundo))
+    : kIsWeb
+        ? _codificarEnLaWeb(mundo)
+        : compute(codificarMundo, mundo);
+
+Future<String> _codificarEnLaWeb(Map<String, dynamic> mundo) async {
+  // Un respiro antes, para que la pantalla pinte lo que tenga pendiente.
+  await Future<void>.delayed(const Duration(milliseconds: 20));
+  return comprimirFuera(jsonEncode(mundo));
+}
 
 /// Al revés: el texto guardado del mundo, descomprimido y leído.
 Map<String, dynamic> decodificarMundo(String raw) => jsonDecode(descomprimirTexto(raw)) as Map<String, dynamic>;
+
+Future<MundoLeido> _leerEnLaWeb(String raw) async {
+  final String texto = await descomprimirFuera(raw);
+  return SaveGame._montarMundo(jsonDecode(texto) as Map<String, dynamic>);
+}
 
 /// El mundo leído: los peleadores ya montados y el resto de lo guardado.
 class MundoLeido {
@@ -130,7 +145,11 @@ MundoLeido leerMundo(String raw) => SaveGame._montarMundo(decodificarMundo(raw))
 /// pantalla se quedaba parada casi un segundo mientras se montaban los once mil
 /// peleadores del mundo.
 Future<MundoLeido> _leerMundoFuera(String raw) =>
-    enTestDeFlutter ? Future<MundoLeido>.value(leerMundo(raw)) : compute(leerMundo, raw);
+    enTestDeFlutter
+        ? Future<MundoLeido>.value(leerMundo(raw))
+        : kIsWeb
+            ? _leerEnLaWeb(raw)
+            : compute(leerMundo, raw);
 
 class SaveGame {
   /// Versión del formato. La partida la lleva escrita para poder migrar.
@@ -441,8 +460,18 @@ class SaveGame {
     return _leerMundoFuera(raw);
   }
 
-  static Future<void> save(Manager m) async {
+  /// La última partida que se guardó (ninguna si se borró).
+  static Manager? _ultimaPartida;
+
+  /// Con [conCalma] (el guardado de cada acción), el mundo espera a que la
+  /// pantalla esté quieta: juntarlo son unas centésimas de su hilo, y al cambiar
+  /// de mes se notaban en plena animación. La partida se escribe siempre ya. Si
+  /// mientras llega otro guardado sin calma (salir al menú, la app al fondo), lo
+  /// escribe ese.
+  static Future<void> save(Manager m, {bool conCalma = false}) async {
     if (_descartada(m)) return;
+    _ultimaPartida = m;
+    final int ranura = _ranura;
     _adelantado = null;
     // Una partida de antes de la cuenta del móvil recibe aquí su id.
     final bool sinId = m.idDeCarrera.isEmpty;
@@ -461,6 +490,11 @@ class SaveGame {
     }
     await p.setString(_key, nuevo);
     _ultimoEscrito = nuevo;
+    if (conCalma && m.tocaGuardarMundo && !enTestDeFlutter) {
+      await Future<void>.delayed(const Duration(milliseconds: 700));
+      // Mientras tanto se ha borrado, o se está con otra: el sitio ya no es suyo.
+      if (_descartada(m) || !identical(_ultimaPartida, m) || _ranura != ranura) return;
+    }
     if (m.tocaGuardarMundo) {
       // Medio mega de texto comprimido: fuera del hilo de la pantalla, que si
       // no el juego se para un momento cada vez que toca guardar el mundo.
@@ -600,6 +634,7 @@ class SaveGame {
   static Future<Manager?> load() async {
     final p = await SharedPreferences.getInstance();
     final Stopwatch? reloj = _medir ? (Stopwatch()..start()) : null;
+    _ultimaPartida = null;
     cargoLaCopia = false;
     _vigente = null;
     final String? raw = p.getString(_key), copia = p.getString(_backupKey);
@@ -686,6 +721,7 @@ class SaveGame {
   }
 
   static Future<void> delete() async {
+    _ultimaPartida = null;
     _adelantado = null;
     final p = await SharedPreferences.getInstance();
     await p.remove(_key);

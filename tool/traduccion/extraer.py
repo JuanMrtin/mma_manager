@@ -32,6 +32,8 @@ EXCLUIR = {
     # Los luchadores en 3D: solo nombres de clips (en inglés, de Mixamo) y
     # avisos de depuración; nada se ve en pantalla.
     'resumen_3d.dart',
+    # Los nombres de lo que trae el navegador para comprimir.
+    'compresion_web.dart',
 }
 
 LETRA = re.compile(r'[A-Za-zÁÉÍÓÚÑÜáéíóúñü]')

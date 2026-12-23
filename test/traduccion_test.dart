@@ -23,6 +23,8 @@ const Set<String> _excluir = {
   'voz_de_deporte.dart',
   // Los luchadores en 3D: solo nombres de clips y avisos de depuración.
   'resumen_3d.dart',
+  // Los nombres de lo que trae el navegador para comprimir.
+  'compresion_web.dart',
 };
 
 final RegExp _letra = RegExp(r'[A-Za-zÁÉÍÓÚÑÜáéíóúñü]');

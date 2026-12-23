@@ -1,5 +1,10 @@
 # Luchadores en 3D (sprites renderizados en Blender)
 
+> **Aparcado desde el 23-12-2026** (petición del dueño: «está verde, lo meteremos en una
+> actualización más adelante»). El código y las imágenes siguen; no van en el juego ni sale la
+> opción en Ajustes. Para volver a verlo: descomentar `assets/sprites3d/` en `pubspec.yaml` y
+> compilar con `--dart-define=PELEAS_3D=true` (`AppPrefs.hay3d`).
+
 Los momentos de la pelea se ven con luchadores renderizados en 3D (lo de
 salida) o con el dibujo de siempre: cada jugador lo elige en Ajustes →
 "Momentos de la pelea" (`AppPrefs.peleas3d`). El juego no

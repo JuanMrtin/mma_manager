@@ -200,7 +200,9 @@ void main() {
     AppPrefs.peleas3d = true;
     addTearDown(() => ResumenAnimado.lugar = LugarDelVideo.jaula);
     ResumenAnimado.lugar = LugarDelVideo.de(null);
-    expect(ResumenAnimado.en3d, isTrue);
+    // El 3D, aparcado: ni en la jaula, aunque el móvil lo tuviera elegido.
+    expect(ResumenAnimado.en3d, AppPrefs.hay3d);
+    expect(AppPrefs.hay3d, isFalse);
     for (final d in _deRing) {
       ResumenAnimado.lugar = LugarDelVideo.de(d);
       expect(ResumenAnimado.lugar.esRing, isTrue, reason: d.name);

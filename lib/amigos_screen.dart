@@ -246,7 +246,7 @@ class _InvitarScreenState extends State<InvitarScreen> with _ConLaCuenta {
     return Scaffold(
       backgroundColor: AppColors.bg,
       extendBodyBehindAppBar: true,
-      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0, scrolledUnderElevation: 0),
+      appBar: barraSobreCabecera(),
       body: e == null
           ? const SizedBox.shrink()
           : ListView(key: const Key('invitar'), padding: const EdgeInsets.only(bottom: 28), children: [
@@ -440,7 +440,7 @@ class _CompararScreenState extends State<CompararScreen> with _ConLaCuenta {
     return Scaffold(
       backgroundColor: AppColors.bg,
       extendBodyBehindAppBar: true,
-      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0, scrolledUnderElevation: 0),
+      appBar: barraSobreCabecera(),
       body: e == null
           ? const SizedBox.shrink()
           : ListView(key: const Key('comparar'), padding: const EdgeInsets.only(bottom: 28), children: [
@@ -675,7 +675,7 @@ class _ComparacionScreenState extends State<ComparacionScreen> with _ConLaCuenta
     return Scaffold(
       backgroundColor: AppColors.bg,
       extendBodyBehindAppBar: true,
-      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0, scrolledUnderElevation: 0),
+      appBar: barraSobreCabecera(),
       body: ListView(key: const Key('comparacion'), padding: const EdgeInsets.only(bottom: 28), children: [
         FondoMarca(
           foco: const Alignment(0, 0.2),
