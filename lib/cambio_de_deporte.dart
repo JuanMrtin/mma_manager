@@ -12,6 +12,7 @@
 import 'dart:math';
 
 import 'memoria.dart';
+import 'casas.dart';
 import 'deportes_de_la_partida.dart';
 import 'disciplinas.dart';
 import 'hitos.dart';
@@ -24,6 +25,7 @@ import 'permisos.dart';
 import 'promotoras_de_la_partida.dart';
 import 'random_events.dart';
 import 'transferencias.dart';
+import 'tu_casa.dart';
 import 'tu_gente.dart';
 import 'universo.dart';
 import 'vivir_del_deporte.dart';
@@ -103,14 +105,22 @@ extension CambioDeDeporte on Manager {
 
   League? ligaPorClave(String clave) => availableLeagues.where((l) => l.acronym == clave).firstOrNull;
 
-  /// [l] pone una oferta encima de la mesa.
-  void laJaulaTeLlama(League l, Random r) {
+  /// El papel de [l], sin más: lo que valen tus peleas y las que piden.
+  OfertaDeCambio ponerOfertaDeLaJaula(League l, Random r) {
     final int c = valorComercial, v = valorDeportivo;
     final int peleas = c > v + 20 ? 1 + r.nextInt(2) : 3 + r.nextInt(2);
     final int bolsa = _aMano((l.basePurse * (0.85 + c / 55 + v / 200)).round());
     universo
       ..ultimaOferta = mesDeHoy
       ..oferta = OfertaDeCambio(l.acronym, peleas: peleas, bolsa: bolsa, prima: c >= 45 ? _aMano(bolsa ~/ 2) : 0, deportivo: v, comercial: c, hasta: currentAbsWeek + 24);
+    return universo.oferta!;
+  }
+
+  /// [l] pone una oferta encima de la mesa.
+  void laJaulaTeLlama(League l, Random r) {
+    final int c = valorComercial, v = valorDeportivo;
+    final OfertaDeCambio q = ponerOfertaDeLaJaula(l, r);
+    final int peleas = q.peleas, bolsa = q.bolsa;
     final Deporte d = deportePrincipal ?? deDondeVienes(null) ?? Deporte.boxeo;
     alBuzon(l.siglas, 'Quieren que pelees en la jaula. La oferta está en la app Deportes.', tipo: 'aviso');
     traer(RandomEvent(
@@ -126,6 +136,9 @@ extension CambioDeDeporte on Manager {
       },
     ));
   }
+
+  /// Una cifra como se diría en voz alta.
+  int aMano(int n) => _aMano(n);
 
   int _aMano(int n) => n >= 100000 ? (n / 5000).round() * 5000 : n >= 5000 ? (n / 500).round() * 500 : max(100, (n / 50).round() * 50);
 
@@ -200,10 +213,14 @@ extension CambioDeDeporte on Manager {
     if (fuera != null || parado != null) return 'Ahora mismo estás en otra cosa.';
     for (final f in deportesTocados) {
       final c = f.contrato;
+      // Dentro de la misma promotora, un papel se cambia por el otro.
+      if (c != null && c.exclusiva && _esDeLaMismaCasa(c.org, universo.oferta?.liga)) continue;
       if (c != null && c.exclusiva) return 'Tienes ${c.quedan} ${c.quedan == 1 ? 'combate' : 'combates'} en exclusiva con ${orgDeDeporte(c.org)?.nombre ?? ''}. O los cumples o pagas por irte.';
     }
     return null;
   }
+
+  bool _esDeLaMismaCasa(String org, String? liga) => liga != null && casaDeLaOrg(org)?.liga == liga;
 
   String aceptarElCambio() {
     final o = universo.oferta;
@@ -213,7 +230,12 @@ extension CambioDeDeporte on Manager {
     final League? l = ligaPorClave(o.liga);
     if (l == null) return 'Ya no existe esa promotora.';
     final Deporte? d = deportePrincipal;
-    universo.oferta = null;
+    for (final f in deportesTocados) {
+      if (f.contrato != null && _esDeLaMismaCasa(f.contrato!.org, l.acronym) && !(o.concedido.contains(PideAlCambiar.libertad) && f.deporte == d)) f.contrato = null;
+    }
+    universo
+      ..oferta = null
+      ..pausa = null;
     pasarAVivirDe(null);
     firmarCon(l, peleas: o.peleas, bolsa: o.bolsa);
     if (o.prima > 0) apuntar('Bolsas', o.prima);
@@ -225,6 +247,8 @@ extension CambioDeDeporte on Manager {
     return 'Firmas con ${l.name}: ${o.peleas} ${o.peleas == 1 ? 'pelea' : 'peleas'} a ${enDolares(currentContractPurse)}.\n${o.prima > 0 ? 'Cobras ${enDolares(o.prima)} por firmar.\n' : ''}'
         '${d == null ? '' : kCostumbre[d]!}';
   }
+
+  void dejarHuellaDelCambio(Deporte? de, Deporte? a) => _dejaHuella(de, a);
 
   /// Queda en la memoria del mundo y en tu historia.
   void _dejaHuella(Deporte? de, Deporte? a) {
@@ -291,6 +315,7 @@ extension CambioDeDeporte on Manager {
     if (reality != null || isInKots || enGrandPrix || fuera != null || parado != null) return 'Ahora mismo estás en otra cosa.';
     if (scheduledFight != null || currentOffer != null) return 'Primero, lo que tienes firmado.';
     if (currentFighter.age > disciplina(d).declive + 5) return 'A tu edad, de ${disciplina(d).nombre.toLowerCase()} no se vive. Competir de vez en cuando, sí.';
+    if (isProfessional && currentLeague != null && lasOtrasDeTuCasa.any((o) => o.deporte == d)) return 'Tienes contrato con ${currentLeague!.siglas}, y también organiza esto: háblalo con ellos.';
     if (isProfessional && currentLeague != null) return 'Tienes contrato con ${currentLeague!.siglas}: te quedan $fightsLeftOnContract ${fightsLeftOnContract == 1 ? 'pelea' : 'peleas'}.';
     for (final f in deportesTocados) {
       final c = f.contrato;

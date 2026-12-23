@@ -7,11 +7,14 @@ import 'disciplinas.dart';
 import 'fuera_de_casa.dart';
 import 'historia_de_la_partida.dart';
 import 'manager.dart';
+import 'casas.dart';
+import 'deportes_de_la_partida.dart';
+import 'tu_casa.dart';
 import 'memoria.dart';
 import 'tu_gente.dart';
 
 /// De qué va, para el color y el icono.
-enum DeQueEs { dinero, contrato, respuesta, vuelta, cuerpo, permiso }
+enum DeQueEs { dinero, contrato, respuesta, vuelta, cuerpo, permiso, combate }
 
 class CosaDeLaAgenda {
   /// Meses absolutos (años × 12 + mes − 1) y día del mes.
@@ -45,6 +48,13 @@ extension AgendaDeLaPartida on Manager {
       mes(c, titulo, detalle, es, dia: d);
     }
 
+    if (segundaFecha case final s?) {
+      avance(currentAbsWeek + faltanPara(s), s.boxeo ? orgDeDeporte(s.orgDeporte)?.nombre ?? 'Otro deporte' : 'Pelea vs ${s.opponent.name}', 'Tu segunda fecha', DeQueEs.combate);
+    }
+    if (loQueTeGuardan case final p?) mes(p.desde + kMesesEnPausa, 'Dejan de guardarte el sitio en la jaula', '', DeQueEs.contrato);
+    for (final f in deportesTocados) {
+      if (f.contrato case final c? when c.tipo != TipoDeContrato.serie) mes(c.hasta, 'Acaba tu contrato de ${disciplina(f.deporte).nombre.toLowerCase()}', orgDeDeporte(c.org)?.nombre ?? '', DeQueEs.contrato);
+    }
     for (final d in bolsillo.deudas) {
       mes(hoy, 'Cuota: ${d.con.nombre}', d.impagos > 0 ? 'La anterior no se pagó' : 'Se paga sola si hay dinero', DeQueEs.dinero);
       final int faltan = (d.queda / d.cuota).ceil();

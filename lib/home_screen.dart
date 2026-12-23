@@ -148,6 +148,8 @@ import 'gimnasios_screen.dart';
 import 'guia.dart';
 import 'guia_screen.dart';
 import 'promotoras_de_la_partida.dart';
+import 'casa_screen.dart' show CasaScreen, filaDeTuCasa;
+import 'tu_casa.dart';
 import 'promotoras_screen.dart';
 import 'aficion_de_la_partida.dart';
 import 'aficion_screen.dart';
@@ -1564,6 +1566,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
   // ── Límite de deuda: si < -5000 fuerza ver un anuncio ─────────────────
   // ── Chequeos post-acción: deuda y notificaciones ─────────────────────
   void _postActionChecks() {
+    // Pasada una noche, la otra que tenías firmada es la próxima.
+    widget.manager.pasaLaSegundaFecha();
     _guardarTrasPintar();
     _actualizarPiel();
     // Usar addPostFrameCallback para mostrar diálogos DESPUÉS del rebuild

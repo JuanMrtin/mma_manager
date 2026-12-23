@@ -629,6 +629,7 @@ extension _Movil on _HomeScreenState {
             GlowBar(value: sat / 100, color: cSat, height: 7),
           ]),
         ),
+      filaDeTuCasa(context, m, alVolver: () => _recarga(() {})),
       if (liga != null && m.promotoraDe(liga) != null) filaDeLasPromotoras(context, m, una: liga, alVolver: () => _recarga(() {})),
       if (liga != null && m.contrato != null) _loFirmado(m.contrato!, liga),
       filaDeLasPromotoras(context, m, alVolver: () => _recarga(() {})),
@@ -1468,6 +1469,7 @@ extension _Movil on _HomeScreenState {
         DeQueEs.vuelta => (AppColors.success, Icons.keyboard_return),
         DeQueEs.cuerpo => (AppColors.danger, Icons.healing),
         DeQueEs.permiso => (AppColors.silver, Icons.lock_open),
+        DeQueEs.combate => (AppColors.danger, Icons.event),
       };
 
   Widget _appAgenda() {

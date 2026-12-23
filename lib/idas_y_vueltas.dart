@@ -56,7 +56,7 @@ extension IdasYVueltas on Manager {
   bool vaPorSuCuenta(Fighter f) =>
       f.id > 0 &&
       f.name != currentFighter.name &&
-      f.name != scheduledFight?.opponent.name &&
+      !rivalesFirmados.contains(f.name) &&
       f.name != currentOffer?.opponent.name &&
       f.name != ahijado &&
       !esTuHijo(f.name) &&

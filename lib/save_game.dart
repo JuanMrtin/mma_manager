@@ -944,41 +944,8 @@ class SaveGame {
     // combate, entrenas medio camp, cierras la app y al volver el panel dice
     // "Esperando la llamada de los promotores" — el rival, la fecha y la
     // bolsa habían desaparecido, y con ellos todo el camp invertido.
-    'scheduledFight': m.scheduledFight == null
-        ? null
-        : {
-            'opponent': _fighterToJson(m.scheduledFight!.opponent),
-            'week': m.scheduledFight!.targetWeek,
-            'month': m.scheduledFight!.targetMonth,
-            'year': m.scheduledFight!.targetYear,
-            'purse': m.scheduledFight!.basePurse,
-            'isKots': m.scheduledFight!.isKotsFight,
-            'peso': m.scheduledFight!.peso,
-            'pactados': m.scheduledFight!.kilosPactados,
-            'sede': m.scheduledFight!.sede?.toJson(),
-            'pocoAviso': m.scheduledFight!.pocoAviso,
-            'rivalSinCampamento': m.scheduledFight!.rivalSinCampamento,
-            'llegadaPronto': m.scheduledFight!.llegadaPronto,
-            'superpelea': m.scheduledFight!.superpelea,
-            'granPrix': m.scheduledFight!.granPrix,
-            'reality': m.scheduledFight!.reality,
-            'boxeo': m.scheduledFight!.boxeo,
-            'kick': m.scheduledFight!.kick,
-            if (m.scheduledFight!.boxeo)
-              'otro': [
-                m.scheduledFight!.deporte, m.scheduledFight!.orgDeporte, m.scheduledFight!.atleta,
-                m.scheduledFight!.tituloDeporte ? 1 : 0, m.scheduledFight!.primaDeporte,
-              ],
-            'caraACara': m.scheduledFight!.caraACara,
-            'nacional': m.scheduledFight!.nacional,
-            'plan': m.scheduledFight!.plan,
-            'avancesConPlan': m.scheduledFight!.avancesConPlan,
-            'videoDelRival': m.scheduledFight!.videoDelRival,
-            'ruedaCaliente': m.scheduledFight!.ruedaCaliente,
-            'campamento': m.scheduledFight!.campamento,
-            'avancesConCampamento': m.scheduledFight!.avancesConCampamento,
-            'rivalLiga': m.scheduledFight!.rivalLiga,
-          },
+    'scheduledFight': m.scheduledFight == null ? null : _fechaToJson(m.scheduledFight!),
+    if (m.segundaFecha != null) 'segundaFecha': {..._fechaToJson(m.segundaFecha!), 'liga': m.ligaDeLaSegunda},
     // Ofertas pendientes. Menos grave que perder la pelea firmada —se acaban
     // regenerando al avanzar—, pero ver desaparecer el contrato que ibas a
     // firmar por cerrar la app no tiene ninguna explicación para el jugador.
@@ -1356,6 +1323,76 @@ class SaveGame {
       'severity': ci.severity.index,
     }).toList(),
   };
+
+  static Map<String, dynamic> _fechaToJson(ScheduledFight s) => {
+      'opponent': _fighterToJson(s.opponent),
+      'week': s.targetWeek,
+      'month': s.targetMonth,
+      'year': s.targetYear,
+      'purse': s.basePurse,
+      'isKots': s.isKotsFight,
+      'peso': s.peso,
+      'pactados': s.kilosPactados,
+      'sede': s.sede?.toJson(),
+      'pocoAviso': s.pocoAviso,
+      'rivalSinCampamento': s.rivalSinCampamento,
+      'llegadaPronto': s.llegadaPronto,
+      'superpelea': s.superpelea,
+      'granPrix': s.granPrix,
+      'reality': s.reality,
+      'boxeo': s.boxeo,
+      'kick': s.kick,
+      if (s.boxeo)
+        'otro': [
+          s.deporte, s.orgDeporte, s.atleta,
+          s.tituloDeporte ? 1 : 0, s.primaDeporte,
+        ],
+      'caraACara': s.caraACara,
+      'nacional': s.nacional,
+      'plan': s.plan,
+      'avancesConPlan': s.avancesConPlan,
+      'videoDelRival': s.videoDelRival,
+      'ruedaCaliente': s.ruedaCaliente,
+      'campamento': s.campamento,
+      'avancesConCampamento': s.avancesConCampamento,
+      'rivalLiga': s.rivalLiga,
+    };
+
+  static ScheduledFight _fechaFromJson(Map<String, dynamic> sf, Manager m) {
+    return ScheduledFight(
+      _fighterFromJson(sf['opponent'] as Map<String, dynamic>),
+      _i(sf['week'], m.week),
+      _i(sf['month'], m.month),
+      _i(sf['year'], m.year),
+      _i(sf['purse'], 0),
+      isKotsFight: sf['isKots'] == true,
+      peso: sf['peso'] as String?,
+      sede: Sede.fromJson(sf['sede']),
+      pocoAviso: sf['pocoAviso'] == true,
+    )
+      ..kilosPactados = (sf['pactados'] as num?)?.toDouble() ?? 0
+      ..rivalSinCampamento = sf['rivalSinCampamento'] == true
+      ..llegadaPronto = sf['llegadaPronto'] as bool?
+      ..superpelea = sf['superpelea'] == true
+      ..granPrix = sf['granPrix'] == true
+      ..reality = sf['reality'] == true
+      ..boxeo = sf['boxeo'] == true
+      ..kick = sf['kick'] == true
+      ..deporte = '${(sf['otro'] as List?)?.elementAtOrNull(0) ?? ''}'
+      ..orgDeporte = '${(sf['otro'] as List?)?.elementAtOrNull(1) ?? ''}'
+      ..atleta = _i((sf['otro'] as List?)?.elementAtOrNull(2), 0)
+      ..tituloDeporte = (sf['otro'] as List?)?.elementAtOrNull(3) == 1
+      ..primaDeporte = _i((sf['otro'] as List?)?.elementAtOrNull(4), 0)
+      ..caraACara = sf['caraACara'] == true
+      ..nacional = sf['nacional'] == true
+      ..plan = _i(sf['plan'], -1)
+      ..avancesConPlan = _i(sf['avancesConPlan'], 0)
+      ..videoDelRival = sf['videoDelRival'] == true
+      ..ruedaCaliente = sf['ruedaCaliente'] == true
+      ..campamento = _i(sf['campamento'], 0)
+      ..avancesConCampamento = _i(sf['avancesConCampamento'], 0)
+      ..rivalLiga = sf['rivalLiga'] as String? ?? '';
+  }
 
   static Map<String, dynamic> _ofertaToJson(FightOffer o) => {
     'opponent': _fighterToJson(o.opponent),
@@ -1865,39 +1902,13 @@ class SaveGame {
     // clave no existe y simplemente se queda sin pelea, como hasta ahora.
     final sf = d['scheduledFight'];
     if (sf is Map<String, dynamic>) {
-      m.scheduledFight = ScheduledFight(
-        _fighterFromJson(sf['opponent'] as Map<String, dynamic>),
-        _i(sf['week'], m.week),
-        _i(sf['month'], m.month),
-        _i(sf['year'], m.year),
-        _i(sf['purse'], 0),
-        isKotsFight: sf['isKots'] == true,
-        peso: sf['peso'] as String?,
-        sede: Sede.fromJson(sf['sede']),
-        pocoAviso: sf['pocoAviso'] == true,
-      )
-        ..kilosPactados = (sf['pactados'] as num?)?.toDouble() ?? 0
-        ..rivalSinCampamento = sf['rivalSinCampamento'] == true
-        ..llegadaPronto = sf['llegadaPronto'] as bool?
-        ..superpelea = sf['superpelea'] == true
-        ..granPrix = sf['granPrix'] == true
-        ..reality = sf['reality'] == true
-        ..boxeo = sf['boxeo'] == true
-        ..kick = sf['kick'] == true
-        ..deporte = '${(sf['otro'] as List?)?.elementAtOrNull(0) ?? ''}'
-        ..orgDeporte = '${(sf['otro'] as List?)?.elementAtOrNull(1) ?? ''}'
-        ..atleta = _i((sf['otro'] as List?)?.elementAtOrNull(2), 0)
-        ..tituloDeporte = (sf['otro'] as List?)?.elementAtOrNull(3) == 1
-        ..primaDeporte = _i((sf['otro'] as List?)?.elementAtOrNull(4), 0)
-        ..caraACara = sf['caraACara'] == true
-        ..nacional = sf['nacional'] == true
-        ..plan = _i(sf['plan'], -1)
-        ..avancesConPlan = _i(sf['avancesConPlan'], 0)
-        ..videoDelRival = sf['videoDelRival'] == true
-        ..ruedaCaliente = sf['ruedaCaliente'] == true
-        ..campamento = _i(sf['campamento'], 0)
-        ..avancesConCampamento = _i(sf['avancesConCampamento'], 0)
-        ..rivalLiga = sf['rivalLiga'] as String? ?? '';
+      m.scheduledFight = _fechaFromJson(sf, m);
+    }
+    final otra = d['segundaFecha'];
+    if (otra is Map<String, dynamic>) {
+      m
+        ..segundaFecha = _fechaFromJson(otra, m)
+        ..ligaDeLaSegunda = '${otra['liga'] ?? ''}';
     }
 
     final investList = (d['investments'] as List?) ?? [];

@@ -101,6 +101,7 @@ import 'cartelera.dart';
 import 'cercanos.dart';
 import 'tu_gente.dart';
 import 'momentos_de_deporte.dart';
+import 'tu_casa.dart';
 import 'vivir_del_deporte.dart';
 import 'reputaciones.dart';
 import 'vida.dart';
@@ -506,6 +507,17 @@ class Manager {
   LeagueOffer? currentLeagueOffer;
   FightOffer? currentOffer;
   ScheduledFight? scheduledFight;
+
+  /// La otra fecha, cuando compites en dos disciplinas: espera a que pase la
+  /// primera (lib/tu_casa.dart). La liga, si es de la jaula: si la dejas, se cae.
+  ScheduledFight? segundaFecha;
+  String ligaDeLaSegunda = '';
+
+  /// Con quién tienes algo firmado: hasta la noche, no se les mueve.
+  Set<String> get rivalesFirmados => {
+        if (scheduledFight != null) scheduledFight!.opponent.name,
+        if (segundaFecha != null) segundaFecha!.opponent.name,
+      };
   // El enfriamiento vive en el setter, no en cada sitio que crea un evento.
   // Antes solo lo aplicaba el generador aleatorio, asi que una oferta de
   // patrocinio o del torneo KOTS podia caer justo detras de un evento y
@@ -1147,7 +1159,7 @@ Manager({
         ocupados: nombresOcupados,
         intocables: {
           currentFighter.name,
-          if (scheduledFight != null) scheduledFight!.opponent.name,
+          ...rivalesFirmados,
           if (currentOffer != null) currentOffer!.opponent.name,
         });
     if (n > 0 || cambia) {
@@ -1175,7 +1187,7 @@ Manager({
       objetivos: objetivosActivos,
       intocables: {
         currentFighter.name,
-        if (scheduledFight != null) scheduledFight!.opponent.name,
+        ...rivalesFirmados,
         if (currentOffer != null) currentOffer!.opponent.name,
       },
       yaRegistradosFuera: nombresOcupados,
@@ -1555,6 +1567,7 @@ Manager({
     // Si los días se van en otra cosa, ya no estás allí.
     if (!_enSesionDeSparring) _sparring = null;
     mirarTuGente();
+    if (scheduledFight == null) pasaLaSegundaFecha();
 
     // El establo: lo que tocaba hoy y no se decidió lo lleva tu ayudante, y la
     // promotora busca rival a quien esté para pelear.
@@ -5317,7 +5330,7 @@ Manager({
   Set<String> get _comprometidos => {
         for (final p in agendaDelEstablo) ...[p.peleador, p.rival],
         for (final o in _agencia?.pactadas ?? const <OfertaDePelea>[]) ...[o.cliente, o.rival],
-        if (scheduledFight != null) scheduledFight!.opponent.name,
+        ...rivalesFirmados,
         ...enTuProximoEvento,
         for (final e in _promo?.contratos.entries ?? const <MapEntry<String, ContratoDePeleador>>[])
           if (e.value.peleas > 0) e.key,
@@ -5327,7 +5340,7 @@ Manager({
   bool _peleaPendienteFuera(String nombre) =>
       agendaDelEstablo.any((p) => p.peleador == nombre || p.rival == nombre) ||
       (_agencia?.pactadas.any((o) => o.cliente == nombre || o.rival == nombre) ?? false) ||
-      scheduledFight?.opponent.name == nombre;
+      rivalesFirmados.contains(nombre);
 
   /// Con contrato vivo en tu promotora pelea solo para ti: su liga de antes no
   /// le programa, ni el establo ni la agencia le buscan pelea fuera.
@@ -5674,11 +5687,11 @@ Manager({
   /// que viene de ganar; un #1-#3 que viene de ganar puede ir al cinturón.
   /// Devuelve el rival y si es por el título.
   (Fighter, bool)? _rivalParaElEstablo(Fighter f, League liga, Random r) {
-    final String? firmado = scheduledFight?.opponent.name;
+    final Set<String> firmados = rivalesFirmados;
     bool libre(Fighter x) =>
         !identical(x, f) &&
         x.name != currentFighter.name &&
-        x.name != firmado &&
+        !firmados.contains(x.name) &&
         !esCompanero(x.name) &&
         !_enLaAgenda(x.name) &&
         puedePelear(x, year, month);
@@ -7518,6 +7531,7 @@ Manager({
     companeros.remove(pupilo.name);
     _sparringsEquipo = null;
     currentFighter = pupilo;
+    segundaFecha = null;
     paisDelJugador = suPais;
     pupilo.pais = suPais;
     _reiniciarCarreraDelPeleador();
@@ -14253,7 +14267,7 @@ Manager({
         if (x.weightClass == f.weightClass && ligaDeEtiqueta(x.leagueTag) == liga.acronym) x,
     ];
     final Fighter? campeon = gente.where((x) => x.rank == 0 && !identical(x, f)).firstOrNull;
-    if (campeon == null || campeon.name == currentFighter.name || campeon.name == scheduledFight?.opponent.name) return false;
+    if (campeon == null || campeon.name == currentFighter.name || rivalesFirmados.contains(campeon.name)) return false;
     final (g, _, _, _, _) = _disputarEnElMundo(f, campeon, liga, rng ?? _rng, titulo: true);
     _ponerDeAcuerdoElCinturon(liga, f.weightClass, gente);
     _leagueRosters.clear();
@@ -14949,7 +14963,7 @@ Manager({
     final List<Fighter> l = [
       for (final f in _globalFighters)
         if (f.age <= 22 && f.weightClass == currentFighter.weightClass && f.name != currentFighter.name &&
-            !companeros.contains(f.name) && !rivals.contains(f.name) && scheduledFight?.opponent.name != f.name)
+            !companeros.contains(f.name) && !rivals.contains(f.name) && !rivalesFirmados.contains(f.name))
           f,
     ];
     return l.isEmpty ? null : l[r.nextInt(l.length)];
@@ -20393,9 +20407,9 @@ Manager({
       // Con la pelea por el título ya firmada, el cinturón no se juega antes.
       // Tampoco con la oferta encima de la mesa: te ofrecían al campeón y esa
       // misma semana perdía el cinturón en una pelea simulada.
-      final String? firmado = scheduledFight?.opponent.name;
+      final Set<String> firmados = rivalesFirmados;
       final String? ofrecido = currentOffer?.opponent.name;
-      if (champion.fighterName == firmado || champion.fighterName == ofrecido) continue;
+      if (firmados.contains(champion.fighterName) || champion.fighterName == ofrecido) continue;
       // Ni el campeón que tiene fecha en la agenda de tu establo.
       if (_enLaAgenda(champion.fighterName)) continue;
 
@@ -20411,7 +20425,7 @@ Manager({
       final Set<String> teAcabanDePerder =
           currentFighter.history.take(3).map((r) => r.opponentName).toSet();
       final npcs = roster
-          .where((f) => f.name != currentFighter.name && f.name != firmado && f.name != ofrecido)
+          .where((f) => f.name != currentFighter.name && !firmados.contains(f.name) && f.name != ofrecido)
           .toList();
       if (npcs.length < 2) continue;
 
@@ -23047,9 +23061,9 @@ Manager({
       // Tu rival firmado está en su campamento: no pelea con nadie hasta la fecha.
       // Y nadie pelea antes de recuperarse de la última, ni más de lo que toca
       // al año (`puedePelear`): las estrellas, una.
-      final String? firmado = scheduledFight?.opponent.name;
+      final Set<String> firmados = rivalesFirmados;
       bool libre(Fighter f) =>
-          f.name != currentFighter.name && f.name != firmado && !_enLaAgenda(f.name) &&
+          f.name != currentFighter.name && !firmados.contains(f.name) && !_enLaAgenda(f.name) &&
           !_peleaPorTuAgenda(f.name) && puedePelear(f, year, month);
       final eligible = roster.where((f) => libre(f) && f.rank >= 1 && f.rank <= 10).toList();
       if (eligible.isEmpty) continue;

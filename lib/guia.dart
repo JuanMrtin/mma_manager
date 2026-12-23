@@ -12,6 +12,8 @@ import 'fuera_de_casa.dart';
 import 'honores.dart';
 import 'manager.dart';
 import 'permisos.dart';
+
+import 'tu_casa.dart';
 import 'peso.dart';
 import 'random_events.dart' show enDolares;
 import 'seleccion.dart';
@@ -555,6 +557,23 @@ final List<Capitulo> kCapitulos = [
       cuando: (m) => m.isProfessional && m.currentLeague != null && exclusividadDe(m.currentLeague!) != Exclusividad.abierta,
       tuyo: (m) => !m.isProfessional || m.currentLeague == null ? null : 'Tu contrato: ${exclusividadDe(m.currentLeague!).titulo.toLowerCase()}.',
       pregunta: Pregunta('Eres campeón y quieres un torneo de grappling en marzo. Peleas en abril. ¿Qué dirán?', ['Que sí, es solo grappling', 'Casi seguro que no', 'No tienen nada que decir'], 1, 'Una lesión en marzo les deja sin estelar en abril.')),
+  Capitulo('casa', 'Tu promotora y sus otras disciplinas', ParteDeGuia.deportes,
+      que: 'Algunas promotoras organizan más de un deporte. Si peleas para una, lo de dentro se habla, no se pide por escrito.',
+      como: [
+        'Puedes pedirles que te estudien, una noche suelta, las dos cosas a la vez, un contrato aparte o cambiarte del todo.',
+        'Miran tu nivel ahí, lo que has hecho en eso, cómo vienes, lo que vendes, si hay sitio en tu peso, cuánto te necesitan donde estás, los años y vuestro trato.',
+        'Pueden decir que sí, ofrecerte menos dinero o una prueba, mandarte a ganar algo fuera o pedirte que esperes. Lo que te prometen, lo cumplen.',
+        'Con un contrato que cubre las dos cosas puedes tener dos fechas firmadas. Se pelea primero la que llega antes; si sales tocado, la otra se cae.',
+        'Si te cambias, tu contrato de la jaula queda en pausa dos años. Tus peleas te esperan; tu puesto, no.',
+        'Lo que ganas en una disciplina lo ven en la otra. Con dos cinturones de la misma casa, sube tu bolsa en las dos.',
+      ],
+      decides: ['Probar una noche o cambiarte de golpe.', 'Dos deportes a la vez, o llegar fresco a uno.'],
+      trae: ['Muchas noches en medio año se pagan: más cansancio, menos nivel en las dos y alguna lesión.'],
+      toca: ['permisos', 'contratos', 'compaginar'],
+      donde: 'Móvil, Promotora, «Hablar con» tu promotora',
+      cuando: (m) => m.laCasa != null,
+      tuyo: (m) => m.laCasa == null ? null : '${m.nombreDeLaCasa(m.laCasa!)} también organiza: ${m.lasOtrasDeTuCasa.map((o) => o.nombre).join(', ')}.',
+      pregunta: Pregunta('Peleas en la jaula en tres semanas y te ofrecen una noche de grappling en diez días. ¿Qué pasa?', ['No caben', 'Caben, pero llegas justo a la segunda', 'Caben sin problema'], 1, 'Sin golpes se recupera en diez días, pero el campamento de la segunda se queda a medias.')),
   Capitulo('seleccion', 'La selección', ParteDeGuia.deportes,
       que: 'Competir con tu país en los deportes que tienen federación.',
       como: [

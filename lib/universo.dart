@@ -3,6 +3,7 @@
 // que haya encima de la mesa. Solo datos (test/universo_test.dart); lo
 // que pasa con ellos, en lib/vivir_del_deporte.dart, lib/permisos.dart,
 // lib/seleccion.dart, lib/honores.dart y lib/cambio_de_deporte.dart.
+import 'casas.dart';
 import 'disciplinas.dart';
 
 int _n(Object? x) => (x as num?)?.toInt() ?? 0;
@@ -183,6 +184,10 @@ class Universo {
   OfertaDeCambio? oferta;
   int ultimaOferta;
 
+  /// El contrato de la jaula que te guardan mientras pruebas otra cosa de la
+  /// misma promotora (lib/tu_casa.dart).
+  EnPausa? pausa;
+
   /// Situaciones que ya han pasado, y en qué mes.
   final Map<String, int> pasado;
 
@@ -196,7 +201,7 @@ class Universo {
 
   Universo({this.principal, this.principalDe = 0, List<Etapa>? etapas, this.jaula = -1, this.jaulaDedicas = 0, Map<String, int>? picos, this.olvido = 0, List<Permiso>? permisos,
       Map<Deporte, int>? sanciones, Map<String, ViaDePlaza>? plazas, Set<int>? bandera, List<Honor>? honores, this.oferta, this.ultimaOferta = 0, Map<String, int>? pasado,
-      this.rivalAsequible = false, this.sinPeleaHasta = 0, Set<String>? abiertos, Set<String>? leidos})
+      this.rivalAsequible = false, this.sinPeleaHasta = 0, this.pausa, Set<String>? abiertos, Set<String>? leidos})
       : etapas = etapas ?? [],
         picos = picos ?? {},
         permisos = permisos ?? [],
@@ -214,7 +219,7 @@ class Universo {
         if (permisos.isNotEmpty) 'pe': [for (final p in permisos) p.toRow()], if (sanciones.isNotEmpty) 'sa': {for (final e in sanciones.entries) e.key.name: e.value},
         if (plazas.isNotEmpty) 'pl': {for (final e in plazas.entries) e.key: e.value.name}, if (bandera.isNotEmpty) 'b': [...bandera],
         if (honores.isNotEmpty) 'h': [for (final h in honores) h.toRow()], if (oferta != null) 'o': oferta!.toRow(), if (ultimaOferta > 0) 'u': ultimaOferta,
-        if (pasado.isNotEmpty) 'x': pasado, if (rivalAsequible) 'ra': 1, if (sinPeleaHasta > 0) 'sp': sinPeleaHasta,
+        if (pasado.isNotEmpty) 'x': pasado, if (rivalAsequible) 'ra': 1, if (sinPeleaHasta > 0) 'sp': sinPeleaHasta, if (pausa != null) 'pa': pausa!.toRow(),
         if (abiertos.isNotEmpty) 'ga': [...abiertos], if (leidos.isNotEmpty) 'gl': [...leidos],
       };
 
@@ -228,7 +233,7 @@ class Universo {
       sanciones: {for (final e in enteros(raw['sa']).entries) if (Deporte.de(e.key) case final Deporte d) d: e.value},
       plazas: {for (final e in (raw['pl'] as Map? ?? const {}).entries) '${e.key}': ViaDePlaza.values.where((v) => v.name == e.value).firstOrNull ?? ViaDePlaza.ranking},
       bandera: {for (final x in (raw['b'] as List? ?? const [])) _n(x)}, honores: [for (final x in (raw['h'] as List? ?? const [])) ?Honor.fromRow(x)],
-      oferta: OfertaDeCambio.fromRow(raw['o']), ultimaOferta: _n(raw['u']), pasado: enteros(raw['x']), rivalAsequible: _n(raw['ra']) == 1, sinPeleaHasta: _n(raw['sp']),
+      oferta: OfertaDeCambio.fromRow(raw['o']), ultimaOferta: _n(raw['u']), pasado: enteros(raw['x']), rivalAsequible: _n(raw['ra']) == 1, sinPeleaHasta: _n(raw['sp']), pausa: EnPausa.fromRow(raw['pa']),
       abiertos: {for (final x in (raw['ga'] as List? ?? const [])) '$x'}, leidos: {for (final x in (raw['gl'] as List? ?? const [])) '$x'},
     );
   }

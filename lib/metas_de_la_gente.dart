@@ -77,7 +77,7 @@ extension MetasDeLaGente on Manager {
   /// contigo, ni quien tiene una pelea o una historia a medias.
   bool _vaPorLibre(Fighter f) =>
       f.name != currentFighter.name &&
-      f.name != scheduledFight?.opponent.name &&
+      !rivalesFirmados.contains(f.name) &&
       f.name != currentOffer?.opponent.name &&
       f.name != ahijado &&
       !esTuHijo(f.name) &&

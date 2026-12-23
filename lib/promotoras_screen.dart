@@ -7,6 +7,11 @@
 import 'package:flutter/material.dart';
 
 import 'archivo.dart';
+import 'casa_screen.dart' show filaDeTuCasa;
+import 'casas.dart';
+import 'deportes_de_la_partida.dart';
+import 'deportes_screen.dart';
+import 'disciplinas.dart';
 import 'fighter.dart';
 import 'league.dart';
 import 'manager.dart';
@@ -16,6 +21,7 @@ import 'realismo_config.dart';
 import 'theme/app_theme.dart';
 import 'theme/promo_skin.dart';
 import 'traduccion/traducir.dart';
+import 'tu_casa.dart';
 import 'tu_gente.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
@@ -214,7 +220,9 @@ class _FichaDePromotoraState extends State<FichaDePromotora> {
                   style: AppTheme.body(size: 13.5, color: AppColors.silver, height: 1.4).copyWith(fontStyle: FontStyle.italic)),
               const SizedBox(height: 14),
               if (m.promotoras.contigo[l.acronym] case final LoVuestroCon c) _contigo(c),
+              if (abierta && m.laCasa?.liga == l.acronym) filaDeTuCasa(context, m, alVolver: () => setState(() {})),
               if (abierta) _comoLeVa(p, s),
+              if (abierta && m.modoDeDeportes != Modo.apagado) ?_disciplinas(),
               PanelCard(etiqueta: 'Quién manda', icono: Icons.badge_outlined, children: [
                 _persona(p.nombreDelDueno, nombreDelDuenoDeLiga(p.dueno)),
                 const SizedBox(height: 10),
@@ -283,6 +291,22 @@ class _FichaDePromotoraState extends State<FichaDePromotora> {
         ),
       ]),
     );
+  }
+
+  /// Lo demás que organiza, con quién manda en cada cosa.
+  Widget? _disciplinas() {
+    final CasaDeDeportes? c = casaDeLaLiga(l.acronym);
+    if (c == null) return null;
+    return PanelCard(key: const Key('susDisciplinas'), etiqueta: 'También organiza', icono: Icons.account_tree, children: [
+      for (final o in [for (final x in c.orgs) ?orgDeDeporte(x)])
+        FilaLinea(
+          key: Key('ver_${o.clave}'),
+          titulo: o.nombre,
+          detalle: disciplina(o.deporte).nombre,
+          icono: iconoDeDeporte(o.deporte),
+          onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DeportesScreen(manager: m, pagina: PaginaDeDeportes.mandan, deporte: o.deporte))),
+        ),
+    ]);
   }
 
   Widget _comoLeVa(PromotoraViva p, SaludDeLiga s) {

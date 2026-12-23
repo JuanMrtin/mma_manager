@@ -7855,3 +7855,17 @@ retocado; quien ya está en la base de MMA, o se llama como un retocado suyo, no
   boxeo (21 a 26), kickboxing (46 a 41) y muay thai (32 a 28) se quedan como estaban. Campeones del mundo: 15, 12, 14 y 14 de 16.
 - **El circuito nacional de grappling cuesta algo más** (63 a 65 de nivel medio): ahora lo llenan los españoles de verdad.
 - **En las montañas** ya no te visita una leyenda «en el gimnasio» (lo cazó `fuera_de_casa_test`).
+
+## Tu promotora y sus otras disciplinas (23-12-2026)
+
+Medido con `tool/sim/casas_sim_test.dart` (cuatro carreras de seis años por promotora, de 74 a 89 de nivel, pidiendo algo cada mes):
+
+| Lo que se pide | Lo que contestan |
+|---|---|
+| Una noche suelta | Que sí, algo más de la mitad; el resto, verte antes, ganar algo fuera o esperar |
+| Las dos cosas, o un contrato aparte | La mitad de las veces, primero una noche; una de cada seis acaba en papel |
+| Cambiarte | De 40, 17 con papel (6 de prueba, 7 cobrando menos y 4 enteros); 10, a ganar algo fuera |
+
+- **Lo que cuesta ir a dos o tres cosas:** sin salir de la jaula, de 14 a 19 peleas de MMA en seis años; compaginando, de 8 a 13.
+- **Dos fechas** hubo entre dos y catorce veces por carrera. Entre una noche a golpes y la siguiente tienen que pasar 36 días; tras una de tapiz, 10.
+

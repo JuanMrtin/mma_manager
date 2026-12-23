@@ -282,7 +282,7 @@ extension PromotorasDeLaPartida on Manager {
     final List<Fighter> l2 = [
       for (final f in mundo)
         if (ligaDeEtiqueta(f.leagueTag) == l.acronym && f.rank > 15 && f.age >= 30 && f.winStreak == 0 &&
-            f.name != currentFighter.name && !companeros.contains(f.name) && f.name != scheduledFight?.opponent.name &&
+            f.name != currentFighter.name && !companeros.contains(f.name) && !rivalesFirmados.contains(f.name) &&
             f.name != currentOffer?.opponent.name)
           f,
     ]..shuffle(r);

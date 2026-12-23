@@ -8,6 +8,7 @@
 import 'dart:math';
 
 import 'azar.dart';
+import 'casas.dart';
 import 'deportistas.dart';
 import 'disciplinas.dart';
 import 'universo.dart';
@@ -85,14 +86,19 @@ class ContratoDeporte {
   /// Mientras dure, no puedes competir en este deporte con otros.
   final bool exclusiva;
 
-  /// Hasta cuándo hay que cumplirlo (mes).
-  final int hasta;
-  ContratoDeporte(this.org, {required this.quedan, required this.bolsa, this.prima = 0, this.exclusiva = false, required this.hasta});
-  List<Object> toRow() => [org, quedan, bolsa, prima, exclusiva ? 1 : 0, hasta];
+  /// Hasta cuándo hay que cumplirlo (mes), y desde cuándo corre.
+  int hasta;
+  final int desde;
+
+  /// Qué clase de papel es (lib/casas.dart).
+  final TipoDeContrato tipo;
+  ContratoDeporte(this.org, {required this.quedan, required this.bolsa, this.prima = 0, this.exclusiva = false, required this.hasta, this.tipo = TipoDeContrato.serie, this.desde = 0});
+  List<Object> toRow() => [org, quedan, bolsa, prima, exclusiva ? 1 : 0, hasta, tipo.name, desde];
   static ContratoDeporte? fromRow(Object? r) {
     if (r is! List || r.length < 6) return null;
     int n(int i) => (r[i] as num?)?.toInt() ?? 0;
-    return ContratoDeporte('${r[0]}', quedan: n(1), bolsa: n(2), prima: n(3), exclusiva: n(4) == 1, hasta: n(5));
+    return ContratoDeporte('${r[0]}', quedan: n(1), bolsa: n(2), prima: n(3), exclusiva: n(4) == 1, hasta: n(5),
+        tipo: r.length > 7 ? TipoDeContrato.values.where((t) => t.name == r[6]).firstOrNull ?? TipoDeContrato.serie : TipoDeContrato.serie, desde: r.length > 7 ? n(7) : 0);
   }
 }
 
@@ -181,7 +187,8 @@ enum Via {
   tu('Por tu cuenta', 'Escribes tú. Tardan, y a veces no contestan.'),
   contacto('Un contacto', 'Alguien que conoces de allí habla por ti.'),
   representante('Tu representante', 'Va más rápido. Se queda lo suyo.'),
-  ellos('Te llaman ellos', '');
+  ellos('Te llaman ellos', ''),
+  casa('Tu promotora', '');
 
   const Via(this.titulo, this.texto);
   final String titulo, texto;
@@ -238,13 +245,17 @@ class PropuestaDeporte {
   int dentroDe;
   int combates;
   bool exclusiva;
-  final bool titulo;
-  PropuestaDeporte({this.rivalId = 0, this.rival = '', required this.bolsa, this.prima = 0, required this.dentroDe, this.combates = 1, this.exclusiva = false, this.titulo = false});
-  List<Object> toRow() => [rivalId, rival, bolsa, prima, dentroDe, combates, exclusiva ? 1 : 0, titulo ? 1 : 0];
+  bool titulo;
+
+  /// Lo que se firma, si es de tu promotora (lib/tu_casa.dart).
+  TipoDeContrato tipo;
+  PropuestaDeporte({this.rivalId = 0, this.rival = '', required this.bolsa, this.prima = 0, required this.dentroDe, this.combates = 1, this.exclusiva = false, this.titulo = false, this.tipo = TipoDeContrato.serie});
+  List<Object> toRow() => [rivalId, rival, bolsa, prima, dentroDe, combates, exclusiva ? 1 : 0, titulo ? 1 : 0, tipo.name];
   static PropuestaDeporte? fromRow(Object? r) {
     if (r is! List || r.length < 8) return null;
     int n(int i) => (r[i] as num?)?.toInt() ?? 0;
-    return PropuestaDeporte(rivalId: n(0), rival: '${r[1]}', bolsa: n(2), prima: n(3), dentroDe: n(4), combates: max(1, n(5)), exclusiva: n(6) == 1, titulo: n(7) == 1);
+    return PropuestaDeporte(rivalId: n(0), rival: '${r[1]}', bolsa: n(2), prima: n(3), dentroDe: n(4), combates: max(1, n(5)), exclusiva: n(6) == 1, titulo: n(7) == 1,
+        tipo: r.length > 8 ? TipoDeContrato.values.where((t) => t.name == r[8]).firstOrNull ?? TipoDeContrato.serie : TipoDeContrato.serie);
   }
 }
 
@@ -266,17 +277,23 @@ class Solicitud {
 
   /// Lo último que te han dicho.
   String dicen;
-  Solicitud(this.id, this.org, this.via, this.desde, {required this.responde, this.estado = EstadoDeSolicitud.enviada, this.porque, this.propuesta, this.interes = 50, this.paciencia = 3, Set<Pide>? pedido, this.dicen = ''})
+
+  /// Lo que le pediste a tu promotora y lo que ha contestado. Sin ello, es una
+  /// conversación con otra casa.
+  final PideALaCasa? pide;
+  DicenEnLaCasa? dice;
+  Solicitud(this.id, this.org, this.via, this.desde, {required this.responde, this.estado = EstadoDeSolicitud.enviada, this.porque, this.propuesta, this.interes = 50, this.paciencia = 3, Set<Pide>? pedido, this.dicen = '', this.pide, this.dice})
       : pedido = pedido ?? {};
 
-  List<Object?> toRow() => [id, org, via.name, desde, responde, estado.name, porque?.name, propuesta?.toRow(), interes, paciencia, [for (final p in pedido) p.name], dicen];
+  List<Object?> toRow() => [id, org, via.name, desde, responde, estado.name, porque?.name, propuesta?.toRow(), interes, paciencia, [for (final p in pedido) p.name], dicen, if (pide != null) ...[pide!.name, dice?.name]];
   static Solicitud? fromRow(Object? r) {
     if (r is! List || r.length < 12 || orgDeDeporte('${r[1]}') == null) return null;
     int n(int i) => (r[i] as num?)?.toInt() ?? 0;
     return Solicitud(n(0), '${r[1]}', Via.values.where((v) => v.name == r[2]).firstOrNull ?? Via.tu, n(3), responde: n(4),
         estado: EstadoDeSolicitud.values.where((v) => v.name == r[5]).firstOrNull ?? EstadoDeSolicitud.abandonada,
         porque: PorQueNo.values.where((v) => v.name == r[6]).firstOrNull, propuesta: PropuestaDeporte.fromRow(r[7]), interes: n(8), paciencia: n(9),
-        pedido: {for (final x in (r[10] as List? ?? const [])) ?Pide.values.where((p) => p.name == x).firstOrNull}, dicen: '${r[11]}');
+        pedido: {for (final x in (r[10] as List? ?? const [])) ?Pide.values.where((p) => p.name == x).firstOrNull}, dicen: '${r[11]}',
+        pide: r.length > 12 ? PideALaCasa.values.where((p) => p.name == r[12]).firstOrNull : null, dice: r.length > 13 ? DicenEnLaCasa.values.where((d) => d.name == r[13]).firstOrNull : null);
   }
 }
 
@@ -332,6 +349,11 @@ class LosDeportes {
   /// Los que ha tocado, el que más primero.
   List<FichaDeporte> tocados(int de) => [for (final f in (fichas[de] ?? const <Deporte, FichaDeporte>{}).values) if (!f.vacia) f]
     ..sort((a, b) => b.total != a.total ? b.total.compareTo(a.total) : b.hecho.compareTo(a.hecho));
+
+  void apuntarSolicitud(Solicitud s) {
+    solicitudes.insert(0, s);
+    if (solicitudes.length > 24) solicitudes.removeLast();
+  }
 
   List<Solicitud> get abiertas => [for (final s in solicitudes) if (s.estado.abierta) s];
 

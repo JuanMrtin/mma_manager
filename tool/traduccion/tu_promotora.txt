@@ -1,0 +1,969 @@
+# Tu promotora y sus otras disciplinas (lib/casas.dart, lib/tu_casa.dart, lib/casa_screen.dart).
+
+ES: Otro deporte
+EN: Another sport
+PT: Outro esporte
+
+ES: Tu segunda fecha
+EN: Your second date
+PT: Sua segunda data
+
+ES: Dejan de guardarte el sitio en la jaula
+EN: They stop holding your place in the cage
+PT: Deixam de guardar seu lugar na jaula
+
+ES: Acaba tu contrato de {0}
+EN: Your {0} contract ends
+PT: Acaba seu contrato de {0}
+
+ES: Tienes contrato con {0}, y también organiza esto: háblalo con ellos.
+EN: You have a contract with {0}, and they run this too: talk to them.
+PT: Você tem contrato com {0}, que também organiza isso: fale com eles.
+
+ES: GLORYA
+EN: GLORYA
+PT: GLORYA
+
+ES: Que te estudien
+EN: Get evaluated
+PT: Pedir uma avaliação
+
+ES: Te miran y te dicen qué verían bien y qué te falta. No compromete a nada.
+EN: They look at you and tell you what they'd accept and what you're missing. No strings attached.
+PT: Eles avaliam e dizem o que aceitariam e o que falta. Sem compromisso.
+
+ES: Una noche suelta
+EN: A one-off night
+PT: Uma noite avulsa
+
+ES: Un combate y vuelves a lo tuyo. Tu contrato no cambia.
+EN: One bout and back to your own thing. Your contract doesn't change.
+PT: Um combate e você volta ao seu. O contrato não muda.
+
+ES: Las dos cosas con ellos
+EN: Both sports with them
+PT: As duas coisas com eles
+
+ES: Un papel que cubre las dos: menos combates en la segunda y con condiciones de fechas.
+EN: One deal covering both: fewer bouts in the second, with conditions on dates.
+PT: Um contrato que cobre as duas: menos combates na segunda e com condições de datas.
+
+ES: Un contrato aparte
+EN: A separate contract
+PT: Um contrato à parte
+
+ES: Otro contrato, con su bolsa y sus combates. El de ahora sigue igual.
+EN: Another contract, with its own purse and bouts. Your current one stays the same.
+PT: Outro contrato, com sua bolsa e seus combates. O atual continua igual.
+
+ES: Cambiar de disciplina
+EN: Switch disciplines
+PT: Mudar de modalidade
+
+ES: Dejas la de ahora y te quedas en la casa. Contrato nuevo.
+EN: You leave your current one and stay with the promotion. New contract.
+PT: Você deixa a atual e fica na organização. Contrato novo.
+
+ES: Varios combates
+EN: Several bouts
+PT: Vários combates
+
+ES: Solo ata en este deporte.
+EN: It only binds you in this sport.
+PT: Só prende neste esporte.
+
+ES: Las dos disciplinas
+EN: Both disciplines
+PT: As duas modalidades
+
+ES: Los combates de aquí no se ponen a menos de seis semanas de una pelea tuya.
+EN: Bouts here are never set within six weeks of one of your fights.
+PT: Os combates daqui não são marcados a menos de seis semanas de uma luta sua.
+
+ES: Contrato aparte
+EN: Separate contract
+PT: Contrato à parte
+
+ES: Va por su cuenta: su bolsa, sus fechas y su duración.
+EN: It runs on its own: its purse, its dates and its length.
+PT: Corre por conta própria: sua bolsa, suas datas e sua duração.
+
+ES: De prueba
+EN: Trial
+PT: De teste
+
+ES: Dos combates y se decide. Lo de antes queda en pausa.
+EN: Two bouts, then they decide. What you had before is on hold.
+PT: Dois combates e se decide. O que você tinha fica em pausa.
+
+ES: Es lo tuyo ahora.
+EN: This is your sport now.
+PT: É o seu esporte agora.
+
+ES: Adelante
+EN: Go ahead
+PT: Vá em frente
+
+ES: Hay un hueco arriba
+EN: There's an opening at the top
+PT: Há uma vaga no topo
+
+ES: Sí, con condiciones
+EN: Yes, with conditions
+PT: Sim, com condições
+
+ES: Sí, cobrando menos
+EN: Yes, for less money
+PT: Sim, ganhando menos
+
+ES: Un contrato de prueba
+EN: A trial contract
+PT: Um contrato de teste
+
+ES: Primero, una noche
+EN: One night first
+PT: Primeiro, uma noite
+
+ES: Gana algo fuera y habláis
+EN: Win something elsewhere, then talk
+PT: Ganhe algo fora e vocês conversam
+
+ES: Te necesitan donde estás
+EN: They need you where you are
+PT: Precisam de você onde está
+
+ES: Cuando acabes tu contrato
+EN: When your contract is up
+PT: Quando seu contrato acabar
+
+ES: Ahora no, más adelante sí
+EN: Not now, maybe later
+PT: Agora não, mais adiante sim
+
+ES: Te han estudiado
+EN: They've evaluated you
+PT: Avaliaram você
+
+ES: El cinturón de tu peso está vacante.
+EN: The belt in your weight is vacant.
+PT: O cinturão do seu peso está vago.
+
+ES: Hay sitio en tu peso.
+EN: There's room in your weight.
+PT: Há lugar no seu peso.
+
+ES: Tu peso está lleno.
+EN: Your weight class is full.
+PT: Seu peso está cheio.
+
+ES: Hablar con {0}
+EN: Talk to {0}
+PT: Falar com {0}
+
+ES: Hay un papel encima de la mesa
+EN: There's a deal on the table
+PT: Há uma proposta na mesa
+
+ES: Sus otras disciplinas y lo que puedes pedir
+EN: Their other disciplines and what you can ask for
+PT: Suas outras modalidades e o que você pode pedir
+
+ES: Hablar de {0}
+EN: Talk about {0}
+PT: Falar de {0}
+
+ES: Lo que van a mirar
+EN: What they'll look at
+PT: O que vão avaliar
+
+ES: Qué les pides
+EN: What you ask for
+PT: O que você pede
+
+ES: Se lo has dicho. Lo hablan entre ellos y te contestan en unos días.
+EN: You've told them. They'll talk it over and answer in a few days.
+PT: Você falou com eles. Vão conversar entre si e responder em alguns dias.
+
+ES: Una casa, varias disciplinas
+EN: One promotion, several disciplines
+PT: Uma organização, várias modalidades
+
+ES: Ahora no tienes contrato con una promotora que organice más de una disciplina.
+EN: You're not under contract with a promotion that runs more than one discipline.
+PT: Você não tem contrato com uma organização que promova mais de uma modalidade.
+
+ES: Lo que tienes firmado
+EN: What you've signed
+PT: O que você assinou
+
+ES: Te quedan
+EN: You have left
+PT: Faltam
+
+ES: Qué contrato es
+EN: Type of contract
+PT: Tipo de contrato
+
+ES: MMA, en pausa
+EN: MMA, on hold
+PT: MMA, em pausa
+
+ES: Te guardan
+EN: They're holding
+PT: Guardam para você
+
+ES: Durante
+EN: For
+PT: Durante
+
+ES: Volver a la jaula
+EN: Return to the cage
+PT: Voltar à jaula
+
+ES: ¿Volver a la jaula?
+EN: Return to the cage?
+PT: Voltar à jaula?
+
+ES: Se acaba lo que tienes firmado aquí y retomas las peleas que dejaste en pausa. El puesto hay que ganarlo otra vez.
+EN: What you've signed here ends and you pick up the fights you left on hold. Your ranking has to be earned again.
+PT: Acaba o que você assinou aqui e você retoma as lutas que deixou em pausa. A posição tem que ser conquistada de novo.
+
+ES: VOLVER
+EN: RETURN
+PT: VOLTAR
+
+ES: {0} meses más
+EN: {0} more months
+PT: Mais {0} meses
+
+ES: En {0} días
+EN: In {0} days
+PT: Em {0} dias
+
+ES: Tus fechas
+EN: Your dates
+PT: Suas datas
+
+ES: Si sales tocado de la primera, la segunda se cae.
+EN: If you come out of the first one hurt, the second is off.
+PT: Se você sair machucado da primeira, a segunda cai.
+
+ES: Aliada
+EN: Partner
+PT: Parceira
+
+ES: Tu récord en esto
+EN: Your record in this
+PT: Seu cartel nisso
+
+ES: En tu peso
+EN: In your weight
+PT: No seu peso
+
+ES: {0} por combate
+EN: {0} per bout
+PT: {0} por combate
+
+ES: Es una aliada: se prestan gente para una noche. Un contrato, aquí no.
+EN: A partner promotion: they lend each other people for a night. No contracts here.
+PT: É uma parceira: emprestam gente por uma noite. Contrato, aqui não.
+
+ES: Ya estáis hablando de esto.
+EN: You're already discussing this.
+PT: Vocês já estão conversando sobre isso.
+
+ES: Hablarlo
+EN: Talk about it
+PT: Conversar
+
+ES: La jaula de la misma casa. Aquí ya te conocen, y eso abre la puerta; lo demás hay que saber hacerlo.
+EN: The same promotion's cage. They already know you, and that opens the door; the rest you have to be able to do.
+PT: A jaula da mesma organização. Já conhecem você, e isso abre a porta; o resto é preciso saber fazer.
+
+ES: Pedir una oportunidad
+EN: Ask for a chance
+PT: Pedir uma oportunidade
+
+ES: Tienes otra fecha a {0} días de esa. No se puede estar en dos sitios.
+EN: You have another date {0} days from that one. You can't be in two places.
+PT: Você tem outra data a {0} dias dessa. Não dá para estar em dois lugares.
+
+ES: La misma federación lleva también: {0}.
+EN: The same federation also runs: {0}.
+PT: A mesma federação também cuida de: {0}.
+
+ES: Hablarlo con {0}
+EN: Talk to {0} about it
+PT: Falar disso com {0}
+
+ES: Lo que te quedaría a ti. Si las fechas chocan, solo se puede firmar una.
+EN: What you'd keep. If the dates clash, you can only sign one.
+PT: O que ficaria para você. Se as datas baterem, só dá para assinar uma.
+
+ES: Tu promotora y sus otras disciplinas
+EN: Your promotion and its other disciplines
+PT: Sua organização e suas outras modalidades
+
+ES: Algunas promotoras organizan más de un deporte. Si peleas para una, lo de dentro se habla, no se pide por escrito.
+EN: Some promotions run more than one sport. If you fight for one, anything in-house is talked over, not requested in writing.
+PT: Algumas organizações promovem mais de um esporte. Se você luta por uma, o que é de dentro se conversa, não se pede por escrito.
+
+ES: Puedes pedirles que te estudien, una noche suelta, las dos cosas a la vez, un contrato aparte o cambiarte del todo.
+EN: You can ask to be evaluated, for a one-off night, for both at once, for a separate contract or to switch completely.
+PT: Você pode pedir uma avaliação, uma noite avulsa, as duas coisas ao mesmo tempo, um contrato à parte ou mudar de vez.
+
+ES: Miran tu nivel ahí, lo que has hecho en eso, cómo vienes, lo que vendes, si hay sitio en tu peso, cuánto te necesitan donde estás, los años y vuestro trato.
+EN: They look at your level there, what you've done in it, your form, how well you sell, whether there's room in your weight, how much they need you where you are, your age and how you get along.
+PT: Eles olham seu nível ali, o que você já fez nisso, sua fase, o quanto você vende, se há lugar no seu peso, o quanto precisam de você onde está, a idade e a relação entre vocês.
+
+ES: Pueden decir que sí, ofrecerte menos dinero o una prueba, mandarte a ganar algo fuera o pedirte que esperes. Lo que te prometen, lo cumplen.
+EN: They may say yes, offer less money or a trial, send you to win something elsewhere or ask you to wait. What they promise, they deliver.
+PT: Podem dizer que sim, oferecer menos dinheiro ou um teste, mandar você ganhar algo fora ou pedir que espere. O que prometem, cumprem.
+
+ES: Con un contrato que cubre las dos cosas puedes tener dos fechas firmadas. Se pelea primero la que llega antes; si sales tocado, la otra se cae.
+EN: With a contract that covers both you can have two dates signed. The earlier one goes first; if you come out hurt, the other is off.
+PT: Com um contrato que cobre as duas você pode ter duas datas assinadas. A que chega antes vem primeiro; se você sair machucado, a outra cai.
+
+ES: Si te cambias, tu contrato de la jaula queda en pausa dos años. Tus peleas te esperan; tu puesto, no.
+EN: If you switch, your cage contract is on hold for two years. Your fights wait for you; your ranking doesn't.
+PT: Se você mudar, seu contrato da jaula fica em pausa por dois anos. Suas lutas esperam; sua posição, não.
+
+ES: Lo que ganas en una disciplina lo ven en la otra. Con dos cinturones de la misma casa, sube tu bolsa en las dos.
+EN: What you win in one discipline gets noticed in the other. With two belts from the same promotion, your purse goes up in both.
+PT: O que você ganha em uma modalidade é visto na outra. Com dois cinturões da mesma organização, sua bolsa sobe nas duas.
+
+ES: Probar una noche o cambiarte de golpe.
+EN: Try one night or switch outright.
+PT: Testar uma noite ou mudar de vez.
+
+ES: Dos deportes a la vez, o llegar fresco a uno.
+EN: Two sports at once, or arriving fresh for one.
+PT: Dois esportes ao mesmo tempo, ou chegar inteiro em um.
+
+ES: Muchas noches en medio año se pagan: más cansancio, menos nivel en las dos y alguna lesión.
+EN: Too many nights in half a year take their toll: more fatigue, a lower level in both and the odd injury.
+PT: Muitas noites em meio ano cobram seu preço: mais cansaço, menos nível nas duas e alguma lesão.
+
+ES: Móvil, Promotora, «Hablar con» tu promotora
+EN: Phone, Promotion, “Talk to” your promotion
+PT: Celular, Organização, “Falar com” sua organização
+
+ES: {0} también organiza: {1}.
+EN: {0} also runs: {1}.
+PT: {0} também organiza: {1}.
+
+ES: Peleas en la jaula en tres semanas y te ofrecen una noche de grappling en diez días. ¿Qué pasa?
+EN: You fight in the cage in three weeks and you're offered a grappling night in ten days. What happens?
+PT: Você luta na jaula em três semanas e oferecem uma noite de grappling em dez dias. O que acontece?
+
+ES: No caben
+EN: They don't both fit
+PT: Não cabem
+
+ES: Caben, pero llegas justo a la segunda
+EN: They fit, but you're short on time for the second
+PT: Cabem, mas você chega apertado na segunda
+
+ES: Caben sin problema
+EN: They fit easily
+PT: Cabem sem problema
+
+ES: Sin golpes se recupera en diez días, pero el campamento de la segunda se queda a medias.
+EN: Without strikes you recover in ten days, but the camp for the second is cut in half.
+PT: Sem golpes dá para se recuperar em dez dias, mas o camp da segunda fica pela metade.
+
+ES: También organiza
+EN: Also runs
+PT: Também organiza
+
+ES: Tu nivel ahí
+EN: Your level there
+PT: Seu nível ali
+
+ES: Lo que has hecho en esto
+EN: What you've done in this
+PT: O que você já fez nisso
+
+ES: Nunca has competido a esas reglas.
+EN: You've never competed under those rules.
+PT: Você nunca competiu com essas regras.
+
+ES: Llevas {0}.
+EN: You're {0}.
+PT: Você tem {0}.
+
+ES: Llevas {0}, y ya te han visto aquí.
+EN: You're {0}, and they've already seen you here.
+PT: Você tem {0}, e já viram você aqui.
+
+ES: Cómo vienes
+EN: Your form
+PT: Sua fase
+
+ES: Tu nombre llena un cartel.
+EN: Your name fills a card.
+PT: Seu nome enche um card.
+
+ES: Te conoce bastante gente.
+EN: Quite a few people know you.
+PT: Bastante gente conhece você.
+
+ES: Fuera de aquí te conoce poca gente.
+EN: Outside of here few people know you.
+PT: Fora daqui pouca gente conhece você.
+
+ES: Sitio en tu peso
+EN: Room in your weight
+PT: Lugar no seu peso
+
+ES: Cuánto te necesitan donde estás
+EN: How much they need you where you are
+PT: O quanto precisam de você onde está
+
+ES: Eres su campeón.
+EN: You're their champion.
+PT: Você é o campeão deles.
+
+ES: Estás cerca del cinturón. No les sobras.
+EN: You're close to the belt. They can't spare you.
+PT: Você está perto do cinturão. Não podem abrir mão de você.
+
+ES: Te queda una pelea. Pueden pasar sin ti una temporada.
+EN: You have one fight left. They can do without you for a while.
+PT: Falta uma luta. Eles podem ficar sem você por um tempo.
+
+ES: Te quedan {0} peleas. Pueden pasar sin ti una temporada.
+EN: You have {0} fights left. They can do without you for a while.
+PT: Faltam {0} lutas. Eles podem ficar sem você por um tempo.
+
+ES: Cómo os lleváis
+EN: How you get along
+PT: Como é a relação
+
+ES: Bien, y eso pesa.
+EN: Well, and that counts.
+PT: Boa, e isso pesa.
+
+ES: Mal. Ahora no te deben ningún favor.
+EN: Badly. They don't owe you any favors right now.
+PT: Ruim. Agora não devem nenhum favor a você.
+
+ES: Ni bien ni mal.
+EN: Neither good nor bad.
+PT: Nem boa nem ruim.
+
+ES: En esto, a tu edad, ya se está de salida.
+EN: In this sport, at your age, people are on their way out.
+PT: Nisso, na sua idade, já se está de saída.
+
+ES: Ya no te ven de aquí a diez años.
+EN: They don't see you here in ten years.
+PT: Já não veem você aqui daqui a dez anos.
+
+ES: Tienes tiempo por delante.
+EN: You have time ahead of you.
+PT: Você tem tempo pela frente.
+
+ES: Estás de baja.
+EN: You're out injured.
+PT: Você está lesionado.
+
+ES: No tienes nada firmado.
+EN: You have nothing signed.
+PT: Você não tem nada assinado.
+
+ES: Tienes una fecha dentro de {0} días.
+EN: You have a date in {0} days.
+PT: Você tem uma data em {0} dias.
+
+ES: Vienes de ganar {0} seguidas.
+EN: You've won your last {0}.
+PT: Você vem de {0} vitórias seguidas.
+
+ES: Vienes de perder {0} seguidas.
+EN: You've lost your last {0}.
+PT: Você vem de {0} derrotas seguidas.
+
+ES: Vienes de ganar.
+EN: You won your last one.
+PT: Você vem de vitória.
+
+ES: Vienes de perder.
+EN: You lost your last one.
+PT: Você vem de derrota.
+
+ES: No hay nada reciente que mirar.
+EN: There's nothing recent to look at.
+PT: Não há nada recente para avaliar.
+
+ES: No es de tu promotora.
+EN: It doesn't belong to your promotion.
+PT: Não é da sua organização.
+
+ES: Ahí ya tienes contrato.
+EN: You already have a contract there.
+PT: Você já tem contrato ali.
+
+ES: A tu edad, de esto no se vive. Una noche suelta, sí.
+EN: At your age, you can't make a living from this. A one-off night, yes.
+PT: Na sua idade, não dá para viver disso. Uma noite avulsa, sim.
+
+ES: Eso ya se lo preguntaste. No van a cambiar de idea por insistir.
+EN: You already asked them that. Pushing won't change their mind.
+PT: Isso você já perguntou. Insistir não vai mudar a opinião deles.
+
+ES: Ya no peleas para ellos. Nadie contesta.
+EN: You don't fight for them anymore. Nobody answers.
+PT: Você não luta mais por eles. Ninguém responde.
+
+ES: El papel está en la app Deportes, en «Conversaciones».
+EN: The offer is in the Sports app, under “Conversations”.
+PT: A proposta está no app Esportes, em “Conversas”.
+
+ES: «Ven un día y que te vean los de allí. Si les gustas, hay sitio».
+EN: “Come by one day and let their people see you. If they like you, there's a spot.”
+PT: “Venha um dia para o pessoal de lá ver você. Se gostarem, há lugar”.
+
+ES: «Una noche y vuelves. Me gusta».
+EN: “One night and you come back. I like it.”
+PT: “Uma noite e você volta. Gostei”.
+
+ES: «Allí vas a estar mejor que aquí, y los dos lo sabemos». Te pasa el contrato.
+EN: “You'll be better off there than here, and we both know it.” The contract slides across the table.
+PT: “Lá você vai estar melhor do que aqui, e nós dois sabemos disso”. O contrato chega às suas mãos.
+
+ES: «Dos contratos y dos carpetas. No me mezcles las fechas».
+EN: “Two contracts, two folders. Don't mix up my dates.”
+PT: “Dois contratos e duas pastas. Não misture as datas”.
+
+ES: «El cinturón de tu peso no tiene dueño y necesito a alguien que lo pelee. ¿Te atreves?».
+EN: “The belt in your weight has no owner and I need someone to fight for it. Are you up for it?”
+PT: “O cinturão do seu peso não tem dono e preciso de alguém para disputar. Topa?”.
+
+ES: «Las dos cosas, sí. A mi manera: lejos de tus peleas y solo con nosotros».
+EN: “Both, yes. My way: well away from your fights, and only with us.”
+PT: “As duas coisas, sim. Do meu jeito: longe das suas lutas e só com a gente”.
+
+ES: «Te cojo. Pero ahí empiezas de nuevo, y lo que cobras también».
+EN: “You're in. But over there you start again, and so does your pay.”
+PT: “Aceito você. Mas ali você começa de novo, e o que ganha também”.
+
+ES: «Dos combates. Si va bien, te quedas. Si no, vuelves a lo tuyo y aquí no ha pasado nada».
+EN: “Two bouts. If it goes well, you stay. If not, you go back to your own thing and no hard feelings.”
+PT: “Dois combates. Se for bem, você fica. Se não, volta ao seu e fica tudo certo”.
+
+ES: «Antes de hablar de contratos quiero verte una noche. Tengo un hueco».
+EN: “Before we talk contracts I want to see you one night. I have a slot.”
+PT: “Antes de falar de contratos quero ver você uma noite. Tenho uma vaga”.
+
+ES: «Todavía no. Ve a {0}, gana algo y te llamo yo».
+EN: “Not yet. Go to {0}, win something and I'll call you.”
+PT: “Ainda não. Vá para {0}, ganhe algo e eu ligo para você”.
+
+ES: «Tienes un cinturón en juego y me hablas de otra cosa. Cuando pase, hablamos».
+EN: “You have a belt on the line and you're talking about something else. Once it's over, we'll talk.”
+PT: “Você tem um cinturão em jogo e me fala de outra coisa. Quando passar, conversamos”.
+
+ES: «Eres mi campeón. El cartel lo hago contigo, no sin ti».
+EN: “You're my champion. I build the card with you, not without you.”
+PT: “Você é meu campeão. Monto o card com você, não sem você”.
+
+ES: «Estás muy cerca del cinturón. No te voy a mover ahora».
+EN: “You're very close to the belt. I'm not moving you now.”
+PT: “Você está muito perto do cinturão. Não vou mexer com você agora”.
+
+ES: «Me debes {0} peleas. Cúmplelas y el papel lo pongo yo encima de la mesa».
+EN: “You owe me {0} fights. See them through and I'll put the deal on the table myself.”
+PT: “Você me deve {0} lutas. Cumpra e eu mesmo ponho o contrato na mesa”.
+
+ES: «Se te acaba el contrato. Primero renovamos ese; lo otro va detrás».
+EN: “Your contract is running out. We renew that first; the rest comes after.”
+PT: “Seu contrato está acabando. Primeiro renovamos esse; o outro vem depois”.
+
+ES: «Cúrate primero. En unos meses me llamas y lo miramos».
+EN: “Get healthy first. Call me in a few months and we'll look at it.”
+PT: “Primeiro se cure. Em alguns meses você me liga e a gente vê”.
+
+ES: «Esas noches se llenan con nombres. Cuando te conozca más gente, te pongo yo en el cartel».
+EN: “Those nights sell out on names. When more people know you, I'll put you on the card myself.”
+PT: “Essas noites enchem com nomes. Quando mais gente conhecer você, eu mesmo ponho você no card”.
+
+ES: «En tu peso tengo más gente que fechas. Pregúntame dentro de cinco meses».
+EN: “In your weight I have more people than dates. Ask me in five months.”
+PT: “No seu peso tenho mais gente do que datas. Pergunte daqui a cinco meses”.
+
+ES: «Primero arreglamos lo nuestro. Luego, si acaso, hablamos de otras cosas».
+EN: “First we sort things out between us. Then, maybe, we talk about the rest.”
+PT: “Primeiro a gente se acerta. Depois, quem sabe, falamos de outras coisas”.
+
+ES: «A tu edad no te voy a construir ahí una carrera». Lo dice con cariño.
+EN: “At your age I'm not going to build you a career there.” It's said kindly.
+PT: “Na sua idade não vou construir uma carreira para você ali”. Diz isso com carinho.
+
+ES: Te han estado mirando para {0}. {1}.
+EN: They've been looking at you for {0}. {1}.
+PT: Andaram avaliando você para {0}. {1}.
+
+ES: Tienes una fecha dentro de {0} días. Primero, esa.
+EN: You have a date in {0} days. That one first.
+PT: Você tem uma data em {0} dias. Primeiro, essa.
+
+ES: {0} deja la jaula de {1} y se queda en la casa: {2}.
+EN: {0} leaves the {1} cage but stays with the promotion: {2}.
+PT: {0} deixa a jaula da {1} e fica na organização: {2}.
+
+ES: Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+EN: Your cage contract is on hold: they keep your fight for two years. Not your ranking.
+PT: Seu contrato da jaula fica em pausa: guardam a luta por dois anos. A posição, não.
+
+ES: Tu contrato de la jaula queda en pausa: te guardan las {0} peleas dos años. El puesto, no.
+EN: Your cage contract is on hold: they keep your {0} fights for two years. Not your ranking.
+PT: Seu contrato da jaula fica em pausa: guardam as {0} lutas por dois anos. A posição, não.
+
+ES: El contrato de {0} se cambia por este.
+EN: The {0} contract is swapped for this one.
+PT: O contrato de {0} é trocado por este.
+
+ES: Ya no te guardan el sitio.
+EN: They're no longer holding your place.
+PT: Já não guardam seu lugar.
+
+ES: Primero, cúrate.
+EN: Heal up first.
+PT: Primeiro, se cure.
+
+ES: Tu puesto lo tiene otro. Se recupera como se ganó.
+EN: Someone else has your ranking. You get it back the way you earned it.
+PT: Outro está na sua posição. Ela se recupera como foi conquistada.
+
+ES: Vuelves a la jaula de {0}: una pelea a {1}.
+EN: You're back in the {0} cage: one fight at {1}.
+PT: Você volta à jaula da {0}: uma luta a {1}.
+
+ES: Vuelves a la jaula de {0}: {1} peleas a {2}.
+EN: You're back in the {0} cage: {1} fights at {2}.
+PT: Você volta à jaula da {0}: {1} lutas a {2}.
+
+ES: Se lo preguntaste hace poco. Dales medio año.
+EN: You asked them recently. Give them half a year.
+PT: Você perguntou há pouco. Dê meio ano a eles.
+
+ES: {0} dice que todavía no.
+EN: {0} says not yet.
+PT: {0} diz que ainda não.
+
+ES: «Lo tuyo lo haces muy bien. Esto es otra cosa».
+EN: “You're very good at what you do. This is something else.”
+PT: “O seu você faz muito bem. Isto é outra coisa”.
+
+ES: «Aprende a moverte en una jaula y vuelve».
+EN: “Learn to move in a cage and come back.”
+PT: “Aprenda a se mover numa jaula e volte”.
+
+ES: «Haz un par de peleas en una más pequeña y vuelve».
+EN: “Have a couple of fights in a smaller one and come back.”
+PT: “Faça umas duas lutas em uma menor e volte”.
+
+ES: {0} quiere verte en la jaula. La oferta está en la app Deportes: se puede discutir punto por punto.
+EN: {0} wants to see you in the cage. The offer is in the Sports app: you can negotiate it point by point.
+PT: {0} quer ver você na jaula. A oferta está no app Esportes: dá para discutir ponto por ponto.
+
+ES: Entre una y otra
+EN: Between the two
+PT: Entre uma e outra
+
+ES: {0} días. Después de una noche a golpes hacen falta {1}.
+EN: {0} days. After a night of strikes you need {1}.
+PT: {0} dias. Depois de uma noite de golpes são necessários {1}.
+
+ES: {0} días. Después de un día de tapiz hacen falta {1}.
+EN: {0} days. After a day on the mat you need {1}.
+PT: {0} dias. Depois de um dia de tatame são necessários {1}.
+
+ES: {0} días. A la segunda llegarás sin campamento entero.
+EN: {0} days. You'll reach the second without a full camp.
+PT: {0} dias. Você chegará à segunda sem um camp completo.
+
+ES: {0} días. Da tiempo a preparar las dos.
+EN: {0} days. Enough time to prepare for both.
+PT: {0} dias. Dá tempo de preparar as duas.
+
+ES: Si te rompes
+EN: If you get hurt
+PT: Se você se machucar
+
+ES: Un nocaut en la primera te quita la segunda.
+EN: A knockout in the first costs you the second.
+PT: Um nocaute na primeira tira a segunda de você.
+
+ES: Una rodilla en la primera te quita la segunda.
+EN: A bad knee in the first costs you the second.
+PT: Um joelho machucado na primeira tira a segunda de você.
+
+ES: Hay margen para subir y volver a bajar.
+EN: There's room to go up and come back down.
+PT: Há margem para subir e voltar a baixar.
+
+ES: Son dos básculas casi seguidas.
+EN: That's two weigh-ins almost back to back.
+PT: São duas pesagens quase seguidas.
+
+ES: Quién te prepara
+EN: Who gets you ready
+PT: Quem prepara você
+
+ES: Nadie: a ese deporte no le das ni una tarde.
+EN: Nobody: you don't give that sport a single afternoon.
+PT: Ninguém: você não dedica nem uma tarde a esse esporte.
+
+ES: Vas cansado.
+EN: You're tired.
+PT: Você está sentindo o cansaço.
+
+ES: Con carga encima.
+EN: Carrying some load.
+PT: Com carga acumulada.
+
+ES: Fresco.
+EN: Fresh.
+PT: Sem cansaço.
+
+ES: Se cae lo de {0}.
+EN: {0} is off.
+PT: Caiu o combate da {0}.
+
+ES: Se cae la pelea contra {0}.
+EN: The fight against {0} is off.
+PT: Caiu a luta contra {0}.
+
+ES: {0} no estará en {1}.
+EN: {0} won't be at {1}.
+PT: {0} não estará na {1}.
+
+ES: {0} se cae de su pelea contra {1}.
+EN: {0} is out of the fight against {1}.
+PT: {0} está fora da luta contra {1}.
+
+ES: Se ha pasado la fecha.
+EN: The date has gone by.
+PT: A data passou.
+
+ES: Con esta baja no llegas.
+EN: You won't make it with this injury.
+PT: Com essa lesão você não chega.
+
+ES: Con esta baja no llegas, y a tu promotora no le ha hecho gracia.
+EN: You won't make it with this injury, and your promotion isn't happy.
+PT: Com essa lesão você não chega, e sua organização não gostou nada.
+
+ES: Tu rival ya no pelea. Te buscan a otro.
+EN: Your opponent no longer fights. They're finding you another.
+PT: Seu adversário não luta mais. Estão procurando outro.
+
+ES: Campeón en dos disciplinas de la misma casa. Desde hoy, el cartel empieza por tu nombre.
+EN: Champion in two disciplines of the same promotion. From today, the card starts with your name.
+PT: Campeão em duas modalidades da mesma organização. A partir de hoje, o card começa pelo seu nome.
+
+ES: En {0} lo han visto todos, también los que llevan lo tuyo.
+EN: Everyone at {0} saw it, including the people who handle your main sport.
+PT: Na {0} todos viram, inclusive quem cuida do seu esporte principal.
+
+ES: Son {0} seguidas aquí. En {1} ya preguntan si te está quitando sitio en lo tuyo.
+EN: That's {0} losses in a row here. At {1} they're starting to ask if it's getting in the way of your main sport.
+PT: São {0} derrotas seguidas aqui. Na {1} já perguntam se isso está atrapalhando seu esporte principal.
+
+ES: Campeón en dos disciplinas
+EN: Two-discipline champion
+PT: Campeão em duas modalidades
+
+ES: {0}, campeón en dos disciplinas de {1}.
+EN: {0}, champion in two {1} disciplines.
+PT: {0}, campeão em duas modalidades da {1}.
+
+ES: Dentro de dos meses dejamos de guardarte el sitio en la jaula. Si quieres volver, es ahora.
+EN: In two months we stop holding your place in the cage. If you want to come back, it's now.
+PT: Em dois meses deixamos de guardar seu lugar na jaula. Se quiser voltar, é agora.
+
+ES: dos deportes a la vez
+EN: two sports at once
+PT: dois esportes ao mesmo tempo
+
+ES: Llevas {0} noches en medio año, entre unas reglas y otras. Vas a menos en las dos. {1}
+EN: You've had {0} nights in half a year, between one set of rules and another. You're slipping in both. {1}
+PT: São {0} noites em meio ano, entre umas regras e outras. Você está caindo nas duas. {1}
+
+ES: Y el cuerpo ya ha avisado: {0}.
+EN: And your body has already sent a warning: {0}.
+PT: E o corpo já avisou: {0}.
+
+ES: «Me dijiste que ganarías algo y lo has ganado. Lo prometido».
+EN: “You said you'd win something and you did. As promised.”
+PT: “Você disse que ganharia algo e ganhou. Como prometido”.
+
+ES: Quedamos en hablar por estas fechas de {0}. Si sigues queriendo, dínoslo.
+EN: We agreed to talk about {0} around this time. If you still want it, let us know.
+PT: Combinamos de falar da {0} por estas datas. Se ainda quiser, avise a gente.
+
+ES: «Has cumplido. Yo también: aquí tienes el papel».
+EN: “You kept your word. So do I: here's the deal.”
+PT: “Você cumpriu. Eu também: aqui está o contrato”.
+
+ES: «Renovado lo primero, vamos con lo segundo».
+EN: “With the first one renewed, let's do the second.”
+PT: “Renovado o primeiro, vamos ao segundo”.
+
+ES: {0}. El papel está en la app Deportes, en «Conversaciones».
+EN: {0}. The offer is in the Sports app, under “Conversations”.
+PT: {0}. A proposta está no app Esportes, em “Conversas”.
+
+ES: «Se me ha caído uno del cartel y he pensado en ti. Una noche, otras reglas, y vuelves a lo tuyo».
+EN: “Someone dropped off the card and I thought of you. One night, different rules, and back to your own thing.”
+PT: “Um saiu do card e pensei em você. Uma noite, outras regras, e você volta ao seu”.
+
+ES: Una llamada que no esperabas
+EN: A call you weren't expecting
+PT: Uma ligação que você não esperava
+
+ES: Llaman de {0}. Te han visto en {1} y te quieren en su cartel.
+EN: It's {0} on the line. They've seen you in {1} and want you on their card.
+PT: Ligam da {0}. Viram você no {1} e querem você no card.
+
+ES: Tienes contrato con {0}, y ellos lo saben.
+EN: You're under contract with {0}, and they know it.
+PT: Você tem contrato com a {0}, e eles sabem disso.
+
+ES: Contárselo a {0} y pedir permiso
+EN: Tell {0} and ask permission
+PT: Contar à {0} e pedir permissão
+
+ES: Decirles que no, y que {0} lo sepa
+EN: Turn them down, and let {0} know
+PT: Dizer não, e que a {0} saiba
+
+ES: {0} no te deja.
+EN: {0} won't let you.
+PT: {0} não deixa.
+
+ES: Los de {0} dicen que volverán a llamar.
+EN: {0} say they'll call again.
+PT: O pessoal da {0} diz que vai ligar de novo.
+
+ES: {0} firma el permiso.
+EN: {0} signs the permission.
+PT: {0} assina a permissão.
+
+ES: La propuesta de {0} está en la app Deportes, en «Conversaciones».
+EN: {0}'s offer is in the Sports app, under “Conversations”.
+PT: A proposta da {0} está no app Esportes, em “Conversas”.
+
+ES: En {0} se enteran esa misma tarde.
+EN: {0} hear about it that same afternoon.
+PT: Na {0} ficam sabendo naquela mesma tarde.
+
+ES: No dicen gracias. Al mes siguiente te cogen el teléfono a la primera.
+EN: They don't say thank you. The next month they pick up on the first ring.
+PT: Não agradecem. No mês seguinte atendem ao primeiro toque.
+
+ES: Irte con ellos
+EN: Leave with them
+PT: Ir com eles
+
+ES: Firmas cuatro combates con {0}, a {1} cada uno. Desde hoy vives de {2}.
+EN: You sign for four bouts with {0}, at {1} each. From today, {2} is your living.
+PT: Você assina quatro combates com a {0}, a {1} cada. A partir de hoje você vive de {2}.
+
+ES: En {0} quitan tu foto del pasillo.
+EN: {0} take your photo off the hallway wall.
+PT: Na {0} tiram sua foto do corredor.
+
+ES: Pagas {0} por salir.
+EN: You pay {0} to get out.
+PT: Você paga {0} para sair.
+
+ES: Tu salida la pagan ellos, y te la descuentan de la bolsa.
+EN: They pay your exit, and take it out of your purse.
+PT: Eles pagam sua saída, e descontam da bolsa.
+
+ES: La prueba ha salido bien. Te quedas: el contrato nuevo está en la app Deportes, en «Conversaciones».
+EN: The trial went well. You're staying: the new contract is in the Sports app, under “Conversations”.
+PT: O teste deu certo. Você fica: o contrato novo está no app Esportes, em “Conversas”.
+
+ES: Has cumplido el contrato y queremos seguir. El nuevo está en la app Deportes, en «Conversaciones».
+EN: You've seen out the contract and we want to continue. The new one is in the Sports app, under “Conversations”.
+PT: Você cumpriu o contrato e queremos continuar. O novo está no app Esportes, em “Conversas”.
+
+ES: «Dos combates y no me has dado un disgusto. Este es el de verdad».
+EN: “Two bouts and not one headache. This is the real one.”
+PT: “Dois combates e nenhum desgosto. Este é o de verdade”.
+
+ES: «Otra vez los mismos, y contentos».
+EN: “Same people again, and happy about it.”
+PT: “Os mesmos de novo, e satisfeitos”.
+
+ES: Se acabó el contrato y no lo renuevan. {0} de {1}: no les salen las cuentas.
+EN: The contract is over and they're not renewing. {0} out of {1}: the numbers don't work for them.
+PT: O contrato acabou e não vão renovar. {0} de {1}: as contas não fecham para eles.
+
+ES: Se acabó la prueba
+EN: The trial is over
+PT: O teste acabou
+
+ES: El de {0} apaga el proyector. «No ha salido», dice.
+EN: The {0} executive switches off the projector. “It didn't work out.”
+PT: O dirigente da {0} desliga o projetor. “Não deu certo”, diz.
+
+ES: En la jaula de {0} te siguen guardando una pelea.
+EN: In the {0} cage they're still holding one fight for you.
+PT: Na jaula da {0} ainda guardam uma luta para você.
+
+ES: En la jaula de {0} te siguen guardando {1} peleas.
+EN: In the {0} cage they're still holding {1} fights for you.
+PT: Na jaula da {0} ainda guardam {1} lutas para você.
+
+ES: Seguir en esto por tu cuenta
+EN: Carry on with this on your own
+PT: Continuar nisso por conta própria
+
+ES: Recoges tus cosas y das las gracias.
+EN: You pack your things and say thank you.
+PT: Você recolhe suas coisas e agradece.
+
+ES: Desde mañana buscas tú las fechas. En {0} dejan de guardarte el sitio.
+EN: From tomorrow you find your own dates. {0} stop holding your place.
+PT: A partir de amanhã você busca as próprias datas. A {0} deixa de guardar seu lugar.
+
+ES: {0} pelea en la jaula de {1} y ahora también en {2}.
+EN: {0} fights in the {1} cage and now also in {2}.
+PT: {0} luta na jaula da {1} e agora também na {2}.
+
+ES: Tendrás dos fechas: si sales tocado de la primera, la segunda se cae.
+EN: You'll have two dates: if you come out of the first one hurt, the second is off.
+PT: Você terá duas datas: se sair machucado da primeira, a segunda cai.
+
+ES: Hasta entonces no puedes pelear en la jaula.
+EN: Until then you can't fight in the cage.
+PT: Até lá você não pode lutar na jaula.
+
+ES: Es un torneo de un día, dentro de {0} días. {1}
+EN: It's a one-day tournament, in {0} days. {1}
+PT: É um torneio de um dia, em {0} dias. {1}
+
+ES: Contra {0}, dentro de {1} días. {2} Si pierdes, no cuenta en tu récord de MMA, pero lo ve todo el mundo.
+EN: Against {0}, in {1} days. {2} If you lose, it doesn't count on your MMA record, but everyone sees it.
+PT: Contra {0}, em {1} dias. {2} Se perder, não conta no seu cartel de MMA, mas todo mundo vê.
+
+ES: ¿Caben las dos?
+EN: Do both fit?
+PT: Cabem as duas?
+
+ES: El principal
+EN: Main contract
+PT: O principal
+
+ES: Después, {0}
+EN: Then, {0}
+PT: Depois, {0}
+
+ES: {0}  ·  Contra {1}
+EN: {0}  ·  Against {1}
+PT: {0}  ·  Contra {1}

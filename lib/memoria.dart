@@ -356,7 +356,7 @@ extension MemoriaDelMundo on Manager {
       ...companeros,
       ...rivals,
       ...calorDeRivalidad.keys,
-      if (scheduledFight != null) scheduledFight!.opponent.name,
+      ...rivalesFirmados,
     }) {
       final int id = idPorNombre(n);
       if (id > 0) r.add(id);

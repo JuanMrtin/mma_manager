@@ -4,6 +4,8 @@
 import 'package:flutter/material.dart';
 
 import '../carrera_deportes.dart';
+import '../casa_screen.dart' show hablarConTuCasa, lineasDeLaCasa;
+import '../casas.dart';
 import '../deportes_de_la_partida.dart';
 import '../deportes_screen.dart' show iconoDeDeporte;
 import '../deportistas.dart';
@@ -13,6 +15,7 @@ import '../permisos.dart';
 import '../random_events.dart' show enDolares;
 import '../theme/app_theme.dart';
 import '../traduccion/traducir.dart';
+import '../tu_casa.dart';
 import 'imagenes_apps.dart';
 import 'kit.dart';
 import 'tx.dart';
@@ -36,6 +39,7 @@ Future<bool> seguroDelDeporte(BuildContext context, String titulo, String texto,
 
 /// Apuntarse, si se entra pagando, o elegir quién habla por ti.
 Future<void> hablarConEllos(BuildContext context, Manager m, OrgDeporte o, HacerEnDeporte alHacer, {void Function(Solicitud)? alHaber}) async {
+  if (m.loLlevaTuCasa(o)) return hablarConTuCasa(context, m, o, alHacer);
   Via? v = Via.tu;
   if (o.criterio != Acceso.abierta) {
     final String? quien = m.contactoEn(o.deporte);
@@ -115,6 +119,11 @@ class ConversacionDeporte extends StatelessWidget {
               m.dejarDeHablar(s);
               return 'Les dices que no. Lo entienden.';
             }, Icons.close));
+    final String mientras = p != null && p.tipo.esDeCambio
+        ? p.tipo.texto
+        : m.scheduledFight != null
+            ? 'Tendrás dos fechas: si sales tocado de la primera, la segunda se cae.'
+            : 'Hasta entonces no puedes pelear en la jaula.';
     final Widget? firmar = p == null || m.trabaParaFirmar(s) != null
         ? null
         : CtaButton(
@@ -126,8 +135,8 @@ class ConversacionDeporte extends StatelessWidget {
                 : alPreguntar(
                     '¿Firmas con ${o.nombre}?',
                     torneo
-                        ? 'Es un torneo de un día, dentro de ${p.dentroDe * 2} días. Hasta entonces no puedes pelear en la jaula.'
-                        : 'Contra ${p.rival}, dentro de ${p.dentroDe * 2} días. Hasta entonces no puedes pelear en la jaula. Si pierdes, no cuenta en tu récord de MMA, pero lo ve todo el mundo.',
+                        ? 'Es un torneo de un día, dentro de ${p.dentroDe * 2} días. $mientras'
+                        : 'Contra ${p.rival}, dentro de ${p.dentroDe * 2} días. $mientras Si pierdes, no cuenta en tu récord de MMA, pero lo ve todo el mundo.',
                     'FIRMAR',
                     () => m.firmarPropuesta(s)));
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -221,7 +230,16 @@ class ConversacionDeporte extends StatelessWidget {
         _dato('Te queda', enDolares(q.neto), color: AppColors.gold),
         if (p.prima > 0) _dato('Si ganas, además', enDolares(p.prima)),
         _dato('Firmas', p.combates == 1 ? 'Uno y ya' : '${p.combates} combates'),
+        if (p.tipo != TipoDeContrato.serie) ...[
+          _dato('Qué contrato es', p.tipo.titulo),
+          _nota(p.tipo.texto, arriba: 2, color: AppColors.muted),
+        ],
         if (p.exclusiva) _nota('En exclusiva: mientras dure, este deporte solo con ellos.', arriba: 2, color: AppColors.warning),
+      ],
+      if (m.scheduledFight != null && m.cabeOtraFecha(o) && !p.tipo.esDeCambio) ...[
+        const SizedBox(height: 10),
+        Tx('¿Caben las dos?', style: AppTheme.label(size: 12, color: AppColors.muted)),
+        lineasDeLaCasa(m.analizarLasFechas(o, p.dentroDe)),
       ],
       if (piden.isNotEmpty) ...[
         const SizedBox(height: 8),

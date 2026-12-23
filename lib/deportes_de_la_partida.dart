@@ -17,6 +17,7 @@ import 'archivo.dart';
 import 'boxeo.dart';
 import 'caracter.dart';
 import 'carrera_deportes.dart';
+import 'casas.dart';
 import 'comision.dart';
 import 'consecuencias.dart';
 import 'deberes.dart';
@@ -45,6 +46,7 @@ import 'sede.dart';
 import 'sedes_de_deportes.dart';
 import 'seleccion.dart';
 import 'tatami.dart';
+import 'tu_casa.dart';
 import 'tu_gente.dart';
 import 'universo.dart';
 import 'vivir_del_deporte.dart';
@@ -202,7 +204,10 @@ extension DeportesDeLaPartida on Manager {
         if (sf != null && sf.atleta > 0) sf.atleta,
         for (final s in losDeportes.abiertas) if (s.propuesta != null) s.propuesta!.rivalId,
       });
-      if (modo != Modo.simplificado) _losQueCambian(r, ano);
+      if (modo != Modo.simplificado) {
+        _losQueCambian(r, ano);
+        losQueCruzanDentroDeSuCasa(r, ano);
+      }
       pedirGuardadoDelMundo();
     }
     _lasNoticias(ultimo, antes, r);
@@ -212,6 +217,7 @@ extension DeportesDeLaPartida on Manager {
       _entrenarLosDeportes(r);
       _elContratoPide(r);
       if (modo != Modo.simplificado) _quizaTeBuscan(r);
+      mesDeTuCasa(r);
       final e = escenaDeDeporteDeHoy(r);
       if (e != null) traer(e);
     }
@@ -395,9 +401,10 @@ extension DeportesDeLaPartida on Manager {
   bool pidePermiso(Deporte d) =>
       tuExclusividad != null && haceFaltaPermiso(tuExclusividad!, grupoDe(d));
 
-  /// El torneo del pueblo, sin golpes, no lo mira nadie.
+  /// El torneo del pueblo, sin golpes, no lo mira nadie. Y para lo de tu propia
+  /// promotora no hay papel que pedir: se habla con ella (lib/tu_casa.dart).
   bool pidePermisoPara(OrgDeporte o) =>
-      pidePermiso(o.deporte) && (o.nivel.index >= NivelDeOrg.nacional.index || grupoDe(o.deporte).index >= Grupo.golpeo.index);
+      pidePermiso(o.deporte) && !esDeTuCasa(o) && (o.nivel.index >= NivelDeOrg.nacional.index || grupoDe(o.deporte).index >= Grupo.golpeo.index);
 
   int seguidoresPara(OrgDeporte o) => switch (o.clave) {
         'bx.gigantes' => 400000,
@@ -430,7 +437,7 @@ extension DeportesDeLaPartida on Manager {
       : switch (o.nivel) { NivelDeOrg.mundial => 16, NivelDeOrg.internacional => 10, _ => 5 } * (o.deporte == Deporte.boxeo ? 10 : 6) ~/ 10;
 
   bool tienesCartel(OrgDeporte o) {
-    if (o.tipo != TipoDeOrg.organismo || _nombreEnLaJaula) return true;
+    if (o.tipo != TipoDeOrg.organismo || _nombreEnLaJaula || esDeTuCasa(o)) return true;
     final f = losDeportes.siHay(idDe(currentFighter), o.deporte);
     if (f == null) return false;
     // Los combates de antes de los cinturones también cuentan.
@@ -454,7 +461,7 @@ extension DeportesDeLaPartida on Manager {
         if (o.tipo == TipoDeOrg.organismo)
           (que: '${victoriasPara(o)} victorias, o haber tenido un cinturón del escalón de abajo', tienes: tienesCartel(o))
         else if (o.nivel.index >= NivelDeOrg.internacional.index)
-          (que: 'Un historial en ${x.nombre.toLowerCase()}, o un nombre en la jaula', tienes: (f?.total ?? 0) >= 4 || _nombreEnLaJaula),
+          (que: 'Un historial en ${x.nombre.toLowerCase()}, o un nombre en la jaula', tienes: (f?.total ?? 0) >= 4 || _nombreEnLaJaula || esDeTuCasa(o)),
       ],
       if (o.criterio != Acceso.taquilla && o.nivel.index >= NivelDeOrg.internacional.index)
         (que: 'No pasar de ${x.declive + 3} años', tienes: currentFighter.age <= x.declive + 3),
@@ -467,6 +474,15 @@ extension DeportesDeLaPartida on Manager {
 
   /// Por qué ahora mismo no puedes ni preguntar; null, puedes.
   String? trabaPara(OrgDeporte o) {
+    final String? t = trabaDeSiempre(o);
+    if (t != null) return t;
+    final Solicitud? no = losDeportes.solicitudes.where((s) => s.org == o.clave && s.estado == EstadoDeSolicitud.rechazada).firstOrNull;
+    if (no != null && currentAbsWeek - no.responde < 30) return 'Te dijeron que no hace poco. Espera un par de meses.';
+    return null;
+  }
+
+  /// Lo mismo, sin contar lo que ya te hayan contestado.
+  String? trabaDeSiempre(OrgDeporte o) {
     if (modoDeDeportes == Modo.apagado) return 'Los otros deportes están apagados en esta partida.';
     if (isRetired && !entrenando) return 'Ya no compites.';
     if (reality != null || isInKots || enGrandPrix) return 'Estás en medio de un torneo.';
@@ -477,26 +493,24 @@ extension DeportesDeLaPartida on Manager {
     if (suspendidoEn(o.deporte) > 0) return 'La federación te tiene suspendido ${suspendidoEn(o.deporte) - mesDeHoy} meses.';
     final ContratoDeporte? c = losDeportes.siHay(idDe(currentFighter), o.deporte)?.contrato;
     // Un cinturón se pelea en las noches de tu promotora: no rompe el contrato.
-    if (c != null && c.exclusiva && c.org != o.clave && o.tipo != TipoDeOrg.organismo) return 'Tienes contrato en exclusiva con ${orgDeDeporte(c.org)?.nombre ?? ''}.';
+    if (c != null && c.exclusiva && c.org != o.clave && o.tipo != TipoDeOrg.organismo && !esAliada(o)) return 'Tienes contrato en exclusiva con ${orgDeDeporte(c.org)?.nombre ?? ''}.';
     if (elProximoSonLosJuegos(o) && !hayJuegos(year)) return 'Lo próximo son $kLosJuegos. Las plazas se reparten ese mismo año.';
     if (o.cada > 1 && cuantoFaltaPara(o) > 130) return 'Es cada dos años. El próximo, en ${fechaDentroDe(cuantoFaltaPara(o)).$3}.';
     if (losDeportes.abiertas.any((s) => s.org == o.clave)) return 'Ya estás hablando con ellos.';
     if (losDeportes.abiertas.length >= 3) return 'Tres conversaciones a la vez ya son muchas.';
-    final Solicitud? no = losDeportes.solicitudes.where((s) => s.org == o.clave && s.estado == EstadoDeSolicitud.rechazada).firstOrNull;
-    if (no != null && currentAbsWeek - no.responde < 30) return 'Te dijeron que no hace poco. Espera un par de meses.';
     return null;
   }
 
   Solicitud buscarEn(OrgDeporte o, Via via, {Random? rng}) {
+    if (loLlevaTuCasa(o)) return pedirALaCasa(o, PideALaCasa.especial, rng: rng);
     abrirLosDeportes();
     final Random r = rng ?? azarDeHistorias;
     // Donde se entra pagando no hay a quién convencer.
     final int espera = o.criterio == Acceso.abierta
         ? 0
-        : switch (via) { Via.tu => 5 + r.nextInt(7), Via.contacto => 2 + r.nextInt(4), Via.representante => 2 + r.nextInt(3), Via.ellos => 0 };
+        : switch (via) { Via.tu => 5 + r.nextInt(7), Via.contacto => 2 + r.nextInt(4), Via.representante => 2 + r.nextInt(3), _ => 0 };
     final s = Solicitud(losDeportes.siguiente++, o.clave, via, currentAbsWeek, responde: currentAbsWeek + espera);
-    losDeportes.solicitudes.insert(0, s);
-    if (losDeportes.solicitudes.length > 24) losDeportes.solicitudes.removeLast();
+    losDeportes.apuntarSolicitud(s);
     if (espera == 0) _contestan(s, r);
     return s;
   }
@@ -529,6 +543,7 @@ extension DeportesDeLaPartida on Manager {
 
   /// Lo que piensan de ti. Puede salir mal aunque lo tengas todo.
   void _contestan(Solicitud s, Random r) {
+    if (s.pide != null) return contestaLaCasa(s, r);
     final o = orgDeDeporte(s.org)!;
     final Disciplina x = disciplina(o.deporte);
     final f = fichaDe(o.deporte);
@@ -583,6 +598,7 @@ extension DeportesDeLaPartida on Manager {
     final double dif = nivelEn(o.deporte) - (o.liston - 9) + r.nextDouble() * 8 - 3 - fatigue / 25;
     if (dif > -3) {
       s.interes = (50 + dif * 3).round().clamp(35, 90);
+      if (s.pide != null) s.dice = DicenEnLaCasa.si;
       _proponen(s, o, disciplina(o.deporte).categoriaPara(currentFighter.weightClass), r);
       return 'Cinco asaltos con dos que no te conocen. Al acabar, uno te pregunta dónde entrenas.\nEl que manda se guarda el cronómetro. «Hablamos», dice.';
     }
@@ -599,16 +615,21 @@ extension DeportesDeLaPartida on Manager {
   /// Avances hasta el próximo en [o]; 0 donde se compite todo el año.
   int cuantoFaltaPara(OrgDeporte o) => o.meses.isEmpty ? 0 : _hastaElTorneo(o);
 
-  int _hastaElTorneo(OrgDeporte o) {
+  int _hastaElTorneo(OrgDeporte o) => proximasFechas(o, 1).firstOrNull ?? 30;
+
+  /// Los avances que faltan para cada una de las [cuantas] próximas.
+  List<int> proximasFechas(OrgDeporte o, int cuantas) {
+    final List<int> l = [];
     // A una final de conferencia se va con el autobús ya en marcha.
     final int alMenos = o.tipo == TipoDeOrg.universidad ? 4 : 9;
     for (int i = 0; i < 40; i++) {
       final int m = (month - 1 + i) % 12 + 1, ano = year + (month - 1 + i) ~/ 12;
       final int faltan = i * 15 + o.alDia - week;
       final bool este = o.esElOlimpico && hayJuegos(ano) ? m == kMesDeLosJuegos : o.seCelebraEn(ano) && o.meses.contains(m);
-      if (este && faltan >= alMenos) return faltan;
+      if (este && faltan >= alMenos) l.add(faltan);
+      if (l.length >= cuantas) break;
     }
-    return 30;
+    return l;
   }
 
   /// En año de Juegos, el mundial es ese.
@@ -654,6 +675,9 @@ extension DeportesDeLaPartida on Manager {
     return l.firstOrNull?.$1;
   }
 
+  /// La propuesta de siempre, para que tu promotora le ponga sus condiciones.
+  void ponerPropuesta(Solicitud s, OrgDeporte o, Random r) => _proponen(s, o, disciplina(o.deporte).categoriaPara(currentFighter.weightClass), r);
+
   double get _famaPara => (0.8 + currentFighter.socialMediaFollowers / 400000).clamp(0.8, 3.0);
 
   void _proponen(Solicitud s, OrgDeporte o, int cat, Random r) {
@@ -685,21 +709,25 @@ extension DeportesDeLaPartida on Manager {
       final double puesto = titulo ? 1.6 : (0.55 + aqui * 0.12).clamp(0.55, 1.1);
       int bolsa = o.criterio == Acceso.taquilla ? (o.paga * (0.35 + currentFighter.socialMediaFollowers / seguidoresPara(o) * 0.18)).round() : (o.paga * puesto * _famaPara).round();
       bolsa = _redondo((bolsa * (0.85 + s.interes / 300)).round().clamp(100, 25000000));
+      // Lo firmado es lo que se cobra; por el cinturón, algo más.
+      final ContratoDeporte? mio = f.contrato;
+      if (mio != null && mio.org == o.clave) bolsa = titulo ? max(mio.bolsa, _redondo((mio.bolsa * 1.4).round())) : mio.bolsa;
       final bool serie = o.tipo != TipoDeOrg.organismo && s.interes >= 62 && !titulo && o.nivel.index >= NivelDeOrg.nacional.index && f.contrato == null;
       p = PropuestaDeporte(rivalId: rival.id, rival: rival.nombre, bolsa: bolsa, prima: _redondo(bolsa ~/ 3), titulo: titulo,
           dentroDe: o.meses.isNotEmpty ? _hastaElTorneo(o) : (o.nivel.index >= NivelDeOrg.internacional.index ? 30 : 16) + r.nextInt(16), combates: serie ? 3 : 1, exclusiva: serie);
     }
+    if (p.rivalId > 0 || o.meses.isNotEmpty) p.dentroDe = fechaQueCabe(o, p.dentroDe);
     s
       ..estado = EstadoDeSolicitud.propuesta
       ..propuesta = p
       ..paciencia = 3
       ..responde = currentAbsWeek + max(8, min(14, p.dentroDe - 4))
       ..dicen = '';
-    if (s.via != Via.tu || o.criterio != Acceso.abierta) {
+    if (s.via != Via.casa && (s.via != Via.tu || o.criterio != Acceso.abierta)) {
       alBuzon(o.nombre, x.formato == Formato.torneo && p.rivalId == 0 ? 'Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.' : o.deporte == deportePrincipal && !entrenando ? 'Tenemos algo para ti. Lo tienes en Inicio.' : 'Tenemos algo para ti. Está en la app Deportes.', tipo: 'aviso');
     }
     // Sin tocar nada: lo lleva quien te representa.
-    if (modoDeDeportes == Modo.automatico && trabaParaFirmar(s) == null && s.interes >= 45) firmarPropuesta(s);
+    if (modoDeDeportes == Modo.automatico && s.via != Via.casa && trabaParaFirmar(s) == null && s.interes >= 45) firmarPropuesta(s);
   }
 
   /// Un aspirante; o, de vez en cuando, el campeón de otra casa.
@@ -731,7 +759,7 @@ extension DeportesDeLaPartida on Manager {
     if (p == null || p.rivalId == 0) return const [];
     return [
       for (final q in Pide.values)
-        if (!s.pedido.contains(q) && (q != Pide.uno || p.combates > 1) && (q != Pide.rival || !p.titulo)) q,
+        if (!s.pedido.contains(q) && (q != Pide.uno || p.combates > 1 && p.tipo == TipoDeContrato.serie) && (q != Pide.rival || !p.titulo)) q,
     ];
   }
 
@@ -790,12 +818,19 @@ extension DeportesDeLaPartida on Manager {
 
   /// Por qué no puedes firmar hoy; null, puedes.
   String? trabaParaFirmar(Solicitud s) {
+    // Lo ya firmado va delante.
+    pasaLaSegundaFecha();
     final p = s.propuesta;
     final o = orgDeDeporte(s.org)!;
     if (p == null) return 'No hay nada que firmar.';
     if (isRetired && !entrenando) return 'Ya no compites.';
     final sf = scheduledFight;
-    if (sf != null) return 'Tienes una fecha firmada contra ${sf.opponent.name}. No se puede estar en dos sitios.';
+    if (sf != null) {
+      if (p.tipo.esDeCambio) return trabaParaCambiarte;
+      if (!cabeOtraFecha(o)) return 'Tienes una fecha firmada contra ${sf.opponent.name}. No se puede estar en dos sitios.';
+      final c = comoCae(o, p.dentroDe);
+      if (c.encaje == Encaje.noCabe) return 'Tienes otra fecha a ${c.entreMedias * 2} días de esa. No se puede estar en dos sitios.';
+    }
     if (reality != null || isInKots || enGrandPrix || fuera != null) return 'Ahora mismo estás en otra cosa.';
     if (injuredWeeks >= p.dentroDe) return 'No llegas: sigues de baja ese día.';
     if (suspensionMedica >= p.dentroDe) return 'La comisión no te deja competir ese día.';
@@ -837,7 +872,7 @@ extension DeportesDeLaPartida on Manager {
     a ??= (cuadro ? otros.firstOrNull : otros.lastOrNull) ?? mundoDeDeportes.gente[o.deporte]!.first;
     final d = fechaDentroDe(p.dentroDe);
     final Sede sede = sedeDe(o, dentroDe: p.dentroDe);
-    scheduledFight = ScheduledFight(comoRival(a), d.$1, d.$2, d.$3, p.bolsa, sede: sede)
+    final nueva = ScheduledFight(comoRival(a), d.$1, d.$2, d.$3, p.bolsa, sede: sede)
       ..boxeo = true
       ..kick = x.ring?.patadas ?? false
       ..deporte = o.deporte.name
@@ -845,9 +880,11 @@ extension DeportesDeLaPartida on Manager {
       ..atleta = cuadro ? 0 : a.id
       ..tituloDeporte = p.titulo
       ..primaDeporte = p.prima;
+    ponerLaFecha(nueva);
     currentOffer = null;
-    if (f.contrato == null && p.combates > 1) {
-      f.contrato = ContratoDeporte(o.clave, quedan: p.combates, bolsa: p.bolsa, prima: p.prima, exclusiva: p.exclusiva, hasta: mesDeHoy + p.combates * 7);
+    final String cambio = p.tipo.esDeCambio ? '\n${cambiarteDentroDeLaCasa(o)}' : '';
+    if (p.combates > 1 && (f.contrato == null || p.tipo.esDeCambio)) {
+      f.contrato = ContratoDeporte(o.clave, quedan: p.combates, bolsa: p.bolsa, prima: p.prima, exclusiva: p.exclusiva, hasta: mesDeHoy + p.combates * 7, tipo: p.tipo, desde: mesDeHoy);
     }
     s
       ..estado = EstadoDeSolicitud.firmada
@@ -869,7 +906,7 @@ extension DeportesDeLaPartida on Manager {
           : '${currentFighter.name} firma en ${o.nombre}: ${x.nombre.toLowerCase()} contra ${a.nombre}.');
     }
     if (f.total == 0) recordar(TipoDeHecho.vida, quien: [idDe(currentFighter)], importancia: 3, datos: {'que': 'deporte', 'd': o.deporte.name});
-    return '${cuadro ? 'Estás en el cuadro.' : 'Firmado contra ${a.nombre}.'}$castigo';
+    return '${cuadro ? 'Estás en el cuadro.' : 'Firmado contra ${a.nombre}.'}$castigo${cambio.trimRight()}';
   }
 
   String _nombreDelTorneo(OrgDeporte o, int ano, int mes) =>
@@ -898,18 +935,22 @@ extension DeportesDeLaPartida on Manager {
       final c = f.contrato;
       if (c == null) continue;
       if (c.quedan <= 0) {
-        f.contrato = null;
+        if (!acabaElDeLaCasa(f, c, r)) f.contrato = null;
         continue;
       }
       if (mesDeHoy > c.hasta) {
+        if (acabaElDeLaCasa(f, c, r, vencido: true)) continue;
         f.contrato = null;
         gestoAnte(Mirada.promotores, -3);
         alBuzon(orgDeDeporte(c.org)?.nombre ?? '', 'El contrato vence con ${c.quedan} ${c.quedan == 1 ? 'combate' : 'combates'} sin hacer. No lo renuevan.', tipo: 'aviso');
         continue;
       }
       final int ultimo = f.combates.lastOrNull?.cuando ?? 0;
-      if (scheduledFight != null || injuredWeeks > 0 || suspendido || mesDeHoy - ultimo < 2 || losDeportes.abiertas.any((s) => s.org == c.org)) continue;
-      _teLlaman(orgDeDeporte(c.org)!, r);
+      final OrgDeporte suya = orgDeDeporte(c.org)!;
+      // Con una pelea lejana en lo tuyo, la otra cabe antes o después.
+      if (scheduledFight != null && (c.tipo == TipoDeContrato.serie || !cabeOtraFecha(suya) || weeksUntilFight() < kLejosDeTuPelea)) continue;
+      if (injuredWeeks > 0 || suspendido || mesDeHoy - ultimo < 2 || losDeportes.abiertas.any((s) => s.org == c.org)) continue;
+      _teLlaman(suya, r);
     }
   }
 
@@ -926,8 +967,7 @@ extension DeportesDeLaPartida on Manager {
 
   Solicitud _teLlaman(OrgDeporte o, Random r) {
     final s = Solicitud(losDeportes.siguiente++, o.clave, Via.ellos, currentAbsWeek, responde: currentAbsWeek + 10, interes: 58 + r.nextInt(20));
-    losDeportes.solicitudes.insert(0, s);
-    if (losDeportes.solicitudes.length > 24) losDeportes.solicitudes.removeLast();
+    losDeportes.apuntarSolicitud(s);
     _proponen(s, o, disciplina(o.deporte).categoriaPara(currentFighter.weightClass), r);
     return s;
   }
@@ -1229,6 +1269,7 @@ extension DeportesDeLaPartida on Manager {
     if (arriba) noticia(s == Salio.gana ? '${yo.name} gana a $rival en ${o.nombre} por $como.' : s == Salio.empata ? '${yo.name} y $rival empatan en ${o.nombre}.' : '$rival gana a ${yo.name} en ${o.nombre} por $como.');
     texto += '\n${_enQueSeVa(q)}';
     if (s == Salio.pierde) texto += _deberesDe(x);
+    texto += loQueDejaEnTuCasa(o, s, titulo: sf.tituloDeporte);
     if (f.total == 1) texto += '\nTu primera en ${x.nombre.toLowerCase()}. Va aparte del récord de la jaula.';
     _seAcaba();
     fatigue = (fatigue + 18).clamp(0, 100);
@@ -1252,12 +1293,13 @@ extension DeportesDeLaPartida on Manager {
     if (orgDeLaNoche != null) gastarPermiso(orgDeLaNoche!);
     scheduledFight = null;
     assignedReferee = null;
+    pasaLaSegundaFecha();
   }
 
   // ── EL TORNEO ─────────────────────────────────────────────────────────────
 
   EnElTapiz tuEnElTapiz(Deporte d, {int hechos = 0}) => EnElTapiz(idDe(currentFighter), currentFighter.name,
-      nivelEn(d) - fatigue / 18 - losDeportes.tocado * 4, cardio: currentFighter.cardio.toDouble())
+      nivelEn(d) - fatigue / 18 - losDeportes.tocado * 4 - castigoPorLoQueArrastras * 40, cardio: currentFighter.cardio.toDouble())
     ..gas = (100 - hechos * 9).clamp(55, 100).toDouble();
 
   EnElTapiz suyoEnElTapiz(Atleta a, {int hechos = 0}) => EnElTapiz(a.id, a.nombre, a.nivel, cardio: 72 + suerteFija(a.id, 5) * 18)
@@ -1352,6 +1394,7 @@ extension DeportesDeLaPartida on Manager {
         ? (gano ? 'Le ganas a ${a.nombre}. El cinturón de ${o.nombre} se va contigo.' : '${a.nombre} gana, y el cinturón de ${o.nombre} es suyo.')
         : gano ? 'Una sola pelea, sin cuadro y sin mañana. ${a.nombre} te levanta el brazo.' : 'Una sola pelea y es de ${a.nombre}. Os quedáis hablando en el centro, sentados.';
     texto += '\n${_enQueSeVa(q)}';
+    texto += loQueDejaEnTuCasa(o, gano ? Salio.gana : Salio.pierde, titulo: porElCinturon);
     _seAcaba();
     losDeportes
       ..tocado = 0

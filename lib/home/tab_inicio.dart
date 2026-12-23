@@ -77,9 +77,10 @@ extension _TabInicio on _HomeScreenState {
               if (m.nacional != null) _bandaNacional(),
               if (_haySegunda && !diaDePelea) _filaSegundaOportunidad(),
               if (m.suspendido && m.scheduledFight == null) _tarjetaSuspension(),
-              if (m.scheduledFight != null)
-                TutorialAncla(AnclaTutorial.cartel, margen: kMargenDeTarjeta, child: _cartelProximaPelea(diaDePelea, semanas))
-              else if (m.suspendido)
+              if (m.scheduledFight != null) ...[
+                TutorialAncla(AnclaTutorial.cartel, margen: kMargenDeTarjeta, child: _cartelProximaPelea(diaDePelea, semanas)),
+                if (m.segundaFecha case final s?) _filaDeLaSegunda(s),
+              ] else if (m.suspendido)
                 const SizedBox.shrink()
               else if (m.fightsLeftOnContract > 0 && m.currentOffer == null) ...[
                 // Entrenando, cómo está cada uno va en su fila de «Esta semana».
@@ -580,6 +581,26 @@ extension _TabInicio on _HomeScreenState {
         ? (conNoche && ciudad != null ? 'HOY ES EL DÍA  ·  $ciudad' : 'HOY ES EL DÍA')
         : (conNoche && ciudad != null ? '$falta  ·  $ciudad' : '$falta  ·  ${s.dateString}');
     return (cabecera: cabecera, cuenta: cuenta);
+  }
+
+  /// Con dos noches firmadas, la que viene detrás (lib/tu_casa.dart).
+  Widget _filaDeLaSegunda(ScheduledFight s) {
+    final m = widget.manager;
+    final String que = s.boxeo ? orgDeDeporte(s.orgDeporte)?.nombre ?? 'Otro deporte' : 'MMA';
+    final String cuando = 'En ${m.faltanPara(s) * 2} días';
+    return FilaLinea(
+      key: const Key('segundaFecha'),
+      titulo: 'Después, $que',
+      detalle: s.boxeo && s.atleta <= 0 ? cuando : '$cuando  ·  Contra ${s.opponent.name}',
+      icono: Icons.event,
+      color: AppColors.gold,
+      margin: const EdgeInsets.only(bottom: AppSpace.md),
+      onTap: () async {
+        if (m.laCasa == null) return _abrirDeportes(pagina: PaginaDeDeportes.tuya);
+        await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => CasaScreen(manager: m)));
+        _recarga(() {});
+      },
+    );
   }
 
   /// Un torneo no es contra nadie: el nombre, el sitio y quién manda.

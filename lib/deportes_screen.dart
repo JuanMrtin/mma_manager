@@ -8,6 +8,8 @@
 import 'package:flutter/material.dart';
 
 import 'carrera_deportes.dart';
+import 'casa_screen.dart' show filaDeTuCasa;
+import 'casas.dart' show hermanasDe;
 import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
 import 'disciplinas.dart';
@@ -18,6 +20,7 @@ import 'random_events.dart' show enDolares;
 import 'realismo_config.dart';
 import 'theme/app_theme.dart';
 import 'traduccion/traducir.dart';
+import 'tu_casa.dart';
 import 'vitrina_screen.dart' show CabeceraDeHistoria, fechaDe, duracionDe;
 import 'widgets/aviso_movil.dart';
 import 'widgets/imagenes_apps.dart';
@@ -192,6 +195,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
           _nota(m.esDiaDeTorneo ? m.reglasDeLaNoche : '${m.reglasDeLaNoche}\nContra ${sf.opponent.name}', arriba: 2),
           _nota(m.weeksUntilFight() <= 0 ? 'Es hoy.' : 'Faltan ${m.weeksUntilFight() * 2} días.', arriba: 2, color: AppColors.gold),
         ]),
+      if (_compite) filaDeTuCasa(context, m, alVolver: () => setState(() => widget.alCambiar?.call())),
       if (m.viveDeOtroDeporte && _compite) PanelDeQueVives(m: m, alHacer: _haz, alPreguntar: _seguro, alCambiar: () => setState(() => widget.alCambiar?.call())),
       if (m.tuExclusividad != null && !m.viveDeOtroDeporte && puede && _compite) PanelDelContrato(m: m, alPreguntar: _seguro),
       if (l.isEmpty)
@@ -253,6 +257,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
           if (c != null) ...[
             const Divider(height: 18, color: AppColors.border),
             _dato('Contrato', orgDeDeporte(c.org)?.nombre ?? ''),
+            _dato('Qué contrato es', c.tipo.titulo),
             _dato('Combates que quedan', '${c.quedan}'),
             _dato('Cada uno', '${enDolares(c.bolsa)}${c.prima > 0 ? ' + ${enDolares(c.prima)} si ganas' : ''}'),
             if (c.exclusiva) _nota('En exclusiva: en este deporte no puedes competir para otros.', arriba: 2, color: AppColors.warning),
@@ -344,7 +349,8 @@ class _DeportesScreenState extends State<DeportesScreen> {
   }
 
   Widget _organizacion(OrgDeporte o) {
-    final String? traba = m.trabaPara(o);
+    final bool casa = m.loLlevaTuCasa(o);
+    final String? traba = casa ? m.trabaDeSiempre(o) : m.trabaPara(o);
     final int cat = disciplina(o.deporte).categoriaPara(m.currentFighter.weightClass);
     final trono = m.mundoDeDeportes.trono(o.clave, cat);
     final bool torneo = !o.porVeladas && o.criterio != Acceso.taquilla;
@@ -357,6 +363,8 @@ class _DeportesScreenState extends State<DeportesScreen> {
         extra: o.escalon,
         children: [
           _dato('Dónde', o.ciudad.isEmpty ? 'Cerca de casa' : m.sedeDe(o).ciudad),
+          if (hermanasDe(o.clave) case final List<OrgDeporte> l when l.isNotEmpty)
+            _nota('La misma federación lleva también: ${l.map((y) => traducir(disciplina(y.deporte).nombre).toLowerCase()).toSet().join(', ')}.', arriba: 0, color: AppColors.muted),
           if (o.paraQuien.isNotEmpty) _dato('Se lo juegan', o.paraQuien),
           _dato('Cuándo', _cuando(o)),
           if (o.tapizPropio != null) _nota(o.reglas, arriba: 0),
@@ -391,7 +399,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
           else
             CtaButton(
                 key: Key('hablar_${o.clave}'),
-                label: o.criterio == Acceso.abierta ? 'Apuntarte' : 'Hablar con ellos',
+                label: casa ? 'Hablarlo con ${m.nombreDeLaCasa(m.laCasa!)}' : o.criterio == Acceso.abierta ? 'Apuntarte' : 'Hablar con ellos',
                 icon: o.criterio == Acceso.abierta ? Icons.edit : Icons.forum,
                 onPressed: () => hablarConEllos(context, m, o, _haz, alHaber: (s) {
                       if (s.propuesta != null) _p = PaginaDeDeportes.hablando;
@@ -439,7 +447,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
             Text(fmtDinero(m.loQueQueda(orgDeDeporte(s.org)!, s.propuesta!.bolsa).neto), style: AppTheme.stat(size: 18, color: AppColors.gold)),
           ]),
         ],
-        _nota('Lo que te quedaría a ti. Solo hay una fecha: si firmas una, las demás esperan.', color: AppColors.muted),
+        _nota('Lo que te quedaría a ti. Si las fechas chocan, solo se puede firmar una.', color: AppColors.muted),
       ]);
 
   // ── QUIÉN MANDA ───────────────────────────────────────────────────────────

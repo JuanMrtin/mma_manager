@@ -87,3 +87,20 @@ Lo que no se ha podido confirmar no se presenta en el juego como norma: se dice 
 | U9 | Hecha | `guia_test` |
 | U10 | Carreras A-G y décadas, hechas; falta medir la fluidez en un móvil real | `partidas_de_realismo_test`, `tool/sim/vivir_sim_test.dart` |
 | U11 | Cada deporte con su relato, sin nada ajeno; vídeo en 2D con ring donde lo hay y texto en los demás; fotos por deporte | `voz_de_deporte_test`, `deportes_pantalla_test`, `resumen_animado_test` |
+| U12 | Hecha: promotoras con varias disciplinas (`ESPECIFICACION_CASAS.md`) | `casas_test`, `casas_pantalla_test`, `tool/sim/casas_sim_test.dart` |
+
+### U12, punto por punto
+
+| Del documento | Dónde |
+|---|---|
+| 1. Una promotora, varias disciplinas | `kCasasDeDeportes`; «También organiza» en su ficha |
+| 2. Hablar con sus representantes | `CasaScreen` y `hablarConTuCasa`: cinco cosas que pedir |
+| 3. Una noche sin dejar lo tuyo | `PideALaCasa.especial`; a una aliada también se puede |
+| 4 y 5. Cambiar dentro, y lo que contestan | `Situacion` (nivel, historial, racha, tirón, sitio, puesto, contrato, edad, trato) y trece respuestas |
+| 6. Clases de contrato | `TipoDeContrato`; el exclusivo de la jaula, en `permisos.dart` |
+| 7. Calendario y preparación | `segundaFecha`, `encajan`, `analizarLasFechas`, y el desgaste de `_dosFrentes` |
+| 8. Reputación cruzada | `loQueDejaEnTuCasa`; con dos cinturones de la casa, un 25 % más de bolsa en las dos, una vez |
+| 9. Otras promotoras | `_teTientanDeFuera`: pedir permiso, decir que no y que se sepa, o irte con ellos |
+| 10. Sin sistema paralelo | Las solicitudes, propuestas y contratos de antes; las partidas de antes se abren igual |
+
+La GLORYA solo organiza kickboxing, como en la realidad: lo que tiene es una aliada, RISER, con la que se prestan gente.
