@@ -25,6 +25,8 @@ import 'peso.dart' show nombrePeso;
 import 'premios.dart';
 import 'promotoras_de_la_partida.dart';
 import 'realismo_config.dart';
+import 'reportajes.dart';
+import 'que_fue_de.dart';
 import 'reputaciones.dart';
 import 'tecnico.dart';
 import 'tu_gente.dart';
@@ -63,12 +65,16 @@ class LaHistoria {
   final Set<String> hechas;
   int ultima;
 
-  LaHistoria({Vitrina? vitrina, LosEternos? eternos, Linajes? linajes, List<Hallazgo>? hallazgos, Set<String>? hechas, this.ultima = 0})
+  /// Los reportajes publicados, el más reciente primero (lib/reportajes.dart).
+  final List<Reportaje> reportajes;
+
+  LaHistoria({Vitrina? vitrina, LosEternos? eternos, Linajes? linajes, List<Hallazgo>? hallazgos, Set<String>? hechas, this.ultima = 0, List<Reportaje>? reportajes})
       : vitrina = vitrina ?? Vitrina(),
         eternos = eternos ?? LosEternos(),
         linajes = linajes ?? Linajes(),
         hallazgos = hallazgos ?? [],
-        hechas = hechas ?? {};
+        hechas = hechas ?? {},
+        reportajes = reportajes ?? [];
 
   Map<String, dynamic> toJson() => {
         'v': vitrina.toJson(),
@@ -77,6 +83,7 @@ class LaHistoria {
         'h': [for (final h in hallazgos) h.toRow()],
         'x': [...hechas],
         'u': ultima,
+        if (reportajes.isNotEmpty) 'rp': [for (final r in reportajes) r.toRow()],
       };
 
   static LaHistoria fromJson(Object? raw) {
@@ -88,6 +95,7 @@ class LaHistoria {
       hallazgos: [for (final x in (raw['h'] as List? ?? const [])) ?Hallazgo.fromRow(x)],
       hechas: {for (final x in (raw['x'] as List? ?? const [])) '$x'},
       ultima: (raw['u'] as num?)?.toInt() ?? 0,
+      reportajes: [for (final x in (raw['rp'] as List? ?? const [])) ?Reportaje.fromRow(x)],
     );
   }
 }
@@ -792,6 +800,8 @@ extension HistoriaDeLaPartida on Manager {
   void mesDeLaHistoria() {
     ponerAlDiaLaVitrina();
     _losPrestamos();
+    mesDeLosReportajes();
+    mesDeLosRecuerdos();
     final Modo modo = modoDeHistoria;
     if (modo == Modo.apagado) return;
     _calendarioDeLosEternos();

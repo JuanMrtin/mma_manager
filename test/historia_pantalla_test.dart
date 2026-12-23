@@ -22,7 +22,10 @@ import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/memoria.dart';
 import 'package:mma_manager/archivo.dart';
 import 'package:mma_manager/mi_vida_screen.dart';
+import 'package:mma_manager/phone/app_prensa.dart';
+import 'package:mma_manager/phone/reportaje_ui.dart';
 import 'package:mma_manager/premios.dart';
+import 'package:mma_manager/reportajes.dart';
 import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/traduccion/traducir.dart';
@@ -31,6 +34,8 @@ import 'package:mma_manager/vitrina.dart';
 import 'package:mma_manager/vitrina_screen.dart';
 import 'package:mma_manager/widgets/cinturon_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'reportajes_test.dart' show conHistoria, loDejanCinco;
 
 final bool _capturas = Platform.environment['CAPTURAS'] != null;
 final GlobalKey _marco = GlobalKey();
@@ -176,6 +181,51 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       expect(tester.takeException(), isNull, reason: lang);
       if (lang == 'es') await _foto(tester, 'pelicula');
+    }
+  });
+
+  testWidgets('la vitrina con filtros', (tester) async {
+    final m = (await tester.runAsync(_abrir))!;
+    for (final lang in ['en', 'pt', 'es']) {
+      setLang(lang);
+      await _pon(tester, VitrinaScreen(key: ValueKey('f$lang'), manager: m), alto: lang == 'es' ? 1150 : 640);
+      await tester.ensureVisible(find.byKey(const Key('vitrina_filtrar')));
+      await tester.tap(find.byKey(const Key('vitrina_filtrar')));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byKey(const Key('filtro_ano')), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: lang);
+    }
+    final int antes = find.byType(PiezaPintada).evaluate().length;
+    await tester.ensureVisible(find.text('Lo grande').first);
+    await tester.tap(find.text('Lo grande').first);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(PiezaPintada).evaluate().length, lessThanOrEqualTo(antes));
+    expect(tester.takeException(), isNull);
+    await _foto(tester, 'filtros');
+  });
+
+  testWidgets('los reportajes: la sección de Prensa y cada uno por dentro', (tester) async {
+    final m = (await tester.runAsync(conHistoria))!;
+    loDejanCinco(m);
+    final uno = {for (final (r, _) in m.temas) r.tipo: r};
+    expect(uno.keys.toSet(), TipoDeReportaje.values.toSet());
+    final Reportaje e = uno[TipoDeReportaje.entrevista]!;
+    uno[TipoDeReportaje.entrevista] = Reportaje(e.tipo, a: e.a, b: e.b, org: e.org, peso: e.peso, donde: e.donde, desde: e.desde, hasta: e.hasta, cuando: m.mesDeHoy, voz: TuVoz.verdad);
+    uno.values.forEach(m.publicarReportaje);
+    for (final lang in ['en', 'pt', 'es']) {
+      setLang(lang);
+      await _pon(tester, Scaffold(body: AppPrensa(key: ValueKey(lang), manager: m)), alto: lang == 'es' ? 1000 : 640);
+      await tester.ensureVisible(find.byKey(const Key('seccionPrensa-aFondo')));
+      await tester.tap(find.byKey(const Key('seccionPrensa-aFondo')));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(FilaReportaje), findsWidgets);
+      expect(tester.takeException(), isNull, reason: lang);
+      if (lang == 'es') await _foto(tester, 'a_fondo');
+      for (final r in uno.values) {
+        await _pon(tester, PaginaReportaje(m, r, key: ValueKey('$lang${r.huella}')), alto: lang == 'es' ? 1100 : 640);
+        expect(tester.takeException(), isNull, reason: '$lang ${r.tipo}');
+        if (lang == 'es') await _foto(tester, 'reportaje_${r.tipo.name}');
+      }
     }
   });
 

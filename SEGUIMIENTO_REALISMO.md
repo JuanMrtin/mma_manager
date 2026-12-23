@@ -91,7 +91,7 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 | 12.2 | Scouting | 5A | ✔ | Entrenadores, ojeadores y prensa opinan de cada uno, cada cual con su acierto (`gimnasios_mundo_test`) |
 | 12.3 | Descubrimiento de historias | 7 | ✔ | Mirando el archivo se descubren rachas, revanchas pendientes y a quién ganaste antes de que fuera alguien (`historia_partida_test`) |
 | **13** | **Sistema de aficionados, comunidades y cultura deportiva** | | | |
-| 13.1 | Tipos de aficionados | 5D | ✔ | Siete públicos distintos: `aficion.dart` (`aficion_test`) |
+| 13.1 | Tipos de aficionados | 5D | ✔ | Diez públicos distintos: `aficion.dart` (`aficion_test`) |
 | 13.2 | Comportamiento colectivo | 5D | ✔ | Reaccionan a lo que pasa, cada uno a su manera: `aficion.dart` (`aficion_test`) |
 | 13.3 | Evolución generacional | 5D | ✔ | La peña envejece y llega gente nueva: `aficion.dart` (`aficion_test`) |
 | 13.4 | Popularidad no equivale a nivel deportivo | 5D | ✔ | Ser querido no sube nivel ni ranking: `aficion.dart` (`aficion_test`) |
@@ -129,7 +129,7 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 | 43 | Interfaz de carrera multidisciplinar | 7M | ✔ | App Otros deportes: lo tuyo, dónde competir, conversaciones, quién manda y todo junto (`deportes_pantalla_test`) |
 | 44 | Arquitectura técnica de la ampliación | 2 → 7M | ✔ | `disciplinas.dart` es un registro: un deporte nuevo entra ahí. Una persona, un número (`deportes_partida_test`, `deportistas_test`) |
 | **49** | **Sistema avanzado de aficionados, comunidades y cultura del MMA** | | | |
-| 49.1 | Diferentes perfiles de aficionados | 5D | ✔ | Siete públicos distintos: `aficion.dart` (`aficion_test`) |
+| 49.1 | Diferentes perfiles de aficionados | 5D | ✔ | Diez públicos distintos: `aficion.dart` (`aficion_test`) |
 | 49.2 | Fidelidad, identificación y abandono | 5D | ✔ | Fidelidad aparte de los seguidores: se gana y se pierde: `aficion.dart` (`aficion_test`) |
 | 49.3 | Comunidades y grupos de seguidores | 5D | ✔ | Peñas por país y estilo, con su vida: `aficion.dart` (`aficion_test`) |
 | 49.4 | Rivalidades entre aficionados | 5D | ✔ | Peñas enfrentadas: `aficion.dart` (`aficion_test`) |
@@ -430,6 +430,18 @@ Las demás son de sistemas que aún no existen. Las casillas se marcan al acabar
 | Tu equipo renueva y ficha si la promotora la lleva él | En automático cerraba antes de dos años | `decadas_test` |
 | Quedarte sin promotora, gimnasio, equipo o la persona a mitad de una historia no rompe nada | La grada y una exhibición cerraban el juego en casos raros | `a_mitad_de_todo_test` |
 | Antes de cambiar de perfil se lee qué cambia, en grupos | Era una lista de 25 nombres | `realismo_pantalla_test` |
+
+### Repaso de todas las fases y añadidos (23-12-2026)
+
+| Qué | Por qué | Prueba |
+|---|---|---|
+| Los del mundo cambian de peso (y dejan el cinturón) y alguno vuelve de la retirada | Faltaba en las fases 1 y 9: en doce años, 75 cambios y 14 regresos | `idas_y_vueltas_test`, `decadas_test` |
+| «Qué fue de…»: dónde está cada uno que se cruzó contigo, y los aniversarios de lo tuyo | §51 y regla 9 | `reportajes_test`, `historia_pantalla_test` |
+| «A fondo» en Prensa: nueve clases de reportaje con lo que pasó de verdad | Documentales del mundo, que solo existían para ti | `reportajes_test`, `historia_pantalla_test` |
+| La vitrina se filtra por deporte, peso, año y lo grande | §51 | `historia_pantalla_test` |
+| La Agenda enseña todo lo que tiene fecha: cuotas, avales, exclusivas, préstamos, vetos, bajas y peleas habladas | Cada sistema guardaba su plazo sin decirlo | `agenda_test`, `pantallas_realismo_test` |
+| Ocho decisiones con tu nombre y el de los tuyos (`historias_con_nombre.dart`); cada carrera trae las suyas | Petición del dueño: más cosas, y que cada carrera sea distinta | `historias_de_la_carrera_test`, `historias_que_vuelven_test`, `a_mitad_de_todo_test` |
+| Opciones de la §44: con disciplinas o generaciones apagadas, la configuración dice qué pasa y qué se conserva | Repaso de la especificación | `realismo_config_test` |
 
 ## 6. Repaso final de las reglas (23-12-2026)
 

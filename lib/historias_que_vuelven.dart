@@ -44,6 +44,8 @@ extension HistoriasQueVuelven on Manager {
         ]);
       case TipoDeHistoria.laMemoria:
         return hiciste('golpes', 24) && f.age >= 32 && sinPelea ? uno(equipo) : null;
+      case TipoDeHistoria.laCartaAbierta:
+        return hiciste('carta', 48) && (consecuencias.deQue['carta'] ?? 'leida') != 'leida' && sinPelea ? uno(equipo) : null;
       case TipoDeHistoria.alumnoDeAlli:
         if (!hiciste('fuera', 30)) return null;
         final List<String> de = consecuencias.deQue['fuera'] == 'Asia' ? const ['Japón', 'Tailandia', 'Corea del Sur', 'China'] : const ['EE.UU.'];

@@ -1122,6 +1122,7 @@ extension _TabInicio on _HomeScreenState {
     final int hechos = m.objetivos.where((o) => o.cumplido).length;
     final Objetivo? siguiente = m.objetivos.where((o) => o.abierto).firstOrNull;
     return OctaCard(
+      key: const Key('objetivosDelAno'),
       margin: const EdgeInsets.only(top: 10),
       padding: const EdgeInsets.fromLTRB(12, 9, 10, 9),
       onTap: () => _abrirMovil(app: 'agenda'),

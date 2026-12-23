@@ -63,6 +63,7 @@ import 'archivo.dart';
 import 'memoria.dart';
 import 'caracter.dart';
 import 'historias.dart';
+import 'idas_y_vueltas.dart';
 import 'gimnasios_de_la_partida.dart';
 import 'gimnasios_del_mundo.dart';
 import 'aficion.dart';
@@ -114,7 +115,10 @@ class MundoLeido {
 
   /// Una partida de antes, que no sabía quién era de la base.
   final bool sinMarca;
-  const MundoLeido(this.datos, this.mundo, this.ligas, this.sinMarca);
+
+  /// Los que lo dejaron hace poco y pueden volver.
+  final List<EnReserva> reserva;
+  const MundoLeido(this.datos, this.mundo, this.ligas, this.sinMarca, [this.reserva = const []]);
 }
 
 /// El texto guardado del mundo, hasta los peleadores montados. Sin nada que
@@ -468,7 +472,7 @@ class SaveGame {
   /// tu agenda se quedaban con el nombre de antes y el juego no los reconocía.
   static Map<String, String> _cambiosDeNombre(MundoLeido? leido, Archivo? archivo) {
     if (leido == null) return {};
-    final Map<String, String> cambios = NameOverrides.aplicarAPeleadores(leido.mundo);
+    final Map<String, String> cambios = NameOverrides.aplicarAPeleadores([...leido.mundo, for (final e in leido.reserva) e.f]);
     final Map<String, String> puestos = NameOverrides.peleadoresPuestos;
     if (puestos.isNotEmpty) {
       final Set<String> estan = {for (final f in leido.mundo) f.name};
@@ -485,7 +489,7 @@ class SaveGame {
     }
     if (cambios.isEmpty) return cambios;
     archivo?.renombrar(cambios);
-    for (final f in leido.mundo) {
+    for (final f in [...leido.mundo, for (final e in leido.reserva) e.f]) {
       for (final h in f.history) {
         h.opponentName = cambios[h.opponentName] ?? h.opponentName;
       }
@@ -670,30 +674,31 @@ class SaveGame {
     int indice(List<String> lista, String v) =>
         (sitios[lista] ??= {})[v] ??= (lista..add(v)).length - 1;
 
+    List<Object> fila(Fighter f) => [
+        f.name, f.nickname, f.age,
+        indice(pesos, f.weightClass), indice(tags, f.leagueTag),
+        f.rank, f.wins, f.losses, f.draws, f.kos, f.subs, f.winStreak,
+        f.striking, f.grappling, f.submissions, f.takedownDefense,
+        f.power, f.cardio, f.chin, f.discipline, f.injuryProneness,
+        f.fightIq, f.charisma, f.talent, f.potentialCap, f.finisherGene,
+        f.fightingStyle.index, f.nombreOriginal ?? 0,
+        [
+          for (final r in f.history)
+            _empaquetar(r, indice(rivales, r.opponentName),
+                indice(metodos, r.method), indice(ligas, r.leagueName)),
+        ],
+        // El apodo de la base si un paquete se lo cambió.
+        f.apodoOriginal ?? 0,
+        // Creado por el juego (no de la base).
+        f.creado ? 1 : 0,
+        indice(paises, f.pais),
+        f.id,
+        ];
+
     return {
       'v': 1,
-      'filas': m.mundo
-          .map((f) => [
-                f.name, f.nickname, f.age,
-                indice(pesos, f.weightClass), indice(tags, f.leagueTag),
-                f.rank, f.wins, f.losses, f.draws, f.kos, f.subs, f.winStreak,
-                f.striking, f.grappling, f.submissions, f.takedownDefense,
-                f.power, f.cardio, f.chin, f.discipline, f.injuryProneness,
-                f.fightIq, f.charisma, f.talent, f.potentialCap, f.finisherGene,
-                f.fightingStyle.index, f.nombreOriginal ?? 0,
-                [
-                  for (final r in f.history)
-                    _empaquetar(r, indice(rivales, r.opponentName),
-                        indice(metodos, r.method), indice(ligas, r.leagueName)),
-                ],
-                // El apodo de la base si un paquete se lo cambió.
-                f.apodoOriginal ?? 0,
-                // Creado por el juego (no de la base).
-                f.creado ? 1 : 0,
-                indice(paises, f.pais),
-                f.id,
-              ])
-          .toList(),
+      'filas': [for (final f in m.mundo) fila(f)],
+      if (m.reserva.isNotEmpty) 'reserva': [for (final e in m.reserva) [e.desde, e.veces, fila(e.f)]],
       'pesos': pesos,
       'tags': tags,
       'rivales': rivales,
@@ -721,9 +726,7 @@ class SaveGame {
     final paises = ((d['paises'] as List?) ?? const []).cast<String>();
     final filas = d.remove('filas') as List;
     bool sinMarca = false;
-    final mundo = <Fighter>[];
-    for (final raw in filas) {
-      final r = raw as List;
+    Fighter leer(List r) {
       final f = Fighter(
         name: r[0] as String, nickname: r[1] as String, age: r[2] as int,
         weightClass: pesos[r[3] as int],
@@ -761,9 +764,15 @@ class SaveGame {
       // Las de antes no lo guardaban: se deduce al cargar (ponerNacionalidades).
       if (r.length > 31 && r[31] is int && (r[31] as int) < paises.length) f.pais = paises[r[31] as int];
       if (r.length > 32) f.id = _i(r[32]);
-      mundo.add(f);
+      return f;
     }
-    return MundoLeido(d, mundo, ligas, sinMarca);
+
+    final mundo = <Fighter>[for (final r in filas) leer(r as List)];
+    final reserva = <EnReserva>[
+      for (final r in (d.remove('reserva') as List?) ?? const [])
+        if (r is List && r.length >= 3 && r[2] is List) EnReserva(leer(r[2] as List), _i(r[0]), veces: _i(r[1], 0)),
+    ];
+    return MundoLeido(d, mundo, ligas, sinMarca, reserva);
   }
 
   static void _restaurarMundo(Manager m, MundoLeido leido) {
@@ -775,7 +784,7 @@ class SaveGame {
         if (NameOverrides.ligaVisible(l) != l) l: NameOverrides.ligaVisible(l),
     };
     if (renombradas.isNotEmpty) {
-      for (final f in mundo) {
+      for (final f in [...mundo, for (final e in leido.reserva) e.f]) {
         for (final h in f.history) {
           h.leagueName = renombradas[h.leagueName] ?? h.leagueName;
         }
@@ -800,6 +809,9 @@ class SaveGame {
       ..clear()
       ..addAll(((d['leyendas'] as List?) ?? const [])
           .map((r) => LeyendaRetirada.fromRow(r as List)));
+    m.reserva
+      ..clear()
+      ..addAll(leido.reserva);
     m.contenderDelMundo
       ..clear()
       ..addAll([for (final r in (d['contender'] as List? ?? const [])) ?CombateDeContender.fromRow(r)]);

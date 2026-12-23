@@ -184,14 +184,18 @@ void main() {
   });
 
   test('en los negocios también se mueven, y tu gente solo pelea cuando tú dices', () {
+    // Con semilla y volviendo a firmarle cada mes: a veces otra agencia se lo
+    // lleva, y ya no es tu gente.
+    sembrarAzar(1);
+    addTearDown(() => sembrarAzar(null));
     final m = _mundo()
       ..isRetired = true
       ..segundaVida = SegundaVida(desde: 2026, fama: 40);
     m.empezarComoManager(clientesIniciales: 2);
     final cliente = m.mundo.firstWhere((f) => f.leagueTag == 'UFA' && f.weightClass == _bw && f.rank == 0);
-    m.segundaVida!.agencia!.representados[cliente.name] = Representado(comision: 10, desde: 0, hasta: 999999);
     // Siete meses: al octavo sin pelea se va de la agencia, y ya va por libre.
     for (int i = 0; i < kMesesSinPelearParaIrse - 1; i++) {
+      m.segundaVida!.agencia!.representados[cliente.name] ??= Representado(comision: 10, desde: 0, hasta: 999999);
       m.pasarElMes();
     }
     expect(cliente.rank, 0, reason: 'el campeón al que representas espera a que le busques pelea');

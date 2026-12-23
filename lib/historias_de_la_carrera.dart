@@ -196,6 +196,9 @@ extension EscenasDeLaCarrera on Manager {
         return f.winStreak < 3 || f.socialMediaFollowers < 20000 || consecuencias.unicaMarca != null ? null : uno(equipo);
       case TipoDeHistoria.soloUnHueco || TipoDeHistoria.elCuaderno || TipoDeHistoria.elGuion || TipoDeHistoria.seMarcha:
         return _candidatoDeMetas(t, uno);
+      case TipoDeHistoria.laCarta || TipoDeHistoria.elMote || TipoDeHistoria.laMania || TipoDeHistoria.hablaDeEl || TipoDeHistoria.vuelvePorTi ||
+            TipoDeHistoria.subeATuPeso || TipoDeHistoria.loQueLeHiciste:
+        return _candidatoConNombre(t, uno);
       default:
         return _candidatoDeLoQueVuelve(t, uno, golpeo, lucha);
     }
@@ -293,6 +296,7 @@ extension EscenasDeLaCarrera on Manager {
     if (h.tipo.conAlguien && (!ya || h.tipo.deEsaPersona) && (f == null || delMundo(f.name) == null)) return _cerrar(h);
     if (!ya && h.tipo.conAlguien && !h.tipo.conTuRival && scheduledFight?.opponent.name == el) return _cerrar(h);
     if (h.tipo.conTuEntrenador && !ya && entrenadorPrincipal?.nombre != el) return _cerrar(h);
+    if (h.tipo.conNombre) return _escenaConNombre(h, el, f, ya, via, v);
     return switch (h.tipo) {
       TipoDeHistoria.soloUnHueco ||
       TipoDeHistoria.elCuaderno ||

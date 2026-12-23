@@ -36,7 +36,7 @@ void main() {
   test('solo sale si hiciste aquello, y años después', () async {
     sembrarAzar(5);
     final m = await abrir();
-    expect(_vuelven, hasLength(10));
+    expect(_vuelven, hasLength(11));
     for (final t in _vuelven) {
       situar(m, t, 1);
       final Map<String, (int, int)> hiciste = {...m.consecuencias.huellas};

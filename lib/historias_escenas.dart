@@ -38,6 +38,10 @@ import 'league.dart';
 import 'gimnasios_de_la_partida.dart';
 import 'gimnasios_del_mundo.dart';
 import 'metas_de_la_gente.dart';
+import 'historia_de_la_partida.dart';
+import 'idas_y_vueltas.dart';
+import 'reportajes.dart';
+import 'vitrina.dart' show TipoDePieza;
 
 part 'historias_de_casa.dart';
 part 'historias_del_oficio.dart';
@@ -47,6 +51,7 @@ part 'historias_de_la_carrera_dos.dart';
 part 'historias_de_las_montanas.dart';
 part 'historias_que_vuelven.dart';
 part 'historias_de_metas.dart';
+part 'historias_con_nombre.dart';
 
 /// Lo que se espera a que el otro pelee, en avances: después, la historia se
 /// cierra sola (90 son seis meses).

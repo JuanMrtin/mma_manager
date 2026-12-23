@@ -5,6 +5,7 @@
 // del jugador, hasta 5.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
@@ -16,6 +17,10 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   test('las estrellas pelean una vez al año; los demás, dos de media y como mucho tres', () {
+    // Con semilla: en una de cada cincuenta partidas, la estrella que se mira lo
+    // deja antes de los tres años.
+    sembrarAzar(1);
+    addTearDown(() => sembrarAzar(null));
     final yo = Fighter(
       name: 'Yo', nickname: '', age: 25, weightClass: 'Lightweight (155 lbs)',
       striking: 70, grappling: 70, submissions: 70, takedownDefense: 70, power: 70, cardio: 70, chin: 70,

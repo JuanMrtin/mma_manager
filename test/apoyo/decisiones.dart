@@ -6,7 +6,11 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/agent.dart';
+import 'package:mma_manager/archivo.dart' show TipoDeHecho;
 import 'package:mma_manager/caracter.dart';
+import 'package:mma_manager/idas_y_vueltas.dart';
+import 'package:mma_manager/memoria.dart';
+import 'package:mma_manager/peso.dart' show categoriaVecina;
 import 'package:mma_manager/cercanos.dart';
 import 'package:mma_manager/consecuencias.dart';
 import 'package:mma_manager/fighter.dart';
@@ -15,6 +19,7 @@ import 'package:mma_manager/historias.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/reputaciones.dart';
+import 'package:mma_manager/reportajes.dart';
 import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/shop.dart';
 import 'package:mma_manager/tecnicos_de_la_partida.dart';
@@ -184,6 +189,7 @@ Map<String, Object?> estadoDe(Manager m) {
     'entrenador': m.entrenadorPrincipal?.nombre, 'sin entrenador': m.sinEntrenador, 'liga': m.currentLeague?.acronym, 'peso': f.weightClass,
     'retirado': m.isRetired, 'puesto': f.rank, 'país': f.pais, 'peleas de contrato': m.fightsLeftOnContract, 'revancha': m.revanchaPorElTitulo, 'sin ofertas': m.avancesSinOfertas,
     'no llaman': [for (final l in availableLeagues) if (m.noTeLlama(l)) l.acronym], 'local': m.playerGym?.name,
+    'apodo': f.nickname, 'carta': m.consecuencias.deQue['carta'], 'nunca': [...m.consecuencias.nuncaContra], 'reportajes': m.reportajes.length,
     'contrato': m.currentContractPurse, 'oferta': m.currentLeagueOffer?.league.name,
   };
 }
@@ -277,6 +283,21 @@ List<String> loQueNoSeCumple(Manager m, String dice, String antes) {
   if (tras(r'tienes un contrato de ([^\n]+) en la mesa') case final String x) {
     if (m.currentLeagueOffer?.league.name != x) mal.add('no hay contrato de $x');
   }
+  // Las de tu nombre (lib/historias_con_nombre.dart).
+  if (tras(r'(?:en los carteles eres|vuelves a ser|alguien dice) «([^»]+)»') case final String x) {
+    if (f.nickname != x) mal.add('no te llaman $x sino ${f.nickname}');
+  }
+  if (tras(r'([^\n.]+) ya es de tu peso') case final String x) {
+    if (m.delMundo(x.trim())?.weightClass != f.weightClass) mal.add('$x no es de tu peso');
+  }
+  if (tras(r'([^\n.]+) lo deja para siempre') case final String x) {
+    if (m.delMundo(x) != null || m.reserva.any((e) => e.f.name == x)) mal.add('$x sigue peleando');
+  }
+  if (RegExp(r'^([^\n]+?) firma con ([^\n]+?)\. Será', multiLine: true).firstMatch(dice) case final Match x) {
+    if (m.delMundo(x.group(1)!) == null) mal.add('${x.group(1)} no ha vuelto');
+    if (!m.peleaHablada(x.group(1)!)) mal.add('la pelea con ${x.group(1)} no está hablada');
+  }
+  pide('nunca entre vosotros', m.consecuencias.nuncaContra.isNotEmpty, 'os pueden poner juntos');
   pide('Te suben la bolsa', !antes.contains('"contrato":${m.currentContractPurse},'), 'cobras lo mismo');
   pide(RegExp('al mes'), m.consecuencias.toJson().isNotEmpty || m.activeSponsors.isNotEmpty, 'no se paga nada');
   return mal;
@@ -286,8 +307,18 @@ League? _liga;
 String? _pesoDeSiempre;
 String? _pais;
 
+/// A quién se le cambió el peso y la promotora para una prueba, y qué tenía: se
+/// le devuelve en la siguiente, o el gimnasio se queda sin gente.
+final Map<Fighter, (String, String)> _comoEstaban = {};
+
 /// Pone la partida en la situación que pide [t].
 void situar(Manager m, TipoDeHistoria t, int n) {
+  for (final MapEntry(key: c, value: (peso, liga)) in _comoEstaban.entries) {
+    c
+      ..weightClass = peso
+      ..leagueTag = liga;
+  }
+  _comoEstaban.clear();
   final f = m.currentFighter;
   _liga ??= m.currentLeague;
   _pesoDeSiempre ??= f.weightClass;
@@ -464,7 +495,7 @@ void situar(Manager m, TipoDeHistoria t, int n) {
       f.winStreak = 4;
     case TipoDeHistoria.elVideoDelPasillo || TipoDeHistoria.otroSobre || TipoDeHistoria.elQueEchaste || TipoDeHistoria.hijoDelRival ||
           TipoDeHistoria.seleccionDeLucha || TipoDeHistoria.sinSuelo || TipoDeHistoria.laPuertaVetada || TipoDeHistoria.dosHimnos ||
-          TipoDeHistoria.laMemoria || TipoDeHistoria.alumnoDeAlli:
+          TipoDeHistoria.laMemoria || TipoDeHistoria.alumnoDeAlli || TipoDeHistoria.laCartaAbierta:
       hazloHaceAnos(m, t);
       switch (t) {
         case TipoDeHistoria.seleccionDeLucha:
@@ -518,12 +549,50 @@ void situar(Manager m, TipoDeHistoria t, int n) {
           ..losses = 1
           ..setAll(80);
       }
+    case TipoDeHistoria.laCarta:
+      f
+        ..wins = 1
+        ..losses = 0;
+    case TipoDeHistoria.elMote:
+      f.history.insertAll(0, [for (int i = 0; i < 4; i++) ayer('W', const ['KO', 'SUB', 'Decisión'][n % 3])]);
+    case TipoDeHistoria.laMania:
+      f.winStreak = 5;
+      pelea(rivalDe(m, 5), 6);
+    case TipoDeHistoria.hablaDeEl:
+      m.reportajes.clear();
+      deEntonces(m, rivalDe(m, n % 9), 'KO', gano: n.isEven);
+    case TipoDeHistoria.vuelvePorTi || TipoDeHistoria.loQueLeHiciste:
+      final Fighter x = m.mundo.firstWhere((x) => x.weightClass == f.weightClass && !m.companeros.contains(x.name) && x.rank != 0 && x.name != f.name && m.archivo.entre(m.tuId, m.idDe(x)).isEmpty);
+      deEntonces(m, x, 'KO');
+      f.setAll(70);
+      x
+        ..setAll(70)
+        ..age = 34;
+      m.recordarRetirada(x);
+      m.mundo.remove(x);
+      m.reserva
+        ..clear()
+        ..add(EnReserva(x, m.mesDeHoy - 24));
+      m.entraEnElMundo(rivalDe(m, 7));
+    case TipoDeHistoria.subeATuPeso:
+      for (final c in m.equipo) {
+        _comoEstaban[c] = (c.weightClass, c.leagueTag);
+        c
+          ..weightClass = categoriaVecina(f.weightClass, n.isEven ? 1 : -1)!
+          ..leagueTag = rivalDe(m).leagueTag
+          ..wins = 9
+          ..rank = 20;
+      }
     case TipoDeHistoria.seInunda:
       break;
     default:
       if (t == TipoDeHistoria.otraBandera) f.age = 28;
   }
 }
+
+/// Una pelea vuestra de hace cinco años.
+void deEntonces(Manager m, Fighter x, String como, {bool gano = true}) => m.recordar(TipoDeHecho.pelea,
+    quien: gano ? [m.tuId, x] : [x, m.tuId], org: m.currentLeague?.acronym ?? '', peso: x.weightClass, ano: m.year - 5, mes: m.month, importancia: 4, datos: {'m': como});
 
 /// Como si años atrás hubieras decidido lo que abre [t].
 void hazloHaceAnos(Manager m, TipoDeHistoria t, {int meses = 60}) {
@@ -537,6 +606,7 @@ void hazloHaceAnos(Manager m, TipoDeHistoria t, {int meses = 60}) {
     TipoDeHistoria.laPuertaVetada => ('portazo', m.idDe(rivalDe(m, 6))),
     TipoDeHistoria.dosHimnos => ('bandera', 0),
     TipoDeHistoria.laMemoria => ('golpes', 0),
+    TipoDeHistoria.laCartaAbierta => ('carta', 0),
     _ => ('fuera', 0),
   };
   m.consecuencias.huellas[que] = (m.mesDeHoy - meses, quien);
@@ -545,6 +615,7 @@ void hazloHaceAnos(Manager m, TipoDeHistoria t, {int meses = 60}) {
     m.consecuencias.deQue['portazo'] = g.clave;
     m.consecuencias.vetado[g.clave] = m.mesDeHoy + 500;
   }
+  if (que == 'carta') m.consecuencias.deQue['carta'] = const ['campeon', 'igual', 'nombre>cerca.amigo', 'nombre>nadie'][m.month % 4];
   if (que == 'fuera') m.consecuencias.deQue['fuera'] = 'EE.UU.';
   if (que == 'bandera') {
     m.consecuencias.deQue['otraBandera'] = '${m.paisDelJugador}>Francia';

@@ -24,7 +24,11 @@ import 'package:mma_manager/elegir_pupilo_screen.dart';
 import 'package:mma_manager/nacional.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/main.dart' show FightScreen, CharacterCreationScreen;
+import 'package:mma_manager/app_lang.dart';
 import 'package:mma_manager/app_prefs.dart';
+import 'package:mma_manager/consecuencias.dart';
+import 'package:mma_manager/economia.dart';
+import 'package:mma_manager/tu_gente.dart';
 import 'package:mma_manager/vida.dart';
 import 'package:mma_manager/campamento.dart';
 import 'package:mma_manager/objetivos.dart';
@@ -591,6 +595,35 @@ void main() {
     expect(find.byType(FightScreen), findsOneWidget);
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 3));
+  });
+
+  testWidgets('la Agenda enseña lo que tiene fecha, en tres idiomas', (t) async {
+    final m = _mgr();
+    addTearDown(() => setLang('es'));
+    m.objetivos = [Objetivo(TipoObjetivo.victorias, 2)];
+    m.bolsillo.deudas.add(Deuda(Acreedor.banco, 5000, 1000, desde: m.mesDeHoy - 2));
+    m.consecuencias
+      ..pagos.add(PagoAlMes('Pensión', -800, 3))
+      ..pausa = Pausa('Un rodaje', m.currentAbsWeek + 4);
+    for (final lang in ['en', 'pt', 'es']) {
+      setLang(lang);
+      await t.pumpWidget(const SizedBox());
+      await _montar(t, m);
+      await _alCentro(t, find.byKey(const Key('objetivosDelAno')));
+      await t.tap(find.byKey(const Key('objetivosDelAno')));
+      for (int i = 0; i < 12; i++) {
+        await t.pump(const Duration(milliseconds: 200));
+      }
+      final Finder panel = find.byIcon(Icons.event_note);
+      await t.scrollUntilVisible(panel, 200, scrollable: find.byType(Scrollable).last);
+      await t.pump(const Duration(milliseconds: 300));
+      expect(panel, findsOneWidget);
+      expect(t.takeException(), isNull, reason: lang);
+      if (lang == 'es') {
+        expect(find.textContaining('Última cuota'), findsWidgets);
+        await _foto(t, 'agenda_con_fecha');
+      }
+    }
   });
 
   testWidgets('objetivos del año y deberes en Inicio y en la Agenda', (t) async {

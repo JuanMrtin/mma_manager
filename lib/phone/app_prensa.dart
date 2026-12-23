@@ -13,10 +13,12 @@ import '../widgets/prensa_ui.dart';
 import '../widgets/anim.dart';
 import '../widgets/tx.dart';
 import 'estilo_apps.dart';
+import 'reportaje_ui.dart';
+import '../reportajes.dart';
 
 const List<String> _meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
-enum _Seccion { portada, tuCarrera, mundo }
+enum _Seccion { portada, tuCarrera, mundo, aFondo }
 
 class AppPrensa extends StatefulWidget {
   final Manager manager;
@@ -64,6 +66,13 @@ class _AppPrensaState extends State<AppPrensa> {
             )));
   }
 
+  void _leer(Reportaje r) {
+    sfx(Sfx.select);
+    setState(() => r.leido = true);
+    widget.alCambiar?.call();
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => PaginaReportaje(m, r)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final List<Noticia> todas = m.noticias;
@@ -71,6 +80,7 @@ class _AppPrensaState extends State<AppPrensa> {
       _Seccion.portada => todas,
       _Seccion.tuCarrera => [for (final n in todas) if (_esTuya(n)) n],
       _Seccion.mundo => [for (final n in todas) if (!_esTuya(n)) n],
+      _Seccion.aFondo => const [],
     };
     // La grande: la más importante de las últimas, si no es una breve (con
     // muchas breves seguidas, la crónica de la última pelea sigue arriba).
@@ -105,6 +115,7 @@ class _AppPrensaState extends State<AppPrensa> {
                 (_Seccion.portada, 'Portada'),
                 (_Seccion.tuCarrera, 'Tu carrera'),
                 (_Seccion.mundo, 'El mundo'),
+                (_Seccion.aFondo, 'A fondo'),
               ])
                 MarcaAlApoyar(child: GestureDetector(
                   key: Key('seccionPrensa-${s.name}'),
@@ -153,7 +164,9 @@ class _AppPrensaState extends State<AppPrensa> {
                     Tx(lectura, style: AppTheme.body(size: 11.5, color: NewsColors.secundario)),
                   ]),
                 ),
-              if (lista.isEmpty)
+              if (_seccion == _Seccion.aFondo)
+                ..._reportajes()
+              else if (lista.isEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 40),
                   child: Column(children: [
@@ -193,5 +206,26 @@ class _AppPrensaState extends State<AppPrensa> {
         ),
       ]),
     );
+  }
+
+  /// Los reportajes, los que faltan por leer delante.
+  List<Widget> _reportajes() {
+    final l = m.reportajes;
+    if (l.isEmpty) {
+      return [
+        Padding(
+          padding: const EdgeInsets.only(top: 40),
+          child: Column(children: [
+            const Icon(Icons.auto_stories, size: 42, color: NewsColors.secundario),
+            const SizedBox(height: 10),
+            Tx('Todavía no hay nada que contar a fondo', textAlign: TextAlign.center, style: AppTheme.body(size: 15, color: NewsColors.texto, weight: FontWeight.w700)),
+            const SizedBox(height: 4),
+            Tx(m.conReportajes ? 'Hacen falta un par de años para que algo merezca un reportaje.' : 'Los documentales están apagados en la configuración de realismo.',
+                textAlign: TextAlign.center, style: AppTheme.body(size: 12.5, color: NewsColors.secundario)),
+          ]),
+        ),
+      ];
+    }
+    return [for (final r in [...l.where((r) => !r.leido), ...l.where((r) => r.leido)]) FilaReportaje(m, r, key: Key('reportaje-${r.huella}'), onTap: () => _leer(r))];
   }
 }

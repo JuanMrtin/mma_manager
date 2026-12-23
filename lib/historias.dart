@@ -232,6 +232,16 @@ enum TipoDeHistoria {
   elCuaderno.oficio(cada: kUnaVez),
   elGuion.oficio(cada: kUnaVez),
   seMarcha.oficio(cada: kUnaVez),
+
+  // Las de lib/historias_con_nombre.dart: tu nombre y el de los que se cruzaron
+  // contigo.
+  laCarta.oficio(cada: kUnaVez),
+  elMote.oficio(cada: kUnaVez),
+  laMania.oficio(cada: kUnaVez),
+  hablaDeEl.oficio(cada: kUnaVez),
+  vuelvePorTi.oficio(cada: kUnaVez),
+  subeATuPeso.oficio(cada: kUnaVez),
+  loQueLeHiciste.oficio(cada: kUnaVez),
   elVideoDelPasillo.oficio(cada: kUnaVez),
   otroSobre.oficio(cada: kUnaVez),
   elQueEchaste.oficio(cada: kUnaVez),
@@ -241,7 +251,10 @@ enum TipoDeHistoria {
   laPuertaVetada.oficio(cada: kUnaVez),
   dosHimnos.oficio(cada: kUnaVez),
   laMemoria.oficio(cada: kUnaVez),
-  alumnoDeAlli.oficio(cada: kUnaVez);
+  alumnoDeAlli.oficio(cada: kUnaVez),
+
+  /// La que te escribiste al empezar.
+  laCartaAbierta.oficio(cada: kUnaVez);
 
   const TipoDeHistoria({this.soloPeleando = false, this.cada = 0}) : delOficio = false;
   const TipoDeHistoria.oficio({required this.cada})
@@ -268,7 +281,7 @@ enum TipoDeHistoria {
         ultimoCampamento, puertaCerrada, rivalEnCasa, nuevoDueno, cierraTuGimnasio, teEchan, alGramo, directos,
         entrenadorDuro, teSupera, luchaFloja, acapara, elGrecorromano, elPesoPuede, alLimite, masMusculo,
         elDeLaVelocidad, cambiarDeEstilo, noSubeMas, demasiadosGolpes, experimento, otroSobre, seleccionDeLucha,
-        sinSuelo, laMemoria, alumnoDeAlli, soloUnHueco, elCuaderno,
+        sinSuelo, laMemoria, alumnoDeAlli, soloUnHueco, elCuaderno, subeATuPeso, laCarta,
       }.contains(this);
 
   /// Si uno de los dos ya no entrena allí, no hay segunda parte.
@@ -288,12 +301,19 @@ enum TipoDeHistoria {
   bool get conTuEntrenador =>
       const {seJubila, elMaestro, ultimoTren, experimento, escandaloDelEntrenador}.contains(this);
   bool get conTuRival => const {conTuFamilia, noGanes}.contains(this);
-  bool get conAlguien => deLaCarrera && !deCasa && !conTuEntrenador;
+  bool get conAlguien => deLaCarrera && !deCasa && !conTuEntrenador && !conUnoDeEntonces;
+
+  /// Con alguien de hace años, que puede haberlo dejado: no hace falta que siga
+  /// peleando.
+  bool get conUnoDeEntonces => const {hablaDeEl, vuelvePorTi, loQueLeHiciste}.contains(this);
+
+  /// Las de lib/historias_con_nombre.dart.
+  bool get conNombre => const {laCarta, laCartaAbierta, elMote, laMania, hablaDeEl, vuelvePorTi, subeATuPeso, loQueLeHiciste}.contains(this);
 
   /// Va de esa persona en concreto. En las demás es quien estaba delante: si se
   /// ha ido del gimnasio, está otro.
   bool get deEsaPersona => const {
-        soloUnHueco, elCuaderno, elGuion, seMarcha,
+        soloUnHueco, elCuaderno, elGuion, seMarcha, hablaDeEl, vuelvePorTi, subeATuPeso, loQueLeHiciste,
         teSupera, acapara, nidoDeCampeones, elInvicto, rivalFacil, conTuFamilia, noGanes, elJovenAspira, talentoDeOtro,
         lejosDeCasa, antiguoRival, elQueEchaste, seleccionDeLucha, dosHimnos, alumnoDeAlli,
       }.contains(this);
@@ -317,13 +337,13 @@ enum TipoDeHistoria {
 
   /// Solo encaja un rato: si no sale ahora, ya no sale.
   bool get deAhora => const {trasElKo, favor, despedida, charla, pacto, revancha, prometeme, nadieLoVeLimpio, amigoCampeon, seVaConTuPlan, laBoda, victoriaDiscutida, crisis, teEchan, noMira, contratoFijo,
-        primerKo, teHacesViral, tituloRoto, justoAntes, conTuFamilia, noGanes, elJovenAspira, seJubila, laDeTuVida, unAnoFuera, sinSuelo, elQueEchaste}.contains(this);
+        primerKo, teHacesViral, tituloRoto, justoAntes, conTuFamilia, noGanes, elJovenAspira, seJubila, laDeTuVida, unAnoFuera, sinSuelo, elQueEchaste, laCarta, laMania, vuelvePorTi}.contains(this);
 
   /// Piden un momento que muchas carreras no tienen, o tienen una vez (aspirar al
   /// título con una rodilla rota, que llame la grande): cuando toca, van delante.
   bool get deUnMomento => vuelve || const {
         tituloRoto, elJovenAspira, primerKo, contratoDeTuVida, otroContinente, ultimoTren, elInvicto, laDeTuVida, sinGanas, loCronico,
-        alLimite, demasiadosGolpes, //
+        alLimite, demasiadosGolpes, laCarta, elMote, subeATuPeso, //
       }.contains(this);
 
   bool get reencuentro => this == viejoRival || this == viejoCompanero;

@@ -123,7 +123,8 @@ void main() {
           'ligas ${availableLeagues.where(m.ligaActiva).length}/${availableLeagues.length} | '
           'gimnasios ${casas.where((g) => g.abierto).length} abiertos, ${casas.where((g) => !g.abierto).length} cerrados | '
           'tronos de otros deportes $tronos | Eternos ${m.eternos.muros.keys.map((o) => m.eternos.deMuro(o).length).fold<int>(0, (a, b) => a + b)} | '
-          'dinero ${m.money} | hechos ${m.archivo.hechos.length}');
+          'dinero ${m.money} | hechos ${m.archivo.hechos.length} | '
+          'cambian de peso ${m.archivo.hechos.where((h) => h.datos['que'] == 'peso').length}, vuelven ${m.archivo.hechos.where((h) => h.datos['que'] == 'vuelve').length}, en reserva ${m.reserva.length}');
     }
 
     // Con CUENTAS=1, en qué se fue y de dónde vino el dinero cada diez años.

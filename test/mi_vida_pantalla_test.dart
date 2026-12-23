@@ -345,6 +345,8 @@ void main() {
       TipoDeHistoria.primerKo, TipoDeHistoria.conTuFamilia, TipoDeHistoria.soloUnaMarca, TipoDeHistoria.antiguoRival, TipoDeHistoria.unAnoFuera,
       TipoDeHistoria.letraPequena, TipoDeHistoria.elVideoDelPasillo, TipoDeHistoria.elQueEchaste, TipoDeHistoria.hijoDelRival,
       TipoDeHistoria.soloUnHueco, TipoDeHistoria.elCuaderno, TipoDeHistoria.elGuion, TipoDeHistoria.seMarcha,
+      TipoDeHistoria.laCarta, TipoDeHistoria.laCartaAbierta, TipoDeHistoria.elMote, TipoDeHistoria.laMania, TipoDeHistoria.hablaDeEl,
+      TipoDeHistoria.vuelvePorTi, TipoDeHistoria.subeATuPeso, TipoDeHistoria.loQueLeHiciste,
     };
     for (final tipo in TipoDeHistoria.values.where((x) => x.deLaCarrera)) {
       for (int i = 0; i < 6; i++) {

@@ -33,7 +33,11 @@ void _luego(Manager m, Historia h, int n) {
     m
       ..scheduledFight = null
       ..currentFighter.history.insert(
-          0, FightRecord(opponentName: sf?.opponent.name ?? rivalDe(m, 4).name, result: n % 2 == 0 ? 'W' : 'L', method: 'KO', round: 1, leagueName: '', ano: m.year, mes: m.month));
+          0, FightRecord(opponentName: sf?.opponent.name ?? m.rivalPedido ?? rivalDe(m, 4).name, result: n % 2 == 0 ? 'W' : 'L', method: 'KO', round: 1, leagueName: '', ano: m.year, mes: m.month));
+  }
+  if (h.datos.containsKey('p')) {
+    m.rivalPedido = null;
+    m.consecuencias.prometida = null;
   }
   if (m.injuredWeeks > 0 && h.tipo.enElTatami) m.injuredWeeks = 0;
 }
@@ -57,7 +61,7 @@ void main() {
   test('todas nacen de su situación, siguen y se cierran, y lo que dicen pasa', () async {
     sembrarAzar(4);
     final m = await abrir();
-    expect(_tipos.length, 56);
+    expect(_tipos.length, 64);
     final Map<TipoDeHistoria, Set<String>> titulos = {for (final t in _tipos) t: {}};
     final Set<String> sin = {}, sinEfecto = {}, mal = {};
     final Map<String, String> noSale = {};

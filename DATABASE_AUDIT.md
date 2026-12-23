@@ -7780,3 +7780,12 @@ La fatiga queda entre 37,5 y 38,3 en los cuatro, y el dinero, dentro de lo que v
 Las 17 metas ya mueven algo (`lib/metas_de_la_gente.dart`): una cosa cada tres meses como mucho. De las cuatro decisiones
 que salen de ahí, cada una aparece de 2 a 9 veces en doce carreras de doce años; el total sigue en 6,0-6,4
 historias al año. Con la primera versión, tres no salían nunca (en 190 años) y con la segunda, una salía en todas.
+
+## Decisiones con tu nombre, idas y vueltas (23-12-2026)
+
+`tool/sim/historias_sim_test.dart`, seis carreras de once años: 6,0-6,7 historias al año, como antes. De las ocho de
+`lib/historias_con_nombre.dart`, la carta sale siempre (y vuelve a los cuatro años o más); las otras seis, en más o menos la
+mitad de las carreras, porque cada una trae las suyas (`Manager.esDeEstaCarrera`). Sin ese reparto, el mote y el compañero
+que cambia de peso salían en todas.
+
+En doce años del mundo, 75 cambios de peso y 14 regresos (`lib/idas_y_vueltas.dart`), sin mover el nivel de las grandes.

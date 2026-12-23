@@ -173,9 +173,19 @@ void main() {
       expect(retirados, isNotEmpty);
       for (final h in retirados) {
         final int id = h.quien.first;
-        expect(m.persona(id), isNull, reason: '${m.nombreDeId(id)} sigue en activo');
         expect(m.nombreDeId(id), isNotEmpty);
-        expect(a.fichas[id]!.fin, greaterThan(0));
+        // Quien vuelve a pelear (lib/idas_y_vueltas.dart) tiene su vuelta apuntada
+        // después del adiós: tantas como veces lo ha dejado, si sigue en activo.
+        final l = a.de(id);
+        final int adioses = l.where((x) => x.tipo == TipoDeHecho.retirada).length;
+        final int vueltas = l.where((x) => x.tipo == TipoDeHecho.fichaje && x.datos['que'] == 'vuelve').length;
+        if (m.persona(id) != null) {
+          expect(vueltas, adioses, reason: '${m.nombreDeId(id)} sigue en activo');
+          expect(a.fichas[id]!.fin, 0);
+        } else {
+          expect(adioses, vueltas + 1, reason: m.nombreDeId(id));
+          expect(a.fichas[id]!.fin, greaterThan(0));
+        }
       }
       // Ningún número del archivo es de otra persona.
       for (final e in a.fichas.entries) {

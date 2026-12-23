@@ -87,7 +87,9 @@ class VitrinaScreen extends StatefulWidget {
 class _VitrinaScreenState extends State<VitrinaScreen> {
   _Pagina _p = _Pagina.pared;
   TipoDePieza? _tipo;
-  String _org = '';
+  String _org = '', _disciplina = '', _peso = '';
+  int _ano = 0;
+  bool _grande = false, _masFiltros = false;
   late int _de;
   Manager get m => widget.manager;
 
@@ -161,8 +163,7 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
           titulo: m.nombreDeId,
           alElegir: (x) => setState(() {
             _de = x;
-            _org = '';
-            _tipo = null;
+            _sinFiltros();
           }),
         ),
       );
@@ -208,6 +209,47 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
 
   // ── La pared ──────────────────────────────────────────────────────────────
 
+  void _sinFiltros() {
+    _tipo = null;
+    _org = _disciplina = _peso = '';
+    _ano = 0;
+    _grande = false;
+  }
+
+  bool get _filtrando => _tipo != null || _org.isNotEmpty || _disciplina.isNotEmpty || _peso.isNotEmpty || _ano > 0 || _grande;
+
+  /// Por deporte, categoría y año: solo lo que de verdad separa algo.
+  List<Widget> _selectores(List<Pieza> todas) {
+    final deportes = ['', ...{for (final p in todas) p.disciplina}];
+    final pesos = ['', ...{for (final p in todas) if (p.peso.isNotEmpty) p.peso}];
+    final Set<int> a = {};
+    for (final p in todas) {
+      if (p.reinados.isNotEmpty) {
+        for (final r in p.reinados) {
+          final int hasta = (r.vigente ? m.mesDeHoy : r.hasta) ~/ 12;
+          for (int x = r.desde ~/ 12; x <= hasta; x++) {
+            a.add(x);
+          }
+        }
+      } else if (p.veces.isNotEmpty) {
+        a.addAll([for (final v in p.veces) v.cuando ~/ 12]);
+      } else {
+        a.add(p.cuando ~/ 12);
+      }
+    }
+    final anos = [0, ...a.toList()..sort((x, y) => y.compareTo(x))];
+    Widget uno<T>(String k, String que, IconData icono, T valor, List<T> l, String Function(T) nombre, void Function(T) pon) => Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: SelectorDeOpcion<T>(key: Key('filtro_$k'), etiqueta: que, icono: icono, valor: valor, opciones: l, titulo: nombre, alElegir: (x) => setState(() => pon(x))),
+        );
+    return [
+      if (deportes.length > 2)
+        uno<String>('deporte', 'Deporte', Icons.sports, _disciplina, deportes, (d) => d.isEmpty ? 'Todos' : switch (Deporte.de(d)) { final Deporte x => disciplina(x).nombre, _ => 'MMA' }, (d) => _disciplina = d),
+      if (pesos.length > 2) uno<String>('peso', 'Categoría', Icons.monitor_weight, _peso, pesos, (p) => p.isEmpty ? 'Todas' : nombrePeso(p), (p) => _peso = p),
+      if (anos.length > 2) uno<int>('ano', 'Año', Icons.calendar_month, _ano, anos, (x) => x == 0 ? 'Todos' : '$x', (x) => _ano = x),
+    ];
+  }
+
   List<Widget> _pared() {
     final todas = m.vitrina.enOrden(m.mesDeHoy, de: _de);
     if (todas.isEmpty) {
@@ -217,7 +259,8 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
     }
     final orgs = {for (final p in todas) if (p.org.isNotEmpty && p.tipo != TipoDePieza.recuerdo) p.org};
     final tipos = {for (final p in todas) p.tipo};
-    final l = m.vitrina.enOrden(m.mesDeHoy, de: _de, filtro: FiltroDeVitrina(tipo: _tipo, org: _org));
+    final l = m.vitrina.enOrden(m.mesDeHoy, de: _de, filtro: FiltroDeVitrina(tipo: _tipo, org: _org, disciplina: _disciplina, peso: _peso, ano: _ano, soloLoGrande: _grande));
+    final selectores = _selectores(todas);
     final cinturones = [for (final p in l) if (p.tipo == TipoDePieza.cinturon) p];
     final resto = [for (final p in l) if (p.tipo != TipoDePieza.cinturon) p];
     return [
@@ -225,10 +268,14 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
         SizedBox(
           height: 44,
           child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.only(bottom: 10), children: [
-            _filtro('Todo', _tipo == null && _org.isEmpty, () {
-              _tipo = null;
-              _org = '';
-            }),
+            if (selectores.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(right: 6),
+                child: ChipCinta('Filtrar',
+                    key: const Key('vitrina_filtrar'), icono: Icons.tune, elegida: _masFiltros, onTap: () => setState(() => _masFiltros = !_masFiltros)),
+              ),
+            _filtro('Todo', !_filtrando, _sinFiltros),
+            _filtro('Lo grande', _grande, () => _grande = !_grande),
             for (final t in TipoDePieza.values)
               if (tipos.length > 1 && tipos.contains(t))
                 _filtro(_nombreDelTipo(t), _tipo == t, () => _tipo = _tipo == t ? null : t),
@@ -236,11 +283,12 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
               for (final o in orgs) _filtro(m.siglasDeOrg(o), _org == o, () => _org = _org == o ? '' : o),
           ]),
         ),
-      if (l.isEmpty) const OctaCard(child: EmptyNote(icono: Icons.filter_alt_off, texto: 'Nada con esos dos filtros a la vez.')),
+      if (_masFiltros) ...selectores,
+      if (l.isEmpty) const OctaCard(child: EmptyNote(icono: Icons.filter_alt_off, texto: 'Nada con esos filtros a la vez.')),
       for (final (i, p) in cinturones.indexed) _repisaDeCinturon(p, grande: i == 0),
       for (int i = 0; i < resto.length; i += 3) _repisa(resto.sublist(i, i + 3 > resto.length ? resto.length : i + 3)),
       const SizedBox(height: 4),
-      Tx(todas.length == 1 ? 'Una pieza en la pared.' : '${todas.length} piezas en la pared.',
+      Tx(_filtrando ? '${l.length} de ${todas.length} piezas.' : todas.length == 1 ? 'Una pieza en la pared.' : '${todas.length} piezas en la pared.',
           textAlign: TextAlign.center, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
     ];
   }

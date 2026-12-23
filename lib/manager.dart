@@ -3,6 +3,7 @@ import 'archivo.dart';
 import 'memoria.dart';
 import 'caracter.dart';
 import 'historias.dart';
+import 'idas_y_vueltas.dart';
 import 'historias_escenas.dart';
 import 'relaciones.dart';
 import 'azar.dart';
@@ -659,6 +660,9 @@ class Manager {
   /// Los que se han ido, para que el mundo tenga memoria.
   final List<LeyendaRetirada> leyendasRetiradas = [];
 
+  /// Los que lo dejaron hace poco y aún podrían volver (lib/idas_y_vueltas.dart).
+  final List<EnReserva> reserva = [];
+
   /// Las noches de la Contender, del mundo y tuyas, la más reciente primero.
   final List<CombateDeContender> contenderDelMundo = [];
 
@@ -740,6 +744,7 @@ class Manager {
         for (final h in amateurHistory) h.opponentName,
         for (final f in _globalFighters) ...[f.name, for (final h in f.history) h.opponentName],
         for (final l in leyendasRetiradas) l.nombre,
+        for (final e in reserva) e.f.name,
         for (final x in archivo.fichas.values) x.nombre,
         for (final r in historiaTitulos.values) ...[for (final x in r) x.nombre],
         ...rivals,
@@ -1203,6 +1208,7 @@ Manager({
     for (final f in retirados) {
       recordarRetirada(f);
     }
+    aLaReserva(retirados);
     seVanAlMuro(retirados);
     seRetiranDelMundo(retirados);
     seRetiranYRepresentan(retirados);
@@ -1675,6 +1681,7 @@ Manager({
       }
       _caducarRangosEnOtrosPesos();
       _mesDeLosCinturones();
+      mesDeIdasYVueltas();
       mesDeLosGimnasios();
       mesDeLosRepresentantes();
     mesDeLasPromotoras();
@@ -9133,6 +9140,7 @@ Manager({
     }
     _diaDeLaPromotora(rng: rng);
     _mesDeLosCinturones(rng: rng);
+    mesDeIdasYVueltas();
     mesDeLosGimnasios();
     mesDeLosRepresentantes();
     mesDeLasPromotoras();
@@ -14137,15 +14145,62 @@ Manager({
 
   /// [f] pasa a primer contendiente de su división. Los que iban delante bajan
   /// un puesto, tú también.
-  void ponerElPrimero(Fighter f) {
+  void ponerElPrimero(Fighter f) => ponerEnElPuesto(f, 1);
+
+  void ponerEnElPuesto(Fighter f, int puesto) {
     final int antes = f.rank;
-    if (antes <= 1) return;
+    if (antes <= puesto) return;
     final String? liga = ligaDeEtiqueta(f.leagueTag);
     for (final x in [..._globalFighters.where((x) => ligaDeEtiqueta(x.leagueTag) == liga && !identical(x, currentFighter)), if (currentLeague?.acronym == liga) currentFighter]) {
-      if (x.weightClass == f.weightClass && x.rank >= 1 && x.rank < antes && x.rank <= 15) x.rank++;
+      if (x.weightClass == f.weightClass && x.rank >= puesto && x.rank < antes && x.rank <= 15) x.rank++;
     }
-    f.rank = 1;
+    f.rank = puesto;
     _leagueRosters.clear();
+  }
+
+  /// [f], del mundo, pasa a pelear en [peso], sin puesto o en el que se diga. Lo
+  /// que deja libre lo ocupan los de detrás; un cinturón, el aspirante.
+  void moverDePeso(Fighter f, String peso, {int puesto = 99}) {
+    final String antes = f.weightClass;
+    if (antes == peso) return;
+    final int estaba = f.rank;
+    final String? liga = ligaDeEtiqueta(f.leagueTag);
+    f.weightClass = peso;
+    _dejaSuPeso(f, antes);
+    if (estaba >= 1 && estaba <= 15) {
+      for (final x in _globalFighters) {
+        if (x.weightClass == antes && x.rank > estaba && x.rank <= 15 && ligaDeEtiqueta(x.leagueTag) == liga) x.rank--;
+      }
+      final t = currentFighter;
+      if (!_globalFighters.any((x) => identical(x, t)) && currentLeague?.acronym == liga && t.weightClass == antes && t.rank > estaba && t.rank <= 15) t.rank--;
+    }
+    if (puesto < 99) ponerEnElPuesto(f, puesto);
+    _mundoForzado = true;
+  }
+
+  /// [f] lo deja hoy, y no vuelve: se va del mundo y del gimnasio, y se cuenta.
+  void cuelgaLosGuantes(Fighter f) {
+    final String peso = f.weightClass;
+    final int estaba = f.rank;
+    final String? acr = ligaDeEtiqueta(f.leagueTag);
+    final String liga = availableLeagues.where((l) => l.acronym == acr).firstOrNull?.name ?? '';
+    recordarRetirada(f, contigo: true);
+    seVanAlMuro([f]);
+    leyendasRetiradas.insert(0, LeyendaRetirada(f.name, '${f.wins}-${f.losses}-${f.draws}', f.age, year, liga, f.titleWins > 0, fortuna: _fortunaAlRetirarse(f)));
+    _dejaSuPeso(f, peso);
+    companeros.remove(f.name);
+    agendaDelEstablo.removeWhere((p) => p.peleador == f.name);
+    gimnasio.remove(f.name);
+    enfriarRivalidad(f.name);
+    _globalFighters.removeWhere((x) => identical(x, f));
+    if (estaba >= 1 && estaba <= 15) {
+      for (final x in [..._globalFighters, if (!_globalFighters.any((x) => identical(x, currentFighter)) && currentLeague?.acronym == acr) currentFighter]) {
+        if (x.weightClass == peso && x.rank > estaba && x.rank <= 15 && (identical(x, currentFighter) || ligaDeEtiqueta(x.leagueTag) == acr)) x.rank--;
+      }
+    }
+    _leagueRosters.clear();
+    _mundoForzado = true;
+    _addSocialNews('${f.name} cuelga los guantes a los ${f.age} años con ${f.wins}-${f.losses}. Esta vez, para siempre.');
   }
 
   /// [f] pelea por el cinturón de su división contra quien lo tiene, con el
@@ -14317,11 +14372,16 @@ Manager({
     if (_rng.nextDouble() < 0.15 * opciones.factorEventos) {
       quizaUnaHistoria();
     } else if (_rng.nextDouble() < 0.35 * opciones.factorEventos && historias.cabeOtra(mesDeHoy)) {
-      for (final t in [for (final t in TipoDeHistoria.values) if (t.deUnMomento && puedeEmpezarUna(t)) t]..shuffle(_rng)) {
+      for (final t in [for (final t in TipoDeHistoria.values) if (t.deUnMomento && esDeEstaCarrera(t) && puedeEmpezarUna(t)) t]..shuffle(_rng)) {
         if (empezarHistoria(t)) return;
       }
     }
   }
+
+  /// Las de tu nombre no están todas en todas las carreras: cada una trae las
+  /// suyas, siempre las mismas. La carta sí, que es de quien empieza.
+  bool esDeEstaCarrera(TipoDeHistoria t) =>
+      !t.conNombre || t == TipoDeHistoria.laCarta || t == TipoDeHistoria.laCartaAbierta || semillaDe('$idDeCarrera ${t.name}') % 100 < 58;
 
   /// Empieza una de las que hoy encajan. Se prueban en un orden al azar, para
   /// que no gane siempre la que más gente tiene donde elegir; casi siempre,
@@ -14331,7 +14391,7 @@ Manager({
     if (!historias.cabeOtra(mes)) return false;
     final List<TipoDeHistoria> orden = [
       for (final t in TipoDeHistoria.values)
-        if (puedeEmpezarUna(t))
+        if (esDeEstaCarrera(t) && puedeEmpezarUna(t))
         // El reencuentro mira los dos tipos de una vez.
         if (t != TipoDeHistoria.viejoCompanero &&
             (t != TipoDeHistoria.viejoRival || mes - (historias.porTipo[t] ?? -1000) >= kMesesEntreElMismoTipo))
@@ -18453,6 +18513,7 @@ Manager({
     seRetiroCampeon = isProfessional && currentFighter.rank == 0 && currentLeague != null;
     ligaDelAdios = seRetiroCampeon ? currentLeague!.name : '';
     if (seRetiroCampeon && retirementAge >= 40) _maybeUnlock('despedida', true);
+    abrirLaCartaDelFinal();
     scheduledFight = null;
     currentOffer = null;
     currentLeagueOffer = null;
@@ -19840,10 +19901,13 @@ Manager({
     for (final r in amateurHistory) {
       r.opponentName = n(r.opponentName);
     }
-    for (final f in _globalFighters) {
+    for (final f in [..._globalFighters, for (final e in reserva) e.f]) {
       for (final r in f.history) {
         r.opponentName = n(r.opponentName);
       }
+    }
+    for (final e in reserva) {
+      e.f.name = n(e.f.name);
     }
     for (final c in leagueChampions.values) {
       c.fighterName = n(c.fighterName);

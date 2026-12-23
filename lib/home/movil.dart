@@ -1452,11 +1452,25 @@ extension _Movil on _HomeScreenState {
     if (m.objetivos.isNotEmpty) {
       l.add(EventoDeAgenda(m.objetivosAno, 12, 30, 'Cierre de la temporada', 'Se cuentan los objetivos', AppColors.gold, Icons.flag));
     }
+    for (final c in m.loQueTieneFecha) {
+      final (Color color, IconData icono) = _pintaDe(c.es);
+      l.add(EventoDeAgenda(c.ano, c.mes, c.dia, c.titulo, c.detalle, color, icono));
+    }
     return l;
   }
 
+  static (Color, IconData) _pintaDe(DeQueEs e) => switch (e) {
+        DeQueEs.dinero => (AppColors.warning, Icons.payments),
+        DeQueEs.contrato => (AppColors.gold, Icons.assignment),
+        DeQueEs.respuesta => (AppColors.cornerBlue, Icons.mark_email_unread),
+        DeQueEs.vuelta => (AppColors.success, Icons.keyboard_return),
+        DeQueEs.cuerpo => (AppColors.danger, Icons.healing),
+        DeQueEs.permiso => (AppColors.silver, Icons.lock_open),
+      };
+
   Widget _appAgenda() {
     final m = widget.manager;
+    final fechas = m.loQueTieneFecha;
     final s = m.scheduledFight;
     return _pagina([
       CalendarioDeAgenda(ano: m.year, mes: m.month, hoy: m.week * 2, eventos: _eventosDeAgenda()),
@@ -1485,7 +1499,26 @@ extension _Movil on _HomeScreenState {
             'Quedan ${c.monthsRemaining} meses', color: AppColors.gold),
       for (final inv in m.activeInvestments.where((i) => !i.hasLost))
         _filaAgenda(Icons.trending_up, inv.name, 'Quedan ${inv.monthsLeft} meses'),
-      if (s == null && m.currentLeague == null && m.activeSponsors.isEmpty)
+      if (fechas.isNotEmpty)
+        PanelCard(etiqueta: 'Con fecha', icono: Icons.event_note, children: [
+          for (final (i, c) in fechas.take(12).indexed)
+            Padding(
+              padding: EdgeInsets.only(top: i == 0 ? 0 : 9),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(_pintaDe(c.es).$2, size: 17, color: _pintaDe(c.es).$1),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Tx(c.titulo, style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+                    if (c.detalle.isNotEmpty) Tx(c.detalle, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+                  ]),
+                ),
+                const SizedBox(width: 8),
+                Text(fechaDe(c.cuando), style: AppTheme.body(size: 12, color: AppColors.silver)),
+              ]),
+            ),
+        ]),
+      if (s == null && m.currentLeague == null && m.activeSponsors.isEmpty && fechas.isEmpty)
         const EmptyNote(icono: Icons.event, texto: 'Sin nada en el calendario. Las ofertas llegarán solas.'),
     ]);
   }

@@ -8,6 +8,7 @@ import 'eternos.dart';
 import 'historia_de_la_partida.dart';
 import 'legado.dart';
 import 'manager.dart';
+import 'que_fue_de.dart';
 import 'memoria.dart';
 import 'realismo_config.dart';
 import 'theme/app_theme.dart';
@@ -24,6 +25,7 @@ enum PaginaDeHistoria {
   eras('Épocas'),
   escuelas('Escuelas'),
   cronica('Hemeroteca'),
+  queFue('Qué fue de…'),
   comparar('Cara a cara');
 
   const PaginaDeHistoria(this.titulo);
@@ -77,6 +79,7 @@ class _HistoriaDelMmaScreenState extends State<HistoriaDelMmaScreen> {
                   PaginaDeHistoria.eras => _eras(),
                   PaginaDeHistoria.escuelas => _escuelas(),
                   PaginaDeHistoria.cronica => _cronica(),
+                  PaginaDeHistoria.queFue => _queFue(),
                   PaginaDeHistoria.comparar => _comparar(),
                 },
               ),
@@ -326,6 +329,38 @@ class _HistoriaDelMmaScreenState extends State<HistoriaDelMmaScreen> {
             ),
         ]),
       ],
+    ];
+  }
+
+  // ── Qué fue de cada uno ───────────────────────────────────────────────────
+
+  List<Widget> _queFue() {
+    final l = m.losQuePasaron;
+    if (l.isEmpty) {
+      return const [OctaCard(child: EmptyNote(icono: Icons.groups, texto: 'Aquí estarán los que se crucen contigo. Dales tiempo.'))];
+    }
+    final fuera = [for (final q in l) if (!q.pelea) q], dentro = [for (final q in l) if (q.pelea) q];
+    Widget grupo(String que, IconData icono, List<QueFue> suyos, {Color? color, Escena? foto}) =>
+        PanelCard(etiqueta: que, icono: icono, acento: color, foto: foto, fotoClave: que, extra: '${suyos.length}', children: [
+          for (final (i, q) in suyos.indexed) ...[
+            if (i > 0) const Divider(height: 20, color: AppColors.border),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              CaraDePersona(m.nombreDeId(q.id), tam: 40, color: color ?? AppColors.silver, peleador: true),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(m.nombreDeId(q.id), style: AppTheme.body(size: 14, color: AppColors.text, weight: FontWeight.w700)),
+                  const SizedBox(height: 2),
+                  Tx(q.que, style: AppTheme.body(size: 13, color: AppColors.text)),
+                  if (q.contigo.isNotEmpty) Tx(q.contigo, style: AppTheme.body(size: 12, color: AppColors.muted)),
+                ]),
+              ),
+            ]),
+          ],
+        ]);
+    return [
+      if (fuera.isNotEmpty) grupo('Los que ya no pelean', Icons.chair_alt, fuera, color: AppColors.gold, foto: Escena.historia),
+      if (dentro.isNotEmpty) grupo('Los que siguen', Icons.sports_mma, dentro),
     ];
   }
 

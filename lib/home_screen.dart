@@ -30,6 +30,7 @@ import 'fuera_de_casa.dart';
 import 'gym.dart';
 import 'league.dart';
 import 'agent.dart';
+import 'agenda.dart';
 import 'shop.dart';
 import 'main.dart';
 import 'fight_engine.dart';
