@@ -251,8 +251,9 @@ extension _Desarrollo on _HomeScreenState {
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
-            Expanded(child: Tx('TU MOMENTO', style: AppTheme.label(size: 9.5))),
-            Tx(nombreDeEtapa(etapa).toUpperCase(), style: AppTheme.display(size: 14, color: AppTheme.skin.ink)),
+            Tx('TU MOMENTO', style: AppTheme.label(size: 9.5)),
+            const SizedBox(width: 10),
+            Expanded(child: Tx(nombreDeEtapa(etapa).toUpperCase(), textAlign: TextAlign.end, style: AppTheme.display(size: 14, color: AppTheme.skin.ink))),
           ]),
           const SizedBox(height: 8),
           CurvaDeCarrera(edad: f.age, declive: declive, color: AppTheme.skin.ink),
@@ -276,9 +277,37 @@ extension _Desarrollo on _HomeScreenState {
       ),
       const SizedBox(height: AppSpace.md),
       _buildScoutingCard(),
+      if (m.opciones.realismo.activo(Sistema.opiniones) && !m.isRetired) _loQueDicenDeTi(),
       ..._loQueTeCambia(),
       _buildEndOfCareerBlock(),
     ];
+  }
+
+  /// Tu entrenador, un ojeador y la prensa: hasta dónde te ve cada uno.
+  Widget _loQueDicenDeTi() {
+    final m = widget.manager;
+    final t = m.entrenadorPrincipal;
+    final List<Opinion> l = opinionesSobre(m.currentFighter,
+        entrenador: t?.nombre ?? '', ensena: t?.ensena ?? 50, meses: t == null ? 0 : m.estadoDe(t.nombre).meses, ano: m.year);
+    return PanelCard(
+      key: const Key('loQueDicenDeTi'),
+      etiqueta: 'Hasta dónde te ven',
+      icono: Icons.forum_outlined,
+      margin: const EdgeInsets.only(top: AppSpace.md),
+      children: [
+        for (final o in l)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx(quienLoDice(o.de), style: AppTheme.body(size: 11.5, color: AppTheme.skin.ink, weight: FontWeight.w700)),
+              const SizedBox(height: 2),
+              Tx(loQueDice(o), style: AppTheme.body(size: 13, height: 1.35)),
+            ]),
+          ),
+        const SizedBox(height: 4),
+        Tx(cuantoCoinciden(l), style: AppTheme.body(size: 12, color: AppColors.muted)),
+      ],
+    );
   }
 
   /// Lo que has decidido y te está haciendo mejor o peor: el ritmo de estos
@@ -288,7 +317,8 @@ extension _Desarrollo on _HomeScreenState {
     final m = widget.manager;
     final List<Racha> rachas = m.rachasDeHoy.toList();
     final List<CambioDeTecho> techo = m.consecuencias.techo.reversed.take(5).toList();
-    if (rachas.isEmpty && techo.isEmpty) return const [];
+    final int casa = m.ritmoDeTuCasa(null);
+    if (rachas.isEmpty && techo.isEmpty && casa == 0) return const [];
     Widget fila(bool? sube, String porque, String cuando) => Padding(
           padding: const EdgeInsets.symmetric(vertical: 5),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -310,12 +340,13 @@ extension _Desarrollo on _HomeScreenState {
         key: const Key('loQueTeCambia'),
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          if (rachas.isNotEmpty) ...[
+          if (rachas.isNotEmpty || casa != 0) ...[
             Tx(m.ritmoQueSeVe >= 1 ? 'AHORA MEJORAS MÁS DEPRISA' : 'AHORA MEJORAS MÁS DESPACIO', style: AppTheme.label(size: 9.5)),
             const SizedBox(height: 4),
             for (final r in rachas) fila(r.secreta ? null : r.porCiento > 0, r.porque, r.secreta ? 'Por ver' : faltan(r)),
+            if (casa != 0) fila(casa > 0, casa > 0 ? 'Tu gimnasio pasa por su mejor momento' : 'Tu gimnasio pasa apuros', ''),
           ],
-          if (rachas.isNotEmpty && techo.isNotEmpty) const SizedBox(height: 10),
+          if ((rachas.isNotEmpty || casa != 0) && techo.isNotEmpty) const SizedBox(height: 10),
           if (techo.isNotEmpty) ...[
             Tx('LO QUE HA MOVIDO TU TECHO', style: AppTheme.label(size: 9.5)),
             const SizedBox(height: 4),

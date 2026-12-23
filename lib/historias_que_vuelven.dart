@@ -58,7 +58,7 @@ extension HistoriasQueVuelven on Manager {
 
   /// El gimnasio del que te fuiste dando un portazo, si sigue abierto.
   Gym? get _laDelPortazo {
-    final Gym? g = availableGyms.where((g) => g.clave == consecuencias.deQue['portazo']).firstOrNull;
+    final Gym? g = gymPorClave(consecuencias.deQue['portazo'] ?? '');
     return g == null || estaCerrado(g) || !puedeCerrar(g) || currentGym?.clave == g.clave ? null : g;
   }
 

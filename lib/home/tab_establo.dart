@@ -63,7 +63,11 @@ extension _TabEstablo on _HomeScreenState {
               '${e.puntosLibres > 0 ? ' · ${e.puntosLibres} ${traducir(e.puntosLibres == 1 ? 'método por aprender' : 'métodos por aprender')}' : ''}',
           cifra: '${e.victorias}-${e.derrotas}',
           aviso: e.puntosLibres > 0,
-          children: _piezasDelEntrenador(const ['pe-metodos', 'pe-seminarios', 'pe-duelos', 'pe-legado']),
+          children: [
+            TarjetaDelOficio(m, Camino.entrenador, alCambiar: (t) => _recarga(() => _avisar(t))),
+            metasDelOficio(m, OficioDeMeta.entrenador),
+            ..._piezasDelEntrenador(const ['pe-metodos', 'pe-seminarios', 'pe-duelos', 'pe-legado']),
+          ],
         ),
         // Tu historia (la línea del tiempo): la tuya, no la de tu pupilo.
         if (m.hitos.isNotEmpty) _tarjetaHistoria(),

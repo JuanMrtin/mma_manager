@@ -31,6 +31,7 @@ import 'azar.dart';
 import 'fighter.dart';
 import 'manager.dart';
 import 'eventos_texto.dart';
+import 'deportes_de_la_partida.dart' show DeportesDeLaPartida;
 import 'grappling.dart';
 import 'huevos.dart' show Apodo;
 import 'peso.dart' show esPesoPesado, kg, pct1;
@@ -220,7 +221,8 @@ int _fans(Manager m, int base) => max(500, (base * (0.3 + m.exposicion) / 100).r
 /// Hay pelea firmada (no del K.O.T.S.) y faltan al menos [minimo] avances.
 bool _conPelea(Manager m, int minimo) {
   final sf = m.scheduledFight;
-  return sf != null && !sf.isKotsFight && m.weeksUntilFight() >= minimo;
+  // Un torneo no es contra nadie todavía: lo que habla de tu rival no pega.
+  return sf != null && !sf.isKotsFight && !m.esDiaDeTorneo && m.weeksUntilFight() >= minimo;
 }
 
 /// Los eventos de fama solo llaman a quien pelea en una liga con nombre: a un

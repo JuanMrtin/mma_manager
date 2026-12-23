@@ -96,11 +96,11 @@ void main() {
     expect(ligaDeEtiqueta(m.delMundo(p.a)!.leagueTag), mesa.cadena);
     expect(m.delMundo(p.a)!.weightClass, m.delMundo(p.b)!.weightClass);
     final int peleas = _peleasDelMundo(m);
-    final int dinero = m.money;
+    final int dinero = m.money, credito = mesa.credibilidad;
     final r = m.narrarPelea(ganaA: true, metodo: MetodoPronosticado.decision, teMojas: false, rng: Random(3))!;
     expect(_peleasDelMundo(m), peleas + 2);
     expect(m.money, dinero + mesa.sueldo);
-    expect(mesa.credibilidad, 50 + r.credibilidad);
+    expect(mesa.credibilidad, credito + r.credibilidad);
     expect(m.delMundo(r.ganador)!.history.first.result, 'W');
     expect(m.narrarPelea(ganaA: true, metodo: MetodoPronosticado.ko, teMojas: false), isNull, reason: 'una al mes');
     m.pasarElMes(rng: Random(4));
@@ -230,10 +230,10 @@ void main() {
     m.contratarEquipo(EquipoDePromotora.matchmaker);
     m.dejarQueOrganiceElEquipo(true);
     m.ponerSueldoPropio(2000);
-    final int dinero = m.money;
+    final int dinero = m.money, vivir = m.costeDeVida;
     m.pasarElMes(rng: Random(2));
     expect(pr.eventos, 1, reason: 'lo organizó el matchmaker');
-    expect(m.money, dinero + 2000, reason: 'tu sueldo pasa a tu cuenta');
+    expect(m.money, dinero + 2000 - vivir, reason: 'tu sueldo pasa a tu cuenta, y de ella vives');
     final resumen = pr.resumenDelAno(pr.cuentas.last.ano);
     expect(resumen['Oficina'], -kGastosDeOficina);
     expect(resumen['Equipo'], -costeDelEquipo(EquipoDePromotora.matchmaker));
@@ -263,7 +263,8 @@ void main() {
     anotarPelea(f, FightRecord(opponentName: 'X', result: 'W', method: 'DEC', round: 3, leagueName: '', ano: m.year, mes: m.month));
     final int dinero = m.money;
     m.pasarElMes();
-    expect(m.money, greaterThan(dinero));
+    // Vivir cuesta también sin pelear: se mira lo que deja la agencia.
+    expect(m.money, greaterThan(dinero + (m.cuentasDelAno['Coste de vida'] ?? 0)));
     expect(ag.ganado, greaterThan(0));
     for (int i = 0; i < kMesesSinPelearParaIrse + 1; i++) {
       m.pasarElMes();

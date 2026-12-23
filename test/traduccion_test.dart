@@ -16,7 +16,7 @@ import 'package:mma_manager/traduccion/traducir.dart';
 // ── La extracción: la misma que tool/traduccion/extraer.py ───────────────────
 
 const Set<String> _excluir = {
-  'fighter_database.dart', 'app_lang.dart', 'eventos_texto.dart', 'narrativa.dart', 'name_pools.dart',
+  'fighter_database.dart', 'atletas_banco.dart', 'app_lang.dart', 'eventos_texto.dart', 'narrativa.dart', 'name_pools.dart',
   'es_en.dart', 'es_pt.dart', 'traducir.dart', 'tx.dart', 'nombres_abril.dart', 'prensa_claves.dart',
   'prospectos.dart', 'cercanos_nombres.dart',
   // Los luchadores en 3D: solo nombres de clips y avisos de depuración.

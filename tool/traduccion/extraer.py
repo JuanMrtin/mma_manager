@@ -24,7 +24,7 @@ LIB = os.path.join(RAIZ, 'lib')
 
 # Ya traducidos por su cuenta, o datos que no se traducen (nombres).
 EXCLUIR = {
-    'fighter_database.dart', 'app_lang.dart', 'eventos_texto.dart', 'narrativa.dart', 'name_pools.dart',
+    'fighter_database.dart', 'atletas_banco.dart', 'app_lang.dart', 'eventos_texto.dart', 'narrativa.dart', 'name_pools.dart',
     'es_en.dart', 'es_pt.dart', 'traducir.dart', 'tx.dart', 'nombres_abril.dart', 'prensa_claves.dart',
     'prospectos.dart', 'cercanos_nombres.dart',
     # Los luchadores en 3D: solo nombres de clips (en inglés, de Mixamo) y

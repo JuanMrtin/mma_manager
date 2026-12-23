@@ -12,6 +12,8 @@ import 'azar.dart';
 import 'prensa.dart' show kMesesCortos;
 import 'favoritos.dart';
 import 'tienda_screen.dart';
+import 'deportes_de_la_partida.dart';
+import 'deportes_screen.dart';
 import 'despues.dart';
 import 'elegir_pupilo_screen.dart';
 import 'fighter.dart';
@@ -19,11 +21,17 @@ import 'fighter_database.dart' show weightClasses;
 import 'home_screen.dart';
 import 'league.dart';
 import 'main.dart';
+import 'bolsillo_screen.dart';
+import 'economia_de_la_partida.dart';
+import 'realismo_config.dart';
 import 'manager.dart';
 import 'metas_de_negocio.dart';
+import 'oficios.dart';
+import 'oficios_screen.dart';
 import 'noche.dart';
 import 'noche_screen.dart';
 import 'phone/apps_de_oficio.dart';
+import 'promotoras_screen.dart';
 import 'phone/phone_hub_screen.dart';
 import 'save_game.dart';
 import 'sfx_service.dart';
@@ -38,6 +46,8 @@ import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/selector_de_rol.dart';
 import 'widgets/tutorial_ui.dart';
+import 'historia_de_la_partida.dart';
+import 'vitrina_screen.dart';
 import 'widgets/tx.dart';
 import 'world_sim.dart' show ligaDeEtiqueta;
 
@@ -233,6 +243,25 @@ class _DespuesScreenState extends State<DespuesScreen> {
           colors: const [Color(0xFFFF7D8E), Color(0xFFB4234E)],
           builder: (_) => MiVida(manager: m, alCambiar: cambio),
         ),
+      if (m.modoDeEconomia != Modo.apagado)
+        PhoneApp(
+          id: 'bolsillo', label: 'Bolsillo', icon: Icons.account_balance_wallet,
+          colors: const [Color(0xFFF2C14E), Color(0xFF8A5A00)],
+          badge: () => m.bolsillo.deudas.where((d) => d.impagos > 0).length,
+          builder: (_) => BolsilloScreen(manager: m, alCambiar: cambio),
+        ),
+      if (m.modoDeDeportes != Modo.apagado)
+        PhoneApp(
+          id: 'deportes', label: 'Deportes', icon: Icons.sports_martial_arts,
+          colors: const [Color(0xFFFF9A5C), Color(0xFF8C2F0D)],
+          builder: (_) => DeportesScreen(manager: m, alCambiar: cambio),
+        ),
+      if (!m.vitrina.vacia || m.modoDeHistoria != Modo.apagado)
+        PhoneApp(
+          id: 'vitrina', label: 'Vitrina', icon: Icons.workspace_premium,
+          colors: const [Color(0xFFFFD76A), Color(0xFF8A4B00)],
+          builder: (_) => VitrinaScreen(manager: m),
+        ),
       if (promo || agencia)
         PhoneApp(
           id: 'cuentas', label: 'Cuentas', icon: Icons.receipt_long,
@@ -426,9 +455,10 @@ class _DespuesScreenState extends State<DespuesScreen> {
             icon: const Icon(Icons.settings, color: AppColors.silver),
             onPressed: () => Navigator.of(context)
                 .push(MaterialPageRoute(
-                    builder: (_) => SettingsScreen(alCambiarIdioma: () => setState(() {}), alSalirAlMenu: _guardar)))
+                    builder: (_) => SettingsScreen(partida: widget.manager, alCambiarIdioma: () => setState(() {}), alSalirAlMenu: _guardar)))
                 .then((_) {
               if (mounted) setState(() {});
+              _guardar();
             }),
           ),
           IconButton(
@@ -1194,6 +1224,8 @@ class _DespuesScreenState extends State<DespuesScreen> {
       else
         TutorialAncla(AnclaTutorial.mesaEstelar,
             margen: kMargenDeTarjeta, child: KeyedSubtree(key: const Key('estelar'), child: _estelar(mesa))),
+      TarjetaDelOficio(m, Camino.mesa, alCambiar: _hecho),
+      _metas(OficioDeMeta.mesa),
       if (m.puedesHacerViralTuNarracion)
         BotonDeAnuncio(
           key: const Key('clipDeLaMesa'),
@@ -1549,8 +1581,9 @@ class _DespuesScreenState extends State<DespuesScreen> {
             icono: Icons.leaderboard,
             resumen: '${traducir('Prestigio')} ${p.prestigio} · ${cifraCorta(p.fans)} ${traducir('aficionados')}',
             cifra: '${p.prestigio}',
-            children: [_rankingDePromotoras()],
+            children: [_rankingDePromotoras(), filaDeLasPromotoras(context, m)],
           ),
+          TarjetaDelOficio(m, Camino.promotora, alCambiar: _hecho),
           _metas(OficioDeMeta.promotora),
           _legado(),
           const SizedBox(height: 8),
@@ -2018,50 +2051,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
   }
 
   /// Las metas de tu negocio, con su barra.
-  Widget _metas(OficioDeMeta oficio) {
-    final List<(MetaDeNegocio, int, int, bool)> l = m.metasDe(oficio);
-    if (l.isEmpty) return const SizedBox.shrink();
-    final int hechas = l.where((x) => x.$4).length;
-    // Primero las que faltan, las más cerca de cumplirse arriba.
-    final List<(MetaDeNegocio, int, int, bool)> orden = [...l]..sort((x, y) {
-        if (x.$4 != y.$4) return x.$4 ? 1 : -1;
-        return (y.$2 / y.$3).compareTo(x.$2 / x.$3);
-      });
-    return SeccionPlegable(
-      id: 'metas-${oficio.name}',
-      titulo: 'Metas',
-      icono: Icons.flag,
-      resumen: '$hechas ${traducir('de')} ${l.length} ${traducir('cumplidas')}',
-      cifra: '$hechas/${l.length}',
-      children: [
-        for (final (meta, llevas, hace, hecha) in orden)
-          Padding(
-            key: Key('meta-${meta.id}'),
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                Icon(hecha ? Icons.check_circle : Icons.flag_outlined,
-                    size: 16, color: hecha ? AppColors.success : AppColors.muted),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Tx(meta.titulo,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTheme.body(size: 12.5, color: hecha ? AppColors.success : AppColors.text, weight: FontWeight.w700)),
-                ),
-                if (meta.dinero > 0)
-                  Text(fmtDinero(meta.dinero), style: AppTheme.stat(size: 12, color: hecha ? AppColors.muted : AppColors.gold)),
-              ]),
-              Tx(meta.texto, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
-              if (!hecha) ...[
-                const SizedBox(height: 4),
-                GlowBar(value: (llevas / max(1, hace)).clamp(0.0, 1.0), color: AppTheme.skin.ink, height: 5),
-              ],
-            ]),
-          ),
-      ],
-    );
-  }
+  Widget _metas(OficioDeMeta oficio) => metasDelOficio(m, oficio);
 
   /// Tu legado: los negocios que cerraste o vendiste.
   Widget _legado() {
@@ -3607,6 +3597,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
             abiertaAlEmpezar: true,
             children: [_cuentasDeLaAgencia()],
           ),
+          TarjetaDelOficio(m, Camino.agencia, alCambiar: _hecho),
           _metas(OficioDeMeta.agencia),
           _legado(),
           const SizedBox(height: 8),
@@ -4268,6 +4259,17 @@ List<Widget> botonesDeSegundaVida(BuildContext context, Manager m) {
       detalle: 'Representa a peleadores, viaja a ojear promesas y cobra tu parte de cada bolsa. Todo se puede llevar a la vez.',
       alElegir: () => empezar(m.empezarComoManager),
     ),
+    TarjetaDeOpcion(
+      key: const Key('loQueTeLlevas'),
+      icono: Icons.phone_in_talk,
+      titulo: 'Quién te coge el teléfono',
+      foto: Escena.historia,
+      fotoClave: 1,
+      flecha: true,
+      detalle: 'Lo que ven en ti, la gente que te debe una, un sitio en la agencia de otro o el nombre de una promotora cerrada.',
+      alElegir: () => Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => OficiosScreen(manager: m, alEmpezar: () => empezar(() {})))),
+    ),
   ];
 }
 
@@ -4284,4 +4286,50 @@ class _Paso {
   final String? peso;
 
   const _Paso(this.texto, this.icono, this.pagina, this.sub, this.clave, {this.peso});
+}
+
+/// Las metas de un oficio, plegadas (lib/metas_de_negocio.dart).
+Widget metasDelOficio(Manager m, OficioDeMeta oficio) {
+  final List<(MetaDeNegocio, int, int, bool)> l = m.metasDe(oficio);
+  if (l.isEmpty) return const SizedBox.shrink();
+  final int hechas = l.where((x) => x.$4).length;
+  // Primero las que faltan, las más cerca de cumplirse arriba.
+  final List<(MetaDeNegocio, int, int, bool)> orden = [...l]..sort((x, y) {
+      if (x.$4 != y.$4) return x.$4 ? 1 : -1;
+      return (y.$2 / y.$3).compareTo(x.$2 / x.$3);
+    });
+  return SeccionPlegable(
+    id: 'metas-${oficio.name}',
+    titulo: 'Metas',
+    icono: Icons.flag,
+    resumen: '$hechas ${traducir('de')} ${l.length} ${traducir('cumplidas')}',
+    cifra: '$hechas/${l.length}',
+    children: [
+      for (final (meta, llevas, hace, hecha) in orden)
+        Padding(
+          key: Key('meta-${meta.id}'),
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Icon(hecha ? Icons.check_circle : Icons.flag_outlined,
+                  size: 16, color: hecha ? AppColors.success : AppColors.muted),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Tx(meta.titulo,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.body(size: 12.5, color: hecha ? AppColors.success : AppColors.text, weight: FontWeight.w700)),
+              ),
+              if (meta.dinero > 0)
+                Text(fmtDinero(meta.dinero), style: AppTheme.stat(size: 12, color: hecha ? AppColors.muted : AppColors.gold)),
+            ]),
+            Tx(meta.texto, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+            if (!hecha) ...[
+              const SizedBox(height: 4),
+              GlowBar(value: (llevas / max(1, hace)).clamp(0.0, 1.0), color: AppTheme.skin.ink, height: 5),
+            ],
+          ]),
+        ),
+    ],
+  );
 }

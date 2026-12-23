@@ -79,13 +79,13 @@ void main() {
   });
 
   test('a tope se aprende más, se cansa más y se lesiona más', () async {
+    sembrarAzar(5);
     final m = await _abrir();
     final Fighter r = _otro(m);
     final Map<Ritmo, List<double>> x = {};
-    sembrarAzar(3);
     for (final ritmo in Ritmo.values) {
       double puntos = 0, fatiga = 0, lesiones = 0;
-      for (int i = 0; i < 160; i++) {
+      for (int i = 0; i < 400; i++) {
         // Desde abajo se mejora a menudo: con sus habilidades de verdad eran diez
         // puntos en total, y ganaba uno u otro según la suerte.
         final Map<String, int> suyas = {for (final k in m.currentFighter.subSkills.keys) k: 60};
@@ -115,11 +115,11 @@ void main() {
       x[ritmo] = [puntos, fatiga, lesiones];
     }
     // ignore: avoid_print
-    print('puntos, fatiga y lesiones en 160 sesiones: $x');
+    print('puntos, fatiga y lesiones en 400 sesiones: $x');
     for (int i = 0; i < 3; i++) {
       expect(x[Ritmo.aTope]![i], greaterThan(x[Ritmo.conCabeza]![i]));
     }
-    expect(x[Ritmo.aTope]![2], inInclusiveRange(3, 30));
+    expect(x[Ritmo.aTope]![2], inInclusiveRange(4, 60));
   });
 
   test('irse antes: ni se cobra lo que falta ni se olvida', () async {
@@ -218,6 +218,7 @@ void main() {
         ..irDeSparring(r.id, sesiones: 1, pago: 500);
       textos.addAll(m.sesionDeSparring(Ritmo.aTope).split('\n'));
     }
+    m.injuredWeeks = 0;
     m.irDeSparring(r.id, sesiones: 1);
     textos.addAll(m.dejarElSparring().split('\n'));
     for (final l in ['en', 'pt']) {

@@ -3,10 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderSliverFixedExtentBoxAdaptor;
 import 'de_sparring.dart';
 import 'mi_vida_screen.dart';
+import 'realismo_de_la_partida.dart';
 import 'tu_gente.dart';
 import 'random_events.dart' show enDolares;
 import 'azar.dart';
 import 'consecuencias.dart';
+import 'bolsillo_screen.dart';
+import 'economia.dart';
+import 'economia_de_la_partida.dart';
+import 'metas_de_negocio.dart';
+import 'oficios.dart';
+import 'oficios_screen.dart';
 import 'manager.dart';
 import 'mesa_negociacion.dart';
 import 'negociacion.dart';
@@ -86,6 +93,10 @@ import 'widgets/pospelea_ui.dart';
 import 'widgets/prepelea_ui.dart';
 import 'archivo.dart';
 import 'memoria.dart';
+import 'metas_de_la_gente.dart';
+import 'representantes.dart';
+import 'representantes_de_la_partida.dart';
+import 'representantes_screen.dart';
 import 'widgets/desarrollo_ui.dart';
 import 'widgets/tu_gimnasio_ui.dart';
 import 'desarrollo.dart';
@@ -130,6 +141,21 @@ import 'tienda_screen.dart';
 import 'tutorial.dart';
 import 'widgets/tutorial_ui.dart';
 import 'widgets/tx.dart';
+import 'gimnasios_de_la_partida.dart';
+import 'gimnasios_screen.dart';
+import 'promotoras_de_la_partida.dart';
+import 'promotoras_screen.dart';
+import 'aficion_de_la_partida.dart';
+import 'aficion_screen.dart';
+import 'realismo_config.dart' show Modo;
+import 'gimnasios_del_mundo.dart';
+import 'opiniones.dart';
+import 'vitrina_screen.dart';
+import 'carrera_deportes.dart' show EstadoDeSolicitud;
+import 'deportes_de_la_partida.dart';
+import 'deportes_screen.dart';
+import 'disciplinas.dart';
+import 'tatami_screen.dart';
 
 part 'home/marco.dart';
 part 'home/tab_inicio.dart';
@@ -324,7 +350,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   // --- NUEVO SISTEMA DE ENTRENAMIENTO ---
   // Hasta 2 sub-habilidades seleccionadas para entrenar en la semana normal
-  Set<String> get _selectedSubSkills => widget.manager.selectedTrainSkills;
+  // Con el entrenamiento en manos de tu entrenador, lo que él ponga.
+  Set<String> get _selectedSubSkills =>
+      widget.manager.entrenaTuEntrenador ? widget.manager.loQueTocaEntrenar().toSet() : widget.manager.selectedTrainSkills;
 
   // Estado del training camp semana a semana
   String _campAction = 'train'; // 'train' | 'sparring' | 'rest'
@@ -332,7 +360,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// El rival cuyo estudio completo se ha abierto con un anuncio: queda abierto
   /// hasta la pelea (home/prepelea.dart).
   String? _fichaDelRivalVista;
-  Set<String> get _campTrainSubSkills => widget.manager.campTrainSkills;
+  Set<String> get _campTrainSubSkills =>
+      widget.manager.entrenaTuEntrenador ? widget.manager.loQueTocaEntrenar(cuantas: 3).toSet() : widget.manager.campTrainSkills;
   SparringPartner? _campSparringPartner;
 
   // Modificadores de estilo aplicados temporalmente durante el combate
@@ -620,6 +649,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final m = widget.manager;
     if (m.scheduledFight == null) return;
     if (_paraEnElMomentoClave(antesDeTuPelea: true)) return;
+    if (m.esDiaDeTorneo) {
+      _diaDeTorneo();
+      return;
+    }
     if (m.scheduledFight!.boxeo) {
       _nocheDeBoxeo();
       return;
@@ -707,10 +740,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// pero con reglas de boxeo"). Después se apunta y se cuenta.
   Future<void> _nocheDeBoxeo() async {
     final m = widget.manager;
+    // Una velada de otro deporte lleva sus reglas; las llamadas de siempre, las
+    // suyas.
+    final Deporte? otro = m.deporteDeLaNoche;
+    final ReglasDeRing? reglas = otro == null ? null : disciplina(otro).ring;
     final Fighter yo = m.currentFighter;
     final Fighter rival = m.scheduledFight!.opponent;
     final String noche = m.nocheDeBoxeo;
-    m.prepararseParaElBoxeo();
+    otro == null ? m.prepararseParaElBoxeo() : m.prepararseParaElDeporte();
     _enPelea = true;
     final Object? fin = await Navigator.push(
       context,
@@ -721,8 +758,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           opponentFighter: rival,
           cornerman: m.esquinaDeLaPelea,
           referee: m.assignedReferee,
-          cartel: m.scheduledFight!.kick ? '$noche  ·  Kickboxing, a 3 asaltos' : '$noche  ·  Boxeo, a 12 asaltos',
-          asaltos: m.scheduledFight!.kick ? 3 : 12,
+          cartel: otro != null
+              ? '$noche  ·  ${m.reglasDeLaNoche}'
+              : m.scheduledFight!.kick ? '$noche  ·  Kickboxing, a 3 asaltos' : '$noche  ·  Boxeo, a 12 asaltos',
+          asaltos: reglas?.asaltos ?? (m.scheduledFight!.kick ? 3 : 12),
+          minutosPorAsalto: reglas?.minutos,
+          guantes: reglas?.guantes,
           alSonarCampana: () {
             SaveGame.tomarLaFotoYa();
             SaveGame.marcarPelea(true);
@@ -742,10 +783,49 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     await _cerrarNocheDeBoxeo(m.resultadoDelBoxeo(fin), rival, noche);
   }
 
+  /// Un torneo de un día: el cuadro y cada combate, en su pantalla. [jugado], si
+  /// la app se cerró a medias.
+  Future<void> _diaDeTorneo({CuadroDeTorneo? jugado}) async {
+    _enPelea = true;
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => TatamiScreen(
+        manager: widget.manager,
+        jugado: jugado,
+        alEmpezar: () {
+          SaveGame.tomarLaFotoYa();
+          SaveGame.marcarPelea(true);
+        },
+        alCerrar: () async {
+          await SaveGame.marcarPelea(false);
+          await _autoSave();
+        },
+      ),
+    ));
+    _enPelea = false;
+    if (jugado != null) {
+      await SaveGame.marcarPelea(false);
+      await _autoSave();
+    }
+    if (!mounted) return;
+    _recarga(() {});
+    _postActionChecks();
+  }
+
+  /// La app de los otros deportes (también se abre desde la ficha).
+  Future<void> _abrirDeportes({PaginaDeDeportes? pagina}) async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => DeportesScreen(manager: widget.manager, pagina: pagina, alCambiar: () => _recarga(() {})),
+    ));
+    if (mounted) _recarga(() {});
+  }
+
   /// Apunta la noche de boxeo y enseña el resultado.
   Future<void> _cerrarNocheDeBoxeo(ResultadoBoxeo r, Fighter rival, String noche, {String? nota}) async {
     final m = widget.manager;
     final bool kick = m.scheduledFight?.kick ?? false;
+    final Deporte? otro = m.deporteDeLaNoche;
+    final String donde = m.scheduledFight?.sede?.ciudad ?? '';
+    final String reglas = m.reglasDeLaNoche;
     late String aviso;
     setState(() => aviso = m.resolverBoxeo(r));
     await SaveGame.marcarPelea(false);
@@ -763,7 +843,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           yo: m.currentFighter,
           aviso: nota == null ? aviso : '$nota $aviso',
           noche: noche,
-          kick: kick),
+          kick: kick,
+          deporte: otro == null ? '' : disciplina(otro).nombre,
+          pie: otro == null ? '' : [reglas, if (donde.isNotEmpty) donde].join('  ·  ')),
     ));
     if (mounted) setState(() {});
   }
@@ -783,6 +865,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final Fighter rival = pelea.opponent;
 
     // La noche de boxeo se resuelve sola, con el mismo motor.
+    if (m.esDiaDeTorneo) {
+      await _diaDeTorneo(jugado: m.jugarElTorneoSolo());
+      return;
+    }
     if (pelea.boxeo) {
       final String noche = m.nocheDeBoxeo;
       await _cerrarNocheDeBoxeo(m.pelearBoxeo(), rival, noche,
@@ -865,7 +951,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         int originalContractSize = m.contractSize;
         int basePurse = m.scheduledFight!.basePurse;
 
-        int agentFee = (basePurse * m.currentAgent.feePercentage) ~/ 100;
+        int agentFee = m.cobraTuAgente(basePurse, gano: resultEngine.wonBy(player));
         int weightPenalty = (basePurse * m.activePursePenalty) ~/ 100;
         int finalPurse = basePurse - agentFee - weightPenalty;
 
@@ -1938,6 +2024,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       icono: Icons.campaign,
       titulo: ev.title,
       descripcion: ev.description,
+      consejo: widget.manager.consejoDeHoy,
       // Los botones, iguales y sin orden fijo: ninguna es la buena.
       iguales: !esUnica,
       opcionA: ev.opcion(orden[0]),
@@ -2149,6 +2236,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               Text(playerHandle, style: AppTheme.body(size: 13, color: SocialColors.secundario)),
             ]),
           ),
+
+          if (m.modoDeAficion != Modo.apagado && m.mundo.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+              child: FilaLinea(
+                key: const Key('verAficion'),
+                titulo: 'La afición',
+                detalle: 'Quién te sigue, las peñas y lo que se dice',
+                icono: Icons.flag,
+                margin: EdgeInsets.zero,
+                onTap: () async {
+                  await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => AficionScreen(manager: m)));
+                  if (mounted) setState(() {});
+                },
+              ),
+            ),
 
           // ── ACCIONES PRE-PELEA (solo si hay rival programado) ────
           if (hasFight)
@@ -2777,6 +2880,60 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // =========================================================================
   // --- SECCIÓN REPRESENTANTE ---
   // =========================================================================
+  /// El caso que te hace, lo que te prometió y en qué le pides que trabaje.
+  Widget _loTuyoConElAgente(ConTuAgente c) {
+    final m = widget.manager;
+    final int multa = m.multaDelAgente;
+    Widget linea(IconData icono, String texto, {Color color = AppColors.silver}) => Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(icono, size: 15, color: color),
+            const SizedBox(width: 8),
+            Expanded(child: Tx(texto, style: AppTheme.body(size: 12.5, color: color, height: 1.3))),
+          ]),
+        );
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      linea(Icons.phone_in_talk, textoDeLaAtencion(m.tuAtencion)),
+      linea(Icons.handshake, textoDeLaConfianza(c.confianza)),
+      linea(Icons.receipt_long, m.resumenDe(c)),
+      if (c.traido > 0) linea(Icons.trending_up, 'Ha sacado ${enDolares(c.traido)} más de lo que te ofrecían.', color: AppColors.success),
+      if (c.alcance == Alcance.peleasYMarcas) linea(Icons.workspace_premium, 'También lleva tus marcas, y cobra de ellas.'),
+      if (c.promesa != PromesaDeAgente.ninguna)
+        linea(Icons.flag, 'Te prometió: ${traducir(nombreDeLaPromesa(c.promesa)).toLowerCase()}. Hasta ${c.promesaHasta ~/ 12}.',
+            color: AppColors.gold),
+      if (multa > 0) linea(Icons.gavel, 'Irte antes de tiempo te cuesta ${enDolares(multa)}.', color: AppColors.warning),
+      const SizedBox(height: 12),
+      Tx('En qué trabaja'.toUpperCase(), style: AppTheme.label(size: 9.5)),
+      const SizedBox(height: 6),
+      Wrap(spacing: 6, runSpacing: 6, children: [
+        for (final e in Encargo.values)
+          ChipCinta(nombreDelEncargo(e), key: Key('encargo_${e.name}'), elegida: c.encargo == e, onTap: () {
+            final String? no = m.porQueNoLeEncargas(e);
+            if (no != null) {
+              if (c.encargo != e) avisar(context, no, color: AppColors.warning);
+              return;
+            }
+            setState(() => m.encargarle(e));
+            _autoSave();
+          }),
+      ]),
+      if (m.puedesPedirleRebaja) ...[
+        const SizedBox(height: 10),
+        GhostButton(
+          key: const Key('pedirRebaja'),
+          label: 'Pedirle que cobre menos',
+          height: 40,
+          onPressed: () {
+            final String que = m.pedirleRebaja();
+            setState(() {});
+            avisar(context, que);
+            _autoSave();
+          },
+        ),
+      ],
+    ]);
+  }
+
   Widget _buildAgentSection() {
     final m = widget.manager;
     final contract = m.agentContract;
@@ -2805,6 +2962,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       title: 'REPRESENTANTE',
       sectionIcon: Icons.person_pin_outlined,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (m.conRepresentantes && m.isProfessional) ...[
+          GhostButton(
+            key: const Key('verRepresentantes'),
+            label: 'Ver representantes',
+            icon: Icons.contacts,
+            height: 42,
+            onPressed: () async {
+              await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => RepresentantesScreen(manager: m)));
+              if (!mounted) return;
+              setState(() {});
+              _autoSave();
+            },
+          ),
+          const SizedBox(height: 12),
+        ],
         if (contract != null) ...[
           Row(children: [
             emblema(Icons.business_center, AppColors.gold),
@@ -2813,7 +2985,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Tx(agent.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 17)),
                 const SizedBox(height: 3),
-                TagChip(agent.tier, color: AppColors.gold),
+                TagChip(agent.tier == 'local' ? 'De tu zona' : agent.tier, color: AppColors.gold),
               ]),
             ),
           ]),
@@ -2830,6 +3002,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   color: contract.isExpiring ? AppColors.gold : null),
             ]),
           ),
+          if (m.conRepresentantes && m.conTuAgente != null) _loTuyoConElAgente(m.conTuAgente!),
           if (contract.isExpiring) ...[
             const SizedBox(height: 8),
             Row(children: [
@@ -2854,6 +3027,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 onPressed: () => setState(() {
                   final msg = m.fireAgent();
                   avisar(context, msg, color: AppColors.danger);
+                  _autoSave();
                 }),
               ),
             ),
@@ -2933,7 +3107,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       );
     }
     final List<Gym> abiertos = m.gimnasiosAbiertos;
-    final List<Gym> cerrados = [for (final g in availableGyms) if (!m.sePuedeEntrenarEn(g)) g];
+    final List<Gym> cerrados = [for (final g in m.todosLosGimnasios) if (!m.sePuedeEntrenarEn(g)) g];
     final Gym? cur = widget.manager.currentGym;
     final Gym valor = cur != null && abiertos.contains(cur)
         ? cur
@@ -2947,15 +3121,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       titulo: (g) => g.name,
       detalle: (g) => g.description,
       precio: (g) => m.cuotaDe(g) > 0 ? '${fmtDinero(m.cuotaDe(g))}/mes' : 'Sin cuota',
-      alElegir: (g) => setState(() {
-        m.currentGym = g;
-        m.cerrarLaCharlaSiYaNoEsTuyo();
-      }),
+      alElegir: (g) => setState(() => m.entrenarEn(g)),
     );
+    // Los que ya no: primero los que tienen que ver contigo.
+    final List<Gym> contigo = [
+      for (final g in cerrados)
+        if (!m.estaCerrado(g) || m.tusAnosEn(g.clave).isNotEmpty) g,
+    ];
     if (cerrados.isEmpty) return selector;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       selector,
-      for (final g in cerrados)
+      for (final g in cerrados.length <= 4 ? cerrados : contigo.take(5))
         Padding(
           padding: const EdgeInsets.only(top: 6),
           child: Row(children: [
@@ -3307,7 +3483,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(facilityIconData(f.icon), color: AppColors.gold, size: 13),
             const SizedBox(width: 5),
-            Tx(f.name, style: AppTheme.body(size: 11.5, color: AppColors.chalk, weight: FontWeight.w600)),
+            Flexible(child: Tx(f.name, style: AppTheme.body(size: 11.5, color: AppColors.chalk, weight: FontWeight.w600))),
           ]),
         )).toList()),
     ];
@@ -3599,6 +3775,8 @@ class _TutorialSheetState extends State<_TutorialSheet> {
         ('Rivalidades', 'Las peleas duras, las ruedas de prensa y los encontronazos calientan una rivalidad. Con calor la pelea vende más y es una guerra; el de más calor es tu némesis. Si no pasa nada, se enfría.'),
         ('Un mundo que se mueve', 'Con el mercado vivo (opciones avanzadas al crear la partida), las promotoras quiebran, se compran, se fusionan y se roban peleadores. Lo ves en Ranking.'),
         ('Tu partida, a tu manera', 'En las opciones avanzadas eliges también cuántas lesiones y eventos hay, si la economía es generosa, si hay tentaciones y si la carrera dura unos años más.'),
+        ('Cuánto quieres llevar tú', 'En Ajustes, en Realismo, eliges uno de los cuatro perfiles o cada cosa por separado: apagarla, que se lleve sola, con consejo o llevarla tú a fondo. Se cambia cuando quieras y no se borra nada. Ningún perfil da ventaja.'),
+        ('Lo que quiere tu gente', 'Quien entrena contigo quiere algo: un cinturón, dinero, un gimnasio mayor. Algunos lo dicen y otros se lo callan. Cuanta más confianza, más sabes, y tarde o temprano hacen algo por ello.'),
       ],
     },
     {
@@ -3847,13 +4025,19 @@ class PantallaBoxeo extends StatelessWidget {
   /// Una noche de kickboxing (lib/kickboxing.dart), no de boxeo.
   final bool kick;
 
+  /// Otro deporte de ring y sus reglas (lib/disciplinas.dart). Vacíos, las
+  /// noches de siempre.
+  final String deporte, pie;
+
   const PantallaBoxeo(
       {required this.resultado,
       required this.rival,
       required this.yo,
       required this.aviso,
       this.noche = 'Noche de boxeo',
-      this.kick = false});
+      this.kick = false,
+      this.deporte = '',
+      this.pie = ''});
 
   @override
   Widget build(BuildContext context) {
@@ -3863,14 +4047,14 @@ class PantallaBoxeo extends StatelessWidget {
       backgroundColor: AppColors.bg,
       appBar: AppBar(
         backgroundColor: AppColors.bg,
-        title: Tx(kick ? 'NOCHE DE KICKBOXING' : 'NOCHE DE BOXEO', style: AppTheme.display(size: 18)),
+        title: Tx(deporte.isNotEmpty ? deporte.toUpperCase() : kick ? 'NOCHE DE KICKBOXING' : 'NOCHE DE BOXEO', style: AppTheme.display(size: 18)),
         automaticallyImplyLeading: false,
       ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(14, 6, 14, 20),
           children: [
-            FightPoster(tu: yo, rival: rival, cabecera: kick ? '$noche  ·  3 asaltos  ·  Ámsterdam' : '$noche  ·  12 asaltos  ·  Las Vegas'),
+            FightPoster(tu: yo, rival: rival, cabecera: pie.isNotEmpty ? '$noche  ·  $pie' : kick ? '$noche  ·  3 asaltos  ·  Ámsterdam' : '$noche  ·  12 asaltos  ·  Las Vegas'),
             const SizedBox(height: 12),
             OctaCard(
               padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),

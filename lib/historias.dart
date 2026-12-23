@@ -226,6 +226,12 @@ enum TipoDeHistoria {
   // Las de lib/historias_que_vuelven.dart. Un contrato con letra pequeña, y lo
   // que hiciste hace años: cada una sale solo si decidiste aquello.
   letraPequena.oficio(cada: kUnaVez),
+
+  // Las de lib/historias_de_metas.dart: lo que quiere otro choca con lo tuyo.
+  soloUnHueco.oficio(cada: kUnaVez),
+  elCuaderno.oficio(cada: kUnaVez),
+  elGuion.oficio(cada: kUnaVez),
+  seMarcha.oficio(cada: kUnaVez),
   elVideoDelPasillo.oficio(cada: kUnaVez),
   otroSobre.oficio(cada: kUnaVez),
   elQueEchaste.oficio(cada: kUnaVez),
@@ -262,7 +268,7 @@ enum TipoDeHistoria {
         ultimoCampamento, puertaCerrada, rivalEnCasa, nuevoDueno, cierraTuGimnasio, teEchan, alGramo, directos,
         entrenadorDuro, teSupera, luchaFloja, acapara, elGrecorromano, elPesoPuede, alLimite, masMusculo,
         elDeLaVelocidad, cambiarDeEstilo, noSubeMas, demasiadosGolpes, experimento, otroSobre, seleccionDeLucha,
-        sinSuelo, laMemoria, alumnoDeAlli,
+        sinSuelo, laMemoria, alumnoDeAlli, soloUnHueco, elCuaderno,
       }.contains(this);
 
   /// Si uno de los dos ya no entrena allí, no hay segunda parte.
@@ -287,6 +293,7 @@ enum TipoDeHistoria {
   /// Va de esa persona en concreto. En las demás es quien estaba delante: si se
   /// ha ido del gimnasio, está otro.
   bool get deEsaPersona => const {
+        soloUnHueco, elCuaderno, elGuion, seMarcha,
         teSupera, acapara, nidoDeCampeones, elInvicto, rivalFacil, conTuFamilia, noGanes, elJovenAspira, talentoDeOtro,
         lejosDeCasa, antiguoRival, elQueEchaste, seleccionDeLucha, dosHimnos, alumnoDeAlli,
       }.contains(this);

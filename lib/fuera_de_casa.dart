@@ -17,6 +17,7 @@ import 'historias.dart';
 import 'manager.dart';
 import 'tecnicos_de_la_partida.dart';
 import 'tu_gente.dart';
+import 'gimnasios_de_la_partida.dart';
 
 /// Trabajos que no te dejan irte.
 const List<String> kPagosDeTusNoches = ['Tu otro trabajo', 'Clases de la noche'];
@@ -163,7 +164,7 @@ extension LejosDeCasa on Manager {
     if (x == null) return '';
     consecuencias.fuera = null;
     if (isRetired) return '';
-    final Gym? suyo = gimnasioGuardado(x.gimnasio, null);
+    final Gym? suyo = gimnasioGuardado(x.gimnasio, null) ?? gymPorClave(x.gimnasio);
     final List<String> gente = [
       for (final id in x.gente)
         if (persona(id) case final Fighter f when delMundo(f.name) != null && !noVuelve(f)) f.name,

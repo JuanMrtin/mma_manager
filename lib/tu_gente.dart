@@ -11,7 +11,9 @@ import 'dart:math';
 import 'archivo.dart';
 import 'caracter.dart';
 import 'cercanos.dart';
+import 'economia.dart';
 import 'consecuencias.dart';
+import 'deportes_de_la_partida.dart';
 import 'fighter.dart';
 import 'hitos.dart';
 import 'fuera_de_casa.dart';
@@ -141,7 +143,9 @@ extension LosTuyosEnLaPartida on Manager {
       campamento: peleasTu && scheduledFight != null ? 3 : 0,
       marcas: min(2, activeSponsors.length),
       hijos: min(2, hijos),
-      negocios: min(4, (entrenando ? 2 : 0) + (s?.promotora != null ? 2 : 0) + (s?.agencia != null ? 2 : 0) + (s?.mesa != null ? 1 : 0)),
+      negocios: min(4, (entrenando ? 2 : 0) + (s?.promotora != null ? 2 : 0) + (s?.agencia != null ? 2 : 0) + (s?.mesa != null ? 1 : 0) + bolsillo.aMedias.fold(0, (a, x) => a + loQuePide(x.que).tardes)),
+      coche: bolsillo.coche?.tardes ?? 0,
+      deportes: peleasTu ? cuantoDedicas : 0,
     );
   }
 
@@ -213,7 +217,7 @@ extension LosTuyosEnLaPartida on Manager {
 
   /// Lo que haces te va haciendo.
   void asi(Rasgo r, int n) {
-    if (conVida) casa.manera[r] = ((casa.manera[r] ?? 0) + n).clamp(-40, 40);
+    if (conVida && opciones.realismo.activo(Sistema.caracter)) casa.manera[r] = ((casa.manera[r] ?? 0) + n).clamp(-40, 40);
   }
 
   void gestoAnte(Mirada m, int n) =>

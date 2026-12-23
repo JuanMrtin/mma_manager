@@ -16,19 +16,28 @@
 // encenderlo sigue desde hoy, sin inventar lo que no pasó.
 //
 // Sin interfaz (test/realismo_config_test.dart).
+import 'dart:convert';
 
 /// Los sistemas que se pueden ajustar por separado (§52.3).
 enum Sistema {
   entrenamiento, potencial, recuperacion, equipoTecnico, companeros, gimnasios, entrenadores,
   relaciones, representantes, vida, escandalos, agenda, economia, patrimonio,
-  organizaciones, promotoras, aficionados, comunidades, redes, prensa,
+  organizaciones, promotoras, aficionados, comunidades, rumores, redes, prensa,
   acontecimientos, archivo, generaciones, disciplinas,
+  // Los de la Fase 10.
+  familia, amistades, caracter, historias, rivalidades, conflictos, opiniones, preparacion,
+  inversiones, documentales, premios, records, eternos, cronologia,
 }
 
 /// Los que hoy obedecen a la configuración. Crece fase a fase.
 const Set<Sistema> kEnUso = {
   Sistema.organizaciones, Sistema.acontecimientos, Sistema.escandalos, Sistema.archivo, Sistema.relaciones,
-  Sistema.equipoTecnico, Sistema.vida, Sistema.agenda,
+  Sistema.equipoTecnico, Sistema.vida, Sistema.agenda, Sistema.gimnasios, Sistema.entrenadores, Sistema.companeros,
+  Sistema.potencial, Sistema.representantes, Sistema.promotoras, Sistema.aficionados, Sistema.comunidades, Sistema.rumores,
+  Sistema.economia, Sistema.patrimonio, Sistema.generaciones, Sistema.disciplinas, Sistema.redes, Sistema.prensa,
+  Sistema.entrenamiento, Sistema.recuperacion, Sistema.familia, Sistema.amistades, Sistema.caracter, Sistema.historias,
+  Sistema.rivalidades, Sistema.conflictos, Sistema.opiniones, Sistema.preparacion, Sistema.inversiones,
+  Sistema.documentales, Sistema.premios, Sistema.records, Sistema.eternos, Sistema.cronologia,
 };
 
 enum Profundidad { simple, completa }
@@ -100,6 +109,15 @@ const Map<Sistema, List<Sistema>> kDependencias = {
   Sistema.promotoras: [Sistema.economia, Sistema.organizaciones],
   Sistema.patrimonio: [Sistema.economia],
   Sistema.comunidades: [Sistema.aficionados],
+  Sistema.rumores: [Sistema.aficionados],
+  Sistema.familia: [Sistema.vida],
+  Sistema.amistades: [Sistema.vida],
+  Sistema.agenda: [Sistema.vida],
+  Sistema.historias: [Sistema.relaciones],
+  Sistema.conflictos: [Sistema.companeros],
+  Sistema.opiniones: [Sistema.potencial],
+  Sistema.inversiones: [Sistema.economia],
+  Sistema.eternos: [Sistema.generaciones],
 };
 
 /// Un cambio que hiciste con la partida en marcha.
@@ -127,7 +145,10 @@ class CambioDeAjuste {
 /// como es hoy: las partidas de antes entran por ahí y no notan nada.
 Ajuste ajusteDe(Perfil p, Sistema s) => switch (p) {
       Perfil.rapida => Ajuste(
-          activo: !const {Sistema.vida, Sistema.escandalos, Sistema.agenda, Sistema.comunidades}.contains(s),
+          activo: !const {
+            Sistema.vida, Sistema.familia, Sistema.amistades, Sistema.escandalos, Sistema.agenda, Sistema.comunidades,
+            Sistema.conflictos, Sistema.inversiones,
+          }.contains(s),
           profundidad: Profundidad.simple,
           gestion: Gestion.automatica,
           avisos: Avisos.importante,
@@ -137,7 +158,11 @@ Ajuste ajusteDe(Perfil p, Sistema s) => switch (p) {
       Perfil.hiperrealista => const Ajuste(avisos: Avisos.todo),
     };
 
-Frecuencia frecuenciaDe(Perfil p) => p == Perfil.rapida ? Frecuencia.baja : Frecuencia.normal;
+Frecuencia frecuenciaDe(Perfil p) => switch (p) {
+      Perfil.rapida => Frecuencia.baja,
+      Perfil.equilibrada || Perfil.personalizada => Frecuencia.normal,
+      Perfil.avanzada || Perfil.hiperrealista => Frecuencia.alta,
+    };
 
 class ConfiguracionDeRealismo {
   static const int version = 1;
@@ -214,8 +239,11 @@ class ConfiguracionDeRealismo {
         for (final e in kDependencias.entries) {
           final Ajuste suyo = res[e.key] ?? ajuste(e.key);
           if (!e.value.contains(x) || !suyo.activo || suyo.profundidad == Profundidad.simple || e.key == s) continue;
-          // No se apaga: pasa a su versión sencilla, que no necesita a nadie.
-          res[e.key] = suyo.copia(profundidad: Profundidad.simple);
+          // Si tiene versión sencilla, pasa a ella, que no necesita a nadie; si
+          // solo está o no está, se apaga con él.
+          final bool sencilla = kOpciones[e.key]?.simple != null;
+          res[e.key] = sencilla ? suyo.copia(profundidad: Profundidad.simple) : suyo.copia(activo: false);
+          if (!sencilla) mirar(e.key, res[e.key]!);
         }
       }
     }
@@ -235,6 +263,73 @@ class ConfiguracionDeRealismo {
     });
     if (cambios.length > kCambiosGuardados) cambios.removeRange(0, cambios.length - kCambiosGuardados);
   }
+
+  /// Pasa a [p] con la partida en marcha: lo que cambie queda apuntado.
+  void cambiarDePerfil(Perfil p, {required int ano, required int mes}) => ponerEntera(ConfiguracionDeRealismo(origen: p), ano: ano, mes: mes);
+
+  /// Coge los ajustes de [otra] (un perfil o una de las guardadas).
+  void ponerEntera(ConfiguracionDeRealismo otra, {required int ano, required int mes}) {
+    final antes = {for (final s in Sistema.values) s: ajuste(s)};
+    origen = otra.origen;
+    nombre = otra.nombre;
+    frecuencia = otra.frecuencia;
+    _ajustes
+      ..clear()
+      ..addAll(otra._ajustes);
+    for (final s in Sistema.values) {
+      if (ajuste(s) != antes[s]) cambios.add(CambioDeAjuste(ano, mes, s, antes[s]!, ajuste(s)));
+    }
+    if (cambios.length > kCambiosGuardados) cambios.removeRange(0, cambios.length - kCambiosGuardados);
+  }
+
+  ConfiguracionDeRealismo copia() => ConfiguracionDeRealismo.fromJson(jsonDecode(jsonEncode(toJson())) as Map);
+
+  /// Que nada quede a medias: lo que le falte a cada sistema, se arregla.
+  void cuadrar() {
+    for (int i = 0; i < Sistema.values.length; i++) {
+      bool toco = false;
+      for (final e in kDependencias.entries) {
+        final Ajuste a = ajuste(e.key);
+        if (!a.activo || a.profundidad == Profundidad.simple || e.value.every(activo)) continue;
+        _ajustes[e.key] = kOpciones[e.key]?.simple != null ? a.copia(profundidad: Profundidad.simple) : a.copia(activo: false);
+        toco = true;
+      }
+      if (!toco) return;
+    }
+  }
+
+  /// Lo que se nota si se cambia por [otra], agrupado: lo que se enciende, lo
+  /// que se apaga, lo que se simplifica, lo que pasa a ir solo y el resto.
+  Map<String, List<Sistema>> loQueCambia(ConfiguracionDeRealismo otra) {
+    final Map<String, List<Sistema>> l = {};
+    for (final s in diferencias(otra)) {
+      final OpcionDeRealismo? o = kOpciones[s];
+      if (o == null) continue;
+      final bool antes = activo(s) || o.apagado == null, luego = otra.activo(s) || o.apagado == null;
+      final Ajuste a = otra.ajuste(s), b = ajuste(s);
+      final String como = antes && !luego
+          ? 'Se apagan'
+          : !antes && luego
+              ? 'Se encienden'
+              : a.gestion == Gestion.automatica && b.gestion != Gestion.automatica && o.solo != null
+                  ? 'Van solos'
+                  : a.profundidad == Profundidad.simple && b.profundidad != Profundidad.simple && o.simple != null
+                      ? 'Más sencillos'
+                      : a.gestion == Gestion.asistida && o.asistida && b.gestion != Gestion.asistida
+                          ? 'Con consejo'
+                          : a.gestion == Gestion.manual && b.gestion != Gestion.manual && (o.solo != null || o.asistida)
+                              ? 'Los llevas tú'
+                              : a.profundidad == Profundidad.completa && b.profundidad != Profundidad.completa && o.simple != null
+                                  ? 'Más a fondo'
+                                  : 'Te cuentan otra cosa';
+      (l[como] ??= []).add(s);
+    }
+    return l;
+  }
+
+  /// En qué se diferencia de [otra]: los sistemas que cambiarían.
+  List<Sistema> diferencias(ConfiguracionDeRealismo otra) =>
+      [for (final s in Sistema.values) if (_loQueSeNota(s, ajuste(s)) != _loQueSeNota(s, otra.ajuste(s))) s];
 
   /// Un ajuste al crear la partida: todavía no hay nada que apuntar.
   void poner(Sistema s, Ajuste nuevo) => _ajustes[s] = nuevo;
@@ -272,3 +367,133 @@ class ConfiguracionDeRealismo {
     );
   }
 }
+
+/// Dónde sale cada sistema en la pantalla (§2.3).
+enum Apartado {
+  vida('Vida personal'), relaciones('Relaciones'), carrera('Carrera deportiva'), mundo('Mundo del MMA'),
+  economia('Dinero'), medios('Medios y popularidad'), historia('Historia');
+
+  final String nombre;
+  const Apartado(this.nombre);
+}
+
+/// Lo que se puede tocar de un sistema, con sus palabras. Solo se ofrece lo que
+/// de verdad cambia algo: si [simple] es null, no tiene versión sencilla; si
+/// [solo] es null, nadie lo lleva por ti; si [apagado] es null, no se apaga.
+class OpcionDeRealismo {
+  final Apartado apartado;
+  final String nombre, que;
+  final String? simple, solo, apagado;
+
+  /// Con una propuesta delante: alguien de los tuyos dice lo que haría.
+  final bool asistida;
+
+  /// Manda correos al buzón: se puede elegir cuánto te cuenta.
+  final bool cuenta;
+
+  /// Hay algo más que contar si lo quieres todo.
+  final bool todo;
+  const OpcionDeRealismo(this.apartado, this.nombre, this.que, {this.simple, this.solo, this.apagado, this.asistida = false, this.cuenta = false, this.todo = false});
+}
+
+const Map<Sistema, OpcionDeRealismo> kOpciones = {
+  Sistema.vida: OpcionDeRealismo(Apartado.vida, 'Tu vida fuera', 'Los tuyos te llaman, te piden y te necesitan.',
+      solo: 'Sigue pasando, pero lo resuelve alguien de casa y te enteras por el buzón.', apagado: 'Nadie te llama. Los tuyos siguen ahí, como estaban.', asistida: true),
+  Sistema.familia: OpcionDeRealismo(Apartado.vida, 'Pareja e hijos', 'Conocer a alguien, la boda, los niños y lo que cuesta pasar tanto fuera.',
+      apagado: 'Tu casa se queda como está hoy.'),
+  Sistema.amistades: OpcionDeRealismo(Apartado.vida, 'Amistades', 'Los de siempre: lo que te dan y lo que te piden.', apagado: 'Tus amigos no te meten en nada.'),
+  Sistema.agenda: OpcionDeRealismo(Apartado.vida, 'Tu tiempo', 'Catorce tardes al mes que se reparten entre todo.', apagado: 'El reparto de siempre, sin tocarlo.'),
+  Sistema.caracter: OpcionDeRealismo(Apartado.vida, 'Tu carácter', 'Lo que decides te va haciendo de una manera.', apagado: 'Eres como eres hoy, decidas lo que decidas.'),
+  Sistema.acontecimientos: OpcionDeRealismo(Apartado.vida, 'Sucesos del día a día', 'Lo que pasa cualquier semana y pide que elijas.',
+      solo: 'Los pequeños los resuelve tu gente y te los cuenta.', apagado: 'No te interrumpe nada que no sea una pelea, una oferta o una historia.', asistida: true, cuenta: true, todo: true),
+  Sistema.escandalos: OpcionDeRealismo(Apartado.vida, 'Escándalos', 'Polémicas fuera de la jaula.', apagado: 'No te metes en ninguna.'),
+  Sistema.relaciones: OpcionDeRealismo(Apartado.relaciones, 'Relaciones', 'Cada uno se acuerda de lo que hiciste, tiene sus metas y cambia con los años.',
+      apagado: 'Nadie cambia de idea sobre nadie y no empieza ninguna historia.', asistida: true),
+  Sistema.historias: OpcionDeRealismo(Apartado.relaciones, 'Historias que siguen', 'Lo que decides hoy vuelve meses o años después.',
+      simple: 'Solo las que son ahora o nunca. Las que ya empezaron, se acaban.', apagado: 'Las que ya empezaron se acaban, y no empieza ninguna más.', asistida: true),
+  Sistema.rivalidades: OpcionDeRealismo(Apartado.relaciones, 'Rivalidades', 'Hay quien te la tiene jurada, y se nota en la taquilla.', apagado: 'Las que hay se enfrían y no nace ninguna.'),
+  Sistema.companeros: OpcionDeRealismo(Apartado.relaciones, 'Compañeros', 'Los de tu gimnasio tienen su carrera y su carácter.', apagado: 'Entrenan contigo y nada más.'),
+  Sistema.conflictos: OpcionDeRealismo(Apartado.relaciones, 'Conflictos de gimnasio', 'Dos que quieren lo mismo en la misma sala.', apagado: 'En los gimnasios hay paz.'),
+  Sistema.entrenamiento: OpcionDeRealismo(Apartado.carrera, 'Entrenar', 'Qué se trabaja cada día.', solo: 'Tu entrenador elige lo que se trabaja. Tú decides si se entrena o se descansa.'),
+  Sistema.preparacion: OpcionDeRealismo(Apartado.carrera, 'Preparar la pelea', 'El plan para cada rival.', solo: 'El plan lo pone tu esquina. Acierta lo que acierte quien la lleva.', asistida: true),
+  Sistema.recuperacion: OpcionDeRealismo(Apartado.carrera, 'Recuperarte', 'Cuándo parar y cuándo apretar.', solo: 'Si llegas muy cargado, tu equipo te para ese día.'),
+  Sistema.equipoTecnico: OpcionDeRealismo(Apartado.carrera, 'Tu equipo', 'Los que trabajan contigo cobran, negocian y a veces se van.',
+      simple: 'Hay ofertas, pero sin conversaciones largas.', solo: 'Tu representante lo negocia y te cuenta cómo queda.', apagado: 'Se quedan y cobran lo de hoy.'),
+  Sistema.representantes: OpcionDeRealismo(Apartado.carrera, 'Representantes', 'Cómo negocia el tuyo, qué promete y si lo cumple.',
+      simple: 'Hacen su trabajo sin que tengas que estar encima.', apagado: 'Un contrato y un porcentaje, sin más.'),
+  Sistema.potencial: OpcionDeRealismo(Apartado.carrera, 'Techo que se mueve', 'Hasta dónde puede llegar cada uno cambia con su vida, poco a poco y por algo.', apagado: 'El techo de los demás es el que tenían.'),
+  Sistema.opiniones: OpcionDeRealismo(Apartado.carrera, 'Opiniones que fallan', 'Entrenadores, ojeadores y prensa dicen lo que creen que vales. No siempre aciertan.', apagado: 'Nadie opina de hasta dónde llegas.'),
+  Sistema.disciplinas: OpcionDeRealismo(Apartado.carrera, 'Otros deportes', 'Competir en boxeo, judo o lo que quieras, con su gente y sus títulos.',
+      simple: 'Compites cuando tú buscas, sin que vengan a buscarte.', solo: 'Tu equipo firma lo que te conviene.', apagado: 'Solo la jaula, y las llamadas de siempre.'),
+  Sistema.organizaciones: OpcionDeRealismo(Apartado.mundo, 'Mercado de promotoras', 'Quiebran, se fusionan, las compran y se roban a los mejores.', apagado: 'Las promotoras de hoy, para siempre.', cuenta: true),
+  Sistema.promotoras: OpcionDeRealismo(Apartado.mundo, 'Promotoras por dentro', 'Dueños, dinero, manías y lo que recuerdan de ti.', simple: 'Se mueven solas, sin pedirte nada.', apagado: 'El mercado decide sin mirar sus cuentas.'),
+  Sistema.gimnasios: OpcionDeRealismo(Apartado.mundo, 'Gimnasios por dentro', 'Cuentas, fichajes, buenas y malas rachas, y cierres.', simple: 'Se mueven solos y no te meten en sus líos.', apagado: 'Los gimnasios de hoy, siempre igual.'),
+  Sistema.entrenadores: OpcionDeRealismo(Apartado.mundo, 'Entrenadores del mundo', 'Cambian de sitio, se jubilan y salen nuevos.', apagado: 'Cada uno sigue donde está.'),
+  Sistema.economia: OpcionDeRealismo(Apartado.economia, 'Tu bolsillo', 'Cómo vives, lo que debes y lo que cuesta soltar.', simple: 'Las cuentas salen solas, sin decisiones.', apagado: 'Un coste de vida fijo y nada más.'),
+  Sistema.patrimonio: OpcionDeRealismo(Apartado.economia, 'Coche y negocios a medias', 'Meterte en algo con otros, y ver cómo acaba.', apagado: 'Nadie te ofrece entrar en nada.'),
+  Sistema.inversiones: OpcionDeRealismo(Apartado.economia, 'Inversiones', 'Poner dinero a trabajar, con su riesgo.', apagado: 'Las que tienes vencen, y no hay más.'),
+  Sistema.redes: OpcionDeRealismo(Apartado.medios, 'Redes', 'Todo el mundo publica de todo.', simple: 'Solo lo tuyo y lo grande.'),
+  Sistema.prensa: OpcionDeRealismo(Apartado.medios, 'Prensa', 'Crónicas, previas, fichajes y breves de todo el mundo.', simple: 'Solo lo tuyo y lo grande.', cuenta: true),
+  Sistema.aficionados: OpcionDeRealismo(Apartado.medios, 'La afición', 'Públicos distintos que quieren cosas distintas.', simple: 'Se nota si te quieren, sin más detalle.', apagado: 'Solo cuentan los seguidores.', cuenta: true),
+  Sistema.comunidades: OpcionDeRealismo(Apartado.medios, 'Peñas', 'Grupos con nombre, manías y memoria.', apagado: 'No hay peñas.'),
+  Sistema.rumores: OpcionDeRealismo(Apartado.medios, 'Rumores', 'Se oyen cosas. Algunas son verdad.', apagado: 'Solo se cuenta lo que ya ha pasado.'),
+  Sistema.documentales: OpcionDeRealismo(Apartado.medios, 'Documentales', 'El tuyo, si quieres hacerlo.', apagado: 'No se rueda ninguno más.'),
+  Sistema.archivo: OpcionDeRealismo(Apartado.historia, 'Memoria del mundo', 'Todo lo que pasa queda escrito.', simple: 'Se guarda lo tuyo y lo importante.', apagado: 'Desde hoy, solo se apunta lo tuyo.'),
+  Sistema.generaciones: OpcionDeRealismo(Apartado.historia, 'Épocas y escuelas', 'Quién mandó, quién enseñó a quién y qué queda de cada uno.', simple: 'Se lleva la cuenta, sin decisiones.', apagado: 'Tu vitrina y nada más.'),
+  Sistema.eternos: OpcionDeRealismo(Apartado.historia, 'Los Eternos', 'El muro donde entran los grandes, por votación.', apagado: 'No se vota. Quien está, está.'),
+  Sistema.premios: OpcionDeRealismo(Apartado.historia, 'Premios del año', 'La gala de enero.', apagado: 'No hay gala.'),
+  Sistema.records: OpcionDeRealismo(Apartado.historia, 'Récords', 'Las mejores marcas de cada promotora.', apagado: 'Se siguen contando, sin avisos.'),
+  Sistema.cronologia: OpcionDeRealismo(Apartado.historia, 'Tu película', 'Tu carrera contada por capítulos.', apagado: 'Quedan los hitos de siempre.'),
+};
+
+/// Un ajuste, sin lo que en ese sistema no cambia nada.
+(bool, bool, bool, bool, Avisos?) _loQueSeNota(Sistema s, Ajuste a) {
+  final OpcionDeRealismo? o = kOpciones[s];
+  if (o == null) return (true, true, false, false, null);
+  final bool activo = a.activo || o.apagado == null;
+  if (!activo) return (false, false, false, false, null);
+  return (
+    true,
+    a.profundidad == Profundidad.completa || o.simple == null,
+    a.gestion == Gestion.automatica && o.solo != null,
+    a.gestion == Gestion.asistida && o.asistida,
+    !o.cuenta ? null : a.avisos == Avisos.todo && !o.todo ? Avisos.normal : a.avisos,
+  );
+}
+
+/// Lo que nunca se apaga, elijas lo que elijas.
+const List<String> kSiempre = [
+  'La edad, el nivel y el cansancio cuentan igual.',
+  'Los demás pelean, suben, bajan y se retiran.',
+  'Los rankings y los cinturones cambian de manos.',
+  'Ningún ajuste te hace más fuerte ni te da más dinero. Eso es la dificultad.',
+];
+
+String nombreDelPerfil(Perfil p) => switch (p) {
+      Perfil.rapida => 'Rápida',
+      Perfil.equilibrada => 'Equilibrada',
+      Perfil.avanzada => 'Avanzada',
+      Perfil.hiperrealista => 'Hiperrealista',
+      Perfil.personalizada => 'A tu gusto',
+    };
+
+String queEsElPerfil(Perfil p) => switch (p) {
+      Perfil.rapida => 'Entrenar, pelear y subir. Tu equipo lleva lo demás y te cuenta lo importante.',
+      Perfil.equilibrada => 'La recomendada. Todo está, sin que nada te ahogue.',
+      Perfil.avanzada => 'Más decisiones, y siempre alguien de los tuyos que te dice lo que haría.',
+      Perfil.hiperrealista => 'Todo a fondo, todo lo decides tú y nadie te sopla nada.',
+      Perfil.personalizada => 'Cada sistema, como tú quieras.',
+    };
+
+String nombreDeLaFrecuencia(Frecuencia f) => switch (f) {
+      Frecuencia.muyBaja => 'Muy baja',
+      Frecuencia.baja => 'Baja',
+      Frecuencia.normal => 'Normal',
+      Frecuencia.alta => 'Alta',
+    };
+
+String nombreDeLosAvisos(Avisos a) => switch (a) {
+      Avisos.importante => 'Lo importante',
+      Avisos.normal => 'Lo normal',
+      Avisos.todo => 'Todo',
+    };

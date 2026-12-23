@@ -21,7 +21,9 @@ import 'package:mma_manager/despues_screen.dart';
 import 'package:mma_manager/historias.dart';
 import 'package:mma_manager/historias_escenas.dart';
 import 'package:mma_manager/home_screen.dart';
+import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/manager.dart';
+import 'package:mma_manager/metas_de_la_gente.dart';
 import 'package:mma_manager/mi_vida_screen.dart';
 import 'package:mma_manager/name_overrides.dart';
 import 'package:mma_manager/reputaciones.dart';
@@ -342,6 +344,7 @@ void main() {
       TipoDeHistoria.tituloRoto, TipoDeHistoria.elJovenAspira, TipoDeHistoria.seJubila, TipoDeHistoria.contratoDeTuVida, //
       TipoDeHistoria.primerKo, TipoDeHistoria.conTuFamilia, TipoDeHistoria.soloUnaMarca, TipoDeHistoria.antiguoRival, TipoDeHistoria.unAnoFuera,
       TipoDeHistoria.letraPequena, TipoDeHistoria.elVideoDelPasillo, TipoDeHistoria.elQueEchaste, TipoDeHistoria.hijoDelRival,
+      TipoDeHistoria.soloUnHueco, TipoDeHistoria.elCuaderno, TipoDeHistoria.elGuion, TipoDeHistoria.seMarcha,
     };
     for (final tipo in TipoDeHistoria.values.where((x) => x.deLaCarrera)) {
       for (int i = 0; i < 6; i++) {
@@ -365,6 +368,26 @@ void main() {
       await _pasos(t, 10);
       await _foto(t, 'carrera_${tipo.name}_despues');
     }
+  });
+
+  testWidgets('en el Gimnasio se ve lo que sabes de cada compañero', (t) async {
+    final Manager m = (await t.runAsync(_abrir))!;
+    for (final (int i, Fighter f) in m.equipo.indexed) {
+      m.metas[m.idDe(f)] = MetaDePersona([Meta.serCampeon, Meta.gimnasioDePrestigio, Meta.ayudarAOtros, Meta.estabilidad][i % 4], m.mesDeHoy);
+      for (int k = 0; k < 4; k++) {
+        m.recordar(TipoDeHecho.ayuda, quien: [m.tuId, m.idDe(f)], importancia: 4 + k);
+      }
+    }
+    await _montar(t, HomeScreen(manager: m));
+    await _pasos(t, 8);
+    await t.tap(find.text('GIMNASIO').last);
+    await _pasos(t, 8);
+    final Fighter f = m.equipo.firstWhere((x) => m.sabesLoQueQuiere(m.idDe(x)));
+    await _bajaHasta(t, 'sabes_${f.name}');
+    await Scrollable.ensureVisible(t.element(find.byKey(Key('sabes_${f.name}'))), alignment: 0.4);
+    await _pasos(t);
+    expect(find.textContaining(kLoQueQuiere[m.metaDe(m.idDe(f))]!), findsWidgets);
+    await _foto(t, 'companeros_metas');
   });
 
   testWidgets('la despedida dice cómo te recuerdan', (t) async {

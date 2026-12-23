@@ -7716,3 +7716,67 @@ de antes. Mueven el techo y el ritmo de mejora, y lo que dejan lo respeta toda l
 - **No regalan nivel:** a los 35 años, 90-92 el peleador bueno, 83-87 el mediano y 80 el modesto.
 - **Vidas distintas:** eligiendo siempre lo primero, dos títulos y cariño normal; siempre lo segundo, uno o ninguno y
   casi nadie que pregunte por ti (`OPCION=0` y `OPCION=1` en `tool/sim/historias_sim_test.dart`).
+
+## Realismo, fases 5 a 7M: el mundo por dentro (23-12-2026)
+
+- **Fase 5.** Gimnasios, oficinas de representantes y promotoras tienen dueño, cuentas, gente y pasado, y abren o cierran por
+  algo que queda en el archivo. La afición va aparte de los seguidores. Apagado cada sistema, la partida sigue como iba.
+- **Fase 6.** El descubierto ya no se perdona: se debe, con cuotas y salida. 30 decisiones de oficio, con nueve meses como
+  poco entre dos del mismo (`tool/sim/oficios_sim_test.dart`; con 20 se gastaban en año y medio).
+- **Fase 7.** Una ficha por cinturón y los Eternos, el muro del mundo, que empieza vacío y se llena votando.
+- **Fase 7M.** Catorce deportes, 55 organizaciones inventadas y unos 2.000 deportistas; 429 son los mejores de cada
+  deporte con el nombre retocado. Récord por deporte y el de MMA intacto.
+
+## Realismo, fase 8: lo que tarda (23-12-2026)
+
+Con el juego compilado (`tool/sim/compilado.dart`, en Windows; en un móvil, sin medir):
+
+| | Campeón, 10 años | Entrenador, 30 | Promotor, 40 |
+|---|---|---|---|
+| Un día | 1,1 ms | 0,9 ms | - |
+| Un mes | 8,8 ms | 7,1 ms | 4,9 ms |
+| Cierre de año (el peor) | 92 ms (136) | 137 ms (217) | 95 ms (205) |
+| Guardarlo todo | 59 ms | 54 ms | 60 ms |
+| Ocupa | 1,1 MB | 1,4 MB | 1,2 MB |
+| Hechos en el archivo | 2.989 | 5.486 | 5.703 |
+
+Abrir la partida, 11-46 ms, y 150 MB de memoria. Por eso sigue en `shared_preferences`: mudarla de sitio arriesgaba
+partidas para ahorrar unas centésimas.
+
+## Realismo, fase 9: cuarenta años (23-12-2026)
+
+`tool/sim/decadas_test.dart`, en los cinco modos y siete partidas.
+
+| Entre los años 20 y 40 | |
+|---|---|
+| Peleadores en el mundo | 2.147-2.208, con una edad mediana de 28-29 y ningún nombre repetido |
+| En ligas de debut / en las grandes | 1.200 de 1.206 / 940-983 de 1.025 |
+| Cinturones con campeón | 67-73 de 74 |
+| Nivel medio | UFA 81,8-84,4 (empieza en 86-87); PFC 77-79; ONI 75-76; AFL 59-60 |
+| Promotoras y gimnasios abiertos | 33-38 de 38; unos 30, con hasta 9 cerrados |
+| Lo más que se está sin pelear | 132-256 días |
+| Archivo | 5.800-6.900 hechos |
+
+- **El mundo se encogía** de 2.180 a unos 1.740 peleadores: al cerrar o crecer una liga de debut, sus plazas pasaban a las
+  grandes y dejaba de entrar gente. Ahora se quedan en su escalón (`esLigaDeEntrada`).
+- **La promotora llevada por su equipo cerraba** a los 18-23 meses, porque nadie renovaba ni fichaba. Ahora lo hace
+  `_elEquipoCuidaLaPlantilla`: las cuatro partidas de prueba siguen en pie a los nueve años.
+- **Se puede perder una fortuna:** una carrera pasó de 10 M a casi nada comentando peleas, por el tren de vida. Es lo
+  buscado: el banco avisa y se puede bajar.
+
+## Realismo, fase 10: ningún perfil da ventaja (23-12-2026)
+
+`tool/sim/perfiles_test.dart`, cuatro años con seis semillas por perfil:
+
+| | Rápida | Equilibrada | Avanzada | Hiperrealista |
+|---|---|---|---|---|
+| Nivel ganado | +6,7 | +7,1 | +7,0 | +7,0 |
+| Decisiones al año | 14,9 | 29,8 | 34,0 | 33,9 |
+
+La fatiga queda entre 37,5 y 38,3 en los cuatro, y el dinero, dentro de lo que varía entre semillas.
+
+## Lo que quiere cada uno (23-12-2026)
+
+Las 17 metas ya mueven algo (`lib/metas_de_la_gente.dart`): una cosa cada tres meses como mucho. De las cuatro decisiones
+que salen de ahí, cada una aparece de 2 a 9 veces en doce carreras de doce años; el total sigue en 6,0-6,4
+historias al año. Con la primera versión, tres no salían nunca (en 190 años) y con la segunda, una salía en todas.

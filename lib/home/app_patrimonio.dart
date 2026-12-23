@@ -13,7 +13,7 @@ extension _AppPatrimonio on _HomeScreenState {
       _seccionExtras(),
       if (!m.entrenando) _seccionTuGente(),
       _seccionFundacion(),
-      _seccionDocumental(),
+      if (widget.manager.activo(Sistema.documentales) || widget.manager.patrimonio.documental >= 0) _seccionDocumental(),
       _seccionLista(lista, puesto),
     ]);
   }

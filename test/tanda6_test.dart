@@ -139,8 +139,9 @@ void main() {
           stats: _s(g: 30, rg: 3, rc: 1), bolsa: 100000);
       expect(m.currentFighter.history.first.nota, c.nota.nota);
       expect(c.tironAntes, 80);
-      expect(c.taquilla, 15000);
-      expect(m.money, dinero + 15000);
+      // La grada de cada uno la mueve un poco (lib/aficion_de_la_partida.dart).
+      expect(c.taquilla, closeTo(15000, 1500));
+      expect(m.money, dinero + c.taquilla);
       expect(m.tiron, greaterThan(80));
       expect(m.notaMedia, c.nota.nota);
       expect(m.unlockedAchievements, contains('box_office'));

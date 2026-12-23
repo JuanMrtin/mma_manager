@@ -516,6 +516,7 @@ extension _TabInicio on _HomeScreenState {
     final m = widget.manager;
     final s = m.scheduledFight!;
     final (:cabecera, :cuenta) = _textosDelCartel(diaDePelea, semanas);
+    if (m.esDiaDeTorneo) return _cartelDelTorneo(cuenta);
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpace.md),
       child: Pressable(
@@ -544,7 +545,7 @@ extension _TabInicio on _HomeScreenState {
         ? (m.kotsRound == 1 ? 'K.O.T.S. Gran final, sin récord oficial' : 'K.O.T.S. Semifinal, sin récord oficial')
         // Una noche de boxeo no es una noche de MMA de tu promotora.
         : s.boxeo
-            ? (s.kick ? '${m.nocheDeBoxeo}  ·  Kickboxing, a 3 asaltos' : '${m.nocheDeBoxeo}  ·  Boxeo, a 12 asaltos')
+            ? m.deporteDeLaNoche != null ? '${m.nombreDeLaNoche}  ·  ${m.reglasDeLaNoche}' : (s.kick ? '${m.nocheDeBoxeo}  ·  Kickboxing, a 3 asaltos' : '${m.nocheDeBoxeo}  ·  Boxeo, a 12 asaltos')
         : s.reality || s.nacional || s.granPrix || s.superpelea || !m.isProfessional || m.currentLeague == null
             ? (ciudad == null
                 ? (m.currentLeague?.name ?? 'Próxima pelea')
@@ -561,6 +562,34 @@ extension _TabInicio on _HomeScreenState {
         ? (conNoche && ciudad != null ? 'HOY ES EL DÍA  ·  $ciudad' : 'HOY ES EL DÍA')
         : (conNoche && ciudad != null ? '$falta  ·  $ciudad' : '$falta  ·  ${s.dateString}');
     return (cabecera: cabecera, cuenta: cuenta);
+  }
+
+  /// Un torneo no es contra nadie: el nombre, el sitio y quién manda.
+  Widget _cartelDelTorneo(String cuenta) {
+    final m = widget.manager;
+    final o = m.orgDeLaNoche!;
+    final int cat = disciplina(o.deporte).categoriaPara(m.currentFighter.weightClass);
+    final int manda = m.mundoDeDeportes.trono(o.clave, cat)?.id ?? 0;
+    return Pressable(
+      scale: 0.985,
+      onTap: _abrirDeportes,
+      child: PanelCard(
+        key: const Key('cartelDelTorneo'),
+        etiqueta: 'Torneo de un día',
+        icono: iconoDeDeporte(o.deporte),
+        acento: AppColors.gold,
+        foto: Escena.pabellon,
+        fotoClave: o.clave,
+        children: [
+          Tx(m.nombreDeLaNoche, style: AppTheme.display(size: 22)),
+          const SizedBox(height: 2),
+          Tx(m.reglasDeLaNoche, style: AppTheme.body(size: 13, color: AppColors.silver)),
+          if (manda > 0) Tx(manda == m.idDe(m.currentFighter) ? 'El último oro es tuyo.' : 'El último oro, ${m.nombreDeId(manda)}.', style: AppTheme.body(size: 13, color: AppColors.silver)),
+          const SizedBox(height: 6),
+          Tx(cuenta, style: AppTheme.label(size: 13, color: AppColors.gold)),
+        ],
+      ),
+    );
   }
 
   /// Unos días sin entrenar por algo que decidiste (lib/consecuencias.dart).
@@ -656,6 +685,21 @@ extension _TabInicio on _HomeScreenState {
     final m = widget.manager;
     final bool lesionado = m.injuredWeeks > 0;
     final bool enCamp = m.scheduledFight != null && semanas > 0;
+
+    if (diaDePelea && m.esDiaDeTorneo) {
+      return PanelCard(
+        etiqueta: 'Día de torneo',
+        foto: Escena.guardia,
+        fotoClave: 7,
+        icono: Icons.sports_kabaddi,
+        acento: AppColors.danger,
+        children: [
+          Tx('Es hoy. Todos los combates en el mismo día, y quien pierde se va a casa.', style: AppTheme.body(size: 13)),
+          const SizedBox(height: 12),
+          CtaButton(key: const Key('irAlTorneo'), label: 'Ir al torneo', icon: Icons.sports_kabaddi, sonido: Sfx.bell, onPressed: _launchFight),
+        ],
+      );
+    }
 
     if (diaDePelea) {
       final Pesaje? p = m.pesaje;
@@ -776,8 +820,8 @@ extension _TabInicio on _HomeScreenState {
             const SizedBox(height: 8),
             _lineaDeDeberes(),
           ],
-          const SizedBox(height: 8),
-          _lineaDePeso(),
+          // En los torneos no se corta: báscula por la mañana y a competir.
+          if (!m.esDiaDeTorneo) ...[const SizedBox(height: 8), _lineaDePeso()],
           const SizedBox(height: 8),
           // Lo de la pelea (rival, plan, campamento, la noche) vive en el
           // centro de prepelea (home/prepelea.dart); aquí, cómo llegarías.
@@ -1218,6 +1262,11 @@ extension _TabInicio on _HomeScreenState {
                   key: const Key('avisoEstudio'),
                   style: AppTheme.body(size: 12, color: AppColors.warning)),
             ],
+            if (m.realismo.ajuste(Sistema.preparacion).gestion == Gestion.asistida)
+              if (m.planDeTuEsquina case final PlanDePelea p) ...[
+                const SizedBox(height: 8),
+                LineaDeConsejo('${m.entrenadorPrincipal?.nombre ?? 'Tu esquina'} iría a esto: ${traducir(nombreDelPlan(p)).toLowerCase()}.'),
+              ],
             const SizedBox(height: 10),
             for (final p in PlanDePelea.values)
               OctaCard(

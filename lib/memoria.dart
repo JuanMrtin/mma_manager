@@ -56,12 +56,12 @@ extension MemoriaDelMundo on Manager {
   String nombreDeId(int id) {
     if (id <= 0) return '';
     if (id == tuId) return tuNombreDeSiempre;
-    final String? enActivo = persona(id)?.name ?? archivo.fichas[id]?.nombre;
+    final String? enActivo = persona(id)?.name ?? archivo.fichas[id]?.nombre ?? losDeportes.mundo.porId(id)?.nombre;
     if (enActivo != null) return enActivo;
     final String? clave = personas.claveDelCatalogo(id);
     return clave == null
         ? ''
-        : tecnicos.fichas[clave]?.nombre ?? casa.porClave(clave)?.nombre ?? nombreDeLaClave(clave);
+        : tecnicos.fichas[clave]?.nombre ?? casa.porClave(clave)?.nombre ?? representantes.oficinas[clave]?.nombre ?? nombreDeLaClave(clave);
   }
 
   /// El número de alguien por su nombre: del mundo, de los que se recuerdan o de
@@ -75,7 +75,9 @@ extension MemoriaDelMundo on Manager {
     for (final e in archivo.fichas.entries) {
       if (e.value.nombre == nombre) return e.key;
     }
-    final String clave = tecnicos.porNombre(nombre)?.clave ?? claveDelNombre(nombre);
+    final String clave = tecnicos.porNombre(nombre)?.clave ??
+        representantes.oficinas.values.where((o) => o.nombre == nombre).firstOrNull?.clave ??
+        claveDelNombre(nombre);
     return clave == nombre ? 0 : personas.delCatalogo(clave);
   }
 

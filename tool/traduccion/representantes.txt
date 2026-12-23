@@ -1,0 +1,1035 @@
+ES: También lleva tus marcas, y cobra de ellas.
+EN: He handles your sponsors too, and takes a cut.
+PT: Também cuida das suas marcas, e cobra delas.
+
+ES: Te prometió: {0}. Hasta {1}.
+EN: He promised you: {0}. Until {1}.
+PT: Prometeu a você: {0}. Até {1}.
+
+ES: Irte antes de tiempo te cuesta {0}.
+EN: Leaving early costs you {0}.
+PT: Sair antes do tempo custa {0}.
+
+ES: En qué trabaja
+EN: What he works on
+PT: No que ele trabalha
+
+ES: Pedirle que cobre menos
+EN: Ask him to charge less
+PT: Pedir que cobre menos
+
+ES: Ver representantes
+EN: See agents
+PT: Ver empresários
+
+ES: Ver las demás oficinas
+EN: See the other agencies
+PT: Ver as outras agências
+
+ES: {0} iba por libre y firma contigo ({1}%).
+EN: {0} had no agent and signs with you ({1}%).
+PT: {0} estava sem empresário e assina com você ({1}%).
+
+ES: {0} te escucha, pero prefiere ir por libre.
+EN: {0} hears you out, but prefers going without an agent.
+PT: {0} ouve você, mas prefere seguir sem empresário.
+
+ES: Contrato rescindido con {0}. Te cuesta {1}.
+EN: Contract with {0} terminated. It costs you {1}.
+PT: Contrato com {0} rescindido. Custa {1}.
+
+ES: Cuando acabe el contrato, lo dejamos ahí. No es por el dinero. Suerte.
+EN: When the contract runs out, we leave it there. It's not about the money. Good luck.
+PT: Quando o contrato acabar, paramos por aí. Não é pelo dinheiro. Boa sorte.
+
+ES: Ambición
+EN: Ambition
+PT: Ambição
+
+ES: Prudencia
+EN: Caution
+PT: Prudência
+
+ES: Lealtad
+EN: Loyalty
+PT: Lealdade
+
+ES: Olfato
+EN: Instinct
+PT: Faro
+
+ES: Quiere ser la oficina más grande. Llama antes a quien más brilla.
+EN: Wants to be the biggest agency. Calls whoever shines brightest first.
+PT: Quer ser a maior agência. Liga primeiro para quem mais brilha.
+
+ES: No promete lo que no tiene firmado. Tampoco se arriesga por ti.
+EN: Doesn't promise what isn't signed. Doesn't take risks for you either.
+PT: Não promete o que não está assinado. Também não se arrisca por você.
+
+ES: Coge el teléfono igual cuando pierdes. No todos ganan dinero así.
+EN: Picks up the phone just the same when you lose. Not everyone makes money that way.
+PT: Atende o telefone do mesmo jeito quando você perde. Nem todos ganham dinheiro assim.
+
+ES: Hace esperar a las promotoras. Alguna se cansa de esperar.
+EN: Makes promotions wait. Some get tired of waiting.
+PT: Faz as organizações esperarem. Alguma se cansa de esperar.
+
+ES: Siempre tiene algo a punto de cerrarse. Siempre a punto.
+EN: Always has something about to close. Always about to.
+PT: Sempre tem algo quase fechado. Sempre quase.
+
+ES: Conoce al que abre la puerta, y a su hermano.
+EN: Knows the man at the door, and his brother.
+PT: Conhece quem abre a porta, e o irmão dele.
+
+ES: América
+EN: America
+PT: América
+
+ES: Sin promesas
+EN: No promises
+PT: Sem promessas
+
+ES: Una pelea por el título
+EN: A title fight
+PT: Uma luta pelo cinturão
+
+ES: Una promotora más grande
+EN: A bigger promotion
+PT: Uma organização maior
+
+ES: Una marca nueva
+EN: A new sponsor
+PT: Uma marca nova
+
+ES: Tres peleas en un año
+EN: Three fights in a year
+PT: Três lutas em um ano
+
+ES: Un poco de todo
+EN: A bit of everything
+PT: Um pouco de tudo
+
+ES: Que no pare de pelear
+EN: Keep me fighting
+PT: Que eu não pare de lutar
+
+ES: Que me busque marcas
+EN: Find me sponsors
+PT: Que me busque marcas
+
+ES: Que me suba de promotora
+EN: Move me up a promotion
+PT: Que me leve a uma organização maior
+
+ES: Paco Ruiz
+EN: =
+PT: =
+
+ES: Sandra Vidal
+EN: =
+PT: =
+
+ES: Anselmo López
+EN: =
+PT: =
+
+ES: Anke Reuter
+EN: =
+PT: =
+
+ES: Kenji Arisawa
+EN: =
+PT: =
+
+ES: Douglas Keane
+EN: =
+PT: =
+
+ES: Amir Hassan
+EN: =
+PT: =
+
+ES: Lena Ostrow
+EN: =
+PT: =
+
+ES: Nuria Cabral
+EN: =
+PT: =
+
+ES: Craig Dunmore
+EN: =
+PT: =
+
+ES: Iker Zabala
+EN: =
+PT: =
+
+ES: Mauricio Ledesma
+EN: =
+PT: =
+
+ES: Le llamas y descuelga al segundo tono.
+EN: You call and the phone is picked up on the second ring.
+PT: Você liga e atendem no segundo toque.
+
+ES: Contesta el mismo día.
+EN: Gets back to you the same day.
+PT: Responde no mesmo dia.
+
+ES: Contesta. Con prisa, pero contesta.
+EN: Gets back to you. In a hurry, but does.
+PT: Responde. Com pressa, mas responde.
+
+ES: Te devuelve la llamada su ayudante.
+EN: The assistant returns your call.
+PT: Quem retorna a ligação é o assistente.
+
+ES: Tu número le suena.
+EN: Your number rings a bell.
+PT: Seu número não é estranho.
+
+ES: Le darías las llaves de casa.
+EN: You'd hand over your house keys.
+PT: Você entregaria as chaves de casa.
+
+ES: Os entendéis.
+EN: You understand each other.
+PT: Vocês se entendem.
+
+ES: Cada uno hace su trabajo.
+EN: Each of you does your job.
+PT: Cada um faz o seu trabalho.
+
+ES: Lees dos veces todo lo que te pasa a firmar.
+EN: You read everything twice before signing it.
+PT: Você lê duas vezes tudo o que recebe para assinar.
+
+ES: Ya no os miráis al hablar.
+EN: You no longer look at each other when you talk.
+PT: Vocês já não se olham ao falar.
+
+ES: Tu nombre aún no llega a su agenda
+EN: Your name isn't big enough for that phone book yet
+PT: Seu nome ainda não chega àquela agenda
+
+ES: Tener tu nombre en la pared le viene bien
+EN: Having your name on the wall is good for business
+PT: Ter seu nome na parede faz bem aos negócios
+
+ES: Busca gente joven
+EN: Looking for young talent
+PT: Procura gente jovem
+
+ES: Busca gente más joven
+EN: Looking for someone younger
+PT: Procura gente mais jovem
+
+ES: Solo lleva a gente de arriba, y estás arriba
+EN: Only works with people at the top, and you're there
+PT: Só trabalha com gente do topo, e você está no topo
+
+ES: Es su terreno
+EN: It's home turf
+PT: É o território dele
+
+ES: Ya lleva a alguien de tu peso
+EN: Already has someone in your weight class
+PT: Já tem alguém do seu peso
+
+ES: En el gremio se habla de ti, y no bien
+EN: People in the business talk about you, and not kindly
+PT: No meio falam de você, e não bem
+
+ES: En el gremio hablan bien de ti
+EN: People in the business speak well of you
+PT: No meio falam bem de você
+
+ES: No le cabe nadie más
+EN: No room for anyone else
+PT: Não cabe mais ninguém
+
+ES: No se sentaría contigo
+EN: Wouldn't sit down with you
+PT: Não se sentaria com você
+
+ES: Te escucharía
+EN: Would hear you out
+PT: Ouviria você
+
+ES: Le gustas
+EN: Likes you
+PT: Gosta de você
+
+ES: Te quiere
+EN: Wants you
+PT: Quer você
+
+ES: «Eso está hecho.» Lo dice antes de que acabes la frase.
+EN: "Consider it done." It comes before you finish the sentence.
+PT: «Isso está feito.» Diz antes de você acabar a frase.
+
+ES: «Trato.» Ya tenía el bolígrafo en la mano.
+EN: "Deal." The pen was already out.
+PT: «Fechado.» Já estava com a caneta na mão.
+
+ES: «Me estás sacando los ojos. Trato.»
+EN: "You're robbing me blind. Deal."
+PT: «Você está me arrancando os olhos. Fechado.»
+
+ES: «Creo que no buscas un representante. Buscas un secretario.» Paga los cafés y se va.
+EN: "I don't think you want an agent. You want a secretary." Pays for the coffees and leaves.
+PT: «Acho que você não procura um empresário. Procura um secretário.» Paga os cafés e vai embora.
+
+ES: «Llevamos tres cafés y seguimos igual. Suerte.»
+EN: "Three coffees in and we're where we started. Good luck."
+PT: «Já foram três cafés e continuamos na mesma. Boa sorte.»
+
+ES: «No te voy a prometer lo que no depende de mí.»
+EN: "I won't promise you what isn't up to me."
+PT: «Não vou prometer o que não depende de mim.»
+
+ES: «Por menos de eso no levanto el teléfono.»
+EN: "I don't pick up the phone for less than that."
+PT: «Por menos que isso não levanto o telefone.»
+
+ES: «Casi. Pero casi no paga el alquiler.»
+EN: "Close. But close doesn't pay the rent."
+PT: «Quase. Mas quase não paga o aluguel.»
+
+ES: Tarrega
+EN: =
+PT: =
+
+ES: Osorno
+EN: =
+PT: =
+
+ES: Marchetti
+EN: =
+PT: =
+
+ES: Okonedo
+EN: =
+PT: =
+
+ES: Falcone
+EN: =
+PT: =
+
+ES: Drummond
+EN: =
+PT: =
+
+ES: Villalta
+EN: =
+PT: =
+
+ES: Kowalczyk
+EN: =
+PT: =
+
+ES: Barreiro
+EN: =
+PT: =
+
+ES: Hennessy
+EN: =
+PT: =
+
+ES: Sakamoto
+EN: =
+PT: =
+
+ES: Durán
+EN: =
+PT: =
+
+ES: Abbasov
+EN: =
+PT: =
+
+ES: Moreira
+EN: =
+PT: =
+
+ES: Arrieta
+EN: =
+PT: =
+
+ES: Lombardi
+EN: =
+PT: =
+
+ES: Petrov
+EN: =
+PT: =
+
+ES: {0} cambia de representante: deja {1} por {2}.
+EN: {0} changes agents: leaves {1} for {2}.
+PT: {0} troca de empresário: deixa {1} por {2}.
+
+ES: Management
+EN: =
+PT: =
+
+ES: Sports
+EN: =
+PT: =
+
+ES: Fight Agency
+EN: =
+PT: =
+
+ES: Partners
+EN: =
+PT: =
+
+ES: {0} Management
+EN: =
+PT: =
+
+ES: Lo dejo. Treinta años colgado al teléfono y quiero saber qué suena cuando no suena. Busca a alguien bueno.
+EN: I'm done. Thirty years on the phone and I want to know what it sounds like when it doesn't ring. Find someone good.
+PT: Vou parar. Trinta anos pendurado no telefone e quero saber como soa quando não toca. Procure alguém bom.
+
+ES: Cierro la oficina. No llego a fin de mes, y contigo no voy a hacer trampas. Eres libre.
+EN: I'm closing the office. I can't make ends meet, and I won't cheat you. You're free to go.
+PT: Vou fechar o escritório. Não chego ao fim do mês, e com você não vou trapacear. Está livre.
+
+ES: {0} se queda sin representante: {1} cierra.
+EN: {0} is left without an agent: {1} closes.
+PT: {0} fica sem empresário: {1} fecha.
+
+ES: {0} no se va del todo: abre {1} y ya busca a quién representar.
+EN: {0} isn't gone for good: opens {1} and is already looking for clients.
+PT: {0} não vai embora de vez: abre a {1} e já procura quem representar.
+
+ES: No olvida cómo acabó lo vuestro
+EN: Hasn't forgotten how it ended between you
+PT: Não esquece como acabou entre vocês
+
+ES: Ya trabajasteis juntos, y salió bien
+EN: You worked together before, and it went well
+PT: Vocês já trabalharam juntos, e deu certo
+
+ES: Ya trabajasteis juntos, y no acabó bien
+EN: You worked together before, and it ended badly
+PT: Vocês já trabalharam juntos, e não acabou bem
+
+ES: Ya no tiene oficina.
+EN: The office is gone.
+PT: Já não tem escritório.
+
+ES: Hasta que no cobres por pelear, no hay nada que representar.
+EN: Until you get paid to fight, there's nothing to represent.
+PT: Enquanto você não receber para lutar, não há nada para representar.
+
+ES: Ya te lleva.
+EN: Already your agent.
+PT: Já é seu empresário.
+
+ES: Hablasteis hace poco. Espera unos meses.
+EN: You spoke not long ago. Wait a few months.
+PT: Vocês conversaram há pouco. Espere alguns meses.
+
+ES: Hoy no se sentaría contigo.
+EN: Wouldn't sit down with you today.
+PT: Hoje não se sentaria com você.
+
+ES: No hay trato con {0}.
+EN: No deal with {0}.
+PT: Não há acordo com {0}.
+
+ES: {0} te representa desde hoy.
+EN: {0} is your agent from today.
+PT: {0} é seu empresário a partir de hoje.
+
+ES: No tienes representante.
+EN: You don't have an agent.
+PT: Você não tem empresário.
+
+ES: Ya está en ello.
+EN: Already on it.
+PT: Já está cuidando disso.
+
+ES: Le cambiaste el encargo hace poco. Dale tiempo.
+EN: You changed the brief not long ago. Give it time.
+PT: Você mudou o pedido há pouco. Dê tempo.
+
+ES: «Cobro lo que valgo. Cuando valgas más, hablamos.» La reunión dura lo que el café.
+EN: "I charge what I'm worth. When you're worth more, we'll talk." The meeting lasts as long as the coffee.
+PT: «Cobro o que valho. Quando você valer mais, conversamos.» A reunião dura o tempo do café.
+
+ES: «Dos puntos. Y no se lo digas a los otros.» Desde hoy se lleva el {0}%.
+EN: "Two points. And don't tell the others." From today the cut is {0}%.
+PT: «Dois pontos. E não conte aos outros.» A partir de hoje fica com {0}%.
+
+ES: Romper con tu representante
+EN: Splitting with your agent
+PT: Romper com seu empresário
+
+ES: Tu representante, por las marcas
+EN: Your agent, for the sponsors
+PT: Seu empresário, pelas marcas
+
+ES: Te lo dije y aquí está. La próxima la firmamos antes de pedir el café.
+EN: I told you, and here it is. Next one we sign before we order the coffee.
+PT: Eu disse e aqui está. A próxima a gente assina antes de pedir o café.
+
+ES: Se acabó el plazo
+EN: Time's up
+PT: O prazo acabou
+
+ES: {0} te juró esto al firmar: {1}.
+EN: {0} swore this to you when you signed: {1}.
+PT: {0} jurou isto a você na assinatura: {1}.
+
+ES: Hoy se cumple el plazo y no ha llegado. {0}
+EN: The deadline is today and it hasn't come. {0}
+PT: Hoje vence o prazo e não chegou. {0}
+
+ES: «Está a punto. A punto.»
+EN: "It's about to happen. Any minute."
+PT: «Está quase. Quase.»
+
+ES: «He llamado a todas las puertas. No ha salido.»
+EN: "I knocked on every door. It didn't work out."
+PT: «Bati em todas as portas. Não deu.»
+
+ES: Irte sin pagar nada
+EN: Leave without paying a thing
+PT: Sair sem pagar nada
+
+ES: Que cobre menos
+EN: A smaller cut
+PT: Que cobre menos
+
+ES: Lo tenía por escrito y tú también. {0} rompe el contrato delante de ti.
+EN: It was in writing, on both copies. {0} tears up the contract in front of you.
+PT: Estava por escrito, nas duas cópias. {0} rasga o contrato na sua frente.
+
+ES: Desde hoy no tienes representante.
+EN: As of today you have no agent.
+PT: A partir de hoje você não tem empresário.
+
+ES: No discute. Baja la cabeza y cambia el número a mano.
+EN: No argument. Head down, the number gets changed by hand.
+PT: Não discute. Abaixa a cabeça e muda o número à mão.
+
+ES: Desde hoy se lleva el {0}%.
+EN: From today the cut is {0}%.
+PT: A partir de hoje fica com {0}%.
+
+ES: Darle otros seis meses
+EN: Give it another six months
+PT: Dar mais seis meses
+
+ES: Te da la mano con las dos suyas.
+EN: Shakes your hand with both of his.
+PT: Aperta sua mão com as duas dele.
+
+ES: Seis meses. Los dos lo apuntáis en el mismo papel.
+EN: Six months. You both write it down on the same piece of paper.
+PT: Seis meses. Os dois anotam no mesmo papel.
+
+ES: una pelea por el título
+EN: a title fight
+PT: uma luta pelo cinturão
+
+ES: una promotora más grande
+EN: a bigger promotion
+PT: uma organização maior
+
+ES: una marca nueva
+EN: a new sponsor
+PT: uma marca nova
+
+ES: tres peleas en un año
+EN: three fights in a year
+PT: três lutas em um ano
+
+ES: Cobra de los dos lados de la jaula
+EN: Paid from both sides of the cage
+PT: Recebe dos dois lados da jaula
+
+ES: {0}, tu próximo rival, también es cliente de {1}.
+EN: {0}, your next opponent, is also a client of {1}.
+PT: {0}, seu próximo rival, também é cliente de {1}.
+
+ES: {0} lo sabía al firmar la pelea. «Gane quien gane, gana la casa», dice. No le hace gracia ni a él.
+EN: {0} knew it when the fight was signed. "Whoever wins, the house wins." Not even he laughs.
+PT: {0} sabia ao fechar a luta. «Ganhe quem ganhar, ganha a casa», diz. Nem ele acha graça.
+
+ES: Que elija: él o tú
+EN: Make him choose: him or you
+PT: Que escolha: ele ou você
+
+ES: Que no cobre de esta
+EN: No cut from this one
+PT: Que não receba desta
+
+ES: Se quita las gafas y tarda. Luego marca un número delante de ti.
+EN: The glasses come off. A long pause. Then he dials a number in front of you.
+PT: Tira os óculos e demora. Depois disca um número na sua frente.
+
+ES: {0} se busca otra oficina, y ya sabe por culpa de quién.
+EN: {0} has to find another agency, and knows who to blame.
+PT: {0} vai procurar outra agência, e já sabe por culpa de quem.
+
+ES: «No me hagas esto», dice. Y elige.
+EN: "Don't do this to me." And then he chooses.
+PT: «Não faça isso comigo», diz. E escolhe.
+
+ES: Te quedas sin representante a las puertas de la pelea.
+EN: You're left without an agent right before the fight.
+PT: Você fica sem empresário às vésperas da luta.
+
+ES: Firma un papel: de esta bolsa no toca nada.
+EN: A paper gets signed: not a cent from this purse.
+PT: Assina um papel: desta bolsa não toca em nada.
+
+ES: La pelea la cierran dos abogados que no conoces.
+EN: Two lawyers you've never met close the fight.
+PT: Quem fecha a luta são dois advogados que você não conhece.
+
+ES: Te da igual, que siga
+EN: You don't mind, carry on
+PT: Tanto faz, que continue
+
+ES: Sigue con los dos. En la oficina las paredes son finas.
+EN: He keeps you both. The walls at the office are thin.
+PT: Continua com os dois. No escritório as paredes são finas.
+
+ES: A {0} le llega en qué estás trabajando.
+EN: {0} finds out what you're working on.
+PT: {0} fica sabendo no que você está trabalhando.
+
+ES: Sigue con los dos, y no cuenta nada del uno al otro.
+EN: He keeps you both, and tells neither about the other.
+PT: Continua com os dois, e não conta nada de um ao outro.
+
+ES: Te lo agradece con una llamada que no esperabas.
+EN: You get a thank-you call you didn't expect.
+PT: Agradece com uma ligação que você não esperava.
+
+ES: Un hueco y dos de los suyos
+EN: One slot and two of his own
+PT: Uma vaga e dois dos seus
+
+ES: La promotora le da a {0} un sitio en la próxima gran noche. Uno.
+EN: The promotion gives {0} one slot on the next big night. One.
+PT: A organização dá a {0} uma vaga na próxima grande noite. Uma.
+
+ES: {0} es de tu peso y de su misma oficina. Los dos lo queréis.
+EN: {0} is in your weight class and at the same agency. You both want it.
+PT: {0} é do seu peso e da mesma agência. Os dois querem.
+
+ES: Que vaya el tuyo delante
+EN: Your name goes first
+PT: Que o seu vá na frente
+
+ES: Cedérselo, a cambio de algo
+EN: Give it up, in exchange for something
+PT: Ceder, em troca de algo
+
+ES: Te llama a medianoche: «Es tuyo». {0} se entera antes que nadie.
+EN: A call at midnight: "It's yours." {0} hears it before anyone.
+PT: Liga à meia-noite: «É seu». {0} fica sabendo antes de todos.
+
+ES: Se lo da a {0}. Te enteras por el cartel.
+EN: It goes to {0}. You find out from the poster.
+PT: Vai para {0}. Você fica sabendo pelo cartaz.
+
+ES: A ti te toca esperar unas semanas más.
+EN: You have to wait a few more weeks.
+PT: Você vai ter que esperar mais algumas semanas.
+
+ES: {0} pelea; tú miras. {1} te debe una y lo pone por escrito.
+EN: {0} fights; you watch. {1} owes you one and puts it in writing.
+PT: {0} luta; você assiste. {1} fica devendo uma e põe por escrito.
+
+ES: Hablarlo con el otro
+EN: Talk it over with the other fighter
+PT: Conversar com o outro
+
+ES: Os tomáis algo sin representantes delante. «Ve tú. La siguiente es mía.»
+EN: You meet up with no agents around. "You go. The next one's mine."
+PT: Vocês se encontram sem empresários por perto. «Vai você. A próxima é minha.»
+
+ES: «Lo siento, no te conozco de nada.» Cuelga.
+EN: "Sorry, I don't know you." The line goes dead.
+PT: «Desculpe, não conheço você.» Desliga.
+
+ES: Pelea él. Tú, dentro de unas semanas.
+EN: He fights. You, in a few weeks.
+PT: Ele luta. Você, daqui a algumas semanas.
+
+ES: La oferta ya está en tu mesa.
+EN: The offer is already on your table.
+PT: A proposta já está na sua mesa.
+
+ES: El papel llegará en unos días.
+EN: The paperwork will arrive in a few days.
+PT: O papel chega em alguns dias.
+
+ES: Alguien te invita a comer
+EN: Someone buys you lunch
+PT: Alguém convida você para almoçar
+
+ES: {0}, de {1}, ha pagado antes de que te sentaras.
+EN: {0}, from {1}, paid before you sat down.
+PT: {0}, da {1}, pagou antes de você se sentar.
+
+ES: «Conmigo, el {0}%. ¿Cuándo te llamó el tuyo por última vez?»{1}
+EN: "With me, {0}%. When did yours last call you?"{1}
+PT: «Comigo, {0}%. Quando foi a última vez que o seu ligou?»{1}
+
+ES: Irte ahora te cuesta {0}.
+EN: Leaving now costs you {0}.
+PT: Sair agora custa {0}.
+
+ES: Cambiar de oficina
+EN: Switch agencies
+PT: Trocar de agência
+
+ES: Contárselo al tuyo
+EN: Tell your own agent
+PT: Contar ao seu
+
+ES: Firmas en la servilleta y luego en el papel bueno.
+EN: You sign the napkin and then the real paper.
+PT: Você assina no guardanapo e depois no papel de verdade.
+
+ES: {0} se entera por una foto.
+EN: {0} finds out from a photo.
+PT: {0} fica sabendo por uma foto.
+
+ES: «Gracias por decírmelo a la cara.» Coge el bolígrafo.
+EN: "Thanks for telling me to my face." He picks up the pen.
+PT: «Obrigado por me dizer na cara.» Pega a caneta.
+
+ES: Desde hoy se lleva el {0}%, y contesta antes.
+EN: From today the cut is {0}%, and calls get answered sooner.
+PT: A partir de hoje fica com {0}%, e responde mais rápido.
+
+ES: «¿Es una amenaza?» No lo era. Ahora los dos pensáis en ello.
+EN: "Is that a threat?" It wasn't. Now you're both thinking about it.
+PT: «É uma ameaça?» Não era. Agora os dois pensam nisso.
+
+ES: No cambia nada, y eso es lo que cambia.
+EN: Nothing changes, and that's what changes.
+PT: Não muda nada, e é isso que muda.
+
+ES: Dar las gracias y volver a entrenar
+EN: Say thanks and go back to training
+PT: Agradecer e voltar a treinar
+
+ES: Te llevas el postre en una caja.
+EN: You take dessert home in a box.
+PT: Você leva a sobremesa em uma caixa.
+
+ES: A la semana, {0} ya lo sabe. No dice nada, pero lo sabe.
+EN: Within a week, {0} knows. Says nothing, but knows.
+PT: Em uma semana, {0} já sabe. Não diz nada, mas sabe.
+
+ES: Quien te llevaba de verdad se va
+EN: The one who really looked after you is leaving
+PT: Quem cuidava de você de verdade vai embora
+
+ES: {0} contesta tus llamadas desde el primer día. Hoy deja {1}.
+EN: {0} has taken your calls since day one. Today he leaves {1}.
+PT: {0} atende suas ligações desde o primeiro dia. Hoje deixa a {1}.
+
+ES: Va a abrir su oficina: una mesa, un teléfono y, si quieres, tú.
+EN: He's opening his own office: a desk, a phone and, if you want, you.
+PT: Vai abrir seu escritório: uma mesa, um telefone e, se quiser, você.
+
+ES: Quedarte en la agencia
+EN: Stay with the agency
+PT: Ficar na agência
+
+ES: La oficina huele a pintura y solo hay una silla. Es para ti.
+EN: The office smells of paint and there's only one chair. It's for you.
+PT: O escritório cheira a tinta e só há uma cadeira. É para você.
+
+ES: Menos puertas abiertas, y el {0}% en vez de lo de antes.
+EN: Fewer doors open, and {0}% instead of what it was.
+PT: Menos portas abertas, e {0}% em vez do que era.
+
+ES: Te pasan con otra extensión. Te preguntan cómo se escribe tu nombre.
+EN: They put you through to another extension. They ask how to spell your name.
+PT: Passam você para outro ramal. Perguntam como se escreve seu nome.
+
+ES: Las puertas siguen abiertas. Quien las abría, no está.
+EN: The doors are still open. The one who opened them is gone.
+PT: As portas continuam abertas. Quem as abria não está.
+
+ES: {0} compra {1}, con sus clientes dentro.
+EN: {0} buys {1}, clients included.
+PT: {0} compra a {1}, com os clientes dentro.
+
+ES: Han vendido la oficina, contigo dentro
+EN: They've sold the agency, with you in it
+PT: Venderam a agência, com você dentro
+
+ES: {0} compra {1}. Tu contrato va en la caja, entre la cafetera y las sillas.
+EN: {0} buys {1}. Your contract is in the box, between the coffee maker and the chairs.
+PT: {0} compra a {1}. Seu contrato vai na caixa, entre a cafeteira e as cadeiras.
+
+ES: Más nombre y más puertas. Y el {0}%.
+EN: A bigger name and more doors. And {0}%.
+PT: Mais nome e mais portas. E {0}%.
+
+ES: Seguir con los nuevos
+EN: Stay with the new owners
+PT: Seguir com os novos
+
+ES: Irte: tú no firmaste con ellos
+EN: Leave: you never signed with them
+PT: Sair: você não assinou com eles
+
+ES: Te dan una tarjeta para el ascensor y un número de cliente.
+EN: They give you a card for the lift and a client number.
+PT: Dão a você um cartão para o elevador e um número de cliente.
+
+ES: Ahora te lleva {0}, y se queda el {1}%.
+EN: {0} is your agent now, and keeps {1}%.
+PT: Agora quem cuida de você é {0}, e fica com {1}%.
+
+ES: El abogado de ellos lo mira y asiente: puedes irte.
+EN: Their lawyer looks it over and nods: you can go.
+PT: O advogado deles olha e concorda: você pode ir.
+
+ES: con
+EN: =
+PT: =
+
+ES: ofi
+EN: =
+PT: =
+
+ES: antes
+EN: =
+PT: =
+
+ES: Abre la oficina
+EN: Opens the agency
+PT: Abre a agência
+
+ES: {0} abre la oficina al dejar de pelear
+EN: {0} opens the agency after retiring from fighting
+PT: {0} abre a agência ao parar de lutar
+
+ES: {0}, que era de {1}, firma con ellos
+EN: {0}, formerly with {1}, signs with them
+PT: {0}, que era da {1}, assina com eles
+
+ES: Recorta: una mesa menos
+EN: Cutbacks: one desk fewer
+PT: Corta: uma mesa a menos
+
+ES: Crece: una mesa más
+EN: Growing: one desk more
+PT: Cresce: uma mesa a mais
+
+ES: {0} lo deja y sigue {1}
+EN: {0} steps down and {1} carries on
+PT: {0} sai e {1} continua
+
+ES: Cumplió lo que te prometió
+EN: Kept the promise made to you
+PT: Cumpriu o que prometeu a você
+
+ES: No cumplió lo que te prometió
+EN: Broke the promise made to you
+PT: Não cumpriu o que prometeu a você
+
+ES: Cierra: {0} se retira
+EN: Closes: {0} retires
+PT: Fecha: {0} se aposenta
+
+ES: La compra {0}
+EN: Bought by {0}
+PT: Comprada por {0}
+
+ES: Cierra: no salían las cuentas
+EN: Closes: the numbers didn't add up
+PT: Fecha: as contas não fechavam
+
+ES: Aún no habéis hecho ninguna pelea juntos.
+EN: You haven't had a fight together yet.
+PT: Vocês ainda não fizeram nenhuma luta juntos.
+
+ES: {0} {1} juntos, {2} {3}.
+EN: {0} {1} together, {2} {3}.
+PT: {0} {1} juntos, {2} {3}.
+
+ES: ganada
+EN: won
+PT: vencida
+
+ES: ganadas
+EN: won
+PT: vencidas
+
+ES: Representantes
+EN: Agents
+PT: Empresários
+
+ES: Quién lleva a quién
+EN: Who represents whom
+PT: Quem representa quem
+
+ES: Te escuchan
+EN: Will hear you out
+PT: Ouvem você
+
+ES: Hoy no te cogería el teléfono ninguno. Gana y vuelve a mirar.
+EN: Nobody would take your call today. Win and look again.
+PT: Hoje ninguém atenderia você. Vença e olhe de novo.
+
+ES: cliente
+EN: client
+PT: cliente
+
+ES: clientes
+EN: clients
+PT: clientes
+
+ES: Es el tuyo
+EN: Yours
+PT: É o seu
+
+ES: Va por su cuenta
+EN: Works alone
+PT: Trabalha sozinho
+
+ES: La oficina
+EN: The agency
+PT: A agência
+
+ES: Lleva a
+EN: Represents
+PT: Representa
+
+ES: Nadie, de momento
+EN: Nobody, for now
+PT: Ninguém, por enquanto
+
+ES: Desde
+EN: Since
+PT: Desde
+
+ES: Cómo te ve
+EN: How he sees you
+PT: Como vê você
+
+ES: Lo vuestro
+EN: You two
+PT: Vocês dois
+
+ES: Lo que fue lo vuestro
+EN: What you two had
+PT: O que vocês tiveram
+
+ES: {0} de {1} cumplidas
+EN: {0} of {1} kept
+PT: {0} de {1} cumpridas
+
+ES: Se ha llevado
+EN: Has taken
+PT: Já levou
+
+ES: A quién lleva
+EN: Clients
+PT: Quem representa
+
+ES: Sentarte a hablar
+EN: Sit down and talk
+PT: Sentar para conversar
+
+ES: Si firmas, dejas a {0}. Irte te cuesta {1}.
+EN: If you sign, you leave {0}. Leaving costs you {1}.
+PT: Se assinar, você deixa {0}. Sair custa {1}.
+
+ES: Si firmas, dejas a {0}.
+EN: If you sign, you leave {0}.
+PT: Se assinar, você deixa {0}.
+
+ES: y las marcas
+EN: and the sponsors
+PT: e as marcas
+
+ES: irse antes se paga
+EN: leaving early costs
+PT: sair antes se paga
+
+ES: Dos cafés y un papel
+EN: Two coffees and a contract
+PT: Dois cafés e um papel
+
+ES: «Esto es lo que hay. Dime tú.»
+EN: "This is what there is. Your turn."
+PT: «É isto que há. Diga você.»
+
+ES: Aceptar lo suyo
+EN: Take his terms
+PT: Aceitar o dele
+
+ES: Levantarte
+EN: Get up
+PT: Levantar-se
+
+ES: Lo que le propones
+EN: What you propose
+PT: O que você propõe
+
+ES: Última vuelta
+EN: Last round
+PT: Última rodada
+
+ES: Quedan {0} vueltas
+EN: {0} rounds left
+PT: Restam {0} rodadas
+
+ES: Que lleve también las marcas
+EN: Handle the sponsors too
+PT: Que cuide também das marcas
+
+ES: Pagar si te vas antes
+EN: Pay if you leave early
+PT: Pagar se sair antes
+
+ES: Que te prometa
+EN: Ask for a promise
+PT: Que prometa a você
+
+ES: Por libre
+EN: No agent
+PT: Sem empresário
+
+ES: Ha sacado de más
+EN: Got you extra
+PT: Conseguiu a mais
+
+ES: Ha sacado {0} más de lo que te ofrecían.
+EN: Got you {0} more than they were offering.
+PT: Conseguiu {0} a mais do que ofereciam.
+
+ES: Me han dicho que abres oficina. Te paso unos teléfonos. No me los quites todos.
+EN: I hear you're opening an office. Here are a few phone numbers. Don't take them all from me.
+PT: Me disseram que você vai abrir escritório. Passo alguns telefones. Não tire todos de mim.
+
+ES: Última
+EN: Last one
+PT: Última
+
+ES: {0} vueltas
+EN: {0} rounds
+PT: {0} rodadas
+
+ES: De tu zona
+EN: Local
+PT: Da sua região

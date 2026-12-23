@@ -117,10 +117,14 @@ extension _Marco on _HomeScreenState {
     Navigator.of(context)
         .push(MaterialPageRoute(
             builder: (_) => SettingsScreen(
+                partida: widget.manager,
                 alCambiarIdioma: () => _recarga(() {}),
                 alRepetirTutorial: _repetirTutorial,
                 alSalirAlMenu: _autoSave)))
-        .then((_) => _recarga(() {}));
+        .then((_) {
+      _recarga(() {});
+      _autoSave();
+    });
   }
 
   /// La tienda, desde la barra de arriba de cualquier pestaña.

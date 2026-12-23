@@ -37,13 +37,15 @@ extension EscenasDelOficio on Manager {
       if (!conVida) return null;
       asegurarLosTuyos();
     }
-    final Iterable<Cercano> estan = t.deCasa ? casa.estan : const [];
+    final Iterable<Cercano> estan = t.deCasa ? losQueLlaman : const [];
     final Gym? g = playerGym == null ? currentGym : null;
     final int semanas = scheduledFight == null ? 0 : weeksUntilFight();
     final bool normal = scheduledFight != null && !scheduledFight!.isKotsFight && !scheduledFight!.boxeo && !scheduledFight!.kick;
     switch (t) {
       case TipoDeHistoria.cierraTuGimnasio:
         if (g == null || !puedeCerrar(g) || _yaTieneSuHistoria(g) || mesesEnElGimnasio < 5) return null;
+        // Uno que va lanzado no cierra de un día para otro.
+        if (tuCasa case final GimnasioVivo x when x.enAuge && x.hoy >= 60 && !x.enApuros) return null;
         return uno(equipo);
       case TipoDeHistoria.nuevoDueno:
         if (g == null || _yaTieneSuHistoria(g) || mesesEnElGimnasio < 5 || sitiosParaIr().isEmpty) return null;
@@ -255,13 +257,13 @@ extension EscenasDelOficio on Manager {
 
   // ── Piezas ────────────────────────────────────────────────────────────────
 
-  Gym? _elGimnasio(Historia h) => availableGyms.where((g) => g.clave == consecuencias.deQue[h.tipo.name]).firstOrNull;
+  Gym? _elGimnasio(Historia h) => gymPorClave(consecuencias.deQue[h.tipo.name] ?? '');
   void _esDe(Historia h, String que) => consecuencias.deQue[h.tipo.name] = que;
 
   /// Quien te quiere en su equipo: un gimnasio mejor que el tuyo.
   Gym? _quienTeFicha(Gym hoy) {
     final l = [
-      for (final g in availableGyms)
+      for (final g in todosLosGimnasios)
         if (g.tier.index == min(hoy.tier.index + 1, GymTier.values.length - 1) && g.tier.index > hoy.tier.index)
           if (sePuedeEntrenarEn(g)) g,
     ];
@@ -288,6 +290,7 @@ extension EscenasDelOficio on Manager {
     if (g == null) return _cerrar(h);
     _esDe(h, g.clave);
     final int debe = _salvarlo(g);
+    tuGimnasioDebe(g, debe);
     final bool puedes = _llega(debe);
     return RandomEvent(
       'Tu gimnasio cierra',
@@ -304,6 +307,7 @@ extension EscenasDelOficio on Manager {
         }
         gestoAnte(Mirada.gimnasio, 12);
         consecuencias.sinCuota.add(g.clave);
+        tuGimnasioSeSalva(g);
         ponerHito(TipoHito.vida, 'Salvas tu gimnasio');
         _gesto(h, TipoDeHecho.ayuda);
         _sigue(h, 150, 60, {'via': 1});
@@ -356,6 +360,7 @@ extension EscenasDelOficio on Manager {
             'Quedarte con lo que sobra',
             (_) {
               consecuencias.sinCuota.add(g.clave);
+              tuGimnasioSeSalva(g);
               gestoAnte(Mirada.gimnasio, 12);
               ponerHito(TipoHito.vida, 'Salváis ${g.name} entre todos');
               acabarHistoria(h, Desenlace.amistad);
@@ -363,6 +368,7 @@ extension EscenasDelOficio on Manager {
             },
             (_) {
               gestoAnte(Mirada.gimnasio, -6);
+              tuGimnasioSeSalva(g);
               acabarHistoria(h, Desenlace.pasado);
               return '${g.name} sigue abierto. $el cuenta el dinero dos veces y no dice nada.\n${_deja(this, dinero: debe ~/ 4)}';
             },
@@ -377,6 +383,7 @@ extension EscenasDelOficio on Manager {
           'Asumir que se acabó',
           (_) {
             consecuencias.sinCuota.add(g.clave);
+            tuGimnasioSeSalva(g);
             gestoAnte(Mirada.gimnasio, 14);
             ponerHito(TipoHito.vida, 'Salvas tu gimnasio');
             final bool hay = _llega(falta);
@@ -458,6 +465,7 @@ extension EscenasDelOficio on Manager {
     if (g == null || otro == null) return _cerrar(h);
     _esDe(h, g.clave);
     final int sube = g.monthlyCost * 160 ~/ 100;
+    tuGimnasioCambiaDeDueno(g);
     return RandomEvent(
       'Han vendido tu gimnasio',
       'Una cadena se queda con ${g.name}. La cuota sube a ${enDolares(sube)}.\n'
@@ -735,7 +743,7 @@ extension EscenasDelOficio on Manager {
 
   _Escena _teFichanDespues(Historia h, String el) {
     final List<String> l = (consecuencias.deQue[h.tipo.name] ?? '').split('>');
-    Gym? de(int i) => l.length != 2 ? null : availableGyms.where((g) => g.clave == l[i]).firstOrNull;
+    Gym? de(int i) => l.length != 2 ? null : gymPorClave(l[i]);
     final Gym? antes = de(0), otro = de(1);
     if (antes == null || otro == null) return _cerrar(h);
     if (h.datos['via'] == 1) {

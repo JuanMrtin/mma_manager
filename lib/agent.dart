@@ -24,7 +24,9 @@ class Agent {
 }
 
 class AgentContract {
-  final Agent agent;
+  /// Con lo que se haya firmado: su comisión y lo que tira de ti
+  /// (lib/representantes_de_la_partida.dart).
+  Agent agent;
   int monthsRemaining;
   int monthsTotal;
   AgentContract({required this.agent, required this.monthsRemaining, required this.monthsTotal});

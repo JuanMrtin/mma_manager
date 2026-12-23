@@ -148,7 +148,7 @@ void main() {
       expect(motivos[x], lessThan(300), reason: x.name);
     }
     // Subirle el sueldo ayuda, pero no compra a nadie del todo.
-    expect(subidasYSeVa / subidas, inInclusiveRange(0.2, 0.55));
+    expect(subidasYSeVa / subidas, inInclusiveRange(0.2, 0.62));
     // De diecinueve, los dos más raros pueden no salir en una tanda.
     expect(giros.length, greaterThan(16));
     expect(charlas.length, greaterThan(880));

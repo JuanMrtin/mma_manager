@@ -74,6 +74,10 @@ class FightRecord {
   /// La nota de la actuación (lib/actuacion.dart), de 1 a 10. 0 si no la hay.
   double nota;
 
+  /// El nombre de la velada y dónde fue. Vacíos en las de antes de diciembre de
+  /// 2026 y en las de los demás.
+  String evento, lugar;
+
   FightRecord({
     required this.opponentName,
     required this.result,
@@ -89,6 +93,8 @@ class FightRecord {
     this.stats,
     this.segundos = 0,
     this.nota = 0,
+    this.evento = '',
+    this.lugar = '',
   });
 }
 

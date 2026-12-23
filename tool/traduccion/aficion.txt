@@ -1,0 +1,1252 @@
+# La afición: lib/aficion*.dart
+ES: Los que saben
+EN: The ones who know
+PT: Quem entende
+
+ES: Los que vienen a ver guerra
+EN: The ones who come for a war
+PT: Quem vem ver guerra
+
+ES: Los de siempre
+EN: The regulars
+PT: Os de sempre
+
+ES: Los que van con quien gana
+EN: The ones who back the winner
+PT: Quem torce por quem ganha
+
+ES: Los de tu tierra
+EN: The ones from home
+PT: Os da sua terra
+
+ES: Los de tu gimnasio
+EN: The ones from your gym
+PT: Os da sua academia
+
+ES: Los que guardan las entradas
+EN: The ones who keep the tickets
+PT: Quem guarda os ingressos
+
+ES: Los que vienen por la bronca
+EN: The ones who come for the beef
+PT: Quem vem pela treta
+
+ES: Los que lo ven dos veces
+EN: The ones who watch it twice
+PT: Quem assiste duas vezes
+
+ES: Los que pasaban por ahí
+EN: The ones who were passing by
+PT: Quem estava de passagem
+
+ES: A quién ganas y cómo de bueno era
+EN: Who you beat and how good they were
+PT: Quem você vence e o quanto era bom
+
+ES: Que nadie mire el reloj
+EN: That nobody checks the clock
+PT: Que ninguém olhe o relógio
+
+ES: Que no te rindas
+EN: That you don't give up
+PT: Que você não desista
+
+ES: El cinturón
+EN: The belt
+PT: O cinturão
+
+ES: Que te acuerdes de dónde vienes
+EN: That you remember where you come from
+PT: Que você lembre de onde veio
+
+ES: Que no dejes tirados a los tuyos
+EN: That you don't leave your people behind
+PT: Que você não abandone os seus
+
+ES: Lo que quedará dentro de veinte años
+EN: What will be left in twenty years
+PT: O que vai ficar daqui a vinte anos
+
+ES: Lo que dices cuando te ponen un micro
+EN: What you say when they hand you a mic
+PT: O que você diz quando te dão um microfone
+
+ES: El plan, los pies, los números
+EN: The plan, the feet, the numbers
+PT: O plano, os pés, os números
+
+ES: El resumen de la mañana siguiente
+EN: The next morning's highlights
+PT: O resumo da manhã seguinte
+
+ES: Irían contigo al fin del mundo
+EN: They'd follow you to the end of the world
+PT: Iriam com você até o fim do mundo
+
+ES: No fallan
+EN: They never miss
+PT: Não falham
+
+ES: Vienen si pueden
+EN: They come if they can
+PT: Vêm se puderem
+
+ES: Hoy sí, mañana ya se verá
+EN: Today yes, tomorrow who knows
+PT: Hoje sim, amanhã a gente vê
+
+ES: Te siguen. Nada más
+EN: They follow you. Nothing more
+PT: Te seguem. Nada mais
+
+ES: Te adoran
+EN: They adore you
+PT: Te adoram
+
+ES: Contentos
+EN: Happy
+PT: Contentes
+
+ES: Ni frío ni calor
+EN: Lukewarm
+PT: Nem frio nem calor
+
+ES: Decepcionados
+EN: Let down
+PT: Decepcionados
+
+ES: Se han hartado
+EN: Fed up
+PT: Cansaram
+
+ES: Cantan en el segundo asalto, vaya como vaya.
+EN: They sing in the second round, however it's going.
+PT: Cantam no segundo round, esteja como estiver.
+
+ES: Llevan la misma bufanda desde el primer día.
+EN: They've worn the same scarf since day one.
+PT: Usam o mesmo cachecol desde o primeiro dia.
+
+ES: Quedan tres horas antes en el mismo bar.
+EN: They meet three hours early at the same bar.
+PT: Se encontram três horas antes no mesmo bar.
+
+ES: No se van hasta que apagan las luces.
+EN: They don't leave until the lights go out.
+PT: Não vão embora até apagarem as luzes.
+
+ES: Nunca pitan al rival.
+EN: They never boo the opponent.
+PT: Nunca vaiam o adversário.
+
+ES: Van en autobús, sea donde sea.
+EN: They go by bus, wherever it is.
+PT: Vão de ônibus, seja onde for.
+
+ES: Cuelgan su primera camiseta en la barandilla.
+EN: They hang his first shirt on the railing.
+PT: Penduram a primeira camiseta na grade.
+
+ES: Guardan un asiento vacío por uno que ya no está.
+EN: They keep an empty seat for one who's gone.
+PT: Guardam um lugar vazio por um que já se foi.
+
+ES: Se ponen de pie en el último minuto.
+EN: They stand up for the last minute.
+PT: Ficam de pé no último minuto.
+
+ES: Llevan a los niños a hombros a la salida.
+EN: They carry the kids out on their shoulders.
+PT: Levam as crianças nos ombros na saída.
+
+ES: No se sientan en la misma grada
+EN: They won't sit in the same stand
+PT: Não sentam na mesma arquibancada
+
+ES: Se pican
+EN: They needle each other
+PT: Se provocam
+
+ES: Se guardan sitio
+EN: They save each other seats
+PT: Guardam lugar uns para os outros
+
+ES: Se respetan
+EN: They respect each other
+PT: Se respeitam
+
+ES: Se conocen
+EN: They know each other
+PT: Se conhecem
+
+ES: Están pase lo que pase
+EN: There no matter what
+PT: Estão lá aconteça o que acontecer
+
+ES: Aguantan una mala racha
+EN: They'll sit through a bad run
+PT: Aguentam uma fase ruim
+
+ES: Vienen a las grandes
+EN: They come to the big ones
+PT: Vêm nas grandes
+
+ES: Van y vienen
+EN: They come and go
+PT: Vão e vêm
+
+ES: Un foro
+EN: A forum
+PT: Um fórum
+
+ES: Alguien que dice que entrena allí
+EN: Someone who says they train there
+PT: Alguém que diz que treina lá
+
+ES: Una cuenta sin foto
+EN: An account with no photo
+PT: Uma conta sem foto
+
+ES: El taxista que los llevó
+EN: The taxi driver who took them
+PT: O taxista que os levou
+
+ES: Un vídeo que ya no está
+EN: A video that's gone now
+PT: Um vídeo que já não está
+
+ES: Jr
+EN: =
+PT: =
+
+ES: Jr.
+EN: =
+PT: =
+
+ES: Sr.
+EN: =
+PT: =
+
+ES: Los de antes, {0}
+EN: The old guard, {0}
+PT: Os de antes, {0}
+
+ES: Los del {0}
+EN: The {0} lot
+PT: Os do {0}
+
+ES: Barrio {0}
+EN: {0} Block
+PT: Bairro {0}
+
+ES: La Lona de {0}
+EN: The {0} Canvas
+PT: A Lona de {0}
+
+ES: Peña {0}
+EN: {0} Fan Club
+PT: Torcida {0}
+
+ES: La grada de {0}
+EN: The {0} Stand
+PT: A arquibancada de {0}
+
+ES: Familia {0}
+EN: {0} Family
+PT: Família {0}
+
+ES: Fondo {0}
+EN: {0} End
+PT: Setor {0}
+
+ES: Los de {0}
+EN: The {0} crowd
+PT: Os de {0}
+
+ES: Fieles a {0}
+EN: {0} Faithful
+PT: Fiéis a {0}
+
+ES: Marea de {0}
+EN: {0} Tide
+PT: Maré de {0}
+
+ES: Peña del {0}
+EN: {0} Fan Club
+PT: Torcida do {0}
+
+ES: Somos {0} y ya tenemos pancarta. Avisa de cuándo peleas.
+EN: We're {0} and we already have a banner. Tell us when you fight.
+PT: Somos {0} e já temos faixa. Avisa quando você lutar.
+
+ES: Hace {0} años, {1} salió de la jaula con el cinturón de {2}. Yo estaba.
+EN: {0} years ago, {1} walked out of the cage with the {2} belt. I was there.
+PT: Há {0} anos, {1} saiu da jaula com o cinturão de {2}. Eu estava lá.
+
+ES: La grada
+EN: The stands
+PT: A arquibancada
+
+ES: Prometiste una guerra. Hay gente que no ha podido dormir.
+EN: You promised a war. Some people couldn't sleep.
+PT: Você prometeu uma guerra. Tem gente que não conseguiu dormir.
+
+ES: Prometiste una guerra. Se han ido antes del último asalto.
+EN: You promised a war. They left before the last round.
+PT: Você prometeu uma guerra. Foram embora antes do último round.
+
+ES: Evaristo
+EN: =
+PT: =
+
+ES: He llegado a casa sin voz. No me he sentado ni un minuto.
+EN: I got home with no voice. I didn't sit down for a minute.
+PT: Cheguei em casa sem voz. Não sentei nem um minuto.
+
+ES: Perdiste y me dio igual. Te vi.
+EN: You lost and I didn't care. I saw you.
+PT: Você perdeu e não me importei. Eu te vi.
+
+ES: {0} lo deja antes de un año.
+EN: {0} quits within a year.
+PT: {0} para antes de um ano.
+
+ES: {0} no llega a final de año.
+EN: {0} won't make it to the end of the year.
+PT: {0} não chega ao fim do ano.
+
+ES: Alguien está comprando {0}.
+EN: Someone is buying {0}.
+PT: Alguém está comprando {0}.
+
+ES: En {0} ya están vendiendo los sacos.
+EN: At {0} they're already selling the bags.
+PT: Na {0} já estão vendendo os sacos.
+
+ES: {0} tiene firmado con {1}.
+EN: {0} has already signed with {1}.
+PT: {0} já assinou com {1}.
+
+ES: {0} se va a {1}. Está hecho.
+EN: {0} is off to {1}. It's done.
+PT: {0} vai para {1}. Está feito.
+
+ES: {0} entrena a escondidas en {1}.
+EN: {0} is secretly training at {1}.
+PT: {0} treina escondido na {1}.
+
+ES: Tu «no es verdad» lleva todo el día dando vueltas, con la foto de la firma al lado.
+EN: Your “it's not true” has been going around all day, next to the photo of the signing.
+PT: Seu “não é verdade” está circulando o dia todo, com a foto da assinatura ao lado.
+
+ES: No te ibas a ninguna parte. Los que te creyeron no se ríen.
+EN: You weren't going anywhere. The ones who believed you aren't laughing.
+PT: Você não ia a lugar nenhum. Quem acreditou em você não está rindo.
+
+ES: Lo has leído tú también
+EN: You read it too
+PT: Você também leu
+
+ES: {0}. Tienes cuarenta llamadas perdidas y son las nueve de la mañana.
+EN: {0}. You have forty missed calls and it's nine in the morning.
+PT: {0}. Você tem quarenta chamadas perdidas e são nove da manhã.
+
+ES: Negarlo con tu nombre
+EN: Deny it under your own name
+PT: Negar com o seu nome
+
+ES: Grabas once segundos en el coche. «No es verdad».
+EN: You record eleven seconds in the car. “It's not true.”
+PT: Você grava onze segundos no carro. “Não é verdade.”
+
+ES: Ahora más vale que no lo sea.
+EN: Now it had better not be.
+PT: Agora é melhor que não seja.
+
+ES: Cenas con el teléfono boca abajo.
+EN: You have dinner with your phone face down.
+PT: Você janta com o telefone virado para baixo.
+
+ES: En {0} se fijan en que no has dicho que no.
+EN: At {0} they notice you didn't say no.
+PT: Na {0} reparam que você não disse que não.
+
+ES: Entrenas como cualquier día. Nadie pregunta, y se nota que nadie pregunta.
+EN: You train like any other day. Nobody asks, and you can tell nobody's asking.
+PT: Você treina como em qualquer dia. Ninguém pergunta, e dá para notar que ninguém pergunta.
+
+ES: Subir una foto de una maleta
+EN: Post a photo of a suitcase
+PT: Postar a foto de uma mala
+
+ES: Una maleta, un guiño y nada más. +{0} seguidores antes de comer.
+EN: A suitcase, a wink and nothing else. +{0} followers before lunch.
+PT: Uma mala, uma piscadinha e nada mais. +{0} seguidores antes do almoço.
+
+ES: El que hace los combates te escribe: «Muy gracioso».
+EN: The matchmaker writes to you: “Very funny.”
+PT: Quem casa as lutas te escreve: “Muito engraçado.”
+
+ES: En el vestuario, tu taquilla tiene un cartel: «Se alquila».
+EN: In the locker room, your locker has a sign: “For rent.”
+PT: No vestiário, seu armário tem um cartaz: “Aluga-se.”
+
+ES: Lleva semanas ahí abajo. ¿Cuándo pensabas decírmelo?
+EN: He's been down there for weeks. When were you going to tell me?
+PT: Ele está lá embaixo há semanas. Quando você ia me contar?
+
+ES: Lo pintan esa misma noche en una sábana vieja. Se corre la última letra.
+EN: They paint it that same night on an old sheet. The last letter runs.
+PT: Pintam naquela mesma noite num lençol velho. A última letra escorre.
+
+ES: Desde hoy son «{0}».
+EN: From today they are “{0}”.
+PT: A partir de hoje são “{0}”.
+
+ES: Una sábana y un bote de pintura
+EN: A bedsheet and a tin of paint
+PT: Um lençol e uma lata de tinta
+
+ES: Son {0}, y llevan viniendo desde que no había que hacer cola. Quieren un nombre y no se ponen de acuerdo.
+EN: There are {0} of them, and they've been coming since before there was a queue. They want a name and can't agree on one.
+PT: São {0}, e vêm desde quando não tinha fila. Querem um nome e não entram em acordo.
+
+ES: Te pasan el bote.
+EN: They hand you the tin.
+PT: Te passam a lata.
+
+ES: Con mi apellido
+EN: With my surname
+PT: Com meu sobrenome
+
+ES: Con mi apodo
+EN: With my nickname
+PT: Com meu apelido
+
+ES: Con el nombre del barrio
+EN: With the neighborhood's name
+PT: Com o nome do bairro
+
+ES: Por la lona donde empecé
+EN: After the canvas where I started
+PT: Pela lona onde comecei
+
+ES: La última fila
+EN: The last row
+PT: A última fila
+
+ES: Evaristo tiene setenta y un años y las entradas de todas tus peleas en una caja de galletas. A esta no puede ir: el viaje se le va de precio.
+EN: Evaristo is seventy-one and keeps the tickets from all your fights in a biscuit tin. He can't make this one: the trip costs too much.
+PT: Evaristo tem setenta e um anos e os ingressos de todas as suas lutas numa lata de biscoito. A esta ele não pode ir: a viagem sai cara demais.
+
+ES: No te pide nada. Te lo cuenta su hija.
+EN: He's not asking for anything. His daughter tells you.
+PT: Ele não te pede nada. Quem conta é a filha.
+
+ES: Pagarle el viaje
+EN: Pay for his trip
+PT: Pagar a viagem dele
+
+ES: Llamarle por teléfono
+EN: Call him
+PT: Ligar para ele
+
+ES: Tu afición
+EN: Your fans
+PT: Sua torcida
+
+ES: Un billete, un hotel y un asiento en la segunda fila: {0}.
+EN: A ticket, a hotel and a second-row seat: {0}.
+PT: Uma passagem, um hotel e um lugar na segunda fila: {0}.
+
+ES: Pregunta si puede llevar la caja.
+EN: He asks if he can bring the tin.
+PT: Ele pergunta se pode levar a lata.
+
+ES: Habláis veinte minutos y casi todo lo dice él.
+EN: You talk for twenty minutes and he does most of it.
+PT: Vocês conversam vinte minutos e quase tudo é ele quem diz.
+
+ES: La noche de la pelea la verá en el bar, con el sonido apagado.
+EN: On fight night he'll watch it at the bar, with the sound off.
+PT: Na noite da luta ele vai ver no bar, com o som desligado.
+
+ES: No puedes con todos
+EN: You can't do it for everyone
+PT: Não dá para todos
+
+ES: Es verdad: no puedes con todos.
+EN: It's true: you can't do it for everyone.
+PT: É verdade: não dá para todos.
+
+ES: Su hija no vuelve a escribir.
+EN: His daughter doesn't write again.
+PT: A filha dele não escreve mais.
+
+ES: Los tuyos se han pasado
+EN: Your people went too far
+PT: Os seus passaram do limite
+
+ES: «{0}» lleva tres días escribiendo a la familia de {1}. A su hermana, a su madre.
+EN: “{0}” has spent three days writing to {1}'s family. His sister, his mother.
+PT: “{0}” está há três dias escrevendo para a família de {1}. Para a irmã, para a mãe.
+
+ES: Uno de ellos te etiqueta. Está orgulloso.
+EN: One of them tags you. He's proud.
+PT: Um deles te marca. Está orgulhoso.
+
+ES: Pararlo delante de todos
+EN: Stop it in front of everyone
+PT: Parar isso na frente de todos
+
+ES: Llamarle a él
+EN: Call him yourself
+PT: Ligar para ele você mesmo
+
+ES: Dices que esos no van contigo. Con nombre y apellidos de la peña.
+EN: You say they're not with you. You name the group in full.
+PT: Você diz que esses não estão com você. Com o nome completo da torcida.
+
+ES: Unos cuantos bajan la cabeza. Otros, la pancarta.
+EN: A few lower their heads. Others, the banner.
+PT: Alguns baixam a cabeça. Outros, a faixa.
+
+ES: Esa noche se parten en dos: «{0}» ya tiene su propia cuenta.
+EN: That night they split in two: “{0}” already has its own account.
+PT: Naquela noite se dividem em duas: “{0}” já tem a própria conta.
+
+ES: Tarda en cogerlo. «Mi madre no ha querido cenar».
+EN: He takes a while to pick up. “My mother wouldn't eat dinner.”
+PT: Ele demora a atender. “Minha mãe não quis jantar.”
+
+ES: Le dices que lo sientes y que os veis en la jaula. Fuera no lo sabe nadie, y en redes sigue igual.
+EN: You tell him you're sorry and you'll see him in the cage. Nobody outside knows, and online it carries on.
+PT: Você diz que sente muito e que se veem na jaula. Fora ninguém sabe, e nas redes continua igual.
+
+ES: Así se vende una pelea
+EN: That's how you sell a fight
+PT: É assim que se vende uma luta
+
+ES: No escribes nada. Le das a me gusta.
+EN: You don't write anything. You hit like.
+PT: Você não escreve nada. Curte.
+
+ES: La promotora está encantada con las entradas. {0} ha impreso la captura y la ha pegado en su saco.
+EN: The promotion loves the ticket sales. {0} printed the screenshot and taped it to his bag.
+PT: A organização está encantada com os ingressos. {0} imprimiu a captura e colou no saco de pancada.
+
+ES: Doscientas firmas
+EN: Two hundred signatures
+PT: Duzentas assinaturas
+
+ES: Ha llegado un sobre grande. «{0}» no entiende por qué te has ido, y lo ha escrito a mano.
+EN: A big envelope has arrived. “{0}” doesn't understand why you left, and wrote it by hand.
+PT: Chegou um envelope grande. “{0}” não entende por que você saiu, e escreveu à mão.
+
+ES: La última línea dice: «Solo queríamos enterarnos por ti».
+EN: The last line says: “We just wanted to hear it from you.”
+PT: A última linha diz: “Só queríamos ter sabido por você.”
+
+ES: Ir a verles
+EN: Go and see them
+PT: Ir vê-los
+
+ES: Contestarles por escrito
+EN: Answer them in writing
+PT: Responder por escrito
+
+ES: Un bar, dos mesas juntas y tres horas de preguntas. Acabas de madrugada y al día siguiente se nota.
+EN: A bar, two tables pushed together and three hours of questions. You finish in the small hours and it shows the next day.
+PT: Um bar, duas mesas juntas e três horas de perguntas. Você termina de madrugada e no dia seguinte dá para notar.
+
+ES: No les has convencido a todos. Se quedan todos.
+EN: You didn't convince all of them. All of them stay.
+PT: Você não convenceu todos. Todos ficam.
+
+ES: Dos párrafos. Los lee tu representante y quita uno.
+EN: Two paragraphs. Your agent reads them and cuts one.
+PT: Dois parágrafos. Seu empresário lê e corta um.
+
+ES: Lo enmarcan igual.
+EN: They frame it anyway.
+PT: Emolduram mesmo assim.
+
+ES: Es tu carrera
+EN: It's your career
+PT: É a sua carreira
+
+ES: El sobre se queda en la mesa de la entrada hasta que alguien lo recicla.
+EN: The envelope stays on the hall table until someone recycles it.
+PT: O envelope fica na mesa da entrada até alguém reciclar.
+
+ES: En la siguiente pelea hay huecos donde se ponían.
+EN: At the next fight there are gaps where they used to stand.
+PT: Na luta seguinte há espaços vazios onde eles ficavam.
+
+ES: Los más viejos se van por su lado. Ahora se llaman «{0}».
+EN: The oldest ones go their own way. Now they're called “{0}”.
+PT: Os mais velhos seguem o próprio caminho. Agora se chamam “{0}”.
+
+ES: Pitos con el brazo en alto
+EN: Boos with your arm raised
+PT: Vaias com o braço erguido
+
+ES: Ganaste. Mientras te levantaban la mano, media grada pitaba y la otra media buscaba el abrigo.
+EN: You won. While they raised your hand, half the stands booed and the other half looked for their coats.
+PT: Você venceu. Enquanto erguiam sua mão, metade da arquibancada vaiava e a outra metade procurava o casaco.
+
+ES: Te ponen el micro delante.
+EN: They put the mic in front of you.
+PT: Colocam o microfone na sua frente.
+
+ES: «La próxima será una guerra»
+EN: “The next one will be a war”
+PT: “A próxima vai ser uma guerra”
+
+ES: «He ganado. Ese es mi trabajo»
+EN: “I won. That's my job”
+PT: “Eu venci. Esse é o meu trabalho”
+
+ES: Los pitos se callan de golpe.
+EN: The booing stops dead.
+PT: As vaias param de repente.
+
+ES: Tu entrenador cierra los ojos. Lo has dicho delante de todos.
+EN: Your coach closes his eyes. You said it in front of everyone.
+PT: Seu treinador fecha os olhos. Você disse isso na frente de todos.
+
+ES: Pitan más. Uno de la segunda fila, con una libreta, asiente.
+EN: They boo louder. Someone in the second row, with a notebook, nods.
+PT: Vaiam mais. Alguém da segunda fila, com um caderno, concorda com a cabeça.
+
+ES: Pitarles tú a ellos
+EN: Boo them back
+PT: Vaiar eles de volta
+
+ES: Te llevas dos dedos a la boca y les pitas de vuelta. Es lo único que se verá de esa noche.
+EN: You put two fingers to your mouth and whistle back at them. It's the only thing anyone will see from that night.
+PT: Você leva dois dedos à boca e assobia de volta. É a única coisa que vão ver daquela noite.
+
+ES: +{0} seguidores. Muchos vienen a verte perder.
+EN: +{0} followers. Many come to watch you lose.
+PT: +{0} seguidores. Muitos vêm te ver perder.
+
+ES: El precio de verte
+EN: The price of seeing you
+PT: O preço de te ver
+
+ES: Las entradas de tu pelea han subido al doble. Al que hace los números le brillan los ojos: {0} más para ti.
+EN: Tickets for your fight have doubled. The numbers guy's eyes light up: {0} more for you.
+PT: Os ingressos da sua luta dobraram. Os olhos de quem faz as contas brilham: {0} a mais para você.
+
+ES: Abajo, los de siempre están echando cuentas en la servilleta.
+EN: Downstairs, the regulars are doing sums on a napkin.
+PT: Lá embaixo, os de sempre estão fazendo contas no guardanapo.
+
+ES: El mercado manda
+EN: The market decides
+PT: O mercado manda
+
+ES: Pedir que las bajen
+EN: Ask them to lower them
+PT: Pedir que baixem
+
+ES: {0}, y el pabellón lleno.
+EN: {0}, and a full arena.
+PT: {0}, e o ginásio lotado.
+
+ES: En la zona donde cantaban hay gente con copa que pregunta quién eres.
+EN: Where they used to sing, there are people with a glass in hand asking who you are.
+PT: Onde eles cantavam, tem gente de taça na mão perguntando quem você é.
+
+ES: La reunión dura cuatro minutos. Las bajan, y te lo van a recordar.
+EN: The meeting lasts four minutes. They lower them, and they'll remind you of it.
+PT: A reunião dura quatro minutos. Baixam, e vão te lembrar disso.
+
+ES: Esa noche no se te oye ni a ti.
+EN: That night you can't even hear yourself.
+PT: Naquela noite você não ouve nem a si mesmo.
+
+ES: Comprar cien y repartirlas
+EN: Buy a hundred and hand them out
+PT: Comprar cem e distribuir
+
+ES: Cien entradas, {0}. Las repartes tú en la puerta del gimnasio.
+EN: A hundred tickets, {0}. You hand them out yourself at the gym door.
+PT: Cem ingressos, {0}. Você mesmo distribui na porta da academia.
+
+ES: La ciento uno era un niño. Entra también.
+EN: Number one hundred and one was a kid. He gets in too.
+PT: O cento e um era um menino. Entra também.
+
+ES: Con él no te compares
+EN: Don't compare yourself to him
+PT: Com ele não se compare
+
+ES: Alguien ha puesto tu nombre al lado del de {0} en una encuesta. Vas ganando.
+EN: Someone put your name next to {0}'s in a poll. You're winning.
+PT: Alguém colocou seu nome ao lado do de {0} numa enquete. Você está ganhando.
+
+ES: Los que le vieron pelear llevan dos días sin hablar de otra cosa. Te preguntan.
+EN: The ones who saw him fight have talked of nothing else for two days. They ask you.
+PT: Quem o viu lutar não fala de outra coisa há dois dias. Te perguntam.
+
+ES: Sacar su camiseta en el pesaje
+EN: Wear his shirt at the weigh-in
+PT: Usar a camiseta dele na pesagem
+
+ES: «Su época ya pasó»
+EN: “His time is over”
+PT: “A época dele já passou”
+
+ES: Está descolorida y te queda grande. No dices nada.
+EN: It's faded and too big for you. You say nothing.
+PT: Está desbotada e fica grande em você. Você não diz nada.
+
+ES: «{0}» comparte la foto. Ellos no comparten nada.
+EN: “{0}” shares the photo. They never share anything.
+PT: “{0}” compartilha a foto. Eles não compartilham nada.
+
+ES: {0} la escucha en su cocina y sube un poco el volumen de la radio.
+EN: {0} hears it in his kitchen and turns the radio up a little.
+PT: {0} ouve na cozinha e aumenta um pouco o volume do rádio.
+
+ES: Pedirle una tarde
+EN: Ask him for an afternoon
+PT: Pedir uma tarde a ele
+
+ES: Os veis en un tatami vacío. Le duelen las manos y no las usa: te coloca con la voz.
+EN: You meet on an empty mat. His hands hurt and he doesn't use them: he positions you with his voice.
+PT: Vocês se encontram num tatame vazio. As mãos dele doem e ele não as usa: te posiciona com a voz.
+
+ES: Sabe dónde vives
+EN: He knows where you live
+PT: Ele sabe onde você mora
+
+ES: Lleva cuatro tardes sentado enfrente del portal. No molesta. Tiene una carpeta con fotos tuyas, también de las que no has subido.
+EN: He's spent four afternoons sitting across from your door. He doesn't bother anyone. He has a folder of photos of you, including ones you never posted.
+PT: Está há quatro tardes sentado em frente à sua porta. Não incomoda. Tem uma pasta com fotos suas, inclusive das que você não postou.
+
+ES: {0} todavía no se ha fijado.
+EN: {0} hasn't noticed yet.
+PT: {0} ainda não reparou.
+
+ES: El portero te pregunta si es familia.
+EN: The doorman asks if he's family.
+PT: O porteiro pergunta se é da família.
+
+ES: Cruzar y hablar con él
+EN: Cross over and talk to him
+PT: Atravessar e falar com ele
+
+ES: Llamar a la policía
+EN: Call the police
+PT: Chamar a polícia
+
+ES: Se levanta tan deprisa que se le caen las fotos. Las recogéis entre los dos.
+EN: He gets up so fast he drops the photos. You pick them up together.
+PT: Ele se levanta tão rápido que as fotos caem. Vocês dois as recolhem.
+
+ES: Te da la carpeta y no vuelve.
+EN: He gives you the folder and doesn't come back.
+PT: Ele te dá a pasta e não volta.
+
+ES: Ahora sabe tu nombre de pila, y tú el suyo. A la mañana siguiente trae dos cafés.
+EN: Now you're on first-name terms. The next morning he brings two coffees.
+PT: Agora ele te chama pelo primeiro nome, e você a ele. Na manhã seguinte traz dois cafés.
+
+ES: Tardas un mes en dormir una noche entera.
+EN: It takes you a month to sleep a whole night.
+PT: Você leva um mês para dormir uma noite inteira.
+
+ES: Dos agentes, cinco minutos, mucha educación.
+EN: Two officers, five minutes, very polite.
+PT: Dois policiais, cinco minutos, muita educação.
+
+ES: Se va andando. En la esquina se gira y te saluda con la mano.
+EN: He walks away. At the corner he turns and waves at you.
+PT: Ele vai embora andando. Na esquina se vira e acena para você.
+
+ES: No decírselo a nadie
+EN: Tell nobody
+PT: Não contar a ninguém
+
+ES: Entras por el garaje. Un día, y otro.
+EN: You go in through the garage. One day, and another.
+PT: Você entra pela garagem. Um dia, e outro.
+
+ES: Las llaves las llevas ya en la mano desde la calle de atrás.
+EN: By the back street you already have your keys in your hand.
+PT: Desde a rua de trás você já está com as chaves na mão.
+
+ES: Quieren verte por el cinturón
+EN: They want to see you go for the belt
+PT: Querem te ver pelo cinturão
+
+ES: «{0}» ha colgado una pancarta de doce metros enfrente de las oficinas de {1}: tu cara y una fecha en blanco.
+EN: “{0}” has hung a twelve-meter banner across from the {1} offices: your face and a blank date.
+PT: “{0}” pendurou uma faixa de doze metros em frente aos escritórios da {1}: seu rosto e uma data em branco.
+
+ES: En la oficina no saben si reírse.
+EN: At the office they don't know whether to laugh.
+PT: No escritório não sabem se riem.
+
+ES: Hacerte una foto con ella
+EN: Take a photo with it
+PT: Tirar uma foto com ela
+
+ES: «Eso me lo gano dentro»
+EN: “I'll earn that inside”
+PT: “Isso eu ganho lá dentro”
+
+ES: Sales con el pulgar arriba. Por la tarde la han quitado.
+EN: You pose with a thumbs up. By the afternoon it's been taken down.
+PT: Você sai com o polegar para cima. À tarde já tiraram.
+
+ES: Te darán pelea antes. Contra quién lo deciden ellos, y tu puesto sigue siendo el que es.
+EN: You'll get a fight sooner. They decide against whom, and your ranking is still what it is.
+PT: Vão te dar luta antes. Contra quem são eles que decidem, e sua posição continua a mesma.
+
+ES: Se lo dices a ellos antes que a nadie. La doblan entre seis.
+EN: You tell them before anyone else. It takes six of them to fold it.
+PT: Você diz a eles antes de todo mundo. Dobram a faixa em seis pessoas.
+
+ES: En la oficina alguien apunta tu nombre, esta vez a boli.
+EN: At the office someone writes down your name, this time in ink.
+PT: No escritório alguém anota seu nome, desta vez à caneta.
+
+ES: Cuarenta y tres en un arcén
+EN: Forty-three on a roadside
+PT: Quarenta e três num acostamento
+
+ES: El autobús de «{0}» se ha quedado tirado a mitad de camino de {1}. Llevan nueve horas y una nevera.
+EN: The “{0}” bus has broken down halfway to {1}. They've got nine hours behind them and a cooler.
+PT: O ônibus da “{0}” quebrou no meio do caminho para {1}. Estão há nove horas, com um cooler.
+
+ES: Mañana peleas. Te mandan un vídeo cantando.
+EN: You fight tomorrow. They send you a video of them singing.
+PT: Amanhã você luta. Te mandam um vídeo cantando.
+
+ES: Mandarles otro autobús
+EN: Send them another bus
+PT: Mandar outro ônibus
+
+ES: Ir a recibirles de madrugada
+EN: Go and meet them in the small hours
+PT: Ir recebê-los de madrugada
+
+ES: {0} a las once de la noche, sin factura.
+EN: {0} at eleven at night, no receipt.
+PT: {0} às onze da noite, sem nota.
+
+ES: Llegan con el himno en la segunda estrofa.
+EN: They arrive with the anthem on its second verse.
+PT: Chegam com o hino na segunda estrofe.
+
+ES: Las cuatro de la mañana, en chándal, en una estación. Lloran dos que no lo van a reconocer nunca.
+EN: Four in the morning, in a tracksuit, at a station. Two of them cry and will never admit it.
+PT: Quatro da manhã, de agasalho, numa rodoviária. Choram dois que nunca vão admitir.
+
+ES: Has dormido tres horas y vas a pelear con eso.
+EN: You've slept three hours and that's what you'll fight on.
+PT: Você dormiu três horas e vai lutar com isso.
+
+ES: Apagar el teléfono
+EN: Turn off your phone
+PT: Desligar o telefone
+
+ES: Duermes nueve horas. Es lo que tocaba.
+EN: You sleep nine hours. It's what you had to do.
+PT: Você dorme nove horas. Era o que tinha que fazer.
+
+ES: Dieciséis no llegan. Lo sabrás después.
+EN: Sixteen don't make it. You'll find out later.
+PT: Dezesseis não chegam. Você vai saber depois.
+
+ES: {0} le gana el cinturón de {1} a {2}
+EN: {0} takes the {1} belt from {2}
+PT: {0} tira o cinturão de {1} de {2}
+
+ES: La última noche de {0}
+EN: {0}'s last night
+PT: A última noite de {0}
+
+ES: {0} y {1}, y nadie ganó
+EN: {0} and {1}, and nobody won
+PT: {0} e {1}, e ninguém venceu
+
+ES: {0} le gana a {1}
+EN: {0} beats {1}
+PT: {0} vence {1}
+
+ES: El día que cerró {0}
+EN: The day {0} closed
+PT: O dia em que {0} fechou
+
+ES: Se juntan por primera vez: {0}
+EN: They get together for the first time: {0}
+PT: Se juntam pela primeira vez: {0}
+
+ES: {0} se parte. Los que se van: {1}
+EN: {0} splits. Those who leave: {1}
+PT: {0} se divide. Os que saem: {1}
+
+ES: {0} ya son pocos y se juntan con {1}
+EN: {0} are down to a few and join {1}
+PT: {0} já são poucos e se juntam a {1}
+
+ES: {0} deja de quedar
+EN: {0} stops meeting up
+PT: {0} deixa de se reunir
+
+ES: {0} y {1} ya no se sientan juntos
+EN: {0} and {1} no longer sit together
+PT: {0} e {1} já não sentam juntos
+
+ES: {0} y {1} se dan la mano
+EN: {0} and {1} shake hands
+PT: {0} e {1} dão as mãos
+
+ES: {0} sigue quedando, aunque ya no haya a quién ver
+EN: {0} still meets up, even with nobody left to watch
+PT: {0} continua se reunindo, mesmo sem ter quem ver
+
+ES: A ese no se le ganaba así como así. {0} sí.
+EN: You don't just beat a guy like that. {0} did.
+PT: Não se vence aquele cara assim fácil. {0} venceu.
+
+ES: Quien no vea lo que ha hecho {0} esta noche no sabe de esto.
+EN: If you can't see what {0} did tonight, you don't know this sport.
+PT: Quem não vê o que {0} fez esta noite não entende disso.
+
+ES: {0} no puede perder esa pelea. No esa.
+EN: {0} can't lose that fight. Not that one.
+PT: {0} não pode perder essa luta. Essa não.
+
+ES: Con ese rival hacía falta más.
+EN: Against that opponent you needed more.
+PT: Com esse adversário era preciso mais.
+
+ES: He tirado el refresco y no me arrepiento. {0}.
+EN: I threw my drink in the air and I regret nothing. {0}.
+PT: Derrubei a bebida e não me arrependo. {0}.
+
+ES: No me he sentado. Nadie se ha sentado.
+EN: I didn't sit down. Nobody sat down.
+PT: Não sentei. Ninguém sentou.
+
+ES: Me he sabido el techo del pabellón de memoria.
+EN: I now know the arena ceiling by heart.
+PT: Decorei o teto do ginásio.
+
+ES: Quince minutos de mi vida, {0}.
+EN: Fifteen minutes of my life, {0}.
+PT: Quinze minutos da minha vida, {0}.
+
+ES: Pase lo que pase, aquí. {0}.
+EN: Whatever happens, right here. {0}.
+PT: Aconteça o que acontecer, aqui. {0}.
+
+ES: Hoy hemos cantado más que nunca.
+EN: Tonight we sang more than ever.
+PT: Hoje cantamos mais do que nunca.
+
+ES: Hoy no toca cantar.
+EN: No singing tonight.
+PT: Hoje não é dia de cantar.
+
+ES: Nos vamos a casa callados. A la próxima volvemos.
+EN: We go home quiet. We'll be back for the next one.
+PT: Vamos para casa calados. Na próxima voltamos.
+
+ES: Yo siempre dije que {0}.
+EN: I always said {0}.
+PT: Eu sempre disse que era {0}.
+
+ES: Ya podéis subiros, que hay sitio. Poco.
+EN: You can hop on now, there's room. Not much.
+PT: Já podem subir, tem lugar. Pouco.
+
+ES: Bueno, ¿y quién viene ahora?
+EN: Right, so who's next?
+PT: Bom, e quem vem agora?
+
+ES: Se acabó {0}. Siguiente.
+EN: {0} is done. Next.
+PT: Acabou para {0}. Próximo.
+
+ES: En el pueblo han tocado las campanas por {0}.
+EN: Back home they rang the bells for {0}.
+PT: Na cidade tocaram os sinos por {0}.
+
+ES: De aquí. Es de aquí.
+EN: From here. He's from here.
+PT: Daqui. Ele é daqui.
+
+ES: Mañana en el bar no se habla de {0}.
+EN: Tomorrow at the bar nobody mentions {0}.
+PT: Amanhã no bar não se fala de {0}.
+
+ES: Hoy no se ha acordado de nosotros.
+EN: Tonight he forgot about us.
+PT: Hoje ele não se lembrou da gente.
+
+ES: Ese gancho lo hemos visto mil veces un martes por la mañana.
+EN: We've seen that hook a thousand times on a Tuesday morning.
+PT: Esse gancho a gente já viu mil vezes numa terça de manhã.
+
+ES: Mañana hay entreno a las siete. {0} también.
+EN: Training tomorrow at seven. {0} too.
+PT: Amanhã tem treino às sete. {0} também.
+
+ES: Mañana, a las siete. Como siempre.
+EN: Tomorrow, seven o'clock. As always.
+PT: Amanhã, às sete. Como sempre.
+
+ES: En el gimnasio lo hace. Lo juro.
+EN: He does it in the gym. I swear.
+PT: Na academia ele faz. Eu juro.
+
+ES: Guardad la entrada de hoy. {0}.
+EN: Keep tonight's ticket. {0}.
+PT: Guardem o ingresso de hoje. {0}.
+
+ES: Dentro de veinte años diré que estuve.
+EN: In twenty years I'll say I was there.
+PT: Daqui a vinte anos vou dizer que estive lá.
+
+ES: He visto a los grandes. Hoy no he visto a uno.
+EN: I've seen the greats. I didn't see one tonight.
+PT: Já vi os grandes. Hoje não vi nenhum.
+
+ES: No guardo la entrada.
+EN: I'm not keeping the ticket.
+PT: Não guardo o ingresso.
+
+ES: Que me digan a mí que esos jueces ven la misma pelea.
+EN: Don't tell me those judges watched the same fight.
+PT: Não me digam que esses juízes viram a mesma luta.
+
+ES: {0}, coge el micro. Coge el micro.
+EN: {0}, grab the mic. Grab the mic.
+PT: {0}, pega o microfone. Pega o microfone.
+
+ES: Mucho abrazo y poca sal.
+EN: Lots of hugging, not much spice.
+PT: Muito abraço e pouco sal.
+
+ES: ¿Y no va a decir nada {0}?
+EN: And {0} isn't going to say anything?
+PT: E {0} não vai dizer nada?
+
+ES: Minuto 3, mirad el pie izquierdo de {0}. Ahí está la pelea.
+EN: Minute 3, watch {0}'s left foot. That's the fight right there.
+PT: Minuto 3, olhem o pé esquerdo de {0}. Ali está a luta.
+
+ES: Ha ganado con el plan, no con las manos.
+EN: He won with the plan, not with his hands.
+PT: Ele venceu com o plano, não com as mãos.
+
+ES: Cuatro veces el mismo error. Cuatro.
+EN: The same mistake four times. Four.
+PT: Quatro vezes o mesmo erro. Quatro.
+
+ES: {0} no ha tenido un plan B.
+EN: {0} had no plan B.
+PT: {0} não teve plano B.
+
+ES: No sé quién es {0}, pero he despertado a mi mujer.
+EN: I don't know who {0} is, but I woke my wife up.
+PT: Não sei quem é {0}, mas acordei minha mulher.
+
+ES: ¿Alguien tiene el vídeo?
+EN: Anyone got the video?
+PT: Alguém tem o vídeo?
+
+ES: Me dijeron que esto era emocionante.
+EN: They told me this was exciting.
+PT: Me disseram que isso era emocionante.
+
+ES: Me he dormido en el segundo.
+EN: I fell asleep in the second.
+PT: Dormi no segundo.
+
+ES: Van a separar las gradas con vallas.
+EN: They're going to split the stands with barriers.
+PT: Vão separar as arquibancadas com grades.
+
+ES: Las dos gradas llevan semanas picándose.
+EN: The two sets of fans have been at it for weeks.
+PT: As duas torcidas se provocam há semanas.
+
+ES: Los suyos y los tuyos van a entrar juntos.
+EN: His fans and yours are walking in together.
+PT: Os dele e os seus vão entrar juntos.
+
+ES: Los tuyos han comprado media grada.
+EN: Your people bought half the stand.
+PT: Os seus compraram metade da arquibancada.
+
+ES: Los suyos son muchos más. Se les va a oír.
+EN: There are far more of his. You'll hear them.
+PT: Os dele são muitos mais. Vão se fazer ouvir.
+
+ES: Los tuyos van. Dicen dónde sentarse.
+EN: Your people are coming. They're telling each other where to sit.
+PT: Os seus vão. Combinam onde sentar.
+
+ES: Quién va, y quién se queda
+EN: Who shows up, and who stays
+PT: Quem vai, e quem fica
+
+ES: La suya
+EN: His
+PT: A dele
+
+ES: La tuya
+EN: Yours
+PT: A sua
+
+ES: Las peñas
+EN: Fan clubs
+PT: As torcidas
+
+ES: Se dice
+EN: Word is
+PT: Dizem
+
+ES: Los que van contigo
+EN: The ones with you
+PT: Quem está com você
+
+ES: Tu peña
+EN: Your fan club
+PT: Sua torcida organizada
+
+ES: Desde {0}. {1}
+EN: Since {0}. {1}
+PT: Desde {0}. {1}
+
+ES: Te siguen
+EN: Follow you
+PT: Te seguem
+
+ES: Irían a verte
+EN: Would come to see you
+PT: Iriam te ver
+
+ES: Fidelidad
+EN: Loyalty
+PT: Fidelidade
+
+ES: Todavía no se han juntado. Se conocen de vista.
+EN: They haven't got together yet. They know each other by sight.
+PT: Ainda não se juntaram. Se conhecem de vista.
+
+ES: Quién hay ahí
+EN: Who's out there
+PT: Quem está aí
+
+ES: Lo que cuentan de ti
+EN: What they tell about you
+PT: O que contam de você
+
+ES: Con otras gradas
+EN: With other fans
+PT: Com outras torcidas
+
+ES: De peleadores
+EN: Fighters
+PT: De lutadores
+
+ES: De países
+EN: Countries
+PT: De países
+
+ES: De promotoras
+EN: Promotions
+PT: De organizações
+
+ES: De gimnasios
+EN: Gyms
+PT: De academias
+
+ES: De un peso
+EN: A weight class
+PT: De uma categoria
+
+ES: Ninguna, de momento.
+EN: None, for now.
+PT: Nenhuma, por enquanto.
+
+ES: Siguen quedando
+EN: They still meet up
+PT: Continuam se reunindo
+
+ES: Nadie firma nada de esto. Unas cosas serán verdad.
+EN: Nobody signs any of this. Some of it will be true.
+PT: Ninguém assina nada disso. Algumas coisas serão verdade.
+
+ES: Esta semana nadie dice nada.
+EN: Nobody's saying anything this week.
+PT: Esta semana ninguém diz nada.
+
+ES: En el aire
+EN: Up in the air
+PT: No ar
+
+ES: Era mentira
+EN: It was false
+PT: Era mentira
+
+ES: Lo que han acertado
+EN: What they got right
+PT: O que acertaram
+
+ES: Quiénes son
+EN: Who they are
+PT: Quem são
+
+ES: Van
+EN: Turnout
+PT: Vão
+
+ES: Son
+EN: They are
+PT: São
+
+ES: Miran
+EN: Look for
+PT: Olham
+
+ES: Aguantan
+EN: Loyalty
+PT: Aguentam
+
+ES: Casi todos peinan canas
+EN: Almost all have gray hair
+PT: Quase todos têm cabelo branco
+
+ES: Padres con sus hijos
+EN: Parents with their kids
+PT: Pais com seus filhos
+
+ES: Casi todos son críos
+EN: Almost all are kids
+PT: Quase todos são garotos
+
+ES: Ya no hay a quién ver, y siguen quedando
+EN: There's nobody left to watch, and they still meet up
+PT: Já não há quem ver, e continuam se reunindo
+
+ES: Se quedaron con cómo era antes
+EN: They stuck with how he used to be
+PT: Ficaram com como ele era antes
+
+ES: Lo que cuentan
+EN: What they tell
+PT: O que contam
+
+ES: Quién te sigue, las peñas y lo que se dice
+EN: Who follows you, the fan clubs and the word around
+PT: Quem te segue, as torcidas e o que se diz

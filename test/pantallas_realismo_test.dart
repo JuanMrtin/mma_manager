@@ -275,6 +275,8 @@ void main() {
     expect(find.textContaining('con estadísticas oficiales'), findsOneWidget);
     await _foto(t, 'realismo_8_carrera');
     await t.scrollUntilVisible(find.text('Rival Fuerte'), -300, scrollable: find.byType(Scrollable).last);
+    await Scrollable.ensureVisible(t.element(find.text('Rival Fuerte')), alignment: 0.5);
+    await t.pump(const Duration(milliseconds: 300));
     await t.tap(find.text('Rival Fuerte'));
     await t.pump(const Duration(milliseconds: 500));
     expect(find.text('GOLPES SIGNIFICATIVOS'), findsOneWidget);
@@ -734,7 +736,11 @@ void main() {
 
     expect(m.candidatosAAhijadoAhora, isNotEmpty);
     await _pestana(t, 'GIMNASIO');
-    await t.scrollUntilVisible(find.text('APADRINAR'), 300, scrollable: find.byType(Scrollable).last);
+    // Puede haber más de una promesa a la vista.
+    for (int i = 0; i < 25 && find.text('APADRINAR').evaluate().isEmpty; i++) {
+      await t.drag(find.byType(Scrollable).last, const Offset(0, -300));
+      await t.pump(const Duration(milliseconds: 100));
+    }
     await _alCentro(t, find.text('APADRINAR').first);
     await t.pump(const Duration(milliseconds: 300));
     await _foto(t, 'tanda5_2_apadrinar');

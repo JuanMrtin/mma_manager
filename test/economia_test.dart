@@ -8,6 +8,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fight_engine.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
@@ -124,6 +125,10 @@ class _Ano {
 
 /// Una carrera de [anos] años. Devuelve las cuentas de cada año cerrado.
 List<_Ano> _carrera(int semilla, int anos) {
+  // Con todo el azar sembrado: sin esto, la misma semilla daba 384.000 o doce
+  // millones, y la prueba fallaba de vez en cuando sin que nada estuviera mal.
+  sembrarAzar(semilla);
+  addTearDown(() => sembrarAzar(null));
   final rng = Random(semilla);
   final m = _nuevaCarrera();
   final int inicio = m.year;

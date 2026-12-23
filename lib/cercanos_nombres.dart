@@ -46,3 +46,13 @@ String zonaDe(String pais) => switch (pais.toLowerCase()) {
     };
 
 NombresDeCasa nombresDeCasa(String pais) => _porZona[zonaDe(pais)]!;
+
+/// Quienes mandan en las promotoras, según su zona (lib/promotoras_de_la_partida.dart).
+const Map<String, List<String>> apellidosDePromotor = {
+  'Europa': ['Brandauer', 'Szalai', 'Novotny', 'Achterberg', 'Lindqvist', 'Bramante', 'Kaczor', 'Vestergaard', 'Ferrand', 'Tarrega'],
+  'Rusia': ['Zhilin', 'Karaev', 'Dovlatov', 'Mirzoyan', 'Bekturov', 'Lazarenko', 'Tsvetkov', 'Sadykov', 'Orlenko'],
+  'Asia': ['Hayasaka', 'Minamoto', 'Kurogane', 'Fujimori', 'Baek', 'Tanaphon', 'Shirogane', 'Okabe', 'Liang'],
+  'América': ['Halloran', 'Whitcomb', 'Beaumont', 'Stokes', 'Mancuso', 'Prescott', 'Villalobos', 'Radcliffe', 'Dunleavy'],
+  'Golfo': ['Al Suwaidi', 'Al Harthy', 'Haddad', 'Nasser', 'Al Marri', 'Khoury'],
+  'África': ['Okonkwo', 'Diallo', 'Okoro', 'Adeyemi', 'Traoré', 'Mensah'],
+};

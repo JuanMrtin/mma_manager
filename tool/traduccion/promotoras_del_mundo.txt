@@ -1,0 +1,877 @@
+# Las promotoras por dentro (lib/promotoras_*.dart)
+
+ES: {0} cierra: {1}. Sus peleadores buscan casa.
+EN: {0} shuts down: {1}. Its fighters are looking for a home.
+PT: {0} fecha: {1}. Seus lutadores procuram casa.
+
+ES: no puede pagar las bolsas
+EN: it can't pay the purses
+PT: não consegue pagar as bolsas
+
+ES: {0} te debía {1}. De una empresa que ya no existe no se cobra.
+EN: {0} owed you {1}. You can't collect from a company that no longer exists.
+PT: {0} te devia {1}. De uma empresa que não existe mais, não se cobra.
+
+ES: Golfo
+EN: Gulf
+PT: Golfo
+
+ES: Bielorrusia
+EN: Belarus
+PT: Belarus
+
+ES: Vietnam
+EN: Vietnam
+PT: Vietnã
+
+ES: Ecuador
+EN: Ecuador
+PT: Equador
+
+ES: Uruguay
+EN: Uruguay
+PT: Uruguai
+
+ES: Puerto Rico
+EN: =
+PT: Porto Rico
+
+ES: Jamaica
+EN: =
+PT: =
+
+ES: Emiratos Árabes
+EN: Arab Emirates
+PT: Emirados Árabes
+
+ES: Baréin
+EN: Bahrain
+PT: Bahrein
+
+ES: Jordania
+EN: Jordan
+PT: Jordânia
+
+ES: Camerún
+EN: Cameroon
+PT: Camarões
+
+ES: Congo
+EN: =
+PT: =
+
+ES: Angola
+EN: =
+PT: =
+
+ES: India
+EN: =
+PT: Índia
+
+ES: Cantera
+EN: Prospects
+PT: Base
+
+ES: Nombres
+EN: Big names
+PT: Nomes
+
+ES: Gente de casa
+EN: Local talent
+PT: Gente da casa
+
+ES: Los mejores
+EN: The best
+PT: Os melhores
+
+ES: Espectáculo
+EN: Spectacle
+PT: Espetáculo
+
+ES: Ficha a chavales antes de que cuesten dinero.
+EN: It signs kids before they cost money.
+PT: Contrata garotos antes que custem caro.
+
+ES: Quiere caras que vendan entradas. Lo demás, luego.
+EN: It wants faces that sell tickets. The rest can wait.
+PT: Quer rostos que vendam ingressos. O resto, depois.
+
+ES: Llena con los de la tierra. Los de fuera vienen a perder.
+EN: It sells out with local fighters. Outsiders come to lose.
+PT: Lota com os da terra. Os de fora vêm para perder.
+
+ES: Quiere a los mejores, aunque no los conozca nadie.
+EN: It wants the best, even if nobody knows them.
+PT: Quer os melhores, mesmo que ninguém os conheça.
+
+ES: Prefiere una guerra perdida a una decisión aburrida.
+EN: It would rather have a lost war than a boring decision.
+PT: Prefere uma guerra perdida a uma decisão chata.
+
+ES: Quien la fundó
+EN: Its founder
+PT: Quem a fundou
+
+ES: Un empresario
+EN: A businessperson
+PT: Um empresário
+
+ES: Una televisión
+EN: A TV network
+PT: Uma emissora de TV
+
+ES: Un fondo de inversión
+EN: An investment fund
+PT: Um fundo de investimento
+
+ES: Le sobra
+EN: Flush
+PT: Está sobrando
+
+ES: Va justa
+EN: Tight
+PT: Está apertada
+
+ES: En las últimas
+EN: On its last legs
+PT: Nas últimas
+
+ES: se quedó sin tele
+EN: it lost its TV deal
+PT: ficou sem TV
+
+ES: tuvo que devolver las entradas de una noche grande
+EN: it had to refund the tickets for a big night
+PT: teve que devolver os ingressos de uma grande noite
+
+ES: le faltan nombres arriba
+EN: it lacks names at the top
+PT: faltam nomes no topo
+
+ES: no llena
+EN: it isn't filling arenas
+PT: não lota
+
+ES: gasta más de lo que entra
+EN: it spends more than it earns
+PT: gasta mais do que entra
+
+ES: está mal llevada
+EN: it's badly run
+PT: está mal administrada
+
+ES: le quitaron a sus figuras
+EN: its stars were taken
+PT: tiraram suas estrelas
+
+ES: creció más de la cuenta
+EN: it grew too fast
+PT: cresceu mais do que devia
+
+ES: está en su mejor momento
+EN: it's at its peak
+PT: está em seu melhor momento
+
+ES: el dueño quiso
+EN: the owner wanted to
+PT: o dono quis
+
+ES: Nunca te has ido
+EN: You never left
+PT: Você nunca saiu
+
+ES: Te fuiste al acabar tu contrato
+EN: You left when your contract ended
+PT: Você saiu ao fim do contrato
+
+ES: Te fuiste dando un portazo
+EN: You left slamming the door
+PT: Você saiu batendo a porta
+
+ES: Te echaron
+EN: They let you go
+PT: Te mandaram embora
+
+ES: Cerró contigo dentro
+EN: It closed with you inside
+PT: Fechou com você dentro
+
+ES: Agota
+EN: Sells out
+PT: Esgota
+
+ES: Llena
+EN: Good crowds
+PT: Lota
+
+ES: Con huecos
+EN: Empty seats
+PT: Com lugares vazios
+
+ES: Medio vacío
+EN: Half empty
+PT: Meio vazio
+
+ES: Eres de la casa. Te preguntan antes de decidir.
+EN: You're family. They ask you before deciding.
+PT: Você é da casa. Perguntam a você antes de decidir.
+
+ES: Están contentos contigo.
+EN: They're happy with you.
+PT: Estão contentes com você.
+
+ES: Cumples y te pagan. Nada más.
+EN: You deliver and they pay. Nothing more.
+PT: Você cumpre e eles pagam. Nada mais.
+
+ES: Te miran de reojo.
+EN: They look at you sideways.
+PT: Te olham de lado.
+
+ES: Cuentan los días que te quedan.
+EN: They're counting the days you have left.
+PT: Contam os dias que te restam.
+
+ES: Tu foto sigue en la pared.
+EN: Your photo is still on the wall.
+PT: Sua foto continua na parede.
+
+ES: Allí te guardan cariño.
+EN: They're still fond of you there.
+PT: Lá ainda têm carinho por você.
+
+ES: Allí eres uno más.
+EN: There you're just one more.
+PT: Lá você é só mais um.
+
+ES: Allí no eres bienvenido.
+EN: You're not welcome there.
+PT: Lá você não é bem-vindo.
+
+ES: Tu nombre no se dice en voz alta.
+EN: Your name isn't said out loud.
+PT: Seu nome não se diz em voz alta.
+
+ES: {0} recorta gastos: {1}.
+EN: {0} is cutting costs: {1}.
+PT: {0} corta gastos: {1}.
+
+ES: {0} se queda sin televisión: nadie renueva por lo que pedía.
+EN: {0} loses its TV deal: nobody renews at its asking price.
+PT: {0} fica sem TV: ninguém renova pelo que pedia.
+
+ES: {0} vuelve a la televisión.
+EN: {0} is back on TV.
+PT: {0} volta à TV.
+
+ES: {0} cambia de manos: la compra {1} y paga las deudas.
+EN: {0} changes hands: {1} buys it and pays its debts.
+PT: {0} muda de mãos: {1} a compra e paga as dívidas.
+
+ES: Un fondo ha comprado {0}. A quien acabe contrato le van a ofrecer el doble.
+EN: A fund has bought {0}. Anyone whose contract ends will be offered double.
+PT: Um fundo comprou {0}. Quem terminar contrato vai receber oferta em dobro.
+
+ES: {0} cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+EN: {0} cancels its big night four days out: the headliner is injured and tickets are refunded.
+PT: {0} cancela sua grande noite a quatro dias: a luta principal cai por lesão e os ingressos são devolvidos.
+
+ES: {0} se lanza a {1}: hará eventos allí los dos próximos años.
+EN: {0} moves into {1}: it will hold events there for the next two years.
+PT: {0} se lança em {1}: fará eventos lá nos próximos dois anos.
+
+ES: {0} hará desde ahora los combates de {1}.
+EN: From now on {0} makes the fights at {1}.
+PT: {0} vai casar as lutas de {1} a partir de agora.
+
+ES: {0} y {1} se dan la mano: sus campeones podrán cruzarse.
+EN: {0} and {1} shake hands: their champions may cross paths.
+PT: {0} e {1} apertam as mãos: seus campeões poderão se enfrentar.
+
+ES: Bolsa aplazada
+EN: Deferred purse
+PT: Bolsa adiada
+
+ES: {0} te debe esta bolsa: {1}. Quedasteis en que la cobrarías dentro de {2} meses.
+EN: {0} owes you this purse: {1}. You agreed to be paid in {2} months.
+PT: {0} te deve esta bolsa: {1}. Combinaram que você receberia em {2} meses.
+
+ES: No llegan a pagarte los {0} este mes. Te piden tres más.
+EN: They can't pay you the {0} this month. They ask for three more.
+PT: Não conseguem te pagar os {0} este mês. Pedem mais três.
+
+ES: Tu parte de la promotora
+EN: Your share of the promotion
+PT: Sua parte da organização
+
+ES: Bolsa atrasada
+EN: Late purse
+PT: Bolsa atrasada
+
+ES: Salieron adelante. Tu parte: {0}.
+EN: They pulled through. Your share: {0}.
+PT: Eles se recuperaram. Sua parte: {0}.
+
+ES: Cobras lo que te debían: {0}.
+EN: You're paid what they owed you: {0}.
+PT: Você recebe o que te deviam: {0}.
+
+ES: Nos diste tu palabra y has firmado con {0}. No hace falta que contestes.
+EN: You gave us your word and signed with {0}. No need to reply.
+PT: Você nos deu sua palavra e assinou com {0}. Não precisa responder.
+
+ES: Vuelves a {0}. Aquí te fuiste con {1}-{2}. {3}
+EN: You're back at {0}. You left here at {1}-{2}. {3}
+PT: Você volta a {0}. Saiu daqui com {1}-{2}. {3}
+
+ES: Nos ha surgido un problema
+EN: We've hit a problem
+PT: Surgiu um problema
+
+ES: {0} cierra la puerta antes de hablar. A {1} no le salen las cuentas: {2}.
+EN: {0} shuts the door before speaking. The numbers don't add up at {1}: {2}.
+PT: {0} fecha a porta antes de falar. As contas de {1} não fecham: {2}.
+
+ES: Te pide pelear igual y cobrar dentro de {0} meses.
+EN: You're asked to fight anyway and get paid in {0} months.
+PT: Pede que você lute mesmo assim e receba em {0} meses.
+
+ES: Peleo. Ya me pagaréis
+EN: I'll fight. Pay me later
+PT: Eu luto. Depois me pagam
+
+ES: Primero el dinero, luego la jaula
+EN: Money first, cage later
+PT: Primeiro o dinheiro, depois a jaula
+
+ES: Te da la mano demasiado rato.
+EN: The handshake lasts too long.
+PT: O aperto de mão dura demais.
+
+ES: Esta bolsa te la quedan a deber. Si cierran antes, no hay a quién llamar.
+EN: They'll owe you this purse. If they close first, there's nobody to call.
+PT: Vão ficar te devendo esta bolsa. Se fecharem antes, não há para quem ligar.
+
+ES: Hace dos llamadas delante de ti. Con la segunda, suda.
+EN: Two phone calls right in front of you. The second one brings sweat.
+PT: Faz duas ligações na sua frente. Na segunda, sua frio.
+
+ES: Cobrarás {0} la misma noche. De quién era ese dinero no te lo dice.
+EN: You'll be paid {0} that same night. Whose money it was, you're not told.
+PT: Você vai receber {0} na mesma noite. De quem era esse dinheiro, não te dizem.
+
+ES: Te paga un cuarto ahora, en un sobre con el membrete de otra empresa.
+EN: You get a quarter now, in an envelope with another company's letterhead.
+PT: Paga um quarto agora, num envelope com o timbre de outra empresa.
+
+ES: El resto, la noche de la pelea.
+EN: The rest, on fight night.
+PT: O resto, na noite da luta.
+
+ES: Un café que no existe
+EN: A coffee that never happened
+PT: Um café que não existe
+
+ES: {0} hace los combates de {1}. Ha venido hasta tu ciudad y ha elegido la mesa del fondo.
+EN: {0} makes the fights at {1}. They came all the way to your city and picked the table at the back.
+PT: {0} casa as lutas de {1}. Veio até a sua cidade e escolheu a mesa do fundo.
+
+ES: Te quiere cuando acabes tu contrato, pero necesita saberlo hoy. {0} no puede enterarse.
+EN: They want you when your contract ends, but need to know today. {0} can't find out.
+PT: Quer você quando seu contrato acabar, mas precisa saber hoje. {0} não pode ficar sabendo.
+
+ES: Darle tu palabra
+EN: Give your word
+PT: Dar sua palavra
+
+ES: Dejar el café a medias
+EN: Leave the coffee half finished
+PT: Deixar o café pela metade
+
+ES: Os dais la mano. Será la primera en llamarte, y pagará más.
+EN: You shake on it. They'll be the first to call, and they'll pay more.
+PT: Vocês apertam as mãos. Será a primeira a ligar, e vai pagar mais.
+
+ES: Al salir, alguien os hace una foto. Por la noche la tiene {0}.
+EN: On the way out, someone takes a photo. By nightfall {0} has it.
+PT: Na saída, alguém tira uma foto. À noite, {0} já a tem.
+
+ES: En {0} no lo sabe nadie. De momento.
+EN: At {0} nobody knows. For now.
+PT: Em {0} ninguém sabe. Por enquanto.
+
+ES: Le dices que ahora no. Paga los dos cafés.
+EN: You say not now. They pay for both coffees.
+PT: Você diz que agora não. Paga os dois cafés.
+
+ES: No se levanta contigo. Se queda mirando la calle.
+EN: They don't get up with you. They stay looking at the street.
+PT: Não se levanta com você. Fica olhando a rua.
+
+ES: Contárselo a los tuyos
+EN: Tell your own promotion
+PT: Contar aos seus
+
+ES: {0} te escucha sin interrumpir y apunta un nombre.
+EN: {0} listens without interrupting and writes down a name.
+PT: {0} te escuta sem interromper e anota um nome.
+
+ES: En {0} ya saben quién se lo contó.
+EN: At {0} they already know who told.
+PT: Em {0} já sabem quem contou.
+
+ES: Los números encima de la mesa
+EN: The numbers on the table
+PT: Os números na mesa
+
+ES: {0} te enseña las cuentas de {1}. Son peores de lo que decían.
+EN: {0} shows you the books at {1}. They're worse than people said.
+PT: {0} te mostra as contas de {1}. São piores do que diziam.
+
+ES: «Si las figuras no bajáis, en un año no hay cinturón que ganar.»
+EN: "If the stars don't take a cut, in a year there'll be no belt to win."
+PT: "Se as estrelas não baixarem, em um ano não haverá cinturão para ganhar."
+
+ES: Bajarte la bolsa un cuarto
+EN: Cut your purse by a quarter
+PT: Baixar sua bolsa em um quarto
+
+ES: Un contrato es un contrato
+EN: A contract is a contract
+PT: Contrato é contrato
+
+ES: Desde hoy, {0} por pelea. Otros dos hacen lo mismo al enterarse.
+EN: From today, {0} per fight. Two others do the same when they hear.
+PT: A partir de hoje, {0} por luta. Outros dois fazem o mesmo ao saber.
+
+ES: La empresa respira. Cuánto, no lo sabe nadie.
+EN: The company can breathe. For how long, nobody knows.
+PT: A empresa respira. Por quanto tempo, ninguém sabe.
+
+ES: Recoge los papeles de uno en uno. «Estás en tu derecho.»
+EN: The papers are gathered up one by one. "You're within your rights."
+PT: Recolhe os papéis um por um. "Está no seu direito."
+
+ES: Esa semana echan a cuatro de la oficina. Uno te llevaba las toallas.
+EN: That week they lay off four people from the office. One of them used to bring your towels.
+PT: Naquela semana demitem quatro do escritório. Um deles levava suas toalhas.
+
+ES: Bajar, a cambio de una parte
+EN: Take the cut, for a share
+PT: Baixar, em troca de uma parte
+
+ES: Desde hoy, {0} por pelea. Y un papel con tu nombre: si en dos años siguen abiertos, {1} para ti.
+EN: From today, {0} per fight. And a paper with your name: if they're still open in two years, {1} for you.
+PT: A partir de hoje, {0} por luta. E um papel com seu nome: se em dois anos continuarem abertos, {1} para você.
+
+ES: Si no, el papel no vale nada.
+EN: If not, the paper is worth nothing.
+PT: Se não, o papel não vale nada.
+
+ES: Tu cara en el aeropuerto
+EN: Your face at the airport
+PT: Seu rosto no aeroporto
+
+ES: {0} quiere abrirse sitio en {1} y allí no la conoce nadie.
+EN: {0} wants to break into {1}, and nobody knows it there.
+PT: {0} quer abrir espaço em {1} e lá ninguém a conhece.
+
+ES: {0} te pide que vayas tú por delante: diez días de entrevistas, mercados y colegios.
+EN: {0} asks you to go ahead of them: ten days of interviews, markets and schools.
+PT: {0} pede que você vá na frente: dez dias de entrevistas, mercados e escolas.
+
+ES: Tengo que entrenar
+EN: I have to train
+PT: Tenho que treinar
+
+ES: Estás en {0}, de promoción
+EN: You're in {0}, promoting
+PT: Você está em {0}, em divulgação
+
+ES: Diez días sin pisar un tatami y con la misma sonrisa.
+EN: Ten days without stepping on a mat, wearing the same smile.
+PT: Dez dias sem pisar num tatame e com o mesmo sorriso.
+
+ES: En {0} ya hay niños que saben decir tu nombre. Lo dicen mal, pero lo dicen.
+EN: In {0} there are now kids who can say your name. They say it wrong, but they say it.
+PT: Em {0} já há crianças que sabem dizer seu nome. Dizem errado, mas dizem.
+
+ES: Mandan a otro. Lo ves en un cartel de cinco metros, con tu sitio.
+EN: They send someone else. You see them on a five-meter poster, in your place.
+PT: Mandam outro. Você o vê num cartaz de cinco metros, no seu lugar.
+
+ES: Tú has hecho diez días buenos de gimnasio.
+EN: You got ten good days in the gym.
+PT: Você teve dez bons dias de academia.
+
+ES: Quien manda ahora no te mira
+EN: The new boss doesn't look at you
+PT: Quem manda agora não olha para você
+
+ES: {0} acaba de llegar a {1} y pasa las fichas de la plantilla como quien tira cartas.
+EN: {0} has just arrived at {1} and flicks through the roster like dealing cards.
+PT: {0} acabou de chegar a {1} e passa as fichas do elenco como quem dá cartas.
+
+ES: {0} Con la tuya se para poco.
+EN: {0} Yours doesn't get much of a look.
+PT: {0} Na sua quase não para.
+
+ES: Pedir que te suelten
+EN: Ask for your release
+PT: Pedir para sair
+
+ES: No discute. Tarda más en encontrar el sello que en decir que sí.
+EN: There's no argument. Finding the stamp takes longer than saying yes.
+PT: Não discute. Demora mais para achar o carimbo do que para dizer sim.
+
+ES: Eres agente libre, sin puesto y sin fecha.
+EN: You're a free agent, with no ranking and no date.
+PT: Você é agente livre, sem posição e sem data.
+
+ES: Le hablas de lo que viene, no de lo que has hecho. Saca tu ficha del montón.
+EN: You talk about what's coming, not what you've done. Your file comes out of the pile.
+PT: Você fala do que vem, não do que já fez. Sua ficha sai da pilha.
+
+ES: «Una noche. Enséñamelo.»
+EN: "One night. Show me."
+PT: "Uma noite. Me mostre."
+
+ES: Asiente a todo. Eso es lo peor.
+EN: Nodding at everything. That's the worst part.
+PT: Concorda com tudo. Isso é o pior.
+
+ES: Pasan las semanas y el teléfono no suena.
+EN: Weeks go by and the phone doesn't ring.
+PT: As semanas passam e o telefone não toca.
+
+ES: Callarte y ganar
+EN: Keep quiet and win
+PT: Ficar calado e vencer
+
+ES: No dices nada. Pegas su foto por dentro de la taquilla.
+EN: You say nothing. You tape their photo inside your locker.
+PT: Você não diz nada. Cola a foto dentro do armário.
+
+ES: El próximo que se cruce contigo no tiene la culpa.
+EN: The next one to cross your path isn't to blame.
+PT: O próximo que cruzar seu caminho não tem culpa.
+
+ES: Una lista en la impresora
+EN: A list in the printer
+PT: Uma lista na impressora
+
+ES: Alguien de {0} se ha dejado una hoja en la impresora del hotel. Son los que van a echar.
+EN: Someone from {0} left a sheet in the hotel printer. It's the people they're going to cut.
+PT: Alguém de {0} esqueceu uma folha na impressora do hotel. São os que vão ser dispensados.
+
+ES: El cuarto nombre es {0}, tu compañero. Desayuna a dos mesas de ti.
+EN: The fourth name is {0}, your teammate. Having breakfast two tables away.
+PT: O quarto nome é {0}, seu companheiro. Toma café a duas mesas de você.
+
+ES: Contárselo a él
+EN: Tell him
+PT: Contar a ele
+
+ES: Le dices a {0} que si va él, vas tú detrás. Tacha el nombre de mala gana.
+EN: You tell {0} that if he goes, you go too. The name gets crossed out, grudgingly.
+PT: Você diz a {0} que, se ele for, você vai atrás. O nome é riscado de má vontade.
+
+ES: {0} no lo sabrá por ti. Se acaba enterando.
+EN: {0} won't hear it from you. He finds out in the end.
+PT: {0} não saberá por você. Acaba descobrindo.
+
+ES: «Tú también tienes contrato», te contesta. Suena a otra cosa.
+EN: "You have a contract too," comes the answer. It sounds like something else.
+PT: "Você também tem contrato", responde. Soa como outra coisa.
+
+ES: Le echan igual. {0} te da un abrazo que dura demasiado.
+EN: They cut him anyway. {0} gives you a hug that lasts too long.
+PT: Ele é dispensado mesmo assim. {0} te dá um abraço que dura demais.
+
+ES: Lee su nombre dos veces y dobla la hoja.
+EN: He reads his name twice and folds the sheet.
+PT: Lê o próprio nome duas vezes e dobra a folha.
+
+ES: Esa tarde ya ha firmado con otra promotora. No le ha dado tiempo a que le echen.
+EN: By that afternoon he's signed with another promotion. They didn't get the chance to cut him.
+PT: Naquela tarde já assinou com outra organização. Não deu tempo de o dispensarem.
+
+ES: Dejar la hoja donde estaba
+EN: Leave the sheet where it was
+PT: Deixar a folha onde estava
+
+ES: Le echan el lunes. El martes sabe que tú viste la lista.
+EN: They cut him on Monday. By Tuesday he knows you saw the list.
+PT: É dispensado na segunda. Na terça sabe que você viu a lista.
+
+ES: No te pide explicaciones. Deja de sentarse contigo.
+EN: He doesn't ask for an explanation. He stops sitting with you.
+PT: Não pede explicações. Deixa de sentar com você.
+
+ES: Le echan el lunes. Te lo cuenta y pones cara de sorpresa.
+EN: They cut him on Monday. He tells you and you look surprised.
+PT: É dispensado na segunda. Te conta e você faz cara de surpresa.
+
+ES: Te sale demasiado bien.
+EN: You're far too good at it.
+PT: Você faz isso bem demais.
+
+ES: otra
+EN: another
+PT: outra
+
+ES: Cierra{0}
+EN: Shuts down{0}
+PT: Fecha{0}
+
+ES: Vuelve con dueños nuevos
+EN: Returns with new owners
+PT: Volta com novos donos
+
+ES: La compra un fondo de inversión{0}
+EN: Bought by an investment fund{0}
+PT: Comprada por um fundo de investimento{0}
+
+ES: Se va el fondo que la compró
+EN: The fund that bought it leaves
+PT: O fundo que a comprou vai embora
+
+ES: {0} se une a {1}{2}
+EN: {0} merges into {1}{2}
+PT: {0} se une a {1}{2}
+
+ES: Se lleva a la gente de {0}
+EN: Poaches people from {0}
+PT: Leva gente de {0}
+
+ES: {0} le quita a {1} y a {2} más
+EN: {0} takes {1} and {2} more
+PT: {0} tira {1} e mais {2}
+
+ES: {0} le quita a {1}
+EN: {0} takes {1}
+PT: {0} tira {1}
+
+ES: Se queda sin televisión
+EN: Loses its TV deal
+PT: Fica sem TV
+
+ES: Cancela una noche grande y devuelve las entradas
+EN: Cancels a big night and refunds the tickets
+PT: Cancela uma grande noite e devolve os ingressos
+
+ES: Vuelve a la televisión
+EN: Back on TV
+PT: Volta à TV
+
+ES: Recorta gastos{0}
+EN: Cuts costs{0}
+PT: Corta gastos{0}
+
+ES: Pide dinero prestado{0}
+EN: Borrows money{0}
+PT: Pede dinheiro emprestado{0}
+
+ES: La compra {0} y paga las deudas{1}
+EN: {0} buys it and pays its debts{1}
+PT: {0} a compra e paga as dívidas{1}
+
+ES: {0} hace los combates
+EN: {0} makes the fights
+PT: {0} casa as lutas
+
+ES: {0} hace los combates · ahora busca: {1}
+EN: {0} makes the fights · now looking for: {1}
+PT: {0} casa as lutas · agora procura: {1}
+
+ES: Se lanza a {0}
+EN: Moves into {0}
+PT: Se lança em {0}
+
+ES: En {0} ya la conocen
+EN: Now they know it in {0}
+PT: Em {0} já a conhecem
+
+ES: Se vuelve de {0} sin llenar
+EN: Comes back from {0} with empty seats
+PT: Volta de {0} sem lotar
+
+ES: Se alía con {0}
+EN: Allies with {0}
+PT: Se alia a {0}
+
+ES: Rompe con {0}
+EN: Breaks with {0}
+PT: Rompe com {0}
+
+ES: Vuelves tú, un año después
+EN: You return, a year later
+PT: Você volta, um ano depois
+
+ES: Vuelves tú, {0} años después
+EN: You return, {0} years later
+PT: Você volta, {0} anos depois
+
+ES: Por dentro
+EN: From the inside
+PT: Por dentro
+
+ES: Quién manda, cómo le va a cada una y por qué
+EN: Who's in charge, how each one is doing and why
+PT: Quem manda, como cada uma está e por quê
+
+ES: Quién manda, cómo le va y lo que recuerda de ti
+EN: Who's in charge, how it's doing and what it remembers about you
+PT: Quem manda, como está e o que lembra de você
+
+ES: Quién manda y cómo le va
+EN: Who's in charge and how it's doing
+PT: Quem manda e como está
+
+ES: Todas
+EN: All
+PT: Todas
+
+ES: Donde peleaste
+EN: Where you fought
+PT: Onde você lutou
+
+ES: Cerradas
+EN: Closed
+PT: Fechadas
+
+ES: Peleas aquí
+EN: You fight here
+PT: Você luta aqui
+
+ES: Cerrada
+EN: Closed
+PT: Fechada
+
+ES: Quién manda
+EN: Who's in charge
+PT: Quem manda
+
+ES: Hace los combates desde {0}
+EN: Making the fights since {0}
+PT: Casa as lutas desde {0}
+
+ES: Los que marcaron época
+EN: The ones who defined an era
+PT: Os que marcaram época
+
+ES: Cómo le va
+EN: How it's doing
+PT: Como está
+
+ES: Público
+EN: Crowd
+PT: Público
+
+ES: Televisión
+EN: TV
+PT: TV
+
+ES: Hasta {0}
+EN: Until {0}
+PT: Até {0}
+
+ES: Sin nadie que la ponga
+EN: Nobody airs it
+PT: Sem ninguém que transmita
+
+ES: El doble de lo normal
+EN: Double the usual
+PT: O dobro do normal
+
+ES: Paga bien
+EN: Pays well
+PT: Paga bem
+
+ES: Está recortando
+EN: Cutting costs
+PT: Está cortando
+
+ES: Fuera
+EN: Abroad
+PT: Fora
+
+ES: Abriéndose sitio en {0}
+EN: Breaking into {0}
+PT: Abrindo espaço em {0}
+
+ES: Lo que se dice: {0}.
+EN: What people say: {0}.
+PT: O que se diz: {0}.
+
+ES: Tú y ella
+EN: You and them
+PT: Você e ela
+
+ES: Tu paso
+EN: Your record
+PT: Sua passagem
+
+ES: victoria
+EN: win
+PT: vitória
+
+ES: victorias
+EN: wins
+PT: vitórias
+
+ES: El final
+EN: The end
+PT: O fim
+
+ES: Tu parte
+EN: Your share
+PT: Sua parte
+
+ES: Te debe
+EN: Owes you
+PT: Te deve
+
+ES: {0}, en {1}
+EN: {0}, in {1}
+PT: {0}, em {1}
+
+ES: Tu palabra
+EN: Your word
+PT: Sua palavra
+
+ES: Te esperan cuando acabes contrato
+EN: They're waiting for your contract to end
+PT: Te esperam quando acabar o contrato
+
+ES: Con las demás
+EN: With the others
+PT: Com as demais
+
+ES: Aliadas
+EN: Allies
+PT: Aliadas
+
+ES: Sus campeones pueden cruzarse
+EN: Their champions may cross paths
+PT: Seus campeões podem se enfrentar
+
+ES: Guerra abierta
+EN: Open war
+PT: Guerra aberta
+
+ES: Se la tienen jurada
+EN: Bad blood
+PT: Rixa antiga
+
+ES: Se quitan a la gente
+EN: They poach each other's people
+PT: Tiram gente uma da outra
+
+ES: Sus campeones
+EN: Their champions
+PT: Seus campeões
+
+ES: VER TODO
+EN: SEE ALL
+PT: VER TUDO

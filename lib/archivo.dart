@@ -13,6 +13,8 @@
 // Se guarda aparte de la partida (SaveGame, 'mma_manager_archivo_v1'). Sin
 // interfaz (test/archivo_test.dart).
 
+import 'dart:collection' show UnmodifiableListView;
+
 enum TipoDeHecho {
   /// Una pelea tuya o de los tuyos: gana el primero (o empate, dato 'r': 'D').
   pelea,
@@ -55,6 +57,16 @@ enum TipoDeHecho {
 
   /// El primero acude al segundo por algo que no viene de ningún hecho anterior.
   contacto,
+
+  /// Algo que le pasa a un gimnasio (dato 'gim'): abre, crece, cierra. Se cuenta
+  /// en lib/gimnasios_de_la_partida.dart.
+  institucion,
+
+  /// Cambia lo que se espera de alguien (dato 'n'), y por qué.
+  proyeccion,
+
+  /// Un reconocimiento que queda: entrar en los Eternos (dato 'muro').
+  honor,
 }
 
 /// Años que se recuerda un hecho según su importancia; los demás, siempre.
@@ -172,7 +184,9 @@ class Archivo {
   /// Hay algo que no se ha guardado.
   bool sucio = false;
 
-  List<Hecho> get hechos => List.unmodifiable(_hechos);
+  /// Se mira, no se copia: con treinta años de mundo son miles, y cada mes se
+  /// recorren varias veces.
+  late final List<Hecho> hechos = UnmodifiableListView(_hechos);
 
   /// El número que llevará el próximo hecho. La partida lo guarda: si se vuelve
   /// atrás (la copia, la segunda oportunidad), lo de después no ha pasado.

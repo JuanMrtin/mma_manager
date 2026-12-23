@@ -201,6 +201,16 @@ extension _Prepelea on _HomeScreenState {
             duelo: m.entrenando && d != null ? '${d[0]}-${d[1]}' : null,
           );
         }),
+        if (m.modoDeGimnasios != Modo.apagado)
+          if (m.dondeEntrena(vivo).casa case final GimnasioVivo g when m.exTecnicoDe(vivo) == null)
+            FilaLinea(
+              key: const Key('gimnasioDelRival'),
+              titulo: g.nombre,
+              detalle: m.ultimaMudanza(vivo).isEmpty ? 'Donde entrena ${rival.name}' : m.ultimaMudanza(vivo),
+              icono: Icons.home_work_outlined,
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => FichaDeGimnasio(manager: m, clave: g.clave))),
+            ),
         const SizedBox(height: 12),
       ] else
         BotonDeAnuncio(
@@ -399,6 +409,16 @@ extension _Prepelea on _HomeScreenState {
             ),
           ]),
         ),
+      if (!s.isKotsFight && lasDosGradas(m, rival) != null)
+        OctaCard(
+          key: const Key('lasDosGradas'),
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+          child: Row(children: [
+            Icon(Icons.flag, size: 20, color: m.picadosCon(rival) >= 35 ? AppColors.danger : AppTheme.skin.ink),
+            const SizedBox(width: 10),
+            Expanded(child: Tx(lasDosGradas(m, rival)!, style: AppTheme.body(size: 12.5))),
+          ]),
+        ),
       if (m.puedesHacerRuedaCaliente)
         BotonDeAnuncio(
           key: const Key('ruedaCaliente'),
@@ -470,7 +490,8 @@ extension _Prepelea on _HomeScreenState {
     return Pressable(
       key: const Key('detallesDelCamp'),
       scale: 0.99,
-      onTap: () => _abrirPrepelea(),
+      // Un torneo no tiene rival que estudiar: se mira el torneo.
+      onTap: () => m.esDiaDeTorneo ? _abrirDeportes() : _abrirPrepelea(),
       child: Container(
         padding: const EdgeInsets.fromLTRB(10, 9, 6, 9),
         decoration: ShapeDecoration(
@@ -482,7 +503,7 @@ extension _Prepelea on _HomeScreenState {
           const SizedBox(width: 8),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Tx('Centro de prepelea', style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
+              Tx(m.esDiaDeTorneo ? 'El torneo' : 'Centro de prepelea', style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
               Tx('${traducir('llegarías')} ${traducir(nombreDeLlegada(l).toLowerCase())} (${m.fatigue.round()}%)',
                   maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 11.5, color: color)),
             ]),

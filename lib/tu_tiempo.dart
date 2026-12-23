@@ -38,11 +38,14 @@ enum QuienLoLleva {
 
 /// Lo que ya está cogido antes de que elijas.
 class Cogidas {
-  final int campamento, marcas, hijos, negocios;
-  const Cogidas({this.campamento = 0, this.marcas = 0, this.hijos = 0, this.negocios = 0});
+  final int campamento, marcas, hijos, negocios, deportes;
 
-  int get total => min(kTardesAlMes - 5, campamento + marcas + hijos + negocios);
-  int get libres => kTardesAlMes - total;
+  /// Las que ganas por no ir en autobús (lib/economia.dart).
+  final int coche;
+  const Cogidas({this.campamento = 0, this.marcas = 0, this.hijos = 0, this.negocios = 0, this.coche = 0, this.deportes = 0});
+
+  int get total => min(kTardesAlMes - 5, campamento + marcas + hijos + negocios + deportes);
+  int get libres => kTardesAlMes - total + coche;
 }
 
 /// Las tardes que se lleva ir a ver a alguien.

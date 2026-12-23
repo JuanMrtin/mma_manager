@@ -67,6 +67,7 @@ import 'tutorial.dart';
 import 'widgets/tutorial_ui.dart';
 import 'widgets/tx.dart';
 import 'traduccion/traducir.dart';
+import 'realismo_screen.dart';
 // ═══════════════════════════════════════════════════════════════════════════
 // SISTEMA DE ANUNCIOS (AdMob)
 //
@@ -2252,8 +2253,18 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         );
     return Padding(
       padding: const EdgeInsets.only(top: 8),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      FilaLinea(
+        key: const Key('abrirRealismo'),
+        titulo: 'Realismo',
+        detalle: tituloDelRealismo(o.realismo),
+        icono: Icons.theaters_outlined,
+        onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => RealismoScreen(config: o.realismo))).then((_) {
+          if (mounted) setState(() {});
+        }),
+      ),
       // Al abrirlas, a la vista.
-      child: AlAparecer(cuando: _verAvanzadas, child: OctaCard(
+      AlAparecer(cuando: _verAvanzadas, child: OctaCard(
         padding: const EdgeInsets.fromLTRB(14, 10, 14, 6),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Pressable(
@@ -2291,6 +2302,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
           ],
         ]),
       )),
+      ]),
     );
   }
 
@@ -2735,6 +2747,8 @@ class FightScreen extends StatefulWidget {
     this.factorLesiones = 1.0,
     this.intensidad = 0,
     this.boxeo = false,
+    this.minutosPorAsalto,
+    this.guantes,
     this.kick = false,
     this.momentosEnVideo = false,
   });
@@ -2759,6 +2773,11 @@ class FightScreen extends StatefulWidget {
   /// Una noche de boxeo: el mismo combate con reglas de boxeo (ver
   /// `FightEngine.boxeo`). Sin plan de derribo.
   final bool boxeo;
+
+  /// Lo que dura un asalto y lo que protegen los guantes, si el deporte tiene
+  /// los suyos (lib/disciplinas.dart).
+  final int? minutosPorAsalto;
+  final double? guantes;
 
   /// Con [boxeo], una noche de kickboxing: con patadas (`FightEngine.kick`).
   final bool kick;
@@ -3019,7 +3038,9 @@ class _FightScreenState extends State<FightScreen>
       ..factorLesiones = widget.factorLesiones
       ..intensidad = widget.intensidad
       ..boxeo = widget.boxeo
-      ..kick = widget.kick;
+      ..kick = widget.kick
+      ..minutosPropios = widget.minutosPorAsalto
+      ..guantesPropios = widget.guantes;
     sfx(Sfx.crowd, volumen: 0.5);
 
     final String? lugar = widget.lugar;
@@ -4897,7 +4918,10 @@ class SettingsScreen extends StatefulWidget {
   /// Guarda y vuelve al menú. Solo dentro de una partida.
   final Future<void> Function()? alSalirAlMenu;
 
-  const SettingsScreen({super.key, this.alCambiarIdioma, this.alRepetirTutorial, this.alSalirAlMenu});
+  /// La partida abierta: su realismo se cambia desde aquí.
+  final Manager? partida;
+
+  const SettingsScreen({super.key, this.alCambiarIdioma, this.alRepetirTutorial, this.alSalirAlMenu, this.partida});
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
@@ -5079,6 +5103,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (widget.partida case final Manager m) ...[
+              AppTheme.sectionHeader('Tu partida'),
+              FilaLinea(
+                key: const Key('abrirRealismo'),
+                titulo: 'Realismo',
+                detalle: tituloDelRealismo(m.opciones.realismo),
+                icono: Icons.tune,
+                onTap: () => Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (_) => RealismoScreen(config: m.opciones.realismo, hoy: (m.year, m.month))))
+                    .then((_) {
+                  if (mounted) setState(() {});
+                }),
+              ),
+            ],
             AppTheme.sectionHeader('Idioma'),
             for (final (codigo, nombre) in _idiomas)
               OctaCard(

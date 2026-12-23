@@ -29,6 +29,19 @@ extension _TabPeleador on _HomeScreenState {
         if (!widget.manager.entrenando && widget.manager.isProfessional) _tarjetaVida(),
         _historial(f),
         _estadisticasCarrera(f),
+        if (m.modoDeDeportes != Modo.apagado && m.isProfessional)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpace.sm),
+            child: FilaLinea(
+              key: const Key('entradaDeportes'),
+              titulo: 'Otros deportes',
+              detalle: m.deportesTocados.isEmpty
+                  ? 'Boxeo, judo, lucha, jiu-jitsu… Fuera de la jaula también se pelea.'
+                  : [for (final x in m.deportesTocados.take(3)) '${traducir(disciplina(x.deporte).nombre)} ${x.record}'].join('  ·  '),
+              icono: Icons.sports_martial_arts,
+              onTap: _abrirDeportes,
+            ),
+          ),
         if (m.victoriasBoxeo + m.derrotasBoxeo + m.empatesBoxeo > 0)
           Padding(
             padding: const EdgeInsets.only(top: AppSpace.sm),
@@ -587,6 +600,16 @@ extension _TabPeleador on _HomeScreenState {
           Tx('${t('chronicCost')}${(f.chronicBurden * 5).clamp(0, 45)}${t('chronicCostTail')}',
               style: AppTheme.body(size: 11, color: AppColors.muted)),
         ],
+        const SizedBox(height: 12),
+        GhostButton(
+          key: const Key('entradaVitrina'),
+          label: 'La vitrina',
+          icon: Icons.workspace_premium,
+          height: 40,
+          color: AppColors.gold,
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => VitrinaScreen(manager: widget.manager, de: widget.manager.idDe(f)))),
+        ),
       ]),
     );
   }

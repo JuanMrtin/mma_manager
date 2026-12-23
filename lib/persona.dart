@@ -35,6 +35,9 @@ class Personas {
   /// El número de alguien del catálogo ('esquina.nombre', 'agente.nombre'...).
   int delCatalogo(String clave) => _catalogo[clave] ??= nuevo();
 
+  /// Quien antes peleaba con el número [id] es ahora [clave]: la misma persona.
+  void esElMismo(String clave, int id) => _catalogo[clave] = id;
+
   /// De quién del catálogo es [id], o null si no es de ninguno.
   String? claveDelCatalogo(int id) {
     for (final e in _catalogo.entries) {

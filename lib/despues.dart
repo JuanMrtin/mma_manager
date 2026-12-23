@@ -220,7 +220,7 @@ String nombreDelEquipo(EquipoDePromotora e) => switch (e) {
 String descripcionDelEquipo(EquipoDePromotora e) => switch (e) {
       EquipoDePromotora.ninguno => 'Montas tú los carteles y lo organizas todo.',
       EquipoDePromotora.matchmaker =>
-        'Propone carteles equilibrados y, si se lo pides, organiza el evento del mes. Las buenas peleas venden algo más.',
+        'Propone carteles equilibrados y, si se lo pides, organiza el evento del mes, renueva y ficha. Las buenas peleas venden algo más.',
       EquipoDePromotora.completo =>
         'Matchmaker, jefe de prensa y productor: elige recinto y promoción, vende más y abarata la producción.',
     };

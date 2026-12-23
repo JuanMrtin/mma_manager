@@ -4,6 +4,8 @@
 // agente, Contactos; el promotor, Despacho; y fuera de la jaula, el Diario y
 // las Cuentas. Las usan el móvil del gimnasio (`home/movil.dart`) y el de los
 // negocios (`despues_screen.dart`).
+import '../representantes_de_la_partida.dart';
+import '../representantes_screen.dart';
 import '../widgets/aviso_movil.dart';
 import 'package:flutter/material.dart';
 

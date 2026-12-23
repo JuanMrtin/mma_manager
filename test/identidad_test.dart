@@ -133,11 +133,14 @@ void main() {
       for (int ano = 0; ano < 5; ano++) {
         final Set<String> ocupados = m.nombresOcupados;
         final Set<Fighter> estaban = {...m.mundo};
+        // Quien viene de otro deporte a la jaula ya tenía nombre: es él. Y el
+        // del que lo dejó sin que nada le nombre, vuelve a estar libre.
+        final Set<String> deportistas = {for (final x in m.losDeportes.mundo.todos) x.nombre};
         m
           ..isRetired = false
           ..currentFighter.age = 27;
         _jugar(m, 12);
-        final nuevos = m.mundo.where((f) => f.creado && f.wins + f.losses == 0 && !estaban.contains(f));
+        final nuevos = m.mundo.where((f) => f.creado && f.wins + f.losses == 0 && !estaban.contains(f) && !deportistas.contains(f.name));
         expect(nuevos, isNotEmpty);
         expect([for (final f in nuevos) if (ocupados.contains(f.name)) f.name], isEmpty, reason: 'año $ano');
       }

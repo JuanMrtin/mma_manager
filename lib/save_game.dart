@@ -21,6 +21,9 @@ import 'fighter_database.dart' show generateDatabase;
 import 'buzon.dart';
 import 'consecuencias.dart';
 import 'manager.dart';
+import 'carrera_deportes.dart';
+import 'deportistas.dart';
+import 'representantes.dart';
 import 'establo.dart';
 import 'entrenador_pro.dart';
 import 'imagen.dart';
@@ -60,6 +63,13 @@ import 'archivo.dart';
 import 'memoria.dart';
 import 'caracter.dart';
 import 'historias.dart';
+import 'gimnasios_de_la_partida.dart';
+import 'gimnasios_del_mundo.dart';
+import 'aficion.dart';
+import 'economia.dart';
+import 'oficios.dart';
+import 'historia_de_la_partida.dart';
+import 'promotoras_del_mundo.dart';
 
 class SaveSummary {
   final String fighterName;
@@ -696,6 +706,7 @@ class SaveGame {
       'niveles': m.nivelesMundo,
       'leyendas': m.leyendasRetiradas.map((l) => l.toRow()).toList(),
       'contender': [for (final c in m.contenderDelMundo) c.toRow()],
+      if (!m.losDeportes.mundo.vacio) 'deportes': m.losDeportes.mundo.toJson(),
     };
   }
 
@@ -784,6 +795,7 @@ class SaveGame {
     // Las partidas anteriores no lo guardaban: se toma el nivel de su mundo actual.
     m.nivelesMundo = ((d['niveles'] as Map?) ?? const {})
         .map((k, v) => MapEntry(k as String, (v as num).toDouble()));
+    m.losDeportes.mundo = MundoDeDeportes.fromJson(d['deportes'])..paisDeCasa = m.paisDelJugador;
     m.leyendasRetiradas
       ..clear()
       ..addAll(((d['leyendas'] as List?) ?? const [])
@@ -895,6 +907,7 @@ class SaveGame {
     'leagueAcronym': m.currentLeague?.acronym,
     'agentContractAgent': m.agentContract?.agent.clave,
     'agentContractMonthsLeft': m.agentContract?.monthsRemaining,
+    if (m.agentContract != null) 'agentContractCobra': m.agentContract!.agent.feePercentage,
     'agentContractMonthsTotal': m.agentContract?.monthsTotal,
     'esquina': m.currentCorner.clave,
     if (m.currentGym != null) 'gimnasioDe': m.currentGym!.clave,
@@ -939,6 +952,11 @@ class SaveGame {
             'reality': m.scheduledFight!.reality,
             'boxeo': m.scheduledFight!.boxeo,
             'kick': m.scheduledFight!.kick,
+            if (m.scheduledFight!.boxeo)
+              'otro': [
+                m.scheduledFight!.deporte, m.scheduledFight!.orgDeporte, m.scheduledFight!.atleta,
+                m.scheduledFight!.tituloDeporte ? 1 : 0, m.scheduledFight!.primaDeporte,
+              ],
             'caraACara': m.scheduledFight!.caraACara,
             'nacional': m.scheduledFight!.nacional,
             'plan': m.scheduledFight!.plan,
@@ -1045,6 +1063,14 @@ class SaveGame {
     if (m.segundaVida != null) 'segundaVida': m.segundaVida!.toJson(),
     'equipoTecnico': {for (final e in m.equipoTecnico.entries) claveDelNombre(e.key): e.value.toJson()},
     'tecnicos': m.tecnicos.toJson(),
+    if (!m.gimnasios.vacio) 'gimnasios': m.gimnasios.toJson(),
+    if (!m.promotoras.vacio) 'promotorasMundo': m.promotoras.toJson(),
+    if (!m.aficion.vacia) 'aficion': m.aficion.toJson(),
+    'bolsillo': m.bolsillo.toJson(),
+    'oficios': m.oficios.toJson(),
+    'historia': m.laHistoria.toJson(),
+    'deportes': m.losDeportes.toJson(),
+    if (!m.representantes.vacio) 'representantes': m.representantes.toJson(),
     'opciones': m.opciones.toJson(),
     'estadoDeLigas': {for (final e in m.estadoDeLigas.entries) e.key: e.value.toJson()},
     'movimientosMercado': [for (final x in m.movimientosDelMercado) x.toJson()],
@@ -1349,6 +1375,8 @@ class SaveGame {
     if (r.stats != null) 'stats': r.stats!.toJson(),
     if (r.segundos > 0) 'seg': r.segundos,
     if (r.nota > 0) 'nota': r.nota,
+    if (r.evento.isNotEmpty) 'ev': r.evento,
+    if (r.lugar.isNotEmpty) 'lu': r.lugar,
   };
 
   // ── Deserialización ──────────────────────────────────────────────────────
@@ -1436,13 +1464,23 @@ class SaveGame {
     final agentName = d['agentContractAgent'] as String?;
     final agentMonthsLeft = d['agentContractMonthsLeft'] as int?;
     final agentMonthsTotal = d['agentContractMonthsTotal'] as int?;
-    final Agent? agent = agenteGuardado(agentName);
+    m.representantes = Representantes.fromJson(d['representantes']);
+    final int? cobra = d['agentContractCobra'] as int?;
+    final Agent? agent = m.representantes.oficinas[agentName]?.comoAgente(cobra: cobra) ?? agenteGuardado(agentName);
     if (agent != null && agentMonthsLeft != null && agentMonthsTotal != null) {
       m.agentContract = AgentContract(agent: agent, monthsRemaining: agentMonthsLeft, monthsTotal: agentMonthsTotal);
     }
 
     m.currentCorner = esquinaGuardada(d['esquina'], d['cornerIdx']);
-    m.currentGym = gimnasioGuardado(d['gimnasioDe'], d['gymIdx']) ?? m.currentGym;
+    m.gimnasios = GimnasiosDelMundo.fromJson(d['gimnasios']);
+    m.promotoras = PromotorasDelMundo.fromJson(d['promotorasMundo']);
+    m.aficion = LaAficion.fromJson(d['aficion']);
+    m.bolsillo = Bolsillo.fromJson(d['bolsillo']);
+    m.oficios = LosOficios.fromJson(d['oficios']);
+    m.laHistoria = LaHistoria.fromJson(d['historia']);
+    // La gente llega con el mundo, antes o después: se respeta la que haya.
+    m.losDeportes = LosDeportes.fromJson(d['deportes'])..mundo = m.losDeportes.mundo;
+    m.currentGym = gimnasioGuardado(d['gimnasioDe'], d['gymIdx']) ?? m.gymPorClave('${d['gimnasioDe']}') ?? m.currentGym;
     final pgName = d['playerGymName'] as String?;
     if (pgName != null) {
       final pg = PlayerGym(name: pgName);
@@ -1834,6 +1872,11 @@ class SaveGame {
         ..reality = sf['reality'] == true
         ..boxeo = sf['boxeo'] == true
         ..kick = sf['kick'] == true
+        ..deporte = '${(sf['otro'] as List?)?.elementAtOrNull(0) ?? ''}'
+        ..orgDeporte = '${(sf['otro'] as List?)?.elementAtOrNull(1) ?? ''}'
+        ..atleta = _i((sf['otro'] as List?)?.elementAtOrNull(2), 0)
+        ..tituloDeporte = (sf['otro'] as List?)?.elementAtOrNull(3) == 1
+        ..primaDeporte = _i((sf['otro'] as List?)?.elementAtOrNull(4), 0)
         ..caraACara = sf['caraACara'] == true
         ..nacional = sf['nacional'] == true
         ..plan = _i(sf['plan'], -1)
@@ -2062,6 +2105,8 @@ class SaveGame {
     stats: EstadisticasPelea.fromJson(d['stats']),
     segundos: _i(d['seg'], 0),
     nota: (d['nota'] as num?)?.toDouble() ?? 0,
+    evento: d['ev'] as String? ?? '',
+    lugar: d['lu'] as String? ?? '',
   );
 }
 

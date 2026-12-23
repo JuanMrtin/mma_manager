@@ -65,7 +65,7 @@ extension EscenasDeCasa on Manager {
     }
 
     final int fans = currentFighter.socialMediaFollowers;
-    final Iterable<Cercano> estan = casa.estan;
+    final Iterable<Cercano> estan = losQueLlaman;
     final bool caiste = currentFighter.history.firstOrNull?.result == 'L';
     switch (t) {
       case TipoDeHistoria.hospital:

@@ -14,9 +14,9 @@ ES: Montas tú los carteles y lo organizas todo.
 EN: You build the cards and organize everything yourself.
 PT: Você monta os cards e organiza tudo.
 
-ES: Propone carteles equilibrados y, si se lo pides, organiza el evento del mes. Las buenas peleas venden algo más.
-EN: Proposes balanced cards and, if you ask, runs the event of the month. Good fights sell a bit more.
-PT: Propõe cards equilibrados e, se você pedir, organiza o evento do mês. Boas lutas vendem um pouco mais.
+ES: Propone carteles equilibrados y, si se lo pides, organiza el evento del mes, renueva y ficha. Las buenas peleas venden algo más.
+EN: Proposes balanced cards and, if you ask, runs the event of the month, renews and signs. Good fights sell a bit more.
+PT: Propõe cards equilibrados e, se você pedir, organiza o evento do mês, renova e contrata. Boas lutas vendem um pouco mais.
 
 ES: Matchmaker, jefe de prensa y productor: elige recinto y promoción, vende más y abarata la producción.
 EN: Matchmaker, press officer and producer: picks venue and promotion, sells more and cuts production costs.

@@ -1,0 +1,552 @@
+// Los otros deportes de combate: qué es cada uno, con qué reglas, en qué
+// categorías y quién lo organiza. Es un registro: un deporte nuevo entra aquí,
+// con sus reglas y sus organizaciones, y el resto del juego lo coge solo.
+//
+//   · Los de pie (boxeo, sin guantes, kickboxing, muay thai) se pelean con el
+//     motor de la jaula puesto en sus reglas (lib/fight_engine.dart).
+//   · Los de tapiz y tatami, con el suyo (lib/tatami.dart), que lee de aquí
+//     cuánto vale cada cosa.
+//   · Nada cuenta en el récord de MMA. Cada deporte lleva el suyo.
+//
+// Todas las organizaciones son inventadas. Sin interfaz
+// (test/tatami_test.dart y test/deportes_partida_test.dart). La partida, en lib/deportes_de_la_partida.dart.
+import 'fighter.dart';
+import 'peso.dart' show limiteKg;
+
+enum Deporte {
+  boxeo, sinGuantes, kickboxing, muayThai, sanda, jiujitsu, sinGi, libre, greco, judo, sambo, combatSambo, karate, taekwondo;
+
+  static Deporte? de(Object? nombre) => values.where((d) => d.name == nombre).firstOrNull;
+}
+
+/// Un deporte se pelea en un ring, una noche y contra uno; o en un tapiz, en un
+/// torneo de un día.
+enum Formato { velada, torneo }
+
+/// Lo que puede pasar en el tapiz y lo que vale.
+class Accion {
+  /// Cómo se cuenta: "un barrido", "una patada a la cabeza".
+  final String que;
+  final int puntos;
+
+  /// Cuánto se ve, frente a las demás.
+  final int veces;
+
+  /// Se acaba el combate.
+  final bool acaba;
+
+  /// Solo desde el suelo, o solo de pie; null, da igual.
+  final bool? enElSuelo;
+
+  /// Deja el combate en el suelo, con quien la hace encima.
+  final bool alSuelo;
+
+  const Accion(this.que, this.puntos, this.veces, {this.acaba = false, this.enElSuelo, this.alSuelo = false});
+}
+
+/// Cómo se deshace un empate.
+enum Desempate { oro, ultimoEnMarcar, primeroEnMarcar, arbitro }
+
+class ReglasDeTapiz {
+  final List<Accion> acciones;
+
+  /// Los periodos y lo que dura cada uno, en segundos.
+  final int periodos, segundos;
+
+  /// Con esta diferencia se acaba. 0, no la hay.
+  final int superioridad;
+
+  /// Cada periodo cuenta por separado y gana quien se lleva más.
+  final bool porPeriodos;
+
+  /// Dos de estas puntuaciones cierran el combate (los dos waza-ari del judo).
+  final int dosDe;
+  final Desempate desempate;
+
+  /// A cuántas amonestaciones estás fuera. 0, no descalifican.
+  final int faltas;
+
+  const ReglasDeTapiz({
+    required this.acciones,
+    this.periodos = 1,
+    required this.segundos,
+    this.superioridad = 0,
+    this.porPeriodos = false,
+    this.dosDe = 0,
+    required this.desempate,
+    this.faltas = 0,
+  });
+}
+
+/// Cómo se pone el motor de la jaula para un deporte de pie.
+class ReglasDeRing {
+  final int asaltos, minutos;
+
+  /// Lo que pega un golpe con esos guantes, frente a los de MMA.
+  final double guantes;
+  final bool patadas;
+  const ReglasDeRing({required this.asaltos, required this.minutos, required this.guantes, required this.patadas});
+}
+
+class Disciplina {
+  final Deporte deporte;
+  final String nombre;
+  final Formato formato;
+
+  /// Cómo se gana, en una o dos frases.
+  final String reglas;
+
+  /// Lo que llevas puesto.
+  final String equipo;
+
+  /// Los límites de peso en kilos; el último, 0: sin límite.
+  final List<double> kilos;
+  final ReglasDeRing? ring;
+  final ReglasDeTapiz? tapiz;
+
+  /// Lo que cuenta de un peleador de MMA, y cuánto (suman 1).
+  final Map<String, double> cuenta;
+
+  /// Cuánto de eso vale el primer día, sin haberlo entrenado.
+  final double traslado;
+
+  /// Lo que se aprende practicándolo que luego sirve en la jaula.
+  final List<String> ensena;
+
+  /// De dónde salen los buenos.
+  final List<String> paises;
+
+  /// La edad a la que se empieza a bajar.
+  final int declive;
+
+  /// Va a los Juegos cada cuatro años.
+  final bool olimpico;
+
+  const Disciplina({
+    required this.deporte,
+    required this.nombre,
+    required this.formato,
+    required this.reglas,
+    required this.equipo,
+    required this.kilos,
+    this.ring,
+    this.tapiz,
+    required this.cuenta,
+    required this.traslado,
+    required this.ensena,
+    required this.paises,
+    this.declive = 32,
+    this.olimpico = false,
+  });
+
+  /// La categoría de quien pelea en [peso] en MMA: la primera en la que cabe.
+  int categoriaPara(String peso) {
+    final double kg = limiteKg(peso);
+    for (int i = 0; i < kilos.length - 1; i++) {
+      if (kg <= kilos[i] + 2.2) return i;
+    }
+    return kilos.length - 1;
+  }
+
+  String nombreDeCategoria(int i) {
+    final int k = i.clamp(0, kilos.length - 1);
+    String n(double x) => x == x.roundToDouble() ? '${x.round()}' : x.toStringAsFixed(1).replaceAll('.', ',');
+    return k == kilos.length - 1 ? '+${n(kilos[k - 1])} kg' : '${n(kilos[k])} kg';
+  }
+
+  /// La base con la que llega alguien de MMA, antes de saber nada del deporte.
+  double baseDe(Fighter f) {
+    double t = 0;
+    for (final e in cuenta.entries) {
+      t += _atributo(f, e.key) * e.value;
+    }
+    return t;
+  }
+}
+
+double _atributo(Fighter f, String k) => switch (k) {
+      'striking' => f.striking,
+      'grappling' => f.grappling,
+      'submissions' => f.submissions,
+      'takedownDefense' => f.takedownDefense,
+      'power' => f.power,
+      'cardio' => f.cardio,
+      'chin' => f.chin,
+      'fightIq' => f.fightIq,
+      _ => f.subSkills[k] ?? f.striking,
+    }
+        .toDouble();
+
+const List<double> _kgBoxeo = [55.3, 59, 63.5, 66.7, 72.6, 79.4, 90.7, 0];
+const List<double> _kgJaula = [56.7, 61.2, 65.8, 70.3, 77.1, 83.9, 93, 0];
+
+const Map<Deporte, Disciplina> kDisciplinas = {
+  Deporte.boxeo: Disciplina(
+    deporte: Deporte.boxeo, nombre: 'Boxeo', formato: Formato.velada, kilos: _kgBoxeo,
+    reglas: 'Solo puños, de la cintura para arriba. Quien cae tiene hasta diez. Tres caídas en un asalto y se acaba.',
+    equipo: 'Guantes de ocho o diez onzas y zapatillas.',
+    ring: ReglasDeRing(asaltos: 12, minutos: 3, guantes: 0.5, patadas: false),
+    cuenta: {kJab: 0.20, kCruzado: 0.18, kGancho: 0.18, kMovimiento: 0.18, 'cardio': 0.10, 'chin': 0.06, 'fightIq': 0.10},
+    traslado: 0.80, ensena: [kJab, kCruzado, kGancho, kMovimiento], declive: 34,
+    paises: ['EE.UU.', 'México', 'Reino Unido', 'Japón', 'Cuba', 'Ucrania', 'Filipinas', 'Puerto Rico'],
+  ),
+  Deporte.sinGuantes: Disciplina(
+    deporte: Deporte.sinGuantes, nombre: 'Boxeo sin guantes', formato: Formato.velada, kilos: _kgJaula,
+    reglas: 'Boxeo con las manos vendadas y nada más. Asaltos de dos minutos. Los cortes deciden más que los jueces.',
+    equipo: 'Vendas hasta el nudillo.',
+    ring: ReglasDeRing(asaltos: 5, minutos: 2, guantes: 0.95, patadas: false),
+    cuenta: {kCruzado: 0.22, kGancho: 0.22, kJab: 0.10, kMovimiento: 0.10, 'chin': 0.18, 'power': 0.12, 'fightIq': 0.06},
+    traslado: 0.90, ensena: [kCruzado, kGancho], declive: 36,
+    paises: ['EE.UU.', 'Reino Unido', 'Polonia', 'México', 'Brasil', 'Cuba'],
+  ),
+  Deporte.kickboxing: Disciplina(
+    deporte: Deporte.kickboxing, nombre: 'Kickboxing', formato: Formato.velada, kilos: [55, 60, 65, 70, 77, 85, 95, 0],
+    reglas: 'Puños, patadas y una rodilla por agarre. Sin codos, sin derribos. Tres asaltos: no hay tiempo de estudiar.',
+    equipo: 'Guantes de ocho o diez onzas, descalzo.',
+    ring: ReglasDeRing(asaltos: 3, minutos: 3, guantes: 0.6, patadas: true),
+    cuenta: {kPatadas: 0.26, kCruzado: 0.16, kGancho: 0.14, kJab: 0.10, kMovimiento: 0.12, 'cardio': 0.08, 'chin': 0.06, 'fightIq': 0.08},
+    traslado: 0.87, ensena: [kPatadas, kCruzado, kMovimiento], declive: 34,
+    paises: ['Países Bajos', 'Marruecos', 'Japón', 'Tailandia', 'Rumanía', 'Turquía', 'Surinam', 'China'],
+  ),
+  Deporte.muayThai: Disciplina(
+    deporte: Deporte.muayThai, nombre: 'Muay thai', formato: Formato.velada, kilos: _kgJaula,
+    reglas: 'Puños, codos, rodillas y patadas, y el agarre vale. Puntúa más lo que desequilibra. Los dos últimos asaltos pesan más que los tres primeros.',
+    equipo: 'Guantes, vendas y el mongkol de tu gimnasio antes de empezar.',
+    ring: ReglasDeRing(asaltos: 5, minutos: 3, guantes: 0.6, patadas: true),
+    cuenta: {kPatadas: 0.28, kClinch: 0.18, kDefClinch: 0.10, kGancho: 0.10, kCruzado: 0.10, 'cardio': 0.10, 'chin': 0.08, 'fightIq': 0.06},
+    traslado: 0.84, ensena: [kPatadas, kClinch, kDefClinch], declive: 32,
+    paises: ['Tailandia', 'Tailandia', 'Tailandia', 'Reino Unido', 'Francia', 'Marruecos', 'España', 'Brasil'],
+  ),
+  Deporte.sanda: Disciplina(
+    deporte: Deporte.sanda, nombre: 'Sanda', formato: Formato.torneo, kilos: [56, 60, 65, 70, 75, 85, 90, 0],
+    reglas: 'Puños, patadas y proyecciones. En el suelo no se pelea. Sacar al otro de la plataforma vale dos. Al mejor de tres asaltos.',
+    equipo: 'Guantes, casco y peto en los torneos.',
+    tapiz: ReglasDeTapiz(
+      periodos: 3, segundos: 120, porPeriodos: true, superioridad: 12, desempate: Desempate.arbitro,
+      acciones: [
+        Accion('una patada al cuerpo', 2, 26), Accion('una patada baja', 1, 20), Accion('un puño limpio', 1, 24),
+        Accion('una proyección agarrando la pierna', 2, 18), Accion('una patada a la cabeza', 2, 7),
+        Accion('un empujón que saca al otro de la plataforma', 2, 5), Accion('una patada lateral que lo tumba', 2, 3, acaba: true),
+      ],
+    ),
+    cuenta: {kPatadas: 0.26, kDerribo: 0.18, kSprawl: 0.14, kCruzado: 0.12, kClinch: 0.12, 'cardio': 0.10, 'fightIq': 0.08},
+    traslado: 0.84, ensena: [kPatadas, kDerribo, kSprawl], declive: 30,
+    paises: ['China', 'China', 'China', 'Vietnam', 'Irán', 'Rusia', 'Turquía'],
+  ),
+  Deporte.jiujitsu: Disciplina(
+    deporte: Deporte.jiujitsu, nombre: 'Jiu-jitsu con kimono', formato: Formato.torneo, kilos: [64, 70, 76, 82.3, 88.3, 94.3, 100.5, 0],
+    reglas: 'Sin golpes. Pasar la guardia vale tres; la montada y la espalda, cuatro. Una sumisión lo acaba todo.',
+    equipo: 'Kimono y el cinturón que te hayas ganado.',
+    tapiz: ReglasDeTapiz(
+      segundos: 600, desempate: Desempate.arbitro, faltas: 4,
+      acciones: [
+        Accion('un derribo', 2, 16, enElSuelo: false, alSuelo: true), Accion('un tirón a guardia y un raspado', 2, 14, enElSuelo: false, alSuelo: true),
+        Accion('un pase de guardia', 3, 20, enElSuelo: true), Accion('un raspado', 2, 20, enElSuelo: true, alSuelo: true),
+        Accion('la montada', 4, 9, enElSuelo: true), Accion('la espalda con los ganchos', 4, 10, enElSuelo: true),
+        Accion('la rodilla en el vientre', 2, 10, enElSuelo: true), Accion('una estrangulación con la solapa', 0, 6, acaba: true, enElSuelo: true),
+        Accion('una llave de brazo', 0, 5, acaba: true, enElSuelo: true),
+      ],
+    ),
+    cuenta: {kGuardWork: 0.22, kControlSuelo: 0.18, kEstrang: 0.16, kLlaves: 0.14, kDefSub: 0.14, kDerribo: 0.06, 'fightIq': 0.10},
+    traslado: 0.76, ensena: [kGuardWork, kEstrang, kDefSub], declive: 34,
+    paises: ['Brasil', 'Brasil', 'Brasil', 'EE.UU.', 'Polonia', 'Noruega', 'Emiratos'],
+  ),
+  Deporte.sinGi: Disciplina(
+    deporte: Deporte.sinGi, nombre: 'Grappling', formato: Formato.torneo, kilos: [66, 77, 88, 99, 0],
+    reglas: 'Sin kimono y sin golpes. La primera mitad no hay puntos: solo vale rendir al otro. Después puntúan el control y la espalda.',
+    equipo: 'Licra y pantalón corto.',
+    tapiz: ReglasDeTapiz(
+      segundos: 600, desempate: Desempate.arbitro,
+      acciones: [
+        Accion('un derribo', 2, 20, enElSuelo: false, alSuelo: true), Accion('un derribo pasando la guardia', 4, 5, enElSuelo: false, alSuelo: true),
+        Accion('un pase de guardia', 3, 18, enElSuelo: true), Accion('un raspado', 2, 18, enElSuelo: true, alSuelo: true),
+        Accion('la espalda con los ganchos', 3, 14, enElSuelo: true), Accion('la montada', 2, 8, enElSuelo: true),
+        Accion('una estrangulación por la espalda', 0, 7, acaba: true, enElSuelo: true), Accion('una llave de talón', 0, 7, acaba: true, enElSuelo: true),
+        Accion('una guillotina', 0, 3, acaba: true),
+      ],
+    ),
+    cuenta: {kControlSuelo: 0.20, kGuardWork: 0.14, kEstrang: 0.18, kLlaves: 0.16, kDefSub: 0.14, kDerribo: 0.10, 'fightIq': 0.08},
+    traslado: 0.90, ensena: [kControlSuelo, kLlaves, kEstrang], declive: 35,
+    paises: ['Brasil', 'EE.UU.', 'EE.UU.', 'Brasil', 'Australia', 'Reino Unido', 'Polonia', 'Canadá'],
+  ),
+  Deporte.libre: Disciplina(
+    deporte: Deporte.libre, nombre: 'Lucha libre olímpica', formato: Formato.torneo, kilos: [57, 61, 65, 70, 74, 86, 97, 0],
+    reglas: 'Gana quien pone la espalda del otro en el tapiz. Si no, a los puntos: con diez de ventaja se acaba. Las piernas valen.',
+    equipo: 'Malla y botas.',
+    tapiz: ReglasDeTapiz(
+      periodos: 2, segundos: 180, superioridad: 10, desempate: Desempate.ultimoEnMarcar,
+      acciones: [
+        Accion('un derribo a una pierna', 2, 26, enElSuelo: false, alSuelo: true), Accion('un derribo a dos piernas', 2, 18, enElSuelo: false, alSuelo: true),
+        Accion('un paso atrás que lo saca del círculo', 1, 18), Accion('un volteo', 2, 22, enElSuelo: true),
+        Accion('una cadena de volteos', 4, 7, enElSuelo: true), Accion('una proyección de cuatro', 4, 5, enElSuelo: false, alSuelo: true),
+        Accion('la espalda pegada al tapiz', 0, 4, acaba: true, enElSuelo: true),
+      ],
+    ),
+    cuenta: {kDerribo: 0.34, kSprawl: 0.24, kControlSuelo: 0.16, 'cardio': 0.12, 'power': 0.06, 'fightIq': 0.08},
+    traslado: 0.74, ensena: [kDerribo, kSprawl, kControlSuelo], declive: 30, olimpico: true,
+    paises: ['EE.UU.', 'Irán', 'Rusia', 'Japón', 'Georgia', 'Azerbaiyán', 'India', 'Uzbekistán'],
+  ),
+  Deporte.greco: Disciplina(
+    deporte: Deporte.greco, nombre: 'Lucha grecorromana', formato: Formato.torneo, kilos: [60, 63, 67, 72, 77, 87, 97, 0],
+    reglas: 'Lucha de cintura para arriba: las piernas no se tocan. Con ocho de ventaja se acaba. Quien no ataca, al suelo.',
+    equipo: 'Malla y botas.',
+    tapiz: ReglasDeTapiz(
+      periodos: 2, segundos: 180, superioridad: 8, desempate: Desempate.ultimoEnMarcar,
+      acciones: [
+        Accion('un derribo con agarre al cuerpo', 2, 22, enElSuelo: false, alSuelo: true), Accion('un empujón que lo saca del círculo', 1, 24),
+        Accion('un punto por pasividad del otro', 1, 16), Accion('un volteo desde el suelo', 2, 24, enElSuelo: true),
+        Accion('un suplex', 4, 8, enElSuelo: false, alSuelo: true), Accion('un suplex de los de cinco', 5, 2, enElSuelo: false, alSuelo: true),
+        Accion('la espalda pegada al tapiz', 0, 4, acaba: true, enElSuelo: true),
+      ],
+    ),
+    cuenta: {kClinch: 0.32, kDefClinch: 0.24, kDerribo: 0.10, kControlSuelo: 0.12, 'power': 0.12, 'cardio': 0.10},
+    traslado: 0.66, ensena: [kClinch, kDefClinch], declive: 31, olimpico: true,
+    paises: ['Irán', 'Armenia', 'Turquía', 'Kirguistán', 'Cuba', 'Hungría', 'Japón', 'Azerbaiyán'],
+  ),
+  Deporte.judo: Disciplina(
+    deporte: Deporte.judo, nombre: 'Judo', formato: Formato.torneo, kilos: [60, 66, 73, 81, 90, 100, 0],
+    reglas: 'Un ippon lo acaba: la espalda contra el suelo, veinte segundos de inmovilización o una rendición. Dos waza-ari valen lo mismo.',
+    equipo: 'Judogi blanco o azul.',
+    tapiz: ReglasDeTapiz(
+      segundos: 240, dosDe: 10, desempate: Desempate.oro, faltas: 3,
+      acciones: [
+        Accion('un uchi-mata', 10, 18, enElSuelo: false, alSuelo: true), Accion('un seoi-nage', 10, 18, enElSuelo: false, alSuelo: true),
+        Accion('un osoto-gari', 10, 12, enElSuelo: false, alSuelo: true), Accion('un barrido', 1, 20, enElSuelo: false, alSuelo: true),
+        Accion('un seoi-nage perfecto', 0, 7, acaba: true, enElSuelo: false), Accion('un uchi-mata de libro', 0, 7, acaba: true, enElSuelo: false),
+        Accion('una inmovilización de veinte segundos', 0, 12, acaba: true, enElSuelo: true), Accion('una inmovilización corta', 10, 16, enElSuelo: true),
+        Accion('una llave de brazo', 0, 6, acaba: true, enElSuelo: true),
+      ],
+    ),
+    cuenta: {kClinch: 0.28, kDefClinch: 0.20, kDerribo: 0.16, kControlSuelo: 0.12, 'cardio': 0.10, 'fightIq': 0.14},
+    traslado: 0.64, ensena: [kClinch, kDefClinch, kDerribo], declive: 30, olimpico: true,
+    paises: ['Japón', 'Francia', 'Georgia', 'Corea del Sur', 'Uzbekistán', 'Azerbaiyán', 'Brasil', 'España'],
+  ),
+  Deporte.sambo: Disciplina(
+    deporte: Deporte.sambo, nombre: 'Sambo', formato: Formato.torneo, kilos: [58, 64, 71, 79, 88, 98, 0],
+    reglas: 'Proyecciones, inmovilizaciones y llaves de pierna. Estrangular está prohibido. Con ocho de ventaja se acaba.',
+    equipo: 'Chaqueta con hombreras, pantalón corto y botas.',
+    tapiz: ReglasDeTapiz(
+      segundos: 300, superioridad: 8, desempate: Desempate.ultimoEnMarcar,
+      acciones: [
+        Accion('una proyección que lo deja de lado', 2, 24, enElSuelo: false, alSuelo: true), Accion('una proyección sobre la espalda', 4, 10, enElSuelo: false, alSuelo: true),
+        Accion('un desequilibrio', 1, 24, enElSuelo: false, alSuelo: true), Accion('una inmovilización de veinte segundos', 4, 14, enElSuelo: true),
+        Accion('una inmovilización corta', 2, 16, enElSuelo: true), Accion('una llave de pierna', 0, 8, acaba: true, enElSuelo: true),
+        Accion('una proyección perfecta, sin caer con él', 0, 4, acaba: true, enElSuelo: false),
+      ],
+    ),
+    cuenta: {kDerribo: 0.22, kClinch: 0.18, kSprawl: 0.14, kControlSuelo: 0.16, kLlaves: 0.16, 'cardio': 0.08, 'fightIq': 0.06},
+    traslado: 0.78, ensena: [kDerribo, kLlaves, kControlSuelo], declive: 31,
+    paises: ['Rusia', 'Rusia', 'Georgia', 'Bielorrusia', 'Kazajistán', 'Uzbekistán', 'Bulgaria', 'Mongolia'],
+  ),
+  Deporte.combatSambo: Disciplina(
+    deporte: Deporte.combatSambo, nombre: 'Combat sambo', formato: Formato.torneo, kilos: [58, 64, 71, 79, 88, 98, 0],
+    reglas: 'Sambo con golpes: puños, codos, rodillas y patadas, y además se puede estrangular. Con ocho de ventaja se acaba.',
+    equipo: 'Chaqueta, casco, guantes abiertos y espinilleras.',
+    tapiz: ReglasDeTapiz(
+      segundos: 300, superioridad: 8, desempate: Desempate.ultimoEnMarcar,
+      acciones: [
+        Accion('una proyección sobre la espalda', 4, 9, enElSuelo: false, alSuelo: true), Accion('un derribo', 2, 24, enElSuelo: false, alSuelo: true),
+        Accion('un golpe que lo tumba', 4, 9, enElSuelo: false), Accion('una combinación limpia', 1, 24, enElSuelo: false),
+        Accion('una inmovilización', 2, 16, enElSuelo: true), Accion('golpes desde arriba', 2, 14, enElSuelo: true),
+        Accion('un golpe del que no se levanta', 0, 5, acaba: true, enElSuelo: false), Accion('una llave de pierna', 0, 5, acaba: true, enElSuelo: true),
+        Accion('una estrangulación', 0, 6, acaba: true, enElSuelo: true),
+      ],
+    ),
+    cuenta: {kDerribo: 0.20, kSprawl: 0.14, kControlSuelo: 0.14, 'striking': 0.22, 'submissions': 0.12, 'power': 0.08, 'chin': 0.05, 'fightIq': 0.05},
+    traslado: 0.93, ensena: [kDerribo, kCruzado, kControlSuelo], declive: 32,
+    paises: ['Rusia', 'Rusia', 'Kazajistán', 'Kirguistán', 'Georgia', 'Bulgaria', 'Uzbekistán', 'Francia'],
+  ),
+  Deporte.karate: Disciplina(
+    deporte: Deporte.karate, nombre: 'Karate', formato: Formato.torneo, kilos: [60, 67, 75, 84, 0],
+    reglas: 'Entrar, marcar y salir. Puño, uno; patada al cuerpo, dos; a la cabeza o derribo con remate, tres. Con ocho de ventaja se acaba. Pegar de verdad está penado.',
+    equipo: 'Karategi, guantillas y espinilleras.',
+    tapiz: ReglasDeTapiz(
+      segundos: 180, superioridad: 8, desempate: Desempate.primeroEnMarcar, faltas: 5,
+      acciones: [
+        Accion('un puño que nadie ve salir', 1, 52), Accion('un puño a la contra', 1, 26), Accion('una patada al cuerpo', 2, 12),
+        Accion('una patada a la cabeza', 3, 6), Accion('un barrido con remate', 3, 4),
+      ],
+    ),
+    cuenta: {kMovimiento: 0.32, kPatadas: 0.22, kCruzado: 0.14, kJab: 0.12, 'fightIq': 0.14, 'cardio': 0.06},
+    traslado: 0.72, ensena: [kMovimiento, kPatadas], declive: 31,
+    paises: ['Japón', 'Turquía', 'Irán', 'Francia', 'Italia', 'Egipto', 'España', 'Azerbaiyán'],
+  ),
+  Deporte.taekwondo: Disciplina(
+    deporte: Deporte.taekwondo, nombre: 'Taekwondo', formato: Formato.torneo, kilos: [58, 68, 80, 0],
+    reglas: 'Patadas al peto y al casco, y los sensores mandan. Al mejor de tres asaltos. Con doce de ventaja, asalto cerrado.',
+    equipo: 'Peto y casco electrónicos.',
+    tapiz: ReglasDeTapiz(
+      periodos: 3, segundos: 120, porPeriodos: true, superioridad: 12, desempate: Desempate.arbitro, faltas: 10,
+      acciones: [
+        Accion('una patada al peto', 2, 48), Accion('una patada a la cabeza', 3, 20), Accion('un puño al peto', 1, 14),
+        Accion('una patada en giro al peto', 4, 12), Accion('una patada en giro a la cabeza', 5, 6),
+      ],
+    ),
+    cuenta: {kPatadas: 0.48, kMovimiento: 0.26, 'cardio': 0.10, 'fightIq': 0.16},
+    traslado: 0.64, ensena: [kPatadas, kMovimiento], declive: 28, olimpico: true,
+    paises: ['Corea del Sur', 'Irán', 'España', 'Reino Unido', 'Uzbekistán', 'Turquía', 'Túnez', 'Italia'],
+  ),
+};
+
+Disciplina disciplina(Deporte d) => kDisciplinas[d]!;
+
+// ── QUIÉN ORGANIZA ──────────────────────────────────────────────────────────
+
+enum NivelDeOrg { local, regional, nacional, internacional, mundial }
+
+const Map<NivelDeOrg, String> kNombreDeNivel = {
+  NivelDeOrg.local: 'Local', NivelDeOrg.regional: 'Regional', NivelDeOrg.nacional: 'Nacional',
+  NivelDeOrg.internacional: 'Internacional', NivelDeOrg.mundial: 'Mundial',
+};
+
+/// Lo que mira cada una antes de llamarte.
+enum Acceso {
+  /// Abierta: pagas la inscripción y entras.
+  abierta,
+
+  /// Lo que hayas hecho en este deporte.
+  deportiva,
+
+  /// La gente que arrastras. El deporte, después.
+  taquilla,
+
+  /// La federación escoge: hay que venir de ganar el escalón de abajo.
+  seleccion,
+}
+
+class OrgDeporte {
+  final String clave;
+  final Deporte deporte;
+  final String nombre;
+  final NivelDeOrg nivel;
+  final Acceso criterio;
+  final String ciudad, pais;
+  final int huso;
+
+  /// Lo que paga a uno de su nivel medio: por combate en las veladas, por el oro
+  /// en los torneos.
+  final int paga;
+
+  /// Los meses en que hay algo. En las veladas, todos.
+  final List<int> meses;
+
+  const OrgDeporte(this.clave, this.deporte, this.nombre, this.nivel, this.criterio, this.ciudad, this.pais, this.huso, this.paga,
+      {this.meses = const []});
+
+  /// Sale gente de tu país: es la tuya.
+  bool get deCasa => nivel.index <= NivelDeOrg.nacional.index;
+
+  /// El nivel medio de quien compite ahí.
+  int get liston => switch (nivel) {
+        NivelDeOrg.local => 46,
+        NivelDeOrg.regional => 55,
+        NivelDeOrg.nacional => 66,
+        NivelDeOrg.internacional => 79,
+        NivelDeOrg.mundial => 88,
+      };
+
+  /// Cuántos por categoría.
+  int get plazas => switch (nivel) {
+        NivelDeOrg.local => 3,
+        NivelDeOrg.regional => 4,
+        NivelDeOrg.nacional => 5,
+        NivelDeOrg.internacional => 6,
+        NivelDeOrg.mundial => 8,
+      };
+
+  int get inscripcion => criterio != Acceso.abierta && criterio != Acceso.seleccion
+      ? 0
+      : switch (nivel) { NivelDeOrg.local => 60, NivelDeOrg.regional => 90, NivelDeOrg.nacional => 150, _ => 0 };
+}
+
+const _l = NivelDeOrg.local, _r = NivelDeOrg.regional, _n = NivelDeOrg.nacional, _i = NivelDeOrg.internacional, _m = NivelDeOrg.mundial;
+const _dep = Acceso.deportiva, _abi = Acceso.abierta, _taq = Acceso.taquilla, _sel = Acceso.seleccion;
+
+/// Las de casa no llevan ciudad: son de donde seas tú.
+const List<OrgDeporte> kOrgsDeDeporte = [
+  // Boxeo
+  OrgDeporte('bx.barrio', Deporte.boxeo, 'Guantes de Barrio', _l, _abi, '', '', 0, 700),
+  OrgDeporte('bx.plata', Deporte.boxeo, 'Cinturón de Plata', _n, _dep, '', '', 0, 6000),
+  OrgDeporte('bx.meridiano', Deporte.boxeo, 'Meridiano Boxing', _i, _dep, 'Mánchester', 'Reino Unido', 0, 60000),
+  OrgDeporte('bx.nopal', Deporte.boxeo, 'Nopal y Cuero', _i, _dep, 'Guadalajara', 'México', -6, 45000),
+  OrgDeporte('bx.consejo', Deporte.boxeo, 'Consejo del Cuadrilátero', _m, _dep, 'Las Vegas', 'EE.UU.', -8, 900000),
+  OrgDeporte('bx.gigantes', Deporte.boxeo, 'Noche de Gigantes', _m, _taq, 'Riad', 'Arabia Saudí', 3, 1800000),
+  // Sin guantes
+  OrgDeporte('sg.nudillo', Deporte.sinGuantes, 'Nudillo Viejo', _r, _abi, '', '', 0, 1200),
+  OrgDeporte('sg.hierro', Deporte.sinGuantes, 'Hierro del Norte', _i, _dep, 'Newcastle', 'Reino Unido', 0, 14000),
+  OrgDeporte('sg.escuela', Deporte.sinGuantes, 'La Vieja Escuela', _m, _taq, 'Denver', 'EE.UU.', -7, 80000),
+  // Kickboxing
+  OrgDeporte('kb.limpio', Deporte.kickboxing, 'Golpe Limpio', _l, _abi, '', '', 0, 500),
+  OrgDeporte('kb.pabellones', Deporte.kickboxing, 'Liga de los Pabellones', _n, _dep, '', '', 0, 3500),
+  OrgDeporte('kb.kaminari', Deporte.kickboxing, 'Kaminari', _i, _dep, 'Tokio', 'Japón', 9, 30000),
+  OrgDeporte('kb.dique', Deporte.kickboxing, 'Dique Seco', _i, _dep, 'Róterdam', 'Países Bajos', 1, 24000),
+  OrgDeporte('kb.vertigo', Deporte.kickboxing, 'Vértigo', _m, _dep, 'Ámsterdam', 'Países Bajos', 1, 180000),
+  // Muay thai
+  OrgDeporte('mt.ocho', Deporte.muayThai, 'Ocho Armas', _l, _abi, '', '', 0, 400),
+  OrgDeporte('mt.templo', Deporte.muayThai, 'Copa del Templo', _n, _dep, '', '', 0, 2500),
+  OrgDeporte('mt.rio', Deporte.muayThai, 'Estadio del Río', _i, _dep, 'Bangkok', 'Tailandia', 7, 9000),
+  OrgDeporte('mt.loto', Deporte.muayThai, 'Loto de Oro', _m, _dep, 'Bangkok', 'Tailandia', 7, 90000),
+  // Sanda
+  OrgDeporte('sd.plataforma', Deporte.sanda, 'Copa de la Plataforma', _n, _abi, '', '', 0, 900, meses: [3, 9]),
+  OrgDeporte('sd.muralla', Deporte.sanda, 'Muralla', _i, _dep, 'Pekín', 'China', 8, 9000, meses: [5, 10]),
+  OrgDeporte('sd.rios', Deporte.sanda, 'Copa de los Cinco Ríos', _m, _sel, 'Cantón', 'China', 8, 30000, meses: [11]),
+  // Jiu-jitsu
+  OrgDeporte('jj.open', Deporte.jiujitsu, 'Open de Jiu-Jitsu', _l, _abi, '', '', 0, 300, meses: [2, 4, 6, 9, 11]),
+  OrgDeporte('jj.nacional', Deporte.jiujitsu, 'Nacional de Jiu-Jitsu', _n, _abi, '', '', 0, 1500, meses: [3, 10]),
+  OrgDeporte('jj.kimono', Deporte.jiujitsu, 'Kimono de Oro', _i, _dep, 'Lisboa', 'Portugal', 0, 9000, meses: [1, 7]),
+  OrgDeporte('jj.mundial', Deporte.jiujitsu, 'Mundial del Tatami', _m, _sel, 'Abu Dabi', 'Emiratos', 4, 40000, meses: [6]),
+  // Grappling
+  OrgDeporte('gr.open', Deporte.sinGi, 'Open sin Kimono', _l, _abi, '', '', 0, 400, meses: [1, 3, 5, 8, 10]),
+  OrgDeporte('gr.nacional', Deporte.sinGi, 'Campeonato Nacional de Grappling', _n, _abi, '', '', 0, 2500, meses: [4, 11]),
+  OrgDeporte('gr.pulso', Deporte.sinGi, 'Pulso', _i, _taq, 'Austin', 'EE.UU.', -6, 30000, meses: [2, 5, 9, 12]),
+  OrgDeporte('gr.mundial', Deporte.sinGi, 'Copa Mundial de Grappling', _m, _sel, 'Las Vegas', 'EE.UU.', -8, 60000, meses: [8]),
+  // Lucha libre
+  OrgDeporte('lb.comarca', Deporte.libre, 'Torneo de las Comarcas', _l, _abi, '', '', 0, 150, meses: [2, 5, 10]),
+  OrgDeporte('lb.nacional', Deporte.libre, 'Nacional de Lucha Libre', _n, _abi, '', '', 0, 900, meses: [3, 12]),
+  OrgDeporte('lb.continental', Deporte.libre, 'Continental de Lucha Libre', _i, _sel, 'Budapest', 'Hungría', 1, 6000, meses: [4]),
+  OrgDeporte('lb.tapiz', Deporte.libre, 'Tapiz Pro', _i, _taq, 'Cleveland', 'EE.UU.', -5, 40000, meses: [2, 6, 11]),
+  OrgDeporte('lb.mundial', Deporte.libre, 'Mundial de Lucha Libre', _m, _sel, 'Belgrado', 'Serbia', 1, 35000, meses: [9]),
+  // Grecorromana
+  OrgDeporte('gc.nacional', Deporte.greco, 'Nacional de Grecorromana', _n, _abi, '', '', 0, 700, meses: [3, 12]),
+  OrgDeporte('gc.continental', Deporte.greco, 'Continental de Grecorromana', _i, _sel, 'Bakú', 'Azerbaiyán', 4, 5000, meses: [4]),
+  OrgDeporte('gc.mundial', Deporte.greco, 'Mundial de Grecorromana', _m, _sel, 'Belgrado', 'Serbia', 1, 30000, meses: [9]),
+  // Judo
+  OrgDeporte('jd.ciudad', Deporte.judo, 'Copa de la Ciudad', _l, _abi, '', '', 0, 100, meses: [2, 6, 11]),
+  OrgDeporte('jd.nacional', Deporte.judo, 'Nacional de Judo', _n, _abi, '', '', 0, 900, meses: [3, 12]),
+  OrgDeporte('jd.circuito', Deporte.judo, 'Circuito del Tatami', _i, _dep, 'París', 'Francia', 1, 6000, meses: [1, 4, 10]),
+  OrgDeporte('jd.mundial', Deporte.judo, 'Mundial de Judo', _m, _sel, 'Tokio', 'Japón', 9, 30000, meses: [6]),
+  // Sambo
+  OrgDeporte('sb.nacional', Deporte.sambo, 'Nacional de Sambo', _n, _abi, '', '', 0, 600, meses: [2, 10]),
+  OrgDeporte('sb.volga', Deporte.sambo, 'Copa del Volga', _i, _dep, 'Kazán', 'Rusia', 3, 6000, meses: [5]),
+  OrgDeporte('sb.mundial', Deporte.sambo, 'Mundial de Sambo', _m, _sel, 'Taskent', 'Uzbekistán', 5, 20000, meses: [11]),
+  // Combat sambo
+  OrgDeporte('cs.nacional', Deporte.combatSambo, 'Nacional de Combat Sambo', _n, _abi, '', '', 0, 700, meses: [2, 10]),
+  OrgDeporte('cs.caucaso', Deporte.combatSambo, 'Copa del Cáucaso', _i, _dep, 'Tiflis', 'Georgia', 4, 8000, meses: [5]),
+  OrgDeporte('cs.mundial', Deporte.combatSambo, 'Mundial de Combat Sambo', _m, _sel, 'Taskent', 'Uzbekistán', 5, 25000, meses: [11]),
+  // Karate
+  OrgDeporte('kr.ciudad', Deporte.karate, 'Trofeo de los Dojos', _l, _abi, '', '', 0, 100, meses: [2, 6, 10]),
+  OrgDeporte('kr.nacional', Deporte.karate, 'Nacional de Karate', _n, _abi, '', '', 0, 800, meses: [4, 12]),
+  OrgDeporte('kr.circuito', Deporte.karate, 'Circuito Kumite', _i, _dep, 'Estambul', 'Turquía', 3, 6000, meses: [1, 5, 9]),
+  OrgDeporte('kr.mundial', Deporte.karate, 'Mundial de Karate', _m, _sel, 'El Cairo', 'Egipto', 2, 22000, meses: [11]),
+  // Taekwondo
+  OrgDeporte('tk.ciudad', Deporte.taekwondo, 'Trofeo de Primavera', _l, _abi, '', '', 0, 100, meses: [3, 10]),
+  OrgDeporte('tk.nacional', Deporte.taekwondo, 'Nacional de Taekwondo', _n, _abi, '', '', 0, 800, meses: [2, 12]),
+  OrgDeporte('tk.circuito', Deporte.taekwondo, 'Circuito del Peto', _i, _dep, 'Roma', 'Italia', 1, 6000, meses: [6, 9]),
+  OrgDeporte('tk.mundial', Deporte.taekwondo, 'Mundial de Taekwondo', _m, _sel, 'Seúl', 'Corea del Sur', 9, 25000, meses: [5]),
+];
+
+final Map<String, OrgDeporte> _porClave = {for (final o in kOrgsDeDeporte) o.clave: o};
+OrgDeporte? orgDeDeporte(String clave) => _porClave[clave];
+List<OrgDeporte> orgsDe(Deporte d) => [for (final o in kOrgsDeDeporte) if (o.deporte == d) o];
+
+/// La de abajo: de donde hay que venir para que te seleccionen.
+OrgDeporte? escalonDeAbajo(OrgDeporte o) {
+  final l = [for (final x in orgsDe(o.deporte)) if (x.nivel.index < o.nivel.index && x.criterio != Acceso.taquilla) x]
+    ..sort((a, b) => b.nivel.index.compareTo(a.nivel.index));
+  return l.firstOrNull;
+}
+
+/// Los Juegos: cada cuatro años, en verano, y solo en los olímpicos.
+const String kLosJuegos = 'Los Juegos';
+const int kMesDeLosJuegos = 7;
+bool hayJuegos(int ano) => ano >= 2028 && ano % 4 == 0;

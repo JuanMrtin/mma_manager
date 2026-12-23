@@ -45,7 +45,8 @@ String rutaDeEscena(Escena escena, Object clave) {
 /// Nombres de mujer que no acaban en a.
 const Set<String> _kNombresDeMujerSinA = {'beatriz', 'carmen', 'raquel', 'isabel', 'pilar', 'ines', 'bea', 'mercedes', 'rocio',
   'amparo', 'remedios', 'asuncion', 'marisol', 'ivonne', 'keiko', 'meilin', 'anong', 'malee', 'harumi', 'siriporn', 'deborah',
-  'maxine', 'harriet', 'colette', 'maureen', 'shirley', //
+  'maxine', 'harriet', 'colette', 'maureen', 'shirley', 'anke', 'heike', 'elke', 'ingrid', 'astrid', 'megan', 'kathleen', 'sinead', 'chloe', 'agnes', 'judith',
+  'ruth', 'helen', 'karen', 'susan', 'denise', 'nicole', 'michelle', 'naomi', 'gwen', 'hiromi', //
 };
 
 /// Y de hombre que sí.

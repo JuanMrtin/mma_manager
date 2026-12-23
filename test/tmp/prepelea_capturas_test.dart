@@ -219,6 +219,8 @@ void main() {
       await _pasos(t);
       expect(find.byKey(const Key('detallesDelCamp')), findsOneWidget);
       // El cartel también lo abre.
+      await t.ensureVisible(find.byType(FightPoster).first);
+      await _pasos(t);
       await t.tap(find.byType(FightPoster).first);
       await _pasos(t);
       expect(find.text('CENTRO DE PREPELEA'), findsOneWidget);

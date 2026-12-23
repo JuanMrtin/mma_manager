@@ -12,7 +12,6 @@
 // (test/fuera_de_casa_test.dart).
 import 'dart:math';
 
-import 'catalogo.dart';
 import 'fighter.dart';
 import 'gym.dart';
 import 'manager.dart';
@@ -22,6 +21,7 @@ import 'reputaciones.dart';
 import 'tecnicos_de_la_partida.dart';
 import 'fuera_de_casa.dart';
 import 'tu_gente.dart';
+import 'gimnasios_de_la_partida.dart';
 
 /// Lo que se mueve el techo por lo que decides: al año y en toda la carrera.
 const int kTechoSubeAlAno = 2, kTechoBajaAlAno = 3;
@@ -339,16 +339,19 @@ extension LoQueDejaCadaDecision on Manager {
 
   Iterable<Racha> get rachasDeHoy => consecuencias.rachas.where((r) => r.hasta > mesDeHoy);
 
-  double _ritmo(bool Function(Racha) cuenta) => rachasDeHoy.isEmpty || !peleasTu
-      ? 1
-      : (1 + rachasDeHoy.where(cuenta).fold(0, (a, r) => a + r.porCiento) / 100).clamp(kRitmoMinimo, kRitmoMaximo);
+  double _ritmo(bool Function(Racha) cuenta, [String? area]) {
+    if (!peleasTu) return 1;
+    final int n = rachasDeHoy.where(cuenta).fold<int>(0, (a, r) => a + r.porCiento) + ritmoDeTuCasa(area);
+    return n == 0 ? 1 : (1 + n / 100).clamp(kRitmoMinimo, kRitmoMaximo);
+  }
 
   /// Lo que multiplica cada sesión, sea de lo que sea.
   double get ritmoDeMejora => _ritmo((r) => r.area.isEmpty);
 
   /// Lo mismo contando lo que solo toca a [clave] (null: el físico).
-  double ritmoDe(String? clave) => _ritmo((r) =>
-      r.area.isEmpty || (clave == null ? r.area == 'fisico' : kSubSkillsByCategory[r.area]?.contains(clave) ?? false));
+  double ritmoDe(String? clave) => _ritmo(
+      (r) => r.area.isEmpty || (clave == null ? r.area == 'fisico' : kSubSkillsByCategory[r.area]?.contains(clave) ?? false),
+      clave == null ? null : kSubSkillsByCategory.entries.where((e) => e.value.contains(clave)).firstOrNull?.key);
 
   /// Lo que se ve en Desarrollo: sin lo que aún no sabes.
   double get ritmoQueSeVe => _ritmo((r) => !r.secreta);
@@ -408,7 +411,7 @@ extension LoQueDejaCadaDecision on Manager {
     final c = consecuencias
       ..viviendoFuera = mesDeHoy + meses
       ..deDondeTeFuiste = antes?.clave ?? '';
-    for (final x in availableGyms) {
+    for (final x in todosLosGimnasios) {
       if (x.region != g.region) c.lejosDeAqui[x.clave] = mesDeHoy + meses;
     }
     irseA(g, conTuEntrenador: false);
@@ -420,7 +423,8 @@ extension LoQueDejaCadaDecision on Manager {
     c
       ..viviendoFuera = 0
       ..lejosDeAqui.clear();
-    final Gym? de = availableGyms.where((g) => g.clave == c.deDondeTeFuiste && sePuedeEntrenarEn(g)).firstOrNull;
+    final Gym? suyo = gymPorClave(c.deDondeTeFuiste);
+    final Gym? de = suyo != null && sePuedeEntrenarEn(suyo) ? suyo : null;
     if (playerGym != null) return null;
     if (de == null) return _aOtroSitio(const []);
     irseA(de, conTuEntrenador: false);
@@ -457,6 +461,7 @@ extension LoQueDejaCadaDecision on Manager {
     if (sf == null || weeksUntilFight() > avances + 7) return '';
     final String rival = sf.opponent.name;
     aplazarPelea(avances - weeksUntilFight() + 8);
+    if (scheduledFight == null) return 'Ese torneo ya no lo haces.\n';
     return 'La pelea contra $rival se retrasa hasta que puedas.\n';
   }
 
@@ -478,14 +483,15 @@ extension LoQueDejaCadaDecision on Manager {
 
   // ── Los gimnasios ─────────────────────────────────────────────────────────
 
-  bool estaCerrado(Gym g) => consecuencias.cerrados.contains(g.clave);
+  bool estaCerrado(Gym g) =>
+      consecuencias.cerrados.contains(g.clave) || (gimnasioPorClave(g.clave)?.abierto == false);
   bool teVetan(Gym g) => (consecuencias.vetado[g.clave] ?? 0) > mesDeHoy;
   bool quedaLejos(Gym g) => (consecuencias.lejosDeAqui[g.clave] ?? 0) > mesDeHoy;
   bool sePuedeEntrenarEn(Gym g) => !estaCerrado(g) && !teVetan(g) && !quedaLejos(g);
 
   /// Los que te abren la puerta hoy.
   List<Gym> get gimnasiosAbiertos => [
-        for (final g in availableGyms)
+        for (final g in todosLosGimnasios)
           if (sePuedeEntrenarEn(g) && (currentFighter.reputation >= g.minReputation || g.clave == currentGym?.clave)) g,
       ];
 
@@ -554,7 +560,10 @@ extension LoQueDejaCadaDecision on Manager {
       ..cerrados.add(g.clave)
       ..sinCuota.remove(g.clave)
       ..cuota.remove(g.clave);
-    return playerGym == null && currentGym?.clave == g.clave ? _aOtroSitio(con) : null;
+    final Gym? otro = playerGym == null && currentGym?.clave == g.clave ? _aOtroSitio(con) : null;
+    // Y se cierra para todos los que entrenaban allí.
+    tuGimnasioCierra(g);
+    return otro;
   }
 
   /// No te dejan volver a [g] en [meses]. Si entrenabas ahí, te vas a otro.
@@ -633,7 +642,9 @@ extension LoQueDejaCadaDecision on Manager {
 
   /// Rompes con tu agente, y no vuelve a llamarte.
   void romperConElAgente() {
-    final String clave = claveDelNombre(currentAgent.name);
+    final String clave = currentAgent.clave;
+    // Rompes con causa: no se paga nada.
+    representantes.tuya?.multa = false;
     fireAgent();
     consecuencias.agentesFuera.add(clave);
   }

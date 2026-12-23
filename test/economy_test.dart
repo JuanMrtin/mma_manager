@@ -17,6 +17,7 @@
 //     queda libre y no puede recibir ofertas de ligas mejores por muchas
 //     victorias que acumule.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
@@ -144,6 +145,9 @@ void main() {
 
       for (int r = 0; r < carreras; r++) {
         for (final firma in [true, false]) {
+          // La misma suerte para los dos: solo cambia firmar o no.
+          sembrarAzar(r + 1);
+          addTearDown(() => sembrarAzar(null));
           final m = Manager(name: 'P', currentFighter: _probado())
             ..initGlobalFighters(generateDatabase())
             ..isProfessional = true;
@@ -166,10 +170,15 @@ void main() {
             }
             m.advanceWeek();
           }
+          // Lo que dan y quitan los sucesos es suerte (salen otros en cuanto
+          // cambia una firma), y no es lo que se mide.
+          final int saldo = m.money -
+              (m.cuentasDeLaCarrera['Eventos'] ?? 0) -
+              (m.cuentasDeLaCarrera['Sparrings de fuera'] ?? 0);
           if (firma) {
-            conFirmar += m.money;
+            conFirmar += saldo;
           } else {
-            sinFirmar += m.money;
+            sinFirmar += saldo;
           }
         }
       }

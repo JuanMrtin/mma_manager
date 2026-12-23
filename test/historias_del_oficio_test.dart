@@ -203,24 +203,18 @@ void main() {
   });
 
   test('lo que decides se nota en lo que mejoras', () async {
-    final m = await abrir();
-    // El mismo día y la misma gente las tres veces: con otros compañeros se
-    // aprende distinto, y aquí solo se mira el ritmo.
-    preparar(m, TipoDeHistoria.estancado, 1);
-    final (int, int, List<String>) dia = (m.month, m.year, [...m.companeros]);
-    int mejora(int ritmo) {
+    // Cada medida, en su partida recién abierta y con el mismo azar: si no, lo
+    // que pasó en la anterior (la gente, el técnico) también cuenta.
+    Future<int> mejora(int ritmo) async {
       sembrarAzar(8);
+      final m = await abrir();
       preparar(m, TipoDeHistoria.estancado, 1);
-      m
-        ..month = dia.$1
-        ..year = dia.$2
-        ..companeros = [...dia.$3];
       m.olvidarSparrings();
-      sembrarAzar(8);
       if (ritmo != 0) m.cambiarElRitmo(ritmo, 12, 'x');
       final f = m.currentFighter;
       final Map<String, int> suyas = {for (final k in f.subSkills.keys) k: 62};
       final int mes = m.month, ano = m.year;
+      final List<String> gente = [...m.companeros];
       int puntos = 0;
       for (int i = 0; i < 1500; i++) {
         f.subSkills = {...suyas};
@@ -230,7 +224,9 @@ void main() {
           ..year = ano
           ..fatigue = 10
           ..injuredWeeks = 0
-          ..trainSubSkills([kJab, kDerribo]);
+          ..companeros = [...gente]
+          ..trainSubSkills([kJab, kDerribo])
+          ..pendingEvent = null;
         for (final e in f.subSkills.entries) {
           puntos += e.value - (suyas[e.key] ?? e.value);
         }
@@ -238,7 +234,7 @@ void main() {
       return puntos;
     }
 
-    final int normal = mejora(0), bien = mejora(20), mal = mejora(-18);
+    final int normal = await mejora(0), bien = await mejora(20), mal = await mejora(-18);
     // ignore: avoid_print
     print('puntos en 1.500 sesiones: a buen ritmo $bien, normal $normal, estancado $mal');
     expect(bien, greaterThan(normal * 1.08));

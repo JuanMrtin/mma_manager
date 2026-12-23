@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mma_manager/atletas_banco.dart';
 import 'package:mma_manager/app_lang.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
@@ -51,7 +52,9 @@ void main() {
     final p = _real();
     final reales = {for (final f in p.peleadores) f.nombre!};
     expect(nombres.where(reales.contains), isEmpty, reason: 'ni un nombre real en el juego');
-    expect({for (final f in p.peleadores) f.id}, nombres.toSet(), reason: 'el paquete cubre a todos');
+    final atletas = {for (final l in kAtletasDeSalida.values) for (final a in l) a.split('|').first};
+    expect(atletas.where(reales.contains), isEmpty, reason: 'ni un nombre real en los otros deportes');
+    expect({for (final f in p.peleadores) f.id}, {...nombres, ...atletas}, reason: 'el paquete cubre a todos');
     expect(reales.length, p.peleadores.length, reason: 'sin reales repetidos');
     for (final n in ['Ilia Topuria', 'Islam Makhachev', 'Tom Aspinall', 'Alexander Volkanovski']) {
       expect(nombres, isNot(contains(n)));

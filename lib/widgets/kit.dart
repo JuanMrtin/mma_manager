@@ -840,7 +840,11 @@ class PanelCard extends StatelessWidget {
                         style: AppTheme.label(size: 10)),
                   ),
                 ],
-                if (trailing != null) ...[const SizedBox(width: 8), trailing!],
+                // Lo de la derecha se queda con lo suyo y nunca empuja fuera.
+                if (trailing != null) ...[
+                  const SizedBox(width: 8),
+                  ConstrainedBox(constraints: const BoxConstraints(maxWidth: 190), child: trailing!),
+                ],
               ]),
               ),
             ),
@@ -2299,3 +2303,17 @@ const Map<String, (double, double, double, double)> _tintaDeOswald = {
   'Ô': (0.095, 0.695, -0.190, 0.900), 'Ã': (0.020, 0.695, -0.165, 0.885), 'Õ': (0.095, 0.710, -0.165, 0.900), 'Ł': (0.065, 0.490, 0.075, 0.885),
   'Š': (0.090, 0.690, -0.175, 0.900), 'Ž': (0.030, 0.650, -0.175, 0.885), 'Č': (0.095, 0.720, -0.175, 0.900),
 };
+
+/// Lo que te dice alguien de los tuyos ante una decisión: una voz, no la
+/// respuesta buena.
+class LineaDeConsejo extends StatelessWidget {
+  final String texto;
+  const LineaDeConsejo(this.texto) : super(key: const Key('consejo'));
+
+  @override
+  Widget build(BuildContext context) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Padding(padding: EdgeInsets.only(top: 1), child: Icon(Icons.forum_outlined, size: 16, color: AppColors.gold)),
+        const SizedBox(width: 8),
+        Expanded(child: Tx(texto, style: AppTheme.body(size: 12.5, color: AppColors.gold, height: 1.4))),
+      ]);
+}

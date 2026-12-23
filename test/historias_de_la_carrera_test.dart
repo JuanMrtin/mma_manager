@@ -57,7 +57,7 @@ void main() {
   test('todas nacen de su situación, siguen y se cierran, y lo que dicen pasa', () async {
     sembrarAzar(4);
     final m = await abrir();
-    expect(_tipos.length, 52);
+    expect(_tipos.length, 56);
     final Map<TipoDeHistoria, Set<String>> titulos = {for (final t in _tipos) t: {}};
     final Set<String> sin = {}, sinEfecto = {}, mal = {};
     final Map<String, String> noSale = {};

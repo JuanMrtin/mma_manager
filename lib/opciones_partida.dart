@@ -81,7 +81,8 @@ class OpcionesDePartida {
   /// Si es la partida de siempre: así no hace falta enseñar nada.
   bool get porDefecto =>
       mercadoVivo && lesiones == Grado.normal && eventos == Grado.normal && economia == Grado.normal && tentaciones &&
-      !carreraLarga;
+      !carreraLarga &&
+      realismo.perfil == Perfil.equilibrada;
 
   Map<String, dynamic> toJson() => {
         'mercado': mercadoVivo,

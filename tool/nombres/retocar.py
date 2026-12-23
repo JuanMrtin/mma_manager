@@ -397,6 +397,14 @@ def muestra(n=60):
         print(f"{f['real']:34} {f['retocado']}")
 
 
+def atletas(ya):
+    """Los de los otros deportes (tool/deportes/retocados.tsv), si no están ya."""
+    ruta = os.path.join('tool', 'deportes', 'retocados.tsv')
+    with open(ruta, encoding='utf-8') as f:
+        pares = [l.rstrip('\n').split('\t') for l in f][1:]
+    return [{'id': b, 'name': a} for a, b in sorted(pares, key=lambda p: p[1]) if b not in ya]
+
+
 def paquete(filas):
     os.makedirs(os.path.dirname(PAQUETE), exist_ok=True)
     p = {
@@ -413,7 +421,7 @@ def paquete(filas):
             {'id': f['retocado'], 'name': f['real'],
              **({'nickname': f['apodo_real']} if f['apodo_real'] != f['apodo_retocado'] else {})}
             for f in sorted(filas, key=lambda f: f['retocado'])
-        ],
+        ] + atletas({f['retocado'] for f in filas}),
         'leagues': [{'id': k, 'name': n, 'acronym': s} for k, (n, s) in LIGAS_REALES.items()],
     }
     with open(PAQUETE, 'w', encoding='utf-8', newline='\n') as o:

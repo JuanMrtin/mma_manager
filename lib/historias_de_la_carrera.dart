@@ -29,7 +29,7 @@ extension EscenasDeLaCarrera on Manager {
     (Fighter?, int, Hecho?)? deCasa(bool Function(Cercano) vale) {
       if (!conVida) return null;
       asegurarLosTuyos();
-      final l = [for (final c in casa.estan) if (vale(c) && libre(idDeCercano(c))) c];
+      final l = [for (final c in losQueLlaman) if (vale(c) && libre(idDeCercano(c))) c];
       return l.isEmpty ? null : (null, idDeCercano(l[r.nextInt(l.length)]), null);
     }
 
@@ -194,6 +194,8 @@ extension EscenasDeLaCarrera on Manager {
         return sf != null || f.age < 35 || peleas < 12 ? null : uno(equipo);
       case TipoDeHistoria.letraPequena:
         return f.winStreak < 3 || f.socialMediaFollowers < 20000 || consecuencias.unicaMarca != null ? null : uno(equipo);
+      case TipoDeHistoria.soloUnHueco || TipoDeHistoria.elCuaderno || TipoDeHistoria.elGuion || TipoDeHistoria.seMarcha:
+        return _candidatoDeMetas(t, uno);
       default:
         return _candidatoDeLoQueVuelve(t, uno, golpeo, lucha);
     }
@@ -292,6 +294,11 @@ extension EscenasDeLaCarrera on Manager {
     if (!ya && h.tipo.conAlguien && !h.tipo.conTuRival && scheduledFight?.opponent.name == el) return _cerrar(h);
     if (h.tipo.conTuEntrenador && !ya && entrenadorPrincipal?.nombre != el) return _cerrar(h);
     return switch (h.tipo) {
+      TipoDeHistoria.soloUnHueco ||
+      TipoDeHistoria.elCuaderno ||
+      TipoDeHistoria.elGuion ||
+      TipoDeHistoria.seMarcha =>
+        _escenaDeMetas(h, el, f!, ya, via, v),
       TipoDeHistoria.entrenadorDuro => ya ? _duroDespues(h, el, via, v) : _duro(h, el),
       TipoDeHistoria.teSupera => ya ? _teSuperaDespues(h, f!, via, v) : _teSupera(h, f!),
       TipoDeHistoria.luchaFloja => ya ? _luchaFlojaDespues(h, el, via) : _luchaFloja(h, el),
@@ -717,7 +724,7 @@ extension EscenasDeLaCarrera on Manager {
       },
       (_) {
         consecuencias.viviendoFuera = mesDeHoy + 14;
-        for (final x in availableGyms) {
+        for (final x in todosLosGimnasios) {
           if (x.region != alli.region) consecuencias.lejosDeAqui[x.clave] = mesDeHoy + 14;
         }
         dejarDePagar(LoQueDejaCadaDecision.kVivirFuera);
@@ -925,7 +932,7 @@ extension EscenasDeLaCarrera on Manager {
         },
       );
     }
-    final Gym? antes = availableGyms.where((g) => g.clave == l[0]).firstOrNull;
+    final Gym? antes = gymPorClave(l[0]);
     if (antes == null || playerGym != null || currentGym?.clave == antes.clave || !sePuedeEntrenarEn(antes)) return _cerrar(h);
     return RandomEvent(
       'Llama ${l[1]}',
@@ -995,7 +1002,7 @@ extension EscenasDeLaCarrera on Manager {
 
   _Escena _nidoDespues(Historia h, Fighter f, int via, bool v) {
     final List<String> l = (consecuencias.deQue[h.tipo.name] ?? '').split('>');
-    Gym? de(int i) => l.length != 2 ? null : availableGyms.where((g) => g.clave == l[i]).firstOrNull;
+    Gym? de(int i) => l.length != 2 ? null : gymPorClave(l[i]);
     final Gym? antes = de(0), otro = de(1);
     if (antes == null || otro == null || playerGym != null) return _cerrar(h);
     if (via == 0) {

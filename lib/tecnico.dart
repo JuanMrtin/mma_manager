@@ -32,8 +32,8 @@ class Tecnico {
   final FormaDeHablar habla;
 
   /// Lo que sabe enseñar y lo que suena su nombre, de 0 a 100.
-  final int ensena;
-  final int fama;
+  int ensena;
+  int fama;
 
   /// Lo que lleva encima ya te lo ha contado.
   bool contado;
@@ -115,6 +115,9 @@ Tecnico crearTecnico(
   bool joven = false,
   int masEnsena = 0,
   int masFama = 0,
+  String? llamado,
+  Pasado? siendo,
+  int? edadHoy,
 }) {
   // Uno de cada cuatro no es de allí.
   final List<String> zonas = _gente.keys.toList();
@@ -125,10 +128,13 @@ Tecnico crearTecnico(
     nombre = '${nombres[r.nextInt(nombres.length)]} ${apellidos[r.nextInt(apellidos.length)]}';
     if (!ocupado(nombre)) break;
   }
-  final Pasado pasado = joven
+  if (llamado != null) nombre = llamado;
+  final Pasado sale = joven
       ? const [Pasado.nuncaPeleo, Pasado.lesion, Pasado.instituto, Pasado.familia][r.nextInt(4)]
       : Pasado.values[r.nextInt(Pasado.values.length)];
-  final int edad = joven ? 29 + r.nextInt(8) : 38 + r.nextInt(16) + r.nextInt(14);
+  final Pasado pasado = siendo ?? sale;
+  final int suEdad = joven ? 29 + r.nextInt(8) : 38 + r.nextInt(16) + r.nextInt(14);
+  final int edad = edadHoy ?? suEdad;
   final List<LoQueLleva> puede = [
     for (final x in LoQueLleva.values)
       if (x != LoQueLleva.cuerpo || edad >= 50)

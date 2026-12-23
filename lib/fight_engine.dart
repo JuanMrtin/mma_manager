@@ -556,10 +556,15 @@ class FightEngine {
   bool get soloPunos => _soloPunos;
 
   /// Minutos de cada asalto: cinco en MMA, tres en boxeo.
-  int get minutosPorAsalto => boxeo ? 3 : 5;
+  int get minutosPorAsalto => minutosPropios ?? (boxeo ? 3 : 5);
+
+  /// Los otros deportes traen los suyos (lib/disciplinas.dart): sin guantes, el
+  /// asalto es de dos minutos.
+  int? minutosPropios;
+  double? guantesPropios;
 
   /// Lo que pega un golpe con guantes de boxeo frente a los de MMA.
-  double get _guantes => kick ? 0.6 : (boxeo ? 0.5 : 1.0);
+  double get _guantes => guantesPropios ?? (kick ? 0.6 : (boxeo ? 0.5 : 1.0));
 
   /// Caídas de cada uno en el asalto de ahora (boxeo: la de tres, TKO).
   int _caidasAsaltoA = 0;

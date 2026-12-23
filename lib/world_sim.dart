@@ -24,6 +24,7 @@ import 'pelea_rapida.dart';
 import 'fighter.dart';
 import 'prospectos.dart';
 import 'league.dart';
+import 'mercado.dart' show prestigioDeFabrica;
 import 'name_pools.dart';
 
 /// Etiquetas de la base de datos que forman cada liga. La primera es la que se
@@ -184,6 +185,12 @@ const int kPrestigioPeleasSemanales = 20;
 /// Por debajo de este prestigio están las ligas regionales: las únicas donde
 /// debutan promesas. A Oktagen, KSV, la ACL o la UFA se llega subiendo.
 const int kPrestigioLigaDeEntrada = 48;
+
+/// Si [l] es de las ligas donde se empieza, por lo que es de fábrica: una
+/// regional que se hace fuerte absorbiendo a otra sigue dando debuts. Con el
+/// prestigio del momento, al pasar de 48 dejaba de debutar gente en ella y no
+/// la cubría nadie (visto a treinta años: de 2.180 peleadores a 1.720).
+bool esLigaDeEntrada(League l) => prestigioDeFabrica(l) < kPrestigioLigaDeEntrada;
 
 /// Una promesa recién llegada a [liga], unos puntos por debajo de su nivel y
 /// con margen para crecer. Lo que decide si acabará arriba es `potentialCap`.
@@ -952,6 +959,11 @@ BalanceAnual simularAno({
   Map<String, int> rangosReservados = const {},
   Map<String, double>? nivelesBase,
   int ano = 0,
+  // Lo que cada promotora ve en alguien, y lo que puede gastarse (1: lo suyo).
+  double Function(League, Fighter)? gusto,
+  Map<String, double> bolsillo = const {},
+  // Los que ya habían decidido dejarlo este año, y alguien lo contó.
+  Set<int> loDejan = const {},
 }) {
   final balance = BalanceAnual();
   final Set<String> usados = {
@@ -1011,7 +1023,7 @@ BalanceAnual simularAno({
           liga: nombreLiga[a] ?? '',
           ano: ano);
     }
-    if (!atados.contains(f.name) && rng.nextDouble() < probabilidadRetiro(f, mediaLiga: m)) {
+    if (!atados.contains(f.name) && (rng.nextDouble() < probabilidadRetiro(f, mediaLiga: m) || loDejan.contains(f.id))) {
       retirados.add(f);
     }
   }
@@ -1276,10 +1288,11 @@ BalanceAnual simularAno({
       // (retiradas, cortes, bajadas) lo reponen fichando. La UFC de verdad
       // ficha más de cien peleadores al año; con siete por peso la UFA pasaba
       // de 664 a 315 en veinte años.
-      final int tope = liga.prestige < kPrestigioLigaDeEntrada
+      final int tope = esLigaDeEntrada(liga)
           ? max(5, objetivos[clave]! ~/ 12)
           : max(esUfa ? 12 : 8, objetivos[clave]! ~/ 6);
-      final int huecos = (objetivos[clave]! - (cuenta[clave] ?? 0)).clamp(0, tope);
+      final double puede = bolsillo[liga.acronym] ?? 1;
+      final int huecos = (objetivos[clave]! - (cuenta[clave] ?? 0)).clamp(0, max(3, (tope * puede).round()));
 
       // Se ficha de los cuatro escalones de debajo; las grandes, de cualquier
       // liga con nombre. Nadie salta de la liga de debut a la élite.
@@ -1289,13 +1302,13 @@ BalanceAnual simularAno({
       // internacional ficha al campeón y al top 5 de cualquier regional, aunque
       // esté lejos en la escalera: sin eso WOW era un callejón sin salida, nadie
       // que llegaba allí subía nunca. El listón de nivel es el mismo.
-      final bool regional = liga.prestige < kPrestigioLigaDeEntrada;
+      final bool regional = esLigaDeEntrada(liga);
       final List<Fighter> candidatos = [];
       for (int j = i - 1; j >= 0; j--) {
         if (regional && escalera[j].region != liga.region) continue;
         final bool cerca = j >= i - 4 || regional;
         final bool deNombre = liga.prestige >= 75 && escalera[j].prestige >= 28;
-        final bool saltoRegional = !regional && escalera[j].prestige < kPrestigioLigaDeEntrada;
+        final bool saltoRegional = !regional && esLigaDeEntrada(escalera[j]);
         if (!cerca && !deNombre && !saltoRegional) continue;
         // Entre ligas de nivel parecido (Oktagen, Cage Warlords, M-2...) no se
         // asciende: solo se mueve quien destaca. Si no, se fichaban unas a
@@ -1338,7 +1351,8 @@ BalanceAnual simularAno({
           // Un 12-1 antes que un 15-8 del mismo nivel.
           (regional ? 0 : ((porcentajeDeVictorias(f) - 0.72) * 10).clamp(-3.0, 3.0)) +
           // Los de la base (gente real) antes que los creados por el juego.
-          (f.creado ? 0 : 1.5);
+          (f.creado ? 0 : 1.5) +
+          (gusto?.call(liga, f) ?? 0);
       // Cada uno se valora una vez, no en cada comparación: el orden es el mismo.
       final Map<Fighter, double> valor = {for (final f in candidatos) f: atractivo(f)};
       candidatos.sort((a, b) => valor[b]!.compareTo(valor[a]!));
@@ -1402,7 +1416,7 @@ BalanceAnual simularAno({
       // Una estrella se ficha aunque no haya hueco, y sale el peor de la casa.
       final List<Fighter> estrellas =
           candidatos.where((f) => !fichados.contains(f) && nivelDe(f) >= nivel + 1.5).toList();
-      if (estrellas.isNotEmpty && rng.nextInt(100) < 35) {
+      if (estrellas.isNotEmpty && rng.nextInt(100) < 35 * puede) {
         final abajo = conPeso(i - 1, -1, peso);
         final List<Fighter> peores = [
           for (final tag in kEtiquetasPorLiga[liga.acronym] ?? [liga.acronym])
@@ -1447,7 +1461,7 @@ BalanceAnual simularAno({
     if (liga == null) return;
     final int faltan = objetivo - (cuenta[clave] ?? 0);
     if (faltan <= 0) return;
-    if (liga.prestige < kPrestigioLigaDeEntrada) {
+    if (esLigaDeEntrada(liga)) {
       for (int n = 0; n < faltan; n++) {
         final nuevo = nuevaPromesa(
             liga, partes[1], nivelDeEntrada(clave), rng, usados);
@@ -1609,7 +1623,7 @@ int minimoDePlantilla(String division) {
   // inventados". Antes se rellenaban hasta 50 por peso: unos 1.300 inventados
   // con carrera en las grandes al nacer el mundo (329 en la M-2, 172 en Rizen).
   final League? liga = availableLeagues.where((l) => l.acronym == acr).firstOrNull;
-  if (liga != null && liga.prestige >= kPrestigioLigaDeEntrada) return kPlantillaMinimaUfa;
+  if (liga != null && !esLigaDeEntrada(liga)) return kPlantillaMinimaUfa;
   if (kLigasDeNoviembre.contains(acr)) return kPlantillaMinimaNuevas;
   return kPlantillaMinima;
 }
@@ -1645,7 +1659,7 @@ int rellenarPlantillasDelMundo(List<Fighter> mundo, Map<String, int> objetivos, 
   // jugador: "que se creen en ligas menores y vayan ascendiendo a mayores".
   bool esGrande(String acr) {
     final League? l = ligaPorAcronimo[acr];
-    return l != null && acr != 'UFA' && acr != 'DWC' && l.prestige >= kPrestigioLigaDeEntrada;
+    return l != null && acr != 'UFA' && acr != 'DWC' && !esLigaDeEntrada(l);
   }
 
   final List<String> grandes = objetivos.keys.where((k) => esGrande(k.split('|').first)).toList()
@@ -1685,7 +1699,7 @@ int rellenarPlantillasDelMundo(List<Fighter> mundo, Map<String, int> objetivos, 
     final League? liga = ligaPorAcronimo[partes[0]];
     if (liga == null || liga.acronym == 'UFA' || liga.acronym == 'DWC') return;
     // En las grandes no se crea a nadie (ver arriba).
-    if (liga.prestige >= kPrestigioLigaDeEntrada) return;
+    if (!esLigaDeEntrada(liga)) return;
     final double nivel = niveles[clave] ?? niveles[partes[0]] ?? 60;
     for (int i = cuenta[clave] ?? 0; i < objetivo; i++) {
       final f = nuevaPromesa(liga, partes[1], nivel + 2, rng, usados);

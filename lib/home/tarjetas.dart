@@ -18,6 +18,7 @@ extension _Tarjetas on _HomeScreenState {
     String? opcionC,
     VoidCallback? onC,
     bool iguales = false,
+    String consejo = '',
     Color acento = AppColors.gold,
   }) {
     return PanelCard(
@@ -28,6 +29,10 @@ extension _Tarjetas on _HomeScreenState {
         Tx(NameOverrides.textoVisible(titulo).toUpperCase(), style: AppTheme.display(size: 18)),
         const SizedBox(height: 6),
         Tx(NameOverrides.textoVisible(descripcion), style: AppTheme.body(size: 13, height: 1.45)),
+        if (consejo.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          LineaDeConsejo(consejo),
+        ],
         const SizedBox(height: 14),
         if (iguales)
           GhostButton(label: opcionA, onPressed: onA)

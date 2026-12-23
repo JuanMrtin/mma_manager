@@ -56,7 +56,11 @@ void main() {
     // Sin economía, los que la necesitan pasan a su versión sencilla.
     final arrastra = c.loQueArrastra(Sistema.economia, apagado);
     expect(arrastra.keys, containsAll([Sistema.promotoras, Sistema.patrimonio, Sistema.representantes]));
-    expect(arrastra.values.every((a) => a.activo && a.profundidad == Profundidad.simple), isTrue);
+    // El que no tiene versión sencilla se apaga con él.
+    for (final e in arrastra.entries) {
+      expect(e.value.activo ? e.value.profundidad == Profundidad.simple : kOpciones[e.key]!.simple == null, isTrue, reason: e.key.name);
+    }
+    expect(arrastra[Sistema.inversiones]?.activo, isFalse);
     expect(c.activo(Sistema.economia), isTrue, reason: 'preguntar no cambia nada');
     c.cambiar(Sistema.economia, apagado, ano: 2027, mes: 3);
     expect(c.modoDe(Sistema.promotoras), Modo.simplificado);
@@ -97,7 +101,8 @@ void main() {
     for (final s in Sistema.values) {
       expect(d.ajuste(s), c.ajuste(s));
     }
-    expect(d.cambios.single.sistema, Sistema.vida);
+    // Con la vida se van los que viven de ella, y todo queda apuntado.
+    expect({for (final x in d.cambios) x.sistema}, {Sistema.vida, Sistema.familia, Sistema.amistades, Sistema.agenda});
     final raro = ConfiguracionDeRealismo.fromJson({
       'origen': 'de otra versión', 'ajustes': {'vida': 7, 'inventado': [1]}, 'cambios': [3, null],
     });

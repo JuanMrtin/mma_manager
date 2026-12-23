@@ -1,0 +1,295 @@
+// El torneo de un día, en pantalla: el cuadro, cada combate tramo a tramo y la
+// ceremonia. Aquí solo se pinta y se elige: el combate está en lib/tatami.dart y
+// el torneo, en lib/deportes_de_la_partida.dart.
+// (test/deportes_pantalla_test.dart)
+import 'package:flutter/material.dart';
+
+import 'deportes_de_la_partida.dart';
+import 'deportistas.dart';
+import 'disciplinas.dart';
+import 'manager.dart';
+import 'sfx_service.dart';
+import 'tatami.dart';
+import 'theme/app_theme.dart';
+import 'traduccion/traducir.dart';
+import 'widgets/desplazar.dart';
+import 'widgets/glow_bar.dart';
+import 'widgets/imagenes_apps.dart';
+import 'widgets/kit.dart';
+import 'widgets/tx.dart';
+
+class TatamiScreen extends StatefulWidget {
+  final Manager manager;
+
+  /// Ya jugado (la app se cerró a medias): solo se cuenta cómo acabó.
+  final CuadroDeTorneo? jugado;
+
+  /// El primer combate ha empezado: desde aquí no se repite.
+  final VoidCallback? alEmpezar;
+
+  /// El torneo está apuntado en la partida.
+  final Future<void> Function()? alCerrar;
+
+  const TatamiScreen({super.key, required this.manager, this.jugado, this.alEmpezar, this.alCerrar});
+
+  @override
+  State<TatamiScreen> createState() => _TatamiScreenState();
+}
+
+class _TatamiScreenState extends State<TatamiScreen> {
+  Manager get m => widget.manager;
+  late final CuadroDeTorneo _c = widget.jugado ?? m.cuadroDeHoy();
+  late final Disciplina _x = disciplina(_c.org.deporte);
+
+  /// Lo que se llamaba la noche, antes de cerrarla.
+  late final String _categoria = _x.nombreDeCategoria(_c.cat);
+  CombateDeTapiz? _ahora;
+  CierreDeDeporte? _cierre;
+  final ScrollController _lista = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    _c;
+    _categoria;
+    if (widget.jugado != null) _cierre = m.cerrarElTorneo(_c);
+  }
+
+  @override
+  void dispose() {
+    _lista.dispose();
+    super.dispose();
+  }
+
+  void _salir() {
+    if (_c.hechos.isEmpty) widget.alEmpezar?.call();
+    sfx(Sfx.bell);
+    setState(() => _ahora = m.siguienteCombate(_c));
+  }
+
+  void _tramo(PlanDeTapiz p) {
+    final c = _ahora!;
+    final int antes = c.a.puntos, suyos = c.b.puntos;
+    setState(() => c.tramo(p, c.planDe(c.b)));
+    if (c.acabado) {
+      c.ganador == c.a ? Haptics.exito() : Haptics.hito();
+    } else if (c.a.puntos > antes) {
+      Haptics.confirma();
+    } else if (c.b.puntos > suyos) {
+      Haptics.hito();
+    }
+    _alUltimo();
+  }
+
+  void _alUltimo() => WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _lista.hasClients) alFinal(_lista, context);
+      });
+
+  void _solo() {
+    setState(() => _ahora!.resolver());
+    Haptics.confirma();
+    _alUltimo();
+  }
+
+  Future<void> _seguir() async {
+    final c = _ahora!;
+    _c.hechos.add(c);
+    if (!_c.acabado) {
+      setState(() => _ahora = null);
+      return;
+    }
+    final r = m.cerrarElTorneo(_c);
+    if (r.bien) sfx(Sfx.success);
+    setState(() {
+      _ahora = null;
+      _cierre = r;
+    });
+    await widget.alCerrar?.call();
+  }
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+        canPop: _cierre != null || (_c.hechos.isEmpty && _ahora == null),
+        child: Scaffold(
+          backgroundColor: AppColors.bg,
+          body: SafeArea(
+            child: _cierre != null
+                ? _final(_cierre!)
+                : _ahora != null
+                    ? _combate(_ahora!)
+                    : _entreRondas(),
+          ),
+        ),
+      );
+
+  // ── EL CUADRO ─────────────────────────────────────────────────────────────
+
+  Widget _conBoton(List<Widget> hijos, Widget boton) => Column(children: [
+        Expanded(child: ListView(padding: const EdgeInsets.fromLTRB(14, 10, 14, 16), children: hijos)),
+        Padding(padding: const EdgeInsets.fromLTRB(14, 6, 14, 12), child: boton),
+      ]);
+
+  Widget _cabecera(String debajo) => CabeceraConFoto(_c.nombre, subtitulo: debajo, foto: Escena.suelo, clave: _c.org.clave, baja: true);
+
+  /// Las rondas, con lo que ya ha pasado.
+  Widget _cuadro() => PanelCard(etiqueta: 'Tu lado del cuadro', icono: Icons.account_tree, children: [
+        for (int i = 0; i < _c.rivales.length; i++) ...[
+          if (i > 0) const Divider(height: 14, color: AppColors.border),
+          Row(children: [
+            SizedBox(width: 78, child: Tx(_c.ronda(i), style: AppTheme.label(size: 12, color: i == _c.hechos.length ? AppColors.gold : AppColors.muted))),
+            Expanded(
+              child: i > _c.hechos.length || (i == _c.hechos.length && _c.acabado)
+                  ? Tx('Por decidir', style: AppTheme.body(size: 13, color: AppColors.muted))
+                  : Text(_c.rivales[i].nombre, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 13.5, weight: FontWeight.w700)),
+            ),
+            if (i < _c.hechos.length) ...[
+              const SizedBox(width: 8),
+              Flexible(
+                child: Tx(_c.hechos[i].resumen,
+                    maxLines: 2, textAlign: TextAlign.end, style: AppTheme.body(size: 12, color: AppColors.silver)),
+              ),
+              const SizedBox(width: 6),
+              Icon(_c.gano(_c.hechos[i]) ? Icons.check : Icons.close, size: 17, color: _c.gano(_c.hechos[i]) ? AppColors.success : AppColors.danger),
+            ],
+          ]),
+        ],
+      ]);
+
+  Widget _entreRondas() {
+    final int i = _c.hechos.length;
+    final Atleta a = _c.rivales[i];
+    return _conBoton([
+      _cabecera('${_x.nombre}  ·  $_categoria'),
+      const SizedBox(height: 10),
+      PanelCard(key: const Key('siguienteDelCuadro'), etiqueta: _c.ronda(i), icono: Icons.sports_kabaddi, acento: AppColors.gold, children: [
+        Row(children: [
+          CaraDePersona(a.nombre, tam: 54, color: AppTheme.rival, peleador: true),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(a.nombre, style: AppTheme.display(size: 19)),
+              Text([traducir(a.pais), if (a.v + a.d > 0) a.record].join('  ·  '), style: AppTheme.body(size: 13, color: AppColors.silver)),
+            ]),
+          ),
+        ]),
+        const SizedBox(height: 8),
+        Tx(i == 0 ? 'Báscula hecha a las siete, sin agua que sacar. Quien pierde se va a casa.' : 'Hay veinte minutos. Agua, la chaqueta por encima y otra vez al tapiz.',
+            style: AppTheme.body(size: 13, color: AppColors.silver)),
+      ]),
+      _cuadro(),
+      PanelCard(etiqueta: 'Cómo se gana', icono: Icons.menu_book, children: [Tx(_x.reglas, style: AppTheme.body(size: 13, height: 1.35))]),
+    ], CtaButton(key: const Key('salirAlTapiz'), label: 'Salir al tapiz', icon: Icons.sports_kabaddi, onPressed: _salir));
+  }
+
+  // ── EL COMBATE ────────────────────────────────────────────────────────────
+
+  Widget _marcador(CombateDeTapiz c) {
+    Widget lado(EnElTapiz e, Color color, {bool dcha = false}) => Expanded(
+          child: Column(crossAxisAlignment: dcha ? CrossAxisAlignment.end : CrossAxisAlignment.start, children: [
+            Text(e.nombre, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 13, weight: FontWeight.w700)),
+            Text('${e.puntos}', style: AppTheme.stat(size: 44, color: color)),
+            GlowBar(value: e.gas / 100, color: e.gas > 55 ? AppColors.success : e.gas > 32 ? AppColors.warning : AppColors.danger, height: 6),
+            const SizedBox(height: 4),
+            Tx(e.gas > 75 ? 'Fresco' : e.gas > 55 ? 'Bien' : e.gas > 32 ? 'Respira fuerte' : 'Sin aire', style: AppTheme.body(size: 12, color: AppColors.muted)),
+            if (e.faltas > 0) Tx(e.faltas == 1 ? '1 amonestación' : '${e.faltas} amonestaciones', style: AppTheme.body(size: 12, color: AppColors.warning)),
+          ]),
+        );
+    final int queda = c.r.segundos - c.reloj;
+    return OctaCard(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      child: Column(children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          lado(c.a, AppTheme.skin.ink),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Column(children: [
+              Tx(c.oro ? 'Punto de oro' : c.r.periodos > 1 ? 'Asalto ${c.periodo} de ${c.r.periodos}' : 'Tiempo', style: AppTheme.label(size: 11, color: AppColors.muted)),
+              Text(c.oro ? '--:--' : '${queda ~/ 60}:${(queda % 60).toString().padLeft(2, '0')}', style: AppTheme.stat(size: 22)),
+              if (c.r.porPeriodos) Text('${c.a.periodos}-${c.b.periodos}', style: AppTheme.stat(size: 16, color: AppColors.gold)),
+            ]),
+          ),
+          lado(c.b, AppTheme.rival, dcha: true),
+        ]),
+        const SizedBox(height: 8),
+        Tx(
+            c.acabado
+                ? 'Combate terminado'
+                : c.arriba == null
+                    ? 'De pie'
+                    : identical(c.arriba, c.a)
+                        ? 'En el suelo, encima'
+                        : 'En el suelo, debajo',
+            style: AppTheme.body(size: 12.5, color: AppColors.silver)),
+      ]),
+    );
+  }
+
+  Widget _combate(CombateDeTapiz c) {
+    final bool delante = identical(c.delante, c.a);
+    return Column(children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text('${traducir(_c.nombre)}  ·  ${traducir(_c.ronda(_c.hechos.length))}', textAlign: TextAlign.center, style: AppTheme.label(size: 13, color: AppColors.gold)),
+          const SizedBox(height: 6),
+          _marcador(c),
+        ]),
+      ),
+      Expanded(
+        child: ListView(
+          controller: _lista,
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          children: [
+            if (c.lineas.isEmpty) Tx('El árbitro os junta en el centro. Os saludáis.', style: AppTheme.body(size: 13.5, color: AppColors.silver)),
+            for (final (i, l) in c.lineas.indexed)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Tx(l, style: AppTheme.body(size: 13.5, color: i >= c.lineas.length - 3 ? AppColors.text : AppColors.muted)),
+              ),
+          ],
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(14, 6, 14, 10),
+        child: c.acabado
+            ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Tx(identical(c.ganador, c.a) ? 'Ganas tú: ${c.resumen}' : 'Pasa ${c.b.nombre}: ${c.resumen}',
+                    key: const Key('finDelCombate'), textAlign: TextAlign.center, style: AppTheme.display(size: 19, color: identical(c.ganador, c.a) ? AppColors.success : AppColors.danger)),
+                const SizedBox(height: 8),
+                CtaButton(key: const Key('seguirElTorneo'), label: 'Continuar', siguiente: true, onPressed: _seguir),
+              ])
+            : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                for (final p in PlanDeTapiz.values)
+                  if (p != PlanDeTapiz.guardar || delante)
+                    FilaLinea(
+                      key: Key('plan_${p.name}'),
+                      titulo: p.titulo,
+                      detalle: p.texto,
+                      icono: switch (p) { PlanDeTapiz.atacar => Icons.bolt, PlanDeTapiz.esperar => Icons.visibility, PlanDeTapiz.guardar => Icons.lock },
+                      color: AppTheme.skin.ink,
+                      onTap: () => _tramo(p),
+                    ),
+                const SizedBox(height: 4),
+                GhostButton(key: const Key('combateSolo'), label: 'Verlo hasta el final', icon: Icons.fast_forward, onPressed: _solo),
+              ]),
+      ),
+    ]);
+  }
+
+  // ── CÓMO HA QUEDADO ───────────────────────────────────────────────────────
+
+  Widget _final(CierreDeDeporte r) => _conBoton([
+        _cabecera('${_x.nombre}  ·  $_categoria'),
+        const SizedBox(height: 14),
+        if (r.bien)
+          Icon(Icons.workspace_premium,
+              size: 70, color: switch (_c.puesto) { 1 => AppColors.gold, 2 => AppColors.silver, _ => const Color(0xFFC98B5A) }),
+        Tx(r.titulo, key: const Key('comoQueda'), textAlign: TextAlign.center, style: AppTheme.display(size: 34, color: r.bien ? AppColors.gold : AppColors.text)),
+        const SizedBox(height: 6),
+        if (widget.jugado != null)
+          Tx('Cerraste la app con el torneo en marcha: se decidió sin ti.', textAlign: TextAlign.center, style: AppTheme.body(size: 12.5, color: AppColors.warning)),
+        OctaCard(child: Tx(r.texto, style: AppTheme.body(size: 14, height: 1.4))),
+        const SizedBox(height: 10),
+        _cuadro(),
+      ], CtaButton(key: const Key('salirDelTorneo'), label: 'Continuar', siguiente: true, onPressed: () => Navigator.of(context).pop()));
+}

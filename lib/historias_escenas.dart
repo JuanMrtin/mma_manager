@@ -23,6 +23,7 @@ import 'tecnicos_de_la_partida.dart';
 import 'traduccion/traducir.dart';
 import 'hitos.dart' show TipoHito;
 import 'reputaciones.dart';
+import 'realismo_de_la_partida.dart';
 import 'tu_gente.dart';
 import 'vida.dart' show EstadoSentimental;
 import 'caracter.dart';
@@ -32,8 +33,11 @@ import 'fuera_de_casa.dart';
 import 'manager.dart';
 import 'memoria.dart';
 import 'random_events.dart' show Efecto, enDolares;
-import 'world_sim.dart' show ligaDeEtiqueta;
+import 'world_sim.dart' show ligaDeEtiqueta, nivelDe;
 import 'league.dart';
+import 'gimnasios_de_la_partida.dart';
+import 'gimnasios_del_mundo.dart';
+import 'metas_de_la_gente.dart';
 
 part 'historias_de_casa.dart';
 part 'historias_del_oficio.dart';
@@ -42,6 +46,7 @@ part 'historias_de_la_carrera.dart';
 part 'historias_de_la_carrera_dos.dart';
 part 'historias_de_las_montanas.dart';
 part 'historias_que_vuelven.dart';
+part 'historias_de_metas.dart';
 
 /// Lo que se espera a que el otro pelee, en avances: después, la historia se
 /// cierra sola (90 son seis meses).

@@ -247,7 +247,7 @@ mala racha, un préstamo, la despedida de un rival, pedir la revancha, un chaval
 vuelve, la charla ante las cámaras, el que conoce a tu rival y el pacto de no pelear. Aceptar ir de sparring son ocho
 días sin entrenar lo tuyo, con cansancio y riesgo de lesión (`lib/de_sparring.dart`).
 
-### Fase 3. Primer escenario completo: a tu entrenador le hacen una oferta
+### Fase 3. Primer escenario completo: a tu entrenador le hacen una oferta — HECHA (22-12-2026)
 
 **Hecha (22-12-2026).** `lib/tecnico*.dart` y `lib/oferta*.dart`; lo medido, al final de `DATABASE_AUDIT.md`.
 
@@ -262,7 +262,7 @@ días sin entrenar lo tuyo, con cansancio y riesgo de lesión (`lib/de_sparring.
 | **Pruebas** | Mil partidas con semilla: aparecen todos los desenlaces y ninguno domina. Sin causa no hay oferta. Con el sistema en automático se resuelve solo; desactivado, el equipo funciona como hoy. Escenarios H y P. Partida real en el emulador |
 | **Terminado** | Se juega de principio a fin en los tres idiomas. **Aquí conviene que lo pruebes antes de seguir** |
 
-### Fase 4. Vida, personalidad y decisiones
+### Fase 4. Vida, personalidad y decisiones — HECHA (23-12-2026)
 
 **Hecha (22-12-2026).** `lib/cercanos.dart`, `lib/tu_gente.dart`, `lib/tu_tiempo.dart`, `lib/reputaciones.dart`,
 `lib/historias_de_casa.dart` y `lib/mi_vida_screen.dart`; lo medido, al final de `DATABASE_AUDIT.md`.
@@ -298,9 +298,9 @@ las montañas. En esas fases queda lo demás: la plantilla y el dinero de los gi
 los representantes.
 
 **Las 50 del dueño (23-12-2026).** También hechas: `lib/historias_de_la_carrera.dart` y `_dos.dart`. **La Fase 4 está
-cerrada.** El dueño pidió parar aquí y avisarle antes de empezar la 5.
+cerrada.** El dueño dio el visto bueno para seguir con la 5 y las siguientes, sin parar entre fases.
 
-### Fase 5. Ecosistema MMA
+### Fase 5. Ecosistema MMA — HECHA (23-12-2026)
 
 **5A. Gimnasios, entrenadores, equipo y potencial**
 
@@ -310,6 +310,14 @@ cerrada.** El dueño pidió parar aquí y avisarle antes de empezar la 5.
 | **Archivos** | `gym.dart`, `equipo.dart`, `tu_gimnasio.dart`, `sparring_del_gimnasio.dart`, `entrenadores_rivales.dart`, `entrenador_pro.dart`, `techo.dart`, `desarrollo.dart`, `world_sim.dart` |
 | **Riesgos** | Romper el equilibrio medido en `DATABASE_AUDIT.md`: el cambio de potencial va limitado por edad y por año, y la media del mundo no debe moverse. Los prospectos fijos conservan su techo |
 | **Pruebas** | Escenarios A, B, C, M, N, O y P. Comparar nivel por liga antes y después con `tool/sim/records_test.dart` y `prospectos_espanoles_test.dart` |
+
+*Por dónde se empezó.* Leído el código y los apartados 28-31 y 50:
+- Los 14 gimnasios son una lista fija sin estado (`gym.dart`), y las esquinas rivales salen de un cálculo
+  (`entrenadorDe`, `entrenadores_rivales.dart`). Falta su estado en la partida, por `Gym.clave`: dinero, prestigio de hoy
+  y de siempre, plantilla por número de persona y hechos en el archivo. Los cierres ya existen (`cerrarGimnasio`).
+- Quien te entrena ya separa fama y docencia (`tecnico.dart`): usar el mismo modelo para los demás, no otro.
+- `estimarTecho` contiene siempre el techo real. El error entra solo por quien evalúa, y se avisa de lo fiable que es.
+- El techo de los NPC, con causa archivada y tope por edad y año; medir antes con `tool/sim/records_test.dart`.
 
 **5B. Representantes y agencias**
 
@@ -338,7 +346,7 @@ cerrada.** El dueño pidió parar aquí y avisarle antes de empezar la 5.
 | **Riesgos** | Alterar el dinero: los seguidores de hoy siguen siendo la cifra base. Los creadores reales no difunden rumores falsos |
 | **Pruebas** | Perder con honor puede subir la fidelidad. Un peleador popular y mediocre no gana nivel |
 
-### Fase 6. Economía y profesiones
+### Fase 6. Economía y profesiones — HECHA (23-12-2026)
 
 | | |
 |---|---|
@@ -348,7 +356,7 @@ cerrada.** El dueño pidió parar aquí y avisarle antes de empezar la 5.
 | **Riesgos** | Bloquear a quien se arruina: el rescate por anuncio y por `_showDebtRescueDialog` se mantiene |
 | **Pruebas** | Escenarios D, G, R y S. Medir con `tool/sim/carrera_dinero_test.dart` y `estrella_dinero_test.dart` |
 
-### Fase 7. Historia, legado y narrativa
+### Fase 7. Historia, legado y narrativa — HECHA (23-12-2026)
 
 | | |
 |---|---|
@@ -358,7 +366,7 @@ cerrada.** El dueño pidió parar aquí y avisarle antes de empezar la 5.
 | **Riesgos** | Confundirlo con el salón de la fama actual: ese es de tus carreras y se queda igual; el nuevo necesita otro nombre |
 | **Pruebas** | Escenarios T, U, V y F. Ganar, defender y perder un título deja un cinturón, no dos ni ninguno |
 
-### Fase 7M. Carrera multidisciplinar
+### Fase 7M. Carrera multidisciplinar — HECHA (23-12-2026)
 
 | | |
 |---|---|
@@ -368,20 +376,26 @@ cerrada.** El dueño pidió parar aquí y avisarle antes de empezar la 5.
 | **Riesgos** | Tocar el motor de MMA: los modos boxeo y kickboxing siguen por su rama. Solo se enseñan disciplinas que funcionen de verdad |
 | **Pruebas** | Escenarios W, X, Y y Z. `_quizaBoxeo` y `_quizaKickboxing` siguen saltando con la misma frecuencia |
 
-### Fase 8. Optimización y equilibrio
+**Petición del dueño (23-12-2026):** bastantes peleadores y ligas en cada deporte, para que quede bien cubierto. No tantos
+como en el MMA. Los nombres, retocados como toda la base.
+
+### Fase 8. Optimización y equilibrio — HECHA (23-12-2026)
 
 Medir en un móvil real tiempo por avance, cierre de año, memoria y arranque; compactar el archivo por importancia
 (nunca títulos, inducciones ni lo que te afecte a ti); decidir con datos si el mundo y el archivo pasan de
 `shared_preferences` a un fichero propio. **Archivos:** `save_game.dart`, `archivo.dart`, `world_sim.dart`.
 **Riesgo:** perder partidas al cambiar de almacén; se escribe en los dos durante una versión.
 
-### Fase 9. Partidas largas
+*Decidido con datos:* se queda en `shared_preferences`. A los 40 años son 1,1-1,4 MB y guardar cuesta 54-60 ms (medidas en
+`DATABASE_AUDIT.md`). No se ha podido medir en un móvil: no había ninguno conectado.
+
+### Fase 9. Partidas largas — HECHA (23-12-2026)
 
 Cuarenta años con varias semillas y los cinco modos de juego. Comprobar generaciones, campeones en todos los pesos,
 gimnasios y organizaciones que cambian, dinero coherente y ningún personaje bloqueado. **Escenarios** E y AA.
 **Archivos:** `tool/sim/`, y los que haya que corregir.
 
-### Fase 10. Realismo configurable completo
+### Fase 10. Realismo configurable completo — HECHA (23-12-2026)
 
 | | |
 |---|---|

@@ -12,6 +12,7 @@
 // (volumen 1,55 contra daño 0,55), y las decisiones son el 70% de las peleas.
 // Con eso, todo lo que no fuera acumular golpes daba igual.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fight_engine.dart';
 import 'package:mma_manager/fighter.dart';
 
@@ -81,6 +82,10 @@ _R _duelo(
 }
 
 void main() {
+  // Con semilla: si algo falla, es por el motor y no por la suerte.
+  setUp(() => sembrarAzar(21));
+  tearDown(() => sembrarAzar(null));
+
   group('las stats se notan', () {
     test('la pegada gana peleas por KO', () {
       // El techo de daño por combo iba de 6 a 20 y el daño medio a pegada 75

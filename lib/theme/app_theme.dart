@@ -421,7 +421,7 @@ class AppTheme {
           // Un Flexible junto al Expanded de la raya repartiría el sitio a medias
           // y dejaría un hueco tras el título.
           ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: caja.maxWidth * 0.68),
+            constraints: BoxConstraints(maxWidth: caja.maxWidth * (trailing == null ? 0.68 : 0.61)),
             child: Tx(label.toUpperCase(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

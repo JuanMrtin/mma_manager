@@ -1,0 +1,803 @@
+ES: Al día
+EN: Up to date
+PT: Em dia
+
+ES: Va justo
+EN: Just getting by
+PT: No limite
+
+ES: Mano dura
+EN: Tough discipline
+PT: Mão firme
+
+ES: Casa de estrellas
+EN: Home of stars
+PT: Casa de estrelas
+
+ES: Una familia
+EN: A family
+PT: Uma família
+
+ES: Todo medido
+EN: Everything measured
+PT: Tudo medido
+
+ES: Escuela de guerra
+EN: School of hard knocks
+PT: Escola de guerra
+
+ES: Prefieren a un chico de dieciocho años que a un campeón hecho.
+EN: They would rather have an eighteen-year-old than a ready-made champion.
+PT: Preferem um garoto de dezoito anos a um campeão pronto.
+
+ES: Se llega antes de la hora. Quien no cumple, no entra.
+EN: You show up early. Those who don't, don't get in.
+PT: Chega-se antes da hora. Quem não cumpre, não entra.
+
+ES: Buscan nombres. Los demás aprenden mirándoles.
+EN: They look for names. Everyone else learns by watching them.
+PT: Procuram nomes. Os outros aprendem olhando para eles.
+
+ES: Se come junto los domingos. Irse cuesta más que en ningún sitio.
+EN: They eat together on Sundays. Leaving is harder here than anywhere.
+PT: Comem juntos aos domingos. Ir embora custa mais do que em qualquer lugar.
+
+ES: Miden cada sesión, y a nadie se le pide de más.
+EN: They measure every session, and nobody is pushed too far.
+PT: Medem cada sessão, e a ninguém se pede demais.
+
+ES: Se aprende recibiendo. Sus asaltos no los aguanta cualquiera.
+EN: You learn by getting hit. Not everyone can take their rounds.
+PT: Aprende-se apanhando. Nem todo mundo aguenta os rounds deles.
+
+ES: Lo lleva quien lo abrió: {0}
+EN: Run by the man who opened it: {0}
+PT: Quem abriu ainda comanda: {0}
+
+ES: Es de la familia de {0}
+EN: Owned by the family of {0}
+PT: É da família de {0}
+
+ES: Es de quien entrena: {0}
+EN: Owned by the head coach: {0}
+PT: É de quem treina: {0}
+
+ES: Es de un grupo inversor
+EN: Owned by an investment group
+PT: É de um grupo de investidores
+
+ES: Lucha y suelo
+EN: Wrestling and ground
+PT: Luta e chão
+
+ES: Suelo
+EN: Ground
+PT: Chão
+
+ES: De todo un poco
+EN: A bit of everything
+PT: Um pouco de tudo
+
+ES: MMA completo
+EN: Full MMA
+PT: MMA completo
+
+ES: Dos nocauts seguidos: ya no se le espera donde antes.
+EN: Two knockout losses in a row: less is expected now.
+PT: Dois nocautes seguidos: já não se espera o mesmo.
+
+ES: De un gimnasio a otro sin acabar nada: se le espera menos.
+EN: From gym to gym without finishing anything: less is expected now.
+PT: De academia em academia sem terminar nada: espera-se menos.
+
+ES: Falta a los entrenamientos y se nota: se le espera menos.
+EN: Skips training and it shows: less is expected now.
+PT: Falta aos treinos e dá para notar: espera-se menos.
+
+ES: {0} va mal, y quien entrena allí lo paga.
+EN: {0} is struggling, and those who train there pay for it.
+PT: {0} vai mal, e quem treina lá paga por isso.
+
+ES: Con {0} no avanza: se le espera menos.
+EN: No progress with {0}: less is expected now.
+PT: Com {0} não avança: espera-se menos.
+
+ES: Con {0} ha aprendido lo que nadie esperaba: puede llegar más lejos.
+EN: With {0}, has learned what nobody expected: can go further.
+PT: Com {0} aprendeu o que ninguém esperava: pode chegar mais longe.
+
+ES: Ha hecho en la jaula lo que nadie le había visto: puede llegar más lejos.
+EN: Did things in the cage nobody had seen before: can go further.
+PT: Fez na jaula o que ninguém tinha visto: pode chegar mais longe.
+
+ES: {0} se va de {1}.
+EN: {0} leaves {1}.
+PT: {0} sai de {1}.
+
+ES: {0} deja los banquillos a los {1} años. Se va de {2}.
+EN: {0} retires from coaching at {1}. He leaves {2}.
+PT: {0} deixa de treinar aos {1} anos. Sai de {2}.
+
+ES: {0} vuelve a {1}, donde fue campeón, para llevar el gimnasio.
+EN: {0} returns to {1}, where he was champion, to run the gym.
+PT: {0} volta a {1}, onde foi campeão, para comandar a academia.
+
+ES: {0} deja {1} y se va a {2}.
+EN: {0} leaves {1} for {2}.
+PT: {0} deixa {1} e vai para {2}.
+
+ES: {0} cambia de manos. Debía dinero desde hacía tiempo: {1}.
+EN: {0} changes hands. It had owed money for a while: {1}.
+PT: {0} muda de mãos. Devia dinheiro havia tempo: {1}.
+
+ES: {0} se une a {1}: {2}.
+EN: {0} merges with {1}: {2}.
+PT: {0} se une a {1}: {2}.
+
+ES: Cierra {0} después de {1} años: {2}.
+EN: {0} closes after {1} years: {2}.
+PT: {0} fecha depois de {1} anos: {2}.
+
+ES: se fue su figura y con ella la gente
+EN: its star left and people followed
+PT: o astro foi embora e o público foi junto
+
+ES: el alquiler no ha dejado de subir
+EN: the rent kept going up
+PT: o aluguel não parou de subir
+
+ES: creció más de lo que podía pagar
+EN: it grew more than it could afford
+PT: cresceu mais do que podia pagar
+
+ES: lleva años mal llevado
+EN: it has been badly run for years
+PT: há anos é mal administrada
+
+ES: no tiene quien entrene
+EN: it has nobody to coach
+PT: não tem quem treine
+
+ES: cada vez viene menos gente
+EN: fewer and fewer people come
+PT: vem cada vez menos gente
+
+ES: Escuela {0}
+EN: {0} School
+PT: Escola {0}
+
+ES: Club {0}
+EN: {0} Club
+PT: Clube {0}
+
+ES: {0} cuelga los guantes y abre su gimnasio en {1}: {2}.
+EN: {0} hangs up the gloves and opens a gym in {1}: {2}.
+PT: {0} pendura as luvas e abre sua academia em {1}: {2}.
+
+ES: {0} deja {1}: dos en el mismo gimnasio querían el mismo cinturón.
+EN: {0} leaves {1}: two in the same gym wanted the same belt.
+PT: {0} deixa {1}: dois na mesma academia queriam o mesmo cinturão.
+
+ES: Dos de los tuyos, un cinturón
+EN: Two of yours, one belt
+PT: Dois dos seus, um cinturão
+
+ES: {0} y {1} quieren lo mismo y solo cabe uno. Ya no se dan la mano al acabar.
+EN: {0} and {1} want the same thing and there is room for one. They no longer shake hands afterwards.
+PT: {0} e {1} querem a mesma coisa e só cabe um. Já não apertam as mãos no final.
+
+ES: Los dos te preguntan a ti.
+EN: They both ask you.
+PT: Os dois perguntam a você.
+
+ES: {0} dice que no toma partido, pero siempre coge las manoplas con {1}.
+EN: {0} says he isn't taking sides, but he always holds pads for {1}.
+PT: {0} diz que não toma partido, mas sempre segura as manoplas para {1}.
+
+ES: Nadie del gimnasio quiere meterse.
+EN: Nobody in the gym wants to get involved.
+PT: Ninguém da academia quer se meter.
+
+ES: Sentarles a hablar
+EN: Sit them down to talk
+PT: Sentar os dois para conversar
+
+ES: Decir que le toca a {0}
+EN: Say it's {0}'s turn
+PT: Dizer que é a vez de {0}
+
+ES: Tres horas en el vestuario con la puerta cerrada. Salen sin mirarse, pero salen juntos.
+EN: Three hours in the locker room with the door shut. They come out without looking at each other, but they come out together.
+PT: Três horas no vestiário de porta fechada. Saem sem se olhar, mas saem juntos.
+
+ES: El que llegue primero, que pelee. El otro le hará los asaltos.
+EN: Whoever gets there first fights. The other will spar with him.
+PT: Quem chegar primeiro, luta. O outro faz os rounds com ele.
+
+ES: Empieza bien. A los diez minutos, uno de los dos tira una silla.
+EN: It starts well. Ten minutes in, one of them throws a chair.
+PT: Começa bem. Aos dez minutos, um dos dois joga uma cadeira.
+
+ES: Siguen entrenando allí, cada uno en una esquina.
+EN: They still train there, each in his own corner.
+PT: Continuam treinando lá, cada um num canto.
+
+ES: {0} no se lo esperaba. {1} tampoco.
+EN: {0} didn't see it coming. Neither did {1}.
+PT: {0} não esperava. {1} também não.
+
+ES: El lunes hay una taquilla vacía, y a quien se fue lo vas a volver a ver.
+EN: On Monday there's an empty locker, and you'll see the one who left again.
+PT: Na segunda há um armário vazio, e você ainda vai rever quem foi embora.
+
+ES: No es asunto tuyo
+EN: None of your business
+PT: Não é assunto seu
+
+ES: Les dices que lo arreglen ellos. Durante semanas se entrena sin música.
+EN: You tell them to sort it out. For weeks, everyone trains without music.
+PT: Você diz que eles resolvam. Durante semanas treina-se sem música.
+
+ES: Lo que pase entre ellos ya no depende de ti.
+EN: What happens between them is no longer up to you.
+PT: O que acontecer entre eles já não depende de você.
+
+ES: Lo abre {0}
+EN: Opened by {0}
+PT: Aberta por {0}
+
+ES: Se cambia a un local más grande
+EN: Moves to a bigger place
+PT: Muda para um espaço maior
+
+ES: Se muda a un local más pequeño{0}
+EN: Moves to a smaller place{0}
+PT: Muda para um espaço menor{0}
+
+ES: Se muda a un local más pequeño
+EN: Moves to a smaller place
+PT: Muda para um espaço menor
+
+ES: Contrata a un especialista más
+EN: Hires another specialist
+PT: Contrata mais um especialista
+
+ES: Prescinde de un técnico{0}
+EN: Lets a coach go{0}
+PT: Dispensa um técnico{0}
+
+ES: Prescinde de un técnico
+EN: Lets a coach go
+PT: Dispensa um técnico
+
+ES: Pide un préstamo de ${0}{1}
+EN: Takes out a loan of ${0}{1}
+PT: Pede um empréstimo de ${0}{1}
+
+ES: Pide un préstamo de ${0}
+EN: Takes out a loan of ${0}
+PT: Pede um empréstimo de ${0}
+
+ES: Le suben el alquiler un {0}%
+EN: The rent goes up {0}%
+PT: O aluguel sobe {0}%
+
+ES: Abre otra sede en {0}
+EN: Opens another branch in {0}
+PT: Abre outra sede em {0}
+
+ES: {0} lo deja a los {1} años
+EN: {0} steps down at {1}
+PT: {0} se aposenta aos {1} anos
+
+ES: {0}, campeón de la casa, se queda a llevarlo
+EN: {0}, a champion raised here, stays to run it
+PT: {0}, campeão da casa, fica para comandar
+
+ES: Llega {0} para llevar el equipo
+EN: {0} arrives to run the team
+PT: {0} chega para comandar a equipe
+
+ES: Cambia la manera de entrenar: {0}
+EN: A new way of training: {0}
+PT: Muda o jeito de treinar: {0}
+
+ES: Cambia de dueño{0}
+EN: Changes owner{0}
+PT: Muda de dono{0}
+
+ES: Cambia de dueño
+EN: Changes owner
+PT: Muda de dono
+
+ES: Se une a {0}{1}
+EN: Merges with {0}{1}
+PT: Une-se a {0}{1}
+
+ES: Se une a {0}
+EN: Merges with {0}
+PT: Une-se a {0}
+
+ES: Se le une {0}
+EN: {0} joins it
+PT: {0} se junta a ela
+
+ES: Cierra después de {0} años{1}
+EN: Closes after {0} years{1}
+PT: Fecha depois de {0} anos{1}
+
+ES: Cierra después de {0} años
+EN: Closes after {0} years
+PT: Fecha depois de {0} anos
+
+ES: Lo salvan entre todos los que entrenan allí
+EN: Saved by everyone who trains there
+PT: Salva por todos os que treinam lá
+
+ES: Lo salvas tú
+EN: You save it
+PT: Você a salva
+
+ES: se le quedaba pequeño
+EN: had outgrown it
+PT: tinha ficado pequena
+
+ES: no daba el nivel de allí
+EN: wasn't up to the level there
+PT: não estava no nível de lá
+
+ES: aquello se caía
+EN: the place was falling apart
+PT: aquilo estava desmoronando
+
+ES: no aprendía
+EN: wasn't learning
+PT: não aprendia
+
+ES: le hicieron una buena oferta
+EN: got a good offer
+PT: recebeu uma boa oferta
+
+ES: se fue su entrenador
+EN: the coach left
+PT: o treinador foi embora
+
+ES: cambió el dueño
+EN: the owner changed
+PT: o dono mudou
+
+ES: cerró
+EN: it closed
+PT: fechou
+
+ES: dos querían el mismo cinturón
+EN: two wanted the same belt
+PT: dois queriam o mesmo cinturão
+
+ES: Deja {0}
+EN: Leaves {0}
+PT: Deixa {0}
+
+ES: De {0} a {1}
+EN: From {0} to {1}
+PT: De {0} a {1}
+
+ES: En declive
+EN: In decline
+PT: Em declínio
+
+ES: En auge
+EN: On the rise
+PT: Em alta
+
+ES: Estable
+EN: Stable
+PT: Estável
+
+ES: Gimnasios
+EN: Gyms
+PT: Academias
+
+ES: Quién entrena dónde
+EN: Who trains where
+PT: Quem treina onde
+
+ES: Cerrados
+EN: Closed
+PT: Fechadas
+
+ES: Entrenas aquí
+EN: You train here
+PT: Você treina aqui
+
+ES: cinturones
+EN: belts
+PT: cinturões
+
+ES: En toda su historia
+EN: All time
+PT: Em toda a história
+
+ES: La casa
+EN: The house
+PT: A casa
+
+ES: Dueño
+EN: Owner
+PT: Dono
+
+ES: Lo abrió
+EN: Opened by
+PT: Abriu
+
+ES: Otras sedes
+EN: Other branches
+PT: Outras sedes
+
+ES: Tú, aquí
+EN: You, here
+PT: Você, aqui
+
+ES: Desde {0}, y sigues
+EN: Since {0}, and still here
+PT: Desde {0}, e continua
+
+ES: Unos meses de {0}
+EN: A few months in {0}
+PT: Alguns meses de {0}
+
+ES: Desde {0}
+EN: Since {0}
+PT: Desde {0}
+
+ES: Ya no existe. Lo que se ganó allí, sí.
+EN: It's gone. What was won there isn't.
+PT: Já não existe. O que se ganhou lá, sim.
+
+ES: Vive de lo que fue. La gente aún viene a ver las fotos de la pared.
+EN: It lives off what it was. People still come to see the photos on the wall.
+PT: Vive do que foi. As pessoas ainda vêm ver as fotos na parede.
+
+ES: De los que se citan cuando se habla de los mejores.
+EN: One of the names that come up when people talk about the best.
+PT: Das que se citam quando se fala das melhores.
+
+ES: Nunca les había ido tan bien.
+EN: They've never had it so good.
+PT: Nunca tinham ido tão bem.
+
+ES: Tiene nombre, y lo mantiene.
+EN: It has a name, and lives up to it.
+PT: Tem nome, e o mantém.
+
+ES: Se conoce en la zona. Fuera, poco.
+EN: Known in the area. Elsewhere, not much.
+PT: É conhecida na região. Fora, pouco.
+
+ES: Quien entrena
+EN: Head coach
+PT: Quem treina
+
+ES: Buscan a alguien. Mientras, cada uno se apaña.
+EN: They're looking for someone. Meanwhile, everyone gets by.
+PT: Procuram alguém. Enquanto isso, cada um se vira.
+
+ES: Entrenan allí
+EN: They train there
+PT: Treinam lá
+
+ES: Entrena contigo
+EN: Trains with you
+PT: Treina com você
+
+ES: VER MENOS
+EN: SEE LESS
+PT: VER MENOS
+
+ES: VER A TODOS
+EN: SEE EVERYONE
+PT: VER TODOS
+
+ES: Campeones de la casa
+EN: Champions made here
+PT: Campeões da casa
+
+ES: No te dejan entrar.
+EN: They won't let you in.
+PT: Não deixam você entrar.
+
+ES: Queda a horas de tu casa.
+EN: It's hours from your home.
+PT: Fica a horas da sua casa.
+
+ES: Aún no te abren la puerta: les falta oír hablar de ti.
+EN: They won't open the door yet: they need to hear about you first.
+PT: Ainda não abrem a porta: falta ouvirem falar de você.
+
+ES: ENTRENAR AQUÍ
+EN: TRAIN HERE
+PT: TREINAR AQUI
+
+ES: Un ojeador
+EN: A scout
+PT: Um olheiro
+
+ES: Le digo la verdad: esto le gusta más de lo que se le da.
+EN: I'll be honest: he loves this more than he's good at it.
+PT: Falo a verdade: gosta disso mais do que leva jeito.
+
+ES: Va a ganar peleas aquí. Fuera, ya veríamos.
+EN: He'll win fights here. Abroad, we'll see.
+PT: Vai ganhar lutas aqui. Fora, veríamos.
+
+ES: Puede pelear en una grande. Quedarse allí es otra cosa.
+EN: He can fight in a major. Staying there is another matter.
+PT: Pode lutar numa grande. Ficar lá é outra coisa.
+
+ES: Hay ranking ahí dentro. Hay que sacarlo.
+EN: There's a ranked fighter in there. We have to bring him out.
+PT: Tem ranking ali dentro. É preciso tirar.
+
+ES: Un día va a pelear por un cinturón. Que no se lo crea todavía.
+EN: One day he'll fight for a belt. He'd better not believe it yet.
+PT: Um dia vai lutar por um cinturão. Que ainda não acredite nisso.
+
+ES: He visto a tres así en mi vida. Los otros dos fueron campeones.
+EN: I've seen three like this in my life. The other two became champions.
+PT: Vi três assim na vida. Os outros dois foram campeões.
+
+ES: No lo apunto. Hay cincuenta iguales.
+EN: Not writing him down. There are fifty just like him.
+PT: Não anoto. Há cinquenta iguais.
+
+ES: Correcto en todo. No me llevo nada.
+EN: Fine at everything. Nothing to take away.
+PT: Correto em tudo. Não levo nada.
+
+ES: Le daría una pelea en una grande y miraría qué pasa.
+EN: I'd give him one fight in a major and see what happens.
+PT: Daria uma luta numa grande e veria o que acontece.
+
+ES: Tiene físico de ranking. Le falta oficio.
+EN: A ranked fighter's body. He lacks the craft.
+PT: Tem físico de ranking. Falta malícia.
+
+ES: Si lo coge alguien bueno, llega arriba.
+EN: In the right hands, he gets to the top.
+PT: Se alguém bom o pegar, chega ao topo.
+
+ES: Que nadie más lea este informe.
+EN: Nobody else should read this report.
+PT: Que ninguém mais leia este relatório.
+
+ES: Uno más del cartel.
+EN: Just another name on the card.
+PT: Mais um do card.
+
+ES: Entretenido. Poco más, de momento.
+EN: Entertaining. Not much more, for now.
+PT: Divertido. Pouco mais, por enquanto.
+
+ES: Empieza a sonar para las grandes.
+EN: The majors are starting to mention him.
+PT: Começa a ser falado nas grandes.
+
+ES: Nombre a seguir este año.
+EN: One to watch this year.
+PT: Nome para acompanhar este ano.
+
+ES: Ya se habla de cinturón.
+EN: There's already talk of a belt.
+PT: Já se fala em cinturão.
+
+ES: Lo que viene después de los que mandan hoy.
+EN: What comes after today's champions.
+PT: O que vem depois dos que mandam hoje.
+
+ES: Por una vez, todos dicen lo mismo.
+EN: For once, everyone says the same.
+PT: Por uma vez, todos dizem o mesmo.
+
+ES: Más o menos coinciden.
+EN: They more or less agree.
+PT: Mais ou menos concordam.
+
+ES: No se ponen de acuerdo. Alguien se equivoca.
+EN: They can't agree. Someone is wrong.
+PT: Não chegam a um acordo. Alguém está errado.
+
+ES: Hasta dónde te ven
+EN: How far they see you going
+PT: Até onde veem você
+
+ES: Tu gimnasio pasa por su mejor momento
+EN: Your gym is at its best
+PT: Sua academia vive o melhor momento
+
+ES: Tu gimnasio pasa apuros
+EN: Your gym is struggling
+PT: Sua academia passa aperto
+
+ES: Donde entrena {0}
+EN: Where {0} trains
+PT: Onde {0} treina
+
+ES: Los gimnasios del mundo
+EN: Gyms of the world
+PT: As academias do mundo
+
+ES: Quién entrena dónde y cómo le va a cada uno
+EN: Who trains where and how each one is doing
+PT: Quem treina onde e como vai cada uma
+
+ES: El tuyo: {0}
+EN: Yours: {0}
+PT: A sua: {0}
+
+ES: Marcelino Ruiz
+EN: =
+PT: =
+
+ES: Ignacio Rincón
+EN: =
+PT: =
+
+ES: Tadeo Olivares
+EN: =
+PT: =
+
+ES: Rafael Montalbán
+EN: =
+PT: =
+
+ES: Somkiat Wongrat
+EN: =
+PT: =
+
+ES: Amaro Teixeira
+EN: =
+PT: =
+
+ES: Lin Haoran
+EN: =
+PT: =
+
+ES: Guadalajara
+EN: =
+PT: =
+
+ES: Efraín Tapia
+EN: =
+PT: =
+
+ES: Wade Collier
+EN: =
+PT: =
+
+ES: Osmar Figueira
+EN: =
+PT: =
+
+ES: Montreal
+EN: =
+PT: =
+
+ES: Édouard Perrault
+EN: =
+PT: =
+
+ES: Dennis Harrow
+EN: =
+PT: =
+
+ES: Albuquerque
+EN: =
+PT: =
+
+ES: Milton Graves
+EN: =
+PT: =
+
+ES: Grant Holloway
+EN: =
+PT: =
+
+ES: Ohio
+EN: =
+PT: =
+
+ES: Curitiba
+EN: =
+PT: =
+
+ES: Quebec
+EN: =
+PT: =
+
+ES: Tijuana
+EN: =
+PT: =
+
+ES: Vigo
+EN: =
+PT: =
+
+ES: Alicante
+EN: =
+PT: =
+
+ES: Monterrey
+EN: =
+PT: =
+
+ES: Dallas
+EN: =
+PT: =
+
+ES: Boston
+EN: =
+PT: =
+
+ES: Seattle
+EN: =
+PT: =
+
+ES: Detroit
+EN: =
+PT: =
+
+ES: Vancouver
+EN: =
+PT: =
+
+ES: Calgary
+EN: =
+PT: =
+
+ES: Ottawa
+EN: =
+PT: =
+
+ES: Tu barrio
+EN: Your neighborhood
+PT: Seu bairro
+
+ES: Florida
+EN: Florida
+PT: Flórida
+
+ES: San José
+EN: San Jose
+PT: San José
+
+ES: Zaragoza
+EN: Zaragoza
+PT: Saragoça
+
+ES: Santiago
+EN: Santiago
+PT: Santiago
+
+ES: Tiflis
+EN: Tbilisi
+PT: Tbilisi
+
+ES: Bakú
+EN: Baku
+PT: Baku
+
+ES: Cerrado
+EN: Closed
+PT: Fechada
+
+ES: En apuros
+EN: In trouble
+PT: Em apuros
+
+ES: Pagando deudas
+EN: Paying off debts
+PT: Pagando dívidas
+
+ES: Va sobrado
+EN: Well off
+PT: Com folga

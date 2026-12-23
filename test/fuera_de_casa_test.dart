@@ -117,7 +117,8 @@ void main() {
       expect(m.currentGym!.clave, kEscuelaDeLasMontanas.clave, reason: 'avance $avances');
       if (m.pendingEvent case final ev?) {
         alli.add(ev.title);
-        expect(m.fuera!.contadas.length, alli.length - 1, reason: '«${ev.title}» no es de allí');
+        // Llamar a casa deja su marca, y no es otra escena.
+        expect(m.fuera!.contadas.where((x) => x != 'llamas').length, alli.length - 1, reason: '«${ev.title}» no es de allí');
         // La de volver antes, no: aquí se mira medio año entero.
         m.resolveEvent(optionA: !ev.optionA.contains('volver') && !ev.optionA.contains('más'));
       }

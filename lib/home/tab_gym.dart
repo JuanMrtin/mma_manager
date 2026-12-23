@@ -31,7 +31,7 @@ extension _TabGym on _HomeScreenState {
           clave: kFotoDelEntreno,
           baja: true,
           subtitulo: enCamp
-              ? 'Quedan ${semanas * 2} días para la pelea'
+              ? (m.esDiaDeTorneo ? 'Quedan ${semanas * 2} días para el torneo' : 'Quedan ${semanas * 2} días para la pelea')
               : (m.currentGym?.name ??
                   (esCobraKai(m.playerGym?.name)
                       ? '${m.playerGym!.name}  ·  «$kLemaCobraKai»'
@@ -477,6 +477,17 @@ extension _TabGym on _HomeScreenState {
     final Set<String> elegidas = enCamp ? _campTrainSubSkills : _selectedSubSkills;
     final int maximo = enCamp ? 3 : 2;
 
+    // Con el entrenamiento en sus manos, aquí se ve lo que toca y ya está.
+    if (m.entrenaTuEntrenador) {
+      return PanelCard(key: const Key('entrenaTuEntrenador'), etiqueta: 'Lo que toca hoy', icono: Icons.assignment_ind_outlined, children: [
+        for (final k in m.loQueTocaEntrenar(cuantas: maximo))
+          StatLine(kSubSkillNames[k] ?? k, f.subSkills[k] ?? 60),
+        const SizedBox(height: 6),
+        Tx('Lo elige ${m.entrenadorPrincipal?.nombre ?? 'tu equipo'}. Si quieres elegirlo tú, se cambia en Ajustes, en Realismo.',
+            style: AppTheme.body(size: 12, color: AppColors.muted)),
+      ]);
+    }
+
     return ListenableBuilder(listenable: _seleccion, builder: (_, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       AppTheme.sectionHeader(
         'Qué entrenar',
@@ -658,6 +669,9 @@ extension _TabGym on _HomeScreenState {
                       style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w600)),
                   if (f.name == m.ahijado)
                     Tx('TU AHIJADO', style: AppTheme.label(size: 8.5, color: AppColors.gold)),
+                  // Lo que vas sabiendo de él (lib/metas_de_la_gente.dart).
+                  if (m.loQueSeVeDe(f) case final String q)
+                    Tx(q, key: Key('sabes_${f.name}'), style: AppTheme.body(size: 11, color: AppColors.silver)),
                   // Con el botón al lado no cabe a la derecha: va debajo.
                   if (apadrinables.contains(f))
                     Tx(_lineaCompanero(f),
@@ -749,6 +763,20 @@ extension _TabGym on _HomeScreenState {
       AppTheme.sectionHeader('Equipo'),
       TutorialAncla(AnclaTutorial.equipo,
           child: m.playerGym != null ? _buildPlayerGymBadge(m.playerGym!) : _buildGymDropdown()),
+      if (m.modoDeGimnasios != Modo.apagado) ...[
+        const SizedBox(height: AppSpace.sm),
+        FilaLinea(
+          key: const Key('verGimnasios'),
+          titulo: 'Los gimnasios del mundo',
+          detalle: m.tuCasa == null ? 'Quién entrena dónde y cómo le va a cada uno' : 'El tuyo: ${estadoDelGimnasio(m.tuCasa!).$1.toLowerCase()}',
+          icono: Icons.public,
+          margin: EdgeInsets.zero,
+          onTap: () async {
+            await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => GimnasiosScreen(manager: m)));
+            if (mounted) _recarga(() {});
+          },
+        ),
+      ],
       // Con gimnasio propio, quién entrena contigo está en su centro.
       if (m.equipo.isNotEmpty && (m.playerGym == null || m.entrenador != null)) ...[
         const SizedBox(height: AppSpace.sm),

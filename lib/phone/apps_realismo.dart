@@ -367,10 +367,19 @@ extension _PanelesDeRealismo on _EstadoDeApp<_AppDeOficio> {
         etiqueta: 'Clientes de otras agencias',
         icono: Icons.person_add_alt,
         children: [
+          GhostButton(
+            key: const Key('verLasOficinas'),
+            label: 'Ver las demás oficinas',
+            icon: Icons.contacts,
+            height: 42,
+            onPressed: () => Navigator.of(context)
+                .push(MaterialPageRoute<void>(builder: (_) => RepresentantesScreen(manager: m))),
+          ),
+          const SizedBox(height: 10),
           _nota('${traducir('Intentar llevarte a uno cuesta')} ${fmtDinero(kCosteDeTentar)}: '
               '${traducir('una vez al mes, y depende de tu fama.')}'),
           for (final f in m.clientesDeOtros())
-            linea(f.name, '${agenciaRivalDe(f)} · ${fmtDinero(valorDeMercado(f))}',
+            linea(f.name, '${m.agenciaDe(f).isEmpty ? 'Por libre' : m.agenciaDe(f)} · ${fmtDinero(valorDeMercado(f))}',
                 trailing: boton('Tentar', () => hecho(m.tentarA(f)), key: Key('tentar-${f.name}'))),
         ],
       ),

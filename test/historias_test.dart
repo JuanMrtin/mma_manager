@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/app_lang.dart';
+import 'package:mma_manager/archivo.dart' show TipoDeHecho;
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/caracter.dart';
 import 'package:mma_manager/fighter.dart';
@@ -65,6 +66,24 @@ void main() {
         expect(ev.description, contains(ultima.result == 'W' ? 'le ganaste' : 'te ganó'));
       }
     });
+
+    // Requisito 6.3: también con solo los negocios, sin pelear ni entrenar.
+    for (final quien in ['promotor', 'agente']) {
+      test('llevando solo tus negocios ($quien), el pasado también vuelve', () async {
+        final m = await _abrir(quien);
+        final x = m.mundo.firstWhere((x) => x.rank == 3);
+        final int id = m.idDe(x);
+        m
+          ..recordar(TipoDeHecho.juntos, quien: [m.tuId, id], importancia: 3)
+          ..recordar(TipoDeHecho.separados, quien: [m.tuId, id], importancia: 3);
+        m.year += 7;
+        expect(m.entrenando, isFalse);
+        expect(m.quizaUnReencuentro(con: id), isTrue);
+        expect(m.pendingEvent!.title, 'Un mensaje de ${x.name}');
+        m.pendingEvent!.onOptionA(m);
+        expect(m.archivo.hechos.any((h) => h.tipo == TipoDeHecho.reencuentro && h.quien.contains(id)), isTrue);
+      });
+    }
 
     test('cada decisión lleva a un final distinto, enlazado con la pelea que lo empezó todo', () async {
       final finales = <String>{};
@@ -285,14 +304,14 @@ void main() {
 
   group('un solo reloj', () {
     test('en los negocios el mundo se mueve como en el gimnasio', () async {
-      // Con mala suerte, en cuatro años no se mueve ninguna promotora.
+      // Las promotoras se mueven cuando sus cuentas lo piden: puede tardar años.
       sembrarAzar(5);
       addTearDown(() => sembrarAzar(null));
       final m = await _abrir('retirado');
       expect(m.isRetired, isTrue);
       final int videos = m.tubo.videos.isEmpty ? -1 : m.tubo.videos.first.dia;
       final int movimientos = m.movimientosDelMercado.length;
-      for (int i = 0; i < 48; i++) {
+      for (int i = 0; i < 48 || (i < 180 && m.movimientosDelMercado.length <= movimientos); i++) {
         m.pasarElMes();
       }
       expect(m.tubo.videos.first.dia, greaterThan(videos), reason: 'se suben vídeos');

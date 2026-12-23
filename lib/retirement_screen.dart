@@ -25,6 +25,7 @@ import 'widgets/anim.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
+import 'vitrina_screen.dart';
 
 class RetirementScreen extends StatefulWidget {
   final CareerSummary resumen;
@@ -99,6 +100,18 @@ class _RetirementScreenState extends State<RetirementScreen> {
                   SeccionesDeCarrera(r.detalle!, id: 'retirada-${r.nombre}-${r.record}')
                 else
                   _ligas(r),
+                if (widget.manager case final Manager m)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: GhostButton(
+                      key: const Key('verLaVitrina'),
+                      label: 'Ver tu vitrina',
+                      icon: Icons.workspace_premium,
+                      height: 40,
+                      color: AppColors.gold,
+                      onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => VitrinaScreen(manager: m))),
+                    ),
+                  ),
                 if (_anteriores.isNotEmpty)
                   _salonDeLaFama()
                 else

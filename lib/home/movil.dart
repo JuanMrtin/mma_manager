@@ -232,6 +232,18 @@ extension _Movil on _HomeScreenState {
           colors: const [Color(0xFFB07CFF), Color(0xFF6B3CD6)],
           builder: (_) => _appLogros(),
         ),
+        if (widget.manager.modoDeDeportes != Modo.apagado)
+          PhoneApp(
+            id: 'deportes', label: 'Deportes', icon: Icons.sports_martial_arts,
+            colors: const [Color(0xFFFF9A5C), Color(0xFF8C2F0D)],
+            badge: () => widget.manager.losDeportes.abiertas.where((s) => s.propuesta != null || s.estado == EstadoDeSolicitud.prueba).length,
+            builder: (_) => DeportesScreen(manager: widget.manager, alCambiar: () => _recarga(() {})),
+          ),
+        PhoneApp(
+          id: 'vitrina', label: 'Vitrina', icon: Icons.workspace_premium,
+          colors: const [Color(0xFFFFD76A), Color(0xFF8A4B00)],
+          builder: (_) => VitrinaScreen(manager: widget.manager),
+        ),
         PhoneApp(
           id: 'archivo', label: 'Archivo', icon: Icons.inventory_2,
           colors: const [Color(0xFFC6CAD1), Color(0xFF6A707A)],
@@ -343,8 +355,8 @@ extension _Movil on _HomeScreenState {
           'agenda',
           PhoneWidgetTile(
             icono: Icons.sports_mma, color: AppColors.danger,
-            titulo: 'PRÓXIMA PELEA',
-            valor: 'vs ${s.opponent.name}',
+            titulo: m.esDiaDeTorneo ? 'PRÓXIMO TORNEO' : 'PRÓXIMA PELEA',
+            valor: m.esDiaDeTorneo ? m.orgDeLaNoche!.nombre : 'vs ${s.opponent.name}',
             sub: '${s.dateString}  ·  en ${m.daysUntilFight()} días',
           ),
         ),
@@ -452,9 +464,13 @@ extension _Movil on _HomeScreenState {
     final int documental = m.patrimonio.mesesDeRegalias > 0 ? m.patrimonio.regaliaMensual : 0;
     final List<PagoAlMes> pagos = m.consecuencias.pagos;
     final int entra = pagos.where((p) => p.alMes > 0).fold(0, (a, p) => a + p.alMes);
+    final Bolsillo b = m.bolsillo;
+    final int cuotas = b.deudas.where((d) => d.con != Acreedor.promotora).fold(0, (a, d) => a + d.cuota);
+    final int coche = b.coche?.alMes ?? 0;
+    final int aMedias = b.aMedias.fold(0, (a, x) => a + x.deEsteMes);
     final int sale = -pagos.where((p) => p.alMes < 0).fold(0, (a, p) => a + p.alMes);
-    final int ingresos = m.totalSponsorIncome + academia + documental + m.sueldoDeEntrenador + entra;
-    final int gastos = gym + equipo + especialistas + medicos + m.currentDiet.monthlyCost + vida + casa + sale;
+    final int ingresos = m.totalSponsorIncome + academia + documental + m.sueldoDeEntrenador + entra + max(0, aMedias);
+    final int gastos = gym + equipo + especialistas + medicos + m.currentDiet.monthlyCost + vida + casa + sale + cuotas + coche + b.papeles.alMes + max(0, -aMedias);
     return _pagina([
       TarjetaDelBanco(
         titular: m.entrenando ? (m.entrenador?.nombre ?? m.currentFighter.name) : m.currentFighter.name,
@@ -463,6 +479,21 @@ extension _Movil on _HomeScreenState {
         gastosMes: gastos,
       ),
       const SizedBox(height: 14),
+      if (m.modoDeEconomia != Modo.apagado) ...[
+        FilaLinea(
+          key: const Key('verBolsillo'),
+          titulo: 'Tu bolsillo',
+          detalle: m.bolsillo.deudas.isEmpty
+              ? 'Cómo vives, lo que debes y en qué estás metido'
+              : 'Debes ${fmtDinero(m.bolsillo.loQueDebes)}',
+          icono: Icons.account_balance_wallet,
+          margin: EdgeInsets.zero,
+          onTap: () => Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => BolsilloScreen(manager: m, alCambiar: () => _recarga(() {}))))
+              .then((_) => _recarga(() {})),
+        ),
+        const SizedBox(height: 14),
+      ],
       Container(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
         decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(14)),
@@ -480,6 +511,10 @@ extension _Movil on _HomeScreenState {
           if (m.currentDiet.monthlyCost > 0) _filaImporte('Dieta', -m.currentDiet.monthlyCost),
           _filaImporte('Coste de vida', -vida),
           if (casa > 0) _filaImporte('Tu casa', -casa),
+          if (cuotas > 0) _filaImporte('Deudas', -cuotas),
+          if (coche > 0) _filaImporte('Coche', -coche),
+          if (b.papeles.alMes > 0) _filaImporte('Papeles', -b.papeles.alMes),
+          if (aMedias != 0) _filaImporte('A medias', aMedias),
           for (final p in pagos) _filaImporte(p.concepto, p.alMes),
           const Divider(height: 14),
           _filaImporte('Balance mensual', ingresos - gastos,
@@ -520,7 +555,7 @@ extension _Movil on _HomeScreenState {
                 TagChip(inv.riskLabel, color: AppColors.gold),
               ]),
             ),
-        if (m.activeInvestments.length < 3) ...[
+        if (m.activeInvestments.length < 3 && m.activo(Sistema.inversiones)) ...[
           const Divider(height: 16),
           for (int i = 0; i < availableInvestments.length; i++)
             _filaInversion(i),
@@ -592,7 +627,9 @@ extension _Movil on _HomeScreenState {
             GlowBar(value: sat / 100, color: cSat, height: 7),
           ]),
         ),
+      if (liga != null && m.promotoraDe(liga) != null) filaDeLasPromotoras(context, m, una: liga, alVolver: () => _recarga(() {})),
       if (liga != null && m.contrato != null) _loFirmado(m.contrato!, liga),
+      filaDeLasPromotoras(context, m, alVolver: () => _recarga(() {})),
     ]);
   }
 
@@ -1383,9 +1420,11 @@ extension _Movil on _HomeScreenState {
 
     final s = m.scheduledFight;
     if (s != null) {
-      l.add(EventoDeAgenda(s.targetYear, s.targetMonth, s.targetWeek * 2, 'Pelea vs ${s.opponent.name}',
+      final bool torneo = m.esDiaDeTorneo;
+      l.add(EventoDeAgenda(s.targetYear, s.targetMonth, s.targetWeek * 2, torneo ? 'Torneo: ${m.orgDeLaNoche!.nombre}' : 'Pelea vs ${s.opponent.name}',
           s.sede == null ? '' : s.sede!.nombre, AppColors.danger, Icons.sports_mma));
-      if (s.targetWeek * 2 > 2) {
+      // En un torneo la báscula es la misma mañana.
+      if (!torneo && s.targetWeek * 2 > 2) {
         l.add(EventoDeAgenda(s.targetYear, s.targetMonth, s.targetWeek * 2 - 2, 'Pesaje', 'vs ${s.opponent.name}',
             AppColors.warning, Icons.monitor_weight));
       }
@@ -1425,7 +1464,7 @@ extension _Movil on _HomeScreenState {
       if (m.objetivos.isNotEmpty) _panelObjetivos(),
       if (m.deberes != null) _panelDeberes(m.deberes!),
       if (s != null)
-        _filaAgenda(Icons.sports_mma, 'Pelea vs ${s.opponent.name}',
+        _filaAgenda(Icons.sports_mma, m.esDiaDeTorneo ? 'Torneo: ${m.orgDeLaNoche!.nombre}' : 'Pelea vs ${s.opponent.name}',
             '${s.dateString}  ·  en ${m.daysUntilFight()} días${s.sede == null ? '' : '  ·  ${s.sede!.nombre}'}',
             color: AppColors.danger),
       if (m.suspendido)

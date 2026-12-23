@@ -5,8 +5,9 @@
 // Propuesta elegida por el jugador (diciembre de 2026): "metas y logros del
 // promotor y del agente, con recompensa".
 import 'despues.dart';
+import 'entrenador.dart';
 
-enum OficioDeMeta { promotora, agencia }
+enum OficioDeMeta { promotora, agencia, mesa, entrenador }
 
 /// Lo que miran las metas: tus dos negocios y lo que hay que buscar en el
 /// mundo (los clientes que pelean en la UFA).
@@ -14,7 +15,14 @@ class EstadoDeLosNegocios {
   final Promotora? promotora;
   final Agencia? agencia;
   final int clientesEnLaUfa;
-  const EstadoDeLosNegocios({this.promotora, this.agencia, this.clientesEnLaUfa = 0});
+
+  /// La mesa de comentaristas y tu carrera de entrenador.
+  final MesaDeComentarista? mesa;
+  final CarreraDeEntrenador? entrenador;
+  const EstadoDeLosNegocios({this.promotora, this.agencia, this.clientesEnLaUfa = 0, this.mesa, this.entrenador});
+
+  /// Noches narradas.
+  int get noches => (mesa?.aciertos ?? 0) + (mesa?.fallos ?? 0);
 }
 
 class MetaDeNegocio {
@@ -96,6 +104,45 @@ final List<MetaDeNegocio> kMetasDeNegocio = [
       (e) => (e.agencia?.fama ?? 0, 50), dinero: 25000),
   MetaDeNegocio('a_fama80', OficioDeMeta.agencia, 'El agente que todos quieren', 'Llega a 80 de fama como agente.',
       (e) => (e.agencia?.fama ?? 0, 80), dinero: 100000),
+  // La mesa.
+  MetaDeNegocio('m_noche1', OficioDeMeta.mesa, 'Probando, probando', 'Narra tu primera estelar.', (e) => (e.noches, 1), dinero: 1000),
+  MetaDeNegocio('m_noches10', OficioDeMeta.mesa, 'Sin guion', 'Narra diez estelares.', (e) => (e.noches, 10), dinero: 5000, nombre: 2),
+  MetaDeNegocio('m_noches50', OficioDeMeta.mesa, 'De la casa', 'Narra cincuenta estelares.', (e) => (e.noches, 50), dinero: 25000, nombre: 3),
+  MetaDeNegocio('m_noches120', OficioDeMeta.mesa, 'Media vida al micro', 'Narra ciento veinte estelares.', (e) => (e.noches, 120),
+      dinero: 60000, nombre: 4),
+  MetaDeNegocio('m_aciertos25', OficioDeMeta.mesa, 'Ojo clínico', 'Acierta veinticinco pronósticos.', (e) => (e.mesa?.aciertos ?? 0, 25),
+      dinero: 12000, nombre: 2),
+  MetaDeNegocio('m_aciertos80', OficioDeMeta.mesa, 'Lo dijo antes', 'Acierta ochenta pronósticos.', (e) => (e.mesa?.aciertos ?? 0, 80),
+      dinero: 40000, nombre: 3),
+  MetaDeNegocio('m_cree70', OficioDeMeta.mesa, 'Te creen', 'Llega a 70 de credibilidad.', (e) => (e.mesa?.credibilidad ?? 0, 70),
+      dinero: 8000, nombre: 2),
+  MetaDeNegocio('m_cree90', OficioDeMeta.mesa, 'Palabra de comentarista', 'Llega a 90 de credibilidad.',
+      (e) => (e.mesa?.credibilidad ?? 0, 90), dinero: 30000, nombre: 3),
+  MetaDeNegocio('m_casa85', OficioDeMeta.mesa, 'Silla con tu nombre', 'Llega a 85 con la promotora que retransmites.',
+      (e) => (e.mesa?.relacion ?? 0, 85), dinero: 15000, nombre: 2),
+  MetaDeNegocio('m_ufa', OficioDeMeta.mesa, 'La mesa grande', 'Siéntate en la mesa de la UFA.',
+      (e) => (_si(e.mesa?.cadena == 'UFA'), 1), dinero: 30000, nombre: 3),
+  // Entrenar.
+  MetaDeNegocio('e_gana1', OficioDeMeta.entrenador, 'La otra esquina', 'Gana tu primera pelea como entrenador.',
+      (e) => (e.entrenador?.victorias ?? 0, 1), dinero: 1000),
+  MetaDeNegocio('e_gana10', OficioDeMeta.entrenador, 'Diez manos levantadas', 'Gana diez peleas con tus pupilos.',
+      (e) => (e.entrenador?.victorias ?? 0, 10), dinero: 6000, nombre: 2),
+  MetaDeNegocio('e_gana40', OficioDeMeta.entrenador, 'Un método', 'Gana cuarenta peleas con tus pupilos.',
+      (e) => (e.entrenador?.victorias ?? 0, 40), dinero: 30000, nombre: 3),
+  MetaDeNegocio('e_campeon', OficioDeMeta.entrenador, 'Cinturón ajeno', 'Haz campeón a uno de los tuyos.',
+      (e) => (e.entrenador?.campeones.length ?? 0, 1), dinero: 15000, nombre: 4),
+  MetaDeNegocio('e_campeones3', OficioDeMeta.entrenador, 'No fue suerte', 'Haz campeones a tres de los tuyos.',
+      (e) => (e.entrenador?.campeones.length ?? 0, 3), dinero: 50000, nombre: 5),
+  MetaDeNegocio('e_nivel4', OficioDeMeta.entrenador, 'Te preguntan a ti', 'Llega al nivel 4 de entrenador.',
+      (e) => (e.entrenador?.nivel ?? 0, 4), dinero: 8000, nombre: 2),
+  MetaDeNegocio('e_nivel8', OficioDeMeta.entrenador, 'Se cita tu nombre', 'Llega al nivel 8 de entrenador.',
+      (e) => (e.entrenador?.nivel ?? 0, 8), dinero: 40000, nombre: 4),
+  MetaDeNegocio('e_premio', OficioDeMeta.entrenador, 'Entrenador del año', 'Gana el premio al entrenador del año.',
+      (e) => (e.entrenador?.premios.length ?? 0, 1), dinero: 20000, nombre: 3),
+  MetaDeNegocio('e_establo25', OficioDeMeta.entrenador, 'La pared llena', 'Que tu establo gane veinticinco peleas.',
+      (e) => (e.entrenador?.victoriasDelEstablo ?? 0, 25), dinero: 15000, nombre: 2),
+  MetaDeNegocio('e_escuela3', OficioDeMeta.entrenador, 'Los tuyos enseñan', 'Que tres de los que entrenaste sean entrenadores.',
+      (e) => (e.entrenador?.escuela.length ?? 0, 3), dinero: 20000, nombre: 3),
 ];
 
 /// El valor de una promotora si la vendes: la caja menos lo que debe, los

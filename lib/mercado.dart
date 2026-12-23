@@ -123,7 +123,7 @@ void aplicarMercado(Map<String, EstadoDeLiga> estado, {double factorBolsas = 1.0
 
 /// El prestigio de fábrica de una liga.
 int prestigioDeFabrica(League l) {
-  _anotarDeFabrica();
+  if (_deFabrica[l.acronym] == null) _anotarDeFabrica();
   return _deFabrica[l.acronym]?.$1 ?? l.prestige;
 }
 

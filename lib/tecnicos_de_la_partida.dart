@@ -31,6 +31,8 @@ import 'tecnico.dart';
 import 'tecnicos_despues.dart';
 import 'tu_gente.dart';
 import 'equipo.dart';
+import 'gimnasios_de_la_partida.dart';
+import 'entrenadores_rivales.dart';
 
 /// El papel de quien te entrena.
 const String kEntrenadorPrincipal = 'Entrenador principal';
@@ -130,7 +132,10 @@ class TecnicosDePartida {
       required bool Function(String) ocupado,
       bool joven = false,
       int masEnsena = 0,
-      int masFama = 0}) {
+      int masFama = 0,
+      String? llamado,
+      Pasado? pasado,
+      int? edad}) {
     if (_semilla == 0) _semilla = 1 + nuevoAzar().nextInt(1 << 30);
     final String clave = 'entrenador.${++_creados}';
     return fichas[clave] = crearTecnico(
@@ -142,7 +147,11 @@ class TecnicosDePartida {
       joven: joven,
       masEnsena: masEnsena,
       masFama: masFama,
-      ocupado: (n) => ocupado(n) || fichas.values.any((t) => t.nombre == n),
+      llamado: llamado,
+      siendo: pasado,
+      edadHoy: edad,
+      ocupado: (n) =>
+          ocupado(n) || fichas.values.any((t) => t.nombre == n) || kEntrenadoresDeElite.any((e) => e.nombre == n),
     );
   }
 
@@ -245,7 +254,8 @@ extension TecnicosDeLaPartida on Manager {
   int baseDe(String nombre) {
     final Tecnico? t = tecnicos.porNombre(nombre);
     if (t == null) return sueldoDelEquipo(nombre);
-    return redondea(valorDelTecnico(t) * (0.82 + 0.16 * suerteFija(int.tryParse(t.clave.split('.').last) ?? 0, 40)));
+    // Siempre acaba en 50: los demás cobran cifras redondas, y nadie cobra lo mismo que otro.
+    return (valorDelTecnico(t) * (0.82 + 0.16 * suerteFija(int.tryParse(t.clave.split('.').last) ?? 0, 40))) ~/ 100 * 100 + 50;
   }
 
   // ── LO QUE COBRA CADA UNO ─────────────────────────────────────────────────
@@ -684,7 +694,7 @@ extension TecnicosDeLaPartida on Manager {
     if (d != Destino.otroGimnasio && d != Destino.conLosSuyos) return '';
     final GymTier hoy = currentGym?.tier ?? tierDeTuGimnasio(playerGym?.level ?? 1);
     final List<Gym> sitios = [
-      for (final g in availableGyms)
+      for (final g in todosLosGimnasios)
         if (g.clave != currentGym?.clave && !estaCerrado(g))
           if (d == Destino.conLosSuyos
               ? g.region == (t?.region ?? 'España') && g.tier.index <= GymTier.medio.index
@@ -701,7 +711,7 @@ extension TecnicosDeLaPartida on Manager {
     final int dado = r.nextInt(100);
     if (dado < 14 && loQueSuenas > 0.45) return (Gancho.unMillonario, _aQuienLlevaria(r), '');
     final SitioNuevo? viejo =
-        tecnicos.fuera.where((s) => s.principal && availableGyms.any((g) => g.clave == s.sitio && !estaCerrado(g)) && s.sitio != currentGym?.clave).lastOrNull;
+        tecnicos.fuera.where((s) => s.principal && todosLosGimnasios.any((g) => g.clave == s.sitio && !estaCerrado(g)) && s.sitio != currentGym?.clave).lastOrNull;
     if (dado < 34 && viejo != null) return (Gancho.unViejoConocido, _aQuienLlevaria(r), viejo.sitio);
     int siEsta(String? n) {
       final Fighter? f = n == null || n == currentFighter.name || esCompanero(n) ? null : delMundo(n);
@@ -735,7 +745,7 @@ extension TecnicosDeLaPartida on Manager {
   }
 
   /// El nombre de donde le llaman.
-  String nombreDelSitio(String sitio) => availableGyms.where((g) => g.clave == sitio).firstOrNull?.name ?? sitio;
+  String nombreDelSitio(String sitio) => gymPorClave(sitio)?.name ?? sitio;
 
   // ── EN MARCHA ─────────────────────────────────────────────────────────────
 
@@ -1024,7 +1034,7 @@ extension TecnicosDeLaPartida on Manager {
     final OfertaAlTecnico? o = tecnicos.oferta;
     if (o == null || !o.principal || o.fase != Fase.sobreLaMesa || o.destino != Destino.otroGimnasio) return false;
     if (playerGym != null || o.peleador > 0 && scheduledFight?.opponent.id == o.peleador) return false;
-    final Gym? g = availableGyms.where((x) => x.clave == o.sitio).firstOrNull;
+    final Gym? g = gymPorClave(o.sitio);
     return g != null && sePuedeEntrenarEn(g) && currentFighter.reputation >= g.minReputation;
   }
 
@@ -1040,7 +1050,7 @@ extension TecnicosDeLaPartida on Manager {
         ..dicho.add((1, 'No hay adónde ir. Me lo he inventado. Perdona.'));
       return;
     }
-    final Gym g = availableGyms.firstWhere((x) => x.clave == o.sitio);
+    final Gym g = gymPorClave(o.sitio)!;
     final Tecnico t = tecnicos.porNombre(o.quien)!;
     final List<String> dejas = [for (final f in equipo.take(2)) f.name];
     llevarA(t, g.clave);
@@ -1101,7 +1111,7 @@ extension TecnicosDeLaPartida on Manager {
       ));
     _cambiarElChat(t.nombre);
     tecnicos.enGimnasio.removeWhere((_, c) => c == t.clave);
-    if (sitio != null && availableGyms.any((g) => g.clave == sitio)) tecnicos.enGimnasio[sitio] = t.clave;
+    if (sitio != null && gymPorClave(sitio) != null) tecnicos.enGimnasio[sitio] = t.clave;
     tecnicos.enGimnasio[_miSitio!] = '';
     tuGente?.remove(t.clave);
     estadoDe(t.nombre)
@@ -1368,7 +1378,7 @@ extension TecnicosDeLaPartida on Manager {
       _cambiarElChat(o.quien);
       final String sitio = _miSitio!;
       tecnicos.enGimnasio[sitio] = '';
-      if (availableGyms.any((g) => g.clave == o.sitio)) tecnicos.enGimnasio[o.sitio] = clave;
+      if (gymPorClave(o.sitio) != null) tecnicos.enGimnasio[o.sitio] = clave;
       _notarSuFalta(avances: (15 + meses).clamp(20, 75), cuanto: bien ? 0.03 : 0.05);
       _buscarQuienLeSustituya(bien ? o.quien : null);
     } else {

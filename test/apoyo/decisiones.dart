@@ -2,9 +2,11 @@
 // lista para cada historia y mirar qué ha cambiado.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/agent.dart';
+import 'package:mma_manager/caracter.dart';
 import 'package:mma_manager/cercanos.dart';
 import 'package:mma_manager/consecuencias.dart';
 import 'package:mma_manager/fighter.dart';
@@ -28,11 +30,13 @@ Future<Manager> abrir() async {
 
 Gym gimnasio(String clave) => availableGyms.firstWhere((g) => g.clave == clave);
 
-Fighter rivalDe(Manager m, [int i = 0]) => m
-    .getLeagueRanking(m.currentLeague!)
-    .where((x) => x.name != m.currentFighter.name && !m.companeros.contains(x.name) && m.delMundo(x.name) != null)
-    .map((x) => m.delMundo(x.name)!)
-    .elementAt(i);
+Fighter rivalDe(Manager m, [int i = 0]) {
+  final l = [
+    for (final x in m.getLeagueRanking(m.currentLeague!))
+      if (x.name != m.currentFighter.name && !m.companeros.contains(x.name)) ?m.delMundo(x.name),
+  ];
+  return l[min(i, l.length - 1)];
+}
 
 /// Deja la partida lista para que [t] pueda empezar.
 void preparar(Manager m, TipoDeHistoria t, int n) {
@@ -57,6 +61,10 @@ void preparar(Manager m, TipoDeHistoria t, int n) {
   m.patrimonio.casaDeTusPadres = false;
   m.historias = Historias();
   m.consecuencias = Consecuencias();
+  // Los que cerraron en la de antes, abiertos otra vez.
+  for (final g in m.gimnasios.casas.values) {
+    g.cerrado = 0;
+  }
   m.calorDeRivalidad.clear();
   // Otro mes: el archivo no apunta dos veces el mismo hecho en el mismo mes.
   if (++m.month > 12) {
@@ -176,6 +184,7 @@ Map<String, Object?> estadoDe(Manager m) {
     'entrenador': m.entrenadorPrincipal?.nombre, 'sin entrenador': m.sinEntrenador, 'liga': m.currentLeague?.acronym, 'peso': f.weightClass,
     'retirado': m.isRetired, 'puesto': f.rank, 'país': f.pais, 'peleas de contrato': m.fightsLeftOnContract, 'revancha': m.revanchaPorElTitulo, 'sin ofertas': m.avancesSinOfertas,
     'no llaman': [for (final l in availableLeagues) if (m.noTeLlama(l)) l.acronym], 'local': m.playerGym?.name,
+    'contrato': m.currentContractPurse, 'oferta': m.currentLeagueOffer?.league.name,
   };
 }
 
@@ -252,6 +261,23 @@ List<String> loQueNoSeCumple(Manager m, String dice, String antes) {
   if (tras(r'\. (?!El lunes)([^\n.]+) vuelve a entrenar contigo') case final String x) {
     if (!m.companeros.contains(x)) mal.add('$x no está en el gimnasio');
   }
+  // Las de lo que quiere cada uno (lib/historias_de_metas.dart).
+  if (tras(r'^(?:La promotora escribe tu nombre|La promotora no se lo piensa): ([^\n]+?), por el cintur') case final String x) {
+    if (!m.peleaHablada(x)) mal.add('la pelea con $x no está hablada');
+  }
+  pide('Será vuestra próxima pelea', m.rivalPedido != null && m.peleaHablada(m.rivalPedido!), 'esa pelea no está hablada');
+  pide(RegExp('vacía la taquilla|no vuelve por el gimnasio'), m.consecuencias.seFueron.isNotEmpty, 'sigue en el gimnasio');
+  if (tras(r'([^\n]+?) es el siguiente en la lista') case final String x) {
+    final String quien = x.split('. ').last;
+    if (m.delMundo(quien)!.rank > 1) mal.add('$quien no es el siguiente');
+  }
+  if (RegExp(r'^([^\n]+?) ya es de ([^\n]+)\.$', multiLine: true).firstMatch(dice) case final Match x) {
+    if (m.delMundo(x.group(1)!)?.leagueTag == 'CFF') mal.add('${x.group(1)} sigue donde estaba');
+  }
+  if (tras(r'tienes un contrato de ([^\n]+) en la mesa') case final String x) {
+    if (m.currentLeagueOffer?.league.name != x) mal.add('no hay contrato de $x');
+  }
+  pide('Te suben la bolsa', !antes.contains('"contrato":${m.currentContractPurse},'), 'cobras lo mismo');
   pide(RegExp('al mes'), m.consecuencias.toJson().isNotEmpty || m.activeSponsors.isNotEmpty, 'no se paga nada');
   return mal;
 }
@@ -459,6 +485,38 @@ void situar(Manager m, TipoDeHistoria t, int n) {
           f.age = 34;
         default:
           break;
+      }
+    case TipoDeHistoria.soloUnHueco:
+      f.setAll(74);
+      rivalDe(m).rank = 0;
+      for (final c in m.equipo) {
+        c
+          ..leagueTag = rivalDe(m).leagueTag
+          ..weightClass = f.weightClass
+          ..rank = 7
+          ..setAll(73);
+        m.metas[m.idDe(c)] = MetaDePersona(Meta.serCampeon, m.mesDeHoy);
+      }
+    case TipoDeHistoria.elCuaderno:
+      f.setAll(74);
+      for (final c in m.equipo) {
+        c
+          ..age = 22
+          ..potentialCap = 88
+          ..setAll(n % 3 == 0 ? 73 : 66);
+      }
+    case TipoDeHistoria.elGuion:
+      f.setAll(rivalDe(m, 4).mediaGeneral);
+    case TipoDeHistoria.seMarcha:
+      m.currentLeague = availableLeagues.firstWhere((l) => l.acronym == 'CFF');
+      for (final c in m.equipo) {
+        c
+          ..leagueTag = 'CFF'
+          ..rank = 9
+          ..age = 27
+          ..wins = 15
+          ..losses = 1
+          ..setAll(80);
       }
     case TipoDeHistoria.seInunda:
       break;

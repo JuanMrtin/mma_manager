@@ -16,8 +16,14 @@ import 'estudio.dart';
 import 'firma.dart';
 import 'grappling.dart';
 import 'mercado.dart';
+import 'metas_de_la_gente.dart';
 import 'novedades_base.dart';
 import 'fighter_database.dart';
+import 'economia.dart';
+import 'economia_de_la_partida.dart';
+import 'oficios.dart';
+import 'historia_de_la_partida.dart';
+import 'oficios_de_la_partida.dart';
 import 'despues.dart';
 import 'metas_de_negocio.dart';
 import 'fight_engine.dart';
@@ -25,7 +31,10 @@ import 'nemesis.dart';
 import 'opciones_partida.dart';
 import 'persona.dart';
 import 'premios.dart';
+import 'realismo_de_la_partida.dart';
 import 'realismo_config.dart';
+import 'representantes.dart';
+import 'representantes_de_la_partida.dart';
 import 'rueda_prensa.dart';
 import 'fuera_de_casa.dart';
 import 'gym.dart';
@@ -47,6 +56,7 @@ import 'consecuencias.dart';
 import 'comision.dart';
 import 'mente.dart';
 import 'variador.dart';
+import 'vitrina.dart';
 import 'pelea_rapida.dart';
 import 'anuncios.dart';
 import 'noche.dart';
@@ -61,6 +71,9 @@ import 'estadisticas.dart';
 import 'grand_prix.dart';
 import 'reality.dart';
 import 'boxeo.dart';
+import 'carrera_deportes.dart';
+import 'deportes_de_la_partida.dart';
+import 'disciplinas.dart';
 import 'kickboxing.dart';
 import 'nacionalidad.dart';
 import 'reglas.dart';
@@ -98,6 +111,12 @@ import 'imagen.dart';
 import 'realismo.dart';
 import 'salon_de_la_fama.dart';
 import 'tecnicos_de_la_partida.dart';
+import 'gimnasios_del_mundo.dart';
+import 'gimnasios_de_la_partida.dart';
+import 'promotoras_del_mundo.dart';
+import 'aficion.dart';
+import 'aficion_de_la_partida.dart';
+import 'promotoras_de_la_partida.dart';
 import 'tecnico.dart';
 import 'oferta_al_tecnico.dart';
 import 'oferta_giros.dart';
@@ -125,6 +144,10 @@ class RandomEvent {
   /// Al elegir la primera opción suena algo épico (el montaje de
   /// entrenamiento, ver huevos.dart).
   final bool epico;
+
+  /// De qué sistema sale (realismo_config.dart): quién la lleva y si alguien
+  /// te dice lo que haría.
+  Sistema de = Sistema.acontecimientos;
 
   /// La tercera opción, en las decisiones que la tienen.
   final String? optionC;
@@ -263,6 +286,17 @@ class ScheduledFight {
 
   /// Con [boxeo], de kickboxing (lib/kickboxing.dart).
   bool kick = false;
+
+  /// Con [boxeo], qué deporte es (`Deporte.name`) y quién lo organiza. Vacío en
+  /// las llamadas de siempre (lib/deportes_de_la_partida.dart).
+  String deporte = '', orgDeporte = '';
+
+  /// El número del rival en ese deporte; 0 en un torneo.
+  int atleta = 0;
+  bool tituloDeporte = false;
+
+  /// Lo que se suma a la bolsa si ganas.
+  int primaDeporte = 0;
 
   /// Ya hubo cara a cara en la semana de pelea.
   bool caraACara = false;
@@ -413,6 +447,9 @@ class Manager {
 
   // Equipo
   AgentContract? agentContract;
+
+  /// Las oficinas y lo tuyo con la tuya (lib/representantes_de_la_partida.dart).
+  Representantes representantes = Representantes();
   AgentOffer? pendingAgentOffer;
   AgentOffer? pendingAgentRenewalOffer;
   bool agentRenewalRejected = false; // Si rechaza, no volver a ofrecer
@@ -486,6 +523,16 @@ class Manager {
 
   /// Acaba de salir otro: hoy no toca más.
   bool get acabaDePasarAlgo => _eventCooldown > 0;
+
+  /// Una decisión del mes: si acaba de salir otra, espera unos días. Con solo
+  /// tus negocios no hay días que esperar.
+  void traer(RandomEvent e) {
+    if (_pendingEvent == null && _eventCooldown > 0 && (entrenando || !isRetired)) {
+      if (_enEspera.length < 2) _enEspera.add((e, currentAbsWeek, scheduledFight));
+      return;
+    }
+    pendingEvent = e;
+  }
 
   /// Empieza otra etapa: lo que estaba sin contestar ya no va contigo.
   void _olvidarSucesos() {
@@ -696,6 +743,7 @@ class Manager {
         for (final x in archivo.fichas.values) x.nombre,
         for (final r in historiaTitulos.values) ...[for (final x in r) x.nombre],
         ...rivals,
+        ...losDeportes.mundo.nombres,
         // Ni los de la base que un paquete o el editor enseñan con otro nombre.
         ...NameOverrides.peleadoresPuestos.keys,
       };
@@ -1130,6 +1178,9 @@ Manager({
       },
       nivelesBase: nivelesMundo,
       ano: anoCerrado ?? year - 1,
+      gusto: (l, f) => gustoDeLasPromotoras(l, f) + yaTeniaFirmado(l, f),
+      loDejan: losQueLoDejan,
+      bolsillo: bolsilloDeLasPromotoras,
     );
     // Los rosters en memoria quedan viejos: se reconstruyen al pedirlos.
     _leagueRosters.clear();
@@ -1151,6 +1202,11 @@ Manager({
       ..sort((a, b) => a.rank.compareTo(b.rank));
     for (final f in retirados) {
       recordarRetirada(f);
+    }
+    seVanAlMuro(retirados);
+    seRetiranDelMundo(retirados);
+    seRetiranYRepresentan(retirados);
+    for (final f in retirados) {
       final bool notable = f.rank <= 15 && f.wins >= 8;
       if (notable) {
         final String? a = ligaDeEtiqueta(f.leagueTag);
@@ -1578,10 +1634,17 @@ Manager({
       // ── LA VIDA FUERA DEL GIMNASIO (lib/despues.dart): la mesa, la
       //    promotora y la agencia siguen mientras entrenas ──
       _mesDeLaSegundaVida();
+      revisarLasMetas();
+      mesDeLosOficios();
+      mesDeLaHistoria();
+      mesDeLosDeportes();
 
       // ── LÍMITE DE DEUDA: no se puede caer por debajo de -5.000€ ──
       // Si llegás a ese punto la promotora no te ofrece peleas hasta que pagues.
-      if (money < -5000) money = -5000;
+      // Lo que no cabe en el descubierto se debe de verdad
+      // (lib/economia_de_la_partida.dart).
+      mesDelBolsillo();
+      cerrarElMesEnRojo();
 
       // La foto del mes que empieza (lib/desarrollo.dart): antes del declive
       // de la edad, que es cosa del mes que se cierra.
@@ -1612,7 +1675,13 @@ Manager({
       }
       _caducarRangosEnOtrosPesos();
       _mesDeLosCinturones();
+      mesDeLosGimnasios();
+      mesDeLosRepresentantes();
+    mesDeLasPromotoras();
+    mesDeLaAficion();
       mesDeLaGente();
+      mesDeLasMetas(_rng);
+      elResumenDelMes();
     }
 
     // Fin de carrera. Se comprueba después de envejecer y solo fuera de una
@@ -1647,7 +1716,9 @@ Manager({
       consecuencias.deQue[TipoDeHistoria.lejos.name] = volverACasa();
     }
     _sacarDeLaEspera();
+    tuEsquinaPrepara();
     avanceDeLosTecnicos();
+    avanceDeLosDeportes();
     _avanzarLasHistorias();
 
     // Los últimos días antes de la pelea son del pesaje: salió una charla en un
@@ -1657,6 +1728,7 @@ Manager({
         injuredWeeks == 0 &&
         parado == null &&
         _eventCooldown == 0 &&
+        activo(Sistema.acontecimientos) &&
         cabeOtraDecision &&
         !semanaDePelea &&
         nuevoAzar().nextInt(100) < (14 * opciones.factorEventos).round()) {
@@ -1694,6 +1766,7 @@ Manager({
       if (activeSponsors.length >= maxSponsorSlots) {
         sponsorChance = myRep >= 60 ? 6 : 0;
       }
+      sponsorChance = (sponsorChance * empujeDelAgente(Encargo.marcas)).round();
       if (sponsorChance > 0 && nuevoAzar().nextInt(100) < sponsorChance) _tryGenerateSponsorOffer();
     }
     // Simular peleas de título NPC (~2/año por liga)
@@ -1787,7 +1860,7 @@ Manager({
       // Las promotoras no programan peleas si estás en números rojos
       // Umbral reducido a 6 semanas (era 8) y probabilidad a 70% (era 55%) → ~4-5 peleas/año
       if (money >= -1000 && !suspendido && reality == null && nacional == null &&
-          weeksSinceLastFight > 21 + recuperacionDelCorte) { // 21 × 2días ≈ 6 sem
+          weeksSinceLastFight > (21 / empujeDelAgente(Encargo.peleas)).round().clamp(14, 24) + recuperacionDelCorte) { // 21 × 2días ≈ 6 sem
         if (nuevoAzar().nextInt(100) < 70) {
           final FightOffer? torneo = enGrandPrix ? _ofertaDeGrandPrix(nuevoAzar()) : null;
           if (torneo != null) {
@@ -2074,10 +2147,21 @@ Manager({
 
   Patrimonio patrimonio = Patrimonio();
 
+  /// Cómo vives, lo que debes y en qué estás metido (lib/economia.dart).
+  Bolsillo bolsillo = Bolsillo();
+
+  /// Lo que haces cuando no peleas: lo que se te da, lo aprendido y para quién
+  /// trabajas (lib/oficios.dart).
+  LosOficios oficios = LosOficios();
+
+  /// La vitrina, los Eternos, las escuelas y lo que se va descubriendo
+  /// (lib/historia_de_la_partida.dart).
+  LaHistoria laHistoria = LaHistoria();
+
   /// El coste de vida del mes: sube con lo que tienes, y con casa propia no
   /// hay alquiler.
   int get costeDeVida {
-    final int base = money > 100000 ? 4000 : (money > 50000 ? 1500 : (money > 10000 ? 700 : 300));
+    final int base = costeDelTren;
     return patrimonio.casa > 0 ? (base * kCosteDeVidaConCasa).round() : base;
   }
 
@@ -2088,6 +2172,9 @@ Manager({
   int get patrimonioNeto =>
       money +
       patrimonio.valorDeLaCasa +
+      valorDelCoche +
+      bolsillo.aMedias.fold<int>(0, (s, a) => s + a.valor) -
+      bolsillo.loQueDebes +
       activeInvestments.where((i) => !i.hasLost).fold(0, (s, i) => s + i.amountInvested);
 
   /// El mes del patrimonio: mantenimiento, calma en casa, la mansión, las
@@ -2114,7 +2201,8 @@ Manager({
   void _descansoEnCasa() {
     if (consecuencias.fuera != null) return;
     final double d = patrimonio.descanso;
-    if (d > 0) fatigue = (fatigue - d).clamp(0.0, 100.0);
+    final double coche = bolsillo.coche?.descanso ?? 0;
+    if (d + coche > 0) fatigue = (fatigue - d - coche).clamp(0.0, 100.0);
     if (injuredWeeks > 0 && patrimonio.extras.contains(ExtraDeCasa.camara) && _rng.nextBool()) injuredWeeks--;
   }
 
@@ -2248,6 +2336,7 @@ Manager({
 
   bool puedesHacerDocumental(int i) =>
       patrimonio.documental < 0 &&
+      activo(Sistema.documentales) &&
       mesesParaOtroDocumental == 0 &&
       currentFighter.socialMediaFollowers >= kDocumentales[i].seguidoresMinimos;
 
@@ -3055,7 +3144,7 @@ Manager({
   }
 
   String investMoney(int investmentIndex) {
-    if (investmentIndex < 0 || investmentIndex >= availableInvestments.length) return 'Inversión no disponible.';
+    if (investmentIndex < 0 || investmentIndex >= availableInvestments.length || !activo(Sistema.inversiones)) return 'Inversión no disponible.';
     final data = availableInvestments[investmentIndex];
     final int cost = data['cost'] as int;
     if (money < cost) return 'Necesitas \$$cost para esta inversión.';
@@ -3640,6 +3729,18 @@ Manager({
     return currentOffer != null;
   }
 
+  /// Libre para que te ofrezcan pelea hoy mismo.
+  bool get puedesPelearYa =>
+      currentLeague != null && fightsLeftOnContract > 0 && scheduledFight == null && currentOffer == null && !suspendido &&
+      injuredWeeks <= 0 && reality == null && nacional == null && !enGrandPrix && !isInKots && weeksSinceLastFight > 8;
+
+  /// La oferta que tenía que llegar, ya. false si no hay con quién.
+  bool adelantarLaOferta() {
+    if (!puedesPelearYa) return false;
+    _fightOfferCooldown = 0;
+    return ofrecerPelea();
+  }
+
   /// true si ha llegado una oferta.
   bool llamarAlAgente() {
     if (!puedesLlamarAlAgente) return false;
@@ -4069,7 +4170,7 @@ Manager({
 
   /// Lo que paga [s] al mes a este peleador, redondeado a decenas.
   int valorDeMarca(Sponsor s) =>
-      (s.monthlyIncome * multiplicadorComercial * empujonDe(Mirada.comercial) / 10).round() * 10;
+      (s.monthlyIncome * multiplicadorComercial * empujonDe(Mirada.comercial) * paraLasMarcas * tarifaDelAgente / 10).round() * 10;
 
   /// Desde qué nivel de marca te llaman. Las de barrio dejan de hacerlo cuando
   /// ya eres alguien: es lo que evita que a una estrella le ofrezcan la
@@ -4200,7 +4301,13 @@ Manager({
   // --- EVENTOS ALEATORIOS ---
   // ========================================================================
   void _generateRandomEvent() {
-    pendingEvent = buildRandomEvent(this, _rng);
+    final RandomEvent e = buildRandomEvent(this, _rng);
+    if (modoDe(Sistema.acontecimientos) == Modo.automatico) {
+      _eventCooldown = 4;
+      loResuelveTuGente(e);
+      return;
+    }
+    pendingEvent = e;
   }
 
   /// Los últimos eventos que han salido, para no repetirlos seguidos.
@@ -4272,6 +4379,8 @@ Manager({
   void aplazarPelea(int avances) {
     final sf = scheduledFight;
     if (sf == null) return;
+    // Un torneo no se mueve por nadie.
+    if (esDiaDeTorneo) return seCaeTuPelea('El torneo no espera.');
     final f = _fechaDentroDe(weeksUntilFight() + avances);
     sf
       ..targetWeek = f.$1
@@ -4332,8 +4441,10 @@ Manager({
     final String dias = '${avances * 2} días de baja';
     final sf = scheduledFight;
     if (sf != null && weeksUntilFight() <= injuredWeeks) {
+      final OrgDeporte? torneo = esDiaDeTorneo ? orgDeLaNoche : null;
       scheduledFight = null;
       assignedReferee = null;
+      if (torneo != null) return '$dias · no llegas al torneo, ${torneo.nombre}: tu sitio es para otro';
       _addSocialNews('${currentFighter.name} se lesiona y se cae de la pelea contra ${sf.opponent.name}.');
       return '$dias · no llegas a la pelea contra ${sf.opponent.name}: se cancela';
     }
@@ -4556,7 +4667,8 @@ Manager({
     if (liga == null) return 0;
     // Tras un año viviendo allí, su público también es tuyo.
     if (teHanAdoptado && s.pais == base.pais && !rivalDeLaCasa) return 1;
-    return localiaDe(s, paisDelJugador, rivalDeLaCasa: rivalDeLaCasa);
+    final int deQuien = localiaDe(s, paisDelJugador, rivalDeLaCasa: rivalDeLaCasa);
+    return deQuien == 0 && llenasTuLaGrada(sf.opponent) ? 1 : deQuien;
   }
 
   /// La forma que pierdes por aceptar con días de aviso, menos lo que te da el
@@ -4833,7 +4945,10 @@ Manager({
     ];
     if (candidatos.isEmpty) return;
     final String seVa = companeros[_rng.nextInt(companeros.length)];
-    final Fighter llega = candidatos[_rng.nextInt(candidatos.length)];
+    // Casi siempre, alguien que ya entrenaba allí a otra hora.
+    final List<Fighter> deCasa = _losDeLaCasa(candidatos);
+    final List<Fighter> puede = deCasa.isNotEmpty && _rng.nextInt(100) < 75 ? deCasa : candidatos;
+    final Fighter llega = puede[_rng.nextInt(puede.length)];
     companeros[companeros.indexOf(seVa)] = llega.name;
     _sparringsEquipo = null;
     _addMoment('$seVa se va de ${gym.name} y llega ${llega.name} a entrenar contigo.');
@@ -4906,7 +5021,9 @@ Manager({
     final l = puntosDelLocalDeTuGimnasio;
     if (l == null) return 0;
     final t = puntosTuyosEnElGimnasio;
-    return (l.nivel + l.instalaciones + l.tecnicos + t.nivel + t.liga + t.ranking + t.record).clamp(0, 100);
+    // Un cinturón colgado junto al reloj también llama.
+    final int pared = vitrina.todas.any((p) => p.de == tuId && p.donde == DondeEsta.enElGimnasio) ? 3 : 0;
+    return (l.nivel + l.instalaciones + l.tecnicos + t.nivel + t.liga + t.ranking + t.record + pared).clamp(0, 100);
   }
 
   TironDelGimnasio get tironDeTuGimnasio => TironDelGimnasio(atractivoDeTuGimnasio);
@@ -5045,7 +5162,17 @@ Manager({
     final int gente = playerGym != null ? (playerGym!.level + 1).clamp(2, 5) : tamanoDelEquipo(tier);
     // Entrenando, el equipo es tu establo: no entra más gente de la que cabe.
     final int n = min(gente, entrenador?.capacidadDelEstablo ?? gente);
-    companeros = [for (final f in elegirCompaneros(candidatos, n, semillaDe(gym), pesos)) f.name];
+    final List<Fighter> deCasa = fuera == null ? const [] : _losDeLaCasa(candidatos);
+    companeros = {
+      for (final f in elegirCompaneros(deCasa, n, semillaDe(gym), pesos)) f.name,
+      for (final f in elegirCompaneros(candidatos, n, semillaDe(gym), pesos)) f.name,
+    }.take(n).toList();
+  }
+
+  /// Los de [l] que ya entrenan en el gimnasio donde estás.
+  List<Fighter> _losDeLaCasa(List<Fighter> l) {
+    final Map<int, int>? gente = modoDeGimnasios == Modo.apagado ? null : tuCasa?.gente;
+    return gente == null ? const [] : [for (final f in l) if (gente.containsKey(f.id)) f];
   }
 
   /// Si la liga de [etiqueta] es de alguna de las [regiones].
@@ -5369,6 +5496,7 @@ Manager({
           (sinVisado(f.name) ? kEntrenoSinVisado : 1.0);
       double prob(String clave, int v) => probDeMejoraDelEstablo(v,
           multiplicador: e.bonusPara(clave) *
+              (1 + empujeDelOficio(Camino.entrenador)) *
               gym *
               f.talentMult *
               extra *
@@ -5795,6 +5923,7 @@ Manager({
     _globalFighters.removeWhere((x) => identical(x, f));
     _leagueRosters.clear();
     recordarRetirada(f, contigo: true);
+    seVanAlMuro([f]);
     leyendasRetiradas.insert(0, LeyendaRetirada(f.name, '${f.wins}-${f.losses}-${f.draws}', f.age, year, liga, f.titleWins > 0,
         fortuna: _fortunaAlRetirarse(f)));
     _quizaEntraEnTuEscuela(f);
@@ -6298,6 +6427,24 @@ Manager({
   // --- EL CRUCE AL BOXEO (lib/boxeo.dart) ---
   // ========================================================================
 
+  /// Los otros deportes: su gente, tu carrera en cada uno y con quién hablas
+  /// (lib/deportes_de_la_partida.dart). La gente va con el mundo guardado.
+  LosDeportes losDeportes = LosDeportes();
+
+  double get parteDeLaPromotora => _parteDeLaPromotora;
+  void modDeHoy(String que, int cuanto) => _aplicarModCorte(que, cuanto);
+  void secuelasDe(String metodo) => _aplicarSecuelas(metodo);
+  String suspender(Suspension s) => _suspender(s);
+  (int, int, int) fechaDentroDe(int avances) => _fechaDentroDe(avances);
+
+  /// Alguien que llega a la jaula desde fuera.
+  void entraEnElMundo(Fighter f) {
+    if (_globalFighters.any((x) => x.name == f.name)) return;
+    _globalFighters.add(f);
+    _leagueRosters.clear();
+    pedirGuardadoDelMundo();
+  }
+
   /// Récord de boxeo, aparte del de MMA.
   int victoriasBoxeo = 0;
   int derrotasBoxeo = 0;
@@ -6333,6 +6480,7 @@ Manager({
   /// El nombre de la noche de boxeo: "UFA Boxing 6" desde la UFA, "Noche de
   /// boxeo" desde las demás. Nunca una noche de MMA de tu promotora.
   String get nocheDeBoxeo {
+    if (scheduledFight?.orgDeporte.isNotEmpty ?? false) return nombreDeLaNoche;
     if (_esKick) return 'Noche de kickboxing';
     if (!boxeoDeCasa) return 'Noche de boxeo';
     final ScheduledFight? s = scheduledFight;
@@ -6354,30 +6502,41 @@ Manager({
     if (_rng.nextDouble() >= 0.006) return;
     ultimaLlamadaBoxeo = currentAbsWeek;
     final int i = _rng.nextInt(kBoxeadores.length);
-    final Boxeador b = kBoxeadores[i];
+    final Boxeador b = boxeadoresDeHoy(kick: false)[i];
     final int bolsa = bolsaDeBoxeo(f.socialMediaFollowers);
     final int parte = (_parteDeLaPromotora * 100).round();
     pendingEvent = RandomEvent(
       'Llamada del boxeo',
       '${boxeoDeCasa ? '$kBoxeoDeLaUfa, la promotora de boxeo de la propia UFA,' : 'Una promotora de boxeo, con permiso de ${liga.name},'} '
-          'quiere a ${f.name} contra ${b.nombre} "${b.apodo}" (${b.record}), a doce asaltos, '
+          'quiere a ${f.name} contra ${b.nombre}${b.apodo.isEmpty ? '' : ' "${b.apodo}"'} (${b.record}), a doce asaltos, '
           'dentro de tres meses. Bolsa: \$${cifraCorta(bolsa)}'
           '${parte > 0 ? ', de la que tu promotora se queda el $parte%' : ''}. Es otro deporte: sin patadas ni '
           'lucha, y doce asaltos son muchos. No cuenta en tu récord de MMA.',
       'Aceptar la pelea',
       'Seguir en la jaula',
-      (m) => m._firmarBoxeo(i, bolsa),
+      (m) => m._firmarBoxeo(i, b, bolsa),
       (m) => 'Le dices que no. Tu sitio está en la jaula.',
     );
   }
 
-  String _firmarBoxeo(int i, int bolsa) {
-    final Boxeador b = kBoxeadores[i];
+  /// El número de quien pelea en las noches de siempre, si está en su deporte.
+  int _numeroDelRival(Deporte d, String nombre) =>
+      losDeportes.mundo.gente[d]?.where((a) => a.nombre == nombre).firstOrNull?.id ?? 0;
+
+  /// Las noches de siempre también van a tu carrera en ese deporte.
+  void _apuntarLaNoche(Deporte d, ScheduledFight? sf, String rival, ResultadoBoxeo r, int neto) {
+    if (sf == null) return;
+    apuntarCombate(d, CombateDeporte(cuando: mesDeHoy, cat: disciplina(d).categoriaPara(currentFighter.weightClass), rivalId: sf.atleta, rival: rival,
+        salio: r.empate ? Salio.empata : r.gano ? Salio.gana : Salio.pierde, como: r.metodo, asalto: r.asalto, antes: r.antesDelLimite, cobro: neto, donde: sf.sede?.nombre ?? ''));
+  }
+
+  String _firmarBoxeo(int i, Boxeador b, int bolsa) {
     final f = _fechaDentroDe(45);
     final rival = _rivalDeBoxeo(b);
     boxeadorFirmado = i;
     scheduledFight = ScheduledFight(rival, f.$1, f.$2, f.$3, bolsa, sede: const Sede('Las Vegas', 'EE.UU.', -8))
-      ..boxeo = true;
+      ..boxeo = true
+      ..atleta = _numeroDelRival(Deporte.boxeo, b.nombre);
     _addSocialNews(boxeoDeCasa
         ? '¡${currentFighter.name} se cruza al boxeo con $kBoxeoDeLaUfa! Doce asaltos contra ${b.nombre} en Las Vegas.'
         : '¡${currentFighter.name} se cruza al boxeo! Doce asaltos contra ${b.nombre} en Las Vegas.');
@@ -6389,6 +6548,7 @@ Manager({
   /// pesaje (`clearWeightCutEffects`). Una sola vez por pelea.
   void prepararseParaElBoxeo() {
     if (scheduledFight?.boxeo != true || modsDeCorte.containsKey('striking')) return;
+    if (scheduledFight!.deporte.isNotEmpty) return prepararseParaElDeporte();
     final Fighter f = currentFighter;
     // Cinco puntos más por los hábitos de la jaula: la guardia para las
     // patadas, el paso de lucha, la distancia de los guantes pequeños.
@@ -6403,6 +6563,8 @@ Manager({
   /// sin el jugador: lo que pasa si se resuelve sola (tests, o la app se
   /// cerró a mitad).
   ResultadoBoxeo pelearBoxeo({Random? rng}) {
+    // Un torneo no va por asaltos: lo juega [resolverBoxeo].
+    if (esDiaDeTorneo) return const ResultadoBoxeo(gano: false, empate: true, metodo: '', asalto: 0, asaltos: [], tarjetas: [], caidasTuyas: 0, caidasSuyas: 0, cabeza: 100);
     final Boxeador b = _boxeadorDeLaNoche;
     final Fighter yo = currentFighter;
     final Fighter rival = scheduledFight?.opponent ?? _rivalDeBoxeo(b);
@@ -6414,6 +6576,7 @@ Manager({
       ..boxeo = true
       ..kick = kick
       ..maxRounds = kick ? 3 : 12;
+    if (scheduledFight?.deporte.isNotEmpty ?? false) ponerLasReglas(e);
     while (!e.isFinished) {
       e.playNextMinute(
         yo, e.decidirTactica(yo, rival, esLadoA: true),
@@ -6471,14 +6634,18 @@ Manager({
 
   /// Lo que deja la noche de boxeo. Devuelve el aviso.
   String resolverBoxeo(ResultadoBoxeo r) {
+    if (scheduledFight?.deporte.isNotEmpty ?? false) {
+      return (esDiaDeTorneo ? cerrarElTorneo(jugarElTorneoSolo()) : cerrarLaVelada(r)).texto;
+    }
     if (_esKick) return _resolverKickboxing(r);
     final f = currentFighter;
     final ScheduledFight? sf = scheduledFight;
-    final Boxeador b = kBoxeadores[boxeadorFirmado.clamp(0, kBoxeadores.length - 1)];
+    final Boxeador b = _boxeadorDeLaNoche;
     final int bolsa = sf?.basePurse ?? bolsaDeBoxeo(f.socialMediaFollowers);
     final int neto = (bolsa * (1 - _parteDeLaPromotora)).round();
     apuntar('Bolsas', neto);
     clearWeightCutEffects();
+    _apuntarLaNoche(Deporte.boxeo, sf, b.nombre, r, neto);
     scheduledFight = null;
     assignedReferee = null;
     boxeadorFirmado = -1;
@@ -6547,7 +6714,10 @@ Manager({
   /// El boxeador o el kickboxer de la noche firmada.
   Boxeador get _boxeadorDeLaNoche {
     final List<Boxeador> l = _esKick ? kKickboxers : kBoxeadores;
-    return l[boxeadorFirmado.clamp(0, l.length - 1)];
+    final Boxeador b = l[boxeadorFirmado.clamp(0, l.length - 1)];
+    final Fighter? o = scheduledFight?.opponent;
+    if (o == null || o.name == b.nombre) return b;
+    return Boxeador(o.name, o.nickname, o.striking, o.power, o.chin, o.wins, o.losses, o.kos);
   }
 
   /// Cada avance, a un pegador con nombre le puede llamar el kickboxing.
@@ -6569,30 +6739,30 @@ Manager({
     if (_rng.nextDouble() >= 0.006) return;
     ultimaLlamadaKick = currentAbsWeek;
     final int i = _rng.nextInt(kKickboxers.length);
-    final Boxeador b = kKickboxers[i];
+    final Boxeador b = boxeadoresDeHoy(kick: true)[i];
     final int bolsa = bolsaDeKickboxing(f.socialMediaFollowers);
     final int parte = (_parteDeLaPromotora * 100).round();
     pendingEvent = RandomEvent(
       'Llamada del kickboxing',
       'Una promotora de kickboxing, con permiso de ${liga.name}, quiere a ${f.name} contra ${b.nombre} '
-          '"${b.apodo}" (${b.record}), a tres asaltos, dentro de dos meses. Bolsa: \$${cifraCorta(bolsa)}'
+          '${b.apodo.isEmpty ? '' : '"${b.apodo}" '}(${b.record}), a tres asaltos, dentro de dos meses. Bolsa: \$${cifraCorta(bolsa)}'
           '${parte > 0 ? ', de la que tu promotora se queda el $parte%' : ''}. Patadas y rodillas sí; '
           'derribos y suelo, no. No cuenta en tu récord de MMA.',
       'Aceptar la pelea',
       'Seguir en la jaula',
-      (m) => m._firmarKickboxing(i, bolsa),
+      (m) => m._firmarKickboxing(i, b, bolsa),
       (m) => 'Le dices que no. Tu sitio está en la jaula.',
     );
   }
 
-  String _firmarKickboxing(int i, int bolsa) {
-    final Boxeador b = kKickboxers[i];
+  String _firmarKickboxing(int i, Boxeador b, int bolsa) {
     final f = _fechaDentroDe(30);
     final rival = _rivalDeBoxeo(b);
     boxeadorFirmado = i;
     scheduledFight = ScheduledFight(rival, f.$1, f.$2, f.$3, bolsa, sede: const Sede('Ámsterdam', 'Países Bajos', 1))
       ..boxeo = true
-      ..kick = true;
+      ..kick = true
+      ..atleta = _numeroDelRival(Deporte.kickboxing, b.nombre);
     _addSocialNews('¡${currentFighter.name} se cruza al kickboxing! Tres asaltos contra ${b.nombre} en Ámsterdam.');
     return 'Pelea firmada contra ${b.nombre}. Dos meses de campamento de kickboxing.';
   }
@@ -6610,6 +6780,7 @@ Manager({
     boxeadorFirmado = -1;
     weeksSinceLastFight = 0;
     ultimaLlamadaKick = currentAbsWeek;
+    _apuntarLaNoche(Deporte.kickboxing, sf, b.nombre, r, neto);
     final String como = r.antesDelLimite ? '${r.metodo} en el asalto ${r.asalto}' : r.metodo.toLowerCase();
     String texto;
     if (r.empate) {
@@ -6727,6 +6898,7 @@ Manager({
   void volverDeLaRetirada(LeagueOffer oferta) {
     final f = currentFighter;
     isRetired = false;
+    eternos.vuelveAPelear(tuId);
     retirementReason = '';
     currentLeague = null;
     fightsLeftOnContract = 0;
@@ -6751,7 +6923,7 @@ Manager({
   void _quizaCaraACara() {
     final ScheduledFight? sf = scheduledFight;
     final League? liga = currentLeague;
-    if (sf == null || liga == null || sf.caraACara || sf.isKotsFight || sf.reality) return;
+    if (sf == null || liga == null || sf.caraACara || sf.isKotsFight || sf.reality || esDiaDeTorneo) return;
     if (!isProfessional || pendingEvent != null || _eventCooldown > 0 || pesaje != null || liga.prestige < 20) return;
     final int faltan = weeksUntilFight();
     if (faltan < 1 || faltan > 3) return;
@@ -7321,6 +7493,7 @@ Manager({
       ..confianza = pupilo.name == ahijado ? kConfianzaDelAhijado : confianzaInicialCon(e)
       ..sinPupilo = false;
     if (pupilo.name == ahijado) ahijado = null;
+    alEmpezarAEntrenar();
     empezarConPeleadorExistente();
     respetarPuestoDelJugador();
     gimnasio.remove(pupilo.name);
@@ -7813,7 +7986,7 @@ Manager({
           (e.nivel >= 3 || e.campeones.isNotEmpty))
         () {
           final List<Gym> deElite =
-              [for (final g in availableGyms) if (g.tier.index >= GymTier.elite.index && sePuedeEntrenarEn(g)) g];
+              [for (final g in todosLosGimnasios) if (g.tier.index >= GymTier.elite.index && sePuedeEntrenarEn(g)) g];
           if (deElite.isEmpty) return _eventoNulo();
           final Gym gym = deElite[_rng.nextInt(deElite.length)];
           return RandomEvent(
@@ -8123,8 +8296,9 @@ Manager({
   int get buzonSinLeer => buzon.where((c) => !c.leido).length;
 
   /// Un correo al buzón, el más nuevo arriba. No repite el último.
-  void alBuzon(String de, String texto, {String tipo = 'aviso'}) {
+  void alBuzon(String de, String texto, {String tipo = 'aviso', bool importante = false}) {
     if (buzon.isNotEmpty && buzon.first.texto == texto) return;
+    if (!importante && !teInteresa(tipo, texto)) return;
     buzon.insert(0, Correo(de: de, texto: texto, tipo: tipo, ano: year, mes: month, dia: week * 2));
     if (buzon.length > kTopeDelBuzon) buzon.removeRange(kTopeDelBuzon, buzon.length);
   }
@@ -8292,6 +8466,7 @@ Manager({
       currentFighter.morale = (currentFighter.morale + 4).clamp(0, 100);
       if (entrenando) entrenador!.confianza = (entrenador!.confianza + 3).clamp(0, 100);
       final String que = nombreDelRecord(r.tipo).toLowerCase();
+      if (!activo(Sistema.records)) continue;
       _addSocialNews(antes.isEmpty
           ? '${currentFighter.name} marca el récord de ${l.siglas}: ${r.valor}, $que.'
           : '${currentFighter.name} supera a $antes y tiene el récord de ${l.siglas}: ${r.valor}, $que.');
@@ -8463,7 +8638,7 @@ Manager({
     final int antes = tiron;
     int taquilla = 0;
     if (cuentaParaTiron && resultado != 'NC') {
-      taquilla = taquillaPorTiron(bolsa: bolsa, tiron: tiron, prestigio: currentLeague?.prestige ?? 0);
+      taquilla = (taquillaPorTiron(bolsa: bolsa, tiron: tiron, prestigio: currentLeague?.prestige ?? 0) * enLaTaquilla(rival) / 50).round() * 50;
       if (taquilla > 0) apuntar('Taquilla', taquilla);
       final bool finalizo = isKoMethod(metodo) || metodo.toUpperCase().contains('SUB');
       final int cambio =
@@ -8473,6 +8648,14 @@ Manager({
       tiron = (tiron + (cambio * peso).round()).clamp(0, 100);
       if (n.nota >= 9) _addSocialNews('Actuación de época de ${f.name}: la prensa le pone un ${n.nota}.');
       if (entrenando && n.nota >= 8) entrenador!.confianza = (entrenador!.confianza + 2).clamp(0, 100);
+    }
+    if (cuentaParaTiron) {
+      trasPelearParaLosTuyos(
+          rival: rival,
+          resultado: resultado,
+          nota: n.nota,
+          finalizo: isKoMethod(metodo) || metodo.toUpperCase().contains('SUB'),
+          titulo: tituloGanado);
     }
     rivalMotivado = false;
     cabezaEnCasa = false;
@@ -8922,11 +9105,17 @@ Manager({
   void pasarElMes({Random? rng}) {
     mirarTuGente();
     _mesDeLaSegundaVida(rng: rng);
+    mesDeLosOficios();
+    mesDeLaHistoria();
+    mesDeLosDeportes();
     month++;
     week = 1;
     anunciosEsteMes = 0;
     final int tenias = money;
     _mesDeLoQueTienes();
+    // Vivir también cuesta cuando ya no peleas, mientras haya de dónde.
+    if (opciones.realismo.activo(Sistema.economia) && money > costeDeVida * 2) apuntar('Coste de vida', -costeDeVida);
+    mesDelBolsillo();
     // Sin bolsas que cobrar, la casa no puede dejarte a deber.
     if (money < 0 && money < tenias) money = min(tenias, 0);
     _mesDelMundo();
@@ -8944,7 +9133,12 @@ Manager({
     }
     _diaDeLaPromotora(rng: rng);
     _mesDeLosCinturones(rng: rng);
+    mesDeLosGimnasios();
+    mesDeLosRepresentantes();
+    mesDeLasPromotoras();
+    mesDeLaAficion();
     mesDeLaGente();
+    mesDeLasMetas(rng ?? _rng);
     mesDeLosTuyos();
     mesDeLasConsecuencias();
     _historiasSinGimnasio();
@@ -8978,6 +9172,7 @@ Manager({
     cuentasAnoPasado = cuentasDelAno;
     cuentasDelAno = {};
     _tickMundoAnual(anoCerrado: cerrado);
+    anoDelPotencial();
     ponerNacionalidades();
   }
 
@@ -8999,6 +9194,8 @@ Manager({
     return EstadoDeLosNegocios(
       promotora: _promo,
       agencia: a,
+      mesa: segundaVida?.mesa?.activa ?? false ? segundaVida!.mesa : null,
+      entrenador: entrenando ? entrenador : null,
       clientesEnLaUfa: a == null
           ? 0
           : a.representados.keys.map(delMundo).whereType<Fighter>().where((f) => ligaDeEtiqueta(f.leagueTag) == 'UFA').length,
@@ -9008,28 +9205,44 @@ Manager({
   /// Las metas de [oficio] con lo que llevas, lo que hace falta y si ya la
   /// cumpliste. Vacío si no tienes ese negocio abierto.
   List<(MetaDeNegocio, int, int, bool)> metasDe(OficioDeMeta oficio) {
-    final SegundaVida? v = segundaVida;
-    if (v == null || (oficio == OficioDeMeta.promotora ? _promo : _agencia) == null) return const [];
     final EstadoDeLosNegocios e = estadoDeLosNegocios;
+    if (!_tieneElOficio(e, oficio)) return const [];
     return [
       for (final m in kMetasDeNegocio)
         if (m.oficio == oficio)
-          if (m.progreso(e) case (final int llevas, final int hace)) (m, llevas, hace, v.logros.contains(m.id)),
+          if (m.progreso(e) case (final int llevas, final int hace)) (m, llevas, hace, metaDeOficioCumplida(m)),
     ];
   }
+
+  bool _tieneElOficio(EstadoDeLosNegocios e, OficioDeMeta o) => switch (o) {
+        OficioDeMeta.promotora => e.promotora != null,
+        OficioDeMeta.agencia => e.agencia != null,
+        OficioDeMeta.mesa => e.mesa != null,
+        OficioDeMeta.entrenador => e.entrenador != null,
+      };
+
+  /// Las de entrenador se guardan con tus oficios: se puede entrenar sin haber
+  /// abierto ningún negocio.
+  Set<String> _metasHechas(OficioDeMeta o) =>
+      o == OficioDeMeta.entrenador ? oficios.hechas : (segundaVida?.logros ?? <String>{});
+  bool metaDeOficioCumplida(MetaDeNegocio m) => _metasHechas(m.oficio).contains(m.id);
 
   /// Mira las metas y cobra las que acabas de cumplir. Devuelve sus títulos.
   List<String> revisarLasMetas() {
     final SegundaVida? v = segundaVida;
-    if (v == null) return const [];
     final Promotora? p = _promo;
     final Agencia? a = _agencia;
-    if (p == null && a == null) return const [];
     final EstadoDeLosNegocios e = estadoDeLosNegocios;
     final List<String> nuevas = [];
     for (final m in kMetasDeNegocio) {
-      if (v.logros.contains(m.id) || !m.cumplida(e)) continue;
-      if (m.oficio == OficioDeMeta.promotora) {
+      if (!_tieneElOficio(e, m.oficio) || metaDeOficioCumplida(m) || !m.cumplida(e)) continue;
+      if (m.oficio == OficioDeMeta.mesa) {
+        if (m.dinero > 0) _bolsillo('Comentarista', m.dinero);
+        v!.fama = (v.fama + m.nombre).clamp(0, 100);
+      } else if (m.oficio == OficioDeMeta.entrenador) {
+        if (m.dinero > 0) apuntar('Entrenador', m.dinero);
+        gestoAnte(Mirada.entrenadores, m.nombre);
+      } else if (m.oficio == OficioDeMeta.promotora) {
         if (p == null) continue;
         if (m.dinero > 0) p.apuntar(year, month, 'Metas', m.dinero);
         p.prestigio = (p.prestigio + m.nombre).clamp(0, kPrestigioMaximo);
@@ -9038,13 +9251,21 @@ Manager({
         if (m.dinero > 0) _bolsillo('Agencia', m.dinero);
         a.fama = (a.fama + m.nombre).clamp(0, 100);
       }
-      v.logros.add(m.id);
+      _metasHechas(m.oficio).add(m.id);
       nuevas.add(m.titulo);
       final String t = m.dinero > 0
           ? 'Meta cumplida: ${m.titulo}. \$${cifraCorta(m.dinero)} y más nombre.'
           : 'Meta cumplida: ${m.titulo}. Más nombre.';
-      v.apunta(t);
-      alBuzon(m.oficio == OficioDeMeta.promotora ? (p?.nombre ?? 'Tu promotora') : 'Tu agencia', t, tipo: 'logro');
+      v?.apunta(t);
+      alBuzon(
+          switch (m.oficio) {
+            OficioDeMeta.promotora => p?.nombre ?? 'Tu promotora',
+            OficioDeMeta.agencia => 'Tu agencia',
+            OficioDeMeta.mesa => 'La mesa',
+            OficioDeMeta.entrenador => 'Tu esquina',
+          },
+          t,
+          tipo: 'logro');
     }
     return nuevas;
   }
@@ -9054,7 +9275,9 @@ Manager({
     final Promotora? p = _promo;
     if (p == null) return 0;
     final int plantilla = p.contratos.keys.map(delMundo).whereType<Fighter>().fold(0, (s, f) => s + bolsaDeMercado(f));
-    return valorDePromotora(p, plantilla: plantilla);
+    // Si vendiste una parte, esa parte ya no es tuya.
+    final int todo = valorDePromotora(p, plantilla: plantilla);
+    return oficios.hechas.contains(kConSocio) ? (todo * 0.7).round() : todo;
   }
 
   /// Por qué no puedes vender ahora, o null.
@@ -9130,6 +9353,7 @@ Manager({
     if (v.mesa?.activa ?? false) return;
     final League liga = cadenaPara(v.fama)!;
     v.mesa = MesaDeComentarista(cadena: liga.acronym, sueldo: sueldoDeComentarista(prestigioLiga: liga.prestige, fama: v.fama));
+    alEmpezarLaMesa(v.mesa!);
     v.apunta('${liga.name} te ficha para su mesa de comentaristas.');
     _addSocialNews('$tuNombreDeSiempre se sienta en la mesa de comentaristas de ${liga.name}.');
     proximaPeleaComentada();
@@ -9260,7 +9484,16 @@ Manager({
       proximaPeleaComentada(rng: rng);
       return null;
     }
+    // Quien sale con la pierna tocada, sale con la pierna tocada.
+    final Fighter? tocado = [a, b].where((f) => oficios.hechas.contains('tocado.${idDe(f)}')).firstOrNull;
+    void merma(int n) => tocado
+      ?..fightIq += n
+      ..cardio += n
+      ..chin += n;
+    merma(-8);
     final (g, perdedor, metodoReal, asalto, momento) = _disputarEnElMundo(a, b, liga, rng, titulo: p.titulo);
+    merma(8);
+    if (tocado != null) oficios.hechas.remove('tocado.${idDe(tocado)}');
     mesa.narradaEsteMes = true;
     _bolsillo('Comentarista', mesa.sueldo);
     String veredicto = 'La narras sin mojarte.';
@@ -9443,6 +9676,7 @@ Manager({
       p.pesos = [for (final w in weightClasses) if (pesos.contains(w)) w];
     }
     v.promotora = p;
+    alEmpezarLaPromotora(p);
     v.apunta('Nace $nombre. Licencia, jaula y seguro: \$${cifraCorta(kCosteDeArranque)}; '
         'caja inicial: \$${cifraCorta(kCapitalInicial)}.');
     _addSocialNews('$tuNombreDeSiempre monta su propia promotora: $nombre.');
@@ -12016,6 +12250,10 @@ Manager({
           a.representados.remove(t.cliente);
           a.ofertas.removeWhere((o) => o.cliente == t.cliente);
           a.pactadas.removeWhere((o) => o.cliente == t.cliente);
+          if (delMundo(t.cliente) case final Fighter f) {
+            representantes.llevar(
+                idDe(f), representantesDelMundo.abiertas.where((o) => o.nombre == t.agencia).firstOrNull, mesDeHoy);
+          }
           _addSocialNews('${t.cliente} deja a su mánager y firma con ${t.agencia}.');
           return '${t.cliente} se va con ${t.agencia}.';
         }
@@ -12047,13 +12285,15 @@ Manager({
     ultimaTentacionTuya = _mesAbs;
     _bolsillo('Agencia', -kCosteDeTentar);
     a.apuntar(year, month, 'Captación', -kCosteDeTentar);
-    final String suya = agenciaRivalDe(f);
+    final String suya = agenciaDe(f);
     if ((rng ?? _rng).nextDouble() < probDeTentarBien(a.fama, famaQuePide(f))) {
       a.representados[f.name] = Representado(desde: _mesAbs, comision: a.comision);
+      representantes.llevar(idDe(f), null, mesDeHoy);
+      if (suya.isEmpty) return '${f.name} iba por libre y firma contigo (${a.comision}%).';
       _addSocialNews('${f.name} deja $suya y firma con $tuNombreDeSiempre.');
       return '${f.name} deja $suya y firma contigo (${a.comision}%).';
     }
-    return '${f.name} te escucha, pero se queda en $suya.';
+    return suya.isEmpty ? '${f.name} te escucha, pero prefiere ir por libre.' : '${f.name} te escucha, pero se queda en $suya.';
   }
 
   // ── El agente: licencias y ley ──
@@ -12719,6 +12959,7 @@ Manager({
   void _mesDeLaPromotora(SegundaVida v, Random r) {
     final Promotora? p = _promo;
     if (p == null) return;
+    if (p.organizaElEquipo && p.equipo != EquipoDePromotora.ninguno) _elEquipoCuidaLaPlantilla(p, v, r);
     if (p.organizaElEquipo && p.equipo != EquipoDePromotora.ninguno && !eventoEsteMes && eventoProgramado == null && nocheEnCurso == null) {
       if (p.cartel.length < 2) p.cartel = propuestaDeCartel();
       final (TipoDeRecinto rec, Ciudad sede, int promo) = eleccionDelEquipo();
@@ -12750,6 +12991,47 @@ Manager({
       v.apunta(p.fin!);
       _addSocialNews('Cierra ${p.nombre}, la promotora de $tuNombreDeSiempre.');
     }
+  }
+
+  /// Con el equipo al mando, también renueva y ficha: sin eso los contratos se
+  /// acababan, no quedaba con quién hacer una velada y la promotora se moría de
+  /// gastos en año y medio. Mira la caja: hundida no ficha a nadie, y
+  /// paga lo que vale cada uno, no más.
+  void _elEquipoCuidaLaPlantilla(Promotora p, SegundaVida v, Random r) {
+    final List<String> renovados = [], fichados = [];
+    for (final e in p.contratos.entries.toList()) {
+      final Fighter? f = delMundo(e.key);
+      if (e.value.peleas > 0 || f == null || p.tiene(PuestoDePersonal.abogado)) continue;
+      final int pide = pideAlRenovar(e.key);
+      // A quien pierde o se dispara de precio, se le deja ir.
+      if (!p.campeones.containsValue(e.key) && ((p.rachas[e.key] ?? 0) <= -2 || pide > e.value.bolsa * 2)) continue;
+      renovar(e.key, bolsa: pide, rng: r);
+      if ((p.contratos[e.key]?.peleas ?? 0) > 0) renovados.add(e.key);
+    }
+    // Gente para una velada al mes: cada uno pelea cada tres o cuatro.
+    final int quiere = min(kPlantillaMaxima, 18 + p.prestigio ~/ 4 + max(0, p.pesos.length - 1) * 4);
+    if (p.caja > -8000 && p.contratos.length < quiere) {
+      final Map<String, int> porPeso = {};
+      for (final n in p.contratos.keys) {
+        if (delMundo(n) case final Fighter f) porPeso[f.weightClass] = (porPeso[f.weightClass] ?? 0) + 1;
+      }
+      // Lo que cabe pagar por uno en una velada sin tocar el resto de la caja.
+      final int tope = max(2500, p.caja ~/ 8);
+      final List<Fighter> l = [
+        for (final f in fichables(cuantos: 40))
+          if ((p.pesos.isEmpty || p.pesos.contains(f.weightClass)) && bolsaDeMercado(f) <= tope && porQueNoFirma(f) == null) f,
+      ];
+      while (l.isNotEmpty && fichados.length < 3 && p.contratos.length < quiere) {
+        // Primero, el peso con menos gente.
+        l.sort((a, b) => (porPeso[a.weightClass] ?? 0).compareTo(porPeso[b.weightClass] ?? 0));
+        final Fighter f = l.removeAt(0);
+        fichar(f);
+        if (!p.contratos.containsKey(f.name)) continue;
+        porPeso[f.weightClass] = (porPeso[f.weightClass] ?? 0) + 1;
+        fichados.add(f.name);
+      }
+    }
+    if (renovados.isNotEmpty) v.apunta('Tu equipo renueva a ${renovados.join(', ')}.');
   }
 
   void _mesDeLosPeleadores(SegundaVida v, Promotora p, Random r) {
@@ -12909,6 +13191,8 @@ Manager({
     v.agencia = a;
     v.apunta('Abres tu agencia: representas a peleadores y les buscas peleas a cambio de una comisión.');
     _addSocialNews('$tuNombreDeSiempre abre su agencia de representación.');
+    heredarDeTuAgente(a);
+    alEmpezarLaAgencia(a);
     if (clientesIniciales <= 0) return;
     // Jóvenes con récord corto y ganador, de promotoras que tengan ranking,
     // que no piden más nombre del que tienes.
@@ -12928,7 +13212,8 @@ Manager({
       if (a.representados.length >= min(clientesIniciales, representadosMaximosAhora)) break;
       // De pesos distintos: así no se pisan las peleas.
       if (!pesos.add(f.weightClass)) continue;
-      representar(f);
+      // Con ellos nace la agencia: ya han dicho que sí.
+      _entraEnTuAgencia(a, f);
     }
   }
 
@@ -12992,13 +13277,24 @@ Manager({
     if (primaDeFichaje > money) return 'No tienes \$${cifraCorta(primaDeFichaje)} para la prima.';
     final bool tuyo = esCompanero(f.name) || a.ojeados.contains(f.name);
     // Una comisión alta pesa; una prima de fichaje convence.
-    final int pide = famaQuePide(f) + (a.comision - 10) + (tuyo ? -15 : 0) - primaDeFichaje ~/ 2000;
+    // Quien te debe una, y lo bien o mal que se te dé esto, también cuentan.
+    final int pide = famaQuePide(f) +
+        (a.comision - 10) +
+        (tuyo ? -15 : 0) -
+        (teDebeUna(f) ? 10 : 0) -
+        (empujeDelOficio(Camino.agencia) * 60).round() -
+        primaDeFichaje ~/ 2000;
     if (pide > a.fama) return '${f.name} no firma contigo: busca un mánager con más nombre.';
     if (primaDeFichaje > 0) {
       _bolsillo('Agencia', -primaDeFichaje);
       a.apuntar(year, month, 'Primas de fichaje', -primaDeFichaje);
     }
+    return _entraEnTuAgencia(a, f);
+  }
+
+  String _entraEnTuAgencia(Agencia a, Fighter f) {
     a.representados[f.name] = Representado(desde: _mesAbs, comision: a.comision);
+    representantes.llevar(idDe(f), null, mesDeHoy);
     a.ojeados.remove(f.name);
     final String t = '${f.name} firma contigo como mánager (${a.comision}% de comisión, dos años).';
     _vida.apunta(t);
@@ -13059,6 +13355,28 @@ Manager({
   }
 
   /// Le buscas pelea a un representado: una vez al mes.
+  /// Una pelea que alguien ofrece para [f], sin apuntarla todavía.
+  OfertaDePelea? huecoPara(Fighter f) =>
+      _agencia == null || _agencia!.pactadas.any((o) => o.cliente == f.name) || peleaSoloParaTi(f.name) || tienePeleaPendiente(f.name)
+          ? null
+          : _ofertaPara(f, _rng);
+
+  /// Una pelea que consigues a quien no llevas: se pelea ya. Si gana.
+  bool peleaDeFavor(OfertaDePelea o) {
+    final Fighter? f = delMundo(o.cliente), rival = delMundo(o.rival);
+    final League? l = _ligaPorSiglas(o.liga);
+    if (f == null || rival == null || l == null) return false;
+    return identical(_disputarEnElMundo(f, rival, l, _rng).$1, f);
+  }
+
+  /// Se firma: se pelea ese mes y cobras tu parte de lo que saque.
+  void pactar(OfertaDePelea o) {
+    _agencia
+      ?..ofertas.removeWhere((x) => x.cliente == o.cliente)
+      ..pactadas.add(o);
+    _agencia?.representados[o.cliente]?.ultimaBusqueda = _mesAbs;
+  }
+
   String buscarPelea(String nombre, {Random? rng}) {
     final Agencia? a = _agencia;
     final Representado? rep = a?.representados[nombre];
@@ -13362,7 +13680,11 @@ Manager({
       if (!tentaciones.any((t) => t.cliente == f.name) &&
           valorDeMercado(f) > 30000 &&
           r.nextDouble() < probDeTentacion(rep.satisfaccion)) {
-        final String otra = kAgenciasRivales[r.nextInt(kAgenciasRivales.length)];
+        final List<String> tientan = [
+          for (final o in representantesDelMundo.abiertas)
+            if (!o.sola && o.clientes.length < o.plazas) o.nombre,
+        ];
+        final String otra = (tientan.isEmpty ? kAgenciasRivales : tientan)[r.nextInt(tientan.isEmpty ? kAgenciasRivales.length : tientan.length)];
         tentaciones.add(Tentacion(f.name, otra, _mesAbs));
         v.apunta('$otra está tentando a ${f.name}: le prometen más. Contesta en Contactos antes de fin de mes.');
       }
@@ -13800,8 +14122,64 @@ Manager({
 
   int calorCon(String nombre) => calorDeRivalidad[nombre] ?? 0;
 
+  /// Se arregla: el calor de la rivalidad se va de golpe.
+  void enfriarRivalidad(String nombre) {
+    calorDeRivalidad.remove(nombre);
+    rivals.remove(nombre);
+  }
+
+  /// Si [nombre] pelea donde y cuando dices tú: tu establo, tu promotora, tu
+  /// agencia o una pelea con fecha. No se mueve por su cuenta.
+  bool tieneAlgoContigo(String nombre) =>
+      (entrenando && companeros.contains(nombre)) ||
+      _comprometidos.contains(nombre) ||
+      (_agencia?.representados.containsKey(nombre) ?? false);
+
+  /// [f] pasa a primer contendiente de su división. Los que iban delante bajan
+  /// un puesto, tú también.
+  void ponerElPrimero(Fighter f) {
+    final int antes = f.rank;
+    if (antes <= 1) return;
+    final String? liga = ligaDeEtiqueta(f.leagueTag);
+    for (final x in [..._globalFighters.where((x) => ligaDeEtiqueta(x.leagueTag) == liga && !identical(x, currentFighter)), if (currentLeague?.acronym == liga) currentFighter]) {
+      if (x.weightClass == f.weightClass && x.rank >= 1 && x.rank < antes && x.rank <= 15) x.rank++;
+    }
+    f.rank = 1;
+    _leagueRosters.clear();
+  }
+
+  /// [f] pelea por el cinturón de su división contra quien lo tiene, con el
+  /// motor de verdad. False si no hay con quién.
+  bool disputarElCinturon(Fighter f, {Random? rng}) {
+    final League? liga = _ligaPorSiglas(ligaDeEtiqueta(f.leagueTag) ?? '');
+    if (liga == null) return false;
+    final List<Fighter> gente = [
+      for (final x in _globalFighters)
+        if (x.weightClass == f.weightClass && ligaDeEtiqueta(x.leagueTag) == liga.acronym) x,
+    ];
+    final Fighter? campeon = gente.where((x) => x.rank == 0 && !identical(x, f)).firstOrNull;
+    if (campeon == null || campeon.name == currentFighter.name || campeon.name == scheduledFight?.opponent.name) return false;
+    final (g, _, _, _, _) = _disputarEnElMundo(f, campeon, liga, rng ?? _rng, titulo: true);
+    _ponerDeAcuerdoElCinturon(liga, f.weightClass, gente);
+    _leagueRosters.clear();
+    _addSocialNews(identical(g, f)
+        ? '${f.name} gana a ${campeon.name} y es campeón de ${liga.name}.'
+        : '${campeon.name} retiene el cinturón de ${liga.name} ante ${f.name}.');
+    return true;
+  }
+
+  /// [f] firma con [liga]: entra sin puesto, como cualquiera que llega.
+  void ficharPorOtraLiga(Fighter f, League liga) {
+    f
+      ..leagueTag = etiquetaPrincipal(liga.acronym)
+      ..rank = 99;
+    _leagueRosters.clear();
+    recordar(TipoDeHecho.fichaje, quien: [f], org: liga.acronym, importancia: 2);
+    _addSocialNews('${liga.name} ficha a ${f.name}.');
+  }
+
   void calentar(String nombre, int cuanto) {
-    if (cuanto == 0) return;
+    if (cuanto == 0 || (cuanto > 0 && !activo(Sistema.rivalidades))) return;
     calorDeRivalidad[nombre] = (calorCon(nombre) + cuanto).clamp(0, 100);
     _avivadasEsteMes.add(nombre);
     // Lo que se dicen queda en la memoria; lo de dentro de la jaula ya lo
@@ -13869,7 +14247,7 @@ Manager({
     }
     _avivadasEsteMes.clear();
     final String? n = nemesis;
-    if (n == null || entrenando) return;
+    if (n == null || entrenando || !activo(Sistema.rivalidades)) return;
     if (_rng.nextInt(100) < 30) {
       // Un cruce en redes la mantiene viva, pero no frena el enfriamiento del
       // mes siguiente como lo que haces tú: con `calentar`, en dos años sin
@@ -13939,7 +14317,7 @@ Manager({
     if (_rng.nextDouble() < 0.15 * opciones.factorEventos) {
       quizaUnaHistoria();
     } else if (_rng.nextDouble() < 0.35 * opciones.factorEventos && historias.cabeOtra(mesDeHoy)) {
-      for (final t in [for (final t in TipoDeHistoria.values) if (t.deUnMomento) t]..shuffle(_rng)) {
+      for (final t in [for (final t in TipoDeHistoria.values) if (t.deUnMomento && puedeEmpezarUna(t)) t]..shuffle(_rng)) {
         if (empezarHistoria(t)) return;
       }
     }
@@ -13953,6 +14331,7 @@ Manager({
     if (!historias.cabeOtra(mes)) return false;
     final List<TipoDeHistoria> orden = [
       for (final t in TipoDeHistoria.values)
+        if (puedeEmpezarUna(t))
         // El reencuentro mira los dos tipos de una vez.
         if (t != TipoDeHistoria.viejoCompanero &&
             (t != TipoDeHistoria.viejoRival || mes - (historias.porTipo[t] ?? -1000) >= kMesesEntreElMismoTipo))
@@ -13960,11 +14339,7 @@ Manager({
     ]..shuffle(_rng);
     if (_rng.nextInt(100) < 75) orden.sort((a, b) => (a.deAhora ? 0 : 1) - (b.deAhora ? 0 : 1));
     // Irse medio año pide no tener nada a medias: cuando se puede, que salga.
-    if (_rng.nextInt(100) < 25) {
-      orden
-        ..remove(TipoDeHistoria.lejos)
-        ..insert(0, TipoDeHistoria.lejos);
-    }
+    if (_rng.nextInt(100) < 25 && orden.remove(TipoDeHistoria.lejos)) orden.insert(0, TipoDeHistoria.lejos);
     for (final t in orden) {
       if (t == TipoDeHistoria.viejoRival ? quizaUnReencuentro() : empezarHistoria(t)) return true;
     }
@@ -13983,7 +14358,7 @@ Manager({
     }
   }
 
-  void ponerHito(TipoHito tipo, String titulo) => _hito(tipo, titulo);
+  void ponerHito(TipoHito tipo, String titulo, {String detalle = ''}) => _hito(tipo, titulo, detalle: detalle);
 
   /// Lo que has decidido y sigue pasando (lib/consecuencias.dart).
   Consecuencias consecuencias = Consecuencias();
@@ -14088,8 +14463,10 @@ Manager({
   void seCaeTuPelea(String motivo) {
     final sf = scheduledFight;
     if (sf == null) return;
+    final OrgDeporte? torneo = esDiaDeTorneo ? orgDeLaNoche : null;
     scheduledFight = null;
     assignedReferee = null;
+    if (torneo != null) return _addSocialNews('${currentFighter.name} no va a ${torneo.nombre}. $motivo');
     _addSocialNews('${currentFighter.name} se cae de la pelea contra ${sf.opponent.name}. $motivo');
   }
 
@@ -14197,9 +14574,10 @@ Manager({
       final RandomEvent? ev = escenaDe(h, el, origen);
       if (ev == null) return;
       ev.description = ev.description.trimRight();
-      if (h.tipo.deCasa && opciones.realismo.modoDe(Sistema.vida) == Modo.automatico) {
+      ev.de = h.tipo.deCasa ? Sistema.vida : Sistema.historias;
+      if (h.tipo.deCasa && modoDe(Sistema.vida) == Modo.automatico) {
         // La vida se lleva sola: sigue pasando, y te enteras por el buzón.
-        alBuzon(ev.title, '${ev.description}\n${(_rng.nextBool() ? ev.onOptionA(this) : ev.onOptionB(this)).trimRight()}');
+        loResuelveTuGente(ev);
         return;
       }
       pendingEvent = ev;
@@ -14224,7 +14602,8 @@ Manager({
       Etapa.propone => _teProponeAlgo(h, el),
       Etapa.contesta => _teContesta(h, el),
       Etapa.seEnfria || Etapa.sigue => _seQuedaAhi(h, el),
-    };
+    }
+      ..de = Sistema.relaciones;
   }
 
   RandomEvent _encuentroConUnRival(Historia h, String el, Hecho origen, int hace) {
@@ -14401,8 +14780,47 @@ Manager({
   /// fueron (lib/tecnicos_de_la_partida.dart).
   TecnicosDePartida tecnicos = TecnicosDePartida();
 
+  /// Las promotoras por dentro: caja, dueños, estrategia y lo tuyo con cada una
+  /// (lib/promotoras_de_la_partida.dart). Se piden con `promotorasDelMundo`.
+  PromotorasDelMundo promotoras = PromotorasDelMundo();
+
+  /// Quién te sigue, las peñas del mundo y los rumores
+  /// (lib/aficion_de_la_partida.dart). Se pide con `laAficion`.
+  LaAficion aficion = LaAficion();
+
+  /// Se quedan sin plantilla al recortar: a otra casa, si la encuentran.
+  bool buscarleOtraCasa(Fighter f, League vieja) {
+    final League? l = _nuevaCasa(f, vieja);
+    if (l == null) return false;
+    _mudarA(f, l);
+    _leagueRosters.clear();
+    return true;
+  }
+
+  /// Te sueltan sin pelear por ello: agente libre, y la puerta queda abierta.
+  void quedarLibre(String texto) {
+    final League? l = currentLeague;
+    if (l == null) return;
+    if (currentFighter.rank == 0) dejarElCinturon();
+    _soltarCoronas();
+    currentOffer = null;
+    currentLeagueOffer = null;
+    currentLeague = null;
+    fightsLeftOnContract = 0;
+    contrato = null;
+    currentFighter.rank = 99;
+    _leagueCooldowns[l.acronym] = currentAbsWeek + 90;
+    _addSocialNews(texto);
+  }
+
+  /// Los gimnasios del mundo: su gente, sus cuentas y lo que les pasa
+  /// (lib/gimnasios_de_la_partida.dart). Se piden con `gimnasiosDelMundo`.
+  GimnasiosDelMundo gimnasios = GimnasiosDelMundo();
+
   /// Lo que piden desde allí.
   void noticia(String texto) => _addSocialNews(texto);
+  void enRedes({required String autor, required String arroba, required String texto, required int seguidores}) =>
+      _addPost(author: autor, handle: arroba, content: texto, seguidoresAutor: seguidores);
   void momento(String texto) => _addMoment(texto);
   void mensajeDe(String de, String texto) => _mensaje(de, texto);
   void hito(String titulo, {String detalle = ''}) => _hito(TipoHito.otro, titulo, detalle: detalle);
@@ -14744,21 +15162,27 @@ Manager({
     // Las plazas de una promotora cerrada no desaparecen: la que la absorbió
     // crece con ellas, y si quebró, las ocupa la abierta más parecida de su
     // peso (donde fueron a parar sus peleadores). Si no, el mundo se iría
-    // encogiendo con cada fusión.
+    // encogiendo con cada fusión. Las de una liga donde se empieza se quedan en
+    // ligas donde se empieza, y las de una grande, en grandes: a las grandes
+    // solo se llega fichado, y con las plazas de tres regionales cerradas en
+    // ellas dejaba de debutar gente (medido: de 2.180 peleadores a 1.760).
+    bool grande(League? l) => l != null && !esLigaDeEntrada(l);
     for (final e in objetivosMundo.entries) {
       final List<String> partes = e.key.split('|');
       final String acr = partes.first;
       if (ligaActivaEn(estadoDeLigas, acr)) continue;
       final String peso = partes.last;
       final String? absorbe = estadoDeLigas[acr]?.absorbidaPor;
-      String? destino = absorbe != null && activos.containsKey('$absorbe|$peso') ? absorbe : null;
+      final League? vieja = availableLeagues.where((l) => l.acronym == acr).firstOrNull;
+      final League? quien = availableLeagues.where((l) => l.acronym == absorbe).firstOrNull;
+      String? destino = absorbe != null && grande(quien) == grande(vieja) && activos.containsKey('$absorbe|$peso') ? absorbe : null;
       if (destino == null) {
-        final League? vieja = availableLeagues.where((l) => l.acronym == acr).firstOrNull;
         final List<League> parecidas = [
           for (final l in availableLeagues)
             if (l.acronym != acr && l.acronym != 'IMAF' && l.acronym != 'DWC' && activos.containsKey('${l.acronym}|$peso')) l,
-        ]..sort((a, b) =>
-            (a.prestige - (vieja?.prestige ?? 0)).abs().compareTo((b.prestige - (vieja?.prestige ?? 0)).abs()));
+        ]..sort((a, b) => grande(a) != grande(b)
+            ? (grande(a) == grande(vieja) ? -1 : 1)
+            : (a.prestige - (vieja?.prestige ?? 0)).abs().compareTo((b.prestige - (vieja?.prestige ?? 0)).abs()));
         destino = parecidas.firstOrNull?.acronym;
       }
       if (destino != null) activos['$destino|$peso'] = activos['$destino|$peso']! + e.value;
@@ -14766,10 +15190,13 @@ Manager({
     return activos;
   }
 
-  void _registrarMovimiento(TipoDeMovimiento t, League l, String otra, String texto) {
+  void _registrarMovimiento(TipoDeMovimiento t, League l, String otra, String texto, {MotivoDeLiga? motivo, Hecho? causa}) {
     movimientosDelMercado.insert(0, MovimientoDelMercado(t, l.acronym, otra, _anoReal, _mesReal, texto));
     recordar(TipoDeHecho.organizacion,
-        org: l.acronym, importancia: 3, datos: {'que': t.name, if (otra.isNotEmpty) 'otra': otra});
+        org: l.acronym,
+        importancia: 3,
+        causa: causa,
+        datos: {'que': t.name, if (otra.isNotEmpty) 'otra': otra, 'por': ?motivo?.name});
     if (movimientosDelMercado.length > 20) movimientosDelMercado.removeRange(20, movimientosDelMercado.length);
     _addSocialNews(texto);
   }
@@ -14809,6 +15236,8 @@ Manager({
   void _mesDelMercado() {
     if (!mercadoVivo || _globalFighters.isEmpty) return;
     if (_mesReal == 1) _loQueTocaPorFecha();
+    // Con las cuentas de cada una a la vista, nada pasa porque sí.
+    if (modoDePromotoras != Modo.apagado) return;
     if (_rng.nextDouble() >= kMovimientoPorMes) return;
     final mov = elegirMovimiento(estadoDeLigas, _rng);
     if (mov == null) return;
@@ -14865,7 +15294,7 @@ Manager({
   /// La liga [l] cierra: sus peleadores se van a otras y sus cinturones se
   /// quedan vacantes. Si es la tuya, eres agente libre. Vuelve en dos o tres
   /// años con dueños nuevos.
-  void quebrarLiga(League l) {
+  void quebrarLiga(League l, {MotivoDeLiga? motivo, Hecho? causa}) {
     final EstadoDeLiga e = estadoDeLigas.putIfAbsent(l.acronym, EstadoDeLiga.new);
     e
       ..activa = false
@@ -14877,7 +15306,9 @@ Manager({
     }
     _quitarCinturones(l.acronym);
     _registrarMovimiento(TipoDeMovimiento.quiebra, l, '',
-        '${l.name} cierra: no puede pagar las bolsas. Sus peleadores buscan casa.');
+        '${l.name} cierra: ${motivo == null ? 'no puede pagar las bolsas' : porQueVaAsi(motivo)}. Sus peleadores buscan casa.',
+        motivo: motivo, causa: causa);
+    final int teDebian = cierraLoVuestro(l);
     if (currentLeagueOffer?.league.acronym == l.acronym) currentLeagueOffer = null;
     if (currentLeague?.acronym != l.acronym) return;
     // Tu promotora ha cerrado.
@@ -14891,11 +15322,12 @@ Manager({
         '${l.name} ha cerrado. Eres libre: ya estoy llamando a otras promotoras.');
     avisosDeTemporada.add('${l.name} ha cerrado${habiaPelea ? ' y tu pelea se cae' : ''}. '
         'Eres agente libre: las ofertas llegarán de otras promotoras.');
+    if (teDebian > 0) avisosDeTemporada.add('${l.name} te debía ${enDolares(teDebian)}. De una empresa que ya no existe no se cobra.');
   }
 
   /// Un fondo compra [l]: más prestigio y bolsas dobles unos años, y ficha a
   /// lo grande en las ligas de su nivel.
-  void comprarLiga(League l) {
+  void comprarLiga(League l, {MotivoDeLiga? motivo, Hecho? causa}) {
     final EstadoDeLiga e = estadoDeLigas.putIfAbsent(l.acronym, EstadoDeLiga.new);
     final int base = prestigioDeFabrica(l);
     e
@@ -14921,7 +15353,7 @@ Manager({
       _mudarA(f, l);
     }
     _registrarMovimiento(TipoDeMovimiento.fondo, l, '',
-        'Un fondo de inversión compra ${l.name}: bolsas dobles y fichajes de nombre.');
+        'Un fondo de inversión compra ${l.name}: bolsas dobles y fichajes de nombre.', motivo: motivo, causa: causa);
     if (fichados.isNotEmpty) {
       _addSocialNews('${l.name} abre la cartera: ficha a ${fichados.take(3).map((f) => f.name).join(', ')}'
           '${fichados.length > 3 ? ' y ${fichados.length - 3} más' : ''}.');
@@ -14936,7 +15368,7 @@ Manager({
 
   /// [grande] absorbe a [chica]: una sola promotora. Los contratos se
   /// respetan en la nueva.
-  void fusionarLigas(League chica, League grande) {
+  void fusionarLigas(League chica, League grande, {MotivoDeLiga? motivo, Hecho? causa}) {
     final EstadoDeLiga e = estadoDeLigas.putIfAbsent(chica.acronym, EstadoDeLiga.new);
     e
       ..activa = false
@@ -14955,7 +15387,7 @@ Manager({
     }
     _quitarCinturones(chica.acronym);
     _registrarMovimiento(TipoDeMovimiento.fusion, chica, grande.acronym,
-        '${grande.name} absorbe a ${chica.name}: una sola promotora más fuerte.');
+        '${grande.name} absorbe a ${chica.name}: una sola promotora más fuerte.', motivo: motivo, causa: causa);
     if (currentLeagueOffer?.league.acronym == chica.acronym) currentLeagueOffer = null;
     if (currentLeague?.acronym == chica.acronym) {
       currentLeague = grande;
@@ -14966,23 +15398,24 @@ Manager({
   }
 
   /// [rica] asalta la plantilla de [victima]: se lleva a varios de su top 10.
-  void asaltarPlantilla(League rica, League victima) {
+  List<Fighter> asaltarPlantilla(League rica, League victima, {MotivoDeLiga? motivo, Hecho? causa}) {
     final List<Fighter> top = [
       for (final f in _plantillaDe(victima.acronym))
         if (f.rank >= 1 && f.rank <= 10 && objetivosMundo.containsKey('${rica.acronym}|${f.weightClass}')) f,
     ]..shuffle(_rng);
     final List<Fighter> fichados = top.take(3 + _rng.nextInt(3)).toList();
-    if (fichados.isEmpty) return;
+    if (fichados.isEmpty) return const [];
     for (final f in fichados) {
       _mudarA(f, rica);
     }
     _registrarMovimiento(TipoDeMovimiento.guerraDeFichajes, rica, victima.acronym,
         '${rica.name} asalta a ${victima.name}: se lleva a ${fichados.take(3).map((f) => f.name).join(', ')}'
-        '${fichados.length > 3 ? ' y ${fichados.length - 3} más' : ''}.');
+        '${fichados.length > 3 ? ' y ${fichados.length - 3} más' : ''}.', motivo: motivo, causa: causa);
     if (currentLeague?.acronym == victima.acronym && currentFighter.rank >= 1 && currentFighter.rank <= 5) {
       _mensaje(agentContract != null ? currentAgent.name : kTuEntrenador,
           '${rica.name} también ha preguntado por ti. Cuando acabe tu contrato, tendrás donde elegir.');
     }
+    return fichados;
   }
 
   // ── TORNEOS DE GRAPPLING (lib/grappling.dart) ────────────────────────
@@ -15027,6 +15460,10 @@ Manager({
     final ResultadoDeGrappling res = disputarTorneo(t, f, r, fatiga: fatigue, nombres: nombre);
     final List<String> lineas = [for (final c in res.combates) lineaDeCombate(c)];
 
+    for (final c in res.combates) {
+      apuntarCombate(Deporte.sinGi, CombateDeporte(cuando: mesDeHoy, rival: c.rival, salio: c.gano ? Salio.gana : Salio.pierde,
+          como: c.porSumision ? 'Sumisión' : 'Puntos', antes: c.porSumision, ronda: t.nombre));
+    }
     if (t.inscripcion > 0) apuntar('Grappling', -t.inscripcion);
     if (res.premio > 0) apuntar('Grappling', res.premio);
     fatigue = (fatigue + 6 + 3.0 * res.combates.length).clamp(0.0, 100.0);
@@ -15403,7 +15840,8 @@ Manager({
   void _tickVida() {
     if (entrenando || !isProfessional || isRetired) return;
     final Vida v = vida;
-    if (!conVida && v.bebeEnCamino == 0) return;
+    final bool conFamilia = conVida && activo(Sistema.familia);
+    if (!conFamilia && v.bebeEnCamino == 0) return;
     v.meses++;
     final f = currentFighter;
     if (v.conPareja) {
@@ -15437,9 +15875,14 @@ Manager({
         return;
       }
     }
-    if (!conVida || !cabeOtraDecision || consecuencias.fuera != null) return;
+    if (!conFamilia || !cabeOtraDecision || consecuencias.fuera != null) return;
     if (pendingEvent != null || _eventCooldown > 0 || _rng.nextDouble() >= 0.06) return;
-    pendingEvent = _siguienteEtapa();
+    final RandomEvent? e = _siguienteEtapa()?..de = Sistema.vida;
+    if (e != null && modoDe(Sistema.vida) == Modo.automatico) {
+      loResuelveTuGente(e);
+    } else {
+      pendingEvent = e;
+    }
   }
 
   void _naceElBebe() {
@@ -15511,7 +15954,7 @@ Manager({
         .where((l) =>
             l.acronym != 'IMAF' &&
             ligaActiva(l) &&
-            l.prestige < kPrestigioLigaDeEntrada &&
+            esLigaDeEntrada(l) &&
             objetivosMundo.containsKey('${l.acronym}|$peso'))
         .toList()
       ..sort((a, b) {
@@ -15883,7 +16326,10 @@ Manager({
     final int prestigio = availableLeagues.where((l) => l.acronym == acr).firstOrNull?.prestige ??
         currentLeague?.prestige ??
         0;
-    return entrenadorDe(f.name, prestigio: prestigio);
+    if (modoDeGimnasios == Modo.apagado || acr == null) return entrenadorDe(f.name, prestigio: prestigio);
+    final DondeEntrena d = dondeEntrena(f);
+    if (d.entrenador.isEmpty) return entrenadorDe(f.name, prestigio: min(prestigio, 79));
+    return EntrenadorRival(d.entrenador, d.gimnasio, elite: (d.casa?.nivel ?? 0) >= 4);
   }
 
   /// Tus duelos contra cada entrenador (modo entrenador): nombre → [v, d].
@@ -15904,12 +16350,7 @@ Manager({
     if (c.elite) {
       _addSocialNews('Duelo de entrenadores: ${gano ? '${e.nombre} gana a ${c.nombre}' : '${c.nombre} gana a ${e.nombre}'} '
           '(${c.gimnasio}). Van ${textoDelDuelo(d)}.');
-      final bool primeraDeElite = gano &&
-          duelosDeEntrenador.entries
-                  .where((x) => kEntrenadoresDeElite.any((k) => k.nombre == x.key))
-                  .fold(0, (a, x) => a + x.value[0]) ==
-              1;
-      if (primeraDeElite) _hito(TipoHito.entrenador, 'Ganas a un entrenador de élite', detalle: '${c.nombre}, de ${c.gimnasio}.');
+      if (gano && !hitos.any((h) => h.titulo == 'Ganas a un entrenador de élite')) _hito(TipoHito.entrenador, 'Ganas a un entrenador de élite', detalle: '${c.nombre}, de ${c.gimnasio}.');
     }
   }
 
@@ -16009,6 +16450,7 @@ Manager({
     _globalFighters.removeWhere((x) => identical(x, r));
     _leagueRosters.clear();
     recordarRetirada(r, contigo: true);
+    seVanAlMuro([r]);
     leyendasRetiradas.insert(
         0, LeyendaRetirada(r.name, '${r.wins}-${r.losses}-${r.draws}', r.age, year, liga, r.titleWins > 0,
             fortuna: _fortunaAlRetirarse(r)));
@@ -16511,6 +16953,7 @@ Manager({
     f.morale = (f.morale - 20).clamp(0, 100);
     f.cortesExtremos++;
     fallosDePeso++;
+    noDisteElPeso();
     final String memoria = _memoriaDelPeso();
     _addSocialNews('${f.name}, ingresado por deshidratación en plena semana de pelea. Se cae la pelea con $rival.');
     _pesoFallado();
@@ -16556,6 +16999,7 @@ Manager({
     final bool pro = isProfessional && scheduledFight?.isKotsFight != true;
     final bool otroPeso = peleaEnOtroPeso;
     fallosDePeso++;
+    noDisteElPeso();
     final String memoria = _memoriaDelPeso();
     f.morale = (f.morale - 10).clamp(0, 100);
     _addSocialNews('${f.name} falla el peso por ${kg(p.sobra)}. Multa del $activePursePenalty% de su bolsa, para $rival.');
@@ -16997,7 +17441,8 @@ Manager({
     else if (netWins >= 5) recordBonus = 30;
     else if (netWins >= 2) recordBonus = 10;
 
-    final int myRep = currentFighter.reputation + currentAgent.reputationBonus + (currentFighter.winStreak * 4) + recordBonus;
+    final int myRep = currentFighter.reputation + currentAgent.reputationBonus + (currentFighter.winStreak * 4) + recordBonus +
+        ((empujeDelAgente(Encargo.ligaMayor) - 1) * 14).round();
     final int myTier = _currentTier;
     final int avgStats = _playerStatAvg;
 
@@ -17079,11 +17524,18 @@ Manager({
       return true;
     }).toList();
 
+    // Quien no te quiere ver, ni te llama; quien no paga la luz, tampoco.
+    if (candidates.any(teLlamarian)) candidates.removeWhere((l) => !teLlamarian(l));
     if (candidates.isEmpty) return;
 
-    candidates.sort((a, b) => b.prestige.compareTo(a.prestige));
+    final Map<String, double> ganas = {for (final l in candidates) l.acronym: l.prestige + loQueTeQuiere(l)};
+    candidates.sort((a, b) => ganas[b.acronym]!.compareTo(ganas[a.acronym]!));
+    // Le diste tu palabra: es la primera en sentarse.
+    final League? prometida = laQueTeEspera;
     final League chosen;
-    if (candidates.length == 1 || rng.nextInt(100) < 70) {
+    if (prometida != null) {
+      chosen = prometida;
+    } else if (candidates.length == 1 || rng.nextInt(100) < 70) {
       chosen = candidates.first;
     } else {
       final pool = candidates.take(3).toList();
@@ -17105,7 +17557,8 @@ Manager({
     // más: cuanto más sobra tu reputación para esa liga, más se pelean por ti.
     final double estrella = ((myRep - chosen.minReputation).clamp(0, 100)) / 100;
     final int purse =
-        (chosen.basePurse * (0.92 + rng.nextDouble() * 0.16) * (1 + 0.5 * estrella) * empujonDe(Mirada.promotores)).toInt();
+        (chosen.basePurse * (0.92 + rng.nextDouble() * 0.16) * (1 + 0.5 * estrella) * empujonDe(Mirada.promotores) * bolsaPorHistoria(chosen) *
+            loQuePagaHoy(chosen) * (prometida != null ? 1.15 : 1)).toInt();
 
     // Aviso del jugador: "en la DWCS que no te deje rechazar, que en la oferta
     // de contrato ya te pongan el rival y aceptes o no".
@@ -17125,7 +17578,7 @@ Manager({
                 l.acronym == 'UFA' ? rng.nextInt(4) + 2 : rng.nextInt(3) + 1,
                 (l.basePurse *
                         (0.92 + rng.nextDouble() * 0.16) *
-                        (1 + 0.5 * ((myRep - l.minReputation).clamp(0, 100)) / 100))
+                        (1 + 0.5 * ((myRep - l.minReputation).clamp(0, 100)) / 100) * loQuePagaHoy(l))
                     .toInt()),
       ]..shuffle(rng);
       currentLeagueOffer!.otras = otras.take(2).toList();
@@ -17382,9 +17835,10 @@ Manager({
     if (liga == null || currentFighter.rank != 0 || !_ligaDeSuperpeleas(liga)) return null;
     if (vaPorElDobleCinturon || revanchaPorElTitulo != null) return null;
     final int defensas = getChampion(liga.acronym, currentFighter.weightClass)?.defenses ?? 0;
-    if (defensas < 1 || rng.nextInt(100) >= 18) return null;
+    if (defensas < 1) return null;
     final (Fighter, League)? otro = _otroCampeon();
-    if (otro == null) return null;
+    // Dos que se llevan bien la montan; dos que se odian, no.
+    if (otro == null || rng.nextInt(100) >= probDeSuperpelea(liga, otro.$2)) return null;
     return FightOffer(otro.$1, w, mo, y, _bolsaDePelea((bolsa * 1.6 / 50).round() * 50, superpelea: true), sede: _sedeNueva(liga, rng))
       ..superpelea = true
       ..rivalLiga = otro.$2.siglas;
@@ -17981,6 +18435,8 @@ Manager({
       retirementAge = currentFighter.age;
       retirementYear = year;
       _addSocialNews('${currentFighter.name} cuelga los guantes. $reason');
+      ponerAlDiaLaVitrina();
+      seVanAlMuro([currentFighter]);
       _cerrarEtapaDelPupilo('se retiró');
       return;
     }
@@ -17989,6 +18445,8 @@ Manager({
     retirementAge = currentFighter.age;
     retirementYear = year;
     recordarRetirada(currentFighter, contigo: true);
+    ponerAlDiaLaVitrina();
+    seVanAlMuro([currentFighter]);
     _hito(TipoHito.retirada, 'Cuelgas los guantes',
         detalle: 'A los ${currentFighter.age} años, con ${currentFighter.wins}-${currentFighter.losses}-${currentFighter.draws}.');
     // Huevo de Pascua: irse con el cinturón puesto pasados los 40.
@@ -18211,9 +18669,13 @@ Manager({
     alarguesPorCinturon = 0;
       exclusivaDe = null;
       exclusivaHasta = 0;
+      apuntarLaMesaDelAgente(comision: 0, deMas: representantes.enLaMesa);
+      representantes.enLaMesa = 0;
       if (terminos.prima > 0) {
-        final int neto = terminos.prima - terminos.prima * currentAgent.feePercentage ~/ 100;
+        final int suyo = terminos.prima * currentAgent.feePercentage ~/ 100;
+        final int neto = terminos.prima - suyo;
         apuntar('Primas de firma', neto);
+        apuntarLaMesaDelAgente(comision: suyo, deMas: 0);
         _addSocialNews('Prima de firma con ${currentLeague!.name}: +\$$neto'
             '${currentAgent.feePercentage > 0 ? ' (tras el ${currentAgent.feePercentage}% de tu agente)' : ''}.');
       }
@@ -18303,9 +18765,9 @@ Manager({
     creditoDeLlegada = 0;
     if (currentFighter.rank != 99) return;
     final MeritoDeLlegada merito = meritoParaLiga(l);
-    creditoDeLlegada = merito.credito;
-    if (merito.credito == 0) return;
-    final bool contraUnClasificado = l.acronym == 'UFA' ? merito.credito >= 4 : merito.credito >= 1;
+    creditoDeLlegada = max(merito.credito, creditoDeHistoria(l));
+    if (creditoDeLlegada == 0) return;
+    final bool contraUnClasificado = l.acronym == 'UFA' ? creditoDeLlegada >= 4 : creditoDeLlegada >= 1;
     _addSocialNews(contraUnClasificado
         ? '${currentFighter.name} llega a ${l.name} con cartel: su primera pelea será contra alguien del ranking.'
         : '${currentFighter.name} llega a ${l.name} con cartel: le ahorran los rivales más flojos.');
@@ -18483,7 +18945,12 @@ Manager({
   void negociaTuAgente(EstiloAgente estilo) {
     final o = currentLeagueOffer;
     if (o == null || !sePuedeNegociar(o) || currentAgent.tier == 'libre') return;
-    negociaElAgente(mesaDe(o), estilo, currentAgent.tier, currentAgent.name);
+    final Mesa mesa = mesaDe(o);
+    final int antes = mesa.oferta.bolsa * mesa.oferta.peleas + mesa.oferta.prima;
+    negociaElAgente(mesa, estilo, currentAgent.tier, currentAgent.name);
+    // Lo que saca de más no se le apunta hasta que lo firmas.
+    representantes.enLaMesa =
+        mesa.acuerdo ? max(0, mesa.oferta.bolsa * mesa.oferta.peleas + mesa.oferta.prima - antes) : 0;
   }
 
   /// Las marcas pagan menos si no pueden salir en la jaula.
@@ -18756,7 +19223,7 @@ Manager({
       final int minimo = (s * (finalizacion ? 0.02 : 0.01)).round() + 15;
       f.socialMediaFollowers = s + max(hueco, minimo);
     } else {
-      f.socialMediaFollowers = (s * 0.985).round();
+      f.socialMediaFollowers = (s * (1 - seVanSiPierdes)).round();
     }
   }
 
@@ -18776,6 +19243,7 @@ Manager({
   /// Publica una noticia: al archivo y, si importa, a las redes desde la
   /// cuenta del medio que la firma.
   void _publicar(Noticia n) {
+    if (modoDe(Sistema.prensa) != Modo.completo && n.importancia < 3 && !n.quien.contains(currentFighter.name)) return;
     // Lo que va de un español lo firma a menudo SPANISH MMA.
     if (n.medio != kCreadorMmarc && n.quien.any(_esEspanol) && _rng.nextInt(100) < 55) {
       final Medio sm = medioDe(kCreadorSpanishMma);
@@ -19101,6 +19569,7 @@ Manager({
     content = NameOverrides.textoVisible(content);
     // Una plantilla repetida seguida parece un fallo, no una noticia.
     if (socialFeed.take(6).any((p) => p.content == content)) return;
+    if (modoDe(Sistema.redes) != Modo.completo && !isPlayer && !isHighlight && !content.contains(NameOverrides.textoVisible(currentFighter.name))) return;
     final rng = nuevoAzar();
     // Los me gusta salen de quién publica: la cuenta oficial de la UFA no
     // tiene los de un aficionado, y tú tienes los que te dan tus seguidores.
@@ -19414,6 +19883,8 @@ Manager({
     fotosDelMes = [for (final f in fotosDelMes) ?FotoDelMes.fromJson(renombrarTodo(f.toJson(), cambios))];
     noticias = [for (final x in noticias) Noticia.fromJson(renombrarTodo(x.toJson(), cambios) as Map<String, dynamic>)];
     tubo = Tubo.fromJson(renombrarTodo(tubo.toJson(), cambios));
+    vitrina.renombrar(cambios);
+    losDeportes.renombrar(cambios);
     _leagueRosters.clear();
   }
 
@@ -19457,6 +19928,11 @@ Manager({
     if (anterior?.fighterName != c.fighterName) {
       recordarTitulo(c.leagueAcronym, c.weightClass, c.fighterName,
           anterior: anterior?.fighterName, defensas: anterior?.defenses ?? 0);
+      final Fighter? f = c.fighterName == currentFighter.name ? currentFighter : delMundo(c.fighterName);
+      if (f != null) {
+        cinturonParaSuGimnasio(f, c.leagueAcronym);
+        laEscuelaDe(f, c.leagueAcronym);
+      }
     }
   }
 
@@ -20411,6 +20887,8 @@ Manager({
     // Ahora cada contrato dice cuánto es por pelear (ver `Contrato.parteFija`).
     final double fija = contrato?.parteFija ?? 0.5;
     apuntar('Bolsas', cobraEntera ? finalPurse : (finalPurse * fija).round());
+    teLaDejanADeber(cobraEntera ? finalPurse : (finalPurse * fija).round());
+    trasPelearParaElla(gano: playerWon && !isDraw, final_: isFinishMethod(winMethod), titulo: esPeleaPorTitulo(opponent));
     if (!entrenando && pagaDeTuEsquina > 0) apuntar('Equipo', -pagaDeTuEsquina);
     if (porcentajeDelEquipo > 0) {
       apuntar('Equipo', -((cobraEntera ? finalPurse : finalPurse * fija) * porcentajeDelEquipo / 100).round());
@@ -20465,10 +20943,11 @@ Manager({
     }
 
     // Lo de una noche grande no llega entero.
-    final int impuesto = impuestoDeEstrella(
-        (cobraEntera ? finalPurse : (finalPurse * fija).round()) + ppvBonus + dineroBono);
+    final int impuesto = impuestoConDespacho(impuestoDeEstrella(
+        (cobraEntera ? finalPurse : (finalPurse * fija).round()) + ppvBonus + dineroBono));
     if (impuesto > 0) apuntar('Impuestos', -impuesto);
 
+    cobranDeTuBolsa(cobraEntera ? finalPurse : (finalPurse * fija).round());
     _cobrosDelContrato(opponent);
 
     // ── PELEAR EN CASA O FUERA ──
@@ -20560,6 +21039,8 @@ Manager({
           bono: bono,
           stats: estadisticas,
           segundos: segundosDePelea,
+          evento: peleaDeHoy == null || peleaDeHoy.isKotsFight || (currentLeague?.prestige ?? 0) < 20 ? '' : eventoDeLaPelea,
+          lugar: peleaDeHoy?.sede?.nombre ?? '',
         ));
 
     // Lo que dijiste de él antes de la pelea también queda.
@@ -20835,6 +21316,7 @@ Manager({
   /// Monta la gala del año que termina. Solo la hay si estás nominado: si no, el
   /// año se cierra con una noticia.
   void _prepararGala(int ano) {
+    if (!activo(Sistema.premios)) return;
     final f = currentFighter;
     if (!isProfessional || f.history.isEmpty) return;
     final List<FightRecord> delAno = f.history.where((r) => r.ano == ano).toList();
@@ -21577,6 +22059,9 @@ Manager({
     // palanca que hace que una carrera bien llevada despegue de verdad.
     rawChance *= 0.60 + currentFighter.fightIq / 100.0 * 0.90;
 
+    // Lo que le das a otro deporte se lo quitas a este.
+    rawChance *= kLoQueQuitaOtroDeporte[cuantoDedicas];
+
     // La jaula de casa: se entrena también fuera del gimnasio (lib/patrimonio.dart).
     if (patrimonio.extras.contains(ExtraDeCasa.jaula)) rawChance *= kBonoDeLaJaula;
 
@@ -21616,6 +22101,7 @@ Manager({
     // Lo que mejor sabes enseñar, si entrenas a alguien (lib/entrenador.dart).
     if (entrenando) {
       rawChance *= entrenador!.bonusPara(clave) *
+          (1 + empujeDelOficio(Camino.entrenador)) *
           (clasesAbiertas ? kEntrenoConClases : 1.0) *
           factorDeLasNormas(normasDelGimnasio) *
           factorDeQuimica(quimica) *
@@ -21658,12 +22144,16 @@ Manager({
 
   /// Entrena hasta dos sub-habilidades. [calidad]: la de la sesión si se juega
   /// el minijuego (de 0,7 a 1,3); simulada, 1.
-  String trainSubSkills(List<String> subSkillKeys, {double calidad = 1.0}) =>
-      _conCalidad(calidad, () => _entrenar(subSkillKeys));
+  String trainSubSkills(List<String> subSkillKeys, {double calidad = 1.0}) => tuEquipoTePara
+      ? _tePara(restFromHome)
+      : _conCalidad(calidad, () => _entrenar(entrenaTuEntrenador ? loQueTocaEntrenar() : subSkillKeys));
+
+  String _tePara(String Function() descansa) => 'Tu equipo te ve demasiado cargado y hoy no se entrena.\n${descansa()}';
 
   /// Un día de campamento entrenando. [calidad], como en [trainSubSkills].
-  String conductCampWeekTrainingMulti(List<String> subSkillKeys, {double calidad = 1.0}) =>
-      _conCalidad(calidad, () => _entrenarCamp(subSkillKeys));
+  String conductCampWeekTrainingMulti(List<String> subSkillKeys, {double calidad = 1.0}) => tuEquipoTePara && scheduledFight != null
+      ? _tePara(conductCampWeekRest)
+      : _conCalidad(calidad, () => _entrenarCamp(entrenaTuEntrenador ? loQueTocaEntrenar(cuantas: 3) : subSkillKeys));
 
   /// Entrenamiento semanal normal: hasta 2 sub-habilidades.
   /// Reemplaza a conductTargetedTraining para el flujo de Inicio.
@@ -21686,7 +22176,7 @@ Manager({
     base *= 0.60 + f.fightIq / 100.0 * 0.90;
     base *= (1.0 - fatigue / 130.0).clamp(0.12, 1.0);
     base *= difficultyGrowthMult * ritmoDe(null);
-    if (entrenando) base *= entrenador!.bonusPara(null);
+    if (entrenando) base *= entrenador!.bonusPara(null) * (1 + empujeDelOficio(Camino.entrenador));
     int baseChance = base.toInt().clamp(1, 60);
     bool strikingFocus  = keys.any((k) => [kJab,kCruzado,kGancho,kPatadas,kMovimiento].contains(k));
     bool grapplingFocus = keys.any((k) => [kDerribo,kClinch,kControlSuelo,kGuardWork].contains(k));
@@ -22166,12 +22656,12 @@ Manager({
   String acceptAgentOffer() {
     if (pendingAgentOffer == null) return 'No hay oferta de agente pendiente.';
     if (agentContract != null) return 'Ya tienes agente. Espera a que expire o rescinde primero.';
-    agentContract = AgentContract(
-      agent: pendingAgentOffer!.agent,
-      monthsRemaining: pendingAgentOffer!.proposedMonths,
-      monthsTotal: pendingAgentOffer!.proposedMonths,
-    );
-    _addSocialNews('${currentFighter.name} ficha por la agencia ${pendingAgentOffer!.agent.name}.');
+    final AgentOffer o = pendingAgentOffer!;
+    if (oficinaPorClave(o.agent.clave) case final Oficina x) {
+      firmarRepresentante(x, TratoDeAgente(comision: o.agent.feePercentage, meses: o.proposedMonths));
+    } else {
+      agentContract = AgentContract(agent: o.agent, monthsRemaining: o.proposedMonths, monthsTotal: o.proposedMonths);
+    }
     pendingAgentOffer = null;
     return '¡Contrato firmado! ${agentContract!.monthsTotal} meses con ${agentContract!.agent.name}.';
   }
@@ -22186,9 +22676,12 @@ Manager({
   String fireAgent() {
     if (agentContract == null) return 'No tienes agente actualmente.';
     final name = agentContract!.agent.name;
+    final int paga = irteDelAgente();
     agentContract = null;
+    pendingAgentRenewalOffer = null;
+    ponerseAlDiaConTuAgente();
     _addSocialNews('${currentFighter.name} y $name se separan. Agente libre.');
-    return 'Contrato rescindido con $name.';
+    return paga > 0 ? 'Contrato rescindido con $name. Te cuesta ${enDolares(paga)}.' : 'Contrato rescindido con $name.';
   }
 
   void _tickAgentContract() {
@@ -22205,13 +22698,19 @@ Manager({
     final int rep = currentFighter.reputation;
     final rng = nuevoAzar();
     if (rng.nextInt(100) > 8) return;
-    final eligible = availableAgents.where((a) =>
+    final eligible = [
+      if (conRepresentantes)
+        for (final o in representantesDelMundo.abiertas) o.comoAgente()
+      else
+        ...availableAgents,
+    ].where((a) =>
         a.minReputation > 0 && rep >= a.minReputation && !consecuencias.agentesFuera.contains(a.clave) &&
         (agentContract == null || agentContract!.agent.name != a.name)
     ).toList();
     if (eligible.isEmpty) return;
     eligible.sort((a, b) => b.reputationBonus.compareTo(a.reputationBonus));
-    final agent = eligible.first;
+    // Llama uno de los de tu nivel, no siempre el mejor de todos.
+    final agent = eligible[rng.nextInt(min(3, eligible.length))];
     final pitches = [
       '"Tu carrera tiene todo el potencial. Nosotros ponemos el mapa."',
       '"He visto a pocos con tu talento. Juntos llegaremos a la cima."',
@@ -22299,6 +22798,13 @@ Manager({
     if (agentContract == null || pendingAgentRenewalOffer != null) return;
     if (agentContract!.monthsRemaining > 2) return;
     if (agentRenewalRejected) return; // Ya rechazó, no volver a ofrecer
+    // Quien ya no se fía de ti no quiere otra ronda.
+    if ((conTuAgente?.confianza ?? 50) < 20) {
+      agentRenewalRejected = true;
+      _mensaje(oficinaPorClave(agentContract!.agent.clave)?.lleva ?? currentAgent.name,
+          'Cuando acabe el contrato, lo dejamos ahí. No es por el dinero. Suerte.');
+      return;
+    }
     final agent = agentContract!.agent;
     final wins = currentFighter.wins;
     final winsDesc = wins >= 20 ? 'carrera brillante' : wins >= 10 ? 'trayectoria solida' : 'trabajo constante';

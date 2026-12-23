@@ -24,6 +24,7 @@ import 'widgets/desplazar.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
+import 'realismo_de_la_partida.dart';
 
 enum PaginaMiVida { gente, tiempo, miradas }
 
@@ -265,6 +266,7 @@ class _MiVidaState extends State<MiVida> {
             (cog.marcas, 'Lo firmado con tus marcas'),
             (cog.hijos, 'Tus hijos'),
             (cog.negocios, 'Tus negocios'),
+            (cog.deportes, 'Otros deportes'),
           ])
             if (n > 0) _cogida(t, n),
           if (m.fuera != null) _linea(Icons.terrain, 'Estás en las montañas: tus tardes vuelven a contar cuando vuelvas.'),
@@ -460,6 +462,10 @@ Future<void> ensenarDecision(BuildContext context, Manager m) async {
                     Tx(titulo, style: AppTheme.display(size: 20)),
                     const SizedBox(height: 8),
                     Tx(texto, style: AppTheme.body(size: 14, color: AppColors.silver)),
+                    if (opciones.length > 1 && m.consejoDeHoy.isNotEmpty) ...[
+                      const SizedBox(height: 10),
+                      LineaDeConsejo(m.consejoDeHoy),
+                    ],
                     const SizedBox(height: 16),
                     // Todos los botones iguales: ninguna es la buena.
                     if (opciones.length == 1)

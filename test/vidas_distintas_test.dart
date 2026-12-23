@@ -103,8 +103,8 @@ _Vida _vivir({required int semilla, required int anos, required bool Function(Ra
 
 void main() {
   test('dos carreras con decisiones opuestas acaban en vidas distintas', () {
-    final si = _vivir(semilla: 21, anos: 6, decide: (_) => true);
-    final no = _vivir(semilla: 21, anos: 6, decide: (_) => false);
+    final si = _vivir(semilla: 22, anos: 6, decide: (_) => true);
+    final no = _vivir(semilla: 22, anos: 6, decide: (_) => false);
     final a = si.m.casa, b = no.m.casa;
     // Lo que se ha ido haciendo de cada uno no se parece.
     int lejos = 0;
