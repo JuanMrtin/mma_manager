@@ -354,11 +354,11 @@ extension VivirDelDeporte on Manager {
     );
   }
 
-  /// La bolsa con la que se mide el premio de un objetivo.
-  int get bolsaDeReferencia {
-    if (!viveDeOtroDeporte) return currentLeague?.basePurse ?? 2000;
-    return fichaDe(deportePrincipal!).contrato?.bolsa ?? siguientePasoEn(deportePrincipal!)?.org.paga ?? 2000;
-  }
+  /// Lo que se gana en el deporte del que vives. La usa `bolsaDeReferencia`: aquí
+  /// había otra con ese nombre y, dentro de la partida, mandaba siempre la de la
+  /// jaula.
+  int get bolsaDeOtroDeporte => max(
+      500, fichaDe(deportePrincipal!).contrato?.bolsa ?? siguientePasoEn(deportePrincipal!)?.org.paga ?? 2000);
 
   /// La universidad se acaba: hay que decidir.
   bool get seAcabaLaUniversidad => deportePrincipal == Deporte.universitaria && currentFighter.age >= kUltimoAnoDeUniversidad && scheduledFight == null;

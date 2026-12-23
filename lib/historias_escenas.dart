@@ -9,6 +9,7 @@
 //   · Una frase por línea ('\n'): cada una se traduce entera.
 //
 // Sin interfaz (test/historias_escenas_test.dart).
+import 'promotoras_de_la_partida.dart';
 import 'dart:math';
 
 import 'archivo.dart';

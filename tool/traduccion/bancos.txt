@@ -940,17 +940,17 @@ ES: Ni un día libre. Qué bestia.
 EN: Not even a day off. What a beast.
 PT: Nem um dia de folga. Que fera.
 
-ES: Hola, {0}. Soy Álex Herrera. ¿Me das dos líneas sobre la pelea para la exclusiva?
-EN: Hi, {0}. Álex Herrera here. Can you give me two lines on the fight for the exclusive?
-PT: Oi, {0}. Aqui é o Álex Herrera. Me dá duas linhas sobre a luta para a exclusiva?
+ES: Hola, {0}. Soy Gonzalo Campos. ¿Me das dos líneas sobre la pelea para la exclusiva?
+EN: Hi, {0}. Gonzalo Campos here. Can you give me two lines on the fight for the exclusive?
+PT: Oi, {0}. Aqui é o Gonzalo Campos. Me dá duas linhas sobre a luta para a exclusiva?
 
 ES: {0}, enhorabuena. Estoy cerrando la pieza de esta noche, ¿qué quieres decir?
 EN: {0}, congratulations. I'm closing tonight's piece, what do you want to say?
 PT: {0}, parabéns. Estou fechando a matéria de hoje, o que você quer dizer?
 
-ES: Álex Herrera, de nuevo. ¿Una frase sobre lo que viene ahora?
-EN: Álex Herrera again. One line about what's next?
-PT: Álex Herrera, de novo. Uma frase sobre o que vem agora?
+ES: Gonzalo Campos, de nuevo. ¿Una frase sobre lo que viene ahora?
+EN: Gonzalo Campos again. One line about what's next?
+PT: Gonzalo Campos, de novo. Uma frase sobre o que vem agora?
 
 ES: Perdona la hora. Me piden algo tuyo para la portada de mañana.
 EN: Sorry for the hour. They want something from you for tomorrow's front page.
@@ -2412,6 +2412,58 @@ ES: «Quiero pelear pronto. Estoy listo», insistió {0}.
 EN: "I want to fight soon. I'm ready," {0} insisted.
 PT: "Quero lutar logo. Estou pronto", insistiu {0}.
 
+ES: {0} vuelve a {1}
+EN: {0} returns to {1}
+PT: {0} volta para a {1}
+
+ES: Oficial: {0} regresa a {1}
+EN: Official: {0} is back with {1}
+PT: Oficial: {0} está de volta à {1}
+
+ES: {0} recupera a {1}
+EN: {0} brings {1} back
+PT: {0} traz {1} de volta
+
+ES: {0} y {1}, segunda parte
+EN: {0} and {1}, part two
+PT: {0} e {1}, segunda parte
+
+ES: {0} vuelve a {1} a por el cinturón que dejó
+EN: {0} returns to {1} for the belt he left behind
+PT: {0} volta para a {1} atrás do cinturão que deixou
+
+ES: El campeón que nadie destronó: {0} regresa a {1}
+EN: The champion nobody dethroned: {0} returns to {1}
+PT: O campeão que ninguém destronou: {0} volta para a {1}
+
+ES: {0} tiene de vuelta a {1}, y el campeón lo sabe
+EN: {0} has {1} back, and the champion knows it
+PT: {0} tem {1} de volta, e o campeão sabe
+
+ES: «Nunca me fui del todo», dijo {0} tras firmar.
+EN: "I never really left," said {0} after signing.
+PT: "Nunca fui embora de verdade", disse {0} após assinar.
+
+ES: «Sé cómo se entra en este sitio y sé cómo se sale», avisó {0}.
+EN: "I know how you get into this place and I know how you leave it," {0} warned.
+PT: "Sei como se entra neste lugar e sei como se sai", avisou {0}.
+
+ES: «Dejé algo a medias aquí», escribió {0} en sus redes.
+EN: "I left something unfinished here," {0} wrote on social media.
+PT: "Deixei algo pela metade aqui", escreveu {0} nas redes.
+
+ES: «No vengo a descansar», dijo {0} tras firmar.
+EN: "I'm not here to rest," said {0} after signing.
+PT: "Não venho para descansar", disse {0} após assinar.
+
+ES: «Quiero pelear, y aquí se pelea», insistió {0}.
+EN: "I want to fight, and here you fight," {0} insisted.
+PT: "Quero lutar, e aqui se luta", insistiu {0}.
+
+ES: «Que nadie crea que esto es un paseo», avisó {0}.
+EN: "Nobody should think this is a stroll," {0} warned.
+PT: "Que ninguém pense que isto é um passeio", avisou {0}.
+
 ES: PARTE MÉDICO
 EN: MEDICAL UPDATE
 PT: BOLETIM MÉDICO
@@ -2708,9 +2760,9 @@ ES: El tema ya circula por los foros y las redes.
 EN: The story is already doing the rounds on forums and social media.
 PT: O assunto já circula pelos fóruns e pelas redes.
 
-ES: {0}, a Álex Herrera: «Voy a por el cinturón»
-EN: {0} to Álex Herrera: "I'm going for the belt"
-PT: {0} a Álex Herrera: "Vou atrás do cinturão"
+ES: {0}, a Gonzalo Campos: «Voy a por el cinturón»
+EN: {0} to Gonzalo Campos: "I'm going for the belt"
+PT: {0} a Gonzalo Campos: "Vou atrás do cinturão"
 
 ES: {0} apunta al campeón en una exclusiva
 EN: {0} targets the champion in an exclusive
@@ -3175,6 +3227,34 @@ PT: {0} na {1}: os cinco rivais de que mais gosto
 ES: ¿Ha firmado {0} demasiado pronto con la {1}?
 EN: Did {0} sign with the {1} too soon?
 PT: {0} assinou cedo demais com a {1}?
+
+ES: {0} VUELVE a la {1} | Reacción
+EN: {0} RETURNS to the {1} | Reaction
+PT: {0} VOLTA para a {1} | Reação
+
+ES: El regreso de {0} a la {1}: ¿qué ha cambiado?
+EN: {0}'s return to the {1}: what has changed?
+PT: A volta de {0} à {1}: o que mudou?
+
+ES: {0} está de vuelta en la {1}: con quién le pondría yo
+EN: {0} is back in the {1}: who I would match him with
+PT: {0} está de volta à {1}: com quem eu o colocaria
+
+ES: ¿Es {0} el mismo que se fue de la {1}?
+EN: Is {0} the same man who left the {1}?
+PT: {0} é o mesmo que saiu da {1}?
+
+ES: VUELVE
+EN: HE'S BACK
+PT: VOLTOU
+
+ES: DE VUELTA
+EN: BACK AGAIN
+PT: DE VOLTA
+
+ES: {0} vuelve a la {1}. Repasamos cómo se fue, qué ha hecho desde entonces y qué se va a encontrar.
+EN: {0} returns to the {1}. We go over how he left, what he has done since and what he will find.
+PT: {0} volta para a {1}. Repassamos como saiu, o que fez desde então e o que vai encontrar.
 
 ES: {0} contra {1}: PREDICCIÓN
 EN: {0} vs {1}: PREDICTION
@@ -6136,6 +6216,14 @@ ES: Hermano no vea lo de {0}. {1} todavía buscando la tostada
 EN: Bro, you won't believe {0}. {1} still looking for his toast
 PT: Mano, nem te conto o {0}. {1} ainda procurando a torrada
 
+ES: {0} pone el SOLD OUT con {1} dentro #{2}
+EN: {0} hangs the SOLD OUT sign with {1} inside #{2}
+PT: {0} coloca o SOLD OUT com {1} dentro #{2}
+
+ES: Afloje {0} que era {1}, hermmano 😭
+EN: Easy {0}, that was {1}, brommther 😭
+PT: Calma {0}, que era o {1}, irmmão 😭
+
 ES: Si esto se confirMMA no quiero que pierda ninguno: {0} vs {1}
 EN: If this gets confirMMed I don't want either of them to lose: {0} vs {1}
 PT: Se isso se confirMMAr não quero que nenhum perca: {0} vs {1}
@@ -6151,6 +6239,14 @@ PT: Amanhmmã {0} vs {1} e eu sem unhas osss
 ES: {0} vs {1}: hermano no vea cómo viene esto
 EN: {0} vs {1}: brother you have no idea what's coming
 PT: {0} vs {1}: irmão nem imagina o que vem aí
+
+ES: No soy adivino, pero {0} vs {1}... Ahora ssssé
+EN: I'm no fortune teller, but {0} vs {1}... Now I knowww
+PT: Não sou adivinho, mas {0} vs {1}... Agora eu sssei
+
+ES: {0} vs {1}: el cinturonsito, la nevera y yo #{2}
+EN: {0} vs {1}: the little belt, the fridge and me #{2}
+PT: {0} vs {1}: o cinturãozinho, a geladeira e eu #{2}
 
 ES: {0} a la {1}: Sislocura ehhh
 EN: {0} to the {1}: Thisiscrazy ehhh
@@ -6175,6 +6271,10 @@ PT: {0} vezes que alguém agarrou quando não devia
 ES: Los {0} del {1} que mmás se lo curran por 4 perras
 EN: The {0} at {1} who work the hardest for peanuts
 PT: Os {0} do {1} que mmais ralam por quatro trocados
+
+ES: Mis rankings de la {0}, hechos con ceras y con cariño
+EN: My {0} rankings, made with crayons and love
+PT: Meus rankings da {0}, feitos com giz de cera e carinho
 
 ES: Resumen de la semana de la {0} pero contado por un plátano
 EN: The {0} week in review, but told by a banana
@@ -6220,6 +6320,26 @@ ES: El mejor analista de las ememea es un plátano y no hay más que hablar
 EN: The best emmay analyst is a banana and that's that
 PT: O melhor analista de emeemeá é uma banana e ponto
 
+ES: Afloje plátano, que me ahogo de la risa 😭🤣
+EN: Easy banana, I'm choking with laughter 😭🤣
+PT: Calma banana, que eu morro de rir 😭🤣
+
+ES: Lo de los rankings con ceras es verdad y lo sabéis
+EN: The crayon rankings thing is true and you know it
+PT: O dos rankings com giz de cera é verdade e vocês sabem
+
+ES: SOLD OUT mi paciencia pa el siguiente vídeo
+EN: My patience for the next video is SOLD OUT
+PT: SOLD OUT a minha paciência pro próximo vídeo
+
+ES: No soy adivino pero {0} va a comentar aquí algún día
+EN: I'm no fortune teller but {0} will comment here one day
+PT: Não sou adivinho, mas {0} vai comentar aqui um dia
+
+ES: Un plátano explicando a {0} mejor que la tele 😭
+EN: A banana explaining {0} better than TV does 😭
+PT: Uma banana explicando {0} melhor que a TV 😭
+
 ES: Vídeo nuevo y mmás largo que nunca: {0} yuoooos
 EN: New video, lommnger than ever: {0} osssss
 PT: Vídeo novo e mmais longo do que nunca: {0} osssss
@@ -6231,6 +6351,14 @@ PT: Já está no canal, não agarre: {0}
 ES: Mmañana no, ya: {0}
 EN: Not tomorrmmow, now: {0}
 PT: Amanhmmã não, já: {0}
+
+ES: He subido un vídeo. Bueno, se ha subido él solo, yo estaba pelándome: {0}
+EN: I uploaded a video. Well, it uploaded itself, I was busy getting peeled: {0}
+PT: Subi um vídeo. Bom, subiu sozinho, eu estava me descascando: {0}
+
+ES: Vídeo nuevo. Butacas libres, que esto no es SOLD OUT ni ná: {0}
+EN: New video. Seats available, this one's not SOLD OUT at all: {0}
+PT: Vídeo novo. Tem lugar, isso aqui não está SOLD OUT nem nada: {0}
 
 ES: Si esto se confirMMA, no quiero que pierda ninguno. {0} vs {1} #{2}
 EN: If this gets confirMMed, I don't want either to lose. {0} vs {1} #{2}
@@ -6256,6 +6384,38 @@ ES: {0} contra {1} en la {2}. ConfirMMAdo por mí, que no sé nada. No coja
 EN: {0} vs {1} in the {2}. ConfirMMed by me, who knows nothing. Don't grab
 PT: {0} contra {1} na {2}. ConfirMMado por mim, que não sei nada. Não agarre
 
+ES: {0} pide a {1}. {2} pide a otro. El otro pide la cuenta. Así está la {3}, hermmano
+EN: {0} calls out {1}. {1} calls out someone else. Someone else calls for the bill. That's {3} for you, brommther
+PT: {0} pede {1}. {1} pede outro. O outro pede a conta. Assim está a {3}, irmmão
+
+ES: Afloje {0}, que {1} solo quiere mirar el cinturonsito de cerca
+EN: Easy {0}, {1} just wants a closer look at the little belt
+PT: Calma {0}, que {1} só quer ver o cinturãozinho de perto
+
+ES: No soy adivino, pero si ponen {0} contra {1} yo ese día no friego ni ná
+EN: I'm no fortune teller, but if they book {0} vs {1} I'm not washing a single dish that day
+PT: Não sou adivinho, mas se marcarem {0} contra {1} nesse dia eu não lavo nem um prato
+
+ES: {0} con el cinturón de la {1} y {2} con la nevera vacía de souvenires. Aquí huele a pelea
+EN: {0} with the {1} belt and {2} with no souvenirs on his fridge. I smell a fight
+PT: {0} com o cinturão da {1} e {2} com a geladeira sem lembrancinhas. Aqui tem cheiro de luta
+
+ES: He soñao con {0} contra {1} y ganaba el árbitro. Voy a cenar mmenos
+EN: I dreamt about {0} vs {1} and the referee won. I need to eat less at dinnmmer
+PT: Sonhei com {0} contra {1} e quem ganhava era o árbitro. Vou jantar mmenos
+
+ES: ¿{0} campeón de la {1}? Ahora ssssé que me lo han preguntao: sí, no, quizá y mmañana lo borro
+EN: {0} as {1} champion? Since you askeddd: yes, no, maybe, and I'll delete this tomorrmmow
+PT: {0} campeão da {1}? Já que perguntaramm: sim, não, talvez e amanhmmã eu apago
+
+ES: {0} vs {1} pa cuándo. La vieja ya ha comprao las pipas y no aguantan
+EN: {0} vs {1} when. My old lady already bought the snacks and they won't last
+PT: {0} vs {1} pra quando. A velha já comprou a pipoca e não vai durar
+
+ES: Dicen que {0} no está preparao pa {1}. Yo tampoco estoy preparao pa los lunes y ahí me ves
+EN: They say {0} isn't ready for {1}. I'm not ready for Mondays either and here I am
+PT: Dizem que {0} não está pronto pro {1}. Eu também não estou pronto pra segunda-feira e olha eu aqui
+
 ES: Vivo con el miedo de entrar Mmañana a este nuestro sitio de sabiduría de las ememea y que no haya nadie
 EN: I live in fear of logging on Tomorrmmow to this temple of emmay wisdom and finding nobody here
 PT: Vivo com medo de entrar Amanhmmã neste nosso templo da sabedoria do emeemeá e não ter ninguém
@@ -6276,6 +6436,34 @@ ES: Un saludo a los que dijeron que esto de las ememea no iba a durar
 EN: Shout out to everyone who said this emmay thing wouldn't last
 PT: Um salve para quem disse que esse negócio de emeemeá não ia durar
 
+ES: Mmañana no me llamen que hay {0}. Pasado tampoco, que estaré explicando la {1}
+EN: Don't call me tomorrmmow, there's {0}. Not the day after either, I'll be explaining {0}
+PT: Amanhmmã não me liguem que tem {0}. Depois também não, vou estar explicando a {0}
+
+ES: La {0} pone SOLD OUT y yo con dos entradas pa ver la tele en mi salón. Quedan sitios, afloje
+EN: {0} says SOLD OUT and here I am with two tickets to watch TV in my living room. Seats available, easy
+PT: A {0} anuncia SOLD OUT e eu com dois ingressos pra ver TV na minha sala. Tem lugar, calma
+
+ES: Le he pedido a la {0} un cinturonsito de recuerdo pa la nevera y me han dejao en visto 😭🤣
+EN: I asked {0} for a little souvenir belt for the fridge and they left me on read 😭🤣
+PT: Pedi pra {0} um cinturãozinho de lembrança pra geladeira e me deixaram no vácuo 😭🤣
+
+ES: Han sacao los rankings de la {0} y los ha hecho mi sobrino con ceras. Sislocura ehhhh
+EN: The {0} rankings are out and my nephew did them with crayons. Thisiscrazy ehhhh
+PT: Saíram os rankings da {0} e quem fez foi meu sobrinho com giz de cera. Issoéloucura ehhhh
+
+ES: Noche de {0}: tostada hecha, gafas puestas y la vieja avisada de que no hable en los asaltos
+EN: {0} night: toast made, shades on and my old lady warned not to talk during rounds
+PT: Noite de {0}: torrada pronta, óculos no rosto e a velha avisada pra não falar nos rounds
+
+ES: Cartelón de la {0}. Bueno, cartel. Bueno, un papel pegao en la puerta, pero yo lo veo entero yuossss
+EN: What a {0} card. Well, a card. Well, a note stuck on a door, but I'm watching all of it ossss
+PT: Cardzão da {0}. Bom, card. Bom, um papel colado na porta, mas eu vejo inteiro ossss
+
+ES: En la {0} todos dicen que son los siguientes. En la carnicería igual y ahí por lo menos hay númmero
+EN: In {0} everybody says they're next. Same at the butcher's, and at least there you take a nummber
+PT: Na {0} todo mundo diz que é o próximo. No açougue também, e lá pelo menos tem senha
+
 ES: Ya lo dije hace mmeses, pero así son las ememea de impredecibless #{0}
 EN: I said it mmonths ago, but that's how unpredictablee the emmay is #{0}
 PT: Eu disse há mmeses, mas assim é o emeemeá de imprevisível #{0}
@@ -6291,6 +6479,38 @@ PT: Não agarre, {0}. Não agarre
 ES: Sislocura ehhh lo de {0}
 EN: Thisiscrazy ehhh what {0} did
 PT: Issoéloucura ehhh o que {0} fez
+
+ES: {0} ha puesto SOLD OUT en la cara de {1} 😭🤣
+EN: {0} put a SOLD OUT sign on {1}'s face 😭🤣
+PT: {0} colocou SOLD OUT na cara do {1} 😭🤣
+
+ES: Afloje {0}, que {1} tiene que ir mmañana a por el pan
+EN: Easy {0}, {1} has to go buy bread tomorrmmow
+PT: Calma {0}, que {1} tem que ir comprar pão amanhmmã
+
+ES: Lo de {0} lo sabía yo, mi prima y el del quiosco. No somos adivinos, es que se veía
+EN: I knew about {0}, my cousin knew and so did the newsagent. We're no fortune tellers, it was obvious
+PT: O do {0} eu já sabia, minha prima e o da banca também. Não somos adivinhos, é que dava pra ver
+
+ES: {0}, hermmano, ponte hielo y no mires el mmóvil hasta el jueves
+EN: {0}, brommther, put some ice on it and don't look at your phone until Thursday
+PT: {0}, irmmão, põe gelo e não olha o celular até quinta
+
+ES: Ahora ssssé: {0} es muy bueno. Lo he escrito con la persiana bajada del susto yuossss
+EN: Now I knowww: {0} is very good. I'm typing this hiding behind the blinds ossss
+PT: Agora eu sssei: {0} é muito bom. Escrevi com a persiana fechada de susto ossss
+
+ES: Tremenda la {0} de hoy. He gritao tanto que ha venido el vecino con su propia tostada
+EN: Great {0} night. I screamed so much the neighbour came over with his own toast
+PT: Que noite da {0}. Gritei tanto que o vizinho veio com a própria torrada
+
+ES: {0} gana, {1} se levanta y se dan un abrazo. Y yo llorando encima de la mmantequilla 😭
+EN: {0} wins, {1} gets up and they hug. And me crying over the buttmmer 😭
+PT: {0} vence, {1} se levanta e os dois se abraçam. E eu chorando em cima da mmanteiga 😭
+
+ES: Suben a {0} en el ranking o lo subo yo con un boli
+EN: Move {0} up the rankings or I'll do it myself with a pen
+PT: Subam o {0} no ranking ou eu mesmo subo de caneta
 
 ES: 🚨 Breaking! El español {0} ({1}) se impone a {2} en la {3} y suma una victoria más en la categoría {4}. [ #{5} | #MMASPAIN ]
 EN: 🚨 Breaking! Spain's {0} ({1}) beats {2} in the {3} and adds another win at {4}. [ #{3} | #MMASPAIN ]
@@ -6584,6 +6804,54 @@ ES: Hoy me han pelado. Literal. Yuoooos
 EN: Got peeled today. Literally. Osssss
 PT: Hoje me descascaram. Literal. Osssss
 
+ES: Le he mmandado un esemese al panadero y me ha contestado SOLD OUT. Afloje hermmano, que solo quería una barra
+EN: I sent the baker a tesst mmessage and he replied SOLD OUT. Easy brommther, I only wanted a loaf
+PT: Mmandei um esse-emme-esse pro padeiro e ele respondeu SOLD OUT. Calma irmmão, eu só queria um pão
+
+ES: Yo haciendo los rankings de ememea: el uno pa mí, el dos pa mi primo y el tres pa quien traiga la tostada
+EN: Me doing the emmay rankings: number one for me, two for my cousin and three for whoever brings the toast
+PT: Eu fazendo os rankings de emeemeá: o um pra mim, o dois pro meu primo e o três pra quem trouxer a torrada
+
+ES: He puesto en la nevera un imán del cinturonsito. Ya soy campeón de la cocina y no defiendo contra nadie
+EN: I put a little belt magnet on the fridge. I'm kitchen champion now and I'm not defending against anybody
+PT: Coloquei um ímã do cinturãozinho na geladeira. Já sou campeão da cozinha e não defendo contra ninguém
+
+ES: Me han dicho que baje de peso. Yo soy un plátano, hermmano, a mí se me pela
+EN: They told me to cut weight. I'm a banana, brommther, I just get peeled
+PT: Me disseram pra cortar peso. Eu sou uma banana, irmmão, é só me descascar
+
+ES: Se viene algo gordo y no soy adivino. Será la compra, que hoy tocan patatas
+EN: Something big is coming and I'm no fortune teller. Probably the shopping, it's potato day
+PT: Vem coisa grande aí e não sou adivinho. Deve ser a compra, que hoje é dia de batata
+
+ES: Hoy he llegado tarde al gimnasio y me han dicho que la siesta estaba SOLD OUT 😭
+EN: Got to the gym late today and they told me nap time was SOLD OUT 😭
+PT: Cheguei atrasado na academia e me disseram que a soneca estava SOLD OUT 😭
+
+ES: Mi abuela me ha hecho un careo por el último croquetón. He perdido a los puntos
+EN: My grandma had a face-off with me over the last croquette. I lost on points
+PT: Minha avó fez uma encarada comigo pelo último croquete. Perdi nos pontos
+
+ES: Ahora ssssé por qué no me fichan: en el apartado de experiencia he puesto «macedonia»
+EN: Now I know whyyy nobody signs me: under experience I wrote «fruit salad»
+PT: Agora eu sssei por que não me contratam: em experiência eu coloquei «salada de frutas»
+
+ES: Lunes de ememea: agujetas sin haber entrenao. Eso es técnica yuossss
+EN: Emmay Monday: sore without even training. That's technique ossss
+PT: Segunda de emeemeá: dor muscular sem ter treinado. Isso é técnica ossss
+
+ES: El vecino ha aporreao la pared a las 4 de la mmañana. Le he puntuao el asalto 10-9
+EN: The neighbour banged on the wall at 4 in the mmorning. I scored him the round 10-9
+PT: O vizinho socou a parede às 4 da mmanhã. Dei o round pra ele, 10-9
+
+ES: Me he hecho un tatuaje de un plátano. O sea, un selfi
+EN: I got a tattoo of a banana. So, a selfie
+PT: Fiz uma tatuagem de uma banana. Ou seja, uma selfie
+
+ES: Mi plan de pelea: salir, saludar, no coger y pa casa, que se enfría la sopa
+EN: My game plan: walk out, wave, don't grab and go home, the soup's getting cold
+PT: Meu plano de luta: entrar, acenar, não agarrar e ir pra casa, que a sopa esfria
+
 ES: Rodé con un azul que pesaba 100 kilos. Sigo vivo, más o menos
 EN: Rolled with a 100-kilo blue belt. Still alive, more or less
 PT: Rolei com um faixa azul de 100 quilos. Sigo vivo, mais ou menos
@@ -6824,6 +7092,22 @@ ES: EMEMEA
 EN: EMMAY
 PT: EMEEMEÁ
 
+ES: AFLOJE
+EN: EASY
+PT: CALMA
+
+ES: SOLD OUT
+EN: =
+PT: =
+
+ES: NI NÁ
+EN: NOT AT ALL
+PT: NEM NADA
+
+ES: NO SOY ADIVINO
+EN: NO FORTUNE TELLER
+PT: NÃO SOU ADIVINHO
+
 ES: BREAKING
 EN: =
 PT: =
@@ -6903,6 +7187,14 @@ PT: {0} MERECEU A CHANCE. QUE A {1} DÊ LOGO {2} PARA ELE ✅
 ES: OPINIÓN: {0} NECESITA UN RIVAL COMO {1} PARA DEMOSTRAR QUE ES EL MEJOR
 EN: OPINION: {0} NEEDS A RIVAL LIKE {1} TO PROVE HE IS THE BEST
 PT: OPINIÃO: {0} PRECISA DE UM RIVAL COMO {1} PARA PROVAR QUE É O MELHOR
+
+ES: NUESTRA OPINIÓN DE LA SEMANA: {0} MANDA Y {1} APRIETA ✅ #{2}
+EN: OUR TAKE OF THE WEEK: {0} RULES AND {1} IS COMING ✅ #{2}
+PT: NOSSA OPINIÃO DA SEMANA: {0} MANDA E {1} APERTA ✅ #{2}
+
+ES: SI {0} GANA LA SIGUIENTE, EN LA {1} NO PUEDEN DECIRLE QUE NO 👀
+EN: IF {0} WINS HIS NEXT ONE, {1} CAN'T TELL HIM NO 👀
+PT: SE {0} VENCER A PRÓXIMA, NA {1} NÃO PODEM DIZER NÃO 👀
 
 ES: EVENTAZO #{0} 🔥 NOS VEMOS EN EL SIGUIENTE A POR MÁS Y GRACIAS POR EL APOYO 🫶
 EN: WHAT AN EVENT #{0} 🔥 SEE YOU AT THE NEXT ONE FOR MORE AND THANKS FOR THE SUPPORT 🫶
@@ -7212,6 +7504,10 @@ ES: {0} contra {1} me parece la pelea más lógica de la {2} ahora mismo
 EN: {0} vs {1} looks like the most logical fight in the {2} right now
 PT: {0} contra {1} me parece a luta mais lógica da {2} agora
 
+ES: He preguntado en la {0} por {1} contra {2}. Me han sonreído. Y hasta ahí puedo leer
+EN: I asked {0} about {1} vs {2}. They smiled at me. That's all I can say
+PT: Perguntei na {0} sobre {1} contra {2}. Sorriram pra mim. E até aí posso contar
+
 ES: ¡Tiempo de MMA! #{0}
 EN: MMA time! #{0}
 PT: Hora do MMA! #{0}
@@ -7295,6 +7591,234 @@ PT: =
 ES: A LA CIMA
 EN: TO THE TOP
 PT: AO TOPO
+
+ES: EL EXAMEN lo aprueba {0} | Lo que enseña su victoria ante {1}
+EN: {0} PASSES THE TEST | What his win over {1} shows
+PT: O TESTE quem passa é {0} | O que mostra a vitória sobre {1}
+
+ES: 🥊 {0} vs {1}: el dato que casi nadie ha comentado
+EN: 🥊 {0} vs {1}: the stat almost nobody mentioned
+PT: 🥊 {0} vs {1}: o dado que quase ninguém comentou
+
+ES: {0} gana a {1}. ¿Se acaba el debate en la {2}?
+EN: {0} beats {1}. Is the {2} debate over?
+PT: {0} vence {1}. Acabou o debate na {2}?
+
+ES: Lo de {0} no es para enterrarle | Opinión tras la {1}
+EN: Don't bury {0} just yet | Opinion after {1}
+PT: Não é pra enterrar o {0} | Opinião depois da {1}
+
+ES: Vi {0} vs {1} dos veces y cambié de opinión 🥊
+EN: I watched {0} vs {1} twice and changed my mind 🥊
+PT: Vi {0} vs {1} duas vezes e mudei de opinião 🥊
+
+ES: EL EXAMEN ES PARA {0} | Previa contra {1}
+EN: THE TEST IS FOR {0} | Preview against {1}
+PT: O TESTE É PARA {0} | Prévia contra {1}
+
+ES: 🥊 {0} vs {1}: datos, matices y mi opinión
+EN: 🥊 {0} vs {1}: facts, nuances and my opinion
+PT: 🥊 {0} vs {1}: dados, nuances e minha opinião
+
+ES: ¿Qué se juega de verdad {0} ante {1}? #{2}
+EN: What is really at stake for {0} against {1}? #{2}
+PT: O que {0} realmente arrisca contra {1}? #{2}
+
+ES: ⚠️ {0} vs {1}: qué es oficial y qué no en la {2}
+EN: ⚠️ {0} vs {1}: what's official and what isn't in the {2}
+PT: ⚠️ {0} vs {1}: o que é oficial e o que não é na {2}
+
+ES: Repaso de la semana en la {0}, sin humo | {1} y {2}
+EN: The week in {0}, no smoke | {1} and {2}
+PT: Resumo da semana na {0}, sem enrolação | {1} e {2}
+
+ES: 🥊 El lío del {0} en la {1}, explicado para casuales
+EN: 🥊 The {1} {0} mess, explained for casuals
+PT: 🥊 A confusão do {0} na {1}, explicada para casuais
+
+ES: ¿Quién merece la oportunidad en el {0}? Nombres y datos
+EN: Who deserves the shot at {0}? Names and numbers
+PT: Quem merece a chance no {0}? Nomes e dados
+
+ES: El {0} de la {1}, puesto a puesto: {2}, {3} y el resto
+EN: The {1} {0} spot by spot: {2}, {3} and the rest
+PT: O {0} da {1}, posição por posição: {2}, {3} e o resto
+
+ES: 🥊 Nuevo vídeo: {0}. Os leo abajo 👇
+EN: 🥊 New video: {0}. Tell me below 👇
+PT: 🥊 Vídeo novo: {0}. Leio vocês aqui embaixo 👇
+
+ES: Ya podéis verlo: {0}. Con datos y con opinión, cada cosa en su sitio
+EN: You can watch it now: {0}. Facts and opinion, each in its place
+PT: Já podem ver: {0}. Com dados e com opinião, cada coisa no seu lugar
+
+ES: 🥊 {0} ha pedido la oportunidad contra {1}. No hay nada firmado todavía. ¿Se la ha ganado? 👇
+EN: 🥊 {0} has asked for a shot at {1}. Nothing is signed yet. Has he earned it? 👇
+PT: 🥊 {0} pediu a chance contra {1}. Nada assinado ainda. Ele merece? 👇
+
+ES: ⚠️ Ojo con dar por hecha la pelea {0} vs {1}: en la {2} no la han anunciado
+EN: ⚠️ Careful taking {0} vs {1} for granted: {2} hasn't announced it
+PT: ⚠️ Cuidado ao dar como certa a luta {0} vs {1}: a {2} não anunciou
+
+ES: Mi opinión: a {0} le favorece que {1} tenga que salir a buscarle. Al revés, la pelea cambia entera
+EN: My opinion: it suits {0} if {1} has to come looking for him. The other way round, it's a different fight
+PT: Minha opinião: favorece {0} que {1} tenha que ir atrás dele. Ao contrário, a luta muda inteira
+
+ES: 🥊 {0} manda en la {1}. Pero el examen de verdad se llama {2}
+EN: 🥊 {0} rules {1}. But the real test is called {2}
+PT: 🥊 {0} manda na {1}. Mas o teste de verdade se chama {2}
+
+ES: Se puede reconocer lo que hace {0} y pensar a la vez que {1} le pone en problemas. Las dos cosas caben
+EN: You can respect what {0} does and still think {1} gives him trouble. Both things fit
+PT: Dá pra reconhecer o que {0} faz e achar ao mesmo tempo que {1} complica pra ele. As duas coisas cabem
+
+ES: 🥊 Semana de {0}. ¿Qué pelea del cartel no os perdéis por nada? 👇
+EN: 🥊 {0} week. Which fight on the card are you not missing for anything? 👇
+PT: 🥊 Semana de {0}. Que luta do card vocês não perdem por nada? 👇
+
+ES: ⚠️ Horario de la {0}: revisadlo bien, que luego nos plantamos en la estelar sin haber cenado
+EN: ⚠️ {0} start time: check it properly, or we'll reach the main event without dinner
+PT: ⚠️ Horário da {0}: confiram direito, que depois chegamos na principal sem jantar
+
+ES: La {0} no está floja: está en obras. Hay tres o cuatro nombres que en un año mandan
+EN: {0} isn't weak: it's under construction. There are three or four names who'll run it in a year
+PT: A {0} não está fraca: está em obras. Tem três ou quatro nomes que mandam daqui a um ano
+
+ES: Dato y opinión no son lo mismo. De la {0} hoy tengo dos datos y catorce opiniones
+EN: Fact and opinion aren't the same. On {0} today I have two facts and fourteen opinions
+PT: Dado e opinião não são a mesma coisa. Da {0} hoje tenho dois dados e catorze opiniões
+
+ES: 🥊 {0} gana a {1} en la {2}. No hay debate con el resultado. Con lo que viene ahora, sí 👇
+EN: 🥊 {0} beats {1} in the {2}. No debating the result. What comes next, though… 👇
+PT: 🥊 {0} vence {1} na {2}. O resultado não se discute. O que vem agora, sim 👇
+
+ES: Victoria seria de {0}. Y una cosa: {1} llega a esta pelea con otra dureza en un año
+EN: Serious win for {0}. And one thing: in a year, {1} shows up to this fight a different man
+PT: Vitória séria de {0}. E uma coisa: daqui a um ano {1} chega nessa luta com outra dureza
+
+ES: ⚠️ Antes de pedir el cinturón para {0}: que repita esto contra uno de los de arriba
+EN: ⚠️ Before you ask for a title shot for {0}: let him do this against someone at the top
+PT: ⚠️ Antes de pedir o cinturão para {0}: que repita isso contra um dos de cima
+
+ES: Examen aprobado para {0}. {1}, a septiembre #{2}
+EN: {0} passes the exam. {1} has to resit #{2}
+PT: Teste aprovado para {0}. {1} fica de recuperação #{2}
+
+ES: Casual hardcore: no entreno, pero he perdido un sábado entero discutiendo un 29-28
+EN: Hardcore casual: I don't train, but I lost an entire Saturday arguing over a 29-28
+PT: Casual hardcore: não treino, mas perdi um sábado inteiro discutindo um 29-28
+
+ES: 🥊 Prometí no trasnochar por las MMA en 2020, en 2021, en 2022…
+EN: 🥊 I promised not to stay up late for MMA in 2020, in 2021, in 2022…
+PT: 🥊 Prometi não virar a noite por causa do MMA em 2020, em 2021, em 2022…
+
+ES: No soy periodista ni peleador. Soy el que manda audios de cuatro minutos después de cada velada
+EN: I'm neither a journalist nor a fighter. I'm the one who sends four-minute voice notes after every event
+PT: Não sou jornalista nem lutador. Sou o que manda áudios de quatro minutos depois de cada evento
+
+ES: ¿Os pasa que veis el pesaje y os entra hambre? Pregunto en serio 👇
+EN: Do you watch the weigh-in and get hungry? Serious question 👇
+PT: Vocês também veem a pesagem e ficam com fome? Pergunta séria 👇
+
+ES: Por fin alguien que separa el dato de la opinión
+EN: Finally someone who separates fact from opinion
+PT: Finalmente alguém que separa dado de opinião
+
+ES: Alberto, no estoy de acuerdo con lo de {0}, pero bien explicado 🥊
+EN: Alberto, I disagree about {0}, but well explained 🥊
+PT: Alberto, não concordo com o do {0}, mas bem explicado 🥊
+
+ES: Los casuales hardcore también existimos, gracias
+EN: Hardcore casuals exist too, thank you
+PT: Os casuais hardcore também existem, obrigado
+
+ES: El examen de {0} lo quiero ver yo en primera fila
+EN: I want a front row seat for {0}'s test
+PT: O teste do {0} eu quero ver da primeira fila
+
+ES: EL EXAMEN
+EN: THE TEST
+PT: O TESTE
+
+ES: ¿SE LO COME?
+EN: TOO MUCH FOR HIM?
+PT: VAI SER DEMAIS?
+
+ES: NO ES OFICIAL
+EN: NOT OFFICIAL
+PT: NÃO É OFICIAL
+
+ES: SIN DEBATE
+EN: NO DEBATE
+PT: SEM DEBATE
+
+ES: Lo mejor que le puede pasar a la {0}, en tres pasos: 1) firman {1} contra {2}, 2) nadie se lesiona, 3) nos callamos todos veinticinco minutos.
+EN: The best thing that can happen to {0}, in three steps: 1) they book {1} vs {2}, 2) nobody gets hurt, 3) we all shut up for twenty-five minutes.
+PT: O melhor que pode acontecer com a {0}, em três passos: 1) assinam {1} contra {2}, 2) ninguém se machuca, 3) todo mundo cala a boca por vinte e cinco minutos.
+
+ES: {0} contra {1}. Dime la hora y apago el móvil
+EN: {0} vs {1}. Tell me the time and my phone goes off
+PT: {0} contra {1}. Me diz a hora e eu desligo o celular
+
+ES: Discutir si {0} merece a {1} < ver a {2} contra {3}
+EN: Arguing whether {0} deserves {1} < watching {0} vs {1}
+PT: Discutir se {0} merece {1} < ver {0} contra {1}
+
+ES: Todo el mundo tiene un plan para {0}. {1} al menos ha comprado el billete
+EN: Everybody has a plan for {0}. {1} at least bought the ticket
+PT: Todo mundo tem um plano para {0}. {1} pelo menos comprou a passagem
+
+ES: Hay {0} este fin de semana. Mi vida social pide el cambio
+EN: There's {0} this weekend. My social life is asking to be subbed off
+PT: Tem {0} neste fim de semana. Minha vida social pede pra sair
+
+ES: Ver la {0} entera < decir que has visto la {1} entera
+EN: Watching all of {0} < saying you watched all of {0}
+PT: Ver a {0} inteira < dizer que viu a {0} inteira
+
+ES: En la {0} hay quien pelea por la gloria y quien pelea por el alquiler. Yo voy siempre con los segundos
+EN: In {0} some fight for glory and some fight for rent. I always root for the second lot
+PT: Na {0} tem quem lute pela glória e quem lute pelo aluguel. Eu torço sempre pelos segundos
+
+ES: Ven a hablar de la {0}, que aún queda sitio. Mucho sitio
+EN: Come talk about {0}, there's still room. Lots of room
+PT: Vem falar da {0}, que ainda tem lugar. Muito lugar
+
+ES: {0} gana. {1} aprende. Yo ceno
+EN: {0} wins. {1} learns. I have dinner
+PT: {0} vence. {1} aprende. Eu janto
+
+ES: Hay derrotas que pesan menos que la báscula del viernes. Arriba, {0}
+EN: Some losses weigh less than Friday's scale. Chin up, {0}
+PT: Tem derrota que pesa menos que a balança de sexta. Levanta, {0}
+
+ES: Lo de {0} ha sido tan claro que hoy no voy a poder discutir con nadie. Un desastre #{1}
+EN: {0} was so clear I can't argue with anyone today. A disaster #{1}
+PT: O do {0} foi tão claro que hoje não vou poder discutir com ninguém. Um desastre #{1}
+
+ES: {0} con la mano levantada y {1} con la cabeza alta. Hoy no hay chiste
+EN: {0} with his hand raised and {1} with his head high. No joke today
+PT: {0} com a mão levantada e {1} de cabeça erguida. Hoje não tem piada
+
+ES: Entrenar a las siete de la mañana < contar que entrenas a las siete de la mañana
+EN: Training at seven in the morning < telling people you train at seven in the morning
+PT: Treinar às sete da manhã < contar que treina às sete da manhã
+
+ES: Tengo 39 seguidores y ninguna duda
+EN: I have 39 followers and zero doubts
+PT: Tenho 39 seguidores e nenhuma dúvida
+
+ES: El silencio después de un pesaje también es una entrevista
+EN: The silence after a weigh-in is an interview too
+PT: O silêncio depois de uma pesagem também é uma entrevista
+
+ES: Soy el novato de esto. Llevo toda la vida
+EN: I'm the rookie around here. Have been all my life
+PT: Sou o novato disso aqui. Faz a vida inteira
+
+ES: Mi carrera en tres pasos: abrir la cuenta, opinar, cenar solo
+EN: My career in three steps: open the account, have opinions, dine alone
+PT: Minha carreira em três passos: abrir a conta, opinar, jantar sozinho
 
 ES: ABRO SOBRES tras la victoria de {0}: ¿saldrá su carta? 😍
 EN: OPENING PACKS after {0}'s win: will his card show up? 😍
@@ -13128,9 +13652,9 @@ ES: Sin comentarios por ahora.
 EN: No comment for now.
 PT: Sem comentários por enquanto.
 
-ES: Hoy no, Álex.
-EN: Not today, Álex.
-PT: Hoje não, Álex.
+ES: Hoy no, Gonzalo.
+EN: Not today, Gonzalo.
+PT: Hoje não, Gonzalo.
 
 ES: Sí, el jueves me viene bien.
 EN: Yes, Thursday works.
@@ -13428,9 +13952,9 @@ ES: Tu entrenador
 EN: Your coach
 PT: Seu treinador
 
-ES: Álex Herrera
-EN: Álex Herrera
-PT: Álex Herrera
+ES: Gonzalo Campos
+EN: Gonzalo Campos
+PT: Gonzalo Campos
 
 ES: Grupo
 EN: Group

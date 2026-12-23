@@ -298,6 +298,27 @@ const Map<String, List<String>> kBancoPrensa = {
     '«Gracias a todos los que me trajeron hasta aquí», escribió {0} en sus redes.',
     '«Quiero pelear pronto. Estoy listo», insistió {0}.',
   ],
+  'fichaje.titular.vuelve': [
+    '{0} vuelve a {1}',
+    'Oficial: {0} regresa a {1}',
+    '{0} recupera a {1}',
+    '{0} y {1}, segunda parte',
+  ],
+  'fichaje.titular.campeon': [
+    '{0} vuelve a {1} a por el cinturón que dejó',
+    'El campeón que nadie destronó: {0} regresa a {1}',
+    '{0} tiene de vuelta a {1}, y el campeón lo sabe',
+  ],
+  'fichaje.cita.vuelve': [
+    '«Nunca me fui del todo», dijo {0} tras firmar.',
+    '«Sé cómo se entra en este sitio y sé cómo se sale», avisó {0}.',
+    '«Dejé algo a medias aquí», escribió {0} en sus redes.',
+  ],
+  'fichaje.cita.baja': [
+    '«No vengo a descansar», dijo {0} tras firmar.',
+    '«Quiero pelear, y aquí se pelea», insistió {0}.',
+    '«Que nadie crea que esto es un paseo», avisó {0}.',
+  ],
   'breve.ante.lesion': [
     'PARTE MÉDICO',
     'LESIÓN',
@@ -425,7 +446,7 @@ const Map<String, List<String>> kBancoPrensa = {
     'El tema ya circula por los foros y las redes.',
   ],
   'exclusiva.titulo': [
-    '{0}, a Álex Herrera: «Voy a por el cinturón»',
+    '{0}, a Gonzalo Campos: «Voy a por el cinturón»',
     '{0} apunta al campeón en una exclusiva',
   ],
   'exclusiva.calma': [
@@ -503,4 +524,6 @@ const Map<String, List<int>> kBancoPrensaHuecos = {
   'fichaje.titular.ufa#2': [1, 0],
   'fichaje.titular.ufa#3': [1, 0],
   'fichaje.titular#2': [1, 0],
+  'fichaje.titular.vuelve#2': [1, 0],
+  'fichaje.titular.campeon#2': [1, 0],
 };

@@ -3630,9 +3630,9 @@ ES: 🏟️ INSCRIPCIÓN CONFIRMADA: {0} representará a su país en el IMAF Wor
 EN: 🏟️ ENTRY CONFIRMED: {0} will represent his country at the IMAF World Amateur Championship. Round 1 → Semi-final → Grand Final. No second chances!
 PT: 🏟️ INSCRIÇÃO CONFIRMADA: {0} vai representar seu país no IMAF World Amateur Championship. Rodada 1 → Semifinal → Grande Final. Sem segunda chance!
 
-ES: ¡Renovación con {0}! Continúas en el puesto #{1}.
-EN: Renewal with {0}! You stay at #{1}.
-PT: Renovação com {0}! Você continua na posição #{1}.
+ES: ¡Renovación con {0}! {1}
+EN: Renewal with {0}! {1}
+PT: Renovação com {0}! {1}
 
 ES: ¡CONTRATO PROFESIONAL firmado con {0}! Empiezas sin ranking. Gana peleas para subirte al top.
 EN: PRO CONTRACT signed with {0}! You start unranked. Win fights to climb to the top.
@@ -4322,9 +4322,9 @@ ES: Robo en las tarjetas: casi toda la prensa dio ganador a {0}. Los aficionados
 EN: Robbery on the scorecards: almost all the press had {0} winning. Fans demand the rematch against {1}.
 PT: Roubo nas papeletas: quase toda a imprensa deu {0} vencedor. Os fãs pedem a revanche contra {1}.
 
-ES: ¡GANASTE EN {0}! La VFA te ofrece contrato al día siguiente. La pelea de tu vida acaba de comenzar.
-EN: YOU WON AT {0}! The VFA offers you a contract the next day. The fight of your life has just begun.
-PT: VOCÊ VENCEU NO {0}! A VFA te oferece contrato no dia seguinte. A luta da sua vida acaba de começar.
+ES: ¡GANASTE EN {0}! La UFA te ofrece contrato al día siguiente. La pelea de tu vida acaba de comenzar.
+EN: YOU WON AT {0}! The UFA offers you a contract the next day. The fight of your life has just begun.
+PT: VOCÊ VENCEU NO {0}! A UFA te oferece contrato no dia seguinte. A luta da sua vida acaba de começar.
 
 ES: Perdiste en {0}. No habrá contrato con la UFA por ahora. Vuelve a las ligas regionales, reconstruye tu récord y quizás Dana te llame en el futuro.
 EN: You lost at {0}. There'll be no UFA contract for now. Go back to the regional leagues, rebuild your record and maybe Dana will call you in the future.
@@ -4378,9 +4378,9 @@ ES: {0} renueva tras tu buen rendimiento {1}-{2}. +28% sueldo.
 EN: {0} renews after your good {1}-{2} run. +28% salary.
 PT: {0} renova após seu bom rendimento de {1}-{2}. +28% de salário.
 
-ES: ¡RENOVACIÓN PREMIUM! {0} ofrece {1} peleas con +50% sueldo tras tu racha perfecta ({2}/{3}).
-EN: PREMIUM RENEWAL! {0} offers {1} fights with +50% salary after your perfect run ({2}/{3}).
-PT: RENOVAÇÃO PREMIUM! {0} oferece {1} lutas com +50% de salário após sua sequência perfeita ({2}/{3}).
+ES: ¡RENOVACIÓN PREMIUM! {0} ofrece {1} {2} con +50% sueldo tras tu racha perfecta ({3}/{4}).
+EN: PREMIUM RENEWAL! {0} offers {1} {2} with +50% salary after your perfect run ({3}/{4}).
+PT: RENOVAÇÃO PREMIUM! {0} oferece {1} {2} com +50% de salário após sua sequência perfeita ({3}/{4}).
 
 ES: 🚀 {0} está rompiendo su propio techo. En el gimnasio no recuerdan a nadie que asimilara así a su edad.
 EN: 🚀 {0} is breaking through his own ceiling. Nobody at the gym remembers anyone absorbing work like that at his age.

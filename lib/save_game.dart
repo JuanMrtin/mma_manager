@@ -194,6 +194,7 @@ class SaveGame {
   static Future<void> ponerRanura(int r) async {
     _ranura = r.clamp(0, kRanuras - 1);
     _antes = null;
+    _vigente = null;
     final p = await SharedPreferences.getInstance();
     await p.setInt(_kRanura, _ranura);
   }
@@ -208,6 +209,17 @@ class SaveGame {
   // ── SEGUNDA OPORTUNIDAD ──────────────────────────────────────────────────
 
   static (String, Future<String?>)? _antes;
+
+  /// Lo de antes que ya está escrito, y la escritura en marcha: al sonar la
+  /// campana se guarda ya. Si se queda solo en memoria y la app se cierra a mitad
+  /// de la pelea, la derrota cuenta y no hay noche a la que volver.
+  static (String, Future<String?>)? _escrito;
+  static Future<void> _escribiendo = Future<void>.value();
+
+  /// La partida que manda desde que se usó una segunda oportunidad: las pantallas
+  /// de la de antes, al cerrarse, guardaban la suya encima.
+  static Manager? _vigente;
+  static bool _descartada(Manager m) => _vigente != null && !identical(m, _vigente) && m.idDeCarrera == _vigente!.idDeCarrera;
 
   /// Justo antes de pelear: cómo estaba todo. Se queda en memoria; solo se
   /// escribe si se pierde. El mundo se pasa a texto en segundo plano: en el
@@ -238,11 +250,11 @@ class SaveGame {
         try {
           _codificarMundoFuera(_worldToJson(m)).then(mundo.complete, onError: (Object e, StackTrace st) {
             CrashLog.record(e, st, source: 'segunda');
-            mundo.complete(null);
+            mundo.complete(''); // no hay foto: esa noche no se ofrece
           });
         } catch (e, st) {
           CrashLog.record(e, st, source: 'segunda');
-          mundo.complete(null);
+          mundo.complete('');
         }
       }
 
@@ -264,33 +276,58 @@ class SaveGame {
   /// la campana y desde ahí la pelea ya cuenta.
   static void tomarLaFotoYa() => _fotoPendiente?.call();
 
-  /// Tras la pelea: si se ha perdido, se guarda lo de antes; si no, se olvida.
-  static Future<void> cerrarLaPelea({required bool perdida}) async {
+  /// Tras la pelea: si se ha perdido, se queda lo de antes; si no, se olvida.
+  /// Dice si hay noche a la que volver. Sin nada en memoria (la app se cerró a
+  /// mitad), vale lo que se escribió al sonar la campana.
+  static Future<bool> cerrarLaPelea({required bool perdida}) async {
     tomarLaFotoYa();
     final antes = _antes;
     _antes = null;
     try {
+      await _escribiendo;
       final p = await SharedPreferences.getInstance();
-      if (!perdida || antes == null) {
+      if (!perdida) {
         await p.remove(_segundaKey);
         await p.remove(_segundaMundoKey);
+      } else if (antes != null && !identical(antes, _escrito)) {
+        await _escribirLoDeAntes(antes);
+      }
+      _escrito = null;
+      return p.containsKey(_segundaKey);
+    } catch (e, st) {
+      CrashLog.record(e, st, source: 'segunda');
+      return false;
+    }
+  }
+
+  static Future<void> _escribirLoDeAntes((String, Future<String?>) antes) async {
+    final String partida = _segundaKey, suMundo = _segundaMundoKey;
+    try {
+      final p = await SharedPreferences.getInstance();
+      final String? mundo = await antes.$2;
+      if (mundo == '') {
+        await p.remove(partida);
+        await p.remove(suMundo);
         return;
       }
-      await p.setString(_segundaKey, antes.$1);
-      final String? mundo = await antes.$2;
+      // El mundo delante: con la partida ya escrita, la noche está entera.
       if (mundo == null) {
-        await p.remove(_segundaMundoKey);
+        await p.remove(suMundo);
       } else {
-        await p.setString(_segundaMundoKey, mundo);
+        await p.setString(suMundo, mundo);
       }
+      await p.setString(partida, antes.$1);
+      _escrito = antes;
     } catch (e, st) {
       CrashLog.record(e, st, source: 'segunda');
     }
   }
 
+  /// Si hay una derrota a la que volver. Con una pelea en marcha, todavía no.
   static Future<bool> haySegundaOportunidad() async {
     try {
-      return (await SharedPreferences.getInstance()).containsKey(_segundaKey);
+      final p = await SharedPreferences.getInstance();
+      return p.containsKey(_segundaKey) && !(p.getBool(_peleaKey) ?? false);
     } catch (_) {
       return false;
     }
@@ -319,6 +356,7 @@ class SaveGame {
       ..ponerNacionalidades()
       ..peleaRepetida = m.peleaFirmada ?? ''
       ..pedirGuardadoDelMundo();
+    _vigente = m;
     await p.remove(_segundaKey);
     await p.remove(_segundaMundoKey);
     await marcarPelea(false);
@@ -404,6 +442,7 @@ class SaveGame {
   }
 
   static Future<void> save(Manager m) async {
+    if (_descartada(m)) return;
     _adelantado = null;
     // Una partida de antes de la cuenta del móvil recibe aquí su id.
     final bool sinId = m.idDeCarrera.isEmpty;
@@ -425,14 +464,18 @@ class SaveGame {
     if (m.tocaGuardarMundo) {
       // Medio mega de texto comprimido: fuera del hilo de la pantalla, que si
       // no el juego se para un momento cada vez que toca guardar el mundo.
-      await p.setString(_worldKey, await _codificarMundoFuera(_worldToJson(m)));
+      final String mundo = await _codificarMundoFuera(_worldToJson(m));
+      if (_descartada(m)) return;
+      await p.setString(_worldKey, mundo);
       m.marcarMundoGuardado();
     }
     // Después de la partida, que es lo primero que no se puede perder: si el
     // móvil mata la app aquí, faltarían los últimos recuerdos, nada más.
     if (m.archivo.sucio) {
       m.archivo.sucio = false;
-      await p.setString(_archivoKey, await _codificarMundoFuera(m.archivo.toJson()));
+      final String archivo = await _codificarMundoFuera(m.archivo.toJson());
+      if (_descartada(m)) return;
+      await p.setString(_archivoKey, archivo);
     }
     // La carrera en Mi perfil (lib/cuenta.dart). Nunca falla.
     await Cuenta.anotarPartida(m, ranuraSinId: sinId ? _ranura : null);
@@ -558,6 +601,7 @@ class SaveGame {
     final p = await SharedPreferences.getInstance();
     final Stopwatch? reloj = _medir ? (Stopwatch()..start()) : null;
     cargoLaCopia = false;
+    _vigente = null;
     final String? raw = p.getString(_key), copia = p.getString(_backupKey);
     if (raw == null && copia == null) return null;
     MundoLeido? leido;
@@ -602,6 +646,8 @@ class SaveGame {
         // La pelea ya ha empezado: la anterior no se repite.
         await p.remove(_segundaKey);
         await p.remove(_segundaMundoKey);
+        // Y lo de antes de esta se guarda ya, por si la app se cierra a mitad.
+        if (_antes case final antes?) _escribiendo = _escribirLoDeAntes(antes);
       } else {
         await p.remove(_peleaKey);
         await p.remove(_desenlaceKey);
@@ -651,6 +697,7 @@ class SaveGame {
     await p.remove(_segundaKey);
     await p.remove(_segundaMundoKey);
     _antes = null;
+    _vigente = null;
   }
 
   // ── El mundo ─────────────────────────────────────────────────────────────
@@ -690,7 +737,7 @@ class SaveGame {
         // El apodo de la base si un paquete se lo cambió.
         f.apodoOriginal ?? 0,
         // Creado por el juego (no de la base).
-        f.creado ? 1 : 0,
+        (f.creado ? 1 : 0) + (f.pasoPorLaUfa ? 2 : 0),
         indice(paises, f.pais),
         f.id,
         ];
@@ -757,7 +804,9 @@ class SaveGame {
       }
       if (r.length > 29 && r[29] is String) f.apodoOriginal = r[29] as String;
       if (r.length > 30) {
-        f.creado = r[30] == 1;
+        final int marcas = (r[30] as num).toInt();
+        f.creado = marcas & 1 == 1;
+        if (marcas & 2 == 2) f.pasoPorLaUfa = true;
       } else {
         sinMarca = true;
       }

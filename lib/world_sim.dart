@@ -372,7 +372,7 @@ bool meritoParaLaContender(Fighter f) {
     return false;
   }
   final String ufa = _nombreDeLaUfa;
-  if (f.history.any((r) => r.leagueName == ufa)) return false;
+  if (f.pasoPorLaUfa || f.history.any((r) => r.leagueName == ufa)) return false;
   final String? acr = ligaDeEtiqueta(f.leagueTag);
   return ligaDeCanteraParaLaContender(availableLeagues.where((l) => l.acronym == acr).firstOrNull);
 }

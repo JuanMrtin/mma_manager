@@ -120,6 +120,7 @@ import 'tecnicos_de_la_partida.dart';
 import 'gimnasios_del_mundo.dart';
 import 'gimnasios_de_la_partida.dart';
 import 'promotoras_del_mundo.dart';
+import 'regreso.dart';
 import 'aficion.dart';
 import 'aficion_de_la_partida.dart';
 import 'promotoras_de_la_partida.dart';
@@ -1564,6 +1565,7 @@ Manager({
     // corriendo detrás de la pantalla de legado: se cobraba el gimnasio, el
     // coste de vida y los patrocinios de un peleador que ya no compite.
     if (isRetired) return;
+    apuntarTuSitio();
     // Si los días se van en otra cosa, ya no estás allí.
     if (!_enSesionDeSparring) _sparring = null;
     mirarTuGente();
@@ -3529,9 +3531,11 @@ Manager({
   }
 
   /// La bolsa con la que se calculan los pagos de una pelea fuera de contrato:
-  /// la del contrato, o la de la liga si no hay.
-  int get bolsaDeReferencia =>
-      currentContractPurse > 0 ? currentContractPurse : (currentLeague?.basePurse ?? 500);
+  /// la del contrato, o la de la liga si no hay. Viviendo de otro deporte, la de
+  /// allí.
+  int get bolsaDeReferencia => viveDeOtroDeporte
+      ? bolsaDeOtroDeporte
+      : currentContractPurse > 0 ? currentContractPurse : (currentLeague?.basePurse ?? 500);
 
   // ========================================================================
   // --- COMPRAS (lib/compras.dart, lib/tienda_screen.dart) ---
@@ -3543,11 +3547,12 @@ Manager({
   /// La pelea que ya se repitió con una segunda oportunidad: no se repite más.
   String peleaRepetida = '';
 
-  /// Lo que identifica la pelea firmada, o null si no hay (o es de boxeo).
+  /// Lo que identifica la pelea firmada, o null si no hay. También la de boxeo, la
+  /// de otro deporte y el torneo.
   String? get peleaFirmada {
     final ScheduledFight? s = scheduledFight;
-    if (s == null || s.boxeo) return null;
-    return '${s.opponent.name}|${s.targetYear}-${s.targetMonth}-${s.targetWeek}';
+    if (s == null) return null;
+    return '${s.deporte}${s.opponent.name}|${s.targetYear}-${s.targetMonth}-${s.targetWeek}';
   }
 
   /// Cuándo se usó cada recompensa sin anuncio (VIP): como mucho una cada
@@ -6309,7 +6314,7 @@ Manager({
       edad: f.age,
       peleasPro: f.wins + f.losses + f.draws,
       prestigioDeSuLiga: liga?.prestige ?? 0,
-      enLaUfa: liga?.acronym == 'UFA',
+      enLaUfa: estuvisteEnLaUfa || _mejorPrestigioCompetido >= 75,
       yaLoGano: realityGanado,
     )) {
       return;
@@ -8969,8 +8974,8 @@ Manager({
     if ((kBancoPrensa[clave] ?? const []).isEmpty) return;
     _publicar(Noticia(
       numero: ++contadorNoticias,
-      medio: 'ultimahora',
-      firma: kInsider.nombre,
+      medio: 'gonzalocampos',
+      firma: kPeriodista,
       tipo: 'exclusiva',
       importancia: 2,
       antetitulo: 'EXCLUSIVA',
@@ -10405,7 +10410,7 @@ Manager({
     if (liga != null) {
       f
         ..leagueTag = etiquetaPrincipal(liga.acronym)
-        ..rank = 99;
+        ..rank = puestoAlLlegar(f, liga);
       _leagueRosters.clear();
     }
     if (siglas == 'UFA') p.vendidosALaUfa++;
@@ -12685,7 +12690,7 @@ Manager({
     pujas.remove(nombre);
     f
       ..leagueTag = etiquetaPrincipal(destino.acronym)
-      ..rank = 99;
+      ..rank = puestoAlLlegar(f, destino);
     _leagueRosters.clear();
     a.pactadas.removeWhere((o) => o.cliente == nombre);
     a.ofertas.removeWhere((o) => o.cliente == nombre);
@@ -14101,7 +14106,7 @@ Manager({
     }
     f
       ..leagueTag = etiquetaPrincipal(destino.acronym)
-      ..rank = 99;
+      ..rank = puestoAlLlegar(f, destino);
     _leagueRosters.clear();
     rep.satisfaccion = (rep.satisfaccion + 15).clamp(0, 100);
     a.fama = (a.fama + 2).clamp(0, 100);
@@ -14281,7 +14286,7 @@ Manager({
   void ficharPorOtraLiga(Fighter f, League liga) {
     f
       ..leagueTag = etiquetaPrincipal(liga.acronym)
-      ..rank = 99;
+      ..rank = puestoAlLlegar(f, liga);
     _leagueRosters.clear();
     recordar(TipoDeHecho.fichaje, quien: [f], org: liga.acronym, importancia: 2);
     _addSocialNews('${liga.name} ficha a ${f.name}.');
@@ -15920,7 +15925,8 @@ Manager({
     }
     if (!cuentaParaTiron) return;
     final List<FightRecord> pro = [for (final r in f.history) if (r.result != 'NC') r];
-    if (pro.length == 1) {
+    // Con un peleador que ya existía, la primera de la partida no es su debut.
+    if (pro.length == 1 && f.wins + f.losses + f.draws <= 1) {
       _hito(TipoHito.debut, 'Debut profesional',
           detalle: '${gano ? 'Victoria' : (resultado == 'L' ? 'Derrota' : 'Empate')} contra $rival en $liga.');
     }
@@ -17404,6 +17410,14 @@ Manager({
     return mejor;
   }
 
+  /// El prestigio de la mejor promotora en la que has peleado.
+  int get _mejorPrestigioCompetido {
+    final Set<String> donde = {for (final r in currentFighter.history) r.leagueName};
+    return availableLeagues
+        .where((l) => l.acronym != 'DWC' && (donde.contains(l.name) || donde.contains(l.acronym)))
+        .fold(0, (n, l) => max(n, l.prestige));
+  }
+
   int get _currentTier {
     final int actual = currentLeague != null ? _leagueTier(currentLeague!) : 0;
     final int historico = _mejorTierCompetido;
@@ -17548,7 +17562,8 @@ Manager({
   /// de la primera derrota allí y de cuatro después de la segunda.
   bool get puedeIrALaContender {
     final f = currentFighter;
-    if (ganasteLaContender || estuvisteEnLaUfa) return false;
+    // Ni para quien ya ha peleado en una de las grandes: no es un prospecto.
+    if (ganasteLaContender || estuvisteEnLaUfa || _mejorPrestigioCompetido >= 75) return false;
     final int racha = switch (contendersPerdidas) { 0 => 2, 1 => 3, _ => 4 };
     final bool vieneGanando = f.winStreak >= racha && f.history.isNotEmpty && f.history.first.result == 'W';
     return vieneGanando && f.wins >= 5 && f.losses <= 3 + contendersPerdidas;
@@ -17561,9 +17576,12 @@ Manager({
   bool get ganasteLaContender =>
       currentFighter.history.any((r) => r.leagueName == nombreDeLaContender && r.result == 'W');
   bool get estuvisteEnLaUfa {
-    final String? ufa = availableLeagues.where((l) => l.acronym == 'UFA').firstOrNull?.name;
-    return currentLeague?.acronym == 'UFA' || (ufa != null && currentFighter.history.any((r) => r.leagueName == ufa));
+    final League? ufa = availableLeagues.where((l) => l.acronym == 'UFA').firstOrNull;
+    return currentFighter.pasoPorLaUfa || (ufa != null && hasSidoDe(ufa));
   }
+
+  /// Que llame quien tenga que llamar (para las pruebas).
+  void generarOfertaDeLiga() => _generateLeagueOffer();
 
   void _generateLeagueOffer() {
     // Al acabar el contrato, unos días solo puede hablar contigo tu promotora
@@ -17607,7 +17625,9 @@ Manager({
       // peleador que arrasa en el circuito —récord contundente y stats de
       // verdad— puede recibir la llamada directa, que es lo que pasa en el
       // deporte real con los invictos regionales.
-      bool meetsRep = myRep >= l.minReputation
+      // A quien ya fue alguien allí le conocen: no tiene que ganarse la llamada.
+      final bool leConocen = (sitioAlVolver(l)?.puesto ?? 99) <= 15;
+      bool meetsRep = leConocen || myRep >= l.minReputation
           || (netWins >= 14 && avgStats >= 78)    // arrasando: llaman de donde sea
           || (netWins >= 12 && l.prestige <= 95)
           || (netWins >= 8  && l.prestige <= 82)  // ya no incluye DWCS (85) ni PFL (88)
@@ -17617,7 +17637,7 @@ Manager({
       // DWCS/PFL/RISING: incluso con bypass, se exige un mínimo de stats reales
       if (l.prestige >= 82 && l.prestige < 95 && avgStats < 62) return false;
       
-      if (!_playerFitsLeague(l)) return false;
+      if (!leConocen && !_playerFitsLeague(l)) return false;
 
       final int lt = _leagueTier(l);
 
@@ -17694,9 +17714,9 @@ Manager({
     // Bolsa con pequeña variación realista (±10 %). Una estrella libre cobra
     // más: cuanto más sobra tu reputación para esa liga, más se pelean por ti.
     final double estrella = ((myRep - chosen.minReputation).clamp(0, 100)) / 100;
-    final int purse =
+    final int purse = bolsaDeVuelta(chosen,
         (chosen.basePurse * (0.92 + rng.nextDouble() * 0.16) * (1 + 0.5 * estrella) * empujonDe(Mirada.promotores) * bolsaPorHistoria(chosen) *
-            loQuePagaHoy(chosen) * (prometida != null ? 1.15 : 1)).toInt();
+            loQuePagaHoy(chosen) * (prometida != null ? 1.15 : 1)).toInt());
 
     // Aviso del jugador: "en la DWCS que no te deje rechazar, que en la oferta
     // de contrato ya te pongan el rival y aceptes o no".
@@ -17714,10 +17734,10 @@ Manager({
             LeagueOffer(
                 l,
                 l.acronym == 'UFA' ? rng.nextInt(4) + 2 : rng.nextInt(3) + 1,
-                (l.basePurse *
+                bolsaDeVuelta(l, (l.basePurse *
                         (0.92 + rng.nextDouble() * 0.16) *
                         (1 + 0.5 * ((myRep - l.minReputation).clamp(0, 100)) / 100) * loQuePagaHoy(l))
-                    .toInt()),
+                    .toInt())),
       ]..shuffle(rng);
       currentLeagueOffer!.otras = otras.take(2).toList();
       if (currentLeagueOffer!.otras.isNotEmpty) {
@@ -18759,6 +18779,8 @@ Manager({
         ..fights = terminos.peleas
         ..purse = terminos.total;
 
+      // Antes de firmar: lo que te guardan se mira desde fuera.
+      final SitioAlVolver? vuelta = isRenewal ? null : sitioAlVolver(currentLeagueOffer!.league);
       currentLeague = currentLeagueOffer!.league;
       rachaParaVolver.remove(currentLeague!.acronym); // te ha vuelto a fichar
       if (currentLeague!.acronym == 'DWC') _dwcsCompleted = true;
@@ -18777,16 +18799,26 @@ Manager({
         if (isRenewal) {
           // Renovación: conservas ranking y satisfacción sube
           promoterSatisfaction = (promoterSatisfaction + 10).clamp(0, 100);
-          _addSocialNews("¡Renovación con ${currentLeague!.name}! Continúas en el puesto #${currentFighter.rank == 99 ? 'NR' : currentFighter.rank}.");
+          _addSocialNews('¡Renovación con ${currentLeague!.name}! ${currentFighter.rank == 0 ? 'Sigues con el cinturón.' : currentFighter.rank > 15 ? 'Sigues sin ranking.' : 'Continúas en el puesto #${currentFighter.rank}.'}');
         } else {
           // Contrato NUEVO (aunque sea la misma liga): pierdes tu puesto. Si
           // vienes de una liga mejor, entras con ranking (ver
           // `rangoDeEntradaPorTrayectoria`).
           _soltarCoronas();
-          final int entrada = rangoDeEntradaPorTrayectoria(currentLeague!);
+          // Si ya fuiste alguien aquí, con el sitio que dejaste (lib/regreso.dart).
+          final int entrada = min(rangoDeEntradaPorTrayectoria(currentLeague!), vuelta?.puesto ?? 99);
           currentFighter.rank = entrada;
           promoterSatisfaction = 50;
-          _addSocialNews(entrada == 99
+          if (entrada <= 15) getLeagueRanking(currentLeague!);
+          // La revancha que te debían en otra promotora se queda allí.
+          revanchaPorElTitulo = vuelta?.porElCinturon ?? false ? _campeonNpcEn(currentLeague!, currentFighter.weightClass)?.name : null;
+          _addSocialNews(vuelta != null && vuelta.puesto <= 15
+              ? vuelta.porElCinturon
+                  ? '¡${currentFighter.name} VUELVE a ${currentLeague!.name}! Se fue con el cinturón y nadie se lo ha quitado: su primera pelea es por él.'
+                  : '¡${currentFighter.name} VUELVE a ${currentLeague!.name}! Entra en el #$entrada${vuelta.eraCampeon ? ', como excampeón' : ''}.'
+              : vuelta != null && entrada == 99
+              ? '${currentFighter.name} vuelve a ${currentLeague!.name}. Empieza sin ranking.'
+              : entrada == 99
               ? "¡CONTRATO PROFESIONAL firmado con ${currentLeague!.name}! Empiezas sin ranking. Gana peleas para subirte al top."
               : "¡CONTRATO PROFESIONAL firmado con ${currentLeague!.name}! Llegas con nombre de una liga mejor: entras en el #$entrada.");
           _ponerCreditoDeLlegada(currentLeague!);
@@ -18802,12 +18834,15 @@ Manager({
               dia: _diaDelMes,
               mes: month,
               ano: year, v: variador,
+              vuelve: vuelta != null,
+              campeon: vuelta?.eraCampeon ?? false,
+              baja: _mejorPrestigioCompetido > currentLeague!.prestige + 5,
             ));
             if (currentLeague!.prestige >= 40) {
               _temaDeVideo(TemaDeVideo(
                   tipo: 'tuFichaje',
                   a: currentFighter.name,
-                  b: '',
+                  b: vuelta != null ? kVuelve : '',
                   liga: currentLeague!.siglas,
                   interes: interesDeSeguidores(currentFighter.socialMediaFollowers, currentLeague!.prestige) +
                       (currentLeague!.prestige >= 95 ? 0.15 : 0),
@@ -19780,6 +19815,7 @@ Manager({
                 : 'en ${liga.name}';
     final Medio datos = medioDe('datos');
     final Medio critico = medioDe('golpebajo');
+    final Creador gonzalo = creadorDe('gonzalocampos')!, combis = creadorDe('ufacombis')!;
     final String fan = kAficionados[rng.nextInt(kAficionados.length)];
     final String fanHandle = '@${fan.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '')}${rng.nextInt(90) + 10}';
     final List<(String, String, int, String)> opciones = [
@@ -19790,6 +19826,10 @@ Manager({
             'Hilo: por qué $yo contra $rival es más igualada de lo que dicen los expertos. 1/7'),
         (kPodcast.nombre, kPodcast.handle, kPodcast.seguidores,
             'Claves de la pelea de $yo contra $rival. Hoy previa en el canal, y hay mucho que contar.'),
+        (gonzalo.nombreX, gonzalo.handleX, gonzalo.seguidoresX,
+            'Mañana publico la entrevista con $yo. Habla de $rival y no se deja nada dentro.'),
+        (combis.nombreX, combis.handleX, combis.seguidoresX,
+            'MUCHAS GANAS DE $yo CONTRA $rival 👀 PARA NOSOTROS, DE LAS QUE NO TE PUEDES PERDER ✅'),
         (fan, fanHandle, 200 + rng.nextInt(1800),
             'Ya tengo la entrada para ver a $yo contra $rival. Que nadie me diga que no va a ser una guerra.'),
       ],
@@ -19806,6 +19846,8 @@ Manager({
       ] else if (rankeado) ...[
         (kAnalista.nombre, kAnalista.handle, kAnalista.seguidores,
             '¿Está $yo a dos victorias de pelear por el título de ${liga.name}? Mis números dicen que sí.'),
+        (gonzalo.nombreX, gonzalo.handleX, gonzalo.seguidoresX,
+            'He preguntado por $yo en ${liga.name}. De momento, sonrisas y nada más. Seguiré insistiendo.'),
         (critico.nombre, critico.handle, critico.seguidores,
             'A $yo le sobra corazón y le falta un plan B. Contra el top 5 eso se paga.'),
       ] else if (liga != null) ...[
@@ -21727,6 +21769,7 @@ Manager({
 
   void evaluateContractRenewal(int originalSize) {
     if (currentLeague == null) return;
+    if (!_saltarClausula) apuntarTuSitio();
 
     final String acronym    = currentLeague!.acronym;
     final String leagueName = currentLeague!.name;
@@ -21738,13 +21781,15 @@ Manager({
       _dwcsCompleted = true;
       _apuntarTuContender(leagueName);
       currentLeague = null;
+      // La que ya se anunció esa noche, con sus peleas y su dinero.
+      final LeagueOffer? anunciada = currentLeagueOffer?.league.acronym == 'UFA' ? currentLeagueOffer : null;
       currentLeagueOffer = null;
       final didWin = currentFighter.history.isNotEmpty &&
           currentFighter.history.first.leagueName == leagueName &&
           currentFighter.history.first.result == 'W';
       if (didWin) {
         _addSocialNews(
-          "¡GANASTE EN $leagueName! La VFA te ofrece contrato al día siguiente. "
+          "¡GANASTE EN $leagueName! La UFA te ofrece contrato al día siguiente. "
           "La pelea de tu vida acaba de comenzar."
         );
         // Generar oferta de UFC automáticamente
@@ -21752,7 +21797,7 @@ Manager({
             (l) => l.acronym == 'UFA', orElse: () => availableLeagues.last);
         final fights = _rng.nextInt(3) + 2; // 2-4 peleas de debut en UFC
         final purse  = (ufa.basePurse * 0.85).toInt(); // sueldo de rookie
-        currentLeagueOffer = LeagueOffer(ufa, fights, purse, isFirstPro: false);
+        currentLeagueOffer = anunciada ?? LeagueOffer(ufa, fights, purse, isFirstPro: false);
       } else {
         _addSocialNews(
           "Perdiste en $leagueName. No habrá contrato con la UFA por ahora. "
@@ -21922,7 +21967,7 @@ Manager({
     } else {
       // dominantRun
       newPurse = (basePurse * 1.50).toInt();
-      newsMsg  = "¡RENOVACIÓN PREMIUM! $leagueName ofrece $newFights peleas "
+      newsMsg  = "¡RENOVACIÓN PREMIUM! $leagueName ofrece $newFights ${newFights == 1 ? 'pelea' : 'peleas'} "
                  "con +50% sueldo tras tu racha perfecta ($wins/$originalSize).";
       promoterSatisfaction = (promoterSatisfaction + 20).clamp(0, 100);
     }

@@ -75,6 +75,9 @@ class CuadroDeTorneo {
   final List<CombateDeTapiz> hechos = [];
   CuadroDeTorneo(this.org, this.cat, this.rivales, {this.juegos = false});
 
+  /// Has perdido un combate.
+  bool get caiste => hechos.any((x) => x.acabado && x.ganador == x.b);
+
   static const List<String> _rondas = ['Octavos', 'Cuartos', 'Semifinal', 'Final'];
 
   /// Un solo rival: no hay cuadro ni medallas, hay una bolsa.

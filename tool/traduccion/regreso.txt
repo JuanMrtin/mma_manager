@@ -1,0 +1,119 @@
+# Volver a una promotora donde ya estuviste (lib/regreso.dart).
+
+ES: Sigues con el cinturón.
+EN: You keep the belt.
+PT: Você continua com o cinturão.
+
+ES: Sigues sin ranking.
+EN: You are still unranked.
+PT: Você continua sem ranking.
+
+ES: Continúas en el puesto #{0}.
+EN: You stay at #{0}.
+PT: Você continua na posição #{0}.
+
+ES: ¡{0} VUELVE a {1}! Se fue con el cinturón y nadie se lo ha quitado: su primera pelea es por él.
+EN: {0} IS BACK in {1}! He left with the belt and nobody took it from him: his first fight is for it.
+PT: {0} VOLTA para a {1}! Saiu com o cinturão e ninguém o tirou dele: sua primeira luta é por ele.
+
+ES: ¡{0} VUELVE a {1}! Entra en el #{2}{3}.
+EN: {0} IS BACK in {1}! He comes in at #{2}{3}.
+PT: {0} VOLTA para a {1}! Entra em #{2}{3}.
+
+ES: , como excampeón
+EN: , as a former champion
+PT: , como ex-campeão
+
+ES: {0} vuelve a {1}. Empieza sin ranking.
+EN: {0} returns to {1}. He starts unranked.
+PT: {0} volta para a {1}. Começa sem ranking.
+
+ES: EL REGRESO
+EN: THE RETURN
+PT: A VOLTA
+
+ES: Se fue con el cinturón puesto. Nadie se lo ganó en la jaula, y en la oficina lo tienen presente.
+EN: He left wearing the belt. Nobody won it from him in the cage, and the office has not forgotten.
+PT: Saiu com o cinturão na cintura. Ninguém o ganhou dele na jaula, e no escritório não se esquecem disso.
+
+ES: Conoce la casa: ya ha peleado aquí. Esta vez no llega de nuevas.
+EN: He knows the place: he has fought here before. This time he is no newcomer.
+PT: Conhece a casa: já lutou aqui. Desta vez não chega como novato.
+
+ES: Viene de carteles más grandes. Para la promotora es un nombre; para el resto del peso, un problema.
+EN: He comes from bigger cards. For the promotion he is a name; for the rest of the division, a problem.
+PT: Vem de eventos maiores. Para a promotora é um nome; para o resto da categoria, um problema.
+
+ES: Su récord es de {0}.
+EN: His record is {0}.
+PT: Seu cartel é de {0}.
+
+ES: Nadie te quitó el cinturón. Tu primera pelea sería por él.
+EN: Nobody took the belt from you. Your first fight would be for it.
+PT: Ninguém tirou o cinturão de você. Sua primeira luta seria por ele.
+
+ES: Vuelves como excampeón: entrarías en el #{0}.
+EN: You return as a former champion: you would come in at #{0}.
+PT: Você volta como ex-campeão: entraria em #{0}.
+
+ES: Se acuerdan de ti: entrarías en el #{0}.
+EN: They remember you: you would come in at #{0}.
+PT: Eles se lembram de você: entraria em #{0}.
+
+ES: Vuelves al ranking, en el #{0}.
+EN: You are back in the rankings, at #{0}.
+PT: Você volta ao ranking, em #{0}.
+
+ES: Volviendo a esa noche…
+EN: Going back to that night…
+PT: Voltando àquela noite…
+
+ES: No se ha podido recuperar esa noche. No se ha gastado nada.
+EN: That night could not be recovered. Nothing has been spent.
+PT: Não foi possível recuperar aquela noite. Nada foi gasto.
+
+# Los dos creadores nuevos y los periodistas (lib/creadores.dart, lib/manager.dart).
+
+ES: Desde La Jaula MMA | Alberto
+EN: Desde La Jaula MMA | Alberto
+PT: Desde La Jaula MMA | Alberto
+
+ES: Alberto
+EN: Alberto
+PT: Alberto
+
+ES: Desde La Jaula MMA
+EN: Desde La Jaula MMA
+PT: Desde La Jaula MMA
+
+ES: EL ROOKIE DE LAS MMA EN RRSS
+EN: EL ROOKIE DE LAS MMA EN RRSS
+PT: EL ROOKIE DE LAS MMA EN RRSS
+
+ES: El Rookie
+EN: El Rookie
+PT: El Rookie
+
+ES: El Rookie de las MMA
+EN: El Rookie de las MMA
+PT: El Rookie de las MMA
+
+ES: Álex Herrera
+EN: Álex Herrera
+PT: Álex Herrera
+
+ES: Mañana publico la entrevista con {0}. Habla de {1} y no se deja nada dentro.
+EN: My interview with {0} is out tomorrow. He talks about {1} and holds nothing back.
+PT: Amanhã publico a entrevista com {0}. Ele fala de {1} e não guarda nada.
+
+ES: MUCHAS GANAS DE {0} CONTRA {1} 👀 PARA NOSOTROS, DE LAS QUE NO TE PUEDES PERDER ✅
+EN: CAN'T WAIT FOR {0} VS {1} 👀 FOR US, ONE YOU CAN'T MISS ✅
+PT: MUITA VONTADE DE VER {0} CONTRA {1} 👀 PARA NÓS, DAQUELAS QUE NÃO DÁ PARA PERDER ✅
+
+ES: He preguntado por {0} en {1}. De momento, sonrisas y nada más. Seguiré insistiendo.
+EN: I asked {1} about {0}. For now, smiles and nothing else. I'll keep asking.
+PT: Perguntei por {0} na {1}. Por enquanto, sorrisos e nada mais. Vou continuar insistindo.
+
+ES: Soy Alberto, casual hardcore de MMA. Actualidad contrastada, opinión y debate en español.
+EN: I'm Alberto, a hardcore MMA casual. Checked news, opinion and debate in Spanish.
+PT: Sou Alberto, casual hardcore de MMA. Atualidade verificada, opinião e debate em espanhol.

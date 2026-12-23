@@ -6,7 +6,9 @@
 //
 // Los mensajes y lo que pasa al contestar están en lib/mensajes.dart y en
 // `Manager.responderMensaje`.
+import '../creadores.dart';
 import '../widgets/aviso_movil.dart';
+import '../widgets/canal_ui.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -38,6 +40,7 @@ class AvatarDeChat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (creadorDeFirma(nombre) case final Creador c) return FotoDeCreador(c, tam: tam);
     final bool grupo = _esGrupo(nombre);
     final bool numero = _esNumero(nombre);
     final Color c = numero ? ChatColors.secundario : ChatColors.deNombre(nombre);

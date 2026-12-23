@@ -567,6 +567,62 @@ void main() {
       expect(await SaveGame.haySegundaOportunidad(), isFalse);
     });
 
+    test('si la app se cierra a mitad de la pelea, la derrota también se puede repetir', () async {
+      final m = _mgr();
+      _firmar(m);
+      await SaveGame.save(m);
+      SaveGame.recordarAntesDeLaPelea(m);
+      await SaveGame.marcarPelea(true); // la campana
+      await _espera();
+      expect(await SaveGame.haySegundaOportunidad(), isFalse, reason: 'con la pelea en marcha, todavía no');
+      await SaveGame.ponerRanura(SaveGame.ranura); // la app se cierra: nada queda en memoria
+      final g = (await SaveGame.load())!;
+      expect(await SaveGame.hayPeleaInterrumpida(), isTrue);
+      expect(await SaveGame.cerrarLaPelea(perdida: true), isTrue);
+      g.currentFighter.losses++;
+      g.scheduledFight = null;
+      await SaveGame.save(g);
+      await SaveGame.marcarPelea(false);
+      expect(await SaveGame.haySegundaOportunidad(), isTrue);
+      final v = (await SaveGame.usarSegundaOportunidad())!;
+      expect(v.currentFighter.losses, 0);
+      expect(v.scheduledFight, isNotNull);
+      expect(v.tieneMundo, isTrue);
+    });
+
+    test('la partida de antes ya no se guarda encima de la noche a la que vuelves', () async {
+      final m = _mgr();
+      _firmar(m);
+      SaveGame.recordarAntesDeLaPelea(m);
+      m.currentFighter.losses++;
+      m.scheduledFight = null;
+      await SaveGame.cerrarLaPelea(perdida: true);
+      await SaveGame.save(m);
+      final v = (await SaveGame.usarSegundaOportunidad())!;
+      await SaveGame.save(m); // el Inicio de antes, al cerrarse
+      expect((await SaveGame.load())!.currentFighter.losses, 0);
+      v.money = 777;
+      await SaveGame.save(v);
+      expect((await SaveGame.load())!.money, 777);
+    });
+
+    test('también en boxeo', () async {
+      final m = _mgr();
+      _firmar(m);
+      m.scheduledFight!.boxeo = true;
+      SaveGame.recordarAntesDeLaPelea(m);
+      await SaveGame.marcarPelea(true);
+      expect(await SaveGame.cerrarLaPelea(perdida: true), isTrue);
+      await SaveGame.marcarPelea(false);
+      final v = (await SaveGame.usarSegundaOportunidad())!;
+      expect(v.scheduledFight!.boxeo, isTrue);
+      // Repetida: si se vuelve a perder, no hay otra.
+      SaveGame.recordarAntesDeLaPelea(v);
+      await SaveGame.marcarPelea(true);
+      expect(await SaveGame.cerrarLaPelea(perdida: true), isFalse);
+      await SaveGame.marcarPelea(false);
+    });
+
     test('ganar no la deja, y la siguiente pelea borra la anterior', () async {
       final m = _mgr();
       _firmar(m);

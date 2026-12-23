@@ -552,7 +552,17 @@ class Fighter {
   int winStreak;
 
   int rank;
-  String leagueTag = ''; // Identifica a qué liga pertenece este peleador
+  /// Identifica a qué liga pertenece este peleador.
+  String get leagueTag => _leagueTag;
+  String _leagueTag = '';
+  set leagueTag(String v) {
+    _leagueTag = v;
+    if (v == 'UFA' || v == 'UFC') pasoPorLaUfa = true;
+  }
+
+  /// Ha estado en la UFA: ni la Contender ni el reality son para él. Se guarda
+  /// aparte porque del historial del mundo solo quedan las últimas peleas.
+  bool pasoPorLaUfa = false;
 
   /// Nombre de la base si el jugador lo ha renombrado (ver NameOverrides). El
   /// mundo se guarda con los nombres ya aplicados, y hace falta el original

@@ -2,9 +2,11 @@
 // como en Draft to Glory, y al responder se ve el titular del día siguiente.
 import 'package:flutter/material.dart';
 
+import '../creadores.dart';
 import '../rueda_prensa.dart';
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
+import 'canal_ui.dart';
 import 'kit.dart';
 import 'tx.dart';
 
@@ -56,13 +58,16 @@ class _RuedaPrensaScreenState extends State<RuedaPrensaScreen> {
             Tx('RUEDA DE PRENSA', style: AppTheme.display(size: 30, color: AppColors.gold)),
             const SizedBox(height: AppSpace.lg),
             Row(children: [
-              Container(
-                width: 38,
-                height: 38,
-                color: AppColors.gold,
-                alignment: Alignment.center,
-                child: const Icon(Icons.mic, size: 20, color: AppColors.bg),
-              ),
+              if (creadorDeFirma(p.periodista) case final Creador c)
+                FotoDeCreador(c, tam: 42)
+              else
+                Container(
+                  width: 38,
+                  height: 38,
+                  color: AppColors.gold,
+                  alignment: Alignment.center,
+                  child: const Icon(Icons.mic, size: 20, color: AppColors.bg),
+                ),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

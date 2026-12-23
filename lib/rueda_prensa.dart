@@ -4,6 +4,8 @@
 // elegirla, y lo que dices se publica.
 import 'dart:math';
 
+import 'medios.dart';
+
 enum SituacionPrensa { robo, regalo, tituloGanado, tituloPerdido, rivalidad, granVictoria, defensa }
 
 class RespuestaPrensa {
@@ -66,12 +68,11 @@ SituacionPrensa? situacionTrasPelea({
   return null;
 }
 
-const List<(String, String)> _periodistas = [
-  ('Marina Vidal', 'Octágono Hoy'),
-  ('Paco Reina', 'La Jaula'),
-  ('Sam Turner', 'Cageside Wire'),
-  ('Lucía Ferrer', 'Combate Total'),
-  ('Yuki Mori', 'Fight Week'),
+/// Quién pregunta: quienes firman en la prensa (lib/medios.dart), menos los que
+/// solo hacen vídeos o humor.
+final List<(String, String)> _periodistas = [
+  for (final m in kMedios)
+    if (m.id != kCreadorMmarc && m.id != 'platano') (m.firmas.first, m.nombre),
 ];
 
 PreguntaPrensa preguntaPara(SituacionPrensa s, Random rng) {

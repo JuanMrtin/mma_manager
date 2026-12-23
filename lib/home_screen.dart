@@ -748,9 +748,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
         Tutorial.instancia.informar('fuera');
         _asentando = true;
         final bool perdida = !resultEngine.wonBy(player) && !resultEngine.isDraw && resultEngine.winMethod != 'NC';
-        await SaveGame.cerrarLaPelea(perdida: perdida);
-        if (!mounted) return;
-        _haySegunda = perdida && await SaveGame.haySegundaOportunidad();
+        _haySegunda = await SaveGame.cerrarLaPelea(perdida: perdida);
         if (!mounted) return;
         await _asentarPelea(resultEngine, player, opponent);
         _asentando = false;
@@ -774,6 +772,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     final Fighter yo = m.currentFighter;
     final Fighter rival = m.scheduledFight!.opponent;
     final String noche = m.nocheDeBoxeo;
+    SaveGame.recordarAntesDeLaPelea(m); // aquí también vale la segunda oportunidad
     otro == null ? m.prepararseParaElBoxeo() : m.prepararseParaElDeporte();
     _enPelea = true;
     final Object? fin = await Navigator.push(
@@ -816,6 +815,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
   /// la app se cerró a medias.
   Future<void> _diaDeTorneo({CuadroDeTorneo? jugado}) async {
     _enPelea = true;
+    // En un torneo, la derrota es la ronda en la que caes.
+    if (jugado == null) {
+      SaveGame.recordarAntesDeLaPelea(widget.manager);
+    } else {
+      _haySegunda = await SaveGame.cerrarLaPelea(perdida: jugado.caiste);
+      if (!mounted) return;
+    }
     await Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (_) => TatamiScreen(
         manager: widget.manager,
@@ -824,7 +830,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           SaveGame.tomarLaFotoYa();
           SaveGame.marcarPelea(true);
         },
-        alCerrar: () async {
+        alCerrar: (c) async {
+          _haySegunda = await SaveGame.cerrarLaPelea(perdida: c.caiste);
           await SaveGame.marcarPelea(false);
           await _autoSave();
         },
@@ -856,6 +863,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     final String donde = m.scheduledFight?.sede?.ciudad ?? '';
     final String reglas = m.reglasDeLaNoche;
     late String aviso;
+    _haySegunda = await SaveGame.cerrarLaPelea(perdida: !r.gano && !r.empate);
+    if (!mounted) return;
     setState(() => aviso = m.resolverBoxeo(r));
     await SaveGame.marcarPelea(false);
     await _autoSave();
@@ -908,8 +917,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     // Si llegó a terminar, cuenta como acabó: no se vuelve a disputar.
     final desenlace = await SaveGame.desenlaceGuardado();
     if (!mounted) return;
+    // La derrota también se puede repetir: lo de antes se guardó con la campana.
+    Future<void> cerrar(FightEngine e) async =>
+        _haySegunda = await SaveGame.cerrarLaPelea(perdida: !e.wonBy(yo) && !e.isDraw && e.winMethod != 'NC');
     if (desenlace != null) {
-      await _asentarPelea(FightEngine()..aplicarDesenlace(desenlace, yo, rival), yo, rival);
+      final e = FightEngine()..aplicarDesenlace(desenlace, yo, rival);
+      await cerrar(e);
+      if (!mounted) return;
+      await _asentarPelea(e, yo, rival);
+      if (mounted) _recarga(() {});
       return;
     }
 
@@ -937,12 +953,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     }
     _revertStyleBoosts(yo);
 
+    await cerrar(engine);
+    if (!mounted) return;
     await _asentarPelea(
       engine,
       yo,
       rival,
       nota: 'Cerraste la app con la pelea en marcha: el combate se decidió sin ti.',
     );
+    if (mounted) _recarga(() {});
   }
 
   /// Anota en la carrera una pelea terminada y enseña el resultado.

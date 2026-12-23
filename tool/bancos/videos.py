@@ -126,6 +126,17 @@ b('v.tuyo.fichaje',
   ('{0} llega a la {1}: quién debería ser su primer rival', '{0} joins the {1}: who should be his first opponent', '{0} chega à {1}: quem deveria ser o primeiro rival'),
   ('Bienvenido a la {1}, {0}', 'Welcome to the {1}, {0}', 'Bem-vindo à {1}, {0}'),
   ('El fichaje de {0} por la {1}, analizado', '{0}\'s signing with the {1}, analysed', 'A contratação de {0} pela {1}, analisada'))
+# Vuelve a una promotora en la que ya estuvo.
+b('v.tuyo.vuelta',
+  ('{0} VUELVE a la {1} | Reacción', '{0} RETURNS to the {1} | Reaction', '{0} VOLTA para a {1} | Reação'),
+  ('El regreso de {0} a la {1}: ¿qué ha cambiado?', '{0}\'s return to the {1}: what has changed?', 'A volta de {0} à {1}: o que mudou?'),
+  ('{0} está de vuelta en la {1}: con quién le pondría yo', '{0} is back in the {1}: who I would match him with', '{0} está de volta à {1}: com quem eu o colocaria'),
+  ('¿Es {0} el mismo que se fue de la {1}?', 'Is {0} the same man who left the {1}?', '{0} é o mesmo que saiu da {1}?'))
+b('m.vuelta', ('VUELVE', 'HE\'S BACK', 'VOLTOU'), ('DE VUELTA', 'BACK AGAIN', 'DE VOLTA'))
+b('d.vuelta',
+  ('{0} vuelve a la {1}. Repasamos cómo se fue, qué ha hecho desde entonces y qué se va a encontrar.',
+   '{0} returns to the {1}. We go over how he left, what he has done since and what he will find.',
+   '{0} volta para a {1}. Repassamos como saiu, o que fez desde então e o que vai encontrar.'))
 # {0}: tú; {1}: tu rival; {2}: la promotora.
 b('v.tuyo.previa',
   ('{0} contra {1}: PREDICCIÓN', '{0} vs {1}: PREDICTION', '{0} contra {1}: PALPITE'),
@@ -1772,6 +1783,160 @@ b('m.gonzalocampos',
   ('EXPLICADO', 'EXPLAINED', 'EXPLICADO'), ('EL GRAN SECRETO', 'THE BIG SECRET', 'O GRANDE SEGREDO'), ('REVIEW', '=', '='),
   ('¡BOMBAZO!', 'BOMBSHELL!', 'BOMBA!'), ('¿POR QUÉ ES TAN BUENO?', 'WHY SO GOOD?', 'POR QUE É TÃO BOM?'),
   ('DEBATE', '=', '='), ('A LA CIMA', 'TO THE TOP', 'AO TOPO'))
+
+# Plátano, diciembre de 2026: el jugador mandó más capturas y pidió «más
+# comentarios como estos». Lo que se imita (nada copiado): la doble M en todo
+# («hermmano», «mmando»), «esemese», «le uefea», «cinturonsito», «ni ná»,
+# «Afloje», «yuossss», «Ahora ssssé», «no soy adivino», el SOLD OUT para todo y
+# los rankings hechos a ojo.
+anade('x.platano.broma',
+  ('Le he mmandado un esemese al panadero y me ha contestado SOLD OUT. Afloje hermmano, que solo quería una barra', 'I sent the baker a tesst mmessage and he replied SOLD OUT. Easy brommther, I only wanted a loaf', 'Mmandei um esse-emme-esse pro padeiro e ele respondeu SOLD OUT. Calma irmmão, eu só queria um pão'),
+  ('Yo haciendo los rankings de ememea: el uno pa mí, el dos pa mi primo y el tres pa quien traiga la tostada', 'Me doing the emmay rankings: number one for me, two for my cousin and three for whoever brings the toast', 'Eu fazendo os rankings de emeemeá: o um pra mim, o dois pro meu primo e o três pra quem trouxer a torrada'),
+  ('He puesto en la nevera un imán del cinturonsito. Ya soy campeón de la cocina y no defiendo contra nadie', 'I put a little belt magnet on the fridge. I\'m kitchen champion now and I\'m not defending against anybody', 'Coloquei um ímã do cinturãozinho na geladeira. Já sou campeão da cozinha e não defendo contra ninguém'),
+  ('Me han dicho que baje de peso. Yo soy un plátano, hermmano, a mí se me pela', 'They told me to cut weight. I\'m a banana, brommther, I just get peeled', 'Me disseram pra cortar peso. Eu sou uma banana, irmmão, é só me descascar'),
+  ('Se viene algo gordo y no soy adivino. Será la compra, que hoy tocan patatas', 'Something big is coming and I\'m no fortune teller. Probably the shopping, it\'s potato day', 'Vem coisa grande aí e não sou adivinho. Deve ser a compra, que hoje é dia de batata'),
+  ('Hoy he llegado tarde al gimnasio y me han dicho que la siesta estaba SOLD OUT 😭', 'Got to the gym late today and they told me nap time was SOLD OUT 😭', 'Cheguei atrasado na academia e me disseram que a soneca estava SOLD OUT 😭'),
+  ('Mi abuela me ha hecho un careo por el último croquetón. He perdido a los puntos', 'My grandma had a face-off with me over the last croquette. I lost on points', 'Minha avó fez uma encarada comigo pelo último croquete. Perdi nos pontos'),
+  ('Ahora ssssé por qué no me fichan: en el apartado de experiencia he puesto «macedonia»', 'Now I know whyyy nobody signs me: under experience I wrote «fruit salad»', 'Agora eu sssei por que não me contratam: em experiência eu coloquei «salada de frutas»'),
+  ('Lunes de ememea: agujetas sin haber entrenao. Eso es técnica yuossss', 'Emmay Monday: sore without even training. That\'s technique ossss', 'Segunda de emeemeá: dor muscular sem ter treinado. Isso é técnica ossss'),
+  ('El vecino ha aporreao la pared a las 4 de la mmañana. Le he puntuao el asalto 10-9', 'The neighbour banged on the wall at 4 in the mmorning. I scored him the round 10-9', 'O vizinho socou a parede às 4 da mmanhã. Dei o round pra ele, 10-9'),
+  ('Me he hecho un tatuaje de un plátano. O sea, un selfi', 'I got a tattoo of a banana. So, a selfie', 'Fiz uma tatuagem de uma banana. Ou seja, uma selfie'),
+  ('Mi plan de pelea: salir, saludar, no coger y pa casa, que se enfría la sopa', 'My game plan: walk out, wave, don\'t grab and go home, the soup\'s getting cold', 'Meu plano de luta: entrar, acenar, não agarrar e ir pra casa, que a sopa esfria'))
+anade('x.platano.dia',
+  ('Mmañana no me llamen que hay {0}. Pasado tampoco, que estaré explicando la {0}', 'Don\'t call me tomorrmmow, there\'s {0}. Not the day after either, I\'ll be explaining {0}', 'Amanhmmã não me liguem que tem {0}. Depois também não, vou estar explicando a {0}'),
+  ('La {0} pone SOLD OUT y yo con dos entradas pa ver la tele en mi salón. Quedan sitios, afloje', '{0} says SOLD OUT and here I am with two tickets to watch TV in my living room. Seats available, easy', 'A {0} anuncia SOLD OUT e eu com dois ingressos pra ver TV na minha sala. Tem lugar, calma'),
+  ('Le he pedido a la {0} un cinturonsito de recuerdo pa la nevera y me han dejao en visto 😭🤣', 'I asked {0} for a little souvenir belt for the fridge and they left me on read 😭🤣', 'Pedi pra {0} um cinturãozinho de lembrança pra geladeira e me deixaram no vácuo 😭🤣'),
+  ('Han sacao los rankings de la {0} y los ha hecho mi sobrino con ceras. Sislocura ehhhh', 'The {0} rankings are out and my nephew did them with crayons. Thisiscrazy ehhhh', 'Saíram os rankings da {0} e quem fez foi meu sobrinho com giz de cera. Issoéloucura ehhhh'),
+  ('Noche de {0}: tostada hecha, gafas puestas y la vieja avisada de que no hable en los asaltos', '{0} night: toast made, shades on and my old lady warned not to talk during rounds', 'Noite de {0}: torrada pronta, óculos no rosto e a velha avisada pra não falar nos rounds'),
+  ('Cartelón de la {0}. Bueno, cartel. Bueno, un papel pegao en la puerta, pero yo lo veo entero yuossss', 'What a {0} card. Well, a card. Well, a note stuck on a door, but I\'m watching all of it ossss', 'Cardzão da {0}. Bom, card. Bom, um papel colado na porta, mas eu vejo inteiro ossss'),
+  ('En la {0} todos dicen que son los siguientes. En la carnicería igual y ahí por lo menos hay númmero', 'In {0} everybody says they\'re next. Same at the butcher\'s, and at least there you take a nummber', 'Na {0} todo mundo diz que é o próximo. No açougue também, e lá pelo menos tem senha'))
+anade('x.platano.normal',
+  ('{1} pide a {0}. {0} pide a otro. El otro pide la cuenta. Así está la {2}, hermmano', '{1} calls out {0}. {0} calls out someone else. Someone else calls for the bill. That\'s {2} for you, brommther', '{1} pede {0}. {0} pede outro. O outro pede a conta. Assim está a {2}, irmmão'),
+  ('Afloje {0}, que {1} solo quiere mirar el cinturonsito de cerca', 'Easy {0}, {1} just wants a closer look at the little belt', 'Calma {0}, que {1} só quer ver o cinturãozinho de perto'),
+  ('No soy adivino, pero si ponen {0} contra {1} yo ese día no friego ni ná', 'I\'m no fortune teller, but if they book {0} vs {1} I\'m not washing a single dish that day', 'Não sou adivinho, mas se marcarem {0} contra {1} nesse dia eu não lavo nem um prato'),
+  ('{0} con el cinturón de la {2} y {1} con la nevera vacía de souvenires. Aquí huele a pelea', '{0} with the {2} belt and {1} with no souvenirs on his fridge. I smell a fight', '{0} com o cinturão da {2} e {1} com a geladeira sem lembrancinhas. Aqui tem cheiro de luta'),
+  ('He soñao con {0} contra {1} y ganaba el árbitro. Voy a cenar mmenos', 'I dreamt about {0} vs {1} and the referee won. I need to eat less at dinnmmer', 'Sonhei com {0} contra {1} e quem ganhava era o árbitro. Vou jantar mmenos'),
+  ('¿{1} campeón de la {2}? Ahora ssssé que me lo han preguntao: sí, no, quizá y mmañana lo borro', '{1} as {2} champion? Since you askeddd: yes, no, maybe, and I\'ll delete this tomorrmmow', '{1} campeão da {2}? Já que perguntaramm: sim, não, talvez e amanhmmã eu apago'),
+  ('{0} vs {1} pa cuándo. La vieja ya ha comprao las pipas y no aguantan', '{0} vs {1} when. My old lady already bought the snacks and they won\'t last', '{0} vs {1} pra quando. A velha já comprou a pipoca e não vai durar'),
+  ('Dicen que {1} no está preparao pa {0}. Yo tampoco estoy preparao pa los lunes y ahí me ves', 'They say {1} isn\'t ready for {0}. I\'m not ready for Mondays either and here I am', 'Dizem que {1} não está pronto pro {0}. Eu também não estou pronto pra segunda-feira e olha eu aqui'))
+anade('x.platano.reaccion',
+  ('{0} ha puesto SOLD OUT en la cara de {1} 😭🤣', '{0} put a SOLD OUT sign on {1}\'s face 😭🤣', '{0} colocou SOLD OUT na cara do {1} 😭🤣'),
+  ('Afloje {0}, que {1} tiene que ir mmañana a por el pan', 'Easy {0}, {1} has to go buy bread tomorrmmow', 'Calma {0}, que {1} tem que ir comprar pão amanhmmã'),
+  ('Lo de {0} lo sabía yo, mi prima y el del quiosco. No somos adivinos, es que se veía', 'I knew about {0}, my cousin knew and so did the newsagent. We\'re no fortune tellers, it was obvious', 'O do {0} eu já sabia, minha prima e o da banca também. Não somos adivinhos, é que dava pra ver'),
+  ('{1}, hermmano, ponte hielo y no mires el mmóvil hasta el jueves', '{1}, brommther, put some ice on it and don\'t look at your phone until Thursday', '{1}, irmmão, põe gelo e não olha o celular até quinta'),
+  ('Ahora ssssé: {0} es muy bueno. Lo he escrito con la persiana bajada del susto yuossss', 'Now I knowww: {0} is very good. I\'m typing this hiding behind the blinds ossss', 'Agora eu sssei: {0} é muito bom. Escrevi com a persiana fechada de susto ossss'),
+  ('Tremenda la {2} de hoy. He gritao tanto que ha venido el vecino con su propia tostada', 'Great {2} night. I screamed so much the neighbour came over with his own toast', 'Que noite da {2}. Gritei tanto que o vizinho veio com a própria torrada'),
+  ('{0} gana, {1} se levanta y se dan un abrazo. Y yo llorando encima de la mmantequilla 😭', '{0} wins, {1} gets up and they hug. And me crying over the buttmmer 😭', '{0} vence, {1} se levanta e os dois se abraçam. E eu chorando em cima da mmanteiga 😭'),
+  ('Suben a {0} en el ranking o lo subo yo con un boli', 'Move {0} up the rankings or I\'ll do it myself with a pen', 'Subam o {0} no ranking ou eu mesmo subo de caneta'))
+anade('x.platano.video',
+  ('He subido un vídeo. Bueno, se ha subido él solo, yo estaba pelándome: {0}', 'I uploaded a video. Well, it uploaded itself, I was busy getting peeled: {0}', 'Subi um vídeo. Bom, subiu sozinho, eu estava me descascando: {0}'),
+  ('Vídeo nuevo. Butacas libres, que esto no es SOLD OUT ni ná: {0}', 'New video. Seats available, this one\'s not SOLD OUT at all: {0}', 'Vídeo novo. Tem lugar, isso aqui não está SOLD OUT nem nada: {0}'))
+anade('c.platano',
+  ('Afloje plátano, que me ahogo de la risa 😭🤣', 'Easy banana, I\'m choking with laughter 😭🤣', 'Calma banana, que eu morro de rir 😭🤣'),
+  ('Lo de los rankings con ceras es verdad y lo sabéis', 'The crayon rankings thing is true and you know it', 'O dos rankings com giz de cera é verdade e vocês sabem'),
+  ('SOLD OUT mi paciencia pa el siguiente vídeo', 'My patience for the next video is SOLD OUT', 'SOLD OUT a minha paciência pro próximo vídeo'),
+  ('No soy adivino pero {0} va a comentar aquí algún día', 'I\'m no fortune teller but {0} will comment here one day', 'Não sou adivinho, mas {0} vai comentar aqui um dia'),
+  ('Un plátano explicando a {0} mejor que la tele 😭', 'A banana explaining {0} better than TV does 😭', 'Uma banana explicando {0} melhor que a TV 😭'))
+anade('v.platano.pelea',
+  ('{0} pone el SOLD OUT con {1} dentro #{2}', '{0} hangs the SOLD OUT sign with {1} inside #{2}', '{0} coloca o SOLD OUT com {1} dentro #{2}'),
+  ('Afloje {0} que era {1}, hermmano 😭', 'Easy {0}, that was {1}, brommther 😭', 'Calma {0}, que era o {1}, irmmão 😭'))
+anade('v.platano.previa',
+  ('No soy adivino, pero {0} vs {1}... Ahora ssssé', 'I\'m no fortune teller, but {0} vs {1}... Now I knowww', 'Não sou adivinho, mas {0} vs {1}... Agora eu sssei'),
+  ('{0} vs {1}: el cinturonsito, la nevera y yo #{2}', '{0} vs {1}: the little belt, the fridge and me #{2}', '{0} vs {1}: o cinturãozinho, a geladeira e eu #{2}'))
+anade('v.platano.lista',
+  ('Mis rankings de la {0}, hechos con ceras y con cariño', 'My {0} rankings, made with crayons and love', 'Meus rankings da {0}, feitos com giz de cera e carinho'))
+anade('m.platano',
+  ('AFLOJE', 'EASY', 'CALMA'), ('SOLD OUT', '=', '='), ('NI NÁ', 'NOT AT ALL', 'NEM NADA'), ('NO SOY ADIVINO', 'NO FORTUNE TELLER', 'NÃO SOU ADIVINHO'))
+
+# ── DESDE LA JAULA MMA (Alberto, @desdelajaulamma) ─────────────────────────
+# Lo pidió el jugador el 23 de diciembre de 2026, con sus capturas: «casual
+# hardcore», ni periodista ni peleador. Empieza con 🥊 o ⚠️, da el dato, lo
+# matiza («no es oficial todavía»), remata con su opinión y pregunta («👇»). En
+# las miniaturas, «EL EXAMEN». Se imita la manera, nada copiado.
+b('v.desdelajaula.pelea',
+  ('EL EXAMEN lo aprueba {0} | Lo que enseña su victoria ante {1}', '{0} PASSES THE TEST | What his win over {1} shows', 'O TESTE quem passa é {0} | O que mostra a vitória sobre {1}'),
+  ('🥊 {0} vs {1}: el dato que casi nadie ha comentado', '🥊 {0} vs {1}: the stat almost nobody mentioned', '🥊 {0} vs {1}: o dado que quase ninguém comentou'),
+  ('{0} gana a {1}. ¿Se acaba el debate en la {2}?', '{0} beats {1}. Is the {2} debate over?', '{0} vence {1}. Acabou o debate na {2}?'),
+  ('Lo de {1} no es para enterrarle | Opinión tras la {2}', 'Don\'t bury {1} just yet | Opinion after {2}', 'Não é pra enterrar o {1} | Opinião depois da {2}'),
+  ('Vi {0} vs {1} dos veces y cambié de opinión 🥊', 'I watched {0} vs {1} twice and changed my mind 🥊', 'Vi {0} vs {1} duas vezes e mudei de opinião 🥊'))
+b('v.desdelajaula.previa',
+  ('EL EXAMEN ES PARA {0} | Previa contra {1}', 'THE TEST IS FOR {0} | Preview against {1}', 'O TESTE É PARA {0} | Prévia contra {1}'),
+  ('🥊 {0} vs {1}: datos, matices y mi opinión', '🥊 {0} vs {1}: facts, nuances and my opinion', '🥊 {0} vs {1}: dados, nuances e minha opinião'),
+  ('¿Qué se juega de verdad {1} ante {0}? #{2}', 'What is really at stake for {1} against {0}? #{2}', 'O que {1} realmente arrisca contra {0}? #{2}'))
+b('v.desdelajaula.noticias',
+  ('⚠️ {2} vs {3}: qué es oficial y qué no en la {0}', '⚠️ {2} vs {3}: what\'s official and what isn\'t in the {0}', '⚠️ {2} vs {3}: o que é oficial e o que não é na {0}'),
+  ('Repaso de la semana en la {0}, sin humo | {2} y {3}', 'The week in {0}, no smoke | {2} and {3}', 'Resumo da semana na {0}, sem enrolação | {2} e {3}'),
+  ('🥊 El lío del {5} en la {0}, explicado para casuales', '🥊 The {0} {5} mess, explained for casuals', '🥊 A confusão do {5} na {0}, explicada para casuais'))
+b('v.desdelajaula.ranking',
+  ('¿Quién merece la oportunidad en el {5}? Nombres y datos', 'Who deserves the shot at {5}? Names and numbers', 'Quem merece a chance no {5}? Nomes e dados'),
+  ('El {5} de la {0}, puesto a puesto: {2}, {3} y el resto', 'The {0} {5} spot by spot: {2}, {3} and the rest', 'O {5} da {0}, posição por posição: {2}, {3} e o resto'))
+b('x.desdelajaula.video',
+  ('🥊 Nuevo vídeo: {0}. Os leo abajo 👇', '🥊 New video: {0}. Tell me below 👇', '🥊 Vídeo novo: {0}. Leio vocês aqui embaixo 👇'),
+  ('Ya podéis verlo: {0}. Con datos y con opinión, cada cosa en su sitio', 'You can watch it now: {0}. Facts and opinion, each in its place', 'Já podem ver: {0}. Com dados e com opinião, cada coisa no seu lugar'))
+b('x.desdelajaula.normal',
+  ('🥊 {1} ha pedido la oportunidad contra {0}. No hay nada firmado todavía. ¿Se la ha ganado? 👇', '🥊 {1} has asked for a shot at {0}. Nothing is signed yet. Has he earned it? 👇', '🥊 {1} pediu a chance contra {0}. Nada assinado ainda. Ele merece? 👇'),
+  ('⚠️ Ojo con dar por hecha la pelea {0} vs {1}: en la {2} no la han anunciado', '⚠️ Careful taking {0} vs {1} for granted: {2} hasn\'t announced it', '⚠️ Cuidado ao dar como certa a luta {0} vs {1}: a {2} não anunciou'),
+  ('Mi opinión: a {0} le favorece que {1} tenga que salir a buscarle. Al revés, la pelea cambia entera', 'My opinion: it suits {0} if {1} has to come looking for him. The other way round, it\'s a different fight', 'Minha opinião: favorece {0} que {1} tenha que ir atrás dele. Ao contrário, a luta muda inteira'),
+  ('🥊 {0} manda en la {2}. Pero el examen de verdad se llama {1}', '🥊 {0} rules {2}. But the real test is called {1}', '🥊 {0} manda na {2}. Mas o teste de verdade se chama {1}'),
+  ('Se puede reconocer lo que hace {0} y pensar a la vez que {1} le pone en problemas. Las dos cosas caben', 'You can respect what {0} does and still think {1} gives him trouble. Both things fit', 'Dá pra reconhecer o que {0} faz e achar ao mesmo tempo que {1} complica pra ele. As duas coisas cabem'))
+b('x.desdelajaula.dia',
+  ('🥊 Semana de {0}. ¿Qué pelea del cartel no os perdéis por nada? 👇', '🥊 {0} week. Which fight on the card are you not missing for anything? 👇', '🥊 Semana de {0}. Que luta do card vocês não perdem por nada? 👇'),
+  ('⚠️ Horario de la {0}: revisadlo bien, que luego nos plantamos en la estelar sin haber cenado', '⚠️ {0} start time: check it properly, or we\'ll reach the main event without dinner', '⚠️ Horário da {0}: confiram direito, que depois chegamos na principal sem jantar'),
+  ('La {0} no está floja: está en obras. Hay tres o cuatro nombres que en un año mandan', '{0} isn\'t weak: it\'s under construction. There are three or four names who\'ll run it in a year', 'A {0} não está fraca: está em obras. Tem três ou quatro nomes que mandam daqui a um ano'),
+  ('Dato y opinión no son lo mismo. De la {0} hoy tengo dos datos y catorce opiniones', 'Fact and opinion aren\'t the same. On {0} today I have two facts and fourteen opinions', 'Dado e opinião não são a mesma coisa. Da {0} hoje tenho dois dados e catorze opiniões'))
+b('x.desdelajaula.reaccion',
+  ('🥊 {0} gana a {1} en la {2}. No hay debate con el resultado. Con lo que viene ahora, sí 👇', '🥊 {0} beats {1} in the {2}. No debating the result. What comes next, though… 👇', '🥊 {0} vence {1} na {2}. O resultado não se discute. O que vem agora, sim 👇'),
+  ('Victoria seria de {0}. Y una cosa: {1} llega a esta pelea con otra dureza en un año', 'Serious win for {0}. And one thing: in a year, {1} shows up to this fight a different man', 'Vitória séria de {0}. E uma coisa: daqui a um ano {1} chega nessa luta com outra dureza'),
+  ('⚠️ Antes de pedir el cinturón para {0}: que repita esto contra uno de los de arriba', '⚠️ Before you ask for a title shot for {0}: let him do this against someone at the top', '⚠️ Antes de pedir o cinturão para {0}: que repita isso contra um dos de cima'),
+  ('Examen aprobado para {0}. {1}, a septiembre #{2}', '{0} passes the exam. {1} has to resit #{2}', 'Teste aprovado para {0}. {1} fica de recuperação #{2}'))
+b('x.desdelajaula.broma',
+  ('Casual hardcore: no entreno, pero he perdido un sábado entero discutiendo un 29-28', 'Hardcore casual: I don\'t train, but I lost an entire Saturday arguing over a 29-28', 'Casual hardcore: não treino, mas perdi um sábado inteiro discutindo um 29-28'),
+  ('🥊 Prometí no trasnochar por las MMA en 2020, en 2021, en 2022…', '🥊 I promised not to stay up late for MMA in 2020, in 2021, in 2022…', '🥊 Prometi não virar a noite por causa do MMA em 2020, em 2021, em 2022…'),
+  ('No soy periodista ni peleador. Soy el que manda audios de cuatro minutos después de cada velada', 'I\'m neither a journalist nor a fighter. I\'m the one who sends four-minute voice notes after every event', 'Não sou jornalista nem lutador. Sou o que manda áudios de quatro minutos depois de cada evento'),
+  ('¿Os pasa que veis el pesaje y os entra hambre? Pregunto en serio 👇', 'Do you watch the weigh-in and get hungry? Serious question 👇', 'Vocês também veem a pesagem e ficam com fome? Pergunta séria 👇'))
+b('c.desdelajaula',
+  ('Por fin alguien que separa el dato de la opinión', 'Finally someone who separates fact from opinion', 'Finalmente alguém que separa dado de opinião'),
+  ('Alberto, no estoy de acuerdo con lo de {0}, pero bien explicado 🥊', 'Alberto, I disagree about {0}, but well explained 🥊', 'Alberto, não concordo com o do {0}, mas bem explicado 🥊'),
+  ('Los casuales hardcore también existimos, gracias', 'Hardcore casuals exist too, thank you', 'Os casuais hardcore também existem, obrigado'),
+  ('El examen de {0} lo quiero ver yo en primera fila', 'I want a front row seat for {0}\'s test', 'O teste do {0} eu quero ver da primeira fila'))
+b('m.desdelajaula',
+  ('EL EXAMEN', 'THE TEST', 'O TESTE'), ('¿SE LO COME?', 'TOO MUCH FOR HIM?', 'VAI SER DEMAIS?'), ('NO ES OFICIAL', 'NOT OFFICIAL', 'NÃO É OFICIAL'),
+  ('SIN DEBATE', 'NO DEBATE', 'SEM DEBATE'), ('MI OPINIÓN', 'MY OPINION', 'MINHA OPINIÃO'))
+
+# ── EL ROOKIE DE LAS MMA (@RageCageBossMMA) ────────────────────────────────
+# También del 23 de diciembre de 2026. Cuenta nueva y pequeña: humor seco,
+# frases cortas, listas en tres pasos, comparaciones absurdas con «<» y alguna
+# frase poética. Solo en Redes, sin canal. Aquí se ríe de sí mismo y del aficionado: nunca insulta ni se
+# mete con nadie de verdad. La foto y la cabecera son dibujos hechos para el
+# juego (el jugador pidió otra foto).
+b('x.elrookie.normal',
+  ('Lo mejor que le puede pasar a la {2}, en tres pasos: 1) firman {0} contra {1}, 2) nadie se lesiona, 3) nos callamos todos veinticinco minutos.', 'The best thing that can happen to {2}, in three steps: 1) they book {0} vs {1}, 2) nobody gets hurt, 3) we all shut up for twenty-five minutes.', 'O melhor que pode acontecer com a {2}, em três passos: 1) assinam {0} contra {1}, 2) ninguém se machuca, 3) todo mundo cala a boca por vinte e cinco minutos.'),
+  ('{0} contra {1}. Dime la hora y apago el móvil', '{0} vs {1}. Tell me the time and my phone goes off', '{0} contra {1}. Me diz a hora e eu desligo o celular'),
+  ('Discutir si {1} merece a {0} < ver a {1} contra {0}', 'Arguing whether {1} deserves {0} < watching {1} vs {0}', 'Discutir se {1} merece {0} < ver {1} contra {0}'),
+  ('Todo el mundo tiene un plan para {0}. {1} al menos ha comprado el billete', 'Everybody has a plan for {0}. {1} at least bought the ticket', 'Todo mundo tem um plano para {0}. {1} pelo menos comprou a passagem'))
+b('x.elrookie.dia',
+  ('Hay {0} este fin de semana. Mi vida social pide el cambio', 'There\'s {0} this weekend. My social life is asking to be subbed off', 'Tem {0} neste fim de semana. Minha vida social pede pra sair'),
+  ('Ver la {0} entera < decir que has visto la {0} entera', 'Watching all of {0} < saying you watched all of {0}', 'Ver a {0} inteira < dizer que viu a {0} inteira'),
+  ('En la {0} hay quien pelea por la gloria y quien pelea por el alquiler. Yo voy siempre con los segundos', 'In {0} some fight for glory and some fight for rent. I always root for the second lot', 'Na {0} tem quem lute pela glória e quem lute pelo aluguel. Eu torço sempre pelos segundos'),
+  ('Ven a hablar de la {0}, que aún queda sitio. Mucho sitio', 'Come talk about {0}, there\'s still room. Lots of room', 'Vem falar da {0}, que ainda tem lugar. Muito lugar'))
+b('x.elrookie.reaccion',
+  ('{0} gana. {1} aprende. Yo ceno', '{0} wins. {1} learns. I have dinner', '{0} vence. {1} aprende. Eu janto'),
+  ('Hay derrotas que pesan menos que la báscula del viernes. Arriba, {1}', 'Some losses weigh less than Friday\'s scale. Chin up, {1}', 'Tem derrota que pesa menos que a balança de sexta. Levanta, {1}'),
+  ('Lo de {0} ha sido tan claro que hoy no voy a poder discutir con nadie. Un desastre #{2}', '{0} was so clear I can\'t argue with anyone today. A disaster #{2}', 'O do {0} foi tão claro que hoje não vou poder discutir com ninguém. Um desastre #{2}'),
+  ('{0} con la mano levantada y {1} con la cabeza alta. Hoy no hay chiste', '{0} with his hand raised and {1} with his head high. No joke today', '{0} com a mão levantada e {1} de cabeça erguida. Hoje não tem piada'))
+b('x.elrookie.broma',
+  ('Entrenar a las siete de la mañana < contar que entrenas a las siete de la mañana', 'Training at seven in the morning < telling people you train at seven in the morning', 'Treinar às sete da manhã < contar que treina às sete da manhã'),
+  ('Tengo 39 seguidores y ninguna duda', 'I have 39 followers and zero doubts', 'Tenho 39 seguidores e nenhuma dúvida'),
+  ('El silencio después de un pesaje también es una entrevista', 'The silence after a weigh-in is an interview too', 'O silêncio depois de uma pesagem também é uma entrevista'),
+  ('Soy el novato de esto. Llevo toda la vida', 'I\'m the rookie around here. Have been all my life', 'Sou o novato disso aqui. Faz a vida inteira'),
+  ('Mi carrera en tres pasos: abrir la cuenta, opinar, cenar solo', 'My career in three steps: open the account, have opinions, dine alone', 'Minha carreira em três passos: abrir a conta, opinar, jantar sozinho'))
+
+# UFACombis (solo en Redes y Tubo) y Gonzalo, alguna más.
+anade('x.ufacombis.normal',
+  ('NUESTRA OPINIÓN DE LA SEMANA: {0} MANDA Y {1} APRIETA ✅ #{2}', 'OUR TAKE OF THE WEEK: {0} RULES AND {1} IS COMING ✅ #{2}', 'NOSSA OPINIÃO DA SEMANA: {0} MANDA E {1} APERTA ✅ #{2}'),
+  ('SI {1} GANA LA SIGUIENTE, EN LA {2} NO PUEDEN DECIRLE QUE NO 👀', 'IF {1} WINS HIS NEXT ONE, {2} CAN\'T TELL HIM NO 👀', 'SE {1} VENCER A PRÓXIMA, NA {2} NÃO PODEM DIZER NÃO 👀'))
+anade('x.gonzalocampos.normal',
+  ('He preguntado en la {2} por {0} contra {1}. Me han sonreído. Y hasta ahí puedo leer', 'I asked {2} about {0} vs {1}. They smiled at me. That\'s all I can say', 'Perguntei na {2} sobre {0} contra {1}. Sorriram pra mim. E até aí posso contar'))
 
 # ── A SOBRE LIMPIO (David, @asobrelimpio) ──────────────────────────────────
 # Abre sobres de cartas de MMA, enseña su colección, cambia repetidas y opina

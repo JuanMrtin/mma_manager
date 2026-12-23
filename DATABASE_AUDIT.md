@@ -7869,3 +7869,13 @@ Medido con `tool/sim/casas_sim_test.dart` (cuatro carreras de seis años por pro
 - **Lo que cuesta ir a dos o tres cosas:** sin salir de la jaula, de 14 a 19 peleas de MMA en seis años; compaginando, de 8 a 13.
 - **Dos fechas** hubo entre dos y catorce veces por carrera. Entre una noche a golpes y la siguiente tienen que pasar 36 días; tras una de tapiz, 10.
 
+## Volver a una promotora, las compras y los creadores (23-12-2026)
+
+- **Volver:** quien se va campeón sin perder el cinturón vuelve de aspirante número uno y su primera pelea es por él; quien se va clasificado,
+  cerca de su puesto; si pasa mucho tiempo o pierde fuera, más abajo. En una partida de antes, sin el puesto apuntado, sale de sus peleas.
+- **La Contender y el reality** ya no llaman a quien estuvo en la UFA ni a quien peleó en otra grande.
+- **Peleadores del mundo:** un excampeón que vuelve entra sexto, no sin ranking.
+- **Sin arreglar** (raro, sale de peleas prometidas en una historia): alguna pelea de un clasificado contra uno sin ranking.
+- **Segunda oportunidad:** fallaba si la app se cerraba a mitad de pelea, y no existía en boxeo, kickboxing, los otros deportes ni los torneos.
+- **Bolsa del campeón y objetivos** usaban la bolsa de la jaula aunque se viviera de otro deporte.
+- **Creadores:** Gonzalo Campos es el periodista (el de antes, inventado, cambia de nombre en las partidas empezadas); entran Desde La Jaula y El Rookie.

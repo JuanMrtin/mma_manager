@@ -262,7 +262,7 @@ Noticia cronicaDePelea(DatosPelea d, Random r,
       ? _uno(r, ['lajaula', 'arena', 'gonzalocampos'])
       : d.prestigio >= 48
           ? _uno(r, ['lajaula', 'cuerpo', 'octagono', 'gonzalocampos'])
-          : _uno(r, ['cuerpo', 'local']);
+          : _uno(r, ['cuerpo', 'local', 'gonzalocampos']);
   final Medio medio = medioDe(medioId);
   final String yo = d.yo, rival = d.rival, liga = d.liga;
   final List<String> a = [yo, rival, liga, _cuando(d), _metodoLargo(d)];
@@ -433,7 +433,7 @@ Noticia previaDePelea({
   v ??= Variador.suelto(r);
   final List<String> a = [yo, rival, liga];
   final int imp = ((prestigio >= 95 ? 3 : 2) + (porTitulo ? 1 : 0)).clamp(1, 5);
-  final Medio medio = medioDe(prestigio >= 48 ? _uno(r, ['lajaula', 'octagono', 'gonzalocampos']) : _uno(r, ['cuerpo', 'local']));
+  final Medio medio = medioDe(prestigio >= 48 ? _uno(r, ['lajaula', 'octagono', 'gonzalocampos']) : _uno(r, ['cuerpo', 'local', 'gonzalocampos']));
   final int py = _peleas(recordYo), pr = _peleas(recordRival);
   final String claves = pr >= py + 6 ? 'previa.claves.veterano' : (py >= pr + 6 ? 'previa.claves.novato' : 'previa.claves.igual');
   final String cuerpo = [
@@ -487,12 +487,17 @@ Noticia fichaje({
   required int dia,
   required int mes,
   required int ano,
+  bool vuelve = false,
+  bool campeon = false,
+  bool baja = false,
   Variador? v,
 }) {
   v ??= Variador.suelto(r);
+  // Quien vuelve no es un nuevo fichaje, y quien viene de más arriba no da un
+  // paso adelante.
   final bool ufa = prestigio >= 95;
   final int imp = ufa ? 5 : (prestigio >= 75 ? 4 : (prestigio >= 48 ? 3 : 2));
-  final Medio medio = medioDe(imp >= 4 ? _uno(r, ['lajaula', 'gonzalocampos']) : _uno(r, ['cuerpo', 'local']));
+  final Medio medio = medioDe(imp >= 4 ? _uno(r, ['lajaula', 'gonzalocampos']) : _uno(r, ['cuerpo', 'local', 'gonzalocampos']));
   return Noticia(
     numero: numero,
     medio: medio.id,
@@ -500,16 +505,22 @@ Noticia fichaje({
     tipo: 'fichaje',
     importancia: imp,
     quien: [yo],
-    antetitulo: ufa ? 'HISTÓRICO' : 'OFICIAL',
-    titular: _b(v, ufa ? 'fichaje.titular.ufa' : 'fichaje.titular', [yo, liga]),
+    antetitulo: vuelve ? 'EL REGRESO' : ufa ? 'HISTÓRICO' : 'OFICIAL',
+    titular: _b(v, vuelve ? (campeon ? 'fichaje.titular.campeon' : 'fichaje.titular.vuelve') : ufa ? 'fichaje.titular.ufa' : 'fichaje.titular', [yo, liga]),
     entradilla: 'Contrato de $peleas ${peleas == 1 ? 'pelea' : 'peleas'}. Llega con $record como profesional.',
     cuerpo: [
       '$yo ha firmado con $liga un contrato de $peleas ${peleas == 1 ? 'pelea' : 'peleas'}.',
-      ufa
+      vuelve
+          ? campeon
+              ? 'Se fue con el cinturón puesto. Nadie se lo ganó en la jaula, y en la oficina lo tienen presente.'
+              : 'Conoce la casa: ya ha peleado aquí. Esta vez no llega de nuevas.'
+          : ufa
           ? 'Es el escalón más alto del deporte. A partir de ahora, cada pelea se ve en todo el mundo.'
+          : baja
+          ? 'Viene de carteles más grandes. Para la promotora es un nombre; para el resto del peso, un problema.'
           : 'Es un paso adelante en su carrera: mejores carteles, mejores rivales y más ojos encima.',
-      _b(v, 'fichaje.cita', [yo, liga]),
-      'Llega con un récord de $record y con ganas de hacerse un sitio en el ranking cuanto antes.',
+      _b(v, vuelve ? 'fichaje.cita.vuelve' : baja ? 'fichaje.cita.baja' : 'fichaje.cita', [yo, liga]),
+      vuelve || baja ? 'Su récord es de $record.' : 'Llega con un récord de $record y con ganas de hacerse un sitio en el ranking cuanto antes.',
     ].join('\n\n'),
     cifras: [
       ['Récord', record],
@@ -559,8 +570,8 @@ Noticia breve(String texto, Random r,
               : _uno(r, prensa >= 70
                   ? ['ultimahora', 'cagereport', 'arena', 'lajaula', 'gonzalocampos']
                   : prensa >= 40
-                      ? ['ultimahora', 'cuerpo', 'lajaula']
-                      : ['ultimahora', 'cuerpo', 'local']);
+                      ? ['ultimahora', 'cuerpo', 'lajaula', 'gonzalocampos']
+                      : ['ultimahora', 'cuerpo', 'local', 'gonzalocampos']);
   final Medio medio = medioDe(medioId);
   final bool grande = l.contains('campeón') ||
       l.contains('título') ||

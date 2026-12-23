@@ -29,7 +29,7 @@ class TatamiScreen extends StatefulWidget {
   final VoidCallback? alEmpezar;
 
   /// El torneo está apuntado en la partida.
-  final Future<void> Function()? alCerrar;
+  final Future<void> Function(CuadroDeTorneo c)? alCerrar;
 
   const TatamiScreen({super.key, required this.manager, this.jugado, this.alEmpezar, this.alCerrar});
 
@@ -105,7 +105,7 @@ class _TatamiScreenState extends State<TatamiScreen> {
       _ahora = null;
       _cierre = r;
     });
-    await widget.alCerrar?.call();
+    await widget.alCerrar?.call(_c);
   }
 
   @override

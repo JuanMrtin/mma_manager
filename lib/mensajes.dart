@@ -4,7 +4,7 @@
 // opciones; que haya muchísimas posibilidades y no sean repetitivos".
 //
 // Quién escribe: tu madre, tu padre, el grupo de la familia, tu entrenador, el
-// grupo del vestuario, tu rival, tu agente, Álex Herrera (el periodista), tu
+// grupo del vestuario, tu rival, tu agente, Gonzalo Campos (el periodista), tu
 // amigo de siempre, tu pareja, números desconocidos (aficionados y gente que
 // solo quiere molestar) y, si entrenas, tus peleadores y el grupo del establo.
 //
@@ -137,12 +137,12 @@ class Mensaje {
   static Mensaje? fromJson(Object? raw) {
     if (raw is! Map || raw['de'] is! String) return null;
     final List<String>? partes =
-        raw['p'] is List ? [for (final x in raw['p'] as List) '$x'] : (raw['t'] is String ? [raw['t'] as String] : null);
+        raw['p'] is List ? [for (final x in raw['p'] as List) _alDia('$x')] : (raw['t'] is String ? [_alDia(raw['t'] as String)] : null);
     if (partes == null) return null;
     int i(String k, [int defecto = 0]) => (raw[k] as num?)?.toInt() ?? defecto;
     return Mensaje(
-      de: raw['de'] as String,
-      chat: raw['c'] as String?,
+      de: _alDia(raw['de'] as String),
+      chat: raw['c'] is String ? _alDia(raw['c'] as String) : null,
       partes: partes,
       ano: i('a'),
       mes: i('m'),
@@ -164,7 +164,12 @@ const String kTuEntrenador = 'Tu entrenador';
 const String kGrupoFamilia = 'Familia';
 const String kGrupoVestuario = 'El vestuario';
 const String kGrupoEstablo = 'El establo';
-const String kPeriodista = 'Álex Herrera';
+const String kPeriodista = 'Gonzalo Campos';
+
+/// El periodista inventado de antes: sus conversaciones siguen, con quien ocupa
+/// su sitio (las partidas empezadas no pierden el chat).
+const String _kPeriodistaDeAntes = 'Álex Herrera';
+String _alDia(String s) => s.replaceAll(_kPeriodistaDeAntes, kPeriodista);
 const String kYo = 'Tú';
 
 /// Lo que se va a escribir: quién, en qué chat, las frases y qué se puede

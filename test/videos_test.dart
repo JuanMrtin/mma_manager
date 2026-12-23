@@ -10,6 +10,10 @@ import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/medios.dart';
+import 'package:mma_manager/mensajes.dart';
+import 'package:mma_manager/prensa.dart';
+import 'package:mma_manager/pronostico.dart';
+import 'package:mma_manager/rueda_prensa.dart';
 import 'package:mma_manager/traduccion/traducir.dart';
 import 'package:mma_manager/variador.dart';
 import 'package:mma_manager/videos.dart';
@@ -294,6 +298,28 @@ void main() {
     expect(m.socialFeed.any((p) => p.handle == kMmarcX), isTrue, reason: 'MMARC no ha publicado nada');
   });
 
+  test('Gonzalo es el periodista: noticias, rueda de prensa, expertos y mensajes; UFACombis, solo redes', () {
+    final r = Random(3);
+    final Set<String> firman = {
+      for (int i = 0; i < 90; i++) breve('Pedro Salinas gana a Juan Ruiz.', r, numero: i, dia: 3, mes: 4, ano: 2027, prensa: i).medio,
+    };
+    expect(firman, contains('gonzalocampos'));
+    expect(firman, isNot(contains('ufacombis')));
+    final Set<String> preguntan = {
+      for (int i = 0; i < 200; i++) preguntaPara(SituacionPrensa.tituloGanado, r).periodista,
+    };
+    expect(preguntan, contains('Gonzalo Campos'));
+    expect(preguntan, isNot(contains('UFACombis')));
+    expect(preguntan.every((p) => creadorDeFirma(p) != null), isTrue, reason: '$preguntan');
+    final List<String> dicen = [for (final e in expertos) e.$1];
+    expect(dicen, contains('Gonzalo Campos'));
+    expect(dicen, isNot(contains('UFACombis')));
+    // Una partida de antes: el chat del periodista inventado sigue, con Gonzalo.
+    final Mensaje viejo = Mensaje.fromJson({'de': 'Álex Herrera', 't': 'Hola, Pedro. Soy Álex Herrera.', 'a': 2027, 'm': 2, 'd': 3})!;
+    expect(viejo.chat, kPeriodista);
+    expect(viejo.texto, contains('Gonzalo Campos'));
+  });
+
   test('están todos los creadores que mandó el jugador y tuitean de lo suyo', () {
     // Los que mandó (diciembre de 2026), con su @ de X.
     const Map<String, String> todos = {
@@ -308,20 +334,23 @@ void main() {
       'ufacombis': '@UFACombis',
       'gonzalocampos': '@campos_gon',
       'asobrelimpio': '@asobrelimpio',
+      'desdelajaula': '@desdelajaulamma',
+      'elrookie': '@RageCageBossMMA',
       'zurawski': '@eldiammante',
     };
     expect({for (final c in kCreadores) c.id: c.handleX}, todos);
     // Canal en Tubo y firma en la prensa todos menos Zurawski, que es
-    // aficionado, y UFACombis y A Sobre Limpio, que solo salen en Redes y
-    // Tubo (con canal).
-    for (final c in kCreadores.where((c) => c.id != 'zurawski')) {
+    // aficionado, y estos, que solo salen en Redes y Tubo (con canal). El Rookie, solo en Redes.
+    const Set<String> sinFirma = {'ufacombis', 'asobrelimpio', 'desdelajaula', 'elrookie'};
+    for (final c in kCreadores.where((c) => c.id != 'zurawski' && c.id != 'elrookie')) {
       expect(kCanales.any((k) => k.id == c.canal && k.real), isTrue, reason: '${c.id} sin canal');
-      if (c.id == 'ufacombis' || c.id == 'asobrelimpio') continue;
+      if (sinFirma.contains(c.id)) continue;
       expect(kMedios.any((m) => m.id == c.id), isTrue, reason: '${c.id} sin medio');
     }
-    expect(kCanales.any((k) => k.id == 'zurawski'), isFalse);
-    expect(kMedios.any((m) => m.id == 'ufacombis'), isFalse, reason: 'UFACombis no firma en la prensa');
-    expect(kMedios.any((m) => m.id == 'asobrelimpio'), isFalse, reason: 'A Sobre Limpio no firma en la prensa');
+    expect(kCanales.any((k) => k.id == 'zurawski' || k.id == 'elrookie'), isFalse, reason: 'solo en Redes');
+    for (final id in sinFirma) {
+      expect(kMedios.any((m) => m.id == id), isFalse, reason: '$id no firma en la prensa');
+    }
     // Todos con sus palabras de miniatura, y las de UFACombis, solo opinión.
     for (final c in kCreadores.where((c) => c.canal != null)) {
       expect(kBancoVideos['m.${c.id}'], isNotEmpty, reason: '${c.id} sin miniaturas propias');

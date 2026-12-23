@@ -913,7 +913,7 @@ void _pruebas() {
 
   // Los canales de los creadores reales (su foto y la cabecera de su canal,
   // lib/creadores.dart).
-  for (final id in ['sinlimites', 'diegoortiz', 'cesaralonso', 'luisrodriguez', 'doberdan', 'platano', 'spanishmma']) {
+  for (final id in ['sinlimites', 'diegoortiz', 'cesaralonso', 'luisrodriguez', 'doberdan', 'platano', 'spanishmma', 'desdelajaula']) {
     testWidgets('Tubo: el canal $id', (t) async {
       final Manager m = _mgr();
       m.asegurarVideos();

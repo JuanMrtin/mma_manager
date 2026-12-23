@@ -196,6 +196,11 @@ extension _Tarjetas on _HomeScreenState {
               ),
             ),
         ],
+        if (!oferta.isRenewal)
+          if (widget.manager.comoVolveriasA(oferta.league) case final String s when s.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Tx(s, key: const Key('comoVolverias'), style: AppTheme.body(size: 12.5, color: AppColors.gold)),
+          ],
         if (!reglasDe(oferta.league.acronym).unificadas) ...[
           const SizedBox(height: 8),
           Tx('Reglas propias: ${reglasDe(oferta.league.acronym).etiquetas.join(' · ')}.',

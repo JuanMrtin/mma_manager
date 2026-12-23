@@ -23,13 +23,23 @@
 //     la cabecera del cinturón (borradas las siglas de verdad). Solo en Redes y
 //     en Tubo, y solo con su opinión: en X también publica de apuestas, y eso
 //     en el juego no sale nunca (CLAUDE.md, regla 14). No firma en la prensa
-//     (`prensa: false`). Escribe en mayúsculas, con ✅ y «EVENTAZO #LIGA». No
+//     (`prensa: false`; el jugador lo repitió el 23 de diciembre). Escribe en mayúsculas, con ✅ y «EVENTAZO #LIGA». No
 //     tiene canal de verdad: el de Tubo es pequeño y sus cifras, inventadas.
 //   - Gonzalo Campos (@campos_gon), periodista y comentarista: lo pidió el
 //     jugador el 17 de diciembre de 2026, en Prensa, Redes y Tubo. Su canal
 //     (17,4 mil) es el de verdad; sus títulos imitan los del programa que
 //     presenta (mayúsculas en lo que importa, «PREVIA … - …», «¡…!», «REVIEW»,
-//     «EXPLICADO»), sin nombrar el programa ni sus marcas.
+//     «EXPLICADO»), sin nombrar el programa ni sus marcas. Es el periodista
+//     del juego: te escribe para las exclusivas, pregunta en la rueda de prensa
+//     y firma crónicas, previas, fichajes y breves.
+//   - Desde La Jaula MMA (Alberto, @desdelajaulamma) y El Rookie de las MMA
+//     (@RageCageBossMMA): los pidió el jugador el 23 de diciembre de 2026, con
+//     sus capturas. Alberto, en Redes y en Tubo (con un canal inventado): dice en
+//     su perfil que no es periodista y no firma en la prensa. El Rookie, solo en
+//     Redes (el jugador: «solo en redes»): ni canal ni prensa. La cabecera de Alberto es la
+//     suya sin los dos peleadores ni la marca del guante. La foto y la cabecera
+//     de El Rookie son dibujos hechos para el juego (el jugador pidió otra
+//     foto: la suya era una cara).
 //   - David, A Sobre Limpio (@asobrelimpio): lo pidió el jugador el 17 de
 //     diciembre de 2026, en Redes y en Tubo (no firma en la prensa). Abre
 //     sobres de cartas de MMA, enseña su colección, busca cambiar repetidas y
@@ -70,7 +80,8 @@ class Creador {
   final String? cabecera;
   final int color;
 
-  /// Si firma en la prensa. UFACombis y A Sobre Limpio no: solo Redes y Tubo.
+  /// Si firma en la prensa. UFACombis, A Sobre Limpio, Desde La Jaula y El Rookie
+  /// no.
   final bool prensa;
 
   const Creador(this.id, this.nombreX, this.handleX, this.seguidoresX,
@@ -185,6 +196,24 @@ const List<Creador> kCreadores = [
       foto: 'assets/canales/asobrelimpio_foto.webp',
       cabecera: 'assets/canales/asobrelimpio_cabecera.webp',
       color: 0xFFFF6A13),
+  // Sus cifras en X el 23 de diciembre de 2026.
+  Creador('desdelajaula', 'Desde La Jaula MMA | Alberto', '@desdelajaulamma', 1630,
+      firma: 'Alberto',
+      medio: 'Desde La Jaula MMA',
+      tipo: 'opinion',
+      canal: 'desdelajaula',
+      prensa: false,
+      foto: 'assets/canales/desdelajaula_foto.webp',
+      cabecera: 'assets/canales/desdelajaula_cabecera.webp',
+      color: 0xFF2F9BFF),
+  Creador('elrookie', 'EL ROOKIE DE LAS MMA EN RRSS', '@RageCageBossMMA', 39,
+      firma: 'El Rookie',
+      medio: 'El Rookie de las MMA',
+      tipo: 'opinion',
+      prensa: false,
+      foto: 'assets/canales/elrookie_foto.webp',
+      cabecera: 'assets/canales/elrookie_cabecera.webp',
+      color: 0xFF2FBF8F),
   Creador('zurawski', 'Alexandre Zurawski', '@eldiammante', 580,
       firma: 'Alexandre Zurawski',
       medio: '',

@@ -1108,7 +1108,7 @@ ES: Andrés Vidal
 EN: =
 PT: =
 
-ES: Álex Herrera
+ES: Gonzalo Campos
 EN: =
 PT: =
 

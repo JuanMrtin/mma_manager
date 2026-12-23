@@ -230,17 +230,17 @@ extension EscenasDeLaCarrera on Manager {
 
   /// Una promotora donde hoy serías de los que pierden.
   League? _ligaMuyGrande() =>
-      ([for (final l in _otrasLigas) if (l.prestige >= _tuPrestigio + 14 && l.prestige <= _tuPrestigio + 45 && l.prestige < 95) l]
+      ([for (final l in _otrasLigas) if (l.prestige >= _tuPrestigio + 14 && l.prestige <= _tuPrestigio + 45 && l.prestige < 95 && !hasSidoDe(l)) l]
             ..sort((a, b) => b.prestige.compareTo(a.prestige)))
           .firstOrNull;
   League? _ligaDeAsia() => ([
         for (final l in _otrasLigas)
-          if (const {'Japón', 'Singapur/Asia', 'Corea del Sur', 'China'}.contains(l.region) && (l.prestige - _tuPrestigio).abs() <= 22) l,
+          if (const {'Japón', 'Singapur/Asia', 'Corea del Sur', 'China'}.contains(l.region) && (l.prestige - _tuPrestigio).abs() <= 22 && !hasSidoDe(l)) l,
       ]..sort((a, b) => b.prestige.compareTo(a.prestige)))
           .firstOrNull;
 
   /// La mejor de todas, si ya no te queda tan lejos.
-  League? _laGrande() => ([for (final l in _otrasLigas) if (l.prestige >= 82 && l.prestige > _tuPrestigio + 5 && _tuPrestigio >= 40) l]
+  League? _laGrande() => ([for (final l in _otrasLigas) if (l.prestige >= 82 && l.prestige > _tuPrestigio + 5 && _tuPrestigio >= 40 && !hasSidoDe(l)) l]
         ..sort((a, b) => b.prestige.compareTo(a.prestige)))
       .firstOrNull;
   League? _laLiga(Historia h) => availableLeagues.where((l) => l.acronym == consecuencias.deQue[h.tipo.name]).firstOrNull;

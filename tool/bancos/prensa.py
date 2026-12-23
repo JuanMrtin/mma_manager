@@ -290,6 +290,25 @@ b('fichaje.cita',
   ('«Gracias a todos los que me trajeron hasta aquí», escribió {0} en sus redes.', '"Thanks to everyone who got me here," {0} wrote on social media.', '"Obrigado a todos que me trouxeram até aqui", escreveu {0} nas redes.'),
   ('«Quiero pelear pronto. Estoy listo», insistió {0}.', '"I want to fight soon. I\'m ready," {0} insisted.', '"Quero lutar logo. Estou pronto", insistiu {0}.'))
 
+# Vuelve a una promotora en la que ya estuvo.
+b('fichaje.titular.vuelve',
+  ('{0} vuelve a {1}', '{0} returns to {1}', '{0} volta para a {1}'),
+  ('Oficial: {0} regresa a {1}', 'Official: {0} is back with {1}', 'Oficial: {0} está de volta à {1}'),
+  ('{1} recupera a {0}', '{1} brings {0} back', '{1} traz {0} de volta'),
+  ('{0} y {1}, segunda parte', '{0} and {1}, part two', '{0} e {1}, segunda parte'))
+b('fichaje.titular.campeon',
+  ('{0} vuelve a {1} a por el cinturón que dejó', '{0} returns to {1} for the belt he left behind', '{0} volta para a {1} atrás do cinturão que deixou'),
+  ('El campeón que nadie destronó: {0} regresa a {1}', 'The champion nobody dethroned: {0} returns to {1}', 'O campeão que ninguém destronou: {0} volta para a {1}'),
+  ('{1} tiene de vuelta a {0}, y el campeón lo sabe', '{1} has {0} back, and the champion knows it', '{1} tem {0} de volta, e o campeão sabe'))
+b('fichaje.cita.vuelve',
+  ('«Nunca me fui del todo», dijo {0} tras firmar.', '"I never really left," said {0} after signing.', '"Nunca fui embora de verdade", disse {0} após assinar.'),
+  ('«Sé cómo se entra en este sitio y sé cómo se sale», avisó {0}.', '"I know how you get into this place and I know how you leave it," {0} warned.', '"Sei como se entra neste lugar e sei como se sai", avisou {0}.'),
+  ('«Dejé algo a medias aquí», escribió {0} en sus redes.', '"I left something unfinished here," {0} wrote on social media.', '"Deixei algo pela metade aqui", escreveu {0} nas redes.'))
+b('fichaje.cita.baja',
+  ('«No vengo a descansar», dijo {0} tras firmar.', '"I\'m not here to rest," said {0} after signing.', '"Não venho para descansar", disse {0} após assinar.'),
+  ('«Quiero pelear, y aquí se pelea», insistió {0}.', '"I want to fight, and here you fight," {0} insisted.', '"Quero lutar, e aqui se luta", insistiu {0}.'),
+  ('«Que nadie crea que esto es un paseo», avisó {0}.', '"Nobody should think this is a stroll," {0} warned.', '"Que ninguém pense que isto é um passeio", avisou {0}.'))
+
 # ── BREVES ─────────────────────────────────────────────────────────────────
 # Las breves llegan como una frase del juego; se les pone antetítulo,
 # entradilla y un párrafo según de qué hablan.
@@ -362,7 +381,7 @@ b('breve.cuerpo.general',
 # ── EXCLUSIVA (lo que dices al periodista) ─────────────────────────────────
 # {0}: tú.
 b('exclusiva.titulo',
-  ('{0}, a Álex Herrera: «Voy a por el cinturón»', '{0} to Álex Herrera: "I\'m going for the belt"', '{0} a Álex Herrera: "Vou atrás do cinturão"'),
+  ('{0}, a Gonzalo Campos: «Voy a por el cinturón»', '{0} to Gonzalo Campos: "I\'m going for the belt"', '{0} a Gonzalo Campos: "Vou atrás do cinturão"'),
   ('{0} apunta al campeón en una exclusiva', '{0} targets the champion in an exclusive', '{0} mira o campeão numa exclusiva'))
 b('exclusiva.calma',
   ('{0}, tras la pelea: «Primero, descansar»', '{0} after the fight: "First, rest"', '{0}, depois da luta: "Primeiro, descansar"'),

@@ -347,9 +347,9 @@ const Map<String, List<String>> kBancoMensajes = {
     'Ni un día libre. Qué bestia.',
   ],
   'periodista.tras': [
-    'Hola, {0}. Soy Álex Herrera. ¿Me das dos líneas sobre la pelea para la exclusiva?',
+    'Hola, {0}. Soy Gonzalo Campos. ¿Me das dos líneas sobre la pelea para la exclusiva?',
     '{0}, enhorabuena. Estoy cerrando la pieza de esta noche, ¿qué quieres decir?',
-    'Álex Herrera, de nuevo. ¿Una frase sobre lo que viene ahora?',
+    'Gonzalo Campos, de nuevo. ¿Una frase sobre lo que viene ahora?',
     'Perdona la hora. Me piden algo tuyo para la portada de mañana.',
   ],
   'periodista.random': [
@@ -658,7 +658,7 @@ const Map<String, List<OpcionDeBanco>> kOpcionesMensajes = {
   'periodista.tras': [
     OpcionDeBanco('tiron:3,prensa:2,!exclusiva:titulo', 'periodista.resp', ['Voy a por el cinturón. Que lo sepa todo el mundo.', 'Quiero al campeón. El siguiente es él.']),
     OpcionDeBanco('prensa:1,!exclusiva:calma', 'periodista.resp', ['Primero, descansar. Luego hablamos de futuro.', 'Gracias a mi equipo. Lo demás, ya se verá.']),
-    OpcionDeBanco('prensa:-1', 'periodista.resp.nada', ['Sin comentarios por ahora.', 'Hoy no, Álex.']),
+    OpcionDeBanco('prensa:-1', 'periodista.resp.nada', ['Sin comentarios por ahora.', 'Hoy no, Gonzalo.']),
   ],
   'periodista.random': [
     OpcionDeBanco('prensa:2,fatiga:2', 'periodista.resp', ['Sí, el jueves me viene bien.', 'Vale. Llámame mañana y lo cerramos.']),

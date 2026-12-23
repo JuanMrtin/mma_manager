@@ -1,5 +1,7 @@
 // La tienda: lo que se puede comprar con dinero de verdad, lo que ya tienes y
 // usarlo en esta partida. Sin premios al azar. Las compras, en lib/compras.dart.
+import 'dart:async';
+
 import 'widgets/aviso_movil.dart';
 import 'package:flutter/material.dart';
 
@@ -211,7 +213,8 @@ class _TiendaScreenState extends State<TiendaScreen> {
     final int n = a.permanente || a == Articulo.segunda3 || a.esPack ? 0 : c.cuantos(a);
     final int ahorro = tienes ? 0 : c.ahorroDe(a);
     final String? precio = c.precioDe(a);
-    final String? no = n > 0 ? _porQueNo(a) : null;
+    // También antes de comprar: que nadie pague por algo que hoy no puede usar.
+    final String? no = a.permanente || a.esPack ? null : _porQueNo(a);
     final Color color = a.permanente || a.esPack ? AppColors.gold : AppTheme.skin.ink;
     return OctaCard(
       key: Key('articulo-${a.id}'),
@@ -294,6 +297,10 @@ class _TiendaScreenState extends State<TiendaScreen> {
             onColor: a.permanente || a.esPack ? AppColors.bg : null,
             onPressed: precio == null || c.comprando != null ? null : () => c.comprar(a),
           ),
+        if (n == 0 && no != null) ...[
+          const SizedBox(height: 6),
+          Tx(no, key: Key('ahoraNo-${a.id}'), style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+        ],
         if (n > 0 && precio != null) ...[
           const SizedBox(height: 6),
           GhostButton(
@@ -387,8 +394,28 @@ Future<void> usarSegundaOportunidad(BuildContext context) async {
     ),
   );
   if (si != true || Compras.instancia.cuantos(Articulo.segunda) <= 0) return;
+  if (!context.mounted) return;
+  // Leer aquella noche entera tarda un momento: que se vea que está en ello.
+  unawaited(showDialog<void>(
+    context: context,
+    barrierDismissible: false,
+    builder: (_) => PopScope(
+      canPop: false,
+      child: AlertDialog(
+        content: Row(mainAxisSize: MainAxisSize.min, children: [
+          const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5)),
+          const SizedBox(width: 16),
+          Flexible(child: Tx('Volviendo a esa noche…', style: AppTheme.body(size: 14))),
+        ]),
+      ),
+    ),
+  ));
   final Manager? m = await SaveGame.usarSegundaOportunidad();
-  if (m == null) return;
+  if (m == null) {
+    nav.pop();
+    if (context.mounted) avisar(context, 'No se ha podido recuperar esa noche. No se ha gastado nada.');
+    return;
+  }
   await Compras.instancia.gastar(Articulo.segunda);
   await nav.pushAndRemoveUntil(MaterialPageRoute<void>(builder: (_) => HomeScreen(manager: m)), (_) => false);
 }

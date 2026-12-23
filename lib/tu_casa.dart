@@ -398,7 +398,7 @@ extension TuCasa on Manager {
     firmarCon(l, peleas: p.peleas, bolsa: bolsa);
     universo.sinPeleaHasta = currentAbsWeek + 15;
     dejarHuellaDelCambio(d, null);
-    return '${p.peleas == 1 ? 'Vuelves a la jaula de ${l.siglas}: una pelea a ${enDolares(currentContractPurse)}.' : 'Vuelves a la jaula de ${l.siglas}: ${p.peleas} peleas a ${enDolares(currentContractPurse)}.'}\nTu puesto lo tiene otro. Se recupera como se ganó.';
+    return '${p.peleas == 1 ? 'Vuelves a la jaula de ${l.siglas}: una pelea a ${enDolares(currentContractPurse)}.' : 'Vuelves a la jaula de ${l.siglas}: ${p.peleas} peleas a ${enDolares(currentContractPurse)}.'}\n${currentFighter.rank <= 15 ? 'Vuelves al ranking, en el #${currentFighter.rank}.' : 'Tu puesto lo tiene otro. Se recupera como se ganó.'}';
   }
 
   /// La puerta de la jaula de tu casa, viniendo de otra de sus disciplinas.

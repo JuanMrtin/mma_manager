@@ -18,6 +18,7 @@
 import 'dart:math';
 
 import 'fighter.dart';
+import 'regreso.dart';
 import 'league.dart';
 import 'mercado.dart';
 
@@ -195,17 +196,21 @@ class LoVuestroCon {
   Salida salida;
   int ultimoMes;
 
-  LoVuestroCon({this.saldo = 0, this.salida = Salida.ninguna, this.ultimoMes = 0});
+  /// El sitio que tenías la última vez que peleaste para ella (lib/regreso.dart).
+  ComoTeFuiste? sitio;
+
+  LoVuestroCon({this.saldo = 0, this.salida = Salida.ninguna, this.ultimoMes = 0, this.sitio});
 
   void mover(double n) => saldo = (saldo + n).clamp(-100, 100);
 
-  List<Object> toRow() => [saldo.round(), salida.name, ultimoMes];
+  List<Object> toRow() => [saldo.round(), salida.name, ultimoMes, ?sitio?.toRow()];
 
   static LoVuestroCon? fromRow(Object? r) => r is List && r.length >= 3 && r[0] is num && r[2] is num
       ? LoVuestroCon(
           saldo: (r[0] as num).toDouble(),
           salida: Salida.values.where((e) => e.name == r[1]).firstOrNull ?? Salida.ninguna,
           ultimoMes: (r[2] as num).toInt(),
+          sitio: r.length > 3 ? ComoTeFuiste.fromRow(r[3]) : null,
         )
       : null;
 }

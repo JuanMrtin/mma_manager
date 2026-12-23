@@ -125,21 +125,25 @@ const List<Canal> kCanales = [
   Canal('asobrelimpio', 'A Sobre Limpio', '@asobrelimpio', 'reacciones', 310, 24, 21000, 0xFFFF6A13,
       'Soy David. Abro sobres, comparto mi colección de cartas de MMA y opino sobre MMA. ¿Quieres cambiar cromos? ¡Escríbeme!',
       pais: 'España', altaDia: 12, altaMes: 10, altaAno: 2025, ritmo: 1, real: true),
+  // Desde La Jaula vive en X: canal pequeño, cifras inventadas.
+  Canal('desdelajaula', 'Desde La Jaula MMA', '@desdelajaulamma', 'analisis', 1240, 71, 118000, 0xFF2F9BFF,
+      'Soy Alberto, casual hardcore de MMA. Actualidad contrastada, opinión y debate en español.',
+      pais: 'España', altaDia: 9, altaMes: 12, altaAno: 2017, ritmo: 1.5, real: true),
 ];
 
 Canal canalDe(String id) => kCanales.firstWhere((c) => c.id == id, orElse: () => kCanales.first);
 
 /// Qué canales hacen cada tipo de vídeo.
 const Map<String, List<String>> kCanalesPorTipo = {
-  'reaccion': ['doberdan', 'sinlimites', 'platano', 'diegoortiz', 'spanishmma', 'ufacombis', 'asobrelimpio'],
-  'analisis': ['cesaralonso', 'diegoortiz', 'sinlimites', 'doberdan', 'gonzalocampos'],
-  'polemica': ['sinlimites', 'diegoortiz', 'platano', 'doberdan', 'gonzalocampos', 'ufacombis'],
-  'previa': ['doberdan', 'diegoortiz', 'sinlimites', 'luisrodriguez', 'platano', 'spanishmma', 'gonzalocampos', 'ufacombis', 'asobrelimpio'],
-  'ranking': ['sinlimites', 'diegoortiz', 'doberdan', 'gonzalocampos'],
+  'reaccion': ['doberdan', 'sinlimites', 'platano', 'diegoortiz', 'spanishmma', 'ufacombis', 'asobrelimpio', 'desdelajaula'],
+  'analisis': ['cesaralonso', 'diegoortiz', 'sinlimites', 'doberdan', 'gonzalocampos', 'desdelajaula'],
+  'polemica': ['sinlimites', 'diegoortiz', 'platano', 'doberdan', 'gonzalocampos', 'ufacombis', 'desdelajaula'],
+  'previa': ['doberdan', 'diegoortiz', 'sinlimites', 'luisrodriguez', 'platano', 'spanishmma', 'gonzalocampos', 'ufacombis', 'asobrelimpio', 'desdelajaula'],
+  'ranking': ['sinlimites', 'diegoortiz', 'doberdan', 'gonzalocampos', 'desdelajaula'],
   'lista': ['sinlimites', 'cesaralonso', 'platano', 'gonzalocampos', 'asobrelimpio'],
   'historia': ['sinlimites', 'luisrodriguez', 'diegoortiz', 'gonzalocampos', 'asobrelimpio'],
   'tecnica': ['cesaralonso', 'sinlimites', 'gonzalocampos'],
-  'noticias': ['doberdan', 'luisrodriguez', 'platano', 'diegoortiz', 'spanishmma', 'gonzalocampos'],
+  'noticias': ['doberdan', 'luisrodriguez', 'platano', 'diegoortiz', 'spanishmma', 'gonzalocampos', 'desdelajaula'],
   'directo': ['sinlimites', 'diegoortiz', 'platano', 'ufacombis', 'asobrelimpio'],
   'perfil': ['luisrodriguez', 'doberdan', 'diegoortiz', 'sinlimites', 'spanishmma', 'gonzalocampos', 'asobrelimpio'],
 };
@@ -260,6 +264,9 @@ class Video {
 }
 
 /// Algo que ha pasado y da para vídeos.
+/// En `TemaDeVideo.b` de un fichaje: vuelve a una casa donde ya estuvo.
+const String kVuelve = '*vuelve';
+
 class TemaDeVideo {
   /// tuPelea | tuPrevia | tuFichaje | titulo | pelea
   final String tipo;
@@ -681,9 +688,11 @@ class Tubo {
           mini = _b(v, 'm.previa');
           desc = _b(v, 'd.previa', [t.a, t.b]);
         case 'tuFichaje':
-          titulo = _b(v, _claveDe(c, 'fichaje', 'v.tuyo.fichaje', r), [t.a, t.liga]);
-          mini = _b(v, 'm.fichaje');
-          desc = _b(v, 'd.perfil', [t.a, t.liga]);
+          // Quien vuelve no es «el nuevo»: los títulos de fichaje no le valen.
+          final bool vuelve = t.b == kVuelve;
+          titulo = _b(v, vuelve ? 'v.tuyo.vuelta' : _claveDe(c, 'fichaje', 'v.tuyo.fichaje', r), [t.a, t.liga]);
+          mini = _b(v, vuelve ? 'm.vuelta' : 'm.fichaje');
+          desc = _b(v, vuelve ? 'd.vuelta' : 'd.perfil', [t.a, t.liga]);
         case 'tuPelea':
           // El ganador primero en los títulos de los creadores.
           final String propia = _claveDe(c, 'pelea', '', r);
@@ -698,7 +707,7 @@ class Tubo {
           desc = _b(v, tipo == 'reaccion' ? 'd.reaccion' : (tipo == 'polemica' ? 'd.polemica' : 'd.analisis'), [t.a, t.b]);
       }
       hechos.add(_nuevo(c, tipo, titulo, mini, desc,
-          protagonista: t.a, rival: t.b, interes: t.interes, dia: dia, sobreTi: tuyo, v: v, r: r));
+          protagonista: t.a, rival: t.b == kVuelve ? '' : t.b, interes: t.interes, dia: dia, sobreTi: tuyo, v: v, r: r));
     }
     return hechos;
   }

@@ -4,6 +4,8 @@
 // interfaz (test/promotoras_mundo_test.dart).
 //
 // Con el sistema apagado, el mercado se mueve como antes (lib/mercado.dart).
+import 'vitrina.dart';
+import 'vivir_del_deporte.dart';
 import 'dart:math';
 
 import 'archivo.dart';
@@ -21,6 +23,7 @@ import 'mercado.dart';
 import 'negociacion.dart';
 import 'premios.dart';
 import 'promotoras_del_mundo.dart';
+import 'regreso.dart';
 import 'random_events.dart';
 import 'realismo_config.dart';
 import 'reputaciones.dart';
@@ -528,6 +531,87 @@ extension PromotorasDeLaPartida on Manager {
   // ── LO TUYO CON CADA UNA ──────────────────────────────────────────────────
 
   LoVuestroCon loTuyoCon(String acr) => promotorasDelMundo.contigo[acr] ??= LoVuestroCon();
+
+  // ── VOLVER (lib/regreso.dart) ─────────────────────────────────────────────
+
+  /// Tu sitio de hoy, por si te vas. En cada avance y antes de que se acabe el
+  /// contrato: al irte ya no hay puesto que mirar.
+  void apuntarTuSitio() {
+    final League? l = currentLeague;
+    if (l == null || !isProfessional || isRetired || entrenando || viveDeOtroDeporte || !_cuenta(l)) return;
+    loTuyoCon(l.acronym).sitio = ComoTeFuiste(currentFighter.rank, currentFighter.weightClass, mesDeHoy, currentContractPurse);
+  }
+
+  bool _fueEn(FightRecord h, League l) => h.leagueName == l.name || h.leagueName == l.acronym || h.leagueName == l.siglas;
+
+  /// Si ya has sido de [l], aunque te fueras sin pelear.
+  bool hasSidoDe(League l) =>
+      currentLeague?.acronym == l.acronym ||
+      !entrenando && promotorasDelMundo.contigo[l.acronym]?.sitio != null ||
+      currentFighter.history.any((h) => _fueEn(h, l));
+
+  /// Cómo te fuiste de [l]. Las partidas de antes no lo apuntaban: se saca de tus
+  /// peleas allí. Lo apuntado es de cuando peleas tú: tu pupilo, por las suyas.
+  ComoTeFuiste? comoTeFuisteDe(League l) {
+    if (promotorasDelMundo.contigo[l.acronym]?.sitio case final ComoTeFuiste c when !entrenando) return c;
+    final h = [for (final x in currentFighter.history) if (_fueEn(x, l)) x];
+    if (h.isEmpty) return null;
+    final int g = h.where((x) => x.result == 'W').length, p = h.where((x) => x.result == 'L').length;
+    final int puesto = h.first.porTitulo && h.first.result == 'W'
+        ? 0
+        : h.any((x) => x.porTitulo && x.result == 'W')
+            ? 4
+            : g >= 4 && g > p
+                ? 12
+                : 99;
+    return ComoTeFuiste(puesto, currentFighter.weightClass, h.first.ano > 0 ? h.first.ano * 12 + h.first.mes : mesDeHoy - 12, 0);
+  }
+
+  /// El sitio que te guardan en [l] si vuelves hoy, o null si nunca has estado
+  /// (o si es la tuya).
+  SitioAlVolver? sitioAlVolver(League l) {
+    if (currentLeague?.acronym == l.acronym || !_cuenta(l) || !Manager.ligaTieneTitulo(l) || !ligaActiva(l)) return null;
+    final ComoTeFuiste? c = comoTeFuisteDe(l);
+    if (c == null) return null;
+    final f = currentFighter;
+    final bool teEcharon = rachaParaVolver.containsKey(l.acronym) || promotorasDelMundo.contigo[l.acronym]?.salida == Salida.teEcharon;
+    if (c.puesto > 15) return const SitioAlVolver(99);
+    final top = [for (final x in getLeagueRanking(l)) if (x.name != f.name && x.rank >= 6 && x.rank <= 15) nivelDe(x)];
+    final s = sitioDeQuienVuelve(
+      puesto: c.puesto,
+      mesesFuera: max(0, mesDeHoy - c.mes),
+      derrotas: f.history.takeWhile((h) => !_fueEn(h, l)).where((h) => h.result == 'L').length,
+      victorias: f.history.takeWhile((h) => !_fueEn(h, l)).where((h) => h.result == 'W').length,
+      mismoPeso: c.peso == f.weightClass,
+      nivel: nivelDe(f),
+      nivelTop15: top.isEmpty ? 0 : top.reduce((a, b) => a + b) / top.length,
+    );
+    return teEcharon && s.porElCinturon ? SitioAlVolver(max(3, s.puesto), eraCampeon: true) : s;
+  }
+
+  /// El puesto con el que [f], del mundo, entra en [l]: quien fue campeón allí no
+  /// vuelve al montón; los demás, sin ranking.
+  int puestoAlLlegar(Fighter f, League l) {
+    if (f.age >= 39 || !vitrina.de(f.id).any((p) => p.tipo == TipoDePieza.cinturon && p.org == l.acronym)) return 99;
+    final top = [for (final x in getLeagueRanking(l)) if (x.weightClass == f.weightClass && x.rank >= 6 && x.rank <= 15) nivelDe(x)];
+    return top.isEmpty || nivelDe(f) >= top.reduce((a, b) => a + b) / top.length - 3 ? 6 : 99;
+  }
+
+  /// Lo que pagan a quien ya fue alguien allí: cerca de lo que cobraba.
+  int bolsaDeVuelta(League l, int bolsa) {
+    final s = sitioAlVolver(l);
+    if (s == null || s.puesto > 15) return bolsa;
+    return max(bolsa, redondearDinero((comoTeFuisteDe(l)?.bolsa ?? 0) * (s.eraCampeon ? 1.0 : 0.85)));
+  }
+
+  /// Cómo te recibirían, para la oferta. Vacío si no has estado o no te guardan
+  /// nada.
+  String comoVolveriasA(League l) => switch (sitioAlVolver(l)) {
+        SitioAlVolver(porElCinturon: true) => 'Nadie te quitó el cinturón. Tu primera pelea sería por él.',
+        SitioAlVolver(eraCampeon: true, puesto: final int n) when n <= 15 => 'Vuelves como excampeón: entrarías en el #$n.',
+        SitioAlVolver(puesto: final int n) when n <= 15 => 'Se acuerdan de ti: entrarías en el #$n.',
+        _ => '',
+      };
 
   /// Cómo te fue en [l]: ganadas, perdidas, empates, por el título y cinturones.
   ({int g, int p, int e, int titulos}) tuPasoPor(League l) {

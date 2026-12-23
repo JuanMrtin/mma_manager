@@ -11,6 +11,7 @@
 //     con su récord, los años que han pasado y algo menos de todo.
 //
 // Queda en el archivo con su causa. Sin interfaz (test/idas_y_vueltas_test.dart).
+import 'promotoras_de_la_partida.dart';
 import 'dart:math';
 
 import 'aficion.dart';
@@ -224,6 +225,7 @@ extension IdasYVueltas on Manager {
       ..rank = 99
       ..leagueTag = etiquetaPrincipal(liga.acronym);
     reserva.remove(e);
+    f.rank = puestoAlLlegar(f, liga);
     entraEnElMundo(f);
     leyendasRetiradas.removeWhere((x) => x.nombre == f.name);
     archivo.fichas[f.id]?.fin = 0;

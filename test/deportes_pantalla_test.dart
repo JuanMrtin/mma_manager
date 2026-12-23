@@ -183,7 +183,7 @@ void main() {
         ..targetMonth = m.month
         ..targetYear = m.year;
       int empezado = 0, cerrado = 0;
-      await _pon(tester, TatamiScreen(key: ValueKey(lang), manager: m, alEmpezar: () => empezado++, alCerrar: () async => cerrado++), alto: 740);
+      await _pon(tester, TatamiScreen(key: ValueKey(lang), manager: m, alEmpezar: () => empezado++, alCerrar: (_) async => cerrado++), alto: 740);
       if (lang == 'es') await _foto(tester, 'cuadro');
       for (int ronda = 0; ronda < 4; ronda++) {
         if (find.byKey(const Key('salirAlTapiz')).evaluate().isEmpty) break;
@@ -218,7 +218,7 @@ void main() {
         ..targetWeek = m.week
         ..targetMonth = m.month
         ..targetYear = m.year;
-      await _pon(tester, TatamiScreen(key: ValueKey(d), manager: m, alCerrar: () async {}), alto: 740);
+      await _pon(tester, TatamiScreen(key: ValueKey(d), manager: m, alCerrar: (_) async {}), alto: 740);
       await _ir(tester, 'salirAlTapiz');
       if (find.byKey(const Key('plan_atacar')).evaluate().isNotEmpty) await _ir(tester, 'plan_atacar');
       await _foto(tester, 'texto_${d.name}');

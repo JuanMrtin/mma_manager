@@ -358,9 +358,9 @@ o('vestuario.random',
 # ── EL PERIODISTA ──────────────────────────────────────────────────────────
 # {0}: tu nombre de pila.
 b('periodista.tras',
-  ('Hola, {0}. Soy Álex Herrera. ¿Me das dos líneas sobre la pelea para la exclusiva?', 'Hi, {0}. Álex Herrera here. Can you give me two lines on the fight for the exclusive?', 'Oi, {0}. Aqui é o Álex Herrera. Me dá duas linhas sobre a luta para a exclusiva?'),
+  ('Hola, {0}. Soy Gonzalo Campos. ¿Me das dos líneas sobre la pelea para la exclusiva?', 'Hi, {0}. Gonzalo Campos here. Can you give me two lines on the fight for the exclusive?', 'Oi, {0}. Aqui é o Gonzalo Campos. Me dá duas linhas sobre a luta para a exclusiva?'),
   ('{0}, enhorabuena. Estoy cerrando la pieza de esta noche, ¿qué quieres decir?', '{0}, congratulations. I\'m closing tonight\'s piece, what do you want to say?', '{0}, parabéns. Estou fechando a matéria de hoje, o que você quer dizer?'),
-  ('Álex Herrera, de nuevo. ¿Una frase sobre lo que viene ahora?', 'Álex Herrera again. One line about what\'s next?', 'Álex Herrera, de novo. Uma frase sobre o que vem agora?'),
+  ('Gonzalo Campos, de nuevo. ¿Una frase sobre lo que viene ahora?', 'Gonzalo Campos again. One line about what\'s next?', 'Gonzalo Campos, de novo. Uma frase sobre o que vem agora?'),
   ('Perdona la hora. Me piden algo tuyo para la portada de mañana.', 'Sorry for the hour. They want something from you for tomorrow\'s front page.', 'Desculpa o horário. Pedem algo seu para a capa de amanhã.'))
 b('periodista.random',
   ('Hola, {0}. ¿Tendrías un hueco esta semana para una entrevista larga?', 'Hi, {0}. Got a slot this week for a long interview?', 'Oi, {0}. Teria um horário esta semana para uma entrevista longa?'),
@@ -377,7 +377,7 @@ b('periodista.resp.nada',
 o('periodista.tras',
   ('tiron:3,prensa:2,!exclusiva:titulo', 'periodista.resp', [('Voy a por el cinturón. Que lo sepa todo el mundo.', 'I\'m going for the belt. Let everyone know.', 'Vou atrás do cinturão. Que o mundo inteiro saiba.'), ('Quiero al campeón. El siguiente es él.', 'I want the champion. He\'s next.', 'Quero o campeão. O próximo é ele.')]),
   ('prensa:1,!exclusiva:calma', 'periodista.resp', [('Primero, descansar. Luego hablamos de futuro.', 'First, rest. Then we talk about the future.', 'Primeiro, descansar. Depois falamos de futuro.'), ('Gracias a mi equipo. Lo demás, ya se verá.', 'Thanks to my team. The rest, we\'ll see.', 'Obrigado à minha equipe. O resto, vamos ver.')]),
-  ('prensa:-1', 'periodista.resp.nada', [('Sin comentarios por ahora.', 'No comment for now.', 'Sem comentários por enquanto.'), ('Hoy no, Álex.', 'Not today, Álex.', 'Hoje não, Álex.')]))
+  ('prensa:-1', 'periodista.resp.nada', [('Sin comentarios por ahora.', 'No comment for now.', 'Sem comentários por enquanto.'), ('Hoy no, Gonzalo.', 'Not today, Gonzalo.', 'Hoje não, Gonzalo.')]))
 o('periodista.random',
   ('prensa:2,fatiga:2', 'periodista.resp', [('Sí, el jueves me viene bien.', 'Yes, Thursday works.', 'Sim, quinta está bom.'), ('Vale. Llámame mañana y lo cerramos.', 'Okay. Call me tomorrow and we\'ll set it up.', 'Tá. Me liga amanhã e fechamos.')]),
   ('prensa:-1', 'periodista.resp.nada', [('Ahora mismo, solo entrenar.', 'Right now, just training.', 'Agora, só treinar.'), ('Este mes no puedo, lo siento.', 'Can\'t this month, sorry.', 'Este mês não posso, desculpa.')]))
@@ -645,7 +645,7 @@ ROTULOS = [
     ('Mamá', 'Mum', 'Mãe'),
     ('Papá', 'Dad', 'Pai'),
     ('Tu entrenador', 'Your coach', 'Seu treinador'),
-    ('Álex Herrera', 'Álex Herrera', 'Álex Herrera'),
+    ('Gonzalo Campos', 'Gonzalo Campos', 'Gonzalo Campos'),
     ('Grupo', 'Group', 'Grupo'),
     ('en línea', 'online', 'online'),
     ('escribiendo…', 'typing…', 'digitando…'),
