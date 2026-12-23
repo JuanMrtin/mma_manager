@@ -61,7 +61,9 @@ double _lesionesPorAno(int resistencia, double umbral, List<Fighter> db,
 }
 
 void main() {
-  final db = generateDatabase();
+  // Sin mundo: lo que te lesionas entrenando no depende de los demás, y moverlo
+  // 700 años era casi media batería (16 minutos).
+  final db = <Fighter>[];
 
   test('una rutina sensata son 1-2 lesiones al año, no una al mes', () {
     final tasa = _lesionesPorAno(65, 45, db);
@@ -92,7 +94,7 @@ void main() {
   test('ningún evento de un avance de descanso puede lesionar', () {
     // Se recorre el catálogo entero por las dos opciones, con varias semillas:
     // si alguien añade un evento físico y olvida marcarlo, esto cae.
-    final m = _pro(65, db)..descansando = true;
+    final m = _pro(65, generateDatabase())..descansando = true;
     m.scheduledFight = ScheduledFight(_f(70), 4, 6, 2030, 1000);
 
     for (int s = 0; s < 400; s++) {

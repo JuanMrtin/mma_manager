@@ -10,10 +10,11 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/fighter.dart';
-import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/random_events.dart';
 import 'package:mma_manager/eventos_texto.dart';
+
+import 'apoyo/mundo.dart';
 
 const _lw = 'Lightweight (155 lbs)';
 
@@ -29,7 +30,7 @@ Fighter _f({int edad = 28}) => Fighter(
 Manager _pro({String acr = 'AFL', int dinero = 50000, int edad = 28, int rank = 20}) {
   final l = availableLeagues.firstWhere((l) => l.acronym == acr);
   final m = Manager(name: 'P', currentFighter: _f(edad: edad)..rank = rank)
-    ..initGlobalFighters(generateDatabase())
+    ..initGlobalFighters(mundoDe())
     ..isProfessional = true
     ..firstLeagueOfferSent = true
     ..currentLeague = l
@@ -110,7 +111,7 @@ Manager _estado(int e) {
       return m;
     default: // amateur
       final m = Manager(name: 'P', currentFighter: _f(edad: 21))
-        ..initGlobalFighters(generateDatabase())
+        ..initGlobalFighters(mundoDe())
         ..money = 3000
         ..fatigue = 40.0
         ..currentLeague = availableLeagues.firstWhere((l) => l.acronym == 'IMAF');

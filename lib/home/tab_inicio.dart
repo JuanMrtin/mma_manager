@@ -45,6 +45,11 @@ extension _TabInicio on _HomeScreenState {
                 _tiraPeleador(f),
                 TutorialAncla(AnclaTutorial.tuEstado, margen: kMargenDeTarjeta, child: _medidores()),
               ],
+              if (TarjetaDelEquipo.hayAlgo(m))
+                TarjetaDelEquipo(manager: m, alVolver: () {
+                  _recarga(() {});
+                  _autoSave();
+                }),
               if (m.currentLeagueOffer != null) TutorialAncla(AnclaTutorial.oferta, margen: kMargenDeTarjeta, child: _buildLeagueOfferCard()),
               if (_showMoneyAdCard) _buildMoneyAdCard(),
               if (m.currentOffer != null) _buildFightOfferCard(),
@@ -62,9 +67,15 @@ extension _TabInicio on _HomeScreenState {
                 const SizedBox.shrink()
               else if (m.fightsLeftOnContract > 0 && m.currentOffer == null) ...[
                 // Entrenando, cómo está cada uno va en su fila de «Esta semana».
-                if (!m.entrenando)
-                _notaEstado(Icons.hourglass_empty, t('waitingCall'),
-                    detalle: m.currentLeague == null
+                // Parado en casa no se espera ninguna llamada: lo dice su panel.
+                if (!m.entrenando && m.injuredWeeks <= 0 && (m.parado == null || m.parado!.lejos))
+                _notaEstado(m.mesesLejos > 0 ? Icons.terrain : (m.parado != null ? Icons.event_busy : Icons.hourglass_empty),
+                    m.mesesLejos > 0
+                        ? 'Estás en las montañas. Hasta que vuelvas no habrá peleas.'
+                        : (m.parado != null ? 'Hasta que vuelvas no habrá peleas.' : t('waitingCall')),
+                    detalle: m.mesesLejos > 0
+                        ? (m.mesesLejos == 1 ? 'Vuelves en un mes' : 'Vuelves en ${m.mesesLejos} meses')
+                        : m.currentLeague == null
                         ? null
                         // Dos trozos pegados: el segundo, traducido por su lado.
                         : '${m.currentLeague!.siglas} · ${traducir(m.fightsLeftOnContract == 1 ? 'queda 1 pelea de contrato' : 'quedan ${m.fightsLeftOnContract} peleas de contrato')}'),
@@ -552,6 +563,28 @@ extension _TabInicio on _HomeScreenState {
     return (cabecera: cabecera, cuenta: cuenta);
   }
 
+  /// Unos días sin entrenar por algo que decidiste (lib/consecuencias.dart).
+  Widget _panelDeLosDiasParado(Pausa p) {
+    final int dias = widget.manager.avancesParado * 2;
+    return PanelCard(
+      key: const Key('panelParado'),
+      etiqueta: p.porque,
+      icono: Icons.event_busy,
+      acento: AppColors.gold,
+      children: [
+        Tx('No entrenas hasta dentro de $dias días.', style: AppTheme.body(size: 13.5)),
+        const SizedBox(height: 12),
+        if (dias > 2) ...[
+          CtaButton(
+              key: const Key('saltarLosDiasParado'),
+              label: 'Pasar los $dias días', icon: Icons.fast_forward, onPressed: _saltarHastaElAlta),
+          const SizedBox(height: 8),
+        ],
+        GhostButton(label: 'Pasar 2 días', icon: Icons.today, onPressed: _restInjury),
+      ],
+    );
+  }
+
   /// Unos días de sparring con otro (lib/de_sparring.dart): esto y nada más.
   Widget _panelDeSparring(DiasDeSparring s) {
     final m = widget.manager;
@@ -708,6 +741,7 @@ extension _TabInicio on _HomeScreenState {
       );
     }
 
+    if (m.parado case final p?) return _panelDeLosDiasParado(p);
     if (m.deSparring case final s?) return _panelDeSparring(s);
 
     if (enCamp) {

@@ -21,6 +21,10 @@ import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
 
+/// Los de tu peso, que son los que cuentan aquí: hacer el mundo entero para cada
+/// una de las 500 carreras eran tres minutos.
+final List<Fighter> _deTuPeso = generateDatabase().where((f) => f.weightClass == 'Lightweight (155 lbs)').toList();
+
 Manager _conRecord(int w, int l, {int edad = 26}) {
   final f = Fighter(
     name: 'Yo', nickname: '', age: edad,
@@ -32,7 +36,7 @@ Manager _conRecord(int w, int l, {int edad = 26}) {
     ..wins = w
     ..losses = l;
   return Manager(name: 'P', currentFighter: f)
-    ..initGlobalFighters(generateDatabase())
+    ..initGlobalFighters(_deTuPeso)
     ..isProfessional = true;
 }
 

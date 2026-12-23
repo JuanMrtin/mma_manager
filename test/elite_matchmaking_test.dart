@@ -9,9 +9,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fighter.dart';
-import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
+
+import 'apoyo/mundo.dart';
 
 const _peso = 'Lightweight (155 lbs)';
 
@@ -28,7 +29,7 @@ Fighter _crack(int rank) => Fighter(
 Manager _en(String liga, int rank) {
   final l = availableLeagues.firstWhere((x) => x.acronym == liga);
   final m = Manager(name: 'P', currentFighter: _crack(rank))
-    ..initGlobalFighters(generateDatabase())
+    ..initGlobalFighters(mundoDe({_peso, 'Featherweight (145 lbs)', 'Welterweight (170 lbs)'}))
     ..isProfessional = true
     ..currentLeague = l
     ..fightsLeftOnContract = 200
@@ -45,6 +46,8 @@ Fighter? _siguienteRival(Manager m) {
   while (m.currentOffer == null && g++ < 400) {
     m.pendingEvent = null;
     m.injuredWeeks = 0;
+    // Una historia sin contestar vuelve a preguntar en cada avance.
+    m.historias.abiertas.clear();
     m.advanceWeek();
   }
   // Una superpelea es contra el campeón de otra promotora: no es lo que se

@@ -13,8 +13,10 @@ import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/azar.dart';
+import 'package:mma_manager/consecuencias.dart';
 import 'package:mma_manager/de_sparring.dart';
 import 'package:mma_manager/historias.dart';
+import 'package:mma_manager/tu_gente.dart';
 
 const _peso = 'Lightweight (155 lbs)';
 
@@ -27,6 +29,14 @@ Manager _nuevaCarrera() {
   )
     ..potentialCap = 92
     ..talent = 85;
+  // NIVEL: cuánto menos sabe que el de siempre (para carreras más modestas).
+  final int menos = int.parse(Platform.environment['NIVEL'] ?? '0');
+  yo
+    ..striking -= menos
+    ..grappling -= menos
+    ..submissions -= menos
+    ..takedownDefense -= menos
+    ..potentialCap -= menos ~/ 2;
   final liga = availableLeagues.firstWhere((l) => l.acronym == 'AFL');
   final m = Manager(name: 'P', currentFighter: yo)
     ..initGlobalFighters(generateDatabase())
@@ -88,12 +98,16 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
   final int anos = int.parse(Platform.environment['ANOS'] ?? '12');
   final int carreras = int.parse(Platform.environment['CARRERAS'] ?? '4');
+  // OPCION: siempre la misma (0 o 1), para comparar vidas opuestas.
+  final int? fijo = int.tryParse(Platform.environment['OPCION'] ?? '');
+  // Para medir por partes a la vez.
+  final int desde = int.parse(Platform.environment['DESDE'] ?? '1');
   test('cada cuánto salen', () {
     final Map<TipoDeHistoria, int> tipos = {for (final t in TipoDeHistoria.values) t: 0};
     int sucesos = 0, etapas = 0, total = 0;
     final List<int> porAno = [];
     final List<String> niveles = [];
-    for (int s = 1; s <= carreras; s++) {
+    for (int s = desde; s < desde + carreras; s++) {
       sembrarAzar(s);
       final rng = Random(s);
       final m = _nuevaCarrera();
@@ -101,13 +115,17 @@ void main() {
       int ano = m.year, deEsteAno = 0;
       final Set<Historia> vistas = {};
       Map<Historia, String> antes = {};
+      double ritmo = 0;
+      int pasos = 0;
       for (int paso = 0; paso < 6000 && !m.isRetired && m.year < inicio + anos; paso++) {
+        ritmo += m.ritmoDeMejora;
+        pasos++;
         for (final h in m.historias.abiertas) {
           if (vistas.add(h)) tipos[h.tipo] = tipos[h.tipo]! + 1;
         }
         if (m.pendingEvent != null) {
           antes = {for (final h in m.historias.abiertas) h: '${h.etapa} ${h.toca}'};
-          m.resolveEvent(optionA: rng.nextBool());
+          m.decidir(fijo ?? rng.nextInt(m.pendingEvent!.optionC == null ? 2 : 3));
           sucesos++;
           deEsteAno++;
           final ahora = {for (final h in m.historias.abiertas) h: '${h.etapa} ${h.toca}'};
@@ -148,11 +166,12 @@ void main() {
         }
       }
       final f = m.currentFighter;
-      niveles.add('${f.age} años ${((f.striking + f.grappling + f.submissions + f.takedownDefense + f.fightIq) / 5).toStringAsFixed(1)}');
+      niveles.add('${f.age} años ${((f.striking + f.grappling + f.submissions + f.takedownDefense + f.fightIq) / 5).toStringAsFixed(1)}'
+          ' (techo ${f.potentialCap}, movido ${[for (final t in m.consecuencias.techo) t.cuanto]}; ritmo medio ${(ritmo / pasos).toStringAsFixed(3)}; cerrados ${m.consecuencias.cerrados.length}); cariño ${m.carinoQueDejas}, títulos ${f.titleWins}: ${m.loQueQuedaDeTi}');
     }
     sembrarAzar(null);
     // ignore: avoid_print
-    print('nivel al acabar: ${niveles.join(' · ')}');
+    print('nivel al acabar: ${niveles.join('\n')}');
     // ignore: avoid_print
     print('$total años | sucesos al año ${(sucesos / total).toStringAsFixed(1)} (el que más, ${porAno.reduce(max)}) | '
         'de historias ${(etapas / total).toStringAsFixed(1)} | historias al año '

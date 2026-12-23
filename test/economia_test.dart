@@ -116,7 +116,10 @@ class _Ano {
   final String liga;
   final int dinero;
   final Map<String, int> cuentas;
-  _Ano(this.ano, this.liga, this.dinero, this.cuentas);
+
+  /// El prestigio de la mejor promotora en la que ha estado hasta hoy.
+  final int tope;
+  _Ano(this.ano, this.liga, this.dinero, this.cuentas, this.tope);
 }
 
 /// Una carrera de [anos] años. Devuelve las cuentas de cada año cerrado.
@@ -126,9 +129,11 @@ List<_Ano> _carrera(int semilla, int anos) {
   final int inicio = m.year;
   final List<_Ano> out = [];
   int anoVisto = m.year;
+  int tope = 0;
   for (int paso = 0; paso < 3000 && !m.isRetired && m.year < inicio + anos; paso++) {
     _decidir(m, rng);
     m.galaPendiente = null;
+    tope = max(tope, m.ligaDelJugador?.prestige ?? 0);
     final pelea = m.scheduledFight;
     if (pelea != null && m.weeksUntilFight() <= 0 && m.injuredWeeks <= 0) {
       _pelear(m, pelea);
@@ -142,7 +147,7 @@ List<_Ano> _carrera(int semilla, int anos) {
       m.trainSubSkills([kJab, kDerribo]);
     }
     if (m.year != anoVisto) {
-      out.add(_Ano(anoVisto, m.ligaDelJugador?.acronym ?? '-', m.money, Map.of(m.cuentasAnoPasado)));
+      out.add(_Ano(anoVisto, m.ligaDelJugador?.acronym ?? '-', m.money, Map.of(m.cuentasAnoPasado), tope));
       anoVisto = m.year;
     }
   }
@@ -170,8 +175,8 @@ void main() {
       }
       // Empieza con 10.000. Antes acababa el segundo año con 46.000-101.000.
       // Solo si no ha salido de las regionales: arriba ya se cobra de verdad.
-      final bool regional = anos.every((a) =>
-          (availableLeagues.where((l) => l.acronym == a.liga).firstOrNull?.prestige ?? 0) < 40);
+      // La liga del 31 de diciembre no basta: se puede acabar el año sin contrato.
+      final bool regional = anos.every((a) => a.tope < 40);
       if (regional) expect(anos.last.dinero, lessThan(25000), reason: 'semilla $semilla');
     }
   }, timeout: const Timeout(Duration(minutes: 3)));

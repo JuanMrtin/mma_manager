@@ -15,6 +15,9 @@ extension _Tarjetas on _HomeScreenState {
     required VoidCallback onA,
     String? opcionB,
     VoidCallback? onB,
+    String? opcionC,
+    VoidCallback? onC,
+    bool iguales = false,
     Color acento = AppColors.gold,
   }) {
     return PanelCard(
@@ -26,10 +29,17 @@ extension _Tarjetas on _HomeScreenState {
         const SizedBox(height: 6),
         Tx(NameOverrides.textoVisible(descripcion), style: AppTheme.body(size: 13, height: 1.45)),
         const SizedBox(height: 14),
-        CtaButton(label: opcionA, height: 46, color: acento, onColor: AppColors.bg, onPressed: onA),
+        if (iguales)
+          GhostButton(label: opcionA, onPressed: onA)
+        else
+          CtaButton(label: opcionA, height: 46, color: acento, onColor: AppColors.bg, onPressed: onA),
         if (opcionB != null) ...[
           const SizedBox(height: 8),
           GhostButton(label: opcionB, onPressed: onB),
+        ],
+        if (opcionC != null) ...[
+          const SizedBox(height: 8),
+          GhostButton(label: opcionC, onPressed: onC),
         ],
       ],
     );

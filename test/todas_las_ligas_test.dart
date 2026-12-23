@@ -14,6 +14,8 @@ import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/world_sim.dart';
 
+import 'apoyo/mundo.dart';
+
 const _lw = 'Lightweight (155 lbs)';
 const _ww = 'Welterweight (170 lbs)';
 
@@ -33,7 +35,7 @@ Manager _en(League l, {int rank = 99, String peso = _lw, int nivel = 80}) {
     ..wins = 12
     ..losses = 2;
   final m = Manager(name: 'P', currentFighter: yo)
-    ..initGlobalFighters(generateDatabase())
+    ..initGlobalFighters(mundoDe({_lw, _ww}))
     ..isProfessional = true
     ..firstLeagueOfferSent = true
     ..currentLeague = l

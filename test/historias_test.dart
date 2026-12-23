@@ -285,6 +285,9 @@ void main() {
 
   group('un solo reloj', () {
     test('en los negocios el mundo se mueve como en el gimnasio', () async {
+      // Con mala suerte, en cuatro años no se mueve ninguna promotora.
+      sembrarAzar(5);
+      addTearDown(() => sembrarAzar(null));
       final m = await _abrir('retirado');
       expect(m.isRetired, isTrue);
       final int videos = m.tubo.videos.isEmpty ? -1 : m.tubo.videos.first.dia;

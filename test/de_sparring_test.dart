@@ -82,10 +82,14 @@ void main() {
     final m = await _abrir();
     final Fighter r = _otro(m);
     final Map<Ritmo, List<double>> x = {};
+    sembrarAzar(3);
     for (final ritmo in Ritmo.values) {
       double puntos = 0, fatiga = 0, lesiones = 0;
       for (int i = 0; i < 160; i++) {
-        final Map<String, int> suyas = {...m.currentFighter.subSkills};
+        // Desde abajo se mejora a menudo: con sus habilidades de verdad eran diez
+        // puntos en total, y ganaba uno u otro según la suerte.
+        final Map<String, int> suyas = {for (final k in m.currentFighter.subSkills.keys) k: 60};
+        m.currentFighter.subSkills = {...suyas};
         m
           ..scheduledFight = null
           ..currentOffer = null

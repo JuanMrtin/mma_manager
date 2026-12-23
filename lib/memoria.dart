@@ -6,14 +6,17 @@ import 'dart:math';
 import 'archivo.dart';
 import 'caracter.dart';
 import 'catalogo.dart';
+import 'tu_gente.dart';
 import 'equipo_tecnico.dart';
 import 'fighter.dart';
 import 'league.dart';
+import 'fuera_de_casa.dart';
 import 'manager.dart';
 import 'premios.dart';
 import 'realismo_config.dart';
 import 'relaciones.dart';
 import 'shop.dart';
+import 'tecnicos_de_la_partida.dart';
 import 'world_sim.dart';
 
 /// Desde este prestigio, un cinturón es historia del deporte.
@@ -56,7 +59,9 @@ extension MemoriaDelMundo on Manager {
     final String? enActivo = persona(id)?.name ?? archivo.fichas[id]?.nombre;
     if (enActivo != null) return enActivo;
     final String? clave = personas.claveDelCatalogo(id);
-    return clave == null ? '' : nombreDeLaClave(clave);
+    return clave == null
+        ? ''
+        : tecnicos.fichas[clave]?.nombre ?? casa.porClave(clave)?.nombre ?? nombreDeLaClave(clave);
   }
 
   /// El número de alguien por su nombre: del mundo, de los que se recuerdan o de
@@ -70,7 +75,7 @@ extension MemoriaDelMundo on Manager {
     for (final e in archivo.fichas.entries) {
       if (e.value.nombre == nombre) return e.key;
     }
-    final String clave = claveDelNombre(nombre);
+    final String clave = tecnicos.porNombre(nombre)?.clave ?? claveDelNombre(nombre);
     return clave == nombre ? 0 : personas.delCatalogo(clave);
   }
 
@@ -228,6 +233,7 @@ extension MemoriaDelMundo on Manager {
       for (final c in playerGym?.coaches ?? const []) c.clave as String,
       if (agentContract != null) agentContract!.agent.clave,
       if (!isRetired && currentGym != null) currentGym!.clave,
+      ?entrenadorPrincipal?.clave,
       if (!isRetired && currentLeague != null) 'liga.${currentLeague!.acronym}',
       if (entrenando) 'pupilo.${idDe(currentFighter)}',
     };
@@ -248,6 +254,8 @@ extension MemoriaDelMundo on Manager {
   /// cuarenta sitios donde cambia tu equipo: mirándolo aquí no se escapa
   /// ninguno.
   void mirarTuGente() {
+    // Medio año fuera no es dejar a nadie: te esperan.
+    if (fuera != null) return;
     final Set<String> ahora = _tuGenteAhora;
     final Set<String>? antes = tuGente;
     tuGente = ahora;
@@ -257,7 +265,7 @@ extension MemoriaDelMundo on Manager {
       _cambioEnTuGente(x, true);
     }
     // Al colgar los guantes se deja todo a la vez: ya lo cuenta la retirada.
-    const alRetirarte = {'tecnico', 'personal', 'esquina', 'agente', 'gimnasio', 'liga'};
+    const alRetirarte = {'entrenador', 'tecnico', 'personal', 'esquina', 'agente', 'gimnasio', 'liga'};
     for (final x in antes.difference(ahora)) {
       if (isRetired && alRetirarte.contains(x.split('.').first)) continue;
       _cambioEnTuGente(x, false);
@@ -267,7 +275,8 @@ extension MemoriaDelMundo on Manager {
   void _cambioEnTuGente(String x, bool llega) {
     final int p = x.indexOf('.');
     final String que = x.substring(0, p), cual = x.substring(p + 1);
-    final int? id = int.tryParse(cual);
+    // «entrenador.3» es su clave, no la persona número 3.
+    final int? id = que == 'entrenador' ? null : int.tryParse(cual);
     if (que == 'gimnasio') {
       if (llega) recordar(TipoDeHecho.gimnasio, quien: [tuId], importancia: 3, datos: {'que': x});
       return;
@@ -279,6 +288,7 @@ extension MemoriaDelMundo on Manager {
       }
       return;
     }
+    if (que == 'entrenador' && !llega) leDejasteAtras(x);
     recordar(llega ? TipoDeHecho.juntos : TipoDeHecho.separados,
         quien: [tuId, id ?? personas.delCatalogo(x)], importancia: 3, datos: {'que': que});
   }
@@ -296,11 +306,20 @@ extension MemoriaDelMundo on Manager {
   /// nació: nadie cambia.
   Personalidad personalidad(int id) {
     final Fighter? f = persona(id);
+    // Los tuyos nacen de su propia semilla (lib/cercanos.dart).
+    final suyo = f == null ? cercano(id) : null;
+    if (suyo != null) {
+      return personalidadDe(personalidadBase(suyo.semilla), id: id, edad: suyo.edad(year), vivido: _conRelaciones ? archivo.de(id) : const []);
+    }
     final String nombre = nombreDeId(id);
     final bool delEquipo = f == null && personas.claveDelCatalogo(id) != null && id != tuId;
     final Personalidad base = personalidadBase(id,
         disciplina: f?.discipline, carisma: f?.charisma, caracter: delEquipo ? caracterDelMiembro(nombre) : null);
-    return _conRelaciones ? personalidadDe(base, id: id, edad: f?.age ?? 0, vivido: archivo.de(id)) : base;
+    final Personalidad hoy = _conRelaciones ? personalidadDe(base, id: id, edad: f?.age ?? 0, vivido: archivo.de(id)) : base;
+    // Tú eres, además, lo que decides.
+    return id != tuId || casa.manera.isEmpty
+        ? hoy
+        : Personalidad({for (final r in Rasgo.values) r: (hoy[r] + (casa.manera[r] ?? 0)).clamp(1, 99)});
   }
 
   /// Lo que [de] siente por [a]. Donde el juego ya llevaba una cifra (la lealtad
@@ -313,6 +332,8 @@ extension MemoriaDelMundo on Manager {
     if (de != tu && a != tu) return r;
     final String otro = nombreDeId(de == tu ? a : de);
     final int? lealtad = de == tu ? null : equipoTecnico[otro]?.lealtad;
+    final int? cerca = cercano(de == tu ? a : de)?.cerca;
+    if (cerca != null) return r.con(afecto: cerca, confianza: cerca);
     final int calor = calorDeRivalidad[otro] ?? 0;
     return r.con(confianza: lealtad, rivalidad: max(calor, r.rivalidad));
   }
@@ -327,7 +348,7 @@ extension MemoriaDelMundo on Manager {
       final int p = x.indexOf('.');
       final String que = x.substring(0, p);
       if (que == 'gimnasio' || que == 'liga') continue;
-      r.add(int.tryParse(x.substring(p + 1)) ?? personas.delCatalogo(x));
+      r.add((que == 'entrenador' ? null : int.tryParse(x.substring(p + 1))) ?? personas.delCatalogo(x));
     }
     for (final n in {
       ...companeros,
@@ -372,7 +393,7 @@ extension MemoriaDelMundo on Manager {
   }
 
   /// Lo que quiere ahora mismo.
-  Meta metaDe(int id) => metas[id]?.meta ?? elegirMeta(situacionDe(id), personalidad(id), id: id);
+  Meta metaDe(int id) => (id == tuId ? casa.meta : null) ?? metas[id]?.meta ?? elegirMeta(situacionDe(id), personalidad(id), id: id);
 
   /// El mes de la gente: quién cambia de meta. Queda apuntado con lo último que
   /// le pasó, que es por lo que suele cambiar.
@@ -437,11 +458,19 @@ extension MemoriaDelMundo on Manager {
       case TipoDeHecho.juntos:
         return 'Empezasteis a trabajar juntos';
       case TipoDeHecho.separados:
-        return 'Cada uno siguió por su lado';
+        return switch (h.datos['fin']) {
+          'seVaBien' => 'Se fue, y os despedisteis bien',
+          'seVaMal' => 'Se fue dando un portazo',
+          'traicion' => 'Se fue después de decirte que se quedaba',
+          'leEchas' => 'Le pediste que se fuera',
+          _ => 'Cada uno siguió por su lado',
+        };
       case TipoDeHecho.ayuda:
+        if (h.datos['que'] == 'seQuedo') return 'Le llamaron de otro sitio y se quedó contigo';
         return h.quien.first == el ? 'Te echó una mano' : 'Le echaste una mano';
       case TipoDeHecho.desplante:
         if (h.datos['que'] == 'companero') return 'Dejasteis de ser compañeros para pelear';
+        if (h.datos['que'] == 'promesa') return 'No cumpliste lo que le prometiste';
         return h.quien.first == el ? 'Te dejó de lado' : 'Le dejaste de lado';
       case TipoDeHecho.provocacion:
         return h.quien.first == el ? 'Habló mal de ti' : 'Le provocaste en público';
@@ -449,6 +478,8 @@ extension MemoriaDelMundo on Manager {
         return h.quien.first == el ? 'Te mostró respeto' : 'Le mostraste respeto';
       case TipoDeHecho.reencuentro:
         return 'Os volvisteis a encontrar';
+      case TipoDeHecho.vida:
+        return h.datos['que'] == 'adios' ? 'Se fue' : '';
       default:
         return '';
     }

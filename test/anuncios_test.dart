@@ -403,6 +403,12 @@ void main() {
         for (int k = 0; k < 6; k++) {
           await t.pump(const Duration(milliseconds: 150));
         }
+        // Al pasar el mes puede salir una decisión: se contesta y se sigue.
+        for (int k = 0; k < 12 && find.byType(Dialog).evaluate().isNotEmpty; k++) {
+          final boton = find.descendant(of: find.byType(Dialog), matching: find.byWidgetPredicate((w) => w is CtaButton || w is GhostButton));
+          if (boton.evaluate().isNotEmpty) await t.tap(boton.first, warnIfMissed: false);
+          await t.pump(const Duration(milliseconds: 400));
+        }
         expect(a.pausasVividas, i);
       }
       expect(kPausasSinAnuncios, 2);

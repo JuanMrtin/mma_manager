@@ -55,7 +55,13 @@ double _rate(Manager m, List<String> keys, int level, String Function() run) {
 
 double _injuryRate(Manager m, {required double fatigue, int muestras = _samples}) {
   int hurt = 0;
+  final staff = m.currentStaff;
   for (int i = 0; i < muestras; i++) {
+    // Son años de sesiones: al fisio también le llegan ofertas, y se puede ir.
+    m.currentStaff = staff;
+    m.tecnicos
+      ..oferta = null
+      ..acabo = null;
     m.fatigue = fatigue;
     m.injuredWeeks = 0;
     m.scheduledFight = null;

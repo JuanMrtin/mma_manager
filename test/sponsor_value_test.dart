@@ -6,10 +6,11 @@
 // nueva. Una estrella recibía la panadería del barrio o nada.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/fighter.dart';
-import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/shop.dart';
+
+import 'apoyo/mundo.dart';
 
 Fighter _f({int rank = 99, int wins = 0, int seguidores = 1000}) => Fighter(
       name: 'Yo', nickname: '', age: 29, weightClass: 'Lightweight (155 lbs)',
@@ -25,7 +26,7 @@ Fighter _f({int rank = 99, int wins = 0, int seguidores = 1000}) => Fighter(
 Manager _m(Fighter f, String liga) {
   final l = availableLeagues.firstWhere((x) => x.acronym == liga);
   final m = Manager(name: 'P', currentFighter: f)
-    ..initGlobalFighters(generateDatabase())
+    ..initGlobalFighters(mundoDe())
     ..isProfessional = true
     ..currentLeague = l
     ..fightsLeftOnContract = 99
@@ -45,6 +46,9 @@ List<int> _ofertas(Manager m, int n) {
     m.currentOffer = null;
     m.scheduledFight = null;
     m.injuredWeeks = 0;
+    // Una historia a la que no se contesta vuelve a preguntar en cada avance, y
+    // aquí se tira todo lo que no sea un patrocinio.
+    m.historias.abiertas.clear();
     m.advanceWeek();
     final ev = m.pendingEvent;
     if (ev != null && ev.title == 'OFERTA DE PATROCINIO') {
@@ -103,8 +107,14 @@ void main() {
     int g = 0;
     while (m.pendingEvent?.title != 'OFERTA DE PATROCINIO' && g++ < 3000) {
       m.pendingEvent = null;
+      // Una historia sin contestar vuelve a preguntar en cada avance.
+      m.historias.abiertas.clear();
       m.currentOffer = null;
       m.scheduledFight = null;
+      // Con alguien de tu equipo esperando respuesta no pasan los días.
+      m.tecnicos
+        ..oferta = null
+        ..acabo = null;
       m.advanceWeek();
     }
     final ev = m.pendingEvent;

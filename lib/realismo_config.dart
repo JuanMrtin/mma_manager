@@ -28,6 +28,7 @@ enum Sistema {
 /// Los que hoy obedecen a la configuración. Crece fase a fase.
 const Set<Sistema> kEnUso = {
   Sistema.organizaciones, Sistema.acontecimientos, Sistema.escandalos, Sistema.archivo, Sistema.relaciones,
+  Sistema.equipoTecnico, Sistema.vida, Sistema.agenda,
 };
 
 enum Profundidad { simple, completa }

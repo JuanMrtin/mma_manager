@@ -25,7 +25,7 @@ String? _deV9(List<String> orden, Object? i) => i is int && i >= 0 && i < orden.
 /// si no tenía o ya no existe.
 Gym? gimnasioGuardado(Object? clave, Object? puestoV9) {
   final Object? c = clave ?? _deV9(kGimnasiosV9, puestoV9);
-  return availableGyms.where((g) => g.clave == c).firstOrNull;
+  return c == kEscuelaDeLasMontanas.clave ? kEscuelaDeLasMontanas : availableGyms.where((g) => g.clave == c).firstOrNull;
 }
 
 Cornerman esquinaGuardada(Object? clave, Object? puestoV9) {

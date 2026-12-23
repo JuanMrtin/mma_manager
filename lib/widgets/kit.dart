@@ -2264,10 +2264,11 @@ class ChipCinta extends StatelessWidget {
               const SizedBox(width: 5),
             ],
             Flexible(
-              child: Tx(texto,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.display(size: 13, color: tinta, spacing: 0.5)),
+              // Si no cabe, un punto más pequeño antes que cortado.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Tx(texto, maxLines: 1, style: AppTheme.display(size: 13, color: tinta, spacing: 0.5)),
+              ),
             ),
             if (cifra != null) ...[
               const SizedBox(width: 6),

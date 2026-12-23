@@ -249,6 +249,8 @@ días sin entrenar lo tuyo, con cansancio y riesgo de lesión (`lib/de_sparring.
 
 ### Fase 3. Primer escenario completo: a tu entrenador le hacen una oferta
 
+**Hecha (22-12-2026).** `lib/tecnico*.dart` y `lib/oferta*.dart`; lo medido, al final de `DATABASE_AUDIT.md`.
+
 **Objetivo.** Un caso pequeño que atraviese todo (§21): personalidad → oferta → decisión → consecuencias → historia.
 
 | | |
@@ -261,6 +263,9 @@ días sin entrenar lo tuyo, con cansancio y riesgo de lesión (`lib/de_sparring.
 | **Terminado** | Se juega de principio a fin en los tres idiomas. **Aquí conviene que lo pruebes antes de seguir** |
 
 ### Fase 4. Vida, personalidad y decisiones
+
+**Hecha (22-12-2026).** `lib/cercanos.dart`, `lib/tu_gente.dart`, `lib/tu_tiempo.dart`, `lib/reputaciones.dart`,
+`lib/historias_de_casa.dart` y `lib/mi_vida_screen.dart`; lo medido, al final de `DATABASE_AUDIT.md`.
 
 | | |
 |---|---|
@@ -286,6 +291,14 @@ Reglas: ninguna opción es la buena evidente; lo que se gana y lo que se pierde 
 cabeza, dinero, gente); una parte llega meses o años después y se puede consultar por qué; nadie traiciona sin un motivo
 que estuviera a la vista; el nivel que se gana o se pierde así tiene tope al año. Ni apuestas ni sustancias, y ninguna
 persona real en una traición o un escándalo inventado sobre su vida.
+
+**Adelantadas (22-12-2026, petición del dueño).** Las 54 que te hacen mejor o peor ya están, incluidas las traiciones de
+la 5A y la 5B, con `lib/consecuencias.dart` (techo, ritmo, gimnasios, bajas, pagos, días sin entrenar) y el medio año en
+las montañas. En esas fases queda lo demás: la plantilla y el dinero de los gimnasios, el potencial de los NPC con causa y
+los representantes.
+
+**Las 50 del dueño (23-12-2026).** También hechas: `lib/historias_de_la_carrera.dart` y `_dos.dart`. **La Fase 4 está
+cerrada.** El dueño pidió parar aquí y avisarle antes de empezar la 5.
 
 ### Fase 5. Ecosistema MMA
 

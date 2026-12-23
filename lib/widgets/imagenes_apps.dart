@@ -43,7 +43,13 @@ String rutaDeEscena(Escena escena, Object clave) {
 }
 
 /// Nombres de mujer que no acaban en a.
-const Set<String> _kNombresDeMujerSinA = {'beatriz', 'carmen', 'raquel', 'isabel', 'pilar', 'ines', 'bea', 'mercedes', 'rocio'};
+const Set<String> _kNombresDeMujerSinA = {'beatriz', 'carmen', 'raquel', 'isabel', 'pilar', 'ines', 'bea', 'mercedes', 'rocio',
+  'amparo', 'remedios', 'asuncion', 'marisol', 'ivonne', 'keiko', 'meilin', 'anong', 'malee', 'harumi', 'siriporn', 'deborah',
+  'maxine', 'harriet', 'colette', 'maureen', 'shirley', //
+};
+
+/// Y de hombre que sí.
+const Set<String> _kNombresDeHombreConA = {'tetsuya', 'kazuya', 'joshua', 'luca', 'borja'};
 
 /// Si un nombre es de mujer, por el primero (en español y portugués casi
 /// siempre acaban en a). Para elegir el retrato; si falla, sale otro retrato.
@@ -51,9 +57,9 @@ bool pareceDeMujer(String nombre) {
   final String primero =
       nombre.split(RegExp(r'[^\p{L}]', unicode: true)).firstWhere((w) => w.length > 1, orElse: () => '').toLowerCase();
   // Sin tildes: «Inés» es «ines».
-  final String llano = primero.replaceAll('é', 'e').replaceAll('í', 'i');
+  final String llano = primero.replaceAll('é', 'e').replaceAll('í', 'i').replaceAll('ó', 'o');
   if (primero.isEmpty) return false;
-  return _kNombresDeMujerSinA.contains(llano) || (primero.endsWith('a') && primero.length > 2);
+  return _kNombresDeMujerSinA.contains(llano) || (primero.endsWith('a') && primero.length > 2 && !_kNombresDeHombreConA.contains(llano));
 }
 
 /// El retrato de quien no pelea (periodistas, cuentas, quien comenta).

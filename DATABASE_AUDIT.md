@@ -7656,3 +7656,63 @@ charla ante las cámaras no salió ninguna vez: pide una rivalidad con calor, y 
 El tope era un 25 %. Para no pasarse, los títulos de las ligas pequeñas y los fichajes menores se olvidan (el reinado
 queda siempre en la historia de su cinturón) y el archivo no lleva copia. El avance sigue en 5-8 ms; guardar, de unos
 250 a unos 330 ms al año 30.
+
+## Realismo, fase 3: a los tuyos les hacen ofertas (22-12-2026)
+
+Quien te entrena es una persona (`lib/tecnico.dart`): de dónde viene, lo que lleva encima, cómo habla, lo que enseña y lo
+que suena, que no van juntos. A él y a cualquiera de tu equipo (staff, técnicos de tu gimnasio, esquina) se lo pueden
+querer llevar por una causa de verdad, y se habla frase a frase. Subirle el sueldo ayuda, pero a veces se va igual.
+
+- **Mil historias** (`test/tecnicos_mil_historias_test.dart`): 966 distintas, los 16 motivos, los 11 finales y 19 giros;
+  con una subida sobre la mesa se van igual 132 de 284.
+- **Cada cuánto** (`tool/sim/tecnicos_sim_test.dart`, 48 años): una cada 2,2-2,7 años. El motivo que ya salió pesa mucho
+  menos la vez siguiente.
+- **Los sueldos, una sola cifra:** cada uno cobra lo suyo y se lee en un único sitio. Antes, el Banco, el selector de
+  staff y el coste del gimnasio enseñaban el sueldo sin la subida, y el Banco no contaba ni médicos ni ayudantes.
+- **La esquina no cobraba:** su precio por pelea se enseñaba, pero no se descontaba. Ahora sí, en cada pelea.
+- **Fallo de la memoria corregido:** la clave `entrenador.1` se leía como la persona número 1 (tú).
+
+**Más rápido:** en cada avance se montaba el mundo entero de los vídeos para un tuit y todos los rankings antes de sortear
+si había pelea. Un año de entrenamiento gastaba en eso unos 180 de 480 ms (modo de pruebas).
+
+## Realismo, fase 4: tu vida y lo que decides (22-12-2026)
+
+Los tuyos son personas (`lib/cercanos.dart`), el mes tiene catorce tardes (`lib/tu_tiempo.dart`), cada uno te mira a su
+manera (`lib/reputaciones.dart`) y hay dieciséis historias de casa (`lib/historias_de_casa.dart`), de dos a tres etapas.
+
+- **Cada cuánto** (`tool/sim/historias_sim_test.dart`, 2 carreras de 10 años): 4,2 historias al año (eran 2,8) y 26,1
+  sucesos en total (eran 24,6). Nivel a los 32 años, 88,3 de media; en la fase 2 eran 88,7.
+- **Decidir lo contrario** (`test/vidas_distintas_test.dart`): dos carreras de seis años con la misma semilla y las
+  respuestas opuestas acaban con otra manera de ser. Ninguna historia se repite antes de su enfriamiento.
+- **Quien te vende a la prensa** tenía de qué: con alguien muy cercano pasa mucho menos que con quien quedó resentido, y
+  ni ese lo hace siempre. Preguntar antes de romper sirve de algo.
+- **El reparto de tardes de siempre no da ni quita**: solo mueve lo cerca que estáis. En campamento queda siempre una
+  tarde suelta para ir a ver a alguien.
+- **Los negocios no enseñaban los sucesos**: `despues_screen.dart` no miraba `pendingEvent`. Ahora salen al pasar el mes.
+
+### Las decisiones que te hacen mejor o peor (22-12-2026)
+
+54 más (`lib/historias_del_oficio.dart`, `lib/historias_del_camino.dart`) y las nueve de las montañas: 80 en total con las
+de antes. Mueven el techo y el ritmo de mejora, y lo que dejan lo respeta toda la partida (`lib/consecuencias.dart`).
+
+- **Repaso de las 80, una a una.** Las cuentas y la gente ya cumplían; fallaban los tiempos y las ausencias. Ahora un
+  rodaje, una mudanza o un luto son días sin entrenar y retrasan la pelea; quien se lesiona falta y vuelve; una residencia
+  o un cuidador se pagan cada mes, hasta el final; si te mudas, el gimnasio de antes queda lejos.
+- **Cada cuánto** (6 carreras de 10 años): 6,3-6,6 historias al año (eran 4,2) y 28-30 sucesos en total (eran 26,1). En una
+  carrera casi ninguna se repite.
+- **No regalan nivel:** a los 32 años, 86,8-89,2 (antes, 88,3). El techo acaba entre 1 punto menos y 5 más.
+- **El ritmo se nota:** en 1.500 sesiones iguales, 2.067 puntos a buen ritmo, 1.784 normal y 1.527 estancado.
+
+### Las 50 del dueño: decisiones de carrera (23-12-2026)
+
+41 historias nuevas y nueve que ya estaban y ganan una tercera opción (`lib/historias_de_la_carrera*.dart`).
+
+- **Todas se cumplen, comprobado frase a frase.** `loQueNoSeCumple` lee lo que dice cada respuesta y mira la partida:
+  si se jubila, la esquina está vacía y no vuelve; si es un año fuera, no entrenas en casa ni ves a los tuyos; si es una
+  sola marca, no llegan otras. Unas veinte frases iban más lejos que la partida y se corrigieron.
+- **Cada una en su situación.** Las que piden un momento raro no salían casi nunca: ahora van delante cuando toca. En
+  nueve carreras de 16 años, el título con la rodilla rota sale siete veces; antes, ninguna en seis de diez.
+- **Cada cuánto:** 6,1-6,8 historias al año y 28-30 sucesos, como antes de meterlas.
+- **No regalan nivel:** a los 35 años, 90-92 el peleador bueno, 83-87 el mediano y 80 el modesto.
+- **Vidas distintas:** eligiendo siempre lo primero, dos títulos y cariño normal; siempre lo segundo, uno o ninguno y
+  casi nadie que pregunte por ti (`OPCION=0` y `OPCION=1` en `tool/sim/historias_sim_test.dart`).

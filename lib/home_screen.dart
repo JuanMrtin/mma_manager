@@ -2,8 +2,11 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderSliverFixedExtentBoxAdaptor;
 import 'de_sparring.dart';
+import 'mi_vida_screen.dart';
+import 'tu_gente.dart';
 import 'random_events.dart' show enDolares;
 import 'azar.dart';
+import 'consecuencias.dart';
 import 'manager.dart';
 import 'mesa_negociacion.dart';
 import 'negociacion.dart';
@@ -16,6 +19,7 @@ import 'estudio.dart';
 import 'firma.dart';
 import 'nemesis.dart';
 import 'grappling.dart';
+import 'fuera_de_casa.dart';
 import 'gym.dart';
 import 'league.dart';
 import 'agent.dart';
@@ -85,6 +89,9 @@ import 'memoria.dart';
 import 'widgets/desarrollo_ui.dart';
 import 'widgets/tu_gimnasio_ui.dart';
 import 'desarrollo.dart';
+import 'tecnicos_de_la_partida.dart';
+import 'tecnico_screen.dart';
+import 'realismo_config.dart';
 import 'grand_prix.dart';
 import 'reality.dart';
 import 'boxeo.dart';
@@ -384,7 +391,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // anula al cargar). No asignar aquí uno de alquiler: advanceWeek() cobra
     // currentGym Y playerGym, así que pagarías las dos cuotas.
     if (widget.manager.currentGym == null && widget.manager.playerGym == null) {
-      widget.manager.currentGym = starterGym;
+      widget.manager.currentGym =
+          widget.manager.estaCerrado(starterGym) ? widget.manager.gimnasiosAbiertos.first : starterGym;
     }
 
     // Entrenando, el principal tiene siempre su plan de la semana.
@@ -989,12 +997,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         );
         if (nemesis != null) avisos.add(nemesis);
       }
+      // Lo que hiciste al ver al rival lesionado.
+      if (!isKots && !exhibicion && resultEngine.anteLaLesion != 0) {
+        avisos.add(m.trasVerleLesionado(opponent,
+            aprovechaste: resultEngine.anteLaLesion == 1, gano: resultEngine.wonBy(player) && !resultEngine.isDraw));
+      }
       // La letra pequeña de las marcas: primas, rebajas y la que se va.
       if (!isKots && !isAmateur && !exhibicion) {
         final bool gano = resultEngine.wonBy(player) && !resultEngine.isDraw;
         final String? marcas = m.primasDeMarcas(
             gano: gano, finalizo: gano && isFinishMethod(resultEngine.winMethod), empate: resultEngine.isDraw);
         if (marcas != null) avisos.add(marcas);
+        if (!resultEngine.isDraw && resultEngine.winMethod != 'NC') m.trasPelearContraSuPeleador(opponent, gano: gano);
       }
       // Lo que deja la pelea para el gimnasio, y los objetivos del año.
       if (!isKots) {
@@ -1296,6 +1310,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         // Lo que no se salta: una pelea de los tuyos, la noche de tu evento.
         if (m.algoDeHoy != null) break;
         if (m.pendingEvent != null) break;
+        if (m.elEquipoTeEspera) break;
         if (m.currentOffer != null || m.currentLeagueOffer != null) break;
         if (m.pendingSponsorOffer != null) break;
         if (m.pendingAgentOffer != null || m.pendingAgentRenewalOffer != null) break;
@@ -1335,10 +1350,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final m = widget.manager;
     if (_paraEnElMomentoClave()) return;
     final int antes = m.currentAbsWeek;
+    final bool parado = m.injuredWeeks <= 0 && m.parado != null;
     setState(() {
       for (int i = 0; i < 400; i++) {
-        if (m.injuredWeeks <= 0 && !m.suspendido) break;
+        if (m.injuredWeeks <= 0 && !m.suspendido && m.parado == null) break;
         if (m.isRetired || m.algoDeHoy != null || m.pendingEvent != null || m.galaPendiente != null) break;
+        if (m.elEquipoTeEspera) break;
         if (m.currentOffer != null || m.currentLeagueOffer != null || m.pendingSponsorOffer != null) break;
         if (m.pendingAgentOffer != null || m.pendingAgentRenewalOffer != null || m.clausulaPendiente) break;
         if (m.money <= -5000) break;
@@ -1347,8 +1364,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     });
     final int dias = (m.currentAbsWeek - antes) * 2;
     if (dias > 0) {
-      _avisarArriba(m.injuredWeeks <= 0 && !m.suspendido
-          ? 'Alta médica tras $dias días.'
+      _avisarArriba(m.injuredWeeks <= 0 && !m.suspendido && m.parado == null
+          ? (parado ? 'Vuelves a entrenar tras $dias días.' : 'Alta médica tras $dias días.')
           : 'Pasan $dias días y hay algo que mirar.');
     }
     _postActionChecks();
@@ -1638,15 +1655,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
   String _resultadoTitulo = '';
 
-  void _resolveEvent({required bool optionA}) {
+  void _resolveEvent(int opcion) {
     final m = widget.manager;
     final String titulo = m.pendingEvent?.title ?? '';
     // El montaje de entrenamiento (huevos.dart) arranca con su música.
-    if (optionA && m.pendingEvent?.epico == true) {
+    if (opcion == 0 && m.pendingEvent?.epico == true) {
       sfx(Sfx.levelUp);
       Haptics.hito();
     }
-    final String resultado = m.resolveEvent(optionA: optionA);
+    final String resultado = m.decidir(opcion);
     if (!mounted) return;
     setState(() {
       _resultadoTitulo = titulo;
@@ -1914,16 +1931,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // Hay eventos que no son una elección: el de campeón mundial amateur, por
     // ejemplo, trae las dos opciones con el MISMO texto y salían dos botones
     // idénticos uno encima de otro. Cuando ambas coinciden se pinta uno solo.
-    final bool esUnica = ev.optionA == ev.optionB;
+    final List<int> orden = ev.orden;
+    final bool esUnica = orden.length == 1;
     return _decisionCard(
       etiqueta: 'EVENTO',
       icono: Icons.campaign,
       titulo: ev.title,
       descripcion: ev.description,
-      opcionA: ev.optionA,
-      opcionB: esUnica ? null : ev.optionB,
-      onA: () => _resolveEvent(optionA: true),
-      onB: esUnica ? null : () => _resolveEvent(optionA: false),
+      // Los botones, iguales y sin orden fijo: ninguna es la buena.
+      iguales: !esUnica,
+      opcionA: ev.opcion(orden[0]),
+      opcionB: esUnica ? null : ev.opcion(orden[1]),
+      onA: () => _resolveEvent(orden[0]),
+      onB: esUnica ? null : () => _resolveEvent(orden[1]),
+      opcionC: orden.length > 2 ? ev.opcion(orden[2]) : null,
+      onC: orden.length > 2 ? () => _resolveEvent(orden[2]) : null,
     );
   }
 
@@ -2891,13 +2913,32 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Widget _buildGymDropdown() {
-    final rep = widget.manager.currentFighter.reputation;
-    final List<Gym> abiertos = availableGyms.where((g) => rep >= g.minReputation).toList();
+    final m = widget.manager;
+    // En las montañas no eliges gimnasio: estás allí.
+    if (m.mesesLejos > 0) {
+      return OctaCard(
+        key: const Key('entrenasLejos'),
+        child: Row(children: [
+          Icon(Icons.terrain, color: AppTheme.skin.ink, size: 22),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx(kEscuelaDeLasMontanas.name, style: AppTheme.body(size: 14, weight: FontWeight.w700)),
+              const SizedBox(height: 2),
+              Tx(m.mesesLejos == 1 ? 'Vuelves en un mes' : 'Vuelves en ${m.mesesLejos} meses',
+                  style: AppTheme.body(size: 12, color: AppColors.muted)),
+            ]),
+          ),
+        ]),
+      );
+    }
+    final List<Gym> abiertos = m.gimnasiosAbiertos;
+    final List<Gym> cerrados = [for (final g in availableGyms) if (!m.sePuedeEntrenarEn(g)) g];
     final Gym? cur = widget.manager.currentGym;
     final Gym valor = cur != null && abiertos.contains(cur)
         ? cur
         : (abiertos.isNotEmpty ? abiertos.first : availableGyms.first);
-    return SelectorDeOpcion<Gym>(
+    final selector = SelectorDeOpcion<Gym>(
       key: const Key('selectorGimnasio'),
       etiqueta: 'Gimnasio',
       icono: Icons.fitness_center,
@@ -2905,9 +2946,32 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       opciones: abiertos.isEmpty ? [valor] : abiertos,
       titulo: (g) => g.name,
       detalle: (g) => g.description,
-      precio: (g) => g.monthlyCost > 0 ? '${fmtDinero(g.monthlyCost)}/mes' : '',
-      alElegir: (g) => setState(() => widget.manager.currentGym = g),
+      precio: (g) => m.cuotaDe(g) > 0 ? '${fmtDinero(m.cuotaDe(g))}/mes' : 'Sin cuota',
+      alElegir: (g) => setState(() {
+        m.currentGym = g;
+        m.cerrarLaCharlaSiYaNoEsTuyo();
+      }),
     );
+    if (cerrados.isEmpty) return selector;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      selector,
+      for (final g in cerrados)
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Row(children: [
+            Icon(m.estaCerrado(g) ? Icons.lock : Icons.block, size: 14, color: AppColors.muted),
+            const SizedBox(width: 7),
+            Expanded(
+              child: Tx(m.estaCerrado(g)
+                      ? '${g.name}: cerró para siempre'
+                      : m.teVetan(g)
+                          ? '${g.name}: no te dejan entrar'
+                          : '${g.name}: queda a horas de tu casa',
+                  style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+            ),
+          ]),
+        ),
+    ]);
   }
 
   /// Tu academia, cuando ya la tienes: en oro, con lo que tiene dentro.
@@ -2946,7 +3010,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           dato('${gym.effectiveQualityMultiplier}x', 'CALIDAD'),
           dato('${gym.coaches.length}', 'COACHES'),
           dato('${gym.facilities.length}', 'EQUIPOS'),
-          dato(fmtDinero(gym.totalMonthlyCost), 'AL MES'),
+          dato(fmtDinero(widget.manager.costeDeTuGimnasio), 'AL MES'),
         ]),
         // Lo que atrae: cuánto y qué sparring da.
         if (widget.manager.entrenador == null) ...[
@@ -3121,7 +3185,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             dato('${gym.effectiveQualityMultiplier}x', 'Calidad'),
             dato('${gym.coaches.length}', 'Coaches'),
             dato('${gym.facilities.length}', 'Equipos'),
-            dato(fmtDinero(gym.totalMonthlyCost), 'Al mes'),
+            dato(fmtDinero(widget.manager.costeDeTuGimnasio), 'Al mes'),
           ]),
         ),
       ]),
@@ -3214,7 +3278,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 _estrellasDeCoach(coach.quality),
               ]),
             ])),
-            Text('${fmtDinero(coach.monthlySalary)}/${traducir('mes')}', style: AppTheme.stat(size: 12, color: AppColors.chalk)),
+            Tx(m.textoDeLaPaga(coach.name), style: AppTheme.stat(size: 12, color: AppColors.chalk)),
             IconButton(
               tooltip: traducir('Despedir'),
               icon: const Icon(Icons.person_remove, color: AppColors.danger, size: 18),
@@ -3340,7 +3404,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void _showHireCoachDialog(Manager m, {VoidCallback? onChanged}) {
     final rep = m.currentFighter.reputation;
     final eligible = availableCoaches.where((c) =>
-        rep >= c.minReputation && (m.playerGym?.coaches.every((e) => e.name != c.name) ?? true)).toList();
+        rep >= c.minReputation && !m.noVolveria(c.name) && (m.playerGym?.coaches.every((e) => e.name != c.name) ?? true)).toList();
     showDialog(context: context, builder: (ctx) => AlertDialog(
       title: Tx(t('hireCoach'), style: AppTheme.display(size: 20, color: AppColors.gold)),
       content: SizedBox(width: double.maxFinite,
@@ -3360,7 +3424,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     _estrellasDeCoach(c.quality),
                   ]),
                   detalle: c.description,
-                  precio: '${fmtDinero(c.monthlySalary)}/${traducir('mes')}',
+                  precio: traducir(m.textoDeLaPaga(c.name)),
                   boton: 'CONTRATAR',
                   alPulsar: () {
                     Navigator.pop(ctx);

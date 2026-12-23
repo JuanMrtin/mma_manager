@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fight_engine.dart';
 import 'package:mma_manager/fighter.dart';
+import 'package:mma_manager/lesion_pelea.dart';
 import 'package:mma_manager/main.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 
@@ -205,4 +206,59 @@ void main() {
     await t.pump(const Duration(milliseconds: 600));
     expect(find.byKey(const Key('momentoEnVideo')), findsNothing);
   });
+
+  // El rival se rompe algo y solo lo has visto tú: en el descanso decides.
+  for (final avisar in [true, false]) {
+    testWidgets('con el rival roto decides tú (${avisar ? 'pedir el médico' : 'ir a por ello'})', (t) async {
+      FightScreen.videosDeMomentos = true;
+      addTearDown(() => FightScreen.videosDeMomentos = false);
+      if (_capturas) await _fuentes();
+      t.view.physicalSize = const Size(360 * 3, 720 * 3);
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+      sembrarAzar(4);
+      addTearDown(() => sembrarAzar(null));
+      await t.pumpWidget(MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.theme,
+        builder: (_, hijo) => RepaintBoundary(key: _marco, child: hijo),
+        home: FightScreen(playerFighter: _f('Juan Tester', 70), opponentFighter: _f('Rival Tester', 72), momentosEnVideo: true),
+      ));
+      await t.pump(const Duration(milliseconds: 400));
+      await t.tap(find.text('QUE SUENE LA CAMPANA'));
+      await t.pump(const Duration(milliseconds: 200));
+      final FightEngine motor = (t.state(find.byType(FightScreen)) as dynamic).engine as FightEngine;
+      final Finder clave = find.byKey(Key(avisar ? 'pedirQueLoParen' : 'irAPorLaLesion'));
+      for (int i = 0; i < 80 && clave.evaluate().isEmpty && !motor.isFinished; i++) {
+        motor.lesionB ??= LesionDePelea(ZonaLesionPelea.rodilla, 1);
+        final sigue = find.byKey(const Key('resumenSiguiente'));
+        if (sigue.evaluate().isNotEmpty) {
+          await t.pump(const Duration(seconds: 5));
+          await t.tap(sigue);
+        } else if (find.text('SIGUIENTE MINUTO').evaluate().isNotEmpty) {
+          await t.tap(find.text('SIGUIENTE MINUTO'), warnIfMissed: false);
+        }
+        await t.pump();
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+        await t.pump(const Duration(milliseconds: 700));
+      }
+      expect(clave, findsOneWidget);
+      expect(t.takeException(), isNull);
+      await _captura(t, 'rival_roto');
+      await t.tap(clave);
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 600));
+      expect(motor.anteLaLesion, avisar ? 2 : 1);
+      expect(clave, findsNothing);
+      await _captura(t, 'rival_roto_${avisar ? 'medico' : 'a_por_ello'}');
+      // No vuelve a preguntar.
+      if (!motor.isFinished && find.text('SIGUIENTE MINUTO').evaluate().isNotEmpty) {
+        await t.tap(find.text('SIGUIENTE MINUTO'), warnIfMissed: false);
+        await t.pump(const Duration(milliseconds: 700));
+        expect(clave, findsNothing);
+      }
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 5));
+    });
+  }
 }

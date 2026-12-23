@@ -11,6 +11,7 @@ import 'cuenta.dart';
 import 'catalogo.dart';
 import 'clausulas.dart';
 import 'equipo_tecnico.dart';
+import 'tecnicos_de_la_partida.dart';
 import 'escenario.dart';
 import 'mercado.dart';
 import 'opciones_partida.dart';
@@ -18,6 +19,7 @@ import 'aspecto.dart';
 import 'fighter.dart';
 import 'fighter_database.dart' show generateDatabase;
 import 'buzon.dart';
+import 'consecuencias.dart';
 import 'manager.dart';
 import 'establo.dart';
 import 'entrenador_pro.dart';
@@ -38,6 +40,7 @@ import 'variador.dart';
 import 'videos.dart';
 import 'noche.dart';
 import 'hitos.dart';
+import 'cercanos.dart';
 import 'vida.dart';
 import 'campamento.dart';
 import 'nacional.dart';
@@ -1041,6 +1044,7 @@ class SaveGame {
     'calorDeRivalidad': m.calorDeRivalidad,
     if (m.segundaVida != null) 'segundaVida': m.segundaVida!.toJson(),
     'equipoTecnico': {for (final e in m.equipoTecnico.entries) claveDelNombre(e.key): e.value.toJson()},
+    'tecnicos': m.tecnicos.toJson(),
     'opciones': m.opciones.toJson(),
     'estadoDeLigas': {for (final e in m.estadoDeLigas.entries) e.key: e.value.toJson()},
     'movimientosMercado': [for (final x in m.movimientosDelMercado) x.toJson()],
@@ -1068,6 +1072,8 @@ class SaveGame {
     'hitos': [for (final h in m.hitos) h.toJson()],
     'fotosDelMes': [for (final f in m.fotosDelMes) f.toJson()],
     'vida': m.vida.toJson(),
+    'casa': m.casa.toJson(),
+    'consecuencias': m.consecuencias.toJson(),
     'rivalPedido': m.rivalPedido,
     'rivalMotivado': m.rivalMotivado,
     'cabezaEnCasa': m.cabezaEnCasa,
@@ -1567,6 +1573,7 @@ class SaveGame {
       for (final e in ((d['equipoTecnico'] as Map?) ?? const {}).entries)
         if (e.value is Map) nombreDeLaClave('${e.key}'): EstadoDelMiembro.fromJson(e.value as Map),
     };
+    m.tecnicos = TecnicosDePartida.fromJson(d['tecnicos']);
     m.ultimoTorneoDeGrappling = (d['ultimoTorneoGrappling'] as num?)?.toInt() ?? -99;
     // Las opciones: las partidas de antes, las de siempre (mercado encendido).
     m.opciones = OpcionesDePartida.fromJson(d['opciones']);
@@ -1605,6 +1612,8 @@ class SaveGame {
     m.hitos = [for (final h in (d['hitos'] as List? ?? const [])) ?Hito.fromJson(h)];
     m.fotosDelMes = [for (final f in (d['fotosDelMes'] as List? ?? const [])) ?FotoDelMes.fromJson(f)];
     m.vida = Vida.fromJson(d['vida']);
+    m.casa = TuGente.fromJson(d['casa']);
+    m.consecuencias = Consecuencias.fromJson(d['consecuencias']);
     m.rivalPedido = d['rivalPedido'] as String?;
     m.rivalMotivado = d['rivalMotivado'] == true;
     m.cabezaEnCasa = d['cabezaEnCasa'] == true;
@@ -1613,7 +1622,8 @@ class SaveGame {
     m.guiaEntrenadorVista = d['guiaEntrenador'] == true;
     m.duelosDeEntrenador = {
       for (final e in ((d['duelos'] as Map?) ?? const {}).entries)
-        '${e.key}': [for (final x in (e.value as List)) (x as num).toInt()],
+        // En diciembre de 2026 este entrenador cambió de nombre.
+        e.key == 'Carmen Ortega' ? 'Ramiro Ortega' : '${e.key}': [for (final x in (e.value as List)) (x as num).toInt()],
     };
     final int? campFuera = (d['campamentoFuera'] as num?)?.toInt();
     m.campamentoFuera = campFuera == null || campFuera < 0 || campFuera >= DestinoDeCampamento.values.length
@@ -1943,6 +1953,11 @@ class SaveGame {
       if (yo.masaMagraKg > tope) yo.masaMagraKg = tope;
     }
 
+    // Una partida de antes: quien te entrena ya estaba, no acaba de llegar.
+    if (d['tecnicos'] == null && m.tuGente != null) {
+      final String? clave = m.entrenadorPrincipal?.clave;
+      if (clave != null) m.tuGente!.add(clave);
+    }
     return m;
   }
 

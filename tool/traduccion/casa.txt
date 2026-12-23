@@ -1,0 +1,2570 @@
+# Los tuyos, tu tiempo, cómo te ven y las decisiones de casa (lib/cercanos.dart,
+# lib/historias_de_casa.dart, lib/mi_vida_screen.dart).
+
+ES: tu madre
+EN: your mother
+PT: sua mãe
+
+ES: tu padre
+EN: your father
+PT: seu pai
+
+ES: tu hermano
+EN: your brother
+PT: seu irmão
+
+ES: tu hermana
+EN: your sister
+PT: sua irmã
+
+ES: tu amigo de siempre
+EN: your oldest friend
+PT: seu amigo de sempre
+
+ES: quien te enseñó a dar el primer puñetazo
+EN: the person who taught you your first punch
+PT: quem te ensinou o primeiro soco
+
+ES: tu pareja
+EN: your partner
+PT: seu par
+
+ES: tu hijo
+EN: your child
+PT: seu filho
+
+ES: Conduce un taxi
+EN: Drives a taxi
+PT: Dirige um táxi
+
+ES: Trabaja en un hospital
+EN: Works in a hospital
+PT: Trabalha em um hospital
+
+ES: Da clases en un colegio
+EN: Teaches at a school
+PT: Dá aulas em uma escola
+
+ES: Trabaja en la obra
+EN: Works in construction
+PT: Trabalha em obras
+
+ES: Lleva una tienda pequeña
+EN: Runs a small shop
+PT: Tem uma loja pequena
+
+ES: Tiene las manos de un taller
+EN: Has a mechanic's hands
+PT: Tem mãos de oficina
+
+ES: Trabaja en una oficina
+EN: Works in an office
+PT: Trabalha em um escritório
+
+ES: Trabaja en una cocina
+EN: Works in a kitchen
+PT: Trabalha em uma cozinha
+
+ES: Reparte paquetes
+EN: Delivers parcels
+PT: Entrega encomendas
+
+ES: Ya no trabaja
+EN: No longer works
+PT: Já não trabalha
+
+ES: Busca trabajo
+EN: Looking for work
+PT: Procura trabalho
+
+ES: Estudia
+EN: Still studying
+PT: Estuda
+
+ES: Lleva un gimnasio de barrio
+EN: Runs a neighbourhood gym
+PT: Tem uma academia de bairro
+
+ES: Ya no está
+EN: No longer with us
+PT: Já não está aqui
+
+ES: Aquello se acabó
+EN: That's over now
+PT: Aquilo acabou
+
+ES: Uña y carne
+EN: Thick as thieves
+PT: Unha e carne
+
+ES: Estáis bien
+EN: You're on good terms
+PT: Vocês estão bem
+
+ES: Os veis menos de lo que deberíais
+EN: You see each other less than you should
+PT: Vocês se veem menos do que deveriam
+
+ES: Os habéis distanciado
+EN: You've drifted apart
+PT: Vocês se afastaram
+
+ES: Casi no os habláis
+EN: You barely speak
+PT: Vocês quase não se falam
+
+ES: Últimamente se cansa
+EN: Gets tired easily these days
+PT: Ultimamente se cansa
+
+ES: Su salud preocupa a todos
+EN: Not in good health, and everyone worries
+PT: A saúde preocupa todo mundo
+
+ES: Dando los primeros pasos
+EN: Taking your first steps
+PT: Dando os primeiros passos
+
+ES: Todavía no vives de esto. Nadie te espera, y eso también es una ventaja.
+EN: You don't make a living from this yet. Nobody expects you, and that's an advantage too.
+PT: Você ainda não vive disto. Ninguém te espera, e isso também é uma vantagem.
+
+ES: Abriéndote camino
+EN: Making your way
+PT: Abrindo caminho
+
+ES: Ya cobras por pelear. Ahora hay que quedarse.
+EN: You get paid to fight now. The next part is staying.
+PT: Você já recebe para lutar. Agora é preciso ficar.
+
+ES: Con un nombre
+EN: With a name
+PT: Com um nome
+
+ES: La gente del oficio sabe quién eres. Cada pelea cuenta para algo.
+EN: People in the business know who you are. Every fight counts for something.
+PT: O pessoal do meio sabe quem você é. Cada luta conta para alguma coisa.
+
+ES: En tu mejor momento
+EN: In your prime
+PT: No seu melhor momento
+
+ES: El cuerpo y la cabeza van a la vez. No suele durar tanto como parece.
+EN: Body and mind are in step. It rarely lasts as long as it seems.
+PT: O corpo e a cabeça andam juntos. Não costuma durar tanto quanto parece.
+
+ES: Con años de oficio
+EN: Years in the trade
+PT: Com anos de ofício
+
+ES: Lo que ya no da el cuerpo lo pones con lo que sabes.
+EN: What the body no longer gives, you make up with what you know.
+PT: O que o corpo já não dá, você compensa com o que sabe.
+
+ES: Contra el reloj
+EN: Against the clock
+PT: Contra o relógio
+
+ES: Cada campamento cuesta más que el anterior. Toca elegir bien las que quedan.
+EN: Every camp costs more than the last. Time to choose the remaining ones well.
+PT: Cada camp custa mais que o anterior. É hora de escolher bem os que restam.
+
+ES: La segunda carrera
+EN: The second career
+PT: A segunda carreira
+
+ES: Ya no peleas, pero sigues dentro.
+EN: You no longer fight, but you're still in it.
+PT: Você já não luta, mas continua dentro.
+
+ES: Lo que queda
+EN: What remains
+PT: O que fica
+
+ES: Otros pelean ahora. Algunos, porque te vieron a ti.
+EN: Others fight now. Some of them because they saw you.
+PT: Outros lutam agora. Alguns, porque viram você.
+
+ES: Cumples con los tuyos
+EN: You come through for your people
+PT: Você cumpre com os seus
+
+ES: Primero tú, luego los demás
+EN: You first, then everyone else
+PT: Primeiro você, depois os outros
+
+ES: La carrera va por delante de todo
+EN: The career comes before everything
+PT: A carreira vem antes de tudo
+
+ES: Hay cosas que valen más que un cinturón
+EN: Some things are worth more than a belt
+PT: Há coisas que valem mais que um cinturão
+
+ES: Das sin llevar la cuenta
+EN: You give without keeping count
+PT: Você dá sem fazer contas
+
+ES: Cuesta sacarte algo
+EN: It's hard to get anything out of you
+PT: É difícil tirar algo de você
+
+ES: Sabes pedir perdón
+EN: You know how to say sorry
+PT: Você sabe pedir perdão
+
+ES: Pedir perdón no es lo tuyo
+EN: Saying sorry isn't your thing
+PT: Pedir perdão não é o seu forte
+
+ES: Contestas antes de pensar
+EN: You answer before you think
+PT: Você responde antes de pensar
+
+ES: Piensas antes de contestar
+EN: You think before you answer
+PT: Você pensa antes de responder
+
+ES: Miras dos veces antes de saltar
+EN: You look twice before you leap
+PT: Você olha duas vezes antes de pular
+
+ES: Te tiras sin mirar
+EN: You jump without looking
+PT: Você se joga sem olhar
+
+ES: Das la cara
+EN: You own up
+PT: Você dá a cara
+
+ES: Dejas que otros apaguen los fuegos
+EN: You let others put out the fires
+PT: Você deixa que outros apaguem os incêndios
+
+ES: Vas de frente
+EN: You play it straight
+PT: Você joga limpo
+
+ES: Te saltas alguna línea si hace falta
+EN: You cross the odd line if you have to
+PT: Você passa de alguma linha se for preciso
+
+ES: Mi vida
+EN: My life
+PT: Minha vida
+
+ES: La pelea contra {0} es en {1} días.
+EN: The fight against {0} is in {1} days.
+PT: A luta contra {0} é em {1} dias.
+
+ES: Te llaman del hospital
+EN: The hospital calls
+PT: Ligam do hospital
+
+ES: {0}, {1}, lleva desde anoche en el hospital.
+EN: {0}, {1}, has been in hospital since last night.
+PT: {0}, {1}, está no hospital desde ontem à noite.
+
+ES: Los médicos no prometen nada.
+EN: The doctors make no promises.
+PT: Os médicos não prometem nada.
+
+ES: Ir y aplazar la pelea
+EN: Go, and postpone the fight
+PT: Ir e adiar a luta
+
+ES: Dejarlo todo e ir
+EN: Drop everything and go
+PT: Largar tudo e ir
+
+ES: Llamar cada noche
+EN: Call every night
+PT: Ligar toda noite
+
+ES: La promotora te dice que lo entiende. Tarda un segundo de más en decirlo.
+EN: The promotion says they understand. They take a second too long to say it.
+PT: A organização diz que entende. Demora um segundo a mais para dizer.
+
+ES: Duermes tres noches en una silla.
+EN: You sleep three nights in a chair.
+PT: Você dorme três noites em uma cadeira.
+
+ES: Duermes tres noches en una silla. Cuando abre los ojos, estás.
+EN: You sleep three nights in a chair. When those eyes open, you're there.
+PT: Você dorme três noites em uma cadeira. Quando os olhos se abrem, você está lá.
+
+ES: Dice que está bien, que no te preocupes. Al colgar, no te lo crees.
+EN: The voice says everything's fine, not to worry. When you hang up, you don't believe it.
+PT: A voz diz que está tudo bem, que não se preocupe. Ao desligar, você não acredita.
+
+ES: Estabas allí
+EN: You were there
+PT: Você estava lá
+
+ES: No llegaste a tiempo
+EN: You didn't make it in time
+PT: Você não chegou a tempo
+
+ES: {0} se va una madrugada, sin ruido.
+EN: {0} slips away before dawn, without a sound.
+PT: {0} se vai de madrugada, sem barulho.
+
+ES: Lo último que hablasteis fue de una tontería. Os reísteis.
+EN: The last thing you talked about was something silly. You both laughed.
+PT: A última conversa foi sobre uma bobagem. Vocês riram.
+
+ES: El teléfono suena a las cinco de la mañana.
+EN: The phone rings at five in the morning.
+PT: O telefone toca às cinco da manhã.
+
+ES: {0} ha muerto, y tú estabas a cientos de kilómetros.
+EN: {0} has died, and you were hundreds of miles away.
+PT: {0} morreu, e você estava a centenas de quilômetros.
+
+ES: Decir unas palabras en el funeral
+EN: Say a few words at the funeral
+PT: Dizer algumas palavras no funeral
+
+ES: Ir y aguantar las miradas
+EN: Go, and put up with the looks
+PT: Ir e aguentar os olhares
+
+ES: Quedarte junto a los tuyos, sin hablar
+EN: Stay close to your family, without talking
+PT: Ficar junto dos seus, sem falar
+
+ES: Dedicarle la próxima pelea
+EN: Dedicate the next fight
+PT: Dedicar a próxima luta
+
+ES: Se te corta la voz a la mitad. Nadie mira el reloj.
+EN: Your voice breaks halfway through. Nobody looks at the clock.
+PT: Sua voz falha no meio. Ninguém olha o relógio.
+
+ES: Nadie te dice nada. Eso es lo peor.
+EN: Nobody says anything to you. That's the worst part.
+PT: Ninguém te diz nada. Isso é o pior.
+
+ES: Hay abrazos que duran más de lo normal. No hace falta decir nada.
+EN: Some hugs last longer than usual. Nothing needs saying.
+PT: Há abraços que duram mais que o normal. Não é preciso dizer nada.
+
+ES: Escribes su nombre en la cinta de las manos. En casa preguntan por qué no viniste.
+EN: You write the name on your hand wraps. At home they ask why you didn't come.
+PT: Você escreve o nome na bandagem das mãos. Em casa perguntam por que você não veio.
+
+ES: {0} vuelve a casa
+EN: {0} comes home
+PT: {0} volta para casa
+
+ES: Ha salido adelante sin ti
+EN: Pulled through without you
+PT: Saiu dessa sem você
+
+ES: {0} sale del hospital, pero necesitará ayuda unos meses.
+EN: {0} leaves hospital, but will need help for a few months.
+PT: {0} sai do hospital, mas vai precisar de ajuda por uns meses.
+
+ES: {0} ya está en casa.
+EN: {0} is home now.
+PT: {0} já está em casa.
+
+ES: Cuando llamas, se pone otra persona. Dice que está descansando.
+EN: When you call, someone else picks up and tells you it's rest time.
+PT: Quando você liga, outra pessoa atende e diz que é hora de descanso.
+
+ES: Pagar a alguien que le ayude
+EN: Pay someone to help
+PT: Pagar alguém para ajudar
+
+ES: Presentarte con la maleta
+EN: Turn up with your suitcase
+PT: Aparecer com a mala
+
+ES: Turnarte con los tuyos
+EN: Take turns with your family
+PT: Revezar com os seus
+
+ES: Mandar dinero
+EN: Send money
+PT: Mandar dinheiro
+
+ES: La primera semana protesta. La segunda ya son íntimos.
+EN: The first week, complaints. By the second they're best friends.
+PT: Na primeira semana, reclamações. Na segunda já são íntimos.
+
+ES: Abre la puerta y no dice nada. Pone otro plato en la mesa.
+EN: The door opens without a word. There's another plate on the table.
+PT: A porta se abre sem uma palavra. Há mais um prato na mesa.
+
+ES: Martes y jueves son tuyos. Llegas al gimnasio con ojeras.
+EN: Tuesdays and Thursdays are yours. You show up at the gym with bags under your eyes.
+PT: Terças e quintas são suas. Você chega à academia com olheiras.
+
+ES: El dinero llega. La llamada para dar las gracias, no.
+EN: The money arrives. The thank-you call doesn't.
+PT: O dinheiro chega. A ligação para agradecer, não.
+
+ES: Lo que no se dijo
+EN: What was never said
+PT: O que não se disse
+
+ES: Es la primera vez que {0} saca el tema.
+EN: It's the first time {0} has brought it up.
+PT: É a primeira vez que {0} toca no assunto.
+
+ES: «Preguntó por ti hasta el final. Le dije que estabas de camino.»
+EN: “You were asked for until the end. I said you were on your way.”
+PT: «Perguntou por você até o fim. Eu disse que você estava a caminho.»
+
+ES: Escuchar hasta el final
+EN: Listen to the end
+PT: Escutar até o fim
+
+ES: Contar por qué no fuiste
+EN: Explain why you didn't go
+PT: Contar por que não foi
+
+ES: Hablas poco. Al despedirte, {0} te abraza por primera vez en mucho tiempo.
+EN: You don't say much. As you leave, {0} hugs you for the first time in ages.
+PT: Você fala pouco. Na despedida, {0} te abraça pela primeira vez em muito tempo.
+
+ES: «Ya lo sé», dice {0}. «Solo quería que tú también lo supieras.»
+EN: “I know,” says {0}. “I just wanted you to know it too.”
+PT: «Eu sei», diz {0}. «Só queria que você também soubesse.»
+
+ES: {0} se levanta a mitad de frase. Hay cuentas que no salen.
+EN: {0} gets up mid-sentence. Some sums never add up.
+PT: {0} se levanta no meio da frase. Há contas que não fecham.
+
+ES: una tienda de material deportivo
+EN: a sports gear shop
+PT: uma loja de material esportivo
+
+ES: una cafetería
+EN: a café
+PT: uma cafeteria
+
+ES: un taller de motos
+EN: a motorbike workshop
+PT: uma oficina de motos
+
+ES: una empresa de reformas
+EN: a building firm
+PT: uma empresa de reformas
+
+ES: {0} tiene una idea
+EN: {0} has an idea
+PT: {0} tem uma ideia
+
+ES: {0}, {1}, quiere abrir {2} y te pide {3}.
+EN: {0}, {1}, wants to open {2} and asks you for {3}.
+PT: {0}, {1}, quer abrir {2} e te pede {3}.
+
+ES: Trae los números hechos y un local ya mirado.
+EN: The numbers are done and the premises already picked out.
+PT: Traz os números feitos e um ponto já visto.
+
+ES: Es la tercera idea en dos años. Las otras no pasaron de la servilleta.
+EN: It's the third idea in two years. The others never got off the napkin.
+PT: É a terceira ideia em dois anos. As outras não passaram do guardanapo.
+
+ES: Se le ilumina la cara al contarlo. De los números habláis poco.
+EN: You've never seen a face light up like that. The numbers barely come up.
+PT: O rosto se ilumina ao contar. Dos números, vocês falam pouco.
+
+ES: Poner el dinero
+EN: Put up the money
+PT: Pôr o dinheiro
+
+ES: Decir que no
+EN: Say no
+PT: Dizer que não
+
+ES: Brindáis con zumo en un local vacío.
+EN: You toast with juice in an empty shop.
+PT: Vocês brindam com suco em um local vazio.
+
+ES: «Lo entiendo», dice {0}. Y cambia de tema demasiado rápido.
+EN: “I get it,” says {0}. And changes the subject too quickly.
+PT: «Entendo», diz {0}. E muda de assunto rápido demais.
+
+ES: El negocio de {0} funciona
+EN: {0}'s business is working
+PT: O negócio de {0} funciona
+
+ES: Hay cola los sábados.
+EN: There's a queue on Saturdays.
+PT: Tem fila aos sábados.
+
+ES: {0} te enseña las cuentas y te ofrece devolvértelo todo, con tu parte.
+EN: {0} shows you the books and offers to pay it all back, plus your share.
+PT: {0} te mostra as contas e se oferece para devolver tudo, com a sua parte.
+
+ES: Cobrar y cerrar el trato
+EN: Collect and close the deal
+PT: Receber e fechar o negócio
+
+ES: Dejarle tu parte
+EN: Leave your share in
+PT: Deixar a sua parte
+
+ES: Os dais la mano como dos socios y os reís como dos críos.
+EN: You shake hands like two partners and laugh like two kids.
+PT: Vocês apertam as mãos como dois sócios e riem como duas crianças.
+
+ES: Recuperas lo que pusiste y ni un céntimo más. {0} tarda en poder hablar.
+EN: You get back what you put in and not a cent more. It takes {0} a while to speak.
+PT: Você recupera o que pôs e nem um centavo a mais. {0} demora a conseguir falar.
+
+ES: El negocio de {0} cierra
+EN: {0}'s business closes
+PT: O negócio de {0} fecha
+
+ES: {0} lleva semanas sin cogerte el teléfono.
+EN: {0} hasn't picked up your calls for weeks.
+PT: {0} não atende suas ligações há semanas.
+
+ES: Te enteras por un proveedor: debe {0}, y dio tu nombre.
+EN: You hear it from a supplier: there's {0} owed, and your name was given.
+PT: Você fica sabendo por um fornecedor: há uma dívida de {0}, e deram o seu nome.
+
+ES: Pagar lo que se debe
+EN: Pay what's owed
+PT: Pagar o que se deve
+
+ES: Que dé la cara
+EN: Let the one who owes it face it
+PT: Que quem deve dê a cara
+
+ES: {0} te promete que te lo devolverá. Los dos sabéis que no.
+EN: {0} promises to pay you back. You both know it won't happen.
+PT: {0} promete que vai devolver. Os dois sabem que não.
+
+ES: El proveedor lo cuenta donde quieren oírle. {0} no aparece en la siguiente comida familiar.
+EN: The supplier tells anyone who'll listen. {0} doesn't show up at the next family meal.
+PT: O fornecedor conta onde querem ouvir. {0} não aparece no próximo almoço de família.
+
+ES: Lo hizo sin ti
+EN: Done without you
+PT: Fez sem você
+
+ES: {0} abrió igual, con un préstamo. Y va bien.
+EN: {0} opened anyway, with a loan. And it's going well.
+PT: {0} abriu do mesmo jeito, com um empréstimo. E vai bem.
+
+ES: Te llega la invitación para el segundo local.
+EN: You get an invitation to the second shop.
+PT: Chega o convite para a segunda loja.
+
+ES: Ir y reconocerlo
+EN: Go and admit it
+PT: Ir e reconhecer
+
+ES: Mandar unas flores
+EN: Send some flowers
+PT: Mandar umas flores
+
+ES: «No lo vi», le dices. {0} te pone un delantal y te manda a servir mesas.
+EN: “I didn't see it,” you say. {0} hands you an apron and sends you to wait tables.
+PT: «Eu não enxerguei», você diz. {0} te põe um avental e te manda servir mesas.
+
+ES: Las flores salen en una foto, en una esquina. Tú, no.
+EN: The flowers are in one photo, in a corner. You aren't.
+PT: As flores aparecem em uma foto, em um canto. Você, não.
+
+ES: Lo de {0} no salió
+EN: {0}'s plan didn't work out
+PT: O plano de {0} não deu certo
+
+ES: {0} lo intentó por su cuenta y lo ha perdido casi todo.
+EN: {0} went it alone and has lost almost everything.
+PT: {0} tentou por conta própria e perdeu quase tudo.
+
+ES: No te lo cuenta: se lo notas.
+EN: You aren't told: you can see it.
+PT: Ninguém te conta: dá para notar.
+
+ES: Ofrecerle ayuda ahora
+EN: Offer help now
+PT: Oferecer ajuda agora
+
+ES: Callarte lo que piensas
+EN: Keep your thoughts to yourself
+PT: Guardar o que você pensa
+
+ES: Le cuesta aceptarlo más que a ti dárselo.
+EN: It's harder to accept than it is for you to give.
+PT: Custa mais aceitar do que a você dar.
+
+ES: Hay un «te lo dije» en la mesa. Nadie lo coge.
+EN: There's an “I told you so” on the table. Nobody picks it up.
+PT: Há um «eu avisei» na mesa. Ninguém pega.
+
+ES: Tu cara en un mercadillo
+EN: Your face at a street market
+PT: Seu rosto em uma feira
+
+ES: Un aficionado te pide que le firmes una camiseta tuya que no conoces.
+EN: A fan asks you to sign a T-shirt of yours you've never seen.
+PT: Um fã pede que você autografe uma camiseta sua que você não conhece.
+
+ES: La vende {0}, {1}. Lleva meses haciéndolo.
+EN: The seller is {0}, {1}. It's been going on for months.
+PT: Quem vende é {0}, {1}. Faz isso há meses.
+
+ES: Pararlo hoy
+EN: Stop it today
+PT: Parar hoje mesmo
+
+ES: Te guardas la camiseta. La costura es horrible.
+EN: You keep the T-shirt. The stitching is awful.
+PT: Você guarda a camiseta. A costura é horrível.
+
+ES: «Pensé que te haría gracia», dice {0}. No os la hace a ninguno.
+EN: “I thought you'd find it funny,” says {0}. Neither of you does.
+PT: «Achei que você ia achar graça», diz {0}. Nenhum dos dois acha.
+
+ES: Una carta de abogados
+EN: A letter from lawyers
+PT: Uma carta de advogados
+
+ES: Quieren saber quién las hace.
+EN: They want to know who makes them.
+PT: Querem saber quem as faz.
+
+ES: La promotora tiene los derechos de tu imagen y ha visto las camisetas.
+EN: The promotion owns your image rights and has seen the T-shirts.
+PT: A organização tem os direitos da sua imagem e viu as camisetas.
+
+ES: {0} paga por tu imagen y ha visto las camisetas.
+EN: {0} pays for your image and has seen the T-shirts.
+PT: {0} paga pela sua imagem e viu as camisetas.
+
+ES: Decir que fue idea tuya
+EN: Say it was your idea
+PT: Dizer que foi ideia sua
+
+ES: Dar el nombre de {0}
+EN: Give them {0}'s name
+PT: Dar o nome de {0}
+
+ES: Pagas tú y firmas un papel feo. {0} no lo olvidará.
+EN: You pay, and sign an ugly piece of paper. {0} won't forget it.
+PT: Você paga e assina um papel feio. {0} não vai esquecer.
+
+ES: La carta llega a otra dirección. Esa noche no contesta nadie en el grupo de la familia.
+EN: The letter goes to another address. Nobody answers in the family chat that night.
+PT: A carta vai para outro endereço. Nessa noite ninguém responde no grupo da família.
+
+ES: El silencio de {0}
+EN: {0}'s silence
+PT: O silêncio de {0}
+
+ES: Desde lo de las camisetas, {0} te contesta con monosílabos.
+EN: Since the T-shirts, {0} only answers you in single words.
+PT: Desde a história das camisetas, {0} te responde com monossílabos.
+
+ES: Proponerle hacerlo bien, a medias
+EN: Offer to do it properly, fifty-fifty
+PT: Propor fazer direito, meio a meio
+
+ES: Esperar a que se le pase
+EN: Wait for it to blow over
+PT: Esperar passar
+
+ES: Con contrato, con etiqueta y con una costura decente. Se vende.
+EN: With a contract, a label and decent stitching. It sells.
+PT: Com contrato, com etiqueta e com uma costura decente. Vende.
+
+ES: Un domingo vuelve a hacer una broma. Ya está.
+EN: One Sunday there's a joke again. That's that.
+PT: Num domingo volta a fazer uma piada. Pronto.
+
+ES: No se le pasa. Es de guardarlas.
+EN: It doesn't blow over. Some people keep these things.
+PT: Não passa. É de guardar.
+
+ES: Eso solo lo sabía una persona
+EN: Only one person knew that
+PT: Só uma pessoa sabia disso
+
+ES: Un programa cuenta algo tuyo con pelos y señales: las noches sin dormir, el miedo antes de salir.
+EN: A show tells something of yours in full detail: the sleepless nights, the fear before walking out.
+PT: Um programa conta algo seu nos mínimos detalhes: as noites sem dormir, o medo antes de entrar.
+
+ES: Solo se lo habías contado a {0}, {1}.{2}
+EN: You had only told {0}, {1}.{2}
+PT: Você só tinha contado para {0}, {1}.{2}
+
+ES: Hace tiempo que casi no os veis.
+EN: You've hardly seen each other for a while.
+PT: Faz tempo que vocês quase não se veem.
+
+ES: Sabes que anda sin trabajo.
+EN: You know there's no job there right now.
+PT: Você sabe que está sem trabalho.
+
+ES: Preguntárselo a la cara
+EN: Ask face to face
+PT: Perguntar cara a cara
+
+ES: Dejar de hablarle
+EN: Stop talking
+PT: Parar de falar
+
+ES: Le escribes: «Tenemos que vernos». Contesta con un «vale» y nada más.
+EN: You write: “We need to meet.” The answer is “OK” and nothing else.
+PT: Você escreve: «Precisamos nos ver». A resposta é um «tá» e nada mais.
+
+ES: Bloqueas su número. En el gimnasio pegas más fuerte de la cuenta.
+EN: You block the number. At the gym you hit harder than you should.
+PT: Você bloqueia o número. Na academia bate mais forte que o devido.
+
+ES: {0} baja la mirada
+EN: {0} looks down
+PT: {0} baixa o olhar
+
+ES: «Cuando te necesité, miraste para otro lado», dice {0}.
+EN: “When I needed you, you looked away,” says {0}.
+PT: «Quando precisei de você, você olhou para o outro lado», diz {0}.
+
+ES: No pide perdón. Tampoco lo niega.
+EN: There's no apology. No denial either.
+PT: Não pede perdão. Também não nega.
+
+ES: «Me hacía falta el dinero», dice {0}.
+EN: “I needed the money,” says {0}.
+PT: «Eu precisava do dinheiro», diz {0}.
+
+ES: «Pensé que no te enterarías nunca.»
+EN: “I thought you'd never find out.”
+PT: «Achei que você nunca ia saber.»
+
+ES: Perdonarle
+EN: Forgive
+PT: Perdoar
+
+ES: Levantarte de la mesa
+EN: Get up from the table
+PT: Levantar da mesa
+
+ES: Tardáis en volver a hablar de cosas importantes. Pero habláis.
+EN: It takes you a while to talk about important things again. But you talk.
+PT: Vocês demoram a voltar a falar de coisas importantes. Mas falam.
+
+ES: Dejas el dinero del café encima de la mesa. Son muchos años en un gesto.
+EN: You leave the coffee money on the table. That's a lot of years in one gesture.
+PT: Você deixa o dinheiro do café na mesa. São muitos anos em um gesto.
+
+ES: No fue {0}
+EN: It wasn't {0}
+PT: Não foi {0}
+
+ES: {0} te mira como si no te conociera. «¿De verdad has pensado que fui yo?»
+EN: {0} looks at you like a stranger. “Did you really think it was me?”
+PT: {0} te olha como se não te conhecesse. «Você pensou mesmo que fui eu?»
+
+ES: Un técnico del programa lo confirma: la grabación salió del hotel.
+EN: A technician from the show confirms it: the recording came from the hotel.
+PT: Um técnico do programa confirma: a gravação saiu do hotel.
+
+ES: Luego te enseña un mensaje: quien preguntaba por ti en ese programa era {0}.
+EN: Then you're shown a message: the one asking about you at that show was {0}.
+PT: Depois te mostra uma mensagem: quem perguntava por você naquele programa era {0}.
+
+ES: Pedir perdón por dudar
+EN: Apologise for doubting
+PT: Pedir perdão por duvidar
+
+ES: Denunciar al hotel
+EN: Report the hotel
+PT: Denunciar o hotel
+
+ES: Ir a buscar a {0}
+EN: Go and find {0}
+PT: Ir atrás de {0}
+
+ES: «Me ha dolido», dice {0}. «Pero has venido a preguntarlo.»
+EN: “That hurt,” says {0}. “But you came and asked.”
+PT: «Doeu», diz {0}. «Mas você veio perguntar.»
+
+ES: Meses de papeles para una disculpa por correo.
+EN: Months of paperwork for an apology by email.
+PT: Meses de papelada para um pedido de desculpas por e-mail.
+
+ES: {0} no abre la puerta. Desde dentro dice que lo hizo por ti, para que se te conociera.
+EN: {0} won't open the door. The voice inside says it was for you, to get you known.
+PT: {0} não abre a porta. Lá de dentro diz que fez por você, para que te conhecessem.
+
+ES: La verdad, tarde
+EN: The truth, late
+PT: A verdade, tarde
+
+ES: Un cámara que ya no trabaja en aquel programa te lo cuenta sin darle importancia.
+EN: A cameraman who no longer works on that show mentions it as if it were nothing.
+PT: Um câmera que já não trabalha naquele programa te conta sem dar importância.
+
+ES: La grabación salió de un hotel. {0} nunca dijo nada.
+EN: The recording came from a hotel. {0} never said a thing.
+PT: A gravação saiu de um hotel. {0} nunca disse nada.
+
+ES: Ir a su casa
+EN: Go round to the house
+PT: Ir até a casa
+
+ES: Dejarlo como está
+EN: Leave it as it is
+PT: Deixar como está
+
+ES: Te deja un rato largo en el portal. Luego baja con dos sillas.
+EN: You're left on the doorstep a long while. Then two chairs come down.
+PT: Te deixa um bom tempo na porta do prédio. Depois desce com duas cadeiras.
+
+ES: Te escucha desde la puerta. «Meses», dice. «Has tardado meses.» Y cierra despacio.
+EN: Listens from the doorway. “Months,” comes the answer. “It took you months.” And the door closes slowly.
+PT: Te escuta da porta. «Meses», diz. «Você demorou meses.» E fecha devagar.
+
+ES: Borras el contacto del cámara. El de {0} ya lo habías borrado.
+EN: You delete the cameraman's number. {0}'s you had already deleted.
+PT: Você apaga o contato do câmera. O de {0} você já tinha apagado.
+
+ES: Una carta de {0}
+EN: A letter from {0}
+PT: Uma carta de {0}
+
+ES: Escrita a mano. Reconoce lo que hizo y dice lo que le pagaron.
+EN: Handwritten. It admits everything and says how much was paid.
+PT: Escrita à mão. Reconhece o que fez e diz quanto recebeu.
+
+ES: El dinero va dentro del sobre.
+EN: The money is in the envelope.
+PT: O dinheiro vai dentro do envelope.
+
+ES: Devolver el sobre sin abrir la boca
+EN: Send the envelope back without a word
+PT: Devolver o envelope sem abrir a boca
+
+ES: Habláis cuarenta minutos. Los diez primeros, de nada.
+EN: You talk for forty minutes. The first ten, about nothing.
+PT: Vocês falam quarenta minutos. Os dez primeiros, de nada.
+
+ES: El sobre vuelve por donde vino. Al menos ya sabes la verdad.
+EN: The envelope goes back the way it came. At least now you know the truth.
+PT: O envelope volta por onde veio. Pelo menos agora você sabe a verdade.
+
+ES: «Di que estaba contigo»
+EN: “Say I was with you”
+PT: «Diz que eu estava com você»
+
+ES: {0}, {1}, dio un golpe a un coche aparcado y se fue sin dejar una nota.
+EN: {0}, {1}, hit a parked car and drove off without leaving a note.
+PT: {0}, {1}, bateu em um carro estacionado e foi embora sem deixar um bilhete.
+
+ES: El dueño tiene un testigo. {0} se juega el trabajo y te pide que digas que esa noche estabais juntos.
+EN: The owner has a witness. {0} could lose the job and asks you to say you were together that night.
+PT: O dono tem uma testemunha. {0} pode perder o emprego e te pede que diga que estavam juntos naquela noite.
+
+ES: Decir que estabais juntos
+EN: Say you were together
+PT: Dizer que estavam juntos
+
+ES: No mentir por nadie
+EN: Not lie for anyone
+PT: Não mentir por ninguém
+
+ES: Lo dices sin pestañear. Te sorprende lo fácil que es.
+EN: You say it without blinking. It surprises you how easy it is.
+PT: Você diz sem piscar. Surpreende como é fácil.
+
+ES: «Tú también has necesitado que alguien callara», dice {0}. Y no le falta razón.
+EN: “You've needed someone to keep quiet too,” says {0}. And there's some truth in it.
+PT: «Você também já precisou que alguém se calasse», diz {0}. E não deixa de ter razão.
+
+ES: Alguien tenía una foto
+EN: Someone had a photo
+PT: Alguém tinha uma foto
+
+ES: Un aficionado se hizo una foto contigo esa misma noche, en otro barrio.
+EN: A fan took a photo with you that same night, across town.
+PT: Um fã tirou uma foto com você naquela mesma noite, em outro bairro.
+
+ES: La publica sin mala intención. El dueño del coche la ve.
+EN: It's posted with no bad intent. The car's owner sees it.
+PT: Publica sem má intenção. O dono do carro vê.
+
+ES: Reconocerlo en público
+EN: Admit it in public
+PT: Reconhecer em público
+
+ES: Decir que te equivocaste de día
+EN: Say you got the day wrong
+PT: Dizer que errou o dia
+
+ES: Tres minutos de vídeo, sin guion. Pagas el coche y das la cara.
+EN: Three minutes of video, no script. You pay for the car and own up.
+PT: Três minutos de vídeo, sem roteiro. Você paga o carro e dá a cara.
+
+ES: {0} también tiene que darla.
+EN: {0} has to own up too.
+PT: {0} também tem que dar.
+
+ES: No se lo cree nadie. A partir de hoy, cada cosa que digas la mirarán dos veces.
+EN: Nobody believes it. From today, everything you say will be checked twice.
+PT: Ninguém acredita. A partir de hoje, vão olhar duas vezes cada coisa que você disser.
+
+ES: Nadie se enteró
+EN: Nobody found out
+PT: Ninguém soube
+
+ES: El asunto se archiva. {0} respira.
+EN: The case is closed. {0} breathes again.
+PT: O caso é arquivado. {0} respira.
+
+ES: El dueño del coche, un hombre mayor, va ahora en autobús.
+EN: The car's owner, an older man, takes the bus now.
+PT: O dono do carro, um senhor, agora anda de ônibus.
+
+ES: Que {0} le pague el arreglo
+EN: Have {0} pay for the repair
+PT: Que {0} pague o conserto
+
+ES: No volver a hablar de ello
+EN: Never mention it again
+PT: Não voltar a falar disso
+
+ES: Un sobre sin nombre en un buzón. {0} protesta, pero lo echa.
+EN: An unmarked envelope in a letterbox. {0} grumbles, but drops it in.
+PT: Um envelope sem nome em uma caixa de correio. {0} reclama, mas põe.
+
+ES: Cada vez que ves un autobús te acuerdas. Se te pasará.
+EN: Every time you see a bus you remember. It'll pass.
+PT: Toda vez que vê um ônibus você se lembra. Vai passar.
+
+ES: {0} se ha quedado sin trabajo
+EN: {0} is out of a job
+PT: {0} ficou sem trabalho
+
+ES: Era lo que temía. No te llama para contártelo.
+EN: It's what was feared. There's no call to tell you.
+PT: Era o que temia. Não te liga para contar.
+
+ES: Te enteras por la familia de otro.
+EN: You hear it from someone else's family.
+PT: Você fica sabendo pela família de outro.
+
+ES: Buscarle algo
+EN: Find something
+PT: Procurar alguma coisa
+
+ES: Respetar su silencio
+EN: Respect the silence
+PT: Respeitar o silêncio
+
+ES: Llamas a tres personas. La tercera necesita a alguien el lunes.
+EN: You call three people. The third needs someone on Monday.
+PT: Você liga para três pessoas. A terceira precisa de alguém na segunda.
+
+ES: Hiciste lo correcto. No sienta como dicen.
+EN: You did the right thing. It doesn't feel the way they say.
+PT: Você fez o certo. A sensação não é a que dizem.
+
+ES: «No quiero volver a verte así»
+EN: “I don't want to see you like that again”
+PT: «Não quero te ver assim de novo»
+
+ES: {0}, {1}, vio la pelea contra {2} en directo. Entera.
+EN: {0}, {1}, watched the fight against {2} live. All of it.
+PT: {0}, {1}, viu a luta contra {2} ao vivo. Inteira.
+
+ES: «Prométeme que si vuelve a pasar, lo dejas.»
+EN: “Promise me that if it happens again, you'll stop.”
+PT: «Me promete que, se acontecer de novo, você para.»
+
+ES: Prometérselo
+EN: Promise
+PT: Prometer
+
+ES: Decirle que esto lo decides tú
+EN: Say that this is your decision
+PT: Dizer que isso quem decide é você
+
+ES: Lo dices mirándole a los ojos. Pesa más que cualquier contrato.
+EN: You say it eye to eye. It weighs more than any contract.
+PT: Você diz olhando nos olhos. Pesa mais que qualquer contrato.
+
+ES: {0} recoge los platos. «Entonces no me invites más.»
+EN: {0} clears the table. “Then don't invite me again.”
+PT: {0} recolhe os pratos. «Então não me convide mais.»
+
+ES: La promesa
+EN: The promise
+PT: A promessa
+
+ES: Ha vuelto a pasar. Te despiertas en el vestuario y {0} espera a los pies de la camilla.
+EN: It's happened again. You wake up in the dressing room with {0} at the foot of the stretcher.
+PT: Aconteceu de novo. Você acorda no vestiário e {0} espera aos pés da maca.
+
+ES: No dice nada. No hace falta.
+EN: Not a word. There's no need.
+PT: Não diz nada. Não precisa.
+
+ES: Cumplirla: lo dejo hoy
+EN: Keep it: I stop today
+PT: Cumprir: paro hoje
+
+ES: Le hizo una promesa a {0} y la cumplió.
+EN: Made a promise to {0} and kept it.
+PT: Fez uma promessa a {0} e a cumpriu.
+
+ES: Te quitas las vendas despacio. {0} las guarda en el bolso.
+EN: You take the wraps off slowly. {0} puts them away in a bag.
+PT: Você tira as bandagens devagar. {0} as guarda na bolsa.
+
+ES: «Una más», dices. {0} se levanta y se va sin cerrar la puerta.
+EN: “One more,” you say. {0} gets up and leaves without closing the door.
+PT: «Mais uma», você diz. {0} se levanta e vai embora sem fechar a porta.
+
+ES: {0} en la grada
+EN: {0} in the stands
+PT: {0} na arquibancada
+
+ES: La radio de la cocina
+EN: The kitchen radio
+PT: O rádio da cozinha
+
+ES: Has ganado, y {0} estaba en la grada.
+EN: You won, and {0} was in the stands.
+PT: Você ganhou, e {0} estava na arquibancada.
+
+ES: Casi toda la pelea, con los ojos tapados.
+EN: Eyes covered for most of the fight.
+PT: Quase a luta toda, com os olhos tapados.
+
+ES: Has ganado. {0} no quiso ir.
+EN: You won. {0} didn't want to go.
+PT: Você ganhou. {0} não quis ir.
+
+ES: Te esperaba en la cocina, con la radio puesta.
+EN: And was waiting for you in the kitchen, with the radio on.
+PT: Te esperava na cozinha, com o rádio ligado.
+
+ES: Darle los guantes de la pelea
+EN: Give away the gloves from the fight
+PT: Dar as luvas da luta
+
+ES: Decirle que ya te lo dije
+EN: Say “I told you so”
+PT: Dizer que você já tinha avisado
+
+ES: Los cuelga al lado de tu foto de la comunión.
+EN: They hang next to a photo of you as a child.
+PT: Pendura ao lado da sua foto de criança.
+
+ES: «Hoy», contesta {0}. «Has ganado hoy.»
+EN: “Today,” answers {0}. “You won today.”
+PT: «Hoje», responde {0}. «Você ganhou hoje.»
+
+ES: El trabajo de su vida
+EN: The job of a lifetime
+PT: O trabalho da vida
+
+ES: A {0} le han dado el puesto que lleva años buscando. Está a cuatro horas de aquí.
+EN: {0} has been offered the job of so many years' dreams. It's four hours from here.
+PT: Deram a {0} a vaga que buscava há anos. Fica a quatro horas daqui.
+
+ES: Tiene que contestar el viernes.
+EN: The answer is due on Friday.
+PT: Tem que responder na sexta.
+
+ES: Mudaros
+EN: Move there
+PT: Se mudar
+
+ES: Pedirle que diga que no
+EN: Ask for a no
+PT: Pedir que diga não
+
+ES: Cajas, dos viajes y un gimnasio nuevo a cuarenta minutos.
+EN: Boxes, two trips and a new gym forty minutes away.
+PT: Caixas, duas viagens e uma academia nova a quarenta minutos.
+
+ES: Los de siempre quedan lejos.
+EN: Your old crowd is far away.
+PT: Os de sempre ficam longe.
+
+ES: {0} llama delante de ti y dice que no. Luego sale a dar una vuelta y tarda en volver.
+EN: {0} makes the call in front of you and says no. Then goes for a walk, and takes a while to come back.
+PT: {0} liga na sua frente e diz que não. Depois sai para dar uma volta e demora a voltar.
+
+ES: La ciudad nueva
+EN: The new city
+PT: A cidade nova
+
+ES: A {0} se le nota en la cara: fue buena idea.
+EN: You can see it on {0}'s face: it was a good idea.
+PT: Dá para ver no rosto de {0}: foi uma boa ideia.
+
+ES: A ti todavía te cuesta encontrar tu sitio.
+EN: You're still struggling to find your place.
+PT: Você ainda custa a encontrar o seu lugar.
+
+ES: A ti te llegan las fotos de {0} y los demás, sin ti.
+EN: You get the photos of {0} and the others, without you.
+PT: A você chegam as fotos de {0} e dos outros, sem você.
+
+ES: Echar raíces aquí
+EN: Put down roots here
+PT: Criar raízes aqui
+
+ES: Ir y venir cada quince días
+EN: Come and go every two weeks
+PT: Ir e vir a cada quinze dias
+
+ES: Aprendes el nombre del panadero. Eso cuenta.
+EN: You learn the baker's name. That counts.
+PT: Você aprende o nome do padeiro. Isso conta.
+
+ES: Cuatro horas de ida y cuatro de vuelta. Los tuyos lo saben.
+EN: Four hours there and four back. Your people know it.
+PT: Quatro horas de ida e quatro de volta. Os seus sabem disso.
+
+ES: {0} ha vuelto a llamar
+EN: {0} has called again
+PT: {0} ligou de novo
+
+ES: El puesto sigue libre. Esta vez no te pregunta.
+EN: The job is still open. This time nobody asks you.
+PT: A vaga continua aberta. Desta vez não te pergunta.
+
+ES: «Me voy el lunes. Puedes venir o puedes no venir.»
+EN: “I'm leaving on Monday. You can come or you can not come.”
+PT: «Vou embora na segunda. Você pode vir ou pode não vir.»
+
+ES: Irte también
+EN: Go too
+PT: Ir também
+
+ES: Quedarte
+EN: Stay
+PT: Ficar
+
+ES: Metes las guantillas en la primera caja. Lo demás ya se verá.
+EN: Your gloves go in the first box. The rest can wait.
+PT: Você põe as luvas na primeira caixa. O resto se vê depois.
+
+ES: El lunes ayudas a bajar las maletas. Os abrazáis en la acera como si fuera a volver.
+EN: On Monday you help carry the suitcases down. You hug on the pavement as if it weren't for good.
+PT: Na segunda você ajuda a descer as malas. Vocês se abraçam na calçada como se fosse voltar.
+
+ES: Lo que dejó pasar
+EN: What was let go
+PT: O que deixou passar
+
+ES: Le dieron el puesto a otra persona, y {0} la conoce.
+EN: The job went to someone else, and {0} knows who.
+PT: Deram a vaga a outra pessoa, e {0} a conhece.
+
+ES: No te lo echa en cara. Lo cuenta mirando el plato.
+EN: There's no reproach. Just eyes on the plate.
+PT: Não joga na sua cara. Conta olhando para o prato.
+
+ES: Ayudarle a montar lo suyo aquí
+EN: Help set up a business here
+PT: Ajudar a montar algo próprio aqui
+
+ES: Darle las gracias por quedarse
+EN: Say thank you for staying
+PT: Agradecer por ter ficado
+
+ES: Una mesa, un ordenador y una placa en la puerta. Está feliz.
+EN: A desk, a computer and a plaque on the door. You don't see that smile often.
+PT: Uma mesa, um computador e uma placa na porta. Dá gosto de ver.
+
+ES: Lo agradece. Era lo mínimo, y lo sabéis.
+EN: It's appreciated. It was the least you could do, and you both know it.
+PT: Agradece. Era o mínimo, e vocês sabem.
+
+ES: Te llaman del colegio
+EN: The school calls
+PT: Ligam da escola
+
+ES: {0}, {1}, ha pegado a un compañero.
+EN: {0}, {1}, has hit a classmate.
+PT: {0}, {1}, bateu em um colega.
+
+ES: El otro le había enseñado el vídeo de tu derrota delante de todos.
+EN: The other kid had shown the video of your defeat to everyone.
+PT: O outro tinha mostrado o vídeo da sua derrota na frente de todos.
+
+ES: El otro decía que lo que haces no es un trabajo.
+EN: The other kid said what you do isn't a job.
+PT: O outro dizia que o que você faz não é um trabalho.
+
+ES: Hablar con la otra familia
+EN: Talk to the other family
+PT: Falar com a outra família
+
+ES: Enseñarle a defenderse
+EN: Teach self-defence
+PT: Ensinar a se defender
+
+ES: Dos padres sentados en sillas de niño. Acabáis hablando de lo mal que dormís.
+EN: Parents sitting on children's chairs. You end up talking about how badly you sleep.
+PT: Pais sentados em cadeiras de criança. Vocês acabam falando de como dormem mal.
+
+ES: Empezáis por la guardia. {0} se la toma más en serio que muchos profesionales.
+EN: You start with the guard. {0} takes it more seriously than many professionals.
+PT: Vocês começam pela guarda. {0} leva mais a sério que muitos profissionais.
+
+ES: Una redacción de {0}
+EN: {0}'s essay
+PT: Uma redação de {0}
+
+ES: {0} quiere competir
+EN: {0} wants to compete
+PT: {0} quer competir
+
+ES: El tema era «Alguien a quien admiro». {0} no ha escrito sobre ti.
+EN: The topic was “Someone I admire”. {0} didn't write about you.
+PT: O tema era «Alguém que admiro». {0} não escreveu sobre você.
+
+ES: Ha escrito sobre el día que te sentaste a hablar.
+EN: It's about the day you sat down to talk.
+PT: Escreveu sobre o dia em que você se sentou para conversar.
+
+ES: Es un torneo infantil, el sábado.
+EN: It's a kids' tournament, on Saturday.
+PT: É um torneio infantil, no sábado.
+
+ES: Guardarla sin decir nada
+EN: Keep it without saying anything
+PT: Guardar sem dizer nada
+
+ES: La cuelgas entre los cinturones. Es lo primero que mira quien entra.
+EN: You hang it among the belts. It's the first thing anyone looks at.
+PT: Você pendura entre os cinturões. É a primeira coisa que olham ao entrar.
+
+ES: Pierde el primero y gana el segundo. Tú gritas más que en tus peleas.
+EN: A loss in the first, a win in the second. You shout more than in your own fights.
+PT: Perde a primeira e ganha a segunda. Você grita mais que nas suas lutas.
+
+ES: La llevas doblada en la cartera. {0} lo descubrirá dentro de unos años.
+EN: You carry it folded in your wallet. {0} will find out in a few years.
+PT: Você a leva dobrada na carteira. {0} vai descobrir daqui a uns anos.
+
+ES: Le lleva otro padre. {0} miró a la grada antes de cada asalto.
+EN: Another parent does the driving. {0} looked at the stands before every round.
+PT: Outro pai leva. {0} olhou para a arquibancada antes de cada round.
+
+ES: {0} quiere trabajar contigo
+EN: {0} wants to work with you
+PT: {0} quer trabalhar com você
+
+ES: {0}, {1}, se ofrece a llevarte los viajes, los papeles y lo que haga falta.
+EN: {0}, {1}, offers to handle your travel, your paperwork and whatever's needed.
+PT: {0}, {1}, se oferece para cuidar das viagens, da papelada e do que for preciso.
+
+ES: Es la persona más ordenada que conoces.
+EN: You don't know anyone more organised.
+PT: É a pessoa mais organizada que você conhece.
+
+ES: Llegó tarde hasta a tu debut.
+EN: Was late even for your debut.
+PT: Chegou tarde até na sua estreia.
+
+ES: Ganas no le faltan. Experiencia, sí.
+EN: No lack of enthusiasm. Of experience, yes.
+PT: Vontade não falta. Experiência, sim.
+
+ES: Meterle en el equipo
+EN: Bring your friend into the team
+PT: Pôr na equipe
+
+ES: No mezclar las cosas
+EN: Don't mix things
+PT: Não misturar as coisas
+
+ES: Se compra una carpeta. La enseña a todo el mundo.
+EN: A new folder gets bought. Everyone gets to see it.
+PT: Compra uma pasta. Mostra para todo mundo.
+
+ES: «Claro, claro», dice {0}. Lo dice dos veces.
+EN: “Sure, sure,” says {0}. Twice.
+PT: «Claro, claro», diz {0}. Diz duas vezes.
+
+ES: Donde acabó {0}
+EN: Where {0} ended up
+PT: Onde {0} foi parar
+
+ES: {0} lleva la agenda de otro peleador. Lo hace bien.
+EN: {0} runs another fighter's schedule. And does it well.
+PT: {0} cuida da agenda de outro lutador. E faz bem.
+
+ES: Os cruzáis en un hotel, cada uno con su acreditación.
+EN: You cross paths in a hotel, each with your own pass.
+PT: Vocês se cruzam em um hotel, cada um com sua credencial.
+
+ES: Saludarle de lejos
+EN: Wave from a distance
+PT: Cumprimentar de longe
+
+ES: Durante la cena no habláis de trabajo. Casi os sale.
+EN: You don't talk about work over dinner. You almost manage it.
+PT: Durante o jantar vocês não falam de trabalho. Quase conseguem.
+
+ES: Levantas la mano. Levanta la mano. Ya está.
+EN: You raise a hand. A hand goes up in return. That's it.
+PT: Você levanta a mão. Levanta a mão também. Pronto.
+
+ES: {0} se ha hecho imprescindible
+EN: {0} has become indispensable
+PT: {0} se tornou imprescindível
+
+ES: Ni un vuelo perdido, ni un papel sin firmar.
+EN: Not one missed flight, not one unsigned form.
+PT: Nem um voo perdido, nem um papel sem assinar.
+
+ES: Te pide un sueldo de verdad.
+EN: And now asks for a real salary.
+PT: Te pede um salário de verdade.
+
+ES: Pagarle lo que vale
+EN: Pay what it's worth
+PT: Pagar o que vale
+
+ES: Pedirle un poco más de tiempo
+EN: Ask for a bit more time
+PT: Pedir um pouco mais de tempo
+
+ES: Firma sin leerlo. Luego lo lee entero, porque es así.
+EN: Signs without reading. Then reads it all, because that's how it goes.
+PT: Assina sem ler. Depois lê inteiro, porque é assim.
+
+ES: Aguanta un mes. Después te devuelve la carpeta, con todo al día.
+EN: Lasts a month. Then hands you back the folder, with everything up to date.
+PT: Aguenta um mês. Depois te devolve a pasta, com tudo em dia.
+
+ES: El error de {0}
+EN: {0}'s mistake
+PT: O erro de {0}
+
+ES: {0} mandó los papeles a la dirección que no era.
+EN: {0} sent the papers to the wrong address.
+PT: {0} mandou os papéis para o endereço errado.
+
+ES: Te cuesta {0} y una llamada muy larga con la promotora.
+EN: It costs you {0} and a very long call with the promotion.
+PT: Te custa {0} e uma ligação muito longa com a organização.
+
+ES: Despedirle
+EN: End it here
+PT: Demitir
+
+ES: Darle otra oportunidad
+EN: Give a second chance
+PT: Dar outra chance
+
+ES: «Soy yo», dice {0}. «Lo sé», dices tú. Es la conversación más corta de vuestra vida.
+EN: “It's me,” says {0}. “I know,” you say. It's the shortest conversation of your lives.
+PT: «Sou eu», diz {0}. «Eu sei», você diz. É a conversa mais curta da vida de vocês.
+
+ES: Desde ese día revisa todo tres veces. Y tú, una cuarta.
+EN: From that day everything gets checked three times. And you check it a fourth.
+PT: Desde esse dia revisa tudo três vezes. E você, uma quarta.
+
+ES: Cierra el gimnasio donde empezaste
+EN: The gym where you started is closing
+PT: Fecha a academia onde você começou
+
+ES: {0}, {1}, debe {2} de alquiler.
+EN: {0}, {1}, owes {2} in rent.
+PT: {0}, {1}, deve {2} de aluguel.
+
+ES: No te lo pide. Solo llama para que vengas a por tus guantes viejos.
+EN: There's no request. Just a call for you to come and get your old gloves.
+PT: Não te pede nada. Só liga para você vir buscar suas luvas velhas.
+
+ES: Pagar la deuda
+EN: Pay the debt
+PT: Pagar a dívida
+
+ES: Ir a por los guantes
+EN: Go and get the gloves
+PT: Ir buscar as luvas
+
+ES: Salvas el gimnasio donde empezaste
+EN: You save the gym where you started
+PT: Você salva a academia onde começou
+
+ES: {0} cuelga tus guantes en la entrada. «Aquí se quedan.»
+EN: {0} hangs your gloves by the entrance. “They stay here.”
+PT: {0} pendura suas luvas na entrada. «Aqui elas ficam.»
+
+ES: Huele igual que siempre. {0} apaga las luces una a una y te deja la última.
+EN: It smells the same as ever. {0} turns off the lights one by one and leaves you the last.
+PT: Cheira igual a sempre. {0} apaga as luzes uma a uma e deixa a última para você.
+
+ES: El cartel de la entrada
+EN: The sign at the door
+PT: A placa da entrada
+
+ES: Cuarenta chavales entrenan hoy en el gimnasio que salvaste.
+EN: Forty kids are training today in the gym you saved.
+PT: Quarenta garotos treinam hoje na academia que você salvou.
+
+ES: {0} quiere ponerle tu nombre.
+EN: {0} wants to give it your name.
+PT: {0} quer pôr o seu nome nela.
+
+ES: Que lleve el suyo
+EN: Put yours on it instead
+PT: Que leve o de quem a fundou
+
+ES: {0} mira el cartel un buen rato. «Está torcido», dice, y se le quiebra la voz.
+EN: {0} looks at the sign for a good while. “It's crooked,” comes the verdict, in a broken voice.
+PT: {0} olha a placa um bom tempo. «Está torta», diz, com a voz embargada.
+
+ES: Tu nombre en una puerta de barrio. Más de uno pasará por delante para hacerse la foto.
+EN: Your name on a neighbourhood door. A few people will walk by just for the photo.
+PT: Seu nome em uma porta de bairro. Mais de um vai passar na frente só para a foto.
+
+ES: Donde estaba el gimnasio
+EN: Where the gym used to be
+PT: Onde ficava a academia
+
+ES: Ahora venden colchones.
+EN: They sell mattresses there now.
+PT: Agora vendem colchões.
+
+ES: {0} pasa por allí todos los días. Le pilla de paso, dice.
+EN: {0} walks past every day. It's on the way, apparently.
+PT: {0} passa por ali todo dia. É caminho, diz.
+
+ES: Buscarle un sitio en tu gimnasio
+EN: Find a place in your gym
+PT: Arranjar um lugar na sua academia
+
+ES: Invitarle a tu próxima gran noche
+EN: Send an invitation to your next big night
+PT: Convidar para a sua próxima grande noite
+
+ES: Enseña a caer a los que empiezan. Nadie se queja de que grite.
+EN: The beginners learn how to fall. Nobody complains about the shouting.
+PT: Ensina os iniciantes a cair. Ninguém reclama dos gritos.
+
+ES: Se presenta con la chaqueta de las ocasiones y no se sienta en toda la noche.
+EN: Turns up in the special-occasions jacket and doesn't sit down all night.
+PT: Aparece com o paletó das grandes ocasiões e não se senta a noite toda.
+
+ES: ¿Para qué?
+EN: What for?
+PT: Para quê?
+
+ES: {0} te lo pregunta sin rodeos: «¿Qué es lo que quieres?»
+EN: {0} asks you straight out: “What do you want?”
+PT: {0} te pergunta sem rodeios: «O que você quer?»
+
+ES: Llevas {0} derrotas seguidas y esta noche no duermes.
+EN: You've lost {0} in a row and you can't sleep tonight.
+PT: Você tem {0} derrotas seguidas e esta noite não dorme.
+
+ES: Tienes el cinturón encima de la mesa de la cocina. Y ahora, ¿qué?
+EN: The belt is on the kitchen table. Now what?
+PT: O cinturão está em cima da mesa da cozinha. E agora?
+
+ES: Te duele algo nuevo cada mañana.
+EN: Something new hurts every morning.
+PT: Toda manhã dói alguma coisa nova.
+
+ES: Un domingo tranquilo, sin nada que hacer. Hacía años.
+EN: A quiet Sunday with nothing to do. It's been years.
+PT: Um domingo tranquilo, sem nada para fazer. Fazia anos.
+
+ES: Lo dices en voz alta por primera vez. {0} asiente y apaga la tele.
+EN: You say it out loud for the first time. {0} nods and turns off the TV.
+PT: Você diz em voz alta pela primeira vez. {0} faz que sim e desliga a TV.
+
+ES: Decirlo quita un peso. {0} no parece sorprenderse.
+EN: Saying it is a relief. {0} doesn't seem surprised.
+PT: Dizer tira um peso. {0} não parece se surpreender.
+
+ES: Lo que querías
+EN: What you wanted
+PT: O que você queria
+
+ES: {0} se acuerda de aquella conversación. «Pues ya lo tienes.»
+EN: {0} remembers that conversation. “Well, now you have it.”
+PT: {0} se lembra daquela conversa. «Pois já conseguiu.»
+
+ES: Y es verdad.
+EN: And it's true.
+PT: E é verdade.
+
+ES: Celebrarlo con los tuyos
+EN: Celebrate with your people
+PT: Comemorar com os seus
+
+ES: Querer más
+EN: Want more
+PT: Querer mais
+
+ES: Consigues lo que perseguías
+EN: You get what you were chasing
+PT: Você consegue o que perseguia
+
+ES: Una mesa larga, y nadie mira el móvil.
+EN: A long table, and nobody looks at their phone.
+PT: Uma mesa comprida, e ninguém olha o celular.
+
+ES: {0} se ríe. «Lo sabía.» Pero se ríe menos que antes.
+EN: {0} laughs. “I knew it.” But it's a smaller laugh than before.
+PT: {0} ri. «Eu sabia.» Mas ri menos que antes.
+
+ES: Sigue sin llegar
+EN: Still not there
+PT: Ainda não chegou
+
+ES: {0} te recuerda lo que dijiste aquella noche.
+EN: {0} reminds you of what you said that night.
+PT: {0} te lembra o que você disse naquela noite.
+
+ES: Ha pasado un año largo y todavía no lo tienes.
+EN: Over a year has gone by and you still don't have it.
+PT: Passou mais de um ano e você ainda não conseguiu.
+
+ES: Seguir a por ello
+EN: Keep going after it
+PT: Continuar atrás disso
+
+ES: Admitir que ya no es lo que quieres
+EN: Admit it's no longer what you want
+PT: Admitir que já não é o que você quer
+
+ES: «Entonces deja de mirar el techo y duérmete», dice {0}.
+EN: “Then stop staring at the ceiling and go to sleep,” says {0}.
+PT: «Então pare de olhar para o teto e durma», diz {0}.
+
+ES: No es rendirse. Es otra cosa, y todavía no tiene nombre.
+EN: It isn't giving up. It's something else, and it doesn't have a name yet.
+PT: Não é desistir. É outra coisa, e ainda não tem nome.
+
+ES: {0} ya no puede vivir sin ayuda
+EN: {0} can't live without help any more
+PT: {0} já não pode viver sem ajuda
+
+ES: {0}, {1}, se dejó anoche el fuego encendido. No ha pasado nada.
+EN: {0}, {1}, left the stove on last night. Nothing happened.
+PT: {0}, {1}, deixou o fogão aceso ontem à noite. Não aconteceu nada.
+
+ES: Esta vez.
+EN: This time.
+PT: Desta vez.
+
+ES: Que se venga contigo
+EN: Move in together
+PT: Trazer para a sua casa
+
+ES: Buscar la mejor residencia
+EN: Find the best care home
+PT: Procurar a melhor casa de repouso
+
+ES: Trae tres maletas y una lámpara horrible. La lámpara va al salón.
+EN: Three suitcases and a horrible lamp arrive. The lamp goes in the living room.
+PT: Traz três malas e um abajur horrível. O abajur vai para a sala.
+
+ES: Jardín, médico y tres compañeros de cartas. {0} dice que está bien. Lo dice mirando la puerta.
+EN: A garden, a doctor and three card partners. {0} says it's fine. With eyes on the door.
+PT: Jardim, médico e três parceiros de baralho. {0} diz que está bem. Diz olhando para a porta.
+
+ES: Las noches con {0}
+EN: The nights with {0}
+PT: As noites com {0}
+
+ES: {0} se despierta de madrugada y te encuentra viendo peleas.
+EN: {0} wakes up in the small hours and finds you watching fights.
+PT: {0} acorda de madrugada e te encontra vendo lutas.
+
+ES: {0} te dice que la casa se ha quedado pequeña.
+EN: {0} tells you the house has got too small.
+PT: {0} te diz que a casa ficou pequena.
+
+ES: Se sienta a tu lado y pregunta quién gana.
+EN: Sits down next to you and asks who's winning.
+PT: Senta ao seu lado e pergunta quem está ganhando.
+
+ES: Seguir así
+EN: Carry on like this
+PT: Continuar assim
+
+ES: Pagar ayuda en casa
+EN: Pay for help at home
+PT: Pagar ajuda em casa
+
+ES: Aprende los nombres de todos tus rivales. No le cae bien ninguno.
+EN: Learns the names of all your opponents. Doesn't like any of them.
+PT: Aprende os nomes de todos os seus rivais. Não gosta de nenhum.
+
+ES: Alguien viene por las mañanas. Todos dormís mejor.
+EN: Someone comes in the mornings. Everyone sleeps better.
+PT: Alguém vem de manhã. Todos dormem melhor.
+
+ES: Domingo de visita
+EN: Sunday visit
+PT: Visita de domingo
+
+ES: {0} te ha guardado el postre. Lleva guardándolo tres domingos.
+EN: {0} saved you some dessert. For the third Sunday running.
+PT: {0} guardou a sobremesa para você. Faz três domingos que guarda.
+
+ES: Ir todos los domingos
+EN: Go every Sunday
+PT: Ir todos os domingos
+
+ES: Llevarle a ver tu próxima pelea
+EN: Offer a seat at your next fight
+PT: Levar para ver a sua próxima luta
+
+ES: Los domingos dejan de ser de descanso. Compensa.
+EN: Sundays are no longer for resting. It's worth it.
+PT: Os domingos deixam de ser de descanso. Compensa.
+
+ES: Vienen también los tres de las cartas. Nadie anima más.
+EN: The three card players come too. Nobody cheers louder.
+PT: Vêm também os três do baralho. Ninguém torce mais.
+
+ES: «Esto no sale de aquí»
+EN: “This stays between us”
+PT: «Isto não sai daqui»
+
+ES: {0} se quita la venda y te enseña la mano. Está rota.
+EN: {0} takes off the wrap and shows you the hand. It's broken.
+PT: {0} tira a bandagem e te mostra a mão. Está quebrada.
+
+ES: Va a pelear igual y te pide que no se lo digas a nadie.
+EN: The fight is still on, and you're asked not to tell anyone.
+PT: Vai lutar assim mesmo e te pede que não conte a ninguém.
+
+ES: Guardar el secreto
+EN: Keep the secret
+PT: Guardar o segredo
+
+ES: Decírselo al médico del equipo
+EN: Tell the team doctor
+PT: Contar ao médico da equipe
+
+ES: Le ayudas a vendarse. Aprieta los dientes y sonríe.
+EN: You help with the wrapping. Clenched teeth, and a smile.
+PT: Você ajuda a enfaixar. Aperta os dentes e sorri.
+
+ES: Le hacen una placa. {0} sale de la consulta y pasa por tu lado sin mirarte.
+EN: There's an X-ray. {0} leaves the doctor's room and walks past without looking at you.
+PT: Tiram uma radiografia. {0} sai do consultório e passa ao seu lado sem te olhar.
+
+ES: {0}, con la mano curada
+EN: {0}, hand healed
+PT: {0}, com a mão curada
+
+ES: Dos meses parado y una mano que vuelve a cerrar bien.
+EN: Two months off and a hand that closes properly again.
+PT: Dois meses parado e uma mão que volta a fechar bem.
+
+ES: {0} te espera a la salida del gimnasio.
+EN: {0} is waiting for you outside the gym.
+PT: {0} te espera na saída da academia.
+
+ES: Decirle que lo volverías a hacer
+EN: Say you'd do it again
+PT: Dizer que faria de novo
+
+ES: «Lo sé», dice {0}. «Por eso he venido.»
+EN: “I know,” says {0}. “That's why I came.”
+PT: «Eu sei», diz {0}. «Por isso eu vim.»
+
+ES: «Pues la próxima vez no te enseño nada.»
+EN: “Then next time I won't show you anything.”
+PT: «Pois da próxima vez não te mostro nada.»
+
+ES: Os quedáis un rato apoyados en la pared, sin prisa.
+EN: You stay a while, leaning on the wall, in no hurry.
+PT: Vocês ficam um tempo encostados na parede, sem pressa.
+
+ES: {0} ganó con una mano
+EN: {0} won one-handed
+PT: {0} ganhou com uma mão
+
+ES: En el vestuario levanta la mano buena y te señala.
+EN: In the dressing room the good hand goes up and points at you.
+PT: No vestiário levanta a mão boa e aponta para você.
+
+ES: Decirle que no vuelva a pedírtelo
+EN: Say never to ask that again
+PT: Dizer que não te peça isso de novo
+
+ES: Chocarla
+EN: High-five
+PT: Bater a mão
+
+ES: Se ríe. Luego ve que lo dices en serio y deja de reírse.
+EN: A laugh. Then it's clear you mean it, and the laugh stops.
+PT: Ri. Depois vê que você fala sério e para de rir.
+
+ES: La historia de la mano rota crecerá con los años.
+EN: The story of the broken hand will grow over the years.
+PT: A história da mão quebrada vai crescer com os anos.
+
+ES: Lo que callaste
+EN: What you kept quiet
+PT: O que você calou
+
+ES: {0} ha perdido contra {1}, y la mano ya no es la que era.
+EN: {0} lost to {1}, and the hand isn't what it was.
+PT: {0} perdeu para {1}, e a mão já não é a mesma.
+
+ES: El entrenador pregunta quién lo sabía.
+EN: The coach asks who knew.
+PT: O treinador pergunta quem sabia.
+
+ES: Levantar la mano
+EN: Put your hand up
+PT: Levantar a mão
+
+ES: Mirar al suelo
+EN: Look at the floor
+PT: Olhar para o chão
+
+ES: La bronca es larga. {0} te mira y baja la cabeza: sabe que podrías haberte callado.
+EN: It's a long telling-off. {0} looks at you and then down: you could have kept quiet.
+PT: A bronca é longa. {0} te olha e baixa a cabeça: sabe que você poderia ter se calado.
+
+ES: Nadie dice nada. {0} tampoco. Pero lo sabéis los dos.
+EN: Nobody says a thing. Neither does {0}. But you both know.
+PT: Ninguém diz nada. {0} também não. Mas os dois sabem.
+
+ES: Un café con un periodista
+EN: A coffee with a journalist
+PT: Um café com um jornalista
+
+ES: Sabe que {0} pasó por algo feo en su casa y que tú estabas cerca.
+EN: There's a story about something ugly at {0}'s home, and that you were close by.
+PT: Sabe que {0} passou por algo feio em casa e que você estava por perto.
+
+ES: Solo le falta que alguien lo confirme. Ofrece {0}.{1}
+EN: All that's missing is someone to confirm it. The offer is {0}.{1}
+PT: Só falta alguém confirmar. Oferece {0}.{1}
+
+ES: No es que os llevéis bien, precisamente.
+EN: You're not exactly friends.
+PT: Não é que vocês se deem bem, exatamente.
+
+ES: Contar lo que sabes
+EN: Tell what you know
+PT: Contar o que você sabe
+
+ES: Pagar el café e irte
+EN: Pay for the coffee and leave
+PT: Pagar o café e ir embora
+
+ES: Sale el domingo, sin tu nombre. «Alguien de su entorno», pone.
+EN: It runs on Sunday, without your name. “A source close to the fighter,” it says.
+PT: Sai no domingo, sem o seu nome. «Alguém próximo», diz.
+
+ES: Deja su tarjeta en la mesa. La dejas donde está.
+EN: There's a card left on the table. You leave it where it is.
+PT: Deixa o cartão na mesa. Você o deixa onde está.
+
+ES: {0} sabe que callaste
+EN: {0} knows you kept quiet
+PT: {0} sabe que você se calou
+
+ES: La historia salió igual, por otro lado. El periodista le contó a {0} quién no quiso hablar.
+EN: The story came out anyway, from elsewhere. The journalist told {0} who wouldn't talk.
+PT: A história saiu do mesmo jeito, por outro lado. O jornalista contou a {0} quem não quis falar.
+
+ES: Te llega un mensaje suyo, de dos líneas.
+EN: You get a two-line message.
+PT: Chega uma mensagem de duas linhas.
+
+ES: No darle importancia
+EN: Make nothing of it
+PT: Não dar importância
+
+ES: Os debéis una comida desde hoy.
+EN: You owe each other a meal from today.
+PT: A partir de hoje vocês se devem um almoço.
+
+ES: No hace falta que se sepa. Se sabe.
+EN: It doesn't need to be known. It's known.
+PT: Não precisa que se saiba. Se sabe.
+
+ES: {0} te pide consejo
+EN: {0} asks you for advice
+PT: {0} te pede conselho
+
+ES: {0} no sabe quién habló. Te lo cuenta a ti, justo a ti.
+EN: {0} doesn't know who talked. And tells you about it, you of all people.
+PT: {0} não sabe quem falou. E conta para você, justo para você.
+
+ES: «¿Tú qué harías?»
+EN: “What would you do?”
+PT: «O que você faria?»
+
+ES: Confesar que fuiste tú
+EN: Confess it was you
+PT: Confessar que foi você
+
+ES: Decirle que lo olvide
+EN: Say to forget about it
+PT: Dizer que esqueça
+
+ES: Tarda en entenderlo. Después te pide que te vayas.
+EN: It takes a while to sink in. Then you're asked to leave.
+PT: Demora a entender. Depois te pede que vá embora.
+
+ES: Te da las gracias. Son las gracias que peor te han sentado en la vida.
+EN: You're thanked. No thanks have ever felt worse.
+PT: Te agradece. É o agradecimento que pior caiu na sua vida.
+
+ES: {0} ya sabe quién habló
+EN: {0} knows who talked
+PT: {0} já sabe quem falou
+
+ES: Alguien del programa se fue de la lengua.
+EN: Someone at the show let it slip.
+PT: Alguém do programa deu com a língua nos dentes.
+
+ES: {0} lo cuenta en público, con tu nombre y con lo que cobraste.
+EN: {0} tells it in public, with your name and what you were paid.
+PT: {0} conta em público, com o seu nome e com o que você recebeu.
+
+ES: Reconocerlo
+EN: Admit it
+PT: Reconhecer
+
+ES: Negarlo
+EN: Deny it
+PT: Negar
+
+ES: Donas el dinero. No arregla nada, pero ya no lo tienes.
+EN: You give the money away. It fixes nothing, but you no longer have it.
+PT: Você doa o dinheiro. Não conserta nada, mas já não o tem.
+
+ES: Hay un recibo con tu firma. Tarda dos días en aparecer.
+EN: There's a receipt with your signature. It takes two days to turn up.
+PT: Há um recibo com a sua assinatura. Demora dois dias para aparecer.
+
+ES: Tu rival no debería pelear
+EN: Your opponent shouldn't be fighting
+PT: Seu rival não deveria lutar
+
+ES: Alguien del gimnasio de {0} te escribe sin dar su nombre.
+EN: Someone from {0}'s gym writes to you without giving a name.
+PT: Alguém da academia de {0} te escreve sem dar o nome.
+
+ES: «Le tumbaron entrenando hace unos días. No sabía ni qué día era. Nadie se lo ha dicho a la comisión.»
+EN: “Got dropped in training a few days ago. Didn't even know what day it was. Nobody has told the commission.”
+PT: «Foi derrubado no treino há uns dias. Não sabia nem que dia era. Ninguém contou à comissão.»
+
+ES: Avisar a la comisión
+EN: Tell the commission
+PT: Avisar a comissão
+
+ES: Guardarte el mensaje
+EN: Keep the message to yourself
+PT: Guardar a mensagem para você
+
+ES: Le hacen pruebas y retrasan la pelea dieciséis días.
+EN: There are tests, and the fight is pushed back sixteen days.
+PT: Fazem exames e adiam a luta em dezesseis dias.
+
+ES: A la promotora no le ha gustado enterarse por ti.
+EN: The promotion didn't like hearing it from you.
+PT: A organização não gostou de saber por você.
+
+ES: Borras el mensaje. Luego te das cuenta de que te lo sabes de memoria.
+EN: You delete the message. Then you realise you know it by heart.
+PT: Você apaga a mensagem. Depois percebe que a sabe de cor.
+
+ES: «Me enteré de que fuiste tú quien avisó. El médico dice que me salvaste de algo gordo.»
+EN: “I heard it was you who told them. The doctor says you saved me from something serious.”
+PT: «Soube que foi você quem avisou. O médico diz que você me salvou de algo sério.»
+
+ES: Le ganaste, y aun así llama.
+EN: You won, and there's still a call.
+PT: Você ganhou, e ainda assim te liga.
+
+ES: Acaba de ganarte, y te llama.
+EN: You've just lost, and there's a call.
+PT: Acaba de ganhar de você, e te liga.
+
+ES: «Tú habrías hecho lo mismo.» Al otro lado se callan un segundo de más.
+EN: “You'd have done the same.” There's a second too much silence on the line.
+PT: «Você teria feito o mesmo.» Do outro lado se calam um segundo a mais.
+
+ES: Media hora de teléfono. Os deseáis suerte para las que vengan.
+EN: Half an hour on the phone. You wish each other luck for whatever's next.
+PT: Meia hora de telefone. Vocês se desejam sorte para as próximas.
+
+ES: El mensaje que borraste
+EN: The message you deleted
+PT: A mensagem que você apagou
+
+ES: La pelea acabó y {0} está bien.
+EN: The fight is over and {0} is fine.
+PT: A luta acabou e {0} está bem.
+
+ES: Esta vez no pasó nada.
+EN: Nothing happened this time.
+PT: Desta vez não aconteceu nada.
+
+ES: Prometerte que no habrá otra
+EN: Promise yourself there won't be another
+PT: Prometer a si que não haverá outra
+
+ES: Convencerte de que exageraban
+EN: Convince yourself they were exaggerating
+PT: Se convencer de que exageravam
+
+ES: Es fácil prometerlo cuando ha salido bien.
+EN: It's easy to promise when it went well.
+PT: É fácil prometer quando deu certo.
+
+ES: Seguramente. Seguro que sí.
+EN: Probably. Surely.
+PT: Provavelmente. Com certeza.
+
+ES: {0} pasó la noche en el hospital
+EN: {0} spent the night in hospital
+PT: {0} passou a noite no hospital
+
+ES: Tu mano fue buena. Quizá no hacía falta que fuera tan buena.
+EN: It was a good punch. Maybe it didn't need to be that good.
+PT: Seu golpe foi bom. Talvez não precisasse ser tão bom.
+
+ES: Le tienen en observación y no dejan entrar a la prensa.
+EN: It's a night under observation, and the press isn't allowed in.
+PT: Está em observação e não deixam a imprensa entrar.
+
+ES: Ir a verle y contárselo
+EN: Visit and tell the truth
+PT: Visitar e contar
+
+ES: Mandar un mensaje de ánimo
+EN: Send a get-well message
+PT: Mandar uma mensagem de apoio
+
+ES: «Yo también lo sabía», dice. «Y salí igual.»
+EN: “I knew it too,” comes the answer. “And I still walked out.”
+PT: «Eu também sabia», diz. «E entrei do mesmo jeito.»
+
+ES: Escucha hasta el final y señala la puerta.
+EN: Listens to the end and points at the door.
+PT: Escuta até o fim e aponta para a porta.
+
+ES: Contesta con un pulgar hacia arriba. Tú sabes lo que no has dicho.
+EN: The answer is a thumbs up. You know what you didn't say.
+PT: Responde com um polegar para cima. Você sabe o que não disse.
+
+ES: {0} es quien más lo merece
+EN: {0} deserves it most
+PT: {0} é quem mais merece
+
+ES: El cinturón lo tiene {0}
+EN: {0} has the belt
+PT: O cinturão está com {0}
+
+ES: La promotora quiere que defiendas contra {0}, de tu gimnasio.
+EN: The promotion wants you to defend against {0}, from your own gym.
+PT: A organização quer que você defenda contra {0}, da sua academia.
+
+ES: Lleváis años partiéndoos la cara a diario, y luego la cena.
+EN: You've spent years beating each other up daily, and then dinner.
+PT: Vocês passam anos se batendo todo dia, e depois o jantar.
+
+ES: Te ofrecen pelear por el título. Lo tiene {0}, de tu gimnasio.
+EN: You're offered a title fight. The champion is {0}, from your own gym.
+PT: Te oferecem lutar pelo título. Está com {0}, da sua academia.
+
+ES: Casi todo lo que sabes de defender lo aprendiste a su lado.
+EN: Almost everything you know about defence you learned side by side.
+PT: Quase tudo o que você sabe de defesa aprendeu ao seu lado.
+
+ES: Decir que contra {0}, no
+EN: Say no to fighting {0}
+PT: Dizer que contra {0}, não
+
+ES: La promotora ya tiene los dos nombres.
+EN: The promotion has both names now.
+PT: A organização já tem os dois nomes.
+
+ES: Al día siguiente hay dos turnos de entrenamiento: el tuyo y el suyo.
+EN: The next day there are two training slots: yours and the other one.
+PT: No dia seguinte há dois turnos de treino: o seu e o outro.
+
+ES: En la promotora no lo entienden. {0} no dice nada, pero ese día se queda a recoger contigo.
+EN: The promotion doesn't get it. {0} says nothing, but stays behind that day to tidy up with you.
+PT: Na organização não entendem. {0} não diz nada, mas nesse dia fica para arrumar com você.
+
+ES: La taquilla vacía de {0}
+EN: {0}'s empty locker
+PT: O armário vazio de {0}
+
+ES: Se ha llevado todo menos una cosa: el protector que le regalaste.
+EN: Everything's gone except one thing: the mouthguard you gave as a present.
+PT: Levou tudo menos uma coisa: o protetor que você deu de presente.
+
+ES: Está encima del banco, a la vista.
+EN: It's on the bench, in plain sight.
+PT: Está em cima do banco, à vista.
+
+ES: Guardárselo hasta después
+EN: Keep it until afterwards
+PT: Guardar até depois
+
+ES: Dejarlo donde está
+EN: Leave it where it is
+PT: Deixar onde está
+
+ES: Lo metes en tu bolsa. Pase lo que pase, se lo vas a devolver.
+EN: It goes in your bag. Whatever happens, you're giving it back.
+PT: Você põe na sua bolsa. Aconteça o que acontecer, vai devolver.
+
+ES: Al día siguiente no está. Alguien ha hecho una foto y ya es noticia.
+EN: The next day it's gone. Someone took a photo and it's already news.
+PT: No dia seguinte não está. Alguém tirou uma foto e já é notícia.
+
+ES: El cinturón ya no está en casa
+EN: The belt is no longer at home
+PT: O cinturão já não está em casa
+
+ES: {0} no es campeón. Lo tiene alguien de fuera.
+EN: {0} is no longer champion. An outsider has the belt.
+PT: {0} já não é campeão. Está com alguém de fora.
+
+ES: «Tenías que haber peleado tú conmigo», te dice. «Al menos se habría quedado aquí.»
+EN: “You should have fought me,” you hear. “At least it would have stayed here.”
+PT: «Você devia ter lutado comigo», te diz. «Pelo menos teria ficado aqui.»
+
+ES: Ir a por él, por los dos
+EN: Go and get it, for both of you
+PT: Ir atrás dele, pelos dois
+
+ES: Decirle que no te arrepientes
+EN: Say you don't regret it
+PT: Dizer que não se arrepende
+
+ES: Desde mañana, {0} lleva tu campamento. No acepta un no.
+EN: From tomorrow, {0} runs your camp. No isn't an answer.
+PT: A partir de amanhã, {0} comanda o seu camp. Não aceita um não.
+
+ES: Te da un golpe en el hombro. Fuerte. Es su manera.
+EN: You get a punch on the shoulder. A hard one. That's a thank-you.
+PT: Te dá um soco no ombro. Forte. É o jeito dele.
+
+ES: Otra vez la misma pregunta
+EN: The same question again
+PT: De novo a mesma pergunta
+
+ES: Un año después, en cada entrevista: «¿Cuándo peleas con {0}?»
+EN: A year later, in every interview: “When will you fight {0}?”
+PT: Um ano depois, em cada entrevista: «Quando você luta com {0}?»
+
+ES: {0} te mira desde la otra silla.
+EN: {0} looks at you from the other chair.
+PT: {0} te olha da outra cadeira.
+
+ES: Repetir que nunca
+EN: Repeat that it'll never happen
+PT: Repetir que isso nunca
+
+ES: Decir que todo tiene un precio
+EN: Say everything has a price
+PT: Dizer que tudo tem um preço
+
+ES: Los periodistas suspiran. {0} sonríe por primera vez en toda la mañana.
+EN: The journalists sigh. {0} smiles for the first time all morning.
+PT: Os jornalistas suspiram. {0} sorri pela primeira vez em toda a manhã.
+
+ES: Es una broma. Casi todos se ríen.
+EN: It's a joke. Almost everyone laughs.
+PT: É uma piada. Quase todos riem.
+
+ES: Ser campeón
+EN: To be champion
+PT: Ser campeão
+
+ES: Que a los míos no les falte nada
+EN: For my people to want for nothing
+PT: Que não falte nada aos meus
+
+ES: Que a otros les cueste menos
+EN: To make it easier for others
+PT: Que para outros seja mais fácil
+
+ES: Que se acuerden de mí
+EN: To be remembered
+PT: Que se lembrem de mim
+
+ES: Asegurar el futuro
+EN: To secure the future
+PT: Garantir o futuro
+
+ES: Volver a creer en mí
+EN: To believe in myself again
+PT: Voltar a acreditar em mim
+
+ES: Se fue
+EN: Passed away
+PT: Se foi
+
+ES: Tu tiempo
+EN: Your time
+PT: Seu tempo
+
+ES: Cómo te ven
+EN: How they see you
+PT: Como te veem
+
+ES: Te quedan {0} tardes sueltas este mes. Una visita se lleva {1}.
+EN: You have {0} free afternoons left this month. A visit takes {1}.
+PT: Restam {0} tardes livres este mês. Uma visita leva {1}.
+
+ES: Este mes no te quedan tardes para ir a ver a nadie.
+EN: You have no afternoons left to visit anyone this month.
+PT: Este mês não restam tardes para visitar ninguém.
+
+ES: LOS QUE FALTAN
+EN: THOSE WHO ARE GONE
+PT: OS QUE FALTAM
+
+ES: Ya os habéis visto este mes
+EN: You've already met up this month
+PT: Vocês já se viram este mês
+
+ES: Pasar una tarde
+EN: Spend an afternoon
+PT: Passar uma tarde
+
+ES: Tus tardes del mes
+EN: Your afternoons this month
+PT: Suas tardes do mês
+
+ES: El campamento
+EN: The camp
+PT: O camp
+
+ES: Lo firmado con tus marcas
+EN: What you signed with your brands
+PT: O que você assinou com suas marcas
+
+ES: Tus hijos
+EN: Your children
+PT: Seus filhos
+
+ES: Tus negocios
+EN: Your businesses
+PT: Seus negócios
+
+ES: Libres: {0}. Repartidas: {1}. Sueltas: {2}.
+EN: Free: {0}. Assigned: {1}. Spare: {2}.
+PT: Livres: {0}. Distribuídas: {1}. Soltas: {2}.
+
+ES: No caben todas: este mes se recorta de donde más hay.
+EN: They don't all fit: this month the biggest one gets trimmed.
+PT: Não cabem todas: este mês se corta de onde há mais.
+
+ES: QUIÉN LO LLEVA
+EN: WHO RUNS IT
+PT: QUEM CUIDA
+
+ES: En qué punto estás
+EN: Where you are
+PT: Em que ponto você está
+
+ES: Lo que persigues
+EN: What you're chasing
+PT: O que você persegue
+
+ES: Se habla de ti más de lo que has demostrado en la jaula.
+EN: You're talked about more than you've proved in the cage.
+PT: Fala-se de você mais do que você provou no octógono.
+
+ES: Eres mejor de lo que se dice de ti.
+EN: You're better than people say.
+PT: Você é melhor do que dizem.
+
+ES: Lo que se dice de ti se parece a lo que eres.
+EN: What people say about you is close to what you are.
+PT: O que dizem de você se parece com o que você é.
+
+ES: Cómo eres
+EN: What you're like
+PT: Como você é
+
+ES: Aún no has tenido que elegir nada difícil. Esto lo escriben tus decisiones.
+EN: You haven't had to make a hard choice yet. Your decisions write this.
+PT: Você ainda não teve que escolher nada difícil. Quem escreve isto são as suas decisões.
+
+ES: Según quién mire
+EN: Depending on who's looking
+PT: Segundo quem olha
+
+ES: Como deportista
+EN: As an athlete
+PT: Como atleta
+
+ES: Como profesional
+EN: As a professional
+PT: Como profissional
+
+ES: Para las marcas
+EN: To the brands
+PT: Para as marcas
+
+ES: La afición
+EN: The fans
+PT: A torcida
+
+ES: Los entrenadores
+EN: The coaches
+PT: Os treinadores
+
+ES: Los representantes
+EN: The agents
+PT: Os empresários
+
+ES: La prensa
+EN: The press
+PT: A imprensa
+
+ES: La historia
+EN: History
+PT: A história
+
+ES: De lo mejor que hay
+EN: As good as it gets
+PT: Do melhor que há
+
+ES: Muy bien visto
+EN: Very well regarded
+PT: Muito bem visto
+
+ES: Bien visto
+EN: Well regarded
+PT: Bem visto
+
+ES: Ni fu ni fa
+EN: Neither here nor there
+PT: Nem bom nem ruim
+
+ES: Mal visto
+EN: Badly regarded
+PT: Mal visto
+
+ES: Tu cuaderno
+EN: Your notebook
+PT: Seu caderno
+
+ES: Meses viendo peleas con un cuaderno. Empiezas a ver los golpes antes.
+EN: Months watching fights with a notebook. You start to see the punches sooner.
+PT: Meses vendo lutas com um caderno. Você começa a ver os golpes antes.
+
+ES: Os cuesta arrancar. A la hora, {0} ya se ríe de algo.
+EN: It's slow to get going. An hour in, {0} is laughing at something.
+PT: Custa a engrenar. Depois de uma hora, {0} já ri de alguma coisa.
+
+ES: Paseáis despacio. {0} se para cada poco y dice que es por mirar los escaparates.
+EN: You stroll slowly. {0} stops every few steps, to look at the shop windows apparently.
+PT: Vocês passeiam devagar. {0} para a cada pouco e diz que é para olhar as vitrines.
+
+ES: Coméis demasiado. {0} te pregunta por todo menos por las peleas.
+EN: You eat too much. {0} asks you about everything except the fights.
+PT: Vocês comem demais. {0} te pergunta de tudo menos das lutas.
+
+ES: Arregláis un grifo que llevaba meses goteando. Bueno, lo arregla {0}.
+EN: You fix a tap that had been dripping for months. Well, {0} does.
+PT: Vocês consertam uma torneira que pingava há meses. Bom, {0} conserta.
+
+ES: {0} guarda en un cajón todos los recortes en los que sales. No te lo dice: lo ves tú.
+EN: {0} keeps every cutting you appear in, in a drawer. Nobody tells you: you find it.
+PT: {0} guarda em uma gaveta todos os recortes em que você sai. Não te conta: você vê.
+
+ES: Una tarde entera en el parque. {0} quiere que le enseñes a caer.
+EN: A whole afternoon in the park. {0} wants you to teach how to fall.
+PT: Uma tarde inteira no parque. {0} quer que você ensine a cair.
+
+ES: {0} te gana a las cartas tres veces seguidas. Hace trampas y lo sabes.
+EN: {0} beats you at cards three times in a row. It's cheating, and you know it.
+PT: {0} ganha de você no baralho três vezes seguidas. Trapaceia, e você sabe.
+
+ES: El mismo saco, la misma humedad en la pared. {0} te corrige la guardia nada más verte.
+EN: The same bag, the same damp on the wall. {0} corrects your guard on sight.
+PT: O mesmo saco, a mesma umidade na parede. {0} corrige a sua guarda assim que te vê.
+
+ES: {0} te sienta a mirar a los chavales. «Ese eras tú», dice.
+EN: {0} sits you down to watch the kids. “That was you,” you hear.
+PT: {0} te põe sentado para olhar os garotos. «Esse era você», diz.
+
+ES: Acabáis contando la misma historia de siempre. Sigue teniendo gracia.
+EN: You end up telling the same old story. It's still funny.
+PT: Vocês acabam contando a mesma história de sempre. Continua tendo graça.
+
+ES: {0} te cuenta sus cosas. Nadie os pide una foto en toda la tarde.
+EN: {0} tells you what's going on. Nobody asks for a photo all afternoon.
+PT: {0} te conta as novidades. Ninguém pede uma foto a tarde toda.
+
+ES: Vais a ver un partido de barrio. {0} discute con el árbitro.
+EN: You go to a neighbourhood match. {0} argues with the referee.
+PT: Vocês vão ver um jogo de bairro. {0} discute com o juiz.
+
+ES: Pierdes a {0}
+EN: You lose {0}
+PT: Você perde {0}
+
+ES: Una victoria para {0}
+EN: A win for {0}
+PT: Uma vitória para {0}
+
+ES: {0} señala al cielo tras ganar. En la cinta de la mano lleva un nombre: {1}.
+EN: {0} points at the sky after winning. There's a name on the wrist tape: {1}.
+PT: {0} aponta para o céu depois de vencer. Na bandagem da mão há um nome: {1}.
+
+ES: Lo que has hecho últimamente
+EN: What you've done lately
+PT: O que você fez ultimamente
+
+ES: Lo último que has hecho
+EN: The last thing you did
+PT: A última coisa que você fez
+
+ES: La promotora en la que peleas
+EN: The promotion you fight in
+PT: A organização em que você luta
+
+ES: Tu puesto en el ranking
+EN: Your ranking
+PT: Seu lugar no ranking
+
+ES: Tu racha
+EN: Your streak
+PT: Sua sequência
+
+ES: Tus cinturones
+EN: Your belts
+PT: Seus cinturões
+
+ES: Las veces que no diste el peso
+EN: The times you missed weight
+PT: As vezes que você não bateu o peso
+
+ES: Tu disciplina
+EN: Your discipline
+PT: Sua disciplina
+
+ES: Lo que cuentan de tus entrenamientos
+EN: What's said about your training
+PT: O que contam dos seus treinos
+
+ES: Cómo haces las cosas
+EN: The way you do things
+PT: Como você faz as coisas
+
+ES: Los que te siguen
+EN: Your followers
+PT: Quem te segue
+
+ES: Las marcas que ya van contigo
+EN: The brands already with you
+PT: As marcas que já estão com você
+
+ES: Tus broncas
+EN: Your feuds
+PT: Suas brigas
+
+ES: Lo que dejas en cada pelea
+EN: What you leave in every fight
+PT: O que você deixa em cada luta
+
+ES: Tu carisma
+EN: Your charisma
+PT: Seu carisma
+
+ES: Hablas poco
+EN: You don't say much
+PT: Você fala pouco
+
+ES: Trabajas
+EN: You put the work in
+PT: Você trabalha
+
+ES: Dicen que cuesta hacerte entrenar
+EN: They say it's hard to get you training
+PT: Dizem que é difícil te fazer treinar
+
+ES: Una promesa que no cumpliste
+EN: A promise you didn't keep
+PT: Uma promessa que você não cumpriu
+
+ES: Lo que has hecho por otros
+EN: What you've done for others
+PT: O que você fez pelos outros
+
+ES: Lo que se puede ganar contigo
+EN: What can be earned with you
+PT: O que se pode ganhar com você
+
+ES: Cómo tratas a los tuyos
+EN: How you treat your people
+PT: Como você trata os seus
+
+ES: Lo que piensa tu promotora
+EN: What your promotion thinks
+PT: O que pensa a sua organização
+
+ES: Das titulares
+EN: You make headlines
+PT: Você dá manchetes
+
+ES: No das un titular
+EN: You don't give a headline
+PT: Você não dá uma manchete
+
+ES: Tus broncas venden
+EN: Your feuds sell
+PT: Suas brigas vendem
+
+ES: Cómo te comportas cuando no miran
+EN: How you behave when nobody's looking
+PT: Como você se comporta quando ninguém olha
+
+ES: Lo que llevas hecho
+EN: What you've achieved so far
+PT: O que você já fez
+
+ES: No falla nunca
+EN: Never lets you down
+PT: Nunca falha
+
+ES: A veces va a lo suyo
+EN: Sometimes looks after number one
+PT: Às vezes pensa só em si
+
+ES: Da lo que no tiene
+EN: Would give you anything
+PT: Dá o que não tem
+
+ES: Lleva la cuenta de todo
+EN: Keeps count of everything
+PT: Faz conta de tudo
+
+ES: El dinero le tira
+EN: Money has a pull
+PT: O dinheiro atrai
+
+ES: El dinero le da igual
+EN: Doesn't care about money
+PT: Não liga para dinheiro
+
+ES: Lo que empieza, lo acaba
+EN: Finishes what gets started
+PT: O que começa, termina
+
+ES: Deja las cosas a medias
+EN: Leaves things half done
+PT: Deixa as coisas pela metade
+
+ES: Le cuesta pedir perdón
+EN: Finds it hard to say sorry
+PT: Custa a pedir perdão
+
+ES: No le gusta destacar
+EN: Doesn't like standing out
+PT: Não gosta de aparecer
+
+ES: Habla antes de pensar
+EN: Talks before thinking
+PT: Fala antes de pensar
+
+ES: Se piensa mucho las cosas
+EN: Thinks things over a lot
+PT: Pensa muito nas coisas
+
+ES: Perdona pronto
+EN: Forgives quickly
+PT: Perdoa logo
+
+ES: No olvida una
+EN: Never forgets a thing
+PT: Não esquece uma
+
+ES: Es de no rendirse
+EN: Isn't one to give up
+PT: Não é de desistir
+
+ES: Se cansa pronto de todo
+EN: Tires of everything quickly
+PT: Logo se cansa de tudo
+
+ES: Los tuyos se acuerdan de quien aparece.
+EN: Your people remember who shows up.
+PT: Os seus se lembram de quem aparece.
+
+ES: Los de antes de que nadie supiera tu nombre.
+EN: The ones from before anyone knew your name.
+PT: Os de antes de alguém saber o seu nome.
+
+ES: Cámaras y marcas
+EN: Cameras and brands
+PT: Câmeras e marcas
+
+ES: Más gente te conoce. A cambio, estás menos en todo lo demás.
+EN: More people know you. In return, you're less present for everything else.
+PT: Mais gente te conhece. Em troca, você está menos em todo o resto.
+
+ES: Vídeo y pizarra
+EN: Video and whiteboard
+PT: Vídeo e quadro
+
+ES: Ver peleas con un cuaderno. Tarda en notarse.
+EN: Watching fights with a notebook. It takes a while to show.
+PT: Ver lutas com um caderno. Demora a se notar.
+
+ES: No hacer nada
+EN: Do nothing
+PT: Não fazer nada
+
+ES: El cuerpo lo agradece y la cabeza también.
+EN: Your body is grateful, and so is your head.
+PT: O corpo agradece e a cabeça também.
+
+ES: Lo llevas tú
+EN: You run it
+PT: Você cuida
+
+ES: Decides cada tarde.
+EN: You decide every afternoon.
+PT: Você decide cada tarde.
+
+ES: Tu representante
+EN: Your agent
+PT: Seu empresário
+
+ES: Buscará cámaras. Vive de un porcentaje.
+EN: Will look for cameras. That's how a percentage pays.
+PT: Vai buscar câmeras. Vive de uma porcentagem.
+
+ES: En casa
+EN: At home
+PT: Em casa
+
+ES: Los tuyos, primero. Las marcas esperarán.
+EN: Your people first. The brands can wait.
+PT: Os seus primeiro. As marcas vão esperar.
+
+ES: Está por escribir
+EN: Yet to be written
+PT: Está por escrever
+
+ES: Tu imagen
+EN: Your image
+PT: Sua imagem

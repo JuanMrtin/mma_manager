@@ -93,7 +93,7 @@ class _RetirementScreenState extends State<RetirementScreen> {
                 _rejilla(r),
                 if (r.titulos > 0) TitulosMundiales(r.titulos, r.defensas),
                 if (r.mejorVictoria != null) _mejorVictoria(r),
-                LegadoDeCarrera(rango: r.legacyRank, puntos: r.legacyScore, veredicto: r.veredicto, acento: acento),
+                LegadoDeCarrera(rango: r.legacyRank, puntos: r.legacyScore, veredicto: r.balance, acento: acento),
                 // Todo lo demás, en secciones que se abren (lib/salon_de_la_fama_screen.dart).
                 if (r.detalle != null && r.detalle!.peleas.isNotEmpty)
                   SeccionesDeCarrera(r.detalle!, id: 'retirada-${r.nombre}-${r.record}')

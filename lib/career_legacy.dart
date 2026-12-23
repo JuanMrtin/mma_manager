@@ -92,7 +92,7 @@ class CareerRecord {
         subs: r.subs,
         anosCarrera: r.anosCarrera,
         motivo: r.motivo,
-        veredicto: r.veredicto,
+        veredicto: r.balance,
         amateur: r.amateur,
         logros: r.logros,
         dineroFinal: r.dineroFinal,

@@ -7,6 +7,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/traduccion/traducir.dart';
 import 'package:mma_manager/despues.dart' show kPromocion;
 import 'package:mma_manager/despues_screen.dart';
 import 'package:mma_manager/establo.dart';
@@ -18,7 +19,6 @@ import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/noche.dart';
 import 'package:mma_manager/promotora_pro.dart';
 import 'package:mma_manager/theme/app_theme.dart';
-import 'package:mma_manager/widgets/kit.dart' show CtaButton;
 import 'package:mma_manager/widgets/selector_de_rol.dart';
 import 'package:mma_manager/world_sim.dart' show ligaDeEtiqueta;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -114,7 +114,8 @@ Future<void> _avanzar(WidgetTester t) async {
 /// Si al avanzar salta un suceso, se decide y se lee su resultado.
 Future<void> _leerSucesos(WidgetTester t, Manager m) async {
   for (int i = 0; i < 3 && m.pendingEvent != null; i++) {
-    final opcion = find.byType(CtaButton).first;
+    final ev = m.pendingEvent!;
+    final opcion = find.text(traducir(ev.opcion(ev.orden.first)).toUpperCase()).last;
     await t.ensureVisible(opcion);
     await t.pump(const Duration(milliseconds: 300));
     await t.tap(opcion);

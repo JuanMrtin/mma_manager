@@ -30,6 +30,12 @@ const List<String> _kCompleto = [kJab, kDerribo, kClinch, kControlSuelo, kSprawl
 
 /// La gente de cada región, de menos a más nivel.
 const Map<String, List<_Plantilla>> _kPorRegion = {
+  'Montañas': [
+    _Plantilla('Luchador del valle', 'Grappling', 'Lucha libre desde los seis años. No suelta lo que agarra.', 3, _kLucha),
+    _Plantilla('Sambista de combate', 'MMA Completo', 'Golpea para derribar y derriba para golpear.', 3, _kCompleto),
+    _Plantilla('Medallista de sambo', 'Sumisiones', 'Va a la pierna antes de que te des cuenta.', 4, [kLlaves, kDerribo, kControlSuelo, kDefSub]),
+    _Plantilla('Hijo de un campeón olímpico', 'Grappling Elite', 'Te derriba sin que sepas por dónde ha entrado.', 4, _kLucha),
+  ],
   'España': [
     _Plantilla('Boxeador de Valencia', 'Striking', 'Campeón autonómico de boxeo. Te afina las manos y la distancia.', 2, _kGolpeo),
     _Plantilla('Luchador olímpico vasco', 'Grappling', 'Lucha libre de la selección. Derribos y clinch de verdad.', 2, _kLucha),

@@ -8,7 +8,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/fighter.dart';
-import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/gym.dart';
 
 Fighter _f() => Fighter(
@@ -21,7 +20,8 @@ Fighter _f() => Fighter(
 
 Manager _m({List<ChronicInjury> cronicas = const []}) {
   final m = Manager(name: 'P', currentFighter: _f())
-    ..initGlobalFighters(generateDatabase())
+    // Sin mundo: las recaídas no dependen de los demás.
+    ..initGlobalFighters([])
     ..isProfessional = true;
   m.currentLeagueOffer = null;
   m.currentFighter.initSubSkills();

@@ -207,6 +207,40 @@ class FightEngine {
     return identical(yo, _refB) ? e.delRival : e;
   }
 
+  /// Qué hiciste al ver al rival lesionado en el descanso: 1, ir a por la
+  /// lesión; 2, pedir que lo miraran. 0, no te tocó decidir.
+  int anteLaLesion = 0;
+
+  /// Vas a por su lesión: lleva peor el ritmo y se queda antes sin aire.
+  String irAPorLaLesion() {
+    anteLaLesion = 1;
+    return 'Tu esquina lo dice bajito: ahí. Todo ahí.';
+  }
+
+  /// Pides que lo mire el médico. A veces lo para, y ganas; si le deja seguir,
+  /// ha descansado un buen rato gracias a ti.
+  String pedirQueLoParen(Fighter yo, Fighter rival) {
+    if (isFinished || lesionB == null) return '';
+    anteLaLesion = 2;
+    final int prob = switch (lesionB!.zona) {
+      ZonaLesionPelea.rodilla => 55,
+      ZonaLesionPelea.hombro => 45,
+      ZonaLesionPelea.costillas => 40,
+      ZonaLesionPelea.mano || ZonaLesionPelea.pie => 30,
+    };
+    if (_azarLesiones.nextInt(100) < prob) {
+      fightWinner = yo;
+      isFinished = true;
+      winMethod = 'TKO (Lesión)';
+      detalleFinal = 'TKO';
+      _generatePostFightStats(yo, rival, 'TKO por lesión ${_final()}');
+      return 'El médico niega con la cabeza y el árbitro abre los brazos. Se acabó: ganas.';
+    }
+    rival.currentStamina = (rival.currentStamina + 14).clamp(0.0, 100.0);
+    rival.currentHeadHealth = (rival.currentHeadHealth + 8).clamp(0.0, 100.0);
+    return 'El médico le deja seguir. Ha tenido dos minutos para respirar, y tú le has mirado a los ojos.';
+  }
+
   /// La lesión de [f] en esta pelea, si se la hizo.
   LesionDePelea? lesionDe(Fighter f) => identical(f, _refA) ? lesionA : lesionB;
 
@@ -788,6 +822,7 @@ class FightEngine {
     // Lesionado se lleva peor el ritmo.
     if (lesionA != null) moraleModA *= ritmoConLesion(lesionA!.zona);
     if (lesionB != null) moraleModB *= ritmoConLesion(lesionB!.zona);
+    if (anteLaLesion == 1) moraleModB *= 0.9;
 
     // Fatiga base
     double fatigueA = (fighterA.currentStamina / 100).clamp(0.3, 1.0);
@@ -966,7 +1001,7 @@ class FightEngine {
       final Fighter f = esA ? a : b;
       final LesionDePelea? ya = esA ? lesionA : lesionB;
       if (ya != null) {
-        f.currentStamina = (f.currentStamina - aireConLesion(ya.zona)).clamp(0.0, 100.0);
+        f.currentStamina = (f.currentStamina - aireConLesion(ya.zona) - (!esA && anteLaLesion == 1 ? 2 : 0)).clamp(0.0, 100.0);
         continue;
       }
       if (_azarLesiones.nextDouble() >= probPorMinuto(f.injuryProneness) * factorLesiones) continue;

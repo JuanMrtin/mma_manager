@@ -5,7 +5,7 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 
 **Estados:** ○ no existe · ◐ a medias · ● ya estaba, se amplía · ✔ cumplido (con su prueba en la última columna)
 
-**Ahora:** 57 sin empezar, 71 a medias, 9 que ya estaban, 2 cumplido(s) según la especificación (contando los escenarios).
+**Ahora:** 54 sin empezar, 73 a medias, 9 que ya estaban, 3 cumplido(s) según la especificación (contando los escenarios).
 
 ## 1. Fases
 
@@ -14,7 +14,8 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 | 0. Auditoría | ✔ |
 | 1. Red de seguridad, cinturones y configuración | ✔ |
 | 2. Identidad, memoria, relaciones, historias y un solo reloj | ✔ |
-| 3 a 10 | Pendientes |
+| 3. A tu entrenador le hacen una oferta | ✔ |
+| 4 a 10 | Pendientes |
 
 ## 2. Requisitos
 
@@ -36,17 +37,17 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 | 2.6 | Presets editables | 1 → 10 | ◐ | El perfil es un punto de partida y la configuración lleva nombre; falta guardar varias |
 | 2.7 | Cambiar opciones durante una partida | 1 → 10 | ◐ | `cambiar` apunta la fecha y no borra nada; falta la pantalla |
 | 2.8 | Configuración de frecuencia y ritmo | 1 → 10 | ◐ | Cuatro frecuencias; la usan los eventos con decisión |
-| 2.9 | Automatización inteligente | 1 → 10 | ◐ | Manual, asistida y automática en el modelo; ningún sistema las usa aún |
+| 2.9 | Automatización inteligente | 1 → 10 | ◐ | Manual, asistida y automática en el modelo; la vida y el equipo, en automático, deciden solos y lo cuentan en el buzón |
 | 2.10 | El realismo no debe modificar arbitrariamente la dificultad | 1 → 10 | ◐ | Lesiones, economía y carrera larga van aparte; probado que ningún perfil las toca |
 | **3** | **Simulación de vida y paso del tiempo** | | | |
-| 3.1 | Etapas de la vida | 4 | ◐ | `vida.dart`, solo peleando |
-| 3.2 | Acontecimientos vitales | 4 | ◐ | `vida.dart`, solo peleando |
-| 3.3 | Vida personal y equilibrio | 4 | ◐ | `vida.dart`, solo peleando |
-| 3.4 | Familia y entorno cercano | 4 | ◐ | `vida.dart`, solo peleando |
+| 3.1 | Etapas de la vida | 4 | ✔ | Ocho etapas según edad, nivel y oficio (`cercanos.dart`, `cercanos_test`) |
+| 3.2 | Acontecimientos vitales | 4 | ✔ | Dieciséis historias de casa, en todos los oficios (`historias_de_casa_test`) |
+| 3.3 | Vida personal y equilibrio | 4 | ✔ | Lo que dedicas a cada cosa cambia lo cerca que estáis (`cercanos_test`) |
+| 3.4 | Familia y entorno cercano | 4 | ✔ | Padres, hermanos, amigos, mentor, pareja e hijos como personas; envejecen, se jubilan y faltan (`cercanos_test`) |
 | **4** | **Sistema de personalidad profundo y evolutivo** | | | |
-| 4.1 | Rasgos de personalidad | 2 → 4 | ◐ | 20 rasgos graduales en `caracter.dart` (`caracter_test`); falta que se vayan conociendo en pantalla |
-| 4.2 | La personalidad debe cambiar | 2 → 4 | ◐ | Con la edad y lo vivido, distinto en cada uno (`caracter_test`) |
-| 4.3 | Personalidad y comportamiento autónomo | 2 → 4 | ◐ | Decide cómo te contestan en las historias; el resto de decisiones, en las fases 3 y 4 |
+| 4.1 | Rasgos de personalidad | 2 → 4 | ◐ | 20 rasgos graduales en `caracter.dart` (`caracter_test`); en Mi vida se conocen al veros (`mi_vida_pantalla_test`) |
+| 4.2 | La personalidad debe cambiar | 2 → 4 | ◐ | Con la edad y lo vivido, distinto en cada uno (`caracter_test`); la tuya, con lo que decides (`vidas_distintas_test`) |
+| 4.3 | Personalidad y comportamiento autónomo | 2 → 4 | ◐ | Decide cómo te contestan en las historias y si tu entrenador se queda, se va o te traiciona (`tecnicos_mil_historias_test`); el resto, en la fase 4 |
 | **5** | **Sistema de objetivos, sueños y motivaciones** | | | |
 | 5.1 | Objetivos personales | 2 → 4 | ◐ | 17 metas (`caracter_test`); falta que muevan decisiones |
 | 5.2 | Objetivos cambiantes | 2 → 4 | ◐ | Cambian con la situación y queda apuntado por qué (`Manager.mesDeLaGente`) |
@@ -57,9 +58,9 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 | 6.2 | Memoria de acontecimientos | 2 → 4 | ◐ | La relación sale de los hechos del archivo (`archivo_test`); más tipos de hecho, en cada fase |
 | 6.3 | Reencuentros | 2 → 4 | ◐ | Antiguo rival y antiguo compañero de trabajo (`historias_test`); solo peleando o entrenando, aún no desde los negocios |
 | **7** | **Sistema de reputación y percepción social** | | | |
-| 7.1 | Reputaciones | 4 → 7 | ◐ | Reputación, prensa, tirón, promotoras |
-| 7.2 | Percepción y realidad | 4 → 7 | ◐ | Reputación, prensa, tirón, promotoras |
-| 7.3 | Consecuencias | 4 → 7 | ◐ | Reputación, prensa, tirón, promotoras |
+| 7.1 | Reputaciones | 4 → 7 | ◐ | Diez miradas, cada una con su porqué (`reputaciones.dart`, `cercanos_test`); falta la de los demás |
+| 7.2 | Percepción y realidad | 4 → 7 | ◐ | Se dice si tu fama va por delante o por detrás de tu nivel |
+| 7.3 | Consecuencias | 4 → 7 | ◐ | Inclinan hasta un 8 % marcas, bolsas de las ofertas y lo que piden los entrenadores |
 | **8** | **Sistema de economía personal y patrimonio** | | | |
 | 8.1 | Ingresos | 6 | ● | `patrimonio.dart`; falta deuda real y malas decisiones |
 | 8.2 | Gastos | 6 | ● | `patrimonio.dart`; falta deuda real y malas decisiones |
@@ -75,9 +76,9 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 | 10.3 | Narrador contextual | 2 → 7 | ◐ | El reencuentro cuenta cuándo fue, quién ganó y qué había en juego |
 | 10.4 | Variedad narrativa | 2 → 7 | ◐ | Enfriamiento por persona, por tipo y entre historias; doce tipos; sale 2,8 al año (`tool/sim/historias_sim_test.dart`). Falta más texto |
 | **11** | **Sistema de calendario, rutinas y gestión del tiempo** | | | |
-| 11.1 | Agenda | 4 | ◐ | Días y campamento; sin delegación |
-| 11.2 | Tiempo limitado | 4 | ◐ | Días y campamento; sin delegación |
-| 11.3 | Delegación | 4 | ◐ | Días y campamento; sin delegación |
+| 11.1 | Agenda | 4 | ✔ | Catorce tardes al mes en la app Mi vida (`tu_tiempo.dart`) |
+| 11.2 | Tiempo limitado | 4 | ✔ | El campamento, las marcas, los hijos y los negocios se llevan tardes; el resto se reparte (`cercanos_test`) |
+| 11.3 | Delegación | 4 | ✔ | Lo llevas tú, tu representante o en casa, y cada uno tira para lo suyo (`cercanos_test`) |
 | **12** | **Sistema de información, investigación y descubrimiento** | | | |
 | 12.1 | Información imperfecta | 5A | ◐ | `techo.dart`, ojeadores |
 | 12.2 | Scouting | 5A | ◐ | `techo.dart`, ojeadores |
@@ -98,13 +99,13 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 | 16.3 | Legado generacional | 7 | ◐ | Hijo peleador, pupilos |
 | 17 | Sistema de personalización y construcción de identidad | 4 → 7 | ◐ | `imagen.dart`, estilo, base |
 | 18 | Sistema de progresión y desbloqueo natural | 6 | ◐ | Metas de negocio, logros |
-| 19 | Sistema de decisiones con consecuencias reales | 2 → 4 | ◐ | Las historias por etapas se acuerdan de lo que hiciste (`historias_escenas_test`); ir de sparring cuesta ocho días, cansa y puede lesionar (`de_sparring_test`); lo que da un suceso ya no se borra al entrenar; faltan las decisiones de película (familia, amigos, traiciones): fases 3 a 7, en `PLAN_REALISMO.md` |
+| 19 | Sistema de decisiones con consecuencias reales | 2 → 4 | ◐ | Las historias por etapas se acuerdan de lo que hiciste (`historias_escenas_test`); ir de sparring cuesta ocho días, cansa y puede lesionar (`de_sparring_test`); una marcha se lleva gente, cuesta entrenar peor y vuelve años después (`tecnicos_partida_test`); lo que da un suceso ya no se borra al entrenar; la primera traición, hecha; faltan las demás decisiones de película (familia, amigos): fases 4 a 7, en `PLAN_REALISMO.md` |
 | **20** | **Arquitectura: sistemas interconectados** | | | |
 | 20.1 | Arquitectura de configuración | 1 | ✔ | `realismo_config_test`, `partidas_antiguas_test` |
 | 20.2 | Compatibilidad y rendimiento | 1 → 8 | ◐ | `tool/sim/mundo_largo_test.dart`: el avance no se nota y el guardado crece un 24 % en 30 años con el archivo. Solo quien tiene trato contigo lleva metas; los niveles de simulación, en la Fase 8 |
 | 27 | Mundo MMA autónomo: una simulación que no gira alrededor del jugador | 1 → 5C | ◐ | Títulos de todos los pesos sin mirar al jugador (`cinturones_test`) |
 | 28 | Gimnasios como instituciones con historia y personalidad | 5A | ◐ | 14 gimnasios fijos; el tuyo evoluciona |
-| 29 | Entrenadores: biografía, capacidad docente y relaciones | 3 → 5A | ◐ | Sin estado ni biografía |
+| 29 | Entrenadores: biografía, capacidad docente y relaciones | 3 → 5A | ◐ | Quien te entrena tiene pasado, vida, carácter, fama y dotes para enseñar, y su historia contigo (`tecnicos_partida_test`); faltan los de los demás gimnasios |
 | 30 | Equipo técnico, compañeros y dinámica interna del gimnasio | 5A | ◐ | Química y normas del establo |
 | 31 | Desarrollo individual y potencial dinámico del peleador | 5A | ◐ | Techo casi fijo |
 | 32 | Representantes individuales y agencias | 5B | ◐ | 7 agentes |
@@ -157,21 +158,21 @@ puede quedarse sin estado, sin fase y sin prueba. El plan está en `PLAN_REALISM
 | Escenario | Qué comprueba | Fase | Estado |
 |---|---|---|---|
 | A | Evolución de un prospecto | 5 | ○ |
-| B | Carrera irregular | 4 | ○ |
+| B | Carrera irregular | 4 → 5 | ◐ `vidas_distintas_test`: decisiones y reputación; el potencial, en la 5 |
 | C | Conflicto de gimnasio | 5 | ○ |
 | D | Retirada y segunda carrera | 6 | ○ |
 | E | Mundo autónomo | 1 → 5 | ○ |
 | F | Memoria histórica | 2 → 7 | ✔ |
 | G | Economía | 6 | ○ |
-| H | Narrativa emergente | 3 | ○ |
-| I | Experiencia rápida | 4 → 10 | ○ |
+| H | Narrativa emergente | 3 | ✔ `tecnicos_partida_test`: una marcha hace dudar a otros |
+| I | Experiencia rápida | 4 → 10 | ◐ `vidas_distintas_test`; falta la pantalla del perfil |
 | J | Experiencia hiperrealista | 10 | ○ |
-| K | Configuración híbrida | 4 → 10 | ○ |
+| K | Configuración híbrida | 4 → 10 | ◐ `vidas_distintas_test`; falta la pantalla |
 | L | Cambio de configuración | 10 | ○ |
 | M | Prospecto que cambia de potencial | 5 | ○ |
-| N | Entrenador con pasado de campeón pero poca capacidad docente | 5 | ○ |
+| N | Entrenador con pasado de campeón pero poca capacidad docente | 5 | ◐ Tu entrenador ya: `tecnicos_partida_test`; los de los demás, en la 5 |
 | O | Conflicto interno de gimnasio | 5 | ○ |
-| P | Cambio de gimnasio y reencuentro | 3 → 5 | ○ |
+| P | Cambio de gimnasio y reencuentro | 3 → 5 | ◐ Con tu entrenador, hecho (`tecnicos_partida_test`); con los compañeros, en la 5 |
 | Q | Peleador activo con representante | 5 | ○ |
 | R | Carrera de agente | 6 | ○ |
 | S | Carrera de promotor | 6 | ○ |
@@ -340,3 +341,36 @@ Lo que ha cambiado del juego, además de lo previsto en el plan:
 - 32 y 26: por defecto, el juego de siempre.
 
 Las demás son de sistemas que aún no existen. Las casillas se marcan al acabar la ampliación, no fase a fase.
+
+### Fase 3 (22-12-2026)
+
+| Qué | Por qué | Prueba |
+|---|---|---|
+| El robo de antes (un aviso con dos botones) pasa a ser la historia entera | Riesgo del plan: no duplicar. Con el sistema apagado sigue el de antes | `tecnicos_partida_test`, `equipo_tecnico_test` |
+| Sin capítulos a la vista, y cada carrera distinta | Petición del dueño del juego | `tecnicos_mil_historias_test` |
+| Nunca se enseña una probabilidad | Se decide por lo que dice y cómo lo dice | `tecnicos_pantallas_test` |
+| Con el sistema en automático se resuelve solo y va al buzón; en simplificado, dos botones | §2.4 | `tecnicos_partida_test` |
+
+### Fase 4, más decisiones (22-12-2026)
+
+| Qué | Por qué | Prueba |
+|---|---|---|
+| 54 decisiones que mueven tu techo, tu ritmo, tu gente o tu bolsillo | Petición del dueño: muchas, difíciles y de muchos tipos | `historias_del_oficio_test` |
+| Si tu gimnasio cierra te vas a otro, y no vuelves salvo que lo salves; al de tu barrio le pasa una sola vez | Petición del dueño: nunca se pierde la partida | `historias_del_oficio_test` |
+| Medio año en las montañas es estar allí: otro gimnasio, otra gente, sin peleas ni nada de casa | Petición del dueño: coherencia en cada detalle | `fuera_de_casa_test` |
+| Las 80, repasadas una a una: ausencias, bajas, pagos al mes y gimnasios lejos | Varias frases contaban algo que luego no pasaba | `fuera_de_casa_test`, `historias_del_oficio_test` |
+| Algo más de frecuencia sin repetir en la misma carrera | Petición del dueño | `tool/sim/historias_sim_test.dart` |
+| Durante un rodaje el Inicio ya no espera la llamada de los promotores | Se vio en las capturas | `mi_vida_pantalla_test` |
+| Las 50 decisiones del dueño, cada una en su situación y con cadenas a años vista | Petición del dueño: ninguna opción es siempre la buena | `historias_de_la_carrera_test` |
+| Lo que dice cada respuesta, comprobado contra la partida | Petición del dueño: que las consecuencias pasen siempre | `test/apoyo/decisiones.dart` |
+| El rival se rompe algo en la jaula: ir a por él o pedir que le miren | Decisión 42 | `historias_de_la_carrera_test` |
+| Al retirarte, cómo te recuerdan: el cinturón y el cariño van por separado | Petición del dueño: campeón sin amigos o leyenda sin cinturón | `historias_de_la_carrera_test` |
+| Si cambias de gimnasio mientras tu entrenador se lo piensa, la charla se cierra en el momento y te escribe | Visto en el emulador: seguía «pensándoselo» hasta el día siguiente | `tecnicos_partida_test` |
+| En la lista de tu gente, quién paga a tu entrenador: su gimnasio, y tú solo la subida | Visto en el emulador: su sueldo no cuadraba a la vista con el Banco | `pantallas_360_test` |
+| Con una baja, el Inicio no dice «Entrenando duro» | Visto en el emulador | `pantallas_360_test` |
+| El diálogo del rival roto, en la pantalla de la pelea | Faltaba probar la pantalla, no solo el motor | `momentos_en_video_test` |
+| Auditadas las 50 una a una: situación, consecuencias, cadenas e incertidumbre | Petición del dueño: que pasen todas | `historias_de_la_carrera_test` |
+| Una pelea prometida es la próxima oferta. Antes salía seis de cada diez veces, y nunca si era la revancha contra tu último rival | Fallo encontrado en la auditoría | `historias_que_vuelven_test` |
+| Esperar a la revancha cuesta: él te adelanta en el ranking | La decisión 18 no tenía precio | `historias_que_vuelven_test` |
+| Diez decisiones que solo se abren por lo que hiciste años antes, y un contrato con letra pequeña | Petición del dueño: unas desbloquean otras | `historias_que_vuelven_test` |
+| Los botones de una decisión, iguales y en orden variable | El primero salía en dorado y pulsarlo siempre daba más techo | `historias_que_vuelven_test` |

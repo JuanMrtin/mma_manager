@@ -145,8 +145,13 @@ void main() {
     await t.tap(find.byKey(const Key('botonMovil')));
     await _esperar(t, 12);
     await _foto(t, 'oficio_1_movil_peleador');
-    expect(find.byKey(const Key('app-esquina')), findsOneWidget);
     expect(find.byKey(const Key('app-video')), findsNothing);
+    // La Esquina, en la segunda página: se pasa el dedo y se vuelve.
+    await t.fling(find.byKey(const Key('app-imagen')), const Offset(-250, 0), 900);
+    await _esperar(t);
+    expect(find.byKey(const Key('app-esquina')), findsOneWidget);
+    await t.fling(find.byKey(const Key('app-esquina')), const Offset(250, 0), 900);
+    await _esperar(t);
     await t.tap(find.byKey(const Key('app-imagen')));
     await _esperar(t);
     await _foto(t, 'oficio_2_imagen');

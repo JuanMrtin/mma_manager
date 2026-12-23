@@ -170,6 +170,14 @@ void main() {
           _enLosTresIdiomas([dos.title, dos.description, dos.optionA, dos.optionB]);
           _enLosTresIdiomas([m.resolveEvent(optionA: s % 8 < 4)]);
         }
+        // Alguna tiene una tercera: esperar a la revancha.
+        if (m.historias.abiertas.isNotEmpty) {
+          m.contarHistoria(h);
+          if (m.pendingEvent case final RandomEvent tres) {
+            _enLosTresIdiomas([tres.title, tres.description, tres.optionA, tres.optionB]);
+            _enLosTresIdiomas([m.resolveEvent(optionA: s.isEven)]);
+          }
+        }
         expect(m.historias.abiertas, isEmpty, reason: 'acaba');
         expect(m.archivo.hechos.length, greaterThanOrEqualTo(antes));
       }

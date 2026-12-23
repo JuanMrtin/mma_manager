@@ -76,6 +76,13 @@ extension _TabGym on _HomeScreenState {
           )
         else if (diaDePelea)
           OctaCard(child: EmptyNote(icono: Icons.sports_mma, texto: t('gymClosed')))
+        else if (m.parado != null)
+          OctaCard(
+            child: EmptyNote(
+              icono: Icons.event_busy,
+              texto: 'No entrenas hasta dentro de ${m.avancesParado * 2} días.',
+            ),
+          )
         else if (m.deSparring case final s?)
           OctaCard(
             child: EmptyNote(
@@ -116,7 +123,7 @@ extension _TabGym on _HomeScreenState {
   /// hasta el final de las habilidades, o volver al Inicio.
   Widget? _barraDelGimnasio(bool enCamp, bool diaDePelea) {
     final m = widget.manager;
-    if (m.injuredWeeks > 0 || diaDePelea || m.deSparring != null) return null;
+    if (m.injuredWeeks > 0 || diaDePelea || m.parado != null || m.deSparring != null) return null;
     final bool parado = m.pendingEvent != null || _resultadoTexto.isNotEmpty || m.clausulaPendiente;
     final Set<String> elegidas = enCamp ? _campTrainSubSkills : _selectedSubSkills;
     final bool nada = enCamp
@@ -751,21 +758,35 @@ extension _TabGym on _HomeScreenState {
         const SizedBox(height: AppSpace.sm),
         _paredDelGimnasio(),
       ],
+      // Lejos, lo tuyo te espera en casa.
+      if (m.mesesLejos > 0) ...[
+        const SizedBox(height: AppSpace.sm),
+        Tx('Tu equipo te espera en casa.', style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+        const SizedBox(height: AppSpace.md),
+      ] else ...[
       const SizedBox(height: AppSpace.sm),
       SelectorDeOpcion<GymStaff>(
         key: const Key('selectorStaff'),
         etiqueta: 'Staff',
         icono: Icons.people,
         valor: m.currentStaff,
-        opciones: availableStaff,
+        opciones: [for (final s in availableStaff) if (!m.noVolveria(s.name)) s],
         titulo: (s) => s.name,
         detalle: (s) => s.description,
-        precio: (s) => s.monthlyCost > 0 ? '${fmtDinero(s.monthlyCost)}/mes' : '',
+        precio: (s) => s.monthlyCost > 0 ? m.textoDeLaPaga(s.name) : '',
         alElegir: (v) => _recarga(() => m.currentStaff = v),
       ),
       const SizedBox(height: AppSpace.md),
+      if (m.modoDelEquipo != Modo.apagado && !m.entrenando && m.cuerpoTecnico.isNotEmpty)
+        PanelCard(
+          key: const Key('tuGente'),
+          etiqueta: 'Tu gente',
+          icono: Icons.diversity_3,
+          children: [FilasDelEquipo(manager: m, alVolver: () => _recarga(() {}))],
+        ),
+      ],
       // Con gimnasio propio, la entrada es su tarjeta de arriba.
-      if (m.isProfessional && m.playerGym == null) ...[
+      if (m.mesesLejos == 0 && m.isProfessional && m.playerGym == null) ...[
         _buildOwnGymEntryButton(),
         const SizedBox(height: AppSpace.md),
       ],

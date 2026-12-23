@@ -45,15 +45,279 @@ enum TipoDeHistoria {
   favor(soloPeleando: true),
 
   /// No pelear nunca con alguien de tu gimnasio.
-  pacto(soloPeleando: true);
+  pacto(soloPeleando: true),
 
-  const TipoDeHistoria({this.soloPeleando = false});
+  // Las de lib/historias_de_casa.dart: los tuyos y lo que te pone a prueba.
+  /// Uno de tus padres, en el hospital.
+  hospital(cada: 84),
+
+  /// Un hermano (o el amigo de siempre) quiere montar algo con tu dinero.
+  negocioAMedias(cada: kUnaVez),
+
+  /// Alguien de los tuyos vende cosas con tu nombre.
+  tuNombre(cada: kUnaVez),
+
+  /// Algo que solo sabía uno de los tuyos sale en la prensa.
+  exclusiva(cada: kUnaVez),
+
+  /// Te piden que mientas por alguien.
+  coartada(cada: kUnaVez),
+
+  /// Tus padres quieren que lo dejes después de un KO.
+  prometeme(soloPeleando: true, cada: 96),
+
+  /// Tu pareja tiene una oportunidad en otra ciudad.
+  otraCiudad(cada: kUnaVez),
+
+  /// Tu hijo y lo que haces para ganarte la vida.
+  enElColegio(cada: 96),
+
+  /// El amigo de siempre quiere trabajar contigo.
+  amigoEnElEquipo(cada: kUnaVez),
+
+  /// Uno de los tuyos del gimnasio va a pelear roto y te pide silencio.
+  secreto(cada: 96),
+
+  /// Un periodista quiere que cuentes lo de otro.
+  loQueSabes(cada: 84),
+
+  /// Tu rival no debería pelear esta vez.
+  nadieLoVeLimpio(soloPeleando: true, cada: 84),
+
+  /// Cierra el gimnasio donde empezaste.
+  elPrimerGimnasio(cada: kUnaVez),
+
+  /// ¿Para qué sigues? Eliges lo que persigues.
+  paraQue(cada: 72),
+
+  /// Uno de tus padres ya no puede vivir solo.
+  vivirSolo(cada: kUnaVez),
+
+  /// El cinturón es de alguien de tu gimnasio.
+  amigoCampeon(soloPeleando: true, cada: 84),
+
+  // Las de lib/historias_del_oficio.dart: lo que te hace mejor o peor, y lo que
+  // cuesta. Primero, tu gimnasio.
+  /// Cierra: lo salvas o te vas a otro.
+  cierraTuGimnasio.oficio(cada: kUnaVez),
+  nuevoDueno.oficio(cada: kUnaVez),
+  teEchan.oficio(cada: kUnaVez),
+
+  /// Ya no aprendes, pero están los tuyos.
+  estancado.oficio(cada: 60),
+
+  /// Un gimnasio mejor te quiere, si vas solo.
+  teFichan.oficio(cada: 120),
+  rivalEnCasa.oficio(cada: 96),
+  seInunda.oficio(cada: 120),
+
+  // Tu gente y tu oficio.
+  seVaConTuPlan.oficio(cada: 96),
+  sparringRoto.oficio(cada: 84),
+  vestuario.oficio(cada: kUnaVez),
+  duermeEnElGimnasio.oficio(cada: kUnaVez),
+  marcaYAmigo.oficio(cada: 96),
+  noLePagan.oficio(cada: kUnaVez),
+  agenteDosLados.oficio(cada: kUnaVez),
+  victoriaDiscutida.oficio(cada: 48),
+
+  // Tu disciplina y tu tiempo.
+  malasCostumbres.oficio(cada: 72),
+  rehacerse.oficio(cada: kUnaVez),
+  doblando.oficio(cada: 72),
+  pelicula.oficio(cada: kUnaVez),
+
+  // Y en casa.
+  /// Si no estás, se rompe.
+  crisis(cada: 60),
+  trasLaRuptura(cada: kUnaVez),
+
+  /// Medio año fuera, entrenando.
+  lejos(soloPeleando: true, cada: kUnaVez),
+  deudaDeCasa(cada: kUnaVez),
+  peleaTuHermano(soloPeleando: true, cada: kUnaVez),
+  elSofa(cada: kUnaVez),
+  laBoda(soloPeleando: true, cada: 84),
+  videoViejo(cada: kUnaVez),
+  accidente(cada: kUnaVez),
+
+  // Las de lib/historias_del_camino.dart. En el gimnasio.
+  dosVoces.oficio(cada: 96),
+  elProdigio.oficio(cada: kUnaVez),
+  losNumeros.oficio(cada: kUnaVez),
+  pesoPeligroso.oficio(cada: kUnaVez),
+  capitan.oficio(cada: kUnaVez),
+  deBlanco.oficio(cada: kUnaVez),
+  nueveHoras.oficio(cada: kUnaVez),
+  victoriaFacil.oficio(cada: 72),
+  clasesDeNoche.oficio(cada: kUnaVez),
+  laMano.oficio(cada: kUnaVez),
+  teHanGrabado.oficio(cada: kUnaVez),
+  ultimoCampamento.oficio(cada: kUnaVez),
+  puertaCerrada.oficio(cada: 96),
+
+  // Y fuera.
+  directos(soloPeleando: true, cada: kUnaVez),
+  contratoFijo(soloPeleando: true, cada: kUnaVez),
+  fiebre(soloPeleando: true, cada: 96),
+  suegros(soloPeleando: true, cada: kUnaVez),
+  telefono(cada: 96),
+  unPerro(cada: kUnaVez),
+  laParte(cada: kUnaVez),
+  aLaSombra(cada: kUnaVez),
+  enLaCalle(soloPeleando: true, cada: kUnaVez),
+  noMira(soloPeleando: true, cada: kUnaVez),
+  seLeOlvida(cada: kUnaVez),
+  estudios(soloPeleando: true, cada: kUnaVez),
+  alGramo(soloPeleando: true, cada: kUnaVez),
+
+  // Las de lib/historias_de_la_carrera.dart: salen por tu situación y no
+  // cuentan todo lo que puede pasar.
+  entrenadorDuro.oficio(cada: kUnaVez),
+  teSupera.oficio(cada: kUnaVez),
+  luchaFloja.oficio(cada: kUnaVez),
+  unAnoFuera(soloPeleando: true, cada: kUnaVez),
+  seJubila.oficio(cada: 120),
+  acapara.oficio(cada: kUnaVez),
+  nidoDeCampeones.oficio(cada: kUnaVez),
+  elGrecorromano.oficio(cada: kUnaVez),
+  elMaestro.oficio(cada: kUnaVez),
+  contratoDeTuVida.oficio(cada: kUnaVez),
+  elInvicto.oficio(cada: 96),
+  elPesoPuede.oficio(cada: kUnaVez),
+
+  /// Aspirante, con el título firmado, y una lesión.
+  tituloRoto.oficio(cada: kUnaVez),
+  otroContinente.oficio(cada: kUnaVez),
+  ultimoTren.oficio(cada: kUnaVez),
+
+  /// Parece un rival fácil, y hace justo lo que peor llevas.
+  rivalFacil.oficio(cada: 96),
+  primerKo.oficio(cada: kUnaVez),
+  conTuFamilia.oficio(cada: kUnaVez),
+  sinGanas.oficio(cada: kUnaVez),
+  teHacesViral.oficio(cada: kUnaVez),
+  elAmigoPeleador(soloPeleando: true, cada: kUnaVez),
+  elTurnoDeCasa(soloPeleando: true, cada: kUnaVez),
+
+  /// Alguien de arriba necesita que gane el otro.
+  noGanes.oficio(cada: kUnaVez),
+
+  /// Campeón y con años: un joven quiere tu cinturón.
+  elJovenAspira.oficio(cada: kUnaVez),
+  justoAntes.oficio(cada: 96),
+  alLimite.oficio(cada: 84),
+  loCronico.oficio(cada: 60),
+  masMusculo.oficio(cada: kUnaVez),
+  elDeLaVelocidad.oficio(cada: kUnaVez),
+  cambiarDeEstilo.oficio(cada: kUnaVez),
+  noSubeMas.oficio(cada: kUnaVez),
+  demasiadosGolpes.oficio(cada: kUnaVez),
+  experimento.oficio(cada: kUnaVez),
+  marcaConPasado.oficio(cada: kUnaVez),
+  soloUnaMarca.oficio(cada: kUnaVez),
+  escandaloDelEntrenador.oficio(cada: kUnaVez),
+  talentoDeOtro.oficio(cada: kUnaVez),
+  lejosDeCasa.oficio(cada: 96),
+  antiguoRival.oficio(cada: kUnaVez),
+  otraBandera.oficio(cada: kUnaVez),
+  laDeTuVida.oficio(cada: kUnaVez),
+
+  // Las de lib/historias_que_vuelven.dart. Un contrato con letra pequeña, y lo
+  // que hiciste hace años: cada una sale solo si decidiste aquello.
+  letraPequena.oficio(cada: kUnaVez),
+  elVideoDelPasillo.oficio(cada: kUnaVez),
+  otroSobre.oficio(cada: kUnaVez),
+  elQueEchaste.oficio(cada: kUnaVez),
+  hijoDelRival.oficio(cada: kUnaVez),
+  seleccionDeLucha.oficio(cada: kUnaVez),
+  sinSuelo.oficio(cada: kUnaVez),
+  laPuertaVetada.oficio(cada: kUnaVez),
+  dosHimnos.oficio(cada: kUnaVez),
+  laMemoria.oficio(cada: kUnaVez),
+  alumnoDeAlli.oficio(cada: kUnaVez);
+
+  const TipoDeHistoria({this.soloPeleando = false, this.cada = 0}) : delOficio = false;
+  const TipoDeHistoria.oficio({required this.cada})
+      : soloPeleando = true,
+        delOficio = true;
+
+  /// De tu vida de peleador, no de la de casa: sale aunque la vida esté apagada.
+  final bool delOficio;
+
+  /// Lo que en una vida pasa una vez: no vuelve a salir en esa carrera.
+  bool get unaVez => cada == kUnaVez;
+
+  /// Las de lib/historias_del_oficio.dart, también las de casa.
+  bool get nueva => index >= TipoDeHistoria.cierraTuGimnasio.index;
+
+  /// Se llevan tus noches: solo cabe una a la vez.
+  bool get ocupaTusNoches => const {directos, contratoFijo, clasesDeNoche, estudios}.contains(this);
+
+  /// Pasan en el tatami, con los que entrenan contigo: ni con una lesión ni
+  /// estando en otro sitio.
+  bool get enElTatami => const {
+        malaRacha, chaval, pacto, estancado, sparringRoto, vestuario, duermeEnElGimnasio, malasCostumbres, rehacerse,
+        doblando, dosVoces, elProdigio, losNumeros, pesoPeligroso, capitan, deBlanco, clasesDeNoche, teHanGrabado,
+        ultimoCampamento, puertaCerrada, rivalEnCasa, nuevoDueno, cierraTuGimnasio, teEchan, alGramo, directos,
+        entrenadorDuro, teSupera, luchaFloja, acapara, elGrecorromano, elPesoPuede, alLimite, masMusculo,
+        elDeLaVelocidad, cambiarDeEstilo, noSubeMas, demasiadosGolpes, experimento, otroSobre, seleccionDeLucha,
+        sinSuelo, laMemoria, alumnoDeAlli,
+      }.contains(this);
+
+  /// Si uno de los dos ya no entrena allí, no hay segunda parte.
+  bool get entreCompaneros => const {
+        dosVoces, elProdigio, losNumeros, pesoPeligroso, capitan, deBlanco, clasesDeNoche, laMano, teHanGrabado,
+        ultimoCampamento,
+      }.contains(this);
+
+  /// Las de lib/historias_del_camino.dart.
+  bool get delCamino => index >= TipoDeHistoria.dosVoces.index && !deLaCarrera;
+
+  /// Las de lib/historias_de_la_carrera.dart.
+  bool get deLaCarrera => index >= TipoDeHistoria.entrenadorDuro.index;
+
+  /// Solo sale por algo que decidiste hace años.
+  bool get vuelve => index >= TipoDeHistoria.elVideoDelPasillo.index;
+  bool get conTuEntrenador =>
+      const {seJubila, elMaestro, ultimoTren, experimento, escandaloDelEntrenador}.contains(this);
+  bool get conTuRival => const {conTuFamilia, noGanes}.contains(this);
+  bool get conAlguien => deLaCarrera && !deCasa && !conTuEntrenador;
+
+  /// Va de esa persona en concreto. En las demás es quien estaba delante: si se
+  /// ha ido del gimnasio, está otro.
+  bool get deEsaPersona => const {
+        teSupera, acapara, nidoDeCampeones, elInvicto, rivalFacil, conTuFamilia, noGanes, elJovenAspira, talentoDeOtro,
+        lejosDeCasa, antiguoRival, elQueEchaste, seleccionDeLucha, dosHimnos, alumnoDeAlli,
+      }.contains(this);
+
+  /// Van de dónde entrenas: viviendo en otro país no salen.
+  bool get deTuGimnasio => const {
+        estancado, teFichan, cierraTuGimnasio, nuevoDueno, teEchan, seInunda, lejos, nidoDeCampeones, acapara,
+        duermeEnElGimnasio, hijoDelRival, laPuertaVetada, alumnoDeAlli,
+      }.contains(this);
+
+  /// Pasa estando en otro país.
+  bool get deFuera => this == unAnoFuera;
+
+  /// Meses entre dos como esta. Con más de cero, es de las de casa.
+  final int cada;
+
+  bool get deCasa => cada > 0 && !delOficio;
 
   /// Va de tu carrera como peleador: entrenando no sale.
   final bool soloPeleando;
 
   /// Solo encaja un rato: si no sale ahora, ya no sale.
-  bool get deAhora => const {trasElKo, favor, despedida, charla, pacto, revancha}.contains(this);
+  bool get deAhora => const {trasElKo, favor, despedida, charla, pacto, revancha, prometeme, nadieLoVeLimpio, amigoCampeon, seVaConTuPlan, laBoda, victoriaDiscutida, crisis, teEchan, noMira, contratoFijo,
+        primerKo, teHacesViral, tituloRoto, justoAntes, conTuFamilia, noGanes, elJovenAspira, seJubila, laDeTuVida, unAnoFuera, sinSuelo, elQueEchaste}.contains(this);
+
+  /// Piden un momento que muchas carreras no tienen, o tienen una vez (aspirar al
+  /// título con una rodilla rota, que llame la grande): cuando toca, van delante.
+  bool get deUnMomento => vuelve || const {
+        tituloRoto, elJovenAspira, primerKo, contratoDeTuVida, otroContinente, ultimoTren, elInvicto, laDeTuVida, sinGanas, loCronico,
+        alLimite, demasiadosGolpes, //
+      }.contains(this);
 
   bool get reencuentro => this == viejoRival || this == viejoCompanero;
 }
@@ -75,11 +339,14 @@ const int kAnosDeReencuentroConLosTuyos = 2;
 /// demás), entre dos del mismo tipo y entre dos cualesquiera.
 const int kMesesEntreHistoriasIguales = 60;
 const int kMesesConLaMismaPersona = 24;
-const int kMesesEntreElMismoTipo = 18;
-const int kMesesEntreHistorias = 2;
+const int kMesesEntreElMismoTipo = 36;
+
+/// Para [TipoDeHistoria.cada]: una vez en la carrera y ninguna más.
+const int kUnaVez = 9999;
+const int kMesesEntreHistorias = 1;
 
 /// Las que pueden estar abiertas a la vez.
-const int kHistoriasAbiertas = 3;
+const int kHistoriasAbiertas = 4;
 
 class Historia {
   final TipoDeHistoria tipo;
@@ -127,29 +394,37 @@ class Historias {
   /// El mes de la última de cada tipo.
   final Map<TipoDeHistoria, int> porTipo = {};
 
+  /// Con quién ha pasado ya cada una: la misma escena no se repite con la misma
+  /// persona. Tu pareja es una, y las crisis vuelven.
+  final Map<TipoDeHistoria, Set<int>> conQuien = {};
+
   /// Si hoy cabe otra: no hay muchas abiertas ni ha empezado una hace nada.
   bool cabeOtra(int mes) => abiertas.length < kHistoriasAbiertas && mes - _ultimaDeTodas >= kMesesEntreHistorias;
 
   bool puedeEmpezar(int quien, int mes, {TipoDeHistoria tipo = TipoDeHistoria.viejoRival}) =>
       cabeOtra(mes) &&
       mes - (ultima[quien] ?? -1000) >= (tipo.reencuentro ? kMesesEntreHistoriasIguales : kMesesConLaMismaPersona) &&
-      (tipo.reencuentro || mes - (porTipo[tipo] ?? -1000) >= kMesesEntreElMismoTipo) &&
+      (tipo.reencuentro || mes - (porTipo[tipo] ?? -100000) >= (tipo.cada > 0 ? tipo.cada : kMesesEntreElMismoTipo)) &&
+      (tipo.reencuentro || tipo == TipoDeHistoria.crisis || !(conQuien[tipo]?.contains(quien) ?? false)) &&
       !abiertas.any((h) => h.quien == quien);
 
   void empezar(Historia h, int mes) {
     abiertas.add(h);
     ultima[h.quien] = mes;
     porTipo[h.tipo] = mes;
+    (conQuien[h.tipo] ??= {}).add(h.quien);
     _ultimaDeTodas = mes;
   }
 
-  Historia? laQueToca(int avance) => abiertas.where((h) => avance >= h.toca).firstOrNull;
+  Historia? laQueToca(int avance, {bool Function(TipoDeHistoria)? cabe}) =>
+      abiertas.where((h) => avance >= h.toca && (cabe == null || cabe(h.tipo))).firstOrNull;
 
   Map<String, dynamic> toJson() => {
         'abiertas': [for (final h in abiertas) h.toRow()],
         'ultima': {for (final e in ultima.entries) '${e.key}': e.value},
         'mes': _ultimaDeTodas,
         'tipos': {for (final e in porTipo.entries) e.key.name: e.value},
+        'con': {for (final e in conQuien.entries) e.key.name: [...e.value]},
       };
 
   static Historias fromJson(Object? raw) {
@@ -167,6 +442,11 @@ class Historias {
     if (raw['tipos'] is Map) {
       for (final t in TipoDeHistoria.values) {
         if ((raw['tipos'] as Map)[t.name] case final num v) h.porTipo[t] = v.toInt();
+      }
+    }
+    if (raw['con'] is Map) {
+      for (final t in TipoDeHistoria.values) {
+        if ((raw['con'] as Map)[t.name] case final List l) h.conQuien[t] = {for (final x in l) if (x is num) x.toInt()};
       }
     }
     h._ultimaDeTodas = (raw['mes'] as num?)?.toInt() ?? -1000;

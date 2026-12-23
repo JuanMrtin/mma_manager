@@ -18,7 +18,7 @@ import 'package:mma_manager/traduccion/traducir.dart';
 const Set<String> _excluir = {
   'fighter_database.dart', 'app_lang.dart', 'eventos_texto.dart', 'narrativa.dart', 'name_pools.dart',
   'es_en.dart', 'es_pt.dart', 'traducir.dart', 'tx.dart', 'nombres_abril.dart', 'prensa_claves.dart',
-  'prospectos.dart',
+  'prospectos.dart', 'cercanos_nombres.dart',
   // Los luchadores en 3D: solo nombres de clips y avisos de depuración.
   'resumen_3d.dart',
 };

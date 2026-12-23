@@ -11,6 +11,7 @@ import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/shop.dart';
+import 'package:mma_manager/tecnicos_de_la_partida.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Fighter _f(String n) => Fighter(
@@ -66,11 +67,11 @@ void main() {
     }
     if (subida != null) {
       final String n = m.miEquipo.first.$1;
+      final int costaba = m.costeDeTuEquipo + m.costeDeTuGimnasio + m.pagaDeTuEsquina;
       subida.onOptionA(m);
       expect(m.estadoDe(n).subida, greaterThan(0));
-      final int dinero = m.money;
-      m.debugMesDelEquipo();
-      expect(m.money, lessThan(dinero), reason: 'la subida se paga cada mes');
+      // Que eso es lo que se paga lo comprueba tecnicos_partida_test.
+      expect(m.costeDeTuEquipo + m.costeDeTuGimnasio + m.pagaDeTuEsquina, greaterThan(costaba), reason: 'la subida se paga');
     }
   });
 

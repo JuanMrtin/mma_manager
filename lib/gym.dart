@@ -101,11 +101,25 @@ const List<Gym> availableGyms = [
   Gym(clave:'gimnasio.apex',name:'APEX FIGHT LAB (Las Vegas)',description:'El hogar de los campeones del circuito mayor. Instalaciones de última generación.',specialty:GymSpecialty.mma,monthlyCost:7000,qualityMultiplier:4,tier:GymTier.legendary,minReputation:90,region:'EE.UU.'),
 ];
 
+/// Donde se entrena medio año en las montañas (lib/fuera_de_casa.dart). No se
+/// elige en la lista: hay que irse.
+const Gym kEscuelaDeLasMontanas = Gym(
+  clave: 'gimnasio.montanas',
+  name: 'Escuela de las Montañas',
+  description: 'Una nave de piedra, un tatami y gente que lucha desde que anda.',
+  specialty: GymSpecialty.wrestling,
+  monthlyCost: 400,
+  qualityMultiplier: 3,
+  tier: GymTier.elite,
+  minReputation: 0,
+  region: 'Montañas',
+);
+
 const List<Coach> availableCoaches = [
   Coach(clave:'tecnico.herrera',name:'Kiko Herrera',role:'Entrenador de Boxeo',description:'Ex boxeador profesional español. Sólido en fundamentos, sin grandes alardes.',monthlySalary:1500,specialty:CoachSpecialty.striking,quality:2,minReputation:0,trainingBonus:0.08),
   Coach(clave:'tecnico.tonetti',name:'Marco "La Fiera" Tonetti',role:'Coach de Striking / Kickboxing',description:'Campeón europeo de K-1. Mejora el striking de pies y manos de forma significativa.',monthlySalary:3500,specialty:CoachSpecialty.striking,quality:4,minReputation:30,trainingBonus:0.18),
   Coach(clave:'tecnico.buakhem',name:'Buakhem Jr.',role:'Especialista en Muay Thai',description:'Hijo de leyenda, tiene la misma ferocidad. Rodillas, codos y teeps que destrozan.',monthlySalary:6000,specialty:CoachSpecialty.striking,quality:5,minReputation:65,trainingBonus:0.28),
-  Coach(clave:'tecnico.castillo',name:'Dra. Ana Castillo',role:'Profesora de BJJ',description:'Cinturón negro con experiencia en competición. Mejora las sumisiones y el guard.',monthlySalary:1800,specialty:CoachSpecialty.bjj,quality:3,minReputation:0,trainingBonus:0.10),
+  Coach(clave:'tecnico.castillo',name:'Andrés Castillo',role:'Profesor de BJJ',description:'Cinturón negro con experiencia en competición. Mejora las sumisiones y el guard.',monthlySalary:1800,specialty:CoachSpecialty.bjj,quality:3,minReputation:0,trainingBonus:0.10),
   Coach(clave:'tecnico.nogueira',name:'Sergei Nogueira',role:'Coach de Grappling y Control',description:'Ex campeón de sambo. Derribo y control en tierra de nivel world-class.',monthlySalary:4500,specialty:CoachSpecialty.grappling,quality:4,minReputation:40,trainingBonus:0.20),
   Coach(clave:'tecnico.vilela',name:'Rodolfo Vilela',role:'Maestro de BJJ',description:'Múltiple campeón mundial. Su presencia en el gym atrae a los mejores sparring partners.',monthlySalary:8000,specialty:CoachSpecialty.bjj,quality:5,minReputation:75,trainingBonus:0.30),
   Coach(clave:'tecnico.karchev',name:'Pavel Karchev',role:'Entrenador de Wrestling',description:'Ex olímpico ruso. Derribo explosivo y control de cadera que pocos pueden igualar.',monthlySalary:3000,specialty:CoachSpecialty.wrestling,quality:3,minReputation:20,trainingBonus:0.14),

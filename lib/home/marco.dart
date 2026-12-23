@@ -155,7 +155,7 @@ extension _Marco on _HomeScreenState {
 
     final int pendientes = _pendientesMovil();
     final bool hayDecision = m.pendingEvent != null || m.currentOffer != null ||
-        m.currentLeagueOffer != null || m.pendingAgentOffer != null ||
+        m.currentLeagueOffer != null || m.elEquipoTeEspera || m.pendingAgentOffer != null ||
         m.pendingAgentRenewalOffer != null;
 
     return DecoratedBox(

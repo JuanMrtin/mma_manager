@@ -12,14 +12,36 @@
 import 'dart:math';
 
 import 'archivo.dart';
+import 'cercanos.dart';
+import 'consecuencias.dart';
+import 'gym.dart';
+import 'peso.dart' show categoriaVecina;
+import 'negociacion.dart' show redondearDinero;
+import 'sede.dart' show Sede, sedesDelMundo;
+import 'tecnico.dart' show Tecnico;
+import 'tecnicos_de_la_partida.dart';
+import 'traduccion/traducir.dart';
+import 'hitos.dart' show TipoHito;
+import 'reputaciones.dart';
+import 'tu_gente.dart';
+import 'vida.dart' show EstadoSentimental;
 import 'caracter.dart';
 import 'fighter.dart';
 import 'historias.dart';
+import 'fuera_de_casa.dart';
 import 'manager.dart';
 import 'memoria.dart';
 import 'random_events.dart' show Efecto, enDolares;
 import 'world_sim.dart' show ligaDeEtiqueta;
 import 'league.dart';
+
+part 'historias_de_casa.dart';
+part 'historias_del_oficio.dart';
+part 'historias_del_camino.dart';
+part 'historias_de_la_carrera.dart';
+part 'historias_de_la_carrera_dos.dart';
+part 'historias_de_las_montanas.dart';
+part 'historias_que_vuelven.dart';
 
 /// Lo que se espera a que el otro pelee, en avances: después, la historia se
 /// cierra sola (90 son seis meses).
@@ -30,10 +52,27 @@ extension EscenasDeHistoria on Manager {
 
   // ── A quién le puede pasar ────────────────────────────────────────────────
 
+  /// Si lo de [t] puede pasar hoy: no estás en otro sitio, y si es en el
+  /// tatami, tampoco de baja.
+  bool cabeHoy(TipoDeHistoria t) {
+    if (!peleasTu) return true;
+    if (fuera != null) return false;
+    if (parado?.lejos ?? false) return false;
+    // Con los de casa a un vuelo, lo que pasa allí pasa sin ti.
+    if (vivesEnOtroPais && (t.deCasa || t.deTuGimnasio) && !t.deFuera) return false;
+    return !t.enElTatami || (!estasFuera && injuredWeeks == 0 && parado == null);
+  }
+
   /// Con quién podría empezar hoy una historia de [t], y el hecho del que sale
   /// (null: aún no hay ninguno, da el paso ahora). Null si hoy no encaja.
   (Fighter?, int, Hecho?)? candidatoPara(TipoDeHistoria t) {
-    if (t.soloPeleando && (entrenando || !isProfessional)) return null;
+    if (t.soloPeleando && (!peleasTu || !isProfessional)) return null;
+    if (!cabeHoy(t) || (t.ocupaTusNoches && historias.abiertas.any((h) => h.tipo.ocupaTusNoches))) return null;
+    if (t.deLaCarrera) return _candidatoDeLaCarrera(t);
+    if (t.nueva) return _candidatoDelOficio(t);
+    if (t.deCasa) return _candidatoDeCasa(t);
+    // Con solo tus negocios no hay gimnasio en el que pase lo demás.
+    if (isRetired && !entrenando && t != TipoDeHistoria.prestamo) return null;
     final Random r = azarDeHistorias;
     bool libre(int id) => id > 0 && id != tuId && historias.puedeEmpezar(id, _mesDeHoy, tipo: t);
     bool vale(Fighter f) =>
@@ -162,6 +201,9 @@ extension EscenasDeHistoria on Manager {
                 vale(f))
               f,
         ]);
+
+      default:
+        return null;
     }
   }
 
@@ -184,7 +226,11 @@ extension EscenasDeHistoria on Manager {
   /// La escena que toca, o null si aún hay que esperar o ya no tiene sentido
   /// (entonces la historia queda cerrada).
   RandomEvent? escenaDe(Historia h, String el, Hecho origen) {
-    if (h.tipo.soloPeleando && entrenando) return _cerrar(h);
+    if (h.tipo.soloPeleando && !peleasTu) return _cerrar(h);
+    if (h.tipo.deLaCarrera) return _escenaDeLaCarrera(h, el);
+    if (h.tipo.delCamino) return _escenaDelCamino(h, el);
+    if (h.tipo.nueva) return _escenaDelOficio(h, el);
+    if (h.tipo.deCasa) return _escenaDeCasa(h, el);
     if (scheduledFight?.opponent.name == el) {
       // Lo que tengáis que deciros, en la jaula. Una deuda espera a después.
       return h.tipo == TipoDeHistoria.prestamo ? _espera(h, max<int>(0, weeksUntilFight()) + 4) : _cerrar(h);
@@ -202,6 +248,7 @@ extension EscenasDeHistoria on Manager {
       TipoDeHistoria.charla => primera ? _charla(h, el) : _charlaDespues(h, el),
       TipoDeHistoria.favor => primera ? _favor(h, el) : _favorDespues(h, el),
       TipoDeHistoria.pacto => primera ? _pacto(h, el) : _pactoDespues(h, el),
+      _ => null,
     };
   }
 
@@ -266,7 +313,7 @@ extension EscenasDeHistoria on Manager {
         'Aceptar el reto',
         'Contar cómo fueron los asaltos',
         (m) {
-          m.rivalPedido = el;
+          m.prometerPelea(el);
           m.calentar(el, 20);
           m.acabarHistoria(h, Desenlace.reavivada);
           m.addSocialNews('$el y ${m.currentFighter.name} entrenaron juntos. Ahora quieren pelear.');
@@ -532,7 +579,12 @@ extension EscenasDeHistoria on Manager {
       );
 
   RandomEvent? _revanchaDespues(Historia h, String el) {
-    if (persona(h.quien) == null || scheduledFight != null) return _cerrar(h);
+    final Manager m0 = this;
+    if (h.datos['fue'] == 3) return _revanchaTarde(h, el);
+    final Fighter? rival = persona(h.quien);
+    if (rival == null || scheduledFight != null) return _cerrar(h);
+    // Si ya no estáis en la misma promotora y el mismo peso, no hay a quién decir que sí.
+    if (currentLeague != null && (_ligaDe(rival)?.acronym != currentLeague!.acronym || rival.weightClass != currentFighter.weightClass)) return _cerrar(h);
     final Personalidad p = personalidad(h.quien);
     final double acepta = 0.5 + (p[Rasgo.ego] + p[Rasgo.competitividad] - 2 * p[Rasgo.prudencia]) / 200;
     if (suerteFija(h.quien, h.origen) < acepta.clamp(0.15, 0.85)) {
@@ -542,14 +594,29 @@ extension EscenasDeHistoria on Manager {
         'Decir que sí',
         'Esperar a estar mejor',
         (m) {
-          m.rivalPedido = el;
+          m.prometerPelea(el);
           m.acabarHistoria(h, Desenlace.reavivada);
           return 'Los dos nombres ya están encima de la mesa para la próxima oferta.\n${Efecto(m).moral(6).deHoy}';
         },
         (m) {
-          m.acabarHistoria(h, Desenlace.pasado);
-          return 'Llegará. Prefieres que sea con todo a favor.\n${Efecto(m).disciplina(1).deHoy}';
+          m._sigue(h, 45, 25, {'fue': 3});
+          return 'Llegará. Prefieres que sea con todo a favor.\n${_deja(m, disciplina: 1, ritmo: 9, meses: 5, porque: 'Preparar la revancha')}';
         },
+        optionC: m0._puedesPelear ? 'Solo si pagan el doble' : null,
+        onOptionC: !m0._puedesPelear
+            ? null
+            : (m) {
+                final Fighter? f = m.persona(h.quien);
+                final bool misma = f != null && m._ligaDe(f)?.acronym == m.currentLeague?.acronym && f.weightClass == m.currentFighter.weightClass && f.rank != 0;
+                if (misma && m.azarDeHistorias.nextInt(100) < 42) {
+                  m.firmarPelea(f, avances: 24, por: 2);
+                  m.acabarHistoria(h, Desenlace.reavivada);
+                  return 'Se miran, suman y firman. La revancha es tuya y vale el doble.\n${Efecto(m).moral(8).deHoy}';
+                }
+                m.calentar(el, 8);
+                m.acabarHistoria(h, Desenlace.distancia);
+                return 'La promotora cuelga y se busca a otro. Sin revancha.\n${Efecto(m).promotora(-8).deHoy}';
+              },
       );
     }
     return RandomEvent(
@@ -571,6 +638,37 @@ extension EscenasDeHistoria on Manager {
       (m) {
         m.acabarHistoria(h, Desenlace.pasado);
         return 'Quitas la frase de la taquilla. Hay más rivales.\n${Efecto(m).moral(5).deHoy}';
+      },
+    );
+  }
+
+  // Esperaste. Él no.
+  RandomEvent? _revanchaTarde(Historia h, String el) {
+    final Fighter? f = persona(h.quien);
+    if (scheduledFight != null) return _espera(h, max<int>(0, weeksUntilFight()) + 4);
+    final bool misma = f != null && f.weightClass == currentFighter.weightClass && _ligaDe(f)?.acronym == currentLeague?.acronym;
+    if (!misma || !teAdelanta(f)) return _cerrar(h);
+    _aprende(f, techo: 1, habilidades: 1);
+    return RandomEvent(
+      'Esperaste, y él no',
+      '${currentFighter.rank == 0 ? 'Mientras tú te preparabas, $el se ha puesto el primero de la lista para quitarte el cinturón.' : f.rank == 0 ? 'Mientras tú te preparabas, $el ha llegado al cinturón.' : 'Mientras tú te preparabas, la promotora ha puesto a $el por delante de ti: es el número ${f.rank}.'}\n'
+          'La revancha ya no le hace falta.',
+      'Pedírsela igual',
+      'Que sea él quien la pida',
+      (m) {
+        if (m.azarDeHistorias.nextInt(100) < 45) {
+          m.prometerPelea(el);
+          m.calentar(el, 10);
+          m.acabarHistoria(h, Desenlace.reavivada);
+          return 'Acepta por orgullo. Será tu próxima pelea.\n${Efecto(m).moral(5).deHoy}';
+        }
+        m.acabarHistoria(h, Desenlace.distancia);
+        return '«Que se ponga a la cola.» Llegaste a tenerla en la mano.\n${Efecto(m).moral(-7).deHoy}';
+      },
+      (m) {
+        m.asi(Rasgo.paciencia, 5);
+        m.acabarHistoria(h, Desenlace.pasado);
+        return 'No la pide. Tú sigues entrenando como si la hubiera pedido.\n${_deja(m, moral: -3, ritmo: 12, meses: 6, porque: 'Preparar la revancha')}';
       },
     );
   }

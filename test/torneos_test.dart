@@ -125,6 +125,8 @@ void main() {
     m.week = 1;
     for (int i = 0; i < 9 && m.pendingEvent?.title.contains('PFC') != true; i++) {
       m.pendingEvent = null;
+      // Una historia sin contestar vuelve a preguntar en cada avance.
+      m.historias.abiertas.clear();
       m.advanceWeek();
     }
     expect(m.pendingEvent?.title, contains('PFC'));

@@ -108,6 +108,9 @@ const Map<String, String> kPaisDeRegion = {
   'Rep. Checa/Eslovaquia': 'Chequia', 'Polonia': 'Polonia', 'Reino Unido': 'Reino Unido', 'Singapur/Asia': 'Singapur',
 };
 
+/// Todas las ciudades donde se pelea.
+Iterable<Sede> get sedesDelMundo => [..._porRegion.values, _gira].expand((l) => l);
+
 /// La hora de cada país, para saber el jet lag desde casa.
 int husoDe(String pais) {
   for (final lista in [..._porRegion.values, _gira]) {

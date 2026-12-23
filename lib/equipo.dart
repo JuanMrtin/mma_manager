@@ -24,6 +24,7 @@ const Map<String, Set<String>> kCanteraDe = {
   'Latam': {'Brasil', 'Latam/EE.UU.'},
   'EE.UU.': {'EE.UU.'},
   'Canadá': {'EE.UU.'},
+  'Montañas': {'Asia Central', 'Rusia'},
 };
 
 /// Cuántos compañeros tiene un gimnasio de [tier].

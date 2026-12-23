@@ -8,6 +8,8 @@
 // En modo entrenador son tus ayudantes: el que se va mal puede llevarse a
 // alguien del establo. Sin interfaz (test/equipo_tecnico_test.dart).
 
+import 'oferta_al_tecnico.dart';
+
 enum CaracterDelMiembro { leal, ambicioso, conflictivo, tranquilo }
 
 String nombreDelCaracter(CaracterDelMiembro c) => switch (c) {
@@ -24,6 +26,9 @@ CaracterDelMiembro caracterDelMiembro(String nombre) {
   return CaracterDelMiembro.values[h % CaracterDelMiembro.values.length];
 }
 
+/// Lo que cobra la esquina por una pelea, en meses de sueldo de los demás.
+const int kMesesPorPelea = 3;
+
 class EstadoDelMiembro {
   int lealtad;
 
@@ -33,15 +38,96 @@ class EstadoDelMiembro {
   /// Meses contigo.
   int meses;
 
-  EstadoDelMiembro({this.lealtad = 70, this.subida = 0, this.meses = 0});
+  // ── Lo que hace falta para saber por qué se iría (lib/oferta_al_tecnico.dart)
 
-  Map<String, dynamic> toJson() => {'l': lealtad, 's': subida, 'm': meses};
+  /// Lo que se lleva de tu bolsa, en %.
+  int porcentaje;
 
-  static EstadoDelMiembro fromJson(Map raw) => EstadoDelMiembro(
-        lealtad: (raw['l'] as num?)?.toInt() ?? 70,
-        subida: (raw['s'] as num?)?.toInt() ?? 0,
-        meses: (raw['m'] as num?)?.toInt() ?? 0,
-      );
+  /// Lo que habéis acordado y sigue en pie (el mando, menos horas, los viajes).
+  final Set<Gesto> acuerdos;
+
+  /// El mes de cada queja que aún recuerda.
+  final Map<Queja, int> quejas;
+
+  /// Cada cambio de sueldo: el mes y lo que le pones desde entonces.
+  final List<(int, int)> sueldos;
+
+  /// Lo que le has prometido.
+  final List<Promesa> promesas;
+
+  /// El mes en que lo reconociste en público, en que hablasteis, en que le
+  /// diste días libres y en que le hicieron la última oferta (-1: nunca).
+  int reconocido, hablado, libre, oferta;
+
+  /// Lo que te contó la última vez que hablasteis: su motivo, o nada.
+  Motivo? sabes;
+
+  EstadoDelMiembro({
+    this.lealtad = 70,
+    this.subida = 0,
+    this.meses = 0,
+    this.porcentaje = 0,
+    Set<Gesto>? acuerdos,
+    Map<Queja, int>? quejas,
+    List<(int, int)>? sueldos,
+    List<Promesa>? promesas,
+    this.reconocido = -1,
+    this.hablado = -1,
+    this.libre = -1,
+    this.oferta = -1,
+    this.sabes,
+  })  : acuerdos = acuerdos ?? {},
+        quejas = quejas ?? {},
+        sueldos = sueldos ?? [],
+        promesas = promesas ?? [];
+
+  Map<String, dynamic> toJson() => {
+        'l': lealtad,
+        's': subida,
+        'm': meses,
+        if (porcentaje > 0) 'p': porcentaje,
+        if (acuerdos.isNotEmpty) 'a': [for (final g in acuerdos) g.name],
+        if (quejas.isNotEmpty) 'q': {for (final e in quejas.entries) e.key.name: e.value},
+        if (sueldos.isNotEmpty) 'h': [for (final (a, b) in sueldos) [a, b]],
+        if (promesas.isNotEmpty) 'pr': [for (final x in promesas) x.toRow()],
+        if (reconocido >= 0 || hablado >= 0 || libre >= 0 || oferta >= 0) 'c': [reconocido, hablado, libre, oferta],
+        if (sabes != null) 'k': sabes!.name,
+      };
+
+  static EstadoDelMiembro fromJson(Map raw) {
+    int c(int i) => raw['c'] is List && (raw['c'] as List).length > i ? ((raw['c'] as List)[i] as num).toInt() : -1;
+    return EstadoDelMiembro(
+      lealtad: (raw['l'] as num?)?.toInt() ?? 70,
+      subida: (raw['s'] as num?)?.toInt() ?? 0,
+      meses: (raw['m'] as num?)?.toInt() ?? 0,
+      porcentaje: (raw['p'] as num?)?.toInt() ?? 0,
+      acuerdos: {
+        if (raw['a'] is List)
+          for (final g in Gesto.values)
+            if ((raw['a'] as List).contains(g.name)) g,
+      },
+      quejas: {
+        if (raw['q'] is Map)
+          for (final q in Queja.values)
+            if ((raw['q'] as Map)[q.name] case final num x) q: x.toInt(),
+      },
+      sueldos: [
+        if (raw['h'] is List)
+          for (final x in raw['h'] as List)
+            if (x is List && x.length == 2) ((x[0] as num).toInt(), (x[1] as num).toInt()),
+      ],
+      promesas: [
+        if (raw['pr'] is List)
+          for (final x in raw['pr'] as List)
+            if (Promesa.fromRow(x) case final Promesa p) p,
+      ],
+      reconocido: c(0),
+      hablado: c(1),
+      libre: c(2),
+      oferta: c(3),
+      sabes: Motivo.values.where((m) => m.name == raw['k']).firstOrNull,
+    );
+  }
 }
 
 /// La lealtad con la que llega cada uno según su carácter.

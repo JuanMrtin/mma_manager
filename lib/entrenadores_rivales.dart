@@ -26,7 +26,7 @@ const List<EntrenadorRival> kEntrenadoresDeElite = [
   EntrenadorRival('Hugo Lemaire', 'Lemaire Boxe & MMA', elite: true),
   EntrenadorRival('Murad Aliev', 'Aliev Wrestling', elite: true),
   EntrenadorRival('Tom Brenner', 'Brenner Performance', elite: true),
-  EntrenadorRival('Carmen Ortega', 'Ortega Team', elite: true),
+  EntrenadorRival('Ramiro Ortega', 'Ortega Team', elite: true),
 ];
 
 const List<String> _nombres = [

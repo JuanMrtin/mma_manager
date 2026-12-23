@@ -276,7 +276,53 @@ extension _Desarrollo on _HomeScreenState {
       ),
       const SizedBox(height: AppSpace.md),
       _buildScoutingCard(),
+      ..._loQueTeCambia(),
       _buildEndOfCareerBlock(),
+    ];
+  }
+
+  /// Lo que has decidido y te está haciendo mejor o peor: el ritmo de estos
+  /// meses y las veces que se movió tu techo, con su porqué. El techo se dice si
+  /// subió o bajó, sin la cifra: esa la da el informe.
+  List<Widget> _loQueTeCambia() {
+    final m = widget.manager;
+    final List<Racha> rachas = m.rachasDeHoy.toList();
+    final List<CambioDeTecho> techo = m.consecuencias.techo.reversed.take(5).toList();
+    if (rachas.isEmpty && techo.isEmpty) return const [];
+    Widget fila(bool? sube, String porque, String cuando) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 5),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 1),
+              child: Icon(sube == null ? Icons.help_outline : sube ? Icons.trending_up : Icons.trending_down,
+                  size: 17, color: sube == null ? AppColors.gold : sube ? AppColors.success : AppColors.danger),
+            ),
+            const SizedBox(width: 9),
+            Expanded(child: Tx(porque, style: AppTheme.body(size: 13))),
+            const SizedBox(width: 10),
+            Tx(cuando, style: AppTheme.body(size: 12, color: AppColors.silver)),
+          ]),
+        );
+    String faltan(Racha r) => r.hasta - m.mesDeHoy == 1 ? 'Queda un mes' : 'Quedan ${r.hasta - m.mesDeHoy} meses';
+    return [
+      const SizedBox(height: AppSpace.md),
+      OctaCard(
+        key: const Key('loQueTeCambia'),
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (rachas.isNotEmpty) ...[
+            Tx(m.ritmoQueSeVe >= 1 ? 'AHORA MEJORAS MÁS DEPRISA' : 'AHORA MEJORAS MÁS DESPACIO', style: AppTheme.label(size: 9.5)),
+            const SizedBox(height: 4),
+            for (final r in rachas) fila(r.secreta ? null : r.porCiento > 0, r.porque, r.secreta ? 'Por ver' : faltan(r)),
+          ],
+          if (rachas.isNotEmpty && techo.isNotEmpty) const SizedBox(height: 10),
+          if (techo.isNotEmpty) ...[
+            Tx('LO QUE HA MOVIDO TU TECHO', style: AppTheme.label(size: 9.5)),
+            const SizedBox(height: 4),
+            for (final t in techo) fila(t.cuanto > 0, t.porque, '${t.mes ~/ 12}'),
+          ],
+        ]),
+      ),
     ];
   }
 

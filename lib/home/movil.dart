@@ -183,6 +183,18 @@ extension _Movil on _HomeScreenState {
           colors: const [Color(0xFFFFD36B), Color(0xFFB8860B)],
           builder: (_) => _appPatrimonio(),
         ),
+        if (widget.manager.conVida)
+        PhoneApp(
+          id: 'mi-vida', label: 'Mi vida', icon: Icons.favorite,
+          colors: const [Color(0xFFFF7D8E), Color(0xFFB4234E)],
+          builder: (_) => MiVida(
+            manager: widget.manager,
+            alCambiar: () {
+              _recarga(() {});
+              _autoSave();
+            },
+          ),
+        ),
         PhoneApp(
           id: 'promotora', label: 'Promotora', icon: Icons.assignment,
           colors: const [Color(0xFFFF5C6C), Color(0xFFC21F3A)],
@@ -431,12 +443,18 @@ extension _Movil on _HomeScreenState {
   Widget _appBanco() {
     final m = widget.manager;
     final int academia = m.academyLevel > 0 ? [0, 800, 2000, 4500][m.academyLevel] : 0;
-    final int gym = (m.currentGym?.monthlyCost ?? 0) + (m.playerGym?.totalMonthlyCost ?? 0);
+    final int gym = (m.currentGym == null ? 0 : m.cuotaDe(m.currentGym!)) + m.costeDeTuGimnasio;
+    final int equipo = m.costeDeTuEquipo;
+    final int especialistas = m.entrenando ? m.sueldosDelCuerpoTecnico : 0;
+    final int medicos = costeDelServicio(m.servicioMedico);
     final int vida = m.costeDeVida;
     final int casa = m.mantenimientoDeLaCasa;
     final int documental = m.patrimonio.mesesDeRegalias > 0 ? m.patrimonio.regaliaMensual : 0;
-    final int ingresos = m.totalSponsorIncome + academia + documental;
-    final int gastos = gym + m.currentStaff.monthlyCost + m.currentDiet.monthlyCost + vida + casa;
+    final List<PagoAlMes> pagos = m.consecuencias.pagos;
+    final int entra = pagos.where((p) => p.alMes > 0).fold(0, (a, p) => a + p.alMes);
+    final int sale = -pagos.where((p) => p.alMes < 0).fold(0, (a, p) => a + p.alMes);
+    final int ingresos = m.totalSponsorIncome + academia + documental + m.sueldoDeEntrenador + entra;
+    final int gastos = gym + equipo + especialistas + medicos + m.currentDiet.monthlyCost + vida + casa + sale;
     return _pagina([
       TarjetaDelBanco(
         titular: m.entrenando ? (m.entrenador?.nombre ?? m.currentFighter.name) : m.currentFighter.name,
@@ -452,13 +470,17 @@ extension _Movil on _HomeScreenState {
           Tx('Cada mes', style: AppTheme.body(size: 15, color: AppColors.text, weight: FontWeight.w800)),
           const SizedBox(height: 6),
           _filaImporte('Patrocinios', m.totalSponsorIncome),
+          if (m.sueldoDeEntrenador > 0) _filaImporte('Entrenador', m.sueldoDeEntrenador),
           if (academia > 0) _filaImporte('Academia', academia),
           if (documental > 0) _filaImporte('Documental', documental),
           _filaImporte('Gimnasio', -gym),
-          if (m.currentStaff.monthlyCost > 0) _filaImporte('Staff', -m.currentStaff.monthlyCost),
+          if (equipo > 0) _filaImporte('Equipo', -equipo),
+          if (especialistas > 0) _filaImporte('Cuerpo técnico', -especialistas),
+          if (medicos > 0) _filaImporte('Servicio médico', -medicos),
           if (m.currentDiet.monthlyCost > 0) _filaImporte('Dieta', -m.currentDiet.monthlyCost),
           _filaImporte('Coste de vida', -vida),
           if (casa > 0) _filaImporte('Tu casa', -casa),
+          for (final p in pagos) _filaImporte(p.concepto, p.alMes),
           const Divider(height: 14),
           _filaImporte('Balance mensual', ingresos - gastos,
               color: ingresos >= gastos ? AppColors.success : AppColors.danger),
@@ -618,10 +640,11 @@ extension _Movil on _HomeScreenState {
         icono: Icons.groups,
         children: [
           for (final c in availableCorners)
+            if (!m.noVolveria(c.name))
             _opcionRadio(
               activa: m.currentCorner == c,
               titulo: c.name,
-              precio: c.costPerFight > 0 ? '${fmtDinero(c.costPerFight)}/pelea' : '',
+              precio: c.costPerFight > 0 ? m.textoDeLaPaga(c.name) : '',
               texto: c.description,
               onTap: () => _recarga(() => m.currentCorner = c),
             ),
@@ -629,7 +652,15 @@ extension _Movil on _HomeScreenState {
           Tx(t('cornerHeals'), style: AppTheme.body(size: 11.5, color: AppColors.muted)),
         ],
       ),
-      if (m.miEquipo.isNotEmpty) _panelEquipoTecnico(),
+      if (m.modoDelEquipo != Modo.apagado && m.cuerpoTecnico.isNotEmpty)
+        PanelCard(
+          key: const Key('panelEquipoTecnico'),
+          etiqueta: m.entrenando ? 'Tus ayudantes' : 'Tu gente',
+          icono: Icons.diversity_3,
+          children: [FilasDelEquipo(manager: m, alVolver: () => _recarga(() {}))],
+        )
+      else if (m.miEquipo.isNotEmpty)
+        _panelEquipoTecnico(),
     ]);
   }
 
@@ -662,7 +693,7 @@ extension _Movil on _HomeScreenState {
           ),
           const SizedBox(height: 2),
           Tx('${estadoDeLealtad(m.estadoDe(n).lealtad)}'
-              '${m.estadoDe(n).subida > 0 ? '  ·  cobra +${fmtDinero(m.estadoDe(n).subida)}/mes' : ''}',
+              '  ·  ${m.textoDeLaPaga(n)}',
               style: AppTheme.body(size: 11.5, color: AppColors.muted)),
           const SizedBox(height: 10),
         ],

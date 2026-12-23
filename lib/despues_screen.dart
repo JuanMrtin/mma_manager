@@ -6,6 +6,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'anuncios.dart';
+import 'mi_vida_screen.dart';
+import 'tu_gente.dart';
 import 'azar.dart';
 import 'prensa.dart' show kMesesCortos;
 import 'favoritos.dart';
@@ -225,6 +227,12 @@ class _DespuesScreenState extends State<DespuesScreen> {
         colors: const [Color(0xFFFF8A4C), Color(0xFFD64A1E)],
         builder: (_) => AppDiario(manager: m, alCambiar: cambio),
       ),
+      if (m.conVida)
+        PhoneApp(
+          id: 'mi-vida', label: 'Mi vida', icon: Icons.favorite,
+          colors: const [Color(0xFFFF7D8E), Color(0xFFB4234E)],
+          builder: (_) => MiVida(manager: m, alCambiar: cambio),
+        ),
       if (promo || agencia)
         PhoneApp(
           id: 'cuentas', label: 'Cuentas', icon: Icons.receipt_long,
@@ -990,6 +998,12 @@ class _DespuesScreenState extends State<DespuesScreen> {
     await _hecho('');
     if (!mounted) return;
     if (m.esNocheDeEvento) return _vivirLaNoche();
+    if (m.pendingEvent != null) {
+      // La vida sigue aunque ya no pelees (lib/historias_de_casa.dart).
+      await ensenarDecision(context, m);
+      await _hecho('');
+      if (!mounted) return;
+    }
     _aLoNuevo();
     await _pausa(kAnuncioAlPasarElMes);
   }

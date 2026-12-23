@@ -14,6 +14,7 @@ import 'fighter.dart';
 import 'fight_engine.dart';
 import 'reglas.dart';
 import 'esquina.dart';
+import 'lesion_pelea.dart' show nombreDeLaLesion;
 import 'elegir_pupilo_screen.dart';
 import 'entrenador.dart';
 import 'huevos.dart';
@@ -2797,6 +2798,7 @@ class _FightScreenState extends State<FightScreen>
   /// El descanso entre asaltos: hay que decir algo en la esquina
   /// (lib/esquina.dart). Si no se elige, se hace lo que sugiere la esquina.
   bool _consejoPendiente = false;
+  bool _decidiendoSuLesion = false;
 
   /// Lo que acaba de decir la esquina rival, para no repetirlo.
   String? _fraseRival;
@@ -3280,6 +3282,64 @@ class _FightScreenState extends State<FightScreen>
     Navigator.pop(context, engine);
   }
 
+  bool get _tocaDecidirSuLesion =>
+      widget.momentosEnVideo &&
+      widget.entrenador == null &&
+      _consejoPendiente &&
+      !Tutorial.instancia.activo &&
+      engine.asaltos.isNotEmpty &&
+      engine.lesionB != null &&
+      engine.anteLaLesion == 0;
+
+  Future<void> _decidirSuLesion() async {
+    if (_decidiendoSuLesion) return;
+    _decidiendoSuLesion = true;
+    _pararAuto();
+    final bool? avisar = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        title: Tx('${widget.opponentFighter.name} está roto', style: AppTheme.display(size: 22)),
+        content: Tx(
+            'Le has visto el gesto: ${nombreDeLaLesion(engine.lesionB!.zona)}.\nLo esconde de su esquina.\n'
+            'Solo lo has visto tú. El árbitro mira hacia otro lado.',
+            style: AppTheme.body(size: 14, height: 1.45)),
+        actions: [
+          BotonesDeDialogo(
+            no: 'Pedir que lo mire el médico',
+            alNo: () => Navigator.of(ctx).pop(true),
+            claveNo: const Key('pedirQueLoParen'),
+            si: 'Ir a por la lesión',
+            alSi: () => Navigator.of(ctx).pop(false),
+            claveSi: const Key('irAPorLaLesion'),
+          ),
+        ],
+      ),
+    );
+    _decidiendoSuLesion = false;
+    if (!mounted || engine.isFinished) return;
+    final String texto = avisar ?? false
+        ? engine.pedirQueLoParen(widget.playerFighter, widget.opponentFighter)
+        : engine.irAPorLaLesion();
+    setState(() {
+      playByPlay.insert(0, {
+        'text': texto,
+        'isRound': false,
+        'color': AppColors.gold,
+        'icon': Icons.healing,
+        'isHighlight': engine.isFinished,
+      });
+      if (engine.isFinished) {
+        _consejoPendiente = false;
+        _prepararTelon();
+      }
+    });
+    if (!engine.isFinished) return;
+    widget.alTerminar?.call(engine);
+    sfx(Sfx.bellEnd);
+    Haptics.hito();
+  }
+
   void _nextMinute() {
     // Con un minuto saliendo, el botón lo cuenta entero: no se salta al otro.
     if (_rematarGoteo case final VoidCallback rematar) {
@@ -3289,6 +3349,11 @@ class _FightScreenState extends State<FightScreen>
     // Con un vídeo en camino, este minuto aún no se ha contado.
     if (engine.isFinished || _viendoMomento) return;
     _marcadorAntes = _Marcador.de(engine, widget.playerFighter, widget.opponentFighter);
+    // Tu rival se ha roto algo: lo que haces con eso lo decides tú.
+    if (_tocaDecidirSuLesion) {
+      _decidirSuLesion();
+      return;
+    }
     // Si no se eligió nada en el descanso, se hace lo que dice la esquina.
     if (_consejoPendiente) _darConsejo(_consejoSugerido);
 
