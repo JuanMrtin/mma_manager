@@ -77,7 +77,7 @@ class CuadroDeTorneo {
 
   /// Un solo rival: no hay cuadro ni medallas, hay una bolsa.
   bool get suelta => rivales.length == 1;
-  String ronda(int i) => suelta ? 'Superpelea' : _rondas[_rondas.length - rivales.length + i];
+  String ronda(int i) => suelta ? (org.porVeladas ? 'Combate' : 'Superpelea') : _rondas[_rondas.length - rivales.length + i];
   String get nombre => juegos ? kLosJuegos : org.nombre;
   bool gano(CombateDeTapiz c) => identical(c.ganador, c.a);
   bool get acabado => hechos.isNotEmpty && (!gano(hechos.last) || hechos.length == rivales.length);
@@ -234,7 +234,6 @@ extension DeportesDeLaPartida on Manager {
   /// Se cumple el plazo: lo dicen, y dan unos meses más.
   void _elPlazoDelCinturon(int yo) {
     for (final e in (losDeportes.fichas[yo] ?? const <Deporte, FichaDeporte>{}).values) {
-      if (disciplina(e.deporte).formato != Formato.velada) continue;
       for (final t in e.titulos) {
         if (t.torneo || t.hasta > 0) continue;
         final o = orgDeDeporte(t.org);
@@ -663,13 +662,13 @@ extension DeportesDeLaPartida on Manager {
     final Disciplina x = disciplina(o.deporte);
     final int yo = idDe(currentFighter);
     PropuestaDeporte p;
-    if (x.formato == Formato.torneo && o.criterio == Acceso.taquilla) {
+    if (!o.porVeladas && o.criterio == Acceso.taquilla) {
       // Los que venden entradas no montan un cuadro: te buscan a uno.
       final l = [for (final a in mundoDeDeportes.ranking(o.clave, cat)) if (a.id != yo) a];
       final Atleta rival = l.isEmpty ? mundoDeDeportes.gente[o.deporte]!.first : _unoParaTi(l, nivelEn(o.deporte), f.combates.where((c) => c.org == o.clave && c.salio == Salio.gana).length, r);
       final int bolsa = _redondo((o.paga * (0.3 + currentFighter.socialMediaFollowers / seguidoresPara(o) * 0.15).clamp(0.3, 2.5) * (0.85 + s.interes / 300)).round());
       p = PropuestaDeporte(rivalId: rival.id, rival: rival.nombre, bolsa: bolsa, prima: _redondo(bolsa ~/ 2), dentroDe: _hastaElTorneo(o));
-    } else if (x.formato == Formato.torneo) {
+    } else if (!o.porVeladas) {
       p = PropuestaDeporte(bolsa: o.paga, dentroDe: _hastaElTorneo(o), titulo: true);
     } else {
       final l = [for (final a in mundoDeDeportes.ranking(o.clave, cat)) if (a.id != yo) a];
@@ -688,7 +687,7 @@ extension DeportesDeLaPartida on Manager {
       bolsa = _redondo((bolsa * (0.85 + s.interes / 300)).round().clamp(100, 25000000));
       final bool serie = o.tipo != TipoDeOrg.organismo && s.interes >= 62 && !titulo && o.nivel.index >= NivelDeOrg.nacional.index && f.contrato == null;
       p = PropuestaDeporte(rivalId: rival.id, rival: rival.nombre, bolsa: bolsa, prima: _redondo(bolsa ~/ 3), titulo: titulo,
-          dentroDe: (o.nivel.index >= NivelDeOrg.internacional.index ? 30 : 16) + r.nextInt(16), combates: serie ? 3 : 1, exclusiva: serie);
+          dentroDe: o.meses.isNotEmpty ? _hastaElTorneo(o) : (o.nivel.index >= NivelDeOrg.internacional.index ? 30 : 16) + r.nextInt(16), combates: serie ? 3 : 1, exclusiva: serie);
     }
     s
       ..estado = EstadoDeSolicitud.propuesta
@@ -968,9 +967,16 @@ extension DeportesDeLaPartida on Manager {
     // Nadie llama para dentro de medio año.
     final l = [for (final o in dondePuedesHoy(d)) if (cuantoFaltaPara(o) <= kPronto) o];
     if (l.isEmpty) return;
-    // Lo normal es lo que toca; si no, algo de lo de arriba.
+    // Quien te vio ganar en su casa quiere que vuelvas.
+    final OrgDeporte? casa = ultimo == null || ultimo.salio != Salio.gana ? null : l.where((o) => o.clave == ultimo.org && o.porVeladas && o.nivel == NivelDeOrg.mundial && o.tipo != TipoDeOrg.organismo).firstOrNull;
+    // Lo normal es lo que toca; si no, algo de lo de arriba, sea cual sea.
     final p = siguientePasoEn(d);
-    final OrgDeporte o = p != null && l.contains(p.org) && r.nextInt(100) < 55 ? p.org : l[r.nextInt(min(l.length, 3))];
+    final int arriba = max(3, l.where((o) => o.nivel == l.first.nivel).length);
+    final OrgDeporte o = casa != null && r.nextInt(100) < 40
+        ? casa
+        : p != null && l.contains(p.org) && r.nextInt(100) < 55
+            ? p.org
+            : l[r.nextInt(min(l.length, arriba))];
     _teLlaman(o, r);
   }
 
@@ -1266,7 +1272,8 @@ extension DeportesDeLaPartida on Manager {
     final int cat = x.categoriaPara(currentFighter.weightClass);
     final int rondas = o.nivel.index >= NivelDeOrg.internacional.index ? 4 : 3;
     final int yo = idDe(currentFighter);
-    if (sf.atleta > 0) {
+    // Donde se va a un combate, nunca hay cuadro.
+    if (sf.atleta > 0 || o.porVeladas) {
       return CuadroDeTorneo(o, cat, [
         mundoDeDeportes.porId(sf.atleta) ?? mundoDeDeportes.ranking(o.clave, cat).firstWhere((a) => a.id != yo, orElse: () => mundoDeDeportes.gente[o.deporte]!.firstWhere((a) => a.id != yo)),
       ]);
@@ -1308,7 +1315,7 @@ extension DeportesDeLaPartida on Manager {
   }
 
   CombateDeTapiz siguienteCombate(CuadroDeTorneo c, {Random? rng}) => CombateDeTapiz(
-      disciplina(c.org.deporte), tuEnElTapiz(c.org.deporte, hechos: c.hechos.length), suyoEnElTapiz(c.rivales[c.hechos.length], hechos: c.hechos.length), rng: rng ?? azarDeHistorias);
+      disciplina(c.org.deporte), tuEnElTapiz(c.org.deporte, hechos: c.hechos.length), suyoEnElTapiz(c.rivales[c.hechos.length], hechos: c.hechos.length), rng: rng ?? azarDeHistorias, reglas: c.org.tapizPropio);
 
   /// El torneo entero sin ti delante.
   CuadroDeTorneo jugarElTorneoSolo({Random? rng}) {
@@ -1327,17 +1334,23 @@ extension DeportesDeLaPartida on Manager {
     final Atleta a = c.rivales.first;
     final m = c.hechos.first;
     final bool gano = c.gano(m);
+    final bool porElCinturon = sf.tituloDeporte && o.porVeladas;
     final q = loQueQueda(o, sf.basePurse + (gano ? sf.primaDeporte : 0));
     apuntarCombate(o.deporte, CombateDeporte(cuando: mesDeHoy, org: o.clave, cat: c.cat, rivalId: a.id, rival: a.nombre, salio: gano ? Salio.gana : Salio.pierde, como: m.resumen, asalto: m.periodo,
-        antes: m.forma == FormaDeGanar.final_, ronda: c.ronda(0), cobro: q.neto, donde: sf.sede?.nombre ?? ''));
+        antes: m.forma == FormaDeGanar.final_, titulo: porElCinturon, ronda: c.ronda(0), cobro: q.neto, donde: sf.sede?.nombre ?? ''));
+    if (porElCinturon) _titulo(o, c.cat, gano ? Salio.gana : Salio.pierde, a);
+    final contrato = fichaDe(o.deporte).contrato;
+    if (contrato != null && contrato.org == o.clave) contrato.quedan--;
     if (q.neto > 0) apuntar('Bolsas', q.neto);
     gastarPermiso(o);
     f
-      ..gainFollowers(gano ? _gente(o) : _gente(o) ~/ 6)
+      ..gainFollowers(gano ? _gente(o) * (porElCinturon ? 2 : 1) : _gente(o) ~/ 6)
       ..morale = (f.morale + (gano ? 10 : -5)).clamp(5, 100);
     fatigue = (fatigue + 14).clamp(0, 100);
     if (o.nivel.index >= NivelDeOrg.internacional.index) noticia('${f.name} ${gano ? 'gana a' : 'cae ante'} ${a.nombre} en ${o.nombre} (${disciplina(o.deporte).nombre.toLowerCase()}).');
-    String texto = gano ? 'Una sola pelea, sin cuadro y sin mañana. ${a.nombre} te levanta el brazo.' : 'Una sola pelea y es de ${a.nombre}. Os quedáis hablando en el centro, sentados.';
+    String texto = porElCinturon
+        ? (gano ? 'Le ganas a ${a.nombre}. El cinturón de ${o.nombre} se va contigo.' : '${a.nombre} gana, y el cinturón de ${o.nombre} es suyo.')
+        : gano ? 'Una sola pelea, sin cuadro y sin mañana. ${a.nombre} te levanta el brazo.' : 'Una sola pelea y es de ${a.nombre}. Os quedáis hablando en el centro, sentados.';
     texto += '\n${_enQueSeVa(q)}';
     _seAcaba();
     losDeportes

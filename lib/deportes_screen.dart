@@ -347,7 +347,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
     final String? traba = m.trabaPara(o);
     final int cat = disciplina(o.deporte).categoriaPara(m.currentFighter.weightClass);
     final trono = m.mundoDeDeportes.trono(o.clave, cat);
-    final bool torneo = disciplina(o.deporte).formato == Formato.torneo && o.criterio != Acceso.taquilla;
+    final bool torneo = !o.porVeladas && o.criterio != Acceso.taquilla;
     final requisitos = m.loQuePide(o);
     return PanelCard(
         key: Key('org_${o.clave}'),
@@ -359,6 +359,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
           _dato('Dónde', o.ciudad.isEmpty ? 'Cerca de casa' : m.sedeDe(o).ciudad),
           if (o.paraQuien.isNotEmpty) _dato('Se lo juegan', o.paraQuien),
           _dato('Cuándo', _cuando(o)),
+          if (o.tapizPropio != null) _nota(o.reglas, arriba: 0),
           _dato(torneo ? 'El oro paga' : 'Paga, más o menos', '${enDolares(o.paga)}${torneo ? '' : ' por combate'}'),
           if (trono != null) _dato('Manda', m.nombreDeId(trono.id), color: AppColors.gold),
           _dato('Para ti', m.comoTeQueda(o)),
@@ -484,7 +485,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(m.nombreDeId(t.id), style: AppTheme.display(size: 18, color: t.id == yo ? AppColors.gold : AppColors.text)),
-                Tx('${x.formato == Formato.torneo ? 'Último oro:' : 'Campeón desde'} ${fechaDe(t.desde)}${t.defensas > 0 ? '  ·  ${t.defensas == 1 ? '1 defensa' : '${t.defensas} defensas'}' : ''}',
+                Tx('${!o.porVeladas ? 'Último oro:' : 'Campeón desde'} ${fechaDe(t.desde)}${t.defensas > 0 ? '  ·  ${t.defensas == 1 ? '1 defensa' : '${t.defensas} defensas'}' : ''}',
                     style: AppTheme.body(size: 12.5, color: AppColors.silver)),
               ]),
             ),

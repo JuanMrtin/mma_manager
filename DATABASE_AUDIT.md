@@ -7831,3 +7831,27 @@ calentamiento. Lo que sí cambia en el móvil:
 **Las fotos**, miradas una a una. Fuera 120 de las generadas, por brazos de más, cuerpos fundidos, cuerdas de ring en un tapiz o letras parecidas a una marca.
 Donde salían mal era siempre con dos cuerpos agarrados, así que las nuevas son de un solo deportista con la ropa de su deporte (`DE_UNO`
 en `tool/imagenes/ia.py`). Lo descartado queda apuntado en `elegir.py` y `recortes.py`.
+
+## Los que compiten hoy en los otros deportes (23-12-2026)
+
+`tool/deportes/atletas.txt` trae una segunda tanda (`%% 2`) con la gente en activo de los 21 deportes, en todos los pesos, y dónde
+compite cada uno (`gr.ufa*` si es su campeón, `+` para un segundo cinturón). `generar.py` la pasa a `lib/atletas_banco.dart` con el nombre
+retocado; quien ya está en la base de MMA, o se llama como un retocado suyo, no entra dos veces.
+
+- **De dónde salen:** rankings y campeones de boxeo, GLORY, ONE, Rajadamnern y BKFC; ADCC, IBJJF y UFC BJJ de 2026; mundiales de
+  lucha y judo, Juegos Asiáticos y NCAA de 2026; sambo, WAKO, IFMA y wushu. Cotejados con un script: tres de cada cuatro nombres están
+  en esas páginas; los demás son conocidos de su deporte puestos de memoria. **El nivel y, en muchos, el año de nacimiento son
+  estimados.**
+- **Ocho organizaciones nuevas:** UFA BJJ, ONI Grappling, BJJ Starz, Zufa Boxing, Premier Boxing Kings, Krash, Gromada y Top Dogs.
+- **Partidas empezadas:** entran una sola vez al abrirla (`MundoDeDeportes.tanda`), quien siga en edad, y sin quitarle el cinturón a nadie.
+- **Veladas en el tapiz** (`OrgDeporte.porVeladas`): UFA BJJ, ONI, BJJ Starz, Who Is First y Real Freestyle League van por combates, con un
+  cinturón que se gana haciendo cola, se defiende y se pierde. Antes, cada noche era una superpelea suelta y el oro se rifaba entero.
+- **Arreglado de paso:** el paquete de los nombres reales no se aplicaba a los atletas de los otros deportes (se ignoraban por no
+  estar en la base de MMA), y la poda del mundo borraba a los extranjeros que no tenían un escalón de abajo donde caber.
+- **Lo que pesa:** 314 KB al empezar y 491 a los diez años; sembrar, 0,1 s.
+- **Quién te llama** (`_loTuyoTeLlama`): de lo de arriba se sorteaba entre las tres primeras ligas de la lista, así que las que se añaden al
+  final no llamaban nunca. Ahora entran todas las de ese escalón, y la casa mundial donde acabas de ganar quiere que vuelvas (40 %).
+  Medido con 16 carreras de catorce años esperando a que llamen: en grappling, de 13 a 44 de cada 100 combates son de nivel mundial;
+  boxeo (21 a 26), kickboxing (46 a 41) y muay thai (32 a 28) se quedan como estaban. Campeones del mundo: 15, 12, 14 y 14 de 16.
+- **El circuito nacional de grappling cuesta algo más** (63 a 65 de nivel medio): ahora lo llenan los españoles de verdad.
+- **En las montañas** ya no te visita una leyenda «en el gimnasio» (lo cazó `fuera_de_casa_test`).

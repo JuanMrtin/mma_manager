@@ -184,8 +184,11 @@ class MundoDeDeportes {
   final List<SucesoDeDeporte> sucesos;
   String paisDeCasa;
 
+  /// Hasta qué tanda de lib/atletas_banco.dart han entrado.
+  int tanda;
+
   MundoDeDeportes({Map<Deporte, List<Atleta>>? gente, Map<String, Trono>? tronos, Map<String, List<ExCampeon>>? linaje,
-      List<SucesoDeDeporte>? sucesos, this.paisDeCasa = 'España'})
+      List<SucesoDeDeporte>? sucesos, this.paisDeCasa = 'España', this.tanda = 1})
       : gente = gente ?? {},
         tronos = tronos ?? {},
         linaje = linaje ?? {},
@@ -224,7 +227,7 @@ class MundoDeDeportes {
   /// Quién se juega un título sin plantilla: los de tu país, los de tu continente
   /// o los mejores que haya.
   List<Atleta> _losQueOptan(OrgDeporte o, int cat, int campeon) {
-    final bool velada = disciplina(o.deporte).formato == Formato.velada;
+    final bool velada = o.porVeladas;
     final String suyo = continenteDe(paisDeCasa);
     final l = [
       for (final a in gente[o.deporte] ?? const <Atleta>[])
@@ -239,12 +242,12 @@ class MundoDeDeportes {
   }
 
   /// El primer campeón de cada título sin plantilla.
-  void _sentarALosDe(OrgDeporte o, int cat, int hoy, Random rng) {
+  void _sentarALosDe(OrgDeporte o, int cat, int hoy, Random rng, [int? campeon]) {
     final r = ranking(o.clave, cat);
     if (r.isEmpty) return;
     // No siempre manda el primero de la lista.
-    final Atleta a = r[rng.nextInt(min(3, r.length))];
-    tronos[clave(o.clave, cat)] = Trono(a.id, hoy - 2 - rng.nextInt(14), defensas: disciplina(o.deporte).formato == Formato.velada ? rng.nextInt(3) : 0, ultima: hoy - 1 - rng.nextInt(4));
+    final Atleta a = r.where((a) => a.id == campeon).firstOrNull ?? r[rng.nextInt(min(3, r.length))];
+    tronos[clave(o.clave, cat)] = Trono(a.id, hoy - 2 - rng.nextInt(14), defensas: o.porVeladas ? rng.nextInt(3) : 0, ultima: hoy - 1 - rng.nextInt(4));
     a.titulos = max(1, a.titulos);
   }
 
@@ -269,29 +272,37 @@ class MundoDeDeportes {
       if (gente.containsKey(d)) continue;
       final Disciplina x = disciplina(d);
       final List<Atleta> l = gente[d] = [];
+      // Quien lleva hoy cada cinturón.
+      final Map<String, int> campeones = {};
       for (final fila in kAtletasDeSalida[d.name] ?? const <String>[]) {
         final p = fila.split('|');
-        final String n = nombreVisible?.call(p[0]) ?? p[0];
-        if (!usados.add(n)) continue;
-        final int nivel = int.parse(p[3]), nacio = int.parse(p[4]);
-        final a = Atleta(id: nuevoId(), nombre: n, pais: p[1], deporte: d, cat: int.parse(p[2]), nivel: nivel.toDouble(),
-            techo: max(nivel, nivel + (26 - (ano - nacio)).clamp(0, 6)), nacio: nacio, org: '');
-        _historial(a, x, ano, rng);
+        final a = _deLaLista(p, d, ano, rng, nuevoId, usados, nombreVisible);
+        if (a == null) continue;
+        for (final o in _dondeCompite(p)) {
+          if (!cabe(o.$1, a.pais)) continue;
+          if (!o.$1.comparte && a.org.isEmpty) a.org = o.$1.clave;
+          if (o.$2) campeones[clave(o.$1.clave, a.cat)] = a.id;
+        }
         l.add(a);
       }
+      _cambia();
       final orgs = [for (final o in orgsDe(d)) if (!o.comparte) o]..sort((a, b) => b.nivel.index.compareTo(a.nivel.index));
       // Los mejores, arriba: primero la deportiva o la federación.
       orgs.sort((a, b) => a.nivel != b.nivel ? 0 : (a.criterio == Acceso.taquilla ? 1 : 0) - (b.criterio == Acceso.taquilla ? 1 : 0));
       for (int cat = 0; cat < x.kilos.length; cat++) {
-        final libres = [for (final a in l) if (a.cat == cat) a]..sort((a, b) => b.nivel.compareTo(a.nivel));
+        final libres = [for (final a in l) if (a.cat == cat && a.org.isEmpty) a]..sort((a, b) => b.nivel.compareTo(a.nivel));
         // Los organismos del boxeo se reparten a los mejores de uno en uno: no
         // hay uno con todos los buenos.
         final cuerpos = [for (final o in orgs) if (o.tipo == TipoDeOrg.organismo && o.nivel == NivelDeOrg.mundial) o];
+        final hayEn = {for (final o in orgs) o.clave: l.where((a) => a.cat == cat && a.org == o.clave).length};
         for (int i = 0; cuerpos.length > 1 && i < cuerpos.length * cuerpos.first.plazas && libres.isNotEmpty; i++) {
-          libres.removeAt(0).org = cuerpos[i % cuerpos.length].clave;
+          final o = cuerpos[i % cuerpos.length];
+          if (hayEn[o.clave]! >= o.plazas) continue;
+          libres.removeAt(0).org = o.clave;
+          hayEn[o.clave] = hayEn[o.clave]! + 1;
         }
         for (final o in orgs) {
-          int hay = cuerpos.length > 1 && cuerpos.contains(o) ? l.where((a) => a.cat == cat && a.org == o.clave).length : 0;
+          int hay = hayEn[o.clave]!;
           if (!o.deCasa) {
             for (final a in [for (final a in libres) if (cabe(o, a.pais)) a].take(max(0, o.plazas - hay)).toList()) {
               libres.remove(a);
@@ -302,24 +313,84 @@ class MundoDeDeportes {
           for (; hay < o.plazas; hay++) {
             l.add(_nuevo(o, cat, ano, rng, nuevoId, usados));
           }
+          hayEn[o.clave] = hay;
         }
         // Quien no cabe se queda en la internacional que tenga menos gente.
         for (final a in libres) {
-          a.org = (orgs.where((o) => o.nivel == NivelDeOrg.internacional && cabe(o, a.pais)).firstOrNull ?? orgs.first).clave;
+          a.org = _laQueTengaSitio(orgs, a, hayEn).clave;
         }
         for (final o in orgs) {
           final r = ranking(o.clave, cat);
           if (r.isEmpty) continue;
-          tronos[clave(o.clave, cat)] = Trono(r.first.id, ano * 12 + mes - 1 - 2 - rng.nextInt(16), defensas: o.criterio == Acceso.seleccion ? 0 : rng.nextInt(4), ultima: ano * 12 + mes - 2 - rng.nextInt(4));
-          r.first.titulos = max(1, r.first.titulos);
+          tronos[clave(o.clave, cat)] = Trono((campeones[clave(o.clave, cat)] != null ? r.firstWhere((a) => a.id == campeones[clave(o.clave, cat)], orElse: () => r.first) : r.first).id, ano * 12 + mes - 1 - 2 - rng.nextInt(16), defensas: o.criterio == Acceso.seleccion ? 0 : rng.nextInt(4), ultima: ano * 12 + mes - 2 - rng.nextInt(4));
+          final suyo = r.firstWhere((a) => a.id == trono(o.clave, cat)!.id);
+          suyo.titulos = max(1, suyo.titulos);
         }
         for (final o in orgsDe(d)) {
-          if (o.comparte) _sentarALosDe(o, cat, ano * 12 + mes - 1, rng);
+          if (o.comparte) _sentarALosDe(o, cat, ano * 12 + mes - 1, rng, campeones[clave(o.clave, cat)]);
         }
       }
       _losDeAntes(d, ano, rng, nombreVisible);
     }
+    tanda = _ultimaTanda;
     _cambia();
+  }
+
+  /// Uno de los de lib/atletas_banco.dart; null si ese nombre ya está cogido.
+  Atleta? _deLaLista(List<String> p, Deporte d, int ano, Random rng, int Function() nuevoId, Set<String> usados, String Function(String)? nombreVisible) {
+    final String n = nombreVisible?.call(p[0]) ?? p[0];
+    if (!usados.add(n)) return null;
+    final int nivel = int.parse(p[3]), nacio = int.parse(p[4]);
+    final a = Atleta(id: nuevoId(), nombre: n, pais: p[1], deporte: d, cat: int.parse(p[2]), nivel: nivel.toDouble(),
+        techo: max(nivel, nivel + (26 - (ano - nacio)).clamp(0, 6)), nacio: nacio, org: '');
+    _historial(a, disciplina(d), ano, rng);
+    return a;
+  }
+
+  /// Dónde compite de verdad, y si es su campeón.
+  static List<(OrgDeporte, bool)> _dondeCompite(List<String> p) => [
+        if (p.length > 5 && p[5].isNotEmpty)
+          for (final x in p[5].split('+'))
+            if (orgDeDeporte(x.replaceAll('*', '')) case final OrgDeporte o) (o, x.endsWith('*')),
+      ];
+
+  static int _tandaDe(List<String> p) => p.length > 6 ? int.parse(p[6]) : 1;
+  static final int _ultimaTanda = kAtletasDeSalida.values.expand((l) => l).fold(1, (m, x) => max(m, _tandaDe(x.split('|'))));
+
+  /// La internacional con menos gente donde pueda estar [a].
+  OrgDeporte _laQueTengaSitio(List<OrgDeporte> orgs, Atleta a, Map<String, int> hayEn) {
+    final suyas = [for (final o in orgs) if (o.nivel == NivelDeOrg.internacional && cabe(o, a.pais)) o]
+      ..sort((x, y) => (hayEn[x.clave] ?? 0) - (hayEn[y.clave] ?? 0));
+    final o = suyas.firstOrNull ?? orgs.where((o) => cabe(o, a.pais)).lastOrNull ?? orgs.first;
+    hayEn[o.clave] = (hayEn[o.clave] ?? 0) + 1;
+    return o;
+  }
+
+  /// Los que trae una versión nueva a una partida ya empezada: una sola vez, y
+  /// solo quien siga en edad de competir.
+  bool _entranLosNuevos(int ano, Random rng, int Function() nuevoId, Set<String> usados, String Function(String)? nombreVisible) {
+    if (tanda >= _ultimaTanda) return false;
+    for (final MapEntry(key: d, value: l) in gente.entries) {
+      final Disciplina x = disciplina(d);
+      final orgs = [for (final o in orgsDe(d)) if (!o.comparte && !o.deCasa) o];
+      final Map<String, int> hayEn = {};
+      for (final a in l) {
+        hayEn['${a.org}|${a.cat}'] = (hayEn['${a.org}|${a.cat}'] ?? 0) + 1;
+      }
+      for (final fila in kAtletasDeSalida[d.name] ?? const <String>[]) {
+        final p = fila.split('|');
+        if (_tandaDe(p) <= tanda || ano - int.parse(p[4]) > x.declive + 2) continue;
+        final a = _deLaLista(p, d, ano, rng, nuevoId, usados, nombreVisible);
+        if (a == null) continue;
+        final aqui = {for (final o in orgs) o.clave: hayEn['${o.clave}|${a.cat}'] ?? 0};
+        a.org = _dondeCompite(p).where((o) => !o.$1.comparte && cabe(o.$1, a.pais)).firstOrNull?.$1.clave ?? _laQueTengaSitio(orgs, a, aqui).clave;
+        hayEn['${a.org}|${a.cat}'] = (hayEn['${a.org}|${a.cat}'] ?? 0) + 1;
+        l.add(a);
+      }
+    }
+    tanda = _ultimaTanda;
+    _cambia();
+    return true;
   }
 
   /// Los que mandaron antes de que empezaras: en el palmarés de lo más alto.
@@ -345,7 +416,9 @@ class MundoDeDeportes {
     if (vacio) return false;
     bool cambio = Deporte.values.any((d) => !gente.containsKey(d));
     if (cambio) sembrar(rng: rng, ano: ano, mes: mes, nuevoId: nuevoId, usados: usados, nombreVisible: nombreVisible);
-    final con = {for (final a in todos) a.org};
+    if (_entranLosNuevos(ano, rng, nuevoId, usados, nombreVisible)) cambio = true;
+    // Una organización nueva puede llegar con alguno de los suyos: se completa.
+    final con = {for (final e in tronos.keys) e.split('|').first};
     for (final o in kOrgsDeDeporte) {
       if (o.comparte) {
         final int cats = disciplina(o.deporte).kilos.length;
@@ -359,7 +432,7 @@ class MundoDeDeportes {
       if (con.contains(o.clave)) continue;
       cambio = true;
       for (int cat = 0; cat < disciplina(o.deporte).kilos.length; cat++) {
-        for (int i = 0; i < o.plazas; i++) {
+        for (int i = ranking(o.clave, cat).length; i < o.plazas; i++) {
           gente[o.deporte]!.add(_nuevo(o, cat, ano, rng, nuevoId, usados));
         }
         final r = ranking(o.clave, cat);
@@ -454,7 +527,7 @@ class MundoDeDeportes {
     final int hoy = ano * 12 + mes - 1;
     for (final o in kOrgsDeDeporte) {
       final Disciplina x = disciplina(o.deporte);
-      final bool velada = x.formato == Formato.velada;
+      final bool velada = o.porVeladas;
       final bool juegos = hayJuegos(ano) && o.esElOlimpico;
       if (!velada && !(juegos ? mes == kMesDeLosJuegos : o.seCelebraEn(ano) && o.meses.contains(mes))) continue;
       for (int cat = 0; cat < x.kilos.length; cat++) {
@@ -466,7 +539,8 @@ class MundoDeDeportes {
           }
           if (velada) continue;
         }
-        if (velada && rng.nextInt(100) >= 34) continue;
+        // Las del tapiz, solo cuando hay noche: unas cuantas al año.
+        if (velada && (o.meses.isEmpty ? rng.nextInt(100) >= 34 : !o.meses.contains(mes) || rng.nextInt(100) >= 60)) continue;
         final l = ranking(o.clave, cat);
         if (l.length < 2) continue;
         if (velada) {
@@ -574,7 +648,8 @@ class MundoDeDeportes {
             _sube(c, o, hoy);
             baja(peor.first, [de, ...abajo]);
           }
-          if (aqui.length > o.plazas + 3 && peor.isNotEmpty && abajo.isNotEmpty) {
+          // De fuera y sin escalón de abajo, se queda: ya lo dejará.
+          if (aqui.length > o.plazas + 3 && peor.isNotEmpty && abajo.any((y) => cabe(y, peor.first.pais))) {
             baja(peor.first, abajo);
           }
         }
@@ -642,6 +717,7 @@ class MundoDeDeportes {
 
     return {
       'casa': paisDeCasa,
+      'tanda': tanda,
       'g': {for (final e in gente.entries) e.key.name: [for (final a in e.value) a.toRow(p)]},
       'p': paises,
       't': {for (final e in tronos.entries) e.key: e.value.toRow()},
@@ -656,6 +732,7 @@ class MundoDeDeportes {
     Map<Object?, Object?> mapa(Object? x) => x is Map ? x : const {};
     return MundoDeDeportes(
       paisDeCasa: raw['casa'] as String? ?? 'España',
+      tanda: (raw['tanda'] as num?)?.toInt() ?? 1,
       gente: {
         for (final e in mapa(raw['g']).entries)
           if (Deporte.de(e.key) case final Deporte d) d: [for (final x in (e.value as List? ?? const [])) ?Atleta.fromRow(x, d, paises)],

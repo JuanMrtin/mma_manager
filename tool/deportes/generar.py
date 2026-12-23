@@ -7,6 +7,7 @@ tool/deportes/retocados.tsv, que es de donde los coge el paquete de la comunidad
 """
 import csv
 import os
+import re
 import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -26,6 +27,11 @@ PAISES = {
     'PE': 'Perú', 'PH': 'Filipinas', 'PL': 'Polonia', 'PR': 'Puerto Rico', 'PT': 'Portugal', 'RO': 'Rumanía', 'RS': 'Serbia',
     'RU': 'Rusia', 'SA': 'Arabia Saudí', 'SE': 'Suecia', 'SR': 'Surinam', 'TH': 'Tailandia', 'TJ': 'Tayikistán',
     'TN': 'Túnez', 'TR': 'Turquía', 'UA': 'Ucrania', 'MM': 'Birmania', 'PA': 'Panamá', 'NI': 'Nicaragua', 'CH': 'Suiza', 'AT': 'Austria', 'US': 'EE.UU.', 'UZ': 'Uzbekistán', 'VE': 'Venezuela', 'ZA': 'Sudáfrica',
+    'AE': 'Emiratos', 'AF': 'Afganistán', 'BA': 'Bosnia', 'BY': 'Bielorrusia', 'CM': 'Camerún', 'CR': 'Costa Rica', 'CV': 'Cabo Verde',
+    'EC': 'Ecuador', 'GH': 'Ghana', 'GN': 'Guinea', 'GT': 'Guatemala', 'HK': 'Hong Kong', 'ID': 'Indonesia', 'IQ': 'Irak', 'KH': 'Camboya',
+    'KP': 'Corea del Norte', 'KW': 'Kuwait', 'LB': 'Líbano', 'LV': 'Letonia', 'ME': 'Montenegro', 'MK': 'Macedonia del Norte',
+    'MU': 'Mauricio', 'QA': 'Catar', 'SI': 'Eslovenia', 'SK': 'Eslovaquia', 'SN': 'Senegal', 'TM': 'Turkmenistán', 'TW': 'Taiwán',
+    'VN': 'Vietnam', 'XK': 'Kosovo',
 }
 
 
@@ -35,27 +41,43 @@ def main():
     ocupados = {r['retocado'] for r in base}
     corpus = R.Corpus([r['real'] for r in base])
     pila = R.Corpus([r['real'] for r in base], pila=True)
-    filas, disc, cat = [], '', 0
+    orgs = set(re.findall(r"OrgDeporte\('([a-z]+\.[a-z]+)'", open(os.path.join(RAIZ, 'lib', 'disciplinas.dart'), encoding='utf-8').read()))
+    # Uno por persona: si un nombre vuelve a salir, manda lo último, y conserva su
+    # sitio (y con él, el nombre retocado que ya tenía).
+    gente, disc, cat, tanda = {}, '', 0, 1
     for l in open(os.path.join(AQUI, 'atletas.txt'), encoding='utf-8'):
         l = l.strip()
         if not l or l.startswith('#'):
             continue
-        if l.startswith('=='):
+        if l.startswith('%%'):
+            tanda = int(l[2:])
+        elif l.startswith('=='):
             disc = l[2:].strip()
         elif l.startswith('@'):
             cat = int(l[1:])
         else:
             for x in l.split(';'):
-                n, p, niv, ano = x.split(',')
-                filas.append((n, p, int(niv), int(ano), disc, cat))
-    repetidos = [n for n, *_ in filas if R.letras(n) in reales]
-    filas = [f for f in filas if R.letras(f[0]) not in reales]
+                n, p, niv, ano, *o = x.split(',')
+                o = o[0] if o else ''
+                malas = [y for y in o.split('+') if y and y.rstrip('*') not in orgs]
+                assert not malas, (n, malas)
+                k = R.letras(n)
+                de = gente.get(k)
+                if de and de[4] != disc:
+                    print('cambia de deporte:', n, de[4], '->', disc)
+                gente[k] = (de[0] if de else n, p, int(niv), int(ano), disc, cat, o, de[7] if de else tanda)
+    repetidos = [f[0] for k, f in gente.items() if k in reales]
+    # Quien se llama de verdad como un retocado de la base, fuera: serían dos iguales.
+    como_otro = {R.letras(n) for n in ocupados}
+    print('se llaman como un retocado de la base:', [f[0] for k, f in gente.items() if k in como_otro and k not in reales])
+    filas = [f for k, f in gente.items() if k not in reales and k not in como_otro]
     reales |= {R.letras(f[0]) for f in filas}
     out, tsv = {}, []
-    for n, p, niv, ano, d, c in filas:
+    for n, p, niv, ano, d, c, o, t in filas:
         nuevo, _, _ = R.retocar(n, ocupados, reales, corpus, pila)
         ocupados.add(nuevo)
-        out.setdefault(d, []).append(f'{nuevo}|{PAISES[p]}|{c}|{niv}|{ano}')
+        cola = f'|{o}|{t}' if t > 1 else f'|{o}' if o else ''
+        out.setdefault(d, []).append(f'{nuevo}|{PAISES[p]}|{c}|{niv}|{ano}{cola}')
         tsv.append((n, nuevo))
     # Los que ya no compiten: "nombre|país|desde|hasta|campeonatos|juegos".
     ley, disc = {}, ''
@@ -79,7 +101,7 @@ def main():
         o.write('real\tretocado\n' + ''.join(f'{a}\t{b}\n' for a, b in sorted(tsv)))
     with open(os.path.join(RAIZ, 'lib', 'atletas_banco.dart'), 'w', encoding='utf-8', newline='\n') as o:
         o.write('// Generado por tool/deportes/generar.py: no editar a mano.\n')
-        o.write('// Los mejores de cada deporte, con el nombre retocado: "nombre|país|categoría|nivel|nació".\n')
+        o.write('// Los mejores de cada deporte, con el nombre retocado: "nombre|país|categoría|nivel|nació|dónde|tanda".\n')
         o.write('const Map<String, List<String>> kAtletasDeSalida = {\n')
         for d, l in out.items():
             o.write(f"  '{d}': [\n" + ''.join('    "' + x + '",\n' for x in l) + '  ],\n')

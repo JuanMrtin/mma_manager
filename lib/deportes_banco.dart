@@ -563,6 +563,37 @@ const Map<String, List<String>> kBancoDeportes = {
     '{0} entra con la cabeza por fuera. {1} cierra los brazos y se deja caer. Palmada.',
     'Guillotina de pie de {0}. {1} aguanta cuatro segundos.',
   ],
+  'sinGi|ver.inicio': [
+    'Sin marcador en la pared. Los jueces se sientan y {0} ya está mirando los pies de {1}.',
+    'El árbitro los junta en el centro. Aquí nadie va a contar puntos.',
+  ],
+  'sinGi|ver.un derribo': [
+    '{0} cambia de una pierna a las dos y {1} cae sentado.',
+    '{0} le tira de la nuca, se abre y se lo lleva al tapiz.',
+    'Barrido por fuera de {0} con la cintura cogida. {1} cae de costado.',
+  ],
+  'sinGi|ver.un derribo pasando la guardia': [
+    '{0} lo tumba y cae ya al costado. {1} no ha tenido tiempo de meter las piernas.',
+    'Derribo de {0} y las piernas de {1} ya han quedado atrás.',
+  ],
+  'sinGi|ver.un pase de guardia': [
+    '{0} le junta las rodillas y pasa por fuera.',
+    'Presión de {0}, cabeza en el pecho. {1} cede y pasa.',
+    '{0} sale del nudo de piernas por el lado bueno. Un juez apunta algo.',
+  ],
+  'sinGi|ver.un raspado': [
+    'Mariposa de {0}: gancho, cabeza y {1} para el otro lado.',
+    '{0} se levanta con el pie de {1} bajo el brazo.',
+    '{0} rueda por debajo y sale encima.',
+  ],
+  'sinGi|ver.la espalda con los ganchos': [
+    '{0} mete los dos ganchos. {1} se agarra las manos delante del cuello.',
+    '{0} se gira para escapar y ese era el plan de {1}. Espalda.',
+  ],
+  'sinGi|ver.la montada': [
+    '{0} monta y sube las rodillas hasta las axilas.',
+    '{0} pasa una pierna por encima como quien salta una valla. Montada.',
+  ],
   'soloSumision|salir': [
     'Salir al tapiz',
   ],
@@ -2321,6 +2352,7 @@ const Map<String, List<int>> kBancoDeportesHuecos = {
   'sinGi|un derribo pasando la guardia#1': [1, 0],
   'sinGi|la espalda con los ganchos#1': [1, 0],
   'sinGi|una guillotina#0': [1, 0],
+  'sinGi|ver.la espalda con los ganchos#1': [1, 0],
   'soloSumision|tanteo#4': [1],
   'soloSumision|suelo#0': [1, 0],
   'soloSumision|suelo#3': [1],

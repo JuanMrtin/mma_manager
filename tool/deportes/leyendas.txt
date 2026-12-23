@@ -3,7 +3,7 @@
 # "== disciplina" y "Nombre,país,desde,hasta,campeonatos,juegos": los años en que
 # mandó, las veces que ganó lo más grande de su deporte y los oros olímpicos.
 == boxeo
-Muhammad Ali,US,1960,1981,3,1;Sugar Ray Robinson,US,1940,1965,6,0;Joe Louis,US,1934,1951,1,0;Rocky Marciano,US,1947,1955,1,0;Mike Tyson,US,1985,2005,2,0;Julio Cesar Chavez,MX,1980,2005,6,0;Roberto Duran,PA,1968,2001,5,0;Sugar Ray Leonard,US,1977,1997,6,1;Marvin Hagler,US,1973,1987,1,0;Thomas Hearns,US,1977,2006,6,0;Floyd Mayweather,US,1996,2017,12,0;Manny Pacquiao,PH,1995,2021,12,0;Lennox Lewis,GB,1989,2003,3,1;Evander Holyfield,US,1984,2011,5,0;Oscar De La Hoya,US,1992,2008,10,1;Bernard Hopkins,US,1988,2016,5,0;Roy Jones,US,1989,2023,7,0;Joe Calzaghe,GB,1993,2008,3,0;Wladimir Klitschko,UA,1996,2017,2,1;Vitali Klitschko,UA,1996,2012,3,0;Andre Ward,US,2004,2017,4,1;Pernell Whitaker,US,1984,2001,4,1;Juan Manuel Marquez,MX,1993,2014,4,0;Miguel Cotto,PR,2001,2017,6,0;Gennadiy Golovkin,KZ,2006,2022,2,0;Alexis Arguello,NI,1968,1995,3,0;Salvador Sanchez,MX,1975,1982,1,0;Carlos Monzon,AR,1963,1977,1,0;Javier Castillejo,ES,1988,2009,2,0;Pedro Carrasco,ES,1962,1972,1,0
+Muhammad Ali,US,1960,1981,3,1;Sugar Ray Robinson,US,1940,1965,6,0;Joe Louis,US,1934,1951,1,0;Rocky Marciano,US,1947,1955,1,0;Mike Tyson,US,1985,2005,2,0;Julio Cesar Chavez,MX,1980,2005,6,0;Roberto Duran,PA,1968,2001,5,0;Sugar Ray Leonard,US,1977,1997,6,1;Marvin Hagler,US,1973,1987,1,0;Thomas Hearns,US,1977,2006,6,0;Floyd Mayweather,US,1996,2017,12,0;Manny Pacquiao,PH,1995,2021,12,0;Lennox Lewis,GB,1989,2003,3,1;Evander Holyfield,US,1984,2011,5,0;Oscar De La Hoya,US,1992,2008,10,1;Bernard Hopkins,US,1988,2016,5,0;Roy Jones,US,1989,2023,7,0;Joe Calzaghe,GB,1993,2008,3,0;Wladimir Klitschko,UA,1996,2017,2,1;Vitali Klitschko,UA,1996,2012,3,0;Andre Ward,US,2004,2017,4,1;Pernell Whitaker,US,1984,2001,4,1;Juan Manuel Marquez,MX,1993,2014,4,0;Miguel Cotto,PR,2001,2017,6,0;Gennadiy Golovkin,KZ,2006,2022,2,0;Alexis Arguello,NI,1968,1995,3,0;Salvador Sanchez,MX,1975,1982,1,0;Carlos Monzon,AR,1963,1977,1,0;Javier Castillejo,ES,1988,2009,2,0;Pedro Carrasco,ES,1962,1972,1,0;Terence Crawford,US,2008,2025,5,0
 == kickboxing
 Ernesto Hoost,NL,1983,2014,4,0;Peter Aerts,NL,1985,2016,3,0;Andy Hug,CH,1987,2000,1,0;Remy Bonjasky,SR,1995,2014,3,0;Semmy Schilt,NL,1996,2013,5,0;Buakaw Banchamek,TH,2000,2023,2,0;Masato Kobayashi,JP,1997,2009,2,0;Ramon Dekkers,NL,1986,2006,8,0;Badr Hari,MA,2000,2022,2,0;Mirko Cro Cop,HR,1996,2016,1,0;Albert Kraus,NL,1998,2019,1,0;Rob Kaman,NL,1978,1999,9,0;Nieky Holzken,NL,2002,2023,2,0
 == muayThai
@@ -11,7 +11,7 @@ Samart Payakaroon,TH,1972,1993,4,0;Dieselnoi Chor Thanasukarn,TH,1974,1985,1,0;S
 == jiujitsu
 Roger Gracie,BR,1997,2017,10,0;Marcus Almeida,BR,2009,2019,13,0;Marcelo Garcia,BR,1998,2011,5,0;Bernardo Faria,BR,2004,2016,4,0;Leandro Lo,BR,2008,2022,8,0;Bruno Malfacine,BR,2005,2018,10,0;Rubens Charles,BR,1999,2015,6,0;Ronaldo Souza,BR,1998,2005,4,0;Helio Gracie,BR,1932,1967,1,0;Rickson Gracie,BR,1978,2000,1,0;Andre Galvao,BR,2001,2022,4,0;Romulo Barral,BR,2000,2019,5,0;Rafael Mendes,BR,2007,2016,6,0;Guilherme Mendes,BR,2007,2014,4,0;Caio Terra,BR,2004,2016,2,0;Lucas Lepri,BR,2004,2022,7,0
 == sinGi
-Dean Lister,US,1998,2016,2,0;Jean Jacques Machado,BR,1990,2005,1,0;Robert Drysdale,US,1999,2010,1,0;Royler Gracie,BR,1985,2011,3,0;Garry Tonon,US,2010,2018,2,0;Fabricio Werdum,BR,1997,2011,2,0;Mark Kerr,US,1996,2001,2,0;Kron Gracie,BR,2005,2013,1,0;Braulio Estima,BR,1999,2014,2,0;Eddie Bravo,US,2000,2014,1,0
+Dean Lister,US,1998,2016,2,0;Jean Jacques Machado,BR,1990,2005,1,0;Robert Drysdale,US,1999,2010,1,0;Royler Gracie,BR,1985,2011,3,0;Garry Tonon,US,2010,2018,2,0;Fabricio Werdum,BR,1997,2011,2,0;Mark Kerr,US,1996,2001,2,0;Kron Gracie,BR,2005,2013,1,0;Braulio Estima,BR,1999,2014,2,0;Eddie Bravo,US,2000,2014,1,0;Gordon Ryan,US,2014,2025,7,0
 == libre
 Alexander Medved,RU,1961,1972,7,3;Buvaisar Saitiev,RU,1993,2009,6,3;John Smith,US,1986,1992,4,2;Jordan Burroughs,US,2011,2024,6,1;Dan Gable,US,1967,1973,1,1;Sergei Beloglazov,RU,1979,1988,6,2;Arsen Fadzaev,RU,1981,1996,6,2;Hassan Yazdani,IR,2014,2025,3,1;Bruce Baumgartner,US,1983,1996,3,2;Gholamreza Takhti,IR,1951,1964,2,1;Artur Taymazov,UZ,1998,2012,2,2;Geno Petriashvili,GE,2012,2025,3,1;Kyle Snyder,US,2014,2026,3,1
 == greco
@@ -29,7 +29,7 @@ Steven Lopez,US,1998,2016,5,2;Hadi Saei,IR,1999,2008,2,2;Servet Tazegul,TR,2007,
 == sanda
 Liu Hailong,CN,1999,2011,2,0;Bao Ligao,CN,2001,2008,2,0;Muslim Salikhov,RU,2003,2017,5,0;Cung Le,US,1994,2008,3,0
 == lethwei
-Lone Chaw,MM,1997,2016,3,0;Shwe Sai,MM,1994,2008,2,0;Wan Chai,MM,1985,2000,2,0;Saw Nga Man,MM,2002,2014,2,0
+Lone Chaw,MM,1997,2016,3,0;Shwe Sai,MM,1994,2008,2,0;Wan Chai,MM,1985,2000,2,0;Saw Nga Man,MM,2002,2014,2,0;Too Too,MM,2010,2023,2,0
 == sinGuantes
 Bobby Gunn,US,2011,2018,2,0;Artem Lobov,IE,2019,2021,1,0;James Quinn McDonagh,IE,1990,2005,1,0;John L. Sullivan,US,1878,1905,1,0
 == boxeoAmateur

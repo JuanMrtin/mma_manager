@@ -64,6 +64,7 @@ base); texto en tres idiomas; ni apuestas ni sustancias.
 | Boxeo | De 4 asaltos (barrio) a 12 (títulos grandes); nueve meses para defender, doce en el consejo y seis en el europeo | Reglamentos IBF, WBO, WBA y EBU |
 | Sin guantes | Cinco asaltos de dos minutos; pesos de las reglas unificadas | abcboxing.com, julio de 2024 |
 | Kickboxing y muay thai | Tres asaltos y cinco con cinturón; cinco en los estadios | glorykickboxing.com, wbcmuaythai.com |
+| Veladas de grappling | UFA BJJ: tres asaltos de cinco minutos, sin puntos, los jueces asalto por asalto; ONI: un asalto de diez, sin puntos | en.wikipedia.org/wiki/UFC_BJJ, onefc.com |
 | Calendario | Mundiales de karate, taekwondo, boxeo amateur, sanda y full contact, en años impares; el gran torneo de grappling, en pares; lucha, judo, sambo, muay thai amateur y jiu-jitsu, todos los años | Calendarios de cada federación |
 
 Aproximado, y así se queda dicho: los pesos del lethwei (cada promotora usa los suyos) y la fecha de la conferencia universitaria
@@ -75,7 +76,7 @@ Lo que no se ha podido confirmar no se presenta en el juego como norma: se dice 
 
 | Fase | Estado | Prueba |
 |---|---|---|
-| U1 | Hecha: 21 deportes, 158 organizaciones y unos 4.000 atletas | `deportistas_test`, `cinturones_de_cada_deporte_test` |
+| U1 | Hecha: 21 deportes, 166 organizaciones y unos 4.450 atletas, unos 2.300 de ellos conocidos (con el nombre retocado) | `deportistas_test`, `cinturones_de_cada_deporte_test`, `atletas_en_activo_test` |
 | U2 | Hecha, desde la pantalla principal como la jaula | `universo_test`, `tu_deporte_pestanas_test` |
 | U3 | Hecha | `universo_test` |
 | U4 | Hecha | `universo_test`, `universo_pantalla_test` |

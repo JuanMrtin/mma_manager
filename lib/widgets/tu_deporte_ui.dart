@@ -135,7 +135,7 @@ class CinturonesDelDeporte extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
           color: o.clave == elegida ? AppColors.gold.withValues(alpha: 0.10) : Colors.transparent,
           child: Row(children: [
-            Icon(x.formato == Formato.torneo ? Icons.workspace_premium : Icons.emoji_events, size: 18, color: tuyo ? AppColors.gold : o.nivel == NivelDeOrg.mundial ? AppColors.silver : AppColors.muted),
+            Icon(!o.porVeladas ? Icons.workspace_premium : Icons.emoji_events, size: 18, color: tuyo ? AppColors.gold : o.nivel == NivelDeOrg.mundial ? AppColors.silver : AppColors.muted),
             const SizedBox(width: 8),
             Expanded(flex: 6, child: Tx(o.nombre, maxLines: 2, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 13, weight: FontWeight.w600))),
             const SizedBox(width: 8),

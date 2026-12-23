@@ -18058,3 +18058,149 @@ PT: A permissão para {0}
 ES: Ya se lo preguntaste hace poco. No van a cambiar de idea por insistir.
 EN: You asked them not long ago. They won't change their minds because you insist.
 PT: Você já perguntou há pouco. Não vão mudar de ideia por insistência.
+
+# Países y ligas de los atletas en activo (diciembre de 2026)
+ES: Afganistán
+EN: Afghanistan
+PT: Afeganistão
+
+ES: Costa Rica
+EN: =
+PT: =
+
+ES: Cabo Verde
+EN: Cape Verde
+PT: =
+
+ES: Ghana
+EN: =
+PT: Gana
+
+ES: Guinea
+EN: =
+PT: Guiné
+
+ES: Guatemala
+EN: =
+PT: =
+
+ES: Hong Kong
+EN: =
+PT: =
+
+ES: Irak
+EN: Iraq
+PT: Iraque
+
+ES: Camboya
+EN: Cambodia
+PT: Camboja
+
+ES: Corea del Norte
+EN: North Korea
+PT: Coreia do Norte
+
+ES: Kuwait
+EN: =
+PT: =
+
+ES: Líbano
+EN: Lebanon
+PT: =
+
+ES: Montenegro
+EN: =
+PT: =
+
+ES: Macedonia del Norte
+EN: North Macedonia
+PT: Macedônia do Norte
+
+ES: Mauricio
+EN: Mauritius
+PT: Maurício
+
+ES: Turkmenistán
+EN: Turkmenistan
+PT: Turcomenistão
+
+ES: Taiwán
+EN: Taiwan
+PT: Taiwan
+
+ES: Kosovo
+EN: =
+PT: =
+
+ES: UFA BJJ
+EN: =
+PT: =
+
+ES: ONI Grappling
+EN: =
+PT: =
+
+ES: BJJ Starz
+EN: =
+PT: =
+
+ES: Zufa Boxing
+EN: =
+PT: =
+
+ES: Premier Boxing Kings
+EN: =
+PT: =
+
+ES: Krash
+EN: =
+PT: =
+
+ES: Gromada
+EN: =
+PT: =
+
+ES: Top Dogs
+EN: =
+PT: =
+
+# Veladas de grappling
+ES: Tres asaltos de cinco minutos, sin puntos. Gana quien rinde al otro; si no, los jueces, asalto por asalto. Premian más buscar la sumisión que controlar.
+EN: Three five-minute rounds, no points. Whoever gets the submission wins; if nobody does, the judges decide, round by round. Going for the submission counts more than control.
+PT: Três rounds de cinco minutos, sem pontos. Ganha quem finalizar; se ninguém conseguir, decidem os juízes, round a round. Buscar a finalização vale mais do que controlar.
+
+ES: Un solo asalto de diez minutos, sin puntos. Gana quien rinde al otro; si no, los jueces miran quién ha estado más cerca de hacerlo.
+EN: A single ten-minute round, no points. Whoever gets the submission wins; if nobody does, the judges look at who came closest.
+PT: Um único round de dez minutos, sem pontos. Ganha quem finalizar; se ninguém conseguir, os juízes veem quem chegou mais perto.
+
+ES: Fin del asalto. Los jueces apuntan sin mirar a nadie.
+EN: End of the round. The judges write without looking at anyone.
+PT: Fim do round. Os juízes anotam sem olhar para ninguém.
+
+ES: Leen las tarjetas: gana {0}.
+EN: They read the scorecards: {0} wins.
+PT: Leem as papeletas: ganha {0}.
+
+ES: Un rival y una noche. Mañana no hay otra ronda.
+EN: One opponent, one night. There is no next round tomorrow.
+PT: Um adversário e uma noite. Amanhã não há outra fase.
+
+ES: Le ganas a {0}. El cinturón de {1} se va contigo.
+EN: You beat {0}. The {1} belt goes home with you.
+PT: Você vence {0}. O cinturão de {1} vai com você.
+
+ES: {0} gana, y el cinturón de {1} es suyo.
+EN: {0} wins, and the {1} belt is theirs.
+PT: {0} vence, e o cinturão de {1} é dele.
+
+ES: La UFA BJJ va por veladas: un rival, tres asaltos de cinco minutos, jueces y un cinturón que se defiende.
+EN: UFA BJJ runs fight nights: one opponent, three five-minute rounds, judges and a belt you have to defend.
+PT: A UFA BJJ funciona por noites de luta: um adversário, três rounds de cinco minutos, juízes e um cinturão que se defende.
+
+ES: Combate
+EN: Bout
+PT: Combate
+
+ES: Gana {0}: {1}
+EN: {0} wins: {1}
+PT: Vence {0}: {1}

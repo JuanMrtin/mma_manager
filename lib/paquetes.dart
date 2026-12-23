@@ -37,6 +37,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'compresion_web.dart' if (dart.library.io) 'compresion_io.dart';
 import 'fighter_database.dart';
 import 'league.dart';
+import 'atletas_banco.dart';
 import 'name_overrides.dart';
 
 const String kFormatoPaquete = 'mma-manager-pack';
@@ -253,6 +254,14 @@ class BaseDeNombres {
       _apodos ??= {for (final f in generateDatabase(conNombresVisibles: false)) f.name: f.nickname};
 
   static Set<String> get nombres => apodos.keys.toSet();
+
+  static Set<String>? _atletas;
+
+  /// Los de los otros deportes y sus leyendas (lib/atletas_banco.dart).
+  static Set<String> get atletas => _atletas ??= {
+        for (final l in [...kAtletasDeSalida.values, ...kLeyendasDeDeportes.values])
+          for (final x in l) x.split('|').first,
+      };
 }
 
 /// Fusiona los paquetes en orden (el último manda sobre los anteriores). Los
@@ -269,7 +278,7 @@ class BaseDeNombres {
   final ligaSiglas = <String, String>{};
   for (final p in enOrden) {
     for (final f in p.peleadores) {
-      if (!base.containsKey(f.id)) {
+      if (!base.containsKey(f.id) && !BaseDeNombres.atletas.contains(f.id)) {
         informe.peleadoresDesconocidos++;
         continue;
       }
@@ -293,7 +302,7 @@ class BaseDeNombres {
   }
   // Nombres únicos en todo el mundo.
   final usados = <String>{
-    for (final n in base.keys)
+    for (final n in {...base.keys, ...BaseDeNombres.atletas})
       if (!nombres.containsKey(n)) n.toLowerCase(),
   };
   for (final id in nombres.keys.toList()..sort()) {

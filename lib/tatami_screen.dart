@@ -174,11 +174,11 @@ class _TatamiScreenState extends State<TatamiScreen> {
           ),
         ]),
         const SizedBox(height: 8),
-        Tx(i == 0 ? 'Báscula hecha a las siete, sin agua que sacar. Quien pierde se va a casa.' : _suyo('pausa'),
+        Tx(_c.org.porVeladas ? 'Un rival y una noche. Mañana no hay otra ronda.' : i == 0 ? 'Báscula hecha a las siete, sin agua que sacar. Quien pierde se va a casa.' : _suyo('pausa'),
             style: AppTheme.body(size: 13, color: AppColors.silver)),
       ]),
       _cuadro(),
-      PanelCard(etiqueta: 'Cómo se gana', icono: Icons.menu_book, children: [Tx(_x.reglas, style: AppTheme.body(size: 13, height: 1.35))]),
+      PanelCard(etiqueta: 'Cómo se gana', icono: Icons.menu_book, children: [Tx(_c.org.reglas, style: AppTheme.body(size: 13, height: 1.35))]),
     ], CtaButton(key: const Key('salirAlTapiz'), label: _suyo('salir'), icon: _icono, onPressed: _salir));
   }
 
@@ -188,7 +188,7 @@ class _TatamiScreenState extends State<TatamiScreen> {
     Widget lado(EnElTapiz e, Color color, {bool dcha = false}) => Expanded(
           child: Column(crossAxisAlignment: dcha ? CrossAxisAlignment.end : CrossAxisAlignment.start, children: [
             Text(e.nombre, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 13, weight: FontWeight.w700)),
-            Text('${e.puntos}', style: AppTheme.stat(size: 44, color: color)),
+            if (!c.r.jueces) Text('${e.puntos}', style: AppTheme.stat(size: 44, color: color)),
             GlowBar(value: e.gas / 100, color: e.gas > 55 ? AppColors.success : e.gas > 32 ? AppColors.warning : AppColors.danger, height: 6),
             const SizedBox(height: 4),
             Tx(e.gas > 75 ? 'Fresco' : e.gas > 55 ? 'Bien' : e.gas > 32 ? 'Respira fuerte' : 'Sin aire', style: AppTheme.body(size: 12, color: AppColors.muted)),
@@ -206,7 +206,7 @@ class _TatamiScreenState extends State<TatamiScreen> {
             child: Column(children: [
               Tx(c.oro ? c.nombreDelOro : c.r.periodos > 1 ? 'Asalto ${c.periodo} de ${c.r.periodos}' : 'Tiempo', style: AppTheme.label(size: 11, color: AppColors.muted)),
               Text(c.oro ? '--:--' : '${queda ~/ 60}:${(queda % 60).toString().padLeft(2, '0')}', style: AppTheme.stat(size: 22)),
-              if (c.r.porPeriodos) Text('${c.a.periodos}-${c.b.periodos}', style: AppTheme.stat(size: 16, color: AppColors.gold)),
+              if (c.r.porPeriodos && !c.r.jueces) Text('${c.a.periodos}-${c.b.periodos}', style: AppTheme.stat(size: 16, color: AppColors.gold)),
             ]),
           ),
           lado(c.b, AppTheme.rival, dcha: true),
@@ -301,14 +301,14 @@ class _TatamiScreenState extends State<TatamiScreen> {
         padding: const EdgeInsets.fromLTRB(14, 6, 14, 10),
         child: c.acabado
             ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Tx(identical(c.ganador, c.a) ? 'Ganas tú: ${c.resumen}' : 'Pasa ${c.b.nombre}: ${c.resumen}',
+                Tx(identical(c.ganador, c.a) ? 'Ganas tú: ${c.resumen}' : _c.suelta ? 'Gana ${c.b.nombre}: ${c.resumen}' : 'Pasa ${c.b.nombre}: ${c.resumen}',
                     key: const Key('finDelCombate'), textAlign: TextAlign.center, style: AppTheme.display(size: 19, color: identical(c.ganador, c.a) ? AppColors.success : AppColors.danger)),
                 const SizedBox(height: 8),
                 CtaButton(key: const Key('seguirElTorneo'), label: 'Continuar', siguiente: true, onPressed: _seguir),
               ])
             : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 for (final p in PlanDeTapiz.values)
-                  if (p != PlanDeTapiz.guardar || delante)
+                  if (p != PlanDeTapiz.guardar || delante || c.r.jueces)
                     FilaLinea(
                       key: Key('plan_${p.name}'),
                       titulo: p.titulo,

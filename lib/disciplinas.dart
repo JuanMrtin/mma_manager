@@ -99,6 +99,10 @@ class ReglasDeTapiz {
   /// A cuántas en un mismo asalto se pierde ese asalto. 0, no se pierde.
   final int faltasPorAsalto;
 
+  /// Sin puntos a la vista: se hacen todos los asaltos y, si nadie se rinde,
+  /// deciden los jueces.
+  final bool jueces;
+
   /// Si se pelea también en el suelo.
   bool get haySuelo => acciones.any((c) => c.alSuelo || c.enElSuelo == true);
 
@@ -114,6 +118,7 @@ class ReglasDeTapiz {
     this.porFalta = const [],
     this.faltasPorAsalto = 0,
     this.acabaElCombate = false,
+    this.jueces = false,
   });
 }
 
@@ -683,6 +688,24 @@ class OrgDeporte {
     };
   }
 
+  /// Un rival y una noche, y el cinturón se defiende. Casi todo el tapiz va por
+  /// torneos; estas, no.
+  bool get porVeladas => disciplina(deporte).formato == Formato.velada || const {'gr.ufa', 'gr.oni', 'gr.estrellas', 'gr.pulso', 'lb.tapiz'}.contains(clave);
+
+  /// Las reglas de aquí, si no son las de siempre de su deporte.
+  ReglasDeTapiz? get tapizPropio => switch (clave) {
+        'gr.ufa' => ReglasDeTapiz(periodos: 3, segundos: 300, porPeriodos: true, jueces: true, desempate: Desempate.arbitro, acciones: disciplina(deporte).tapiz!.acciones),
+        'gr.oni' => ReglasDeTapiz(segundos: 600, jueces: true, desempate: Desempate.arbitro, acciones: disciplina(deporte).tapiz!.acciones),
+        _ => null,
+      };
+
+  /// Cómo se gana aquí.
+  String get reglas => switch (clave) {
+        'gr.ufa' => 'Tres asaltos de cinco minutos, sin puntos. Gana quien rinde al otro; si no, los jueces, asalto por asalto. Premian más buscar la sumisión que controlar.',
+        'gr.oni' => 'Un solo asalto de diez minutos, sin puntos. Gana quien rinde al otro; si no, los jueces miran quién ha estado más cerca de hacerlo.',
+        _ => disciplina(deporte).reglas,
+      };
+
   /// En Birmania, a la manera de siempre no hay jueces: de pie los dos, empate.
   bool get sinJueces => deporte == Deporte.lethwei && clave != 'lw.mundial' && clave != 'lw.federacion';
 
@@ -949,6 +972,16 @@ const List<OrgDeporte> kOrgsDeDeporte = [
   // Combat jiu-jitsu
   OrgDeporte('cj.nacional', Deporte.combateDeSuelo, 'Nacional de Combat Jiu-Jitsu', _n, _abi, '', '', 0, 700, meses: [5, 12], tipo: TipoDeOrg.federacion, deQuien: DeQuien.pais),
   OrgDeporte('cj.continental', Deporte.combateDeSuelo, 'Continental CJK', _i, _sel, 'Cancún', 'México', -5, 6000, meses: [8], tipo: TipoDeOrg.federacion, deQuien: DeQuien.continente),
+
+  // Las que han crecido en los últimos años
+  OrgDeporte('gr.ufa', Deporte.sinGi, 'UFA BJJ', _m, _dep, 'Las Vegas', 'EE.UU.', -8, 90000, meses: [1, 3, 4, 6, 8, 10, 12], caracter: Caracter.estrellas),
+  OrgDeporte('gr.oni', Deporte.sinGi, 'ONI Grappling', _m, _dep, 'Singapur', 'Singapur', 8, 80000, meses: [2, 5, 7, 11], caracter: Caracter.espectaculo),
+  OrgDeporte('gr.estrellas', Deporte.sinGi, 'BJJ Starz', _i, _taq, 'São Paulo', 'Brasil', -3, 25000, meses: [2, 4, 6, 9, 11], caracter: Caracter.espectaculo),
+  OrgDeporte('bx.zufa', Deporte.boxeo, 'Zufa Boxing', _i, _taq, 'Las Vegas', 'EE.UU.', -8, 80000, caracter: Caracter.espectaculo),
+  OrgDeporte('bx.reyes', Deporte.boxeo, 'Premier Boxing Kings', _i, _dep, 'Las Vegas', 'EE.UU.', -8, 90000, caracter: Caracter.estrellas),
+  OrgDeporte('kb.krash', Deporte.kickboxing, 'Krash', _n, _dep, 'Tokio', 'Japón', 9, 8000, caracter: Caracter.cantera),
+  OrgDeporte('sg.trueno', Deporte.sinGuantes, 'Gromada', _i, _taq, 'Varsovia', 'Polonia', 1, 13000, caracter: Caracter.espectaculo),
+  OrgDeporte('sg.patio', Deporte.sinGuantes, 'Top Dogs', _i, _dep, 'Moscú', 'Rusia', 3, 12000, caracter: Caracter.espectaculo),
 ];
 
 final Map<String, OrgDeporte> _porClave = {for (final o in kOrgsDeDeporte) o.clave: o};

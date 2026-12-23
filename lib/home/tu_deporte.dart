@@ -439,10 +439,10 @@ extension _TuDeporte on _HomeScreenState {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Tx(x.formato == Formato.torneo ? 'Último oro' : 'Campeón', style: AppTheme.body(size: 11.5, color: AppColors.gold, weight: FontWeight.w700)),
+                            Tx(!o.porVeladas ? 'Último oro' : 'Campeón', style: AppTheme.body(size: 11.5, color: AppColors.gold, weight: FontWeight.w700)),
                             Text(m.nombreDeId(t.id).toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 22)),
                             const SizedBox(height: 2),
-                            Tx('${x.formato == Formato.torneo ? '' : '${traducir(t.defensas == 1 ? '1 defensa' : '${t.defensas} defensas')}  ·  '}${traducir('Desde ${t.desde % 12 + 1}/${t.desde ~/ 12}')}',
+                            Tx('${!o.porVeladas ? '' : '${traducir(t.defensas == 1 ? '1 defensa' : '${t.defensas} defensas')}  ·  '}${traducir('Desde ${t.desde % 12 + 1}/${t.desde ~/ 12}')}',
                                 maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 12, color: AppColors.silver)),
                           ]),
                         ),

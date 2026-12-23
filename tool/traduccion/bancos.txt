@@ -9188,6 +9188,74 @@ ES: Guillotina de pie de {0}. {1} aguanta cuatro segundos.
 EN: Standing guillotine by {0}. {1} lasts four seconds.
 PT: Guilhotina em pé de {0}. {1} aguenta quatro segundos.
 
+ES: Sin marcador en la pared. Los jueces se sientan y {0} ya está mirando los pies de {1}.
+EN: No scoreboard on the wall. The judges sit down and {0} is already eyeing {1}'s feet.
+PT: Sem placar na parede. Os juízes se sentam e {0} já está olhando para os pés de {1}.
+
+ES: El árbitro los junta en el centro. Aquí nadie va a contar puntos.
+EN: The referee brings them to the centre. Nobody is counting points here.
+PT: O árbitro junta os dois no centro. Aqui ninguém vai contar pontos.
+
+ES: {0} cambia de una pierna a las dos y {1} cae sentado.
+EN: {0} switches from the single to the double and {1} lands sitting down.
+PT: {0} troca de uma perna para as duas e {1} cai sentado.
+
+ES: {0} le tira de la nuca, se abre y se lo lleva al tapiz.
+EN: {0} snaps the head, steps out and takes him to the mat.
+PT: {0} puxa a nuca, abre o ângulo e leva para o tapete.
+
+ES: Barrido por fuera de {0} con la cintura cogida. {1} cae de costado.
+EN: {0} hits an outside trip from the body lock. {1} lands on his side.
+PT: {0} varre por fora com a cintura presa. {1} cai de lado.
+
+ES: {0} lo tumba y cae ya al costado. {1} no ha tenido tiempo de meter las piernas.
+EN: {0} puts him down and lands in side control. {1} never got his legs in.
+PT: {0} derruba e já cai na lateral. {1} não teve tempo de colocar as pernas.
+
+ES: Derribo de {0} y las piernas de {1} ya han quedado atrás.
+EN: Takedown by {0}, and {1}'s legs are already behind him.
+PT: Queda de {0} e as pernas de {1} já ficaram para trás.
+
+ES: {0} le junta las rodillas y pasa por fuera.
+EN: {0} pins the knees together and passes around the outside.
+PT: {0} junta os joelhos dele e passa por fora.
+
+ES: Presión de {0}, cabeza en el pecho. {1} cede y pasa.
+EN: Pressure from {0}, head on the chest. {1} gives and he is past.
+PT: Pressão de {0}, cabeça no peito. {1} cede e ele passa.
+
+ES: {0} sale del nudo de piernas por el lado bueno. Un juez apunta algo.
+EN: {0} comes out of the leg tangle on the right side. A judge writes something down.
+PT: {0} sai do nó de pernas pelo lado bom. Um juiz anota alguma coisa.
+
+ES: Mariposa de {0}: gancho, cabeza y {1} para el otro lado.
+EN: Butterfly from {0}: hook, head and {1} goes over the other way.
+PT: Borboleta de {0}: gancho, cabeça e {1} vai para o outro lado.
+
+ES: {0} se levanta con el pie de {1} bajo el brazo.
+EN: {0} stands up with {1}'s foot under his arm.
+PT: {0} se levanta com o pé de {1} debaixo do braço.
+
+ES: {0} rueda por debajo y sale encima.
+EN: {0} rolls underneath and comes out on top.
+PT: {0} rola por baixo e sai por cima.
+
+ES: {0} mete los dos ganchos. {1} se agarra las manos delante del cuello.
+EN: {0} gets both hooks in. {1} fights the hands in front of his neck.
+PT: {0} coloca os dois ganchos. {1} segura as mãos na frente do pescoço.
+
+ES: {0} se gira para escapar y ese era el plan de {1}. Espalda.
+EN: {0} turns to escape and that was {1}'s plan. Back taken.
+PT: {0} gira para escapar e esse era o plano de {1}. Costas.
+
+ES: {0} monta y sube las rodillas hasta las axilas.
+EN: {0} mounts and walks his knees up to the armpits.
+PT: {0} monta e sobe os joelhos até as axilas.
+
+ES: {0} pasa una pierna por encima como quien salta una valla. Montada.
+EN: {0} swings a leg over like hopping a fence. Mount.
+PT: {0} passa uma perna por cima como quem pula uma cerca. Montada.
+
 ES: Hay veinte minutos. Agua y a mover los tobillos en círculos.
 EN: Twenty minutes. Water, and ankle circles.
 PT: São vinte minutos. Água e girar os tornozelos em círculos.

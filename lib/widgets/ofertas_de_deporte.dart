@@ -104,7 +104,7 @@ class ConversacionDeporte extends StatelessWidget {
     final o = orgDeDeporte(s.org)!;
     final x = disciplina(o.deporte);
     final p = s.propuesta;
-    final bool torneo = x.formato == Formato.torneo && (p == null || p.rivalId == 0);
+    final bool torneo = !o.porVeladas && (p == null || p.rivalId == 0);
     final Atleta? a = p == null ? null : m.mundoDeDeportes.porId(p.rivalId);
     final bool cartel = enInicio && p != null && !torneo && a != null;
     final Widget dejarlo = GhostButton(

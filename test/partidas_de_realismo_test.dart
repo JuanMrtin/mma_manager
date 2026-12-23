@@ -221,7 +221,7 @@ void main() {
 
   test('G: empieza perdiendo donde nadie mira y acaba siendo una estrella', () {
     Manager? m;
-    for (int s = 51; s < 57; s++) {
+    for (int s = 51; s < 90; s++) {
       sembrarAzar(s);
       final x = vidaEn(Deporte.lethwei, edad: 19, base: 46, talento: 92);
       x.fichaDe(Deporte.lethwei);

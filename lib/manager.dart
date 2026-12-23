@@ -8589,7 +8589,7 @@ Manager({
 
   /// Una leyenda retirada pasa por el gimnasio y ofrece una semana de trabajo.
   void _quizaLeyenda() {
-    if (!isProfessional || isRetired || pendingEvent != null || _eventCooldown > 0) return;
+    if (!isProfessional || isRetired || fuera != null || pendingEvent != null || _eventCooldown > 0) return;
     if (leyendasRetiradas.isEmpty || currentLeague == null) return;
     if (_rng.nextDouble() >= 0.006) return;
     final List<LeyendaRetirada> recientes = leyendasRetiradas.take(40).toList();

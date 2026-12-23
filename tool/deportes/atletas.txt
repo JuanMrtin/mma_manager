@@ -1,6 +1,10 @@
 # Los mejores de cada deporte, con su nombre real, para retocarlos con
 # generar.py. Nada de este archivo va dentro del juego.
-# "== disciplina", "@ categoría" (índice) y "Nombre,país,nivel,año".
+# "== disciplina", "@ categoría" (índice) y "Nombre,país,nivel,año", y si se sabe,
+# dónde compite: "...,año,bx.consejo" (la clave de lib/disciplinas.dart), con un
+# asterisco si es su campeón. Una sección se puede repetir: si un nombre vuelve a
+# salir en su deporte, manda lo último. "%% 2" marca lo que llega con cada
+# versión: en las partidas ya empezadas entra una sola vez.
 == boxeo
 @ 0
 Naoya Inoue,JP,96,1993;Junto Nakatani,JP,93,1998;Jesse Rodriguez,US,94,2000;Murodjon Akhmadaliev,UZ,88,1994;Stephen Fulton,US,86,1994;Fernando Martinez,AR,85,1991;Tenshin Nasukawa,JP,84,1998;Takuma Inoue,JP,83,1995;Marlon Tapales,PH,83,1992;Sam Goodman,AU,83,1998;Luis Nery,MX,82,1994;Seiya Tsutsumi,JP,82,1995;Ramon Cardenas,US,81,1995;Alan Picasso,MX,80,2000;John Riel Casimero,PH,80,1989
@@ -73,7 +77,7 @@ Giancarlo Bodoni,US,91,1996;Jay Rodriguez,US,88,1997;William Tackett,US,88,2001;
 @ 3
 Kaynan Duarte,BR,94,1998;Luke Griffith,ZA,88,2001;Dante Leon,CA,87,1995;Michael Pixley,US,87,2000;Paul Ardila,US,84,1995
 @ 4
-Gordon Ryan,US,97,1995;Nicholas Meregali,BR,94,1994;Felipe Pena,BR,92,1991;Victor Hugo Marques,BR,90,1997;Dan Manasoiu,US,88,1998;Roosevelt Sousa,BR,87,1994;Heikki Jussila,FI,84,1993
+Nicholas Meregali,BR,94,1994;Felipe Pena,BR,92,1991;Victor Hugo Marques,BR,90,1997;Dan Manasoiu,US,88,1998;Roosevelt Sousa,BR,87,1994;Heikki Jussila,FI,84,1993
 == jiujitsu
 @ 0
 Thalison Soares,BR,90,1998;Carlos Alberto Silva,BR,86,1996
@@ -171,7 +175,7 @@ Vasiliy Lomachenko,UA,90,1988;Edwin De Los Santos,DO,81,1999;Andres Cortes,US,81
 @ 3
 Giovani Santillan,US,82,1991;Kevin Lerena,ZA,78,1992;Pat McCormack,GB,82,1995;Shakhram Giyasov,UZ,84,1993;Liam Paro,AU,84,1996;Raul Curiel,MX,82,1995;Jose Carlos Ramirez,US,81,1992;Josh Taylor,GB,80,1991
 @ 4
-Terence Crawford,US,95,1987;Jermell Charlo,US,84,1990;Tim Tszyu,AU,85,1994;Brandon Adams,US,80,1989;Chris Eubank,GB,85,1989;Meiirim Nursultanov,KZ,83,1993;Yoenis Tellez,CU,83,2000;Carlos Ocampo,MX,79,1995;Kerman Lejarraga,ES,78,1992;Jesus Gonzalez,VE,79,1998
+Jermell Charlo,US,84,1990;Tim Tszyu,AU,85,1994;Brandon Adams,US,80,1989;Chris Eubank,GB,85,1989;Meiirim Nursultanov,KZ,83,1993;Yoenis Tellez,CU,83,2000;Carlos Ocampo,MX,79,1995;Kerman Lejarraga,ES,78,1992;Jesus Gonzalez,VE,79,1998
 @ 5
 Willy Hutchinson,GB,82,1998;Vladimir Shishkin,RU,82,1991;Lester Martinez,US,85,1995;Kevin Lele Sadjo,FR,84,1990;Bruno Surace,FR,81,1998;Craig Richards,GB,80,1990;Joe Smith,US,79,1989
 @ 7
@@ -193,7 +197,7 @@ Lazizbek Mullojonov,UZ,93,1999;Loren Alfonso,AZ,89,1992;Enmanuel Reyes,ES,89,199
 Ayoub Ghadfa,ES,90,1998;Nelvie Tiafack,DE,87,1999;Djamili Aboudou,FR,86,1997;Kamshybek Kunkabayev,KZ,86,1991;Joshua Edwards,US,83,1999;Mahammad Abdullayev,AZ,84,1999;Diego Lenzi,IT,82,2001;Fernando Arzola,CU,82,2002
 == lethwei
 @ 4
-Dave Leduc,CA,95,1991;Too Too,MM,88,1994;Tun Tun Min,MM,92,1992;Soe Lin Oo,MM,90,1992;Cyrus Washington,US,82,1984;Artur Saladiak,PL,83,1990;Naimjon Tuhtaboyev,UZ,81,1996;Sasha Moisa,UA,84,1996
+Dave Leduc,CA,95,1991;Tun Tun Min,MM,92,1992;Soe Lin Oo,MM,90,1992;Cyrus Washington,US,82,1984;Artur Saladiak,PL,83,1990;Naimjon Tuhtaboyev,UZ,81,1996;Sasha Moisa,UA,84,1996
 @ 3
 Mite Yine,MM,85,1997;Phyan Thway,MM,86,1998;Akitoshi Tamura,JP,76,1974;Saw Ga Mwe,MM,80,1997
 @ 1
@@ -217,7 +221,7 @@ Josh Barr,US,91,2005;Stephen Buchanan,US,90,2000;Jacob Cardenas,US,87,2000;AJ Fe
 Greg Kerkvliet,US,92,2000;Isaac Trumble,US,89,2002;Yonger Bastida,CU,90,1999;Cohlton Schultz,US,89,2000;Ben Kueter,US,86,2003
 == soloSumision
 @ 0
-Keith Krikorian,US,86,1996;Geo Martinez,US,85,1987;Ash Williams,GB,85,1996;Masakazu Imanari,JP,80,1976;Damien Anderson,US,87,1999;Estevan Martinez,US,84,2003;Eddie Cummings,US,86,1985
+Keith Krikorian,US,86,1996;Geo Martinez,US,85,1987;Masakazu Imanari,JP,80,1976;Damien Anderson,US,87,1999;Estevan Martinez,US,84,2003;Eddie Cummings,US,86,1985
 @ 1
 Jon Blank,US,82,1994;Ross Nicholls,GB,80,1991;Tarik Hopstock,NO,83,1997;Taylor Pearman,GB,83,2002;Gianni Grippo,US,85,1992;Ben Eddy,US,80,1989;Lachlan Giles,AU,87,1986
 @ 2
@@ -229,3 +233,301 @@ Kyle Boehm,US,82,1987;Pat Shahgholi,US,81,1993;Haisam Rida,CA,84,1997
 Wilson Reis,BR,80,1985;Richard Alarcon,US,80,1995
 @ 1
 
+%% 2
+== boxeo
+@ 0
+Naoya Inoue,JP,96,1993,bx.consejo*+bx.lona*;Jesse Rodriguez,US,95,2000,bx.asociacion*;Jose Salas,MX,86,2002,bx.federacion*;Christian Medina,MX,87,2000,bx.organizacion*;Takuma Inoue,JP,87,1995,bx.consejo;Ricardo Sandoval,US,87,1999,bx.consejo;Masamichi Yabuki,JP,87,1992,bx.federacion;Anthony Olascuaga,US,87,1999,bx.organizacion;David Jimenez,CR,85,1992,bx.asociacion;Andrew Moloney,AU,84,1991,bx.federacion;Oscar Collazo,PR,88,1997,bx.organizacion;Rene Santiago,PR,84,1992,bx.organizacion;Shokichi Iwata,JP,84,1996,bx.consejo;Thanongsak Simsri,TH,84,2000,bx.federacion;Melvin Jerusalem,PH,84,1994,bx.consejo;Pedro Taduran,PH,84,1996,bx.federacion;Abraham Perez,US,82,2000,bx.asociacion;Seigo Yuri Akui,JP,83,1995;Felix Alvarado,NI,81,1989;Kyosuke Takami,JP,83,2002;Tobias Reyes,AR,80,1998;Joselito Velazquez,MX,80,1993;Taku Kuwahara,JP,81,1995;Jukiya Iimura,JP,80,1998;Yankiel Rivera,PR,81,1997;Thananchai Charunphak,TH,79,2000;Artem Dalakian,UA,80,1987;Kosei Tanaka,JP,84,1995;Kazuto Ioka,JP,85,1989;Juan Francisco Estrada,MX,87,1990;Roman Gonzalez,NI,84,1987;Phumelele Cafu,ZA,83,1998;Ricardo Malajika,ZA,81,1998;Jayr Raquinel,PH,80,1997;Suzumi Takayama,JP,80,1996;Argi Cortes,MX,80,1994;Willibaldo Garcia,MX,80,1989;John Ramirez,US,80,1996;Daigo Higa,JP,84,1995;Jason Moloney,AU,83,1991;Emmanuel Rodriguez,PR,82,1992;David Cuellar,MX,81,2001;Reymart Gaballo,PH,81,1996;Vincent Astrolabio,PH,81,1997;Alejandro Santiago,MX,81,1996;Riku Masuda,JP,81,1997;Antonio Vargas,US,82,1996;Kenneth Llover,PH,81,2002;Jeyvier Cintron,PR,80,1995;Andrew Cain,GB,79,1996;Sebastian Hernandez,MX,83,2000;Toshiki Shimomachi,JP,82,1996;Carl Jammes Martin,PH,81,1999;Elijah Pierce,US,81,1996;Shabaz Masoud,GB,81,1996;Dennis McCann,GB,79,2001;TJ Doheny,IE,79,1986;Mukhammad Shekhov,UZ,80,1994;Ryusei Matsumoto,JP,82,1998;Yudai Shigeoka,JP,81,1997;Siyakholwa Kuse,ZA,80,2003;Carlos Canizales,VE,80,1993;Regie Suganob,PH,80,1997;Sivenathi Nontshinga,ZA,81,1998;Tomoya Tsuboi,JP,82,1996;Samuel Carmona,ES,78,1996;Jairo Noriega,ES,78,1993
+@ 1
+Brandon Figueroa,US,87,1996,bx.asociacion*;Bruce Carrington,US,89,1997,bx.consejo*;Angelo Leo,US,85,1994,bx.federacion*;Rafael Espinoza,MX,90,1994,bx.organizacion*;O'Shaquie Foster,US,89,1993,bx.consejo;Emanuel Navarrete,MX,89,1995,bx.organizacion;Anthony Cacace,IE,87,1989,bx.asociacion;Elnur Samedov,RU,83,1998,bx.asociacion;Ryan Garner,GB,83,1998,bx.consejo;Eduardo Nunez,MX,85,1997,bx.federacion;Oscar Valdez,MX,83,1990;Masanori Rikiishi,JP,83,1994;Leigh Wood,GB,82,1988;Shavkat Rakhimov,TJ,82,1994;Henry Lebron,PR,81,1997;Sultan Zaurbek,KZ,82,1996;Otar Eranosyan,GE,82,1993;Abraham Nova,US,79,1994;Muhammadkhuja Yaqubov,TJ,81,1995;Kenichi Ogawa,JP,80,1988;Michael Magnesi,IT,79,1994;Liam Wilson,AU,80,1996;Archie Sharp,GB,78,1995;Hayato Tsutsumi,JP,82,1999;Robeisy Ramirez,CU,86,1993;Ruben Villa,US,82,1997;Arnold Khegai,UA,81,1992;Nathaniel Collins,GB,82,1996;Joet Gonzalez,US,80,1993;Josh Warrington,GB,79,1990;Tomoki Kameda,JP,81,1991;Lerato Dlamini,ZA,79,1993;Mikito Nakano,JP,81,1995;Otabek Kholmatov,UZ,82,1998;Reiya Abe,JP,80,1993;Mauro Forte,IT,78,1993;Carlos Castro,US,80,1994;Edward Vazquez,US,79,1995;Hector Sosa,AR,78,1998;Mauricio Lara,MX,80,1998;Moussa Gholam,ES,78,1995
+@ 2
+Gary Antuanne Russell,US,89,1996,bx.asociacion*;Dalton Smith,GB,89,1997,bx.consejo*;Andy Cruz,CU,90,1995,bx.federacion*;Shakur Stevenson,US,95,1997,bx.organizacion*+bx.lona*;William Zepeda,MX,89,1996,bx.consejo;Abdullah Mason,US,88,2004,bx.organizacion;Floyd Schofield,US,85,2002,bx.asociacion;Raymond Muratalla,US,87,1997,bx.federacion;Isaac Cruz,MX,86,1998,bx.consejo;Khariton Agrba,RU,83,1995,bx.asociacion;Jadier Herrera,CU,83,2002,bx.consejo;Andy Hiraoka,JP,85,1996;Arthur Biyarslanov,CA,83,1995;Alberto Puello,DO,83,1994;Sandor Martin,ES,83,1993;Kenneth Sims,US,81,1994;Oscar Duarte,MX,82,1995;Elvis Rodriguez,DO,81,1996;Gustavo Lemos,AR,81,1996;Steve Claggett,CA,80,1989;Steve Spark,AU,79,1997;Jamaine Ortiz,US,82,1996;Nestor Bravo,PR,78,1994;Sam Noakes,GB,84,1997;Frank Martin,US,84,1995;Lucas Bahdi,CA,82,1994;Tevin Farmer,US,82,1990;Mark Magsayo,PH,83,1995;Joe Cordina,GB,83,1991;Lamont Roach,US,87,1995;Maxi Hughes,GB,79,1990;Shu Utsuki,JP,81,1994;Hironori Mishiro,JP,79,1994;Josh Padley,GB,80,1995;Angel Fierro,MX,80,1998;George Kambosos,AU,81,1993;Artem Harutyunyan,DE,80,1990;Gabriel Flores,US,79,2000;Jeremiah Nakathila,ZA,78,1989;Arnold Barboza,US,84,1991;Pierce O'Leary,IE,81,2000;Mathieu Germain,CA,78,1989
+@ 3
+Teofimo Lopez,US,91,1997,bx.asociacion*;Ryan Garcia,US,90,1998,bx.consejo*;Liam Paro,AU,86,1996,bx.federacion*;Devin Haney,US,92,1998,bx.organizacion*;Jack Catterall,GB,87,1993,bx.asociacion;Richardson Hitchins,US,88,1997,bx.federacion;Keyshawn Davis,US,89,1999,bx.organizacion;Conor Benn,GB,86,1996,bx.consejo;Rohan Polanco,DO,84,1998;Jin Sasaki,JP,82,2001;Delante Johnson,US,82,1998;David Papot,FR,79,1991;Derrieck Cuevas,PR,78,1995;Conah Walker,GB,80,1994;Samuel Molina,ES,79,1998;Egidijus Kavaliauskas,LT,78,1988;Gabriel Maestre,VE,79,1986;Cody Crowley,CA,80,1993;Yordenis Ugas,CU,81,1986;Julian Rodriguez,US,80,1994;Owen Cooper,GB,77,2000;Rashidi Ellis,US,79,1993;Keith Thurman,US,83,1988;Jose Valenzuela,MX,82,1999;Cletus Seldin,US,75,1986;Ekow Essuman,GB,80,1989;Ricardo Salas,MX,80,2000;Tulani Mbenge,ZA,77,1991;Kudratillo Abdukakhorov,UZ,78,1993;Janelson Bocachica,US,78,1999;Custio Clayton,CA,77,1987;Brandun Lee,US,80,1999
+@ 4
+Jaron Ennis,US,95,1997,bx.asociacion*;Sebastian Fundora,US,91,1997,bx.consejo*;Josh Kelly,GB,86,1994,bx.federacion*;Janibek Alimkhanuly,KZ,90,1993,bx.organizacion;Vergil Ortiz,US,92,1998,bx.nopal*;Carlos Adames,DO,89,1994,bx.consejo;Erislandy Lara,CU,87,1983,bx.asociacion;Aaron McKenna,IE,87,1999,bx.federacion;Jesus Ramos,US,87,2001,bx.consejo;Denzel Bentley,GB,84,1995,bx.organizacion*;Xander Zayas,PR,88,2002,bx.organizacion;Yoenlis Hernandez,CU,84,1997;Shane Mosley Jr,US,82,1990;Austin Williams,US,84,1996;Etinosa Oliha,IT,82,1998;Andrei Mikhailovich,NZ,82,1997;Bilal Jkitou,FR,80,1997;Fiodor Czerkaszyn,PL,80,1996;Troy Isley,US,82,1998;Michael Zerafa,AU,80,1992;Elijah Garcia,US,82,2003;Liam Smith,GB,81,1988;Brad Pauls,GB,79,1993;Euri Cedeno,DO,82,1999;Connor Coyle,IE,78,1990;Anauel Ngamissengue,CD,80,1995;Cesar Mateo Tapia,MX,79,1999;Vadim Tukov,RU,78,1996;Endry Saavedra,VE,79,1991;Kyrone Davis,US,79,1994;Callum Walsh,IE,83,2001,bx.zufa*;Magomed Kurbanov,RU,83,1995;Bakary Samake,FR,83,2003;Ermal Hadribeaj,IT,79,1993;Vito Mielnicki,US,82,2002;Brian Castano,AR,81,1989;Tony Harrison,US,80,1990;Brian Mendoza,US,81,1994;Uisma Lima,PT,80,1993;Jack Culcay,DE,78,1985;Slawa Spomer,DE,79,1992;Caoimhin Agyarko,IE,81,1996;Troy Williamson,GB,78,1991;Ishmael Davis,GB,79,1995;Sam Gilley,GB,78,1994;Charles Conwell,US,83,1997
+@ 5
+Dmitry Bivol,RU,95,1990,bx.asociacion*+bx.lona*;Saul Alvarez,MX,93,1990,bx.consejo*;Osleys Iglesias,CU,90,1998,bx.federacion*;Hamzah Sheeraz,GB,90,1999,bx.organizacion*;Artur Beterbiev,CA,94,1985,bx.asociacion;Jaime Munguia,MX,88,1996,bx.asociacion;Lester Martinez,GT,87,1995,bx.consejo;Willy Hutchinson,GB,85,1998,bx.consejo;Sharabutdin Ataev,RU,84,1999,bx.asociacion;Callum Smith,GB,87,1990,bx.organizacion;Bektemir Melikuziev,UZ,85,1996;Jermall Charlo,US,84,1990;Edgar Berlanga,US,83,1997;Callum Simpson,GB,82,1996;Pavel Silyagin,RU,82,1993;Luka Plantic,HR,81,1996;Erik Bazinyan,CA,82,1995;Simon Zachenhuber,DE,79,1998;Petro Ivanov,UA,80,1996;Jacob Bank,DK,81,1996;Bek Nurmaganbet,KZ,81,1998;Darius Fulghum,US,81,1996;Junior Younan,US,80,1995;Carlos Gongora,EC,80,1989;Evgeny Shvedenko,RU,79,1990;Oleksandr Gvozdyk,UA,84,1987;Zach Parker,GB,82,1994;Ben Whittaker,GB,85,1997;Michael Eifert,DE,81,1997;Ali Izmailov,RU,82,1993;Conor Wallace,AU,81,1996;Jerome Pampellone,NZ,80,1996;Dan Azeez,GB,79,1989;Lyndon Arthur,GB,80,1991;Atif Oberlton,US,82,1998;Daniel Lapin,UA,80,1997;Mateusz Tryc,PL,77,1991;Igor Mikhalkin,RU,78,1985;Paulinus Ndjolonimu,DE,78,1997;Alem Begic,DE,77,1991
+@ 6
+David Benavidez,US,96,1996,bx.organizacion*;Jai Opetaia,AU,94,1995,bx.federacion*+bx.lona*;Michal Cieslak,PL,85,1989,bx.consejo*;Yuniel Dorticos,CU,83,1986,bx.asociacion*;Mairis Briedis,LV,84,1985,bx.federacion;Richard Riakporhe,GB,85,1990,bx.organizacion;Ryad Merhy,BE,82,1992,bx.consejo;Muslim Gadzhimagomedov,RU,85,1997,bx.asociacion;Arsen Goulamirian,FR,83,1987;Leonardo Mosquea,FR,83,1996;Yamil Peralta,AR,81,1991;Lenar Perez,CU,83,1999;Umar Salamov,RU,81,1994;Mateusz Masternak,PL,81,1987;Cheavon Clarke,GB,82,1990;Isaac Chamberlain,GB,80,1994;Aloys Youmbi,FR,80,1997;Kevin Melhus,NO,79,1998;Roman Fress,DE,79,1994;Ilunga Makabu,CD,81,1987;Alexei Papin,RU,82,1987;Efetobor Apochi,NG,79,1987;Yves Ngabu,BE,79,1988;Tahir Kahrovic,SE,78,1996;Callum Johnson,GB,80,1985;Mike Perez,CU,81,1985;Krzysztof Wlodarczyk,PL,76,1981;Marcus Browne,US,79,1990;Aleksei Egorov,RU,81,1991;Evgeny Tishchenko,RU,82,1991;Georgiy Yunovidov,RU,81,1996;Evgeny Romanov,RU,80,1985;Andrew Tabiti,US,80,1989;Kris Terzievski,AU,78,1995;Leon Harth,DE,77,1988;Adam Balski,PL,78,1990;Alexander Nedbei,RU,77,1995;Oleksandr Hrytsiv,UA,76,1994;Jack Massey,GB,80,1993;Pat Brown,GB,82,1999
+@ 7
+Oleksandr Usyk,UA,97,1987,bx.organizacion+bx.lona*;Anthony Joshua,GB,91,1989,bx.asociacion*;Agit Kabayel,DE,93,1992,bx.consejo*;Filip Hrgovic,HR,89,1992,bx.federacion*;Daniel Dubois,GB,93,1997,bx.organizacion*;Murat Gassiev,RU,88,1993,bx.asociacion;Moses Itauma,GB,91,2004,bx.organizacion;Fabio Wardley,GB,89,1994,bx.organizacion;Tyson Fury,GB,92,1988,bx.gigantes*;Rico Verhoeven,NL,87,1989,bx.consejo;Artem Suslenkov,RU,81,1994;Nelson Hysa,AL,79,1993;David Adeleye,GB,81,1996;Frazer Clarke,GB,80,1991;Johnny Fisher,GB,78,1999;Dainier Pero,CU,80,1999;Jarrell Miller,US,81,1988;Andy Ruiz,MX,82,1989;Michael Hunter,US,81,1988;Tony Yoka,FR,81,1992;Kubrat Pulev,BG,81,1981;Mahmoud Charr,DE,77,1984;Vladyslav Sirenko,UA,78,1994;Arslanbek Makhmudov,CA,82,1989;Joe Joyce,GB,80,1985;Demsey McKean,AU,77,1990;Otto Wallin,SE,79,1990;Hughie Fury,GB,78,1994;Jermaine Franklin,US,79,1993;Kingsley Ibeh,NG,78,1993;Tsotne Rogava,UA,76,1993;Solomon Dacres,GB,77,1993;Jeamie Tshikeva,GB,78,1993;Damian Knyba,PL,80,1996;Kevin Lerena,ZA,81,1992;Delicious Orie,GB,77,1997
+== kickboxing
+@ 0
+Riamu Sera,JP,85,2003,kb.kaminari*;Koki Osaki,JP,85,1998,kb.alba*;Rui Okubo,JP,85,2004,kb.kaminari;Koji Ikeda,JP,82,1999,kb.kaminari;Akihiro Kaneko,JP,85,1996,kb.kaminari;Futa Hashimoto,JP,79,2002;Kengo Murata,JP,78,2001;Neigo Katono,JP,81,2003,kb.kaminari;Ryujin Nasukawa,JP,83,2006,kb.alba;Ryu Ohira,JP,79,2003;Issei Ishii,JP,81,1998;Eito Kurokawa,JP,78,2003;Kazuki Osaki,JP,84,1996,kb.alba;Kodai Ono,JP,78,2003;Riku Kazushima,JP,79,2001;Ryu Hanaoka,JP,80,2003;Masahiko Suzuki,JP,80,1995;Yusei Horimoto,JP,78,2004;Musashi Matsushita,JP,78,2002;Masashi Kumura,JP,80,1996;Jonathan Di Bella,CA,90,1996,kb.oni*;Rui Botelho,PT,81,1994,kb.oni;Zhang Peimian,CN,84,2003,kb.oni;Toma Kuroda,JP,81,2000,kb.oni;Toki Tamaru,JP,81,2002,kb.oni;Zhang Jinhui,CN,77,2004,kb.cordillera;Li Lishan,CN,76,2004,kb.cordillera;Imad Salhi,ES,76,1998;Djillali Kharroubi,FR,76,1999
+@ 1
+Tomoya Yokoyama,JP,84,2002,kb.kaminari*;Kanata Ueno,JP,81,2002;Haruto Matsumoto,JP,81,2004,kb.kaminari;Yuta Matsuyama,JP,79,1999;Eiki Kurata,JP,78,2004;Ryunosuke Saito,JP,78,2003;Narufumi Nishimoto,JP,77,1995;Yuta Murakoshi,JP,79,1994;Haruto Yasumoto,JP,85,2000,kb.alba*;Panuwat TGT,TH,82,1997,kb.alba;Koki Shiratori,JP,79,2002;Akito Nakashima,JP,77,2001;Taisei Umei,JP,79,2002;Kan Nakamura,JP,83,1997,kb.alba;Muhammed Simsek,TR,81,1998,kb.dique*;Ahmed Akoudad,MA,81,1996,kb.dique;Taiki Naito,JP,83,1996,kb.oni;Hyu Iwata,JP,80,2002,kb.oni;Aslamjon Ortikov,UZ,84,2003,kb.oni;Vitalie Matei,MD,79,1996;Albert Enache,RO,77,2001;Andrei Varga,RO,75,2002;Marian Lapusneanu,RO,77,1998;Leo Corrales,AR,75,1996;Serhii Adamchuk,UA,84,1990;Aydos Akhmedov,UZ,75,2002;Rafig Babazade,AZ,77,2001;Dulat Duisenov,KZ,75,2000;Meng Gaofeng,CN,80,2001,kb.cordillera*
+@ 2
+Miguel Trindade,PT,90,2000,kb.vertigo*;Denis Wosik,DE,85,1994,kb.vertigo;Deniz Demirkapu,TR,82,1998,kb.vertigo;Jan Kaffa,NL,82,1998,kb.vertigo;Bobo Sacko,FR,84,1992,kb.vertigo;Andre Santos,PT,81,1997,kb.vertigo;Ayoub Bourass,MA,81,1998;Aitor Ibanez,ES,81,1997;Achraf Aasila,IT,81,1997;Lounis Saing,DZ,79,1996;Imran Ben Slama,TN,78,1999;Noah Ibrahimi,BE,78,2002;Jeremi Monteiro,FR,79,1994;Mohamed Hamami,MA,81,1994;Abdo Chahidi,ES,79,1998;Taio Asahisa,JP,87,1998,kb.kaminari*;Hirotaka Asahisa,JP,86,1996,kb.kaminari;Kiyomitsu Samuel Nagasawa,JP,83,2001,kb.kaminari;Yuzuki Satomi,JP,82,1998,kb.kaminari;Shu Inagaki,JP,83,2000,kb.kaminari;Daizo Sasaki,JP,82,1991;Kenta Hayashi,JP,81,1993;Toki Harada,JP,79,1996;Kenshin Kodama,JP,79,2001;Zack Pankhurst,AU,78,1997;Alassane Kamara,SN,79,1995;Robert Kazikhanov,RU,79,2000;Amirkhan Zakriev,RU,78,1999;Sergio Alcaide,ES,76,1999;Antonio Campoy,ES,79,1996;David Boros,ES,75,1999;Kento Haraguchi,JP,89,1998,kb.alba*;Yura Kono,JP,81,2003,kb.alba;Taiju Shiratori,JP,84,1996,kb.alba;Yutaro Asahi,JP,81,2003;Hiroki Kasahara,JP,85,1999;Lee Sung-hyun,KR,81,1990;Genki Morimoto,JP,77,1996;Sumiya Ito,JP,77,1997;Jonathan Haggerty,GB,93,1997,kb.oni*;Yuki Yoza,JP,87,1997,kb.oni;Ilias Ennahachi,NL,86,1996,kb.oni;Wei Rui,CN,88,1991,kb.oni;Hlib Mazur,UA,79,2001;Amin Guliyev,AZ,78,1999;Asilbek Sodikov,UZ,77,2001;Qumuxifu,CN,81,1996,kb.cordillera;Jin Ying,CN,81,1997,kb.cordillera;Roko Dozdor,HR,77,1999;Emre Korkmaz,TR,76,1999;Diyan Dimitrov,BG,77,2002;Muhamet Deskaj,AL,76,2001;Giga Khupatsaria,GE,75,1996;Serdar Sayik,TR,75,2000
+@ 3
+Superbon Singmawin,TH,94,1990,kb.oni*;Jonas Salsicha,BR,85,1994,kb.kaminari*;Masaki Oishi,JP,79,1996;Kacper Muszynski,PL,82,1996,kb.kaminari;Darryl Verdonk,NL,82,1995,kb.kaminari;Koya Saito,JP,79,1999;Kazuki Matsumoto,JP,77,1997;Hiromi Wajima,JP,83,1995;Vladimir Tulaev,RU,80,1999;Ruslan Nagiyev,AZ,78,1997;Rostislav Varnavsky,RU,77,1996;Lorenzo Di Vara,IT,76,1994;Eduard Fatykov,RU,76,1999;Mitchell Lammers,NL,78,1998;Zhora Akopyan,AM,80,1995;Lorn Panha,KH,77,1997;Achilleas Karapiperis,GR,77,1996;Sergio Sanchez,ES,80,1996;Anouar Afakir,MA,83,1997,kb.dique*;Jannes Vercaemst,BE,81,1999,kb.dique;Maksim Petkevich,BY,77,1996;Mohammad Siasarani,IR,85,2002,kb.oni;Alexis Laugeois,FR,77,1998;Fabio Veiga,PT,77,1997;Dmitry Bobko,BY,75,1995;Kakushi Takagi,JP,76,1999;Motoyasu,JP,74,1996;Ouyang Feng,CN,85,1998,kb.cordillera*;Er Kang,CN,80,1999,kb.cordillera;Giorgi Malania,GE,79,1997;Zhao Chunyang,CN,79,1999,kb.cordillera;Akseli Saurama,FI,77,1999;Andrej Kedves,HR,77,1999;Bohdan Sytnyk,UA,77,2000;Arian Sadikovic,DE,80,1994;Zhu Shuai,CN,79,1997,kb.cordillera
+@ 4
+Chico Kwasi,SR,90,1997,kb.vertigo*;Robin Ciric,NL,83,1995,kb.vertigo;Anwar Ouled-Chaib,MA,83,1999,kb.vertigo;Teodor Hristov,BG,83,1997,kb.vertigo;Don Sno,NL,81,1998,kb.vertigo;Christian Baya,CD,83,1993,kb.vertigo;Hamicha,MA,86,1995,kb.vertigo;Figuereido Landman,NL,80,2002,kb.vertigo;Mehdi Ait El Hadj,BE,83,1997;Mohammed Hamdi,ES,81,1995;Antonio Krajinovic,HR,79,1998;Diaguely Camara,FR,80,1995;Nikola Todorovic,RS,82,1994;Soufiane Abdelkhalek,MA,78,1998;Vedat Hoduk,TR,82,1991;Fikri Sabri,ES,77,1998;Younes Smaili,MA,81,1996;Cedric Do,FR,82,1990;Mohammed Boutasaa,MA,83,1998;Valentin Knau,DE,77,1998;Michael Samperi,IT,77,1997;Andrija Stankovic,RS,79,1996;Gary Mack,US,74,1996;Said Kabil,MA,76,1998;Nick Regter,NL,81,1994,kb.dique;Youssef Khalouta,MA,82,1999,kb.dique*;Rungrawee Sitsongpeenong,TH,84,1995,kb.oni;Bogdan Shumarov,BG,83,1996,kb.oni;Youssef Assouik,DK,84,1994,kb.oni;Dengue Silva,BR,86,1994,kb.kaminari*;Alfousseynou Kamara,SN,83,1991,kb.kaminari;Yuto Fukuchi,JP,76,1998;Jordi Requejo,ES,81,1996;Jamal Yusupov,RU,86,1983,kb.oni;Constantin Rusu,MD,81,1997;Florin Lambagiu,RO,81,1997;Eduard Saik,RU,81,1996;Ruslan Kiselev,RU,77,1996;Alexandru Burduja,MD,79,1998;Raimondas Avlasevicius,LT,77,1996;Niko Korventaus,FI,75,1997;Osaid Jodah,IL,77,2000;Sviatoslav Hasiuk,UA,76,1999;Szymon Majewski,PL,75,1999;Jamie Bates,GB,81,1989;Samo Petje,SI,82,1990;Liu Junchao,CN,79,1998,kb.cordillera*;Song Shaoqiu,CN,79,1996,kb.cordillera;Eyevan Danenberg,NL,82,1991
+@ 5
+Sergej Braun,DE,85,1990,kb.vertigo;Iliass Hammouche,MA,86,1995,kb.vertigo;Imad Hadar,MA,82,1997,kb.vertigo;Brice Kombou,CM,82,1992,kb.vertigo;Joshua Akingbade,IE,80,1997;Boban Ilioski,MK,80,1998;Jente Nnamadim,BE,81,1994;Ulrich Tiebe,FR,79,1994;Alex Fernandez,ES,79,1995;Aimane Latifi,MA,78,1998;Regy Janssen,NL,77,1995;Anwar Dira,MA,82,1997,kb.dique*;Cesar Almeida,BR,84,1988;Vito Kosar,HR,79,2001;Vito Stojcic,HR,77,1999;Jayjay Morris,NL,79,1996,kb.dique;Tymur Brykov,UA,77,1999;Bayram Eren Celep,TR,76,2001;Eryk Nieweglowski,PL,76,2001;Cemal Ozturk,DE,75,1999;Edmond Mustafa,RO,75,1997;Costin Dinu,RO,76,1998;Modestas Zmuidina,LT,76,1999;Gunther Kalunda,CD,78,1988,kb.alba;Beybulat Isaev,RU,82,1991;Lucas Rafael,BR,79,1996,kb.kaminari;Vitor Tofanelli,BR,77,1996;Semih Keskin,TR,76,1999;Jimmy Livinus,NL,80,1996
+@ 6
+Tarik Khbabez,MA,92,1991,kb.vertigo*;Cem Caceres,TR,84,1993,kb.vertigo;Mohamed Amine,MA,83,1996,kb.vertigo;Alin Nechita,RO,83,1998;Iuri Fernandes,PT,83,1991;Ismael Lazaar,BE,82,1992;Albert Ugrincic,BA,80,1998;Florent Gautier,FR,79,1994;Emin Ozer,TR,79,1996;Enrico Pellegrino,IT,79,1994;Clayton Raven,NL,77,1994;Sebastian Lutaniuc,RO,78,2000;Thian de Vries,NL,83,1999,kb.kaminari*;Mahmoud Sattari,IR,84,1990,kb.kaminari;Ibrahim El Bouni,MA,83,1993,kb.kaminari;Bogdan Stoica,RO,82,1989,kb.kaminari;Lukas Achterberg,DE,80,1997;Aaron Macaila,RO,78,1999;Nikita Kozlov,RU,79,1997;Aslan Koshiyev,KZ,77,1998;Yassir Taoussi,MA,77,1996;Leki Goetz,NZ,76,1996;Loic Njeya,CM,77,1996;Agon Bellaqa,DE,76,1996;Robert Stoll,DE,76,1994;Marvin Stepputtis,DE,75,1996;Agnaldo Arruda,BR,76,1995;Matheus Nogueira,BR,77,1998;Miyagin,JP,75,1994,kb.alba;Takahiro Kikutani,JP,74,1992,kb.alba;Kenta Nanbara,JP,77,1997,kb.alba;Michal Turynski,PL,82,1990;Ivan Bertic,HR,79,1999;Yasin Guren,TR,82,1990;Pascal Toure,DE,77,1995;Andrii Suraha,UA,75,1999;Luka Zuljevic,HR,74,2000;Mohamed Hajji,ES,74,1999;Dominykas Dirkstys,LT,78,1997;Zhou Wei,CN,77,1994,kb.cordillera
+@ 7
+Mory Kromah,GN,93,1996,kb.vertigo*;Sofian Laidouni,FR,86,1992,kb.vertigo;Errol Zimmerman,SR,83,1986,kb.vertigo;Nordine Mahieddine,FR,84,1987,kb.vertigo;Nico Pereira Horta,CV,84,1996,kb.vertigo;Cihad Kepenek,TR,83,1993,kb.vertigo;Ionut Iancu,RO,84,2001,kb.vertigo;Rade Opacic,RS,86,1997;Asdren Gashi,AL,82,1993;Colin George,NL,83,1997;Nidal Bchiri,BE,81,1994;Asadulla Nasipov,RU,83,1998;Cristian Ristea,RO,81,1993;Murat Aygun,NL,82,1987;Errol Koning,NL,80,1992;Luigj Gashi,DE,79,1995;Sina Karimian,IR,83,1988,kb.kaminari;Karim Zeghad,BE,78,1997;Nathan Cook,GB,76,1998;Joel Martina,NL,80,1999,kb.dique*;Ariel Machado,BR,84,1990,kb.kaminari*;Claudio Istrate,RO,81,1993,kb.kaminari;Mikio Ueda,JP,79,1995,kb.kaminari;Samet Agdeve,TR,88,2004,kb.oni*;Roman Shcherbatiuk,UA,79,2000;Khasankhon Baratov,UZ,79,2000;Kadir Yildirim,TR,76,2000;Robert Dochod,PL,75,1999;Vladimir Toktasynov,KZ,78,1995;Kirill Kornilov,RU,81,1990;Daniel Dragomir,RO,75,1996;Asihati,CN,81,1993,kb.cordillera*;Yuta Uchida,JP,76,1986,kb.kaminari
+== muayThai
+@ 0
+Abdallah Ondash,LB,87,2001,mt.loto*;Aliff Sor Dechapan,MY,85,2003,mt.loto;Thongpoon PK Saenchai,TH,85,1997,mt.loto;Walter Goncalves,BR,82,1998,mt.loto;Ramadan Ondash,LB,82,2006,mt.loto;Kaotaem Fairtex,TH,82,2004;Yonis Anane,FR,79,2007;Ellis Badr Barboza,GB,83,2000,mt.loto;Elmehdi El Jamari,MA,83,1997,mt.loto;Shoma Okumura,JP,79,2006;Nadaka Yoshinari,JP,91,2001,mt.loto;Songchainoi Kiatsongrit,TH,86,2000;Rak Erawan,TH,83,2001;Numsurin Chor Ketwina,TH,83,1995;Rifdean Masdor,MY,80,2002;Singhasurat Or Ududon,TH,82,2001,mt.rio*;Duan99 Sorjor Tongprachin,TH,82,2003,mt.rio;Jigsaw Sitthailand,TH,82,2004,mt.rio;Petchdet Wor Sangprapai,TH,83,1996,mt.rio;Pangtor Por Lakboon,TH,83,2003,mt.rio;Petchsila Wor Auracha,TH,84,2001,mt.rio;Chalamchon Wor Sangprapai,TH,79,2003;CaptainTeam Sitthailand,TH,80,2003,mt.lumpini;Khunsueknoi Boomdeksian,TH,85,2001,mt.lumpini;Lompetch Beastgym,TH,78,1997;Suriyanlek Por Yenying,TH,85,1996
+@ 1
+Asadula Imangazaliev,RU,90,2003,mt.loto*;Muangthai PK Saenchai,TH,84,1994,mt.loto;Yodlekpet Or Atchariya,TH,84,1994,mt.loto;Suablack Tor Pran49,TH,84,1996,mt.loto;Jaosuayai Mor Krungthepthonburi,TH,86,2001,mt.loto;Nakrob Fairtex,TH,86,1998,mt.loto;Dedduanglek Wankhongohm,TH,84,2003;Stephen Irvine,GB,81,2000;Black Panther,TH,82,1999;Shimon Yoshinari,JP,83,2004;Akif Guluzada,AZ,84,2005;Freddie Haggerty,GB,84,2004;Ubaid Hussain,GB,79,2005;Jhordan Estupinan,CO,81,2002;Diego Paez,US,81,1994;Chaila Por Lakboon,TH,83,2000,mt.rio*;Samingdet Nor Anuwatgym,TH,84,1998,mt.rio;Jaroensuk Boonlanna,TH,80,2000;Petchsamarn Sor Samarngarment,TH,83,1998,mt.rio;Kaipa Wor Sangprapai,TH,79,2000;Chalam Parunchai,TH,83,1997,mt.lumpini;Yothin FA Group,TH,81,1998,mt.lumpini;Worapon Lukjaoporongtom,TH,82,1998;Kongchai Chanaidonmueang,TH,82,2003;Phetphuthai Sitsarawatseua,TH,79,2002;Detchawalit Silkmuaythai,TH,79,2002
+@ 2
+Yod-IQ Or Pimolsri,TH,90,2002,mt.loto*;Rambolek Chor Ajalaboon,TH,88,2003,mt.loto;Saemapetch Fairtex,TH,85,1994,mt.loto;Ratchasiesan Laochokcharoen,TH,83,1998;Alaverdi Ramazanov,RU,85,1994,mt.loto;Abdulla Dayakaev,RU,88,2002,mt.loto;Elbrus Osmanov,RU,84,2001;Suakim Sor Jor Tongprajin,TH,85,1995,mt.loto;Ferrari Fairtex,TH,84,1997;Parham Gheirati,IR,84,2004;Felipe Lobo,BR,84,1993;Vladimir Kuzmin,RU,83,1997;Dmitrii Kovtun,RU,84,1997;Ben Woolliss,GB,81,1994;Denis Souza Junior,BR,81,1998;Yi Yuxuan,CN,78,2001;Katsuki Kitano,JP,80,1996;Tapaokaew Singmawin,TH,85,1996,mt.rio*;Niall McGreevy,IE,81,1997,mt.rio;Sangmanee Sor Tienpo,TH,85,1997,mt.rio;Yodkatanyu Jitmuangnon,TH,79,2000;Somraknoi Muayded789,TH,79,1998;Duangsompong Jitmuangnon,TH,83,2001,mt.lumpini;Kiewpayak Jitmuangnon,TH,82,2000,mt.lumpini;Dam Parunchai,TH,83,1998,mt.lumpini;Flukenoi Kiatfahlikit,TH,79,2002;Nuenglanlek Jitmuangnon,TH,83,1993;Changsuek Petchyindee,TH,78,2002;Tagir Khalilov,RU,80,1992;Petchmorakot Petchyindee,TH,86,1994;Burak Poyraz,TR,77,1997;Joe Ryan,GB,79,1994;Emerson Bento,BR,77,1995;Elad Suman,IL,76,1997
+@ 3
+Ricardo Bravo,AR,83,2000,mt.loto;Nonthachai Jitmuangnon,TH,83,1999,mt.loto;Mohamed Younes Rabah,DZ,83,1997,mt.loto;Arian Esparza,US,80,2003,mt.loto;Daniel Rodriguez,CH,84,1998,mt.rio*;Jozef Molnar,SK,77,1998;Kirill Khomutov,RU,82,2001,mt.rio;Egor Bikrev,RU,83,2002,mt.rio;Yodwicha Por Boonsit,TH,86,1994,mt.furia;Rangkhao Wor Sangprapai,TH,81,1997;Joshua Hill,GB,77,1996;Petchtanong Petchfergus,TH,84,1985;Mathias Jonsson,SE,79,1993;Chanajon PK Saenchai,TH,82,1996,mt.furia;Brayan Matias,AR,77,1996;Sorgraw Petchyindee,TH,82,1996,mt.lumpini
+@ 4
+Thananchai Sitsongpeenong,TH,89,1998,mt.rio*;Saiyok Pumpanmuang,TH,80,1983,mt.furia;Konstantin Shakhtarin,RU,82,2000;Ruslan Zayakin,KZ,76,2000;Nauzet Trujillo,ES,82,1990,mt.loto;Talaykhuam Petchfergus,TH,82,1994,mt.furia;Jimmy Vienot,FR,87,1995;Carlos Coello,ES,77,1990;Yohan Lidon,FR,80,1983;Avatar Tor Morsri,TH,79,1997,mt.lumpini;Kongjak Por Paoin,TH,79,1997,mt.lumpini;Angelos Martinos,GR,77,1994
+@ 5
+Vital Hurkou,BY,82,1985;Vasyl Sorokin,UA,81,1994;Ivan Grigorev,RU,80,1997;Yuksel Ayaydin,TR,77,1994
+@ 6
+Charlie Bubb,AU,79,1993;Constantino Nanga,SE,82,1987;Diogo Calado,PT,82,1988;Ali Dogan,TR,80,1996;Mikita Shostak,BY,79,1994;Enriko Gogokhia,UA,78,1991;Ilyass Hbibali,AE,80,1995;Jakub Klauda,CZ,78,1996
+@ 7
+Oleh Pryimachov,UA,84,1991;Lukasz Radosz,PL,79,1996;Mathew Baker,US,78,1995;Lyndon Knowles,GB,79,1986;Lapa Halangahu,NZ,75,1994;Visesio Saina,AU,74,1995
+== sinGuantes
+@ 0
+John Dodson,US,85,1984,sg.escuela*;Andrew Strode,US,82,1992,sg.escuela;Guillermo Perez,US,80,1996,sg.escuela;Dagoberto Aguero,DO,81,1993,sg.escuela;JR Ridge,US,78,1993,sg.escuela;Bradley Taylor,GB,77,1995,sg.hierro
+@ 1
+Jamel Herring,US,85,1985,sg.escuela*;Michael Larrimore,US,80,1989,sg.escuela;Ryan Reber,US,80,1986,sg.escuela;Alexander Lerma,US,77,1994,sg.escuela;Scott McHugh,GB,77,1991,sg.hierro
+@ 2
+Bryan Duran,CU,82,1992,sg.escuela;Tommy Strydom,ZA,80,1997,sg.escuela;Nico Gaffie,FR,79,1990,sg.escuela;Gary Fox,GB,79,1987,sg.escuela;Krisana Srisang,TH,79,1996,sg.escuela;Jindrich Byrtus,CZ,74,1995,sg.hierro
+@ 3
+Ben Bonner,GB,83,1992,sg.escuela*;Tony Soto,US,81,1988,sg.escuela;Jonny Graham,GB,80,1994,sg.escuela;Sean Weir,GB,76,1995,sg.hierro;Tomas Melis,SK,77,1990,sg.hierro;James Lilley,GB,80,1987,sg.escuela;Josef Hala,CZ,75,1991,sg.hierro
+@ 4
+Dustin Pague,US,82,1987,sg.escuela*;Rico Franco,GB,82,1988,sg.escuela;Julian Lane,US,81,1987,sg.escuela;Gorjan Slaveski,MK,81,1992,sg.escuela;Carlos Trinidad-Snake,US,79,1992,sg.escuela;Connor Tierney,GB,81,1992,sg.escuela;Karl Thompson,GB,76,1990,sg.hierro;Sirimongkol Singmanasak,TH,78,1977,sg.escuela
+@ 5
+David Mundell,US,86,1993,sg.escuela*;Francesco Ricchi,US,80,1994,sg.escuela;Danny Christie,GB,80,1993,sg.escuela;Doug Coltrane,US,78,1986,sg.escuela;Josh Dyer,US,81,1986,sg.escuela;Mike Richman,US,81,1985,sg.escuela;Jared Warren,US,80,1987,sg.escuela;Agi Faulkner,GB,75,1994,sg.hierro
+@ 6
+Alessio Sakara,IT,84,1981,sg.escuela*;Esteban Rodriguez,US,82,1990,sg.escuela;Chris Camozzi,US,82,1986,sg.escuela;Andrea Bicchi,IT,79,1993,sg.escuela;Sawyer Depee,US,80,1992,sg.escuela;Jomi Escoboza,US,80,1992,sg.escuela;Walter Pugliesi,IT,79,1989,sg.escuela
+@ 7
+Ben Rothwell,US,84,1981,sg.escuela;Arnold Adams,US,82,1985,sg.escuela;Andrei Arlovski,BY,82,1979,sg.escuela;Leonardo Perdomo,CU,82,1991,sg.escuela;Bobo O'Bannon,US,75,1983,sg.escuela;Dustin Clements,US,74,1993,sg.escuela
+== lethwei
+@ 0
+Naing Win Htun,MM,80,2000,lw.estadio*;Gabar Shar,MM,78,2001,lw.estadio
+@ 1
+Shwe Yar Man,MM,82,1998,lw.mundial
+@ 2
+Thway Lin Htet,MM,83,2000,lw.mundial*
+@ 3
+Antonio Faria,PT,85,1992,lw.mundial*
+== sinGi
+@ 0
+Jalen Fonacier,US,90,2002,gr.ufa*;Dorian Olivarez,US,88,2002,gr.ufa;Keith Krikorian,US,86,1996,gr.ufa;Landon Elmore,US,83,2001,gr.ufa;Shay Montague,US,82,1999,gr.ufa;Joao Miyao,BR,87,1992,gr.ufa;Lucas Pinheiro,BR,86,1994,gr.ufa;Nate Hernandez,US,79,1998,gr.ufa;Kevin Dantzler,US,80,2003,gr.ufa;Kennedy Maciel,BR,91,1996,gr.mundial*;Diego Oliveira,BR,90,1999,gr.mundial;Gavin Corbe,US,88,2001,gr.mundial;Dominic Mejia,US,85,2005,gr.mundial;Diogo Reis,BR,93,2002,gr.mundial;Gianni Grippo,US,85,1992,gr.pulso;Ryoma Anraku,JP,81,1998;Felipe Machado,BR,79,1998;Kamil Wilk,PL,79,1997;Nikodem Mikuliszyn,PL,78,2003;Bekzat Kapashov,KZ,76,1998;Yigit Hanay,TR,77,1999;David Santos,PT,76,1999;Lukas Pessoa,BR,83,2002;Vinicius Inacio,BR,83,2002;Steven Gomez,US,83,2002;Khaled Alshehhi,AE,84,2003;Gustavo Ogawa,BR,85,2003
+@ 1
+Andrew Tackett,US,94,2003,gr.ufa*;Renato Canuto,BR,89,1995,gr.ufa;Kade Ruotolo,US,94,2003,gr.oni*;Tye Ruotolo,US,94,2003,gr.oni;Elijah Dorsey,US,87,2001,gr.ufa;Andy Varela,US,85,1994,gr.ufa;Alan Sanchez,US,84,1998,gr.ufa;Jonnatas Gracie,BR,87,1995,gr.ufa;Yan Lucas,BR,82,2000,gr.ufa;Andy Murasaki,BR,88,1999,gr.ufa;Matheus Gabriel,BR,90,1997,gr.ufa;Lucas Valente,BR,87,1994,gr.ufa;Manuel Ribamar,BR,84,1993,gr.ufa;Yonathan Cardenas,US,82,1999,gr.ufa;Robby Malof,US,78,1998,gr.ufa;Kade Anastasios,US,80,2001,gr.ufa;Ethan Crelinsten,CA,88,1997,gr.pulso;Magomed Dzharbaev,RU,90,2000,gr.mundial*;PJ Barch,US,89,1991,gr.mundial;Mateusz Szczecinski,PL,89,1998,gr.mundial;Jacob Bornemann,US,85,2003,gr.mundial;Tommy Langaker,NO,88,1994,gr.oni;Dante Leon,CA,88,1995,gr.oni;Oliver Taza,CA,86,1990;Kaya Rudolph,US,82,2003;Taylor Pearman,GB,83,1995;Nikolay Vetrov,RU,79,1997;Julio Martins,BR,79,1998;Michael Sainz,US,80,2002;Alexandre de Jesus,BR,84,2002;Cole Abate,US,90,2004;Danilo Moreira,BR,84,1997;Tarik Hopstock,NO,84,1997,gr.ufa;Samuel Nagai,BR,89,1997,gr.ufa;Raphael Gomez,US,78,1999;Tristan Sainz,US,78,2003
+@ 2
+William Tackett,US,90,2001,gr.ufa*;Ronaldo Junior,BR,88,1996,gr.ufa;Carlos Henrique,BR,85,1996,gr.ufa;Declan Moody,AU,85,2001,gr.ufa;Jacob Couch,US,87,1997,gr.ufa;Chris Wojcik,US,87,1999,gr.ufa;Rerisson Gabriel,BR,82,1999,gr.ufa;Max Livingston,US,80,2001,gr.ufa;Kyle O'Hare,US,78,1999;John Chandler,US,77,1998;Pawel Jaworski,PL,94,2003,gr.mundial*;Marlon Tajik,GB,88,2002,gr.mundial;Jozef Chen,DE,89,2004,gr.mundial;Gabriel Brod,ZA,84,2001,gr.mundial;Giancarlo Bodoni,US,92,1996,gr.mundial;Felipe Costa,BR,85,1998;Lucas Kanard,US,82,2002;Nathan Haddad,CA,82,2004;Mateusz Mazur,PL,78,1998;Roberto Dib Frias,US,80,1996;Matheus Diniz,BR,86,1994;Santeri Lilius,FI,83,1993;Franco Diaz,AR,83,2000;Faris Ben-Lamkadem,GB,80,1996;Izaak Michell,AU,87,1998;Levi Jones-Leary,AU,88,1993;Davis Asare,GB,82,1994;Kenzo Biyong,CM,81,1998,gr.ufa;Matheus Camilo,BR,79,1998,gr.ufa;Lucas Norat,BR,83,1995,gr.ufa;Ethan Thomas,US,78,2002
+@ 3
+Mason Fowler,US,89,1992,gr.ufa*;Lucas Barbosa,BR,89,1992,gr.ufa;Devhonte Johnson,US,84,1991,gr.ufa;Elder Cruz,BR,88,1992,gr.ufa;Patrick Gaudio,BR,87,1996,gr.ufa;Nicholas Maglicic,AU,88,1998,gr.ufa;Raphael Ferreira,BR,82,1997,gr.ufa;Pedro Machado,BR,87,1997,gr.ufa;Luke Griffith,ZA,93,2001,gr.mundial*;Kaynan Duarte,BR,94,1998,gr.mundial;Daniel Schuardt,BR,86,1997,gr.mundial;Achilles Rocha,BR,85,2003,gr.mundial;Javier Zaruski,US,82,1996;Eoghan O'Flanagan,IE,87,1994;Steffen Banta,US,81,1996;Vinicius Lessa,BR,80,1998;Marcin Maciulewicz,PL,81,1994;Eli Braz,BR,83,2000;Yuri Simoes,BR,90,1990,gr.mundial;Craig Jones,AU,91,1991,gr.millon;Luuk van Nieuwamerongen,NL,83,2000;Ataide Rafael,BR,79,1998,gr.ufa;Kleber Barbosa,BR,78,1995;Liam Crelinsten,CA,80,2000
+@ 4
+Nicholas Meregali,BR,94,1994,gr.ufa*;Nick Rodriguez,US,92,1996,gr.ufa;Marcos Mendes,BR,81,1995,gr.ufa;Nick Hartman,US,83,2001,gr.ufa;Dan Manasoiu,US,89,1998,gr.ufa;Pat Downey,US,81,1992,gr.ufa;Seilkhan Bolatbek,KZ,78,1997,gr.ufa;Martin Gonzalez,US,76,1998;Victor Hugo Marques,BR,94,1997,gr.mundial*;Josh Saunders,US,88,1999,gr.mundial;Mark MacQueen,GB,86,1996,gr.mundial;Felipe Pena,BR,94,1991,gr.mundial;Roosevelt Sousa,BR,91,1992,gr.mundial;Ruslan Abdulaev,RU,87,1996,gr.mundial;Heikki Jussila,FI,85,1984;Belal Etiabari,IR,81,1990;Brandon Reed,US,80,1996;Pouya Rahmani,IR,83,1995;Pedro Lucas,BR,79,1998;Francis Pana,NZ,75,1996;Tito Carle,US,77,1999;Roberto Abreu,US,82,1981;Vinicius Gazola,BR,83,1998
+== jiujitsu
+@ 0
+Thalison Soares,BR,90,1998,jj.mundial*;Rodnei Barbosa,BR,85,1999;Yuri Hendrex,BR,84,2000;Carlos Oliveira,BR,85,1997;Hiago Gama,BR,82,1997;Seonghyeon Joo,KR,83,2000;Shoya Ishiguro,JP,81,1998;Omar Alfadhli,AE,82,1999;Zayed Alkatheeri,AE,82,1998
+@ 1
+Joao Mendes,BR,88,2003,jj.mundial*;Yuta Shimada,JP,84,1998;Isaac Doederlein,US,88,1995;Mohamed Alsuwaidi,AE,82,2001;Osvaldo Moizinho,BR,83,1993
+@ 2
+Jackson Nagai,BR,88,1999,jj.mundial*;Romulo Diniz,BR,84,2001;Tarcisio Damasceno,BR,82,2001;Johnatha Alves,BR,88,1997;Luiz Paulo,BR,83,1996;Mahdi Alawlaqi,AE,80,2001
+@ 3
+Tainan Dalpra,BR,96,2000,jj.mundial*;Natan Chueng,BR,85,2000;Jose Matheus Luna,BR,83,2000;Jose Steve Ndilu,FR,82,1999;Faisal Alketbi,AE,81,1988;Oliver Lovell,GB,81,1997;Sebastian Rodriguez,US,83,1998;Pedro Maia,BR,82,1999;Abdulla Alkubaisi,AE,79,1998
+@ 4
+Jansen Gomes,BR,91,1999,jj.mundial*;Francisco Lo,BR,84,1996;Mauricio Oliveira,BR,84,1995;Anderson Kauan,BR,82,2002;Catriel Fernandes,BR,83,1997;Vinicius Liberati,BR,88,2001,jj.mundial;Max Lindblad,SE,78,1992
+@ 5
+Leonardo Ferreira,BR,85,2001;Luiz Felipe Assis,BR,84,2000;Francisco Papasidero,AR,82,1997;Gustavo Batista,BR,91,1996,jj.mundial*;Rafael Paganini,BR,81,1998;Henrique Ceconi,BR,83,1998;Bruno Lima,BR,83,1996;Pablo Mantovani,BR,80,1990
+@ 6
+Anderson Munis,BR,88,1997,jj.mundial*;Marcus Ribeiro,BR,84,1996;Gabriel Brito,BR,81,2000;Harryson Pereira,BR,83,1995;Dominique Bell,US,82,1995;Wallisson Oliveira,BR,82,1997
+@ 7
+Seif Houmine,MA,90,1998,jj.mundial;Erich Munis,BR,95,1999,jj.mundial*;Vinicius Trator,BR,84,1996;Igor Schneider,BR,82,1993;Marcus Scooby,BR,83,1997;Gutemberg Pereira,BR,84,1995;Malachi Edmond,US,80,2002;Arnaldo Maidana,BR,80,1994
+== libre
+@ 0
+Spencer Lee,US,94,1998,lb.mundial*;Roman Bravo-Young,MX,90,2000,lb.mundial;Han Chong-song,KP,92,2003,lb.mundial;Abubakar Mutaliev,RU,88,1999,lb.mundial;Bekzat Almaz Uulu,KG,88,1997,lb.serie;Arsen Harutyunyan,AM,90,1999,lb.tapiz*;Zou Wanhao,CN,85,1998,lb.serie;Aiaal Belolyubskii,TJ,83,2000;Aliabbas Rzazade,AZ,85,1998;Zelimkhan Abakarov,AL,86,1993;Musa Mekhtikhanov,RU,83,1997;Milad Valizadeh,IR,83,2002;Rakhat Kalzhan,KZ,82,1998;Vladimir Egorov,MK,82,1994;Diamantino Iuna Fafe,PT,77,2000
+@ 1
+Ahmad Javan,IR,92,2000,lb.mundial*;Kim Kwang-myong,KP,86,2000,lb.mundial;Assylzhan Yessengeldi,KZ,86,2002,lb.serie;Nuraddin Novruzov,AZ,84,2002;Umidjon Jalolov,UZ,85,2000;Udit Kumar,IN,80,2004;Bashir Magomedov,RU,85,2002;Seth Gross,US,82,1995;Akito Maehara,JP,82,2000;Georgi Vangelov,BG,81,1993
+@ 2
+Bo Bassett,US,92,2006,lb.mundial*;Vazgen Tevanyan,AM,90,1999,lb.mundial;Real Woods,US,89,1999,lb.tapiz*;Abasgadzhi Magomedov,RU,88,1998,lb.mundial;Sujeet Kalkal,IN,87,2002,lb.serie;Abdulmazhid Kudiev,TJ,85,1998,lb.serie;Nachyn Kuular,KZ,82,1995;Joey McKenna,US,83,1995;Austin Gomez,MX,84,1998;Goderdzi Dzebisashvili,GE,81,2003;Bajrang Punia,IN,86,1994;Khamzat Arsamerzouev,FR,83,2003;Peiman Nemati,IR,84,2002
+@ 3
+Ibragim Ibragimov,RU,90,2001,lb.mundial*;Ernazar Akmataliev,KG,90,1997,lb.mundial;Zain Retherford,US,89,1995,lb.mundial;Yoshinosuke Aoyagi,JP,89,2001,lb.mundial;Nurkozha Kaipanov,KZ,88,1998,lb.serie;Arman Andreasyan,AM,83,2000;Alec Pantaleo,US,84,1996;Abhimanyou Mandwal,IN,78,2003;Kanan Heybatov,AZ,82,2003;Sina Khalili,IR,83,2003;Akaki Kemertelidze,GE,81,2003
+@ 4
+Inalbek Sheriev,RU,90,2002,lb.mundial*;Amir Mohammad Yazdani,IR,89,1999,lb.mundial;Kota Takahashi,JP,89,2000,lb.mundial;Younes Emami,IR,88,1998,lb.serie;Tajmuraz Salkazanov,SK,88,1996,lb.serie;Jason Nolf,US,88,1996,lb.tapiz;Jordan Burroughs,US,87,1988,lb.tapiz*;Soner Demirtas,TR,82,1991;Turan Bayramov,AZ,83,2001;Avtandil Kentchadze,GE,84,1995;Zaurbek Sidakov,RU,93,1996;David Carr,US,89,1999,lb.tapiz;Hrayr Alikhanyan,AM,80,1998;Fati Vejseli,MK,78,1995;Jaideep Ahlawat,IN,79,2004
+@ 5
+Kyle Dake,US,93,1991,lb.mundial*;Arsenii Dzhioev,AZ,88,1999,lb.mundial;Vladimeri Gamkrelidze,GE,86,1996,lb.mundial;Malik Shavaev,KG,85,1999,lb.serie;Hayato Ishiguro,JP,89,1998,lb.mundial;Levi Haines,US,92,2003,lb.mundial;Mohammad Nokhodi,IR,89,1999,lb.serie;Mahamedkhabib Kadzimahamedau,BY,89,1994,lb.tapiz;Ismail Khaniev,RU,86,2003;Khidir Saipudinov,BH,85,1998;Mark Hall,PR,82,1997;Osman Gocen,TR,81,1997;Azamat Dauletbekov,KZ,83,1994;Ali Umarpashaev,BG,84,1993;Boris Makoev,SK,82,1993;Vasyl Mykhailov,UA,85,1995;Bolat Sakayev,KZ,80,1997;Ethan Ramos,PR,81,1994;Sebastian Jezierzanski,PL,80,1997
+@ 6
+Kyle Snyder,US,95,1995,lb.mundial*;Arash Yoshida,JP,90,1997,lb.mundial;Hassan Yazdani,IR,94,1994,lb.mundial;Amanula Gadzhimagomedov,RU,90,1999,lb.mundial;Trent Hidlay,US,91,1999,lb.mundial;Ali Tcokaev,AZ,86,2001,lb.serie;Miriani Maisuradze,GE,85,1996;Osman Nurmagomedov,AZ,86,1995;Amir Hossein Firouzpour,IR,88,2002;Sherzod Poyonov,UZ,83,2000;Deepak Punia,IN,84,1999;Rizabek Aitmukhan,KZ,86,1999;Batyrbek Tsakulov,SK,85,1998;Zbigniew Baranowski,PL,81,1991;Erik Thiele,DE,81,1996;Michael Macchiavello,US,81,1994
+@ 7
+Amir Hossein Zare,IR,96,2001,lb.mundial*;Abdulla Kurbanov,RU,90,2001,lb.mundial;Geno Petriashvili,GE,92,1994,lb.tapiz*;Gable Steveson,US,93,2000,lb.tapiz;Robert Baran,PL,86,1992,lb.serie;Yedige Kassimbek,KZ,84,2002;Buheeerdun,CN,83,2000;Trent Hillger,US,81,1998;Hakan Buyukcingil,TR,81,2002;Solomon Manashvili,GE,83,2002;Murazi Mchedlidze,UA,79,2002;Lkhagvagerel Munkhtur,MN,81,1995;Dinesh Dhankhar,IN,79,1995;Amirreza Masoumi,IR,87,2005;Alen Khubulov,BG,79,1993;Jonovan Smith,PR,77,1998;Aiaal Lazarev,KG,82,1986
+== greco
+@ 0
+Zholaman Sharshenbekov,KG,95,1999,gc.serie*;Koto Gomi,JP,91,2004,gc.mundial*;Eldaniz Azizli,AZ,91,1992,gc.mundial;Payam Ahmadi,IR,89,2003,gc.mundial;Vakhtang Lolua,GE,89,2002,gc.mundial;Ali Ahmadi Vafa,IR,87,2004;Aidos Sultangali,KZ,90,1997,gc.mundial;Alisher Ganiev,UZ,88,2002,gc.mundial;Ri Se-ung,KP,87,1998;Iskhar Kurbayev,KZ,83,2004;Sajjad Ali,IQ,81,2003;Ayata Suzuki,JP,85,2002;Shi Huoying,CN,83,2004;Hrachya Poghosyan,AM,83,2000;Amiran Shavadze,GE,84,1993;Victor Ciobanu,MD,84,1992;Denis Demirov,BG,81,2002
+@ 1
+Karen Aslanyan,AM,89,1995,gc.mundial*;Nihat Mammadli,AZ,87,2001,gc.mundial;Sergey Emelin,RU,89,1995,gc.mundial;Ozodbek Khalimboev,UZ,84,2001;Chung Han-jae,KR,85,1996;Mohammad Mehdi Keshtkar,IR,85,2005;Vitalie Eriomenco,MD,82,1997;Leri Abuladze,GE,86,1993;Aleksandrs Jurkjans,LV,80,1997;Stefan Clement,FR,78,1996;Kensuke Shimizu,JP,82,1996;Oleksandr Hrushyn,UA,82,1998;Edmond Nazaryan,BG,83,2002
+@ 2
+Saeid Esmaeili,IR,93,2002,gc.mundial*;Aytjan Khalmakhanov,UZ,90,2000,gc.mundial;Bagdat Sabaz,KZ,83,2002;Kyotaro Sogabe,JP,86,2002;Razzak Beishekeev,KG,86,1997;Meirzhan Shermakhanbet,KZ,82,1998;Slavik Galstyan,AM,86,1996;Daniial Agaev,RU,87,2003;Mate Nemes,RS,86,1993;Joni Khetsuriani,GE,81,1998;Husiyuetu,CN,85,1997;Mamadassa Sylla,FR,82,1995;Morten Thoresen,NO,82,1997;Alejandro Sancho,US,82,1994;Murat Firat,TR,83,1997
+@ 3
+Danial Sohrabi,IR,91,2002,gc.mundial*;Ibrahim Ghanem,FR,86,1996;Abdullo Aliev,UZ,85,2001;Robert Fritsch,HU,86,1999;Iurii Lomadze,GE,84,1999;Shingo Harada,JP,82,2001;Ali Arsalan,RS,86,1997;Krisztian Vancza,HU,86,1995;Ibragim Magomadov,KZ,82,1998;Selcuk Can,TR,84,1996;Andrii Kulyk,UA,81,1995;Kristupas Sleiva,LT,81,1997;Michael Portmann,CH,77,1997;Otar Abuladze,GE,81,2000;Benjamin Peak,US,79,2002
+@ 4
+Sanan Suleymanov,AZ,91,1997,gc.mundial*;Alexandrin Gutu,MD,86,2003,gc.mundial;Ali Oskou,IR,86,2002;Shuai Mamedau,BY,86,2001;Alireza Abdevali,IR,86,2002;Ahmet Yilmaz,TR,83,2004;Shahin Badaghi,QA,80,2000;Aram Vardanyan,UZ,86,1995;Tamas Levai,HU,83,1999;Zoltan Levai,HU,85,1996;Per Albin Olofsson,SE,81,1992;Yunus Emre Basar,TR,84,1994;Roland Schwarz,DE,81,1996;Mohamed Abdelhamed,EG,79,1998
+@ 5
+Gholamreza Farrokhi,IR,91,2004,gc.mundial;Yuksel Saricicek,TR,85,2001;Mihail Bradu,MD,84,1998;Gela Bolkvadze,GE,87,1998,gc.mundial;Semen Novikov,BG,92,1999,gc.mundial*;Alireza Mohmadi,IR,92,2002,gc.mundial;Lasha Gobadze,GE,87,1994,gc.mundial;Gevorg Tadevosyan,AM,83,2001;Aleksandr Komarov,RS,90,1999,gc.serie*;Taizo Yoshida,JP,87,2003;Asan Zhanyshov,KG,86,1999;Karlo Kodric,HR,84,2000;Jalgasbay Berdimuratov,UZ,84,1996;Sunil Kumar,IN,83,1999;Rafig Huseynov,AZ,87,1988;Burhan Akbudak,TR,84,1996;Istvan Takacs,HU,85,1996;Milad Alirzaev,RU,87,1998;Marcel Sterkenburg,NL,78,1996;Payton Jacobson,US,82,2003;Nursultan Tursynov,KZ,83,1995
+@ 6
+Kiryl Maskevich,BY,88,1997,gc.mundial*;Artur Sargsian,RU,90,1998,gc.mundial;Kiril Milov,BG,88,1997,gc.mundial;Murad Ahmadiyev,AZ,84,2002;Yuri Nakazato,JP,85,2002;Nitesh Siwach,IN,82,2002;Ganbaataryn Gankhuyag,MN,79,1998;Mehdi Bali,IR,84,2000;Arvi Savolainen,FI,85,1998;Alex Szoke,HU,84,1998;Tamas Komaromi,HU,78,1992;Mihail Kajaia,RS,83,1987;Josef Rau,US,82,1991;Felix Baldauf,NO,81,1994;Tyrone Sterkenburg,NL,81,1995;Giorgi Melia,GE,83,1996
+@ 7
+Fardin Hedayati,IR,89,2004,gc.mundial*;Darius Vitek,HU,89,2000,gc.mundial;Elias Kuosmanen,FI,83,1992;Rafael Tsitsuashvili,UZ,82,2000;Kim Min-seok,KR,84,1993;Beka Kandelaki,AZ,86,1997;Iakobi Kajaia,GE,86,1993;Pavel Hlinchuk,BY,81,1995;Sergey Semenov,RU,87,1995;Danila Sotnikov,IT,80,1998;Alin Alexuc,RO,82,1990;Mantas Knystautas,LT,81,1994;Mykhailo Vyshnyvetskyi,UA,79,2002;Hamza Bakir,TR,82,2000;Franz Richter,DE,79,1996
+== judo
+@ 0
+Ahmad Yusifov,AZ,92,2003,jd.mundial*;Sherzod Davlatov,KZ,86,2002,jd.mundial;Ryuju Nagayama,JP,92,1996,jd.mundial;Giorgi Sardalashvili,GE,89,2002,jd.mundial;Romain Valadier-Picard,FR,87,2002;Kazirbekiin Yolk,MN,86,1996;Izhak Ashpiz,IL,84,2002;Hayato Kondo,JP,88,2001;Ma Yulin,CN,79,2003;Samariddin Kuchkarov,UZ,85,1998;Dilshodbek Baratov,UZ,85,1995;Salih Yildiz,TR,83,2001;Balabay Aghayev,AZ,85,1999;Ayub Bliev,RU,83,1997;David Starkel,NL,78,1998;Enzo Jean,CA,77,2000;Michel Augusto,BR,81,2005;Taiki Nakamura,JP,86,2002;Jorre Verstraeten,BE,83,1997
+@ 1
+Hifumi Abe,JP,97,1997,jd.mundial*;David Garcia Torne,ES,87,2000,jd.mundial;Takeshi Takeoka,JP,92,1999,jd.mundial;Nurali Emomali,TJ,88,2002,jd.mundial;Murad Chopanov,RU,86,1998;Luukas Saha,FI,83,1999;Walide Khyar,FR,87,1995;Abdurakhim Nutfulloev,UZ,84,2001;Sukhrob Boqiev,BH,79,1998;Xue Ziyang,CN,80,2000;Obid Dzhebov,TJ,83,1999;Bogdan Iadov,UA,82,1997;Vazha Margvelashvili,GE,87,1993;Elios Manzi,IT,81,1996;Orlando Cazorla,CU,79,1997;An Baul,KR,87,1994;Matteo Piras,IT,81,1998;Mukhriddin Tilovov,UZ,82,2001;Ronald Lima,BR,80,2003
+@ 2
+Ryuga Tanaka,JP,91,2001,jd.mundial*;Makhmadbek Makhmadbekov,AE,89,1999,jd.mundial;Rashid Mammadaliyev,AZ,87,2001,jd.mundial;Dayyan Boulemtafes,FR,83,2002;Daniel Cargnin,BR,87,1997;Lasha Shavdatuashvili,GE,89,1992,jd.circuito*;Bilal Ciloglu,TR,83,1998;Kazbek Naguchev,AE,84,2001;Shakhram Ahadov,UZ,83,2000;Muhiddin Asadulloev,TJ,82,2001;Manuel Lombardo,IT,88,1998;Hidayat Heydarov,AZ,94,1997,jd.mundial;Victor Sterpu,MD,82,1993;Danil Lavrentiev,RU,84,2000;Jack Yonezuka,US,80,2003;Igor Wandtke,DE,77,1990;Mark Hristov,BG,79,1999
+@ 3
+Zelim Tckaev,AZ,90,1998,jd.mundial;Omar Rajabli,AZ,86,2003,jd.mundial;Mihajlo Simin,RS,85,2003;Sotaro Fujiwara,JP,89,1998;Adilet Almat,KZ,82,2003;Abubakr Sherov,TJ,81,2004;Tato Grigalashvili,GE,96,1999,jd.mundial*;Joao Paulo Fernando,PT,80,1994;Antonio Esposito,IT,84,1994;Vedat Albayrak,TR,86,1993;Sharofiddin Boltaboev,UZ,85,1995;Alpha Djalo,FR,81,1996;Francois Gauthier-Drapeau,CA,83,1998;Guilherme Schimidt,BR,85,2000;Yuhei Oino,JP,87,2001;Tizie Gnamien,FR,82,1999;Adam Kopecky,CZ,78,1999;David Karapetyan,RU,83,1999
+@ 4
+Goki Tajima,JP,91,1998,jd.mundial;Sanshiro Murao,JP,95,2000,jd.mundial*;Murad Fatiyev,AZ,87,2000,jd.mundial;Eljan Hajiyev,AZ,87,2001,jd.mundial;Boris Rutovic,RS,81,2003;Nemanja Majdov,RS,87,1996;Riku Okada,JP,85,2002;Erlan Sherov,KG,85,2000;Alex Cret,RO,84,2000;Christian Parlati,IT,87,1998;Kim Jong-hoon,KR,82,2001;Davlat Bobonov,UZ,86,1997;Komronshokh Ustopiriyon,TJ,83,1993;Rafael Macedo,BR,84,1994;Eduard Trippel,DE,81,1997;Mihael Zgank,TR,81,1994;Mansur Lorsanov,RU,83,2000;Ivan Felipe Silva,CU,80,1996
+@ 5
+Ilia Sulamanidze,GE,93,2001,jd.mundial*;Dota Arai,JP,91,2004,jd.mundial;Niyaz Bilalov,RU,85,1995,jd.mundial;Gennaro Pirelli,IT,84,2000,jd.mundial;Simeon Catharina,NL,82,2003;Arman Adamian,RU,89,1997;Ryotaro Masuchi,JP,83,2001;Dzhakhongir Madzhidov,TJ,83,1996;Han Ju-yeop,KR,81,2000;Ernazar Sarsenbaev,UZ,80,2001;Michael Korrel,NL,86,1994;Zlatko Kumric,HR,79,1998;Anton Savytskiy,UA,80,1997;Leonardo Goncalves,BR,82,1996;Daniel Eich,CH,81,1999;Shady Elnahas,CA,86,1998;Aleksandar Kukolj,RS,82,1991
+@ 6
+Inal Tasoev,RU,95,1998,jd.mundial*;Ushangi Kokauri,AZ,87,1992,jd.mundial;Kanan Nasibov,AZ,83,2003,jd.mundial;Valeriy Endovitskiy,RU,85,1996;Ibrahim Tataroglu,TR,82,2003;Hyoga Ota,JP,88,1997,jd.mundial;Batkhuyagiin Gonchigsuren,MN,83,1998;Muzaffarbek Turoboyev,UZ,90,2000,jd.mundial;Magomedomar Magomedomarov,AE,86,1997;Saba Inaneishvili,GE,86,2004;Jelle Snippe,NL,81,1998;Jur Spijkers,NL,82,1997;Andy Granda,CU,84,1992;Johannes Frey,DE,79,1996;Yakiv Khammo,UA,82,1994;Yevheniy Balyevskyy,UA,80,1996;Kanta Nakano,JP,86,2000
+== sambo
+@ 0
+Vakhtangi Chidrashvili,GE,90,1996,sb.mundial*;Uladzislau Burdz,BY,86,1998,sb.mundial;Kimal Obolbekov,KG,83,2000,sb.mundial;Aleksandr Pshenichnykh,RU,86,1999,sb.mundial;Ilya Gladkikh,RU,87,1999,sb.volga
+@ 1
+Avto Mukbaniani,GE,89,1998,sb.mundial*;Zhandos Beisenbayev,KZ,85,1998,sb.mundial;Aleksei Zaitsev,RU,86,1998,sb.volga;Dmytro Yevdoshenko,UA,82,1998,sb.mundial
+@ 2
+Elizbar Turkia,GE,89,1998,sb.mundial*;Arnur Kuatay,KZ,85,1999,sb.mundial;Andrei Korneev,RU,85,1999,sb.mundial;Uladzislau Mardusevich,BY,83,1999,sb.mundial;Rasul Nash,RU,86,1996,sb.volga
+@ 3
+Ivan Harkov,BG,88,1994,sb.mundial*;Boris Shatveryan,AM,84,1998,sb.mundial;Feliks Ulanbekov,KG,82,1999,sb.mundial;Maksim Romanov,BY,82,1999,sb.mundial
+@ 4
+Aleksandr Suchkov,RU,88,1996,sb.mundial*;Zafar Olimshoev,TJ,84,1998,sb.mundial;Beka Dzaganishvili,GE,83,1998,sb.mundial;Sanjar Ablakulov,UZ,82,1999,sb.mundial
+@ 5
+Anton Konovalov,RU,89,1996,sb.mundial*;Tunjay Shamil,AZ,85,1996,sb.mundial;Daniil Patachyts,BY,82,1999,sb.mundial;Khudoyor Ibroyimov,UZ,82,1998,sb.mundial
+@ 6
+Ucha Tabatadze,GE,88,1997,sb.mundial*;Stepan Soldatenkov,RU,85,1998,sb.mundial;Arseni Malitski,BY,82,1999,sb.mundial;Nekruzshoh Nekbakhtzoda,TJ,82,1998,sb.mundial;Artem Osipenko,RU,87,1988,sb.volga
+== combatSambo
+@ 0
+Bayanduuren Gantumur,MN,88,1995,cs.mundial*;Lutfilla Saydamatov,UZ,84,1999,cs.mundial;Daniel Asekov,KG,82,2000,cs.mundial;Ahmet Tanriberdiyev,TM,82,1999,cs.mundial
+@ 1
+Sanjarbek Avazberdiyev,TM,87,1998,cs.mundial*;Yauhen Mikhno,BY,84,1997,cs.mundial;Mayis Nersesyan,AM,83,1998,cs.mundial;Bokhodir Bokiev,UZ,82,1998,cs.mundial;Sheikh-Mansur Khabibulaev,RU,86,1996,cs.mundial;Maratbek Rakhmetollin,KZ,82,1997;Oleksandr Voropaiev,UA,82,1996
+@ 2
+Muminjan Arzikulov,TM,87,1997,cs.mundial*;Andrii Kucherenko,UA,86,1996,cs.mundial;Arsen Avedisyan,AM,83,1998,cs.mundial;Niyetkhan Toleukhan,KZ,82,1999,cs.mundial;Rolan Zinnatov,RU,84,1998,cs.mundial;Kurmanbek Zamirbek Uulu,KG,82,1997
+@ 3
+Aslanbek Kodzaev,RU,89,1996,cs.mundial*;Gevorg Azatyan,AM,84,1998,cs.mundial;Ramazon Jumaev,TJ,83,1998,cs.mundial;Luka Matosevic,HR,81,1998,cs.mundial;Vladyslav Rudniev,UA,85,1996,cs.mundial;Ovanes Abgarian,RU,84,1997;Sharif Kushaev,UZ,82,1998
+@ 4
+Demid Volkov,RU,88,1998,cs.mundial*;Khalid Tolibzoda,TJ,84,1998,cs.mundial;Petro Davydenko,UA,86,1991,cs.mundial;Giorgi Egnatashvili,GE,83,1997,cs.mundial;Abusupiyan Alikhanov,RU,85,1995,cs.mundial;Bekten Erkebai Uulu,KG,82,1998
+@ 5
+Artem Tadin,RU,88,1997,cs.mundial*;Archil Gogolashvili,GE,84,1997,cs.mundial;Seidou Nji Mouluh,CM,85,1991,cs.mundial;Raikhan Madi,KZ,82,1998,cs.mundial;Arman Avanesyan,AM,85,1995,cs.mundial;Magomed Gasanov,RU,84,1997
+@ 6
+Mikhail Mokhnatkin,RU,90,1990,cs.mundial*;Talgat Zhiyentayev,KZ,84,1996,cs.mundial;Islom Nosirov,UZ,83,1997,cs.mundial;Marvin Delienne,FR,81,1997,cs.mundial
+== karate
+@ 0
+Eray Samdan,TR,92,1997,kr.mundial*;Christos-Stefanos Xenos,GR,89,1998,kr.mundial;Islam Selmani,XK,85,2003,kr.mundial;Hiromu Hashimoto,JP,85,2000,kr.mundial;Aleksandar Vuckovic,RS,84,2002;Balsa Vojinovic,ME,83,2002;Tsotne Sordia,GE,81,2002;Abdullah Shaaban,KW,85,1997;Abdelrahman Abdelhamid,QA,79,2001;Saud Al-Basher,SA,82,1998;Sureeya Sankar,MY,82,1994;Khumoyunmirzo Khalimov,UZ,80,2003;Zholaman Bigabyl,KZ,80,2003;Danilo Greco,IT,80,2001
+@ 1
+Afeef Ghaith,JO,88,2002,kr.mundial*;Said Oubaya,MA,87,1997,kr.mundial;Abdul Vakhkhob Rashidov,UZ,88,1999,kr.mundial;Didar Amirali,KZ,86,1998,kr.mundial;Luca Maresca,IT,87,1992,kr.mundial;Younesse Salmi,FR,83,2001;Georgios Baliotis,GR,82,2002;Yugo Kozaki,JP,86,1999;Shih Cheng-chung,TW,81,2002;Abdelrahman Al-Masatfa,JO,86,1996;Vinicius Figueira,BR,85,1991;Ali Elsawy,EG,84,1995;Dionysios Xenos,GR,83,1997;Yves Martial Tadissi,HU,82,1987
+@ 2
+Abdalla Abdelaziz,EG,88,1998,kr.mundial*;Andrii Zaplitnyi,UA,86,1999,kr.mundial;Suren Harutyunyan,AM,84,1999,kr.mundial;Omer Faruk Yurur,TR,86,2001,kr.mundial;Kilian Cizo,FR,85,1998;Morteza Nemati,IR,85,2000;Dawut Nazmyradow,TM,80,2001;Nurkanat Azhikanov,KZ,84,1996;Daniele De Vivo,IT,83,1998;Thomas Scott,US,81,1989;Bahman Asgari Ghoncheh,IR,86,1992;Ken Nishimura,JP,85,1995;Tomas Kosa,SK,80,2000
+@ 3
+Youssef Badawy,EG,91,2000,kr.mundial*;Hasan Arslan,TR,86,2002,kr.mundial;Mohammad Al-Jafari,JO,87,1998,kr.mundial;Konstantinos Mastroyannis,GR,85,2000,kr.mundial;Nemanja Mikulic,ME,82,2001;Ali Asghar Asiabari,IR,84,1997;Chung Meng-yu,TW,79,2001;Abdulla Babikr,QA,78,2001;Michele Martina,IT,84,1997;Brian Irr,US,80,1987;Eduard Gasparian,RU,85,1996;Valerii Chobotar,UA,83,1997;Daniyar Yuldashev,KZ,83,1996
+@ 4
+Matteo Avanzini,IT,90,2002,kr.mundial*;Saleh Abazari,IR,88,1998,kr.mundial;Sanad Sufyani,SA,85,2002,kr.mundial;Andelo Kvesic,HR,86,1992,kr.mundial;Mahmoud Nemati,IR,85,1998;Hendrick Confiac,FR,81,2001;Teerawat Kangtong,TH,78,2000;Mehdi Filali,FR,83,1994;Ryzvan Talibov,UA,83,1995;Dnylson Jacquet,FR,79,2002;Fatih Sen,TR,81,2001;Enes Garibovic,HR,82,1998
+== taekwondo
+@ 0
+Abolfazl Zandi,IR,91,2005,tk.mundial*;Georgii Gurtsiev,BY,87,2003,tk.mundial;Huang Kefen,CN,86,2003,tk.mundial;Seo Eun-su,KR,88,2006,tk.mundial;Furkan Ubeyde Camoglu,TR,85,2005;Aristeidis Psarros,GR,82,2005;Jakhongir Khudayberdiev,UZ,82,2005;Tamirlan Tleules,KZ,84,2004;Kurt Bryan Barbosa,PH,84,1999;Jaafar Al-Daoud,JO,81,2004;An Hyang-sik,KR,83,2004;Lee Kyeong-yeon,KR,79,2004;Jack Woolley,IE,86,1998;Omar Salim,HU,86,2003;Bernat Vicente,ES,80,2003;Gorkem Polat,TR,82,2001;Lucas Guzman,AR,83,1994;Dennis Baretta,IT,81,2003
+@ 1
+Banlung Tubtimdang,TH,89,2000,tk.mundial*;Seong Yu-hyeon,KR,86,2003,tk.mundial;Matija Crep,HR,84,2005,tk.mundial;Maikol Rodriguez,US,82,2005;Mehdi Haji Mousaei,IR,87,2004;Mahmoud Al-Taryreh,JO,84,2001;Jang Jun,KR,88,2000;Mun Jin-ho,KR,82,2002;Marko Golubic,HR,84,1998;Hakan Recber,TR,85,1999;Ferhat Can Kavurat,TR,81,1999;Souleyman Alaphilippe,FR,83,2001;Konstantinos Chamalidis,GR,81,1999;Mirhashem Hosseini,IR,84,1998;Berkay Erer,TR,80,2003;Ali Alian,SE,78,2000
+@ 2
+Henrique Marques,BR,89,2004,tk.mundial*;Xiang Qizhang,CN,85,2001,tk.mundial;Artem Mytarev,RU,84,2000,tk.mundial;Najmiddin Kosimkhojiev,UZ,87,2004,tk.mundial;Amir Sina Bakhtiari,IR,85,2003;Magomed Abdusalamov,RU,83,1998;Jasurbek Jaysunov,UZ,86,2000;Hung Jiun-yi,TW,80,2002;Saleh El-Sharabaty,JO,87,1998;Batyrkhan Toleugali,KZ,81,2002;Stefan Takov,RS,82,2003;Miguel Trejos,CO,82,2000;Edi Hrnic,DK,83,1998;Apostolos Telikostoglou,GR,82,1995;Huseyin Kartal,TR,81,2001;Jun Woong Tae,KR,82,1997
+@ 3
+Kang Sang-hyun,KR,90,2002,tk.mundial*;Rafail Aiukaev,RU,85,1999,tk.mundial;Jonathan Healy,US,84,1997,tk.mundial;Seif Eissa,EG,88,1998,tk.mundial;Szymon Piatkowski,PL,83,2002;Artem Harbar,UA,82,2000;Marat Mavlonov,UZ,83,1999;Mohammad Al-Adarbi,JO,81,2002;Ivan Garcia,ES,82,1998;Ivan Sapina,HR,83,1999;Vladislav Larin,RU,88,1995;Song Zhaoxiang,CN,84,1997;Emre Kutalmis Atesli,TR,82,1998;Nikita Rafalovich,UZ,83,1993;Maicon Andrade,BR,82,1993;Carlos Sansores,MX,84,1997;Dejan Georgievski,MK,83,1999
+== boxeoAmateur
+@ 0
+Makhmud Sabyrkhan,KZ,90,2001,ba.mundial*;Sanzhar Tashkenbay,KZ,87,2002,ba.mundial;Asilbek Jalilov,UZ,85,2003;Liu Chuang,CN,83,2001;Patsy Joyce,IE,83,2006;Rui Yamaguchi,JP,85,2004;Mirazizbek Mirzakhalilov,UZ,88,1995;Aldarkhishigiin Battulga,MN,81,1998;Soushi Makino,JP,80,2003;Kharkhuugiin Bilguunsaikhan,MN,80,2003;Nurzhigit Altynbek,KZ,80,2004;Ellis Trowbridge,GB,79,2002;Jadumani Singh,IN,79,2004
+@ 1
+Abdumalik Khalokov,UZ,96,2000,ba.mundial*;Luiz Gabriel Oliveira,BR,87,2001,ba.mundial;Shunsuke Kitamoto,JP,84,2003,ba.mundial;Radoslav Rosenov,BG,83,2003;Jang Dong-hwan,KR,81,2003;Akmal Ubaidov,TJ,79,2003;Pawel Brach,PL,81,2001;Sachin Siwach,IN,81,1999;Adam Hession,IE,79,2000;Samet Gumus,TR,81,1999
+@ 2
+Asadkhuja Muydinkhujaev,UZ,94,2001,ba.mundial*;Yuri Falcao,BR,85,2003,ba.mundial;Lasha Guruli,GE,83,1998;Abhinash Jamwal,IN,81,2002;Gianluigi Malanga,IT,82,1997
+@ 3
+Torekhan Sabyrkhan,KZ,90,2003,ba.mundial*;Odel Kamara,GB,82,2000;Shavkatjon Boltaev,UZ,84,2003;Kaan Aykutsun,TR,80,1999;Hitesh Gulia,IN,82,2004;Vakhid Abbasov,RS,80,1996
+@ 4
+Fazliddin Erkinboev,UZ,88,2003,ba.mundial*;Javokhir Ummataliev,UZ,87,2002,ba.mundial;Rami Kiwan,BG,84,2003,ba.mundial;Callum Makin,GB,82,2002;Saidjamshid Jafarov,AZ,84,2002;Yojerlin Cesar,FR,82,2000;Pylyp Akilov,HU,82,1999;Ankush Panghal,IN,82,2005;Kim Min-seong,KR,79,2002;Hussein Ishaish,JO,83,1995;Michal Jarlinski,PL,78,2001;Sabirzhan Akkalykov,KZ,82,2003;Salvatore Cavallaro,IT,81,1996
+@ 5
+Turabek Khabibullaev,UZ,90,2003,ba.mundial*;Akmaljon Isroilov,UZ,87,2002,ba.mundial;Teagn Stott,GB,82,2002;Danylo Zhasan,UA,82,2002;Michael Derouiche,AT,79,2000;Isaias Ribeiro,BR,84,2004,ba.mundial;Han Xuezhen,CN,82,2000;Kapil Pokhariya,IN,79,2003;Parviz Karimov,TJ,79,2003;Sagyndyk Togambay,KZ,82,2001;Semion Boldirev,BG,79,2002;Robert Marton,SK,79,1999
+@ 6
+Aibek Oralbay,KZ,90,2000,ba.mundial*;Jakhongir Zokirov,UZ,88,2003,ba.mundial;Bayikewuzi Danabieke,CN,83,1998;Narender Berwal,IN,83,1994;Amir Esmaeili,IR,80,1998;Dzhamal Kuliyev,RU,79,2003;Davit Chaloyan,AM,82,1997;Mourad Kadi,DZ,80,1999;Abner Teixeira,BR,83,1996
+== universitaria
+@ 0
+Luke Lilledahl,US,94,2005,un.nacional*;Marc-Anthony McGowan,US,88,2004;Nico Provo,US,87,2002;Jacob Moran,US,84,2002;Jore Volk,US,86,2002;Tyler Klinsky,US,83,2002;Sheldon Seymour,US,84,2003
+@ 1
+Jax Forrest,US,94,2006,un.nacional*;Aaron Seidel,US,88,2004;Tyler Knox,US,86,2004;Jacob Van Dee,US,86,2002;Marcus Blaze,US,91,2006;Evan Frost,US,84,2003
+@ 2
+Sergio Vega,US,93,2005,un.nacional*;Luke Stanich,US,87,2004;Carter Nogle,US,83,2003;CJ Composto,US,85,2002;Wyatt Henson,US,84,2002;Joey Olivieri,US,82,2003
+@ 3
+Aden Valencia,US,90,2004,un.nacional*;Chance Lamer,US,86,2002;Collin Gaj,US,85,2005;Ryder Block,US,86,2004;Cross Wasilewski,US,84,2003;Casey Swiderski,US,85,2002;Koy Buesgens,US,83,2005
+@ 4
+Landon Robideau,US,91,2006,un.nacional;Brandon Cannon,US,87,2004;Kannon Webster,US,86,2003;Ty Watters,US,87,2004;Cameron Catrabone,US,83,2003;Cesar Alvan,US,86,2002;Nicco Ruiz,US,85,2004;Andrew Sparks,US,83,2001;Joey Blaze,US,88,2004;Bryce Hepner,US,83,2002
+@ 5
+Patrick Kennedy,US,87,2002;Carson Kharchla,US,87,2000;Cam Steed,US,85,2003;Danny Wask,US,84,2002;Beau Mantanona,US,84,2004;MJ Gaitan,US,83,2002;Aeoden Sinclair,US,87,2004;Caleb Campos,US,83,2002;Brock Mantanona,US,86,2004;Eddie Neitenbach,US,83,2001;Zack Ryder,US,85,2005
+@ 6
+Josh Barr,US,93,2004,un.nacional*;Cody Merrill,US,88,2005;Stephen Little,US,87,2002;Camden McDanel,US,86,2003;Angelo Posada,US,83,2004;Gabe Arnold,US,83,2004;Branson John,US,82,2004
+@ 7
+Isaac Trumble,US,92,2001,un.nacional*;Taye Ghadiali,US,88,2001;Konner Doucet,US,87,2002;David Szuba,US,84,2001;Christian Carroll,US,85,2003;Nick Feldman,US,86,2003
+== sanda
+@ 0
+Wang Zhunlong,CN,89,2002,sd.rios*;Park Geon-su,KR,84,2001,sd.rios;Arsen Baghryan,AM,82,1999,sd.rios;Gideon Fred Padua,PH,82,1998,sd.rios;Ou Jiaming,CN,86,2003,sd.muralla;Dinh Van Tam,VN,82,2001;Saydullo Abdurashitov,UZ,80,2002;Tang Sishuo,CN,87,2001,sd.muralla*;Leung Yu Hong,HK,81,1999;Hua Van Doan,VN,82,1998;Bintang Reindra,ID,80,2002;Arsen Umalatov,RU,85,2000,sd.rios;Carlos Baylon,PH,81,2000
+@ 1
+Wang Chengjin,CN,90,2000,sd.rios*;Shoja Panahi,IR,86,1999,sd.rios;Xander Alipio,PH,81,2001,sd.rios;Spencer Meng,US,79,2002,sd.rios;Nguyen Khac Kien,VN,82,1999;Hamid Ashrafi,AF,79,2001
+@ 2
+Erfan Moharrami,IR,89,1998,sd.rios*;Alhasan Albagatay,IQ,82,2000,sd.rios;Eziz Muhammedov,TM,81,2000,sd.rios;Truong Van Chuong,VN,81,1999,sd.rios;Ma Shuo,CN,87,2002,sd.muralla*;Khalid Hotak,AF,82,1998;Alizhan Ablagatov,KZ,79,2002
+@ 3
+Jin Gensheng,CN,87,2001,sd.rios*;Mohsen Mohammadseifi,IR,89,1989,sd.rios;Song Gi-cheol,KR,82,1997,sd.rios;Soheil Mousavi,IR,86,2000,sd.rios;Abdurashid Abdullayev,KZ,82,2000;Doniyor Turgunbaev,UZ,81,2001;Zhang Huan-yi,TW,79,2000
+@ 4
+Andrei Miadziun,RU,86,1999,sd.rios*;Li Weijin,HK,81,1998,sd.rios;Joao Pedro Oliveira,PT,78,1998,sd.rios;Maura Andri,DZ,77,1999,sd.rios
+@ 5
+Dzhapar Magomedov,RU,86,1999,sd.rios*;Muhammet Jumamyradow,TM,82,2000,sd.rios;Daniel Brebe,RO,79,1998,sd.rios;Emre Goktas,TR,79,1999,sd.rios
+@ 6
+Mahi Moradi,IR,86,1998,sd.rios*;Serdar Jorakulyev,TM,81,1999,sd.rios;Melvado Perez,VE,78,1997,sd.rios;Khaled Gadelkarim,EG,79,1998,sd.rios
+@ 7
+Shamil Abdulmuslimov,RU,86,1998,sd.rios*;Michel Nilsson,FR,79,1996,sd.rios;Markus Glutz,CH,76,1996,sd.rios;Dmitry Popov,KZ,78,1998,sd.rios;Ahmed Shalaby,EG,83,1997,sd.rios;Nursultan Tursunkulov,KZ,81,1998,sd.rios;Chamyryat Annagurbanov,TM,78,1998;Karimzhon Baltabaev,KG,78,1998
+== muayAmateur
+@ 0
+Ali Qais,IQ,82,2001,ma.mundial;Sviatoslav Novak,UA,83,2002,ma.mundial*;Kevin Martinez,ES,79,1998,ma.mundial;Yussuf Mukhtassip,KZ,81,2004,ma.mundial
+@ 1
+Sayed Mosawi,XK,84,2000,ma.mundial;Daniel Wasik,PL,82,2001,ma.mundial;Dmytro Shelesko,UA,86,2000,ma.mundial*;Ruach Gordon,IL,84,1997,ma.mundial;Daren Rolland,FR,82,1998,ma.mundial;Almaz Sarsembekov,KZ,83,1995;Mohamed Touizi,AE,78,2002
+@ 2
+Abdolmalek Thingnamrob,TH,85,2001,ma.mundial;Igor Liubchenko,UA,85,1991,ma.mundial;Ali Zarinfar,IR,85,1996,ma.mundial;Serhii Kuliaba,UA,87,1987,ma.mundial*;Anueng Khatthamarasri,TH,85,1996,ma.mundial;Hamza Rachid,MA,79,1998;Nouredine Samir,AE,81,1996
+@ 3
+Attila Norbert Speth,HU,81,1999,ma.mundial;Gianluca Franzosi,IT,82,1997,ma.mundial;Dalian Dawody,SE,84,2000,ma.mundial*;Humoyun Pulatov,UZ,79,2002
+@ 4
+Linas Andrijauskas,LT,83,1998,ma.mundial;Csaba Toth,HU,81,1998,ma.mundial;Artiom Livadari,MD,86,1997,ma.mundial*;Aaron Ortiz,US,84,1995,ma.mundial;Zhang Chengcheng,CN,81,1999,ma.mundial;Juan Antonio Hernandez,MX,78,1999
+@ 5
+Oleh Pryimachov,UA,86,1996,ma.mundial*;Jakub Klauda,CZ,83,1995,ma.mundial;Bugra Tugay Erdogan,TR,82,1994,ma.mundial
+== fullContact
+@ 0
+Pygy Sylabov,TM,85,2001,fc.mundial*;Sittichok Naksawad,TH,81,1999,fc.mundial;Do Van Thien Ngan,VN,79,2002,fc.mundial;Nurassyl Tilektessov,KZ,83,2002,fc.mundial;Mahammad Aliyev,AZ,79,2004,fc.mundial;Dinmukhamed Baimuratov,KZ,82,2002,fc.mundial;Yakub Alperen Kaysi,TR,80,2003;Kieran Jones,GB,78,2000;Danylo Strilets,UA,78,2003;Fabrice Bauluck,MU,86,1985,fc.open*;Istvan Szaka,HU,77,2001;Vladyslav Dehtiarenko,UA,76,2002
+@ 1
+Edgars Skrivers,AE,84,1997,fc.mundial*;Musa Merziyev,KZ,83,2001,fc.mundial;Gary Mc Donnell,IE,80,2000,fc.mundial;Vugar Mamedov,AZ,81,1998,fc.mundial;Oleksandr Drozd,UA,83,2002,fc.mundial;Mohammed Hasan Makki,IQ,80,2000,fc.mundial;Damian Roll,PL,79,1999;Safiolloh Sharipov,TJ,78,2003;Lukasz Sosnowski,PL,80,1999;Aaron Kinsley,GB,76,2001;Alessandro Panzironi,IT,75,2001;Lazizbek Begmatov,UZ,77,2002
+@ 2
+Batyrkhan Kuandykov,KZ,85,2000,fc.mundial*;Jaime Lizana,ES,83,1996,fc.mundial;Eugen Ill,DE,80,1999,fc.mundial;Fahriddin Eminov,UZ,80,2001,fc.mundial;Maxat Ussip,KZ,82,2001,fc.mundial;Cetin Karapinar,TR,79,2001,fc.mundial;Saleh Subuh,JO,78,2000;Niko Bilandzic,HR,77,2002;Robert Rezo,HR,77,2002;Andreas Jorgensen,DK,76,2001;Adrian Koszalka,PL,76,2000
+@ 3
+Yero Ndiaye,DE,84,1997,fc.mundial;Aidaruly Margulan,KZ,82,2001,fc.mundial;Romann Laroudie,FR,81,1999,fc.mundial;Matias Adriel Garcia,AR,79,1998,fc.mundial;Tymur Brykov,UA,85,1999,fc.mundial*;Veljko Micovic,RS,81,2000,fc.mundial;Nejat Derin,TR,79,2000;Ganza Timur,KZ,79,2001;Mihailo Rankovic,ME,76,2002;Alfredo Pacher,AR,75,1997
+@ 4
+Artem Melnyk,UA,83,2000,fc.mundial*;Viljami Peltonen,FI,82,2000,fc.mundial;Othmane Slimi,MA,81,1996,fc.mundial;Luk Hanssen,DE,79,1999,fc.mundial;Surat Garayev,AZ,85,1998,fc.mundial;Toni Catipovic,HR,83,1994,fc.mundial;Oleksandr Ksenzov,UA,80,2000;Nurbek Valizhonov,KG,79,2000
+@ 5
+Khasankhon Baratov,UZ,85,2000,fc.mundial*;Fazliddin Safarov,KZ,82,2000,fc.mundial;Ivan Tkachenko,UA,80,1999,fc.mundial;Mikael Golubovic,HR,79,2001,fc.mundial;Ahmed Krnjic,BA,77,1992
+== soloSumision
+@ 0
+Owen Jones,GB,88,2002,ss.polar*;Junny Ocasio,US,82,1993,ss.sotano;Ashley Williams,GB,85,1989,ss.polar;Frank Rosenthal,US,82,2002,ss.sotano;Jeff Real,US,79,1994
+@ 1
+Ben Eddy,US,82,1993,ss.sotano;Jeremy Skinner,AU,83,2000;Ross Nicholls,GB,80,1987,ss.polar;Jed Hue,GB,78,1998;Bradley Hill,GB,79,1996,ss.polar;Gabriel Daffron,US,81,1996,ss.sotano;Adam Benayoun,FR,79,1999
+@ 2
+Hunter Colvin,US,79,1997;Tommy Yip,GB,79,1998,ss.polar;Dan Strauss,GB,80,1990;Freddie Vosgrone,GB,78,1991,ss.polar;Kieran Kichuk,CA,82,1998
+@ 3
+Kyle Boehm,US,83,1993,ss.sotano;Ben Dyson,GB,77,1992;Perttu Tepponen,FI,81,1991,ss.polar
+@ 4
+Haisam Rida,GH,86,1996,ss.invitacional*;Kyle Chambers,AU,79,1994;John Hansen,US,82,1998,ss.sotano;Arya Esfandmaz,IR,78,1992
+== combateDeSuelo
+@ 1
+Jorge Santos,US,75,1996;Nathan Orchard,US,81,1990,cj.mundial;Elijah Carlton,US,80,1999,cj.mundial;Kody Steele,US,84,1995,cj.mundial
+@ 2
+Austin Baker,US,78,1994;Jon Blank,US,81,1988,cj.mundial;Warren Brooks,US,78,1992
+@ 3
+Kevin Berbrich,US,77,1987;Rob Bernadino,US,76,1994
