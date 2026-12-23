@@ -14,6 +14,8 @@ import 'narrativa.dart';
 import 'traduccion/traducir.dart';
 import 'premios.dart';
 import 'shop.dart';
+import 'disciplinas.dart';
+import 'voz_de_deporte.dart';
 
 enum Tactic { balanced, seekKnockout, takedownHeavy, keepDistance }
 enum FightState { standing, clinch, groundGuard, groundSideControl, groundMount, groundBack }
@@ -549,6 +551,18 @@ class FightEngine {
   /// Va siempre con [boxeo].
   bool kick = false;
 
+  /// Qué deporte es (lib/disciplinas.dart), si no es MMA: de aquí salen las
+  /// frases, las faltas y con qué se puede acabar.
+  Deporte? deporte;
+  Deporte? get _suyo => deporte ?? (boxeo ? (kick ? Deporte.kickboxing : Deporte.boxeo) : null);
+
+  /// Quien lo cuenta con las palabras de su deporte; null, MMA. El narrador del
+  /// minuto usa la misma, para no repetir la frase que acaba de decir el motor.
+  late final VozDeDeporte? voz = switch (_suyo) {
+    final Deporte d => VozDeDeporte(d, Random(rng.nextInt(1 << 30))),
+    null => null,
+  };
+
   /// Solo puños: el boxeo de verdad, no el kickboxing.
   bool get _soloPunos => boxeo && !kick;
 
@@ -562,6 +576,12 @@ class FightEngine {
   /// asalto es de dos minutos.
   int? minutosPropios;
   double? guantesPropios;
+
+  /// El lethwei de siempre (lib/disciplinas.dart): nadie puntúa. Si los dos
+  /// acaban de pie, empate; y una vez por combate, quien no llega a la cuenta
+  /// puede pedir dos minutos y seguir (en el último asalto, no).
+  bool sinJueces = false;
+  bool _pidioTiempoA = false, _pidioTiempoB = false;
 
   /// Lo que pega un golpe con guantes de boxeo frente a los de MMA.
   double get _guantes => guantesPropios ?? (kick ? 0.6 : (boxeo ? 0.5 : 1.0));
@@ -610,9 +630,11 @@ class FightEngine {
       if (firma != null && punos.contains(firma) && rng.nextInt(100) < 45) return firma;
       return punos[rng.nextInt(punos.length)];
     }
+    // En kickboxing no hay codos.
+    bool vale(ArmaDeFinal a) => voz?.tiene('ko.${a.name}') ?? true;
     final ArmaDeFinal? firma = firmaDe(f);
-    if (firma != null && firma.esDePie && rng.nextInt(100) < 45) return firma;
-    final List<(ArmaDeFinal, int)> pesos = switch (f.fightingStyle) {
+    if (firma != null && firma.esDePie && vale(firma) && rng.nextInt(100) < 45) return firma;
+    final List<(ArmaDeFinal, int)> todas = switch (f.fightingStyle) {
       FightingStyle.kickboxer => const [
           (ArmaDeFinal.patadaAlta, 30), (ArmaDeFinal.cruzado, 20), (ArmaDeFinal.rodilla, 15),
           (ArmaDeFinal.gancho, 15), (ArmaDeFinal.codo, 10), (ArmaDeFinal.uppercut, 10),
@@ -630,6 +652,7 @@ class FightEngine {
           (ArmaDeFinal.uppercut, 12), (ArmaDeFinal.rodilla, 12), (ArmaDeFinal.codo, 11),
         ],
     };
+    final List<(ArmaDeFinal, int)> pesos = [for (final p in todas) if (vale(p.$1)) p];
     int tirada = rng.nextInt(pesos.fold(0, (a, p) => a + p.$2));
     for (final (arma, peso) in pesos) {
       if (tirada < peso) return arma;
@@ -984,7 +1007,9 @@ class FightEngine {
     }
 
     if (rng.nextInt(100) < 10) {
-      if (roundDamageA + roundDamageB > 30) {
+      // Fuera del MMA, la grada la cuenta el narrador, con lo de su deporte.
+      if (voz != null) {
+      } else if (roundDamageA + roundDamageB > 30) {
         narrative += "\n${crowdCheers[rng.nextInt(crowdCheers.length)]}";
       } else if (currentState == FightState.clinch || isFightOnGround) {
         narrative += "\n${crowdBoos[rng.nextInt(crowdBoos.length)]}";
@@ -1531,10 +1556,7 @@ String _executeStriking(
         if (defender.currentBodyHealth <= 0) {
           fightWinner = attacker;
           armaDelFinal = ArmaDeFinal.higado;
-          if (boxeo) {
-            return "KO! ${attacker.name} hunde un gancho en el higado de ${defender.name}, que hinca la "
-                "rodilla y no llega a la cuenta. KO al cuerpo!";
-          }
+          if (_dice('ko.higado', attacker, defender) case final String f) return f;
           return "TKO! ${attacker.name} entierra su espinilla en el higado de "
               "${defender.name}. Se retuerce de dolor. TKO por golpe al cuerpo!";
         }
@@ -1548,6 +1570,7 @@ String _executeStriking(
         if (defender.currentLegHealth <= 0) {
           fightWinner = attacker;
           armaDelFinal = ArmaDeFinal.patadaBaja;
+          if (_dice('ko.patadaBaja', attacker, defender) case final String f) return f;
           return "TKO! ${attacker.name} conecta otra patada baja demoledora. "
               "La pierna de ${defender.name} cede. TKO por leg kicks!";
         }
@@ -1593,17 +1616,21 @@ String _executeStriking(
           if (attacker.currentHeadHealth <= 0) {
             attacker.currentHeadHealth = 0;
             fightWinner = defender;
-            armaDelFinal = ArmaDeFinal.cruzado;
+            // En muay thai y en lethwei, quien espera lo hace con el codo.
+            armaDelFinal = _suyo == Deporte.muayThai || _suyo == Deporte.lethwei ? ArmaDeFinal.codo : ArmaDeFinal.cruzado;
+            if (_dice('contrako', attacker, defender) case final String f) return f;
             return "KO! ${attacker.name} lanza un ataque y se come un contragolpe fulminante de "
                 "${defender.name}. CAE FULMINADO! KO!";
           }
 
+          if (_dice('contra', attacker, defender) case final String f) return f;
           return "${attacker.name} lanza un ataque predicible. ${defender.name} esquiva "
               "y conecta un contragolpe directo al rostro.";
         }
       }
 
-      final List<String> missEvents = _frases('miss')
+      if (_dice(attTactic == Tactic.keepDistance ? 'estudio' : 'falla', attacker, defender) case final String f) return f;
+      final List<String> missEvents = narrativa('miss')
           .map((f) => tf2(f, attacker.name, defender.name))
           .toList();
       if (attTactic == Tactic.keepDistance) {
@@ -1670,7 +1697,8 @@ String _executeStriking(
     if (aHasInitiative) { roundDamageA += damage; } else { roundDamageB += damage; }
 
     // El remate, con su frase: un hueco detrás de otro no se sabría partir al traducir.
-    return rng.nextBool()
+    final bool conCodo = _suyo == null || _suyo == Deporte.muayThai || _suyo == Deporte.lethwei;
+    return conCodo && rng.nextBool()
         ? "${attacker.name} abre un corte en la $cutLocation de ${defender.name}. $consequence El codazo fue perfecto."
         : "${attacker.name} abre un corte en la $cutLocation de ${defender.name}. $consequence El golpe rasgó la piel.";
   }
@@ -2164,46 +2192,48 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     // que en MMA, pero el conteo da aire.
     final bool noLlega = defender.currentHeadHealth <= 12 ||
         rng.nextInt(100) < (8 + hurt * 38 + sesgoArbitro - aguante);
+    if (noLlega && sinJueces && currentRound < maxRounds && !(deA ? _pidioTiempoA : _pidioTiempoB)) {
+      deA ? _pidioTiempoA = true : _pidioTiempoB = true;
+      defender.currentHeadHealth = min(100, max(24, defender.currentHeadHealth + 12));
+      currentState = FightState.standing;
+      isFightOnGround = false;
+      return _dice('tiempo', attacker, defender) ??
+          "A LA LONA! ${defender.name} no llega a la cuenta y su esquina pide los dos minutos. "
+              "Vuelve. Ya no hay otra.";
+    }
     if (noLlega) {
       fightWinner = attacker;
       armaDelFinal = _armaDePie(attacker);
-      return "KO! ${attacker.name} lo manda a la lona y ${defender.name} no llega a la cuenta de diez. KO!";
+      // La mitad de las veces se cuenta el golpe; la otra, la cuenta.
+      return (rng.nextBool() ? _dice('ko.${armaDelFinal!.name}', attacker, defender) : null) ??
+          _dice('nollega', attacker, defender) ??
+          "KO! ${attacker.name} lo manda a la lona y ${defender.name} no llega a la cuenta de diez. KO!";
     }
     if (caidas >= 3) {
       fightWinner = attacker;
       armaDelFinal = _armaDePie(attacker);
-      return "TKO! Tercera caida de ${defender.name} en el asalto: el arbitro detiene la pelea. TKO!";
+      return _dice('tercera', attacker, defender) ??
+          "TKO! Tercera caida de ${defender.name} en el asalto: el arbitro detiene la pelea. TKO!";
     }
     // Los ocho segundos de la cuenta protectora devuelven algo de aire.
     defender.currentHeadHealth = min(100, defender.currentHeadHealth + 4);
     currentState = FightState.standing;
     isFightOnGround = false;
-    return "A LA LONA! ${attacker.name} tumba a ${defender.name}, que se levanta a la cuenta de ocho. "
+    return _dice('cae', attacker, defender) ??
+        "A LA LONA! ${attacker.name} tumba a ${defender.name}, que se levanta a la cuenta de ocho. "
         "Sigue la pelea.";
   }
 
-  /// Las frases de [clave]; en boxeo, solo las de puños. Las frases van en
-  /// paralelo en los tres idiomas: se filtran mirando la versión en español.
-  List<String> _frases(String clave) {
-    final List<String> todas = narrativa(clave);
-    if (!_soloPunos) return todas;
-    final List<String> es = narrativaIdioma('es', clave);
-    if (es.length != todas.length) return todas;
-    final List<String> deBoxeo = [
-      for (int i = 0; i < es.length; i++)
-        if (!_kNoEsBoxeo.hasMatch(es[i].toLowerCase())) todas[i],
-    ];
-    return deBoxeo.isEmpty ? todas : deBoxeo;
-  }
-
-  static final RegExp _kNoEsBoxeo =
-      RegExp(r'patada|kick|codo|codazo|rodill|espinilla|tibia|jaula|reja|octógono|derrib|lucha|suelo|pisot|clinch|muay|pierna');
+  /// Lo que dice su deporte de esto (lib/voz_de_deporte.dart); null en MMA, que
+  /// tiene lo suyo en narrativa.dart.
+  String? _dice(String clave, Fighter at, Fighter def) => voz?.di(clave, [at.name, def.name]);
 
   String _getHeadStrikeSentence(String at, String def, int strikes) {
-    final List<String> singles = _frases('headSingle')
+    if (voz?.di(strikes == 1 ? 'cabeza' : 'combo', [at, def]) case final String f) return f;
+    final List<String> singles = narrativa('headSingle')
         .map((f) => tf2(f, at, def))
         .toList();
-    final List<String> combos = _frases('combo')
+    final List<String> combos = narrativa('combo')
         .map((f) => tf2(f, at, def))
         .toList();
     return strikes == 1
@@ -2212,13 +2242,15 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
   }
 
   String _getBodyStrikeSentence(String at, String def, int strikes) {
-    final List<String> body = _frases('bodyStrike')
+    if (voz?.di('cuerpo', [at, def]) case final String f) return f;
+    final List<String> body = narrativa('bodyStrike')
         .map((f) => tf2(f, at, def))
         .toList();
     return body[rng.nextInt(body.length)];
   }
 
   String _getLegStrikeSentence(String at, String def) {
+    if (voz?.di('piernas', [at, def]) case final String f) return f;
     final List<String> legs = narrativa('legKick')
         .map((f) => tf2(f, at, def))
         .toList();
@@ -2230,25 +2262,20 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
   /// idiomas, así que el arma se lee de la versión en español.
   String _fraseDeKO(Fighter atacante, Fighter defensor) {
     final ArmaDeFinal arma = _armaDePie(atacante);
+    if (_dice('ko.${arma.name}', atacante, defensor) case final String f) {
+      armaDelFinal = arma;
+      return f;
+    }
     final List<String> kos = narrativa('ko');
     final List<String> es = narrativaIdioma('es', 'ko');
-    // En boxeo, solo las de puños.
-    bool vale(int i) => !_soloPunos || !_kNoEsBoxeo.hasMatch(es[i].toLowerCase());
     final List<int> conEsa = [
       if (es.length == kos.length)
         for (int i = 0; i < es.length; i++)
-          if (armaDeLaFrase(es[i]) == arma && vale(i)) i,
-    ];
-    final List<int> validas = [
-      if (es.length == kos.length)
-        for (int i = 0; i < es.length; i++)
-          if (vale(i)) i,
+          if (armaDeLaFrase(es[i]) == arma) i,
     ];
     final int i = conEsa.isNotEmpty
         ? conEsa[rng.nextInt(conEsa.length)]
-        : validas.isNotEmpty
-            ? validas[rng.nextInt(validas.length)]
-            : rng.nextInt(kos.length);
+        : rng.nextInt(kos.length);
     armaDelFinal = conEsa.isEmpty && es.length == kos.length ? armaDeLaFrase(es[i]) : arma;
     return tf2(kos[i], atacante.name, defensor.name);
   }
@@ -2553,8 +2580,10 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
       }
     }
 
-    final (bool? ganaA, String decisionType) =
-        Veredicto(judgesForA, judgesForB, judgesDraw).leer(tecnica: tecnica);
+    // A la manera de siempre no hay jueces: nadie cayó, nadie gana.
+    final (bool? ganaA, String decisionType) = sinJueces
+        ? (null, 'Empate: los dos de pie')
+        : Veredicto(judgesForA, judgesForB, judgesDraw).leer(tecnica: tecnica);
     fightWinner = ganaA == null ? null : (ganaA ? fighterA : fighterB);
     _ganaAOficial = ganaA;
     _votoDeLaPrensa();
@@ -2605,8 +2634,22 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
 
   static const double _faltaBase = 0.012;
 
+  /// Las faltas de cada deporte de ring, de la más a la menos corriente. Con
+  /// guantes no hay dedo en el ojo, y en ninguno hay jaula. En lethwei el
+  /// cabezazo vale; en muay thai, el codo y el agarre.
+  static const Map<Deporte, List<TipoFalta>> kFaltasDeRing = {
+    Deporte.boxeo: [TipoFalta.agarrar, TipoFalta.golpeBajo, TipoFalta.cabezazo, TipoFalta.nuca],
+    Deporte.sinGuantes: [TipoFalta.golpeBajo, TipoFalta.cabezazo, TipoFalta.dedoEnOjo, TipoFalta.nuca],
+    Deporte.kickboxing: [TipoFalta.agarrar, TipoFalta.golpeBajo, TipoFalta.codoIlegal, TipoFalta.nuca],
+    Deporte.muayThai: [TipoFalta.golpeBajo, TipoFalta.agarrarCuerdas, TipoFalta.cabezazo],
+    Deporte.lethwei: [TipoFalta.golpeBajo, TipoFalta.agarrarCuerdas, TipoFalta.nuca],
+  };
+
   TipoFalta _tipoDeFalta() {
     final int d = rng.nextInt(100);
+    if (kFaltasDeRing[_suyo] case final List<TipoFalta> l) {
+      return l[d < 42 ? 0 : d < 72 ? 1 : d < 90 ? min(2, l.length - 1) : l.length - 1];
+    }
     return switch (currentState) {
       FightState.standing =>
         d < 55 ? TipoFalta.dedoEnOjo : (d < 90 ? TipoFalta.golpeBajo : TipoFalta.nuca),

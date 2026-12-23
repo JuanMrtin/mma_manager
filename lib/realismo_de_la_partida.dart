@@ -123,9 +123,10 @@ extension RealismoDeLaPartida on Manager {
   /// El plan que propone tu esquina. Un buen entrenador acierta más.
   PlanDePelea? get planDeTuEsquina {
     final sf = scheduledFight;
-    if (sf == null || sf.isKotsFight || sf.boxeo || sf.kick) return null;
-    final List<PlanDePelea> orden = [...PlanDePelea.values]
-      ..sort((a, b) => acierto(b, sf.opponent).compareTo(acierto(a, sf.opponent)));
+    if (sf == null || sf.isKotsFight || (sf.deOtroDeporte ? sf.atleta == 0 : sf.boxeo || sf.kick)) return null;
+    final bool dePie = sf.deOtroDeporte;
+    final List<PlanDePelea> orden = [...dePie ? kPlanesDePie : kPlanesDeJaula]
+      ..sort((a, b) => acierto(b, sf.opponent, dePie: dePie).compareTo(acierto(a, sf.opponent, dePie: dePie)));
     final double sabe = entrenadorPrincipal?.ensena.toDouble() ?? 45;
     final int tirada = (idDe(sf.opponent) * 7919 + sf.targetYear * 12 + sf.targetMonth) % 100;
     return tirada < sabe ? orden.first : orden[1 + tirada % (orden.length - 1)];

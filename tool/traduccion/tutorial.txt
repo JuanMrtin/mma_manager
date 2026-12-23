@@ -291,9 +291,9 @@ ES: Compara a tu pupilo con su rival antes de empezar. Todavía puedes volver at
 EN: Compare your fighter with the opponent before it starts. You can still go back.
 PT: Compare o seu pupilo com o rival antes de começar. Ainda dá para voltar.
 
-ES: Cuando suene ya no hay vuelta atrás: salir de la jaula cuenta como derrota.
-EN: Once it rings there's no way back: leaving the cage counts as a loss.
-PT: Quando tocar não tem volta: sair da jaula conta como derrota.
+ES: Cuando suene ya no hay vuelta atrás: irte a mitad cuenta como derrota.
+EN: Once it rings there is no turning back: leaving halfway counts as a loss.
+PT: Quando soar não tem mais volta: sair no meio conta como derrota.
 
 ES: Pulsa QUE SUENE LA CAMPANA
 EN: Press RING THE BELL
@@ -1067,9 +1067,9 @@ ES: Fallas
 EN: Miss
 PT: Não bate
 
-ES: En la jaula, ya rehidratados
-EN: In the cage, rehydrated
-PT: Na jaula, já reidratados
+ES: Esa noche, ya rehidratados
+EN: On the night, rehydrated
+PT: Na noite, já reidratados
 
 ES: Elige cómo dar el peso y sube a la báscula
 EN: Choose how to make weight and step on the scale

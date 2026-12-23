@@ -8,6 +8,7 @@ portugués) y escribe:
   - lib/prensa_banco.dart    (kBancoPrensa)
   - lib/videos_banco.dart    (kBancoVideos: la app Tubo, MMARC en redes y prensa)
   - lib/narrador_banco.dart  (kBancoNarrador: lo que pasa dentro de cada minuto de la pelea)
+  - lib/deportes_banco.dart  (kBancoDeportes: lo que se cuenta en cada deporte, de `deportes/*.txt`)
   - tool/traduccion/bancos.txt (los bloques ES/EN/PT)
 Después hay que correr `python tool/traduccion/generar.py`.
 """
@@ -23,6 +24,7 @@ import prensa  # noqa: E402
 import interfaz  # noqa: E402
 import videos  # noqa: E402
 import narrador  # noqa: E402
+import deportes  # noqa: E402
 
 
 HUECO = __import__('re').compile(r'\{(\d+)\}')
@@ -115,8 +117,11 @@ def main():
     n = CABECERA + banco_dart('kBancoNarrador', narrador.B) + ['']
     open(os.path.join(RAIZ, 'lib', 'narrador_banco.dart'), 'w', encoding='utf-8', newline='\n').write('\n'.join(n))
 
+    d = CABECERA + banco_dart('kBancoDeportes', deportes.B) + ['']
+    open(os.path.join(RAIZ, 'lib', 'deportes_banco.dart'), 'w', encoding='utf-8', newline='\n').write('\n'.join(d))
+
     todas = []
-    for banco in (mensajes.B, prensa.B, videos.B, narrador.B):
+    for banco in (mensajes.B, prensa.B, videos.B, narrador.B, deportes.B):
         for frases in banco.values():
             todas += frases
     for lista in mensajes.O.values():
@@ -138,6 +143,7 @@ def main():
     print(f'prensa: {len(prensa.B)} bancos, {n_p} frases')
     print(f'vídeos: {len(videos.B)} bancos, {sum(len(x) for x in videos.B.values())} frases')
     print(f'narrador: {len(narrador.B)} bancos, {sum(len(x) for x in narrador.B.values())} frases')
+    print(f'deportes: {len(deportes.B)} bancos, {sum(len(x) for x in deportes.B.values())} frases')
     print(f'traducciones: {len(vistas)}')
 
 

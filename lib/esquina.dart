@@ -22,6 +22,9 @@
 // Sin interfaz (test/esquina_test.dart).
 import 'dart:math';
 
+import 'disciplinas.dart';
+import 'voz_de_deporte.dart';
+
 enum ConsejoDeEsquina { respira, presion, cuidado, ajuste }
 
 String nombreDelConsejo(ConsejoDeEsquina c) => switch (c) {
@@ -39,9 +42,11 @@ String descripcionDelConsejo(ConsejoDeEsquina c) => switch (c) {
     };
 
 /// Lo que se oye en la esquina, para la narración. [distintaDe]: la que
-/// acaba de decir la otra esquina, para no repetirla.
-String fraseDelConsejo(ConsejoDeEsquina c, Random rng, {String? distintaDe, bool boxeo = false}) {
-  final List<String> todas = switch (c) {
+/// acaba de decir la otra esquina, para no repetirla. [deporte]: el de la noche,
+/// si no es MMA, que habla de lo suyo. [aFavor]: los asaltos que se llevan de
+/// ventaja (negativo, de menos); null antes de empezar, que nadie va ganando.
+String fraseDelConsejo(ConsejoDeEsquina c, Random rng, {String? distintaDe, Deporte? deporte, int? aFavor}) {
+  final List<String> todas = deporte != null ? VozDeDeporte.frases(deporte, 'esq.${c.name}') : switch (c) {
     ConsejoDeEsquina.respira => const [
         'Respira. Por la nariz. Vuelve a tu distancia.',
         'Tranquilo, recupera. Este asalto, con cabeza.',
@@ -63,12 +68,18 @@ String fraseDelConsejo(ConsejoDeEsquina c, Random rng, {String? distintaDe, bool
         'Su patada viene siempre después del jab. Cuéntalo.',
       ],
   };
-  // En una noche de boxeo no hay patadas ni reja.
-  final List<String> deBoxeo = [for (final f in todas) if (!f.contains('patada') && !f.contains('reja')) f];
-  final List<String> frases = boxeo && deBoxeo.isNotEmpty ? deBoxeo : todas;
+  // Nadie va por delante antes de empezar, ni por detrás quien va ganando.
+  final List<String> ciertas = [
+    for (final f in todas)
+      if (!(_vaGanando.hasMatch(f) && (aFavor ?? 0) <= 0) && !(_vaPerdiendo.hasMatch(f) && (aFavor ?? 0) >= 0)) f,
+  ];
+  final List<String> frases = ciertas.isEmpty ? todas : ciertas;
   final int i = rng.nextInt(frases.length);
   return frases[i] == distintaDe ? frases[(i + 1) % frases.length] : frases[i];
 }
+
+final RegExp _vaGanando = RegExp(r'por delante|Lo tienes|Lo llevas|Vas ganando|Ya está ganada');
+final RegExp _vaPerdiendo = RegExp(r'por detrás|no te favorecen|Necesitas el final|Solo queda esto');
 
 /// La calidad de una esquina, de 0 a 1, por lo que cura y recupera.
 double calidadDeEsquina(int cura, int aguante) => ((cura + aguante) / 60).clamp(0.0, 1.0);

@@ -52,7 +52,7 @@ void main() {
     final p = _real();
     final reales = {for (final f in p.peleadores) f.nombre!};
     expect(nombres.where(reales.contains), isEmpty, reason: 'ni un nombre real en el juego');
-    final atletas = {for (final l in kAtletasDeSalida.values) for (final a in l) a.split('|').first};
+    final atletas = {for (final l in [...kAtletasDeSalida.values, ...kLeyendasDeDeportes.values]) for (final a in l) a.split('|').first};
     expect(atletas.where(reales.contains), isEmpty, reason: 'ni un nombre real en los otros deportes');
     expect({for (final f in p.peleadores) f.id}, {...nombres, ...atletas}, reason: 'el paquete cubre a todos');
     expect(reales.length, p.peleadores.length, reason: 'sin reales repetidos');

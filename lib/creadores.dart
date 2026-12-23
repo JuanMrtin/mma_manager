@@ -231,13 +231,16 @@ const Map<String, String> _kHandlesDeAntes = {
   '@crismontero_analiza': 'sinlimites',
 };
 
+/// Cada creador por su @ en minúsculas. Hecho una vez: se pregunta miles de
+/// veces por avance.
+final Map<String, Creador> _porHandle = {for (final c in kCreadores.reversed) c.handleX.toLowerCase(): c};
+
 /// Quién escribe una publicación de las redes, por su @ o por su nombre (el
 /// aficionado lleva una @ hecha de su nombre).
 Creador? creadorDeCuenta(String autor, String handle) {
   final String h = handle.toLowerCase();
-  for (final c in kCreadores) {
-    if (c.handleX.toLowerCase() == h) return c;
-  }
+  final Creador? suyo = _porHandle[h];
+  if (suyo != null) return suyo;
   final String? antes = _kHandlesDeAntes[h];
   if (antes != null) return creadorDe(antes);
   for (final c in kCreadores) {

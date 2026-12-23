@@ -87,6 +87,7 @@ void main() {
 
   test('la pared del gimnasio: tus cinturones y los de tu gente', () {
     final m = _pro();
+    m.companeros.clear(); // a veces ya entrena un campeón contigo
     expect(m.paredDelGimnasio, isEmpty);
     m.currentFighter.history.insert(
         0, FightRecord(opponentName: 'X', result: 'W', method: 'DEC', round: 5, leagueName: 'AFL', porTitulo: true));

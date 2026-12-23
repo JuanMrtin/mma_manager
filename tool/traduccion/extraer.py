@@ -26,7 +26,9 @@ LIB = os.path.join(RAIZ, 'lib')
 EXCLUIR = {
     'fighter_database.dart', 'atletas_banco.dart', 'app_lang.dart', 'eventos_texto.dart', 'narrativa.dart', 'name_pools.dart',
     'es_en.dart', 'es_pt.dart', 'traducir.dart', 'tx.dart', 'nombres_abril.dart', 'prensa_claves.dart',
-    'prospectos.dart', 'cercanos_nombres.dart',
+    'prospectos.dart', 'cercanos_nombres.dart', 'continentes.dart',
+    # Las palabras de cada deporte: patrones para vigilar, no texto.
+    'voz_de_deporte.dart',
     # Los luchadores en 3D: solo nombres de clips (en inglés, de Mixamo) y
     # avisos de depuración; nada se ve en pantalla.
     'resumen_3d.dart',
@@ -170,6 +172,9 @@ def es_visible(linea):
     """Si una línea de plantilla parece texto para el jugador."""
     t = linea.strip()
     if not t or not LETRA.search(t):
+        return False
+    # Claves («judo|un uchi-mata») y patrones («Lo tienes|Vas ganando»): no se enseñan.
+    if re.search(r'\S\|\S', t):
         return False
     sin_huecos = re.sub(r'\{\d+\}', '', t)
     if len(LETRA.findall(sin_huecos)) < 2:

@@ -35,6 +35,7 @@ import 'deportes_de_la_partida.dart' show DeportesDeLaPartida;
 import 'grappling.dart';
 import 'huevos.dart' show Apodo;
 import 'peso.dart' show esPesoPesado, kg, pct1;
+import 'vivir_del_deporte.dart' show VivirDelDeporte;
 
 /// Devuelve null si el evento no encaja con la situación actual.
 typedef EventBuilder = RandomEvent? Function(Manager m, Random rng);
@@ -701,6 +702,12 @@ String _familia(String id) {
 /// aplicable que no haya salido hace poco; solo si no queda ninguno repite.
 /// Ninguno que pueda lesionar sale en un avance de descanso: si el jugador ha
 /// elegido descansar, no se le puede lesionar.
+/// Las que le pasan a cualquiera que compita, sea en la jaula o no.
+const Set<String> _kDeCualquiera = {
+  'vacaciones', 'clasesParticulares', 'fisioRecuperacion', 'fotosMarcaLocal', 'cartaHacienda', 'cocheAveriado', 'bodaAmigo', 'familiaDeVisita', 'charlaColegio', 'ninoHospital',
+  'documentalLocal', 'nuevaNutricionista', 'clinicaInfantil',
+};
+
 RandomEvent buildRandomEvent(Manager m, Random rng) {
   final orden = List<_Plantilla>.from(_kCatalogo)..shuffle(rng);
   // Huevo de Pascua: con el apodo "The Notorious" la polémica te busca a ti.
@@ -714,6 +721,7 @@ RandomEvent buildRandomEvent(Manager m, Random rng) {
   final recientes = {for (final id in m.eventosRecientes) _familia(id)};
   for (final repetir in [false, true]) {
     for (final p in orden) {
+      if (m.viveDeOtroDeporte && !_kDeCualquiera.contains(p.id)) continue;
       if (!repetir && recientes.contains(_familia(p.id))) continue;
       if (p.riesgo && m.descansando) continue;
       final ev = p.crear(m, rng);

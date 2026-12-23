@@ -10,6 +10,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/app_prefs.dart';
+import 'package:mma_manager/disciplinas.dart';
 import 'package:mma_manager/firma.dart';
 import 'package:mma_manager/momentos.dart';
 import 'package:mma_manager/theme/app_theme.dart';
@@ -51,7 +52,7 @@ Future<void> _foto(WidgetTester t, String nombre) async {
 }
 
 Future<void> _montar(WidgetTester t,
-    {bool sinAnimar = false, List<MomentoClave> momentos = _momentos, bool empate = false, ArmaDeFinal? arma}) async {
+    {bool sinAnimar = false, List<MomentoClave> momentos = _momentos, bool empate = false, ArmaDeFinal? arma, bool soloPunos = false}) async {
   t.view.physicalSize = const Size(360 * 3, 640 * 3);
   t.view.devicePixelRatio = 3;
   addTearDown(t.view.reset);
@@ -63,7 +64,7 @@ Future<void> _montar(WidgetTester t,
       child: MediaQuery(data: MediaQuery.of(c).copyWith(disableAnimations: sinAnimar), child: hijo!),
     ),
     home: ResumenAnimado(
-        momentos: momentos, yo: 'Maximiliano Fernández', rival: 'Alex Pereira', empate: empate, arma: arma),
+        momentos: momentos, yo: 'Maximiliano Fernández', rival: 'Alex Pereira', empate: empate, arma: arma, soloPunos: soloPunos),
   ));
 }
 
@@ -104,6 +105,29 @@ void main() {
     expect(t.takeException(), isNull);
     expect(find.text('KO en el asalto 3.'), findsOneWidget, reason: 'llega al final');
     expect(find.text('CERRAR'), findsOneWidget);
+  });
+
+  // En los deportes de ring, con su ring: ni jaula ni guantillas.
+  testWidgets('en el ring: boxeo, muay thai y lethwei', (t) async {
+    addTearDown(() => ResumenAnimado.lugar = LugarDelVideo.jaula);
+    for (final (d, m, arma) in [
+      (Deporte.boxeo, const MomentoClave(1, 'Caída', 1, tipo: TipoDeMomento.caida), null),
+      (Deporte.boxeo, const MomentoClave(2, 'Intercambio', -1, tipo: TipoDeMomento.paliza), null),
+      (Deporte.muayThai, const MomentoClave(3, 'KO', 1, tipo: TipoDeMomento.ko), ArmaDeFinal.patadaAlta),
+      (Deporte.muayThai, const MomentoClave(2, 'Patadas', 1, tipo: TipoDeMomento.patadas), null),
+      (Deporte.lethwei, const MomentoClave(3, 'KO', -1, tipo: TipoDeMomento.ko), ArmaDeFinal.codo),
+      (Deporte.sinGuantes, const MomentoClave(1, 'KO', 1, tipo: TipoDeMomento.ko), ArmaDeFinal.higado),
+    ]) {
+      ResumenAnimado.lugar = LugarDelVideo.de(d);
+      final bool punos = !disciplina(d).ring!.patadas;
+      await _montar(t, momentos: [m], arma: arma, soloPunos: punos);
+      final int ms = ResumenAnimado.duracionDe(m.tipo, arma: arma, soloPunos: punos).inMilliseconds;
+      await t.pump(Duration(milliseconds: (ms * ResumenAnimado.instanteFuerte(m.tipo, arma: arma, soloPunos: punos)).round()));
+      await _foto(t, 'ring_${d.name}_${m.tipo.name}');
+      await t.pump(Duration(milliseconds: ms));
+      expect(t.takeException(), isNull, reason: d.name);
+      await t.pumpWidget(const SizedBox());
+    }
   });
 
   // En un móvil que no llega a pintar el vídeo a 60, va a 30 fijos: un

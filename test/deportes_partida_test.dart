@@ -134,12 +134,12 @@ void main() {
       _hastaLaNoche(m);
       final int mma = m.currentFighter.wins + m.currentFighter.losses, antes = m.money;
       final r = m.pelearBoxeo(rng: Random(4));
+      final q = m.loQueQueda(_org('bx.plata'), p.bolsa + (r.gano ? p.prima : 0));
       m.resolverBoxeo(r);
       final c = m.fichaDe(Deporte.boxeo).combates;
       expect(c, hasLength(1));
       expect(m.scheduledFight, isNull);
       expect(m.currentFighter.wins + m.currentFighter.losses, mma, reason: 'no toca el récord de MMA');
-      final q = m.loQueQueda(Deporte.boxeo, p.bolsa + (r.gano ? p.prima : 0));
       expect(c.single.cobro, q.neto);
       // Lo demás que mueve el dinero ese avance es pequeño.
       expect((m.money - antes - q.neto).abs(), lessThan(3000));

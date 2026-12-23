@@ -7,7 +7,6 @@ extension _Marco on _HomeScreenState {
   Widget _barraSuperior() {
     final m = widget.manager;
     final skin = AppTheme.skin;
-    final liga = m.ligaDelJugador;
     // Con el selector de rol, la fecha va corta y en dos líneas ("4 abr" y el
     // año): a 360 no cabían a la vez "ENTRENADOR" y "Día 4, Mes 4 / 2026".
     final bool conSelector = m.entrenando || rolesDe(m).length > 1;
@@ -35,7 +34,7 @@ extension _Marco on _HomeScreenState {
                 flex: 3,
                 child: m.entrenando
                     ? ChipDeRol(manager: m, actual: Rol.gimnasio, texto: 'Entrenador', alElegir: _irAlRol)
-                    : ChipDeRol(manager: m, actual: Rol.peleador, texto: liga?.siglas ?? 'LIBRE', alElegir: _irAlRol),
+                    : ChipDeRol(manager: m, actual: Rol.peleador, texto: _rotulo(m), alElegir: _irAlRol),
               ),
               const SizedBox(width: 10),
               Flexible(flex: 2, child: _fechaCorta(m)),
@@ -43,7 +42,7 @@ extension _Marco on _HomeScreenState {
           )
         else ...[
           RotuloInclinado(
-            child: Tx(liga?.siglas ?? 'LIBRE', style: AppTheme.display(size: 14, color: skin.onPrimary, spacing: 0.8)),
+            child: Tx(_rotulo(m), style: AppTheme.display(size: 14, color: skin.onPrimary, spacing: 0.8)),
           ),
           const SizedBox(width: 10),
         ],
@@ -89,6 +88,9 @@ extension _Marco on _HomeScreenState {
     );
   }
 
+  /// Para quién peleas; viviendo de otro deporte, cuál.
+  String _rotulo(Manager m) => _miDeporte == null ? m.ligaDelJugador?.siglas ?? 'LIBRE' : rotuloDeDeporte(_miDeporte!);
+
   /// "4 abr" y el año debajo, para la barra con el selector de rol.
   Widget _fechaCorta(Manager m) {
     const List<String> meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -123,7 +125,7 @@ extension _Marco on _HomeScreenState {
                 alSalirAlMenu: _autoSave)))
         .then((_) {
       _recarga(() {});
-      _autoSave();
+      guardarAlAcabarDeCerrar(_autoSave);
     });
   }
 
@@ -132,9 +134,9 @@ extension _Marco on _HomeScreenState {
     Navigator.of(context)
         .push(MaterialPageRoute(
             builder: (_) => TiendaScreen(manager: widget.manager, alUsar: () => _recarga(() {}))))
-        .then((_) async {
+        .then((_) {
       _recarga(() {});
-      await _autoSave();
+      guardarAlAcabarDeCerrar(_autoSave);
     });
   }
 
@@ -160,7 +162,9 @@ extension _Marco on _HomeScreenState {
     final int pendientes = _pendientesMovil();
     final bool hayDecision = m.pendingEvent != null || m.currentOffer != null ||
         m.currentLeagueOffer != null || m.elEquipoTeEspera || m.pendingAgentOffer != null ||
-        m.pendingAgentRenewalOffer != null;
+        m.pendingAgentRenewalOffer != null ||
+        (_miDeporte != null && m.scheduledFight == null &&
+            m.losDeportes.abiertas.any((s) => s.propuesta != null || s.estado == EstadoDeSolicitud.prueba));
 
     return DecoratedBox(
       decoration: const BoxDecoration(

@@ -1,0 +1,346 @@
+// Cambiar de vida: de un deporte a la jaula, de la jaula a un deporte, y de uno a
+// otro. Quién te quiere y por qué, lo que se puede pedir antes de firmar y lo que
+// hay que dejar atrás para irte (test/universo_test.dart).
+//
+//   · Lo que vales y lo que vendes son dos cosas. Un campeón de lucha sin
+//     seguidores y un boxeador famoso que no sabe parar un derribo reciben
+//     ofertas distintas por motivos distintos.
+//   · Un gran nombre fuera no es un gran peleador dentro: se llega con lo que se
+//     llega (Manager.castigoPorVenirDeFuera).
+//   · Nadie se va con una fecha firmada ni con un contrato en exclusiva a medias.
+//     Se cumple, se espera o se paga.
+import 'dart:math';
+
+import 'memoria.dart';
+import 'deportes_de_la_partida.dart';
+import 'disciplinas.dart';
+import 'hitos.dart';
+import 'league.dart';
+import 'manager.dart';
+import 'archivo.dart';
+import 'consecuencias.dart';
+import 'fuera_de_casa.dart';
+import 'permisos.dart';
+import 'promotoras_de_la_partida.dart';
+import 'random_events.dart';
+import 'transferencias.dart';
+import 'tu_gente.dart';
+import 'universo.dart';
+import 'vivir_del_deporte.dart';
+
+/// Una puerta de la jaula a la que puedes llamar tú.
+class Puerta {
+  final League liga;
+  final int peleas, bolsa;
+  final String porque;
+  const Puerta(this.liga, this.peleas, this.bolsa, this.porque);
+  bool get amateur => bolsa == 0;
+}
+
+extension CambioDeDeporte on Manager {
+  // ── LO QUE VALES Y LO QUE VENDES ──────────────────────────────────────────
+
+  /// Lo que vale tu historial de fuera para quien ficha para la jaula (0-100).
+  int get valorDeportivo {
+    double mejor = 0;
+    for (final f in deportesTocados) {
+      double p = min(16, f.v * 1.6) + 4;
+      for (final t in f.titulos) {
+        final o = orgDeDeporte(t.org);
+        if (o == null || t.puesto > 3) continue;
+        final double q = const [22.0, 36.0, 58.0, 78.0, 96.0][o.nivel.index] * (t.puesto == 1 ? 1 : 0.82) + (t.juegos ? 8 : 0);
+        p = max(p, q);
+      }
+      if (f.racha <= -2) p -= 8;
+      mejor = max(mejor, p * (0.5 + pasaALaJaula(f.deporte) * 0.85));
+    }
+    // Quien no sabe quedarse de pie tiene un agujero que lo ve cualquiera.
+    if (max(currentFighter.takedownDefense, currentFighter.grappling) < 60) mejor *= 0.82;
+    // De lejos se le ve a uno mejor de joven.
+    return (mejor - max(0, currentFighter.age - 31) * 3).clamp(0, 100).round();
+  }
+
+  /// Lo que vendes, sepas pelear en una jaula o no (0-100).
+  int get valorComercial => (log(max(1, currentFighter.socialMediaFollowers) / 1500) / ln10 * 26).clamp(0, 100).round();
+
+  /// Lo que piensan los que fichan, en una frase.
+  String get comoTeVenDesdeLaJaula {
+    final int d = valorDeportivo, c = valorComercial;
+    if (d < 25 && c < 30) return 'Allí todavía no sabe nadie quién eres.';
+    if (c >= d + 20) return 'Les interesa tu nombre. De cómo pelearías, hablan menos.';
+    if (d >= c + 20) return 'Les interesa lo que sabes hacer. Entradas, de momento, no vendes.';
+    return 'Les gusta lo que haces y lo que llevas detrás.';
+  }
+
+  // ── LA JAULA TE LLAMA ─────────────────────────────────────────────────────
+
+  /// Las que te cogerían hoy, de menos a más.
+  List<League> _lasQueTeQuieren() {
+    final double v = max(valorDeportivo * 0.92, (valorDeportivo + valorComercial) / 2 + (valorComercial >= 70 ? 12 : 0));
+    return [
+      for (final l in availableLeagues)
+        if (l.prestige > 0 && l.acronym != 'DWC' && ligaActiva(l) && l.prestige <= v * 1.12 && l.prestige >= v * 0.55) l,
+    ]..sort((a, b) => a.prestige.compareTo(b.prestige));
+  }
+
+  void quizaTeQuiereLaJaula(Random r) {
+    final o = universo.oferta;
+    if (o != null) {
+      if (currentAbsWeek < o.hasta) return;
+      universo.oferta = null;
+      alBuzon(ligaPorClave(o.liga)?.siglas ?? o.liga, 'La oferta ha caducado. Han fichado a otro para ese hueco.', tipo: 'aviso');
+      return;
+    }
+    final Deporte? d = deportePrincipal;
+    if (!viveDeOtroDeporte || d == null || currentFighter.age < 19 || injuredWeeks > 0 || pendingEvent != null) return;
+    if (mesDeHoy - universo.ultimaOferta < 11 || currentFighter.age > 37) return;
+    final int v = max(valorDeportivo, valorComercial);
+    if (v < 34 || r.nextInt(1000) >= (25 + (v - 34) * 1.4) * (universo.jaulaDedicas > 0 ? 1.7 : 1)) return;
+    final l = _lasQueTeQuieren();
+    if (l.isEmpty) return;
+    laJaulaTeLlama(l[max(0, l.length - 1 - r.nextInt(min(3, l.length)))], r);
+  }
+
+  League? ligaPorClave(String clave) => availableLeagues.where((l) => l.acronym == clave).firstOrNull;
+
+  /// [l] pone una oferta encima de la mesa.
+  void laJaulaTeLlama(League l, Random r) {
+    final int c = valorComercial, v = valorDeportivo;
+    final int peleas = c > v + 20 ? 1 + r.nextInt(2) : 3 + r.nextInt(2);
+    final int bolsa = _aMano((l.basePurse * (0.85 + c / 55 + v / 200)).round());
+    universo
+      ..ultimaOferta = mesDeHoy
+      ..oferta = OfertaDeCambio(l.acronym, peleas: peleas, bolsa: bolsa, prima: c >= 45 ? _aMano(bolsa ~/ 2) : 0, deportivo: v, comercial: c, hasta: currentAbsWeek + 24);
+    final Deporte d = deportePrincipal ?? deDondeVienes(null) ?? Deporte.boxeo;
+    alBuzon(l.siglas, 'Quieren que pelees en la jaula. La oferta está en la app Deportes.', tipo: 'aviso');
+    traer(RandomEvent(
+      'Una llamada de la jaula',
+      '${l.name} te ha visto en ${disciplina(d).nombre.toLowerCase()}. $peleas ${peleas == 1 ? 'pelea' : 'peleas'}, ${enDolares(bolsa)} cada una.\n'
+          '${c > v + 20 ? '«La gente pagaría por verlo», dice el que llama. De si sabrías defenderte, no dice nada.' : '«Con seis meses de trabajo serías un problema para cualquiera», dice el que llama.'}',
+      'Decirles que os sentáis',
+      'Ahora no',
+      (m) => 'Quedáis en hablar. Tienes algo más de un mes para decidirte.\nLa oferta está en la app Deportes: se puede discutir punto por punto.',
+      (m) {
+        m.universo.oferta = null;
+        return 'Dan las gracias y cuelgan rápido.\nEsa noche vuelves al entrenamiento de siempre, y nadie te pregunta nada.';
+      },
+    ));
+  }
+
+  int _aMano(int n) => n >= 100000 ? (n / 5000).round() * 5000 : n >= 5000 ? (n / 500).round() * 500 : max(100, (n / 50).round() * 50);
+
+  List<PideAlCambiar> get loQuePuedesPedirAlCambiar {
+    final o = universo.oferta;
+    if (o == null) return const [];
+    final League? l = ligaPorClave(o.liga);
+    return [
+      for (final p in PideAlCambiar.values)
+        if (!o.pedido.contains(p) && (p != PideAlCambiar.menos || o.peleas > 1))
+          if (p != PideAlCambiar.libertad || (l != null && deportePrincipal != null && haceFaltaPermiso(exclusividadDe(l), grupoDe(deportePrincipal!)))) p,
+    ];
+  }
+
+  String pedirAlCambiar(PideAlCambiar p, {Random? rng}) {
+    final Random r = rng ?? azarDeHistorias;
+    final o = universo.oferta;
+    if (o == null || !loQuePuedesPedirAlCambiar.contains(p)) return '';
+    final League l = ligaPorClave(o.liga)!;
+    o.pedido.add(p);
+    final int cuesta = switch (p) {
+      PideAlCambiar.dinero => 8,
+      PideAlCambiar.prima => 4,
+      PideAlCambiar.menos => 14,
+      PideAlCambiar.asequible => 6,
+      PideAlCambiar.tiempo => 0,
+      PideAlCambiar.libertad => exclusividadDe(l) == Exclusividad.total ? 38 : 18,
+    };
+    final int cede = 40 + max(o.comercial, o.deportivo) * 4 ~/ 10 + (tienesRepresentante ? 12 : 0) - cuesta - (o.pedido.length - 1) * 8;
+    if (r.nextInt(100) >= cede) {
+      o.paciencia--;
+      if (o.paciencia <= 0) {
+        universo.oferta = null;
+        return 'Se levantan de la mesa. «Cuando sepas lo que quieres, llamas tú».';
+      }
+      return switch (p) {
+        PideAlCambiar.dinero => '«Eso lo cobra quien ya ha ganado aquí dentro».',
+        PideAlCambiar.prima => 'No firman cheques por adelantado. A ti, no.',
+        PideAlCambiar.menos => 'Montar tu debut cuesta dinero. Quieren recuperarlo.',
+        PideAlCambiar.asequible => '«Aquí no se elige». Se ríe solo uno de los dos.',
+        PideAlCambiar.tiempo => 'La fecha es la fecha.',
+        PideAlCambiar.libertad => 'Lo tachan antes de que acabes la frase.',
+      };
+    }
+    o.concedido.add(p);
+    switch (p) {
+      case PideAlCambiar.dinero:
+        o.bolsa = _aMano((o.bolsa * (1.15 + r.nextDouble() * 0.15)).round());
+      case PideAlCambiar.prima:
+        o.prima += _aMano((o.bolsa * 0.6).round());
+      case PideAlCambiar.menos:
+        o.peleas--;
+      default:
+        break;
+    }
+    return switch (p) {
+      PideAlCambiar.dinero => 'Miran un papel, se miran entre ellos y dicen que sí.',
+      PideAlCambiar.prima => 'Al firmar cobras una parte. El resto, peleando.',
+      PideAlCambiar.menos => 'Una menos. Lo apuntan sin ganas.',
+      PideAlCambiar.asequible => 'El primero será alguien con el que se pueda empezar.',
+      PideAlCambiar.tiempo => 'No te pondrán fecha en medio año.',
+      PideAlCambiar.libertad => 'Podrás seguir compitiendo en lo tuyo. Queda escrito.',
+    };
+  }
+
+  /// Lo que te ata a tu deporte y no deja que te vayas hoy; null, nada.
+  String? get trabaParaDejarTuDeporte {
+    if (isRetired && !entrenando) return 'Ya no compites.';
+    if (currentFighter.age < 18) return 'Hasta los 18 no se puede firmar para la jaula.';
+    final sf = scheduledFight;
+    if (sf != null) return 'Tienes una fecha firmada: ${sf.boxeo ? nombreDeLaNoche : sf.opponent.name}. Primero, eso.';
+    if (fuera != null || parado != null) return 'Ahora mismo estás en otra cosa.';
+    for (final f in deportesTocados) {
+      final c = f.contrato;
+      if (c != null && c.exclusiva) return 'Tienes ${c.quedan} ${c.quedan == 1 ? 'combate' : 'combates'} en exclusiva con ${orgDeDeporte(c.org)?.nombre ?? ''}. O los cumples o pagas por irte.';
+    }
+    return null;
+  }
+
+  String aceptarElCambio() {
+    final o = universo.oferta;
+    if (o == null) return '';
+    final String? no = trabaParaDejarTuDeporte;
+    if (no != null) return no;
+    final League? l = ligaPorClave(o.liga);
+    if (l == null) return 'Ya no existe esa promotora.';
+    final Deporte? d = deportePrincipal;
+    universo.oferta = null;
+    pasarAVivirDe(null);
+    firmarCon(l, peleas: o.peleas, bolsa: o.bolsa);
+    if (o.prima > 0) apuntar('Bolsas', o.prima);
+    universo
+      ..rivalAsequible = o.concedido.contains(PideAlCambiar.asequible)
+      ..sinPeleaHasta = currentAbsWeek + (o.concedido.contains(PideAlCambiar.tiempo) ? 90 : 30);
+    if (o.concedido.contains(PideAlCambiar.libertad) && d != null) universo.permisos.add(Permiso(l.acronym, grupo: grupoDe(d)));
+    _dejaHuella(d, null);
+    return 'Firmas con ${l.name}: ${o.peleas} ${o.peleas == 1 ? 'pelea' : 'peleas'} a ${enDolares(currentContractPurse)}.\n${o.prima > 0 ? 'Cobras ${enDolares(o.prima)} por firmar.\n' : ''}'
+        '${d == null ? '' : kCostumbre[d]!}';
+  }
+
+  /// Queda en la memoria del mundo y en tu historia.
+  void _dejaHuella(Deporte? de, Deporte? a) {
+    final String t = a == null
+        ? de == null
+            ? 'Vuelves a la jaula'
+            : 'De ${disciplina(de).nombre.toLowerCase()} a la jaula'
+        : de == null
+            ? 'De la jaula a ${disciplina(a).nombre.toLowerCase()}'
+            : 'De ${disciplina(de).nombre.toLowerCase()} a ${disciplina(a).nombre.toLowerCase()}';
+    ponerHito(TipoHito.otro, t);
+    recordar(TipoDeHecho.vida, quien: [idDe(currentFighter)], importancia: 4, datos: {'que': 'cambioDeDeporte', 'de': de?.name ?? '', 'a': a?.name ?? ''});
+    noticia(a == null ? '${currentFighter.name} deja ${de == null ? 'lo suyo' : disciplina(de).nombre.toLowerCase()} y se pasa a la jaula.' : '${currentFighter.name} deja ${de == null ? 'la jaula' : disciplina(de).nombre.toLowerCase()} por ${disciplina(a).nombre.toLowerCase()}.');
+  }
+
+  // ── LLAMAS TÚ ─────────────────────────────────────────────────────────────
+
+  /// A qué puertas de la jaula puedes llamar hoy.
+  List<Puerta> get puertasDeLaJaula {
+    final l = <Puerta>[];
+    final League? imaf = ligaPorClave('IMAF');
+    if (!isProfessional && amateurFightsCompleted == 0 && imaf != null) {
+      l.add(Puerta(imaf, 3, 0, 'De amateur, tres combates. Es por donde entra casi todo el mundo.'));
+    }
+    final double hasta = max(valorDeportivo * 0.55, universo.jaula * 0.22).clamp(8, 60);
+    if (isProfessional || universo.jaula >= 28 || valorDeportivo >= 34) {
+      final q = [for (final x in availableLeagues) if (x.prestige > 0 && x.acronym != 'DWC' && ligaActiva(x) && x.prestige <= hasta) x]..sort((a, b) => b.prestige.compareTo(a.prestige));
+      for (final x in q.take(2)) {
+        l.add(Puerta(x, 2, _aMano((x.basePurse * (0.8 + valorComercial / 90)).round()), valorDeportivo >= 34 ? 'Por lo que has hecho en lo tuyo.' : 'Te han visto entrenar con guantillas.'));
+      }
+    }
+    return l;
+  }
+
+  String entrarPor(Puerta p) {
+    final String? no = trabaParaDejarTuDeporte;
+    if (no != null) return no;
+    final Deporte? d = deportePrincipal;
+    universo.oferta = null;
+    pasarAVivirDe(null);
+    _dejaHuella(d, null);
+    if (p.amateur) {
+      currentLeagueOffer = LeagueOffer(p.liga, p.peleas, 0);
+      return 'Te apuntas al ${p.liga.name}. La invitación está en Inicio.\n${d == null ? '' : kCostumbre[d]!}';
+    }
+    firmarCon(p.liga, peleas: p.peleas, bolsa: p.bolsa);
+    universo.sinPeleaHasta = currentAbsWeek + 25;
+    return 'Firmas con ${p.liga.name}: ${p.peleas} peleas a ${enDolares(currentContractPurse)}.\n${d == null ? '' : kCostumbre[d]!}';
+  }
+
+  // ── DEJAR LA JAULA, O CAMBIAR DE TAPIZ ────────────────────────────────────
+
+  /// Lo que cuesta irte de tu promotora sin cumplir.
+  int get loQueCuestaIrte => _aMano((currentContractPurse * max(1, fightsLeftOnContract) * 0.5).round());
+
+  /// Por qué no puedes pasar a vivir de [d] hoy; null, puedes.
+  String? trabaParaVivirDe(Deporte d) {
+    if (entrenando) return 'Ahora lo tuyo es entrenar a otros.';
+    if (isRetired) return 'Ya no compites.';
+    if (modoDeDeportes.name == 'apagado') return 'Los otros deportes están apagados en esta partida.';
+    if (d == deportePrincipal) return 'Ya vives de esto.';
+    if (d == Deporte.universitaria) return 'A la universidad se entra con dieciocho años y una beca. Ese tren ya pasó.';
+    if (currentFighter.age < edadMinimaEn(d)) return 'Hay que tener ${edadMinimaEn(d)} años.';
+    if (reality != null || isInKots || enGrandPrix || fuera != null || parado != null) return 'Ahora mismo estás en otra cosa.';
+    if (scheduledFight != null || currentOffer != null) return 'Primero, lo que tienes firmado.';
+    if (currentFighter.age > disciplina(d).declive + 5) return 'A tu edad, de ${disciplina(d).nombre.toLowerCase()} no se vive. Competir de vez en cuando, sí.';
+    if (isProfessional && currentLeague != null) return 'Tienes contrato con ${currentLeague!.siglas}: te quedan $fightsLeftOnContract ${fightsLeftOnContract == 1 ? 'pelea' : 'peleas'}.';
+    for (final f in deportesTocados) {
+      final c = f.contrato;
+      if (f.deporte != d && c != null && c.exclusiva) return 'Tienes contrato en exclusiva con ${orgDeDeporte(c.org)?.nombre ?? ''}.';
+    }
+    return null;
+  }
+
+  String vivirDe(Deporte d) {
+    final String? no = trabaParaVivirDe(d);
+    if (no != null) return no;
+    final Deporte? de = deportePrincipal;
+    pasarAVivirDe(d);
+    _dejaHuella(de, d);
+    final Deporte? base = deDondeVienes(d);
+    return 'Desde hoy vives de ${disciplina(d).nombre.toLowerCase()}. ${comoSeViveDe(d)}\n'
+        '${base == null ? 'Empiezas de cero, con gente que lleva en esto desde los seis años.' : 'De ${disciplina(base).nombre.toLowerCase()} te traes algo, y también esto: ${_enMinuscula(kCostumbre[base]!)}'}';
+  }
+
+  String _enMinuscula(String t) => t[0].toLowerCase() + t.substring(1);
+
+  /// Pagas y quedas libre de tu promotora.
+  String comprarTuSalida() {
+    final League? l = currentLeague;
+    if (l == null || !isProfessional) return '';
+    if (scheduledFight != null) return 'Con una pelea firmada no hay salida que valga.';
+    final int cuesta = loQueCuestaIrte;
+    if (money < cuesta) return 'Pedirían ${enDolares(cuesta)}, y no los tienes.';
+    apuntar('Multas', -cuesta);
+    loTuyoCon(l.acronym).mover(-12);
+    salirDeTuContrato('${currentFighter.name} compra su salida de ${l.name}.');
+    return 'Pagas ${enDolares(cuesta)} y ${l.siglas} te suelta.\n«La puerta queda cerrada con educación», dice el papel. Con otras palabras.';
+  }
+
+  // ── EL ÚLTIMO CURSO ───────────────────────────────────────────────────────
+
+  RandomEvent ultimoCurso() => RandomEvent(
+        'El último curso',
+        'Se acabó la elegibilidad. Te dan una placa, una foto con el entrenador y una caja para vaciar la taquilla.\nDe aquí se sale por dos sitios, y por ninguno te lleva nadie de la mano.',
+        'Seguir luchando, a lo olímpico',
+        'Ponerte las guantillas',
+        (m) {
+          m.pasarAVivirDe(Deporte.libre);
+          m._dejaHuella(Deporte.universitaria, Deporte.libre);
+          return 'Otra colchoneta, otras reglas, y los rusos.\nEl suelo ya no se puntúa igual: aquí no te vale quedarte encima.';
+        },
+        (m) {
+          m.pasarAVivirDe(null);
+          m._dejaHuella(Deporte.universitaria, null);
+          return 'Hay un gimnasio a dos calles del campus donde preguntan por ti desde el año pasado.\nEl primer día te pegan en la cara y te ríes de los nervios. El segundo, ya no.';
+        },
+      );
+}

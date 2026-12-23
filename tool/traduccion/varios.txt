@@ -162,13 +162,13 @@ ES: Pasado de vueltas
 EN: Overtrained
 PT: Passou do ponto
 
-ES: Has aflojado a tiempo: sales a la jaula entero.
-EN: You eased off in time: you walk into the cage in one piece.
-PT: Você aliviou a tempo: entra no octógono inteiro.
+ES: Has aflojado a tiempo: sales entero.
+EN: You eased off in time: you walk out fresh.
+PT: Você aliviou a tempo: entra inteiro.
 
-ES: Un poco de carga, nada que se note en la jaula.
-EN: A bit of load, nothing that will show in the cage.
-PT: Um pouco de carga, nada que se note no octógono.
+ES: Un poco de carga, nada que se note.
+EN: A bit of load, nothing that will show.
+PT: Um pouco de carga, nada que se note.
 
 ES: Llegas con las piernas pesadas. Descansa los últimos días.
 EN: You arrive with heavy legs. Rest in the last few days.
@@ -10908,3 +10908,31 @@ PT: =
 ES: 2D
 EN: =
 PT: =
+
+ES: agarrar sin pegar
+EN: holding without punching
+PT: agarrar sem bater
+
+ES: agarrarse a las cuerdas
+EN: holding the ropes
+PT: segurar nas cordas
+
+ES: codazo ilegal
+EN: illegal elbow
+PT: cotovelada ilegal
+
+ES: ¡Intercambio salvaje contra las cuerdas!
+EN: Wild exchange on the ropes!
+PT: Troca selvagem nas cordas!
+
+ES: Muerte súbita
+EN: Sudden death
+PT: Morte súbita
+
+ES: Todavía no puntúa
+EN: Not scoring yet
+PT: Ainda não pontua
+
+ES: Técnica de oro
+EN: Golden score
+PT: Golden score

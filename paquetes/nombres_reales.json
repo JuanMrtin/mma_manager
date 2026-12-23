@@ -22410,7 +22410,7 @@
    "name": "Julio Brodie"
   },
   {
-   "id": "Julio Cesar Chavez",
+   "id": "Julio Cesar Chavira",
    "name": "Julio Cesar Chaves"
   },
   {
@@ -45665,7 +45665,7 @@
    "nickname": "Y2K"
   },
   {
-   "id": "Yodsanklai Fairtex",
+   "id": "Yodsanklai Fairhall",
    "name": "Yodsanklai Fairkham"
   },
   {
@@ -47435,8 +47435,16 @@
    "name": "Łukasz Sudolski"
   },
   {
+   "id": "AJ Ferraz",
+   "name": "AJ Ferrari"
+  },
+  {
    "id": "Aaron Brodie",
    "name": "Aaron Brooks"
+  },
+  {
+   "id": "Aaron Nagaoka",
+   "name": "Aaron Nagao"
   },
   {
    "id": "Abass Baranda",
@@ -47455,8 +47463,16 @@
    "name": "Abdulrashid Sadulaev"
   },
   {
+   "id": "Abdumalik Khalidov",
+   "name": "Abdumalik Khalokov"
+  },
+  {
    "id": "Abraham Vidal",
    "name": "Abraham Vidales"
+  },
+  {
+   "id": "Adam Azimbai",
+   "name": "Adam Azim"
   },
   {
    "id": "Adam Wardziri",
@@ -47479,8 +47495,20 @@
    "name": "Ahmad Javan"
   },
   {
+   "id": "Aibek Oralbaye",
+   "name": "Aibek Oralbay"
+  },
+  {
+   "id": "Aidan Walid",
+   "name": "Aidan Walsh"
+  },
+  {
    "id": "Akhmed Tazhudov",
    "name": "Akhmed Tazhudinov"
+  },
+  {
+   "id": "Akitoshi Tamurano",
+   "name": "Akitoshi Tamura"
   },
   {
    "id": "Akzhol Makhmutov",
@@ -47491,6 +47519,14 @@
    "name": "Alan Picasso"
   },
   {
+   "id": "Albert Bellamy",
+   "name": "Albert Bell"
+  },
+  {
+   "id": "Albert Kraska",
+   "name": "Albert Kraus"
+  },
+  {
    "id": "Albert Ramires",
    "name": "Albert Ramirez"
   },
@@ -47499,8 +47535,28 @@
    "name": "Alberto Blas"
   },
   {
+   "id": "Alejandro Clark",
+   "name": "Alejandro Claro"
+  },
+  {
+   "id": "Alexander Kareta",
+   "name": "Alexander Karelin"
+  },
+  {
+   "id": "Alexander Medvedev",
+   "name": "Alexander Medved"
+  },
+  {
+   "id": "Alexis Arguetas",
+   "name": "Alexis Arguello"
+  },
+  {
    "id": "Alexis Rocca",
    "name": "Alexis Rocha"
+  },
+  {
+   "id": "Alfred Commeyer",
+   "name": "Alfred Commey"
   },
   {
    "id": "Alim Nabirov",
@@ -47531,20 +47587,48 @@
    "name": "Amirali Azarpira"
   },
   {
+   "id": "Andre Galvan",
+   "name": "Andre Galvao"
+  },
+  {
+   "id": "Andre Wardi",
+   "name": "Andre Ward"
+  },
+  {
+   "id": "Andres Cortez",
+   "name": "Andres Cortes"
+  },
+  {
    "id": "Andrew Tackent",
    "name": "Andrew Tackett"
+  },
+  {
+   "id": "Andrey Kazusionbek",
+   "name": "Andrey Kazusionak"
   },
   {
    "id": "Andy Crute",
    "name": "Andy Cruz"
   },
   {
+   "id": "Andy Hughes",
+   "name": "Andy Hug"
+  },
+  {
    "id": "Andy Murashev",
    "name": "Andy Murasaki"
   },
   {
+   "id": "Angel Ayari",
+   "name": "Angel Ayala"
+  },
+  {
    "id": "Angelo Crescendo",
    "name": "Angelo Crescenzo"
+  },
+  {
+   "id": "Angelo Ferranti",
+   "name": "Angelo Ferrari"
   },
   {
    "id": "Angelo Leong",
@@ -47559,6 +47643,10 @@
    "name": "Anthony Cacace"
   },
   {
+   "id": "Anthony Echemendra",
+   "name": "Anthony Echemendia"
+  },
+  {
    "id": "Anthony Joseph",
    "name": "Anthony Joshua"
   },
@@ -47567,16 +47655,48 @@
    "name": "Anthony Yarde"
   },
   {
+   "id": "Anton Geesick",
+   "name": "Anton Geesink"
+  },
+  {
+   "id": "Antonio Diao",
+   "name": "Antonio Diaz"
+  },
+  {
    "id": "Antonio Plaza",
    "name": "Antonio Plazibat"
+  },
+  {
+   "id": "Antrell Taylon",
+   "name": "Antrell Taylor"
+  },
+  {
+   "id": "Apidej Sithiroyan",
+   "name": "Apidej Sithirun"
   },
   {
    "id": "Arian Saliev",
    "name": "Arian Salimi"
   },
   {
+   "id": "Arlen Lopes",
+   "name": "Arlen Lopez"
+  },
+  {
+   "id": "Armen Nazarnia",
+   "name": "Armen Nazaryan"
+  },
+  {
    "id": "Arnold Barbosa",
    "name": "Arnold Barboza"
+  },
+  {
+   "id": "Arsen Fadzanov",
+   "name": "Arsen Fadzaev"
+  },
+  {
+   "id": "Artem Lobaev",
+   "name": "Artem Lobov"
   },
   {
    "id": "Artem Vakhirov",
@@ -47591,12 +47711,40 @@
    "name": "Artur Beterbiev"
   },
   {
+   "id": "Artur Salamov",
+   "name": "Artur Saladiak"
+  },
+  {
+   "id": "Artur Taymanov",
+   "name": "Artur Taymazov"
+  },
+  {
+   "id": "Asadkhuja Muydinkhuliev",
+   "name": "Asadkhuja Muydinkhujaev"
+  },
+  {
+   "id": "Ash Willians",
+   "name": "Ash Williams"
+  },
+  {
    "id": "Ashley Willians",
    "name": "Ashley Williams"
   },
   {
+   "id": "Aslanbek Shymbergeev",
+   "name": "Aslanbek Shymbergenov"
+  },
+  {
    "id": "Austin Trobert",
    "name": "Austin Trout"
+  },
+  {
+   "id": "Ayoub Ghaderi",
+   "name": "Ayoub Ghadfa"
+  },
+  {
+   "id": "Aziz Abbes Mouhiidze",
+   "name": "Aziz Abbes Mouhiidine"
   },
   {
    "id": "Babacar Secke",
@@ -47605,6 +47753,10 @@
   {
    "id": "Badou Jackman",
    "name": "Badou Jack"
+  },
+  {
+   "id": "Badr Hara",
+   "name": "Badr Hari"
   },
   {
    "id": "Bahram Rajabzadah",
@@ -47623,16 +47775,60 @@
    "name": "Bampara Kouyate"
   },
   {
+   "id": "Bao Ligau",
+   "name": "Bao Ligao"
+  },
+  {
+   "id": "Ben Davies",
+   "name": "Ben Davino"
+  },
+  {
+   "id": "Ben Eddyan",
+   "name": "Ben Eddy"
+  },
+  {
+   "id": "Ben Kuetyar",
+   "name": "Ben Kueter"
+  },
+  {
    "id": "Benjamin Adegbuyis",
    "name": "Benjamin Adegbuyi"
+  },
+  {
+   "id": "Benny Urquhart",
+   "name": "Benny Urquidez"
   },
   {
    "id": "Berjan Pepossi",
    "name": "Berjan Peposhi"
   },
   {
+   "id": "Bernard Hopkiss",
+   "name": "Bernard Hopkins"
+  },
+  {
+   "id": "Bernardo Faran",
+   "name": "Bernardo Faria"
+  },
+  {
+   "id": "Bill Wallate",
+   "name": "Bill Wallace"
+  },
+  {
+   "id": "Billal Bennani",
+   "name": "Billal Bennama"
+  },
+  {
+   "id": "Bobby Gunduz",
+   "name": "Bobby Gunn"
+  },
+  {
    "id": "Bradly Sintes",
    "name": "Bradly Sinden"
+  },
+  {
+   "id": "Brandon Adamov",
+   "name": "Brandon Adams"
   },
   {
    "id": "Brandon Figueiredo",
@@ -47643,16 +47839,48 @@
    "name": "Brandon Glanton"
   },
   {
+   "id": "Braulio Esteve",
+   "name": "Braulio Estima"
+  },
+  {
    "id": "Brian Norkus",
    "name": "Brian Norman"
+  },
+  {
+   "id": "Brock Hardwick",
+   "name": "Brock Hardy"
+  },
+  {
+   "id": "Bruce Baumgarter",
+   "name": "Bruce Baumgartner"
   },
   {
    "id": "Bruce Carringon",
    "name": "Bruce Carrington"
   },
   {
+   "id": "Bruno Malfacie",
+   "name": "Bruno Malfacine"
+  },
+  {
+   "id": "Bruno Surkov",
+   "name": "Bruno Surace"
+  },
+  {
+   "id": "Buakaw Banchanbek",
+   "name": "Buakaw Banchamek"
+  },
+  {
+   "id": "Bunjong Sinsinski",
+   "name": "Bunjong Sinsiri"
+  },
+  {
    "id": "Burak Uygura",
    "name": "Burak Uygur"
+  },
+  {
+   "id": "Buvaisar Saito",
+   "name": "Buvaisar Saitiev"
   },
   {
    "id": "CJ Nickal",
@@ -47663,8 +47891,20 @@
    "name": "Caden Cunningham"
   },
   {
+   "id": "Cael Sanderon",
+   "name": "Cael Sanderson"
+  },
+  {
+   "id": "Caio Teruya",
+   "name": "Caio Terra"
+  },
+  {
    "id": "Caleb Platon",
    "name": "Caleb Plant"
+  },
+  {
+   "id": "Callum Peterson",
+   "name": "Callum Peters"
   },
   {
    "id": "Callum Smieh",
@@ -47679,6 +47919,10 @@
    "name": "Capitan Petchyindee"
   },
   {
+   "id": "Carlo Paalem",
+   "name": "Carlo Paalam"
+  },
+  {
    "id": "Carlos Adamia",
    "name": "Carlos Adames"
   },
@@ -47687,8 +47931,24 @@
    "name": "Carlos Alberto Silva"
   },
   {
+   "id": "Carlos Monzale",
+   "name": "Carlos Monzon"
+  },
+  {
+   "id": "Carlos Ocasio",
+   "name": "Carlos Ocampo"
+  },
+  {
+   "id": "Carter Starodub",
+   "name": "Carter Starocci"
+  },
+  {
    "id": "Chadd Collard",
    "name": "Chadd Collins"
+  },
+  {
+   "id": "Charlie Senier",
+   "name": "Charlie Senior"
   },
   {
    "id": "Charly Suaroz",
@@ -47715,20 +47975,56 @@
    "name": "Chris Billam-Smith"
   },
   {
+   "id": "Chris Eubaek",
+   "name": "Chris Eubank"
+  },
+  {
    "id": "Christian Mbilei",
    "name": "Christian Mbilli"
+  },
+  {
+   "id": "Christian Mediev",
+   "name": "Christian Medina"
+  },
+  {
+   "id": "Christopher Minus",
+   "name": "Christopher Minto"
+  },
+  {
+   "id": "Coban Lookchaomaesaitang",
+   "name": "Coban Lookchaomaesaitong"
+  },
+  {
+   "id": "Cohlton Schulte",
+   "name": "Cohlton Schultz"
   },
   {
    "id": "Conor Bennett",
    "name": "Conor Benn"
   },
   {
+   "id": "Craig Richardet",
+   "name": "Craig Richards"
+  },
+  {
+   "id": "Cristian Pinal",
+   "name": "Cristian Pinales"
+  },
+  {
    "id": "Cristobal Lorenz",
    "name": "Cristobal Lorente"
   },
   {
+   "id": "Cung La",
+   "name": "Cung Le"
+  },
+  {
    "id": "Cyrian Ravello",
    "name": "Cyrian Ravet"
+  },
+  {
+   "id": "Cyrus Washingon",
+   "name": "Cyrus Washington"
   },
   {
    "id": "Daichi Takahara",
@@ -47737,6 +48033,14 @@
   {
    "id": "Dalton Smieh",
    "name": "Dalton Smith"
+  },
+  {
+   "id": "Damian Quinteiro",
+   "name": "Damian Quintero"
+  },
+  {
+   "id": "Dan Gabner",
+   "name": "Dan Gable"
   },
   {
    "id": "Dan Manahan",
@@ -47763,8 +48067,20 @@
    "name": "Dauren Kurugliev"
   },
   {
+   "id": "Dave Allan",
+   "name": "Dave Allen"
+  },
+  {
+   "id": "Dave Ledic",
+   "name": "Dave Leduc"
+  },
+  {
    "id": "David Benavidoz",
    "name": "David Benavidez"
+  },
+  {
+   "id": "David Douilet",
+   "name": "David Douillet"
   },
   {
    "id": "David Losonchi",
@@ -47783,8 +48099,24 @@
    "name": "David Mundell"
   },
   {
+   "id": "David de Pino",
+   "name": "David de Pina"
+  },
+  {
    "id": "Davit Kirzo",
    "name": "Davit Kiria"
+  },
+  {
+   "id": "Davlat Boltuev",
+   "name": "Davlat Boltaev"
+  },
+  {
+   "id": "Dean Clancey",
+   "name": "Dean Clancy"
+  },
+  {
+   "id": "Dean Listera",
+   "name": "Dean Lister"
   },
   {
    "id": "Demeu Zhadraliev",
@@ -47795,16 +48127,48 @@
    "name": "Denis Vieru"
   },
   {
+   "id": "Dennis Aleman",
+   "name": "Dennis Alexio"
+  },
+  {
+   "id": "Denys Berinchik",
+   "name": "Denys Berinchyk"
+  },
+  {
+   "id": "Deontay Wilber",
+   "name": "Deontay Wilder"
+  },
+  {
+   "id": "Derek Chisola",
+   "name": "Derek Chisora"
+  },
+  {
    "id": "Devin Hanes",
    "name": "Devin Haney"
+  },
+  {
+   "id": "Diego Lengál",
+   "name": "Diego Lenzi"
   },
   {
    "id": "Diego Pachenko",
    "name": "Diego Pacheco"
   },
   {
+   "id": "Dieselnoi Chor Thanasukyan",
+   "name": "Dieselnoi Chor Thanasukarn"
+  },
+  {
+   "id": "Dillian Whyti",
+   "name": "Dillian Whyte"
+  },
+  {
    "id": "Diogo Reina",
    "name": "Diogo Reis"
+  },
+  {
+   "id": "Djamili Aboudoui",
+   "name": "Djamili Aboudou"
   },
   {
    "id": "Dmitry Bivoli",
@@ -47813,6 +48177,14 @@
   {
    "id": "Dmitry Menshirov",
    "name": "Dmitry Menshikov"
+  },
+  {
+   "id": "Dominique Valerio",
+   "name": "Dominique Valera"
+  },
+  {
+   "id": "Don Wilzon",
+   "name": "Don Wilson"
   },
   {
    "id": "Donovan Wisie",
@@ -47827,12 +48199,40 @@
    "name": "Douglas Brose"
   },
   {
+   "id": "Drake Ayari",
+   "name": "Drake Ayala"
+  },
+  {
+   "id": "Dustin Plou",
+   "name": "Dustin Plott"
+  },
+  {
+   "id": "Eddie Braga",
+   "name": "Eddie Bravo"
+  },
+  {
+   "id": "Eddie Cumminus",
+   "name": "Eddie Cummings"
+  },
+  {
+   "id": "Eddie Ventrera",
+   "name": "Eddie Ventresca"
+  },
+  {
    "id": "Edival Ponce",
    "name": "Edival Pontes"
   },
   {
+   "id": "Eduardo Hernanez",
+   "name": "Eduardo Hernandez"
+  },
+  {
    "id": "Eduardo Nunes",
    "name": "Eduardo Nunez"
+  },
+  {
+   "id": "Edwin De Los Santana",
+   "name": "Edwin De Los Santos"
   },
   {
    "id": "Efe Ajagbe",
@@ -47855,8 +48255,16 @@
    "name": "Endy Semeleer"
   },
   {
+   "id": "Enmanuel Rey",
+   "name": "Enmanuel Reyes"
+  },
+  {
    "id": "Enriko Kehlek",
    "name": "Enriko Kehl"
+  },
+  {
+   "id": "Eoghan O'Flanain",
+   "name": "Eoghan O'Flanagan"
   },
   {
    "id": "Eray Samadi",
@@ -47871,6 +48279,10 @@
    "name": "Erickson Lubin"
   },
   {
+   "id": "Erislandy Alvarado",
+   "name": "Erislandy Alvarez"
+  },
+  {
    "id": "Erislandy Larabi",
    "name": "Erislandy Lara"
   },
@@ -47883,12 +48295,32 @@
    "name": "Ernazar Akmataliev"
   },
   {
+   "id": "Ernesto Hoon",
+   "name": "Ernesto Hoost"
+  },
+  {
+   "id": "Ernesto Merckt",
+   "name": "Ernesto Mercado"
+  },
+  {
    "id": "Espen Mathieson",
    "name": "Espen Mathiesen"
   },
   {
+   "id": "Estevan Martins",
+   "name": "Estevan Martinez"
+  },
+  {
    "id": "Ethan Crelinson",
    "name": "Ethan Crelinsten"
+  },
+  {
+   "id": "Eumir Marcell",
+   "name": "Eumir Marcial"
+  },
+  {
+   "id": "Evander Holyfierd",
+   "name": "Evander Holyfield"
   },
   {
    "id": "Fabio Ward",
@@ -47899,12 +48331,28 @@
    "name": "Fabricio Andrey"
   },
   {
+   "id": "Fabricio Werdim",
+   "name": "Fabricio Werdum"
+  },
+  {
+   "id": "Fedor Emelianeko",
+   "name": "Fedor Emelianenko"
+  },
+  {
    "id": "Felipe Peng",
    "name": "Felipe Pena"
   },
   {
+   "id": "Felix Savio",
+   "name": "Felix Savon"
+  },
+  {
    "id": "Fellipe Andres",
    "name": "Fellipe Andrew"
+  },
+  {
+   "id": "Fernando Arzoda",
+   "name": "Fernando Arzola"
   },
   {
    "id": "Fernando Martinek",
@@ -47919,8 +48367,16 @@
    "name": "Firas Katousi"
   },
   {
+   "id": "Floyd Mayweatner",
+   "name": "Floyd Mayweather"
+  },
+  {
    "id": "Francisco Garrido",
    "name": "Francisco Garrigos"
+  },
+  {
+   "id": "Francisco Rodrigues",
+   "name": "Francisco Rodriguez"
   },
   {
    "id": "Frank Chamino",
@@ -47939,6 +48395,14 @@
    "name": "Gabriel Sousa"
   },
   {
+   "id": "Gabrijel Veocico",
+   "name": "Gabrijel Veocic"
+  },
+  {
+   "id": "Galal Yafiri",
+   "name": "Galal Yafai"
+  },
+  {
    "id": "Gary Antuanne Russella",
    "name": "Gary Antuanne Russell"
   },
@@ -47947,8 +48411,16 @@
    "name": "Gashim Magomedov"
   },
   {
+   "id": "Gennadiy Golovin",
+   "name": "Gennadiy Golovkin"
+  },
+  {
    "id": "Geno Petriashvandi",
    "name": "Geno Petriashvili"
+  },
+  {
+   "id": "Geo Martinek",
+   "name": "Geo Martinez"
   },
   {
    "id": "George Jara",
@@ -47963,8 +48435,16 @@
    "name": "Gervonta Davis"
   },
   {
+   "id": "Gholamreza Takagi",
+   "name": "Gholamreza Takhti"
+  },
+  {
    "id": "Giancarlo Bodowski",
    "name": "Giancarlo Bodoni"
+  },
+  {
+   "id": "Gianni Gritko",
+   "name": "Gianni Grippo"
   },
   {
    "id": "Gilberto Ramires",
@@ -47979,6 +48459,10 @@
    "name": "Giorgio Petrosyan"
   },
   {
+   "id": "Giovani Santiago",
+   "name": "Giovani Santillan"
+  },
+  {
    "id": "Givi Matcharasili",
    "name": "Givi Matcharashvili"
   },
@@ -47991,12 +48475,24 @@
    "name": "Gordon Ryan"
   },
   {
+   "id": "Greg Kerkvliott",
+   "name": "Greg Kerkvliet"
+  },
+  {
    "id": "Guido Vianenko",
    "name": "Guido Vianello"
   },
   {
    "id": "Guilherme Lambertuchi",
    "name": "Guilherme Lambertucci"
+  },
+  {
+   "id": "Guilherme Mendez",
+   "name": "Guilherme Mendes"
+  },
+  {
+   "id": "Guillermo Rigondeux",
+   "name": "Guillermo Rigondeaux"
   },
   {
    "id": "Gulomjon Abdullayev",
@@ -48011,8 +48507,32 @@
    "name": "Gustavo Batista"
   },
   {
+   "id": "Hadi Saenz",
+   "name": "Hadi Saei"
+  },
+  {
+   "id": "Haisam Ridder",
+   "name": "Haisam Rida"
+  },
+  {
+   "id": "Hamid Sourien",
+   "name": "Hamid Sourian"
+  },
+  {
+   "id": "Hamza Yerlikasa",
+   "name": "Hamza Yerlikaya"
+  },
+  {
    "id": "Hamzah Sheehan",
    "name": "Hamzah Sheeraz"
+  },
+  {
+   "id": "Harry Garsite",
+   "name": "Harry Garside"
+  },
+  {
+   "id": "Hasanboy Dusmakov",
+   "name": "Hasanboy Dusmatov"
   },
   {
    "id": "Hasrat Jafaraev",
@@ -48025,6 +48545,10 @@
   {
    "id": "Heikki Jussiya",
    "name": "Heikki Jussila"
+  },
+  {
+   "id": "Helio Graves",
+   "name": "Helio Gracie"
   },
   {
    "id": "Hidayat Heydarev",
@@ -48051,8 +48575,16 @@
    "name": "Hugo Arillo"
   },
   {
+   "id": "Hunter Garvon",
+   "name": "Hunter Garvin"
+  },
+  {
    "id": "Ilia Sulamanidse",
    "name": "Ilia Sulamanidze"
+  },
+  {
+   "id": "Ilias Iliades",
+   "name": "Ilias Iliadis"
   },
   {
    "id": "Imam Khatuev",
@@ -48069,6 +48601,10 @@
   {
    "id": "Isaac Doederlean",
    "name": "Isaac Doederlein"
+  },
+  {
+   "id": "Isaac Trumbles",
+   "name": "Isaac Trumble"
   },
   {
    "id": "Islam Dudarov",
@@ -48095,12 +48631,24 @@
    "name": "Jack Catterall"
   },
   {
+   "id": "Jack Martin",
+   "name": "Jack Marley"
+  },
+  {
+   "id": "Jacob Cardona",
+   "name": "Jacob Cardenas"
+  },
+  {
    "id": "Jacob Cough",
    "name": "Jacob Couch"
   },
   {
    "id": "Jacob Smish",
    "name": "Jacob Smith"
+  },
+  {
+   "id": "Jahmal Harris",
+   "name": "Jahmal Harvey"
   },
   {
    "id": "Jai Opetara",
@@ -48115,6 +48663,10 @@
    "name": "Jamal Ben Saddik"
   },
   {
+   "id": "James Quinn McDonalde",
+   "name": "James Quinn McDonagh"
+  },
+  {
    "id": "Janibek Alimkhaney",
    "name": "Janibek Alimkhanuly"
   },
@@ -48123,12 +48675,28 @@
    "name": "Jansen Gomes"
   },
   {
+   "id": "Jared Anderon",
+   "name": "Jared Anderson"
+  },
+  {
    "id": "Jaron Enners",
    "name": "Jaron Ennis"
   },
   {
+   "id": "Javier Castillo",
+   "name": "Javier Castillejo"
+  },
+  {
+   "id": "Javier Ibarra",
+   "name": "Javier Ibanez"
+  },
+  {
    "id": "Javier Perez Poles",
    "name": "Javier Perez Polo"
+  },
+  {
+   "id": "Jax Forrent",
+   "name": "Jax Forrest"
   },
   {
    "id": "Jay Overton",
@@ -48139,8 +48707,32 @@
    "name": "Jay Rodriguez"
   },
   {
+   "id": "Jazza Dickins",
+   "name": "Jazza Dickens"
+  },
+  {
+   "id": "Jean Jacques Machach",
+   "name": "Jean Jacques Machado"
+  },
+  {
+   "id": "Jean Yves Theriaulet",
+   "name": "Jean Yves Theriault"
+  },
+  {
+   "id": "Jermell Charlton",
+   "name": "Jermell Charlo"
+  },
+  {
+   "id": "Jesse Mendes",
+   "name": "Jesse Mendez"
+  },
+  {
    "id": "Jesse Rodrigues",
    "name": "Jesse Rodriguez"
+  },
+  {
+   "id": "Jesus Gonzales",
+   "name": "Jesus Gonzalez"
   },
   {
    "id": "Jesus Ramon",
@@ -48159,6 +48751,26 @@
    "name": "Joan-Benjamin Gaba"
   },
   {
+   "id": "Joe Calzague",
+   "name": "Joe Calzaghe"
+  },
+  {
+   "id": "Joe Cordoba",
+   "name": "Joe Cordina"
+  },
+  {
+   "id": "Joe Loud",
+   "name": "Joe Louis"
+  },
+  {
+   "id": "Joe Smieh",
+   "name": "Joe Smith"
+  },
+  {
+   "id": "Joey Novsek",
+   "name": "Joey Novak"
+  },
+  {
    "id": "Johan Estupinson",
    "name": "Johan Estupinan"
   },
@@ -48167,12 +48779,28 @@
    "name": "Johan Ghazali"
   },
   {
+   "id": "John L. Sullian",
+   "name": "John L. Sullivan"
+  },
+  {
    "id": "John Riel Casimenko",
    "name": "John Riel Casimero"
   },
   {
+   "id": "John Smish",
+   "name": "John Smith"
+  },
+  {
+   "id": "John Wayne Park",
+   "name": "John Wayne Parr"
+  },
+  {
    "id": "Johnatha Alvear",
    "name": "Johnatha Alves"
+  },
+  {
+   "id": "Jon Blanco",
+   "name": "Jon Blank"
   },
   {
    "id": "Jon Miguel",
@@ -48183,12 +48811,32 @@
    "name": "Jonathan Haggerty"
   },
   {
+   "id": "Jordan Burrouglas",
+   "name": "Jordan Burroughs"
+  },
+  {
+   "id": "Jorge Cueller",
+   "name": "Jorge Cuellar"
+  },
+  {
+   "id": "Jose Carlos Ramires",
+   "name": "Jose Carlos Ramirez"
+  },
+  {
+   "id": "Jose Quilez",
+   "name": "Jose Quiles"
+  },
+  {
    "id": "Joseph Lasili",
    "name": "Joseph Lasiri"
   },
   {
    "id": "Joseph Parkin",
    "name": "Joseph Parker"
+  },
+  {
+   "id": "Josh Barrie",
+   "name": "Josh Barr"
   },
   {
    "id": "Josh Cisneras",
@@ -48199,12 +48847,40 @@
    "name": "Josh Kelly"
   },
   {
+   "id": "Josh Taylon",
+   "name": "Josh Taylor"
+  },
+  {
    "id": "Joshiro Maruyala",
    "name": "Joshiro Maruyama"
   },
   {
    "id": "Joshua Buades",
    "name": "Joshua Buatsi"
+  },
+  {
+   "id": "Joshua Edwardson",
+   "name": "Joshua Edwards"
+  },
+  {
+   "id": "Juan Manuel Marques",
+   "name": "Juan Manuel Marquez"
+  },
+  {
+   "id": "Jude Gallaghir",
+   "name": "Jude Gallagher"
+  },
+  {
+   "id": "Julio Cesar Chavana",
+   "name": "Julio Cesar Chavez"
+  },
+  {
+   "id": "Julio Cesar La Crute",
+   "name": "Julio Cesar La Cruz"
+  },
+  {
+   "id": "Junior Alcantaella",
+   "name": "Junior Alcantara"
   },
   {
    "id": "Junto Nakamura",
@@ -48231,12 +48907,20 @@
    "name": "Kamran Ghasempour"
   },
   {
+   "id": "Kamshybek Kunkabaev",
+   "name": "Kamshybek Kunkabayev"
+  },
+  {
    "id": "Karen Chukhadzhan",
    "name": "Karen Chukhadzhian"
   },
   {
    "id": "Karoly Harspatani",
    "name": "Karoly Harspataki"
+  },
+  {
+   "id": "Karuhat Sor Supawson",
+   "name": "Karuhat Sor Supawan"
   },
   {
    "id": "Kaynan Duarne",
@@ -48247,6 +48931,10 @@
    "name": "Keegan O'Toole"
   },
   {
+   "id": "Keith Krikoran",
+   "name": "Keith Krikorian"
+  },
+  {
    "id": "Keith Richardet",
    "name": "Keith Richardson"
   },
@@ -48255,8 +48943,28 @@
    "name": "Kenichiro Fumita"
   },
   {
+   "id": "Keno Machaev",
+   "name": "Keno Machado"
+  },
+  {
+   "id": "Kenshiro Terasaki",
+   "name": "Kenshiro Teraji"
+  },
+  {
    "id": "Kento Haragucci",
    "name": "Kento Haraguchi"
+  },
+  {
+   "id": "Kerman Lejarrada",
+   "name": "Kerman Lejarraga"
+  },
+  {
+   "id": "Kevin Lele Sadeck",
+   "name": "Kevin Lele Sadjo"
+  },
+  {
+   "id": "Kevin Lero",
+   "name": "Kevin Lerena"
   },
   {
    "id": "Keyshawn David",
@@ -48275,32 +48983,92 @@
    "name": "Kongthoranee Sommai"
   },
   {
+   "id": "Kosei Inouye",
+   "name": "Kosei Inoue"
+  },
+  {
    "id": "Kotaro Kiyosawa",
    "name": "Kotaro Kiyooka"
+  },
+  {
+   "id": "Kron Grachev",
+   "name": "Kron Gracie"
   },
   {
    "id": "Kulabdam Piekuthani",
    "name": "Kulabdam Piekuthai"
   },
   {
+   "id": "Kyle Boeno",
+   "name": "Kyle Boehm"
+  },
+  {
    "id": "Kyle Dakenov",
    "name": "Kyle Dake"
+  },
+  {
+   "id": "Kyle Pardo",
+   "name": "Kyle Parco"
   },
   {
    "id": "Kyle Snydyr",
    "name": "Kyle Snyder"
   },
   {
+   "id": "Lachlan Gill",
+   "name": "Lachlan Giles"
+  },
+  {
+   "id": "Lachlan McNell",
+   "name": "Lachlan McNeil"
+  },
+  {
+   "id": "Lamont Roa",
+   "name": "Lamont Roach"
+  },
+  {
    "id": "Lasha Bekauchi",
    "name": "Lasha Bekauri"
+  },
+  {
+   "id": "Laszlo Pape",
+   "name": "Laszlo Papp"
   },
   {
    "id": "Lawrence Okolidze",
    "name": "Lawrence Okolie"
   },
   {
+   "id": "Lazaro Hernanez",
+   "name": "Lazaro Hernandez"
+  },
+  {
+   "id": "Lazizbek Mullojonaev",
+   "name": "Lazizbek Mullojonov"
+  },
+  {
+   "id": "Leandro La",
+   "name": "Leandro Lo"
+  },
+  {
+   "id": "Lee Dae-hooi",
+   "name": "Lee Dae-hoon"
+  },
+  {
    "id": "Lee Joon-hwano",
    "name": "Lee Joon-hwan"
+  },
+  {
+   "id": "Lee Kemps",
+   "name": "Lee Kemp"
+  },
+  {
+   "id": "Lenier Perez",
+   "name": "Lenier Pero"
+  },
+  {
+   "id": "Lennox Lewin",
+   "name": "Lennox Lewis"
   },
   {
    "id": "Leon Larabi",
@@ -48309,6 +49077,14 @@
   {
    "id": "Leona Petrov",
    "name": "Leona Pettas"
+  },
+  {
+   "id": "Lester Martinek",
+   "name": "Lester Martinez"
+  },
+  {
+   "id": "Levi Haitov",
+   "name": "Levi Haines"
   },
   {
    "id": "Levi Jones-Leahu",
@@ -48323,20 +49099,64 @@
    "name": "Lewis Crocker"
   },
   {
+   "id": "Lewis Richards",
+   "name": "Lewis Richardson"
+  },
+  {
+   "id": "Liam Davis",
+   "name": "Liam Davies"
+  },
+  {
    "id": "Liam Harris",
    "name": "Liam Harrison"
+  },
+  {
+   "id": "Liam Park",
+   "name": "Liam Paro"
   },
   {
    "id": "Liang Yushuli",
    "name": "Liang Yushuai"
   },
   {
+   "id": "Lindolfo Delgano",
+   "name": "Lindolfo Delgado"
+  },
+  {
+   "id": "Liu Hailai",
+   "name": "Liu Hailong"
+  },
+  {
+   "id": "Logan Stiebur",
+   "name": "Logan Stieber"
+  },
+  {
+   "id": "Lone Cham",
+   "name": "Lone Chaw"
+  },
+  {
+   "id": "Loren Alfonno",
+   "name": "Loren Alfonso"
+  },
+  {
    "id": "Lorenzo Hunter",
    "name": "Lorenzo Hunt"
   },
   {
+   "id": "Lounes Hamras",
+   "name": "Lounes Hamraoui"
+  },
+  {
    "id": "Lucas Barborik",
    "name": "Lucas Barbosa"
+  },
+  {
+   "id": "Lucas Byrne",
+   "name": "Lucas Byrd"
+  },
+  {
+   "id": "Lucas Lepecki",
+   "name": "Lucas Lepri"
   },
   {
    "id": "Luigi Bush",
@@ -48383,6 +49203,10 @@
    "name": "Luke Lessei"
   },
   {
+   "id": "Luke Lilledall",
+   "name": "Luke Lilledahl"
+  },
+  {
    "id": "Magomed Ramazonov",
    "name": "Magomed Ramazanov"
   },
@@ -48391,16 +49215,60 @@
    "name": "Magomedkhan Magomedov"
   },
   {
+   "id": "Mahammad Abdullayoev",
+   "name": "Mahammad Abdullayev"
+  },
+  {
+   "id": "Makan Trad",
+   "name": "Makan Traore"
+  },
+  {
+   "id": "Makhmud Sabyrkhin",
+   "name": "Makhmud Sabyrkhan"
+  },
+  {
    "id": "Malkhas Amodeo",
    "name": "Malkhas Amoyan"
+  },
+  {
+   "id": "Manny Pacquizo",
+   "name": "Manny Pacquiao"
   },
   {
    "id": "Marat Grigoryan",
    "name": "Marat Grigorian"
   },
   {
+   "id": "Marcelo Garros",
+   "name": "Marcelo Garcia"
+  },
+  {
+   "id": "Marco Verdinez",
+   "name": "Marco Verde"
+  },
+  {
+   "id": "Marcus Blair",
+   "name": "Marcus Blaze"
+  },
+  {
    "id": "Mario Barros",
    "name": "Mario Barrios"
+  },
+  {
+   "id": "Mario Kinderman",
+   "name": "Mario Kindelan"
+  },
+  {
+   "id": "Mark Kerra",
+   "name": "Mark Kerr"
+  },
+  {
+   "id": "Mark Lopes",
+   "name": "Mark Lopez"
+  },
+  {
+   "id": "Mark Magsato",
+   "name": "Mark Magsayo"
   },
   {
    "id": "Marlon Tapalas",
@@ -48411,8 +49279,20 @@
    "name": "Martin Bakole"
   },
   {
+   "id": "Marvin Haga",
+   "name": "Marvin Hagler"
+  },
+  {
    "id": "Masaki Noia",
    "name": "Masaki Noiri"
+  },
+  {
+   "id": "Masamichi Yabuka",
+   "name": "Masamichi Yabuki"
+  },
+  {
+   "id": "Masato Kobayani",
+   "name": "Masato Kobayashi"
   },
   {
    "id": "Mason Parra",
@@ -48435,6 +49315,10 @@
    "name": "Matvey Kanikovskiy"
   },
   {
+   "id": "Max McEneldy",
+   "name": "Max McEnelly"
+  },
+  {
    "id": "Maxime-Gael Ngayaper",
    "name": "Maxime-Gael Ngayap"
   },
@@ -48443,8 +49327,16 @@
    "name": "Mehran Barkhordari"
   },
   {
+   "id": "Meiirim Nursultarov",
+   "name": "Meiirim Nursultanov"
+  },
+  {
    "id": "Meng Lingzha",
    "name": "Meng Lingzhe"
+  },
+  {
+   "id": "Meyer Shapillo",
+   "name": "Meyer Shapiro"
   },
   {
    "id": "Meyram Alvear",
@@ -48459,6 +49351,14 @@
    "name": "Michael Boapeah"
   },
   {
+   "id": "Michael Calienno",
+   "name": "Michael Caliendo"
+  },
+  {
+   "id": "Michael Conroy",
+   "name": "Michael Conlan"
+  },
+  {
    "id": "Michael Pixleyi",
    "name": "Michael Pixley"
   },
@@ -48471,12 +49371,40 @@
    "name": "Mick Terrill"
   },
   {
+   "id": "Miguel Cotero",
+   "name": "Miguel Cotto"
+  },
+  {
    "id": "Miguel Trindado",
    "name": "Miguel Trindade"
   },
   {
+   "id": "Mijain Lopes",
+   "name": "Mijain Lopez"
+  },
+  {
+   "id": "Mike Tysono",
+   "name": "Mike Tyson"
+  },
+  {
    "id": "Milos Cvjeticanson",
    "name": "Milos Cvjeticanin"
+  },
+  {
+   "id": "Mirco Cuevas",
+   "name": "Mirco Cuello"
+  },
+  {
+   "id": "Mirko Cro Copes",
+   "name": "Mirko Cro Cop"
+  },
+  {
+   "id": "Mitchell Mesenbrick",
+   "name": "Mitchell Mesenbrink"
+  },
+  {
+   "id": "Mite Yines",
+   "name": "Mite Yine"
   },
   {
    "id": "Mohamed Khalil Jendouri",
@@ -48491,6 +49419,10 @@
    "name": "Mohammadhadi Saravi"
   },
   {
+   "id": "Moon Dae-sunabe",
+   "name": "Moon Dae-sung"
+  },
+  {
    "id": "Mory Krofak",
    "name": "Mory Kromah"
   },
@@ -48499,12 +49431,28 @@
    "name": "Moses Itauma"
   },
   {
+   "id": "Muhammad Aliev",
+   "name": "Muhammad Ali"
+  },
+  {
+   "id": "Mukhammedsabyr Bazant",
+   "name": "Mukhammedsabyr Bazarbay"
+  },
+  {
+   "id": "Munarbek Seiitek",
+   "name": "Munarbek Seiitbek"
+  },
+  {
    "id": "Murad Mammadzada",
    "name": "Murad Mammadov"
   },
   {
    "id": "Murat Gassama",
    "name": "Murat Gassiev"
+  },
+  {
+   "id": "Murat Khasilov",
+   "name": "Murat Khasanov"
   },
   {
    "id": "Murodjon Akhmadaev",
@@ -48531,12 +49479,36 @@
    "name": "Nabil Khachab"
   },
   {
+   "id": "Naimjon Tuhtaboev",
+   "name": "Naimjon Tuhtaboyev"
+  },
+  {
+   "id": "Namsaknoi Yudthagarngaman",
+   "name": "Namsaknoi Yudthagarngamtorn"
+  },
+  {
    "id": "Nao Kusasa",
    "name": "Nao Kusaka"
   },
   {
    "id": "Naoya Inouchi",
    "name": "Naoya Inoue"
+  },
+  {
+   "id": "Nathan Orchand",
+   "name": "Nathan Orchard"
+  },
+  {
+   "id": "Neil Adamov",
+   "name": "Neil Adams"
+  },
+  {
+   "id": "Nelvie Tiafacke",
+   "name": "Nelvie Tiafack"
+  },
+  {
+   "id": "Nic Bouzy",
+   "name": "Nic Bouzakis"
   },
   {
    "id": "Nicholas Meredith",
@@ -48551,6 +49523,10 @@
    "name": "Nico Carrillo"
   },
   {
+   "id": "Nieky Holzer",
+   "name": "Nieky Holzken"
+  },
+  {
    "id": "Nikoloz Sherazadishati",
    "name": "Nikoloz Sherazadishvili"
   },
@@ -48559,16 +49535,40 @@
    "name": "Noel Mikaelian"
   },
   {
+   "id": "Nong-O Gaiyanghao",
+   "name": "Nong-O Gaiyanghadao"
+  },
+  {
    "id": "Nong-O Hamada",
    "name": "Nong-O Hama"
+  },
+  {
+   "id": "Nurbek Oralbayan",
+   "name": "Nurbek Oralbay"
   },
   {
    "id": "O'Shaquie Fostera",
    "name": "O'Shaquie Foster"
   },
   {
+   "id": "Oleksandr Khyzhniuk",
+   "name": "Oleksandr Khyzhniak"
+  },
+  {
    "id": "Oleksandr Usyko",
    "name": "Oleksandr Usyk"
+  },
+  {
+   "id": "Omar Trindado",
+   "name": "Omar Trinidad"
+  },
+  {
+   "id": "Omari Jonas",
+   "name": "Omari Jones"
+  },
+  {
+   "id": "Oscar De La Hoyos",
+   "name": "Oscar De La Hoya"
   },
   {
    "id": "Oscar Pinal",
@@ -48581,6 +49581,10 @@
   {
    "id": "Owen Jong",
    "name": "Owen Jones"
+  },
+  {
+   "id": "Owen Livesiy",
+   "name": "Owen Livesey"
   },
   {
    "id": "PJ Barco",
@@ -48599,6 +49603,10 @@
    "name": "Paddy Donovan"
   },
   {
+   "id": "Paddy Gallaghir",
+   "name": "Paddy Gallagher"
+  },
+  {
    "id": "Panpayak Jitmuangon",
    "name": "Panpayak Jitmuangnon"
   },
@@ -48607,8 +49615,28 @@
    "name": "Park Tae-joon"
   },
   {
+   "id": "Parker Keckeison",
+   "name": "Parker Keckeisen"
+  },
+  {
    "id": "Parviz Nasiboev",
    "name": "Parviz Nasibov"
+  },
+  {
+   "id": "Pat McCormick",
+   "name": "Pat McCormack"
+  },
+  {
+   "id": "Pat Shahghori",
+   "name": "Pat Shahgholi"
+  },
+  {
+   "id": "Pat Smish",
+   "name": "Pat Smith"
+  },
+  {
+   "id": "Patrick Bron",
+   "name": "Patrick Brown"
   },
   {
    "id": "Paul Ardrey",
@@ -48619,16 +49647,44 @@
    "name": "Pawel Jaworski"
   },
   {
+   "id": "Pedro Carrazoni",
+   "name": "Pedro Carrasco"
+  },
+  {
    "id": "Pedro Machach",
    "name": "Pedro Machado"
+  },
+  {
+   "id": "Pernell Whitmer",
+   "name": "Pernell Whitaker"
+  },
+  {
+   "id": "Peter Aeras",
+   "name": "Peter Aerts"
+  },
+  {
+   "id": "Peter McGrattan",
+   "name": "Peter McGrail"
   },
   {
    "id": "Peter Paltchuk",
    "name": "Peter Paltchik"
   },
   {
+   "id": "Peter Seisenbacer",
+   "name": "Peter Seisenbacher"
+  },
+  {
    "id": "Petpanomrung Kiatmuukuno",
    "name": "Petpanomrung Kiatmuukao"
+  },
+  {
+   "id": "Phumelele Cafaro",
+   "name": "Phumelele Cafu"
+  },
+  {
+   "id": "Phyan Thwayan",
+   "name": "Phyan Thway"
   },
   {
    "id": "Prajanchai Saenchaikel",
@@ -48639,12 +49695,24 @@
    "name": "Quentin Mahauden"
   },
   {
+   "id": "Rafael Aghajani",
+   "name": "Rafael Aghayev"
+  },
+  {
    "id": "Rafael Albazi",
    "name": "Rafael Alba"
   },
   {
    "id": "Rafael Espinosa",
    "name": "Rafael Espinoza"
+  },
+  {
+   "id": "Rafael Lozar",
+   "name": "Rafael Lozano"
+  },
+  {
+   "id": "Rafael Mendez",
+   "name": "Rafael Mendes"
   },
   {
    "id": "Rafi Bohn",
@@ -48657,6 +49725,14 @@
   {
    "id": "Ramon Cardona",
    "name": "Ramon Cardenas"
+  },
+  {
+   "id": "Ramon Dekkerse",
+   "name": "Ramon Dekkers"
+  },
+  {
+   "id": "Raul Curtis",
+   "name": "Raul Curiel"
   },
   {
    "id": "Raul Martins",
@@ -48679,8 +49755,16 @@
    "name": "Regian Eersel"
   },
   {
+   "id": "Regis Prograves",
+   "name": "Regis Prograis"
+  },
+  {
    "id": "Rei Higuera",
    "name": "Rei Higuchi"
+  },
+  {
+   "id": "Remy Bonjasbay",
+   "name": "Remy Bonjasky"
   },
   {
    "id": "Rey Varela",
@@ -48691,12 +49775,24 @@
    "name": "Riamu Sera"
   },
   {
+   "id": "Ricardo Sanders",
+   "name": "Ricardo Sandoval"
+  },
+  {
+   "id": "Richard Alarcono",
+   "name": "Richard Alarcon"
+  },
+  {
    "id": "Richard Torres",
    "name": "Richard Torrez"
   },
   {
    "id": "Richardson Hitchines",
    "name": "Richardson Hitchins"
+  },
+  {
+   "id": "Rickson Graves",
+   "name": "Rickson Gracie"
   },
   {
    "id": "Rico Verhoevan",
@@ -48707,8 +49803,28 @@
    "name": "Rider Zuchi"
   },
   {
+   "id": "Ridge Lovert",
+   "name": "Ridge Lovett"
+  },
+  {
    "id": "Riza Kayani",
    "name": "Riza Kayaalp"
+  },
+  {
+   "id": "Rob Kamaran",
+   "name": "Rob Kaman"
+  },
+  {
+   "id": "Robeisy Ramires",
+   "name": "Robeisy Ramirez"
+  },
+  {
+   "id": "Robert Drysdage",
+   "name": "Robert Drysdale"
+  },
+  {
+   "id": "Roberto Durban",
+   "name": "Roberto Duran"
   },
   {
    "id": "Robin Safarov",
@@ -48719,8 +49835,24 @@
    "name": "Robson Conceicao"
   },
   {
+   "id": "Rocco Wells",
+   "name": "Rocco Welsh"
+  },
+  {
+   "id": "Rocky Elaman",
+   "name": "Rocky Elam"
+  },
+  {
+   "id": "Rocky Marcos",
+   "name": "Rocky Marciano"
+  },
+  {
    "id": "Rodtang Jitmuangon",
    "name": "Rodtang Jitmuangnon"
+  },
+  {
+   "id": "Roger Graves",
+   "name": "Roger Gracie"
   },
   {
    "id": "Rolando Romera",
@@ -48731,12 +49863,56 @@
    "name": "Roman Kryklia"
   },
   {
+   "id": "Roman Vladev",
+   "name": "Roman Vlasov"
+  },
+  {
+   "id": "Romulo Barrio",
+   "name": "Romulo Barral"
+  },
+  {
+   "id": "Ronaldo Sousa",
+   "name": "Ronaldo Souza"
+  },
+  {
+   "id": "Roniel Iglesintes",
+   "name": "Roniel Iglesias"
+  },
+  {
    "id": "Roosevelt Souto",
    "name": "Roosevelt Sousa"
   },
   {
+   "id": "Roscoe Hilaj",
+   "name": "Roscoe Hill"
+  },
+  {
+   "id": "Ross Nicholas",
+   "name": "Ross Nicholls"
+  },
+  {
+   "id": "Roy Jonas",
+   "name": "Roy Jones"
+  },
+  {
+   "id": "Royler Graves",
+   "name": "Royler Gracie"
+  },
+  {
+   "id": "Rubens Charleson",
+   "name": "Rubens Charles"
+  },
+  {
    "id": "Rukiya Anpos",
    "name": "Rukiya Anpo"
+  },
+  {
+   "id": "Rulon Gardnar",
+   "name": "Rulon Gardner"
+  },
+  {
+   "id": "Ruslan Abdullayev",
+   "name": "Ruslan Abdullaev"
   },
   {
    "id": "Ryan Garner",
@@ -48745,6 +49921,10 @@
   {
    "id": "Ryan Rozizoda",
    "name": "Ryan Rozicki"
+  },
+  {
+   "id": "Ryosuke Nishio",
+   "name": "Ryosuke Nishida"
   },
   {
    "id": "Ryuju Nagayala",
@@ -48759,12 +49939,28 @@
    "name": "Saeid Esmaeili"
   },
   {
+   "id": "Saenchai Sor Kingad",
+   "name": "Saenchai Sor Kingstar"
+  },
+  {
+   "id": "Saidel Horie",
+   "name": "Saidel Horta"
+  },
+  {
    "id": "Sajad Ganjzadah",
    "name": "Sajad Ganjzadeh"
   },
   {
+   "id": "Saken Bibossirov",
+   "name": "Saken Bibossinov"
+  },
+  {
    "id": "Salvador Casella",
    "name": "Salvador Cases"
+  },
+  {
+   "id": "Salvador Sanches",
+   "name": "Salvador Sanchez"
   },
   {
    "id": "Sam Goode",
@@ -48773,6 +49969,10 @@
   {
    "id": "Sam-A Kaiyanghadano",
    "name": "Sam-A Kaiyanghadao"
+  },
+  {
+   "id": "Samart Payakaron",
+   "name": "Samart Payakaroon"
   },
   {
    "id": "Samuel Nagano",
@@ -48787,12 +49987,24 @@
    "name": "Sanshiro Murao"
   },
   {
+   "id": "Sasha Moises",
+   "name": "Sasha Moisa"
+  },
+  {
    "id": "Satanfah Racho",
    "name": "Satanfah Rachanon"
   },
   {
    "id": "Saul Alvarado",
    "name": "Saul Alvarez"
+  },
+  {
+   "id": "Saw Ga Mwes",
+   "name": "Saw Ga Mwe"
+  },
+  {
+   "id": "Saw Nga Manas",
+   "name": "Saw Nga Man"
   },
   {
    "id": "Sebastian Fundoda",
@@ -48815,12 +50027,24 @@
    "name": "Semen Novikov"
   },
   {
+   "id": "Semmy Schisani",
+   "name": "Semmy Schilt"
+  },
+  {
    "id": "Seo Geon-woods",
    "name": "Seo Geon-woo"
   },
   {
+   "id": "Sergei Beloglanov",
+   "name": "Sergei Beloglazov"
+  },
+  {
    "id": "Sergej Masloboev",
    "name": "Sergej Maslobojev"
+  },
+  {
+   "id": "Sergio Vegh",
+   "name": "Sergio Vega"
   },
   {
    "id": "Serhii Bohannan",
@@ -48831,8 +50055,20 @@
    "name": "Serkan Ozcaglayan"
   },
   {
+   "id": "Servet Tazeguly",
+   "name": "Servet Tazegul"
+  },
+  {
+   "id": "Sewon Okazaki",
+   "name": "Sewon Okazawa"
+  },
+  {
    "id": "Shadow Singmakin",
    "name": "Shadow Singmawin"
+  },
+  {
+   "id": "Shakhram Giyasaev",
+   "name": "Shakhram Giyasov"
   },
   {
    "id": "Shakur Steveson",
@@ -48841,6 +50077,22 @@
   {
    "id": "Shamil Sharatov",
    "name": "Shamil Sharipov"
+  },
+  {
+   "id": "Shayne Van Nessar",
+   "name": "Shayne Van Ness"
+  },
+  {
+   "id": "Shohei Onorez",
+   "name": "Shohei Ono"
+  },
+  {
+   "id": "Shudai Haratyk",
+   "name": "Shudai Harada"
+  },
+  {
+   "id": "Shwe Saijo",
+   "name": "Shwe Sai"
   },
   {
    "id": "Simone Alessono",
@@ -48859,12 +50111,24 @@
    "name": "Sitthichai Sitsongpeenong"
   },
   {
+   "id": "Soe Lin Oa",
+   "name": "Soe Lin Oo"
+  },
+  {
+   "id": "Sofiane Oumida",
+   "name": "Sofiane Oumiha"
+  },
+  {
    "id": "Soichi Hashigami",
    "name": "Soichi Hashimoto"
   },
   {
    "id": "Somon Makhmatbekov",
    "name": "Somon Makhmadbekov"
+  },
+  {
+   "id": "Somrak Khamsut",
+   "name": "Somrak Khamsing"
   },
   {
    "id": "Souleymane Cissoko",
@@ -48879,12 +50143,20 @@
    "name": "Stefan Latescu"
   },
   {
+   "id": "Stephen Buchaev",
+   "name": "Stephen Buchanan"
+  },
+  {
    "id": "Stephen Fuller",
    "name": "Stephen Fulton"
   },
   {
    "id": "Steven Dacoska",
    "name": "Steven Dacosta"
+  },
+  {
+   "id": "Steven Lopes",
+   "name": "Steven Lopez"
   },
   {
    "id": "Stoyan Koprivlewski",
@@ -48895,12 +50167,24 @@
    "name": "Subriel Matias"
   },
   {
+   "id": "Sugar Ray Leong",
+   "name": "Sugar Ray Leonard"
+  },
+  {
+   "id": "Sugar Ray Robinet",
+   "name": "Sugar Ray Robinson"
+  },
+  {
    "id": "Superbon Singmakin",
    "name": "Superbon Singmawin"
   },
   {
    "id": "Superlek Kiatmuukuno",
    "name": "Superlek Kiatmuukao"
+  },
+  {
+   "id": "Tadahiro Nomurodov",
+   "name": "Tadahiro Nomura"
   },
   {
    "id": "Taha Akgula",
@@ -48935,6 +50219,10 @@
    "name": "Tareg Hamedi"
   },
   {
+   "id": "Tarik Hopstik",
+   "name": "Tarik Hopstock"
+  },
+  {
    "id": "Tarik Khbaboz",
    "name": "Tarik Khbabez"
   },
@@ -48963,6 +50251,10 @@
    "name": "Tayfun Ozcan"
   },
   {
+   "id": "Taylor Pearmon",
+   "name": "Taylor Pearman"
+  },
+  {
    "id": "Teddy Ring",
    "name": "Teddy Riner"
   },
@@ -48975,8 +50267,20 @@
    "name": "Tenshin Nasukawa"
   },
   {
+   "id": "Teofilo Steveson",
+   "name": "Teofilo Stevenson"
+  },
+  {
    "id": "Teofimo Lopes",
    "name": "Teofimo Lopez"
+  },
+  {
+   "id": "Teremoana Teremona",
+   "name": "Teremoana Teremoana"
+  },
+  {
+   "id": "Terence Crawfordi",
+   "name": "Terence Crawford"
   },
   {
    "id": "Thalison Soaras",
@@ -48991,6 +50295,18 @@
    "name": "Theodoros Tselidis"
   },
   {
+   "id": "Thomas Heares",
+   "name": "Thomas Hearns"
+  },
+  {
+   "id": "Thway Thit Win Hlali",
+   "name": "Thway Thit Win Hlaing"
+  },
+  {
+   "id": "Tim Tszya",
+   "name": "Tim Tszyu"
+  },
+  {
    "id": "Timur Arburua",
    "name": "Timur Arbuzov"
   },
@@ -48999,12 +50315,32 @@
    "name": "Tommy Langaker"
   },
   {
+   "id": "Too Toi",
+   "name": "Too Too"
+  },
+  {
+   "id": "Toshihiko Kogao",
+   "name": "Toshihiko Koga"
+  },
+  {
    "id": "Tristani Mosakhlishvandi",
    "name": "Tristani Mosakhlishvili"
   },
   {
+   "id": "Troy Spratuly",
+   "name": "Troy Spratley"
+  },
+  {
    "id": "Tulga Tumur Ochilov",
    "name": "Tulga Tumur Ochir"
+  },
+  {
+   "id": "Tun Tun Minus",
+   "name": "Tun Tun Min"
+  },
+  {
+   "id": "Turabek Khabibulloev",
+   "name": "Turabek Khabibullaev"
   },
   {
    "id": "Turpal Bisultarov",
@@ -49013,6 +50349,10 @@
   {
    "id": "Tyjani Beztali",
    "name": "Tyjani Beztati"
+  },
+  {
+   "id": "Tyler Kasai",
+   "name": "Tyler Kasak"
   },
   {
    "id": "Tyson Furyan",
@@ -49051,6 +50391,10 @@
    "name": "Vagner Rocha"
   },
   {
+   "id": "Vasiliy Lomachento",
+   "name": "Vasiliy Lomachenko"
+  },
+  {
    "id": "Vergil Ortian",
    "name": "Vergil Ortiz"
   },
@@ -49067,6 +50411,14 @@
    "name": "Viktor Rassadin"
   },
   {
+   "id": "Vincent Robinet",
+   "name": "Vincent Robinson"
+  },
+  {
+   "id": "Vitali Klitschiro",
+   "name": "Vitali Klitschko"
+  },
+  {
    "id": "Vito Arujai",
    "name": "Vito Arujau"
   },
@@ -49075,8 +50427,32 @@
    "name": "Vito Dell'Aquila"
   },
   {
+   "id": "Vladimir Shishkov",
+   "name": "Vladimir Shishkin"
+  },
+  {
+   "id": "Volk Hanes",
+   "name": "Volk Han"
+  },
+  {
+   "id": "Wan Chaieb",
+   "name": "Wan Chai"
+  },
+  {
+   "id": "Wanderley Perera",
+   "name": "Wanderley Pereira"
+  },
+  {
+   "id": "Wayne Ottoni",
+   "name": "Wayne Otto"
+  },
+  {
    "id": "Wei Rue",
    "name": "Wei Rui"
+  },
+  {
+   "id": "Willem Rus",
+   "name": "Willem Ruska"
   },
   {
    "id": "William Tackent",
@@ -49091,16 +50467,36 @@
    "name": "Willian Lima"
   },
   {
+   "id": "Willy Hutchinton",
+   "name": "Willy Hutchinson"
+  },
+  {
+   "id": "Wladimir Klitschiro",
+   "name": "Wladimir Klitschko"
+  },
+  {
    "id": "Wyatt Hendrickman",
    "name": "Wyatt Hendrickson"
+  },
+  {
+   "id": "Wyatt Sanfordi",
+   "name": "Wyatt Sanford"
   },
   {
    "id": "Xander Zayakin",
    "name": "Xander Zayas"
   },
   {
+   "id": "Yan Naing Tuni",
+   "name": "Yan Naing Tun"
+  },
+  {
    "id": "Yasmani Acosawa",
    "name": "Yasmani Acosta"
+  },
+  {
+   "id": "Yasuhiro Yamashima",
+   "name": "Yasuhiro Yamashita"
   },
   {
    "id": "Yatan Buendia",
@@ -49109,6 +50505,22 @@
   {
    "id": "Yeldos Smetaev",
    "name": "Yeldos Smetov"
+  },
+  {
+   "id": "Yodsanklai Fairtexan",
+   "name": "Yodsanklai Fairtex"
+  },
+  {
+   "id": "Yoenis Tellaz",
+   "name": "Yoenis Tellez"
+  },
+  {
+   "id": "Yonger Basto",
+   "name": "Yonger Bastida"
+  },
+  {
+   "id": "Yoshiki Takemi",
+   "name": "Yoshiki Takei"
   },
   {
    "id": "Yousef Badat",
@@ -49131,12 +50543,28 @@
    "name": "Zain Retherford"
   },
   {
+   "id": "Zaur Abdulloev",
+   "name": "Zaur Abdullaev"
+  },
+  {
    "id": "Zaur Ugulov",
    "name": "Zaur Uguev"
   },
   {
+   "id": "Zelfa Barretos",
+   "name": "Zelfa Barrett"
+  },
+  {
    "id": "Zelym Kotsoev",
    "name": "Zelym Kotsoiev"
+  },
+  {
+   "id": "Zeth Romero",
+   "name": "Zeth Romney"
+  },
+  {
+   "id": "Zeyad Ishaich",
+   "name": "Zeyad Ishaish"
   },
   {
    "id": "Zhan Belenibek",
@@ -49149,6 +50577,10 @@
   {
    "id": "Zholaman Sharshenbetov",
    "name": "Zholaman Sharshenbekov"
+  },
+  {
+   "id": "Zou Shimizu",
+   "name": "Zou Shiming"
   }
  ],
  "leagues": [

@@ -27,8 +27,8 @@ String nombreDeLlegada(Llegada l) => switch (l) {
     };
 
 String consejoDeLlegada(Llegada l) => switch (l) {
-      Llegada.fresco => 'Has aflojado a tiempo: sales a la jaula entero.',
-      Llegada.aPunto => 'Un poco de carga, nada que se note en la jaula.',
+      Llegada.fresco => 'Has aflojado a tiempo: sales entero.',
+      Llegada.aPunto => 'Un poco de carga, nada que se note.',
       Llegada.cargado => 'Llegas con las piernas pesadas. Descansa los últimos días.',
       Llegada.pasado => 'Te has pasado entrenando: se va a notar. Descansa ya.',
     };

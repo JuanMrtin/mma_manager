@@ -7,6 +7,7 @@
 // Rendimiento: las listas son perezosas (builder), lo filtrado se calcula al
 // cambiar de filtro y no en cada build, las miniaturas no se animan y van con
 // su RepaintBoundary, y las imágenes se decodifican al tamaño en que se ven.
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -104,12 +105,17 @@ class _AppTuboState extends State<AppTubo> {
   /// lleva la etiqueta de nuevo mientras estás en la app.
   int _vistoAntes = 0;
 
+  /// Lo que se prepara más allá de la pantalla. Al abrir, casi nada: que la app
+  /// salga al momento; el resto, cuando ya está abierta.
+  double _preparado = 100;
+
   Manager get m => widget.manager;
   Tubo get t => m.tubo;
 
   @override
   void initState() {
     super.initState();
+    _espera = Timer(const Duration(milliseconds: 420), () => setState(() => _preparado = 1400));
     m.asegurarVideos();
     _vistoAntes = t.ultimoVisto;
     t.marcarVistos();
@@ -118,6 +124,14 @@ class _AppTuboState extends State<AppTubo> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) widget.alCambiar?.call();
     });
+  }
+
+  late final Timer _espera;
+
+  @override
+  void dispose() {
+    _espera.cancel();
+    super.dispose();
   }
 
   @override
@@ -223,7 +237,7 @@ class _AppTuboState extends State<AppTubo> {
                   key: const Key('listaTubo'),
                   // Las de más abajo se preparan antes de llegar: al deslizar
                   // ya están pintadas.
-                  cacheExtent: 1400,
+                  cacheExtent: _preparado,
                   padding: EdgeInsets.only(bottom: 24 + MediaQuery.paddingOf(context).bottom),
                   itemCount: n,
                   itemBuilder: (context, i) {

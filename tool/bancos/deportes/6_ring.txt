@@ -1,0 +1,535 @@
+## boxeo
+# estudio
+{0} toma el centro del ring y {1} gira por fuera, pegado a las cuerdas. | {0} takes the centre of the ring and {1} circles outside, close to the ropes. | {0} toma o centro do ringue e {1} gira por fora, perto das cordas.
+Se estudian. Dos amagos de hombro y ninguna mano. | They study each other. Two shoulder feints and no hands. | Eles se estudam. Duas fintas de ombro e nenhuma mão.
+{0} pasea el jab delante de la cara de {1}. Solo quiere que lo mire. | {0} parades the jab in front of {1}'s face. He just wants him to look at it. | {0} passeia o jab na frente do rosto de {1}. Só quer que ele olhe.
+{1} pone el pie izquierdo por fuera del de {0}. Se pelea por esos centímetros. | {1} gets his lead foot outside {0}'s. They're fighting over inches. | {1} põe o pé esquerdo por fora do de {0}. Brigam por centímetros.
+{0} apoya la espalda en las cuerdas y deja que {1} se acerque. | {0} leans on the ropes and lets {1} come. | {0} apoia as costas nas cordas e deixa {1} se aproximar.
+Ritmo de asalto largo: nadie tiene prisa todavía. | Long-fight pace: nobody's in a hurry yet. | Ritmo de luta longa: ninguém tem pressa ainda.
+{0} golpea los guantes de {1} para ver cómo reacciona. | {0} taps at {1}'s gloves to see how he reacts. | {0} bate nas luvas de {1} para ver como reage.
+{1} balancea el tronco y no deja la cabeza quieta un segundo. | {1} sways at the waist and never keeps his head still. | {1} balança o tronco e não deixa a cabeça parada um segundo.
+# cabeza
+Jab de {0} a la nariz. {1} da un paso atrás y se la toca. | Jab by {0} to the nose. {1} steps back and touches it. | Jab de {0} no nariz. {1} dá um passo atrás e toca nele.
+{0} esquiva hacia dentro y conecta el gancho corto a la sien. | {0} slips inside and lands the short hook to the temple. | {0} esquiva para dentro e encaixa o gancho curto na têmpora.
+Derecha recta de {0} por el medio de los guantes. | Straight right by {0} through the middle of the gloves. | Direita reta de {0} pelo meio das luvas.
+{0} le levanta la barbilla a {1} con un uppercut de los cortos. | {0} lifts {1}'s chin with a short uppercut. | {0} levanta o queixo de {1} com um uppercut curto.
+Cruzado de {0} por encima del jab de {1}. | Cross by {0} over the top of {1}'s jab. | Cruzado de {0} por cima do jab de {1}.
+{0} mete la izquierda cuando {1} volvía a la guardia. | {0} sneaks the left in as {1} was resetting. | {0} encaixa a esquerda quando {1} voltava à guarda.
+{0} saca el gancho saliendo de las cuerdas. {1} no lo esperaba. | {0} throws the hook coming off the ropes. {1} didn't expect it. | {0} solta o gancho saindo das cordas. {1} não esperava.
+Volado de {0} que cae en la oreja de {1}. | Looping overhand by {0} that lands on {1}'s ear. | Overhand de {0} que cai na orelha de {1}.
+# combo
+Uno-dos de {0} y gancho para cerrar. {1} se tapa tarde. | One-two by {0} and a hook to finish. {1} covers late. | Um-dois de {0} e gancho para fechar. {1} se cobre tarde.
+{0} trabaja en la corta: abajo, abajo, arriba. | {0} works up close: low, low, high. | {0} trabalha de perto: embaixo, embaixo, em cima.
+{0} encierra a {1} en la esquina y le suelta seis manos. | {0} pins {1} in the corner and lets six punches go. | {0} fecha {1} no córner e solta seis golpes.
+Doble jab, derecha y paso al lado de {0}. De libro. | Double jab, right hand and side step by {0}. By the book. | Jab duplo, direita e passo ao lado de {0}. De manual.
+{0} encadena gancho y uppercut con la misma mano. | {0} strings a hook and an uppercut with the same hand. | {0} encadeia gancho e uppercut com a mesma mão.
+{0} pega, pivota y vuelve a pegar desde otro sitio. | {0} hits, pivots and hits again from somewhere else. | {0} bate, pivota e bate de novo de outro lugar.
+Ráfaga de {0} con {1} contra las cuerdas. El árbitro se acerca un paso. | A flurry by {0} with {1} on the ropes. The referee takes a step closer. | Rajada de {0} com {1} nas cordas. O árbitro se aproxima um passo.
+{0} lanza cinco y entran tres. {1} aprieta el bucal. | {0} throws five and three land. {1} bites his mouthguard. | {0} solta cinco e entram três. {1} morde o protetor.
+# cuerpo
+Gancho de {0} al hígado. {1} baja el codo un segundo tarde. | Hook by {0} to the liver. {1} drops his elbow a second late. | Gancho de {0} no fígado. {1} baixa o cotovelo um segundo tarde.
+{0} dobla las piernas y mete el directo al estómago. | {0} bends his legs and puts the straight to the stomach. | {0} dobra as pernas e encaixa o direto no estômago.
+{0} trabaja las costillas de {1} en la corta. Eso se cobra más tarde. | {0} works {1}'s ribs inside. That bill comes later. | {0} trabalha as costelas de {1} na curta distância. Isso se cobra mais tarde.
+Izquierda abajo de {0}. {1} suelta el aire entre los dientes. | Left downstairs by {0}. {1} hisses through his teeth. | Esquerda embaixo de {0}. {1} solta o ar entre os dentes.
+Dos ganchos al costado de {0}, uno detrás de otro en el mismo sitio. | Two hooks to the side by {0}, one after the other in the same spot. | Dois ganchos no lado de {0}, um atrás do outro no mesmo lugar.
+# falla
+{0} suelta la derecha y {1} rueda por debajo. | {0} lets the right go and {1} rolls under it. | {0} solta a direita e {1} rola por baixo.
+{0} pega en el hombro de {1}. Buena guardia. | {0} hits {1}'s shoulder. Good defence. | {0} acerta o ombro de {1}. Boa guarda.
+{1} da un paso atrás y el gancho de {0} pasa de largo. | {1} takes a step back and {0}'s hook sails by. | {1} dá um passo atrás e o gancho de {0} passa direto.
+{1} para el jab con la palma y sale por la izquierda. | {1} parries the jab and leaves to the left. | {1} para o jab com a palma e sai pela esquerda.
+{0} persigue a {1} por el ring y siempre llega medio paso tarde. | {0} chases {1} around the ring, always half a step late. | {0} persegue {1} pelo ringue e sempre chega meio passo tarde.
+{1} se echa atrás en las cuerdas y las tres manos de {0} dan en el aire. | {1} leans back on the ropes and all three of {0}'s punches hit air. | {1} se inclina nas cordas e os três golpes de {0} acertam o ar.
+{0} busca el uppercut y {1} le agarra los brazos. | {0} looks for the uppercut and {1} ties up his arms. | {0} busca o uppercut e {1} segura os braços dele.
+{1} esconde la barbilla detrás del hombro. {0} no encuentra nada. | {1} hides his chin behind the shoulder. {0} finds nothing. | {1} esconde o queixo atrás do ombro. {0} não acha nada.
+# cruce
+Se cruzan en el centro del ring. Entran las dos izquierdas. | They trade in the centre of the ring. Both lefts land. | Trocam no centro do ringue. Entram as duas esquerdas.
+{0} pega y {1} devuelve antes de que baje la mano. | {0} hits and {1} answers before the hand comes back. | {0} bate e {1} devolve antes de a mão baixar.
+Medio minuto cabeza con cabeza, pegándose en la corta. | Half a minute head to head, trading inside. | Meio minuto cabeça com cabeça, trocando de perto.
+Derecha de {0}, derecha de {1}. Los dos asienten. | Right from {0}, right from {1}. Both nod. | Direita de {0}, direita de {1}. Os dois acenam.
+# paliza
+{0} no le deja salir de la esquina. Mano, mano, mano. | {0} won't let him out of the corner. Punch, punch, punch. | {0} não o deixa sair do canto. Mão, mão, mão.
+A {1} se le ha bajado la guardia y {0} pega donde quiere. | {1}'s guard has dropped and {0} lands wherever he wants. | A guarda de {1} baixou e {0} bate onde quer.
+{0} lleva un minuto entero encima de {1}. Su esquina le grita que agarre. | {0} has been on top of {1} for a full minute. His corner screams at him to hold. | {0} está há um minuto inteiro em cima de {1}. O córner grita para ele agarrar.
+{1} da vueltas al ring y {0} le corta el paso una y otra vez. | {1} circles the ring and {0} cuts him off again and again. | {1} dá voltas no ringue e {0} corta o caminho uma e outra vez.
+{0} tiene a {1} en las cuerdas y no deja de pegar. El árbitro mira muy de cerca. | {0} has {1} on the ropes and won't stop punching. The referee is looking very closely. | {0} tem {1} nas cordas e não para de bater. O árbitro olha bem de perto.
+{1} solo se cubre. {0} busca el hueco por arriba, por abajo, por el medio. | {1} just covers up. {0} looks for the gap high, low, down the middle. | {1} só se cobre. {0} busca a brecha por cima, por baixo, pelo meio.
+{0} no le deja ni un segundo a {1}, que mira de reojo el reloj del pabellón. | {0} gives {1} not one second, and {1} sneaks a look at the arena clock. | {0} não dá um segundo a {1}, que olha de canto o relógio do ginásio.
+# final.asalto
+Campana. {0} tarda un poco en encontrar su esquina. | Bell. {0} takes a moment to find his corner. | Sino. {0} demora um pouco para achar o córner.
+{0} mete la última del asalto justo con la campana. | {0} lands the last one of the round right on the bell. | {0} acerta o último do assalto junto com o sino.
+Suenan las claquetas de los diez segundos y {0} aprieta. | The ten-second clapper sounds and {0} pushes. | Soa o aviso dos dez segundos e {0} aperta.
+{0} quiere que los jueces se queden con el último minuto. | {0} wants the last minute to be what the judges remember. | {0} quer que os juízes fiquem com o último minuto.
+Últimos segundos. {0} suelta las manos hasta la campana. | Final seconds. {0} lets his hands go until the bell. | Últimos segundos. {0} solta as mãos até o gongo.
+# grada
+Alguien grita el nombre de {0} y lo sigue media grada. | Someone shouts {0}'s name and half the stands join in. | Alguém grita o nome de {0} e meia arquibancada acompanha.
+Las primeras filas mueven la cabeza a la vez que {0}. | The front rows move their heads along with {0}. | As primeiras filas mexem a cabeça junto com {0}.
+Silbidos, y luego un aplauso largo para los dos. | Whistles, then a long round of applause for both. | Assobios, e depois um aplauso longo para os dois.
+La gente de las últimas filas ya está de pie. | The people in the back rows are already standing. | O pessoal das últimas filas já está de pé.
+Un «¡oooh!» que baja de arriba abajo por el pabellón. | An "oooh!" that rolls down through the arena. | Um «oooh!» que desce pelo ginásio.
+# arbitro
+«¡Box!» El árbitro da una palmada: quiere más. | "Box!" The referee claps his hands: he wants more. | "Box!" O árbitro bate palmas: quer mais.
+Cabeza con cabeza. El árbitro les pide cuidado a los dos. | Heads together. The referee tells both to watch it. | Cabeça com cabeça. O árbitro pede cuidado aos dois.
+Se agarran. «¡Break!» El árbitro los separa y limpia los guantes de {0}. | They clinch. "Break!" The referee splits them and wipes {0}'s gloves. | Eles se agarram. «Break!» O árbitro separa e limpa as luvas de {0}.
+{1} se cuelga del cuello de {0} para respirar. El árbitro los despega. | {1} hangs on {0}'s neck to breathe. The referee peels them apart. | {1} se pendura no pescoço de {0} para respirar. O árbitro separa.
+# cae
+A LA LONA! {0} encuentra la barbilla y {1} se sienta. Se levanta a la cuenta de ocho. | DOWN GOES THE MAN! {0} finds the chin and {1} sits down. He's up at eight. | NA LONA! {0} acha o queixo e {1} senta. Levanta na contagem de oito.
+A LA LONA! {1} apoya un guante después del gancho de {0}. Ocho segundos y dice que sigue. | DOWN GOES THE MAN! {1} puts a glove down after {0}'s hook. Eight seconds and he says he's going on. | NA LONA! {1} apoia uma luva depois do gancho de {0}. Oito segundos e diz que segue.
+A LA LONA! La derecha de {0} le quita las piernas a {1}. Se agarra a la cuerda y se levanta en el siete. | DOWN GOES THE MAN! {0}'s right takes {1}'s legs away. He grabs the rope and rises at seven. | NA LONA! A direita de {0} tira as pernas de {1}. Ele segura a corda e levanta no sete.
+# nollega
+¡KO! {1} oye el diez desde el suelo. {0} ya está subido a las cuerdas. | KO! {1} hears ten from the canvas. {0} is already up on the ropes. | KO! {1} ouve o dez do chão. {0} já está em cima das cordas.
+¡KO! {0} lo manda a la lona y {1} se levanta en el diez y medio. | KO! {0} puts him on the canvas and {1} gets up at ten and a half. | KO! {0} manda à lona e {1} levanta no dez e meio.
+# tercera
+¡TKO! Tercera caída de {1} en el asalto. El árbitro abraza a {1} y se acaba. | TKO! {1}'s third knockdown of the round. The referee wraps his arms around {1} and it's over. | TKO! Terceira queda de {1} no round. O árbitro abraça {1} e acaba.
+# contra
+{0} se lanza y {1} le espera con la derecha. Contra limpia. | {0} lunges and {1} is waiting with the right. Clean counter. | {0} se lança e {1} espera com a direita. Contra limpo.
+{0} falla el gancho y {1} contesta con uno-dos. | {0} misses the hook and {1} answers with a one-two. | {0} erra o gancho e {1} responde com um-dois.
+{0} baja la izquierda. {1} llevaba un rato esperándolo. | {0} drops the left. {1} had been waiting for it. | {0} baixa a esquerda. {1} já esperava por isso fazia um tempo.
+# contrako
+¡KO! {0} entra a rematar y se encuentra el cruzado de {1}. Cae de cara. | KO! {0} goes in to finish and runs into {1}'s cross. He falls face first. | KO! {0} entra para finalizar e encontra o cruzado de {1}. Cai de cara.
+# ko.cruzado
+¡KO! Derecha de {0} por encima del jab. {1} cae hacia atrás, tieso. | KO! Right hand by {0} over the jab. {1} falls back, stiff. | KO! Direita de {0} por cima do jab. {1} cai para trás, duro.
+¡KO! {0} mete el cruzado y {1} no ha visto la mano. | KO! {0} lands the cross and {1} never saw the hand. | KO! {0} encaixa o cruzado e {1} não viu a mão.
+# ko.gancho
+¡KO! Gancho de izquierda de {0}, muy corto. {1} se apaga de pie. | KO! Left hook by {0}, very short. {1} goes out on his feet. | KO! Gancho de esquerda de {0}, bem curto. {1} apaga em pé.
+¡KO! {0} gira el gancho y las cuerdas aguantan a {1} un segundo. Luego, la lona. | KO! {0} turns the hook over and the ropes hold {1} up for a second. Then, the canvas. | KO! {0} gira o gancho e as cordas seguram {1} um segundo. Depois, a lona.
+# ko.uppercut
+¡KO! Uppercut de {0} entre los guantes. A {1} se le van los ojos al techo. | KO! Uppercut by {0} between the gloves. {1}'s eyes go to the ceiling. | KO! Uppercut de {0} entre as luvas. Os olhos de {1} vão para o teto.
+¡KO! {1} se agacha y se come el uppercut de {0}. | KO! {1} ducks right into {0}'s uppercut. | KO! {1} se abaixa e leva o uppercut de {0}.
+# ko.higado
+¡KO! Gancho de {0} al hígado. {1} hinca la rodilla y no puede respirar. Diez. | KO! Hook by {0} to the liver. {1} takes a knee and can't breathe. Ten. | KO! Gancho de {0} no fígado. {1} põe o joelho e não consegue respirar. Dez.
+# esq.respira
+Siéntate. Agua. Este asalto, jab y piernas, nada más. | Sit down. Water. This round, jab and legs, nothing else. | Senta. Água. Neste round, jab e pernas, mais nada.
+Respira hondo. Quedan muchos asaltos y los quiero todos. | Breathe deep. There are plenty of rounds left and I want them all. | Respira fundo. Faltam muitos rounds e eu quero todos.
+# esq.presion
+¡Vas por detrás en las tarjetas! ¡Llévalo a las cuerdas! | You're behind on the cards! Get him on the ropes! | Você está atrás nos cartões! Leva ele para as cordas!
+¡Corta el ring! ¡No le persigas, córtale el paso! | Cut off the ring! Don't chase him, cut him off! | Corta o ringue! Não persegue, fecha o caminho!
+# esq.cuidado
+Manos altas y jab. No le regales la corta. | Hands high and jab. Don't give him the inside. | Mãos altas e jab. Não dê a curta distância de graça.
+Lo tienes. Pega y agarra, pega y agarra. | You've got it. Hit and hold, hit and hold. | Você tem a luta. Bate e agarra, bate e agarra.
+Vas ganando. Que tire él la derecha loca. | You're winning. Let him throw the crazy right. | Está ganhando. Que ele solte a direita maluca.
+# esq.ajuste
+Baja la izquierda cuando vuelve del jab. Por ahí va la derecha. | He drops his left coming back from the jab. That's where the right goes. | Ele baixa a esquerda ao voltar do jab. É por ali que vai a direita.
+Trabaja abajo. Con los codos tan altos, el hígado está solo. | Work the body. With his elbows that high, the liver's all alone. | Trabalha embaixo. Com os cotovelos tão altos, o fígado está sozinho.
+
+## sinGuantes
+# estudio
+Los dos con las manos desnudas y el pie en la raya. Nadie las malgasta. | Both bare-handed, toe to the line. Nobody wastes a hand. | Os dois de mãos nuas e o pé na linha. Ninguém as desperdiça.
+{0} abre y cierra los dedos. Los nudillos ya le duelen. | {0} opens and closes his fingers. His knuckles hurt already. | {0} abre e fecha os dedos. Os nós já doem.
+{1} tapa la frente: ahí se rompen las manos. | {1} offers the forehead: that's where hands break. | {1} oferece a testa: é ali que as mãos quebram.
+{0} mide con la izquierda. Sin guante, cabe por cualquier sitio. | {0} measures with the left. Without a glove it fits through anything. | {0} mede com a esquerda. Sem luva, ela cabe em qualquer lugar.
+Se mueven poco. En dos minutos no hay tiempo de pasear. | They barely move. Two minutes leaves no time for strolling. | Mexem-se pouco. Em dois minutos não há tempo para passear.
+{0} busca la nuca con la mano abierta para pegar con la otra. {1} no se la da. | {0} reaches for the neck to hit with the other hand. {1} won't give it to him. | {0} busca a nuca com a mão aberta para bater com a outra. {1} não dá.
+# cabeza
+Los nudillos de {0} en el pómulo de {1}. Suena a hueso. | {0}'s knuckles on {1}'s cheekbone. It sounds like bone. | Os nós de {0} na maçã do rosto de {1}. Soa a osso.
+Jab de {0}, seco. {1} se pasa la lengua por el labio. | Jab by {0}, crisp. {1} runs his tongue over his lip. | Jab de {0}, seco. {1} passa a língua no lábio.
+{0} mete la derecha entre los antebrazos. Cabe justa. | {0} fits the right between the forearms. Just enough room. | {0} encaixa a direita entre os antebraços. Cabe justa.
+Gancho corto de {0}. A {1} se le cierra un poco el ojo. | Short hook by {0}. {1}'s eye closes a little. | Gancho curto de {0}. O olho de {1} fecha um pouco.
+{0} agarra la nuca con una mano y pega con la otra. Aquí vale. | {0} holds the neck with one hand and hits with the other. It's legal here. | {0} segura a nuca com uma mão e bate com a outra. Aqui vale.
+Uppercut de {0} con el puño desnudo. {1} aprieta los dientes. | Bare-knuckle uppercut by {0}. {1} grits his teeth. | Uppercut de {0} de punho nu. {1} cerra os dentes.
+# combo
+Izquierda, derecha y otra derecha de {0}. No hay guante que las pare. | Left, right and another right by {0}. No glove to stop them. | Esquerda, direita e outra direita de {0}. Não há luva que as pare.
+{0} trabaja agarrado: tres cortas a la oreja de {1}. | {0} works from the hold: three short ones to {1}'s ear. | {0} trabalha agarrado: três curtas na orelha de {1}.
+{0} suelta cuatro. {1} para dos con los codos y las otras dos, no. | {0} lets four go. {1} stops two with his elbows and not the other two. | {0} solta quatro. {1} para duas com os cotovelos e as outras duas, não.
+Uno-dos de {0}, y se mira la mano al acabar. | One-two by {0}, then he looks at his hand. | Um-dois de {0}, e olha a mão ao terminar.
+{0} lo lleva a las cuerdas y pega sin apretar del todo el puño. | {0} takes him to the ropes and hits without fully closing the fist. | {0} leva às cordas e bate sem fechar de todo o punho.
+# cuerpo
+{0} baja la mano a las costillas. Ahí no se rompe nada suyo. | {0} goes to the ribs. Nothing of his breaks there. | {0} desce a mão às costelas. Ali não quebra nada dele.
+Puño de {0} al estómago. Sin guante, entra más hondo. | Fist by {0} to the stomach. Without a glove it goes deeper. | Punho de {0} no estômago. Sem luva, entra mais fundo.
+Gancho de {0} al hígado. {1} encoge el lado entero. | Hook by {0} to the liver. {1}'s whole side curls. | Gancho de {0} no fígado. {1} encolhe o lado inteiro.
+# falla
+{0} da en el codo de {1} y sacude la mano. | {0} hits {1}'s elbow and shakes his hand. | {0} acerta o cotovelo de {1} e sacode a mão.
+{1} baja la cabeza y {0} le pega en lo duro. Le duele más a {0}. | {1} drops his head and {0} hits the hard part. It hurts {0} more. | {1} baixa a cabeça e {0} bate na parte dura. Dói mais em {0}.
+{1} aparta la cara y el puño de {0} le peina. | {1} moves his face and {0}'s fist combs his hair. | {1} tira o rosto e o punho de {0} passa penteando.
+{0} se guarda la derecha un momento. Algo le molesta. | {0} keeps the right back for a moment. Something's bothering it. | {0} guarda a direita um momento. Algo incomoda.
+{1} se pega al pecho de {0} y no le deja sitio. | {1} gets chest to chest with {0} and leaves no room. | {1} cola no peito de {0} e não deixa espaço.
+{0} tira largo y {1} ya estaba detrás de la raya. | {0} throws long and {1} was already behind the line. | {0} solta longo e {1} já estava atrás da linha.
+# cruce
+Se pegan los dos a la vez. Se oyen dos golpes secos. | They hit each other at once. Two dry cracks. | Os dois batem ao mesmo tempo. Ouvem-se dois golpes secos.
+{0} y {1} con la frente apoyada, pegando sin mirar. | {0} and {1} forehead to forehead, hitting blind. | {0} e {1} com a testa apoiada, batendo sem olhar.
+Una de {0}, una de {1}. Los nudillos se van abriendo. | One from {0}, one from {1}. The knuckles are opening up. | Uma de {0}, uma de {1}. Os nós vão se abrindo.
+# paliza
+{0} encuentra la cara de {1} cada vez que tira. Suena feo. | {0} finds {1}'s face every time he throws. It sounds ugly. | {0} encontra o rosto de {1} toda vez que solta a mão. O som é feio.
+{1} se agarra como puede y {0} pega por dentro del abrazo. | {1} holds on as best he can and {0} punches inside the hug. | {1} se agarra como pode e {0} bate por dentro do abraço.
+El médico ya está de pie junto al ring. {0} no afloja. | The doctor is already standing by the ring. {0} doesn't ease off. | O médico já está de pé ao lado do ringue. {0} não alivia.
+{0} pega y {1} ya no levanta las manos vendadas. | {0} is hitting and {1} no longer raises his wrapped hands. | {0} bate e {1} já não levanta as mãos enfaixadas.
+A {1} le ha salido un bulto en la frente y {0} sigue tocándolo. | {1} has a lump on his forehead and {0} keeps touching it. | {1} está com um galo na testa e {0} continua acertando.
+# sangre
+{0} parpadea para quitarse la sangre del ojo. No hay guante con que secarse. | {0} blinks the blood out of his eye. There's no glove to wipe it with. | {0} pisca para tirar o sangue do olho. Não há luva para se secar.
+La camiseta del árbitro ya tiene sangre de {0}. | The referee's shirt already has {0}'s blood on it. | A camisa do árbitro já tem sangue de {0}.
+# final.asalto
+Campana. {0} abre y cierra la mano camino del taburete. | Bell. {0} opens and closes his hand on the way to the stool. | Sino. {0} abre e fecha a mão a caminho do banquinho.
+{0} suelta tres seguidas antes de que suene. | {0} lets three go in a row before it rings. | {0} solta três seguidas antes de tocar.
+Quedan diez segundos de los dos minutos. {0} no los regala. | Ten seconds left of the two minutes. {0} won't give them away. | Faltam dez segundos dos dois minutos. {0} não os dá de graça.
+{0} cierra el asalto con la mano que aún le funciona. | {0} closes the round with the hand that still works. | {0} fecha o round com a mão que ainda funciona.
+# grada
+Silencio raro: todos están mirando la ceja de {1}. | Odd silence: everyone is looking at {1}'s brow. | Silêncio estranho: todos olham o supercílio de {1}.
+La gente cuenta los segundos en alto. Son pocos. | The crowd counts the seconds out loud. There aren't many. | A torcida conta os segundos em voz alta. São poucos.
+Se oye cada nudillo desde la fila veinte. | You can hear every knuckle from row twenty. | Dá para ouvir cada nó de dedo da fila vinte.
+La primera fila se tapa la boca. | The front row covers its mouth. | A primeira fila cobre a boca.
+# arbitro
+Abrazo largo. El árbitro cuenta y los devuelve a la raya. | A long hold. The referee counts and sends them back to the line. | Abraço longo. O árbitro conta e os manda de volta à linha.
+El árbitro mira las manos de {0} y las de {1}. Siguen. | The referee looks at {0}'s hands and {1}'s. They go on. | O árbitro olha as mãos de {0} e as de {1}. Seguem.
+# cae
+A LA LONA! Los nudillos de {0} encuentran el mentón y {1} se cae sentado. En pie a la cuenta de ocho. | DOWN GOES THE MAN! {0}'s knuckles find the chin and {1} sits down. On his feet at eight. | NA LONA! Os nós de {0} acham o queixo e {1} cai sentado. De pé na contagem de oito.
+A LA LONA! {1} toca el suelo con la mano vendada. Se levanta mirando a {0}. | DOWN GOES THE MAN! {1} touches down with a wrapped hand. He gets up staring at {0}. | NA LONA! {1} toca o chão com a mão enfaixada. Levanta encarando {0}.
+# nollega
+¡KO! Puño desnudo de {0}. {1} no mueve ni un dedo en los diez segundos. | KO! Bare fist from {0}. {1} doesn't move a finger for the full ten. | KO! Punho nu de {0}. {1} não mexe um dedo nos dez segundos.
+¡KO! {1} se pone de rodillas en el ocho y se vuelve a tumbar. Gana {0}. | KO! {1} gets to his knees at eight and lies back down. {0} wins. | KO! {1} fica de joelhos no oito e deita de novo. Vence {0}.
+# tercera
+¡TKO! Tercera vez que {1} se cae. El árbitro no le deja volver a la raya. | TKO! Third time {1} goes down. The referee won't let him back to the line. | TKO! Terceira vez que {1} cai. O árbitro não o deixa voltar à linha.
+# contra
+{0} entra con la mano larga y {1} le pega en el camino. | {0} reaches in and {1} hits him on the way. | {0} entra com a mão longa e {1} bate no caminho.
+{0} se mira los nudillos un instante. {1} no espera. | {0} glances at his knuckles. {1} doesn't wait. | {0} olha os nós um instante. {1} não espera.
+# contrako
+¡KO! {0} va a por todas y el puño de {1} llega primero. Cae sin poner las manos. | KO! {0} goes all in and {1}'s fist gets there first. He falls without putting his hands out. | KO! {0} vai com tudo e o punho de {1} chega primeiro. Cai sem pôr as mãos.
+# ko.cruzado
+¡KO! Derecha desnuda de {0}. {1} se cae hacia delante. | KO! Bare right hand by {0}. {1} falls forward. | KO! Direita nua de {0}. {1} cai para a frente.
+¡KO! {0} cruza y a {1} se le apagan los ojos. | KO! {0} crosses and {1}'s eyes go dark. | KO! {0} cruza e os olhos de {1} se apagam.
+# ko.gancho
+¡KO! Gancho de {0} detrás de la oreja. {1} busca el suelo con las manos. | KO! Hook by {0} behind the ear. {1} feels for the floor with his hands. | KO! Gancho de {0} atrás da orelha. {1} procura o chão com as mãos.
+# ko.uppercut
+¡KO! {0} le sube el puño por el centro. Se oye en todo el recinto. | KO! {0} brings the fist up the middle. The whole venue hears it. | KO! {0} sobe o punho pelo centro. O recinto inteiro ouve.
+# ko.higado
+¡KO! {0} hunde los nudillos en el hígado. {1} se arrodilla y niega con la cabeza. | KO! {0} buries his knuckles in the liver. {1} kneels and shakes his head. | KO! {0} afunda os nós no fígado. {1} se ajoelha e nega com a cabeça.
+# esq.respira
+Enséñame las manos. Bien. Respira. Al cuerpo un rato. | Show me your hands. Good. Breathe. Go to the body for a while. | Mostra as mãos. Bom. Respira. No corpo um pouco.
+Agua. No aprietes el puño hasta el final, que lo rompes. | Water. Don't close the fist until the end or you'll break it. | Água. Não fecha o punho até o fim, senão quebra.
+# esq.presion
+¡Son dos minutos! ¡No esperes más! | It's two minutes! Don't wait any longer! | São dois minutos! Não espera mais!
+¡Al corte! ¡Que lo pare el médico si no lo paras tú! | Go for the cut! If you don't stop him, the doctor will! | No corte! Se você não parar, o médico para!
+# esq.cuidado
+Vas por delante. Agarra la nuca y que pase el tiempo. | You're ahead. Hold the neck and let time pass. | Você está na frente. Segura a nuca e deixa o tempo passar.
+Guarda esa mano. Con la izquierda te sobra. | Save that hand. The left's enough. | Guarda essa mão. Com a esquerda sobra.
+# esq.ajuste
+Agacha la frente cuando le ves venir. Pégale por debajo. | He drops his forehead when he sees it coming. Hit him underneath. | Ele baixa a testa quando vê vindo. Bate por baixo.
+Se cubre con los codos abiertos. Por el medio cabes. | He covers with his elbows wide. You fit through the middle. | Ele se cobre com os cotovelos abertos. Pelo meio você cabe.
+
+## kickboxing
+# estudio
+{0} marca la patada baja sin tirarla. {1} levanta la rodilla por si acaso. | {0} shows the low kick without throwing it. {1} lifts his knee just in case. | {0} mostra o chute baixo sem soltar. {1} levanta o joelho por via das dúvidas.
+{0} toma el centro del ring y marca el paso con la pierna de delante. | {0} takes the center of the ring and sets the pace with the lead leg. | {0} toma o centro do ringue e dita o passo com a perna da frente.
+Guardias altas los dos, codos cerrados, botando poco. | High guards, elbows in, not much bouncing. | Guardas altas os dois, cotovelos fechados, pouco saltitar.
+{0} toca con la pierna adelantada y vuelve. {1} hace lo mismo. | {0} touches with the lead leg and comes back. {1} does the same. | {0} toca com a perna da frente e volta. {1} faz o mesmo.
+{1} cambia de guardia y {0} se queda un segundo sin saber a qué pierna tirar. | {1} switches stance and {0} spends a second not knowing which leg to kick. | {1} troca de base e {0} fica um segundo sem saber em qual perna chutar.
+{0} empuja con la frontal, nada más que para ganar sitio. | {0} pushes with the front kick, just to win some space. | {0} empurra com o frontal, só para ganhar espaço.
+# cabeza
+Derecha de {0} por el medio de la guardia de {1}. | Right by {0} through the middle of {1}'s guard. | Direita de {0} pelo meio da guarda de {1}.
+{0} acaba el gancho y ya tiene la pierna cargada. {1} se come el gancho. | {0} finishes the hook with the leg already loaded. {1} eats the hook. | {0} termina o gancho e já tem a perna carregada. {1} leva o gancho.
+Patada alta de {0}. {1} la para con el guante y aun así le mueve la cabeza. | High kick by {0}. {1} blocks it with the glove and it still moves his head. | Chute alto de {0}. {1} bloqueia com a luva e mesmo assim mexe a cabeça.
+Jab de {0} al salir de la distancia de patada. | Jab by {0} on the way out of kicking range. | Jab de {0} ao sair da distância de chute.
+{0} salta con la rodilla y roza la barbilla de {1}. | {0} jumps with the knee and grazes {1}'s chin. | {0} salta com o joelho e roça o queixo de {1}.
+{0} mete el uppercut cuando {1} esperaba la pierna. | {0} lands the uppercut when {1} was expecting the leg. | {0} encaixa o uppercut quando {1} esperava a perna.
+# combo
+Uno-dos, gancho al cuerpo y patada baja de {0}. A la holandesa. | One-two, hook to the body and low kick by {0}. Dutch style. | Um-dois, gancho no corpo e chute baixo de {0}. À holandesa.
+{0} suelta las manos arriba y remata abajo con la espinilla. | {0} lets his hands go high and finishes low with the shin. | {0} solta as mãos em cima e termina embaixo com a canela.
+{0} encadena cinco golpes y el quinto es una rodilla al estómago. | {0} strings five together and the fifth is a knee to the stomach. | {0} encadeia cinco golpes e o quinto é uma joelhada no estômago.
+Izquierda de {0}, patada con la derecha. Se le ve el entrenamiento. | Left hand by {0}, right leg kick. You can see the training. | Esquerda de {0}, chute de direita. Dá para ver o treino.
+{0} lleva a {1} a la esquina con manos y lo castiga con la pierna al salir. | {0} drives {1} to the corner with his hands and kicks him on the way out. | {0} leva {1} ao córner com as mãos e castiga com a perna na saída.
+Tres directos seguidos de {0} y patada al costado. {1} pega la espalda a las cuerdas. | Three straights in a row by {0} and a body kick. {1} has his back on the ropes. | Três diretos seguidos de {0} e chute no lado. {1} cola as costas nas cordas.
+# cuerpo
+Patada al hígado de {0}. {1} aprieta los labios. | Liver kick by {0}. {1} presses his lips together. | Chute no fígado de {0}. {1} aperta os lábios.
+Gancho abajo de {0} en la corta. | Hook downstairs by {0} up close. | Gancho embaixo de {0} de perto.
+Frontal de {0} al estómago y {1} se va tres pasos atrás. | Front kick by {0} to the stomach and {1} goes back three steps. | Frontal de {0} no estômago e {1} vai três passos atrás.
+{0} engancha un momento, sube la rodilla y suelta antes de que avisen. | {0} grabs for a moment, knees and lets go before he's told. | {0} agarra um momento, sobe o joelho e solta antes do aviso.
+# piernas
+{0} esconde la patada baja detrás del gancho. {1} no la ve. | {0} hides the low kick behind the hook. {1} doesn't see it. | {0} esconde o chute baixo atrás do gancho. {1} não vê.
+Dos seguidas de {0} a la pierna de delante. {1} la retira un palmo. | Two in a row from {0} to the lead leg. {1} pulls it back a few inches. | Dois seguidos de {0} na perna da frente. {1} a recua um palmo.
+Patada baja de {0} al muslo. Se oye en la última fila. | Low kick by {0} to the thigh. You hear it in the back row. | Chute baixo de {0} na coxa. Ouve-se na última fila.
+{0} patea por dentro y a {1} se le abre la postura. | {0} kicks the inside and {1}'s stance opens up. | {0} chuta por dentro e a base de {1} se abre.
+Otra al mismo muslo. {1} no la frena a tiempo. | Another to the same thigh. {1} doesn't check it in time. | Outro na mesma coxa. {1} não bloqueia a tempo.
+{0} pega en la pantorrilla. {1} cambia el peso de pierna. | {0} hits the calf. {1} shifts his weight to the other leg. | {0} acerta a panturrilha. {1} troca o peso de perna.
+# falla
+{1} levanta la rodilla y frena la patada baja de {0}. Le duele a {0}. | {1} lifts his knee and checks {0}'s low kick. It's {0} who feels it. | {1} levanta o joelho e bloqueia o chute baixo de {0}. Dói em {0}.
+{0} tira la patada alta y {1} se inclina atrás. | {0} throws the high kick and {1} leans back. | {0} solta o chute alto e {1} se inclina para trás.
+Combinación entera de {0} a los guantes de {1}. | A whole combination by {0} on {1}'s gloves. | Combinação inteira de {0} nas luvas de {1}.
+{1} aparta la frontal de {0} con la mano y sale por el lado. | {1} brushes {0}'s front kick aside and steps out. | {1} afasta o frontal de {0} com a mão e sai pelo lado.
+{0} gira para el talón y encuentra aire. | {0} spins for the back kick and finds air. | {0} gira para o calcanhar e acha o ar.
+{0} se queda corto con la derecha y {1} le toca con el jab. | {0} is short with the right and {1} touches him with the jab. | {0} fica curto com a direita e {1} toca com o jab.
+# cruce
+Se quedan en el sitio y se pegan. Tres cada uno. | They plant their feet and trade. Three each. | Ficam plantados e trocam. Três cada um.
+Patada de {0}, patada de {1}, a la misma altura. | Kick from {0}, kick from {1}, same height. | Chute de {0}, chute de {1}, na mesma altura.
+{1} responde a cada mano de {0} con la pierna. | {1} answers every hand of {0}'s with a leg. | {1} responde a cada mão de {0} com a perna.
+# paliza
+{0} lo empuja con la frontal y vuelve a empezar. {1} ya no contesta. | {0} pushes him off with the front kick and starts again. {1} no longer answers. | {0} o empurra com o chute frontal e recomeça. {1} já não responde.
+{1} se tapa la cabeza y le llueven las patadas abajo. | {1} covers his head and the kicks rain down low. | {1} cobre a cabeça e os chutes chovem embaixo.
+Diez golpes seguidos de {0}. El árbitro pide a {1} que se mueva. | Ten straight strikes from {0}. The referee tells {1} to move. | Dez golpes seguidos de {0}. O árbitro pede que {1} se mexa.
+{0} le cierra la salida con la pierna y castiga con las manos. | {0} blocks the exit with his leg and punishes with his hands. | {0} fecha a saída com a perna e castiga com as mãos.
+{0} alterna manos y piernas y {1} no sabe qué tapar. | {0} mixes hands and legs and {1} doesn't know what to cover. | {0} alterna mãos e pernas e {1} não sabe o que cobrir.
+{1} contra las cuerdas, con los codos juntos. {0} busca el lado abierto. | {1} on the ropes, elbows together. {0} looks for the open side. | {1} nas cordas, com os cotovelos juntos. {0} busca o lado aberto.
+# final.asalto
+{0} tira la última serie contra las cuerdas y suena la campana. | {0} throws the last combination on the ropes and the bell rings. | {0} solta a última sequência nas cordas e toca o sino.
+Campana. {0} levanta un guante por si los jueces dudaban. | Bell. {0} raises a glove in case the judges had doubts. | Sino. {0} levanta uma luva caso os juízes tivessem dúvida.
+Diez segundos. {0} tira todo lo que le queda del asalto. | Ten seconds. {0} throws everything he has left in the round. | Dez segundos. {0} solta tudo o que resta do round.
+{0} cierra el asalto con una rodilla en salto. La gente se levanta. | {0} ends the round with a jumping knee. People get up. | {0} fecha o round com uma joelhada saltando. O público levanta.
+# grada
+Se oye la patada y, medio segundo después, a la gente. | You hear the kick and, half a second later, the crowd. | Ouve-se o chute e, meio segundo depois, a torcida.
+La grada cuenta en alto los golpes de la serie. | The crowd counts the shots of the combination out loud. | A torcida conta em voz alta os golpes da sequência.
+Medio pabellón de pie y nadie se queja de no ver. | Half the arena is standing and nobody complains about the view. | Metade do ginásio de pé e ninguém reclama de não enxergar.
+# arbitro
+El árbitro corta el agarre y enseña dos dedos: a la próxima, aviso. | The referee breaks the clinch and shows two fingers: next time, a warning. | O árbitro corta o clinche e mostra dois dedos: na próxima, advertência.
+«¡Fight!» El árbitro no quiere ni un segundo parado. | "Fight!" The referee won't have a single second of standing around. | "Fight!" O árbitro não quer nem um segundo parado.
+{0} agarra para meter la rodilla y no suelta. El árbitro: una y fuera. | {0} grabs to land the knee and won't let go. The referee: one and out. | {0} agarra para dar a joelhada e não solta. O árbitro: uma e fora.
+Se enganchan. Aquí el agarre dura lo que tarda el árbitro en llegar. | They tie up. Here a clinch lasts as long as the referee takes to arrive. | Eles se agarram. Aqui o agarre dura o que o árbitro demora a chegar.
+# cae
+A LA LONA! Gancho de {0} y {1} se sienta. Cuenta de ocho. | DOWN GOES THE MAN! Hook by {0} and {1} sits down. Eight count. | NA LONA! Gancho de {0} e {1} senta. Contagem de oito.
+A LA LONA! La patada de {0} le entra detrás del guante. {1} se levanta en el siete. | DOWN GOES THE MAN! {0}'s kick gets in behind the glove. {1} is up at seven. | NA LONA! O chute de {0} entra atrás da luva. {1} levanta no sete.
+# nollega
+¡KO! {0} lo tumba y {1} no se pone de pie antes del diez. | KO! {0} drops him and {1} isn't up before ten. | KO! {0} derruba e {1} não fica de pé antes do dez.
+¡KO! Diez. {1} sigue mirando los focos. {0} se tapa la cara con los guantes. | KO! Ten. {1} is still looking at the lights. {0} hides his face in his gloves. | KO! Dez. {1} segue olhando os refletores. {0} cobre o rosto com as luvas.
+# tercera
+¡TKO! Tercera cuenta a {1} en el mismo asalto. El árbitro cruza los brazos. | TKO! Third count on {1} in the same round. The referee waves it off. | TKO! Terceira contagem de {1} no mesmo round. O árbitro cruza os braços.
+# contra
+{0} patea con las manos bajas y {1} le mete la derecha. | {0} kicks with his hands down and {1} lands the right. | {0} chuta com as mãos baixas e {1} encaixa a direita.
+{0} avanza recto. {1} le recibe con la rodilla. | {0} walks straight in. {1} greets him with the knee. | {0} avança reto. {1} recebe com o joelho.
+# contrako
+¡KO! {0} carga la patada y {1} llega antes con la mano. Cae con la pierna aún en el aire. | KO! {0} loads the kick and {1}'s hand gets there first. He falls with his leg still in the air. | KO! {0} carrega o chute e a mão de {1} chega antes. Cai com a perna ainda no ar.
+# ko.cruzado
+¡KO! {0} esconde la derecha detrás de la patada. {1} solo vio la pierna. | KO! {0} hides the right behind the kick. {1} only saw the leg. | KO! {0} esconde a direita atrás do chute. {1} só viu a perna.
+# ko.gancho
+¡KO! Gancho de izquierda de {0} al final de la serie. {1} cae de lado. | KO! Left hook by {0} at the end of the combination. {1} falls sideways. | KO! Gancho de esquerda de {0} no fim da série. {1} cai de lado.
+# ko.uppercut
+¡KO! {1} se encoge esperando la rodilla y sube el uppercut de {0}. | KO! {1} hunches for the knee and {0}'s uppercut comes up. | KO! {1} se encolhe esperando o joelho e sobe o uppercut de {0}.
+# ko.patadaAlta
+¡KO! Patada alta de {0}. {1} había bajado la mano dos dedos. | KO! High kick by {0}. {1} had dropped his hand two fingers. | KO! Chute alto de {0}. {1} tinha baixado a mão dois dedos.
+¡KO! {0} la manda arriba después de seis abajo. {1} se tapaba el muslo. | KO! {0} sends it high after six low. {1} was covering his thigh. | KO! {0} manda em cima depois de seis embaixo. {1} cobria a coxa.
+# ko.rodilla
+¡KO! Rodilla en salto de {0}. {1} venía de cara. | KO! Jumping knee by {0}. {1} was coming straight at it. | KO! Joelhada saltando de {0}. {1} vinha de frente.
+# ko.higado
+¡KO! {0} hunde el gancho en el hígado. {1} da un paso, dos, y se arrodilla. No llega a la cuenta. | KO! {0} buries the hook in the liver. {1} takes one step, two, and kneels. He doesn't beat the count. | KO! {0} afunda o gancho no fígado. {1} dá um passo, dois, e se ajoelha. Não chega à contagem.
+# ko.patadaBaja
+¡TKO! Otra patada baja de {0} y la pierna de {1} dice basta. No puede apoyarla. | TKO! Another low kick by {0} and {1}'s leg says enough. He can't stand on it. | TKO! Outro chute baixo de {0} e a perna de {1} diz chega. Não consegue apoiar.
+# esq.respira
+Respira. Frontal y distancia, que no te encierre. | Breathe. Front kick and distance, don't let him pin you. | Respira. Frontal e distância, não deixa ele te fechar.
+Agua. Este asalto, manos altas y patea solo cuando pares. | Water. This round, hands high and only kick after you block. | Água. Neste round, mãos altas e só chuta depois de bloquear.
+# esq.presion
+¡Solo queda esto! ¡Manos y acaba abajo! | This is all there is! Hands and finish low! | Só resta isso! Mãos e termina embaixo!
+¡A las cuerdas y no le dejes salir! | To the ropes and don't let him out! | Para as cordas e não deixa ele sair!
+# esq.cuidado
+Lo llevas. Una patada y te vas. Una y te vas. | You've got it. One kick and you're gone. One and gone. | Está com você. Um chute e sai. Um e sai.
+Guardia alta. Lo único que tiene es la patada a la cabeza. | High guard. All he's got is the head kick. | Guarda alta. Só o que ele tem é o chute na cabeça.
+# esq.ajuste
+Carga el peso en la pierna de delante. Pégale ahí hasta que cojee. | He puts his weight on the front leg. Kick it until he limps. | Ele põe o peso na perna da frente. Bate ali até mancar.
+Baja la mano cuando patea. Contra de derecha. | He drops his hand when he kicks. Counter with the right. | Ele baixa a mão quando chuta. Contra de direita.
+
+## muayThai
+# estudio
+La música va lenta y los dos caminan despacio, midiendo cada paso. | The music is slow and both walk slowly, measuring every step. | A música vai lenta e os dois caminham devagar, medindo cada passo.
+{0} levanta la pierna adelantada al ritmo del tambor. {1} no se fía. | {0} lifts his lead leg to the beat of the drum. {1} doesn't trust it. | {0} levanta a perna da frente no ritmo do tambor. {1} não confia.
+Teep de {0} para medir. {1} se limpia la huella del pie. | Teep by {0} to measure. {1} wipes off the footprint. | Teep de {0} para medir. {1} limpa a marca do pé.
+{1} asiente después de una patada parada. Como si no hubiera pasado nada. | {1} nods after blocking a kick. As if nothing happened. | {1} acena depois de bloquear um chute. Como se nada tivesse acontecido.
+Mucha calma. Los jueces ni se han movido de la silla. | Very calm. The judges haven't even shifted in their chairs. | Muita calma. Os juízes nem se mexeram na cadeira.
+{0} estira los brazos por delante y espera a que {1} entre al agarre. | {0} stretches his arms out and waits for {1} to come to the clinch. | {0} estica os braços na frente e espera {1} entrar no clinch.
+# cabeza
+{0} mete el codo de dentro afuera. {1} parpadea. | {0} brings the elbow from inside out. {1} blinks. | {0} mete o cotovelo de dentro para fora. {1} pisca.
+Uno-dos de {0} al final de una patada. {1} aún tenía la pierna arriba. | One-two from {0} at the end of a kick. {1} still had his leg up. | Um-dois de {0} no fim de um chute. {1} ainda estava com a perna no alto.
+Codo de {0} por encima de la guardia. {1} se toca la ceja. | Elbow by {0} over the guard. {1} touches his eyebrow. | Cotovelada de {0} por cima da guarda. {1} toca a sobrancelha.
+Derecha de {0}, y detrás el codo. Solo entra la mano. | Right by {0} with the elbow behind it. Only the hand lands. | Direita de {0}, e atrás o cotovelo. Só entra a mão.
+{0} sube la espinilla al cuello de {1}. La grada: «¡oey!» | {0} brings his shin to {1}'s neck. The crowd: "Oey!" | {0} sobe a canela no pescoço de {1}. A arquibancada: «oey!»
+Gancho de {0} saliendo del agarre. | Hook by {0} coming out of the clinch. | Gancho de {0} saindo do clinch.
+{0} salta con el codo hacia abajo y le encuentra la frente. | {0} jumps with the elbow coming down and finds the forehead. | {0} salta com o cotovelo para baixo e acha a testa.
+Teep de {0} a la cara. Es más una ofensa que un golpe. | Teep by {0} to the face. More of an insult than a strike. | Teep de {0} no rosto. É mais ofensa do que golpe.
+# combo
+{0} pega dos manos, agarra la nuca y mete la rodilla. | {0} throws two hands, grabs the neck and lands the knee. | {0} solta duas mãos, agarra a nuca e encaixa o joelho.
+Patada, patada, patada de {0}, todas con la izquierda. Los jueces cuentan. | Kick, kick, kick by {0}, all with the left. The judges are counting. | Chute, chute, chute de {0}, todos com a esquerda. Os juízes contam.
+{0} para la patada de {1} y devuelve dos. | {0} checks {1}'s kick and sends back two. | {0} bloqueia o chute de {1} e devolve dois.
+Codo, giro y rodilla de {0} contra las cuerdas. | Elbow, turn and knee by {0} against the ropes. | Cotovelo, giro e joelho de {0} contra as cordas.
+{0} coge la pierna de {1}, pega con la derecha y le barre. {1} al suelo, y {0} de pie. | {0} catches {1}'s leg, hits with the right and sweeps him. {1} on the floor, {0} standing. | {0} pega a perna de {1}, bate com a direita e varre. {1} no chão, e {0} de pé.
+# cuerpo
+Patada media de {0}. La espinilla le deja la marca en las costillas a {1}. | Body kick by {0}. The shin leaves its mark on {1}'s ribs. | Chute médio de {0}. A canela deixa a marca nas costelas de {1}.
+Rodilla recta de {0} al estómago. | Straight knee by {0} to the stomach. | Joelhada reta de {0} no estômago.
+{0} patea en el brazo de {1}. También cuenta: ese brazo ya no sube igual. | {0} kicks {1}'s arm. That counts too: the arm won't come up the same. | {0} chuta o braço de {1}. Também conta: esse braço já não sobe igual.
+{0} lo descoloca del cuello y le mete la rodilla en el costado. | {0} turns him by the neck and puts the knee in his side. | {0} desequilibra pelo pescoço e encaixa o joelho no lado.
+Teep de {0} a la barriga. {1} rebota en las cuerdas. | Teep by {0} to the belly. {1} bounces off the ropes. | Teep de {0} na barriga. {1} quica nas cordas.
+# piernas
+Patada baja de {0} al muslo. {1} hace como que no. | Low kick by {0} to the thigh. {1} pretends it didn't hurt. | Chute baixo de {0} na coxa. {1} finge que não.
+{0} le castiga la pierna de apoyo mientras patea. | {0} punishes the standing leg while he's kicking. | {0} castiga a perna de apoio enquanto ele chuta.
+{0} insiste en el mismo muslo. Se le está poniendo morado. | {0} keeps at the same thigh. It's turning purple. | {0} insiste na mesma coxa. Está ficando roxa.
+# falla
+{1} levanta la espinilla y para la patada de {0}. Hueso con hueso. | {1} lifts his shin and checks {0}'s kick. Bone on bone. | {1} levanta a canela e bloqueia o chute de {0}. Osso com osso.
+{1} se echa atrás, la patada pasa, y sonríe. | {1} leans back, the kick goes past, and he smiles. | {1} se inclina para trás, o chute passa, e ele sorri.
+{0} busca el codo y {1} le pega el cuerpo para quitarle el sitio. | {0} looks for the elbow and {1} crowds him to take the room away. | {0} busca o cotovelo e {1} cola o corpo para tirar o espaço.
+{1} engancha la pierna de {0} y se la suelta con desprecio. | {1} catches {0}'s leg and drops it with contempt. | {1} segura a perna de {0} e solta com desprezo.
+{1} frena a {0} con el pie en la cadera. No llega. | {1} stops {0} with a foot on the hip. He can't get there. | {1} segura {0} com o pé no quadril. Não chega.
+{0} entra a la nuca y {1} le mete el antebrazo en el cuello. | {0} goes for the neck and {1} sticks a forearm in his throat. | {0} vai na nuca e {1} põe o antebraço no pescoço dele.
+# cruce
+Patada por patada. Aquí gana el que da la última. | Kick for kick. Whoever lands the last one wins it. | Chute por chute. Aqui ganha quem dá o último.
+{0} pega, {1} espera y pega. Se turnan como si fuera una conversación. | {0} strikes, {1} waits and strikes. They take turns like a conversation. | {0} bate, {1} espera e bate. Revezam como numa conversa.
+La música se acelera y ellos también. | The music speeds up and so do they. | A música acelera e eles também.
+# clinch
+Se agarran del cuello. {0} mete los codos por dentro y manda. | They lock necks. {0} gets his elbows inside and takes charge. | Agarram-se pelo pescoço. {0} coloca os cotovelos por dentro e manda.
+{0} tira de la nuca y sube la rodilla. Otra. Otra. | {0} pulls the neck and brings up the knee. Again. Again. | {0} puxa a nuca e sobe o joelho. Outra. Outra.
+{0} gira en el agarre y {1} pierde el pie. | {0} turns in the clinch and {1} loses his footing. | {0} gira no clinch e {1} perde o pé.
+# paliza
+{0} patea, y patea, y patea. {1} solo pone el brazo. | {0} kicks, and kicks, and kicks. {1} just puts his arm there. | {0} chuta, e chuta, e chuta. {1} só coloca o braço.
+{1} busca las cuerdas para no caerse. {0} le sigue con el codo. | {1} reaches for the ropes so he won't fall. {0} follows him with the elbow. | {1} procura as cordas para não cair. {0} vai atrás com o cotovelo.
+La esquina de {1} ya no grita. {0} sigue mandando en el agarre. | {1}'s corner has gone quiet. {0} keeps ruling the clinch. | O córner de {1} já não grita. {0} continua mandando no clinche.
+{0} le quita el equilibrio y le pega antes de que lo recupere. | {0} takes his balance and hits him before he gets it back. | {0} tira o equilíbrio dele e bate antes que recupere.
+{0} no suelta la nuca de {1}. Rodilla, rodilla, rodilla. | {0} won't let go of {1}'s neck. Knee, knee, knee. | {0} não solta a nuca de {1}. Joelho, joelho, joelho.
+A {1} ya no le quedan brazos que poner. {0} sigue pateando. | {1} has no arms left to block with. {0} keeps kicking. | {1} já não tem braços para pôr. {0} segue chutando.
+# final.asalto
+{0} acaba el asalto con dos rodillas y una reverencia corta. | {0} ends the round with two knees and a short bow. | {0} termina o assalto com duas joelhadas e uma reverência curta.
+Campana. Bandeja metálica al ring, agua y masaje para {0}. | Bell. Metal tray into the ring, water and a rubdown for {0}. | Sino. Bandeja de metal no ringue, água e massagem para {0}.
+{0} mira a los jueces después de la última patada. | {0} looks at the judges after the last kick. | {0} olha para os juízes depois do último chute.
+La música llega arriba del todo. {0} no baja el ritmo. | The music hits its peak. {0} doesn't slow down. | A música chega ao topo. {0} não baixa o ritmo.
+# grada
+La grada marca cada patada de {0} con un grito corto. | The crowd marks each {0} kick with a short shout. | A torcida marca cada chute de {0} com um grito curto.
+Los músicos miran la pelea y tocan más deprisa. | The musicians watch the fight and play faster. | Os músicos olham a luta e tocam mais rápido.
+«¡Oey! ¡Oey!» Medio estadio cuenta las rodillas. | "Oey! Oey!" Half the stadium is counting the knees. | «Oey! Oey!» Meio estádio conta as joelhadas.
+Un señor mayor en primera fila explica la pelea con las manos. | An older man in the front row explains the fight with his hands. | Um senhor na primeira fila explica a luta com as mãos.
+# arbitro
+El agarre se queda parado y el árbitro los separa con los dos brazos. | The clinch stalls and the referee splits them with both arms. | O clinch para e o árbitro separa com os dois braços.
+Caen los dos enredados. El árbitro se pone encima de {1} para que nadie pegue. | They fall in a tangle. The referee stands over {1} so nobody strikes. | Caem os dois enrolados. O árbitro fica sobre {1} para ninguém bater.
+# cae
+A LA LONA! El codo de {0} entra de arriba abajo. {1} se levanta en el ocho. | DOWN GOES THE MAN! {0}'s elbow comes down from above. {1} is up at eight. | NA LONA! O cotovelo de {0} entra de cima para baixo. {1} levanta no oito.
+A LA LONA! Espinilla de {0} en el cuello. {1} mira a su esquina y se pone de pie. | DOWN GOES THE MAN! {0}'s shin on the neck. {1} looks at his corner and stands. | NA LONA! Canela de {0} no pescoço. {1} olha para o córner e fica de pé.
+# nollega
+¡KO! Calla la música. {1} no llega a los diez. | KO! The music stops. {1} doesn't make ten. | KO! A música para. {1} não chega aos dez.
+¡KO! {0} lo deja en la lona y el árbitro pide la camilla antes de acabar la cuenta. | KO! {0} leaves him on the canvas and the referee calls for the stretcher before finishing the count. | KO! {0} o deixa na lona e o árbitro pede a maca antes de acabar a contagem.
+# tercera
+¡TKO! Tercera cuenta para {1}. El árbitro le quita el bucal con cuidado. | TKO! Third count on {1}. The referee gently takes out his mouthguard. | TKO! Terceira contagem de {1}. O árbitro tira o protetor com cuidado.
+# contra
+{0} entra con las manos y se clava la rodilla de {1}. | {0} comes in with his hands and runs onto {1}'s knee. | {0} entra com as mãos e se crava no joelho de {1}.
+{0} patea, {1} la para y devuelve la suya antes de que baje. | {0} kicks, {1} checks it and returns his own before it lands. | {0} chuta, {1} bloqueia e devolve o dele antes de baixar.
+# contrako
+¡KO! {0} avanza y el codo de {1} le espera arriba. Cae de rodillas y luego del todo. | KO! {0} steps in and {1}'s elbow is waiting. He falls to his knees and then all the way. | KO! {0} avança e o cotovelo de {1} espera em cima. Cai de joelhos e depois de vez.
+# ko.cruzado
+¡KO! Derecha de {0} cuando {1} levantaba la pierna. Le pilla a la pata coja. | KO! Right by {0} as {1} lifted his leg. Caught on one foot. | KO! Direita de {0} quando {1} levantava a perna. Pega num pé só.
+# ko.gancho
+¡KO! Gancho de {0} al romper el agarre. {1} se va contra las cuerdas y no vuelve. | KO! Hook by {0} on the break. {1} goes into the ropes and doesn't come back. | KO! Gancho de {0} ao romper o clinch. {1} vai contra as cordas e não volta.
+# ko.uppercut
+¡KO! {0} cambia la rodilla por el uppercut. {1} tenía los brazos abajo. | KO! {0} swaps the knee for the uppercut. {1} had his arms low. | KO! {0} troca o joelho pelo uppercut. {1} tinha os braços baixos.
+# ko.patadaAlta
+¡KO! La espinilla de {0} da la vuelta al cuello de {1}. No hace falta contar. | KO! {0}'s shin wraps around {1}'s neck. No need to count. | KO! A canela de {0} dá a volta no pescoço de {1}. Não precisa contar.
+¡KO! Patada alta de {0} con la izquierda. {1} cae como si le quitaran el suelo. | KO! Left high kick by {0}. {1} drops as if the floor had gone. | KO! Chute alto de {0} com a esquerda. {1} cai como se tirassem o chão.
+# ko.rodilla
+¡KO! {0} baja la cabeza de {1} y sube la rodilla. Se encuentran a mitad de camino. | KO! {0} pulls {1}'s head down and brings the knee up. They meet halfway. | KO! {0} baixa a cabeça de {1} e sobe o joelho. Encontram-se no meio do caminho.
+# ko.codo
+¡KO! Codo de {0} en el agarre, sin sitio casi. {1} se escurre por su cuerpo. | KO! Elbow by {0} in the clinch, with hardly any room. {1} slides down his body. | KO! Cotovelo de {0} no clinch, quase sem espaço. {1} escorrega pelo corpo dele.
+¡KO! {0} gira y el codo llega por detrás. {1} no sabe con qué le han dado. | KO! {0} spins and the elbow comes from behind. {1} doesn't know what hit him. | KO! {0} gira e o cotovelo vem por trás. {1} não sabe com o que o acertaram.
+# ko.higado
+¡KO! Gancho de {0} al hígado. {1} se queda en cuclillas, con la mano en el costado. | KO! {0} hooks to the liver. {1} is left squatting, hand on his side. | KO! Gancho de {0} no fígado. {1} fica de cócoras, com a mão no lado do corpo.
+# ko.patadaBaja
+¡TKO! {0} vuelve al mismo muslo y {1} se cae solo al apoyar. | TKO! {0} goes back to the same thigh and {1} falls just putting weight on it. | TKO! {0} volta à mesma coxa e {1} cai sozinho ao apoiar.
+# esq.respira
+Aceite en las piernas. Respira. Camina, teep y camina. | Liniment on the legs. Breathe. Walk, teep and walk. | Óleo nas pernas. Respira. Caminha, teep e caminha.
+Hielo en la espalda. Este asalto que venga él al agarre. | Ice on your back. This round, let him come to the clinch. | Gelo nas costas. Neste round, que ele venha ao clinch.
+# esq.presion
+¡No le dejes patear! ¡Al agarre y arriba! | Don't let him kick! Get the clinch and go up! | Não deixe ele chutar! Agarra e sobe!
+¡Ahora es cuando cuenta! ¡Rodillas, rodillas! | This is when it counts! Knees, knees! | É agora que conta! Joelho, joelho!
+¡Vas por detrás! ¡Métele el codo, ábrelo! | You're behind! Use the elbow, open him up! | Você está atrás! Usa o cotovelo, abre ele!
+# esq.cuidado
+Para, devuelve y sal. Sin lucirte. | Block, return, get out. No showing off. | Bloqueia, devolve e sai. Sem se exibir.
+Ya está ganada. Teep y a bailar. | It's won. Teep and dance. | Já está ganha. Teep e dançar.
+Vas por delante. Devuelve cada patada y nada más. | You're ahead. Return every kick and nothing else. | Está na frente. Devolve cada chute e mais nada.
+# esq.ajuste
+Patea siempre con la derecha. Párala y mete la izquierda. | He always kicks with the right. Check it and land your left. | Ele sempre chuta com a direita. Bloqueia e entra com a esquerda.
+En el agarre se queda derecho. Tírale del cuello hacia abajo. | He stands tall in the clinch. Pull his neck down. | No clinch ele fica ereto. Puxa o pescoço para baixo.
+
+## lethwei
+# estudio
+Lekkha moun: {0} se palmea el brazo y {1} contesta con otra palmada. | Lekkha moun: {0} slaps his arm and {1} answers with another slap. | Lekkha moun: {0} bate no próprio braço e {1} responde com outra palmada.
+Las manos en gasa, sin guantes. {0} las enseña abiertas. | Hands in gauze, no gloves. {0} shows them open. | As mãos em gaze, sem luvas. {0} mostra as duas abertas.
+{0} baja la frente como un carnero. {1} sabe lo que eso significa. | {0} lowers his forehead like a ram. {1} knows what that means. | {0} baixa a testa como um carneiro. {1} sabe o que isso significa.
+No hay jueces que convencer. Los dos esperan una buena. | There are no judges to convince. Both wait for a good one. | Não há juízes para convencer. Os dois esperam uma boa.
+El hne suena agudo y el tambor detrás. {0} camina en círculo. | The hne sounds shrill with the drum behind. {0} walks in a circle. | O hne soa agudo e o tambor atrás. {0} caminha em círculo.
+{1} se queda en el centro y le hace gestos a {0} para que venga. | {1} stays in the centre and beckons {0} to come. | {1} fica no centro e faz sinal para {0} vir.
+# cabeza
+Cabezazo de {0}. Aquí la cabeza es la novena arma. {1} ve borroso. | Headbutt by {0}. Here the head is the ninth weapon. {1} sees double. | Cabeçada de {0}. Aqui a cabeça é a nona arma. {1} vê embaçado.
+{0} mete el puño envuelto en gasa en el pómulo de {1}. | {0} puts his gauze-wrapped fist on {1}'s cheekbone. | {0} acerta o punho envolto em gaze na maçã do rosto de {1}.
+Codo de {0} de lado a lado. {1} cierra el ojo. | Elbow by {0} from side to side. {1} shuts one eye. | Cotovelada de {0} de lado a lado. {1} fecha o olho.
+{0} agarra la nuca y empuja la frente contra la nariz de {1}. | {0} grabs the neck and drives his forehead into {1}'s nose. | {0} segura a nuca e empurra a testa contra o nariz de {1}.
+Derecha de {0} a mano casi desnuda. Se oye como una rama. | Nearly bare right hand by {0}. It sounds like a branch. | Direita de {0} de mão quase nua. Soa como um galho.
+Patada de {0} al cuello. {1} no se mueve por orgullo. | Kick by {0} to the neck. {1} doesn't move, out of pride. | Chute de {0} no pescoço. {1} não se mexe por orgulho.
+# combo
+Puño, codo y cabezazo de {0}, sin separarse. | Fist, elbow and headbutt by {0}, without stepping away. | Punho, cotovelo e cabeçada de {0}, sem se separar.
+{0} agarra y pega con lo que tiene más cerca. Esta vez, la frente. | {0} grabs and hits with whatever's closest. This time, the forehead. | {0} agarra e bate com o que tem mais perto. Desta vez, a testa.
+{0} mete dos manos y sube la rodilla. La gasa se le empieza a soltar. | {0} lands two hands and brings up the knee. His gauze is coming loose. | {0} encaixa duas mãos e sobe o joelho. A gaze começa a soltar.
+Patada baja y derecha de {0}. {1} contesta riéndose. | Low kick and right hand by {0}. {1} answers with a laugh. | Chute baixo e direita de {0}. {1} responde rindo.
+# cuerpo
+Rodilla de {0} a las costillas de {1}. | Knee by {0} to {1}'s ribs. | Joelhada de {0} nas costelas de {1}.
+{0} le hunde el puño de gasa en el hígado. | {0} sinks his gauze fist into the liver. | {0} afunda o punho de gaze no fígado.
+Patada media de {0}. {1} se golpea el pecho: otra. | Body kick by {0}. {1} pounds his chest: again. | Chute médio de {0}. {1} bate no peito: outra.
+{0} empuja con el pie y {1} se va hasta las cuerdas. | {0} pushes with his foot and {1} goes back to the ropes. | {0} empurra com o pé e {1} vai até as cordas.
+# piernas
+{0} patea por dentro y a {1} se le va el pie. | {0} kicks the inside and {1}'s foot slides away. | {0} chuta por dentro e o pé de {1} escapa.
+{0} cambia de pierna y pega igual de fuerte. {1} deja de sonreír. | {0} switches legs and hits just as hard. {1} stops smiling. | {0} troca de perna e bate com a mesma força. {1} para de sorrir.
+Patada de {0} al muslo. Sin espinilleras ni nada. | Kick by {0} to the thigh. No shin guards, nothing. | Chute de {0} na coxa. Sem caneleiras nem nada.
+{0} le pega en la rodilla por fuera. {1} se la sacude. | {0} hits the outside of the knee. {1} shakes it off. | {0} acerta o joelho por fora. {1} sacode.
+Otra patada de {0} al mismo sitio. | Another kick from {0} to the same spot. | Outro chute de {0} no mesmo lugar.
+# falla
+{0} tira la frente y {1} aparta la cara. Chocan los hombros. | {0} throws the forehead and {1} moves his face. Shoulders collide. | {0} joga a testa e {1} tira o rosto. Os ombros se chocam.
+{0} da en el codo de {1} con la mano de gasa. Le duele a {0}. | {0} hits {1}'s elbow with his gauze hand. It's {0} who hurts. | {0} acerta o cotovelo de {1} com a mão de gaze. Dói em {0}.
+{1} frena la patada con la espinilla y se palmea el brazo. | {1} checks the kick with his shin and slaps his arm. | {1} bloqueia o chute com a canela e bate no braço.
+{0} salta con la rodilla y {1} se quita de en medio. | {0} jumps with the knee and {1} gets out of the way. | {0} salta com o joelho e {1} sai do meio.
+{0} busca agarrar para dar con la cabeza. {1} no le deja cerrar las manos. | {0} wants to grab so he can use his head. {1} won't let him lock his hands. | {0} busca agarrar para dar com a cabeça. {1} não o deixa fechar as mãos.
+# cruce
+Se dan los dos con la frente. Suena una sola vez. | Both throw the forehead. There's only one sound. | Os dois batem com a testa. Soa uma vez só.
+Puño de {0}, puño de {1}. Ninguno se cubre. | Fist from {0}, fist from {1}. Neither covers. | Punho de {0}, punho de {1}. Nenhum se cobre.
+{0} y {1} se pegan parados en el centro. El tambor los sigue como puede. | {0} and {1} trade standing in the centre. The drum follows as best it can. | {0} e {1} trocam parados no centro. O tambor acompanha como pode.
+# clinch
+Agarre largo y dos cabezas buscando sitio. {0} encuentra la nariz. | A long clinch and two heads looking for room. {0} finds the nose. | Agarre longo e duas cabeças buscando espaço. {0} acha o nariz.
+{0} cuelga el peso del cuello de {1} y mete la rodilla. | {0} hangs on {1}'s neck and lands the knee. | {0} pendura o peso no pescoço de {1} e encaixa o joelho.
+# paliza
+{0} no se separa: frente, codo, rodilla. {1} aguanta por no caer. | {0} doesn't back off: forehead, elbow, knee. {1} hangs on just not to fall. | {0} não se afasta: testa, cotovelo, joelho. {1} aguenta só para não cair.
+{1} ya no palmea nada. {0} pega con las dos manos. | {1} isn't slapping his arm anymore. {0} hits with both hands. | {1} já não dá palmada nenhuma. {0} bate com as duas mãos.
+El tambor va más rápido que {1}. {0} va con el tambor. | The drum is faster than {1}. {0} keeps up with the drum. | O tambor vai mais rápido que {1}. {0} vai com o tambor.
+{0} pega con todo lo que permite Birmania. {1} sigue de pie, que es lo único que hace falta. | {0} hits with everything Burma allows. {1} is still standing, which is all it takes. | {0} bate com tudo o que a Birmânia permite. {1} segue de pé, que é só o que precisa.
+A {1} le tiemblan las piernas. Su esquina ya tiene la toalla mojada para el tiempo. | {1}'s legs are shaking. His corner has the wet towel ready for the time-out. | As pernas de {1} tremem. O córner já tem a toalha molhada para o tempo.
+# sangre
+La gasa de {0} ya no es blanca. | {0}'s gauze isn't white any more. | A gaze de {0} já não é branca.
+{0} tiene un corte en la frente, donde más pega. | {0} has a cut on his forehead, where he hits the most. | {0} tem um corte na testa, onde mais bate.
+# final.asalto
+Quedan segundos. {0} quiere tumbarlo ya: aquí no se gana de otra forma. | Seconds left. {0} wants him down now: there's no other way to win here. | Restam segundos. {0} quer derrubar já: aqui não se ganha de outro jeito.
+{0} acaba el asalto palmeándose el brazo delante de {1}. | {0} ends the round slapping his arm in front of {1}. | {0} acaba o round batendo no braço na frente de {1}.
+# grada
+Los viejos de la primera fila se ríen cada vez que chocan las cabezas. | The old men in the front row laugh every time the heads collide. | Os velhos da primeira fila riem toda vez que as cabeças se chocam.
+La gente se levanta para ver si {1} sigue en pie. | People stand up to see whether {1} is still on his feet. | O povo se levanta para ver se {1} continua de pé.
+La gente tira billetes doblados al ring. | People throw folded notes into the ring. | O público joga notas dobradas no ringue.
+Todo el recinto contesta a la palmada de {0}. | The whole venue answers {0}'s arm slap. | O recinto inteiro responde à palmada de {0}.
+# arbitro
+El árbitro los separa y mira la gasa de {0}: que se la aprieten. | The referee splits them and looks at {0}'s gauze: get it tightened. | O árbitro separa e olha a gaze de {0}: que apertem.
+Se caen los dos agarrados. El árbitro los levanta por el brazo. | They fall holding each other. The referee lifts them by the arm. | Caem os dois agarrados. O árbitro levanta pelo braço.
+# cae
+A LA LONA! La frente de {0} encuentra la barbilla. {1} se levanta a la cuenta. | DOWN GOES THE MAN! {0}'s forehead finds the chin. {1} beats the count. | NA LONA! A testa de {0} acha o queixo. {1} levanta na contagem.
+A LA LONA! Codo de {0}. {1} se pone de pie apretándose la gasa. | DOWN GOES THE MAN! Elbow by {0}. {1} stands up tightening his gauze. | NA LONA! Cotovelo de {0}. {1} fica de pé apertando a gaze.
+# tiempo
+A LA LONA! {1} no llega a la cuenta y su esquina pide los dos minutos. Agua por la cabeza, masaje, y vuelve. Ya no hay otro. | DOWN GOES THE MAN! {1} doesn't beat the count and his corner calls the two minutes. Water over the head, a rub, and he's back. There's no other. | NA LONA! {1} não vence a contagem e o córner pede os dois minutos. Água na cabeça, massagem, e volta. Não há outro.
+# nollega
+¡KO! {1} ya había gastado su tiempo. Cuenta completa: gana {0}. | KO! {1} had already used his time-out. Full count: {0} wins. | KO! {1} já tinha gasto o tempo dele. Contagem completa: vence {0}.
+¡KO! {0} lo tumba y el tambor se para. {1} no se levanta. | KO! {0} drops him and the drum stops. {1} doesn't get up. | KO! {0} derruba e o tambor para. {1} não levanta.
+# tercera
+¡TKO! Demasiadas cuentas para {1} en un asalto. Se acabó. | TKO! Too many counts on {1} in one round. It's over. | TKO! Contagens demais para {1} num round. Acabou.
+# contra
+{0} entra con la cabeza y {1} sube la rodilla. | {0} comes in head first and {1} brings up the knee. | {0} entra com a cabeça e {1} sobe o joelho.
+{0} se confía. La gasa de {1} le llega a la boca. | {0} gets cocky. {1}'s gauze reaches his mouth. | {0} se confia. A gaze de {1} chega à boca dele.
+# contrako
+¡KO! {0} se lanza con la frente y se encuentra el codo de {1}. Al suelo. | KO! {0} dives in forehead first and finds {1}'s elbow. Down. | KO! {0} se lança com a testa e encontra o cotovelo de {1}. No chão.
+# ko.cruzado
+¡KO! Puño de gasa de {0} en la mandíbula. {1} cae de espaldas. | KO! Gauze fist by {0} on the jaw. {1} falls on his back. | KO! Punho de gaze de {0} na mandíbula. {1} cai de costas.
+# ko.gancho
+¡KO! Gancho de {0} en la corta. A {1} le ceden las dos piernas a la vez. | KO! Hook by {0} up close. Both of {1}'s legs go at once. | KO! Gancho de {0} de perto. As duas pernas de {1} cedem ao mesmo tempo.
+# ko.uppercut
+¡KO! {0} levanta el puño entre los brazos de {1}. Se acaba la música. | KO! {0} brings the fist up between {1}'s arms. The music stops. | KO! {0} sobe o punho entre os braços de {1}. Acaba a música.
+# ko.patadaAlta
+¡KO! Patada de {0} detrás de la oreja. {1} da media vuelta antes de caer. | KO! Kick by {0} behind the ear. {1} does a half turn before he falls. | KO! Chute de {0} atrás da orelha. {1} dá meia volta antes de cair.
+# ko.rodilla
+¡KO! {0} tira del cuello y la rodilla hace el resto. {1} no se levanta. | KO! {0} pulls the neck and the knee does the rest. {1} doesn't get up. | KO! {0} puxa o pescoço e o joelho faz o resto. {1} não levanta.
+# ko.codo
+¡KO! Codo giratorio de {0}. {1} cae con los ojos abiertos. | KO! Spinning elbow by {0}. {1} falls with his eyes open. | KO! Cotovelo giratório de {0}. {1} cai de olhos abertos.
+# ko.higado
+¡KO! {0} le hunde la gasa en el hígado. {1} se queda hecho un cuatro en la lona. | KO! {0} buries the gauze fist in the liver. {1} is folded in half on the canvas. | KO! {0} afunda a gaze no fígado. {1} fica dobrado ao meio na lona.
+# ko.patadaBaja
+¡TKO! La pierna de {1} no aguanta otra patada de {0}. Se sienta y dice que no. | TKO! {1}'s leg can't take another kick from {0}. He sits down and says no. | TKO! A perna de {1} não aguenta outro chute de {0}. Senta e diz que não.
+# esq.respira
+Agua por la cabeza. Respira. Aguantar de pie ya es no perder. | Water over your head. Breathe. Staying on your feet is already not losing. | Água na cabeça. Respira. Ficar de pé já é não perder.
+Te vuelvo a apretar la gasa. Este asalto, camina. | I'll tighten your gauze. This round, walk. | Vou apertar a gaze. Neste round, caminha.
+# esq.presion
+¡No hay jueces! ¡O cae o es empate! | There are no judges! He falls or it's a draw! | Não há juízes! Ou ele cai ou é empate!
+¡Agárralo y dale con la frente! | Grab him and use your forehead! | Agarra e bate com a testa!
+# esq.cuidado
+Frente alta y manos juntas. Que no te abra. | Forehead high and hands together. Don't let him open you up. | Testa alta e mãos juntas. Não deixe ele te cortar.
+Nos queda el tiempo de esquina. No lo gastes por una tontería. | We still have our time-out. Don't waste it on something silly. | Ainda temos o tempo do córner. Não gasta por bobagem.
+Está peor que tú. Que venga él. | He's worse off than you. Let him come. | Ele está pior que você. Que venha ele.
+# esq.ajuste
+Baja la cabeza antes de entrar. Sube la rodilla ahí. | He drops his head before he comes in. Bring the knee up there. | Ele baixa a cabeça antes de entrar. Sobe o joelho ali.
+Le duele la mano: tira solo con la izquierda. | His hand hurts: he's only throwing the left. | A mão dele dói: só solta a esquerda.

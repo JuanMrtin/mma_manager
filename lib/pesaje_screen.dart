@@ -655,7 +655,7 @@ class _EnLaJaula extends StatelessWidget {
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(children: [
-        Expanded(child: Tx('En la jaula, ya rehidratados', style: AppTheme.body(size: 12, color: AppColors.muted))),
+        Expanded(child: Tx('Esa noche, ya rehidratados', style: AppTheme.body(size: 12, color: AppColors.muted))),
         Tx('${dif >= 0 ? '+' : '−'}${kg(dif.abs())}',
             style: AppTheme.stat(
                 size: 13,

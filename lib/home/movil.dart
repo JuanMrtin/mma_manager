@@ -252,7 +252,9 @@ extension _Movil on _HomeScreenState {
         PhoneApp(
           id: 'guia', label: 'Guía', icon: Icons.menu_book,
           colors: const [Color(0xFFB4E26B), Color(0xFF5E9A1F)],
-          builder: (_) => _TutorialSheet(entrenador: widget.manager.entrenando),
+          pantallaCompleta: true,
+          badge: () => widget.manager.guiaPorLeer.length,
+          builder: (_) => GuiaScreen(manager: widget.manager, rapida: (_) => _TutorialSheet(entrenador: widget.manager.entrenando)),
         ),
         // Huevo de Pascua: aparece cuando se encuentra (siete toques al
         // octógono de la ficha) y ya se queda.
@@ -290,7 +292,7 @@ extension _Movil on _HomeScreenState {
       if (!mounted) return;
       setState(() {});
       _actualizarPiel();
-      _autoSave();
+      guardarAlAcabarDeCerrar(_autoSave);
     });
   }
 
@@ -1561,7 +1563,7 @@ extension _Movil on _HomeScreenState {
               const SizedBox(width: 8),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Tx(textoDelObjetivo(o),
+                  Tx(textoDelObjetivo(o, deporte: m.viveDeOtroDeporte),
                       style: AppTheme.body(
                           size: 13,
                           color: o.fallado ? AppColors.muted : AppColors.text,
@@ -1571,7 +1573,7 @@ extension _Movil on _HomeScreenState {
                         ? 'Cumplido'
                         : (o.fallado
                             ? 'Fallado'
-                            : 'Premio: ${fmtDinero(premioDelObjetivo(o.tipo, m.currentLeague?.basePurse ?? 2000))} y reputación'),
+                            : 'Premio: ${fmtDinero(premioDelObjetivo(o.tipo, m.bolsaDeReferencia))} y reputación'),
                     style: AppTheme.body(size: 11, color: AppColors.muted),
                   ),
                 ]),

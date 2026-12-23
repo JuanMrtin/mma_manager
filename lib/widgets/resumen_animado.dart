@@ -24,6 +24,7 @@ import 'package:flutter/services.dart';
 
 import '../app_prefs.dart';
 import '../aspecto.dart';
+import '../disciplinas.dart';
 import '../firma.dart';
 import '../momentos.dart';
 import '../sfx_service.dart';
@@ -35,7 +36,37 @@ import 'tx.dart';
 
 part 'resumen_3d.dart';
 
+/// Dónde se ve lo que pasa: la jaula de siempre o un ring con sus cuerdas
+/// (boxeo, kickboxing, muay thai...). Los deportes que no son ni una cosa ni la
+/// otra (judo, lucha, jiu-jitsu, kárate...) no llevan vídeos: van por texto.
+enum LugarDelVideo {
+  jaula,
+
+  /// Un ring y guantes de boxeo.
+  ring,
+
+  /// Un ring y las manos vendadas, sin guantes: boxeo sin guantes y lethwei.
+  ringSinGuantes;
+
+  bool get esRing => this != jaula;
+
+  /// El de cada deporte; null es MMA.
+  static LugarDelVideo de(Deporte? d) => switch (d) {
+        null => jaula,
+        Deporte.sinGuantes || Deporte.lethwei => ringSinGuantes,
+        _ => ring,
+      };
+}
+
 class ResumenAnimado extends StatefulWidget {
+  /// Dónde es la pelea que se está viendo. Lo pone la pantalla de la pelea al
+  /// abrirse y lo devuelve a la jaula al cerrarse. En un ring, siempre
+  /// dibujado: el 3D es la jaula de MMA y sus guantillas.
+  static LugarDelVideo lugar = LugarDelVideo.jaula;
+
+  /// Si toca verlo en 3D: lo elegido en Ajustes, y solo en la jaula.
+  static bool get en3d => AppPrefs.peleas3d && lugar == LugarDelVideo.jaula;
+
   final List<MomentoClave> momentos;
   final String yo;
   final String rival;
@@ -156,7 +187,7 @@ class ResumenAnimado extends StatefulWidget {
   /// acaban la pelea salvo la palanca de brazo: no hay animaciones para eso y
   /// no se mezcla el dibujo con el 3D. [arma] es con qué acabó la pelea
   /// (`FightEngine.armaDelFinal`).
-  static bool seVe(MomentoClave m, {ArmaDeFinal? arma}) => !AppPrefs.peleas3d || _seVeEn3d(m.tipo, arma);
+  static bool seVe(MomentoClave m, {ArmaDeFinal? arma}) => !en3d || _seVeEn3d(m.tipo, arma);
 
   /// Los momentos de [ms] que se ven en vídeo ([seVe]).
   static List<MomentoClave> losQueSeVen(List<MomentoClave> ms, {ArmaDeFinal? arma}) =>
@@ -221,7 +252,7 @@ class ResumenAnimado extends StatefulWidget {
       {bool empate = false, ArmaDeFinal? arma, bool vivo = true, bool soloPunos = false}) async {
     // En 3D, primero las imágenes del primer momento (y los datos, que dicen
     // qué momentos se ven en 3D y no necesitan el movimiento dibujado).
-    if (AppPrefs.peleas3d) {
+    if (en3d) {
       await Sprites3d.preparar(momentos, empate: empate, arma: arma, soloPunos: soloPunos)
           .timeout(const Duration(milliseconds: 2500), onTimeout: () {});
     }
@@ -2348,7 +2379,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
   /// que se decodifiquen (1,5 s como mucho) y vuelve a [_empezar]. Así, si
   /// no llegan, el momento entero va con el dibujo, no la mitad.
   bool _esperarAl3d(int vuelta) {
-    if (widget._calentando || !AppPrefs.peleas3d) return false;
+    if (widget._calentando || !ResumenAnimado.en3d) return false;
     final int i = _i;
     _Coreo? listo() => Sprites3d._lista(widget.momentos, i, widget.empate, widget.arma, widget.soloPunos);
     final Future<void> cargando = Sprites3d.alEmpezar(widget.momentos, i, widget.empate, widget.arma, widget.soloPunos);
@@ -3627,7 +3658,7 @@ class _Escena extends CustomPainter {
 
   /// Prepara las imágenes de lo que no se mueve para una escena de este tamaño.
   static void prepararLoQuieto(Size s) {
-    if (_elPabellonVale(s) && (_jaulaDe - _unidad(s)).abs() < 0.5) return;
+    if (_elPabellonVale(s) && _lugarDeLaImagen == ResumenAnimado.lugar && (_jaulaDe - _unidad(s)).abs() < 0.5) return;
     _lasGradas(s);
     _elPabellon(s);
     _laJaula(s);
@@ -3863,18 +3894,26 @@ class _Escena extends CustomPainter {
   /// imagen de la jaula se hace para que ahí tampoco se vea borrosa.
   static const double _zoomMaximo = 1.45;
 
+  /// De dónde es la imagen que hay hecha: una jaula o un ring.
+  static LugarDelVideo _lugarDeLaImagen = LugarDelVideo.jaula;
+
   static ui.Image _laJaula(Size s) {
     final double u = _unidad(s);
     final ui.Image? hecha = _jaula;
-    if (hecha != null && (_jaulaDe - u).abs() < 0.5) return hecha;
+    final LugarDelVideo lugar = ResumenAnimado.lugar;
+    if (hecha != null && _lugarDeLaImagen == lugar && (_jaulaDe - u).abs() < 0.5) return hecha;
     final double k = min(u * _densidad() * _zoomMaximo, 4096 / _cajaJaula.width);
     final ui.PictureRecorder grabadora = ui.PictureRecorder();
     final Canvas c = Canvas(grabadora);
     c.scale(k);
     c.translate(-_cajaJaula.left, -_cajaJaula.top);
     c.saveLayer(null, _alGrabar);
-    _lona(c);
-    _reja(c);
+    if (lugar.esRing) {
+      _elRing(c);
+    } else {
+      _lona(c);
+      _reja(c);
+    }
     c.restore();
     final ui.Picture dibujo = grabadora.endRecording();
     final ui.Image imagen = dibujo.toImageSync((_cajaJaula.width * k).ceil(), (_cajaJaula.height * k).ceil());
@@ -3882,6 +3921,7 @@ class _Escena extends CustomPainter {
     _jaula?.dispose();
     _jaula = imagen;
     _jaulaDe = u;
+    _lugarDeLaImagen = lugar;
     return imagen;
   }
 
@@ -4070,6 +4110,134 @@ class _Escena extends CustomPainter {
         ..strokeCap = StrokeCap.round,
     );
   }
+
+  // ── El ring ──
+
+  /// Las esquinas de la lona del ring: las de delante, más abiertas.
+  static const Offset _ringDI = Offset(-1.66, 0.37), _ringDD = Offset(1.66, 0.37);
+  static const Offset _ringTI = Offset(-1.22, -0.36), _ringTD = Offset(1.22, -0.36);
+
+  /// A qué altura va cada cuerda, delante (atrás se ven algo más juntas).
+  static const List<double> _cuerdas = [0.28, 0.48, 0.68, 0.88];
+
+  /// Un ring de los de siempre, desde dentro de las cuerdas de delante: la
+  /// lona, el faldón, los cuatro postes con su protector y las cuerdas del
+  /// fondo y de los lados.
+  static void _elRing(Canvas canvas) {
+    // El faldón de delante, con su tira de luz.
+    final Rect faldon = Rect.fromLTRB(_ringDI.dx - 0.05, _ringDI.dy, _ringDD.dx + 0.05, 0.56);
+    canvas.drawRect(
+      faldon,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF3A0F16), Color(0xFF12060A)],
+        ).createShader(faldon),
+    );
+    final Path lona = Path()..addPolygon(const [_ringTI, _ringTD, _ringDD, _ringDI], true);
+    canvas.drawPath(
+      lona,
+      Paint()
+        ..shader = RadialGradient(
+          colors: const [Color(0xFF8C9AAA), Color(0xFF5D6977), Color(0xFF2C333C)],
+          stops: const [0, 0.55, 1],
+        ).createShader(Rect.fromCenter(center: Offset.zero, width: 3.4, height: 1.1)),
+    );
+    // La luz de los focos en el centro.
+    _ovaloSuave(canvas, Rect.fromCenter(center: Offset.zero, width: 2.3, height: 0.5),
+        Colors.white.withValues(alpha: 0.16), 0.16);
+    canvas.save();
+    canvas.clipPath(lona);
+    canvas.save();
+    canvas.scale(1, _aplaste);
+    canvas.drawCircle(
+      Offset.zero,
+      0.62,
+      Paint()
+        ..color = Marca.sangre.withValues(alpha: 0.5)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.05,
+    );
+    final TextPainter letrero = _letreroRing ??= TextPainter(
+      text: TextSpan(text: 'BESTAR', style: AppTheme.display(size: 40, color: Marca.tinta.withValues(alpha: 0.5), spacing: 4)),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    canvas.scale(0.86 / letrero.width);
+    letrero.paint(canvas, Offset(-letrero.width / 2, -letrero.height / 2));
+    canvas.restore();
+    // Las costuras de la lona.
+    final Paint costura = Paint()
+      ..color = Colors.black.withValues(alpha: 0.14)
+      ..strokeWidth = 0.006;
+    canvas.drawLine(const Offset(-0.62, -0.4), const Offset(-0.86, 0.4), costura);
+    canvas.drawLine(const Offset(0.62, -0.4), const Offset(0.86, 0.4), costura);
+    canvas.restore();
+    // El canto acolchado de delante.
+    canvas.drawLine(_ringDI, _ringDD, Paint()
+      ..color = const Color(0xFFB9C2CC)
+      ..strokeWidth = 0.03
+      ..strokeCap = StrokeCap.round);
+    canvas.drawLine(_ringDI + const Offset(0, 0.05), _ringDD + const Offset(0, 0.05), Paint()
+      ..color = Marca.fuego.withValues(alpha: 0.75)
+      ..strokeWidth = 0.012);
+
+    // Las cuerdas: del poste de delante al del fondo, el fondo y vuelta.
+    const double atras = 0.9;
+    for (int i = 0; i < _cuerdas.length; i++) {
+      final double y = _cuerdas[i];
+      final List<Offset> puntos = [
+        _ringDI - Offset(0, y),
+        _ringTI - Offset(0, y * atras),
+        _ringTD - Offset(0, y * atras),
+        _ringDD - Offset(0, y),
+      ];
+      final Color color = const [Color(0xFFE9E4DE), Color(0xFFC22B36), Color(0xFFE9E4DE), Color(0xFFC22B36)][i];
+      canvas.drawPoints(ui.PointMode.polygon, [for (final p in puntos) p + const Offset(0, 0.012)], Paint()
+        ..color = Colors.black.withValues(alpha: 0.45)
+        ..strokeWidth = 0.034
+        ..strokeCap = StrokeCap.round);
+      canvas.drawPoints(ui.PointMode.polygon, puntos, Paint()
+        ..color = color
+        ..strokeWidth = 0.027
+        ..strokeCap = StrokeCap.round);
+      canvas.drawPoints(ui.PointMode.polygon, [for (final p in puntos) p - const Offset(0, 0.007)], Paint()
+        ..color = Colors.white.withValues(alpha: 0.35)
+        ..strokeWidth = 0.007);
+    }
+    // Las cintas que juntan las cuerdas del fondo.
+    for (final double x in const [-0.42, 0.42]) {
+      canvas.drawLine(Offset(x, _ringTI.dy - _cuerdas.first * atras), Offset(x, _ringTI.dy - _cuerdas.last * atras), Paint()
+        ..color = const Color(0xFFD9D3CC).withValues(alpha: 0.7)
+        ..strokeWidth = 0.014);
+    }
+    // Los postes con el protector: rojo, azul y dos blancos, como en la tele.
+    void poste(Offset pie, double k, Color color) {
+      final Offset arriba = pie - Offset(0, 1.02 * k);
+      canvas.drawLine(pie, arriba, Paint()
+        ..color = const Color(0xFF15181C)
+        ..strokeWidth = 0.05 * k
+        ..strokeCap = StrokeCap.round);
+      final Rect cojin = Rect.fromLTRB(pie.dx - 0.062 * k, pie.dy - 0.94 * k, pie.dx + 0.062 * k, pie.dy - 0.2 * k);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(cojin, Radius.circular(0.03 * k)),
+        Paint()
+          ..shader = LinearGradient(colors: [
+            Color.lerp(color, Colors.white, 0.18)!,
+            color,
+            Color.lerp(color, Colors.black, 0.5)!,
+          ]).createShader(cojin),
+      );
+    }
+
+    const Color rojo = Color(0xFFB3202C), azul = Color(0xFF2450A6), blanco = Color(0xFFD8D4CE);
+    poste(_ringTI, atras, blanco);
+    poste(_ringTD, atras, blanco);
+    poste(_ringDI, 1, rojo);
+    poste(_ringDD, 1, azul);
+  }
+
+  static TextPainter? _letreroRing;
 
   /// Los alambres de la malla, en diagonal, de dos en dos puntos.
   static final List<Offset> _alambres = [
@@ -4759,6 +4927,45 @@ class _Escena extends CustomPainter {
       });
       }
       if (!mano) return;
+      if (ResumenAnimado.lugar == LugarDelVideo.ring) {
+        // El guante de boxeo: el puño cerrado, redondo, con su pulgar y su
+        // cincha, del color de la esquina.
+        final Color cuero = tono(_tele(Color.lerp(a.esquina, const Color(0xFF1E1C1D), 0.18)!));
+        final Offset atras = Offset(-mira, 1);
+        final Offset palma = nG.dx * atras.dx + nG.dy * atras.dy >= 0 ? nG : -nG;
+        _capa(c, [
+          pieza(puno - u * 0.066, puno - u * 0.02, 0.066, 0.076),
+          pieza(puno - u * 0.022, puno + u * 0.034, 0.1, 0.106, bulto: 0.008, donde: 0.6),
+          pieza(puno - u * 0.012 - palma * 0.044, puno + u * 0.026 - palma * 0.05, 0.03, 0.028),
+        ], tinta, cuero, material: _Material.cuero, dentro: (_) {
+          final Offset m = puno - u * 0.046;
+          c.drawLine(m + nG * 0.05, m - nG * 0.05, Paint()
+            ..color = tono(const Color(0xFFEDE7DF))
+            ..strokeWidth = 0.022);
+          _pincel(c, puno - u * 0.02 - palma * 0.03, puno + u * 0.03 - palma * 0.034, 0.004, _enSombra(cuero));
+          final double l = nG.dx * _haciaLaLuz.dx + nG.dy * _haciaLaLuz.dy >= 0 ? 1 : -1;
+          _pincel(c, puno - u * 0.01 + nG * (0.032 * l), puno + u * 0.036 + nG * (0.028 * l), 0.013,
+              Colors.white.withValues(alpha: lejos ? 0.14 : 0.34));
+        });
+        return;
+      }
+      if (ResumenAnimado.lugar == LugarDelVideo.ringSinGuantes) {
+        // La mano vendada: la gasa en la muñeca y la palma, los nudillos fuera.
+        final Color gasa = tono(const Color(0xFFE6DFD3));
+        _capa(c, [pieza(puno - u * 0.008, puno + u * 0.026, 0.056, 0.056, bulto: 0.004, donde: 0.6)], tinta, piel,
+            material: _Material.piel, dentro: (_) {
+          for (final double k in const [-0.014, 0.0, 0.014]) {
+            _pincel(c, puno + u * 0.012 + nG * k, puno + u * 0.032 + nG * k, 0.0026, _enSombra(piel));
+          }
+        });
+        _capa(c, [pieza(puno - u * 0.062, puno + u * 0.002, 0.056, 0.06)], tinta, gasa, material: _Material.tela,
+            dentro: (_) {
+          for (final double k in const [0.05, 0.034, 0.018]) {
+            _pincel(c, puno - u * k + nG * 0.034, puno - u * (k - 0.01) - nG * 0.034, 0.0032, _enSombra(gasa));
+          }
+        });
+        return;
+      }
       final Color guante = tono(a.guante);
       _capa(c, [
         pieza(puno - u * 0.05, puno - u * 0.012, 0.06, 0.064),

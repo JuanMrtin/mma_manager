@@ -265,6 +265,8 @@ void _pruebas() {
 
   testWidgets('creación, eligiendo uno que ya existe', (t) async {
     await _montar(t, const CharacterCreationScreen());
+    await t.scrollUntilVisible(find.text(_t('ELEGIR UNO QUE YA EXISTE')), 150, scrollable: find.byType(Scrollable).first);
+    await t.pump();
     await t.tap(find.text(_t('ELEGIR UNO QUE YA EXISTE')));
     await t.pump(const Duration(milliseconds: 500));
     await _sinDesbordes(t, 'buscador vacío');

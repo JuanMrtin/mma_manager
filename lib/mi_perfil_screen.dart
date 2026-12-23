@@ -156,8 +156,8 @@ class _ChipDeMiPerfilState extends State<ChipDeMiPerfil> {
                 ),
             ]),
             const SizedBox(width: 8),
-            Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Tx('Mi perfil'.toUpperCase(), style: AppTheme.display(size: 14)),
+            Flexible(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx('Mi perfil'.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 14)),
               if (e != null && e.racha > 0)
                 Row(mainAxisSize: MainAxisSize.min, children: [
                   const Icon(Icons.local_fire_department, size: 12, color: Marca.brasa),
@@ -165,8 +165,8 @@ class _ChipDeMiPerfilState extends State<ChipDeMiPerfil> {
                   Tx(e.rachaDeHoy(Cuenta.hoy) == 1 ? '1 día' : '${e.rachaDeHoy(Cuenta.hoy)} días', style: AppTheme.label(size: 9.5, color: AppColors.silver)),
                 ])
               else
-                Tx('Nivel $nivel', style: AppTheme.label(size: 9.5, color: AppColors.silver)),
-            ]),
+                Tx('Nivel $nivel', maxLines: 1, style: AppTheme.label(size: 9.5, color: AppColors.silver)),
+            ])),
           ]),
         ),
       ),

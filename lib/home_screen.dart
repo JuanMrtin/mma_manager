@@ -74,6 +74,7 @@ import 'app_prefs.dart';
 import 'theme/app_theme.dart';
 import 'theme/marca.dart';
 import 'theme/promo_skin.dart';
+import 'theme/sin_tiron.dart';
 import 'widgets/anim.dart';
 import 'widgets/aviso_movil.dart';
 import 'widgets/confetti_overlay.dart';
@@ -144,6 +145,8 @@ import 'widgets/tutorial_ui.dart';
 import 'widgets/tx.dart';
 import 'gimnasios_de_la_partida.dart';
 import 'gimnasios_screen.dart';
+import 'guia.dart';
+import 'guia_screen.dart';
 import 'promotoras_de_la_partida.dart';
 import 'promotoras_screen.dart';
 import 'aficion_de_la_partida.dart';
@@ -152,10 +155,15 @@ import 'realismo_config.dart' show Modo;
 import 'gimnasios_del_mundo.dart';
 import 'opiniones.dart';
 import 'vitrina_screen.dart';
-import 'carrera_deportes.dart' show EstadoDeSolicitud;
+import 'carrera_deportes.dart';
 import 'deportes_de_la_partida.dart';
 import 'deportes_screen.dart';
+import 'deportistas.dart' show Atleta;
+import 'vivir_del_deporte.dart';
+import 'widgets/tu_deporte_ui.dart';
+import 'widgets/ofertas_de_deporte.dart';
 import 'disciplinas.dart';
+import 'honores.dart';
 import 'tatami_screen.dart';
 
 part 'home/marco.dart';
@@ -165,6 +173,7 @@ part 'home/tab_establo.dart';
 part 'home/inicio_entrenador.dart';
 part 'home/tab_gym.dart';
 part 'home/tab_ranking.dart';
+part 'home/tu_deporte.dart';
 part 'home/tarjetas.dart';
 part 'home/resultado.dart';
 part 'home/prepelea.dart';
@@ -207,7 +216,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, GuardaAlCerrar {
 
   int _selectedIndex = 0;
 
@@ -283,6 +292,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       Tutorial.instancia.quizaPase(FaseTutorial.evento);
       return;
     }
+    if (m.viveDeOtroDeporte && Tutorial.instancia.quizaPaseDeDeporte()) return;
     final s = m.scheduledFight;
     if (s == null || _resultadoTexto.isNotEmpty || m.clausulaPendiente) return;
     if (m.weeksUntilFight() > 0) {
@@ -406,6 +416,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // Ranking tab: liga seleccionada
   League? _selectedRankLeague;
 
+  // Viviendo de otro deporte: qué organización se mira, o la jaula.
+  String _orgDelRanking = '';
+  bool _rankingDeMma = false;
+
   // Social tab: menciones descartadas en esta sesión (no borran el feed, solo ocultan el panel)
   final Set<SocialPost> _dismissedMentions = {}; // índice de mención activa en el panel
 
@@ -458,6 +472,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       widget.manager.ponerMundoAlDia();
       // Si es uno que ya existía, conserva su número en el ranking.
       widget.manager.respetarPuestoDelJugador();
+      // Quien empieza en otro deporte: ya hay mundo donde ponerle.
+      if (widget.manager.deporteInicial case final d?) {
+        widget.manager
+          ..deporteInicial = null
+          ..empezarEn(d);
+      }
     }
 
     // Quien ya entrena (también en partidas de antes) tiene el modo abierto.
@@ -470,7 +490,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       widget.manager.guiaEntrenadorVista = true;
       if (!conTutorial) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) _abrirMovil(app: 'guia');
+          // Lo suyo, en una hoja; la guía entera queda en el móvil.
+          if (mounted) {
+            Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => const Scaffold(backgroundColor: AppColors.bg, body: SafeArea(child: _TutorialSheet(entrenador: true)))));
+          }
         });
       }
     }
@@ -762,7 +786,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           cartel: otro != null
               ? '$noche  ·  ${m.reglasDeLaNoche}'
               : m.scheduledFight!.kick ? '$noche  ·  Kickboxing, a 3 asaltos' : '$noche  ·  Boxeo, a 12 asaltos',
-          asaltos: reglas?.asaltos ?? (m.scheduledFight!.kick ? 3 : 12),
+          asaltos: otro != null ? m.asaltosDeLaNoche : (m.scheduledFight!.kick ? 3 : 12),
+          sinJueces: m.orgDeLaNoche?.sinJueces ?? false,
           minutosPorAsalto: reglas?.minutos,
           guantes: reglas?.guantes,
           alSonarCampana: () {
@@ -775,6 +800,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           nerviosA: m.nerviosDeTuNoche,
           factorLesiones: m.opciones.factorLesiones,
           boxeo: true,
+          deporte: otro ?? (m.scheduledFight!.kick ? Deporte.kickboxing : Deporte.boxeo),
           kick: m.scheduledFight!.kick,
         ),
       ),

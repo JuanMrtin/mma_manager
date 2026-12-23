@@ -26,6 +26,9 @@ DATOS = RAIZ / 'lib' / 'widgets' / 'recortes_datos.dart'
 
 # Los que no pasaron la revisión.
 DESCARTADOS: set[str] = {
+    'recorte_0',  # un brazo sin mano
+    'recorte_1',  # el brazo, doblado por donde no es
+    'recorte_24',  # los hombros, cortados
     'recorte_7',  # dos peleadores
     'recorte_8',  # una mancha del fondo junto al guante
     'recorte_10',  # de cuerpo entero y agachado: la cara, diminuta

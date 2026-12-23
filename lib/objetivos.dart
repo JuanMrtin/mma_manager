@@ -88,7 +88,8 @@ bool cumpleObjetivo(Objetivo o, MarcadorDeTemporada m, {bool finDeAno = false}) 
 /// Un objetivo que ya no se puede cumplir antes de que acabe el año.
 bool objetivoImposible(Objetivo o, MarcadorDeTemporada m) => o.tipo == TipoObjetivo.invicto && m.derrotas > 0;
 
-String textoDelObjetivo(Objetivo o) => switch (o.tipo) {
+/// [deporte]: viviendo de otro deporte no hay peleas ni ligas.
+String textoDelObjetivo(Objetivo o, {bool deporte = false}) => deporte ? _enOtroDeporte(o) : switch (o.tipo) {
       TipoObjetivo.victorias => o.meta == 1 ? 'Gana una pelea' : 'Gana ${o.meta} peleas',
       TipoObjetivo.peleas => 'Pelea ${o.meta} veces',
       TipoObjetivo.finalizaciones => o.meta == 1 ? 'Gana una pelea antes del límite' : 'Gana ${o.meta} peleas antes del límite',
@@ -98,6 +99,18 @@ String textoDelObjetivo(Objetivo o) => switch (o.tipo) {
       TipoObjetivo.invicto => 'Acaba el año sin perder (al menos ${o.meta} peleas)',
       TipoObjetivo.seguidores => 'Llega a ${_miles(o.meta)} seguidores',
       TipoObjetivo.ascenso => 'Firma con una liga mayor',
+    };
+
+String _enOtroDeporte(Objetivo o) => switch (o.tipo) {
+      TipoObjetivo.victorias => o.meta == 1 ? 'Gana un combate' : 'Gana ${o.meta} combates',
+      TipoObjetivo.peleas => o.meta == 1 ? 'Compite una vez' : 'Haz ${o.meta} combates',
+      TipoObjetivo.finalizaciones => o.meta == 1 ? 'Gana un combate antes del final' : 'Gana ${o.meta} combates antes del final',
+      TipoObjetivo.top => 'Métete entre los ${o.meta} primeros de tu categoría',
+      TipoObjetivo.titulo => 'Gana un título grande',
+      TipoObjetivo.defensas => o.meta == 1 ? 'Gana otra vez con el título en juego' : 'Gana ${o.meta} veces con el título en juego',
+      TipoObjetivo.invicto => 'Acaba el año sin perder (al menos ${o.meta} combates)',
+      TipoObjetivo.ascenso => 'Compite un escalón más arriba',
+      _ => textoDelObjetivo(o),
     };
 
 /// Cómo vas: "1/2", "#8", "41.200"...

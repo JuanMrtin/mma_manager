@@ -1835,11 +1835,15 @@ class TaleOfTheTape extends StatelessWidget {
   final double? pesoTu;
   final double? pesoRival;
 
+  /// En un ring no cuentan ni la lucha ni las sumisiones.
+  final bool dePie;
+
   const TaleOfTheTape({
     super.key,
     required this.tu,
     required this.rival,
     this.compacta = false,
+    this.dePie = false,
     this.pesoTu,
     this.pesoRival,
   });
@@ -1878,8 +1882,8 @@ class TaleOfTheTape extends StatelessWidget {
       if (!compacta)
         texto('GUARDIA', guardiaDe(tu), guardiaDe(rival), xMas: esZurdo(tu), yMas: esZurdo(rival)),
       fila('GOLPEO', tu.striking, rival.striking),
-      fila('LUCHA', tu.grappling, rival.grappling),
-      if (!compacta) fila('SUMISIÓN', tu.submissions, rival.submissions),
+      if (!dePie) fila('LUCHA', tu.grappling, rival.grappling),
+      if (!compacta && !dePie) fila('SUMISIÓN', tu.submissions, rival.submissions),
       fila('POTENCIA', tu.power, rival.power),
       fila('CARDIO', tu.cardio, rival.cardio),
       if (!compacta) fila('BARBILLA', tu.chin, rival.chin),

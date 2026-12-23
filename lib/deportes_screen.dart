@@ -21,7 +21,14 @@ import 'traduccion/traducir.dart';
 import 'vitrina_screen.dart' show CabeceraDeHistoria, fechaDe, duracionDe;
 import 'widgets/aviso_movil.dart';
 import 'widgets/imagenes_apps.dart';
+import 'permisos.dart';
+import 'vivir_del_deporte.dart';
+import 'cambio_de_deporte.dart';
 import 'widgets/kit.dart';
+import 'widgets/ofertas_de_deporte.dart';
+import 'seleccion.dart';
+import 'widgets/honores_ui.dart';
+import 'widgets/tu_deporte_ui.dart';
 import 'widgets/tx.dart';
 
 enum PaginaDeDeportes {
@@ -41,7 +48,14 @@ IconData iconoDeDeporte(Deporte d) => switch (d) {
       _ => Icons.sports_kabaddi,
     };
 
-Escena _fotoDe(Deporte d) => disciplina(d).formato == Formato.torneo && d != Deporte.karate && d != Deporte.taekwondo ? Escena.suelo : Escena.golpe;
+/// Un cinturón o una medalla, en una línea.
+String tituloEnUnaLinea(TituloDeporte t) {
+  final String donde = t.juegos ? kLosJuegos : orgDeDeporte(t.org)?.nombre ?? '';
+  if (t.torneo) return '${const ['', 'Oro', 'Plata', 'Bronce'][t.puesto.clamp(0, 3)]}  ·  $donde  ·  ${fechaDe(t.desde)}';
+  return t.hasta == 0
+      ? 'Campeón de $donde desde ${fechaDe(t.desde)}  ·  ${t.defensas == 1 ? '1 defensa' : '${t.defensas} defensas'}'
+      : 'Fue campeón de $donde  ·  ${duracionDe(t.hasta - t.desde)}';
+}
 
 class DeportesScreen extends StatefulWidget {
   final Manager manager;
@@ -68,7 +82,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
   void initState() {
     super.initState();
     m.abrirLosDeportes();
-    _d = widget.deporte ?? m.deportesTocados.firstOrNull?.deporte ?? Deporte.boxeo;
+    _d = widget.deporte ?? m.deportePrincipal ?? m.deportesTocados.firstOrNull?.deporte ?? Deporte.boxeo;
     _p = widget.pagina ??
         (!_compite
             ? PaginaDeDeportes.mandan
@@ -81,8 +95,15 @@ class _DeportesScreenState extends State<DeportesScreen> {
   void _alDeporte(Deporte d) {
     _d = d;
     _cat = disciplina(d).categoriaPara(m.currentFighter.weightClass);
-    _org = orgsDe(d).last.clave;
+    _org = _deArriba(d).first.clave;
   }
+
+  /// Las de un deporte, de lo más alto a lo de casa.
+  List<OrgDeporte> _deArriba(Deporte d) => [
+        for (final n in NivelDeOrg.values.reversed)
+          for (final o in orgsDe(d))
+            if (o.nivel == n) o,
+      ];
 
   void _haz(String Function() que, IconData icono) {
     late String r;
@@ -92,18 +113,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
   }
 
   Future<void> _seguro(String titulo, String texto, String si, String Function() que, {bool peligro = false}) async {
-    final bool? ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Tx(titulo),
-        content: SingleChildScrollView(child: Tx(texto)),
-        actions: [
-          BotonesDeDialogo(
-              claveSi: const Key('siDelDeporte'), si: si, peligro: peligro, alSi: () => Navigator.of(ctx).pop(true), no: 'AHORA NO', alNo: () => Navigator.of(ctx).pop(false)),
-        ],
-      ),
-    );
-    if (ok == true && mounted) _haz(que, Icons.edit);
+    if (await seguroDelDeporte(context, titulo, texto, si, peligro: peligro) && mounted) _haz(que, Icons.edit);
   }
 
   @override
@@ -111,7 +121,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
         backgroundColor: AppColors.bg,
         body: SafeArea(
           child: Column(children: [
-            const CabeceraDeHistoria('Otros deportes', 'Fuera de la jaula también se pelea', Escena.golpe, 'deportes'),
+            CabeceraDeHistoria('Otros deportes', 'Fuera de la jaula también se pelea', Escena.golpe, _d),
             SizedBox(
               height: 50,
               child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(14, 8, 8, 6), children: [
@@ -182,19 +192,24 @@ class _DeportesScreenState extends State<DeportesScreen> {
           _nota(m.esDiaDeTorneo ? m.reglasDeLaNoche : '${m.reglasDeLaNoche}\nContra ${sf.opponent.name}', arriba: 2),
           _nota(m.weeksUntilFight() <= 0 ? 'Es hoy.' : 'Faltan ${m.weeksUntilFight() * 2} días.', arriba: 2, color: AppColors.gold),
         ]),
+      if (m.viveDeOtroDeporte && _compite) PanelDeQueVives(m: m, alHacer: _haz, alPreguntar: _seguro, alCambiar: () => setState(() => widget.alCambiar?.call())),
+      if (m.tuExclusividad != null && !m.viveDeOtroDeporte && puede && _compite) PanelDelContrato(m: m, alPreguntar: _seguro),
       if (l.isEmpty)
         const OctaCard(
           child: EmptyNote(icono: Icons.sports_martial_arts, texto: 'Todavía no has salido de la jaula. Elige un deporte y dale una tarde a la semana, o pregunta directamente dónde competir.'),
         ),
-      for (final f in l) _ficha(f, puede),
+      for (final f in l) ...[
+        _ficha(f, puede),
+        if (_compite && puede && f.total > 0 && f.dejado == 0 && m.haySeleccion(f.deporte)) PanelDeLaSeleccion(m: m, d: f.deporte),
+      ],
       if (coste > 0) _nota('Entre todos los maestros, ${enDolares(coste)} al mes.', color: AppColors.muted),
       if (puede && l.length < Deporte.values.length)
         PanelCard(etiqueta: 'Empezar con otro', icono: Icons.add, children: [
-          _nota('Cada tarde que le das a esto se la quitas a la jaula. Se aprende despacio y casi nada de lo que aprendas te sirve allí.', arriba: 0),
+          _nota(m.viveDeOtroDeporte ? 'Cada tarde que le das a otro deporte se la quitas al tuyo.' : 'Cada tarde que le das a esto se la quitas a la jaula. Se aprende despacio y casi nada de lo que aprendas te sirve allí.', arriba: 0),
           const SizedBox(height: 8),
           Wrap(spacing: 6, runSpacing: 6, children: [
             for (final d in Deporte.values)
-              if (!l.any((f) => f.deporte == d))
+              if (!l.any((f) => f.deporte == d) && d != Deporte.universitaria && m.currentFighter.age >= edadMinimaEn(d))
                 ChipCinta(disciplina(d).nombre, key: Key('empezar_${d.name}'), elegida: false, icono: iconoDeDeporte(d), onTap: () => _empezar(d)),
           ]),
         ]),
@@ -221,8 +236,8 @@ class _DeportesScreenState extends State<DeportesScreen> {
         icono: iconoDeDeporte(d),
         acento: f.campeon ? AppColors.gold : null,
         extra: f.total > 0 ? f.record : null,
-        foto: _fotoDe(d),
-        fotoClave: 'dep${d.name}${m.idDe(m.currentFighter)}',
+        foto: Escena.golpe,
+        fotoClave: d,
         children: [
           Tx(m.comoSeTeVe(d), style: AppTheme.display(size: 18)),
           _nota(m.loQueDiceElMaestro(d), arriba: 2),
@@ -232,7 +247,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
               child: Row(children: [
                 Icon(Icons.workspace_premium, size: 18, color: switch (t.puesto) { 2 => AppColors.silver, 3 => const Color(0xFFC98B5A), _ => AppColors.gold }),
                 const SizedBox(width: 6),
-                Expanded(child: Tx(_tituloEnUnaLinea(t), style: AppTheme.body(size: 13))),
+                Expanded(child: Tx(tituloEnUnaLinea(t), style: AppTheme.body(size: 13))),
               ]),
             ),
           if (c != null) ...[
@@ -249,7 +264,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
               onPressed: () => _seguro('¿Romperlo a medias?', 'Pagas una parte de lo que quedaba por pelear, y se enteran todos los demás.', 'ROMPERLO', () => m.romperElContrato(d), peligro: true),
             ),
           ],
-          if (puede) ...[
+          if (puede && d != m.deportePrincipal) ...[
             const SizedBox(height: 10),
             SelectorDeOpcion<int>(
               key: Key('dedicas_${d.name}'),
@@ -289,15 +304,17 @@ class _DeportesScreenState extends State<DeportesScreen> {
               _p = PaginaDeDeportes.donde;
             }),
           ),
+          if (puede && d != m.deportePrincipal && !m.entrenando && f.hecho >= 15)
+            FilaLinea(
+              key: Key('vivir_${d.name}'),
+              titulo: 'Vivir de esto',
+              detalle: m.trabaParaVivirDe(d) ?? (m.viveDeOtroDeporte ? 'Dejas de vivir de lo de ahora' : 'La jaula deja de llamarte'),
+              icono: Icons.home_work,
+              onTap: m.trabaParaVivirDe(d) != null
+                  ? null
+                  : () => _seguro('¿Vivir de ${x.nombre.toLowerCase()}?', 'Desde hoy es lo tuyo: entrenas esto y compites en esto. Lo que has hecho hasta ahora se queda, y se puede volver.', 'ES LO MÍO', () => m.vivirDe(d)),
+            ),
         ]);
-  }
-
-  String _tituloEnUnaLinea(TituloDeporte t) {
-    final String donde = t.juegos ? kLosJuegos : orgDeDeporte(t.org)?.nombre ?? '';
-    if (t.torneo) return '${const ['', 'Oro', 'Plata', 'Bronce'][t.puesto.clamp(0, 3)]}  ·  $donde  ·  ${fechaDe(t.desde)}';
-    return t.hasta == 0
-        ? 'Campeón de $donde desde ${fechaDe(t.desde)}  ·  ${t.defensas == 1 ? '1 defensa' : '${t.defensas} defensas'}'
-        : 'Fue campeón de $donde  ·  ${duracionDe(t.hasta - t.desde)}';
   }
 
   // ── DÓNDE COMPETIR ────────────────────────────────────────────────────────
@@ -306,7 +323,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
     final x = disciplina(_d);
     return [
       _eligeDeporte(),
-      PanelCard(etiqueta: 'Las reglas', icono: Icons.menu_book, foto: _fotoDe(_d), fotoClave: 'reglas${_d.name}', children: [
+      PanelCard(etiqueta: 'Las reglas', icono: Icons.menu_book, foto: Escena.golpe, fotoClave: _d, children: [
         Tx(x.reglas, style: AppTheme.body(size: 13.5, height: 1.35)),
         _nota(x.equipo),
         const SizedBox(height: 6),
@@ -314,30 +331,33 @@ class _DeportesScreenState extends State<DeportesScreen> {
         _dato('Se empieza a bajar', 'A los ${x.declive} años'),
         if (x.olimpico) _nota('Cada cuatro años, el mundial son Los Juegos.', color: AppColors.gold),
       ]),
-      for (final o in orgsDe(_d).reversed) _organizacion(o),
+      for (final o in _deArriba(_d)) _organizacion(o),
     ];
   }
 
   String _cuando(OrgDeporte o) {
     if (o.meses.isEmpty) return 'Todo el año';
+    if (m.elProximoSonLosJuegos(o)) return kLosJuegos;
     const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-    return o.meses.map((i) => traducir(meses[i - 1])).join(', ');
+    final String l = o.meses.map((i) => traducir(meses[i - 1])).join(', ');
+    return o.cada == 1 ? l : '$l, ${traducir(o.enPares ? 'los años pares' : 'los años impares')}';
   }
 
   Widget _organizacion(OrgDeporte o) {
     final String? traba = m.trabaPara(o);
     final int cat = disciplina(o.deporte).categoriaPara(m.currentFighter.weightClass);
     final trono = m.mundoDeDeportes.trono(o.clave, cat);
-    final bool torneo = disciplina(o.deporte).formato == Formato.torneo;
+    final bool torneo = disciplina(o.deporte).formato == Formato.torneo && o.criterio != Acceso.taquilla;
     final requisitos = m.loQuePide(o);
     return PanelCard(
         key: Key('org_${o.clave}'),
         etiqueta: o.nombre,
         icono: o.nivel == NivelDeOrg.mundial ? Icons.public : Icons.stadium,
         acento: o.nivel == NivelDeOrg.mundial ? AppColors.gold : null,
-        extra: kNombreDeNivel[o.nivel],
+        extra: o.escalon,
         children: [
-          _dato('Dónde', o.ciudad.isEmpty ? 'Cerca de casa' : o.ciudad),
+          _dato('Dónde', o.ciudad.isEmpty ? 'Cerca de casa' : m.sedeDe(o).ciudad),
+          if (o.paraQuien.isNotEmpty) _dato('Se lo juegan', o.paraQuien),
           _dato('Cuándo', _cuando(o)),
           _dato(torneo ? 'El oro paga' : 'Paga, más o menos', '${enDolares(o.paga)}${torneo ? '' : ' por combate'}'),
           if (trono != null) _dato('Manda', m.nombreDeId(trono.id), color: AppColors.gold),
@@ -353,6 +373,18 @@ class _DeportesScreenState extends State<DeportesScreen> {
               ]),
             ),
           const SizedBox(height: 10),
+          if (traba == null && m.pidePermisoPara(o) && m.permisoPara(o) == null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: GhostButton(
+                key: Key('permiso_${o.clave}'),
+                label: 'Pedir permiso a ${m.currentLeague!.siglas}',
+                icon: Icons.gavel,
+                onPressed: () async {
+                  if (await hablarDelPermiso(context, m, o) && mounted) setState(() => widget.alCambiar?.call());
+                },
+              ),
+            ),
           if (traba != null)
             _nota(traba, arriba: 0, color: AppColors.muted)
           else
@@ -360,46 +392,10 @@ class _DeportesScreenState extends State<DeportesScreen> {
                 key: Key('hablar_${o.clave}'),
                 label: o.criterio == Acceso.abierta ? 'Apuntarte' : 'Hablar con ellos',
                 icon: o.criterio == Acceso.abierta ? Icons.edit : Icons.forum,
-                onPressed: () => o.criterio == Acceso.abierta ? _busca(o, Via.tu) : _como(o)),
+                onPressed: () => hablarConEllos(context, m, o, _haz, alHaber: (s) {
+                      if (s.propuesta != null) _p = PaginaDeDeportes.hablando;
+                    })),
         ]);
-  }
-
-  void _busca(OrgDeporte o, Via v) => _haz(() {
-        final s = m.buscarEn(o, v);
-        if (s.propuesta != null) _p = PaginaDeDeportes.hablando;
-        return s.propuesta != null
-            ? 'Hay sitio. Mira las condiciones antes de firmar.'
-            : s.estado == EstadoDeSolicitud.rechazada
-                ? s.dicen
-                : 'Enviado. Contestarán cuando contesten.';
-      }, Icons.forum);
-
-  Future<void> _como(OrgDeporte o) async {
-    final String? quien = m.contactoEn(o.deporte);
-    final Via? v = await showDialog<Via>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Tx('Llegar a ${o.nombre}'),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: ListView(shrinkWrap: true, children: [
-            for (final v in const [Via.tu, Via.contacto, Via.representante])
-              FilaLinea(
-                key: Key('via_${v.name}'),
-                titulo: v == Via.contacto && quien != null ? quien : v.titulo,
-                detalle: v == Via.contacto && quien == null
-                    ? 'No conoces a nadie de allí.'
-                    : v == Via.representante && !m.tienesRepresentante
-                        ? 'No tienes representante.'
-                        : v.texto,
-                icono: switch (v) { Via.tu => Icons.mail, Via.contacto => Icons.handshake, _ => Icons.business_center },
-                onTap: (v == Via.contacto && quien == null) || (v == Via.representante && !m.tienesRepresentante) ? null : () => Navigator.of(ctx).pop(v),
-              ),
-          ]),
-        ),
-      ),
-    );
-    if (v != null && mounted) _busca(o, v);
   }
 
   // ── CONVERSACIONES ────────────────────────────────────────────────────────
@@ -412,7 +408,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
       if (abiertas.isEmpty)
         const OctaCard(child: EmptyNote(icono: Icons.forum_outlined, texto: 'No estás hablando con nadie. En «Dónde competir» está lo que hay.')),
       if (conPapel.length > 1) _comparar(conPapel),
-      for (final s in abiertas) _conversacion(s),
+      for (final s in abiertas) ConversacionDeporte(m: m, s: s, alHacer: _haz, alPreguntar: _seguro),
       if (cerradas.isNotEmpty)
         PanelCard(etiqueta: 'Las de antes', icono: Icons.history, children: [
           for (final s in cerradas.take(8))
@@ -439,105 +435,11 @@ class _DeportesScreenState extends State<DeportesScreen> {
               ]),
             ),
             const SizedBox(width: 8),
-            Text(fmtDinero(m.loQueQueda(orgDeDeporte(s.org)!.deporte, s.propuesta!.bolsa).neto), style: AppTheme.stat(size: 18, color: AppColors.gold)),
+            Text(fmtDinero(m.loQueQueda(orgDeDeporte(s.org)!, s.propuesta!.bolsa).neto), style: AppTheme.stat(size: 18, color: AppColors.gold)),
           ]),
         ],
         _nota('Lo que te quedaría a ti. Solo hay una fecha: si firmas una, las demás esperan.', color: AppColors.muted),
       ]);
-
-  Widget _conversacion(Solicitud s) {
-    final o = orgDeDeporte(s.org)!;
-    final x = disciplina(o.deporte);
-    final p = s.propuesta;
-    final bool torneo = x.formato == Formato.torneo;
-    return PanelCard(
-        key: Key('hablas_${o.clave}'),
-        etiqueta: o.nombre,
-        icono: iconoDeDeporte(o.deporte),
-        extra: kNombreDeNivel[o.nivel],
-        acento: p != null ? AppColors.gold : null,
-        foto: p != null ? Escena.firma : null,
-        fotoClave: o.clave,
-        children: [
-          Tx('${x.nombre}  ·  ${s.estado.titulo}', style: AppTheme.body(size: 13.5, weight: FontWeight.w700)),
-          if (s.dicen.isNotEmpty) _nota(s.dicen, arriba: 3),
-          if (p != null) ..._propuesta(s, p, o, torneo),
-          if (s.estado == EstadoDeSolicitud.prueba) ...[
-            const SizedBox(height: 10),
-            CtaButton(key: Key('prueba_${o.clave}'), label: 'Ir a la prueba', icon: Icons.directions_run, onPressed: () => _haz(() => m.hacerLaPrueba(s), Icons.directions_run)),
-          ],
-          const SizedBox(height: 8),
-          GhostButton(
-              key: Key('dejar_${o.clave}'),
-              label: 'Dejarlo estar',
-              icon: Icons.close,
-              onPressed: () => _haz(() {
-                    m.dejarDeHablar(s);
-                    return 'Les dices que no. Lo entienden.';
-                  }, Icons.close)),
-        ]);
-  }
-
-  List<Widget> _propuesta(Solicitud s, PropuestaDeporte p, OrgDeporte o, bool torneo) {
-    final q = m.loQueQueda(o.deporte, p.bolsa);
-    final String? traba = m.trabaParaFirmar(s);
-    final Atleta? a = m.mundoDeDeportes.porId(p.rivalId);
-    final piden = m.loQuePuedesPedir(s);
-    return [
-      const SizedBox(height: 8),
-      if (!torneo && p.rival.isNotEmpty)
-        Row(children: [
-          CaraDePersona(p.rival, tam: 48, color: AppTheme.rival, peleador: true),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(p.rival, style: AppTheme.display(size: 17)),
-              if (a != null) Text('${traducir(a.pais)}  ·  ${a.record}', style: AppTheme.body(size: 12.5, color: AppColors.silver)),
-            ]),
-          ),
-        ]),
-      if (p.titulo && !torneo)
-        const Padding(padding: EdgeInsets.only(top: 6), child: Align(alignment: Alignment.centerLeft, child: TagChip('POR EL CINTURÓN', color: AppColors.gold, icono: Icons.workspace_premium))),
-      const SizedBox(height: 6),
-      _dato('Fecha', 'Dentro de ${p.dentroDe * 2} días'),
-      if (torneo) ...[
-        _dato('El oro paga', enDolares(o.paga)),
-        if (o.inscripcion > 0) _dato('La inscripción', enDolares(o.inscripcion)),
-      ] else ...[
-        _dato('La bolsa', enDolares(p.bolsa)),
-        if (q.promotora > 0) _dato('Se queda tu promotora', enDolares(q.promotora), color: AppColors.warning),
-        if (q.representante > 0) _dato('Se queda tu representante', enDolares(q.representante)),
-        _dato('Te queda', enDolares(q.neto), color: AppColors.gold),
-        if (p.prima > 0) _dato('Si ganas, además', enDolares(p.prima)),
-        _dato('Firmas', p.combates == 1 ? 'Uno y ya' : '${p.combates} combates'),
-        if (p.exclusiva) _nota('En exclusiva: mientras dure, este deporte solo con ellos.', arriba: 2, color: AppColors.warning),
-      ],
-      if (piden.isNotEmpty) ...[
-        const SizedBox(height: 8),
-        Tx('Pedir', style: AppTheme.label(size: 12, color: AppColors.muted)),
-        const SizedBox(height: 4),
-        Wrap(spacing: 6, runSpacing: 6, children: [
-          for (final x in piden)
-            ChipCinta(x.titulo, key: Key('pide_${o.clave}_${x.name}'), elegida: false, onTap: () => _haz(() => m.pedir(s, x), Icons.forum)),
-        ]),
-      ],
-      const SizedBox(height: 10),
-      if (traba != null)
-        _nota(traba, arriba: 0, color: AppColors.warning)
-      else
-        CtaButton(
-            key: Key('firmar_${o.clave}'),
-            label: 'Firmar',
-            icon: Icons.edit,
-            onPressed: () => _seguro(
-                '¿Firmas con ${o.nombre}?',
-                torneo
-                    ? 'Es un torneo de un día, dentro de ${p.dentroDe * 2} días. Hasta entonces no puedes pelear en la jaula.'
-                    : 'Contra ${p.rival}, dentro de ${p.dentroDe * 2} días. Hasta entonces no puedes pelear en la jaula. Si pierdes, no cuenta en tu récord de MMA, pero lo ve todo el mundo.',
-                'FIRMAR',
-                () => m.firmarPropuesta(s))),
-    ];
-  }
 
   // ── QUIÉN MANDA ───────────────────────────────────────────────────────────
 
@@ -548,7 +450,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
     final t = w.trono(_org, _cat);
     final l = w.ranking(_org, _cat);
     final linaje = w.linaje[MundoDeDeportes.clave(_org, _cat)] ?? const <ExCampeon>[];
-    final sucesos = [for (final s in w.sucesos.reversed) if (s.deporte == _d) s];
+    final sucesos = [for (final s in w.sucesos) if (s.deporte == _d) s];
     final int yo = m.idDe(m.currentFighter);
     return [
       _eligeDeporte(),
@@ -557,9 +459,9 @@ class _DeportesScreenState extends State<DeportesScreen> {
         etiqueta: 'Organización',
         icono: Icons.stadium,
         valor: _org,
-        opciones: [for (final o in orgsDe(_d).reversed) o.clave],
+        opciones: [for (final o in _deArriba(_d)) o.clave],
         titulo: (c) => orgDeDeporte(c)!.nombre,
-        detalle: (c) => kNombreDeNivel[orgDeDeporte(c)!.nivel]!,
+        detalle: (c) => orgDeDeporte(c)!.escalon,
         alElegir: (c) => setState(() => _org = c),
       ),
       const SizedBox(height: 8),
@@ -573,6 +475,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
         alElegir: (c) => setState(() => _cat = c),
       ),
       const SizedBox(height: 10),
+      CinturonesDelDeporte(m: m, d: _d, cat: _cat, elegida: _org, alTocar: (o) => setState(() => _org = o.clave)),
       PanelCard(etiqueta: o.nombre, icono: Icons.leaderboard, acento: AppColors.gold, extra: x.nombreDeCategoria(_cat), children: [
         if (t != null)
           Row(children: [
@@ -601,7 +504,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
       ]),
       if (linaje.isNotEmpty)
         PanelCard(etiqueta: 'Los de antes', icono: Icons.history, children: [
-          for (final c in linaje.reversed.take(8)) _dato(c.nombre, '${fechaDe(c.desde)}  ·  ${duracionDe(c.hasta - c.desde)}'),
+          for (final c in linaje.take(8)) _dato(c.nombre, '${fechaDe(c.desde)}  ·  ${duracionDe(c.hasta - c.desde)}'),
         ]),
       if (sucesos.isNotEmpty)
         PanelCard(etiqueta: 'Lo que ha pasado', icono: Icons.newspaper, children: [

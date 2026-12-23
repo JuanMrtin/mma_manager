@@ -160,3 +160,72 @@ Ulugbek Rashitov,UZ,92,2002;Zaid Kareem,JO,90,2001;Bradly Sinden,GB,89,1998;Lian
 Firas Katousi,TN,91,1995;Mehran Barkhordari,IR,90,2000;Simone Alessio,IT,90,2000;Seo Geon-woo,KR,88,2003;CJ Nickolas,US,87,2001;Hugo Arillo,ES,82,1999
 @ 3
 Arian Salimi,IR,92,2003;Caden Cunningham,GB,90,2003;Cheick Sallah Cisse,CI,88,1993;Rafael Alba,CU,86,1993;Raul Martinez,ES,84,1990;Joan Jorquera,ES,82,2003
+# ── Diciembre de 2026: más boxeo y los deportes nuevos ──
+== boxeo
+@ 0
+Kenshiro Teraji,JP,88,1992;Galal Yafai,GB,83,1992;Francisco Rodriguez,MX,82,1993;Angel Ayala,MX,84,2000;Masamichi Yabuki,JP,85,1992;Ricardo Sandoval,US,85,1999;Phumelele Cafu,ZA,82,1998;Yoshiki Takei,JP,84,1996;Ryosuke Nishida,JP,83,1996;Christian Medina,MX,84,2000;Liam Davies,GB,81,1996;Peter McGrail,GB,80,1996
+@ 1
+Mark Magsayo,PH,83,1995;Mirco Cuello,AR,82,2000;Omar Trinidad,US,82,1995;Michael Conlan,IE,79,1991;Joe Cordina,GB,83,1991;Eduardo Hernandez,MX,83,1998;Albert Bell,US,80,1993;Zelfa Barrett,GB,80,1993;Lamont Roach,US,86,1995;Jazza Dickens,GB,81,1991
+@ 2
+Vasiliy Lomachenko,UA,90,1988;Edwin De Los Santos,DO,81,1999;Andres Cortes,US,81,1997;Zaur Abdullaev,RU,82,1994;Denys Berinchyk,UA,82,1988;Regis Prograis,US,80,1989;Lindolfo Delgado,MX,82,1994;Adam Azim,GB,83,2002;Ernesto Mercado,US,83,2001
+@ 3
+Giovani Santillan,US,82,1991;Kevin Lerena,ZA,78,1992;Pat McCormack,GB,82,1995;Shakhram Giyasov,UZ,84,1993;Liam Paro,AU,84,1996;Raul Curiel,MX,82,1995;Jose Carlos Ramirez,US,81,1992;Josh Taylor,GB,80,1991
+@ 4
+Terence Crawford,US,95,1987;Jermell Charlo,US,84,1990;Tim Tszyu,AU,85,1994;Brandon Adams,US,80,1989;Chris Eubank,GB,85,1989;Meiirim Nursultanov,KZ,83,1993;Yoenis Tellez,CU,83,2000;Carlos Ocampo,MX,79,1995;Kerman Lejarraga,ES,78,1992;Jesus Gonzalez,VE,79,1998
+@ 5
+Willy Hutchinson,GB,82,1998;Vladimir Shishkin,RU,82,1991;Lester Martinez,US,85,1995;Kevin Lele Sadjo,FR,84,1990;Bruno Surace,FR,81,1998;Craig Richards,GB,80,1990;Joe Smith,US,79,1989
+@ 7
+Deontay Wilder,US,83,1985;Jared Anderson,US,82,1999;Dillian Whyte,GB,80,1988;Derek Chisora,GB,82,1983;Lenier Pero,CU,82,1992;Dave Allen,GB,78,1992;Teremoana Teremoana,AU,80,1998
+== boxeoAmateur
+@ 0
+Hasanboy Dusmatov,UZ,95,1993;Billal Bennama,FR,90,1998;David de Pina,PT,84,1996;Alejandro Claro,CU,85,2000;Saken Bibossinov,KZ,87,1997;Rafael Lozano,ES,84,2004;Roscoe Hill,US,81,1994;Makhmud Sabyrkhan,KZ,87,2001;Junior Alcantara,DO,84,1995
+@ 1
+Abdumalik Khalokov,UZ,95,2000;Munarbek Seiitbek,KG,87,2000;Charlie Senior,AU,86,2002;Javier Ibanez,BG,86,2001;Carlo Paalam,PH,86,1998;Shudai Harada,JP,84,2001;Saidel Horta,CU,86,2000;Jude Gallagher,IE,83,2001;Jahmal Harvey,US,86,2002;Jose Quiles,ES,83,1997;Lounes Hamraoui,FR,81,1998
+@ 2
+Erislandy Alvarez,CU,93,2000;Sofiane Oumiha,FR,92,1994;Lazaro Hernandez,ES,82,1998;Wyatt Sanford,CA,86,1998;Ruslan Abdullaev,UZ,87,2002;Dean Clancy,IE,84,2001;Mukhammedsabyr Bazarbay,KZ,83,2001;Harry Garside,AU,84,1997;Bunjong Sinsiri,TH,83,1998
+@ 3
+Asadkhuja Muydinkhujaev,UZ,94,2001;Sewon Okazawa,JP,88,1995;Lewis Richardson,GB,87,1997;Omari Jones,US,86,2002;Marco Verde,MX,89,2002;Aslanbek Shymbergenov,KZ,87,1993;Makan Traore,FR,85,2000;Jorge Cuellar,CU,85,1999;Aidan Walsh,IE,83,1997;Zeyad Ishaish,JO,85,1999
+@ 4
+Oleksandr Khyzhniak,UA,94,1995;Nurbek Oralbay,KZ,91,2000;Arlen Lopez,CU,91,1993;Cristian Pinales,DO,88,1997;Turabek Khabibullaev,UZ,86,2004;Wanderley Pereira,BR,85,2001;Callum Peters,AU,83,2002;Gabrijel Veocic,HR,84,2000;Eumir Marcial,PH,83,1995;Alfred Commey,IT,80,1995
+@ 5
+Lazizbek Mullojonov,UZ,93,1999;Loren Alfonso,AZ,89,1992;Enmanuel Reyes,ES,89,1992;Davlat Boltaev,TJ,88,1999;Julio Cesar La Cruz,CU,88,1989;Jack Marley,IE,84,2002;Keno Machado,BR,85,2000;Aibek Oralbay,KZ,86,2000;Patrick Brown,GB,82,1999;Aziz Abbes Mouhiidine,IT,88,1998
+@ 6
+Ayoub Ghadfa,ES,90,1998;Nelvie Tiafack,DE,87,1999;Djamili Aboudou,FR,86,1997;Kamshybek Kunkabayev,KZ,86,1991;Joshua Edwards,US,83,1999;Mahammad Abdullayev,AZ,84,1999;Diego Lenzi,IT,82,2001;Fernando Arzola,CU,82,2002
+== lethwei
+@ 4
+Dave Leduc,CA,95,1991;Too Too,MM,88,1994;Tun Tun Min,MM,92,1992;Soe Lin Oo,MM,90,1992;Cyrus Washington,US,82,1984;Artur Saladiak,PL,83,1990;Naimjon Tuhtaboyev,UZ,81,1996;Sasha Moisa,UA,84,1996
+@ 3
+Mite Yine,MM,85,1997;Phyan Thway,MM,86,1998;Akitoshi Tamura,JP,76,1974;Saw Ga Mwe,MM,80,1997
+@ 1
+Thway Thit Win Hlaing,MM,83,1998;Yan Naing Tun,MM,80,1996
+== universitaria
+@ 0
+Luke Lilledahl,US,92,2005;Vincent Robinson,US,89,2004;Troy Spratley,US,87,2003;Eddie Ventresca,US,84,2002;Nic Bouzakis,US,83,2003
+@ 1
+Lucas Byrd,US,90,2001;Drake Ayala,US,89,2002;Jax Forrest,US,90,2006;Marcus Blaze,US,90,2006;Ben Davino,US,89,2005;Zeth Romney,US,84,2002
+@ 2
+Jesse Mendez,US,94,2003;Brock Hardy,US,88,2000;Aaron Nagao,US,84,2001;Anthony Echemendia,CU,86,1999;Sergio Vega,US,87,2005
+@ 3
+Shayne Van Ness,US,92,2003;Ridge Lovett,US,90,2001;Lachlan McNeil,CA,86,2001;Paddy Gallagher,US,85,2003;Kyle Parco,US,85,2001
+@ 4
+Mitchell Mesenbrink,US,96,2003;Levi Haines,US,94,2003;Michael Caliendo,US,90,2002;Antrell Taylor,US,90,2003;Tyler Kasak,US,89,2004;Meyer Shapiro,US,91,2003;Christopher Minto,US,87,2005;Hunter Garvin,US,85,2003
+@ 5
+Carter Starocci,US,95,2001;Parker Keckeisen,US,92,2001;Max McEnelly,US,90,2004;Rocco Welsh,US,90,2004;Dustin Plott,US,86,2000;Angelo Ferrari,US,87,2005
+@ 6
+Josh Barr,US,91,2005;Stephen Buchanan,US,90,2000;Jacob Cardenas,US,87,2000;AJ Ferrari,US,87,2001;Joey Novak,US,84,2003;Rocky Elam,US,87,2001
+@ 7
+Greg Kerkvliet,US,92,2000;Isaac Trumble,US,89,2002;Yonger Bastida,CU,90,1999;Cohlton Schultz,US,89,2000;Ben Kueter,US,86,2003
+== soloSumision
+@ 0
+Keith Krikorian,US,86,1996;Geo Martinez,US,85,1987;Ash Williams,GB,85,1996;Masakazu Imanari,JP,80,1976;Damien Anderson,US,87,1999;Estevan Martinez,US,84,2003;Eddie Cummings,US,86,1985
+@ 1
+Jon Blank,US,82,1994;Ross Nicholls,GB,80,1991;Tarik Hopstock,NO,83,1997;Taylor Pearman,GB,83,2002;Gianni Grippo,US,85,1992;Ben Eddy,US,80,1989;Lachlan Giles,AU,87,1986
+@ 2
+Owen Livesey,GB,86,1991;Eoghan O'Flanagan,IE,85,1997;Nathan Orchard,US,80,1988
+@ 3
+Kyle Boehm,US,82,1987;Pat Shahgholi,US,81,1993;Haisam Rida,CA,84,1997
+== combateDeSuelo
+@ 0
+Wilson Reis,BR,80,1985;Richard Alarcon,US,80,1995
+@ 1
+

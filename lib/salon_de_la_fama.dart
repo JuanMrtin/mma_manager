@@ -17,6 +17,7 @@ import 'fighter.dart';
 import 'hitos.dart';
 import 'league.dart';
 import 'manager.dart';
+import 'vivir_del_deporte.dart';
 
 /// Cuántas peleas y momentos se guardan de cada carrera: de sobra para una
 /// carrera larga sin que el salón (veinte carreras) pese demasiado.
@@ -345,7 +346,10 @@ class DetalleDeCarrera {
     return DetalleDeCarrera(
       peleas: [for (final r in h.take(kPeleasGuardadas)) PeleaDeCarrera.de(r)],
       reinados: reinados,
-      premios: [for (final p in m.palmares) (p.ano, p.titulo)],
+      premios: [
+        for (final p in m.palmares) (p.ano, p.titulo),
+        for (final h in m.universo.honores) if (!h.finalista) (h.cuando ~/ 12, h.rechazado ? 'Rechazado: ${h.titulo}' : h.titulo),
+      ],
       historia: m.hitos.length <= kHitosGuardados ? List.of(m.hitos) : m.hitos.sublist(m.hitos.length - kHitosGuardados),
       peleasConEstadisticas: peleasStats,
       golpes: golpes,

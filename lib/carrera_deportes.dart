@@ -10,6 +10,7 @@ import 'dart:math';
 import 'azar.dart';
 import 'deportistas.dart';
 import 'disciplinas.dart';
+import 'universo.dart';
 
 enum Salio { gana, pierde, empata, nulo }
 
@@ -151,6 +152,8 @@ class FichaDeporte {
   }
 
   void aprende(double n) {
+    // Lo que ya supiste vuelve antes.
+    if (hecho < cima - 1) n *= 1.8;
     hecho = (hecho + n * (1 - hecho / 125)).clamp(0, 100);
     cima = max(cima, hecho);
   }
@@ -209,7 +212,8 @@ enum PorQueNo {
   permiso('Tu promotora no te deja.'),
   exclusiva('Tienes contrato en este deporte con otros.'),
   racha('Vienes de perder. Que ganes algo y habláis.'),
-  silencio('No han contestado.');
+  silencio('No han contestado.'),
+  pais('Los de tu país van por delante, o no hay plaza.');
 
   const PorQueNo(this.texto);
   final String texto;
@@ -309,14 +313,18 @@ class LosDeportes {
   /// La gente: va con el mundo, aparte de la partida.
   MundoDeDeportes mundo;
 
+  /// De qué vives, permisos, plazas, honores (lib/universo.dart).
+  Universo universo;
+
   LosDeportes({Map<int, Map<Deporte, FichaDeporte>>? fichas, List<Solicitud>? solicitudes, this.siguiente = 1, int? semilla, this.ultimoMes = 0, this.ultimoAno = 0,
-      Set<String>? hechas, this.ultimaDecision = 0, this.ultimaLlamada = 0, this.tocado = 0, this.primero = 0, this.sinPermiso = '', Set<String>? gastados, MundoDeDeportes? mundo})
+      Set<String>? hechas, this.ultimaDecision = 0, this.ultimaLlamada = 0, this.tocado = 0, this.primero = 0, this.sinPermiso = '', Set<String>? gastados, MundoDeDeportes? mundo, Universo? universo})
       : fichas = fichas ?? {},
         solicitudes = solicitudes ?? [],
         semilla = semilla ?? 1 + nuevoAzar().nextInt(1 << 20),
         hechas = hechas ?? {},
         gastados = gastados ?? {},
-        mundo = mundo ?? MundoDeDeportes();
+        mundo = mundo ?? MundoDeDeportes(),
+        universo = universo ?? Universo();
 
   FichaDeporte ficha(int de, Deporte d) => fichas.putIfAbsent(de, () => {}).putIfAbsent(d, () => FichaDeporte(d));
   FichaDeporte? siHay(int de, Deporte d) => fichas[de]?[d];
@@ -330,6 +338,7 @@ class LosDeportes {
   Map<String, dynamic> toJson() => {
         'f': {for (final e in fichas.entries) '${e.key}': {for (final x in e.value.entries) if (!x.value.vacia || x.value.dedicas > 0) x.key.name: x.value.toJson()}},
         's': [for (final s in solicitudes.take(24)) s.toRow()],
+        'U': universo.toJson(),
         'n': siguiente, 'z': semilla, 'm': ultimoMes, 'y': ultimoAno, 'x': [...hechas], 'u': ultimaDecision, 'l': ultimaLlamada,
         if (tocado > 0) 'to': tocado, if (primero > 0) 'pr': primero, if (sinPermiso.isNotEmpty) 'sp': sinPermiso, if (gastados.isNotEmpty) 'ga': [...gastados],
       };
@@ -348,7 +357,7 @@ class LosDeportes {
       solicitudes: [for (final x in (raw['s'] as List? ?? const [])) ?Solicitud.fromRow(x)],
       siguiente: max(1, n(raw['n'])), semilla: raw['z'] is num ? n(raw['z']) : null, ultimoMes: n(raw['m']), ultimoAno: n(raw['y']), hechas: {for (final x in (raw['x'] as List? ?? const [])) '$x'},
       ultimaDecision: n(raw['u']), ultimaLlamada: n(raw['l']),
-      tocado: n(raw['to']), primero: n(raw['pr']), sinPermiso: '${raw['sp'] ?? ''}', gastados: {for (final x in (raw['ga'] as List? ?? const [])) '$x'},
+      tocado: n(raw['to']), primero: n(raw['pr']), sinPermiso: '${raw['sp'] ?? ''}', universo: Universo.fromJson(raw['U']), gastados: {for (final x in (raw['ga'] as List? ?? const [])) '$x'},
     );
   }
 

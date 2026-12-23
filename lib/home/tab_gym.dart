@@ -28,7 +28,7 @@ extension _TabGym on _HomeScreenState {
           // La misma foto con campamento y sin él, y baja: los botones del
           // día (entrenar, sparring, descansar) se ven sin deslizar.
           foto: Escena.entreno,
-          clave: kFotoDelEntreno,
+          clave: _fotoDelEntreno,
           baja: true,
           subtitulo: enCamp
               ? (m.esDiaDeTorneo ? 'Quedan ${semanas * 2} días para el torneo' : 'Quedan ${semanas * 2} días para la pelea')
@@ -104,6 +104,7 @@ extension _TabGym on _HomeScreenState {
                 ),
               ),
           ],
+          if (_miDeporte case final Deporte d? when !enCamp || _campAction == 'train') _loQueCuentaEnTuDeporte(d),
           if (!enCamp || _campAction == 'train') _listaHabilidades(enCamp),
           _seccionEquipo(),
         ],
@@ -494,7 +495,7 @@ extension _TabGym on _HomeScreenState {
         trailing: TagChip('${elegidas.length}/$maximo',
             color: elegidas.isEmpty ? AppColors.muted : AppTheme.skin.ink),
       ),
-      for (final (i, cat) in kSubSkillsByCategory.entries.indexed)
+      for (final (i, cat) in _categoriasDeHabilidad().indexed)
         TutorialAncla(
           // El tutorial enfoca la primera categoría.
           i == 0 ? AnclaTutorial.habilidades : 'habilidades-$i',
@@ -548,6 +549,11 @@ extension _TabGym on _HomeScreenState {
                       style: AppTheme.body(size: 12.5, color: marcada ? AppColors.text : AppColors.silver,
                           weight: marcada ? FontWeight.w700 : FontWeight.w400)),
                 ),
+                // Lo que cuenta en el deporte del que vives.
+                if (_miDeporte case final Deporte d? when disciplina(d).cuenta.containsKey(skill)) ...[
+                  const SizedBox(width: 5),
+                  Icon(iconoDeDeporte(d), size: 14, color: AppColors.gold),
+                ],
                 // Los deberes de la última pelea: entrenarla rinde más.
                 if (m.deberes?.cuenta(skill) ?? false) ...[
                   const SizedBox(width: 5),

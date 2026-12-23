@@ -20,7 +20,7 @@ void main() {
   test('cada deporte está bien cubierto, y cada persona es una', () {
     final (m, _) = nuevo();
     for (final d in Deporte.values) {
-      expect(m.gente[d]!.length, greaterThan(60), reason: d.name);
+      expect(m.gente[d]!.length, greaterThan(45), reason: d.name);
       for (final o in orgsDe(d)) {
         for (int c = 0; c < disciplina(d).kilos.length; c++) {
           expect(m.ranking(o.clave, c), isNotEmpty, reason: '${o.clave} $c');

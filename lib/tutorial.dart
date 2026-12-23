@@ -16,9 +16,12 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import 'app_prefs.dart';
+import 'disciplinas.dart';
+import 'guia.dart' show kDeCadaDeporte;
 import 'manager.dart';
+import 'vivir_del_deporte.dart';
 
-enum FaseTutorial { inicio, menus, evento, campamento, pesaje, pelea, promotora, agencia, mesa, fin }
+enum FaseTutorial { inicio, menus, evento, campamento, pesaje, pelea, promotora, agencia, mesa, deporte, fin }
 
 /// Los pases de los oficios fuera de la jaula (`DespuesScreen`): cada uno sale
 /// la primera vez que se abre su oficio, se haya visto o no el de peleador.
@@ -64,6 +67,7 @@ class AnclaTutorial {
 
   static const suceso = 'suceso';
   static const cartel = 'cartel';
+  static const tuDeporte = 'tuDeporte';
   static const detalles = 'detalles';
 
   static const irAlPesaje = 'irAlPesaje';
@@ -120,6 +124,9 @@ class PasoTutorial {
   /// Lo mismo, dicho a quien entrena y no pelea.
   final String? cuerpoEntrenador;
 
+  /// Lo mismo, según la partida: el deporte del que vives.
+  final String Function(Manager m)? cuerpoSegun;
+
   final AvanceTutorial avance;
 
   /// El "toca aquí" de los pasos de acción.
@@ -141,6 +148,7 @@ class PasoTutorial {
     required this.titulo,
     required this.cuerpo,
     this.cuerpoEntrenador,
+    this.cuerpoSegun,
     this.pestana,
     this.pagina,
     this.subpagina = 0,
@@ -293,7 +301,7 @@ class Tutorial extends ChangeNotifier {
   PasoTutorial? get paso => _activo && _indice >= 0 && _indice < kGuionDelTutorial.length ? kGuionDelTutorial[_indice] : null;
 
   /// El texto del paso, para quien pelea o para quien entrena.
-  String cuerpoDe(PasoTutorial p) => (_m?.entrenando ?? false) ? (p.cuerpoEntrenador ?? p.cuerpo) : p.cuerpo;
+  String cuerpoDe(PasoTutorial p) => _m != null && p.cuerpoSegun != null ? p.cuerpoSegun!(_m!) : (_m?.entrenando ?? false) ? (p.cuerpoEntrenador ?? p.cuerpo) : p.cuerpo;
 
   /// Los bloques que van seguidos: lo demás son pases sueltos.
   static const List<Set<FaseTutorial>> _bloques = [
@@ -356,6 +364,14 @@ class Tutorial extends ChangeNotifier {
     return true;
   }
 
+  /// El de tu deporte: al empezar a vivir de él, una vez por cada uno.
+  bool quizaPaseDeDeporte() {
+    final Deporte? d = _m?.deportePrincipal;
+    if (_activo || d == null || !_m!.viveDeOtroDeporte || !AppPrefs.tutorialVisto || AppPrefs.paseVisto('deporte.${d.name}')) return false;
+    empezar(FaseTutorial.deporte);
+    return true;
+  }
+
   /// El pase de un oficio, la primera vez que se abre (no hace falta haber
   /// visto el de peleador: se puede empezar de promotor).
   bool quizaPaseDeOficio(FaseTutorial f) {
@@ -388,6 +404,7 @@ class Tutorial extends ChangeNotifier {
     for (final f in kPases) {
       AppPrefs.setPaseVisto(f.name, false);
     }
+    if (m.deportePrincipal case final Deporte d) AppPrefs.setPaseVisto('deporte.${d.name}', false);
     empezar(porEstrenar(m) ? FaseTutorial.inicio : FaseTutorial.menus);
   }
 
@@ -410,6 +427,9 @@ class Tutorial extends ChangeNotifier {
       if (_visible(p) && !hecho) {
         _fase = p.fase;
         _mostrados.add(_indice);
+        if (p.cuerpoSegun != null) {
+          if (m?.deportePrincipal case final Deporte d) AppPrefs.setPaseVisto('deporte.${d.name}', true);
+        }
         return;
       }
       _indice++;
@@ -421,6 +441,9 @@ class Tutorial extends ChangeNotifier {
   void saltar() {
     for (final f in kPases) {
       AppPrefs.setPaseVisto(f.name, true);
+    }
+    for (final d in Deporte.values) {
+      AppPrefs.setPaseVisto('deporte.${d.name}', true);
     }
     _cerrar();
   }
@@ -434,6 +457,62 @@ class Tutorial extends ChangeNotifier {
 }
 
 // ═══════════════ GUION ═══════════════
+
+/// Tu deporte: cómo se gana, dónde se compite y qué lo hace distinto. Dentro del
+/// primer recorrido si empiezas en él, o suelto si te pasas más tarde.
+List<PasoTutorial> _deTuDeporte(FaseTutorial f) => [
+      PasoTutorial(
+        id: '${f.name}Vives',
+        fase: f,
+        pestana: 0,
+        ancla: AnclaTutorial.tuDeporte,
+        titulo: 'Vives de esto',
+        cuerpo: 'Aquí tienes lo siguiente que te conviene en tu deporte. Ve a por ello o espera: también llaman.',
+        cuerpoSegun: (m) => 'Aquí tienes lo siguiente que te conviene en tu deporte. Ve a por ello o espera: también llaman.\n${disciplina(m.deportePrincipal!).reglas}',
+        visibleSi: (m, t) => m.viveDeOtroDeporte,
+      ),
+      PasoTutorial(
+        id: '${f.name}Distinto',
+        fase: f,
+        pestana: 0,
+        titulo: 'Lo que lo hace distinto',
+        cuerpo: 'Cada deporte tiene su manera de ganar, de subir y de cobrar.',
+        cuerpoSegun: (m) => kDeCadaDeporte[m.deportePrincipal!]!.take(2).join('\n'),
+        visibleSi: (m, t) => m.viveDeOtroDeporte,
+      ),
+      PasoTutorial(
+        id: '${f.name}Donde',
+        fase: f,
+        pestana: 0,
+        ancla: AnclaTutorial.tuDeporte,
+        titulo: 'Dónde se compite',
+        cuerpo: 'Se empieza por lo de casa y se sube ganando. Entra a verlo.',
+        avance: AvanceTutorial.accion,
+        indicacion: 'Toca DÓNDE COMPETIR',
+        visibleSi: (m, t) => m.viveDeOtroDeporte && m.universo.oferta == null,
+        avanzaSi: (m, t) => t.movilAbierto,
+      ),
+      PasoTutorial(
+        id: '${f.name}App',
+        fase: f,
+        cuentaSiempre: true,
+        titulo: 'De abajo arriba',
+        cuerpo: 'Toca una organización para ver qué pide, qué paga y qué te falta para entrar. Lo que ya puedes hacer lleva su botón.',
+        visibleSi: (m, t) => t.movilAbierto && m.viveDeOtroDeporte,
+      ),
+      PasoTutorial(
+        id: '${f.name}Guarda',
+        fase: f,
+        cuentaSiempre: true,
+        ancla: AnclaTutorial.movilGuardar,
+        titulo: 'Y a entrenar',
+        cuerpo: 'Guarda el móvil cuando lo hayas mirado. En la app Guía tienes tu deporte entero: reglas, puntos y el paso a la jaula.',
+        avance: AvanceTutorial.accion,
+        indicacion: 'Toca la flecha para guardarlo',
+        visibleSi: (m, t) => m.viveDeOtroDeporte,
+        avanzaSi: (m, t) => !t.movilAbierto,
+      ),
+    ];
 
 final List<PasoTutorial> kGuionDelTutorial = [
   // ── EL PRIMER DÍA ──────────────────────────────────────────────────────
@@ -469,6 +548,7 @@ final List<PasoTutorial> kGuionDelTutorial = [
     cuerpoEntrenador: 'Este eres tú: tu rango, tu nivel y las peleas que has dirigido. Subes de nivel con los '
         'resultados de tus peleadores.',
   ),
+  ..._deTuDeporte(FaseTutorial.inicio),
   PasoTutorial(
     id: 'elegir',
     fase: FaseTutorial.inicio,
@@ -748,7 +828,7 @@ final List<PasoTutorial> kGuionDelTutorial = [
     cuentaSiempre: true,
     ancla: AnclaTutorial.campana,
     titulo: 'La campana',
-    cuerpo: 'Cuando suene ya no hay vuelta atrás: salir de la jaula cuenta como derrota.',
+    cuerpo: 'Cuando suene ya no hay vuelta atrás: irte a mitad cuenta como derrota.',
     avance: AvanceTutorial.accion,
     indicacion: 'Pulsa QUE SUENE LA CAMPANA',
     visibleSi: (m, t) => t.momento == 'cartel',
@@ -999,4 +1079,7 @@ final List<PasoTutorial> kGuionDelTutorial = [
     titulo: 'Y a por el siguiente',
     cuerpo: 'Abajo, lo que toca. Pasar el mes trae la siguiente estelar.',
   ),
+
+  // ── TU DEPORTE (al empezar a vivir de él) ──────────────────────────────
+  ..._deTuDeporte(FaseTutorial.deporte),
 ];

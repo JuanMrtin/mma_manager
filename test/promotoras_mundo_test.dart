@@ -218,6 +218,8 @@ void main() {
       for (final cierra in [false, true]) {
         final m = await _abrir();
         m.promotoras.aplazada = true;
+        // Lo que se cobra por cumplir una meta es otra cosa.
+        m.objetivos.clear();
         final int antes = m.money;
         final Fighter r = m.getLeagueRanking(m.currentLeague!).firstWhere((f) => f.rank == 8);
         m.resolveProfessionalFight(

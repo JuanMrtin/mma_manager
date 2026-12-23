@@ -18,6 +18,7 @@ import 'fight_engine.dart';
 import 'fighter.dart';
 import 'narrador_banco.dart';
 import 'variador.dart';
+import 'voz_de_deporte.dart';
 
 /// De qué va una línea: la pantalla le pone icono y color.
 enum TipoDeLinea {
@@ -102,8 +103,47 @@ class NarradorDelMinuto {
   /// cabecera del minuto.
   static final RegExp _etiqueta = RegExp(r'^\[R\d+\s\|\s\d+:\d+\]\s*');
 
-  String _frase(String clave, [List<String> args = const []]) =>
-      fraseDeBanco(_v, kBancoNarrador, kBancoNarradorHuecos, clave, args);
+  /// Quien cuenta la noche si no es de MMA (`FightEngine.voz`).
+  VozDeDeporte? _voz;
+  String _na = '', _nb = '';
+
+  /// Cómo se llama en cada deporte lo que en MMA es [clave].
+  static const Map<String, String> _enSuDeporte = {
+    'n.estudio': 'estudio',
+    'n.estudio.patadas': 'estudio',
+    'n.cabeza.poco': 'cabeza',
+    'n.patada.cabeza': 'cabeza',
+    'n.cabeza.mucho': 'combo',
+    'n.cuerpo.poco': 'cuerpo',
+    'n.cuerpo.mucho': 'cuerpo',
+    'n.patada.cuerpo': 'cuerpo',
+    'n.piernas.poco': 'piernas',
+    'n.piernas.mucho': 'piernas',
+    'n.paliza': 'paliza',
+    'n.cruce': 'cruce',
+    'n.falla': 'falla',
+    'n.sangre': 'sangre',
+    'n.final.asalto': 'final.asalto',
+    'n.grada': 'grada',
+  };
+
+  /// Una frase para [clave]: la de su deporte y, si no la tiene, una de las de
+  /// todos que no hable de otro.
+  String _frase(String clave, [List<String> args = const []]) {
+    final VozDeDeporte? voz = _voz;
+    if (voz == null) return fraseDeBanco(_v, kBancoNarrador, kBancoNarradorHuecos, clave, args);
+    // Las de su deporte pueden nombrar siempre a los dos.
+    final List<String> dos = switch (args) { [] => [_na, _nb], [final x] => [x, x == _na ? _nb : _na], _ => args };
+    if (voz.di(_enSuDeporte[clave] ?? '', dos) case final String f) return f;
+    final List<String> l = kBancoNarrador[clave]!;
+    String f = '';
+    for (int k = 0; k < l.length * 2; k++) {
+      final int i = _v.indice(clave, l.length);
+      f = rellenarHuecos(l[i], kBancoNarradorHuecos['$clave#$i'], args);
+      if (ajenaA(voz.deporte, l[i]) == null) return f;
+    }
+    return f;
+  }
 
   bool _p(double prob) => _r.nextDouble() < prob;
 
@@ -121,8 +161,9 @@ class NarradorDelMinuto {
     Tactic tacticaB = Tactic.balanced,
   }) {
     final bool mma = !boxeo && !kick;
+    _voz = mma ? null : e.voz;
     if (antes.minuto == 1 || _alEmpezarElAsalto?.asalto != antes.asalto) _alEmpezarElAsalto = antes;
-    final String na = a.name, nb = b.name;
+    final String na = _na = a.name, nb = _nb = b.name;
     final List<String> lineasDelMotor = [
       for (final String l in textoDelMotor.split('\n'))
         if (l.replaceFirst(_etiqueta, '').trim().isNotEmpty) l.replaceFirst(_etiqueta, '').trim(),
@@ -206,6 +247,13 @@ class NarradorDelMinuto {
           lado: -1,
         ),
     ];
+    // Se agarran: el árbitro los separa, o en su deporte se pelea ahí.
+    if (_voz case final VozDeDeporte v when !acabada && _p(0.22)) {
+      final List<String> args = _r.nextBool() ? [na, nb] : [nb, na];
+      if (v.di(v.tiene('clinch') && _p(0.7) ? 'clinch' : 'arbitro', args) case final String f) {
+        previo.add((f, TipoDeLinea.golpe, 0));
+      }
+    }
     if (dA >= 2 && dB >= 2 && !enSuelo && !enClinch && (dA - dB).abs() <= 3 && _p(0.6)) {
       golpes
         ..clear()

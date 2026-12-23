@@ -8,6 +8,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_theme.dart';
+import 'sin_tiron.dart';
 
 class CortePageTransitionsBuilder extends PageTransitionsBuilder {
   const CortePageTransitionsBuilder();
@@ -31,18 +32,19 @@ class CortePageTransitionsBuilder extends PageTransitionsBuilder {
       return FadeTransition(
           opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut, reverseCurve: Curves.easeIn), child: child);
     }
-    return _Corte(entra: animation, debajo: secondaryAnimation, child: child);
+    return SinTiron(
+      entra: animation,
+      debajo: secondaryAnimation,
+      builder: (_, entra, debajo) => _Corte(entra: entra, debajo: debajo, child: child),
+    );
   }
 }
 
 // El primer fotograma de una pantalla nueva es el caro: se construye entera.
-// Si el barrido arrancase ahí, el tirón se comería su comienzo y se vería a
-// saltos. Así que espera ese primer instante (un 12 % del tiempo, dos o tres
-// fotogramas) y después corre limpio. Al volver pasa lo mismo con la pantalla
-// de debajo, que se repinta con lo que haya cambiado.
-const Curve _salida = Interval(0.12, 1, curve: Curves.easeOutCubic);
-const Curve _ida = Interval(0.12, 1, curve: Curves.easeInOut);
-const Curve _vuelta = Interval(0, 0.88, curve: Curves.easeInCubic);
+// El barrido no arranca hasta que está pintado (sin_tiron.dart).
+const Curve _salida = Curves.easeOutCubic;
+const Curve _ida = Curves.easeInOut;
+const Curve _vuelta = Curves.easeInCubic;
 
 class _Corte extends StatelessWidget {
   final Animation<double> entra;
@@ -157,10 +159,13 @@ class _Filo extends CustomPainter {
       ..color = const Color(0xFF5A5A62)
       ..strokeWidth = 1.5);
     // El hilo de luz y su halo.
-    canvas.drawLine(a(3), b(3), Paint()
-      ..color = AppColors.gold.withValues(alpha: 0.75)
-      ..strokeWidth = 7
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6));
+    // El halo, en capas y sin desenfoque: difuminar una línea de lado a lado en
+    // cada fotograma es lo más caro del barrido en un móvil modesto.
+    for (final (double ancho, double alfa) in const [(22, 0.10), (15, 0.16), (9, 0.30)]) {
+      canvas.drawLine(a(3), b(3), Paint()
+        ..color = AppColors.gold.withValues(alpha: alfa)
+        ..strokeWidth = ancho);
+    }
     canvas.drawLine(a(3), b(3), Paint()
       ..color = _luz
       ..strokeWidth = 2.2);

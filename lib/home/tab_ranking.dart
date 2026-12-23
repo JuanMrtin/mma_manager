@@ -6,6 +6,7 @@ part of '../home_screen.dart';
 extension _TabRanking on _HomeScreenState {
   Widget _tabRanking() {
     final m = widget.manager;
+    if (_miDeporte case final Deporte d? when !_rankingDeMma) return _rankingDeTuDeporte(d);
     final f = m.currentFighter;
     _selectedRankLeague ??= m.ligaDelJugador ?? availableLeagues.last;
     // Una liga que ha cerrado (lib/mercado.dart) ya no tiene ranking.
@@ -26,6 +27,8 @@ extension _TabRanking on _HomeScreenState {
             cacheExtent: 4000,
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
             children: [
+              if (_miDeporte case final Deporte d?)
+                _chipDeRanking(disciplina(d).nombre, false, const Key('rankingDeMiDeporte'), () => _recarga(() => _rankingDeMma = false)),
               for (final l in availableLeagues.reversed)
                 if (m.ligaActiva(l)) AlAparecer(cuando: l == liga, child: _chipLiga(l, liga)),
             ],

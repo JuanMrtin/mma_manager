@@ -207,7 +207,14 @@ enum TipoFalta {
   rodillazoIlegal('rodillazo a un rival en el suelo', puedeDejarFuera: true),
   nuca('golpe a la nuca'),
   agarrarJaula('agarrarse a la jaula'),
-  agarrarGuante('agarrar el guante');
+  agarrarGuante('agarrar el guante'),
+
+  // Las de los deportes de ring (FightEngine.deporte). Al final: se guardan por
+  // su nombre, pero nadie cuenta con que cambien de sitio.
+  cabezazo('cabezazo', puedeDejarFuera: true, accidental: true),
+  agarrar('agarrar sin pegar'),
+  agarrarCuerdas('agarrarse a las cuerdas'),
+  codoIlegal('codazo ilegal');
 
   final String nombre;
   final bool puedeDejarFuera;

@@ -1,0 +1,220 @@
+## sinGi
+# salir
+Salir al tapiz | Step onto the mat | Entrar no tapete
+# pausa
+Hay veinte minutos. Agua, licra seca y a oír al siguiente calentar. | Twenty minutes. Water, a dry rash guard and the sound of the next one warming up. | São vinte minutos. Água, lycra seca e ouvir o próximo aquecer.
+# plan.atacar
+Buscas la espalda o los pies. Con sudor no hay de dónde agarrarse dos veces. | You hunt the back or the feet. With sweat there's no second grip. | Você busca as costas ou os pés. Com suor não tem segunda pegada.
+# plan.esperar
+Le dejas que se meta en tus piernas. Sabes salir; confías en eso. | You let him into your legs. You know the way out; you trust that. | Você deixa ele entrar nas suas pernas. Sabe sair; confia nisso.
+# plan.guardar
+Peso arriba y codos pegados. Solo vale si vas por delante. | Weight on top and elbows tight. Only good if you're ahead. | Peso em cima e cotovelos colados. Só vale se estiver na frente.
+# inicio
+Palmada y puño. Los primeros minutos no puntúan: aquí se viene a rendir. | Slap and bump. The first minutes don't score: you're here to submit people. | Palma e punho. Os primeiros minutos não pontuam: aqui se vem finalizar.
+El árbitro repasa las uñas y baja el brazo. | The referee checks fingernails and drops his arm. | O árbitro confere as unhas e baixa o braço.
+# tanteo
+Pelea por la nuca. {0} tira, {1} empuja. | Fighting for the collar tie. {0} snaps, {1} pushes. | Briga pela nuca. {0} puxa, {1} empurra.
+{0} entra a una pierna y se le escurre: sudan los dos. | {0} shoots a single and it slides out: they're both soaked. | {0} entra numa perna e ela escorrega: os dois suam.
+{0} se sienta y avanza a saltitos hacia los pies de {1}. | {0} sits and scoots toward {1}'s feet. | {0} senta e avança aos pulinhos até os pés de {1}.
+{1} le corta el agarre de la muñeca a {0} y le enseña la otra. | {1} breaks {0}'s wrist control and shows him the other one. | {1} corta o controle de punho de {0} e mostra o outro.
+{0} busca el brazo por dentro. {1} se lo cambia por el suyo. | {0} fights for the underhook. {1} trades him for his own. | {0} busca o braço por dentro. {1} troca pelo dele.
+Arrastre de brazo de {0}. {1} gira a tiempo y se queda de frente. | Arm drag by {0}. {1} turns in time and stays square. | Arm drag de {0}. {1} gira a tempo e fica de frente.
+{0} amaga la guillotina para que {1} saque la cabeza. | {0} shows the guillotine so {1} pulls his head out. | {0} finge a guilhotina para {1} tirar a cabeça.
+# contra
+{0} alarga el pie un palmo de más y {1} se queda con el talón. | {0} leaves a foot out too far and {1} takes the heel. | {0} estica o pé um palmo a mais e {1} fica com o calcanhar.
+{0} deja la cabeza fuera al entrar. {1} la abraza. | {0} leaves his head outside on the shot. {1} hugs it. | {0} deixa a cabeça para fora ao entrar. {1} abraça.
+{0} quiere pasar deprisa y {1} le enreda las piernas. | {0} tries to pass in a hurry and {1} tangles his legs. | {0} quer passar rápido e {1} enrosca as pernas dele.
+# suelo
+Las cuatro piernas enredadas. Ninguno enseña el talón. | Four legs tangled. Nobody shows a heel. | As quatro pernas enroscadas. Ninguém mostra o calcanhar.
+{0} le pesa en la cadera y espera a que {1} se canse de empujar. | {0} weighs on the hips and waits for {1} to tire of pushing. | {0} pesa no quadril e espera {1} cansar de empurrar.
+{1} va soltando los dedos de {0} uno a uno. | {1} peels {0}'s fingers off one by one. | {1} vai soltando os dedos de {0} um a um.
+{0} cierra el triángulo con las piernas en la cintura. {1} mira el reloj. | {0} locks a body triangle. {1} looks at the clock. | {0} fecha o triângulo de corpo. {1} olha o relógio.
+{1} mete la mariposa y levanta a {0} medio palmo. No llega. | {1} inserts butterfly hooks and lifts {0} half a foot. Not enough. | {1} coloca a borboleta e levanta {0} meio palmo. Não chega.
+# enpie
+{1} se levanta con las manos en el tapiz y {0} le deja ir. | {1} posts and stands, and {0} lets him go. | {1} se levanta com as mãos no tapete e {0} deixa.
+Fuera del círculo. De pie, en el centro. | Out of bounds. Standing, in the centre. | Fora do círculo. De pé, no centro.
+# cansado
+{0} tiene las manos en las rodillas un segundo. {1} lo ha visto. | {0} has his hands on his knees for a second. {1} saw it. | {0} põe as mãos nos joelhos por um segundo. {1} viu.
+A {0} le resbala todo. Ya no aprieta. | Everything slips from {0}. There's no squeeze left. | Tudo escorrega de {0}. Já não aperta.
+# esquina
+Desde el borde, a {0}: «¡Esconde el talón!» | From the edge, to {0}: "Hide the heel!" | Da borda, para {0}: «Esconde o calcanhar!»
+A {0} le cantan el tiempo que queda. No mira. | They call out the time left to {0}. He doesn't look. | Cantam para {0} o tempo que falta. Ele não olha.
+El entrenador de {0} habla tan bajo que se callan todos para oírle. | {0}'s coach speaks so low that everyone shuts up to hear him. | O técnico de {0} fala tão baixo que todos se calam para ouvir.
+# grada
+Silencio de biblioteca. Se oye la licra. | Library silence. You can hear the lycra. | Silêncio de biblioteca. Dá para ouvir a lycra.
+La grada se levanta para ver el nudo de piernas. | The stands get up to see the leg knot. | A arquibancada levanta para ver o nó de pernas.
+# decide
+Nadie ha podido con el otro. El árbitro levanta la mano de {0}, que atacó más. | Nobody could solve the other. The referee raises {0}'s hand: he attacked more. | Ninguém resolveu o outro. O árbitro levanta a mão de {0}, que atacou mais.
+# un derribo
+{0} cambia de una pierna a las dos y {1} cae sentado. Dos. | {0} switches from the single to the double and {1} sits down. Two. | {0} troca de uma perna para as duas e {1} cai sentado. Dois.
+{0} le tira de la nuca, se abre y se lo lleva al tapiz. Dos. | {0} snaps him down, circles and takes him to the mat. Two. | {0} puxa a nuca, abre e leva ao tapete. Dois.
+Barrido por fuera de {0} con la cintura cogida. Dos. | Outside trip by {0} from the body lock. Two. | Rasteira por fora de {0} com a cintura presa. Dois.
+# un derribo pasando la guardia
+{0} lo tumba y cae ya al costado. Cuatro de golpe. | {0} takes him down straight into side control. Four at once. | {0} derruba e já cai no lado. Quatro de uma vez.
+{1} no llega a poner las piernas delante. Derribo y pase de {0}: cuatro. | {1} never gets his legs in front. Takedown and pass by {0}: four. | {1} não consegue pôr as pernas na frente. Queda e passagem de {0}: quatro.
+# un pase de guardia
+{0} le junta las rodillas y pasa por fuera. Tres. | {0} pins the knees together and goes around. Three. | {0} junta os joelhos dele e passa por fora. Três.
+Presión de {0}, cabeza en el pecho. {1} cede y pasa. Tres. | Pressure from {0}, head on the chest. {1} gives and he's through. Three. | Pressão de {0}, cabeça no peito. {1} cede e ele passa. Três.
+{0} sale del nudo de piernas por el lado bueno. Tres. | {0} comes out of the leg knot on the right side. Three. | {0} sai do nó de pernas pelo lado certo. Três.
+# un raspado
+Mariposa de {0}: gancho, cabeza y {1} para el otro lado. Dos. | Butterfly by {0}: hook, head and {1} goes the other way. Two. | Borboleta de {0}: gancho, cabeça e {1} para o outro lado. Dois.
+{0} se levanta con el pie de {1} bajo el brazo. Dos. | {0} stands up with {1}'s foot under his arm. Two. | {0} se levanta com o pé de {1} debaixo do braço. Dois.
+{0} rueda por debajo y sale encima. Dos. | {0} rolls underneath and comes out on top. Two. | {0} rola por baixo e sai por cima. Dois.
+# la espalda con los ganchos
+{0} mete los dos ganchos. {1} se agarra las manos delante del cuello. Tres. | {0} gets both hooks in. {1} clasps his hands at his neck. Three. | {0} coloca os dois ganchos. {1} junta as mãos no pescoço. Três.
+{1} se gira para escapar y ese era el plan de {0}. Espalda. Tres. | {1} turns to escape, which was {0}'s plan. Back. Three. | {1} gira para escapar e era o plano de {0}. Costas. Três.
+# la montada
+{0} monta y sube las rodillas hasta las axilas. Dos. | {0} mounts and walks his knees up to the armpits. Two. | {0} monta e sobe os joelhos até as axilas. Dois.
+{0} pasa una pierna por encima como quien salta una valla. Montada. Dos. | {0} steps a leg over like hopping a fence. Mount. Two. | {0} passa uma perna por cima como quem pula uma cerca. Montada. Dois.
+# una estrangulación por la espalda
+{0} esconde la mano detrás de la nuca y aprieta. {1} palmea en el brazo. | {0} hides the hand behind the head and squeezes. {1} taps on the arm. | {0} esconde a mão atrás da nuca e aperta. {1} bate no braço.
+Antebrazo bajo la barbilla. {0} no tiene prisa. {1} se rinde. | Forearm under the chin. {0} is in no hurry. {1} gives up. | Antebraço sob o queixo. {0} não tem pressa. {1} desiste.
+Primero una mano, luego la otra. {0} acaba el mataleón y {1} golpea el tapiz. | First one hand, then the other. {0} finishes the rear naked choke and {1} taps the mat. | Primeiro uma mão, depois a outra. {0} fecha o mata-leão e {1} bate no tapete.
+# una llave de talón
+{0} atrapa el talón y {1} palmea antes de que gire. Sabe lo que viene. | {0} catches the heel and {1} taps before the turn. He knows what's coming. | {0} pega o calcanhar e {1} bate antes do giro. Sabe o que vem.
+Rodilla atrapada, talón a la vista. {0} gira un dedo y se acabó. | Knee trapped, heel exposed. {0} turns an inch and it's over. | Joelho preso, calcanhar à vista. {0} gira um dedo e acabou.
+# una guillotina
+{1} entra con la cabeza por fuera. {0} cierra los brazos y se deja caer. Palmada. | {1} shoots with his head outside. {0} closes his arms and drops. Tap. | {1} entra com a cabeça para fora. {0} fecha os braços e se deixa cair. Batida.
+Guillotina de pie de {0}. {1} aguanta cuatro segundos. | Standing guillotine by {0}. {1} lasts four seconds. | Guilhotina em pé de {0}. {1} aguenta quatro segundos.
+
+## soloSumision
+# salir
+Salir al tapiz | Step onto the mat | Entrar no tapete
+# pausa
+Hay veinte minutos. Agua y a mover los tobillos en círculos. | Twenty minutes. Water, and ankle circles. | São vinte minutos. Água e girar os tornozelos em círculos.
+# plan.atacar
+Entras a todo: pies, cuello, brazos. Lo que no cierres te lo devuelven. | You go for everything: feet, neck, arms. Whatever you don't finish comes back. | Você entra em tudo: pés, pescoço, braços. O que não fechar volta.
+# plan.esperar
+Que ataque él y se deje algo. El juez apunta quién lo busca. | Let him attack and leave something. The judge notes who's hunting. | Que ele ataque e deixe algo. O juiz anota quem busca.
+# plan.guardar
+Aquí nadie va por delante. Cierras los codos y poco más. | Nobody's ahead here. You close your elbows and that's about it. | Aqui ninguém está na frente. Você fecha os cotovelos e pouco mais.
+# inicio
+Quince minutos, sin marcador. Os dais la mano. | Fifteen minutes, no scoreboard. You shake hands. | Quinze minutos, sem placar. Vocês se cumprimentam.
+Solo hay una forma de acabar esto deprisa. El árbitro da la señal. | There's only one way to finish this fast. The referee gives the signal. | Só há um jeito de acabar rápido. O árbitro dá o sinal.
+# tanteo
+{0} se sienta sin más. Aquí nadie resta por eso. | {0} just sits down. Nobody deducts for that here. | {0} simplesmente senta. Aqui ninguém desconta por isso.
+{0} ofrece el pie de cebo. {1} lo mira y no lo coge. | {0} offers a foot as bait. {1} looks at it and leaves it. | {0} oferece o pé de isca. {1} olha e não pega.
+Los dos de rodillas, a un palmo. Alguien tiene que moverse. | Both on their knees, inches apart. Somebody has to move. | Os dois de joelhos, a um palmo. Alguém tem que se mexer.
+{0} rueda por debajo buscando la rodilla. {1} se sienta encima. | {0} rolls under looking for the knee. {1} sits on him. | {0} rola por baixo buscando o joelho. {1} senta em cima.
+{1} limpia el agarre del tobillo como quien se sacude el polvo. | {1} clears the ankle grip like dusting himself off. | {1} limpa a pegada do tornozelo como quem tira o pó.
+{0} mete la mano hacia el cuello. {1} se la aparta con dos dedos. | {0} sneaks a hand to the neck. {1} moves it away with two fingers. | {0} enfia a mão no pescoço. {1} afasta com dois dedos.
+Nada, y nada otra vez. Los dos saben que solo hace falta un error. | Nothing, and nothing again. Both know one mistake is enough. | Nada, e nada de novo. Os dois sabem que basta um erro.
+# contra
+{0} se lanza al pie y deja el suyo. {1} es más rápido. | {0} dives for the foot and leaves his own. {1} is faster. | {0} se lança no pé e deixa o dele. {1} é mais rápido.
+{0} aprieta donde no es. {1} se sale y ya está atacando. | {0} squeezes the wrong spot. {1} slips out and is already attacking. | {0} aperta onde não é. {1} sai e já está atacando.
+{0} suelta para cambiar de agarre. Ese medio segundo es de {1}. | {0} lets go to switch grips. That half second belongs to {1}. | {0} solta para trocar de pegada. Esse meio segundo é de {1}.
+# suelo
+{1} gira sobre el hombro para salvar la rodilla. {0} gira con él. | {1} rolls on his shoulder to save the knee. {0} rolls with him. | {1} gira no ombro para salvar o joelho. {0} gira junto.
+{0} tiene medio brazo dentro. {1} lo sujeta con las dos manos. | {0} has half an arm in. {1} holds it with both hands. | {0} tem meio braço dentro. {1} segura com as duas mãos.
+{0} cambia del pie al cuello, y del cuello al brazo. {1} va llegando a todo. | {0} goes from foot to neck, and from neck to arm. {1} keeps catching up. | {0} troca do pé para o pescoço, e do pescoço para o braço. {1} vai chegando a tudo.
+{1} pega el codo a las costillas y cierra los ojos. | {1} glues his elbow to his ribs and closes his eyes. | {1} cola o cotovelo nas costelas e fecha os olhos.
+{0} estira y {1} pone el pulgar arriba para el árbitro: sigue. | {0} extends and {1} gives the referee a thumbs up: he's fine. | {0} estica e {1} mostra o polegar ao árbitro: segue.
+# enpie
+{1} se levanta de un tirón y sale del enredo. | {1} yanks himself up and out of the tangle. | {1} se levanta num puxão e sai do enrosco.
+Se separan solos. Nadie los ha mandado levantar. | They separate on their own. Nobody told them to stand. | Eles se separam sozinhos. Ninguém mandou levantar.
+# cansado
+A {0} le tiemblan los brazos de tanto apretar para nada. | {0}'s arms shake from squeezing for nothing. | Os braços de {0} tremem de tanto apertar à toa.
+{0} se tumba un momento boca arriba, como en la playa. | {0} lies on his back for a moment, like at the beach. | {0} deita um instante de barriga para cima, como na praia.
+# esquina
+Desde la esquina de {0}: «¡Termínalo! ¡Aquí no hay puntos!» | From {0}'s corner: "Finish it! There are no points here!" | Do córner de {0}: «Finaliza! Aqui não tem ponto!»
+A {0} le piden que respire y cierre la rodilla. | They tell {0} to breathe and pinch the knee. | Pedem a {0} que respire e feche o joelho.
+# grada
+Alguien en la grada grita el nombre de la llave antes de que salga. | Someone in the stands shouts the name of the lock before it happens. | Alguém na arquibancada grita o nome da chave antes de sair.
+Se apaga la música. Quieren oír la palmada. | They cut the music. They want to hear the tap. | Desligam a música. Querem ouvir a batida.
+# decide
+Quince minutos y nadie se rinde. El juez dice que lo buscó más {0}. | Fifteen minutes and nobody taps. The judge says {0} hunted for it more. | Quinze minutos e ninguém desiste. O juiz diz que {0} buscou mais.
+# un derribo que no puntúa
+{0} se lo lleva al suelo. No suma nada, pero elige cómo cae. | {0} takes him down. It's worth nothing, but he chooses the landing. | {0} leva ao chão. Não soma nada, mas escolhe como cai.
+Derribo limpio de {0}. En otro sitio serían dos. | Clean takedown by {0}. Anywhere else it'd be two. | Queda limpa de {0}. Em outro lugar seriam dois.
+# una entrada a las piernas
+{0} se cuela entre las piernas y se queda con una. Ya hay peligro. | {0} slides between the legs and keeps one. Now there's danger. | {0} entra entre as pernas e fica com uma. Já há perigo.
+{0} rueda, engancha y aparece con el pie de {1} en el pecho. | {0} rolls, hooks and comes up with {1}'s foot on his chest. | {0} rola, engancha e aparece com o pé de {1} no peito.
+{0} encierra la rodilla de {1} con las suyas. | {0} traps {1}'s knee between his own. | {0} prende o joelho de {1} com os seus.
+# un pase de guardia
+{0} pasa al costado y no celebra: le falta lo importante. | {0} passes to the side and doesn't celebrate: the important bit is missing. | {0} passa para o lado e não comemora: falta o importante.
+{0} aplasta las piernas hacia un lado y busca el brazo de lejos. | {0} smashes the legs to one side and eyes the far arm. | {0} esmaga as pernas para um lado e busca o braço de longe.
+# la espalda con los ganchos
+{0} en la espalda. Aquí no dan puntos: va directo a por el cuello. | {0} on the back. No points for it here: he goes straight for the neck. | {0} nas costas. Aqui não dão pontos: vai direto ao pescoço.
+Dos ganchos y el pecho pegado. {1} empieza la pelea de manos. | Two hooks and chest glued on. {1} starts the hand fight. | Dois ganchos e o peito colado. {1} começa a briga de mãos.
+# una llave de talón
+{0} esconde el pie bajo la axila y gira. {1} no espera a sentir dolor. | {0} tucks the foot under his armpit and turns. {1} doesn't wait for the pain. | {0} esconde o pé na axila e gira. {1} não espera a dor.
+{1} rueda para escapar y {0} ya había contado con la vuelta. Palmada. | {1} rolls to escape and {0} had counted on the roll. Tap. | {1} rola para escapar e {0} já contava com a volta. Batida.
+Talón por dentro de {0}. Tres palmadas muy rápidas. | Inside heel hook by {0}. Three very quick taps. | Calcanhar por dentro de {0}. Três batidas bem rápidas.
+# una estrangulación por la espalda
+{0} gana la pelea de manos y cierra. {1} palmea en su propia pierna. | {0} wins the hand fight and closes it. {1} taps on his own leg. | {0} ganha a briga de mãos e fecha. {1} bate na própria perna.
+El brazo entra por fin. Lo que queda son tres segundos. | The arm finally goes in. Three seconds is all that's left. | O braço finalmente entra. O que resta são três segundos.
+# una llave de brazo
+{0} separa las manos de {1} a tirones. El brazo sale recto. | {0} yanks {1}'s hands apart. The arm comes out straight. | {0} separa as mãos de {1} aos puxões. O braço sai reto.
+Kimura de {0}. Le lleva la mano a la espalda y {1} se rinde de palabra. | Kimura by {0}. He walks the hand up the back and {1} gives up out loud. | Kimura de {0}. Leva a mão às costas e {1} desiste em voz alta.
+# una guillotina
+{0} encuentra el cuello en el cambio y cierra sin guardia ni nada. Palmada. | {0} finds the neck in the scramble and finishes with no guard at all. Tap. | {0} acha o pescoço na troca e fecha sem guarda nem nada. Batida.
+Codo alto, muñeca dentro. {1} aguanta por orgullo dos segundos más. | High elbow, wrist in. {1} hangs on two more seconds out of pride. | Cotovelo alto, punho dentro. {1} aguenta por orgulho mais dois segundos.
+
+## combateDeSuelo
+# salir
+Salir al tapiz | Step onto the mat | Entrar no tapete
+# pausa
+Hay veinte minutos. Hielo en los pómulos, que las palmas también dejan marca. | Twenty minutes. Ice on the cheekbones: palms leave a mark too. | São vinte minutos. Gelo nas bochechas, que as palmas também deixam marca.
+# plan.atacar
+Al suelo y palmas para que abra. Él también tiene manos. | To the ground, and palms to make him open up. He has hands too. | Para o chão e palmas para ele abrir. Ele também tem mãos.
+# plan.esperar
+Que se lance él. Desde abajo, cada palma es un brazo suelto. | Let him come. From the bottom, every palm is a loose arm. | Que ele venha. De baixo, cada palma é um braço solto.
+# plan.guardar
+Aquí no hay ventaja que guardar. Te pegas a él y respiras. | There's no lead to protect here. You stick to him and breathe. | Aqui não há vantagem para guardar. Você cola nele e respira.
+# inicio
+Manos abiertas. El árbitro las comprueba y da la señal. | Open hands. The referee checks them and gives the signal. | Mãos abertas. O árbitro confere e dá o sinal.
+De pie no se puede pegar. En el suelo, con la palma. Empieza. | No striking on the feet. On the ground, open palm. Begin. | Em pé não se bate. No chão, com a palma. Começa.
+# tanteo
+De pie, los dos con prisa por ir abajo. {0} tira de la nuca. | On the feet, both in a hurry to go down. {0} snaps the neck. | Em pé, os dois com pressa de ir para baixo. {0} puxa a nuca.
+{0} se tira a la pierna y {1} le aplasta la cara contra el tapiz. | {0} dives at the leg and {1} squashes his face into the mat. | {0} se joga na perna e {1} esmaga a cara dele no tapete.
+{0} se sienta. {1} no tiene ganas de entrar en ese lío. | {0} sits. {1} doesn't fancy getting into that mess. | {0} senta. {1} não quer entrar nessa enrascada.
+{1} baja la cabeza y {0} no llega a la cintura. | {1} lowers his head and {0} can't reach the waist. | {1} baixa a cabeça e {0} não chega na cintura.
+El árbitro les recuerda que de pie, nada de manos. | The referee reminds them: no hands on the feet. | O árbitro lembra: em pé, nada de mãos.
+{0} engancha el tobillo y {1} se suelta a saltos. | {0} hooks the ankle and {1} hops free. | {0} engancha o tornozelo e {1} se solta aos pulos.
+Los dos con el protector fuera de la boca, cogiendo aire. | Both with mouthguards half out, grabbing air. | Os dois com o protetor fora da boca, pegando ar.
+# contra
+{0} levanta el brazo para pegar y {1} se lo queda. | {0} raises his arm to strike and {1} keeps it. | {0} levanta o braço para bater e {1} fica com ele.
+{0} entra a por el pie y se lleva una palma en la oreja. {1} aprovecha. | {0} goes for the foot and eats a palm on the ear. {1} takes over. | {0} entra no pé e leva uma palma na orelha. {1} aproveita.
+{0} se incorpora demasiado. {1} le empuja y sale encima. | {0} postures too high. {1} shoves and comes out on top. | {0} se ergue demais. {1} empurra e sai por cima.
+# suelo
+{1} abraza la cabeza de {0} para que no tenga sitio para soltar la mano. | {1} hugs {0}'s head so there's no room to swing. | {1} abraça a cabeça de {0} para ele não ter espaço para soltar a mão.
+{0} pone la palma en la cara de {1} y empuja. Es legal y es feo. | {0} puts his palm in {1}'s face and pushes. It's legal and it's ugly. | {0} põe a palma na cara de {1} e empurra. É legal e é feio.
+{1} busca el pie mientras se tapa con el otro brazo. | {1} hunts the foot while covering with the other arm. | {1} busca o pé enquanto se cobre com o outro braço.
+{0} suelta dos palmas para que {1} suba las manos. Quiere el cuello. | {0} drops two palms so {1} raises his hands. He wants the neck. | {0} solta duas palmas para {1} subir as mãos. Quer o pescoço.
+{1} responde desde abajo con la mano abierta. Suena más de lo que duele. | {1} answers from the bottom with an open hand. It sounds worse than it is. | {1} responde de baixo com a mão aberta. Soa mais do que dói.
+# enpie
+{1} se escapa y se pone de pie. Se acabaron las palmas por ahora. | {1} escapes and stands. No more palms for now. | {1} escapa e fica de pé. Acabaram as palmas por ora.
+El árbitro los trae al centro. De pie otra vez. | The referee brings them to the centre. Standing again. | O árbitro traz os dois ao centro. De pé outra vez.
+# cansado
+{0} pega ya sin levantar el codo. | {0} strikes without lifting his elbow any more. | {0} já bate sem levantar o cotovelo.
+A {0} se le ven los cinco dedos marcados en la cara. | You can see all five fingers printed on {0}'s face. | Dá para ver os cinco dedos marcados no rosto de {0}.
+# esquina
+Desde la esquina de {0}: «¡Palma y pasa! ¡Palma y pasa!» | From {0}'s corner: "Palm and pass! Palm and pass!" | Do córner de {0}: «Palma e passa! Palma e passa!»
+A {0} le gritan que no deje el brazo colgando. | They yell at {0} not to leave his arm hanging. | Gritam para {0} não deixar o braço pendurado.
+# grada
+Cada palmada levanta a la primera fila. | Every slap gets the front row on its feet. | Cada palmada levanta a primeira fila.
+Risas nerviosas en la grada. Suena a bofetada de comedor. | Nervous laughs in the stands. It sounds like a canteen slap. | Risos nervosos na arquibancada. Soa a tapa de refeitório.
+# decide
+Ni en la prórroga se separan. El árbitro se queda con {0}. | Not even overtime splits them. The referee goes with {0}. | Nem a prorrogação separa os dois. O árbitro fica com {0}.
+# un derribo
+{0} se lo lleva abajo. Ahora sí valen las manos. | {0} takes him down. Now the hands count. | {0} leva para baixo. Agora sim valem as mãos.
+Derribo de {0} y la palma abierta antes de caer del todo. | Takedown by {0}, palm open before they've even landed. | Queda de {0} e a palma aberta antes de cair de vez.
+# palmas desde arriba
+{0} se incorpora y suelta tres palmas. {1} abre los codos. | {0} postures up and lands three palms. {1} opens his elbows. | {0} se ergue e solta três palmas. {1} abre os cotovelos.
+Izquierda, derecha, izquierda. {0} con la mano abierta y {1} encogido. | Left, right, left. {0} with open hands and {1} curled up. | Esquerda, direita, esquerda. {0} com a mão aberta e {1} encolhido.
+{0} pega en la oreja con la palma hueca. {1} sacude la cabeza. | {0} cups his palm on the ear. {1} shakes his head. | {0} bate na orelha com a palma em concha. {1} sacode a cabeça.
+# un pase de guardia
+Palma, palma y pase. {1} se tapaba la cara. | Palm, palm and pass. {1} was covering his face. | Palma, palma e passagem. {1} cobria o rosto.
+{0} pasa al costado y deja el antebrazo sobre el cuello. | {0} passes to the side and leaves his forearm on the neck. | {0} passa para o lado e deixa o antebraço no pescoço.
+# la espalda con los ganchos
+{1} se gira para no comerse más palmas y le da la espalda a {0}. | {1} turns away from the palms and gives {0} his back. | {1} se vira para não levar mais palmas e dá as costas a {0}.
+{0} en la espalda. Alterna palma y búsqueda del cuello. | {0} on the back. Alternating palms and hunting the neck. | {0} nas costas. Alterna palma e busca do pescoço.
+# palmas que obligan a parar
+{0} encadena ocho palmas y {1} deja de responder. El árbitro se mete. | {0} strings together eight palms and {1} stops responding. The referee steps in. | {0} encadeia oito palmas e {1} para de responder. O árbitro entra.
+{1} se cubre y no se mueve. {0} sigue hasta que le apartan. | {1} covers and doesn't move. {0} keeps going until he's pulled off. | {1} se cobre e não se mexe. {0} continua até o afastarem.
+# una llave de talón
+{0} aguanta dos palmas a cambio del pie. Sale ganando: {1} se rinde. | {0} takes two palms in exchange for the foot. Good deal: {1} taps. | {0} aguenta duas palmas em troca do pé. Sai ganhando: {1} desiste.
+{1} se levantó para pegar y dejó el talón. {0} lo gira. Se acabó. | {1} stood up to strike and left the heel. {0} turns it. It's over. | {1} se ergueu para bater e deixou o calcanhar. {0} gira. Acabou.
+# una estrangulación
+{1} sube las manos por las palmas y {0} mete el brazo por debajo. Palmada, esta de rendirse. | {1} raises his hands against the palms and {0} slides the arm underneath. A tap, this one to quit. | {1} sobe as mãos por causa das palmas e {0} enfia o braço por baixo. Batida, esta de desistir.
+Triángulo de {0} desde abajo. {1} le pega dos veces y luego toca. | Triangle by {0} from the bottom. {1} slaps him twice and then taps. | Triângulo de {0} por baixo. {1} bate duas vezes e depois desiste.

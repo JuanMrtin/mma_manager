@@ -6,6 +6,7 @@
 //    Al perder se empujaba a los de detrás sin cerrar el hueco que dejabas.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
@@ -76,6 +77,9 @@ void main() {
   });
 
   test('la noticia de la derrota dice el puesto en el que quedas', () {
+    // Otra pelea del mundo esa misma semana puede mover el ranking: con semilla.
+    sembrarAzar(2);
+    addTearDown(() => sembrarAzar(null));
     for (final (puesto, rival) in [(2, 6), (5, 3), (4, 99), (14, 9)]) {
       final m = _en('UFA', rank: puesto);
       // El puesto de verdad, ya colocado en la lista (puede haber otro con el mismo).

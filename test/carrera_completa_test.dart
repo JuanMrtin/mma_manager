@@ -7,6 +7,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fight_engine.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
@@ -171,6 +172,8 @@ void _comprobarCoronas(Manager m, _Balance b) {
 _Balance _simular(int carreras) {
   final b = _Balance();
   for (int c = 0; c < carreras; c++) {
+    // Con semilla: seis carreras son pocas para dejar a la suerte lo raro.
+    sembrarAzar(100 + c);
     final rng = Random(100 + c);
     final m = _nuevaCarrera();
     final yo = m.currentFighter;
@@ -230,6 +233,7 @@ _Balance _simular(int carreras) {
 }
 
 void main() {
+  tearDown(() => sembrarAzar(null));
   test('los diez arreglos aguantan carreras enteras', () {
     final b = _simular(6);
 

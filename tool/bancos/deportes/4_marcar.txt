@@ -1,0 +1,222 @@
+## karate
+# salir
+Salir al tatami | Step onto the tatami | Entrar no tatame
+# pausa
+Hay veinte minutos. Agua, guantillas al aire y el cinturón doblado encima de la bolsa. | Twenty minutes. Water, mitts airing and the belt folded on the bag. | São vinte minutos. Água, luvas arejando e a faixa dobrada em cima da bolsa.
+# f1
+aviso | warning | aviso
+# f2
+avisos | warnings | avisos
+# plan.atacar
+Entras tú primero. Rápido y fuera, antes de que llegue lo suyo. | You go in first. Quick and out, before his arrives. | Você entra primeiro. Rápido e fora, antes de chegar o dele.
+# plan.esperar
+Le dejas venir y marcas en su camino. Sin moverte mucho te avisan. | You let him come and score on his way in. Stay still too long and you get a warning. | Você deixa ele vir e marca no caminho. Parado demais, vem o aviso.
+# plan.guardar
+Distancia larga y pies vivos. Solo vale si vas por delante. | Long distance and quick feet. Only good if you're ahead. | Distância longa e pés vivos. Só vale se estiver na frente.
+# inicio
+Saludo a la mesa, saludo al otro. Shobu hajime. | Bow to the table, bow to each other. Shobu hajime. | Saudação à mesa, saudação ao outro. Shobu hajime.
+Los dos empiezan a botar antes de que el árbitro diga hajime. | Both start bouncing before the referee says hajime. | Os dois começam a saltitar antes de o árbitro dizer hajime.
+# tanteo
+{0} y {1} botan a dos metros. Nadie parpadea. | {0} and {1} bounce two metres apart. Nobody blinks. | {0} e {1} saltitam a dois metros. Ninguém pisca.
+{0} entra con el puño. Ninguna bandera se mueve. | {0} goes in with the punch. No flag moves. | {0} entra com o soco. Nenhuma bandeira se mexe.
+Kiai de {0}. Los jueces no han visto lo mismo que él. | Kiai from {0}. The judges didn't see what he saw. | Kiai de {0}. Os juízes não viram o mesmo que ele.
+{0} avanza medio pie. {1} retrocede medio pie. | {0} moves half a foot forward. {1} moves half a foot back. | {0} avança meio pé. {1} recua meio pé.
+Se tiran a la vez y se cruzan sin tocarse. Yame. | They both go at once and pass without touching. Yame. | Os dois saem ao mesmo tempo e se cruzam sem se tocar. Yame.
+{0} amaga con la mano adelantada y {1} no muerde. | {0} feints with the lead hand and {1} doesn't bite. | {0} finge com a mão da frente e {1} não morde.
+{1} para la patada de {0} con el antebrazo y sale por el lado. | {1} parries {0}'s kick with his forearm and slides out. | {1} para o chute de {0} com o antebraço e sai pelo lado.
+Una bandera sola en alto. No basta. | A single flag up. Not enough. | Uma bandeira só no alto. Não basta.
+Se agarran un segundo. El árbitro dice yame y los separa. | They grab for a second. The referee says yame and splits them. | Eles se agarram um segundo. O árbitro diz yame e separa.
+# contra
+{0} arranca de lejos y {1} lo ve venir desde la salida. | {0} launches from far and {1} reads it from the start. | {0} arranca de longe e {1} vê desde a saída.
+{0} levanta la rodilla y deja el pecho abierto. | {0} lifts the knee and leaves his chest open. | {0} levanta o joelho e deixa o peito aberto.
+{0} marca corto y no sale a tiempo. | {0} comes up short and doesn't get out in time. | {0} fica curto e não sai a tempo.
+# falta
+Aviso para {0} por salirse del tatami. | Warning for {0} for stepping out of the tatami. | Aviso para {0} por sair do tatame.
+Aviso para {0} por contacto excesivo. Aquí se marca, no se rompe. | Warning for {0} for excessive contact. Here you score, you don't break. | Aviso para {0} por contato excessivo. Aqui se marca, não se quebra.
+Aviso para {0} por rehuir el combate. | Warning for {0} for avoiding combat. | Advertência para {0} por fugir do combate.
+Aviso para {0} por agarrar y empujar. | Warning for {0} for grabbing and pushing. | Aviso para {0} por agarrar e empurrar.
+# faltafin
+Hansoku para {0}. Se acabaron los avisos: descalificado. | Hansoku for {0}. No more warnings: disqualified. | Hansoku para {0}. Acabaram os avisos: desclassificado.
+# superior
+Ocho puntos de diferencia. Yame: gana {0} sin esperar al reloj. | Eight points clear. Yame: {0} wins without waiting for the clock. | Oito pontos de diferença. Yame: {0} vence sem esperar o relógio.
+# cansado
+{0} bota más bajo. Los talones ya tocan. | {0} is bouncing lower. His heels are touching. | {0} saltita mais baixo. Os calcanhares já tocam.
+A {0} le tarda en volver la mano a la guardia. | {0}'s hand is slow coming back. | A mão de {0} demora a voltar.
+# esquina
+El entrenador de {0} levanta la tarjeta: quiere el vídeo. | {0}'s coach raises the card: he wants the video. | O técnico de {0} levanta o cartão: quer o vídeo.
+Desde la silla de {0}: «¡Tiempo, tiempo! ¡Déjale venir!» | From {0}'s chair: "Time, time! Let him come!" | Da cadeira de {0}: «Tempo, tempo! Deixa ele vir!»
+# grada
+Grito de la grada y grito de {0}, los dos a la vez. Los jueces no hacen caso. | A shout from the stands and one from {0}, both at once. The judges ignore them. | Grito da arquibancada e grito de {0}, os dois juntos. Os juízes ignoram.
+Se oyen los pies en el tatami y nada más. | You can hear feet on the tatami and nothing else. | Só se ouvem os pés no tatame.
+# decide
+Hantei. Los jueces levantan la bandera de {0}. | Hantei. The judges raise {0}'s flag. | Hantei. Os juízes levantam a bandeira de {0}.
+# un puño que nadie ve salir
+Gyaku-zuki de {0} al cuerpo. Cuatro banderas. Yuko. | Gyaku-zuki to the body by {0}. Four flags. Yuko. | Gyaku-zuki de {0} no corpo. Quatro bandeiras. Yuko.
+{0} estira la mano adelantada y ya está fuera. Yuko. | {0} flicks out the lead hand and he's already gone. Yuko. | {0} estica a mão da frente e já está fora. Yuko.
+Kizami-zuki de {0} a la cara, sin tocar casi. Yuko. | Kizami-zuki by {0} to the face, barely touching. Yuko. | Kizami-zuki de {0} no rosto, quase sem tocar. Yuko.
+Dos metros en un parpadeo. {0} marca abajo. Yuko. | Two metres in a blink. {0} scores low. Yuko. | Dois metros num piscar. {0} marca embaixo. Yuko.
+# un puño a la contra
+{1} sale y {0} ya tenía el puño puesto. Yuko. | {1} moves and {0}'s fist was already there. Yuko. | {1} sai e {0} já tinha o punho posto. Yuko.
+{0} cede un paso y contesta al pecho. Yuko. | {0} gives a step and answers to the chest. Yuko. | {0} cede um passo e responde no peito. Yuko.
+Los dos a la vez, pero llega antes {0}. Yuko. | Both at once, but {0} gets there first. Yuko. | Os dois ao mesmo tempo, mas {0} chega antes. Yuko.
+# una patada al cuerpo
+Mawashi-geri de {0} al costado. Suena el karategi. Waza-ari. | Mawashi-geri by {0} to the ribs. The karategi cracks. Waza-ari. | Mawashi-geri de {0} no lado. O karategi estala. Waza-ari.
+{0} encuentra el hueco debajo del codo. Waza-ari. | {0} finds the gap under the elbow. Waza-ari. | {0} acha a brecha sob o cotovelo. Waza-ari.
+# una patada a la cabeza
+Ura-mawashi de {0}. El pie se para a un dedo de la oreja. Ippon. | Ura-mawashi by {0}. The foot stops an inch from the ear. Ippon. | Ura-mawashi de {0}. O pé para a um dedo da orelha. Ippon.
+{0} sube la pierna por encima del hombro de {1}. Ippon, tres puntos. | {0} brings his leg over {1}'s shoulder. Ippon, three points. | {0} sobe a perna por cima do ombro de {1}. Ippon, três pontos.
+# un barrido con remate
+{0} barre, {1} cae y el puño llega antes de que se dé cuenta. Ippon. | {0} sweeps, {1} falls and the punch arrives before he knows it. Ippon. | {0} varre, {1} cai e o soco chega antes de ele perceber. Ippon.
+Ashi-barai de {0} y remate en el suelo. Ippon. | Ashi-barai by {0} and the finish on the floor. Ippon. | Ashi-barai de {0} e finalização no chão. Ippon.
+
+## taekwondo
+# salir
+Salir al área | Step into the area | Entrar na área
+# pausa
+Hay veinte minutos. Agua, peto aflojado y calcetines con sensor a buen recaudo. | Twenty minutes. Water, chest guard loosened and the sensor socks kept safe. | São vinte minutos. Água, colete frouxo e as meias com sensor bem guardadas.
+# f1
+gam-jeom | gam-jeom | gam-jeom
+# f2
+gam-jeom | gam-jeom | gam-jeom
+# plan.atacar
+Pierna adelantada arriba y no la bajas. Si fallas, te caes. | Lead leg up and you don't put it down. Miss and you fall. | Perna da frente para cima e você não baixa. Se errar, cai.
+# plan.esperar
+Que entre, y giro. Si retrocedes demasiado, sales del área. | Let him in, then spin. Back up too much and you're out of the area. | Que ele entre, e giro. Se recuar demais, sai da área.
+# plan.guardar
+Pegado a su peto, sin sitio para las piernas. Solo vale si vas por delante. | Glued to his chest guard, no room for legs. Only good if you're ahead. | Colado no colete dele, sem espaço para as pernas. Só vale se estiver na frente.
+# inicio
+Prueban los petos: pita el azul, pita el rojo. Shijak. | They test the chest guards: blue beeps, red beeps. Shijak. | Testam os coletes: apita o azul, apita o vermelho. Shijak.
+Charyeot, kyeongnye. Casco puesto. Shijak. | Charyeot, kyeongnye. Helmet on. Shijak. | Charyeot, kyeongnye. Capacete posto. Shijak.
+# tanteo
+{0} levanta la rodilla y la deja en el aire. {1} no baja los brazos. | {0} lifts his knee and leaves it hanging. {1} keeps his arms up. | {0} levanta o joelho e deixa no ar. {1} não baixa os braços.
+Pie contra pie, a la pata coja los dos. | Foot against foot, both hopping on one leg. | Pé contra pé, os dois pulando numa perna só.
+{0} toca el peto, pero el sensor no se entera. | {0} touches the chest guard, but the sensor doesn't notice. | {0} toca o colete, mas o sensor não percebe.
+{0} busca el casco y {1} aparta la cara un palmo. | {0} goes for the helmet and {1} pulls his face back a few inches. | {0} busca o capacete e {1} afasta o rosto um palmo.
+{0} gira y {1} ya no estaba. La grada hace «uf». | {0} spins and {1} was already gone. The stands go "oof". | {0} gira e {1} já não estava. A arquibancada faz «ufa».
+Cuerpo a cuerpo. El árbitro dice kalyeo y los separa. | Chest to chest. The referee says kalyeo and splits them. | Corpo a corpo. O árbitro diz kalyeo e separa.
+{1} frena la pierna de {0} con la suya. Suena a espinillera. | {1} jams {0}'s leg with his own. Shin guard on shin guard. | {1} trava a perna de {0} com a dele. Som de caneleira.
+Doble de {0}. La primera, corta; la segunda, al brazo. | Double kick by {0}. The first is short; the second hits the arm. | Duplo de {0}. O primeiro, curto; o segundo, no braço.
+Los dos miran el marcador. No ha cambiado. | Both look at the scoreboard. It hasn't changed. | Os dois olham o placar. Não mudou.
+# contra
+{0} entra con la pierna baja y {1} le espera girando. | {0} steps in with a low leg and {1} is waiting, already turning. | {0} entra com a perna baixa e {1} espera girando.
+{0} falla y se queda de lado. | {0} misses and is left side-on. | {0} erra e fica de lado.
+{0} tarda en recoger la pierna. {1} no. | {0} is slow to bring the leg back. {1} isn't. | {0} demora a recolher a perna. {1} não.
+# falta
+Gam-jeom para {0} por caerse. | Gam-jeom for {0} for falling. | Gam-jeom para {0} por cair.
+Gam-jeom para {0}: los dos pies fuera del área. | Gam-jeom for {0}: both feet out of the area. | Gam-jeom para {0}: os dois pés fora da área.
+Gam-jeom para {0} por agarrar el peto. | Gam-jeom for {0} for grabbing the chest guard. | Gam-jeom para {0} por agarrar o colete.
+Gam-jeom para {0}. Demasiado rato con la pierna en alto sin tirar. | Gam-jeom for {0}. Leg up too long without kicking. | Gam-jeom para {0}. Tempo demais com a perna no alto sem chutar.
+# faltasasalto
+Son cinco gam-jeom en el mismo asalto: se lo lleva {0}. | That's five gam-jeom in one round: it goes to {0}. | São cinco gam-jeom no mesmo round: vai para {0}.
+# superior
+Quince de diferencia. Asalto cerrado para {0}. | Fifteen clear. Round closed for {0}. | Quinze de diferença. Round fechado para {0}.
+# asalto
+Asalto para {0}. Casco fuera, un minuto, casco dentro. | Round to {0}. Helmet off, one minute, helmet on. | Round para {0}. Capacete fora, um minuto, capacete posto.
+{0} se lleva el asalto. El marcador vuelve a cero y pesa menos. | {0} takes the round. The scoreboard goes back to zero. | {0} leva o round. O placar volta a zero.
+# cansado
+{0} apoya el pie antes. Las patadas le salen a media altura. | {0} is putting his foot down early. The kicks come out half height. | {0} apoia o pé antes. Os chutes saem a meia altura.
+{0} se tira de las espinilleras para ganar tres segundos. | {0} tugs at his shin guards to steal three seconds. | {0} puxa as caneleiras para ganhar três segundos.
+# esquina
+Desde la silla de {0}: «¡Pierna atrás! ¡La de atrás!» | From {0}'s chair: "Back leg! The back one!" | Da cadeira de {0}: «Perna de trás! A de trás!»
+El entrenador de {0} pide el vídeo: dice que hubo casco. | {0}'s coach asks for the video: he says it hit the helmet. | O técnico de {0} pede o vídeo: diz que pegou no capacete.
+# grada
+Pita un peto y media grada se levanta a mirar cuál. | A chest guard beeps and half the stands get up to see which. | Um colete apita e meia arquibancada levanta para ver qual.
+Tambores en la grada. Marcan el bote de los dos. | Drums in the stands. They set the bounce for both. | Tambores na arquibancada. Marcam o saltitar dos dois.
+# decide
+Asaltos iguales. Los jueces miran quién atacó más: {0}. | Level on rounds. The judges look at who attacked more: {0}. | Rounds iguais. Os juízes veem quem atacou mais: {0}.
+# una patada al peto
+Bandal chagi de {0}. Pita el peto. Dos. | Bandal chagi by {0}. The chest guard beeps. Two. | Bandal chagi de {0}. O colete apita. Dois.
+{0} empuja con la pierna adelantada y el sensor canta. Dos. | {0} pushes with the lead leg and the sensor sings. Two. | {0} empurra com a perna da frente e o sensor canta. Dois.
+Doble al costado de {0}. Con una bastaba. Dos. | Double to the ribs by {0}. One was enough. Two. | Duplo no lado de {0}. Um já bastava. Dois.
+{0} la mete por debajo del brazo de {1}. Dos. | {0} slips it under {1}'s arm. Two. | {0} encaixa por baixo do braço de {1}. Dois.
+# una patada a la cabeza
+{0} sube el pie sin moverse del sitio y roza el casco. Tres. | {0} lifts his foot without moving and grazes the helmet. Three. | {0} sobe o pé sem sair do lugar e roça o capacete. Três.
+Naeryeo chagi de {0}: baja el talón sobre el casco. Tres. | Naeryeo chagi by {0}: the heel drops on the helmet. Three. | Naeryeo chagi de {0}: o calcanhar desce no capacete. Três.
+Amago al peto, patada al casco. {1} había bajado el brazo. Tres. | Fake to the body, kick to the helmet. {1} had dropped his arm. Three. | Finta no colete, chute no capacete. {1} tinha baixado o braço. Três.
+# un puño al peto
+Puño seco de {0} en el centro del peto. Uno. | Crisp punch by {0} to the middle of the chest guard. One. | Soco seco de {0} no meio do colete. Um.
+De cerca, {0} mete el puño y los jueces lo dan. Uno. | Up close, {0} lands the punch and the judges give it. One. | De perto, {0} encaixa o soco e os juízes dão. Um.
+# una patada en giro al peto
+Dwi chagi de {0}. {1} venía corriendo hacia ella. Cuatro. | Dwi chagi by {0}. {1} was running right into it. Four. | Dwi chagi de {0}. {1} vinha correndo para ela. Quatro.
+{0} da la espalda un instante y la suelta. Cuatro. | {0} turns his back for an instant and lets it go. Four. | {0} dá as costas um instante e solta. Quatro.
+# una patada en giro a la cabeza
+{0} gira entero y el talón encuentra el casco. Seis. La grada, en pie. | {0} spins all the way and the heel finds the helmet. Six. The stands are up. | {0} gira inteiro e o calcanhar acha o capacete. Seis. A arquibancada de pé.
+Dwi huryeo de {0}. A {1} se le tuerce el casco. Seis. | Dwi huryeo by {0}. {1}'s helmet goes crooked. Six. | Dwi huryeo de {0}. O capacete de {1} entorta. Seis.
+
+## sanda
+# salir
+Subir a la plataforma | Step up to the platform | Subir à plataforma
+# pausa
+Hay veinte minutos. Agua, casco al suelo y alguien que te dé en los gemelos. | Twenty minutes. Water, helmet on the floor and someone to rub your calves. | São vinte minutos. Água, capacete no chão e alguém para soltar suas panturrilhas.
+# f1
+amonestación | admonition | advertência
+# f2
+amonestaciones | admonitions | advertências
+# plan.atacar
+Patada, y si te la cogen, puños. Cuidado con el borde. | Kick, and if he catches it, punch. Mind the edge. | Chute, e se ele pegar, socos. Cuidado com a borda.
+# plan.esperar
+Le esperas la pierna para tirarlo. Ocho segundos parado y te amonestan. | You wait for the leg to throw him. Eight seconds still and they admonish you. | Você espera a perna para derrubar. Oito segundos parado e vem a advertência.
+# plan.guardar
+Centro de la plataforma y agarre rápido. Solo vale si vas por delante. | Centre of the platform and quick clinches. Only good if you're ahead. | Centro da plataforma e agarre rápido. Só vale se estiver na frente.
+# inicio
+Puño en la palma, saludo a los cuatro lados. Detrás del borde no hay nada. | Fist in palm, salute to all four sides. Past the edge there is nothing. | Punho na palma, saudação aos quatro lados. Depois da borda não há nada.
+El árbitro central os toca los guantes. Kaishi. | The platform referee touches your gloves. Kaishi. | O árbitro central toca as luvas. Kaishi.
+# tanteo
+{0} mide el borde de reojo. A {1} le queda un metro. | {0} checks the edge out of the corner of his eye. {1} has a metre left. | {0} mede a borda de canto de olho. A {1} resta um metro.
+Patada lateral de {0}. {1} la aparta con el guante. | Side kick by {0}. {1} brushes it off with his glove. | Chute lateral de {0}. {1} afasta com a luva.
+{0} le coge la pierna y {1} baila a un pie hasta soltarse. | {0} catches the leg and {1} dances on one foot until he's free. | {0} pega a perna e {1} dança num pé até se soltar.
+Se agarran por la cintura dos segundos. El árbitro los separa: ting. | They clinch at the waist for two seconds. The referee breaks it: ting. | Eles se agarram na cintura por dois segundos. O árbitro separa: ting.
+{0} amaga el puño para bajar a la cintura. {1} da un paso atrás. | {0} fakes the punch to change levels. {1} steps back. | {0} finge o soco para descer à cintura. {1} dá um passo atrás.
+Caen los dos a la vez. No hay puntos para nadie. | They both go down together. No points for anyone. | Caem os dois juntos. Sem pontos para ninguém.
+{1} esquiva por debajo y vuelve al centro. | {1} ducks under and gets back to the centre. | {1} esquiva por baixo e volta ao centro.
+Los dos golpean el casco del otro sin limpieza. Los jueces ni levantan la mano. | Both smack the other's helmet, nothing clean. The judges don't raise a hand. | Os dois acertam o capacete do outro sem limpeza. Os juízes nem levantam a mão.
+# contra
+{0} deja la pierna arriba un instante de más. {1} se la queda. | {0} leaves the leg up an instant too long. {1} keeps it. | {0} deixa a perna no alto um instante a mais. {1} fica com ela.
+{0} carga hacia el borde y {1} se aparta. | {0} charges toward the edge and {1} steps aside. | {0} avança para a borda e {1} sai da frente.
+{0} entra a agarrar con las manos bajas. | {0} comes in to clinch with his hands low. | {0} entra para agarrar com as mãos baixas.
+# falta
+Amonestación para {0} por agarrar más de la cuenta. | Admonition for {0} for holding too long. | Advertência para {0} por agarrar demais.
+Amonestación para {0}: ocho segundos sin atacar. | Admonition for {0}: eight seconds without attacking. | Advertência para {0}: oito segundos sem atacar.
+Amonestación para {0} por dar la espalda. | Admonition for {0} for turning his back. | Advertência para {0} por dar as costas.
+# faltafin
+Demasiadas amonestaciones. {0} se quita el casco: descalificado. | Too many admonitions. {0} takes off his helmet: disqualified. | Advertências demais. {0} tira o capacete: desclassificado.
+# superior
+Doce de ventaja en el asalto. No hace falta otro: gana {0}. | Twelve up in the round. No need for another: {0} wins. | Doze de vantagem no round. Não precisa de outro: vence {0}.
+# asalto
+Asalto para {0}. Un minuto: agua, toalla y el casco otra vez. | Round to {0}. One minute: water, towel and the helmet again. | Round para {0}. Um minuto: água, toalha e o capacete de novo.
+Los jueces enseñan el color de {0}. Asalto suyo. | The judges show {0}'s colour. His round. | Os juízes mostram a cor de {0}. Round dele.
+# cansado
+{0} camina hacia el centro en vez de correr. | {0} walks to the centre instead of running. | {0} caminha até o centro em vez de correr.
+A {0} se le quedan las patadas en la cadera. | {0}'s kicks are stopping at the hip. | Os chutes de {0} param no quadril.
+# esquina
+Desde abajo, a {0}: «¡Cógele la pierna, cógela!» | From below, to {0}: "Catch the leg, catch it!" | De baixo, para {0}: «Pega a perna, pega!»
+Al pie de la plataforma, el entrenador de {0} señala el borde. | At the foot of the platform, {0}'s coach points at the edge. | Ao pé da plataforma, o técnico de {0} aponta a borda.
+# grada
+Gong, tambor y una grada que grita a cada caída. | Gong, drum and a crowd that yells at every fall. | Gongo, tambor e uma arquibancada que grita a cada queda.
+Los de la colchoneta de abajo ya estiran los brazos por si vuela alguien. | The mat crew below are already holding out their arms in case someone flies. | O pessoal do colchão embaixo já estica os braços caso alguém voe.
+# decide
+Todo igual. Los jueces de línea se quedan con {0}. | All level. The sideline judges go with {0}. | Tudo igual. Os juízes laterais ficam com {0}.
+# una patada al cuerpo
+Lateral de {0} al centro del peto. {1} retrocede tres pasos. Dos. | Side kick by {0} to the middle of the chest guard. {1} goes back three steps. Two. | Lateral de {0} no meio do colete. {1} recua três passos. Dois.
+{0} gira la cadera y la espinilla llega a las costillas. Dos. | {0} turns his hip and the shin reaches the ribs. Two. | {0} gira o quadril e a canela chega às costelas. Dois.
+{0} chuta por debajo del codo. Dos. | {0} kicks under the elbow. Two. | {0} chuta por baixo do cotovelo. Dois.
+# una patada baja
+Patada baja de {0} al muslo. Uno. | Low kick by {0} to the thigh. One. | Chute baixo de {0} na coxa. Um.
+{0} le castiga la pierna de apoyo. Uno. | {0} punishes the standing leg. One. | {0} castiga a perna de apoio. Um.
+# un puño limpio
+Directo de {0} al casco. Uno. | Straight by {0} to the helmet. One. | Direto de {0} no capacete. Um.
+{0} mete el puño entre los guantes y sale. Uno. | {0} threads the punch between the gloves and gets out. One. | {0} encaixa o soco entre as luvas e sai. Um.
+Puño giratorio de {0}. Se ve venir y aun así entra. Uno. | Spinning fist by {0}. You can see it coming and it still lands. One. | Soco giratório de {0}. Dá para ver vindo e entra mesmo assim. Um.
+# una proyección agarrando la pierna
+{0} atrapa la patada, barre la otra pierna y sigue de pie. Dos. | {0} catches the kick, sweeps the other leg and stays standing. Two. | {0} segura o chute, varre a outra perna e fica de pé. Dois.
+Con el pie de {1} en el hombro, {0} camina hasta tumbarlo. Dos. | With {1}'s foot on his shoulder, {0} walks until he drops. Two. | Com o pé de {1} no ombro, {0} caminha até derrubar. Dois.
+{0} levanta la pierna que le han regalado y {1} se va al suelo. Dos. | {0} lifts the leg he's been given and {1} goes down. Two. | {0} levanta a perna que ganhou de presente e {1} vai ao chão. Dois.
+# una patada a la cabeza
+{0} sube la pierna y el casco de {1} gira. Dos. | {0} brings the leg up and {1}'s helmet spins. Two. | {0} sobe a perna e o capacete de {1} gira. Dois.
+Patada alta de {0} al salir del agarre. Dos. | High kick by {0} coming out of the clinch. Two. | Chute alto de {0} ao sair do agarre. Dois.
+# un empujón que saca al otro de la plataforma
+{0} empuja, {1} busca suelo y no hay. Fuera de la plataforma. Dos. | {0} shoves, {1} looks for floor and there isn't any. Off the platform. Two. | {0} empurra, {1} procura chão e não tem. Fora da plataforma. Dois.
+Lateral de {0} en el borde. {1} cae a la colchoneta de abajo. Dos. | Side kick by {0} at the edge. {1} drops to the mat below. Two. | Lateral de {0} na borda. {1} cai no colchão de baixo. Dois.
+# una patada lateral que lo tumba
+Lateral de {0} a la boca del estómago. {1} se encoge en la plataforma. No sigue. | Side kick by {0} to the pit of the stomach. {1} curls up on the platform. He can't go on. | Lateral de {0} na boca do estômago. {1} se encolhe na plataforma. Não continua.
+{1} entra corriendo y se come el talón de {0}. Le cuentan hasta diez. | {1} runs in and eats {0}'s heel. He's counted to ten. | {1} entra correndo e leva o calcanhar de {0}. Contam até dez.

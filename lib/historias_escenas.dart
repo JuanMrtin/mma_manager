@@ -25,6 +25,7 @@ import 'hitos.dart' show TipoHito;
 import 'reputaciones.dart';
 import 'realismo_de_la_partida.dart';
 import 'tu_gente.dart';
+import 'vivir_del_deporte.dart';
 import 'vida.dart' show EstadoSentimental;
 import 'caracter.dart';
 import 'fighter.dart';
@@ -57,6 +58,13 @@ part 'historias_con_nombre.dart';
 /// cierra sola (90 son seis meses).
 const int kEsperaDeHistoria = 90;
 
+/// Las que valen para quien vive de otro deporte: lo de casa y lo tuyo.
+const Set<TipoDeHistoria> kHistoriasDeCualquiera = {
+  TipoDeHistoria.hospital, TipoDeHistoria.negocioAMedias, TipoDeHistoria.exclusiva, TipoDeHistoria.coartada, TipoDeHistoria.otraCiudad, TipoDeHistoria.enElColegio,
+  TipoDeHistoria.amigoEnElEquipo, TipoDeHistoria.vivirSolo, TipoDeHistoria.crisis, TipoDeHistoria.trasLaRuptura, TipoDeHistoria.deudaDeCasa, TipoDeHistoria.elSofa,
+  TipoDeHistoria.videoViejo, TipoDeHistoria.accidente, TipoDeHistoria.telefono, TipoDeHistoria.unPerro, TipoDeHistoria.laParte, TipoDeHistoria.seLeOlvida, TipoDeHistoria.prestamo,
+};
+
 extension EscenasDeHistoria on Manager {
   int get _mesDeHoy => year * 12 + min<int>(month, 12) - 1;
 
@@ -77,6 +85,7 @@ extension EscenasDeHistoria on Manager {
   /// (null: aún no hay ninguno, da el paso ahora). Null si hoy no encaja.
   (Fighter?, int, Hecho?)? candidatoPara(TipoDeHistoria t) {
     if (t.soloPeleando && (!peleasTu || !isProfessional)) return null;
+    if (viveDeOtroDeporte && !kHistoriasDeCualquiera.contains(t)) return null;
     if (!cabeHoy(t) || (t.ocupaTusNoches && historias.abiertas.any((h) => h.tipo.ocupaTusNoches))) return null;
     if (t.deLaCarrera) return _candidatoDeLaCarrera(t);
     if (t.nueva) return _candidatoDelOficio(t);

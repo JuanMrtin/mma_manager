@@ -7789,3 +7789,45 @@ mitad de las carreras, porque cada una trae las suyas (`Manager.esDeEstaCarrera`
 que cambia de peso salían en todas.
 
 En doce años del mundo, 75 cambios de peso y 14 regresos (`lib/idas_y_vueltas.dart`), sin mover el nivel de las grandes.
+
+## El universo de los deportes y sus reglas de verdad (23-12-2026)
+
+21 deportes y 158 organizaciones, con cinturones y campeonatos nacionales, continentales y mundiales; se vive de cualquiera desde
+la pantalla principal. Cada deporte se ha repasado con el reglamento de su federación: la tabla y las fuentes, en `PLAN_UNIVERSO.md`.
+
+- **Cómo se decide un combate de judo:** el 41 % por ippon y cerca del 10 % en la técnica de oro. Antes llegaban demasiados.
+- **Lethwei sin jueces:** cerca de la mitad acaban en empate, como pide la regla de siempre: si los dos siguen de pie, nadie gana.
+- **Carreras de diez años en nueve deportes** (`tool/sim/vivir_sim_test.dart`): se llega a lo nacional, a lo internacional y al mundial
+  según lo que valgas, y nadie se queda parado.
+- **Fallos que salieron al repasar:** la nacionalidad elegida al crear no se aplicaba; te invitaban a una gala de tu ciudad estando medio
+  año en las montañas; al completar una liga con poca gente, alguien podía llamarse como un campeón de otro deporte.
+
+**Las frases de cada deporte** (`tool/bancos/deportes/`): 528 grupos y unas 1.230 frases, en tres idiomas. Repetición dentro de un mismo
+combate, en sesenta simulados por deporte: del 1 al 6 % en los de tapiz y del 4 al 10 % en los de ring. Los faltos de frases propias
+decían cosas de la jaula; ahora `test/voz_de_deporte_test.dart` falla si una palabra es de otro deporte.
+
+## Fluidez y fotos (23-12-2026)
+
+Medido con el juego compilado (Windows, versión de medida): `tool/sim/fluidez.dart` lo recorre solo y `tool/sim/compilado.dart` mide
+la lógica con un campeón de diez años.
+
+| | Antes | Ahora |
+|---|---|---|
+| Pasar un día (mediana, `campeon`) | 0,9 ms | 0,3 ms |
+| Cambiar de año (mediana, `campeon`) | 166 ms | 63 ms |
+| Peor fotograma al abrir el móvil | 197 ms | 8 ms |
+| Peor fotograma al abrir una app del móvil | 164 ms | 11 ms |
+| Deslizar cualquier pantalla (95 %) | 1-2 ms, y 33 en Tubo | 1-3 ms |
+
+Parte de lo de «antes» era la primera vez que Windows prepara cada efecto, que en un móvil no se nota: ahora se mide tras una vuelta de
+calentamiento. Lo que sí cambia en el móvil:
+
+- **Las transiciones** esperan a que la pantalla nueva esté pintada (`lib/theme/sin_tiron.dart`). Antes el primer fotograma se comía media
+  animación y se veía a saltos. Y al cerrar el móvil, los ajustes o la tienda, la partida se guarda cuando la animación ha acabado.
+- **El fondo del inicio y del móvil** ya no lleva desenfoques: el haz del foco es una malla de colores y las ascuas, discos.
+- **El cambio de año** rehacía la lista de nombres cogidos por cada peleador nuevo; **el día**, la de las cuentas de Redes por cada tuit.
+  Los sorteos son los mismos: la misma semilla da el mismo mundo.
+
+**Las fotos**, miradas una a una. Fuera 120 de las generadas, por brazos de más, cuerpos fundidos, cuerdas de ring en un tapiz o letras parecidas a una marca.
+Donde salían mal era siempre con dos cuerpos agarrados, así que las nuevas son de un solo deportista con la ropa de su deporte (`DE_UNO`
+en `tool/imagenes/ia.py`). Lo descartado queda apuntado en `elegir.py` y `recortes.py`.

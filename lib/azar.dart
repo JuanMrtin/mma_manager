@@ -17,6 +17,9 @@ Random nuevoAzar() {
   return s == null ? Random() : Random(s.nextInt(1 << 32));
 }
 
+/// Si el azar está sembrado: nada puede depender entonces de la hora.
+bool get azarSembrado => _semillero != null;
+
 /// Con un número, todo el azar que se pida desde ahora es siempre el mismo.
 /// Con null, vuelve a ser azar de verdad. Solo para pruebas y simulaciones, y
 /// antes de crear el `Manager`.

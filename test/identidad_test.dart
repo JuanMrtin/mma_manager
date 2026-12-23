@@ -135,7 +135,7 @@ void main() {
         final Set<Fighter> estaban = {...m.mundo};
         // Quien viene de otro deporte a la jaula ya tenía nombre: es él. Y el
         // del que lo dejó sin que nada le nombre, vuelve a estar libre.
-        final Set<String> deportistas = {for (final x in m.losDeportes.mundo.todos) x.nombre};
+        final Set<String> deportistas = {...m.losDeportes.mundo.nombres};
         m
           ..isRetired = false
           ..currentFighter.age = 27;
@@ -143,6 +143,11 @@ void main() {
         final nuevos = m.mundo.where((f) => f.creado && f.wins + f.losses == 0 && !estaban.contains(f) && !deportistas.contains(f.name));
         expect(nuevos, isNotEmpty);
         expect([for (final f in nuevos) if (ocupados.contains(f.name)) f.name], isEmpty, reason: 'año $ano');
+        // Y mientras un palmarés nombre a alguien, nadie más se llama igual.
+        final Map<String, int> campeones = {
+          for (final l in m.losDeportes.mundo.linaje.values) for (final x in l) if (x.id > 0) x.nombre: x.id,
+        };
+        expect([for (final f in m.mundo) if ((campeones[f.name] ?? f.id) != f.id) f.name], isEmpty, reason: 'año $ano');
       }
     });
 

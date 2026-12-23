@@ -449,7 +449,7 @@ class Sprites3d {
   /// primero (las de los demás, al llegar al anterior: [alEmpezar]). Todas a
   /// la vez no caben en un móvil modesto.
   static Future<void> preparar(List<MomentoClave> ms, {bool empate = false, ArmaDeFinal? arma, bool soloPunos = false}) async {
-    if (!AppPrefs.peleas3d) return;
+    if (!ResumenAnimado.en3d) return;
     await _leerDatos();
     if (!_hayDatos) return;
     await _cargar({..._paginasDelEscenario, ..._paginasDe(ms, 0, 1, empate, arma, soloPunos)});
@@ -459,7 +459,7 @@ class Sprites3d {
   /// se ve; las de antes, fuera si pasan del tope. Termina cuando están las
   /// de k (enseguida si ya estaban).
   static Future<void> alEmpezar(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, bool soloPunos) async {
-    if (!AppPrefs.peleas3d) return;
+    if (!ResumenAnimado.en3d) return;
     await _leerDatos();
     if (!_hayDatos) return;
     final Set<String> ahora = {..._paginasDelEscenario, ..._paginasDe(ms, k, 1, empate, arma, soloPunos)};
@@ -472,11 +472,11 @@ class Sprites3d {
   /// Si el momento k se verá en 3D (con los datos ya leídos; si no, no se sabe
   /// aún y se dice que no).
   static bool _en3d(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, bool soloPunos) =>
-      AppPrefs.peleas3d && _hayDatos && _coreo(ms, k, empate, arma, soloPunos) != null;
+      ResumenAnimado.en3d && _hayDatos && _coreo(ms, k, empate, arma, soloPunos) != null;
 
   /// La coreografía del momento si ya se puede pintar (datos e imágenes).
   static _Coreo? _lista(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, bool soloPunos) {
-    if (!AppPrefs.peleas3d || !_hayDatos) return null;
+    if (!ResumenAnimado.en3d || !_hayDatos) return null;
     final _Coreo? c = _coreo(ms, k, empate, arma, soloPunos);
     return c != null && _todasListas(c) ? c : null;
   }

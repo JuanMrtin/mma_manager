@@ -3,7 +3,7 @@
 // grandes (el inicio, el resultado, una cabecera): el resto del juego va sereno.
 import 'dart:async';
 import 'dart:math' as math;
-import 'dart:ui' show PointMode;
+import 'dart:ui' show PointMode, VertexMode, Vertices;
 
 import 'package:flutter/material.dart';
 
@@ -116,7 +116,24 @@ class FondoMarca extends StatelessWidget {
     );
     return RepaintBoundary(
       child: Stack(fit: StackFit.passthrough, children: [
-        Positioned.fill(child: noche ? ColorFiltered(colorFilter: _grises, child: imagen) : imagen),
+        // El gris se pone al dibujar la foto: un ColorFiltered es una capa de
+        // pantalla entera en cada fotograma.
+        Positioned.fill(
+          child: noche
+              ? DecoratedBox(
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: foto ?? kFotoDelFondo,
+                      fit: BoxFit.cover,
+                      alignment: const Alignment(0, -0.2),
+                      filterQuality: FilterQuality.medium,
+                      colorFilter: _grises,
+                      onError: (_, _) {},
+                    ),
+                  ),
+                )
+              : imagen,
+        ),
         CustomPaint(
           painter: noche ? _NochePainter(foco, piel) : _FondoPainter(foco, piel),
           child: child ?? const SizedBox.expand(),
@@ -143,22 +160,7 @@ class _NochePainter extends CustomPainter {
     canvas.drawRect(r, Paint()..color = Colors.black.withValues(alpha: 0.38));
     // El cono del foco, de arriba a la jaula.
     final double arriba = math.max(0, c.dy - s.height * 0.08);
-    final Path cono = Path()
-      ..moveTo(s.width * 0.42, arriba)
-      ..lineTo(s.width * 0.58, arriba)
-      ..lineTo(s.width * 0.98, s.height * 0.78)
-      ..lineTo(s.width * 0.02, s.height * 0.78)
-      ..close();
-    canvas.drawPath(
-      cono,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [const Color(0xFFFFE2A0).withValues(alpha: 0.16), const Color(0xFFFFE2A0).withValues(alpha: 0)],
-        ).createShader(Rect.fromLTWH(0, arriba, s.width, s.height * 0.78 - arriba))
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 18),
-    );
+    _cono(canvas, s, arriba, s.height * 0.78);
     // Donde nace la luz, un halo de oro.
     canvas.drawRect(
       r,
@@ -205,7 +207,8 @@ class _NochePainter extends CustomPainter {
     );
     // Las ascuas: siempre las mismas (semilla fija), más abajo que arriba.
     final math.Random azar = math.Random(7);
-    final Paint brillo = Paint()..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);
+    // El brillo, en dos discos: 44 desenfoques por fotograma son un tirón.
+    final Paint brillo = Paint();
     final Paint punto = Paint();
     for (int i = 0; i < 44; i++) {
       final double x = azar.nextDouble() * s.width;
@@ -213,10 +216,46 @@ class _NochePainter extends CustomPainter {
       final double rad = 0.7 + azar.nextDouble() * 1.7;
       final double fuerza = 0.25 + azar.nextDouble() * 0.6;
       final Color color = Color.lerp(Marca.oro, Marca.brasa, azar.nextDouble())!;
-      canvas.drawCircle(Offset(x, y), rad * 3, brillo..color = color.withValues(alpha: fuerza * 0.35));
+      canvas.drawCircle(Offset(x, y), rad * 3.8, brillo..color = color.withValues(alpha: fuerza * 0.09));
+      canvas.drawCircle(Offset(x, y), rad * 2.4, brillo..color = color.withValues(alpha: fuerza * 0.17));
       canvas.drawCircle(Offset(x, y), rad, punto..color = Color.lerp(color, Colors.white, 0.4)!.withValues(alpha: fuerza));
     }
     canvas.restore();
+  }
+
+  /// El cono de luz con los bordes suaves, en una malla de colores: lo mismo
+  /// que un desenfoque de 18, sin desenfocar nada.
+  static void _cono(Canvas canvas, Size s, double y0, double y1) {
+    const Color luz = Color(0xFFFFE2A0);
+    const double suave = 26;
+    final double alto = y1 - y0;
+    if (alto <= suave * 2) return;
+    final List<Offset> puntos = [];
+    final List<Color> colores = [];
+    final List<double> filas = [y0 - suave, y0 + suave, y0 + alto * 0.35, y0 + alto * 0.7, y1];
+    for (final (int i, double y) in filas.indexed) {
+      final double t = ((y - y0) / alto).clamp(0.0, 1.0);
+      final double medio = s.width * (0.08 + 0.40 * t);
+      final double a = i == 0 ? 0 : 0.16 * (1 - t);
+      // Donde es más estrecho que el borde, el centro; si no, se cruzaría.
+      final double centro = math.max(0, medio - suave);
+      for (final (double x, double k) in [(-medio - suave, 0.0), (-medio, 0.5), (-centro, 1.0), (centro, 1.0), (medio, 0.5), (medio + suave, 0.0)]) {
+        puntos.add(Offset(s.width / 2 + x, y));
+        colores.add(luz.withValues(alpha: a * k));
+      }
+    }
+    final List<int> indices = [
+      for (int f = 0; f < filas.length - 1; f++)
+        for (int c = 0; c < 5; c++) ...[
+          f * 6 + c, f * 6 + c + 1, f * 6 + c + 6, //
+          f * 6 + c + 1, f * 6 + c + 7, f * 6 + c + 6,
+        ],
+    ];
+    canvas.drawVertices(
+      Vertices(VertexMode.triangles, puntos, colors: colores, indices: indices),
+      BlendMode.modulate,
+      Paint()..color = Colors.white,
+    );
   }
 
   @override

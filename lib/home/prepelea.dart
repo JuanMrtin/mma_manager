@@ -89,7 +89,7 @@ extension _Prepelea on _HomeScreenState {
     final int semanas = m.weeksUntilFight();
     final (:cabecera, :cuenta) = _textosDelCartel(semanas <= 0, semanas);
     return FightPoster(
-      tu: m.currentFighter,
+      tu: m.deporteDeLaNoche == null ? m.currentFighter : m.comoTePresentas(m.deporteDeLaNoche!),
       rival: s.opponent,
       grande: 19,
       cabecera: cabecera,
@@ -132,6 +132,8 @@ extension _Prepelea on _HomeScreenState {
     final Fighter vivo = m.delMundo(rival.name) ?? rival;
     final List<FightRecord> peleas = vivo.history;
     final bool estudiado = _fichaDelRivalVista == rival.name;
+    // En otro deporte, lo que se sabe de él es lo de allí.
+    final Atleta? atleta = m.deporteDeLaNoche != null && s.atleta != 0 ? m.mundoDeDeportes.porId(s.atleta) : null;
     Widget dato(String valor, String etiqueta) => Expanded(
           child: Column(children: [
             Tx(valor, maxLines: 1, style: AppTheme.stat(size: 19)),
@@ -159,12 +161,14 @@ extension _Prepelea on _HomeScreenState {
           const SizedBox(height: 12),
           Row(children: [
             dato('${vivo.wins}-${vivo.losses}-${vivo.draws}', 'RÉCORD'),
-            dato(vivo.rankString, 'RANKING'),
+            dato(_puestoDelRival(s) ?? vivo.rankString, 'RANKING'),
             Expanded(
               child: Column(children: [
                 SizedBox(
                   height: 24,
-                  child: peleas.isEmpty
+                  child: atleta != null
+                      ? _rachaDe(atleta)
+                      : peleas.isEmpty
                       ? Tx('—', style: AppTheme.stat(size: 19, color: AppColors.muted))
                       : FittedBox(fit: BoxFit.scaleDown, child: FormStrip(peleas, size: 18)),
                 ),
@@ -189,9 +193,9 @@ extension _Prepelea on _HomeScreenState {
       ..._vuestraHistoria(vivo),
       AppTheme.sectionHeader('El estudio completo'),
       if (estudiado) ...[
-        TaleOfTheTape(tu: m.currentFighter, rival: rival),
+        m.deporteDeLaNoche == null ? TaleOfTheTape(tu: m.currentFighter, rival: rival) : TaleOfTheTape(tu: m.comoTePresentas(m.deporteDeLaNoche!), rival: rival, dePie: true),
         const SizedBox(height: 14),
-        Builder(builder: (_) {
+        if (atleta != null) _estudioDelAtleta(atleta) else Builder(builder: (_) {
           final c = m.entrenadorDelRival(rival);
           final d = m.duelosDeEntrenador[c.nombre];
           return InformeRival(
@@ -201,7 +205,7 @@ extension _Prepelea on _HomeScreenState {
             duelo: m.entrenando && d != null ? '${d[0]}-${d[1]}' : null,
           );
         }),
-        if (m.modoDeGimnasios != Modo.apagado)
+        if (atleta == null && m.modoDeGimnasios != Modo.apagado)
           if (m.dondeEntrena(vivo).casa case final GimnasioVivo g when m.exTecnicoDe(vivo) == null)
             FilaLinea(
               key: const Key('gimnasioDelRival'),
@@ -249,6 +253,18 @@ extension _Prepelea on _HomeScreenState {
     ];
   }
 
+  /// En otro deporte, su puesto es el de allí.
+  String? _puestoDelRival(ScheduledFight s) {
+    final m = widget.manager;
+    final o = m.orgDeLaNoche;
+    if (o == null || s.atleta == 0) return null;
+    final l = m.mundoDeDeportes.ranking(o.clave, disciplina(o.deporte).categoriaPara(m.currentFighter.weightClass));
+    final int i = l.indexWhere((a) => a.id == s.atleta);
+    if (i < 0) return '—';
+    final bool campeon = m.mundoDeDeportes.trono(o.clave, disciplina(o.deporte).categoriaPara(m.currentFighter.weightClass))?.id == l.first.id;
+    return i == 0 && campeon ? 'Campeón' : '#${campeon ? i : i + 1}';
+  }
+
   /// Lo que habéis vivido, si no es la primera vez (lib/archivo.dart).
   List<Widget> _vuestraHistoria(Fighter rival) {
     final m = widget.manager;
@@ -269,7 +285,7 @@ extension _Prepelea on _HomeScreenState {
 
   List<Widget> _paginaPreparacion(ScheduledFight s) {
     final m = widget.manager;
-    final bool hayPlan = !s.isKotsFight && !s.boxeo;
+    final bool hayPlan = !s.isKotsFight && (!s.boxeo || (s.deOtroDeporte && s.atleta != 0));
     final PlanDePelea? plan = m.planActual;
     final int diasPlan = s.avancesConPlan * 2;
     final bool planHecho = s.avancesConPlan >= kAvancesParaElPlan;

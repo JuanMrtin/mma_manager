@@ -8,7 +8,11 @@
 // decide (test/plan_de_pelea_test.dart).
 import 'fighter.dart';
 
-enum PlanDePelea { derribo, ritmo, barbilla, sumision }
+enum PlanDePelea { derribo, ritmo, barbilla, sumision, engano }
+
+/// Los de la jaula, y los de un ring donde no hay lucha ni suelo.
+const List<PlanDePelea> kPlanesDeJaula = [PlanDePelea.derribo, PlanDePelea.ritmo, PlanDePelea.barbilla, PlanDePelea.sumision];
+const List<PlanDePelea> kPlanesDePie = [PlanDePelea.ritmo, PlanDePelea.barbilla, PlanDePelea.engano];
 
 /// Avances de campamento con el plan para que cuente entero.
 const int kAvancesParaElPlan = 6;
@@ -22,6 +26,7 @@ String nombreDelPlan(PlanDePelea p) => switch (p) {
       PlanDePelea.ritmo => 'Hacerle correr',
       PlanDePelea.barbilla => 'A por su barbilla',
       PlanDePelea.sumision => 'Buscar la sumisión',
+      PlanDePelea.engano => 'Engañarle con fintas',
     };
 
 /// Qué se le mira al rival para cada plan.
@@ -30,6 +35,7 @@ String queSeLeMira(PlanDePelea p) => switch (p) {
       PlanDePelea.ritmo => 'cardio',
       PlanDePelea.barbilla => 'barbilla',
       PlanDePelea.sumision => 'lucha',
+      PlanDePelea.engano => 'lectura del combate',
     };
 
 /// Lo que tiene el rival en lo que ataca el plan.
@@ -38,6 +44,7 @@ int suNumero(PlanDePelea p, Fighter rival) => switch (p) {
       PlanDePelea.ritmo => rival.cardio,
       PlanDePelea.barbilla => rival.chin,
       PlanDePelea.sumision => rival.grappling,
+      PlanDePelea.engano => rival.fightIq,
     };
 
 /// Lo que tienes tú para ejecutarlo.
@@ -46,12 +53,13 @@ int tuNumero(PlanDePelea p, Fighter yo) => switch (p) {
       PlanDePelea.ritmo => yo.cardio,
       PlanDePelea.barbilla => yo.power,
       PlanDePelea.sumision => yo.submissions,
+      PlanDePelea.engano => yo.fightIq,
     };
 
 /// Si el plan ataca el punto más débil del rival (1), el segundo (0,5), su
 /// punto fuerte (-1) o nada especial (0).
-double acierto(PlanDePelea p, Fighter rival) {
-  final List<PlanDePelea> orden = [...PlanDePelea.values]
+double acierto(PlanDePelea p, Fighter rival, {bool dePie = false}) {
+  final List<PlanDePelea> orden = [...dePie ? kPlanesDePie : kPlanesDeJaula]
     ..sort((a, b) => suNumero(a, rival).compareTo(suNumero(b, rival)));
   final int i = orden.indexOf(p);
   if (i == 0) return 1;
@@ -62,8 +70,8 @@ double acierto(PlanDePelea p, Fighter rival) {
 
 /// Lo que gana (positivo) o pierde (negativo) de forma esta noche quien llega
 /// con el plan [p] contra [rival], después de [avances] de campamento con él.
-double efectoDelPlan(PlanDePelea p, Fighter yo, Fighter rival, int avances) {
-  final double a = acierto(p, rival);
+double efectoDelPlan(PlanDePelea p, Fighter yo, Fighter rival, int avances, {bool dePie = false}) {
+  final double a = acierto(p, rival, dePie: dePie);
   if (a < 0) return -kCastigoDelPlan;
   if (a == 0) return 0;
   // Atacar un punto débil con algo que no tienes no sirve de mucho.

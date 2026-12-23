@@ -23,6 +23,7 @@ import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/tatami_screen.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/tu_gente.dart';
+import 'package:mma_manager/voz_de_deporte.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final bool _capturas = Platform.environment['CAPTURAS'] != null;
@@ -204,6 +205,33 @@ void main() {
     }
   });
 
+  testWidgets('los dieciséis de tapiz, por texto y con sus palabras, a 360', (tester) async {
+    final m = (await tester.runAsync(_abrir))!;
+    setLang('es');
+    for (final d in Deporte.values) {
+      if (disciplina(d).formato != Formato.torneo) continue;
+      m
+        ..scheduledFight = null
+        ..injuredWeeks = 0;
+      m.firmarPropuesta(m.queTeLlamen(orgsDe(d).firstWhere((o) => o.nivel == NivelDeOrg.nacional, orElse: () => orgsDe(d).first)));
+      m.scheduledFight!
+        ..targetWeek = m.week
+        ..targetMonth = m.month
+        ..targetYear = m.year;
+      await _pon(tester, TatamiScreen(key: ValueKey(d), manager: m, alCerrar: () async {}), alto: 740);
+      await _ir(tester, 'salirAlTapiz');
+      if (find.byKey(const Key('plan_atacar')).evaluate().isNotEmpty) await _ir(tester, 'plan_atacar');
+      await _foto(tester, 'texto_${d.name}');
+      expect(tester.takeException(), isNull, reason: d.name);
+      for (final e in tester.widgetList<Text>(find.byType(Text))) {
+        final String s = e.data ?? '';
+        expect(ajenaA(d, s), isNull, reason: '${d.name}: «$s»');
+      }
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 6));
+    }
+  });
+
   testWidgets('la app se cerró a medias: el torneo se cuenta y no se repite', (tester) async {
     final m = (await tester.runAsync(_abrir))!;
     m.firmarPropuesta(m.queTeLlamen(orgDeDeporte('jd.nacional')!));
@@ -222,7 +250,7 @@ void main() {
     m.pendingEvent = m.escenaDeDeporte(EscenaDeDeporte.elClubDeSiempre, Random(1));
     await _pon(tester, Builder(builder: (c) => Scaffold(backgroundColor: AppColors.bg, body: TextButton(key: const Key('ver'), onPressed: () => ensenarDecision(c, m), child: const Text('ver')))), alto: 700);
     await _ir(tester, 'ver');
-    expect(find.text('Gotea sobre el tatami'), findsOneWidget);
+    expect(find.text('Gotea en mitad de la sala'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await _foto(tester, 'decision');
     expect(m.idDe(m.currentFighter), isPositive);

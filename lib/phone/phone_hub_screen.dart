@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/marca.dart';
+import '../theme/sin_tiron.dart';
 import '../traduccion/traducir.dart';
 import '../widgets/anim.dart';
 import '../widgets/kit.dart';
@@ -69,17 +70,23 @@ Route<void> phoneRoute(PhoneHubScreen pantalla) => PageRouteBuilder<void>(
       pageBuilder: (_, _, _) => pantalla,
       transitionsBuilder: (context, anim, _, child) {
         if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return child;
-        final curved = CurvedAnimation(
-            parent: anim, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
-        return FadeTransition(
-          opacity: CurvedAnimation(parent: anim, curve: const Interval(0, 0.35)),
-          child: SlideTransition(
-            position: Tween(begin: const Offset(0, 0.18), end: Offset.zero).animate(curved),
-            child: ScaleTransition(
-              scale: Tween(begin: 0.94, end: 1.0).animate(curved),
-              child: child,
-            ),
-          ),
+        return SinTiron(
+          entra: anim,
+          builder: (_, entra, _) {
+            final curved = CurvedAnimation(
+                parent: entra, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
+            return FadeTransition(
+              opacity: CurvedAnimation(parent: entra, curve: const Interval(0, 0.35)),
+              child: SlideTransition(
+                position: Tween(begin: const Offset(0, 0.18), end: Offset.zero).animate(curved),
+                child: ScaleTransition(
+                  scale: Tween(begin: 0.94, end: 1.0).animate(curved),
+                  filterQuality: FilterQuality.low,
+                  child: child,
+                ),
+              ),
+            );
+          },
         );
       },
     );
@@ -203,15 +210,19 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
       pageBuilder: (_, _, _) => _marco(app),
       transitionsBuilder: (context, anim, _, child) {
         if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return child;
-        final curved = CurvedAnimation(
-            parent: anim, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
-        return FadeTransition(
-          opacity: Tween(begin: 0.0, end: 1.0)
-              .animate(CurvedAnimation(parent: anim, curve: const Interval(0, 0.35))),
-          child: ScaleTransition(
-            alignment: origen,
-            scale: Tween(begin: 0.12, end: 1.0).animate(curved),
-            child: child,
+        return SinTiron(
+          entra: anim,
+          builder: (_, entra, _) => FadeTransition(
+            opacity: CurvedAnimation(parent: entra, curve: const Interval(0, 0.35)),
+            child: ScaleTransition(
+              alignment: origen,
+              // Se agranda la imagen ya pintada: si no, cada fotograma
+              // vuelve a dibujar todas las letras a otro tamaño.
+              filterQuality: FilterQuality.low,
+              scale: Tween(begin: 0.12, end: 1.0).animate(
+                  CurvedAnimation(parent: entra, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic)),
+              child: child,
+            ),
           ),
         );
       },

@@ -1,0 +1,89 @@
+// Lo que se cuenta en un combate de cada deporte: frases suyas y de nadie más.
+//
+// El jugador (diciembre de 2026): "que en texto no digan cosas que no son de ese
+// deporte (...), además haz más diálogos para esas disciplinas que no sean
+// repetitivas y sean solo de esas".
+//
+// Las frases están en tool/bancos/deportes/*.txt (tres idiomas) y llegan aquí por
+// lib/deportes_banco.dart. [ajenaA] dice si una frase habla de otro deporte: la
+// usa el narrador con lo que comparten todos y test/voz_de_deporte_test.dart con
+// todo lo demás.
+//
+// Sin interfaz.
+import 'dart:math';
+
+import 'azar.dart';
+import 'deportes_banco.dart';
+import 'disciplinas.dart';
+import 'variador.dart';
+
+class VozDeDeporte {
+  final Deporte deporte;
+  final Variador _v;
+
+  /// Con su propio azar: lo que se cuenta no cambia lo que pasa.
+  VozDeDeporte(this.deporte, [Random? r]) : _v = Variador.suelto(r ?? nuevoAzar());
+
+  static List<String> frases(Deporte d, String clave) => kBancoDeportes['${d.name}|$clave'] ?? const [];
+
+  bool tiene(String clave) => frases(deporte, clave).isNotEmpty;
+
+  /// Una frase para [clave], sin repetir las últimas; null si el deporte no tiene
+  /// nada de eso. {0} es quien actúa y {1}, el otro.
+  String? di(String clave, [List<String> args = const []]) => tiene(clave)
+      ? fraseDeBanco(_v, kBancoDeportes, kBancoDeportesHuecos, '${deporte.name}|$clave', args)
+      : null;
+
+  /// Lo que se dice siempre igual: un botón, el nombre de una falta.
+  static String? fija(Deporte d, String clave) => frases(d, clave).firstOrNull;
+}
+
+const _ring = {Deporte.boxeo, Deporte.sinGuantes, Deporte.kickboxing, Deporte.muayThai, Deporte.lethwei};
+const _conCuerdas = {..._ring, Deporte.boxeoAmateur, Deporte.muayAmateur, Deporte.fullContact};
+const _estrangulan = {Deporte.jiujitsu, Deporte.sinGi, Deporte.judo, Deporte.combatSambo, Deporte.soloSumision, Deporte.combateDeSuelo};
+const _aLasPiernas = {Deporte.sinGi, Deporte.sambo, Deporte.combatSambo, Deporte.soloSumision, Deporte.combateDeSuelo};
+const _patean = {
+  Deporte.kickboxing, Deporte.muayThai, Deporte.lethwei, Deporte.sanda, Deporte.karate, Deporte.taekwondo, //
+  Deporte.combatSambo, Deporte.muayAmateur, Deporte.fullContact,
+};
+
+/// Palabras que solo pueden salir donde existen. Lo que no está aquí vale en
+/// todos.
+final List<(RegExp, Set<Deporte>)> _soloDe = [
+  (r'\bjaula|octógono|\breja\b|\bMMA\b', <Deporte>{}),
+  (r'\bcuerdas?\b|\bring\b|\blona\b|\bcampana\b', _conCuerdas),
+  (r'\bplataforma\b', {Deporte.sanda}),
+  (r'\btatami', {Deporte.judo, Deporte.karate, Deporte.jiujitsu}),
+  (r'\btapiz\b', {Deporte.libre, Deporte.greco, Deporte.universitaria, Deporte.sambo, Deporte.combatSambo, Deporte.sinGi, Deporte.soloSumision, Deporte.combateDeSuelo}),
+  (r'\bippon\b|waza-ari|\byuko\b|\bhajime\b', {Deporte.judo, Deporte.karate}),
+  (r'\bshidos?\b|uchi-mata|seoi-nage|osoto-gari|judogi|osaekomi|ne-waza', {Deporte.judo}),
+  (r'gam-jeom|\bsensor|\bchagi\b', {Deporte.taekwondo}),
+  (r'\bpetos?\b', {Deporte.taekwondo, Deporte.sanda, Deporte.muayAmateur}),
+  (r'\bpatad|\bpatea|\bespinilla\b', _patean),
+  (r'\brodillaz|rodilla en salto|rodilla al (estómago|hígado)', {Deporte.kickboxing, Deporte.muayThai, Deporte.lethwei, Deporte.combatSambo, Deporte.muayAmateur}),
+  (r'\bcodazo|(?<=^|[.!] )codo (de|corto)\b|\bcodo giratorio', {Deporte.muayThai, Deporte.lethwei, Deporte.combatSambo, Deporte.muayAmateur}),
+  (r'\bcabezazo', {Deporte.lethwei}),
+  (r'lekkha moun|\bhne\b|birmania', {Deporte.lethwei}),
+  (r'mongkol|wai kru|\bteep\b', {Deporte.muayThai, Deporte.muayAmateur}),
+  (r'estrangula|mataleón|guillotina|\btriángulo', _estrangulan),
+  (r'llave de (pierna|talón)', _aLasPiernas),
+  (r'\bkimono', {Deporte.jiujitsu}),
+  (r'\bsolapa', {Deporte.jiujitsu, Deporte.judo, Deporte.sambo, Deporte.combatSambo}),
+  (r'\braspad|pase de guardia|\bmontada\b', {Deporte.jiujitsu, Deporte.sinGi, Deporte.soloSumision, Deporte.combateDeSuelo}),
+  (r'\bpalmas\b', {Deporte.combateDeSuelo}),
+  (r'\bsuplex\b', {Deporte.greco, Deporte.libre}),
+  (r'muerte súbita|\bfacultad\b', {Deporte.universitaria}),
+  (r'\bcuenta de (ocho|diez)\b|\bjab\b|\bcrochet\b|\buppercut\b', {..._conCuerdas, Deporte.sanda, Deporte.combatSambo}),
+  (r'\bclinch\b', {Deporte.muayThai, Deporte.lethwei, Deporte.muayAmateur}),
+  (r'\bderribos?\b', {Deporte.jiujitsu, Deporte.sinGi, Deporte.soloSumision, Deporte.combateDeSuelo, Deporte.libre, Deporte.greco, Deporte.universitaria, Deporte.combatSambo, Deporte.sambo}),
+].map((x) => (RegExp(x.$1, caseSensitive: false, unicode: true), x.$2)).toList();
+
+/// Lo primero que [texto] (en español) dice y no es de [d]; null, si todo vale.
+String? ajenaA(Deporte d, String texto) {
+  for (final (RegExp re, Set<Deporte> de) in _soloDe) {
+    if (de.contains(d)) continue;
+    final String? m = re.firstMatch(texto)?.group(0);
+    if (m != null) return m;
+  }
+  return null;
+}

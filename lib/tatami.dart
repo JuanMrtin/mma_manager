@@ -11,6 +11,7 @@ import 'dart:math';
 
 import 'azar.dart';
 import 'disciplinas.dart';
+import 'voz_de_deporte.dart';
 
 enum PlanDeTapiz {
   atacar('Ir a por él', 'Marcas más. Te cansas y dejas huecos.'),
@@ -25,14 +26,38 @@ enum FormaDeGanar {
   puntos('Puntos'),
   final_('Antes del final'),
   superioridad('Superioridad'),
-  oro('Punto de oro'),
+  oro('Técnica de oro'),
   arbitro('Decisión'),
+  prorroga('Prórroga'),
   faltas('Descalificación');
 
   const FormaDeGanar(this.nombre);
   final String nombre;
 
   static FormaDeGanar de(Object? n) => values.where((f) => f.name == n).firstOrNull ?? puntos;
+}
+
+/// De qué va una línea del relato: la pantalla le pone icono y color.
+enum TipoDeLance { ambiente, tanteo, marca, falta, reloj, final_ }
+
+/// Una línea del relato. No hay vídeo de estos deportes: se cuentan.
+class Lance {
+  final String texto;
+  final TipoDeLance tipo;
+
+  /// A favor de quién: 1, tuyo; -1, del otro; 0, de nadie.
+  final int lado;
+
+  /// Cuándo: el periodo y el segundo.
+  final int periodo, segundo;
+
+  /// Lo que va aparte de la frase: el marcador, o que todavía no puntúa.
+  final String nota;
+
+  /// Con el tiempo cumplido y empate: el reloj ya no descuenta.
+  final bool oro;
+
+  const Lance(this.texto, this.tipo, this.lado, this.periodo, this.segundo, this.nota, {this.oro = false});
 }
 
 class EnElTapiz {
@@ -43,11 +68,17 @@ class EnElTapiz {
   final double nivel, cardio;
   int puntos = 0, faltas = 0, periodos = 0;
 
+  /// Las amonestaciones de este asalto.
+  int faltasAhora = 0;
+
   /// Las puntuaciones de las que dos bastan (los waza-ari).
   int grandes = 0;
 
   /// Con qué marcó, para contarlo y para las estadísticas.
   int marcados = 0;
+
+  /// Lo último que le ha entrado.
+  String tecnica = '';
   double gas = 100;
 
   /// Cuándo marcó por primera y por última vez (el segundo del combate).
@@ -83,7 +114,34 @@ class CombateDeTapiz {
   final List<(int, int)> cerrados = [];
 
   /// Lo que ha pasado, línea a línea.
-  final List<String> lineas = [];
+  final List<Lance> relato = [];
+  List<String> get lineas => [for (final l in relato) l.texto];
+
+  /// Quien lo cuenta, con las palabras de su deporte (lib/voz_de_deporte.dart).
+  late final VozDeDeporte voz = VozDeDeporte(disciplina.deporte, Random(rng.nextInt(1 << 30)));
+
+  /// Los que ya se han contado sin aire.
+  final Set<int> _sinAire = {};
+
+  int _lado(EnElTapiz? x) => x == null ? 0 : (identical(x, a) ? 1 : -1);
+
+  void _cuenta(String? texto, TipoDeLance tipo, {EnElTapiz? de, String nota = ''}) {
+    if (texto != null && texto.isNotEmpty) relato.add(Lance(texto, tipo, _lado(de), periodo, reloj, nota, oro: oro));
+  }
+
+  /// Lo que dice su deporte para [clave], con [x] de protagonista.
+  String? _dice(String clave, EnElTapiz x) => voz.di(clave, [x.nombre, _otro(x).nombre]);
+
+  /// El saludo. Se cuenta una vez.
+  void empezar() {
+    if (relato.isEmpty) _cuenta(_dice('inicio', a), TipoDeLance.reloj);
+  }
+
+  /// Si en este deporte se pelea también en el suelo.
+  bool get haySuelo => r.haySuelo;
+
+  /// Cómo se llama marcar cuando ya se ha acabado el tiempo.
+  String get nombreDelOro => disciplina.deporte == Deporte.universitaria ? 'Muerte súbita' : 'Técnica de oro';
 
   CombateDeTapiz(this.disciplina, this.a, this.b, {Random? rng}) : rng = rng ?? nuevoAzar();
 
@@ -98,6 +156,9 @@ class CombateDeTapiz {
 
   /// En el grappling, la primera mitad no puntúa.
   bool get aunNoPuntua => disciplina.deporte == Deporte.sinGi && !oro && reloj < r.segundos / 2;
+
+  /// Donde solo vale acabarlo.
+  bool get sinPuntos => r.acciones.every((c) => c.puntos == 0);
 
   /// Quién va por delante ahora mismo; null, nadie.
   EnElTapiz? get delante {
@@ -129,6 +190,7 @@ class CombateDeTapiz {
   /// Un tramo del combate, con el plan de cada uno.
   void tramo(PlanDeTapiz planA, PlanDeTapiz planB) {
     if (acabado) return;
+    empezar();
     final int veces = 2 + rng.nextInt(2);
     for (int i = 0; i < veces && !acabado; i++) {
       reloj = min(r.segundos, reloj + _tramo ~/ veces);
@@ -140,10 +202,18 @@ class CombateDeTapiz {
     _amonesta(a, planA);
     if (!acabado) _amonesta(b, planB);
     if (acabado) return;
+    _ambiente();
     final int hechos = (reloj / _tramo).round();
     if (oro) {
-      // El punto de oro no dura para siempre: el árbitro acaba decidiendo.
-      if (hechos >= tramosPorPeriodo) _decideElArbitro();
+      if (hechos >= tramosPorPeriodo) {
+        // En judo no hay límite: se sigue hasta que uno marque o sobre.
+        if (disciplina.deporte == Deporte.judo) {
+          reloj = 0;
+          _cuenta(_dice('siguen', a), TipoDeLance.reloj);
+        } else {
+          _decideElArbitro();
+        }
+      }
     } else if (hechos >= tramosPorPeriodo) {
       _acabaElPeriodo();
     }
@@ -154,16 +224,61 @@ class CombateDeTapiz {
     x.gas = (x.gas - switch (p) { PlanDeTapiz.atacar => 9.5, PlanDeTapiz.esperar => 4.5, PlanDeTapiz.guardar => 6 } * fondo).clamp(15, 100);
   }
 
+  /// La silla, la grada, el que ya no puede: una cosa por tramo como mucho.
+  void _ambiente() {
+    for (final x in [a, b]) {
+      if (x.gas < 45 && _sinAire.add(x.id)) {
+        _cuenta(_dice('cansado', x), TipoDeLance.ambiente, de: _otro(x));
+        return;
+      }
+    }
+    final int d = rng.nextInt(100);
+    if (d < 14) {
+      _cuenta(_dice('esquina', rng.nextInt(3) > 0 ? a : b), TipoDeLance.ambiente);
+    } else if (d < 24) {
+      _cuenta(_dice('grada', a), TipoDeLance.ambiente);
+    }
+  }
+
   void _amonesta(EnElTapiz x, PlanDeTapiz p) {
-    if (r.faltas == 0) return;
-    final int prob = switch (p) { PlanDeTapiz.atacar => 3, PlanDeTapiz.esperar => 16, PlanDeTapiz.guardar => 20 };
+    if (r.faltas == 0 && r.porFalta.isEmpty) return;
+    final int prob = switch (p) { PlanDeTapiz.atacar => 3, PlanDeTapiz.esperar => 16, PlanDeTapiz.guardar => 20 } * (disciplina.deporte == Deporte.judo ? 3 : 2) ~/ 2;
     if (rng.nextInt(100) >= prob) return;
     x.faltas++;
-    if (x.faltas >= r.faltas) {
-      lineas.add('Otra amonestación para ${x.nombre}. Era la última: descalificado.');
+    x.faltasAhora++;
+    if (r.faltas > 0 && x.faltas >= r.faltas) {
+      _cuenta(_dice('faltafin', x), TipoDeLance.falta, de: _otro(x));
       _cierra(_otro(x), FormaDeGanar.faltas);
+      return;
+    }
+    final EnElTapiz otro = _otro(x);
+    final int da = r.porFalta.isEmpty || aunNoPuntua ? 0 : r.porFalta[min(x.faltas, r.porFalta.length) - 1];
+    if (da == 0) {
+      _cuenta(_dice('falta', x), TipoDeLance.falta, de: otro);
+      return;
+    }
+    otro.puntos += da;
+    _cuenta(_dice('falta', x), TipoDeLance.falta, de: otro, nota: marcador);
+    if (oro) {
+      _cierra(otro, FormaDeGanar.oro);
+    } else if (r.faltasPorAsalto > 0 && x.faltasAhora >= r.faltasPorAsalto) {
+      _cuenta(_dice('faltasasalto', otro), TipoDeLance.falta, de: otro);
+      otro.puntos = max(otro.puntos, x.puntos + 1);
+      reloj = r.segundos;
     } else {
-      lineas.add('Amonestación para ${x.nombre} por no buscar el combate.');
+      _miraLaVentaja(otro);
+    }
+  }
+
+  /// Si lleva tanta que ya no tiene sentido seguir.
+  void _miraLaVentaja(EnElTapiz x) {
+    if (r.superioridad == 0 || x.puntos - _otro(x).puntos < r.superioridad) return;
+    if (r.porPeriodos && !r.acabaElCombate) {
+      _cuenta(_dice('superior', x), TipoDeLance.reloj, de: x, nota: marcador);
+      reloj = r.segundos;
+    } else {
+      _cuenta(_dice('superior', x), TipoDeLance.final_, de: x, nota: marcador);
+      _cierra(x, FormaDeGanar.superioridad, x.tecnica);
     }
   }
 
@@ -174,31 +289,28 @@ class CombateDeTapiz {
     final EnElTapiz otro = _otro(va);
     final PlanDeTapiz plan = identical(va, a) ? planA : planB, suyo = identical(va, a) ? planB : planA;
     // Entrar es una cosa y marcar, otra.
-    double p = (disciplina.deporte == Deporte.judo ? 0.24 : r.porPeriodos || disciplina.deporte == Deporte.karate ? 0.46 : 0.36) + (va.hoy - otro.hoy) / 130;
+    // En judo se marca poco: uno de cada diez se va a la técnica de oro.
+    final bool judo = disciplina.deporte == Deporte.judo;
+    double p = (judo ? 0.09 : r.porPeriodos || disciplina.deporte == Deporte.karate ? 0.46 : 0.36) + (va.hoy - otro.hoy) / 130;
     if (plan == PlanDeTapiz.guardar) p -= 0.14;
     // Guardar cierra la puerta solo a quien va por delante.
     if (suyo == PlanDeTapiz.guardar) p += identical(delante, otro) ? -0.16 : 0.08;
-    if (rng.nextDouble() < p.clamp(0.08, 0.80)) {
+    if (rng.nextDouble() < p.clamp(judo ? 0.03 : 0.08, 0.80)) {
       _marca(va);
       return;
     }
     // Quien esperaba, castiga.
-    final double contra = suyo == PlanDeTapiz.esperar ? 0.30 : 0.10;
-    if (rng.nextDouble() < contra + (otro.hoy - va.hoy) / 160) {
-      lineas.add('${va.nombre} entra mal y ${otro.nombre} lo estaba esperando.');
+    final double contra = (suyo == PlanDeTapiz.esperar ? 0.30 : 0.10) * (judo ? 0.4 : 1);
+    if (rng.nextDouble() < contra + (otro.hoy - va.hoy) / (judo ? 300 : 160)) {
+      _cuenta(_dice('contra', va), TipoDeLance.tanteo, de: otro);
       _marca(otro);
       return;
     }
     if (arriba != null && rng.nextInt(100) < 45) {
       arriba = null;
-      lineas.add('El árbitro los pone de pie.');
+      _cuenta(_dice('enpie', va), TipoDeLance.tanteo);
     } else if (rng.nextInt(100) < 45) {
-      lineas.add(switch (rng.nextInt(4)) {
-        0 => '${va.nombre} prueba. ${otro.nombre} no se mueve del sitio.',
-        1 => 'Pelea de manos. Nadie regala nada.',
-        2 => '${otro.nombre} lee la entrada de ${va.nombre} antes de que llegue.',
-        _ => '${va.nombre} busca el hueco y no lo encuentra.',
-      });
+      _cuenta(arriba == null ? _dice('tanteo', va) : _dice('suelo', arriba!), TipoDeLance.tanteo);
     }
   }
 
@@ -228,25 +340,24 @@ class CombateDeTapiz {
       if (r.porPeriodos) {
         x.puntos += c.puntos;
         _apunta(x);
-        lineas.add('${x.nombre}: ${c.que}. El otro no sigue.');
-      } else {
-        lineas.add('${x.nombre}: ${c.que}. Se acabó.');
       }
+      _cuenta(_dice(c.que, x), TipoDeLance.final_, de: x);
       x.marcados++;
       _cierra(x, FormaDeGanar.final_, c.que);
       return;
     }
     if (c.alSuelo) arriba = x;
     if (aunNoPuntua) {
-      lineas.add('${x.nombre}: ${c.que}. Todavía no puntúa.');
+      _cuenta(_dice(c.que, x), TipoDeLance.tanteo, de: x, nota: 'Todavía no puntúa');
       return;
     }
     x.puntos += c.puntos;
     x.marcados++;
+    x.tecnica = c.que;
     _apunta(x);
-    lineas.add('${x.nombre}: ${c.que}. Marcador, $marcador.');
+    _cuenta(_dice(c.que, x), TipoDeLance.marca, de: x, nota: sinPuntos ? '' : marcador);
     if (r.dosDe > 0 && c.puntos >= r.dosDe && ++x.grandes >= 2) {
-      lineas.add('Son dos. ${x.nombre} gana antes del final.');
+      _cuenta(_dice('doses', x), TipoDeLance.final_, de: x);
       _cierra(x, FormaDeGanar.final_, c.que);
       return;
     }
@@ -254,15 +365,7 @@ class CombateDeTapiz {
       _cierra(x, FormaDeGanar.oro, c.que);
       return;
     }
-    if (r.superioridad > 0 && x.puntos - _otro(x).puntos >= r.superioridad) {
-      if (r.porPeriodos) {
-        lineas.add('Demasiada ventaja: el asalto se cierra aquí.');
-        reloj = r.segundos;
-      } else {
-        lineas.add('Demasiada ventaja: el árbitro lo para.');
-        _cierra(x, FormaDeGanar.superioridad, c.que);
-      }
-    }
+    _miraLaVentaja(x);
   }
 
   void _apunta(EnElTapiz x) {
@@ -276,15 +379,18 @@ class CombateDeTapiz {
       final EnElTapiz g = a.puntos != b.puntos ? (a.puntos > b.puntos ? a : b) : _elMejor();
       cerrados.add((a.puntos, b.puntos));
       g.periodos++;
-      lineas.add('Asalto $periodo para ${g.nombre}: $marcador.');
+      _cuenta(_dice('asalto', g), TipoDeLance.reloj, de: g, nota: marcador);
       if (g.periodos > r.periodos ~/ 2) {
         _cierra(g, FormaDeGanar.puntos);
         return;
       }
       a.puntos = 0;
       b.puntos = 0;
+      a.faltasAhora = 0;
+      b.faltasAhora = 0;
     }
     if (periodo < r.periodos) {
+      if (!r.porPeriodos) _cuenta(_dice('descanso', a), TipoDeLance.reloj, nota: marcador);
       periodo++;
       reloj = 0;
       for (final x in [a, b]) {
@@ -300,20 +406,52 @@ class CombateDeTapiz {
     }
     switch (r.desempate) {
       case Desempate.oro:
+        _cuenta(_dice('empate', a), TipoDeLance.reloj, nota: marcador);
         oro = true;
         reloj = 0;
-        lineas.add('Empate al final del tiempo. Punto de oro: quien marque, gana.');
       case Desempate.ultimoEnMarcar when a.ultima != b.ultima:
         final g = a.ultima > b.ultima ? a : b;
-        lineas.add('Empate a puntos. Gana ${g.nombre}, que marcó el último.');
+        _cuenta('Empate a puntos. Gana ${g.nombre}, que marcó el último.', TipoDeLance.final_, de: g);
         _cierra(g, FormaDeGanar.puntos);
       case Desempate.primeroEnMarcar when a.primera != b.primera:
         final g = a.primera >= 0 && (b.primera < 0 || a.primera < b.primera) ? a : b;
-        lineas.add('Empate a puntos. Gana ${g.nombre}, que marcó el primero.');
+        _cuenta('Empate a puntos. Gana ${g.nombre}, que marcó el primero.', TipoDeLance.final_, de: g);
         _cierra(g, FormaDeGanar.puntos);
+      case Desempate.prorroga:
+        _prorroga();
       default:
         _decideElArbitro();
     }
+  }
+
+  /// Tres rondas por turnos: uno empieza con la espalda del otro y el otro tiene
+  /// que soltarse. Si nadie se rinde, gana quien menos tardó en total.
+  void _prorroga() {
+    _cuenta('Diez minutos y nadie lo ha acabado. Prórroga: por turnos, uno empieza con la espalda del otro cogida.', TipoDeLance.reloj);
+    bool rinde(EnElTapiz x, EnElTapiz y) => rng.nextDouble() < (0.12 + (x.hoy - y.hoy) / 130).clamp(0.03, 0.40);
+    int tarda(EnElTapiz x, EnElTapiz y) => (45 - (x.hoy - y.hoy) * 1.3 + rng.nextInt(50) - 25).round().clamp(4, 119);
+    int deA = 0, deB = 0;
+    for (int i = 1; i <= 3; i++) {
+      final bool ra = rinde(a, b), rb = rinde(b, a);
+      if (ra != rb) {
+        final EnElTapiz g = ra ? a : b;
+        _cuenta('Ronda $i: ${g.nombre} cierra el brazo en el cuello y ${_otro(g).nombre} se rinde.', TipoDeLance.final_, de: g);
+        g.marcados++;
+        _cierra(g, FormaDeGanar.final_, 'una estrangulación por la espalda');
+        return;
+      }
+      final int ta = tarda(a, b), tb = tarda(b, a);
+      deA += ta;
+      deB += tb;
+      _cuenta('Ronda $i: ${a.nombre} se suelta en $ta segundos y ${b.nombre} en $tb.', TipoDeLance.tanteo, de: ta == tb ? null : (ta < tb ? a : b));
+    }
+    if (deA == deB) {
+      _decideElArbitro();
+      return;
+    }
+    final EnElTapiz g = deA < deB ? a : b;
+    _cuenta('${g.nombre} ha tardado menos en soltarse. Gana la prórroga.', TipoDeLance.final_, de: g);
+    _cierra(g, FormaDeGanar.prorroga);
   }
 
   /// A quien el árbitro ha visto mejor.
@@ -324,7 +462,7 @@ class CombateDeTapiz {
 
   void _decideElArbitro() {
     final EnElTapiz g = _elMejor();
-    lineas.add('Nadie ha podido con el otro. El árbitro levanta la mano de ${g.nombre}.');
+    _cuenta(_dice('decide', g) ?? 'Nadie ha podido con el otro. El árbitro levanta la mano de ${g.nombre}.', TipoDeLance.final_, de: g);
     _cierra(g, FormaDeGanar.arbitro);
   }
 
@@ -341,6 +479,7 @@ class CombateDeTapiz {
         FormaDeGanar.final_ => tecnica,
         FormaDeGanar.puntos => cerrados.length > 1 ? [for (final c in cerrados) '${c.$1}-${c.$2}'].join(', ') : marcador,
         FormaDeGanar.superioridad => marcador,
+        FormaDeGanar.oro => nombreDelOro,
         _ => forma.nombre,
       };
 }

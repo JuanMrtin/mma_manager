@@ -12,6 +12,7 @@ import 'sfx_service.dart';
 import 'tatami.dart';
 import 'theme/app_theme.dart';
 import 'traduccion/traducir.dart';
+import 'voz_de_deporte.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/imagenes_apps.dart';
@@ -64,7 +65,7 @@ class _TatamiScreenState extends State<TatamiScreen> {
   void _salir() {
     if (_c.hechos.isEmpty) widget.alEmpezar?.call();
     sfx(Sfx.bell);
-    setState(() => _ahora = m.siguienteCombate(_c));
+    setState(() => _ahora = m.siguienteCombate(_c)..empezar());
   }
 
   void _tramo(PlanDeTapiz p) {
@@ -129,10 +130,10 @@ class _TatamiScreenState extends State<TatamiScreen> {
         Padding(padding: const EdgeInsets.fromLTRB(14, 6, 14, 12), child: boton),
       ]);
 
-  Widget _cabecera(String debajo) => CabeceraConFoto(_c.nombre, subtitulo: debajo, foto: Escena.suelo, clave: _c.org.clave, baja: true);
+  Widget _cabecera(String debajo) => CabeceraConFoto(_c.nombre, subtitulo: debajo, foto: Escena.golpe, clave: _c.org.deporte, baja: true);
 
   /// Las rondas, con lo que ya ha pasado.
-  Widget _cuadro() => PanelCard(etiqueta: 'Tu lado del cuadro', icono: Icons.account_tree, children: [
+  Widget _cuadro() => PanelCard(etiqueta: _c.suelta ? 'El combate' : 'Tu lado del cuadro', icono: _c.suelta ? Icons.sports_martial_arts : Icons.account_tree, children: [
         for (int i = 0; i < _c.rivales.length; i++) ...[
           if (i > 0) const Divider(height: 14, color: AppColors.border),
           Row(children: [
@@ -161,7 +162,7 @@ class _TatamiScreenState extends State<TatamiScreen> {
     return _conBoton([
       _cabecera('${_x.nombre}  ·  $_categoria'),
       const SizedBox(height: 10),
-      PanelCard(key: const Key('siguienteDelCuadro'), etiqueta: _c.ronda(i), icono: Icons.sports_kabaddi, acento: AppColors.gold, children: [
+      PanelCard(key: const Key('siguienteDelCuadro'), etiqueta: _c.ronda(i), icono: _icono, acento: AppColors.gold, children: [
         Row(children: [
           CaraDePersona(a.nombre, tam: 54, color: AppTheme.rival, peleador: true),
           const SizedBox(width: 12),
@@ -173,12 +174,12 @@ class _TatamiScreenState extends State<TatamiScreen> {
           ),
         ]),
         const SizedBox(height: 8),
-        Tx(i == 0 ? 'Báscula hecha a las siete, sin agua que sacar. Quien pierde se va a casa.' : 'Hay veinte minutos. Agua, la chaqueta por encima y otra vez al tapiz.',
+        Tx(i == 0 ? 'Báscula hecha a las siete, sin agua que sacar. Quien pierde se va a casa.' : _suyo('pausa'),
             style: AppTheme.body(size: 13, color: AppColors.silver)),
       ]),
       _cuadro(),
       PanelCard(etiqueta: 'Cómo se gana', icono: Icons.menu_book, children: [Tx(_x.reglas, style: AppTheme.body(size: 13, height: 1.35))]),
-    ], CtaButton(key: const Key('salirAlTapiz'), label: 'Salir al tapiz', icon: Icons.sports_kabaddi, onPressed: _salir));
+    ], CtaButton(key: const Key('salirAlTapiz'), label: _suyo('salir'), icon: _icono, onPressed: _salir));
   }
 
   // ── EL COMBATE ────────────────────────────────────────────────────────────
@@ -191,7 +192,7 @@ class _TatamiScreenState extends State<TatamiScreen> {
             GlowBar(value: e.gas / 100, color: e.gas > 55 ? AppColors.success : e.gas > 32 ? AppColors.warning : AppColors.danger, height: 6),
             const SizedBox(height: 4),
             Tx(e.gas > 75 ? 'Fresco' : e.gas > 55 ? 'Bien' : e.gas > 32 ? 'Respira fuerte' : 'Sin aire', style: AppTheme.body(size: 12, color: AppColors.muted)),
-            if (e.faltas > 0) Tx(e.faltas == 1 ? '1 amonestación' : '${e.faltas} amonestaciones', style: AppTheme.body(size: 12, color: AppColors.warning)),
+            if (e.faltas > 0) Tx('${e.faltas} ${traducir(_suyo(e.faltas == 1 ? 'f1' : 'f2'))}', style: AppTheme.body(size: 12, color: AppColors.warning)),
           ]),
         );
     final int queda = c.r.segundos - c.reloj;
@@ -203,23 +204,75 @@ class _TatamiScreenState extends State<TatamiScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10),
             child: Column(children: [
-              Tx(c.oro ? 'Punto de oro' : c.r.periodos > 1 ? 'Asalto ${c.periodo} de ${c.r.periodos}' : 'Tiempo', style: AppTheme.label(size: 11, color: AppColors.muted)),
+              Tx(c.oro ? c.nombreDelOro : c.r.periodos > 1 ? 'Asalto ${c.periodo} de ${c.r.periodos}' : 'Tiempo', style: AppTheme.label(size: 11, color: AppColors.muted)),
               Text(c.oro ? '--:--' : '${queda ~/ 60}:${(queda % 60).toString().padLeft(2, '0')}', style: AppTheme.stat(size: 22)),
               if (c.r.porPeriodos) Text('${c.a.periodos}-${c.b.periodos}', style: AppTheme.stat(size: 16, color: AppColors.gold)),
             ]),
           ),
           lado(c.b, AppTheme.rival, dcha: true),
         ]),
-        const SizedBox(height: 8),
-        Tx(
-            c.acabado
-                ? 'Combate terminado'
-                : c.arriba == null
-                    ? 'De pie'
-                    : identical(c.arriba, c.a)
-                        ? 'En el suelo, encima'
-                        : 'En el suelo, debajo',
-            style: AppTheme.body(size: 12.5, color: AppColors.silver)),
+        // De pie o en el suelo, solo donde se pelea en los dos sitios.
+        if (c.acabado || c.haySuelo) ...[
+          const SizedBox(height: 8),
+          Tx(
+              c.acabado
+                  ? 'Combate terminado'
+                  : c.arriba == null
+                      ? 'De pie'
+                      : identical(c.arriba, c.a)
+                          ? 'En el suelo, encima'
+                          : 'En el suelo, debajo',
+              style: AppTheme.body(size: 12.5, color: AppColors.silver)),
+        ],
+      ]),
+    );
+  }
+
+  /// Lo que dice su deporte de esto (lib/voz_de_deporte.dart).
+  String _suyo(String clave, [String si = '']) => VozDeDeporte.fija(_x.deporte, clave) ?? si;
+
+  /// Los que se agarran y los que se pegan.
+  late final IconData _icono = _x.tapiz!.haySuelo ? Icons.sports_kabaddi : Icons.sports_martial_arts;
+
+  /// Una línea del relato: cuándo, qué pasó y cómo queda el marcador. El color
+  /// de la raya, de quien sale ganando.
+  Widget _lance(CombateDeTapiz c, Lance l, {required bool reciente}) {
+    final bool gordo = l.tipo == TipoDeLance.marca || l.tipo == TipoDeLance.final_;
+    final Color lado = l.lado > 0 ? AppTheme.skin.ink : (l.lado < 0 ? AppTheme.rival : AppColors.muted);
+    final Color color = l.tipo == TipoDeLance.falta ? AppColors.warning : (l.tipo == TipoDeLance.reloj ? AppColors.gold : lado);
+    final int queda = l.oro ? l.segundo : c.r.segundos - l.segundo;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        SizedBox(
+          width: 38,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 1),
+            child: Text('${l.oro ? '+' : ''}${queda ~/ 60}:${(queda % 60).toString().padLeft(2, '0')}', style: AppTheme.stat(size: 13, color: AppColors.muted)),
+          ),
+        ),
+        Icon(
+            switch (l.tipo) {
+              TipoDeLance.marca => Icons.add_circle,
+              TipoDeLance.final_ => Icons.emoji_events,
+              TipoDeLance.falta => Icons.gavel,
+              TipoDeLance.reloj => Icons.timer,
+              TipoDeLance.tanteo => _icono,
+              TipoDeLance.ambiente => Icons.record_voice_over,
+            },
+            size: 16,
+            color: color.withValues(alpha: reciente ? 1 : 0.6)),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Tx(l.texto,
+                style: AppTheme.body(
+                    size: gordo ? 14.5 : 13.5,
+                    weight: gordo ? FontWeight.w700 : FontWeight.w400,
+                    color: reciente ? AppColors.text : AppColors.muted)),
+            if (l.nota.isNotEmpty) Tx(l.nota, style: AppTheme.stat(size: gordo ? 16 : 14, color: color)),
+          ]),
+        ),
       ]),
     );
   }
@@ -240,12 +293,7 @@ class _TatamiScreenState extends State<TatamiScreen> {
           controller: _lista,
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           children: [
-            if (c.lineas.isEmpty) Tx('El árbitro os junta en el centro. Os saludáis.', style: AppTheme.body(size: 13.5, color: AppColors.silver)),
-            for (final (i, l) in c.lineas.indexed)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Tx(l, style: AppTheme.body(size: 13.5, color: i >= c.lineas.length - 3 ? AppColors.text : AppColors.muted)),
-              ),
+            for (final (i, l) in c.relato.indexed) _lance(c, l, reciente: i >= c.relato.length - 3),
           ],
         ),
       ),
@@ -264,7 +312,7 @@ class _TatamiScreenState extends State<TatamiScreen> {
                     FilaLinea(
                       key: Key('plan_${p.name}'),
                       titulo: p.titulo,
-                      detalle: p.texto,
+                      detalle: _suyo('plan.${p.name}', p.texto),
                       icono: switch (p) { PlanDeTapiz.atacar => Icons.bolt, PlanDeTapiz.esperar => Icons.visibility, PlanDeTapiz.guardar => Icons.lock },
                       color: AppTheme.skin.ink,
                       onTap: () => _tramo(p),
@@ -282,12 +330,12 @@ class _TatamiScreenState extends State<TatamiScreen> {
         _cabecera('${_x.nombre}  ·  $_categoria'),
         const SizedBox(height: 14),
         if (r.bien)
-          Icon(Icons.workspace_premium,
-              size: 70, color: switch (_c.puesto) { 1 => AppColors.gold, 2 => AppColors.silver, _ => const Color(0xFFC98B5A) }),
+          Icon(_c.suelta ? Icons.emoji_events : Icons.workspace_premium,
+              size: 70, color: switch (_c.suelta ? 1 : _c.puesto) { 1 => AppColors.gold, 2 => AppColors.silver, _ => const Color(0xFFC98B5A) }),
         Tx(r.titulo, key: const Key('comoQueda'), textAlign: TextAlign.center, style: AppTheme.display(size: 34, color: r.bien ? AppColors.gold : AppColors.text)),
         const SizedBox(height: 6),
         if (widget.jugado != null)
-          Tx('Cerraste la app con el torneo en marcha: se decidió sin ti.', textAlign: TextAlign.center, style: AppTheme.body(size: 12.5, color: AppColors.warning)),
+          Tx(_c.suelta ? 'Cerraste la app a mitad del combate: se decidió sin ti.' : 'Cerraste la app con el torneo en marcha: se decidió sin ti.', textAlign: TextAlign.center, style: AppTheme.body(size: 12.5, color: AppColors.warning)),
         OctaCard(child: Tx(r.texto, style: AppTheme.body(size: 14, height: 1.4))),
         const SizedBox(height: 10),
         _cuadro(),

@@ -17,6 +17,7 @@ import 'traduccion/traducir.dart';
 import 'tu_gente.dart';
 import 'vitrina.dart';
 import 'widgets/cinturon_ui.dart';
+import 'widgets/honores_ui.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
@@ -54,7 +55,9 @@ String nombreDelAmbito(Ambito a) => switch (a) {
 class CabeceraDeHistoria extends StatelessWidget {
   final String titulo, subtitulo;
   final Escena foto;
-  final String clave;
+
+  /// Cuál de esa escena. Un deporte (lib/disciplinas.dart) pone la suya.
+  final Object clave;
   const CabeceraDeHistoria(this.titulo, this.subtitulo, this.foto, this.clave, {super.key});
 
   @override
@@ -71,7 +74,7 @@ class CabeceraDeHistoria extends StatelessWidget {
       );
 }
 
-enum _Pagina { pared, eres, pelicula }
+enum _Pagina { pared, honores, eres, pelicula }
 
 class VitrinaScreen extends StatefulWidget {
   final Manager manager;
@@ -122,7 +125,7 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
           SizedBox(
             height: 50,
             child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(14, 8, 8, 6), children: [
-              for (final (p, t) in const [(_Pagina.pared, 'La pared'), (_Pagina.eres, 'Lo que eres'), (_Pagina.pelicula, 'Tu película')])
+              for (final (p, t) in const [(_Pagina.pared, 'La pared'), (_Pagina.honores, 'Honores'), (_Pagina.eres, 'Lo que eres'), (_Pagina.pelicula, 'Tu película')])
                 if (p != _Pagina.pelicula || m.activo(Sistema.cronologia))
                 Padding(
                   padding: const EdgeInsets.only(right: 6),
@@ -144,7 +147,7 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
               padding: const EdgeInsets.fromLTRB(14, 6, 14, 24),
               children: [
                 if (_p == _Pagina.pared && duenos.length > 1) _deQuien(duenos),
-                ...switch (_p) { _Pagina.pared => _pared(), _Pagina.eres => _eres(), _Pagina.pelicula => _pelicula() },
+                ...switch (_p) { _Pagina.pared => _pared(), _Pagina.honores => paginaDeHonores(m), _Pagina.eres => _eres(), _Pagina.pelicula => _pelicula() },
               ],
             ),
           ),

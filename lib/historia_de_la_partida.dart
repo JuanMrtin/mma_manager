@@ -17,6 +17,8 @@ import 'gimnasios_del_mundo.dart';
 import 'gym.dart' show Gym;
 import 'historia_escenas.dart';
 import 'hitos.dart';
+import 'honores.dart';
+import 'vivir_del_deporte.dart';
 import 'league.dart';
 import 'legado.dart';
 import 'manager.dart';
@@ -259,6 +261,10 @@ extension HistoriaDeLaPartida on Manager {
       final String que = h.detalle.split(':').first;
       final int de = _deQuien(h.ano);
       vitrina.meter(Pieza(id: 'r|${h.titulo}|$que|$de', tipo: TipoDePieza.placa, nombre: h.titulo, detalle: h.detalle, de: de, cuando: cuandoEs(h.ano, h.mes)));
+    }
+    for (final h in universo.honores) {
+      if (h.finalista || h.rechazado) continue;
+      vitrina.meter(Pieza(id: 'h|${h.clave}|${h.cuando}', tipo: TipoDePieza.placa, nombre: h.titulo, detalle: h.motivo, de: tuId, cuando: h.cuando));
     }
     for (final e in eternos.dentro) {
       if (e.quien != tuId) continue;
@@ -507,7 +513,7 @@ extension HistoriaDeLaPartida on Manager {
 
   /// Lo que deja alguien, visto desde un muro. Del mundo se sabe lo que está
   /// escrito: sus cinturones, su récord y la gente que movía.
-  Meritos meritosDe(Fighter f, String org) {
+  Meritos meritosDe(Fighter f, String org, {Set<int>? campeonesDeAlgo}) {
     final int id = idDe(f);
     final bool tu = id == tuId;
     double ti = 0, de = 0;
@@ -518,7 +524,7 @@ extension HistoriaDeLaPartida on Manager {
       de += r.defensas * w;
     }
     final aqui = [for (final h in f.history) if (org == kMuroDelMma || _ligaLlamada(h.leagueName)?.acronym == org) h];
-    final Set<int> campeones = _campeonesDeAlgo;
+    final Set<int> campeones = campeonesDeAlgo ?? _campeonesDeAlgo;
     final int buenos = {for (final h in aqui) if (h.result == 'W' && campeones.contains(idPorNombre(h.opponentName))) h.opponentName}.length;
     final int pub = (13 * log(1 + seguidoresDe(f) / 4000)).round();
     return Meritos({
@@ -541,6 +547,7 @@ extension HistoriaDeLaPartida on Manager {
   void seVanAlMuro(Iterable<Fighter> gente) {
     if (modoDeHistoria == Modo.apagado) return;
     losEternos;
+    final Set<int> campeones = _campeonesDeAlgo;
     for (final f in gente) {
       final int id = idDe(f);
       final Set<String> orgs = {
@@ -552,7 +559,7 @@ extension HistoriaDeLaPartida on Manager {
       for (final o in orgs) {
         final Muro? m = eternos.muros[o];
         if (m == null || m.cerrado > 0) continue;
-        final Meritos x = meritosDe(f, o);
+        final Meritos x = meritosDe(f, o, campeonesDeAlgo: campeones);
         if (notaPara(m, x) >= 30 || (id == tuId && notaPara(m, x) >= 20)) eternos.proponer(Candidato(id, o, fin: year, meritos: x));
       }
     }
@@ -660,7 +667,7 @@ extension HistoriaDeLaPartida on Manager {
   void laEscuelaDe(Fighter f, String org) {
     final int id = idDe(f);
     final String titulo = '$org|${f.weightClass}|${mesDeHoy ~/ 12}';
-    if (entrenando && (identical(f, currentFighter) || companeros.contains(f.name))) {
+    if ((entrenando && (identical(f, currentFighter) || companeros.contains(f.name))) || (f.name == ahijado && !identical(f, currentFighter))) {
       linajes.unir(tuId, id, mesDeHoy, donde: playerGym?.name ?? currentGym?.name ?? '', titulo: titulo);
       return;
     }
@@ -788,6 +795,7 @@ extension HistoriaDeLaPartida on Manager {
       TipoDeHecho.titulo => '$quien gana el cinturón de $org, que no tenía dueño.',
       TipoDeHecho.tituloVacante when quien.isNotEmpty && p >= 80 => '$quien deja libre el cinturón de $org.',
       TipoDeHecho.retirada when quien.isNotEmpty && (h.importancia >= 4 || h.quien.first == tuId) => '$quien cuelga los guantes.',
+      TipoDeHecho.honor when quien.isNotEmpty && h.datos['que'] == 'honor' => h.datos['no'] == 1 ? '$quien rechaza un reconocimiento: ${h.datos['t']}.' : '$quien recibe un reconocimiento: ${h.datos['t']}.',
       TipoDeHecho.honor when quien.isNotEmpty => '$quien entra en los Eternos de ${siglasDeOrg('${h.datos['muro'] ?? h.org}')}.',
       TipoDeHecho.organizacion when h.datos['que'] == 'quiebra' => 'Cierra $org.',
       TipoDeHecho.organizacion when h.datos['que'] == 'fusion' => '$org y ${siglasDeOrg('${h.datos['otra'] ?? ''}')} se juntan.',
@@ -802,6 +810,7 @@ extension HistoriaDeLaPartida on Manager {
     _losPrestamos();
     mesDeLosReportajes();
     mesDeLosRecuerdos();
+    mesDeLosHonores(Random(eternos.semilla ^ (mesDeHoy * 7919)));
     final Modo modo = modoDeHistoria;
     if (modo == Modo.apagado) return;
     _calendarioDeLosEternos();

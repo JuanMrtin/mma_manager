@@ -19,6 +19,7 @@ import 'disciplinas.dart';
 import 'fighter.dart';
 import 'fuera_de_casa.dart';
 import 'manager.dart';
+import 'permisos.dart';
 import 'memoria.dart';
 import 'promotoras_de_la_partida.dart';
 import 'random_events.dart' show enDolares;
@@ -83,7 +84,7 @@ extension HistoriasDeDeportes on Manager {
           if (y.v < 5 || y.racha < 3 || disciplina(y.deporte).formato != Formato.velada || sf != null) continue;
           final int cat = disciplina(y.deporte).categoriaPara(currentFighter.weightClass);
           for (final o in orgsDe(y.deporte)) {
-            if (o.nivel.index < NivelDeOrg.nacional.index || o.criterio != Acceso.deportiva || nivelEn(y.deporte) < o.liston - 6) continue;
+            if (o.nivel.index < NivelDeOrg.nacional.index || o.criterio != Acceso.deportiva || !tienesCartel(o) || nivelEn(y.deporte) < o.liston - 6) continue;
             if (y.contrato != null && y.contrato!.org != o.clave) continue;
             final Atleta? a = mundoDeDeportes.porId(mundoDeDeportes.trono(o.clave, cat)?.id ?? 0);
             if (a != null && a.org == o.clave && !losDeportes.abiertas.any((s) => s.org == o.clave)) return _elCampeon(y, o, a);
@@ -213,7 +214,7 @@ extension HistoriasDeDeportes on Manager {
       'Pelear de verdad',
       (m) {
         m._ya(EscenaDeDeporte.exhibicion);
-        final q = m.loQueQueda(o.deporte, bolsa);
+        final q = m.loQueQueda(o, bolsa);
         m.apuntar('Bolsas', q.neto);
         m._cansa(12);
         m.gestoAnte(Mirada.deportiva, -7);
@@ -259,7 +260,7 @@ extension HistoriasDeDeportes on Manager {
   RandomEvent _elClub(FichaDeporte f, OrgDeporte o) {
     const int techo = 9000;
     return RandomEvent(
-      'Gotea sobre el tatami',
+      'Gotea en mitad de la sala',
       '${o.nombre}: ahí te colgaste tu primera medalla. Ahora entra agua por el techo y este año no hay torneo.\nEl conserje, que sigue siendo el mismo, te ha buscado el teléfono.',
       'Pagar el arreglo (${enDolares(techo)})',
       'Dar un seminario para recaudar',
@@ -459,7 +460,7 @@ extension HistoriasDeDeportes on Manager {
           h.acercar(3);
           m._cansa(10);
           m.pagarCadaMes('La piscina de ${h.nombre}', -70, 12);
-          return 'Del agua al tatami con el pelo mojado. Merienda en el coche.\nEn junio elige la piscina. Os dais la mano, muy serios.';
+          return 'Del agua al gimnasio con el pelo mojado. Merienda en el coche.\nEn junio elige la piscina. Os dais la mano, muy serios.';
         },
       );
 
@@ -517,6 +518,7 @@ extension HistoriasDeDeportes on Manager {
           m.loTuyoCon(org).mover(3);
           return 'Agradecen que lo cuentes. Y siguen diciendo que no.\nEn ${o.nombre} no te vuelven a llamar en un tiempo.';
         }
+        m.concederPermiso(o);
         final x = m.queTeLlamen(o);
         return 'Hay un silencio largo al teléfono. «Una vez. Una».\n${x.propuesta == null ? '' : 'La propuesta está en la app Deportes, y esta con permiso.'}';
       },
@@ -534,7 +536,7 @@ extension HistoriasDeDeportes on Manager {
           m.asi(Rasgo.competitividad, 4);
           m.mensajeDe(a.nombre, 'Ganaste tú. El año que viene te la quito.');
           a.nivel = min(a.techo.toDouble(), a.nivel + 2);
-          return 'La has ganado en el tapiz y nadie dice lo contrario.\nPor la noche te escribe el chaval. Va a entrenar más que nunca.';
+          return 'La has ganado compitiendo y nadie dice lo contrario.\nPor la noche te escribe el chaval. Va a entrenar más que nunca.';
         },
         (m) {
           m._ya(EscenaDeDeporte.laPlazaDelChaval);

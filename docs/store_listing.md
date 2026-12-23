@@ -7,7 +7,7 @@ de Google Play). Sin apuestas.
 ## Español
 **Título (10):** BeStar MMA
 **Descripción corta (79):** Lleva a tu peleador de amateur a campeón. Entrena, negocia y decide cada pelea.
-**Descripción larga (2175):**
+**Descripción larga (2536):**
 Empiezas de amateur, sin nombre y sin bolsa. Lo que pase después lo decides tú.
 
 BeStar MMA es un juego de gestión y simulación de artes marciales mixtas. Crea a tu peleador, elige cada entrenamiento, negocia cada contrato y prepara cada noche de pelea hasta el título mundial. Cada campamento, cada kilo y cada consejo en la esquina cuentan.
@@ -31,6 +31,11 @@ BeStar MMA es un juego de gestión y simulación de artes marciales mixtas. Crea
 • Mánager: representa a peleadores, pelea por sus bolsas y consígueles la oportunidad por el título.
 Las cuatro están abiertas desde el principio. Y cuando te retires, la partida sigue.
 
+🥋 MÁS ALLÁ DE LA JAULA
+• 21 deportes de combate, del boxeo y el muay thai al judo, la lucha o el karate, con sus reglas, cinturones y mundiales.
+• Vive de uno de ellos o cambia cuando quieras: lo que sabes hacer te acompaña.
+• Decisiones difíciles que se cumplen: tu gimnasio, tu técnico, tu familia y tus amigos recuerdan lo que hiciste.
+
 📱 TU MUNDO EN EL MÓVIL
 • Mensajes, prensa, redes, banco, contrato, agente, clínica y agenda, dentro del juego.
 • Sucesos con decisiones de verdad: dinero, moral, fama y vida fuera de la jaula.
@@ -47,7 +52,7 @@ BeStar MMA contiene anuncios y compras opcionales. Los peleadores, promotoras y 
 ## English
 **Title (10):** BeStar MMA
 **Short (79):** Take your fighter from amateur to champion. Train, negotiate, call every fight.
-**Long (2045):**
+**Long (2406):**
 You start as an amateur: no name, no purse. What happens next is up to you.
 
 BeStar MMA is a mixed martial arts management and simulation game. Create your fighter, choose every session, negotiate every contract and prepare every fight night on the road to the world title. Every camp, every pound and every word from the corner counts.
@@ -71,6 +76,11 @@ BeStar MMA is a mixed martial arts management and simulation game. Create your f
 • Manager: represent fighters, push for their purses and get them a shot at the title.
 All four are open from the start. And when you retire, the game goes on.
 
+🥋 BEYOND THE CAGE
+• 21 combat sports, from boxing and muay thai to judo, wrestling and karate, with their own rules, belts and world titles.
+• Make a living from one of them or switch whenever you like: what you can do goes with you.
+• Hard decisions that stick: your gym, your coach, your family and your friends remember what you did.
+
 📱 YOUR WORLD ON THE PHONE
 • Messages, press, social media, bank, contract, agent, clinic and calendar, all inside the game.
 • Events with real decisions: money, morale, fame and life outside the cage.
@@ -87,7 +97,7 @@ BeStar MMA contains ads and optional purchases. The fighters, promotions and res
 ## Português
 **Título (10):** BeStar MMA
 **Curta (73):** Leve seu lutador de amador a campeão. Treine, negocie e decida cada luta.
-**Longa (2036):**
+**Longa (2382):**
 Você começa como amador, sem nome e sem bolsa. O que vem depois é com você.
 
 BeStar MMA é um jogo de gestão e simulação de artes marciais mistas. Crie seu lutador, escolha cada treino, negocie cada contrato e prepare cada noite de luta até o título mundial. Cada camp, cada quilo e cada conselho do córner contam.
@@ -110,6 +120,11 @@ BeStar MMA é um jogo de gestão e simulação de artes marciais mistas. Crie se
 • Promotor: monte cards, contrate estrelas, negocie a TV e viva a noite luta a luta.
 • Empresário: represente lutadores, brigue pelas bolsas deles e consiga a disputa do título.
 Os quatro estão abertos desde o começo. E quando você se aposentar, o jogo continua.
+
+🥋 ALÉM DA JAULA
+• 21 esportes de combate, do boxe e do muay thai ao judô, à luta ou ao caratê, com suas regras, cinturões e mundiais.
+• Viva de um deles ou mude quando quiser: o que você sabe fazer vai com você.
+• Decisões difíceis que se cumprem: sua academia, seu técnico, sua família e seus amigos lembram o que você fez.
 
 📱 SEU MUNDO NO CELULAR
 • Mensagens, imprensa, redes, banco, contrato, agente, clínica e agenda, dentro do jogo.

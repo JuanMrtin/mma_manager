@@ -13,6 +13,11 @@ part of '../home_screen.dart';
 /// campamento y sin él (el jugador, diciembre de 2026: "que no cambie").
 const int kFotoDelEntreno = 2;
 
+extension _FotoDelEntreno on _HomeScreenState {
+  /// La del gimnasio; viviendo de otro deporte, una de ese deporte.
+  Object get _fotoDelEntreno => widget.manager.entrenando ? kFotoDelEntreno : widget.manager.deportePrincipal ?? kFotoDelEntreno;
+}
+
 extension _TabInicio on _HomeScreenState {
   Widget _tabInicio() {
     final m = widget.manager;
@@ -42,7 +47,7 @@ extension _TabInicio on _HomeScreenState {
               if (m.entrenando)
                 TutorialAncla(AnclaTutorial.tuEstado, margen: kMargenDeTarjeta, child: _cabeceraDelEntrenador())
               else ...[
-                _tiraPeleador(f),
+                _miDeporte == null ? _tiraPeleador(f) : _tiraDeTuDeporte(f, _miDeporte!),
                 TutorialAncla(AnclaTutorial.tuEstado, margen: kMargenDeTarjeta, child: _medidores()),
               ],
               if (TarjetaDelEquipo.hayAlgo(m))
@@ -53,6 +58,17 @@ extension _TabInicio on _HomeScreenState {
               if (m.currentLeagueOffer != null) TutorialAncla(AnclaTutorial.oferta, margen: kMargenDeTarjeta, child: _buildLeagueOfferCard()),
               if (_showMoneyAdCard) _buildMoneyAdCard(),
               if (m.currentOffer != null) _buildFightOfferCard(),
+              if (_miDeporte != null) ..._ofertasDeTuDeporte(),
+              if (_miDeporte != null && m.universo.oferta != null)
+                FilaLinea(
+                  key: const Key('verLaOferta'),
+                  titulo: 'La jaula te quiere',
+                  detalle: 'Hay un contrato encima de la mesa',
+                  icono: Icons.edit_document,
+                  color: AppColors.gold,
+                  margin: const EdgeInsets.only(bottom: AppSpace.sm),
+                  onTap: () => _abrirDeportes(pagina: PaginaDeDeportes.tuya),
+                ),
               if (m.pendingAgentOffer != null) _buildAgentOfferNotifCard(),
               if (m.pendingAgentRenewalOffer != null) _buildAgentRenewalNotifCard(),
               if (m.isInKots) _buildKotsBanner(),
@@ -96,6 +112,8 @@ extension _TabInicio on _HomeScreenState {
                     ),
                   ),
               ]
+              else if (m.viveDeOtroDeporte)
+                _loSiguienteDeTuDeporte()
               else if (m.fightsLeftOnContract <= 0 && m.currentLeagueOffer == null && !m.entrenando)
                 _notaEstado(Icons.work_off, 'Eres agente libre. Avanza días para recibir ofertas de ligas.'),
               if (m.entrenando) TutorialAncla(AnclaTutorial.semana, margen: const EdgeInsets.only(top: AppSpace.md), child: _tarjetaGimnasioDeLaSemana()),
@@ -523,7 +541,7 @@ extension _TabInicio on _HomeScreenState {
         scale: 0.985,
         onTap: () => _abrirPrepelea(),
         child: FightPoster(
-          tu: m.currentFighter,
+          tu: m.deporteDeLaNoche == null ? m.currentFighter : m.comoTePresentas(m.deporteDeLaNoche!),
           rival: s.opponent,
           cabecera: cabecera,
           pie: cuenta,
@@ -621,7 +639,7 @@ extension _TabInicio on _HomeScreenState {
       key: const Key('panelDeSparring'),
       etiqueta: 'De sparring',
       foto: Escena.entreno,
-      fotoClave: kFotoDelEntreno,
+      fotoClave: _fotoDelEntreno,
       fotoAlto: 46,
       icono: Icons.luggage,
       children: [
@@ -717,7 +735,9 @@ extension _TabInicio on _HomeScreenState {
                     '${kg(m.limiteDeLaPelea)}.'
                 : (pendiente
                     ? 'Queda algo por decidir en el pesaje.'
-                    : 'Pesaje hecho. En la jaula: tú ${kg(p.jaula)}; él, ${kg(p.rivalJaula)}.'),
+                    : m.scheduledFight!.boxeo
+                        ? 'Pesaje hecho. En el ring: tú ${kg(p.jaula)}; él, ${kg(p.rivalJaula)}.'
+                        : 'Pesaje hecho. En la jaula: tú ${kg(p.jaula)}; él, ${kg(p.rivalJaula)}.'),
             style: AppTheme.body(size: 13),
           ),
           const SizedBox(height: 12),
@@ -796,7 +816,7 @@ extension _TabInicio on _HomeScreenState {
         // La misma foto con campamento y sin él (kFotoDelEntreno), y baja: los
         // botones del día se ven sin deslizar.
         foto: Escena.entreno,
-        fotoClave: kFotoDelEntreno,
+        fotoClave: _fotoDelEntreno,
         fotoAlto: 46,
         icono: Icons.fitness_center,
         children: [
@@ -864,7 +884,7 @@ extension _TabInicio on _HomeScreenState {
           const SizedBox(height: 8),
           Row(children: [
             if (!sinElegir) ...[
-              Expanded(child: GhostButton(label: t('skipToFight'), icon: Icons.double_arrow, onPressed: _skipCampWeeks)),
+              Expanded(child: GhostButton(label: _miDeporte == null ? t('skipToFight') : 'Saltar al día', icon: Icons.double_arrow, onPressed: _skipCampWeeks)),
               const SizedBox(width: 8),
             ],
             Expanded(
@@ -895,7 +915,7 @@ extension _TabInicio on _HomeScreenState {
         // La misma foto con campamento y sin él (kFotoDelEntreno), y baja: los
         // botones del día se ven sin deslizar.
         foto: Escena.entreno,
-        fotoClave: kFotoDelEntreno,
+        fotoClave: _fotoDelEntreno,
         fotoAlto: 46,
         icono: Icons.fitness_center,
         children: [
@@ -928,7 +948,7 @@ extension _TabInicio on _HomeScreenState {
       // La misma foto con campamento y sin él (kFotoDelEntreno), y baja: los
       // botones del día se ven sin deslizar.
       foto: Escena.entreno,
-      fotoClave: kFotoDelEntreno,
+      fotoClave: _fotoDelEntreno,
       fotoAlto: 46,
       icono: Icons.fitness_center,
       children: [
@@ -1135,7 +1155,7 @@ extension _TabInicio on _HomeScreenState {
                 style: AppTheme.label(size: 9.5, color: AppColors.gold)),
             const SizedBox(height: 2),
             Tx(
-              siguiente == null ? 'Nada pendiente este año.' : textoDelObjetivo(siguiente),
+              siguiente == null ? 'Nada pendiente este año.' : textoDelObjetivo(siguiente, deporte: m.viveDeOtroDeporte),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTheme.body(size: 12.5, color: AppColors.text),
@@ -1241,6 +1261,7 @@ extension _TabInicio on _HomeScreenState {
   Future<void> _elegirPlan() async {
     final m = widget.manager;
     final LecturaDeLosRivales lectura = m.lecturaDeLosRivales;
+    final bool enOtro = m.scheduledFight?.deOtroDeporte ?? false;
     final Fighter? rival = m.scheduledFight?.opponent;
     if (rival == null) return;
     final PlanDePelea? elegido = await showModalBottomSheet<PlanDePelea>(
@@ -1256,7 +1277,7 @@ extension _TabInicio on _HomeScreenState {
             Tx('Ataca su punto débil con algo que tengas tú. Cambiar de plan empieza el trabajo de cero; '
                 'hacen falta ${kAvancesParaElPlan * 2} días para que cuente entero.',
                 style: AppTheme.body(size: 12, color: AppColors.muted)),
-            if (lectura.teTienenEstudiado && lectura.patron != null) ...[
+            if (!enOtro && lectura.teTienenEstudiado && lectura.patron != null) ...[
               const SizedBox(height: 8),
               Tx('Te esperan por ${nombreDelPatron(lectura.patron!)}: su campamento se ha preparado para eso. '
                   'Un plan que no esperan les pilla sin preparar.',
@@ -1269,7 +1290,7 @@ extension _TabInicio on _HomeScreenState {
                 LineaDeConsejo('${m.entrenadorPrincipal?.nombre ?? 'Tu esquina'} iría a esto: ${traducir(nombreDelPlan(p)).toLowerCase()}.'),
               ],
             const SizedBox(height: 10),
-            for (final p in PlanDePelea.values)
+            for (final p in enOtro ? kPlanesDePie : kPlanesDeJaula)
               OctaCard(
                 margin: const EdgeInsets.only(bottom: 8),
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
@@ -1281,7 +1302,7 @@ extension _TabInicio on _HomeScreenState {
                       child: Tx(nombreDelPlan(p),
                           style: AppTheme.body(size: 13.5, color: AppColors.text, weight: FontWeight.w700)),
                     ),
-                    if (lectura.teTienenEstudiado && lectura.patron != null)
+                    if (!enOtro && lectura.teTienenEstudiado && lectura.patron != null)
                       TagChip(planEsperado(p, lectura.patron!) ? 'Lo esperan' : 'Sorpresa',
                           color: planEsperado(p, lectura.patron!) ? AppColors.warning : AppColors.success),
                   ]),

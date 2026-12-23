@@ -183,6 +183,8 @@ extension QueFueDeCadaUno on Manager {
           return 'Este mes hace $n años que $otro te quitó el cinturón. Alguien ha vuelto a colgar el vídeo.';
         case TipoDeHecho.retirada when tuyo:
           return 'Este mes hace $n años que lo dejaste.';
+        case TipoDeHecho.honor when tuyo && h.datos['que'] == 'honor':
+          return h.datos['no'] == 1 ? 'Este mes hace $n años que dijiste que no a una medalla.' : 'Este mes hace $n años de un reconocimiento: ${h.datos['t']}.';
         case TipoDeHecho.honor when tuyo:
           return 'Este mes hace $n años que entraste en los Eternos.';
         default:

@@ -23,18 +23,22 @@ extension _TabPeleador on _HomeScreenState {
         _tarjetaFirma(f),
         _tarjetaEstudio(),
         _tarjetaNemesis(),
-        _tarjetaLegado(f),
-        _tarjetaTiron(f),
+        if (_miDeporte case final Deporte d?) _numerosDeTuDeporte(d) else ...[_tarjetaLegado(f), _tarjetaTiron(f)],
         if (widget.manager.hitos.isNotEmpty && !widget.manager.entrenando) _tarjetaHistoria(),
-        if (!widget.manager.entrenando && widget.manager.isProfessional) _tarjetaVida(),
-        _historial(f),
-        _estadisticasCarrera(f),
-        if (m.modoDeDeportes != Modo.apagado && m.isProfessional)
+        if (!widget.manager.entrenando && widget.manager.compiteDeVerdad) _tarjetaVida(),
+        if (_miDeporte case final Deporte d?) ...[
+          _historialDeTuDeporte(d),
+          if (f.history.isNotEmpty) _loDeLaJaula(f),
+        ] else ...[
+          _historial(f),
+          _estadisticasCarrera(f),
+        ],
+        if (m.modoDeDeportes != Modo.apagado && (m.isProfessional || m.viveDeOtroDeporte))
           Padding(
             padding: const EdgeInsets.only(top: AppSpace.sm),
             child: FilaLinea(
               key: const Key('entradaDeportes'),
-              titulo: 'Otros deportes',
+              titulo: _miDeporte == null ? 'Otros deportes' : 'Cambiar de deporte o ir a la jaula',
               detalle: m.deportesTocados.isEmpty
                   ? 'Boxeo, judo, lucha, jiu-jitsu… Fuera de la jaula también se pelea.'
                   : [for (final x in m.deportesTocados.take(3)) '${traducir(disciplina(x.deporte).nombre)} ${x.record}'].join('  ·  '),
@@ -363,9 +367,14 @@ extension _TabPeleador on _HomeScreenState {
         ]),
         const SizedBox(height: 10),
         Wrap(spacing: 6, runSpacing: 6, children: [
-          TagChip(f.rankString, color: skin.ink),
-          if (liga != null) TagChip(liga.siglas),
-          TagChip(nombrePeso(f.weightClass)),
+          if (_miDeporte case final Deporte d?) ...[
+            TagChip(disciplina(d).nombre, color: skin.ink, icono: iconoDeDeporte(d)),
+            TagChip(disciplina(d).nombreDeCategoria(disciplina(d).categoriaPara(f.weightClass))),
+          ] else ...[
+            TagChip(f.rankString, color: skin.ink),
+            if (liga != null) TagChip(liga.siglas),
+            TagChip(nombrePeso(f.weightClass)),
+          ],
           TagChip(widget.manager.paisDelJugador),
           TagChip('${f.age} años'),
           // El cuerpo (lib/realismo.dart): estatura, envergadura y guardia.
@@ -379,7 +388,7 @@ extension _TabPeleador on _HomeScreenState {
         const SizedBox(height: 6),
         MmaRadarChartWidget(
           accentColor: skin.ink,
-          stats: {
+          stats: _miDeporte != null ? _radarDeTuDeporte(f, _miDeporte!) : {
             'Golpeo': f.striking.toDouble(),
             'Lucha': f.grappling.toDouble(),
             'Sumisión': f.submissions.toDouble(),
@@ -402,14 +411,14 @@ extension _TabPeleador on _HomeScreenState {
         Row(children: [
           const Icon(Icons.favorite, size: 17, color: AppColors.chalk),
           const SizedBox(width: 8),
-          Expanded(child: Tx('FUERA DE LA JAULA', style: AppTheme.display(size: 18))),
+          Expanded(child: Tx(_miDeporte == null ? 'FUERA DE LA JAULA' : 'TU VIDA', style: AppTheme.display(size: 18))),
         ]),
         const SizedBox(height: 8),
         Tx(
           v.conPareja
               ? '${nombreDelEstado(v.estado)} con ${v.pareja}'
                   '${v.hijos > 0 ? '  ·  ${v.hijos} hijo${v.hijos == 1 ? '' : 's'}' : ''}'
-              : (v.hijos > 0 ? 'Sin pareja  ·  ${v.hijos} hijo${v.hijos == 1 ? '' : 's'}' : 'Sin pareja. Toda tu vida es la jaula.'),
+              : (v.hijos > 0 ? 'Sin pareja  ·  ${v.hijos} hijo${v.hijos == 1 ? '' : 's'}' : _miDeporte == null ? 'Sin pareja. Toda tu vida es la jaula.' : 'Sin pareja. Toda tu vida es competir.'),
           style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w600),
         ),
         if (v.bebeEnCamino > 0) ...[

@@ -17,9 +17,13 @@ import 'esquina.dart';
 import 'lesion_pelea.dart' show nombreDeLaLesion;
 import 'elegir_pupilo_screen.dart';
 import 'entrenador.dart';
+import 'guia_screen.dart';
 import 'huevos.dart';
 import 'judges.dart';
 import 'manager.dart';
+import 'disciplinas.dart';
+import 'deportes_screen.dart' show iconoDeDeporte;
+import 'vivir_del_deporte.dart';
 import 'home_screen.dart';
 import 'fighter_database.dart';
 import 'league.dart';
@@ -977,10 +981,21 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                     children: [
                       Row(children: [
                         // Tu cuenta en este móvil (lib/mi_perfil_screen.dart).
-                        ChipDeMiPerfil(alVolver: () {
-                          if (mounted) _checkSave();
-                        }),
-                        const Spacer(),
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: ChipDeMiPerfil(alVolver: () {
+                              if (mounted) _checkSave();
+                            }),
+                          ),
+                        ),
+                        // Todo explicado, sin tener que empezar (lib/guia_screen.dart).
+                        IconButton(
+                          key: const Key('guiaDelMenu'),
+                          tooltip: traducir('La guía'),
+                          onPressed: () => abrirLaGuia(context),
+                          icon: const Icon(Icons.menu_book, color: Colors.white, size: 24),
+                        ),
                         // Tus carreras terminadas (lib/salon_de_la_fama_screen.dart).
                         IconButton(
                           key: const Key('salonDelMenu'),
@@ -1143,6 +1158,9 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   String _weightClass  = weightClasses[3]; // Welterweight por defecto
   String _fightingStyle = 'balanced';      // balanced | striker | grappler | wrestler | bjj
   String _nationality  = 'España';
+
+  /// El deporte en el que empiezas; null, la jaula.
+  Deporte? _deporte;
   int    _age          = 23;
   /// Lo que mide, en centímetros sobre la media de su peso (ver realismo.dart).
   int    _difEstatura  = 0;
@@ -1335,15 +1353,20 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     setState(() { _stats[stat] = _stats[stat]! - 1; _statPoints++; });
   }
 
+  /// Fuera de la jaula el estilo ya lo pone el deporte.
+  static const int _paginaDeEstilo = 3;
+
   void _goNext() {
     if (_page == 1 && _nameCtrl.text.trim().isEmpty) {
       avisar(context, t('nameRequired'));
       _focoNombre.requestFocus();
       return;
     }
-    if (_page < 4) setState(() => _page++);
+    if (_page < 4) setState(() => _page += _deporte != null && _page + 1 == _paginaDeEstilo ? 2 : 1);
   }
-  void _goPrev() { if (_page > 0) setState(() => _page--); }
+  void _goPrev() {
+    if (_page > 0) setState(() => _page -= _deporte != null && _page - 1 == _paginaDeEstilo ? 2 : 1);
+  }
 
   void _volver() {
     if (_eligiendoModo) {
@@ -1524,7 +1547,9 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     manager
       ..opciones = _opciones
       ..aplicarLigas()
-      ..carreraNueva = true;
+      ..paisDelJugador = _nationality
+      ..deporteInicial = _deporte
+      ..carreraNueva = _deporte == null;
     _aplicarVentaja(manager);
     Navigator.pushReplacement(context,
         MaterialPageRoute(builder: (_) => HomeScreen(manager: manager)));
@@ -1736,6 +1761,24 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
           alElegir: () => setState(() {
             _eligiendoModo = false;
             _existente = false;
+            _deporte = null;
+            _age = _age.clamp(18, 30);
+            _page = 0;
+          }),
+        ),
+        _opcion(
+          key: const Key('modoDeporte'),
+          icono: Icons.sports_martial_arts,
+          titulo: 'Empezar en otro deporte',
+          foto: Escena.suelo,
+          fotoClave: 2,
+          detalle: 'Judo, boxeo, lucha, jiu-jitsu, muay thai… Vive de ello, llega a lo más alto o da el salto a la jaula cuando quieras.',
+          elegida: false,
+          alElegir: () => setState(() {
+            _eligiendoModo = false;
+            _existente = false;
+            _deporte = Deporte.judo;
+            _age = 16;
             _page = 0;
           }),
         ),
@@ -2306,6 +2349,9 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     );
   }
 
+  /// En la universidad se está cuatro años; en lo demás, se puede empezar tarde.
+  static int _edadMaximaEn(Deporte d) => d == Deporte.universitaria ? 20 : 30;
+
   // ── PÁGINA 1: Identidad ─────────────────────────────────────────────────
   Widget _buildPageIdentidad({Key? key}) {
     return ListView(
@@ -2322,8 +2368,28 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         _label('Usuario en redes'),
         _campoDeUsuario(),
         const SizedBox(height: 16),
+        if (_deporte case final d?) ...[
+          SelectorDeOpcion<Deporte>(
+            key: const Key('deporteDeSalida'),
+            etiqueta: 'Tu deporte',
+            icono: iconoDeDeporte(d),
+            valor: d,
+            opciones: Deporte.values,
+            titulo: (d) => disciplina(d).nombre,
+            detalle: (d) => 'Desde los ${edadMinimaEn(d)} años',
+            alElegir: (d) => setState(() {
+              _deporte = d;
+              _age = _age.clamp(edadMinimaEn(d), _edadMaximaEn(d));
+            }),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Tx(disciplina(d).reglas, style: AppTheme.body(size: 12.5, color: AppColors.silver)),
+          ),
+          const SizedBox(height: 16),
+        ],
         _label('Edad de debut'),
-        _edad(_age, 18, 30, (v) => _age = v),
+        _edad(_age, _deporte == null ? 18 : edadMinimaEn(_deporte!), _deporte == null ? 30 : _edadMaximaEn(_deporte!), (v) => _age = v),
         const SizedBox(height: 16),
         _desplegable(t('weightClass'), Icons.monitor_weight, _weightClass,
             {for (final wc in weightClasses) wc: nombrePeso(wc)}, (v) => setState(() => _weightClass = v)),
@@ -2749,9 +2815,15 @@ class FightScreen extends StatefulWidget {
     this.boxeo = false,
     this.minutosPorAsalto,
     this.guantes,
+    this.sinJueces = false,
     this.kick = false,
     this.momentosEnVideo = false,
+    this.deporte,
   });
+
+  /// Qué deporte se pelea esta noche, si no es MMA: de él salen las frases, las
+  /// faltas y el ring de los vídeos.
+  final Deporte? deporte;
 
   /// Los momentos grandes (una caída, una llave, un intercambio fuerte, el
   /// final) se ven primero en el resumen animado y después se cuentan. El
@@ -2778,6 +2850,9 @@ class FightScreen extends StatefulWidget {
   /// los suyos (lib/disciplinas.dart).
   final int? minutosPorAsalto;
   final double? guantes;
+
+  /// El lethwei de siempre: si nadie cae, empate.
+  final bool sinJueces;
 
   /// Con [boxeo], una noche de kickboxing: con patadas (`FightEngine.kick`).
   final bool kick;
@@ -2868,9 +2943,13 @@ class _FightScreenState extends State<FightScreen>
         asaltosAFavor: 0, aguante: widget.opponentFighter.currentStamina, quedan: engine.maxRounds);
     engine.aplicarConsejo(
         widget.opponentFighter, suyo, calidadDeEsquinaPorRango(widget.opponentFighter.rank), ladoA: false);
-    _fraseRival = fraseDelConsejo(suyo, _rngEsquina, boxeo: widget.boxeo && !widget.kick);
+    _fraseRival = fraseDelConsejo(suyo, _rngEsquina, deporte: _deporte);
     _consejoPendiente = true;
   }
+
+  /// Lo mismo, para lo que se dice; null si aún no ha habido asalto (o nadie
+  /// puntúa: en lethwei no se va por delante).
+  int? get _aFavor => engine.asaltos.isEmpty || engine.sinJueces ? null : _asaltosAFavor;
 
   /// Asaltos tuyos menos suyos, según lo que lee tu esquina.
   int get _asaltosAFavor {
@@ -2901,7 +2980,7 @@ class _FightScreenState extends State<FightScreen>
     setState(() {
       _consejoPendiente = false;
       playByPlay.insert(0, {
-        'text': '${traducir(quien)}: «${traducir(fraseDelConsejo(c, _rngEsquina, distintaDe: _fraseRival, boxeo: widget.boxeo && !widget.kick))}»'
+        'text': '${traducir(quien)}: «${traducir(fraseDelConsejo(c, _rngEsquina, distintaDe: _fraseRival, deporte: _deporte, aFavor: _aFavor))}»'
             '${haceCaso ? '' : '\n${widget.playerFighter.name} asiente, pero no escucha.'}',
         'isRound': false,
         'color': haceCaso ? AppTheme.skin.ink : AppColors.warning,
@@ -3022,6 +3101,7 @@ class _FightScreenState extends State<FightScreen>
   @override
   void initState() {
     super.initState();
+    ResumenAnimado.lugar = _lugar = LugarDelVideo.de(_deporte);
     _temblor = AnimationController(vsync: this, duration: AppMotion.slow);
     _fogonazo = AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
 
@@ -3037,10 +3117,12 @@ class _FightScreenState extends State<FightScreen>
       ..nerviosB = widget.nerviosB
       ..factorLesiones = widget.factorLesiones
       ..intensidad = widget.intensidad
+      ..deporte = _deporte
       ..boxeo = widget.boxeo
       ..kick = widget.kick
       ..minutosPropios = widget.minutosPorAsalto
-      ..guantesPropios = widget.guantes;
+      ..guantesPropios = widget.guantes
+      ..sinJueces = widget.sinJueces;
     sfx(Sfx.crowd, volumen: 0.5);
 
     final String? lugar = widget.lugar;
@@ -3110,7 +3192,7 @@ class _FightScreenState extends State<FightScreen>
     for (final TipoDeMomento tipo in _textoDelVideo.keys) {
       if (!mounted || engine.isFinished) return;
       if (widget.boxeo && tipo != TipoDeMomento.caida && tipo != TipoDeMomento.paliza &&
-          tipo != TipoDeMomento.intercambio && !(widget.kick && (tipo == TipoDeMomento.clinch || tipo == TipoDeMomento.patadas))) {
+          tipo != TipoDeMomento.intercambio && !(widget.kick && tipo == TipoDeMomento.patadas)) {
         continue;
       }
       await ResumenAnimado.tenerListo([_video(asalto, tipo, 1)], vivo: vivo, soloPunos: _soloPunos);
@@ -3132,11 +3214,15 @@ class _FightScreenState extends State<FightScreen>
     TipoDeMomento.derribos: 'Derribo',
   };
 
+  /// Dónde se ven los vídeos de esta pelea: la jaula o su ring.
+  LugarDelVideo _lugar = LugarDelVideo.jaula;
+
   static MomentoClave _video(int asalto, TipoDeMomento tipo, int tono) =>
       MomentoClave(asalto, _textoDelVideo[tipo]!, tono, tipo: tipo);
 
   @override
   void dispose() {
+    if (ResumenAnimado.lugar == _lugar) ResumenAnimado.lugar = LugarDelVideo.jaula;
     _autoTimer?.cancel();
     _rotuloTimer?.cancel();
     _gradaTimer?.cancel();
@@ -3530,7 +3616,7 @@ class _FightScreenState extends State<FightScreen>
             yo: widget.playerFighter.name,
             rival: widget.opponentFighter.name,
             arma: arma,
-            avance: _avanceDe(video.tipo),
+            avance: _avanceDe(video.tipo, enElRing: widget.boxeo),
             soloPunos: _soloPunos,
             // En automático, la pelea no espera a que se cierre.
             cerrarSolo: _autoModo > 0,
@@ -3558,6 +3644,9 @@ class _FightScreenState extends State<FightScreen>
   /// asaltos: antes (uno por asalto, sin derribos) 1,4-2 vídeos; ahora unos 3
   /// jugando a mano y 2,4-2,7 en automático. Una decisión no: se lee en las
   /// tarjetas.
+  /// El de la noche; null, MMA.
+  Deporte? get _deporte => widget.deporte ?? (widget.boxeo ? (widget.kick ? Deporte.kickboxing : Deporte.boxeo) : null);
+
   /// Boxeo (no kickboxing): en los vídeos, solo puños.
   bool get _soloPunos => widget.boxeo && !widget.kick;
 
@@ -3601,7 +3690,7 @@ class _FightScreenState extends State<FightScreen>
     // Se dan la vuelta en el suelo: arriba estaba uno y ahora el otro.
     final bool reversion = mma && suelo0 && suelo1 && foto.iniciativaA != engine.aHasInitiative;
     // En el clinch, uno conecta tres limpios o más que el otro.
-    final bool clinch = !(widget.boxeo && !widget.kick) &&
+    final bool clinch = mma &&
         (foto.estado == FightState.clinch || engine.currentState == FightState.clinch) &&
         dif.abs() >= 3;
     // Uno pega tres patadas bajas o más que el otro.
@@ -3646,7 +3735,7 @@ class _FightScreenState extends State<FightScreen>
   /// Lo que dice el vídeo mientras se ve: que algo gordo viene, no qué. Una
   /// caída y un KO empiezan igual, y una llave que se escapa y una que acaba,
   /// también.
-  static String _avanceDe(TipoDeMomento tipo) => switch (tipo) {
+  static String _avanceDe(TipoDeMomento tipo, {bool enElRing = false}) => switch (tipo) {
         TipoDeMomento.caida || TipoDeMomento.ko => '¡Se plantan en el centro y sueltan las manos!',
         TipoDeMomento.sumision || TipoDeMomento.sumisionFinal => '¡Van al suelo y alguien busca la llave!',
         TipoDeMomento.intercambio => '¡Se quedan en el centro y ninguno da un paso atrás!',
@@ -3654,7 +3743,7 @@ class _FightScreenState extends State<FightScreen>
         TipoDeMomento.clinch => '¡Se agarran contra la reja y saltan las rodillas!',
         TipoDeMomento.patadas => '¡Empiezan a castigarse las piernas!',
         TipoDeMomento.reversion => '¡En el suelo, alguien busca darle la vuelta!',
-        _ => '¡Intercambio salvaje contra la reja!',
+        _ => enElRing ? '¡Intercambio salvaje contra las cuerdas!' : '¡Intercambio salvaje contra la reja!',
       };
 
   /// Cuenta el minuto: la narración, el rótulo, el sonido. Con vídeo, al
@@ -3768,7 +3857,7 @@ class _FightScreenState extends State<FightScreen>
             widget.opponentFighter, suyo, calidadDeEsquinaPorRango(widget.opponentFighter.rank),
             ladoA: false);
         _consejoPendiente = true;
-        _fraseRival = fraseDelConsejo(suyo, _rngEsquina, boxeo: widget.boxeo && !widget.kick);
+        _fraseRival = fraseDelConsejo(suyo, _rngEsquina, deporte: _deporte, aFavor: _aFavor == null ? null : -_aFavor!);
         playByPlay.insert(0, {
           'text': '${traducir(widget.entrenadorRival == null ? 'Rincón rival' : 'Rincón de ${widget.entrenadorRival}')}: "${traducir(_fraseRival!)}"',
           'isRound': false,
@@ -3910,7 +3999,7 @@ class _FightScreenState extends State<FightScreen>
         _barra(cabeza, cabeza < 0.25 ? AppColors.danger : color, alto: 11, tuyo: tuyo),
         const SizedBox(height: 1),
         _barraMenor('CUERPO', salud[1] / 100, color, tuyo),
-        _barraMenor('PIERNAS', salud[2] / 100, color, tuyo),
+        if (!widget.boxeo || widget.kick) _barraMenor('PIERNAS', salud[2] / 100, color, tuyo),
         _barraMenor('CARDIO', salud[3] / 100, color, tuyo),
       ],
     );
@@ -4620,7 +4709,7 @@ class _FightScreenState extends State<FightScreen>
                   color: Colors.black.withValues(alpha: 0.55),
                   border: AppColors.gold.withValues(alpha: 0.45),
                   child: TaleOfTheTape(
-                      tu: tu, rival: rival, pesoTu: widget.pesos?.tu, pesoRival: widget.pesos?.rival),
+                      tu: tu, rival: rival, pesoTu: widget.pesos?.tu, pesoRival: widget.pesos?.rival, dePie: widget.boxeo),
                 ),
               ),
               const SizedBox(height: 12),

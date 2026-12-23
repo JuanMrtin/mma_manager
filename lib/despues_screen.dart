@@ -38,6 +38,7 @@ import 'sfx_service.dart';
 import 'theme/app_theme.dart';
 import 'traduccion/traducir.dart';
 import 'theme/marca.dart';
+import 'theme/sin_tiron.dart';
 import 'tutorial.dart';
 import 'widgets/anim.dart';
 import 'widgets/desplazar.dart';
@@ -46,6 +47,8 @@ import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/selector_de_rol.dart';
 import 'widgets/tutorial_ui.dart';
+import 'guia.dart';
+import 'guia_screen.dart';
 import 'historia_de_la_partida.dart';
 import 'vitrina_screen.dart';
 import 'widgets/tx.dart';
@@ -66,7 +69,7 @@ class DespuesScreen extends StatefulWidget {
   State<DespuesScreen> createState() => _DespuesScreenState();
 }
 
-class _DespuesScreenState extends State<DespuesScreen> {
+class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
   Manager get m => widget.manager;
   SegundaVida? get v => m.segundaVida;
 
@@ -262,6 +265,13 @@ class _DespuesScreenState extends State<DespuesScreen> {
           colors: const [Color(0xFFFFD76A), Color(0xFF8A4B00)],
           builder: (_) => VitrinaScreen(manager: m),
         ),
+      PhoneApp(
+        id: 'guia', label: 'Guía', icon: Icons.menu_book,
+        colors: const [Color(0xFFB4E26B), Color(0xFF5E9A1F)],
+        pantallaCompleta: true,
+        badge: () => m.guiaPorLeer.length,
+        builder: (_) => GuiaScreen(manager: m),
+      ),
       if (promo || agencia)
         PhoneApp(
           id: 'cuentas', label: 'Cuentas', icon: Icons.receipt_long,
@@ -317,7 +327,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
       setState(() {
         if (_rol != Rol.resumen && !rolesDe(m).contains(_rol)) _rol = Rol.resumen;
       });
-      _guardar();
+      guardarAlAcabarDeCerrar(_guardar);
     });
   }
 
@@ -444,7 +454,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
                 .push(MaterialPageRoute(builder: (_) => TiendaScreen(manager: m, alUsar: () => setState(() {}))))
                 .then((_) {
               if (mounted) setState(() {});
-              _guardar();
+              guardarAlAcabarDeCerrar(_guardar);
             }),
           ),
           IconButton(
@@ -458,7 +468,7 @@ class _DespuesScreenState extends State<DespuesScreen> {
                     builder: (_) => SettingsScreen(partida: widget.manager, alCambiarIdioma: () => setState(() {}), alSalirAlMenu: _guardar)))
                 .then((_) {
               if (mounted) setState(() {});
-              _guardar();
+              guardarAlAcabarDeCerrar(_guardar);
             }),
           ),
           IconButton(

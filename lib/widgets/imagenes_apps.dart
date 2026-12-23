@@ -9,6 +9,7 @@
 // imágenes se decodifican al tamaño en que se enseñan (`cacheWidth`).
 import 'package:flutter/material.dart';
 
+import '../disciplinas.dart' show Deporte;
 import 'imagenes_cuentas.dart';
 import 'recortes_datos.dart';
 
@@ -32,7 +33,11 @@ int _hash(String s) {
 
 /// La foto de [escena] que le toca a [clave] (un nombre o una semilla). Si de
 /// esa escena no hay ninguna, otra que se le parezca.
+///
+/// Si [clave] es un deporte (lib/disciplinas.dart), una foto de ese deporte y
+/// no la escena: en judo no puede salir una jaula.
 String rutaDeEscena(Escena escena, Object clave) {
+  if (clave is Deporte) return rutaDeDeporte(clave);
   Escena e = escena;
   if (cuantasDe(e.name) == 0) {
     e = const [Escena.guardia, Escena.pabellon, Escena.celebra].firstWhere((x) => cuantasDe(x.name) > 0, orElse: () => e);
@@ -40,6 +45,28 @@ String rutaDeEscena(Escena escena, Object clave) {
   final int n = cuantasDe(e.name);
   final int h = clave is int ? clave.abs() : _hash('$clave');
   return '$_kCarpeta/escena_${e.name}_${n == 0 ? 0 : h % n}.webp';
+}
+
+/// A quién se parece cada uno, si de él no hubiera ninguna buena.
+Deporte? _parecidoA(Deporte d) => switch (d) {
+      Deporte.greco || Deporte.universitaria => Deporte.libre,
+      Deporte.combatSambo => Deporte.sambo,
+      Deporte.soloSumision || Deporte.combateDeSuelo => Deporte.sinGi,
+      Deporte.boxeoAmateur => Deporte.boxeo,
+      Deporte.fullContact => Deporte.kickboxing,
+      Deporte.muayAmateur => Deporte.muayThai,
+      Deporte.lethwei => Deporte.sinGuantes,
+      _ => null,
+    };
+
+/// La foto de un deporte. [cual] elige entre las suyas.
+String rutaDeDeporte(Deporte d, [int cual = 0]) {
+  final int n = cuantasDe('dep_${d.name}');
+  if (n > 0) return '$_kCarpeta/dep_${d.name}_${cual.abs() % n}.webp';
+  final Deporte? otro = _parecidoA(d);
+  if (otro != null) return rutaDeDeporte(otro, cual);
+  // Un pabellón, que vale para todos.
+  return rutaDeEscena(Escena.pabellon, d.name);
 }
 
 /// Nombres de mujer que no acaban en a.
