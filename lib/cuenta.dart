@@ -699,6 +699,10 @@ String codigoFormateado(String codigo) =>
 /// no lo lee: el amigo escribe el código.
 const String kFichaDelJuego = 'https://play.google.com/store/apps/details?id=com.bestar.mma';
 
+/// En un iPhone no se habla de la tienda de Android (norma 2.3.10 de la App
+/// Store): se comparte el código, sin el enlace.
+bool get enIos => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+
 String enlaceDeInvitacion(String codigo) => '$kFichaDelJuego&referrer=${Uri.encodeQueryComponent('inv=$codigo')}';
 
 /// El código de invitación que haya en un texto: el código a secas, un
@@ -707,7 +711,8 @@ String? leerCodigoDeInvitacion(String texto) {
   final PerfilPublico? p = leerPerfil(texto);
   if (p != null) return codigoValido(p.codigo) ? p.codigo : null;
   final String claro = _sinEscapar(texto);
-  final Match? m = RegExp(r'inv=([A-Za-z0-9-]{7,9})').firstMatch(claro);
+  // O el mensaje entero, con el código escrito dentro (ABC-DEFG).
+  final Match? m = RegExp(r'inv=([A-Za-z0-9-]{7,9})').firstMatch(claro) ?? RegExp(r'\b([A-Z0-9]{3}-[A-Z0-9]{4})\b').firstMatch(claro);
   final String c = normalizarCodigo(m != null ? m.group(1)! : claro);
   return codigoValido(c) ? c : null;
 }
@@ -838,7 +843,8 @@ String codificarPerfil(PerfilPublico p) {
 /// Lo que lleva el QR del perfil: la ficha del juego en Google Play con el
 /// perfil dentro. Quien no tiene el juego llega a la ficha; quien lo tiene lo
 /// escanea desde Mi perfil.
-String qrDelPerfil(PerfilPublico p) => '$kFichaDelJuego&referrer=${Uri.encodeQueryComponent(codificarPerfil(p))}';
+String qrDelPerfil(PerfilPublico p) =>
+    enIos ? codificarPerfil(p) : '$kFichaDelJuego&referrer=${Uri.encodeQueryComponent(codificarPerfil(p))}';
 
 /// El perfil que haya en un texto (el código, un enlace o lo que lee el
 /// escáner). null si no hay ninguno o la suma no cuadra.

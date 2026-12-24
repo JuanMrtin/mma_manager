@@ -51,8 +51,13 @@ bool get hayEscaner =>
 /// La hoja de compartir del sistema. Si no se puede (un escritorio sin
 /// ella), el texto va al portapapeles.
 Future<void> _compartir(BuildContext context, String texto, {required String asunto}) async {
+  // En un iPad la hoja sale de un punto de la pantalla: sin él, no se abre.
+  final RenderObject? caja = context.findRenderObject();
+  final Rect? origen = caja is RenderBox && caja.hasSize && !caja.size.isEmpty
+      ? Rect.fromCenter(center: caja.localToGlobal(caja.size.center(Offset.zero)), width: 1, height: 1)
+      : null;
   try {
-    await SharePlus.instance.share(ShareParams(text: texto, subject: asunto));
+    await SharePlus.instance.share(ShareParams(text: texto, subject: asunto, sharePositionOrigin: origen));
   } catch (e, st) {
     CrashLog.record(e, st, source: 'compartir');
     await Clipboard.setData(ClipboardData(text: texto));
@@ -61,8 +66,9 @@ Future<void> _compartir(BuildContext context, String texto, {required String asu
 }
 
 /// Lo que se dice al compartir la invitación.
-String textoDeInvitacion(String codigo) => traducir(
-    '¡Juega a BeStar MMA conmigo! Canjea mi código ${codigoFormateado(codigo)} en Mi perfil y empezarás con ventaja: ${enlaceDeInvitacion(codigo)}');
+String textoDeInvitacion(String codigo) => traducir(enIos
+    ? '¡Juega a BeStar MMA conmigo! Canjea mi código ${codigoFormateado(codigo)} en Mi perfil y empezarás con ventaja.'
+    : '¡Juega a BeStar MMA conmigo! Canjea mi código ${codigoFormateado(codigo)} en Mi perfil y empezarás con ventaja: ${enlaceDeInvitacion(codigo)}');
 
 /// Lo que se dice al compartir el perfil.
 String textoDelPerfil(PerfilPublico p) => traducir(
@@ -268,7 +274,9 @@ class _InvitarScreenState extends State<InvitarScreen> with _ConLaCuenta {
                   const SizedBox(height: 16),
                   TarjetaDelQr(perfil: e.perfilPublico(Cuenta.hoy)),
                   const SizedBox(height: 8),
-                  Tx('Si tu amigo no tiene el juego, este QR le lleva a Google Play. Si ya lo tiene, que lo escanee desde Mi perfil, Comparar.',
+                  Tx(enIos
+                      ? 'Que tu amigo lo escanee desde Mi perfil, Comparar.'
+                      : 'Si tu amigo no tiene el juego, este QR le lleva a Google Play. Si ya lo tiene, que lo escanee desde Mi perfil, Comparar.',
                       textAlign: TextAlign.center, style: AppTheme.body(size: 12, color: AppColors.silver, height: 1.35)),
                   const SizedBox(height: 16),
                   _recompensas(e),

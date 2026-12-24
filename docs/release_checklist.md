@@ -132,8 +132,12 @@ El juego sale con los nombres retocados. Los reales van en `paquetes/nombres_rea
 - [ ] Subir `version` en `pubspec.yaml` (el número tras el `+` tiene que crecer siempre).
 - [ ] Jugar un rato el build de release en el emulador: una pelea, el resultado y el móvil.
 
-## 9. iOS (preparado, sin compilar)
-- [x] Paquete `com.bestar.mma`, nombre, icono, ID de AdMob (`ios/Runner/Info.plist` y `AdIds`), texto de
-      seguimiento y la declaración de cifrado.
-- [ ] Un Mac (o compilación en la nube) y cuenta de desarrollador de Apple. Nada de iOS se ha compilado ni
-      probado. Antes de enviarlo: la lista completa de SKAdNetwork de Google, y el mensaje IDFA en AdMob.
+## 9. iOS (publicado; esto es para actualizar)
+- Paquete `com.bestar.mma`. Desde el 28-4-2026 Apple pide **Xcode 26** o posterior; mínimo iOS 13.
+- [x] Lista completa de SKAdNetwork de Google (50), y nada de Google Play en pantalla en un iPhone (`enIos` en
+      `lib/cuenta.dart`, `test/iphone_test.dart`).
+- En el Mac: `git pull`, `flutter clean`, `flutter pub get`, `cd ios`, `pod install --repo-update`, `cd ..`,
+  `flutter build ipa --release`; se sube con Transporter o desde Xcode, Organizer.
+- El número tras el `+` tiene que ser mayor que el último subido a App Store Connect.
+- Capturas: `docs/store/capturas_ios/<idioma>/iphone_6_9` (1290 x 2796), `iphone` e `ipad`.
+- [ ] El mensaje IDFA en AdMob.

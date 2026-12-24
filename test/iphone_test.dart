@@ -1,0 +1,31 @@
+// Lo que la App Store rechaza (norma 2.3.10): en un iPhone no se habla de la
+// tienda de Android, y la hoja de compartir necesita de dónde salir en un iPad.
+import 'dart:io';
+import 'dart:math';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/amigos_screen.dart';
+import 'package:mma_manager/cuenta.dart';
+
+void main() {
+  tearDown(() => debugDefaultTargetPlatformOverride = null);
+
+  test('en un iPhone, invitar y el QR no llevan a Google Play', () {
+    final e = EstadoDeCuenta.nueva(20261224, Random(4));
+    final p = e.perfilPublico(Cuenta.hoy);
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    expect(textoDeInvitacion(e.codigo), contains('play.google.com'));
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    for (final t in [textoDeInvitacion(e.codigo), qrDelPerfil(p), textoDelPerfil(p)]) {
+      expect(t.toLowerCase(), isNot(contains('google')), reason: t);
+    }
+    expect(leerPerfil(qrDelPerfil(p))?.codigo, p.codigo);
+    expect(leerCodigoDeInvitacion(textoDeInvitacion(e.codigo)), e.codigo);
+  });
+
+  test('los anuncios de iPhone llevan la lista de redes de Google', () {
+    final s = File('ios/Runner/Info.plist').readAsStringSync();
+    expect('SKAdNetworkIdentifier'.allMatches(s).length, 50);
+  });
+}
