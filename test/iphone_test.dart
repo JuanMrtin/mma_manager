@@ -24,8 +24,12 @@ void main() {
     expect(leerCodigoDeInvitacion(textoDeInvitacion(e.codigo)), e.codigo);
   });
 
-  test('los anuncios de iPhone llevan la lista de redes de Google', () {
+  test('los anuncios de iPhone llevan las redes de Google, AppLovin, Unity y Pangle', () {
     final s = File('ios/Runner/Info.plist').readAsStringSync();
-    expect('SKAdNetworkIdentifier'.allMatches(s).length, 50);
+    final List<String> l = [for (final m in RegExp(r'<string>([a-z0-9]{10})\.skadnetwork</string>').allMatches(s)) m[1]!];
+    expect(l.length, 157);
+    expect(l.toSet().length, l.length, reason: 'ninguno repetido');
+    // Google, Unity y los que pide Pangle en su guía.
+    expect(l, containsAll(['cstr6suwn9', '4dzt52r2t5', '22mmun2rn5', '238da6jt44', 'dbu4b84rxf', '5tjdwbrq8w']));
   });
 }

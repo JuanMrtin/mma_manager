@@ -67,6 +67,8 @@ import 'widgets/sfx_hooks.dart';
 import 'anuncios.dart';
 import 'arranque.dart';
 import 'compras.dart';
+import 'config_anuncios.dart';
+import 'consentimiento_redes.dart';
 import 'cuenta.dart';
 import 'mi_perfil_screen.dart';
 import 'tienda_screen.dart';
@@ -78,25 +80,10 @@ import 'realismo_screen.dart';
 // ═══════════════════════════════════════════════════════════════════════════
 // SISTEMA DE ANUNCIOS (AdMob)
 //
-// Dos bloques por sistema: uno recompensado y uno intersticial. El ID de la
-// aplicación (el que lleva "~") va, en Android, en android/app/build.gradle.kts;
-// en iOS, en ios/Runner/Info.plist. En depuración se usan los de prueba de
-// Google.
+// Dos bloques por sistema: uno recompensado y uno intersticial. Los ID están en
+// lib/config_anuncios.dart. Además de AdMob compiten AppLovin, Unity Ads y Pangle
+// (mediación): se configura en el panel de AdMob, no aquí.
 // ═══════════════════════════════════════════════════════════════════════════
-class AdIds {
-  static const String _recompensado = 'ca-app-pub-1268808441017292/4841902054';
-  static const String _intersticial = 'ca-app-pub-1268808441017292/2407310406';
-  static const String _recompensadoIos = 'ca-app-pub-1268808441017292/6342685987';
-  static const String _intersticialIos = 'ca-app-pub-1268808441017292/8675663296';
-
-  static String get recompensado => Platform.isIOS
-      ? (kDebugMode ? 'ca-app-pub-3940256099942544/1712485313' : _recompensadoIos)
-      : (kDebugMode ? 'ca-app-pub-3940256099942544/5224354917' : _recompensado);
-
-  static String get intersticial => Platform.isIOS
-      ? (kDebugMode ? 'ca-app-pub-3940256099942544/4411468910' : _intersticialIos)
-      : (kDebugMode ? 'ca-app-pub-3940256099942544/1033173712' : _intersticial);
-}
 
 // ── Servicio de anuncios ──────────────────────────────────────────────────
 class AdService {
@@ -162,6 +149,10 @@ class AdService {
         _rastro('sin permiso para pedir: ${await ConsentInformation.instance.getConsentStatus()}');
         return;
       }
+      // Las redes de la mediación arrancan con `initialize`: lo que ha contestado
+      // el jugador, antes.
+      await pasarConsentimientoALasRedes();
+      if (_initialized) return;
       _initialized = true;
       await MobileAds.instance.initialize();
     } catch (_) {
@@ -228,7 +219,11 @@ class AdService {
 
   static Future<void> abrirOpcionesPrivacidad() async {
     try {
-      await ConsentForm.showPrivacyOptionsForm((_) => _arrancarSiSePuede());
+      await ConsentForm.showPrivacyOptionsForm((_) async {
+        // Ya en marcha, si cambia de idea hay que volver a decírselo a las redes.
+        if (_initialized) await pasarConsentimientoALasRedes();
+        await _arrancarSiSePuede();
+      });
     } catch (_) {}
   }
 

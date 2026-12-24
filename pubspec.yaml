@@ -11,9 +11,14 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
-  shared_preferences: ^2.3.0
+  shared_preferences: ^2.5.5
+  shared_preferences_android: ^2.4.23
   app_tracking_transparency: ^2.0.7
-  google_mobile_ads: ^5.1.0
+  google_mobile_ads: ^9.3.0
+  # Mediación de AdMob: qué red paga más lo decide el panel, no el código.
+  gma_mediation_applovin: ^2.7.1
+  gma_mediation_unity: ^1.13.0
+  gma_mediation_pangle: ^4.4.0
   http: ^1.6.0
   audioplayers: ^6.7.1
   lottie: ^3.6.1

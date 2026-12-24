@@ -252,8 +252,12 @@ son imágenes ya hechas (`_cabezas`): un trazado suelto por hebra era lo que hac
 
 ## 5. SISTEMA DE ANUNCIOS (main.dart)
 
-`AdService` usa AdMob real con los **ID de prueba** de Google. Para publicar hay
-que poner los propios: ver `docs/release_checklist.md`.
+`AdService` usa AdMob con mediación de AppLovin, Unity Ads y Pangle (diciembre de 2026). Los ID de los
+bloques, en `lib/config_anuncios.dart` (fuera de lo publicado, los de prueba de Google); el de la aplicación, en
+Gradle y en `Info.plist`. Las redes y sus claves se ponen en el panel de AdMob, nunca en el código. Lo que cada
+red puede hacer con los datos sale de `lib/consentimiento_redes.dart`, que lee la respuesta real del formulario
+de Google, y se pasa antes de `initialize`: **nunca un `true` a mano, y `canRequestAds` no vale para eso.** Los
+cuatro paquetes se suben de versión a la vez.
 
 ```dart
 AdService.initialize()   // tras runApp: consentimiento UMP y carga

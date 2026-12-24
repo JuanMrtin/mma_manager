@@ -5,7 +5,7 @@ puedes hacer tú (cuentas, claves, capturas) y el APK/AAB, que se construye al f
 
 ## 1. Ya hecho en el código
 - [x] `applicationId` y `namespace` **`com.bestar.mma`** (no se puede cambiar una vez publicada).
-- [x] Versión `1.1.0+14` en `pubspec.yaml` (nombre 1.1.0, código 14); novedades para pegar, en `docs/novedades_1.1.0.md`. Súbela en cada envío a la tienda.
+- [x] Versión `1.1.0+15` en `pubspec.yaml` (nombre 1.1.0, código 15); novedades para pegar, en `docs/novedades_1.1.0.md`. Súbela en cada envío a la tienda.
 - [x] Firma de release leída de `android/key.properties` (plantilla: `android/key.properties.example`).
       `key.properties` y los `.jks` están en `android/.gitignore`. **El AAB no se construye sin la clave
       buena**: falla con un aviso en vez de firmarse con la de depuración. El APK de pruebas sí.
@@ -40,13 +40,29 @@ puedes hacer tú (cuentas, claves, capturas) y el APK/AAB, que se construye al f
 - [x] Crea la app (Android, "BeStar MMA") y **dos** bloques: uno **Intersticial** y uno **Recompensado**.
       Nada más: no hay banners, nativos ni de inicio de aplicación.
 - [x] El ID de la aplicación (con `~`), en `android/app/build.gradle.kts` (`admobDeLaApp`).
-- [x] Los de los dos bloques (con `/`), en `lib/main.dart`, clase `AdIds`. En depuración, y mientras estén
-      vacíos, se usan los de prueba. Sin los tres, el AAB no se construye.
+- [x] Los de los dos bloques (con `/`), en `lib/config_anuncios.dart`. En depuración y en las versiones
+      de medida se usan los de prueba. Sin el de la aplicación, el AAB no se construye.
 - [x] AdMob → Privacidad y mensajes → Normativa europea: el mensaje está publicado (comprobado el 8-12-2026
       en el emulador haciendo como si fuera la UE: sale el formulario con "Consentir / No consentir").
 - [ ] `docs/privacidad/app-ads.txt` en la raíz del dominio que pongas como web del desarrollador en Play Console.
 - [ ] Con los ID reales no pulses tus propios anuncios (en el emulador siempre salen los de prueba; en tu
       móvil, añádelo como dispositivo de prueba en AdMob).
+
+### Mediación: AppLovin, Unity Ads y Pangle (24 de diciembre de 2026)
+El código ya está (`gma_mediation_*`, `lib/consentimiento_redes.dart`); sin lo de abajo solo sirve AdMob.
+Probado en el emulador con la versión de publicación: abre, el "sí" y el "no" del formulario llegan a AppLovin
+y a Unity, y el recompensado se ve y da el premio. No se ha visto un anuncio de las tres redes (faltan las
+cuentas) ni se ha compilado en iOS.
+- [ ] Cuenta y app (Android y iOS) en AppLovin, Unity Ads y Pangle. Datos que pide AdMob: AppLovin, SDK Key;
+      Unity, Game ID y Placement ID; Pangle, App ID y Ad Placement ID. Elegir "bidding" en todas.
+- [ ] AdMob → Mediación → Crear grupo: uno por formato y sistema (cuatro), con las tres redes en pujas.
+- [ ] AdMob → Privacidad y mensajes: que estén "AppLovin Corp.", "Unity Ads" y "Pangle DSP" en los socios de
+      anuncios, en Europa y en Estados Unidos.
+- [ ] Las líneas de `app-ads.txt` que dé cada red, detrás de la de Google.
+- [ ] Subir `docs/privacidad/index.html` a la web: ya nombra a las tres redes.
+- [ ] Seguridad de los datos y Privacidad de la app (sección 6).
+- [ ] Probar cada red con el inspector de anuncios de AdMob, en un móvil puesto como dispositivo de prueba.
+- AppLovin y Pangle no admiten menores: el público declarado, 13 años o más.
 
 ### Si los anuncios no dan dinero (8 de diciembre de 2026)
 En el panel salían 283 solicitudes, 74% de respuesta y **0 impresiones**, y en el móvil "no hay anuncios
@@ -93,6 +109,9 @@ En un móvil de verdad, lo que suele faltar en una app nueva:
 - Datos que recoge y comparte AdMob (según su guía): **ubicación aproximada** (por la IP), **interacciones con la
   app**, **diagnóstico** y **registros de fallos**, e **ID de dispositivo**. Finalidades: publicidad,
   analíticas, y prevención del fraude y seguridad. No efímeros.
+- Con la mediación, además (guía de Unity Ads): **historial de compras**, **ID de usuario** y **otra actividad
+  en la app**, para publicidad y analíticas. AppLovin y Pangle no tenían su guía a la vista (24-12-2026):
+  comprobarlo en su panel antes de declarar.
 - Cifrado en tránsito: sí.
 - La partida es local: se borra en Ajustes o desinstalando. No hay cuenta ni servidor propio.
 - No se recogen: nombre, correo, ubicación precisa, contactos, fotos ni datos de pago (los gestiona Google Play).

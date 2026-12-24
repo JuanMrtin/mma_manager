@@ -2,6 +2,8 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+        // Pangle (mediación de AdMob) no está en los de arriba.
+        maven { url = uri("https://artifact.bytedance.com/repository/pangle/") }
     }
 }
 
