@@ -9,6 +9,7 @@ import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/home_screen.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
+import 'package:mma_manager/tutorial.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/widgets/desplazar.dart';
 import 'package:mma_manager/widgets/kit.dart';
@@ -64,6 +65,8 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await AppPrefs.cargar();
     await AppPrefs.setTutorialVisto(true);
+    // Ni lo que se explica la primera vez que se abre cada pestaña.
+    Tutorial.instancia.saltar();
   });
 
   testWidgets('el Inicio sube solo cuando llega algo que decidir, y lleva a él', (t) async {

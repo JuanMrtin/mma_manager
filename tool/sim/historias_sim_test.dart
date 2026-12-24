@@ -17,6 +17,7 @@ import 'package:mma_manager/consecuencias.dart';
 import 'package:mma_manager/de_sparring.dart';
 import 'package:mma_manager/historias.dart';
 import 'package:mma_manager/tu_gente.dart';
+import 'package:mma_manager/vida.dart';
 
 const _peso = 'Lightweight (155 lbs)';
 
@@ -116,9 +117,18 @@ void main() {
       final Set<Historia> vistas = {};
       Map<Historia, String> antes = {};
       double ritmo = 0;
+      // En qué año de carrera pasa cada cosa de tu vida.
+      final Map<String, int> vivido = {};
+      final Set<String> exs = {};
       int pasos = 0;
       for (int paso = 0; paso < 6000 && !m.isRetired && m.year < inicio + anos; paso++) {
         ritmo += m.ritmoDeMejora;
+        void ya(String que, bool si) => si ? vivido.putIfAbsent(que, () => m.year - inicio + 1) : null;
+        ya('pareja', m.vida.estado.index >= EstadoSentimental.pareja.index);
+        ya('boda', m.vida.estado == EstadoSentimental.casado);
+        ya('hijo', m.vida.hijos > 0);
+        ya('manutención', m.vida.manutencion > 0);
+        if (m.vida.ex.isNotEmpty) exs.add(m.vida.ex);
         pasos++;
         for (final h in m.historias.abiertas) {
           if (vistas.add(h)) tipos[h.tipo] = tipos[h.tipo]! + 1;
@@ -167,7 +177,7 @@ void main() {
       }
       final f = m.currentFighter;
       niveles.add('${f.age} años ${((f.striking + f.grappling + f.submissions + f.takedownDefense + f.fightIq) / 5).toStringAsFixed(1)}'
-          ' (techo ${f.potentialCap}, movido ${[for (final t in m.consecuencias.techo) t.cuanto]}; ritmo medio ${(ritmo / pasos).toStringAsFixed(3)}; cerrados ${m.consecuencias.cerrados.length}); cariño ${m.carinoQueDejas}, títulos ${f.titleWins}: ${m.loQueQuedaDeTi}');
+          ' (techo ${f.potentialCap}, movido ${[for (final t in m.consecuencias.techo) t.cuanto]}; ritmo medio ${(ritmo / pasos).toStringAsFixed(3)}; cerrados ${m.consecuencias.cerrados.length}); cariño ${m.carinoQueDejas}, títulos ${f.titleWins}: ${m.loQueQuedaDeTi}\n  VIDA (año en que pasa): $vivido; rupturas ${exs.length}; hijos ${m.vida.hijos}; confianza ${m.vida.confianza}; ${nombreDelEstado(m.vida.estado)}');
     }
     sembrarAzar(null);
     // ignore: avoid_print

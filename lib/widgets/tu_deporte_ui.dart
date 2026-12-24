@@ -9,6 +9,7 @@ import '../carrera_deportes.dart';
 import '../deportes_de_la_partida.dart';
 import '../deportes_screen.dart' show iconoDeDeporte;
 import '../disciplinas.dart';
+import '../familias.dart';
 import '../fighter.dart' show kSubSkillNames;
 import '../manager.dart';
 import '../permisos.dart';
@@ -176,7 +177,10 @@ class PanelDeQueVives extends StatelessWidget {
   final void Function(String Function() que, IconData icono) alHacer;
   final Future<void> Function(String titulo, String texto, String si, String Function() que, {bool peligro}) alPreguntar;
   final VoidCallback alCambiar;
-  const PanelDeQueVives({super.key, required this.m, required this.alHacer, required this.alPreguntar, required this.alCambiar});
+
+  /// Ver dónde se compite en otra modalidad de lo tuyo.
+  final void Function(Deporte) alCompetir;
+  const PanelDeQueVives({super.key, required this.m, required this.alHacer, required this.alPreguntar, required this.alCambiar, required this.alCompetir});
 
   @override
   Widget build(BuildContext context) {
@@ -196,6 +200,7 @@ class PanelDeQueVives extends StatelessWidget {
         ],
       ]),
       if (m.universo.oferta != null) MesaDelCambio(m: m, alHacer: alHacer, alPreguntar: alPreguntar),
+      if (m.tusOtrasModalidades.isNotEmpty) ModalidadesDeTuDeporte(m: m, alHacer: alHacer, alPreguntar: alPreguntar, alCompetir: alCompetir),
       if (!m.esMenor)
         PanelCard(key: const Key('laJaulaDesdeFuera'), etiqueta: 'La jaula', icono: Icons.sports_mma, foto: Escena.guardia, fotoClave: 'desdeFuera', children: [
           Tx(m.comoTeVenDesdeLaJaula, style: AppTheme.body(size: 13.5, weight: FontWeight.w600)),
@@ -240,6 +245,54 @@ class PanelDeQueVives extends StatelessWidget {
         ]),
     ]);
   }
+}
+
+/// Las demás modalidades de tu academia: competir también ahí o pasarte, sin
+/// empezar de cero (lib/familias.dart).
+class ModalidadesDeTuDeporte extends StatelessWidget {
+  final Manager m;
+  final void Function(String Function() que, IconData icono) alHacer;
+  final Future<void> Function(String titulo, String texto, String si, String Function() que, {bool peligro}) alPreguntar;
+  final void Function(Deporte) alCompetir;
+  const ModalidadesDeTuDeporte({super.key, required this.m, required this.alHacer, required this.alPreguntar, required this.alCompetir});
+
+  @override
+  Widget build(BuildContext context) => PanelCard(key: const Key('modalidadesDeTuDeporte'), etiqueta: 'En tu misma academia', icono: Icons.groups, children: [
+        _nota('Se entrena con la misma gente y a la misma hora. Puedes competir en todas a la vez.', arriba: 0),
+        for (final d in m.tusOtrasModalidades) ...[
+          const Divider(height: 18, color: AppColors.border),
+          Tx(modalidadDe(d).nombre, style: AppTheme.display(size: 16)),
+          _nota(modalidadDe(d).que, arriba: 2),
+          const SizedBox(height: 8),
+          Row(children: [
+            Expanded(
+              child: GhostButton(
+                key: Key('tambien_${d.name}'),
+                label: 'Competir',
+                icon: Icons.travel_explore,
+                height: 42,
+                onPressed: () {
+                  if (m.fichaDe(d).hecho < llegadaALaHermana(m.deportePrincipal!, d, m.fichaDe(m.deportePrincipal!).hecho)) alHacer(() => m.competirTambienEn(d), Icons.groups);
+                  alCompetir(d);
+                },
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: GhostButton(
+                key: Key('pasarte_${d.name}'),
+                label: 'Que sea lo tuyo',
+                icon: Icons.swap_horiz,
+                height: 42,
+                onPressed: m.trabaParaVivirDe(d) != null
+                    ? null
+                    : () => alPreguntar('¿Que lo tuyo sea ${disciplina(d).nombre.toLowerCase()}?', 'Las ofertas que lleguen solas serán de esto. En lo de ahora puedes seguir compitiendo, y se puede volver.', 'ES LO MÍO', () => m.vivirDe(d)),
+              ),
+            ),
+          ]),
+          if (m.trabaParaVivirDe(d) case final String t) _nota(t, color: AppColors.muted),
+        ],
+      ]);
 }
 
 /// La oferta de la jaula, punto por punto.

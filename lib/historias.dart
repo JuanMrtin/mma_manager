@@ -254,7 +254,47 @@ enum TipoDeHistoria {
   alumnoDeAlli.oficio(cada: kUnaVez),
 
   /// La que te escribiste al empezar.
-  laCartaAbierta.oficio(cada: kUnaVez);
+  laCartaAbierta.oficio(cada: kUnaVez),
+
+  // Las de lib/historias_de_la_vida.dart.
+  /// Os habéis separado: con quién viven tus hijos (lib/separacion.dart).
+  laCustodia(cada: 60),
+  losPapeles(cada: kUnaVez),
+
+  /// Dejó el trabajo por los niños y tenéis separación de bienes.
+  sinNomina(cada: kUnaVez),
+  seMudaCon(cada: kUnaVez),
+  elOtro(cada: kUnaVez),
+
+  /// No llega para la manutención.
+  elEmbargo(cada: kUnaVez),
+  vivirContigo(cada: kUnaVez),
+  laExEnferma(cada: kUnaVez),
+  donante(soloPeleando: true, cada: kUnaVez),
+  elSobrino(cada: kUnaVez),
+  tuPadreEnLaEsquina(soloPeleando: true, cada: kUnaVez),
+  reposo(soloPeleando: true, cada: kUnaVez),
+  noLlega(cada: kUnaVez),
+  mensajes(soloPeleando: true, cada: kUnaVez),
+  dejaElInstituto(cada: kUnaVez),
+  entranEnCasa(cada: kUnaVez),
+  elLibro(cada: kUnaVez),
+  elPabellon(cada: kUnaVez),
+  losInsultos(cada: kUnaVez),
+  tuCaraFalsa(cada: kUnaVez),
+  enLaOtraEsquina(soloPeleando: true, cada: kUnaVez),
+  tocaste.oficio(cada: kUnaVez),
+  elVendaje.oficio(cada: kUnaVez),
+  elPanico.oficio(cada: kUnaVez),
+  laPromesa.oficio(cada: kUnaVez),
+  laCuneta.oficio(cada: kUnaVez),
+  laFirma.oficio(cada: kUnaVez),
+  laRetina.oficio(cada: kUnaVez),
+  aTrozos.oficio(cada: kUnaVez),
+  elQueSale.oficio(cada: kUnaVez),
+  tuExYTuCompanero.oficio(cada: kUnaVez),
+  soloUnaBeca.oficio(cada: kUnaVez),
+  laFiesta.oficio(cada: kUnaVez);
 
   const TipoDeHistoria({this.soloPeleando = false, this.cada = 0}) : delOficio = false;
   const TipoDeHistoria.oficio({required this.cada})
@@ -268,7 +308,10 @@ enum TipoDeHistoria {
   bool get unaVez => cada == kUnaVez;
 
   /// Las de lib/historias_del_oficio.dart, también las de casa.
-  bool get nueva => index >= TipoDeHistoria.cierraTuGimnasio.index;
+  bool get nueva => index >= TipoDeHistoria.cierraTuGimnasio.index && !deLaVida;
+
+  /// Las de lib/historias_de_la_vida.dart.
+  bool get deLaVida => index >= TipoDeHistoria.laCustodia.index;
 
   /// Se llevan tus noches: solo cabe una a la vez.
   bool get ocupaTusNoches => const {directos, contratoFijo, clasesDeNoche, estudios}.contains(this);
@@ -282,6 +325,7 @@ enum TipoDeHistoria {
         entrenadorDuro, teSupera, luchaFloja, acapara, elGrecorromano, elPesoPuede, alLimite, masMusculo,
         elDeLaVelocidad, cambiarDeEstilo, noSubeMas, demasiadosGolpes, experimento, otroSobre, seleccionDeLucha,
         sinSuelo, laMemoria, alumnoDeAlli, soloUnHueco, elCuaderno, subeATuPeso, laCarta,
+        elVendaje, elPanico, laRetina, elQueSale, tuExYTuCompanero,
       }.contains(this);
 
   /// Si uno de los dos ya no entrena allí, no hay segunda parte.
@@ -291,13 +335,13 @@ enum TipoDeHistoria {
       }.contains(this);
 
   /// Las de lib/historias_del_camino.dart.
-  bool get delCamino => index >= TipoDeHistoria.dosVoces.index && !deLaCarrera;
+  bool get delCamino => index >= TipoDeHistoria.dosVoces.index && !deLaCarrera && !deLaVida;
 
   /// Las de lib/historias_de_la_carrera.dart.
-  bool get deLaCarrera => index >= TipoDeHistoria.entrenadorDuro.index;
+  bool get deLaCarrera => index >= TipoDeHistoria.entrenadorDuro.index && !deLaVida;
 
   /// Solo sale por algo que decidiste hace años.
-  bool get vuelve => index >= TipoDeHistoria.elVideoDelPasillo.index;
+  bool get vuelve => index >= TipoDeHistoria.elVideoDelPasillo.index && !deLaVida;
   bool get conTuEntrenador =>
       const {seJubila, elMaestro, ultimoTren, experimento, escandaloDelEntrenador}.contains(this);
   bool get conTuRival => const {conTuFamilia, noGanes}.contains(this);
@@ -337,12 +381,13 @@ enum TipoDeHistoria {
 
   /// Solo encaja un rato: si no sale ahora, ya no sale.
   bool get deAhora => const {trasElKo, favor, despedida, charla, pacto, revancha, prometeme, nadieLoVeLimpio, amigoCampeon, seVaConTuPlan, laBoda, victoriaDiscutida, crisis, teEchan, noMira, contratoFijo,
-        primerKo, teHacesViral, tituloRoto, justoAntes, conTuFamilia, noGanes, elJovenAspira, seJubila, laDeTuVida, unAnoFuera, sinSuelo, elQueEchaste, laCarta, laMania, vuelvePorTi}.contains(this);
+        primerKo, teHacesViral, tituloRoto, justoAntes, conTuFamilia, noGanes, elJovenAspira, tocaste, elVendaje, elPanico, laPromesa, laCuneta, tuPadreEnLaEsquina, enLaOtraEsquina, reposo, elEmbargo, laCustodia, seJubila, laDeTuVida, unAnoFuera, sinSuelo, elQueEchaste, laCarta, laMania, vuelvePorTi}.contains(this);
 
   /// Piden un momento que muchas carreras no tienen, o tienen una vez (aspirar al
   /// título con una rodilla rota, que llame la grande): cuando toca, van delante.
   bool get deUnMomento => vuelve || const {
         tituloRoto, elJovenAspira, primerKo, contratoDeTuVida, otroContinente, ultimoTren, elInvicto, laDeTuVida, sinGanas, loCronico,
+        reposo, elEmbargo, losPapeles, sinNomina, seMudaCon, elOtro, vivirContigo, laExEnferma, dejaElInstituto, tuExYTuCompanero, //
         alLimite, demasiadosGolpes, laCarta, elMote, subeATuPeso, //
       }.contains(this);
 

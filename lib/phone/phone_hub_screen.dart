@@ -10,12 +10,15 @@
 // se monta en `home_screen.dart`, que es donde está la lógica de cada acción.
 import 'package:flutter/material.dart';
 
+import '../app_prefs.dart';
+import '../ayuda.dart';
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/marca.dart';
 import '../theme/sin_tiron.dart';
 import '../traduccion/traducir.dart';
 import '../widgets/anim.dart';
+import '../widgets/ayuda_ui.dart';
 import '../widgets/kit.dart';
 import '../tutorial.dart';
 import '../widgets/tutorial_ui.dart';
@@ -120,6 +123,10 @@ class PhoneHubScreen extends StatefulWidget {
   /// corta del juego ("4 abr").
   final String hora;
 
+  /// En una carrera nueva, la primera vez que se abre cada app dice arriba para
+  /// qué sirve (lib/ayuda.dart).
+  final bool explicarApps;
+
   const PhoneHubScreen({
     super.key,
     required this.apps,
@@ -134,6 +141,7 @@ class PhoneHubScreen extends StatefulWidget {
     this.appInicial,
     this.alAbrirApp,
     this.hora = '',
+    this.explicarApps = false,
   });
 
   @override
@@ -176,6 +184,28 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
   }
 
   Widget _marco(PhoneApp app) {
+    final Widget pantalla = _sinExplicar(app);
+    if (!widget.explicarApps || !kParaQueSirve.containsKey(app.id) || AppPrefs.paseVisto('app.${app.id}')) return pantalla;
+    bool puesta = true;
+    return StatefulBuilder(
+      builder: (ctx, pinta) => Material(
+        color: AppColors.bg,
+        child: Column(children: [
+          if (puesta)
+            TarjetaDeApp(
+              id: app.id,
+              alEntender: () {
+                AppPrefs.setPaseVisto('app.${app.id}', true);
+                pinta(() => puesta = false);
+              },
+            ),
+          Expanded(child: puesta ? MediaQuery.removePadding(context: ctx, removeTop: true, child: pantalla) : pantalla),
+        ]),
+      ),
+    );
+  }
+
+  Widget _sinExplicar(PhoneApp app) {
     if (app.pantallaCompleta) return app.builder(context);
     return Scaffold(
       backgroundColor: AppColors.bg,
@@ -193,6 +223,19 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
                 style: AppTheme.display(size: 18, spacing: 1)),
           ),
         ]),
+        actions: [
+          if (kParaQueSirve[app.id] case (final String que, final List<String> lineas))
+            Semantics(
+              button: true,
+              label: traducir('Para qué sirve'),
+              child: Pressable(
+                key: const Key('ayudaDeLaApp'),
+                sonido: null,
+                onTap: () => explicar(_nav.currentContext ?? context, que, lineas, icono: app.icon),
+                child: const SizedBox(width: 48, height: 48, child: Icon(Icons.help_outline, size: 20, color: AppColors.muted)),
+              ),
+            ),
+        ],
       ),
       body: ListenableBuilder(
         listenable: widget.revision,
@@ -609,6 +652,55 @@ class _Globo extends StatelessWidget {
   }
 }
 
+/// Las apps, por para qué son. Lo que no esté aquí va al final, en «Más».
+const List<(String, List<String>)> kGruposDeApps = [
+  // Ocho como mucho: lo del día a día se ve entero en la primera página.
+  ('Cada día', ['mensajes', 'buzon', 'agenda', 'mi-vida', 'agente', 'promotora', 'esquina', 'clinica', 'video']),
+  ('Fuera de la jaula', ['imagen', 'tuGimnasio', 'despacho', 'contactos', 'laMesa', 'cuentas', 'equipo', 'negocios', 'patrimonio', 'deportes']),
+  ('Ver y consultar', ['tubo', 'guia', 'logros', 'vitrina', 'archivo', 'vestuario']),
+];
+
+/// Una fila de apps; la primera de su grupo lleva el título encima.
+typedef _FilaDeApps = (String?, List<PhoneApp>);
+
+/// Reparte las apps en páginas de [alto]: cada grupo empieza con su título y no
+/// se parte si cabe entero en la página siguiente.
+List<List<_FilaDeApps>> _repartir(List<PhoneApp> apps, double alto, {required int columnas, required double fila, required double titulo}) {
+  final Set<String> puestas = {for (final g in kGruposDeApps) ...g.$2};
+  final grupos = <(String?, List<PhoneApp>)>[
+    if (apps.length <= columnas * 2)
+      (null, apps)
+    else ...[
+      for (final (nombre, ids) in kGruposDeApps) (nombre, [for (final id in ids) ...apps.where((a) => a.id == id)]),
+      ('Más', [for (final a in apps) if (!puestas.contains(a.id)) a]),
+    ],
+  ];
+  final paginas = <List<_FilaDeApps>>[[]];
+  double queda = alto;
+  for (final (nombre, suyas) in grupos) {
+    if (suyas.isEmpty) continue;
+    final filas = <_FilaDeApps>[
+      for (int i = 0; i < suyas.length; i += columnas)
+        (i == 0 ? nombre : null, suyas.sublist(i, (i + columnas).clamp(0, suyas.length))),
+    ];
+    final double entero = filas.length * fila + (nombre == null ? 0 : titulo);
+    if (entero > queda && entero <= alto && paginas.last.isNotEmpty) {
+      paginas.add([]);
+      queda = alto;
+    }
+    for (final f in filas) {
+      final double suyo = fila + (f.$1 == null ? 0 : titulo);
+      if (suyo > queda && paginas.last.isNotEmpty) {
+        paginas.add([]);
+        queda = alto;
+      }
+      paginas.last.add(f);
+      queda -= suyo;
+    }
+  }
+  return paginas;
+}
+
 /// Los puntos de las páginas, encima del dock.
 class _Puntos extends StatelessWidget {
   final int total;
@@ -714,19 +806,14 @@ class _Inicio extends StatelessWidget {
               builder: (context, _) => w.resumen(context),
             ),
             const SizedBox(height: 10),
-            // Las apps, por páginas: caben las filas enteras que entran en el
-            // hueco; las demás, en la página siguiente.
+            // Las apps, por grupos y por páginas: lo que no cabe, en la siguiente.
             Expanded(
               child: LayoutBuilder(builder: (context, area) {
                 const int columnas = 4;
                 const double alto = 88;
-                final int filasPorPagina = (area.maxHeight / alto).floor().clamp(1, 99);
-                final int porPagina = filasPorPagina * columnas;
-                final paginas = <List<PhoneApp>>[
-                  for (int i = 0; i < rejilla.length; i += porPagina)
-                    rejilla.sublist(i, (i + porPagina).clamp(0, rejilla.length)),
-                ];
-                if (paginas.isEmpty) paginas.add(const []);
+                const double altoTitulo = 22;
+                // 13, los puntos de las páginas.
+                final paginas = _repartir(rejilla, area.maxHeight - 13, columnas: columnas, fila: alto, titulo: altoTitulo);
                 return Column(children: [
                   Expanded(
                     child: TutorialAncla(AnclaTutorial.movilApps, child: PageView.builder(
@@ -741,18 +828,22 @@ class _Inicio extends StatelessWidget {
                       itemBuilder: (context, n) {
                         final pagina = paginas[n];
                         return Column(children: [
-                          for (int i = 0; i < pagina.length; i += columnas)
+                          for (final (titulo, fila) in pagina) ...[
+                            if (titulo != null)
+                              Container(
+                                height: altoTitulo,
+                                alignment: Alignment.centerLeft,
+                                padding: const EdgeInsets.only(left: 6),
+                                child: Tx(titulo, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 12, color: Colors.white70, weight: FontWeight.w600)),
+                              ),
                             SizedBox(
                               height: alto,
                               child: Row(children: [
                                 for (int k = 0; k < columnas; k++)
-                                  Expanded(
-                                    child: i + k < pagina.length
-                                        ? Center(child: icono(pagina[i + k]))
-                                        : const SizedBox.shrink(),
-                                  ),
+                                  Expanded(child: k < fila.length ? Center(child: icono(fila[k])) : const SizedBox.shrink()),
                               ]),
                             ),
+                          ],
                         ]);
                       },
                     )),

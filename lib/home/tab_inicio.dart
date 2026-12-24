@@ -77,6 +77,9 @@ extension _TabInicio on _HomeScreenState {
               if (m.nacional != null) _bandaNacional(),
               if (_haySegunda && !diaDePelea) _filaSegundaOportunidad(),
               if (m.suspendido && m.scheduledFight == null) _tarjetaSuspension(),
+              // Lo que toca ahora, antes que nada de lo que solo informa.
+              if (!diaDePelea)
+                if (m.pasoQueToca case final p?) _tarjetaDePasos(p),
               if (m.scheduledFight != null) ...[
                 TutorialAncla(AnclaTutorial.cartel, margen: kMargenDeTarjeta, child: _cartelProximaPelea(diaDePelea, semanas)),
                 if (m.segundaFecha case final s?) _filaDeLaSegunda(s),
@@ -384,6 +387,7 @@ extension _TabInicio on _HomeScreenState {
             fraccion: fat / 100,
             color: cFat,
             icono: Icons.local_fire_department,
+            alTocar: () => _queEs('fatiga'),
           ),
         ),
         const SizedBox(width: 14),
@@ -394,6 +398,7 @@ extension _TabInicio on _HomeScreenState {
             fraccion: mor / 100,
             color: cMor,
             icono: Icons.bolt,
+            alTocar: () => _queEs('moral'),
           ),
         ),
         if (fat >= 20) ...[
@@ -408,6 +413,37 @@ extension _TabInicio on _HomeScreenState {
         ],
       ]),
     );
+  }
+
+  void _queEs(String cual) => explicar(context, kQueEs[cual]!.$1, kQueEs[cual]!.$2);
+
+  /// Lo que toca ahora, en una carrera nueva (lib/ayuda.dart).
+  Widget _tarjetaDePasos(PasoInicial p) => TarjetaDePasos(
+        key: const Key('primerosPasos'),
+        paso: p,
+        cuenta: widget.manager.cuentaDePasos,
+        alTocar: () => _irAlPaso(p),
+        alQuitar: () => _recarga(() => widget.manager.primerosPasos = null),
+      );
+
+  void _irAlPaso(PasoInicial p) {
+    switch (p.destino) {
+      case 'gym':
+        _onItemTapped(2);
+      case 'establo':
+        _onItemTapped(1);
+      case 'prepelea':
+        widget.manager.esDiaDeTorneo ? _abrirDeportes() : _abrirPrepelea();
+      case 'desarrollo':
+        _abrirDesarrollo();
+      case final String d when d.startsWith('app:'):
+        _abrirMovil(app: d.substring(4));
+      default:
+        // Aquí mismo: arriba si hay algo que firmar; si no, a avanzar.
+        widget.manager.currentLeagueOffer != null || widget.manager.currentOffer != null
+            ? alPrincipio(_desliza[0], context)
+            : alFinal(_desliza[0], context);
+    }
   }
 
   /// Con VIP no hay anuncio que esperar: como mucho una vez cada diez días.
@@ -833,7 +869,7 @@ extension _TabInicio on _HomeScreenState {
       final skills = _campTrainSubSkills;
       final bool sinElegir = skills.isEmpty && _campAction == 'train';
       return PanelCard(
-        etiqueta: m.entrenando ? 'Campamento de ${m.currentFighter.name.split(' ').first}' : t('campActive'),
+        etiqueta: m.entrenando ? 'Campamento de ${m.currentFighter.name.split(' ').first}' : 'Campamento para la pelea',
         // La misma foto con campamento y sin él (kFotoDelEntreno), y baja: los
         // botones del día se ven sin deslizar.
         foto: Escena.entreno,
@@ -850,10 +886,10 @@ extension _TabInicio on _HomeScreenState {
           _resumenSeleccion(
             _campAction == 'train'
                 ? (skills.isEmpty
-                    ? 'Elige en el Gimnasio qué trabajar en el camp'
+                    ? 'Elige en el Gimnasio qué trabajar'
                     : skills.map((k) => kSubSkillNames[k] ?? k).join(' + '))
                 : (_campAction == 'rest'
-                    ? 'Descanso activo en el camp'
+                    ? 'Hoy, descanso'
                     : 'Sparring${_campSparringPartner != null ? ' con ${_campSparringPartner!.name}' : ''}'),
             vacio: sinElegir,
           ),
@@ -872,6 +908,7 @@ extension _TabInicio on _HomeScreenState {
             AlAparecer(child: _decisionViaje()),
           ],
           const SizedBox(height: 10),
+          if (!sinElegir) ..._loQueConviene(),
           if (m.entrenando) ...[
             TutorialAncla(
               AnclaTutorial.avanzar,
@@ -912,6 +949,7 @@ extension _TabInicio on _HomeScreenState {
               child: GhostButton(
                 label: 'Descansar',
                 icon: Icons.bed,
+                color: queConvieneHoy(m)?.descansar ?? false ? AppColors.gold : null,
                 onPressed: () {
                   if (_paraEnElMomentoClave()) return;
                   _recarga(() {
@@ -984,6 +1022,7 @@ extension _TabInicio on _HomeScreenState {
           _lineaDeDeberes(),
         ],
         const SizedBox(height: 10),
+        if (skills.isNotEmpty) ..._loQueConviene(),
         TutorialAncla(
           AnclaTutorial.avanzar,
           child: CtaButton(
@@ -1002,12 +1041,33 @@ extension _TabInicio on _HomeScreenState {
           ),
         ],
         const SizedBox(height: 8),
-        GhostButton(label: 'Descansar 2 días', icon: Icons.bed, onPressed: _restFatigue),
+        GhostButton(
+          label: 'Descansar 2 días',
+          icon: Icons.bed,
+          color: queConvieneHoy(m)?.descansar ?? false ? AppColors.gold : null,
+          onPressed: _restFatigue,
+        ),
       ],
     );
   }
 
   void _irAGym() => _onItemTapped(2);
+
+  /// Entrenar o descansar: lo que conviene hoy, encima de los botones, mientras
+  /// se juegue con consejos (lib/ayuda.dart).
+  List<Widget> _loQueConviene() {
+    final c = queConvieneHoy(widget.manager);
+    if (c == null) return const [];
+    final Color color = c.descansar ? AppColors.gold : AppColors.silver;
+    return [
+      Row(key: const Key('loQueConviene'), children: [
+        Icon(c.descansar ? Icons.bed : Icons.lightbulb_outline, size: 15, color: color),
+        const SizedBox(width: 8),
+        Expanded(child: Tx(c.texto, style: AppTheme.body(size: 12, color: color))),
+      ]),
+      const SizedBox(height: 10),
+    ];
+  }
 
   /// El peso en el campamento: hoy, y con cuánto llegarás a la semana de pelea
   /// siguiendo el plan de dieta.

@@ -190,13 +190,19 @@ extension EscenasDeCasa on Manager {
 
   void _bien(Historia h, Cercano c, int n, [Desenlace d = Desenlace.amistad]) {
     c.acercar(n);
-    if (c.papel == Papel.pareja) vida.tension = (vida.tension - n).clamp(0, 100);
+    if (c.papel == Papel.pareja) {
+      vida.tension = (vida.tension - n).clamp(0, 100);
+      confiar((n / 3).round());
+    }
     acabarHistoria(h, d);
   }
 
   void _mal(Historia h, Cercano c, int n, [Desenlace d = Desenlace.distancia]) {
     c.acercar(-n);
-    if (c.papel == Papel.pareja) vida.tension = (vida.tension + n).clamp(0, 100);
+    if (c.papel == Papel.pareja) {
+      vida.tension = (vida.tension + n).clamp(0, 100);
+      confiar(-(n / 2).round());
+    }
     acabarHistoria(h, d);
   }
 
@@ -899,10 +905,10 @@ extension EscenasDeCasa on Manager {
         },
         (m) {
           m.asi(Rasgo.ambicion, 5);
-          m.acabarConTuPareja();
+          final String reparto = m.separarse();
           c.ex = true;
           m.acabarHistoria(h, Desenlace.distancia);
-          return 'El lunes ayudas a bajar las maletas. Os abrazáis en la acera como si fuera a volver.\n${_deja(m, moral: -14)}';
+          return 'El lunes ayudas a bajar las maletas. Os abrazáis en la acera como si fuera a volver.\n${reparto.isEmpty ? '' : '$reparto\n'}${_deja(m, moral: -14)}';
         },
       );
     }

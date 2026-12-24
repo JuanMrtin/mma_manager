@@ -1,0 +1,862 @@
+# Primeros pasos, para qué sirve cada app, creación más corta y pases nuevos del tutorial (lib/ayuda.dart).
+
+ES: Una o dos habilidades. Las que marques son las que suben.
+EN: One or two skills. The ones you mark are the ones that go up.
+PT: Uma ou duas habilidades. As que você marcar são as que sobem.
+
+ES: Mira en qué puedes mejorar
+EN: See what you can improve
+PT: Veja no que você pode melhorar
+
+ES: Tus atributos, lo que has subido y hasta dónde puedes llegar.
+EN: Your attributes, what has gone up and how far you can go.
+PT: Seus atributos, o que subiu e até onde você pode chegar.
+
+ES: Mira qué te pide el año
+EN: See what the year asks of you
+PT: Veja o que o ano pede de você
+
+ES: Los objetivos pagan si los cumples. Están en la Agenda, con todo lo que tiene fecha.
+EN: Goals pay if you meet them. They are in the Calendar, with everything that has a date.
+PT: Os objetivos pagam se você cumprir. Estão na Agenda, com tudo o que tem data.
+
+ES: Ve a ver a los tuyos
+EN: Go and see your people
+PT: Vá ver os seus
+
+ES: Tienes unas tardes libres cada mes. Si no apareces, se nota en casa.
+EN: You have a few free afternoons each month. If you don't show up, it is felt at home.
+PT: Você tem algumas tardes livres por mês. Se não aparece, em casa se nota.
+
+ES: Firma tu primer contrato
+EN: Sign your first contract
+PT: Assine seu primeiro contrato
+
+ES: Sin contrato no hay peleas. La oferta sale en Inicio; si no hay ninguna, avanza días.
+EN: No contract, no fights. The offer appears on Home; if there is none, move the days on.
+PT: Sem contrato não há lutas. A oferta aparece no Início; se não houver nenhuma, avance dias.
+
+ES: Avanza hasta tener una pelea
+EN: Move on until you have a fight
+PT: Avance até ter uma luta
+
+ES: Cada avance son dos días. La oferta de pelea llega sola.
+EN: Each step is two days. The fight offer comes on its own.
+PT: Cada avanço são dois dias. A oferta de luta chega sozinha.
+
+ES: Mira a tu rival y elige un plan
+EN: Look at your opponent and pick a plan
+PT: Olhe seu rival e escolha um plano
+
+ES: Cómo gana, cómo pierde y por dónde entrarle.
+EN: How they win, how they lose and where to get at them.
+PT: Como ganha, como perde e por onde entrar.
+
+ES: Llega al día de la pelea
+EN: Reach fight day
+PT: Chegue ao dia da luta
+
+ES: Sigue avanzando. Descansa al final: se pelea mejor fresco.
+EN: Keep moving on. Rest at the end: you fight better fresh.
+PT: Continue avançando. Descanse no final: luta-se melhor descansado.
+
+ES: Busca una marca que te pague
+EN: Find a brand to pay you
+PT: Procure uma marca que te pague
+
+ES: Es dinero cada mes sin pelear. Sale en la app Marcas.
+EN: It is money every month without fighting. It is in the Brands app.
+PT: É dinheiro todo mês sem lutar. Está no app Marcas.
+
+ES: Mira quién va a tu esquina
+EN: See who is in your corner
+PT: Veja quem vai no seu corner
+
+ES: Te preparan, te cortan el peso y te hablan entre asaltos.
+EN: They prepare you, cut your weight and talk to you between rounds.
+PT: Preparam você, cuidam do corte de peso e falam com você entre os rounds.
+
+ES: Busca dónde competir
+EN: Find somewhere to compete
+PT: Procure onde competir
+
+ES: Se empieza por lo de casa y se sube ganando. Cada sitio dice qué pide.
+EN: You start close to home and climb by winning. Each place says what it asks for.
+PT: Começa-se perto de casa e sobe-se ganhando. Cada lugar diz o que pede.
+
+ES: Compite por primera vez
+EN: Compete for the first time
+PT: Compita pela primeira vez
+
+ES: Apúntate a algo y avanza días hasta que llegue.
+EN: Enter something and move the days on until it comes.
+PT: Inscreva-se em algo e avance dias até chegar.
+
+ES: Pasa tu primera semana
+EN: Get through your first week
+PT: Passe sua primeira semana
+
+ES: En Inicio dices qué trabaja cada uno. Luego, avanza.
+EN: On Home you say what each one works on. Then move on.
+PT: No Início você diz o que cada um treina. Depois, avance.
+
+ES: Que uno de los tuyos tenga pelea
+EN: Get one of yours a fight
+PT: Que um dos seus tenha luta
+
+ES: Mira las ofertas en Inicio y tu establo.
+EN: Check the offers on Home and your stable.
+PT: Veja as ofertas no Início e no seu time.
+
+ES: Ficha a otro peleador
+EN: Sign another fighter
+PT: Contrate outro lutador
+
+ES: En la pestaña Establo, abre «Fichar y ojear».
+EN: On the Stable tab, open "Sign and scout".
+PT: Na aba Time, abra «Contratar e observar».
+
+ES: Abre clases en tu gimnasio
+EN: Open classes at your gym
+PT: Abra aulas na sua academia
+
+ES: Los socios pagan cada mes, gane o pierda tu gente.
+EN: Members pay every month, whether your people win or lose.
+PT: Os sócios pagam todo mês, ganhe ou perca a sua gente.
+
+ES: Lo que haces fuera del gimnasio.
+EN: What you do outside the gym.
+PT: O que você faz fora da academia.
+
+ES: Elige tu canción de entrada.
+EN: Choose your walkout song.
+PT: Escolha sua música de entrada.
+
+ES: Firmas y apariciones: seguidores o dinero, a cambio de cansarte un poco.
+EN: Signings and appearances: followers or money, at the cost of tiring you a little.
+PT: Autógrafos e aparições: seguidores ou dinheiro, em troca de cansar um pouco.
+
+ES: Estudiar a los rivales de tu gente.
+EN: Studying your people's opponents.
+PT: Estudar os rivais da sua gente.
+
+ES: Mira cómo pelea el próximo rival y prepara el plan.
+EN: See how the next opponent fights and prepare the plan.
+PT: Veja como luta o próximo rival e prepare o plano.
+
+ES: Un rival estudiado es ventaja para el tuyo en la jaula.
+EN: A studied opponent is an edge for yours in the cage.
+PT: Um rival estudado é vantagem para o seu na jaula.
+
+ES: El gimnasio como negocio.
+EN: The gym as a business.
+PT: A academia como negócio.
+
+ES: Abre clases: los socios pagan cada mes.
+EN: Open classes: members pay every month.
+PT: Abra aulas: os sócios pagam todo mês.
+
+ES: Haz pruebas para encontrar chavales, y cursos para saber más tú.
+EN: Hold tryouts to find kids, and take courses to know more yourself.
+PT: Faça testes para achar garotos, e cursos para você saber mais.
+
+ES: Tu promotora, a mano.
+EN: Your promotion, at hand.
+PT: Sua organização, à mão.
+
+ES: Patrocinador principal, derechos de fuera, la gala del año.
+EN: Title sponsor, foreign rights, the yearly gala.
+PT: Patrocinador principal, direitos de fora, a gala do ano.
+
+ES: El cartel y los fichajes se llevan desde el selector de arriba.
+EN: The card and signings are run from the selector at the top.
+PT: O card e as contratações são feitos no seletor de cima.
+
+ES: A quién llamas para mover a tus clientes.
+EN: Who you call to move your clients.
+PT: Para quem você liga para mover seus clientes.
+
+ES: Cuida la relación con cada promotora: abre puertas.
+EN: Look after the relationship with each promotion: it opens doors.
+PT: Cuide da relação com cada organização: abre portas.
+
+ES: Las pujas por tus clientes también llegan aquí.
+EN: Bids for your clients come here too.
+PT: As disputas pelos seus clientes também chegam aqui.
+
+ES: Comentar peleas en televisión.
+EN: Commentating fights on television.
+PT: Comentar lutas na televisão.
+
+ES: Cada noche que comentas, cobras.
+EN: You get paid for every night you commentate.
+PT: A cada noite que você comenta, recebe.
+
+ES: Lo que digas te gana amigos o enemigos.
+EN: What you say wins you friends or enemies.
+PT: O que você diz te rende amigos ou inimigos.
+
+ES: Lo que entra y lo que sale de tus negocios.
+EN: What comes in and goes out of your businesses.
+PT: O que entra e o que sai dos seus negócios.
+
+ES: Míralo antes de gastar: el mes se paga entero.
+EN: Look at it before spending: the month is paid in full.
+PT: Olhe antes de gastar: o mês se paga inteiro.
+
+ES: Quien trabaja contigo.
+EN: Who works with you.
+PT: Quem trabalha com você.
+
+ES: Cada uno hace subir una cosa y cobra lo suyo.
+EN: Each one raises one thing and is paid their own wage.
+PT: Cada um faz subir uma coisa e cobra o seu.
+
+ES: Si les va mejor fuera, se pueden ir.
+EN: If they are better off elsewhere, they may leave.
+PT: Se estiverem melhor fora, podem ir embora.
+
+ES: Los avisos que no corren prisa.
+EN: Notices that are in no hurry.
+PT: Os avisos que não têm pressa.
+
+ES: Récords, premios y lo que tu equipo ha resuelto.
+EN: Records, awards and what your team has sorted out.
+PT: Recordes, prêmios e o que sua equipe resolveu.
+
+ES: Leerlo no cambia nada: es para enterarte.
+EN: Reading it changes nothing: it is to keep you posted.
+PT: Ler não muda nada: é para você ficar sabendo.
+
+ES: Te escribe la gente que conoces.
+EN: The people you know write to you.
+PT: Quem você conhece te escreve.
+
+ES: Lo que contestas cuenta: lo recuerdan.
+EN: What you answer counts: they remember it.
+PT: O que você responde conta: eles lembram.
+
+ES: El globo rojo dice cuántos esperan.
+EN: The red badge says how many are waiting.
+PT: O balão vermelho diz quantos esperam.
+
+ES: Lo que se cuenta del mundo y de ti.
+EN: What is being told about the world and about you.
+PT: O que se conta do mundo e de você.
+
+ES: Crónicas, fichajes y reportajes.
+EN: Reports, signings and features.
+PT: Crônicas, contratações e reportagens.
+
+ES: Toca una noticia para leerla entera.
+EN: Tap a story to read it in full.
+PT: Toque numa notícia para ler inteira.
+
+ES: Tus seguidores y lo que dicen de ti.
+EN: Your followers and what they say about you.
+PT: Seus seguidores e o que dizem de você.
+
+ES: Aquí se mira lo que se habla; con pelea firmada, puedes picar a tu rival o respetarle.
+EN: Here you see what people talk about; with a fight signed, you can needle your opponent or show respect.
+PT: Aqui você vê do que se fala; com luta marcada, pode provocar seu rival ou respeitá-lo.
+
+ES: Los seguidores suben ganando y dando que hablar.
+EN: Followers go up by winning and getting people talking.
+PT: Os seguidores sobem ganhando e dando o que falar.
+
+ES: Vídeos del mundo de la pelea.
+EN: Videos from the fight world.
+PT: Vídeos do mundo da luta.
+
+ES: Análisis, previas y lo que opinan de ti.
+EN: Analysis, previews and what they think of you.
+PT: Análises, prévias e o que acham de você.
+
+ES: Es para mirar: aquí no se decide nada.
+EN: It is for watching: nothing is decided here.
+PT: É para assistir: aqui não se decide nada.
+
+ES: Marcas que te pagan cada mes.
+EN: Brands that pay you every month.
+PT: Marcas que te pagam todo mês.
+
+ES: Firma hasta llenar los huecos.
+EN: Sign until the slots are full.
+PT: Assine até encher as vagas.
+
+ES: Lee la letra pequeña: algunas exigen cosas a cambio.
+EN: Read the small print: some ask for things in return.
+PT: Leia as letras miúdas: algumas exigem coisas em troca.
+
+ES: Tu dinero, línea a línea.
+EN: Your money, line by line.
+PT: Seu dinheiro, linha por linha.
+
+ES: Lo que entra y lo que se va cada mes.
+EN: What comes in and goes out each month.
+PT: O que entra e o que sai todo mês.
+
+ES: Si te quedas en rojo, aquí ves por qué.
+EN: If you go into the red, here you see why.
+PT: Se você ficar no vermelho, aqui vê por quê.
+
+ES: En qué convertir el dinero.
+EN: What to turn money into.
+PT: Em que transformar o dinheiro.
+
+ES: Tu casa, la de tus padres y otras compras grandes.
+EN: Your house, your parents' and other big purchases.
+PT: Sua casa, a dos seus pais e outras compras grandes.
+
+ES: Algunas ayudan a descansar; todas cuestan mantenerlas.
+EN: Some help you rest; all of them cost money to keep.
+PT: Algumas ajudam a descansar; todas custam para manter.
+
+ES: Los tuyos y tu tiempo.
+EN: Your people and your time.
+PT: Os seus e o seu tempo.
+
+ES: Ve a ver a tu gente con las tardes libres del mes.
+EN: Go and see your people with the month's free afternoons.
+PT: Vá ver sua gente nas tardes livres do mês.
+
+ES: Si faltas mucho, en casa se nota.
+EN: If you are away a lot, it is felt at home.
+PT: Se você falta muito, em casa se nota.
+
+ES: Tu bolsillo, tus deudas y cómo te ven.
+EN: Your pocket, your debts and how people see you.
+PT: Seu bolso, suas dívidas e como te veem.
+
+ES: Tu contrato y lo que piensan de ti.
+EN: Your contract and what they think of you.
+PT: Seu contrato e o que pensam de você.
+
+ES: Las peleas que te quedan y lo que cobras.
+EN: The fights you have left and what you earn.
+PT: As lutas que faltam e o que você recebe.
+
+ES: Mira si están contentos contigo: se nota al renovar.
+EN: See whether they are happy with you: it shows when you renew.
+PT: Veja se estão contentes com você: pesa na renovação.
+
+ES: Quien te busca peleas y negocia por ti.
+EN: Who finds you fights and negotiates for you.
+PT: Quem busca lutas e negocia por você.
+
+ES: Se lleva un porcentaje de cada bolsa.
+EN: They take a percentage of every purse.
+PT: Fica com uma porcentagem de cada bolsa.
+
+ES: Uno bueno cobra más y te consigue mejores tratos.
+EN: A good one costs more and gets you better deals.
+PT: Um bom cobra mais e consegue acordos melhores.
+
+ES: Los que te preparan y te hablan entre asaltos.
+EN: The ones who prepare you and talk to you between rounds.
+PT: Os que te preparam e falam com você entre os rounds.
+
+ES: Cada uno ayuda en algo: el peso, los cortes o la táctica.
+EN: Each one helps with something: weight, cuts or tactics.
+PT: Cada um ajuda em algo: o peso, os cortes ou a tática.
+
+ES: La esquina cobra por pelea.
+EN: The corner is paid per fight.
+PT: O corner cobra por luta.
+
+ES: Lo que ganas fuera de la jaula.
+EN: What you earn outside the cage.
+PT: O que você ganha fora da jaula.
+
+ES: Una academia que paga cada mes, tu marca, tus inversiones.
+EN: An academy that pays every month, your brand, your investments.
+PT: Uma academia que paga todo mês, sua marca, seus investimentos.
+
+ES: Desde aquí montas también una promotora o una agencia.
+EN: From here you can also set up a promotion or an agency.
+PT: Daqui você também monta uma organização ou uma agência.
+
+ES: Tu cuerpo.
+EN: Your body.
+PT: Seu corpo.
+
+ES: Tus lesiones, tu cabeza y si los médicos te dejan pelear.
+EN: Your injuries, your head and whether the doctors let you fight.
+PT: Suas lesões, sua cabeça e se os médicos te deixam lutar.
+
+ES: El servicio médico frena lo que quitan la edad y los golpes.
+EN: The medical service slows down what age and punches take away.
+PT: O serviço médico freia o que a idade e os golpes tiram.
+
+ES: Todo lo que tiene fecha.
+EN: Everything that has a date.
+PT: Tudo o que tem data.
+
+ES: Peleas, plazos y pagos, por orden.
+EN: Fights, deadlines and payments, in order.
+PT: Lutas, prazos e pagamentos, em ordem.
+
+ES: Los objetivos del año y lo que te falta para cumplirlos.
+EN: The year's goals and what you need to meet them.
+PT: Os objetivos do ano e o que falta para cumpri-los.
+
+ES: Lo que has conseguido.
+EN: What you have achieved.
+PT: O que você conseguiu.
+
+ES: Cada logro dice cómo se saca.
+EN: Each achievement says how to get it.
+PT: Cada conquista diz como se consegue.
+
+ES: Los otros deportes.
+EN: The other sports.
+PT: Os outros esportes.
+
+ES: Mira qué pide cada sitio para competir y apúntate.
+EN: See what each place asks for to compete, and enter.
+PT: Veja o que cada lugar pede para competir e inscreva-se.
+
+ES: Puedes hacerlo de vez en cuando o vivir de ello.
+EN: You can do it now and then or make a living from it.
+PT: Você pode fazer de vez em quando ou viver disso.
+
+ES: Tus cinturones y tu historia.
+EN: Your belts and your story.
+PT: Seus cinturões e sua história.
+
+ES: Cada cinturón, con sus noches.
+EN: Each belt, with its nights.
+PT: Cada cinturão, com suas noites.
+
+ES: Tu carrera contada desde el principio.
+EN: Your career told from the start.
+PT: Sua carreira contada desde o começo.
+
+ES: Tus números y los récords de cada promotora.
+EN: Your numbers and each promotion's records.
+PT: Seus números e os recordes de cada organização.
+
+ES: Para mirar cómo vas y a quién persigues.
+EN: To see how you are doing and who you are chasing.
+PT: Para ver como você vai e quem você persegue.
+
+ES: El juego explicado, por capítulos.
+EN: The game explained, chapter by chapter.
+PT: O jogo explicado, por capítulos.
+
+ES: Busca cualquier palabra que no entiendas.
+EN: Search for any word you don't understand.
+PT: Procure qualquer palavra que não entenda.
+
+ES: Has encontrado el vestuario.
+EN: You have found the locker room.
+PT: Você encontrou o vestiário.
+
+ES: Lo que hay aquí no lo sabe todo el mundo.
+EN: Not everyone knows what is in here.
+PT: O que há aqui nem todo mundo sabe.
+
+ES: Lo cansado que estás. Sube al entrenar y baja al descansar.
+EN: How tired you are. It goes up when you train and down when you rest.
+PT: O quanto você está cansado. Sobe ao treinar e baixa ao descansar.
+
+ES: Cuanta más tienes, menos aprendes en cada sesión.
+EN: The more you have, the less you learn in each session.
+PT: Quanto mais você tem, menos aprende em cada sessão.
+
+ES: Con pelea firmada, no pases del 85 %: los médicos te la quitan. Y llega fresco.
+EN: With a fight signed, don't go past 85%: the doctors will take it away. And arrive fresh.
+PT: Com luta marcada, não passe de 85%: os médicos a tiram de você. E chegue descansado.
+
+ES: Tus ganas. Sube al ganar y con lo que te va bien; baja al perder y con los disgustos.
+EN: Your drive. It goes up when you win and things go well; it drops when you lose or get bad news.
+PT: Sua vontade. Sobe ao ganhar e com o que dá certo; baixa ao perder e com os desgostos.
+
+ES: Con la moral baja peleas peor.
+EN: With low morale you fight worse.
+PT: Com a moral baixa você luta pior.
+
+ES: Tu gente, los descansos y las victorias la levantan.
+EN: Your people, breaks and wins lift it.
+PT: Sua gente, os descansos e as vitórias a levantam.
+
+ES: Con ayuda
+EN: With help
+PT: Com ajuda
+
+ES: Empezar ya
+EN: Start now
+PT: Começar já
+
+ES: ¿Cuánta ayuda quieres?
+EN: How much help do you want?
+PT: Quanta ajuda você quer?
+
+ES: Cuánto decides tú y cuánto te cuentan. Se puede cambiar en Ajustes.
+EN: How much you decide and how much you are told. You can change it in Settings.
+PT: Quanto você decide e quanto te contam. Dá para mudar em Ajustes.
+
+ES: Tu gente te dice qué haría en cada decisión. Lo mejor para empezar.
+EN: Your people tell you what they would do in each decision. Best for starting out.
+PT: Sua gente diz o que faria em cada decisão. O melhor para começar.
+
+ES: Decides tú, sin consejos.
+EN: You decide, with no advice.
+PT: Você decide, sem conselhos.
+
+ES: Entrenar, pelear y subir. Tu equipo lleva lo demás.
+EN: Train, fight and climb. Your team handles the rest.
+PT: Treinar, lutar e subir. Sua equipe cuida do resto.
+
+ES: Repartirlos por mí
+EN: Spread them for me
+PT: Distribuir por mim
+
+ES: Estás de baja
+EN: You are out injured
+PT: Você está de baixa
+
+ES: Avanza días y se cura sola. Mientras, no puedes entrenar. En el móvil, la Clínica te dice qué tienes y qué acorta la baja.
+EN: Move the days on and it heals by itself. Meanwhile you can't train. On your phone, the Clinic tells you what you have and what shortens the time out.
+PT: Avance dias e sara sozinha. Enquanto isso, você não pode treinar. No celular, a Clínica diz o que você tem e o que encurta a baixa.
+
+ES: Estás en números rojos
+EN: You are in the red
+PT: Você está no vermelho
+
+ES: Cada mes se pagan el gimnasio, tu gente y la vida. En el móvil, el Banco dice en qué se va. Una pelea o una marca lo arreglan; bajar de gimnasio o de equipo, también.
+EN: Every month you pay for the gym, your people and living. On your phone, the Bank says where it goes. A fight or a brand fixes it; so does moving to a cheaper gym or team.
+PT: Todo mês se pagam a academia, sua gente e a vida. No celular, o Banco diz para onde vai. Uma luta ou uma marca resolvem; baixar de academia ou de equipe, também.
+
+ES: Lo que se firma al separarse
+EN: What gets signed when you separate
+PT: O que se assina ao se separar
+
+ES: Si hay hijos, cada mes sale la manutención según lo que ganas, y ves a tus hijos según la custodia. Lo que se llevó cada uno depende de si había gananciales o separación de bienes. Lo tienes en la app Mi vida.
+EN: If there are children, maintenance goes out every month according to what you earn, and you see them according to custody. What each of you took depends on whether your property was shared or separate. You have it in the My life app.
+PT: Se há filhos, todo mês sai a pensão conforme o que você ganha, e você vê seus filhos conforme a guarda. O que cada um levou depende de haver comunhão ou separação de bens. Está no app Minha vida.
+
+ES: Esta es por el cinturón
+EN: This one is for the belt
+PT: Esta é pelo cinturão
+
+ES: Son cinco asaltos: el fondo pesa más que nunca. Si ganas, eres campeón, cobras más y te tocará defenderlo.
+EN: It is five rounds: stamina weighs more than ever. Win and you are the champion, you earn more and you will have to defend it.
+PT: São cinco rounds: o fôlego pesa mais do que nunca. Se ganhar, você é campeão, recebe mais e terá que defendê-lo.
+
+ES: Para qué sirve
+EN: What it is for
+PT: Para que serve
+
+ES: PASO {0} DE {1}
+EN: STEP {0} OF {1}
+PT: PASSO {0} DE {1}
+
+ES: Quitar los primeros pasos
+EN: Dismiss the first steps
+PT: Tirar os primeiros passos
+
+
+ES: Pareja, separación e hijos
+EN: Partner, separation and children
+PT: Parceira, separação e filhos
+
+ES: Con qué papeles te casas, qué se reparte si se acaba y lo que se paga por los hijos.
+EN: What papers you marry with, what gets split if it ends and what is paid for the children.
+PT: Com que papéis você se casa, o que se reparte se acabar e o que se paga pelos filhos.
+
+ES: En gananciales, si os separáis se lleva la mitad de lo ganado desde la boda. Lo de antes es tuyo.
+EN: With shared property, if you separate she takes half of what was earned since the wedding. What came before is yours.
+PT: Em comunhão de bens, se vocês se separam ela leva metade do que foi ganho desde o casamento. O de antes é seu.
+
+ES: Con separación de bienes, cada uno se queda con lo suyo. Se puede firmar ya casados: lo de antes de firmar se reparte igual.
+EN: With separate property, each keeps their own. You can sign it once married: what came before signing is still split.
+PT: Com separação de bens, cada um fica com o seu. Dá para assinar já casados: o de antes da assinatura se reparte igual.
+
+ES: Si no hay dinero en mano, se vende la casa. Lo que falte se paga a plazos, en unos tres años.
+EN: If there is no cash, the house is sold. What is still missing is paid in instalments, over about three years.
+PT: Se não há dinheiro na mão, vende-se a casa. O que faltar se paga em parcelas, em uns três anos.
+
+ES: La manutención sale cada mes: un 14 % de lo que ganas por un hijo, un 21 % por dos y un 26 % por tres o más. Con custodia compartida, la mitad.
+EN: Maintenance goes out every month: 14% of what you earn for one child, 21% for two and 26% for three or more. With shared custody, half.
+PT: A pensão sai todo mês: 14 % do que você ganha por um filho, 21 % por dois e 26 % por três ou mais. Com guarda compartilhada, a metade.
+
+ES: Hay un mínimo y un máximo por hijo. Se revisa cada enero, y antes si tus ingresos se hunden. Se acaba cuando cumple los dieciocho.
+EN: There is a minimum and a maximum per child. It is reviewed every January, and sooner if your income collapses. It ends when they turn eighteen.
+PT: Há um mínimo e um máximo por filho. É revista todo janeiro, e antes se sua renda despencar. Acaba quando faz dezoito anos.
+
+ES: Qué se firma el día de la boda.
+EN: What is signed on the wedding day.
+PT: O que se assina no dia do casamento.
+
+ES: Con quién viven los hijos.
+EN: Who the children live with.
+PT: Com quem moram os filhos.
+
+ES: Quien no aparece por casa acaba sin ella. Y lo que decidas sobre los hijos, lo recuerdan de mayores.
+EN: Whoever never shows up at home ends up without one. And what you decide about the children, they remember as adults.
+PT: Quem não aparece em casa acaba sem ela. E o que você decidir sobre os filhos, eles lembram quando adultos.
+
+ES: Pestaña Peleador, y móvil, Mi vida
+EN: On the Fighter tab, and on your phone, My life
+PT: Aba Lutador, e no celular, Minha vida
+
+ES: Modalidades del mismo deporte
+EN: Branches of the same sport
+PT: Modalidades do mesmo esporte
+
+ES: Hay deportes que son varios: jiu-jitsu con kimono o sin él, lucha libre o grecorromana, boxeo profesional o amateur.
+EN: Some sports are several: jiu-jitsu with or without the gi, freestyle or Greco-Roman wrestling, professional or amateur boxing.
+PT: Há esportes que são vários: jiu-jitsu com ou sem quimono, luta livre ou greco-romana, boxe profissional ou amador.
+
+ES: Al empezar eliges primero el deporte y luego la modalidad por la que entras.
+EN: When you start you choose the sport first and then the branch you come in through.
+PT: Ao começar você escolhe primeiro o esporte e depois a modalidade por onde entra.
+
+ES: Las demás no se cierran: puedes apuntarte a una u otra, y tener fecha en dos a la vez si caben.
+EN: The others don't close: you can enter one or the other, and have a date in two at once if they fit.
+PT: As outras não se fecham: você pode se inscrever em uma ou outra, e ter data em duas ao mesmo tempo se couberem.
+
+ES: Cada una lleva su récord, su ranking y sus títulos.
+EN: Each one keeps its own record, ranking and titles.
+PT: Cada uma tem seu cartel, seu ranking e seus títulos.
+
+ES: En cuál te centras.
+EN: Which one you focus on.
+PT: Em qual você se concentra.
+
+ES: Cuándo compensa hacer dos.
+EN: When it is worth doing two.
+PT: Quando compensa fazer duas.
+
+ES: Lo que entrenas para una sirve en la otra, menos lo que cambia el reglamento.
+EN: What you train for one works in the other, except what the rules change.
+PT: O que você treina para uma serve na outra, menos o que muda no regulamento.
+
+ES: Hoy conviene descansar: tan cansado aprendes poco y te puedes lesionar.
+EN: Best to rest today: this tired you learn little and can get injured.
+PT: Hoje convém descansar: tão cansado você aprende pouco e pode se lesionar.
+
+ES: Hoy conviene descansar: la pelea está cerca y se pelea mejor fresco.
+EN: Best to rest today: the fight is close and you fight better fresh.
+PT: Hoje convém descansar: a luta está perto e se luta melhor descansado.
+
+ES: Puedes entrenar, pero ya vas cargado. Descansa pronto.
+EN: You can train, but you're already tired. Rest soon.
+PT: Você pode treinar, mas já está carregado. Descanse logo.
+
+ES: Hoy conviene entrenar: vas fresco y aún hay tiempo hasta la pelea.
+EN: Best to train today: you're fresh and there's still time before the fight.
+PT: Hoje convém treinar: você está descansado e ainda há tempo até a luta.
+
+ES: Hoy conviene entrenar: vas fresco.
+EN: Best to train today: you're fresh.
+PT: Hoje convém treinar: você está descansado.
+
+ES: Sparrings de pago que vienen a tu campamento y suben varias subhabilidades a la vez. Solo disponibles cuando tienes una pelea programada.
+EN: Paid sparring partners who come to your camp and raise several sub-skills at once. Only available when you have a fight booked.
+PT: Sparrings pagos que vêm ao seu camp e melhoram várias sub-habilidades de uma vez. Só disponíveis quando você tem uma luta marcada.
+
+ES: Ganar te da ranking en tu liga. Empiezas sin ranking, subes al top 15 y acabas peleando por el cinturón.
+EN: Winning gives you a ranking in your league. You start unranked, climb to the top 15 and end up fighting for the belt.
+PT: Vencer te dá ranking na sua liga. Você começa sem ranking, sobe ao top 15 e acaba lutando pelo cinturão.
+
+ES: Pegas más fuerte, pero te cansas antes y te abres.
+EN: You hit harder, but tire sooner and leave yourself open.
+PT: Você bate mais forte, mas cansa antes e se abre.
+
+ES: Buscas llevarle al suelo. De pie te descubres un poco.
+EN: You try to take him down. Standing, you're a little exposed.
+PT: Você tenta levá-lo ao chão. Em pé, fica um pouco exposto.
+
+ES: Te cogen menos, pero pegas más flojo.
+EN: You're harder to catch, but you hit softer.
+PT: Você é menos atingido, mas bate mais fraco.
+
+ES: Un poco de todo, sin arriesgar de más.
+EN: A bit of everything, without taking big risks.
+PT: Um pouco de tudo, sem arriscar demais.
+
+ES: Tras la derrota, {0} sale del ranking.
+EN: After the loss, {0} drops out of the rankings.
+PT: Após a derrota, {0} sai do ranking.
+
+ES: Entrenas, avanzas los días y llegan las peleas: eso es el juego. Te enseño lo justo para empezar; lo demás, la primera vez que lo veas.
+EN: You train, move the days forward and the fights arrive: that's the game. I'll show you just enough to start; the rest, the first time you see it.
+PT: Você treina, avança os dias e as lutas chegam: esse é o jogo. Mostro só o necessário para começar; o resto, na primeira vez que você vir.
+
+ES: Tus peleadores entrenan, avanzas los días y llegan sus peleas: eso es el juego. Te enseño lo justo para empezar; lo demás, la primera vez que lo veas.
+EN: Your fighters train, you move the days forward and their fights arrive: that's the game. I'll show you just enough to start; the rest, the first time you see it.
+PT: Seus lutadores treinam, você avança os dias e as lutas deles chegam: esse é o jogo. Mostro só o necessário para começar; o resto, na primeira vez que você vir.
+
+ES: Con esto ya puedes jugar
+EN: That's enough to play
+PT: Com isso você já pode jogar
+
+ES: Sigue avanzando los días. Cuando abras una pestaña o el móvil por primera vez, te cuento para qué sirve. Si no sabes qué hacer, mira en Inicio.
+EN: Keep moving the days forward. The first time you open a tab or the phone, I'll tell you what it's for. If you don't know what to do, look at Home.
+PT: Continue avançando os dias. Quando abrir uma aba ou o celular pela primeira vez, conto para que serve. Se não souber o que fazer, olhe o Início.
+
+ES: Van por grupos: desliza de lado para verlos. No hace falta mirarlas todas; cada una te dice para qué sirve, y la app Guía lo explica todo.
+EN: They're in groups: swipe sideways to see them. No need to check them all; each one tells you what it's for, and the Guide app explains everything.
+PT: Estão em grupos: deslize para o lado para vê-los. Não precisa olhar todos; cada um diz para que serve, e o app Guia explica tudo.
+
+ES: Sigue entrenando y avanzando: las peleas llegan. Lo que pase por primera vez te lo explico en cuanto aparezca. ¡A por ello!
+EN: Keep training and moving forward: the fights will come. Anything that happens for the first time, I'll explain as soon as it shows up. Go for it!
+PT: Continue treinando e avançando: as lutas chegam. O que acontecer pela primeira vez eu explico assim que aparecer. Vamos lá!
+
+ES: Te ofrecen una pelea
+EN: You've been offered a fight
+PT: Oferecem uma luta a você
+
+ES: Contra quién, cuánto se cobra y qué día. Al aceptar empieza el campamento, que es la preparación.
+EN: Who against, how much it pays and what day. Once you accept, the camp begins: that's the preparation.
+PT: Contra quem, quanto paga e em que dia. Ao aceitar começa o camp, que é a preparação.
+
+ES: ¿Te conviene?
+EN: Is it a good fight for you?
+PT: Vale a pena para você?
+
+ES: Aquí se comparan los dos, y abajo pone quién es favorito. Ganar a alguien mejor colocado te sube más. De amateur hay que aceptar; de profesional puedes rechazar hasta tres.
+EN: Here the two of you are compared, and below it says who's the favorite. Beating someone ranked higher moves you up more. As an amateur you have to accept; as a pro you can turn down up to three.
+PT: Aqui os dois são comparados, e abaixo diz quem é o favorito. Vencer alguém mais bem colocado faz você subir mais. Como amador é preciso aceitar; como profissional você pode recusar até três.
+
+ES: Aquí se comparan los dos, y abajo pone quién es favorito. Ganar a alguien mejor colocado le sube más. De amateur hay que aceptar; de profesional se pueden rechazar hasta tres.
+EN: Here the two are compared, and below it says who's the favorite. Beating someone ranked higher moves him up more. As an amateur the fight has to be accepted; as a pro up to three can be turned down.
+PT: Aqui os dois são comparados, e abaixo diz quem é o favorito. Vencer alguém mais bem colocado faz ele subir mais. Como amador é preciso aceitar; como profissional dá para recusar até três.
+
+ES: Te has quedado sin contrato
+EN: You're out of contract
+PT: Você ficou sem contrato
+
+ES: Sin promotora no hay peleas. Sigue entrenando y avanza días: llegarán ofertas. Cuanto mejor sea tu récord, mejores promotoras llaman.
+EN: Without a promotion there are no fights. Keep training and move the days forward: offers will come. The better your record, the better the promotions that call.
+PT: Sem promotora não há lutas. Continue treinando e avance os dias: as ofertas vão chegar. Quanto melhor seu cartel, melhores promotoras ligam.
+
+ES: Los médicos te paran
+EN: The doctors have stopped you
+PT: Os médicos param você
+
+ES: Después de una pelea dura no te dejan pelear durante un tiempo, para que te recuperes. Avanza días y se pasa solo.
+EN: After a hard fight they don't let you compete for a while, so you can recover. Move the days forward and it passes on its own.
+PT: Depois de uma luta dura não deixam você lutar por um tempo, para se recuperar. Avance os dias e passa sozinho.
+
+ES: La mesa de negociación
+EN: The negotiating table
+PT: A mesa de negociação
+
+ES: Sube o baja lo que quieras de su oferta. Antes de proponer, arriba ves qué probabilidad hay de cerrar. Si pides demasiado, se pueden levantar.
+EN: Raise or lower whatever you want in their offer. Before you propose, you can see above how likely a deal is. Ask for too much and they may walk away.
+PT: Aumente ou diminua o que quiser na oferta deles. Antes de propor, acima você vê a probabilidade de fechar. Se pedir demais, eles podem se levantar.
+
+ES: Que elija tu entrenador
+EN: Let your coach choose
+PT: Deixe seu treinador escolher
+
+ES: Campamento para la pelea
+EN: Camp for the fight
+PT: Camp para a luta
+
+ES: Elige en el Gimnasio qué trabajar
+EN: Choose in the Gym what to work on
+PT: Escolha na Academia o que trabalhar
+
+ES: Hoy, descanso
+EN: Today, rest
+PT: Hoje, descanso
+
+ES: Tu gente y tu dinero
+EN: Your people and your money
+PT: Sua gente e seu dinheiro
+
+ES: Ver y consultar
+EN: Look things up
+PT: Ver e consultar
+
+ES: El golpe recto y rápido con la mano de delante.
+EN: The quick, straight punch with the lead hand.
+PT: O golpe reto e rápido com a mão da frente.
+
+ES: El golpe fuerte con la mano de atrás.
+EN: The power punch with the rear hand.
+PT: O golpe forte com a mão de trás.
+
+ES: Golpes curvos, de cerca.
+EN: Curved punches, up close.
+PT: Golpes curvos, de perto.
+
+ES: A la pierna, al cuerpo y a la cabeza.
+EN: To the leg, the body and the head.
+PT: Na perna, no corpo e na cabeça.
+
+ES: Moverte para que no te alcancen.
+EN: Moving so they can't catch you.
+PT: Mover-se para que não te alcancem.
+
+ES: Llevar al otro al suelo.
+EN: Taking the other fighter to the ground.
+PT: Levar o outro ao chão.
+
+ES: Pelear agarrados, de pie.
+EN: Fighting tied up, on your feet.
+PT: Lutar agarrados, em pé.
+
+ES: Mantenerle debajo una vez en el suelo.
+EN: Keeping him underneath once you're on the ground.
+PT: Mantê-lo por baixo quando já estão no chão.
+
+ES: Defenderte y atacar con la espalda en el suelo.
+EN: Defending and attacking with your back on the ground.
+PT: Defender-se e atacar com as costas no chão.
+
+ES: Acabar la pelea por el cuello.
+EN: Finishing the fight by the neck.
+PT: Acabar a luta pelo pescoço.
+
+ES: Acabar la pelea por un brazo o una pierna.
+EN: Finishing the fight by an arm or a leg.
+PT: Acabar a luta por um braço ou uma perna.
+
+ES: Que no te acaben a ti con una llave o una estrangulación.
+EN: Not getting finished yourself by a joint lock or a choke.
+PT: Não deixar que acabem com você numa chave ou num estrangulamento.
+
+ES: Echar las piernas atrás para que no te derriben.
+EN: Throwing your legs back so they can't take you down.
+PT: Jogar as pernas para trás para não ser derrubado.
+
+ES: Soltarte cuando te agarran de pie.
+EN: Breaking free when they tie you up standing.
+PT: Soltar-se quando te agarram em pé.
+
+ES: Qué es cada habilidad
+EN: What each skill is
+PT: O que é cada habilidade
+
+ES: Marca las que quieras y avanza días: van subiendo solas.
+EN: Tick the ones you want and move the days forward: they go up on their own.
+PT: Marque as que quiser e avance os dias: elas sobem sozinhas.
+
+ES: El precio de la derecha es para subirla ya, pagando.
+EN: The price on the right is for raising it right now, by paying.
+PT: O preço à direita é para subi-la já, pagando.
+
+ES: Esto se paga
+EN: This costs money
+PT: Isto se paga
+
+ES: El precio sube esa habilidad al momento, sin entrenar.
+EN: The price raises that skill on the spot, without training.
+PT: O preço sobe essa habilidade na hora, sem treinar.
+
+ES: Si la quieres, vuelve a tocarlo. Para entrenarla, marca su casilla.
+EN: If you want it, tap it again. To train it, tick its box.
+PT: Se quiser, toque de novo. Para treiná-la, marque a caixinha.
+
+ES: Cada día
+EN: Every day
+PT: Todo dia
+
+ES: Equilibrio, presión, derribo o distancia. Cámbiala en cualquier minuto; debajo pone qué hace la elegida.
+EN: Balance, pressure, takedown or distance. Change it at any minute; below it says what the one you picked does.
+PT: Equilíbrio, pressão, queda ou distância. Mude a qualquer minuto; embaixo diz o que faz a escolhida.

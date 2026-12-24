@@ -24,7 +24,7 @@ extension _TabGym on _HomeScreenState {
       cacheExtent: Tutorial.instancia.activo ? 6000 : null,
       children: [
         CabeceraConFoto(
-          enCamp ? 'Training camp' : 'Gimnasio',
+          enCamp ? 'Campamento' : 'Gimnasio',
           // La misma foto con campamento y sin él, y baja: los botones del
           // día (entrenar, sparring, descansar) se ven sin deslizar.
           foto: Escena.entreno,
@@ -492,9 +492,32 @@ extension _TabGym on _HomeScreenState {
     return ListenableBuilder(listenable: _seleccion, builder: (_, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       AppTheme.sectionHeader(
         'Qué entrenar',
-        trailing: TagChip('${elegidas.length}/$maximo',
-            color: elegidas.isEmpty ? AppColors.muted : AppTheme.skin.ink),
+        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+          Semantics(
+            button: true,
+            label: traducir('Qué es cada habilidad'),
+            child: Pressable(
+              key: const Key('queEsCadaHabilidad'),
+              onTap: _queEsCadaHabilidad,
+              child: const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                child: Icon(Icons.help_outline, size: 20, color: AppColors.muted),
+              ),
+            ),
+          ),
+          TagChip('${elegidas.length}/$maximo', color: elegidas.isEmpty ? AppColors.muted : AppTheme.skin.ink),
+        ]),
       ),
+      // Para quien no sabe qué elegir: lo que él pondría hoy.
+      if (elegidas.isEmpty) ...[
+        GhostButton(
+          key: const Key('queElijaElEntrenador'),
+          label: 'Que elija tu entrenador',
+          icon: Icons.assignment_ind_outlined,
+          onPressed: () => _cambiarSeleccion(() => elegidas.addAll(m.loQueTocaEntrenar(cuantas: maximo))),
+        ),
+        const SizedBox(height: AppSpace.md),
+      ],
       for (final (i, cat) in _categoriasDeHabilidad().indexed)
         TutorialAncla(
           // El tutorial enfoca la primera categoría.
@@ -512,6 +535,26 @@ extension _TabGym on _HomeScreenState {
           ),
         ),
     ]));
+  }
+
+  void _queEsCadaHabilidad() => explicar(context, 'Qué es cada habilidad', [
+        'Marca las que quieras y avanza días: van subiendo solas.',
+        'El precio de la derecha es para subirla ya, pagando.',
+        for (final e in kQueHaceCadaHabilidad.entries) '${traducir(kSubSkillNames[e.key]!)}: ${traducir(e.value)}',
+      ]);
+
+  /// El precio sube la habilidad al momento. La primera vez se dice, para que
+  /// nadie pague creyendo que solo la marca.
+  Future<void> _comprarHabilidad(String skill) async {
+    if (widget.manager.primerosPasos != null && !AppPrefs.paseVisto('comprarHabilidad')) {
+      AppPrefs.setPaseVisto('comprarHabilidad', true);
+      await explicar(context, 'Esto se paga', [
+        'El precio sube esa habilidad al momento, sin entrenar.',
+        'Si la quieres, vuelve a tocarlo. Para entrenarla, marca su casilla.',
+      ]);
+      return;
+    }
+    _recarga(() => widget.manager.buySubSkillUpgrade(skill));
   }
 
   Widget _filaHabilidad(String skill, int valor, Set<String> elegidas, int maximo) {
@@ -575,7 +618,7 @@ extension _TabGym on _HomeScreenState {
                 : Pressable(
                     sonido: Sfx.coin,
                     onTap: m.money >= coste
-                        ? () => _recarga(() => m.buySubSkillUpgrade(skill))
+                        ? () => _comprarHabilidad(skill)
                         : null,
                     child: Container(
                       alignment: Alignment.center,

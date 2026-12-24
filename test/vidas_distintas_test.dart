@@ -102,6 +102,21 @@ _Vida _vivir({required int semilla, required int anos, required bool Function(Ra
 }
 
 void main() {
+  test('a quien dice que sí, la vida le llega: pareja, boda e hijos en una carrera', () {
+    // Con un 6 % fijo al mes y perdiendo el turno si había pasado otra cosa, en
+    // doce años nadie se casaba, y separarse o pagar manutención no salía nunca.
+    int casados = 0, padres = 0;
+    for (final int s in const [3, 14, 25, 36]) {
+      final m = _vivir(semilla: s, anos: 9, decide: (_) => true).m;
+      if (m.vida.estado == EstadoSentimental.casado || m.vida.ex.isNotEmpty) casados++;
+      if (m.vida.hijos > 0 || m.vida.bebeEnCamino > 0) padres++;
+    }
+    expect(casados, greaterThanOrEqualTo(3));
+    expect(padres, greaterThanOrEqualTo(2));
+    expect(ganasDeSeguir(0), lessThan(ganasDeSeguir(5)));
+    expect(mesesParaSeguir(EstadoSentimental.casado, hijos: 1), greaterThan(mesesParaSeguir(EstadoSentimental.casado)));
+  });
+
   test('dos carreras con decisiones opuestas acaban en vidas distintas', () {
     final si = _vivir(semilla: 22, anos: 6, decide: (_) => true);
     final no = _vivir(semilla: 22, anos: 6, decide: (_) => false);

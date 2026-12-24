@@ -504,7 +504,7 @@ extension _TabRanking on _HomeScreenState {
         child: Row(children: [
           SizedBox(
             width: 38,
-            child: Tx(p.rank > 15 ? 'NR' : '#${p.rank}',
+            child: Tx(p.rank > 15 ? '–' : '#${p.rank}',
                 style: AppTheme.stat(size: 15, color: soyYo ? AppTheme.skin.ink : AppColors.muted)),
           ),
           // Sin foto: las caras se repiten entre tantos peleadores. Sus iniciales.

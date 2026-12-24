@@ -138,7 +138,7 @@ extension LosTuyosEnLaPartida on Manager {
 
   Cogidas get tardesCogidas {
     final s = segundaVida;
-    final int hijos = casa.estan.where((c) => c.papel == Papel.hijo && c.edad(year) < 14).length;
+    final int hijos = casa.estan.where((c) => c.papel == Papel.hijo && c.edad(year) < 14 && vida.custodia[int.tryParse(c.clave.replaceFirst('hijo.', ''))] != Custodia.conSuMadre).length;
     return Cogidas(
       campamento: peleasTu && scheduledFight != null ? 3 : 0,
       marcas: min(2, activeSponsors.length),

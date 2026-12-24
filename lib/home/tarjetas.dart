@@ -406,7 +406,7 @@ extension _Tarjetas on _HomeScreenState {
     final List<FightOffer> todas = [oferta, ...oferta.otras]
       ..sort((a, b) => orden.indexOf(a.etiqueta ?? '').compareTo(orden.indexOf(b.etiqueta ?? '')));
     String detalle(FightOffer o) =>
-        '${o.opponent.rank >= 1 && o.opponent.rank <= 15 ? '#${o.opponent.rank}' : 'NR'}  ·  ${fmtDinero(o.purse)}';
+        '${o.opponent.rank >= 1 && o.opponent.rank <= 15 ? '#${o.opponent.rank}' : 'Sin ranking'}  ·  ${fmtDinero(o.purse)}';
     return Row(children: [
       for (int i = 0; i < todas.length; i++) ...[
         if (i > 0) const SizedBox(width: 6),
@@ -472,7 +472,7 @@ extension _Tarjetas on _HomeScreenState {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpace.md),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        FightPoster(
+        TutorialAncla(AnclaTutorial.ofertaPelea, child: FightPoster(
           tu: m.currentFighter,
           rival: opponent,
           cabecera: oferta.granPrix
@@ -486,7 +486,7 @@ extension _Tarjetas on _HomeScreenState {
           trailing: m.esCompanero(opponent.name)
               ? const TagChip('Compañero', color: AppColors.warning)
               : (rivalidad == null ? null : TagChip(rivalidad, color: AppColors.danger)),
-        ),
+        )),
         const SizedBox(height: 8),
         if (oferta.otras.isNotEmpty) ...[
           _elegirRival(oferta),
@@ -496,7 +496,7 @@ extension _Tarjetas on _HomeScreenState {
           margin: EdgeInsets.zero,
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            TaleOfTheTape(tu: m.currentFighter, rival: opponent, compacta: true),
+            TutorialAncla(AnclaTutorial.ofertaDatos, child: TaleOfTheTape(tu: m.currentFighter, rival: opponent, compacta: true)),
             const SizedBox(height: 8),
             if (oferta.peso != null) ...[
               Tx('Pelea de una sola noche en ${nombrePeso(oferta.peso!).toLowerCase()} '

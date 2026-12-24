@@ -10,6 +10,7 @@ enum _PaginaPrepelea { rival, preparacion, noche }
 /// rueda de prensa). Se repinta con [_revision], como las apps del móvil.
 extension _Prepelea on _HomeScreenState {
   Future<void> _abrirPrepelea({_PaginaPrepelea pagina = _PaginaPrepelea.rival}) {
+    widget.manager.hasEstadoEn('prepelea');
     final ValueNotifier<_PaginaPrepelea> elegida = ValueNotifier(pagina);
     return Navigator.of(context)
         .push(MaterialPageRoute<void>(

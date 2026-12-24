@@ -11,6 +11,7 @@ import 'casas.dart';
 import 'deportes_de_la_partida.dart';
 import 'tu_casa.dart';
 import 'memoria.dart';
+import 'separacion.dart';
 import 'tu_gente.dart';
 
 /// De qué va, para el color y el icono.
@@ -63,6 +64,9 @@ extension AgendaDeLaPartida on Manager {
     if (bolsillo.aval > 0) mes(bolsillo.avalHasta, 'Vence el aval que firmaste', bolsillo.avalDe, DeQueEs.dinero);
     for (final p in consecuencias.pagos) {
       mes(hoy + p.meses - 1, p.alMes < 0 ? 'Último pago' : 'Último cobro', p.concepto, DeQueEs.dinero);
+    }
+    for (final i in hijosFueraDeCasa) {
+      mes((vida.nacimientos[i] + 18) * 12, 'Cumple dieciocho', '${casa.porClave('hijo.$i')?.nombre ?? 'Tu hijo'}: dejas de pagar su manutención', DeQueEs.dinero);
     }
     if (agentContract case final a?) mes(hoy + a.monthsRemaining, 'Acaba el contrato con ${a.agent.name}', 'Tu representante', DeQueEs.contrato);
     if (consecuencias.unicaMarca case (final String marca, final int hasta)) mes(hasta, 'Acaba la exclusiva con $marca', '', DeQueEs.contrato);

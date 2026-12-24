@@ -28,7 +28,7 @@ Future<Manager> _abrir() async {
   return (await SaveGame.load())!;
 }
 
-final List<TipoDeHistoria> _deCasa = [for (final t in TipoDeHistoria.values) if (t.deCasa && !t.nueva) t];
+final List<TipoDeHistoria> _deCasa = [for (final t in TipoDeHistoria.values) if (t.deCasa && !t.nueva && !t.deLaVida) t];
 
 /// Deja la partida lista para que [t] pueda empezar.
 void _preparar(Manager m, TipoDeHistoria t, int n) {
@@ -162,7 +162,7 @@ void main() {
         }
         expect(sale, isTrue, reason: '${t.name} no encuentra con quién');
         final Historia h = m.historias.abiertas.single;
-        for (int paso = 0; paso < 5 && m.historias.abiertas.isNotEmpty; paso++) {
+        for (int paso = 0; paso < 5 && m.historias.abiertas.contains(h); paso++) {
           final RandomEvent? ev = m.pendingEvent;
           if (ev == null) {
             _pasanMeses(m, h, n + paso);
@@ -175,7 +175,8 @@ void main() {
           if (m.isRetired) break;
         }
         if (h.tipo != TipoDeHistoria.prometeme && h.tipo != TipoDeHistoria.nadieLoVeLimpio) {
-          expect(m.historias.abiertas, isEmpty, reason: '${t.name} se queda a medias ($n)');
+          // Si os habéis separado, queda por decidir con quién viven tus hijos.
+          expect(m.historias.abiertas.where((x) => x.tipo != TipoDeHistoria.laCustodia), isEmpty, reason: '${t.name} se queda a medias ($n)');
         }
       }
     }

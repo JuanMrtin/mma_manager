@@ -9,6 +9,7 @@ enum _PaginaDesarrollo { atributos, evolucion, potencial }
 /// Se repinta con [_revision], como el centro de prepelea.
 extension _Desarrollo on _HomeScreenState {
   Future<void> _abrirDesarrollo({_PaginaDesarrollo pagina = _PaginaDesarrollo.atributos}) {
+    widget.manager.hasEstadoEn('desarrollo');
     final ValueNotifier<_PaginaDesarrollo> elegida = ValueNotifier(pagina);
     return Navigator.of(context)
         .push(MaterialPageRoute<void>(

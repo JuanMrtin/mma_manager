@@ -21,6 +21,7 @@ import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/reputaciones.dart';
 import 'package:mma_manager/reportajes.dart';
 import 'package:mma_manager/save_game.dart';
+import 'package:mma_manager/separacion.dart';
 import 'package:mma_manager/shop.dart';
 import 'package:mma_manager/tecnicos_de_la_partida.dart';
 import 'package:mma_manager/tu_gente.dart';
@@ -180,7 +181,7 @@ Map<String, Object?> estadoDe(Manager m) {
     'cardio': f.cardio, 'mandíbula': f.chin, 'iq': f.fightIq, 'techo': f.potentialCap, 'habilidades': f.subSkills, 'fans': f.socialMediaFollowers, //
     for (final e in c.toJson().entries) 'c.${e.key}': e.value,
     'equipo': m.companeros, 'gimnasio': m.currentGym?.clave, 'calor': m.calorDeRivalidad, 'rivales': m.rivals, 'pide': m.rivalPedido,
-    'tensión': m.vida.tension, 'pareja': m.vida.pareja,
+    'tensión': m.vida.tension, 'pareja': m.vida.pareja, 'casa': m.vida.toJson(),
     'los tuyos': [for (final x in m.casa.todos) [x.nombre, x.cerca, x.salud]], 'gestos': {for (final g in m.casa.gestos.entries) g.key.name: g.value},
     'carácter': m.casa.manera.toString(),
     'kilos': f.currentWeightKg, 'parado': m.avancesParado, 'pelea en': m.scheduledFight == null ? 0 : m.weeksUntilFight(),
@@ -244,6 +245,16 @@ List<String> loQueNoSeCumple(Manager m, String dice, String antes) {
   pide(RegExp('sin promotora|Dejas la acreditación|romper tu contrato, y lo hace'), m.currentLeague == null, 'sigues teniendo promotora');
   pide(RegExp('Te quedas sin agente|sin agente\\.'), m.agentContract == null, 'sigues teniendo agente');
   pide('Lo dejáis', !m.vida.conPareja, 'seguís juntos');
+  // Las de lib/historias_de_la_vida.dart.
+  pide('Vais a ser padres', m.vida.bebeEnCamino > 0, 'no viene nadie');
+  pide(RegExp('de manutención hasta que'), m.vida.manutencion > 0 && m.hijosFueraDeCasa.isNotEmpty, 'no pagas nada por tus hijos');
+  pide(RegExp('Viven contigo|no pagas manutención'), m.hijosFueraDeCasa.isEmpty && m.vida.manutencion == 0, 'siguen fuera de casa');
+  pide(RegExp('Lo ganado hasta hoy sigue siendo de los dos'), m.vida.regimen == Regimen.separacion && m.vida.deElla >= 0, 'seguís en gananciales');
+  pide(RegExp('Lo que ganes desde hoy es de los dos'), m.vida.regimen == Regimen.gananciales && m.vida.deElla == 0, 'no habéis vuelto a gananciales');
+  pide(RegExp('por alguien que esté en casa a esa hora'), m.consecuencias.pagos.any((p) => p.concepto == 'Las tardes en casa'), 'no pagas a nadie');
+  pide(RegExp('[Ss]eguís en gananciales'), m.vida.regimen == Regimen.gananciales, 'tenéis separación');
+  pide('Ya no le pagas nada', !m.consecuencias.pagos.any((p) => p.concepto.contains('inversor')), 'sigues pagando');
+  if (tras(r'Se queda en \$([\d.,]+) al mes') != null && m.vida.manutencion == 0) mal.add('no pagas manutención');
   pide(RegExp(r'^\S* ?Firmad|pelea está firmada|pelea ya está firmada|tienes tu pelea por el cinturón', multiLine: true), m.scheduledFight != null, 'no hay pelea firmada');
   pide(RegExp(r'llegarás algo peor a las peleas'), m.castigoPorLoQueArrastras > 0, 'no llegas peor');
   pide('Esa lesión se queda contigo', f.chronicInjuries.isNotEmpty, 'no hay lesión');

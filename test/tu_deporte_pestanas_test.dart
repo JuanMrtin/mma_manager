@@ -85,6 +85,8 @@ Manager _conOferta(Deporte d, String org) {
     ..galaPendiente = null
     ..injuredWeeks = 0
     ..suspensionMedica = 0
+    // Ni parado por una decisión de estos tres años.
+    ..consecuencias.pausa = null
     ..carreraNueva = false
     ..currentLeagueOffer = null;
   m.losDeportes.solicitudes.clear();

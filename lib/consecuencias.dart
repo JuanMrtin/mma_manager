@@ -20,6 +20,7 @@ import 'memoria.dart';
 import 'reputaciones.dart';
 import 'tecnicos_de_la_partida.dart';
 import 'fuera_de_casa.dart';
+import 'separacion.dart';
 import 'tu_gente.dart';
 import 'gimnasios_de_la_partida.dart';
 
@@ -656,6 +657,7 @@ extension LoQueDejaCadaDecision on Manager {
       apuntar(p.concepto, p.alMes);
       if (--p.meses <= 0) c.pagos.remove(p);
     }
+    mesDeLaManutencion();
     // Se acabó el año y no dijiste nada: vuelves.
     if (c.viviendoFuera != 0 && !vivesEnOtroPais) {
       dejarDePagar(kVivirFuera);

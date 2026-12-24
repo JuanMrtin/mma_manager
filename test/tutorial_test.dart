@@ -226,31 +226,46 @@ void main() {
     await _tocar(t, _boton('Avanzar 2 días'));
     expect(m.currentAbsWeek, hoy + 1);
 
-    // Los menús. Al avanzar ha podido saltar un suceso: no lo corta.
-    if (_tu.paso?.id == 'objetivos') {
-      await _paso(t, 'objetivos');
-      await _siguiente(t);
-    }
-    for (final id in ['ficha', 'atributos', 'gimnasio', 'peso', 'ligas']) {
-      await _paso(t, id);
-      await _siguiente(t);
-    }
-    // El IMAF no tiene campeón: la tarjeta va sin foco.
-    await _paso(t, 'ranking', foco: false);
+    // Y ya está: a jugar. Al avanzar ha podido saltar un suceso: no lo corta.
+    await _paso(t, 'inicioFin');
+    final (int actual, int total) = _tu.progreso;
+    expect(actual, total, reason: 'el último es el último');
+    m
+      ..pendingEvent = null
+      ..currentOffer = null;
     await _siguiente(t);
-    await _paso(t, 'movil');
+    expect(_tu.activo, isFalse);
+    expect(_tarjeta, findsNothing);
+
+    // Cada pestaña se explica al abrirla, y solo la primera vez.
+    for (final (pestana, pasos) in [
+      ('PELEADOR', ['ficha', 'atributos']),
+      ('GIMNASIO', ['gimnasio', 'peso']),
+      ('RANKING', ['ligas', 'ranking']),
+    ]) {
+      await t.tap(find.text(pestana).last);
+      await _esperar(t, 2);
+      for (final id in pasos) {
+        // El IMAF no tiene campeón: la tarjeta va sin foco.
+        await _paso(t, id, foco: id != 'ranking');
+        await _siguiente(t);
+      }
+      expect(_tu.activo, isFalse, reason: pestana);
+    }
+    await t.tap(find.text('GIMNASIO').last);
+    await _esperar(t, 4);
+    expect(_tu.activo, isFalse, reason: 'la segunda vez, no');
+
+    // Y el móvil, al cogerlo.
     await t.tap(find.byKey(const Key('botonMovil')));
     await _paso(t, 'movilApps');
     await _siguiente(t);
     await _paso(t, 'movilGuardar');
     await t.tap(find.byKey(const Key('phoneExit')));
     await _paso(t, 'movilAjustes');
-    await _siguiente(t);
-    await _paso(t, 'menusFin');
-    final (int actual, int total) = _tu.progreso;
-    expect(actual, total, reason: 'el último es el último');
-    // Aquí no salta el suceso que hubiera hasta cerrar el recorrido.
-    m.pendingEvent = null;
+    m
+      ..pendingEvent = null
+      ..currentOffer = null;
     await _siguiente(t);
     expect(_tu.activo, isFalse);
     expect(_tarjeta, findsNothing);
@@ -319,13 +334,73 @@ void main() {
     await _esperar(t, 12);
     expect(find.byKey(const Key('phoneExit')), findsNothing, reason: 'se guarda el móvil');
     // La carrera ya está en marcha: directo a los menús.
-    expect(_tu.fase, FaseTutorial.menus);
+    expect(kRecorrido, contains(_tu.fase));
     expect(_tarjeta, findsOneWidget);
     for (final f in Tutorial.kPases) {
-      expect(AppPrefs.paseVisto(f.name), isFalse, reason: 'lo que se explica en vivo vuelve a salir');
+      expect(AppPrefs.paseVisto(f.name), kRecorrido.contains(f), reason: 'lo que se explica en vivo vuelve a salir');
     }
+    // Las pestañas y el móvil van seguidos, hasta el final.
+    m
+      ..pendingEvent = null
+      ..currentOffer = null;
+    if (_tu.paso?.id == 'objetivos') await _siguiente(t);
+    for (final id in ['ficha', 'atributos', 'gimnasio', 'peso', 'ligas']) {
+      await _paso(t, id);
+      await _siguiente(t);
+    }
+    expect(_tu.paso?.id, 'ranking');
+    await _siguiente(t);
+    await _paso(t, 'movil');
+    await t.tap(find.byKey(const Key('botonMovil')));
+    await _paso(t, 'movilApps');
+    await _siguiente(t);
+    await _paso(t, 'movilGuardar');
+    await t.tap(find.byKey(const Key('phoneExit')));
+    await _paso(t, 'movilAjustes');
+    await _siguiente(t);
+    await _paso(t, 'menusFin');
     await _fin(t);
     expect(_tu.activo, isFalse, reason: 'al irse la partida, se cierra');
+  });
+
+  test('quien vio el tutorial de antes no vuelve a ver las pestañas', () async {
+    SharedPreferences.setMockInitialValues({'mma_tutorial_visto': true});
+    await AppPrefs.cargar();
+    for (final f in kRecorrido) {
+      if (f != FaseTutorial.menus) expect(AppPrefs.paseVisto(f.name), isTrue, reason: f.name);
+    }
+    expect(AppPrefs.paseVisto(kPaseDelEstablo), isTrue);
+    // Lo que no había visto, sigue saliendo.
+    expect(AppPrefs.paseVisto('titulo'), isFalse);
+  });
+
+  testWidgets('la primera oferta de pelea, la suspensión y quedarse sin contrato se explican', (t) async {
+    await AppPrefs.setTutorialVisto(true);
+    final m = _enMarcha(avances: 8);
+    m
+      ..currentOffer = FightOffer(m.scheduledFight!.opponent, 7, 11, m.year, 12000)
+      ..scheduledFight = null;
+    await _montar(t, HomeScreen(manager: m));
+    await _paso(t, 'ofertaPelea');
+    await _siguiente(t);
+    await _paso(t, 'ofertaDatos');
+    await _siguiente(t);
+    m
+      ..currentOffer = null
+      ..suspensionMedica = 8;
+    await t.tap(find.text('INICIO').last);
+    await _paso(t, 'suspendido', foco: false);
+    await _siguiente(t);
+    m
+      ..suspensionMedica = 0
+      ..currentLeagueOffer = null
+      ..fightsLeftOnContract = 0;
+    m.currentFighter.history.add(FightRecord(opponentName: 'X', result: 'W', method: 'DEC', round: 3, leagueName: ''));
+    await t.tap(find.text('INICIO').last);
+    await _paso(t, 'sinContrato', foco: false);
+    await _siguiente(t);
+    expect(_tu.activo, isFalse);
+    await _fin(t);
   });
 
   testWidgets('Ajustes fuera de una carrera no ofrece el tutorial', (t) async {
@@ -437,7 +512,10 @@ void main() {
       await _esperar(t, 12);
     }
     await _paso(t, 'peleaFin');
-    m.pendingEvent = null;
+    // Los médicos pueden haberte parado: eso tiene su propia explicación.
+    m
+      ..pendingEvent = null
+      ..suspensionMedica = 0;
     await _siguiente(t);
     expect(_tu.activo, isFalse);
     expect(_tarjeta, findsNothing);
@@ -467,11 +545,23 @@ void main() {
     await _siguiente(t);
     await _paso(t, 'avanzar');
     await _tocar(t, find.byKey(const Key('avanzarGimnasio')));
-    if (_tu.paso?.id == 'objetivos') await _siguiente(t);
+    await _paso(t, 'inicioFin');
+    m
+      ..pendingEvent = null
+      ..currentOffer = null;
+    await _siguiente(t);
     // Sin el paso del peso: entrenando, el corte es cosa de cada peleador.
-    for (final id in ['establo', 'peleadores', 'capitulos', 'gimnasio', 'ligas']) {
-      await _paso(t, id);
-      await _siguiente(t);
+    for (final (pestana, pasos) in [
+      ('ESTABLO', ['establo', 'peleadores', 'capitulos']),
+      ('GIMNASIO', ['gimnasio']),
+      ('RANKING', ['ligas']),
+    ]) {
+      await t.tap(find.text(pestana).last);
+      await _esperar(t, 2);
+      for (final id in pasos) {
+        await _paso(t, id);
+        await _siguiente(t);
+      }
     }
     await _fin(t);
   });

@@ -18,6 +18,7 @@ import 'negociacion.dart';
 import 'save_game.dart';
 import 'sfx_service.dart';
 import 'theme/app_theme.dart';
+import 'tutorial.dart';
 import 'theme/promo_skin.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/glow_bar.dart';
@@ -54,6 +55,9 @@ class _MesaNegociacionScreenState extends State<MesaNegociacionScreen> {
     _mesa = m.mesaDe(_oferta);
     _palanca = m.palancaPara(_oferta);
     _pedido = _mesa.oferta.copia();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) Tutorial.instancia.quizaPase(FaseTutorial.negociar);
+    });
   }
 
   Future<void> _guardar() async {

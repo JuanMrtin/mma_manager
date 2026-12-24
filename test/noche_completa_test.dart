@@ -146,8 +146,11 @@ void main() {
     await _foto(t, '1_cara');
     await _toca(t, 'CAMPANA');
 
-    for (int i = 0; i < 40 && find.text('SIGUIENTE MINUTO').evaluate().isNotEmpty; i++) {
-      await t.tap(find.text('SIGUIENTE MINUTO'), warnIfMissed: false);
+    // Si el rival se lesiona, la pelea se para a preguntar qué haces.
+    final medico = find.text('PEDIR QUE LO MIRE EL MÉDICO');
+    bool sigue() => find.text('SIGUIENTE MINUTO').evaluate().isNotEmpty || medico.evaluate().isNotEmpty;
+    for (int i = 0; i < 44 && sigue(); i++) {
+      await t.tap(medico.evaluate().isNotEmpty ? medico : find.text('SIGUIENTE MINUTO'), warnIfMissed: false);
       await t.pump(const Duration(milliseconds: 250));
       await t.pump(const Duration(seconds: 2));
     }

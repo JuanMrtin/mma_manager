@@ -7903,3 +7903,40 @@ Aviso del dueño probando la web: «va muy pillado, los botones tardan y las ani
 - **Cómo queda, en Android** (emulador, `cortas`/`pantallas`/`dias`, p95 en ms): deslizar, 1-3 de construir y 4-5 de pintar; volver de una
   app, 1-2 y 5-9; pasar un día, 3-8 y 4-7. Las medias de pintado de «16» de algunas filas son la espera a la pantalla del emulador, no trabajo:
   la misma fila sale a 3-5 en otra pasada.
+
+## Más fácil de entender, familias de deportes y separarse de verdad (24-12-2026)
+
+Petición del dueño: que se elija el deporte en general y dentro la modalidad, que el juego sea intuitivo sin quitar nada, más decisiones
+difíciles y que separarse cueste según los papeles y los hijos.
+
+- **Empezar:** con el nombre basta. Los puntos se reparten solos según el estilo y la primera carrera viene con consejos.
+- **Primeros pasos** en el Inicio, uno cada vez, y para qué sirve cada app la primera vez que se abre. Las partidas de antes no lo ven.
+- **El tutorial, por partes:** antes iban de dieciséis a dieciocho pasos seguidos el primer día; ahora seis, y cada pestaña y el móvil se
+  explican al abrirlos. Nuevos: la primera oferta de pelea, negociar, quedarse sin contrato y la suspensión. Quien vio el de antes no
+  repite nada (`mma_tutorial_por_partes`). Desde Ajustes, con la carrera en marcha, las pestañas y el móvil siguen yendo seguidos.
+- **Recomendaciones:** qué conviene hoy (entrenar o descansar), «Que elija tu entrenador», qué es cada habilidad, qué hace cada táctica en
+  el motor y las apps del móvil por grupos, con las del día a día en la primera página. «NR», «Unranked» y «Training camp», fuera.
+- **Familias:** 21 deportes en nueve. En modalidades hermanas se puede tener fecha en dos a la vez.
+- **Separarse:** en gananciales, la mitad de lo ganado desde la boda; si no llega, se vende la casa y el resto va a 36 plazos.
+  Manutención por hijo menor: 14, 21 o 26 % de lo que se gana (la mitad en compartida), entre $200 y $9.000 por hijo.
+- **Confianza de la pareja** (0-100, empieza en 60, aparte de la tensión): casarse en gananciales, +10; pedir separación de bienes, según
+  quién sea: le parece normal (+3), firma dolida (-9 o -16) o dice que no (-20, sin boda, y si quedaba poca puede irse). Ya casados, -14
+  si firma y -22 si no; hablándolo, +5. Mueve la tensión de cada mes y las rupturas. Por debajo de 35, separarse cuesta abogados (2 % de lo
+  que tienes, de $1.500 a $25.000). Quien dejó el trabajo por la casa: $700 al mes, con tope de un cuarto de lo que tienes.
+- **La vida, a su ritmo:** la siguiente etapa salía con un 6 % fijo al mes y se perdía si había pasado otra cosa. En ocho carreras de doce
+  años nadie se casaba ni tenía hijos, así que separarse no costaba nunca nada. Ahora espera su turno y gana fuerza con los meses
+  (`ganasDeSeguir`): doce de doce llegan a boda e hijos (boda entre el tercer y el octavo año). También entrenando y con tus negocios.
+- **33 decisiones nuevas**, con todo lo que prometen comprobado en cada una de sus opciones.
+
+## La última pasada de fluidez (24-12-2026)
+
+- **En inglés y portugués, cada frase con datos costaba de 1,2 a 1,6 ms en un PC** (compilado; en un móvil, varias veces más): `traducir` recorría
+  todas las plantillas con una expresión regular. No se había visto porque solo se medía en español, que no traduce nada. Ahora se
+  buscan por un índice de cuatro letras y se casan a mano: 0,009 ms. Preparar el idioma, de 140-165 ms a 17, y a trozos con el menú ya en
+  pantalla (`prepararTraduccion`). Comprobado contra la de antes: 416.362 frases, todas iguales.
+- **Medir en los dos idiomas:** `solo.txt` admite `pantallas,en` o `dias,pt`.
+- **Deportes**, de 35-39 ms a 6-7 al abrir (cada organización se calcula al llegar a ella; parte de lo de antes era de la medida, que no
+  llenaba los deportes al cargar como hace el juego). **Logros**, de 22 a 6-8.
+- **Las pestañas que se preparan solas** esperan si hay un dedo en la pantalla o algo moviéndose.
+- **Cómo queda en Android** (emulador): ninguna pantalla pasa de 18 ms de construir al abrirse, en español ni en inglés, salvo abrir la
+  partida (19-41), que va durante la carga. Pasar un día, 21 el peor. Deslizar, 1-3 ms.

@@ -26,6 +26,7 @@
 // El test test/traduccion_test.dart comprueba que todo el texto del código
 // tiene su traducción en los dos idiomas.
 import 'dart:collection';
+import 'dart:typed_data';
 
 import '../app_lang.dart';
 import 'es_en.dart';
@@ -49,6 +50,15 @@ String traducirA(String idioma, String texto) {
   return i == null ? texto : i.traducir(texto);
 }
 
+/// Deja listo el idioma activo poco a poco, sin parar la pantalla: son veinte
+/// mil frases. En español no hay nada que hacer.
+Future<void> prepararTraduccion() async {
+  final _Idioma? i = appLang == 'es' ? null : _idioma(appLang);
+  while (i != null && !i.prepara(400)) {
+    await Future<void>.delayed(const Duration(milliseconds: 4));
+  }
+}
+
 final Map<String, _Idioma> _idiomas = {};
 
 _Idioma? _idioma(String codigo) {
@@ -59,53 +69,195 @@ _Idioma? _idioma(String codigo) {
 
 final RegExp _hueco = RegExp(r'\{(\d+)(\?([^:{}]*):([^{}]*))?\}');
 final RegExp _letra = RegExp(r'[A-Za-zÁÉÍÓÚÑÜáéíóúñü]');
+final List<int> _acentosBajos = 'áéíóúñü'.codeUnits;
+final List<int> _acentosAltos = 'ÁÉÍÓÚÑÜ'.codeUnits;
 
 class _Plantilla {
-  final RegExp patron;
+  /// La frase en español, con sus huecos.
+  final String origen;
   final String destino;
   /// El trozo fijo más largo, en minúsculas: si no está en la frase, ni se prueba.
   final String fijo;
   /// Todo el texto fijo: las de más texto son las más concretas y van antes.
   final int largo;
+  final bool mayusculas;
 
-  _Plantilla(this.patron, this.destino, this.fijo, this.largo);
+  _Plantilla(this.origen, this.destino, this.fijo, this.largo, this.mayusculas);
+
+  /// Lo fijo de cada lado de los huecos. Se parte la primera vez que una frase
+  /// puede ser suya: son miles, y en una partida se usan unas pocas.
+  late final List<String> _trozos = (mayusculas ? origen : origen.toLowerCase()).split(_hueco);
+
+  /// Lo que cae en cada hueco si [linea] es de esta plantilla; si no, null. Cada
+  /// hueco se queda con lo menos posible, como `^trozo(.*?)trozo(.*?)trozo$`: si
+  /// el primer sitio donde cabe un trozo no vale, los de después tampoco.
+  List<String>? valoresEn(String linea, String minus) {
+    final String donde = mayusculas ? linea : minus;
+    final List<String> t = _trozos;
+    if (!donde.startsWith(t.first)) return null;
+    final int fin = donde.length - t.last.length;
+    int desde = t.first.length;
+    if (fin < desde || !donde.endsWith(t.last)) return null;
+    final List<String> r = [];
+    for (int i = 1; i < t.length - 1; i++) {
+      final int n = donde.indexOf(t[i], desde);
+      if (n < 0 || n + t[i].length > fin) return null;
+      r.add(linea.substring(desde, n));
+      desde = n + t[i].length;
+    }
+    return r..add(linea.substring(desde, fin));
+  }
+}
+
+/// En minúsculas y con el mismo largo: hay letras (la İ turca) que en
+/// minúsculas ocupan dos, y descolocarían los huecos.
+String _enMinusculas(String s) {
+  final String m = s.toLowerCase();
+  if (m.length == s.length) return m;
+  final StringBuffer b = StringBuffer();
+  for (int i = 0; i < s.length; i++) {
+    final String c = s[i].toLowerCase();
+    b.write(c.length == 1 ? c : s[i]);
+  }
+  return b.toString();
+}
+
+/// Las plantillas, buscadas por cuatro letras seguidas de su trozo fijo (las
+/// menos corrientes que tenga). De una frase solo se prueban las que las llevan:
+/// recorrerlas todas costaba de 2 a 4 ms por frase en un PC, y bastante más en
+/// un móvil. Salen en el mismo orden, así que la traducción es la misma.
+class _Plantillas {
+  static const int _letras = 4, _cajones = 1 << 16;
+
+  final List<_Plantilla> todas;
+
+  /// La primera de cada cajón y la siguiente a cada una; -1, no hay más.
+  final Int32List _primera = Int32List(_cajones)..fillRange(0, _cajones, -1);
+  late final Int32List _siguiente = Int32List(todas.length)..fillRange(0, todas.length, -1);
+
+  /// Las de un trozo fijo más corto: se prueban siempre.
+  final List<int> _cortas = [];
+
+  _Plantillas(this.todas) {
+    final Int32List veces = Int32List(_cajones);
+    for (final p in todas) {
+      for (int i = 0; i + _letras <= p.fijo.length; i++) {
+        veces[_cajon(p.fijo, i)]++;
+      }
+    }
+    for (int n = 0; n < todas.length; n++) {
+      final String f = todas[n].fijo;
+      if (f.length < _letras) {
+        _cortas.add(n);
+        continue;
+      }
+      int mejor = _cajon(f, 0);
+      for (int i = 1; i + _letras <= f.length; i++) {
+        final int c = _cajon(f, i);
+        if (veces[c] < veces[mejor]) mejor = c;
+      }
+      _siguiente[n] = _primera[mejor];
+      _primera[mejor] = n;
+    }
+  }
+
+  static int _cajon(String s, int i) =>
+      (((s.codeUnitAt(i) * 31 + s.codeUnitAt(i + 1)) * 31 + s.codeUnitAt(i + 2)) * 31 + s.codeUnitAt(i + 3)) & (_cajones - 1);
+
+  /// Las que pueden casar con [minus] (una frase en minúsculas), en orden.
+  Iterable<_Plantilla> para(String minus) sync* {
+    final List<int> l = [..._cortas];
+    for (int i = 0; i + _letras <= minus.length; i++) {
+      for (int n = _primera[_cajon(minus, i)]; n >= 0; n = _siguiente[n]) {
+        l.add(n);
+      }
+    }
+    l.sort();
+    int antes = -1;
+    for (final n in l) {
+      if (n == antes) continue;
+      antes = n;
+      final _Plantilla p = todas[n];
+      if (p.fijo.isEmpty || minus.contains(p.fijo)) yield p;
+    }
+  }
 }
 
 class _Idioma {
   final Map<String, String> exacto;
-  final Map<String, String> sinMayusculas = {};
-  final List<_Plantilla> plantillas = [];
   final LinkedHashMap<String, String> _cache = LinkedHashMap();
 
-  _Idioma(this.exacto) {
-    exacto.forEach((es, otro) {
-      if (!es.contains('{')) {
-        sinMayusculas.putIfAbsent(es.toLowerCase(), () => otro);
-        return;
+  _Idioma(this.exacto);
+
+  final Map<String, String> _sinMayusculas = {};
+  final List<_Plantilla> _crudas = [];
+  late final Iterator<MapEntry<String, String>> _porHacer = exacto.entries.iterator;
+  _Plantillas? _hechas;
+
+  /// Las frases sin distinguir mayúsculas y las plantillas. Se preparan a trozos
+  /// con el menú en pantalla ([prepararTraduccion]); si hacen falta antes, enteras.
+  Map<String, String> get sinMayusculas {
+    if (_hechas == null) prepara(exacto.length + 1);
+    return _sinMayusculas;
+  }
+
+  _Plantillas get plantillas {
+    if (_hechas == null) prepara(exacto.length + 1);
+    return _hechas!;
+  }
+
+  /// Prepara [cuantas] frases más. True cuando ya están todas.
+  bool prepara(int cuantas) {
+    if (_hechas != null) return true;
+    for (int n = 0; n < cuantas; n++) {
+      if (!_porHacer.moveNext()) {
+        // Las de más texto fijo primero: son las más concretas.
+        _crudas.sort((a, b) => b.largo.compareTo(a.largo));
+        _hechas = _Plantillas(_crudas);
+        return true;
       }
-      // Lo fijo de la plantilla tiene que tener chicha: '{0} {1}' casaría con todo.
-      final String fijo = es.replaceAll(_hueco, '');
-      // Tres letras, o dos si la plantilla empieza por texto (" en {0}").
-      final int letras = _letra.allMatches(fijo).length;
-      if (letras < 2 || (letras < 3 && es.startsWith('{'))) return;
-      final StringBuffer p = StringBuffer('^');
-      int desde = 0;
-      for (final m in _hueco.allMatches(es)) {
-        p.write(RegExp.escape(es.substring(desde, m.start)));
-        p.write('(.*?)');
-        desde = m.end;
+      final String es = _porHacer.current.key;
+      if (es.contains('{')) {
+        _apuntarPlantilla(es, _porHacer.current.value);
+      } else {
+        _sinMayusculas.putIfAbsent(es.toLowerCase(), () => _porHacer.current.value);
       }
-      p.write(RegExp.escape(es.substring(desde)));
-      p.write(r'$');
-      final String clave = es.replaceAll(_hueco, '\u0000').split('\u0000').fold('', (a, b) => b.length > a.length ? b : a);
-      // Una plantilla en mayúsculas ("ASALTO {0}") solo casa con texto en
-      // mayúsculas; las demás, sin distinguir ("Asalto {0}" casa con "ASALTO 3").
-      final bool mayusculas = _letra.allMatches(fijo).every((m) => m.group(0) == m.group(0)!.toUpperCase());
-      plantillas.add(_Plantilla(RegExp(p.toString(), caseSensitive: mayusculas, dotAll: true), otro,
-          clave.toLowerCase(), fijo.length));
-    });
-    // Las de más texto fijo primero: son las más concretas.
-    plantillas.sort((a, b) => b.largo.compareTo(a.largo));
+    }
+    return false;
+  }
+
+  void _apuntarPlantilla(String es, String otro) {
+    // Lo fijo de la plantilla, y el trozo más largo.
+    int largo = 0, letras = 0, desde = 0;
+    bool minusculas = false;
+    String clave = '';
+    void trozo(int hasta) {
+      for (int i = desde; i < hasta; i++) {
+        final int c = es.codeUnitAt(i);
+        final bool baja = c >= 0x61 && c <= 0x7A || _acentosBajos.contains(c);
+        if (baja) minusculas = true;
+        if (baja || c >= 0x41 && c <= 0x5A || _acentosAltos.contains(c)) letras++;
+      }
+      largo += hasta - desde;
+      if (hasta - desde > clave.length) clave = es.substring(desde, hasta);
+    }
+
+    for (int i = es.indexOf('{'); i >= 0; i = es.indexOf('{', i)) {
+      final Match? h = _hueco.matchAsPrefix(es, i);
+      if (h == null) {
+        i++;
+        continue;
+      }
+      trozo(i);
+      desde = i = h.end;
+    }
+    trozo(es.length);
+    // Tiene que tener chicha: '{0} {1}' casaría con todo. Tres letras, o dos si
+    // la plantilla empieza por texto (" en {0}").
+    if (letras < 2 || (letras < 3 && es.startsWith('{'))) return;
+    // Una plantilla en mayúsculas ("ASALTO {0}") solo casa con texto en
+    // mayúsculas; las demás, sin distinguir ("Asalto {0}" casa con "ASALTO 3").
+    _crudas.add(_Plantilla(es, otro, clave.toLowerCase(), largo, !minusculas));
   }
 
   String traducir(String texto) {
@@ -179,10 +331,9 @@ class _Idioma {
   /// Cuánto texto fijo tiene lo que casa con [linea]. Cero, si nada.
   int _cuantoSuyo(String linea) {
     if (exacto.containsKey(linea) || sinMayusculas.containsKey(linea.toLowerCase())) return linea.length;
-    final String minus = linea.toLowerCase();
-    for (final p in plantillas) {
-      if (p.fijo.isNotEmpty && !minus.contains(p.fijo)) continue;
-      if (p.patron.hasMatch(linea)) return p.largo;
+    final String minus = _enMinusculas(linea);
+    for (final p in plantillas.para(minus)) {
+      if (p.valoresEn(linea, minus) != null) return p.largo;
     }
     return 0;
   }
@@ -215,14 +366,11 @@ class _Idioma {
     if (lista != null) return lista;
     // Dentro de un hueco se buscan plantillas una vez más, no más hondo.
     if (profundidad > 1) return null;
-    final String minus = linea.toLowerCase();
-    for (final p in plantillas) {
-      if (p.fijo.isNotEmpty && !minus.contains(p.fijo)) continue;
-      final RegExpMatch? m = p.patron.firstMatch(linea);
-      if (m == null) continue;
-      final List<String> valores = [
-        for (int g = 1; g <= m.groupCount; g++) _valor(m.group(g) ?? '', profundidad + 1),
-      ];
+    final String minus = _enMinusculas(linea);
+    for (final p in plantillas.para(minus)) {
+      final List<String>? huecos = p.valoresEn(linea, minus);
+      if (huecos == null) continue;
+      final List<String> valores = [for (final h in huecos) _valor(h, profundidad + 1)];
       final String r = p.destino.replaceAllMapped(_hueco, (h) {
         final int n = int.parse(h.group(1)!);
         final String v = n < valores.length ? valores[n] : '';

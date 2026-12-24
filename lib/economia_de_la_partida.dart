@@ -466,7 +466,7 @@ extension EconomiaDeLaPartida on Manager {
 
   /// Lo que sale cada mes pase lo que pase.
   int get loQueSaleAlMes {
-    int n = costeDeVida + mantenimientoDeLaCasa + bolsillo.cuotas + bolsillo.papeles.alMes + (bolsillo.coche?.alMes ?? 0);
+    int n = costeDeVida + vida.manutencion + mantenimientoDeLaCasa + bolsillo.cuotas + bolsillo.papeles.alMes + (bolsillo.coche?.alMes ?? 0);
     for (final d in bolsillo.deudas.where((d) => d.con == Acreedor.promotora)) {
       n -= d.cuota;
     }

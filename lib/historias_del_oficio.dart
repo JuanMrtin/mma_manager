@@ -1999,45 +1999,41 @@ extension EscenasDelOficio on Manager {
       );
     }
     final bool casados = vida.estado == EstadoSentimental.casado;
-    final int mitad = casados ? max(0, money * 3 ~/ 10) : 0;
-    final int hijos = casa.estan.where((x) => x.papel == Papel.hijo && x.edad(year) < 18).length;
-    final int pension = hijos == 0 ? 0 : (max(500, bolsaDeReferencia * 0.05).clamp(500, 9000) / 50).round() * 50;
+    final int mitad = loQueSeLlevaria;
+    final bool hijos = casa.estan.any((x) => x.papel == Papel.hijo && x.edad(year) < 18);
     return RandomEvent(
       casados ? 'Los papeles del divorcio' : 'Dos maletas en la entrada',
       '${c.nombre} no grita. Eso es lo que da miedo.\n'
-          '${casados ? 'Si firmas, se va con ${enDolares(mitad)}.' : '«Llevo un año viviendo a solas contigo.»'}'
-          '${casados && hijos > 0 ? '\nTus hijos estarán contigo la mitad de los días.' : ''}',
+          '${!casados ? '«Llevo un año viviendo a solas contigo.»' : mitad > 0 ? 'Os casasteis en gananciales. Si firmas, se va con ${enDolares(mitad)}.' : vida.regimen == Regimen.separacion ? 'Tenéis separación de bienes: no se lleva nada tuyo.' : 'Os casasteis en gananciales, y no hay nada que repartir.'}'
+          '${hijos ? '\nY habrá que decidir dónde duermen los niños.' : ''}',
       'Pedir otra oportunidad',
       casados ? 'Firmar' : 'Dejar que se vaya',
       (_) {
         asi(Rasgo.humildad, 6);
         // Cuenta lo que hiciste cuando aún había tiempo.
-        if (_suerte((h.datos['fue'] == 1 ? 78 : 42) - max(0, vida.tension - 70))) {
+        if (_suerte((h.datos['fue'] == 1 ? 78 : 42) - max(0, vida.tension - 70) + (vida.confianza - kConfianzaDeSiempre) ~/ 3)) {
           vida.tension = 35;
           final String pelea = parar(15, 'Un mes en casa');
           _bien(h, c, 10);
           return 'Un mes entero sin gimnasio y sin pelea. Es lo único que te pide.\n$pelea'
               '${_deja(this, moral: 3, ritmo: -25, meses: 3, porque: 'Salvar tu casa')}';
         }
-        return _seRompe(h, c, mitad, pension, 'Se lo piensa. Te coge la mano. Y se va igual.');
+        return _seRompe(h, c, 'Se lo piensa. Te coge la mano. Y se va igual.');
       },
-      (_) => _seRompe(h, c, mitad, pension, casados ? 'Un bolígrafo que no pinta. Hasta para eso hay que intentarlo dos veces.' : 'El ascensor tarda mucho. Ninguno dice nada.'),
+      (_) => _seRompe(h, c, casados ? 'Un bolígrafo que no pinta. Hasta para eso hay que intentarlo dos veces.' : 'El ascensor tarda mucho. Ninguno dice nada.'),
     );
   }
 
-  String _seRompe(Historia h, Cercano c, int mitad, int pension, String frase) {
-    acabarConTuPareja();
+  String _seRompe(Historia h, Cercano c, String frase) {
     acabarHistoria(h, Desenlace.distancia);
-    // Los hijos, la mitad de los días.
+    final String reparto = separarse();
+    // Los hijos lo notan antes que nadie.
     for (final x in casa.estan) {
       if (x.papel == Papel.hijo) x.acercar(-10);
     }
     if (peleasTu && scheduledFight != null) cabezaEnCasa = true;
-    if (mitad > 0) apuntar('Divorcio', -mitad);
-    if (pension > 0) pagarCadaMes('Pensión de tus hijos', -pension, 36);
     return '$frase\n'
-        '${mitad > 0 ? 'El divorcio te cuesta ${enDolares(mitad)}.\n' : ''}'
-        '${pension > 0 ? 'Pagarás ${enDolares(pension)} al mes para tus hijos.\n' : ''}'
+        '${reparto.isEmpty ? '' : '$reparto\n'}'
         '${_deja(this, moral: -18, ritmo: -15, meses: 5, porque: 'Una casa vacía')}';
   }
 

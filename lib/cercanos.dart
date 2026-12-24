@@ -38,7 +38,8 @@ enum Oficio {
   taxi('Conduce un taxi'), hospital('Trabaja en un hospital'), escuela('Da clases en un colegio'),
   obra('Trabaja en la obra'), tienda('Lleva una tienda pequeña'), taller('Tiene las manos de un taller'),
   oficina('Trabaja en una oficina'), cocina('Trabaja en una cocina'), reparto('Reparte paquetes'),
-  jubilado('Ya no trabaja'), buscando('Busca trabajo'), estudia('Estudia'), gimnasio('Lleva un gimnasio de barrio');
+  jubilado('Ya no trabaja'), buscando('Busca trabajo'), estudia('Estudia'), gimnasio('Lleva un gimnasio de barrio'),
+  casa('Lleva la casa');
 
   const Oficio(this.texto);
   final String texto;

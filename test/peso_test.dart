@@ -115,6 +115,8 @@ void _otraVez(Manager m, double peso, Fighter rival) {
 /// llega, lo que se pierde de músculo y el cansancio que pone la dieta.
 ({double peso, double magra, double fatiga, double previsto}) _campamento(RitmoDeCorte ritmo,
     {double inicio = 80, int avances = 22}) {
+  // Los tres, con la misma suerte: así lo que cambia es el ritmo.
+  sembrarAzar(5);
   final m = _en('AFL');
   _cuerpo(m, inicio, magra: 67.5);
   m.ritmoDeCorte = ritmo;
@@ -123,6 +125,8 @@ void _otraVez(Manager m, double peso, Fighter rival) {
   double fatiga = 0;
   while (m.scheduledFight != null && m.weeksUntilFight() > 0) {
     m.pendingEvent = null;
+    m.historias.abiertas.clear();
+    m.consecuencias.pausa = null;
     m.currentOffer = null;
     m.injuredWeeks = 0;
     m.fatigue = 0;

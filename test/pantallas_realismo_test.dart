@@ -1177,11 +1177,15 @@ void main() {
       ..pareja = 'Laura'
       ..hijos = 1
       ..tension = 52
+      ..confianza = 28
       ..bebeEnCamino = 3;
     await _montar(t, m);
     await _pestana(t, 'PELEADOR');
     await t.scrollUntilVisible(find.text('FUERA DE LA JAULA'), 300, scrollable: find.byType(Scrollable).last);
     await t.pump(const Duration(milliseconds: 300));
+    await Scrollable.ensureVisible(t.element(find.byKey(const Key('confianzaEnCasa'))), alignment: 0.5);
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.textContaining('No se fía de ti'), findsOneWidget);
     await _foto(t, 'tanda9_3_vida');
 
     // Un evento de la vida en Inicio: la boda.

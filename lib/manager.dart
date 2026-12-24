@@ -99,6 +99,7 @@ import 'mensajes.dart';
 import 'hitos.dart';
 import 'cartelera.dart';
 import 'cercanos.dart';
+import 'separacion.dart';
 import 'tu_gente.dart';
 import 'momentos_de_deporte.dart';
 import 'tu_casa.dart';
@@ -9206,6 +9207,7 @@ Manager({
     mesDeLaAficion();
     mesDeLaGente();
     mesDeLasMetas(rng ?? _rng);
+    _tickVida();
     mesDeLosTuyos();
     mesDeLasConsecuencias();
     _historiasSinGimnasio();
@@ -14512,8 +14514,8 @@ Manager({
       ..estado = EstadoSentimental.soltero
       ..pareja = ''
       ..meses = 0
-      ..tension = 0
-      ..bebeEnCamino = 0;
+      ..ex = quien
+      ..tension = 0;
     _hito(TipoHito.vida, 'Lo dejas con $quien');
   }
 
@@ -15975,24 +15977,27 @@ Manager({
 
   /// Cada mes: la casa, la tensión y, si toca, la siguiente etapa.
   void _tickVida() {
-    if (entrenando || !compiteDeVerdad || isRetired) return;
+    // Peleando, entrenando o con tus negocios: la vida no espera a nadie.
+    if (peleasTu && !compiteDeVerdad) return;
     final Vida v = vida;
     final bool conFamilia = conVida && activo(Sistema.familia);
     if (!conFamilia && v.bebeEnCamino == 0) return;
     v.meses++;
     final f = currentFighter;
     if (v.conPareja) {
-      v.tension = (v.tension + tensionDelMes(enCampamento: scheduledFight != null, fatiga: fatigue)).clamp(0, 100);
-      if (v.tension < 40) f.morale = (f.morale + 1).clamp(0, 100);
+      v.tension = (v.tension + (peleasTu ? tensionDelMes(enCampamento: scheduledFight != null, fatiga: fatigue) : tensionDelOficio(tardesCogidas.negocios))).clamp(0, 100);
+      v.tension = (v.tension + tensionPorConfianza(v.confianza)).clamp(0, 100);
+      v.confianza = (v.confianza + confianzaDelMes(tension: v.tension, confianza: v.confianza, mes: month)).clamp(0, 100);
+      if (v.tension < 40 && peleasTu) f.morale = (f.morale + 1).clamp(0, 100);
     }
     // El bebé.
     if (v.bebeEnCamino > 0) {
       v.bebeEnCamino--;
       if (v.bebeEnCamino == 0) {
-        if (scheduledFight != null && weeksUntilFight() <= 4 && pendingEvent == null) {
+        if (peleasTu && scheduledFight != null && weeksUntilFight() <= 4 && pendingEvent == null) {
           pendingEvent = RandomEvent(
             'Nace tu hijo la semana de la pelea',
-            '${v.pareja} se ha puesto de parto antes de tiempo. La pelea es en ${weeksUntilFight() * 2} días.',
+            '${v.conPareja ? v.pareja : v.ex} se ha puesto de parto antes de tiempo. La pelea es en ${weeksUntilFight() * 2} días.',
             'Pelear igualmente',
             'Pedir aplazarla',
             (m) {
@@ -16013,23 +16018,38 @@ Manager({
       }
     }
     if (!conFamilia || !cabeOtraDecision || consecuencias.fuera != null) return;
-    if (pendingEvent != null || _eventCooldown > 0 || _rng.nextDouble() >= 0.06) return;
+    // Con solo tus negocios, las decisiones salen de una en una al pasar el mes.
+    if (isRetired && !entrenando && pendingEvent != null) return;
+    final int deMas = v.meses - mesesParaSeguir(v.estado, hijos: v.hijos);
+    final bool crisis = v.conPareja && v.tension >= 70;
+    if (!crisis && deMas < 0) return;
+    if (_rng.nextInt(100) >= (crisis ? kGanasDeHablar : ganasDeSeguir(deMas))) return;
     final RandomEvent? e = _siguienteEtapa()?..de = Sistema.vida;
-    if (e != null && modoDe(Sistema.vida) == Modo.automatico) {
-      loResuelveTuGente(e);
-    } else {
-      pendingEvent = e;
-    }
+    if (e == null) return;
+    contarDecision();
+    // Si acaba de pasar otra cosa, espera su turno.
+    modoDe(Sistema.vida) == Modo.automatico ? loResuelveTuGente(e) : traer(e);
+  }
+
+  /// Lo que lo de casa le hace a tu moral. La de tu pupilo no es la tuya.
+  void _animo(int n) {
+    if (peleasTu) currentFighter.morale = (currentFighter.morale + n).clamp(0, 100);
   }
 
   void _naceElBebe() {
     final Vida v = vida;
     v.hijos++;
     v.nacimientos.add(year);
-    currentFighter.morale = (currentFighter.morale + 10).clamp(0, 100);
-    _mensaje(v.pareja, v.hijos == 1 ? 'Ya está aquí. Tiene tus manos.' : 'Ya somos uno más. Ven cuando puedas.');
-    _addSocialNews('${currentFighter.name} es padre${v.hijos > 1 ? ' por ${v.hijos}ª vez' : ''}.');
+    // Si ya no estáis juntos, nace y vive con su madre.
+    final bool fuera = !v.conPareja && v.ex.isNotEmpty;
+    _animo(10);
+    _mensaje(fuera ? v.ex : v.pareja, v.hijos == 1 ? 'Ya está aquí. Tiene tus manos.' : 'Ya somos uno más. Ven cuando puedas.');
+    _addSocialNews('$tuNombreDeSiempre es padre${v.hijos > 1 ? ' por ${v.hijos}ª vez' : ''}.');
     _hito(TipoHito.vida, v.hijos == 1 ? 'Nace tu primer hijo' : 'Nace tu hijo número ${v.hijos}');
+    if (fuera) {
+      ponerCustodia([v.nacimientos.length - 1], Custodia.conSuMadre);
+      alBuzon('El juzgado', fraseDeLaManutencion, tipo: 'dinero');
+    }
   }
 
   // ── Tu hijo, peleador ──
@@ -16161,6 +16181,12 @@ Manager({
       v.nacimientos.add(year - max(0, mayor - 2 - r.nextInt(5)));
     }
     v.hijosMayores = 0;
+    if (!v.conPareja) {
+      v
+        ..estado = EstadoSentimental.casado
+        ..pareja = nombreDePareja(r)
+        ..alCasarse = patrimonioNeto;
+    }
   }
 
   /// Los años del hijo que más cerca está de cumplir 18 (y aún no los tiene),
@@ -16189,6 +16215,10 @@ Manager({
     return '$n buscará otro entrenador. Le seguirás de cerca.';
   }
 
+  String get _seCasa => peleasTu || entrenando
+      ? '$tuNombreDeSiempre se casa con ${vida.pareja}. Fiesta grande en el gimnasio.'
+      : '$tuNombreDeSiempre se casa con ${vida.pareja}. Fiesta grande en el pueblo.';
+
   /// La siguiente etapa de la vida, si toca ya (para probarla sin azar).
   RandomEvent? siguienteEtapaDeLaVida() => _siguienteEtapa();
 
@@ -16200,29 +16230,35 @@ Manager({
     if (v.conPareja && v.tension >= 70) {
       return RandomEvent(
         '${v.pareja} casi no te ve',
-        'Entre campamentos, viajes y cansancio, en casa se nota tu ausencia. ${v.pareja} te lo dice claro.',
+        peleasTu
+            ? 'Entre campamentos, viajes y cansancio, en casa se nota tu ausencia. ${v.pareja} te lo dice claro.'
+            : 'Entre llamadas, viajes y noches de pelea, en casa se nota tu ausencia. ${v.pareja} te lo dice claro.',
         'Una semana para vosotros',
-        'Después de la pelea',
+        peleasTu ? 'Después de la pelea' : 'Cuando pase este mes',
         (m) {
           m.vida.tension = (m.vida.tension - 45).clamp(0, 100);
+          m.confiar(6);
+          m._animo(6);
+          if (!m.peleasTu) return 'Una semana con el teléfono apagado. En casa respiran.';
           m.fatigue = (m.fatigue - 25).clamp(0.0, 100.0);
-          f.morale = (f.morale + 6).clamp(0, 100);
           return 'Una semana sin gimnasio. Descansas, y en casa respiran.';
         },
         (m) {
-          if (m._rng.nextInt(100) < 30) {
+          // Quien se fía de ti aguanta más.
+          if (m._rng.nextInt(100) < (30 + (kConfianzaDeSiempre - m.vida.confianza) ~/ 2).clamp(10, 60)) {
             final String quien = m.vida.pareja;
-            m.acabarConTuPareja();
-            f.morale = (f.morale - 12).clamp(0, 100);
-            return '$quien no aguanta más. Se acaba. Te toca seguir solo.';
+            final String reparto = m.separarse();
+            m._animo(-12);
+            return '$quien no aguanta más. Se acaba. Te toca seguir solo.\n$reparto'.trimRight();
           }
           m.vida.tension = (m.vida.tension + 5).clamp(0, 100);
-          f.morale = (f.morale - 3).clamp(0, 100);
+          m.confiar(-7);
+          m._animo(-3);
           return 'Lo deja estar, por ahora. La tensión sigue ahí.';
         },
       );
     }
-    if (v.meses < mesesParaSeguir(v.estado)) return null;
+    if (v.meses < mesesParaSeguir(v.estado, hijos: v.hijos)) return null;
     switch (v.estado) {
       case EstadoSentimental.soltero:
         final String n = nombreDePareja(_rng);
@@ -16230,19 +16266,21 @@ Manager({
           'Conoces a alguien',
           'Se llama $n. Os presentaron unos amigos y no habéis parado de hablar desde entonces.',
           'Darle una oportunidad',
-          'Ahora solo la jaula',
+          peleasTu ? 'Ahora solo la jaula' : 'Ahora solo el trabajo',
           (m) {
             m.vida
               ..estado = EstadoSentimental.saliendo
               ..pareja = n
+              ..confianza = kConfianzaDeSiempre
+              ..hijosDeAntes = m.vida.nacimientos.length
               ..meses = 0;
-            f.morale = (f.morale + 4).clamp(0, 100);
-            m._mensaje(n, 'Me lo pasé genial. ¿Repetimos cuando acabes de entrenar?');
+            m._animo(4);
+            m._mensaje(n, m.isRetired && !m.entrenando ? 'Me lo pasé genial. ¿Repetimos el viernes?' : 'Me lo pasé genial. ¿Repetimos cuando acabes de entrenar?');
             return 'Empezáis a veros. Te ríes más que antes.';
           },
           (m) {
             m.vida.meses = 0;
-            f.discipline = (f.discipline + 1).clamp(1, 100);
+            if (m.peleasTu) f.discipline = (f.discipline + 1).clamp(1, 100);
             return 'Le dices que ahora no es el momento. Todo para la carrera.';
           },
         );
@@ -16257,13 +16295,13 @@ Manager({
               ..estado = EstadoSentimental.pareja
               ..meses = 0;
             m.apuntar('Mudanza', -1500);
-            f.morale = (f.morale + 3).clamp(0, 100);
+            m._animo(3);
             m._hito(TipoHito.vida, 'Os vais a vivir juntos', detalle: 'Con ${m.vida.pareja}.');
             return 'Nueva casa. Por fin un sitio donde descansar de verdad.';
           },
           (m) {
             m.vida.meses = 0;
-            f.morale = (f.morale - 2).clamp(0, 100);
+            m._animo(-2);
             return '${m.vida.pareja} lo entiende, pero no le hace gracia.';
           },
         );
@@ -16272,29 +16310,73 @@ Manager({
         return RandomEvent(
           'La boda',
           'Lleváis tiempo juntos y ${v.pareja} quiere casarse. Una boda como Dios manda cuesta unos '
-              '\$${(coste / 1000).toStringAsFixed(coste % 1000 == 0 ? 0 : 1)}K.',
-          'Casarse',
+              '\$${(coste / 1000).toStringAsFixed(coste % 1000 == 0 ? 0 : 1)}K.\n'
+              '${loQueSeLeNota}\n'
+              'En gananciales, lo que ganes desde la boda es de los dos. Con separación de bienes, cada uno tiene lo suyo, pero hay que firmarlo antes.',
+          'Casaros en gananciales',
           'Más adelante',
           (m) {
-            m.vida
-              ..estado = EstadoSentimental.casado
-              ..meses = 0
-              ..tension = (m.vida.tension - 20).clamp(0, 100);
+            m.casarse(Regimen.gananciales);
+            m.vida.tension = (m.vida.tension - 20).clamp(0, 100);
+            m.confiar(10);
             m.apuntar('Boda', -coste);
-            f.morale = (f.morale + 8).clamp(0, 100);
-            m._addSocialNews('${f.name} se casa con ${m.vida.pareja}. Fiesta grande en el gimnasio.');
+            m._animo(8);
+            m._addSocialNews(m._seCasa);
             m._hito(TipoHito.vida, 'Te casas con ${m.vida.pareja}');
             return 'Una boda que nadie olvidará. Ni la cuenta del banco.';
           },
           (m) {
             m.vida.meses = 0;
-            f.morale = (f.morale - 3).clamp(0, 100);
+            m._animo(-3);
             m.vida.tension = (m.vida.tension + 10).clamp(0, 100);
+            m.confiar(-5);
             return 'Lo dejáis para más adelante. ${m.vida.pareja} no dice nada, y eso dice mucho.';
+          },
+          optionC: 'Pedirle casaros con separación de bienes',
+          onOptionC: (m) {
+            final r = m.pedirSeparacionDeBienes();
+            if (!r.firma) {
+              m._animo(-8);
+              return r.frase;
+            }
+            m.casarse(Regimen.separacion);
+            m
+              ..apuntar('Boda', -coste)
+              ..apuntar('Notario', -kCapitulaciones);
+            m._animo(4);
+            m._addSocialNews(m._seCasa);
+            m._hito(TipoHito.vida, 'Te casas con ${m.vida.pareja}');
+            return r.frase;
           },
         );
       case EstadoSentimental.casado:
         if (v.bebeEnCamino > 0 || v.hijos >= 3) return null;
+        asegurarLosTuyos();
+        if ((casa.porClave('pareja.${v.pareja}')?.edad(year) ?? 30) > 43) return null;
+        // El siguiente ya no pilla por sorpresa: se habla.
+        if (v.hijos > 0) {
+          return RandomEvent(
+            'La cuna, en el trastero',
+            '${v.pareja} ha bajado a por una maleta y ha subido con la cuna.\n«¿La damos o la montamos?»',
+            'Montarla',
+            'Dársela a alguien',
+            (m) {
+              m.vida
+                ..bebeEnCamino = 9
+                ..meses = 0;
+              m._animo(5);
+              return 'Sobran dos tornillos, como la otra vez. En nueve meses, uno más en casa.';
+            },
+            (m) {
+              m.vida.meses = 0;
+              // A veces era lo que quería oír, y a veces no.
+              final bool leDuele = m._rng.nextInt(100) < 45;
+              m.vida.tension = (m.vida.tension + (leDuele ? 9 : -4)).clamp(0, 100);
+              if (leDuele) m.confiar(-4);
+              return leDuele ? 'Se la lleva una vecina. ${m.vida.pareja} se queda un rato mirando el portal.' : 'Se la lleva una vecina. ${m.vida.pareja} pone una bici estática en el hueco.';
+            },
+          );
+        }
         return RandomEvent(
           'Vais a ser padres',
           '${v.pareja} te lo dice con una sonrisa que no le cabe en la cara: en ocho meses, uno más en casa.',
@@ -16304,14 +16386,14 @@ Manager({
             m.vida
               ..bebeEnCamino = 8
               ..meses = 0;
-            f.morale = (f.morale + 8).clamp(0, 100);
-            return 'Ahora peleas por alguien más.';
+            m._animo(8);
+            return m.peleasTu ? 'Ahora peleas por alguien más.' : 'Ahora trabajas por alguien más.';
           },
           (m) {
             m.vida
               ..bebeEnCamino = 8
               ..meses = 0;
-            f.morale = (f.morale + 3).clamp(0, 100);
+            m._animo(3);
             m.vida.tension = (m.vida.tension + 5).clamp(0, 100);
             return 'Da vértigo. Pero en ocho meses no te lo cambias por nada.';
           },
@@ -16384,6 +16466,10 @@ Manager({
   /// La carrera se acaba de crear y aún no se ha visto su Inicio: es cuando
   /// puede salir el tutorial guiado (lib/tutorial.dart). No se guarda.
   bool carreraNueva = false;
+
+  /// Los primeros pasos que ya has dado (lib/ayuda.dart). Null: carrera de
+  /// antes, o no los quieres.
+  Set<String>? primerosPasos;
 
   /// Dónde se hace el campamento de esta pelea, si no es en casa.
   DestinoDeCampamento? campamentoFuera;
@@ -20112,7 +20198,9 @@ Manager({
         if (identical(f, currentFighter)) puesto = f.rank;
       }
     }
-    _addSocialNews('Tras la derrota, ${currentFighter.name} cae al puesto #${puesto == 99 ? 'NR' : puesto}.');
+    _addSocialNews(puesto == 99
+        ? 'Tras la derrota, ${currentFighter.name} sale del ranking.'
+        : 'Tras la derrota, ${currentFighter.name} cae al puesto #$puesto.');
   }
 
   /// Anota el cambio de campeón en la historia del cinturón.

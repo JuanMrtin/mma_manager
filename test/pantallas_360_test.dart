@@ -220,7 +220,7 @@ void _pruebas() {
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await t.tap(find.text(_t('CREAR MI PELEADOR')));
     await t.pump(const Duration(milliseconds: 500));
-    expect(find.byKey(const Key('ventajaDeSalida')), findsOneWidget);
+    await t.scrollUntilVisible(find.byKey(const Key('ventajaDeSalida')), 200, scrollable: find.byType(Scrollable).first);
     await _sinDesbordes(t, 'dificultad con ventaja');
   });
 
@@ -751,9 +751,8 @@ void _pruebas() {
           find.byWidgetPredicate((w) => w is Text && (w.data ?? '').toUpperCase() == _t('Avanzar 2 días').toUpperCase());
       await t.scrollUntilVisible(avanzar, 200, scrollable: find.byType(Scrollable).first);
       await t.pumpAndSettle();
-      // «TRAINING CAMP ACTIVO / ACTIVE / ATIVO» con campamento.
-      final Finder cabeza = find.byWidgetPredicate((w) =>
-          w is Text && (camp ? (w.data ?? '').startsWith('TRAINING CAMP ') : w.data == _t('Entrenamiento').toUpperCase()));
+      final Finder cabeza = find.byWidgetPredicate(
+          (w) => w is Text && w.data == _t(camp ? 'Campamento para la pelea' : 'Entrenamiento').toUpperCase());
       Finder ultimo = find.byWidgetPredicate((w) =>
           w is Text && [_t('Descansar'), _t('Descansar 2 días')].any((d) => (w.data ?? '').toUpperCase() == d.toUpperCase()));
       if (ultimo.evaluate().isEmpty) ultimo = avanzar;
@@ -770,14 +769,16 @@ void _pruebas() {
     for (int i = 0; i < 6; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }
-    // A 360 x 640 no caben las once apps de la rejilla: hay dos páginas.
+    // A 360 x 640, un grupo de apps por página: tres.
     expect(find.byKey(const Key('paginasApps')), findsOneWidget);
-    expect(find.byKey(const Key('app-archivo')), findsNothing, reason: 'está en la segunda página');
+    expect(find.byKey(const Key('app-archivo')), findsNothing, reason: 'está en la tercera página');
     expect(find.byType(SingleChildScrollView), findsNothing, reason: 'la rejilla no se desliza en vertical');
-    await t.drag(find.byKey(const Key('paginasApps')), const Offset(-300, 0));
-    await t.pumpAndSettle();
+    for (int i = 2; i <= 3; i++) {
+      await t.drag(find.byKey(const Key('paginasApps')), const Offset(-300, 0));
+      await t.pumpAndSettle();
+      await _sinDesbordes(t, 'móvil, página $i');
+    }
     expect(find.byKey(const Key('app-archivo')), findsOneWidget);
-    await _sinDesbordes(t, 'móvil, página 2');
     // El botón de inicio vuelve a la primera página.
     await t.tap(find.byKey(const Key('phoneHomeBar')));
     await t.pumpAndSettle();
@@ -1023,6 +1024,7 @@ void _pruebas() {
     await _montar(t, const CharacterCreationScreen());
     await t.tap(find.text(_t('CREAR MI PELEADOR')));
     await t.pump(const Duration(milliseconds: 500));
+    await t.scrollUntilVisible(find.byKey(const Key('verAvanzadas')), 200, scrollable: find.byType(Scrollable).first);
     await t.ensureVisible(find.byKey(const Key('verAvanzadas')));
     await t.pump();
     await t.tap(find.byKey(const Key('verAvanzadas')));

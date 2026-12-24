@@ -22,6 +22,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:mma_manager/app_prefs.dart';
+import 'package:mma_manager/app_lang.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/cambio_de_deporte.dart';
 import 'package:mma_manager/deportes_de_la_partida.dart';
@@ -32,8 +33,10 @@ import 'package:mma_manager/home_screen.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/mi_perfil_screen.dart';
 import 'package:mma_manager/phone/phone_hub_screen.dart';
+import 'package:mma_manager/realismo_config.dart';
 import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/theme/app_theme.dart';
+import 'package:mma_manager/traduccion/traducir.dart';
 import 'package:mma_manager/tutorial.dart';
 import 'package:mma_manager/firma.dart';
 import 'package:mma_manager/momentos.dart';
@@ -70,8 +73,15 @@ Future<void> main() async {
   await _pausa(1200);
   try {
     AppPrefs.tutorialVisto = true;
+    Tutorial.instancia.saltar();
     AppPrefs.peleas3d = false;
     _solo = await queMedir();
+    // «dias,en»: lo mismo con el juego en inglés.
+    for (final l in _solo.split(',').where(kIdiomas.contains).toList()) {
+      await setLang(l);
+      await prepararTraduccion();
+      _solo = _solo.split(',').where((x) => x != l).join(',');
+    }
     await _todo();
     _calentando = false;
     await _todo();
@@ -93,9 +103,12 @@ Future<Manager> _partida(String cual) async {
   final guardado = jsonDecode(utf8.decode(const GZipDecoder().decodeBytes(await leerPartida(cual)))) as Map;
   // ignore: invalid_use_of_visible_for_testing_member
   SharedPreferences.setMockInitialValues(guardado.cast<String, Object>());
-  return (await SaveGame.load())!
+  final m = (await SaveGame.load())!
     ..pendingEvent = null
     ..carreraNueva = false;
+  // Lo mismo que hace el juego mientras carga (lib/main.dart).
+  if (m.mundo.isNotEmpty && m.modoDeDeportes != Modo.apagado) m.abrirLosDeportes();
+  return m;
 }
 
 String _ms(Duration d) => (d.inMicroseconds / 1000).toStringAsFixed(1);

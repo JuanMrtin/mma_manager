@@ -139,6 +139,7 @@ void main() {
     await _montar(t, const CharacterCreationScreen(key: ValueKey('con ventaja')));
     await t.tap(find.text(traducir('CREAR MI PELEADOR')));
     await t.pump(const Duration(milliseconds: 500));
+    await t.scrollUntilVisible(find.byKey(const Key('ventajaDeSalida')), 200, scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const Key('ventajaDeSalida')), findsOneWidget);
     await t.ensureVisible(find.byKey(const Key('usarVentaja')));
     await t.pumpAndSettle();

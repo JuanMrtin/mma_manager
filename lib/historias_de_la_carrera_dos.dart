@@ -535,8 +535,8 @@ extension EscenasDeLaCarreraDos on Manager {
         c.acercar(-30);
         acabarHistoria(h, Desenlace.distancia);
         if (vida.tension >= 55 || _suerte(45)) {
-          acabarConTuPareja();
-          return '«Era el tuyo.» Se lleva dos maletas y la carta. Lo dejáis.\n${_deja(this, moral: -25)}';
+          final String reparto = separarse();
+          return '«Era el tuyo.» Se lleva dos maletas y la carta. Lo dejáis.\n${reparto.isEmpty ? '' : '$reparto\n'}${_deja(this, moral: -25)}';
         }
         vida.tension = (vida.tension + 30).clamp(0, 100);
         return '«Era el tuyo.» Cierra la puerta despacio.\n${_deja(this, moral: -12)}';

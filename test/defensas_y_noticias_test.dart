@@ -94,9 +94,9 @@ void main() {
 
       final ranking = m.getLeagueRanking(m.currentLeague!);
       final yo = ranking.firstWhere((f) => f.name == 'Yo').rank;
-      final noticia = m.socialNewsFeed.firstWhere((n) => n.contains('cae al puesto'));
+      final noticia = m.socialNewsFeed.firstWhere((n) => n.contains(yo == 99 ? 'sale del ranking' : 'cae al puesto'));
       final String det = 'era #$antes y perdió con ${r.name} (#$rival) | ANTES $antesTxt | DESPUÉS ${foto()}';
-      expect(noticia, contains('#${yo == 99 ? 'NR' : yo}'), reason: det);
+      if (yo != 99) expect(noticia, contains('#$yo'), reason: det);
       expect(yo, (antes + 2) > 15 ? 99 : antes + 2, reason: 'baja dos puestos. $det');
 
       final puestos = ranking.where((f) => f.rank >= 1 && f.rank <= 15).map((f) => f.rank).toList()..sort();

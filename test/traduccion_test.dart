@@ -321,4 +321,27 @@ void main() {
     expect(traducirA('pt', '[R2 | 01:00] Leo explota con las caderas y logra ponerse de pie. Clima elétrico. Já era.'),
         '[R2 | 01:00] Leo explode com o quadril e consegue ficar de pé. Clima elétrico. Já era.');
   });
+
+  // Las plantillas se buscan por un índice (lib/traduccion/traducir.dart): si se
+  // dejara alguna, su frase saldría en español.
+  test('cada plantilla encuentra su frase, y al momento', () {
+    final hueco = RegExp(r'\{(\d+)(\?([^:{}]*):([^{}]*))?\}');
+    final letra = RegExp('[A-Za-zÁÉÍÓÚÑÜáéíóúñü]');
+    for (final l in const ['en', 'pt']) {
+      final sinTraducir = <String>[];
+      int cuantas = 0;
+      final reloj = Stopwatch()..start();
+      kDiccionarios[l]!.forEach((es, otro) {
+        final letras = letra.allMatches(es.replaceAll(hueco, '')).length;
+        if (!es.contains(hueco) || letras < 4 || es.contains('\n')) return;
+        cuantas++;
+        final frase = es.replaceAll(hueco, '7');
+        if (traducirA(l, frase) == frase && otro.replaceAll(hueco, '7') != frase) sinTraducir.add(frase);
+      });
+      reloj.stop();
+      expect(sinTraducir, isEmpty, reason: '$l: ${sinTraducir.take(10).join('\n')}');
+      // Recorriéndolas todas eran de 0,4 a 4 ms por frase.
+      expect(reloj.elapsedMicroseconds / cuantas, lessThan(300), reason: '$l: $cuantas frases en ${reloj.elapsedMilliseconds} ms');
+    }
+  });
 }

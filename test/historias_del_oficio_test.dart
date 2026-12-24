@@ -17,6 +17,7 @@ import 'package:mma_manager/historias_escenas.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/memoria.dart';
 import 'package:mma_manager/save_game.dart';
+import 'package:mma_manager/separacion.dart';
 import 'package:mma_manager/traduccion/traducir.dart';
 import 'package:mma_manager/tu_gente.dart';
 import 'apoyo/decisiones.dart';
@@ -59,7 +60,7 @@ void main() {
         }
         expect(sale, isTrue, reason: '${t.name} no encuentra con quién ($n)');
         final Historia h = m.historias.abiertas.single;
-        for (int paso = 0; paso < 7 && m.historias.abiertas.isNotEmpty; paso++) {
+        for (int paso = 0; paso < 7 && m.historias.abiertas.contains(h); paso++) {
           final RandomEvent? ev = m.pendingEvent;
           if (ev == null) {
             pasaElTiempo(m, h, n);
@@ -78,7 +79,8 @@ void main() {
           // Pase lo que pase, hay dónde entrenar.
           expect(m.playerGym != null || (m.currentGym != null && m.sePuedeEntrenarEn(m.currentGym!)), isTrue, reason: ev.title);
         }
-        expect(m.historias.abiertas, isEmpty, reason: '${t.name} se queda a medias ($n)');
+        // Si os habéis separado, queda por decidir con quién viven tus hijos.
+        expect(m.historias.abiertas.where((x) => x.tipo != TipoDeHistoria.laCustodia), isEmpty, reason: '${t.name} se queda a medias ($n)');
       }
     }
     for (final t in _nuevas) {
@@ -277,7 +279,9 @@ void main() {
     m.resolveEvent(optionA: false);
     expect(m.vida.conPareja, isFalse);
     expect(m.money, lessThan(dinero * 0.75));
-    expect(m.consecuencias.pagos.single.concepto, 'Pensión de tus hijos');
+    expect(m.vida.manutencion, greaterThan(0));
+    expect(m.hijosFueraDeCasa, [0]);
+    expect(m.historias.abiertas.single.tipo, TipoDeHistoria.laCustodia);
     expect(m.ritmoDeMejora, lessThan(1));
     // Si has estado, no llega a eso.
     preparar(m, TipoDeHistoria.crisis, 2);

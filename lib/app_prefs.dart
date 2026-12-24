@@ -18,6 +18,7 @@ class AppPrefs {
   static const _kModoEntrenador = 'mma_modo_entrenador';
   static const _kTutorial = 'mma_tutorial_visto';
   static const _kPase = 'mma_tutorial_pase_';
+  static const _kTutorialPorPartes = 'mma_tutorial_por_partes';
 
   /// Avisa a la raíz de la app para que aplique el cambio de animaciones.
   static final ValueNotifier<int> cambios = ValueNotifier(0);
@@ -47,6 +48,10 @@ class AppPrefs {
   static bool tutorialVisto = false;
   static final Set<String> _pasesVistos = {};
 
+  static const List<String> _pasesDelDeAntes = [
+    'tuFicha', 'tuFicha.establo', 'gimnasio', 'ranking', 'movil', 'ofertaPelea', 'sinContrato', 'suspendido', 'negociar',
+  ];
+
   static bool paseVisto(String pase) => _pasesVistos.contains(pase);
 
   static Future<void> cargar() async {
@@ -64,6 +69,14 @@ class AppPrefs {
           for (final k in p.getKeys())
             if (k.startsWith(_kPase) && p.getBool(k) == true) k.substring(_kPase.length),
         ]);
+      // Quien vio el tutorial de antes, que iba todo seguido, ya conoce las
+      // pestañas, el móvil y lo de siempre: no se le vuelve a explicar.
+      if (tutorialVisto && !(p.getBool(_kTutorialPorPartes) ?? false)) {
+        for (final pase in _pasesDelDeAntes) {
+          await setPaseVisto(pase, true);
+        }
+        await p.setBool(_kTutorialPorPartes, true);
+      }
     } catch (_) {
       // Sin preferencias se juega con los valores por defecto; y si no se puede
       // saber si el tutorial ya se vio, mejor no molestar con él.
@@ -102,6 +115,7 @@ class AppPrefs {
   static Future<void> setTutorialVisto(bool v) async {
     tutorialVisto = v;
     await _guardar(_kTutorial, v);
+    await _guardar(_kTutorialPorPartes, true);
   }
 
   static Future<void> setPaseVisto(String pase, bool v) async {

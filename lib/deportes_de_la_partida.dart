@@ -132,14 +132,15 @@ extension DeportesDeLaPartida on Manager {
     losDeportes.mundo.nombreDeFuera = nombreDeId;
     if (_deportesAlDia == losDeportes.mundo) return;
     _deportesAlDia = losDeportes.mundo;
-    final Random r = Random(1 + nombresOcupados.length * 7717 + year);
+    final Set<String> ocupados = nombresOcupados;
+    final Random r = Random(1 + ocupados.length * 7717 + year);
     if (!losDeportes.mundo.vacio) {
       losDeportes.mundo.paisDeCasa = paisDelJugador;
-      if (losDeportes.mundo.completar(rng: r, ano: year, mes: month, nuevoId: personas.nuevo, usados: {...nombresOcupados}, nombreVisible: NameOverrides.de)) pedirGuardadoDelMundo();
+      if (losDeportes.mundo.completar(rng: r, ano: year, mes: month, nuevoId: personas.nuevo, usados: ocupados, nombreVisible: NameOverrides.de)) pedirGuardadoDelMundo();
       return;
     }
     final m = losDeportes.mundo..paisDeCasa = paisDelJugador;
-    m.sembrar(rng: r, ano: year, mes: month, nuevoId: personas.nuevo, usados: {...nombresOcupados}, nombreVisible: NameOverrides.de);
+    m.sembrar(rng: r, ano: year, mes: month, nuevoId: personas.nuevo, usados: ocupados, nombreVisible: NameOverrides.de);
     // Los de las noches de siempre también viven de esto.
     for (final (Deporte d, List<Boxeador> l) in [(Deporte.boxeo, kBoxeadores), (Deporte.kickboxing, kKickboxers)]) {
       final Disciplina x = disciplina(d);

@@ -269,6 +269,9 @@ extension _Movil on _HomeScreenState {
   void _abrirMovil({String? app}) {
     final m = widget.manager;
     Tutorial.instancia.informarMovil(true);
+    if (app != null) m.hasEstadoEn('app:$app');
+    // La primera vez que se coge el móvil, qué es (si no va directo a una app).
+    if (app == null) Tutorial.instancia.quizaPase(FaseTutorial.movil);
     Navigator.of(context)
         .push(phoneRoute(PhoneHubScreen(
           apps: _appsDelMovil(),
@@ -286,6 +289,7 @@ extension _Movil on _HomeScreenState {
           resumen: (ctx) => _resumenMovil(ctx),
           avisos: _avisosMovil,
           alAbrirApp: _alAbrirApp,
+          explicarApps: m.primerosPasos != null,
         )))
         .then((_) {
       Tutorial.instancia.informarMovil(false);
@@ -298,7 +302,7 @@ extension _Movil on _HomeScreenState {
 
   /// Abrir una app cuenta como haber visto lo que tenía pendiente.
   void _alAbrirApp(String id) {
-    final m = widget.manager;
+    final m = widget.manager..hasEstadoEn('app:$id');
     if (id == 'prensa') {
       m.marcarPrensaVista();
     } else if (id == 'redes') {
@@ -472,7 +476,7 @@ extension _Movil on _HomeScreenState {
     final int aMedias = b.aMedias.fold(0, (a, x) => a + x.deEsteMes);
     final int sale = -pagos.where((p) => p.alMes < 0).fold(0, (a, p) => a + p.alMes);
     final int ingresos = m.totalSponsorIncome + academia + documental + m.sueldoDeEntrenador + entra + max(0, aMedias);
-    final int gastos = gym + equipo + especialistas + medicos + m.currentDiet.monthlyCost + vida + casa + sale + cuotas + coche + b.papeles.alMes + max(0, -aMedias);
+    final int gastos = m.vida.manutencion + gym + equipo + especialistas + medicos + m.currentDiet.monthlyCost + vida + casa + sale + cuotas + coche + b.papeles.alMes + max(0, -aMedias);
     return _pagina([
       TarjetaDelBanco(
         titular: m.entrenando ? (m.entrenador?.nombre ?? m.currentFighter.name) : m.currentFighter.name,
@@ -513,6 +517,7 @@ extension _Movil on _HomeScreenState {
           if (m.currentDiet.monthlyCost > 0) _filaImporte('Dieta', -m.currentDiet.monthlyCost),
           _filaImporte('Coste de vida', -vida),
           if (casa > 0) _filaImporte('Tu casa', -casa),
+          if (m.vida.manutencion > 0) _filaImporte('Manutención', -m.vida.manutencion),
           if (cuotas > 0) _filaImporte('Deudas', -cuotas),
           if (coche > 0) _filaImporte('Coche', -coche),
           if (b.papeles.alMes > 0) _filaImporte('Papeles', -b.papeles.alMes),

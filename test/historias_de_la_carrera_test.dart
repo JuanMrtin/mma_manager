@@ -92,7 +92,7 @@ void main() {
           noSale.update(t.name, (x) => '$x $n', ifAbsent: () => '$n');
           continue;
         }
-        for (int paso = 0; paso < 6 && m.historias.abiertas.isNotEmpty; paso++) {
+        for (int paso = 0; paso < 6 && m.historias.abiertas.contains(h); paso++) {
           final RandomEvent? ev = m.pendingEvent;
           if (ev == null) {
             _luego(m, h, n);
@@ -117,7 +117,7 @@ void main() {
           final c = m.consecuencias.toJson();
           expect(jsonEncode(Consecuencias.fromJson(jsonDecode(jsonEncode(c))).toJson()), jsonEncode(c));
         }
-        if (m.historias.abiertas.isNotEmpty) mal.add('${t.name} se queda a medias ($n): ${h.etapa} ${h.datos}');
+        if (m.historias.abiertas.any((x) => x.tipo != TipoDeHistoria.laCustodia)) mal.add('${t.name} se queda a medias ($n): ${h.etapa} ${h.datos}');
       }
     }
     if (Platform.environment['VER'] != null) File('build/sin_traducir.txt').writeAsStringSync(sin.join('\n'));

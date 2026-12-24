@@ -18,6 +18,7 @@ import 'consecuencias.dart';
 import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
 import 'disciplinas.dart';
+import 'familias.dart';
 import 'fighter.dart' show kSubSkillNames;
 import 'manager.dart';
 import 'objetivos.dart';
@@ -133,7 +134,7 @@ extension VivirDelDeporte on Manager {
     if (x.desde != 0 || x.hecho > 0) return;
     double traes = 0;
     for (final y in deportesTocados) {
-      if (y.deporte != d) traes = max(traes, llegadaA(y.deporte, d, y.hecho));
+      if (y.deporte != d) traes = max(traes, sonFamilia(y.deporte, d) ? llegadaALaHermana(y.deporte, d, y.hecho) : llegadaA(y.deporte, d, y.hecho));
     }
     x
       ..hecho = traes
@@ -175,6 +176,7 @@ extension VivirDelDeporte on Manager {
     limpiarPermisos();
     if (deportePrincipal case final Deporte d) {
       _elSueldoDelMes(d);
+      subeLaFamilia();
       _seOxida(d, r);
     }
     _adaptarseALaJaula();

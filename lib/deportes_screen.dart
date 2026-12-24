@@ -13,6 +13,7 @@ import 'casas.dart' show hermanasDe;
 import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
 import 'disciplinas.dart';
+import 'familias.dart';
 import 'fighter.dart' show FightRecord;
 import 'manager.dart';
 import 'memoria.dart';
@@ -166,6 +167,12 @@ class _DeportesScreenState extends State<DeportesScreen> {
         ]),
       );
 
+  /// Lo tuyo, lo de tu misma academia y, por familias, todo lo demás.
+  List<Deporte> get _enOrden {
+    final Deporte? d = m.deportePrincipal;
+    return {if (d != null) ...[d, ...hermanosDe(d)], for (final f in Familia.values) ...f.deportes}.toList();
+  }
+
   Widget _eligeDeporte({List<Deporte>? de}) => Padding(
         padding: const EdgeInsets.only(bottom: 10),
         child: SelectorDeOpcion<Deporte>(
@@ -173,7 +180,7 @@ class _DeportesScreenState extends State<DeportesScreen> {
           etiqueta: 'Deporte',
           icono: iconoDeDeporte(_d),
           valor: _d,
-          opciones: de ?? Deporte.values,
+          opciones: de ?? _enOrden,
           titulo: (d) => disciplina(d).nombre,
           detalle: (d) => m.comoSeTeVe(d),
           alElegir: (d) => setState(() => _alDeporte(d)),
@@ -196,7 +203,10 @@ class _DeportesScreenState extends State<DeportesScreen> {
           _nota(m.weeksUntilFight() <= 0 ? 'Es hoy.' : 'Faltan ${m.weeksUntilFight() * 2} días.', arriba: 2, color: AppColors.gold),
         ]),
       if (_compite) filaDeTuCasa(context, m, alVolver: () => setState(() => widget.alCambiar?.call())),
-      if (m.viveDeOtroDeporte && _compite) PanelDeQueVives(m: m, alHacer: _haz, alPreguntar: _seguro, alCambiar: () => setState(() => widget.alCambiar?.call())),
+      if (m.viveDeOtroDeporte && _compite) PanelDeQueVives(m: m, alHacer: _haz, alPreguntar: _seguro, alCambiar: () => setState(() => widget.alCambiar?.call()), alCompetir: (d) => setState(() {
+        _alDeporte(d);
+        _p = PaginaDeDeportes.donde;
+      })),
       if (m.tuExclusividad != null && !m.viveDeOtroDeporte && puede && _compite) PanelDelContrato(m: m, alPreguntar: _seguro),
       if (l.isEmpty)
         const OctaCard(
@@ -211,11 +221,17 @@ class _DeportesScreenState extends State<DeportesScreen> {
         PanelCard(etiqueta: 'Empezar con otro', icono: Icons.add, children: [
           _nota(m.viveDeOtroDeporte ? 'Cada tarde que le das a otro deporte se la quitas al tuyo.' : 'Cada tarde que le das a esto se la quitas a la jaula. Se aprende despacio y casi nada de lo que aprendas te sirve allí.', arriba: 0),
           const SizedBox(height: 8),
-          Wrap(spacing: 6, runSpacing: 6, children: [
-            for (final d in Deporte.values)
-              if (!l.any((f) => f.deporte == d) && d != Deporte.universitaria && m.currentFighter.age >= edadMinimaEn(d))
-                ChipCinta(disciplina(d).nombre, key: Key('empezar_${d.name}'), elegida: false, icono: iconoDeDeporte(d), onTap: () => _empezar(d)),
-          ]),
+          for (final f in Familia.values)
+            if ([
+              for (final d in f.deportes)
+                if (!l.any((x) => x.deporte == d) && d != Deporte.universitaria && m.currentFighter.age >= edadMinimaEn(d)) d,
+            ] case final List<Deporte> hay when hay.isNotEmpty) ...[
+              Padding(padding: const EdgeInsets.only(top: 6, bottom: 4), child: Tx(f.titulo, style: AppTheme.label(size: 12, color: AppColors.gold))),
+              Wrap(spacing: 6, runSpacing: 6, children: [
+                for (final d in hay)
+                  ChipCinta(f.deportes.length == 1 ? f.titulo : modalidadDe(d).nombre, key: Key('empezar_${d.name}'), elegida: false, icono: iconoDeDeporte(d), onTap: () => _empezar(d)),
+              ]),
+            ],
         ]),
     ];
   }
@@ -336,7 +352,8 @@ class _DeportesScreenState extends State<DeportesScreen> {
         _dato('Se empieza a bajar', 'A los ${x.declive} años'),
         if (x.olimpico) _nota('Cada cuatro años, el mundial son Los Juegos.', color: AppColors.gold),
       ]),
-      for (final o in _deArriba(_d)) _organizacion(o),
+      // Cada una se calcula al llegar a ella, no todas al abrir.
+      for (final o in _deArriba(_d)) Builder(key: ValueKey(o.clave), builder: (_) => _organizacion(o)),
     ];
   }
 

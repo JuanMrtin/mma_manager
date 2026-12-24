@@ -17,9 +17,12 @@ import 'reputaciones.dart';
 import 'sfx_service.dart';
 import 'theme/app_theme.dart';
 import 'traduccion/traducir.dart';
+import 'separacion.dart';
 import 'tu_gente.dart';
 import 'tu_tiempo.dart';
 import 'widgets/anim.dart';
+import 'vida.dart' show Vida;
+import 'widgets/glow_bar.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
@@ -150,6 +153,8 @@ class _MiVidaState extends State<MiVida> {
           : sueltas >= kTardesPorVisita
           ? 'Te quedan $sueltas tardes sueltas este mes. Una visita se lleva $kTardesPorVisita.'
           : 'Este mes no te quedan tardes para ir a ver a nadie.'),
+      for (final l in m.loFirmadoEnCasa) ...[const SizedBox(height: 4), _texto(l, color: AppColors.gold)],
+      if (m.vida.conPareja) ...[const SizedBox(height: 10), MedidoresDeCasa(m.vida)],
       const SizedBox(height: 10),
       for (final c in estan) _ficha(c),
       if (faltan.isNotEmpty) ...[
@@ -436,6 +441,27 @@ class GlowDeCercania extends StatelessWidget {
           ),
         ),
       );
+}
+
+/// Cómo estáis tu pareja y tú: la tensión y lo que se fía de ti.
+class MedidoresDeCasa extends StatelessWidget {
+  final Vida v;
+  const MedidoresDeCasa(this.v, {super.key});
+
+  Widget _fila(String que, int cuanto, Color color) => Row(children: [
+        SizedBox(width: 104, child: Tx(que, style: AppTheme.label(size: 9.5))),
+        const SizedBox(width: 10),
+        Expanded(child: GlowBar(value: cuanto / 100, color: color, height: 5)),
+        const SizedBox(width: 8),
+        SizedBox(width: 24, child: Tx('$cuanto', textAlign: TextAlign.end, style: AppTheme.stat(size: 13, color: color))),
+      ]);
+
+  @override
+  Widget build(BuildContext context) => Column(key: const Key('confianzaEnCasa'), children: [
+        _fila('Tensión en casa', v.tension, v.tension >= 70 ? AppColors.danger : (v.tension >= 40 ? AppColors.warning : AppColors.success)),
+        const SizedBox(height: 6),
+        _fila('Confianza', v.confianza, v.confianza < kSinFiarse ? AppColors.danger : (v.confianza < 55 ? AppColors.warning : AppColors.success)),
+      ]);
 }
 
 /// Una decisión cuando no hay pestaña de Inicio (con solo tus negocios): sale

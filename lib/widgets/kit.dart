@@ -257,7 +257,7 @@ class TarjetaDeOpcion extends StatelessWidget {
   /// Una foto a la derecha que se funde con la tarjeta (la escena del camino
   /// que se elige); [fotoClave] dice cuál de las de esa escena.
   final Escena? foto;
-  final int fotoClave;
+  final Object fotoClave;
 
   const TarjetaDeOpcion({
     super.key,
@@ -1153,7 +1153,7 @@ class RankBadge extends StatelessWidget {
           alignment: Alignment.center,
           child: campeon
               ? Icon(Icons.emoji_events, color: tinta, size: height * 0.58)
-              : Tx(sinRanking ? 'NR' : '#$rank',
+              : Tx(sinRanking ? '–' : '#$rank',
                   style: AppTheme.stat(size: height * 0.5, color: tinta)),
         ),
       ),
@@ -1223,6 +1223,9 @@ class MiniMeter extends StatelessWidget {
   final Color color;
   final IconData? icono;
 
+  /// Explica qué es, al tocarlo.
+  final VoidCallback? alTocar;
+
   const MiniMeter({
     super.key,
     required this.label,
@@ -1230,11 +1233,12 @@ class MiniMeter extends StatelessWidget {
     required this.fraccion,
     required this.color,
     this.icono,
+    this.alTocar,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+    final Widget medidor = Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
       Row(children: [
         if (icono != null) ...[
           Icon(icono, color: color, size: 13),
@@ -1249,6 +1253,9 @@ class MiniMeter extends StatelessWidget {
       const SizedBox(height: 5),
       GlowBar(value: fraccion, color: color, height: 6),
     ]);
+    return alTocar == null
+        ? medidor
+        : Semantics(button: true, child: MarcaAlApoyar(child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: alTocar, child: medidor)));
   }
 }
 

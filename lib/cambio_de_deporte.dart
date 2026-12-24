@@ -15,6 +15,7 @@ import 'memoria.dart';
 import 'casas.dart';
 import 'deportes_de_la_partida.dart';
 import 'disciplinas.dart';
+import 'familias.dart';
 import 'hitos.dart';
 import 'league.dart';
 import 'manager.dart';
@@ -331,6 +332,9 @@ extension CambioDeDeporte on Manager {
     pasarAVivirDe(d);
     _dejaHuella(de, d);
     final Deporte? base = deDondeVienes(d);
+    if (de != null && sonFamilia(de, d)) {
+      return 'Desde hoy lo tuyo es ${disciplina(d).nombre.toLowerCase()}. ${comoSeViveDe(d)}\nMisma academia, mismo maestro: casi todo lo que sabías te sirve. En lo de antes puedes seguir compitiendo.';
+    }
     return 'Desde hoy vives de ${disciplina(d).nombre.toLowerCase()}. ${comoSeViveDe(d)}\n'
         '${base == null ? 'Empiezas de cero, con gente que lleva en esto desde los seis años.' : 'De ${disciplina(base).nombre.toLowerCase()} te traes algo, y también esto: ${_enMinuscula(kCostumbre[base]!)}'}';
   }

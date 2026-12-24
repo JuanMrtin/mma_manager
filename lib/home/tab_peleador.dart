@@ -404,7 +404,6 @@ extension _TabPeleador on _HomeScreenState {
   /// La vida fuera de la jaula: con quién, los hijos y lo que pesa la carrera.
   Widget _tarjetaVida() {
     final Vida v = widget.manager.vida;
-    final Color tension = v.tension >= 70 ? AppColors.danger : (v.tension >= 40 ? AppColors.warning : AppColors.success);
     return OctaCard(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -425,21 +424,28 @@ extension _TabPeleador on _HomeScreenState {
           const SizedBox(height: 4),
           Tx('Viene un bebé: faltan ${v.bebeEnCamino} meses.', style: AppTheme.body(size: 12, color: AppColors.gold)),
         ],
+        for (final l in widget.manager.loFirmadoEnCasa) ...[
+          const SizedBox(height: 4),
+          Tx(l, style: AppTheme.body(size: 12, color: AppColors.silver)),
+        ],
         if (v.conPareja) ...[
           const SizedBox(height: 10),
-          Row(children: [
-            Tx('Tensión en casa', style: AppTheme.label(size: 9.5)),
-            const SizedBox(width: 10),
-            Expanded(child: GlowBar(value: v.tension / 100, color: tension, height: 5)),
-            const SizedBox(width: 8),
-            Tx('${v.tension}', style: AppTheme.stat(size: 13, color: tension)),
-          ]),
+          MedidoresDeCasa(v),
           const SizedBox(height: 6),
           Tx(
             v.tension >= 70
                 ? 'Casi no te ven. Los campamentos y el cansancio pasan factura en casa.'
-                : 'Sube con los campamentos y el cansancio; baja con los meses tranquilos. Con la casa en calma, '
+                : 'La tensión sube con los campamentos y el cansancio; baja con los meses tranquilos. Con la casa en calma, '
                     'la moral se sostiene sola.',
+            style: AppTheme.body(size: 11.5, color: AppColors.muted),
+          ),
+          const SizedBox(height: 4),
+          Tx(
+            v.confianza < kSinFiarse
+                ? (v.estado == EstadoSentimental.casado
+                    ? 'No se fía de ti. Todo pesa más en casa, y si se acaba, acabará con abogados.'
+                    : 'No se fía de ti, y todo pesa más en casa.')
+                : 'La confianza se gana despacio y se pierde de golpe.',
             style: AppTheme.body(size: 11.5, color: AppColors.muted),
           ),
         ],

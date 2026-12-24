@@ -1028,7 +1028,7 @@ class Fighter {
   }
 
   String get recordString => "$wins-$losses-$draws ($kos KO, $subs SUB)";
-  String get rankString => rank == 0 ? "CAMPEÓN" : (rank <= 15 ? "#$rank" : "Unranked");
+  String get rankString => rank == 0 ? "CAMPEÓN" : (rank <= 15 ? "#$rank" : "Sin ranking");
 
   /// Declive por edad, dos veces al año.
   ///

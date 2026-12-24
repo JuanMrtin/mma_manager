@@ -18,6 +18,15 @@ String nombreDelEstado(EstadoSentimental e) => switch (e) {
       EstadoSentimental.casado => 'Casados',
     };
 
+/// Con qué papeles os casasteis (lib/separacion.dart).
+enum Regimen { gananciales, separacion }
+
+/// Con quién vive un hijo cuando os separáis.
+enum Custodia { compartida, conSuMadre }
+
+/// Lo que se fía de ti alguien a quien no le has dado motivos para lo contrario.
+const int kConfianzaDeSiempre = 60;
+
 class Vida {
   EstadoSentimental estado;
   String pareja;
@@ -39,6 +48,35 @@ class Vida {
   /// Los hijos que ya han cumplido 18 y han decidido si pelean.
   int hijosMayores;
 
+  Regimen regimen;
+
+  /// Lo que tenías el día de la boda. Null en quien se casó antes de apuntarlo.
+  int? alCasarse;
+
+  /// Lo que se fía de ti, de 0 a 100. Aparte de la tensión: la tensión baja en
+  /// una semana tranquila; esto se gana despacio y se pierde de golpe.
+  int confianza;
+
+  /// Los hijos que ya tenías cuando empezasteis: si os separáis, no son suyos.
+  int hijosDeAntes;
+
+  /// Con separación de bienes, el mes desde el que lleva la casa sin sueldo (0:
+  /// tiene lo suyo) y lo que ya se le debía por ello cuando volvió a trabajar.
+  int enCasaDesde;
+  int porLaCasa;
+
+  /// Lo que ya era suyo cuando firmasteis la separación de bienes estando casados.
+  int deElla;
+
+  /// La última pareja con la que lo dejaste.
+  String ex;
+
+  /// Los hijos que no viven contigo toda la semana, por su puesto en
+  /// [nacimientos]; lo que pagas por ellos al mes y el mes en que se revisó.
+  Map<int, Custodia> custodia;
+  int manutencion;
+  int revisada;
+
   Vida({
     this.estado = EstadoSentimental.soltero,
     this.pareja = '',
@@ -48,12 +86,36 @@ class Vida {
     this.tension = 0,
     List<int>? nacimientos,
     this.hijosMayores = 0,
-  }) : nacimientos = nacimientos ?? [];
+    this.regimen = Regimen.gananciales,
+    this.alCasarse,
+    this.deElla = 0,
+    this.confianza = kConfianzaDeSiempre,
+    this.hijosDeAntes = 0,
+    this.enCasaDesde = 0,
+    this.porLaCasa = 0,
+    this.ex = '',
+    Map<int, Custodia>? custodia,
+    this.manutencion = 0,
+    this.revisada = 0,
+  })  : nacimientos = nacimientos ?? [],
+        custodia = custodia ?? {};
 
   bool get conPareja => estado != EstadoSentimental.soltero;
 
-  Map<String, dynamic> toJson() =>
-      {'e': estado.index, 'p': pareja, 'h': hijos, 'm': meses, 'b': bebeEnCamino, 't': tension, 'n': nacimientos, 'hm': hijosMayores};
+  Map<String, dynamic> toJson() => {
+        'e': estado.index, 'p': pareja, 'h': hijos, 'm': meses, 'b': bebeEnCamino, 't': tension, 'n': nacimientos, 'hm': hijosMayores,
+        if (regimen != Regimen.gananciales) 'r': regimen.index,
+        'ac': ?alCasarse,
+        if (deElla > 0) 'de': deElla,
+        if (confianza != kConfianzaDeSiempre) 'cf': confianza,
+        if (hijosDeAntes > 0) 'ha': hijosDeAntes,
+        if (enCasaDesde > 0) 'cd': enCasaDesde,
+        if (porLaCasa > 0) 'pc': porLaCasa,
+        if (ex.isNotEmpty) 'x': ex,
+        if (custodia.isNotEmpty) 'cu': {for (final e in custodia.entries) '${e.key}': e.value.index},
+        if (manutencion > 0) 'mt': manutencion,
+        if (revisada > 0) 'mr': revisada,
+      };
 
   static Vida fromJson(Object? raw) {
     if (raw is! Map) return Vida();
@@ -68,6 +130,20 @@ class Vida {
       tension: i('t'),
       nacimientos: [for (final x in (raw['n'] as List? ?? const [])) (x as num).toInt()],
       hijosMayores: i('hm'),
+      regimen: Regimen.values[i('r').clamp(0, Regimen.values.length - 1)],
+      alCasarse: (raw['ac'] as num?)?.toInt(),
+      deElla: i('de'),
+      confianza: ((raw['cf'] as num?)?.toInt() ?? kConfianzaDeSiempre).clamp(0, 100),
+      hijosDeAntes: i('ha'),
+      enCasaDesde: i('cd'),
+      porLaCasa: i('pc'),
+      ex: raw['x'] as String? ?? '',
+      custodia: {
+        for (final e in (raw['cu'] as Map? ?? const {}).entries)
+          if (int.tryParse('${e.key}') case final int n) n: Custodia.values[(e.value as num).toInt().clamp(0, Custodia.values.length - 1)],
+      },
+      manutencion: i('mt'),
+      revisada: i('mr'),
     );
   }
 }
@@ -101,12 +177,20 @@ int techoDelHijo(double nivelDelPadre, Random r) => (78 + (nivelDelPadre - 70) *
 String nombreDePareja(Random r) => _nombres[r.nextInt(_nombres.length)];
 
 /// Meses mínimos en cada etapa antes de que pase lo siguiente.
-int mesesParaSeguir(EstadoSentimental e) => switch (e) {
+int mesesParaSeguir(EstadoSentimental e, {int hijos = 0}) => switch (e) {
       EstadoSentimental.soltero => 4,
       EstadoSentimental.saliendo => 6,
       EstadoSentimental.pareja => 12,
-      EstadoSentimental.casado => 9,
+      EstadoSentimental.casado => hijos == 0 ? 9 : hijos * 24,
     };
+
+/// De cien, lo que hay de que este mes llegue la siguiente etapa: cuanto más
+/// lleváis esperando, más. Con un 6 % fijo, en doce años de carrera nadie se
+/// casaba ni tenía hijos (medido con tool/sim/historias_sim_test.dart).
+int ganasDeSeguir(int mesesDeMas) => (10 + mesesDeMas * 4).clamp(10, 45);
+
+/// De cien, lo que hay de que este mes te digan que no te ven.
+const int kGanasDeHablar = 12;
 
 /// Lo que cuesta la boda: una celebración a la medida de lo que tienes.
 int costeDeLaBoda(int dinero) => ((dinero * 0.04).clamp(4000, 40000) / 100).round() * 100;
@@ -115,6 +199,17 @@ int costeDeLaBoda(int dinero) => ((dinero * 0.04).clamp(4000, 40000) / 100).roun
 /// reventado de cansancio.
 int tensionDelMes({required bool enCampamento, required double fatiga}) =>
     (enCampamento ? 6 : -4) + (fatiga >= 60 ? 4 : 0);
+
+/// Lo mismo en un oficio, según las tardes que se te van en tus negocios: con
+/// uno solo se llega a cenar; con tres, no.
+int tensionDelOficio(int tardes) => tardes * 3 - 7;
+
+/// Lo que cambia la confianza en un mes, según cómo esté la casa.
+int confianzaDelMes({required int tension, required int confianza, required int mes}) =>
+    tension >= 70 ? -2 : (tension < 35 && confianza < 85 && mes.isEven ? 1 : 0);
+
+/// Lo que la confianza le hace a la tensión cada mes: sin ella, todo pesa más.
+int tensionPorConfianza(int confianza) => confianza < 35 ? 2 : (confianza >= 80 ? -1 : 0);
 
 /// Lo que te escribe tu pareja tras una pelea.
 String mensajeDePareja(Random r, {required bool gano, required bool ko, required int hijos}) {

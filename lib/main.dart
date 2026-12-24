@@ -22,6 +22,7 @@ import 'huevos.dart';
 import 'judges.dart';
 import 'manager.dart';
 import 'disciplinas.dart';
+import 'familias.dart';
 import 'deportes_screen.dart' show iconoDeDeporte;
 import 'vivir_del_deporte.dart';
 import 'home_screen.dart';
@@ -813,7 +814,10 @@ void main() async {
   // Los efectos de sonido, cargados con la app ya en pantalla: el primer
   // toque suena en el acto, sin cargar el fichero en ese momento.
   WidgetsBinding.instance.addPostFrameCallback((_) {
-    Timer(const Duration(milliseconds: 600), () => unawaited(SfxService.instance.precalentar()));
+    Timer(const Duration(milliseconds: 600), () {
+      unawaited(SfxService.instance.precalentar());
+      unawaited(prepararTraduccion());
+    });
   });
 }
 
@@ -1204,6 +1208,12 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   /// Todavía en la primera pantalla: crear o elegir.
   bool _eligiendoModo = true;
 
+  /// Empezar en otro deporte: 0 qué deporte, 1 qué modalidad (lib/familias.dart);
+  /// null, ya elegido.
+  int? _pasoDeporte;
+  Familia? _familia;
+  bool _cambiandoDeporte = false;
+
   /// Carrera con un peleador que ya existe.
   bool _existente = false;
 
@@ -1287,6 +1297,12 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   @override
   void initState() {
     super.initState();
+    // La primera carrera, con consejos; se cambia en esta misma página.
+    if (!AppPrefs.tutorialVisto) {
+      _opciones.realismo
+        ..ponerEntera(_conAyuda(), ano: 0, mes: 0)
+        ..cambios.clear();
+    }
     // Las ventajas de salida que haya en Mi perfil.
     Cuenta.cargar().then((_) {
       if (mounted) setState(() {});
@@ -1368,6 +1384,55 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     }
     if (_page < 4) setState(() => _page += _deporte != null && _page + 1 == _paginaDeEstilo ? 2 : 1);
   }
+  /// Reparte los puntos que queden, uno a cada habilidad, por el orden de tu
+  /// estilo.
+  void _repartirSolo() {
+    const suyas = {
+      'striker': ['striking', 'power', 'chin', 'takedownDefense', 'cardio'],
+      'kickboxer': ['striking', 'cardio', 'power', 'takedownDefense', 'chin'],
+      'grappler': ['grappling', 'submissions', 'cardio', 'fightIq', 'chin'],
+      'wrestler': ['grappling', 'takedownDefense', 'cardio', 'power', 'discipline'],
+      'bjj': ['submissions', 'grappling', 'fightIq', 'cardio', 'chin'],
+    };
+    final orden = {...?suyas[_fightingStyle], ..._stats.keys};
+    while (_statPoints > 0) {
+      final libres = [for (final s in orden) if (_stats[s]! < _topePuntos) s];
+      if (libres.isEmpty) break;
+      for (final s in libres.take(_statPoints)) {
+        _stats[s] = _stats[s]! + 1;
+        _statPoints--;
+      }
+    }
+  }
+
+  /// Con el nombre basta: lo demás se queda como está y a jugar.
+  void _empezarYa() {
+    if (_nameCtrl.text.trim().isEmpty) {
+      avisar(context, t('nameRequired'));
+      _focoNombre.requestFocus();
+      return;
+    }
+    _repartirSolo();
+    _startCareer();
+  }
+
+  /// Cuánta ayuda quieres. La primera vez, con ayuda.
+  static const _kConAyuda = 'Con ayuda';
+  static ConfiguracionDeRealismo _conAyuda() => ConfiguracionDeRealismo(
+        nombre: _kConAyuda,
+        ajustes: {for (final e in kOpciones.entries) if (e.value.asistida) e.key: const Ajuste(gestion: Gestion.asistida)},
+      );
+
+  static final List<(String, String, ConfiguracionDeRealismo Function())> _ayudas = [
+    (_kConAyuda, 'Tu gente te dice qué haría en cada decisión. Lo mejor para empezar.', _conAyuda),
+    ('Equilibrada', 'Decides tú, sin consejos.', ConfiguracionDeRealismo.new),
+    ('Rápida', 'Entrenar, pelear y subir. Tu equipo lleva lo demás.', () => ConfiguracionDeRealismo(origen: Perfil.rapida)),
+  ];
+
+  void _ponerRealismo(ConfiguracionDeRealismo c) => setState(() => _opciones.realismo
+    ..ponerEntera(c, ano: 0, mes: 0)
+    ..cambios.clear());
+
   void _goPrev() {
     if (_page > 0) setState(() => _page -= _deporte != null && _page - 1 == _paginaDeEstilo ? 2 : 1);
   }
@@ -1375,6 +1440,15 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   void _volver() {
     if (_eligiendoModo) {
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const MainMenuScreen()));
+    } else if (_pasoDeporte != null) {
+      setState(() {
+        if (_pasoDeporte == 1) {
+          _pasoDeporte = 0;
+        } else {
+          _pasoDeporte = null;
+          if (!_cambiandoDeporte) _eligiendoModo = true;
+        }
+      });
     } else if (_negocio != null) {
       setState(() {
         if (_pasoNegocio > 0) {
@@ -1403,6 +1477,8 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       });
     } else if (_page > 0) {
       _goPrev();
+    } else if (_deporte != null) {
+      setState(() => _pasoDeporte = 0);
     } else {
       setState(() => _eligiendoModo = true);
     }
@@ -1456,7 +1532,9 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       ..aplicarLigas();
     manager.empezarConPeleadorExistente();
     _aplicarVentaja(manager);
-    manager.carreraNueva = true;
+    manager
+      ..carreraNueva = true
+      ..primerosPasos = {};
     Navigator.pushReplacement(context,
         MaterialPageRoute(builder: (_) => HomeScreen(manager: manager)));
   }
@@ -1502,6 +1580,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       ..rellenarPlantillas()
       ..ponerMundoAlDia()
       ..empezarComoEntrenadorLibre(e, pais: _nationality)
+      ..primerosPasos = {}
       ..carreraNueva = true;
     Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => ElegirPupiloScreen(manager: m0)));
   }
@@ -1553,6 +1632,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       ..aplicarLigas()
       ..paisDelJugador = _nationality
       ..deporteInicial = _deporte
+      ..primerosPasos = {}
       ..carreraNueva = _deporte == null;
     _aplicarVentaja(manager);
     Navigator.pushReplacement(context,
@@ -1579,6 +1659,10 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                 duration: AppMotion.of(context, AppMotion.medium),
                 child: _eligiendoModo
                     ? _buildPageModo(key: const ValueKey('modo'))
+                    : _pasoDeporte != null
+                    ? (_pasoDeporte == 0
+                        ? _buildPageFamilias(key: const ValueKey('familias'))
+                        : _buildPageModalidad(_familia!, key: const ValueKey('modalidad')))
                     : _negocio != null
                     ? switch (_pasoNegocio) {
                         0 => _buildNegocioIdentidad(key: const ValueKey('n0')),
@@ -1604,7 +1688,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                           },
               ),
             ),
-            if (!_eligiendoModo)
+            if (!_eligiendoModo && _pasoDeporte == null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(18, 8, 18, 14),
                 child: _negocio != null
@@ -1663,12 +1747,21 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                                 ? () => setState(() => _pasoExistente = 1)
                                 : _startCareerExistente),
                       )
-                    : CtaButton(
-                        label: _page < 4 ? t('next') : t('startCareer'),
-                        icon: _page < 4 ? null : Icons.sports_mma,
-                        siguiente: _page < 4,
-                        onPressed: _page < 4 ? _goNext : _startCareer,
-                      ),
+                    : Row(children: [
+                        if (_page > 0 && _page < 4) ...[
+                          Expanded(flex: 4, child: GhostButton(key: const Key('empezarYa'), label: 'Empezar ya', height: 58, onPressed: _empezarYa)),
+                          const SizedBox(width: 10),
+                        ],
+                        Expanded(
+                          flex: 5,
+                          child: CtaButton(
+                            label: _page < 4 ? t('next') : t('startCareer'),
+                            icon: _page < 4 ? null : Icons.sports_mma,
+                            siguiente: _page < 4,
+                            onPressed: _page < 4 ? _goNext : _startCareer,
+                          ),
+                        ),
+                      ]),
               ),
           ]),
         ),
@@ -1697,7 +1790,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
               overflow: TextOverflow.ellipsis,
               style: AppTheme.display(size: 19)),
         ),
-        for (int i = 0; i < (_eligiendoModo ? 0 : (_negocio != null ? 3 : (_entrenador ? 3 : (_existente ? 2 : 5)))); i++)
+        for (int i = 0; i < (_eligiendoModo || _pasoDeporte != null ? 0 : (_negocio != null ? 3 : (_entrenador ? 3 : (_existente ? 2 : 5)))); i++)
           Padding(
             padding: const EdgeInsets.only(left: 4),
             child: SlashMark(
@@ -1776,14 +1869,13 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
           titulo: 'Empezar en otro deporte',
           foto: Escena.suelo,
           fotoClave: 2,
-          detalle: 'Judo, boxeo, lucha, jiu-jitsu, muay thai… Vive de ello, llega a lo más alto o da el salto a la jaula cuando quieras.',
+          detalle: 'Judo, boxeo, lucha, jiu-jitsu, muay thai… Eliges uno, vives de él y das el salto a la jaula cuando quieras.',
           elegida: false,
           alElegir: () => setState(() {
             _eligiendoModo = false;
             _existente = false;
-            _deporte = Deporte.judo;
-            _age = 16;
-            _page = 0;
+            _pasoDeporte = 0;
+            _cambiandoDeporte = false;
           }),
         ),
         _opcion(
@@ -1846,6 +1938,60 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       ],
     );
   }
+
+  // ── OTRO DEPORTE: primero cuál, y dentro la modalidad (lib/familias.dart) ──
+  void _elegirDeporte(Deporte d) => setState(() {
+        _deporte = d;
+        _age = _cambiandoDeporte ? _age.clamp(edadMinimaEn(d), _edadMaximaEn(d)) : edadMinimaEn(d);
+        _pasoDeporte = null;
+        if (!_cambiandoDeporte) _page = 0;
+      });
+
+  Widget _buildPageFamilias({Key? key}) => ListView(
+        key: key,
+        padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+        children: [
+          _titular('¿Qué deporte?', 'Es de lo que vas a vivir. Más adelante puedes probar otros o pasarte a la jaula.'),
+          for (final f in Familia.values)
+            TarjetaDeOpcion(
+              key: Key('familia_${f.name}'),
+              icono: iconoDeDeporte(f.deportes.first),
+              titulo: f.titulo,
+              detalle: f.que,
+              nota: f.deportes.length > 1 ? '${f.deportes.length} modalidades' : null,
+              elegida: _deporte != null && familiaDe(_deporte!) == f,
+              flecha: true,
+              foto: Escena.golpe,
+              fotoClave: f.deportes.first,
+              alElegir: () => f.deportes.length == 1
+                  ? _elegirDeporte(f.deportes.first)
+                  : setState(() {
+                      _familia = f;
+                      _pasoDeporte = 1;
+                    }),
+            ),
+        ],
+      );
+
+  Widget _buildPageModalidad(Familia f, {Key? key}) => ListView(
+        key: key,
+        padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+        children: [
+          _titular(f.titulo, 'Elige por dónde empiezas. Se entrena en el mismo sitio: después podrás competir también en las demás.'),
+          for (final (i, d) in f.deportes.indexed)
+            TarjetaDeOpcion(
+              key: Key('modalidad_${d.name}'),
+              icono: iconoDeDeporte(d),
+              titulo: modalidadDe(d).nombre,
+              detalle: modalidadDe(d).que,
+              nota: i == 0 ? 'La más conocida. Desde los ${edadMinimaEn(d)} años.' : 'Desde los ${edadMinimaEn(d)} años.',
+              elegida: _deporte == d,
+              foto: Escena.golpe,
+              fotoClave: d,
+              alElegir: () => _elegirDeporte(d),
+            ),
+        ],
+      );
 
   // ── PROMOTORA O AGENCIA: quién eres ─────────────────────────────────────
   Widget _buildNegocioIdentidad({Key? key}) {
@@ -2219,6 +2365,18 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       key: key,
       padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
       children: [
+        _titular('¿Cuánta ayuda quieres?', 'Cuánto decides tú y cuánto te cuentan. Se puede cambiar en Ajustes.'),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final (nombre, _, config) in _ayudas)
+            ChipCinta(nombre, key: Key('ayuda_$nombre'), elegida: tituloDelRealismo(_opciones.realismo) == nombre, onTap: () => _ponerRealismo(config())),
+        ]),
+        for (final (nombre, detalle, _) in _ayudas)
+          if (tituloDelRealismo(_opciones.realismo) == nombre)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Tx(detalle, style: AppTheme.body(size: 13.5, color: AppColors.text)),
+            ),
+        const SizedBox(height: 22),
         _titular(t('difficulty'), t('diffDesc')),
         _opcion(
           icono: Icons.sentiment_satisfied_alt,
@@ -2373,17 +2531,14 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         _campoDeUsuario(),
         const SizedBox(height: 16),
         if (_deporte case final d?) ...[
-          SelectorDeOpcion<Deporte>(
+          FilaLinea(
             key: const Key('deporteDeSalida'),
-            etiqueta: 'Tu deporte',
+            titulo: disciplina(d).nombre,
+            detalle: 'Tu deporte. Toca para cambiarlo.',
             icono: iconoDeDeporte(d),
-            valor: d,
-            opciones: Deporte.values,
-            titulo: (d) => disciplina(d).nombre,
-            detalle: (d) => 'Desde los ${edadMinimaEn(d)} años',
-            alElegir: (d) => setState(() {
-              _deporte = d;
-              _age = _age.clamp(edadMinimaEn(d), _edadMaximaEn(d));
+            onTap: () => setState(() {
+              _pasoDeporte = 0;
+              _cambiandoDeporte = true;
             }),
           ),
           Padding(
@@ -2582,6 +2737,10 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
               ? 'Te quedan $_statPoints. Cada habilidad admite hasta $_topePuntos sin contar ventajas.'
               : 'Ya has repartido todos.',
         ),
+        if (_statPoints > 0) ...[
+          GhostButton(key: const Key('repartirSolo'), label: 'Repartirlos por mí', onPressed: () => setState(_repartirSolo)),
+          const SizedBox(height: 10),
+        ],
         OctaCard(
           padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
           child: Column(children: [
@@ -4460,6 +4619,14 @@ class _FightScreenState extends State<FightScreen>
     );
   }
 
+  /// Lo que de verdad hace cada táctica en el motor, en una línea.
+  static String _queHace(Tactic t) => switch (t) {
+        Tactic.seekKnockout => 'Pegas más fuerte, pero te cansas antes y te abres.',
+        Tactic.takedownHeavy => 'Buscas llevarle al suelo. De pie te descubres un poco.',
+        Tactic.keepDistance => 'Te cogen menos, pero pegas más flojo.',
+        _ => 'Un poco de todo, sin arriesgar de más.',
+      };
+
   Widget _botonTactica(Tactic tactica, IconData icono, String etiqueta) {
     final skin = AppTheme.skin;
     final bool sel = playerTactic == tactica;
@@ -4646,6 +4813,15 @@ class _FightScreenState extends State<FightScreen>
               _botonTactica(Tactic.keepDistance, Icons.open_with, 'DISTANCIA'),
             ]),
           ),
+          // Qué hace la elegida. En el descanso manda lo de la esquina.
+          if (!_consejoPendiente) ...[
+            const SizedBox(height: 5),
+            Tx(_queHace(playerTactic),
+                key: const Key('queHaceLaTactica'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.body(size: 11, color: AppColors.muted)),
+          ],
           const SizedBox(height: 8),
         ],
         TutorialAncla(

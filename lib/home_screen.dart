@@ -33,6 +33,8 @@ import 'gym.dart';
 import 'league.dart';
 import 'agent.dart';
 import 'agenda.dart';
+import 'ayuda.dart';
+import 'separacion.dart';
 import 'shop.dart';
 import 'main.dart';
 import 'fight_engine.dart';
@@ -79,6 +81,7 @@ import 'theme/promo_skin.dart';
 import 'theme/sin_tiron.dart';
 import 'widgets/anim.dart';
 import 'widgets/aviso_movil.dart';
+import 'widgets/ayuda_ui.dart';
 import 'widgets/confetti_overlay.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/gala_screen.dart';
@@ -261,9 +264,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
 
   bool get _inicioALaVista => mounted && !_enPelea && !_asentando && (ModalRoute.of(context)?.isCurrent ?? true);
 
+  bool _explicando = false;
+
   void _alCambiarElTutorial() {
     if (!mounted) return;
-    super.setState(() {});
+    super.setState(() {
+      // Al empezar un pase, la pestaña se rehace entera: lo que enfoca puede
+      // estar más abajo de lo que se ve.
+      if (Tutorial.instancia.activo != _explicando) {
+        _explicando = Tutorial.instancia.activo;
+        _vueltas++;
+      }
+    });
     WidgetsBinding.instance.addPostFrameCallback((_) => _quizaPaseDelTutorial());
   }
 
@@ -290,17 +302,37 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
   /// campamento, y el pesaje con la pelea.
   void _quizaPaseDelTutorial() {
     if (!mounted || Tutorial.instancia.activo || !AppPrefs.tutorialVisto) return;
-    if (_selectedIndex != 0 || !_inicioALaVista) return;
+    if (!_inicioALaVista) return;
     final m = widget.manager;
+    // Cada pestaña, la primera vez que se abre.
+    if (_selectedIndex != 0) {
+      Tutorial.instancia.quizaPestana(_selectedIndex);
+      return;
+    }
     if (m.pendingEvent != null) {
       Tutorial.instancia.quizaPase(FaseTutorial.evento);
       return;
     }
     if (m.viveDeOtroDeporte && Tutorial.instancia.quizaPaseDeDeporte()) return;
+    // Lo que se tuerce o cambia por primera vez, si no hay otra cosa delante.
+    if (_resultadoTexto.isEmpty && !m.isRetired) {
+      for (final (fase, toca) in [
+        (FaseTutorial.lesion, !m.entrenando && m.injuredWeeks > 0),
+        (FaseTutorial.rojo, m.money < 0),
+        (FaseTutorial.separados, !m.entrenando && m.loFirmadoEnCasa.isNotEmpty),
+        (FaseTutorial.ofertaPelea, m.currentOffer != null && !m.clausulaPendiente),
+        (FaseTutorial.suspendido, !m.entrenando && m.suspendido && m.injuredWeeks <= 0 && m.scheduledFight == null),
+        (FaseTutorial.sinContrato, !m.entrenando && !m.viveDeOtroDeporte && m.currentFighter.history.isNotEmpty &&
+            m.fightsLeftOnContract <= 0 && m.currentLeagueOffer == null && m.scheduledFight == null && !m.suspendido),
+      ]) {
+        if (toca && Tutorial.instancia.quizaPase(fase)) return;
+      }
+    }
     final s = m.scheduledFight;
     if (s == null || _resultadoTexto.isNotEmpty || m.clausulaPendiente) return;
     if (m.weeksUntilFight() > 0) {
-      Tutorial.instancia.quizaPase(FaseTutorial.campamento);
+      if (Tutorial.instancia.quizaPase(FaseTutorial.campamento)) return;
+      if (!m.entrenando && !s.boxeo && m.isProfessional && m.esPeleaPorTitulo(s.opponent)) Tutorial.instancia.quizaPase(FaseTutorial.titulo);
     } else if (!s.boxeo && m.algoDeHoy == AlgoDeHoy.peleaPropia) {
       Tutorial.instancia.quizaPase(FaseTutorial.pesaje);
     }
@@ -3886,7 +3918,7 @@ class _TutorialSheetState extends State<_TutorialSheet> {
       'icon': Icons.groups,
       'title': 'SPARRING PARTNERS',
       'items': [
-        ('Qué son', 'Sparrings de pago que vienen a tu camp y suben varias subhabilidades a la vez. Solo disponibles cuando tienes una pelea programada.'),
+        ('Qué son', 'Sparrings de pago que vienen a tu campamento y suben varias subhabilidades a la vez. Solo disponibles cuando tienes una pelea programada.'),
         ('Calidad', 'Nivel 1-2: mejoran lo básico y son baratos. Nivel 3-4: mejoran varias skills de golpe. Nivel 5 (Campeón Mundial): el mejor boost posible.'),
         ('Especialización', 'Cada sparring tiene especialidad: Striking, Grappling, BJJ o MMA Completo. Elige según tu siguiente rival.'),
         ('Tus compañeros', 'La gente de tu gimnasio hace de sparring gratis. Si te ofrecen pelear con uno, puedes decir que no sin castigo.'),
@@ -3922,7 +3954,7 @@ class _TutorialSheetState extends State<_TutorialSheet> {
       'title': 'LIGAS Y PROGRESIÓN',
       'items': [
         ('Escalera', 'IMAF → AFL → WOW/AKL → Selva/Shoto/DEPTH/Road → Furia/Hexa/Legado → Oktagen/M-2/Cage Warlords/KSV → ACL/Rizen/ONI/PFC → UFA.'),
-        ('Rankings', 'Ganar te da ranking en tu liga. Empieza Sin Ranking (NR), sube al top 15 y eventualmente lucha por el cinturón.'),
+        ('Rankings', 'Ganar te da ranking en tu liga. Empiezas sin ranking, subes al top 15 y acabas peleando por el cinturón.'),
         ('Contratos', 'Cada contrato tiene N peleas. Al acabarlo, la liga puede renovar (o no) según tu desempeño.'),
         ('DWC', 'La Dan Whitmore Contender Series es tu pasaporte a la UFA. No tiene plantilla: llama a los prospectos que vienen ganando, a ti también. Ganar = contrato automático; si pierdes, otra racha te puede dar otra oportunidad.'),
         ('Paciencia', 'No saltes demasiado rápido. Un récord sólido de 8-0 en una liga media pesa más que un 2-0 en una liga alta.'),

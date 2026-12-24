@@ -20,6 +20,7 @@ import 'consecuencias.dart';
 import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
 import 'disciplinas.dart';
+import 'familias.dart';
 import 'fighter.dart';
 import 'fuera_de_casa.dart';
 import 'hitos.dart';
@@ -434,6 +435,9 @@ extension TuCasa on Manager {
     final sf = scheduledFight;
     if (sf == null) return true;
     if (segundaFecha != null || sf.isKotsFight || sf.granPrix || sf.reality || sf.nacional || sf.superpelea) return false;
+    // Dos modalidades de lo mismo (con kimono y sin él) se llevan a la vez.
+    final Deporte? otro = sf.boxeo ? Deporte.de(sf.deporte) : null;
+    if (otro != null && otro != o.deporte && sonFamilia(otro, o.deporte)) return true;
     final bool suya = sf.boxeo ? deportePrincipal != null && deporteDeLaNoche == deportePrincipal : deportePrincipal == null && isProfessional;
     return suya != (o.deporte == deportePrincipal);
   }
@@ -445,7 +449,12 @@ extension TuCasa on Manager {
     final int otra = weeksUntilFight();
     final bool antes = d < otra;
     final bool golpes = antes ? grupoDe(o.deporte).index >= Grupo.golpeo.index : _aGolpes(sf);
-    return (encaje: encajan((otra - d).abs(), antesAGolpes: golpes), entreMedias: (otra - d).abs(), antes: antes);
+    final int dias = (otra - d).abs();
+    // El sábado con kimono y el lunes sin él: en el tapiz se hace.
+    if (!golpes && dias > 0 && sf.boxeo && sonFamilia(Deporte.de(sf.deporte) ?? o.deporte, o.deporte)) {
+      return (encaje: dias < kCampamentoEntero ? Encaje.justo : Encaje.bien, entreMedias: dias, antes: antes);
+    }
+    return (encaje: encajan(dias, antesAGolpes: golpes), entreMedias: dias, antes: antes);
   }
 
   /// La fecha que mejor cae: entera, justa o, si no hay otra, la primera.

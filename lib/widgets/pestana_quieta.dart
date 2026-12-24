@@ -14,6 +14,8 @@
 // como un tirón.
 import 'dart:async';
 
+import 'package:flutter/gestures.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 class PestanaQuieta extends StatefulWidget {
@@ -42,15 +44,40 @@ class _PestanaQuietaState extends State<PestanaQuieta> {
     super.initState();
     final Duration? espera = widget.calentarTras;
     if (!widget.visible && espera != null) {
-      _reloj = Timer(espera, () {
-        if (mounted && _hecha == null) setState(() => _calentar = true);
-      });
+      _reloj = Timer(espera, _calienta);
+      _mira = true;
+      GestureBinding.instance.pointerRouter.addGlobalRoute(_alTocar);
     }
+  }
+
+  /// El dedo en la pantalla: se mira solo hasta que la pestaña está hecha.
+  bool _dedo = false, _mira = false;
+  void _alTocar(PointerEvent e) => _dedo = e.down;
+
+  void _dejaDeMirar() {
+    _reloj?.cancel();
+    if (!_mira) return;
+    _mira = false;
+    GestureBinding.instance.pointerRouter.removeGlobalRoute(_alTocar);
+  }
+
+  /// Con algo moviéndose (un dedo deslizando, una transición) se espera: aquí se
+  /// construye una pestaña entera y se notaría. Como mucho, unos segundos.
+  int _esperas = 0;
+  void _calienta() {
+    if (!mounted) return;
+    if (_hecha != null) return _dejaDeMirar();
+    if ((_dedo || SchedulerBinding.instance.transientCallbackCount > 0) && _esperas++ < 20) {
+      _reloj = Timer(const Duration(milliseconds: 250), _calienta);
+      return;
+    }
+    _dejaDeMirar();
+    setState(() => _calentar = true);
   }
 
   @override
   void dispose() {
-    _reloj?.cancel();
+    _dejaDeMirar();
     super.dispose();
   }
 

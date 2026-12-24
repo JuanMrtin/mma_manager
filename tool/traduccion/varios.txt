@@ -4258,9 +4258,9 @@ ES: Casi no te ven. Los campamentos y el cansancio pasan factura en casa.
 EN: They barely see you. Camps and fatigue take their toll at home.
 PT: Quase não te veem. Os camps e o cansaço cobram seu preço em casa.
 
-ES: Sube con los campamentos y el cansancio; baja con los meses tranquilos. Con la casa en calma, la moral se sostiene sola.
-EN: Goes up with camps and fatigue; down with quiet months. With a calm home, morale holds itself up.
-PT: Sobe com os camps e o cansaço; baixa com os meses tranquilos. Com a casa em paz, a moral se sustenta sozinha.
+ES: La tensión sube con los campamentos y el cansancio; baja con los meses tranquilos. Con la casa en calma, la moral se sostiene sola.
+EN: Tension goes up with camps and fatigue; down with quiet months. With a calm home, morale holds itself up.
+PT: A tensão sobe com os camps e o cansaço; baixa com os meses tranquilos. Com a casa em paz, a moral se sustenta sozinha.
 
 ES: TU HISTORIA
 EN: YOUR STORY

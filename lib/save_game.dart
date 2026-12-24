@@ -1163,6 +1163,7 @@ class SaveGame {
     'fotosDelMes': [for (final f in m.fotosDelMes) f.toJson()],
     'vida': m.vida.toJson(),
     'casa': m.casa.toJson(),
+    if (m.primerosPasos case final p?) 'primerosPasos': [...p],
     'consecuencias': m.consecuencias.toJson(),
     'rivalPedido': m.rivalPedido,
     'rivalMotivado': m.rivalMotivado,
@@ -1785,6 +1786,7 @@ class SaveGame {
     m.fotosDelMes = [for (final f in (d['fotosDelMes'] as List? ?? const [])) ?FotoDelMes.fromJson(f)];
     m.vida = Vida.fromJson(d['vida']);
     m.casa = TuGente.fromJson(d['casa']);
+    m.primerosPasos = d['primerosPasos'] is List ? {for (final x in d['primerosPasos'] as List) '$x'} : null;
     m.consecuencias = Consecuencias.fromJson(d['consecuencias']);
     m.rivalPedido = d['rivalPedido'] as String?;
     m.rivalMotivado = d['rivalMotivado'] == true;
