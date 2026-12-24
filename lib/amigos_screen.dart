@@ -17,6 +17,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
+import 'compras.dart';
 import 'crash_log.dart';
 import 'cuenta.dart';
 import 'mi_perfil_screen.dart' show AvatarDePerfil, acentoDelMarco, coloresDelMarco;
@@ -336,7 +337,7 @@ class _InvitarScreenState extends State<InvitarScreen> with _ConLaCuenta {
         children: [
           _punto(Icons.redeem, 'Tu amigo, al canjear tu código: una ventaja de salida, el título Recomendado y el marco Amistad.'),
           _punto(Icons.person_add,
-              'Tú, por cada amigo que lo canjee: una ventaja de salida (hasta diez). Con el primero, el marco Amistad; con tres, el título Embajador; con diez, Capitán del vestuario.'),
+              'Tú, por cada amigo que lo canjee (hasta diez): tres segundas oportunidades y una ventaja de salida. Con el primero, el marco Amistad; con tres, el título Embajador; con diez, Capitán del vestuario.'),
           _punto(Icons.rocket_launch, 'Una ventaja de salida: al crear una carrera de peleador, 5.000 más y 1.000 seguidores más.'),
           const SizedBox(height: 4),
           Tx('Amigos invitados: ${e.amigosInvitados}', style: AppTheme.body(size: 12, color: AppColors.chalk, weight: FontWeight.w700)),
@@ -644,7 +645,11 @@ class _ComparacionScreenState extends State<ComparacionScreen> with _ConLaCuenta
     final EstadoDeCuenta e = await Cuenta.cargar();
     final bool antes = e.amigos[widget.amigo.codigo]?.loInvitaste ?? false;
     await Cuenta.anotarAmigo(widget.amigo);
+    // Los mismos amigos que dan ventaja de salida, hasta diez.
+    final bool regalo = e.ventajasConcedidas.contains('amigo:${widget.amigo.codigo}') &&
+        await Compras.instancia.regalarPorAmigo(widget.amigo.codigo);
     if (!mounted) return;
+    if (regalo) avisar(context, traducir('Un amigo más: tienes tres segundas oportunidades.'), icono: Icons.redeem);
     final bool ahora = e.amigos[widget.amigo.codigo]?.loInvitaste ?? false;
     setState(() => _invitadoNuevo = ahora && !antes);
     if (_invitadoNuevo) {

@@ -14,6 +14,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show Platform;
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
@@ -450,11 +451,23 @@ class Compras extends ChangeNotifier {
       }
       if (pedido != null && pedido.isNotEmpty) {
         _hechas.add(pedido);
-        if (_hechas.length > 200) _hechas.removeAt(0);
+        // Los de los amigos, diez como mucho, se quedan: si no, se cobrarían otra vez.
+        if (_hechas.length > 200) _hechas.removeAt(max(0, _hechas.indexWhere((h) => !h.startsWith('amigo:'))));
       }
     }
     if (algo) aviso = 'Gracias. Ya lo tienes.';
     return _guardar();
+  }
+
+  /// Tres segundas oportunidades por el amigo que canjeó tu código (Mi perfil).
+  /// Una vez por amigo, aunque os comparéis cien veces.
+  Future<bool> regalarPorAmigo(String codigo) async {
+    final String pedido = 'amigo:$codigo';
+    if (_hechas.contains(pedido)) return false;
+    final bool bien = await _entregar(Articulo.segunda3, pedido);
+    aviso = '';
+    notifyListeners();
+    return bien;
   }
 
   /// Gasta uno. false si no quedaba.

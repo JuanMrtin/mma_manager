@@ -8038,3 +8038,6 @@ Leídas enteras carreras y pantallas de los 21 deportes (`tool/sim/lector_test.d
 - Un profesional de otro deporte ya se lesiona entrenando (se libraba como si fuera amateur); los menores siguen sin lesionarse.
 - También: sparrings de pago, inocentadas, redes, agentes, academia, habilidades que suben los días sueltos y el pesaje.
 - Lo vigila `test/coherencia_de_deportes_test.dart`, un año en cada deporte.
+
+- Desde el 24-12-2026, cada amigo invitado (hasta diez) da tres segundas oportunidades (`Compras.regalarPorAmigo`, una vez por amigo).
+  No se regala nada a cambio de una reseña: Google Play y la App Store lo prohíben.

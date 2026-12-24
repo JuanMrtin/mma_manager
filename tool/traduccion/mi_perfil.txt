@@ -1050,3 +1050,11 @@ PT: Peça ao seu amigo para escanear em Meu perfil, Comparar.
 ES: ¡Juega a BeStar MMA conmigo! Canjea mi código {0} en Mi perfil y empezarás con ventaja.
 EN: Play BeStar MMA with me! Redeem my code {0} in My profile and you'll start with an edge.
 PT: Jogue BeStar MMA comigo! Resgate meu código {0} em Meu perfil e você começa com vantagem.
+
+ES: Un amigo más: tienes tres segundas oportunidades.
+EN: One more friend: you get three second chances.
+PT: Mais um amigo: você ganhou três segundas chances.
+
+ES: Tú, por cada amigo que lo canjee (hasta diez): tres segundas oportunidades y una ventaja de salida. Con el primero, el marco Amistad; con tres, el título Embajador; con diez, Capitán del vestuario.
+EN: You, for each friend who redeems it (up to ten): three second chances and a head start. With the first, the Friendship frame; with three, the Ambassador title; with ten, Locker Room Captain.
+PT: Você, por cada amigo que resgatar (até dez): três segundas chances e uma vantagem inicial. Com o primeiro, a moldura Amizade; com três, o título Embaixador; com dez, Capitão do vestiário.
