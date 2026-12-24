@@ -192,10 +192,13 @@ String frase(Variador v, String clave, [List<String> huecos = const []]) =>
     fraseDeBanco(v, kBancoMensajes, kBancoMensajesHuecos, clave, huecos);
 
 /// Las respuestas de un grupo de opciones, cada una dicha de una forma.
-List<Respuesta> opcionesDe(Variador v, String clave, {String objetivo = ''}) => [
-      for (final (i, o) in (kOpcionesMensajes[clave] ?? const <OpcionDeBanco>[]).indexed)
-        Respuesta(v.elige('op.$clave.$i', o.textos), o.efecto, o.contestacion, objetivo),
-    ];
+List<Respuesta> opcionesDe(Variador v, String clave, {String objetivo = ''}) {
+  clave = v.claveEn(kOpcionesMensajes, clave);
+  return [
+    for (final (i, o) in (kOpcionesMensajes[clave] ?? const <OpcionDeBanco>[]).indexed)
+      Respuesta(v.elige('op.$clave.$i', o.textos), o.efecto, o.contestacion, objetivo),
+  ];
+}
 
 String _nombreDePila(String nombre) => nombre.split(' ').first;
 

@@ -1,6 +1,8 @@
 // La app Cartas: tu colección, el directo de David y las colecciones que
 // completar. Las reglas, en lib/cartas.dart. La rejilla solo construye lo que
 // se ve, y cada cara se dibuja una vez y se guarda (`CaraGuardada`).
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import 'cartas.dart';
@@ -192,15 +194,35 @@ class CartasGanadas extends StatelessWidget {
         icono: Icons.style,
         acento: AppColors.gold,
         children: [
-          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            for (final c in cartas)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6),
-                child: Pressable(onTap: () => verLaCarta(context, manager, c), child: CartaWidget(manager: manager, carta: c, ancho: 116)),
-              ),
-          ]),
+          CartasEnFila(manager: manager, cartas: cartas, ancho: 116),
         ],
       );
+}
+
+/// Unas cartas una al lado de otra: como mucho de [ancho], y más pequeñas si no
+/// caben. Dentro del marco del móvil hay bastante menos sitio que en pantalla.
+class CartasEnFila extends StatelessWidget {
+  final Manager manager;
+  final List<Carta> cartas;
+  final double ancho;
+  const CartasEnFila({super.key, required this.manager, required this.cartas, required this.ancho});
+
+  static const double _hueco = 8;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, sitio) {
+        final int n = max(1, cartas.length);
+        final double cada = min(ancho, (sitio.maxWidth - _hueco * (n - 1)) / n);
+        return Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          for (final (int i, Carta c) in cartas.indexed) ...[
+            if (i > 0) const SizedBox(width: _hueco),
+            EntranceFade(
+              key: ObjectKey(c),
+              child: Pressable(onTap: () => verLaCarta(context, manager, c), child: CartaWidget(manager: manager, carta: c, ancho: cada)),
+            ),
+          ],
+        ]);
+      });
 }
 
 enum _Pagina { coleccion, directo, completar }
@@ -303,16 +325,7 @@ class _CartasScreenState extends State<CartasScreen> {
             ]),
             if (_abiertas.isNotEmpty) ...[
               const SizedBox(height: 14),
-              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                for (final Carta c in _abiertas)
-                  EntranceFade(
-                    key: ObjectKey(c),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: Pressable(onTap: () => verLaCarta(context, m, c), child: CartaWidget(manager: m, carta: c, ancho: 92)),
-                    ),
-                  ),
-              ]),
+              CartasEnFila(manager: m, cartas: _abiertas, ancho: 92),
             ],
             const SizedBox(height: 12),
             CtaButton(

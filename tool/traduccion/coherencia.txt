@@ -1,0 +1,265 @@
+# Lo que se dice a quien vive de otro deporte (24-12-2026).
+
+ES: '{0} te ha seguido durante tus últimos combates. Queremos hablar. +${1}/mes.'
+EN: '{0} has been following your last few bouts. We'd like to talk. +${1}/month.'
+PT: '{0} acompanhou seus últimos combates. Queremos conversar. +${1}/mês.'
+
+ES: {0}, tu compañero de gimnasio, lo deja. El vestuario le despide.
+EN: {0}, your gym teammate, is quitting. The locker room says goodbye.
+PT: {0}, seu companheiro de academia, vai parar. O vestiário se despede.
+
+ES:  No llegas al torneo: {0}.
+EN:  You won't make the tournament: {0}.
+PT:  Você não chega ao torneio: {0}.
+
+ES: No llegarías al torneo, {0}: opérate después.
+EN: You wouldn't make the tournament, {0}: have the operation afterwards.
+PT: Você não chegaria ao torneio, {0}: opere depois.
+
+ES: No llegarías al torneo, {0}: hazlo después.
+EN: You wouldn't make the tournament, {0}: do it afterwards.
+PT: Você não chegaria ao torneio, {0}: faça depois.
+
+ES: Los deberes del último combate ({0}) se quedan sin hacer.
+EN: The homework from your last bout ({0}) goes undone.
+PT: A lição do último combate ({0}) fica sem fazer.
+
+ES: Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. {0} te lo dice claro.
+EN: Between training, travel and tiredness, your absence is felt at home. {0} tells you straight.
+PT: Entre treinos, viagens e cansaço, sua ausência é sentida em casa. {0} fala claro.
+
+ES: Cuando acabe de competir
+EN: Once I'm done competing
+PT: Quando eu acabar de competir
+
+ES: Ahora solo entrenar
+EN: Only training for now
+PT: Agora só treinar
+
+ES: Mañana, en el ring: tú {0}; {1}, {2}.
+EN: Tomorrow, in the ring: you {0}; {1}, {2}.
+PT: Amanhã, no ringue: você {0}; {1}, {2}.
+
+ES: {0}: {1} días de baja. No llegas al torneo: {2}.
+EN: {0}: {1} days out. You won't make the tournament: {2}.
+PT: {0}: {1} dias parado. Você não chega ao torneio: {2}.
+
+ES: 🎂 Feliz cumpleaños, {0}. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz.
+EN: 🎂 Happy birthday, {0}. At the gym they stop training to sing you happy birthday.
+PT: 🎂 Feliz aniversário, {0}. Na academia param o treino para cantar parabéns.
+
+ES: Fatiga extrema ({0}%). El médico no te deja competir en {1}.
+EN: Extreme fatigue ({0}%). The doctor won't let you compete at {1}.
+PT: Fadiga extrema ({0}%). O médico não deixa você competir em {1}.
+
+ES: {0} no va a {1}. {2}
+EN: {0} is out of {1}. {2}
+PT: {0} está fora de {1}. {2}
+
+ES: Una lesión entrenando.
+EN: A training injury.
+PT: Uma lesão no treino.
+
+ES: Está en el hospital, con los suyos.
+EN: He's at the hospital, with his family.
+PT: Está no hospital, com os seus.
+
+ES: Este año voy a ver a {0} en {1}. Ya tengo el billete.
+EN: This year I'm going to see {0} at {1}. Already got my ticket.
+PT: Este ano vou ver {0} em {1}. Já tenho a passagem.
+
+ES: Mañana publico la entrevista con {0}. Habla de {1} y no se deja nada dentro.
+EN: My interview with {0} is out tomorrow. He talks about {1} and holds nothing back.
+PT: Amanhã publico a entrevista com {0}. Fala de {1} e não guarda nada.
+
+ES: {0} en {1}. Lo tengo apuntado en la nevera.
+EN: {0} at {1}. I've got it written on the fridge.
+PT: {0} em {1}. Está anotado na geladeira.
+
+ES: Ya tengo la entrada para ver a {0} contra {1}. Que nadie me diga que no va a ser una guerra.
+EN: Got my ticket to see {0} against {1}. Nobody tell me it won't be a war.
+PT: Já tenho o ingresso para ver {0} contra {1}. Que ninguém me diga que não vai ser uma guerra.
+
+ES: ¿Alguien sabe cuándo vuelve a competir {0}? Se le echa de menos.
+EN: Does anyone know when {0} competes again? We miss him.
+PT: Alguém sabe quando {0} volta a competir? Faz falta.
+
+ES: {0}: {1} en {2}.
+EN: {0}: {1} in {2}.
+PT: {0}: {1} em {2}.
+
+ES: Le he preguntado a {0} qué se hace después de ganarlo todo. Me ha dicho a qué hora entrena mañana.
+EN: I asked {0} what you do after winning everything. He told me what time he trains tomorrow.
+PT: Perguntei a {0} o que se faz depois de ganhar tudo. Ele me disse a que horas treina amanhã.
+
+ES: {0} es ahora mismo el número {1} de su peso en {2}.
+EN: {0} is currently number {1} in his weight in {2}.
+PT: {0} é agora o número {1} do seu peso em {2}.
+
+ES: Número {0} y subiendo. Yo a {1} ya lo seguía antes.
+EN: Number {0} and climbing. I was following {1} before it was cool.
+PT: Número {0} e subindo. Eu já seguia {1} antes.
+
+ES: Llevo tiempo siguiendo a {0} y cada vez está mejor. Acordaos de este nombre.
+EN: I've been following {0} for a while and he keeps getting better. Remember this name.
+PT: Acompanho {0} há tempos e está cada vez melhor. Guardem este nome.
+
+ES: Se te nota lo que has trabajado: {0} +1.
+EN: The work you've put in shows: {0} +1.
+PT: Dá para notar o que você trabalhou: {0} +1.
+
+ES: Veinte días durmiendo en litera. Vuelves sabiendo cosas que en tu gimnasio nadie te había contado.
+EN: Twenty days sleeping in a bunk. You come back knowing things nobody at your gym had told you.
+PT: Vinte dias dormindo em beliche. Você volta sabendo coisas que ninguém na sua academia tinha contado.
+
+ES: Hay una silla junto a la pared. Alguien le ha puesto un cojín.
+EN: There's a chair by the wall. Someone has put a cushion on it.
+PT: Há uma cadeira junto à parede. Alguém pôs uma almofada nela.
+
+ES: {0} ha vuelto a por él. El crío ha crecido cuatro dedos y ya no pide permiso para abrir la nevera.
+EN: {0} has come back for him. The kid has grown two inches and no longer asks before opening the fridge.
+PT: {0} voltou para buscá-lo. O garoto cresceu quatro dedos e já não pede licença para abrir a geladeira.
+
+ES: {0} te ha explicado lo mismo tres veces en diez minutos.
+EN: {0} has explained the same thing to you three times in ten minutes.
+PT: {0} te explicou a mesma coisa três vezes em dez minutos.
+
+ES: Lo descubres por casualidad: la noche de antes, {0} ha dormido en el coche para no pagar hotel.
+EN: You find out by chance: the night before, {0} slept in the car to avoid paying for a hotel.
+PT: Você descobre por acaso: na noite anterior, {0} dormiu no carro para não pagar hotel.
+
+ES: {0}: faltan {1} días.
+EN: {0}: {1} days to go.
+PT: {0}: faltam {1} dias.
+
+ES: Ir y no competir
+EN: Go, and skip the tournament
+PT: Ir e não competir
+
+ES: El día del torneo leen tu nombre dos veces. Tú no estás.
+EN: On tournament day they read your name out twice. You're not there.
+PT: No dia do torneio leem seu nome duas vezes. Você não está.
+
+ES: Dónde compites
+EN: Where you compete
+PT: Onde você compete
+
+ES: Lo que has ganado
+EN: What you've won
+PT: O que você ganhou
+
+ES: ACADEMIA
+EN: ACADEMY
+PT: ACADEMIA
+
+ES: Sin academia. Abre una y cobra cada mes dando clases.
+EN: No academy. Open one and earn every month by teaching classes.
+PT: Sem academia. Abra uma e ganhe todo mês dando aulas.
+
+ES: Das clases y cobras cada mes, compitas o no.
+EN: You teach classes and get paid every month, competing or not.
+PT: Você dá aulas e recebe todo mês, competindo ou não.
+
+ES: {yo} lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas.
+EN: {yo} is giving it all up for kangaroo boxing. His team denies it, laughing.
+PT: {yo} larga tudo para se dedicar ao boxe de cangurus. A equipe nega, rindo.
+
+ES: Un estudio concluye que quien come turrón fuera de temporada rinde un 40% más.
+EN: A study concludes that anyone who eats nougat out of season performs 40% better.
+PT: Um estudo conclui que quem come torrone fora de época rende 40% mais.
+
+ES: {yo} pide que su próximo combate se decida a piedra, papel o tijera.
+EN: {yo} asks for his next bout to be decided by rock, paper, scissors.
+PT: {yo} pede que seu próximo combate seja decidido no pedra, papel ou tesoura.
+
+ES: La federación prohíbe sudar en la báscula: «enturbia el pesaje».
+EN: The federation bans sweating on the scales: "it clouds the weigh-in".
+PT: A federação proíbe suar na balança: "turva a pesagem".
+
+ES: El próximo campeonato se celebrará en un ascensor: «un formato más íntimo».
+EN: The next championship will be held in a lift: "a more intimate format".
+PT: O próximo campeonato será realizado num elevador: "um formato mais íntimo".
+
+ES: -{0} (pesas {1})
+EN: -{0} (you weigh {1})
+PT: -{0} (você pesa {1})
+
+ES: El judogi se abre por la espalda. Iba siendo hora.
+EN: The judogi rips across the back. It was about time.
+PT: O judogi se abre nas costas. Já era hora.
+
+ES: La chaqueta se abre por la espalda. Iba siendo hora.
+EN: The jacket rips across the back. It was about time.
+PT: A jaqueta se abre nas costas. Já era hora.
+
+ES: "Con mi agenda y tu talento, lo grande es solo cuestión de tiempo."
+EN: "With my contacts and your talent, the big stage is only a matter of time."
+PT: "Com minha agenda e seu talento, o grande palco é só questão de tempo."
+
+ES: ¿Hasta dónde llega {0} en {1}? Depende del cuadro, y el cuadro no lo elige nadie.
+EN: How far does {0} go at {1}? Depends on the draw, and nobody picks the draw.
+PT: Até onde {0} chega em {1}? Depende da chave, e a chave ninguém escolhe.
+
+ES: Repasamos {0} peso por peso. De {1} hablamos veinte minutos. Nos pasamos quince.
+EN: We go through {0} weight by weight. We spent twenty minutes on {1}. Fifteen too many.
+PT: Repassamos {0} peso por peso. De {1} falamos vinte minutos. Passamos quinze.
+
+ES: Hilo: por qué {0} contra {1} es más igualada de lo que dicen los expertos. 1/7
+EN: Thread: why {0} against {1} is closer than the experts say. 1/7
+PT: Fio: por que {0} contra {1} é mais equilibrada do que dizem os especialistas. 1/7
+
+ES: Claves de {0} contra {1}. Hoy previa en el canal, y hay mucho que contar.
+EN: The keys to {0} against {1}. Preview on the channel today, and there's plenty to say.
+PT: As chaves de {0} contra {1}. Hoje tem prévia no canal, e há muito o que contar.
+
+ES: {0} contra {1}. Ese día no me llaméis.
+EN: {0} against {1}. Don't call me that day.
+PT: {0} contra {1}. Nesse dia não me liguem.
+
+ES: Me he cruzado con {0} en el súper. Llevaba tres kilos de pollo y nada más.
+EN: Ran into {0} at the supermarket. Three kilos of chicken in the trolley and nothing else.
+PT: Cruzei com {0} no mercado. Levava três quilos de frango e mais nada.
+
+ES: Mi hija se ha apuntado a {0} por {1}. Yo solo pago la cuota.
+EN: My daughter has signed up for {0} because of {1}. I just pay the fees.
+PT: Minha filha se inscreveu em {0} por causa de {1}. Eu só pago a mensalidade.
+
+ES: Pregunta de un oyente: ¿cuánto entrena {0} al día? Se lo preguntamos. Se rio.
+EN: A listener asks: how much does {0} train a day? We asked him. He laughed.
+PT: Pergunta de um ouvinte: quanto {0} treina por dia? Perguntamos. Ele riu.
+
+ES: El día de competir subirías con unos {0}; los de esta categoría suben con {1} a {2} kg.
+EN: On the day you'd step in at around {0}; fighters in this division step in at {1} to {2} kg.
+PT: No dia de competir você entraria com uns {0}; os desta categoria entram com {1} a {2} kg.
+
+ES: Serías de los más grandes de la categoría.
+EN: You would be among the biggest in the division.
+PT: Você seria um dos maiores da categoria.
+
+ES: Nace tu hijo la semana del torneo
+EN: Your child is born the week of the tournament
+PT: Seu filho nasce na semana do torneio
+
+ES: {0} se ha puesto de parto antes de tiempo. Faltan {1} días para competir en {2}.
+EN: {0} has gone into labour early. There are {1} days left until you compete at {2}.
+PT: {0} entrou em trabalho de parto antes da hora. Faltam {1} dias para competir em {2}.
+
+ES: Competir igualmente
+EN: Compete anyway
+PT: Competir mesmo assim
+
+ES: Quedarte con ellos
+EN: Stay with them
+PT: Ficar com eles
+
+ES: Pasas la noche en el hospital y vuelves a entrenar. Compites, pero la cabeza está en casa.
+EN: You spend the night at the hospital and go back to training. You compete, but your head is at home.
+PT: Você passa a noite no hospital e volta a treinar. Compete, mas a cabeça está em casa.
+
+ES: Acaba de ser padre.
+EN: He's just become a father.
+PT: Acabou de ser pai.
+
+ES: Un torneo no espera a nadie. Ese ya no lo haces, y estás donde tenías que estar.
+EN: A tournament waits for no one. You miss that one, and you're where you had to be.
+PT: Um torneio não espera ninguém. Esse você perde, e está onde tinha que estar.

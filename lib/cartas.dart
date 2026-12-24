@@ -371,8 +371,11 @@ extension TusCartas on Manager {
         sale = e.key;
         if ((d -= e.value) < 0) break;
       }
-      final List<Carta> suyas = [for (final c in cartas.serie) if (c.rareza == sale) c];
-      final Carta c = (suyas.isEmpty ? cartas.serie : suyas)[r.nextInt(suyas.isEmpty ? cartas.serie.length : suyas.length)];
+      // En el mismo sobre, tres distintas; la rareza no cambia.
+      final List<Carta> todas = [for (final c in cartas.serie) if (c.rareza == sale) c];
+      final List<Carta> otras = [for (final c in todas) if (!l.any(c.esIgual)) c];
+      final List<Carta> suyas = otras.isNotEmpty ? otras : (todas.isNotEmpty ? todas : cartas.serie);
+      final Carta c = suyas[r.nextInt(suyas.length)];
       l.add(guardarCarta(_copia(c)));
     }
     return l;

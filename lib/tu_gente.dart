@@ -25,6 +25,7 @@ import 'reputaciones.dart';
 import 'tu_tiempo.dart';
 import 'ultima_pelea.dart';
 import 'vida.dart';
+import 'vivir_del_deporte.dart';
 
 /// Decisiones al mes, como mucho, según lo que quieras que te cuenten.
 int topeDeDecisiones(Avisos a) => switch (a) {
@@ -326,10 +327,10 @@ extension LosTuyosEnLaPartida on Manager {
   EtapaDeVida get etapa => etapaDeVida(
         edad: tuEdad,
         pelea: peleasTu,
-        profesional: isProfessional,
-        peleas: currentFighter.wins + currentFighter.losses,
-        prestigio: currentLeague?.prestige ?? 0,
-        puesto: currentLeague == null ? 99 : currentFighter.rank,
+        profesional: compiteDeVerdad,
+        peleas: escaparate.v + escaparate.d,
+        prestigio: escaparate.prestigio,
+        puesto: escaparate.puesto,
         declive: currentFighter.edadDelDeclive(),
       );
 
@@ -363,7 +364,8 @@ extension LosTuyosEnLaPartida on Manager {
 
   List<Vista> get comoTeVen {
     final f = currentFighter;
-    final int prestigio = currentLeague?.prestige ?? 0;
+    final e = escaparate;
+    final int prestigio = e.prestigio;
     final List<Vista> l = [];
     void una(Mirada m, double base, List<(num, String)> cosas) {
       final int g = casa.gestos[m] ?? 0;
@@ -378,10 +380,10 @@ extension LosTuyosEnLaPartida on Manager {
     final int ayudas = min(4, cuantos(TipoDeHecho.ayuda)), feas = min(4, cuantos(TipoDeHecho.desplante) + cuantos(TipoDeHecho.provocacion));
     if (!entrenando) {
       una(Mirada.deportiva, 22, [
-        (prestigio * 0.35, 'La promotora en la que peleas'),
-        (f.rank <= 15 && currentLeague != null ? 30 - f.rank * 1.4 : 0, 'Tu puesto en el ranking'),
-        (min(12, f.winStreak * 3), 'Tu racha'),
-        (min(10, f.titleWins * 5), 'Tus cinturones'),
+        (prestigio * 0.35, viveDeOtroDeporte ? 'Dónde compites' : 'La promotora en la que peleas'),
+        (e.puesto <= 15 ? 30 - e.puesto * 1.4 : 0, 'Tu puesto en el ranking'),
+        ((e.racha * 3).clamp(0, 12), 'Tu racha'),
+        (min(10, e.titulos * 5), viveDeOtroDeporte ? 'Lo que has ganado' : 'Tus cinturones'),
       ]);
     }
     una(Mirada.profesional, 58, [

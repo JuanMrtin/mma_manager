@@ -27,6 +27,7 @@ import 'realismo_config.dart';
 import 'reputaciones.dart';
 import 'tecnicos_de_la_partida.dart';
 import 'tu_gente.dart';
+import 'vivir_del_deporte.dart';
 
 enum EscenaDeDeporte {
   tuEntrenador, seleccion, exhibicion, elCampeonTeNombra, elClubDeSiempre, deLleno, laRodilla, dosCinturones, elMaestro,
@@ -119,7 +120,7 @@ extension HistoriasDeDeportes on Manager {
         for (final y in deportesTocados) {
           final o = orgsDe(y.deporte).where((o) => o.criterio == Acceso.seleccion && escalonDeAbajo(o)?.nivel == NivelDeOrg.nacional && podioEn(escalonDeAbajo(o)!)).firstOrNull;
           if (o == null || y.titulos.where((t) => t.org == escalonDeAbajo(o)!.clave).length > 2) continue;
-          final l = [for (final a in mundoDeDeportes.gente[y.deporte] ?? const <Atleta>[]) if (orgDeDeporte(a.org)?.deCasa ?? false) if (a.edad(year) <= 22) a];
+          final l = [for (final a in mundoDeDeportes.gente[y.deporte] ?? const <Atleta>[]) if (orgDeDeporte(a.org)?.deCasa ?? false) if (a.edad(year) <= 22 && a.nombre != sf?.opponent.name) a];
           if (l.isNotEmpty) return _laPlaza(y, o, l[r.nextInt(l.length)]);
         }
         return null;
@@ -186,7 +187,7 @@ extension HistoriasDeDeportes on Manager {
         m.asi(Rasgo.disciplina, 4);
         m._animo(5);
         m.recordar(TipoDeHecho.vida, quien: [m.idDe(m.currentFighter)], importancia: 3, datos: {'que': 'seleccion', 'd': y.deporte.name});
-        return '${lo}Te dan un chándal dos tallas grande con el escudo cosido.\nVeinte días sin pisar la jaula. Vuelves sabiendo cosas que allí nadie te había contado.';
+        return '${lo}Te dan un chándal dos tallas grande con el escudo cosido.\n${m.viveDeOtroDeporte ? 'Veinte días durmiendo en litera. Vuelves sabiendo cosas que en tu gimnasio nadie te había contado.' : 'Veinte días sin pisar la jaula. Vuelves sabiendo cosas que allí nadie te había contado.'}';
       },
       (m) {
         m._ya(EscenaDeDeporte.seleccion);

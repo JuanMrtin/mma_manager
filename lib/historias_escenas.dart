@@ -47,6 +47,7 @@ import 'historia_de_la_partida.dart';
 import 'idas_y_vueltas.dart';
 import 'reportajes.dart';
 import 'vitrina.dart' show TipoDePieza;
+import 'deportes_de_la_partida.dart';
 
 part 'historias_de_casa.dart';
 part 'historias_del_oficio.dart';

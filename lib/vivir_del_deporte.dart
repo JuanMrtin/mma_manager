@@ -15,12 +15,14 @@ import 'dart:math';
 import 'cambio_de_deporte.dart';
 import 'carrera_deportes.dart';
 import 'consecuencias.dart';
+import 'creadores.dart';
 import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
 import 'disciplinas.dart';
 import 'familias.dart';
 import 'fighter.dart' show kSubSkillNames;
 import 'manager.dart';
+import 'medios.dart';
 import 'objetivos.dart';
 import 'random_events.dart' show enDolares;
 import 'permisos.dart';
@@ -80,11 +82,31 @@ extension VivirDelDeporte on Manager {
       ..principalDe = idDe(f)
       ..etapas.add(Etapa(d, mesDeHoy))
       ..jaula = pasaALaJaula(d) * 60;
-    currentLeagueOffer = null;
+    sinLaJaula();
     objetivos = [];
     pressRating = min(pressRating, 20);
     _entrenarLoDe(d);
     _apuntarPicos();
+  }
+
+  /// Vas por otro camino: ni la invitación del Mundial Amateur que trae toda
+  /// carrera nueva, ni el primer contrato de la AFL. También al cargar: las
+  /// partidas de antes pueden traerlos, o a ti de profesional sin haber peleado.
+  void sinLaJaula() {
+    if (!viveDeOtroDeporte) return;
+    final f = currentFighter;
+    if (currentLeague != null) return;
+    // Quien nunca ha pisado la jaula, ni la noticia de que le seleccionaron.
+    if (amateurFightsCompleted == 0 && f.wins + f.losses + f.draws == 0) {
+      bool sobra(String s) => s.contains('IMAF') && s.contains(f.name);
+      socialNewsFeed.removeWhere(sobra);
+      socialFeed.removeWhere((p) => sobra(p.content));
+      noticias.removeWhere((n) => sobra('${n.toJson()}'));
+      isProfessional = false;
+      firstLeagueOfferSent = false;
+    }
+    final LeagueOffer? o = currentLeagueOffer;
+    if (o != null && (o.isFirstPro || o.league.acronym == 'IMAF')) currentLeagueOffer = null;
   }
 
   /// Lo que trabajas mientras no elijas otra cosa: lo que más cuenta en [d].
@@ -330,6 +352,91 @@ extension VivirDelDeporte on Manager {
     if (f == null || f.total < 3) return null;
     final int cat = disciplina(d).categoriaPara(currentFighter.weightClass);
     return 1 + (mundoDeDeportes.gente[d] ?? const <Atleta>[]).where((a) => a.cat == cat && a.id != idDe(currentFighter) && a.puntos > f.puntos).length;
+  }
+
+  /// Cómo se te ve desde fuera en [d] (`Manager.escaparate`): lo más alto donde
+  /// has competido en año y medio, con lo que mueve cada deporte, y tu puesto.
+  ({int prestigio, int puesto, int v, int d, int racha, int titulos, double finales}) escaparateEn(Deporte d) {
+    final f = fichaDe(d);
+    int alto = -1;
+    void mira(String org) => alto = max(alto, orgDeDeporte(org)?.nivel.index ?? -1);
+    for (final c in f.combates.reversed) {
+      if (mesDeHoy - c.cuando > 18) break;
+      mira(c.org);
+    }
+    if (f.contrato != null) mira(f.contrato!.org);
+    int prestigio = alto < 0 ? 5 : const [8, 18, 34, 54, 72][alto];
+    // Un campeón del mundo de boxeo y uno de lucha no llenan lo mismo.
+    if (alto >= NivelDeOrg.nacional.index) {
+      prestigio += switch (d) {
+        Deporte.boxeo => 22,
+        Deporte.kickboxing || Deporte.muayThai => 6,
+        Deporte.sinGuantes || Deporte.judo || Deporte.taekwondo || Deporte.libre => 3,
+        Deporte.jiujitsu || Deporte.sinGi => 0,
+        _ => -6,
+      };
+    }
+    final bool manda = f.titulos.any((t) =>
+        t.puesto1 && (t.torneo ? mesDeHoy - t.desde <= 14 : t.hasta == 0) && (orgDeDeporte(t.org)?.nivel.index ?? -1) >= max(alto, NivelDeOrg.nacional.index));
+    return (
+      prestigio: prestigio,
+      puesto: manda ? 0 : max(1, tuPuestoEn(d) ?? 99),
+      v: f.v,
+      d: f.d,
+      racha: f.racha,
+      titulos: f.titulos.where((t) => t.puesto1).length,
+      finales: (f.antes / max(1, f.v)).clamp(0, 1).toDouble(),
+    );
+  }
+
+  /// Lo que se dice de ti en las redes cuando vives de otro deporte: quién, su @,
+  /// sus seguidores y la frase. Todo lo que afirma es verdad hoy.
+  List<(String, String, int, String)> loQueDicenDeTiEnTuDeporte(Random rng) {
+    final String yo = currentFighter.name;
+    final Deporte d = deportePrincipal!;
+    final f = fichaDe(d);
+    final e = escaparate;
+    final String deporte = disciplina(d).nombre.toLowerCase();
+    final Medio datos = medioDe('datos');
+    final Creador gonzalo = creadorDe('gonzalocampos')!;
+    final String fan = kAficionados[rng.nextInt(kAficionados.length)];
+    final String fanHandle = '@${fan.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '')}${rng.nextInt(90) + 10}';
+    (String, String, int, String) delFan(String s) => (fan, fanHandle, 200 + rng.nextInt(1800), s);
+    (String, String, int, String) deGonzalo(String s) => (gonzalo.nombreX, gonzalo.handleX, gonzalo.seguidoresX, s);
+    (String, String, int, String) delAnalista(String s) => (kAnalista.nombre, kAnalista.handle, kAnalista.seguidores, s);
+    (String, String, int, String) delPodcast(String s) => (kPodcast.nombre, kPodcast.handle, kPodcast.seguidores, s);
+    (String, String, int, String) deDatos(String s) => (datos.nombre, datos.handle, datos.seguidores, s);
+    final sf = scheduledFight;
+    final OrgDeporte? o = orgDeLaNoche;
+    final bool torneo = esDiaDeTorneo;
+    return [
+      if (sf != null && o != null && torneo) ...[
+        delFan('Este año voy a ver a $yo en ${o.nombre}. Ya tengo el billete.'),
+        deGonzalo('Mañana publico la entrevista con $yo. Habla de ${o.nombre} y no se deja nada dentro.'),
+        delFan('$yo en ${o.nombre}. Lo tengo apuntado en la nevera.'),
+        delAnalista('¿Hasta dónde llega $yo en ${o.nombre}? Depende del cuadro, y el cuadro no lo elige nadie.'),
+        delPodcast('Repasamos ${o.nombre} peso por peso. De $yo hablamos veinte minutos. Nos pasamos quince.'),
+      ] else if (sf != null && sf.atleta > 0) ...[
+        delFan('Ya tengo la entrada para ver a $yo contra ${sf.opponent.name}. Que nadie me diga que no va a ser una guerra.'),
+        deGonzalo('Mañana publico la entrevista con $yo. Habla de ${sf.opponent.name} y no se deja nada dentro.'),
+        delAnalista('Hilo: por qué $yo contra ${sf.opponent.name} es más igualada de lo que dicen los expertos. 1/7'),
+        delPodcast('Claves de $yo contra ${sf.opponent.name}. Hoy previa en el canal, y hay mucho que contar.'),
+        delFan('$yo contra ${sf.opponent.name}. Ese día no me llaméis.'),
+      ] else
+        delFan('¿Alguien sabe cuándo vuelve a competir $yo? Se le echa de menos.'),
+      if (f.total > 0) deDatos('$yo: ${f.record} en $deporte.'),
+      if (f.racha >= 3) deDatos('${f.racha} victorias seguidas para $yo. Pocos llevan una racha así ahora mismo en su peso.'),
+      if (e.puesto == 0)
+        deGonzalo('Le he preguntado a $yo qué se hace después de ganarlo todo. Me ha dicho a qué hora entrena mañana.')
+      else if (e.puesto <= 15) ...[
+        deDatos('$yo es ahora mismo el número ${e.puesto} de su peso en $deporte.'),
+        delFan('Número ${e.puesto} y subiendo. Yo a $yo ya lo seguía antes.'),
+      ] else
+        delFan('Llevo tiempo siguiendo a $yo y cada vez está mejor. Acordaos de este nombre.'),
+      delFan('Me he cruzado con $yo en el súper. Llevaba tres kilos de pollo y nada más.'),
+      delFan('Mi hija se ha apuntado a $deporte por $yo. Yo solo pago la cuota.'),
+      delPodcast('Pregunta de un oyente: ¿cuánto entrena $yo al día? Se lo preguntamos. Se rio.'),
+    ];
   }
 
   /// Lo que llevas de año en el deporte del que vives, para los objetivos.

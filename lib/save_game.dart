@@ -75,6 +75,7 @@ import 'economia.dart';
 import 'oficios.dart';
 import 'historia_de_la_partida.dart';
 import 'promotoras_del_mundo.dart';
+import 'vivir_del_deporte.dart';
 
 class SaveSummary {
   final String fighterName;
@@ -2141,6 +2142,10 @@ class SaveGame {
     }
     // Una partida de antes de las cartas.
     if (d['cartas'] == null) m.cartasDeAntes();
+    // Con la oferta ya decidida, la del Mundial Amateur que trae el constructor
+    // no vuelve: reaparecía al abrir la partida, y más a quien vive de otro deporte.
+    if (d.containsKey('leagueOffer') && d['leagueOffer'] == null) m.currentLeagueOffer = null;
+    m.sinLaJaula();
     return m;
   }
 

@@ -14,7 +14,19 @@ class Variador {
   final Map<String, List<int>> recientes;
   final Random r;
 
-  Variador(this.recientes, this.r);
+  /// Para quien vive de otro deporte: si un banco tiene su versión
+  /// (`cumple.grupo@tapiz`), se usa esa. Por orden: la primera que haya.
+  final List<String> sufijos;
+
+  Variador(this.recientes, this.r, {this.sufijos = const []});
+
+  /// La clave que toca en [banco]: la de tu deporte si la hay, o la de siempre.
+  String claveEn(Map<String, Object> banco, String clave) {
+    for (final s in sufijos) {
+      if (banco.containsKey('$clave@$s')) return '$clave@$s';
+    }
+    return clave;
+  }
 
   /// Uno nuevo, sin memoria (tests y textos sueltos).
   factory Variador.suelto([Random? r]) => Variador({}, r ?? nuevoAzar());
@@ -65,6 +77,7 @@ String rellenarHuecos(String texto, List<int>? mapa, List<String> args) {
 /// [huecos]), elegida sin repetir y rellena con [args].
 String fraseDeBanco(Variador v, Map<String, List<String>> banco, Map<String, List<int>> huecos, String clave,
     [List<String> args = const []]) {
+  clave = v.claveEn(banco, clave);
   final List<String>? l = banco[clave];
   if (l == null || l.isEmpty) return '';
   final int i = v.indice(clave, l.length);

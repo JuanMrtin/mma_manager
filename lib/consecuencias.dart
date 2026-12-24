@@ -23,6 +23,7 @@ import 'fuera_de_casa.dart';
 import 'separacion.dart';
 import 'tu_gente.dart';
 import 'gimnasios_de_la_partida.dart';
+import 'deportes_de_la_partida.dart';
 
 /// Lo que se mueve el techo por lo que decides: al año y en toda la carrera.
 const int kTechoSubeAlAno = 2, kTechoBajaAlAno = 3;
@@ -463,9 +464,13 @@ extension LoQueDejaCadaDecision on Manager {
   String retrasarLaPelea(int avances) {
     final sf = scheduledFight;
     if (sf == null || weeksUntilFight() > avances + 7) return '';
+    if (esDiaDeTorneo) {
+      if (weeksUntilFight() > avances) return '';
+      seCaeTuPelea('El torneo no espera.');
+      return 'Ese torneo ya no lo haces.\n';
+    }
     final String rival = sf.opponent.name;
     aplazarPelea(avances - weeksUntilFight() + 8);
-    if (scheduledFight == null) return 'Ese torneo ya no lo haces.\n';
     return 'La pelea contra $rival se retrasa hasta que puedas.\n';
   }
 

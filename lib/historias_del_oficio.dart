@@ -1388,6 +1388,10 @@ extension EscenasDelOficio on Manager {
   String _anulaSiNoLlegas() {
     final sf = scheduledFight;
     if (sf == null || weeksUntilFight() > injuredWeeks) return '';
+    if (esDiaDeTorneo) {
+      seCaeTuPelea('El torneo no espera.');
+      return 'Ese torneo ya no lo haces.\n';
+    }
     final String rival = sf.opponent.name;
     aplazarPelea(injuredWeeks - weeksUntilFight() + 8);
     return 'La pelea contra $rival se retrasa hasta que puedas.\n';

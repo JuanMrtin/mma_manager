@@ -378,6 +378,52 @@ b('breve.cuerpo.general',
   ('Una noticia que no ha pasado desapercibida en el mundillo.', 'News that hasn\'t gone unnoticed in the MMA world.', 'Uma notícia que não passou despercebida no meio.'),
   ('El tema ya circula por los foros y las redes.', 'The story is already doing the rounds on forums and social media.', 'O assunto já circula pelos fóruns e pelas redes.'))
 
+# Las breves de otro deporte (Variador.claveEn): nada de jaulas.
+b('breve.ante.negocio@otro', ('NEGOCIOS', 'BUSINESS', 'NEGÓCIOS'), ('EMPRESA', 'COMPANY', 'EMPRESA'), ('PATROCINIOS', 'SPONSORSHIP', 'PATROCÍNIOS'))
+b('breve.ante.resultado@velada', ('RESULTADOS', 'RESULTS', 'RESULTADOS'), ('LA NOCHE', 'FIGHT NIGHT', 'A NOITE'), ('ENTRE LAS CUERDAS', 'BETWEEN THE ROPES', 'ENTRE AS CORDAS'))
+b('breve.ante.resultado@torneo', ('RESULTADOS', 'RESULTS', 'RESULTADOS'), ('EL CAMPEONATO', 'THE CHAMPIONSHIP', 'O CAMPEONATO'))
+b('breve.ante.titulo@torneo', ('PODIO', 'PODIUM', 'PÓDIO'), ('CAMPEONATO', 'CHAMPIONSHIP', 'CAMPEONATO'))
+b('breve.ante.torneo@torneo', ('CAMPEONATO', 'CHAMPIONSHIP', 'CAMPEONATO'), ('INSCRITOS', 'ENTRIES', 'INSCRITOS'))
+b('breve.cuerpo.lesion@otro',
+  ('Los plazos de recuperación dependerán de la evolución en las próximas semanas.', 'Recovery times will depend on how things evolve over the coming weeks.', 'Os prazos de recuperação vão depender da evolução nas próximas semanas.'),
+  ('En su entorno piden calma: lo primero es volver sano.', 'His camp is calling for calm: the priority is coming back healthy.', 'No seu entorno pedem calma: o primeiro é voltar saudável.'),
+  ('Habrá que esperar a las pruebas para conocer el alcance real.', 'We\'ll have to wait for tests to know the real extent.', 'Será preciso esperar os exames para saber o alcance real.'))
+b('breve.cuerpo.retirada@otro',
+  ('Se va una de esas carreras que dejan huella en el vestuario y en la grada.', 'One of those careers that leaves a mark in the locker room and the stands comes to an end.', 'Vai embora uma dessas carreiras que deixam marca no vestiário e na arquibancada.'),
+  ('Compañeros y rivales le han despedido con mensajes de respeto.', 'Teammates and rivals have sent him off with messages of respect.', 'Companheiros e rivais o despediram com mensagens de respeito.'),
+  ('Ahora toca descubrir qué hará cuando no haya que competir.', 'Now we\'ll find out what he does when there\'s nothing left to compete for.', 'Agora é descobrir o que fará quando não houver que competir.'))
+b('breve.cuerpo.fichaje@otro',
+  ('Ahora llega lo difícil: demostrar que el acuerdo tenía sentido.', 'Now comes the hard part: proving the deal made sense.', 'Agora vem o difícil: provar que o acordo fazia sentido.'),
+  ('Las cifras del acuerdo no han trascendido.', 'The figures of the deal haven\'t emerged.', 'Os valores do acordo não vieram a público.'))
+b('breve.cuerpo.titulo@torneo',
+  ('Las medallas marcan las carreras, y esta se va a recordar.', 'Medals define careers, and this one will be remembered.', 'As medalhas marcam as carreiras, e esta vai ser lembrada.'),
+  ('En su categoría ya saben a quién hay que ganar.', 'In his division they already know who they have to beat.', 'Na categoria já sabem de quem é preciso ganhar.'))
+b('breve.cuerpo.sancion@otro',
+  ('Las normas se aplican sin excepciones.', 'The rules are applied without exception.', 'As normas são aplicadas sem exceções.'),
+  ('Podrá recurrir, aunque los precedentes no invitan al optimismo.', 'He can appeal, although precedent doesn\'t invite optimism.', 'Poderá recorrer, embora os precedentes não animem.'),
+  ('La salud de quien compite es lo primero, insisten desde el organismo.', 'The health of competitors comes first, the body insists.', 'A saúde de quem compete vem em primeiro lugar, insiste o órgão.'))
+b('breve.cuerpo.negocio@otro',
+  ('De esto no se vive siempre, y cada vez más buscan asegurar el futuro.', 'You can\'t live off this forever, and more and more look to secure their future.', 'Disto não se vive para sempre, e cada vez mais buscam garantir o futuro.'),
+  ('Un movimiento que muestra la otra cara del deporte: la de los números.', 'A move that shows the other side of the sport: the numbers.', 'Um movimento que mostra o outro lado do esporte: o dos números.'))
+b('breve.cuerpo.torneo@torneo',
+  ('Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda.', 'A championship is a whole day: turn up, weigh in and start again every round.', 'Um campeonato é um dia inteiro: chegar, pesar e recomeçar a cada rodada.'),
+  ('El cuadro se conocerá en el sorteo.', 'The bracket will be known at the draw.', 'A chave será conhecida no sorteio.'))
+b('breve.cuerpo.sorpresa@otro',
+  ('Los pronósticos lo daban por hecho. Se equivocaban.', 'The predictions had it as a done deal. They were wrong.', 'Os palpites davam como certo. Estavam errados.'),
+  ('Por eso se compite: en este deporte no hay nada escrito.', 'That\'s why they compete: nothing is written in this sport.', 'Por isso se compete: neste esporte não há nada escrito.'))
+b('breve.cuerpo.resultado@torneo',
+  ('Un resultado que mueve el ranking de la categoría.', 'A result that shakes up the division\'s rankings.', 'Um resultado que mexe no ranking da categoria.'),
+  ('El pabellón se quedó hasta el último combate.', 'The arena stayed until the very last bout.', 'O ginásio ficou até o último combate.'))
+b('breve.cuerpo.entrenador@otro',
+  ('Detrás de cada uno hay un equipo que también compite.', 'Behind each of them there\'s a team that competes too.', 'Por trás de cada um há uma equipe que também compete.'))
+b('breve.cuerpo.general@otro',
+  ('Seguiremos informando.', 'We\'ll keep you updated.', 'Seguiremos informando.'),
+  ('El tema ya circula por los foros y las redes.', 'The story is already doing the rounds on forums and social media.', 'O assunto já circula pelos fóruns e pelas redes.'))
+b('breve.cuerpo.casa',
+  ('Un buen día también es noticia.', 'A good day is news too.', 'Um bom dia também é notícia.'),
+  ('Las felicitaciones llevan horas llegando.', 'The congratulations have been arriving for hours.', 'As felicitações chegam há horas.'))
+b('breve.ante.casa', ('FUERA DE FOCO', 'OFF CAMERA', 'FORA DE FOCO'), ('EN CASA', 'AT HOME', 'EM CASA'))
+
 # ── EXCLUSIVA (lo que dices al periodista) ─────────────────────────────────
 # {0}: tú.
 b('exclusiva.titulo',

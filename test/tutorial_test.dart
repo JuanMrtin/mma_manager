@@ -512,9 +512,10 @@ void main() {
       await _esperar(t, 12);
     }
     await _paso(t, 'peleaFin');
-    // Los médicos pueden haberte parado: eso tiene su propia explicación.
+    // Los médicos pueden haberte parado, o salir lesionado: eso tiene su propia explicación.
     m
       ..pendingEvent = null
+      ..injuredWeeks = 0
       ..suspensionMedica = 0;
     await _siguiente(t);
     expect(_tu.activo, isFalse);

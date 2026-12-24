@@ -180,9 +180,14 @@ extension EscenasDeCasa on Manager {
   }
 
   /// La pelea que hay encima, en una frase. Vacío si no hay.
-  String get _yHayPelea => peleasTu && scheduledFight != null
-      ? 'La pelea contra ${scheduledFight!.opponent.name} es en ${weeksUntilFight() * 2} días.'
-      : '';
+  /// Un torneo es dentro de meses y no es contra nadie: solo cuenta si está cerca.
+  String get _yHayPelea => !peleasTu || scheduledFight == null
+      ? ''
+      : esDiaDeTorneo
+          ? (_torneoCerca ? '${orgDeLaNoche!.nombre}: faltan ${weeksUntilFight() * 2} días.' : '')
+          : 'La pelea contra ${scheduledFight!.opponent.name} es en ${weeksUntilFight() * 2} días.';
+
+  bool get _torneoCerca => esDiaDeTorneo && weeksUntilFight() <= 20;
 
   /// El otro que cuenta en casa, si lo hay.
   Cercano? _otroDeCasa(Cercano menos) =>
@@ -211,12 +216,13 @@ extension EscenasDeCasa on Manager {
   // ── EL HOSPITAL ───────────────────────────────────────────────────────────
 
   _Escena _hospital(Historia h, Cercano c) {
-    final bool pelea = peleasTu && scheduledFight != null;
+    final bool torneo = peleasTu && esDiaDeTorneo && weeksUntilFight() <= 10;
+    final bool pelea = peleasTu && scheduledFight != null && !esDiaDeTorneo;
     return RandomEvent(
       'Te llaman del hospital',
       '${c.nombre}, ${c.papel.texto}, lleva desde anoche en el hospital.\n'
           'Los médicos no prometen nada.\n$_yHayPelea',
-      pelea ? 'Ir y aplazar la pelea' : 'Dejarlo todo e ir',
+      pelea ? 'Ir y aplazar la pelea' : torneo ? 'Ir y no competir' : 'Dejarlo todo e ir',
       'Llamar cada noche',
       (m) {
         c.acercar(18);
@@ -229,13 +235,15 @@ extension EscenasDeCasa on Manager {
           return 'La promotora te dice que lo entiende. Tarda un segundo de más en decirlo.\n'
               'Duermes tres noches en una silla.\n${_deja(m, promotora: -10, fatiga: 12, cardio: -1)}';
         }
+        if (torneo) m.seCaeTuPelea('Está en el hospital, con los suyos.');
         m.parar(2, 'En el hospital, con los tuyos');
-        return 'Duermes tres noches en una silla. Cuando abre los ojos, estás.\n${_deja(m, fatiga: 12)}';
+        final String r = 'Duermes tres noches en una silla. Cuando abre los ojos, estás.\n${_deja(m, fatiga: 12)}';
+        return torneo ? 'El día del torneo leen tu nombre dos veces. Tú no estás.\n$r' : r;
       },
       (m) {
         c.acercar(-6);
         m.asi(Rasgo.ambicion, 4);
-        if (pelea) m.cabezaEnCasa = true;
+        if (pelea || torneo) m.cabezaEnCasa = true;
         m._sigue(h, 8, 8, {'fue': 0});
         return 'Dice que está bien, que no te preocupes. Al colgar, no te lo crees.\n${_deja(m, moral: -4, disciplina: 1)}';
       },

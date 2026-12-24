@@ -1424,7 +1424,7 @@ extension EscenasDelCamino on Manager {
     if (!ya) {
       return RandomEvent(
         '«¿Y tú quién eras?»',
-        '${c.nombre} te ha explicado el mismo golpe tres veces en diez minutos.\nA la cuarta te ha preguntado tu nombre.',
+        '${c.nombre} te ha explicado lo mismo tres veces en diez minutos.\nA la cuarta te ha preguntado tu nombre.',
         'Ir a verle todas las semanas',
         'Pagar a alguien que le cuide',
         (_) {

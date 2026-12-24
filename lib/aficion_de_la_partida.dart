@@ -53,14 +53,14 @@ extension AficionDeLaPartida on Manager {
 
   Map<Publico, double> get quienesTeSiguen {
     final f = currentFighter;
-    final int peleas = max(1, f.wins);
+    final e = escaparate;
     return repartoDe(
       seguidores: f.socialMediaFollowers,
       fidelidad: tuAficion.fidelidad,
-      campeon: f.rank == 0 && currentLeague != null,
-      puesto: currentLeague == null ? 99 : f.rank,
-      prestigio: currentLeague?.prestige ?? 0,
-      finales: ((f.kos + f.subs) / peleas).clamp(0, 1),
+      campeon: e.puesto == 0,
+      puesto: e.puesto,
+      prestigio: e.prestigio,
+      finales: e.finales,
       carisma: f.charisma,
       bronca: calorDeRivalidad.values.fold(0, max),
       legado: f.legacyScore,

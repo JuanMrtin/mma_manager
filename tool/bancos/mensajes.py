@@ -491,6 +491,86 @@ o('hater',
   ('tiron:1,rep:-1', 'hater.resp', [('Nos vemos en la jaula, valiente.', 'See you in the cage, tough guy.', 'Nos vemos no cage, valentão.'), ('Ven al gimnasio y me lo dices a la cara.', 'Come to the gym and say it to my face.', 'Vem na academia e fala na minha cara.')]),
   ('!visto', '', [('Ignorarlo', 'Ignore it', 'Ignorar')]))
 
+# ── QUIEN VIVE DE OTRO DEPORTE ─────────────────────────────────────────────
+# `clave@golpeo` y `clave@tapiz` (cómo se compite), `@torneo` y `@velada` (si es
+# un torneo o una noche contra uno) y `@otro` (cualquiera de los 21). Las elige
+# `Variador.claveEn`; sin versión propia, vale la de siempre.
+b('vestuario.random@golpeo',
+  ('¿Alguien se apunta a correr el domingo a las ocho?', 'Anyone up for a run on Sunday at eight?', 'Alguém topa correr domingo às oito?'),
+  ('El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres.', 'Whoever took my red hand wraps, give them back. I know who you are.', 'Quem levou minhas bandagens vermelhas, devolve. Sei quem é.'),
+  ('Mañana el coach llega tarde. Calentamiento por nuestra cuenta.', 'Coach is late tomorrow. Warm-up on our own.', 'Amanhã o coach chega atrasado. Aquecimento por nossa conta.'),
+  ('Se ha roto otra vez la ducha de la izquierda. Aviso.', 'The left shower\'s broken again. Just saying.', 'O chuveiro da esquerda quebrou de novo. Aviso.'),
+  ('¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván.', 'Who\'s coming Saturday to the event at the arena? Iván\'s kid is fighting.', 'Quem vem sábado no evento do ginásio? O garoto do Iván luta.'),
+  ('Cena de equipo el viernes. Sin excusas, que luego nadie viene.', 'Team dinner Friday. No excuses, nobody ever shows up.', 'Jantar da equipe sexta. Sem desculpas, que depois ninguém vem.'),
+  ('Nueva norma del coach: el que llegue tarde, cien burpees. No es broma.', 'Coach\'s new rule: whoever\'s late does a hundred burpees. Not joking.', 'Nova regra do coach: quem chegar atrasado, cem burpees. Não é brincadeira.'),
+  ('¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo.', 'Anyone got a spare mouthguard? Mine\'s beyond saving.', 'Alguém tem um protetor bucal sobrando? O meu já era.'),
+  ('Ha venido un chaval nuevo que pega como un camión. Mañana lo veis.', 'A new kid came in who hits like a truck. You\'ll see tomorrow.', 'Chegou um garoto novo que bate como um caminhão. Amanhã vocês veem.'),
+  ('El saco grande se ha descolgado. Yo no he sido. Bueno, un poco.', 'The big bag has come off its hook. It wasn\'t me. Well, a bit.', 'O saco grande caiu do gancho. Não fui eu. Bom, um pouco.'),
+  ('Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres.', 'Someone left the timer on five-minute rounds. I want names.', 'Alguém deixou o cronômetro em rounds de cinco minutos. Quero nomes.'))
+b('vestuario.random@tapiz',
+  ('¿Alguien se apunta a correr el domingo a las ocho?', 'Anyone up for a run on Sunday at eight?', 'Alguém topa correr domingo às oito?'),
+  ('Mañana el coach llega tarde. Calentamiento por nuestra cuenta.', 'Coach is late tomorrow. Warm-up on our own.', 'Amanhã o coach chega atrasado. Aquecimento por nossa conta.'),
+  ('Se ha roto otra vez la ducha de la izquierda. Aviso.', 'The left shower\'s broken again. Just saying.', 'O chuveiro da esquerda quebrou de novo. Aviso.'),
+  ('El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito.', 'Whoever took my finger tape, give it back. I\'ve got ten fingers and I need them.', 'Quem levou meu esparadrapo, devolve. Tenho dez dedos e preciso deles.'),
+  ('¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván.', 'Who\'s coming Saturday to the championship at the arena? Iván\'s kid is competing.', 'Quem vem sábado ao campeonato no ginásio? O garoto do Iván compete.'),
+  ('Cena de equipo el viernes. Sin excusas, que luego nadie viene.', 'Team dinner Friday. No excuses, nobody ever shows up.', 'Jantar da equipe sexta. Sem desculpas, que depois ninguém vem.'),
+  ('Nueva norma del coach: el que llegue tarde, cien burpees. No es broma.', 'Coach\'s new rule: whoever\'s late does a hundred burpees. Not joking.', 'Nova regra do coach: quem chegar atrasado, cem burpees. Não é brincadeira.'),
+  ('Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero.', 'The room needs mopping before training. Whoever reads this first is on duty.', 'Tem que limpar a sala antes do treino. É a vez de quem ler isto primeiro.'),
+  ('Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis.', 'A new kid came in who never gets tired. You\'ll see tomorrow.', 'Chegou um garoto novo que nunca se cansa. Amanhã vocês veem.'),
+  ('La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana.', 'The van leaves Saturday at five in the morning. I repeat: in the morning.', 'A van sai sábado às cinco da manhã. Repito: da manhã.'),
+  ('Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste.', 'Today I trained an hour and a half with Dani and I\'m still alive. Putting it here for the record.', 'Hoje treinei uma hora e meia com o Dani e continuo vivo. Deixo registrado aqui.'))
+b('cumple.grupo@golpeo',
+  ('¡Felicidades, máquina!', 'Happy birthday, beast!', 'Parabéns, máquina!'),
+  ('Un año más viejo y todavía pegas como un crío. Felicidades.', 'One year older and you still hit like a kid. Happy birthday.', 'Um ano mais velho e ainda bate como um moleque. Parabéns.'),
+  ('Hoy no hay sparring para el cumpleañero. Mañana, doble.', 'No sparring for the birthday boy today. Tomorrow, double.', 'Hoje não tem sparring para o aniversariante. Amanhã, dobrado.'),
+  ('Felicidades, crack. Los bollos, el lunes.', 'Happy birthday, legend. Pastries on Monday.', 'Parabéns, craque. Os doces, na segunda.'))
+b('cumple.grupo@tapiz',
+  ('¡Felicidades, máquina!', 'Happy birthday, beast!', 'Parabéns, máquina!'),
+  ('Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades.', 'One year older and still nobody can keep up with you. Happy birthday.', 'Um ano mais velho e ainda ninguém acompanha seu ritmo. Parabéns.'),
+  ('Hoy no entrena el cumpleañero. Mañana, doble.', 'The birthday boy doesn\'t train today. Tomorrow, double.', 'Hoje o aniversariante não treina. Amanhã, dobrado.'),
+  ('¡Felicidades! Que este año caiga una medalla de las buenas.', 'Happy birthday! May a good medal come this year.', 'Parabéns! Que este ano venha uma medalha das boas.'),
+  ('Felicidades, crack. Los bollos, el lunes.', 'Happy birthday, legend. Pastries on Monday.', 'Parabéns, craque. Os doces, na segunda.'))
+b('sparring.pide@tapiz',
+  ('Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes?', 'Hey, I\'m competing in a month and training with you would be great. Can you?', 'Ei, compito em um mês e seria ótimo treinar com você. Pode?'),
+  ('El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves?', 'The favourite in my bracket moves just like you. Could you help me out Thursday?', 'O favorito da minha chave se move igual a você. Me dá uma mão na quinta?'),
+  ('Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato.', 'I know you\'re busy, but a couple of sessions with you would save my championship.', 'Sei que você está ocupado, mas umas sessões com você salvariam meu campeonato.'))
+b('primo.entradas@torneo',
+  ('Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío.', 'Cuz, what time do you compete? I want to come and watch and I always mix it up.', 'Primo, que horas você compete? Quero ir te ver e sempre me confundo.'),
+  ('Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos?', 'Hey, my boss is a huge fan of yours. Could we sneak him into the team stands?', 'Ei, meu chefe é muito seu fã. Dá para colocar ele na arquibancada das equipes?'),
+  ('Que dice mi novia que si puede ir a verte al próximo campeonato, que le hace ilusión.', 'My girlfriend asks if she can come and see you at the next championship, she\'d love to.', 'Minha namorada perguntou se pode ir te ver no próximo campeonato, ela ficaria feliz.'),
+  ('Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más?', 'Half the family\'s going to see you. Do we pay or just walk in?', 'Metade da família vai te ver. Tem que pagar ou é só entrar?'))
+b('primo.resp.vale@torneo',
+  ('Claro, claro, faltaría más. Allí nos vemos.', 'Of course, of course. See you there.', 'Claro, claro, imagina. Nos vemos lá.'),
+  ('Perfecto. Llevamos bocadillos para todo el día.', 'Perfect. We\'re bringing sandwiches for the whole day.', 'Perfeito. Levamos sanduíches para o dia inteiro.'))
+b('primo.resp.no@torneo',
+  ('Vaya. Bueno, luego me cuentas.', 'Shame. Well, tell me about it later.', 'Que pena. Bom, depois você me conta.'),
+  ('Nada, primo, no pasa nada. Suerte.', 'No worries, cuz. Good luck.', 'Tranquilo, primo. Boa sorte.'))
+o('primo.entradas@torneo',
+  ('dinero:-200,dudas:-1', 'primo.resp.gracias', [('Os pago yo el viaje y la comida.', 'I\'ll pay for your trip and lunch.', 'Eu pago a viagem e o almoço de vocês.'), ('Venid. Invito yo, no te preocupes.', 'Come along. My treat, don\'t worry.', 'Venham. É por minha conta, relaxa.')]),
+  ('', 'primo.resp.vale', [('Venid pronto y coged sitio.', 'Come early and grab a seat.', 'Venham cedo e peguem lugar.'), ('Hay que estar allí a las ocho. Tú verás.', 'You have to be there at eight. Your call.', 'Tem que estar lá às oito. Você decide.')]),
+  ('', 'primo.resp.no', [('Esta vez prefiero ir solo, lo siento.', 'I\'d rather go alone this time, sorry.', 'Desta vez prefiro ir sozinho, desculpa.'), ('Es muy lejos, no os compensa.', 'It\'s too far, not worth it for you.', 'É muito longe, não compensa para vocês.')]))
+b('fan.firma@otro',
+  ('Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta?', 'Hi, sorry to message you. My nine-year-old son is your fan. Would you sign a T-shirt for him?', 'Oi, desculpa escrever. Meu filho de nove anos é seu fã. Você autografaria uma camiseta para ele?'),
+  ('Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar.', 'I\'ve followed you since you started. Just wanted to thank you for motivating me to train.', 'Te sigo desde que você começou. Só queria agradecer por me motivar a treinar.'),
+  ('Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo.', 'I\'m a PE teacher. Would you come give a talk at the school? The kids are crazy about you.', 'Sou professor de educação física. Você viria dar uma palestra na escola? A garotada te adora.'),
+  ('Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras.', 'I got your quote from the last interview tattooed. I know it\'s weird, but I wanted you to know.', 'Tatuei sua frase da última entrevista. Sei que é estranho, mas queria que você soubesse.'),
+  ('Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio?', 'My dad\'s in hospital and the only thing that cheers him up is watching you compete. Would you send him a voice note?', 'Meu pai está no hospital e a única coisa que o anima é te ver competir. Você mandaria um áudio para ele?'),
+  ('Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro.', 'I run a small gym in my town. Could we use your photo on the poster? Non-profit.', 'Tenho uma academia pequena na minha cidade. Podemos usar sua foto no cartaz? Sem fins lucrativos.'))
+b('fan.resp.si@otro',
+  ('¡No me lo puedo creer! Muchísimas gracias, de verdad.', 'I can\'t believe it! Thank you so much, honestly.', 'Não acredito! Muito obrigado, de verdade.'),
+  ('Le va a hacer el hombre más feliz del mundo. Gracias.', 'You\'ll make him the happiest person in the world. Thank you.', 'Você vai fazer dele a pessoa mais feliz do mundo. Obrigado.'),
+  ('Eres un crack, compitas o no.', 'You\'re a legend, competing or not.', 'Você é craque, competindo ou não.'))
+b('hater@tapiz',
+  ('Eres un paquete. El próximo te pasa por encima.', 'You\'re a bum. The next guy walks all over you.', 'Você é um lixo. O próximo passa por cima de você.'),
+  ('Los árbitros te lo han regalado todo. Todo el mundo lo sabe.', 'The referees have gifted you everything. Everyone knows it.', 'Os árbitros te deram tudo de presente. Todo mundo sabe.'),
+  ('Siempre digo que vas a perder. Algún día acierto.', 'I always say you will lose. One day I will be right.', 'Sempre digo que você vai perder. Um dia eu acerto.'),
+  ('Retírate ya, que da pena verte.', 'Retire already, it\'s painful to watch you.', 'Se aposenta logo, que dá pena te ver.'),
+  ('Cuánto postureo y qué poco competir.', 'So much posing and so little competing.', 'Quanta pose e quão pouco competir.'))
+o('hater@otro',
+  ('!bloquear', '', [('Bloquear', 'Block', 'Bloquear')]),
+  ('tiron:1,rep:-1', 'hater.resp', [('Cuando quieras, valiente.', 'Whenever you like, tough guy.', 'Quando quiser, valentão.'), ('Ven al gimnasio y me lo dices a la cara.', 'Come to the gym and say it to my face.', 'Vem na academia e fala na minha cara.')]),
+  ('!visto', '', [('Ignorarlo', 'Ignore it', 'Ignorar')]))
+
 # ── LA PAREJA ──────────────────────────────────────────────────────────────
 b('pareja.plan',
   ('¿Cenamos fuera esta noche? Te echo de menos.', 'Dinner out tonight? I miss you.', 'Jantamos fora hoje? Estou com saudade.'),
@@ -570,7 +650,7 @@ o('cumple',
 # ── EL SPARRING QUE PIDE AYUDA ─────────────────────────────────────────────
 b('sparring.pide',
   ('Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes?', 'Hey, I\'ve got a fight in a month and some rounds with you would be great. Can you?', 'Ei, tenho luta em um mês e seria ótimo fazer uns rounds com você. Pode?'),
-  ('Mi rival es zurdo como tú. ¿Me echarías una mano el jueves?', 'My opponent is a southpaw like you. Could you help me out Thursday?', 'Meu rival é canhoto como você. Me dá uma mão na quinta?'),
+  ('El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves?', 'The guy I\'ve drawn moves just like you. Could you help me out Thursday?', 'O que me tocou se move igual a você. Me dá uma mão na quinta?'),
   ('Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento.', 'I know you\'re busy, but a couple of sessions with you would save my camp.', 'Sei que você está ocupado, mas umas sessões com você salvariam meu camp.'))
 b('sparring.resp.si',
   ('¡Gracias! Te debo una.', 'Thanks! I owe you one.', 'Valeu! Te devo uma.'),

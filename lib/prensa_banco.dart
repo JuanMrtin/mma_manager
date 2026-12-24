@@ -445,6 +445,82 @@ const Map<String, List<String>> kBancoPrensa = {
     'Una noticia que no ha pasado desapercibida en el mundillo.',
     'El tema ya circula por los foros y las redes.',
   ],
+  'breve.ante.negocio@otro': [
+    'NEGOCIOS',
+    'EMPRESA',
+    'PATROCINIOS',
+  ],
+  'breve.ante.resultado@velada': [
+    'RESULTADOS',
+    'LA NOCHE',
+    'ENTRE LAS CUERDAS',
+  ],
+  'breve.ante.resultado@torneo': [
+    'RESULTADOS',
+    'EL CAMPEONATO',
+  ],
+  'breve.ante.titulo@torneo': [
+    'PODIO',
+    'CAMPEONATO',
+  ],
+  'breve.ante.torneo@torneo': [
+    'CAMPEONATO',
+    'INSCRITOS',
+  ],
+  'breve.cuerpo.lesion@otro': [
+    'Los plazos de recuperación dependerán de la evolución en las próximas semanas.',
+    'En su entorno piden calma: lo primero es volver sano.',
+    'Habrá que esperar a las pruebas para conocer el alcance real.',
+  ],
+  'breve.cuerpo.retirada@otro': [
+    'Se va una de esas carreras que dejan huella en el vestuario y en la grada.',
+    'Compañeros y rivales le han despedido con mensajes de respeto.',
+    'Ahora toca descubrir qué hará cuando no haya que competir.',
+  ],
+  'breve.cuerpo.fichaje@otro': [
+    'Ahora llega lo difícil: demostrar que el acuerdo tenía sentido.',
+    'Las cifras del acuerdo no han trascendido.',
+  ],
+  'breve.cuerpo.titulo@torneo': [
+    'Las medallas marcan las carreras, y esta se va a recordar.',
+    'En su categoría ya saben a quién hay que ganar.',
+  ],
+  'breve.cuerpo.sancion@otro': [
+    'Las normas se aplican sin excepciones.',
+    'Podrá recurrir, aunque los precedentes no invitan al optimismo.',
+    'La salud de quien compite es lo primero, insisten desde el organismo.',
+  ],
+  'breve.cuerpo.negocio@otro': [
+    'De esto no se vive siempre, y cada vez más buscan asegurar el futuro.',
+    'Un movimiento que muestra la otra cara del deporte: la de los números.',
+  ],
+  'breve.cuerpo.torneo@torneo': [
+    'Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda.',
+    'El cuadro se conocerá en el sorteo.',
+  ],
+  'breve.cuerpo.sorpresa@otro': [
+    'Los pronósticos lo daban por hecho. Se equivocaban.',
+    'Por eso se compite: en este deporte no hay nada escrito.',
+  ],
+  'breve.cuerpo.resultado@torneo': [
+    'Un resultado que mueve el ranking de la categoría.',
+    'El pabellón se quedó hasta el último combate.',
+  ],
+  'breve.cuerpo.entrenador@otro': [
+    'Detrás de cada uno hay un equipo que también compite.',
+  ],
+  'breve.cuerpo.general@otro': [
+    'Seguiremos informando.',
+    'El tema ya circula por los foros y las redes.',
+  ],
+  'breve.cuerpo.casa': [
+    'Un buen día también es noticia.',
+    'Las felicitaciones llevan horas llegando.',
+  ],
+  'breve.ante.casa': [
+    'FUERA DE FOCO',
+    'EN CASA',
+  ],
   'exclusiva.titulo': [
     '{0}, a Gonzalo Campos: «Voy a por el cinturón»',
     '{0} apunta al campeón en una exclusiva',

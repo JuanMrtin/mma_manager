@@ -377,7 +377,8 @@ extension DeportesDeLaPartida on Manager {
         final s = f.moverUnaHabilidad(disciplina(x.deporte).ensena, 1, r);
         if (s != null && s.$2 > 0) {
           x.subidas++;
-          alBuzon('Tu maestro', 'Algo de esto sí te lo llevas a la jaula: ${kSubSkillNames[s.$1] ?? s.$1} +1.', tipo: 'aviso');
+          final String que = kSubSkillNames[s.$1] ?? s.$1;
+          alBuzon('Tu maestro', viveDeOtroDeporte ? 'Se te nota lo que has trabajado: $que +1.' : 'Algo de esto sí te lo llevas a la jaula: $que +1.', tipo: 'aviso');
         }
       }
     }

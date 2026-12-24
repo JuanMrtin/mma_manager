@@ -1301,10 +1301,13 @@ extension _Movil on _HomeScreenState {
           ]),
         ),
       _buildBusinessSection(
-        title: t('mmaAcademy'),
+        title: m.viveDeOtroDeporte ? 'ACADEMIA' : t('mmaAcademy'),
         sectionIcon: Icons.school,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Tx(nivel == 0 ? t('noAcademy') : 'Enseñas MMA y cobras cada mes, peleando o no.',
+          Tx(
+              m.viveDeOtroDeporte
+                  ? (nivel == 0 ? 'Sin academia. Abre una y cobra cada mes dando clases.' : 'Das clases y cobras cada mes, compitas o no.')
+                  : nivel == 0 ? t('noAcademy') : 'Enseñas MMA y cobras cada mes, peleando o no.',
               style: AppTheme.body(size: 12.5, color: AppColors.muted)),
           const SizedBox(height: 10),
           // La escalera: los tres niveles, el tuyo en oro y el siguiente marcado.
@@ -1393,10 +1396,9 @@ extension _Movil on _HomeScreenState {
   }
 
   /// Lo que cuesta, y lo que te falta si no llegas.
-  Widget _precioDeNegocio(int precio, int dinero) => Row(children: [
+  Widget _precioDeNegocio(int precio, int dinero) => Wrap(alignment: WrapAlignment.spaceBetween, spacing: 12, runSpacing: 2, children: [
         Tx(traducir('Cuesta ${fmtDinero(precio)}'),
             style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
-        const Spacer(),
         if (dinero < precio)
           Tx(traducir('Te faltan ${fmtDinero(precio - dinero)}'),
               style: AppTheme.body(size: 12, color: AppColors.warning, weight: FontWeight.w700)),

@@ -16,6 +16,7 @@ import 'package:mma_manager/historia_de_la_partida.dart';
 import 'package:mma_manager/historias_de_deportes.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
+import 'package:mma_manager/vida.dart';
 import 'package:mma_manager/memoria.dart';
 import 'package:mma_manager/promotoras_de_la_partida.dart';
 import 'package:mma_manager/save_game.dart';
@@ -181,6 +182,33 @@ void main() {
       m.firmarPropuesta(_mesa(m, 'jd.ciudad'));
       m.aplazarPelea(4);
       expect(m.scheduledFight, isNull);
+    });
+
+    test('si nace tu hijo esa semana, el torneo no se mueve: vas o te quedas', () async {
+      for (final bool vas in [true, false]) {
+        final m = await _abrir();
+        m.firmarPropuesta(_mesa(m, 'jd.ciudad'));
+        m.week = 15;
+        _faltan(m, 4);
+        final (int, int, int) cuando = (m.scheduledFight!.targetWeek, m.scheduledFight!.targetMonth, m.scheduledFight!.targetYear);
+        m
+          ..pendingEvent = null
+          ..vida.estado = EstadoSentimental.casado
+          ..vida.pareja = 'Lucía'
+          ..vida.bebeEnCamino = 1;
+        m.advanceWeek();
+        final e = m.pendingEvent!;
+        expect(e.title, 'Nace tu hijo la semana del torneo');
+        expect(e.description, contains(_org('jd.ciudad').nombre));
+        final String r = (vas ? e.onOptionA : e.onOptionB)(m);
+        expect(r, isNot(contains('promotora')));
+        expect(m.vida.hijos, 1);
+        if (vas) {
+          expect((m.scheduledFight!.targetWeek, m.scheduledFight!.targetMonth, m.scheduledFight!.targetYear), cuando);
+        } else {
+          expect(m.scheduledFight, isNull);
+        }
+      }
     });
 
     test('si te lesionas antes, es el torneo lo que se cae, no una pelea', () async {

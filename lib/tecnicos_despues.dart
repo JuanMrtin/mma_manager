@@ -11,6 +11,9 @@ import 'memoria.dart';
 import 'oferta_al_tecnico.dart';
 import 'tecnico.dart';
 import 'tecnicos_de_la_partida.dart';
+import 'vivir_del_deporte.dart';
+import 'voz_de_deporte.dart';
+import 'deportes_de_la_partida.dart';
 
 /// Meses entre dos cosas con la misma persona que se fue, y entre dos escenas
 /// del día a día.
@@ -72,7 +75,7 @@ extension LoQueQueda on Manager {
       ),
       (
         'coche',
-        ev('Duerme en el coche', 'Lo descubres por casualidad: antes de la velada, $n ha dormido en el coche para no pagar hotel.',
+        ev('Duerme en el coche', 'Lo descubres por casualidad: la noche de antes, $n ha dormido en el coche para no pagar hotel.',
             'Pagarle el hotel', 'Hacer como que no lo has visto', (8, 'Te dice que no hacía falta. Se le quiebra un poco la voz.'),
             (-3, 'Al día siguiente le duele la espalda. No te dice por qué.'), conA: (m) => m.apuntar('Equipo', -300))
       ),
@@ -103,6 +106,7 @@ extension LoQueQueda on Manager {
         ev('Llaman a $n en pleno entrenamiento', 'Es su madre. Es la cuarta vez hoy.', 'Parar hasta que vuelva', 'Seguir sin esperar',
             (5, 'Vuelve a los veinte minutos. «Quería saber si había comido», dice.'), (-3, 'Cuando vuelve, ya has acabado.'))
       ),
+      if (!viveDeOtroDeporte || conGuantes(deportePrincipal!))
       (
         'reto',
         ev('El reto de $n', 'Dice que si le tocas la cara tres veces en un asalto, limpia el gimnasio un mes.', 'Aceptar el reto',
@@ -277,7 +281,7 @@ extension LoQueQueda on Manager {
             (4, 'Te da una. Te mira. Los dos seguís de pie.'), (5, 'Tarda tres semanas. Nadie comenta nada.'),
             conA: (m) => m.currentFighter.dudas = max(0, m.currentFighter.dudas - 3))
       ),
-      if (conPelea)
+      if (conPelea && !esDiaDeTorneo)
       (
         'imita',
         ev('Se hace pasar por tu rival', '$n ha copiado hasta la forma de andar de tu próximo rival.', 'Seguirle el juego', 'Pedirle que pare',

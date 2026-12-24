@@ -19,6 +19,7 @@ import 'widgets/anim.dart';
 import 'widgets/kit.dart';
 import 'widgets/tutorial_ui.dart';
 import 'widgets/tx.dart';
+import 'vivir_del_deporte.dart';
 
 class PesajeScreen extends StatefulWidget {
   final Manager manager;
@@ -410,7 +411,7 @@ class _PesajeScreenState extends State<PesajeScreen> with SingleTickerProviderSt
       pie: switch (pendiente) {
         DecisionDePeso.reintentar => _dosBotones(
             GhostButton(
-                label: m.isProfessional ? 'Aceptar la multa' : 'Quedarme fuera',
+                label: m.isProfessional || m.viveDeOtroDeporte ? 'Aceptar la multa' : 'Quedarme fuera',
                 height: 54,
                 onPressed: () => _decidir(m.aceptarMulta)),
             CtaButton(

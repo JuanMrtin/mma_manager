@@ -47,6 +47,24 @@ const _patean = {
   Deporte.combatSambo, Deporte.muayAmateur, Deporte.fullContact,
 };
 
+const _guantes = {
+  Deporte.boxeo, Deporte.kickboxing, Deporte.muayThai, Deporte.sanda, Deporte.combatSambo, Deporte.boxeoAmateur, Deporte.muayAmateur, Deporte.fullContact, //
+};
+
+/// Se compite con guantes.
+bool conGuantes(Deporte d) => _guantes.contains(d);
+
+/// Qué versión de una frase vale para quien compite en [d] (`Variador.claveEn`),
+/// de la más suya a la de cualquiera.
+List<String> sufijosDe(Deporte d, {bool? porVeladas}) {
+  final bool velada = porVeladas ?? disciplina(d).formato == Formato.velada, cuerdas = _conCuerdas.contains(d);
+  return [
+    cuerdas || d == Deporte.sanda ? 'golpeo' : 'tapiz',
+    if (!velada) 'torneo' else if (cuerdas) 'velada',
+    'otro',
+  ];
+}
+
 /// Palabras que solo pueden salir donde existen. Lo que no está aquí vale en
 /// todos.
 final List<(RegExp, Set<Deporte>)> _soloDe = [

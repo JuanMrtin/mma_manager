@@ -124,9 +124,19 @@ const List<String> kInocentadas = [
   'La comisión atlética prohíbe sudar en la báscula: «enturbia el pesaje».',
 ];
 
+/// Las de quien vive de otro deporte: ni jaula, ni sus promotoras.
+const List<String> kInocentadasDeOtroDeporte = [
+  '{yo} lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas.',
+  'Un estudio concluye que quien come turrón fuera de temporada rinde un 40% más.',
+  'Los jueces podrán puntuar desde casa por videollamada a partir del mes que viene.',
+  '{yo} pide que su próximo combate se decida a piedra, papel o tijera.',
+  'La federación prohíbe sudar en la báscula: «enturbia el pesaje».',
+  'El próximo campeonato se celebrará en un ascensor: «un formato más íntimo».',
+];
+
 /// Dos inocentadas distintas para hoy.
-List<String> inocentadasDeHoy(String yo, Random rng) {
-  final lista = List<String>.from(kInocentadas)..shuffle(rng);
+List<String> inocentadasDeHoy(String yo, Random rng, {bool deOtroDeporte = false}) {
+  final lista = List<String>.from(deOtroDeporte ? kInocentadasDeOtroDeporte : kInocentadas)..shuffle(rng);
   return [for (final t in lista.take(2)) t.replaceAll('{yo}', yo)];
 }
 

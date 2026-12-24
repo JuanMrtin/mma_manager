@@ -9,6 +9,7 @@
 // unos se van y llegan otros. Sin UI: lo pinta la pestaña Gimnasio.
 import 'dart:math';
 
+import 'disciplinas.dart';
 import 'fighter.dart';
 import 'gym.dart';
 
@@ -116,9 +117,13 @@ List<SparringPartner> sparringsDePago({
   required String region,
   required GymTier tier,
   required int tanda,
+  Deporte? deporte,
 }) {
   final Random rng = Random(gimnasio.codeUnits.fold<int>(7, (a, c) => (a * 31 + c) & 0x3fffffff) ^ (tanda * 7919));
   final int techo = _techo(tier);
+  // Quien vive de otro deporte entrena con gente de lo suyo: de lo que más vale
+  // en él, y de cualquier región antes que uno que no le enseñe nada.
+  if (deporte != null) return _deTuDeporte(deporte, region, techo, _cuantos(tier), rng);
   final List<_Plantilla> pool = [
     for (final p in _kPorRegion[region] ?? _kPorRegion['España']!)
       if (p.calidad <= techo) p,
@@ -143,6 +148,29 @@ List<SparringPartner> sparringsDePago({
       ),
   ]..sort((a, b) => a.cost.compareTo(b.cost));
   return l;
+}
+
+List<SparringPartner> _deTuDeporte(Deporte d, String region, int techo, int cuantos, Random rng) {
+  final Map<String, double> cuenta = disciplina(d).cuenta;
+  double vale(_Plantilla p) => p.habilidades.fold(0.0, (a, h) => a + (cuenta[h] ?? 0)) / p.habilidades.length;
+  final double tope = cuenta.entries.where((e) => kSubSkillNames.containsKey(e.key)).fold(0.0, (a, e) => max(a, e.value));
+  bool sirve(_Plantilla p) => p.calidad <= techo && !p.especialidad.contains('MMA') && !p.nombre.contains('UFA') && vale(p) >= tope * 0.3;
+  final List<_Plantilla> cerca = (_kPorRegion[region] ?? _kPorRegion['España']!).where(sirve).toList()..shuffle(rng);
+  final List<_Plantilla> lejos = [
+    for (final e in _kPorRegion.entries)
+      if (e.key != region && e.key != 'Montañas') ...e.value.where(sirve),
+  ]..shuffle(rng);
+  return [
+    for (final p in [...cerca, ...lejos].take(cuantos))
+      SparringPartner(
+        name: p.nombre,
+        specialty: p.especialidad,
+        description: p.descripcion,
+        cost: _precio(p.calidad, rng.nextInt(1000)),
+        qualityLevel: p.calidad,
+        boostedSubSkills: [for (final h in p.habilidades) if (cuenta.containsKey(h)) h],
+      ),
+  ]..sort((a, b) => a.cost.compareTo(b.cost));
 }
 
 /// Los nombres de los que llegan en [ahora] y no estaban en [antes].

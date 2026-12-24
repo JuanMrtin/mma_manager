@@ -36,6 +36,7 @@ import 'grappling.dart';
 import 'huevos.dart' show Apodo;
 import 'peso.dart' show esPesoPesado, kg, pct1;
 import 'vivir_del_deporte.dart' show VivirDelDeporte;
+import 'disciplinas.dart' as dep;
 
 /// Devuelve null si el evento no encaja con la situación actual.
 typedef EventBuilder = RandomEvent? Function(Manager m, Random rng);
@@ -97,6 +98,12 @@ class Efecto {
   /// en seis carreras, sin tope regalaban ocho de nivel en diez años. Pasado el
   /// tope, lo que deja una buena decisión es moral.
   Efecto _habilidad(List<String> claves, int n) {
+    // Lo que trabaja un boxeador en las manoplas no son las patadas.
+    if (m.viveDeOtroDeporte) {
+      final cuenta = dep.disciplina(m.deportePrincipal!).cuenta;
+      final suyas = [for (final c in claves) if (cuenta.containsKey(c)) c];
+      if (suyas.isNotEmpty) claves = suyas;
+    }
     if (n > 0) {
       n = min(n, m.mejorasDeSucesosQueQuedan);
       if (n <= 0) return moral(3);
@@ -117,6 +124,8 @@ class Efecto {
   }
 
   Efecto pegada(int n) => _habilidad(kSubSkillsByCategory['striking']!, n);
+
+  Efecto patada(int n) => _habilidad(const [kPatadas], n);
 
   Efecto lucha(int n) => _habilidad(kSubSkillsByCategory['grappling']!, n);
 
@@ -168,7 +177,7 @@ class Efecto {
   /// Kilos de golpe, que el cuerpo devuelve solo con los días.
   Efecto kilos(double n) {
     final String ahora = m.cambiarPeso(n);
-    _partes.add('+${kg(n)} (pesas $ahora)');
+    _partes.add(n < 0 ? '-${kg(-n)} (pesas $ahora)' : '+${kg(n)} (pesas $ahora)');
     return this;
   }
 

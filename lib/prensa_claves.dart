@@ -3,8 +3,15 @@
 // pasa por las traducciones (tool/traduccion/extraer.py, EXCLUIR). También
 // las palabras de los conceptos de las cuentas, para su icono en el banco.
 
+/// «Fulano gana a Mengano en tal sitio por KO» y «Fulano, oro en tal sitio».
+final RegExp kUnCombate = RegExp(r' gana a .+ en .+ por '), kUnaMedalla = RegExp(r', (oro|plata|bronce) en ');
+
 /// Por orden: la primera categoría cuyas palabras aparezcan.
 const List<(String, List<String>)> kClavesDeBreve = [
+  // Lo de casa, lo primero: «gala para el hospital» no es una lesión.
+  ('casa', ['cumpleaños', 'cumple años', 'es padre', 'se casa con', 'gala benéfica', 'inocente, inocente', '1 de abril']),
+  ('negocio', ['cierra acuerdo con']),
+  ('torneo', ['competirá en', 'no va a']),
   ('lesion', ['lesion', 'lesión', 'de baja', 'días de baja', 'se cae de la pelea', 'hospital', 'neurológic']),
   ('retirada', ['cuelga los guantes', 'se retira a los', 'retirada']),
   ('sancion', ['suspensión', 'sanción', 'multa', 'comisión']),

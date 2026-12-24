@@ -8,6 +8,8 @@
 //
 // La carcasa no sabe nada del juego: recibe la lista de apps. Lo que contienen
 // se monta en `home_screen.dart`, que es donde está la lógica de cada acción.
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
@@ -660,45 +662,26 @@ const List<(String, List<String>)> kGruposDeApps = [
   ('Ver y consultar', ['tubo', 'cartas', 'guia', 'logros', 'vitrina', 'archivo', 'vestuario']),
 ];
 
-/// Una fila de apps; la primera de su grupo lleva el título encima.
-typedef _FilaDeApps = (String?, List<PhoneApp>);
+/// Una página: el título de su grupo y sus filas.
+typedef _PaginaDeApps = ({String? titulo, List<List<PhoneApp>> filas});
 
-/// Reparte las apps en páginas de [alto]: cada grupo empieza con su título y no
-/// se parte si cabe entero en la página siguiente.
-List<List<_FilaDeApps>> _repartir(List<PhoneApp> apps, double alto, {required int columnas, required double fila, required double titulo}) {
+/// Cada grupo, en su página, y con su título también si sigue en la siguiente:
+/// así las apps salen a la misma altura en todas.
+List<_PaginaDeApps> _repartir(List<PhoneApp> apps, {required int columnas, required int filas}) {
   final Set<String> puestas = {for (final g in kGruposDeApps) ...g.$2};
   final grupos = <(String?, List<PhoneApp>)>[
-    if (apps.length <= columnas * 2)
+    if (apps.length <= columnas * 2 && filas > 1)
       (null, apps)
     else ...[
       for (final (nombre, ids) in kGruposDeApps) (nombre, [for (final id in ids) ...apps.where((a) => a.id == id)]),
       ('Más', [for (final a in apps) if (!puestas.contains(a.id)) a]),
     ],
   ];
-  final paginas = <List<_FilaDeApps>>[[]];
-  double queda = alto;
-  for (final (nombre, suyas) in grupos) {
-    if (suyas.isEmpty) continue;
-    final filas = <_FilaDeApps>[
-      for (int i = 0; i < suyas.length; i += columnas)
-        (i == 0 ? nombre : null, suyas.sublist(i, (i + columnas).clamp(0, suyas.length))),
-    ];
-    final double entero = filas.length * fila + (nombre == null ? 0 : titulo);
-    if (entero > queda && entero <= alto && paginas.last.isNotEmpty) {
-      paginas.add([]);
-      queda = alto;
-    }
-    for (final f in filas) {
-      final double suyo = fila + (f.$1 == null ? 0 : titulo);
-      if (suyo > queda && paginas.last.isNotEmpty) {
-        paginas.add([]);
-        queda = alto;
-      }
-      paginas.last.add(f);
-      queda -= suyo;
-    }
-  }
-  return paginas;
+  List<List<T>> trozos<T>(List<T> l, int n) => [for (int i = 0; i < l.length; i += n) l.sublist(i, min(i + n, l.length))];
+  return [
+    for (final (nombre, suyas) in grupos)
+      for (final filasDeAqui in trozos(trozos(suyas, columnas), filas)) (titulo: nombre, filas: filasDeAqui),
+  ];
 }
 
 /// Los puntos de las páginas, encima del dock.
@@ -810,10 +793,13 @@ class _Inicio extends StatelessWidget {
             Expanded(
               child: LayoutBuilder(builder: (context, area) {
                 const int columnas = 4;
-                const double alto = 88;
                 const double altoTitulo = 22;
-                // 13, los puntos de las páginas.
-                final paginas = _repartir(rejilla, area.maxHeight - 13, columnas: columnas, fila: alto, titulo: altoTitulo);
+                // 13, los puntos de las páginas. Con 72 cabe una app entera: si
+                // entra otra fila apretando un poco, entra.
+                final double sitio = max(0, area.maxHeight - 13 - altoTitulo);
+                final int filas = max(1, sitio ~/ 72);
+                final double alto = min(88, sitio / filas);
+                final paginas = _repartir(rejilla, columnas: columnas, filas: filas);
                 return Column(children: [
                   Expanded(
                     child: TutorialAncla(AnclaTutorial.movilApps, child: PageView.builder(
@@ -828,22 +814,21 @@ class _Inicio extends StatelessWidget {
                       itemBuilder: (context, n) {
                         final pagina = paginas[n];
                         return Column(children: [
-                          for (final (titulo, fila) in pagina) ...[
-                            if (titulo != null)
-                              Container(
+                          if (pagina.titulo case final String titulo)
+                            Container(
                                 height: altoTitulo,
                                 alignment: Alignment.centerLeft,
                                 padding: const EdgeInsets.only(left: 6),
                                 child: Tx(titulo, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 12, color: Colors.white70, weight: FontWeight.w600)),
                               ),
-                            SizedBox(
-                              height: alto,
-                              child: Row(children: [
-                                for (int k = 0; k < columnas; k++)
-                                  Expanded(child: k < fila.length ? Center(child: icono(fila[k])) : const SizedBox.shrink()),
-                              ]),
-                            ),
-                          ],
+                            for (final fila in pagina.filas)
+                              SizedBox(
+                                height: alto,
+                                child: Row(children: [
+                                  for (int k = 0; k < columnas; k++)
+                                    Expanded(child: k < fila.length ? Center(child: icono(fila[k])) : const SizedBox.shrink()),
+                                ]),
+                              ),
                         ]);
                       },
                     )),

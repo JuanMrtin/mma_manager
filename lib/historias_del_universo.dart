@@ -927,7 +927,7 @@ extension HistoriasDelUniverso on Manager {
   RandomEvent _elHombro() => _una(
         Extraordinaria.elHombro,
         'Lo que sí puedes hacer',
-        'Te quedan ${injuredWeeks * 2} días sin que te dejen tocar a nadie. El gimnasio sigue sonando igual sin ti.\nHay una silla junto a la lona. Alguien le ha puesto un cojín.',
+        'Te quedan ${injuredWeeks * 2} días sin que te dejen tocar a nadie. El gimnasio sigue sonando igual sin ti.\nHay una silla junto a la pared. Alguien le ha puesto un cojín.',
         ('Sentarte en la silla', (m) {
           m.asi(Rasgo.paciencia, 6);
           m.gestoAnte(Mirada.gimnasio, 4);

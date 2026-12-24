@@ -74,7 +74,8 @@ extension CuerpoDeLaPartida on Manager {
     if (grado == 0 || !seOpera(z)) return '';
     final int baja = bajaDeOperar(z), coste = costeDeOperar(z, grado);
     if (scheduledFight != null && weeksUntilFight() <= baja + injuredWeeks) {
-      return 'Con la pelea contra ${scheduledFight!.opponent.name} firmada no llegarías: opérate después.';
+      final String t = torneoDe(scheduledFight!);
+      return t.isEmpty ? 'Con la pelea contra ${scheduledFight!.opponent.name} firmada no llegarías: opérate después.' : 'No llegarías al torneo, $t: opérate después.';
     }
     if (money < coste) return 'La operación cuesta \$$coste y no te llega.';
     apuntar('Médico', -coste);

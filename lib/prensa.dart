@@ -535,6 +535,9 @@ Noticia fichaje({
 /// De qué habla una breve, por sus palabras (lib/prensa_claves.dart).
 String categoriaDeBreve(String texto) {
   final String l = texto.toLowerCase();
+  // «Fulano gana a Mengano en la Copa de tal por KO»: el nombre del sitio no manda.
+  if (kUnCombate.hasMatch(l) && !l.contains('campeón') && !l.contains('cinturón')) return 'resultado';
+  if (kUnaMedalla.hasMatch(l)) return 'titulo';
   for (final (cat, palabras) in kClavesDeBreve) {
     if (palabras.any(l.contains)) return cat;
   }

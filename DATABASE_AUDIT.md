@@ -8004,3 +8004,37 @@ Reseña de una estrella en Google Play (versión 1.0.4). Era verdad, y llevaba a
   (`kAvancesConDeudas`, dos meses y medio), pero llegan. Lo dice el Inicio.
 - También: un contrato sin peleas y sin renovar te deja libre a los dos meses, y lo que llevas esperando se guarda con la partida.
 - `test/nunca_sin_pelear_test.dart`: diez casos límite. **Quien gana no cae nunca aquí:** por eso no salía jugando ni en los simuladores.
+
+## Quien empieza en otro deporte va por otro camino (24-12-2026)
+
+Aviso del dueño: empezando en judo o boxeo llegaban la invitación de la IMAF y el contrato de la AFL. Tres sitios:
+
+- **Al abrir la partida:** la invitación la pone el constructor de `Manager` y la carga solo la quitaba con liga o de profesional.
+  Ahora manda lo guardado (`leagueOffer` a null es null, también en la jaula).
+- **Al caerse un combate** por lesión, por la revisión médica o por el peso: «no profesional» se tomaba por «en la IMAF», y eso te hacía
+  profesional con el primer contrato de la AFL. Ahora se pregunta por `_enElImaf`. Sin dar el peso, multa como a cualquiera.
+- **La noticia** del primer día («seleccionado para la IMAF»). `Manager.sinLaJaula` quita las tres cosas, y arregla al abrirlas las partidas
+  que ya lo traían. Llamar tú a la IMAF desde Deportes sigue igual. `test/otro_camino_test.dart`.
+
+## Las apps del móvil, a la misma altura, y los cromos del sobre (24-12-2026)
+
+- Cada grupo de apps va en su página, con su título también si sigue en la siguiente, y las filas se aprietan un poco (hasta 72) si así entra
+  una más. En el iPhone del dueño, de cinco páginas a tres. `test/movil_apps_test.dart` mide la altura de cada fila en cuatro tamaños.
+- `CartasEnFila`: las cartas encogen si no caben. Dentro del marco del móvil hay unos 70 puntos menos que en pantalla: **lo que vaya en una app
+  se prueba dentro del móvil, no suelto**. En un mismo sobre ya no sale dos veces la misma, con las mismas probabilidades.
+
+## Repaso de coherencia de los otros deportes (24-12-2026)
+
+Leídas enteras carreras y pantallas de los 21 deportes (`tool/sim/lector_test.dart` y `lector_pantallas_test.dart`, que marcan la palabra ajena).
+
+- **Las marcas, los seguidores, la afición, cómo te ven y quién entrena contigo** miraban la liga de MMA: un campeón del mundo de judo cobraba
+  $50 al mes de una marca de barrio. Ahora salen de `Manager.escaparate` (nivel del sitio, puesto, victorias y títulos del deporte del que
+  vives; `escaparateEn`). **Para saber cómo de grande es alguien, `escaparate`, no `currentLeague?.prestige`.** El pódcast de las MMA y los
+  guantes ya no patrocinan a quien no los usa.
+- **Un torneo no es contra nadie:** el rival de `scheduledFight` es de relleno y salía en lesiones, historias y campamentos. `torneoDe(sf)` da
+  el nombre del torneo; no se aplaza, se pierde.
+- **Mensajes y breves de prensa** con versión por deporte: `clave@tapiz`, `@golpeo`, `@torneo`, `@velada`, `@otro` en `tool/bancos/*.py`
+  (`Variador.claveEn`, `sufijosDe`). Sin versión, vale la de siempre.
+- Un profesional de otro deporte ya se lesiona entrenando (se libraba como si fuera amateur); los menores siguen sin lesionarse.
+- También: sparrings de pago, inocentadas, redes, agentes, academia, habilidades que suben los días sueltos y el pesaje.
+- Lo vigila `test/coherencia_de_deportes_test.dart`, un año en cada deporte.

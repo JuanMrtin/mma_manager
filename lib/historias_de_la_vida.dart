@@ -810,7 +810,7 @@ extension EscenasDeLaVida on Manager {
   _Escena _elSobrinoDespues(Historia h, Cercano c, int via) => via == 1
       ? _elige(
           'El pez se queda',
-          '${c.nombre} ha vuelto a por él. El crío ha crecido cuatro dedos y sabe hacer un nudo de guante.\nNo quiere soltar la litera.',
+          '${c.nombre} ha vuelto a por él. El crío ha crecido cuatro dedos y ya no pide permiso para abrir la nevera.\nNo quiere soltar la litera.',
           ('Que venga los veranos', () {
             _bien(h, c, 8);
             return _y(['Deja el pez de garantía.', _deja(this, moral: 9)]);

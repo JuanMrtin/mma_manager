@@ -758,19 +758,19 @@ const Map<String, Map<String, List<String>>> _ev = {
       'Visita al Hospital',
       'Un niño ingresado en el hospital de tu ciudad es fan tuyo, y su familia pregunta si podrías ir a verle.',
       'Ir a verle',
-      'Mandarle unos guantes firmados',
+      'Mandarle una camiseta firmada',
     ],
     'en': [
       'Hospital Visit',
       'A boy in the hospital in your city is a fan of yours, and his family asks whether you could visit.',
       'Visit him',
-      'Send him signed gloves',
+      'Send him a signed T-shirt',
     ],
     'pt': [
       'Visita ao Hospital',
       'Um menino internado no hospital da sua cidade é seu fã, e a família pergunta se você poderia visitá-lo.',
       'Visitá-lo',
-      'Mandar luvas autografadas',
+      'Mandar uma camiseta autografada',
     ],
   },
   // ── Más eventos (22 de noviembre de 2026) ──
@@ -1182,9 +1182,9 @@ const Map<String, Map<String, String>> _notas = {
     'pt': 'Eles entendem.',
   },
   'ninoHospital.b': {
-    'es': 'Te mandan una foto suya con los guantes puestos.',
-    'en': 'They send you a photo of him wearing the gloves.',
-    'pt': 'Mandam uma foto dele com as luvas.',
+    'es': 'Te mandan una foto suya con la camiseta puesta. Le llega a las rodillas.',
+    'en': 'They send you a photo of him wearing the T-shirt. It comes down to his knees.',
+    'pt': 'Mandam uma foto dele com a camiseta. Chega até os joelhos.',
   },
   'sparringVisitante.a': {
     'es': 'Sales con la cara caliente y la cabeza llena de cosas nuevas.',
@@ -1227,9 +1227,9 @@ const Map<String, Map<String, String>> _notas = {
     'pt': 'Um mês comendo no grama. A balança percebe.',
   },
   'clinicaInfantil.a': {
-    'es': 'Veinte chavales imitando tu guardia. Sales con la moral por las nubes.',
-    'en': 'Twenty kids copying your guard. You leave with your morale through the roof.',
-    'pt': 'Vinte crianças imitando sua guarda. Você sai com a moral lá em cima.',
+    'es': 'Veinte chavales imitándote a la vez. Sales con la moral por las nubes.',
+    'en': 'Twenty kids copying you all at once. You leave with your morale through the roof.',
+    'pt': 'Vinte crianças te imitando ao mesmo tempo. Você sai com a moral lá em cima.',
   },
   'clinicaInfantil.b': {
     'es': 'Fin de semana de sofá. El club lo entiende.',
