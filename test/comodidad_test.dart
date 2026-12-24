@@ -11,6 +11,7 @@ import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/tutorial.dart';
 import 'package:mma_manager/theme/app_theme.dart';
+import 'package:mma_manager/theme/promo_skin.dart';
 import 'package:mma_manager/widgets/desplazar.dart';
 import 'package:mma_manager/widgets/kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -166,6 +167,23 @@ void main() {
     await t.tap(find.text('PELEADOR'));
     await _espera(t);
     expect(_pos(t).pixels, 0);
+    await _fin(t);
+  });
+
+  testWidgets('al firmar, el Inicio se viste entero de la promotora', (t) async {
+    final m = _mgr();
+    await _montar(t, HomeScreen(manager: m));
+    final Color antes = AppTheme.skin.primary;
+    final fuera = availableLeagues.firstWhere((l) => PromoSkin.of(l.acronym).primary != antes);
+    final antesDe = t.widgetList<CtaButton>(find.byType(CtaButton)).toList();
+    expect(antesDe, isNotEmpty);
+    // El color cambia sin que la carrera avise de nada más.
+    PromoSkin.setLeague(fuera.acronym);
+    (t.element(find.byType(HomeScreen)) as StatefulElement).markNeedsBuild();
+    await _espera(t);
+    final despues = t.widgetList<CtaButton>(find.byType(CtaButton)).toList();
+    expect(identical(antesDe.first, despues.first), isFalse, reason: 'el Inicio guardado seguía con el color de antes');
+    PromoSkin.setLeague(null);
     await _fin(t);
   });
 

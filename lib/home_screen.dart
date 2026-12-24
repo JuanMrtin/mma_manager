@@ -245,7 +245,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
   /// por aquí, y la pestaña que se ve se rehace al volver.
   int _vueltas = 0;
   bool _arriba = true;
-  int get _datos => _revision.value - _soloPestana + _vueltas;
+  /// Y el color de la promotora, que cambia justo después de firmar.
+  int get _datos => Object.hash(_revision.value - _soloPestana + _vueltas, AppTheme.skin.primary);
 
   @override
   void setState(VoidCallback fn) {
