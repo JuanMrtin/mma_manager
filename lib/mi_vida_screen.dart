@@ -28,6 +28,7 @@ import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
 import 'realismo_de_la_partida.dart';
+import 'widgets/por_partes.dart';
 
 enum PaginaMiVida { gente, tiempo, miradas }
 
@@ -124,8 +125,8 @@ class _MiVidaState extends State<MiVida> {
         ]),
       ),
       Expanded(
-        child: ListView(
-          key: PageStorageKey<PaginaMiVida>(_pagina),
+        child: ListaPorPartes(
+          clave: PageStorageKey<PaginaMiVida>(_pagina),
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 30),
           children: switch (_pagina) {
             PaginaMiVida.gente => _gente(),

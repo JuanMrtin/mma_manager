@@ -26,6 +26,7 @@ import 'tu_gente.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
+import 'widgets/por_partes.dart';
 
 Color colorDeLaSalud(SaludDeLiga s) => switch (s) {
       SaludDeLiga.sobrada => AppColors.gold,
@@ -209,7 +210,7 @@ class _FichaDePromotoraState extends State<FichaDePromotora> {
           _cabecera(p, abierta),
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            child: ColumnaPorPartes(alAbrir: 5, children: [
               Wrap(spacing: 6, runSpacing: 6, children: [
                 TagChip(abierta ? nombreDeLaSalud(s) : 'Cerrada', color: abierta ? colorDeLaSalud(s) : AppColors.muted),
                 TagChip(nombreDeLaEstrategia(p.estrategia)),

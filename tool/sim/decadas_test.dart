@@ -221,5 +221,10 @@ void main() {
     final otra = (await SaveGame.load())!;
     expect(otra.mundo.length, m.mundo.length);
     expect(otra.archivo.hechos.length, m.archivo.hechos.length);
+    // Con DEJAR=<archivo.json.gz>, la partida, para medir con ella (tool/sim/fluidez.dart).
+    if (Platform.environment['DEJAR'] case final String donde) {
+      final p = await SharedPreferences.getInstance();
+      File(donde).writeAsBytesSync(gzip.encode(utf8.encode(jsonEncode({for (final k in p.getKeys()) k: p.get(k)}))));
+    }
   }, timeout: const Timeout(Duration(minutes: 12)));
 }

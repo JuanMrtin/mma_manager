@@ -11,7 +11,13 @@
 //
 // En el navegador: tool/sim/web/medir.mjs. En Android: --target-platform
 // android-x64 y servir las partidas (soporte_io.dart). SOLO=dias,videos,pantallas
-// (o solo.txt en lo que se sirve, sin volver a compilar) mide solo eso.
+// (o solo.txt en lo que se sirve, sin volver a compilar) mide solo eso. Además:
+// resto (lo que no está en pestañas ni en el móvil), creacion, centros (prepelea,
+// desarrollo y tu gimnasio), enfrio (lo que prepara la primera pelea), noche (una noche de pelea
+// entera, del pesaje al resultado), negocios (cada página de los oficios) y
+// veterana (las pestañas y el móvil con una partida de décadas: hay que dejarla
+// antes con DEJAR=<sitio>/veterana.json.gz en decadas_test.dart, y otra
+// entrenando, veterano.json.gz).
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' show max;
@@ -42,6 +48,32 @@ import 'package:mma_manager/firma.dart';
 import 'package:mma_manager/momentos.dart';
 import 'package:mma_manager/widgets/kit.dart';
 import 'package:mma_manager/widgets/resumen_animado.dart';
+import 'package:mma_manager/aficion_screen.dart';
+import 'package:mma_manager/amigos_screen.dart';
+import 'package:mma_manager/bolsillo_screen.dart';
+import 'package:mma_manager/casa_screen.dart';
+import 'package:mma_manager/editor_peleador_screen.dart';
+import 'package:mma_manager/elegir_pupilo_screen.dart';
+import 'package:mma_manager/gimnasios_screen.dart';
+import 'package:mma_manager/historia_del_mma_screen.dart';
+import 'package:mma_manager/league.dart';
+import 'package:mma_manager/main.dart' hide main;
+import 'package:mma_manager/mesa_negociacion.dart';
+import 'package:mma_manager/name_editor_screen.dart';
+import 'package:mma_manager/oficios_screen.dart';
+import 'package:mma_manager/paquetes_screen.dart';
+import 'package:mma_manager/partidas_screen.dart';
+import 'package:mma_manager/peso.dart';
+import 'package:mma_manager/phone/app_tubo.dart';
+import 'package:mma_manager/promotoras_screen.dart';
+import 'package:mma_manager/realismo_screen.dart';
+import 'package:mma_manager/representantes_screen.dart';
+import 'package:mma_manager/retirement_screen.dart';
+import 'package:mma_manager/salon_de_la_fama_screen.dart';
+import 'package:mma_manager/tecnico_screen.dart';
+import 'package:mma_manager/tienda_screen.dart';
+import 'package:mma_manager/videos.dart';
+import 'package:mma_manager/vitrina_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'soporte_io.dart' if (dart.library.js_interop) 'soporte_web.dart';
@@ -82,9 +114,16 @@ Future<void> main() async {
       await prepararTraduccion();
       _solo = _solo.split(',').where((x) => x != l).join(',');
     }
-    await _todo();
-    _calentando = false;
-    await _todo();
+    if (_solo.contains('enfrio')) {
+      _calentando = false;
+      await _enFrio();
+    } else {
+      // `directo`: sin la pasada de calentar (la mitad de tiempo, y como la
+      // primera vez que se abre cada cosa).
+      if (!_solo.contains('directo')) await _todo();
+      _calentando = false;
+      await _todo();
+    }
   } catch (e, s) {
     _out.writeln('FALLO $e\n$s');
   }
@@ -95,6 +134,10 @@ Future<void> main() async {
 /// La primera vez que sale algo, Windows compila sus sombreadores (200-400 ms
 /// que en un móvil no están): se da una vuelta antes, sin apuntar.
 bool _calentando = true;
+
+/// Lo que se espera a que algo se mueva: tapado por otra pantalla no se mueve
+/// nunca, y la medida se quedaba colgada.
+const Duration _tope = Duration(seconds: 2);
 
 Future<void> _pausa(int ms) => Future<void>.delayed(Duration(milliseconds: ms));
 
@@ -108,6 +151,10 @@ Future<Manager> _partida(String cual) async {
     ..carreraNueva = false;
   // Lo mismo que hace el juego mientras carga (lib/main.dart).
   if (m.mundo.isNotEmpty && m.modoDeDeportes != Modo.apagado) m.abrirLosDeportes();
+  if (!m.isRetired || m.entrenando) {
+    ponerAlDiaElMundo(m);
+    m.mundoRecienPuestoAlDia = true;
+  }
   return m;
 }
 
@@ -146,8 +193,8 @@ Future<void> _paso(String nombre, FutureOr<void> Function() que, {int espera = 7
   final int largos = l.where((x) => x.buildDuration.inMilliseconds > 14 || x.rasterDuration.inMilliseconds > 14).length;
   _out.writeln('${nombre.padRight(34)} n ${'${l.length}'.padLeft(3)} | construir p95 ${_ms(p95((x) => x.buildDuration)).padLeft(5)} peor ${_ms(peor((x) => x.buildDuration)).padLeft(6)}'
       ' | pintar p95 ${_ms(p95((x) => x.rasterDuration)).padLeft(5)} peor ${_ms(peor((x) => x.rasterDuration)).padLeft(6)} | medio ${_ms(medio((x) => x.buildDuration)).padLeft(4)} / ${_ms(medio((x) => x.rasterDuration)).padLeft(4)}${largos > 0 ? ' | largos $largos' : ''}${atasco > 24 ? ' | atasco $atasco' : ''}');
-  // Con «cortas», fotograma a fotograma: construir/pintar.
-  if (_solo.contains('cortas')) _out.writeln('    ${[for (final x in l) '${x.buildDuration.inMilliseconds}/${x.rasterDuration.inMilliseconds}'].join(' ')}');
+  // Con «cortas» o «fotogramas», uno a uno: construir/pintar.
+  if (_solo.contains('cortas') || _solo.contains('fotogramas')) _out.writeln('    ${[for (final x in l) '${x.buildDuration.inMilliseconds}/${x.rasterDuration.inMilliseconds}'].join(' ')}');
   escribe('$_out');
 }
 
@@ -179,8 +226,8 @@ Future<void> _desliza(String nombre) async {
   await _paso('$nombre · desliza', () async {
     final p = s!.position;
     final double hasta = p.maxScrollExtent.clamp(0, 5000).toDouble();
-    await p.animateTo(hasta, duration: Duration(milliseconds: _calentando ? 300 : 900), curve: Curves.easeInOut);
-    if (s!.mounted) await s!.position.animateTo(0, duration: Duration(milliseconds: _calentando ? 100 : 500), curve: Curves.easeInOut);
+    await p.animateTo(hasta, duration: Duration(milliseconds: _calentando ? 300 : 900), curve: Curves.easeInOut).timeout(_tope, onTimeout: () {});
+    if (s!.mounted) await s!.position.animateTo(0, duration: Duration(milliseconds: _calentando ? 100 : 500), curve: Curves.easeInOut).timeout(_tope, onTimeout: () {});
   }, espera: 200);
 }
 
@@ -302,6 +349,18 @@ bool _hayBoton(String label) => _boton(label) != null;
 /// Sin pasar por el dedo: el botón puede estar más abajo de lo que se ve.
 void _tocaBoton(String label) => _boton(label)!();
 
+/// Lo que prepara la primera pelea de la sesión, sin haber abierto nada antes.
+Future<void> _enFrio() async {
+  _casa.value = const Scaffold(backgroundColor: Colors.black);
+  await _pausa(1500);
+  await _paso('en frío: el fondo', () => ResumenAnimado.prepararElFondo(const Size(411, 800)), espera: 2500);
+  await ResumenAnimado.tenerListo(ResumenAnimado.momentosDeCalor);
+  for (int i = 0; i < 2; i++) {
+    await _paso('en frío: calentar ${i + 1}', () => _casa.value = const Scaffold(backgroundColor: Colors.black, body: ResumenAnimado.paraCalentar()), espera: 2500);
+    await _paso('en frío: quitarlo', () => _casa.value = const Scaffold(backgroundColor: Colors.black));
+  }
+}
+
 /// Los vídeos de los momentos: cada tipo, a ritmo normal.
 Future<void> _videos() async {
   _casa.value = const Scaffold(backgroundColor: Colors.black);
@@ -327,6 +386,12 @@ Future<void> _todo() async {
   if (_mide('dias')) await _dias();
   if (_mide('videos')) await _videos();
   if (_mide('pantallas')) await _pantallas();
+  if (_mide('resto')) await _resto();
+  if (_mide('creacion')) await _creacion();
+  if (_mide('centros')) await _centros();
+  if (_mide('negocios')) await _negocios();
+  if (_mide('noche')) await _noche();
+  if (_solo.contains('veteran')) await _veterana();
   if (_solo.contains('cortas')) await _cortas();
 }
 
@@ -371,4 +436,250 @@ Future<void> _pantallas() async {
   final p = await _partida('promotor');
   await _paso('promotor: abrir', () => _casa.value = DespuesScreen(key: ValueKey('p$_calentando'), manager: p), espera: 1500);
   await _desliza('promotor');
+}
+
+Element? _porClave(Key k) {
+  Element? r;
+  _busca(_raizDelArbol, (e) {
+    if (e.widget.key == k) r ??= e;
+    return r != null;
+  });
+  return r;
+}
+
+Element? _porTexto(String t) {
+  Element? r;
+  _busca(_raizDelArbol, (e) {
+    final w = e.widget;
+    // El último: lo de encima.
+    if (w is RichText && w.text.toPlainText().contains(t)) r = e;
+    return false;
+  });
+  return r;
+}
+
+/// Lo trae a la vista y lo toca con el dedo.
+Future<bool> _pulsa(Element? e) async {
+  if (e == null) return false;
+  if (Scrollable.maybeOf(e) != null) await Scrollable.ensureVisible(e, alignment: 0.5).timeout(_tope, onTimeout: () {});
+  await _pausa(60);
+  if (!e.mounted) return false;
+  final b = e.findRenderObject()! as RenderBox;
+  final c = b.localToGlobal(b.size.center(Offset.zero));
+  GestureBinding.instance.handlePointerEvent(PointerDownEvent(pointer: 1, position: c));
+  await _pausa(40);
+  GestureBinding.instance.handlePointerEvent(PointerUpEvent(pointer: 1, position: c));
+  return true;
+}
+
+Future<void> _alInicio() async {
+  _nav.currentState!.popUntil((r) => r.isFirst);
+  await _pausa(500);
+}
+
+/// Con contrato en la UFA, que la partida puede haberse quedado sin él.
+Manager _conContrato(Manager m) => m
+  ..isProfessional = true
+  ..currentLeague = availableLeagues.firstWhere((l) => l.acronym == 'UFA')
+  ..currentLeagueOffer = null
+  ..currentOffer = null
+  ..injuredWeeks = 0
+  ..fightsLeftOnContract = 3
+  ..contractSize = 4
+  ..currentContractPurse = 90000;
+
+/// Lo que se abre desde otro sitio y no es una app del móvil.
+Future<void> _resto() async {
+  final m = await _partida('campeon');
+  _casa.value = const Scaffold(backgroundColor: Colors.black);
+  await _pausa(300);
+  await _suelta('menú', const MainMenuScreen());
+  await _suelta('ajustes', const SettingsScreen());
+  await _suelta('tienda', TiendaScreen(manager: m));
+  await _suelta('partidas', const PartidasScreen());
+  await _suelta('salón de la fama', const SalonDeLaFamaScreen());
+  await _suelta('editor de nombres', const NameEditorScreen());
+  await _suelta('paquetes', const PaquetesScreen());
+  await _suelta('invitar', const InvitarScreen());
+  await _suelta('realismo', RealismoScreen(config: m.opciones.realismo));
+  await _suelta('vitrina', VitrinaScreen(manager: m));
+  await _suelta('historia del MMA', HistoriaDelMmaScreen(manager: m));
+  await _suelta('gimnasios', GimnasiosScreen(manager: m));
+  await _suelta('promotoras', PromotorasScreen(manager: m));
+  await _suelta('ficha de promotora', FichaDePromotora(manager: m, liga: m.currentLeague ?? availableLeagues.first));
+  await _suelta('representantes', RepresentantesScreen(manager: m));
+  await _suelta('afición', AficionScreen(manager: m));
+  await _suelta('bolsillo', BolsilloScreen(manager: m));
+  await _suelta('oficios', OficiosScreen(manager: m));
+  await _suelta('casa', CasaScreen(manager: m));
+  await _suelta('editor de peleador', EditorPeleadorScreen(manager: m));
+  await _suelta('elegir entrenador', ElegirEntrenadorScreen(manager: m));
+  await _suelta('elegir pupilo', ElegirPupiloScreen(manager: m));
+  await _suelta('retirada', RetirementScreen(resumen: m.buildCareerSummary(), manager: m));
+  if (m.tubo.videos.isNotEmpty) await _suelta('página de vídeo', PaginaVideo(manager: m, video: m.tubo.videos.first));
+  await _suelta('canal', PaginaCanal(manager: m, canal: kCanales.first));
+  for (final p in PaginaDeHistoria.values.skip(1)) {
+    await _suelta('historia ${p.name}', HistoriaDelMmaScreen(manager: m, pagina: p));
+  }
+  for (final p in PaginaDeAficion.values.skip(1)) {
+    await _suelta('afición ${p.name}', AficionScreen(manager: m, pagina: p));
+  }
+  final x = await _partida('campeon');
+  final l = availableLeagues.firstWhere((l) => l.acronym == 'PFC');
+  x
+    ..currentLeague = null
+    ..fightsLeftOnContract = 0
+    ..currentLeagueOffer = LeagueOffer(l, 4, l.basePurse);
+  await _suelta('mesa de negociación', MesaNegociacionScreen(manager: x));
+
+}
+
+/// La creación, paso a paso.
+Future<void> _creacion() async {
+  _casa.value = const Scaffold(backgroundColor: Colors.black);
+  await _pausa(300);
+  // Como en el juego: se llega desde el menú.
+  _casa.value = const MainMenuScreen();
+  await _pausa(1500);
+  for (final x in const ['creación, la primera vez', 'creación']) {
+    if (x == 'creación') await _alInicio();
+    await _pausa(600);
+    await _paso(x, () {
+      _nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => const CharacterCreationScreen()));
+    });
+  }
+  await _desliza('creación');
+  await _paso('creación: peleador', () async => _apunta('CREAR MI PELEADOR', await _pulsa(_porTexto('CREAR MI PELEADOR'))));
+  await _desliza('creación: peleador');
+  for (int i = 0; i < 5; i++) {
+    await _paso('creación: paso ${i + 2}', () async => _apunta('SIGUIENTE', await _pulsa(_porTexto('SIGUIENTE'))));
+    if (i == 0) {
+      _busca(_raizDelArbol, (e) {
+        if (e.widget case EditableText(controller: final c)) c.text = 'Pedro Salinas';
+        return e.widget is EditableText;
+      });
+      await _pausa(200);
+    }
+    await _desliza('creación: paso ${i + 2}');
+  }
+  await _paso('creación · volver', _alInicio);
+
+}
+
+/// El centro de prepelea, el de desarrollo y el de tu gimnasio.
+Future<void> _centros() async {
+  final h = _conContrato(await _partida('campeon'));
+  final rival = h.getLeagueRanking(h.currentLeague!).firstWhere((f) => f.rank > 2 && !identical(f, h.currentFighter));
+  h.scheduledFight = ScheduledFight(rival, h.week, h.month + 1, h.year, 90000);
+  _casa.value = HomeScreen(key: ValueKey('h$_calentando'), manager: h);
+  await _pausa(2500);
+  for (final (tab, clave, paginas) in const [
+    (0, 'detallesDelCamp', ['prepelea_rival', 'prepelea_preparacion', 'prepelea_noche']),
+    (1, 'entradaDesarrollo', ['desarrollo_atributos', 'desarrollo_evolucion', 'desarrollo_potencial']),
+    (2, 'tuAcademia', ['tuGimnasio_gente', 'tuGimnasio_local', 'tuGimnasio_tecnicos']),
+  ]) {
+    Tutorial.instancia.pestanaPedida.value = tab;
+    await _pausa(500);
+    await _paso(clave, () async => _apunta(clave, await _pulsa(_porClave(Key(clave)))));
+    for (final p in paginas) {
+      await _paso('  $p', () => _toca(Key(p)));
+      await _desliza('  $p');
+    }
+    await _paso('$clave · volver', _alInicio);
+  }
+}
+
+void _apunta(String que, bool bien) {
+  if (!bien && !_calentando) _out.writeln('  NO ENCUENTRO $que');
+}
+
+/// Cada página de cada oficio.
+Future<void> _negocios() async {
+  for (final cual in const ['promotor', 'agente']) {
+    final m = await _partida(cual);
+    await _paso('$cual: abrir', () => _casa.value = DespuesScreen(key: ValueKey('n$cual$_calentando'), manager: m), espera: 1200);
+    List<Key> claves(String de) {
+      final r = <Key>[];
+      _busca(_raizDelArbol, (e) {
+        if (e.widget.key case final ValueKey<String> k when k.value.startsWith(de)) r.add(k);
+        return false;
+      });
+      return r;
+    }
+
+    for (final p in claves('pagina-')) {
+      await _paso('$cual $p', () => _toca(p), espera: 500);
+      await _desliza('$cual $p');
+      for (final s in claves('sub-').skip(1)) {
+        await _paso('$cual   $s', () => _toca(s), espera: 500);
+        await _desliza('$cual   $s');
+      }
+    }
+    for (int i = 0; i < 4; i++) {
+      await _paso('$cual pasar el mes', () async {
+        final b = _porTexto('PASAR EL MES') ?? _porTexto('Pasar el mes');
+        _apunta('pasar el mes', await _pulsa(b));
+      }, espera: 1200);
+      m.pendingEvent = null;
+      m.historias.abiertas.clear();
+      await _alInicio();
+    }
+  }
+}
+
+/// Del pesaje al resultado, como la juega cualquiera.
+Future<void> _noche() async {
+  final m = _conContrato(await _partida('campeon'));
+  final yo = m.currentFighter;
+  final rival = m.getLeagueRanking(m.currentLeague!).firstWhere((f) => f.rank > 2 && !identical(f, yo));
+  m
+    ..injuredWeeks = 0
+    ..scheduledFight = ScheduledFight(rival, m.week, m.month, m.year, 90000);
+  yo
+    ..masaMagraKg = limiteKg(yo.weightClass) * 0.93
+    ..techoMagraKg = limiteKg(yo.weightClass)
+    ..currentWeightKg = limiteKg(yo.weightClass) * 1.01;
+  _casa.value = HomeScreen(key: ValueKey('p$_calentando'), manager: m);
+  await _pausa(2500);
+  Future<void> pulsa(String t, {int espera = 900}) => _paso('noche: $t', () async => _apunta(t, await _pulsa(_porTexto(t))), espera: espera);
+  await pulsa('IR AL PESAJE');
+  await pulsa('SUBIR A LA BÁSCULA', espera: 4000);
+  if (_porTexto('PELEAR IGUALMENTE') != null) await pulsa('PELEAR IGUALMENTE');
+  await pulsa('ENTENDIDO');
+  await pulsa('A PELEAR!', espera: 2500);
+  await pulsa('CAMPANA', espera: 2500);
+  for (int i = 0; i < (_calentando ? 60 : 200) && _porTexto('VER EL RESULTADO') == null; i++) {
+    final b = _porTexto('PEDIR QUE LO MIRE EL MÉDICO') ?? _porTexto('SIGUIENTE MINUTO');
+    if (b == null) {
+      // Un vídeo, el descanso o las frases saliendo: un segundo así.
+      await _paso('noche: pasando', () {}, espera: 1000);
+      continue;
+    }
+    await _paso('noche: minuto', () => _pulsa(b), espera: 1500);
+  }
+  await pulsa('VER EL RESULTADO', espera: 2500);
+  await _desliza('noche: resultado');
+  await _alInicio();
+}
+
+/// Lo de cada día, con décadas de historia a cuestas.
+Future<void> _veterana() async {
+  // «veterana» o «veterano» sueltos, solo esa.
+  for (final cual in const ['veterana', 'veterano']) {
+    if (_solo.split(',').contains(cual)) await _unaVeterana(cual);
+  }
+}
+
+Future<void> _unaVeterana(String v) async {
+  final m = await _partida(v);
+  if (!_calentando) _out.writeln('  $v: ${m.year}, ${m.mundo.length} peleadores, ${m.archivo.hechos.length} hechos');
+  final bool negocio = m.isRetired && !m.entrenando;
+  await _paso('$v: abrir', () {
+    _casa.value = negocio ? DespuesScreen(key: ValueKey('$v$_calentando'), manager: m) : HomeScreen(key: ValueKey('$v$_calentando'), manager: m);
+  }, espera: 1500);
+  await _alInicio();
+  if (!negocio) await _pestanas(v);
+  await _movil(v);
+  await _suelta('$v historia', HistoriaDelMmaScreen(manager: m));
+  await _suelta('$v vitrina', VitrinaScreen(manager: m));
 }

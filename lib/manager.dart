@@ -1147,6 +1147,10 @@ Manager({
     return nacionalidadDe(f, region: liga?.region, deGira: liga == null || _ligaInternacional(liga.acronym));
   }
 
+  /// La carga ya hizo `ponerAlDiaElMundo` (lib/home_screen.dart): el Inicio no
+  /// lo repite. No se guarda.
+  bool mundoRecienPuestoAlDia = false;
+
   /// Lleva cada división a su plantilla mínima ([kPlantillaMinima]): al crear
   /// una carrera, y al cargar una partida de cuando el mínimo era 18.
   void rellenarPlantillas() {

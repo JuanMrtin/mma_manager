@@ -5,14 +5,17 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 
-const String _salida = String.fromEnvironment('SALIDA');
+/// En el PC, también por variable de entorno: medir otra cosa sin volver a compilar.
+final String _salida = Platform.environment['SALIDA'] ?? const String.fromEnvironment('SALIDA');
+/// Las partidas de medir (con las de décadas), si no son las de test/partidas.
+final String? _partidas = Platform.environment['PARTIDAS'];
 const String _raiz = String.fromEnvironment('RAIZ');
 
 /// El archivo de una partida de test/partidas/v8, tal cual. En el móvil no está:
 /// se le pide al PC (`python -m http.server 8099 -d test/partidas/v8` y
 /// `adb reverse tcp:8099 tcp:8099`).
 Future<List<int>> leerPartida(String cual) async =>
-    Platform.isAndroid ? await _pide('$cual.json.gz') : File('$_raiz/test/partidas/v8/$cual.json.gz').readAsBytesSync();
+    Platform.isAndroid ? await _pide('$cual.json.gz') : File('${_partidas ?? '$_raiz/test/partidas/v8'}/$cual.json.gz').readAsBytesSync();
 
 Future<List<int>> _pide(String que, [int veces = 5]) async {
   try {
@@ -30,7 +33,7 @@ Future<List<int>> _pideUnaVez(String que) async {
 
 /// Lo que se mide (vacío, todo).
 Future<String> queMedir() async =>
-    Platform.isAndroid ? String.fromCharCodes(await _pide('solo.txt')).trim() : const String.fromEnvironment('SOLO');
+    Platform.isAndroid ? String.fromCharCodes(await _pide('solo.txt')).trim() : Platform.environment['SOLO'] ?? const String.fromEnvironment('SOLO');
 
 int _escrito = 0;
 

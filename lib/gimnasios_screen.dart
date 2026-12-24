@@ -21,6 +21,7 @@ import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
 import 'world_sim.dart';
+import 'widgets/por_partes.dart';
 
 /// Cómo está hoy, en una palabra, y su color.
 (String, Color) estadoDelGimnasio(GimnasioVivo g) => !g.abierto
@@ -191,7 +192,7 @@ class _FichaDeGimnasioState extends State<FichaDeGimnasio> {
               _cabecera(g),
               Padding(
                 padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                child: ColumnaPorPartes(alAbrir: 5, children: [
                   Wrap(spacing: 6, runSpacing: 6, children: [
                     TagChip(estado, color: color),
                     TagChip(loQueSeEnsena(g.especialidad)),

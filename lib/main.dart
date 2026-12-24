@@ -560,9 +560,11 @@ class BotonDeAnuncio extends StatelessWidget {
       required this.alCobrar,
       this.antes});
 
+  // También al empezar y acabar el tutorial: si no, uno construido con él
+  // abierto se quedaba sin salir hasta que la página se rehacía.
   @override
-  Widget build(BuildContext context) =>
-      ValueListenableBuilder<int>(valueListenable: AdService.cambios, builder: (context, _, _) => _fila(context));
+  Widget build(BuildContext context) => ListenableBuilder(
+      listenable: Listenable.merge([AdService.cambios, Tutorial.instancia]), builder: (context, _) => _fila(context));
 
   Widget _fila(BuildContext context) {
     // El tutorial guiado va solo.
@@ -939,15 +941,25 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
     setState(() => _loadingGame = true);
     final manager = await SaveGame.load();
     if (!mounted) return;
-    setState(() => _loadingGame = false);
-
     if (manager == null) {
+      setState(() => _loadingGame = false);
       avisar(context, t('loadError'));
       return;
     }
-    // La gente de los otros deportes, si a la partida aún le falta: aquí ya se
-    // está esperando; más adelante sería un tirón al tocar un botón.
-    if (manager.mundo.isNotEmpty && manager.modoDeDeportes != Modo.apagado) manager.abrirLosDeportes();
+    // La gente de los otros deportes, si a la partida aún le falta, y lo que
+    // haya que poner al día del mundo: aquí ya se está esperando; más adelante
+    // sería un tirón. Entre una cosa y otra, la rueda sigue girando.
+    if (manager.mundo.isNotEmpty) {
+      if (manager.modoDeDeportes != Modo.apagado) manager.abrirLosDeportes();
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+      if (manager.tieneMundo && (!manager.isRetired || manager.entrenando)) {
+        ponerAlDiaElMundo(manager);
+        manager.mundoRecienPuestoAlDia = true;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+      if (!mounted) return;
+    }
+    setState(() => _loadingGame = false);
 
     Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => pantallaDeLaPartida(manager)));
   }
@@ -3333,7 +3345,10 @@ class _FightScreenState extends State<FightScreen>
   bool _calentando = false;
   Timer? _calor;
 
-  void _calentar() {
+  Future<void> _calentar() async {
+    if (!mounted || !_presentacion) return;
+    await ResumenAnimado.tenerListo(ResumenAnimado.momentosDeCalor,
+        vivo: AppMotion.of(context, AppMotion.slow) != Duration.zero);
     if (!mounted || !_presentacion) return;
     setState(() => _calentando = true);
     _calor = Timer(const Duration(milliseconds: 900), () {

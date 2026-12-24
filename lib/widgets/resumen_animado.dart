@@ -115,10 +115,7 @@ class ResumenAnimado extends StatefulWidget {
   /// rótulo, rayos, confeti) queda hecho. Medido en diciembre de 2026: al
   /// cerrar el primer vídeo, de 210 a 45-85 ms; en automático, de 121 a 53.
   const ResumenAnimado.paraCalentar({super.key})
-      : momentos = const [
-          MomentoClave(1, '', -1, tipo: TipoDeMomento.intercambio),
-          MomentoClave(1, '', 1, tipo: TipoDeMomento.ko),
-        ],
+      : momentos = momentosDeCalor,
         yo = 'A',
         rival = 'B',
         empate = false,
@@ -127,6 +124,14 @@ class ResumenAnimado extends StatefulWidget {
         cerrarSolo = false,
         soloPunos = false,
         _calentando = true;
+
+  /// Los dos de [ResumenAnimado.paraCalentar]. Su movimiento se pide antes con
+  /// [tenerListo]: calculado al ponerlo, el cartel se paraba 136 ms (medido en
+  /// el emulador, diciembre de 2026).
+  static const List<MomentoClave> momentosDeCalor = [
+    MomentoClave(1, '', -1, tipo: TipoDeMomento.intercambio),
+    MomentoClave(1, '', 1, tipo: TipoDeMomento.ko),
+  ];
 
   /// A medio ritmo: 30 fotogramas por segundo, uno cada dos refrescos de la
   /// pantalla. Cada luchador son cientos de trazados que cambian en cada
@@ -6115,9 +6120,18 @@ class FiguraDeLuchador extends StatefulWidget {
   State<FiguraDeLuchador> createState() => _FiguraDeLuchadorState();
 }
 
-class _FiguraDeLuchadorState extends State<FiguraDeLuchador> with SingleTickerProviderStateMixin {
-  late final AnimationController _respira =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
+class _FiguraDeLuchadorState extends State<FiguraDeLuchador> {
+  /// Respira a treinta por segundo: es un balanceo lento y se ve igual que a
+  /// sesenta, y cada fotograma dibuja al luchador entero (6 ms en un PC).
+  static const int _cada = 33, _medio = 1400;
+  final ValueNotifier<double> _respira = ValueNotifier(0);
+  Timer? _pulso;
+  int _ms = 0;
+
+  void _late(Timer _) {
+    _ms = (_ms + _cada) % (_medio * 2);
+    _respira.value = _ms <= _medio ? _ms / _medio : 2 - _ms / _medio;
+  }
 
   @override
   void initState() {
@@ -6130,15 +6144,18 @@ class _FiguraDeLuchadorState extends State<FiguraDeLuchador> with SingleTickerPr
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (AppMotion.of(context, const Duration(milliseconds: 1400)) == Duration.zero) {
-      _respira.stop();
-    } else if (!_respira.isAnimating) {
-      _respira.repeat(reverse: true);
+    // Quieto con "reducir movimiento" y mientras lo tapa otra pantalla.
+    if (AppMotion.of(context, const Duration(milliseconds: _medio)) == Duration.zero || !TickerMode.valuesOf(context).enabled) {
+      _pulso?.cancel();
+      _pulso = null;
+    } else {
+      _pulso ??= Timer.periodic(const Duration(milliseconds: _cada), _late);
     }
   }
 
   @override
   void dispose() {
+    _pulso?.cancel();
     _respira.dispose();
     super.dispose();
   }

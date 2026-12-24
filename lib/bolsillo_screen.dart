@@ -15,6 +15,7 @@ import 'widgets/aviso_movil.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
+import 'widgets/por_partes.dart';
 
 enum PaginaDelBolsillo { vives, debes, aMedias }
 
@@ -105,8 +106,8 @@ class _BolsilloScreenState extends State<BolsilloScreen> {
             ]),
           ),
           Expanded(
-            child: ListView(
-              key: PageStorageKey(_p),
+            child: ListaPorPartes(
+              clave: PageStorageKey(_p),
               padding: const EdgeInsets.fromLTRB(14, 6, 14, 24),
               children: switch (_p) {
                 PaginaDelBolsillo.vives => _vives(),

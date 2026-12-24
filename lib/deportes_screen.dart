@@ -34,6 +34,7 @@ import 'seleccion.dart';
 import 'widgets/honores_ui.dart';
 import 'widgets/tu_deporte_ui.dart';
 import 'widgets/tx.dart';
+import 'widgets/por_partes.dart';
 
 enum PaginaDeDeportes {
   tuya('Lo tuyo'),
@@ -138,8 +139,8 @@ class _DeportesScreenState extends State<DeportesScreen> {
               ]),
             ),
             Expanded(
-              child: ListView(
-                key: PageStorageKey('$_p'),
+              child: ListaPorPartes(
+                clave: PageStorageKey('$_p'),
                 padding: const EdgeInsets.fromLTRB(14, 6, 14, 24),
                 children: switch (_p) {
                   PaginaDeDeportes.tuya => _tuya(),

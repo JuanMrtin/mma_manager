@@ -442,7 +442,7 @@ extension _Movil on _HomeScreenState {
     ];
   }
 
-  Widget _pagina(List<Widget> hijos) => ListView(
+  Widget _pagina(List<Widget> hijos) => ListaPorPartes(
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 30),
         children: hijos,
       );

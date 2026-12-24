@@ -374,6 +374,8 @@ void main() {
         a.segundaVida!.agencia!.representados[cliente.name] = Representado(desde: mesAbsoluto(a.year, a.month))
           ..satisfaccion = 50;
         await _montar(t, DespuesScreen(manager: a, rolInicial: Rol.agencia), '${idioma}_7_agencia');
+        Tutorial.instancia.saltar();
+        await t.pump(const Duration(milliseconds: 400));
         await _aLaVista(t, 'cenaConClientes');
         await _aLaVista(t, 'podcastDeAgencia');
         await _aLaVista(t, 'rondaDeLlamadas');
@@ -382,6 +384,9 @@ void main() {
         final c = _mgr()..isRetired = true;
         c.empezarComoComentarista();
         await _montar(t, DespuesScreen(manager: c, rolInicial: Rol.mesa), '${idioma}_8_mesa');
+        // Se construyó con el pase abierto: al acabar, el botón tiene que salir.
+        Tutorial.instancia.saltar();
+        await t.pump(const Duration(milliseconds: 400));
         await _aLaVista(t, 'clipDeLaMesa');
         await _aLaVista(t, 'invitadoEnOtroPrograma');
         await _aLaVista(t, 'comidaConLaPromotora');

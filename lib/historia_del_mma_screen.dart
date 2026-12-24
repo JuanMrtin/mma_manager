@@ -18,6 +18,7 @@ import 'tu_gente.dart';
 import 'vitrina_screen.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
+import 'widgets/por_partes.dart';
 import 'widgets/tx.dart';
 
 enum PaginaDeHistoria {
@@ -71,8 +72,8 @@ class _HistoriaDelMmaScreenState extends State<HistoriaDelMmaScreen> {
               ]),
             ),
             Expanded(
-              child: ListView(
-                key: PageStorageKey(_p),
+              child: ListaPorPartes(
+                clave: PageStorageKey(_p),
                 padding: const EdgeInsets.fromLTRB(14, 6, 14, 24),
                 children: switch (_p) {
                   PaginaDeHistoria.eternos => _losEternos(),
@@ -157,10 +158,13 @@ class _HistoriaDelMmaScreenState extends State<HistoriaDelMmaScreen> {
         if (dentro.isEmpty)
           const EmptyNote(icono: Icons.hourglass_empty, texto: 'Aún no hay ningún nombre. El primero será el de alguien que hoy pelea.')
         else
-          for (final (i, e) in dentro.indexed) ...[
-            if (i > 0) const Divider(height: 20, color: AppColors.border),
-            _eterno(e, c),
-          ],
+          // Con décadas de mundo pasan de cien.
+          ColumnaPorPartes(key: ValueKey('muro$_muro'), alAbrir: 6, children: [
+            for (final (i, e) in dentro.indexed)
+              i == 0
+                  ? _eterno(e, c)
+                  : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [const Divider(height: 20, color: AppColors.border), _eterno(e, c)]),
+          ]),
       ]),
       if (lista.isNotEmpty)
         PanelCard(etiqueta: 'Esperando', icono: Icons.hourglass_top, extra: '${lista.length}', children: [

@@ -45,6 +45,7 @@ import 'widgets/desplazar.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
+import 'widgets/por_partes.dart';
 import 'widgets/selector_de_rol.dart';
 import 'widgets/tutorial_ui.dart';
 import 'guia.dart';
@@ -612,10 +613,10 @@ class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
 
   /// Busca lo que tenga la clave y lo trae a la vista. La lista construye por
   /// adelantado lo que hay debajo (`cacheExtent`), así que suele estar.
-  void _traer(String clave, [int espera = 0]) {
+  void _traer(String clave, [int espera = 0, int veces = 30]) {
     if (!mounted) return;
     if (espera > 0) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _traer(clave, espera - 1));
+      WidgetsBinding.instance.addPostFrameCallback((_) => _traer(clave, espera - 1, veces));
       return;
     }
     Element? hallado;
@@ -629,7 +630,13 @@ class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
     }
 
     (context as Element).visitChildren(mirar);
-    if (hallado != null) aLaVista(hallado!);
+    if (hallado != null) return aLaVista(hallado!);
+    // Aún no le ha tocado prepararse (AlcancePorPartes): al fotograma siguiente.
+    if (veces > 0) {
+      WidgetsBinding.instance
+        ..addPostFrameCallback((_) => _traer(clave, 0, veces - 1))
+        ..ensureVisualUpdate();
+    }
   }
 
   /// Tras pasar el mes, si llega algo que decidir, a Hoy y arriba: como el
@@ -896,13 +903,18 @@ class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
           ),
         Expanded(
           child: PistaDeMas(
-            child: ListView(
-              key: key,
-              // Lo de debajo se construye ya: "lo siguiente" lo encuentra para
-              // traerlo a la vista.
-              cacheExtent: 2500,
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
-              children: hijos,
+            // Lo de debajo se construye antes de llegar: "lo siguiente" lo
+            // encuentra para traerlo a la vista. Con el tutorial, ya: enfoca
+            // lo que haga falta; si no, de a poco (la página sale al momento).
+            child: AlcancePorPartes(
+              alAbrir: Tutorial.instancia.activo ? 2500 : 120,
+              hasta: 2500,
+              builder: (_, alcance) => ListView(
+                key: key,
+                cacheExtent: alcance,
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
+                children: hijos,
+              ),
             ),
           ),
         ),
@@ -3336,6 +3348,7 @@ class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
         if (l.isEmpty)
           Tx('Nadie a tu alcance en este peso ahora mismo.', style: AppTheme.body(size: 12, color: AppColors.muted))
         else
+          ColumnaPorPartes(key: ValueKey(peso), alAbrir: 3, children: [
           for (final f in l)
             Builder(builder: (_) {
               final int? firma = m.bolsaParaQueFirme(f);
@@ -3407,6 +3420,7 @@ class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
                 ]),
               );
             }),
+          ]),
       ],
     );
   }

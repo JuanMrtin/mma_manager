@@ -7,7 +7,6 @@
 // Rendimiento: las listas son perezosas (builder), lo filtrado se calcula al
 // cambiar de filtro y no en cada build, las miniaturas no se animan y van con
 // su RepaintBoundary, y las imágenes se decodifican al tamaño en que se ven.
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -21,6 +20,7 @@ import 'perfil_redes.dart';
 import '../widgets/anim.dart';
 import '../widgets/canal_ui.dart';
 import '../widgets/imagenes_apps.dart';
+import '../widgets/por_partes.dart';
 import '../widgets/tx.dart';
 import 'estilo_apps.dart';
 
@@ -105,17 +105,12 @@ class _AppTuboState extends State<AppTubo> {
   /// lleva la etiqueta de nuevo mientras estás en la app.
   int _vistoAntes = 0;
 
-  /// Lo que se prepara más allá de la pantalla. Al abrir, casi nada: que la app
-  /// salga al momento; el resto, cuando ya está abierta.
-  double _preparado = 100;
-
   Manager get m => widget.manager;
   Tubo get t => m.tubo;
 
   @override
   void initState() {
     super.initState();
-    _espera = Timer(const Duration(milliseconds: 420), () => setState(() => _preparado = 1400));
     m.asegurarVideos();
     _vistoAntes = t.ultimoVisto;
     t.marcarVistos();
@@ -124,14 +119,6 @@ class _AppTuboState extends State<AppTubo> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) widget.alCambiar?.call();
     });
-  }
-
-  late final Timer _espera;
-
-  @override
-  void dispose() {
-    _espera.cancel();
-    super.dispose();
   }
 
   @override
@@ -233,11 +220,11 @@ class _AppTuboState extends State<AppTubo> {
         Expanded(
           child: n == 0
               ? _Vacio(_filtro)
-              : ListView.builder(
+              // Las de más abajo se preparan antes de llegar: al deslizar ya
+              // están pintadas. Al abrir, casi nada: que la app salga al momento.
+              : AlcancePorPartes(key: ValueKey(_filtro), hasta: 1400, builder: (context, alcance) => ListView.builder(
                   key: const Key('listaTubo'),
-                  // Las de más abajo se preparan antes de llegar: al deslizar
-                  // ya están pintadas.
-                  cacheExtent: _preparado,
+                  cacheExtent: alcance,
                   padding: EdgeInsets.only(bottom: 24 + MediaQuery.paddingOf(context).bottom),
                   itemCount: n,
                   itemBuilder: (context, i) {
@@ -254,7 +241,7 @@ class _AppTuboState extends State<AppTubo> {
                           _abrirCanal(context, m, canalDe(v.canal), alCambiar: widget.alCambiar, alVolver: _alVolver),
                     );
                   },
-                ),
+                )),
         ),
       ]),
     );
@@ -547,7 +534,7 @@ class _PaginaVideoState extends State<PaginaVideo> {
     return Scaffold(
       key: const Key('paginaVideo'),
       backgroundColor: VideoColors.fondo,
-      body: SafeArea(child: CustomScrollView(cacheExtent: 1400, slivers: [
+      body: SafeArea(child: AlcancePorPartes(hasta: 1400, builder: (context, alcance) => CustomScrollView(cacheExtent: alcance, slivers: [
         SliverToBoxAdapter(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             // El reproductor: la miniatura con los mandos.
@@ -776,7 +763,7 @@ class _PaginaVideoState extends State<PaginaVideo> {
           },
         ),
         const SliverToBoxAdapter(child: SizedBox(height: 30)),
-      ])),
+      ]))),
     );
   }
 }
@@ -891,7 +878,7 @@ class _PaginaCanalState extends State<PaginaCanal> {
     return Scaffold(
       key: const Key('paginaCanal'),
       backgroundColor: VideoColors.fondo,
-      body: SafeArea(child: CustomScrollView(cacheExtent: 1400, slivers: [
+      body: SafeArea(child: AlcancePorPartes(hasta: 1400, builder: (context, alcance) => CustomScrollView(cacheExtent: alcance, slivers: [
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
@@ -1027,7 +1014,7 @@ class _PaginaCanalState extends State<PaginaCanal> {
             },
           ),
         const SliverToBoxAdapter(child: SizedBox(height: 30)),
-      ])),
+      ]))),
     );
   }
 }

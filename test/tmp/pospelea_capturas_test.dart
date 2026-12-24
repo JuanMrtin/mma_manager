@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/home_screen.dart';
@@ -163,6 +164,8 @@ void main() {
 
   for (final (etiqueta, nivel) in [('paliza', 50), ('igualada', 86), ('derrota', 99)]) {
   testWidgets('pospelea $etiqueta', (t) async {
+    sembrarAzar(7);
+    addTearDown(() => sembrarAzar(null));
     const String peso = 'Lightweight (155 lbs)';
     final l = availableLeagues.firstWhere((x) => x.acronym == 'UFA');
     final yo = _f('Juan Prueba', rank: 3)

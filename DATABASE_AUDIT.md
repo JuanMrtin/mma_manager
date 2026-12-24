@@ -7959,3 +7959,23 @@ Petición del dueño: más decisiones complicadas, de todo tipo, que pesen a cor
 - **Cada cuánto salen** (diez carreras de hasta catorce años): 7,1 historias al año; de las nuevas, 13 por carrera (127 en
   total) y ninguna más de una vez. De las que vuelven años después salieron 7 en las diez carreras. No salieron tres: la del representante
   enfermo (el simulador nunca lo tiene), el médico de la cicatriz y la marca de la espalda.
+
+## Todo por partes: otra vuelta a la fluidez (24-12-2026)
+
+Medido con el juego compilado: 87 pasos que no se habían medido (menú, creación, tienda, ajustes, vitrina, historia, gimnasios, promotoras,
+representantes, afición, bolsillo, oficios, retirada, mesa, noche de pelea) y dos partidas largas, de nueve y de veintiocho años.
+
+- **Las páginas largas abren con lo que se ve** (`ListaPorPartes`, `AlcancePorPartes`): construían además un trozo por debajo, y las de los
+  negocios, 2.500 puntos. Ahora eso se prepara con la pantalla ya quieta, 160 puntos por fotograma, y deslizar encuentra más hecho.
+- **En Android** (emulador, lo peor de construir, ms): Empresa, de 24,9 a 8,0; Fichar, de 16,5 a 4,8; pasar el mes en los negocios, de 15,8 a 8,6.
+- **Tubo al deslizar** (PC, p95 de pintar): de 25,7 a 2,7 ms; las miniaturas se preparan de una en una y no varias a la vez.
+- **El muro de los Eternos** con décadas de mundo (126 nombres): de 19 a 4,5 ms.
+- **Abrir una partida:** poner al día el mundo (20-65 ms) se hacía en el primer fotograma del Inicio; ahora, durante la carga (`ponerAlDiaElMundo`).
+- **La primera pelea:** el movimiento del vídeo que se calienta bajo el cartel se calculaba en el hilo de la pantalla; ahora, en otro.
+  De 136 a 92 ms la primera vez de la sesión (lo que queda es cargar los dibujos) y de 15 a 8 las siguientes.
+- **Tu aspecto, al crear:** la figura respira a 30 por segundo y no a 60: la mitad de trabajo para lo mismo.
+- **Android a 90 o 120 Hz:** se pide la mayor velocidad que dé la pantalla (`MainActivity.aLaMayorVelocidad`); algunos móviles dejan las
+  apps a 60. iOS ya lo tenía. Sin probar en un móvil de verdad: el emulador va a 60.
+- **Trampa:** parones de pintado de 300-500 ms repartidos por cualquier pantalla. Son del PC: compilada y medida ese mismo día, la versión
+  del día anterior daba los mismos.
+- **Los botones de anuncio** escuchan al tutorial: uno construido con el pase de un oficio abierto salía vacío y no volvía al acabarlo.

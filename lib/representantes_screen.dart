@@ -19,6 +19,7 @@ import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
 import 'world_sim.dart';
+import 'widgets/por_partes.dart';
 
 Color colorDelInteres(Interes i) => switch (i) {
       Interes.no => AppColors.muted,
@@ -95,7 +96,7 @@ class _RepresentantesScreenState extends State<RepresentantesScreen> {
           ),
           Expanded(
             child: PistaDeMas(
-              child: ListView(padding: const EdgeInsets.fromLTRB(14, 10, 14, 24), children: [
+              child: ListaPorPartes(padding: const EdgeInsets.fromLTRB(14, 10, 14, 24), children: [
                 if (l.isEmpty) const EmptyNote(icono: Icons.phone_disabled, texto: 'Hoy no te cogería el teléfono ninguno. Gana y vuelve a mirar.'),
                 for (final (Oficina o, Interes i) in l) _tarjeta(o, peleas ? i : null),
               ]),

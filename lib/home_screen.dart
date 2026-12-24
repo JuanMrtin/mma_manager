@@ -148,6 +148,7 @@ import 'tienda_screen.dart';
 import 'tutorial.dart';
 import 'widgets/tutorial_ui.dart';
 import 'widgets/tx.dart';
+import 'widgets/por_partes.dart';
 import 'gimnasios_de_la_partida.dart';
 import 'gimnasios_screen.dart';
 import 'guia.dart';
@@ -209,6 +210,19 @@ IconData facilityIconData(String iconName) {
     case 'landscape':         return Icons.landscape;
     default:                  return Icons.build;
   }
+}
+
+/// Lo que le falta a un mundo guardado al abrirlo. Lo llama la carga, mientras se
+/// espera, y no la primera imagen del Inicio, que salía tarde.
+void ponerAlDiaElMundo(Manager m) {
+  m
+    // Lo que se añadió a la base después de empezar la partida (altas y
+    // mudanzas, lib/novedades_base.dart), una sola vez.
+    ..aplicarNovedadesDeLaBase()
+    // Una partida de cuando el mínimo por división era 18 se amplía.
+    ..rellenarPlantillas()
+    // Lo que la partida recuerda por nombre se renombra con él.
+    ..renombrarPeleadores(NameOverrides.aplicarAPeleadores(m.mundo));
 }
 
 class HomeScreen extends StatefulWidget {
@@ -491,15 +505,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     // que el Manager la reparta por ligas. A partir de aquí el resto del
     // juego lee los nombres como siempre y no sabe que esto existe.
     if (widget.manager.tieneMundo) {
-      // Partida cargada: el mundo ya viene con sus años vividos. Lo que la
-      // partida recuerda por nombre se renombra con él.
-      // Lo que se añadió a la base después de empezar la partida (altas y
-      // mudanzas, lib/novedades_base.dart), una sola vez.
-      widget.manager.aplicarNovedadesDeLaBase();
-      // Una partida de cuando el mínimo por división era 18 se amplía.
-      widget.manager.rellenarPlantillas();
-      widget.manager.renombrarPeleadores(
-          NameOverrides.aplicarAPeleadores(widget.manager.mundo));
+      // Partida cargada: el mundo ya viene con sus años vividos. Si se acaba de
+      // cargar desde el menú, esto ya está hecho.
+      if (!widget.manager.mundoRecienPuestoAlDia) ponerAlDiaElMundo(widget.manager);
+      widget.manager.mundoRecienPuestoAlDia = false;
     } else {
       // La base ya sale con los nombres que se ven (editor y paquetes).
       final List<Fighter> base = generateDatabase();

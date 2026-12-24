@@ -18,6 +18,7 @@ import 'vivir_del_deporte.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
+import 'widgets/por_partes.dart';
 
 /// [rapida], la hoja con lo básico, si la hay donde se abre.
 Future<void> abrirLaGuia(BuildContext context, {Manager? manager, String? en}) =>
@@ -62,7 +63,7 @@ Widget _pantalla(String titulo, String subtitulo, Escena foto, Object clave, Lis
       body: SafeArea(
         child: Column(children: [
           CabeceraDeHistoria(titulo, subtitulo, foto, clave),
-          Expanded(child: ListView(padding: const EdgeInsets.fromLTRB(14, 8, 14, 24), children: hijos)),
+          Expanded(child: ListaPorPartes(padding: const EdgeInsets.fromLTRB(14, 8, 14, 24), children: hijos)),
         ]),
       ),
     );
@@ -236,8 +237,8 @@ class _GuiaScreenState extends State<GuiaScreen> {
               ]),
             ),
           Expanded(
-            child: ListView(
-              key: PageStorageKey('guia$_hoja'),
+            child: ListaPorPartes(
+              clave: PageStorageKey('guia$_hoja'),
               padding: const EdgeInsets.fromLTRB(14, 6, 14, 24),
               children: q.length >= 2
                   ? _resultados(q)

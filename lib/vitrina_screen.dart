@@ -23,6 +23,7 @@ import 'widgets/kit.dart';
 import 'widgets/tx.dart';
 import 'realismo_config.dart';
 import 'realismo_de_la_partida.dart';
+import 'widgets/por_partes.dart';
 
 /// "marzo 2031", en el idioma de la partida.
 String fechaDe(int cuando) {
@@ -142,8 +143,8 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
             ]),
           ),
           Expanded(
-            child: ListView(
-              key: PageStorageKey('$_p$_de'),
+            child: ListaPorPartes(
+              clave: PageStorageKey('$_p$_de'),
               padding: const EdgeInsets.fromLTRB(14, 6, 14, 24),
               children: [
                 if (_p == _Pagina.pared && duenos.length > 1) _deQuien(duenos),

@@ -18,6 +18,7 @@ import 'traduccion/traducir.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
+import 'widgets/por_partes.dart';
 
 enum PaginaDeAficion { tuya, penas, rumores }
 
@@ -109,8 +110,8 @@ class _AficionScreenState extends State<AficionScreen> {
             ]),
           ),
           Expanded(
-            child: ListView(
-              key: PageStorageKey(_p),
+            child: ListaPorPartes(
+              clave: PageStorageKey(_p),
               padding: const EdgeInsets.fromLTRB(14, 6, 14, 24),
               children: switch (_p) {
                 PaginaDeAficion.tuya => _laTuya(),

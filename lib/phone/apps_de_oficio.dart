@@ -24,6 +24,7 @@ import '../widgets/selector_de_rol.dart';
 import '../widgets/tx.dart';
 import '../agencia_pro.dart' show valorDeMercado;
 import '../world_sim.dart' show ligaDeEtiqueta;
+import '../widgets/por_partes.dart';
 
 part 'apps_realismo.dart';
 
@@ -47,8 +48,8 @@ abstract class _EstadoDeApp<T extends _AppDeOficio> extends State<T> {
     avisar(context, texto);
   }
 
-  Widget pagina(List<Widget> hijos, {Key? key}) => ListView(
-        key: key,
+  Widget pagina(List<Widget> hijos, {Key? key}) => ListaPorPartes(
+        clave: key,
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 30),
         children: hijos,
       );

@@ -27,6 +27,7 @@ import 'traduccion/traducir.dart';
 import 'widgets/aviso_movil.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
+import 'widgets/por_partes.dart';
 
 Future<void> abrirInvitar(BuildContext context) =>
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => const InvitarScreen()));
@@ -253,7 +254,7 @@ class _InvitarScreenState extends State<InvitarScreen> with _ConLaCuenta {
               const _Cabecera(titulo: 'Invita a tus amigos', cinta: 'Y empezáis los dos con ventaja', icono: Icons.person_add),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                child: ColumnaPorPartes(alAbrir: 2, children: [
                   _codigo(e),
                   const SizedBox(height: 12),
                   CtaButton(

@@ -18,6 +18,7 @@ import 'widgets/aviso_movil.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
+import 'widgets/por_partes.dart';
 
 (String, IconData, Escena) _caraDe(Camino c) => switch (c) {
       Camino.entrenador => ('Entrenar', Icons.sports, Escena.entreno),
@@ -174,8 +175,8 @@ class _OficiosScreenState extends State<OficiosScreen> {
             ]),
           ),
           Expanded(
-            child: ListView(
-              key: PageStorageKey(_p),
+            child: ListaPorPartes(
+              clave: PageStorageKey(_p),
               padding: const EdgeInsets.fromLTRB(14, 6, 14, 24),
               children: switch (_p) {
                 PaginaDeOficios.llevas => _llevas(),

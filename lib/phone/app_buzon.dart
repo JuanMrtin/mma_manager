@@ -9,6 +9,7 @@ import '../theme/app_theme.dart';
 import '../traduccion/traducir.dart';
 import '../widgets/kit.dart';
 import '../widgets/tx.dart';
+import '../widgets/por_partes.dart';
 
 class AppBuzon extends StatefulWidget {
   final Manager manager;
@@ -55,8 +56,8 @@ class _AppBuzonState extends State<AppBuzon> {
   Widget build(BuildContext context) {
     final List<Correo> correos = m.buzon;
     final int nuevos = m.buzonSinLeer;
-    return ListView(
-      key: const Key('appBuzon'),
+    return ListaPorPartes(
+      clave: const Key('appBuzon'),
       padding: EdgeInsets.fromLTRB(12, 10, 12, 16 + MediaQuery.paddingOf(context).bottom),
       children: [
         Row(children: [

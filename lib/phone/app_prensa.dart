@@ -15,6 +15,7 @@ import '../widgets/tx.dart';
 import 'estilo_apps.dart';
 import 'reportaje_ui.dart';
 import '../reportajes.dart';
+import '../widgets/por_partes.dart';
 
 const List<String> _meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
@@ -139,8 +140,8 @@ class _AppPrensaState extends State<AppPrensa> {
           ),
         ),
         Expanded(
-          child: ListView(
-            key: const Key('listaPrensa'),
+          child: ListaPorPartes(
+            clave: const Key('listaPrensa'),
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 30),
             children: [
               if (_seccion == _Seccion.portada)
