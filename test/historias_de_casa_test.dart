@@ -28,7 +28,7 @@ Future<Manager> _abrir() async {
   return (await SaveGame.load())!;
 }
 
-final List<TipoDeHistoria> _deCasa = [for (final t in TipoDeHistoria.values) if (t.deCasa && !t.nueva && !t.deLaVida) t];
+final List<TipoDeHistoria> _deCasa = [for (final t in TipoDeHistoria.values) if (t.deCasa && !t.nueva && !t.deLaVida && !t.aLaLarga) t];
 
 /// Deja la partida lista para que [t] pueda empezar.
 void _preparar(Manager m, TipoDeHistoria t, int n) {

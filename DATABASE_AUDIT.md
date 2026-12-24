@@ -7940,3 +7940,22 @@ difíciles y que separarse cueste según los papeles y los hijos.
 - **Las pestañas que se preparan solas** esperan si hay un dedo en la pantalla o algo moviéndose.
 - **Cómo queda en Android** (emulador): ninguna pantalla pasa de 18 ms de construir al abrirse, en español ni en inglés, salvo abrir la
   partida (19-41), que va durante la carga. Pasar un día, 21 el peor. Deslizar, 1-3 ms.
+
+## 36 decisiones que se pagan mucho después (24-12-2026)
+
+Petición del dueño: más decisiones complicadas, de todo tipo, que pesen a corto y a largo plazo, y que lo que dicen pase siempre.
+
+- **29 de entrada** (`lib/historias_a_la_larga.dart`): once de casa (el medio hermano, la casa del pueblo, el niño de acogida, el corazón de
+  familia, tu madre con tu entrenador, el hijo que no oye, el padre que se fue...) y dieciocho del oficio (la puerta de la jaula que no
+  cerraba, el brazo del chaval, el seguro, el curso, el incendio del rival, el luto, la libreta del ascensor, el adelanto, el tatuaje...).
+- **7 que solo salen años después**, si decidiste aquello: el desmayo (20 meses o más), el médico de la cicatriz (84), tu doble del videojuego
+  (30), la factura del hospital (3 y estando de baja), el vídeo siete (18), la marca de la espalda (24) y la plaza del pueblo (30).
+- **Todo comprobado:** cada una se juega 54 veces por todos sus caminos y se compara lo que dice la frase con la partida (bajas, pagos al mes,
+  peleas por cumplir, fechas que se mueven, quién entrena contigo, hijos, lesiones que se curan, trabajos que se pierden). También guardando
+  y abriendo a medias, y perdiendo la promotora, el gimnasio, el equipo o a la persona.
+- **El niño que se queda es tu hijo** (`Manager.adoptar`): cumple años y a los 18 puede querer pelear. Solo sin más hijos, porque van en el
+  orden en que nacieron; mientras se decide lo suyo no llega un embarazo.
+- **El seguro** se paga cada mes mientras peleas y se acaba al dejarlo.
+- **Cada cuánto salen** (diez carreras de hasta catorce años): 7,1 historias al año; de las nuevas, 13 por carrera (127 en
+  total) y ninguna más de una vez. De las que vuelven años después salieron 7 en las diez carreras. No salieron tres: la del representante
+  enfermo (el simulador nunca lo tiene), el médico de la cicatriz y la marca de la espalda.

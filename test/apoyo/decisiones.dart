@@ -310,6 +310,27 @@ List<String> loQueNoSeCumple(Manager m, String dice, String antes) {
   }
   pide('nunca entre vosotros', m.consecuencias.nuncaContra.isNotEmpty, 'os pueden poner juntos');
   pide('Te suben la bolsa', !antes.contains('"contrato":${m.currentContractPurse},'), 'cobras lo mismo');
+  // Las de lib/historias_a_la_larga.dart.
+  pide('ya es tu hijo', m.vida.hijos == 1 && m.casa.porClave('hijo.0') != null, 'no tienes ningún hijo');
+  pide(RegExp('estará meses sin entrenar'), m.consecuencias.deBaja.isNotEmpty, 'sigue entrenando');
+  pide('entrena contigo desde hoy', dice.split('\n').any((l) => m.companeros.any(l.contains)), 'no está en el gimnasio');
+  pide('Ahora sabes lo que', m.scheduledFight?.videoDelRival ?? false, 'no sabes nada de él');
+  if (tras(r'se retrasa (un mes|hasta que puedas)') != null) {
+    final int de = int.parse(RegExp(r'"pelea en":(-?\d+)').firstMatch(antes)!.group(1)!);
+    if (m.weeksUntilFight() <= de) mal.add('la pelea sigue en su fecha');
+  }
+  if (tras(r'Tienes (tres|dos) peleas más por cumplir') ?? tras(r'tienes (tres|dos) peleas más por cumplir') case final String x) {
+    final int de = int.parse(RegExp(r'"peleas de contrato":(\d+)').firstMatch(antes)!.group(1)!);
+    if (m.fightsLeftOnContract != de + (x == 'tres' ? 3 : 2)) mal.add('debes ${m.fightsLeftOnContract} peleas y debías $de');
+  }
+  if (tras(r'Vuelves (\d+) días antes') case final String x) {
+    final int de = int.parse(RegExp(r'"baja":(\d+)').firstMatch(antes)!.group(1)!);
+    if (de * 2 - m.injuredWeeks * 2 != int.parse(x)) mal.add('la baja no baja $x días');
+  }
+  pide('lesiones viejas deja de molestar', '"crónicas":${jsonEncode([for (final x in f.chronicInjuries) '${x.location.name} ${x.severity.name}'])}'.length < RegExp(r'"crónicas":\[[^\]]*\]').firstMatch(antes)!.group(0)!.length, 'sigues con las mismas lesiones');
+  pide(RegExp('[Pp]agas \\S+ al mes|Le pagas \\S+ al mes|Cobra \\S+ al mes|Son \\S+ al mes|Cobras \\S+ al mes'), m.consecuencias.pagos.isNotEmpty || m.vida.manutencion > 0 || m.activeSponsors.isNotEmpty, 'no hay ningún pago al mes');
+  pide('se queda sin trabajo', m.casa.estan.any((c) => c.oficio == Oficio.buscando), 'sigue trabajando');
+  pide(RegExp('Un mes sin entrenar|Medio año sin entrenar|Doce días|Dieciséis días|Diez días sin|Cuarenta días sin'), m.parado != null, 'sigues entrenando');
   pide(RegExp('al mes'), m.consecuencias.toJson().isNotEmpty || m.activeSponsors.isNotEmpty, 'no se paga nada');
   return mal;
 }
@@ -594,6 +615,73 @@ void situar(Manager m, TipoDeHistoria t, int n) {
           ..wins = 9
           ..rank = 20;
       }
+    case TipoDeHistoria.medioHermano:
+      _conLosTuyos(m, Papel.padre, 60);
+    case TipoDeHistoria.laCasaDelPueblo:
+      m.money = 900000;
+    case TipoDeHistoria.unaCamaDeMas:
+      m.vida
+        ..hijos = 0
+        ..nacimientos.clear()
+        ..meses = 24;
+      m.casa.todos.removeWhere((c) => c.papel == Papel.hijo);
+    case TipoDeHistoria.tuMadreYEl || TipoDeHistoria.elQueSeFue:
+      _conLosTuyos(m, Papel.madre, 55);
+      m.casa.todos.removeWhere((c) => c.papel == Papel.padre);
+    case TipoDeHistoria.elCorazon || TipoDeHistoria.cierraLaFabrica:
+      _conLosTuyos(m, Papel.madre, 55, oficio: Oficio.tienda);
+    case TipoDeHistoria.novecientosKm:
+      _conLosTuyos(m, Papel.amigo, 27);
+      if (n.isEven) pelea(rivalDe(m, 5), 20);
+    case TipoDeHistoria.suPaciente:
+      _conLosTuyos(m, Papel.madre, 52, oficio: Oficio.hospital);
+      pelea(rivalDe(m, 5), 9);
+    case TipoDeHistoria.unPlatoMas:
+      f.age = 27;
+      for (int i = 0; i < 6; i++) {
+        final Fighter x = rivalDe(m, 2 + i);
+        x
+          ..age = 27
+          ..weightClass = f.weightClass;
+        if (x.rank == 0) x.rank = 5;
+      }
+    case TipoDeHistoria.seQuemaSuGimnasio:
+      for (int i = 0; i < 6; i++) {
+        rivalDe(m, 2 + i).weightClass = f.weightClass;
+      }
+    case TipoDeHistoria.deLuto || TipoDeHistoria.laLibreta:
+      pelea(rivalDe(m, 4 + n % 3), 9);
+    case TipoDeHistoria.quinceDias:
+      m.money = 200000;
+      for (final c in m.equipo) {
+        c.pais = 'Brasil';
+      }
+    case TipoDeHistoria.suHijoNoSirve:
+      m.year = max(m.year, m.entrenadorPrincipal!.nacio + 50);
+    case TipoDeHistoria.desdeUnaCama:
+      m.agentContract = AgentContract(agent: availableAgents[1 + n % 3], monthsRemaining: 20, monthsTotal: 24);
+    case TipoDeHistoria.loVioEnTuVideo:
+      f.history.insert(0, ayer('W', 'SUB'));
+    case TipoDeHistoria.elAdelanto:
+      m.fightsLeftOnContract = 2;
+    case TipoDeHistoria.diezCentimetros:
+      m.money = 20000;
+    case TipoDeHistoria.elDesmayo || TipoDeHistoria.laCicatriz || TipoDeHistoria.tuDoble || TipoDeHistoria.laFactura ||
+          TipoDeHistoria.videoSiete || TipoDeHistoria.laEspalda || TipoDeHistoria.laPlaza:
+      hazloHaceAnos(m, t, meses: 96, quien: t == TipoDeHistoria.tuDoble ? 1 + n % 2 : 1 + n % 3);
+      if (n.isEven) f.chronicInjuries.add(ChronicInjury(InjuryLocation.rodilla, InjurySeverity.values[n % 3]));
+      if (t == TipoDeHistoria.elDesmayo && n % 3 == 0) pelea(rivalDe(m, 5), 20);
+      if (t == TipoDeHistoria.laFactura) {
+        m.injuredWeeks = 12;
+        if (n % 3 != 2) m.pagarCadaMes(kSeguroMedico, -300, 100);
+      }
+      for (int i = 0; i < 8; i++) {
+        rivalDe(m, 1 + i)
+          ..age = 24
+          ..winStreak = 2
+          ..weightClass = f.weightClass
+          ..setAll(f.mediaGeneral);
+      }
     case TipoDeHistoria.seInunda:
       break;
     default:
@@ -601,13 +689,25 @@ void situar(Manager m, TipoDeHistoria t, int n) {
   }
 }
 
+/// Uno de los tuyos de [papel] y de [edad] años, en lugar del que hubiera.
+void _conLosTuyos(Manager m, Papel papel, int edad, {Oficio oficio = Oficio.obra}) => m.casa.todos
+  ..removeWhere((c) => c.papel == papel)
+  ..add(Cercano(clave: 'cerca.${papel.name}', nombre: papel == Papel.madre ? 'Rosa' : 'Julián', papel: papel, nacio: m.year - edad, oficio: oficio, semilla: 7, salud: 80, cerca: 60));
+
 /// Una pelea vuestra de hace cinco años.
 void deEntonces(Manager m, Fighter x, String como, {bool gano = true}) => m.recordar(TipoDeHecho.pelea,
     quien: gano ? [m.tuId, x] : [x, m.tuId], org: m.currentLeague?.acronym ?? '', peso: x.weightClass, ano: m.year - 5, mes: m.month, importancia: 4, datos: {'m': como});
 
 /// Como si años atrás hubieras decidido lo que abre [t].
-void hazloHaceAnos(Manager m, TipoDeHistoria t, {int meses = 60}) {
-  final (String que, int quien) = switch (t) {
+void hazloHaceAnos(Manager m, TipoDeHistoria t, {int meses = 60, int quien = 0}) {
+  final (String que, int deQuien) = switch (t) {
+    TipoDeHistoria.elDesmayo => ('corazon', 0),
+    TipoDeHistoria.laCicatriz => ('brazo', 0),
+    TipoDeHistoria.tuDoble => ('escaneado', quien),
+    TipoDeHistoria.laFactura => ('seguro', quien),
+    TipoDeHistoria.videoSiete => ('curso', 0),
+    TipoDeHistoria.laEspalda => ('tatuaje', 0),
+    TipoDeHistoria.laPlaza => ('riada', 0),
     TipoDeHistoria.elVideoDelPasillo => ('sobre', 0),
     TipoDeHistoria.otroSobre => ('denuncia', 0),
     TipoDeHistoria.elQueEchaste => ('echado', m.idDe(rivalDe(m, 4))),
@@ -620,7 +720,7 @@ void hazloHaceAnos(Manager m, TipoDeHistoria t, {int meses = 60}) {
     TipoDeHistoria.laCartaAbierta => ('carta', 0),
     _ => ('fuera', 0),
   };
-  m.consecuencias.huellas[que] = (m.mesDeHoy - meses, quien);
+  m.consecuencias.huellas[que] = (m.mesDeHoy - meses, deQuien);
   if (que == 'portazo') {
     final g = availableGyms.firstWhere((g) => g.clave != m.currentGym?.clave && m.puedeCerrar(g) && !m.consecuencias.cerrados.contains(g.clave));
     m.consecuencias.deQue['portazo'] = g.clave;

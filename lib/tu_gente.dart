@@ -93,6 +93,26 @@ extension LosTuyosEnLaPartida on Manager {
     }
   }
 
+  /// Un niño de acogida que se queda: es tu hijo desde hoy, con su nombre. Solo
+  /// si no hay más: los hijos van en el orden en que nacieron.
+  void adoptar(String nombre, int edad) {
+    if (vida.hijos > 0 || vida.nacimientos.isNotEmpty) return;
+    vida
+      ..hijos = 1
+      ..nacimientos = [year - edad];
+    casa.todos.add(Cercano(
+      clave: 'hijo.0',
+      nombre: nombre,
+      papel: Papel.hijo,
+      nacio: year - edad,
+      oficio: Oficio.estudia,
+      semilla: 1 + azarDeHistorias.nextInt(1 << 30),
+      cerca: 70,
+      salud: 99,
+    ));
+    ponerHito(TipoHito.vida, 'Adoptas a $nombre');
+  }
+
   /// Cómo es uno de los tuyos.
   Personalidad comoEsEl(Cercano c) => personalidad(idDeCercano(c));
 
@@ -271,6 +291,12 @@ extension LosTuyosEnLaPartida on Manager {
   void pagarPor(Cercano c, String concepto, int alMes, int meses) {
     c.cosas.add('pago ' + concepto); // ignore: prefer_interpolation_to_compose_strings
     pagarCadaMes(concepto, -alMes, meses);
+  }
+
+  /// Se acaba lo que pagabas por [c] cada mes.
+  void dejarDePagarPor(Cercano c, String concepto) {
+    c.cosas.remove('pago ' + concepto); // ignore: prefer_interpolation_to_compose_strings
+    dejarDePagar(concepto);
   }
 
   void seVa(Cercano c) {

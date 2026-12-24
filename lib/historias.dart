@@ -294,7 +294,46 @@ enum TipoDeHistoria {
   elQueSale.oficio(cada: kUnaVez),
   tuExYTuCompanero.oficio(cada: kUnaVez),
   soloUnaBeca.oficio(cada: kUnaVez),
-  laFiesta.oficio(cada: kUnaVez);
+  laFiesta.oficio(cada: kUnaVez),
+
+  // Las que se pagan mucho después (lib/historias_a_la_larga.dart).
+  medioHermano(cada: kUnaVez),
+  laCasaDelPueblo(cada: kUnaVez),
+  unaCamaDeMas(cada: kUnaVez),
+  elCorazon(soloPeleando: true, cada: kUnaVez),
+  tuMadreYEl(soloPeleando: true, cada: kUnaVez),
+  noOye(cada: kUnaVez),
+  elQueSeFue(cada: kUnaVez),
+  novecientosKm(cada: kUnaVez),
+  cierraLaFabrica(cada: kUnaVez),
+  suPaciente(soloPeleando: true, cada: kUnaVez),
+  unPlatoMas(soloPeleando: true, cada: kUnaVez),
+  laJaulaRota.oficio(cada: kUnaVez),
+  elBrazo.oficio(cada: kUnaVez),
+  doscientasCamaras.oficio(cada: kUnaVez),
+  elSeguro.oficio(cada: kUnaVez),
+  doceVideos.oficio(cada: kUnaVez),
+  seQuemaSuGimnasio.oficio(cada: kUnaVez),
+  noDuermes.oficio(cada: kUnaVez),
+  laRiada.oficio(cada: kUnaVez),
+  deLuto.oficio(cada: kUnaVez),
+  laLibreta.oficio(cada: kUnaVez),
+  sinFotos.oficio(cada: kUnaVez),
+  quinceDias.oficio(cada: kUnaVez),
+  suHijoNoSirve.oficio(cada: kUnaVez),
+  desdeUnaCama.oficio(cada: kUnaVez),
+  laServilleta.oficio(cada: kUnaVez),
+  loVioEnTuVideo.oficio(cada: kUnaVez),
+  elAdelanto.oficio(cada: kUnaVez),
+  diezCentimetros.oficio(cada: kUnaVez),
+  // Y las que solo salen por una de esas, años después.
+  elDesmayo.oficio(cada: kUnaVez),
+  laCicatriz.oficio(cada: kUnaVez),
+  tuDoble.oficio(cada: kUnaVez),
+  laFactura.oficio(cada: kUnaVez),
+  videoSiete.oficio(cada: kUnaVez),
+  laEspalda.oficio(cada: kUnaVez),
+  laPlaza.oficio(cada: kUnaVez);
 
   const TipoDeHistoria({this.soloPeleando = false, this.cada = 0}) : delOficio = false;
   const TipoDeHistoria.oficio({required this.cada})
@@ -308,10 +347,18 @@ enum TipoDeHistoria {
   bool get unaVez => cada == kUnaVez;
 
   /// Las de lib/historias_del_oficio.dart, también las de casa.
-  bool get nueva => index >= TipoDeHistoria.cierraTuGimnasio.index && !deLaVida;
+  bool get nueva => index >= TipoDeHistoria.cierraTuGimnasio.index && !_deDespues;
 
   /// Las de lib/historias_de_la_vida.dart.
-  bool get deLaVida => index >= TipoDeHistoria.laCustodia.index;
+  bool get deLaVida => _deDespues && !aLaLarga;
+
+  /// Las de lib/historias_a_la_larga.dart, y las siete que salen años después
+  /// por lo que decidiste en una de ellas.
+  bool get aLaLarga => index >= TipoDeHistoria.medioHermano.index;
+  bool get vuelveALaLarga => index >= TipoDeHistoria.elDesmayo.index;
+
+  /// Las que vinieron después de las del oficio y la carrera: con su archivo.
+  bool get _deDespues => index >= TipoDeHistoria.laCustodia.index;
 
   /// Se llevan tus noches: solo cabe una a la vez.
   bool get ocupaTusNoches => const {directos, contratoFijo, clasesDeNoche, estudios}.contains(this);
@@ -326,6 +373,7 @@ enum TipoDeHistoria {
         elDeLaVelocidad, cambiarDeEstilo, noSubeMas, demasiadosGolpes, experimento, otroSobre, seleccionDeLucha,
         sinSuelo, laMemoria, alumnoDeAlli, soloUnHueco, elCuaderno, subeATuPeso, laCarta,
         elVendaje, elPanico, laRetina, elQueSale, tuExYTuCompanero,
+        elBrazo, doceVideos, seQuemaSuGimnasio, noDuermes, quinceDias, suHijoNoSirve, elDesmayo,
       }.contains(this);
 
   /// Si uno de los dos ya no entrena allí, no hay segunda parte.
@@ -335,13 +383,13 @@ enum TipoDeHistoria {
       }.contains(this);
 
   /// Las de lib/historias_del_camino.dart.
-  bool get delCamino => index >= TipoDeHistoria.dosVoces.index && !deLaCarrera && !deLaVida;
+  bool get delCamino => index >= TipoDeHistoria.dosVoces.index && !deLaCarrera && !_deDespues;
 
   /// Las de lib/historias_de_la_carrera.dart.
-  bool get deLaCarrera => index >= TipoDeHistoria.entrenadorDuro.index && !deLaVida;
+  bool get deLaCarrera => index >= TipoDeHistoria.entrenadorDuro.index && !_deDespues;
 
   /// Solo sale por algo que decidiste hace años.
-  bool get vuelve => index >= TipoDeHistoria.elVideoDelPasillo.index && !deLaVida;
+  bool get vuelve => index >= TipoDeHistoria.elVideoDelPasillo.index && !_deDespues;
   bool get conTuEntrenador =>
       const {seJubila, elMaestro, ultimoTren, experimento, escandaloDelEntrenador}.contains(this);
   bool get conTuRival => const {conTuFamilia, noGanes}.contains(this);
@@ -381,14 +429,16 @@ enum TipoDeHistoria {
 
   /// Solo encaja un rato: si no sale ahora, ya no sale.
   bool get deAhora => const {trasElKo, favor, despedida, charla, pacto, revancha, prometeme, nadieLoVeLimpio, amigoCampeon, seVaConTuPlan, laBoda, victoriaDiscutida, crisis, teEchan, noMira, contratoFijo,
-        primerKo, teHacesViral, tituloRoto, justoAntes, conTuFamilia, noGanes, elJovenAspira, tocaste, elVendaje, elPanico, laPromesa, laCuneta, tuPadreEnLaEsquina, enLaOtraEsquina, reposo, elEmbargo, laCustodia, seJubila, laDeTuVida, unAnoFuera, sinSuelo, elQueEchaste, laCarta, laMania, vuelvePorTi}.contains(this);
+        primerKo, teHacesViral, tituloRoto, justoAntes, conTuFamilia, noGanes, elJovenAspira, tocaste, elVendaje, elPanico, laPromesa, laCuneta, tuPadreEnLaEsquina, enLaOtraEsquina, reposo, elEmbargo, laCustodia, seJubila, laDeTuVida, unAnoFuera, sinSuelo, elQueEchaste, laCarta, laMania, vuelvePorTi,
+        suPaciente, deLuto, laLibreta, laFactura}.contains(this);
 
   /// Piden un momento que muchas carreras no tienen, o tienen una vez (aspirar al
   /// título con una rodilla rota, que llame la grande): cuando toca, van delante.
-  bool get deUnMomento => vuelve || const {
+  bool get deUnMomento => vuelve || vuelveALaLarga || const {
         tituloRoto, elJovenAspira, primerKo, contratoDeTuVida, otroContinente, ultimoTren, elInvicto, laDeTuVida, sinGanas, loCronico,
         reposo, elEmbargo, losPapeles, sinNomina, seMudaCon, elOtro, vivirContigo, laExEnferma, dejaElInstituto, tuExYTuCompanero, //
         alLimite, demasiadosGolpes, laCarta, elMote, subeATuPeso, //
+        unaCamaDeMas, tuMadreYEl, elQueSeFue, suPaciente, desdeUnaCama, deLuto, laLibreta, noOye, //
       }.contains(this);
 
   bool get reencuentro => this == viejoRival || this == viejoCompanero;

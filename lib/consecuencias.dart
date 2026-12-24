@@ -46,6 +46,9 @@ const List<String> kRachasDelGimnasio = [
 ];
 
 /// Algo que pagas (o cobras, si es positivo) cada mes durante un tiempo.
+/// El seguro que firmaste (lib/historias_a_la_larga.dart).
+const String kSeguroMedico = 'Tu seguro médico';
+
 class PagoAlMes {
   final String concepto;
   final int alMes;
@@ -653,6 +656,8 @@ extension LoQueDejaCadaDecision on Manager {
   /// Cada mes, en todos los oficios.
   void mesDeLasConsecuencias() {
     final c = consecuencias;
+    // El seguro es de quien pelea: al dejarlo, se acaba.
+    if (!peleasTu) dejarDePagar(kSeguroMedico);
     for (final p in c.pagos.toList()) {
       apuntar(p.concepto, p.alMes);
       if (--p.meses <= 0) c.pagos.remove(p);

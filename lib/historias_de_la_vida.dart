@@ -74,6 +74,7 @@ extension EscenasDeLaVida on Manager {
         return vida.bebeEnCamino < 2 ? null : deCasa((c) => c.papel == Papel.pareja);
       case TipoDeHistoria.noLlega:
         if (vida.hijos > 0 || vida.bebeEnCamino > 0 || vida.estado.index < EstadoSentimental.pareja.index || vida.meses < 10) return null;
+        if (historias.abiertas.any((h) => h.tipo == TipoDeHistoria.unaCamaDeMas)) return null;
         return deCasa((c) => c.papel == Papel.pareja && c.edad(year) <= 43);
       case TipoDeHistoria.mensajes:
         return fans < 20000 || currentLeague == null ? null : deCasa((c) => c.papel == Papel.pareja);

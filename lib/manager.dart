@@ -16351,6 +16351,8 @@ Manager({
         );
       case EstadoSentimental.casado:
         if (v.bebeEnCamino > 0 || v.hijos >= 3) return null;
+        // Con un niño de acogida en casa, antes se decide lo suyo.
+        if (historias.abiertas.any((h) => h.tipo == TipoDeHistoria.unaCamaDeMas)) return null;
         asegurarLosTuyos();
         if ((casa.porClave('pareja.${v.pareja}')?.edad(year) ?? 30) > 43) return null;
         // El siguiente ya no pilla por sorpresa: se habla.

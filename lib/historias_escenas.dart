@@ -14,6 +14,7 @@ import 'dart:math';
 
 import 'archivo.dart';
 import 'cercanos.dart';
+import 'cercanos_nombres.dart' show nombresDeCasa;
 import 'consecuencias.dart';
 import 'gym.dart';
 import 'peso.dart' show categoriaVecina;
@@ -29,7 +30,7 @@ import 'separacion.dart';
 import 'tu_gente.dart';
 import 'vivir_del_deporte.dart';
 import 'realismo_config.dart' show Sistema;
-import 'vida.dart' show Custodia, EstadoSentimental, Regimen, kConfianzaDeSiempre;
+import 'vida.dart' show Custodia, EstadoSentimental, Regimen, kConfianzaDeSiempre, kNombresDeHijo;
 import 'caracter.dart';
 import 'fighter.dart';
 import 'historias.dart';
@@ -57,6 +58,7 @@ part 'historias_que_vuelven.dart';
 part 'historias_de_metas.dart';
 part 'historias_con_nombre.dart';
 part 'historias_de_la_vida.dart';
+part 'historias_a_la_larga.dart';
 
 /// Lo que se espera a que el otro pelee, en avances: después, la historia se
 /// cierra sola (90 son seis meses).
@@ -70,6 +72,8 @@ const Set<TipoDeHistoria> kHistoriasDeCualquiera = {
   TipoDeHistoria.laCustodia, TipoDeHistoria.losPapeles, TipoDeHistoria.sinNomina, TipoDeHistoria.seMudaCon, TipoDeHistoria.elOtro, TipoDeHistoria.elEmbargo, TipoDeHistoria.vivirContigo,
   TipoDeHistoria.laExEnferma, TipoDeHistoria.donante, TipoDeHistoria.elSobrino, TipoDeHistoria.noLlega, TipoDeHistoria.dejaElInstituto, TipoDeHistoria.entranEnCasa,
   TipoDeHistoria.elLibro, TipoDeHistoria.losInsultos, TipoDeHistoria.tuCaraFalsa,
+  TipoDeHistoria.medioHermano, TipoDeHistoria.laCasaDelPueblo, TipoDeHistoria.unaCamaDeMas, TipoDeHistoria.noOye, TipoDeHistoria.elQueSeFue,
+  TipoDeHistoria.novecientosKm, TipoDeHistoria.cierraLaFabrica,
 };
 
 extension EscenasDeHistoria on Manager {
@@ -94,6 +98,7 @@ extension EscenasDeHistoria on Manager {
     if (t.soloPeleando && (!peleasTu || !isProfessional)) return null;
     if (viveDeOtroDeporte && !kHistoriasDeCualquiera.contains(t)) return null;
     if (!cabeHoy(t) || (t.ocupaTusNoches && historias.abiertas.any((h) => h.tipo.ocupaTusNoches))) return null;
+    if (t.aLaLarga) return _candidatoALaLarga(t);
     if (t.deLaVida) return _candidatoDeLaVida(t);
     if (t.deLaCarrera) return _candidatoDeLaCarrera(t);
     if (t.nueva) return _candidatoDelOficio(t);
@@ -254,6 +259,7 @@ extension EscenasDeHistoria on Manager {
   /// (entonces la historia queda cerrada).
   RandomEvent? escenaDe(Historia h, String el, Hecho origen) {
     if (h.tipo.soloPeleando && !peleasTu) return _cerrar(h);
+    if (h.tipo.aLaLarga) return _escenaALaLarga(h, el);
     if (h.tipo.deLaVida) return _escenaDeLaVida(h, el);
     if (h.tipo.deLaCarrera) return _escenaDeLaCarrera(h, el);
     if (h.tipo.delCamino) return _escenaDelCamino(h, el);
