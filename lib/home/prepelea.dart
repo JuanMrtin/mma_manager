@@ -189,6 +189,15 @@ extension _Prepelea on _HomeScreenState {
               ),
             ]),
           ],
+          if (atleta == null)
+            for (final String x in m.loQueSeLeVe(rival)) ...[
+              const SizedBox(height: 8),
+              Row(children: [
+                const Icon(Icons.healing, size: 16, color: AppColors.success),
+                const SizedBox(width: 8),
+                Expanded(child: Tx(x, style: AppTheme.body(size: 12.5, color: AppColors.silver))),
+              ]),
+            ],
         ]),
       ),
       ..._vuestraHistoria(vivo),
@@ -411,6 +420,7 @@ extension _Prepelea on _HomeScreenState {
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
           child: _lineaDeLaNoche(),
         )),
+      if (!s.boxeo && !s.isKotsFight) ?_tarjetaDelArbitro(s),
       if (m.calorDeLaPelea >= 30)
         OctaCard(
           key: const Key('lineaNemesis'),
@@ -496,6 +506,64 @@ extension _Prepelea on _HomeScreenState {
         ),
       ],
     ];
+  }
+
+  /// Quién arbitra, cómo es y lo que hay entre vosotros (lib/arbitros.dart).
+  Widget? _tarjetaDelArbitro(ScheduledFight s) {
+    final m = widget.manager;
+    final Referee? r = m.assignedReferee;
+    if (r == null) return null;
+    final String historia = m.historiaConArbitro(r);
+    final bool mal = m.loQueTeVigila > 0;
+    return OctaCard(
+      key: const Key('tarjetaArbitro'),
+      border: mal ? AppColors.warning.withValues(alpha: 0.6) : null,
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Icon(Icons.sports, size: 20, color: mal ? AppColors.warning : AppTheme.skin.ink),
+          const SizedBox(width: 10),
+          Expanded(child: Tx(r.name, style: AppTheme.body(size: 14, weight: FontWeight.w700))),
+          TagChip(estiloDelArbitro(r.style).toUpperCase(), color: AppColors.chalk),
+        ]),
+        const SizedBox(height: 6),
+        Tx(r.description, style: AppTheme.body(size: 12.5, color: AppColors.silver, height: 1.35)),
+        if (historia.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Tx(historia, style: AppTheme.body(size: 12.5, color: mal ? AppColors.warning : AppColors.silver, height: 1.35)),
+        ],
+        if (m.puedesPedirOtroArbitro) ...[
+          const SizedBox(height: 8),
+          GhostButton(
+            key: const Key('pedirOtroArbitro'),
+            label: 'Pedir otro árbitro',
+            height: 38,
+            onPressed: () async {
+              final bool? si = await showDialog<bool>(
+                context: context,
+                builder: (ctx) => AlertDialog(
+                  title: const Tx('Pedir otro árbitro'),
+                  content: const Tx('La comisión casi nunca lo cambia, y quien arbitre se entera de que lo has pedido.'),
+                  actions: [
+                    BotonesDeDialogo(
+                      si: 'Pedirlo',
+                      no: 'Dejarlo así',
+                      alSi: () => Navigator.of(ctx).pop(true),
+                      alNo: () => Navigator.of(ctx).pop(false),
+                    ),
+                  ],
+                ),
+              );
+              if (si != true || !mounted) return;
+              final r = m.pedirOtroArbitro();
+              _recarga(() {});
+              _autoSave();
+              _avisarArriba(r.dice);
+            },
+          ),
+        ],
+      ]),
+    );
   }
 
   /// La entrada al centro desde el campamento. Plegada enseñaba cómo llegarías;

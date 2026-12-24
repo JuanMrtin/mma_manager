@@ -24,6 +24,7 @@ extension _Resultado on _HomeScreenState {
     int? tironAntes,
     int tironAhora = 0,
     int taquilla = 0,
+    List<Carta> cartas = const [],
     required String registro,
   }) {
     return showDialog<void>(
@@ -50,6 +51,8 @@ extension _Resultado on _HomeScreenState {
           tironAntes: tironAntes,
           tironAhora: tironAhora,
           taquilla: taquilla,
+          cartas: cartas,
+          manager: widget.manager,
           registro: registro,
         ),
       ),
@@ -79,6 +82,8 @@ class _SecuenciaResultado extends StatefulWidget {
   final int? tironAntes;
   final int tironAhora;
   final int taquilla;
+  final List<Carta> cartas;
+  final Manager manager;
   final String registro;
 
   const _SecuenciaResultado({
@@ -99,6 +104,8 @@ class _SecuenciaResultado extends StatefulWidget {
     required this.tironAntes,
     required this.tironAhora,
     required this.taquilla,
+    required this.cartas,
+    required this.manager,
     required this.registro,
   });
 
@@ -139,6 +146,8 @@ class _SecuenciaResultadoState extends State<_SecuenciaResultado> {
         tironAntes: widget.tironAntes,
         tironAhora: widget.tironAhora,
         taquilla: widget.taquilla,
+        cartas: widget.cartas,
+        manager: widget.manager,
         registro: widget.registro,
       ),
     );
@@ -174,6 +183,8 @@ class _PantallaResultado extends StatefulWidget {
   final int? tironAntes;
   final int tironAhora;
   final int taquilla;
+  final List<Carta> cartas;
+  final Manager manager;
 
   /// El micrófono tras ganar (lib/entrevista.dart), o null.
   final ({String? rival, String Function(OpcionEntrevista) responder})? entrevista;
@@ -199,6 +210,8 @@ class _PantallaResultado extends StatefulWidget {
     required this.tironAntes,
     required this.tironAhora,
     required this.taquilla,
+    required this.cartas,
+    required this.manager,
     required this.registro,
   });
 
@@ -419,6 +432,7 @@ class _PantallaResultadoState extends State<_PantallaResultado> {
         TarjetaDePuntos(_analisis, key: const Key('positivosNegativos')),
       ],
       if (w.actuacion != null && !sinResultado) _actuacion(w.actuacion!),
+      if (w.cartas.isNotEmpty) CartasGanadas(manager: w.manager, cartas: w.cartas),
       if (w.entrevista != null && ganaste)
         _EntrevistaEnLaJaula(rival: w.entrevista!.rival, responder: w.entrevista!.responder),
       // Siempre que haya resultado: un KO rápido también tiene su momento.

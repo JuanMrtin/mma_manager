@@ -9,6 +9,10 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/azar.dart';
+import 'package:mma_manager/cartas.dart';
+import 'package:mma_manager/esquina.dart';
+import 'package:mma_manager/vestuario.dart';
+import 'package:mma_manager/cuerpo_de_la_partida.dart';
 import 'package:mma_manager/despues.dart';
 import 'package:mma_manager/fight_engine.dart';
 import 'package:mma_manager/manager.dart';
@@ -103,7 +107,8 @@ Future<void> _carrera(String cual, int semilla, int anos, Map<String, (int, Stri
       print('== $cual $semilla: ${m.year}');
       return;
     }
-    final idas = <String>[];
+    final idas = <String>[], niveles = <String, int>{};
+    int fallados = 0, escenas = 0;
     final int fin = m.year + anos;
     String liga = m.currentLeague?.acronym ?? '';
     int peorSin = 0, sin = 0;
@@ -184,15 +189,38 @@ Future<void> _carrera(String cual, int semilla, int anos, Map<String, (int, Stri
           final rival = sf.opponent;
           f.resetFightStatus();
           rival.resetFightStatus();
+          // El vestuario, el árbitro y las cartas (lib/vestuario.dart, arbitros, cartas).
+          m.entrarEnElVestuario();
+          final estudio = m.estudioDelRival();
+          niveles.update(estudio.nivel.name, (n) => n + 1, ifAbsent: () => 1);
+          if (!estudio.acierta) fallados++;
+          texto('vestuario', '${m.charlaDelVestuario.$2} ${m.loQueSeOye} ${[for (final d in estudio.notas) d.texto]}');
+          if (m.escenaDelVestuario case final EscenaDeVestuario x?) {
+            escenas++;
+            texto('vestuario', '${x.titulo}. ${x.texto}');
+            texto('vestuario', m.hacerEnElVestuario(r.nextInt(x.opciones.length)));
+          }
+          final salida = r.nextBool() ? estudio.sugiere : (tactica: Tactic.balanced, consejo: ConsejoDeEsquina.ajuste);
+          m.salirDelVestuario(estudio, salida);
+          final int rangoRival = rival.rank;
+          final bool titulo = m.esPeleaPorTitulo(rival), eraCampeon = f.rank == 0;
           final motor = FightEngine()..maxRounds = m.asaltosDe(rival);
           while (!motor.isFinished) {
             motor.playNextMinute(f, motor.decidirTactica(f, rival, esLadoA: true), rival, motor.decidirTactica(rival, f, esLadoA: false),
                 cornerA: m.currentCorner, referee: m.assignedReferee);
           }
+          for (final t in m.dejarCicatrices(motor, f, rival)) {
+            texto('marca', t);
+          }
           m.resolveProfessionalFight(
               opponent: rival, playerWon: motor.wonBy(f), isDraw: motor.isDraw, winMethod: motor.winMethod, round: motor.asaltoFinal,
               finalPurse: sf.basePurse, originalContractSize: m.contractSize, detalle: motor.resumenOficial,
               decisionPolemica: motor.decisionPolemica, bono: motor.bonoDeLaNoche(f));
+          if (m.currentLeague != null && !m.isRetired) {
+            m.cartasDeLaPelea(motor, rival,
+                gano: motor.wonBy(f) && !motor.isDraw, rangoRival: rangoRival, titulo: titulo,
+                ganoElCinturon: titulo && !eraCampeon && f.rank == 0, defendio: titulo && eraCampeon && f.rank == 0);
+          }
           m.scheduledFight = null;
         }
       } else {
@@ -200,6 +228,7 @@ Future<void> _carrera(String cual, int semilla, int anos, Map<String, (int, Stri
         peorSin = max(peorSin, sin);
       }
       if (m.isRetired) break;
+      if (m.haySobre) m.abrirElSobre();
       final claves = m.selectedTrainSkills.toList();
       m.money = max(m.money, 20000);
       m.fatigue > 55 || m.injuredWeeks > 0 || claves.isEmpty ? m.restFromHome() : m.trainFromHome(claves);
@@ -207,4 +236,10 @@ Future<void> _carrera(String cual, int semilla, int anos, Map<String, (int, Stri
     }
     print('== $cual $semilla: ${m.year}, ${m.currentFighter.age} años, ${m.currentFighter.recordString}, cinturones ${m.currentFighter.titleWins}, peor espera ${peorSin * 2} días');
     print('   $idas');
+    final Map<String, int> cartas = {};
+    for (final c in m.cartas.todas) {
+      cartas.update(c.motivo.name, (n) => n + 1, ifAbsent: () => 1);
+    }
+    print('   cartas ${m.cartas.todas.length} $cartas; colecciones ${[for (final e in m.colecciones) '${e.cual.name} ${e.llevas}/${e.hacen}']}');
+    print('   vestuario $niveles, consejos equivocados $fallados, escenas $escenas; marcas ${m.currentFighter.cicatrices?.length ?? 0}');
 }

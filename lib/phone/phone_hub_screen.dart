@@ -657,7 +657,7 @@ const List<(String, List<String>)> kGruposDeApps = [
   // Ocho como mucho: lo del día a día se ve entero en la primera página.
   ('Cada día', ['mensajes', 'buzon', 'agenda', 'mi-vida', 'agente', 'promotora', 'esquina', 'clinica', 'video']),
   ('Fuera de la jaula', ['imagen', 'tuGimnasio', 'despacho', 'contactos', 'laMesa', 'cuentas', 'equipo', 'negocios', 'patrimonio', 'deportes']),
-  ('Ver y consultar', ['tubo', 'guia', 'logros', 'vitrina', 'archivo', 'vestuario']),
+  ('Ver y consultar', ['tubo', 'cartas', 'guia', 'logros', 'vitrina', 'archivo', 'vestuario']),
 ];
 
 /// Una fila de apps; la primera de su grupo lleva el título encima.

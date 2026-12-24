@@ -7979,3 +7979,28 @@ representantes, afición, bolsillo, oficios, retirada, mesa, noche de pelea) y d
 - **Trampa:** parones de pintado de 300-500 ms repartidos por cualquier pantalla. Son del PC: compilada y medida ese mismo día, la versión
   del día anterior daba los mismos.
 - **Los botones de anuncio** escuchan al tutorial: uno construido con el pase de un oficio abierto salía vacío y no volvía al acabarlo.
+
+## El cuerpo, los árbitros, el vestuario, la última pelea y las cartas (24-12-2026)
+
+Petición del dueño: las cinco, optimizadas al máximo.
+
+- **Cicatrices:** ceja, nariz, pómulo, frente, oreja, diente, mano, pie, rodilla y hombro, de cero a tres. Se operan la ceja y la nariz.
+- **Árbitros:** antes el árbitro de una pelea no se guardaba y al abrir la partida salía otro. El estricto quita el punto a la primera.
+- **Vestuario:** el consejo acierta según la calidad del equipo (0-100). Lo que se hace mueve la forma de la noche entre -1,2 y +3,5 puntos
+  y los nervios entre 0,75 y 1,3 veces: se nota, no decide.
+- **La última pelea:** cumplir la palabra suma al recuerdo; volver enseguida, resta.
+- **Cartas:** serie de 18 al año (1 histórica, 4 de oro, 5 de plata, 8 comunes); sobre gratis de tres al mes con 70/23/6/1; tope de 500
+  distintas. Las colecciones pagan entre $3.000 y $15.000.
+- **Las caras de las cartas** se dibujan una vez, una por fotograma como mucho, y se guardan (`CaraGuardada`, 90 como mucho).
+
+## «Media vida entrenando sin pelear» (24-12-2026)
+
+Reseña de una estrella en Google Play (versión 1.0.4). Era verdad, y llevaba ahí desde antes. Dos callejones sin salida:
+
+- **Libre y sin nadie:** la promotora que te corta pide ganar dos o tres seguidas en otra parte para volver a llamarte, y las demás piden
+  nivel, reputación o victorias que ya no tenías. Un 0-4 cortado de la AFL no recibía ni una oferta en 400 días, ni en ninguno. Ahora, a los
+  dos meses (`kAvancesHastaLaUltimaPuerta`), una de las pequeñas da dos peleas; a quien ya fue alguien, una con nombre (`_laUltimaPuerta`).
+- **Con contrato y una deuda de entre $1.000 y $5.000:** no se programaban peleas y el rescate no salta hasta los $5.000. Ahora tardan más
+  (`kAvancesConDeudas`, dos meses y medio), pero llegan. Lo dice el Inicio.
+- También: un contrato sin peleas y sin renovar te deja libre a los dos meses, y lo que llevas esperando se guarda con la partida.
+- `test/nunca_sin_pelear_test.dart`: diez casos límite. **Quien gana no cae nunca aquí:** por eso no salía jugando ni en los simuladores.

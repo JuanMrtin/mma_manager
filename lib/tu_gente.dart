@@ -23,6 +23,7 @@ import 'random_events.dart' show Efecto;
 import 'realismo_config.dart';
 import 'reputaciones.dart';
 import 'tu_tiempo.dart';
+import 'ultima_pelea.dart';
 import 'vida.dart';
 
 /// Decisiones al mes, como mucho, según lo que quieras que te cuenten.
@@ -357,7 +358,7 @@ extension LosTuyosEnLaPartida on Manager {
     }
     final int aficion = comoTeVen.firstWhere((v) => v.mirada == Mirada.aficion).valor;
     final double gente = bien + mal == 0 ? 0 : (bien - mal) / (bien + mal) * min(30, (bien + mal) * 1.5);
-    return (50 + gente + (aficion - 50) * 0.4).round().clamp(0, 100);
+    return (50 + gente + (aficion - 50) * 0.4 + loQueDejaTuDespedida).round().clamp(0, 100);
   }
 
   List<Vista> get comoTeVen {

@@ -1,9 +1,12 @@
 import 'dart:math';
 import 'aspecto.dart';
 import 'azar.dart';
+import 'cicatrices.dart';
 import 'estadisticas.dart';
 
 import 'huevos.dart';
+
+export 'arbitros.dart' show Referee, RefereeStyle, availableReferees;
 
 // ========================================================================
 // --- ESTILO DE PELEA ---
@@ -101,21 +104,7 @@ class FightRecord {
 // ========================================================================
 // --- ÁRBITROS CON PERSONALIDAD ---
 // ========================================================================
-enum RefereeStyle { justiciero, permisivo, impaciente }
-
-class Referee {
-  String name;
-  RefereeStyle style;
-  String description;
-
-  Referee({required this.name, required this.style, required this.description});
-}
-
-final List<Referee> availableReferees = [
-  Referee(name: "Tony Brown", style: RefereeStyle.justiciero, description: "Para la pelea al primer signo de daño real."),
-  Referee(name: "Hank Marrero", style: RefereeStyle.permisivo, description: "Deja que los peleadores 'se recuperen' bajo el fuego."),
-  Referee(name: "Mark Goddens", style: RefereeStyle.impaciente, description: "Si el suelo no avanza en 30 segundos, los levanta."),
-];
+// En lib/arbitros.dart.
 
 // ========================================================================
 // --- ÁRBOL DE HABILIDADES PASIVAS (PERKS) ---
@@ -590,6 +579,10 @@ class Fighter {
   }
 
   List<FightRecord> history = [];
+
+  /// Lo que le han dejado las peleas en el cuerpo (lib/cicatrices.dart). Solo
+  /// se apunta a quien llevas tú; null en los demás.
+  List<Cicatriz>? cicatrices;
 
   // --- NUEVO: MORAL Y LÍMITES DE DAÑO ACUMULADO ---
   int morale = 100; // De 0 a 100. Si está baja, rinde peor en peleas.

@@ -5,6 +5,7 @@ import 'dart:math';
 
 import 'archivo.dart';
 import 'caracter.dart';
+import 'cartas.dart';
 import 'catalogo.dart';
 import 'tu_gente.dart';
 import 'equipo_tecnico.dart';
@@ -122,6 +123,7 @@ extension MemoriaDelMundo on Manager {
       detalle: detalleDelArchivo,
     );
     if (h == null) return null;
+    cartaDelHecho(h);
     for (final q in quien) {
       if (q is Fighter) _ficharle(q);
       if (q is int && q > 0 && !archivo.fichas.containsKey(q)) {

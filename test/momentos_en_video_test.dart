@@ -153,12 +153,17 @@ void main() {
     });
   }
 
-  testWidgets('en automático los vídeos se cierran solos y la pelea llega al final', (t) async {
+  // En la 41 el rival se lesiona y el juego pregunta (1 de cada 40 peleas).
+  for (final int? semilla in [null, 41]) {
+  testWidgets('en automático los vídeos se cierran solos y la pelea llega al final (${semilla ?? 'al azar'})', (t) async {
     FightScreen.videosDeMomentos = true;
     addTearDown(() => FightScreen.videosDeMomentos = false);
     t.view.physicalSize = const Size(360 * 3, 720 * 3);
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
+    sembrarAzar(semilla);
+    addTearDown(() => sembrarAzar(null));
+    bool preguntado = false;
     FightEngine? acabada;
     await t.pumpWidget(
       MaterialApp(
@@ -194,7 +199,17 @@ void main() {
     for (int i = 0; i < 600 && acabada == null; i++) {
       await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
       await t.pump(const Duration(milliseconds: 250));
+      // Lo único que para al automático: el rival se rompe y decides tú.
+      if (find.byKey(const Key('irAPorLaLesion')).evaluate().isNotEmpty) {
+        preguntado = true;
+        await t.tap(find.byKey(const Key('irAPorLaLesion')));
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 400));
+        await t.tap(find.text('AUTO'));
+        await t.pump();
+      }
     }
+    if (semilla != null) expect(preguntado, isTrue, reason: 'en esta pelea el rival se lesiona');
     expect(acabada?.isFinished, isTrue, reason: 'el automático no se queda parado en un vídeo');
     // El vídeo del final (un KO dura unos seis segundos) también se cierra solo.
     for (int k = 0; k < 40 && find.byKey(const Key('momentoEnVideo')).evaluate().isEmpty; k++) {
@@ -206,6 +221,7 @@ void main() {
     await t.pump(const Duration(milliseconds: 600));
     expect(find.byKey(const Key('momentoEnVideo')), findsNothing);
   });
+  }
 
   // El rival se rompe algo y solo lo has visto tú: en el descanso decides.
   for (final avisar in [true, false]) {

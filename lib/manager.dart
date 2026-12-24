@@ -55,6 +55,8 @@ import 'prensa.dart';
 import 'prospectos.dart';
 import 'cuerpo.dart';
 import 'campamento_de_elite.dart';
+import 'arbitros.dart';
+import 'cartas.dart';
 import 'consecuencias.dart';
 import 'comision.dart';
 import 'mente.dart';
@@ -101,6 +103,8 @@ import 'cartelera.dart';
 import 'cercanos.dart';
 import 'separacion.dart';
 import 'tu_gente.dart';
+import 'ultima_pelea.dart';
+import 'vestuario.dart';
 import 'momentos_de_deporte.dart';
 import 'tu_casa.dart';
 import 'vivir_del_deporte.dart';
@@ -331,6 +335,16 @@ class ScheduledFight {
 
   /// Avances de campamento con ese presupuesto.
   int avancesConCampamento = 0;
+
+  /// Tu última pelea (lib/ultima_pelea.dart), y si el rival es de otra
+  /// promotora: entonces no hay cinturón ni ranking de por medio.
+  bool despedida = false, fueraDeLiga = false;
+
+  /// Lo que pasó ya en el vestuario esa noche (lib/vestuario.dart).
+  String vestuario = '';
+
+  /// Ya pediste otro árbitro para esta pelea (lib/arbitros.dart).
+  bool arbitroPedido = false;
   ScheduledFight(this.opponent, this.targetWeek, this.targetMonth, this.targetYear, this.basePurse,
       {this.isKotsFight = false, this.peso, this.sede, this.pocoAviso = false});
   String get dateString => "Día ${targetWeek * 2}, Mes $targetMonth / $targetYear";
@@ -416,6 +430,12 @@ const int kAnoInicial = 2026;
 String nuevoIdDeCarrera() =>
     '${(azarSembrado ? 0 : DateTime.now().microsecondsSinceEpoch).toRadixString(36)}${nuevoAzar().nextInt(1 << 30).toRadixString(36)}';
 
+/// Dos meses sin que llame nadie, y te da otra oportunidad una de las pequeñas.
+const int kAvancesHastaLaUltimaPuerta = 30;
+
+/// Con deudas, lo que tarda tu promotora en ponerte pelea (dos meses y medio).
+const int kAvancesConDeudas = 38;
+
 class Manager {
   String name;
   int money;
@@ -453,7 +473,9 @@ class Manager {
   Map<String, int> rachaParaVolver = {};
   int _fightOfferCooldown = 0; // Semana hasta la que estamos "en la nevera" por rechazar rival
   int _terribleAflRuns = 0;   // Contratos AFL con 0 victorias — al 2.º la promotora corta
-  int _weeksWithoutOffer = 0; // Semanas como agente libre sin recibir ninguna oferta
+  /// Avances seguidos sin que haya quien te ponga una pelea: libre y sin una
+  /// oferta, o con un contrato que ya no tiene peleas. Se guarda.
+  int avancesSinNadie = 0;
 
   // Equipo
   AgentContract? agentContract;
@@ -634,6 +656,9 @@ class Manager {
 
   // Árbitro asignado a la pelea
   Referee? assignedReferee;
+
+  /// Lo que cada árbitro recuerda de ti (lib/arbitros.dart).
+  final Map<String, FichaDeArbitro> arbitros = {};
 
   // Historial de noticias sociales
   List<String> socialNewsFeed = [];
@@ -1725,6 +1750,7 @@ Manager({
       }
       _caducarRangosEnOtrosPesos();
       _mesDeLosCinturones();
+      mesDeLasCartas(cambiaElAno: month == 1);
       mesDeIdasYVueltas();
       mesDeLosGimnasios();
       mesDeLosRepresentantes();
@@ -1742,6 +1768,7 @@ Manager({
       if (motivo != null) retire(motivo);
     }
     if (isRetired) return;
+    diaDeLaDespedida();
 
     _huevosDelCalendario();
 
@@ -1892,13 +1919,13 @@ Manager({
 
     // 3. RUTINA PROFESIONAL: Ofertas normales de ligas o peleas bajo contrato
     if (currentLeague == null && currentLeagueOffer == null && _firstLeagueOfferSent) {
-      _weeksWithoutOffer++;
-      if (nuevoAzar().nextInt(100) < 35) {
-        _generateLeagueOffer();
-        if (currentLeagueOffer != null) _weeksWithoutOffer = 0;
-      }
+      avancesSinNadie++;
+      if (nuevoAzar().nextInt(100) < 35) _generateLeagueOffer();
+      if (currentLeagueOffer == null && avancesSinNadie >= kAvancesHastaLaUltimaPuerta) _laUltimaPuerta();
       // Pista al jugador si lleva muchas semanas sin ofertas
-      if (_weeksWithoutOffer == 28) { // ~8 semanas de juego sin ofertas
+      if (currentLeagueOffer != null) {
+        avancesSinNadie = 0;
+      } else if (avancesSinNadie == 28) { // ~8 semanas de juego sin ofertas
         final avg = _playerStatAvg;
         final netW = currentFighter.wins - currentFighter.losses;
         if (avg < 55) {
@@ -1914,7 +1941,10 @@ Manager({
         currentOffer == null && pendingEvent == null) {
       // Las promotoras no programan peleas si estás en números rojos
       // Umbral reducido a 6 semanas (era 8) y probabilidad a 70% (era 55%) → ~4-5 peleas/año
-      if (money >= -1000 && !suspendido && reality == null && nacional == null && currentAbsWeek >= universo.sinPeleaHasta &&
+      // Con deudas tardan más, pero la ponen: quien se quedaba entre los 1.000 y
+      // los 5.000 (ahí ya hay rescate) no volvía a pelear nunca.
+      avancesSinNadie = 0;
+      if ((money >= -1000 || weeksSinceLastFight >= kAvancesConDeudas) && !suspendido && reality == null && nacional == null && currentAbsWeek >= universo.sinPeleaHasta &&
           weeksSinceLastFight > (21 / empujeDelAgente(Encargo.peleas)).round().clamp(14, 24) + recuperacionDelCorte) { // 21 × 2días ≈ 6 sem
         if (nuevoAzar().nextInt(100) < 70) {
           final FightOffer? torneo = enGrandPrix ? _ofertaDeGrandPrix(nuevoAzar()) : null;
@@ -1927,6 +1957,35 @@ Manager({
         }
       }
     }
+    // Un contrato sin peleas y sin renovar no lleva a ninguna parte: libre.
+    else if (currentLeague != null && fightsLeftOnContract <= 0 && scheduledFight == null && currentOffer == null &&
+        currentLeagueOffer == null && !clausulaPendiente && reality == null && nacional == null) {
+      if (++avancesSinNadie >= kAvancesHastaLaUltimaPuerta) {
+        avancesSinNadie = 0;
+        salirDeTuContrato('${currentFighter.name} y la ${currentLeague!.siglas} no renuevan: queda libre.');
+      }
+    }
+  }
+
+  /// Nadie te quiere: ni la promotora que te cortó (te pide ganar fuera) ni las
+  /// demás (te piden ganar algo antes). Sin esto se entrenaba para siempre sin
+  /// volver a pelear (una reseña, diciembre de 2026). Una de las pequeñas que
+  /// siga abierta te da otra oportunidad; quien ya fue alguien, en una con nombre.
+  void _laUltimaPuerta() {
+    if (exclusivaHasta > currentAbsWeek) return;
+    final bool fueAlguien = _mejorTierCompetido >= 3;
+    final List<League> abiertas = [
+      for (final l in availableLeagues)
+        if (l.acronym != 'IMAF' && l.acronym != 'DWC' && ligaActiva(l)) l,
+    ]..sort((a, b) => prestigioDeFabrica(a).compareTo(prestigioDeFabrica(b)));
+    if (abiertas.isEmpty) return;
+    bool vale(League l) => fueAlguien ? prestigioDeFabrica(l) >= 20 && esLigaDeEntrada(l) : prestigioDeFabrica(l) < 20;
+    bool espera(League l) => (_leagueCooldowns[l.acronym] ?? 0) > currentAbsWeek;
+    final List<League> suyas = [for (final l in abiertas) if (vale(l) && !espera(l)) l];
+    final League liga = suyas.isNotEmpty ? suyas[nuevoAzar().nextInt(suyas.length)] : abiertas.firstWhere((l) => !espera(l), orElse: () => abiertas.first);
+    rachaParaVolver.remove(liga.acronym);
+    currentLeagueOffer = LeagueOffer(liga, 2, liga.basePurse);
+    _addSocialNews('Nadie más llamaba a ${currentFighter.name}. La ${liga.siglas} le da otra oportunidad: dos peleas, y a empezar de nuevo.');
   }
 
   // --- GENERACIÓN DE OFERTA AMATEUR (TORNEO IMMAF) ---
@@ -4741,7 +4800,8 @@ Manager({
       castigoPorQuienTeConoce * (cambiasteElPlan ? 0.4 : 1.0) +
       castigoPorPlanFiltrado +
       castigoPorLoQueArrastras +
-      castigoPorVenirDeFuera -
+      castigoPorVenirDeFuera +
+      castigoDelVestuario -
       efectoDelCampamento -
       0.015 * intensidadDeLaPelea;
 
@@ -6381,7 +6441,7 @@ Manager({
         r.esLaFinal ? ((ufa?.basePurse ?? 10000) * 0.4 / 50).round() * 50 : 0,
         sede: const Sede('Las Vegas', 'EE.UU.', -8))
       ..reality = true;
-    assignedReferee = availableReferees[rng.nextInt(availableReferees.length)];
+    assignedReferee = sortearArbitro(azar: rng);
     _addSocialNews('$kNombreReality — ${r.nombreFase}: ${f.name} contra ${rival.name}'
         '${r.esLaFinal ? ', en directo en la UFA' : ''}.');
   }
@@ -7817,7 +7877,7 @@ Manager({
     if (sede.pais != paisDelJugador) sede = Sede(paisDelJugador, paisDelJugador, husoDe(paisDelJugador));
     scheduledFight = ScheduledFight(rival, fecha.$1, fecha.$2, fecha.$3, n.fase == 0 ? 1500 : 3000, sede: sede)
       ..nacional = true;
-    assignedReferee = availableReferees[_rng.nextInt(availableReferees.length)];
+    assignedReferee = sortearArbitro(azar: _rng);
     _addSocialNews('${n.nombre} — ${n.nombreFase}: ${currentFighter.name} contra ${rival.name}.');
   }
 
@@ -14488,6 +14548,12 @@ Manager({
 
   /// Lo que has decidido y sigue pasando (lib/consecuencias.dart).
   Consecuencias consecuencias = Consecuencias();
+
+  /// Tus cartas (lib/cartas.dart).
+  Cartas cartas = Cartas();
+
+  /// La despedida, desde que la anuncias (lib/ultima_pelea.dart).
+  UltimaPelea? ultimaPelea;
   void olvidarSparrings() => _sparringsEquipo = null;
 
   /// La gente del gimnasio en el que acabas de entrar, con [con] delante.
@@ -15793,7 +15859,9 @@ Manager({
           carisma: currentFighter.charisma,
           psicologia: _conMetodo(MetodoEntrenador.psicologia) || tienePsicologo) *
       nerviosPorCancion(cancionDeEntrada) *
-      (desconectadoDeRedes ? kNerviosDesconectado : 1.0);
+      (desconectadoDeRedes ? kNerviosDesconectado : 1.0) *
+      (esLaUltimaNoche ? 0.6 : 1.0) *
+      nerviosDelVestuario;
 
   /// Los del rival, por lo que ha vivido.
   double get nerviosDelRival {
@@ -18973,7 +19041,7 @@ Manager({
         scheduledFight = ScheduledFight(rival, w, mes, ano, currentContractPurse,
             sede: _sedeNueva(currentLeague!, rng));
         currentOffer = null;
-        assignedReferee = availableReferees[rng.nextInt(availableReferees.length)];
+        assignedReferee = sortearArbitro(azar: rng);
         _addSocialNews('¡${currentFighter.name} firma con la ${currentLeague!.name}: pelea contra ${rival.name}! '
             'Una noche para ganarse la UFA.');
       }
@@ -19356,7 +19424,7 @@ Manager({
         ..rivalLiga = currentOffer!.rivalLiga
         ..granPrix = currentOffer!.granPrix;
       currentOffer = null;
-      assignedReferee = availableReferees[nuevoAzar().nextInt(availableReferees.length)];
+      assignedReferee = sortearArbitro();
       final Fighter rival = scheduledFight!.opponent;
       final League? liga = currentLeague;
       final String suPais = paisDe(rival);
@@ -20182,6 +20250,7 @@ Manager({
     noticias = [for (final x in noticias) Noticia.fromJson(renombrarTodo(x.toJson(), cambios) as Map<String, dynamic>)];
     tubo = Tubo.fromJson(renombrarTodo(tubo.toJson(), cambios));
     vitrina.renombrar(cambios);
+    cartas = Cartas.fromJson(renombrarTodo(cartas.toJson(), cambios));
     losDeportes.renombrar(cambios);
     _leagueRosters.clear();
   }
@@ -20339,7 +20408,7 @@ Manager({
     // cinturón.
     if (peleaEnOtroPeso || (scheduledFight?.kilosPactados ?? 0) > 0) return false;
     if (scheduledFight?.superpelea == true || scheduledFight?.reality == true || scheduledFight?.boxeo == true ||
-        scheduledFight?.nacional == true) {
+        scheduledFight?.nacional == true || scheduledFight?.fueraDeLiga == true) {
       return false;
     }
     return rival.rank == 0 || currentFighter.rank == 0;
@@ -21372,7 +21441,7 @@ Manager({
     if (decisionPolemica) _reaccionarAPolemica(opponent, playerWon);
 
     // Un empate no mueve el ranking ni el cinturón: el campeón retiene.
-    if (peleaEnOtroPeso || peleaDeHoy?.superpelea == true || peleaDeHoy?.granPrix == true) {
+    if (peleaEnOtroPeso || peleaDeHoy?.superpelea == true || peleaDeHoy?.granPrix == true || peleaDeHoy?.fueraDeLiga == true) {
       // Una pelea de una noche en otro peso no mueve el ranking de ninguna de
       // las dos categorías. El récord del rival, sí. Tampoco las del torneo:
       // van aparte (el jugador: "los torneos no deben subirte en el ranking").
@@ -21409,6 +21478,7 @@ Manager({
     if (peleaDeHoy != null && peleaDeHoy.superpelea && !sinResultado) {
       _trasSuperpelea(peleaDeHoy, gano: playerWon && !isDraw, empate: isDraw);
     }
+    if (peleaDeHoy != null) trasLaUltimaPelea(peleaDeHoy, gano: playerWon && !isDraw && !sinResultado, metodo: winMethod);
     if (!sinResultado && !isDraw) {
       // La cabeza: una derrota dura deja dudas; ganar las quita.
       player.dudas = playerWon

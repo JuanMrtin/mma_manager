@@ -14,6 +14,7 @@ import 'favoritos.dart';
 import 'tienda_screen.dart';
 import 'deportes_de_la_partida.dart';
 import 'deportes_screen.dart';
+import 'cartas_screen.dart';
 import 'despues.dart';
 import 'elegir_pupilo_screen.dart';
 import 'fighter.dart';
@@ -266,6 +267,12 @@ class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
           colors: const [Color(0xFFFFD76A), Color(0xFF8A4B00)],
           builder: (_) => VitrinaScreen(manager: m),
         ),
+      PhoneApp(
+        id: 'cartas', label: 'Cartas', icon: Icons.style,
+        colors: const [Color(0xFFE8574A), Color(0xFF7A1230)],
+        badge: () => m.cartas.nuevas,
+        builder: (_) => CartasScreen(manager: m, alCambiar: cambio),
+      ),
       PhoneApp(
         id: 'guia', label: 'Guía', icon: Icons.menu_book,
         colors: const [Color(0xFFB4E26B), Color(0xFF5E9A1F)],

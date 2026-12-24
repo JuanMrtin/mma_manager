@@ -6,7 +6,14 @@ import 'package:flutter/rendering.dart' show RenderSliverFixedExtentBoxAdaptor;
 import 'de_sparring.dart';
 import 'mi_vida_screen.dart';
 import 'realismo_de_la_partida.dart';
+import 'arbitros.dart';
+import 'cartas.dart';
+import 'cartas_screen.dart';
 import 'tu_gente.dart';
+import 'vestuario.dart';
+import 'vestuario_screen.dart';
+import 'ultima_pelea.dart';
+import 'ultima_pelea_screen.dart';
 import 'random_events.dart' show enDolares;
 import 'azar.dart';
 import 'consecuencias.dart';
@@ -99,6 +106,8 @@ import 'pospelea.dart';
 import 'widgets/pospelea_ui.dart';
 import 'widgets/prepelea_ui.dart';
 import 'archivo.dart';
+import 'cicatrices.dart';
+import 'cuerpo_de_la_partida.dart';
 import 'memoria.dart';
 import 'metas_de_la_gente.dart';
 import 'representantes.dart';
@@ -730,7 +739,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       widget.manager.scheduledFight?.isKotsFight != true &&
       widget.manager.esPeleaPorTitulo(rival);
 
-  void _launchFight() {
+  /// Si toca pasar antes por el vestuario, lo abre y dice que sí. Al salir, la
+  /// pelea lo sustituye: así no hay dos transiciones seguidas.
+  bool _porElVestuario(SalidaDelVestuario? salida, void Function(SalidaDelVestuario) pelea) {
+    if (salida != null || !AppPrefs.vestuario || Tutorial.instancia.activo || !widget.manager.hayVestuario) return false;
+    Navigator.push(
+        context, MaterialPageRoute<void>(builder: (_) => VestuarioScreen(manager: widget.manager, alSalir: pelea)));
+    return true;
+  }
+
+  Future<Object?> _irALaPelea(Route<Object?> ruta, {required bool desdeElVestuario}) => desdeElVestuario
+      ? Navigator.pushReplacement<Object?, void>(context, ruta)
+      : Navigator.push<Object?>(context, ruta);
+
+  void _launchFight([SalidaDelVestuario? salida]) {
     final m = widget.manager;
     if (m.scheduledFight == null) return;
     if (_paraEnElMomentoClave(antesDeTuPelea: true)) return;
@@ -738,8 +760,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       _diaDeTorneo();
       return;
     }
+    if (_porElVestuario(salida, _launchFight)) return;
     if (m.scheduledFight!.boxeo) {
-      _nocheDeBoxeo();
+      _nocheDeBoxeo(salida);
       return;
     }
 
@@ -756,6 +779,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
                 ? '${m.nacional?.nombre ?? 'Campeonato nacional'}: ${m.nacional?.nombreFase ?? 'pelea'}'
             : m.scheduledFight!.superpelea
                 ? 'Superpelea: campeón de ${m.scheduledFight!.rivalLiga} contra campeón'
+            : m.esLaUltimaNoche
+                ? 'La última pelea de ${player.name}'
             : _esPorTitulo(opponent)
                 ? 'Pelea por el título, a $asaltos asaltos'
                 : asaltos == 5
@@ -767,8 +792,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     m.prepararRival(); // sus dudas, si le noquearon hace poco
     _enPelea = true;
 
-    Navigator.push(
-      context,
+    _irALaPelea(
       MaterialPageRoute(
         builder: (context) => FightScreen(
           playerFighter: player,
@@ -796,8 +820,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           nerviosB: m.nerviosDelRival,
           factorLesiones: m.opciones.factorLesiones,
           intensidad: m.intensidadDeLaPelea,
+          vigilaA: m.loQueTeVigila,
+          salida: salida,
         ),
       ),
+      desdeElVestuario: salida != null,
     ).then((resultEngine) async {
       _revertStyleBoosts(player); // Revierte los bonus de estilo después del combate
       _enPelea = false;
@@ -821,7 +848,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
   /// La noche de boxeo: se pelea en la pantalla de combate, con el mismo motor
   /// y reglas de boxeo (aviso del jugador: "que se simule igual que la de MMA
   /// pero con reglas de boxeo"). Después se apunta y se cuenta.
-  Future<void> _nocheDeBoxeo() async {
+  Future<void> _nocheDeBoxeo([SalidaDelVestuario? salida]) async {
     final m = widget.manager;
     // Una velada de otro deporte lleva sus reglas; las llamadas de siempre, las
     // suyas.
@@ -833,8 +860,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     SaveGame.recordarAntesDeLaPelea(m); // aquí también vale la segunda oportunidad
     otro == null ? m.prepararseParaElBoxeo() : m.prepararseParaElDeporte();
     _enPelea = true;
-    final Object? fin = await Navigator.push(
-      context,
+    final Object? fin = await _irALaPelea(
       MaterialPageRoute(
         builder: (context) => FightScreen(
           playerFighter: yo,
@@ -861,12 +887,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           boxeo: true,
           deporte: otro ?? (m.scheduledFight!.kick ? Deporte.kickboxing : Deporte.boxeo),
           kick: m.scheduledFight!.kick,
+          castigoFormaA: m.castigoDelVestuario,
+          salida: salida,
         ),
       ),
+      desdeElVestuario: salida != null,
     );
     _enPelea = false;
     if (!mounted || fin is! FightEngine || !fin.isFinished) return;
-    await _cerrarNocheDeBoxeo(m.resultadoDelBoxeo(fin), rival, noche);
+    final List<String> marcas = m.dejarCicatrices(fin, yo, rival);
+    await _cerrarNocheDeBoxeo(m.resultadoDelBoxeo(fin), rival, noche, nota: marcas.isEmpty ? null : marcas.map(traducir).join(' '));
   }
 
   /// Un torneo de un día: el cuadro y cada combate, en su pantalla. [jugado], si
@@ -1000,7 +1030,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       ..nerviosA = m.nerviosDeTuNoche
       ..nerviosB = m.nerviosDelRival
       ..factorLesiones = m.opciones.factorLesiones
-      ..intensidad = m.intensidadDeLaPelea;
+      ..intensidad = m.intensidadDeLaPelea
+      ..vigilaA = m.loQueTeVigila
+      ..ponerSenales(yo, rival);
     while (!engine.isFinished) {
       engine.playNextMinute(
         yo, engine.decidirTactica(yo, rival, esLadoA: true),
@@ -1035,6 +1067,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
 
       final List<String> avisos = [];
       m.pausasVividas++;
+      avisos.addAll(m.dejarCicatrices(resultEngine, player, opponent));
+      final String? delArbitro =
+          m.apuntarAlArbitro(resultEngine, gano: resultEngine.wonBy(player) && !resultEngine.isDraw);
+      if (delArbitro != null) avisos.add(delArbitro);
       final int dineroAntes = m.money;
       final int seguidoresAntes = player.socialMediaFollowers;
       final int rangoAntes = player.rank;
@@ -1236,6 +1272,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           expertosConmigo: isAmateur || exhibicion ? null : expertosConmigo,
         );
       }
+      // Las cartas de esta noche (lib/cartas.dart).
+      final List<Carta> cartasNuevas = isKots || isAmateur || exhibicion || resultEngine.winMethod == 'NC'
+          ? const []
+          : m.cartasDeLaPelea(resultEngine, opponent,
+              gano: resultEngine.wonBy(player) && !resultEngine.isDraw,
+              rangoRival: rangoRival,
+              titulo: porTitulo,
+              ganoElCinturon: porTitulo && !eraCampeon && player.rank == 0,
+              defendio: porTitulo && eraCampeon && player.rank == 0,
+              bono: bono);
       m.revisarObjetivos();
       avisos.addAll(m.avisosDeTemporada);
       m.avisosDeTemporada.clear();
@@ -1299,6 +1345,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
         tironAntes: calificacion == null || isAmateur || exhibicion ? null : calificacion.tironAntes,
         tironAhora: m.tiron,
         taquilla: calificacion?.taquilla ?? 0,
+        cartas: cartasNuevas,
         registro: isAmateur
             ? '${m.amateurHistory.where((r) => r.result == 'W').length}-'
                 '${m.amateurHistory.where((r) => r.result == 'L').length}'
@@ -1657,6 +1704,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
         _goToRetirement();
         return;
       }
+      if (widget.manager.decidesSiEraLaUltima) {
+        _decidirSiEraLaUltima();
+        return;
+      }
       if (widget.manager.money <= -5000) {
         _showDebtRescueDialog();
       } else if (widget.manager.galaPendiente != null) {
@@ -1668,6 +1719,29 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
         _llevarAlMomentoClave();
       }
     });
+  }
+
+  bool _decidiendoLaUltima = false;
+
+  /// La última pelea ha terminado: en la jaula se decide (lib/ultima_pelea.dart).
+  Future<void> _decidirSiEraLaUltima() async {
+    if (_decidiendoLaUltima || !mounted) return;
+    _decidiendoLaUltima = true;
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+        fullscreenDialog: true, builder: (_) => DespuesDeLaUltimaScreen(manager: widget.manager)));
+    _decidiendoLaUltima = false;
+    if (!mounted) return;
+    setState(() {});
+    _postActionChecks();
+  }
+
+  Future<void> _anunciarLaUltima() async {
+    final bool? hecho = await Navigator.of(context)
+        .push(MaterialPageRoute<bool>(builder: (_) => AnunciarLaUltimaScreen(manager: widget.manager)));
+    if (hecho != true || !mounted) return;
+    setState(() {});
+    _onItemTapped(0);
+    _postActionChecks();
   }
 
   // ── Lo que no se salta ──
@@ -1970,6 +2044,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     final m = widget.manager;
     // Misma forma que cualquier otra decisión del juego, con el acento en rojo
     // porque no tiene vuelta atrás.
+    final bool cabeUna = m.porQueNoHayUltimaPelea == null;
     final ok = await showDialog<bool>(
       context: context,
       barrierColor: MmaColors.bgVoid.withValues(alpha: 0.94),
@@ -1979,7 +2054,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
         alignment: Alignment.topCenter,
         insetPadding: const EdgeInsets.fromLTRB(14, 18, 14, 40),
         child: SingleChildScrollView(
-          child: _decisionCard(
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          _decisionCard(
             etiqueta: 'RETIRADA',
             icono: Icons.flag_outlined,
             acento: MmaColors.bloodRed,
@@ -1993,6 +2069,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
             onA: () => Navigator.pop(ctx, true),
             onB: () => Navigator.pop(ctx, false),
           ),
+          if (cabeUna)
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: FilaLinea(
+                key: const Key('unaUltimaPelea'),
+                titulo: 'Anunciar una última pelea',
+                detalle: 'Eliges rival, ciudad y quién va contigo',
+                icono: Icons.campaign,
+                color: AppColors.gold,
+                onTap: () {
+                  Navigator.pop(ctx, false);
+                  _anunciarLaUltima();
+                },
+              ),
+            ),
+          ]),
         ),
       ),
     );

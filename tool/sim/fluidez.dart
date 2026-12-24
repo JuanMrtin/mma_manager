@@ -72,6 +72,12 @@ import 'package:mma_manager/retirement_screen.dart';
 import 'package:mma_manager/salon_de_la_fama_screen.dart';
 import 'package:mma_manager/tecnico_screen.dart';
 import 'package:mma_manager/tienda_screen.dart';
+import 'package:mma_manager/ultima_pelea.dart';
+import 'package:mma_manager/ultima_pelea_screen.dart';
+import 'package:mma_manager/vestuario_screen.dart';
+import 'package:mma_manager/cartas.dart';
+import 'package:mma_manager/cartas_screen.dart';
+import 'package:mma_manager/tu_gente.dart';
 import 'package:mma_manager/videos.dart';
 import 'package:mma_manager/vitrina_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -162,6 +168,9 @@ String _ms(Duration d) => (d.inMicroseconds / 1000).toStringAsFixed(1);
 
 /// Hace [que], espera y apunta lo que ha costado.
 Future<void> _paso(String nombre, FutureOr<void> Function() que, {int espera = 700}) async {
+  // Para ver dónde se queda, si se queda.
+  // ignore: avoid_print
+  if (_solo.contains('traza')) print('PASO $nombre');
   if (_calentando) {
     await que();
     await _pausa(espera ~/ 2);
@@ -391,8 +400,57 @@ Future<void> _todo() async {
   if (_mide('centros')) await _centros();
   if (_mide('negocios')) await _negocios();
   if (_mide('noche')) await _noche();
+  if (_mide('nuevas')) await _nuevas();
   if (_solo.contains('veteran')) await _veterana();
   if (_solo.contains('cortas')) await _cortas();
+}
+
+/// Las cartas (con muchas), el vestuario, la última pelea, la clínica y los logros.
+Future<void> _nuevas() async {
+  final m = await _partida('campeon');
+  m
+    ..scheduledFight = null
+    ..currentOffer = null
+    ..injuredWeeks = 0
+    ..suspensionMedica = 0;
+  for (int i = 0; i < 40; i++) {
+    m.cartas.ultimoSobre = 0;
+    m.abrirElSobre();
+  }
+  int k = 0;
+  for (final f in m.mundo.take(120)) {
+    m.guardarCarta(Carta(m.idDe(f), f.name, MotivoDeCarta.rival, Rareza.values[k++ % 4], m.mesDeHoy, 80, '9-1-0', 'x'));
+  }
+  m.cartas.ultimoSobre = 0;
+  _casa.value = HomeScreen(key: ValueKey('n$_calentando'), manager: m);
+  await _pausa(3000);
+  await _movil('nuevas', solo: const {'cartas', 'clinica', 'logros'});
+  await _paso('cartas: abrir', () {
+    _nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => Scaffold(body: SafeArea(child: CartasScreen(manager: m, alCambiar: () {})))));
+  });
+  await _desliza('cartas');
+  await _paso('cartas: rivales', () => _toca(const Key('cartas_rivales')));
+  await _paso('cartas: directo', () => _toca(const Key('paginaCartas_directo')));
+  await _paso('cartas: sobre', () => _toca(const Key('abrirSobre')), espera: 900);
+  await _paso('cartas: completar', () => _toca(const Key('paginaCartas_completar')));
+  await _paso('cartas · volver', () => _nav.currentState!.popUntil((r) => r.isFirst));
+  final p = await _partida('peleador');
+  p
+    ..scheduledFight = null
+    ..currentOffer = null
+    ..currentLeagueOffer = null
+    ..pendingEvent = null
+    ..injuredWeeks = 0
+    ..suspensionMedica = 0
+    ..isProfessional = true;
+  p.asegurarLosTuyos();
+  if (p.porQueNoHayUltimaPelea == null) {
+    await _suelta('la última', AnunciarLaUltimaScreen(manager: p));
+    p.anunciarLaUltima(p.rivalesDeLaUltima.first.el, p.ciudadesDeLaUltima.first, p.quienTeAcompana.first);
+    await _suelta('vestuario', VestuarioScreen(manager: p, alSalir: (_) {}));
+  } else {
+    _out.writeln('  sin última: ${p.porQueNoHayUltimaPelea}');
+  }
 }
 
 /// Unas pocas, para probar un cambio en un minuto.

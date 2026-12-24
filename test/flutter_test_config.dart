@@ -12,6 +12,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:mma_manager/app_prefs.dart';
 import 'package:mma_manager/main.dart' show FightScreen;
 import 'package:mma_manager/name_overrides.dart';
 import 'package:mma_manager/paquetes.dart';
@@ -25,6 +26,9 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   // Y las líneas de cada minuto salen todas a la vez: el suyo, en
   // test/fight_screen_test.dart, las ve salir una a una.
   FightScreen.sucesoASuceso = false;
+  // El vestuario va delante de cada pelea: el suyo lo enciende
+  // (test/vestuario_test.dart).
+  AppPrefs.vestuario = false;
   await testMain();
 }
 

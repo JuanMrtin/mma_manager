@@ -20,6 +20,7 @@ extension _TabPeleador on _HomeScreenState {
           _seccionDieta(),
         ],
         _tarjetaCabeza(f),
+        _tarjetaCuerpo(f),
         _tarjetaFirma(f),
         _tarjetaEstudio(),
         _tarjetaNemesis(),
@@ -193,6 +194,87 @@ extension _TabPeleador on _HomeScreenState {
       ),
     );
   }
+
+  /// Lo que le han dejado las peleas (lib/cicatrices.dart): la cara, lo que se
+  /// nota y, al tocar, la historia de cada marca. Sin nada, no sale.
+  Widget _tarjetaCuerpo(Fighter f) {
+    final m = widget.manager;
+    final List<Cicatriz> l = m.misCicatrices;
+    final Senales s = senalesDe(f);
+    if (l.isEmpty && s.canas == 0) return const SizedBox.shrink();
+    final List<ZonaMarcada> zonas = {for (final c in l.reversed) if (!c.operada) c.zona}.toList();
+    final ZonaMarcada? peor = zonas.where((z) => enQueSeNota(z, m.gradoDe(z)) != null).fold<ZonaMarcada?>(
+        null, (a, z) => a == null || m.gradoDe(z) > m.gradoDe(a) ? z : a);
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpace.md),
+      child: OctaCard(
+        key: const Key('tarjetaCuerpo'),
+        padding: const EdgeInsets.fromLTRB(10, 10, 14, 10),
+        onTap: l.isEmpty ? null : () => _historiaDeTuCuerpo(f),
+        child: Row(children: [
+          CaraDeLuchador(nombre: f.name, senales: s, esquina: AppTheme.skin.primary, lado: 88),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Tx('Lo que cuenta tu cuerpo', style: AppTheme.body(size: 13, color: AppColors.gold, weight: FontWeight.w700)),
+              const SizedBox(height: 5),
+              Wrap(spacing: 5, runSpacing: 5, children: [
+                for (final z in zonas.take(4))
+                  TagChip(nombreDeLaZona(z), color: m.gradoDe(z) >= 2 ? AppColors.warning : AppColors.silver),
+                if (s.canas > 0) const TagChip('Canas', color: AppColors.muted),
+              ]),
+              if (peor != null) ...[
+                const SizedBox(height: 6),
+                Tx(enQueSeNota(peor, m.gradoDe(peor))!, style: AppTheme.body(size: 12, color: AppColors.muted)),
+              ],
+            ]),
+          ),
+          if (l.isNotEmpty) const Icon(Icons.chevron_right, size: 20, color: AppColors.muted),
+        ]),
+      ),
+    );
+  }
+
+  /// Cada marca con quién te la hizo, la última primero.
+  Future<void> _historiaDeTuCuerpo(Fighter f) => showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: AppColors.surface,
+        builder: (ctx) => SafeArea(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(ctx).height * 0.8),
+            child: ListView(
+              shrinkWrap: true,
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
+              children: [
+                Center(child: CaraDeLuchador(nombre: f.name, senales: senalesDe(f), esquina: AppTheme.skin.primary, lado: 170)),
+                const SizedBox(height: 10),
+                Tx('LO QUE CUENTA TU CUERPO', textAlign: TextAlign.center, style: AppTheme.display(size: 19)),
+                const SizedBox(height: 12),
+                for (final Cicatriz c in widget.manager.misCicatrices.reversed)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Container(width: 3, height: 32, color: c.operada ? AppColors.muted : AppColors.danger),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Tx(nombreDeLaZona(c.zona),
+                              style: AppTheme.body(size: 13.5, color: AppColors.text, weight: FontWeight.w700)),
+                          Tx(widget.manager.historiaDeLaMarca(c), style: AppTheme.body(size: 12, color: AppColors.muted)),
+                        ]),
+                      ),
+                      if (c.operada) const TagChip('Operada', color: AppColors.muted),
+                    ]),
+                  ),
+                const SizedBox(height: 8),
+                Tx('La ceja y la nariz se pueden operar en la Clínica del móvil.',
+                    style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+              ],
+            ),
+          ),
+        ),
+      );
 
   /// El golpe de firma (lib/firma.dart): el que tiene, o lo cerca que está.
   Widget _tarjetaFirma(Fighter f) {

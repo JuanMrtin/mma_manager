@@ -25,6 +25,7 @@ import 'package:flutter/services.dart';
 
 import '../app_prefs.dart';
 import '../aspecto.dart';
+import '../cicatrices.dart';
 import '../disciplinas.dart';
 import '../firma.dart';
 import '../momentos.dart';
@@ -3159,14 +3160,22 @@ class _Aspecto {
   final bool coliflor;
   final bool arbitro;
 
+  /// Lo que le han dejado las peleas en la cara (lib/cicatrices.dart).
+  final Senales? senales;
+
   /// Todo lo que se ve de su cabeza: dos con la misma son la misma imagen.
-  late final Object clave = (esquina, piel, pelo, peinado, barba, coliflor, arbitro);
+  late final Object clave = (esquina, piel, pelo, peinado, barba, coliflor, arbitro, senales?.clave ?? 0);
+
+  /// Con los años, el pelo se le va poniendo gris.
+  static Color _conCanas(Color pelo, Senales? s) =>
+      s == null || s.canas == 0 ? pelo : Color.lerp(pelo, _pelos[5], 0.17 * s.canas)!;
 
   _Aspecto._(this.esquina, this.piel, this.pelo, this.peinado, this.barba,
       {this.tatuajeHombro = false,
       this.tatuajeAntebrazo = false,
       this.tatuajePecho = false,
       this.coliflor = false,
+      this.senales,
       this.arbitro = false})
       : contorno = Color.lerp(Marca.tinta, esquina, arbitro ? 0 : 0.08)!.withValues(alpha: 0.62),
         calzon = arbitro ? const Color(0xFF2B2E35) : _tele(Color.lerp(esquina, const Color(0xFF221B1D), 0.3)!),
@@ -3175,20 +3184,23 @@ class _Aspecto {
         guante = arbitro ? const Color(0xFF3B4A7A) : _tele(Color.lerp(const Color(0xFF1E1C1D), esquina, 0.14)!);
 
   /// El que eligió el jugador al crear su peleador (lib/aspecto.dart).
-  factory _Aspecto.elegido(AspectoElegido e, Color esquina) => _Aspecto._(
+  factory _Aspecto.elegido(AspectoElegido e, Color esquina, [Senales? s]) => _Aspecto._(
         esquina,
         _pieles[e.piel.clamp(0, _pieles.length - 1)],
-        _pelos[e.pelo.clamp(0, _pelos.length - 1)],
+        _conCanas(_pelos[e.pelo.clamp(0, _pelos.length - 1)], s),
         _Peinado.values[e.peinado.clamp(0, _Peinado.values.length - 1)],
         _Barba.values[e.barba.clamp(0, _Barba.values.length - 1)],
         tatuajeHombro: e.tatuajes == 1 || e.tatuajes == 3,
         tatuajeAntebrazo: e.tatuajes == 2 || e.tatuajes == 3,
         tatuajePecho: e.tatuajes == 4,
+        coliflor: (s?.oreja ?? 0) > 0,
+        senales: s,
       );
 
   factory _Aspecto.de(String nombre, Color esquina, {_Aspecto? distintoDe}) {
     final AspectoElegido? elegido = AspectoElegido.registro[nombre];
-    if (elegido != null) return _Aspecto.elegido(elegido, esquina);
+    final Senales? s = Senales.registro[nombre];
+    if (elegido != null) return _Aspecto.elegido(elegido, esquina, s);
     int h = 7;
     for (final int c in nombre.trim().toLowerCase().codeUnits) {
       h = (h * 31 + c) & 0x3fffffff;
@@ -3208,13 +3220,14 @@ class _Aspecto {
     return _Aspecto._(
       esquina,
       _pieles[piel],
-      _pelos[pelo],
+      _conCanas(_pelos[pelo], s),
       peinado,
       _Barba.values[(h ~/ 211) % _Barba.values.length],
       tatuajeHombro: tatuajes == 1 || tatuajes == 3,
       tatuajeAntebrazo: tatuajes == 2 || tatuajes == 3,
       tatuajePecho: tatuajes == 4,
-      coliflor: (h ~/ 3001) % 3 == 0,
+      coliflor: s == null ? (h ~/ 3001) % 3 == 0 : s.oreja > 0,
+      senales: s,
     );
   }
 
@@ -4939,6 +4952,7 @@ class _Escena extends CustomPainter {
       bool soloHombro = false,
       bool soloCabeza = false,
       _Parte? soloGuante,
+      bool sinPiernas = false,
       int atrasDelante = 0}) {
     final double mira = h.mira;
     final Color tinta = a.contorno;
@@ -4981,6 +4995,7 @@ class _Escena extends CustomPainter {
     // ── La pierna: muslo, rodilla, gemelo y pie descalzo de una pieza;
     // encima, el pantalón de pelea con su franja y su ribete.
     void pierna(Offset rodilla, Offset pie, Offset punta, bool lejos) {
+      if (sinPiernas) return;
       Color tono(Color x) => lejos ? _lejos(x) : x;
       final Offset talon = pie - (punta - pie) * 0.35;
       final (Path, Path) muslo = pieza(h.cadera, rodilla, 0.138, 0.084, bulto: 0.02, donde: 0.36);
@@ -5496,7 +5511,14 @@ class _Escena extends CustomPainter {
     }
 
     final Color piel = a.piel, sombraPiel = _enSombra(piel);
-    final Path cara = _cerrada(todos(_perfil));
+    // La nariz rota no vuelve recta: el puente hace un caballete.
+    final double torcida = 0.0032 * (a.senales?.nariz ?? 0);
+    final Path cara = _cerrada(todos(torcida == 0
+        ? _perfil
+        : [
+            for (int i = 0; i < _perfil.length; i++)
+              i == 11 ? _perfil[i] + Offset(torcida, torcida * 0.5) : i == 12 ? _perfil[i] - Offset(torcida * 0.3, torcida * 0.6) : _perfil[i]
+          ]));
 
     // El pelo: el casco sobre el cráneo y lo que sale de él.
     Path? casco;
@@ -5701,6 +5723,19 @@ class _Escena extends CustomPainter {
     final double baja = 0.006 * cierra;
     _trazo(c, en(0.043, 0.019 - baja * 0.3), en(0.058, 0.025 - baja), en(0.076, 0.018 - baja * 1.5), 0.0065,
         Color.lerp(a.pelo, sombraPiel, 0.35)!.withValues(alpha: 0.85));
+    // Las cicatrices: la ceja partida, sin pelo donde la cosieron, y el pómulo.
+    if (a.senales case final Senales s when s.ceja + s.pomulo > 0) {
+      final Color nueva = Color.lerp(piel, const Color(0xFFF2C9BC), 0.55)!, borde = sombraPiel.withValues(alpha: 0.55);
+      for (int i = 0; i < min(s.ceja, 3); i++) {
+        final double x = 0.0615 - i * 0.0085, sube = i == 1 ? 0.004 : 0;
+        _pincel(c, en(x + 0.0008, 0.031 + sube), en(x + 0.0048, 0.012), 0.0036, borde);
+        _pincel(c, en(x, 0.031 + sube), en(x + 0.004, 0.012), 0.0026, nueva);
+      }
+      if (s.pomulo > 0) {
+        _pincel(c, en(0.032, -0.012), en(0.05, -0.021), 0.003, borde);
+        _pincel(c, en(0.032, -0.011), en(0.05, -0.02), 0.002, nueva);
+      }
+    }
 
     // La barba de pelo, con sus mechones hacia abajo.
     if (barba != null) {
@@ -6178,10 +6213,163 @@ class _FiguraDeLuchadorState extends State<FiguraDeLuchador> {
   }
 }
 
+/// La cara de un peleador, quieta: con lo que le han dejado las peleas. Una
+/// imagen ya hecha por cada cara ([_Escena._cabeza]): no cuesta pintarla.
+class CaraDeLuchador extends StatefulWidget {
+  final String nombre;
+  final Senales senales;
+  final Color esquina;
+  final double lado;
+  const CaraDeLuchador(
+      {super.key, required this.nombre, required this.senales, required this.esquina, this.lado = 96});
+
+  @override
+  State<CaraDeLuchador> createState() => _CaraDeLuchadorState();
+}
+
+class _CaraDeLuchadorState extends State<CaraDeLuchador> {
+  @override
+  void initState() {
+    super.initState();
+    _Texturas.cargar().then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    Senales.registro[widget.nombre] = widget.senales;
+    return RepaintBoundary(
+      child: ClipRect(
+        child: CustomPaint(
+          size: Size.square(widget.lado),
+          painter: _Retrato(_Aspecto.de(widget.nombre, widget.esquina), 0, busto: true),
+        ),
+      ),
+    );
+  }
+}
+
+/// La misma cara, para enseñar muchas a la vez (lib/cartas_screen.dart): se
+/// pinta una vez a su tamaño, una por fotograma como mucho, y se guarda.
+class CaraGuardada extends StatefulWidget {
+  final String nombre;
+  final Senales senales;
+  final Color esquina;
+  final double lado;
+  const CaraGuardada(
+      {super.key, required this.nombre, required this.senales, required this.esquina, required this.lado});
+
+  @override
+  State<CaraGuardada> createState() => _CaraGuardadaState();
+}
+
+class _CaraGuardadaState extends State<CaraGuardada> {
+  static const int _tope = 90;
+  static final Map<String, ui.Image> _hechas = {};
+  static final List<_CaraGuardadaState> _esperan = [];
+  static bool _pedido = false;
+
+  ui.Image? _imagen;
+  String _clave = '';
+
+  static void _siguientes() {
+    if (_pedido || _esperan.isEmpty) return;
+    _pedido = true;
+    WidgetsBinding.instance.scheduleFrameCallback((_) {
+      _pedido = false;
+      bool hecha = false;
+      // Las que ya están, todas; por hacer, una. Si la lista pasa a toda
+      // velocidad, ninguna: se dibujan las que se queden a la vista.
+      for (final _CaraGuardadaState e in [..._esperan]) {
+        if (!e.mounted) {
+          _esperan.remove(e);
+          continue;
+        }
+        if (!_hechas.containsKey(e._clave)) {
+          if (hecha || Scrollable.recommendDeferredLoadingForContext(e.context)) continue;
+          hecha = true;
+        }
+        _esperan.remove(e);
+        e._ponla();
+      }
+      _siguientes();
+    });
+  }
+
+  void _mirar() {
+    final int px = (widget.lado * min(2.5, MediaQuery.devicePixelRatioOf(context))).round();
+    final String clave = '${widget.nombre}|${widget.senales.clave}|${widget.esquina.toARGB32()}|$px';
+    if (clave == _clave && _imagen != null) return;
+    _clave = clave;
+    if (_hechas[clave] != null && _Texturas.cargadas) {
+      _ponla(avisa: false);
+      return;
+    }
+    if (_Texturas.cargadas) return _aLaCola();
+    _Texturas.cargar().then((_) => _aLaCola());
+  }
+
+  void _aLaCola() {
+    if (!mounted || _esperan.contains(this)) return;
+    _esperan.add(this);
+    _siguientes();
+  }
+
+  void _ponla({bool avisa = true}) {
+    ui.Image? i = _hechas.remove(_clave);
+    if (i == null) {
+      final int px = int.parse(_clave.split('|').last);
+      Senales.registro[widget.nombre] = widget.senales;
+      final ui.PictureRecorder r = ui.PictureRecorder();
+      final Size s = Size.square(px.toDouble());
+      _Retrato(_Aspecto.de(widget.nombre, widget.esquina), 0, busto: true).paint(Canvas(r), s);
+      final ui.Picture p = r.endRecording();
+      i = p.toImageSync(px, px);
+      p.dispose();
+    }
+    // La última usada, al final: se tira la que hace más que no se mira.
+    _hechas[_clave] = i;
+    if (_hechas.length > _tope) _hechas.remove(_hechas.keys.first)?.dispose();
+    // Con su propia copia: aunque la guardada se tire, esta sigue valiendo.
+    _imagen?.dispose();
+    _imagen = i.clone();
+    if (avisa) setState(() {});
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _mirar();
+  }
+
+  @override
+  void didUpdateWidget(CaraGuardada o) {
+    super.didUpdateWidget(o);
+    _mirar();
+  }
+
+  @override
+  void dispose() {
+    _esperan.remove(this);
+    _imagen?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+        dimension: widget.lado,
+        child: _imagen == null ? null : RawImage(image: _imagen, fit: BoxFit.contain, filterQuality: FilterQuality.low),
+      );
+}
+
 class _Retrato extends CustomPainter {
   final _Aspecto a;
   final double rebote;
-  _Retrato(this.a, this.rebote);
+
+  /// Solo la cabeza y los hombros.
+  final bool busto;
+  _Retrato(this.a, this.rebote, {this.busto = false});
 
   @override
   void paint(Canvas canvas, Size s) {
@@ -6194,16 +6382,21 @@ class _Retrato extends CustomPainter {
       efectos: const [], fogonazo: 0, rayos: 0, segRotulo: 0, confeti: 0,
       colorConfeti: Colors.transparent, bullicio: 0,
     ));
-    final double u = s.height / 1.04;
+    final double u = busto ? s.height / 0.29 : s.height / 1.04;
     _Escena._pixelesDeCabeza = u * _Escena._densidad();
     canvas.save();
-    canvas.translate(s.width / 2, s.height * 0.96);
-    canvas.scale(u);
-    e._sombra(canvas, h);
-    e._luchador(canvas, h, a, 0);
+    if (busto) {
+      canvas.translate(s.width * 0.46 - h.cabeza.dx * u, s.height * 0.44 - h.cabeza.dy * u);
+      canvas.scale(u);
+    } else {
+      canvas.translate(s.width / 2, s.height * 0.96);
+      canvas.scale(u);
+      e._sombra(canvas, h);
+    }
+    e._luchador(canvas, h, a, 0, sinPiernas: busto);
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_Retrato o) => o.rebote != rebote || !identical(o.a, a);
+  bool shouldRepaint(_Retrato o) => o.rebote != rebote || !identical(o.a, a) || o.busto != busto;
 }

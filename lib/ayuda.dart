@@ -133,6 +133,7 @@ const Map<String, (String, List<String>)> kParaQueSirve = {
   'negocios': ('Lo que ganas fuera de la jaula.', ['Una academia que paga cada mes, tu marca, tus inversiones.', 'Desde aquí montas también una promotora o una agencia.']),
   'clinica': ('Tu cuerpo.', ['Tus lesiones, tu cabeza y si los médicos te dejan pelear.', 'El servicio médico frena lo que quitan la edad y los golpes.']),
   'agenda': ('Todo lo que tiene fecha.', ['Peleas, plazos y pagos, por orden.', 'Los objetivos del año y lo que te falta para cumplirlos.']),
+  'cartas': ('Tu colección de cartas.', ['Se ganan peleando y con los años; tócalas para ver por qué las tienes.', 'Una vez al mes, un sobre gratis de A Sobre Limpio.', 'Con tres repetidas, otra mejor.']),
   'logros': ('Lo que has conseguido.', ['Cada logro dice cómo se saca.']),
   'deportes': ('Los otros deportes.', ['Mira qué pide cada sitio para competir y apúntate.', 'Puedes hacerlo de vez en cuando o vivir de ello.']),
   'vitrina': ('Tus cinturones y tu historia.', ['Cada cinturón, con sus noches.', 'Tu carrera contada desde el principio.']),

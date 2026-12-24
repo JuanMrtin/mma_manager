@@ -14,6 +14,7 @@ import 'fighter.dart';
 import 'fight_engine.dart';
 import 'reglas.dart';
 import 'esquina.dart';
+import 'vestuario.dart' show SalidaDelVestuario;
 import 'lesion_pelea.dart' show nombreDeLaLesion;
 import 'elegir_pupilo_screen.dart';
 import 'entrenador.dart';
@@ -2994,7 +2995,15 @@ class FightScreen extends StatefulWidget {
     this.kick = false,
     this.momentosEnVideo = false,
     this.deporte,
+    this.vigilaA = 0,
+    this.salida,
   });
+
+  /// Con lo que sales del vestuario (lib/vestuario.dart); null, se decide aquí.
+  final SalidaDelVestuario? salida;
+
+  /// Cuánto más te mira las faltas este árbitro (lib/arbitros.dart).
+  final double vigilaA;
 
   /// Qué deporte se pelea esta noche, si no es MMA: de él salen las frases, las
   /// faltas y el ring de los vídeos.
@@ -3292,12 +3301,14 @@ class _FightScreenState extends State<FightScreen>
       ..nerviosB = widget.nerviosB
       ..factorLesiones = widget.factorLesiones
       ..intensidad = widget.intensidad
+      ..vigilaA = widget.vigilaA
       ..deporte = _deporte
       ..boxeo = widget.boxeo
       ..kick = widget.kick
       ..minutosPropios = widget.minutosPorAsalto
       ..guantesPropios = widget.guantes
-      ..sinJueces = widget.sinJueces;
+      ..sinJueces = widget.sinJueces
+      ..ponerSenales(widget.playerFighter, widget.opponentFighter);
     sfx(Sfx.crowd, volumen: 0.5);
 
     final String? lugar = widget.lugar;
@@ -4925,6 +4936,10 @@ class _FightScreenState extends State<FightScreen>
                     Haptics.confirma();
                     widget.alSonarCampana?.call();
                     _alVestuario();
+                    if (widget.salida case final SalidaDelVestuario s) {
+                      playerTactic = s.tactica;
+                      _darConsejo(s.consejo);
+                    }
                     setState(() => _presentacion = false);
                   },
                 ),
@@ -5439,6 +5454,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
             }),
             _interruptor('Animaciones', 'Apagadas, todo aparece ya colocado.', AppPrefs.animaciones, (v) async {
               await AppPrefs.setAnimaciones(v);
+              if (mounted) setState(() {});
+            }),
+            _interruptor('Vestuario', 'La charla y el estudio del rival antes de salir a pelear.', AppPrefs.vestuario, (v) async {
+              await AppPrefs.setVestuario(v);
               if (mounted) setState(() {});
             }),
             if (AppPrefs.hay3d) _comoVerLosMomentos(),

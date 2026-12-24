@@ -119,7 +119,11 @@ extension _TabInicio on _HomeScreenState {
               else if (m.viveDeOtroDeporte)
                 _loSiguienteDeTuDeporte()
               else if (m.fightsLeftOnContract <= 0 && m.currentLeagueOffer == null && !m.entrenando)
-                _notaEstado(Icons.work_off, 'Eres agente libre. Avanza días para recibir ofertas de ligas.'),
+                _notaEstado(Icons.work_off, m.avancesSinNadie < 14
+                    ? 'Eres agente libre. Avanza días para recibir ofertas de ligas.'
+                    : 'Con este récord llaman pocas promotoras. Sigue entrenando: alguna de las pequeñas te dará otra oportunidad.')
+              else if (m.fightsLeftOnContract > 0 && m.money < -1000 && m.scheduledFight == null && m.currentOffer == null && m.isProfessional && !m.entrenando)
+                _notaEstado(Icons.money_off, 'Con deudas, tu promotora tarda más en ponerte pelea.'),
               if (m.entrenando) TutorialAncla(AnclaTutorial.semana, margen: const EdgeInsets.only(top: AppSpace.md), child: _tarjetaGimnasioDeLaSemana()),
               _panelAccion(diaDePelea, semanas),
               if (m.entrenando) _tarjetaAgendaDelEstablo(),
@@ -596,7 +600,9 @@ extension _TabInicio on _HomeScreenState {
     final s = m.scheduledFight!;
     final bool kots = s.isKotsFight;
     final String? ciudad = s.sede?.ciudad;
-    final String cabecera = kots
+    final String cabecera = m.esLaUltimaNoche
+        ? traducir('Tu última pelea')
+        : kots
         ? (m.kotsRound == 1 ? 'K.O.T.S. Gran final, sin récord oficial' : 'K.O.T.S. Semifinal, sin récord oficial')
         // Una noche de boxeo no es una noche de MMA de tu promotora.
         : s.boxeo

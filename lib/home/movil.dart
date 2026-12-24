@@ -228,6 +228,18 @@ extension _Movil on _HomeScreenState {
           builder: (_) => _appAgenda(),
         ),
         PhoneApp(
+          id: 'cartas', label: 'Cartas', icon: Icons.style,
+          colors: const [Color(0xFFE8574A), Color(0xFF7A1230)],
+          badge: () => widget.manager.cartas.nuevas,
+          builder: (_) => CartasScreen(
+            manager: widget.manager,
+            alCambiar: () {
+              _recarga(() {});
+              _autoSave();
+            },
+          ),
+        ),
+        PhoneApp(
           id: 'logros', label: 'Logros', icon: Icons.emoji_events,
           colors: const [Color(0xFFB07CFF), Color(0xFF6B3CD6)],
           builder: (_) => _appLogros(),
@@ -1118,6 +1130,37 @@ extension _Movil on _HomeScreenState {
             const SizedBox(height: 6),
             Tx('${t('chronicCost')}${(f.chronicBurden * 5).clamp(0, 45)}${t('chronicCostTail')}',
                 style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+          ],
+        ),
+      if ([for (final z in ZonaMarcada.values) if (seOpera(z) && m.gradoDe(z) > 0) z] case final zonas when zonas.isNotEmpty)
+        PanelCard(
+          key: const ValueKey('cl-cara'),
+          etiqueta: 'La cara',
+          icono: Icons.face,
+          children: [
+            for (final z in zonas)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(children: [
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Tx(nombreDeLaZona(z), style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+                      Tx(enQueSeNota(z, m.gradoDe(z))!, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+                      Tx('${bajaDeOperar(z) * 2} días de baja', style: AppTheme.body(size: 11, color: AppColors.chalk)),
+                    ]),
+                  ),
+                  const SizedBox(width: 8),
+                  SizedBox(
+                    width: 96,
+                    child: GhostButton(
+                      label: fmtDinero(costeDeOperar(z, m.gradoDe(z))),
+                      height: 34,
+                      color: m.money >= costeDeOperar(z, m.gradoDe(z)) ? AppColors.gold : null,
+                      onPressed: m.money >= costeDeOperar(z, m.gradoDe(z)) ? () => _recarga(() => _avisar(m.operarLaCara(z))) : null,
+                    ),
+                  ),
+                ]),
+              ),
           ],
         ),
       ..._cuidarElCuerpo(),

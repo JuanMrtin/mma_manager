@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'azar.dart';
+import 'cicatrices.dart';
 import 'fighter.dart';
 import 'huevos.dart';
 import 'judges.dart';
@@ -392,6 +393,33 @@ class FightEngine {
   // ----------------------------------------------------------------
   List<String> cutsA = [];
   List<String> cutsB = [];
+
+  /// Todos los cortes de la pelea, también los que la esquina cerró, y los
+  /// minutos en el suelo: lo que queda en el cuerpo (lib/cicatrices.dart).
+  final List<String> todosLosCortesA = [], todosLosCortesB = [];
+  int minutosEnElSuelo = 0;
+
+  /// Lo que lleva encima cada uno. Sin ponerlo, no cambia nada.
+  Senales? senalesA, senalesB;
+  void ponerSenales(Fighter a, Fighter b) {
+    senalesA = senalesDe(a);
+    senalesB = senalesDe(b);
+    // Y la cara de cada uno, para quien los pinta.
+    Senales.registro
+      ..[a.name] = senalesA!
+      ..[b.name] = senalesB!;
+  }
+
+  /// Dónde se abre: la ceja castigada llama a los golpes.
+  String _dondeSeCorta(List<String> donde, Senales? s) {
+    if (s != null && s.ceja > 0 && rng.nextInt(100) < 18 * s.ceja) {
+      return s.cejaIzquierda >= s.cejaDerecha ? 'ceja izquierda' : 'ceja derecha';
+    }
+    return donde[rng.nextInt(donde.length)];
+  }
+
+  static bool _esLaDeSiempre(String corte, Senales? s) =>
+      s != null && (corte == 'ceja izquierda' ? s.cejaIzquierda : corte == 'ceja derecha' ? s.cejaDerecha : 0) >= 2;
   bool isBleedingA = false;
   bool isBleedingB = false;
   bool visionImpairedA = false;
@@ -500,6 +528,10 @@ class FightEngine {
   FightState currentState = FightState.standing;
   Cornerman? playerCorner;
   Referee? assignedReferee;
+
+  /// Cuánto más le mira el árbitro las faltas a A: cuentas pendientes
+  /// (lib/arbitros.dart).
+  double vigilaA = 0;
   bool aHasInitiative = true;
   int _groundStaleMinutes = 0;
 
@@ -887,6 +919,8 @@ class FightEngine {
     if (_desgasteB > 0) fighterB.currentStamina = max(0.0, fighterB.currentStamina - _desgasteB);
     if (isBleedingA) fighterA.currentStamina -= 0.5;
     if (isBleedingB) fighterB.currentStamina -= 0.5;
+    fighterA.currentStamina -= senalesA?.aire ?? 0;
+    fighterB.currentStamina -= senalesB?.aire ?? 0;
     if (breathingImpairedA) fighterA.currentStamina -= 0.8;
     if (breathingImpairedB) fighterB.currentStamina -= 0.8;
 
@@ -940,6 +974,7 @@ class FightEngine {
     }
 
     if (isFightOnGround) {
+      minutosEnElSuelo++;
       _groundStaleMinutes++;
     } else {
       _groundStaleMinutes = 0;
@@ -1034,7 +1069,8 @@ class FightEngine {
         f.currentStamina = (f.currentStamina - aireConLesion(ya.zona) - (!esA && anteLaLesion == 1 ? 2 : 0)).clamp(0.0, 100.0);
         continue;
       }
-      if (_azarLesiones.nextDouble() >= probPorMinuto(f.injuryProneness) * factorLesiones) continue;
+      final double roto = (esA ? senalesA : senalesB)?.masRoturas ?? 1;
+      if (_azarLesiones.nextDouble() >= probPorMinuto(f.injuryProneness) * factorLesiones * roto) continue;
       final ZonaLesionPelea z = zonaSegunElMomento(_azarLesiones, dePie: dePie, enElSuelo: isFightOnGround);
       final bool para = paraLaPelea(z, _azarLesiones);
       final l = LesionDePelea(z, currentRound, paraLaPelea: para);
@@ -1391,7 +1427,8 @@ String _executeStriking(
         final int probCorte = ((25 + (80 - defender.injuryProneness) * 0.45) * _guantes)
             .round()
             .clamp(boxeo ? 4 : 8, 45);
-        if (damage > 12 && rng.nextInt(100) < probCorte) {
+        final double castigada = (aHasInitiative ? senalesB : senalesA)?.masCortes ?? 1;
+        if (damage > 12 && rng.nextInt(100) < probCorte * castigada) {
           return _inflictSpecificCut(attacker, defender, damage, numStrikes);
         }
 
@@ -1647,9 +1684,11 @@ String _executeStriking(
     // Siempre en español: de aquí sale lo que hace el corte (la vista, la
     // respiración), y se traduce al pintarse.
     const List<String> possibleCuts = ['ceja izquierda', 'ceja derecha', 'nariz', 'mejilla', 'frente'];
-    String cutLocation = possibleCuts[rng.nextInt(possibleCuts.length)];
+    final Senales? suyas = aHasInitiative ? senalesB : senalesA;
+    String cutLocation = _dondeSeCorta(possibleCuts, suyas);
 
     bool isAttackerA = aHasInitiative;
+    (isAttackerA ? todosLosCortesB : todosLosCortesA).add(cutLocation);
 
     if (isAttackerA) {
       cutsB.add(cutLocation);
@@ -1698,9 +1737,10 @@ String _executeStriking(
 
     // El remate, con su frase: un hueco detrás de otro no se sabría partir al traducir.
     final bool conCodo = _suyo == null || _suyo == Deporte.muayThai || _suyo == Deporte.lethwei;
+    final String otraVez = _esLaDeSiempre(cutLocation, suyas) ? '\nEs la ceja de siempre: iban a por ella.' : '';
     return conCodo && rng.nextBool()
-        ? "${attacker.name} abre un corte en la $cutLocation de ${defender.name}. $consequence El codazo fue perfecto."
-        : "${attacker.name} abre un corte en la $cutLocation de ${defender.name}. $consequence El golpe rasgó la piel.";
+        ? "${attacker.name} abre un corte en la $cutLocation de ${defender.name}. $consequence El codazo fue perfecto.$otraVez"
+        : "${attacker.name} abre un corte en la $cutLocation de ${defender.name}. $consequence El golpe rasgó la piel.$otraVez";
   }
 
   // ================================================================
@@ -2122,9 +2162,11 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     int cutChance = (top.hasPerk(Perk.codoDeCero) ? 45 : 30) +
         ((80 - bottom.injuryProneness) * 0.45).round();
     cutChance = cutChance.clamp(10, 60);
-    if (rng.nextInt(100) < cutChance) {
+    final Senales? suyas = aHasInitiative ? senalesB : senalesA;
+    if (rng.nextInt(100) < cutChance * (suyas?.masCortes ?? 1)) {
       List<String> gnpCuts = ['frente', 'ceja izquierda', 'ceja derecha'];
-      String cutLoc = gnpCuts[rng.nextInt(gnpCuts.length)];
+      String cutLoc = _dondeSeCorta(gnpCuts, suyas);
+      (aHasInitiative ? todosLosCortesB : todosLosCortesA).add(cutLoc);
       if (aHasInitiative) {
         cutsB.add(cutLoc);
         isBleedingB = true;
@@ -2627,6 +2669,8 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
       double p = _faltaBase * (1.75 - autor.discipline / 62).clamp(0.55, 1.6);
       if (tactica == Tactic.seekKnockout) p *= 1.25;
       if (autor.currentStamina < 35) p *= 1.4;
+      if (assignedReferee?.style == RefereeStyle.estricto) p *= 1.3;
+      if (deA) p *= 1 + vigilaA;
       if (rng.nextDouble() < p) return _sancionar(deA, a, b);
     }
     return null;
@@ -2671,8 +2715,10 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     if (noSigue && tipo.accidental) return pararPorFalta(tipo, autor, victima, a, b);
 
     final double flagrante = (tipo == TipoFalta.rodillazoIlegal ? 0.35 : 0.04) +
-        (estilo == RefereeStyle.justiciero ? 0.08 : 0);
-    final double reincide = estilo == RefereeStyle.justiciero
+        (estilo == RefereeStyle.justiciero ? 0.08 : estilo == RefereeStyle.estricto ? 0.12 : 0);
+    final double reincide = estilo == RefereeStyle.estricto
+        ? 0.9
+        : estilo == RefereeStyle.justiciero
         ? 0.75
         : (estilo == RefereeStyle.permisivo ? 0.3 : 0.55);
 

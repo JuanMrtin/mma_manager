@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'crash_log.dart';
 import 'cuenta.dart';
 import 'catalogo.dart';
+import 'cicatrices.dart';
 import 'clausulas.dart';
 import 'equipo_tecnico.dart';
 import 'tecnicos_de_la_partida.dart';
@@ -19,6 +20,9 @@ import 'aspecto.dart';
 import 'fighter.dart';
 import 'fighter_database.dart' show generateDatabase;
 import 'buzon.dart';
+import 'arbitros.dart';
+import 'cartas.dart';
+import 'ultima_pelea.dart';
 import 'consecuencias.dart';
 import 'manager.dart';
 import 'carrera_deportes.dart';
@@ -1059,6 +1063,7 @@ class SaveGame {
     'contrato': m.contrato?.toJson(),
     'exclusivaDe': m.exclusivaDe,
     'exclusivaHasta': m.exclusivaHasta,
+    if (m.avancesSinNadie > 0) 'sinNadie': m.avancesSinNadie,
     'fightingStyle': m.currentFighter.fightingStyle.index,
     'fighter': _jugadorToJson(m),
     'amateurHistory': m.amateurHistory.map(_recordToJson).toList(),
@@ -1165,6 +1170,10 @@ class SaveGame {
     'casa': m.casa.toJson(),
     if (m.primerosPasos case final p?) 'primerosPasos': [...p],
     'consecuencias': m.consecuencias.toJson(),
+    if (!m.cartas.vacia) 'cartas': m.cartas.toJson(),
+    if (m.assignedReferee != null) 'arbitro': m.assignedReferee!.name,
+    if (m.arbitros.isNotEmpty) 'arbitros': {for (final e in m.arbitros.entries) e.key: e.value.toRow()},
+    if (m.ultimaPelea != null) 'ultimaPelea': m.ultimaPelea!.toRow(),
     'rivalPedido': m.rivalPedido,
     'rivalMotivado': m.rivalMotivado,
     'cabezaEnCasa': m.cabezaEnCasa,
@@ -1390,6 +1399,7 @@ class SaveGame {
     if (f.firmaSeguida) 'firmaSeguida': true,
     if (f.pais.isNotEmpty) 'pais': f.pais,
     if (f.aspecto != null) 'aspecto': f.aspecto!.toJson(),
+    if (f.cicatrices != null) 'cicatrices': [for (final c in f.cicatrices!) c.toRow()],
     'perkPoints': f.perkPoints,
     'followers': f.socialMediaFollowers,
     'perks': f.unlockedPerks.map((p) => p.index).toList(),
@@ -1442,6 +1452,9 @@ class SaveGame {
       'campamento': s.campamento,
       'avancesConCampamento': s.avancesConCampamento,
       'rivalLiga': s.rivalLiga,
+      if (s.despedida) 'despedida': s.fueraDeLiga ? 2 : 1,
+      if (s.vestuario.isNotEmpty) 'vestuario': s.vestuario,
+      if (s.arbitroPedido) 'arbitroPedido': 1,
     };
 
   static ScheduledFight _fechaFromJson(Map<String, dynamic> sf, Manager m) {
@@ -1477,7 +1490,11 @@ class SaveGame {
       ..ruedaCaliente = sf['ruedaCaliente'] == true
       ..campamento = _i(sf['campamento'], 0)
       ..avancesConCampamento = _i(sf['avancesConCampamento'], 0)
-      ..rivalLiga = sf['rivalLiga'] as String? ?? '';
+      ..rivalLiga = sf['rivalLiga'] as String? ?? ''
+      ..despedida = _i(sf['despedida'], 0) > 0
+      ..fueraDeLiga = _i(sf['despedida'], 0) == 2
+      ..vestuario = sf['vestuario'] as String? ?? ''
+      ..arbitroPedido = sf['arbitroPedido'] == 1;
   }
 
   static Map<String, dynamic> _ofertaToJson(FightOffer o) => {
@@ -1788,6 +1805,14 @@ class SaveGame {
     m.casa = TuGente.fromJson(d['casa']);
     m.primerosPasos = d['primerosPasos'] is List ? {for (final x in d['primerosPasos'] as List) '$x'} : null;
     m.consecuencias = Consecuencias.fromJson(d['consecuencias']);
+    m.ultimaPelea = UltimaPelea.fromRow(d['ultimaPelea']);
+    m.cartas = Cartas.fromJson(d['cartas']);
+    if (d['arbitros'] case final Map a) {
+      m.arbitros.addAll({
+        for (final e in a.entries)
+          if (e.value case final List r) '${e.key}': FichaDeArbitro.fromRow(r),
+      });
+    }
     m.rivalPedido = d['rivalPedido'] as String?;
     m.rivalMotivado = d['rivalMotivado'] == true;
     m.cabezaEnCasa = d['cabezaEnCasa'] == true;
@@ -1990,6 +2015,8 @@ class SaveGame {
     final sf = d['scheduledFight'];
     if (sf is Map<String, dynamic>) {
       m.scheduledFight = _fechaFromJson(sf, m);
+      // Antes no se guardaba: al volver, la pelea se quedaba sin árbitro.
+      m.assignedReferee = arbitroPorNombre(d['arbitro']);
     }
     final otra = d['segundaFecha'];
     if (otra is Map<String, dynamic>) {
@@ -2064,6 +2091,7 @@ class SaveGame {
     m.contrato = d['contrato'] is Map ? Contrato.fromJson(Map<String, dynamic>.from(d['contrato'] as Map)) : null;
     m.exclusivaDe = d['exclusivaDe'] as String?;
     m.exclusivaHasta = _i(d['exclusivaHasta'], 0);
+    m.avancesSinNadie = _i(d['sinNadie'], 0);
     // Un contrato firmado antes de la mesa recibe lo que pone su liga: su
     // bolsa, repartida, y sus cláusulas.
     final League? ligaActual = m.currentLeague;
@@ -2111,6 +2139,8 @@ class SaveGame {
       final String? clave = m.entrenadorPrincipal?.clave;
       if (clave != null) m.tuGente!.add(clave);
     }
+    // Una partida de antes de las cartas.
+    if (d['cartas'] == null) m.cartasDeAntes();
     return m;
   }
 
@@ -2160,6 +2190,12 @@ class SaveGame {
     f.firmaSeguida = d['firmaSeguida'] == true;
     f.pais = d['pais'] as String? ?? '';
     f.aspecto = AspectoElegido.fromJson(d['aspecto']);
+    if (d['cicatrices'] is List) {
+      f.cicatrices = [
+        for (final r in d['cicatrices'] as List)
+          if (Cicatriz.fromRow(r) case final Cicatriz c) c,
+      ];
+    }
     f.perkPoints = _i(d['perkPoints'], 0);
     f.socialMediaFollowers = _i(d['followers'], 1000);
 

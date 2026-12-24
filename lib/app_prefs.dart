@@ -14,6 +14,7 @@ class AppPrefs {
   static const _kSonido = 'mma_pref_sonido';
   static const _kVibracion = 'mma_pref_vibracion';
   static const _kAnimaciones = 'mma_pref_animaciones';
+  static const _kVestuario = 'mma_pref_vestuario';
   static const _kPeleas3d = 'mma_pref_peleas_3d';
   static const _kModoEntrenador = 'mma_modo_entrenador';
   static const _kTutorial = 'mma_tutorial_visto';
@@ -26,6 +27,9 @@ class AppPrefs {
   static bool sonido = true;
   static bool vibracion = true;
   static bool animaciones = true;
+
+  /// Pasar por el vestuario antes de cada pelea (lib/vestuario.dart).
+  static bool vestuario = true;
 
   /// Los momentos en 3D están aparcados hasta una actualización futura (petición
   /// del dueño, 23-12-2026): el juego sale solo con el dibujo, sin la opción de
@@ -60,6 +64,7 @@ class AppPrefs {
       sonido = p.getBool(_kSonido) ?? true;
       vibracion = p.getBool(_kVibracion) ?? true;
       animaciones = p.getBool(_kAnimaciones) ?? true;
+      vestuario = p.getBool(_kVestuario) ?? true;
       peleas3d = p.getBool(_kPeleas3d) ?? true;
       modoEntrenador = p.getBool(_kModoEntrenador) ?? false;
       tutorialVisto = p.getBool(_kTutorial) ?? false;
@@ -129,6 +134,11 @@ class AppPrefs {
     for (final pase in _pasesVistos.toList()) {
       await setPaseVisto(pase, false);
     }
+  }
+
+  static Future<void> setVestuario(bool v) async {
+    vestuario = v;
+    await _guardar(_kVestuario, v);
   }
 
   static Future<void> setPeleas3d(bool v) async {
