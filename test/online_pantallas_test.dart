@@ -295,6 +295,14 @@ void main() {
         await servicio.elegir(id, (tactica: Tactic.seekKnockout, consejo: ConsejoDeEsquina.presion));
       }
       codigo = await servicio.compartir(id);
+      // Y una de liga, para que el salón tenga a quién apuntar.
+      String? liga;
+      while (liga == null) {
+        liga = await servicio.buscar();
+      }
+      while (!(await servicio.ver(liga)).resuelta) {
+        await servicio.elegir(liga, (tactica: Tactic.balanced, consejo: ConsejoDeEsquina.ajuste));
+      }
     });
     // La repetición, por su código.
     await toca(const Key('pestana_0'));
@@ -311,10 +319,12 @@ void main() {
     await tester.tap(verla);
     await _corre(tester, 3);
     expect(find.byType(AsaltoEnJaula), findsOneWidget);
-    for (int i = 0; i < 300 && find.byType(CircularProgressIndicator).evaluate().isNotEmpty; i++) {
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    final Stopwatch carga = Stopwatch()..start();
+    while (find.byType(CircularProgressIndicator).evaluate().isNotEmpty && carga.elapsed.inSeconds < 40) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
       await tester.pump(const Duration(milliseconds: 16));
     }
+    expect(find.byType(CircularProgressIndicator), findsNothing);
     for (int i = 0; i < 12; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
       await tester.pump(const Duration(milliseconds: 900));
