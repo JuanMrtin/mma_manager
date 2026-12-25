@@ -47,8 +47,20 @@ class _Seguimos {
 
 const int _kMsDeSalida = 250, _kMsEntre = 160, _kMsDeCola = 500;
 
+/// Deja hechas, con la pantalla quieta, las imágenes del pabellón y del tapiz
+/// de una escena de este tamaño: sin esto, el primer combate abre con un tirón.
+Future<void> prepararEscenaDeTapiz(Deporte d, Size s) async {
+  await _Texturas.cargar();
+  _lugarDelOnline = Estilo2D.lugarDe(d);
+  _Escena.prepararLoQuieto(s);
+}
+
 class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMixin implements SaltaElTramo {
   static const int _msPorFotograma = 32;
+
+  /// Cuántos dibujos hay a la vez (el del combate y el del vídeo encima): las
+  /// cabezas ya hechas se sueltan cuando se va el último.
+  static int _vivos = 0;
 
   late final Ticker _reloj = createTicker(_tic);
   final ValueNotifier<int> _ms = ValueNotifier(0);
@@ -63,6 +75,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   @override
   void initState() {
     super.initState();
+    _vivos++;
     _lugarDelOnline = Estilo2D.lugarDe(widget.deporte);
     _a = _Aspecto.de(widget.yo, _esquinaRoja);
     _b = _Aspecto.de(widget.rival, _esquinaAzul, distintoDe: _a);
@@ -324,7 +337,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   void dispose() {
     _reloj.dispose();
     _ms.dispose();
-    _Escena._soltarCabezas();
+    if (--_vivos == 0) _Escena._soltarCabezas();
     super.dispose();
   }
 

@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'fight_engine.dart' show Tactic;
 import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
-import 'dibujo_2d/escena.dart' show Combate2D, SaltaElTramo;
+import 'dibujo_2d/escena.dart' show Combate2D, SaltaElTramo, prepararEscenaDeTapiz;
 import 'azar.dart';
 import 'cartas.dart';
 import 'main.dart' show FightScreen;
@@ -131,13 +131,32 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     super.initState();
     _c;
     _categoria;
-    if (widget.jugado != null) _cierre = m.cerrarElTorneo(_c);
+    if (widget.jugado != null) {
+      _cierre = m.cerrarElTorneo(_c);
+    } else {
+      // Con el cara a cara ya quieto, se prepara el dibujo del combate.
+      _calor = Timer(const Duration(milliseconds: 500), () {
+        if (mounted) prepararEscenaDeTapiz(_x.deporte, _escena(context));
+      });
+    }
+  }
+
+  Timer? _calor;
+
+  /// Lo que mide el dibujo: cede sitio en las pantallas bajas para que los
+  /// botones quepan siempre enteros.
+  static double _altoDelDibujo(double hueco) => (hueco - 540).clamp(90.0, 260.0);
+
+  Size _escena(BuildContext context) {
+    final Size s = MediaQuery.sizeOf(context);
+    return Size(s.width, _altoDelDibujo(s.height - MediaQuery.paddingOf(context).vertical));
   }
 
   @override
   void dispose() {
     _autoTimer?.cancel();
     _rotuloTimer?.cancel();
+    _calor?.cancel();
     _temblor.dispose();
     _fogonazo.dispose();
     _lista.dispose();
@@ -241,7 +260,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     if (l == null) return;
     _asaltosConMomento.add(l.periodo);
     _enVideo = true;
-    await verElMomento(context, deporte: _x.deporte, lance: l, yo: c.a.nombre, rival: c.b.nombre);
+    await verElMomento(context, deporte: _x.deporte, lance: l, yo: c.a.nombre, rival: c.b.nombre, escena: _escena(context));
     _enVideo = false;
     if (mounted) (_dibujo.currentState as SaltaElTramo?)?.saltar();
   }
@@ -791,8 +810,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     return Stack(children: [
       SafeArea(
         child: LayoutBuilder(builder: (context, hueco) {
-          // El dibujo cede sitio en las pantallas bajas: los botones, siempre enteros.
-          final double alto = (hueco.maxHeight - 540).clamp(90.0, 260.0);
+          final double alto = _altoDelDibujo(hueco.maxHeight);
           return Column(children: [
             RepaintBoundary(
               child: Column(children: [
@@ -841,7 +859,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
               titulo: l.tecnica,
               detalle: '${traducir(_c.ronda(i))}  ·  ${l.lado < 0 ? c.b.nombre : c.a.nombre}',
               icono: Icons.play_circle_outline,
-              onTap: () => verElMomento(context, deporte: _x.deporte, lance: l, yo: c.a.nombre, rival: c.b.nombre),
+              onTap: () => verElMomento(context, deporte: _x.deporte, lance: l, yo: c.a.nombre, rival: c.b.nombre, escena: _escena(context)),
             ),
       ];
 

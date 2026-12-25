@@ -915,6 +915,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       _haySegunda = await SaveGame.cerrarLaPelea(perdida: jugado.caiste);
       if (!mounted) return;
     }
+    // El día que se ha contado, para saber al cerrarlo si se ganó.
+    CuadroDeTorneo? contado = jugado;
     await _irALaPelea(MaterialPageRoute<void>(
       builder: (_) => TatamiScreen(
         manager: widget.manager,
@@ -927,6 +929,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
         guardar: _autoSave,
         momentosEnVideo: true,
         alCerrar: (c) async {
+          contado = c;
+          widget.manager.pausasVividas++;
           _haySegunda = await SaveGame.cerrarLaPelea(perdida: c.caiste);
           await SaveGame.marcarPelea(false);
           await _autoSave();
@@ -935,11 +939,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     ), desdeElVestuario: salida != null);
     _enPelea = false;
     if (jugado != null) {
+      widget.manager.pausasVividas++;
       await SaveGame.marcarPelea(false);
       await _autoSave();
     }
     if (!mounted) return;
     _recarga(() {});
+    // Oro, o la superpelea ganada.
+    if (pideAnuncioTrasPelear(gano: contado?.puesto == 1, pausas: widget.manager.pausasVividas)) {
+      await AdService.showInterstitialIfNeeded(context);
+      if (!mounted) return;
+    }
     _postActionChecks();
   }
 
@@ -977,6 +987,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
         cartas: NocheDeDeporte.nuevas(m, cartasDeAntes),
         enElRing: true,
         guardar: _autoSave);
+    m.pausasVividas++;
     await SaveGame.marcarPelea(false);
     await _autoSave();
     if (!mounted) return;
@@ -998,7 +1009,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           deporte: otro == null ? '' : disciplina(otro).nombre,
           pie: otro == null ? '' : [reglas, if (donde.isNotEmpty) donde].join('  ·  ')),
     ));
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    // Como en la jaula: al cerrar el resultado, no encima.
+    if (pideAnuncioTrasPelear(gano: r.gano, pausas: m.pausasVividas)) {
+      await AdService.showInterstitialIfNeeded(context);
+    }
   }
 
   /// La app se cerró con una pelea en marcha. El combate no se repite: se
@@ -1401,7 +1417,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
 
       // Uno a pantalla completa tras ganar; tras perder no, y en las primeras
       // peleas de la carrera tampoco.
-      if (resultEngine.wonBy(player) && m.pausasVividas > kPausasSinAnuncios) {
+      if (pideAnuncioTrasPelear(gano: resultEngine.wonBy(player), pausas: m.pausasVividas)) {
         await AdService.showInterstitialIfNeeded(context);
       }
       if (mounted) await _abrirGala();

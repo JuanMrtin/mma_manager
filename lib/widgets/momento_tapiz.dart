@@ -37,18 +37,22 @@ List<Lance> momentosDe(CombateDeTapiz c) {
   return l;
 }
 
-Future<void> verElMomento(BuildContext context, {required Deporte deporte, required Lance lance, required String yo, required String rival}) =>
+/// [escena] es el tamaño del dibujo del combate: el vídeo lo repite, ampliado,
+/// para no volver a hacer el pabellón y el tapiz dos veces por momento.
+Future<void> verElMomento(BuildContext context,
+        {required Deporte deporte, required Lance lance, required String yo, required String rival, required Size escena}) =>
     Navigator.of(context).push(MaterialPageRoute<void>(
       fullscreenDialog: true,
-      builder: (_) => MomentoDeTapiz(deporte: deporte, lance: lance, yo: yo, rival: rival),
+      builder: (_) => MomentoDeTapiz(deporte: deporte, lance: lance, yo: yo, rival: rival, escena: escena),
     ));
 
 class MomentoDeTapiz extends StatefulWidget {
   final Deporte deporte;
   final Lance lance;
   final String yo, rival;
+  final Size escena;
 
-  const MomentoDeTapiz({super.key, required this.deporte, required this.lance, required this.yo, required this.rival});
+  const MomentoDeTapiz({super.key, required this.deporte, required this.lance, required this.yo, required this.rival, required this.escena});
 
   @override
   State<MomentoDeTapiz> createState() => _MomentoDeTapizState();
@@ -86,26 +90,42 @@ class _MomentoDeTapizState extends State<MomentoDeTapiz> {
           const SizedBox(height: 10),
           Expanded(
             child: LayoutBuilder(
-              builder: (context, caja) => Center(
-                child: SizedBox(
-                  width: caja.maxWidth,
-                  height: caja.maxHeight.clamp(0, caja.maxWidth * 1.05).toDouble(),
-                  child: Combate2D(
-                    key: _dibujo,
-                    deporte: widget.deporte,
-                    lances: [l],
-                    yo: widget.yo,
-                    rival: widget.rival,
-                    velocidad: 0.65,
-                    saludo: false,
-                    alVer: (n) {
-                      if (!mounted || _visto) return;
-                      Haptics.hito();
-                      setState(() => _visto = true);
-                    },
+              builder: (context, caja) {
+                // Se acercan los luchadores; lo que sobra por los lados se corta.
+                final Size s = widget.escena;
+                final double k = (caja.maxHeight / s.height).clamp(0.5, 1.4);
+                return Center(
+                  child: ClipRect(
+                    child: SizedBox(
+                      width: caja.maxWidth,
+                      height: s.height * k,
+                      child: OverflowBox(
+                        minWidth: s.width,
+                        maxWidth: s.width,
+                        minHeight: s.height,
+                        maxHeight: s.height,
+                        child: Transform.scale(
+                          scale: k,
+                          child: Combate2D(
+                            key: _dibujo,
+                            deporte: widget.deporte,
+                            lances: [l],
+                            yo: widget.yo,
+                            rival: widget.rival,
+                            velocidad: 0.65,
+                            saludo: false,
+                            alVer: (n) {
+                              if (!mounted || _visto) return;
+                              Haptics.hito();
+                              setState(() => _visto = true);
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ),
+                );
+              },
             ),
           ),
           SizedBox(
