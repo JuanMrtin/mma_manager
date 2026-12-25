@@ -254,7 +254,9 @@ void main() {
     await _corre(tester, 5);
     expect(find.byKey(const Key('listoParaElAsalto')), findsOneWidget);
     await _foto(tester, '11_guerra_rincon');
-    await atras();
+    // El rincón no tiene flecha: se sale con el atrás del móvil.
+    await tester.binding.handlePopRoute();
+    await _corre(tester, 2);
     final Finder salir = find.text('SALIR').evaluate().isNotEmpty ? find.text('SALIR') : find.text('Salir');
     await tester.tap(salir);
     await _corre(tester, 3);
