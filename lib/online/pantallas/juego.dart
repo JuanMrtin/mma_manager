@@ -111,7 +111,12 @@ class TiraOnline extends StatelessWidget {
                       margin: const EdgeInsets.only(left: 3),
                       alignment: Alignment.center,
                       color: _colorDe(u.resultado),
-                      child: Tx(u.resultado, style: AppTheme.stat(size: 10, color: AppColors.bg)),
+                      // Un icono y no la letra: se entiende en los tres idiomas.
+                      child: Icon(
+                        u.resultado == 'V' ? Icons.check : (u.resultado == 'D' ? Icons.close : Icons.remove),
+                        size: 11,
+                        color: AppColors.bg,
+                      ),
                     ),
                 ],
               ),
