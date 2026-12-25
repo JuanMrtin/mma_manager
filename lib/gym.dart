@@ -85,7 +85,7 @@ class PlayerGym {
 }
 
 const List<Gym> availableGyms = [
-  Gym(clave:'gimnasio.barrio',name:'Gimnasio Local (Tu Barrio)',description:'Lo básico para empezar. Sacos viejos, una jaula oxidada y muchas ganas.',specialty:GymSpecialty.balanced,monthlyCost:300,qualityMultiplier:1,tier:GymTier.basico,minReputation:0,region:'España'),
+  Gym(clave:'gimnasio.barrio',name:'Gimnasio Local (Tu Barrio)',description:'Lo básico para empezar. Sacos viejos, hierros oxidados y muchas ganas.',specialty:GymSpecialty.balanced,monthlyCost:300,qualityMultiplier:1,tier:GymTier.basico,minReputation:0,region:'España'),
   Gym(clave:'gimnasio.rincon',name:'Club de Boxeo Rincón',description:'Viejo club de boxeo reconvertido. Buen striking básico.',specialty:GymSpecialty.striking,monthlyCost:450,qualityMultiplier:1,tier:GymTier.basico,minReputation:0,region:'España'),
   Gym(clave:'gimnasio.zen',name:'Dojo Zen (Madrid)',description:'Especialistas en sumisiones y ground game.',specialty:GymSpecialty.bjj,monthlyCost:500,qualityMultiplier:1,tier:GymTier.basico,minReputation:0,region:'España'),
   Gym(clave:'gimnasio.iberia',name:'Centro MMA Iberia',description:'El mejor gym polivalente de España. Entrenadores decentes en todas las áreas.',specialty:GymSpecialty.mma,monthlyCost:1200,qualityMultiplier:2,tier:GymTier.medio,minReputation:15,region:'España'),

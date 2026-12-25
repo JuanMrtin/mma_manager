@@ -9,6 +9,7 @@ import 'archivo.dart';
 import 'cercanos.dart';
 import 'establo.dart';
 import 'fighter.dart';
+import 'vivir_del_deporte.dart';
 import 'historias.dart';
 import 'manager.dart';
 import 'memoria.dart';
@@ -106,15 +107,20 @@ extension RealismoDeLaPartida on Manager {
   /// cambiando cada semana.
   List<String> loQueTocaEntrenar({int cuantas = 2}) {
     final Fighter f = currentFighter..initSubSkills();
-    final List<String> cats = kSubSkillsByCategory.keys.toList();
+    // Solo lo que se hace en tu deporte.
+    final Map<String, List<String>> hay = {
+      for (final e in kSubSkillsByCategory.entries)
+        if (e.value.any(seEntrena)) e.key: [for (final k in e.value) if (seEntrena(k)) k],
+    };
+    final List<String> cats = hay.keys.toList();
     double media(String c) {
-      final l = kSubSkillsByCategory[c]!;
+      final l = hay[c]!;
       return l.fold<int>(0, (a, k) => a + (f.subSkills[k] ?? 60)) / l.length;
     }
 
     cats.sort((a, b) => media(a).compareTo(media(b)));
     final String cat = cats[(currentAbsWeek ~/ 3) % min(3, cats.length)];
-    return masFlojasDe(cat, f.subSkills, kSubSkillsByCategory).take(cuantas).toList();
+    return masFlojasDe(cat, f.subSkills, hay).take(cuantas).toList();
   }
 
   /// Si vas tan cargado que hoy no se entrena, porque así lo lleva tu equipo.

@@ -4914,9 +4914,9 @@ ES: Gimnasio Local (Tu Barrio)
 EN: Local Gym (Your Neighbourhood)
 PT: Academia Local (Seu Bairro)
 
-ES: Lo básico para empezar. Sacos viejos, una jaula oxidada y muchas ganas.
-EN: The basics to get started. Old bags, a rusty cage and plenty of desire.
-PT: O básico para começar. Sacos velhos, uma grade enferrujada e muita vontade.
+ES: Lo básico para empezar. Sacos viejos, hierros oxidados y muchas ganas.
+EN: The basics to get started. Old bags, rusty iron and plenty of desire.
+PT: O básico para começar. Sacos velhos, ferros enferrujados e muita vontade.
 
 ES: Club de Boxeo Rincón
 EN: Rincón Boxing Club

@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/cambio_de_deporte.dart';
 import 'package:mma_manager/disciplinas.dart';
+import 'package:mma_manager/fighter.dart';
+import 'package:mma_manager/realismo_de_la_partida.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/lesion_pelea.dart';
 import 'package:mma_manager/manager.dart';
@@ -207,6 +209,29 @@ void main() {
     expect(m.granPrix, isNull);
     expect(m.reality, isNull);
     expect(m.universo.oferta, isNull, reason: 'sin dedicarle nada a la jaula no llaman');
+  });
+
+  test('cada deporte entrena lo suyo, y todo lo que cuenta en él', () {
+    for (final d in Deporte.values) {
+      final suyo = kSeEntrenaEn[d]!;
+      expect(suyo.length, greaterThanOrEqualTo(3), reason: d.name);
+      for (final k in disciplina(d).cuenta.keys) {
+        if (kSubSkillNames.containsKey(k)) expect(suyo, contains(k), reason: '${d.name}: $k');
+      }
+    }
+    final m = vidaEn(Deporte.boxeo);
+    expect(m.seEntrena(kEstrang), isFalse);
+    expect(m.seEntrena(kDerribo), isFalse);
+    for (int i = 0; i < 12; i++) {
+      m.advanceWeek();
+      m.pendingEvent = null;
+      for (final k in m.loQueTocaEntrenar(cuantas: 3)) {
+        expect(m.seEntrena(k), isTrue, reason: k);
+      }
+    }
+    // Preparándote para la jaula, se entrena todo.
+    m.universo.jaulaDedicas = 1;
+    expect(m.seEntrena(kEstrang), isTrue);
   });
 
   test('si eres tú quien llama a la jaula, la IMAF contesta y se guarda', () async {
