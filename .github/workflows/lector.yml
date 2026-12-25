@@ -1,0 +1,58 @@
+# Medida: todo lo que lee quien vive de otro deporte, a la rama lector-salida.
+name: Lector
+
+on:
+  push:
+    branches: [deportes-2d]
+    paths: ['tool/sim/lector*.dart', '.github/workflows/lector.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        grupo:
+          - boxeo,sinGuantes,kickboxing
+          - muayThai,sanda,jiujitsu
+          - sinGi,libre,greco
+          - judo,sambo,combatSambo
+          - karate,taekwondo,boxeoAmateur
+          - muayAmateur,fullContact,lethwei
+          - universitaria,soloSumision,combateDeSuelo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Leer
+        run: |
+          mkdir -p build/leido
+          G='${{ matrix.grupo }}'; N=${G%%,*}
+          for DESDE in nuevo jaula contrato; do
+            DEPORTE=$G ANOS=5 CARRERAS=1 DESDE=$DESDE SALIDA=build/leido/$N-$DESDE.txt flutter test tool/sim/lector_test.dart || true
+          done
+          DEPORTE=$G SALIDA=build/leido/$N-pantallas.txt flutter test tool/sim/lector_pantallas_test.dart || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: leido-${{ strategy.job-index }}
+          path: build/leido
+  juntar:
+    needs: leer
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: todo
+          merge-multiple: true
+      - run: |
+          cd todo && git init -q && git add .
+          git -c user.name=CI -c user.email=ci@users.noreply.github.com commit -qm leido
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:lector-salida

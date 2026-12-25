@@ -16,13 +16,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/apoyo/vida_de_deporte.dart';
 
+final RegExp kDeLaJaula = RegExp(r'\bUFA\b|\bAFL\b|IMAF|Ansgard|Contender|K\.O\.T\.S|\bMMA\b|jaula|octógono|artes marciales mixtas');
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
   final e = Platform.environment;
   final int anos = int.parse(e['ANOS'] ?? '4'), carreras = int.parse(e['CARRERAS'] ?? '1');
   final List<String> solo = (e['DEPORTE'] ?? '').split(',').where((x) => x.isNotEmpty).toList();
-  final bool deLaJaula = e['DESDE'] == 'jaula';
+  final bool conContrato = e['DESDE'] == 'contrato';
+  final bool deLaJaula = e['DESDE'] == 'jaula' || conContrato;
   test('leer', () {
     final Map<String, (int, String)> frases = {};
     for (final d in Deporte.values) {
@@ -41,7 +44,7 @@ void main() {
             ..fightsLeftOnContract = 3
             ..contractSize = 4
             ..currentContractPurse = 20000;
-          m.salirDeTuContrato('');
+          if (!conContrato) m.salirDeTuContrato('');
           m.pasarAVivirDe(d);
         }
         final String yo = m.currentFighter.name;
@@ -49,11 +52,17 @@ void main() {
         void pon(String de, String t, {bool mio = true}) {
           if (t.trim().isEmpty || (!mio && !t.contains(yo) && !t.contains('Prueba'))) return;
           final String k = '$de|${t.replaceAll(RegExp(r'\d+([.,]\d+)*'), '#').replaceAll(yo, 'YO').replaceAll(RegExp(r'\p{Lu}\p{Ll}+( (de |del |la )?\p{Lu}[\p{L}.\-]+)+', unicode: true), 'X')}';
-          final (int n, String x) = frases[k] ?? (0, '${ajenaA(d, t) == null ? '' : '¡${ajenaA(d, t)}! '}[${d.name}] $t');
+          final (int n, String x) = frases[k] ?? (0, '${ajenaA(d, t) == null ? '' : '¡${ajenaA(d, t)}! '}${kDeLaJaula.hasMatch(t) ? '¡JAULA! ' : ''}[${d.name}] $t');
           frases[k] = (n + 1, x);
         }
 
         void mira() {
+          for (final x in m.socialNewsFeed) {
+            if (vistos.add(x.hashCode)) pon('NOTICIA', x);
+          }
+          for (final x in m.tubo.videos) {
+            if (vistos.add(identityHashCode(x))) pon('VIDEO', x.titulo, mio: false);
+          }
           if (m.lastEventOutcome.isNotEmpty) {
             pon('RESULTADO', '${m.lastEventTitle} → ${m.lastEventOutcome}');
             m.lastEventOutcome = '';
