@@ -32,9 +32,9 @@ Future<void> _fuentes() async {
   final String ruta =
       '${Platform.environment['FLUTTER_ROOT'] ?? ''}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
   if (File(ruta).existsSync()) {
-    await (FontLoader(
-      'MaterialIcons',
-    )..addFont(Future.value(ByteData.sublistView(File(ruta).readAsBytesSync())))).load();
+    await (FontLoader('MaterialIcons')
+          ..addFont(Future.value(ByteData.sublistView(File(ruta).readAsBytesSync()))))
+        .load();
   }
 }
 
@@ -68,26 +68,17 @@ void main() {
     addTearDown(tester.view.reset);
     DateTime ahora = DateTime(2026, 3, 1);
     // Cada consulta avanza el reloj de la práctica: así llega el rival.
-    final ServicioPractica servicio = ServicioPractica(reloj: () => ahora = ahora.add(const Duration(seconds: 1)));
+    final ServicioPractica servicio =
+        ServicioPractica(reloj: () => ahora = ahora.add(const Duration(seconds: 1)));
 
-    await tester.pumpWidget(
-      RepaintBoundary(
-        key: _marco,
-        child: AppOnline(servicio: servicio),
-      ),
-    );
+    await tester.pumpWidget(RepaintBoundary(key: _marco, child: AppOnline(servicio: servicio)));
     await _corre(tester, 2);
     await _foto(tester, '1_crear');
     await tester.enterText(find.byType(TextField), 'Ana Ruiz');
     await tester.pump();
-    await tester.tap(find.byKey(const Key('retrato_2')));
-    await _corre(tester, 2);
-    await _foto(tester, '1_crear_elegido');
-    await tester.tap(
-      find.text('Crear peleador'.toUpperCase()).evaluate().isEmpty
-          ? find.text('Crear peleador')
-          : find.text('Crear peleador'.toUpperCase()),
-    );
+    await tester.tap(find.text('Crear peleador'.toUpperCase()).evaluate().isEmpty
+        ? find.text('Crear peleador')
+        : find.text('Crear peleador'.toUpperCase()));
     await _corre(tester, 2);
     await _foto(tester, '2_inicio');
 
@@ -163,11 +154,7 @@ void main() {
       await p.setString('mma_online_practica', jsonEncode(j));
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(
-        RepaintBoundary(
-          key: _marco,
-          child: AppOnline(key: Key(nombre), servicio: ServicioPractica()),
-        ),
-      );
+          RepaintBoundary(key: _marco, child: AppOnline(key: Key(nombre), servicio: ServicioPractica())));
       await _corre(tester, 4);
       await _foto(tester, nombre);
     }

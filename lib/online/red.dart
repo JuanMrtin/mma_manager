@@ -30,9 +30,6 @@ class EstadoOnline {
   final Map<String, dynamic> j;
 
   String get nombre => j['nombre'] as String;
-
-  /// El retrato elegido al crear el peleador.
-  int? get retrato => (j['retrato'] as num?)?.toInt();
   EstiloOnline get estilo => EstiloOnline.values.byName(j['estilo'] as String);
   List<int> get base => [for (final v in j['base'] as List) (v as num).toInt()];
 
@@ -82,8 +79,6 @@ class VistaPelea {
   bool get elegido => j['elegido'] as bool;
   String get yo => j['yo']['nombre'] as String;
   String get rival => j['rival']['nombre'] as String;
-  int? get retratoMio => (j['yo']['retrato'] as num?)?.toInt();
-  int? get retratoRival => (j['rival']['retrato'] as num?)?.toInt();
   EstiloOnline get estiloRival => EstiloOnline.values.byName(j['rival']['estilo'] as String);
   String? get ganador => j['ganador'] as String?;
   String get metodo => j['metodo'] as String? ?? '';
@@ -97,33 +92,33 @@ class VistaPelea {
   String? get miResultado => ganador == null
       ? null
       : ganador == 'empate'
-      ? 'E'
-      : (ganador == (soyB ? 'b' : 'a') ? 'V' : 'D');
+          ? 'E'
+          : (ganador == (soyB ? 'b' : 'a') ? 'V' : 'D');
 
   List<PeleaAnterior> get ultimasDelRival => [
-    for (final u in j['rival']['ultimas'] as List)
-      (
-        contra: u['contra'] as String,
-        resultado: u['resultado'] as String,
-        metodo: u['metodo'] as String? ?? '',
-        asalto: (u['asalto'] as num?)?.toInt() ?? 0,
-        tacticas: [for (final t in u['tacticas'] as List) t as String?],
-      ),
-  ];
+        for (final u in j['rival']['ultimas'] as List)
+          (
+            contra: u['contra'] as String,
+            resultado: u['resultado'] as String,
+            metodo: u['metodo'] as String? ?? '',
+            asalto: (u['asalto'] as num?)?.toInt() ?? 0,
+            tacticas: [for (final t in u['tacticas'] as List) t as String?],
+          ),
+      ];
 }
 
 typedef FilaClasificacion = ({String nombre, int puntos, int victorias, int derrotas, bool yo});
 
 List<FilaClasificacion> _filas(List<dynamic> l) => [
-  for (final f in l)
-    (
-      nombre: f['nombre'] as String,
-      puntos: (f['puntos'] as num).toInt(),
-      victorias: (f['victorias'] as num).toInt(),
-      derrotas: (f['derrotas'] as num).toInt(),
-      yo: f['yo'] as bool,
-    ),
-];
+      for (final f in l)
+        (
+          nombre: f['nombre'] as String,
+          puntos: (f['puntos'] as num).toInt(),
+          victorias: (f['victorias'] as num).toInt(),
+          derrotas: (f['derrotas'] as num).toInt(),
+          yo: f['yo'] as bool,
+        ),
+    ];
 
 abstract class ServicioOnline {
   /// Contra la máquina y sin internet.
@@ -131,7 +126,7 @@ abstract class ServicioOnline {
 
   /// null: todavía no tienes peleador.
   Future<EstadoOnline?> estado();
-  Future<void> crear(String nombre, EstiloOnline estilo, List<int> base, {int retrato = 0});
+  Future<void> crear(String nombre, EstiloOnline estilo, List<int> base);
   Future<void> cambiarEstilo(EstiloOnline estilo);
 
   /// Sube un atributo (índice 0-7) con puntos de entrenamiento.
@@ -167,11 +162,9 @@ class ServicioSupabase implements ServicioOnline {
     final http.Response r;
     try {
       r = await _red
-          .post(
-            Uri.parse('$url$ruta'),
-            headers: {'apikey': clave, 'Authorization': 'Bearer $token', 'Content-Type': 'application/json'},
-            body: jsonEncode(cuerpo),
-          )
+          .post(Uri.parse('$url$ruta'),
+              headers: {'apikey': clave, 'Authorization': 'Bearer $token', 'Content-Type': 'application/json'},
+              body: jsonEncode(cuerpo))
           .timeout(const Duration(seconds: 12));
     } catch (_) {
       throw const ErrorOnline('sin_conexion');
@@ -191,9 +184,8 @@ class ServicioSupabase implements ServicioOnline {
     _refresco ??= p.getString(_guardado);
     Map<String, dynamic>? s;
     if (_refresco != null) {
-      s = await _post('/auth/v1/token?grant_type=refresh_token', {
-        'refresh_token': _refresco,
-      }, conSesion: false) as Map<String, dynamic>;
+      s = await _post('/auth/v1/token?grant_type=refresh_token', {'refresh_token': _refresco}, conSesion: false)
+          as Map<String, dynamic>;
     } else {
       s = await _post('/auth/v1/signup', const <String, dynamic>{}, conSesion: false) as Map<String, dynamic>;
     }
@@ -213,8 +205,8 @@ class ServicioSupabase implements ServicioOnline {
   }
 
   @override
-  Future<void> crear(String nombre, EstiloOnline estilo, List<int> base, {int retrato = 0}) =>
-      _rpc('crear_peleador', {'p_nombre': nombre, 'p_estilo': estilo.name, 'p_base': base, 'p_retrato': retrato});
+  Future<void> crear(String nombre, EstiloOnline estilo, List<int> base) =>
+      _rpc('crear_peleador', {'p_nombre': nombre, 'p_estilo': estilo.name, 'p_base': base});
 
   @override
   Future<void> cambiarEstilo(EstiloOnline estilo) => _rpc('cambiar_estilo', {'p_estilo': estilo.name});
@@ -248,27 +240,15 @@ class ServicioSupabase implements ServicioOnline {
 }
 
 const List<String> _nombres = [
-  'Toro Vega',
-  'Iván Roca',
-  'Nico Salas',
-  'Bruno Faria',
-  'Rafa Lince',
-  'Dani Coloso',
-  'Leo Bastos',
-  'Marco Trueno',
-  'Saúl Yunque',
-  'Pablo Ceniza',
-  'Hugo Marea',
-  'Teo Barros',
-  'Gael Fierro',
-  'Adri Roble',
+  'Toro Vega', 'Iván Roca', 'Nico Salas', 'Bruno Faria', 'Rafa Lince', 'Dani Coloso', 'Leo Bastos',
+  'Marco Trueno', 'Saúl Yunque', 'Pablo Ceniza', 'Hugo Marea', 'Teo Barros', 'Gael Fierro', 'Adri Roble',
 ];
 
 /// La práctica: las mismas cuentas que el servidor, guardadas en el móvil, con
 /// rivales inventados que decide la máquina.
 class ServicioPractica implements ServicioOnline {
   ServicioPractica({DateTime Function()? reloj, this.esperaDeRival = const Duration(seconds: 2)})
-    : _ahora = reloj ?? DateTime.now;
+      : _ahora = reloj ?? DateTime.now;
 
   final DateTime Function() _ahora;
   final Duration esperaDeRival;
@@ -321,28 +301,15 @@ class ServicioPractica implements ServicioOnline {
   }
 
   @override
-  Future<void> crear(String nombre, EstiloOnline estilo, List<int> base, {int retrato = 0}) async {
+  Future<void> crear(String nombre, EstiloOnline estilo, List<int> base) async {
     await _leer();
     final String n = nombre.trim();
     if (n.length < 3 || n.length > 20) throw const ErrorOnline('nombre_no_valido');
     if (!repartoValido(base)) throw const ErrorOnline('reparto_invalido');
     _yo = {
-      'nombre': n,
-      'retrato': retrato,
-      'estilo': estilo.name,
-      'base': base,
-      'mejoras': <int>[],
-      'monedas': 0,
-      'division': 1,
-      'puntos': 0,
-      'marca': 0,
-      'descensos': 0,
-      'victorias': 0,
-      'derrotas': 0,
-      'empates': 0,
-      'peleasDeLaSemana': 0,
-      'semana': 0,
-      'puedeCambiarEstilo': true,
+      'nombre': n, 'estilo': estilo.name, 'base': base, 'mejoras': <int>[], 'monedas': 0, 'division': 1,
+      'puntos': 0, 'marca': 0, 'descensos': 0, 'victorias': 0, 'derrotas': 0, 'empates': 0, 'peleasDeLaSemana': 0,
+      'semana': 0, 'puedeCambiarEstilo': true,
       'acaba': _ahora().add(const Duration(days: 14)).toIso8601String(),
     };
     await _escribir();
@@ -403,18 +370,15 @@ class ServicioPractica implements ServicioOnline {
       'elecciones': <dynamic>[],
       'elegida': null,
       'relato': null,
-      'a': {...fichaAJson(FichaOnline(e.nombre, e.estilo, e.atributos)), 'retrato': e.retrato ?? 0},
-      'b': {
-        ...fichaAJson(FichaOnline(_nombres[azar.nextInt(_nombres.length)], estilo, base)),
-        // Que no salga con tu misma cara.
-        'retrato': ((e.retrato ?? 0) + 1 + azar.nextInt(6)) % 7,
-      },
+      'a': fichaAJson(FichaOnline(e.nombre, e.estilo, e.atributos)),
+      'b': fichaAJson(FichaOnline(_nombres[azar.nextInt(_nombres.length)], estilo, base)),
     };
     await _escribir();
     return id;
   }
 
-  Map<String, dynamic> _la(String id) => _pelea?['id'] == id ? _pelea! : (throw const ErrorOnline('no_es_tu_pelea'));
+  Map<String, dynamic> _la(String id) =>
+      _pelea?['id'] == id ? _pelea! : (throw const ErrorOnline('no_es_tu_pelea'));
 
   @override
   Future<VistaPelea> ver(String pelea) async {
@@ -431,13 +395,8 @@ class ServicioPractica implements ServicioOnline {
       'asaltoActual': p['asaltoActual'],
       'quedanMs': max(0, ahoraPlazo.difference(_ahora()).inMilliseconds),
       'elegido': p['elegida'] != null,
-      'yo': {'nombre': p['a']['nombre'], 'estilo': p['a']['estilo'], 'retrato': p['a']['retrato']},
-      'rival': {
-        'nombre': p['b']['nombre'],
-        'estilo': p['b']['estilo'],
-        'retrato': p['b']['retrato'],
-        'ultimas': <dynamic>[],
-      },
+      'yo': {'nombre': p['a']['nombre'], 'estilo': p['a']['estilo']},
+      'rival': {'nombre': p['b']['nombre'], 'estilo': p['b']['estilo'], 'ultimas': <dynamic>[]},
       'relato': p['relato'],
       'ganador': p['ganador'],
       'metodo': p['metodo'],

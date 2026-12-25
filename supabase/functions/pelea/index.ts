@@ -86,15 +86,15 @@ Deno.serve(async (req) => {
     : { data: [] };
   const { data: elegido } = await db.from('decisiones').select('asalto')
     .eq('pelea', id).eq('lado', lado).eq('asalto', p.asalto_actual);
-  // De las fichas solo salen el nombre, el estilo y el retrato: los números del rival, no.
+  // De las fichas solo salen el nombre y el estilo: los números del rival, no.
   return json({
     lado,
     estado: p.estado,
     asaltoActual: p.asalto_actual,
     quedanMs: Math.max(0, Date.parse(p.plazo) - Date.now()),
     elegido: (elegido?.length ?? 0) > 0,
-    yo: { nombre: mia.nombre, estilo: mia.estilo, retrato: mia.retrato },
-    rival: { nombre: suya.nombre, estilo: suya.estilo, retrato: suya.retrato, ultimas: ultimas ?? [] },
+    yo: { nombre: mia.nombre, estilo: mia.estilo },
+    rival: { nombre: suya.nombre, estilo: suya.estilo, ultimas: ultimas ?? [] },
     relato: p.relato,
     ganador: p.ganador,
     metodo: p.metodo,

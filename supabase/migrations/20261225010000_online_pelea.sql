@@ -48,7 +48,7 @@ $$;
 create function estado_online() returns jsonb
 language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
-    'id', p.id, 'nombre', p.nombre, 'retrato', p.retrato, 'estilo', p.estilo, 'base', p.base,
+    'id', p.id, 'nombre', p.nombre, 'estilo', p.estilo, 'base', p.base,
     'mejoras', coalesce((select jsonb_agg(atributo order by n) from mejoras where peleador = p.id), '[]'),
     'monedas', p.monedas, 'division', p.division, 'coronas', p.coronas, 'marca', p.marca, 'puntos', p.puntos, 'rating', p.rating,
     'victorias', p.victorias, 'derrotas', p.derrotas, 'empates', p.empates,
