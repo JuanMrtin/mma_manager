@@ -105,6 +105,9 @@ enum Estilo2D {
 const Color _blancoDeKimono = Color(0xFFE9E4DA), _azulDeKimono = Color(0xFF2F5C9E);
 
 /// La ropa de cada deporte. [azul] es la segunda esquina.
+/// Como en la competición: tú en la esquina roja y el otro en la azul.
+const Color _esquinaRoja = Color(0xFFC0342B), _esquinaAzul = Color(0xFF2A62C4);
+
 void _vestir(_Aspecto a, Deporte d, Color esquina, {required bool azul}) {
   final Color oscuro = Color.lerp(esquina, const Color(0xFF15110F), 0.45)!;
   final Color kimono = azul ? _azulDeKimono : _blancoDeKimono;

@@ -55,10 +55,10 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   void initState() {
     super.initState();
     _lugarDelOnline = Estilo2D.lugarDe(widget.deporte);
-    _a = _Aspecto.de(widget.yo, AppTheme.skin.ink);
-    _b = _Aspecto.de(widget.rival, AppTheme.rival, distintoDe: _a);
-    _vestir(_a, widget.deporte, AppTheme.skin.ink, azul: false);
-    _vestir(_b, widget.deporte, AppTheme.rival, azul: true);
+    _a = _Aspecto.de(widget.yo, _esquinaRoja);
+    _b = _Aspecto.de(widget.rival, _esquinaAzul, distintoDe: _a);
+    _vestir(_a, widget.deporte, _esquinaRoja, azul: false);
+    _vestir(_b, widget.deporte, _esquinaAzul, azul: true);
     _preparar();
     _Texturas.cargar().then((_) {
       if (mounted) setState(() {});
