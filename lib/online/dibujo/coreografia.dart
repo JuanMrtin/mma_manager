@@ -197,10 +197,9 @@ class _Montador {
   /// Entre golpe y golpe no se quedan de estatua: en el suelo pelean la
   /// posición, en el clinch se empujan y de pie se miden.
   void bregar(double desde, double hasta) {
-    bool par = false;
+    int vez = 0;
     for (double t = desde + 700; t < hasta - 600; t += 1300) {
-      par = !par;
-      final double v = par ? 1 : -1;
+      final double v = vez.isEven ? 1 : -1;
       final _Par p = switch (sitio) {
         _Sitio.pie => (
             _mover(_guardia(-0.30 + 0.05 * v), rumbo),
@@ -210,13 +209,19 @@ class _Montador {
             _mover(_clinchP.en(-0.17 + 0.06 * v), rumbo),
             _mover(_clinchP.en(0.17 + 0.06 * v, -1), rumbo),
           ),
-        _Sitio.suelo => par
-            ? _lados(arriba, _montadoP.con(tronco: 44, cabeza: 30, hD: 85, cD: 80).en(0.38),
-                _abajo2P.en(0.30, -1))
-            : _lados(arriba, _montadoP.con(tronco: 4, cabeza: 8, hT: 120, cT: 120).en(0.33),
-                _abajoP.con(hD: 112, cD: 70, hT: 100, cT: 90, cabeza: 34).en(0.30, -1)),
+        // En el suelo, tres cosas: se echa encima a controlar, se yergue a
+        // cargar el golpe y trabaja los brazos del de abajo.
+        _Sitio.suelo => switch (vez % 3) {
+            0 => _lados(arriba, _montadoP.con(tronco: 74, cabeza: 34, hD: 30, cD: 55, hT: 40, cT: 70).en(0.40),
+                _abajoP.con(hD: 100, cD: 60, hT: 92, cT: 70, cabeza: 30).en(0.30, -1)),
+            1 => _lados(arriba, _montadoP.con(tronco: -8, cabeza: 14, hD: 130, cD: 150, hT: 35, cT: 110).en(0.32),
+                _abajo2P.en(0.30, -1)),
+            _ => _lados(arriba, _montadoP.con(tronco: 34, cabeza: 30, hD: 45, cD: 20, hT: 70, cT: 35).en(0.37),
+                _abajoP.con(y: 0.09, tronco: -84, hD: 120, cD: 100).en(0.29, -1)),
+          },
       };
       clave(t, p);
+      vez++;
     }
   }
 
