@@ -711,7 +711,7 @@ class _Montador {
         clave(ini + d * 0.30, (yo.en(-0.22), el.en(0.22, -1)), capas: _Capas.normal);
         clave(ini + d * 0.62, (yo.en(-0.22), el.en(0.22, -1)), capas: _Capas.normal);
         clave(ini + d * 0.80, (_base(-0.30), _base(0.30, -1)), capas: _Capas.normal);
-        if (estilo == Estilo2D.boxeo || estilo == Estilo2D.kick) sonido(ini + d * 0.32, Sfx.bellStart);
+        if (estilo == Estilo2D.boxeo || estilo == Estilo2D.kick) sonido(ini + d * 0.32, Sfx.bell);
       case Accion.celebracion:
         sitio = _Sitio.pie;
         clave(ini, neutro());
