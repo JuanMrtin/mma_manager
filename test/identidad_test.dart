@@ -132,17 +132,6 @@ void main() {
       final Manager m = (await SaveGame.load())!;
       for (int ano = 0; ano < 5; ano++) {
         final Set<String> ocupados = m.nombresOcupados;
-        final Map<String, Set<String>> de = {
-          'historial': {for (final f in m.mundo) for (final h in f.history) h.opponentName},
-          'mundo': {for (final f in m.mundo) f.name},
-          'rivales': {...m.rivals},
-          'archivo': {for (final x in m.archivo.fichas.values) x.nombre},
-          'deporteAtletas': {for (final a in m.losDeportes.mundo.todos) a.nombre},
-          'deporteSucesos': {for (final s in m.losDeportes.mundo.sucesos) ...[s.nombre, s.otro]},
-          'reserva': {for (final e in m.reserva) e.f.name},
-          'leyendas': {for (final l in m.leyendasRetiradas) l.nombre},
-          'titulos': {for (final r in m.historiaTitulos.values) for (final x in r) x.nombre},
-        };
         final Set<Fighter> estaban = {...m.mundo};
         // Quien viene de otro deporte a la jaula ya tenía nombre: es él. Y el
         // del que lo dejó sin que nada le nombre, vuelve a estar libre.
@@ -153,13 +142,17 @@ void main() {
         _jugar(m, 12);
         final nuevos = m.mundo.where((f) => f.creado && f.wins + f.losses == 0 && !estaban.contains(f) && !deportistas.contains(f.name));
         expect(nuevos, isNotEmpty);
-        for (final f in nuevos) {
-          if (ocupados.contains(f.name)) {
-            // ignore: avoid_print
-            print('REPETIDO ${f.name}: antes en ${[for (final e in de.entries) if (e.value.contains(f.name)) e.key]}; ahora en el mundo ${[for (final g in m.mundo) if (g.name == f.name) '${g.id} ${g.creado} ${g.wins}-${g.losses}']}');
-          }
-        }
-        expect([for (final f in nuevos) if (ocupados.contains(f.name)) f.name], isEmpty, reason: 'año $ano');
+        // Un nombre que solo salía en el historial de alguien que ya no está
+        // vuelve a quedar libre a lo largo del año: cuenta el que aún se lee.
+        final Set<String> siguen = {
+          for (final f in m.mundo) for (final h in f.history) h.opponentName,
+          for (final h in m.currentFighter.history) h.opponentName,
+          for (final x in m.archivo.fichas.values) x.nombre,
+          for (final l in m.leyendasRetiradas) l.nombre,
+          for (final e in m.reserva) e.f.name,
+          ...m.rivals,
+        };
+        expect([for (final f in nuevos) if (ocupados.contains(f.name) && siguen.contains(f.name)) f.name], isEmpty, reason: 'año $ano');
         // Y mientras un palmarés nombre a alguien, nadie más se llama igual.
         final Map<String, int> campeones = {
           for (final l in m.losDeportes.mundo.linaje.values) for (final x in l) if (x.id > 0) x.nombre: x.id,

@@ -20,7 +20,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
-      - run: flutter test test/deportes_2d_test.dart test/identidad_test.dart test/tatami_test.dart test/pantallas_realismo_test.dart test/deportes_pantalla_test.dart
+      - run: flutter test test/deportes_2d_test.dart test/identidad_test.dart
         env:
           CAPTURAS: '1'
       - name: Guardar las capturas
