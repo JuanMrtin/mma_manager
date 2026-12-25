@@ -1,6 +1,7 @@
 // Las pantallas del online de punta a punta contra la práctica, a 360 dp y con
 // las fuentes de verdad. Cualquier desborde falla. Con CAPTURAS=1 guarda PNG
 // en test/online_capturas/ para verlas.
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -12,6 +13,7 @@ import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/online/dibujo/escena.dart' show AsaltoEnJaula;
 import 'package:mma_manager/online/main_online.dart';
 import 'package:mma_manager/online/red.dart';
+import 'package:mma_manager/online/reglas_online.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final GlobalKey _marco = GlobalKey();
@@ -86,7 +88,9 @@ void main() {
       await _foto(tester, '2_$nombre');
     }
     await tester.tap(find.byKey(const Key('buscarPelea')));
-    await _corre(tester, 1);
+    for (int i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 150));
+    }
     await _foto(tester, '3_buscando');
     await _corre(tester, 8);
     expect(find.byKey(const Key('listoParaElAsalto')), findsOneWidget);
@@ -129,4 +133,34 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));
   }, timeout: const Timeout(Duration(minutes: 6)));
+
+  testWidgets('el combate de ascenso y la cima', (tester) async {
+    await tester.runAsync(_fuentes);
+    SharedPreferences.setMockInitialValues({});
+    tester.view
+      ..physicalSize = const Size(720, 1480)
+      ..devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    final ServicioPractica antes = ServicioPractica();
+    await antes.crear('Ana Ruiz', EstiloOnline.striker, List.filled(8, 60));
+    final SharedPreferences p = await SharedPreferences.getInstance();
+
+    for (final (division, puntos, nombre) in const [(3, 500, '8_ascenso'), (7, 930, '9_leyenda')]) {
+      final Map<String, dynamic> j = jsonDecode(p.getString('mma_online_practica')!) as Map<String, dynamic>;
+      (j['yo'] as Map<String, dynamic>)
+        ..['division'] = division
+        ..['puntos'] = puntos;
+      await p.setString('mma_online_practica', jsonEncode(j));
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+          RepaintBoundary(key: _marco, child: AppOnline(key: Key(nombre), servicio: ServicioPractica())));
+      await _corre(tester, 4);
+      await _foto(tester, nombre);
+    }
+    await tester.tap(find.byKey(const Key('pestana_3')));
+    await _corre(tester, 3);
+    await _foto(tester, '9_leyenda_divisiones');
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5));
+  });
 }
