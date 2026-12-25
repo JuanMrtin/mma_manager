@@ -294,7 +294,6 @@ void main() {
       while (!(await servicio.ver(id)).resuelta) {
         await servicio.elegir(id, (tactica: Tactic.seekKnockout, consejo: ConsejoDeEsquina.presion));
       }
-      codigo = await servicio.compartir(id);
       // Y una de liga, para que el salón tenga a quién apuntar.
       String? liga;
       while (liga == null) {
@@ -303,6 +302,8 @@ void main() {
       while (!(await servicio.ver(liga)).resuelta) {
         await servicio.elegir(liga, (tactica: Tactic.balanced, consejo: ConsejoDeEsquina.ajuste));
       }
+      // La que se comparte es la de después de elegir pantalón (blanco).
+      codigo = await servicio.compartir(liga);
     });
     // La repetición, por su código.
     await toca(const Key('pestana_0'));
