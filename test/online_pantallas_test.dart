@@ -222,6 +222,10 @@ void main() {
     await _corre(tester, 3);
 
     Future<void> toca(Key k) async {
+      // En una lista, lo que queda lejos ni se ha construido.
+      if (find.byKey(k).evaluate().isEmpty) {
+        await tester.scrollUntilVisible(find.byKey(k), 300, scrollable: find.byType(Scrollable).first);
+      }
       await tester.ensureVisible(find.byKey(k));
       await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.byKey(k));
