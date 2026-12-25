@@ -11700,6 +11700,7 @@ const Map<String, String> kEsPt = {
   'Los medios internacionales cubren el evento. La presión es real.': 'A mídia internacional cobre o evento. A pressão é real.',
   'Los mejores': 'Os melhores',
   'Los mejores años. Lo que se gana ahora es lo que se lleva a las grandes noches.': 'Os melhores anos. O que se ganha agora é o que se leva para as grandes noites.',
+  'Los mejores de tu deporte, organización a organización. Ganar sube puestos y perder los baja.': 'Os melhores do seu esporte, organização por organização. Ganhar sobe posições e perder faz cair.',
   'Los mejores guantes del mercado. Embajador de marca.': 'As melhores luvas do mercado. Embaixador da marca.',
   'Los mejores hilos de las MMA, aquí. Actualidad, vídeos y opinión': 'Os melhores fios do MMA, aqui. Atualidade, vídeos e opinião',
   'Los mejores médicos. Los pago yo, y no se discute.': 'Os melhores médicos. Eu pago, e não se discute.',

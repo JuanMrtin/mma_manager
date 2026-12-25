@@ -509,7 +509,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
 
     // Garantizar que campTrainSkills tiene al menos una selección por defecto
     if (widget.manager.campTrainSkills.isEmpty) {
-      widget.manager.campTrainSkills.add(kJab);
+      // La primera que se hace en lo tuyo: a un luchador, nada de jab.
+      widget.manager.campTrainSkills.add(widget.manager.seEntrena(kJab) ? kJab : widget.manager.loQueTocaEntrenar(cuantas: 1).first);
     }
 
     // Renombrados del jugador: se aplican a la base recién generada, antes de

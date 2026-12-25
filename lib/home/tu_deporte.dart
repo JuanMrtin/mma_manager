@@ -348,7 +348,14 @@ extension _TuDeporte on _HomeScreenState {
     if (d == null) return kSubSkillsByCategory.entries;
     final c = disciplina(d).cuenta;
     double peso(MapEntry<String, List<String>> e) => e.value.fold(0.0, (t, k) => t + (c[k] ?? 0));
-    return kSubSkillsByCategory.entries.toList()..sort((a, b) => peso(b).compareTo(peso(a)));
+    // Lo que no es de tu deporte no sale (salvo lo que ya tengas marcado, para
+    // poder desmarcarlo).
+    bool sale(String k) => widget.manager.seEntrena(k) || _selectedSubSkills.contains(k) || _campTrainSubSkills.contains(k);
+    final l = kSubSkillsByCategory.entries.toList()..sort((a, b) => peso(b).compareTo(peso(a)));
+    return [
+      for (final e in l)
+        if (e.value.any(sale)) MapEntry(e.key, [for (final k in e.value) if (sale(k)) k]),
+    ];
   }
 
   // ── RANKING ───────────────────────────────────────────────────────────────

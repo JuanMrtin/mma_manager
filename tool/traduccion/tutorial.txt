@@ -2262,3 +2262,7 @@ PT: REPLAY
 ES: BESTAR
 EN: BESTAR
 PT: BESTAR
+
+ES: Los mejores de tu deporte, organización a organización. Ganar sube puestos y perder los baja.
+EN: The best in your sport, organization by organization. Winning moves you up and losing moves you down.
+PT: Os melhores do seu esporte, organização por organização. Ganhar sobe posições e perder faz cair.

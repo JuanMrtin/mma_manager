@@ -11700,6 +11700,7 @@ const Map<String, String> kEsEn = {
   'Los medios internacionales cubren el evento. La presión es real.': 'International media are covering the event. The pressure is real.',
   'Los mejores': 'The best',
   'Los mejores años. Lo que se gana ahora es lo que se lleva a las grandes noches.': 'The best years. What you gain now is what you take to the big nights.',
+  'Los mejores de tu deporte, organización a organización. Ganar sube puestos y perder los baja.': 'The best in your sport, organization by organization. Winning moves you up and losing moves you down.',
   'Los mejores guantes del mercado. Embajador de marca.': 'The best gloves on the market. Brand ambassador.',
   'Los mejores hilos de las MMA, aquí. Actualidad, vídeos y opinión': 'The best MMA threads, right here. News, videos and opinion',
   'Los mejores médicos. Los pago yo, y no se discute.': 'The best doctors. I\'m paying, and it\'s not up for discussion.',

@@ -20,7 +20,7 @@ import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
 import 'disciplinas.dart';
 import 'familias.dart';
-import 'fighter.dart' show kSubSkillNames;
+import 'fighter.dart';
 import 'manager.dart';
 import 'medios.dart';
 import 'objetivos.dart';
@@ -48,6 +48,31 @@ class SiguientePaso {
   final bool ya;
   const SiguientePaso(this.org, this.que, {this.ya = false});
 }
+
+/// Lo que se trabaja en cada deporte (nada de estrangulaciones a un boxeador).
+const Map<Deporte, Set<String>> kSeEntrenaEn = {
+  Deporte.boxeo: {kJab, kCruzado, kGancho, kMovimiento},
+  Deporte.boxeoAmateur: {kJab, kCruzado, kGancho, kMovimiento},
+  Deporte.sinGuantes: {kJab, kCruzado, kGancho, kMovimiento},
+  Deporte.kickboxing: {kJab, kCruzado, kGancho, kPatadas, kMovimiento},
+  Deporte.fullContact: {kJab, kCruzado, kGancho, kPatadas, kMovimiento},
+  Deporte.muayThai: {kJab, kCruzado, kGancho, kPatadas, kMovimiento, kClinch, kDefClinch},
+  Deporte.muayAmateur: {kJab, kCruzado, kGancho, kPatadas, kMovimiento, kClinch, kDefClinch},
+  Deporte.lethwei: {kJab, kCruzado, kGancho, kPatadas, kMovimiento, kClinch, kDefClinch},
+  Deporte.karate: {kJab, kCruzado, kPatadas, kMovimiento},
+  Deporte.taekwondo: {kCruzado, kPatadas, kMovimiento},
+  Deporte.sanda: {kJab, kCruzado, kGancho, kPatadas, kMovimiento, kDerribo, kSprawl, kClinch, kDefClinch},
+  Deporte.judo: {kDerribo, kSprawl, kClinch, kDefClinch, kControlSuelo, kEstrang, kLlaves, kDefSub},
+  Deporte.libre: {kDerribo, kSprawl, kClinch, kDefClinch, kControlSuelo},
+  Deporte.greco: {kDerribo, kSprawl, kClinch, kDefClinch, kControlSuelo},
+  Deporte.universitaria: {kDerribo, kSprawl, kClinch, kDefClinch, kControlSuelo},
+  Deporte.jiujitsu: {kDerribo, kSprawl, kControlSuelo, kGuardWork, kEstrang, kLlaves, kDefSub},
+  Deporte.sinGi: {kDerribo, kSprawl, kControlSuelo, kGuardWork, kEstrang, kLlaves, kDefSub},
+  Deporte.soloSumision: {kDerribo, kSprawl, kControlSuelo, kGuardWork, kEstrang, kLlaves, kDefSub},
+  Deporte.combateDeSuelo: {kDerribo, kSprawl, kControlSuelo, kGuardWork, kEstrang, kLlaves, kDefSub},
+  Deporte.sambo: {kDerribo, kSprawl, kClinch, kDefClinch, kControlSuelo, kLlaves, kDefSub},
+  Deporte.combatSambo: {kJab, kCruzado, kGancho, kPatadas, kMovimiento, kDerribo, kSprawl, kClinch, kDefClinch, kControlSuelo, kGuardWork, kEstrang, kLlaves, kDefSub},
+};
 
 extension VivirDelDeporte on Manager {
   Universo get universo => losDeportes.universo;
@@ -127,6 +152,14 @@ extension VivirDelDeporte on Manager {
     selectedTrainSkills = {for (final e in c.take(2)) e.key};
   }
 
+  /// Lo que tiene sentido entrenar. Viviendo de otro deporte, solo lo que se
+  /// hace en él; si te preparas para la jaula, todo.
+  bool seEntrena(String k) {
+    final Deporte? d = deportePrincipal;
+    if (!viveDeOtroDeporte || d == null || universo.jaulaDedicas > 0) return true;
+    return kSeEntrenaEn[d]!.contains(k);
+  }
+
   /// Vivir de [d] a partir de hoy; null, de la jaula.
   void pasarAVivirDe(Deporte? d) {
     final f = currentFighter;
@@ -144,6 +177,9 @@ extension VivirDelDeporte on Manager {
       ..principal = d
       ..principalDe = idDe(f)
       ..jaulaDedicas = 0;
+    // Lo marcado para entrenar que aquí no se hace, se desmarca.
+    selectedTrainSkills.removeWhere((k) => !seEntrena(k));
+    campTrainSkills.removeWhere((k) => !seEntrena(k));
     // Otro deporte, otras metas: las de antes ni se cobran ni pesan.
     objetivos = [];
     if (d != null) {

@@ -195,6 +195,8 @@ extension _Movil on _HomeScreenState {
             },
           ),
         ),
+        // Las promotoras de la jaula: quien vive de otro deporte tiene las suyas en Deportes.
+        if (!widget.manager.viveDeOtroDeporte || widget.manager.currentLeague != null)
         PhoneApp(
           id: 'promotora', label: 'Promotora', icon: Icons.assignment,
           colors: const [Color(0xFFFF5C6C), Color(0xFFC21F3A)],

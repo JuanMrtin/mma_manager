@@ -502,6 +502,9 @@ class Tutorial extends ChangeNotifier {
 
 // ═══════════════ GUION ═══════════════
 
+bool _enLaJaula(Manager m, Tutorial t) => !m.viveDeOtroDeporte;
+bool _enOtroDeporte(Manager m, Tutorial t) => m.viveDeOtroDeporte;
+
 /// Tu deporte: cómo se gana, dónde se compite y qué lo hace distinto. Dentro del
 /// primer recorrido si empiezas en él, o suelto si te pasas más tarde.
 List<PasoTutorial> _deTuDeporte(FaseTutorial f) => [
@@ -722,6 +725,7 @@ final List<PasoTutorial> kGuionDelTutorial = [
     fase: FaseTutorial.ranking,
     pestana: 3,
     ancla: AnclaTutorial.ligas,
+    visibleSi: _enLaJaula,
     titulo: 'Pestaña Ranking',
     cuerpo: 'Todas las promotoras, de la más grande a la más pequeña. Toca una para ver tu división en ella.',
     cuerpoEntrenador: 'Todas las promotoras, de la más grande a la más pequeña. Toca una para ver la división de tu pupilo en ella.',
@@ -731,9 +735,18 @@ final List<PasoTutorial> kGuionDelTutorial = [
     fase: FaseTutorial.ranking,
     pestana: 3,
     ancla: AnclaTutorial.ranking,
+    visibleSi: _enLaJaula,
     titulo: 'El camino al cinturón',
     cuerpo: 'Ganar sube puestos y perder los baja. Arriba y viniendo de ganar, te ofrecen al campeón. Debajo está la '
         'división entera: toca a cualquiera para ver su ficha.',
+  ),
+  const PasoTutorial(
+    id: 'rankingDeTuDeporte',
+    fase: FaseTutorial.ranking,
+    pestana: 3,
+    visibleSi: _enOtroDeporte,
+    titulo: 'Pestaña Ranking',
+    cuerpo: 'Los mejores de tu deporte, organización a organización. Ganar sube puestos y perder los baja.',
   ),
   PasoTutorial(
     id: 'movil',
