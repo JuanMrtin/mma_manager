@@ -592,7 +592,23 @@ class _Clave {
   final _Postura? arbitro;
   final Curve curva;
   final _Capas capas;
-  const _Clave(this.t, this.a, this.r, {this.arbitro, this.curva = Curves.easeInOut, this.capas = _Capas.normal});
+  /// El brazo de atrás de cada uno pasa por detrás del otro (van agarrados).
+  final bool detrasA, detrasB;
+
+  /// El brazo de delante del de debajo, por encima: es el lado de la cámara.
+  final bool abrazo;
+
+  /// Quién rodea un cuello: de ese brazo solo se ve hasta el codo.
+  final int? rodea;
+
+  const _Clave(this.t, this.a, this.r,
+      {this.arbitro,
+      this.curva = Curves.easeInOut,
+      this.capas = _Capas.normal,
+      this.detrasA = false,
+      this.detrasB = false,
+      this.abrazo = false,
+      this.rodea});
 }
 
 enum _Parte { manoD, manoT, pieD, pieT, rodillaT, codoT, cabeza, cadera }
@@ -860,12 +876,14 @@ class _Guion {
   }
 
   /// El orden de las capas en [t]: lo dice la clave más cercana.
-  _Capas capasEn(double t) {
+  _Capas capasEn(double t) => cercanaEn(t).capas;
+
+  _Clave cercanaEn(double t) {
     _Clave mejor = claves.first;
     for (final k in claves) {
       if ((k.t - t).abs() < (mejor.t - t).abs()) mejor = k;
     }
-    return mejor.capas;
+    return mejor;
   }
 
   /// Cuánto aprieta la llave en [t].
@@ -2443,6 +2461,10 @@ class _Fotograma {
 
   /// El brazo que pasa por encima del otro, solo hasta el codo.
   final bool soloHombro;
+
+  /// Lo del cuerpo a cuerpo de la jaula online (ver [_Clave]).
+  final bool detrasA, detrasB, abrazo;
+  final int? rodea;
   final List<(List<Offset>, double)> arcos;
   final double apuro;
   final Offset? dondeAprieta;
@@ -2467,6 +2489,10 @@ class _Fotograma {
     required this.atrasDelante,
     required this.guantesEncima,
     required this.soloHombro,
+    this.detrasA = false,
+    this.detrasB = false,
+    this.abrazo = false,
+    this.rodea,
     required this.arcos,
     required this.apuro,
     required this.dondeAprieta,
@@ -2704,24 +2730,32 @@ class _Escena extends CustomPainter {
     final _Aspecto aa = f.aspectoActor, ar = f.aspectoReceptor;
     final double da = f.dueleActor, dr = f.dueleReceptor;
     final int atras = f.atrasDelante;
+    // Lo que va por detrás del rival se pinta antes que nadie.
+    final bool da0 = f.detrasA, db0 = f.detrasB;
+    if (da0) _luchador(canvas, ha, aa, da, soloBrazoAtras: true);
+    if (db0) _luchador(canvas, hr, ar, dr, soloBrazoAtras: true);
     switch (f.capas) {
       case _Capas.receptorDelante:
-        _luchador(canvas, ha, aa, da, atrasDelante: atras);
-        _luchador(canvas, hr, ar, dr);
-        _luchador(canvas, ha, aa, da, soloBrazo: true, soloHombro: f.soloHombro);
+        _luchador(canvas, ha, aa, da, atrasDelante: atras, sinBrazoAtras: da0);
+        _luchador(canvas, hr, ar, dr, sinBrazoAtras: db0);
+        if (f.rodea == null) _luchador(canvas, ha, aa, da, soloBrazo: true, soloHombro: f.soloHombro);
       case _Capas.brazoDelReceptor:
-        _luchador(canvas, hr, ar, dr);
-        _luchador(canvas, ha, aa, da, atrasDelante: atras);
+        _luchador(canvas, hr, ar, dr, sinBrazoAtras: db0);
+        _luchador(canvas, ha, aa, da, atrasDelante: atras, sinBrazoAtras: da0);
         // La cara asoma entre las piernas y el brazo estirado va encima.
         _luchador(canvas, hr, ar, dr, soloCabeza: true);
         _luchador(canvas, hr, ar, dr, soloBrazo: true);
       case _Capas.cabezaDelReceptor:
-        _luchador(canvas, hr, ar, dr);
-        _luchador(canvas, ha, aa, da, atrasDelante: atras);
+        _luchador(canvas, hr, ar, dr, sinBrazoAtras: db0);
+        _luchador(canvas, ha, aa, da, atrasDelante: atras, sinBrazoAtras: da0);
         _luchador(canvas, hr, ar, dr, soloCabeza: true);
       case _Capas.normal:
-        _luchador(canvas, hr, ar, dr);
-        _luchador(canvas, ha, aa, da, atrasDelante: atras);
+        _luchador(canvas, hr, ar, dr, sinBrazoAtras: db0);
+        _luchador(canvas, ha, aa, da, atrasDelante: atras, sinBrazoAtras: da0);
+        if (f.abrazo && f.rodea == null) _luchador(canvas, hr, ar, dr, soloBrazo: true);
+    }
+    if (f.rodea != null) {
+      _luchador(canvas, f.rodea == 0 ? ha : hr, f.rodea == 0 ? aa : ar, 0, soloBrazo: true, soloHombro: true);
     }
     // Las manos que agarran, por encima de lo que agarran.
     for (final (bool delActor, _Parte mano) in f.guantesEncima) {
@@ -4060,6 +4094,8 @@ class _Escena extends CustomPainter {
       bool soloCabeza = false,
       _Parte? soloGuante,
       bool sinPiernas = false,
+      bool sinBrazoAtras = false,
+      bool soloBrazoAtras = false,
       int atrasDelante = 0}) {
     final double mira = h.mira;
     final Color tinta = a.contorno;
@@ -4332,6 +4368,10 @@ class _Escena extends CustomPainter {
       brazo(d ? h.codoD : h.codoT, d ? h.punoD : h.punoT, !d, hombro: false);
       return;
     }
+    if (soloBrazoAtras) {
+      brazo(h.codoT, h.punoT, true);
+      return;
+    }
     if (soloBrazo) {
       brazo(h.codoD, h.punoD, false, mano: !soloHombro);
       return;
@@ -4342,7 +4382,7 @@ class _Escena extends CustomPainter {
     }
     // Detrás: la pierna y el brazo de lejos (si no son los que pegan).
     if (atrasDelante != 2) pierna(h.rodillaT, h.pieT, h.puntaT, true);
-    if (atrasDelante != 1) brazo(h.codoT, h.punoT, true);
+    if (atrasDelante != 1 && !sinBrazoAtras) brazo(h.codoT, h.punoT, true);
     // El cuello, con el esternocleidomastoideo; el tronco y la cintura del pantalón.
     final Offset ejeCuello = h.cabeza - h.cuello;
     final Offset fT = _delante(h.cuello, h.cadera, mira);
@@ -4415,7 +4455,7 @@ class _Escena extends CustomPainter {
     pierna(h.rodillaD, h.pieD, h.puntaD, false);
     if (atrasDelante == 2) pierna(h.rodillaT, h.pieT, h.puntaT, false);
     brazo(h.codoD, h.punoD, false);
-    if (atrasDelante == 1) brazo(h.codoT, h.punoT, false);
+    if (atrasDelante == 1 && !sinBrazoAtras) brazo(h.codoT, h.punoT, false);
   }
 
   // ── La cabeza, en sus coordenadas: x hacia delante y y hacia arriba,

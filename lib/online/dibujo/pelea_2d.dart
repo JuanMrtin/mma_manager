@@ -183,13 +183,13 @@ class _AsaltoEnJaulaState extends State<AsaltoEnJaula> with SingleTickerProvider
     final List<_Efecto> efectos = [];
     final List<(List<Offset>, double)> arcos = [];
     double temblor = 0, fogonazo = 0;
-    for (int k = 0; k < g.golpes.length; k++) {
-      final _Golpe golpe = g.golpes[k];
+    for (int i = 0; i < g.golpes.length; i++) {
+      final _Golpe golpe = g.golpes[i];
       final double edad = (t - golpe.t) * g.ms / 1000;
       if (edad < 0 || edad > 0.6) continue;
       final _Huesos quien = golpe.delActor ? pareja(golpe.t).$1 : pareja(golpe.t).$2;
       final Offset p = golpe.suelo ? Offset(quien.cadera.dx, 0) : quien.parte(golpe.parte);
-      efectos.add(_Efecto(p, edad / 0.6, golpe.fuerza, golpe.suelo, k * 31, golpe.delActor ? 1 : -1));
+      efectos.add(_Efecto(p, edad / 0.6, golpe.fuerza, golpe.suelo, i * 31, golpe.delActor ? 1 : -1));
       if (!golpe.suelo && edad < 0.45) {
         final double duele = golpe.fuerza * (1 - edad / 0.45) * 1.6;
         if (golpe.delActor) {
@@ -202,6 +202,7 @@ class _AsaltoEnJaulaState extends State<AsaltoEnJaula> with SingleTickerProvider
       if (golpe.fuerza >= 1 && !golpe.suelo && edad < 0.12) fogonazo = max(fogonazo, 0.32 * (1 - edad / 0.12));
     }
     final (double zoom, Offset foco) = g.camara(t);
+    final _Clave k = g.cercanaEn(t);
     return _Fotograma(
       seg: seg,
       lento: 0,
@@ -216,8 +217,16 @@ class _AsaltoEnJaulaState extends State<AsaltoEnJaula> with SingleTickerProvider
       arbitro: arbitro == null ? null : _Huesos.de(arbitro),
       capas: g.capasEn(t),
       atrasDelante: g.atrasDelante(t),
-      guantesEncima: g.guantesEncima(t),
+      // La mano que va por detrás del rival no se vuelve a pintar encima.
+      guantesEncima: [
+        for (final (bool delActor, _Parte mano) in g.guantesEncima(t))
+          if (mano != _Parte.manoT || !(delActor ? k.detrasA : k.detrasB)) (delActor, mano),
+      ],
       soloHombro: false,
+      detrasA: k.detrasA,
+      detrasB: k.detrasB,
+      abrazo: k.abrazo,
+      rodea: k.rodea,
       arcos: arcos,
       apuro: apuro,
       dondeAprieta: dondeAprieta,

@@ -41,6 +41,23 @@ const _Postura _altaDelanteP =
 const _Postura _hachaP =
     _Postura(y: 0.50, tronco: -30, cabeza: 18, hD: 50, cD: 130, hT: -30, cT: -10, mD: -6, rD: 0, mT: 158, rT: 154);
 
+const _Postura _ladoP =
+    _Postura(y: 0.48, tronco: -40, cabeza: 26, hD: 60, cD: 130, hT: 30, cT: 150, mD: -8, rD: -4, mT: 98, rT: 98);
+const _Postura _tornadoP =
+    _Postura(y: 0.66, tronco: -24, cabeza: 12, hD: 110, cD: 130, hT: -40, cT: -10, mD: 30, rD: -60, mT: 108, rT: 104);
+const _Postura _talonP =
+    _Postura(y: 0.50, tronco: -46, cabeza: 24, hD: 30, cD: 90, hT: -60, cT: -30, mD: -10, rD: -4, mT: 126, rT: 70);
+const _Postura _oblicuaP = _Postura(y: 0.47, tronco: -14, cabeza: 4, hD: 50, cD: 160, hT: 30, cT: 165, mD: 48, rD: 46, mT: -12, rT: -10);
+const _Postura _pantorrillaP =
+    _Postura(y: 0.40, tronco: -20, cabeza: 6, hD: 74, cD: 130, hT: -50, cT: 20, mD: 46, rD: -20, mT: 44, rT: 78);
+const _Postura _rodillaSaltoP =
+    _Postura(y: 0.70, tronco: -20, cabeza: 18, hD: 130, cD: 160, hT: -30, cT: 40, mD: 118, rD: -20, mT: -12, rT: -60);
+const _Postura _gacelaP = _Postura(y: 0.55, tronco: 20, cabeza: -10, hD: 40, cD: 165, hT: 70, cT: 140, mD: 50, rD: -30, mT: -50, rT: -80);
+const _Postura _upperSaltoP =
+    _Postura(y: 0.60, tronco: -6, cabeza: -14, hD: 36, cD: 165, hT: 168, cT: 140, mD: 24, rD: -30, mT: -20, rT: -50);
+const _Postura _martilloP = _Postura(tronco: 14, cabeza: -10, hD: 40, cD: 165, hT: 126, cT: 100, mD: 28, rD: 0, mT: -28, rT: -10);
+const _Postura _codoSubeP = _Postura(tronco: 2, cabeza: -10, hD: 40, cD: 164, hT: 140, cT: 270, mD: 30, rD: -6, mT: -24, rT: -18);
+
 // ── Cómo encaja ──
 const _Postura _caraGiradaP = _Postura(tronco: -10, cabeza: -48, hD: 18, cD: 60, hT: 60, cT: 90, mD: 20, rD: 0, mT: -34, rT: -20);
 const _Postura _cojeaP = _Postura(y: 0.42, tronco: 22, cabeza: 14, hD: 34, cD: 110, hT: 12, cT: 100, mD: 54, rD: -30, mT: -20, rT: -30);
@@ -65,12 +82,15 @@ List<_Manera> _manerasDe(Accion a, Zona zona, {required bool dePie}) => switch (
           _m(_jabLargoP, _Parte.manoD),
           _m(_jabP, _Parte.manoD),
           if (dePie && zona == Zona.cabeza) _m(_supermanP, _Parte.manoT),
+          if (dePie) _m(_jabP.con(tronco: 4, y: 0.44, mD: 40, rD: -8), _Parte.manoD),
         ],
       Accion.directo => [
           _m(_directoP, _Parte.manoT),
           if (dePie) _m(_voleaP, _Parte.manoT),
           _m(_directoBajoP, _Parte.manoT),
           _m(_jabLargoP, _Parte.manoD),
+          if (dePie) _m(_martilloP, _Parte.manoT, true),
+          _m(_directoP.con(tronco: 14, mD: 20, mT: -44, rT: -20), _Parte.manoT),
         ],
       Accion.gancho => [
           _m(_ganchoP, _Parte.manoT),
@@ -78,26 +98,49 @@ List<_Manera> _manerasDe(Accion a, Zona zona, {required bool dePie}) => switch (
           if (dePie) _m(_voladoP, _Parte.manoT),
           if (dePie && zona == Zona.cabeza) _m(_revesP, _Parte.manoT, true),
           if (zona == Zona.cuerpo) _m(_higadoP, _Parte.manoT),
+          if (dePie) _m(_gacelaP, _Parte.manoD),
+          if (dePie) _m(_martilloP.con(hT: 140, cT: 130), _Parte.manoT, true),
         ],
-      Accion.uppercut => [_m(_uppercutP, _Parte.manoT), _m(_upperDelanteP, _Parte.manoD)],
-      Accion.codo => [_m(_codoP, _Parte.codoT), _m(_codoCaeP, _Parte.codoT), _m(_codoP, _Parte.codoT, true)],
+      Accion.uppercut => [
+          _m(_uppercutP, _Parte.manoT),
+          _m(_upperDelanteP, _Parte.manoD),
+          if (dePie) _m(_upperSaltoP, _Parte.manoT),
+          _m(_uppercutP.con(tronco: 34, y: 0.40), _Parte.manoT),
+        ],
+      Accion.codo => [
+          _m(_codoP, _Parte.codoT),
+          _m(_codoCaeP, _Parte.codoT),
+          _m(_codoP, _Parte.codoT, true),
+          _m(_codoSubeP, _Parte.codoT),
+        ],
       Accion.rodilla => [
           _m(_rodillazoP, _Parte.rodillaT),
           if (dePie) _m(_voladoraP, _Parte.rodillaT),
           _m(zona == Zona.cabeza ? _rodillaAltaP : _rodillazoP.con(tronco: -14, mT: 84, rT: -40), _Parte.rodillaT),
+          if (dePie) _m(_rodillaSaltoP, _Parte.rodillaT),
         ],
-      Accion.patadaBaja => [_m(_patadaBajaP, _Parte.pieT), _m(_bajaDelanteP, _Parte.pieD), _m(_bajaHondaP, _Parte.pieT)],
+      Accion.patadaBaja => [
+          _m(_patadaBajaP, _Parte.pieT),
+          _m(_bajaDelanteP, _Parte.pieD),
+          _m(_bajaHondaP, _Parte.pieT),
+          _m(_oblicuaP, _Parte.pieD),
+          _m(_pantorrillaP, _Parte.pieT),
+        ],
       Accion.patadaCuerpo => [
           _m(_patadaP, _Parte.pieT),
           _m(_frontalP, _Parte.pieT),
           _m(_frontalDelanteP, _Parte.pieD),
           _m(_patadaP, _Parte.pieT, true),
+          _m(_ladoP, _Parte.pieT),
+          _m(_ladoP, _Parte.pieT, true),
         ],
       Accion.patadaAlta => [
           _m(_patadaAltaP, _Parte.pieT),
           _m(_altaDelanteP, _Parte.pieD),
           _m(_hachaP, _Parte.pieT),
           _m(_patadaAltaP, _Parte.pieT, true),
+          _m(_tornadoP, _Parte.pieT, true),
+          _m(_talonP, _Parte.pieT, true),
         ],
       _ => [_m(_golpeAbajoP, _Parte.manoT)],
     };
@@ -114,7 +157,13 @@ _Postura _encaja(Zona zona, double x, double fuerza, int v) => switch (zona) {
     };
 
 /// Cómo se libra de uno que no entra.
-_Postura _defiende(Zona zona, double x, int v, {required bool dePie}) => switch (v % 6) {
+_Postura _defiende(Zona zona, double x, int v, {required bool dePie}) => switch (v % 9) {
+      // Muralla con los dos antebrazos, se echa muy atrás o pivota fuera.
+      6 => _bloqueoP.con(tronco: 30, y: 0.43, cabeza: 24).en(x, -1),
+      7 => dePie && zona == Zona.cabeza
+          ? _atrasP.con(tronco: -44, cabeza: -10, mD: 48, rD: 6).en(x + 0.03, -1)
+          : _frenaPataP.en(x, -1),
+      8 => _cargaP.con(tronco: 8, hD: 70, cD: 150).en(x + 0.10, -1),
       0 => zona == Zona.piernas ? _frenaPataP.en(x, -1) : _bloqueoP.en(x, -1),
       1 => _atrasP.en(x + 0.07, -1),
       // Agacharse solo vale contra lo que va arriba.
@@ -125,7 +174,15 @@ _Postura _defiende(Zona zona, double x, int v, {required bool dePie}) => switch 
     };
 
 /// Los que se miden sin pegar: cada vez una cosa.
-_Par _bregaDePie(int vez) => switch (vez % 11) {
+_Par _bregaDePie(int vez) => switch (vez % 18) {
+      // Cambia de guardia, rebota hondo, baja las manos, avanza cerrado...
+      11 => (_guardia(-0.31, 1, 1).con(hD: 24, cD: 165, hT: 44, cT: 158, mD: -20, rD: -10, mT: 24, rT: 4), _guardia(0.34, -1)),
+      12 => (_guardia(-0.34).con(y: 0.42, mD: 48, rD: -14, mT: -14, rT: -40), _guardia(0.33, -1, 1)),
+      13 => (_sueltaP.con(tronco: 14, cabeza: -16).en(-0.29), _atrasP.en(0.37, -1)),
+      14 => (_bloqueoP.en(-0.24), _atrasP.en(0.40, -1)),
+      15 => (_cargaP.en(-0.33), _jabLargoP.con(hD: 80, cD: 120, tronco: 18).en(0.31, -1)),
+      16 => (_frenaPataP.con(mD: 66, rD: 20).en(-0.31), _agacheP.en(0.32, -1)),
+      17 => (_retaP.con(hD: 120, cD: 150).en(-0.36), _bloqueoP.en(0.34, -1)),
       0 => (_guardia(-0.36, 1, 1), _guardia(0.33, -1)),
       // Amago de jab y el otro se cubre.
       1 => (_jabP.con(hD: 72, cD: 130, tronco: 16).en(-0.27), _bloqueoP.en(0.35, -1)),
@@ -144,7 +201,11 @@ _Par _bregaDePie(int vez) => switch (vez % 11) {
       _ => (_apartaP.en(-0.26), _apartaP.en(0.28, -1)),
     };
 
-_Par _bregaEnElClinch(int vez) => switch (vez % 7) {
+_Par _bregaEnElClinch(int vez) => switch (vez % 10) {
+      // Frente contra frente, uno tira de la nuca y el otro, pisotón.
+      7 => (_clinchP.con(tronco: 30, cabeza: 30).en(-0.17), _clinchP.con(tronco: 30, cabeza: 30).en(0.17, -1)),
+      8 => (_clinchP.con(tronco: 2, hD: 74, cD: 130, hT: 70, cT: 134).en(-0.15), _clinchP.con(tronco: 48, y: 0.40).en(0.20, -1)),
+      9 => (_clinchP.con(mT: 16, rT: -60, y: 0.47).en(-0.16), _clinchP.en(0.17, -1)),
       0 => (_clinchP.en(-0.11), _clinchP.con(tronco: 4).en(0.23, -1)),
       1 => (_clinchP.con(tronco: 36, y: 0.42).en(-0.18), _clinchP.con(tronco: 30, y: 0.43).en(0.16, -1)),
       2 => (_rodillazoP.con(mT: 62, rT: -30).en(-0.18), _clinchP.en(0.18, -1)),
@@ -172,18 +233,50 @@ const _Postura _lateralAbajoP =
 const _Postura _porLaEspaldaP =
     _Postura(y: 0.23, tronco: 38, cabeza: 8, hD: 64, cD: 74, hT: 76, cT: 92, mD: 34, rD: -84, mT: 26, rT: -86);
 
+// Otras maneras de estar en la misma posición.
+const _Postura _mariposaP =
+    _Postura(y: 0.10, tronco: -52, cabeza: 34, hD: 96, cD: 118, hT: 82, cT: 104, mD: 128, rD: -6, mT: 108, rT: -18);
+const _Postura _porEncimaP =
+    _Postura(y: 0.40, tronco: 38, cabeza: 26, hD: 40, cD: 96, hT: 56, cT: 112, mD: 36, rD: -14, mT: -26, rT: -44);
+const _Postura _rodillaPechoP =
+    _Postura(y: 0.29, tronco: 30, cabeza: 24, hD: 58, cD: 70, hT: 66, cT: 90, mD: 66, rD: -80, mT: -38, rT: -38);
+const _Postura _norteSurP =
+    _Postura(y: 0.19, tronco: 84, cabeza: 30, hD: 30, cD: 70, hT: 46, cT: 84, mD: -46, rD: -88, mT: -62, rT: -88);
+const _Postura _pechoAPechoP =
+    _Postura(y: 0.18, tronco: 72, cabeza: 26, hD: 40, cD: 100, hT: 52, cT: 112, mD: 4, rD: -88, mT: -8, rT: -88);
+
 /// Cómo están los dos en una posición del suelo, con quien manda a la
-/// izquierda.
-_Par _enElSuelo(FightState p) => switch (p) {
-      FightState.groundGuard => (_enGuardiaP.en(0.05), _guardiaAbajoP.en(0.32, -1)),
-      FightState.groundSideControl => (_lateralP.en(0.13), _lateralAbajoP.en(0.28, -1)),
-      FightState.groundBack => (_porLaEspaldaP.en(-0.02), _bocaAbajoP.en(0.02)),
-      _ => (_montadoP.en(0.36), _abajoP.en(0.30, -1)),
+/// izquierda. [ver] cambia la manera de estar sin cambiar de posición.
+_Par _enElSuelo(FightState p, [int ver = 0]) => switch (p) {
+      FightState.groundGuard => switch (ver % 3) {
+          0 => (_enGuardiaP.en(0.05), _guardiaAbajoP.en(0.32, -1)),
+          // Con los pies por dentro (mariposa).
+          1 => (_enGuardiaP.con(tronco: 40, mD: 58, mT: 30).en(-0.02), _mariposaP.en(0.33, -1)),
+          // El de arriba de pie, pegando desde las alturas.
+          _ => (_porEncimaP.en(-0.06), _guardiaAbajoP.con(mD: 150, rD: 120, mT: 134, rT: 112).en(0.32, -1)),
+        },
+      FightState.groundSideControl => switch (ver % 3) {
+          0 => (_lateralP.en(0.13), _lateralAbajoP.en(0.28, -1)),
+          // La rodilla en el pecho.
+          1 => (_rodillaPechoP.en(0.20), _lateralAbajoP.con(hD: 96, cD: 130, mD: 126, rD: 30).en(0.28, -1)),
+          // Norte-sur: por la cabeza.
+          _ => (_norteSurP.en(0.58, -1), _lateralAbajoP.en(0.26, -1)),
+        },
+      FightState.groundBack => switch (ver % 2) {
+          0 => (_porLaEspaldaP.en(-0.02), _bocaAbajoP.en(0.02)),
+          // A cuatro patas, con el otro encima.
+          _ => (_porLaEspaldaP.con(y: 0.36, tronco: 30).en(-0.06), _tortugaP.con(y: 0.22).en(0.06)),
+        },
+      _ => switch (ver % 2) {
+          0 => (_montadoP.en(0.36), _abajoP.en(0.30, -1)),
+          // Montada baja, pecho contra pecho.
+          _ => (_pechoAPechoP.en(0.26), _abajoP.con(hD: 96, cD: 150, hT: 84, cT: 140, mD: 108, rD: 40).en(0.30, -1)),
+        },
     };
 
 /// Un golpe en el suelo desde arriba: cómo se carga, cómo cae y con qué.
-({_Par carga, _Par cae, _Parte parte}) _golpeDesdeArriba(FightState p, int v, bool entra) {
-  final _Par base = _enElSuelo(p);
+({_Par carga, _Par cae, _Parte parte}) _golpeDesdeArriba(FightState p, int v, bool entra, [int ver = 0]) {
+  final _Par base = _enElSuelo(p, ver);
   _Postura abajo(_Postura q) => entra ? q.con(cabeza: q.cabeza - 22) : q.con(hD: 165, cD: 176, hT: 158, cT: 172);
   if (p == FightState.groundSideControl && v % 3 == 0) {
     // Rodillazo al costado.
@@ -229,8 +322,19 @@ _Par _enElSuelo(FightState p) => switch (p) {
 }
 
 /// Lo que se hace en el suelo cuando no hay golpes: cambia con la posición.
-_Par _bregaEnElSuelo(FightState p, int vez) {
-  final _Par base = _enElSuelo(p);
+_Par _bregaEnElSuelo(FightState p, int vez, [int ver = 0]) {
+  final _Par base = _enElSuelo(p, ver);
+  // Las otras maneras de estar se mueven sobre su propia postura.
+  final int cuantas = p == FightState.groundGuard || p == FightState.groundSideControl ? 3 : 2;
+  if (ver % cuantas != 0) {
+    final _Postura a = base.$1, r = base.$2;
+    return switch (vez % 4) {
+      0 => (a.con(tronco: a.tronco + 16, cabeza: 34), r.con(hD: 112, cD: 110, cabeza: 30)),
+      1 => (a.con(tronco: a.tronco - 18, hD: 110, cD: 150), r.con(hD: 160, cD: 140, hT: 148, cT: 130)),
+      2 => (a.con(hT: a.hT + 40, cT: a.cT + 30), r.con(mD: r.mD + 18, rD: r.rD - 24)),
+      _ => (a, r.con(tronco: r.tronco + 10, mT: r.mT - 20)),
+    };
+  }
   final _Postura a = base.$1, r = base.$2;
   if (p == FightState.groundBack) {
     return switch (vez % 4) {
@@ -269,3 +373,35 @@ _Par _bregaEnElSuelo(FightState p, int vez) {
     _ => (a.con(tronco: 34, cabeza: 30, hD: 45, cD: 20, hT: 70, cT: 35).en(0.37), r.con(y: 0.09, tronco: -84, hD: 120, cD: 100)),
   };
 }
+
+/// En el clinch contra la reja: el que la tiene detrás aguanta y el otro aprieta.
+_Par _contraLaReja(int vez, int lado) {
+  final _Postura aguanta = switch (vez % 3) {
+    0 => _clinchP.con(tronco: -6, cabeza: 14, mD: 20, rD: 14),
+    1 => _clinchP.con(tronco: 2, y: 0.42, hD: 60, cD: 120),
+    _ => _clinchP.con(tronco: -12, cabeza: -6, mT: -16, rT: -30),
+  };
+  final _Postura aprieta = switch (vez % 4) {
+    0 => _clinchP.con(tronco: 30),
+    1 => _clinchP.con(tronco: 44, y: 0.40, mT: -44, rT: -20),
+    2 => _rodillazoP.con(tronco: 16, mT: 66, rT: -34),
+    _ => _shootP.con(y: 0.34, tronco: 46),
+  };
+  // Con la reja a la derecha, el de la derecha es el que aguanta.
+  return lado > 0 ? (aprieta.en(-0.14), aguanta.en(0.18, -1)) : (aguanta.en(-0.18), aprieta.en(0.14, -1));
+}
+
+// Las llaves que solo salen en los intentos.
+final _Llave _llaveBrazoYCabeza = _Llave(
+    (_lateralP.con(cabeza: 40, hD: 70, cD: -20).en(0.14), _lateralAbajoP.con(hT: 158, cT: 206).en(0.28, -1)),
+    (_lateralP.con(tronco: 90, cabeza: 48, y: 0.18, hD: 76, cD: -34).en(0.16), _lateralAbajoP.con(hT: 162, cT: 214, cabeza: 34).en(0.28, -1)),
+    _Capas.normal,
+    _Junta.cuello,
+    const [_Agarre(_Parte.manoD, _Blanco.nuca), _Agarre(_Parte.manoT, _Blanco.nuca, encima: false)]);
+
+final _Llave _llaveNorteSur = _Llave(
+    (_norteSurP.con(hD: 60, cD: -30).en(0.56, -1), _lateralAbajoP.en(0.26, -1)),
+    (_norteSurP.con(tronco: 92, y: 0.17, hD: 66, cD: -50).en(0.54, -1), _lateralAbajoP.con(cabeza: 36, mD: 130, rD: 20).en(0.26, -1)),
+    _Capas.normal,
+    _Junta.cuello,
+    const [_Agarre(_Parte.manoD, _Blanco.nuca), _Agarre(_Parte.manoT, _Blanco.nuca, encima: false)]);
