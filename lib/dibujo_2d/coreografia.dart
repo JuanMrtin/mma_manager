@@ -2,8 +2,6 @@
 // postura, sus golpes, la cámara y el árbitro.
 part of 'escena.dart';
 
-/// El tiempo que sigue animado después de la campana, para que el final se vea.
-const int _kColaMs = 2500;
 
 enum _Sitio { pie, clinch, suelo }
 

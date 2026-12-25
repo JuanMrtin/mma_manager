@@ -26,7 +26,6 @@ import '../sfx_service.dart';
 import '../tatami.dart';
 import '../theme/app_theme.dart';
 import '../theme/marca.dart';
-import '../widgets/tx.dart';
 
 part 'coreografia.dart';
 part 'variantes.dart';
