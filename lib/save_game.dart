@@ -2147,7 +2147,7 @@ class SaveGame {
     if (d.containsKey('leagueOffer') && d['leagueOffer'] == null) m.currentLeagueOffer = null;
     // El primer contrato obligatorio es solo para quien no ha debutado. Las
     // partidas de antes pueden traerlo guardado con peleas ya hechas.
-    final yo = m.currentFighter;
+    final ahora = m.currentFighter;
     if ((m.currentLeagueOffer?.isFirstPro ?? false) && ahora.wins + ahora.losses + ahora.draws > 0) m.currentLeagueOffer = null;
     if ((m.currentLeague != null && m.isProfessional) || ahora.wins + ahora.losses + ahora.draws > 0) m.firstLeagueOfferSent = true;
     m.sinLaJaula();
