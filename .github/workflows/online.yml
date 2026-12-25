@@ -20,9 +20,9 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter analyze --no-fatal-infos lib/online test/online_test.dart test/online_practica_test.dart test/online_pantallas_test.dart
+      - run: flutter analyze --no-fatal-infos lib/online test/online_test.dart test/online_practica_test.dart test/online_pantallas_test.dart test/online_variantes_test.dart
       - run: flutter test test/online_test.dart test/online_practica_test.dart test/traduccion_test.dart
-      - run: flutter test test/online_pantallas_test.dart
+      - run: flutter test test/online_pantallas_test.dart test/online_variantes_test.dart
         env:
           CAPTURAS: '1'
       - uses: actions/setup-node@v4

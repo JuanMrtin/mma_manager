@@ -31,6 +31,7 @@ import '../guion_pelea.dart';
 import '../pelea_online.dart';
 
 part 'coreografia.dart';
+part 'variantes.dart';
 part 'pelea_2d.dart';
 
 /// Dónde se ve lo que pasa: la jaula de siempre o un ring con sus cuerdas

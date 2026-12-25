@@ -1,0 +1,92 @@
+// Cada golpe, derribo y posición de la jaula online, dibujado. Comprueba que
+// ninguno rompe el dibujo y, con CAPTURAS=1, guarda una imagen de cada uno.
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/fight_engine.dart';
+import 'package:mma_manager/online/dibujo/escena.dart' show AsaltoEnJaula;
+import 'package:mma_manager/online/guion_pelea.dart';
+import 'package:mma_manager/online/pelea_online.dart';
+
+final GlobalKey _marco = GlobalKey();
+
+void main() {
+  testWidgets('las variantes de la jaula', (tester) async {
+    tester.view
+      ..physicalSize = const Size(720, 900)
+      ..devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+
+    // Una acción cada 1,6 s: (nombre, quién, acción, zona, entra, posición, en qué punto mirar).
+    const de = FightState.standing, cl = FightState.clinch;
+    const gu = FightState.groundGuard, la = FightState.groundSideControl;
+    const mo = FightState.groundMount, es = FightState.groundBack;
+    final List<(String, Accion, Zona, bool, FightState, double)> lista = [
+      for (int i = 0; i < 3; i++) ('jab_$i', Accion.jab, Zona.cabeza, i != 1, de, 0.55),
+      for (int i = 0; i < 3; i++) ('directo_$i', Accion.directo, Zona.cabeza, i != 2, de, 0.55),
+      for (int i = 0; i < 4; i++) ('gancho_$i', Accion.gancho, Zona.cabeza, true, de, 0.55),
+      for (int i = 0; i < 4; i++) ('patada_$i', Accion.patadaCuerpo, Zona.cuerpo, i != 3, de, 0.55),
+      for (int i = 0; i < 4; i++) ('rodilla_$i', Accion.rodilla, Zona.cuerpo, true, cl, 0.55),
+      for (int i = 0; i < 4; i++) ('fallo_$i', Accion.directo, Zona.cabeza, false, de, 0.68),
+      for (int i = 0; i < 3; i++) ('derribo_$i', Accion.derribo, Zona.cabeza, true, gu, 0.45),
+      ('guardia', Accion.golpeEnElSuelo, Zona.cabeza, true, gu, 0.55),
+      ('guardia_b', Accion.golpeEnElSuelo, Zona.cabeza, true, gu, 0.55),
+      ('lateral_pase', Accion.pase, Zona.cabeza, true, la, 0.98),
+      ('lateral', Accion.golpeEnElSuelo, Zona.cabeza, true, la, 0.55),
+      ('lateral_b', Accion.golpeEnElSuelo, Zona.cabeza, true, la, 0.55),
+      ('montada_pase', Accion.pase, Zona.cabeza, true, mo, 0.98),
+      ('montada', Accion.golpeEnElSuelo, Zona.cabeza, true, mo, 0.55),
+      ('espalda_pase', Accion.pase, Zona.cabeza, true, es, 0.98),
+      ('espalda', Accion.golpeEnElSuelo, Zona.cabeza, true, es, 0.55),
+    ];
+    final List<Suceso> guion = [];
+    final List<(String, int)> momentos = [('choque', 380)];
+    for (int i = 0; i < lista.length; i++) {
+      final (nombre, accion, zona, entra, pos, punto) = lista[i];
+      final int ms = 1000 + i * 1600 + i % 7;
+      guion.add(Suceso(1, ms, 0, accion, zona: zona, acierta: entra, posicion: pos));
+      momentos.add((nombre, ms + (accion.ms * punto).round()));
+    }
+    momentos.add(('esquinas', 61800));
+    momentos.sort((a, b) => a.$2.compareTo(b.$2));
+
+    await tester.pumpWidget(MaterialApp(
+      home: RepaintBoundary(
+        key: _marco,
+        child: AsaltoEnJaula(
+          resultado: ResultadoOnline(const [], false, null, '', 1),
+          guion: guion,
+          asalto: 1,
+          yo: 'Uno',
+          rival: 'Otro',
+          soyB: false,
+          alAcabar: () {},
+        ),
+      ),
+    ));
+    for (int i = 0; i < 20; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await tester.pump();
+    }
+    // El reloj arranca en el primer fotograma que se le da.
+    await tester.pump(const Duration(milliseconds: 1));
+    int ahora = 0;
+    for (final (nombre, ms) in momentos) {
+      await tester.pump(Duration(milliseconds: ms - ahora));
+      ahora = ms;
+      expect(tester.takeException(), isNull, reason: nombre);
+      if (Platform.environment['CAPTURAS'] != '1') continue;
+      await tester.runAsync(() async {
+        final RenderRepaintBoundary b = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        final ui.Image img = await b.toImage();
+        final png = await img.toByteData(format: ui.ImageByteFormat.png);
+        Directory('test/online_capturas').createSync();
+        File('test/online_capturas/v_$nombre.png').writeAsBytesSync(png!.buffer.asUint8List());
+      });
+    }
+    await tester.pumpWidget(const SizedBox());
+  });
+}
