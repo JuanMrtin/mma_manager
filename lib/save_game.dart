@@ -2148,8 +2148,8 @@ class SaveGame {
     // El primer contrato obligatorio es solo para quien no ha debutado. Las
     // partidas de antes pueden traerlo guardado con peleas ya hechas.
     final yo = m.currentFighter;
-    if ((m.currentLeagueOffer?.isFirstPro ?? false) && yo.wins + yo.losses + yo.draws > 0) m.currentLeagueOffer = null;
-    if ((m.currentLeague != null && m.isProfessional) || yo.wins + yo.losses + yo.draws > 0) m.firstLeagueOfferSent = true;
+    if ((m.currentLeagueOffer?.isFirstPro ?? false) && ahora.wins + ahora.losses + ahora.draws > 0) m.currentLeagueOffer = null;
+    if ((m.currentLeague != null && m.isProfessional) || ahora.wins + ahora.losses + ahora.draws > 0) m.firstLeagueOfferSent = true;
     m.sinLaJaula();
     return m;
   }
