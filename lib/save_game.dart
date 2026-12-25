@@ -2145,6 +2145,11 @@ class SaveGame {
     // Con la oferta ya decidida, la del Mundial Amateur que trae el constructor
     // no vuelve: reaparecía al abrir la partida, y más a quien vive de otro deporte.
     if (d.containsKey('leagueOffer') && d['leagueOffer'] == null) m.currentLeagueOffer = null;
+    // El primer contrato obligatorio es solo para quien no ha debutado. Las
+    // partidas de antes pueden traerlo guardado con peleas ya hechas.
+    final yo = m.currentFighter;
+    if ((m.currentLeagueOffer?.isFirstPro ?? false) && yo.wins + yo.losses + yo.draws > 0) m.currentLeagueOffer = null;
+    if ((m.currentLeague != null && m.isProfessional) || yo.wins + yo.losses + yo.draws > 0) m.firstLeagueOfferSent = true;
     m.sinLaJaula();
     return m;
   }

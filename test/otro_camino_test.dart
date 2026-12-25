@@ -113,6 +113,79 @@ void main() {
     expect(_seCuela((await SaveGame.load())!), isNull);
   });
 
+  Manager deLaJaula({required int victorias}) {
+    final m = vidaEn(Deporte.judo, edad: 22)..pasarAVivirDe(null);
+    m
+      ..isProfessional = true
+      ..currentFighter.wins = victorias;
+    return m;
+  }
+
+  LeagueOffer obligatoria() =>
+      LeagueOffer(availableLeagues.firstWhere((l) => l.acronym == 'AFL'), 2, 800, isFirstPro: true);
+
+  test('ningún deporte, contestando a lo que salga, recibe nada de la jaula', () {
+    for (final d in Deporte.values) {
+      sembrarAzar(23 + d.index);
+      final m = vidaEn(d, edad: 20);
+      final j = JuegaSolo(m, d.index);
+      j.anos(1, cadaPaso: () {
+        // Si una decisión te lleva a la jaula, ya es tu disciplina.
+        if (!m.viveDeOtroDeporte) return;
+        expect(m.currentLeagueOffer, isNull, reason: '${d.name} ${m.month}/${m.year}');
+        expect(m.currentLeague, isNull, reason: '${d.name} ${m.month}/${m.year}');
+      });
+    }
+  }, timeout: const Timeout(Duration(minutes: 8)));
+
+  test('viviendo de otro deporte no entra ninguna oferta, venga de donde venga', () {
+    final m = vidaEn(Deporte.judo);
+    m.currentLeagueOffer = obligatoria();
+    expect(m.currentLeagueOffer, isNull);
+  });
+
+  test('un contrato de la AFL aceptado por el fallo de antes se rompe al abrir', () async {
+    final m = vidaEn(Deporte.judo)
+      ..isProfessional = true
+      ..firstLeagueOfferSent = true
+      ..currentLeague = availableLeagues.firstWhere((l) => l.acronym == 'AFL')
+      ..fightsLeftOnContract = 2
+      ..currentContractPurse = 800;
+    await SaveGame.save(m);
+    final c = (await SaveGame.load())!;
+    expect(_seCuela(c), isNull);
+    expect(c.fightsLeftOnContract, 0);
+    expect(c.viveDeOtroDeporte, isTrue);
+  });
+
+  test('con peleas ya hechas, el primer contrato obligatorio guardado se quita', () async {
+    final m = deLaJaula(victorias: 5)..currentLeagueOffer = obligatoria();
+    await SaveGame.save(m);
+    final c = (await SaveGame.load())!;
+    expect(c.currentLeagueOffer, isNull);
+    expect(c.firstLeagueOfferSent, isTrue);
+  });
+
+  test('quien no ha debutado conserva su primer contrato', () async {
+    final m = deLaJaula(victorias: 0)..currentLeagueOffer = obligatoria();
+    await SaveGame.save(m);
+    expect((await SaveGame.load())!.currentLeagueOffer?.isFirstPro, isTrue);
+  });
+
+  test('quien firma desde otro deporte y se queda libre no recibe la AFL obligatoria', () {
+    sembrarAzar(31);
+    final m = vidaEn(Deporte.judo, edad: 22)..pasarAVivirDe(null);
+    m.firmarCon(availableLeagues.firstWhere((l) => l.acronym == 'WOW'), peleas: 2, bolsa: 1000);
+    expect(m.firstLeagueOfferSent, isTrue);
+    m.salirDeTuContrato('Libre.');
+    for (int i = 0; i < 200; i++) {
+      m
+        ..advanceWeek()
+        ..pendingEvent = null;
+      expect(m.currentLeagueOffer?.isFirstPro ?? false, isFalse);
+    }
+  });
+
   test('si eres tú quien llama a la jaula, la IMAF contesta y se guarda', () async {
     final m = vidaEn(Deporte.judo, edad: 20);
     m.entrarPor(m.puertasDeLaJaula.firstWhere((x) => x.amateur));
