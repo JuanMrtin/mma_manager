@@ -42,6 +42,7 @@ import 'fuera_de_casa.dart';
 import 'guia.dart';
 import 'gym.dart';
 import 'league.dart';
+import 'logros_de_deporte.dart';
 import 'agent.dart'; 
 import 'shop.dart'; 
 import 'random_events.dart';
@@ -1607,6 +1608,7 @@ Manager({
     // coste de vida y los patrocinios de un peleador que ya no compite.
     if (isRetired) return;
     apuntarTuSitio();
+    revisarLogrosDeDeporte();
     // Si los días se van en otra cosa, ya no estás allí.
     if (!_enSesionDeSparring) _sparring = null;
     mirarTuGente();
@@ -23579,6 +23581,19 @@ Manager({
       _maybeUnlock('coach_champ', coach.campeones.isNotEmpty);
       _maybeUnlock('coach_master', coach.campeones.length >= 3);
       _maybeUnlock('coach_award', coach.premios.isNotEmpty);
+    }
+    revisarLogrosDeDeporte();
+  }
+
+  /// Los de los otros deportes (logros_de_deporte.dart): salen de tu ficha en
+  /// cada uno, así que una partida empezada los recibe sin repetir nada.
+  void revisarLogrosDeDeporte() {
+    for (final f in deportesTocados) {
+      for (final l in logrosDeDeporte(f.deporte)) {
+        if (unlockedAchievements.contains(l.id) || !l.hecho(f)) continue;
+        unlockedAchievements.add(l.id);
+        _addSocialNews('🏅 LOGRO: 🏅 ${l.nombre} — ${l.desc}');
+      }
     }
   }
 

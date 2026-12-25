@@ -182,6 +182,7 @@ import 'vivir_del_deporte.dart';
 import 'widgets/tu_deporte_ui.dart';
 import 'widgets/ofertas_de_deporte.dart';
 import 'disciplinas.dart';
+import 'logros_de_deporte.dart';
 import 'honores.dart';
 import 'tatami_screen.dart';
 

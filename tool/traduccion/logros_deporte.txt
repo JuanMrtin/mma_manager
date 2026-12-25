@@ -1,0 +1,139 @@
+ES: La cuenta de diez
+EN: The ten count
+PT: A contagem de dez
+
+ES: Gana un combate antes del último gong.
+EN: Win a bout before the final bell.
+PT: Vence um combate antes do último gongo.
+
+ES: A puño limpio
+EN: Bare knuckle
+PT: No punho limpo
+
+ES: Sin esperar a la campana
+EN: No need for the bell
+PT: Sem esperar o gongo
+
+ES: Sin jueces
+EN: No judges needed
+PT: Sem juízes
+
+ES: Gana un combate antes de que acabe el tiempo.
+EN: Win a bout before time runs out.
+PT: Vence um combate antes de o tempo acabar.
+
+ES: La palmada
+EN: The tap
+PT: A batida
+
+ES: Gana rindiendo al rival.
+EN: Win by submission.
+PT: Vence por finalização.
+
+ES: Espalda en el tapiz
+EN: Back on the mat
+PT: Costas no tapete
+
+ES: Gana por tocado.
+EN: Win by fall.
+PT: Vence por encostamento.
+
+ES: Victoria total
+EN: Total victory
+PT: Vitória total
+
+ES: El estreno
+EN: The debut
+PT: A estreia
+
+ES: Tu primera victoria en este deporte.
+EN: Your first win in this sport.
+PT: A tua primeira vitória neste desporto.
+
+ES: 5 victorias seguidas en este deporte.
+EN: 5 straight wins in this sport.
+PT: 5 vitórias seguidas neste desporto.
+
+ES: 10 victorias seguidas en este deporte.
+EN: 10 straight wins in this sport.
+PT: 10 vitórias seguidas neste desporto.
+
+ES: Al podio
+EN: On the podium
+PT: No pódio
+
+ES: Tu primera medalla o título.
+EN: Your first medal or title.
+PT: A tua primeira medalha ou título.
+
+ES: El primer oro
+EN: First gold
+PT: O primeiro ouro
+
+ES: El primer cinturón
+EN: First belt
+PT: O primeiro cinturão
+
+ES: Queda campeón por primera vez.
+EN: Become champion for the first time.
+PT: Torna-te campeão pela primeira vez.
+
+ES: 20 combates en este deporte.
+EN: 20 bouts in this sport.
+PT: 20 combates neste desporto.
+
+ES: Rematador
+EN: Finisher
+PT: Finalizador
+
+ES: 10 victorias antes del final.
+EN: 10 wins inside the distance.
+PT: 10 vitórias antes do fim.
+
+ES: Campeón nacional
+EN: National champion
+PT: Campeão nacional
+
+ES: Gana un título nacional.
+EN: Win a national title.
+PT: Ganha um título nacional.
+
+ES: Campeón continental
+EN: Continental champion
+PT: Campeão continental
+
+ES: Gana un título continental.
+EN: Win a continental title.
+PT: Ganha um título continental.
+
+ES: Campeón del mundo
+EN: World champion
+PT: Campeão do mundo
+
+ES: Gana un título mundial.
+EN: Win a world title.
+PT: Ganha um título mundial.
+
+ES: Campeón que defiende
+EN: Defending champion
+PT: Campeão que defende
+
+ES: Defiende un cinturón.
+EN: Defend a belt.
+PT: Defende um cinturão.
+
+ES: Oro olímpico
+EN: Olympic gold
+PT: Ouro olímpico
+
+ES: Gana los Juegos.
+EN: Win the Games.
+PT: Ganha os Jogos.
+
+ES: Generales
+EN: General
+PT: Gerais
+
+ES: 🏅 LOGRO: 🏅 {0} — {1}
+EN: 🏅 ACHIEVEMENT: 🏅 {0} — {1}
+PT: 🏅 CONQUISTA: 🏅 {0} — {1}
