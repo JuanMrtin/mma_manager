@@ -465,3 +465,43 @@ PT: MELHORIA DESBLOQUEADA
 ES: Mejoras desbloqueadas sin usar: {0}.
 EN: Unused unlocked upgrades: {0}.
 PT: Melhorias desbloqueadas sem usar: {0}.
+
+ES: PRÁCTICA
+EN: PRACTICE
+PT: PRÁTICA
+
+ES: Por encontrar
+EN: To be found
+PT: A encontrar
+
+ES: Buscando
+EN: Searching
+PT: Procurando
+
+ES: Elige en {0} s
+EN: Choose in {0} s
+PT: Escolha em {0} s
+
+ES: Quedan {0} días de temporada
+EN: {0} days left in the season
+PT: Faltam {0} dias de temporada
+
+ES: Último día de temporada
+EN: Last day of the season
+PT: Último dia da temporada
+
+ES: División
+EN: Division
+PT: Divisão
+
+ES: Mejora
+EN: Upgrade
+PT: Melhoria
+
+ES: IQ
+EN: IQ
+PT: QI
+
+ES: RIVAL
+EN: OPPONENT
+PT: RIVAL

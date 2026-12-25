@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import '../../theme/marca.dart';
-import '../../widgets/imagenes_apps.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
 import '../red.dart';
@@ -14,6 +13,7 @@ import 'comun.dart';
 import 'crear.dart';
 import 'divisiones.dart';
 import 'gimnasio.dart';
+import 'juego.dart';
 import 'peleador.dart';
 import 'pelea.dart';
 import 'piezas.dart';
@@ -65,18 +65,24 @@ class _InicioOnlineState extends State<InicioOnline> {
 
   Future<void> _buscar(EstadoOnline e) async {
     await Navigator.push<void>(
-        context, MaterialPageRoute<void>(builder: (_) => PeleaOnline(servicio: widget.servicio, antes: e)));
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => PeleaOnline(servicio: widget.servicio, antes: e),
+      ),
+    );
     await _cargar();
   }
 
   Widget _linea(IconData icono, String texto) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 5),
-        child: Row(children: [
-          Icon(icono, size: 19, color: AppColors.gold),
-          const SizedBox(width: 10),
-          Expanded(child: Tx(texto, style: AppTheme.body(size: 13))),
-        ]),
-      );
+    padding: const EdgeInsets.symmetric(vertical: 5),
+    child: Row(
+      children: [
+        Icon(icono, size: 19, color: AppColors.gold),
+        const SizedBox(width: 10),
+        Expanded(child: Tx(texto, style: AppTheme.body(size: 13))),
+      ],
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -96,37 +102,44 @@ class _InicioOnlineState extends State<InicioOnline> {
     final ServicioOnline s = widget.servicio;
     return Scaffold(
       backgroundColor: AppColors.bg,
-      appBar: AppBar(
-        title: Tx(
-          _pestana == 0 ? (s.practica ? 'Online · práctica' : 'Online') : _pestanas[_pestana].$2,
-          style: AppTheme.display(size: 20),
+      // La barra de arriba del juego, no la de una app cualquiera.
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            BarraOnline(estado: e, practica: s.practica),
+            // Solo se construye la pestaña abierta.
+            Expanded(
+              child: switch (_pestana) {
+                0 => _portada(e),
+                1 => PeleadorOnline(servicio: s, estado: e, alCambiar: _cargar),
+                2 => GimnasioOnline(servicio: s, estado: e, alCambiar: _cargar),
+                _ => DivisionesOnline(servicio: s, estado: e),
+              },
+            ),
+          ],
         ),
       ),
-      // Solo se construye la pestaña abierta: la ficha y su dibujo no gastan
-      // nada mientras no se miran.
-      body: switch (_pestana) {
-        0 => _portada(e),
-        1 => PeleadorOnline(servicio: s, estado: e, alCambiar: _cargar),
-        2 => GimnasioOnline(servicio: s, estado: e, alCambiar: _cargar),
-        _ => DivisionesOnline(servicio: s, estado: e),
-      },
       bottomNavigationBar: SafeArea(
         child: SizedBox(
           height: 58,
-          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            for (int i = 0; i < _pestanas.length; i++)
-              Expanded(
-                child: CeldaNav(
-                  key: Key('pestana_$i'),
-                  icono: _pestanas[i].$1,
-                  texto: _pestanas[i].$2,
-                  activa: i == _pestana,
-                  // Aviso de que hay puntos por gastar.
-                  punto: i == 2 && e.huecos > 0 && e.monedas >= e.coste,
-                  onTap: () => _ir(i),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (int i = 0; i < _pestanas.length; i++)
+                Expanded(
+                  child: CeldaNav(
+                    key: Key('pestana_$i'),
+                    icono: _pestanas[i].$1,
+                    texto: _pestanas[i].$2,
+                    activa: i == _pestana,
+                    // Aviso de que hay puntos por gastar.
+                    punto: i == 2 && e.huecos > 0 && e.monedas >= e.coste,
+                    onTap: () => _ir(i),
+                  ),
                 ),
-              ),
-          ]),
+            ],
+          ),
         ),
       ),
     );
@@ -136,81 +149,80 @@ class _InicioOnlineState extends State<InicioOnline> {
   Widget _portada(EstadoOnline e) {
     final int dias = e.acabaEn.inDays;
     final bool arriba = e.division == kNombreDeDivision.length;
-    return Column(children: [
-      Expanded(
-        child: ListView(
-          padding: const EdgeInsets.all(AppSpace.lg),
-          children: [
-            Escenario(foto: Escena.guardia, clave: e.nombre, alto: 164, hijos: [
-              Positioned(right: 4, bottom: 0, child: Figura(e.nombre, color: AppTheme.skin.ink, alto: 154)),
-              Positioned(
-                left: 14,
-                right: 140,
-                bottom: 14,
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  // El nombre lo escribe el jugador: no se traduce.
-                  FittedBox(fit: BoxFit.scaleDown, child: Text(e.nombre, style: AppTheme.display(size: 30))),
-                  const SizedBox(height: 6),
-                  CintaMarca(nombreDelEstilo(e.estilo), size: 13),
-                ]),
+    return Column(
+      children: [
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.all(AppSpace.lg),
+            children: [
+              TiraOnline(estado: e),
+              const SizedBox(height: 8),
+              MedidoresOnline(estado: e),
+              const SizedBox(height: 12),
+              CartelOnline(
+                yo: e.nombre,
+                datoYo: '${e.victorias}-${e.derrotas}-${e.empates}',
+                rival: null,
+                datoRival: 'Por encontrar',
+                cabecera: e.peleaPorElAscenso ? 'Combate de ascenso' : 'Próxima pelea',
+                pie: dias >= 1 ? 'Quedan $dias días de temporada' : 'Último día de temporada',
               ),
-            ]),
-            const SizedBox(height: 12),
-            PanelCard(
-              etiqueta: 'Tu división',
-              icono: Icons.military_tech,
-              trailing: Tx(dias >= 1 ? 'Quedan $dias días' : 'Último día', style: AppTheme.label(size: 11)),
-              children: [
-                Row(children: [
-                  EscudoDivision(e.division, lado: 62),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Tx(kNombreDeDivision[e.division - 1].toUpperCase(), style: AppTheme.display(size: 22)),
-                      if (arriba)
-                        Tx('${e.puntos} puntos en lo más alto',
-                            style: AppTheme.body(size: 13, color: AppColors.silver)),
-                    ]),
+              const SizedBox(height: 12),
+              PanelCard(
+                etiqueta: 'Tu división',
+                icono: Icons.military_tech,
+                children: [
+                  if (arriba)
+                    Tx('${e.puntos} puntos en lo más alto', style: AppTheme.body(size: 13, color: AppColors.silver))
+                  else
+                    Camino(division: e.division, puntos: e.puntos, marca: e.marca),
+                  if (e.peleaPorElAscenso) ...[
+                    const SizedBox(height: 8),
+                    Tx(
+                      'Tu próxima pelea es por subir. Si ganas, subes; si pierdes, te quedas en ${e.meta! * 7 ~/ 10}.',
+                      style: AppTheme.body(size: 13),
+                    ),
+                  ],
+                ],
+              ),
+              SeccionPlegable(
+                id: 'online_reglas',
+                titulo: 'Cómo funciona',
+                icono: Icons.help_outline,
+                resumen: 'Asaltos, puntos y temporada',
+                children: [
+                  _linea(Icons.event_repeat, 'Al acabar la temporada solo se baja desde Mundial hacia arriba.'),
+                  _linea(Icons.timer, 'Tres asaltos de un minuto.'),
+                  _linea(Icons.psychology, 'Antes de cada asalto eliges táctica y esquina en 15 segundos.'),
+                  _linea(Icons.wifi_off, 'Si te vas a mitad, la máquina sigue por ti y el resultado cuenta.'),
+                  _linea(Icons.bolt, 'Puntos de entrenamiento: 60 si ganas, 50 si empatas y 40 si pierdes.'),
+                  _linea(
+                    Icons.trending_up,
+                    'Puntos de división: ganar suma 30 (35 antes del límite) y perder resta entre 15 y 24.',
                   ),
-                ]),
-                if (!arriba) ...[
-                  const SizedBox(height: 10),
-                  Camino(division: e.division, puntos: e.puntos, marca: e.marca),
+                  _linea(
+                    Icons.stairs,
+                    'Al llegar a la meta peleas por el ascenso: ganas y subes, pierdes y te quedas en el 70 %.',
+                  ),
+                  _linea(
+                    Icons.hourglass_bottom,
+                    'Desde la novena pelea de la semana, los puntos de entrenamiento bajan.',
+                  ),
                 ],
-                if (e.peleaPorElAscenso) ...[
-                  const SizedBox(height: 10),
-                  const Center(child: CintaMarca('COMBATE DE ASCENSO', size: 15)),
-                  const SizedBox(height: 8),
-                  Tx('Tu próxima pelea es por subir. Si ganas, subes; si pierdes, te quedas en ${e.meta! * 7 ~/ 10}.',
-                      textAlign: TextAlign.center, style: AppTheme.body(size: 13)),
-                ],
-              ],
-            ),
-            FilaRecord(victorias: e.victorias, derrotas: e.derrotas, empates: e.empates),
-            const SizedBox(height: 12),
-            SeccionPlegable(id: 'online_reglas', titulo: 'Cómo funciona', icono: Icons.help_outline,
-                resumen: 'Asaltos, puntos y temporada', children: [
-              _linea(Icons.event_repeat, 'Al acabar la temporada solo se baja desde Mundial hacia arriba.'),
-              _linea(Icons.timer, 'Tres asaltos de un minuto.'),
-              _linea(Icons.psychology, 'Antes de cada asalto eliges táctica y esquina en 15 segundos.'),
-              _linea(Icons.wifi_off, 'Si te vas a mitad, la máquina sigue por ti y el resultado cuenta.'),
-              _linea(Icons.bolt, 'Puntos de entrenamiento: 60 si ganas, 50 si empatas y 40 si pierdes.'),
-              _linea(Icons.trending_up, 'Puntos de división: ganar suma 30 (35 antes del límite) y perder resta entre 15 y 24.'),
-              _linea(Icons.stairs, 'Al llegar a la meta peleas por el ascenso: ganas y subes, pierdes y te quedas en el 70 %.'),
-              _linea(Icons.hourglass_bottom, 'Desde la novena pelea de la semana, los puntos de entrenamiento bajan.'),
-            ]),
-          ],
+              ),
+            ],
+          ),
         ),
-      ),
-      Padding(
-        padding: const EdgeInsets.fromLTRB(AppSpace.lg, 8, AppSpace.lg, AppSpace.md),
-        child: CtaButton(
-          key: const Key('buscarPelea'),
-          label: e.peleaPorElAscenso ? 'Pelear por el ascenso' : 'Buscar pelea',
-          icon: Icons.sports_mma,
-          onPressed: () => _buscar(e),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(AppSpace.lg, 8, AppSpace.lg, AppSpace.md),
+          child: CtaButton(
+            key: const Key('buscarPelea'),
+            label: e.peleaPorElAscenso ? 'Pelear por el ascenso' : 'Buscar pelea',
+            icon: Icons.sports_mma,
+            onPressed: () => _buscar(e),
+          ),
         ),
-      ),
-    ]);
+      ],
+    );
   }
 }
