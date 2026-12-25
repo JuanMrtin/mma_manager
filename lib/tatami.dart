@@ -57,7 +57,10 @@ class Lance {
   /// Con el tiempo cumplido y empate: el reloj ya no descuenta.
   final bool oro;
 
-  const Lance(this.texto, this.tipo, this.lado, this.periodo, this.segundo, this.nota, {this.oro = false});
+  /// La técnica del reglamento de la que habla, si habla de una (para dibujarla).
+  final String tecnica;
+
+  const Lance(this.texto, this.tipo, this.lado, this.periodo, this.segundo, this.nota, {this.oro = false, this.tecnica = ''});
 }
 
 class EnElTapiz {
@@ -125,8 +128,8 @@ class CombateDeTapiz {
 
   int _lado(EnElTapiz? x) => x == null ? 0 : (identical(x, a) ? 1 : -1);
 
-  void _cuenta(String? texto, TipoDeLance tipo, {EnElTapiz? de, String nota = ''}) {
-    if (texto != null && texto.isNotEmpty) relato.add(Lance(texto, tipo, _lado(de), periodo, reloj, nota, oro: oro));
+  void _cuenta(String? texto, TipoDeLance tipo, {EnElTapiz? de, String nota = '', String tecnica = ''}) {
+    if (texto != null && texto.isNotEmpty) relato.add(Lance(texto, tipo, _lado(de), periodo, reloj, nota, oro: oro, tecnica: tecnica));
   }
 
   /// Lo que dice su deporte para [clave], con [x] de protagonista.
@@ -348,21 +351,21 @@ class CombateDeTapiz {
         x.puntos += c.puntos;
         _apunta(x);
       }
-      _cuenta(_dice(c.que, x), TipoDeLance.final_, de: x);
+      _cuenta(_dice(c.que, x), TipoDeLance.final_, de: x, tecnica: c.que);
       x.marcados++;
       _cierra(x, FormaDeGanar.final_, c.que);
       return;
     }
     if (c.alSuelo) arriba = x;
     if (aunNoPuntua) {
-      _cuenta(_dice(c.que, x), TipoDeLance.tanteo, de: x, nota: 'Todavía no puntúa');
+      _cuenta(_dice(c.que, x), TipoDeLance.tanteo, de: x, nota: 'Todavía no puntúa', tecnica: c.que);
       return;
     }
     x.puntos += c.puntos;
     x.marcados++;
     x.tecnica = c.que;
     _apunta(x);
-    _cuenta(_dice(c.que, x), TipoDeLance.marca, de: x, nota: sinPuntos ? '' : marcador);
+    _cuenta(_dice(c.que, x), TipoDeLance.marca, de: x, nota: sinPuntos ? '' : marcador, tecnica: c.que);
     if (r.dosDe > 0 && c.puntos >= r.dosDe && ++x.grandes >= 2) {
       _cuenta(_dice('doses', x), TipoDeLance.final_, de: x);
       _cierra(x, FormaDeGanar.final_, c.que);

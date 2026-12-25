@@ -18951,6 +18951,7 @@ const Map<String, String> kEsEn = {
   'Toca el botón del móvil': 'Tap the phone button',
   'Toca el cartel de la pelea en Inicio': 'Tap the fight poster on Home',
   'Toca el cartel para ver cómo gana, cómo ha perdido, su forma, quién lleva su esquina y el choque de estilos con el tuyo. Los expertos de los medios dicen quién creen que gana.': 'Tap the poster to see how he wins, how he\'s lost, his form, who\'s in his corner and the clash of styles with yours. The media experts say who they think wins.',
+  'Toca el dibujo para saltarlo': 'Tap the picture to skip it',
   'Toca la flecha para guardarlo': 'Tap the arrow to put it away',
   'Toca lo que trabaja cada uno. Avanzar días mueve a todo el gimnasio; descansar quita fatiga, y sobrecargado se lesiona.': 'Tap what each one works on. Advancing days moves the whole gym; rest removes fatigue, and an overloaded fighter gets hurt.',
   'Toca para cambiar o hacerlo solo.': 'Tap to change it or go alone.',

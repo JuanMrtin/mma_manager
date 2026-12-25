@@ -18951,6 +18951,7 @@ const Map<String, String> kEsPt = {
   'Toca el botón del móvil': 'Toque no botão do celular',
   'Toca el cartel de la pelea en Inicio': 'Toque no cartaz da luta no Início',
   'Toca el cartel para ver cómo gana, cómo ha perdido, su forma, quién lleva su esquina y el choque de estilos con el tuyo. Los expertos de los medios dicen quién creen que gana.': 'Toque no cartaz para ver como ele vence, como perdeu, a forma, quem está no córner dele e o choque de estilos com o seu. Os especialistas da mídia dizem quem acham que vence.',
+  'Toca el dibujo para saltarlo': 'Toque no desenho para pular',
   'Toca la flecha para guardarlo': 'Toque na seta para guardar',
   'Toca lo que trabaja cada uno. Avanzar días mueve a todo el gimnasio; descansar quita fatiga, y sobrecargado se lesiona.': 'Toque no que cada um treina. Avançar dias move toda a academia; descansar tira fadiga, e sobrecarregado se lesiona.',
   'Toca para cambiar o hacerlo solo.': 'Toque para mudar ou fazer sozinho.',

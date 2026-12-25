@@ -1,0 +1,5 @@
+# El combate en 2D de los deportes que no son MMA.
+
+ES: Toca el dibujo para saltarlo
+EN: Tap the picture to skip it
+PT: Toque no desenho para pular

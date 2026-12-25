@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
+import 'dibujo_2d/escena.dart' show Combate2D;
 import 'disciplinas.dart';
 import 'manager.dart';
 import 'sfx_service.dart';
@@ -46,6 +47,9 @@ class _TatamiScreenState extends State<TatamiScreen> {
   late final String _categoria = _x.nombreDeCategoria(_c.cat);
   CombateDeTapiz? _ahora;
   CierreDeDeporte? _cierre;
+
+  /// Las líneas del relato que ya se han visto en el dibujo.
+  int _vistas = 0;
   final ScrollController _lista = ScrollController();
 
   @override
@@ -65,7 +69,10 @@ class _TatamiScreenState extends State<TatamiScreen> {
   void _salir() {
     if (_c.hechos.isEmpty) widget.alEmpezar?.call();
     sfx(Sfx.bell);
-    setState(() => _ahora = m.siguienteCombate(_c)..empezar());
+    setState(() {
+      _vistas = 0;
+      _ahora = m.siguienteCombate(_c)..empezar();
+    });
   }
 
   void _tramo(PlanDeTapiz p) {
@@ -277,7 +284,13 @@ class _TatamiScreenState extends State<TatamiScreen> {
     );
   }
 
+  void _alVer(int n) {
+    setState(() => _vistas = n);
+    _alUltimo();
+  }
+
   Widget _combate(CombateDeTapiz c) {
+    final bool enMarcha = _vistas < c.relato.length;
     final bool delante = identical(c.delante, c.a);
     return Column(children: [
       Padding(
@@ -288,24 +301,40 @@ class _TatamiScreenState extends State<TatamiScreen> {
           _marcador(c),
         ]),
       ),
+      Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: SizedBox(
+          height: (MediaQuery.sizeOf(context).height * 0.27).clamp(150.0, 300.0),
+          child: Combate2D(
+            key: ValueKey(c),
+            deporte: _x.deporte,
+            lances: List.of(c.relato),
+            yo: c.a.nombre,
+            rival: c.b.nombre,
+            alVer: _alVer,
+          ),
+        ),
+      ),
       Expanded(
         child: ListView(
           controller: _lista,
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           children: [
-            for (final (i, l) in c.relato.indexed) _lance(c, l, reciente: i >= c.relato.length - 3),
+            for (final (i, l) in c.relato.take(_vistas).indexed) _lance(c, l, reciente: i >= _vistas - 3),
           ],
         ),
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(14, 6, 14, 10),
-        child: c.acabado
+        child: c.acabado && !enMarcha
             ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Tx(identical(c.ganador, c.a) ? 'Ganas tú: ${c.resumen}' : _c.suelta ? 'Gana ${c.b.nombre}: ${c.resumen}' : 'Pasa ${c.b.nombre}: ${c.resumen}',
                     key: const Key('finDelCombate'), textAlign: TextAlign.center, style: AppTheme.display(size: 19, color: identical(c.ganador, c.a) ? AppColors.success : AppColors.danger)),
                 const SizedBox(height: 8),
                 CtaButton(key: const Key('seguirElTorneo'), label: 'Continuar', siguiente: true, onPressed: _seguir),
               ])
+            : c.acabado
+            ? Tx('Toca el dibujo para saltarlo', textAlign: TextAlign.center, style: AppTheme.body(size: 12.5, color: AppColors.muted))
             : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 for (final p in PlanDeTapiz.values)
                   if (p != PlanDeTapiz.guardar || delante || c.r.jueces)
