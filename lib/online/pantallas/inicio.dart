@@ -159,7 +159,7 @@ class _InicioOnlineState extends State<InicioOnline> {
                 media: mediaDe(e.atributos),
                 division: e.division,
                 record: (e.victorias, e.derrotas, e.empates),
-                alto: 318,
+                alto: 288,
               ),
               const SizedBox(height: 12),
               PanelCard(

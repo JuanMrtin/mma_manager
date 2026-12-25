@@ -58,18 +58,18 @@ class _GimnasioOnlineState extends State<GimnasioOnline> {
               left: 14,
               right: 130,
               bottom: 12,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.bolt, size: 40, color: AppColors.gold),
-                  Text('${e.monedas}', style: AppTheme.stat(size: 44, color: AppColors.gold)),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Tx('Puntos de entrenamiento', style: AppTheme.body(size: 13, color: AppColors.silver)),
-                    ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.bolt, size: 40, color: AppColors.gold),
+                      Text('${e.monedas}', style: AppTheme.stat(size: 44, color: AppColors.gold)),
+                    ],
                   ),
+                  Tx('Puntos de entrenamiento', style: AppTheme.body(size: 13, color: AppColors.silver)),
                 ],
               ),
             ),

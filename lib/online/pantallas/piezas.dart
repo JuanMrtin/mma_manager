@@ -361,8 +361,9 @@ class Duelo extends StatelessWidget {
                     ),
                   ],
                 )
-              : FittedBox(
-                  fit: BoxFit.scaleDown,
+              : OverflowBox(
+                  // El recorte lleva aire a los lados: puede pasarse de su columna.
+                  maxWidth: double.infinity,
                   alignment: Alignment.bottomCenter,
                   child: Figura(nombre, color: color, alto: alto, espejo: derecha),
                 ),
