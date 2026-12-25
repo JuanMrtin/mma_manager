@@ -195,7 +195,8 @@ class _Montador {
     final double dir = q == 0 ? 1 : -1;
     final bool dePie = sitio == _Sitio.pie;
     List<_Manera> maneras = _manerasDe(s.accion, s.zona, dePie: dePie);
-    if (s.variante == 1 && s.accion == Accion.patadaAlta) maneras = [for (final m in maneras) if (m.giro) m];
+    if (s.variante == 1 && (s.accion == Accion.patadaAlta || s.accion == Accion.patadaCuerpo)) maneras = [for (final m in maneras) if (m.giro) m];
+    if (s.variante == 2 && s.accion == Accion.patadaCuerpo) maneras = [for (final m in maneras) if (m.pose == _ladoP && !m.giro) m];
     final _Manera como = maneras[turno(s.accion, s.asalto - 1) % maneras.length];
     if (como.parte == _Parte.manoT || como.parte == _Parte.codoT) suelta = q;
     double fuerza = switch (s.accion) {

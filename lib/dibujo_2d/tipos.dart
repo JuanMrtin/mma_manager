@@ -186,7 +186,9 @@ void _vestir(_Aspecto a, Deporte d, Color esquina, {required bool azul}) {
   if (hay('suplex') || hay('sobre la espalda') || hay('perfecta')) return r(Accion.derribo, v: 4, en: FightState.groundSideControl);
   if (hay('dos piernas') || hay('entrada a las piernas')) return r(Accion.derribo, v: 1, en: FightState.groundGuard);
   if (hay('derribo') || hay('proyección') || hay('desequilibrio')) return r(Accion.derribo, v: 0, en: FightState.groundGuard);
-  if (hay('giro')) return r(Accion.patadaAlta, v: 1, zona: zona);
+  // En giro y de lado, cada una con su gesto: al cuerpo no sube la pierna.
+  if (hay('giro')) return r(zona == Zona.cuerpo ? Accion.patadaCuerpo : Accion.patadaAlta, v: 1, zona: zona);
+  if (hay('patada lateral')) return r(Accion.patadaCuerpo, v: 2, zona: Zona.cuerpo);
   if (hay('patada')) {
     return r(zona == Zona.piernas ? Accion.patadaBaja : zona == Zona.cuerpo ? Accion.patadaCuerpo : Accion.patadaAlta, zona: zona);
   }
