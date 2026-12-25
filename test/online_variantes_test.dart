@@ -1,6 +1,7 @@
 // Cada golpe, derribo y posición de la jaula online, dibujado. Comprueba que
 // ninguno rompe el dibujo y, con CAPTURAS=1, guarda una imagen de cada uno.
 import 'dart:io';
+import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -103,9 +104,11 @@ void main() {
     // El reloj arranca en el primer fotograma que se le da.
     await tester.pump(const Duration(milliseconds: 1));
     int ahora = 0;
+    final dynamic jaula = tester.state(find.byType(AsaltoEnJaula));
     for (final (nombre, ms) in momentos) {
-      await tester.pump(Duration(milliseconds: ms - ahora));
-      ahora = ms;
+      final int cuando = max(ahora, jaula.msDeVerdad(ms) as int);
+      await tester.pump(Duration(milliseconds: cuando - ahora));
+      ahora = cuando;
       expect(tester.takeException(), isNull, reason: nombre);
       if (Platform.environment['CAPTURAS'] != '1') continue;
       await tester.runAsync(() async {

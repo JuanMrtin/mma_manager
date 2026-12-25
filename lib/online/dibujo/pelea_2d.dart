@@ -135,6 +135,13 @@ class _AsaltoEnJaulaState extends State<AsaltoEnJaula> with SingleTickerProvider
     super.dispose();
   }
 
+  /// Cuándo se ve de verdad un momento del guion: los golpes fuertes van a
+  /// cámara lenta y corren el resto. Lo usan las pruebas para retratarlo.
+  int msDeVerdad(int delGuion) {
+    final _Guion g = _coreo!.guion;
+    return (g.realDe(delGuion / g.ms) * g.ms).round();
+  }
+
   _Fotograma _fotograma(double real) {
     final _Guion g = _coreo!.guion;
     final _Movimiento mov = _mov!;
