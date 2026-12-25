@@ -81,6 +81,8 @@ Manager _conOferta(Deporte d, String org) {
   JuegaSolo(m, 3).anos(3);
   m
     ..scheduledFight = null
+    // Ni la segunda fecha, que tienen las modalidades hermanas.
+    ..segundaFecha = null
     ..pendingEvent = null
     ..galaPendiente = null
     ..injuredWeeks = 0
