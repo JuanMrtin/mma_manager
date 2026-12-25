@@ -12,8 +12,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/online/dibujo/escena.dart' show AsaltoEnJaula;
 import 'package:mma_manager/online/main_online.dart';
+import 'package:mma_manager/online/pantallas/juego.dart';
+import 'package:mma_manager/online/pantallas/piezas.dart';
 import 'package:mma_manager/online/red.dart';
 import 'package:mma_manager/online/reglas_online.dart';
+import 'package:mma_manager/theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final GlobalKey _marco = GlobalKey();
@@ -171,5 +174,35 @@ void main() {
     await _foto(tester, '9_leyenda_divisiones');
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('las insignias y el ascenso', (tester) async {
+    await tester.runAsync(_fuentes);
+    tester.view
+      ..physicalSize = const Size(720, 1480)
+      ..devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(RepaintBoundary(
+      key: _marco,
+      child: MaterialApp(
+        theme: AppTheme.theme,
+        home: Scaffold(
+          backgroundColor: AppColors.bg,
+          body: ListView(padding: const EdgeInsets.all(12), children: [
+            Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
+              for (int d = 1; d <= 7; d++) EscudoDivision(d, lado: 106),
+            ]),
+            const SizedBox(height: 8),
+            Wrap(alignment: WrapAlignment.center, spacing: 4, children: [
+              for (int d = 1; d <= 7; d++) EscudoDivision(d, lado: 46, apagado: true),
+            ]),
+            const SizedBox(height: 12),
+            const Ascenso(antes: 4, ahora: 5),
+          ]),
+        ),
+      ),
+    ));
+    await _corre(tester, 3);
+    await _foto(tester, '0_insignias');
   });
 }

@@ -66,7 +66,7 @@ class TiraOnline extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
     child: Row(
       children: [
-        EscudoDivision(estado.division, lado: 40),
+        EscudoDivision(estado.division, lado: 48),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -363,6 +363,42 @@ class DatosDePelea extends StatelessWidget {
           estado('PIERNAS', a.piernas, b.piernas),
           estado('CARDIO', a.aire, b.aire),
         ],
+      ],
+    );
+  }
+}
+
+/// Has cambiado de división: la insignia nueva, en grande.
+class Ascenso extends StatelessWidget {
+  const Ascenso({super.key, required this.antes, required this.ahora});
+
+  final int antes, ahora;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool sube = ahora > antes;
+    final Color color = kColorDeDivision[ahora - 1].$1;
+    return PanelCard(
+      etiqueta: sube ? 'Ascenso' : 'Descenso',
+      icono: Icons.military_tech,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            EscudoDivision(antes, lado: 56, apagado: true),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Icon(sube ? Icons.keyboard_double_arrow_right : Icons.trending_down, color: color, size: 30),
+            ),
+            InsigniaQueEntra(ahora, lado: 132),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Tx(
+          kNombreDeDivision[ahora - 1].toUpperCase(),
+          textAlign: TextAlign.center,
+          style: AppTheme.display(size: 26, color: color),
+        ),
       ],
     );
   }

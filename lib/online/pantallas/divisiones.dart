@@ -37,7 +37,7 @@ class _DivisionesOnlineState extends State<DivisionesOnline> {
       ),
       child: Row(
         children: [
-          EscudoDivision(d, lado: aqui ? 46 : 36, apagado: cerrada),
+          EscudoDivision(d, lado: aqui ? 66 : 48, apagado: cerrada),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

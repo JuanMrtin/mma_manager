@@ -195,7 +195,7 @@ class _PeleaOnlineState extends State<PeleaOnline> {
       abajo: GhostButton(label: 'Cancelar', onPressed: () => Navigator.pop(context)),
       hijos: [
         const SizedBox(height: 24),
-        Center(child: EscudoDivision(widget.antes.division, lado: 104)),
+        Center(child: InsigniaQueEntra(widget.antes.division, lado: 150)),
         const SizedBox(height: 10),
         Tx(
           kNombreDeDivision[widget.antes.division - 1].toUpperCase(),
@@ -415,6 +415,7 @@ class _PeleaOnlineState extends State<PeleaOnline> {
           const SizedBox(height: 10),
           Center(child: Text(r == 'D' ? v.rival : v.yo, style: AppTheme.display(size: 24))),
           const SizedBox(height: 16),
+          if (d != null && d.division != a.division) Ascenso(antes: a.division, ahora: d.division),
           if (_resultado != null && _resultado!.fotogramas.isNotEmpty)
             DatosDePelea(titulo: 'La pelea en datos', fotogramas: _resultado!.fotogramas, soyB: v.soyB),
           if (d != null)

@@ -529,3 +529,11 @@ PT: A luta em números
 ES: CÓMO QUEDÁIS
 EN: WHERE YOU BOTH STAND
 PT: COMO VOCÊS ESTÃO
+
+ES: Ascenso
+EN: Promotion
+PT: Promoção
+
+ES: Descenso
+EN: Relegation
+PT: Rebaixamento

@@ -161,29 +161,24 @@ class _InicioOnlineState extends State<InicioOnline> {
                 etiqueta: 'Tu división',
                 icono: Icons.military_tech,
                 children: [
-                  Row(
-                    children: [
-                      EscudoDivision(e.division, lado: 62),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Tx(kNombreDeDivision[e.division - 1].toUpperCase(), style: AppTheme.display(size: 22)),
-                            Tx(
-                              dias >= 1 ? 'Quedan $dias días de temporada' : 'Último día de temporada',
-                              style: AppTheme.body(size: 12, color: AppColors.muted),
-                            ),
-                            if (arriba)
-                              Tx(
-                                '${e.puntos} puntos en lo más alto',
-                                style: AppTheme.body(size: 13, color: AppColors.silver),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ],
+                  Center(child: InsigniaQueEntra(e.division, lado: 132)),
+                  const SizedBox(height: 6),
+                  Tx(
+                    kNombreDeDivision[e.division - 1].toUpperCase(),
+                    textAlign: TextAlign.center,
+                    style: AppTheme.display(size: 28, color: kColorDeDivision[e.division - 1].$1),
                   ),
+                  Tx(
+                    dias >= 1 ? 'Quedan $dias días de temporada' : 'Último día de temporada',
+                    textAlign: TextAlign.center,
+                    style: AppTheme.body(size: 12, color: AppColors.muted),
+                  ),
+                  if (arriba)
+                    Tx(
+                      '${e.puntos} puntos en lo más alto',
+                      textAlign: TextAlign.center,
+                      style: AppTheme.body(size: 14, color: AppColors.silver),
+                    ),
                   if (!arriba) ...[
                     const SizedBox(height: 10),
                     Camino(division: e.division, puntos: e.puntos, marca: e.marca),

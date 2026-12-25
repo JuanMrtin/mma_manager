@@ -11,79 +11,9 @@ import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
 import '../reglas_online.dart';
 import 'comun.dart';
+import 'insignias.dart';
 
-/// El color de cada división, de Amateur a Leyenda: claro y hondo.
-const List<(Color, Color)> kColorDeDivision = [
-  (Color(0xFFA7A7AE), Color(0xFF55555C)),
-  (Color(0xFFD99A62), Color(0xFF7A4A22)),
-  (Color(0xFFE6E9EF), Color(0xFF7C8699)),
-  (Color(0xFF5FD6C4), Color(0xFF12655C)),
-  (Color(0xFFFFE27A), Color(0xFFB57A00)),
-  (Color(0xFFFF8A4C), Color(0xFF9E1024)),
-  (Color(0xFFD9A6FF), Color(0xFF5B1FA8)),
-];
-
-const List<String> _romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
-
-/// El octógono con el número de la división.
-class EscudoDivision extends StatelessWidget {
-  const EscudoDivision(this.division, {super.key, this.lado = 48, this.apagado = false});
-
-  final int division;
-  final double lado;
-  final bool apagado;
-
-  @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: lado,
-    child: CustomPaint(
-      painter: _Escudo(division, apagado),
-      child: Center(
-        child: Text(
-          _romanos[division - 1],
-          textScaler: TextScaler.noScaling,
-          style: AppTheme.display(size: lado * 0.36, color: apagado ? AppColors.faint : Marca.tinta),
-        ),
-      ),
-    ),
-  );
-}
-
-class _Escudo extends CustomPainter {
-  const _Escudo(this.division, this.apagado);
-
-  final int division;
-  final bool apagado;
-
-  @override
-  void paint(Canvas canvas, Size s) {
-    final Offset c = s.center(Offset.zero);
-    final double r = s.shortestSide / 2;
-    final (Color claro, Color hondo) = apagado
-        ? (const Color(0xFF2A2A2F), const Color(0xFF1C1C20))
-        : kColorDeDivision[division - 1];
-    canvas.drawPath(Marca.octogono(c, r), Paint()..color = Marca.tinta);
-    canvas.drawPath(
-      Marca.octogono(c, r * 0.92),
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [claro, hondo],
-        ).createShader(Offset.zero & s),
-    );
-    canvas.drawPath(
-      Marca.octogono(c, r * 0.72),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = r * 0.06
-        ..color = Marca.tinta.withValues(alpha: apagado ? 0.6 : 0.45),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_Escudo old) => old.division != division || old.apagado != apagado;
-}
+export 'insignias.dart';
 
 /// Una cifra grande con su rótulo, en su caja.
 class Cifra extends StatelessWidget {
@@ -150,10 +80,10 @@ class Camino extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SizedBox(
-          height: 40,
+          height: 44,
           child: LayoutBuilder(
             builder: (context, caja) {
-              final double largo = caja.maxWidth - 40;
+              final double largo = caja.maxWidth - 50;
               return Stack(
                 children: [
                   Positioned(
@@ -178,7 +108,7 @@ class Camino extends StatelessWidget {
                         ),
                       ),
                     ),
-                  Positioned(right: 0, top: 0, child: EscudoDivision(division + 1, lado: 40, apagado: parte < 1)),
+                  Positioned(right: 0, top: -4, child: EscudoDivision(division + 1, lado: 48, apagado: parte < 1)),
                 ],
               );
             },
