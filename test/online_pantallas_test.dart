@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/online/dibujo/escena.dart' show AsaltoEnJaula;
 import 'package:mma_manager/online/main_online.dart';
 import 'package:mma_manager/online/red.dart';
@@ -58,6 +59,7 @@ void main() {
   testWidgets('de crear el peleador al resultado y el gimnasio', (tester) async {
     await tester.runAsync(_fuentes);
     SharedPreferences.setMockInitialValues({});
+    sembrarAzar(7);
     tester.view
       ..physicalSize = const Size(720, 1480)
       ..devicePixelRatio = 2;
@@ -106,6 +108,11 @@ void main() {
       if (find.text('Continuar').evaluate().isNotEmpty || find.text('CONTINUAR').evaluate().isNotEmpty) break;
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
       await tester.pump(const Duration(seconds: 1));
+      final Finder listo = find.byKey(const Key('listoParaElAsalto'));
+      if (listo.evaluate().isNotEmpty) {
+        await tester.tap(listo);
+        await tester.pump();
+      }
     }
     await _foto(tester, '6_resultado');
     final Finder sigue = find.text('CONTINUAR').evaluate().isNotEmpty ? find.text('CONTINUAR') : find.text('Continuar');
