@@ -2,6 +2,8 @@
 // ceremonia. Aquí solo se pinta y se elige: el combate está en lib/tatami.dart y
 // el torneo, en lib/deportes_de_la_partida.dart.
 // (test/deportes_pantalla_test.dart)
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import 'deportes_de_la_partida.dart';
@@ -308,28 +310,36 @@ class _TatamiScreenState extends State<TatamiScreen> {
           _marcador(c),
         ]),
       ),
-      Padding(
-        padding: const EdgeInsets.only(top: 6),
-        child: SizedBox(
-          height: (MediaQuery.sizeOf(context).height * 0.27).clamp(150.0, 300.0),
-          child: Combate2D(
-            key: ValueKey(c),
-            deporte: _x.deporte,
-            lances: List.of(c.relato),
-            yo: c.a.nombre,
-            rival: c.b.nombre,
-            alVer: _alVer,
-          ),
-        ),
-      ),
+      // El dibujo cede sitio en las pantallas bajas: los botones, siempre enteros.
       Expanded(
-        child: ListView(
-          controller: _lista,
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-          children: [
-            for (final (i, l) in c.relato.take(_vistas).indexed) _lance(c, l, reciente: i >= _vistas - 3),
-          ],
-        ),
+        child: LayoutBuilder(builder: (context, hueco) {
+          final double alto = min((MediaQuery.sizeOf(context).height * 0.27).clamp(150.0, 300.0), max(0.0, hueco.maxHeight - 6));
+          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: SizedBox(
+                height: alto,
+                child: Combate2D(
+                  key: ValueKey(c),
+                  deporte: _x.deporte,
+                  lances: List.of(c.relato),
+                  yo: c.a.nombre,
+                  rival: c.b.nombre,
+                  alVer: _alVer,
+                ),
+              ),
+            ),
+            Expanded(
+              child: ListView(
+                controller: _lista,
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                children: [
+                  for (final (i, l) in c.relato.take(_vistas).indexed) _lance(c, l, reciente: i >= _vistas - 3),
+                ],
+              ),
+            ),
+          ]);
+        }),
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(14, 6, 14, 10),

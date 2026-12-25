@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/dibujo_2d/escena.dart' show Combate2D;
 import 'package:mma_manager/app_lang.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/carrera_deportes.dart';
@@ -194,12 +195,23 @@ void main() {
         }
         if (lang == 'es') await _foto(tester, 'combate$ronda');
         if (find.byKey(const Key('combateSolo')).evaluate().isNotEmpty) await _ir(tester, 'combateSolo');
+        // Tocar el dibujo salta lo que quede por ver.
+        await tester.tap(find.byType(Combate2D));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
         expect(find.byKey(const Key('finDelCombate')), findsOneWidget);
         await _ir(tester, 'seguirElTorneo');
         expect(tester.takeException(), isNull, reason: lang);
       }
       expect(find.byKey(const Key('comoQueda')), findsOneWidget);
       if (lang == 'es') await _foto(tester, 'final');
+      // Las otras dos pestañas del centro de pospelea.
+      for (final p in ['pospelea_1', 'pospelea_2']) {
+        await _ir(tester, p);
+        if (lang == 'es') await _foto(tester, p);
+        expect(tester.takeException(), isNull, reason: '$lang $p');
+      }
+      await _ir(tester, 'pospelea_0');
       expect((empezado, cerrado), (1, 1));
       expect(m.scheduledFight, isNull);
     }
