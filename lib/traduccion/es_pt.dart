@@ -817,6 +817,7 @@ const Map<String, String> kEsPt = {
   'Al suelo': 'Para o chão',
   'Al suelo pronto, antes de que se asiente.': 'Para o chão cedo, antes que ele se acomode.',
   'Al suelo y palmas para que abra. Él también tiene manos.': 'Para o chão e palmas para ele abrir. Ele também tem mãos.',
+  'Al tapiz': 'Para o tatame',
   'Al tercer día te giras cuando alguien dice «{0}» por la calle.': 'Ao terceiro dia viras-te quando alguém diz «{0}» na rua.',
   'Al tercer saco se ríe. Al quinto te tutea.': 'No terceiro saco ele ri. No quinto chama você pelo nome.',
   'Al tercero, multa extra y sin título. Al cuarto, último aviso. Al quinto, rescinden. Cada año se olvida uno.': 'Na terceira, multa extra e sem título. Na quarta, último aviso. Na quinta, rescindem. A cada ano se esquece uma.',

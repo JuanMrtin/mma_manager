@@ -575,7 +575,9 @@ extension _TabInicio on _HomeScreenState {
     final m = widget.manager;
     final s = m.scheduledFight!;
     final (:cabecera, :cuenta) = _textosDelCartel(diaDePelea, semanas);
-    if (m.esDiaDeTorneo) return _cartelDelTorneo(cuenta);
+    // Con rival firmado (una velada, una superpelea), el mismo cartel que en la
+    // jaula; un cuadro no es contra nadie.
+    if (m.esDiaDeTorneo && s.atleta <= 0) return _cartelDelTorneo(cuenta);
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpace.md),
       child: Pressable(

@@ -51,3 +51,7 @@ PT: AUTO
 ES: {0} no sigue. Se acabó.
 EN: {0} cannot go on. It is over.
 PT: {0} não continua. Acabou.
+
+ES: Al tapiz
+EN: To the mat
+PT: Para o tatame

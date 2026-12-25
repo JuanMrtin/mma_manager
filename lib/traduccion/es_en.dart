@@ -817,6 +817,7 @@ const Map<String, String> kEsEn = {
   'Al suelo': 'To the ground',
   'Al suelo pronto, antes de que se asiente.': 'Take him down early, before he settles.',
   'Al suelo y palmas para que abra. Él también tiene manos.': 'To the ground, and palms to make him open up. He has hands too.',
+  'Al tapiz': 'To the mat',
   'Al tercer día te giras cuando alguien dice «{0}» por la calle.': 'By the third day you turn round when someone says "{0}" in the street.',
   'Al tercer saco se ríe. Al quinto te tutea.': 'By the third bag he laughs. By the fifth he calls you by your name.',
   'Al tercero, multa extra y sin título. Al cuarto, último aviso. Al quinto, rescinden. Cada año se olvida uno.': 'On the third, extra fine and no title. On the fourth, final warning. On the fifth, they terminate. One is forgotten each year.',

@@ -757,6 +757,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     if (m.scheduledFight == null) return;
     if (_paraEnElMomentoClave(antesDeTuPelea: true)) return;
     if (m.esDiaDeTorneo) {
+      if (m.scheduledFight!.atleta > 0 && _porElVestuario(salida, _launchFight)) return;
       _diaDeTorneo(salida: salida);
       return;
     }
@@ -912,7 +913,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       _haySegunda = await SaveGame.cerrarLaPelea(perdida: jugado.caiste);
       if (!mounted) return;
     }
-    await Navigator.of(context).push(MaterialPageRoute<void>(
+    await _irALaPelea(MaterialPageRoute<void>(
       builder: (_) => TatamiScreen(
         manager: widget.manager,
         jugado: jugado,
@@ -927,7 +928,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           await _autoSave();
         },
       ),
-    ));
+    ), desdeElVestuario: salida != null);
     _enPelea = false;
     if (jugado != null) {
       await SaveGame.marcarPelea(false);
