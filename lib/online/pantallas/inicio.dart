@@ -5,6 +5,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
+import '../../theme/marca.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
 import '../red.dart';
@@ -155,35 +156,62 @@ class _InicioOnlineState extends State<InicioOnline> {
             padding: const EdgeInsets.all(AppSpace.lg),
             children: [
               TiraOnline(estado: e),
-              const SizedBox(height: 8),
-              MedidoresOnline(estado: e),
-              const SizedBox(height: 12),
-              CartelOnline(
-                yo: e.nombre,
-                datoYo: '${e.victorias}-${e.derrotas}-${e.empates}',
-                rival: null,
-                datoRival: 'Por encontrar',
-                cabecera: e.peleaPorElAscenso ? 'Combate de ascenso' : 'Próxima pelea',
-                pie: dias >= 1 ? 'Quedan $dias días de temporada' : 'Último día de temporada',
-              ),
               const SizedBox(height: 12),
               PanelCard(
                 etiqueta: 'Tu división',
                 icono: Icons.military_tech,
                 children: [
-                  if (arriba)
-                    Tx('${e.puntos} puntos en lo más alto', style: AppTheme.body(size: 13, color: AppColors.silver))
-                  else
+                  Row(
+                    children: [
+                      EscudoDivision(e.division, lado: 62),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Tx(kNombreDeDivision[e.division - 1].toUpperCase(), style: AppTheme.display(size: 22)),
+                            Tx(
+                              dias >= 1 ? 'Quedan $dias días de temporada' : 'Último día de temporada',
+                              style: AppTheme.body(size: 12, color: AppColors.muted),
+                            ),
+                            if (arriba)
+                              Tx(
+                                '${e.puntos} puntos en lo más alto',
+                                style: AppTheme.body(size: 13, color: AppColors.silver),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (!arriba) ...[
+                    const SizedBox(height: 10),
                     Camino(division: e.division, puntos: e.puntos, marca: e.marca),
+                  ],
                   if (e.peleaPorElAscenso) ...[
+                    const SizedBox(height: 10),
+                    const Center(child: CintaMarca('COMBATE DE ASCENSO', size: 15)),
                     const SizedBox(height: 8),
                     Tx(
                       'Tu próxima pelea es por subir. Si ganas, subes; si pierdes, te quedas en ${e.meta! * 7 ~/ 10}.',
+                      textAlign: TextAlign.center,
                       style: AppTheme.body(size: 13),
                     ),
                   ],
                 ],
               ),
+              if (e.huecos > 0 && e.monedas >= e.coste)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpace.md),
+                  child: FilaLinea(
+                    titulo: 'Tienes una mejora por usar',
+                    detalle: 'Ve al gimnasio y elige un atributo.',
+                    icono: Icons.fitness_center,
+                    color: AppColors.gold,
+                    onTap: () => _ir(2),
+                  ),
+                ),
+              HistorialOnline(peleas: e.ultimas),
               SeccionPlegable(
                 id: 'online_reglas',
                 titulo: 'Cómo funciona',

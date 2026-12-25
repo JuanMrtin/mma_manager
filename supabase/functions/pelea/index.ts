@@ -94,7 +94,7 @@ Deno.serve(async (req) => {
     quedanMs: Math.max(0, Date.parse(p.plazo) - Date.now()),
     elegido: (elegido?.length ?? 0) > 0,
     yo: { nombre: mia.nombre, estilo: mia.estilo },
-    rival: { nombre: suya.nombre, estilo: suya.estilo, ultimas: ultimas ?? [] },
+    rival: { nombre: suya.nombre, estilo: suya.estilo, ultimas: (ultimas ?? []).slice(0, 3) },
     relato: p.relato,
     ganador: p.ganador,
     metodo: p.metodo,

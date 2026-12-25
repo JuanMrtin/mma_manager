@@ -195,12 +195,12 @@ class _PeleaOnlineState extends State<PeleaOnline> {
       abajo: GhostButton(label: 'Cancelar', onPressed: () => Navigator.pop(context)),
       hijos: [
         const SizedBox(height: 24),
-        CartelOnline(
-          yo: widget.antes.nombre,
-          datoYo: '${widget.antes.victorias}-${widget.antes.derrotas}-${widget.antes.empates}',
-          rival: null,
-          datoRival: 'Buscando',
-          cabecera: kNombreDeDivision[widget.antes.division - 1],
+        Center(child: EscudoDivision(widget.antes.division, lado: 104)),
+        const SizedBox(height: 10),
+        Tx(
+          kNombreDeDivision[widget.antes.division - 1].toUpperCase(),
+          textAlign: TextAlign.center,
+          style: AppTheme.display(size: 24),
         ),
         const SizedBox(height: 28),
         _Reloj(texto: '$_segundos', parte: null, color: AppColors.gold),
@@ -292,22 +292,27 @@ class _PeleaOnlineState extends State<PeleaOnline> {
         onPressed: enviado ? null : _enviar,
       ),
       hijos: [
-        CartelOnline(
+        MarcadorOnline(
           yo: v.yo,
-          datoYo: nombreDelEstilo(widget.antes.estilo),
           rival: v.rival,
-          datoRival: nombreDelEstilo(v.estiloRival),
-          cabecera: 'Asalto ${v.asaltoActual}',
+          enMedio: _Reloj(
+            texto: '$quedan',
+            parte: quedan / 15,
+            color: quedan <= 5 ? AppColors.danger : AppColors.gold,
+            lado: 58,
+          ),
         ),
-        const SizedBox(height: 10),
-        Tx(
-          enviado ? 'Esperando al rival' : 'Elige en $quedan s',
-          textAlign: TextAlign.center,
-          style: AppTheme.display(size: 17, color: quedan <= 5 ? AppColors.danger : AppColors.gold),
-        ),
-        const SizedBox(height: 4),
-        GlowBar(value: quedan / 15, color: quedan <= 5 ? AppColors.danger : AppColors.gold, height: 8),
         const SizedBox(height: 12),
+        if (_resultado != null && v.asaltosCalculados > 0)
+          DatosDePelea(
+            titulo: 'El asalto anterior',
+            fotogramas: [
+              for (final f in _resultado!.fotogramas)
+                if (f.asalto == v.asaltosCalculados) f,
+            ],
+            soyB: v.soyB,
+            comoLlegan: true,
+          ),
         PanelCard(
           etiqueta: 'Táctica',
           children: [
@@ -410,6 +415,8 @@ class _PeleaOnlineState extends State<PeleaOnline> {
           const SizedBox(height: 10),
           Center(child: Text(r == 'D' ? v.rival : v.yo, style: AppTheme.display(size: 24))),
           const SizedBox(height: 16),
+          if (_resultado != null && _resultado!.fotogramas.isNotEmpty)
+            DatosDePelea(titulo: 'La pelea en datos', fotogramas: _resultado!.fotogramas, soyB: v.soyB),
           if (d != null)
             PanelCard(
               etiqueta: 'Lo que te llevas',
@@ -475,12 +482,12 @@ class _PeleaOnlineState extends State<PeleaOnline> {
 
 /// El reloj en su octógono. Sin [parte], solo cuenta.
 class _Reloj extends StatelessWidget {
-  const _Reloj({required this.texto, required this.parte, required this.color});
+  const _Reloj({required this.texto, required this.parte, required this.color, this.lado = 96});
 
   final String texto;
   final double? parte;
   final Color color;
-  static const double lado = 96;
+  final double lado;
 
   @override
   Widget build(BuildContext context) => Center(

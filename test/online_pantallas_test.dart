@@ -113,17 +113,23 @@ void main() {
     }
     expect(find.byType(AsaltoEnJaula), findsNothing);
     // El resto de la pelea, sin mirar.
+    bool fotoDelRincon = false;
     for (int i = 0; i < 400; i++) {
       if (find.text('Continuar').evaluate().isNotEmpty || find.text('CONTINUAR').evaluate().isNotEmpty) break;
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
       await tester.pump(const Duration(seconds: 1));
       final Finder listo = find.byKey(const Key('listoParaElAsalto'));
       if (listo.evaluate().isNotEmpty) {
+        if (!fotoDelRincon) await _foto(tester, '4_rincon_2');
+        fotoDelRincon = true;
         await tester.tap(listo);
         await tester.pump();
       }
     }
     await _foto(tester, '6_resultado');
+    await tester.drag(find.byType(ListView).last, const Offset(0, -500));
+    await tester.pump(const Duration(seconds: 1));
+    await _foto(tester, '6_resultado_abajo');
     final Finder sigue = find.text('CONTINUAR').evaluate().isNotEmpty ? find.text('CONTINUAR') : find.text('Continuar');
     await tester.tap(sigue);
     await _corre(tester, 3);

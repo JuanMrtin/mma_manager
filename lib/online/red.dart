@@ -45,6 +45,8 @@ class EstadoOnline {
   bool get peleaPorElAscenso => meta != null && puntos >= meta!;
 
   /// Los puntos para pelear por el ascenso; en Leyenda, ninguno.
+  List<PeleaAnterior> get ultimas => peleasDeJson(j['ultimas'] as List? ?? const []);
+
   int? get meta => division <= kMetaDeDivision.length ? kMetaDeDivision[division - 1] : null;
   int get puntos => (j['puntos'] as num).toInt();
   int get victorias => (j['victorias'] as num).toInt();
@@ -95,17 +97,19 @@ class VistaPelea {
           ? 'E'
           : (ganador == (soyB ? 'b' : 'a') ? 'V' : 'D');
 
-  List<PeleaAnterior> get ultimasDelRival => [
-        for (final u in j['rival']['ultimas'] as List)
-          (
-            contra: u['contra'] as String,
-            resultado: u['resultado'] as String,
-            metodo: u['metodo'] as String? ?? '',
-            asalto: (u['asalto'] as num?)?.toInt() ?? 0,
-            tacticas: [for (final t in u['tacticas'] as List) t as String?],
-          ),
-      ];
+  List<PeleaAnterior> get ultimasDelRival => peleasDeJson(j['rival']['ultimas'] as List);
 }
+
+List<PeleaAnterior> peleasDeJson(List<dynamic> l) => [
+      for (final u in l)
+        (
+          contra: u['contra'] as String,
+          resultado: u['resultado'] as String,
+          metodo: u['metodo'] as String? ?? '',
+          asalto: (u['asalto'] as num?)?.toInt() ?? 0,
+          tacticas: [for (final t in u['tacticas'] as List? ?? const []) t as String?],
+        ),
+    ];
 
 typedef FilaClasificacion = ({String nombre, int puntos, int victorias, int derrotas, bool yo});
 
@@ -424,6 +428,16 @@ class ServicioPractica implements ServicioOnline {
       p['metodo'] = r['metodo'];
       p['asalto'] = r['asalto'];
       _cobrar(r['ganador'] as String, r['metodo'] as String);
+      final String g = r['ganador'] as String;
+      _mio['ultimas'] = <dynamic>[
+        {
+          'contra': p['b']['nombre'],
+          'resultado': g == 'a' ? 'V' : (g == 'b' ? 'D' : 'E'),
+          'metodo': r['metodo'],
+          'asalto': r['asalto'],
+        },
+        ...(_mio['ultimas'] as List? ?? const []).take(4),
+      ];
     } else {
       p['asaltoActual'] = n + 1;
       p['plazo'] = _ahora().add(const Duration(seconds: 75)).toIso8601String();

@@ -505,3 +505,27 @@ PT: QI
 ES: RIVAL
 EN: OPPONENT
 PT: RIVAL
+
+ES: Todavía no has peleado.
+EN: You haven't fought yet.
+PT: Você ainda não lutou.
+
+ES: Tienes una mejora por usar
+EN: You have an upgrade to use
+PT: Você tem uma melhoria para usar
+
+ES: Ve al gimnasio y elige un atributo.
+EN: Go to the gym and pick an attribute.
+PT: Vá à academia e escolha um atributo.
+
+ES: El asalto anterior
+EN: Last round
+PT: O round anterior
+
+ES: La pelea en datos
+EN: Fight stats
+PT: A luta em números
+
+ES: CÓMO QUEDÁIS
+EN: WHERE YOU BOTH STAND
+PT: COMO VOCÊS ESTÃO

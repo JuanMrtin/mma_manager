@@ -1,17 +1,15 @@
 /// Las piezas del online con la misma hechura que las del juego: la barra de
-/// arriba, la franja de tu peleador, los medidores, el cartel y la ficha.
+/// arriba, la franja de tu peleador, los medidores, el historial, los datos de la pelea y la ficha.
 library;
-
-import 'dart:ui' show PointMode;
 
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
-import '../../theme/marca.dart';
 import '../../traduccion/traducir.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/mma_fighter_card.dart';
 import '../../widgets/tx.dart';
+import '../pelea_online.dart';
 import '../red.dart';
 import 'comun.dart';
 import 'piezas.dart';
@@ -92,51 +90,37 @@ class TiraOnline extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        Text(
-          '${estado.victorias}-${estado.derrotas}-${estado.empates}',
-          style: AppTheme.stat(size: 18, color: AppColors.chalk),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '${estado.victorias}-${estado.derrotas}-${estado.empates}',
+              style: AppTheme.stat(size: 18, color: AppColors.chalk),
+            ),
+            if (estado.ultimas.isNotEmpty) ...[
+              const SizedBox(height: 5),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // La más reciente, a la derecha.
+                  for (final u in estado.ultimas.reversed)
+                    Container(
+                      width: 15,
+                      height: 15,
+                      margin: const EdgeInsets.only(left: 3),
+                      alignment: Alignment.center,
+                      color: _colorDe(u.resultado),
+                      child: Tx(u.resultado, style: AppTheme.stat(size: 10, color: AppColors.bg)),
+                    ),
+                ],
+              ),
+            ],
+          ],
         ),
       ],
     ),
   );
-}
-
-/// Los dos medidores de siempre: aquí, la división y la siguiente mejora.
-class MedidoresOnline extends StatelessWidget {
-  const MedidoresOnline({super.key, required this.estado});
-
-  final EstadoOnline estado;
-
-  @override
-  Widget build(BuildContext context) {
-    final int? meta = estado.meta;
-    return OctaCard(
-      padding: const EdgeInsets.fromLTRB(12, 9, 12, 10),
-      child: Row(
-        children: [
-          Expanded(
-            child: MiniMeter(
-              label: 'División',
-              valor: meta == null ? '${estado.puntos}' : '${estado.puntos}/$meta',
-              fraccion: meta == null ? 1 : (estado.puntos / meta).clamp(0.0, 1.0),
-              color: kColorDeDivision[estado.division - 1].$1,
-              icono: Icons.military_tech,
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: MiniMeter(
-              label: 'Mejora',
-              valor: '${estado.monedas}/${estado.coste}',
-              fraccion: (estado.monedas / estado.coste).clamp(0.0, 1.0),
-              color: AppColors.gold,
-              icono: Icons.bolt,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 /// La ficha del peleador: emblema, nombre en dos alturas, etiquetas y radar.
@@ -254,240 +238,127 @@ class CabeceraDeZona extends StatelessWidget {
   );
 }
 
-// ── El cartel: el del juego (widgets/kit.dart), con un dato libre bajo cada
-// nombre, porque del rival online no se sabe el récord. ──
+Color _colorDe(String resultado) =>
+    resultado == 'V' ? AppColors.success : (resultado == 'D' ? AppColors.danger : AppColors.silver);
 
-const double _caida = 26;
+/// Tus últimas peleas, de la más reciente a la más antigua.
+class HistorialOnline extends StatelessWidget {
+  const HistorialOnline({super.key, required this.peleas});
 
-/// Tú contra él, rojo contra azul. Sin [rival], todavía no se sabe quién es.
-class CartelOnline extends StatelessWidget {
-  const CartelOnline({
-    super.key,
-    required this.yo,
-    required this.datoYo,
-    required this.rival,
-    required this.datoRival,
-    required this.cabecera,
-    this.pie,
-  });
-
-  final String yo, datoYo, datoRival, cabecera;
-  final String? rival, pie;
-
-  static Color _fondo(Color c) => Color.alphaBlend(Colors.black.withValues(alpha: 0.30), c);
+  final List<PeleaAnterior> peleas;
 
   @override
-  Widget build(BuildContext context) {
-    final Color izquierda = _fondo(Marca.sangre);
-    final Color derecha = _fondo(AppTheme.rival);
-    return Container(
-      foregroundDecoration: ShapeDecoration(
-        shape: CorteBorder(
-          cut: AppCut.hero,
-          side: BorderSide(color: AppColors.gold.withValues(alpha: 0.85), width: 1.5),
-        ),
-      ),
-      child: ClipPath(
-        clipper: const ShapeBorderClipper(shape: CorteBorder(cut: AppCut.hero)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: const EdgeInsets.fromLTRB(14, 7, 12, 7),
-              decoration: BoxDecoration(
-                color: Marca.tinta,
-                border: Border(bottom: BorderSide(color: AppColors.gold.withValues(alpha: 0.7), width: 1.2)),
-              ),
-              child: Tx(
-                traducir(cabecera).toUpperCase(),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.label(size: 10, color: AppColors.gold),
-              ),
-            ),
-            CustomPaint(
-              painter: _Fondo(izquierda, derecha),
-              child: Stack(
-                children: [
-                  const Positioned.fill(child: CustomPaint(painter: _Raya())),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
-                    child: Row(
-                      children: [
-                        Expanded(child: _Esquina(yo, datoYo, derecha: false)),
-                        const Padding(padding: EdgeInsets.symmetric(horizontal: 6), child: _Vs()),
-                        Expanded(child: _Esquina(rival, datoRival, derecha: true)),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (pie != null)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                decoration: BoxDecoration(
-                  color: Marca.tinta,
-                  border: Border(top: BorderSide(color: AppColors.gold.withValues(alpha: 0.5))),
-                ),
-                child: Tx(
-                  pie!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: AppTheme.body(size: 12, color: Colors.white, weight: FontWeight.w600),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Esquina extends StatelessWidget {
-  const _Esquina(this.quien, this.dato, {required this.derecha});
-
-  final String? quien;
-  final String dato;
-  final bool derecha;
-
-  @override
-  Widget build(BuildContext context) {
-    final List<String> p = (quien ?? '').trim().split(RegExp(r'\s+'));
-    final String apellido = quien == null ? '?' : (p.length > 1 ? p.sublist(1).join(' ') : p.first);
-    final String nombre = quien != null && p.length > 1 ? p.first : '';
-    final Alignment lado = derecha ? Alignment.centerRight : Alignment.centerLeft;
-    return Column(
-      crossAxisAlignment: derecha ? CrossAxisAlignment.end : CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (quien == null)
-          Tx(
-            'RIVAL',
-            style: AppTheme.display(size: 12, color: Colors.white70, weight: FontWeight.w500),
-          ),
-        if (nombre.isNotEmpty)
-          Text(
-            nombre.toUpperCase(),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTheme.display(size: 12, color: Colors.white70, weight: FontWeight.w500),
-          ),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: lado,
-          child: Text(
-            apellido.toUpperCase(),
-            maxLines: 1,
-            softWrap: false,
-            style: AppTheme.display(size: 23, spacing: 0.3).copyWith(height: 1.05),
-          ),
-        ),
-        const SizedBox(height: 6),
+  Widget build(BuildContext context) => PanelCard(
+    etiqueta: 'Últimas peleas',
+    icono: Icons.history,
+    children: [
+      if (peleas.isEmpty) Tx('Todavía no has peleado.', style: AppTheme.body(size: 13, color: AppColors.muted)),
+      for (final u in peleas)
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
-          decoration: ShapeDecoration(color: Marca.tinta.withValues(alpha: 0.62), shape: const CintaBorder(caida: 6)),
-          child: Tx(dato, maxLines: 1, style: AppTheme.stat(size: 13, color: Colors.white)),
+          margin: const EdgeInsets.only(bottom: 6),
+          padding: const EdgeInsets.fromLTRB(10, 7, 10, 7),
+          decoration: BoxDecoration(
+            color: AppColors.cardHigh,
+            border: Border(left: BorderSide(color: _colorDe(u.resultado), width: 3)),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(u.contra, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 15)),
+              ),
+              Tx(
+                u.resultado == 'V' ? 'Ganó' : (u.resultado == 'D' ? 'Perdió' : 'Empate'),
+                style: AppTheme.label(size: 11, color: _colorDe(u.resultado)),
+              ),
+              const SizedBox(width: 10),
+              Text('${u.metodo} R${u.asalto}', style: AppTheme.label(size: 11)),
+            ],
+          ),
         ),
-      ],
-    );
-  }
-}
-
-class _Vs extends StatelessWidget {
-  const _Vs();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: 44,
-    height: 44,
-    alignment: Alignment.center,
-    decoration: const ShapeDecoration(
-      gradient: LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [Color(0xFF3A1D1F), Marca.tinta],
-      ),
-      shape: OctagonBorder(cut: 13, side: BorderSide(color: AppColors.gold, width: 2)),
-    ),
-    child: Tx('VS', style: AppTheme.display(size: 17, spacing: 0.5, color: AppColors.gold)),
+    ],
   );
 }
 
-class _Fondo extends CustomPainter {
-  const _Fondo(this.izquierda, this.derecha);
+/// Los dos nombres, cada uno con su color, y en medio lo que toque (el reloj).
+class MarcadorOnline extends StatelessWidget {
+  const MarcadorOnline({super.key, required this.yo, required this.rival, required this.enMedio});
 
-  final Color izquierda, derecha;
+  final String yo, rival;
+  final Widget enMedio;
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    final double w = size.width, h = size.height, medio = w / 2;
-    final Rect todo = Offset.zero & size;
-    canvas.clipRect(todo);
-    Paint lado(Color c) => Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [Color.lerp(c, Colors.white, 0.10)!, Color.lerp(c, Colors.black, 0.45)!],
-      ).createShader(todo);
-    canvas.drawPath(
-      Path()
-        ..lineTo(medio + _caida, 0)
-        ..lineTo(medio - _caida, h)
-        ..lineTo(0, h)
-        ..close(),
-      lado(izquierda),
-    );
-    canvas.drawPath(
-      Path()
-        ..moveTo(medio + _caida, 0)
-        ..lineTo(w, 0)
-        ..lineTo(w, h)
-        ..lineTo(medio - _caida, h)
-        ..close(),
-      lado(derecha),
-    );
-    canvas.drawPoints(
-      PointMode.lines,
-      [
-        for (double x = -_caida * 2; x < w + _caida * 2; x += 9) ...[Offset(x + _caida, 0), Offset(x - _caida, h)],
+  Widget _lado(String nombre, Color color, {required bool derecha}) => Expanded(
+    child: Column(
+      crossAxisAlignment: derecha ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+      children: [
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: derecha ? Alignment.centerRight : Alignment.centerLeft,
+          child: Text(nombre.toUpperCase(), maxLines: 1, style: AppTheme.display(size: 17)),
+        ),
+        const SizedBox(height: 4),
+        Container(width: 44, height: 3, color: color),
       ],
-      Paint()
-        ..color = Colors.white.withValues(alpha: 0.045)
-        ..strokeWidth = 1.2,
-    );
-    Marca.rayos(canvas, Offset(medio, h * 0.5), w, Colors.white.withValues(alpha: 0.06), cuantos: 20);
-  }
+    ),
+  );
 
   @override
-  bool shouldRepaint(_Fondo old) => old.izquierda != izquierda || old.derecha != derecha;
+  Widget build(BuildContext context) => OctaCard(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+    child: Row(
+      children: [
+        _lado(yo, AppTheme.skin.ink, derecha: false),
+        Padding(padding: const EdgeInsets.symmetric(horizontal: 10), child: enMedio),
+        _lado(rival, AppTheme.rival, derecha: true),
+      ],
+    ),
+  );
 }
 
-class _Raya extends CustomPainter {
-  const _Raya();
+/// Lo que ha pasado en la jaula (en un asalto, o en toda la pelea), tú contra él.
+class DatosDePelea extends StatelessWidget {
+  const DatosDePelea({
+    super.key,
+    required this.titulo,
+    required this.fotogramas,
+    required this.soyB,
+    this.comoLlegan = false,
+  });
+
+  final String titulo;
+  final List<Fotograma> fotogramas;
+  final bool soyB;
+
+  /// Además, cómo está cada uno al acabar.
+  final bool comoLlegan;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final double h = size.height, medio = size.width / 2;
-    final Offset arriba = Offset(medio + _caida, 0), abajo = Offset(medio - _caida, h);
-    canvas.drawLine(
-      arriba,
-      abajo,
-      Paint()
-        ..color = Marca.tinta
-        ..strokeWidth = 9,
-    );
-    canvas.drawLine(
-      arriba,
-      abajo,
-      Paint()
-        ..shader = Marca.metal.createShader(Rect.fromLTWH(medio - _caida, 0, _caida * 2, h))
-        ..strokeWidth = 3,
+  Widget build(BuildContext context) {
+    final int yo = soyB ? 1 : 0, el = 1 - yo;
+    int suma(List<int> Function(Fotograma) de, int lado) => fotogramas.fold(0, (s, f) => s + de(f)[lado]);
+    Widget fila(String rotulo, List<int> Function(Fotograma) de) => DuelRow(rotulo, suma(de, yo), suma(de, el));
+    final Fotograma ultimo = fotogramas.last;
+    final Barras a = ultimo.despues[yo], b = ultimo.despues[el];
+    Widget estado(String rotulo, double x, double y) => DuelRow(rotulo, x.round(), y.round(), maximo: 100);
+    return PanelCard(
+      etiqueta: titulo,
+      icono: Icons.insights,
+      children: [
+        fila('GOLPES', (f) => f.golpes),
+        fila('DERRIBOS', (f) => f.derribos),
+        fila('SUMISIONES', (f) => f.sumisiones),
+        fila('CAÍDAS', (f) => f.caidas),
+        if (comoLlegan) ...[
+          const SizedBox(height: 8),
+          Center(
+            child: Tx('CÓMO QUEDÁIS', style: AppTheme.label(size: 10, color: AppColors.muted)),
+          ),
+          const SizedBox(height: 2),
+          estado('CABEZA', a.cabeza, b.cabeza),
+          estado('CUERPO', a.cuerpo, b.cuerpo),
+          estado('PIERNAS', a.piernas, b.piernas),
+          estado('CARDIO', a.aire, b.aire),
+        ],
+      ],
     );
   }
-
-  @override
-  bool shouldRepaint(_Raya old) => false;
 }

@@ -45,17 +45,6 @@ language sql security definer set search_path = public as $$
 $$;
 
 -- Todo lo de tus pantallas en una sola llamada. null: aún no tienes peleador.
-create function estado_online() returns jsonb
-language sql stable security definer set search_path = public as $$
-  select jsonb_build_object(
-    'id', p.id, 'nombre', p.nombre, 'estilo', p.estilo, 'base', p.base,
-    'mejoras', coalesce((select jsonb_agg(atributo order by n) from mejoras where peleador = p.id), '[]'),
-    'monedas', p.monedas, 'division', p.division, 'coronas', p.coronas, 'marca', p.marca, 'puntos', p.puntos, 'rating', p.rating,
-    'victorias', p.victorias, 'derrotas', p.derrotas, 'empates', p.empates,
-    'puedeCambiarEstilo', p.estilo_cambiado_en is distinct from t.id,
-    'acabaEnSegundos', greatest(0, extract(epoch from t.acaba - now()))::int)
-  from peleadores p, temporadas t where p.usuario = auth.uid() and t.activa
-$$;
 
 create function clasificacion() returns jsonb
 language sql stable security definer set search_path = public as $$
@@ -80,7 +69,20 @@ language sql stable security definer set search_path = public as $$
          f.usadas -> case when f.a = p then 'a' else 'b' end) e), '[]')) as fila
     from peleas f
     where f.estado = 'resuelta' and (f.a = p or (f.b = p and not f.b_ausente))
-    order by f.creada desc limit 3) u
+    order by f.creada desc limit 5) u
+$$;
+
+create function estado_online() returns jsonb
+language sql stable security definer set search_path = public as $$
+  select jsonb_build_object(
+    'id', p.id, 'nombre', p.nombre, 'estilo', p.estilo, 'base', p.base,
+    'mejoras', coalesce((select jsonb_agg(atributo order by n) from mejoras where peleador = p.id), '[]'),
+    'monedas', p.monedas, 'division', p.division, 'coronas', p.coronas, 'marca', p.marca, 'puntos', p.puntos, 'rating', p.rating,
+    'ultimas', ultimas_peleas(p.id),
+    'victorias', p.victorias, 'derrotas', p.derrotas, 'empates', p.empates,
+    'puedeCambiarEstilo', p.estilo_cambiado_en is distinct from t.id,
+    'acabaEnSegundos', greatest(0, extract(epoch from t.acaba - now()))::int)
+  from peleadores p, temporadas t where p.usuario = auth.uid() and t.activa
 $$;
 
 revoke execute on function guardar_asalto(uuid,int,jsonb,jsonb), cerrar_si_toca(),
