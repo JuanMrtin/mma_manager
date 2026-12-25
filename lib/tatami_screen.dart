@@ -195,7 +195,12 @@ class _TatamiScreenState extends State<TatamiScreen> {
     Widget lado(EnElTapiz e, Color color, {bool dcha = false}) => Expanded(
           child: Column(crossAxisAlignment: dcha ? CrossAxisAlignment.end : CrossAxisAlignment.start, children: [
             Text(e.nombre, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 13, weight: FontWeight.w700)),
-            if (!c.r.jueces) Text('${e.puntos}', style: AppTheme.stat(size: 44, color: color)),
+            if (c.r.cincoJueces) ...[
+              const SizedBox(height: 4),
+              Tx('Golpes limpios: ${e.puntos}', style: AppTheme.body(size: 13, weight: FontWeight.w700, color: color)),
+              const SizedBox(height: 4),
+            ] else if (!c.r.jueces)
+              Text('${e.puntos}', style: AppTheme.stat(size: 44, color: color)),
             GlowBar(value: e.gas / 100, color: e.gas > 55 ? AppColors.success : e.gas > 32 ? AppColors.warning : AppColors.danger, height: 6),
             const SizedBox(height: 4),
             Tx(e.gas > 75 ? 'Fresco' : e.gas > 55 ? 'Bien' : e.gas > 32 ? 'Respira fuerte' : 'Sin aire', style: AppTheme.body(size: 12, color: AppColors.muted)),
@@ -213,7 +218,8 @@ class _TatamiScreenState extends State<TatamiScreen> {
             child: Column(children: [
               Tx(c.oro ? c.nombreDelOro : c.r.periodos > 1 ? 'Asalto ${c.periodo} de ${c.r.periodos}' : 'Tiempo', style: AppTheme.label(size: 11, color: AppColors.muted)),
               Text(c.oro ? '--:--' : '${queda ~/ 60}:${(queda % 60).toString().padLeft(2, '0')}', style: AppTheme.stat(size: 22)),
-              if (c.r.porPeriodos && !c.r.jueces) Text('${c.a.periodos}-${c.b.periodos}', style: AppTheme.stat(size: 16, color: AppColors.gold)),
+              if (c.r.porPeriodos && !c.r.jueces) Text('${c.a.periodos}-${c.b.periodos}', style: AppTheme.stat(size: c.r.cincoJueces ? 28 : 16, color: AppColors.gold)),
+              if (c.r.cincoJueces) Tx('Jueces', style: AppTheme.label(size: 10, color: AppColors.muted)),
             ]),
           ),
           lado(c.b, AppTheme.rival, dcha: true),

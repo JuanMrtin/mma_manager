@@ -1,0 +1,33 @@
+# Los cinco jueces del boxeo amateur.
+
+ES: Golpes limpios: {0}
+EN: Clean punches: {0}
+PT: Golpes limpos: {0}
+
+ES: Jueces
+EN: Judges
+PT: Juízes
+
+ES: Fin del asalto {0}. Las cinco tarjetas:
+EN: End of round {0}. The five scorecards:
+PT: Fim do round {0}. As cinco papeletas:
+
+ES: Las tarjetas finales:
+EN: The final scorecards:
+PT: As papeletas finais:
+
+ES: Gana {0}: {1} jueces de 5.
+EN: {0} wins: {1} of 5 judges.
+PT: {0} vence: {1} de 5 juízes.
+
+ES: Decisión {0}-{1}
+EN: Decision {0}-{1}
+PT: Decisão {0}-{1}
+
+ES: Tres asaltos de tres minutos. Cinco jueces dan 10 puntos al que gana cada asalto y 9 al otro. Gana quien convence a más jueces. No se cobra por pelear.
+EN: Three three-minute rounds. Five judges give the winner of each round 10 points and the other 9. Whoever convinces more judges wins. No purse.
+PT: Três rounds de três minutos. Cinco juízes dão 10 pontos a quem vence cada round e 9 ao outro. Vence quem convencer mais juízes. Não há bolsa.
+
+ES: Tres asaltos de tres minutos, siempre los tres. Cinco jueces dan 10 puntos al que gana cada asalto y 9 al otro (8 si le pasa por encima). Gana quien convence a más jueces.
+EN: Three three-minute rounds, always all three. Five judges give the winner of each round 10 points and the other 9 (8 if it was one-sided). Whoever convinces more judges wins.
+PT: Três rounds de três minutos, sempre os três. Cinco juízes dão 10 pontos a quem vence cada round e 9 ao outro (8 se foi um massacre). Vence quem convencer mais juízes.

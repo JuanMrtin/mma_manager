@@ -1,0 +1,85 @@
+# Los abiertos de cada mes y las veladas de clubes.
+
+ES: Open Comarcal de Sanda
+EN: District Sanda Open
+PT: Open Regional de Sanda
+
+ES: Open Comarcal de Jiu-jitsu
+EN: District Jiu-Jitsu Open
+PT: Open Regional de Jiu-Jitsu
+
+ES: Open Comarcal de Grappling
+EN: District Grappling Open
+PT: Open Regional de Grappling
+
+ES: Open Comarcal de Lucha Libre
+EN: District Freestyle Wrestling Open
+PT: Open Regional de Luta Livre Olímpica
+
+ES: Open Comarcal de Grecorromana
+EN: District Greco-Roman Open
+PT: Open Regional de Greco-Romana
+
+ES: Open Comarcal de Judo
+EN: District Judo Open
+PT: Open Regional de Judô
+
+ES: Open Comarcal de Sambo
+EN: District Sambo Open
+PT: Open Regional de Sambo
+
+ES: Open Comarcal de Combat Sambo
+EN: District Combat Sambo Open
+PT: Open Regional de Combat Sambo
+
+ES: Open Comarcal de Kárate
+EN: District Karate Open
+PT: Open Regional de Karatê
+
+ES: Open Comarcal de Taekwondo
+EN: District Taekwondo Open
+PT: Open Regional de Taekwondo
+
+ES: Open Comarcal de Boxeo
+EN: District Boxing Open
+PT: Open Regional de Boxe
+
+ES: Open Comarcal de Muay Thai
+EN: District Muay Thai Open
+PT: Open Regional de Muay Thai
+
+ES: Open Comarcal de Full Contact
+EN: District Full Contact Open
+PT: Open Regional de Full Contact
+
+ES: Open Comarcal de Sumisión
+EN: District Submission Open
+PT: Open Regional de Finalização
+
+ES: Open Comarcal de Combate de Suelo
+EN: District Combat Ground Fighting Open
+PT: Open Regional de Luta de Solo
+
+ES: Veladas de Clubes de Boxeo
+EN: Boxing Club Cards
+PT: Noites de Clubes de Boxe
+
+ES: Veladas de Clubes de Muay Thai
+EN: Muay Thai Club Cards
+PT: Noites de Clubes de Muay Thai
+
+ES: Veladas de Clubes de Full Contact
+EN: Full Contact Club Cards
+PT: Noites de Clubes de Full Contact
+
+ES: Veladas de Clubes de Sanda
+EN: Sanda Club Cards
+PT: Noites de Clubes de Sanda
+
+ES: Superpeleas de Academias
+EN: Academy Superfights
+PT: Superlutas de Academias
+
+ES: Superpeleas sin Kimono
+EN: No-Gi Superfights
+PT: Superlutas sem Kimono

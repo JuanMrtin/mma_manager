@@ -116,6 +116,12 @@ class CombateDeTapiz {
   /// El marcador de cada periodo cerrado.
   final List<(int, int)> cerrados = [];
 
+  /// Con cinco jueces: lo que lleva sumado cada uno en la tarjeta de cada juez.
+  final List<(int, int)> tarjetas = List.filled(5, (0, 0));
+
+  /// Cuántos jueces ven ganar a cada uno.
+  (int, int) get votos => (a.periodos, b.periodos);
+
   /// Lo que ha pasado, línea a línea.
   final List<Lance> relato = [];
   List<String> get lineas => [for (final l in relato) l.texto];
@@ -365,7 +371,7 @@ class CombateDeTapiz {
     x.marcados++;
     x.tecnica = c.que;
     _apunta(x);
-    _cuenta(_dice(c.que, x), TipoDeLance.marca, de: x, nota: sinPuntos ? '' : marcador, tecnica: c.que);
+    _cuenta(_dice(c.que, x), TipoDeLance.marca, de: x, nota: sinPuntos || r.cincoJueces ? '' : marcador, tecnica: c.que);
     if (r.dosDe > 0 && c.puntos >= r.dosDe && ++x.grandes >= 2) {
       _cuenta(_dice('doses', x), TipoDeLance.final_, de: x);
       _cierra(x, FormaDeGanar.final_, c.que);
@@ -385,6 +391,10 @@ class CombateDeTapiz {
 
   void _acabaElPeriodo() {
     arriba = null;
+    if (r.cincoJueces) {
+      _puntuanLosJueces();
+      return;
+    }
     if (r.porPeriodos) {
       final EnElTapiz g = a.puntos != b.puntos ? (a.puntos > b.puntos ? a : b) : _elMejor();
       cerrados.add((a.puntos, b.puntos));
@@ -445,6 +455,44 @@ class CombateDeTapiz {
     }
   }
 
+  /// Cada juez da el asalto a uno (10) y 9 al otro, u 8 si le pasó por encima.
+  /// No ven lo mismo: con un asalto igualado se reparten.
+  void _puntuanLosJueces() {
+    final int dif = a.puntos - b.puntos;
+    cerrados.add((a.puntos, b.puntos));
+    for (int j = 0; j < tarjetas.length; j++) {
+      final double visto = dif + (a.hoy - b.hoy) / 25 + rng.nextDouble() * 3.2 - 1.6;
+      final bool paraA = visto >= 0;
+      final int menos = dif.abs() >= 4 ? 8 : 9;
+      final int na = (paraA ? 10 : menos) - a.faltasAhora, nb = (paraA ? menos : 10) - b.faltasAhora;
+      tarjetas[j] = (tarjetas[j].$1 + na, tarjetas[j].$2 + nb);
+    }
+    a.periodos = 0;
+    b.periodos = 0;
+    for (final t in tarjetas) {
+      // Un empate en la tarjeta lo rompe el juez por lo que ha visto en total.
+      final bool deA = t.$1 != t.$2 ? t.$1 > t.$2 : (periodo < r.periodos || a.marcados >= b.marcados);
+      if (periodo < r.periodos && t.$1 == t.$2) continue;
+      deA ? a.periodos++ : b.periodos++;
+    }
+    final String lista = [for (final t in tarjetas) '${t.$1}-${t.$2}'].join('  ·  ');
+    if (periodo < r.periodos) {
+      _cuenta('Fin del asalto $periodo. Las cinco tarjetas:', TipoDeLance.reloj, nota: lista);
+      periodo++;
+      reloj = 0;
+      for (final x in [a, b]) {
+        x.gas = min(100, x.gas + 8);
+        x.puntos = 0;
+        x.faltasAhora = 0;
+      }
+      return;
+    }
+    final EnElTapiz g = a.periodos > b.periodos ? a : b;
+    _cuenta('Las tarjetas finales:', TipoDeLance.reloj, nota: lista);
+    _cuenta('Gana ${g.nombre}: ${g.periodos} jueces de 5.', TipoDeLance.final_, de: g);
+    _cierra(g, FormaDeGanar.arbitro);
+  }
+
   /// Tres rondas por turnos: uno empieza con la espalda del otro y el otro tiene
   /// que soltarse. Si nadie se rinde, gana quien menos tardó en total.
   void _prorroga() {
@@ -497,6 +545,7 @@ class CombateDeTapiz {
 
   /// "Un uchi-mata", "7-2", "Decisión".
   String get resumen => switch (forma) {
+        FormaDeGanar.arbitro when r.cincoJueces => 'Decisión ${max(a.periodos, b.periodos)}-${min(a.periodos, b.periodos)}',
         FormaDeGanar.final_ => tecnica,
         FormaDeGanar.puntos => cerrados.length > 1 ? [for (final c in cerrados) '${c.$1}-${c.$2}'].join(', ') : marcador,
         FormaDeGanar.superioridad => marcador,

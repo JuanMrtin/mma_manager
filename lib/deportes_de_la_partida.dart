@@ -626,7 +626,7 @@ extension DeportesDeLaPartida on Manager {
   List<int> proximasFechas(OrgDeporte o, int cuantas) {
     final List<int> l = [];
     // A una final de conferencia se va con el autobús ya en marcha.
-    final int alMenos = o.tipo == TipoDeOrg.universidad ? 4 : 9;
+    final int alMenos = o.tipo == TipoDeOrg.universidad ? 4 : o.deBarrio ? 5 : 9;
     for (int i = 0; i < 40; i++) {
       final int m = (month - 1 + i) % 12 + 1, ano = year + (month - 1 + i) ~/ 12;
       final int faltan = i * 15 + o.alDia - week;
@@ -705,9 +705,10 @@ extension DeportesDeLaPartida on Manager {
       final bool campeon = f.titulos.any((t) => !t.torneo && t.hasta == 0 && t.org == o.clave && t.cat == cat);
       // El título se gana ganando ahí. En las noches de taquilla no hay cola.
       // A un cinturón sin plantilla se llega con una eliminatoria; en una casa, haciendo cola.
-      final bool titulo = campeon || (o.comparte ? aqui >= 1 && f.racha >= 1 : aqui >= 3 && f.racha >= 2 && r.nextInt(100) < 55);
+      // En una velada de clubes no hay cinturón: se va a pelear.
+      final bool titulo = !(o.meses.isEmpty && o.clave.endsWith('.velada')) && (campeon || (o.comparte ? aqui >= 1 && f.racha >= 1 : aqui >= 3 && f.racha >= 2 && r.nextInt(100) < 55));
       final Atleta rival = l.isEmpty
-          ? mundoDeDeportes.gente[o.deporte]!.first
+          ? _deTuPeso(o, cat)
           : titulo
               ? (campeon ? _paraDefender(o, cat, l, r) : l.first)
               : _unoParaTi(l, nivelEn(o.deporte), aqui, r);
@@ -719,7 +720,7 @@ extension DeportesDeLaPartida on Manager {
       if (mio != null && mio.org == o.clave) bolsa = titulo ? max(mio.bolsa, _redondo((mio.bolsa * 1.4).round())) : mio.bolsa;
       final bool serie = o.tipo != TipoDeOrg.organismo && s.interes >= 62 && !titulo && o.nivel.index >= NivelDeOrg.nacional.index && f.contrato == null;
       p = PropuestaDeporte(rivalId: rival.id, rival: rival.nombre, bolsa: bolsa, prima: _redondo(bolsa ~/ 3), titulo: titulo,
-          dentroDe: o.meses.isNotEmpty ? _hastaElTorneo(o) : (o.nivel.index >= NivelDeOrg.internacional.index ? 30 : 16) + r.nextInt(16), combates: serie ? 3 : 1, exclusiva: serie);
+          dentroDe: o.meses.isNotEmpty ? _hastaElTorneo(o) : (o.nivel.index >= NivelDeOrg.internacional.index ? 26 + r.nextInt(14) : o.deBarrio ? 7 + r.nextInt(7) : 14 + r.nextInt(10)), combates: serie ? 3 : 1, exclusiva: serie);
     }
     if (p.rivalId > 0 || o.meses.isNotEmpty) p.dentroDe = fechaQueCabe(o, p.dentroDe);
     s
@@ -751,6 +752,15 @@ extension DeportesDeLaPartida on Manager {
   int _redondo(int n) => n >= 100000 ? (n / 5000).round() * 5000 : n >= 5000 ? (n / 500).round() * 500 : (n / 50).round() * 50;
 
   /// Para empezar, alguien de tu altura o por debajo; el que gana, sube.
+  /// Cuando en esa casa no hay nadie de tu peso: el más parejo que haya.
+  Atleta _deTuPeso(OrgDeporte o, int cat) {
+    final int yo = idDe(currentFighter);
+    final double mio = nivelEn(o.deporte);
+    final l = [for (final a in mundoDeDeportes.gente[o.deporte]!) if (a.id != yo) a]
+      ..sort((a, b) => ((a.cat - cat).abs() * 100 + (a.nivel - mio).abs()).compareTo((b.cat - cat).abs() * 100 + (b.nivel - mio).abs()));
+    return l.first;
+  }
+
   Atleta _unoParaTi(List<Atleta> l, double nivel, int ganadas, Random r) {
     final o = [...l]..sort((a, b) => a.nivel.compareTo(b.nivel));
     final int i = min(o.length - 1, ganadas + r.nextInt(2));
@@ -1000,15 +1010,19 @@ extension DeportesDeLaPartida on Manager {
     }
     if (f.contrato != null || losDeportes.abiertas.any((s) => orgDeDeporte(s.org)!.deporte == d)) return;
     // Decir que no a uno enfría a los demás unos días.
-    if (losDeportes.solicitudes.any((s) => (s.estado == EstadoDeSolicitud.abandonada || s.estado == EstadoDeSolicitud.caducada) && currentAbsWeek - s.responde < 8)) return;
+    if (losDeportes.solicitudes.any((s) => (s.estado == EstadoDeSolicitud.abandonada || s.estado == EstadoDeSolicitud.caducada) && currentAbsWeek - s.responde < 4)) return;
     final ultimo = f.combates.lastOrNull;
     if (ultimo != null) {
       final bool velada = disciplina(d).formato == Formato.velada;
       final bool arriba = (orgDeDeporte(ultimo.org)?.nivel.index ?? 0) >= NivelDeOrg.internacional.index;
-      if (mesDeHoy - ultimo.cuando < (velada ? (arriba ? 3 : f.total < 10 ? 1 : 2) : 1)) return;
+      // Abajo no se para: en cuanto acaba una, hay otra.
+      final bool abajo = orgDeDeporte(ultimo.org)?.deBarrio ?? false;
+      if (mesDeHoy - ultimo.cuando < (abajo ? 0 : velada ? (arriba ? 2 : 1) : 1)) return;
     }
     final Random r = azarDeHistorias;
-    if (r.nextInt(100) >= 15) return;
+    // A quien está empezando le sale algo casi cada semana.
+    final bool empieza = ultimo == null || (orgDeDeporte(ultimo.org)?.nivel.index ?? 0) <= NivelDeOrg.nacional.index;
+    if (r.nextInt(100) >= (empieza ? 45 : 22)) return;
     // Nadie llama para dentro de medio año.
     final l = [for (final o in dondePuedesHoy(d)) if (cuantoFaltaPara(o) <= kPronto) o];
     if (l.isEmpty) return;
@@ -1021,7 +1035,7 @@ extension DeportesDeLaPartida on Manager {
         ? casa
         : p != null && l.contains(p.org) && r.nextInt(100) < 55
             ? p.org
-            : l[r.nextInt(min(l.length, arriba))];
+            : l[r.nextInt(empieza && r.nextBool() ? l.length : min(l.length, arriba))];
     _teLlaman(o, r);
   }
 
@@ -1322,7 +1336,7 @@ extension DeportesDeLaPartida on Manager {
     // Donde se va a un combate, nunca hay cuadro.
     if (sf.atleta > 0 || o.porVeladas) {
       return CuadroDeTorneo(o, cat, [
-        mundoDeDeportes.porId(sf.atleta) ?? mundoDeDeportes.ranking(o.clave, cat).firstWhere((a) => a.id != yo, orElse: () => mundoDeDeportes.gente[o.deporte]!.firstWhere((a) => a.id != yo)),
+        mundoDeDeportes.porId(sf.atleta) ?? mundoDeDeportes.ranking(o.clave, cat).firstWhere((a) => a.id != yo, orElse: () => _deTuPeso(o, cat)),
       ]);
     }
     final gente = <Atleta>[

@@ -194,7 +194,7 @@ void _vestir(_Aspecto a, Deporte d, Color esquina, {required bool azul}) {
   if (hay('codo')) return r(Accion.codo);
   if (hay('gancho')) return r(Accion.gancho, zona: zona);
   if (hay('jab')) return r(Accion.jab);
-  if (hay('desde arriba')) return r(Accion.golpeEnElSuelo);
+  if (hay('desde arriba') || hay('palmas')) return r(Accion.golpeEnElSuelo);
   if (hay('combinación')) return r(Accion.gancho, v: 2);
   if (hay('empujón')) return r(Accion.empujonFuera);
   if (hay('puño') || hay('directo') || hay('golpe')) return r(Accion.directo, zona: zona);

@@ -103,6 +103,10 @@ class ReglasDeTapiz {
   /// deciden los jueces.
   final bool jueces;
 
+  /// Cinco jueces dan diez puntos al que gana cada asalto y nueve (u ocho, si
+  /// fue una paliza) al otro. Se hacen todos los asaltos.
+  final bool cincoJueces;
+
   /// Si se pelea también en el suelo.
   bool get haySuelo => acciones.any((c) => c.alSuelo || c.enElSuelo == true);
 
@@ -119,6 +123,7 @@ class ReglasDeTapiz {
     this.faltasPorAsalto = 0,
     this.acabaElCombate = false,
     this.jueces = false,
+    this.cincoJueces = false,
   });
 }
 
@@ -449,10 +454,10 @@ const Map<Deporte, Disciplina> kDisciplinas = {
   ),
   Deporte.boxeoAmateur: Disciplina(
     deporte: Deporte.boxeoAmateur, nombre: 'Boxeo amateur', formato: Formato.torneo, kilos: [55, 60, 65, 70, 80, 90, 0],
-    reglas: 'Tres asaltos de tres minutos. Cinco jueces puntúan cada asalto y no se cobra por pelear. Es el boxeo de los Juegos.',
+    reglas: 'Tres asaltos de tres minutos. Cinco jueces dan 10 puntos al que gana cada asalto y 9 al otro. Gana quien convence a más jueces. No se cobra por pelear.',
     equipo: 'Guantes de diez onzas y camiseta. Los hombres, sin casco.',
     tapiz: ReglasDeTapiz(
-      periodos: 3, segundos: 180, porPeriodos: true, desempate: Desempate.arbitro, faltas: 3, porFalta: [1],
+      periodos: 3, segundos: 180, porPeriodos: true, cincoJueces: true, desempate: Desempate.arbitro, faltas: 3,
       acciones: [
         Accion('un jab que marca el ritmo', 1, 34), Accion('un directo limpio', 1, 28), Accion('una combinación de tres', 2, 18),
         Accion('un gancho al cuerpo', 1, 14), Accion('un golpe que obliga a contar', 3, 4), Accion('un golpe del que no se levanta', 0, 1, acaba: true),
@@ -690,7 +695,10 @@ class OrgDeporte {
 
   /// Un rival y una noche, y el cinturón se defiende. Casi todo el tapiz va por
   /// torneos; estas, no.
-  bool get porVeladas => disciplina(deporte).formato == Formato.velada || const {'gr.ufa', 'gr.oni', 'gr.estrellas', 'gr.pulso', 'lb.tapiz'}.contains(clave);
+  bool get porVeladas => disciplina(deporte).formato == Formato.velada || _sueltas.contains(clave);
+
+  /// Lo de cerca de casa: se anuncia con poco y se pelea pronto.
+  bool get deBarrio => nivel.index <= NivelDeOrg.regional.index;
 
   /// Las reglas de aquí, si no son las de siempre de su deporte.
   ReglasDeTapiz? get tapizPropio => switch (clave) {
@@ -760,6 +768,11 @@ class OrgDeporte {
 }
 
 const _l = NivelDeOrg.local, _r = NivelDeOrg.regional, _n = NivelDeOrg.nacional, _i = NivelDeOrg.internacional, _m = NivelDeOrg.mundial;
+const List<int> _todoElAno = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+/// Las que van a un combate en deportes que, por lo demás, van por torneo.
+const Set<String> _sueltas = {'gr.ufa', 'gr.oni', 'gr.estrellas', 'gr.pulso', 'lb.tapiz', 'ba.velada', 'ma.velada', 'fc.velada', 'sd.velada', 'bj.velada', 'gr.velada'};
+
 const _dep = Acceso.deportiva, _abi = Acceso.abierta, _taq = Acceso.taquilla, _sel = Acceso.seleccion;
 
 /// Las de casa no llevan ciudad: son de donde seas tú.
@@ -982,6 +995,29 @@ const List<OrgDeporte> kOrgsDeDeporte = [
   OrgDeporte('kb.krash', Deporte.kickboxing, 'Krash', _n, _dep, 'Tokio', 'Japón', 9, 8000, caracter: Caracter.cantera),
   OrgDeporte('sg.trueno', Deporte.sinGuantes, 'Gromada', _i, _taq, 'Varsovia', 'Polonia', 1, 13000, caracter: Caracter.espectaculo),
   OrgDeporte('sg.patio', Deporte.sinGuantes, 'Top Dogs', _i, _dep, 'Moscú', 'Rusia', 3, 12000, caracter: Caracter.espectaculo),
+  // Para no parar de competir: un abierto cada mes y, donde se hace de verdad,
+  // veladas de un combate suelto.
+  OrgDeporte('sd.comarcal', Deporte.sanda, 'Open Comarcal de Sanda', _l, _abi, '', '', 0, 60, meses: _todoElAno, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('bj.comarcal', Deporte.jiujitsu, 'Open Comarcal de Jiu-jitsu', _l, _abi, '', '', 0, 60, meses: _todoElAno, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('gr.comarcal', Deporte.sinGi, 'Open Comarcal de Grappling', _l, _abi, '', '', 0, 60, meses: _todoElAno, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('lb.comarcal', Deporte.libre, 'Open Comarcal de Lucha Libre', _l, _abi, '', '', 0, 60, meses: _todoElAno, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('gc.comarcal', Deporte.greco, 'Open Comarcal de Grecorromana', _l, _abi, '', '', 0, 60, meses: _todoElAno, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('ju.comarcal', Deporte.judo, 'Open Comarcal de Judo', _l, _abi, '', '', 0, 60, meses: _todoElAno, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('sb.comarcal', Deporte.sambo, 'Open Comarcal de Sambo', _l, _abi, '', '', 0, 60, meses: _todoElAno, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('cs.comarcal', Deporte.combatSambo, 'Open Comarcal de Combat Sambo', _l, _abi, '', '', 0, 60, meses: _todoElAno, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('ka.comarcal', Deporte.karate, 'Open Comarcal de Kárate', _l, _abi, '', '', 0, 60, meses: _todoElAno, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('tk.comarcal', Deporte.taekwondo, 'Open Comarcal de Taekwondo', _l, _abi, '', '', 0, 60, meses: _todoElAno, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('ba.comarcal', Deporte.boxeoAmateur, 'Open Comarcal de Boxeo', _l, _abi, '', '', 0, 60, meses: _todoElAno, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('ma.comarcal', Deporte.muayAmateur, 'Open Comarcal de Muay Thai', _l, _abi, '', '', 0, 60, meses: _todoElAno, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('fc.comarcal', Deporte.fullContact, 'Open Comarcal de Full Contact', _l, _abi, '', '', 0, 60, meses: _todoElAno, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('ss.comarcal', Deporte.soloSumision, 'Open Comarcal de Sumisión', _l, _abi, '', '', 0, 60, meses: _todoElAno, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('cd.comarcal', Deporte.combateDeSuelo, 'Open Comarcal de Combate de Suelo', _l, _abi, '', '', 0, 60, meses: _todoElAno, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('ba.velada', Deporte.boxeoAmateur, 'Veladas de Clubes de Boxeo', _l, _abi, '', '', 0, 80, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('ma.velada', Deporte.muayAmateur, 'Veladas de Clubes de Muay Thai', _l, _abi, '', '', 0, 80, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('fc.velada', Deporte.fullContact, 'Veladas de Clubes de Full Contact', _l, _abi, '', '', 0, 80, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('sd.velada', Deporte.sanda, 'Veladas de Clubes de Sanda', _l, _abi, '', '', 0, 80, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('bj.velada', Deporte.jiujitsu, 'Superpeleas de Academias', _l, _abi, '', '', 0, 80, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('gr.velada', Deporte.sinGi, 'Superpeleas sin Kimono', _l, _abi, '', '', 0, 80, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
 ];
 
 final Map<String, OrgDeporte> _porClave = {for (final o in kOrgsDeDeporte) o.clave: o};
