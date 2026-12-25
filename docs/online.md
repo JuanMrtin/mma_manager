@@ -40,11 +40,33 @@ Todavía no lo usa ninguna pantalla.
 - Calcular una pelea cuesta unos 0,25 ms y da lo mismo en la máquina de Dart, compilada y en
   JavaScript (3.000 peleas comparadas). El JavaScript ocupa 295 KB.
 
+## Cómo está hecho
+
+- `lib/online/`: reglas, pelea, guion, dibujo (copia del resumen animado de la carrera: las mejoras
+  de allí no llegan solas), pantallas y `red.dart` (servidor o práctica). No lo usa el juego offline.
+- `supabase/`: dos migraciones, la función `pelea` y sus pruebas (`cd supabase/tests && npm test`).
+  `functions/pelea/motor.js` es el motor compilado: tras tocar el motor o las reglas,
+  `supabase/motor/construir.sh`.
+- `.github/workflows/online.yml` analiza, prueba y deja capturas en la rama `online-capturas`.
+
+## Probarlo
+
+    flutter run -t lib/online/main_online.dart
+
+Sin más, es la práctica contra la máquina, sin servidor.
+
+## Con servidor (Supabase)
+
+1. Crear un proyecto y activar «Anonymous sign-ins» en Authentication.
+2. `supabase link`, `supabase db push` y `supabase functions deploy pelea`.
+3. `flutter run -t lib/online/main_online.dart --dart-define=SUPABASE_URL=… --dart-define=SUPABASE_ANON_KEY=…`
+
 ## Falta
 
-1. La función del servidor que avanza los asaltos y guarda el resultado.
-2. ~~Sucesos golpe a golpe~~ Hecho: `guion_pelea.dart`, con acciones de una en una para que no se pisen.
-3. Las pantallas y la animación de la pelea.
-4. Tarea programada que cierra temporadas; peleas que se queden a medias.
-5. Verificar compras con Google y Apple, borrar cuenta, filtro de nombres.
-6. Actualizar `docs/privacy_policy.md` antes de publicar: hoy dice que no hay servidor propio.
+1. Conectar un proyecto de Supabase y probar con dos móviles. El servidor está probado con
+   Postgres en memoria; la función y la red, no contra Supabase de verdad.
+2. Pagar para mejorar: verificar las compras con Google y Apple (la base ya tiene `abonar_compra`).
+3. Entrada desde el menú del juego.
+4. Actualizar `docs/privacy_policy.md` antes de publicar: hoy dice que no hay servidor propio.
+5. La sesión es anónima: al reinstalar se pierde la cuenta.
+6. El golpeo en el suelo se ve flojo.
