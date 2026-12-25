@@ -475,12 +475,12 @@ class _PeleaOnlineState extends State<PeleaOnline> {
 
 /// El reloj en su octógono. Sin [parte], solo cuenta.
 class _Reloj extends StatelessWidget {
-  const _Reloj({required this.texto, required this.parte, required this.color, this.lado = 96});
+  const _Reloj({required this.texto, required this.parte, required this.color});
 
   final String texto;
   final double? parte;
   final Color color;
-  final double lado;
+  static const double lado = 96;
 
   @override
   Widget build(BuildContext context) => Center(
