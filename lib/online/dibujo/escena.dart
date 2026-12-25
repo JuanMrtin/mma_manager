@@ -2221,7 +2221,8 @@ class _Texturas {
   static ui.Image? piel, tela, cuero;
   static Future<void>? _cargando;
 
-  static Future<void> cargar() => _cargando ??= _cargar();
+  // Ya cargadas, una espera nueva: la guardada puede ser de una prueba ya cerrada.
+  static Future<void> cargar() => cargadas ? Future<void>.value() : _cargando ??= _cargar();
 
   static bool get cargadas => piel != null;
 

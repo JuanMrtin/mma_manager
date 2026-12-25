@@ -87,8 +87,8 @@ class _AsaltoEnJaulaState extends State<AsaltoEnJaula> with SingleTickerProvider
     // En otro hilo: un asalto entero son miles de posturas.
     final _Movimiento m = await compute(_calcularMovimiento, c.guion);
     if (!mounted || asalto != widget.asalto) return;
-    _a = _Aspecto.elegido(aspectoDe(widget.yo), AppTheme.skin.ink);
-    _b = _Aspecto.elegido(aspectoDe(widget.rival), AppTheme.rival);
+    _a = _Aspecto.elegido(aspectoDe(widget.yo), AppTheme.skin.ink, null, pantalonElegido[widget.yo]);
+    _b = _Aspecto.elegido(aspectoDe(widget.rival), AppTheme.rival, null, pantalonElegido[widget.rival]);
     setState(() {
       _coreo = c;
       _mov = m;
