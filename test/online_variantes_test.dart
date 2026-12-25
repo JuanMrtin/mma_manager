@@ -16,7 +16,7 @@ final GlobalKey _marco = GlobalKey();
 void main() {
   testWidgets('las variantes de la jaula', (tester) async {
     tester.view
-      ..physicalSize = const Size(720, 900)
+      ..physicalSize = const Size(720, 1480)
       ..devicePixelRatio = 2;
     addTearDown(tester.view.reset);
 
@@ -53,11 +53,29 @@ void main() {
     momentos.add(('esquinas', 61800));
     momentos.sort((a, b) => a.$2.compareTo(b.$2));
 
+    // Las barras salen de lo peleado: un minuto con todo lleno.
+    const Barras llena = (cabeza: 1, cuerpo: 1, piernas: 1, aire: 1);
+    const Fotograma minuto = (
+      asalto: 1,
+      minuto: 1,
+      antes: [llena, llena],
+      despues: [llena, llena],
+      golpes: [0, 0],
+      fallados: [0, 0],
+      zonas: [[0, 0, 0], [0, 0, 0]],
+      intentosDeDerribo: [0, 0],
+      derribos: [0, 0],
+      sumisiones: [0, 0],
+      caidas: [0, 0],
+      posicion: FightState.standing,
+      mandaA: true,
+    );
+
     await tester.pumpWidget(MaterialApp(
       home: RepaintBoundary(
         key: _marco,
         child: AsaltoEnJaula(
-          resultado: ResultadoOnline(const [], false, null, '', 1),
+          resultado: ResultadoOnline([minuto], false, null, '', 1),
           guion: guion,
           asalto: 1,
           yo: 'Uno',
