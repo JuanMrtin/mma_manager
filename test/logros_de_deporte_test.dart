@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/career_legacy.dart';
 import 'package:mma_manager/deportes_de_la_partida.dart';
-import 'package:mma_manager/vivir_del_deporte.dart';
 import 'package:mma_manager/disciplinas.dart';
 import 'package:mma_manager/logros_de_deporte.dart';
 import 'package:mma_manager/manager.dart';
