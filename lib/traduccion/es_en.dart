@@ -11922,6 +11922,7 @@ const Map<String, String> kEsEn = {
   'MI OPINIÓN': 'MY OPINION',
   'MINUTO {0}': 'MINUTE {0}',
   'MIS PARTIDAS': 'MY CAREERS',
+  'MMA': 'MMA',
   'MMA Completo': 'Complete MMA',
   'MMA Express Podcast': 'MMA Express Podcast',
   'MMA Guerrero Shop': 'MMA Guerrero Shop',

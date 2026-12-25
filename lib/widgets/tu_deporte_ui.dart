@@ -171,7 +171,7 @@ class CinturonesDelDeporte extends StatelessWidget {
   }
 }
 
-/// En la app Deportes: de qué vives, cómo vas en la jaula y las puertas.
+/// En la app Deportes: de qué vives y la jaula si ya te ha hecho una oferta.
 class PanelDeQueVives extends StatelessWidget {
   final Manager m;
   final void Function(String Function() que, IconData icono) alHacer;
@@ -187,8 +187,6 @@ class PanelDeQueVives extends StatelessWidget {
     final Deporte d = m.deportePrincipal!;
     final x = disciplina(d);
     final p = m.siguientePasoEn(d);
-    final String? traba = m.trabaParaDejarTuDeporte;
-    final puertas = m.puertasDeLaJaula;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       PanelCard(key: const Key('deQueVives'), etiqueta: 'Vives de esto', icono: Icons.home_work, acento: AppColors.gold, children: [
         Tx(x.nombre, style: AppTheme.display(size: 19)),
@@ -201,8 +199,25 @@ class PanelDeQueVives extends StatelessWidget {
       ]),
       if (m.universo.oferta != null) MesaDelCambio(m: m, alHacer: alHacer, alPreguntar: alPreguntar),
       if (m.tusOtrasModalidades.isNotEmpty) ModalidadesDeTuDeporte(m: m, alHacer: alHacer, alPreguntar: alPreguntar, alCompetir: alCompetir),
-      if (!m.esMenor)
-        PanelCard(key: const Key('laJaulaDesdeFuera'), etiqueta: 'La jaula', icono: Icons.sports_mma, foto: Escena.guardia, fotoClave: 'desdeFuera', children: [
+    ]);
+  }
+}
+
+/// La jaula, como un deporte más de la lista: cómo te ven desde allí y por qué
+/// puerta se entra; si hoy no puedes, por qué.
+class TarjetaDeLaJaula extends StatelessWidget {
+  final Manager m;
+  final Future<void> Function(String titulo, String texto, String si, String Function() que, {bool peligro}) alPreguntar;
+  final VoidCallback alCambiar;
+  const TarjetaDeLaJaula({super.key, required this.m, required this.alPreguntar, required this.alCambiar});
+
+  @override
+  Widget build(BuildContext context) {
+    final Deporte d = m.deportePrincipal!;
+    final x = disciplina(d);
+    final String? traba = m.trabaParaDejarTuDeporte;
+    final puertas = m.puertasDeLaJaula;
+    return PanelCard(key: const Key('laJaulaDesdeFuera'), etiqueta: 'La jaula', icono: Icons.sports_mma, foto: Escena.guardia, fotoClave: 'desdeFuera', children: [
           Tx(m.comoTeVenDesdeLaJaula, style: AppTheme.body(size: 13.5, weight: FontWeight.w600)),
           _nota(m.comoVasEnLaJaula()),
           const SizedBox(height: 6),
@@ -242,8 +257,7 @@ class PanelDeQueVives extends StatelessWidget {
                 onTap: () => alPreguntar('¿Pasarte a la jaula?', 'Dejas de vivir de ${x.nombre.toLowerCase()}. Tu historial se queda, y podrás volver.\nLos primeros meses se te va a notar de dónde vienes.', 'PASARME',
                     () => m.entrarPor(q)),
               ),
-        ]),
-    ]);
+        ]);
   }
 }
 

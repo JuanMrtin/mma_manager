@@ -11922,6 +11922,7 @@ const Map<String, String> kEsPt = {
   'MI OPINIÓN': 'MINHA OPINIÃO',
   'MINUTO {0}': 'MINUTO {0}',
   'MIS PARTIDAS': 'MINHAS CARREIRAS',
+  'MMA': 'MMA',
   'MMA Completo': 'MMA Completo',
   'MMA Express Podcast': 'MMA Express Podcast',
   'MMA Guerrero Shop': 'MMA Guerrero Shop',
