@@ -71,6 +71,9 @@ class EnElTapiz {
   final double nivel, cardio;
   int puntos = 0, faltas = 0, periodos = 0;
 
+  /// Los puntos de todo el combate (el marcador se pone a cero en cada asalto).
+  int total = 0;
+
   /// Las amonestaciones de este asalto.
   int faltasAhora = 0;
 
@@ -274,12 +277,15 @@ class CombateDeTapiz {
       return;
     }
     otro.puntos += da;
+      otro.total += da;
     _cuenta(_dice('falta', x), TipoDeLance.falta, de: otro, nota: marcador);
     if (oro) {
       _cierra(otro, FormaDeGanar.oro);
     } else if (r.faltasPorAsalto > 0 && x.faltasAhora >= r.faltasPorAsalto) {
       _cuenta(_dice('faltasasalto', otro), TipoDeLance.falta, de: otro);
+      final int antes = otro.puntos;
       otro.puntos = max(otro.puntos, x.puntos + 1);
+      otro.total += otro.puntos - antes;
       reloj = r.segundos;
     } else {
       _miraLaVentaja(otro);
@@ -355,6 +361,7 @@ class CombateDeTapiz {
     if (c.acaba) {
       if (r.porPeriodos) {
         x.puntos += c.puntos;
+      x.total += c.puntos;
         _apunta(x);
       }
       _cuenta(_dice(c.que, x), TipoDeLance.final_, de: x, tecnica: c.que);
@@ -368,6 +375,7 @@ class CombateDeTapiz {
       return;
     }
     x.puntos += c.puntos;
+      x.total += c.puntos;
     x.marcados++;
     x.tecnica = c.que;
     _apunta(x);

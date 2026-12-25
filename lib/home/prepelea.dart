@@ -42,7 +42,9 @@ extension _Prepelea on _HomeScreenState {
                             SliverToBoxAdapter(
                               child: Padding(
                                 padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-                                child: _cartelDelCentro(s),
+                                child: widget.manager.esDiaDeTorneo
+                                    ? _cartelDelTorneo(_textosDelCartel(widget.manager.weeksUntilFight() <= 0, widget.manager.weeksUntilFight()).cuenta, tocable: false)
+                                    : _cartelDelCentro(s),
                               ),
                             ),
                             SliverPersistentHeader(
@@ -114,7 +116,9 @@ extension _Prepelea on _HomeScreenState {
       color: AppColors.surface,
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
       child: Row(children: [
-        una(_PaginaPrepelea.rival, 'Rival', Icons.person_search),
+        widget.manager.esDiaDeTorneo
+            ? una(_PaginaPrepelea.rival, 'Favoritos', Icons.leaderboard)
+            : una(_PaginaPrepelea.rival, 'Rival', Icons.person_search),
         const SizedBox(width: 6),
         una(_PaginaPrepelea.preparacion, 'Tu plan', Icons.fitness_center),
         const SizedBox(width: 6),
@@ -127,6 +131,7 @@ extension _Prepelea on _HomeScreenState {
 
   List<Widget> _paginaRival(ScheduledFight s) {
     final m = widget.manager;
+    if (m.esDiaDeTorneo) return _paginaDeFavoritos();
     final Fighter rival = s.opponent;
     // La copia firmada se queda en el día de la firma; sus peleas de después
     // están en el mundo.
@@ -263,6 +268,46 @@ extension _Prepelea on _HomeScreenState {
     ];
   }
 
+  /// Un torneo no tiene rival hasta el sorteo: se mira quién manda en él.
+  List<Widget> _paginaDeFavoritos() {
+    final m = widget.manager;
+    final o = m.orgDeLaNoche!;
+    final int cat = disciplina(o.deporte).categoriaPara(m.currentFighter.weightClass);
+    final int yo = m.idDe(m.currentFighter);
+    final lista = m.mundoDeDeportes.ranking(o.clave, cat).where((a) => a.id != yo).take(8).toList();
+    return [
+      AppTheme.sectionHeader('Los que mandan en tu peso'),
+      OctaCard(
+        key: const Key('favoritosDelTorneo'),
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+        child: lista.isEmpty
+            ? const EmptyNote(icono: Icons.leaderboard, texto: 'Aquí no hay clasificación: en el cuadro te puede tocar cualquiera.')
+            : Column(children: [
+                for (final (i, a) in lista.indexed) ...[
+                  if (i > 0) const Divider(height: 1, color: AppColors.border),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 7),
+                    child: Row(children: [
+                      SizedBox(width: 26, child: Text('${i + 1}', style: AppTheme.stat(size: 14, color: AppColors.gold))),
+                      CaraDePersona(a.nombre, tam: 34, color: AppTheme.rival, peleador: true),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text(a.nombre, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 13.5, weight: FontWeight.w700)),
+                          Text([traducir(a.pais), if (a.v + a.d > 0) a.record].join('  ·  '), style: AppTheme.body(size: 12, color: AppColors.muted)),
+                        ]),
+                      ),
+                      _rachaDe(a),
+                    ]),
+                  ),
+                ],
+              ]),
+      ),
+      AppTheme.sectionHeader('Cómo se gana'),
+      OctaCard(child: Tx(o.reglas, style: AppTheme.body(size: 13, height: 1.35))),
+    ];
+  }
+
   /// En otro deporte, su puesto es el de allí.
   String? _puestoDelRival(ScheduledFight s) {
     final m = widget.manager;
@@ -355,6 +400,22 @@ extension _Prepelea on _HomeScreenState {
 
   List<Widget> _paginaNoche(ScheduledFight s) {
     final m = widget.manager;
+    if (m.esDiaDeTorneo) {
+      return [
+        AppTheme.sectionHeader('El torneo'),
+        OctaCard(
+          key: const Key('nocheDelTorneo'),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Tx(m.nombreDeLaNoche, style: AppTheme.display(size: 19)),
+            const SizedBox(height: 4),
+            Tx(m.reglasDeLaNoche, style: AppTheme.body(size: 13, color: AppColors.silver)),
+            const SizedBox(height: 4),
+            Tx(_textosDelCartel(m.weeksUntilFight() <= 0, m.weeksUntilFight()).cuenta, style: AppTheme.label(size: 13, color: AppColors.gold)),
+            if (s.sede != null) Tx('${s.sede!.ciudad}  ·  ${traducir(s.sede!.pais)}', style: AppTheme.body(size: 12.5, color: AppColors.muted)),
+          ]),
+        ),
+      ];
+    }
     final Fighter rival = s.opponent;
     final Sede? sede = s.sede;
     final int publico = m.localiaDeLaPelea;
@@ -575,8 +636,7 @@ extension _Prepelea on _HomeScreenState {
     return Pressable(
       key: const Key('detallesDelCamp'),
       scale: 0.99,
-      // Un torneo no tiene rival que estudiar: se mira el torneo.
-      onTap: () => m.esDiaDeTorneo ? _abrirDeportes() : _abrirPrepelea(),
+      onTap: () => _abrirPrepelea(),
       child: Container(
         padding: const EdgeInsets.fromLTRB(10, 9, 6, 9),
         decoration: ShapeDecoration(

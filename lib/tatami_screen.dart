@@ -18,6 +18,7 @@ import 'widgets/desplazar.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
+import 'widgets/pospelea_tatami.dart';
 import 'widgets/tx.dart';
 
 class TatamiScreen extends StatefulWidget {
@@ -364,15 +365,21 @@ class _TatamiScreenState extends State<TatamiScreen> {
   Widget _final(CierreDeDeporte r) => _conBoton([
         _cabecera('${_x.nombre}  ·  $_categoria'),
         const SizedBox(height: 14),
-        if (r.bien)
-          Icon(_c.suelta ? Icons.emoji_events : Icons.workspace_premium,
-              size: 70, color: switch (_c.suelta ? 1 : _c.puesto) { 1 => AppColors.gold, 2 => AppColors.silver, _ => const Color(0xFFC98B5A) }),
-        Tx(r.titulo, key: const Key('comoQueda'), textAlign: TextAlign.center, style: AppTheme.display(size: 34, color: r.bien ? AppColors.gold : AppColors.text)),
-        const SizedBox(height: 6),
-        if (widget.jugado != null)
-          Tx(_c.suelta ? 'Cerraste la app a mitad del combate: se decidió sin ti.' : 'Cerraste la app con el torneo en marcha: se decidió sin ti.', textAlign: TextAlign.center, style: AppTheme.body(size: 12.5, color: AppColors.warning)),
-        OctaCard(child: Tx(r.texto, style: AppTheme.body(size: 14, height: 1.4))),
-        const SizedBox(height: 10),
-        _cuadro(),
+        PospeleaDeTatami(
+          combates: _c.hechos,
+          rondas: [for (int i = 0; i < _c.hechos.length; i++) _c.ronda(i)],
+          resumen: [
+            if (r.bien)
+              Icon(_c.suelta ? Icons.emoji_events : Icons.workspace_premium,
+                  size: 70, color: switch (_c.suelta ? 1 : _c.puesto) { 1 => AppColors.gold, 2 => AppColors.silver, _ => const Color(0xFFC98B5A) }),
+            Tx(r.titulo, key: const Key('comoQueda'), textAlign: TextAlign.center, style: AppTheme.display(size: 34, color: r.bien ? AppColors.gold : AppColors.text)),
+            const SizedBox(height: 6),
+            if (widget.jugado != null)
+              Tx(_c.suelta ? 'Cerraste la app a mitad del combate: se decidió sin ti.' : 'Cerraste la app con el torneo en marcha: se decidió sin ti.', textAlign: TextAlign.center, style: AppTheme.body(size: 12.5, color: AppColors.warning)),
+            OctaCard(child: Tx(r.texto, style: AppTheme.body(size: 14, height: 1.4))),
+            const SizedBox(height: 10),
+            _cuadro(),
+          ],
+        ),
       ], CtaButton(key: const Key('salirDelTorneo'), label: 'Continuar', siguiente: true, onPressed: () => Navigator.of(context).pop()));
 }

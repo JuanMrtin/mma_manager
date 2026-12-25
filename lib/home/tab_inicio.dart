@@ -437,7 +437,7 @@ extension _TabInicio on _HomeScreenState {
       case 'establo':
         _onItemTapped(1);
       case 'prepelea':
-        widget.manager.esDiaDeTorneo ? _abrirDeportes() : _abrirPrepelea();
+        _abrirPrepelea();
       case 'desarrollo':
         _abrirDesarrollo();
       case final String d when d.startsWith('app:'):
@@ -646,14 +646,14 @@ extension _TabInicio on _HomeScreenState {
   }
 
   /// Un torneo no es contra nadie: el nombre, el sitio y quién manda.
-  Widget _cartelDelTorneo(String cuenta) {
+  Widget _cartelDelTorneo(String cuenta, {bool tocable = true}) {
     final m = widget.manager;
     final o = m.orgDeLaNoche!;
     final int cat = disciplina(o.deporte).categoriaPara(m.currentFighter.weightClass);
     final int manda = m.mundoDeDeportes.trono(o.clave, cat)?.id ?? 0;
     return Pressable(
       scale: 0.985,
-      onTap: _abrirDeportes,
+      onTap: tocable ? _abrirPrepelea : null,
       child: PanelCard(
         key: const Key('cartelDelTorneo'),
         etiqueta: 'Torneo de un día',
