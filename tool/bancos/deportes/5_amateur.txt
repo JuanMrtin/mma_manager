@@ -69,6 +69,20 @@ Cuenta de protección. {1} dice que está bien. {0} espera en la esquina neutral
 # un golpe del que no se levanta
 {1} se levanta a los nueve y el árbitro le mira los ojos. No sigue. Gana {0}. | {1} is up at nine and the referee looks in his eyes. No more. {0} wins. | {1} levanta no nove e o árbitro olha os olhos dele. Não segue. Vence {0}.
 Gancho corto de {0}. {1} cae de rodillas y ahí se queda. | Short hook by {0}. {1} drops to his knees and stays there. | Gancho curto de {0}. {1} cai de joelhos e ali fica.
+# esq.respira
+Respira. Por la nariz. Vuelve a lo tuyo. | Breathe. Through the nose. Get back to your game. | Respira. Pelo nariz. Volta para o seu jogo.
+Tranquilo, recupera. Ahora, con cabeza. | Easy, recover. Now use your head. | Calma, recupera. Agora, com a cabeça.
+# esq.presion
+¡Ahora! ¡No le dejes respirar! | Now! Don't let him breathe! | Agora! Não deixa ele respirar!
+¡Vas por detrás! ¡Ve a buscarlo! | You're behind! Go and get it! | Você está atrás! Vai buscar!
+¡No esperes más! ¡Todo lo que tengas! | Stop waiting! Everything you've got! | Não espera mais! Tudo o que você tem!
+# esq.cuidado
+Sin regalar nada. Que arriesgue él. | Give him nothing. Let him take the risks. | Não entrega nada. Que ele se arrisque.
+Cabeza fría. Ni un error. | Cool head. Not one mistake. | Cabeça fria. Nenhum erro.
+Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está na frente. Não complica.
+# esq.ajuste
+Baja las manos cuando sale. Ahí está. | He drops his hands on the way out. There it is. | Ele baixa as mãos na saída. Está ali.
+Tira siempre lo mismo para entrar. Cuéntalo y responde. | He opens the same way every time. Count it and answer. | Ele entra sempre com o mesmo. Conta e responde.
 
 ## muayAmateur
 # salir
@@ -144,7 +158,20 @@ Codo de {0} al salir del agarre. La codera amortigua. | Elbow by {0} on the way 
 Patada alta de {0}. A {1} se le gira el casco. | High kick by {0}. {1}'s helmet spins round. | Chute alto de {0}. O capacete de {1} gira.
 # una rodilla que lo dobla
 {0} encuentra el hueco por debajo del peto. {1} se dobla y el árbitro lo para. | {0} finds the gap under the chest guard. {1} folds and the referee stops it. | {0} acha a brecha sob o colete. {1} se dobra e o árbitro para.
-
+# esq.respira
+Respira. Por la nariz. Vuelve a lo tuyo. | Breathe. Through the nose. Get back to your game. | Respira. Pelo nariz. Volta para o seu jogo.
+Tranquilo, recupera. Ahora, con cabeza. | Easy, recover. Now use your head. | Calma, recupera. Agora, com a cabeça.
+# esq.presion
+¡Ahora! ¡No le dejes respirar! | Now! Don't let him breathe! | Agora! Não deixa ele respirar!
+¡Vas por detrás! ¡Ve a buscarlo! | You're behind! Go and get it! | Você está atrás! Vai buscar!
+¡No esperes más! ¡Todo lo que tengas! | Stop waiting! Everything you've got! | Não espera mais! Tudo o que você tem!
+# esq.cuidado
+Sin regalar nada. Que arriesgue él. | Give him nothing. Let him take the risks. | Não entrega nada. Que ele se arrisque.
+Cabeza fría. Ni un error. | Cool head. Not one mistake. | Cabeça fria. Nenhum erro.
+Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está na frente. Não complica.
+# esq.ajuste
+Baja las manos cuando sale. Ahí está. | He drops his hands on the way out. There it is. | Ele baixa as mãos na saída. Está ali.
+Tira siempre lo mismo para entrar. Cuéntalo y responde. | He opens the same way every time. Count it and answer. | Ele entra sempre com o mesmo. Conta e responde.
 ## fullContact
 # salir
 Salir al ring | Step into the ring | Entrar no ringue
@@ -219,3 +246,17 @@ Mano y pierna de {0}, casi a la vez. El árbitro cuenta a {1}. | Hand and leg by
 # un golpe del que no se levanta
 {0} le mete la patada en la cabeza y {1} no oye la cuenta. | {0} lands the kick to the head and {1} doesn't hear the count. | {0} acerta o chute na cabeça e {1} não ouve a contagem.
 {1} intenta levantarse en el siete y se vuelve a sentar. Gana {0}. | {1} tries to get up at seven and sits back down. {0} wins. | {1} tenta levantar no sete e senta de novo. Vence {0}.
+# esq.respira
+Respira. Por la nariz. Vuelve a lo tuyo. | Breathe. Through the nose. Get back to your game. | Respira. Pelo nariz. Volta para o seu jogo.
+Tranquilo, recupera. Ahora, con cabeza. | Easy, recover. Now use your head. | Calma, recupera. Agora, com a cabeça.
+# esq.presion
+¡Ahora! ¡No le dejes respirar! | Now! Don't let him breathe! | Agora! Não deixa ele respirar!
+¡Vas por detrás! ¡Ve a buscarlo! | You're behind! Go and get it! | Você está atrás! Vai buscar!
+¡No esperes más! ¡Todo lo que tengas! | Stop waiting! Everything you've got! | Não espera mais! Tudo o que você tem!
+# esq.cuidado
+Sin regalar nada. Que arriesgue él. | Give him nothing. Let him take the risks. | Não entrega nada. Que ele se arrisque.
+Cabeza fría. Ni un error. | Cool head. Not one mistake. | Cabeça fria. Nenhum erro.
+Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está na frente. Não complica.
+# esq.ajuste
+Baja las manos cuando sale. Ahí está. | He drops his hands on the way out. There it is. | Ele baixa as mãos na saída. Está ali.
+Tira siempre lo mismo para entrar. Cuéntalo y responde. | He opens the same way every time. Count it and answer. | Ele entra sempre com o mesmo. Conta e responde.

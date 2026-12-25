@@ -50,7 +50,7 @@ extension _TuDeporte on _HomeScreenState {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
             Tx(f.name.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 20)),
             const SizedBox(height: 2),
-            Tx('${traducir(x.nombre)}  ·  ${x.nombreDeCategoria(x.categoriaPara(f.weightClass))}',
+            Tx('${f.nickname.isEmpty ? '' : '"${f.nickname}"  '}${traducir(x.nombre)}  ·  ${x.nombreDeCategoria(x.categoriaPara(f.weightClass))}',
                 maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
           ]),
         ),

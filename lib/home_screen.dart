@@ -757,7 +757,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     if (m.scheduledFight == null) return;
     if (_paraEnElMomentoClave(antesDeTuPelea: true)) return;
     if (m.esDiaDeTorneo) {
-      _diaDeTorneo();
+      if (m.scheduledFight!.atleta > 0 && _porElVestuario(salida, _launchFight)) return;
+      _diaDeTorneo(salida: salida);
       return;
     }
     if (_porElVestuario(salida, _launchFight)) return;
@@ -887,6 +888,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           boxeo: true,
           deporte: otro ?? (m.scheduledFight!.kick ? Deporte.kickboxing : Deporte.boxeo),
           kick: m.scheduledFight!.kick,
+          pesos: m.pesaje == null ? null : (tu: m.pesaje!.jaula, rival: m.pesaje!.rivalJaula),
+          localia: m.localiaDeLaPelea,
           castigoFormaA: m.castigoDelVestuario,
           salida: salida,
         ),
@@ -896,12 +899,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     _enPelea = false;
     if (!mounted || fin is! FightEngine || !fin.isFinished) return;
     final List<String> marcas = m.dejarCicatrices(fin, yo, rival);
-    await _cerrarNocheDeBoxeo(m.resultadoDelBoxeo(fin), rival, noche, nota: marcas.isEmpty ? null : marcas.map(traducir).join(' '));
+    await _cerrarNocheDeBoxeo(m.resultadoDelBoxeo(fin), rival, noche, pelea: fin, nota: marcas.isEmpty ? null : marcas.map(traducir).join(' '));
   }
 
   /// Un torneo de un día: el cuadro y cada combate, en su pantalla. [jugado], si
   /// la app se cerró a medias.
-  Future<void> _diaDeTorneo({CuadroDeTorneo? jugado}) async {
+  Future<void> _diaDeTorneo({CuadroDeTorneo? jugado, SalidaDelVestuario? salida}) async {
     _enPelea = true;
     // En un torneo, la derrota es la ronda en la que caes.
     if (jugado == null) {
@@ -910,10 +913,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       _haySegunda = await SaveGame.cerrarLaPelea(perdida: jugado.caiste);
       if (!mounted) return;
     }
-    await Navigator.of(context).push(MaterialPageRoute<void>(
+    await _irALaPelea(MaterialPageRoute<void>(
       builder: (_) => TatamiScreen(
         manager: widget.manager,
         jugado: jugado,
+        salida: salida,
         alEmpezar: () {
           SaveGame.tomarLaFotoYa();
           SaveGame.marcarPelea(true);
@@ -924,7 +928,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           await _autoSave();
         },
       ),
-    ));
+    ), desdeElVestuario: salida != null);
     _enPelea = false;
     if (jugado != null) {
       await SaveGame.marcarPelea(false);
@@ -944,7 +948,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
   }
 
   /// Apunta la noche de boxeo y enseña el resultado.
-  Future<void> _cerrarNocheDeBoxeo(ResultadoBoxeo r, Fighter rival, String noche, {String? nota}) async {
+  Future<void> _cerrarNocheDeBoxeo(ResultadoBoxeo r, Fighter rival, String noche, {String? nota, FightEngine? pelea}) async {
     final m = widget.manager;
     final bool kick = m.scheduledFight?.kick ?? false;
     final Deporte? otro = m.deporteDeLaNoche;
@@ -965,6 +969,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       fullscreenDialog: true,
       builder: (_) => PantallaBoxeo(
           resultado: r,
+          pelea: pelea,
           rival: rival,
           yo: m.currentFighter,
           aviso: nota == null ? aviso : '$nota $aviso',
@@ -4213,7 +4218,7 @@ class _TutorialSheetState extends State<_TutorialSheet> {
 }
 
 /// La noche de boxeo contada: el cartel, los asaltos uno a uno y el veredicto.
-class PantallaBoxeo extends StatelessWidget {
+class PantallaBoxeo extends StatefulWidget {
   final ResultadoBoxeo resultado;
   final Fighter rival;
   final Fighter yo;
@@ -4229,8 +4234,12 @@ class PantallaBoxeo extends StatelessWidget {
   /// noches de siempre.
   final String deporte, pie;
 
+  /// El combate, si se ha visto en esta partida: de él salen los datos.
+  final FightEngine? pelea;
+
   const PantallaBoxeo(
-      {required this.resultado,
+      {this.pelea,
+      required this.resultado,
       required this.rival,
       required this.yo,
       required this.aviso,
@@ -4240,47 +4249,185 @@ class PantallaBoxeo extends StatelessWidget {
       this.pie = ''});
 
   @override
+  State<PantallaBoxeo> createState() => _PantallaBoxeoState();
+}
+
+class _PantallaBoxeoState extends State<PantallaBoxeo> {
+  /// Resumen, Datos o Asaltos, como el centro de pospelea de la jaula.
+  int _p = 0;
+
+  Widget _pestana(int i, String texto, IconData icono) => Expanded(
+        child: ChipCinta(texto, key: Key('boxeo_$i'), icono: icono, elegida: _p == i, onTap: () => setState(() => _p = i)),
+      );
+
+  List<Widget> _datos(FightEngine e) {
+    final s = e.estadisticasDe(widget.yo);
+    final (dados, recibidos) = e.zonasDe(widget.yo);
+    return [
+      OctaCard(
+        key: const Key('datosDeRing'),
+        child: Column(children: [
+          DuelRow('LIMPIOS', s.golpes, s.golpesRival),
+          DuelRow('LANZADOS', s.golpesLanzados, s.golpesLanzadosRival),
+          DuelRow('CAÍDAS', s.caidas, s.caidasRival),
+        ]),
+      ),
+      const SizedBox(height: 10),
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Expanded(child: SiluetaDeGolpes(titulo: 'LOS QUE DISTE', zonas: dados, color: AppTheme.skin.ink)),
+        const SizedBox(width: 8),
+        Expanded(child: SiluetaDeGolpes(titulo: 'LOS QUE RECIBISTE', zonas: recibidos, color: AppTheme.rival)),
+      ]),
+    ];
+  }
+
+  /// El titular sobre la noche, como en el resultado de la jaula.
+  Widget _cabecera(String titular, bool gano, bool nulo, String comoAcabo) {
+    Widget nombre(String n, TextAlign a) => Expanded(
+          child: Tx(n.trim().split(RegExp(r'\s+')).last.toUpperCase(),
+              textAlign: a, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 15, color: AppColors.text)),
+        );
+    return SizedBox(
+      width: double.infinity,
+      child: FondoMarca(
+        foco: const Alignment(0, 0.1),
+        noche: true,
+        foto: AssetImage(rutaDeEscena(gano ? Escena.celebra : Escena.golpe, widget.pelea?.deporte ?? widget.rival.name)),
+        piel: gano ? AppTheme.skin.primary : (nulo ? AppColors.silver : AppColors.faint),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          child: Column(children: [
+            Tx(widget.deporte.isNotEmpty ? widget.deporte.toUpperCase() : widget.kick ? 'NOCHE DE KICKBOXING' : 'NOCHE DE BOXEO',
+                textAlign: TextAlign.center, style: AppTheme.label(size: 10, color: AppColors.silver)),
+            const SizedBox(height: 2),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: TituloMarca(titular, size: 50, color: gano ? AppColors.gold : (nulo ? AppColors.chalk : AppColors.cornerRed), maxLines: 1),
+              ),
+            ),
+            const SizedBox(height: 4),
+            CintaMarca(comoAcabo, size: 14, color: gano ? AppColors.gold : AppColors.silver),
+            const SizedBox(height: 8),
+            Row(children: [
+              Container(width: 4, height: 16, color: AppTheme.skin.ink),
+              const SizedBox(width: 6),
+              nombre(widget.yo.name, TextAlign.left),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Tx('contra', style: AppTheme.body(size: 12, color: AppColors.silver)),
+              ),
+              nombre(widget.rival.name, TextAlign.right),
+              const SizedBox(width: 6),
+              Container(width: 4, height: 16, color: AppTheme.rival),
+            ]),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  /// Lo bueno y lo malo, con las mismas cuentas que en la jaula.
+  AnalisisDePelea _analisis(FightEngine e) {
+    final (dados, recibidos) = e.zonasDe(widget.yo);
+    final r = widget.resultado;
+    return analizarPelea(
+      s: e.estadisticasDe(widget.yo),
+      asaltos: [for (final a in [...e.asaltos, ?e.asaltoSinTerminar]) (yo: a.a, rival: a.b)],
+      gane: r.gano,
+      perdi: !r.gano && !r.empate,
+      antesDelLimite: r.antesDelLimite,
+      asaltoFinal: r.asalto,
+      zonas: dados,
+      zonasRecibidas: recibidos,
+      cortesSuyos: e.cutsB.length,
+      cortesMios: e.cutsA.length,
+      puntosQuitados: e.puntosQuitadosA,
+      avisos: e.faltas.where((f) => f.deA && f.castigo == CastigoFalta.aviso).length,
+    );
+  }
+
+  List<Widget> _asaltos(ResultadoBoxeo r, FightEngine? e) => [
+        if (e != null)
+          for (final a in [...e.asaltos, ?e.asaltoSinTerminar])
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: OctaCard(
+                padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Tx('ASALTO ${a.numero}', style: AppTheme.display(size: 13)),
+                  const SizedBox(height: 6),
+                  DuelRow('LIMPIOS', a.a.golpes, a.b.golpes),
+                  if (a.a.caidas + a.b.caidas > 0) DuelRow('CAÍDAS', a.a.caidas, a.b.caidas),
+                ]),
+              ),
+            ),
+        for (final linea in r.asaltos)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Tx(linea, style: AppTheme.body(size: 12.5, color: AppColors.text)),
+          ),
+        if (!r.antesDelLimite)
+          Tx('Tarjetas: ${r.tarjetas.map((t) => '${t.$1}-${t.$2}').join(', ')}', style: AppTheme.body(size: 12, color: AppColors.muted)),
+      ];
+
+  @override
   Widget build(BuildContext context) {
-    final r = resultado;
-    final Color color = r.empate ? AppColors.gold : (r.gano ? AppColors.success : AppColors.danger);
+    final ResultadoBoxeo r = widget.resultado;
+    final FightEngine? pelea = widget.pelea;
+    final String pie = widget.pie;
+    final String cartel = pie.isNotEmpty
+        ? '${widget.noche}  ·  $pie'
+        : widget.kick
+            ? '${widget.noche}  ·  3 asaltos  ·  Ámsterdam'
+            : '${widget.noche}  ·  12 asaltos  ·  Las Vegas';
     return Scaffold(
       backgroundColor: AppColors.bg,
-      appBar: AppBar(
-        backgroundColor: AppColors.bg,
-        title: Tx(deporte.isNotEmpty ? deporte.toUpperCase() : kick ? 'NOCHE DE KICKBOXING' : 'NOCHE DE BOXEO', style: AppTheme.display(size: 18)),
-        automaticallyImplyLeading: false,
-      ),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(14, 6, 14, 20),
-          children: [
-            FightPoster(tu: yo, rival: rival, cabecera: pie.isNotEmpty ? '$noche  ·  $pie' : kick ? '$noche  ·  3 asaltos  ·  Ámsterdam' : '$noche  ·  12 asaltos  ·  Las Vegas'),
-            const SizedBox(height: 12),
-            OctaCard(
-              padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-              border: color.withValues(alpha: 0.6),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Tx(r.empate ? 'EMPATE' : (r.gano ? 'VICTORIA' : 'DERROTA'),
-                    style: AppTheme.display(size: 28, color: color)),
-                Tx(r.antesDelLimite ? '${r.metodo}, asalto ${r.asalto}' : r.metodo,
-                    style: AppTheme.body(size: 13, color: AppColors.text)),
-                if (!r.antesDelLimite)
-                  Tx('Tarjetas: ${r.tarjetas.map((t) => '${t.$1}-${t.$2}').join(', ')}',
-                      style: AppTheme.body(size: 12, color: AppColors.muted)),
-                const SizedBox(height: 8),
-                Tx(aviso, style: AppTheme.body(size: 12.5, color: AppColors.chalk)),
-              ]),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          _cabecera(r.empate ? 'EMPATE' : (r.gano ? 'VICTORIA' : 'DERROTA'), r.gano, r.empate,
+              r.antesDelLimite ? '${r.metodo}, asalto ${r.asalto}' : r.metodo),
+          Container(
+            color: AppColors.surface,
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+            child: Row(children: [
+              _pestana(0, 'Resumen', Icons.summarize_outlined),
+              if (pelea != null) ...[const SizedBox(width: 6), _pestana(1, 'Datos', Icons.bar_chart)],
+              const SizedBox(width: 6),
+              _pestana(2, 'Asaltos', Icons.timer_outlined),
+            ]),
+          ),
+          Expanded(
+            child: ListView(
+              key: PageStorageKey<int>(_p),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+              children: [
+                if (_p == 0) ...[
+                  Tx(widget.aviso, style: AppTheme.body(size: 13, color: AppColors.chalk, height: 1.4)),
+                  if (!r.antesDelLimite) ...[
+                    const SizedBox(height: 6),
+                    Tx('Tarjetas: ${r.tarjetas.map((t) => '${t.$1}-${t.$2}').join(', ')}', style: AppTheme.body(size: 12, color: AppColors.muted)),
+                  ],
+                  if (pelea != null) ...[
+                    const SizedBox(height: AppSpace.sm),
+                    AppTheme.sectionHeader('Lo que dejó la pelea'),
+                    TarjetaDePuntos(_analisis(pelea), key: const Key('positivosNegativos')),
+                  ],
+                  const SizedBox(height: 10),
+                  Tx(cartel, textAlign: TextAlign.center, style: AppTheme.label(size: 10, color: AppColors.muted)),
+                ] else if (_p == 1 && pelea != null)
+                  ..._datos(pelea)
+                else
+                  ..._asaltos(r, pelea),
+              ],
             ),
-            const SizedBox(height: 12),
-            for (final linea in r.asaltos)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Tx(linea, style: AppTheme.body(size: 12.5, color: AppColors.text)),
-              ),
-            const SizedBox(height: 16),
-            CtaButton(label: 'Continuar', siguiente: true, onPressed: () => Navigator.of(context).pop()),
-          ],
-        ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
+            child: CtaButton(label: 'Continuar', siguiente: true, onPressed: () => Navigator.of(context).pop()),
+          ),
+        ]),
       ),
     );
   }

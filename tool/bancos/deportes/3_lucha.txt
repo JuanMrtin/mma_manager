@@ -79,6 +79,20 @@ Cadera de {0}. Los pies de {1} pasan por encima de su cabeza. Cuatro. | Headlock
 # la espalda pegada al tapiz
 Los dos hombros de {1} en el tapiz. El árbitro golpea con la mano. Tocado. | Both of {1}'s shoulders on the mat. The referee slaps it. Fall. | Os dois ombros de {1} no tapete. O árbitro bate com a mão. Encostamento.
 {1} aguanta el puente hasta que el cuello cede. Tocado de {0}. | {1} holds the bridge until his neck gives. Fall for {0}. | {1} aguenta a ponte até o pescoço ceder. Encostamento de {0}.
+# esq.respira
+Respira. Por la nariz. Vuelve a lo tuyo. | Breathe. Through the nose. Get back to your game. | Respira. Pelo nariz. Volta para o seu jogo.
+Tranquilo, recupera. Ahora, con cabeza. | Easy, recover. Now use your head. | Calma, recupera. Agora, com a cabeça.
+# esq.presion
+¡Ahora! ¡No le dejes respirar! | Now! Don't let him breathe! | Agora! Não deixa ele respirar!
+¡Vas por detrás! ¡Ve a buscarlo! | You're behind! Go and get it! | Você está atrás! Vai buscar!
+¡No esperes más! ¡Todo lo que tengas! | Stop waiting! Everything you've got! | Não espera mais! Tudo o que você tem!
+# esq.cuidado
+Sin regalar nada. Que arriesgue él. | Give him nothing. Let him take the risks. | Não entrega nada. Que ele se arrisque.
+Cabeza fría. Ni un error. | Cool head. Not one mistake. | Cabeça fria. Nenhum erro.
+Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está na frente. Não complica.
+# esq.ajuste
+Baja más que él y gana la cabeza. | Get lower than him and win the head. | Fica mais baixo que ele e ganha a cabeça.
+Se cansa con tus manos encima. No le sueltes. | He tires with your hands on him. Don't let go. | Ele cansa com as suas mãos em cima. Não solta.
 
 ## greco
 # salir
@@ -153,7 +167,20 @@ Los pies de {1} pasan por donde estaba la cabeza de {0}. Gran amplitud: cinco. |
 # la espalda pegada al tapiz
 {0} cae encima, pecho contra pecho, y los hombros de {1} no se levantan. Tocado. | {0} lands on top, chest to chest, and {1}'s shoulders don't come up. Fall. | {0} cai por cima, peito contra peito, e os ombros de {1} não sobem. Encostamento.
 El árbitro mete la cara a ras de tapiz y golpea. Tocado de {0}. | The referee puts his face to the mat and slaps it. Fall for {0}. | O árbitro põe o rosto rente ao tapete e bate. Encostamento de {0}.
-
+# esq.respira
+Respira. Por la nariz. Vuelve a lo tuyo. | Breathe. Through the nose. Get back to your game. | Respira. Pelo nariz. Volta para o seu jogo.
+Tranquilo, recupera. Ahora, con cabeza. | Easy, recover. Now use your head. | Calma, recupera. Agora, com a cabeça.
+# esq.presion
+¡Ahora! ¡No le dejes respirar! | Now! Don't let him breathe! | Agora! Não deixa ele respirar!
+¡Vas por detrás! ¡Ve a buscarlo! | You're behind! Go and get it! | Você está atrás! Vai buscar!
+¡No esperes más! ¡Todo lo que tengas! | Stop waiting! Everything you've got! | Não espera mais! Tudo o que você tem!
+# esq.cuidado
+Sin regalar nada. Que arriesgue él. | Give him nothing. Let him take the risks. | Não entrega nada. Que ele se arrisque.
+Cabeza fría. Ni un error. | Cool head. Not one mistake. | Cabeça fria. Nenhum erro.
+Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está na frente. Não complica.
+# esq.ajuste
+Baja más que él y gana la cabeza. | Get lower than him and win the head. | Fica mais baixo que ele e ganha a cabeça.
+Se cansa con tus manos encima. No le sueltes. | He tires with your hands on him. Don't let go. | Ele cansa com as suas mãos em cima. Não solta.
 ## universitaria
 # salir
 Salir al tapiz | Step onto the mat | Entrar no tapete
@@ -236,3 +263,17 @@ Medio nelson de {0}. {1} aguanta de lado mientras el árbitro cuenta. Tres. | Ha
 # la espalda pegada al tapiz
 {0} cierra la cuna y los hombros de {1} tocan. Palmada en el tapiz. | {0} locks the cradle and {1}'s shoulders touch. Slap on the mat. | {0} fecha o berço e os ombros de {1} tocam. Tapa no tapete.
 {1} mira el techo del gimnasio y oye la palmada del árbitro. Tocado. | {1} looks at the gym ceiling and hears the referee's slap. Pin. | {1} olha o teto do ginásio e ouve o tapa do árbitro. Encostamento.
+# esq.respira
+Respira. Por la nariz. Vuelve a lo tuyo. | Breathe. Through the nose. Get back to your game. | Respira. Pelo nariz. Volta para o seu jogo.
+Tranquilo, recupera. Ahora, con cabeza. | Easy, recover. Now use your head. | Calma, recupera. Agora, com a cabeça.
+# esq.presion
+¡Ahora! ¡No le dejes respirar! | Now! Don't let him breathe! | Agora! Não deixa ele respirar!
+¡Vas por detrás! ¡Ve a buscarlo! | You're behind! Go and get it! | Você está atrás! Vai buscar!
+¡No esperes más! ¡Todo lo que tengas! | Stop waiting! Everything you've got! | Não espera mais! Tudo o que você tem!
+# esq.cuidado
+Sin regalar nada. Que arriesgue él. | Give him nothing. Let him take the risks. | Não entrega nada. Que ele se arrisque.
+Cabeza fría. Ni un error. | Cool head. Not one mistake. | Cabeça fria. Nenhum erro.
+Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está na frente. Não complica.
+# esq.ajuste
+Baja más que él y gana la cabeza. | Get lower than him and win the head. | Fica mais baixo que ele e ganha a cabeça.
+Se cansa con tus manos encima. No le sueltes. | He tires with your hands on him. Don't let go. | Ele cansa com as suas mãos em cima. Não solta.

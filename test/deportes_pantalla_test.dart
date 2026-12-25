@@ -190,16 +190,29 @@ void main() {
         await _ir(tester, 'salirAlTapiz');
         for (int i = 0; i < 3 && find.byKey(const Key('plan_atacar')).evaluate().isNotEmpty; i++) {
           await _ir(tester, i.isEven ? 'plan_atacar' : 'plan_esperar');
+          await _ir(tester, 'siguienteTramo');
           expect(tester.takeException(), isNull, reason: lang);
         }
         if (lang == 'es') await _foto(tester, 'combate$ronda');
-        if (find.byKey(const Key('combateSolo')).evaluate().isNotEmpty) await _ir(tester, 'combateSolo');
-        expect(find.byKey(const Key('finDelCombate')), findsOneWidget);
+        // «Siguiente» hasta el telón: un toque salta lo que se ve y otro juega.
+        for (int i = 0; i < 200 && find.byKey(const Key('seguirElTorneo')).evaluate().isEmpty; i++) {
+          await _ir(tester, 'siguienteTramo');
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(find.byKey(const Key('seguirElTorneo')), findsOneWidget, reason: lang);
+        if (lang == 'es') await _foto(tester, 'telon$ronda');
         await _ir(tester, 'seguirElTorneo');
         expect(tester.takeException(), isNull, reason: lang);
       }
       expect(find.byKey(const Key('comoQueda')), findsOneWidget);
       if (lang == 'es') await _foto(tester, 'final');
+      // Las otras dos pestañas del centro de pospelea.
+      for (final p in ['pospelea_1', 'pospelea_2']) {
+        await _ir(tester, p);
+        if (lang == 'es') await _foto(tester, p);
+        expect(tester.takeException(), isNull, reason: '$lang $p');
+      }
+      await _ir(tester, 'pospelea_0');
       expect((empezado, cerrado), (1, 1));
       expect(m.scheduledFight, isNull);
     }
@@ -220,7 +233,10 @@ void main() {
         ..targetYear = m.year;
       await _pon(tester, TatamiScreen(key: ValueKey(d), manager: m, alCerrar: (_) async {}), alto: 740);
       await _ir(tester, 'salirAlTapiz');
-      if (find.byKey(const Key('plan_atacar')).evaluate().isNotEmpty) await _ir(tester, 'plan_atacar');
+      if (find.byKey(const Key('plan_atacar')).evaluate().isNotEmpty) {
+        await _ir(tester, 'plan_atacar');
+        await _ir(tester, 'siguienteTramo');
+      }
       await _foto(tester, 'texto_${d.name}');
       expect(tester.takeException(), isNull, reason: d.name);
       for (final e in tester.widgetList<Text>(find.byType(Text))) {

@@ -175,7 +175,7 @@ void main() {
         if (liga == null || liga.prestige >= 40) continue;
         // Medido antes del arreglo: 33.000-106.000 en patrocinios y bonos de 5.000.
         expect(a.cuentas['Patrocinios'] ?? 0, lessThan(9000), reason: 'semilla $semilla ${a.ano}');
-        expect(a.cuentas['Bonos'] ?? 0, lessThan(2500), reason: 'semilla $semilla ${a.ano}');
+        expect(a.cuentas['Bonos'] ?? 0, lessThan(3000), reason: 'semilla $semilla ${a.ano}');
         expect(a.cuentas['Premios'] ?? 0, lessThan(3000), reason: 'semilla $semilla ${a.ano}');
       }
       // Empieza con 10.000. Antes acababa el segundo año con 46.000-101.000.

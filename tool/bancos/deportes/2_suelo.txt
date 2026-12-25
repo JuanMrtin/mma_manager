@@ -100,6 +100,20 @@ Mariposa de {0}: gancho, cabeza y {1} para el otro lado. | Butterfly from {0}: h
 # ver.la montada
 {0} monta y sube las rodillas hasta las axilas. | {0} mounts and walks his knees up to the armpits. | {0} monta e sobe os joelhos até as axilas.
 {0} pasa una pierna por encima como quien salta una valla. Montada. | {0} swings a leg over like hopping a fence. Mount. | {0} passa uma perna por cima como quem pula uma cerca. Montada.
+# esq.respira
+Respira. Por la nariz. Vuelve a lo tuyo. | Breathe. Through the nose. Get back to your game. | Respira. Pelo nariz. Volta para o seu jogo.
+Tranquilo, recupera. Ahora, con cabeza. | Easy, recover. Now use your head. | Calma, recupera. Agora, com a cabeça.
+# esq.presion
+¡Ahora! ¡No le dejes respirar! | Now! Don't let him breathe! | Agora! Não deixa ele respirar!
+¡Vas por detrás! ¡Ve a buscarlo! | You're behind! Go and get it! | Você está atrás! Vai buscar!
+¡No esperes más! ¡Todo lo que tengas! | Stop waiting! Everything you've got! | Não espera mais! Tudo o que você tem!
+# esq.cuidado
+Sin regalar nada. Que arriesgue él. | Give him nothing. Let him take the risks. | Não entrega nada. Que ele se arrisque.
+Cabeza fría. Ni un error. | Cool head. Not one mistake. | Cabeça fria. Nenhum erro.
+Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está na frente. Não complica.
+# esq.ajuste
+No le des la posición. Primero las manos. | Don't give him the position. Hands first. | Não dá a posição. Primeiro as mãos.
+Cuando avanza, deja un brazo suelto. Míralo. | When he moves up, he leaves an arm loose. Watch it. | Quando ele avança, deixa um braço solto. Olha.
 
 ## soloSumision
 # salir
@@ -173,7 +187,20 @@ Kimura de {0}. Le lleva la mano a la espalda y {1} se rinde de palabra. | Kimura
 # una guillotina
 {0} encuentra el cuello en el cambio y cierra sin guardia ni nada. Palmada. | {0} finds the neck in the scramble and finishes with no guard at all. Tap. | {0} acha o pescoço na troca e fecha sem guarda nem nada. Batida.
 Codo alto, muñeca dentro. {1} aguanta por orgullo dos segundos más. | High elbow, wrist in. {1} hangs on two more seconds out of pride. | Cotovelo alto, punho dentro. {1} aguenta por orgulho mais dois segundos.
-
+# esq.respira
+Respira. Por la nariz. Vuelve a lo tuyo. | Breathe. Through the nose. Get back to your game. | Respira. Pelo nariz. Volta para o seu jogo.
+Tranquilo, recupera. Ahora, con cabeza. | Easy, recover. Now use your head. | Calma, recupera. Agora, com a cabeça.
+# esq.presion
+¡Ahora! ¡No le dejes respirar! | Now! Don't let him breathe! | Agora! Não deixa ele respirar!
+¡Vas por detrás! ¡Ve a buscarlo! | You're behind! Go and get it! | Você está atrás! Vai buscar!
+¡No esperes más! ¡Todo lo que tengas! | Stop waiting! Everything you've got! | Não espera mais! Tudo o que você tem!
+# esq.cuidado
+Sin regalar nada. Que arriesgue él. | Give him nothing. Let him take the risks. | Não entrega nada. Que ele se arrisque.
+Cabeza fría. Ni un error. | Cool head. Not one mistake. | Cabeça fria. Nenhum erro.
+Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está na frente. Não complica.
+# esq.ajuste
+No le des la posición. Primero las manos. | Don't give him the position. Hands first. | Não dá a posição. Primeiro as mãos.
+Cuando avanza, deja un brazo suelto. Míralo. | When he moves up, he leaves an arm loose. Watch it. | Quando ele avança, deixa um braço solto. Olha.
 ## combateDeSuelo
 # salir
 Salir al tapiz | Step onto the mat | Entrar no tapete
@@ -242,3 +269,17 @@ Palma, palma y pase. {1} se tapaba la cara. | Palm, palm and pass. {1} was cover
 # una estrangulación
 {1} sube las manos por las palmas y {0} mete el brazo por debajo. Palmada, esta de rendirse. | {1} raises his hands against the palms and {0} slides the arm underneath. A tap, this one to quit. | {1} sobe as mãos por causa das palmas e {0} enfia o braço por baixo. Batida, esta de desistir.
 Triángulo de {0} desde abajo. {1} le pega dos veces y luego toca. | Triangle by {0} from the bottom. {1} slaps him twice and then taps. | Triângulo de {0} por baixo. {1} bate duas vezes e depois desiste.
+# esq.respira
+Respira. Por la nariz. Vuelve a lo tuyo. | Breathe. Through the nose. Get back to your game. | Respira. Pelo nariz. Volta para o seu jogo.
+Tranquilo, recupera. Ahora, con cabeza. | Easy, recover. Now use your head. | Calma, recupera. Agora, com a cabeça.
+# esq.presion
+¡Ahora! ¡No le dejes respirar! | Now! Don't let him breathe! | Agora! Não deixa ele respirar!
+¡Vas por detrás! ¡Ve a buscarlo! | You're behind! Go and get it! | Você está atrás! Vai buscar!
+¡No esperes más! ¡Todo lo que tengas! | Stop waiting! Everything you've got! | Não espera mais! Tudo o que você tem!
+# esq.cuidado
+Sin regalar nada. Que arriesgue él. | Give him nothing. Let him take the risks. | Não entrega nada. Que ele se arrisque.
+Cabeza fría. Ni un error. | Cool head. Not one mistake. | Cabeça fria. Nenhum erro.
+Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está na frente. Não complica.
+# esq.ajuste
+No le des la posición. Primero las manos. | Don't give him the position. Hands first. | Não dá a posição. Primeiro as mãos.
+Cuando avanza, deja un brazo suelto. Míralo. | When he moves up, he leaves an arm loose. Watch it. | Quando ele avança, deixa um braço solto. Olha.

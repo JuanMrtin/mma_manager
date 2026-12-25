@@ -24,6 +24,7 @@ import 'traduccion/traducir.dart';
 import 'tu_casa.dart';
 import 'vitrina_screen.dart' show CabeceraDeHistoria, fechaDe, duracionDe;
 import 'widgets/aviso_movil.dart';
+import 'widgets/desplazar.dart';
 import 'widgets/imagenes_apps.dart';
 import 'permisos.dart';
 import 'vivir_del_deporte.dart';
@@ -79,6 +80,9 @@ class _DeportesScreenState extends State<DeportesScreen> {
   late Deporte _d;
   late int _cat;
   String _org = '';
+
+  /// Se ha tocado «La jaula» en la lista de deportes.
+  bool _verJaula = false;
 
   /// Peleas tú o pelea quien entrenas: sin eso, solo se mira.
   bool get _compite => !m.isRetired || m.entrenando;
@@ -218,15 +222,24 @@ class _DeportesScreenState extends State<DeportesScreen> {
         if (_compite && puede && f.total > 0 && f.dejado == 0 && m.haySeleccion(f.deporte)) PanelDeLaSeleccion(m: m, d: f.deporte),
       ],
       if (coste > 0) _nota('Entre todos los maestros, ${enDolares(coste)} al mes.', color: AppColors.muted),
-      if (puede && l.length < Deporte.values.length)
+      if ((puede && l.length < Deporte.values.length) || (m.viveDeOtroDeporte && _compite))
         PanelCard(etiqueta: 'Empezar con otro', icono: Icons.add, children: [
+          if (m.viveDeOtroDeporte && _compite) ...[
+            Padding(padding: const EdgeInsets.only(bottom: 4), child: Tx('MMA', style: AppTheme.label(size: 12, color: AppColors.gold))),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: ChipCinta('La jaula', key: const Key('empezar_jaula'), elegida: _verJaula, icono: m.trabaParaDejarTuDeporte == null ? Icons.sports_mma : Icons.lock_outline,
+                  onTap: () => setState(() => _verJaula = !_verJaula)),
+            ),
+            const SizedBox(height: 6),
+          ],
           _nota(m.viveDeOtroDeporte ? 'Cada tarde que le das a otro deporte se la quitas al tuyo.' : 'Cada tarde que le das a esto se la quitas a la jaula. Se aprende despacio y casi nada de lo que aprendas te sirve allí.', arriba: 0),
           const SizedBox(height: 8),
           for (final f in Familia.values)
             if ([
               for (final d in f.deportes)
                 if (!l.any((x) => x.deporte == d) && d != Deporte.universitaria && m.currentFighter.age >= edadMinimaEn(d)) d,
-            ] case final List<Deporte> hay when hay.isNotEmpty) ...[
+            ] case final List<Deporte> hay when puede && hay.isNotEmpty) ...[
               Padding(padding: const EdgeInsets.only(top: 6, bottom: 4), child: Tx(f.titulo, style: AppTheme.label(size: 12, color: AppColors.gold))),
               Wrap(spacing: 6, runSpacing: 6, children: [
                 for (final d in hay)
@@ -234,6 +247,8 @@ class _DeportesScreenState extends State<DeportesScreen> {
               ]),
             ],
         ]),
+      if (_verJaula && m.viveDeOtroDeporte && _compite)
+        AlAparecer(child: TarjetaDeLaJaula(m: m, alPreguntar: _seguro, alCambiar: () => setState(() => widget.alCambiar?.call()))),
     ];
   }
 

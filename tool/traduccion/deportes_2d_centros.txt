@@ -1,0 +1,33 @@
+# Prepelea y pospelea de los torneos.
+
+ES: Favoritos
+EN: Favourites
+PT: Favoritos
+
+ES: Los que mandan en tu peso
+EN: Who rules your weight
+PT: Quem manda no seu peso
+
+ES: Aquí no hay clasificación: en el cuadro te puede tocar cualquiera.
+EN: There are no rankings here: you can draw anyone.
+PT: Aqui não há ranking: no chaveamento pode cair qualquer um.
+
+ES: PUNTOS
+EN: POINTS
+PT: PONTOS
+
+ES: ACCIONES
+EN: ACTIONS
+PT: AÇÕES
+
+ES: FALTAS
+EN: FOULS
+PT: FALTAS
+
+ES: Se acabó antes de cerrar el primer asalto.
+EN: It ended before the first round was over.
+PT: Acabou antes do fim do primeiro round.
+
+ES: Juez {0}
+EN: Judge {0}
+PT: Juiz {0}

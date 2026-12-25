@@ -1,0 +1,13 @@
+# La pospelea de los deportes de ring.
+
+ES: LANZADOS
+EN: THROWN
+PT: LANÇADOS
+
+ES: LIMPIOS
+EN: CLEAN
+PT: LIMPOS
+
+ES: CAÍDAS
+EN: KNOCKDOWNS
+PT: QUEDAS

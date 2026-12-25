@@ -1,0 +1,442 @@
+// El combate en 2D: coge las líneas nuevas del relato, las convierte en
+// movimientos y los enseña. Cada línea se da por vista cuando empieza lo suyo,
+// así el texto y el dibujo van a la vez.
+part of 'escena.dart';
+
+/// El botón de «Siguiente» también salta lo que se está viendo.
+abstract interface class SaltaElTramo {
+  void saltar();
+}
+
+/// El nombre de la marca no se toca; esto es lo que se ve de cada combate.
+class Combate2D extends StatefulWidget {
+  const Combate2D({
+    super.key,
+    required this.deporte,
+    required this.lances,
+    required this.yo,
+    required this.rival,
+    required this.alVer,
+    this.velocidad = 1,
+  });
+
+  final Deporte deporte;
+
+  /// Todo el relato hasta ahora; se anima lo que aún no se ha visto.
+  final List<Lance> lances;
+  final String yo, rival;
+
+  /// Cuántas líneas del relato se pueden enseñar ya.
+  final ValueChanged<int> alVer;
+  final double velocidad;
+
+  @override
+  State<Combate2D> createState() => _Combate2DState();
+}
+
+/// Cómo están al acabar un tramo, para empezar el siguiente desde ahí.
+class _Seguimos {
+  _Sitio sitio = _Sitio.pie;
+  int arriba = 0;
+  FightState posSuelo = FightState.groundGuard;
+}
+
+const int _kMsDeSalida = 250, _kMsEntre = 160, _kMsDeCola = 500;
+
+class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMixin implements SaltaElTramo {
+  static const int _msPorFotograma = 32;
+
+  late final Ticker _reloj = createTicker(_tic);
+  final ValueNotifier<int> _ms = ValueNotifier(0);
+  final _Seguimos _estado = _Seguimos();
+  _Coreografia? _coreo;
+  _Movimiento? _mov;
+  late _Aspecto _a, _b;
+  List<Suceso> _sucesos = const [];
+  int _animados = 0, _contados = 0;
+  double _tAntes = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _lugarDelOnline = Estilo2D.lugarDe(widget.deporte);
+    _a = _Aspecto.de(widget.yo, _esquinaRoja);
+    _b = _Aspecto.de(widget.rival, _esquinaAzul, distintoDe: _a);
+    _vestir(_a, widget.deporte, _esquinaRoja, azul: false);
+    _vestir(_b, widget.deporte, _esquinaAzul, azul: true);
+    _preparar();
+    _Texturas.cargar().then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void didUpdateWidget(Combate2D antes) {
+    super.didUpdateWidget(antes);
+    if (widget.lances.length != _animados) _preparar();
+  }
+
+  /// Los movimientos de las líneas que faltan.
+  List<Suceso> _deLosLances(int desde) {
+    final Estilo2D estilo = Estilo2D.de(widget.deporte);
+    final List<Suceso> l = [];
+    int ms = _kMsDeSalida;
+    bool finDibujado = false;
+    void pon(Suceso s) {
+      l.add(s);
+      ms = s.fin + _kMsEntre;
+    }
+
+    // El combate empieza saludándose.
+    if (desde == 0 && widget.lances.isNotEmpty) pon(Suceso(ms, 0, Accion.saludo, lance: 0));
+
+    for (int i = desde; i < widget.lances.length; i++) {
+      final Lance x = widget.lances[i];
+      final int q = x.lado < 0 ? 1 : 0;
+      final Random azar = Random(Object.hash(i, x.texto.length, widget.rival));
+      if (x.tecnica.isNotEmpty) {
+        final d = dibujoDe(x.tecnica);
+        final bool fin = x.tipo == TipoDeLance.final_;
+        if (d.accion == Accion.finDeLaPelea) {
+          pon(Suceso(ms, q, Accion.directo, lance: i));
+          pon(Suceso(ms, q, Accion.finDeLaPelea, lance: i));
+          finDibujado = true;
+          continue;
+        }
+        // Una llave, un golpe desde arriba o un pase, ya en el suelo.
+        if ((d.accion == Accion.golpeEnElSuelo || d.accion == Accion.pase) && _estado.sitio != _Sitio.suelo) {
+          pon(Suceso(ms, q, Accion.alSuelo, posicion: FightState.groundGuard, lance: i));
+          _estado
+            ..sitio = _Sitio.suelo
+            ..arriba = q
+            ..posSuelo = FightState.groundGuard;
+        }
+        // Para pegar desde arriba hay que estar arriba: si está debajo, primero raspa.
+        if (d.accion == Accion.golpeEnElSuelo && _estado.arriba != q) {
+          pon(Suceso(ms, q, Accion.raspado, posicion: FightState.groundGuard, lance: i));
+          _estado
+            ..arriba = q
+            ..posSuelo = FightState.groundGuard;
+        }
+        // Dónde se está ya, contando con lo que se acaba de hacer.
+        final FightState en = d.acabaEn ?? (_estado.sitio == _Sitio.suelo ? _estado.posSuelo : FightState.standing);
+        // Invertir o escaparse es cosa del que está debajo: si no hay nadie
+        // en el suelo, primero el otro lo tumba.
+        if (d.accion == Accion.raspado && (d.variante == 1 || d.variante == 2) && _estado.sitio != _Sitio.suelo) {
+          pon(Suceso(ms, 1 - q, Accion.alSuelo, posicion: FightState.groundBack, lance: i));
+          _estado
+            ..sitio = _Sitio.suelo
+            ..arriba = 1 - q
+            ..posSuelo = FightState.groundBack;
+        }
+        // Las combinaciones y las palmas son varios golpes seguidos.
+        final List<Accion> antes = d.accion == Accion.gancho
+            ? switch (d.variante) {
+                2 => const [Accion.jab, Accion.directo],
+                7 => const [Accion.jab, Accion.directo, Accion.uppercut],
+                8 => const [Accion.directo, Accion.rodilla],
+                _ => const [],
+              }
+            : d.accion == Accion.golpeEnElSuelo && d.variante == 6
+                ? const [Accion.golpeEnElSuelo, Accion.golpeEnElSuelo, Accion.golpeEnElSuelo]
+                : const [];
+        for (final a in antes) {
+          pon(Suceso(ms, q, a, posicion: en, lance: i));
+        }
+        pon(Suceso(ms, q, d.accion, zona: d.zona, variante: antes.isEmpty ? d.variante : null, posicion: en, lance: i));
+        if (d.accion == Accion.raspado && d.variante == 2) {
+          _estado.sitio = _Sitio.pie;
+        }
+        if (d.acabaEn != null) {
+          _estado
+            ..sitio = _Sitio.suelo
+            ..arriba = q
+            ..posSuelo = d.acabaEn!;
+        } else if (d.accion == Accion.caida || d.accion == Accion.empujonFuera) {
+          _estado.sitio = _Sitio.pie;
+        }
+        if (fin) {
+          pon(Suceso(ms, q, Accion.celebracion, lance: i));
+          finDibujado = true;
+        }
+        continue;
+      }
+      switch (x.tipo) {
+        case TipoDeLance.final_:
+          if (finDibujado) {
+            continue;
+          }
+          pon(Suceso(ms, q, Accion.celebracion, lance: i));
+          finDibujado = true;
+        case TipoDeLance.falta:
+          pon(Suceso(ms, q, Accion.amonestacion, lance: i));
+        case TipoDeLance.reloj:
+          if (_estado.sitio != _Sitio.pie) {
+            pon(Suceso(ms, q, Accion.levantarse, lance: i));
+            _estado.sitio = _Sitio.pie;
+          } else {
+            pon(Suceso(ms, q, Accion.separacion, lance: i));
+          }
+        case TipoDeLance.tanteo || TipoDeLance.marca || TipoDeLance.ambiente:
+          final int quien = x.lado == 0 ? azar.nextInt(2) : q;
+          if (_estado.sitio == _Sitio.suelo) {
+            if (x.tipo == TipoDeLance.tanteo && azar.nextInt(3) == 0) {
+              pon(Suceso(ms, quien, Accion.levantarse, lance: i));
+              _estado.sitio = _Sitio.pie;
+            } else {
+              pon(Suceso(ms, quien, Accion.separacion, posicion: _estado.posSuelo, lance: i));
+            }
+          } else if (x.tipo == TipoDeLance.ambiente) {
+            pon(Suceso(ms, quien, Accion.separacion, lance: i));
+          } else if (estilo.agarra) {
+            pon(Suceso(ms, quien, azar.nextBool() ? Accion.derriboParado : Accion.clinch, lance: i));
+            if (l.last.accion == Accion.clinch) pon(Suceso(ms, quien, Accion.separacion, lance: i));
+          } else {
+            final List<Accion> prueba = switch (estilo) {
+              Estilo2D.boxeo => const [Accion.jab, Accion.directo, Accion.gancho, Accion.uppercut],
+              Estilo2D.taekwondo => const [Accion.patadaCuerpo, Accion.patadaAlta, Accion.patadaCuerpo],
+              Estilo2D.karate => const [Accion.directo, Accion.patadaCuerpo, Accion.patadaAlta],
+              _ => const [Accion.jab, Accion.directo, Accion.patadaBaja, Accion.patadaCuerpo, Accion.rodilla],
+            };
+            // Lo que no entra: lo tapa o lo esquiva.
+            for (int k = 0; k < 2; k++) {
+              pon(Suceso(ms, quien, prueba[azar.nextInt(prueba.length)],
+                  zona: Zona.values[azar.nextInt(2)], acierta: false, lance: i));
+            }
+          }
+      }
+    }
+    return l;
+  }
+
+  void _preparar() {
+    _reloj.stop();
+    final int desde = min(_animados, widget.lances.length);
+    final _Sitio sitio = _estado.sitio;
+    final int arriba = _estado.arriba;
+    final FightState pos = _estado.posSuelo;
+    final List<Suceso> sucesos = _deLosLances(desde);
+    _animados = widget.lances.length;
+    int total = _kMsDeSalida;
+    for (final s in sucesos) {
+      total = max(total, s.fin);
+    }
+    total += _kMsDeCola;
+    final _Montador m = _Montador(total, Estilo2D.de(widget.deporte))
+      ..sitio = sitio
+      ..arriba = arriba
+      ..posSuelo = pos
+      ..arbitro = _arbitroFuera;
+    m.clave(0, m.neutro());
+    m.plano(0);
+    double libre = 0;
+    for (int i = 0; i < sucesos.length; i++) {
+      final Suceso s = sucesos[i];
+      m.bregar(libre, s.ms.toDouble());
+      libre = s.fin.toDouble();
+      final bool porSumision = i > 0 && sucesos[i - 1].accion == Accion.intentoDeSumision;
+      if (s.accion == Accion.finDeLaPelea && porSumision) {
+        m.accion(Suceso(s.ms, s.quien, Accion.celebracion), false, i);
+      } else {
+        m.accion(s, false, i);
+      }
+    }
+    m.clave(total, m.neutro());
+    m.planos.sort((a, b) => a.t.compareTo(b.t));
+    m.apuro.sort((a, b) => a.$1.compareTo(b.$1));
+    final _Coreografia c = _Coreografia(
+      _Guion(
+        ms: total,
+        claves: m.claves,
+        golpes: m.golpes,
+        planos: m.planos,
+        sonidos: m.sonidos,
+        foto: 0.5,
+        tRotulo: 2,
+        rotulo: '',
+        apuro: m.apuro,
+        masAgarres: m.agarres,
+        losDosPegan: true,
+      ),
+      m.apretones,
+    );
+    _sucesos = sucesos;
+    _coreo = c;
+    _mov = _Movimiento(c.guion);
+    _tAntes = 0;
+    _ms.value = 0;
+    _reloj.start();
+  }
+
+  void _contar(int n) {
+    if (n <= _contados) return;
+    _contados = n;
+    // Fuera del fotograma: quien escucha repinta.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.alVer(n);
+    });
+    WidgetsBinding.instance.scheduleFrame();
+  }
+
+  /// Tocar el dibujo: se salta lo que queda del tramo.
+  @override
+  void saltar() {
+    final _Coreografia? c = _coreo;
+    if (c == null || !_reloj.isActive) return;
+    _reloj.stop();
+    _ms.value = c.guion.ms;
+    _contar(_animados);
+  }
+
+  void _tic(Duration pasado) {
+    final _Coreografia c = _coreo!;
+    final double deprisa = MediaQuery.disableAnimationsOf(context) ? 1000 : widget.velocidad;
+    final int ms = min(c.guion.ms, (pasado.inMicroseconds * deprisa / 1000).round());
+    if (ms - _ms.value < _msPorFotograma && ms < c.guion.ms) return;
+    _ms.value = ms;
+    _sonar(c.guion, ms / c.guion.ms);
+    final int delGuion = (c.guion.tDe(ms / c.guion.ms) * c.guion.ms).round();
+    for (final s in _sucesos) {
+      if (s.lance >= 0 && s.ms <= delGuion) _contar(s.lance + 1);
+    }
+    if (ms >= c.guion.ms) {
+      _reloj.stop();
+      _contar(_animados);
+    }
+  }
+
+  void _sonar(_Guion g, double real) {
+    final double t = g.tDe(real);
+    for (final s in g.sonidos) {
+      if (_tAntes < s.t && t >= s.t) sfx(s.sfx);
+    }
+    for (final golpe in g.golpes) {
+      if (_tAntes < golpe.t && t >= golpe.t) sfx(golpe.fuerza >= 0.8 ? Sfx.impact : Sfx.punch);
+    }
+    _tAntes = t;
+  }
+
+  @override
+  void dispose() {
+    _reloj.dispose();
+    _ms.dispose();
+    _Escena._soltarCabezas();
+    super.dispose();
+  }
+
+  _Fotograma _fotograma(double real) {
+    final _Guion g = _coreo!.guion;
+    final _Movimiento mov = _mov!;
+    final double t = g.tDe(real);
+    final double seg = real * g.ms / 1000;
+
+    (_Huesos, _Huesos) crudo(double tt) {
+      final (_Postura a, _Postura r, _) = mov.en(tt.clamp(0.0, 1.0));
+      return (_Huesos.de(a), _Huesos.de(r));
+    }
+
+    (_Huesos, _Huesos) pareja(double tt) {
+      final (_Huesos a, _Huesos r) = crudo(tt);
+      return g.tocar(tt.clamp(0.0, 1.0), a, r, crudo);
+    }
+
+    final (_, _, _Postura? arbitro) = mov.en(t);
+    final (_Huesos a, _Huesos b) = pareja(t);
+
+    final double apuro = g.apuroEn(t);
+    Offset? dondeAprieta;
+    double dueleA = 0, dueleB = 0;
+    for (final x in _coreo!.apretones) {
+      if (t < x.desde || t > x.hasta || apuro <= 0) continue;
+      final _Huesos recibe = x.quien == 0 ? b : a;
+      dondeAprieta = switch (x.junta) {
+        _Junta.cuello => Offset.lerp(recibe.cuello, recibe.cabeza, 0.3)!,
+        _Junta.codo => recibe.codoD,
+        _Junta.hombro => recibe.hombro,
+      };
+      if (x.quien == 0) {
+        dueleB = apuro;
+      } else {
+        dueleA = apuro;
+      }
+    }
+
+    final List<_Efecto> efectos = [];
+    double temblor = 0, fogonazo = 0;
+    for (int i = 0; i < g.golpes.length; i++) {
+      final _Golpe golpe = g.golpes[i];
+      final double edad = (t - golpe.t) * g.ms / 1000;
+      if (edad < 0 || edad > 0.6) continue;
+      final _Huesos quien = golpe.delActor ? pareja(golpe.t).$1 : pareja(golpe.t).$2;
+      final Offset p = golpe.suelo ? Offset(quien.cadera.dx, 0) : quien.parte(golpe.parte);
+      efectos.add(_Efecto(p, edad / 0.6, golpe.fuerza, golpe.suelo, i * 31, golpe.delActor ? 1 : -1));
+      if (!golpe.suelo && edad < 0.45) {
+        final double duele = golpe.fuerza * (1 - edad / 0.45) * 1.6;
+        if (golpe.delActor) {
+          dueleB = max(dueleB, duele);
+        } else {
+          dueleA = max(dueleA, duele);
+        }
+      }
+      if (edad < 0.35) temblor += golpe.fuerza * golpe.fuerza * 6 * (1 - edad / 0.35);
+      if (golpe.fuerza >= 1 && !golpe.suelo && edad < 0.12) fogonazo = max(fogonazo, 0.32 * (1 - edad / 0.12));
+    }
+    final (double zoom, Offset foco) = g.camara(t);
+    final _Clave k = g.cercanaEn(t);
+    return _Fotograma(
+      seg: seg,
+      lento: 0,
+      cortinilla: -1,
+      dueleActor: dueleA,
+      dueleReceptor: dueleB,
+      zoom: zoom,
+      foco: foco,
+      temblor: Offset(sin(seg * 93) * temblor, cos(seg * 71) * temblor * 0.7),
+      actor: a,
+      receptor: b,
+      arbitro: arbitro == null ? null : _Huesos.de(arbitro),
+      capas: g.capasEn(t),
+      atrasDelante: g.atrasDelante(t),
+      guantesEncima: [
+        for (final (bool delActor, _Parte mano) in g.guantesEncima(t))
+          if (mano != _Parte.manoT || !(delActor ? k.detrasA : k.detrasB)) (delActor, mano),
+      ],
+      soloHombro: false,
+      detrasA: k.detrasA,
+      detrasB: k.detrasB,
+      abrazo: k.abrazo,
+      rodea: k.rodea,
+      arcos: const [],
+      apuro: apuro,
+      dondeAprieta: dondeAprieta,
+      aspectoActor: _a,
+      aspectoReceptor: _b,
+      efectos: efectos,
+      fogonazo: fogonazo,
+      rayos: 0,
+      segRotulo: 0,
+      confeti: -1,
+      colorConfeti: AppTheme.skin.ink,
+      bullicio: (temblor / 6).clamp(0.0, 1.0),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Otra pantalla (el resumen de MMA) puede haber dejado otro sitio.
+    _lugarDelOnline = Estilo2D.lugarDe(widget.deporte);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: saltar,
+      child: ClipRect(
+        child: RepaintBoundary(
+          child: ValueListenableBuilder<int>(
+            valueListenable: _ms,
+            builder: (context, ms, _) =>
+                CustomPaint(size: Size.infinite, painter: _Escena(_fotograma(ms / _coreo!.guion.ms))),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -9032,6 +9032,46 @@ ES: {0} no suelta el brazo desde la caída. Lo estira y {1} da dos palmadas. Ipp
 EN: {0} never let go of the arm from the fall. He extends it and {1} taps twice. Ippon.
 PT: {0} não larga o braço desde a queda. Estica e {1} bate duas vezes. Ippon.
 
+ES: Respira. Por la nariz. Vuelve a lo tuyo.
+EN: Breathe. Through the nose. Get back to your game.
+PT: Respira. Pelo nariz. Volta para o seu jogo.
+
+ES: Tranquilo, recupera. Ahora, con cabeza.
+EN: Easy, recover. Now use your head.
+PT: Calma, recupera. Agora, com a cabeça.
+
+ES: ¡Ahora! ¡No le dejes respirar!
+EN: Now! Don't let him breathe!
+PT: Agora! Não deixa ele respirar!
+
+ES: ¡Vas por detrás! ¡Ve a buscarlo!
+EN: You're behind! Go and get it!
+PT: Você está atrás! Vai buscar!
+
+ES: ¡No esperes más! ¡Todo lo que tengas!
+EN: Stop waiting! Everything you've got!
+PT: Não espera mais! Tudo o que você tem!
+
+ES: Sin regalar nada. Que arriesgue él.
+EN: Give him nothing. Let him take the risks.
+PT: Não entrega nada. Que ele se arrisque.
+
+ES: Cabeza fría. Ni un error.
+EN: Cool head. Not one mistake.
+PT: Cabeça fria. Nenhum erro.
+
+ES: Vas por delante. No te compliques.
+EN: You're ahead. Keep it simple.
+PT: Você está na frente. Não complica.
+
+ES: Gánale el agarre antes de entrar. Ahí lo tienes.
+EN: Win the grip before you go in. It's there.
+PT: Ganha a pegada antes de entrar. Está ali.
+
+ES: Siempre entra por el mismo lado. Espérale ahí.
+EN: He always comes in from the same side. Wait for him there.
+PT: Ele sempre entra pelo mesmo lado. Espera ali.
+
 ES: Salir al tapiz
 EN: Step onto the mat
 PT: Entrar no tapete
@@ -9992,6 +10032,14 @@ ES: {0} pasa una pierna por encima como quien salta una valla. Montada.
 EN: {0} swings a leg over like hopping a fence. Mount.
 PT: {0} passa uma perna por cima como quem pula uma cerca. Montada.
 
+ES: No le des la posición. Primero las manos.
+EN: Don't give him the position. Hands first.
+PT: Não dá a posição. Primeiro as mãos.
+
+ES: Cuando avanza, deja un brazo suelto. Míralo.
+EN: When he moves up, he leaves an arm loose. Watch it.
+PT: Quando ele avança, deixa um braço solto. Olha.
+
 ES: Hay veinte minutos. Agua y a mover los tobillos en círculos.
 EN: Twenty minutes. Water, and ankle circles.
 PT: São vinte minutos. Água e girar os tornozelos em círculos.
@@ -10568,6 +10616,14 @@ ES: {0} aguanta el puente hasta que el cuello cede. Tocado de {1}.
 EN: {0} holds the bridge until his neck gives. Fall for {1}.
 PT: {0} aguenta a ponte até o pescoço ceder. Encostamento de {1}.
 
+ES: Baja más que él y gana la cabeza.
+EN: Get lower than him and win the head.
+PT: Fica mais baixo que ele e ganha a cabeça.
+
+ES: Se cansa con tus manos encima. No le sueltes.
+EN: He tires with your hands on him. Don't let go.
+PT: Ele cansa com as suas mãos em cima. Não solta.
+
 ES: Hay veinte minutos. Agua, la malla bajada hasta la cintura y alguien que te suelte el cuello.
 EN: Twenty minutes. Water, singlet down to the waist and someone to loosen your neck.
 PT: São vinte minutos. Água, malha até a cintura e alguém para soltar seu pescoço.
@@ -11139,6 +11195,14 @@ PT: {0} varre, {1} cai e o soco chega antes de ele perceber. Ippon.
 ES: Ashi-barai de {0} y remate en el suelo. Ippon.
 EN: Ashi-barai by {0} and the finish on the floor. Ippon.
 PT: Ashi-barai de {0} e finalização no chão. Ippon.
+
+ES: Siempre entra igual. Espérale y marca primero.
+EN: He comes in the same way every time. Wait and score first.
+PT: Ele entra sempre igual. Espera e marca primeiro.
+
+ES: Al salir baja la guardia. Ahí está.
+EN: He drops his guard on the way out. There it is.
+PT: Na saída ele baixa a guarda. Está ali.
 
 ES: Salir al área
 EN: Step into the area
@@ -11715,6 +11779,14 @@ PT: {0} levanta no nove e o árbitro olha os olhos dele. Não segue. Vence {1}.
 ES: Gancho corto de {0}. {1} cae de rodillas y ahí se queda.
 EN: Short hook by {0}. {1} drops to his knees and stays there.
 PT: Gancho curto de {0}. {1} cai de joelhos e ali fica.
+
+ES: Baja las manos cuando sale. Ahí está.
+EN: He drops his hands on the way out. There it is.
+PT: Ele baixa as mãos na saída. Está ali.
+
+ES: Tira siempre lo mismo para entrar. Cuéntalo y responde.
+EN: He opens the same way every time. Count it and answer.
+PT: Ele entra sempre com o mesmo. Conta e responde.
 
 ES: Hay veinte minutos. Agua, aceite en las piernas y las espinilleras a secar.
 EN: Twenty minutes. Water, liniment on the legs and shin guards out to dry.

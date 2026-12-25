@@ -142,7 +142,17 @@ void main() {
         _jugar(m, 12);
         final nuevos = m.mundo.where((f) => f.creado && f.wins + f.losses == 0 && !estaban.contains(f) && !deportistas.contains(f.name));
         expect(nuevos, isNotEmpty);
-        expect([for (final f in nuevos) if (ocupados.contains(f.name)) f.name], isEmpty, reason: 'año $ano');
+        // Un nombre que solo salía en el historial de alguien que ya no está
+        // vuelve a quedar libre a lo largo del año: cuenta el que aún se lee.
+        final Set<String> siguen = {
+          for (final f in m.mundo) for (final h in f.history) h.opponentName,
+          for (final h in m.currentFighter.history) h.opponentName,
+          for (final x in m.archivo.fichas.values) x.nombre,
+          for (final l in m.leyendasRetiradas) l.nombre,
+          for (final e in m.reserva) e.f.name,
+          ...m.rivals,
+        };
+        expect([for (final f in nuevos) if (ocupados.contains(f.name) && siguen.contains(f.name)) f.name], isEmpty, reason: 'año $ano');
         // Y mientras un palmarés nombre a alguien, nadie más se llama igual.
         final Map<String, int> campeones = {
           for (final l in m.losDeportes.mundo.linaje.values) for (final x in l) if (x.id > 0) x.nombre: x.id,

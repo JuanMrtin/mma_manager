@@ -1541,8 +1541,9 @@ class _Esquina extends StatelessWidget {
   final Color tinta;
   final bool derecha;
   final double grande;
+  final String? chapa;
 
-  const _Esquina({required this.f, required this.tinta, required this.derecha, required this.grande});
+  const _Esquina({required this.f, required this.tinta, required this.derecha, required this.grande, this.chapa});
 
   @override
   Widget build(BuildContext context) {
@@ -1575,7 +1576,9 @@ class _Esquina extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
           decoration: ShapeDecoration(color: Marca.tinta.withValues(alpha: 0.62), shape: const CintaBorder(caida: 6)),
-          child: Tx('${f.pais.isEmpty ? '' : '${codigoDePais(f.pais)}  '}${f.wins}-${f.losses}-${f.draws}',
+          child: Tx(chapa ?? '${f.pais.isEmpty ? '' : '${codigoDePais(f.pais)}  '}${f.wins}-${f.losses}-${f.draws}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: AppTheme.stat(size: grande * 0.58, color: Colors.white)),
         ),
       ],
@@ -1610,7 +1613,11 @@ class FightPoster extends StatelessWidget {
   final double grande;
   final Widget? trailing;
 
+  /// En vez del récord del otro, cuando aún no hay otro (un sorteo).
+  final String? chapaDelRival;
+
   const FightPoster({
+    this.chapaDelRival,
     super.key,
     required this.tu,
     required this.rival,
@@ -1674,7 +1681,7 @@ class FightPoster extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 6),
                     child: _InsigniaVs(lado: (grande * 2.1).clamp(40, 60)),
                   ),
-                  Expanded(child: _Esquina(f: rival, tinta: _tinta(derecha), derecha: true, grande: grande)),
+                  Expanded(child: _Esquina(f: rival, tinta: _tinta(derecha), derecha: true, grande: grande, chapa: chapaDelRival)),
                 ]),
               ),
             ]),

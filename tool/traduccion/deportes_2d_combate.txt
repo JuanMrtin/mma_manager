@@ -1,0 +1,69 @@
+# La pantalla de combate de los tapices, igual que la de la jaula.
+
+ES: NIVEL
+EN: LEVEL
+PT: NÍVEL
+
+ES: FONDO
+EN: STAMINA
+PT: FÔLEGO
+
+ES: ASALTOS
+EN: ROUNDS
+PT: ROUNDS
+
+ES: JUECES
+EN: JUDGES
+PT: JUÍZES
+
+ES: ¿ABANDONAR?
+EN: QUIT THE BOUT?
+PT: ABANDONAR?
+
+ES: Paras el combate. Cuenta como derrota en tu récord.
+EN: You stop the bout. It counts as a loss on your record.
+PT: Você para a luta. Conta como derrota no seu cartel.
+
+ES: Abandonar
+EN: Quit
+PT: Abandonar
+
+ES: ATACAR
+EN: ATTACK
+PT: ATACAR
+
+ES: ESPERAR
+EN: WAIT
+PT: ESPERAR
+
+ES: GUARDAR
+EN: PROTECT
+PT: SEGURAR
+
+ES: FINAL
+EN: FINAL
+PT: FINAL
+
+ES: AUTO
+EN: AUTO
+PT: AUTO
+
+ES: {0} no sigue. Se acabó.
+EN: {0} cannot go on. It is over.
+PT: {0} não continua. Acabou.
+
+ES: Al tapiz
+EN: To the mat
+PT: Para o tatame
+
+ES: Sorteo
+EN: Draw
+PT: Sorteio
+
+ES: Sin rival aún
+EN: No opponent yet
+PT: Sem rival ainda
+
+ES: El combate es hoy.
+EN: The bout is today.
+PT: A luta é hoje.

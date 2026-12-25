@@ -127,6 +127,24 @@ const Map<String, List<String>> kBancoDeportes = {
     'Juji-gatame de {0}. {1} junta las manos hasta que no puede. Palmea. Ippon.',
     '{0} no suelta el brazo desde la caída. Lo estira y {1} da dos palmadas. Ippon.',
   ],
+  'judo|esq.respira': [
+    'Respira. Por la nariz. Vuelve a lo tuyo.',
+    'Tranquilo, recupera. Ahora, con cabeza.',
+  ],
+  'judo|esq.presion': [
+    '¡Ahora! ¡No le dejes respirar!',
+    '¡Vas por detrás! ¡Ve a buscarlo!',
+    '¡No esperes más! ¡Todo lo que tengas!',
+  ],
+  'judo|esq.cuidado': [
+    'Sin regalar nada. Que arriesgue él.',
+    'Cabeza fría. Ni un error.',
+    'Vas por delante. No te compliques.',
+  ],
+  'judo|esq.ajuste': [
+    'Gánale el agarre antes de entrar. Ahí lo tienes.',
+    'Siempre entra por el mismo lado. Espérale ahí.',
+  ],
   'sambo|salir': [
     'Salir al tapiz',
   ],
@@ -232,6 +250,24 @@ const Map<String, List<String>> kBancoDeportes = {
   'sambo|una proyección perfecta, sin caer con él': [
     '{0} lo lanza y se queda de pie mirándolo. Victoria total.',
     '{0} cae de espaldas. {1} no ha doblado ni una rodilla. Victoria total.',
+  ],
+  'sambo|esq.respira': [
+    'Respira. Por la nariz. Vuelve a lo tuyo.',
+    'Tranquilo, recupera. Ahora, con cabeza.',
+  ],
+  'sambo|esq.presion': [
+    '¡Ahora! ¡No le dejes respirar!',
+    '¡Vas por detrás! ¡Ve a buscarlo!',
+    '¡No esperes más! ¡Todo lo que tengas!',
+  ],
+  'sambo|esq.cuidado': [
+    'Sin regalar nada. Que arriesgue él.',
+    'Cabeza fría. Ni un error.',
+    'Vas por delante. No te compliques.',
+  ],
+  'sambo|esq.ajuste': [
+    'Gánale el agarre antes de entrar. Ahí lo tienes.',
+    'Siempre entra por el mismo lado. Espérale ahí.',
   ],
   'combatSambo|salir': [
     'Salir al tapiz',
@@ -346,6 +382,24 @@ const Map<String, List<String>> kBancoDeportes = {
   'combatSambo|una estrangulación': [
     '{0} cruza la solapa por debajo del casco y aprieta. {1} palmea.',
     '{0} le coge la espalda y cierra el brazo. Dos palmadas de {1}.',
+  ],
+  'combatSambo|esq.respira': [
+    'Respira. Por la nariz. Vuelve a lo tuyo.',
+    'Tranquilo, recupera. Ahora, con cabeza.',
+  ],
+  'combatSambo|esq.presion': [
+    '¡Ahora! ¡No le dejes respirar!',
+    '¡Vas por detrás! ¡Ve a buscarlo!',
+    '¡No esperes más! ¡Todo lo que tengas!',
+  ],
+  'combatSambo|esq.cuidado': [
+    'Sin regalar nada. Que arriesgue él.',
+    'Cabeza fría. Ni un error.',
+    'Vas por delante. No te compliques.',
+  ],
+  'combatSambo|esq.ajuste': [
+    'Gánale el agarre antes de entrar. Ahí lo tienes.',
+    'Siempre entra por el mismo lado. Espérale ahí.',
   ],
   'jiujitsu|salir': [
     'Salir al tatami',
@@ -462,6 +516,24 @@ const Map<String, List<String>> kBancoDeportes = {
   'jiujitsu|una llave de brazo': [
     '{0} gira la cadera y se queda con el brazo. {1} palmea antes de que lo estire.',
     'Desde la guardia, {0} pasa la pierna por delante de la cara. Brazo recto. Se acabó.',
+  ],
+  'jiujitsu|esq.respira': [
+    'Respira. Por la nariz. Vuelve a lo tuyo.',
+    'Tranquilo, recupera. Ahora, con cabeza.',
+  ],
+  'jiujitsu|esq.presion': [
+    '¡Ahora! ¡No le dejes respirar!',
+    '¡Vas por detrás! ¡Ve a buscarlo!',
+    '¡No esperes más! ¡Todo lo que tengas!',
+  ],
+  'jiujitsu|esq.cuidado': [
+    'Sin regalar nada. Que arriesgue él.',
+    'Cabeza fría. Ni un error.',
+    'Vas por delante. No te compliques.',
+  ],
+  'jiujitsu|esq.ajuste': [
+    'Gánale el agarre antes de entrar. Ahí lo tienes.',
+    'Siempre entra por el mismo lado. Espérale ahí.',
   ],
   'sinGi|salir': [
     'Salir al tapiz',
@@ -594,6 +666,24 @@ const Map<String, List<String>> kBancoDeportes = {
     '{0} monta y sube las rodillas hasta las axilas.',
     '{0} pasa una pierna por encima como quien salta una valla. Montada.',
   ],
+  'sinGi|esq.respira': [
+    'Respira. Por la nariz. Vuelve a lo tuyo.',
+    'Tranquilo, recupera. Ahora, con cabeza.',
+  ],
+  'sinGi|esq.presion': [
+    '¡Ahora! ¡No le dejes respirar!',
+    '¡Vas por detrás! ¡Ve a buscarlo!',
+    '¡No esperes más! ¡Todo lo que tengas!',
+  ],
+  'sinGi|esq.cuidado': [
+    'Sin regalar nada. Que arriesgue él.',
+    'Cabeza fría. Ni un error.',
+    'Vas por delante. No te compliques.',
+  ],
+  'sinGi|esq.ajuste': [
+    'No le des la posición. Primero las manos.',
+    'Cuando avanza, deja un brazo suelto. Míralo.',
+  ],
   'soloSumision|salir': [
     'Salir al tapiz',
   ],
@@ -687,6 +777,24 @@ const Map<String, List<String>> kBancoDeportes = {
     '{0} encuentra el cuello en el cambio y cierra sin guardia ni nada. Palmada.',
     'Codo alto, muñeca dentro. {0} aguanta por orgullo dos segundos más.',
   ],
+  'soloSumision|esq.respira': [
+    'Respira. Por la nariz. Vuelve a lo tuyo.',
+    'Tranquilo, recupera. Ahora, con cabeza.',
+  ],
+  'soloSumision|esq.presion': [
+    '¡Ahora! ¡No le dejes respirar!',
+    '¡Vas por detrás! ¡Ve a buscarlo!',
+    '¡No esperes más! ¡Todo lo que tengas!',
+  ],
+  'soloSumision|esq.cuidado': [
+    'Sin regalar nada. Que arriesgue él.',
+    'Cabeza fría. Ni un error.',
+    'Vas por delante. No te compliques.',
+  ],
+  'soloSumision|esq.ajuste': [
+    'No le des la posición. Primero las manos.',
+    'Cuando avanza, deja un brazo suelto. Míralo.',
+  ],
   'combateDeSuelo|salir': [
     'Salir al tapiz',
   ],
@@ -774,6 +882,24 @@ const Map<String, List<String>> kBancoDeportes = {
   'combateDeSuelo|una estrangulación': [
     '{0} sube las manos por las palmas y {1} mete el brazo por debajo. Palmada, esta de rendirse.',
     'Triángulo de {0} desde abajo. {1} le pega dos veces y luego toca.',
+  ],
+  'combateDeSuelo|esq.respira': [
+    'Respira. Por la nariz. Vuelve a lo tuyo.',
+    'Tranquilo, recupera. Ahora, con cabeza.',
+  ],
+  'combateDeSuelo|esq.presion': [
+    '¡Ahora! ¡No le dejes respirar!',
+    '¡Vas por detrás! ¡Ve a buscarlo!',
+    '¡No esperes más! ¡Todo lo que tengas!',
+  ],
+  'combateDeSuelo|esq.cuidado': [
+    'Sin regalar nada. Que arriesgue él.',
+    'Cabeza fría. Ni un error.',
+    'Vas por delante. No te compliques.',
+  ],
+  'combateDeSuelo|esq.ajuste': [
+    'No le des la posición. Primero las manos.',
+    'Cuando avanza, deja un brazo suelto. Míralo.',
   ],
   'libre|salir': [
     'Salir al tapiz',
@@ -881,6 +1007,24 @@ const Map<String, List<String>> kBancoDeportes = {
     'Los dos hombros de {0} en el tapiz. El árbitro golpea con la mano. Tocado.',
     '{0} aguanta el puente hasta que el cuello cede. Tocado de {1}.',
   ],
+  'libre|esq.respira': [
+    'Respira. Por la nariz. Vuelve a lo tuyo.',
+    'Tranquilo, recupera. Ahora, con cabeza.',
+  ],
+  'libre|esq.presion': [
+    '¡Ahora! ¡No le dejes respirar!',
+    '¡Vas por detrás! ¡Ve a buscarlo!',
+    '¡No esperes más! ¡Todo lo que tengas!',
+  ],
+  'libre|esq.cuidado': [
+    'Sin regalar nada. Que arriesgue él.',
+    'Cabeza fría. Ni un error.',
+    'Vas por delante. No te compliques.',
+  ],
+  'libre|esq.ajuste': [
+    'Baja más que él y gana la cabeza.',
+    'Se cansa con tus manos encima. No le sueltes.',
+  ],
   'greco|salir': [
     'Salir al tapiz',
   ],
@@ -975,6 +1119,24 @@ const Map<String, List<String>> kBancoDeportes = {
   'greco|la espalda pegada al tapiz': [
     '{0} cae encima, pecho contra pecho, y los hombros de {1} no se levantan. Tocado.',
     'El árbitro mete la cara a ras de tapiz y golpea. Tocado de {0}.',
+  ],
+  'greco|esq.respira': [
+    'Respira. Por la nariz. Vuelve a lo tuyo.',
+    'Tranquilo, recupera. Ahora, con cabeza.',
+  ],
+  'greco|esq.presion': [
+    '¡Ahora! ¡No le dejes respirar!',
+    '¡Vas por detrás! ¡Ve a buscarlo!',
+    '¡No esperes más! ¡Todo lo que tengas!',
+  ],
+  'greco|esq.cuidado': [
+    'Sin regalar nada. Que arriesgue él.',
+    'Cabeza fría. Ni un error.',
+    'Vas por delante. No te compliques.',
+  ],
+  'greco|esq.ajuste': [
+    'Baja más que él y gana la cabeza.',
+    'Se cansa con tus manos encima. No le sueltes.',
   ],
   'universitaria|salir': [
     'Salir al tapiz',
@@ -1084,6 +1246,24 @@ const Map<String, List<String>> kBancoDeportes = {
     '{0} cierra la cuna y los hombros de {1} tocan. Palmada en el tapiz.',
     '{0} mira el techo del gimnasio y oye la palmada del árbitro. Tocado.',
   ],
+  'universitaria|esq.respira': [
+    'Respira. Por la nariz. Vuelve a lo tuyo.',
+    'Tranquilo, recupera. Ahora, con cabeza.',
+  ],
+  'universitaria|esq.presion': [
+    '¡Ahora! ¡No le dejes respirar!',
+    '¡Vas por detrás! ¡Ve a buscarlo!',
+    '¡No esperes más! ¡Todo lo que tengas!',
+  ],
+  'universitaria|esq.cuidado': [
+    'Sin regalar nada. Que arriesgue él.',
+    'Cabeza fría. Ni un error.',
+    'Vas por delante. No te compliques.',
+  ],
+  'universitaria|esq.ajuste': [
+    'Baja más que él y gana la cabeza.',
+    'Se cansa con tus manos encima. No le sueltes.',
+  ],
   'karate|salir': [
     'Salir al tatami',
   ],
@@ -1174,6 +1354,24 @@ const Map<String, List<String>> kBancoDeportes = {
   'karate|un barrido con remate': [
     '{0} barre, {1} cae y el puño llega antes de que se dé cuenta. Ippon.',
     'Ashi-barai de {0} y remate en el suelo. Ippon.',
+  ],
+  'karate|esq.respira': [
+    'Respira. Por la nariz. Vuelve a lo tuyo.',
+    'Tranquilo, recupera. Ahora, con cabeza.',
+  ],
+  'karate|esq.presion': [
+    '¡Ahora! ¡No le dejes respirar!',
+    '¡Vas por detrás! ¡Ve a buscarlo!',
+    '¡No esperes más! ¡Todo lo que tengas!',
+  ],
+  'karate|esq.cuidado': [
+    'Sin regalar nada. Que arriesgue él.',
+    'Cabeza fría. Ni un error.',
+    'Vas por delante. No te compliques.',
+  ],
+  'karate|esq.ajuste': [
+    'Siempre entra igual. Espérale y marca primero.',
+    'Al salir baja la guardia. Ahí está.',
   ],
   'taekwondo|salir': [
     'Salir al área',
@@ -1269,6 +1467,24 @@ const Map<String, List<String>> kBancoDeportes = {
   'taekwondo|una patada en giro a la cabeza': [
     '{0} gira entero y el talón encuentra el casco. Seis. La grada, en pie.',
     'Dwi huryeo de {0}. A {1} se le tuerce el casco. Seis.',
+  ],
+  'taekwondo|esq.respira': [
+    'Respira. Por la nariz. Vuelve a lo tuyo.',
+    'Tranquilo, recupera. Ahora, con cabeza.',
+  ],
+  'taekwondo|esq.presion': [
+    '¡Ahora! ¡No le dejes respirar!',
+    '¡Vas por detrás! ¡Ve a buscarlo!',
+    '¡No esperes más! ¡Todo lo que tengas!',
+  ],
+  'taekwondo|esq.cuidado': [
+    'Sin regalar nada. Que arriesgue él.',
+    'Cabeza fría. Ni un error.',
+    'Vas por delante. No te compliques.',
+  ],
+  'taekwondo|esq.ajuste': [
+    'Siempre entra igual. Espérale y marca primero.',
+    'Al salir baja la guardia. Ahí está.',
   ],
   'sanda|salir': [
     'Subir a la plataforma',
@@ -1371,6 +1587,24 @@ const Map<String, List<String>> kBancoDeportes = {
     'Lateral de {0} a la boca del estómago. {1} se encoge en la plataforma. No sigue.',
     '{0} entra corriendo y se come el talón de {1}. Le cuentan hasta diez.',
   ],
+  'sanda|esq.respira': [
+    'Respira. Por la nariz. Vuelve a lo tuyo.',
+    'Tranquilo, recupera. Ahora, con cabeza.',
+  ],
+  'sanda|esq.presion': [
+    '¡Ahora! ¡No le dejes respirar!',
+    '¡Vas por detrás! ¡Ve a buscarlo!',
+    '¡No esperes más! ¡Todo lo que tengas!',
+  ],
+  'sanda|esq.cuidado': [
+    'Sin regalar nada. Que arriesgue él.',
+    'Cabeza fría. Ni un error.',
+    'Vas por delante. No te compliques.',
+  ],
+  'sanda|esq.ajuste': [
+    'Siempre entra igual. Espérale y marca primero.',
+    'Al salir baja la guardia. Ahí está.',
+  ],
   'boxeoAmateur|salir': [
     'Salir al ring',
   ],
@@ -1463,6 +1697,24 @@ const Map<String, List<String>> kBancoDeportes = {
   'boxeoAmateur|un golpe del que no se levanta': [
     '{0} se levanta a los nueve y el árbitro le mira los ojos. No sigue. Gana {1}.',
     'Gancho corto de {0}. {1} cae de rodillas y ahí se queda.',
+  ],
+  'boxeoAmateur|esq.respira': [
+    'Respira. Por la nariz. Vuelve a lo tuyo.',
+    'Tranquilo, recupera. Ahora, con cabeza.',
+  ],
+  'boxeoAmateur|esq.presion': [
+    '¡Ahora! ¡No le dejes respirar!',
+    '¡Vas por detrás! ¡Ve a buscarlo!',
+    '¡No esperes más! ¡Todo lo que tengas!',
+  ],
+  'boxeoAmateur|esq.cuidado': [
+    'Sin regalar nada. Que arriesgue él.',
+    'Cabeza fría. Ni un error.',
+    'Vas por delante. No te compliques.',
+  ],
+  'boxeoAmateur|esq.ajuste': [
+    'Baja las manos cuando sale. Ahí está.',
+    'Tira siempre lo mismo para entrar. Cuéntalo y responde.',
   ],
   'muayAmateur|salir': [
     'Salir al ring',
@@ -1561,6 +1813,24 @@ const Map<String, List<String>> kBancoDeportes = {
   'muayAmateur|una rodilla que lo dobla': [
     '{0} encuentra el hueco por debajo del peto. {1} se dobla y el árbitro lo para.',
   ],
+  'muayAmateur|esq.respira': [
+    'Respira. Por la nariz. Vuelve a lo tuyo.',
+    'Tranquilo, recupera. Ahora, con cabeza.',
+  ],
+  'muayAmateur|esq.presion': [
+    '¡Ahora! ¡No le dejes respirar!',
+    '¡Vas por detrás! ¡Ve a buscarlo!',
+    '¡No esperes más! ¡Todo lo que tengas!',
+  ],
+  'muayAmateur|esq.cuidado': [
+    'Sin regalar nada. Que arriesgue él.',
+    'Cabeza fría. Ni un error.',
+    'Vas por delante. No te compliques.',
+  ],
+  'muayAmateur|esq.ajuste': [
+    'Baja las manos cuando sale. Ahí está.',
+    'Tira siempre lo mismo para entrar. Cuéntalo y responde.',
+  ],
   'fullContact|salir': [
     'Salir al ring',
   ],
@@ -1657,6 +1927,24 @@ const Map<String, List<String>> kBancoDeportes = {
   'fullContact|un golpe del que no se levanta': [
     '{0} le mete la patada en la cabeza y {1} no oye la cuenta.',
     '{0} intenta levantarse en el siete y se vuelve a sentar. Gana {1}.',
+  ],
+  'fullContact|esq.respira': [
+    'Respira. Por la nariz. Vuelve a lo tuyo.',
+    'Tranquilo, recupera. Ahora, con cabeza.',
+  ],
+  'fullContact|esq.presion': [
+    '¡Ahora! ¡No le dejes respirar!',
+    '¡Vas por detrás! ¡Ve a buscarlo!',
+    '¡No esperes más! ¡Todo lo que tengas!',
+  ],
+  'fullContact|esq.cuidado': [
+    'Sin regalar nada. Que arriesgue él.',
+    'Cabeza fría. Ni un error.',
+    'Vas por delante. No te compliques.',
+  ],
+  'fullContact|esq.ajuste': [
+    'Baja las manos cuando sale. Ahí está.',
+    'Tira siempre lo mismo para entrar. Cuéntalo y responde.',
   ],
   'boxeo|estudio': [
     '{0} toma el centro del ring y {1} gira por fuera, pegado a las cuerdas.',

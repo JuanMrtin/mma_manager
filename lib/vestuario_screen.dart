@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 
 import 'arbitros.dart';
+import 'deportes_de_la_partida.dart';
 import 'esquina.dart';
 import 'fight_engine.dart' show Tactic;
 import 'informe.dart';
@@ -233,7 +234,7 @@ class _VestuarioScreenState extends State<VestuarioScreen> {
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 12),
               child: CtaButton(
                 key: const Key('aLaJaula'),
-                label: m.scheduledFight?.boxeo == true ? 'Al ring' : 'A la jaula',
+                label: m.esDiaDeTorneo ? 'Al tapiz' : m.scheduledFight?.boxeo == true ? 'Al ring' : 'A la jaula',
                 siguiente: true,
                 color: AppColors.oroLogo,
                 onColor: Marca.tinta,
