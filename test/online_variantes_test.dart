@@ -69,9 +69,6 @@ Future<void> _probar(WidgetTester tester, List<_Caso> lista) async {
     addTearDown(tester.view.reset);
 
     // Una acción cada 1,6 s: (nombre, quién, acción, zona, entra, posición, en qué punto mirar).
-    const de = FightState.standing, cl = FightState.clinch;
-    const gu = FightState.groundGuard, la = FightState.groundSideControl;
-    const mo = FightState.groundMount, es = FightState.groundBack;
     final List<Suceso> guion = [];
     final List<(String, int)> momentos = [('choque', 380)];
     int libre = 1000;
