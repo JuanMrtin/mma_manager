@@ -91,7 +91,7 @@ void main() {
     for (int i = 0; i < 80 && find.byType(AsaltoEnJaula).evaluate().isNotEmpty; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
       await tester.pump(const Duration(milliseconds: 900));
-      if (i % 6 == 1) await _foto(tester, '5_jaula_${i.toString().padLeft(2, '0')}');
+      if (i % 3 == 1) await _foto(tester, '5_jaula_${i.toString().padLeft(2, '0')}');
     }
     expect(find.byType(AsaltoEnJaula), findsNothing);
     // El resto de la pelea, sin mirar.

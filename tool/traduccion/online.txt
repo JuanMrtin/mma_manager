@@ -254,9 +254,9 @@ ES: Bajas a {0}.
 EN: You drop to {0}.
 PT: Você cai para {0}.
 
-ES: Puntos de división: {0} → {1}
-EN: Division points: {0} → {1}
-PT: Pontos de divisão: {0} → {1}
+ES: Puntos de división: de {0} a {1}
+EN: Division points: from {0} to {1}
+PT: Pontos de divisão: de {0} a {1}
 
 ES: Borrar mi cuenta online
 EN: Delete my online account

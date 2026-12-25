@@ -194,6 +194,32 @@ class _Montador {
     }
   }
 
+  /// Entre golpe y golpe no se quedan de estatua: en el suelo pelean la
+  /// posición, en el clinch se empujan y de pie se miden.
+  void bregar(double desde, double hasta) {
+    bool par = false;
+    for (double t = desde + 700; t < hasta - 600; t += 1300) {
+      par = !par;
+      final double v = par ? 1 : -1;
+      final _Par p = switch (sitio) {
+        _Sitio.pie => (
+            _mover(_guardia(-0.30 + 0.05 * v), rumbo),
+            _mover(_guardia(0.30 + 0.05 * v, -1), rumbo),
+          ),
+        _Sitio.clinch => (
+            _mover(_clinchP.en(-0.17 + 0.06 * v), rumbo),
+            _mover(_clinchP.en(0.17 + 0.06 * v, -1), rumbo),
+          ),
+        _Sitio.suelo => par
+            ? _lados(arriba, _montadoP.con(tronco: 44, cabeza: 30, hD: 85, cD: 80).en(0.38),
+                _abajo2P.en(0.30, -1))
+            : _lados(arriba, _montadoP.con(tronco: 4, cabeza: 8, hT: 120, cT: 120).en(0.33),
+                _abajoP.con(hD: 112, cD: 70, hT: 100, cT: 90, cabeza: 34).en(0.30, -1)),
+      };
+      clave(t, p);
+    }
+  }
+
   void accion(Suceso s, ResultadoOnline r, int n) {
     final int q = s.quien, o = 1 - q;
     final double ini = s.ms.toDouble(), d = s.accion.ms.toDouble();
@@ -341,8 +367,12 @@ _Coreografia _coreografiaDe(List<Suceso> sucesos, ResultadoOnline r) {
   m.clave(0, m.neutro());
   m.plano(0);
 
+  // Hasta dónde está ocupada la pantalla.
+  double libre = 0;
   for (int i = 0; i < sucesos.length; i++) {
     final Suceso s = sucesos[i];
+    if (s.accion != Accion.finDeLaPelea) m.bregar(libre, s.ms.toDouble());
+    libre = s.fin.toDouble();
     // Si lo acaba una llave, el último intento es la llave buena.
     final bool laBuena = s.accion == Accion.intentoDeSumision &&
         acabaAqui &&
@@ -369,6 +399,7 @@ _Coreografia _coreografiaDe(List<Suceso> sucesos, ResultadoOnline r) {
     }
   }
   if (!acabaAqui) {
+    m.bregar(libre, kMsPorAsalto.toDouble());
     m.sitio = _Sitio.pie;
     m.rumbo = 0;
     m.sonido(kMsPorAsalto, Sfx.bellEnd);

@@ -15493,7 +15493,7 @@ const Map<String, String> kEsPt = {
   'Punto menos': 'Ponto a menos',
   'Puntos': 'Pontos',
   'Puntos de PPV': 'Pontos de PPV',
-  'Puntos de división: {0} → {1}': 'Pontos de divisão: {0} → {1}',
+  'Puntos de división: de {0} a {1}': 'Pontos de divisão: de {0} a {1}',
   'Puntos de entrenamiento': 'Pontos de treino',
   'Puntos de la televisión': 'Pontos do pay-per-view',
   'Puntos por acción': 'Pontos por ação',

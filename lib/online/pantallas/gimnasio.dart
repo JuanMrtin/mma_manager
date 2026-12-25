@@ -77,7 +77,16 @@ class _GimnasioOnlineState extends State<GimnasioOnline> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 3),
               child: Row(children: [
-                Expanded(child: StatLine(kNombreDeAtributo[i], atributos[i], techo: kTopeDeAtributo)),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Tx(kNombreDeAtributo[i], style: AppTheme.body(size: 13)),
+                    const SizedBox(height: 4),
+                    LinearProgressIndicator(
+                        value: atributos[i] / kTopeDeAtributo, minHeight: 6, color: AppColors.gold),
+                  ]),
+                ),
+                const SizedBox(width: 12),
+                Text('${atributos[i]}', style: AppTheme.stat(size: 18)),
                 const SizedBox(width: 8),
                 IconButton(
                   key: Key('mejorar_$i'),

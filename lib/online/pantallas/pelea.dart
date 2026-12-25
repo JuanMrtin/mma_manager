@@ -294,7 +294,7 @@ class _PeleaOnlineState extends State<PeleaOnline> {
                   ? '¡Subes a ${kNombreDeDivision[d.division - 1]}!'
                   : d.division < a.division
                       ? 'Bajas a ${kNombreDeDivision[d.division - 1]}.'
-                      : 'Puntos de división: ${a.puntos} → ${d.puntos}',
+                      : 'Puntos de división: de ${a.puntos} a ${d.puntos}',
               style: AppTheme.body(size: 16),
             ),
           ]),
