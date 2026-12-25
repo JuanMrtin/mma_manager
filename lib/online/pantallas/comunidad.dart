@@ -15,7 +15,6 @@ import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
 import '../red.dart';
 import 'comun.dart';
-import 'juego.dart';
 import 'pelea.dart';
 import 'piezas.dart';
 
