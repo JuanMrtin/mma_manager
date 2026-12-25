@@ -9,6 +9,7 @@ import 'dart:math';
 import '../esquina.dart';
 import '../fight_engine.dart';
 import '../fighter.dart';
+import '../firma.dart';
 import 'reglas_online.dart';
 
 /// La calidad de la esquina, la misma para los dos.
@@ -42,22 +43,31 @@ class LadoOnline {
   final int? maquinaDesde;
 }
 
-/// Cómo quedan los dos al acabar un minuto del motor, para pintarlo.
+/// Las barras de un lado.
+typedef Barras = ({double cabeza, double cuerpo, double piernas, double aire});
+
+/// Lo que ha pasado en un minuto del motor, para pintarlo. Las listas van por
+/// lado (0 es A). Los contadores son solo los de ese minuto.
 typedef Fotograma = ({
   int asalto,
   int minuto,
-  List<double> cabeza,
-  List<double> cuerpo,
-  List<double> piernas,
-  List<double> aire,
-  List<int> caidas,
-  List<int> derribos,
+  List<Barras> antes,
+  List<Barras> despues,
   List<int> golpes,
+  List<int> fallados,
+  /// Golpes que entran por zona de quien los da: cabeza, cuerpo y piernas.
+  List<List<int>> zonas,
+  List<int> intentosDeDerribo,
+  List<int> derribos,
+  List<int> sumisiones,
+  List<int> caidas,
   FightState posicion,
+  bool mandaA,
 });
 
 class ResultadoOnline {
-  ResultadoOnline(this.fotogramas, this.terminada, this.ganador, this.metodo, this.asalto);
+  ResultadoOnline(this.fotogramas, this.terminada, this.ganador, this.metodo, this.asalto,
+      {this.segundoFinal = 0, this.arma});
 
   final List<Fotograma> fotogramas;
   final bool terminada;
@@ -66,7 +76,32 @@ class ResultadoOnline {
   final String? ganador;
   final String metodo;
   final int asalto;
+
+  /// El segundo del asalto (1-300) en que se acabó antes de tiempo; 0 si no.
+  final int segundoFinal;
+
+  /// Con qué se acabó, si fue por un golpe o una llave.
+  final ArmaDeFinal? arma;
 }
+
+Barras _barras(Fighter f) => (
+      cabeza: f.currentHeadHealth,
+      cuerpo: f.currentBodyHealth,
+      piernas: f.currentLegHealth,
+      aire: f.currentStamina,
+    );
+
+/// Los contadores del motor, para restar los de antes de cada minuto.
+List<List<int>> _cuentas(FightEngine m) => [
+      [m.sigStrikesA, m.sigStrikesB],
+      [m.sigLanzadosA - m.sigStrikesA, m.sigLanzadosB - m.sigStrikesB],
+      [...m.zonasA],
+      [...m.zonasB],
+      [m.derribosIntentadosA, m.derribosIntentadosB],
+      [m.takedownsA, m.takedownsB],
+      [m.subAttemptsA, m.subAttemptsB],
+      [m.knockdownsA, m.knockdownsB],
+    ];
 
 Fighter _peleador(FichaOnline f) {
   final List<int> v = [
@@ -131,20 +166,30 @@ ResultadoOnline pelearOnline(
       motor.aplicarConsejo(fb, vigente[1].consejo, kEsquinaOnline, ladoA: false);
     }
     final int asalto = motor.currentRound, minuto = motor.currentMinute;
+    final List<Barras> antes = [_barras(fa), _barras(fb)];
+    final List<List<int>> previas = _cuentas(motor);
     fa.morale = vigente[0].tactica == Tactic.balanced ? kMoralEnEquilibrado : 100;
     fb.morale = vigente[1].tactica == Tactic.balanced ? kMoralEnEquilibrado : 100;
     motor.playNextMinute(fa, vigente[0].tactica, fb, vigente[1].tactica);
+    final List<List<int>> ahora = _cuentas(motor);
+    // La precisión de la noche puede mover los fallados hacia atrás: nunca bajo cero.
+    List<int> resta(int k) => [
+          for (int i = 0; i < ahora[k].length; i++) max(0, ahora[k][i] - previas[k][i]),
+        ];
     fotogramas.add((
       asalto: asalto,
       minuto: minuto,
-      cabeza: [fa.currentHeadHealth, fb.currentHeadHealth],
-      cuerpo: [fa.currentBodyHealth, fb.currentBodyHealth],
-      piernas: [fa.currentLegHealth, fb.currentLegHealth],
-      aire: [fa.currentStamina, fb.currentStamina],
-      caidas: [motor.knockdownsA, motor.knockdownsB],
-      derribos: [motor.takedownsA, motor.takedownsB],
-      golpes: [motor.sigStrikesA, motor.sigStrikesB],
+      antes: antes,
+      despues: [_barras(fa), _barras(fb)],
+      golpes: resta(0),
+      fallados: resta(1),
+      zonas: [resta(2), resta(3)],
+      intentosDeDerribo: resta(4),
+      derribos: resta(5),
+      sumisiones: resta(6),
+      caidas: resta(7),
       posicion: motor.currentState,
+      mandaA: motor.aHasInitiative,
     ));
   }
 
@@ -160,5 +205,7 @@ ResultadoOnline pelearOnline(
                 : 'b',
     motor.winMethod,
     motor.asaltoFinal,
+    segundoFinal: motor.segundoFinal,
+    arma: motor.armaDelFinal,
   );
 }

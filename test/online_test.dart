@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/esquina.dart';
 import 'package:mma_manager/fight_engine.dart';
+import 'package:mma_manager/online/guion_pelea.dart';
 import 'package:mma_manager/online/pelea_online.dart';
 import 'package:mma_manager/online/reglas_online.dart';
 
@@ -12,8 +13,7 @@ String _huella(ResultadoOnline r) => [
       r.ganador,
       r.metodo,
       r.asalto,
-      for (final f in r.fotogramas)
-        '${f.cabeza.map((v) => v.round())}${f.aire.map((v) => v.round())}${f.golpes}${f.posicion.index}',
+      for (final f in r.fotogramas) '${f.despues}${f.golpes}${f.zonas}${f.posicion.index}',
     ].join('|');
 
 void main() {
@@ -66,5 +66,72 @@ void main() {
       expect(r.ganador, isNotNull);
       expect(r.fotogramas.length, lessThanOrEqualTo(15));
     }
+  });
+
+  List<Suceso> guion(int s, {int hasta = 3}) => guionDe(
+      pelearOnline(_a, _b,
+          semilla: s,
+          ladoA: const LadoOnline([], 1),
+          ladoB: const LadoOnline([], 1),
+          hastaAsalto: hasta),
+      _a,
+      _b,
+      s);
+
+  test('en el guion las acciones no se pisan y caben en el asalto', () {
+    for (int s = 0; s < 300; s++) {
+      int asalto = 0, libre = 0;
+      for (final Suceso x in guion(s)) {
+        if (x.asalto != asalto) {
+          asalto = x.asalto;
+          libre = 0;
+        }
+        expect(x.ms >= libre, isTrue, reason: 'semilla $s');
+        expect(x.ms <= kMsPorAsalto + 3000, isTrue, reason: 'semilla $s');
+        libre = x.fin;
+      }
+    }
+  });
+
+  test('el final es lo último y lo da quien gana', () {
+    for (int s = 0; s < 300; s++) {
+      final ResultadoOnline r = pelearOnline(_a, _b,
+          semilla: s, ladoA: const LadoOnline([], 1), ladoB: const LadoOnline([], 1));
+      final List<Suceso> g = guion(s);
+      final int finales = g.where((x) => x.accion == Accion.finDeLaPelea).length;
+      expect(finales, r.metodo.startsWith('DEC') ? 0 : 1, reason: 'semilla $s ${r.metodo}');
+      if (finales == 1) expect(g.last.accion, Accion.finDeLaPelea);
+      if (r.metodo == 'KO') {
+        expect(g[g.length - 2].quien, r.ganador == 'a' ? 0 : 1, reason: 'semilla $s');
+      }
+    }
+  });
+
+  test('el guion de un asalto no cambia y viaja entero', () {
+    for (int s = 0; s < 100; s++) {
+      final List<Suceso> uno = guion(s, hasta: 1), tres = guion(s);
+      final String t = uno.map((x) => x.aLista()).toString();
+      expect(tres.take(uno.length).map((x) => x.aLista()).toString(), t, reason: 'semilla $s');
+      expect(uno.map((x) => Suceso.deLista(x.aLista()).aLista()).toString(), t);
+    }
+  });
+
+  test('las barras no suben dentro de un asalto', () {
+    for (int s = 0; s < 60; s++) {
+      final ResultadoOnline r = pelearOnline(_a, _b, semilla: s);
+      final List<Suceso> g = guionDe(r, _a, _b, s);
+      double antes = 101;
+      for (int ms = 0; ms <= kMsPorAsalto; ms += 250) {
+        final Barras b = barrasEn(r, g, 1, ms, 0);
+        expect(b.cabeza <= antes + 0.001, isTrue, reason: 'semilla $s ms $ms');
+        antes = b.cabeza;
+      }
+    }
+  });
+
+  test('el reloj de la jaula', () {
+    expect(relojDeCombate(0), '5:00');
+    expect(relojDeCombate(12000), '4:00');
+    expect(relojDeCombate(60000), '0:00');
   });
 }

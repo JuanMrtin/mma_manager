@@ -6,6 +6,7 @@ El modo carrera (offline) no se toca. Todo lo del online son archivos nuevos:
 |---|---|
 | `lib/online/reglas_online.dart` | Números y estilos del circuito, sin interfaz |
 | `lib/online/pelea_online.dart` | Una pelea entera a partir de semilla, fichas y elecciones, con el motor de la carrera |
+| `lib/online/guion_pelea.dart` | El guion de la pelea: cada acción con su milisegundo, para animarla. No sabe de dibujo |
 | `test/online_test.dart` | Pruebas de lo anterior |
 | `supabase/migrations/` | Base de datos: tablas, funciones y permisos |
 | `supabase/tests/` | `npm i && npm test` (Postgres en memoria, sin cuenta de Supabase) |
@@ -42,7 +43,7 @@ Todavía no lo usa ninguna pantalla.
 ## Falta
 
 1. La función del servidor que avanza los asaltos y guarda el resultado.
-2. Sucesos golpe a golpe para la animación (hoy solo hay una foto por minuto de motor).
+2. ~~Sucesos golpe a golpe~~ Hecho: `guion_pelea.dart`, con acciones de una en una para que no se pisen.
 3. Las pantallas y la animación de la pelea.
 4. Tarea programada que cierra temporadas; peleas que se queden a medias.
 5. Verificar compras con Google y Apple, borrar cuenta, filtro de nombres.
