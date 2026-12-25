@@ -297,7 +297,7 @@ class _PeleaOnlineState extends State<PeleaOnline> {
           rival: v.rival,
           enMedio: _Reloj(
             texto: '$quedan',
-            parte: quedan / 15,
+            parte: quedan / (v.asaltoActual == 1 ? 15 : 75),
             color: quedan <= 5 ? AppColors.danger : AppColors.gold,
             lado: 58,
           ),

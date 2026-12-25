@@ -133,6 +133,8 @@ void main() {
     final Finder sigue = find.text('CONTINUAR').evaluate().isNotEmpty ? find.text('CONTINUAR') : find.text('Continuar');
     await tester.tap(sigue);
     await _corre(tester, 3);
+    await tester.pump(const Duration(seconds: 1));
+    await _foto(tester, '6_vuelta_con_historial');
     await tester.tap(find.byKey(const Key('pestana_2')));
     await _corre(tester, 3);
     await _foto(tester, '7_gimnasio');
