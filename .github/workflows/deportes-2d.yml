@@ -20,7 +20,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
-      - run: flutter test test/deportes_2d_test.dart
+      - run: flutter test test/deportes_2d_test.dart test/deportes_pantalla_test.dart
         env:
           CAPTURAS: '1'
       - name: Guardar las capturas
@@ -28,6 +28,7 @@ jobs:
         run: |
           ls test/capturas_2d/*.png >/dev/null 2>&1 || exit 0
           mkdir /tmp/c && cp test/capturas_2d/*.png /tmp/c/
+          cp build/capturas/deportes/*.png /tmp/c/ 2>/dev/null || true
           cd /tmp/c && git init -q && git add .
           git -c user.name=CI -c user.email=ci@users.noreply.github.com commit -qm capturas
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:deportes-2d-capturas

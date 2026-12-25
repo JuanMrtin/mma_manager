@@ -757,7 +757,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     if (m.scheduledFight == null) return;
     if (_paraEnElMomentoClave(antesDeTuPelea: true)) return;
     if (m.esDiaDeTorneo) {
-      _diaDeTorneo();
+      _diaDeTorneo(salida: salida);
       return;
     }
     if (_porElVestuario(salida, _launchFight)) return;
@@ -901,7 +901,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
 
   /// Un torneo de un día: el cuadro y cada combate, en su pantalla. [jugado], si
   /// la app se cerró a medias.
-  Future<void> _diaDeTorneo({CuadroDeTorneo? jugado}) async {
+  Future<void> _diaDeTorneo({CuadroDeTorneo? jugado, SalidaDelVestuario? salida}) async {
     _enPelea = true;
     // En un torneo, la derrota es la ronda en la que caes.
     if (jugado == null) {
@@ -914,6 +914,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       builder: (_) => TatamiScreen(
         manager: widget.manager,
         jugado: jugado,
+        salida: salida,
         alEmpezar: () {
           SaveGame.tomarLaFotoYa();
           SaveGame.marcarPelea(true);

@@ -3,6 +3,11 @@
 // así el texto y el dibujo van a la vez.
 part of 'escena.dart';
 
+/// El botón de «Siguiente» también salta lo que se está viendo.
+abstract interface class SaltaElTramo {
+  void saltar();
+}
+
 /// El nombre de la marca no se toca; esto es lo que se ve de cada combate.
 class Combate2D extends StatefulWidget {
   const Combate2D({
@@ -38,7 +43,7 @@ class _Seguimos {
 
 const int _kMsDeSalida = 250, _kMsEntre = 160, _kMsDeCola = 500;
 
-class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMixin {
+class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMixin implements SaltaElTramo {
   static const int _msPorFotograma = 32;
 
   late final Ticker _reloj = createTicker(_tic);
@@ -274,7 +279,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   }
 
   /// Tocar el dibujo: se salta lo que queda del tramo.
-  void _saltar() {
+  @override
+  void saltar() {
     final _Coreografia? c = _coreo;
     if (c == null || !_reloj.isActive) return;
     _reloj.stop();
@@ -421,7 +427,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     _lugarDelOnline = Estilo2D.lugarDe(widget.deporte);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: _saltar,
+      onTap: saltar,
       child: ClipRect(
         child: RepaintBoundary(
           child: ValueListenableBuilder<int>(

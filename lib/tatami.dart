@@ -11,6 +11,7 @@ import 'dart:math';
 
 import 'azar.dart';
 import 'disciplinas.dart';
+import 'esquina.dart';
 import 'voz_de_deporte.dart';
 
 enum PlanDeTapiz {
@@ -29,7 +30,8 @@ enum FormaDeGanar {
   oro('Técnica de oro'),
   arbitro('Decisión'),
   prorroga('Prórroga'),
-  faltas('Descalificación');
+  faltas('Descalificación'),
+  abandono('Abandono');
 
   const FormaDeGanar(this.nombre);
   final String nombre;
@@ -87,12 +89,15 @@ class EnElTapiz {
   String tecnica = '';
   double gas = 100;
 
+  /// Lo que le da este asalto lo que le han dicho en la esquina.
+  double empuje = 0;
+
   /// Cuándo marcó por primera y por última vez (el segundo del combate).
   int primera = -1, ultima = -1;
 
   EnElTapiz(this.id, this.nombre, this.nivel, {this.cardio = 75});
 
-  double get hoy => nivel - (100 - gas) * 0.14;
+  double get hoy => nivel - (100 - gas) * 0.14 + empuje;
 }
 
 class CombateDeTapiz {
@@ -146,6 +151,26 @@ class CombateDeTapiz {
   String? _dice(String clave, EnElTapiz x) {
     final args = [x.nombre, _otro(x).nombre];
     return (r.jueces ? voz.di('ver.$clave', args) : null) ?? voz.di(clave, args);
+  }
+
+  /// Lo que se le dice en el descanso, con los mismos cuatro mensajes que en
+  /// la jaula (lib/esquina.dart). Vale hasta que acaba el asalto.
+  void aconsejar(EnElTapiz x, ConsejoDeEsquina c) {
+    final (double aire, double empuje) = switch (c) {
+      ConsejoDeEsquina.respira => (10, -1),
+      ConsejoDeEsquina.presion => (-5, 4),
+      ConsejoDeEsquina.cuidado => (4, 1),
+      ConsejoDeEsquina.ajuste => (0, 2.5),
+    };
+    x.gas = (x.gas + aire).clamp(15, 100);
+    x.empuje = empuje;
+  }
+
+  /// Dejarlo a medias: el combate es del otro.
+  void abandonar() {
+    if (acabado) return;
+    _cuenta('${a.nombre} no sigue. Se acabó.', TipoDeLance.final_, de: b);
+    _cierra(b, FormaDeGanar.abandono);
   }
 
   /// El saludo. Se cuenta una vez.
@@ -423,6 +448,8 @@ class CombateDeTapiz {
       a.faltasAhora = 0;
       b.faltasAhora = 0;
     }
+    a.empuje = 0;
+    b.empuje = 0;
     if (periodo < r.periodos) {
       if (!r.porPeriodos) _cuenta(_dice('descanso', a), TipoDeLance.reloj, nota: marcador);
       periodo++;
@@ -492,6 +519,7 @@ class CombateDeTapiz {
         x.gas = min(100, x.gas + 8);
         x.puntos = 0;
         x.faltasAhora = 0;
+        x.empuje = 0;
       }
       return;
     }

@@ -61,6 +61,7 @@ import 'widgets/glow_bar.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
+import 'widgets/retransmision.dart';
 import 'aspecto.dart';
 import 'widgets/resumen_animado.dart';
 import 'widgets/sfx_hooks.dart';
@@ -3448,37 +3449,7 @@ class _FightScreenState extends State<FightScreen>
     _fogonazo.forward(from: 0);
   }
 
-  /// El fogonazo: los bordes de la pantalla se encienden del color y se apagan.
-  Widget _vistaFogonazo() {
-    return Positioned.fill(
-      child: IgnorePointer(
-        child: RepaintBoundary(
-          child: AnimatedBuilder(
-            animation: _fogonazo,
-            builder: (_, _) {
-              final double v = _fogonazo.value;
-              if (v == 0 || v == 1) return const SizedBox.shrink();
-              // Sube rápido y se apaga despacio.
-              final double a = (v < 0.12 ? v / 0.12 : (1 - v) / 0.88) * 0.42;
-              return DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: RadialGradient(
-                    radius: 1.05,
-                    colors: [
-                      _colorFogonazo.withValues(alpha: 0),
-                      _colorFogonazo.withValues(alpha: a * 0.35),
-                      _colorFogonazo.withValues(alpha: a),
-                    ],
-                    stops: const [0.45, 0.75, 1.0],
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-      ),
-    );
-  }
+  Widget _vistaFogonazo() => FogonazoDeRetransmision(animacion: _fogonazo, color: () => _colorFogonazo);
 
   void _ponerRotulo(IconData icono, String titulo, String? detalle, Color color) {
     _rotuloTimer?.cancel();
@@ -4125,51 +4096,11 @@ class _FightScreenState extends State<FightScreen>
     });
   }
 
-  // ── Barra de vida: se vacía desde fuera hacia el centro, como en un juego
-  // de lucha. Cada peleador tiene la suya pegada a la línea central.
-  Widget _barra(double valor, Color color, {required double alto, required bool tuyo}) {
-    return SizedBox(
-      width: double.infinity,
-      height: alto,
-      child: DecoratedBox(
-          decoration: ShapeDecoration(color: const Color(0xFF33232A), shape: CintaBorder(caida: alto * 0.5)),
-          child: AnimatedFractionallySizedBox(
-            duration: AppMotion.of(context, AppMotion.medium),
-            curve: AppMotion.enter,
-            alignment: tuyo ? Alignment.centerRight : Alignment.centerLeft,
-            widthFactor: valor.clamp(0.0, 1.0),
-            heightFactor: 1,
-            child: DecoratedBox(
-              decoration: ShapeDecoration(
-                shape: CintaBorder(caida: alto * 0.5),
-                gradient: LinearGradient(
-                  begin: tuyo ? Alignment.centerRight : Alignment.centerLeft,
-                  end: tuyo ? Alignment.centerLeft : Alignment.centerRight,
-                  colors: [Color.alphaBlend(Colors.black.withValues(alpha: 0.25), color), color],
-                ),
-              ),
-            ),
-          ),
-        ),
-    );
-  }
+  Widget _barra(double valor, Color color, {required double alto, required bool tuyo}) =>
+      BarraDeDuelo(valor, color, alto: alto, tuyo: tuyo);
 
-  Widget _barraMenor(String etiqueta, double valor, Color color, bool tuyo) {
-    final Widget texto = SizedBox(
-      width: 50,
-      child: Tx(etiqueta,
-          textAlign: tuyo ? TextAlign.left : TextAlign.right,
-          maxLines: 1,
-          style: AppTheme.label(size: 8)),
-    );
-    final Widget barra = Expanded(
-      child: _barra(valor, valor < 0.25 ? AppColors.danger : color.withValues(alpha: 0.75), alto: 4, tuyo: tuyo),
-    );
-    return Padding(
-      padding: const EdgeInsets.only(top: 4),
-      child: Row(children: tuyo ? [texto, barra] : [barra, texto]),
-    );
-  }
+  Widget _barraMenor(String etiqueta, double valor, Color color, bool tuyo) =>
+      BarraMenorDeDuelo(etiqueta, valor, color, tuyo);
 
   Widget _lado(Fighter f, bool tuyo) {
     final Color color = tuyo ? _tuColor : _rivalColor;
@@ -4189,99 +4120,17 @@ class _FightScreenState extends State<FightScreen>
     );
   }
 
-  /// Bloque de color con el nombre: el marcador de Draft to Glory.
-  Widget _bloqueNombre(Fighter f, Color color, {required bool tuyo}) {
-    final Color fondo = Color.alphaBlend(Colors.black.withValues(alpha: 0.30), color);
-    final Color tinta = fondo.computeLuminance() > 0.45 ? AppColors.bg : Colors.white;
-    final bool sangra = tuyo ? _mk.isBleedingA : _mk.isBleedingB;
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: tuyo ? Alignment.centerLeft : Alignment.centerRight,
-          end: tuyo ? Alignment.centerRight : Alignment.centerLeft,
-          colors: [fondo, Color.alphaBlend(Colors.black.withValues(alpha: 0.35), fondo)],
-        ),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      alignment: tuyo ? Alignment.centerLeft : Alignment.centerRight,
-      child: Row(
-        mainAxisAlignment: tuyo ? MainAxisAlignment.start : MainAxisAlignment.end,
-        children: [
-          if (sangra && !tuyo) ...[
-            Icon(Icons.bloodtype, color: tinta, size: 14),
-            const SizedBox(width: 5),
-          ],
-          Flexible(
-            child: Tx(f.name.trim().split(RegExp(r'\s+')).last,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                textAlign: tuyo ? TextAlign.left : TextAlign.right,
-                style: AppTheme.display(size: 19, color: tinta).copyWith(height: 1.05)),
-          ),
-          if (sangra && tuyo) ...[
-            const SizedBox(width: 5),
-            Icon(Icons.bloodtype, color: tinta, size: 14),
-          ],
-        ],
-      ),
-    );
-  }
+  Widget _bloqueNombre(Fighter f, Color color, {required bool tuyo}) =>
+      BloqueDeNombre(f.name, color, tuyo: tuyo, sangra: tuyo ? _mk.isBleedingA : _mk.isBleedingB);
 
-  /// Tanteo de los jueces sobre blanco y el reloj debajo, sobre negro.
-  Widget _tanteo() {
-    final bool acabada = _mk.isFinished;
-    return SizedBox(
-      width: 100,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Expanded(
-          child: Container(
-            decoration: const BoxDecoration(
-              gradient: Marca.metal,
-              border: Border.symmetric(vertical: BorderSide(color: Marca.tinta, width: 3)),
-            ),
-            alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 6),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Tx('${_mk.liveScoreA} - ${_mk.liveScoreB}',
-                  style: AppTheme.display(size: 32, color: Marca.tinta)),
-            ),
-          ),
-        ),
-        Container(
-          height: 26,
-          color: AppColors.bg,
-          alignment: Alignment.center,
-          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Container(
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(
-                color: acabada ? AppColors.muted : AppColors.gold,
-                shape: BoxShape.circle,
-              ),
-            ),
-            const SizedBox(width: 6),
-            Tx(acabada ? 'FINAL' : '${_mk.minutosPorAsalto + 1 - _mk.currentMinute}:00',
-                style: AppTheme.stat(size: 16)),
-          ]),
-        ),
-      ]),
-    );
-  }
+  Widget _tanteo() => TanteoCentral(
+        marcador: '${_mk.liveScoreA} - ${_mk.liveScoreB}',
+        reloj: _mk.isFinished ? 'FINAL' : '${_mk.minutosPorAsalto + 1 - _mk.currentMinute}:00',
+        acabada: _mk.isFinished,
+      );
 
   /// Quién lleva la iniciativa: la barra crece desde el centro hacia su lado.
-  Widget _tiraMomento() {
-    final double m = _mk.momentumA.clamp(-1.0, 1.0);
-    return Row(children: [
-      Expanded(child: _barra(m > 0 ? m : 0, _tuColor, alto: 3, tuyo: true)),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        child: Tx('INICIATIVA', style: AppTheme.label(size: 8)),
-      ),
-      Expanded(child: _barra(m < 0 ? -m : 0, _rivalColor, alto: 3, tuyo: false)),
-    ]);
-  }
+  Widget _tiraMomento() => TiraDeIniciativa(_mk.momentumA);
 
   Widget _cifras() {
     Widget celda(String etiqueta, int a, int b) {
@@ -4309,45 +4158,13 @@ class _FightScreenState extends State<FightScreen>
     ]);
   }
 
-  Widget _franjaSuperior(String estado, Color estadoColor) {
-    final bool acabada = _mk.isFinished;
-    return Container(
-      color: AppColors.surface,
-      padding: const EdgeInsets.fromLTRB(4, 2, 14, 2),
-      child: Row(children: [
-        Pressable(
-          onTap: _salir,
-          child: const Padding(
-            padding: EdgeInsets.all(10),
-            child: Icon(Icons.close, color: AppColors.muted, size: 20),
-          ),
-        ),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 170),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(children: [
-              Tx(acabada ? 'COMBATE TERMINADO' : 'ASALTO ${_mk.currentRound}',
-                  style: AppTheme.display(size: 19)),
-              if (!acabada) ...[
-                const SizedBox(width: 5),
-                Tx('de ${_mk.maxRounds}', style: AppTheme.body(size: 12.5, color: AppColors.muted)),
-              ],
-            ]),
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Align(
-            alignment: Alignment.centerRight,
-            child: estado.isEmpty || acabada
-                ? const SizedBox.shrink()
-                : FittedBox(fit: BoxFit.scaleDown, child: TagChip(estado, color: estadoColor)),
-          ),
-        ),
-      ]),
-    );
-  }
+  Widget _franjaSuperior(String estado, Color estadoColor) => FranjaDeRetransmision(
+        alCerrar: _salir,
+        titulo: _mk.isFinished ? 'COMBATE TERMINADO' : 'ASALTO ${_mk.currentRound}',
+        de: _mk.isFinished ? null : 'de ${_mk.maxRounds}',
+        estado: _mk.isFinished ? '' : estado,
+        estadoColor: estadoColor,
+      );
 
   Widget _marcador() {
     final double transcurrido =
@@ -4421,18 +4238,7 @@ class _FightScreenState extends State<FightScreen>
     );
   }
 
-  Widget _separadorAsalto(String texto) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 8, bottom: 10),
-      child: Row(children: [
-        const SlashMark(color: AppColors.gold),
-        const SizedBox(width: 8),
-        Tx(texto, style: AppTheme.display(size: 13, color: AppColors.gold)),
-        const SizedBox(width: 10),
-        Expanded(child: Container(height: 1, color: AppColors.border)),
-      ]),
-    );
-  }
+  Widget _separadorAsalto(String texto) => SeparadorDeAsalto(texto);
 
   Widget _evento(String texto, Color color, IconData icono, {required bool destacado, required bool reciente}) {
     final Widget fila = Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -4648,35 +4454,12 @@ class _FightScreenState extends State<FightScreen>
         _ => 'Un poco de todo, sin arriesgar de más.',
       };
 
-  Widget _botonTactica(Tactic tactica, IconData icono, String etiqueta) {
-    final skin = AppTheme.skin;
-    final bool sel = playerTactic == tactica;
-    return Expanded(
-      child: Pressable(
-        sonido: Sfx.select,
-        onTap: () {
-          Haptics.seleccion();
-          setState(() => playerTactic = tactica);
-        },
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 7),
-          decoration: ShapeDecoration(
-            gradient: sel ? AppTheme.relieve(skin.primary, 48, canto: 3) : null,
-            color: sel ? null : AppColors.card,
-            shape: CintaBorder(
-                caida: 8, side: BorderSide(color: sel ? AppColors.gold : AppColors.border, width: sel ? 1.5 : 1)),
-          ),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icono, color: sel ? skin.onPrimary : AppColors.muted, size: 17),
-            const SizedBox(height: 3),
-            Tx(etiqueta,
-                maxLines: 1,
-                style: AppTheme.display(size: 10.5, color: sel ? skin.onPrimary : AppColors.muted)),
-          ]),
-        ),
-      ),
-    );
-  }
+  Widget _botonTactica(Tactic tactica, IconData icono, String etiqueta) => BotonDeTactica(
+        icono: icono,
+        etiqueta: etiqueta,
+        elegida: playerTactic == tactica,
+        onTap: () => setState(() => playerTactic = tactica),
+      );
 
   /// El minuto de descanso: qué se dice en la esquina.
   Widget _panelDescanso() {
@@ -4752,61 +4535,10 @@ class _FightScreenState extends State<FightScreen>
     );
   }
 
-  Widget _botonConsejo(ConsejoDeEsquina c, IconData icono, ConsejoDeEsquina sugerido) {
-    final bool esSugerido = c == sugerido;
-    return Expanded(
-      child: Pressable(
-        sonido: Sfx.select,
-        onTap: () {
-          Haptics.seleccion();
-          _darConsejo(c);
-        },
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 7),
-          decoration: ShapeDecoration(
-            color: AppColors.card,
-            shape: CorteBorder(
-              cut: AppCut.small,
-              side: BorderSide(color: esSugerido ? AppColors.gold : AppColors.border),
-            ),
-          ),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icono, color: esSugerido ? AppColors.gold : AppColors.muted, size: 17),
-            const SizedBox(height: 3),
-            Tx(nombreDelConsejo(c).toUpperCase(),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.display(size: 10.5, color: esSugerido ? AppColors.gold : AppColors.text)),
-          ]),
-        ),
-      ),
-    );
-  }
+  Widget _botonConsejo(ConsejoDeEsquina c, IconData icono, ConsejoDeEsquina sugerido) =>
+      BotonDeConsejo(c, icono: icono, sugerido: c == sugerido, onTap: () => _darConsejo(c));
 
-  Widget _botonAuto() {
-    final skin = AppTheme.skin;
-    final bool activo = _autoModo > 0;
-    final Color color = activo ? skin.onPrimary : AppColors.muted;
-    return Pressable(
-      sonido: Sfx.select,
-      onTap: _cambiarAuto,
-      child: Container(
-        width: 60,
-        height: 58,
-        decoration: ShapeDecoration(
-          color: activo ? skin.primary : AppColors.card,
-          shape: CorteBorder(
-            cut: AppCut.button,
-            side: activo ? BorderSide.none : const BorderSide(color: AppColors.border),
-          ),
-        ),
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Icon(_autoModo == 2 ? Icons.fast_forward : Icons.play_arrow, color: color, size: 18),
-          Tx(activo ? 'AUTO x$_autoModo' : 'AUTO', style: AppTheme.display(size: 10, color: color)),
-        ]),
-      ),
-    );
-  }
+  Widget _botonAuto() => BotonDeAuto(modo: _autoModo, onTap: _cambiarAuto);
 
   Widget _mandos() {
     // Saliendo el último minuto, aún no se sabe que se ha acabado.
@@ -4946,48 +4678,8 @@ class _FightScreenState extends State<FightScreen>
     );
   }
 
-  Widget _vistaRotulo(_Rotulo r) {
-    return Positioned(
-      left: 12,
-      right: 12,
-      bottom: 148,
-      child: IgnorePointer(
-        child: SafeArea(
-          top: false,
-          child: RepaintBoundary(
-            child: TweenAnimationBuilder<double>(
-              key: ValueKey(r),
-              tween: Tween(begin: 0, end: 1),
-              duration: AppMotion.of(context, AppMotion.quick),
-              curve: AppMotion.enter,
-              builder: (_, v, hijo) => Opacity(
-                opacity: v,
-                child: Transform.translate(offset: Offset(0, (1 - v) * 14), child: hijo),
-              ),
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(12, 9, 14, 9),
-                decoration: ShapeDecoration(
-                  color: AppColors.cardHigh,
-                  shape: CorteBorder(cut: AppCut.button, side: BorderSide(color: r.color, width: 1.5)),
-                ),
-                child: Row(children: [
-                  Icon(r.icono, color: r.color, size: 22),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                      Tx(r.titulo, style: AppTheme.display(size: 20, color: r.color)),
-                      if (r.detalle != null)
-                        Tx(r.detalle!, style: AppTheme.body(size: 12, color: AppColors.silver)),
-                    ]),
-                  ),
-                ]),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget _vistaRotulo(_Rotulo r) =>
+      RotuloDeRetransmision(icono: r.icono, titulo: r.titulo, detalle: r.detalle, color: r.color, clave: r);
 
   /// El final: método enorme y ganador.
   Widget _vistaTelon() {
@@ -5000,55 +4692,14 @@ class _FightScreenState extends State<FightScreen>
         : ganador == null
             ? 'Ningún peleador se lleva el combate'
             : (tuya ? 'Ganas el combate' : 'Gana el combate');
-    return Positioned.fill(
-      child: FondoMarca(
-        foco: const Alignment(0, -0.2),
-        noche: true,
-        piel: _telonColor,
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: TweenAnimationBuilder<double>(
-              tween: Tween(begin: 0, end: 1),
-              duration: AppMotion.of(context, AppMotion.medium),
-              curve: AppMotion.enter,
-              // Sube de golpe. Sin escalar ni transparentar: el titular se volvería a
-              // dibujar a cada tamaño.
-              builder: (_, v, hijo) => Transform.translate(offset: Offset(0, 90 * (1 - v)), child: hijo),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Center(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 14),
-                        child: TituloMarca(_telonTexto,
-                            size: _telonTexto.length <= 3 ? 120 : 54, color: _telonColor, maxLines: 1),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  if (!aLosPuntos) ...[
-                    Tx(ganador?.name.toUpperCase() ?? 'COMBATE IGUALADO',
-                        textAlign: TextAlign.center,
-                        style: AppTheme.display(size: 28)),
-                    const SizedBox(height: 4),
-                  ],
-                  Tx(detalle,
-                      textAlign: TextAlign.center,
-                      style: AppTheme.body(size: 14, color: AppColors.silver)),
-                  const SizedBox(height: 28),
-                  TutorialAncla(
-                    AnclaTutorial.resultado,
-                    child: CtaButton(label: 'Ver el resultado', siguiente: true, onPressed: () => Navigator.pop(context, engine)),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
+    return TelonDeFinal(
+      texto: _telonTexto,
+      color: _telonColor,
+      ganador: aLosPuntos ? null : (ganador?.name.toUpperCase() ?? 'COMBATE IGUALADO'),
+      detalle: detalle,
+      boton: TutorialAncla(
+        AnclaTutorial.resultado,
+        child: CtaButton(label: 'Ver el resultado', siguiente: true, onPressed: () => Navigator.pop(context, engine)),
       ),
     );
   }

@@ -191,15 +191,17 @@ void main() {
         await _ir(tester, 'salirAlTapiz');
         for (int i = 0; i < 3 && find.byKey(const Key('plan_atacar')).evaluate().isNotEmpty; i++) {
           await _ir(tester, i.isEven ? 'plan_atacar' : 'plan_esperar');
+          await _ir(tester, 'siguienteTramo');
           expect(tester.takeException(), isNull, reason: lang);
         }
         if (lang == 'es') await _foto(tester, 'combate$ronda');
-        if (find.byKey(const Key('combateSolo')).evaluate().isNotEmpty) await _ir(tester, 'combateSolo');
-        // Tocar el dibujo salta lo que quede por ver.
-        await tester.tap(find.byType(Combate2D));
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 300));
-        expect(find.byKey(const Key('finDelCombate')), findsOneWidget);
+        // «Siguiente» hasta el telón: un toque salta lo que se ve y otro juega.
+        for (int i = 0; i < 200 && find.byKey(const Key('seguirElTorneo')).evaluate().isEmpty; i++) {
+          await _ir(tester, 'siguienteTramo');
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(find.byKey(const Key('seguirElTorneo')), findsOneWidget, reason: lang);
+        if (lang == 'es') await _foto(tester, 'telon$ronda');
         await _ir(tester, 'seguirElTorneo');
         expect(tester.takeException(), isNull, reason: lang);
       }
@@ -232,7 +234,10 @@ void main() {
         ..targetYear = m.year;
       await _pon(tester, TatamiScreen(key: ValueKey(d), manager: m, alCerrar: (_) async {}), alto: 740);
       await _ir(tester, 'salirAlTapiz');
-      if (find.byKey(const Key('plan_atacar')).evaluate().isNotEmpty) await _ir(tester, 'plan_atacar');
+      if (find.byKey(const Key('plan_atacar')).evaluate().isNotEmpty) {
+        await _ir(tester, 'plan_atacar');
+        await _ir(tester, 'siguienteTramo');
+      }
       await _foto(tester, 'texto_${d.name}');
       expect(tester.takeException(), isNull, reason: d.name);
       for (final e in tester.widgetList<Text>(find.byType(Text))) {
