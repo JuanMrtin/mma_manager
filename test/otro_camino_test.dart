@@ -186,6 +186,29 @@ void main() {
     }
   });
 
+  test('con contrato viejo de la UFA y viviendo del judo, la jaula no se cuela', () {
+    sembrarAzar(11);
+    final m = vidaEn(Deporte.judo, edad: 24)
+      ..isProfessional = true
+      ..firstLeagueOfferSent = true
+      ..currentLeague = availableLeagues.firstWhere((l) => l.acronym == 'UFA')
+      ..money = 500000000;
+    final prohibido = RegExp('Casting de|Grand Prix|pasa por el gimnasio|Llega a tu división|más ricos del MMA|Una llamada de la jaula');
+    for (int i = 0; i < 540; i++) {
+      m.advanceWeek();
+      expect('${m.pendingEvent?.title}', isNot(matches(prohibido)), reason: '${m.month}/${m.year}');
+      for (final s in m.socialNewsFeed) {
+        expect(s, isNot(matches(prohibido)));
+      }
+      m.pendingEvent = null;
+      m.historias.abiertas.clear();
+    }
+    expect(m.viveDeOtroDeporte, isTrue);
+    expect(m.granPrix, isNull);
+    expect(m.reality, isNull);
+    expect(m.universo.oferta, isNull, reason: 'sin dedicarle nada a la jaula no llaman');
+  });
+
   test('si eres tú quien llama a la jaula, la IMAF contesta y se guarda', () async {
     final m = vidaEn(Deporte.judo, edad: 20);
     m.entrarPor(m.puertasDeLaJaula.firstWhere((x) => x.amateur));

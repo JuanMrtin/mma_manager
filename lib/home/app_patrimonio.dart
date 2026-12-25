@@ -14,7 +14,7 @@ extension _AppPatrimonio on _HomeScreenState {
       if (!m.entrenando) _seccionTuGente(),
       _seccionFundacion(),
       if (widget.manager.activo(Sistema.documentales) || widget.manager.patrimonio.documental >= 0) _seccionDocumental(),
-      _seccionLista(lista, puesto),
+      if (!m.viveDeOtroDeporte) _seccionLista(lista, puesto),
     ]);
   }
 
@@ -61,7 +61,7 @@ extension _AppPatrimonio on _HomeScreenState {
                 ),
                 const SizedBox(width: 10),
                 // El puesto, en el octógono del emblema.
-                Container(
+                if (!m.viveDeOtroDeporte) Container(
                   width: 58,
                   height: 58,
                   alignment: Alignment.center,
@@ -78,6 +78,7 @@ extension _AppPatrimonio on _HomeScreenState {
                   ]),
                 ),
               ]),
+              if (!m.viveDeOtroDeporte) ...[
               const SizedBox(height: 12),
               if (puesto == 1)
                 Tx('Eres el más rico del MMA. Ahora, que no te alcancen.',
@@ -99,6 +100,7 @@ extension _AppPatrimonio on _HomeScreenState {
               ] else
                 Tx('Aún no cuentas en la lista de los más ricos del MMA',
                     style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
+              ],
             ]),
           ),
         ),

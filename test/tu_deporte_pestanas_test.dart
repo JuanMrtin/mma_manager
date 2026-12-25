@@ -81,6 +81,8 @@ Manager _conOferta(Deporte d, String org) {
   JuegaSolo(m, 3).anos(3);
   m
     ..scheduledFight = null
+    // Ni la segunda fecha, que tienen las modalidades hermanas.
+    ..segundaFecha = null
     ..pendingEvent = null
     ..galaPendiente = null
     ..injuredWeeks = 0
@@ -182,7 +184,8 @@ void main() {
         await _espera(t);
         expect(t.takeException(), isNull, reason: lang);
         expect(find.byKey(const Key('tiraDeTuDeporte')), findsOneWidget);
-        expect(find.byKey(Key('firmar_$org')), findsOneWidget);
+        expect(find.byKey(Key('firmar_$org')), findsOneWidget,
+            reason: [for (final s in m.losDeportes.abiertas) '${s.org}: ${s.propuesta == null ? 'sin propuesta' : m.trabaParaFirmar(s)}'].join(' | '));
         if (es) await _foto(t, '${d.name}_1_oferta');
         await _pestana(t, 1);
         expect(find.byKey(const Key('numerosDeTuDeporte')), findsOneWidget);
