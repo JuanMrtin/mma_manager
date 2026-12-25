@@ -65,6 +65,30 @@ const _Postura _apartaP = _Postura(tronco: 2, cabeza: -4, hD: 88, cD: 120, hT: 3
 const _Postura _ladeoP =
     _Postura(y: 0.43, tronco: -30, cabeza: 26, hD: 42, cD: 165, hT: 28, cT: 170, mD: 40, rD: 6, mT: -28, rT: -40);
 
+// ── Las propias de cada disciplina ──
+// La estocada larga del kárate: cadera baja, pierna de atrás estirada.
+const _Postura _estocadaP =
+    _Postura(y: 0.37, tronco: 12, cabeza: -6, hD: 90, cD: 90, hT: -20, cT: 120, mD: 74, rD: 2, mT: -56, rT: -52);
+// Osoto-gari: la pierna sube por delante y siega hacia atrás.
+const _Postura _siegaArribaP =
+    _Postura(y: 0.48, tronco: 24, cabeza: 4, hD: 80, cD: 100, hT: 60, cT: 110, mD: 74, rD: 60, mT: -12, rT: -6);
+const _Postura _siegaAtrasP =
+    _Postura(y: 0.46, tronco: 62, cabeza: 20, hD: 76, cD: 90, hT: 56, cT: 100, mD: -62, rD: -76, mT: 10, rT: -14);
+// Uchi-mata: el tronco abajo y la pierna hacia atrás y arriba.
+const _Postura _uchimataP =
+    _Postura(y: 0.46, tronco: 66, cabeza: 24, hD: 96, cD: 70, hT: 66, cT: 90, mD: -104, rD: -112, mT: 18, rT: -12);
+// El puente del suplex.
+const _Postura _puenteP =
+    _Postura(y: 0.34, tronco: -96, cabeza: -34, hD: 190, cD: 210, hT: 170, cT: 196, mD: 58, rD: -26, mT: 40, rT: -34);
+// El agarre de judo en el suelo: sentado a su costado, con el brazo al cuello.
+const _Postura _kesaP =
+    _Postura(y: 0.10, tronco: 40, cabeza: 26, hD: 74, cD: 30, hT: 56, cT: 90, mD: 92, rD: 14, mT: -58, rT: -84);
+// Los saludos.
+const _Postura _reverenciaP = _Postura(tronco: 52, cabeza: 26, hD: 12, cD: 8, hT: 4, cT: 6, mD: 4, rD: 0, mT: -4, rT: 0);
+const _Postura _chocaP = _Postura(tronco: 8, cabeza: -6, hD: 84, cD: 92, hT: 30, cT: 160, mD: 24, rD: 2, mT: -22, rT: -8);
+const _Postura _palmadaP = _Postura(y: 0.44, tronco: 24, cabeza: -8, hD: 70, cD: 80, hT: 20, cT: 90, mD: 36, rD: -8, mT: -28, rT: -30);
+const _Postura _manoP = _Postura(tronco: 14, cabeza: -2, hD: 62, cD: 88, hT: 4, cT: 20, mD: 20, rD: 0, mT: -18, rT: -8);
+
 // ── Gestos ──
 const _Postura _sueltaP = _Postura(tronco: 4, cabeza: -6, hD: 14, cD: 34, hT: 6, cT: 30, mD: 20, rD: 4, mT: -18, rT: -12);
 const _Postura _retaP = _Postura(tronco: -8, cabeza: -10, hD: 70, cD: 100, hT: -20, cT: 30, mD: 24, rD: 4, mT: -24, rT: -8);

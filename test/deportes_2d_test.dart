@@ -27,6 +27,85 @@ void main() {
     }
   });
 
+  test('dentro de un deporte, cada técnica se ve distinta', () {
+    // Solo pueden compartir dibujo las que son lo mismo dicho de otra manera.
+    const Set<String> iguales = {
+      'una inmovilización de veinte segundos', 'una inmovilización de diez segundos', 'una inmovilización de cinco segundos',
+      'una inmovilización corta', 'un seoi-nage perfecto', 'un uchi-mata de libro', 'un golpe del que no se levanta',
+    };
+    for (final d in Deporte.values) {
+      final Map<Object, String> vistas = {};
+      for (final t in _tecnicas(d)) {
+        if (iguales.contains(t)) continue;
+        final x = dibujoDe(t);
+        final Object clave = (x.accion, x.zona, x.variante, x.acabaEn);
+        expect(vistas[clave], isNull, reason: '$d: "$t" se ve igual que "${vistas[clave]}"');
+        vistas[clave] = t;
+      }
+    }
+  });
+
+  testWidgets('lo propio de cada disciplina se anima entero', (tester) async {
+    final bool capturas = Platform.environment['CAPTURAS'] == '1';
+    tester.view
+      ..physicalSize = const Size(780, 520)
+      ..devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    const List<(Deporte, String, String)> nuevas = [
+      (Deporte.judo, 'un osoto-gari', 'osoto'),
+      (Deporte.judo, 'un uchi-mata', 'uchimata'),
+      (Deporte.judo, 'una inmovilización de veinte segundos', 'kesa'),
+      (Deporte.greco, 'un suplex de los de cinco', 'suplex5'),
+      (Deporte.greco, 'un derribo con agarre al cuerpo', 'cuerpo'),
+      (Deporte.sambo, 'una proyección perfecta, sin caer con él', 'sincaer'),
+      (Deporte.sinGi, 'un derribo pasando la guardia', 'pasando'),
+      (Deporte.sinGi, 'una llave de talón', 'talon'),
+      (Deporte.jiujitsu, 'una estrangulación con la solapa', 'solapa'),
+      (Deporte.jiujitsu, 'un tirón a guardia y un raspado', 'guardia'),
+      (Deporte.libre, 'una cadena de volteos', 'volteos'),
+      (Deporte.libre, 'la espalda pegada al tapiz', 'tocado'),
+      (Deporte.libre, 'un paso atrás que lo saca del círculo', 'arrastre'),
+      (Deporte.universitaria, 'una inversión', 'inversion'),
+      (Deporte.universitaria, 'una escapada', 'escapada'),
+      (Deporte.universitaria, 'un minuto de más encima', 'minuto'),
+      (Deporte.sambo, 'un desequilibrio', 'desequilibrio'),
+      (Deporte.sanda, 'un empujón que saca al otro de la plataforma', 'plataforma'),
+      (Deporte.karate, 'un puño que nadie ve salir', 'estocada'),
+      (Deporte.karate, 'un puño a la contra', 'contra'),
+      (Deporte.muayAmateur, 'una rodilla que lo dobla', 'dobla'),
+      (Deporte.combateDeSuelo, 'palmas que obligan a parar', 'palmas'),
+    ];
+    for (final (d, t, nombre) in nuevas) {
+      final List<Lance> lances = [
+        const Lance('Saludo', TipoDeLance.ambiente, 0, 1, 0, ''),
+        Lance(t, TipoDeLance.marca, 1, 1, 10, '', tecnica: t),
+        const Lance('Fin', TipoDeLance.final_, 1, 1, 90, ''),
+      ];
+      int vistas = 0;
+      await tester.pumpWidget(MaterialApp(
+        home: RepaintBoundary(
+          key: _marco,
+          child: Combate2D(key: ValueKey(nombre), deporte: d, lances: lances, yo: 'Juan Prueba', rival: 'Otro Rival', alVer: (n) => vistas = n),
+        ),
+      ));
+      for (int i = 0; i < 80 && vistas < lances.length; i++) {
+        await tester.pump(const Duration(milliseconds: 150));
+        expect(tester.takeException(), isNull, reason: '$d: $t, $i');
+        if (capturas && i % 3 == 0) {
+          await tester.runAsync(() async {
+            final ro = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+            final ui.Image im = await ro.toImage(pixelRatio: 1);
+            final data = await im.toByteData(format: ui.ImageByteFormat.png);
+            Directory('test/capturas_2d').createSync(recursive: true);
+            File('test/capturas_2d/nuevo_${nombre}_${(i ~/ 3).toString().padLeft(2, '0')}.png').writeAsBytesSync(data!.buffer.asUint8List());
+            im.dispose();
+          });
+        }
+      }
+      expect(vistas, lances.length, reason: '$d: $t no llegó al final');
+    }
+  });
+
   testWidgets('cada deporte se ve de principio a fin', (tester) async {
     final bool capturas = Platform.environment['CAPTURAS'] == '1';
     tester.view

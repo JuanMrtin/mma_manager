@@ -33,7 +33,9 @@ enum Accion {
   /// El árbitro llama la atención.
   amonestacion(900),
   /// Se acabó: uno lo celebra y el otro agacha la cabeza.
-  celebracion(2200);
+  celebracion(2600),
+  /// Antes de empezar, como se saluda en cada deporte.
+  saludo(1500);
 
   const Accion(this.ms);
 
@@ -164,43 +166,68 @@ void _vestir(_Aspecto a, Deporte d, Color esquina, {required bool azul}) {
           ? Zona.piernas
           : Zona.cabeza;
   if (hay('no se levanta')) return r(Accion.finDeLaPelea);
-  if (hay('contar') || hay('lo tumba') || hay('barrido') || hay('lo sienta') && !hay('barrido')) {
+  if (hay('contar') || hay('lo tumba') || hay('barrido') || hay('lo sienta')) {
     if (hay('barrido')) return r(Accion.derribo, v: 3, en: FightState.groundSideControl);
     return r(Accion.caida);
   }
   if (hay('estrangulación por la espalda')) return r(Accion.intentoDeSumision, v: 0);
   if (hay('guillotina')) return r(Accion.intentoDeSumision, v: 6);
-  if (hay('solapa')) return r(Accion.intentoDeSumision, v: 2);
+  if (hay('solapa')) return r(Accion.intentoDeSumision, v: 8);
   if (hay('estrangulación')) return r(Accion.intentoDeSumision, v: 4);
-  if (hay('talón') || hay('pierna') && hay('llave')) return r(Accion.intentoDeSumision, v: 7);
+  if (hay('talón')) return r(Accion.intentoDeSumision, v: 9);
+  if (hay('pierna') && hay('llave')) return r(Accion.intentoDeSumision, v: 7);
   if (hay('llave')) return r(Accion.intentoDeSumision, v: 1);
-  if (hay('tapiz') || hay('inmovilización') || hay('control') || hay('minuto') || hay('rodilla en el vientre') || hay('montada')) {
-    return r(Accion.inmovilizacion, v: hay('montada') ? 1 : hay('rodilla') ? 2 : 0, en: hay('montada') ? FightState.groundMount : FightState.groundSideControl);
-  }
+  // Cada manera de aguantarlo en el tapiz tiene la suya: clavarle la espalda
+  // (con el árbitro dando la palmada), la montada, la rodilla, el agarre de
+  // judo y el control por detrás.
+  if (hay('pegada al tapiz')) return r(Accion.inmovilizacion, v: 3, en: FightState.groundMount);
+  if (hay('montada')) return r(Accion.inmovilizacion, v: 1, en: FightState.groundMount);
+  if (hay('rodilla en el vientre')) return r(Accion.inmovilizacion, v: 2, en: FightState.groundSideControl);
+  if (hay('minuto')) return r(Accion.inmovilizacion, v: 6, en: FightState.groundBack);
+  if (hay('control')) return r(Accion.inmovilizacion, v: 5, en: FightState.groundBack);
+  if (hay('inmovilización')) return r(Accion.inmovilizacion, v: 4, en: FightState.groundSideControl);
   if (hay('espalda con los ganchos')) return r(Accion.pase, en: FightState.groundBack);
   if (hay('pase de guardia') && !hay('derribo')) return r(Accion.pase, en: FightState.groundSideControl);
-  if (hay('tirón a guardia') || hay('raspado') || hay('inversión') || hay('escapada')) return r(Accion.raspado, en: hay('escapada') ? null : FightState.groundGuard);
-  if (hay('volteo')) return r(Accion.volteo, en: FightState.groundBack);
+  if (hay('tirón a guardia')) return r(Accion.raspado, v: 3, en: FightState.groundGuard);
+  if (hay('inversión')) return r(Accion.raspado, v: 1, en: FightState.groundBack);
+  if (hay('escapada')) return r(Accion.raspado, v: 2);
+  if (hay('raspado')) return r(Accion.raspado, en: FightState.groundGuard);
+  if (hay('volteo')) return r(Accion.volteo, v: hay('cadena') ? 1 : 0, en: FightState.groundBack);
+  if (hay('paso atrás')) return r(Accion.empujonFuera, v: 1);
+  if (hay('plataforma')) return r(Accion.empujonFuera, v: 2);
   if (hay('saca')) return r(Accion.empujonFuera);
   if (hay('pasividad')) return r(Accion.amonestacion);
   if (hay('seoi')) return r(Accion.derribo, v: 2, en: FightState.groundSideControl);
-  if (hay('uchi') || hay('de cuatro')) return r(Accion.derribo, v: 6, en: FightState.groundSideControl);
-  if (hay('osoto') || hay('una pierna') || hay('agarrando la pierna')) return r(Accion.derribo, v: 5, en: FightState.groundGuard);
-  if (hay('suplex') || hay('sobre la espalda') || hay('perfecta')) return r(Accion.derribo, v: 4, en: FightState.groundSideControl);
+  // La que acaba el combate: lo lanza y se queda de pie.
+  if (hay('sin caer')) return r(Accion.derribo, v: 9);
+  if (hay('uchi')) return r(Accion.derribo, v: 8, en: FightState.groundSideControl);
+  if (hay('de cuatro')) return r(Accion.derribo, v: 6, en: FightState.groundSideControl);
+  if (hay('osoto')) return r(Accion.derribo, v: 7, en: FightState.groundSideControl);
+  if (hay('una pierna') || hay('agarrando la pierna')) return r(Accion.derribo, v: 5, en: FightState.groundGuard);
+  if (hay('de los de cinco')) return r(Accion.derribo, v: 10, en: FightState.groundSideControl);
+  if (hay('suplex') || hay('sobre la espalda')) return r(Accion.derribo, v: 4, en: FightState.groundSideControl);
+  if (hay('agarre al cuerpo')) return r(Accion.derribo, v: 11, en: FightState.groundGuard);
+  if (hay('pasando la guardia')) return r(Accion.derribo, v: 12, en: FightState.groundSideControl);
+  if (hay('desequilibrio')) return r(Accion.derribo, v: 13, en: FightState.groundSideControl);
   if (hay('dos piernas') || hay('entrada a las piernas')) return r(Accion.derribo, v: 1, en: FightState.groundGuard);
-  if (hay('derribo') || hay('proyección') || hay('desequilibrio')) return r(Accion.derribo, v: 0, en: FightState.groundGuard);
+  if (hay('derribo') || hay('proyección')) return r(Accion.derribo, v: 0, en: FightState.groundGuard);
   // En giro y de lado, cada una con su gesto: al cuerpo no sube la pierna.
   if (hay('giro')) return r(zona == Zona.cuerpo ? Accion.patadaCuerpo : Accion.patadaAlta, v: 1, zona: zona);
   if (hay('patada lateral')) return r(Accion.patadaCuerpo, v: 2, zona: Zona.cuerpo);
   if (hay('patada')) {
     return r(zona == Zona.piernas ? Accion.patadaBaja : zona == Zona.cuerpo ? Accion.patadaCuerpo : Accion.patadaAlta, zona: zona);
   }
-  if (hay('rodilla')) return r(Accion.rodilla, zona: zona);
+  if (hay('rodilla')) return r(Accion.rodilla, v: hay('dobla') ? 5 : null, zona: zona);
   if (hay('codo')) return r(Accion.codo);
   if (hay('gancho')) return r(Accion.gancho, zona: zona);
   if (hay('jab')) return r(Accion.jab);
+  if (hay('palmas que obligan')) return r(Accion.golpeEnElSuelo, v: 6);
   if (hay('desde arriba') || hay('palmas')) return r(Accion.golpeEnElSuelo);
+  if (hay('combinación de manos')) return r(Accion.gancho, v: 7);
+  if (hay('combinación limpia')) return r(Accion.gancho, v: 8);
   if (hay('combinación')) return r(Accion.gancho, v: 2);
+  if (hay('nadie ve salir')) return r(Accion.directo, v: 3, zona: zona);
+  if (hay('a la contra')) return r(Accion.directo, v: 4, zona: zona);
   if (hay('empujón')) return r(Accion.empujonFuera);
   if (hay('puño') || hay('directo') || hay('golpe')) return r(Accion.directo, zona: zona);
   return r(Accion.derriboParado);

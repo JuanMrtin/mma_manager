@@ -82,6 +82,9 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       ms = s.fin + _kMsEntre;
     }
 
+    // El combate empieza saludándose.
+    if (desde == 0 && widget.lances.isNotEmpty) pon(Suceso(ms, 0, Accion.saludo, lance: 0));
+
     for (int i = desde; i < widget.lances.length; i++) {
       final Lance x = widget.lances[i];
       final int q = x.lado < 0 ? 1 : 0;
@@ -105,12 +108,33 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
             ..posSuelo = FightState.groundGuard;
         }
         final FightState en = d.acabaEn ?? donde;
-        final int veces = d.variante == 2 && d.accion == Accion.gancho ? 3 : 1;
-        if (veces == 3) {
-          pon(Suceso(ms, q, Accion.jab, lance: i));
-          pon(Suceso(ms, q, Accion.directo, lance: i));
+        // Invertir o escaparse es cosa del que está debajo: si no hay nadie
+        // en el suelo, primero el otro lo tumba.
+        if (d.accion == Accion.raspado && (d.variante == 1 || d.variante == 2) && _estado.sitio != _Sitio.suelo) {
+          pon(Suceso(ms, 1 - q, Accion.alSuelo, posicion: FightState.groundBack, lance: i));
+          _estado
+            ..sitio = _Sitio.suelo
+            ..arriba = 1 - q
+            ..posSuelo = FightState.groundBack;
         }
-        pon(Suceso(ms, q, d.accion, zona: d.zona, variante: veces == 3 ? null : d.variante, posicion: en, lance: i));
+        // Las combinaciones y las palmas son varios golpes seguidos.
+        final List<Accion> antes = d.accion == Accion.gancho
+            ? switch (d.variante) {
+                2 => const [Accion.jab, Accion.directo],
+                7 => const [Accion.jab, Accion.directo, Accion.uppercut],
+                8 => const [Accion.directo, Accion.rodilla],
+                _ => const [],
+              }
+            : d.accion == Accion.golpeEnElSuelo && d.variante == 6
+                ? const [Accion.golpeEnElSuelo, Accion.golpeEnElSuelo, Accion.golpeEnElSuelo]
+                : const [];
+        for (final a in antes) {
+          pon(Suceso(ms, q, a, posicion: en, lance: i));
+        }
+        pon(Suceso(ms, q, d.accion, zona: d.zona, variante: antes.isEmpty ? d.variante : null, posicion: en, lance: i));
+        if (d.accion == Accion.raspado && d.variante == 2) {
+          _estado.sitio = _Sitio.pie;
+        }
         if (d.acabaEn != null) {
           _estado
             ..sitio = _Sitio.suelo

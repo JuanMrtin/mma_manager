@@ -197,6 +197,9 @@ class _Montador {
     List<_Manera> maneras = _manerasDe(s.accion, s.zona, dePie: dePie);
     if (s.variante == 1 && (s.accion == Accion.patadaAlta || s.accion == Accion.patadaCuerpo)) maneras = [for (final m in maneras) if (m.giro) m];
     if (s.variante == 2 && s.accion == Accion.patadaCuerpo) maneras = [for (final m in maneras) if (m.pose == _ladoP && !m.giro) m];
+    // La estocada larga del kárate, y la rodilla que lo dobla.
+    if (s.variante == 3) maneras = [_m(_estocadaP, _Parte.manoD)];
+    if (s.variante == 4) maneras = [_m(_directoP, _Parte.manoT)];
     final _Manera como = maneras[turno(s.accion, s.asalto - 1) % maneras.length];
     if (como.parte == _Parte.manoT || como.parte == _Parte.codoT) suelta = q;
     double fuerza = switch (s.accion) {
@@ -209,9 +212,21 @@ class _Montador {
     };
     final _Postura actua = como.pose.en(-cerca + 0.15 + rumbo * dir);
     final double xr = cerca + rumbo * dir;
-    final _Postura recibe = s.acierta
+    final _Postura recibe = s.acierta && s.variante == 5
+        ? _dobladoP.con(tronco: 84, cabeza: 40).en(xr + 0.04, -1)
+        : s.acierta
         ? _encaja(s.zona, xr + 0.04, fuerza, turno(('encaja', s.zona), q))
         : _defiende(s.zona, xr + 0.02, turno('defiende', s.asalto + q), dePie: dePie);
+    if (s.variante == 3) {
+      // Recoge la cadera y sale disparado de lejos.
+      clave(ini + d * 0.30, _lados(q, _perfilP.con(y: 0.40).en(-cerca - 0.10 + rumbo * dir), _base(xr + 0.06, -1)), curva: Curves.easeOut);
+    }
+    if (s.variante == 4) {
+      // El otro ataca primero: paso atrás y le entra a la contra.
+      clave(ini + d * 0.32,
+          _lados(q, _atrasP.en(-cerca - 0.06 + rumbo * dir), _jabLargoP.en(xr - 0.10, -1)), curva: Curves.easeOut);
+      sonido(ini + d * 0.25, Sfx.whoosh);
+    }
     if (como.giro) {
       // Da la espalda un instante antes de soltarlo.
       clave(ini + d * 0.24, _lados(q, _cargaP.en(-cerca + 0.08 + rumbo * dir, -1), _base(xr, -1)), curva: Curves.easeIn);
@@ -391,6 +406,59 @@ class _Montador {
                 curva: Curves.easeIn, capas: _Capas.normal);
             clave(ini + d * 0.50, _lados(q, _dobladoP.con(tronco: 84, y: 0.38).en(0.06), _alzadoP.con(tronco: 96, y: 0.74).en(0.10, -1)),
                 capas: _Capas.normal);
+          case 7:
+            // Osoto-gari: da el paso por fuera y le siega la pierna hacia atrás.
+            clave(ini + d * 0.24, _lados(q, _agarreP.con(tronco: 4).en(0.02), _agarreP.con(tronco: -10).en(0.20, -1)),
+                curva: Curves.easeIn, capas: _Capas.normal);
+            clave(ini + d * 0.38, _lados(q, _siegaArribaP.en(0.06), _agarreP.con(tronco: -26, cabeza: -10).en(0.24, -1)), capas: _Capas.normal);
+            clave(ini + d * 0.52, _lados(q, _siegaAtrasP.en(0.04), _cayendoP.con(mD: 96, rD: 70).en(0.30, -1)),
+                curva: Curves.easeIn, capas: _Capas.normal);
+          case 8:
+            // Uchi-mata: gira dándole la cadera y le levanta por dentro con la pierna.
+            clave(ini + d * 0.22, _lados(q, _agarreP.en(0.00), _agarreP.en(0.20, -1)), curva: Curves.easeIn, capas: _Capas.normal);
+            clave(ini + d * 0.36, _lados(q, _agarreP.con(tronco: 24, y: 0.42).en(0.08, -1), _agarreP.con(tronco: 34).en(0.17, -1)),
+                capas: _Capas.normal);
+            clave(ini + d * 0.52, _lados(q, _uchimataP.en(0.04, -1), _alzadoP.con(tronco: 104, y: 0.82, mD: -30, rD: -60, mT: -60, rT: -90).en(0.10, -1)),
+                curva: Curves.easeInOut, capas: _Capas.normal);
+          case 9:
+            // Lo lanza limpio y se queda de pie.
+            clave(ini + d * 0.22, _lados(q, _shootP.en(-0.08), _guardia(0.28, -1)), curva: Curves.easeIn, capas: _Capas.normal);
+            clave(ini + d * 0.44, _lados(q, _levantarP.con(tronco: -22, cabeza: -14).en(0.00), _alzadoAltoP.en(0.08, -1)), capas: _Capas.normal);
+            clave(ini + d * 0.66, _lados(q, _voleaP.con(tronco: 40).en(-0.06), _lonaP.en(0.52, -1)), curva: Curves.easeIn, capas: _Capas.normal);
+            porrazo(ini + d * 0.66, 1, o);
+            clave(ini + d * 0.86, _lados(q, _victoria2P.en(-0.18), _lonaP.en(0.52, -1)), capas: _Capas.normal);
+          case 10:
+            // El de cinco puntos: lo arranca, arquea hasta el puente y pasa por encima.
+            clave(ini + d * 0.18, _lados(q, _clinchP.con(y: 0.36, tronco: 30).en(-0.04), _clinchP.en(0.14, -1)),
+                curva: Curves.easeIn, capas: _Capas.normal);
+            clave(ini + d * 0.36, _lados(q, _levantarP.con(tronco: -12).en(0.02), _alzadoP.con(tronco: -30, y: 0.96).en(0.06, -1)),
+                capas: _Capas.normal);
+            clave(ini + d * 0.54, _lados(q, _puenteP.en(0.06), _alzadoAltoP.con(tronco: -140).en(-0.14, -1)), capas: _Capas.normal);
+            porrazo(ini + d * 0.58, 1, o);
+          case 11:
+            // Agarre al cuerpo: lo levanta del suelo y avanza antes de tumbarlo.
+            clave(ini + d * 0.22, _lados(q, _clinchP.con(tronco: 8, hD: 80, cD: 60, hT: 70, cT: 50).en(-0.04), _clinchP.en(0.14, -1)),
+                curva: Curves.easeIn, capas: _Capas.normal);
+            clave(ini + d * 0.40, _lados(q, _levantarP.con(tronco: -18, y: 0.48).en(0.02), _clinchP.con(y: 0.62, mD: 30, rD: -30, mT: -10, rT: -60).en(0.12, -1)),
+                capas: _Capas.normal);
+            clave(ini + d * 0.56, _lados(q, _levantarP.con(tronco: 10).en(0.18), _clinchP.con(y: 0.58, tronco: -20).en(0.28, -1)), capas: _Capas.normal);
+          case 12:
+            // Lo tumba y sigue de largo: cae ya al lado de sus piernas.
+            clave(ini + d * 0.22, _lados(q, _shootP.en(-0.10), _guardia(0.28, -1)), curva: Curves.easeIn, capas: _Capas.normal);
+            clave(ini + d * 0.42, _lados(q, _shootP.con(tronco: 80).en(0.06), _cayendoP.en(0.34, -1)), capas: _Capas.normal);
+            clave(ini + d * 0.58, _lados(q, _agacheP.con(tronco: 60).en(-0.04), _lonaP.con(mD: 150, rD: 90).en(0.30, -1)), capas: _Capas.normal);
+          case 13:
+            // Desequilibrio: tira de él, lo lleva de lado y cae de rodillas.
+            clave(ini + d * 0.24, _lados(q, _agarreP.con(tronco: -18, hD: 100, cD: 100).en(-0.12), _agarreP.con(tronco: 34).en(0.12, -1)),
+                curva: Curves.easeIn, capas: _Capas.normal);
+            clave(ini + d * 0.50, _lados(q, _agarreP.con(tronco: -6, y: 0.40).en(-0.26), _arrodilladoP.con(tronco: 72).en(0.02, -1)),
+                capas: _Capas.normal);
+        }
+        if (s.variante == 9) {
+          sonido(ini + d * 0.1, Sfx.whoosh);
+          sonido(ini + d * 0.68, Sfx.crowd, vibra: true);
+          sitio = _Sitio.pie;
+          break;
         }
         clave(ini + d * 0.72, _lados(q, _estampaP.en(0.12), _lonaP.en(0.30, -1)), curva: Curves.easeIn, capas: _Capas.normal);
         porrazo(ini + d * 0.72, 0.9, o);
@@ -439,6 +507,8 @@ class _Montador {
                 4 => _llaveDe(ArmaDeFinal.triangulo),
                 6 => _llaveDe(ArmaDeFinal.guillotina),
                 7 => _llaveDePierna,
+                8 => _llaveSolapa,
+                9 => _llaveTalon,
                 _ => _llaveDe(ArmaDeFinal.kimura),
               },
               ini,
@@ -512,13 +582,31 @@ class _Montador {
         posSuelo = s.posicion;
         arriba = q;
         ver = s.variante == 2 ? 1 : 0;
-        final _Par base = _enElSuelo(posSuelo, ver);
+        final _Par base = switch (s.variante) {
+          3 => (_pechoAPechoP.con(tronco: 84, y: 0.15, mD: -30, mT: -50).en(0.24), _abajo2P.en(0.30, -1)),
+          4 => (_kesaP.en(0.34), _lateralAbajoP.con(hD: 60, cD: 100).en(0.28, -1)),
+          5 => (_porLaEspaldaP.con(y: 0.36, tronco: 30).en(-0.06), _tortugaP.con(y: 0.22).en(0.06)),
+          // Aplastado contra el tapiz, dejando pasar el reloj.
+          6 => (_porLaEspaldaP.con(y: 0.17, tronco: 70, cabeza: 24).en(-0.02), _bocaAbajoP.en(0.04)),
+          _ => _enElSuelo(posSuelo, ver),
+        };
+        final _Postura? arbitroDeAntes = arbitro;
         for (int k = 1; k <= 4; k++) {
           final double f = k.isEven ? 1 : -1;
+          // Con la espalda pegada, el árbitro se tira al tapiz y da la palmada.
+          if (s.variante == 3 && k >= 2) {
+            arbitro = _arrodilladoP.con(tronco: k >= 4 ? 80 : 60, hD: k >= 4 ? 40 : 110, cD: k >= 4 ? 10 : 80).en(q == 0 ? 0.78 : -0.78, q == 0 ? -1 : 1);
+          }
           clave(ini + d * (0.2 * k), _lados(q, base.$1.con(tronco: base.$1.tronco + 7 * f), base.$2.con(mD: base.$2.mD + 26 * f, mT: base.$2.mT - 20 * f, cabeza: base.$2.cabeza + 12 * f)),
               capas: _capasDelSuelo());
         }
         porrazo(ini + d * 0.2, 0.35, o);
+        if (s.variante == 3) {
+          porrazo(ini + d * 0.8, 0.6, o);
+          sonido(ini + d * 0.8, Sfx.crowd, vibra: true);
+        }
+        clave(ini + d * 0.95, _lados(q, base.$1, base.$2), capas: _capasDelSuelo());
+        arbitro = arbitroDeAntes;
       case Accion.volteo:
         sitio = _Sitio.suelo;
         arriba = q;
@@ -530,7 +618,50 @@ class _Montador {
         clave(ini + d * 0.42, _lados(q, _cayendoP.en(-0.02), _bocaAbajoP.con(tronco: 100).en(0.10, -1)), capas: _Capas.normal);
         clave(ini + d * 0.60, _lados(q, _lonaP.en(0.16, -1), _lonaP.en(0.10)), capas: _Capas.normal);
         porrazo(ini + d * 0.60, 0.5, o);
-        clave(ini + d * 0.82, agarrado);
+        if (s.variante == 1) {
+          // En cadena: sin soltar, rueda otra vez.
+          clave(ini + d * 0.70, agarrado);
+          clave(ini + d * 0.80, _lados(q, _cayendoP.en(-0.02), _bocaAbajoP.con(tronco: 100).en(0.10, -1)), capas: _Capas.normal);
+          clave(ini + d * 0.90, _lados(q, _lonaP.en(0.16, -1), _lonaP.en(0.10)), capas: _Capas.normal);
+          porrazo(ini + d * 0.90, 0.5, o);
+          sonido(ini + d * 0.92, Sfx.crowd);
+          clave(ini + d * 0.98, agarrado);
+        } else {
+          clave(ini + d * 0.82, agarrado);
+        }
+      case Accion.raspado when s.variante == 1:
+        // Inversión: desde abajo mete el brazo, sale por detrás y queda encima.
+        sitio = _Sitio.suelo;
+        clave(ini, neutro());
+        clave(ini + d * 0.30, _lados(q, _tortugaP.con(y: 0.30).en(0.02), _porLaEspaldaP.con(y: 0.40).en(-0.04)), capas: _Capas.normal);
+        clave(ini + d * 0.58, _lados(q, _rodillaP.con(tronco: 40, hD: 80, cD: 70).en(-0.26), _tortugaP.con(y: 0.26).en(0.10)), capas: _Capas.normal);
+        clave(ini + d * 0.84, _lados(q, _porLaEspaldaP.en(-0.02), _bocaAbajoP.en(0.02)), capas: _Capas.normal);
+        porrazo(ini + d * 0.84, 0.5, o);
+        sonido(ini + d * 0.3, Sfx.whoosh);
+        posSuelo = FightState.groundBack;
+        arriba = q;
+      case Accion.raspado when s.variante == 2:
+        // Escapada: hace base, se arranca las manos y se pone de pie.
+        sitio = _Sitio.suelo;
+        clave(ini, neutro());
+        clave(ini + d * 0.25, _lados(q, _tortugaP.en(0.04), _porLaEspaldaP.en(-0.04)), capas: _Capas.normal);
+        clave(ini + d * 0.50, _lados(q, _rodillaP.con(tronco: 30).en(-0.04), _porLaEspaldaP.con(y: 0.36, tronco: 40).en(0.14)), capas: _Capas.normal);
+        clave(ini + d * 0.78, _lados(q, _agacheP.en(-0.36), _rodillaP.en(0.28, -1)), capas: _Capas.normal);
+        sonido(ini + d * 0.55, Sfx.whoosh);
+        sitio = _Sitio.pie;
+      case Accion.raspado when s.variante == 3:
+        // Tirón a guardia: le agarra, se sienta, y desde abajo lo vuelca.
+        clave(ini, neutro());
+        clave(ini + d * 0.18, _lados(q, _clinchP.en(-0.12), _clinchP.en(0.18, -1)), capas: _Capas.normal);
+        clave(ini + d * 0.36, _lados(q, _sentadoP.con(tronco: -20, hD: 100, cD: 90).en(-0.04), _dobladoP.en(0.28, -1)),
+            curva: Curves.easeIn, capas: _Capas.normal);
+        porrazo(ini + d * 0.36, 0.3, o);
+        clave(ini + d * 0.54, _lados(q, _mariposaP.en(0.02), _enGuardiaP.en(0.28, -1)), capas: _Capas.normal);
+        clave(ini + d * 0.76, _lados(q, _shootP.con(y: 0.22).en(0.06), _lonaP.en(0.30, -1)), capas: _Capas.normal);
+        porrazo(ini + d * 0.76, 0.5, o);
+        sitio = _Sitio.suelo;
+        posSuelo = FightState.groundGuard;
+        arriba = q;
       case Accion.raspado:
         sitio = _Sitio.suelo;
         clave(ini, neutro());
@@ -539,6 +670,29 @@ class _Montador {
         porrazo(ini + d * 0.65, 0.5, o);
         posSuelo = s.posicion == FightState.standing ? FightState.groundGuard : s.posicion;
         arriba = q;
+      case Accion.empujonFuera when s.variante == 1:
+        // Le coge del brazo, da un paso atrás y le deja salir de largo.
+        sitio = _Sitio.pie;
+        clave(ini, neutro());
+        final double x1 = rumbo * (q == 0 ? 1 : -1);
+        clave(ini + d * 0.25, _lados(q, _agarreP.en(-0.10 + x1), _agarreP.en(0.18 + x1, -1)), capas: _Capas.normal);
+        clave(ini + d * 0.50, _lados(q, _atrasP.con(tronco: -26, hD: 96, cD: 92, hT: 80, cT: 90).en(-0.50 + x1), _shootP.con(y: 0.42, tronco: 46).en(-0.14 + x1, -1)),
+            curva: Curves.easeIn, capas: _Capas.normal);
+        clave(ini + d * 0.80, _lados(q, _perfilP.en(-0.22 + x1), _cayendoP.en(-0.82 + x1, -1)), curva: Curves.easeOut, capas: _Capas.normal);
+        porrazo(ini + d * 0.80, 0.3, o);
+        sonido(ini + d * 0.35, Sfx.whoosh);
+      case Accion.empujonFuera when s.variante == 2:
+        // Las dos manos al pecho y el otro se cae de la plataforma.
+        sitio = _Sitio.pie;
+        clave(ini, neutro());
+        final double x2 = rumbo * (q == 0 ? 1 : -1);
+        clave(ini + d * 0.25, _lados(q, _perfilP.con(y: 0.40, hD: 40, cD: 160, hT: 30, cT: 160).en(-0.04 + x2), _guardia(0.30 + x2, -1)), curva: Curves.easeIn);
+        clave(ini + d * 0.42, _lados(q, _estocadaP.con(hT: 92, cT: 92).en(0.12 + x2), _tocado(0.44 + x2, -1)), curva: Curves.easeIn);
+        golpe(ini + d * 0.42, _Parte.manoD, 0.8, q);
+        clave(ini + d * 0.66, _lados(q, _estocadaP.con(hT: 92, cT: 92).en(0.14 + x2), _cayendoP.con(y: 0.50).en(0.86 + x2, -1)), capas: _Capas.normal);
+        clave(ini + d * 0.90, _lados(q, _perfilP.en(0.10 + x2), _lonaP.en(1.02 + x2, -1)), curva: Curves.easeIn, capas: _Capas.normal);
+        porrazo(ini + d * 0.90, 0.8, o);
+        sonido(ini + d * 0.92, Sfx.crowd, vibra: true);
       case Accion.empujonFuera:
         sitio = _Sitio.pie;
         clave(ini, neutro());
@@ -550,14 +704,34 @@ class _Montador {
         clave(ini + d * 0.85, _lados(q, _base(0.20 + x), _cayendoP.en(0.92 + x, -1)), capas: _Capas.normal);
         porrazo(ini + d * 0.85, 0.4, o);
         sonido(ini + d * 0.3, Sfx.whoosh);
+      case Accion.saludo:
+        sitio = _Sitio.pie;
+        clave(ini, neutro());
+        final (_Postura yo, _Postura el) = _saludoDe();
+        clave(ini + d * 0.30, (yo.en(-0.22), el.en(0.22, -1)), capas: _Capas.normal);
+        clave(ini + d * 0.62, (yo.en(-0.22), el.en(0.22, -1)), capas: _Capas.normal);
+        clave(ini + d * 0.80, (_base(-0.30), _base(0.30, -1)), capas: _Capas.normal);
+        if (estilo == Estilo2D.boxeo || estilo == Estilo2D.kick) sonido(ini + d * 0.32, Sfx.bellStart);
       case Accion.celebracion:
         sitio = _Sitio.pie;
         clave(ini, neutro());
         arbitro = _esperaP.en(0, q == 0 ? -1 : 1);
-        clave(ini + d * 0.35, _lados(q, _victoriaP.en(-0.28), _abatidoP.en(0.34, -1)), capas: _Capas.normal);
-        clave(ini + d * 0.65, _lados(q, _victoria2P.en(-0.28), _abatidoP.en(0.34, -1)), capas: _Capas.normal);
-        clave(ini + d, _lados(q, _victoriaP.en(-0.28), _abatidoP.en(0.34, -1)), capas: _Capas.normal);
-        sonido(ini + d * 0.3, Sfx.crowd, vibra: true);
+        clave(ini + d * 0.22, _lados(q, _victoriaP.en(-0.28), _abatidoP.en(0.34, -1)), capas: _Capas.normal);
+        clave(ini + d * 0.42, _lados(q, _victoria2P.en(-0.28), _abatidoP.en(0.34, -1)), capas: _Capas.normal);
+        sonido(ini + d * 0.2, Sfx.crowd, vibra: true);
+        if (estilo == Estilo2D.karate || estilo == Estilo2D.taekwondo || estilo == Estilo2D.judo) {
+          // Se colocan, se saludan y el árbitro señala al que ha ganado.
+          clave(ini + d * 0.60, _lados(q, _esperaP.en(-0.30), _esperaP.en(0.30, -1)), capas: _Capas.normal);
+          clave(ini + d * 0.78, _lados(q, _reverenciaP.en(-0.30), _reverenciaP.en(0.30, -1)), capas: _Capas.normal);
+          arbitro = _paraP.con(hD: 112, cD: 112, hT: 10, cT: 20).en(0, q == 0 ? -1 : 1);
+          clave(ini + d, _lados(q, _esperaP.en(-0.30), _esperaP.en(0.30, -1)), capas: _Capas.normal);
+        } else {
+          // El árbitro en medio y le levanta la mano al que gana.
+          clave(ini + d * 0.62, _lados(q, _esperaP.en(-0.24), _abatidoP.en(0.26, -1)), capas: _Capas.normal);
+          arbitro = _esperaP.con(hD: 150, cD: 160).en(0, q == 0 ? -1 : 1);
+          clave(ini + d * 0.80, _lados(q, _brazoArriba(0).en(-0.18), _abatidoP.en(0.26, -1)), capas: _Capas.normal);
+          clave(ini + d, _lados(q, _brazoArriba(0).en(-0.18), _abatidoP.en(0.26, -1)), capas: _Capas.normal);
+        }
         return;
       case Accion.finDeLaPelea:
         _final(s, porSumision);
@@ -569,6 +743,18 @@ class _Montador {
     clave(ini + d, neutro());
     plano(ini + d);
   }
+
+  /// Cómo se saluda antes de empezar en cada deporte.
+  (_Postura, _Postura) _saludoDe() => switch (estilo) {
+        // Reverencia.
+        Estilo2D.karate || Estilo2D.taekwondo || Estilo2D.judo => (_reverenciaP, _reverenciaP),
+        // Chocan los guantes.
+        Estilo2D.boxeo || Estilo2D.kick => (_chocaP, _chocaP),
+        // La palmada y el puño del jiu-jitsu.
+        Estilo2D.jiujitsu || Estilo2D.sinKimono => (_palmadaP, _palmadaP),
+        // La mano, como en la lucha.
+        _ => (_manoP, _manoP),
+      };
 
   void _llave(int q, _Llave l, double ini, double d, {required bool fin}) {
     _Par de(_Par p) => _lados(q, p.$1, p.$2);
@@ -642,6 +828,25 @@ class _Montador {
   }
 }
 
+
+/// La estrangulación con la solapa: montado, cruza las manos en el cuello del
+/// kimono y se echa encima.
+final _Llave _llaveSolapa = _Llave(
+    (_montadoP.con(tronco: 30, hD: 70, cD: 50, hT: 80, cT: 40).en(0.36), _abajoP.con(hD: 120, cD: 160).en(0.30, -1)),
+    (_montadoP.con(tronco: 58, cabeza: 34, hD: 60, cD: 20, hT: 70, cT: 10).en(0.36), _abajoP.con(hD: 135, cD: 175, cabeza: 34, mD: 140).en(0.30, -1)),
+    _Capas.normal,
+    _Junta.cuello,
+    const [_Agarre(_Parte.manoD, _Blanco.garganta), _Agarre(_Parte.manoT, _Blanco.nuca, encima: false)]);
+
+/// La llave de talón: los dos sentados, las piernas enredadas, y gira el pie.
+final _Llave _llaveTalon = _Llave(
+    (_sentadoP.con(tronco: -40, cabeza: 10, hD: 60, cD: 130, hT: 40, cT: 150, mD: 112, rD: 70).en(-0.18),
+        _sentadoP.con(tronco: -24, mD: 96, rD: 92, mT: 70, rT: 20).en(0.34, -1)),
+    (_sentadoP.con(tronco: -78, cabeza: 40, hD: 40, cD: 150, hT: 20, cT: 170, mD: 122, rD: 60).en(-0.18),
+        _sentadoP.con(tronco: -66, cabeza: -24, hD: -60, cD: -40, mD: 100, rD: 100, mT: 82, rT: 36).en(0.34, -1)),
+    _Capas.normal,
+    _Junta.codo,
+    const []);
 
 /// La llave de pierna: sentado, con el pie del otro bajo el brazo.
 final _Llave _llaveDePierna = _Llave(
