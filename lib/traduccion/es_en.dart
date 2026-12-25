@@ -10997,7 +10997,7 @@ const Map<String, String> kEsEn = {
   'Lo borran. Ya hay doscientas copias.': 'They take it down. There are already two hundred copies.',
   'Lo borras y te disculpas. {0}y la cosa se calma.': 'You delete it and apologise. {0}and things calm down.',
   'Lo borraste tú, y ahora está en mil sitios, con música y sin tu nombre.': 'You deleted it, and now it\'s in a thousand places, with music and without your name.',
-  'Lo básico para empezar. Sacos viejos, una jaula oxidada y muchas ganas.': 'The basics to get started. Old bags, a rusty cage and plenty of desire.',
+  'Lo básico para empezar. Sacos viejos, hierros oxidados y muchas ganas.': 'The basics to get started. Old bags, rusty iron and plenty of desire.',
   'Lo básico, en una hoja': 'The basics, on one page',
   'Lo cambia. Pasa el sábado mirando el móvil.': 'Weekend swapped. Saturday goes by staring at a phone.',
   'Lo cansado que estás. Sube al entrenar y baja al descansar.': 'How tired you are. It goes up when you train and down when you rest.',

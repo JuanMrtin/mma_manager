@@ -10997,7 +10997,7 @@ const Map<String, String> kEsPt = {
   'Lo borran. Ya hay doscientas copias.': 'Apagam. Já existem duzentas cópias.',
   'Lo borras y te disculpas. {0}y la cosa se calma.': 'Você apaga e se desculpa. {0}e a coisa se acalma.',
   'Lo borraste tú, y ahora está en mil sitios, con música y sin tu nombre.': 'Você apagou, e agora está em mil lugares, com música e sem o seu nome.',
-  'Lo básico para empezar. Sacos viejos, una jaula oxidada y muchas ganas.': 'O básico para começar. Sacos velhos, uma grade enferrujada e muita vontade.',
+  'Lo básico para empezar. Sacos viejos, hierros oxidados y muchas ganas.': 'O básico para começar. Sacos velhos, ferros enferrujados e muita vontade.',
   'Lo básico, en una hoja': 'O básico, em uma folha',
   'Lo cambia. Pasa el sábado mirando el móvil.': 'Troca. Passa o sábado olhando o celular.',
   'Lo cansado que estás. Sube al entrenar y baja al descansar.': 'O quanto você está cansado. Sobe ao treinar e baixa ao descansar.',
