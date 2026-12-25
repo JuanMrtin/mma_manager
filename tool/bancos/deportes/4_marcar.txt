@@ -142,6 +142,20 @@ Dwi chagi de {0}. {1} venía corriendo hacia ella. Cuatro. | Dwi chagi by {0}. {
 # una patada en giro a la cabeza
 {0} gira entero y el talón encuentra el casco. Seis. La grada, en pie. | {0} spins all the way and the heel finds the helmet. Six. The stands are up. | {0} gira inteiro e o calcanhar acha o capacete. Seis. A arquibancada de pé.
 Dwi huryeo de {0}. A {1} se le tuerce el casco. Seis. | Dwi huryeo by {0}. {1}'s helmet goes crooked. Six. | Dwi huryeo de {0}. O capacete de {1} entorta. Seis.
+# esq.respira
+Respira. Por la nariz. Vuelve a lo tuyo. | Breathe. Through the nose. Get back to your game. | Respira. Pelo nariz. Volta para o seu jogo.
+Tranquilo, recupera. Ahora, con cabeza. | Easy, recover. Now use your head. | Calma, recupera. Agora, com a cabeça.
+# esq.presion
+¡Ahora! ¡No le dejes respirar! | Now! Don't let him breathe! | Agora! Não deixa ele respirar!
+¡Vas por detrás! ¡Ve a buscarlo! | You're behind! Go and get it! | Você está atrás! Vai buscar!
+¡No esperes más! ¡Todo lo que tengas! | Stop waiting! Everything you've got! | Não espera mais! Tudo o que você tem!
+# esq.cuidado
+Sin regalar nada. Que arriesgue él. | Give him nothing. Let him take the risks. | Não entrega nada. Que ele se arrisque.
+Cabeza fría. Ni un error. | Cool head. Not one mistake. | Cabeça fria. Nenhum erro.
+Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está na frente. Não complica.
+# esq.ajuste
+Siempre entra igual. Espérale y marca primero. | He comes in the same way every time. Wait and score first. | Ele entra sempre igual. Espera e marca primeiro.
+Al salir baja la guardia. Ahí está. | He drops his guard on the way out. There it is. | Na saída ele baixa a guarda. Está ali.
 
 ## sanda
 # salir
@@ -220,3 +234,17 @@ Lateral de {0} en el borde. {1} cae a la colchoneta de abajo. Dos. | Side kick b
 # una patada lateral que lo tumba
 Lateral de {0} a la boca del estómago. {1} se encoge en la plataforma. No sigue. | Side kick by {0} to the pit of the stomach. {1} curls up on the platform. He can't go on. | Lateral de {0} na boca do estômago. {1} se encolhe na plataforma. Não continua.
 {1} entra corriendo y se come el talón de {0}. Le cuentan hasta diez. | {1} runs in and eats {0}'s heel. He's counted to ten. | {1} entra correndo e leva o calcanhar de {0}. Contam até dez.
+# esq.respira
+Respira. Por la nariz. Vuelve a lo tuyo. | Breathe. Through the nose. Get back to your game. | Respira. Pelo nariz. Volta para o seu jogo.
+Tranquilo, recupera. Ahora, con cabeza. | Easy, recover. Now use your head. | Calma, recupera. Agora, com a cabeça.
+# esq.presion
+¡Ahora! ¡No le dejes respirar! | Now! Don't let him breathe! | Agora! Não deixa ele respirar!
+¡Vas por detrás! ¡Ve a buscarlo! | You're behind! Go and get it! | Você está atrás! Vai buscar!
+¡No esperes más! ¡Todo lo que tengas! | Stop waiting! Everything you've got! | Não espera mais! Tudo o que você tem!
+# esq.cuidado
+Sin regalar nada. Que arriesgue él. | Give him nothing. Let him take the risks. | Não entrega nada. Que ele se arrisque.
+Cabeza fría. Ni un error. | Cool head. Not one mistake. | Cabeça fria. Nenhum erro.
+Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está na frente. Não complica.
+# esq.ajuste
+Siempre entra igual. Espérale y marca primero. | He comes in the same way every time. Wait and score first. | Ele entra sempre igual. Espera e marca primeiro.
+Al salir baja la guardia. Ahí está. | He drops his guard on the way out. There it is. | Na saída ele baixa a guarda. Está ali.

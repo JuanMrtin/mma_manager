@@ -9248,6 +9248,46 @@ ES: {0} cae de espaldas. {1} no ha doblado ni una rodilla. Victoria total.
 EN: {0} lands on his back. {1} hasn't bent a knee. Total victory.
 PT: {0} cai de costas. {1} não dobrou nem um joelho. Vitória total.
 
+ES: Respira. Por la nariz. Vuelve a lo tuyo.
+EN: Breathe. Through the nose. Get back to your game.
+PT: Respira. Pelo nariz. Volta para o seu jogo.
+
+ES: Tranquilo, recupera. Ahora, con cabeza.
+EN: Easy, recover. Now use your head.
+PT: Calma, recupera. Agora, com a cabeça.
+
+ES: ¡Ahora! ¡No le dejes respirar!
+EN: Now! Don't let him breathe!
+PT: Agora! Não deixa ele respirar!
+
+ES: ¡Vas por detrás! ¡Ve a buscarlo!
+EN: You're behind! Go and get it!
+PT: Você está atrás! Vai buscar!
+
+ES: ¡No esperes más! ¡Todo lo que tengas!
+EN: Stop waiting! Everything you've got!
+PT: Não espera mais! Tudo o que você tem!
+
+ES: Sin regalar nada. Que arriesgue él.
+EN: Give him nothing. Let him take the risks.
+PT: Não entrega nada. Que ele se arrisque.
+
+ES: Cabeza fría. Ni un error.
+EN: Cool head. Not one mistake.
+PT: Cabeça fria. Nenhum erro.
+
+ES: Vas por delante. No te compliques.
+EN: You're ahead. Keep it simple.
+PT: Você está na frente. Não complica.
+
+ES: Gánale el agarre antes de entrar. Ahí lo tienes.
+EN: Win the grip before you go in. It's there.
+PT: Ganha a pegada antes de entrar. Está ali.
+
+ES: Siempre entra por el mismo lado. Espérale ahí.
+EN: He always comes in from the same side. Wait for him there.
+PT: Ele sempre entra pelo mesmo lado. Espera ali.
+
 ES: Hay veinte minutos. Hielo en la ceja, casco al suelo y vendas nuevas.
 EN: Twenty minutes. Ice on the eyebrow, helmet on the floor and fresh wraps.
 PT: São vinte minutos. Gelo na sobrancelha, capacete no chão e bandagens novas.
@@ -10184,6 +10224,14 @@ ES: Codo alto, muñeca dentro. {0} aguanta por orgullo dos segundos más.
 EN: High elbow, wrist in. {0} hangs on two more seconds out of pride.
 PT: Cotovelo alto, punho dentro. {0} aguenta por orgulho mais dois segundos.
 
+ES: No le des la posición. Primero las manos.
+EN: Don't give him the position. Hands first.
+PT: Não dá a posição. Primeiro as mãos.
+
+ES: Cuando avanza, deja un brazo suelto. Míralo.
+EN: When he moves up, he leaves an arm loose. Watch it.
+PT: Quando ele avança, deixa um braço solto. Olha.
+
 ES: Hay veinte minutos. Hielo en los pómulos, que las palmas también dejan marca.
 EN: Twenty minutes. Ice on the cheekbones: palms leave a mark too.
 PT: São vinte minutos. Gelo nas bochechas, que as palmas também deixam marca.
@@ -10760,6 +10808,14 @@ ES: El árbitro mete la cara a ras de tapiz y golpea. Tocado de {0}.
 EN: The referee puts his face to the mat and slaps it. Fall for {0}.
 PT: O árbitro põe o rosto rente ao tapete e bate. Encostamento de {0}.
 
+ES: Baja más que él y gana la cabeza.
+EN: Get lower than him and win the head.
+PT: Fica mais baixo que ele e ganha a cabeça.
+
+ES: Se cansa con tus manos encima. No le sueltes.
+EN: He tires with your hands on him. Don't let go.
+PT: Ele cansa com as suas mãos em cima. Não solta.
+
 ES: Hay veinte minutos. Agua, el protector de orejas al cuello y los apuntes cerrados.
 EN: Twenty minutes. Water, headgear round your neck and your notes shut.
 PT: São vinte minutos. Água, o protetor de orelhas no pescoço e os cadernos fechados.
@@ -11332,6 +11388,14 @@ ES: Dwi huryeo de {0}. A {1} se le tuerce el casco. Seis.
 EN: Dwi huryeo by {0}. {1}'s helmet goes crooked. Six.
 PT: Dwi huryeo de {0}. O capacete de {1} entorta. Seis.
 
+ES: Siempre entra igual. Espérale y marca primero.
+EN: He comes in the same way every time. Wait and score first.
+PT: Ele entra sempre igual. Espera e marca primeiro.
+
+ES: Al salir baja la guardia. Ahí está.
+EN: He drops his guard on the way out. There it is.
+PT: Na saída ele baixa a guarda. Está ali.
+
 ES: Subir a la plataforma
 EN: Step up to the platform
 PT: Subir à plataforma
@@ -11899,6 +11963,14 @@ PT: Chute alto de {0}. O capacete de {1} gira.
 ES: {0} encuentra el hueco por debajo del peto. {1} se dobla y el árbitro lo para.
 EN: {0} finds the gap under the chest guard. {1} folds and the referee stops it.
 PT: {0} acha a brecha sob o colete. {1} se dobra e o árbitro para.
+
+ES: Baja las manos cuando sale. Ahí está.
+EN: He drops his hands on the way out. There it is.
+PT: Ele baixa as mãos na saída. Está ali.
+
+ES: Tira siempre lo mismo para entrar. Cuéntalo y responde.
+EN: He opens the same way every time. Count it and answer.
+PT: Ele entra sempre com o mesmo. Conta e responde.
 
 ES: Hay veinte minutos. Agua, botines desatados y el pantalón largo remangado.
 EN: Twenty minutes. Water, foot guards untied and the long pants rolled up.

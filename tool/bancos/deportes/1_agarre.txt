@@ -176,6 +176,20 @@ Llave de rodilla de {0}. {1} grita antes de palmear. Se acabó. | Kneebar by {0}
 # una proyección perfecta, sin caer con él
 {0} lo lanza y se queda de pie mirándolo. Victoria total. | {0} throws him and stays on his feet watching. Total victory. | {0} arremessa e fica de pé olhando. Vitória total.
 {1} cae de espaldas. {0} no ha doblado ni una rodilla. Victoria total. | {1} lands on his back. {0} hasn't bent a knee. Total victory. | {1} cai de costas. {0} não dobrou nem um joelho. Vitória total.
+# esq.respira
+Respira. Por la nariz. Vuelve a lo tuyo. | Breathe. Through the nose. Get back to your game. | Respira. Pelo nariz. Volta para o seu jogo.
+Tranquilo, recupera. Ahora, con cabeza. | Easy, recover. Now use your head. | Calma, recupera. Agora, com a cabeça.
+# esq.presion
+¡Ahora! ¡No le dejes respirar! | Now! Don't let him breathe! | Agora! Não deixa ele respirar!
+¡Vas por detrás! ¡Ve a buscarlo! | You're behind! Go and get it! | Você está atrás! Vai buscar!
+¡No esperes más! ¡Todo lo que tengas! | Stop waiting! Everything you've got! | Não espera mais! Tudo o que você tem!
+# esq.cuidado
+Sin regalar nada. Que arriesgue él. | Give him nothing. Let him take the risks. | Não entrega nada. Que ele se arrisque.
+Cabeza fría. Ni un error. | Cool head. Not one mistake. | Cabeça fria. Nenhum erro.
+Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está na frente. Não complica.
+# esq.ajuste
+Gánale el agarre antes de entrar. Ahí lo tienes. | Win the grip before you go in. It's there. | Ganha a pegada antes de entrar. Está ali.
+Siempre entra por el mismo lado. Espérale ahí. | He always comes in from the same side. Wait for him there. | Ele sempre entra pelo mesmo lado. Espera ali.
 
 ## combatSambo
 # salir
@@ -264,6 +278,20 @@ Codo de {0} al romper el agarre. El árbitro ni cuenta. | Elbow by {0} on the br
 # una estrangulación
 {0} cruza la solapa por debajo del casco y aprieta. {1} palmea. | {0} crosses the lapel under the helmet and squeezes. {1} taps. | {0} cruza a gola por baixo do capacete e aperta. {1} bate.
 {0} le coge la espalda y cierra el brazo. Dos palmadas de {1}. | {0} takes his back and closes the arm. Two taps from {1}. | {0} pega as costas e fecha o braço. Duas batidas de {1}.
+# esq.respira
+Respira. Por la nariz. Vuelve a lo tuyo. | Breathe. Through the nose. Get back to your game. | Respira. Pelo nariz. Volta para o seu jogo.
+Tranquilo, recupera. Ahora, con cabeza. | Easy, recover. Now use your head. | Calma, recupera. Agora, com a cabeça.
+# esq.presion
+¡Ahora! ¡No le dejes respirar! | Now! Don't let him breathe! | Agora! Não deixa ele respirar!
+¡Vas por detrás! ¡Ve a buscarlo! | You're behind! Go and get it! | Você está atrás! Vai buscar!
+¡No esperes más! ¡Todo lo que tengas! | Stop waiting! Everything you've got! | Não espera mais! Tudo o que você tem!
+# esq.cuidado
+Sin regalar nada. Que arriesgue él. | Give him nothing. Let him take the risks. | Não entrega nada. Que ele se arrisque.
+Cabeza fría. Ni un error. | Cool head. Not one mistake. | Cabeça fria. Nenhum erro.
+Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está na frente. Não complica.
+# esq.ajuste
+Gánale el agarre antes de entrar. Ahí lo tienes. | Win the grip before you go in. It's there. | Ganha a pegada antes de entrar. Está ali.
+Siempre entra por el mismo lado. Espérale ahí. | He always comes in from the same side. Wait for him there. | Ele sempre entra pelo mesmo lado. Espera ali.
 
 ## jiujitsu
 # salir
@@ -355,3 +383,17 @@ Con la solapa de {1}, por detrás de la nuca de {1}. {0} solo tiene que esperar.
 # una llave de brazo
 {0} gira la cadera y se queda con el brazo. {1} palmea antes de que lo estire. | {0} swings his hips and keeps the arm. {1} taps before it straightens. | {0} gira o quadril e fica com o braço. {1} bate antes de esticar.
 Desde la guardia, {0} pasa la pierna por delante de la cara. Brazo recto. Se acabó. | From guard, {0} throws the leg over the face. Straight arm. It's over. | Da guarda, {0} passa a perna na frente do rosto. Braço reto. Acabou.
+# esq.respira
+Respira. Por la nariz. Vuelve a lo tuyo. | Breathe. Through the nose. Get back to your game. | Respira. Pelo nariz. Volta para o seu jogo.
+Tranquilo, recupera. Ahora, con cabeza. | Easy, recover. Now use your head. | Calma, recupera. Agora, com a cabeça.
+# esq.presion
+¡Ahora! ¡No le dejes respirar! | Now! Don't let him breathe! | Agora! Não deixa ele respirar!
+¡Vas por detrás! ¡Ve a buscarlo! | You're behind! Go and get it! | Você está atrás! Vai buscar!
+¡No esperes más! ¡Todo lo que tengas! | Stop waiting! Everything you've got! | Não espera mais! Tudo o que você tem!
+# esq.cuidado
+Sin regalar nada. Que arriesgue él. | Give him nothing. Let him take the risks. | Não entrega nada. Que ele se arrisque.
+Cabeza fría. Ni un error. | Cool head. Not one mistake. | Cabeça fria. Nenhum erro.
+Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está na frente. Não complica.
+# esq.ajuste
+Gánale el agarre antes de entrar. Ahí lo tienes. | Win the grip before you go in. It's there. | Ganha a pegada antes de entrar. Está ali.
+Siempre entra por el mismo lado. Espérale ahí. | He always comes in from the same side. Wait for him there. | Ele sempre entra pelo mesmo lado. Espera ali.
