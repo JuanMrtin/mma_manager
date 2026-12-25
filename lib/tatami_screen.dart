@@ -178,10 +178,14 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
       aguante: rival ? c.b.gas : c.a.gas,
       quedan: c.r.periodos - c.periodo + 1);
 
+  /// Lo último que ha dicho el otro rincón: el tuyo no lo repite.
+  String? _fraseDelRival;
+
   void _hablaElRival(CombateDeTapiz c) {
     final suyo = _sugerido(c, rival: true);
     c.aconsejar(c.b, suyo);
     final String frase = fraseDelConsejo(suyo, _rng, deporte: _x.deporte, aFavor: c.cerrados.isEmpty ? null : -_aFavor(c));
+    _fraseDelRival = frase;
     _charla.add((c.relato.length, '${traducir('Rincón rival')}: "${traducir(frase)}"', AppColors.muted));
   }
 
@@ -189,7 +193,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     final c = _ahora!;
     if (!_consejoPendiente || c.acabado) return;
     c.aconsejar(c.a, consejo);
-    final String frase = fraseDelConsejo(consejo, _rng, deporte: _x.deporte, aFavor: c.cerrados.isEmpty ? null : _aFavor(c));
+    final String frase = fraseDelConsejo(consejo, _rng, deporte: _x.deporte, aFavor: c.cerrados.isEmpty ? null : _aFavor(c), distintaDe: _fraseDelRival);
     _consejoPendiente = false;
     _charla.add((c.relato.length, '${traducir('Tu esquina')}: «${traducir(frase)}»', AppTheme.skin.ink));
   }
@@ -682,7 +686,8 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
           ]),
           const SizedBox(height: 8),
         ],
-        if (!c.acabado) ...[
+        // Hasta que no se ha visto el final, los mandos siguen: quitarlos lo destripa.
+        if (!acabada) ...[
           Row(children: [
             for (final (i, p) in PlanDeTapiz.values.where((p) => p != PlanDeTapiz.guardar || _puedeGuardar(c)).indexed) ...[
               if (i > 0) const SizedBox(width: 6),
@@ -703,7 +708,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
           const SizedBox(height: 8),
         ],
         Row(children: [
-          if (!c.acabado) ...[BotonDeAuto(modo: _autoModo, onTap: _cambiarAuto), const SizedBox(width: 8)],
+          if (!acabada) ...[BotonDeAuto(modo: _autoModo, onTap: _cambiarAuto), const SizedBox(width: 8)],
           Expanded(
             child: CtaButton(
               key: const Key('siguienteTramo'),
