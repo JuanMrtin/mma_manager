@@ -1311,7 +1311,8 @@ Manager({
     for (final f in balance.fichados) {
       final liga = balance.destinos[f];
       if (liga != null) recordarFichaje(f, liga);
-      if (liga?.acronym == 'UFA' && f.weightClass == peso && contados < 5) {
+      // «Llega a tu división» no le dice nada a quien no está en la jaula.
+      if (liga?.acronym == 'UFA' && f.weightClass == peso && contados < 5 && !viveDeOtroDeporte) {
         _addSocialNews('${f.name}, ${f.age} años, ficha por la UFA. '
             'Llega a tu división con ${f.wins}-${f.losses}.');
         contados++;
@@ -2612,7 +2613,8 @@ Manager({
 
   /// Cada mes: si entras en la lista (top 10) o llegas al uno, se cuenta.
   void _revisarLaLista() {
-    if (_globalFighters.isEmpty) return;
+    // Es la lista del MMA.
+    if (_globalFighters.isEmpty || viveDeOtroDeporte) return;
     final (_, puesto) = listaDeLosMasRicos(cuantos: 1);
     if (puesto <= 0 || puesto > 10) return;
     final int antes = patrimonio.mejorPuesto;
@@ -6220,6 +6222,8 @@ Manager({
       gp.firmada = false;
       _retirarseDelGrandPrix('se cae de su pelea');
     }
+    // Viviendo de otro deporte no te invita nadie de la jaula.
+    if (viveDeOtroDeporte) return;
     final League? liga = currentLeague;
     final FormatoGP? f = liga == null ? null : kGrandPrix[liga.acronym];
     if (liga == null || f == null || month != f.mes || week > 10) return;
@@ -6436,7 +6440,7 @@ Manager({
       if (r.enLaCasa) currentFighter.gainFollowers(kFamaPorFase[r.fase] ~/ 12);
       return;
     }
-    if (month != kMesCasting || anoDelCasting == year || pendingEvent != null || _eventCooldown > 0 || !isProfessional) {
+    if (month != kMesCasting || anoDelCasting == year || pendingEvent != null || _eventCooldown > 0 || !isProfessional || viveDeOtroDeporte) {
       return;
     }
     if (scheduledFight != null || currentOffer != null || suspendido || injuredWeeks > 0 || parado != null || isInKots || enGrandPrix) {
@@ -7113,7 +7117,7 @@ Manager({
   void _quizaCaraACara() {
     final ScheduledFight? sf = scheduledFight;
     final League? liga = currentLeague;
-    if (sf == null || liga == null || sf.caraACara || sf.isKotsFight || sf.reality || esDiaDeTorneo) return;
+    if (sf == null || liga == null || sf.caraACara || sf.isKotsFight || sf.reality || esDiaDeTorneo || viveDeOtroDeporte) return;
     if (!isProfessional || pendingEvent != null || _eventCooldown > 0 || pesaje != null || liga.prestige < 20) return;
     final int faltan = weeksUntilFight();
     if (faltan < 1 || faltan > 3) return;
@@ -8756,7 +8760,8 @@ Manager({
 
   /// Una leyenda retirada pasa por el gimnasio y ofrece una semana de trabajo.
   void _quizaLeyenda() {
-    if (!isProfessional || isRetired || fuera != null || pendingEvent != null || _eventCooldown > 0) return;
+    // La visita es de una leyenda de la jaula: a quien vive de otra cosa no.
+    if (!isProfessional || isRetired || fuera != null || pendingEvent != null || _eventCooldown > 0 || viveDeOtroDeporte) return;
     if (leyendasRetiradas.isEmpty || currentLeague == null) return;
     if (_rng.nextDouble() >= 0.006) return;
     final List<LeyendaRetirada> recientes = leyendasRetiradas.take(40).toList();

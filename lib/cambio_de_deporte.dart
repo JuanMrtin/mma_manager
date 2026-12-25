@@ -95,7 +95,9 @@ extension CambioDeDeporte on Manager {
       return;
     }
     final Deporte? d = deportePrincipal;
-    if (!viveDeOtroDeporte || d == null || currentFighter.age < 19 || injuredWeeks > 0 || pendingEvent != null) return;
+    // Sin dedicarle nada a la jaula, ninguna promotora de MMA te llama: cada
+    // uno con su disciplina.
+    if (!viveDeOtroDeporte || d == null || universo.jaulaDedicas == 0 || currentFighter.age < 19 || injuredWeeks > 0 || pendingEvent != null) return;
     if (mesDeHoy - universo.ultimaOferta < 11 || currentFighter.age > 37) return;
     final int v = max(valorDeportivo, valorComercial);
     if (v < 34 || r.nextInt(1000) >= (25 + (v - 34) * 1.4) * (universo.jaulaDedicas > 0 ? 1.7 : 1)) return;

@@ -737,7 +737,7 @@ extension AficionDeLaPartida on Manager {
         x.respuesta = RespuestaAlRumor.callas;
         m._contentos(liga ? -5 : 0);
         m.gestoAnte(Mirada.medios, 2);
-        return liga ? 'Cenas con el teléfono boca abajo.\nEn ${m.currentLeague?.siglas ?? ''} se fijan en que no has dicho que no.' : 'Entrenas como cualquier día. Nadie pregunta, y se nota que nadie pregunta.';
+        return liga && !m.viveDeOtroDeporte ? 'Cenas con el teléfono boca abajo.\nEn ${m.currentLeague?.siglas ?? ''} se fijan en que no has dicho que no.' : 'Entrenas como cualquier día. Nadie pregunta, y se nota que nadie pregunta.';
       },
       optionC: 'Subir una foto de una maleta',
       onOptionC: (m) {
