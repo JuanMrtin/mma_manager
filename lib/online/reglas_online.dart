@@ -32,6 +32,28 @@ const int kBajaDesde = 5;
 int puntosAlSubir(int division) =>
     division <= kMetaDeDivision.length ? kMetaDeDivision[division - 1] ~/ 10 : 50;
 
+/// Las marcas del camino: en cada división hay tres, y cada una desbloquea una
+/// mejora. En Leyenda, que no tiene meta, una cada [kPuntosPorMarca].
+const int kMarcas = 3, kPuntosPorMarca = 300;
+
+/// Los puntos a los que está la marca [n] (1 a 3).
+int puntosDeLaMarca(int division, int n) => division <= kMetaDeDivision.length
+    ? (kMetaDeDivision[division - 1] * n + kMarcas) ~/ (kMarcas + 1)
+    : kPuntosPorMarca * n;
+
+/// Cuántas marcas se alcanzan con [puntos].
+int marcaDe(int division, int puntos) {
+  int n = 0;
+  while (n < kMarcas && puntos >= puntosDeLaMarca(division, n + 1)) {
+    n++;
+  }
+  return n;
+}
+
+/// Las mejoras que se pueden tener en total: las de las divisiones de abajo y
+/// las que se han ido desbloqueando en esta.
+int mejorasAbiertas(int division, int marca) => kTopeDeDivision[division - 1] - kPuntosDeSalida - kMarcas + marca;
+
 /// Los estilos del online. Todos suman lo mismo (+5): cambia dónde eres bueno,
 /// no cuánto. Medido con el motor: entre iguales, cada uno gana entre el 48 %
 /// y el 51 % contra los demás. Los nombres son los que guarda la base de datos.
@@ -61,9 +83,9 @@ int costeDeLaMejora(int hechas) => 100 + 20 * hechas;
 /// Los atributos con los que se pelea: el reparto de salida más las mejoras
 /// que caben en la división. [mejoras] son índices de [kAtributosOnline] en el
 /// orden en que se compraron; si has bajado, solo cuentan las primeras.
-List<int> atributosEfectivos(List<int> base, List<int> mejoras, int division) {
+List<int> atributosEfectivos(List<int> base, List<int> mejoras, int division, [int marca = kMarcas]) {
   final List<int> r = [...base];
-  for (final i in mejoras.take(kTopeDeDivision[division - 1] - kPuntosDeSalida)) {
+  for (final i in mejoras.take(mejorasAbiertas(division, marca))) {
     r[i]++;
   }
   return r;

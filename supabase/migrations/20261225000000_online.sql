@@ -32,6 +32,9 @@ create table peleadores (
   monedas int not null default 0 check (monedas >= 0),
   division int not null default 1 references divisiones(id),
   coronas int not null default 0,
+  -- Marcas del camino alcanzadas en esta división (0 a 3): cada una desbloquea
+  -- una mejora. No se pierden aunque bajen los puntos.
+  marca int not null default 0,
   puntos int not null default 0,
   descensos int not null default 0,
   rating int not null default 1000,
@@ -109,7 +112,7 @@ language sql stable security definer set search_path = public as $$
   select jsonb_build_object('nombre', p.nombre, 'estilo', p.estilo, 'atributos',
     (select jsonb_agg(p.base[i] + (
        select count(*) from mejoras m
-       where m.peleador = p.id and m.atributo = i and m.n <= d.tope - 480) order by i)
+       where m.peleador = p.id and m.atributo = i and m.n <= d.tope - 483 + p.marca) order by i)
      from generate_series(1,8) i))
   from peleadores p join divisiones d on d.id = p.division where p.id = p_id
 $$;
@@ -161,7 +164,7 @@ language plpgsql security definer set search_path = public as $$
 declare p peleadores := mi_peleador(); hechos int; libre int; coste int;
 begin
   select count(*) into hechos from mejoras where peleador = p.id;
-  select tope - 480 into libre from divisiones where id = p.division;
+  select tope - 483 + p.marca into libre from divisiones where id = p.division;
   if hechos >= libre then raise exception 'tope_de_division'; end if;
   if p.base[p_atributo] + (select count(*) from mejoras
        where peleador = p.id and atributo = p_atributo) >= 88
@@ -232,7 +235,7 @@ end $$;
 -- ── Solo el servidor (service_role) ────────────────────────────────
 create function aplicar_resultado(p uuid, res int, extra boolean, rival_rating int)
 returns void language plpgsql security definer set search_path = public as $$
-declare q peleadores; d divisiones; esperado numeric; premio int; hoy int;
+declare q peleadores; d divisiones; esperado numeric; premio int; hoy int; antes int; llega int;
 begin
   select * into q from peleadores where id = p for update;
   if q.id is null then return; end if;
@@ -244,6 +247,7 @@ begin
   if hoy > 8 then premio := premio / 4; end if;
   q.rating := q.rating + round(32 * ((res + 1) / 2.0 - esperado));
   select * into d from divisiones where id = q.division;
+  antes := q.division;
   if q.puntos >= d.meta then
     -- Combate de ascenso: ganar sube (y empiezas con un 10 % de la meta nueva),
     -- perder te deja en el 70 % y el empate lo repite. En Leyenda meta es nula.
@@ -265,7 +269,15 @@ begin
       end if;
     end if;
   end if;
-  update peleadores set rating = q.rating, puntos = q.puntos, division = q.division,
+  -- Las marcas: cada cuarto de la meta (en Leyenda, cada 300 puntos).
+  if q.division > antes then q.marca := 0;
+  elsif q.division < antes then q.marca := 3;
+  else
+    select least(3, case when meta is null then q.puntos / 300 else q.puntos * 4 / meta end)
+      into llega from divisiones where id = q.division;
+    q.marca := greatest(q.marca, llega);
+  end if;
+  update peleadores set rating = q.rating, puntos = q.puntos, division = q.division, marca = q.marca,
     descensos = q.descensos, monedas = monedas + premio,
     victorias = victorias + (res = 1)::int, derrotas = derrotas + (res = -1)::int,
     empates = empates + (res = 0)::int
@@ -318,6 +330,7 @@ begin
     puntos = case when division >= 5 then 0 else puntos end,
     descensos = case when division >= 5 then 0 else descensos end,
     division = case when division >= 5 then division - 1 else division end,
+    marca = case when division >= 5 then 3 else marca end,
     rating = 1000 + round((rating - 1000) * 0.75);
   delete from cola;
   insert into temporadas default values;

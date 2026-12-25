@@ -35,6 +35,12 @@ void main() {
     final List<int> diez = List.filled(10, 0);
     expect(atributosEfectivos(_base, diez, 1).first, 64);
     expect(atributosEfectivos(_base, diez, 3).first, 70);
+    // Cada marca del camino desbloquea una mejora.
+    expect(mejorasAbiertas(1, 0), 1);
+    expect(mejorasAbiertas(2, 0), mejorasAbiertas(1, kMarcas));
+    expect(marcaDe(1, 199), 0);
+    expect(marcaDe(1, 200), 1);
+    expect(marcaDe(1, 800), kMarcas);
     expect(costeDeLaMejora(0), 100);
     expect([for (int i = 0; i < 24; i++) costeDeLaMejora(i)].fold(0, (s, v) => s + v), 7920);
   });

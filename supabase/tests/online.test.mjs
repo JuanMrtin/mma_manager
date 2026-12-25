@@ -46,7 +46,11 @@ console.log(r);
 assert.equal(r[1].victorias + r[0].victorias, 1);
 // compra: una sola vez, y el tope de división manda
 await srv("select abonar_compra('t1',$1,100000)",[U(1)]); await srv("select abonar_compra('t1',$1,100000)",[U(1)]);
-for (let i=0;i<4;i++) await como(1,'select mejorar(1)');
+// al entrar en Amateur hay una mejora abierta; el resto, con las marcas
+await como(1,'select mejorar(1)');
+await falla(como(1,'select mejorar(1)'), /tope_de_division/);
+await srv('update peleadores set marca=3 where usuario=$1',[U(1)]);
+for (let i=0;i<3;i++) await como(1,'select mejorar(1)');
 await falla(como(1,'select mejorar(1)'), /tope_de_division/);
 // nadie buscando: a los 30 s, rival ausente
 assert.equal((await como(3,'select buscar_pelea() x'))[0].x, null);
@@ -68,10 +72,15 @@ const q = (await srv('select id from peleadores limit 1'))[0].id;
 const ver = async () => (await srv('select division, puntos, coronas from peleadores where id=$1',[q]))[0];
 const pon = (d, p) => srv('update peleadores set division=$2, puntos=$3, descensos=0 where id=$1',[q,d,p]);
 const tras = async res => { await srv('select aplicar_resultado($1,$2,false,1000)',[q,res]); const v = await ver(); return [v.division, v.puntos]; };
+const marca = async () => (await srv('select marca from peleadores where id=$1',[q]))[0].marca;
+await srv('update peleadores set marca=0 where id=$1',[q]);
+await pon(1, 190); await tras(1); assert.equal(await marca(), 1);   // 220: primera marca
+await tras(-1); await tras(-1); assert.equal(await marca(), 1);      // no se pierde
 await pon(1, 790); assert.deepEqual(await tras(1), [1, 800]);   // llegar no sube
 assert.deepEqual(await tras(0), [1, 800]);                      // el empate lo repite
 assert.deepEqual(await tras(-1), [1, 560]);
 await pon(1, 800); assert.deepEqual(await tras(1), [2, 120]);
+assert.equal(await marca(), 0);
 await pon(7, 900); assert.deepEqual(await tras(1), [7, 930]);   // en Leyenda no hay techo
 await srv('select cerrar_temporada()');
 assert.deepEqual(await ver(), { division: 6, puntos: 0, coronas: 1 });

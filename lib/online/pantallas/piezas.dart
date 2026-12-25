@@ -224,9 +224,9 @@ class FilaRecord extends StatelessWidget {
 /// El camino hasta el combate de ascenso: la barra con sus cuartos y, al final,
 /// el escudo que se gana.
 class Camino extends StatelessWidget {
-  const Camino({super.key, required this.division, required this.puntos});
+  const Camino({super.key, required this.division, required this.puntos, required this.marca});
 
-  final int division, puntos;
+  final int division, puntos, marca;
 
   @override
   Widget build(BuildContext context) {
@@ -251,7 +251,7 @@ class Camino extends StatelessWidget {
                     width: 12,
                     height: 12,
                     decoration: BoxDecoration(
-                      color: parte >= i / 4 ? color : AppColors.cardHigh,
+                      color: marca >= i ? color : AppColors.cardHigh,
                       border: Border.all(color: Marca.tinta, width: 2),
                     ),
                   ),
@@ -266,6 +266,9 @@ class Camino extends StatelessWidget {
       if (puntos < meta)
         Tx('Te faltan unas $victorias victorias para pelear por el ascenso.',
             style: AppTheme.body(size: 12, color: AppColors.muted)),
+      if (marca < kMarcas)
+        Tx('Siguiente mejora desbloqueada a los ${puntosDeLaMarca(division, marca + 1)} puntos.',
+            style: AppTheme.body(size: 12, color: color)),
     ]);
   }
 }

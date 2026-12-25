@@ -353,6 +353,10 @@ class _PeleaOnlineState extends State<PeleaOnline> {
                   child: Tx('+${d.monedas - a.monedas} puntos de entrenamiento', style: AppTheme.body(size: 16)),
                 ),
               ]),
+              if (d.division == a.division && d.marca > a.marca) ...[
+                const SizedBox(height: 10),
+                const Center(child: CintaMarca('MEJORA DESBLOQUEADA', size: 14)),
+              ],
               const SizedBox(height: 12),
               Row(children: [
                 EscudoDivision(d.division, lado: 52),

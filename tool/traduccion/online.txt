@@ -445,3 +445,19 @@ PT: Você não subiu: fica com {0}.
 ES: Te faltan unas {0} victorias para pelear por el ascenso.
 EN: About {0} more wins to fight for promotion.
 PT: Faltam cerca de {0} vitórias para lutar pelo acesso.
+
+ES: Siguiente mejora desbloqueada a los {0} puntos.
+EN: Next upgrade unlocks at {0} points.
+PT: Próxima melhoria desbloqueia aos {0} pontos.
+
+ES: La próxima mejora se desbloquea al llegar a {0} puntos.
+EN: The next upgrade unlocks when you reach {0} points.
+PT: A próxima melhoria desbloqueia ao chegar a {0} pontos.
+
+ES: No tienes ninguna mejora desbloqueada ahora mismo.
+EN: You have no unlocked upgrade right now.
+PT: Você não tem nenhuma melhoria desbloqueada agora.
+
+ES: MEJORA DESBLOQUEADA
+EN: UPGRADE UNLOCKED
+PT: MELHORIA DESBLOQUEADA

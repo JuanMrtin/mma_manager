@@ -53,10 +53,13 @@ class EstadoOnline {
   bool get puedeCambiarEstilo => j['puedeCambiarEstilo'] as bool;
   Duration get acabaEn => Duration(seconds: (j['acabaEnSegundos'] as num).toInt());
 
-  List<int> get atributos => atributosEfectivos(base, mejoras, division);
+  List<int> get atributos => atributosEfectivos(base, mejoras, division, marca);
+
+  /// Marcas del camino alcanzadas en esta división.
+  int get marca => (j['marca'] as num?)?.toInt() ?? 0;
 
   /// Mejoras que aún caben en tu división.
-  int get huecos => max(0, kTopeDeDivision[division - 1] - kPuntosDeSalida - mejoras.length);
+  int get huecos => max(0, mejorasAbiertas(division, marca) - mejoras.length);
   int get coste => costeDeLaMejora(mejoras.length);
 }
 
@@ -287,6 +290,7 @@ class ServicioPractica implements ServicioOnline {
         y['division'] = (y['division'] as int) - 1;
         y['puntos'] = 0;
         y['descensos'] = 0;
+        y['marca'] = kMarcas;
       }
       y['puedeCambiarEstilo'] = true;
       acaba = _ahora().add(const Duration(days: 14));
@@ -304,7 +308,7 @@ class ServicioPractica implements ServicioOnline {
     if (!repartoValido(base)) throw const ErrorOnline('reparto_invalido');
     _yo = {
       'nombre': n, 'estilo': estilo.name, 'base': base, 'mejoras': <int>[], 'monedas': 0, 'division': 1,
-      'puntos': 0, 'descensos': 0, 'victorias': 0, 'derrotas': 0, 'empates': 0, 'peleasDeLaSemana': 0,
+      'puntos': 0, 'marca': 0, 'descensos': 0, 'victorias': 0, 'derrotas': 0, 'empates': 0, 'peleasDeLaSemana': 0,
       'semana': 0, 'puedeCambiarEstilo': true,
       'acaba': _ahora().add(const Duration(days: 14)).toIso8601String(),
     };
@@ -353,7 +357,7 @@ class ServicioPractica implements ServicioOnline {
       base[sube]++;
       base[baja]--;
     }
-    for (int i = kPuntosDeSalida; i < kTopeDeDivision[e.division - 1] - azar.nextInt(3); i++) {
+    for (int i = kPuntosDeSalida; i < kPuntosDeSalida + mejorasAbiertas(e.division, e.marca) - azar.nextInt(2); i++) {
       base[azar.nextInt(8)]++;
     }
     final String id = '${_ahora().microsecondsSinceEpoch}';
@@ -442,6 +446,7 @@ class ServicioPractica implements ServicioOnline {
     y['monedas'] = (y['monedas'] as int) + premio;
     int puntos = y['puntos'] as int;
     int division = y['division'] as int, descensos = y['descensos'] as int;
+    final int antes = division;
     final int? meta = division <= kMetaDeDivision.length ? kMetaDeDivision[division - 1] : null;
     if (meta != null && puntos >= meta) {
       // Combate de ascenso.
@@ -471,6 +476,9 @@ class ServicioPractica implements ServicioOnline {
     }
     y['puntos'] = puntos;
     y['division'] = division;
+    y['marca'] = division > antes
+        ? 0
+        : (division < antes ? kMarcas : max((y['marca'] as int?) ?? 0, marcaDe(division, puntos)));
     y['descensos'] = descensos;
     final String campo = res == 1 ? 'victorias' : (res == -1 ? 'derrotas' : 'empates');
     y[campo] = (y[campo] as int) + 1;

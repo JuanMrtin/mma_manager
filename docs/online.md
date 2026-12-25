@@ -27,6 +27,8 @@ Todavía no lo usa ninguna pantalla.
   no hay meta: el 10 % mejor de cada temporada se lleva una corona.
 - **Fin de temporada**: de Mundial hacia arriba se baja una división; por debajo no se
   pierde nada.
+- **Marcas**: tres en cada camino (25, 50 y 75 % de la meta; en Leyenda, cada 300 puntos).
+  Cada una desbloquea una mejora y no se pierde aunque bajen los puntos.
 - **Mejoras**: la n cuesta 100 + 20(n−1) monedas; 24 en total; ningún atributo pasa de 88.
   Victoria 60, empate 50, derrota 40; desde la novena pelea de la semana, una cuarta parte.
 - **Pagar** solo adelanta hasta el tope de la división. Las compras de la carrera no valen online.

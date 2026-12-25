@@ -177,7 +177,7 @@ class _InicioOnlineState extends State<InicioOnline> {
                 ]),
                 if (!arriba) ...[
                   const SizedBox(height: 10),
-                  Camino(division: e.division, puntos: e.puntos),
+                  Camino(division: e.division, puntos: e.puntos, marca: e.marca),
                 ],
                 if (e.peleaPorElAscenso) ...[
                   const SizedBox(height: 10),
