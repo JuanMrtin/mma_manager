@@ -1,5 +1,5 @@
-/// El online por pestañas, como el juego: Inicio, Peleador, Pelear, Gimnasio y
-/// Divisiones.
+/// El online por pestañas, como el juego: Inicio (desde donde se pelea),
+/// Peleador, Gimnasio y Divisiones.
 library;
 
 import 'package:flutter/material.dart';
@@ -13,12 +13,11 @@ import 'crear.dart';
 import 'divisiones.dart';
 import 'gimnasio.dart';
 import 'peleador.dart';
-import 'pelear.dart';
+import 'pelea.dart';
 
 const List<(IconData, String)> _pestanas = [
   (Icons.home, 'Inicio'),
   (Icons.person, 'Peleador'),
-  (Icons.sports_mma, 'Pelear'),
   (Icons.fitness_center, 'Gimnasio'),
   (Icons.leaderboard, 'Divisiones'),
 ];
@@ -61,6 +60,21 @@ class _InicioOnlineState extends State<InicioOnline> {
 
   void _ir(int i) => setState(() => _pestana = i);
 
+  Future<void> _buscar(EstadoOnline e) async {
+    await Navigator.push<void>(
+        context, MaterialPageRoute<void>(builder: (_) => PeleaOnline(servicio: widget.servicio, antes: e)));
+    await _cargar();
+  }
+
+  Widget _linea(IconData icono, String texto) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 5),
+        child: Row(children: [
+          Icon(icono, size: 19, color: AppColors.gold),
+          const SizedBox(width: 10),
+          Expanded(child: Tx(texto, style: AppTheme.body(size: 13))),
+        ]),
+      );
+
   @override
   Widget build(BuildContext context) {
     final EstadoOnline? e = _e;
@@ -90,8 +104,7 @@ class _InicioOnlineState extends State<InicioOnline> {
       body: switch (_pestana) {
         0 => _portada(e),
         1 => PeleadorOnline(servicio: s, estado: e, alCambiar: _cargar),
-        2 => PelearOnline(servicio: s, estado: e, alCambiar: _cargar),
-        3 => GimnasioOnline(servicio: s, estado: e, alCambiar: _cargar),
+        2 => GimnasioOnline(servicio: s, estado: e, alCambiar: _cargar),
         _ => DivisionesOnline(servicio: s, estado: e),
       },
       bottomNavigationBar: SafeArea(
@@ -106,7 +119,7 @@ class _InicioOnlineState extends State<InicioOnline> {
                   texto: _pestanas[i].$2,
                   activa: i == _pestana,
                   // Aviso de que hay puntos por gastar.
-                  punto: i == 3 && e.huecos > 0 && e.monedas >= e.coste,
+                  punto: i == 2 && e.huecos > 0 && e.monedas >= e.coste,
                   onTap: () => _ir(i),
                 ),
               ),
@@ -116,38 +129,53 @@ class _InicioOnlineState extends State<InicioOnline> {
     );
   }
 
+  /// La portada: cómo vas y el botón de pelear, fijo abajo.
   Widget _portada(EstadoOnline e) {
     final int dias = e.acabaEn.inDays;
-    return ListView(
-      padding: const EdgeInsets.all(AppSpace.lg),
-      children: [
-        // El nombre lo escribe el jugador: no se traduce.
-        Text(e.nombre, style: AppTheme.display(size: 30)),
-        Tx(nombreDelEstilo(e.estilo), style: AppTheme.body(size: 14, color: AppColors.muted)),
-        const SizedBox(height: 14),
-        PanelCard(
-          etiqueta: kNombreDeDivision[e.division - 1],
-          icono: Icons.military_tech,
-          trailing: Tx(dias >= 1 ? 'Quedan $dias días' : 'Último día', style: AppTheme.label(size: 11)),
+    return Column(children: [
+      Expanded(
+        child: ListView(
+          padding: const EdgeInsets.all(AppSpace.lg),
           children: [
-            LinearProgressIndicator(value: e.puntos / 100, minHeight: 10, color: AppColors.gold),
-            const SizedBox(height: 6),
-            Tx('${e.puntos} de 100 puntos para subir', style: AppTheme.body(size: 13)),
+            // El nombre lo escribe el jugador: no se traduce.
+            Text(e.nombre, style: AppTheme.display(size: 30)),
+            Tx(nombreDelEstilo(e.estilo), style: AppTheme.body(size: 14, color: AppColors.muted)),
+            const SizedBox(height: 14),
+            PanelCard(
+              etiqueta: kNombreDeDivision[e.division - 1],
+              icono: Icons.military_tech,
+              trailing: Tx(dias >= 1 ? 'Quedan $dias días' : 'Último día', style: AppTheme.label(size: 11)),
+              children: [
+                LinearProgressIndicator(value: e.puntos / 100, minHeight: 10, color: AppColors.gold),
+                const SizedBox(height: 6),
+                Tx('${e.puntos} de 100 puntos para subir', style: AppTheme.body(size: 13)),
+                const SizedBox(height: 4),
+                Tx('${e.victorias} victorias · ${e.derrotas} derrotas · ${e.empates} empates',
+                    style: AppTheme.body(size: 13, color: AppColors.muted)),
+              ],
+            ),
+            PanelCard(etiqueta: 'La pelea', children: [
+              _linea(Icons.timer, 'Tres asaltos de un minuto.'),
+              _linea(Icons.psychology, 'Antes de cada asalto eliges táctica y esquina en 15 segundos.'),
+              _linea(Icons.wifi_off, 'Si te vas a mitad, la máquina sigue por ti y el resultado cuenta.'),
+            ]),
+            PanelCard(etiqueta: 'Lo que te llevas', children: [
+              _linea(Icons.bolt, 'Puntos de entrenamiento: 60 si ganas, 50 si empatas y 40 si pierdes.'),
+              _linea(Icons.trending_up, 'Puntos de división: ganar suma 20 y perder resta 16.'),
+              _linea(Icons.hourglass_bottom, 'Desde la novena pelea de la semana, los puntos de entrenamiento bajan.'),
+            ]),
           ],
         ),
-        FilaLinea(
-          titulo: 'Buscar pelea',
-          detalle: '${e.victorias} victorias · ${e.derrotas} derrotas · ${e.empates} empates',
-          icono: Icons.sports_mma,
-          onTap: () => _ir(2),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(AppSpace.lg, 8, AppSpace.lg, AppSpace.md),
+        child: CtaButton(
+          key: const Key('buscarPelea'),
+          label: 'Buscar pelea',
+          icon: Icons.sports_mma,
+          onPressed: () => _buscar(e),
         ),
-        FilaLinea(
-          titulo: 'Gimnasio',
-          detalle: '${e.monedas} puntos de entrenamiento',
-          icono: Icons.fitness_center,
-          onTap: () => _ir(3),
-        ),
-      ],
-    );
+      ),
+    ]);
   }
 }
