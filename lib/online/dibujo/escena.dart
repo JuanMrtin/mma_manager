@@ -6,7 +6,6 @@
 library;
 
 import 'dart:async';
-import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data' show Uint16List;
 import 'dart:ui' as ui;
@@ -16,7 +15,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
-import '../../app_prefs.dart';
 import '../../aspecto.dart';
 import '../../cicatrices.dart';
 import '../../disciplinas.dart' hide Accion;
@@ -26,8 +24,6 @@ import '../../momentos.dart';
 import '../../sfx_service.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/marca.dart';
-import '../../traduccion/traducir.dart';
-import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
 
 import '../guion_pelea.dart';
