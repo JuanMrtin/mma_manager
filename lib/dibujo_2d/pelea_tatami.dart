@@ -89,7 +89,6 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       final Lance x = widget.lances[i];
       final int q = x.lado < 0 ? 1 : 0;
       final Random azar = Random(Object.hash(i, x.texto.length, widget.rival));
-      final FightState donde = _estado.sitio == _Sitio.suelo ? _estado.posSuelo : FightState.standing;
       if (x.tecnica.isNotEmpty) {
         final d = dibujoDe(x.tecnica);
         final bool fin = x.tipo == TipoDeLance.final_;
@@ -107,7 +106,15 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
             ..arriba = q
             ..posSuelo = FightState.groundGuard;
         }
-        final FightState en = d.acabaEn ?? donde;
+        // Para pegar desde arriba hay que estar arriba: si está debajo, primero raspa.
+        if (d.accion == Accion.golpeEnElSuelo && _estado.arriba != q) {
+          pon(Suceso(ms, q, Accion.raspado, posicion: FightState.groundGuard, lance: i));
+          _estado
+            ..arriba = q
+            ..posSuelo = FightState.groundGuard;
+        }
+        // Dónde se está ya, contando con lo que se acaba de hacer.
+        final FightState en = d.acabaEn ?? (_estado.sitio == _Sitio.suelo ? _estado.posSuelo : FightState.standing);
         // Invertir o escaparse es cosa del que está debajo: si no hay nadie
         // en el suelo, primero el otro lo tumba.
         if (d.accion == Accion.raspado && (d.variante == 1 || d.variante == 2) && _estado.sitio != _Sitio.suelo) {
