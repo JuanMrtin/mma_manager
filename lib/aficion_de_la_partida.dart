@@ -5,6 +5,7 @@
 // Las peñas no miran al jugador: miran el archivo (lib/archivo.dart). Un
 // cinturón, una retirada o una promotora que cierra las mueve igual, sea de
 // quien sea. Sin interfaz (test/aficion_test.dart).
+import 'vivir_del_deporte.dart';
 import 'dart:math';
 
 import 'aficion.dart';
