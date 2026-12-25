@@ -12352,6 +12352,7 @@ const Map<String, String> kEsEn = {
   'Mejorar': 'Upgrade',
   'Mejorar a nivel {0}': 'Upgrade to level {0}',
   'Mejorar a nivel {0} ({1})': 'Upgrade to level {0} ({1})',
+  'Mejoras desbloqueadas sin usar: {0}.': 'Unused unlocked upgrades: {0}.',
   'Mejoras más deprisa durante {0} meses.': 'You improve faster for {0} months.',
   'Mejoras más despacio durante {0} meses.': 'You improve more slowly for {0} months.',
   'Memoria del mundo': 'Memory of the world',

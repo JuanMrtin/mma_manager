@@ -6,12 +6,10 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import '../../theme/marca.dart';
-import '../../traduccion/traducir.dart';
 import '../../widgets/imagenes_apps.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
 import '../red.dart';
-import '../reglas_online.dart';
 import 'comun.dart';
 import 'crear.dart';
 import 'divisiones.dart';
@@ -143,8 +141,8 @@ class _InicioOnlineState extends State<InicioOnline> {
         child: ListView(
           padding: const EdgeInsets.all(AppSpace.lg),
           children: [
-            Escenario(foto: Escena.guardia, clave: e.nombre, alto: 184, hijos: [
-              Positioned(right: 4, bottom: 0, child: Figura(e.nombre, color: AppTheme.skin.ink, alto: 172)),
+            Escenario(foto: Escena.guardia, clave: e.nombre, alto: 164, hijos: [
+              Positioned(right: 4, bottom: 0, child: Figura(e.nombre, color: AppTheme.skin.ink, alto: 154)),
               Positioned(
                 left: 14,
                 right: 140,
@@ -185,18 +183,6 @@ class _InicioOnlineState extends State<InicioOnline> {
                   const SizedBox(height: 8),
                   Tx('Tu próxima pelea es por subir. Si ganas, subes; si pierdes, te quedas en ${e.meta! * 7 ~/ 10}.',
                       textAlign: TextAlign.center, style: AppTheme.body(size: 13)),
-                ],
-                if (!arriba) ...[
-                  const SizedBox(height: 10),
-                  Row(children: [
-                    EscudoDivision(e.division + 1, lado: 26),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Tx(
-                          'Siguiente: ${traducir(kNombreDeDivision[e.division])}, con tope de ${kTopeDeDivision[e.division]}',
-                          style: AppTheme.body(size: 12, color: AppColors.muted)),
-                    ),
-                  ]),
                 ],
               ],
             ),

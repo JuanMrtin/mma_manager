@@ -12352,6 +12352,7 @@ const Map<String, String> kEsPt = {
   'Mejorar': 'Melhorar',
   'Mejorar a nivel {0}': 'Melhorar para o nível {0}',
   'Mejorar a nivel {0} ({1})': 'Melhorar para o nível {0} ({1})',
+  'Mejoras desbloqueadas sin usar: {0}.': 'Melhorias desbloqueadas sem usar: {0}.',
   'Mejoras más deprisa durante {0} meses.': 'Você melhora mais rápido durante {0} meses.',
   'Mejoras más despacio durante {0} meses.': 'Você melhora mais devagar durante {0} meses.',
   'Memoria del mundo': 'Memória do mundo',

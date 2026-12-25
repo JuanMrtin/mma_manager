@@ -149,7 +149,8 @@ void main() {
       final Map<String, dynamic> j = jsonDecode(p.getString('mma_online_practica')!) as Map<String, dynamic>;
       (j['yo'] as Map<String, dynamic>)
         ..['division'] = division
-        ..['puntos'] = puntos;
+        ..['puntos'] = puntos
+        ..['marca'] = 3;
       await p.setString('mma_online_practica', jsonEncode(j));
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(

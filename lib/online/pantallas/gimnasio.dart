@@ -74,7 +74,7 @@ class _GimnasioOnlineState extends State<GimnasioOnline> {
           Tx('Los ganas peleando. La siguiente mejora cuesta ${e.coste}.', style: AppTheme.body(size: 13)),
           Tx(
             e.huecos > 0
-                ? 'Te caben ${e.huecos} mejoras en esta división.'
+                ? 'Mejoras desbloqueadas sin usar: ${e.huecos}.'
                 : e.marca < kMarcas
                     ? 'La próxima mejora se desbloquea al llegar a ${puntosDeLaMarca(e.division, e.marca + 1)} puntos.'
                     : 'Has llegado al tope de tu división. Sube para seguir mejorando.',

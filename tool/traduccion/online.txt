@@ -461,3 +461,7 @@ PT: Você não tem nenhuma melhoria desbloqueada agora.
 ES: MEJORA DESBLOQUEADA
 EN: UPGRADE UNLOCKED
 PT: MELHORIA DESBLOQUEADA
+
+ES: Mejoras desbloqueadas sin usar: {0}.
+EN: Unused unlocked upgrades: {0}.
+PT: Melhorias desbloqueadas sem usar: {0}.
