@@ -18,6 +18,7 @@ class Combate2D extends StatefulWidget {
     required this.rival,
     required this.alVer,
     this.velocidad = 1,
+    this.saludo = true,
   });
 
   final Deporte deporte;
@@ -29,6 +30,9 @@ class Combate2D extends StatefulWidget {
   /// Cuántas líneas del relato se pueden enseñar ya.
   final ValueChanged<int> alVer;
   final double velocidad;
+
+  /// Empezar saludándose. Sin él, para repetir una jugada suelta.
+  final bool saludo;
 
   @override
   State<Combate2D> createState() => _Combate2DState();
@@ -88,7 +92,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     }
 
     // El combate empieza saludándose.
-    if (desde == 0 && widget.lances.isNotEmpty) pon(Suceso(ms, 0, Accion.saludo, lance: 0));
+    if (desde == 0 && widget.saludo && widget.lances.isNotEmpty) pon(Suceso(ms, 0, Accion.saludo, lance: 0));
 
     for (int i = desde; i < widget.lances.length; i++) {
       final Lance x = widget.lances[i];

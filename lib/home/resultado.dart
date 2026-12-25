@@ -114,6 +114,7 @@ class _SecuenciaResultado extends StatefulWidget {
 }
 
 class _SecuenciaResultadoState extends State<_SecuenciaResultado> {
+  final EstadoDeLaNoche _estado = EstadoDeLaNoche();
   late bool _leyendo = widget.engine.seLeenTarjetas;
 
   @override
@@ -129,6 +130,7 @@ class _SecuenciaResultadoState extends State<_SecuenciaResultado> {
     return ConfettiOverlay(
       trigger: widget.cinturon == _Cinturon.ganado,
       child: _PantallaResultado(
+        estado: _estado,
         engine: widget.engine,
         yo: widget.yo,
         rival: widget.rival,
@@ -192,7 +194,10 @@ class _PantallaResultado extends StatefulWidget {
   /// El récord que esta pelea ha movido: el amateur no cuenta en el profesional.
   final String registro;
 
+  final EstadoDeLaNoche estado;
+
   const _PantallaResultado({
+    required this.estado,
     required this.engine,
     required this.yo,
     required this.rival,
@@ -411,15 +416,12 @@ class _PantallaResultadoState extends State<_PantallaResultado> {
       if (w.bono.isNotEmpty) _bandaBono(),
       _carrera(),
       if (w.alCobrarElBonus != null && bonusDeLaNoche(w.cobrado, ganaste: ganaste) > 0)
-        _BonusDeLaNoche(
-            cantidad: bonusDeLaNoche(w.cobrado, ganaste: ganaste), ganaste: ganaste, alCobrar: w.alCobrarElBonus!),
+        BonusDeLaNoche(
+            cantidad: bonusDeLaNoche(w.cobrado, ganaste: ganaste), ganaste: ganaste, alCobrar: w.alCobrarElBonus!, estado: w.estado),
       if (w.alViralizar != null && ganaste && _antesDelFinal)
-        RecompensaUnaVez(
+        FinalViral(
           key: const Key('finalViral'),
-          titulo: 'Que se haga viral',
-          descripcion: 'Tu equipo mueve el vídeo del final por todas las redes: otra vez los seguidores que te '
-              'ha dado esta pelea. Solo tras ganar antes del límite.',
-          premio: 'El doble de seguidores',
+          estado: w.estado,
           alCobrar: () {
             final int n = w.alViralizar!(w.seguidoresGanados);
             sfx(Sfx.success);
@@ -434,7 +436,7 @@ class _PantallaResultadoState extends State<_PantallaResultado> {
       if (w.actuacion != null && !sinResultado) _actuacion(w.actuacion!),
       if (w.cartas.isNotEmpty) CartasGanadas(manager: w.manager, cartas: w.cartas),
       if (w.entrevista != null && ganaste)
-        _EntrevistaEnLaJaula(rival: w.entrevista!.rival, responder: w.entrevista!.responder),
+        EntrevistaDeLaNoche(rival: w.entrevista!.rival, responder: w.entrevista!.responder, estado: w.estado),
       // Siempre que haya resultado: un KO rápido también tiene su momento.
       if (!sinResultado) _momentos(context, ganaste),
     ];
@@ -865,133 +867,4 @@ class _PantallaResultadoState extends State<_PantallaResultado> {
   }
 
   String _apellido(String nombre) => nombre.trim().split(RegExp(r'\s+')).last.toUpperCase();
-}
-
-/// La entrevista en la jaula: tres respuestas, se elige una y queda dicha.
-class _EntrevistaEnLaJaula extends StatefulWidget {
-  final String? rival;
-  final String Function(OpcionEntrevista) responder;
-
-  const _EntrevistaEnLaJaula({required this.rival, required this.responder});
-
-  @override
-  State<_EntrevistaEnLaJaula> createState() => _EntrevistaEnLaJaulaState();
-}
-
-class _EntrevistaEnLaJaulaState extends State<_EntrevistaEnLaJaula> {
-  OpcionEntrevista? _dicha;
-  String _titular = '';
-
-  static const Map<OpcionEntrevista, IconData> _iconos = {
-    OpcionEntrevista.agradecer: Icons.favorite_border,
-    OpcionEntrevista.pedirRival: Icons.record_voice_over,
-    OpcionEntrevista.provocar: Icons.campaign,
-  };
-
-  @override
-  Widget build(BuildContext context) {
-    final List<OpcionEntrevista> opciones = [
-      OpcionEntrevista.agradecer,
-      if (widget.rival != null) OpcionEntrevista.pedirRival,
-      OpcionEntrevista.provocar,
-    ];
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpace.sm),
-      child: OctaCard(
-        key: const Key('entrevistaJaula'),
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-        border: AppColors.gold.withValues(alpha: 0.5),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Row(children: [
-            const Icon(Icons.mic, size: 18, color: AppColors.gold),
-            const SizedBox(width: 8),
-            Expanded(child: Tx('LA ENTREVISTA EN LA JAULA', style: AppTheme.label(size: 10, color: AppColors.gold))),
-          ]),
-          const SizedBox(height: 8),
-          if (_dicha == null)
-            for (final o in opciones)
-              Pressable(
-                onTap: () {
-                  sfx(Sfx.select);
-                  Haptics.seleccion();
-                  final String t = widget.responder(o);
-                  setState(() {
-                    _dicha = o;
-                    _titular = t;
-                  });
-                },
-                child: Container(
-                  margin: const EdgeInsets.only(bottom: 8),
-                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-                  decoration: ShapeDecoration(
-                    color: AppColors.card,
-                    shape: CorteBorder(cut: AppCut.small, side: const BorderSide(color: AppColors.border)),
-                  ),
-                  child: Row(children: [
-                    Icon(_iconos[o], size: 20, color: AppColors.chalk),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Tx(nombreDeOpcion(o, rival: widget.rival).toUpperCase(),
-                            style: AppTheme.display(size: 15)),
-                        const SizedBox(height: 2),
-                        Tx(detalleDeOpcion(o), style: AppTheme.body(size: 12, color: AppColors.muted)),
-                      ]),
-                    ),
-                  ]),
-                ),
-              )
-          else ...[
-            Tx(nombreDeOpcion(_dicha!, rival: widget.rival).toUpperCase(),
-                style: AppTheme.display(size: 16, color: AppColors.gold)),
-            const SizedBox(height: 4),
-            Tx(_titular, style: AppTheme.body(size: 13, color: AppColors.text, height: 1.4)),
-          ],
-        ]),
-      ),
-    );
-  }
-}
-
-/// La bolsa con anuncio: un 25% más de lo cobrado si has ganado y un 20% si has
-/// perdido, una vez por pelea.
-class _BonusDeLaNoche extends StatefulWidget {
-  final int cantidad;
-  final bool ganaste;
-  final ValueChanged<int> alCobrar;
-  const _BonusDeLaNoche({required this.cantidad, required this.ganaste, required this.alCobrar});
-
-  @override
-  State<_BonusDeLaNoche> createState() => _BonusDeLaNocheState();
-}
-
-class _BonusDeLaNocheState extends State<_BonusDeLaNoche> {
-  bool _cobrado = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final String premio = '+${fmtDinero(widget.cantidad)}';
-    final String titulo = widget.ganaste ? 'Bolsa +25%' : 'Bolsa +20%';
-    if (_cobrado) {
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: Tx('${traducir(titulo)}: $premio',
-            textAlign: TextAlign.center, style: AppTheme.body(size: 13, color: AppColors.success, weight: FontWeight.w700)),
-      );
-    }
-    return BotonDeAnuncio(
-      key: const Key('bonusDeLaNoche'),
-      titulo: titulo,
-      descripcion: widget.ganaste
-          ? 'Un 25% más de lo que has cobrado en esta pelea.'
-          : 'Un 20% más de lo que has cobrado en esta pelea, aunque hayas perdido.',
-      premio: premio,
-      alCobrar: () {
-        if (_cobrado || !mounted) return;
-        sfx(Sfx.coin);
-        widget.alCobrar(widget.cantidad);
-        setState(() => _cobrado = true);
-      },
-    );
-  }
 }

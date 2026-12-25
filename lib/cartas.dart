@@ -15,6 +15,7 @@
 import 'dart:math';
 
 import 'archivo.dart';
+import 'deportes_de_la_partida.dart';
 import 'azar.dart';
 import 'disciplinas.dart';
 import 'fight_engine.dart';
@@ -237,6 +238,34 @@ extension TusCartas on Manager {
           rangoRival == 0 ? Rareza.historica : rangoRival <= 2 ? Rareza.oro : Rareza.plata, f.name)));
     }
     return l;
+  }
+
+  /// Las de una noche en otro deporte, con la media y el récord de allí. El
+  /// primer título ya lo cuenta [cartaDelHecho]; aquí, lo demás.
+  List<Carta> cartasDeLaNocheDeDeporte(Deporte d, String rival,
+      {required bool gano, required bool defendio, required bool titulo, required bool antesDelFinal}) {
+    final Fighter f = currentFighter;
+    final x = fichaDe(d);
+    Carta mia(MotivoDeCarta m, Rareza r, String dato) =>
+        Carta(idDe(f), f.name, m, r, mesDeHoy, nivelEn(d).round(), '${x.v}-${x.d}-${x.e}', dato);
+    final Carta? suya = !gano
+        ? (x.v + x.d + x.e <= 1 ? mia(MotivoDeCarta.debut, Rareza.comun, rival) : null)
+        : defendio
+            ? mia(MotivoDeCarta.defensa, Rareza.oro, rival)
+            : x.v == 1
+                ? mia(MotivoDeCarta.primeraVictoria, Rareza.plata, rival)
+                : antesDelFinal && x.antes == 1
+                    ? mia(MotivoDeCarta.primerKo, Rareza.plata, rival)
+                    : x.v % 5 == 0
+                        ? mia(MotivoDeCarta.racha, x.v >= 10 ? Rareza.oro : Rareza.plata, '${x.v}')
+                        : null;
+    return [
+      if (suya != null) guardarCarta(suya),
+      // La del rival, si lo que había en juego era un título. Su número va en
+      // negativo: los de los otros deportes no son los de la jaula.
+      if (gano && titulo)
+        guardarCarta(Carta(-1 - rival.hashCode.abs(), rival, MotivoDeCarta.rival, Rareza.oro, mesDeHoy, nivelEn(d).round(), '', f.name)),
+    ];
   }
 
   /// Un título en otro deporte: lo cuenta el archivo (lib/memoria.dart).

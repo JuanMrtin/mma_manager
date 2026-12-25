@@ -16597,7 +16597,7 @@ Manager({
   }
 
   /// Lo que dices con el micrófono. Devuelve el titular.
-  String responderEntrevista(OpcionEntrevista o) {
+  String responderEntrevista(OpcionEntrevista o, {bool enElRing = false, bool enElTapiz = false}) {
     final f = currentFighter;
     tiron = (tiron + tironDeEntrevista(o)).clamp(0, 100);
     switch (o) {
@@ -16606,7 +16606,11 @@ Manager({
         final String a = vida.hijos > 0
             ? 'a mis hijos'
             : (vida.conPareja ? 'a ${vida.pareja}' : 'a mi equipo');
-        _addSocialNews('${f.name}, en la jaula: "Esta se la dedico $a."');
+        _addSocialNews(enElRing
+            ? '${f.name}, en el ring: "Esta se la dedico $a."'
+            : enElTapiz
+                ? '${f.name}, a pie de tapiz: "Esta se la dedico $a."'
+                : '${f.name}, en la jaula: "Esta se la dedico $a."');
         return 'Se la dedicas $a. El público aplaude.';
       case OpcionEntrevista.pedirRival:
         final Fighter? r = rivalParaPedir();
@@ -16618,7 +16622,11 @@ Manager({
       case OpcionEntrevista.provocar:
         rivalMotivado = true;
         f.socialMediaFollowers = (f.socialMediaFollowers * 1.03).round();
-        _addSocialNews('${f.name} incendia la jaula con el micrófono: "Que se apunten todos."');
+        _addSocialNews(enElRing
+            ? '${f.name} incendia el ring con el micrófono: "Que se apunten todos."'
+            : enElTapiz
+                ? '${f.name} incendia el pabellón con el micrófono: "Que se apunten todos."'
+                : '${f.name} incendia la jaula con el micrófono: "Que se apunten todos."');
         return 'El pabellón se viene abajo. El siguiente rival lo ha oído.';
     }
   }
