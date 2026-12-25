@@ -234,18 +234,22 @@ void main() {
     Future<void> cerrar() async {
       if (find.byKey(const Key('cerrarElMomento')).evaluate().isEmpty) return;
       vistos++;
+      print('vídeo $vistos abierto');
       // Un toque salta la jugada y otro vuelve al combate.
       await _ir(tester, 'cerrarElMomento');
       await tester.pump(const Duration(milliseconds: 200));
       if (vistos == 1) await _foto(tester, 'momento');
       await _ir(tester, 'cerrarElMomento');
       await tester.pump(const Duration(milliseconds: 500));
+      print('vídeo $vistos cerrado');
     }
 
     for (int ronda = 0; ronda < 4; ronda++) {
       if (find.byKey(const Key('salirAlTapiz')).evaluate().isEmpty) break;
       await _ir(tester, 'salirAlTapiz');
+      print('ronda $ronda');
       for (int i = 0; i < 200 && find.byKey(const Key('seguirElTorneo')).evaluate().isEmpty; i++) {
+        if (i % 20 == 0) print('paso $i');
         await cerrar();
         if (find.byKey(const Key('seguirElTorneo')).evaluate().isNotEmpty) break;
         await _ir(tester, find.byKey(const Key('plan_atacar')).evaluate().isNotEmpty ? 'plan_atacar' : 'siguienteTramo');
