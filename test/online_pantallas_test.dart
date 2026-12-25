@@ -285,6 +285,10 @@ void main() {
     await toca(const Key('tuEstilo'));
     await tester.enterText(find.byType(TextField), 'La Loba');
     await toca(const Key('calzon_2'));
+    // ignore: avoid_print
+    print('CALZON ${tester.getRect(find.byKey(const Key('calzon_2')))} '
+        'tocable=${find.byKey(const Key('calzon_2')).hitTestable().evaluate().length}');
+    expect(find.descendant(of: find.byKey(const Key('calzon_2')), matching: find.byIcon(Icons.check)), findsOneWidget);
     await _foto(tester, '15_estilo');
     await toca(const Key('guardarEstilo'));
     // Se acaba la pelea de guerra que quedó a medias y se comparte.
