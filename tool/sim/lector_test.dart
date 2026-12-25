@@ -3,6 +3,7 @@
 // momentos, cada frase una vez, con la palabra que no es de ese deporte.
 // DEPORTE (varios con comas), ANOS, CARRERAS y DESDE=jaula (un profesional de la
 // jaula que se cambia) por variables de entorno. SALIDA, el archivo.
+// Se corre sola en CI (.github/workflows/lector.yml).
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
