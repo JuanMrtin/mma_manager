@@ -13,7 +13,8 @@ create table divisiones (
   id int primary key, nombre text not null, tope int not null
 );
 insert into divisiones values
-  (1,'Amateur',484),(2,'Regional',488),(3,'Nacional',492),(4,'Continental',496),(5,'Mundial',504);
+  (1,'Amateur',484),(2,'Regional',487),(3,'Nacional',490),(4,'Continental',493),(5,'Mundial',496),
+  (6,'Élite',500),(7,'Leyenda',504);
 
 -- Orden de atributos en los arrays: golpeo, lucha, sumision, def_derribo,
 -- pegada, cardio, mandibula, iq
@@ -241,7 +242,7 @@ begin
   q.puntos := q.puntos + case res when 1 then 20 + case when extra then 4 else 0 end
                                   when -1 then -16 else 0 end;
   if q.puntos >= 100 then
-    if q.division < 5 then q.division := q.division + 1; q.puntos := 20; q.descensos := 0;
+    if q.division < 7 then q.division := q.division + 1; q.puntos := 20; q.descensos := 0;
     else q.puntos := 100; end if;
   elsif q.puntos < 0 then
     q.puntos := 0; q.descensos := q.descensos + 1;

@@ -5,12 +5,15 @@ import 'package:flutter/material.dart';
 
 import '../../fight_engine.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/marca.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
 import '../red.dart';
 import '../reglas_online.dart';
 
-const List<String> kNombreDeDivision = ['Amateur', 'Regional', 'Nacional', 'Continental', 'Mundial'];
+const List<String> kNombreDeDivision = [
+  'Amateur', 'Regional', 'Nacional', 'Continental', 'Mundial', 'Élite', 'Leyenda',
+];
 
 const List<String> kNombreDeAtributo = [
   'Golpeo', 'Lucha', 'Sumisión', 'Defensa de derribo', 'Pegada', 'Cardio', 'Mandíbula', 'Inteligencia',
@@ -80,18 +83,30 @@ Future<bool> preguntar(BuildContext context, String titulo, String detalle,
 /// El marco de una pantalla del online: barra con título y el contenido en una
 /// lista, con la acción principal fija abajo.
 class MarcoOnline extends StatelessWidget {
-  const MarcoOnline({super.key, required this.titulo, required this.hijos, this.abajo, this.atras = true});
+  const MarcoOnline(
+      {super.key,
+      required this.titulo,
+      required this.hijos,
+      this.abajo,
+      this.atras = true,
+      this.noche = false,
+      this.piel});
 
   final String titulo;
   final List<Widget> hijos;
   final Widget? abajo;
   final bool atras;
 
+  /// El pabellón de noche detrás, para los momentos grandes; [piel] tiñe su luz.
+  final bool noche;
+  final Color? piel;
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.bg,
+    final Widget pantalla = Scaffold(
+      backgroundColor: noche ? Colors.transparent : AppColors.bg,
       appBar: AppBar(
+        backgroundColor: noche ? Colors.transparent : null,
         automaticallyImplyLeading: atras,
         title: Tx(titulo, style: AppTheme.display(size: 20)),
       ),
@@ -107,5 +122,6 @@ class MarcoOnline extends StatelessWidget {
               ),
             ),
     );
+    return noche ? FondoMarca(noche: true, piel: piel, child: pantalla) : pantalla;
   }
 }

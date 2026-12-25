@@ -5,15 +5,21 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
+import '../../theme/marca.dart';
+import '../../traduccion/traducir.dart';
+import '../../widgets/glow_bar.dart';
+import '../../widgets/imagenes_apps.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
 import '../red.dart';
+import '../reglas_online.dart';
 import 'comun.dart';
 import 'crear.dart';
 import 'divisiones.dart';
 import 'gimnasio.dart';
 import 'peleador.dart';
 import 'pelea.dart';
+import 'piezas.dart';
 
 const List<(IconData, String)> _pestanas = [
   (Icons.home, 'Inicio'),
@@ -132,34 +138,67 @@ class _InicioOnlineState extends State<InicioOnline> {
   /// La portada: cómo vas y el botón de pelear, fijo abajo.
   Widget _portada(EstadoOnline e) {
     final int dias = e.acabaEn.inDays;
+    final bool arriba = e.division == kNombreDeDivision.length;
     return Column(children: [
       Expanded(
         child: ListView(
           padding: const EdgeInsets.all(AppSpace.lg),
           children: [
-            // El nombre lo escribe el jugador: no se traduce.
-            Text(e.nombre, style: AppTheme.display(size: 30)),
-            Tx(nombreDelEstilo(e.estilo), style: AppTheme.body(size: 14, color: AppColors.muted)),
-            const SizedBox(height: 14),
+            Escenario(foto: Escena.guardia, clave: e.nombre, alto: 184, hijos: [
+              Positioned(right: 4, bottom: 0, child: Figura(e.nombre, color: AppTheme.skin.ink, alto: 172)),
+              Positioned(
+                left: 14,
+                right: 140,
+                bottom: 14,
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  // El nombre lo escribe el jugador: no se traduce.
+                  FittedBox(fit: BoxFit.scaleDown, child: Text(e.nombre, style: AppTheme.display(size: 30))),
+                  const SizedBox(height: 6),
+                  CintaMarca(nombreDelEstilo(e.estilo), size: 13),
+                ]),
+              ),
+            ]),
+            const SizedBox(height: 12),
             PanelCard(
-              etiqueta: kNombreDeDivision[e.division - 1],
+              etiqueta: 'Tu división',
               icono: Icons.military_tech,
               trailing: Tx(dias >= 1 ? 'Quedan $dias días' : 'Último día', style: AppTheme.label(size: 11)),
               children: [
-                LinearProgressIndicator(value: e.puntos / 100, minHeight: 10, color: AppColors.gold),
-                const SizedBox(height: 6),
-                Tx('${e.puntos} de 100 puntos para subir', style: AppTheme.body(size: 13)),
-                const SizedBox(height: 4),
-                Tx('${e.victorias} victorias · ${e.derrotas} derrotas · ${e.empates} empates',
-                    style: AppTheme.body(size: 13, color: AppColors.muted)),
+                Row(children: [
+                  EscudoDivision(e.division, lado: 62),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Tx(kNombreDeDivision[e.division - 1].toUpperCase(), style: AppTheme.display(size: 22)),
+                      const SizedBox(height: 6),
+                      GlowBar(value: e.puntos / 100, color: kColorDeDivision[e.division - 1].$1, height: 12),
+                      const SizedBox(height: 5),
+                      Tx(arriba ? '${e.puntos} puntos en lo más alto' : '${e.puntos} de 100 puntos para subir',
+                          style: AppTheme.body(size: 12, color: AppColors.silver)),
+                    ]),
+                  ),
+                ]),
+                if (!arriba) ...[
+                  const SizedBox(height: 10),
+                  Row(children: [
+                    EscudoDivision(e.division + 1, lado: 26),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Tx(
+                          'Siguiente: ${traducir(kNombreDeDivision[e.division])}, con tope de ${kTopeDeDivision[e.division]}',
+                          style: AppTheme.body(size: 12, color: AppColors.muted)),
+                    ),
+                  ]),
+                ],
               ],
             ),
-            PanelCard(etiqueta: 'La pelea', children: [
+            FilaRecord(victorias: e.victorias, derrotas: e.derrotas, empates: e.empates),
+            const SizedBox(height: 12),
+            SeccionPlegable(id: 'online_reglas', titulo: 'Cómo funciona', icono: Icons.help_outline,
+                resumen: 'Asaltos, puntos y temporada', children: [
               _linea(Icons.timer, 'Tres asaltos de un minuto.'),
               _linea(Icons.psychology, 'Antes de cada asalto eliges táctica y esquina en 15 segundos.'),
               _linea(Icons.wifi_off, 'Si te vas a mitad, la máquina sigue por ti y el resultado cuenta.'),
-            ]),
-            PanelCard(etiqueta: 'Lo que te llevas', children: [
               _linea(Icons.bolt, 'Puntos de entrenamiento: 60 si ganas, 50 si empatas y 40 si pierdes.'),
               _linea(Icons.trending_up, 'Puntos de división: ganar suma 20 y perder resta 16.'),
               _linea(Icons.hourglass_bottom, 'Desde la novena pelea de la semana, los puntos de entrenamiento bajan.'),

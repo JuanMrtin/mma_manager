@@ -18,7 +18,7 @@ Todavía no lo usa ninguna pantalla.
 
 - **Peleador**: nuevo, solo del online, un peso al principio. Se elige estilo (todos suman +5;
   se puede cambiar una vez por temporada) y se reparten 480 puntos (48 a 80 cada uno).
-- **Temporadas** de 14 días. Cinco divisiones con tope de total: 484, 488, 492, 496 y 504.
+- **Temporadas** de 14 días. Siete divisiones (Amateur, Regional, Nacional, Continental, Mundial, Élite y Leyenda) con tope de total: 484, 487, 490, 493, 496, 500 y 504.
   Al cerrar la temporada se baja una división y el peleador se conserva.
 - **Puntos** (0 a 100): +20 ganar, +4 si es antes del límite, −16 perder. Con 100 se sube;
   dos veces bajo cero, se baja.

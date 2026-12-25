@@ -5,11 +5,14 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
+import '../../widgets/glow_bar.dart';
+import '../../widgets/imagenes_apps.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
 import '../red.dart';
 import '../reglas_online.dart';
 import 'comun.dart';
+import 'piezas.dart';
 
 class GimnasioOnline extends StatefulWidget {
   const GimnasioOnline({super.key, required this.servicio, required this.estado, required this.alCambiar});
@@ -46,8 +49,28 @@ class _GimnasioOnlineState extends State<GimnasioOnline> {
     return ListView(
       padding: const EdgeInsets.all(AppSpace.lg),
       children: [
-        PanelCard(etiqueta: 'Puntos de entrenamiento', icono: Icons.bolt, children: [
-          Tx('${e.monedas}', style: AppTheme.stat(size: 34, color: AppColors.gold)),
+        Escenario(foto: Escena.entreno, alto: 132, hijos: [
+          Positioned(
+            left: 14,
+            right: 14,
+            bottom: 12,
+            child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              const Icon(Icons.bolt, size: 40, color: AppColors.gold),
+              Text('${e.monedas}', style: AppTheme.stat(size: 44, color: AppColors.gold)),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Tx('Puntos de entrenamiento', style: AppTheme.body(size: 13, color: AppColors.silver)),
+                ),
+              ),
+            ]),
+          ),
+        ]),
+        const SizedBox(height: 12),
+        PanelCard(etiqueta: 'Siguiente mejora', icono: Icons.trending_up, children: [
+          GlowBar(value: e.monedas / e.coste, color: AppColors.gold, height: 12),
+          const SizedBox(height: 6),
           Tx('Los ganas peleando. La siguiente mejora cuesta ${e.coste}.', style: AppTheme.body(size: 13)),
           Tx(
             e.huecos > 0
@@ -59,24 +82,24 @@ class _GimnasioOnlineState extends State<GimnasioOnline> {
         PanelCard(etiqueta: 'Atributos', children: [
           for (int i = 0; i < atributos.length; i++)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 3),
+              padding: const EdgeInsets.symmetric(vertical: 5),
               child: Row(children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Tx(kNombreDeAtributo[i], style: AppTheme.body(size: 13)),
-                    const SizedBox(height: 4),
-                    LinearProgressIndicator(
-                        value: atributos[i] / kTopeDeAtributo, minHeight: 6, color: AppColors.gold),
+                    const SizedBox(height: 5),
+                    GlowBar(value: atributos[i] / kTopeDeAtributo, color: AppTheme.skin.ink, height: 9),
                   ]),
                 ),
                 const SizedBox(width: 12),
-                Text('${atributos[i]}', style: AppTheme.stat(size: 18)),
+                SizedBox(width: 26, child: Text('${atributos[i]}', style: AppTheme.stat(size: 19))),
                 const SizedBox(width: 8),
-                IconButton(
+                BotonDePaso(
                   key: Key('mejorar_$i'),
-                  icon: const Icon(Icons.add_box, size: 30),
-                  color: AppColors.gold,
-                  onPressed: !_ocupado && e.huecos > 0 && e.monedas >= e.coste && atributos[i] < kTopeDeAtributo
+                  icono: Icons.add,
+                  ayuda: 'Mejorar',
+                  lado: 40,
+                  alPulsar: !_ocupado && e.huecos > 0 && e.monedas >= e.coste && atributos[i] < kTopeDeAtributo
                       ? () => _hacer(() => widget.servicio.mejorar(i))
                       : null,
                 ),

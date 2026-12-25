@@ -3,21 +3,15 @@ library;
 
 import 'package:flutter/material.dart';
 
-import '../../aspecto.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/imagenes_apps.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/mma_fighter_card.dart';
 import '../../widgets/tx.dart';
-import '../dibujo/escena.dart' show FiguraDeLuchador;
 import '../red.dart';
 import '../reglas_online.dart';
 import 'comun.dart';
-
-/// El aspecto sale del nombre: siempre el mismo para el mismo peleador.
-AspectoElegido aspectoDe(String nombre) {
-  final int n = nombre.codeUnits.fold(7, (s, c) => (s * 31 + c) & 0xffff);
-  return AspectoElegido(piel: n % 3, pelo: (n >> 3) % 3, peinado: (n >> 5) % 3, barba: (n >> 7) % 3);
-}
+import 'piezas.dart';
 
 /// Los nombres cortos del radar, en el orden de los atributos.
 const List<String> _cortos = ['GOL', 'LUC', 'SUM', 'DEF', 'PEG', 'CAR', 'MAN', 'INT'];
@@ -60,11 +54,19 @@ class PeleadorOnline extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(AppSpace.lg),
       children: [
-        Text(e.nombre, textAlign: TextAlign.center, style: AppTheme.display(size: 28)),
-        SizedBox(
-          height: 180,
-          child: Center(child: FiguraDeLuchador(aspecto: aspectoDe(e.nombre), esquina: AppColors.cornerRed, alto: 180)),
-        ),
+        Escenario(foto: Escena.pabellon, alto: 250, hijos: [
+          Align(alignment: const Alignment(0, -0.2), child: Figura(e.nombre, color: AppTheme.skin.ink, alto: 200)),
+          Positioned(top: 10, right: 10, child: EscudoDivision(e.division, lado: 54)),
+          Positioned(
+            left: 14,
+            right: 14,
+            bottom: 10,
+            child: FittedBox(fit: BoxFit.scaleDown, child: Text(e.nombre, style: AppTheme.display(size: 30))),
+          ),
+        ]),
+        const SizedBox(height: 12),
+        FilaRecord(victorias: e.victorias, derrotas: e.derrotas, empates: e.empates),
+        const SizedBox(height: 12),
         PanelCard(etiqueta: 'Atributos', children: [
           SizedBox(
             height: 230,
@@ -73,10 +75,6 @@ class PeleadorOnline extends StatelessWidget {
               stats: {for (int i = 0; i < atributos.length; i++) _cortos[i]: atributos[i].toDouble()},
             ),
           ),
-        ]),
-        PanelCard(etiqueta: 'Récord', children: [
-          Tx('${e.victorias} victorias · ${e.derrotas} derrotas · ${e.empates} empates',
-              style: AppTheme.body(size: 14)),
         ]),
         PanelCard(etiqueta: 'Estilo', children: [
           Tx(

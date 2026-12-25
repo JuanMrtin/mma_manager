@@ -345,3 +345,43 @@ PT: Limite {0}
 ES: Al acabar la temporada bajas una división.
 EN: When the season ends you drop one division.
 PT: Ao fim da temporada você cai uma divisão.
+
+ES: Siguiente mejora
+EN: Next upgrade
+PT: Próxima melhoria
+
+ES: Mejorar
+EN: Upgrade
+PT: Melhorar
+
+ES: Élite
+EN: Elite
+PT: Elite
+
+ES: ONLINE
+EN: =
+PT: =
+
+ES: Temporadas y divisiones
+EN: Seasons and divisions
+PT: Temporadas e divisões
+
+ES: Nombre de tu peleador
+EN: Your fighter's name
+PT: Nome do seu lutador
+
+ES: Tu división
+EN: Your division
+PT: Sua divisão
+
+ES: {0} puntos en lo más alto
+EN: {0} points at the very top
+PT: {0} pontos no topo
+
+ES: Siguiente: {0}, con tope de {1}
+EN: Next: {0}, with a cap of {1}
+PT: Próxima: {0}, com limite de {1}
+
+ES: Asaltos, puntos y temporada
+EN: Rounds, points and season
+PT: Rounds, pontos e temporada

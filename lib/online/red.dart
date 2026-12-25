@@ -433,7 +433,7 @@ class ServicioPractica implements ServicioOnline {
         (res == 1 ? 20 + (metodo != 'DEC' ? 4 : 0) : (res == -1 ? -16 : 0));
     int division = y['division'] as int, descensos = y['descensos'] as int;
     if (puntos >= 100) {
-      if (division < 5) {
+      if (division < kTopeDeDivision.length) {
         division++;
         puntos = 20;
         descensos = 0;

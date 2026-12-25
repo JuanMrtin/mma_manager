@@ -26,6 +26,7 @@ import '../../theme/app_theme.dart';
 import '../../theme/marca.dart';
 import '../../widgets/tx.dart';
 
+import '../aspecto_online.dart';
 import '../guion_pelea.dart';
 import '../pelea_online.dart';
 

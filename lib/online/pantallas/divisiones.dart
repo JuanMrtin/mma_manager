@@ -9,6 +9,7 @@ import '../../widgets/tx.dart';
 import '../red.dart';
 import '../reglas_online.dart';
 import 'comun.dart';
+import 'piezas.dart';
 
 class DivisionesOnline extends StatefulWidget {
   const DivisionesOnline({super.key, required this.servicio, required this.estado});
@@ -23,6 +24,32 @@ class DivisionesOnline extends StatefulWidget {
 class _DivisionesOnlineState extends State<DivisionesOnline> {
   late final Future<List<FilaClasificacion>> _filas = widget.servicio.clasificacion();
 
+  Widget _peldano(int d, int mia) {
+    final bool aqui = d == mia, cerrada = d > mia;
+    final Color color = kColorDeDivision[d - 1].$1;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+      decoration: BoxDecoration(
+        color: aqui ? color.withValues(alpha: 0.18) : AppColors.surface,
+        border: Border.all(color: aqui ? color : AppColors.border, width: aqui ? 2 : 1),
+      ),
+      child: Row(children: [
+        EscudoDivision(d, lado: aqui ? 46 : 36, apagado: cerrada),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Tx(kNombreDeDivision[d - 1].toUpperCase(),
+                style: AppTheme.display(size: aqui ? 19 : 16, color: cerrada ? AppColors.muted : Colors.white)),
+            Tx('Tope ${kTopeDeDivision[d - 1]}', style: AppTheme.label(size: 11, color: AppColors.muted)),
+          ]),
+        ),
+        Icon(aqui ? Icons.person_pin : (cerrada ? Icons.lock : Icons.check_circle),
+            size: aqui ? 26 : 18, color: cerrada ? AppColors.faint : color),
+      ]),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final int mia = widget.estado.division;
@@ -30,18 +57,8 @@ class _DivisionesOnlineState extends State<DivisionesOnline> {
       padding: const EdgeInsets.all(AppSpace.lg),
       children: [
         PanelCard(etiqueta: 'Divisiones', icono: Icons.stairs, children: [
-          for (int d = kNombreDeDivision.length; d >= 1; d--)
-            Container(
-              margin: const EdgeInsets.only(bottom: 6),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              color: d == mia ? AppColors.gold.withValues(alpha: 0.16) : AppColors.surface,
-              child: Row(children: [
-                Icon(d == mia ? Icons.arrow_right : Icons.remove, size: 18, color: AppColors.gold),
-                const SizedBox(width: 6),
-                Expanded(child: Tx(kNombreDeDivision[d - 1], style: AppTheme.body(size: 15))),
-                Tx('Tope ${kTopeDeDivision[d - 1]}', style: AppTheme.label(size: 11)),
-              ]),
-            ),
+          for (int d = kNombreDeDivision.length; d >= 1; d--) _peldano(d, mia),
+          const SizedBox(height: 4),
           Tx('Al acabar la temporada bajas una división.',
               style: AppTheme.body(size: 13, color: AppColors.muted)),
         ]),
@@ -56,7 +73,13 @@ class _DivisionesOnlineState extends State<DivisionesOnline> {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 6),
                     child: Row(children: [
-                      SizedBox(width: 30, child: Text('${i + 1}', style: AppTheme.stat(size: 17))),
+                      SizedBox(
+                        width: 30,
+                        child: Text('${i + 1}',
+                            style: AppTheme.stat(
+                                size: i < 3 ? 22 : 17,
+                                color: i < 3 ? kColorDeDivision[const [4, 2, 1][i]].$1 : AppColors.silver)),
+                      ),
                       Expanded(
                         // El nombre lo escribe cada jugador: no se traduce.
                         child: Text(filas[i].nombre,

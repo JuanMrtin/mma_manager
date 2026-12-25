@@ -4,11 +4,16 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
+import '../../theme/marca.dart';
+import '../../traduccion/traducir.dart';
+import '../../widgets/glow_bar.dart';
+import '../../widgets/imagenes_apps.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
 import '../red.dart';
 import '../reglas_online.dart';
 import 'comun.dart';
+import 'piezas.dart';
 
 class CrearOnline extends StatefulWidget {
   const CrearOnline({super.key, required this.servicio, required this.alCrear});
@@ -54,12 +59,27 @@ class _CrearOnlineState extends State<CrearOnline> {
       titulo: 'Tu peleador online',
       abajo: CtaButton(label: 'Crear peleador', onPressed: listo ? _crear : null),
       hijos: [
+        Escenario(foto: Escena.guardia, clave: 'online', alto: 168, hijos: [
+          if (_nombre.text.trim().length >= 3)
+            Positioned(right: 8, bottom: 0, child: Figura(_nombre.text.trim(), color: AppTheme.skin.ink, alto: 156)),
+          const Positioned(
+            left: 14,
+            bottom: 14,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              TituloMarca('ONLINE', size: 38, color: Marca.oro),
+              SizedBox(height: 6),
+              CintaMarca('Temporadas y divisiones', size: 12),
+            ]),
+          ),
+        ]),
+        const SizedBox(height: 12),
         TextField(
           controller: _nombre,
           maxLength: 20,
           onChanged: (_) => setState(() {}),
           style: AppTheme.body(size: 16),
-          decoration: const InputDecoration(hintText: '—', prefixIcon: Icon(Icons.badge_outlined)),
+          decoration: InputDecoration(
+              hintText: traducir('Nombre de tu peleador'), prefixIcon: const Icon(Icons.badge_outlined)),
         ),
         PanelCard(etiqueta: 'Estilo', children: [
           Wrap(spacing: 8, runSpacing: 8, children: [
@@ -72,7 +92,14 @@ class _CrearOnlineState extends State<CrearOnline> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Row(children: [
-                Expanded(child: Tx(kNombreDeAtributo[i], style: AppTheme.body(size: 14))),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Tx(kNombreDeAtributo[i], style: AppTheme.body(size: 14)),
+                    const SizedBox(height: 5),
+                    GlowBar(value: _base[i] / kTopeDeAtributo, color: AppTheme.skin.ink, height: 7),
+                  ]),
+                ),
+                const SizedBox(width: 10),
                 Contador(
                   valor: '${_base[i]}',
                   alMenos: _base[i] > kMinimoDeSalida ? () => setState(() => _base[i]--) : null,

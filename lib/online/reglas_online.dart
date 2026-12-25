@@ -13,8 +13,8 @@ const int kMinimoDeSalida = 48;
 const int kMaximoDeSalida = 80;
 const int kTopeDeAtributo = 88;
 
-/// El total de atributos que se puede tener en cada división (1 a 5).
-const List<int> kTopeDeDivision = [484, 488, 492, 496, 504];
+/// El total de atributos que se puede tener en cada división (1 a 7).
+const List<int> kTopeDeDivision = [484, 487, 490, 493, 496, 500, 504];
 
 /// Los estilos del online. Todos suman lo mismo (+5): cambia dónde eres bueno,
 /// no cuánto. Medido con el motor: entre iguales, cada uno gana entre el 48 %
