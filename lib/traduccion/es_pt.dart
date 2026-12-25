@@ -1901,6 +1901,7 @@ const Map<String, String> kEsPt = {
   'Cada deporte tiene los suyos. Los de boxeo no son los de judo ni los de la jaula.': 'Cada esporte tem os seus. Os do boxe não são os do judô nem os da jaula.',
   'Cada deporte tiene su manera de ganar, de subir y de cobrar.': 'Cada esporte tem o seu jeito de ganhar, de subir e de receber.',
   'Cada deporte tiene su récord, su nivel y su experiencia. Ninguno toca el de los demás.': 'Cada esporte tem o seu cartel, o seu nível e a sua experiência. Nenhum mexe no dos outros.',
+  'Cada deporte, con sus reglas': 'Cada desporto, com as suas regras',
   'Cada día': 'Todo dia',
   'Cada día que abres el juego suma. Un día sin jugar se perdona una vez por semana.': 'Cada dia que você abre o jogo conta. Um dia sem jogar é perdoado uma vez por semana.',
   'Cada día que abres el juego suma; a los {0} días seguidos hay premio. Un día sin jugar se perdona una vez por semana.': 'Cada dia que você abre o jogo conta; com {0} dias seguidos tem prêmio. Um dia sem jogar é perdoado uma vez por semana.',

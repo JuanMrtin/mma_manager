@@ -1901,6 +1901,7 @@ const Map<String, String> kEsEn = {
   'Cada deporte tiene los suyos. Los de boxeo no son los de judo ni los de la jaula.': 'Each sport has its own. Boxing\'s aren\'t judo\'s, nor the cage\'s.',
   'Cada deporte tiene su manera de ganar, de subir y de cobrar.': 'Every sport has its own way of winning, moving up and getting paid.',
   'Cada deporte tiene su récord, su nivel y su experiencia. Ninguno toca el de los demás.': 'Each sport has its record, its level and its experience. None touches the others\'.',
+  'Cada deporte, con sus reglas': 'Every sport, with its own rules',
   'Cada día': 'Every day',
   'Cada día que abres el juego suma. Un día sin jugar se perdona una vez por semana.': 'Every day you open the game counts. One missed day is forgiven once a week.',
   'Cada día que abres el juego suma; a los {0} días seguidos hay premio. Un día sin jugar se perdona una vez por semana.': 'Every day you open the game counts; at {0} days in a row there\'s a reward. One missed day is forgiven once a week.',
