@@ -537,3 +537,635 @@ PT: Promoção
 ES: Descenso
 EN: Relegation
 PT: Rebaixamento
+
+ES: Saúl
+EN: =
+PT: =
+
+ES: Teo
+EN: =
+PT: =
+
+ES: Adri
+EN: =
+PT: =
+
+ES: Javi
+EN: =
+PT: =
+
+ES: Unai
+EN: =
+PT: =
+
+ES: Aitor
+EN: =
+PT: =
+
+ES: Diego
+EN: =
+PT: =
+
+ES: Joel
+EN: =
+PT: =
+
+ES: Erik
+EN: =
+PT: =
+
+ES: Ciro
+EN: =
+PT: =
+
+ES: Noel
+EN: =
+PT: =
+
+ES: Vega
+EN: =
+PT: =
+
+ES: Roca
+EN: =
+PT: =
+
+ES: Salas
+EN: =
+PT: =
+
+ES: Faria
+EN: =
+PT: =
+
+ES: Lince
+EN: =
+PT: =
+
+ES: Coloso
+EN: =
+PT: =
+
+ES: Bastos
+EN: =
+PT: =
+
+ES: Trueno
+EN: =
+PT: =
+
+ES: Yunque
+EN: =
+PT: =
+
+ES: Ceniza
+EN: =
+PT: =
+
+ES: Marea
+EN: =
+PT: =
+
+ES: Barros
+EN: =
+PT: =
+
+ES: Fierro
+EN: =
+PT: =
+
+ES: Roble
+EN: =
+PT: =
+
+ES: Lobo
+EN: =
+PT: =
+
+ES: Cuervo
+EN: =
+PT: =
+
+ES: Brasa
+EN: =
+PT: =
+
+ES: Peña
+EN: =
+PT: =
+
+ES: Sierra
+EN: =
+PT: =
+
+ES: Ferro
+EN: =
+PT: =
+
+ES: Molina
+EN: =
+PT: =
+
+ES: Sol
+EN: =
+PT: =
+
+ES: Navaja
+EN: =
+PT: =
+
+ES: Puma
+EN: =
+PT: =
+
+ES: Volcán
+EN: =
+PT: =
+
+ES: Norte
+EN: =
+PT: =
+
+ES: Halcón
+EN: =
+PT: =
+
+ES: Piedra
+EN: =
+PT: =
+
+ES: Dojo Cobra
+EN: =
+PT: =
+
+ES: Team Yunque
+EN: =
+PT: =
+
+ES: La Forja
+EN: =
+PT: =
+
+ES: Jaula Norte
+EN: =
+PT: =
+
+ES: Barrio Fight
+EN: =
+PT: =
+
+ES: metodo
+EN: =
+PT: =
+
+ES: ABCDEFGHJKMNPQRSTUVWXYZ23456789
+EN: =
+PT: =
+
+ES: Desde el primer día
+EN: From day one
+PT: Desde o primeiro dia
+
+ES: Noqueador
+EN: Knockout artist
+PT: Nocauteador
+
+ES: 10 victorias por KO
+EN: 10 wins by KO
+PT: 10 vitórias por nocaute
+
+ES: Sumisionador
+EN: Submission artist
+PT: Finalizador
+
+ES: 10 victorias por sumisión
+EN: 10 wins by submission
+PT: 10 vitórias por finalização
+
+ES: 5 victorias seguidas
+EN: 5 wins in a row
+PT: 5 vitórias seguidas
+
+ES: 50 peleas
+EN: 50 fights
+PT: 50 lutas
+
+ES: Mundialista
+EN: World class
+PT: Nível mundial
+
+ES: Llegar a Mundial
+EN: Reach World
+PT: Chegar ao Mundial
+
+ES: Ganar una corona o una temporada
+EN: Win a crown or a season
+PT: Ganhar uma coroa ou uma temporada
+
+ES: Clásica
+EN: Classic
+PT: Clássica
+
+ES: Sombra
+EN: Shadow
+PT: Sombra
+
+ES: Gana 5 peleas
+EN: Win 5 fights
+PT: Vença 5 lutas
+
+ES: Gana 2 antes del límite
+EN: Win 2 inside the distance
+PT: Vença 2 antes do limite
+
+ES: Pelea 10 veces
+EN: Fight 10 times
+PT: Lute 10 vezes
+
+ES: Gana 1 por sumisión
+EN: Win 1 by submission
+PT: Vença 1 por finalização
+
+ES: Gana 2 por KO
+EN: Win 2 by KO
+PT: Vença 2 por nocaute
+
+ES: Gana 2 a los puntos
+EN: Win 2 on points
+PT: Vença 2 por pontos
+
+ES: Lanza 2 ataques de guerra
+EN: Make 2 war attacks
+PT: Faça 2 ataques de guerra
+
+ES: Gana 3 seguidas
+EN: Win 3 in a row
+PT: Vença 3 seguidas
+
+ES: Entreno
+EN: Training
+PT: Treino
+
+ES: Misiones de la semana
+EN: Weekly missions
+PT: Missões da semana
+
+ES: Con amigos
+EN: With friends
+PT: Com amigos
+
+ES: Tu código
+EN: Your code
+PT: Seu código
+
+ES: Pásaselo a un amigo. Si tienes esta pantalla abierta, peleáis en directo; si no, pelea contra tu peleador guardado.
+EN: Send it to a friend. With this screen open you fight live; otherwise they fight your saved fighter.
+PT: Passe para um amigo. Com esta tela aberta vocês lutam ao vivo; se não, ele enfrenta seu lutador salvo.
+
+ES: Compartir mi código
+EN: Share my code
+PT: Compartilhar meu código
+
+ES: Rétame en BeStar MMA con este código:
+EN: Challenge me on BeStar MMA with this code:
+PT: Me desafie no BeStar MMA com este código:
+
+ES: Retar a un amigo
+EN: Challenge a friend
+PT: Desafiar um amigo
+
+ES: Código de tu amigo
+EN: Your friend's code
+PT: Código do seu amigo
+
+ES: Retar
+EN: Challenge
+PT: Desafiar
+
+ES: No da puntos ni quita: es por orgullo.
+EN: No points at stake: it's for pride.
+PT: Não dá nem tira pontos: é pelo orgulho.
+
+ES: Ver una pelea
+EN: Watch a fight
+PT: Ver uma luta
+
+ES: Código de la pelea
+EN: Fight code
+PT: Código da luta
+
+ES: Ver la pelea
+EN: Watch the fight
+PT: Ver a luta
+
+ES: Salón de campeones
+EN: Hall of champions
+PT: Salão dos campeões
+
+ES: Todavía no hay campeones
+EN: No champions yet
+PT: Ainda não há campeões
+
+ES: Al acabar cada temporada, los diez mejores quedan aquí para siempre.
+EN: When each season ends, the top ten stay here for good.
+PT: Ao fim de cada temporada, os dez melhores ficam aqui para sempre.
+
+ES: Temporada {0}
+EN: Season {0}
+PT: Temporada {0}
+
+ES: Color del pantalón
+EN: Shorts color
+PT: Cor do calção
+
+ES: Color bloqueado
+EN: Locked color
+PT: Cor bloqueada
+
+ES: Tu estilo
+EN: Your look
+PT: Seu visual
+
+ES: Tu apodo
+EN: Your nickname
+PT: Seu apelido
+
+ES: Los colores se abren al subir de división.
+EN: Colors unlock as you move up divisions.
+PT: As cores se abrem ao subir de divisão.
+
+ES: Ese título todavía no lo has ganado.
+EN: You haven't earned that title yet.
+PT: Você ainda não ganhou esse título.
+
+ES: Ese color se abre en una división más alta.
+EN: That color unlocks in a higher division.
+PT: Essa cor se abre em uma divisão mais alta.
+
+ES: Ese código no existe.
+EN: That code doesn't exist.
+PT: Esse código não existe.
+
+ES: Tienes una pelea a medias. Acábala antes.
+EN: You have an unfinished fight. Finish it first.
+PT: Você tem uma luta pela metade. Termine-a antes.
+
+ES: Todavía no has acabado esa misión.
+EN: You haven't finished that mission yet.
+PT: Você ainda não terminou essa missão.
+
+ES: Ya habías cobrado esa misión.
+EN: You already claimed that mission.
+PT: Você já recebeu essa missão.
+
+ES: Esa misión ya no está.
+EN: That mission is gone.
+PT: Essa missão não existe mais.
+
+ES: Ya estás en un gimnasio.
+EN: You're already in a gym.
+PT: Você já está em uma academia.
+
+ES: Ese gimnasio está lleno.
+EN: That gym is full.
+PT: Essa academia está cheia.
+
+ES: Ese gimnasio ya no existe.
+EN: That gym no longer exists.
+PT: Essa academia não existe mais.
+
+ES: Eso solo lo puede hacer el líder.
+EN: Only the leader can do that.
+PT: Só o líder pode fazer isso.
+
+ES: Ya hay una guerra en marcha.
+EN: There's already a war on.
+PT: Já há uma guerra em andamento.
+
+ES: No hay ninguna guerra en marcha.
+EN: There's no war on.
+PT: Não há nenhuma guerra em andamento.
+
+ES: A ese rival ya le has atacado.
+EN: You've already attacked that opponent.
+PT: Você já atacou esse rival.
+
+ES: Ya has usado tus dos ataques.
+EN: You've used both attacks.
+PT: Você já usou seus dois ataques.
+
+ES: No estás en esta guerra.
+EN: You're not in this war.
+PT: Você não está nesta guerra.
+
+ES: La guerra es de 10, 20 o 30.
+EN: Wars are 10, 20 or 30 a side.
+PT: A guerra é de 10, 20 ou 30.
+
+ES: Esa pelea no es tuya.
+EN: That fight isn't yours.
+PT: Essa luta não é sua.
+
+ES: Mira mi pelea en BeStar MMA con este código:
+EN: Watch my fight on BeStar MMA with this code:
+PT: Veja minha luta no BeStar MMA com este código:
+
+ES: Preparando la pelea
+EN: Setting up the fight
+PT: Preparando a luta
+
+ES: GUERRA DE GIMNASIOS
+EN: GYM WAR
+PT: GUERRA DE ACADEMIAS
+
+ES: RETO ENTRE AMIGOS
+EN: FRIEND CHALLENGE
+PT: DESAFIO ENTRE AMIGOS
+
+ES: REVANCHA
+EN: REMATCH
+PT: REVANCHE
+
+ES: Este te ganó. Si hoy le ganas, {0} puntos más.
+EN: This one beat you. Win tonight for {0} extra points.
+PT: Este te venceu. Se vencer hoje, {0} pontos a mais.
+
+ES: Repetición
+EN: Replay
+PT: Replay
+
+ES: Estrellas para tu gimnasio
+EN: Stars for your gym
+PT: Estrelas para sua academia
+
+ES: Reto entre amigos: no cambian tus puntos.
+EN: Friend challenge: your points don't change.
+PT: Desafio entre amigos: seus pontos não mudam.
+
+ES: Compartir la pelea
+EN: Share the fight
+PT: Compartilhar a luta
+
+ES: Apodo, pantalón, entrada y título.
+EN: Nickname, shorts, entrance and title.
+PT: Apelido, calção, entrada e título.
+
+ES: Los mejores de cada temporada.
+EN: The best of every season.
+PT: Os melhores de cada temporada.
+
+ES: Quedan {0} h {1} min
+EN: {0} h {1} min left
+PT: Faltam {0} h {1} min
+
+ES: Quedan {0} min
+EN: {0} min left
+PT: Faltam {0} min
+
+ES: Dejar el gimnasio
+EN: Leave the gym
+PT: Sair da academia
+
+ES: Mandará el miembro más antiguo. Si no queda nadie, el gimnasio se cierra.
+EN: The longest-standing member takes over. If nobody is left, the gym closes.
+PT: O membro mais antigo assume. Se não restar ninguém, a academia fecha.
+
+ES: Podrás entrar en otro.
+EN: You can join another one.
+PT: Você poderá entrar em outra.
+
+ES: Expulsar
+EN: Kick out
+PT: Expulsar
+
+ES: Guerras de 10, 20 o 30
+EN: 10, 20 or 30-a-side wars
+PT: Guerras de 10, 20 ou 30
+
+ES: Unirse a uno
+EN: Join one
+PT: Entrar em uma
+
+ES: Buscar por nombre
+EN: Search by name
+PT: Buscar por nome
+
+ES: No hay gimnasios con sitio. Crea el tuyo.
+EN: No gyms with room. Create yours.
+PT: Não há academias com vaga. Crie a sua.
+
+ES: {0}/{1} · {2} trofeos
+EN: {0}/{1} · {2} trophies
+PT: {0}/{1} · {2} troféus
+
+ES: Unirme
+EN: Join
+PT: Entrar
+
+ES: Crear el tuyo
+EN: Create yours
+PT: Crie a sua
+
+ES: Nombre del gimnasio
+EN: Gym name
+PT: Nome da academia
+
+ES: Crear gimnasio
+EN: Create gym
+PT: Criar academia
+
+ES: {0}/{1} peleadores
+EN: {0}/{1} fighters
+PT: {0}/{1} lutadores
+
+ES: {0} guerras ganadas · {1} perdidas
+EN: {0} wars won · {1} lost
+PT: {0} guerras vencidas · {1} perdidas
+
+ES: Declarar guerra
+EN: Declare war
+PT: Declarar guerra
+
+ES: Los huecos que falten se llenan con sparrings, que pelean solos.
+EN: Empty spots are filled by sparring partners who fight on their own.
+PT: As vagas que faltarem são preenchidas por sparrings, que lutam sozinhos.
+
+ES: El líder declara las guerras.
+EN: The leader declares wars.
+PT: O líder declara as guerras.
+
+ES: Guerra de gimnasios
+EN: Gym war
+PT: Guerra de academias
+
+ES: Buscando un gimnasio para un {0} contra {1}…
+EN: Looking for a gym for a {0} vs {1}…
+PT: Procurando uma academia para um {0} contra {1}…
+
+ES: No estás en esta guerra. Entrarás en la siguiente.
+EN: You're not in this war. You'll be in the next one.
+PT: Você não está nesta guerra. Entrará na próxima.
+
+ES: Te quedan {0} ataques.
+EN: You have {0} attacks left.
+PT: Restam {0} ataques.
+
+ES: Entrar en la guerra
+EN: Join the battle
+PT: Entrar na guerra
+
+ES: Atacar
+EN: Attack
+PT: Atacar
+
+ES: Guerra
+EN: War
+PT: Guerra
+
+ES: La guerra ha terminado.
+EN: The war is over.
+PT: A guerra acabou.
+
+ES: Los nuestros
+EN: Our side
+PT: Os nossos
+
+ES: Ganar antes del límite da 3 estrellas; a los puntos, 2; empatar, 1. Cuenta el mejor ataque sobre cada rival.
+EN: A finish gives 3 stars, a decision 2, a draw 1. Only the best attack on each opponent counts.
+PT: Vencer antes do limite dá 3 estrelas; por pontos, 2; empatar, 1. Conta o melhor ataque em cada rival.
+
+ES: Atacado
+EN: Attacked
+PT: Atacado
+
+ES: Sparring · {0}/2 ataques
+EN: Sparring partner · {0}/2 attacks
+PT: Sparring · {0}/2 ataques
+
+ES: {0}/2 ataques
+EN: {0}/2 attacks
+PT: {0}/2 ataques
+
+ES: En racha: {0} seguidas. Cada victoria suma {1} puntos más.
+EN: On a streak: {0} in a row. Each win adds {1} extra points.
+PT: Em sequência: {0} seguidas. Cada vitória soma {1} pontos a mais.
+
+ES: Ve a Entreno y elige un atributo.
+EN: Go to Training and pick an attribute.
+PT: Vá ao Treino e escolha um atributo.
+
+ES: Reta con un código o mira una pelea.
+EN: Challenge with a code or watch a fight.
+PT: Desafie com um código ou assista a uma luta.
+
+ES: GIMNASIOS
+EN: GYMS
+PT: ACADEMIAS
+
+ES: GANA
+EN: WINNER
+PT: VENCE
+
+ES: Toro
+EN: =
+PT: =

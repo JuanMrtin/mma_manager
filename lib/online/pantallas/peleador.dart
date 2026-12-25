@@ -8,6 +8,7 @@ import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
 import '../red.dart';
 import '../reglas_online.dart';
+import 'comunidad.dart';
 import 'comun.dart';
 import 'juego.dart';
 import 'piezas.dart';
@@ -58,8 +59,34 @@ class PeleadorOnline extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(AppSpace.lg),
       children: [
+        Presentacion(nombre: e.nombre, apodo: e.apodo, titulo: e.titulo, entrada: e.entrada, calzon: e.calzon),
         FichaTarjeta(estado: e),
         const SizedBox(height: 12),
+        FilaLinea(
+          key: const Key('tuEstilo'),
+          titulo: 'Tu estilo',
+          detalle: 'Apodo, pantalón, entrada y título.',
+          icono: Icons.brush,
+          onTap: () async {
+            await Navigator.push<void>(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => PersonalizarOnline(servicio: servicio, estado: e),
+              ),
+            );
+            await alCambiar();
+          },
+        ),
+        FilaLinea(
+          key: const Key('salon'),
+          titulo: 'Salón de campeones',
+          detalle: 'Los mejores de cada temporada.',
+          icono: Icons.emoji_events,
+          color: AppColors.gold,
+          onTap: () =>
+              Navigator.push<void>(context, MaterialPageRoute<void>(builder: (_) => SalonOnline(servicio: servicio))),
+        ),
+        const SizedBox(height: 4),
         FilaRecord(victorias: e.victorias, derrotas: e.derrotas, empates: e.empates),
         const SizedBox(height: 12),
         HistorialOnline(peleas: e.ultimas),

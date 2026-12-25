@@ -2299,6 +2299,9 @@ class _Texturas {
   }
 }
 
+/// El pantalón que cada uno ha elegido en el online, por nombre.
+final Map<String, Color> pantalonElegido = {};
+
 class _Aspecto {
   final Color esquina, piel, pelo, contorno, calzon, calzonLuz, guante;
   final _Peinado peinado;
@@ -2327,15 +2330,20 @@ class _Aspecto {
       this.tatuajePecho = false,
       this.coliflor = false,
       this.senales,
+      Color? pantalon,
       this.arbitro = false})
       : contorno = Color.lerp(Marca.tinta, esquina, arbitro ? 0 : 0.08)!.withValues(alpha: 0.62),
-        calzon = arbitro ? const Color(0xFF2B2E35) : _tele(Color.lerp(esquina, const Color(0xFF221B1D), 0.3)!),
-        calzonLuz = arbitro ? const Color(0xFF454A55) : _tele(Color.lerp(esquina, const Color(0xFFE8E2DC), 0.42)!),
+        calzon = arbitro
+            ? const Color(0xFF2B2E35)
+            : pantalon ?? _tele(Color.lerp(esquina, const Color(0xFF221B1D), 0.3)!),
+        calzonLuz = arbitro
+            ? const Color(0xFF454A55)
+            : _tele(Color.lerp(pantalon ?? esquina, const Color(0xFFE8E2DC), 0.42)!),
         // Los guantes de MMA son negros; la esquina, en la cincha y el ribete.
         guante = arbitro ? const Color(0xFF3B4A7A) : _tele(Color.lerp(const Color(0xFF1E1C1D), esquina, 0.14)!);
 
   /// El que eligió el jugador al crear su peleador (lib/aspecto.dart).
-  factory _Aspecto.elegido(AspectoElegido e, Color esquina, [Senales? s]) => _Aspecto._(
+  factory _Aspecto.elegido(AspectoElegido e, Color esquina, [Senales? s, Color? pantalon]) => _Aspecto._(
         esquina,
         _pieles[e.piel.clamp(0, _pieles.length - 1)],
         _conCanas(_pelos[e.pelo.clamp(0, _pelos.length - 1)], s),
@@ -2346,12 +2354,13 @@ class _Aspecto {
         tatuajePecho: e.tatuajes == 4,
         coliflor: (s?.oreja ?? 0) > 0,
         senales: s,
+        pantalon: pantalon,
       );
 
   factory _Aspecto.de(String nombre, Color esquina, {_Aspecto? distintoDe}) {
     final AspectoElegido? elegido = AspectoElegido.registro[nombre];
     final Senales? s = Senales.registro[nombre];
-    if (elegido != null) return _Aspecto.elegido(elegido, esquina, s);
+    if (elegido != null) return _Aspecto.elegido(elegido, esquina, s, pantalonElegido[nombre]);
     int h = 7;
     for (final int c in nombre.trim().toLowerCase().codeUnits) {
       h = (h * 31 + c) & 0x3fffffff;
@@ -2379,6 +2388,7 @@ class _Aspecto {
       tatuajePecho: tatuajes == 4,
       coliflor: s == null ? (h ~/ 3001) % 3 == 0 : s.oreja > 0,
       senales: s,
+      pantalon: pantalonElegido[nombre],
     );
   }
 

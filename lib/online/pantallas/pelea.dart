@@ -16,22 +16,29 @@ import '../../widgets/confetti_overlay.dart';
 import '../../widgets/glow_bar.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
-import '../dibujo/escena.dart' show AsaltoEnJaula;
+import '../dibujo/escena.dart' show AsaltoEnJaula, pantalonElegido;
 import '../guion_pelea.dart';
 import '../pelea_online.dart';
 import '../red.dart';
 import '../relato.dart';
+import 'comunidad.dart';
 import 'comun.dart';
 import 'juego.dart';
 import 'piezas.dart';
 
 class PeleaOnline extends StatefulWidget {
-  const PeleaOnline({super.key, required this.servicio, required this.antes});
+  const PeleaOnline({super.key, required this.servicio, required this.antes, this.pelea, this.repeticion});
 
   final ServicioOnline servicio;
 
   /// Cómo estabas antes de buscar, para decir lo que has ganado.
   final EstadoOnline antes;
+
+  /// Una pelea ya creada (un reto o un ataque de guerra): no se busca.
+  final String? pelea;
+
+  /// Una pelea compartida, para verla entera. No se toca nada.
+  final VistaPelea? repeticion;
 
   @override
   State<PeleaOnline> createState() => _PeleaOnlineState();
@@ -61,11 +68,34 @@ class _PeleaOnlineState extends State<PeleaOnline> {
   List<Suceso> _guion = const [];
 
   bool get _acabada => _v != null && _v!.resuelta && !_viendo && _vistos >= _v!.asaltosCalculados;
+  bool get _esRepeticion => widget.repeticion != null;
 
   @override
   void initState() {
     super.initState();
+    _id = widget.pelea;
+    final VistaPelea? r = widget.repeticion;
+    if (r != null) {
+      _ponerColores(r);
+      _v = r;
+      final Map<String, dynamic> relato = r.relato!;
+      _resultado = resultadoDeJson(relato['resultado'] as Map<String, dynamic>);
+      _guion = [for (final s in relato['guion'] as List) Suceso.deLista(s as List)];
+      _viendo = true;
+      return;
+    }
     _pulso = Timer.periodic(const Duration(seconds: 1), (_) => _latido());
+  }
+
+  /// El pantalón que ha elegido cada uno, para el dibujo de la jaula.
+  void _ponerColores(VistaPelea v) {
+    for (final Cartel c in [v.miCartel, v.cartelRival]) {
+      if (c.calzon > 0 && c.calzon < kColoresDeCalzon.length) {
+        pantalonElegido[c.nombre] = Color(kColoresDeCalzon[c.calzon]);
+      } else {
+        pantalonElegido.remove(c.nombre);
+      }
+    }
   }
 
   @override
@@ -110,6 +140,7 @@ class _PeleaOnlineState extends State<PeleaOnline> {
 
   Future<void> _recibir(VistaPelea v) async {
     final bool primera = _v == null;
+    if (primera) _ponerColores(v);
     _v = v;
     _plazo = DateTime.now().add(v.quedan);
     // Si vuelves a una pelea empezada, solo se repite el último asalto.
@@ -138,7 +169,7 @@ class _PeleaOnlineState extends State<PeleaOnline> {
 
   Future<void> _salir() async {
     final NavigatorState nav = Navigator.of(context);
-    if (_id == null || _acabada) return nav.pop();
+    if (_id == null || _acabada || _esRepeticion) return nav.pop();
     final bool si = await preguntar(
       context,
       'Salir de la pelea',
@@ -153,12 +184,29 @@ class _PeleaOnlineState extends State<PeleaOnline> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: _id == null || _acabada,
+      canPop: _id == null || _acabada || _esRepeticion,
       onPopInvokedWithResult: (salio, _) {
         if (!salio) _salir();
       },
       child: _viendo ? _jaula() : (_acabada ? _final() : (_v == null ? _buscando() : _rincon())),
     );
+  }
+
+  /// Las mismas que cuenta el servidor.
+  static int _estrellas(VistaPelea v) => switch (v.miResultado) {
+    'V' => v.metodo == 'DEC' ? 2 : 3,
+    'E' => 1,
+    _ => 0,
+  };
+
+  Future<void> _compartir() async {
+    try {
+      final String codigo = await widget.servicio.compartir(_id!);
+      if (!mounted) return;
+      await compartirTexto(context, '${traducir('Mira mi pelea en BeStar MMA con este código:')} $codigo');
+    } catch (e) {
+      if (mounted) avisarError(context, e);
+    }
   }
 
   Widget _jaula() {
@@ -178,9 +226,10 @@ class _PeleaOnlineState extends State<PeleaOnline> {
             if (!mounted) return;
             setState(() {
               _vistos++;
-              _viendo = false;
+              // En una repetición van todos los asaltos seguidos.
+              _viendo = _esRepeticion && _vistos < v.asaltosCalculados;
             });
-            _preguntar();
+            if (!_esRepeticion) _preguntar();
           },
         ),
       ),
@@ -188,6 +237,18 @@ class _PeleaOnlineState extends State<PeleaOnline> {
   }
 
   Widget _buscando() {
+    // Una pelea ya creada solo se está cargando.
+    if (widget.pelea != null) {
+      return MarcoOnline(
+        titulo: 'Preparando la pelea',
+        noche: true,
+        hijos: [
+          const SizedBox(height: 80),
+          const Center(child: CircularProgressIndicator()),
+          if (_fallo != null) Tx(textoDelError(_fallo!), textAlign: TextAlign.center, style: AppTheme.body(size: 14)),
+        ],
+      );
+    }
     return MarcoOnline(
       titulo: widget.antes.peleaPorElAscenso ? 'Combate de ascenso' : 'Buscando rival',
       atras: false,
@@ -303,6 +364,25 @@ class _PeleaOnlineState extends State<PeleaOnline> {
           ),
         ),
         const SizedBox(height: 12),
+        if (v.tipo != 'liga')
+          Center(child: CintaMarca(v.tipo == 'guerra' ? 'GUERRA DE GIMNASIOS' : 'RETO ENTRE AMIGOS', size: 14)),
+        if (v.revancha)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Column(
+              children: [
+                const CintaMarca('REVANCHA', size: 17, color: AppColors.danger),
+                const SizedBox(height: 4),
+                Tx(
+                  'Este te ganó. Si hoy le ganas, $kPuntosDeRevancha puntos más.',
+                  textAlign: TextAlign.center,
+                  style: AppTheme.body(size: 13),
+                ),
+              ],
+            ),
+          ),
+        // Antes del primer asalto, las presentaciones.
+        if (v.asaltosCalculados == 0) ...[Presentacion.de(v.miCartel), Presentacion.de(v.cartelRival)],
         if (_resultado != null && v.asaltosCalculados > 0)
           DatosDePelea(
             titulo: 'El asalto anterior',
@@ -394,13 +474,20 @@ class _PeleaOnlineState extends State<PeleaOnline> {
     return ConfettiOverlay(
       trigger: r == 'V',
       child: MarcoOnline(
-        titulo: 'Resultado',
+        titulo: _esRepeticion ? 'Repetición' : 'Resultado',
         atras: false,
         noche: true,
         piel: r == 'V' ? null : (r == 'D' ? Marca.sangre : AppColors.borderStrong),
         abajo: CtaButton(label: 'Continuar', onPressed: () => Navigator.pop(context)),
         hijos: [
-          Center(child: TituloMarca(r == 'V' ? 'VICTORIA' : (r == 'D' ? 'DERROTA' : 'EMPATE'), size: 54, color: color)),
+          Center(
+            child: TituloMarca(
+              // Quien mira una pelea ajena no gana ni pierde.
+              r == 'E' ? 'EMPATE' : (_esRepeticion ? 'GANA' : (r == 'V' ? 'VICTORIA' : 'DERROTA')),
+              size: 54,
+              color: color,
+            ),
+          ),
           const SizedBox(height: 8),
           Center(child: CintaMarca('${v.metodo} · R${v.asalto}', size: 16, color: color)),
           const SizedBox(height: 18),
@@ -415,10 +502,45 @@ class _PeleaOnlineState extends State<PeleaOnline> {
           const SizedBox(height: 10),
           Center(child: Text(r == 'D' ? v.rival : v.yo, style: AppTheme.display(size: 24))),
           const SizedBox(height: 16),
+          if (v.tipo == 'guerra' && !_esRepeticion) ...[
+            Center(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (int i = 0; i < 3; i++)
+                    Icon(
+                      i < _estrellas(v) ? Icons.star : Icons.star_border,
+                      size: 44,
+                      color: i < _estrellas(v) ? AppColors.gold : AppColors.faint,
+                    ),
+                ],
+              ),
+            ),
+            Tx('Estrellas para tu gimnasio', textAlign: TextAlign.center, style: AppTheme.body(size: 13)),
+            const SizedBox(height: 12),
+          ],
+          if (v.tipo == 'reto' && !_esRepeticion)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Tx(
+                'Reto entre amigos: no cambian tus puntos.',
+                textAlign: TextAlign.center,
+                style: AppTheme.body(size: 13, color: AppColors.silver),
+              ),
+            ),
           if (d != null && d.division != a.division) Ascenso(antes: a.division, ahora: d.division),
           if (_resultado != null && _resultado!.fotogramas.isNotEmpty)
             DatosDePelea(titulo: 'La pelea en datos', fotogramas: _resultado!.fotogramas, soyB: v.soyB),
-          if (d != null)
+          if (!_esRepeticion) ...[
+            GhostButton(
+              key: const Key('compartirPelea'),
+              label: 'Compartir la pelea',
+              icon: Icons.share,
+              onPressed: _compartir,
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (d != null && v.tipo != 'reto')
             PanelCard(
               etiqueta: 'Lo que te llevas',
               children: [
@@ -431,48 +553,49 @@ class _PeleaOnlineState extends State<PeleaOnline> {
                     ),
                   ],
                 ),
-                if (d.division == a.division && d.marca > a.marca) ...[
+                if (v.tipo == 'liga' && d.division == a.division && d.marca > a.marca) ...[
                   const SizedBox(height: 10),
                   const Center(child: CintaMarca('MEJORA DESBLOQUEADA', size: 14)),
                 ],
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    EscudoDivision(d.division, lado: 52),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Tx(
-                            d.division > a.division
-                                ? '¡Subes a ${traducir(kNombreDeDivision[d.division - 1])}!'
-                                : d.division < a.division
-                                ? 'Bajas a ${traducir(kNombreDeDivision[d.division - 1])}.'
-                                : a.peleaPorElAscenso && d.puntos < a.puntos
-                                ? 'No has subido: te quedas en ${d.puntos}.'
-                                : 'Puntos de división: de ${a.puntos} a ${d.puntos}',
-                            style: d.division == a.division
-                                ? AppTheme.body(size: 14)
-                                : AppTheme.display(size: 19, color: color),
-                          ),
-                          const SizedBox(height: 6),
-                          // La barra se llena o se vacía delante de ti.
-                          TweenAnimationBuilder<double>(
-                            tween: Tween(
-                              begin: d.division == a.division && d.meta != null ? a.puntos / d.meta! : 0,
-                              end: d.meta == null ? 1 : d.puntos / d.meta!,
+                if (v.tipo == 'liga') const SizedBox(height: 12),
+                if (v.tipo == 'liga')
+                  Row(
+                    children: [
+                      EscudoDivision(d.division, lado: 52),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Tx(
+                              d.division > a.division
+                                  ? '¡Subes a ${traducir(kNombreDeDivision[d.division - 1])}!'
+                                  : d.division < a.division
+                                  ? 'Bajas a ${traducir(kNombreDeDivision[d.division - 1])}.'
+                                  : a.peleaPorElAscenso && d.puntos < a.puntos
+                                  ? 'No has subido: te quedas en ${d.puntos}.'
+                                  : 'Puntos de división: de ${a.puntos} a ${d.puntos}',
+                              style: d.division == a.division
+                                  ? AppTheme.body(size: 14)
+                                  : AppTheme.display(size: 19, color: color),
                             ),
-                            duration: AppMotion.of(context, AppMotion.lectura),
-                            curve: AppMotion.enter,
-                            builder: (context, p, _) =>
-                                GlowBar(value: p, color: kColorDeDivision[d.division - 1].$1, height: 12),
-                          ),
-                        ],
+                            const SizedBox(height: 6),
+                            // La barra se llena o se vacía delante de ti.
+                            TweenAnimationBuilder<double>(
+                              tween: Tween(
+                                begin: d.division == a.division && d.meta != null ? a.puntos / d.meta! : 0,
+                                end: d.meta == null ? 1 : d.puntos / d.meta!,
+                              ),
+                              duration: AppMotion.of(context, AppMotion.lectura),
+                              curve: AppMotion.enter,
+                              builder: (context, p, _) =>
+                                  GlowBar(value: p, color: kColorDeDivision[d.division - 1].$1, height: 12),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
-                ),
+                    ],
+                  ),
               ],
             ),
         ],

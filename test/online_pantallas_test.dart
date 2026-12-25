@@ -85,7 +85,7 @@ void main() {
     await _corre(tester, 2);
     await _foto(tester, '2_inicio');
 
-    for (final (i, nombre) in const [(1, 'peleador'), (3, 'divisiones'), (0, 'vuelta')]) {
+    for (final (i, nombre) in const [(1, 'peleador'), (3, 'gimnasio_sin'), (4, 'divisiones'), (0, 'vuelta')]) {
       await tester.tap(find.byKey(Key('pestana_$i')));
       await _corre(tester, 3);
       await _foto(tester, '2_$nombre');
@@ -140,7 +140,7 @@ void main() {
     await _foto(tester, '6_vuelta_con_historial');
     await tester.tap(find.byKey(const Key('pestana_2')));
     await _corre(tester, 3);
-    await _foto(tester, '7_gimnasio');
+    await _foto(tester, '7_entreno');
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));
   }, timeout: const Timeout(Duration(minutes: 6)));
@@ -204,5 +204,85 @@ void main() {
     ));
     await _corre(tester, 3);
     await _foto(tester, '0_insignias');
+  });
+
+  testWidgets('gimnasio, guerra, amigos, salón y estilo', (tester) async {
+    await tester.runAsync(_fuentes);
+    SharedPreferences.setMockInitialValues({});
+    sembrarAzar(5);
+    tester.view
+      ..physicalSize = const Size(720, 1480)
+      ..devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    DateTime ahora = DateTime(2026, 3, 2);
+    final ServicioPractica servicio =
+        ServicioPractica(reloj: () => ahora = ahora.add(const Duration(seconds: 1)));
+    await tester.runAsync(() => servicio.crear('Ana Ruiz', EstiloOnline.striker, List.filled(8, 60)));
+    await tester.pumpWidget(RepaintBoundary(key: _marco, child: AppOnline(servicio: servicio)));
+    await _corre(tester, 3);
+
+    Future<void> toca(Key k) async {
+      await tester.ensureVisible(find.byKey(k));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.byKey(k));
+      await _corre(tester, 3);
+    }
+
+    Future<void> atras() async {
+      await tester.pageBack();
+      await _corre(tester, 3);
+    }
+
+    // Gimnasio nuevo y guerra de 10.
+    await toca(const Key('pestana_3'));
+    await tester.scrollUntilVisible(find.byKey(const Key('nombreGimnasio')), 300,
+        scrollable: find.byType(Scrollable).first);
+    await tester.enterText(find.byKey(const Key('nombreGimnasio')), 'Lobos del Sur');
+    await tester.pump();
+    await _foto(tester, '10_crear_gimnasio');
+    await toca(const Key('crearGimnasio'));
+    await _foto(tester, '10_gimnasio');
+    await toca(const Key('declararGuerra'));
+    ahora = ahora.add(const Duration(seconds: 10));
+    await _corre(tester, 10);
+    await _foto(tester, '11_guerra_abierta');
+    await toca(const Key('verGuerra'));
+    await _foto(tester, '11_guerra_rivales');
+    await toca(const Key('atacar_1'));
+    final Finder si = find.text('ATACAR').evaluate().isNotEmpty ? find.text('ATACAR') : find.text('Atacar');
+    await tester.tap(si.last);
+    await _corre(tester, 5);
+    expect(find.byKey(const Key('listoParaElAsalto')), findsOneWidget);
+    await _foto(tester, '11_guerra_rincon');
+    await atras();
+    final Finder salir = find.text('SALIR').evaluate().isNotEmpty ? find.text('SALIR') : find.text('Salir');
+    await tester.tap(salir);
+    await _corre(tester, 3);
+    // Pasan las horas y los demás atacan.
+    ahora = ahora.add(const Duration(hours: 25));
+    await atras();
+    await _corre(tester, 10);
+    await _foto(tester, '12_guerra_acabada');
+
+    // Con amigos.
+    await toca(const Key('pestana_0'));
+    await _foto(tester, '13_inicio_misiones');
+    await toca(const Key('conAmigos'));
+    await _foto(tester, '14_con_amigos');
+    await atras();
+
+    // Estilo y salón.
+    await toca(const Key('pestana_1'));
+    await _foto(tester, '15_peleador');
+    await toca(const Key('tuEstilo'));
+    await tester.enterText(find.byType(TextField), 'La Loba');
+    await toca(const Key('calzon_2'));
+    await _foto(tester, '15_estilo');
+    await toca(const Key('guardarEstilo'));
+    ahora = ahora.add(const Duration(days: 15));
+    await toca(const Key('salon'));
+    await _foto(tester, '16_salon');
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 10));
   });
 }

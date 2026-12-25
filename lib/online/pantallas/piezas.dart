@@ -163,3 +163,46 @@ const List<IconData> kIconoDeAtributo = [
   Icons.face,
   Icons.psychology,
 ];
+
+/// Las insignias que puede elegir un gimnasio.
+const List<(IconData, Color)> _insigniasDeGimnasio = [
+  (Icons.sports_mma, Color(0xFFD6452F)),
+  (Icons.local_fire_department, Color(0xFFE5782B)),
+  (Icons.flash_on, Color(0xFFC9962B)),
+  (Icons.pets, Color(0xFF6E8B3D)),
+  (Icons.shield, Color(0xFF2E8B72)),
+  (Icons.anchor, Color(0xFF2F6FB0)),
+  (Icons.whatshot, Color(0xFF9B3FB5)),
+  (Icons.star, Color(0xFF3F51A8)),
+  (Icons.terrain, Color(0xFF7A5C46)),
+  (Icons.dangerous, Color(0xFF55585F)),
+  (Icons.military_tech, Color(0xFFB0305C)),
+  (Icons.sports_kabaddi, Color(0xFF1F8FA8)),
+];
+final int kInsigniasDeGimnasio = _insigniasDeGimnasio.length;
+
+class EscudoGimnasio extends StatelessWidget {
+  const EscudoGimnasio(this.insignia, {super.key, this.lado = 48, this.elegido = false});
+
+  final int insignia;
+  final double lado;
+  final bool elegido;
+
+  @override
+  Widget build(BuildContext context) {
+    final (IconData icono, Color color) = _insigniasDeGimnasio[insignia % _insigniasDeGimnasio.length];
+    return Container(
+      width: lado,
+      height: lado,
+      alignment: Alignment.center,
+      decoration: ShapeDecoration(
+        color: color,
+        shape: OctagonBorder(
+          cut: lado * 0.26,
+          side: BorderSide(color: elegido ? Colors.white : Marca.tinta, width: elegido ? 3 : 2),
+        ),
+      ),
+      child: Icon(icono, size: lado * 0.56, color: Colors.white),
+    );
+  }
+}

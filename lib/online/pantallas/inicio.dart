@@ -9,6 +9,8 @@ import '../../theme/marca.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
 import '../red.dart';
+import 'clan.dart';
+import 'comunidad.dart';
 import 'comun.dart';
 import 'crear.dart';
 import 'divisiones.dart';
@@ -21,7 +23,8 @@ import 'piezas.dart';
 const List<(IconData, String)> _pestanas = [
   (Icons.home, 'Inicio'),
   (Icons.person, 'Peleador'),
-  (Icons.fitness_center, 'Gimnasio'),
+  (Icons.fitness_center, 'Entreno'),
+  (Icons.groups, 'Gimnasio'),
   (Icons.leaderboard, 'Divisiones'),
 ];
 
@@ -62,6 +65,26 @@ class _InicioOnlineState extends State<InicioOnline> {
   }
 
   void _ir(int i) => setState(() => _pestana = i);
+
+  Future<void> _cobrar(Mision m) async {
+    try {
+      await widget.servicio.cobrarMision(m.n);
+      _e = await widget.servicio.estado();
+    } catch (e) {
+      if (mounted) avisarError(context, e);
+    }
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _conAmigos(EstadoOnline e) async {
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => RetoOnline(servicio: widget.servicio, estado: e),
+      ),
+    );
+    await _cargar();
+  }
 
   Future<void> _buscar(EstadoOnline e) async {
     await Navigator.push<void>(
@@ -114,6 +137,7 @@ class _InicioOnlineState extends State<InicioOnline> {
                 0 => _portada(e),
                 1 => PeleadorOnline(servicio: s, estado: e, alCambiar: _cargar),
                 2 => GimnasioOnline(servicio: s, estado: e, alCambiar: _cargar),
+                3 => ClanOnline(servicio: s, estado: e, alCambiar: _cargar),
                 _ => DivisionesOnline(servicio: s, estado: e),
               },
             ),
@@ -195,17 +219,43 @@ class _InicioOnlineState extends State<InicioOnline> {
                   ],
                 ],
               ),
+              if (e.enRacha)
+                Padding(
+                  key: const Key('enRacha'),
+                  padding: const EdgeInsets.only(bottom: AppSpace.md),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.local_fire_department, color: AppColors.gold, size: 30),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Tx(
+                          'En racha: ${e.racha} seguidas. Cada victoria suma $kPuntosDeRacha puntos más.',
+                          style: AppTheme.body(size: 13.5),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               if (e.huecos > 0 && e.monedas >= e.coste)
                 Padding(
                   padding: const EdgeInsets.only(bottom: AppSpace.md),
                   child: FilaLinea(
                     titulo: 'Tienes una mejora por usar',
-                    detalle: 'Ve al gimnasio y elige un atributo.',
+                    detalle: 'Ve a Entreno y elige un atributo.',
                     icono: Icons.fitness_center,
                     color: AppColors.gold,
                     onTap: () => _ir(2),
                   ),
                 ),
+              MisionesPanel(misiones: e.misiones, alCobrar: _cobrar),
+              FilaLinea(
+                key: const Key('conAmigos'),
+                titulo: 'Con amigos',
+                detalle: 'Reta con un código o mira una pelea.',
+                icono: Icons.people,
+                onTap: () => _conAmigos(e),
+              ),
+              const SizedBox(height: 4),
               HistorialOnline(peleas: e.ultimas),
               SeccionPlegable(
                 id: 'online_reglas',

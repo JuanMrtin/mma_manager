@@ -49,7 +49,7 @@ class _GimnasioOnlineState extends State<GimnasioOnline> {
     return ListView(
       padding: const EdgeInsets.all(AppSpace.lg),
       children: [
-        CabeceraDeZona(linea: 'Puntos de entrenamiento', titulo: 'Gimnasio', cifra: '${e.monedas}'),
+        CabeceraDeZona(linea: 'Puntos de entrenamiento', titulo: 'Entreno', cifra: '${e.monedas}'),
         PanelCard(
           etiqueta: 'Siguiente mejora',
           icono: Icons.trending_up,
