@@ -95,18 +95,29 @@ extension VivirDelDeporte on Manager {
   void sinLaJaula() {
     if (!viveDeOtroDeporte) return;
     final f = currentFighter;
+    currentLeagueOffer = null;
+    final bool sinPelear = amateurFightsCompleted == 0 && f.wins + f.losses + f.draws == 0;
+    // Un contrato de entrada que se coló y se aceptó sin haber querido nunca la
+    // jaula (partidas de antes): se rompe solo, que no es lo suyo.
+    if (sinPelear && const {'AFL', 'IMAF'}.contains(currentLeague?.acronym) && universo.etapas.every((e) => e.deporte != null)) {
+      currentLeague = null;
+      contrato = null;
+      fightsLeftOnContract = 0;
+      currentContractPurse = 0;
+      currentOffer = null;
+      if (scheduledFight?.boxeo == false) scheduledFight = null;
+      f.rank = 99;
+    }
     if (currentLeague != null) return;
     // Quien nunca ha pisado la jaula, ni la noticia de que le seleccionaron.
-    if (amateurFightsCompleted == 0 && f.wins + f.losses + f.draws == 0) {
-      bool sobra(String s) => s.contains('IMAF') && s.contains(f.name);
+    if (sinPelear) {
+      bool sobra(String s) => RegExp(r'IMAF|Ansgard|\bAFL\b').hasMatch(s) && s.contains(f.name);
       socialNewsFeed.removeWhere(sobra);
       socialFeed.removeWhere((p) => sobra(p.content));
       noticias.removeWhere((n) => sobra('${n.toJson()}'));
       isProfessional = false;
       firstLeagueOfferSent = false;
     }
-    final LeagueOffer? o = currentLeagueOffer;
-    if (o != null && (o.isFirstPro || o.league.acronym == 'IMAF')) currentLeagueOffer = null;
   }
 
   /// Lo que trabajas mientras no elijas otra cosa: lo que más cuenta en [d].
@@ -142,6 +153,8 @@ extension VivirDelDeporte on Manager {
       currentLeagueOffer = null;
       currentOffer = null;
     } else {
+      // Un profesional que vuelve ya debutó.
+      if (isProfessional) firstLeagueOfferSent = true;
       for (final x in deportesTocados) {
         if (x.dedicas > 1) x.dedicas = 1;
       }

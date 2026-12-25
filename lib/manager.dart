@@ -529,7 +529,16 @@ class Manager {
   List<Fighter> _globalFighters = [];
   // Roster en memoria por liga (clave: "ACRONYM_WeightClass") — se construye una vez
   final Map<String, List<Fighter>> _leagueRosters = {};
-  LeagueOffer? currentLeagueOffer;
+  LeagueOffer? _ofertaDeLiga;
+  LeagueOffer? get currentLeagueOffer => _ofertaDeLiga;
+
+  /// Viviendo de otro deporte no entra ninguna oferta de la jaula, venga de
+  /// donde venga: cada uno con su disciplina (el jugador, diciembre de 2026:
+  /// «me llega contrato de IMAF o AFL»). La jaula llama por su lado
+  /// (lib/cambio_de_deporte.dart). `principal` se mira antes para no repartir
+  /// números mientras el Manager se construye.
+  set currentLeagueOffer(LeagueOffer? o) =>
+      _ofertaDeLiga = o != null && losDeportes.universo.principal != null && viveDeOtroDeporte ? null : o;
   FightOffer? currentOffer;
   ScheduledFight? scheduledFight;
 
@@ -19047,6 +19056,9 @@ Manager({
       // Antes de firmar: lo que te guardan se mira desde fuera.
       final SitioAlVolver? vuelta = isRenewal ? null : sitioAlVolver(currentLeagueOffer!.league);
       currentLeague = currentLeagueOffer!.league;
+      // Quien firma de profesional ya ha debutado: si luego se queda libre, no
+      // le llega el primer contrato obligatorio de la AFL.
+      if (currentLeagueOffer!.purse > 0 || isProfessional) _firstLeagueOfferSent = true;
       rachaParaVolver.remove(currentLeague!.acronym); // te ha vuelto a fichar
       if (currentLeague!.acronym == 'DWC') _dwcsCompleted = true;
       fightsLeftOnContract = currentLeagueOffer!.fights;
