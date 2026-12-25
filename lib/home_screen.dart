@@ -4321,7 +4321,7 @@ class _PantallaBoxeoState extends State<PantallaBoxeo> {
                 const SizedBox(height: 8),
                 Tx(aviso, style: AppTheme.body(size: 12.5, color: AppColors.chalk)),
               ]),
-            ),
+            )
             else if (_p == 1 && pelea != null)
               ..._datos(pelea)
             else ...[
