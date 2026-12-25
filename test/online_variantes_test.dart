@@ -25,13 +25,22 @@ void main() {
     const gu = FightState.groundGuard, la = FightState.groundSideControl;
     const mo = FightState.groundMount, es = FightState.groundBack;
     final List<(String, Accion, Zona, bool, FightState, double)> lista = [
-      for (int i = 0; i < 3; i++) ('jab_$i', Accion.jab, Zona.cabeza, i != 1, de, 0.55),
-      for (int i = 0; i < 3; i++) ('directo_$i', Accion.directo, Zona.cabeza, i != 2, de, 0.55),
-      for (int i = 0; i < 4; i++) ('gancho_$i', Accion.gancho, Zona.cabeza, true, de, 0.55),
-      for (int i = 0; i < 4; i++) ('patada_$i', Accion.patadaCuerpo, Zona.cuerpo, i != 3, de, 0.55),
-      for (int i = 0; i < 4; i++) ('rodilla_$i', Accion.rodilla, Zona.cuerpo, true, cl, 0.55),
-      for (int i = 0; i < 4; i++) ('fallo_$i', Accion.directo, Zona.cabeza, false, de, 0.68),
-      for (int i = 0; i < 3; i++) ('derribo_$i', Accion.derribo, Zona.cabeza, true, gu, 0.45),
+      for (final (n, a, z, veces, p) in const [
+        ('jab', Accion.jab, Zona.cabeza, 4, de),
+        ('directo', Accion.directo, Zona.cabeza, 4, de),
+        ('gancho', Accion.gancho, Zona.cabeza, 4, de),
+        ('upper', Accion.uppercut, Zona.cabeza, 2, de),
+        ('codo', Accion.codo, Zona.cabeza, 3, cl),
+        ('baja', Accion.patadaBaja, Zona.piernas, 3, de),
+        ('cuerpo', Accion.patadaCuerpo, Zona.cuerpo, 4, de),
+        ('alta', Accion.patadaAlta, Zona.cabeza, 4, de),
+        ('rodilla', Accion.rodilla, Zona.cabeza, 3, de),
+      ])
+        for (int i = 0; i < veces; i++) ('${n}_$i', a, z, true, p, 0.55),
+      for (int i = 0; i < 6; i++) ('fallo_$i', Accion.directo, Zona.cabeza, false, de, 0.68),
+      for (int i = 0; i < 3; i++) ('parada_$i', Accion.derriboParado, Zona.cabeza, false, de, 0.62),
+      for (int i = 0; i < 3; i++) ('caida_$i', Accion.caida, Zona.cabeza, true, de, 0.5),
+      for (int i = 0; i < 4; i++) ('derribo_$i', Accion.derribo, Zona.cabeza, true, gu, 0.45),
       ('guardia', Accion.golpeEnElSuelo, Zona.cabeza, true, gu, 0.55),
       ('guardia_b', Accion.golpeEnElSuelo, Zona.cabeza, true, gu, 0.55),
       ('lateral_pase', Accion.pase, Zona.cabeza, true, la, 0.98),
@@ -44,11 +53,13 @@ void main() {
     ];
     final List<Suceso> guion = [];
     final List<(String, int)> momentos = [('choque', 380)];
+    int libre = 1000;
     for (int i = 0; i < lista.length; i++) {
       final (nombre, accion, zona, entra, pos, punto) = lista[i];
-      final int ms = 1000 + i * 1600 + i % 7;
+      final int ms = libre + 40;
       guion.add(Suceso(1, ms, 0, accion, zona: zona, acierta: entra, posicion: pos));
       momentos.add((nombre, ms + (accion.ms * punto).round()));
+      libre = ms + accion.ms + 60;
     }
     momentos.add(('esquinas', 61800));
     momentos.sort((a, b) => a.$2.compareTo(b.$2));
